@@ -35,7 +35,8 @@
     "data/presets/",
     "tests/",
     "tools/drift.py",
-    "docs/core/"
+    "docs/core/",
+    "ops/run/px2ops.py"
    ]
   },
   "TRIG": {
@@ -217,7 +218,7 @@
     "docs/core/dry_run.md exists on main and states the PC name, the Python version and the number of tests that pass",
     "the task went todo -> doing -> needs_audit -> auditing -> audited -> done through the loops, with a report and an audit report"
    ],
-   "notes": "Deliberately tiny. Gabriel watches this one complete before going to bed."
+   "notes": "Deliberately tiny. Gabriel watches this one complete before going to bed. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "CORE-01",
@@ -239,7 +240,7 @@
     "frozen presets untouched; corrected values go in a new preset",
     "runs from the CLI and returns non-zero on unexplained drift"
    ],
-   "notes": "Start from Claude outputs/CAD_CHANGES_2026-11-29.md and the 2026-11-30 snapshots; switch to CAD-02's snapshot when it lands."
+   "notes": "Start from Claude outputs/CAD_CHANGES_2026-11-29.md and the 2026-11-30 snapshots; switch to CAD-02's snapshot when it lands. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "CORE-02",
@@ -259,7 +260,7 @@
     "no existing check becomes easier to pass",
     "all tests green"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "CORE-03",
@@ -280,7 +281,7 @@
     "same for slot and latch friction",
     "with no calibration file the results are bit-identical to before"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "CORE-04",
@@ -302,7 +303,7 @@
     "existing sims map onto it without changing their results",
     "v1 contract published on main; VIS and BAL can file requests for any missing fields"
    ],
-   "notes": "This is the interface between the simulations and the 3D viewer. Publish a draft early so VIS-01 and BAL-03 can start against it."
+   "notes": "This is the interface between the simulations and the 3D viewer. Publish a draft early so VIS-01 and BAL-03 can start against it. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "CORE-05",
@@ -321,7 +322,7 @@
     "a sim whose code or CAD snapshot changed since its audit shows as not validated",
     "the viewer can read the flag"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "CORE-06",
@@ -342,7 +343,73 @@
     "preview error against the exact chain is stated and shown in the UI",
     "the exact chain is one click away"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
+   "id": "CORE-07",
+   "lane": "CORE",
+   "title": "Helper refuses commits that carry a personal identity",
+   "priority": 0,
+   "deps": [
+    "BOOT-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "ops/run/px2ops.py: check in submit and in merge-audited",
+    "tests",
+    "cause on Winder stated in the report"
+   ],
+   "acceptance": [
+    "submit refuses, pushes nothing and prints how to fix it when any commit in origin/main..HEAD has an author or committer e-mail that does not end in @users.noreply.github.com",
+    "merge-audited sends a task back to rework instead of merging when the same test fails on origin/main..<commit>",
+    "tests on a temporary repository cover both paths, accept and refuse; no other helper command changes behaviour; full suite green",
+    "the report says where the personal identity on Winder comes from (git config --show-origin --get-all user.email in a lane clone, environment variables), without writing the address",
+    "nothing outside C:\\PX2work is changed: if the cause is a global git setting, it is reported for Gabriel, not edited"
+   ],
+   "notes": "SUP 2026-11-30 21:30. Why: DRY-01 and STR-01 were pushed from Winder with a personal name and school e-mail on a public repository; only an auditor's attention kept one off main. Touch only ops/run/px2ops.py and tests/. Do not touch loop.py (running loops do not reload it; the helper is loaded at every call, so the check is live once merged). Keep the change small: this file runs the whole night. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
+   "id": "CORE-08",
+   "lane": "CORE",
+   "title": "Limb section mode for a strip ripped on one edge",
+   "priority": 1,
+   "deps": [
+    "BOOT-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "LimbsStringsSpec.section_mode accepts the new mode (px2_twin/core/schema.py)",
+    "tests"
+   ],
+   "acceptance": [
+    "section_mode accepts 'ripped_one_edge' (a 25 mm stadium strip ripped to width w: flat of w - t/2 plus one half-round end); the second moment is derived independently of STR's formula and both are stated: STR gives I = (w-2.5)*t^3/12 + pi*t^4/128 = 197.6 mm4 at w 20, t 5",
+    "default mode unchanged; frozen presets untouched and their results bit-identical",
+    "no change under px2_twin/sims/draw_force/ (STR owns it, STR-06 implements the mode there)",
+    "all tests green"
+   ],
+   "notes": "Request CORE-1796070253 from STR. Details: docs/strings/baseline.md section 6.1 on task/STR-01. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
+   "id": "CORE-09",
+   "lane": "CORE",
+   "title": "Drift detector on CAD-02's as-built snapshot",
+   "priority": 2,
+   "deps": [
+    "CORE-01",
+    "CAD-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "as-built preset and drift run reading CAD-02's snapshot",
+    "ops/reports/CORE-09.md"
+   ],
+   "acceptance": [
+    "python -m tools.drift on the as-built preset reads data/cad_snapshots/<date>_asbuilt.json from CAD-02",
+    "the list of values the twin needs and no snapshot gives (request CAD-1796070246 item 3) is empty, or each remaining value is named with the reason",
+    "the midarm pair and handle offset rows still return non-zero unless CAD-02 names their source; an explanation entry quotes that source",
+    "frozen presets untouched; no existing drift comparison removed"
+   ],
+   "notes": "Follow-up of CORE-01, whose notes said to switch to CAD-02's snapshot when it lands. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "TRIG-01",
@@ -362,7 +429,7 @@
     "no check or threshold changed",
     "pytest green"
    ],
-   "notes": "Do this first: every other trigger number depends on it."
+   "notes": "Do this first: every other trigger number depends on it. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "TRIG-02",
@@ -383,7 +450,7 @@
     "<= 3000 MPa at 517 and 600 N for edge break 0.05-0.20",
     "at least two alternative fixes compared"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "TRIG-03",
@@ -402,7 +469,7 @@
     "bond shear <= 10 MPa during creep and at release",
     "a 7075 wall backs the insert in the direction it is dragged"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "TRIG-04",
@@ -420,7 +487,7 @@
    "acceptance": [
     "R8 15-30 N for mu 0.05-0.30 and never > 45 N, at both loads, from true runs not scaling"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "TRIG-05",
@@ -441,7 +508,7 @@
     "R12: interference 0, push >= 12 deg",
     "alternatives compared: relieve the eye to <= R3.3, relieve the nut, or make the eye the closer by design"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file. SUP 2026-11-30 21:30: the drift detector (request CAD-1796070246) reads the midarm pair in the CAD as PlateMidarmV2-2 y 0.5..3.0 and PlateMidarmV2_M-1 y -2.0..0.5: abutting at y 0.5, pair offset +0.5 mm, where the twin has two 2.5 mm plates mirrored about y 0 with a 1 mm gap. Use the CAD bands, and give the result for the symmetric pair as well so the choice between moving the CAD and moving the twin has numbers."
   },
   {
    "id": "TRIG-06",
@@ -460,7 +527,7 @@
     "R4 and R6 evaluated while the contact is on the flat; the roll-off is covered by TRIG-02",
     "a change to a rule's text is not made by the lane: it is parked for Gabriel with the numbers"
    ],
-   "notes": "Safety item: rules here are only tightened (North Star section 4)."
+   "notes": "Safety item: rules here are only tightened (North Star section 4). Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "TRIG-07",
@@ -483,7 +550,7 @@
     "yield at the wide bands (outline +-0.05, holes +-0.04, seats +-0.03) reported per rule",
     "dry friction (mu 0.30) is reported but need not pass: Gabriel delegated that choice. If the release relies on oil, the handoff says so in its first lines"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "TRIG-08",
@@ -503,7 +570,7 @@
     "every feature in the handoff can be sketched with lines and arcs",
     "re-run after the offset change shows no rule regression"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "TRIG-09",
@@ -524,7 +591,7 @@
     "AUDIT_STANDARD section E applied by the lane before the auditor does",
     "no loaded section under the defaults without a written reason"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "TRIG-10",
@@ -549,7 +616,7 @@
     "every blocking item B1-B5 of 05_review.md closed with numbers",
     "state 'done' here is the release to CAD"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "CAD-00",
@@ -588,7 +655,8 @@
     "every component of PX2 has an entry keyed by its component name",
     "frame B, mm, with the world-to-B transform and residuals",
     "no save, no configuration left switched",
-    "masses sum to the assembly mass within 1 %"
+    "masses sum to the assembly mass within 1 %",
+    "request CAD-1796069835 (BAL): data/cad_exports/<id>/mass_properties.json in the Load configuration, as {\"components\": {\"<component path, e.g. A. Cam-1/LeftCam-1>\": {mass_g, com_B_mm [x,y,z], inertia_com_B_gmm2 (3x3 about the CoM, B axes), material, density_g_cm3}}, \"__assembly__\": {mass_g}}; every child of A. Cam-1 and MirrorA. Cam-3 and the limb part with its material are present. If another layout is used, a request to BAL says so"
    ],
    "notes": "Feeds VIS-02 and BAL-01. Switching configurations re-solves free mechanisms: close without saving afterwards."
   },
@@ -606,9 +674,11 @@
    ],
    "acceptance": [
     "linkage (crank, midarm), slots, pin paths, nut pivot, latch polygons, string anchors read from the CAD, each with its source dimension",
-    "the 1 mm nut pivot discrepancy (CAD 16.0 vs sim 17.0) resolved or explained"
+    "the 1 mm nut pivot discrepancy (CAD 16.0 vs sim 17.0) resolved or explained",
+    "request CAD-1796070246 (CORE) item 3: the snapshot gives 2x2 Oblong Slider outer y end, rear-pin 4.3x0 slider inner y end, PlateSliderV3 y position and thickness, string seat C, nut open and closed stop angles, trigger finger pad radius, nut/sear contact radius, limb width and material card (E), Load string lengths; a value that cannot be read is listed with the reason",
+    "request CAD-1796070246 items 1 and 2, read-only: for the midarm pair (PlateMidarmV2-2 y 0.5..3.0, PlateMidarmV2_M-1 y -2.0..0.5, pair offset +0.5 mm, no centre gap) and for A. Handles (about 0.05 mm off centre in y), name the mate, sketch dimension or mirror that produces the offset and say whether it reads as designed or as an error. No edit"
    ],
-   "notes": ""
+   "notes": "SUP 2026-11-30 21:30: the midarm and handle offsets are reported here, not corrected. Whether the CAD or the twin moves is decided after this report and TRIG-05 (ops/decisions/SUP.md)."
   },
   {
    "id": "CAD-03",
@@ -730,7 +800,7 @@
     "metrics defined: fill factor (mean / peak hook force), stored energy, peak strain, axle load and direction, cam rotation, brace tension, string and cable tension",
     "work on the hook equals limb energy gain within a stated tolerance"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "STR-02",
@@ -750,7 +820,7 @@
     "slack (negative brace tension) and cam-rotation-limited combinations excluded and shown",
     "the best fill factor reachable with cams frozen is stated, with what limits it"
    ],
-   "notes": "Fix list #36: the cable anchors pull the limbs back rather than inward. Moving them changes the limb loading from column toward bending."
+   "notes": "Fix list #36: the cable anchors pull the limbs back rather than inward. Moving them changes the limb loading from column toward bending. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "STR-03",
@@ -759,7 +829,8 @@
    "priority": 1,
    "deps": [
     "STR-02",
-    "STR-05"
+    "STR-05",
+    "STR-06"
    ],
    "needs_audit": true,
    "outputs": [
@@ -771,9 +842,10 @@
     "pick maximises stored energy and fill factor inside the North Star defaults",
     "one alternative relaxes a default and says what it costs and buys",
     "robust across E 30-40 GPa",
-    "if the R9-class target is out of reach with cams frozen, a cam proposal is written up, not implemented"
+    "if the R9-class target is out of reach with cams frozen, a cam proposal is written up, not implemented",
+    "peak force at the nut <= 600 N at E 40 GPa for the pick, computed with the stiffest section the ripped strip can have (rectangular) unless Gabriel has said how the strip is ripped (G-03); STR-01 found 591 / 611 / 644 N at E 40 for scaled_25mm / one edge ripped / rectangular on the frozen build"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "STR-04",
@@ -792,7 +864,7 @@
     "carriage statics, slider, stow, hand force and latch load rerun",
     "every check that changed status is listed"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "STR-05",
@@ -811,8 +883,30 @@
     "a strain limit for 1e5 cycles with its uncertainty",
     "provenance: assumed (literature), not simulated"
    ],
-   "notes": "",
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file.",
    "model": "opus"
+  },
+  {
+   "id": "STR-06",
+   "lane": "STR",
+   "title": "Real limb section: ripped strip in draw_force, baseline per section",
+   "priority": 1,
+   "deps": [
+    "STR-01",
+    "CORE-08"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "draw_force _compute_I handles 'ripped_one_edge'",
+    "docs/strings/baseline.md table per section mode"
+   ],
+   "acceptance": [
+    "_compute_I for 'ripped_one_edge' is tested against the closed form and against a numerical integration of the section",
+    "peak force at the nut, stored energy and peak strain at E 30, 35, 40 GPa for scaled_25mm, ripped_one_edge and rectangular, 20 mm width, all labelled simulated with E assumed",
+    "every case above 517 N nominal or 600 N overload at the nut is listed; no limit is changed",
+    "results of the existing modes bit-identical to STR-01"
+   ],
+   "notes": "From STR-01's finding 2. The trigger, nut and carriage are sized for 517 N nominal and 600 N overload (North Star section 4); that limit is not this lane's to move. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "BAL-01",
@@ -831,7 +925,7 @@
     "limb effective mass, cam inertia, axle assemblies, strings, bolt: each with source and provenance",
     "values from the handoff are 'assumed' until CAD-01's export replaces them"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "BAL-02",
@@ -850,7 +944,7 @@
     "bolt speed and efficiency vs bolt mass",
     "limiting cases: massless bow gives 100 %, zero bolt mass gives the dry-fire speed"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "BAL-03",
@@ -870,7 +964,7 @@
     "energy conserved within a stated tolerance; time step halved twice",
     "bolt speed agrees with BAL-02 within 5 % or the difference is explained term by term"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "BAL-04",
@@ -888,7 +982,7 @@
     "peak string and cable tension, axle load, limb strain after departure, with and without a bolt",
     "each compared with the static value the parts were sized for (ratio)"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "BAL-05",
@@ -906,7 +1000,7 @@
     "bolt flex and stability under the launch acceleration for the candidate bolt masses and spines",
     "a bolt recommendation with its reasoning"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "VIS-01",
@@ -927,7 +1021,7 @@
     "timeline scrubber reading the cycle contract draft",
     "served by the existing local app; no external hosting"
    ],
-   "notes": "Use STEP\\PX2.STEP for geometry until CAD-01 lands."
+   "notes": "Use STEP\\PX2.STEP for geometry until CAD-01 lands. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "VIS-02",
@@ -948,7 +1042,7 @@
     "re-running on a new export needs no manual step",
     "materials mapped from PX2 Materials"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "VIS-03",
@@ -968,7 +1062,7 @@
     "limbs and strings drawn in their simulated shape, not as rigid parts",
     "at the Load and Preload poses the 3D matches the CAD transforms within a stated tolerance"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "VIS-04",
@@ -986,7 +1080,7 @@
     "every overlay value is read from a sim output",
     "not-validated sims are badged (CORE-05)"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "VIS-05",
@@ -1003,7 +1097,7 @@
    "acceptance": [
     "each zoom stays on the shared timeline"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "VIS-06",
@@ -1021,7 +1115,7 @@
    "acceptance": [
     "slow-motion playback driven by BAL-03 and BAL-04 output"
    ],
-   "notes": ""
+   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "VIS-07",
@@ -1041,7 +1135,7 @@
     "a layer can be isolated or hidden; the side view makes clear which layer carries which contact",
     "geometry and y-ranges come from the spec and the CAD envelope export, not drawn by hand"
    ],
-   "notes": "Gabriel noticed on 2026-11-30 that the twin gives no visibility of these layers. Sources: docs/trigger_v2/04_handoff.md (plate thicknesses and y-ranges), data/cad_snapshots/2026-11-30_trigger_zone_envelope.json."
+   "notes": "Gabriel noticed on 2026-11-30 that the twin gives no visibility of these layers. Sources: docs/trigger_v2/04_handoff.md (plate thicknesses and y-ranges), data/cad_snapshots/2026-11-30_trigger_zone_envelope.json. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "SHOW-01",
@@ -1060,7 +1154,7 @@
     "shows v3.1, not the unreleased v3",
     "nothing is posted"
    ],
-   "notes": "The reviewer already produced hero, ghosts, dashboard, before/after and a scrubber for v3."
+   "notes": "The reviewer already produced hero, ghosts, dashboard, before/after and a scrubber for v3. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   }
  ],
  "parked_for_gabriel": [
@@ -1073,6 +1167,16 @@
    "id": "G-02",
    "what": "Test plate on the Genmitsu to measure real hole-position accuracy.",
    "why": "The reviewer found the +-0.02 band optimistic; R3 yield depends on it."
+  },
+  {
+   "id": "G-03",
+   "what": "How is the 25 mm strip ripped to 20 mm: one edge cut (one round edge kept) or both edges cut (rectangular)?",
+   "why": "Section stiffness: +3.4 % force for one edge, +9.0 % for both, against the twin's scaled section. At E 40 GPa that is 611 or 644 N at the nut (simulated), over the 600 N overload the trigger is sized for."
+  },
+  {
+   "id": "G-04",
+   "what": "Commits pushed from Winder at 21:11 and 21:24 on 2026-11-30 carry your name and school e-mail address (55db063, f1af6b6, c73846a on task branches, none on main). The branches are being rewritten; the old commits stay retrievable by SHA on GitHub until GitHub support purges them.",
+   "why": "Public repository. Only you can ask GitHub to purge, and only you can check Winder's global git identity."
   }
  ]
 }
