@@ -258,6 +258,7 @@
    "acceptance": [
     "hand force target 100 N and strain target 1.0 % exist alongside the existing fail limits (150 N, 1.5 %)",
     "no existing check becomes easier to pass",
+    "request CORE-1796077285 (STR): the strain design target is a named value with its source and provenance, so a fatigue-derived value can replace it in one place; the report states STR-05's 1e5-cycle figures (0.80 % with factor 10 on life, range 0.70-1.23, assumed, literature) next to the 1.0 % default. The target stays 1.0 % in this task: changing it is the supervisor's decision after STR-05 has passed audit",
     "all tests green"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
@@ -628,7 +629,7 @@
    ],
    "needs_audit": false,
    "outputs": [
-    "OneDrive\\PX2_backup_<date>_SW.zip",
+    "OneDrive\\PX2\\_backups\\PX2_backup_<date>_<ID>_SW.zip",
     "position snapshot",
     "whats_wrong baseline"
    ],
@@ -843,7 +844,8 @@
     "one alternative relaxes a default and says what it costs and buys",
     "robust across E 30-40 GPa",
     "if the R9-class target is out of reach with cams frozen, a cam proposal is written up, not implemented",
-    "peak force at the nut <= 600 N at E 40 GPa for the pick, computed with the stiffest section the ripped strip can have (rectangular) unless Gabriel has said how the strip is ripped (G-03); STR-01 found 591 / 611 / 644 N at E 40 for scaled_25mm / one edge ripped / rectangular on the frozen build"
+    "peak force at the nut <= 600 N at E 40 GPa for the pick, computed with the stiffest section the ripped strip can have (rectangular) unless Gabriel has said how the strip is ripped (G-03); STR-01 found 591 / 611 / 644 N at E 40 for scaled_25mm / one edge ripped / rectangular on the frozen build",
+    "fatigue (SUP 2026-11-30 23:40, from STR-05's requests): the pick and each alternative state their full-draw strain against STR-05's 1e5-cycle limit and the life that strain gives on STR-05's curve; one alternative holds the strain at or under STR-05's factor-10 limit (0.80 % as requested, or the audited value) and says what it costs in stored energy and bolt energy against the 11 J floor. No limit is changed in this task"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -907,6 +909,29 @@
     "results of the existing modes bit-identical to STR-01"
    ],
    "notes": "From STR-01's finding 2. The trigger, nut and carriage are sized for 517 N nominal and 600 N overload (North Star section 4); that limit is not this lane's to move. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
+   "id": "STR-07",
+   "lane": "STR",
+   "title": "Limb fatigue of the picked build with the after-shot reversal",
+   "priority": 2,
+   "deps": [
+    "STR-03",
+    "STR-05",
+    "BAL-04"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "docs/strings/fatigue.md section on the picked build",
+    "ops/reports/STR-07.md"
+   ],
+   "acceptance": [
+    "for the STR-03 pick: full-draw strain (simulated) and BAL-04's peak reversed strain per shot, with a bolt and in dry fire (simulated), each set against STR-05's allowables (assumed, literature)",
+    "estimated life in shots for normal shooting and the number of dry fires that uses the same damage, with the damage rule named and its uncertainty",
+    "if the life is under 1e5 shots, alternatives with numbers (lower strain, damping, limb section); no limit changed in this task",
+    "provenance on every number; nothing called validated"
+   ],
+   "notes": "From STR-05's request BAL-1796077288: the reversed strain after the shot was not in any task. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "BAL-01",
@@ -980,7 +1005,8 @@
    ],
    "acceptance": [
     "peak string and cable tension, axle load, limb strain after departure, with and without a bolt",
-    "each compared with the static value the parts were sized for (ratio)"
+    "each compared with the static value the parts were sized for (ratio)",
+    "request BAL-1796077288 (STR): peak reversed limb surface strain per shot (the largest strain of sign opposite to the full-draw strain on the same face, during the ringing after departure), in % and as a fraction of the full-draw strain, with a bolt and in dry fire, with the number of reversals above half that peak per shot; set against the fully reversed (R = -1) allowable STR-05 gives for 1e5 cycles (0.78 %, assumed, literature, not audited when this line was written)"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -1177,6 +1203,11 @@
    "id": "G-04",
    "what": "Commits pushed from Winder at 21:11 and 21:24 on 2026-11-30 carry your name and school e-mail address (55db063, f1af6b6, c73846a on task branches, none on main). The branches are being rewritten; the old commits stay retrievable by SHA on GitHub until GitHub support purges them.",
    "why": "Public repository. Only you can ask GitHub to purge, and only you can check Winder's global git identity."
+  },
+  {
+   "id": "G-05",
+   "what": "Which resin are the 5 mm pultruded strips: polyester or vinylester, or epoxy? A supplier name or datasheet is enough.",
+   "why": "STR-05 (literature, assumed, not audited yet): mean 1e5-cycle tension strain of polyester/vinylester E-glass pultrusion is 0.88-1.10 %, so the 1.0 % default has about no life margin; epoxy gives 1.20 % at 1e6. With a factor 10 on life the limit would be 0.80 % (0.70-1.23)."
   }
  ]
 }

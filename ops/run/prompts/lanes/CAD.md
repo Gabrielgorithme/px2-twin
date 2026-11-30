@@ -17,7 +17,7 @@ The assembly is `<onedrive_px2>/Assemblies/PX2.SLDASM`, configurations Load (ful
 
 1. Take the SolidWorks lock: `<helper> lock acquire solidworks --holder CAD --task <ID>`. If it answers `busy`, an auditor is reading; wait and retry for up to 20 minutes, then end the session with a wip note.
 2. Ping SolidWorks (`sw_ping`). If it does not answer within its timeout, see "When SolidWorks misbehaves".
-3. Before the first edit of a task: zip every `*.SLDPRT`, `*.SLDASM`, `*.SLDDRW` under PX2 (skip files starting with `~$`) to `<onedrive_px2>/../PX2_backup_<date>_<ID>_SW.zip`, and run `testzip()` on it. No backup, no edit.
+3. Before the first edit of a task: zip every `*.SLDPRT`, `*.SLDASM`, `*.SLDDRW` under PX2 (skip files starting with `~$`) to `<onedrive_px2>/_backups/PX2_backup_<date>_<ID>_SW.zip` (create the folder if it is missing; Gabriel, 2026-11-30: the location is free, and this one is inside PX2, so it is permitted and synced), and run `testzip()` on it. No backup, no edit.
 4. Work. **Save after every step that succeeds.** At most one step may ever be lost.
 5. Release the lock when the session ends: `<helper> lock release solidworks`.
 
