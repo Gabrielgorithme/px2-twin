@@ -460,6 +460,27 @@
    "notes": "SUP 2026-12-01 00:30. Why priority 1: public repository, and merge-audited tells lanes to merge origin/main and resolve, which is the case the printed fix breaks on. Touch only ops/run/px2ops.py and tests/. Keep it small: the helper runs the whole night and is loaded at every call. Also from audit DRY-01.2, for the report only: the docstring of set_identity in ops/run/loop.py says these PCs have no global git identity, which is false on Winder; loop.py is not this lane's, file a request. Commit identity: since CORE-07 the helper refuses at submit any commit whose author or committer e-mail is not the px2-<pc> noreply address, and prints the fix. Never write a personal address in a file."
   },
   {
+   "id": "CORE-12",
+   "lane": "CORE",
+   "title": "Cycle contract holds when the knobs move: every shipped preset and a non-capturing latch",
+   "priority": 2,
+   "deps": [
+    "CORE-04"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "tests/test_cycle_contract.py (new cases only)",
+    "docs/core/cycle_contract.md section 7 additions"
+   ],
+   "acceptance": [
+    "audit CORE-04.1, 'Not checked' and observations: the contract is built in tests for every shipped preset (frozen_2026_11_29, cad_baseline, frozen_cad_nut_z16, trigger_v3_candidate), not only the frozen one; presets are read, never edited",
+    "a parameter set for which latch_contact does not capture (captured false) gives a contract that says so: trigger_pull, release and launch are listed as missing with the reason, no pose or force is carried over from a fallback and labelled simulated; the case is built from an override in the test, not by changing a preset or a sim",
+    "the seams each preset adds are listed in the doc with their size (cad_baseline: carriage tilt 2.276 deg at draw to latch.close, simulated, per the auditor), and the seam test checks origins and string scalars as well as angles",
+    "no existing test, threshold or check is edited; new cases only"
+   ],
+   "notes": "SUP 2026-12-01 01:00. Follow-up of audit CORE-04.1, kept out of the CORE-04 rework so that the rework stays the five findings. Why it matters: Gabriel turns knobs (NORTH_STAR section 2) and the viewer shows only what is simulated; a knob position where the nut is not caught must show that, not the last good cycle."
+  },
+  {
    "id": "TRIG-01",
    "lane": "TRIG",
    "title": "Step-independent break detection (review B4)",
@@ -1046,7 +1067,8 @@
     "carriage statics, slider, stow, hand force and latch load rerun",
     "every check that changed status is listed",
     "request STR-1796079948 / STR-1796080838 (CAD): the stow rule (carriage top <= 23.0, string underside 24.0) is also evaluated with the string underside the CAD has in Load, z 23.89 (geometry read from the CAD, nominal; 0.11 mm less room than the twin assumes), or with CAD-02's value if it is merged; both margins are reported. The rule is not edited",
-    "SUP 2026-12-01 00:45: carriage statics, slider, pin bending and hand force are also run with the hook force at the rear stop (STR-09), at E 35 and E 40; every check that fails there and passes at full draw is listed. No check is edited"
+    "SUP 2026-12-01 00:45: carriage statics, slider, pin bending and hand force are also run with the hook force at the rear stop (STR-09), at E 35 and E 40; every check that fails there and passes at full draw is listed. No check is edited",
+    "SUP 2026-12-01 01:00 (audit CORE-04.1 observation): carriage_statics gives a string force of 0.65 N at the catch position where draw_force's brace has hook force 0 (frozen preset, simulated). The report says which is right and why; if a sim outside the STR paths has to change, a request is filed. No check is edited"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -1321,7 +1343,8 @@
    "acceptance": [
     "lever, midarm, carriage, nut, sear, trigger, cams follow the sims through the whole cycle",
     "limbs and strings drawn in their simulated shape, not as rigid parts",
-    "at the Load and Preload poses the 3D matches the CAD transforms within a stated tolerance"
+    "at the Load and Preload poses the 3D matches the CAD transforms within a stated tolerance",
+    "SUP 2026-12-01 01:00 (audit CORE-04.1 findings 1, 3, 5): the viewer draws a force only at samples where the contract lists it as applied (no trigger finger force while the hand is on the cocking lever); a pose the contract marks as held outside its sim's domain, mirrored or assumed is shown with a different badge from a simulated one, read from the contract's machine-readable field and not from the free-text source; the limb-tip clamp assemblies (LimbClamp, ExtLimbClamp, spacers, 6X25 axle, both sides) follow the limb tip, not the cam angle. If the merged contract lacks a field needed for any of these, a request goes to CORE; nothing is filled in by the viewer"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
