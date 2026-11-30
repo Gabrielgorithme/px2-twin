@@ -78,7 +78,7 @@ body (ground) · carriage · front_pin_sliders · rear_pin_sliders · closer_bus
 
 The groups come from a rule table by component name, so they are a declared input, not a solver output. They are checked three ways:
 1. every resolved part is in exactly one group;
-2. every mate is either internal to a group or listed as a joint between two groups;
+2. every mate active in Load is either internal to a group or listed as a joint between two groups;
 3. the motion between the two configurations is rigid within each group.
 
 Only the cams, limb tips, nut, sear, trigger and HandleSwivel move between Load and Preload. The carriage, lever and midarm do not move relative to the body in either pose, so check 3 cannot tell those groups apart from the body.

@@ -151,10 +151,10 @@
   "body_plates_max_abs_dT_after_C": 3.262555843233408e-11
  },
  "files": {
-  "mass_properties.json": "Load, BAL layout",
+  "mass_properties.json": "Load, BAL layout; subassembly rows and __assembly__ are the physical content, SolidWorks values with hidden parts under including_hidden",
   "mass_properties_preload.json": "Preload, same layout",
   "transforms.json": "per component: Load and Preload pose in B, mesh file, group",
-  "groups.json": "moving-part groups and the joints between them",
+  "groups.json": "moving-part groups, the joints between them in the Load suppression state, and the mates suppressed in Load",
   "checks.json": "self-checks",
   "meshes/": "binary STL per (part file, configuration), part frame, mm, SolidWorks display tessellation",
   "raw/": "SolidWorks reads this pack is built from"

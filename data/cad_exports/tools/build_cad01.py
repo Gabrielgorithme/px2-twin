@@ -576,7 +576,7 @@ def main():
         "components": tr}, indent=1), encoding="utf-8")
     (ROOT / "groups.json").write_text(json.dumps({
         "method": "rule table by component name (build_cad01.group_of), then checked: (1) every resolved part is in exactly one group; "
-                  "(2) every mate is listed as intra-group or as a joint between groups; (3) Load->Preload motion is rigid within each group "
+                  "(2) every mate active in Load is intra-group or listed as a joint between groups (mates suppressed in Load are listed apart); (3) Load->Preload motion is rigid within each group "
                   "(checks.json group_motion_consistency). The groups are the rigid links of the CAD mechanism, not a solver output.",
         "groups": {g: {"description": GROUP_INFO.get(g, ""), "members": sorted(m)} for g, m in sorted(groups.items())},
         "joints_configuration": "Load suppression state. The mate graph was read with the Load configuration active: joints_between_groups "
@@ -616,9 +616,9 @@ def main():
     checks["every_component_has_entry"] = e
     (ROOT / "checks.json").write_text(json.dumps(checks, indent=1, default=float), encoding="utf-8")
     man = {"id": "2026-11-30_v1", "task": "CAD-01", "source": src, "frames": frames,
-           "files": {"mass_properties.json": "Load, BAL layout", "mass_properties_preload.json": "Preload, same layout",
+           "files": {"mass_properties.json": "Load, BAL layout; subassembly rows and __assembly__ are the physical content, SolidWorks values with hidden parts under including_hidden", "mass_properties_preload.json": "Preload, same layout",
                      "transforms.json": "per component: Load and Preload pose in B, mesh file, group",
-                     "groups.json": "moving-part groups and the joints between them", "checks.json": "self-checks",
+                     "groups.json": "moving-part groups, the joints between them in the Load suppression state, and the mates suppressed in Load", "checks.json": "self-checks",
                      "meshes/": "binary STL per (part file, configuration), part frame, mm, SolidWorks display tessellation",
                      "raw/": "SolidWorks reads this pack is built from"},
            "rebuild": "python data/cad_exports/tools/build_cad01.py"}

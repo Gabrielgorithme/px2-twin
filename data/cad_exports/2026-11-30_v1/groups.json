@@ -1,5 +1,5 @@
 {
- "method": "rule table by component name (build_cad01.group_of), then checked: (1) every resolved part is in exactly one group; (2) every mate is listed as intra-group or as a joint between groups; (3) Load->Preload motion is rigid within each group (checks.json group_motion_consistency). The groups are the rigid links of the CAD mechanism, not a solver output.",
+ "method": "rule table by component name (build_cad01.group_of), then checked: (1) every resolved part is in exactly one group; (2) every mate active in Load is intra-group or listed as a joint between groups (mates suppressed in Load are listed apart); (3) Load->Preload motion is rigid within each group (checks.json group_motion_consistency). The groups are the rigid links of the CAD mechanism, not a solver output.",
  "groups": {
   "body": {
    "description": "ground. A. Slider body plates and fittings, A. Handles (rigid subassembly) and A. Riser (rigid subassembly) without the limbs",

@@ -1,5 +1,5 @@
 # CAD-01 Export pack v1 for the twin (read-only)
-Branch `task/CAD-01`, rework after audit #1, 2026-12-01. Read-only: no SolidWorks file was saved. The rework did not open SolidWorks at all (no lock taken); it is a rebuild from the committed raw reads.
+Branch `task/CAD-01`, 4 commits, rework after audit #1, 2026-12-01. `python -m pytest -q`: exit 0 (the configured `-q` plus a second one hides the count; log in `CAD.scratch/pytest_cad01_r2.txt`). Read-only: no SolidWorks file was saved. The rework did not open SolidWorks at all (no lock taken); it is a rebuild from the committed raw reads.
 
 ## Answer to audit #1 (`ops/audits/CAD-01.1.md`)
 All four findings hold and are fixed in `data/cad_exports/tools/build_cad01.py`; the pack was rebuilt. No threshold or check was loosened: the checks were widened, and the builder now exits with an error if one fails.
