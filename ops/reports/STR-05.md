@@ -72,5 +72,5 @@ Noticed and filed:
 - `python docs/strings/fatigue_calc.py --twin` prints the moment profile for the target build.
 
 ## Session note
-- `python -m pytest -q`: see the line added at submit below.
+- `python -m pytest -q` on the rework commit: exit code 0, progress reaches 100 % with no failure marks (the log prints no pass-count line, so only the exit code is reported). The branch adds no test; none is needed for a literature study.
 - Three fetch routes were refused (Wiley 403, USQ repository human-verification wall, ScienceDirect 403). Not worked around.
