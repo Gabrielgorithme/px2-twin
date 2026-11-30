@@ -1,5 +1,16 @@
 # CAD-01 Export pack v1 for the twin (read-only)
-Branch `task/CAD-01`, 4 commits, rework after audit #1, 2026-12-01. `python -m pytest -q`: exit 0 (the configured `-q` plus a second one hides the count; log in `CAD.scratch/pytest_cad01_r2.txt`). Read-only: no SolidWorks file was saved. The rework did not open SolidWorks at all (no lock taken); it is a rebuild from the committed raw reads.
+Branch `task/CAD-01`, 5 commits, rework after audits #1 and #2, 2026-12-01. `python -m pytest -q`: @@PYTEST@@ (log in `CAD.scratch/pytest_cad01_r3.txt`). Read-only: no SolidWorks file was saved. Neither rework opened SolidWorks (no lock taken); both are rebuilds from the committed raw reads.
+
+## Answer to audit #2 (`ops/audits/CAD-01.2.md`)
+The one finding holds and is fixed. Strings only: every json file of the pack is identical to the audited commit `69a9a29` once the `provenance` keys are removed (command below), so no number moved.
+
+| # | Finding | Fix | Number now | Command (repo root, `PY` = the venv python) |
+|---|---|---|---|---|
+| 1 | The pack labelled its numbers "measured from CAD". Nothing was measured; masses are CAD volume × an assumed density with an unconfirmed material | `build_cad01.py`: the free-text label is replaced by a machine-readable `source.provenance` in `manifest.json` and both mass files: `geometry: "CAD"`, `mass_com_inertia: "assumed"`, `density: "assumed"`, `material_assignment: "CAD, not confirmed"`, `measured_values_in_pack: 0`, plus a `text`. `transforms.json` and `groups.json` gain a `provenance` key (geometry CAD; group membership `assumed`). README line 3 is now a provenance table per quantity, with the sear example. This report: the three places corrected | 0 uses of "measured from CAD" in the pack and in this report's own statements (was 6); the only hits left are this row quoting the finding. 0 values labelled `measured`. 6 of 6 json files unchanged apart from `provenance` | `grep -n -i "measured from CAD" data/cad_exports/2026-11-30_v1/README.md data/cad_exports/2026-11-30_v1/*.json` prints nothing; `PY -c "import json;print(json.load(open('data/cad_exports/2026-11-30_v1/mass_properties.json',encoding='utf-8'))['source']['provenance'])"`; unchanged numbers: `PY C:\PX2workun\CAD.scratch\cmp_r3.py` (strips `provenance`, compares each json with `git show 69a9a29:<file>`) |
+
+Same label outside this task's files, not changed here:
+- `docs/cad/CAD-00_baseline_2026-11-30.md` line 3 and `data/cad_snapshots/2026-11-30_CAD-00_positions.json → provenance` (merged CAD-00 outputs, CAD lane paths) and `ops/reports/CAD-00.md` line 10. The auditor ruled this another task; request CAD-1796080841 asks for it.
+- Requests `TRIG-1796079951` and `STR-1796079948` quote "measured from CAD". Corrections sent: TRIG-1796080834, STR-1796080838 (the nut 1.98 g and sear 3.46 g are `assumed`, 6061-T6 as assigned in the CAD; 2.06 / 3.61 g in 7075, 5.75 / 10.07 g in 4140).
 
 ## Answer to audit #1 (`ops/audits/CAD-01.1.md`)
 All four findings hold and are fixed in `data/cad_exports/tools/build_cad01.py`; the pack was rebuilt. No threshold or check was loosened: the checks were widened, and the builder now exits with an error if one fails.
@@ -21,9 +32,9 @@ The two string meshes were not re-tessellated: that needs a new SolidWorks read,
 - 19 moving-part groups, the 57 mates that join them in Load (3 InPlace, unreadable) and the 11 mates suppressed in Load;
 - self-checks and the raw SolidWorks reads.
 
-The builder is `data/cad_exports/tools/build_cad01.py`, deterministic (a rerun is byte-identical). The SolidWorks reads as run are in `tools/sw_extract_cad01.py`. All values are `measured from CAD`; densities are database values (`assumed`).
+The builder is `data/cad_exports/tools/build_cad01.py`, deterministic (a rerun is byte-identical). The SolidWorks reads as run are in `tools/sw_extract_cad01.py`. Provenance: geometry is read from the CAD (nominal design geometry); every mass, centre of mass and inertia is `assumed` (CAD volume × database density, with the CAD's material assignment, not confirmed). Nothing is `measured`.
 
-| Headline (measured from CAD) | Value |
+| Headline (masses and CoM `assumed`: CAD volume × database density; geometry read from the CAD) | Value |
 |---|---|
 | Assembly mass, physical (hidden excluded, SolidWorks default) | **1889.32 g** Load, 1892.19 g Preload |
 | Assembly CoM, physical | Load B(−229.250, 0.408, 1.129), Preload B(−228.339, 0.408, 1.169) mm |
@@ -34,7 +45,7 @@ The builder is `data/cad_exports/tools/build_cad01.py`, deterministic (a rerun i
 | Group masses (g) | body 1215.7 · limbs 263.5 · handle_swivel 95.8 · lever 93.6 · midarm 52.8 · limb tips 2 × 43.9 · cams 2 × 19.2 · trigger 17.3 · carriage 11.0 · strings 7.2 · sear 3.5 · nut 1.98 |
 | Preload world → B | pure translation x +231.724 mm (body plates agree to 3e-11 mm) |
 
-Things noticed (all measured from CAD):
+Things noticed (all read from the CAD model; masses `assumed`):
 1. **Nut, sear and trigger are free in the CAD.** Each has one concentric mate plus one lateral mate, and nothing drives them. Two angle mates exist, `Parallel6` (TriggerRight ↔ A. Slider) and `Parallel7` (Sear ↔ A. Slider), but both are suppressed in Load. The Preload re-solve turned nut, sear and trigger by 0.75°, 0.82° and 1.54°. The latch zone must not take the angles of these parts from any CAD pose.
 2. **The midarm is not joined to the carriage in Load.** `Concentric4` and `Concentric5` (PlateMidarmV2 ↔ PlateSliderV3) are suppressed in Load. This fits a stowed pose, but it means the Load mate graph does not contain the cocking linkage's last joint. New in this rework; for CAD-02.
 3. **HandleSwivel moves.** It lies inside the rigid subassembly A. Handles, yet it moved 0.85 mm (0.55°) between the Load and Preload solves. It is exported as its own group.
@@ -61,11 +72,11 @@ Things noticed (all measured from CAD):
 
 ## Assumptions
 - **Landmark constants** (nut (−185.99, 16.0), trigger (−215.89, 6.0), lever (−229.89, 6.0), sear (−195.09, 14.31)) come from HANDOFF §2 and the lane brief: `assumed` reference values, checked here.
-- **Densities** come from the SolidWorks and PX2 material databases: `assumed`.
+- **Densities** come from the SolidWorks and PX2 material databases: `assumed`. **Material assignments** are those of the CAD and are not confirmed, so every mass, CoM and inertia in the pack is `assumed`. Known mismatch: NutV2, Sear, TriggerLeft/Right are 6061-T6 in the CAD; the twin uses 7075 for the nut and steel for the sear.
 - **"Physical" means visible.** A part counts in the totals if it is resolved and not hidden. The four hidden components are listed with reasons; whether BoltSpring and IgliCoating-5/-6 are real parts is not decided here (together 8.4 g).
 - **Group membership** is a rule table by component name (`build_cad01.group_of`), not a kinematic solve. It is checked against the mates and against the Load→Preload motion (rigid within each group to 0.0005 mm).
 - **Body reference for Preload → B** is `A. Slider-1/SliderBody_MidPlateV2-1`.
-- **Visible-only assembly CoM in Load** is checked against the auditor's SolidWorks read (4 decimals), not against a read of mine. The Preload one is checked against my own read (4e-13 mm), which validates the same composition code.
+- **Visible-only assembly CoM in Load** is checked against the auditor's SolidWorks read (4 decimals), not against a read of mine. The Preload one is checked against my own read (4e-13 mm), which checks the same composition code.
 
 ## Alternatives considered
 - **Subassembly rows (finding 2): physical values in the main fields, or SolidWorks values in the main fields with physical ones beside them.** I put the physical values in `mass_g`, `com_B_mm`, `inertia_com_B_gmm2` and moved the SolidWorks row to `including_hidden`. A reader who takes the obvious field then gets the bow, not the phantom body, and the rows sum to the declared assembly mass. Recorded in the decisions log.
@@ -89,11 +100,12 @@ Things noticed (all measured from CAD):
   - Mesh files are `transforms.json → components[name].mesh`; every part has one. Pose: `p_B = p_part @ R + T` (row vector).
   - Draw a component in a configuration only if `[cfg].suppressed` is false; skip `hidden: true` (HandleStock overlays the handles). Limbs and strings are different components in Load and Preload.
   - `groups.json` joints are the Load state. For the right-hand side use the mirror of the left.
+- **Everyone.** Carry masses, CoM and inertias from this pack as `assumed`, never `measured`; read `source.provenance`.
 - **BAL-01.**
   - Use `__assembly__.mass_g` = 1889.32 g. Subassembly rows are now physical content; never read `including_hidden` for a model.
   - The inertia is the tensor convention (off-diagonal −∫xy dm).
   - Moving masses: cam 19.168 g each; limb tip hardware 43.89 g per side; each limb part 65.88 g. Preload limb and string properties are in `mass_properties_preload.json`.
-- **TRIG.** NutV2, Sear and the triggers are rotationally free in the CAD; do not take their angles from a CAD pose. They carry 6061-T6 in the CAD (nut 1.98 g, sear 3.46 g): if trigger v3.1 specifies another material, the CAD and these masses are off.
+- **TRIG.** NutV2, Sear and the triggers are rotationally free in the CAD; do not take their angles from a CAD pose. They carry 6061-T6 in the CAD (nut 1.98 g, sear 3.46 g, `assumed`; 2.06 / 3.61 g in 7075, 5.75 / 10.07 g in 4140): do not use a latch-part mass from this pack until the material is settled. If trigger v3.1 specifies another material, the CAD and these masses are off.
 - **STR / CORE** (audit #1 observation, cam z confirmed in `transforms.json`). In the Load pose the cams and the string sit 0.12 mm lower than in Preload (cam origin z 23.279 against 23.400; Load string spans z 23.89–26.89, centre 25.39, where the twin uses 25.5 and underside 24.0). The stow clearance has 0.11 mm less room in Load than assumed.
 - **CAD-02.** Ground a body part so that Preload stops floating (−231.72 mm; `Coincident3` A. Slider ↔ PX2 origin is active yet the body moves). Read the mate suppression state in Preload. Export a full-draw pose. Limb CoM y is +68.410 / −68.510: 0.10 mm off centre.
 - **Requests filed in this rework:** CORE-1796079944 (a pytest on the pack checks), STR-1796079948 (Load cam and string 0.12 mm low in z), TRIG-1796079951 (latch part material and free angles).

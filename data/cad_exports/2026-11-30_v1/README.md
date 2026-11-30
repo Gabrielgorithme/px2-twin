@@ -1,6 +1,18 @@
 # CAD export pack 2026-11-30_v1 (task CAD-01)
 
-Read-only export of `OneDrive\PX2\Assemblies\PX2.SLDASM` (file mtime 2026-11-30 07:04:33, unchanged by this read). Frame B, mm, g. Every number is **measured from CAD**: SolidWorks mass properties of the modelled geometry with the assigned materials. Densities come from the SolidWorks and PX2 material databases, so they are `assumed`. Nothing here is a physical measurement.
+Read-only export of `OneDrive\PX2\Assemblies\PX2.SLDASM` (file mtime 2026-11-30 07:04:33, unchanged by this read). Frame B, mm, g.
+
+**Provenance.** Nothing in this pack is a physical measurement, and no value from it may be carried as `measured`.
+
+| Quantity | Label | What it is |
+|---|---|---|
+| Poses, volumes, meshes, landmark positions, mates | read from the CAD (the `CadSnapshot` layer) | Nominal design geometry of the SolidWorks model, not an as-built part. |
+| Masses, centres of mass, inertias (parts, subassemblies, assembly, groups) | `assumed` | CAD volume × a material-database density, with the material the CAD assigns. |
+| Densities | `assumed` | SolidWorks and PX2 material-database values. |
+| Material assignments | CAD, not confirmed | Example: NutV2, Sear and the triggers carry 6061-T6 in the CAD, while the twin uses 7075 and steel. The sear is 3.46 g as exported; the same volume is 3.61 g in 7075 and 10.07 g in 4140. Do not put a latch-part mass from this pack into a model until that is settled. |
+| Group membership | `assumed` | A declared rule table, checked against the mates and the two poses. |
+
+The same statement is machine-readable in `source.provenance` of `manifest.json` and of both mass files (`{"geometry": "CAD", "mass_com_inertia": "assumed", "density": "assumed", ...}`), and in `provenance` of `transforms.json` and `groups.json`. "Against SolidWorks" below means against the SolidWorks model values, never against a part on a scale.
 
 ## Files
 

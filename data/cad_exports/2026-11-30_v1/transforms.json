@@ -1,5 +1,10 @@
 {
  "convention": "p_B = p_part @ R + T (row vector; R = R_rowvec reshaped 3x3 row-major; T in mm). Mesh vertices are in the part frame, mm.",
+ "provenance": {
+  "geometry": "CAD",
+  "measured_values_in_pack": 0,
+  "text": "Poses and meshes are read from the SolidWorks model (CadSnapshot layer, nominal design geometry). Not a physical measurement."
+ },
  "Load": "saved pose of the Load configuration (mechanism stowed, Load string and limb parts)",
  "Preload": "pose solved by SolidWorks on activating Preload (not a saved pose; free mechanisms may drift), mapped to B with manifest frames.Preload",
  "components": {

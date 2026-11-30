@@ -536,9 +536,21 @@ def main():
     checks["strings_vs_cams"] = sv
 
     # ---------------- write ----------------
+    # Provenance (audit CAD-01.2 finding 1). The twin's labels are assumed / simulated / measured, and `measured` is
+    # reserved for physical measurements. Nothing in this pack is one.
+    PROV = {"geometry": "CAD",
+            "mass_com_inertia": "assumed",
+            "density": "assumed",
+            "material_assignment": "CAD, not confirmed",
+            "measured_values_in_pack": 0,
+            "text": "Geometry (poses, volumes, meshes, landmark positions, mates) is read from the SolidWorks model: the CadSnapshot layer, "
+                    "nominal design geometry, not an as-built part. Masses, centres of mass and inertias are `assumed`: CAD volume x a "
+                    "material-database density, with the material the CAD happens to assign, which nobody has confirmed "
+                    "(the latch parts carry 6061-T6 in the CAD while the twin uses 7075 / steel). Nothing in this pack is a physical "
+                    "measurement and no value from it may be carried as `measured`."}
     src = {"assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM", "assembly_file_mtime": "2026-11-30T07:04:33 (unchanged by this read)",
            "read": "2026-11-30, CAD lane, task CAD-01, SolidWorks 2025 (33.5.0) API, read-only (no save; Preload switch discarded by close-without-save, Load pose re-verified identical: max |dT| 0)",
-           "provenance": "measured from CAD (SolidWorks mass properties of the modelled geometry and assigned materials). Not a physical measurement: densities are SolidWorks/PX2 material-database values (assumed)."}
+           "provenance": PROV}
     mp = {"format": "CAD-1796069835 (BAL) layout; values in Load configuration, frame B", "units": {"mass": "g", "length": "mm", "inertia": "g*mm^2", "density": "g/cm^3"},
           "source": src, "inertia_convention": "tensor about the CoM, B axes; off-diagonal = -integral(x*y) dm",
           "__assembly__": {"mass_g": round(asm_vis, 4), "definition": "SolidWorks assembly mass with hidden components excluded (SolidWorks default); = sum of components with in_physical_total",
@@ -571,6 +583,7 @@ def main():
         tr[n] = t
     (ROOT / "transforms.json").write_text(json.dumps({
         "convention": "p_B = p_part @ R + T (row vector; R = R_rowvec reshaped 3x3 row-major; T in mm). Mesh vertices are in the part frame, mm.",
+        "provenance": {"geometry": PROV["geometry"], "measured_values_in_pack": 0, "text": "Poses and meshes are read from the SolidWorks model (CadSnapshot layer, nominal design geometry). Not a physical measurement."},
         "Load": "saved pose of the Load configuration (mechanism stowed, Load string and limb parts)",
         "Preload": "pose solved by SolidWorks on activating Preload (not a saved pose; free mechanisms may drift), mapped to B with manifest frames.Preload",
         "components": tr}, indent=1), encoding="utf-8")
@@ -578,6 +591,8 @@ def main():
         "method": "rule table by component name (build_cad01.group_of), then checked: (1) every resolved part is in exactly one group; "
                   "(2) every mate active in Load is intra-group or listed as a joint between groups (mates suppressed in Load are listed apart); (3) Load->Preload motion is rigid within each group "
                   "(checks.json group_motion_consistency). The groups are the rigid links of the CAD mechanism, not a solver output.",
+        "provenance": {"geometry": PROV["geometry"], "group_membership": "assumed", "measured_values_in_pack": 0,
+                       "text": "Mates are read from the SolidWorks model. Group membership is a declared rule table (assumed), checked against the mates and the two poses."},
         "groups": {g: {"description": GROUP_INFO.get(g, ""), "members": sorted(m)} for g, m in sorted(groups.items())},
         "joints_configuration": "Load suppression state. The mate graph was read with the Load configuration active: joints_between_groups "
                                 "and intra_group_mate_count hold the mates that are active in Load. Mates suppressed in Load are in "

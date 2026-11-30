@@ -5,7 +5,14 @@
   "assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
   "assembly_file_mtime": "2026-11-30T07:04:33 (unchanged by this read)",
   "read": "2026-11-30, CAD lane, task CAD-01, SolidWorks 2025 (33.5.0) API, read-only (no save; Preload switch discarded by close-without-save, Load pose re-verified identical: max |dT| 0)",
-  "provenance": "measured from CAD (SolidWorks mass properties of the modelled geometry and assigned materials). Not a physical measurement: densities are SolidWorks/PX2 material-database values (assumed)."
+  "provenance": {
+   "geometry": "CAD",
+   "mass_com_inertia": "assumed",
+   "density": "assumed",
+   "material_assignment": "CAD, not confirmed",
+   "measured_values_in_pack": 0,
+   "text": "Geometry (poses, volumes, meshes, landmark positions, mates) is read from the SolidWorks model: the CadSnapshot layer, nominal design geometry, not an as-built part. Masses, centres of mass and inertias are `assumed`: CAD volume x a material-database density, with the material the CAD happens to assign, which nobody has confirmed (the latch parts carry 6061-T6 in the CAD while the twin uses 7075 / steel). Nothing in this pack is a physical measurement and no value from it may be carried as `measured`."
+  }
  },
  "frames": {
   "Load": {
