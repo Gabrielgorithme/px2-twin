@@ -1,0 +1,98 @@
+"""Drift detector CLI: compare the CAD as built against a twin preset.
+
+    python -m tools.drift                                # preset frozen_2026_11_29
+    python -m tools.drift --preset asbuilt_2026_11_30
+    python -m tools.drift --all-presets --json audit_out/drift.json
+    px2-twin drift --preset asbuilt_2026_11_30          # same thing through the twin CLI
+
+Exit codes: 0 no unexplained drift; 1 unexplained drift; 2 usage error;
+3 a newer as-built snapshot exists that this version does not read (use --allow-stale to run anyway).
+With --strict, rows whose CAD value is still pending also give exit 1.
+Logic and the field map live in px2_twin/core/drift.py.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from px2_twin.core.cad_import import load_snapshot
+from px2_twin.core.drift import compare, newer_unread_snapshots, read_cad, summarize
+from px2_twin.core.engine import load_preset
+from px2_twin.core.paths import PRESETS_DIR
+
+ORDER = {"drift": 0, "explained": 1, "pending": 2, "info": 3, "match": 4}
+
+
+def _fmt(v) -> str:
+    if isinstance(v, float):
+        return f"{v:g}"
+    if isinstance(v, (list, tuple)):
+        return "(" + ", ".join(_fmt(x) for x in v) + ")"
+    return str(v)
+
+
+def run(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="drift", description="PX2 drift detector: CAD vs twin parameters")
+    ap.add_argument("--preset", action="append", dest="presets", help="preset name (repeatable); default frozen_2026_11_29")
+    ap.add_argument("--all-presets", action="store_true", help="check every preset in data/presets")
+    ap.add_argument("--cad", default="2026-11-29_baseline", help="twin CadSnapshot to check beside the preset")
+    ap.add_argument("--snapshot-dir", help="folder holding the CAD readings (default data/cad_snapshots)")
+    ap.add_argument("--json", dest="json_out", help="write all rows to this JSON file")
+    ap.add_argument("--strict", action="store_true", help="pending CAD values also fail")
+    ap.add_argument("--allow-stale", action="store_true", help="run even if a newer as-built snapshot is unread")
+    ap.add_argument("--quiet", action="store_true", help="print only drift and explained rows")
+    args = ap.parse_args(argv)
+
+    sdir = Path(args.snapshot_dir) if args.snapshot_dir else None
+    unread = newer_unread_snapshots(sdir)
+    if unread and not args.allow_stale:
+        print(f"STALE: as-built snapshot(s) {unread} exist but this drift version reads only the 2026-11-30 snapshots. "
+              "Add a reader in px2_twin/core/drift.py, or rerun with --allow-stale.")
+        return 3
+
+    if args.all_presets:
+        presets = sorted(p.stem for p in PRESETS_DIR.glob("*.json"))
+    else:
+        presets = args.presets or ["frozen_2026_11_29"]
+    try:
+        readings = read_cad(sdir)
+        cad = load_snapshot(args.cad)
+        designs = {p: load_preset(p) for p in presets}
+    except (FileNotFoundError, KeyError) as exc:
+        print(f"error: {exc}")
+        return 2
+
+    worst = 0
+    report = {"readings": {k: {"value": r.value, "unit": r.unit, "source": r.source, "kind": r.kind, "note": r.note}
+                           for k, r in readings.items()},
+              "presets": {}}
+    for name, design in designs.items():
+        rows = compare(design, readings, cad)
+        counts = summarize(rows)
+        print(f"\n=== drift: preset {name} vs CAD (2026-11-30 snapshots + change log) | {counts}")
+        for r in sorted(rows, key=lambda r: (ORDER[r.status], r.field)):
+            if args.quiet and r.status not in ("drift", "explained"):
+                continue
+            unit = f" {r.unit}" if r.unit else ""
+            d = f"  delta {_fmt(r.delta)}" if r.delta not in (None, 0, 0.0) and r.status != "match" else ""
+            print(f"[{r.status.upper():9s}] {r.field:44s} twin {_fmt(r.twin)} | CAD {_fmt(r.cad)}{unit}{d}")
+            if r.status != "match" or not args.quiet:
+                print(f"{'':12s}source ({r.kind or '-'}): {r.source}")
+            if r.note and r.status != "match":
+                print(f"{'':12s}note: {r.note}")
+        bad = counts.get("drift", 0) + (counts.get("pending", 0) if args.strict else 0)
+        if bad:
+            worst = 1
+        report["presets"][name] = {"counts": counts, "rows": [r.__dict__ for r in rows]}
+    if args.json_out:
+        Path(args.json_out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.json_out).write_text(json.dumps(report, indent=1, default=str), encoding="utf-8")
+    print("\nRESULT:", "unexplained drift" if worst else "no unexplained drift")
+    return worst
+
+
+if __name__ == "__main__":
+    sys.exit(run())
