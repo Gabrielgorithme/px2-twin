@@ -73,10 +73,17 @@
    "to": "doing",
    "by": "TRIG",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T00:43:13+01:00",
+   "from": "doing",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
   }
  ],
  "branch": "task/TRIG-01",
  "by": "TRIG",
- "time": "2026-12-01T00:42:57+01:00",
+ "time": "2026-12-01T00:43:13+01:00",
  "note": ""
 }
