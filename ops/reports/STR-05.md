@@ -1,5 +1,5 @@
 # STR-05 Limb fatigue: how far past 1.0 % is defensible
-Branch task/STR-05, 4 commits on top of origin/main, 2026-11-30.
+Branch task/STR-05, 6 commits on top of origin/main (incl. one merge of origin/main), 2026-11-30.
 
 ## Result
 `docs/strings/fatigue.md` (study with sources) and `docs/strings/fatigue_calc.py` (reproduces every number; `--twin` adds the simulated demand).
@@ -51,3 +51,6 @@ Noticed and filed:
 - STR-01..04 and the string_opt map: use 1.0 % as the default. A >1.0 % alternative may use 1.2 % only if labelled "epoxy strips assumed (STR-05)".
 - `px2_twin/sims/string_opt/__init__.py` exists untracked in this clone. It was left by an earlier session for another STR task and is not part of STR-05.
 - The old wip note was moved to `ops/reports/_archive/`.
+
+## Session note (final session)
+- `origin/main` merged cleanly into the branch. `python -m pytest -q` passes (exit 0). The full suite took more than 10 min on WINDER: latch_contact tests take 108 s and 91 s each. Recorded with `event info`.
