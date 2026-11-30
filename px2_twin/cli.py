@@ -57,6 +57,15 @@ def main(argv: list[str] | None = None) -> int:
     p_sw.add_argument("--values", required=True, help="Comma-separated values")
     p_sw.add_argument("--set", action="append", dest="sets")
 
+    p_cy = sub.add_parser("cycle", help="Cycle timeline contract v1 (docs/core/cycle_contract.md)")
+    p_cy.add_argument("--preset", default="frozen_2026_11_29")
+    p_cy.add_argument("--cad", default="2026-11-29_baseline")
+    p_cy.add_argument("--set", action="append", dest="sets")
+    p_cy.add_argument("--u", type=float, help="Print one sample at cycle coordinate u in [0, 1]")
+    p_cy.add_argument("--n", type=int, default=241, help="Timeline samples uniform in u; 0 = every native sample")
+    p_cy.add_argument("--no-shapes", action="store_true", help="Leave limb and string polylines out")
+    p_cy.add_argument("--out", help="Write the timeline JSON to this path")
+
     p_df = sub.add_parser("diff-cad", help="Diff two CAD snapshot JSON files")
     p_df.add_argument("snap_a")
     p_df.add_argument("snap_b")
@@ -112,6 +121,32 @@ def main(argv: list[str] | None = None) -> int:
                 f"hand={s.get('max_hand_force_N', 0):.1f}N | "
                 f"latch={s.get('latch_captured')}/{s.get('latch_released')} | fails={r['fail_count']}"
             )
+        return 0
+
+    if args.cmd == "cycle":
+        from px2_twin.core.cycle_adapters import CycleModel
+
+        eng = TwinEngine()
+        design = apply_overrides(load_preset(args.preset), _parse_overrides(args.sets))
+        cad = load_snapshot(args.cad)
+        res = eng.run(design, cad=cad, preset_name=args.preset)
+        cm = CycleModel.from_result(res, cad=cad, engine=eng)
+        if args.u is not None:
+            print(cm.sample(args.u).model_dump_json(indent=2))
+            return 0
+        tl = cm.timeline(n=None if args.n == 0 else args.n, include_shapes=not args.no_shapes)
+        if args.out:
+            Path(args.out).write_text(tl.model_dump_json(), encoding="utf-8")
+        print(f"Cycle contract v{tl.contract_version} | preset={tl.preset_name} | cad={tl.cad_version} | "
+              f"{len(tl.samples)} samples")
+        for sg in tl.segments:
+            print(f"  u {sg.u0:.3f}-{sg.u1:.3f}  {sg.phase:12s} {sg.name:14s} {sg.coord_name} "
+                  f"{sg.coord_start:.3f} -> {sg.coord_end:.3f} {sg.coord_unit}  native={sg.n_native}"
+                  f"{'' if sg.simulated else '  NOT SIMULATED'}")
+        print("Seams (jumps where two sources meet):")
+        for sm in tl.seams:
+            print(f"  u {sm.u:.3f} {sm.between}: {sm.quantity} {sm.before:.3f} -> {sm.after:.3f} "
+                  f"(delta {sm.delta:+.3f} {sm.unit})")
         return 0
 
     if args.cmd == "diff-cad":
