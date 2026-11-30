@@ -8,7 +8,13 @@
    "--permission-prompts",
    "none",
    "--output-format",
-   "json"
+   "json",
+   "--disallowed-tools",
+   "mcp__claude_ai_Google_Drive",
+   "mcp__claude_ai_Microsoft_365",
+   "mcp__claude_ai_Superhuman_Mail",
+   "mcp__claude_ai_Claude_Docs",
+   "mcp__claude-in-chrome"
   ],
   "task_timeout_s": 10800,
   "audit_timeout_s": 7200,
@@ -20,7 +26,7 @@
    "fable": "claude-fable-5-2",
    "opus": "claude-opus-5-5"
   },
-  "default_model": "fable",
+  "default_model": "opus",
   "escalate_to": "fable"
  },
  "pcs": {
@@ -28,7 +34,8 @@
    "loops": [
     {
      "name": "SUP",
-     "role": "supervisor"
+     "role": "supervisor",
+     "model": "fable"
     },
     {
      "name": "CAD",
@@ -38,7 +45,8 @@
     {
      "name": "AUD-M",
      "role": "auditor",
-     "cad": true
+     "cad": true,
+     "model": "fable"
     }
    ]
   },
@@ -47,8 +55,7 @@
     {
      "name": "CORE",
      "role": "lane",
-     "lane": "CORE",
-     "model": "opus"
+     "lane": "CORE"
     },
     {
      "name": "TRIG",
@@ -68,12 +75,12 @@
     {
      "name": "VIS",
      "role": "lane",
-     "lane": "VIS",
-     "model": "opus"
+     "lane": "VIS"
     },
     {
      "name": "AUD-W",
-     "role": "auditor"
+     "role": "auditor",
+     "model": "fable"
     }
    ]
   }

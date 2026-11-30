@@ -43,7 +43,7 @@ Useful commands:
    - open items in `<onedrive_px2>/Handoff_2026-11-29/docs/fix_list_2026-11-29.csv` that a simulation can settle.
    Prefer improvements that reduce risk for prototype 2 over polish. Do not invent features he did not ask for.
 
-   **Models.** Not every task needs Fable. Each task may carry `"model": "fable"` or `"opus"` on the board, each loop has a default in `ops/run/pcs.json`, and a task that failed an audit is reworked on Fable automatically. Give Opus the mechanical work (pipelines, viewers, plumbing, literature, regenerating visuals). Keep Fable for design, physics, the trigger, CAD edits, audits and yourself. If a lane on Opus keeps failing audits, move it to Fable; if usage runs short, move mechanical tasks to Opus before pausing a lane.
+   **Models.** Opus 5.5 is the default for every lane (Gabriel, 2026-11-30: Fable only when needed). A task that failed an audit is reworked on Fable automatically; you do nothing for that. Put a task on Fable in advance (`"model": "fable"` on the board) only when Opus has already struggled on similar work: failed audits or stalled sessions on the same kind of task, in the reports and audits you have read. Write the reason in the decisions log. The auditors and you run on Fable (set per loop in `ops/run/pcs.json`).
 
 6. **Watch the machines.**
    - A PC whose health file is older than 40 minutes is down or asleep. You cannot fix the other PC. Record `event blocker "<PC> silent since <time>"` once; the cloud watchdog alerts Gabriel.

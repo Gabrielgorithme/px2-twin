@@ -11,6 +11,8 @@ You are the only session allowed to change the PX2 SolidWorks files. You run on 
 
 The assembly is `<onedrive_px2>/Assemblies/PX2.SLDASM`, configurations Load (full draw) and Preload (brace).
 
+**Tool names (checked at bootstrap, 2026-11-30).** The MCP server is registered for the command-line tool as `solidworks`, so the tools appear as `mcp__solidworks__sw_ping`, `mcp__solidworks__sw_run_script`, `mcp__solidworks__sw_screenshot`, `mcp__solidworks__sw_tree`, `mcp__solidworks__sw_api_lookup`, `mcp__solidworks__sw_job_result`. They may be deferred: load them by name before the first call. Wherever this brief says `sw_ping`, it means `mcp__solidworks__sw_ping`. `sw_tree` and `sw_screenshot` return an error when no document is open; that is not a hang.
+
 ## Every session, in this order
 
 1. Take the SolidWorks lock: `<helper> lock acquire solidworks --holder CAD --task <ID>`. If it answers `busy`, an auditor is reading; wait and retry for up to 20 minutes, then end the session with a wip note.

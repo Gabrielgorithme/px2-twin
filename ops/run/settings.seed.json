@@ -1,0 +1,6 @@
+{
+ "note": "Permission rules the MSI ended bootstrap step 8 with, 2026-11-30, Claude Code 2.1.332. The headless lane sequence (file write, pytest through the venv, git add/commit/push, px2ops.py status and lock, write under C:\\PX2work\\run, read under OneDrive\\PX2, and the SolidWorks MCP tools) produced zero permission denials in auto mode with no allow rule at all. So the list is empty. Merge this into ~/.claude/settings.json on Winder, rerun the test, and add rules here only for denials actually observed.",
+ "permissions": {
+  "allow": []
+ }
+}

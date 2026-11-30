@@ -175,11 +175,11 @@ The supervisor does no lane work. It reads the North Star every tick, because it
 
 ## 10. Models and usage limits
 
-- Two tiers (Gabriel, 2026-11-30: not every task needs Fable). Fable 5.2 for the supervisor, the auditors and the work that designs or does physics (TRIG, STR, BAL, CAD). Opus 5.5 for mechanical work: the VIS and CORE loops by default.
-- The tier is chosen per task (`"model"` on the board), else per loop (`ops/run/pcs.json`), else the default. A task that has failed an audit is reworked on Fable. The supervisor may change any of these.
+- Two tiers (Gabriel, 2026-11-30: lane workers use Opus by default, Fable only when needed). Opus 5.5 is the default for every lane. Fable 5.2 runs the supervisor and the auditors.
+- The tier is chosen per task (`"model"` on the board), else per loop (`ops/run/pcs.json`), else the default (`opus`). A task that has failed an audit is reworked on Fable automatically. The supervisor puts a task on Fable in advance only when Opus has already struggled on similar work.
 - At a usage limit a headless run fails. The loop sleeps 15 min and retries, so work resumes by itself when the limit resets.
-- Several Fable sessions in parallel will reach the limit sooner than one. If that happens early in the night, the supervisor pauses the lowest-priority lanes first (VIS, then BAL).
-- Budget known on 2026-11-30 at 19:23: Max plan, Fable allowance 5 % used, weekly allowance 43 % used, the weekly one resetting on 1 December. So the first night starts with all lanes on Fable. How fast seven parallel lanes consume it is not known; the first hour of the run measures it, and the supervisor records the reading in `ops/health/usage.md`.
+- If a limit is reached early in the night, the supervisor pauses the lowest-priority lanes first (VIS, then BAL).
+- Budget known on 2026-11-30 at 19:23: Max plan, Fable allowance 5 % used, weekly allowance 43 % used, the weekly one resetting on 1 December. The first night starts with the lanes on Opus and the supervisor and auditors on Fable. How fast seven parallel loops consume it is not known; the first hour of the run measures it, and the supervisor records the reading in `ops/health/usage.md`.
 
 ## 11. Failure runbook
 

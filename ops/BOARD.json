@@ -303,8 +303,7 @@
     "existing sims map onto it without changing their results",
     "VIS and BAL lanes have reviewed the draft (their notes are in the report)"
    ],
-   "notes": "This is the interface between the simulations and the 3D viewer. Publish a draft early so VIS-01 and BAL-03 can start against it.",
-   "model": "fable"
+   "notes": "This is the interface between the simulations and the 3D viewer. Publish a draft early so VIS-01 and BAL-03 can start against it."
   },
   {
    "id": "CORE-05",
