@@ -1,0 +1,204 @@
+From 965c061fdd8b38eb729ef1daac7545f941dd0679 Mon Sep 17 00:00:00 2001
+From: trigger-agent <a@b>
+Date: Mon, 30 Nov 2026 11:09:04 +0100
+Subject: [PATCH] latch_audit: layer support, windowed corners, tooth-dia
+ metric, refined convergence (for reviewer)
+
+---
+ tools/latch_audit.py | 102 +++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 94 insertions(+), 8 deletions(-)
+
+diff --git a/tools/latch_audit.py b/tools/latch_audit.py
+index 75bfe50..d038b5e 100644
+--- a/tools/latch_audit.py
++++ b/tools/latch_audit.py
+@@ -6,6 +6,18 @@ Usage (from DigitalTwin/):
+ 
+ Read-only on the repo: writes only into --out. Clears the engine cache between tolerance runs
+ (latch_contact caches on the profile_spec_file NAME, not its contents).
++
++2026-11-30 additions (trigger agent, separate change for the reviewer to accept or reject; every original output
++key keeps its meaning):
++  * Layers: when latch_contact outputs `sear_vs_nut_rings_rel_B` (a forked sear whose cheeks sit outside the nut's y
++    band), the nut-sear contact metrics, the as-machined neighbour overlap between nut and sear, and the nut-sear
++    zoom render use those rings instead of the full sear outline. Single-layer designs are unchanged.
++  * `*_nearest_convex_corner_windowed_mm`: corner = convex turn >= 30 deg within 0.25 mm of boundary (same rule as
++    the twin's latch_corner_contact). The original vertex test misses discretised edge breaks and small radii.
++  * `*_tooth_dia_near_contact_mm`: largest inscribed circle whose edge passes within 0.5 mm of the contact. The
++    original `*_inscribed_dia_r0.5_mm` caps at 1.0 mm by construction (centres within 0.5 mm of a boundary point).
++  * Tolerance sweep: `converged_refined` re-runs at half travel step AND half trigger step and accepts a break
++    angle inside the coarse interval (break - step, break]. `converged` is unchanged.
+ """
+ 
+ from __future__ import annotations
+@@ -19,7 +31,7 @@ import tempfile
+ from pathlib import Path
+ 
+ import numpy as np
+-from shapely.geometry import Point, Polygon
++from shapely.geometry import MultiPolygon, Point, Polygon
+ 
+ from px2_twin.core.cad_import import load_snapshot
+ from px2_twin.core.engine import TwinEngine, load_preset
+@@ -37,6 +49,8 @@ def place(piv, poly, deg_n):
+ 
+ def bodies(lc, f):
+     out = {"nut": Polygon(place(lc["nut_pivot_B"], lc["nut_poly_rel_B"], f["nut_deg"]))}
++    if f["sear_deg"] is not None and lc.get("sear_vs_nut_rings_rel_B"):
++        out["sear@nut"] = MultiPolygon([Polygon(place(lc["sear_pivot_B"], r, f["sear_deg"])) for r in lc["sear_vs_nut_rings_rel_B"]])
+     if f["sear_deg"] is not None:
+         out["sear"] = Polygon(place(lc["sear_pivot_B"], lc["sear_poly_rel_B"], f["sear_deg"]))
+     if f["trigger_deg"] is not None:
+@@ -74,6 +88,45 @@ def corners(poly: Polygon, min_turn_deg: float = 30.0):
+     return res
+ 
+ 
++def windowed_convex_corners(poly, turn_deg: float = 30.0, window: float = 0.25):
++    """Convex corner points: boundary stretches that turn >= turn_deg (convex) within `window` mm of arc length."""
++    polys = list(poly.geoms) if poly.geom_type == "MultiPolygon" else [poly]
++    out = []
++    for P in polys:
++        pts = np.asarray(P.exterior.coords)[:-1]
++        if not P.exterior.is_ccw:
++            pts = pts[::-1]
++        v1 = pts - np.roll(pts, 1, axis=0)
++        v2 = np.roll(pts, -1, axis=0) - pts
++        turn = np.degrees(np.arctan2(v1[:, 0] * v2[:, 1] - v1[:, 1] * v2[:, 0], np.sum(v1 * v2, axis=1)))
++        seg = np.hypot(v2[:, 0], v2[:, 1])
++        s_arc = np.concatenate([[0.0], np.cumsum(seg)[:-1]])
++        per = float(np.sum(seg))
++        for i in range(len(pts)):
++            if turn[i] <= 0:
++                continue
++            d = np.abs(s_arc - s_arc[i])
++            d = np.minimum(d, per - d)
++            if float(np.sum(turn[d <= window / 2 + 1e-12])) >= turn_deg:
++                out.append((float(pts[i, 0]), float(pts[i, 1])))
++    return out
++
++
++def tooth_dia_near_contact(poly, c, reach: float = 0.5, search: float = 3.0, n: int = 61) -> float:
++    """Largest inscribed circle (diameter) whose edge passes within `reach` of contact c."""
++    best = 0.0
++    bnd = poly.boundary
++    for x in np.linspace(c[0] - search, c[0] + search, n):
++        for z in np.linspace(c[1] - search, c[1] + search, n):
++            p = Point(x, z)
++            if not poly.contains(p):
++                continue
++            r = bnd.distance(p)
++            if math.hypot(x - c[0], z - c[1]) <= r + reach:
++                best = max(best, 2.0 * r)
++    return best
++
++
+ def local_inscribed_diameter(poly: Polygon, c, radius: float) -> float:
+     """Largest inscribed-circle diameter of the body among points within `radius` of contact c."""
+     best = 0.0
+@@ -81,7 +134,7 @@ def local_inscribed_diameter(poly: Polygon, c, radius: float) -> float:
+         for z in np.linspace(c[1] - radius, c[1] + radius, 41):
+             p = Point(x, z)
+             if math.hypot(x - c[0], z - c[1]) <= radius and poly.contains(p):
+-                best = max(best, 2.0 * poly.exterior.distance(p))
++                best = max(best, 2.0 * poly.boundary.distance(p))
+     return best
+ 
+ 
+@@ -94,8 +147,15 @@ def contact_metrics(lc, f):
+             continue
+         m = {"contact_B": c}
+         for nm in pair:
+-            P = b[nm]
+-            conv = [k for k in corners(P) if k[3]]
++            P = b["sear@nut"] if (nm == "sear" and key == "contact_ns_B" and "sear@nut" in b) else b[nm]
++            if P.geom_type == "MultiPolygon":
++                conv = [k for g in P.geoms for k in corners(g) if k[3]]
++            else:
++                conv = [k for k in corners(P) if k[3]]
++            wc = windowed_convex_corners(P)
++            if wc:
++                m[f"{nm}_nearest_convex_corner_windowed_mm"] = round(min(math.dist(q, c) for q in wc), 3)
++            m[f"{nm}_tooth_dia_near_contact_mm"] = round(tooth_dia_near_contact(P, c), 3)
+             if conv:
+                 k = min(conv, key=lambda k: math.dist((k[0], k[1]), c))
+                 m[f"{nm}_nearest_convex_corner_mm"] = round(math.dist((k[0], k[1]), c), 3)
+@@ -112,14 +172,22 @@ def as_machined_delta(lc, f, tool_r: float, edge_break: float):
+     near = [Point(*f[k]).buffer(1.5) for k in ("contact_ns_B", "contact_st_B") if f.get(k)]
+     res = {}
+     for nm, P in b.items():
++        if nm == "sear@nut":
++            continue
+         added = P.buffer(tool_r, join_style=1).buffer(-tool_r, join_style=1).difference(P)
+         removed = P.difference(P.buffer(-edge_break, join_style=1).buffer(edge_break, join_style=1))
+         a_add = sum(added.intersection(z).area for z in near)
+         a_rem = sum(removed.intersection(z).area for z in near)
+         clash = 0.0
+         for on, O in b.items():
+-            if on != nm:
+-                clash += added.intersection(O).area
++            if on == nm or on == "sear@nut":
++                continue
++            # layered parts: the nut only meets the sear's rings seen by the nut
++            if "sear@nut" in b and {nm, on} == {"nut", "sear"}:
++                O = b["sear@nut"] if on == "sear" else O
++                if nm == "sear":
++                    continue
++            clash += added.intersection(O).area
+         res[nm] = {"added_near_contacts_mm2": round(a_add, 4), "removed_near_contacts_mm2": round(a_rem, 4),
+                    "inside_corner_fill_overlaps_neighbour_mm2": round(clash, 4)}
+     return res
+@@ -149,6 +217,12 @@ def render(lc, out_dir: Path, tag: str):
+                     ax.add_patch(MP([(x + 5.24, z) for x, z in loop["pts"]], closed=True, fill=False, ec="0.6", lw=0.6))
+                 ax.add_patch(plt.Circle(f["string_B"], 1.5, fc="y", ec="k"))
+             for bn, P in b.items():
++                if bn == "sear@nut":
++                    continue
++                if bn == "sear" and vn == "contact_ns_B" and "sear@nut" in b:
++                    for g in b["sear@nut"].geoms:
++                        ax.add_patch(MP(list(g.exterior.coords), closed=True, fc=colors["sear"], ec="k", lw=0.7, alpha=0.75))
++                    continue
+                 ax.add_patch(MP(list(P.exterior.coords), closed=True, fc=colors[bn], ec="k", lw=0.7, alpha=0.75))
+             for k in ("contact_ns_B", "contact_st_B"):
+                 if f.get(k):
+@@ -206,15 +280,24 @@ def tolerance_sweep(eng, cad, design, lc0, steps=(0.05, 0.10, 0.15), stops=(-1.0
+             p = os.path.join(tmp, f"case_{len(rows)}.json")
+             Path(p).write_text(json.dumps(sp))
+             res_by_step = []
+-            for step in (design.solver.latch_travel_step_mm, design.solver.latch_travel_step_mm / 2):
++            tstep = float(getattr(design.solver, "latch_trigger_step_deg", 0.25))
++            for step, tst in ((design.solver.latch_travel_step_mm, tstep), (design.solver.latch_travel_step_mm / 2, tstep),
++                              (design.solver.latch_travel_step_mm / 2, tstep / 2)):
+                 dd = design.model_copy(deep=True)
+                 dd.latch.profile_spec_file = p
+                 dd.solver.latch_travel_step_mm = step
++                if hasattr(dd.solver, "latch_trigger_step_deg"):
++                    dd.solver.latch_trigger_step_deg = tst
++                if hasattr(dd.solver, "latch_convergence_check"):
++                    dd.solver.latch_convergence_check = False
+                 stop[0] = st
+                 eng.clear_cache()
+                 lc = eng.run(dd, cad=cad, targets=["latch_contact"]).sims["latch_contact"]
+                 res_by_step.append(lc)
+-            a, b = res_by_step
++            a, b, c3 = res_by_step
++            ba, bc = a["sear_break_deg"], c3["sear_break_deg"]
++            refined = (a["captured"] == c3["captured"] and a["released"] == c3["released"]
++                       and ((ba is None and bc is None) or (ba is not None and bc is not None and ba - tstep - 1e-9 < bc <= ba + 1e-9)))
+             kf = key_frames(a)
+             cm = contact_metrics(a, kf["latched"]) if a["captured"] and "latched" in kf else {}
+             rows.append({
+@@ -222,8 +305,11 @@ def tolerance_sweep(eng, cad, design, lc0, steps=(0.05, 0.10, 0.15), stops=(-1.0
+                 "break_deg": a["sear_break_deg"], "neutral_deg": a["trigger_neutral_angle_deg"],
+                 "pull_N": a["peak_trigger_pull_N"], "N_ns": a["latched_N_ns_N"], "N_st": a["latched_N_st_N"],
+                 "converged": (a["captured"] == b["captured"] and a["sear_break_deg"] == b["sear_break_deg"]),
++                "converged_refined": refined,
+                 "ns_edge_mm": cm.get("contact_ns_B", {}).get("sear_nearest_convex_corner_mm"),
+                 "st_edge_mm": cm.get("contact_st_B", {}).get("sear_nearest_convex_corner_mm"),
++                "ns_edge_windowed_mm": min([v for k, v in cm.get("contact_ns_B", {}).items() if k.endswith("corner_windowed_mm")] or [None], key=lambda v: 1e9 if v is None else v),
++                "st_edge_windowed_mm": min([v for k, v in cm.get("contact_st_B", {}).items() if k.endswith("corner_windowed_mm")] or [None], key=lambda v: 1e9 if v is None else v),
+             })
+             print(rows[-1], flush=True)
+     finally:
+-- 
+2.43.0
+

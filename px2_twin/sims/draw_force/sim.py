@@ -1,0 +1,571 @@
+"""Draw-force plugin: large-deflection limb elastica + LeftCam pitch curves + strings (Frame B)."""
+
+from __future__ import annotations
+
+import math
+import warnings
+
+import numpy as np
+from scipy.optimize import fsolve
+
+from px2_twin.core.registry import SimModule
+from px2_twin.core.schema import CadSnapshot, CamGeometry, CheckResult, DesignSpec
+from px2_twin.sims.draw_force.schema import BraceState, DrawForceOutput, DrawPoint
+
+
+def _arc(c: tuple[float, float], r: float, a0_deg: float, a1_deg: float, step: float = 0.05) -> np.ndarray:
+    arc_len = abs(math.radians(a1_deg - a0_deg)) * r
+    n = max(2, int(arc_len / step))
+    a = np.radians(np.linspace(a0_deg, a1_deg, n))
+    return np.c_[c[0] + r * np.cos(a), c[1] + r * np.sin(a)]
+
+
+def _build_cam_polylines(cam: CamGeometry, step: float = 0.05):
+    # Primary: R33 arc + flat + R6 corner
+    a1 = cam.primary_arcs[0]
+    a2 = cam.primary_arcs[1]
+    fl = cam.primary_flat
+    seg1 = _arc(a1.center, a1.radius, a1.a0_deg, a1.a1_deg, step)
+    flat_len = math.hypot(fl.p1[0] - fl.p0[0], fl.p1[1] - fl.p0[1])
+    nf = max(2, int(flat_len / step))
+    seg2 = np.c_[np.linspace(fl.p0[0], fl.p1[0], nf), np.linspace(fl.p0[1], fl.p1[1], nf)]
+    seg3 = _arc(a2.center, a2.radius, a2.a0_deg, a2.a1_deg, step)
+    p1 = np.vstack([seg1, seg2[1:], seg3[1:]])
+
+    # Secondary: R8 corner + R28 eccentric arc
+    s1 = cam.secondary_arcs[0]
+    s2 = cam.secondary_arcs[1]
+    b1 = _arc(s1.center, s1.radius, s1.a0_deg, s1.a1_deg, step)
+    b2 = _arc(s2.center, s2.radius, s2.a0_deg, s2.a1_deg, step)
+    p2 = np.vstack([b1, b2[1:]])
+
+    def _prep(pts: np.ndarray):
+        d = np.diff(pts, axis=0)
+        lens = np.hypot(d[:, 0], d[:, 1])
+        s_cum = np.r_[0.0, np.cumsum(lens)]
+        tau = -d / lens[:, None]
+        return pts, s_cum, tau
+
+    return _prep(p1), _prep(p2)
+
+
+def _tangent_from_point_cam(p_cam: np.ndarray, s_cum: np.ndarray, tau_cam: np.ndarray, q_cam: np.ndarray):
+    stride = 16
+    if len(tau_cam) > stride * 4:
+        pc = p_cam[:-1:stride]
+        tc = tau_cam[::stride]
+        vc = pc - q_cam
+        vnc = vc / np.hypot(vc[:, 0], vc[:, 1])[:, None]
+        crc = vnc[:, 0] * tc[:, 1] - vnc[:, 1] * tc[:, 0]
+        okc = np.where((np.sign(crc[:-1]) != np.sign(crc[1:])) & ((vnc * tc).sum(1)[:-1] > 0.85))[0]
+        if len(okc) > 0:
+            ic = int(okc[-1])
+            lo = max(0, ic * stride - 4)
+            hi = min(len(tau_cam), (ic + 1) * stride + 5)
+            v = p_cam[lo:hi] - q_cam
+            vn = v / np.hypot(v[:, 0], v[:, 1])[:, None]
+            t_sub = tau_cam[lo:hi]
+            cr = vn[:, 0] * t_sub[:, 1] - vn[:, 1] * t_sub[:, 0]
+            ok = np.where((np.sign(cr[:-1]) != np.sign(cr[1:])) & ((vn * t_sub).sum(1)[:-1] > 0.9))[0]
+            if len(ok) > 0:
+                j = int(ok[-1])
+                i = lo + j
+                f = cr[j] / (cr[j] - cr[j + 1])
+                t = p_cam[i] + f * (p_cam[i + 1] - p_cam[i])
+                s_wrap = s_cum[i] + f * (s_cum[i + 1] - s_cum[i])
+                diff = q_cam - t
+                dist = float(math.hypot(float(diff[0]), float(diff[1])))
+                return i, dist, float(s_wrap), diff / dist, t
+
+    v = p_cam[:-1] - q_cam
+    vn = v / np.hypot(v[:, 0], v[:, 1])[:, None]
+    cr = vn[:, 0] * tau_cam[:, 1] - vn[:, 1] * tau_cam[:, 0]
+    ok = np.where((np.sign(cr[:-1]) != np.sign(cr[1:])) & ((vn * tau_cam).sum(1)[:-1] > 0.9))[0]
+    if len(ok) == 0:
+        return None
+    i = int(ok[-1])
+    f = cr[i] / (cr[i] - cr[i + 1])
+    t = p_cam[i] + f * (p_cam[i + 1] - p_cam[i])
+    s_wrap = s_cum[i] + f * (s_cum[i + 1] - s_cum[i])
+    diff = q_cam - t
+    dist = float(math.hypot(float(diff[0]), float(diff[1])))
+    return i, dist, float(s_wrap), diff / dist, t
+
+
+def _tangent_from_dir_cam(p_cam: np.ndarray, s_cum: np.ndarray, tau_cam: np.ndarray, udir_cam: np.ndarray):
+    cr = udir_cam[0] * tau_cam[:, 1] - udir_cam[1] * tau_cam[:, 0]
+    ok = np.where((np.sign(cr[:-1]) != np.sign(cr[1:])) & ((tau_cam @ udir_cam)[:-1] > 0.9))[0]
+    if len(ok) == 0:
+        return None
+    i = int(ok[-1])
+    f = cr[i] / (cr[i] - cr[i + 1])
+    t = p_cam[i] + f * (p_cam[i + 1] - p_cam[i])
+    s_wrap = s_cum[i] + f * (s_cum[i + 1] - s_cum[i])
+    return i, float(s_wrap), t
+
+
+def _primary_wrap(
+    p1: np.ndarray,
+    s1: np.ndarray,
+    tau1: np.ndarray,
+    pin_y: float,
+    pin_r: float,
+    axle: np.ndarray,
+    phi_deg: float,
+    pin_x: float | None,
+):
+    rad = math.radians(phi_deg)
+    c, s = math.cos(rad), math.sin(rad)
+    if pin_x is None:
+        udir_cam = np.array([s, c], dtype=float)  # world (0, 1) rotated by -phi
+        hit = _tangent_from_dir_cam(p1, s1, tau1, udir_cam)
+        if hit is None:
+            raise ValueError("Brace primary tangent not found")
+        _, s_wrap, t_cam = hit
+        t = np.array([axle[0] + t_cam[0] * c - t_cam[1] * s, axle[1] + t_cam[0] * s + t_cam[1] * c])
+        return dict(L=float(t[1] + s_wrap), u=np.array([0.0, -1.0]), t=t, brace_x=float(t[0]))
+
+    pc = np.array([pin_x, pin_y], dtype=float)
+    u = np.array([-1.0, 0.0], dtype=float)
+    span = 0.0
+    s_wrap = 0.0
+    t = np.zeros(2)
+    for _ in range(6):
+        w = -u
+        q = pc + pin_r * np.array([-w[1], w[0]])
+        dx = float(q[0] - axle[0])
+        dy = float(q[1] - axle[1])
+        q_cam = np.array([dx * c + dy * s, -dx * s + dy * c], dtype=float)
+        hit = _tangent_from_point_cam(p1, s1, tau1, q_cam)
+        if hit is None:
+            raise ValueError("Primary tangent not found")
+        _, span, s_wrap, u_cam, t_cam = hit
+        u = np.array([u_cam[0] * c - u_cam[1] * s, u_cam[0] * s + u_cam[1] * c], dtype=float)
+        t = np.array([axle[0] + t_cam[0] * c - t_cam[1] * s, axle[1] + t_cam[0] * s + t_cam[1] * c], dtype=float)
+    beta = math.acos(float(np.clip(-u[1], -1.0, 1.0)))
+    return dict(L=float(pin_y + pin_r * beta + span + s_wrap), u=u, t=t, span=span)
+
+
+def _secondary_wrap(
+    p2: np.ndarray,
+    s2: np.ndarray,
+    tau2: np.ndarray,
+    post: np.ndarray,
+    axle: np.ndarray,
+    phi_deg: float,
+):
+    rad = math.radians(phi_deg)
+    c, s = math.cos(rad), math.sin(rad)
+    dx = float(post[0] - axle[0])
+    dy = float(post[1] - axle[1])
+    post_cam = np.array([dx * c + dy * s, -dx * s + dy * c], dtype=float)
+    hit = _tangent_from_point_cam(p2, s2, tau2, post_cam)
+    if hit is None:
+        raise ValueError("Secondary tangent not found")
+    _, span, s_wrap, u_cam, t_cam = hit
+    u = np.array([u_cam[0] * c - u_cam[1] * s, u_cam[0] * s + u_cam[1] * c], dtype=float)
+    t = np.array([axle[0] + t_cam[0] * c - t_cam[1] * s, axle[1] + t_cam[0] * s + t_cam[1] * c], dtype=float)
+    return dict(L=float(span + s_wrap), u=u, t=t, span=span)
+
+
+def _lever_arm(axle: np.ndarray, t: np.ndarray, u: np.ndarray) -> float:
+    r = t - axle
+    return float(r[0] * u[1] - r[1] * u[0])
+
+
+def _compute_I(width: float, thickness: float, mode: str) -> float:
+    i_25 = 20.0 * 5.0**3 / 12.0 + math.pi * 5.0**4 / 64.0
+    if mode == "scaled_25mm":
+        return i_25 * (width / 25.0) * (thickness / 5.0) ** 3
+    if mode == "stadium":
+        flat = max(0.0, width - thickness)
+        return flat * thickness**3 / 12.0 + math.pi * thickness**4 / 64.0
+    if mode == "rectangular":
+        return width * thickness**3 / 12.0
+    raise ValueError(f"Unknown limb section_mode: {mode}")
+
+
+class DrawForceSim(SimModule):
+    name = "draw_force"
+    label = "Limbs, Cams & Strings (XY)"
+    plane = "XY"
+    version = "1.0.0"
+    requires = []
+    design_sections = ("limbs_strings", "limits", "solver")
+    OutputModel = DrawForceOutput
+
+    def design_cache_slice(self, design_dict: dict) -> dict:
+        sv = design_dict.get("solver", {})
+        return {
+            "limbs_strings": design_dict["limbs_strings"],
+            "limits": design_dict["limits"],
+            "solver": {
+                "draw_step_mm": sv.get("draw_step_mm", 0.5),
+                "elastica_rk4_steps": sv.get("elastica_rk4_steps", 60),
+                "cam_polyline_step_mm": sv.get("cam_polyline_step_mm", 0.025),
+            },
+        }
+
+    def run(
+        self,
+        design: DesignSpec,
+        cad: CadSnapshot,
+        upstream: dict,
+    ) -> tuple[DrawForceOutput, list[CheckResult]]:
+        warnings.filterwarnings("ignore")
+        ls = design.limbs_strings
+        sv = design.solver
+        limb_cad = cad.limb
+        (p1, s1, tau1), (p2, s2, tau2) = _build_cam_polylines(cad.cam, step=sv.cam_polyline_step_mm)
+
+        e_mpa = ls.E_GPa * 1000.0
+        i_single = _compute_I(ls.limb_width_mm, ls.limb_thickness_mm, ls.section_mode)
+        nl = ls.limbs_per_cam
+        ei = nl * e_mpa * i_single
+
+        # Reference EI (25x5 E=40 GPa) for scaling initial guesses
+        i_ref = _compute_I(25.0, 5.0, "scaled_25mm")
+        ei_ref = 2.0 * 40000.0 * i_ref
+        ei_scale = ei / ei_ref
+
+        clamp = np.array(limb_cad.clamp_B, dtype=float)
+        th0 = math.radians(limb_cad.clamp_angle_deg)
+        lfree = limb_cad.free_length_mm
+        ax_off = np.array(limb_cad.axle_offset_local, dtype=float)
+        pin_y = cad.hook_pin_y_B
+        pin_r = cad.hook_pin_r_mm
+        rk_n = max(20, int(sv.elastica_rk4_steps))
+        rk_h = lfree / rk_n
+        inv_ei = 1.0 / ei
+
+        def shoot_limb(m0: float, f_vec: np.ndarray, record: bool = False):
+            fx_v = float(f_vec[0])
+            fy_v = float(f_vec[1])
+            x, y, th, m = float(clamp[0]), float(clamp[1]), th0, float(m0)
+            h = rk_h
+            if record:
+                xs = np.empty(rk_n + 1, dtype=float)
+                ys = np.empty(rk_n + 1, dtype=float)
+                ths = np.empty(rk_n + 1, dtype=float)
+                ms = np.empty(rk_n + 1, dtype=float)
+                xs[0], ys[0], ths[0], ms[0] = x, y, th, m
+            for idx in range(rk_n):
+                c1, s1_ = math.cos(th), math.sin(th)
+                k1x, k1y, k1t, k1m = c1, s1_, m * inv_ei, -(c1 * fy_v - s1_ * fx_v)
+                th2, m2 = th + 0.5 * h * k1t, m + 0.5 * h * k1m
+                c2, s2_ = math.cos(th2), math.sin(th2)
+                k2x, k2y, k2t, k2m = c2, s2_, m2 * inv_ei, -(c2 * fy_v - s2_ * fx_v)
+                th3, m3 = th + 0.5 * h * k2t, m + 0.5 * h * k2m
+                c3, s3_ = math.cos(th3), math.sin(th3)
+                k3x, k3y, k3t, k3m = c3, s3_, m3 * inv_ei, -(c3 * fy_v - s3_ * fx_v)
+                th4, m4 = th + h * k3t, m + h * k3m
+                c4, s4_ = math.cos(th4), math.sin(th4)
+                k4x, k4y, k4t, k4m = c4, s4_, m4 * inv_ei, -(c4 * fy_v - s4_ * fx_v)
+                x += (h / 6.0) * (k1x + 2.0 * k2x + 2.0 * k3x + k4x)
+                y += (h / 6.0) * (k1y + 2.0 * k2y + 2.0 * k3y + k4y)
+                th += (h / 6.0) * (k1t + 2.0 * k2t + 2.0 * k3t + k4t)
+                m += (h / 6.0) * (k1m + 2.0 * k2m + 2.0 * k3m + k4m)
+                if record:
+                    xs[idx + 1] = x
+                    ys[idx + 1] = y
+                    ths[idx + 1] = th
+                    ms[idx + 1] = m
+
+            c_end, s_end = math.cos(th), math.sin(th)
+            t_vec = np.array([c_end, s_end])
+            n_vec = np.array([-s_end, c_end])
+            tip_xy = np.array([x, y])
+            axle = tip_xy + ax_off[0] * t_vec + ax_off[1] * n_vec
+            r = axle - tip_xy
+            m_res = m - (r[0] * fy_v - r[1] * fx_v)
+            if record:
+                s_arr = np.linspace(0.0, lfree, rk_n + 1)
+                return axle, float(m_res), (s_arr, xs, ys, ths, ms)
+            return axle, float(m_res), None
+
+        load_axle = np.array(cad.load_pose.axle_B, dtype=float)
+        load_phi = cad.load_pose.phi_deg
+        load_pin_x = cad.load_pose.pin_x_B if cad.load_pose.pin_x_B is not None else -182.143
+        post0 = np.array(cad.secondary_post_B, dtype=float)
+        post_tgt = np.array(ls.secondary_post_B, dtype=float)
+
+        lp0 = _primary_wrap(p1, s1, tau1, pin_y, pin_r, load_axle, load_phi, load_pin_x)["L"]
+        ls0 = _secondary_wrap(p2, s2, tau2, post0, load_axle, load_phi)["L"]
+        lp_tgt = lp0 + ls.delta_Lp_mm
+        ls_tgt = ls0 + ls.delta_Ls_mm
+
+        def eqs(x_vec, pin_x: float | None, lp: float, ls_len: float, post: np.ndarray):
+            m0, fx, fy, phi, tp = x_vec
+            f_vec = np.array([fx, fy], dtype=float)
+            axle, mres, _ = shoot_limb(m0, f_vec)
+            try:
+                pr = _primary_wrap(p1, s1, tau1, pin_y, pin_r, axle, phi, pin_x)
+                sc = _secondary_wrap(p2, s2, tau2, post, axle, phi)
+            except Exception:
+                return [1e3] * 5
+            dp = _lever_arm(axle, pr["t"], pr["u"])
+            ds = _lever_arm(axle, sc["t"], sc["u"])
+            if abs(ds) < 1e-9:
+                return [1e3] * 5
+            ts = -tp * dp / ds
+            fs = tp * pr["u"] + ts * sc["u"]
+            return [mres / 1e3, fx - fs[0], fy - fs[1], pr["L"] - lp, sc["L"] - ls_len]
+
+        def eval_state(x_vec, pin_x: float | None, post: np.ndarray) -> dict:
+            m0, fx, fy, phi, tp = x_vec
+            f_vec = np.array([fx, fy], dtype=float)
+            axle, _, traj = shoot_limb(m0, f_vec, record=True)
+            s_arr, xs_arr, ys_arr, ths_arr, m_arr = traj
+            pr = _primary_wrap(p1, s1, tau1, pin_y, pin_r, axle, phi, pin_x)
+            sc = _secondary_wrap(p2, s2, tau2, post, axle, phi)
+            dp = _lever_arm(axle, pr["t"], pr["u"])
+            ds = _lever_arm(axle, sc["t"], sc["u"])
+            ts = -tp * dp / ds
+            hook = 2.0 * tp * (-float(pr["u"][0])) if pin_x is not None else 0.0
+            sig = float(np.abs(m_arr).max() / nl * (ls.limb_thickness_mm / 2.0) / i_single)
+            strain_pct = sig / e_mpa * 100.0
+            u_j = float(np.trapezoid(m_arr**2 / (2.0 * ei), s_arr) * 2.0 / 1000.0)
+            idx_samp = np.unique(np.round(np.linspace(0, len(s_arr) - 1, 31)).astype(int))
+            limb_xy = [[round(float(xs_arr[k]), 2), round(float(ys_arr[k]), 2)] for k in idx_samp]
+            return dict(
+                axle=axle,
+                phi=float(phi),
+                tp=float(tp),
+                ts=float(ts),
+                fx=float(fx),
+                fy=float(fy),
+                hook=float(hook),
+                dp=float(dp),
+                ds=float(ds),
+                sigma=sig,
+                strain_pct=strain_pct,
+                U=u_j,
+                tip=math.degrees(float(ths_arr[-1])),
+                primary=pr,
+                secondary=sc,
+                limb_xy=limb_xy,
+            )
+
+        # 1. Solve Load point + continuation to target (delta_Lp, delta_Ls, secondary_post_B)
+        tp0 = 300.0 * ei_scale
+        f0 = tp0 * (np.array([-0.9975, -0.0701]) + 1.325 * np.array([-0.933, -0.3598]))
+        r0 = load_axle - clamp
+        x_cur = np.array([r0[0] * f0[1] - r0[1] * f0[0], f0[0], f0[1], load_phi, tp0], dtype=float)
+        x_cur = fsolve(eqs, x_cur, args=(load_pin_x, lp0, ls0, post0))
+        n_cont = 1 if (abs(ls.delta_Lp_mm) < 1e-6 and abs(ls.delta_Ls_mm) < 1e-6 and np.allclose(post0, post_tgt)) else 6
+        for k in range(1, n_cont + 1):
+            frac = k / n_cont
+            lp_k = lp0 + ls.delta_Lp_mm * frac
+            ls_k = ls0 + ls.delta_Ls_mm * frac
+            post_k = post0 + (post_tgt - post0) * frac
+            x_cur = fsolve(eqs, x_cur, args=(load_pin_x, lp_k, ls_k, post_k))
+
+        # 2. Solve brace state (pin_x=None) with continuation from Preload pose
+        pre_axle = np.array(cad.preload_pose.axle_B, dtype=float)
+        pre_phi = cad.preload_pose.phi_deg
+        xb = None
+        for tp_guess in (20.0, 50.0, 100.0, 200.0, 400.0):
+            tp_g = tp_guess * ei_scale
+            fb = tp_g * (np.array([0.0, -1.0]) + 1.6 * np.array([-0.7277, -0.6859]))
+            rb = pre_axle - clamp
+            x0_b = np.array([rb[0] * fb[1] - rb[1] * fb[0], fb[0], fb[1], pre_phi, tp_g], dtype=float)
+            cand, info, ier, _ = fsolve(eqs, x0_b, args=(None, lp0, ls0, post0), full_output=True)
+            if ier == 1 and float(np.abs(info["fvec"]).max()) < 1e-5:
+                xb = cand
+                break
+        if xb is None:
+            raise RuntimeError("draw_force: failed to solve baseline brace state")
+
+        for k in range(1, n_cont + 1):
+            frac = k / n_cont
+            lp_k = lp0 + ls.delta_Lp_mm * frac
+            ls_k = ls0 + ls.delta_Ls_mm * frac
+            post_k = post0 + (post_tgt - post0) * frac
+            xb, info, ier, _ = fsolve(eqs, xb, args=(None, lp_k, ls_k, post_k), full_output=True)
+            if ier != 1 or float(np.abs(info["fvec"]).max()) > 1e-4:
+                # retry with lower Tp guess near target
+                for tp_guess in (10.0, 20.0, 40.0, 80.0):
+                    tp_g = tp_guess * ei_scale
+                    fb = tp_g * (np.array([0.0, -1.0]) + 1.5 * np.array([-0.7277, -0.6859]))
+                    rb = np.array([-68.5, 120.0]) - clamp
+                    cand, info2, ier2, _ = fsolve(
+                        eqs,
+                        [rb[0] * fb[1] - rb[1] * fb[0], fb[0], fb[1], -170.0, tp_g],
+                        args=(None, lp_k, ls_k, post_k),
+                        full_output=True,
+                    )
+                    if ier2 == 1 and float(np.abs(info2["fvec"]).max()) < 1e-4:
+                        xb = cand
+                        break
+
+        b_st = eval_state(xb, None, post_tgt)
+        brace_x = float(b_st["primary"]["brace_x"])
+        brace = BraceState(
+            x_B=brace_x,
+            Tp_N=b_st["tp"],
+            Ts_N=b_st["ts"],
+            Fx_N=b_st["fx"],
+            Fy_N=b_st["fy"],
+            axle_xy=(float(b_st["axle"][0]), float(b_st["axle"][1])),
+            phi_deg=b_st["phi"],
+            dp_mm=b_st["dp"],
+            ds_mm=b_st["ds"],
+            sigma_MPa=b_st["sigma"],
+            strain_pct=b_st["strain_pct"],
+            U_J=b_st["U"],
+            tip_deg=b_st["tip"],
+            primary_tangent_xy=(float(b_st["primary"]["t"][0]), float(b_st["primary"]["t"][1])),
+            secondary_tangent_xy=(float(b_st["secondary"]["t"][0]), float(b_st["secondary"]["t"][1])),
+            limb_xy=b_st["limb_xy"],
+        )
+
+        # 3. Sweep from full draw (load_pin_x) forward toward brace
+        pts_raw: list[DrawPoint] = []
+        pin_x = float(load_pin_x)
+        step = float(sv.draw_step_mm)
+        min_step = step / 8.0
+        max_iters = max(400, int(250.0 / min_step) + 50)
+        x_solve = x_cur
+        for _ in range(max_iters):
+            xn, info, ier, _ = fsolve(eqs, x_solve, args=(pin_x, lp_tgt, ls_tgt, post_tgt), full_output=True)
+            if not (ier == 1 and float(np.abs(info["fvec"]).max()) < 1e-5):
+                if step > min_step * 1.05:
+                    step /= 2.0
+                    pin_x -= step
+                    continue
+                break
+            x_solve = xn
+            st = eval_state(x_solve, pin_x, post_tgt)
+            pp = st["primary"]
+            string_x = pin_x - pin_r
+            pts_raw.append(
+                DrawPoint(
+                    pin_x_B=float(pin_x),
+                    string_x_B=float(string_x),
+                    draw_mm=float(brace_x - string_x),
+                    hook_N=st["hook"],
+                    Tp_N=st["tp"],
+                    Ts_N=st["ts"],
+                    Fx_N=st["fx"],
+                    Fy_N=st["fy"],
+                    axle_xy=(float(st["axle"][0]), float(st["axle"][1])),
+                    phi_deg=st["phi"],
+                    dp_mm=st["dp"],
+                    ds_mm=st["ds"],
+                    sigma_MPa=st["sigma"],
+                    strain_pct=st["strain_pct"],
+                    U_J=st["U"],
+                    tip_deg=st["tip"],
+                    u_primary=(float(st["primary"]["u"][0]), float(st["primary"]["u"][1])),
+                    u_secondary=(float(st["secondary"]["u"][0]), float(st["secondary"]["u"][1])),
+                    primary_tangent_xy=(float(st["primary"]["t"][0]), float(st["primary"]["t"][1])),
+                    secondary_tangent_xy=(float(st["secondary"]["t"][0]), float(st["secondary"]["t"][1])),
+                    limb_xy=st["limb_xy"],
+                )
+            )
+            if float(st["primary"]["u"][0]) > -0.02 or string_x >= brace_x:
+                break
+            pin_x += step
+
+        if not pts_raw:
+            raise RuntimeError("draw_force: sweep produced 0 converged points")
+
+        # Sort from brace (draw=0) to full draw (draw=max) and unwrap cam angle phi_deg
+        pts_sorted = sorted(pts_raw, key=lambda r: r.draw_mm)
+        for i in range(1, len(pts_sorted)):
+            dphi = pts_sorted[i - 1].phi_deg - pts_sorted[i].phi_deg
+            if abs(dphi) > 180.0:
+                pts_sorted[i].phi_deg += 360.0 * round(dphi / 360.0)
+        dphi_b = pts_sorted[0].phi_deg - brace.phi_deg
+        if abs(dphi_b) > 180.0:
+            brace.phi_deg += 360.0 * round(dphi_b / 360.0)
+        draws = np.array([r.draw_mm for r in pts_sorted], dtype=float)
+        hooks = np.array([r.hook_N for r in pts_sorted], dtype=float)
+        work_hook_j = float(np.trapezoid(hooks, draws) / 1000.0)
+        stored_energy_j = float(pts_sorted[-1].U_J - brace.U_J)
+        work_diff = abs(work_hook_j - stored_energy_j)
+        peak_hook = float(hooks.max())
+        peak_strain = float(max(r.strain_pct for r in pts_sorted))
+        peak_sigma = float(max(r.sigma_MPa for r in pts_sorted))
+        stroke = float(pts_sorted[-1].draw_mm)
+        cam_rot = float(abs(pts_sorted[-1].phi_deg - brace.phi_deg))
+
+        # Downsample cam polylines for UI rendering (~150 points max)
+        stride1 = max(1, len(p1) // 120)
+        p1_ui = [[round(float(x), 3), round(float(y), 3)] for x, y in p1[::stride1]]
+        if p1_ui[-1] != [round(float(p1[-1, 0]), 3), round(float(p1[-1, 1]), 3)]:
+            p1_ui.append([round(float(p1[-1, 0]), 3), round(float(p1[-1, 1]), 3)])
+        stride2 = max(1, len(p2) // 100)
+        p2_ui = [[round(float(x), 3), round(float(y), 3)] for x, y in p2[::stride2]]
+        if p2_ui[-1] != [round(float(p2[-1, 0]), 3), round(float(p2[-1, 1]), 3)]:
+            p2_ui.append([round(float(p2[-1, 0]), 3), round(float(p2[-1, 1]), 3)])
+
+        out = DrawForceOutput(
+            Lp0_mm=float(lp0),
+            Ls0_mm=float(ls0),
+            Lp_mm=float(lp_tgt),
+            Ls_mm=float(ls_tgt),
+            EI_2limbs_Nmm2=float(ei),
+            brace=brace,
+            points=pts_sorted,
+            peak_hook_N=peak_hook,
+            stored_energy_J=stored_energy_j,
+            work_hook_J=work_hook_j,
+            work_energy_diff_J=work_diff,
+            peak_strain_pct=peak_strain,
+            peak_sigma_MPa=peak_sigma,
+            stroke_mm=stroke,
+            cam_rotation_deg=cam_rot,
+            cam_primary_local_xy=p1_ui,
+            cam_secondary_local_xy=p2_ui,
+        )
+
+        lim = design.limits
+        strain_status = (
+            "FAIL"
+            if peak_strain > lim.limb_strain_fail_pct
+            else ("WARN" if peak_strain > lim.limb_strain_warn_pct else "PASS")
+        )
+        checks = [
+            CheckResult(
+                id="draw_strain",
+                sim=self.name,
+                name="Peak limb surface strain",
+                value=round(peak_strain, 3),
+                limit=lim.limb_strain_fail_pct,
+                unit="%",
+                margin=round(lim.limb_strain_fail_pct - peak_strain, 3),
+                status=strain_status,
+                validation_level="simulated",
+                fix_id="#32",
+                note="Geometry-only strain; independent of E.",
+            ),
+            CheckResult(
+                id="draw_brace_tension",
+                sim=self.name,
+                name="Brace primary tension (no slack)",
+                value=round(brace.Tp_N, 1),
+                limit=0.0,
+                unit="N",
+                margin=round(brace.Tp_N, 1),
+                status="PASS" if brace.Tp_N > 0.0 else "FAIL",
+                validation_level=ls.E_provenance,
+                fix_id="#29",
+                note=f"Forces use E={ls.E_GPa} GPa ({ls.E_provenance}; hang test #33 pending).",
+            ),
+            CheckResult(
+                id="draw_work_energy",
+                sim=self.name,
+                name="Work-energy conservation |W_hook - dU|",
+                value=round(work_diff, 3),
+                limit=0.5,
+                unit="J",
+                margin=round(0.5 - work_diff, 3),
+                status="PASS" if work_diff < 0.5 else "FAIL",
+                validation_level="simulated",
+            ),
+        ]
+        return out, checks
+
+
+SIM = DrawForceSim()

@@ -1,0 +1,254 @@
+"""Pydantic v2 contracts for PX2 Digital Twin state, CAD snapshots, and outputs."""
+
+from __future__ import annotations
+
+from typing import Any, Literal
+from pydantic import BaseModel, Field
+
+Provenance = Literal["assumed", "simulated", "measured"]
+CheckStatus = Literal["PASS", "WARN", "FAIL"]
+
+
+class CheckResult(BaseModel):
+    id: str
+    sim: str
+    name: str
+    value: float | str | bool
+    limit: float | str | bool | None = None
+    unit: str = ""
+    margin: float | None = None
+    status: CheckStatus
+    validation_level: Provenance = "simulated"
+    fix_id: str | None = None
+    note: str = ""
+
+
+# ---- Layer 1: Read-only CAD Snapshot ----
+
+class ArcSeg(BaseModel):
+    center: tuple[float, float]
+    radius: float
+    a0_deg: float
+    a1_deg: float
+
+
+class LineSeg(BaseModel):
+    p0: tuple[float, float]
+    p1: tuple[float, float]
+
+
+class CamGeometry(BaseModel):
+    primary_fixed_cam: tuple[float, float]
+    primary_arcs: list[ArcSeg]
+    primary_flat: LineSeg
+    secondary_fixed_cam: tuple[float, float]
+    secondary_arcs: list[ArcSeg]
+    primary_track_z_B: float = 25.51
+    secondary_track_z_B: float = 21.29
+    axle_z_B: float = 23.279
+
+
+class LimbCadGeometry(BaseModel):
+    clamp_B: tuple[float, float] = (-286.43, 72.74)
+    clamp_angle_deg: float = 15.0
+    free_length_mm: float = 182.0
+    axle_offset_local: tuple[float, float] = (40.0, 7.76)
+    base_width_mm: float = 25.0
+    base_thickness_mm: float = 5.0
+    z_centres_B: list[float] = Field(default_factory=lambda: [42.5, 4.3])
+
+
+class CadPoseRef(BaseModel):
+    axle_B: tuple[float, float]
+    phi_deg: float
+    pin_x_B: float | None = None
+
+
+class LatchCadGeometry(BaseModel):
+    """Latch polygons & pivots stored in canonical Body XZ frame B."""
+
+    nut_pivot_cad_B: tuple[float, float] = (-185.99, 16.0)
+    nut_pivot_sim_B: tuple[float, float] = (-185.99, 17.0)
+    sear_pivot_B: tuple[float, float]
+    trigger_pivot_B: tuple[float, float]
+    nut_poly_rel: list[list[float]]       # relative to nut pivot, in B axes (x forward, z up)
+    sear_poly_rel: list[list[float]]      # relative to sear pivot, in B axes
+    trigger_poly_rel: list[list[float]]   # relative to trigger pivot, in B axes
+    slider_poly_C: list[list[float]]      # carriage outline around rear pin, in C frame
+    bush_upper_plate_C: list[list[float]] # trimmed bushing relative to old upper pin in C frame
+    bush_lower_track_C: list[list[float]] # rear bushing relative to rear pin in C frame
+    bush_upper_track_N: list[list[float]] = Field(default_factory=list) # trimmed bushing in upper-track frame (N)
+    bush_lower_track_N: list[list[float]] = Field(default_factory=list) # rear bushing in lower-track frame (N)
+    step_pin_lower_B: tuple[float, float]
+    step_pin_upper_C: tuple[float, float] # old D1 in C frame at STEP pose
+    step_string_B: tuple[float, float]
+
+
+class CadSnapshot(BaseModel):
+    version: str = "2026-11-29_baseline"
+    source_note: str = ""
+    cam: CamGeometry
+    limb: LimbCadGeometry
+    load_pose: CadPoseRef
+    preload_pose: CadPoseRef
+    secondary_post_B: tuple[float, float] = (-188.187, 27.677)
+    hook_pin_y_B: float = 5.352
+    hook_pin_r_mm: float = 1.5
+    plate_outer_C: list[list[float]]
+    plate_holes_C: list[list[list[float]]] = Field(default_factory=list)
+    legacy_stations_Y: dict[str, Any] = Field(default_factory=dict)
+    latch: LatchCadGeometry
+
+
+# ---- Layer 2: Tunable Design Specification ----
+
+class LimbsStringsSpec(BaseModel):
+    limb_width_mm: float = 20.0
+    limb_thickness_mm: float = 5.0
+    limbs_per_cam: int = 2
+    E_GPa: float = 35.0
+    E_provenance: Provenance = "assumed"
+    section_mode: Literal["scaled_25mm", "stadium", "rectangular"] = "scaled_25mm"
+    delta_Lp_mm: float = 20.0
+    delta_Ls_mm: float = 0.0
+    secondary_post_B: tuple[float, float] = (-188.187, 27.677)
+
+
+class CarriageSpec(BaseModel):
+    zR: float = 6.0
+    zF: float = 17.0
+    dx: float = 20.0
+    hx: float = -2.8
+    zs: float = 25.5
+    qx: float = 0.0
+    qz: float = 0.0
+    has_closer_rod: bool = True
+    closer_rod_C: tuple[float, float] = (5.32, 11.0)
+    rear_stop_x_B: float = -183.52
+
+
+class PlatesSlidersSpec(BaseModel):
+    t_mid_mm: float = 4.0
+    t_out_mm: float = 2.0
+    mid_outer_y_mm: float = 7.5
+    out_inner_y_mm: float = 10.5
+    out_bore_outer_y_mm: float = 14.5
+    mid_bore_inner_y_mm: float = 4.5
+    plate_y_band: tuple[float, float] = (8.1, 10.0)
+    t_midarm_mm: float = 3.0
+    midarm_gap_half_mm: float = 0.5
+    slider_flat_mm: float = 3.0
+    slider_across_flats_mm: float = 4.1
+    slider_bore_mm: float = 3.0
+    slot_width_mm: float = 4.2
+    slot_wall_clearance_mm: float = 0.05
+    E_slider_MPa: float = 3500.0
+    dowel_d_mm: float = 3.0
+    dowel_E_MPa: float = 210000.0
+    K_uneven: float = 1.1
+    pin_bending_a_mm: float = 1.8
+    mu: float = 0.2
+    use_legacy_y_stations: bool = False
+
+
+class LeverSpec(BaseModel):
+    pivot_B: tuple[float, float] = (-229.89, 6.0)
+    crank_radius_mm: float = 85.0
+    midarm_length_mm: float = 126.75
+    grip_radius_mm: float = 228.96
+    usable_angle_deg: float = 112.0
+    max_cad_angle_deg: float = 135.0
+
+
+class StowSpec(BaseModel):
+    Rc_mm: float = 17.0
+    arc_deg: float = 104.0
+    overshoot_zone_mm: float = 400.0
+    zmax_mm: float = 23.0
+    lever_tip_x_B: float = 0.0
+    lever_top_z_B: float = -2.4
+    cad_lever_tip_x_B: float = 1.9
+    cad_lever_top_z_B: float = -0.65
+
+
+class LatchSpec(BaseModel):
+    nut_pivot_B: tuple[float, float] = (-185.99, 17.0)
+    mu: float = 0.15
+    travel_max_mm: float = 40.0
+    rear_curve_enabled: bool = False
+    nut_th_min_deg: float = -15.0
+    nut_th_max_deg: float = 46.0
+    closer_offset_B: tuple[float, float] = (0.0, 0.0)
+    trigger_finger_radius_mm: float = 38.0
+    trigger_spring_torque_Nmm: float = 30.0
+    sear_spring_torque_Nmm: float = 15.0
+    nut_material_E_MPa: float = 71000.0
+    nut_sear_contact_radius_mm: float = 1.0
+    nut_thickness_mm: float | None = None  # None -> legacy 2*(mid_outer - t_mid) - 0.5; CAD NutV2 is 6.8
+    profile_spec_file: str | None = None
+    bolt_groove_width_mm: float = 6.0
+    bolt_nock_tang_width_mm: float = 6.0
+    bolt_groove_floor_z_B: float = 22.5
+    nut_yield_MPa: float = 503.0
+    nut_material_name: str = "7075-T6"
+    sear_material_name: str = "4140 steel"
+
+
+class LimitsSpec(BaseModel):
+    w300_static_limit_MPa: float = 60.0
+    flank_pressure_target_MPa: float = 30.0
+    pin_bending_limit_MPa: float = 500.0
+    hand_force_limit_N: float = 150.0
+    limb_strain_warn_pct: float = 1.2
+    limb_strain_fail_pct: float = 1.5
+    crank_min_reach_margin_mm: float = 1.0
+    latch_max_interf_mm: float = 0.05
+
+
+class SolverSpec(BaseModel):
+    draw_step_mm: float = 0.5
+    elastica_rk4_steps: int = 60
+    cam_polyline_step_mm: float = 0.025
+    carriage_samples: int = 300
+    beam_dy_mm: float = 0.025
+    stow_steps: int = 360
+    latch_travel_step_mm: float = 0.05
+    latch_frame_spacing_mm: float = 0.5
+    latch_trigger_step_deg: float = 0.25    # trigger-pull increment during creep / sear break
+    latch_convergence_check: bool = True    # re-run latch at half travel AND half trigger step (R14)
+
+
+class DesignSpec(BaseModel):
+    name: str = "frozen_2026_11_29"
+    description: str = ""
+    limbs_strings: LimbsStringsSpec = Field(default_factory=LimbsStringsSpec)
+    carriage: CarriageSpec = Field(default_factory=CarriageSpec)
+    plates_sliders: PlatesSlidersSpec = Field(default_factory=PlatesSlidersSpec)
+    lever: LeverSpec = Field(default_factory=LeverSpec)
+    stow: StowSpec = Field(default_factory=StowSpec)
+    latch: LatchSpec = Field(default_factory=LatchSpec)
+    limits: LimitsSpec = Field(default_factory=LimitsSpec)
+    solver: SolverSpec = Field(default_factory=SolverSpec)
+
+
+# ---- Layer 3: Physical Calibration Data ----
+
+class CalibrationData(BaseModel):
+    measured_E_GPa: float | None = None
+    measured_slot_mu: float | None = None
+    measured_latch_mu: float | None = None
+    latch_physical_tested: bool = False
+    notes: str = ""
+
+
+# ---- Unified Twin Output ----
+
+class TwinResult(BaseModel):
+    preset_name: str
+    design: DesignSpec
+    cad_version: str
+    sims: dict[str, dict[str, Any]]
+    checks: list[CheckResult]
+    summary: dict[str, Any]
+    timings_ms: dict[str, float]
+    cache_hits: dict[str, bool]

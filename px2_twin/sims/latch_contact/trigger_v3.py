@@ -1,0 +1,483 @@
+"""Parametric, as-machined generator for the PX2 trigger & latch v3 (brief v2, Gate 2).
+
+Every outline is built from named features, never from hand-placed vertex lists:
+
+  nut      = CAD NutV2 outline (claws, groove, front: unchanged, imported from the CAD snapshot)
+             + periphery sector (radius R_p about the nut pivot) that holds the sear out while the nut is open
+             - notch (recess on the CW side of the catch face) the sear dowel drops into
+             + hardened blade insert on the catch face (flat; load presses it into its pocket)
+  sear     = pivot boss + nose arm + tail arm (7075) + two hardened Ø3 ground dowels (the crowns)
+  trigger  = CAD trigger outline below z_cut (finger lever, unchanged) + pivot boss + arm to the blade
+             + hardened blade insert (flat) + safety-pin lug
+
+Geometry intent (Frame B, latched pose, all parts at sim angle 0):
+  - The nut-sear contact sits on the nut's catch face at angle `ns_phi_deg` about the nut pivot. The force on the
+    sear is the CW tangent there, tilted by `ns_face_tilt_deg`. The sear pivot is placed so that the sear radius
+    to the dowel is `ns_r_sear_mm` at `ns_beta_deg` from that force (release angle).
+  - The sear-trigger contact sits on the Thales circle of the sear and trigger pivots at `st_r_trig_mm` from the
+    trigger pivot (sear arm perpendicular to the contact normal); the normal is tilted by `st_hold_deg` (R6).
+As-machined: inside corners of 7075 bodies are closed with the end-mill radius `tool_r_mm`; outside corners get
+`edge_break_mm`. Blade pockets with square ends are engrave+file features (flagged in `features`).
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Any
+
+import numpy as np
+from shapely import affinity
+from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import unary_union
+
+QS = 24  # quad segments for arcs (~3.75 deg per segment)
+
+DEFAULTS: dict[str, Any] = {
+    "nut_pivot_B": [-185.99, 16.0],
+    "trigger_pivot_B": [-215.89, 6.0],
+    "tool_r_mm": 1.05,
+    "edge_break_mm": 0.1,
+    "blade_t_mm": 0.65,
+    "blade_pocket_depth_mm": 0.50,
+    "dowel_d_mm": 3.0,
+    "tail_dowel_d_mm": None,
+    # The three sear plates are locked in rotation by a second pin through all of them, in a lobe on the rear side
+    # of the boss (the arms of the cheeks and of the centre plate point in opposite directions, and the centre arm
+    # is too narrow for a pin with R11 walls). None = no lobe (geometry before Gate 3).
+    "sear_lock_pin": None,           # {"dir_deg": a (B, CCW from +x, about the sear pivot), "r": dist, "d": pin dia}         # sear tail dowel (sear-trigger contact); None = dowel_d_mm
+    "dowel_exposure_mm": 0.6,       # dowel stands proud of its seat by this much toward the contact
+    "dowel_seat_wall_mm": 1.0,
+    "boss_r_mm": 3.0,               # Ø3 bore + 1.5 wall (R11)
+    # nut-sear
+    "ns_phi_deg": 187.5,            # angle of the dowel centre about the nut pivot
+    "ns_R_periphery_mm": 8.0,
+    "ns_notch_depth_mm": 3.3,       # radial drop of the dowel into the notch (= nut-sear engagement)
+    "ns_face_tilt_deg": -5.0,
+    "ns_beta_deg": 30.0,
+    "ns_r_sear_mm": 6.5,
+    "ns_periphery_span_deg": 60.0,  # periphery arc CCW of the catch face (nut opens 46 deg)
+    "ns_recess_span_deg": 45.0,     # notch angular width CW of the catch face
+    "ns_recess_floor_r_mm": 3.3,
+    "ns_blade_len_in_mm": 1.6,      # blade length from the contact toward the nut pivot
+    # sear-trigger
+    "st_r_trig_mm": 16.0,
+    "st_hold_deg": -3.5,
+    "st_engagement_mm": 0.85,       # flat land from the contact to the start of the release-edge break
+    "st_blade_len_below_mm": 1.6,
+    "trig_arm_w_mm": 5.0,
+    "trig_cad_z_cut_B": -3.0,       # CAD trigger kept below this z (finger lever)
+    "trig_backing_mm": 1.2,
+    # safety pin (existing plate hole)
+    "safety_pin_B": [-201.14, 8.25],
+    "cheek_hole_wall_mm": 1.0,
+    "step_x_B": -189.5,
+    "step_clear_mm": 0.3,
+    "safety_lug": False,             # deferred (Gabriel 2026-11-30): safety pin added later
+    "safety_gap_mm": 0.15,
+    "safety_lug_back_mm": 1.6,
+    "safety_lug_fwd_mm": 1.0,
+    "safety_lug_h_mm": 2.0,
+    "sear_sweep_deg": [0.0, 2.0],    # sim (N-frame) sear angles cleared statically (latch + engage overtravel); the coupled disengage motion is checked by the sim
+    "sear_clear_mm": 0.3,
+    "bridge_gap_mm": 0.3,
+    "coupled_sear_deg": [-42.0, 2.0, 2.0],
+    "coupled_trig_deg": [0.0, 16.0, 2.0],
+    "coupled_keepout_r_mm": 3.5,
+    "face_plane_clear_r_mm": 3.5,
+    "tail_trim_mm": 0.0,             # sear centre plate stops this far past the tail dowel centre (away from pivot)
+    # midarm keep-out (R13): region the midarm plates sweep near the rear stop, in each part's rest frame
+    # (docs/trigger_v2/build_midarm_keepout.py). Cut from the sear plates and from the material ADDED to the trigger.
+    "midarm_keepout_file": None,     # file name under data/cad_snapshots/, None = no cut
+    "midarm_clear_mm": 0.3,
+    # The same keep-out as plain sketch geometry (for CAD: lines and arcs only), fitted to the swept envelope so it
+    # covers it with the clearance included. When set they replace the swept keep-out for that part.
+    "sear_front_arc": None,          # {"c": [x, z], "r": R}: centre-plate material inside this circle is removed
+    "trigger_pad_cut_line": None,
+    # Web under the hook: fills between the pad, the bridge and today's body (convex hull within web_r of the
+    # contact), minus the tail dowel's whole coupled motion (+ sear_clear) and below the given lines (midarm
+    # keep-out as chords). None = pad + bridge only (Gate 3 geometry).
+    "trigger_web": None,             # {"r": R, "z_max": z, "hull_points": [[x, z], ...],
+                                     #  "cut_lines": [{"p": [x, z], "dir": [dx, dz], "side": [nx, nz]}, ...]}    # {"p": [x, z], "dir": [dx, dz], "side": [nx, nz]}: pad/bridge material on the
+                                     # side (x - p).side > 0 is removed
+    # closer face (R12): the closer rod pushes the nut's front face to the end of the stroke; on the CAD NutV2 it
+    # drives the nut to ~-12 deg, where the push angle flattens (19 deg, 15 deg with the nut pivot 0.05 forward).
+    # Setting that face back by ns_closer_face_trim_mm (in -x, ramped to zero over ~2 mm) ends the closing earlier.
+    "ns_closer_face_trim_mm": 0.0,
+    "ns_closer_face_pt_rel": [5.32, -0.39],   # closer contact at the rear stop, nut rest frame, rel. to the pivot
+    "ns_closer_face_r_mm": 1.5,               # full set-back within this radius, ramp to zero over the next 2 mm
+    # as-built deviations (Gate 3 tolerance runs; all zero = nominal). Faces: + = insert face proud of nominal.
+    "tol_ns_face_mm": 0.0,           # nut catch insert face, along its normal (pocket depth + seating)
+    "tol_st_face_mm": 0.0,           # trigger blade insert face, along its normal
+    "tol_nose_dowel_B": [0.0, 0.0],  # sear nose cross dowel centre (hole position)
+    "tol_tail_dowel_B": [0.0, 0.0],  # sear tail dowel centre (seat position)
+    "tol_offset_mm": {"nut": 0.0, "sear": 0.0, "trigger": 0.0},  # milled 7075 outline offset (+ = more material)
+}
+
+
+def _keepout(p, key: str, piv) -> Polygon | None:
+    """Midarm keep-out for one layer, placed at the part's pivot (None when no keep-out file is set)."""
+    if not p.get("midarm_keepout_file"):
+        return None
+    import json
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[3] / "data" / "cad_snapshots" / p["midarm_keepout_file"]
+    data = json.loads(path.read_text())["keepout_rel"][key]
+    polys = [Polygon(r["exterior"], r.get("interiors", [])).buffer(0) for r in data]
+    return affinity.translate(unary_union(polys), float(piv[0]), float(piv[1])).buffer(p["midarm_clear_mm"])
+
+
+# ---------------- small geometry helpers ----------------
+def _u(a_deg: float) -> np.ndarray:
+    a = math.radians(a_deg)
+    return np.array([math.cos(a), math.sin(a)])
+
+
+def _rot(v: np.ndarray, deg: float) -> np.ndarray:
+    a = math.radians(deg)
+    c, s = math.cos(a), math.sin(a)
+    return np.array([v[0] * c - v[1] * s, v[0] * s + v[1] * c])
+
+
+def _cross(a, b) -> float:
+    return float(a[0] * b[1] - a[1] * b[0])
+
+
+def _circle(c, r) -> Polygon:
+    return Point(float(c[0]), float(c[1])).buffer(r, quad_segs=QS)
+
+
+def _hull(*geoms) -> Polygon:
+    return unary_union(list(geoms)).convex_hull
+
+
+def _halfplane(p0, n, big=200.0) -> Polygon:
+    """Region {x : (x - p0) . n <= 0}."""
+    n = np.asarray(n, float) / np.linalg.norm(n)
+    t = np.array([-n[1], n[0]])
+    p0 = np.asarray(p0, float)
+    pts = [p0 + t * big, p0 - t * big, p0 - t * big - n * big, p0 + t * big - n * big]
+    return Polygon(pts)
+
+
+def _rect_on_face(p_mid, t_dir, n_out, length_a, length_b, thick) -> Polygon:
+    """Rectangle lying on a face: from p_mid - t*length_a to p_mid + t*length_b, from the face plane inward by thick
+    (inward = -n_out)."""
+    t = np.asarray(t_dir, float) / np.linalg.norm(t_dir)
+    n = np.asarray(n_out, float) / np.linalg.norm(n_out)
+    a = p_mid - t * length_a
+    b = p_mid + t * length_b
+    return Polygon([a, b, b - n * thick, a - n * thick])
+
+
+def _sector(c, r, a0, a1) -> Polygon:
+    n = max(4, int(abs(a1 - a0) / 2.0))
+    pts = [tuple(c)] + [tuple(np.asarray(c) + r * _u(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
+    return Polygon(pts)
+
+
+def _close(g, r):  # fill inside corners below radius r (end-mill radius)
+    return g.buffer(r, quad_segs=QS, join_style=1).buffer(-r, quad_segs=QS, join_style=1)
+
+
+def _break(g, r):  # round outside corners to radius r (edge break)
+    return g.buffer(-r, quad_segs=QS, join_style=1).buffer(r, quad_segs=QS, join_style=1)
+
+
+def _largest(g) -> Polygon:
+    if g.geom_type == "Polygon":
+        return g
+    return max(g.geoms, key=lambda p: p.area)
+
+
+def _thales_point(S, T, r_t, lower=True):
+    d = float(np.linalg.norm(S - T))
+    u = (S - T) / d
+    n = np.array([-u[1], u[0]])
+    r_s = math.sqrt(d * d - r_t * r_t)
+    base = T + u * (r_t * r_t / d)
+    h = r_t * r_s / d
+    p1, p2 = base + n * h, base - n * h
+    return (p1 if p1[1] < p2[1] else p2) if lower else (p1 if p1[1] > p2[1] else p2)
+
+
+# ---------------- derivation of the layout ----------------
+def _rt(p) -> float:
+    """Tail dowel radius."""
+    return (p["tail_dowel_d_mm"] or p["dowel_d_mm"]) / 2.0
+
+
+def derive(p: dict[str, Any]) -> dict[str, Any]:
+    N = np.array(p["nut_pivot_B"], float)
+    T = np.array(p["trigger_pivot_B"], float)
+    rd = p["dowel_d_mm"] / 2.0
+    Rd = p["ns_R_periphery_mm"] + rd - p["ns_notch_depth_mm"]          # dowel centre radius at latch
+    P_n = N + Rd * _u(p["ns_phi_deg"])
+    d_ns = _rot(_u(p["ns_phi_deg"] - 90.0), p["ns_face_tilt_deg"])      # force ON the sear from the nut
+    C_ns = P_n - d_ns * rd                                              # contact point
+    S = P_n - p["ns_r_sear_mm"] * _rot(d_ns, -p["ns_beta_deg"])
+    C_st = _thales_point(S, T, p["st_r_trig_mm"], lower=True)
+    r_t = C_st - T
+    d_t = _rot(r_t / np.linalg.norm(r_t), p["st_hold_deg"])            # force ON the trigger from the sear
+    if _cross(r_t, d_t) < 0:                                            # self-closing: CCW torque on trigger
+        d_t = _rot(r_t / np.linalg.norm(r_t), -p["st_hold_deg"])
+    P_t = C_st - d_t * _rt(p)
+    return {"N": N, "S": S, "T": T, "P_n": P_n, "C_ns": C_ns, "d_ns": d_ns, "P_t": P_t, "C_st": C_st, "d_t": d_t,
+            "Rd": Rd}
+
+
+# ---------------- parts ----------------
+def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
+    N, C, d = L["N"], L["C_ns"], L["d_ns"]
+    feats = []
+    base = Polygon([tuple(N + np.asarray(q)) for q in cad_nut_rel]).buffer(0)
+    feats.append({"feature": "cad_nutv2_outline", "source": "CadSnapshot.latch.nut_poly_rel", "note": "claws, groove, front unchanged"})
+    # periphery sector: from the catch face CCW
+    phi_face = math.degrees(math.atan2(C[1] - N[1], C[0] - N[0]))
+    a0, a1 = phi_face, phi_face + p["ns_periphery_span_deg"]
+    periph = _sector(N, p["ns_R_periphery_mm"], a0 - 2.0, a1)
+    body = unary_union([base, periph])
+    feats.append({"feature": "periphery_sector", "R": p["ns_R_periphery_mm"], "from_deg": a0, "to_deg": a1})
+    # face plane: through C, outward normal (from nut toward the dowel) = +d? force on sear = d, so nut face
+    # pushes along d: outward normal of the nut face = d.
+    t_face = np.array([-d[1], d[0]])
+    if np.dot(t_face, C - N) < 0:
+        t_face = -t_face                                                # t_face points radially outward
+    face_body = C - d * (p["blade_t_mm"] - (p["blade_t_mm"] - p["blade_pocket_depth_mm"]))  # body face = blade back plane + pocket
+    # recess: everything on the dowel side of the face plane, within the recess wedge, beyond the floor radius
+    wedge = _sector(N, 30.0, phi_face - p["ns_recess_span_deg"], phi_face + 0.01)
+    keep_face = _halfplane(C - d * p["blade_t_mm"] + d * 0.0 + d * (p["blade_t_mm"] - p["blade_pocket_depth_mm"]), d)
+    recess = wedge.difference(keep_face).difference(_circle(N, p["ns_recess_floor_r_mm"]))
+    body = body.difference(recess)
+    # remove the strip between the body face and the blade face (blade stands proud by t - depth)
+    body = body.difference(_halfplane(C - d * (p["blade_t_mm"] - p["blade_pocket_depth_mm"]), -d).intersection(_circle(N, p["ns_R_periphery_mm"] + 0.5)).intersection(_sector(N, 40, phi_face - 10, phi_face + 10)))
+    feats.append({"feature": "notch_recess", "span_deg": p["ns_recess_span_deg"], "floor_r": p["ns_recess_floor_r_mm"]})
+    if p["ns_closer_face_trim_mm"]:
+        P0 = N + np.asarray(p["ns_closer_face_pt_rel"], float)
+        n = 8
+        for k in range(n):
+            mask = _circle(P0, p["ns_closer_face_r_mm"] + 2.0 * (n - 1 - k) / (n - 1))
+            shifted = affinity.translate(body, -p["ns_closer_face_trim_mm"] * (k + 1) / n, 0.0)
+            body = body.difference(mask.difference(shifted))
+        feats.append({"feature": "closer_face_setback", "mm": p["ns_closer_face_trim_mm"], "at_rel_pivot": p["ns_closer_face_pt_rel"]})
+    body = _largest(_break(_close(body, p["tool_r_mm"]), p["edge_break_mm"]))
+    # blade: from the contact inward (toward the pivot) by blade_len_in, outward to the periphery edge
+    r_c = float(np.linalg.norm(C - N))
+    out_len = p["ns_R_periphery_mm"] - r_c - 0.05
+    blade = _rect_on_face(C, t_face, p["ns_blade_len_in_mm"], out_len, p["blade_t_mm"], ) if False else None
+    t_in = -t_face
+    a = C + t_in * p["ns_blade_len_in_mm"]
+    b = C - t_in * out_len
+    blade = Polygon([a, b, b - d * p["blade_t_mm"], a - d * p["blade_t_mm"]])
+    blade = _break(blade, p["edge_break_mm"])
+    blade = affinity.translate(blade, *(d * p["tol_ns_face_mm"]))      # as-built: + = face proud (toward the dowel)
+    body = body.buffer(p["tol_offset_mm"]["nut"], join_style=2) if p["tol_offset_mm"]["nut"] else body
+    pocket = blade.buffer(0.0)
+    L["_nut_blade"] = blade
+    body = body.difference(pocket)
+    feats.append({"feature": "catch_blade_insert", "material": "SK5/1095 ~Rc60, ground face = contact",
+                  "len_mm": p["ns_blade_len_in_mm"] + out_len, "thick_mm": p["blade_t_mm"],
+                  "pocket": "0.50 deep, square ends: ENGRAVE + FILE (±0.05)", "contact_to_outer_edge_mm": out_len,
+                  "contact_to_inner_edge_mm": p["ns_blade_len_in_mm"]})
+    # final edge break on the assembled outline: the blade/body junctions (catch edge!) get the same break
+    nut = _largest(_break(unary_union([body, blade]).buffer(1e-4).buffer(-1e-4), p["edge_break_mm"]))
+    return nut, feats
+
+
+def _sear(p, L) -> tuple[Polygon, list, list[dict]]:
+    """Forked sear, three plates pinned together: two cheeks (y +-3.5..5.25) straddle the 6.6 mm nut and carry the
+    nose cross dowel; the centre plate (y +-3.45) carries the pivot boss and the tail dowel and never meets the nut
+    except through the cross dowel. Returns (full outline, rings seen by the nut, features)."""
+    S, Pn, Pt, d_ns, d_t = L["S"], L["P_n"], L["P_t"], L["d_ns"], L["d_t"]
+    rd, rt = p["dowel_d_mm"] / 2.0, _rt(p)
+    w = rt + p["dowel_seat_wall_mm"]
+    boss = _circle(S, p["boss_r_mm"])
+    # centre plate: boss + tail arm, dowel exposed toward the trigger blade
+    centre = _hull(boss, _circle(Pt, w))
+    # expose the tail dowel toward the trigger blade (contact side is +d_t): remove sear material beyond the plane
+    # at (rd - exposure) from the dowel centre on that side. _halfplane(p0, n) keeps {(x-p0).n <= 0}.
+    centre = centre.difference(_halfplane(Pt + d_t * (rt - p["dowel_exposure_mm"]), -d_t).intersection(_circle(Pt, w + 0.6)))
+    # no sear material beyond the tail dowel on the side away from the pivot: on re-engagement the tail sweeps back
+    # over the trigger hook and anything there would catch it
+    t_arm = (S - Pt) / np.linalg.norm(S - Pt)
+    centre = centre.difference(_halfplane(Pt - t_arm * p["tail_trim_mm"], t_arm))
+    if p.get("sear_front_arc"):
+        centre = centre.difference(_circle(np.asarray(p["sear_front_arc"]["c"], float), p["sear_front_arc"]["r"]))
+    else:
+        k_c = _keepout(p, "sear_centre", S)
+        if k_c is not None:
+            centre = centre.difference(k_c)
+    centre = _largest(_break(_close(centre, p["tool_r_mm"]), p["edge_break_mm"]))
+    # cheeks: boss + nose arm with a Ø3 through-hole for the cross dowel (wall >= cheek_wall), clipped behind the
+    # MidPlate step (x <= step - clearance)
+    cw = rd + p["cheek_hole_wall_mm"]
+    cheek = _hull(_circle(S, p["boss_r_mm"]), _circle(Pn, cw + 0.8))
+    cheek = cheek.intersection(_halfplane(np.array([p["step_x_B"] - p["step_clear_mm"], 0.0]), [1.0, 0.0]))
+    if p.get("sear_lock_pin"):
+        lp = p["sear_lock_pin"]
+        L["_sear_lock_pin"] = S + lp["r"] * _u(lp["dir_deg"])
+        lobe = _hull(_circle(S, p["boss_r_mm"]), _circle(L["_sear_lock_pin"], lp["d"] / 2 + 1.55))
+        centre = _largest(_break(_close(unary_union([centre, lobe]), p["tool_r_mm"]), p["edge_break_mm"]))
+        cheek = unary_union([cheek, lobe])
+    k_k = _keepout(p, "sear_cheek", S)
+    if k_k is not None:
+        cheek = cheek.difference(k_k)
+    cheek = _largest(_break(_close(cheek, p["tool_r_mm"]), p["edge_break_mm"]))
+    if p["tol_offset_mm"]["sear"]:
+        centre = centre.buffer(p["tol_offset_mm"]["sear"], join_style=2)
+        cheek = cheek.buffer(p["tol_offset_mm"]["sear"], join_style=2)
+    tail_dowel = _circle(Pt + np.asarray(p["tol_tail_dowel_B"], float), _rt(p))
+    nose_dowel = _circle(Pn + np.asarray(p["tol_nose_dowel_B"], float), rd)
+    centre_full = _largest(unary_union([centre, tail_dowel]).buffer(0))
+    full = _largest(unary_union([centre_full, cheek, nose_dowel]).buffer(0))
+    hole_wall = float(cheek.exterior.distance(Point(*Pn))) - rd
+    feats = [{"feature": "pivot_boss", "r": p["boss_r_mm"], "bore": "Ø3 H7 reamed, all three plates"},
+             {"feature": "centre_plate", "thick_mm": 7.0, "y": "+-3.45 (nut is +-3.3)", "carries": "boss, tail dowel"},
+             {"feature": "cheeks", "thick_mm": 1.75, "y": "+-3.55..5.30", "carries": "boss, nose cross dowel",
+              "dowel_hole_min_wall_mm": round(hole_wall, 3)},
+             {"feature": "nose_cross_dowel", "centre_B": Pn.tolist(), "part": "ISO 8734 Ø3x10 hardened, pressed in cheeks"},
+             {"feature": "tail_dowel", "centre_B": Pt.tolist(), "part": f"ISO 8734 Ø{2 * rt:g}x6 hardened, milled seat >180 deg, bonded"}]
+    L["_sear_no_tail_dowel"] = _largest(unary_union([centre, cheek, nose_dowel]).buffer(0))
+    L["_sear_centre"], L["_sear_cheek"], L["_dowels"] = centre, cheek, [nose_dowel, tail_dowel]
+    return full, [list(centre_full.exterior.coords)[:-1], list(nose_dowel.exterior.coords)[:-1]], feats
+
+
+def _trigger(p, L, cad_trig_rel, sear_body: Polygon) -> tuple[Polygon, list[dict]]:
+    """Today's trigger (finger lever, pivot boss, spring seat: CAD) minus the clearance swept by the sear body
+    (sear angles sear_sweep_deg, buffered sear_clear_mm), plus a blade pad at the new sear-trigger contact."""
+    T, C, d, S = L["T"], L["C_st"], L["d_t"], L["S"]
+    feats = []
+    cad = Polygon([tuple(T + np.asarray(q)) for q in cad_trig_rel]).buffer(0)
+    feats.append({"feature": "cad_trigger_outline", "source": "CadSnapshot.latch.trigger_poly_rel",
+                  "note": "finger lever, boss, spring seat unchanged"})
+    t_face = np.array([-d[1], d[0]])
+    if t_face[1] < 0:
+        t_face = -t_face                                                # points up the face (release direction)
+    e = p["st_engagement_mm"] + p["edge_break_mm"]
+    a = C - t_face * p["st_blade_len_below_mm"]
+    b = C + t_face * e
+    blade = _break(Polygon([a, b, b + d * p["blade_t_mm"], a + d * p["blade_t_mm"]]), p["edge_break_mm"])
+    back = p["blade_t_mm"] + p["trig_backing_mm"]
+    pad = _hull(Polygon([a, b, b + d * back, a + d * back]), _circle(C + d * (back + 1.5) - t_face * 2.5, 1.5))
+    # bridge from the pad to today's trigger body, passing under the sear tail dowel
+    Pt = L["P_t"]
+    q0 = Pt - t_face * (_rt(p) + p["bridge_gap_mm"] + 1.6)
+    # ...and on into today's body: to the nearest point 1.6 inside its outline, so the bridge always lands in
+    # solid material whatever the layout (a bridge that only grazed the outline was cut off by the clearances)
+    from shapely.ops import nearest_points
+    q = np.array(nearest_points(cad.buffer(-1.6), Point(*q0))[0].coords[0])
+    bridge = unary_union([_hull(_circle(a + d * back * 0.5 - t_face * 1.0, 1.2), _circle(q0, 1.6)),
+                          _hull(_circle(q0, 1.6), _circle(q, 1.6))])
+    # safety lug: a tab whose underside sits safety_gap above the existing safety-pin hole. A CW pull drives the
+    # lug down into the pin, so with the pin in the trigger is blocked after <= gap / r of travel.
+    sp = np.array(p["safety_pin_B"], float)
+    y0 = sp[1] + 1.5 + p["safety_gap_mm"]
+    lug = Polygon([(sp[0] - p["safety_lug_back_mm"], y0), (sp[0] + p["safety_lug_fwd_mm"], y0),
+                   (sp[0] + p["safety_lug_fwd_mm"], y0 + p["safety_lug_h_mm"]), (sp[0] - p["safety_lug_back_mm"], y0 + p["safety_lug_h_mm"])])
+    lug_arm = _hull(lug.buffer(0), _circle(T + np.array([6.0, 1.6]), 2.0))
+    if p.get("trigger_web"):
+        tw = p["trigger_web"]
+        extra = [Point(*q) for q in tw.get("hull_points", [])]
+        hull = unary_union([pad, bridge, cad.intersection(_circle(C, tw["r"]))] + extra).convex_hull
+        if tw.get("z_max") is not None:                                 # only under the hook
+            hull = hull.difference(_halfplane(np.array([C[0], tw["z_max"]]), [0.0, -1.0]))
+        near = unary_union([sear_body, _circle(Pt, _rt(p))]).intersection(_circle(Pt, p["coupled_keepout_r_mm"]))
+        s_lo, s_hi, s_st = p["coupled_sear_deg"]
+        t_lo, t_hi, t_st = p["coupled_trig_deg"]
+        motion = unary_union([affinity.rotate(affinity.rotate(near, -a_s, origin=tuple(S)), a_t, origin=tuple(T))
+                              for a_s in np.arange(s_lo, s_hi + 1e-9, s_st / 2) for a_t in np.arange(t_lo, t_hi + 1e-9, t_st / 2)])
+        web = hull.difference(motion.buffer(p["sear_clear_mm"]))
+        for ln in tw.get("cut_lines", []):
+            web = web.difference(_halfplane(np.asarray(ln["p"], float), -np.asarray(ln["side"], float)))
+        bridge = unary_union([bridge, web])
+        feats.append({"feature": "trigger_web", "r": tw["r"], "cut_lines": tw.get("cut_lines", [])})
+    k_t = _keepout(p, "trigger", T)
+    if p.get("trigger_pad_cut_line"):
+        cl = p["trigger_pad_cut_line"]
+        k_t = _halfplane(np.asarray(cl["p"], float), -np.asarray(cl["side"], float))
+    if k_t is not None:                                                 # new material only; today's outline is a CAD item
+        pad, bridge = pad.difference(k_t), bridge.difference(k_t)
+        feats.append({"feature": "midarm_keepout_cut", "file": p["midarm_keepout_file"], "clear_mm": p["midarm_clear_mm"],
+                      "applies_to": "sear centre plate, sear cheeks, trigger pad and bridge"})
+    body = unary_union([cad, pad, bridge] + ([lug_arm] if p["safety_lug"] else []))
+    # (1) clearance for the whole sear (incl. tail dowel) at latch and over its engage overtravel, trigger at rest;
+    #     the blade is re-added after.
+    lo, hi = p["sear_sweep_deg"]
+    sear_full = unary_union([sear_body, _circle(Pt, _rt(p))])
+    sweep = unary_union([affinity.rotate(sear_full, -a_n, origin=tuple(S)) for a_n in np.arange(lo, hi + 1e-9, 0.5)])
+    # (2) clearance for the sear away from its tail dowel (arm, boss, cheeks) over the COUPLED motion: every sear
+    #     angle in coupled_sear_deg with every trigger angle in coupled_trig_deg, seen in the trigger's rest frame.
+    #     Near the dowel the two parts are meant to touch (hold, release, reset), so that zone is left to the sim.
+    far = sear_full.difference(_circle(Pt, p["coupled_keepout_r_mm"]))
+    s_lo, s_hi, s_st = p["coupled_sear_deg"]
+    t_lo, t_hi, t_st = p["coupled_trig_deg"]
+    rel = []
+    for a_s in np.arange(s_lo, s_hi + 1e-9, s_st):
+        posed = affinity.rotate(far, -a_s, origin=tuple(S))
+        for a_t in np.arange(t_lo, t_hi + 1e-9, t_st):
+            rel.append(affinity.rotate(posed, a_t, origin=tuple(T)))
+    coupled = unary_union(rel)
+    body = body.difference(unary_union([sweep, coupled]).buffer(p["sear_clear_mm"]))
+    # no 7075 on the dowel side of the blade's face plane near the blade: otherwise the clearance arc around the
+    # dowel meets the face plane at a shallow angle and leaves a knife-edge wedge next to the contact
+    # The 7075 around the blade sits (blade_t - pocket depth) behind the insert face, as on the nut: the tail dowel
+    # can only ever meet the hardened face, even with the face recessed or the outline oversize by the tolerances.
+    proud = p["blade_t_mm"] - p["blade_pocket_depth_mm"]
+    body = body.difference(_halfplane(C + d * proud, d).intersection(_circle(C, p["face_plane_clear_r_mm"])))
+    # keep the face side of the blade free of the cut
+    body = _largest(_break(_close(body, p["tool_r_mm"]), p["edge_break_mm"]))
+    if p["tol_offset_mm"]["trigger"]:
+        body = body.buffer(p["tol_offset_mm"]["trigger"], join_style=2)
+    blade = affinity.translate(blade, *(-d * p["tol_st_face_mm"]))     # as-built: + = face proud (toward the dowel)
+    body = body.difference(blade)
+    L["_trig_blade"] = blade
+    trig = _largest(_break(unary_union([body, blade]).buffer(1e-4).buffer(-1e-4), p["edge_break_mm"]))
+    feats += [{"feature": "blade_pad", "backing_mm": p["trig_backing_mm"]},
+              {"feature": "safety_lug", "pin_B": p["safety_pin_B"], "gap_mm": p["safety_gap_mm"]},
+              {"feature": "sear_clearance_cut", "sear_angles_deg_N": [lo, hi], "clear_mm": p["sear_clear_mm"]},
+              {"feature": "sear_blade_insert", "len_mm": p["st_blade_len_below_mm"] + e, "engagement_mm": p["st_engagement_mm"],
+               "release_edge": "blade SPINE, stoned 0.1", "pocket": "square ends: ENGRAVE + FILE (±0.05)"}]
+    return trig, feats
+
+
+SIMPLIFY_MM = 0.003  # chord tolerance of the exported outlines (far below any machining tolerance)
+
+
+def _ccw_list(poly: Polygon, origin) -> list[list[float]]:
+    poly = poly.simplify(SIMPLIFY_MM, preserve_topology=True)
+    xy = np.asarray(poly.exterior.coords)[:-1]
+    if Polygon(xy).exterior.is_ccw is False:
+        xy = xy[::-1]
+    rel = xy - np.asarray(origin)
+    return [[round(float(x), 5), round(float(z), 5)] for x, z in rel]
+
+
+def generate(params: dict[str, Any]) -> dict[str, Any]:
+    from px2_twin.core.cad_import import load_snapshot
+
+    p = {**DEFAULTS, **(params or {})}
+    lc = load_snapshot().latch
+    L = derive(p)
+    nut, f_n = _nut(p, L, lc.nut_poly_rel)
+    sear, sear_vs_nut, f_s = _sear(p, L)
+    trig, f_t = _trigger(p, L, lc.trigger_poly_rel, L["_sear_no_tail_dowel"])
+    rel = lambda ring: [[round(float(x - L["S"][0]), 5), round(float(z - L["S"][1]), 5)] for x, z in ring]
+    return {
+        "pivots_B": {"nut": [round(float(v), 5) for v in L["N"]], "sear": [round(float(v), 5) for v in L["S"]],
+                     "trigger": [round(float(v), 5) for v in L["T"]]},
+        "profiles_rel_B": {"nut": _ccw_list(nut, L["N"]), "sear": _ccw_list(sear, L["S"]), "trigger": _ccw_list(trig, L["T"]),
+                           "sear_vs_nut": [_ccw_list(Polygon(r), L["S"]) for r in sear_vs_nut]},
+    }
+
+
+def describe(params: dict[str, Any]) -> dict[str, Any]:
+    """Derived layout points and feature list (for docs / handoff), not used by the sim."""
+    from px2_twin.core.cad_import import load_snapshot
+
+    p = {**DEFAULTS, **(params or {})}
+    lc = load_snapshot().latch
+    L = derive(p)
+    _, f_n = _nut(p, L, lc.nut_poly_rel)
+    _, _, f_s = _sear(p, L)
+    _, f_t = _trigger(p, L, lc.trigger_poly_rel, L["_sear_no_tail_dowel"])
+    return {"layout": {k: (v.tolist() if isinstance(v, np.ndarray) else v) for k, v in L.items() if not k.startswith("_")},
+            "features": {"nut": f_n, "sear": f_s, "trigger": f_t}, "params": p}

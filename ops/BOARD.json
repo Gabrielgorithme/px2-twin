@@ -1,0 +1,1079 @@
+{
+ "version": 1,
+ "created": "2026-11-30",
+ "note": "Plan only. Moving state is in ops/state/<TASK>.json. Only the supervisor edits this file.",
+ "states": [
+  "todo",
+  "doing",
+  "needs_audit",
+  "auditing",
+  "rework",
+  "done",
+  "parked"
+ ],
+ "priority": {
+  "0": "dry run, before anything else",
+  "1": "core, start first",
+  "2": "after the core in its lane",
+  "3": "extras"
+ },
+ "lanes": {
+  "OPS": {
+   "machine": "both",
+   "surface": "with Gabriel",
+   "owns": [
+    "ops/"
+   ]
+  },
+  "CORE": {
+   "machine": "WINDER",
+   "surface": "headless loop",
+   "owns": [
+    "px2_twin/core/",
+    "px2_twin/api/",
+    "px2_twin/cli.py",
+    "data/presets/",
+    "tests/",
+    "tools/drift.py",
+    "docs/core/"
+   ]
+  },
+  "TRIG": {
+   "machine": "WINDER",
+   "surface": "headless loop",
+   "owns": [
+    "px2_twin/sims/latch_contact/",
+    "tools/latch_audit.py",
+    "docs/trigger_v3/"
+   ]
+  },
+  "STR": {
+   "machine": "WINDER",
+   "surface": "headless loop",
+   "owns": [
+    "px2_twin/sims/draw_force/",
+    "px2_twin/sims/string_opt/",
+    "docs/strings/"
+   ]
+  },
+  "BAL": {
+   "machine": "WINDER",
+   "surface": "headless loop",
+   "owns": [
+    "px2_twin/sims/shot_energy/",
+    "px2_twin/sims/shot_dynamics/",
+    "px2_twin/sims/bolt/",
+    "docs/ballistics/"
+   ]
+  },
+  "VIS": {
+   "machine": "WINDER",
+   "surface": "headless loop",
+   "owns": [
+    "px2_twin/web/",
+    "tools/mesh_pipeline.py",
+    "data/meshes/",
+    "docs/show/"
+   ]
+  },
+  "CAD": {
+   "machine": "MSI",
+   "surface": "headless loop + SolidWorks MCP",
+   "owns": [
+    "OneDrive\\PX2 SolidWorks files",
+    "data/cad_snapshots/",
+    "data/cad_exports/",
+    "docs/cad/"
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "id": "BOOT-01",
+   "lane": "OPS",
+   "title": "MSI: tools, git import of DigitalTwin, tests green, push",
+   "priority": 1,
+   "deps": [],
+   "needs_audit": false,
+   "outputs": [
+    "C:\\PX2work\\twin (git, branch main)",
+    "GitHub remote px2-twin",
+    "ops/ imported from OneDrive\\PX2\\Ops"
+   ],
+   "acceptance": [
+    "PREFLIGHT P1, P2, P5, P6, P8, P11 pass on the MSI",
+    "pytest: 29 pass in the new clone",
+    "old runner stopped with its STOP file",
+    "archive note written at OneDrive\\PX2\\DigitalTwin"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BOOT-02",
+   "lane": "OPS",
+   "title": "Winder: clone, venv, tests green",
+   "priority": 1,
+   "deps": [
+    "BOOT-01"
+   ],
+   "needs_audit": false,
+   "outputs": [
+    "C:\\PX2work\\twin on Winder",
+    "venv on Winder"
+   ],
+   "acceptance": [
+    "PREFLIGHT P1, P2, P5, P6, P8 pass on Winder",
+    "pytest: 29 pass on Winder",
+    "nothing written under OneDrive\\PX2 from Winder"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BOOT-03",
+   "lane": "OPS",
+   "title": "MSI: SolidWorks MCP reachable from a headless run",
+   "priority": 1,
+   "deps": [
+    "BOOT-01"
+   ],
+   "needs_audit": false,
+   "outputs": [
+    "SolidWorks MCP entry in ~/.claude.json on the MSI"
+   ],
+   "acceptance": [
+    "PREFLIGHT P3 passes: sw_ping answers from claude -p"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BOOT-04",
+   "lane": "OPS",
+   "title": "Verify the loop scripts, helper and prompts on Windows",
+   "priority": 1,
+   "deps": [
+    "BOOT-01"
+   ],
+   "needs_audit": false,
+   "outputs": [
+    "ops/run/ scripts and prompts working on Windows (they were written and tested on Linux with a stand-in for the claude command)",
+    "ops/run/pcs.json with the model id"
+   ],
+   "acceptance": [
+    "BOOTSTRAP.md steps 7 to 9 pass on each PC",
+    "the real claude command line used by loop.py runs a headless session with no permission denial"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BOOT-05",
+   "lane": "OPS",
+   "title": "Fire drills and operator session",
+   "priority": 1,
+   "deps": [
+    "BOOT-03",
+    "BOOT-04",
+    "BOOT-02"
+   ],
+   "needs_audit": false,
+   "outputs": [
+    "ops/reports/BOOT-05.md with the result of each drill"
+   ],
+   "acceptance": [
+    "PREFLIGHT drills D1-D5 pass or have a written fallback",
+    "operator session open on the MSI with SolidWorks approved for the session"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BOOT-06",
+   "lane": "OPS",
+   "title": "Cloud watchdog and phone push",
+   "priority": 1,
+   "deps": [
+    "BOOT-01"
+   ],
+   "needs_audit": false,
+   "outputs": [
+    "hourly cloud scheduled session"
+   ],
+   "acceptance": [
+    "a test event in ops/health/events.jsonl reaches Gabriel's phone"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "DRY-01",
+   "lane": "CORE",
+   "title": "Dry run: prove lane, audit and merge end to end",
+   "priority": 0,
+   "deps": [
+    "BOOT-04",
+    "BOOT-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "docs/core/dry_run.md"
+   ],
+   "acceptance": [
+    "docs/core/dry_run.md exists on main and states the PC name, the Python version and the number of tests that pass",
+    "the task went todo -> doing -> needs_audit -> auditing -> audited -> done through the loops, with a report and an audit report"
+   ],
+   "notes": "Deliberately tiny. Gabriel watches this one complete before going to bed."
+  },
+  {
+   "id": "CORE-01",
+   "lane": "CORE",
+   "title": "Drift detector: CAD vs twin parameters",
+   "priority": 1,
+   "deps": [
+    "BOOT-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "tools/drift.py",
+    "ops/reports/CORE-01.md",
+    "data/presets/asbuilt_<date>.json"
+   ],
+   "acceptance": [
+    "reports the known drift: preset lever crank 85.0 / midarm 126.75 vs CAD 86.4 / 125.4 (CAD_CHANGES_2026-11-29 section 1)",
+    "every DesignSpec value that has a CAD counterpart is compared, with the CAD source named",
+    "frozen presets untouched; corrected values go in a new preset",
+    "runs from the CLI and returns non-zero on unexplained drift"
+   ],
+   "notes": "Start from Claude outputs/CAD_CHANGES_2026-11-29.md and the 2026-11-30 snapshots; switch to CAD-02's snapshot when it lands."
+  },
+  {
+   "id": "CORE-02",
+   "lane": "CORE",
+   "title": "Reconcile twin limits with North Star defaults",
+   "priority": 2,
+   "deps": [
+    "CORE-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "LimitsSpec with separate design targets and hard limits",
+    "ops/decisions/CORE.md entry"
+   ],
+   "acceptance": [
+    "hand force target 100 N and strain target 1.0 % exist alongside the existing fail limits (150 N, 1.5 %)",
+    "no existing check becomes easier to pass",
+    "all tests green"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "CORE-03",
+   "lane": "CORE",
+   "title": "Calibration chain: one measurement updates everything",
+   "priority": 2,
+   "deps": [
+    "CORE-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "CalibrationData applied by the engine",
+    "CLI: px2-twin calibrate",
+    "tests"
+   ],
+   "acceptance": [
+    "setting measured_E_GPa reruns draw_force and everything downstream and flips provenance from assumed to measured on the affected checks",
+    "same for slot and latch friction",
+    "with no calibration file the results are bit-identical to before"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "CORE-04",
+   "lane": "CORE",
+   "title": "Cycle timeline contract",
+   "priority": 1,
+   "deps": [
+    "BOOT-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/core/cycle.py (schema)",
+    "docs/core/cycle_contract.md",
+    "adapter for each existing sim"
+   ],
+   "acceptance": [
+    "one schema gives, for any time in the cycle, the pose of every moving part in frame B plus the forces and contacts each sim knows",
+    "phases: return, catch, draw, latch, stow, trigger pull, release, launch, after-shot",
+    "existing sims map onto it without changing their results",
+    "VIS and BAL lanes have reviewed the draft (their notes are in the report)"
+   ],
+   "notes": "This is the interface between the simulations and the 3D viewer. Publish a draft early so VIS-01 and BAL-03 can start against it.",
+   "model": "fable"
+  },
+  {
+   "id": "CORE-05",
+   "lane": "CORE",
+   "title": "Validation registry and aggregation gate",
+   "priority": 2,
+   "deps": [
+    "CORE-04"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "data/validation.json (sim -> audited commit, CAD snapshot id)",
+    "engine and API expose it"
+   ],
+   "acceptance": [
+    "a sim whose code or CAD snapshot changed since its audit shows as not validated",
+    "the viewer can read the flag"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "CORE-06",
+   "lane": "CORE",
+   "title": "Instant preview for the knobs",
+   "priority": 3,
+   "deps": [
+    "STR-02",
+    "BAL-03",
+    "CORE-04"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "precomputed maps or surrogate",
+    "API endpoint"
+   ],
+   "acceptance": [
+    "preview error against the exact chain is stated and shown in the UI",
+    "the exact chain is one click away"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "TRIG-01",
+   "lane": "TRIG",
+   "title": "Step-independent break detection (review B4)",
+   "priority": 1,
+   "deps": [
+    "BOOT-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "latch_contact solver change",
+    "docs/trigger_v3/convergence.md"
+   ],
+   "acceptance": [
+    "R14 holds: nominal and the reviewer's worst 20 give the same break angle, R3, R4, R7 at step, half and quarter step, at mu 0.05, 0.15, 0.30",
+    "no check or threshold changed",
+    "pytest green"
+   ],
+   "notes": "Do this first: every other trigger number depends on it."
+  },
+  {
+   "id": "TRIG-02",
+   "lane": "TRIG",
+   "title": "R9a on the real contact path, then fix the spine overstress (B2)",
+   "priority": 1,
+   "deps": [
+    "TRIG-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "check extended to edge break, spine and axis tilt",
+    "design change",
+    "alternatives comparison"
+   ],
+   "acceptance": [
+    "R9a evaluated along the whole loaded path including the blade spine and with 2-5.6 mrad tilt",
+    "<= 3000 MPa at 517 and 600 N for edge break 0.05-0.20",
+    "at least two alternative fixes compared"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "TRIG-03",
+   "lane": "TRIG",
+   "title": "Nut insert pocket closed at the outboard end (B3)",
+   "priority": 1,
+   "deps": [
+    "TRIG-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "generator change",
+    "R9c both sliding directions"
+   ],
+   "acceptance": [
+    "bond shear <= 10 MPa during creep and at release",
+    "a 7075 wall backs the insert in the direction it is dragged"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "TRIG-04",
+   "lane": "TRIG",
+   "title": "All D5 rules at 517 and 600 N (B5)",
+   "priority": 1,
+   "deps": [
+    "TRIG-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "driver runs both loads",
+    "design change if needed"
+   ],
+   "acceptance": [
+    "R8 15-30 N for mu 0.05-0.30 and never > 45 N, at both loads, from true runs not scaling"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "TRIG-05",
+   "lane": "TRIG",
+   "title": "Nut closing against the real midarm eye (B1 / IF-1)",
+   "priority": 1,
+   "deps": [
+    "TRIG-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "eye modelled from 2026-11-30_trigger_zone_envelope.json",
+    "alternatives comparison",
+    "CAD requirement for CAD-05"
+   ],
+   "acceptance": [
+    "capture at mu 0.05, 0.15, 0.30 with the real geometry in the nut band",
+    "R12: interference 0, push >= 12 deg",
+    "alternatives compared: relieve the eye to <= R3.3, relieve the nut, or make the eye the closer by design"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "TRIG-06",
+   "lane": "TRIG",
+   "title": "Physical window definition for R4 / R6 (replaces the 50 % window)",
+   "priority": 2,
+   "deps": [
+    "TRIG-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "check definition proposal",
+    "ops/parked/ entry if the rule text must change"
+   ],
+   "acceptance": [
+    "R4 and R6 evaluated while the contact is on the flat; the roll-off is covered by TRIG-02",
+    "a change to a rule's text is not made by the lane: it is parked for Gabriel with the numbers"
+   ],
+   "notes": "Safety item: rules here are only tightened (North Star section 4)."
+  },
+  {
+   "id": "TRIG-07",
+   "lane": "TRIG",
+   "title": "Tolerance realism and dry friction",
+   "priority": 1,
+   "deps": [
+    "TRIG-02",
+    "TRIG-03",
+    "TRIG-04",
+    "TRIG-05"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "Monte Carlo at D12 bands and at the reviewer's wide bands, 3 friction values",
+    "sensitivity ranking of dimensions"
+   ],
+   "acceptance": [
+    "all rules pass at D12 bands for mu 0.05-0.30, or each failing rule has an alternative that passes",
+    "yield at the wide bands (outline +-0.05, holes +-0.04, seats +-0.03) reported per rule",
+    "dry friction (mu 0.30) is reported but need not pass: Gabriel delegated that choice. If the release relies on oil, the handoff says so in its first lines"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "TRIG-08",
+   "lane": "TRIG",
+   "title": "Buildability: sketchable outlines, plain offsets, machining notes",
+   "priority": 2,
+   "deps": [
+    "TRIG-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "trigger outline as lines and arcs",
+    "0.06 closer set-back as a plain offset",
+    "machining notes"
+   ],
+   "acceptance": [
+    "every feature in the handoff can be sketched with lines and arcs",
+    "re-run after the offset change shows no rule regression"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "TRIG-09",
+   "lane": "TRIG",
+   "title": "Part sanity pass on nut, sear, trigger",
+   "priority": 1,
+   "deps": [
+    "TRIG-02",
+    "TRIG-03",
+    "TRIG-05"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "thickness map per part",
+    "changes where strength is free"
+   ],
+   "acceptance": [
+    "AUDIT_STANDARD section E applied by the lane before the auditor does",
+    "no loaded section under the defaults without a written reason"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "TRIG-10",
+   "lane": "TRIG",
+   "title": "Trigger v3.1 release package",
+   "priority": 1,
+   "deps": [
+    "TRIG-04",
+    "TRIG-06",
+    "TRIG-07",
+    "TRIG-08",
+    "TRIG-09"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "data/cad_snapshots/trigger_v3_1_spec_B.json",
+    "docs/trigger_v3/handoff.md",
+    "plate and neighbour requirements"
+   ],
+   "acceptance": [
+    "full audit A-H passes",
+    "every blocking item B1-B5 of 05_review.md closed with numbers",
+    "state 'done' here is the release to CAD"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "CAD-00",
+   "lane": "CAD",
+   "title": "Backup, open, baseline",
+   "priority": 1,
+   "deps": [
+    "BOOT-05"
+   ],
+   "needs_audit": false,
+   "outputs": [
+    "OneDrive\\PX2_backup_<date>_SW.zip",
+    "position snapshot",
+    "whats_wrong baseline"
+   ],
+   "acceptance": [
+    "zip passes testzip",
+    "PX2 opened from the saved state (not a stale in-memory pose)",
+    "baseline rebuild errors listed"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "CAD-01",
+   "lane": "CAD",
+   "title": "Export pack v1 for the twin (read-only)",
+   "priority": 1,
+   "deps": [
+    "CAD-00"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "data/cad_exports/<id>/: per-part mesh, mass, centre of mass, inertia, material; assembly transforms in Load and Preload; moving-part groups"
+   ],
+   "acceptance": [
+    "every component of PX2 has an entry keyed by its component name",
+    "frame B, mm, with the world-to-B transform and residuals",
+    "no save, no configuration left switched",
+    "masses sum to the assembly mass within 1 %"
+   ],
+   "notes": "Feeds VIS-02 and BAL-01. Switching configurations re-solves free mechanisms: close without saving afterwards."
+  },
+  {
+   "id": "CAD-02",
+   "lane": "CAD",
+   "title": "As-built snapshot for the twin",
+   "priority": 1,
+   "deps": [
+    "CAD-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "data/cad_snapshots/<date>_asbuilt.json"
+   ],
+   "acceptance": [
+    "linkage (crank, midarm), slots, pin paths, nut pivot, latch polygons, string anchors read from the CAD, each with its source dimension",
+    "the 1 mm nut pivot discrepancy (CAD 16.0 vs sim 17.0) resolved or explained"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "CAD-03",
+   "lane": "CAD",
+   "title": "Known fixes that don't depend on the new trigger",
+   "priority": 2,
+   "deps": [
+    "CAD-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "CAD edits",
+    "CAD change log entry"
+   ],
+   "acceptance": [
+    "P2: MidPlateV2 inner faces at |y| >= 5.5 for x <= -189.5",
+    "IF-3: TriggerSpringSupport clearance >= 0.5 mm",
+    "fix list #9 (midarm vs oblong slider overlap) and #10 (HandleStock excluded)",
+    "CAD audit checklist passes"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "CAD-04",
+   "lane": "CAD",
+   "title": "Lever and handle clearance at full draw",
+   "priority": 3,
+   "deps": [
+    "CAD-03"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "clearance report at crank 133.6 deg and 139.7 deg",
+    "Handle / HandleSwivel changes if needed"
+   ],
+   "acceptance": [
+    "lever has priority; handles adapt",
+    "fix list #38 closed"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "CAD-05",
+   "lane": "CAD",
+   "title": "Trigger v3.1 parts and plate changes",
+   "priority": 1,
+   "deps": [
+    "TRIG-10",
+    "CAD-03"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "NutV2, Sear, TriggerLeft/Right, plate holes and reliefs, midarm change from TRIG-05"
+   ],
+   "acceptance": [
+    "built from docs/trigger_v3/handoff.md with true lines and arcs",
+    "new backup zip before the first edit",
+    "CAD audit checklist passes",
+    "part sanity (E) on every touched part"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "CAD-06",
+   "lane": "CAD",
+   "title": "Cable anchors and string lengths from the string study",
+   "priority": 2,
+   "deps": [
+    "STR-03",
+    "CAD-03"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "Tensioner / CableKnob changes",
+    "string sketches for Load and Preload"
+   ],
+   "acceptance": [
+    "anchor positions and lengths match STR-03's pick",
+    "fix list #36 closed"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "CAD-07",
+   "lane": "CAD",
+   "title": "Verify, re-export, close the loop",
+   "priority": 1,
+   "deps": [
+    "CAD-05"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "export pack v2",
+    "new as-built snapshot",
+    "drift report"
+   ],
+   "acceptance": [
+    "interference clean at catch, mid-stroke, full draw, rear stop, stowed",
+    "zero rebuild errors",
+    "drift detector clean against the twin"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "STR-01",
+   "lane": "STR",
+   "title": "Baseline and metrics",
+   "priority": 1,
+   "deps": [
+    "BOOT-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "docs/strings/baseline.md"
+   ],
+   "acceptance": [
+    "reproduces 517 N, 19.8 J, 1.00 % strain, 145.6 mm stroke from the twin",
+    "metrics defined: fill factor (mean / peak hook force), stored energy, peak strain, axle load and direction, cam rotation, brace tension, string and cable tension",
+    "work on the hook equals limb energy gain within a stated tolerance"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "STR-02",
+   "lane": "STR",
+   "title": "Design-space map: string lengths, cable anchors, limb section",
+   "priority": 1,
+   "deps": [
+    "STR-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "sweep data",
+    "docs/strings/map.md with the trade-off plots"
+   ],
+   "acceptance": [
+    "swept: primary and secondary length, cable anchor position, limb width 20-30 mm, thickness 5 and 6 mm, E 30-40 GPa",
+    "slack (negative brace tension) and cam-rotation-limited combinations excluded and shown",
+    "the best fill factor reachable with cams frozen is stated, with what limits it"
+   ],
+   "notes": "Fix list #36: the cable anchors pull the limbs back rather than inward. Moving them changes the limb loading from column toward bending."
+  },
+  {
+   "id": "STR-03",
+   "lane": "STR",
+   "title": "Pick a build, with alternatives",
+   "priority": 1,
+   "deps": [
+    "STR-02",
+    "STR-05"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "recommended build + 2 alternatives",
+    "string-length table (about a dozen lengths around the pick)",
+    "draw curve JSON"
+   ],
+   "acceptance": [
+    "pick maximises stored energy and fill factor inside the North Star defaults",
+    "one alternative relaxes a default and says what it costs and buys",
+    "robust across E 30-40 GPa",
+    "if the R9-class target is out of reach with cams frozen, a cam proposal is written up, not implemented"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "STR-04",
+   "lane": "STR",
+   "title": "Knock-on checks with the picked curve",
+   "priority": 1,
+   "deps": [
+    "STR-03",
+    "CORE-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "twin run with the new curve"
+   ],
+   "acceptance": [
+    "carriage statics, slider, stow, hand force and latch load rerun",
+    "every check that changed status is listed"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "STR-05",
+   "lane": "STR",
+   "title": "Limb fatigue: how far past 1.0 % is defensible",
+   "priority": 2,
+   "deps": [
+    "BOOT-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "docs/strings/fatigue.md with sources"
+   ],
+   "acceptance": [
+    "strain-life data for pultruded E-glass in bending, with sources",
+    "a strain limit for 1e5 cycles with its uncertainty",
+    "provenance: assumed (literature), not simulated"
+   ],
+   "notes": "",
+   "model": "opus"
+  },
+  {
+   "id": "BAL-01",
+   "lane": "BAL",
+   "title": "Moving-mass model",
+   "priority": 1,
+   "deps": [
+    "BOOT-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "docs/ballistics/masses.md",
+    "data file of masses and inertias"
+   ],
+   "acceptance": [
+    "limb effective mass, cam inertia, axle assemblies, strings, bolt: each with source and provenance",
+    "values from the handoff are 'assumed' until CAD-01's export replaces them"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BAL-02",
+   "lane": "BAL",
+   "title": "Energy-balance launch model",
+   "priority": 1,
+   "deps": [
+    "STR-01",
+    "BAL-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/sims/shot_energy/"
+   ],
+   "acceptance": [
+    "bolt speed and efficiency vs bolt mass",
+    "limiting cases: massless bow gives 100 %, zero bolt mass gives the dry-fire speed"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BAL-03",
+   "lane": "BAL",
+   "title": "Time-domain shot model",
+   "priority": 1,
+   "deps": [
+    "BAL-02",
+    "CORE-04"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/sims/shot_dynamics/"
+   ],
+   "acceptance": [
+    "from sear release to bolt departure: bolt speed, time, string and cable tension, axle load",
+    "energy conserved within a stated tolerance; time step halved twice",
+    "bolt speed agrees with BAL-02 within 5 % or the difference is explained term by term"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BAL-04",
+   "lane": "BAL",
+   "title": "After-shot loads, dry fire included",
+   "priority": 2,
+   "deps": [
+    "BAL-03"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "peak loads after departure"
+   ],
+   "acceptance": [
+    "peak string and cable tension, axle load, limb strain after departure, with and without a bolt",
+    "each compared with the static value the parts were sized for (ratio)"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BAL-05",
+   "lane": "BAL",
+   "title": "Bolt behaviour on the rail",
+   "priority": 2,
+   "deps": [
+    "BAL-03"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/sims/bolt/"
+   ],
+   "acceptance": [
+    "bolt flex and stability under the launch acceleration for the candidate bolt masses and spines",
+    "a bolt recommendation with its reasoning"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "VIS-01",
+   "lane": "VIS",
+   "title": "3D viewer skeleton",
+   "priority": 1,
+   "deps": [
+    "BOOT-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/web/3d/"
+   ],
+   "acceptance": [
+    "loads a part tree, orbits, selects parts",
+    "look switch: realistic / engineering",
+    "overlay toggle framework",
+    "timeline scrubber reading the cycle contract draft",
+    "served by the existing local app; no external hosting"
+   ],
+   "notes": "Use STEP\\PX2.STEP for geometry until CAD-01 lands."
+  },
+  {
+   "id": "VIS-02",
+   "lane": "VIS",
+   "title": "Mesh pipeline from the CAD export",
+   "priority": 1,
+   "deps": [
+    "VIS-01",
+    "CAD-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "tools/mesh_pipeline.py",
+    "data/meshes/<id>/"
+   ],
+   "acceptance": [
+    "one mesh per component, named as in the CAD, in frame B",
+    "re-running on a new export needs no manual step",
+    "materials mapped from PX2 Materials"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "VIS-03",
+   "lane": "VIS",
+   "title": "Drive the parts from the simulations",
+   "priority": 1,
+   "deps": [
+    "VIS-02",
+    "CORE-04"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "pose drivers"
+   ],
+   "acceptance": [
+    "lever, midarm, carriage, nut, sear, trigger, cams follow the sims through the whole cycle",
+    "limbs and strings drawn in their simulated shape, not as rigid parts",
+    "at the Load and Preload poses the 3D matches the CAD transforms within a stated tolerance"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "VIS-04",
+   "lane": "VIS",
+   "title": "Overlays",
+   "priority": 2,
+   "deps": [
+    "VIS-03"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "force vectors, contact points, pressure / stress colouring, check badges, provenance labels"
+   ],
+   "acceptance": [
+    "every overlay value is read from a sim output",
+    "not-validated sims are badged (CORE-05)"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "VIS-05",
+   "lane": "VIS",
+   "title": "Zoom views and section cut",
+   "priority": 2,
+   "deps": [
+    "VIS-03"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "latch, carriage and slots, cams and strings"
+   ],
+   "acceptance": [
+    "each zoom stays on the shared timeline"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "VIS-06",
+   "lane": "VIS",
+   "title": "Shot playback",
+   "priority": 2,
+   "deps": [
+    "VIS-03",
+    "BAL-03"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "launch and after-shot on the timeline"
+   ],
+   "acceptance": [
+    "slow-motion playback driven by BAL-03 and BAL-04 output"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "VIS-07",
+   "lane": "VIS",
+   "title": "Show the layers of the 2.5D trigger parts",
+   "priority": 2,
+   "deps": [
+    "BOOT-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "layer view in the latch panel",
+    "the same information in the 3D viewer when VIS-03 exists"
+   ],
+   "acceptance": [
+    "each trigger-group part shows its stack along y: nut, sear centre plate and two cheeks, the two trigger halves, inserts, dowels and pins, with thickness and y-range",
+    "a layer can be isolated or hidden; the side view makes clear which layer carries which contact",
+    "geometry and y-ranges come from the spec and the CAD envelope export, not drawn by hand"
+   ],
+   "notes": "Gabriel noticed on 2026-11-30 that the twin gives no visibility of these layers. Sources: docs/trigger_v2/04_handoff.md (plate thicknesses and y-ranges), data/cad_snapshots/2026-11-30_trigger_zone_envelope.json."
+  },
+  {
+   "id": "SHOW-01",
+   "lane": "VIS",
+   "title": "LinkedIn animation, regenerated on the released trigger",
+   "priority": 3,
+   "deps": [
+    "TRIG-10"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "docs/show/"
+   ],
+   "acceptance": [
+    "built from the saved runs with the existing viz scripts",
+    "shows v3.1, not the unreleased v3",
+    "nothing is posted"
+   ],
+   "notes": "The reviewer already produced hero, ghosts, dashboard, before/after and a scrubber for v3."
+  }
+ ],
+ "parked_for_gabriel": [
+  {
+   "id": "G-01",
+   "what": "Limb stiffness hang test (fix list #33): 20 mm strip, 200 mm overhang, 2 kg, expect 7-8 mm at E 35 GPa.",
+   "why": "Every force scales with E. One measurement updates the whole chain (CORE-03)."
+  },
+  {
+   "id": "G-02",
+   "what": "Test plate on the Genmitsu to measure real hole-position accuracy.",
+   "why": "The reviewer found the +-0.02 band optimistic; R3 yield depends on it."
+  }
+ ]
+}

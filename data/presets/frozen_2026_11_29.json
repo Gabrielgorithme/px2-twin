@@ -1,0 +1,77 @@
+{
+  "name": "frozen_2026_11_29",
+  "description": "Frozen 2026-11-29 redesign (Option C): 20 mm limbs E=35 GPa primary +20 mm/half, dx=20, MidPlates 4 mm inward, 3 mm slider flats, midarm 126.75 (+12), R17 104 deg stow, closer rod at old D1.",
+  "limbs_strings": {
+    "limb_width_mm": 20.0,
+    "limb_thickness_mm": 5.0,
+    "limbs_per_cam": 2,
+    "E_GPa": 35.0,
+    "E_provenance": "assumed",
+    "section_mode": "scaled_25mm",
+    "delta_Lp_mm": 20.0,
+    "delta_Ls_mm": 0.0,
+    "secondary_post_B": [-188.187, 27.677]
+  },
+  "carriage": {
+    "zR": 6.0,
+    "zF": 17.0,
+    "dx": 20.0,
+    "hx": -2.8,
+    "zs": 25.5,
+    "qx": 0.0,
+    "qz": 0.0,
+    "has_closer_rod": true,
+    "closer_rod_C": [5.32, 11.0],
+    "rear_stop_x_B": -183.52
+  },
+  "plates_sliders": {
+    "t_mid_mm": 4.0,
+    "t_out_mm": 2.0,
+    "mid_outer_y_mm": 7.5,
+    "out_inner_y_mm": 10.5,
+    "out_bore_outer_y_mm": 14.5,
+    "mid_bore_inner_y_mm": 4.5,
+    "plate_y_band": [8.1, 10.0],
+    "t_midarm_mm": 3.0,
+    "midarm_gap_half_mm": 0.5,
+    "slider_flat_mm": 3.0,
+    "slider_across_flats_mm": 4.1,
+    "slider_bore_mm": 3.0,
+    "slot_width_mm": 4.2,
+    "slot_wall_clearance_mm": 0.05,
+    "E_slider_MPa": 3500.0,
+    "dowel_d_mm": 3.0,
+    "dowel_E_MPa": 210000.0,
+    "K_uneven": 1.1,
+    "pin_bending_a_mm": 1.8,
+    "mu": 0.2,
+    "use_legacy_y_stations": false
+  },
+  "lever": {
+    "pivot_B": [-229.89, 6.0],
+    "crank_radius_mm": 85.0,
+    "midarm_length_mm": 126.75,
+    "grip_radius_mm": 228.96,
+    "usable_angle_deg": 112.0,
+    "max_cad_angle_deg": 135.0
+  },
+  "stow": {
+    "Rc_mm": 17.0,
+    "arc_deg": 104.0,
+    "overshoot_zone_mm": 400.0,
+    "zmax_mm": 23.0,
+    "lever_tip_x_B": 0.0,
+    "lever_top_z_B": -2.4,
+    "cad_lever_tip_x_B": 1.9,
+    "cad_lever_top_z_B": -0.65
+  },
+  "latch": {
+    "nut_pivot_B": [-185.99, 17.0],
+    "mu": 0.15,
+    "travel_max_mm": 40.0,
+    "rear_curve_enabled": false,
+    "nut_th_min_deg": -15.0,
+    "nut_th_max_deg": 46.0,
+    "closer_offset_B": [0.0, 0.0]
+  }
+}

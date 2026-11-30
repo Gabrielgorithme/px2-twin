@@ -1,0 +1,98 @@
+"""FastAPI server exposing TwinEngine, presets, schemas, sweeps, and the web cockpit."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from px2_twin.core.cad_import import load_snapshot
+from px2_twin.core.engine import TwinEngine, apply_overrides, list_presets, load_preset
+from px2_twin.core.paths import WEB_DIR
+from px2_twin.core.schema import DesignSpec
+
+app = FastAPI(title="PX2 Digital Twin", version="0.1.0")
+ENGINE = TwinEngine()
+
+if WEB_DIR.exists():
+    app.mount("/web", StaticFiles(directory=str(WEB_DIR)), name="web")
+
+
+class RunRequest(BaseModel):
+    preset: str = "frozen_2026_11_29"
+    overrides: dict[str, Any] = Field(default_factory=dict)
+    cad_snapshot: str = "2026-11-29_baseline"
+    targets: list[str] | None = None
+
+
+class SweepRequest(BaseModel):
+    preset: str = "frozen_2026_11_29"
+    overrides: dict[str, Any] = Field(default_factory=dict)
+    cad_snapshot: str = "2026-11-29_baseline"
+    param: str
+    values: list[Any]
+
+
+@app.get("/")
+def index():
+    index_path = WEB_DIR / "index.html"
+    if not index_path.exists():
+        raise HTTPException(status_code=404, detail="Web UI not found")
+    return FileResponse(str(index_path))
+
+
+@app.get("/api/schema")
+def get_schema():
+    order = ENGINE.execution_order()
+    sims_meta = [
+        {
+            "name": s.name,
+            "label": s.label,
+            "plane": s.plane,
+            "version": s.version,
+            "requires": s.requires,
+            "design_sections": list(s.design_sections) if s.design_sections else None,
+        }
+        for s in (ENGINE.sims[n] for n in order)
+    ]
+    return {
+        "design_schema": DesignSpec.model_json_schema(),
+        "sims": sims_meta,
+        "dag_order": order,
+    }
+
+
+@app.get("/api/presets")
+def get_presets():
+    names = list_presets()
+    return {
+        "names": names,
+        "presets": {n: load_preset(n).model_dump() for n in names},
+    }
+
+
+@app.post("/api/run")
+def run_twin(req: RunRequest):
+    try:
+        base = load_preset(req.preset)
+        design = apply_overrides(base, req.overrides)
+        cad = load_snapshot(req.cad_snapshot)
+        res = ENGINE.run(design, cad=cad, targets=req.targets, preset_name=req.preset)
+        return res.model_dump()
+    except (FileNotFoundError, KeyError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/sweep")
+def run_sweep(req: SweepRequest):
+    try:
+        base = load_preset(req.preset)
+        design = apply_overrides(base, req.overrides)
+        cad = load_snapshot(req.cad_snapshot)
+        rows = ENGINE.sweep(design, req.param, req.values, cad=cad)
+        return {"param": req.param, "rows": rows}
+    except (FileNotFoundError, KeyError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

@@ -1,0 +1,81 @@
+{
+ "note": "Which loops run on which PC, and the settings every loop reads at each iteration. Model tiers: a task's 'model' in BOARD.json wins, then the loop's 'model' here, then default_model. A task that has failed an audit is reworked on 'escalate_to'. Only the supervisor (or Gabriel) edits this file.",
+ "settings": {
+  "claude_exe": "claude",
+  "claude_args": [
+   "--permission-mode",
+   "auto",
+   "--permission-prompts",
+   "none",
+   "--output-format",
+   "json"
+  ],
+  "task_timeout_s": 10800,
+  "audit_timeout_s": 7200,
+  "sup_timeout_s": 2400,
+  "sup_tick_s": 1200,
+  "idle_s": 300,
+  "max_attempts": 4,
+  "models": {
+   "fable": "claude-fable-5-2",
+   "opus": "claude-opus-5-5"
+  },
+  "default_model": "fable",
+  "escalate_to": "fable"
+ },
+ "pcs": {
+  "MSI": {
+   "loops": [
+    {
+     "name": "SUP",
+     "role": "supervisor"
+    },
+    {
+     "name": "CAD",
+     "role": "lane",
+     "lane": "CAD"
+    },
+    {
+     "name": "AUD-M",
+     "role": "auditor",
+     "cad": true
+    }
+   ]
+  },
+  "WINDER": {
+   "loops": [
+    {
+     "name": "CORE",
+     "role": "lane",
+     "lane": "CORE",
+     "model": "opus"
+    },
+    {
+     "name": "TRIG",
+     "role": "lane",
+     "lane": "TRIG"
+    },
+    {
+     "name": "STR",
+     "role": "lane",
+     "lane": "STR"
+    },
+    {
+     "name": "BAL",
+     "role": "lane",
+     "lane": "BAL"
+    },
+    {
+     "name": "VIS",
+     "role": "lane",
+     "lane": "VIS",
+     "model": "opus"
+    },
+    {
+     "name": "AUD-W",
+     "role": "auditor"
+    }
+   ]
+  }
+ }
+}

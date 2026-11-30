@@ -1,0 +1,102 @@
+"""End-to-end golden regression and DAG cache tests for PX2 Digital Twin."""
+
+from __future__ import annotations
+
+import math
+
+from px2_twin.core.cad_import import load_snapshot
+from px2_twin.core.engine import TwinEngine, apply_overrides, load_preset
+
+
+def test_end_to_end_golden_presets():
+    eng = TwinEngine()
+    cad = load_snapshot()
+
+    res_b = eng.run(load_preset("cad_baseline"), cad=cad)
+    assert math.isclose(res_b.summary["peak_hook_N"], 1053.5, abs_tol=5.0)
+    assert math.isclose(res_b.summary["stored_energy_J"], 44.38, abs_tol=0.3)
+    assert res_b.summary["fail_count"] > 0
+
+    res_f = eng.run(load_preset("frozen_2026_11_29"), cad=cad)
+    assert math.isclose(res_f.summary["peak_hook_N"], 517.0, abs_tol=8.0)
+    assert math.isclose(res_f.summary["stored_energy_J"], 19.8, abs_tol=0.5)
+    assert 15.0 <= res_f.summary["carriage_max_flank_MPa"] <= 18.0
+    assert res_f.summary["beam_worst_flank_MPa"] < 60.0
+    assert res_f.summary["stowed_top_z_B"] <= 23.0
+    assert res_f.summary["latch_captured"] is True
+    assert res_f.summary["latch_released"] is True
+    assert res_f.summary["latch_max_interf_mm"] < 0.05
+    # FAILs on the frozen baseline come only from the checks added for the trigger redesign, and are real:
+    # - latch_corner_contact (brief v2 section 5.2): the sear nose corner carries both latch contacts;
+    # - latch_hold_angle (R6, decision D11): the latched trigger has a +1.82 deg self-opening tendency
+    #   (the same number latch_self_hold reports as a WARN).
+    fails_f = {c.id for c in res_f.checks if c.status == "FAIL"}
+    assert fails_f == {"latch_corner_contact", "latch_hold_angle"}, fails_f
+
+
+def test_dag_cache_hits_and_mu_sensitivity():
+    eng = TwinEngine()
+    cad = load_snapshot()
+    d_mu2 = load_preset("frozen_2026_11_29")
+
+    res1 = eng.run(d_mu2, cad=cad)
+    assert all(not hit for hit in res1.cache_hits.values())
+    assert math.isclose(res1.summary["carriage_max_flank_MPa"], 17.0, abs_tol=0.5)
+
+    # Changing plates_sliders.mu should reuse draw_force, stow_kinematics, and latch_contact
+    d_mu0 = apply_overrides(d_mu2, {"plates_sliders.mu": 0.0})
+    res2 = eng.run(d_mu0, cad=cad)
+    assert res2.cache_hits["draw_force"] is True
+    assert res2.cache_hits["stow_kinematics"] is True
+    assert res2.cache_hits["latch_contact"] is True
+    assert res2.cache_hits["carriage_statics"] is False
+    assert res2.cache_hits["slider_beam"] is False
+    assert math.isclose(res2.summary["carriage_max_flank_MPa"], 15.4, abs_tol=0.5)
+
+
+def test_cad_carriage_at_517N_reproduces_232_MPa():
+    """Today's carriage geometry at 517 N (20 mm limbs +20 primary, mu=0.2) -> ~233 MPa flank, ~311 N hand (in B frame)."""
+    eng = TwinEngine()
+    cad = load_snapshot()
+    d = apply_overrides(
+        load_preset("cad_baseline"),
+        {
+            "limbs_strings.limb_width_mm": 20.0,
+            "limbs_strings.E_GPa": 35.0,
+            "limbs_strings.delta_Lp_mm": 20.0,
+        },
+    )
+    res = eng.run(d, cad=cad, targets=["carriage_statics"])
+    assert math.isclose(res.summary["carriage_max_flank_MPa"], 233.15, abs_tol=12.0)
+    assert math.isclose(res.summary["max_hand_force_N"], 310.6, abs_tol=15.0)
+
+
+def test_finer_steps_and_string_continuity():
+    eng = TwinEngine()
+    cad = load_snapshot()
+    res = eng.run(load_preset("frozen_2026_11_29"), cad=cad)
+
+    df = res.sims["draw_force"]
+    cs = res.sims["carriage_statics"]
+    sk = res.sims["stow_kinematics"]
+    lc = res.sims["latch_contact"]
+
+    assert len(df["points"]) >= 250
+    assert len(cs["points"]) >= 250
+    assert len(sk["samples"]) >= 350
+    assert len(lc["frames"]) >= 100
+    assert res.timings_ms["slider_beam"] < 100.0
+
+    # No 360-deg cam wrap jump between brace and first draw point
+    assert abs(df["points"][0]["phi_deg"] - df["brace"]["phi_deg"]) < 5.0
+
+    # String position strictly decreases from brace toward nut and cam tangent evolves smoothly
+    sxs = [p["string_x_B"] for p in df["points"]]
+    assert all(sxs[i] > sxs[i + 1] for i in range(len(sxs) - 1))
+
+    ptgs = [p["primary_tangent_xy"] for p in df["points"]]
+    max_d_ptg = max(
+        math.hypot(ptgs[i + 1][0] - ptgs[i][0], ptgs[i + 1][1] - ptgs[i][1])
+        for i in range(len(ptgs) - 1)
+    )
+    assert max_d_ptg < 0.8

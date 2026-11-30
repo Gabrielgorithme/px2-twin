@@ -1,0 +1,2020 @@
+"""Latch contact plugin: vectorized Python port of Nut Latch Bench engine.js."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from collections import deque
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from px2_twin.core.frames import DEFAULT_NUT_ORIGIN_B, b_to_n, c_to_latch_local, n_pts_to_b, n_to_b
+from px2_twin.core.paths import SNAPSHOTS_DIR
+from px2_twin.core.registry import SimModule
+from px2_twin.core.schema import CadSnapshot, CheckResult, DesignSpec, LatchSpec
+from px2_twin.sims.draw_force.schema import DrawForceOutput
+from px2_twin.sims.latch_contact.schema import LatchContactOutput, LatchEvent, LatchFrame, TriggerPullSample
+from px2_twin.sims.stow_kinematics.schema import StowKinematicsOutput
+
+DEG = math.pi / 180.0
+TOL = 0.004
+
+
+def _clamp(v: float, a: float, b: float) -> float:
+    return a if v < a else (b if v > b else v)
+
+
+def _poly_area(p: np.ndarray) -> float:
+    x = p[:, 0]
+    y = p[:, 1]
+    return float(0.5 * np.sum(np.roll(x, 1) * y - x * np.roll(y, 1)))
+
+
+def _ensure_ccw(poly: list[list[float]] | np.ndarray) -> np.ndarray:
+    arr = np.asarray(poly, dtype=float).copy()
+    if _poly_area(arr) < 0.0:
+        arr = arr[::-1].copy()
+    return arr
+
+
+def _rot_pt(p: tuple[float, float] | np.ndarray, a: float) -> tuple[float, float]:
+    c, s = math.cos(a), math.sin(a)
+    return (p[0] * c - p[1] * s, p[0] * s + p[1] * c)
+
+
+class _PolyPrep:
+    __slots__ = (
+        "poly", "ax", "ay", "ex", "ey", "l2", "inv_l2", "elen",
+        "xi", "yi", "xj", "yj", "dy_edge", "dx_edge",
+        "pts", "bb", "near", "gx", "gy", "h", "edges_list", "rings",
+    )
+
+    def __init__(self, poly: np.ndarray | list[np.ndarray]) -> None:
+        # One ring (N x 2 array) or a list of disjoint rings (a part made of several plates in different y
+        # layers, seen by one neighbour). Edges never join two rings; inside = even-odd over all edges.
+        rings = [np.asarray(r, dtype=float) for r in poly] if isinstance(poly, list) else [np.asarray(poly, dtype=float)]
+        self.rings = rings
+        poly = np.vstack(rings)
+        self.poly = poly
+        n = len(poly)
+        a = np.vstack([np.roll(r, 1, axis=0) for r in rings])
+        b = poly
+        self.ax = a[:, 0].copy()
+        self.ay = a[:, 1].copy()
+        self.ex = (b[:, 0] - a[:, 0]).copy()
+        self.ey = (b[:, 1] - a[:, 1]).copy()
+        self.l2 = self.ex * self.ex + self.ey * self.ey
+        self.inv_l2 = np.where(self.l2 > 0.0, 1.0 / np.where(self.l2 > 0.0, self.l2, 1.0), 0.0)
+        self.elen = np.sqrt(self.l2)
+
+        self.xi = poly[:, 0].copy()
+        self.yi = poly[:, 1].copy()
+        self.xj = a[:, 0].copy()
+        self.yj = a[:, 1].copy()
+        self.dy_edge = self.yj - self.yi
+        self.dx_edge = self.xj - self.xi
+
+        self.edges_list = [
+            (
+                float(self.ax[i]),
+                float(self.ay[i]),
+                float(self.ex[i]),
+                float(self.ey[i]),
+                float(self.inv_l2[i]),
+                float(self.elen[i]),
+                float(self.xi[i]),
+                float(self.yi[i]),
+                float(self.xj[i]),
+                float(self.yj[i]),
+            )
+            for i in range(n)
+        ]
+
+        pts_list: list[np.ndarray] = []
+        for i in range(n):
+            p0 = a[i]
+            p1 = b[i]
+            seg_len = math.hypot(float(p1[0] - p0[0]), float(p1[1] - p0[1]))
+            m = max(1, int(math.ceil(seg_len / 0.3)))
+            ks = np.arange(m, dtype=float)[:, None] / m
+            pts_list.append(p0 + (p1 - p0) * ks)
+        self.pts = np.vstack(pts_list)
+
+        xmin, ymin = float(poly[:, 0].min()), float(poly[:, 1].min())
+        xmax, ymax = float(poly[:, 0].max()), float(poly[:, 1].max())
+        self.bb = (xmin, ymin, xmax, ymax)
+        h = 0.25
+        self.h = h
+        gx = max(1, int(math.ceil((xmax - xmin) / h)))
+        gy = max(1, int(math.ceil((ymax - ymin) / h)))
+        self.gx = gx
+        self.gy = gy
+
+        xs = xmin + (np.arange(gx, dtype=float) + 0.5) * h
+        ys = ymin + (np.arange(gy, dtype=float) + 0.5) * h
+        grid_x, grid_y = np.meshgrid(xs, ys)
+        d_arr, _, _ = self.sd_batch(grid_x.ravel(), grid_y.ravel())
+        self.near = (d_arr < 0.18).reshape(gy, gx)
+
+    def inside_batch(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        x_col = x[:, None]
+        y_col = y[:, None]
+        cond1 = (self.yi[None, :] > y_col) != (self.yj[None, :] > y_col)
+        denom = np.where(self.dy_edge != 0.0, self.dy_edge, 1.0)[None, :]
+        x_int = self.dx_edge[None, :] * (y_col - self.yi[None, :]) / denom + self.xi[None, :]
+        return (np.sum(cond1 & (x_col < x_int), axis=1) & 1) == 1
+
+    def sd_batch(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        x_col = x[:, None]
+        y_col = y[:, None]
+        dx = x_col - self.ax[None, :]
+        dy = y_col - self.ay[None, :]
+        t = (dx * self.ex[None, :] + dy * self.ey[None, :]) * self.inv_l2[None, :]
+        t = np.clip(t, 0.0, 1.0)
+        cx = self.ax[None, :] + t * self.ex[None, :]
+        cy = self.ay[None, :] + t * self.ey[None, :]
+        d2 = (x_col - cx) ** 2 + (y_col - cy) ** 2
+        bi = np.argmin(d2, axis=1)
+        idx = np.arange(len(x))
+        best_d = np.sqrt(d2[idx, bi])
+        bx = cx[idx, bi]
+        by = cy[idx, bi]
+        inside = self.inside_batch(x, y)
+
+        nx = np.empty_like(best_d)
+        ny = np.empty_like(best_d)
+        far = best_d > 1e-7
+        nx[far] = (x[far] - bx[far]) / best_d[far]
+        ny[far] = (y[far] - by[far]) / best_d[far]
+        neg = far & inside
+        nx[neg] = -nx[neg]
+        ny[neg] = -ny[neg]
+        if not np.all(far):
+            nf = ~far
+            bi_nf = bi[nf]
+            el = np.where(self.elen[bi_nf] > 0.0, self.elen[bi_nf], 1.0)
+            nx[nf] = self.ey[bi_nf] / el
+            ny[nf] = -self.ex[bi_nf] / el
+        signed_d = np.where(inside, -best_d, best_d)
+        return signed_d, nx, ny
+
+    def sd_single(self, x: float, y: float) -> tuple[float, float, float]:
+        best = 1e30
+        bx = 0.0
+        by = 0.0
+        bi = 0
+        inside = False
+        for i, (ax, ay, ex, ey, inv_l2, _el, xi, yi, xj, yj) in enumerate(self.edges_list):
+            t = ((x - ax) * ex + (y - ay) * ey) * inv_l2 if inv_l2 > 0.0 else 0.0
+            if t < 0.0:
+                t = 0.0
+            elif t > 1.0:
+                t = 1.0
+            cx = ax + t * ex
+            cy = ay + t * ey
+            dx = x - cx
+            dy = y - cy
+            d2 = dx * dx + dy * dy
+            if d2 < best:
+                best = d2
+                bx = cx
+                by = cy
+                bi = i
+            if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+                inside = not inside
+        d = math.sqrt(best)
+        if d > 1e-7:
+            nx = (x - bx) / d
+            ny = (y - by) / d
+            if inside:
+                nx = -nx
+                ny = -ny
+        else:
+            _, _, ex, ey, _, el, *_ = self.edges_list[bi]
+            el = el or 1.0
+            nx = ey / el
+            ny = -ex / el
+        return (-d if inside else d), nx, ny
+
+
+class _Body:
+    def __init__(self, name: str, px: float, py: float, deg: float, poly: np.ndarray) -> None:
+        self.name = name
+        self.px = float(px)
+        self.py = float(py)
+        self.g = _PolyPrep(poly)
+        self.max_r = float(np.max(np.hypot(poly[:, 0], poly[:, 1])))
+        self.deg = 0.0
+        self.c = 1.0
+        self.s = 0.0
+        self.upper: list[_Body] = []
+        self.lower: list[_Body] = []
+        self.cfg: dict[str, Any] = {}
+        self.cache: dict[str, dict[tuple, dict | None]] = {}
+        # geometry seen by a specific neighbour (name -> (_PolyPrep, max_r)); e.g. a forked sear whose cheeks sit
+        # outside the nut's y band: the nut only meets the centre plate and the cross dowel.
+        self.alt: dict[str, tuple[_PolyPrep, float]] = {}
+        self.set(deg)
+
+    def geom_for(self, other: str) -> tuple["_PolyPrep", float]:
+        return self.alt.get(other, (self.g, self.max_r))
+
+    def set(self, deg: float) -> None:
+        self.deg = float(deg)
+        rad = self.deg * DEG
+        self.c = math.cos(rad)
+        self.s = math.sin(rad)
+
+
+def _deepest(A: _Body, B: _Body) -> dict | None:
+    gA, rA = A.geom_for(B.name)
+    gB, rB = B.geom_for(A.name)
+    dx_ab = A.px - B.px
+    dy_ab = A.py - B.py
+    rmax = rA + rB
+    if dx_ab * dx_ab + dy_ab * dy_ab > rmax * rmax:
+        return None
+
+    # Exact rotated world-AABB rejection before array transforms
+    ax0, ay0, ax1, ay1 = gA.bb
+    ac, as_ = A.c, A.s
+    if ac >= 0.0:
+        axx0, axx1 = ax0 * ac, ax1 * ac
+        ayy0, ayy1 = ay0 * ac, ay1 * ac
+    else:
+        axx0, axx1 = ax1 * ac, ax0 * ac
+        ayy0, ayy1 = ay1 * ac, ay0 * ac
+    if as_ >= 0.0:
+        axx0 -= ay1 * as_
+        axx1 -= ay0 * as_
+        ayy0 += ax0 * as_
+        ayy1 += ax1 * as_
+    else:
+        axx0 -= ay0 * as_
+        axx1 -= ay1 * as_
+        ayy0 += ax1 * as_
+        ayy1 += ax0 * as_
+    bx0, by0, bx1, by1 = gB.bb
+    bc, bs = B.c, B.s
+    if bc >= 0.0:
+        bxx0, bxx1 = bx0 * bc, bx1 * bc
+        byy0, byy1 = by0 * bc, by1 * bc
+    else:
+        bxx0, bxx1 = bx1 * bc, bx0 * bc
+        byy0, byy1 = by1 * bc, by0 * bc
+    if bs >= 0.0:
+        bxx0 -= by1 * bs
+        bxx1 -= by0 * bs
+        byy0 += bx0 * bs
+        byy1 += bx1 * bs
+    else:
+        bxx0 -= by0 * bs
+        bxx1 -= by1 * bs
+        byy0 += bx1 * bs
+        byy1 += bx0 * bs
+    if (A.px + axx1 < B.px + bxx0) or (A.px + axx0 > B.px + bxx1) or (A.py + ayy1 < B.py + byy0) or (A.py + ayy0 > B.py + byy1):
+        return None
+
+    b_cache = B.cache.setdefault(A.name, {})
+    ckey = (A.deg, B.deg, A.px, A.py)
+    if ckey in b_cache:
+        return b_cache[ckey]
+
+    best: dict | None = None
+    for p_idx in (0, 1):
+        P = B if p_idx else A
+        Q = A if p_idx else B
+        gP = gB if p_idx else gA
+        gQ = gA if p_idx else gB
+        pts = gP.pts
+        bb = gQ.bb
+        # Transform P.pts into Q local frame
+        wx = P.px + pts[:, 0] * P.c - pts[:, 1] * P.s - Q.px
+        wy = P.py + pts[:, 0] * P.s + pts[:, 1] * P.c - Q.py
+        lx = wx * Q.c + wy * Q.s
+        ly = -wx * Q.s + wy * Q.c
+
+        mask = (lx >= bb[0]) & (lx < bb[2]) & (ly >= bb[1]) & (ly < bb[3])
+        if not np.any(mask):
+            continue
+        lx_m = lx[mask]
+        ly_m = ly[mask]
+        wx_m = wx[mask]
+        wy_m = wy[mask]
+
+        ix = np.clip(((lx_m - bb[0]) / gQ.h).astype(int), 0, gQ.gx - 1)
+        iy = np.clip(((ly_m - bb[1]) / gQ.h).astype(int), 0, gQ.gy - 1)
+        near_mask = gQ.near[iy, ix]
+        if not np.any(near_mask):
+            continue
+        lx_n = lx_m[near_mask]
+        ly_n = ly_m[near_mask]
+        wx_n = wx_m[near_mask]
+        wy_n = wy_m[near_mask]
+
+        inside_mask = gQ.inside_batch(lx_n, ly_n)
+        if not np.any(inside_mask):
+            continue
+        lx_i = lx_n[inside_mask]
+        ly_i = ly_n[inside_mask]
+        wx_i = wx_n[inside_mask]
+        wy_i = wy_n[inside_mask]
+
+        sd, nx_l, ny_l = gQ.sd_batch(lx_i, ly_i)
+        neg_mask = sd < 0.0
+        if not np.any(neg_mask):
+            continue
+        depths = -sd[neg_mask]
+        k = int(np.argmax(depths))
+        depth = float(depths[k])
+        if best is None or depth > best["depth"]:
+            nx = float(nx_l[neg_mask][k])
+            ny = float(ny_l[neg_mask][k])
+            best = {
+                "depth": depth,
+                "x": float(wx_i[neg_mask][k] + Q.px),
+                "y": float(wy_i[neg_mask][k] + Q.py),
+                "nx": nx * Q.c - ny * Q.s,
+                "ny": nx * Q.s + ny * Q.c,
+                "inB": p_idx == 0,
+            }
+
+    if len(b_cache) > 64:
+        b_cache.clear()
+    b_cache[ckey] = best
+    return best
+
+
+class _Kin:
+    def __init__(self, cfg: dict[str, Any]) -> None:
+        self.cfg = cfg
+        pins = cfg["slider"]["pins"]
+        self.pL = pins[0]["p"]
+        self.pU = pins[1]["p"]
+        self.L = math.hypot(self.pU[0] - self.pL[0], self.pU[1] - self.pL[1])
+        self.a0 = math.atan2(self.pU[1] - self.pL[1], self.pU[0] - self.pL[0])
+        self.up = np.asarray(cfg["tracks"]["upper"], dtype=float)
+        self.lo = np.asarray(cfg["tracks"]["lower"], dtype=float)
+        diffs = np.diff(self.up, axis=0)
+        self.cum = np.concatenate([[0.0], np.cumsum(np.hypot(diffs[:, 0], diffs[:, 1]))])
+        total = float(self.cum[-1])
+
+        found = -1.0
+        u = 0.0
+        while u <= total:
+            if self.lower(u) is not None:
+                found = u
+                break
+            u += 0.05
+        if found < 0.0:
+            self.ok = False
+            self.uMin = 0.0
+            self.tAvail = 0.0
+            return
+        if found > 0.0:
+            a, b = found - 0.05, found
+            for _ in range(20):
+                m = 0.5 * (a + b)
+                if self.lower(m) is not None:
+                    b = m
+                else:
+                    a = m
+            found = b
+        self.ok = True
+        self.uMin = found
+        end = found
+        u = found
+        while u <= total:
+            if self.lower(u) is not None:
+                end = u
+            else:
+                break
+            u += 0.25
+        self.tAvail = end - found
+
+    def _path_at(self, s: float) -> tuple[float, float]:
+        if s <= 0.0:
+            return float(self.up[0, 0]), float(self.up[0, 1])
+        if s >= self.cum[-1]:
+            return float(self.up[-1, 0]), float(self.up[-1, 1])
+        i = int(np.searchsorted(self.cum, s, side="right"))
+        f = (s - self.cum[i - 1]) / (self.cum[i] - self.cum[i - 1] or 1.0)
+        return (
+            float(self.up[i - 1, 0] + f * (self.up[i, 0] - self.up[i - 1, 0])),
+            float(self.up[i - 1, 1] + f * (self.up[i, 1] - self.up[i - 1, 1])),
+        )
+
+    def lower(self, u: float) -> tuple[float, float] | None:
+        ux, uy = self._path_at(u)
+        best: tuple[float, float] | None = None
+        rear = -1.0 if self.cfg["slider"].get("lowerPinAhead") else 1.0
+        r = self.L
+        for i in range(1, len(self.lo)):
+            x0, y0 = float(self.lo[i - 1, 0]), float(self.lo[i - 1, 1])
+            dx, dy = float(self.lo[i, 0] - x0), float(self.lo[i, 1] - y0)
+            ax, ay = x0 - ux, y0 - uy
+            A = dx * dx + dy * dy
+            B = 2.0 * (ax * dx + ay * dy)
+            C = ax * ax + ay * ay - r * r
+            D = B * B - 4.0 * A * C
+            if A == 0.0 or D < 0.0:
+                continue
+            sq = math.sqrt(D)
+            for k in (-1.0, 1.0):
+                t = (-B + k * sq) / (2.0 * A)
+                if -1e-9 <= t <= 1.0 + 1e-9:
+                    px = x0 + t * dx
+                    py = y0 + t * dy
+                    if (px - ux) * rear > 0.0 and (best is None or (px - best[0]) * rear > 0.0):
+                        best = (px, py)
+        return best
+
+    def pose(self, t: float) -> dict[str, float]:
+        u = self.uMin + _clamp(t, 0.0, self.tAvail)
+        ux, uy = self._path_at(u)
+        lw = self.lower(u) or (float(self.lo[0, 0]), float(self.lo[0, 1]))
+        phi = math.atan2(uy - lw[1], ux - lw[0]) - self.a0
+        return {
+            "x": lw[0],
+            "y": lw[1],
+            "phi": phi,
+            "c": math.cos(phi),
+            "s": math.sin(phi),
+            "px": float(self.pL[0]),
+            "py": float(self.pL[1]),
+        }
+
+
+def _to_world(ps: dict[str, float], p: tuple[float, float] | list[float]) -> tuple[float, float]:
+    x = p[0] - ps["px"]
+    y = p[1] - ps["py"]
+    return (ps["x"] + x * ps["c"] - y * ps["s"], ps["y"] + x * ps["s"] + y * ps["c"])
+
+
+def _to_local(ps: dict[str, float], w: tuple[float, float]) -> tuple[float, float]:
+    x = w[0] - ps["x"]
+    y = w[1] - ps["y"]
+    return (ps["px"] + x * ps["c"] + y * ps["s"], ps["py"] - x * ps["s"] + y * ps["c"])
+
+
+def _path_dir(pts: list[list[float]], pt: tuple[float, float]) -> tuple[float, float]:
+    best = 1e30
+    d_out = (-1.0, 0.0)
+    for i in range(1, len(pts)):
+        ax, ay = pts[i - 1]
+        ex, ey = pts[i][0] - ax, pts[i][1] - ay
+        l2 = ex * ex + ey * ey
+        if l2 <= 0.0:
+            continue
+        t = _clamp(((pt[0] - ax) * ex + (pt[1] - ay) * ey) / l2, 0.0, 1.0)
+        d = math.hypot(pt[0] - ax - t * ex, pt[1] - ay - t * ey)
+        if d < best:
+            best = d
+            l = math.sqrt(l2)
+            d_out = (ex / l, ey / l)
+    return d_out
+
+
+def _bush_frame(cfg: dict[str, Any], ps: dict[str, float], b: dict[str, Any]) -> tuple[float, float, float]:
+    pins = cfg["slider"]["pins"]
+    pin = pins[b["pin"]] if b["pin"] < len(pins) else pins[0]
+    w = _to_world(ps, pin["p"])
+    if b["follow"] == "plate":
+        a = ps["phi"]
+    else:
+        d = _path_dir(cfg["tracks"]["lower" if b["pin"] == 0 else "upper"], w)
+        a = math.atan2(d[1], d[0])
+    return w[0], w[1], a
+
+
+class _LatchSim:
+    def __init__(self, cfg: dict[str, Any]) -> None:
+        self.cfg = cfg
+        self.nut: _Body
+        self.searB: _Body | None = None
+        self.trigB: _Body | None = None
+        self.bush: list[_Body] = []
+        self.slider_prep: _PolyPrep
+        self.kin: _Kin
+        self.tMax = 0.0
+        self.minPush = 0.0
+        self.t = 0.0
+        self.dir = 0
+        self.fired = False
+        self.act = False
+        self.pull = 0.0
+        self.trig_pull_override_deg: float | None = None
+        self.held = False
+        self.latched = False
+        self.sear = False
+        self.sx = 0.0
+        self.sy = 0.0
+        self.braceX = -1e9
+        self.holder = "slider"
+        self.pose: dict[str, float] = {}
+        self.events: list[dict[str, Any]] = []
+        self.blocked: dict[tuple, bool] = {}
+        self.metrics: dict[str, Any] = {}
+        self.lastTh: float | None = None
+        self.push: float | None = None
+        self.interf = 0.0
+        self.interfWhat = ""
+        self.pinGap = 1e9
+        self.build()
+        self.reset()
+
+    @property
+    def th(self) -> float:
+        return self.nut.deg
+
+    @th.setter
+    def th(self, v: float) -> None:
+        self.nut.set(v)
+
+    def build(self) -> None:
+        c = self.cfg
+        self.blocked = {}
+        nut_poly = _ensure_ccw(c["nut"]["poly"])
+        slider_poly = _ensure_ccw(c["slider"]["poly"])
+        self.slider_prep = _PolyPrep(slider_poly)
+
+        self.nut = _Body("nut", c["nut"]["pivot"][0], c["nut"]["pivot"][1], 0.0, nut_poly)
+        self.searB = None
+        self.trigB = None
+        parts = c.get("parts", {})
+        if parts.get("sear"):
+            self.searB = _Body("sear", parts["sear"]["pivot"][0], parts["sear"]["pivot"][1], 0.0, _ensure_ccw(parts["sear"]["poly"]))
+            if parts["sear"].get("poly_vs_nut"):
+                rings = [_ensure_ccw(r) for r in parts["sear"]["poly_vs_nut"]]
+                self.searB.alt["nut"] = (_PolyPrep(rings), float(max(np.max(np.hypot(r[:, 0], r[:, 1])) for r in rings)))
+        if parts.get("trigger"):
+            self.trigB = _Body("trigger", parts["trigger"]["pivot"][0], parts["trigger"]["pivot"][1], 0.0, _ensure_ccw(parts["trigger"]["poly"]))
+
+        self.nut.lower = [self.searB] if self.searB else ([self.trigB] if self.trigB else [])
+        if self.searB:
+            self.searB.lower = [self.trigB] if self.trigB else []
+        if self.trigB:
+            self.trigB.lower = []
+        self.nut.upper = []
+        if self.searB:
+            self.searB.upper = [self.nut]
+        if self.trigB:
+            self.trigB.upper = [self.searB, self.nut] if self.searB else [self.nut]
+
+        self.bush = []
+        for b in c.get("bushings", []):
+            body = _Body(b.get("name", "bushing"), 0.0, 0.0, 0.0, _ensure_ccw(b["poly"]))
+            body.cfg = b
+            self.bush.append(body)
+
+        self.kin = _Kin(c)
+        self.tMax = min(float(c["travelMax"]), self.kin.tAvail)
+        self.minPush = math.atan(float(c.get("mu", 0.15))) / DEG
+
+    def set_pose(self) -> None:
+        self.pose = self.kin.pose(self.t)
+        for body in self.bush:
+            fx, fy, fa = _bush_frame(self.cfg, self.pose, body.cfg)
+            body.px = fx
+            body.py = fy
+            body.set(fa / DEG)
+
+    def reset(self) -> None:
+        c = self.cfg
+        self.t = self.tMax
+        self.dir = 0
+        self.fired = False
+        self.act = False
+        self.pull = 0.0
+        self.trig_pull_override_deg: float | None = None
+        self.held = False
+        self.latched = False
+        self.set_pose()
+        s = _to_world(self.pose, c["string"]["seat"])
+        self.sx, self.sy = s[0], s[1]
+
+        if c["nut"]["start"] == "open":
+            self.th = float(c["nut"]["thMax"])
+        elif c["nut"]["start"] == "latched":
+            self.th = min(float(c["sear"]["engageAt"]) if c["sear"]["enabled"] else 0.0, float(c["nut"]["thMax"]))
+        else:
+            self.th = _clamp(float(c["nut"].get("startAngle", 0.0)), float(c["nut"]["thMin"]), float(c["nut"]["thMax"]))
+
+        if self.searB:
+            target = self.nut.deg
+            self.nut.set(0.0)
+            self.searB.set(0.0)
+            if self.trigB:
+                self.trigB.set(0.0)
+            if target > 0.0:
+                self.pull = 1.0
+                for _ in range(4000):
+                    if self.nut.deg >= target - 1e-6:
+                        break
+                    if self.trigB:
+                        tl = self.limits_of(self.trigB)
+                        self.trigB.set(_clamp(self.trigB.deg, tl[0], tl[1]))
+                    self.try_turn(self.nut, min(0.15, target - self.nut.deg))
+                    self.resolve(self.nut, self.searB)
+                    if self.trigB:
+                        self.resolve(self.searB, self.trigB)
+                        self.resolve(self.nut, self.trigB)
+                self.pull = 0.0
+
+        self.sear = False
+        self.events = []
+        self.metrics = {
+            "maxInterf": 0.0,
+            "interfAt": None,
+            "interfWhat": "",
+            "minPinGap": 1e9,
+            "minPinGapAt": None,
+            "maxLift": 0.0,
+            "latchT": None,
+            "maxStringX": -1e9,
+            "minPush": 90.0,
+            "minPushAt": None,
+        }
+        self.lastTh = None
+        self.braceX = -1e9
+        self.holder = "slider"
+        self.relax(80)
+        self.braceX = self.sx - 0.02
+
+    def kinematic_circles(self) -> list[dict[str, Any]]:
+        out = []
+        for i, p in enumerate(self.cfg["slider"]["pins"]):
+            wx, wy = _to_world(self.pose, p["p"])
+            out.append({"x": wx, "y": wy, "r": p["r"], "nut": p.get("hitsNut", True), "name": p.get("name", f"pin {i+1}")})
+        return out
+
+    def nut_contact(self, x: float, y: float, r: float, check_only: bool = False) -> dict[str, float] | None:
+        B = self.nut
+        dx, dy = x - B.px, y - B.py
+        qx = dx * B.c + dy * B.s
+        qy = -dx * B.s + dy * B.c
+        if check_only:
+            xmin, ymin, xmax, ymax = B.g.bb
+            if qx < xmin - r or qx > xmax + r or qy < ymin - r or qy > ymax + r:
+                return None
+        sd_val, sd_nx, sd_ny = B.g.sd_single(qx, qy)
+        cpx = qx - sd_nx * sd_val
+        cpy = qy - sd_ny * sd_val
+        lever = cpx * (-sd_ny) - cpy * (-sd_nx)
+        denom = math.hypot(cpx, cpy) or 1.0
+        return {
+            "depth": r - sd_val,
+            "lever": lever,
+            "nx": sd_nx * B.c - sd_ny * B.s,
+            "ny": sd_nx * B.s + sd_ny * B.c,
+            "gap": sd_val - r,
+            "push": math.asin(min(1.0, abs(lever) / denom)) / DEG,
+        }
+
+    def limits_of(self, B: _Body) -> tuple[float, float]:
+        c = self.cfg
+        if B is self.nut:
+            lo, hi = float(c["nut"]["thMin"]), float(c["nut"]["thMax"])
+            if self.act:
+                lo = min(hi, max(lo, float(c["actuator"]["angle"])))
+            if self.sear:
+                hi = max(lo, min(hi, float(c["sear"]["engageAt"])))
+            return lo, hi
+        p = c["parts"]["sear"] if B is self.searB else c["parts"]["trigger"]
+        lo, hi = float(p["min"]), float(p["max"])
+        if B is self.trigB and (self.trig_pull_override_deg is not None or self.pull > 0.0 or self.act):
+            if self.trig_pull_override_deg is not None:
+                f = float(self.trig_pull_override_deg)
+            else:
+                f = (1.0 if self.act else self.pull) * float(p["pullTo"])
+            if p["spring"] <= 0:
+                lo = min(hi, max(lo, f))
+            else:
+                hi = max(lo, min(hi, -f))
+        return lo, hi
+
+    def free(self, lever: float, rx: float, ry: float) -> bool:
+        return abs(lever) > 0.05 and (math.asin(min(1.0, abs(lever) / (math.hypot(rx, ry) or 1.0))) / DEG) > self.minPush
+
+    def try_turn(self, B: _Body, d: float, depth: float = 0.0) -> bool:
+        lo, hi = self.limits_of(B)
+        old = B.deg
+        na = _clamp(old + d, lo, hi)
+        if abs(na - old) < 1e-7:
+            return False
+        before = [(_deepest(u, B) or {}).get("depth", 0.0) for u in B.upper]
+        B.set(na)
+        for idx, u in enumerate(B.upper):
+            v = _deepest(u, B)
+            if v and v["depth"] > TOL and v["depth"] > before[idx] + 1e-6:
+                B.set(old)
+                if abs(d) > 0.3 and not depth:
+                    return self.try_turn(B, d / 4.0, 0.5)
+                return False
+        for C in B.lower:
+            ct = _deepest(B, C)
+            guard = 0
+            while ct and ct["depth"] > TOL and guard < 4:
+                guard += 1
+                rx, ry = ct["x"] - C.px, ct["y"] - C.py
+                lever = (-1.0 if ct["inB"] else 1.0) * (rx * ct["ny"] - ry * ct["nx"])
+                if depth > 3 or not self.free(lever, rx, ry):
+                    break
+                want = _clamp(ct["depth"] / lever / DEG, -3.0, 3.0)
+                lvl = int(depth) + 1
+                if not self.try_turn(C, want, lvl) and not self.try_turn(C, want / 3.0, lvl):
+                    break
+                ct = _deepest(B, C)
+            if ct and ct["depth"] > TOL:
+                B.set(old)
+                if B is self.nut and d > 0.0:
+                    self.held = True
+                return False
+        return True
+
+    def turn(self, B: _Body, d: float) -> bool:
+        key = (
+            B.name,
+            d > 0.0,
+            round(self.nut.deg, 7),
+            round(self.searB.deg, 7) if self.searB else None,
+            round(self.trigB.deg, 7) if self.trigB else None,
+            self.pull,
+            self.act,
+            self.sear,
+        )
+        if key in self.blocked:
+            if self.blocked[key]:
+                self.held = True
+            return False
+        was = self.held
+        big = abs(d) > 0.02
+        self.held = False
+        dd = d
+        for _ in range(4):
+            if self.try_turn(B, dd):
+                self.held = was or self.held
+                return True
+            dd /= 3.0
+        if len(self.blocked) > 40:
+            self.blocked.clear()
+        if big:
+            self.blocked[key] = self.held
+        self.held = was or self.held
+        return False
+
+    def resolve(self, A: _Body, B: _Body) -> None:
+        ct = _deepest(A, B)
+        if not ct or ct["depth"] <= TOL:
+            return
+        rx, ry = ct["x"] - B.px, ct["y"] - B.py
+        lever = (-1.0 if ct["inB"] else 1.0) * (rx * ct["ny"] - ry * ct["nx"])
+        if self.free(lever, rx, ry):
+            self.turn(B, _clamp(ct["depth"] / lever / DEG, -3.0, 3.0))
+        ct = _deepest(A, B)
+        if not ct or ct["depth"] <= TOL or not A.lower:
+            return
+        rx, ry = ct["x"] - A.px, ct["y"] - A.py
+        lever = (1.0 if ct["inB"] else -1.0) * (rx * ct["ny"] - ry * ct["nx"])
+        if abs(lever) > 0.05:
+            lo, hi = self.limits_of(A)
+            A.set(_clamp(A.deg + _clamp(ct["depth"] / lever / DEG, -3.0, 3.0), lo, hi))
+            if A is self.nut:
+                self.held = True
+
+    def _bush_gap(self, B: _Body) -> float:
+        pts = B.g.pts
+        wx = B.px + pts[:, 0] * B.c - pts[:, 1] * B.s - self.nut.px
+        wy = B.py + pts[:, 0] * B.s + pts[:, 1] * B.c - self.nut.py
+        mask = (wx * wx + wy * wy) <= 400.0
+        if not np.any(mask):
+            return 1e9
+        wx_m = wx[mask]
+        wy_m = wy[mask]
+        lx = wx_m * self.nut.c + wy_m * self.nut.s
+        ly = -wx_m * self.nut.s + wy_m * self.nut.c
+        d_arr, _, _ = self.nut.g.sd_batch(lx, ly)
+        return float(np.min(d_arr))
+
+    def relax(self, iters: int) -> None:
+        c = self.cfg
+        kc = self.kinematic_circles()
+        nut, sear, trig = self.nut, self.searB, self.trigB
+        rs = float(c["string"]["r"])
+        floor = float(c["string"]["floor"])
+        y0 = float(c["string"]["y0"])
+        real = sear is not None
+        push_seen: float | None = None
+
+        def nut_vs_kin():
+            nonlocal push_seen
+            for pin in kc:
+                if not pin["nut"]:
+                    continue
+                ct = self.nut_contact(pin["x"], pin["y"], pin["r"], check_only=True)
+                if ct is None:
+                    continue
+                if ct["depth"] > 0.0 and (push_seen is None or ct["push"] < push_seen):
+                    push_seen = ct["push"]
+                if ct["depth"] > 0.0 and abs(ct["lever"]) > 0.05 and ct["push"] > self.minPush:
+                    self.turn(nut, _clamp(ct["depth"] / ct["lever"] / DEG, -3.0, 3.0))
+            for body in self.bush:
+                if body.cfg.get("hitsNut") is False:
+                    continue
+                d = _deepest(body, nut)
+                if not d or d["depth"] <= TOL:
+                    continue
+                rx, ry = d["x"] - nut.px, d["y"] - nut.py
+                lever = (-1.0 if d["inB"] else 1.0) * (rx * d["ny"] - ry * d["nx"])
+                pa = math.asin(min(1.0, abs(lever) / (math.hypot(rx, ry) or 1.0))) / DEG
+                if push_seen is None or pa < push_seen:
+                    push_seen = pa
+                if self.free(lever, rx, ry):
+                    self.turn(nut, _clamp(d["depth"] / lever / DEG, -3.0, 3.0))
+
+        def string_vs_kin():
+            lx, ly = _to_local(self.pose, (self.sx, self.sy))
+            bb = self.slider_prep.bb
+            if not (lx < bb[0] - rs or lx > bb[2] + rs or ly < bb[1] - rs or ly > bb[3] + rs):
+                sd_val, sd_nx, sd_ny = self.slider_prep.sd_single(lx, ly)
+                if sd_val < rs:
+                    nx, ny = _rot_pt((sd_nx, sd_ny), self.pose["phi"])
+                    push = rs - sd_val
+                    self.sx += nx * push
+                    self.sy += ny * push
+            for pin in kc:
+                dx = self.sx - pin["x"]
+                dy = self.sy - pin["y"]
+                dd = math.hypot(dx, dy)
+                need = rs + pin["r"]
+                if dd < need and dd > 1e-9:
+                    self.sx += dx / dd * (need - dd)
+                    self.sy += dy / dd * (need - dd)
+            if self.sy < floor:
+                self.sy = floor
+            if self.sx < self.braceX:
+                self.sx = self.braceX
+
+        self.held = False
+        for it_idx in range(iters):
+            prev_n = nut.deg
+            prev_sr = sear.deg if sear else 0.0
+            prev_tr = trig.deg if trig else 0.0
+            prev_sx = self.sx
+            prev_sy = self.sy
+            prev_held = self.held
+            prev_sear = self.sear
+            if trig:
+                lo, hi = self.limits_of(trig)
+                if trig.deg < lo:
+                    trig.set(min(lo, trig.deg + 1.5))
+                elif trig.deg > hi:
+                    trig.set(max(hi, trig.deg - 1.5))
+                elif c["parts"]["trigger"]["spring"]:
+                    self.try_turn(trig, float(c["parts"]["trigger"]["spring"]))
+            if sear and c["parts"]["sear"]["spring"]:
+                self.try_turn(sear, float(c["parts"]["sear"]["spring"]))
+            if (not real) and c["sear"]["enabled"] and (not self.fired) and (not self.act) and self.th <= c["sear"]["engageAt"] + 0.02:
+                if not self.sear:
+                    self.log("sear engaged")
+                self.sear = True
+            if real or self.fired or self.act or (not c["sear"]["enabled"]):
+                self.sear = False
+
+            lo_n, hi_n = self.limits_of(nut)
+            if self.act and nut.deg < lo_n:
+                self.try_turn(nut, min(1.5, lo_n - nut.deg))
+            elif c["nut"]["bias"] == "latched":
+                self.try_turn(nut, -1.0)
+            elif c["nut"]["bias"] == "open":
+                self.try_turn(nut, 1.0)
+            if nut.deg > hi_n:
+                nut.set(hi_n)
+
+            nut_vs_kin()
+            if sear:
+                self.resolve(nut, sear)
+            if sear and trig:
+                self.resolve(sear, trig)
+            if trig:
+                self.resolve(nut, trig)
+
+            self.sx -= 0.08
+            self.sy += (y0 - self.sy) * 0.04
+            string_vs_kin()
+            ct = self.nut_contact(self.sx, self.sy, rs, check_only=True)
+            if ct is not None and ct["depth"] > 0.0:
+                if abs(ct["lever"]) > 0.05 and ct["push"] > self.minPush:
+                    self.turn(nut, _clamp(ct["depth"] / ct["lever"] / DEG, -3.0, 3.0))
+                    nut_vs_kin()
+                ct = self.nut_contact(self.sx, self.sy, rs, check_only=True)
+                if ct is not None and ct["depth"] > 0.0:
+                    self.sx += ct["nx"] * ct["depth"]
+                    self.sy += ct["ny"] * ct["depth"]
+                string_vs_kin()
+            if it_idx >= 1 and (
+                abs(nut.deg - prev_n) < 1e-7
+                and abs((sear.deg if sear else 0.0) - prev_sr) < 1e-7
+                and abs((trig.deg if trig else 0.0) - prev_tr) < 1e-7
+                and abs(self.sx - prev_sx) < 1e-7
+                and abs(self.sy - prev_sy) < 1e-4
+                and self.held == prev_held
+                and self.sear == prev_sear
+            ):
+                break
+
+        m = self.metrics
+        worst = 0.0
+        what = ""
+        gap = 1e9
+        self.push = push_seen
+
+        for pin in kc:
+            if not pin["nut"]:
+                continue
+            ct = self.nut_contact(pin["x"], pin["y"], pin["r"])
+            if ct["depth"] > worst:
+                worst = ct["depth"]
+                what = pin["name"] + " into nut" + (
+                    f" (wedged, push only {ct['push']:.0f} deg off axis)" if ct["push"] <= self.minPush else ""
+                )
+            gap = min(gap, ct["gap"])
+            if ct["gap"] < 0.05 and (self.push is None or ct["push"] < self.push):
+                self.push = ct["push"]
+
+        for body in self.bush:
+            if body.cfg.get("hitsNut") is False:
+                continue
+            d = _deepest(body, nut)
+            if d:
+                rx, ry = d["x"] - nut.px, d["y"] - nut.py
+                pa = math.asin(min(1.0, abs(rx * d["ny"] - ry * d["nx"]) / (math.hypot(rx, ry) or 1.0))) / DEG
+                if self.push is None or pa < self.push:
+                    self.push = pa
+                if d["depth"] > worst:
+                    worst = d["depth"]
+                    what = body.name + " into nut" + (
+                        f" (wedged, push only {pa:.0f} deg off axis)" if pa <= self.minPush else ""
+                    )
+                gap = min(gap, -d["depth"])
+            else:
+                gap = min(gap, self._bush_gap(body))
+
+        ct = self.nut_contact(self.sx, self.sy, rs)
+        lx, ly = _to_local(self.pose, (self.sx, self.sy))
+        ss_val, _, _ = self.slider_prep.sd_single(lx, ly)
+        sq = max(ct["depth"], rs - ss_val)
+        if sq > worst:
+            worst = sq
+            what = "string squeezed between nut and slider"
+
+        self.interf = worst if worst > 0.03 else 0.0
+        self.interfWhat = what if self.interf else ""
+        self.pinGap = gap
+        if self.interf > m["maxInterf"]:
+            m["maxInterf"] = self.interf
+            m["interfAt"] = self.t
+            m["interfWhat"] = what
+        if gap < m["minPinGap"]:
+            m["minPinGap"] = gap
+            m["minPinGapAt"] = self.t
+        if self.push is not None and abs(self.th - (self.th if self.lastTh is None else self.lastTh)) > 0.02 and self.push < m["minPush"]:
+            m["minPush"] = self.push
+            m["minPushAt"] = self.t
+        self.lastTh = self.th
+        lift = abs(self.sy - y0)
+        if lift > m["maxLift"]:
+            m["maxLift"] = lift
+        if self.sx > m["maxStringX"]:
+            m["maxStringX"] = self.sx
+
+        prev = self.holder
+        if self.sx <= self.braceX + 0.05:
+            self.holder = "slider" if (rs - ss_val > -0.06) else "brace"
+        elif ct["gap"] < 0.06 and ct["nx"] > 0.2:
+            self.holder = "nut"
+        elif ss_val - rs < 0.06:
+            self.holder = "slider"
+        else:
+            self.holder = "free"
+        if self.holder != prev:
+            self.log("string now held by " + self.holder)
+        if real:
+            was_l = self.latched
+            self.latched = (self.holder == "nut") and self.held
+            if self.latched and not was_l:
+                self.log("sear holds the nut")
+
+    def log(self, msg: str) -> None:
+        self.events.append({"t": float(self.t), "msg": msg})
+
+    def captured(self) -> bool:
+        if self.searB:
+            return bool(self.latched) and self.pull == 0.0 and self.sx > self.braceX + 1.0
+        return self.holder == "nut" and self.sear and abs(self.th - self.cfg["sear"]["engageAt"]) < 1.0
+
+    def _snapshot_frame(self, phase: str, force_info: dict[str, Any] | None = None) -> LatchFrame:
+        rp_b = n_to_b(self.pose["x"], self.pose["y"], nut_origin_b=DEFAULT_NUT_ORIGIN_B)
+        str_b = n_to_b(self.sx, self.sy, nut_origin_b=DEFAULT_NUT_ORIGIN_B)
+        bush_polys_b: list[list[list[float]]] = []
+        for body in self.bush:
+            pts_n = np.empty_like(body.g.poly)
+            pts_n[:, 0] = body.px + body.g.poly[:, 0] * body.c - body.g.poly[:, 1] * body.s
+            pts_n[:, 1] = body.py + body.g.poly[:, 0] * body.s + body.g.poly[:, 1] * body.c
+            pts_b = n_pts_to_b(pts_n, nut_origin_b=DEFAULT_NUT_ORIGIN_B)
+            bush_polys_b.append([[round(float(x), 3), round(float(z), 3)] for x, z in pts_b])
+        fi = force_info or {}
+        # Note: in N frame, phi is CCW in (x rearward, y up); in B frame (x forward, z up),
+        # carriage tilt_deg is -phi/DEG (nose-up positive).
+        return LatchFrame(
+            phase=phase,
+            t_mm=round(float(self.t), 3),
+            rear_pin_B=(round(rp_b[0], 3), round(rp_b[1], 3)),
+            carriage_tilt_deg=round(-self.pose["phi"] / DEG, 3),
+            nut_deg=round(float(self.nut.deg), 3),
+            sear_deg=round(float(self.searB.deg), 3) if self.searB else None,
+            trigger_deg=round(float(self.trigB.deg), 3) if self.trigB else None,
+            string_B=(round(str_b[0], 3), round(str_b[1], 3)),
+            holder=self.holder,
+            bushings_B=bush_polys_b,
+            F_trigger_N=round(float(fi.get("F_trig", 0.0)), 2),
+            N_ns_N=round(float(fi.get("N_ns", 0.0)), 1),
+            N_st_N=round(float(fi.get("N_st", 0.0)), 1),
+            contact_ns_B=fi.get("c_ns_B"),
+            contact_st_B=fi.get("c_st_B"),
+            fn_ns_B=fi.get("fn_ns_B"),
+            fn_st_B=fi.get("fn_st_B"),
+        )
+
+    def move_to(
+        self,
+        target: float,
+        phase: str,
+        frames: list[LatchFrame] | None,
+        travel_step: float = 0.025,
+        f_string: float = 0.0,
+        lt_spec: LatchSpec | None = None,
+    ) -> None:
+        c = self.cfg
+        target = _clamp(target, 0.0, self.tMax)
+        guard = 0
+        dist_since_frame = 0.0
+        fine_step = min(travel_step, 0.05)
+        while abs(target - self.t) > 1e-9 and guard < 50000:
+            guard += 1
+            in_contact = self.t <= 8.0 or abs(target - self.t) <= 0.25
+            step_mag = fine_step if in_contact else 0.25
+            frame_spacing = 0.05 if self.t <= 3.0 else (0.15 if in_contact else 1.0)
+            step = _clamp(target - self.t, -step_mag, step_mag)
+            self.dir = -1 if step < 0.0 else 1
+            self.t += step
+            dist_since_frame += abs(step)
+            was = self.act
+            self.act = bool(c["actuator"]["enabled"] and self.dir < 0 and self.t <= c["actuator"]["onAt"] and self.t >= c["actuator"]["offAt"])
+            if self.act != was:
+                self.log("tilts open the nut" if self.act else "tilts let go")
+            self.set_pose()
+            self.relax(20 if self.searB else 14)
+            if self.captured() and self.metrics["latchT"] is None:
+                self.metrics["latchT"] = self.t
+            if frames is not None and dist_since_frame >= frame_spacing - 1e-9:
+                dist_since_frame = 0.0
+                fi = _eval_trigger_forces(self, f_string, float(c.get("mu", 0.15)), lt_spec) if (lt_spec and self.latched) else None
+                frames.append(self._snapshot_frame(phase, fi))
+
+    def fire(self) -> None:
+        self.fired = True
+        self.sear = False
+        self.pull = 1.0
+        self.log("trigger pulled")
+
+    def release(self) -> None:
+        if self.fired or self.pull:
+            self.log("trigger released")
+        self.fired = False
+        self.pull = 0.0
+        self.trig_pull_override_deg = None
+
+    def auto_test(
+        self,
+        travel_step: float = 0.025,
+        f_string: float = 517.0,
+        lt_spec: LatchSpec | None = None,
+        trigger_step_deg: float = 0.25,
+    ) -> tuple[dict[str, Any], list[LatchFrame], list[TriggerPullSample]]:
+        if lt_spec is None:
+            lt_spec = LatchSpec()
+        mu = float(self.cfg.get("mu", 0.15))
+        self.reset()
+        frames: list[LatchFrame] = [self._snapshot_frame("approach")]
+        self.move_to(0.0, "approach", frames, travel_step=travel_step, f_string=f_string, lt_spec=lt_spec)
+        self.relax(60)
+        frames.append(self._snapshot_frame("rear_stop"))
+        overtravel = self.sx
+        th_rear = self.th
+
+        self.move_to(self.tMax, "pull_away", frames, travel_step=travel_step, f_string=f_string, lt_spec=lt_spec)
+        self.relax(60)
+        cap = self.captured()
+        cap_x = self.sx
+        th_latched = self.th
+        latched_fi = _eval_trigger_forces(self, f_string, mu, lt_spec) if cap else _eval_trigger_forces(self, 0.0, mu, lt_spec)
+        frames.append(self._snapshot_frame("pull_away", latched_fi))
+
+        trigger_curve: list[TriggerPullSample] = []
+        sear_break_deg: float | None = None
+        peak_trigger_pull = float(latched_fi["F_trig"])
+        released = None
+
+        if cap:
+            # Move carriage forward out of string path (represents stowed carriage before firing)
+            self.t = min(self.kin.tAvail, 120.0)
+            self.set_pose()
+
+            # Incremental trigger pull 0 -> sear break -> release
+            self.fired = True
+            self.sear = False
+            self.log("trigger pulled")
+            trig_step = max(1e-3, float(trigger_step_deg))
+            n_trig = int(math.floor(14.0 / trig_step + 1e-9)) + 1  # 0 .. 14 deg (legacy: 57 x 0.25)
+            for k in range(n_trig):
+                deg = k * trig_step
+                self.trig_pull_override_deg = deg
+                self.pull = 0.0
+                pre_break = (
+                    self.nut.deg,
+                    self.searB.deg if self.searB else None,
+                    self.trigB.deg if self.trigB else None,
+                    self.sx,
+                    self.sy,
+                    self.holder,
+                    self.held,
+                    self.latched,
+                )
+                self.relax(12)
+                fi = _eval_trigger_forces(self, f_string, mu, lt_spec)
+                if fi["F_trig"] > peak_trigger_pull:
+                    peak_trigger_pull = float(fi["F_trig"])
+                still_held = bool(self.holder == "nut" and self.nut.deg <= th_latched + 2.0)
+                trigger_curve.append(
+                    TriggerPullSample(
+                        trigger_deg=round(float(self.trigB.deg if self.trigB else deg), 3),
+                        sear_deg=round(float(self.searB.deg if self.searB else 0.0), 3),
+                        nut_deg=round(float(self.nut.deg), 3),
+                        N_ns_N=round(float(fi["N_ns"]), 1),
+                        N_st_N=round(float(fi["N_st"]), 1),
+                        F_trigger_N=round(float(fi["F_trig"]), 2),
+                        sear_held=still_held,
+                        neutral_deg=round(float(fi["neutral_deg"]), 3) if fi["N_st"] > 0 else None,
+                    )
+                )
+                if still_held:
+                    frames.append(self._snapshot_frame("trigger_pull", fi))
+                else:
+                    sear_break_deg = float(deg)
+                    self.nut.set(pre_break[0])
+                    if self.searB and pre_break[1] is not None:
+                        self.searB.set(pre_break[1])
+                    if self.trigB and pre_break[2] is not None:
+                        self.trigB.set(pre_break[2])
+                    self.sx, self.sy, self.holder, self.held, self.latched = pre_break[3:]
+                    for _ in range(6):
+                        self.relax(2)
+                        frames.append(self._snapshot_frame("fire"))
+                    break
+
+            self.trig_pull_override_deg = None
+            self.pull = 1.0
+            for _ in range(45):
+                self.relax(4)
+                frames.append(self._snapshot_frame("fire"))
+                if self.sx <= self.braceX + 0.3 or (self.holder == "free" and self.sx < -22.0):
+                    break
+
+            for _ in range(60):
+                if self.sx <= self.braceX + 0.3:
+                    break
+                self.relax(40)
+            released = self.sx <= self.braceX + 0.3
+            self.release()
+            self.relax(60)
+
+        m = self.metrics
+        res = {
+            "captured": cap,
+            "released": released,
+            "thRear": th_rear,
+            "thLatched": th_latched,
+            "maxInterf": m["maxInterf"],
+            "interfAt": m["interfAt"],
+            "interfWhat": m["interfWhat"],
+            "minPinGap": m["minPinGap"],
+            "minPinGapAt": m["minPinGapAt"],
+            "maxLift": m["maxLift"],
+            "minPush": m["minPush"],
+            "minPushAt": m["minPushAt"],
+            "overtravel": (overtravel - cap_x) if cap else None,
+            "latchT": m["latchT"],
+            "latched_fi": latched_fi,
+            "peak_trigger_pull": peak_trigger_pull,
+            "sear_break_deg": sear_break_deg,
+            "ok": bool(cap and released and m["maxInterf"] < 0.05),
+        }
+        return res, frames, trigger_curve
+
+
+def _eval_trigger_forces(
+    sim: _LatchSim,
+    f_string: float,
+    mu: float,
+    lt: LatchSpec,
+) -> dict[str, Any]:
+    """Quasi-static nut -> sear -> trigger equilibrium with Coulomb friction in N frame."""
+    zero = {
+        "N_ns": 0.0,
+        "N_st": 0.0,
+        "F_trig": 0.0,
+        "neutral_deg": 0.0,
+        "mu_min": 0.0,
+        "c_ns_B": None,
+        "c_st_B": None,
+        "fn_ns_B": None,
+        "fn_st_B": None,
+    }
+    if sim.searB is None or sim.trigB is None or sim.holder != "nut":
+        return zero
+
+    old_n = sim.nut.deg
+    sim.nut.set(old_n + 0.05)
+    ct_ns = _deepest(sim.nut, sim.searB)
+    sim.nut.set(old_n)
+    if ct_ns is None:
+        return zero
+
+    sgn_ns = -1.0 if ct_ns["inB"] else 1.0
+    n_ns = (sgn_ns * ct_ns["nx"], sgn_ns * ct_ns["ny"])
+    c_ns = (ct_ns["x"], ct_ns["y"])
+    rn = (c_ns[0] - sim.nut.px, c_ns[1] - sim.nut.py)
+    rs = (c_ns[0] - sim.searB.px, c_ns[1] - sim.searB.py)
+
+    t_ns = (-n_ns[1], n_ns[0])
+    if (rs[1] * t_ns[0] - rs[0] * t_ns[1]) < 0.0:
+        t_ns = (-t_ns[0], -t_ns[1])
+
+    tau_str = max(0.0, (sim.sy - sim.nut.py) * f_string)
+    f_sn = (-n_ns[0] + mu * t_ns[0], -n_ns[1] + mu * t_ns[1])
+    lever_n = -(rn[0] * f_sn[1] - rn[1] * f_sn[0])
+    if lever_n <= 0.1:
+        return zero
+    n_ns_val = tau_str / lever_n
+
+    tau_nut_on_sear = n_ns_val * (rs[0] * (n_ns[1] - mu * t_ns[1]) - rs[1] * (n_ns[0] - mu * t_ns[0]))
+    tau_need_from_trig = max(0.0, -tau_nut_on_sear - lt.sear_spring_torque_Nmm)
+
+    c_ns_b = n_to_b(c_ns[0], c_ns[1], nut_origin_b=DEFAULT_NUT_ORIGIN_B)
+    fn_ns_b = (-n_ns[0], n_ns[1])
+
+    old_s = sim.searB.deg
+    sim.searB.set(old_s - 0.05)
+    ct_st = _deepest(sim.searB, sim.trigB)
+    sim.searB.set(old_s)
+    if ct_st is None:
+        return {
+            **zero,
+            "N_ns": float(n_ns_val),
+            "c_ns_B": (round(c_ns_b[0], 3), round(c_ns_b[1], 3)),
+            "fn_ns_B": (round(fn_ns_b[0], 4), round(fn_ns_b[1], 4)),
+        }
+
+    sgn_st = -1.0 if ct_st["inB"] else 1.0
+    n_st = (sgn_st * ct_st["nx"], sgn_st * ct_st["ny"])
+    c_st = (ct_st["x"], ct_st["y"])
+    r_st_s = (c_st[0] - sim.searB.px, c_st[1] - sim.searB.py)
+    rt = (c_st[0] - sim.trigB.px, c_st[1] - sim.trigB.py)
+
+    t_st = (-n_st[1], n_st[0])
+    if (-rt[1] * t_st[0] + rt[0] * t_st[1]) < 0.0:
+        t_st = (-t_st[0], -t_st[1])
+
+    f_ts = (-n_st[0] + mu * t_st[0], -n_st[1] + mu * t_st[1])
+    lever_s = r_st_s[0] * f_ts[1] - r_st_s[1] * f_ts[0]
+    if lever_s <= 0.1:
+        return zero
+    n_st_val = tau_need_from_trig / lever_s
+
+    rt_cross_n = rt[0] * n_st[1] - rt[1] * n_st[0]
+    rt_dot_n = abs(rt[0] * n_st[0] + rt[1] * n_st[1])
+    neutral_deg = math.degrees(math.atan2(rt_cross_n, max(1e-6, rt_dot_n)))
+    mu_min = max(0.0, rt_cross_n / max(1e-6, rt_dot_n))
+
+    tau_sear_on_trig = n_st_val * (rt[0] * (n_st[1] - mu * t_st[1]) - rt[1] * (n_st[0] - mu * t_st[0]))
+    tau_finger = max(0.0, lt.trigger_spring_torque_Nmm - tau_sear_on_trig)
+    f_trig = tau_finger / max(1.0, lt.trigger_finger_radius_mm)
+
+    c_st_b = n_to_b(c_st[0], c_st[1], nut_origin_b=DEFAULT_NUT_ORIGIN_B)
+    fn_st_b = (-n_st[0], n_st[1])
+    return {
+        "N_ns": float(n_ns_val),
+        "N_st": float(n_st_val),
+        "F_trig": float(f_trig),
+        "neutral_deg": float(neutral_deg),
+        "mu_min": float(mu_min),
+        "c_ns_B": (round(c_ns_b[0], 3), round(c_ns_b[1], 3)),
+        "c_st_B": (round(c_st_b[0], 3), round(c_st_b[1], 3)),
+        "fn_ns_B": (round(fn_ns_b[0], 4), round(fn_ns_b[1], 4)),
+        "fn_st_B": (round(fn_st_b[0], 4), round(fn_st_b[1], 4)),
+    }
+
+
+def _arc_n(cx: float, cy: float, r: float, a0: float, a1: float, step: float) -> list[list[float]]:
+    n = max(1, int(math.ceil(abs(a1 - a0) / step)))
+    out = []
+    for i in range(n + 1):
+        a = math.radians(a0 + (a1 - a0) * i / n)
+        out.append([round(cx + r * math.cos(a), 3), round(cy + r * math.sin(a), 3)])
+    return out
+
+
+def resolve_profile_spec_path(spec_file: str) -> Path:
+    """Resolve a latch profile_spec_file the same way for loading and for cache keys."""
+    p = Path(spec_file)
+    if not p.exists():
+        cand = SNAPSHOTS_DIR / spec_file
+        if not cand.exists() and not spec_file.endswith(".json"):
+            cand = SNAPSHOTS_DIR / f"{spec_file}.json"
+        p = cand
+    if not p.exists():
+        raise FileNotFoundError(f"Latch profile spec not found: {spec_file}")
+    return p
+
+
+def profile_spec_sha256(spec_file: str | None) -> str | None:
+    """sha256 of the resolved spec file CONTENTS (None when the CAD baseline geometry is used)."""
+    if not spec_file:
+        return None
+    return hashlib.sha256(resolve_profile_spec_path(spec_file).read_bytes()).hexdigest()
+
+
+# Corner-contact rules (brief v2 section 5.2, thresholds frozen at Gate 0 = R1 / R4):
+# a contact point closer than this to a convex corner of either body FAILs.
+CORNER_CONTACT_MIN_MM = {"ns": 1.0, "st": 0.3}
+# A "convex corner" is any stretch of boundary that turns >= CORNER_TURN_DEG (convex) within
+# CORNER_WINDOW_MM of arc length: catches sharp vertices AND discretised edge breaks / small tip radii
+# (radius below ~CORNER_WINDOW_MM / radians(CORNER_TURN_DEG) = 0.48 mm). Matches latch_audit's 30 deg.
+CORNER_TURN_DEG = 30.0
+CORNER_WINDOW_MM = 0.25
+
+
+def _place_b(piv: tuple[float, float], poly_rel: list[list[float]], deg_n: float) -> np.ndarray:
+    """Body outline in Frame B at sim angle deg_n (same convention as tools/latch_audit.place)."""
+    a = math.radians(-deg_n)
+    c, s = math.cos(a), math.sin(a)
+    arr = np.asarray(poly_rel, dtype=float)
+    return np.column_stack([piv[0] + arr[:, 0] * c - arr[:, 1] * s, piv[1] + arr[:, 0] * s + arr[:, 1] * c])
+
+
+def convex_corner_points(poly: np.ndarray) -> np.ndarray:
+    """Vertices lying on a convex corner (windowed turning, see CORNER_TURN_DEG / CORNER_WINDOW_MM)."""
+    pts = _ensure_ccw(poly)
+    n = len(pts)
+    prev = np.roll(pts, 1, axis=0)
+    nxt = np.roll(pts, -1, axis=0)
+    v1 = pts - prev
+    v2 = nxt - pts
+    turn = np.degrees(np.arctan2(v1[:, 0] * v2[:, 1] - v1[:, 1] * v2[:, 0], np.sum(v1 * v2, axis=1)))
+    seg = np.hypot(v2[:, 0], v2[:, 1])
+    s_arc = np.concatenate([[0.0], np.cumsum(seg)[:-1]])
+    perim = float(np.sum(seg))
+    out = []
+    half = 0.5 * CORNER_WINDOW_MM
+    for i in range(n):
+        if turn[i] <= 0.0:
+            continue
+        d = np.abs(s_arc - s_arc[i])
+        d = np.minimum(d, perim - d)
+        w = float(np.sum(turn[d <= half + 1e-12]))
+        if w >= CORNER_TURN_DEG:
+            out.append(pts[i])
+    return np.asarray(out).reshape(-1, 2)
+
+
+def contact_corner_distances(frame: LatchFrame, geom: dict[str, Any]) -> dict[str, dict[str, float]]:
+    """Distance (mm) from each contact point to the nearest convex corner of each body in that contact."""
+    res: dict[str, dict[str, float]] = {}
+    placed = {"nut": _place_b(geom["nut_pivot_B"], geom["nut_poly"], frame.nut_deg)}
+    if frame.sear_deg is not None:
+        placed["sear"] = _place_b(geom["sear_pivot_B"], geom["sear_poly"], frame.sear_deg)
+    if frame.trigger_deg is not None:
+        placed["trigger"] = _place_b(geom["trigger_pivot_B"], geom["trigger_poly"], frame.trigger_deg)
+    if frame.sear_deg is not None and geom.get("sear_vs_nut"):
+        placed["sear@ns"] = [_place_b(geom["sear_pivot_B"], r, frame.sear_deg) for r in geom["sear_vs_nut"]]
+    for key, pair in (("ns", ("nut", "sear")), ("st", ("sear", "trigger"))):
+        c = frame.contact_ns_B if key == "ns" else frame.contact_st_B
+        if c is None or any(b not in placed for b in pair):
+            continue
+        res[key] = {}
+        for b in pair:
+            g = placed.get("sear@ns", placed[b]) if (key == "ns" and b == "sear") else placed[b]
+            rings = g if isinstance(g, list) else [g]
+            cp = np.vstack([convex_corner_points(r) for r in rings] + [np.empty((0, 2))])
+            res[key][b] = float(np.min(np.hypot(cp[:, 0] - c[0], cp[:, 1] - c[1]))) if len(cp) else 1e9
+    return res
+
+
+def _resolve_latch_geometry(
+    design: DesignSpec,
+    cad: CadSnapshot,
+) -> tuple[
+    tuple[float, float],
+    tuple[float, float],
+    list[list[float]],
+    list[list[float]],
+    list[list[float]],
+]:
+    """Return active (sear_pivot_B, trigger_pivot_B, nut_poly_rel, sear_poly_rel, trigger_poly_rel)."""
+    lc = cad.latch
+    spec_file = design.latch.profile_spec_file
+    if not spec_file:
+        return (
+            lc.sear_pivot_B,
+            lc.trigger_pivot_B,
+            lc.nut_poly_rel,
+            lc.sear_poly_rel,
+            lc.trigger_poly_rel,
+        )
+
+    p = resolve_profile_spec_path(spec_file)
+    raw = json.loads(p.read_text(encoding="utf-8"))
+    piv = raw["pivots_B"]
+    prof = raw["profiles_rel_B"]
+    sear_piv = (float(piv["sear"][0]), float(piv["sear"][1]))
+    trig_piv = (float(piv["trigger"][0]), float(piv["trigger"][1]))
+    nut_poly = _ensure_ccw(prof["nut"]).tolist()
+    sear_poly = _ensure_ccw(prof["sear"]).tolist()
+    trig_poly = _ensure_ccw(prof["trigger"]).tolist()
+    return sear_piv, trig_piv, nut_poly, sear_poly, trig_poly
+
+
+def _resolve_sear_vs_nut(design: DesignSpec) -> list[list[list[float]]] | None:
+    """Optional sear outline seen by the nut (rings, relative to the sear pivot, B axes): a forked sear whose
+    cheeks straddle the nut meets it only with its centre plate and cross dowel. None = same as the sear outline."""
+    spec_file = design.latch.profile_spec_file
+    if not spec_file:
+        return None
+    raw = json.loads(resolve_profile_spec_path(spec_file).read_text(encoding="utf-8"))
+    rings = raw.get("profiles_rel_B", {}).get("sear_vs_nut")
+    if not rings:
+        return None
+    return [_ensure_ccw(r).tolist() for r in rings]
+
+
+def _build_latch_cfg(design: DesignSpec, cad: CadSnapshot) -> dict[str, Any]:
+    lt = design.latch
+    cg = design.carriage
+    lc = cad.latch
+    sear_pivot_b, trig_pivot_b, nut_poly_rel_b, sear_poly_rel_b, trig_poly_rel_b = _resolve_latch_geometry(design, cad)
+
+    # Convert B-frame geometries into reference N frame (origin = DEFAULT_NUT_ORIGIN_B = (-185.99, 17.0))
+    nut_pivot_n = list(b_to_n(lt.nut_pivot_B[0], lt.nut_pivot_B[1], nut_origin_b=DEFAULT_NUT_ORIGIN_B))
+    sear_pivot_n = list(b_to_n(sear_pivot_b[0], sear_pivot_b[1], nut_origin_b=DEFAULT_NUT_ORIGIN_B))
+    trig_pivot_n = list(b_to_n(trig_pivot_b[0], trig_pivot_b[1], nut_origin_b=DEFAULT_NUT_ORIGIN_B))
+
+    nut_poly_n = [[-p[0], p[1]] for p in nut_poly_rel_b]
+    sear_poly_n = [[-p[0], p[1]] for p in sear_poly_rel_b]
+    trig_poly_n = [[-p[0], p[1]] for p in trig_poly_rel_b]
+    sear_vs_nut_b = _resolve_sear_vs_nut(design)
+    sear_vs_nut_n = [[[-q[0], q[1]] for q in ring] for ring in sear_vs_nut_b] if sear_vs_nut_b else None
+    slider_poly_n = c_to_latch_local(lc.slider_poly_C).tolist()
+    bush_upper_plate_n = c_to_latch_local(lc.bush_upper_plate_C).tolist()
+    bush_upper_track_n = lc.bush_upper_track_N if lc.bush_upper_track_N else bush_upper_plate_n
+    bush_lower_track_n = lc.bush_lower_track_N if lc.bush_lower_track_N else c_to_latch_local(lc.bush_lower_track_C).tolist()
+
+    step_pin_n = b_to_n(lc.step_pin_lower_B[0], lc.step_pin_lower_B[1], nut_origin_b=DEFAULT_NUT_ORIGIN_B)
+    step_str_n = b_to_n(lc.step_string_B[0], lc.step_string_B[1], nut_origin_b=DEFAULT_NUT_ORIGIN_B)
+    seat_n = [round(step_str_n[0] - step_pin_n[0], 3), round(step_str_n[1] - step_pin_n[1], 3)]
+
+    dz = cg.zF - cg.zR
+    x0_n, y_low_n = b_to_n(cg.rear_stop_x_B, cg.zR, nut_origin_b=DEFAULT_NUT_ORIGIN_B)
+    y_up_n = y_low_n + dz
+
+    if lt.rear_curve_enabled:
+        pins = [
+            {"name": "lower rod", "p": [0.0, 0.0], "r": 1.5, "hitsNut": True},
+            {"name": "upper rod", "p": [-lc.step_pin_upper_C[0], lc.step_pin_upper_C[1]], "r": 1.5, "hitsNut": True},
+        ]
+        upper_track = _arc_n(-10.1, -14.1, 14.1, 79.08, 90.0, 2.0) + [[-156.1, 0.0]] + _arc_n(-156.1, -11.0, 11.0, 95.0, 161.0, 6.0)
+        lower_track = [[-1.866, -11.0], [-155.745, -11.0]]
+        bushings = [
+            {"name": "upper bushing", "pin": 1, "follow": "track", "hitsNut": True, "poly": bush_upper_track_n},
+            {"name": "lower bushing", "pin": 0, "follow": "track", "hitsNut": True, "poly": bush_lower_track_n},
+        ]
+    else:
+        pins = [
+            {"name": "rear pin", "p": [0.0, 0.0], "r": 1.5, "hitsNut": True},
+            {"name": "front pin", "p": [-cg.dx, dz], "r": 1.5, "hitsNut": True},
+        ]
+        if cg.has_closer_rod:
+            cx_l = -(lc.step_pin_upper_C[0] + (cg.closer_rod_C[0] - 5.32)) - lt.closer_offset_B[0]
+            cz_l = lc.step_pin_upper_C[1] + (cg.closer_rod_C[1] - 11.0) + lt.closer_offset_B[1]
+            pins.append({"name": "closer rod", "p": [cx_l, cz_l], "r": 1.5, "hitsNut": True})
+        upper_track = [[x0_n - cg.dx, y_up_n], [-200.0 - cg.dx, y_up_n]]
+        lower_track = [[x0_n, y_low_n], [-200.0, y_low_n]]
+        bushings = []
+        if cg.has_closer_rod:
+            bushings.append({"name": "closer bushing", "pin": 2, "follow": "plate", "hitsNut": True, "poly": bush_upper_plate_n})
+        bushings.append({"name": "rear bushing", "pin": 0, "follow": "track", "hitsNut": True, "poly": bush_lower_track_n})
+
+    return {
+        "name": design.name,
+        "travelMax": lt.travel_max_mm,
+        "mu": lt.mu,
+        "nut": {
+            "pivot": nut_pivot_n,
+            "poly": nut_poly_n,
+            "thMin": lt.nut_th_min_deg,
+            "thMax": lt.nut_th_max_deg,
+            "bias": "none",
+            "start": "open",
+            "startAngle": 0.0,
+        },
+        "sear": {"enabled": False, "engageAt": 0.0},
+        "parts": {
+            "sear": {"pivot": sear_pivot_n, "poly": sear_poly_n, "poly_vs_nut": sear_vs_nut_n, "min": -45.0, "max": 2.0, "spring": 1.0},
+            "trigger": {"pivot": trig_pivot_n, "poly": trig_poly_n, "min": 0.0, "max": 45.0, "spring": -1.0, "pullTo": 12.0},
+        },
+        "slider": {"poly": slider_poly_n, "pins": pins},
+        "framePins": [],
+        "tracks": {"lower": lower_track, "upper": upper_track},
+        "string": {"r": cad.hook_pin_r_mm, "y0": step_str_n[1], "floor": 7.5, "seat": seat_n},
+        "actuator": {"enabled": False, "onAt": 14.0, "offAt": 1.5, "angle": 42.0},
+        "bushings": bushings,
+    }
+
+
+# Rule decision D10 (trigger agent, delegated by Gabriel 2026-11-30): R1/R4 apply at latch and at every held
+# trigger position up to this fraction of the break travel (a half-pulled, held trigger). Beyond it the dowel is
+# rolling over the release edge, which every sear must do; that part is reported, not checked.
+R4_HELD_FRACTION = 0.5
+
+
+def _worst_corner_contact(frames: list[LatchFrame], geom: dict[str, Any], break_deg: float | None = None,
+                          held_fraction: float | None = None) -> dict[str, Any]:
+    """Worst contact-to-convex-corner distance over the latched frame and the held trigger-pull frames
+    (all of them, or those with trigger angle <= held_fraction * break_deg)."""
+    held = [f for f in frames if f.phase == "trigger_pull"]
+    edge_pair = None
+    if held_fraction is not None and break_deg:
+        edge = held_fraction * break_deg
+        inside = [f for f in held if (f.trigger_deg or 0.0) <= edge + 1e-9]
+        beyond = sorted((f for f in held if (f.trigger_deg or 0.0) > edge + 1e-9 and f.contact_st_B is not None),
+                        key=lambda f: f.trigger_deg or 0.0)
+        if inside and beyond:
+            edge_pair = (max(inside, key=lambda f: f.trigger_deg or 0.0), beyond[0], edge)
+        held = inside
+    latched = [f for f in frames if f.phase == "pull_away" and f.contact_ns_B is not None]
+    cand = (latched[-1:] if latched else []) + held
+    worst: dict[str, Any] = {"ns": None, "st": None}
+
+    def consider(key, dist, body, f, trig, c):
+        if worst[key] is None or dist < worst[key]["dist_mm"]:
+            worst[key] = {"dist_mm": dist, "body": body, "phase": f.phase, "trigger_deg": trig, "contact_B": c}
+
+    for f in cand:
+        d = contact_corner_distances(f, geom)
+        for key in ("ns", "st"):
+            if key not in d:
+                continue
+            body, dist = min(d[key].items(), key=lambda kv: kv[1])
+            consider(key, dist, body, f, f.trigger_deg, f.contact_ns_B if key == "ns" else f.contact_st_B)
+    # The window ends at held_fraction * break, which generally falls between two trigger steps: the distance at
+    # the window edge is interpolated between the last step inside and the first step beyond it, so the result
+    # doesn't depend on where the step grid happens to fall (R14 convergence).
+    if edge_pair is not None:
+        f0, f1, edge = edge_pair
+        d0, d1 = contact_corner_distances(f0, geom), contact_corner_distances(f1, geom)
+        t0, t1 = f0.trigger_deg or 0.0, f1.trigger_deg or 0.0
+        w = (edge - t0) / (t1 - t0) if t1 > t0 else 0.0
+        for key in ("ns", "st"):
+            if key in d0 and key in d1:
+                b0, v0 = min(d0[key].items(), key=lambda kv: kv[1])
+                v1 = min(d1[key].values())
+                consider(key, v0 + w * (v1 - v0), b0, f0, round(edge, 4), f0.contact_ns_B if key == "ns" else f0.contact_st_B)
+    return worst
+
+
+# R6 (rule decision D11, delegated by Gabriel 2026-11-30): hold angle in this band at latch, and never
+# self-opening (> 0) at any held trigger position.
+R6_BAND_DEG = (-5.0, -2.0)
+
+
+def _hold_angle_check(sim_name: str, out: LatchContactOutput) -> CheckResult:
+    latch = out.trigger_neutral_angle_deg
+    brk = out.sear_break_deg or 0.0
+    all_held = [s for s in out.trigger_curve if s.sear_held and s.neutral_deg is not None]
+    # same window as R4 (D10): beyond it the dowel rolls over the release edge and the normal swings by design
+    held = [s.neutral_deg for s in all_held if s.trigger_deg <= R4_HELD_FRACTION * brk + 1e-9] if brk else [s.neutral_deg for s in all_held]
+    worst = max(held) if held else latch
+    roll = max((s.neutral_deg for s in all_held), default=latch)
+    in_band = R6_BAND_DEG[0] <= latch <= R6_BAND_DEG[1]
+    status = "FAIL" if (worst > 0.0 or not out.captured) else ("PASS" if in_band else "WARN")
+    return CheckResult(
+        id="latch_hold_angle",
+        sim=sim_name,
+        name="Hold angle: band at latch, never self-opening while held (R6)",
+        value=round(latch, 2),
+        limit=f"{R6_BAND_DEG[0]}..{R6_BAND_DEG[1]} at latch; max held <= 0",
+        unit="deg",
+        margin=round(-worst, 2),
+        status=status,
+        validation_level="simulated",
+        fix_id="#31",
+        note=(f"latch {latch:+.2f} deg; least self-closing while held (<= {R4_HELD_FRACTION:.0%} of break) {worst:+.2f} deg over "
+              f"{len(held)} positions; including the release-edge roll-over {roll:+.2f} deg (+ = self-opening)."),
+    )
+
+
+def _corner_check(sim_name: str, corner: dict[str, Any], corner_all: dict[str, Any] | None = None,
+                  break_deg: float | None = None) -> CheckResult:
+    items = [(k, v) for k, v in corner.items() if v is not None]
+    if not items:
+        return CheckResult(
+            id="latch_corner_contact", sim=sim_name, name="Contact distance to nearest convex corner",
+            value="no contact", limit=min(CORNER_CONTACT_MIN_MM.values()), unit="mm", status="WARN",
+            note="No nut-sear / sear-trigger contact found in latched or held frames.",
+        )
+    # Worst = smallest margin to its own threshold (R1 nut-sear 1.0 mm, R4 sear-trigger 0.3 mm)
+    key, w = min(items, key=lambda kv: kv[1]["dist_mm"] - CORNER_CONTACT_MIN_MM[kv[0]])
+    lim = CORNER_CONTACT_MIN_MM[key]
+    parts = []
+    for k, v in items:
+        lbl = "nut-sear" if k == "ns" else "sear-trigger"
+        parts.append(
+            f"{lbl}: {v['dist_mm']:.3f} mm (min {CORNER_CONTACT_MIN_MM[k]}) to {v['body']} corner at {v['phase']}"
+            + (f" trig {v['trigger_deg']:.2f} deg" if v["trigger_deg"] is not None else "")
+            + f", contact B {tuple(v['contact_B'])}"
+        )
+    missing = [("nut-sear" if k == "ns" else "sear-trigger") for k, v in corner.items() if v is None]
+    if missing:
+        parts.append("no contact found: " + ", ".join(missing))
+    status = "FAIL" if any(v["dist_mm"] < CORNER_CONTACT_MIN_MM[k] for k, v in items) else ("WARN" if missing else "PASS")
+    return CheckResult(
+        id="latch_corner_contact",
+        sim=sim_name,
+        name="Contact distance to nearest convex corner (nominal)",
+        value=round(w["dist_mm"], 3),
+        limit=lim,
+        unit="mm",
+        margin=round(w["dist_mm"] - lim, 3),
+        status=status,
+        validation_level="simulated",
+        fix_id="#31",
+        note=(
+            "; ".join(parts)
+            + f". Corner = convex turn >= {CORNER_TURN_DEG:.0f} deg within {CORNER_WINDOW_MM} mm of boundary."
+            f" Checked at latch and held trigger positions <= {R4_HELD_FRACTION:.0%} of the break"
+            + (f" ({break_deg:.2f} deg)" if break_deg else "")
+            + (f"; over the whole creep the minimum is ns {corner_all['ns']['dist_mm']:.3f} / st {corner_all['st']['dist_mm']:.3f} mm"
+               " (release-edge roll-over)" if corner_all and corner_all.get('ns') and corner_all.get('st') else "")
+            + ". Nominal only (R1 nut-sear 1.0 mm, R4 sear-trigger 0.3 mm); tolerance cases go through tools/latch_audit."
+        ),
+    )
+
+
+# Convergence (R14): discrete outcomes must be identical; the half-step sear-break interval must nest
+# inside the full-step one; continuous results must agree within these resolution tolerances.
+CONV_TOL = {
+    "thLatched": 0.02,          # deg
+    "N_ns": 0.01,               # relative
+    "N_st": 0.01,               # relative
+    "peak_trigger_pull": 0.01,  # relative
+    "neutral_deg": 0.05,        # deg
+    "maxInterf": 0.005,         # mm
+    "minPush": 0.2,             # deg
+    "corner_mm": 0.02,          # mm
+}
+
+
+def _convergence_report(a: dict, b: dict, ca: dict, cb: dict, travel_step: float, trig_step: float) -> dict[str, Any]:
+    fails: list[str] = []
+    rows: list[str] = []
+    for k in ("captured", "released"):
+        if a[k] != b[k]:
+            fails.append(f"{k} {a[k]} vs {b[k]}")
+    ba, bb = a["sear_break_deg"], b["sear_break_deg"]
+    if (ba is None) != (bb is None):
+        fails.append(f"sear_break {ba} vs {bb}")
+    elif ba is not None:
+        rows.append(f"break {ba:.3f}/{bb:.3f} deg")
+        if not (ba - trig_step - 1e-9 < bb <= ba + 1e-9):
+            fails.append(f"sear_break {bb:.3f} deg (half step) not in ({ba - trig_step:.3f}, {ba:.3f}]")
+    if (a["latchT"] is None) != (b["latchT"] is None):
+        fails.append("latchT presence differs")
+    elif a["latchT"] is not None and abs(a["latchT"] - b["latchT"]) > travel_step + 1e-9:
+        fails.append(f"latchT {a['latchT']:.3f} vs {b['latchT']:.3f} mm")
+
+    def cmp(name: str, va: float, vb: float, tol: float, rel: bool) -> None:
+        d = abs(va - vb) / max(abs(va), 1e-9) if rel else abs(va - vb)
+        rows.append(f"{name} {va:.4g}/{vb:.4g}")
+        if d > tol:
+            fails.append(f"{name} {va:.4g} vs {vb:.4g} ({'rel ' if rel else ''}d={d:.3g} > {tol})")
+
+    cmp("thLatched", a["thLatched"], b["thLatched"], CONV_TOL["thLatched"], False)
+    cmp("maxInterf", a["maxInterf"], b["maxInterf"], CONV_TOL["maxInterf"], False)
+    cmp("minPush", a["minPush"], b["minPush"], CONV_TOL["minPush"], False)
+    fa, fb = a["latched_fi"], b["latched_fi"]
+    for k in ("N_ns", "N_st"):
+        cmp(k, fa[k], fb[k], CONV_TOL[k], True)
+    cmp("neutral_deg", fa["neutral_deg"], fb["neutral_deg"], CONV_TOL["neutral_deg"], False)
+    cmp("peak_pull", a["peak_trigger_pull"], b["peak_trigger_pull"], CONV_TOL["peak_trigger_pull"], True)
+    for k in ("ns", "st"):
+        if (ca.get(k) is None) != (cb.get(k) is None):
+            fails.append(f"corner {k} contact presence differs")
+        elif ca.get(k) is not None:
+            cmp(f"corner_{k}", ca[k]["dist_mm"], cb[k]["dist_mm"], CONV_TOL["corner_mm"], False)
+    return {"fails": fails, "rows": rows, "travel_step": travel_step, "trig_step": trig_step}
+
+
+def _convergence_check(sim_name: str, conv: dict[str, Any]) -> CheckResult:
+    ok = not conv["fails"]
+    return CheckResult(
+        id="latch_convergence",
+        sim=sim_name,
+        name="Latch results at solver step vs half step (R14)",
+        value="converged" if ok else f"{len(conv['fails'])} mismatch(es)",
+        limit="converged",
+        status="PASS" if ok else "FAIL",
+        validation_level="simulated",
+        fix_id="#31",
+        note=(
+            f"steps {conv['travel_step']} mm / {conv['trig_step']} deg vs half. "
+            + ("Mismatch: " + "; ".join(conv["fails"]) + ". " if not ok else "")
+            + "Full/half: " + ", ".join(conv["rows"])
+        ),
+    )
+
+
+class LatchContactSim(SimModule):
+    name = "latch_contact"
+    label = "Nut Latch & Closer Bushing (XZ)"
+    plane = "XZ"
+    version = "2.1.0"
+    requires = ["draw_force", "stow_kinematics"]
+    design_sections = ("carriage", "plates_sliders", "latch", "limits", "solver")
+    OutputModel = LatchContactOutput
+
+    def design_cache_slice(self, design_dict: dict) -> dict:
+        sv = design_dict.get("solver", {})
+        ps = design_dict.get("plates_sliders", {})
+        return {
+            "carriage": design_dict["carriage"],
+            "plates_sliders": {
+                "t_mid_mm": ps.get("t_mid_mm", 4.0),
+                "mid_outer_y_mm": ps.get("mid_outer_y_mm", 7.5),
+            },
+            "latch": design_dict["latch"],
+            # Content hash, not just the file name: editing a spec must invalidate the cache.
+            "profile_spec_sha256": profile_spec_sha256(design_dict["latch"].get("profile_spec_file")),
+            "limits": design_dict["limits"],
+            "solver": {
+                "latch_travel_step_mm": sv.get("latch_travel_step_mm", 0.05),
+                "latch_frame_spacing_mm": sv.get("latch_frame_spacing_mm", 0.5),
+                "latch_trigger_step_deg": sv.get("latch_trigger_step_deg", 0.25),
+                "latch_convergence_check": sv.get("latch_convergence_check", True),
+            },
+        }
+
+    def run(
+        self,
+        design: DesignSpec,
+        cad: CadSnapshot,
+        upstream: dict,
+    ) -> tuple[LatchContactOutput, list[CheckResult]]:
+        df: DrawForceOutput = upstream["draw_force"]
+        _stow: StowKinematicsOutput = upstream["stow_kinematics"]
+        f_string = float(df.points[-1].hook_N) if df.points else float(df.peak_hook_N)
+
+        cfg = _build_latch_cfg(design, cad)
+        sim = _LatchSim(cfg)
+        travel_step = float(design.solver.latch_travel_step_mm)
+        trig_step = float(design.solver.latch_trigger_step_deg)
+        res, frames, trigger_curve = sim.auto_test(
+            travel_step=travel_step,
+            f_string=f_string,
+            lt_spec=design.latch,
+            trigger_step_deg=trig_step,
+        )
+
+        if design.latch.nut_thickness_mm is not None:
+            w_nut = float(design.latch.nut_thickness_mm)
+        else:
+            # Legacy: narrowed nut width fits inside the 2*(mid_outer - t_mid) gap with 0.5 mm clearance
+            w_nut = max(2.0, 2.0 * (design.plates_sliders.mid_outer_y_mm - design.plates_sliders.t_mid_mm) - 0.5)
+        lfi = res["latched_fi"]
+        n_ns = float(lfi["N_ns"])
+        n_st = float(lfi["N_st"])
+        line_load = n_ns / w_nut
+        # Hertzian line contact (nut 7075-T6 vs steel sear, nu=0.33/0.30)
+        e_nut = design.latch.nut_material_E_MPa
+        e_sear = 210000.0
+        e_star = 1.0 / ((1.0 - 0.33**2) / e_nut + (1.0 - 0.30**2) / e_sear)
+        r_c = max(0.1, design.latch.nut_sear_contact_radius_mm)
+        hertz_mpa = math.sqrt(max(0.0, line_load * e_star / (math.pi * r_c)))
+
+        sear_pivot_b, trig_pivot_b, nut_poly_rel_b, sear_poly_rel_b, trig_poly_rel_b = _resolve_latch_geometry(design, cad)
+        geom = {
+            "nut_pivot_B": design.latch.nut_pivot_B, "nut_poly": nut_poly_rel_b,
+            "sear_pivot_B": sear_pivot_b, "sear_poly": sear_poly_rel_b,
+            "trigger_pivot_B": trig_pivot_b, "trigger_poly": trig_poly_rel_b,
+            "sear_vs_nut": _resolve_sear_vs_nut(design),
+        }
+        corner_all = _worst_corner_contact(frames, geom)
+        corner = _worst_corner_contact(frames, geom, res["sear_break_deg"], R4_HELD_FRACTION)
+
+        conv = None
+        if design.solver.latch_convergence_check:
+            sim_h = _LatchSim(_build_latch_cfg(design, cad))
+            res_h, frames_h, _ = sim_h.auto_test(
+                travel_step=travel_step / 2.0,
+                f_string=f_string,
+                lt_spec=design.latch,
+                trigger_step_deg=trig_step / 2.0,
+            )
+            conv = _convergence_report(res, res_h, corner,
+                                       _worst_corner_contact(frames_h, geom, res_h["sear_break_deg"], R4_HELD_FRACTION),
+                                       travel_step, trig_step)
+
+        out = LatchContactOutput(
+            captured=bool(res["captured"]),
+            released=res["released"],
+            ok=bool(res["ok"]),
+            th_rear_deg=float(res["thRear"]),
+            th_latched_deg=float(res["thLatched"]),
+            latch_t_mm=float(res["latchT"]) if res["latchT"] is not None else None,
+            overtravel_mm=float(res["overtravel"]) if res["overtravel"] is not None else None,
+            max_interf_mm=float(res["maxInterf"]),
+            interf_at_mm=float(res["interfAt"]) if res["interfAt"] is not None else None,
+            interf_what=str(res["interfWhat"]),
+            min_pin_gap_mm=float(res["minPinGap"]),
+            min_pin_gap_at_mm=float(res["minPinGapAt"]) if res["minPinGapAt"] is not None else None,
+            max_string_lift_mm=float(res["maxLift"]),
+            min_push_deg=float(res["minPush"]),
+            min_push_at_mm=float(res["minPushAt"]) if res["minPushAt"] is not None else None,
+            min_push_limit_deg=float(sim.minPush),
+            F_string_N=round(f_string, 1),
+            nut_width_mm=round(w_nut, 2),
+            latched_N_ns_N=round(n_ns, 1),
+            latched_N_st_N=round(n_st, 1),
+            nut_sear_line_load_Nmm=round(line_load, 1),
+            nut_sear_hertz_MPa=round(hertz_mpa, 1),
+            trigger_neutral_angle_deg=round(float(lfi["neutral_deg"]), 2),
+            mu_min_self_hold=round(float(lfi["mu_min"]), 4),
+            peak_trigger_pull_N=round(float(res["peak_trigger_pull"]), 2),
+            sear_break_deg=res["sear_break_deg"],
+            nut_pivot_B=design.latch.nut_pivot_B,
+            sear_pivot_B=sear_pivot_b,
+            trigger_pivot_B=trig_pivot_b,
+            nut_poly_rel_B=nut_poly_rel_b,
+            sear_poly_rel_B=sear_poly_rel_b,
+            trigger_poly_rel_B=trig_poly_rel_b,
+            sear_vs_nut_rings_rel_B=geom["sear_vs_nut"],
+            slider_poly_C=cad.latch.slider_poly_C,
+            trigger_curve=trigger_curve,
+            events=[LatchEvent(t_mm=round(e["t"], 3), msg=e["msg"]) for e in sim.events],
+            frames=frames,
+        )
+
+        lim = design.limits
+        nut_z = design.latch.nut_pivot_B[1]
+        cad_nut_z = cad.latch.nut_pivot_cad_B[1]
+        f_trig = out.peak_trigger_pull_N
+        trig_status = "PASS" if 5.0 <= f_trig <= 45.0 else ("FAIL" if f_trig > 70.0 or f_trig <= 0.0 else "WARN")
+        stress_status = "PASS" if hertz_mpa <= 450.0 else "WARN"
+        self_hold_status = (
+            "FAIL"
+            if out.mu_min_self_hold >= design.latch.mu
+            else ("WARN" if out.trigger_neutral_angle_deg > 0.0 else "PASS")
+        )
+        checks = [
+            CheckResult(
+                id="latch_capture",
+                sim=self.name,
+                name="String captured & held by nut/sear",
+                value=res["captured"],
+                limit=True,
+                status="PASS" if res["captured"] else "FAIL",
+                validation_level="simulated",
+                fix_id="#37",
+                note=f"Captured at t={res['latchT']:.2f} mm" if res["latchT"] is not None else "Did not latch.",
+            ),
+            CheckResult(
+                id="latch_release",
+                sim=self.name,
+                name="String released on trigger pull",
+                value=bool(res["released"]),
+                limit=True,
+                status="PASS" if res["released"] else "FAIL",
+                validation_level="simulated",
+                fix_id="#37",
+                note=f"Sear break at {out.sear_break_deg:.2f} deg" if out.sear_break_deg is not None else "",
+            ),
+            CheckResult(
+                id="latch_interference",
+                sim=self.name,
+                name="Max polygon overlap during latch cycle",
+                value=round(res["maxInterf"], 3),
+                limit=lim.latch_max_interf_mm,
+                unit="mm",
+                margin=round(lim.latch_max_interf_mm - res["maxInterf"], 3),
+                status="PASS" if res["maxInterf"] < lim.latch_max_interf_mm else "FAIL",
+                validation_level="simulated",
+                fix_id="#37",
+                note=res["interfWhat"],
+            ),
+            CheckResult(
+                id="latch_push_angle",
+                sim=self.name,
+                name="Min push angle above wedging limit",
+                value=round(res["minPush"], 1),
+                limit=round(sim.minPush, 1),
+                unit="deg",
+                margin=round(res["minPush"] - sim.minPush, 1),
+                status="PASS" if res["minPush"] > sim.minPush else "FAIL",
+                validation_level="simulated",
+                fix_id="#40",
+            ),
+            CheckResult(
+                id="latch_nut_sear_stress",
+                sim=self.name,
+                name="Nut/sear Hertzian contact stress",
+                value=round(hertz_mpa, 1),
+                limit=450.0,
+                unit="MPa",
+                margin=round(450.0 - hertz_mpa, 1),
+                status=stress_status,
+                validation_level="assumed",
+                fix_id="#31",
+                note=(
+                    f"Hand formula, ASSUMED crown r={r_c} mm: N_ns={n_ns:.0f} N on w_nut={w_nut:.1f} mm "
+                    f"({line_load:.0f} N/mm). Meaningless if the contact sits on a corner (see latch_corner_contact)."
+                ),
+            ),
+            CheckResult(
+                id="latch_trigger_pull",
+                sim=self.name,
+                name="Peak trigger pull force",
+                value=round(f_trig, 1),
+                limit=45.0,
+                unit="N",
+                margin=round(45.0 - f_trig, 1),
+                status=trig_status,
+                validation_level="simulated",
+                fix_id="#31",
+                note=f"N_st={n_st:.0f} N, mu={design.latch.mu}, r_finger={design.latch.trigger_finger_radius_mm} mm.",
+            ),
+            CheckResult(
+                id="latch_self_hold",
+                sim=self.name,
+                name="Min friction to hold trigger without spring",
+                value=round(out.mu_min_self_hold, 3),
+                limit=design.latch.mu,
+                margin=round(design.latch.mu - out.mu_min_self_hold, 3),
+                status=self_hold_status,
+                validation_level="simulated",
+                fix_id="#31",
+                note=f"Trigger neutral angle {out.trigger_neutral_angle_deg:+.2f} deg (+ = self-opening tendency).",
+            ),
+            CheckResult(
+                id="latch_nut_pivot_discrepancy",
+                sim=self.name,
+                name="Nut pivot z vs CAD NutV2 (16 vs 17 mm)",
+                value=round(nut_z, 2),
+                limit=cad_nut_z,
+                unit="mm",
+                margin=round(abs(nut_z - cad_nut_z), 2),
+                status="PASS" if abs(nut_z - cad_nut_z) < 0.05 else "WARN",
+                validation_level="simulated",
+                fix_id="#40",
+                note="CAD NutV2 pivot is z=16.00; STEP-derived bench used z=17.00. Verify in CAD.",
+            ),
+            _corner_check(self.name, corner, corner_all, res["sear_break_deg"]),
+            _hold_angle_check(self.name, out),
+            *([_convergence_check(self.name, conv)] if conv is not None else []),
+            CheckResult(
+                id="latch_physical_validation",
+                sim=self.name,
+                name="Physical rear-end latch test",
+                value="pending",
+                limit="tested",
+                status="WARN",
+                validation_level="simulated",
+                fix_id="#42",
+                note="Simulator uses wedging rule only (no sliding friction or bushing deflection).",
+            ),
+        ]
+        return out, checks
+
+
+SIM = LatchContactSim()
