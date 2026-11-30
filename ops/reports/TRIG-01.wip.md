@@ -1,17 +1,46 @@
-# TRIG-01 work in progress (session 2026-11-30, late)
+# TRIG-01 work in progress (session ending 2026-12-01 ~00:30). NOT submitted.
 
-## State
-- Solver: contact-constrained statics; hold lattice now 2^-8 deg (2^-6 missed a short run-away window at
-  mc777_193 mu 0.30: 4.546 -> 4.159 deg); peak pull sampled on the hold lattice (mc777_102 pull moved +2..3.6 N at
-  quarter step before).
-- Studies rerun on that code into audit_out/trig01/s3/ (step + internal). Previous runs in s2/ (before the two fixes).
-- docs/trigger_v3/convergence.md written; placeholders STEP_TABLE / INTERNAL_TABLE / FACET_TABLE are filled from
-  `python docs/trigger_v3/convergence_tables.py s3/conv_step.json s3/conv_internal.json s2/facet_nominal.json s2/facet_nominal_k16.json`.
-  Section 5 instance numbers came from s2: re-check against s3.
-- Requests filed: SUP-1796078470 (facet discretisation, not converged, follow-up task), SUP-1796079103 (pull models
-  disagree, for TRIG-04).
+## Headline for the next session
+R14 across the solver *step* holds (0/24 (case, mu) differ, break/R3/R4, step 1, 1/2, 1/4; both with hold lattice
+2^-6 (audit_out/trig01/s2/conv_step.*) and so far with 2^-8 (s3/conv_step.log, partial)). But the break is NOT
+converged in the solver's internal lattice, because the faceted geometry produces one-point spikes in the finger
+force at facet transitions, and the hold test reads such a spike as a run-away:
 
-## Next
-1. If s3 shows 0/24 differences in step mode and internal spreads ~1e-3 deg: fill tables, write ops/reports/TRIG-01.md,
-   run full pytest, check commit identity, submit.
-2. If s3 step mode shows differences: investigate before submitting.
+- nominal mu 0.30, hold lattice 2^-8: F = 15.17 N at 3.51074 deg, **-13.82 N at 3.51172 deg**, +26.11 at 3.51270,
+  14.52 from 3.51367 on (scratch C:\PX2work\run\TRIG.scratch\spur.py). Same at PULL_DIFF 2^-9 and 2^-11, so it is
+  the contact normal read at a vertex-vertex transition (`_contact_force_dir`, PULL_PROBE 0.01 deg), not the
+  derivative.
+- Result: break nominal mu 0.15 / 0.30 = 3.5117 / 3.5117 at lattice 2^-8 (s3), 3.924 / 4.125 at 2^-9 (s3 internal x1/2),
+  3.923 / 4.124 at 2^-6 (s2). mc777_193 mu 0.30: 4.546 at 2^-6, 4.159 at 2^-7/2^-8 lattices (s2 internal).
+- Facet refinement of the export (docs/trigger_v3/facet_study.py, s2/facet_nominal*.json, lattice 2^-6) moves break by
+  up to 0.29 deg, R3 0.940 -> 0.888, R4 mu0.30 0.292 -> 0.241 (k = 1..16); k = 8 and 16 agree within 0.04 deg.
+
+So the code on this branch (HOLD_SCAN_DEG = 2^-8, committed) gives a spurious nominal break of 3.51 deg at mu 0.15/0.30.
+Do not submit it as is. pytest not rerun since that change.
+
+## Root cause and fix to build next (pick by comparison, protocol "alternatives")
+The spikes and the facet dependence share one cause: contact normals from polygon facets. Candidates:
+(a) Smooth normal at the sear-trigger contact: when the deepest point is within ~one facet of a vertex, take the
+    normal from the vertex-normal interpolation (or the average of the probe at +PROBE and -PROBE). Small change in
+    sim.py; must pass the virtual-work and energy tests and remove the spike at 3.51172.
+(b) Generate the spec finer (QS*8, SIMPLIFY/8) into a NEW spec file and point a new preset at it (data/cad_snapshots
+    and presets are not TRIG paths: request). Reduces but may not remove vertex spikes.
+(c) Analytic contact for circles (dowels, edge breaks) from the generator's features. Exact, most work.
+Do NOT add a "minimum run-away width" to the break test: that is a tuned definition.
+After the fix: rerun `convergence_study.py ... step` and `... internal`, and facet_study (k 1,2,4,8), all nominal +
+r14 instances at mu 0.05/0.15/0.30. Runtimes on Winder with 2^-8 lattice: step study ~45 min at 6 procs; internal
+x1/4 runs take ~10 min each (lattice 2^-10), the internal study ~1.5 h.
+
+## Also done this session (keep)
+- Peak pull sampled on the hold lattice (was output grid only: mc777_102 pull +2.0..3.6 N at quarter step, s2).
+- Energy-conservation test with friction (test_trig01.py), passed 7/7 with lattice 2^-6.
+- origin/main merged (no twin code changed).
+- latch_audit render looked at (audit_out/trig01/audit3): at pre_break the sear tail dowel sits on the trigger spine
+  edge break: the break happens on the round (same zone as review B2).
+- docs/trigger_v3/convergence.md: DRAFT; sections 1, 4, 6 stand; sections 2, 3, 5 need the final numbers
+  (placeholders STEP_TABLE etc., filled by docs/trigger_v3/convergence_tables.py).
+- docs/trigger_v3/pull_models.py: statics vs legacy pull at 517 N nominal: 19.8/18.6, 34.1/27.7, 58.7/37.4 N at
+  mu 0.05/0.15/0.30 (trigger 0 deg); agree within 0.07 N once the sear opens (3 deg). Filed SUP-1796079103 for TRIG-04.
+- Filed SUP-1796078470 (facet discretisation follow-up). If the fix above lands in TRIG-01, note that in the report.
+- Runs left going at session end: audit_out/trig01/s3/conv_step.* and conv_internal.* (2^-8 code). Use them as
+  evidence of the spike, not as results.

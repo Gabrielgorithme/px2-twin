@@ -1,5 +1,7 @@
 # Trigger v3: solver convergence (TRIG-01, rule R14, review B4)
 
+> **DRAFT (2026-12-01).** Not final: the hold test still reads one-point force spikes at facet transitions as a break (see `ops/reports/TRIG-01.wip.md`). Sections 2, 3 and 5 will change.
+
 2026-11-30, TRIG lane, PC Winder. Every number here is `simulated` (2D latch twin, rigid parts, Coulomb friction,
 quasi-static). Frame B, mm, N, deg. Loads 517 N at the nut. Preset `trigger_v3_candidate`; the as-built instances are
 the reviewer's (`<onedrive_px2>/DigitalTwin/audit_out/review_runs/{r14,mc,corners}.jsonl`, copied to
