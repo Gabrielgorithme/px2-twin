@@ -1241,7 +1241,10 @@ class _LatchSim:
         Fs = (u2[0] - mu * sgn(slip_st) * t2[0], u2[1] - mu * sgn(slip_st) * t2[1])  # per unit N_st, on the sear
         tau_str = max(0.0, (self.sy - nut.py) * f_string)
         ln = cross(rn, Fn)
-        info = {"dn": dn, "ds": ds, "dt": dt, "tau_str": tau_str, "tg": tg}
+        info = {"dn": dn, "ds": ds, "dt": dt, "tau_str": tau_str, "tg": tg, "slip_ns": slip_ns, "slip_st": slip_st,
+                # normal approach rates per unit trigger rotation: ~0 when the pose derivatives respect both contacts
+                "appr_ns": (vn[0] - vs1[0]) * u[0] + (vn[1] - vs1[1]) * u[1],
+                "appr_st": (vs2[0] - vt[0]) * u2[0] + (vs2[1] - vt[1]) * u2[1]}
         if ln >= 0.0:
             return None, info                              # the sear cannot hold the nut against the string
         n_ns = -tau_str / ln

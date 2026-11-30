@@ -80,3 +80,22 @@ def test_held_on_the_flat_at_low_friction():
     for deg in (0.0, 1.0, 2.0, 2.656):
         assert sim._held_at(deg, ref, 517.0, 0.0, d.latch), deg
         ref = sim._pose_ref()
+
+
+@pytest.mark.parametrize("mu", [0.15, 0.30])
+def test_pull_statics_conserve_energy_with_friction(mu):
+    """Conservation check: along the pull path the finger work equals the work against the string, the springs and
+    the Coulomb dissipation mu * N * |slip| at both contacts (rigid contacts: no normal approach)."""
+    sim, d = _latched_sim(mu)
+    ref = sim._pose_ref()
+    for deg in (0.0, 1.0, 2.5, 3.25):
+        assert sim._pull_pose(deg, ref)
+        ref = sim._pose_ref()
+        tau, i = sim._finger_torque(deg, 517.0, mu, d.latch)
+        assert tau is not None and math.isfinite(tau)
+        w_in = tau * i["dt"]
+        loads = i["tau_str"] * i["dn"] + i["tau_spr"] * i["ds"] + i["tau_ret"] * i["dt"]
+        diss = mu * (i["N_ns"] * abs(i["slip_ns"]) + i["N_st"] * abs(i["slip_st"]))
+        assert diss > 0.0
+        assert abs(w_in + loads - diss) <= 0.005 * abs(w_in) + 2.0, (deg, w_in, loads, diss)
+        assert abs(i["appr_ns"]) < 0.01 and abs(i["appr_st"]) < 0.01, (deg, i["appr_ns"], i["appr_st"])
