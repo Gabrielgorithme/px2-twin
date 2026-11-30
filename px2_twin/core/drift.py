@@ -86,7 +86,7 @@ class Readings(dict):
         self.failed: dict[str, str] = {}
 
 
-def _sample_segment(seg: dict, n: int = 400) -> list[tuple[float, float]]:
+def _sample_segment(seg: dict, n: int = 400, check_mid: bool = False) -> list[tuple[float, float]]:
     t = seg["type"]
     if t == "line":
         return [tuple(seg["p0"]), tuple(seg["p1"])]
@@ -104,7 +104,11 @@ def _sample_segment(seg: dict, n: int = 400) -> list[tuple[float, float]]:
     else:
         while a1 >= a0:
             a1 -= 2 * math.pi
-    return [(cx + r * math.cos(a0 + (a1 - a0) * i / n), cz + r * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
+    pts = [(cx + r * math.cos(a0 + (a1 - a0) * i / n), cz + r * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
+    pm = seg.get("pm")
+    if check_mid and pm is not None and min(math.dist(p, pm) for p in pts) > 0.05:
+        raise ValueError(f"arc direction inconsistent with its midpoint: {seg}")
+    return pts
 
 
 def _outer_points(part: dict) -> list[tuple[float, float]]:
@@ -113,7 +117,7 @@ def _outer_points(part: dict) -> list[tuple[float, float]]:
         for loop in f["loops"]:
             if loop["outer"]:
                 for s in loop["segments"]:
-                    pts.extend(_sample_segment(s))
+                    pts.extend(_sample_segment(s, check_mid=True))  # extremes are taken from these points
     return pts
 
 
