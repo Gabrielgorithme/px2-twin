@@ -1,0 +1,18 @@
+{
+ "task": "BOOT-06",
+ "state": "done",
+ "audits": 0,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-11-30T21:38:21+01:00",
+   "from": "todo",
+   "to": "done",
+   "by": "BOOT",
+   "note": "test milestone sent 21:06, push received by Gabriel"
+  }
+ ],
+ "by": "BOOT",
+ "time": "2026-11-30T21:38:21+01:00",
+ "note": "test milestone sent 21:06, push received by Gabriel"
+}

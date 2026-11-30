@@ -628,7 +628,7 @@
    ],
    "needs_audit": false,
    "outputs": [
-    "OneDrive\\PX2_backup_<date>_SW.zip",
+    "OneDrive\\PX2\\_backups\\PX2_backup_<date>_<ID>_SW.zip",
     "position snapshot",
     "whats_wrong baseline"
    ],

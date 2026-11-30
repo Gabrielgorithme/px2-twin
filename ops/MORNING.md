@@ -1,48 +1,52 @@
-# PX2 — 2026-11-30 21:33
+# PX2 — 2026-11-30 23:22
 
-Thirty minutes in: two tasks are submitted (DRY-01, STR-01) and both are back in rework for the same reason, a personal identity on commits made on Winder; nothing is merged yet, and the VIS loop is paused after a crash.
+The run lost 73 minutes (21:47 to 23:00) to the 5-hour usage limit; sessions work again since 23:00, one task is merged (CAD-00), BAL and VIS are paused to make the allowance last, and nothing new has been submitted yet (CAD-01 and STR-05 restarted at 23:13 to 23:15).
 
 ## Needs you
 
-1. **Your name and school e-mail address are on three pushed commits** (55db063 on `task/DRY-01`; f1af6b6 and c73846a on `task/STR-01`), made by lane sessions on Winder. None is on `main`. Both branches are being rewritten under `px2-winder@users.noreply.github.com`. The old commits stay retrievable by SHA on GitHub until GitHub support purges them. Options: ask GitHub support to purge the three SHAs, or accept it. I would ask for the purge. Also check on Winder: `git config --global --get user.email`. If it is your school identity, that is the likely cause (the helper's own commits from Winder are clean). I did not touch global settings. Board item G-04.
-2. **How do you rip the 25 mm strip to 20 mm: one edge, or both?** (G-03.) STR-01 (simulated, E assumed): the twin's scaled section gives 517 N at the nut at E 35 and 591 N at E 40. One edge ripped is +3.4 % (611 N at E 40), both edges +9.0 % (644 N at E 40), over the 600 N overload the trigger, nut and carriage are sized for. Until you answer, the string pick (STR-03) must hold 600 N at E 40 with the stiffer, rectangular section.
-3. **G-01 limb hang test** matters more now: the frozen build is 9 N under the overload at E 40 (591 N, simulated). 20 mm strip, 200 mm overhang, 2 kg, expect 7 to 8 mm at E 35 GPa (assumed).
-4. **BOOT-05 (drills D1 to D5, operator session) is not done.** No task that edits the CAD starts before it (CAD-03 to CAD-07). CAD-00 to CAD-02 are read-only and run without it. I would do the drills.
-5. **Midarm pair is 0.5 mm off centre in the CAD** (plates at y −2.0..0.5 and 0.5..3.0, no gap; the twin has them symmetric with a 1 mm gap), and A. Handles is about 0.05 mm off centre. Intended? Not corrected on either side yet: CAD-02 will name the mate or dimension behind it and TRIG-05 will run the nut closing with both geometries.
-6. BOOT-04 closes when DRY-01 is done. BOOT-06 closes if the "bootstrap test" push reached your phone at about 21:16. G-02 (test plate on the Genmitsu) unchanged.
+1. **The 5-hour usage limit stops the run.** It was hit at about 21:47, 41 minutes after the start (the window had opened at 18:00 and included the bootstrap). Every session on both PCs failed until 23:00. With six lanes, two auditors and a supervisor tick every 20 minutes it will be hit again; I cannot read the meters. Options: (a) accept stop-and-go nights; (b) keep fewer lanes running, which is what I did (BAL and VIS paused, see Decisions); (c) raise the plan or enable extra usage, which only you can do. I would do (b) tonight and you decide on (c).
+2. **Your name and school e-mail address are still on three pushed commits** (55db063 on `task/DRY-01`; f1af6b6 and c73846a on `task/STR-01`). None is on `main`, both tasks are held in rework, but neither branch has been rewritten yet: the limit stopped the lanes first. Cause found at 23:01 ([BOOT-02 addendum](reports/BOOT-02.md)): Winder's global git identity is your own, and a lane's plain `git commit` fell back to it. The lane clones now have a local `px2-winder` noreply identity, so new commits are clean; the global setting was left alone. After the rewrite the old commits stay retrievable by SHA on GitHub until GitHub support purges them. Options: ask for the purge, or accept it. I would ask. Board item G-04.
+3. **BOOT-05 (drills D1 to D5) is not done**, so no task that edits the CAD can start (CAD-03 to CAD-07). The operator session stopped at 21:48 on the limit and resumed by itself at 23:01 (approvals still granted, 0 GUI requests open). Nothing blocks tonight: CAD-01 and CAD-02 are read-only and come first. I would do the drills in the morning.
+4. **How do you rip the 25 mm strip to 20 mm: one edge, or both?** (G-03.) STR-01 (simulated, E assumed, not audited yet): 517 N at the nut at E 35, 591 N at E 40 with the twin's scaled section. One edge ripped is +3.4 % (611 N at E 40), both edges +9.0 % (644 N), over the 600 N overload the trigger, nut and carriage are sized for. Until you answer, the string pick (STR-03) must hold 600 N at E 40 with the rectangular section.
+5. **G-01 limb hang test**: 20 mm strip, 200 mm overhang, 2 kg, expect 7 to 8 mm at E 35 GPa (assumed). The frozen build is 9 N under the overload at E 40 (591 N, simulated).
+6. **Midarm pair is 0.5 mm off centre in the CAD** (plates at y −2.0..0.5 and 0.5..3.0, no gap; the twin has them symmetric with a 1 mm gap), A. Handles about 0.05 mm off. Intended? Not corrected on either side: CAD-02 will name the cause, TRIG-05 runs the nut closing with both geometries.
+7. BOOT-04 closes when DRY-01 is done. G-02 (test plate on the Genmitsu) unchanged.
 
 ## Done since you left
 
-Nothing merged. CAD-00 (backup, open, baseline) is finished and merges at the next tick: backup zip of 157 files, testzip OK, in `C:\PX2work\run\CAD.scratch\` (the OneDrive root named in the task is outside PX2 and was refused).
+- CAD-00: backup, open, baseline. Merged 21:49. Zip of 157 SolidWorks files, testzip OK, kept in `C:\PX2work\run\CAD.scratch\` (the OneDrive root named in the task is outside PX2 and was refused). [report](reports/CAD-00.md)
+- BOOT-06: phone push confirmed received.
 
 ## In progress
 
-- CORE: DRY-01 in rework (document correct, 29 tests pass on both PCs; commit identity only, [audit](audits/DRY-01.1.md)). CORE-01 drift detector in progress since 21:22; it already reports the midarm and handle offsets above. Queue: new CORE-07 (identity guard, priority 0), CORE-04, new CORE-08.
-- STR: STR-01 submitted at 21:25, pulled back from audit at 21:30 for the commit identity; its content was not judged. Its numbers (simulated, E 35 assumed): 517.0 N, 19.76 J, strain 1.0004 %, stroke 145.60 mm, fill factor 0.2625. The R9-class aim (41 J at 517 N) needs 0.545. At full draw 92 % of the axle load is axial. STR-05 (fatigue) in progress.
-- TRIG: TRIG-01 in progress since 21:06, nothing pushed.
-- BAL: BAL-01 in progress since 21:06, nothing pushed. It asked CAD for masses and inertias; added to CAD-01.
-- VIS: VIS-01 in progress in the original session (viewer skeleton and mesh pipeline pushed on `task/VIS-01`). Loop paused, see Problems.
-- CAD: CAD-00 finished; CAD-01 (export pack) next. SolidWorks is running on the MSI.
-- Auditors: AUD-M audited DRY-01 in 11 min. AUD-W's audit of STR-01 was voided by the pull-back.
+Nothing has been submitted since 21:33. Lane loops were in a 30-minute backoff at 23:00; CAD restarted at 23:15, STR at 23:13, CORE and BAL's last tries were 22:45 (next about 23:16), TRIG about 23:24.
+
+- CORE: CORE-01 (drift detector) in progress since 21:11, nothing pushed. DRY-01 in rework for the commit identity only ([audit](audits/DRY-01.1.md)). Queue: CORE-07 (identity guard, priority 0), CORE-04, CORE-08.
+- STR: STR-05 (fatigue) in progress since 21:26, nothing pushed. STR-01 in rework for the commit identity only; its numbers (simulated, E 35 assumed): 517.0 N, 19.76 J, strain 1.0004 %, stroke 145.60 mm, fill factor 0.2625 (R9-class aim needs 0.545).
+- TRIG: TRIG-01 in progress since 21:06, nothing pushed. About 40 minutes of real work so far.
+- CAD: CAD-01 (export pack) claimed at 21:49, every start failed on the limit; its first real session runs since 23:15.
+- BAL: BAL-01 in progress since 21:06, nothing pushed. Paused at 23:05.
+- VIS: VIS-01 skeleton and mesh pipeline pushed at 21:28 on `task/VIS-01`. Paused since 21:33. Whatever the first session wrote after 21:28 is uncommitted in `wt\VIS` on Winder.
+- Auditors: both idle, nothing waits for audit.
 
 ## Problems
 
-1. **Personal identity on Winder commits** (item 1 above). Machine-wide for lane sessions there: CORE and STR both did it; the VIS-01 commits pushed at 21:28 are clean. Cause not visible from the MSI. Measures: STR-01 sent back before a verdict; every Winder task carries the check to run before pushing; new task CORE-07 makes the helper refuse such commits at submit and at merge; until it is merged each tick checks all branches.
-2. **VIS loop crashed on Winder at 21:27:10** (PermissionError on its heartbeat file) and was restarted while its first session was still running. New sessions were started in the same clone at 21:27, 21:29 and 21:30; the second committed the first one's work and stopped. I paused the VIS loop at 21:33 so the running session can finish and submit VIS-01. It comes back when VIS-01 is submitted, or at 00:30 at the latest. The heartbeat crash can happen to any loop on either PC; `loop.py` is not fixed.
-3. One permission denial on the MSI (CAD-00, zip to the OneDrive root). Correct refusal, handled by the lane.
-4. `python -m pytest -q` prints no pass count because `pyproject.toml` already sets `-q`; lanes count dots. Suite time: 190 s on the MSI at 29 tests, 338 s on Winder at 36 tests (STR-01).
-5. No operator session is confirmed; nobody can act on a GUI request tonight. None is open.
-6. Health files are 10 to 15 min old; 8 loops alive plus VIS paused. Disk free: MSI 222 GB, Winder 367 GB.
+1. **Usage limit**, item 1. Three supervisor ticks failed (21:49, 22:08, 22:32), so nothing was decided or reported for 93 minutes.
+2. **Personal identity on Winder commits**, item 2. Open for 1 h 45 min. Each tick checks all branches; at 23:02 only the three known commits show it, and neither task can reach `main` from rework.
+3. **Operator session was down 21:48 to 23:01** (usage limit); it is back. The three MSI loops (SUP, CAD, AUD-M) were stopped and restarted together at 23:15:14, which cut the CAD backoff short; no work was lost.
+4. **VIS loop crash at 21:27** (PermissionError replacing its heartbeat file) restarted the loop over a running session. Same code runs every loop on both PCs; `loop.py` is not fixed and no lane owns it.
+5. `python -m pytest -q` prints no pass count (`pyproject.toml` already sets `-q`). Suite: 190 s on the MSI, 338 s on Winder.
+6. Machines at 23:20: health files 5 min (MSI) and 13 min (Winder) old, all loops alive. Winder's 23:07 file still lists the BAL loop (in backoff); the 23:05 pause had not been picked up yet. Disk free: MSI 221 GB, Winder 372 GB.
 
 ## Decisions taken for you
 
-- STR-01 moved from auditing back to rework before a verdict, so that the personal address could not reach `main`. The audit in progress was lost.
-- CORE lane may edit `ops/run/px2ops.py` for CORE-07 only (identity check in submit and merge). Audited like any task. To undo: remove the path from the lane on the board.
-- VIS loop paused (Problem 2).
-- STR-03 tightened: the pick must stay at or under 600 N at the nut at E 40 with the rectangular section, and now waits for STR-06 (real section in the draw model).
-- CAD-00 no longer waits for BOOT-05 (tick 1); CAD-03 does.
+- **23:05: BAL paused, VIS kept paused, for usage.** The allowance goes to TRIG, STR, CAD and CORE first. BAL comes back at 01:00 if no session has failed on the limit since 23:00, VIS at 02:30. If the limit is hit again before 04:00, CORE is paused too once CORE-07 is submitted. To undo: put the two loops back in `ops/run/pcs.json`.
+- STR-01 pulled back from audit before a verdict, so the personal address could not reach `main` (21:31).
+- CORE lane may edit `ops/run/px2ops.py` for CORE-07 only.
+- STR-03 tightened: at or under 600 N at the nut at E 40 with the rectangular section; waits for STR-06.
+- CAD-00 no longer waits for BOOT-05; CAD-03 does.
 - The twin's default preset stays `frozen_2026_11_29` until the drift detector has passed audit and is clean on CAD-02's snapshot.
 
 ## Usage
 
-No failure on a limit. Since 21:06: 9 lane session starts on Opus 5.5 (3 of them the short VIS restarts), 1 audit and 2 supervisor ticks on Fable 5.2. Plan meters are not readable from here ([usage log](health/usage.md)).
+Limit hit once, at about 21:47; reset 23:00; next window ends 04:00. No failure on the limit seen since 23:00 (MSI: tick of 23:00 cost 1.54 USD list price on Fable; CAD-01 running). Before the limit: 9 lane session starts on Opus 5.5, 1 audit and 2 supervisor ticks on Fable 5.2. During it: about 35 failed starts, cost 0. Lanes paused: BAL, VIS. Plan meters are not readable from here ([usage log](health/usage.md)).

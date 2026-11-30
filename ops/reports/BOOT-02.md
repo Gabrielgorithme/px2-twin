@@ -35,3 +35,14 @@ C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe C:\PX2work\main\ops\run\boot_h
 ```
 
 Session outputs: `C:\PX2work\logs\BOOT\` on Winder.
+
+## Addendum, 23:05: cause of the personal identity on Winder commits (audit DRY-01.1, board G-04)
+
+Observed on Winder at 23:01:
+
+- The global git configuration of this PC has a name and an e-mail address set: Gabriel's own name and school address. That is the cause. Point 4 of "Where reality differed" above was wrong: the helper passes its own identity on its own commands, but a lane session's plain `git commit` in its clone fell back to the global one.
+- The lane clones now carry a local identity: the local e-mail setting of `C:\PX2work\wt\<loop>` is the `px2-winder` noreply address for BAL, CORE, STR, TRIG and VIS (set by `loop.set_identity`, commit `144cc54`). A local value overrides the global one, so new lane commits are clean. The clones `AUD-W` and `_boot` have no local identity; neither commits code.
+- The global identity was left as it is: it is Gabriel's setting for his other work on this PC.
+- No `GIT_AUTHOR_*` or `GIT_COMMITTER_*` variable is set.
+
+State of the loops at 23:01: CORE, TRIG, STR and BAL in backoff since about 21:44 on the 5-hour usage limit ("resets 11pm"); they retry by themselves (CORE at about 23:16). VIS is not listed for WINDER in `pcs.json` since the 21:33 supervisor tick, so the watchdog does not start it.
