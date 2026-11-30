@@ -1,7 +1,7 @@
 {
  "task": "CAD-01",
- "state": "auditing",
- "audits": 0,
+ "state": "rework",
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -66,12 +66,19 @@
    "to": "auditing",
    "by": "AUD-M",
    "note": ""
+  },
+  {
+   "t": "2026-11-30T23:57:17+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-M",
+   "note": "audit #1: rework, see ops/audits/CAD-01.1.md"
   }
  ],
  "branch": "task/CAD-01",
  "by": "AUD-M",
- "time": "2026-11-30T23:45:34+01:00",
- "note": "",
+ "time": "2026-11-30T23:57:17+01:00",
+ "note": "audit #1: rework, see ops/audits/CAD-01.1.md",
  "commit": "b7b13902b72ef8f755d45fb403e6407a61ff2244",
  "auditor": "AUD-M"
 }
