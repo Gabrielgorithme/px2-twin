@@ -1,0 +1,239 @@
+{
+ "group_motion_consistency": {
+  "cam_right": {
+   "reference": "MirrorA. Cam-3/MirrorLeftCam-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 217.673,
+   "Load_to_Preload_rotation_deg": 148.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "MirrorA. Cam-3/MirrorLeftCam-1"
+  },
+  "limb_tip_right": {
+   "reference": "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 110.241,
+   "Load_to_Preload_rotation_deg": 30.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "MirrorA. Cam-3/MirrorM3x8 Countersunk-3"
+  },
+  "lever": {
+   "reference": "A. Arm-1/PlateArm-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Arm-1/3x33 Dowel-1"
+  },
+  "midarm": {
+   "reference": "A. Arm-1/PlateMidarmV2-2",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Arm-1/M3x8-2"
+  },
+  "strings_Load": {
+   "note": "not resolved in both configurations"
+  },
+  "limb_tip_left": {
+   "reference": "A. Cam-1/LimbClamp-2",
+   "Load_to_Preload_translation_of_ref_origin_mm": 110.241,
+   "Load_to_Preload_rotation_deg": 30.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Cam-1/6X25-1"
+  },
+  "cam_left": {
+   "reference": "A. Cam-1/LeftCam-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 217.673,
+   "Load_to_Preload_rotation_deg": 148.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Cam-1/LeftCam-1"
+  },
+  "strings_Preload": {
+   "note": "not resolved in both configurations"
+  },
+  "rear_pin_sliders": {
+   "reference": "A. Slider-1/2x2 Oblong Slider-4",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/4.3x0 Oblong Slider-2"
+  },
+  "front_pin_sliders": {
+   "reference": "A. Slider-1/2x1 Oblong Slider-5",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/2x1 Oblong Slider-4"
+  },
+  "body": {
+   "reference": "A. Handles-1/HandleLeft-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0005,
+   "worst_member": "A. Slider-1/IgliCoating-5"
+  },
+  "closer_bushings": {
+   "reference": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/2x1 Oblong Slider Trimmed-1"
+  },
+  "trigger": {
+   "reference": "A. Slider-1/TriggerLeft-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 5.784,
+   "Load_to_Preload_rotation_deg": 1.535,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/TriggerRight-1"
+  },
+  "carriage": {
+   "reference": "A. Slider-1/PlateSliderV3-4",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/PlateSliderV3_M-2"
+  },
+  "nut": {
+   "reference": "A. Slider-1/NutV2-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 2.44,
+   "Load_to_Preload_rotation_deg": 0.749,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/NutV2-1"
+  },
+  "sear": {
+   "reference": "A. Slider-1/Sear-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 2.792,
+   "Load_to_Preload_rotation_deg": 0.818,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/Sear-1"
+  },
+  "limbs_Load": {
+   "note": "not resolved in both configurations"
+  },
+  "limbs_Preload": {
+   "note": "not resolved in both configurations"
+  },
+  "handle_swivel": {
+   "reference": "A. Handles-1/HandleSwivel-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 2.92,
+   "Load_to_Preload_rotation_deg": 0.545,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Handles-1/HandleSwivel-1"
+  }
+ },
+ "mass_sum": {
+  "assembly_mass_g_SolidWorks_default (hidden components excluded)": 1889.3224,
+  "sum_of_visible_parts_g": 1889.3224,
+  "diff_pct": -1e-06,
+  "assembly_mass_g_including_hidden": 2069.0346,
+  "sum_of_all_resolved_parts_g": 2069.0346,
+  "diff_including_hidden_pct": -1e-06,
+  "independent_sum_density_x_mesh_volume_g": 1887.5945,
+  "independent_diff_pct": -0.0915,
+  "max_rel_err_mass_vs_density_x_volume": 5.727376861393573e-06,
+  "pass_1pct": 1.0
+ },
+ "mesh_vs_solidworks": {
+  "parts_checked": 196,
+  "max_abs_dV_pct": 0.9955156252164588,
+  "max_dCoM_mm": 0.11273350437449714,
+  "max_dI_rel_pct": 1.028903418513475,
+  "worst_dV": [
+   {
+    "component": "LoadPrimaryString^PX2-1",
+    "sw_volume_mm3": 3260.641643199879,
+    "mesh_volume_mm3": 3228.1814461595095,
+    "dV_pct": -0.9955156252164588,
+    "dCoM_mm": 0.06870886683734524,
+    "dI_rel_pct": 1.028903418513475
+   },
+   {
+    "component": "LoadSecondaryString^PX2-1",
+    "sw_volume_mm3": 4090.2928753746564,
+    "mesh_volume_mm3": 4052.8117684306962,
+    "dV_pct": -0.9163428655589168,
+    "dCoM_mm": 0.11273350437449714,
+    "dI_rel_pct": 0.9508447686744372
+   },
+   {
+    "component": "A. Arm-1/3x33 Dowel-1",
+    "sw_volume_mm3": 280.1304974923165,
+    "mesh_volume_mm3": 277.8004154278041,
+    "dV_pct": -0.8317845023554815,
+    "dCoM_mm": 0.0009188950125345827,
+    "dI_rel_pct": 0.7957165116288899
+   },
+   {
+    "component": "A. Slider-1/3x33 Dowel-1",
+    "sw_volume_mm3": 280.1304974923165,
+    "mesh_volume_mm3": 277.8004154278041,
+    "dV_pct": -0.8317845023554815,
+    "dCoM_mm": 0.0009188950125350669,
+    "dI_rel_pct": 0.7957220918052424
+   },
+   {
+    "component": "A. Slider-1/3x33 Dowel-2",
+    "sw_volume_mm3": 280.1304974923165,
+    "mesh_volume_mm3": 277.8004154278041,
+    "dV_pct": -0.8317845023554815,
+    "dCoM_mm": 0.000918895012535603,
+    "dI_rel_pct": 0.7957340894026841
+   }
+  ],
+  "inertia_sign": "SolidWorks GetMomentOfInertia(0) off-diagonals are plus(+Ixy); votes {'tensor(-Ixy)': 0, 'plus(+Ixy)': 128}. Exported values are converted to the tensor convention (off-diagonal = -integral xy dm)."
+ },
+ "strings_vs_cams": {
+  "Load": {
+   "string": "LoadPrimaryString^PX2-1",
+   "string_bbox_B_min": [
+    -185.14,
+    -69.96,
+    23.89
+   ],
+   "string_bbox_B_max": [
+    -35.52,
+    69.96,
+    26.89
+   ],
+   "LeftCam_bbox_B_min": [
+    -99.68,
+    14.84,
+    19.08
+   ],
+   "LeftCam_bbox_B_max": [
+    -37.02,
+    71.43,
+    27.48
+   ],
+   "min_vertex_distance_string_to_LeftCam_mm": 0.01
+  },
+  "Preload": {
+   "string": "PreloadPrimaryString^PX2-1",
+   "string_bbox_B_min": [
+    -96.75,
+    -149.32,
+    24.0
+   ],
+   "string_bbox_B_max": [
+    -37.48,
+    149.32,
+    27.0
+   ],
+   "LeftCam_bbox_B_min": [
+    -95.25,
+    90.67,
+    19.2
+   ],
+   "LeftCam_bbox_B_max": [
+    -38.98,
+    147.85,
+    27.6
+   ],
+   "min_vertex_distance_string_to_LeftCam_mm": 0.0
+  }
+ },
+ "every_component_has_entry": {
+  "components_in_PX2": 211,
+  "mass_properties_entries": 211,
+  "transforms_entries": 211,
+  "parts_without_mesh": [],
+  "parts_without_group": []
+ }
+}

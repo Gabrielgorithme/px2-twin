@@ -1,0 +1,1095 @@
+{
+ "method": "rule table by component name (build_cad01.group_of), then checked: (1) every resolved part is in exactly one group; (2) every mate is listed as intra-group or as a joint between groups; (3) Load->Preload motion is rigid within each group (checks.json group_motion_consistency). The groups are the rigid links of the CAD mechanism, not a solver output.",
+ "groups": {
+  "body": {
+   "description": "ground. A. Slider body plates and fittings, A. Handles (rigid subassembly) and A. Riser (rigid subassembly) without the limbs",
+   "members": [
+    "A. Handles-1/BoltSpring-1",
+    "A. Handles-1/CableKnob-1",
+    "A. Handles-1/CableKnob-2",
+    "A. Handles-1/HandleLeft-1",
+    "A. Handles-1/HandleMiddle-1",
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/HandleStock-1",
+    "A. Handles-1/M3x8 Countersunk-1",
+    "A. Handles-1/M3x8 Countersunk-2",
+    "A. Handles-1/M3x8 Countersunk-3",
+    "A. Handles-1/M4 Nut-1",
+    "A. Handles-1/M4x30-1",
+    "A. Handles-1/M4x30-3",
+    "A. Handles-1/M4x30-4",
+    "A. Handles-1/M4x30-5",
+    "A. Handles-1/M4x30-6",
+    "A. Handles-1/M4x30-7",
+    "A. Handles-1/M6 Nut-1",
+    "A. Handles-1/M6 Nut-2",
+    "A. Handles-1/M6 Washer-1",
+    "A. Handles-1/M6 Washer-2",
+    "A. Handles-1/M6x16 Countersunk-1",
+    "A. Handles-1/M6x16 Countersunk-2",
+    "A. Handles-1/M6x16-1",
+    "A. Handles-1/M6x16-2",
+    "A. Handles-1/M6x16-3",
+    "A. Handles-1/Tensioner-1",
+    "A. Handles-1/TopHandle-1",
+    "A. Riser-1/BottomCylLimbRetainer-1",
+    "A. Riser-1/BottomCylLimbRetainer-2",
+    "A. Riser-1/FrontLimbHolder-1",
+    "A. Riser-1/FrontLimbHolder-2",
+    "A. Riser-1/LimbCushion-1",
+    "A. Riser-1/LimbCushion-2",
+    "A. Riser-1/LimbCushion-3",
+    "A. Riser-1/LimbCushion-4",
+    "A. Riser-1/M3 Nut-1",
+    "A. Riser-1/M3 Nut-2",
+    "A. Riser-1/M3 Nut-3",
+    "A. Riser-1/M3 Washer-1",
+    "A. Riser-1/M3 Washer-2",
+    "A. Riser-1/M3 Washer-3",
+    "A. Riser-1/M3x16-1",
+    "A. Riser-1/M3x16-2",
+    "A. Riser-1/M3x16-3",
+    "A. Riser-1/M3x16-4",
+    "A. Riser-1/M3x16-5",
+    "A. Riser-1/M3x16-6",
+    "A. Riser-1/M3x6-1",
+    "A. Riser-1/M3x6-2",
+    "A. Riser-1/M3x6-3",
+    "A. Riser-1/M3x6-4",
+    "A. Riser-1/M4x12 Countersunk-1",
+    "A. Riser-1/M4x12 Countersunk-2",
+    "A. Riser-1/M4x18-1",
+    "A. Riser-1/M4x18-2",
+    "A. Riser-1/M4x18-3",
+    "A. Riser-1/M4x18-4",
+    "A. Riser-1/M4x18-5",
+    "A. Riser-1/M4x18-6",
+    "A. Riser-1/M4x18-7",
+    "A. Riser-1/M4x18-8",
+    "A. Riser-1/M4x8-1",
+    "A. Riser-1/M4x8-10",
+    "A. Riser-1/M4x8-2",
+    "A. Riser-1/M4x8-3",
+    "A. Riser-1/M4x8-4",
+    "A. Riser-1/M4x8-5",
+    "A. Riser-1/M4x8-6",
+    "A. Riser-1/M4x8-7",
+    "A. Riser-1/M4x8-8",
+    "A. Riser-1/M4x8-9",
+    "A. Riser-1/M5x50-1",
+    "A. Riser-1/M5x50-2",
+    "A. Riser-1/RearLimbHolder-1",
+    "A. Riser-1/RearLimbHolder-2",
+    "A. Riser-1/RiserClamp-1",
+    "A. Riser-1/RiserLeft-1",
+    "A. Riser-1/RiserRight-1",
+    "A. Riser-1/TopCylLimbRetainer-1",
+    "A. Riser-1/TopCylLimbRetainer-2",
+    "A. Riser-1/TopCylLimbRetainer-3",
+    "A. Slider-1/BoltGuide-1",
+    "A. Slider-1/FrontLock-1",
+    "A. Slider-1/FrontSpacer-1",
+    "A. Slider-1/FrontSpacer-2",
+    "A. Slider-1/IgliCoating-1",
+    "A. Slider-1/IgliCoating-2",
+    "A. Slider-1/IgliCoating-3",
+    "A. Slider-1/IgliCoating-4",
+    "A. Slider-1/IgliCoating-5",
+    "A. Slider-1/IgliCoating-6",
+    "A. Slider-1/IgliCoating-7",
+    "A. Slider-1/M3 Nut-1",
+    "A. Slider-1/M3 Nut-2",
+    "A. Slider-1/M3x25-1",
+    "A. Slider-1/M3x25-2",
+    "A. Slider-1/M3x35-23-1",
+    "A. Slider-1/M3x35-23-2",
+    "A. Slider-1/M3x35-23-3",
+    "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+    "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+    "A. Slider-1/SliderBody_MidPlate2-1",
+    "A. Slider-1/SliderBody_MidPlate2-2",
+    "A. Slider-1/SliderBody_MidPlateV2-1",
+    "A. Slider-1/SliderBody_OutPlateV2-1",
+    "A. Slider-1/TriggerSpringSupport-1"
+   ]
+  },
+  "cam_left": {
+   "description": "LeftCam (+Y side), turns on the 6X25 axle relative to its limb tip",
+   "members": [
+    "A. Cam-1/LeftCam-1"
+   ]
+  },
+  "cam_right": {
+   "description": "MirrorLeftCam (-Y side)",
+   "members": [
+    "MirrorA. Cam-3/MirrorLeftCam-1"
+   ]
+  },
+  "carriage": {
+   "description": "PlateSliderV3 pair, spacer, rear pin (3x33 Dowel-2), front pin (3x33 Dowel-1), closer-rod stubs (3x7.5), clip spacers",
+   "members": [
+    "A. Slider-1/3x33 Dowel-1",
+    "A. Slider-1/3x33 Dowel-2",
+    "A. Slider-1/3x7.5 Dowel-1",
+    "A. Slider-1/3x7.5 Dowel-2",
+    "A. Slider-1/M3 4mm Thick Spacer-1",
+    "A. Slider-1/M3 4mm Thick Spacer-2",
+    "A. Slider-1/M3x20 Countersunk-1",
+    "A. Slider-1/PlateSliderV3-4",
+    "A. Slider-1/PlateSliderV3_M-2",
+    "A. Slider-1/SliderSpacer-1"
+   ]
+  },
+  "closer_bushings": {
+   "description": "trimmed sliders on the closer-rod stubs (Parallel14 keeps them square to A. Slider)",
+   "members": [
+    "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+    "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2"
+   ]
+  },
+  "front_pin_sliders": {
+   "description": "stadium sliders on the front pin; turn about it to follow the front slot",
+   "members": [
+    "A. Slider-1/2x1 Oblong Slider-4",
+    "A. Slider-1/2x1 Oblong Slider-5",
+    "A. Slider-1/2x2 Oblong Slider-1",
+    "A. Slider-1/2x2 Oblong Slider-3"
+   ]
+  },
+  "handle_swivel": {
+   "description": "HandleSwivel, turns on M4x30-6 (Concentric29 + Coincident159). Inside the rigid subassembly A. Handles, yet it moved 0.85 mm between the Load and Preload solves",
+   "members": [
+    "A. Handles-1/HandleSwivel-1"
+   ]
+  },
+  "lever": {
+   "description": "A. Arm PlateArm pair + ArmSpacer + pins, revolute at B(-229.89, 6.0)",
+   "members": [
+    "A. Arm-1/3x27 Dowel-1",
+    "A. Arm-1/3x33 Dowel-1",
+    "A. Arm-1/ArmSpacer-1",
+    "A. Arm-1/M3x25-1",
+    "A. Arm-1/M3x25-2",
+    "A. Arm-1/PlateArm-1",
+    "A. Arm-1/PlateArm_ M-1"
+   ]
+  },
+  "limb_tip_left": {
+   "description": "A. Cam-1 axle, limb clamps and hardware; moves with the limb tip",
+   "members": [
+    "A. Cam-1/6X25-1",
+    "A. Cam-1/ExtLimbClamp-1",
+    "A. Cam-1/ExtLimbClamp-2",
+    "A. Cam-1/LimbClamp-1",
+    "A. Cam-1/LimbClamp-2",
+    "A. Cam-1/LimbClampSpacer-1",
+    "A. Cam-1/LimbClampSpacer-2",
+    "A. Cam-1/M3x8 Countersunk-1",
+    "A. Cam-1/M3x8 Countersunk-2",
+    "A. Cam-1/M3x8 Countersunk-3",
+    "A. Cam-1/M3x8 Countersunk-4",
+    "A. Cam-1/M4 Nut-1",
+    "A. Cam-1/M4 Nut-2",
+    "A. Cam-1/M4 Nut-3",
+    "A. Cam-1/M4 Nut-4",
+    "A. Cam-1/M4 Washer-1",
+    "A. Cam-1/M4 Washer-2",
+    "A. Cam-1/M4 Washer-3",
+    "A. Cam-1/M4 Washer-4",
+    "A. Cam-1/M4x12-1",
+    "A. Cam-1/M4x12-2",
+    "A. Cam-1/M4x12-3",
+    "A. Cam-1/M4x12-4"
+   ]
+  },
+  "limb_tip_right": {
+   "description": "MirrorA. Cam-3 axle, clamps and hardware",
+   "members": [
+    "MirrorA. Cam-3/Mirror6X25-1",
+    "MirrorA. Cam-3/MirrorExtLimbClamp-1",
+    "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+    "MirrorA. Cam-3/MirrorLimbClamp-1",
+    "MirrorA. Cam-3/MirrorLimbClamp-2",
+    "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+    "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-1",
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-2",
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+    "MirrorA. Cam-3/MirrorM4 Nut-1",
+    "MirrorA. Cam-3/MirrorM4 Nut-2",
+    "MirrorA. Cam-3/MirrorM4 Nut-3",
+    "MirrorA. Cam-3/MirrorM4 Nut-4",
+    "MirrorA. Cam-3/MirrorM4 Washer-1",
+    "MirrorA. Cam-3/MirrorM4 Washer-2",
+    "MirrorA. Cam-3/MirrorM4 Washer-3",
+    "MirrorA. Cam-3/MirrorM4 Washer-4",
+    "MirrorA. Cam-3/MirrorM4x12-1",
+    "MirrorA. Cam-3/MirrorM4x12-2",
+    "MirrorA. Cam-3/MirrorM4x12-3",
+    "MirrorA. Cam-3/MirrorM4x12-4"
+   ]
+  },
+  "limbs_Load": {
+   "description": "four 25mm Limb parts, shape of the Load configuration (deformable: one part per configuration)",
+   "members": [
+    "A. Riser-1/25mm Limb-1",
+    "A. Riser-1/25mm Limb-2",
+    "A. Riser-1/25mm Limb-3",
+    "A. Riser-1/25mm Limb-4"
+   ]
+  },
+  "limbs_Preload": {
+   "description": "four 25mm Limb Preload parts, shape of the Preload configuration",
+   "members": [
+    "A. Riser-1/25mm Limb Preload-1",
+    "A. Riser-1/25mm Limb Preload-2",
+    "A. Riser-1/25mm Limb Preload-3",
+    "A. Riser-1/25mm Limb Preload-4"
+   ]
+  },
+  "midarm": {
+   "description": "PlateMidarmV2 pair, links the lever crank pin to the rear pin",
+   "members": [
+    "A. Arm-1/M3x8-1",
+    "A. Arm-1/M3x8-2",
+    "A. Arm-1/PlateMidarmV2-2",
+    "A. Arm-1/PlateMidarmV2_M-1"
+   ]
+  },
+  "nut": {
+   "description": "NutV2, revolute about the \u00d83 pivot at B(-185.99, 16.0); free in the CAD (no driving mate)",
+   "members": [
+    "A. Slider-1/NutV2-1"
+   ]
+  },
+  "rear_pin_sliders": {
+   "description": "stadium sliders on the rear pin; follow the straight rear slot",
+   "members": [
+    "A. Slider-1/2x2 Oblong Slider-2",
+    "A. Slider-1/2x2 Oblong Slider-4",
+    "A. Slider-1/4.3x0 Oblong Slider-2",
+    "A. Slider-1/4.3x0 Oblong Slider-3"
+   ]
+  },
+  "sear": {
+   "description": "Sear, revolute at B(-195.09, 14.31); free in the CAD",
+   "members": [
+    "A. Slider-1/Sear-1"
+   ]
+  },
+  "strings_Load": {
+   "description": "virtual in-context string parts of the Load configuration (in-place mated)",
+   "members": [
+    "LoadPrimaryString^PX2-1",
+    "LoadSecondaryString^PX2-1"
+   ]
+  },
+  "strings_Preload": {
+   "description": "virtual in-context string parts of the Preload configuration (fixed)",
+   "members": [
+    "PreloadPrimaryString^PX2-1",
+    "PreloadSecondaryString^PX2-1"
+   ]
+  },
+  "trigger": {
+   "description": "TriggerLeft + TriggerRight + their screws, revolute at B(-215.89, 6.0); free in the CAD",
+   "members": [
+    "A. Slider-1/M3x4-1",
+    "A. Slider-1/M3x6-1",
+    "A. Slider-1/TriggerLeft-1",
+    "A. Slider-1/TriggerRight-1"
+   ]
+  }
+ },
+ "joints_between_groups": [
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Concentric1",
+   "type": "MateConcentric",
+   "components": [
+    "A. Arm-1/PlateArm_ M-1",
+    "A. Slider-1/SliderBody_OutPlateV2-1"
+   ],
+   "groups": [
+    "lever",
+    "body"
+   ]
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Coincident4",
+   "type": "MateCoincident",
+   "components": [
+    "A. Arm-1",
+    "PX2"
+   ],
+   "groups": [
+    "A. Arm frame (plane only)",
+    "body"
+   ]
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Concentric19",
+   "type": "MateConcentric",
+   "components": [
+    "A. Riser-1/25mm Limb-1",
+    "A. Cam-1/LimbClampSpacer-1"
+   ],
+   "groups": [
+    "limbs_Load",
+    "limb_tip_left"
+   ]
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Parallel2",
+   "type": "MateParallel",
+   "components": [
+    "A. Riser-1/25mm Limb-2",
+    "A. Cam-1/LimbClamp-2"
+   ],
+   "groups": [
+    "limbs_Load",
+    "limb_tip_left"
+   ]
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Coincident17",
+   "type": "MateCoincident",
+   "components": [
+    "A. Riser-1/25mm Limb-1",
+    "A. Cam-1/LimbClamp-1"
+   ],
+   "groups": [
+    "limbs_Load",
+    "limb_tip_left"
+   ]
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "InPlace1",
+   "type": "MateInPlace",
+   "components": [],
+   "groups": [],
+   "note": "InPlace mate: entities not readable through IMate2"
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Angle1",
+   "type": "MatePlanarAngleDim",
+   "components": [
+    "A. Cam-1/LeftCam-1",
+    "A. Riser-1/25mm Limb-1"
+   ],
+   "groups": [
+    "cam_left",
+    "limbs_Load"
+   ]
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "InPlace2",
+   "type": "MateInPlace",
+   "components": [],
+   "groups": [],
+   "note": "InPlace mate: entities not readable through IMate2"
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "InPlace3",
+   "type": "MateInPlace",
+   "components": [],
+   "groups": [],
+   "note": "InPlace mate: entities not readable through IMate2"
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Concentric24",
+   "type": "MateConcentric",
+   "components": [
+    "A. Arm-1/PlateMidarmV2_M-1",
+    "A. Slider-1/3x33 Dowel-2"
+   ],
+   "groups": [
+    "midarm",
+    "carriage"
+   ]
+  },
+  {
+   "assembly": "MirrorA. Cam",
+   "instance": "MirrorA. Cam-3",
+   "mate": "Concentric4",
+   "type": "MateConcentric",
+   "components": [
+    "Mirror6X25-1",
+    "MirrorLeftCam-1"
+   ],
+   "groups": [
+    "limb_tip_right",
+    "cam_right"
+   ]
+  },
+  {
+   "assembly": "MirrorA. Cam",
+   "instance": "MirrorA. Cam-3",
+   "mate": "Coincident2",
+   "type": "MateCoincident",
+   "components": [
+    "MirrorLeftCam-1",
+    "MirrorA. Cam"
+   ],
+   "groups": [
+    "cam_right",
+    "limb_tip_right"
+   ]
+  },
+  {
+   "assembly": "MirrorA. Cam",
+   "instance": "MirrorA. Cam-3",
+   "mate": "Distance1",
+   "type": "MateDistanceDim",
+   "components": [
+    "MirrorLeftCam-1",
+    "MirrorExtLimbClamp-1"
+   ],
+   "groups": [
+    "cam_right",
+    "limb_tip_right"
+   ]
+  },
+  {
+   "assembly": "A. Riser",
+   "instance": "A. Riser-1",
+   "mate": "Coincident15",
+   "type": "MateCoincident",
+   "components": [
+    "RearLimbHolder-1",
+    "25mm Limb Preload-1"
+   ],
+   "groups": [
+    "body",
+    "limbs_Preload"
+   ]
+  },
+  {
+   "assembly": "A. Riser",
+   "instance": "A. Riser-1",
+   "mate": "Coincident16",
+   "type": "MateCoincident",
+   "components": [
+    "RearLimbHolder-1",
+    "25mm Limb Preload-1"
+   ],
+   "groups": [
+    "body",
+    "limbs_Preload"
+   ]
+  },
+  {
+   "assembly": "A. Riser",
+   "instance": "A. Riser-1",
+   "mate": "Coincident17",
+   "type": "MateCoincident",
+   "components": [
+    "RiserLeft-1",
+    "25mm Limb Preload-1"
+   ],
+   "groups": [
+    "body",
+    "limbs_Preload"
+   ]
+  },
+  {
+   "assembly": "A. Riser",
+   "instance": "A. Riser-1",
+   "mate": "Coincident27",
+   "type": "MateCoincident",
+   "components": [
+    "RearLimbHolder-1",
+    "25mm Limb-1"
+   ],
+   "groups": [
+    "body",
+    "limbs_Load"
+   ]
+  },
+  {
+   "assembly": "A. Riser",
+   "instance": "A. Riser-1",
+   "mate": "Coincident28",
+   "type": "MateCoincident",
+   "components": [
+    "RearLimbHolder-1",
+    "25mm Limb-1"
+   ],
+   "groups": [
+    "body",
+    "limbs_Load"
+   ]
+  },
+  {
+   "assembly": "A. Riser",
+   "instance": "A. Riser-1",
+   "mate": "Coincident29",
+   "type": "MateCoincident",
+   "components": [
+    "RiserLeft-1",
+    "25mm Limb-1"
+   ],
+   "groups": [
+    "body",
+    "limbs_Load"
+   ]
+  },
+  {
+   "assembly": "A. Arm",
+   "instance": "A. Arm-1",
+   "mate": "Distance1",
+   "type": "MateDistanceDim",
+   "components": [
+    "PlateMidarmV2-2",
+    "PlateArm-1"
+   ],
+   "groups": [
+    "midarm",
+    "lever"
+   ]
+  },
+  {
+   "assembly": "A. Arm",
+   "instance": "A. Arm-1",
+   "mate": "Concentric7",
+   "type": "MateConcentric",
+   "components": [
+    "PlateArm_ M-1",
+    "PlateMidarmV2_M-1"
+   ],
+   "groups": [
+    "lever",
+    "midarm"
+   ]
+  },
+  {
+   "assembly": "A. Arm",
+   "instance": "A. Arm-1",
+   "mate": "Coincident11",
+   "type": "MateCoincident",
+   "components": [
+    "ArmSpacer-1",
+    "A. Arm"
+   ],
+   "groups": [
+    "lever",
+    "A. Arm frame (plane only)"
+   ]
+  },
+  {
+   "assembly": "A. Arm",
+   "instance": "A. Arm-1",
+   "mate": "Coincident13",
+   "type": "MateCoincident",
+   "components": [
+    "PlateArm-1",
+    "A. Arm"
+   ],
+   "groups": [
+    "lever",
+    "A. Arm frame (plane only)"
+   ]
+  },
+  {
+   "assembly": "A. Arm",
+   "instance": "A. Arm-1",
+   "mate": "Coincident16",
+   "type": "MateCoincident",
+   "components": [
+    "PlateArm-1",
+    "A. Arm"
+   ],
+   "groups": [
+    "lever",
+    "A. Arm frame (plane only)"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Concentric13",
+   "type": "MateConcentric",
+   "components": [
+    "2x2 Oblong Slider-2",
+    "PlateSliderV3-4"
+   ],
+   "groups": [
+    "rear_pin_sliders",
+    "carriage"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Distance2",
+   "type": "MateDistanceDim",
+   "components": [
+    "SliderBody_OutPlateV2-1",
+    "PlateSliderV3-4"
+   ],
+   "groups": [
+    "body",
+    "carriage"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Concentric14",
+   "type": "MateConcentric",
+   "components": [
+    "2x2 Oblong Slider-1",
+    "3x33 Dowel-1"
+   ],
+   "groups": [
+    "front_pin_sliders",
+    "carriage"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Concentric15",
+   "type": "MateConcentric",
+   "components": [
+    "2x2 Oblong Slider-2",
+    "3x33 Dowel-2"
+   ],
+   "groups": [
+    "rear_pin_sliders",
+    "carriage"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Concentric23",
+   "type": "MateConcentric",
+   "components": [
+    "SliderBody_OutPlateV2-1",
+    "TriggerLeft-1"
+   ],
+   "groups": [
+    "body",
+    "trigger"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Distance3",
+   "type": "MateDistanceDim",
+   "components": [
+    "TriggerLeft-1",
+    "SliderBody_MidPlateV2-1"
+   ],
+   "groups": [
+    "trigger",
+    "body"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Concentric26",
+   "type": "MateConcentric",
+   "components": [
+    "Sear-1",
+    "SliderBody_OutPlateV2-1"
+   ],
+   "groups": [
+    "sear",
+    "body"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Distance4",
+   "type": "MateDistanceDim",
+   "components": [
+    "Sear-1",
+    "SliderBody_MidPlateV2-1"
+   ],
+   "groups": [
+    "sear",
+    "body"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Concentric27",
+   "type": "MateConcentric",
+   "components": [
+    "NutV2-1",
+    "SliderBody_OutPlateV2-1"
+   ],
+   "groups": [
+    "nut",
+    "body"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Distance6",
+   "type": "MateDistanceDim",
+   "components": [
+    "PlateSliderV3_M-2",
+    "MirrorSliderBody_OutPlateV2-2"
+   ],
+   "groups": [
+    "carriage",
+    "body"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Concentric41",
+   "type": "MateConcentric",
+   "components": [
+    "2x2 Oblong Slider-3",
+    "M3 4mm Thick Spacer-1"
+   ],
+   "groups": [
+    "front_pin_sliders",
+    "carriage"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Concentric42",
+   "type": "MateConcentric",
+   "components": [
+    "2x2 Oblong Slider-4",
+    "M3 4mm Thick Spacer-2"
+   ],
+   "groups": [
+    "rear_pin_sliders",
+    "carriage"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Coincident50",
+   "type": "MateCoincident",
+   "components": [
+    "SliderBody_MidPlateV2-1",
+    "4.3x0 Oblong Slider-2"
+   ],
+   "groups": [
+    "body",
+    "rear_pin_sliders"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Coincident51",
+   "type": "MateCoincident",
+   "components": [
+    "SliderBody_MidPlateV2-1",
+    "2x1 Oblong Slider Trimmed-1"
+   ],
+   "groups": [
+    "body",
+    "closer_bushings"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Coincident52",
+   "type": "MateCoincident",
+   "components": [
+    "2x2 Oblong Slider-1",
+    "3x33 Dowel-1"
+   ],
+   "groups": [
+    "front_pin_sliders",
+    "carriage"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Coincident53",
+   "type": "MateCoincident",
+   "components": [
+    "2x2 Oblong Slider-2",
+    "3x33 Dowel-2"
+   ],
+   "groups": [
+    "rear_pin_sliders",
+    "carriage"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Concentric48",
+   "type": "MateConcentric",
+   "components": [
+    "2x1 Oblong Slider Trimmed-1",
+    "3x7.5 Dowel-1"
+   ],
+   "groups": [
+    "closer_bushings",
+    "carriage"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Parallel14",
+   "type": "MateParallel",
+   "components": [
+    "2x1 Oblong Slider Trimmed-1",
+    "A. Slider"
+   ],
+   "groups": [
+    "closer_bushings",
+    "body"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Concentric49",
+   "type": "MateConcentric",
+   "components": [
+    "3x33 Dowel-1",
+    "2x1 Oblong Slider-4"
+   ],
+   "groups": [
+    "carriage",
+    "front_pin_sliders"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Coincident56",
+   "type": "MateCoincident",
+   "components": [
+    "SliderBody_MidPlateV2-1",
+    "2x1 Oblong Slider-4"
+   ],
+   "groups": [
+    "body",
+    "front_pin_sliders"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Concentric50",
+   "type": "MateConcentric",
+   "components": [
+    "3x33 Dowel-1",
+    "2x1 Oblong Slider-5"
+   ],
+   "groups": [
+    "carriage",
+    "front_pin_sliders"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Coincident57",
+   "type": "MateCoincident",
+   "components": [
+    "MirrorSliderBody_MidPlateV2-2",
+    "2x1 Oblong Slider-5"
+   ],
+   "groups": [
+    "body",
+    "front_pin_sliders"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Coincident105",
+   "type": "MateCoincident",
+   "components": [
+    "NutV2-1",
+    "A. Slider"
+   ],
+   "groups": [
+    "nut",
+    "body"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "FrontPin_PathMate",
+   "type": "MatePath",
+   "components": [
+    "2x2 Oblong Slider-1",
+    "SliderBody_OutPlateV2-1",
+    "A. Slider"
+   ],
+   "groups": [
+    "front_pin_sliders",
+    "body",
+    "body"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "RearPin_PathMate",
+   "type": "MatePath",
+   "components": [
+    "2x2 Oblong Slider-2",
+    "SliderBody_OutPlateV2-1",
+    "A. Slider"
+   ],
+   "groups": [
+    "rear_pin_sliders",
+    "body",
+    "body"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Coincident114",
+   "type": "MateCoincident",
+   "components": [
+    "2x2 Oblong Slider-4",
+    "M3 4mm Thick Spacer-2"
+   ],
+   "groups": [
+    "rear_pin_sliders",
+    "carriage"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Coincident115",
+   "type": "MateCoincident",
+   "components": [
+    "2x2 Oblong Slider-3",
+    "M3 4mm Thick Spacer-1"
+   ],
+   "groups": [
+    "front_pin_sliders",
+    "carriage"
+   ]
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "RearPin_TravelLimit",
+   "type": "MateLimitDistanceDim",
+   "components": [
+    "2x2 Oblong Slider-2",
+    "SliderBody_OutPlateV2-1"
+   ],
+   "groups": [
+    "rear_pin_sliders",
+    "body"
+   ]
+  },
+  {
+   "assembly": "A. Handles",
+   "instance": "A. Handles-1",
+   "mate": "Concentric29",
+   "type": "MateConcentric",
+   "components": [
+    "M4x30-6",
+    "HandleSwivel-1"
+   ],
+   "groups": [
+    "body",
+    "handle_swivel"
+   ]
+  },
+  {
+   "assembly": "A. Handles",
+   "instance": "A. Handles-1",
+   "mate": "Coincident159",
+   "type": "MateCoincident",
+   "components": [
+    "HandleLeft-1",
+    "HandleSwivel-1"
+   ],
+   "groups": [
+    "body",
+    "handle_swivel"
+   ]
+  },
+  {
+   "assembly": "A. Cam",
+   "instance": "A. Cam-1",
+   "mate": "Concentric4",
+   "type": "MateConcentric",
+   "components": [
+    "6X25-1",
+    "LeftCam-1"
+   ],
+   "groups": [
+    "limb_tip_left",
+    "cam_left"
+   ]
+  },
+  {
+   "assembly": "A. Cam",
+   "instance": "A. Cam-1",
+   "mate": "Coincident6",
+   "type": "MateCoincident",
+   "components": [
+    "LeftCam-1",
+    "A. Cam"
+   ],
+   "groups": [
+    "cam_left",
+    "limb_tip_left"
+   ]
+  },
+  {
+   "assembly": "A. Cam",
+   "instance": "A. Cam-1",
+   "mate": "Distance1",
+   "type": "MateDistanceDim",
+   "components": [
+    "LeftCam-1",
+    "ExtLimbClamp-1"
+   ],
+   "groups": [
+    "cam_left",
+    "limb_tip_left"
+   ]
+  }
+ ],
+ "intra_group_mate_count": 204
+}
