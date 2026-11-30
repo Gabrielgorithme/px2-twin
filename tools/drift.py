@@ -5,7 +5,8 @@
     python -m tools.drift --all-presets --json audit_out/drift.json
     px2-twin drift --preset asbuilt_2026_11_30          # same thing through the twin CLI
 
-Exit codes: 0 no unexplained drift; 1 unexplained drift; 2 usage error;
+Exit codes: 0 no unexplained drift; 1 unexplained drift, or a CAD value the tool is built to read could
+not be read (status `unread`); 2 usage error, missing or unparsable snapshot file;
 3 a file in data/cad_snapshots/ is not classified in KNOWN_SNAPSHOTS, i.e. a CAD pass this version
 has not seen (use --allow-stale to run anyway).
 With --strict, rows whose CAD value is still pending also give exit 1.
@@ -24,7 +25,7 @@ from px2_twin.core.drift import compare, newer_unread_snapshots, read_cad, summa
 from px2_twin.core.engine import load_preset
 from px2_twin.core.paths import PRESETS_DIR
 
-ORDER = {"drift": 0, "explained": 1, "pending": 2, "info": 3, "match": 4}
+ORDER = {"unread": 0, "drift": 1, "explained": 2, "pending": 3, "info": 4, "match": 5}
 
 
 def _fmt(v) -> str:
@@ -62,12 +63,13 @@ def run(argv: list[str] | None = None) -> int:
         readings = read_cad(sdir)
         cad = load_snapshot(args.cad)
         designs = {p: load_preset(p) for p in presets}
-    except (FileNotFoundError, KeyError) as exc:
-        print(f"error: {exc}")
+    except (FileNotFoundError, KeyError, ValueError) as exc:  # ValueError: a snapshot file that is not JSON
+        print(f"error: {type(exc).__name__}: {exc}")
         return 2
 
     worst = 0
-    report = {"readings": {k: {"value": r.value, "unit": r.unit, "source": r.source, "kind": r.kind, "note": r.note}
+    report = {"failed_readings": dict(getattr(readings, "failed", {})),
+              "readings": {k: {"value": r.value, "unit": r.unit, "source": r.source, "kind": r.kind, "note": r.note}
                            for k, r in readings.items()},
               "presets": {}}
     for name, design in designs.items():
@@ -75,7 +77,7 @@ def run(argv: list[str] | None = None) -> int:
         counts = summarize(rows)
         print(f"\n=== drift: preset {name} vs CAD (2026-11-30 snapshots + change log) | {counts}")
         for r in sorted(rows, key=lambda r: (ORDER[r.status], r.field)):
-            if args.quiet and r.status not in ("drift", "explained"):
+            if args.quiet and r.status not in ("unread", "drift", "explained"):
                 continue
             unit = f" {r.unit}" if r.unit else ""
             d = f"  delta {_fmt(r.delta)}" if r.delta not in (None, 0, 0.0) and r.status != "match" else ""
@@ -84,14 +86,14 @@ def run(argv: list[str] | None = None) -> int:
                 print(f"{'':12s}source ({r.kind or '-'}): {r.source}")
             if r.note and r.status != "match":
                 print(f"{'':12s}note: {r.note}")
-        bad = counts.get("drift", 0) + (counts.get("pending", 0) if args.strict else 0)
+        bad = counts.get("drift", 0) + counts.get("unread", 0) + (counts.get("pending", 0) if args.strict else 0)
         if bad:
             worst = 1
         report["presets"][name] = {"counts": counts, "rows": [r.__dict__ for r in rows]}
     if args.json_out:
         Path(args.json_out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.json_out).write_text(json.dumps(report, indent=1, default=str), encoding="utf-8")
-    print("\nRESULT:", "unexplained drift" if worst else "no unexplained drift")
+    print("\nRESULT:", "unexplained drift or unread CAD value" if worst else "no unexplained drift")
     return worst
 
 

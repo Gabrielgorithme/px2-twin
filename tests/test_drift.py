@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import json
+import math
 import shutil
 
 import pytest
@@ -16,6 +18,7 @@ from px2_twin.core.drift import (
     KNOWN_SNAPSHOTS,
     LATCH_FACES_FILE,
     POSITIONS_FILE,
+    _READERS,
     Cad,
     compare,
     design_leaves,
@@ -154,7 +157,8 @@ def test_cad00_cross_checks_agree_with_envelope(readings):
     rows = _rows("asbuilt_2026_11_30", readings)
     xs = {k: r for k, r in rows.items() if k.startswith("cad_crosscheck:")}
     assert set(xs) == {"cad_crosscheck:crank_R", "cad_crosscheck:midarm_L", "cad_crosscheck:alpha_stow",
-                       "cad_crosscheck:rear_pin_stow_x", "cad_crosscheck:lever_pivot"}
+                       "cad_crosscheck:rear_pin_stow_x", "cad_crosscheck:lever_pivot", "cad_crosscheck:front_curve_R",
+                       "cad_crosscheck:front_curve_arc", "cad_crosscheck:carriage_dx"}
     assert all(r.status == "match" for r in xs.values()), {k: (r.twin, r.cad) for k, r in xs.items()}
     # an injected disagreement between the two CAD reads is reported
     bad = copy.deepcopy(readings)
@@ -168,16 +172,343 @@ def test_crank_pin_at_stow(readings):
     assert r.status == "drift" and abs(r.delta[0]) > 1.0  # R 85 / L 126.75 puts the crank pin 1.38 mm off
 
 
-def test_cli_zero_when_no_unexplained_drift(readings, monkeypatch):
-    """Exit 0 path: mark the two symmetry rows as matching by making the CAD symmetric."""
-    import tools.drift as td
+# --------------------------------------------------------------------------------------
+# Readers: every test below edits a COPY of the snapshot files, as a CAD pass would, and runs the real readers.
+# --------------------------------------------------------------------------------------
 
-    def symmetric(_sdir=None):
-        r = copy.deepcopy(readings)
-        r["midarm_neg_band"].value = (-3.0, -0.5)
-        r["post_neg"].value = (-188.187, -27.677)
-        return r
+BASE_DRIFT = {"derived:midarm_neg_band_y", "derived:secondary_post_neg_B"}  # the two known CAD asymmetries
 
-    monkeypatch.setattr(td, "read_cad", symmetric)
-    assert td.run(["--preset", "asbuilt_2026_11_30", "--quiet", "--allow-stale"]) == 0
-    assert td.run(["--preset", "asbuilt_2026_11_30", "--quiet", "--strict", "--allow-stale"]) == 1  # pending CAD values remain
+
+def _load():
+    return [json.loads((SNAPSHOTS_DIR / f).read_text(encoding="utf-8")) for f in (ENVELOPE_FILE, LATCH_FACES_FILE, POSITIONS_FILE)]
+
+
+def _write(tmp_path, env, lf, pos):
+    (tmp_path / ENVELOPE_FILE).write_text(json.dumps(env), encoding="utf-8")
+    (tmp_path / LATCH_FACES_FILE).write_text(json.dumps(lf), encoding="utf-8")
+    if pos is not None:
+        (tmp_path / POSITIONS_FILE).write_text(json.dumps(pos), encoding="utf-8")
+    return tmp_path
+
+
+def _parts(env, name):
+    for g in (env["midarm_plates"], env["lever_plates_bonus"]["parts"], env["neighbours"]):
+        for p in g:
+            if p["name"] == name:
+                yield p
+
+
+def _loops(env, name):
+    for p in _parts(env, name):
+        for f in p["side_faces_B"]:
+            yield from f["loops"]
+
+
+def _segs(env, name):
+    for lp in _loops(env, name):
+        yield from lp["segments"]
+
+
+def _move(seg, dx=0.0, dz=0.0):
+    for k in ("p0", "p1", "pm", "c"):
+        if seg.get(k) is not None:
+            seg[k] = [seg[k][0] + dx, seg[k][1] + dz]
+    if "pts" in seg:
+        seg["pts"] = [[q[0] + dx, q[1] + dz] for q in seg["pts"]]
+
+
+def _slot(env, which):
+    """Slot openings of the +y mid plate: the rear slot is the plain stadium (2 walls + 2 round ends), the front slot the other."""
+    out = [lp for lp in _loops(env, "SliderBody_MidPlateV2-1") if not lp["outer"] and len(lp["segments"]) > 1
+           and (len(lp["segments"]) == 4) == (which == "rear")]
+    assert len(out) == 2  # one per side face of the plate
+    return out
+
+
+REAR_PIN, C0 = (-19.1777, 6.0), (-15.21, 0.0)
+
+
+def m_symmetric(env, lf, pos):
+    """Remove the two known asymmetries, so that a clean CAD gives exit 0."""
+    k1 = next(_parts(env, "CableKnob-1"))["y_range_B"]
+    for p in _parts(env, "CableKnob-2"):
+        p["y_range_B"] = [-k1[1], -k1[0]]
+    for p in _parts(env, "PlateMidarmV2_M-1"):
+        for f in p["side_faces_B"]:
+            f["level_mm"] = round(f["level_mm"] - 1.0, 4)
+
+
+def m_crank_dim(env, lf, pos):
+    env["source_dims"]["crank_R"]["value_mm"] = 87.0
+
+
+def m_lever_pivot(env, lf, pos):
+    env["frame"]["landmarks"]["lever_pivot"]["cad_world_xz"][1] = 7.0
+
+
+def m_rear_stop(env, lf, pos):
+    env["linkage"]["rear_pin_x_rear_stop_B"] = -182.0
+
+
+def m_front_pin_moved(env, lf, pos):
+    pos["load_saved_pose"]["front_pin_B_xz"][0] += 0.5
+
+
+def m_cad00_crank(env, lf, pos):
+    pos["load_saved_pose"]["crank_R_mm"] = 86.5
+
+
+def m_out_plate(env, lf, pos):
+    for p in _parts(env, "SliderBody_OutPlateV2-1"):
+        p["y_range_B"] = [11.0, 13.0]
+
+
+def m_rear_slot_wider(env, lf, pos):  # 4.2 -> 4.4, walls and round ends together
+    for lp in _slot(env, "rear"):
+        for s in lp["segments"]:
+            if s["type"] == "arc":
+                s["r"] = 2.2
+            for k in ("p0", "p1"):
+                s[k][1] += 0.1 if s[k][1] > 6.0 else -0.1
+
+
+def m_rear_slot_higher(env, lf, pos):  # z 6 -> 7, the whole opening
+    for lp in _slot(env, "rear"):
+        for s in lp["segments"]:
+            _move(s, dz=1.0)
+
+
+def m_rear_slot_arcs_only(env, lf, pos):  # the auditor's edit: end arcs R 2.1 -> 2.2, walls untouched (inconsistent)
+    for lp in _slot(env, "rear"):
+        for s in lp["segments"]:
+            if s["type"] == "arc":
+                s["r"] = 2.2
+
+
+def m_rear_slot_gone(env, lf, pos):
+    for p in _parts(env, "SliderBody_MidPlateV2-1"):
+        for f in p["side_faces_B"]:
+            f["loops"] = [lp for lp in f["loops"] if lp["outer"] or len(lp["segments"]) != 4]
+
+
+def m_front_slot_higher(env, lf, pos):  # z 17 -> 18, the whole opening
+    for lp in _slot(env, "front"):
+        for s in lp["segments"]:
+            _move(s, dz=1.0)
+
+
+def m_front_curve_R18(env, lf, pos):  # the auditor's edit: inner wall R 14.9 -> 15.9
+    for s in _segs(env, "SliderBody_MidPlateV2-1"):
+        if s["type"] == "arc" and math.dist(s["c"], C0) < 0.05 and s["r"] < 16.0:
+            s["r"] += 1.0
+
+
+def m_front_curve_outer(env, lf, pos):  # outer wall 19.166 -> 19.5
+    for s in _segs(env, "SliderBody_MidPlateV2-1"):
+        if s["type"] == "arc" and math.dist(s["c"], C0) < 0.05 and s["r"] > 16.0:
+            s["r"] = 19.5
+
+
+def m_liner_gap(env, lf, pos):  # liner faces close to 8.5 .. 9.5: the 1.9 mm carriage plate no longer fits
+    for p in _parts(env, "IgliCoating-5"):
+        p["y_range_B"] = [8.0, 8.5]
+    for p in _parts(env, "IgliCoating-1"):
+        p["y_range_B"] = [9.5, 10.0]
+
+
+def m_liner_missing(env, lf, pos):
+    env["neighbours"] = [n for n in env["neighbours"] if n["name"] != "IgliCoating-5"]
+
+
+def m_midarm_bore_shift(env, lf, pos):  # the auditor's edit: midarm rear bore 1.5 mm above the rear pin
+    for s in _segs(env, "PlateMidarmV2-2"):
+        if s["type"] == "circle" and math.dist(s["c"], REAR_PIN) < 0.05:
+            s["c"][1] += 1.5
+
+
+def m_midarm_thicker(env, lf, pos):  # +y midarm plate at the rear pin 2.5 -> 3.0
+    for p in _parts(env, "PlateMidarmV2-2"):
+        for f in p["side_faces_B"]:
+            if f["level_mm"] == 3.0:
+                f["level_mm"] = 3.5
+
+
+def m_dowel(env, lf, pos):  # crank pin dowel shank 3.0 -> 3.5
+    for s in _segs(env, "3x27 Dowel-1"):
+        if s["type"] == "circle" and abs(s["r"] - 1.5) < 1e-6:
+            s["r"] = 1.75
+
+
+def m_crank_bore(env, lf, pos):  # the auditor's edit: PlateArm crank-pin bore 3.0 -> 4.0
+    for s in _segs(env, "PlateArm-1"):
+        if s["type"] == "circle" and math.dist(s["c"], (-144.1332, -4.5493)) < 0.05:
+            s["r"] = 2.0
+
+
+def m_dowel_missing(env, lf, pos):
+    for g in (env["lever_plates_bonus"]["parts"], env["neighbours"]):
+        g[:] = [p for p in g if p["name"] != "3x27 Dowel-1"]
+
+
+def m_lever_longer(env, lf, pos):  # the stowed lever 1 mm further forward
+    for s in _segs(env, "PlateArm-1"):
+        _move(s, dx=1.0)
+
+
+def m_post(env, lf, pos):
+    for p in _parts(env, "CableKnob-1"):
+        p["y_range_B"] = [p["y_range_B"][0] + 0.5, p["y_range_B"][1] + 0.5]
+
+
+def m_nut_thicker(env, lf, pos):
+    for f in lf["parts"]["NutV2-1"]:
+        if abs(abs(f["y"]) - 3.4) < 1e-6:
+            f["y"] = math.copysign(3.5, f["y"])
+
+
+def m_nut_groove(env, lf, pos):  # groove 3.0 -> 4.0
+    for f in lf["parts"]["NutV2-1"]:
+        if abs(abs(f["y"]) - 1.5) < 1e-6:
+            f["y"] = math.copysign(2.0, f["y"])
+
+
+def m_nut_extra_face(env, lf, pos):
+    lf["parts"]["NutV2-1"].append({"y": 0.0, "ny": 1, "tris": []})
+
+
+# (reader exercised, edit, row that must report it, its status, the CAD value it must show or None)
+CASES = [
+    ("_read_dims", m_crank_dim, "lever.crank_radius_mm", "drift", 87.0),
+    ("_read_pivots", m_lever_pivot, "lever.pivot_B", "drift", (-229.8867, 7.0)),
+    ("_read_linkage", m_rear_stop, "carriage.rear_stop_x_B", "drift", -182.0),
+    ("_read_positions", m_cad00_crank, "cad_crosscheck:crank_R", "drift", 86.5),
+    ("_read_positions", m_front_pin_moved, "carriage.dx", "drift", 20.5114),
+    ("_read_front_pin_path", m_front_pin_moved, "stow.arc_deg", "drift", None),
+    ("_read_front_pin_path", m_front_pin_moved, "cad_crosscheck:front_curve_R", "drift", None),
+    ("_read_plate_levels", m_out_plate, "plates_sliders.out_inner_y_mm", "drift", 11.0),
+    ("_read_rear_slot", m_rear_slot_wider, "plates_sliders.slot_width_mm", "drift", 4.4),
+    ("_read_rear_slot", m_rear_slot_higher, "carriage.zR", "drift", 7.0),
+    ("_read_rear_slot", m_rear_slot_arcs_only, "plates_sliders.slot_width_mm", "unread", None),
+    ("_read_rear_slot", m_rear_slot_gone, "carriage.zR", "unread", None),
+    ("_read_front_slot", m_front_slot_higher, "carriage.zF", "drift", 18.0),
+    ("_read_front_slot", m_front_curve_R18, "stow.Rc_mm", "drift", 18.0),
+    ("_read_front_slot", m_front_curve_outer, "derived:front_curve_outer_wall_R", "drift", 19.5),
+    ("_read_liners", m_liner_gap, "derived:plate_y_band_in_liner_gap", "drift", (8.5, 9.5)),
+    ("_read_liners", m_liner_missing, "derived:plate_y_band_in_liner_gap", "unread", None),
+    ("_read_midarm", m_midarm_bore_shift, "carriage.qz", "drift", 1.5),
+    ("_read_midarm", m_midarm_thicker, "plates_sliders.t_midarm_mm", "drift", 3.0),
+    ("_read_crank_pin", m_dowel, "plates_sliders.dowel_d_mm", "drift", 3.5),
+    ("_read_crank_pin", m_crank_bore, "derived:crank_pin_bore_d", "drift", 4.0),
+    ("_read_crank_pin", m_dowel_missing, "plates_sliders.dowel_d_mm", "unread", None),
+    ("_read_lever", m_lever_longer, "stow.cad_lever_tip_x_B", "drift", -2.042),
+    ("_read_posts", m_post, "limbs_strings.secondary_post_B", "drift", (-188.187, 28.1769)),
+    ("_read_nut", m_nut_thicker, "latch.nut_thickness_mm", "drift", 7.0),
+    ("_read_nut", m_nut_groove, "latch.bolt_groove_width_mm", "drift", 4.0),
+    ("_read_nut", m_nut_extra_face, "latch.bolt_groove_width_mm", "unread", None),
+]
+
+
+def _fails(rows):
+    return {f for f, r in rows.items() if r.status in ("drift", "unread")}
+
+
+def _mutated_rows(tmp_path, *edits):
+    env, lf, pos = _load()
+    for e in edits:
+        e(env, lf, pos)
+    sdir = _write(tmp_path, env, lf, pos)
+    return sdir, {r.field: r for r in compare(load_preset("asbuilt_2026_11_30"), read_cad(sdir), load_snapshot())}
+
+
+def test_every_reader_has_a_mutation_case():
+    assert {fn.__name__ for _, fn in _READERS} == {c[0] for c in CASES}
+
+
+def test_cli_zero_on_a_clean_symmetric_cad(tmp_path, capsys):
+    """Exit 0 path, through the real readers: the CAD copy with its two known asymmetries removed."""
+    sdir, rows = _mutated_rows(tmp_path, m_symmetric)
+    assert not _fails(rows), _fails(rows)
+    assert drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30", "--quiet"]) == 0
+    assert "no unexplained drift" in capsys.readouterr().out
+    assert drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30", "--quiet", "--strict"]) == 1  # pending remain
+
+
+@pytest.mark.parametrize("case", CASES, ids=[f"{c[0]}:{c[1].__name__}->{c[2]}" for c in CASES])
+def test_reader_reports_a_cad_change(tmp_path, case):
+    """On an otherwise clean CAD, the edit must turn the named row red with the CAD's new value. Never silent."""
+    _reader_name, edit, field, status, cad = case
+    _sdir, rows = _mutated_rows(tmp_path, m_symmetric, edit)
+    r = rows[field]
+    assert r.status == status, (field, r.status, r.twin, r.cad, r.source)
+    if cad is not None:
+        if isinstance(cad, tuple):
+            assert all(abs(a - b) < 2e-3 for a, b in zip(r.cad, cad)), r.cad
+        else:
+            assert abs(r.cad - cad) < 2e-3, r.cad
+    if status == "unread":
+        assert "reader _read" in r.source and r.cad is None  # says which reader failed and why
+
+
+def test_cli_fails_and_names_the_field_when_the_cad_moves(tmp_path, capsys):
+    """Audit CORE-01.1 finding 1: stow curve R17 -> R18 on an otherwise clean CAD gave exit 0."""
+    sdir, _ = _mutated_rows(tmp_path, m_symmetric, m_front_curve_R18)
+    out_json = tmp_path / "out" / "drift.json"
+    assert drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30", "--quiet", "--json", str(out_json)]) == 1
+    out = capsys.readouterr().out
+    assert "[DRIFT    ] stow.Rc_mm" in out and "CAD 18" in out
+    assert json.loads(out_json.read_text(encoding="utf-8"))["presets"]["asbuilt_2026_11_30"]["counts"]["drift"] >= 1
+
+
+def test_cli_reports_unreadable_cad_without_a_traceback(tmp_path, capsys):
+    """Audit CORE-01.1 finding 2: a changed snapshot must give rows and exit 1, not an IndexError."""
+    sdir, _ = _mutated_rows(tmp_path, m_symmetric, m_rear_slot_gone, m_dowel_missing, m_nut_extra_face, m_liner_missing)
+    assert drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30", "--quiet"]) == 1
+    out = capsys.readouterr().out
+    for field in ("carriage.zR", "plates_sliders.slot_width_mm", "plates_sliders.dowel_d_mm", "latch.bolt_groove_width_mm"):
+        assert f"[UNREAD   ] {field}" in out, field
+    assert "unread CAD value" in out
+
+
+def test_missing_positions_file_is_a_failure_not_a_skip(tmp_path, capsys):
+    env, lf, _pos = _load()
+    m_symmetric(env, lf, None)
+    sdir = _write(tmp_path, env, lf, None)
+    rows = {r.field: r for r in compare(load_preset("asbuilt_2026_11_30"), read_cad(sdir), load_snapshot())}
+    for field in ("carriage.dx", "carriage.zF", "stow.Rc_mm", "stow.arc_deg", "derived:crank_pin_stow_B", "cad_crosscheck:crank_R"):
+        assert rows[field].status == "unread", (field, rows[field].status)
+    assert drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30", "--quiet"]) == 1
+
+
+def test_unparsable_snapshot_is_exit_2(tmp_path, capsys):
+    sdir = _known_copy(tmp_path)
+    (sdir / LATCH_FACES_FILE).write_text("{not json", encoding="utf-8")
+    assert drift_cli(["--snapshot-dir", str(sdir), "--quiet"]) == 2
+    assert "error" in capsys.readouterr().out
+
+
+def test_a_cad_field_without_its_reading_is_unread_never_pending(readings):
+    """Any reading a Cad field needs, when absent, fails the run (it used to be `pending`, i.e. exit 0)."""
+    design, cad = load_preset("asbuilt_2026_11_30"), load_snapshot()
+    for path, spec in FIELD_MAP.items():
+        if not isinstance(spec, Cad):
+            continue
+        r2 = copy.deepcopy(readings)
+        del r2[spec.keys[0]]
+        row = {r.field: r for r in compare(design, r2, cad)}[path]
+        assert row.status == "unread", (path, row.status)
+
+
+def test_grip_radius_is_not_presented_as_a_cad_value(readings):
+    """Audit CORE-01.1 finding 4: the CAD defines no grip point. Pending, with the lever reach as an upper bound only."""
+    rows = _rows("asbuilt_2026_11_30", readings)
+    assert rows["lever.grip_radius_mm"].status == "pending"
+    assert rows["derived:grip_radius_within_lever_reach"].status == "match"
+    # the 2026-11-29 grip point is beyond the lever as built
+    assert _rows("frozen_2026_11_29", readings)["derived:grip_radius_within_lever_reach"].status == "drift"
+    assert "Assumed, not read from the CAD: grip radius" in load_preset("asbuilt_2026_11_30").description
+
+
+def test_cad_materials_are_pending(readings):
+    """Audit CORE-01.1 finding 5: the CAD assigns materials; not read yet means pending, which --strict sees."""
+    rows = _rows("asbuilt_2026_11_30", readings)
+    assert rows["latch.nut_material_name"].status == rows["latch.sear_material_name"].status == "pending"

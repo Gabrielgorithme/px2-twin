@@ -14,6 +14,8 @@ Three inputs:
 
 Statuses: ``match`` (within tolerance), ``drift`` (unexplained difference), ``explained``,
 ``pending`` (a CAD counterpart exists but no source gives its value yet; listed, not compared),
+``unread`` (a value this tool is built to read from the snapshots could not be read: the snapshot
+changed shape or a file is missing; counted like a drift, the exit code is 1),
 ``info`` (rules and limits shown beside the CAD value they refer to; never a drift).
 
 Frame B, mm, deg throughout. No conversion happens here: every reading is already in B
@@ -33,7 +35,7 @@ from px2_twin.core.schema import CadSnapshot, DesignSpec
 
 ENVELOPE_FILE = "2026-11-30_trigger_zone_envelope.json"
 LATCH_FACES_FILE = "2026-11-30_latch_parts_side_faces_B.json"
-POSITIONS_FILE = "2026-11-30_CAD-00_positions.json"  # optional: CAD-00 component transforms (saved Load pose)
+POSITIONS_FILE = "2026-11-30_CAD-00_positions.json"  # CAD-00 component transforms (saved Load pose); without it its rows are `unread`
 
 # Every file in data/cad_snapshots/ this version knows about, with what it does with it.
 # A file not listed here makes the CLI stop with exit 3 (a CAD pass happened that drift has not seen).
@@ -41,7 +43,7 @@ KNOWN_SNAPSHOTS = {
     "2026-11-29_baseline.json": "the twin's CadSnapshot layer (frozen); checked beside the preset as cad_snapshot: rows",
     ENVELOPE_FILE: "read: SolidWorks dimensions, pivots, plates, slots, midarm, lever, cable posts",
     LATCH_FACES_FILE: "read: NutV2 side faces",
-    POSITIONS_FILE: "read: saved Load pose (rear/front/crank pin, R, L, alpha) as an independent cross-check (CAD-00)",
+    POSITIONS_FILE: "read: saved Load pose (rear, front and crank pin, lever pivot, R, L, alpha): front pin for the carriage and stow curve, the rest as an independent cross-check (CAD-00)",
     "trigger_v3_candidate.json": "not a CAD reading: TRIG design candidate (latch profiles), not as-built",
     "trigger_v3_midarm_keepout.json": "not a CAD reading: TRIG keep-out derived from the envelope",
     "trigger_v3_spec_B.json": "not a CAD reading: TRIG profile spec, not as-built",
@@ -72,6 +74,18 @@ class CadReading:
     tol: float | None = None  # overrides the row tolerance (quoted values carry their rounding)
 
 
+class Readings(dict):
+    """key -> CadReading, plus `failed`: key -> why the reader could not produce it.
+
+    A key in `failed` is a CAD value this version is supposed to read and could not (the snapshot
+    changed shape, a part or a feature is gone). `compare` turns it into an `unread` row, which fails.
+    """
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.failed: dict[str, str] = {}
+
+
 def _sample_segment(seg: dict, n: int = 400) -> list[tuple[float, float]]:
     t = seg["type"]
     if t == "line":
@@ -90,11 +104,7 @@ def _sample_segment(seg: dict, n: int = 400) -> list[tuple[float, float]]:
     else:
         while a1 >= a0:
             a1 -= 2 * math.pi
-    pts = [(cx + r * math.cos(a0 + (a1 - a0) * i / n), cz + r * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
-    pm = seg.get("pm")
-    if pm is not None and min(math.dist(p, pm) for p in pts) > 0.05:
-        raise ValueError(f"arc direction inconsistent with its midpoint: {seg}")
-    return pts
+    return [(cx + r * math.cos(a0 + (a1 - a0) * i / n), cz + r * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
 
 
 def _outer_points(part: dict) -> list[tuple[float, float]]:
@@ -107,27 +117,86 @@ def _outer_points(part: dict) -> list[tuple[float, float]]:
     return pts
 
 
-def _faces_with_hole_at(part: dict, centre: tuple[float, float], tol: float = 0.02) -> list[float]:
-    """y levels of the part's side faces that carry a circular hole centred at `centre` (x_B, z_B)."""
-    levels = []
-    for f in part.get("side_faces_B", []):
-        for loop in f["loops"]:
-            if loop["outer"]:
-                continue
-            for s in loop["segments"]:
-                if s["type"] == "circle" and math.dist(s["c"], centre) < tol:
-                    levels.append(float(f["level_mm"]))
-    return sorted(set(levels))
+def _loop_points(loop: dict) -> list[tuple[float, float]]:
+    pts: list[tuple[float, float]] = []
+    for s in loop["segments"]:
+        pts.extend(_sample_segment(s))
+    return pts
 
 
-def _arcs(part: dict, r: float, tol: float = 0.005) -> list[dict]:
+def _inside(pt, poly: list[tuple[float, float]]) -> bool:
+    """Even-odd test of a point against a closed polygon (the sampled loop)."""
+    x, z = pt
+    hit = False
+    for (x0, z0), (x1, z1) in zip(poly, poly[1:] + poly[:1]):
+        if (z0 > z) != (z1 > z) and x < x0 + (z - z0) * (x1 - x0) / (z1 - z0):
+            hit = not hit
+    return hit
+
+
+def _holes(part: dict) -> list[dict]:
+    """Every circular hole of the part's side faces: {c, r, level_mm}."""
     out = []
     for f in part.get("side_faces_B", []):
         for loop in f["loops"]:
-            for s in loop["segments"]:
-                if s["type"] in ("arc", "circle") and abs(s["r"] - r) < tol:
-                    out.append({**s, "level_mm": f["level_mm"]})
+            if not loop["outer"] and len(loop["segments"]) == 1 and loop["segments"][0]["type"] == "circle":
+                s = loop["segments"][0]
+                out.append({"c": (float(s["c"][0]), float(s["c"][1])), "r": float(s["r"]), "level_mm": float(f["level_mm"])})
     return out
+
+
+def _hole_nearest(part: dict, where, what: str) -> dict:
+    """The hole of `part` closest to `where`: found by position; its size and exact centre are then reported as they are."""
+    holes = _holes(part)
+    if not holes:
+        raise ValueError(f"{part['name']} has no circular hole ({what})")
+    return min(holes, key=lambda h: math.dist(h["c"], where))
+
+
+def _slot_loops(part: dict, pin, what: str) -> list[tuple[float, dict]]:
+    """Non-circular openings of the part's side faces that contain the point `pin`: (face level, loop)."""
+    out = []
+    for f in part.get("side_faces_B", []):
+        for loop in f["loops"]:
+            if loop["outer"] or (len(loop["segments"]) == 1 and loop["segments"][0]["type"] == "circle"):
+                continue
+            if _inside(pin, _loop_points(loop)):
+                out.append((float(f["level_mm"]), loop))
+    if not out:
+        raise ValueError(f"no opening of {part['name']} contains the {what} at {tuple(pin)}")
+    return out
+
+
+def _straight_slot(loop: dict, what: str) -> tuple[float, float]:
+    """(centre z, width) of a slot's straight run: its two longest edges, which must be parallel to x."""
+    lines = sorted((s for s in loop["segments"] if s["type"] == "line"),
+                   key=lambda s: -math.dist(s["p0"], s["p1"]))[:2]
+    if len(lines) < 2:
+        raise ValueError(f"{what}: fewer than two straight edges")
+    for s in lines:
+        if abs(s["p0"][1] - s["p1"][1]) > LEN_TOL:
+            raise ValueError(f"{what}: long edge {s['p0']} -> {s['p1']} is not parallel to x")
+    z0, z1 = (0.5 * (s["p0"][1] + s["p1"][1]) for s in lines)
+    if abs(z0 - z1) < LEN_TOL:
+        raise ValueError(f"{what}: the two longest edges are on the same wall (z {z0})")
+    mid, width = 0.5 * (z0 + z1), abs(z0 - z1)
+    # The round end(s) joining the two walls must agree with them, or the snapshot is not one consistent slot.
+    ends = [s for s in loop["segments"] if s["type"] == "arc"
+            and min(abs(s["p0"][1] - z0) + abs(s["p1"][1] - z1), abs(s["p0"][1] - z1) + abs(s["p1"][1] - z0)) < LEN_TOL]
+    if not ends:
+        raise ValueError(f"{what}: no round end joins the two walls z {z0} / {z1}")
+    for s in ends:
+        if abs(2 * s["r"] - width) > LEN_TOL or abs(s["c"][1] - mid) > LEN_TOL:
+            raise ValueError(f"{what}: end arc R {s['r']} centre z {s['c'][1]} disagrees with the walls z {z0} / {z1} "
+                             f"(width {round(width, 4)}, centre line {round(mid, 4)})")
+    return round(mid, 4) + 0.0, round(width, 4)
+
+
+def _same_on_all_faces(values: list, what: str):
+    for v in values[1:]:
+        if not _close(v, values[0], LEN_TOL):
+            raise ValueError(f"{what} differs between the faces of the plate: {values}")
+    return values[0]
 
 
 def _part(env: dict, name: str) -> dict:
@@ -138,113 +207,260 @@ def _part(env: dict, name: str) -> dict:
     raise KeyError(f"part {name} not in {ENVELOPE_FILE}")
 
 
-def read_cad(snapshot_dir: Path | None = None) -> dict[str, CadReading]:
-    """Read every CAD value the drift check uses. Snapshot values first, then quoted values."""
+E_SRC = f"data/cad_snapshots/{ENVELOPE_FILE}"
+L_SRC = f"data/cad_snapshots/{LATCH_FACES_FILE}"
+Q_SRC = f"data/cad_snapshots/{POSITIONS_FILE} load_saved_pose"
+MID_PLATE, OUT_PLATE = "SliderBody_MidPlateV2-1", "SliderBody_OutPlateV2-1"
+
+# Readers. Each one declares the keys it must produce. A feature is located by WHERE it is (which part,
+# which opening holds which pin, which hole is nearest a pin); its size and position are then reported
+# whatever they are. A reader that raises, or does not produce a declared key, puts the key in
+# Readings.failed. Nothing here selects a feature by the value the twin expects.
+_READERS: list[tuple[tuple[str, ...], Callable]] = []
+
+
+def _reader(*keys):
+    def deco(fn):
+        _READERS.append((keys, fn))
+        return fn
+    return deco
+
+
+@_reader("crank_R", "midarm_L")
+def _read_dims(c, put, R):
+    sd = c["env"]["source_dims"]
+    put("crank_R", float(sd["crank_R"]["value_mm"]), "mm", f"{E_SRC} source_dims.crank_R = {sd['crank_R']['name']}")
+    put("midarm_L", float(sd["midarm_L"]["value_mm"]), "mm", f"{E_SRC} source_dims.midarm_L = {sd['midarm_L']['name']}")
+
+
+@_reader("lever_pivot", "nut_pivot", "sear_pivot", "trigger_pivot")
+def _read_pivots(c, put, R):
+    lm = c["env"]["frame"]["landmarks"]
+    for key, what in (("lever_pivot", "PlateArm R1.525 bore centre"), ("nut_pivot", "NutV2 R1.5 bore centre"),
+                      ("sear_pivot", "Sear R1.5 bore centre"), ("trigger_pivot", "TriggerLeft R1.5 bore centre")):
+        put(key, tuple(float(v) for v in lm[key]["cad_world_xz"]), "mm", f"{E_SRC} frame.landmarks.{key} ({what})")
+
+
+@_reader("rear_stop_x", "stow_x", "stow_x_saved", "alpha_rear_stop", "alpha_stow")
+def _read_linkage(c, put, R):
+    lk = c["env"]["linkage"]
+    put("rear_stop_x", float(lk["rear_pin_x_rear_stop_B"]), "mm", f"{E_SRC} linkage.rear_pin_x_rear_stop_B (PinPaths rear line start)")
+    put("stow_x", float(lk["rear_pin_x_stow_B"]), "mm", f"{E_SRC} linkage.rear_pin_x_stow_B")
+    put("stow_x_saved", float(lk["validation_vs_saved_assembly"]["cad_slider_pin_B"][0]), "mm",
+        f"{E_SRC} linkage.validation_vs_saved_assembly.cad_slider_pin_B (saved Load pose)")
+    put("alpha_rear_stop", float(lk["alpha_deg_rear_stop"]), "deg", f"{E_SRC} linkage.alpha_deg_rear_stop")
+    put("alpha_stow", float(lk["alpha_deg_stow"]), "deg", f"{E_SRC} linkage.alpha_deg_stow", tol=0.005)
+
+
+@_reader("cad00_crank_R", "cad00_midarm_L", "cad00_alpha_stow", "cad00_rear_pin_stow", "cad00_front_pin_stow",
+         "cad00_crank_pin_stow", "cad00_lever_pivot", "pin_spacing")
+def _read_positions(c, put, R):
+    """CAD-00 position record: an independent read of the saved Load pose (mechanism stowed)."""
+    if c["pos"] is None:
+        raise FileNotFoundError(f"{POSITIONS_FILE} is not in the snapshot folder")
+    lp = c["pos"]["load_saved_pose"]
+    put("cad00_crank_R", float(lp["crank_R_mm"]), "mm", f"{Q_SRC}.crank_R_mm")
+    put("cad00_midarm_L", float(lp["midarm_L_mm"]), "mm", f"{Q_SRC}.midarm_L_mm")
+    put("cad00_alpha_stow", float(lp["crank_alpha_deg"]), "deg", f"{Q_SRC}.crank_alpha_deg", tol=0.005)
+    for key, name in (("cad00_rear_pin_stow", "rear_pin_B_xz"), ("cad00_front_pin_stow", "front_pin_B_xz"),
+                      ("cad00_crank_pin_stow", "crank_pin_B_xz"), ("cad00_lever_pivot", "lever_pivot_B_xz")):
+        put(key, tuple(float(v) for v in lp[name]), "mm", f"{Q_SRC}.{name}")
+    put("pin_spacing", round(math.dist(lp["front_pin_B_xz"], lp["rear_pin_B_xz"]), 4), "mm",
+        f"{Q_SRC}: |front_pin_B_xz - rear_pin_B_xz| (rigid carriage, any pose)")
+
+
+@_reader("mid_inner_y", "mid_outer_y", "out_inner_y", "out_outer_y", "plates_top_z")
+def _read_plate_levels(c, put, R):
+    mid, out = _part(c["env"], MID_PLATE), _part(c["env"], OUT_PLATE)
+    put("mid_inner_y", float(mid["y_range_B"][0]), "mm", f"{E_SRC} {MID_PLATE} y_range_B[0] (inner side face)")
+    put("mid_outer_y", float(mid["y_range_B"][1]), "mm", f"{E_SRC} {MID_PLATE} y_range_B[1] (outer side face)")
+    put("out_inner_y", float(out["y_range_B"][0]), "mm", f"{E_SRC} {OUT_PLATE} y_range_B[0]")
+    put("out_outer_y", float(out["y_range_B"][1]), "mm", f"{E_SRC} {OUT_PLATE} y_range_B[1]")
+    put("plates_top_z", float(mid["bbox_B"]["z"][1]), "mm", f"{E_SRC} {MID_PLATE} bbox_B.z max")
+
+
+@_reader("rear_slot_z", "slot_width", "rear_slot_rear_end_x")
+def _read_rear_slot(c, put, R):
+    """Rear slot = the opening of the mid plate that holds the rear pin in the saved pose."""
+    pin = c["env"]["linkage"]["validation_vs_saved_assembly"]["cad_slider_pin_B"]
+    loops = _slot_loops(_part(c["env"], MID_PLATE), pin, "rear pin (saved pose)")
+    zw = _same_on_all_faces([_straight_slot(lp, "rear slot") for _, lp in loops], "rear slot z / width")
+    x_min = _same_on_all_faces([round(min(p[0] for p in _loop_points(lp)), 4) for _, lp in loops], "rear slot rear end")
+    where = (f"{E_SRC} {MID_PLATE}: opening holding the rear pin {tuple(pin)} "
+             f"(faces y {[lv for lv, _ in loops]}), its two long straight edges")
+    put("rear_slot_z", zw[0], "mm", f"{where}: centre line z")
+    put("slot_width", zw[1], "mm", f"{where}: distance between them")
+    put("rear_slot_rear_end_x", round(x_min + zw[1] / 2, 4), "mm", f"{where}: rearmost point + half width")
+
+
+@_reader("front_slot_z", "front_slot_width", "front_curve_centre", "front_curve_R_in", "front_curve_R_out", "front_curve_R")
+def _read_front_slot(c, put, R):
+    """Front slot = the opening of the mid plate that holds the front pin in the saved pose (CAD-00)."""
+    if c["pos"] is None:
+        raise FileNotFoundError(f"{POSITIONS_FILE} (front pin position) is not in the snapshot folder")
+    pin = c["pos"]["load_saved_pose"]["front_pin_B_xz"]
+    loops = _slot_loops(_part(c["env"], MID_PLATE), pin, "front pin (saved pose)")
+    zw = _same_on_all_faces([_straight_slot(lp, "front slot") for _, lp in loops], "front slot z / width")
+    where = f"{E_SRC} {MID_PLATE}: opening holding the front pin {tuple(pin)} (faces y {[lv for lv, _ in loops]})"
+    put("front_slot_z", zw[0], "mm", f"{where}, its two long straight edges: centre line z")
+    put("front_slot_width", zw[1], "mm", f"{where}, its two long straight edges: distance between them")
+
+    def curve(loop):
+        # the stow curve: the one centre that carries two arcs of different radius (inner and outer wall)
+        groups: list[tuple[tuple[float, float], list[float]]] = []
+        for s in loop["segments"]:
+            if s["type"] != "arc":
+                continue
+            for cen, radii in groups:
+                if math.dist(cen, s["c"]) < LEN_TOL:
+                    radii.append(float(s["r"]))
+                    break
+            else:
+                groups.append(((float(s["c"][0]), float(s["c"][1])), [float(s["r"])]))
+        pairs = [(cen, sorted(r)) for cen, r in groups if max(r) - min(r) > LEN_TOL]
+        if len(pairs) != 1:
+            raise ValueError(f"front slot: expected one pair of concentric walls, found {len(pairs)}")
+        cen, radii = pairs[0]
+        return (round(cen[0], 4) + 0.0, round(cen[1], 4) + 0.0), round(radii[0], 4), round(radii[-1], 4)
+
+    cen, r_in, r_out = _same_on_all_faces([curve(lp) for _, lp in loops], "front curve walls")
+    put("front_curve_centre", cen, "mm", f"{where}: common centre of its two concentric walls")
+    put("front_curve_R_in", r_in, "mm", f"{where}: inner concentric wall radius")
+    put("front_curve_R_out", r_out, "mm", f"{where}: outer concentric wall radius")
+    put("front_curve_R", round(r_in + zw[1] / 2, 4), "mm",
+        f"{where}: inner concentric wall radius {r_in} + half the slot width {zw[1]} "
+        "(pin path = inner wall offset by half a slot, CAD_CHANGES sec. 2)")
+
+
+@_reader("carriage_dx", "front_curve_arc", "front_curve_R_pin")
+def _read_front_pin_path(c, put, R):
+    """What the CAD-00 front pin gives: carriage pin offset, stow radius and stow arc angle."""
+    need = ("pin_spacing", "front_slot_z", "rear_slot_z", "front_curve_centre", "cad00_front_pin_stow")
+    miss = [k for k in need if k not in R]
+    if miss:
+        raise ValueError(f"needs the readings {miss}")
+    dz = R["front_slot_z"].value - R["rear_slot_z"].value
+    sp = R["pin_spacing"].value
+    if sp <= abs(dz):
+        raise ValueError(f"pin spacing {sp} is not larger than the slot z offset {dz}")
+    put("carriage_dx", round(math.sqrt(sp * sp - dz * dz), 4), "mm",
+        f"{Q_SRC}: sqrt(|front pin - rear pin|^2 - (front slot z - rear slot z)^2) = sqrt({sp}^2 - {round(dz, 4)}^2); "
+        f"slot z from {E_SRC} {MID_PLATE}")
+    F, c0 = R["cad00_front_pin_stow"].value, R["front_curve_centre"].value
+    put("front_curve_R_pin", round(math.dist(F, c0), 4), "mm", f"{Q_SRC}.front_pin_B_xz: distance to the front-curve centre {c0}")
+    put("front_curve_arc", round(90.0 - math.degrees(math.atan2(F[1] - c0[1], F[0] - c0[0])), 3), "deg",
+        f"{Q_SRC}.front_pin_B_xz {F}: angle from +z, clockwise, about the front-curve centre {c0} ({E_SRC}); "
+        "the saved pose is the stow end")
+
+
+@_reader("carriage_gap")
+def _read_liners(c, put, R):
+    lin = sorted(tuple(n["y_range_B"]) for n in c["env"]["neighbours"]
+                 if n["name"].startswith("IgliCoating") and n["y_range_B"][0] > 0)
+    if len(lin) != 2:
+        raise ValueError(f"expected 2 slot liners at y > 0, found {len(lin)}")
+    put("carriage_gap", (float(lin[0][1]), float(lin[1][0])), "mm",
+        f"{E_SRC} IgliCoating y_range_B at y > 0 (liner faces either side of the carriage plate)")
+
+
+@_reader("midarm_attach_offset", "midarm_pos_band", "midarm_neg_band")
+def _read_midarm(c, put, R):
+    """Midarm rear bore = the hole of each midarm plate nearest the rear pin; then the faces that carry it."""
+    pin = tuple(c["env"]["linkage"]["validation_vs_saved_assembly"]["cad_slider_pin_B"])
+
+    def band(name):
+        part = _part(c["env"], name)
+        bore = _hole_nearest(part, pin, "rear bore")
+        levels = sorted({h["level_mm"] for h in _holes(part) if math.dist(h["c"], bore["c"]) < LEN_TOL})
+        return bore, (levels[0], levels[-1])
+
+    bore, pos = band("PlateMidarmV2-2")
+    put("midarm_attach_offset", (round(bore["c"][0] - pin[0], 4), round(bore["c"][1] - pin[1], 4)), "mm",
+        f"{E_SRC} PlateMidarmV2-2: centre of the hole nearest the rear pin (R {bore['r']}) minus cad_slider_pin_B {pin}; "
+        "B components in the saved pose")
+    put("midarm_pos_band", pos, "mm", f"{E_SRC} PlateMidarmV2-2 side faces carrying its rear bore")
+    _, neg = band("PlateMidarmV2_M-1")
+    put("midarm_neg_band", neg, "mm", f"{E_SRC} PlateMidarmV2_M-1 side faces carrying its rear bore")
+
+
+@_reader("dowel_d", "crank_bore_d")
+def _read_crank_pin(c, put, R):
+    dowel = _part(c["env"], "3x27 Dowel-1")
+    ends = [lp["segments"][0] for f in dowel["side_faces_B"] for lp in f["loops"]
+            if lp["outer"] and len(lp["segments"]) == 1 and lp["segments"][0]["type"] == "circle"]
+    if not ends:
+        raise ValueError("3x27 Dowel-1 has no circular end face")
+    put("dowel_d", round(2 * min(float(s["r"]) for s in ends), 4), "mm",
+        f"{E_SRC} 3x27 Dowel-1 (crank pin): smallest circular end face = shank; the rear and front pins are 3x33 Dowels")
+    cp = c["env"]["linkage"]["validation_vs_saved_assembly"]["cad_crank_pin_B_midarm_bore"]
+    bore = _hole_nearest(_part(c["env"], "PlateArm-1"), cp, "crank-pin bore")
+    put("crank_bore_d", round(2 * bore["r"], 4), "mm",
+        f"{E_SRC} PlateArm-1: hole nearest the crank pin {tuple(cp)} (found {round(math.dist(bore['c'], cp), 4)} mm from it)")
+
+
+@_reader("lever_reach", "lever_tip_x", "lever_top_z_front")
+def _read_lever(c, put, R):
+    arm_pts = _outer_points(_part(c["env"], "PlateArm-1"))
+    P = c["env"]["frame"]["landmarks"]["lever_pivot"]["cad_world_xz"]
+    put("lever_reach", round(max(math.dist(p, P) for p in arm_pts), 3), "mm",
+        f"{E_SRC} PlateArm-1 outer loops: farthest point from the lever pivot (stow pose)")
+    put("lever_tip_x", round(max(p[0] for p in arm_pts), 3), "mm", f"{E_SRC} PlateArm-1 outer loops: max x_B (stow pose)")
+    if "front_curve_centre" not in R:
+        raise ValueError("needs the reading front_curve_centre (start of the front-curve zone)")
+    x0 = R["front_curve_centre"].value[0]
+    zone = [p[1] for p in arm_pts if p[0] >= x0]
+    if not zone:
+        raise ValueError(f"PlateArm-1 has no outline point at x >= {x0}")
+    put("lever_top_z_front", round(max(zone), 3), "mm",
+        f"{E_SRC} PlateArm-1 outer loops: max z_B for x_B >= {x0} (front-curve zone, stow pose)")
+
+
+@_reader("post_pos", "post_neg")
+def _read_posts(c, put, R):
+    for nm, key in (("CableKnob-1", "post_pos"), ("CableKnob-2", "post_neg")):
+        bb = _part(c["env"], nm)
+        bx, by = bb["bbox_B"]["x"], bb["y_range_B"]
+        put(key, (round((bx[0] + bx[1]) / 2, 4), round((by[0] + by[1]) / 2, 4)), "mm", f"{E_SRC} {nm} bbox centre (x_B, y_B)")
+
+
+@_reader("nut_thickness", "bolt_groove_width")
+def _read_nut(c, put, R):
+    ys = sorted(float(f["y"]) for f in c["lf"]["parts"]["NutV2-1"])
+    put("nut_thickness", round(ys[-1] - ys[0], 4), "mm", f"{L_SRC} NutV2-1 outermost side faces y {ys[0]} / {ys[-1]}")
+    inner = [y for y in ys if ys[0] + LEN_TOL < y < ys[-1] - LEN_TOL]
+    if len(inner) != 2:
+        raise ValueError(f"NutV2-1: expected 2 groove side faces between the outer faces, found y {inner}")
+    put("bolt_groove_width", round(inner[1] - inner[0], 4), "mm",
+        f"{L_SRC} NutV2-1 side faces between the outer two: y {inner[0]} / {inner[1]}")
+
+
+def read_cad(snapshot_dir: Path | None = None) -> Readings:
+    """Read every CAD value the drift check uses. Snapshot values first, then quoted values.
+
+    Raises only if the envelope or latch-faces file is missing or a file is not JSON (the CLI reports
+    that as exit 2). Anything a reader cannot find inside the files ends in `Readings.failed`.
+    """
     sdir = Path(snapshot_dir) if snapshot_dir else SNAPSHOTS_DIR
-    env_path = sdir / ENVELOPE_FILE
-    lf_path = sdir / LATCH_FACES_FILE
-    env = json.loads(env_path.read_text(encoding="utf-8"))
-    lf = json.loads(lf_path.read_text(encoding="utf-8"))
-    E = f"data/cad_snapshots/{ENVELOPE_FILE}"
-    L = f"data/cad_snapshots/{LATCH_FACES_FILE}"
-    R: dict[str, CadReading] = {}
+    pos_path = sdir / POSITIONS_FILE
+    ctx = {
+        "env": json.loads((sdir / ENVELOPE_FILE).read_text(encoding="utf-8")),
+        "lf": json.loads((sdir / LATCH_FACES_FILE).read_text(encoding="utf-8")),
+        "pos": json.loads(pos_path.read_text(encoding="utf-8")) if pos_path.exists() else None,
+    }
+    R = Readings()
 
     def put(key, value, unit, source, kind="snapshot", note="", tol=None):
         R[key] = CadReading(key, value, unit, source, kind, note, tol)
 
-    # ---- linkage (read from the SolidWorks dimensions themselves) ----
-    sd = env["source_dims"]
-    put("crank_R", float(sd["crank_R"]["value_mm"]), "mm", f"{E} source_dims.crank_R = {sd['crank_R']['name']}")
-    put("midarm_L", float(sd["midarm_L"]["value_mm"]), "mm", f"{E} source_dims.midarm_L = {sd['midarm_L']['name']}")
-    lm = env["frame"]["landmarks"]
-    put("lever_pivot", tuple(lm["lever_pivot"]["cad_world_xz"]), "mm", f"{E} frame.landmarks.lever_pivot (PlateArm R1.525 bore centre)")
-    put("nut_pivot", tuple(lm["nut_pivot"]["cad_world_xz"]), "mm", f"{E} frame.landmarks.nut_pivot (NutV2 R1.5 bore centre)")
-    put("sear_pivot", tuple(lm["sear_pivot"]["cad_world_xz"]), "mm", f"{E} frame.landmarks.sear_pivot (Sear R1.5 bore centre)")
-    put("trigger_pivot", tuple(lm["trigger_pivot"]["cad_world_xz"]), "mm", f"{E} frame.landmarks.trigger_pivot (TriggerLeft R1.5 bore centre)")
-    lk = env["linkage"]
-    put("rear_stop_x", float(lk["rear_pin_x_rear_stop_B"]), "mm", f"{E} linkage.rear_pin_x_rear_stop_B (PinPaths rear line start)")
-    put("stow_x", float(lk["rear_pin_x_stow_B"]), "mm", f"{E} linkage.rear_pin_x_stow_B")
-    val = lk["validation_vs_saved_assembly"]
-    put("stow_x_saved", float(val["cad_slider_pin_B"][0]), "mm", f"{E} linkage.validation_vs_saved_assembly.cad_slider_pin_B (saved Load pose)")
-    put("alpha_rear_stop", float(lk["alpha_deg_rear_stop"]), "deg", f"{E} linkage.alpha_deg_rear_stop")
-    put("alpha_stow", float(lk["alpha_deg_stow"]), "deg", f"{E} linkage.alpha_deg_stow", tol=0.005)
-
-    # ---- CAD-00 position record (independent read of the saved Load pose), if present ----
-    pos_path = sdir / POSITIONS_FILE
-    if pos_path.exists():
-        pos = json.loads(pos_path.read_text(encoding="utf-8"))
-        lp = pos["load_saved_pose"]
-        Q = f"data/cad_snapshots/{POSITIONS_FILE} load_saved_pose"
-        put("cad00_crank_R", float(lp["crank_R_mm"]), "mm", f"{Q}.crank_R_mm")
-        put("cad00_midarm_L", float(lp["midarm_L_mm"]), "mm", f"{Q}.midarm_L_mm")
-        put("cad00_alpha_stow", float(lp["crank_alpha_deg"]), "deg", f"{Q}.crank_alpha_deg", tol=0.005)
-        put("cad00_rear_pin_stow", tuple(lp["rear_pin_B_xz"]), "mm", f"{Q}.rear_pin_B_xz")
-        put("cad00_crank_pin_stow", tuple(lp["crank_pin_B_xz"]), "mm", f"{Q}.crank_pin_B_xz")
-        put("cad00_lever_pivot", tuple(lp["lever_pivot_B_xz"]), "mm", f"{Q}.lever_pivot_B_xz")
-
-    # ---- body plates (side-face levels and slot geometry) ----
-    mid = _part(env, "SliderBody_MidPlateV2-1")
-    out = _part(env, "SliderBody_OutPlateV2-1")
-    mid_levels = sorted({f["level_mm"] for f in mid["side_faces_B"] if f["area_mm2"] > 1000})
-    # MidPlateV2: faces 3.5 (front, 4 mm zone), 5.5 (rear relief x < -189.5), 7.5 (outer).
-    put("mid_inner_y", min(mid_levels), "mm", f"{E} SliderBody_MidPlateV2-1 inner side face (x >= -189.5)")
-    put("mid_outer_y", max(mid_levels), "mm", f"{E} SliderBody_MidPlateV2-1 outer side face")
-    put("out_inner_y", float(out["y_range_B"][0]), "mm", f"{E} SliderBody_OutPlateV2-1 y_range_B[0]")
-    put("out_outer_y", float(out["y_range_B"][1]), "mm", f"{E} SliderBody_OutPlateV2-1 y_range_B[1]")
-    put("plates_top_z", float(mid["bbox_B"]["z"][1]), "mm", f"{E} SliderBody_MidPlateV2-1 bbox_B.z max")
-    slot_ends = _arcs(mid, 2.1)
-    rear_ends = sorted({round(s["c"][0], 4) for s in slot_ends if abs(s["c"][1] - 6.0) < 0.5})
-    front_ends = sorted({round(s["c"][1], 4) for s in slot_ends if s["c"][0] < -100 and abs(s["c"][1] - 17.0) < 0.5})
-    rear_z = sorted({round(s["c"][1], 4) for s in slot_ends if abs(s["c"][1] - 6.0) < 0.5})
-    put("rear_slot_z", rear_z[0], "mm", f"{E} SliderBody_MidPlateV2-1 rear slot R2.1 end-arc centres (x {rear_ends})")
-    put("front_slot_z", front_ends[0], "mm", f"{E} SliderBody_MidPlateV2-1 front slot rear R2.1 end-arc centre")
-    put("slot_width", 2 * float(slot_ends[0]["r"]), "mm", f"{E} SliderBody_MidPlateV2-1 slot end arcs R2.1")
-    put("rear_slot_rear_end_x", rear_ends[0], "mm", f"{E} SliderBody_MidPlateV2-1 rear slot rear end-arc centre")
-    inner_arc = [s for s in _arcs(mid, 14.9) if math.dist(s["c"], (-15.21, 0.0)) < 0.05]
-    if inner_arc:
-        put("front_curve_R", float(inner_arc[0]["r"]) + 2.1, "mm",
-            f"{E} SliderBody_MidPlateV2-1 front-curve inner wall R14.9 about c0 (-15.21, 0) + 2.1 inner offset (CAD_CHANGES sec. 2)")
-    lin = [n for n in env["neighbours"] if n["name"].startswith("IgliCoating")]
-    lin_pos = sorted((tuple(n["y_range_B"]) for n in lin if n["y_range_B"][0] > 0))
-    put("carriage_gap", (lin_pos[0][1], lin_pos[1][0]), "mm", f"{E} IgliCoating-5 / IgliCoating-1 y_range_B (liner faces either side of the carriage plate)")
-
-    # ---- midarm plates at the rear pin ----
-    pin = tuple(val["cad_slider_pin_B"])
-    ma_pos = _faces_with_hole_at(_part(env, "PlateMidarmV2-2"), pin)
-    ma_neg = _faces_with_hole_at(_part(env, "PlateMidarmV2_M-1"), pin)
-    put("midarm_pos_band", (ma_pos[0], ma_pos[-1]), "mm", f"{E} PlateMidarmV2-2 side faces carrying the rear-pin bore")
-    put("midarm_neg_band", (ma_neg[0], ma_neg[-1]), "mm", f"{E} PlateMidarmV2_M-1 side faces carrying the rear-pin bore")
-    # midarm rear bore relative to the slider (rear) pin -> attach offset (qx, qz)
-    bores = [s for s in _arcs(_part(env, "PlateMidarmV2-2"), 1.55) if s["type"] == "circle" and abs(s["c"][1] - pin[1]) < 1.0]
-    if bores:
-        put("midarm_attach_offset", (round(bores[0]["c"][0] - pin[0], 4), round(bores[0]["c"][1] - pin[1], 4)), "mm",
-            f"{E} PlateMidarmV2-2 rear bore centre minus cad_slider_pin_B")
-    crank_bore = [s for s in _arcs(_part(env, "PlateArm-1"), 1.5) if s["type"] == "circle"]
-    put("dowel_d", 2 * float(crank_bore[0]["r"]), "mm", f"{E} PlateArm-1 crank-pin bore (3x27 Dowel); rear/front pins are 3x33 Dowels")
-
-    # ---- lever (PlateArm) in the saved stow pose ----
-    arm_pts = _outer_points(_part(env, "PlateArm-1"))
-    P = lm["lever_pivot"]["cad_world_xz"]
-    put("lever_reach", round(max(math.dist(p, P) for p in arm_pts), 3), "mm",
-        f"{E} PlateArm-1 outer loops: farthest point from the lever pivot (stow pose)")
-    put("lever_tip_x", round(max(p[0] for p in arm_pts), 3), "mm", f"{E} PlateArm-1 outer loops: max x_B (stow pose)")
-    put("lever_top_z_front", round(max(p[1] for p in arm_pts if p[0] >= -15.21), 3), "mm",
-        f"{E} PlateArm-1 outer loops: max z_B for x_B >= -15.21 (front-curve zone, stow pose)")
-
-    # ---- secondary cable posts (CableKnob, R7.5) ----
-    for nm, key in (("CableKnob-1", "post_pos"), ("CableKnob-2", "post_neg")):
-        bb = _part(env, nm)
-        bx = bb["bbox_B"]["x"]
-        by = bb["y_range_B"]
-        put(key, (round((bx[0] + bx[1]) / 2, 4), round((by[0] + by[1]) / 2, 4)), "mm", f"{E} {nm} bbox centre (x_B, y_B)")
-
-    # ---- nut (latch side faces) ----
-    nut = lf["parts"]["NutV2-1"]
-    ys = sorted(f["y"] for f in nut)
-    put("nut_thickness", round(ys[-1] - ys[0], 4), "mm", f"{L} NutV2-1 outer side faces y {ys[0]} / {ys[-1]}")
-    inner = sorted(f["y"] for f in nut if abs(f["y"]) < abs(ys[-1]) - 0.1)
-    if len(inner) == 2:
-        put("bolt_groove_width", round(inner[1] - inner[0], 4), "mm", f"{L} NutV2-1 groove side faces y {inner[0]} / {inner[1]}")
+    for keys, fn in _READERS:
+        try:
+            fn(ctx, put, R)
+            why = f"reader {fn.__name__} did not produce it"
+        except Exception as exc:  # noqa: BLE001 - a snapshot that changed shape must become a failing row, not a traceback
+            why = f"reader {fn.__name__}: {type(exc).__name__}: {exc}"
+        for k in keys:
+            if k not in R:
+                R.failed[k] = why
 
     # ---- values only available as quoted text (kind=document) ----
     def doc(key, value, unit, where, note="", tol=None):
@@ -262,11 +478,11 @@ def read_cad(snapshot_dir: Path | None = None) -> dict[str, CadReading]:
     doc("slider_across_flats", 4.1, "mm", f"{DOC_CHANGES} sec. 2 (stadium reach 2.05 = half across-flats) and {DOC_TRANSLATION} (across flats 4.1)")
     doc("slider_bore", 3.0, "mm", f"{DOC_TRANSLATION} (oblong sliders: bore 3)")
     doc("slot_wall_clearance", 0.05, "mm", f"{DOC_CHANGES} sec. 2 (outer wall at sqrt(r^2+1.5^2) + 2.05 + 0.05, straights 2.1 = 2.05 + 0.05)")
-    doc("front_curve_arc", 104.0, "deg", f"{DOC_CHANGES} sec. 2 (PinPaths: arc R17 about c0, clockwise over 104 deg, ending at (1.285, -4.113))")
+    doc("front_curve_arc_doc", 104.0, "deg", f"{DOC_CHANGES} sec. 2 (PinPaths: arc R17 about c0, clockwise over 104 deg, ending at (1.285, -4.113))", tol=0.05)
     doc("groove_floor_z", 22.5, "mm", f"{DOC_CHANGES} sec. 10 (NutV2 groove floor at z_B 22.5, latched)")
     doc("limb_width", 25.0, "mm", f"{DOC_TRANSLATION} (25mm Limb-1..4, stadium 25x5); 2026-11-29_baseline.json limb.base_width_mm", note="limb parts not changed in the CAD change log")
     doc("limb_thickness", 5.0, "mm", f"{DOC_TRANSLATION} (25mm Limb, stadium 25x5)")
-    doc("limbs_per_cam", 2, "", f"{DOC_TRANSLATION} (25mm Limb-1..4, two per cam); {E} limbs_in_box lists 4 limbs")
+    doc("limbs_per_cam", 2, "", f"{DOC_TRANSLATION} (25mm Limb-1..4, two per cam); {E_SRC} limbs_in_box lists 4 limbs")
     doc("limb_E", 40.0, "GPa", f"{DOC_TRANSLATION} (material 'GFRP UD glass-epoxy (bow limb)' EX 40 GPa, PX2 Materials.sldmat)", note="a material card, not a measurement")
     doc("primary_delta", 0.0, "mm", f"{DOC_TRANSLATION} (LoadPrimaryString^PX2 half-length 166.50 = the twin's zero; the CAD change log does not change the strings)")
     doc("secondary_delta", 0.0, "mm", f"{DOC_TRANSLATION} (LoadSecondaryString^PX2 165.02 = the twin's zero)")
@@ -283,7 +499,7 @@ class Row:
     twin: Any
     cad: Any
     unit: str
-    status: str          # match | drift | explained | pending | info
+    status: str          # match | drift | unread | explained | pending | info
     source: str
     kind: str = ""
     delta: Any = None
@@ -341,7 +557,8 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
     # ---- carriage ----
     "carriage.zR": Cad(["rear_slot_z"], _v("rear_slot_z")),
     "carriage.zF": Cad(["front_slot_z"], _v("front_slot_z")),
-    "carriage.dx": Cad(["front_pin_C"], _first("front_pin_C", 0)),
+    "carriage.dx": Cad(["carriage_dx"], _v("carriage_dx"),
+                       note="from the CAD pin positions and slot heights; the quoted C(20, 11) is a cad_crosscheck row"),
     "carriage.hx": Cad(["string_seat_C"], _first("string_seat_C", 0)),
     "carriage.zs": Cad(["string_seat_C", "rear_slot_z"], lambda R: R["string_seat_C"].value[1] + R["rear_slot_z"].value,
                        note="zs = rear-pin z + string seat z_C"),
@@ -381,13 +598,15 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
     "lever.pivot_B": Cad(["lever_pivot"], _v("lever_pivot")),
     "lever.crank_radius_mm": Cad(["crank_R"], _v("crank_R")),
     "lever.midarm_length_mm": Cad(["midarm_L"], _v("midarm_L")),
-    "lever.grip_radius_mm": Cad(["lever_reach"], _v("lever_reach"),
-                                note="farthest point of the lever from its pivot, the definition of the 2026-11-29 value 228.96 (grip point B(-1.24, -5.86))"),
+    "lever.grip_radius_mm": NotCad("pending", "where the hand acts on the lever. No CAD source defines a grip point: the 2026-11-29 value 228.96 is "
+                                   "the point B(-1.24, -5.86) (TRANSLATION_SHEET), which the CAD lever no longer reaches. Shown beside the lever's "
+                                   "farthest point, an upper bound only (derived:grip_radius_within_lever_reach). CAD-02.", cad_ref="lever_reach"),
     "lever.usable_angle_deg": NotCad("rule", "lever angle limit used by carriage_statics (handle clearance); a limit, not a CAD dimension", cad_ref="alpha_full_draw"),
     "lever.max_cad_angle_deg": NotCad("rule", "Gabriel's 135 deg maximum (CAD_CHANGES sec. 6); a limit, not a CAD dimension", cad_ref="alpha_rear_stop"),
     # ---- stow ----
     "stow.Rc_mm": Cad(["front_curve_R"], _v("front_curve_R")),
-    "stow.arc_deg": Cad(["front_curve_arc"], _v("front_curve_arc"), tol=ANG_TOL, unit="deg"),
+    "stow.arc_deg": Cad(["front_curve_arc"], _v("front_curve_arc"), tol=ANG_TOL, unit="deg",
+                        note="angle of the CAD front pin at stow about the CAD front-curve centre"),
     "stow.overshoot_zone_mm": NotCad("rule", "stowed-height rule zone (HANDOFF sec. 3.3, strict rule)"),
     "stow.zmax_mm": NotCad("rule", "stowed-height limit; refers to the plates' top / string underside", cad_ref="plates_top_z"),
     "stow.lever_tip_x_B": NotCad("rule", "lever-space rule for the front slot (HANDOFF sec. 3.3 req. 4); the CAD lever has since been cut to follow the plates (CAD_CHANGES sec. 5)", cad_ref="lever_tip_x"),
@@ -414,8 +633,8 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
     "latch.bolt_nock_tang_width_mm": NotCad("model", "bolt nock: there is no bolt part in the CAD (CAD_CHANGES sec. 10: the 2.5 x 12.0 flat-tang nock is not modelled)"),
     "latch.bolt_groove_floor_z_B": Cad(["groove_floor_z"], _v("groove_floor_z")),
     "latch.nut_yield_MPa": NotCad("material", "7075-T6 yield"),
-    "latch.nut_material_name": NotCad("material", "material name; CAD materials not read by any snapshot yet"),
-    "latch.sear_material_name": NotCad("material", "material name; CAD materials not read by any snapshot yet"),
+    "latch.nut_material_name": NotCad("pending", "the CAD assigns a material to NutV2; no snapshot exports part materials yet. CAD-02."),
+    "latch.sear_material_name": NotCad("pending", "the CAD assigns a material to Sear; no snapshot exports part materials yet. CAD-02."),
 }
 for _sec in ("limits", "solver"):
     for _k in DesignSpec.model_fields[_sec].annotation.model_fields:
@@ -524,9 +743,9 @@ def compare(design: DesignSpec, readings: dict[str, CadReading], cad_snapshot: C
                                 "pending" if spec.category == "pending" else "info",
                                 ref.source if ref else "", ref.kind if ref else "", None, spec.reason))
             continue
-        missing = [k for k in spec.keys if k not in readings]
-        if missing:
-            rows.append(Row(path, twin_raw, None, spec.unit, "pending", f"no reading for {missing}", "", None, spec.note))
+        un = _unread(path, twin_raw, spec.unit, spec.keys, readings, spec.note)
+        if un:
+            rows.append(un)
             continue
         cad_val = spec.get(readings)
         twin_val = spec.twin(twin_raw, design) if spec.twin else twin_raw
@@ -551,6 +770,16 @@ def compare(design: DesignSpec, readings: dict[str, CadReading], cad_snapshot: C
     return rows
 
 
+def _unread(field: str, twin: Any, unit: str, keys, R, note: str = "") -> Row | None:
+    """A row that needs CAD readings which are not there: status `unread`, counted like a drift."""
+    missing = [k for k in keys if k not in R]
+    if not missing:
+        return None
+    failed = getattr(R, "failed", {})
+    why = "; ".join(f"{k}: {failed.get(k, 'no reader produced it')}" for k in missing)
+    return Row(field, twin, None, unit, "unread", f"CAD value not read ({why})", "", None, note)
+
+
 def _row(field, twin, cad, unit, tol, source, kind, note="", explain_field=None):
     if _close(twin, cad, tol):
         return Row(field, twin, cad, unit, "match", source, kind, _delta(twin, cad), note)
@@ -561,28 +790,38 @@ def _row(field, twin, cad, unit, tol, source, kind, note="", explain_field=None)
 
 
 def _derived_rows(d: DesignSpec, R: dict[str, CadReading]) -> list[Row]:
-    """Consequences of the twin parameters compared with CAD-stated results (linkage angles, symmetry)."""
+    """Consequences of the twin parameters compared with CAD-stated results (linkage angles, symmetry, fits).
+
+    A row whose CAD readings are missing is emitted as `unread`; none is skipped silently.
+    """
     rows: list[Row] = []
-    lv = d.lever
+    lv, ps, cg, sw = d.lever, d.plates_sliders, d.carriage, d.stow
     P = tuple(lv.pivot_B)
-    kin = "alpha = acos((R^2 + d^2 - L^2) / (2 R d)), d = |S - P|, with the twin's R, L and pivot"
+
+    def add(field, keys, unit, make):
+        un = _unread(field, None, unit, keys, R)
+        rows.append(un if un else make())
+
+    kin = "alpha = acos((R^2 + d^2 - L^2) / (2 R d)), d = |S - P|, with the twin's R, L, pivot and rear-pin z"
     for key, x_key, x_fixed in (("alpha_stow", "stow_x_saved", None), ("alpha_catch", None, -35.21),
                                 ("alpha_full_draw", None, -180.8), ("alpha_rear_stop", "rear_stop_x", None)):
-        if key not in R:
-            continue
-        x_s = R[x_key].value if x_key else x_fixed
-        a = round(_alpha(lv.crank_radius_mm, lv.midarm_length_mm, P, x_s), 3)
-        rd = R[key]
-        tol = max(ANG_TOL, rd.tol or 0.0)
-        rows.append(_row(f"derived:{key}", a, rd.value, "deg", tol, rd.source, rd.kind,
-                         f"rear pin at x {x_s}; {kin}"))
-    if "crank_margin_stow" in R and "stow_x" in R:
+        def alpha_row(key=key, x_key=x_key, x_fixed=x_fixed):
+            x_s = R[x_key].value if x_key else x_fixed
+            a = round(_alpha(lv.crank_radius_mm, lv.midarm_length_mm, P, x_s, cg.zR), 3)
+            rd = R[key]
+            return _row(f"derived:{key}", a, rd.value, "deg", max(ANG_TOL, rd.tol or 0.0), rd.source, rd.kind,
+                        f"rear pin at x {x_s}; {kin}")
+        add(f"derived:{key}", [key] + ([x_key] if x_key else []), "deg", alpha_row)
+
+    def margin_row():
         m = round(lv.crank_radius_mm + lv.midarm_length_mm - abs(R["stow_x"].value - P[0]), 3)
         rd = R["crank_margin_stow"]
-        rows.append(_row("derived:crank_margin_stow", m, rd.value, "mm", max(LEN_TOL, rd.tol or 0), rd.source, rd.kind,
-                         "R + L - |S_stow - P|"))
+        return _row("derived:crank_margin_stow", m, rd.value, "mm", max(LEN_TOL, rd.tol or 0), rd.source, rd.kind,
+                    "R + L - |S_stow - P|")
+    add("derived:crank_margin_stow", ["crank_margin_stow", "stow_x"], "mm", margin_row)
+
     # Crank pin at stow: the twin's R, L and pivot with the CAD rear pin, against the CAD-00 crank pin position.
-    if "cad00_crank_pin_stow" in R and "cad00_rear_pin_stow" in R:
+    def crank_pin_row():
         S = R["cad00_rear_pin_stow"].value
 
         def crank_pin(Pv):
@@ -602,56 +841,112 @@ def _derived_rows(d: DesignSpec, R: dict[str, CadReading]) -> list[Row]:
         tol = round(LEN_TOL + spread, 4)
         cp = (round(cp[0], 4), round(cp[1], 4))
         rd = R["cad00_crank_pin_stow"]
-        rows.append(_row("derived:crank_pin_stow_B", cp, rd.value, "mm", tol, rd.source, rd.kind,
-                         f"P + R(cos, -sin) of alpha from the twin's R, L, pivot and the CAD rear pin {S}; "
-                         f"tol {tol} = {LEN_TOL} + pivot residual {FRAME_RESIDUAL} propagated"))
+        return _row("derived:crank_pin_stow_B", cp, rd.value, "mm", tol, rd.source, rd.kind,
+                    f"P + R(cos, -sin) of alpha from the twin's R, L, pivot and the CAD rear pin {S}; "
+                    f"tol {tol} = {LEN_TOL} + pivot residual {FRAME_RESIDUAL} propagated")
+    add("derived:crank_pin_stow_B", ["cad00_crank_pin_stow", "cad00_rear_pin_stow"], "mm", crank_pin_row)
+
     # -y midarm plate: the twin mirrors the +y plate about y = 0.
-    if "midarm_neg_band" in R:
-        ps = d.plates_sliders
+    def neg_band_row():
         twin_band = (round(-(ps.midarm_gap_half_mm + ps.t_midarm_mm), 6), round(-ps.midarm_gap_half_mm, 6))
         rd = R["midarm_neg_band"]
-        rows.append(_row("derived:midarm_neg_band_y", twin_band, rd.value, "mm", LEN_TOL, rd.source, rd.kind,
-                         "slider_beam loads the rear pin over the mirror of the +y midarm band; the CAD -y plate band differs"))
-    if "post_neg" in R:
+        return _row("derived:midarm_neg_band_y", twin_band, rd.value, "mm", LEN_TOL, rd.source, rd.kind,
+                    "slider_beam loads the rear pin over the mirror of the +y midarm band; the CAD -y plate band differs")
+    add("derived:midarm_neg_band_y", ["midarm_neg_band"], "mm", neg_band_row)
+
+    def post_neg_row():
         sp = d.limbs_strings.secondary_post_B
         rd = R["post_neg"]
-        rows.append(_row("derived:secondary_post_neg_B", (sp[0], -sp[1]), rd.value, "mm", LEN_TOL, rd.source, rd.kind,
-                         "draw_force models one side and assumes the -y post is the mirror of the +y post"))
-    if "carriage_gap" in R:
-        b = d.plates_sliders.plate_y_band
-        g = R["carriage_gap"].value
+        return _row("derived:secondary_post_neg_B", (sp[0], -sp[1]), rd.value, "mm", LEN_TOL, rd.source, rd.kind,
+                    "draw_force models one side and assumes the -y post is the mirror of the +y post")
+    add("derived:secondary_post_neg_B", ["post_neg"], "mm", post_neg_row)
+
+    def gap_row():
+        b = ps.plate_y_band
+        rd = R["carriage_gap"]
+        g = rd.value
         inside = b[0] >= g[0] - LEN_TOL and b[1] <= g[1] + LEN_TOL
-        rows.append(Row("derived:plate_y_band_in_liner_gap", tuple(b), g, "mm", "match" if inside else "drift",
-                        R["carriage_gap"].source, R["carriage_gap"].kind, None,
-                        "carriage plate band must lie between the liner faces; its exact y position is not in any snapshot"))
+        return Row("derived:plate_y_band_in_liner_gap", tuple(b), g, "mm", "match" if inside else "drift", rd.source, rd.kind,
+                   None, "carriage plate band must lie between the liner faces; its exact y position is not in any snapshot")
+    add("derived:plate_y_band_in_liner_gap", ["carriage_gap"], "mm", gap_row)
+
+    # The twin has one slot width; the CAD has two slots. The rear one is the field row, the front one is here.
+    def front_width_row():
+        rd = R["front_slot_width"]
+        return _row("derived:front_slot_width", ps.slot_width_mm, rd.value, "mm", LEN_TOL, rd.source, rd.kind,
+                    "the twin's single slot_width_mm against the front slot (the field row uses the rear slot)")
+    add("derived:front_slot_width", ["front_slot_width"], "mm", front_width_row)
+
+    # Outer wall of the stow curve as stow_kinematics computes it, against the CAD wall.
+    def outer_wall_row():
+        r_out = round(math.hypot(sw.Rc_mm, ps.slider_flat_mm / 2.0) + ps.slider_across_flats_mm / 2.0 + ps.slot_wall_clearance_mm, 4)
+        rd = R["front_curve_R_out"]
+        return _row("derived:front_curve_outer_wall_R", r_out, rd.value, "mm", LEN_TOL, rd.source, rd.kind,
+                    "sqrt(Rc^2 + (flat/2)^2) + across_flats/2 + wall clearance (stow_kinematics exact widening) "
+                    "with the twin's Rc, slider flat, across flats and clearance")
+    add("derived:front_curve_outer_wall_R", ["front_curve_R_out"], "mm", outer_wall_row)
+
+    def centre_z_row():
+        rd = R["front_curve_centre"]
+        return _row("derived:front_curve_centre_z", round(cg.zF - sw.Rc_mm, 6), rd.value[1], "mm", LEN_TOL, rd.source, rd.kind,
+                    "stow_kinematics puts the arc centre at z = zF - Rc")
+    add("derived:front_curve_centre_z", ["front_curve_centre"], "mm", centre_z_row)
+
+    # The crank pin is a press fit in PlateArm: the bore it sits in must have the dowel's diameter.
+    def bore_row():
+        rd = R["crank_bore_d"]
+        return _row("derived:crank_pin_bore_d", ps.dowel_d_mm, rd.value, "mm", LEN_TOL, rd.source, rd.kind,
+                    "the twin's dowel diameter against the PlateArm bore that holds the crank pin")
+    add("derived:crank_pin_bore_d", ["crank_bore_d"], "mm", bore_row)
+
+    # The hand cannot act farther from the pivot than the lever reaches. A bound, not a value for the grip radius.
+    def grip_row():
+        rd = R["lever_reach"]
+        ok = lv.grip_radius_mm <= rd.value + LEN_TOL
+        return Row("derived:grip_radius_within_lever_reach", lv.grip_radius_mm, rd.value, "mm", "match" if ok else "drift",
+                   rd.source, rd.kind, _delta(lv.grip_radius_mm, rd.value),
+                   "grip radius must not exceed the farthest point of the CAD lever from its pivot (upper bound; "
+                   "the true grip point is not defined in the CAD, see lever.grip_radius_mm)")
+    add("derived:grip_radius_within_lever_reach", ["lever_reach"], "mm", grip_row)
     return rows
 
 
-CROSS_CHECKS = (  # (name, envelope reading, CAD-00 reading): two independent reads of the same CAD value
-    ("crank_R", "crank_R", "cad00_crank_R"),
-    ("midarm_L", "midarm_L", "cad00_midarm_L"),
-    ("alpha_stow", "alpha_stow", "cad00_alpha_stow"),
-    ("rear_pin_stow_x", "stow_x_saved", "cad00_rear_pin_stow"),
-    ("lever_pivot", "lever_pivot", "cad00_lever_pivot"),
+# (name, reading A, reading B, index into B or None, note): two independent sources for the same CAD value.
+_ENV_VS_CAD00 = "envelope snapshot (left) vs CAD-00 position record (right); not a twin value"
+CROSS_CHECKS = (
+    ("crank_R", "crank_R", "cad00_crank_R", None, _ENV_VS_CAD00),
+    ("midarm_L", "midarm_L", "cad00_midarm_L", None, _ENV_VS_CAD00),
+    ("alpha_stow", "alpha_stow", "cad00_alpha_stow", None, _ENV_VS_CAD00),
+    ("rear_pin_stow_x", "stow_x_saved", "cad00_rear_pin_stow", 0, _ENV_VS_CAD00),
+    ("lever_pivot", "lever_pivot", "cad00_lever_pivot", None, _ENV_VS_CAD00),
+    ("front_curve_R", "front_curve_R", "front_curve_R_pin", None,
+     "stow radius from the slot walls (left) vs distance of the CAD-00 front pin from the curve centre (right); not a twin value"),
+    ("front_curve_arc", "front_curve_arc", "front_curve_arc_doc", None,
+     "arc angle from the CAD-00 front pin (left) vs the change log (right); not a twin value"),
+    ("carriage_dx", "carriage_dx", "front_pin_C", 0,
+     "pin offset from the CAD-00 pins and slot heights (left) vs the change log's C(20, 11) (right); not a twin value"),
 )
 
 
 def _cross_check_rows(R: dict[str, CadReading]) -> list[Row]:
-    """CAD against CAD: the envelope snapshot and the CAD-00 position record must agree.
+    """CAD against CAD: two independent sources of the same value must agree.
 
-    Here ``twin`` holds the envelope value and ``cad`` the CAD-00 value. A disagreement is a drift:
-    one of the two CAD reads is wrong, or the CAD changed between them.
+    Here ``twin`` holds the first source and ``cad`` the second. A disagreement is a drift:
+    one of the two is wrong, or the CAD changed between them.
     """
     rows = []
-    for name, a_key, b_key in CROSS_CHECKS:
-        if a_key not in R or b_key not in R:
+    for name, a_key, b_key, idx, note in CROSS_CHECKS:
+        field = f"cad_crosscheck:{name}"
+        un = _unread(field, None, "", [a_key, b_key], R, note)
+        if un:
+            rows.append(un)
             continue
         a, b = R[a_key], R[b_key]
-        bv = b.value[0] if name == "rear_pin_stow_x" else b.value
+        bv = b.value[idx] if idx is not None else b.value
         tol = max(ANG_TOL if a.unit == "deg" else LEN_TOL, a.tol or 0.0, b.tol or 0.0)
         status = "match" if _close(a.value, bv, tol) else "drift"
-        rows.append(Row(f"cad_crosscheck:{name}", a.value, bv, a.unit, status, f"{a.source} vs {b.source}", "snapshot",
-                        _delta(a.value, bv), "envelope snapshot (left) vs CAD-00 position record (right); not a twin value"))
+        rows.append(Row(field, a.value, bv, a.unit, status, f"{a.source} vs {b.source}",
+                        "/".join(sorted({a.kind, b.kind})), _delta(a.value, bv), note))
     return rows
 
 
@@ -665,10 +960,13 @@ def _snapshot_rows(cad: CadSnapshot, R: dict[str, CadReading]) -> list[Row]:
         ("secondary_post_B", cad.secondary_post_B, "post_pos"),
     ]
     for name, twin, key in pairs:
-        if key in R:
-            rd = R[key]
-            rows.append(_row(f"cad_snapshot:{name}", tuple(round(float(v), 4) for v in twin), rd.value, "mm", LEN_TOL,
-                             rd.source, rd.kind, f"CadSnapshot {cad.version}"))
+        tv = tuple(round(float(v), 4) for v in twin)
+        un = _unread(f"cad_snapshot:{name}", tv, "mm", [key], R, f"CadSnapshot {cad.version}")
+        if un:
+            rows.append(un)
+            continue
+        rd = R[key]
+        rows.append(_row(f"cad_snapshot:{name}", tv, rd.value, "mm", LEN_TOL, rd.source, rd.kind, f"CadSnapshot {cad.version}"))
     return rows
 
 
