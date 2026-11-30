@@ -1,0 +1,19 @@
+{
+ "task": "CAD-00",
+ "state": "doing",
+ "audits": 0,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-11-30T21:11:19+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "CAD",
+   "note": ""
+  }
+ ],
+ "branch": "task/CAD-00",
+ "by": "CAD",
+ "time": "2026-11-30T21:11:19+01:00",
+ "note": ""
+}
