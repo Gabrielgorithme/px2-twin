@@ -1,0 +1,27 @@
+{
+ "pc": "MSI",
+ "time": "2026-11-30T21:06:14+01:00",
+ "epoch": 1796069174.1917267,
+ "disk_free_gb": 222.0,
+ "loops": {
+  "AUD-M": {
+   "alive": true,
+   "phase": null,
+   "task": null,
+   "heartbeat_age_s": null
+  },
+  "CAD": {
+   "alive": true,
+   "phase": null,
+   "task": null,
+   "heartbeat_age_s": null
+  },
+  "SUP": {
+   "alive": true,
+   "phase": null,
+   "task": null,
+   "heartbeat_age_s": null
+  }
+ },
+ "note": ""
+}
