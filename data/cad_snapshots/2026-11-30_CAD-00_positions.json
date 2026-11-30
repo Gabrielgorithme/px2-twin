@@ -1,0 +1,9931 @@
+{
+ "version": "2026-11-30_CAD-00_positions",
+ "provenance": "measured from CAD (read-only SolidWorks API read, no rebuild, no save); not a physical measurement",
+ "source": {
+  "assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+  "file_mtime": "2026-11-30T07:04:33",
+  "backup_zip": "C:\\PX2work\\run\\CAD.scratch\\PX2_backup_2026-11-30_CAD-00_SW.zip",
+  "backup_sha256": "3c47140e7af16f58ce83e50ba00f46602e8706dc32173fe8b4dc4f208c8875e1",
+  "backup_files": 157,
+  "read_by": "CAD lane, task CAD-00, 2026-11-30"
+ },
+ "units": "mm, rotation matrices dimensionless",
+ "transform_convention": "SolidWorks IMathTransform: world_point = p_part . R (row vector, R rows = R_rowvec[0:3],[3:6],[6:9]) + T_mm",
+ "frame_check": {
+  "claim": "PX2 world in the Load configuration = frame B",
+  "result": "holds: four \u00d83 pivot holes within 0.0035 mm of the B landmarks (residual is the 2-decimal rounding of x = -x.x867)",
+  "landmarks_Load": {
+   "nut pivot": {
+    "component": "A. Slider-1/NutV2-1",
+    "expected_B": [
+     -185.99,
+     16.0
+    ],
+    "cad_axis_xz": [
+     -185.9867,
+     16.0
+    ],
+    "hole_dia": 3.0,
+    "residual_mm": 0.0033
+   },
+   "trigger pivot": {
+    "component": "A. Slider-1/TriggerLeft-1",
+    "expected_B": [
+     -215.89,
+     6.0
+    ],
+    "cad_axis_xz": [
+     -215.8867,
+     6.0
+    ],
+    "hole_dia": 3.0,
+    "residual_mm": 0.0033
+   },
+   "sear pivot": {
+    "component": "A. Slider-1/Sear-1",
+    "expected_B": [
+     -195.09,
+     14.31
+    ],
+    "cad_axis_xz": [
+     -195.0898,
+     14.3135
+    ],
+    "hole_dia": 3.0,
+    "residual_mm": 0.0035
+   },
+   "lever pivot": {
+    "component": "A. Arm-1/PlateArm-1",
+    "expected_B": [
+     -229.89,
+     6.0
+    ],
+    "cad_axis_xz": [
+     -229.8867,
+     6.0
+    ],
+    "hole_dia": 3.05,
+    "residual_mm": 0.0033
+   }
+  }
+ },
+ "load_saved_pose": {
+  "note": "Load is the configuration saved as active. Opening it is deterministic: two opens gave identical transforms (max |dT| 0, |dR| 0) and the document is not dirty after open. The saved Load pose has the mechanism STOWED (string parts are the Load ones, carriage and lever are not at full draw).",
+  "rear_pin_B_xz": [
+   -19.1777,
+   6.0
+  ],
+  "front_pin_B_xz": [
+   1.2853,
+   -4.1127
+  ],
+  "crank_pin_B_xz": [
+   -144.1332,
+   -4.5493
+  ],
+  "lever_pivot_B_xz": [
+   -229.8867,
+   6.0
+  ],
+  "crank_R_mm": 86.4,
+  "midarm_L_mm": 125.4,
+  "crank_alpha_deg": 7.013,
+  "components": {
+   "MirrorA. Cam-3": {
+    "file": "Assemblies\\MirrorA. Cam.SLDASM",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.906307787,
+     -0.4226182617,
+     -1.5743e-06,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07,
+     1.7371e-06,
+     0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -69.2591,
+     -47.31742,
+     23.27895
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLimbClamp-1": {
+    "file": "Components\\MirrorLimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.906307787,
+     -0.4226182617,
+     -1.5743e-06,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07,
+     1.7371e-06,
+     0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -63.47135,
+     -36.06735,
+     42.37896
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4x12-1": {
+    "file": "Fasteners\\M4\\MirrorM4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.613158452,
+     -0.2859210783,
+     -0.7364006041,
+     -0.6674058117,
+     -0.3112158931,
+     0.6765457489,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -63.50435,
+     -45.46144,
+     58.50028
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLeftCam-1": {
+    "file": "Components\\MirrorLeftCam.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.175003241,
+     -0.9845678573,
+     3.04e-07,
+     -0.9845678573,
+     -0.175003241,
+     -1.7103e-06,
+     1.7371e-06,
+     0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -69.2591,
+     -47.31742,
+     23.27895
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Nut-2": {
+    "file": "Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.7685942475,
+     -0.3584018129,
+     -0.5299160529,
+     0.4802673084,
+     0.2239516369,
+     -0.8480501028,
+     0.4226182617,
+     -0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -80.77215,
+     -36.82495,
+     58.50025
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-1": {
+    "file": "Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.6961845221,
+     -0.3246366928,
+     -0.6402641087,
+     -0.5802765858,
+     -0.2705867936,
+     0.7681548484,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -60.95255,
+     -49.73326,
+     31.87897
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Nut-1": {
+    "file": "Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.7685942475,
+     -0.3584018129,
+     -0.5299160529,
+     0.4802673084,
+     0.2239516369,
+     -0.8480501028,
+     0.4226182617,
+     -0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -69.89645,
+     -31.75353,
+     58.50027
+    ]
+   },
+   "MirrorA. Cam-3/MirrorExtLimbClamp-1": {
+    "file": "Components\\MirrorExtLimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.906307787,
+     -0.4226182617,
+     -1.5743e-06,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07,
+     1.7371e-06,
+     0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -68.09691,
+     -49.80976,
+     31.87895
+    ]
+   },
+   "MirrorA. Cam-3/Mirror6X25-1": {
+    "file": "Bearings\\Mirror6X25.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.906307787,
+     -0.4226182617,
+     -1.5743e-06,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07,
+     1.7371e-06,
+     0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -69.2591,
+     -47.31742,
+     23.27895
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Washer-1": {
+    "file": "Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8386019887,
+     -0.3910468366,
+     -0.3792480404,
+     0.3437157393,
+     0.160276532,
+     -0.9252950469,
+     0.4226182617,
+     -0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -69.15687,
+     -33.33957,
+     58.50027
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-1": {
+    "file": "Components\\MirrorLimbClampSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.7371e-06,
+     0.0,
+     -1.0,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07,
+     0.906307787,
+     0.4226182617,
+     1.5743e-06
+    ],
+    "T_mm": [
+     -72.53445,
+     -40.29353,
+     57.50027
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4x12-2": {
+    "file": "Fasteners\\M4\\MirrorM4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.613158452,
+     -0.2859210783,
+     -0.7364006041,
+     -0.6674058117,
+     -0.3112158931,
+     0.6765457489,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -74.38004,
+     -50.53286,
+     58.50026
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Washer-2": {
+    "file": "Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8386019887,
+     -0.3910468366,
+     -0.3792480404,
+     0.3437157393,
+     0.160276532,
+     -0.9252950469,
+     0.4226182617,
+     -0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -80.03256,
+     -38.41099,
+     58.50025
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Nut-4": {
+    "file": "Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.7685960886,
+     -0.3584018129,
+     0.5299133827,
+     0.4802643621,
+     0.2239516369,
+     0.8480517713,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -69.89633,
+     -31.75353,
+     -11.94237
+    ]
+   },
+   "MirrorA. Cam-3/MirrorExtLimbClamp-2": {
+    "file": "Components\\MirrorExtLimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.906307787,
+     -0.4226182617,
+     -1.5743e-06,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07,
+     1.7371e-06,
+     0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -68.09689,
+     -49.80976,
+     14.67895
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-2": {
+    "file": "Components\\MirrorLimbClampSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.7371e-06,
+     -0.0,
+     1.0,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07,
+     -0.906307787,
+     -0.4226182617,
+     -1.5743e-06
+    ],
+    "T_mm": [
+     -72.53433,
+     -40.29353,
+     -10.94237
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Nut-3": {
+    "file": "Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.7685960886,
+     -0.3584018129,
+     0.5299133827,
+     0.4802643621,
+     0.2239516369,
+     0.8480517713,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -80.77202,
+     -36.82495,
+     -11.94239
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLimbClamp-2": {
+    "file": "Components\\MirrorLimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.906307787,
+     0.4226182617,
+     1.5743e-06,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07,
+     -1.7371e-06,
+     -0.0,
+     1.0
+    ],
+    "T_mm": [
+     -81.59744,
+     -44.51971,
+     4.17893
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-2": {
+    "file": "Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.6961845221,
+     -0.3246366928,
+     -0.6402641087,
+     -0.5802765858,
+     -0.2705867936,
+     0.7681548484,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -72.73455,
+     -55.22729,
+     31.87895
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-4": {
+    "file": "Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6961867465,
+     0.3246366928,
+     -0.64026169,
+     -0.5802739171,
+     -0.2705867936,
+     -0.7681568644,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -60.95252,
+     -49.73326,
+     14.67897
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4x12-3": {
+    "file": "Fasteners\\M4\\MirrorM4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6131610104,
+     0.2859210783,
+     -0.7363984738,
+     -0.6674034613,
+     -0.3112158931,
+     -0.6765480676,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -63.50423,
+     -45.46144,
+     -11.94236
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-3": {
+    "file": "Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6961867465,
+     0.3246366928,
+     -0.64026169,
+     -0.5802739171,
+     -0.2705867936,
+     -0.7681568644,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -72.73452,
+     -55.22729,
+     14.67895
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4x12-4": {
+    "file": "Fasteners\\M4\\MirrorM4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6131610104,
+     0.2859210783,
+     -0.7363984738,
+     -0.6674034613,
+     -0.3112158931,
+     -0.6765480676,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -74.37992,
+     -50.53286,
+     -11.94238
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Washer-3": {
+    "file": "Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8386033062,
+     -0.3910468366,
+     0.379245127,
+     0.3437125247,
+     0.160276532,
+     0.925296241,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -69.15675,
+     -33.33957,
+     -11.94237
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Washer-4": {
+    "file": "Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8386033062,
+     -0.3910468366,
+     0.379245127,
+     0.3437125247,
+     0.160276532,
+     0.925296241,
+     -0.4226182617,
+     0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -80.03244,
+     -38.41099,
+     -11.94239
+    ]
+   },
+   "A. Arm-1": {
+    "file": "Assemblies\\A. Arm.SLDASM",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9925180246,
+     -0.0,
+     -0.1220982017,
+     0.0,
+     1.0,
+     -0.0,
+     0.1220982017,
+     0.0,
+     0.9925180246
+    ],
+    "T_mm": [
+     -229.88673,
+     -0.0,
+     6.0
+    ]
+   },
+   "A. Arm-1/PlateArm_ M-1": {
+    "file": "Components\\PlateArm_ M.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9925180246,
+     -0.0,
+     -0.1220982017,
+     0.1220982017,
+     0.0,
+     0.9925180246,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -119.22097,
+     -8.5,
+     -7.61395
+    ]
+   },
+   "A. Arm-1/3x33 Dowel-1": {
+    "file": "Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.4593090136,
+     -0.0,
+     0.8882765504,
+     0.8882765504,
+     -0.0,
+     -0.4593090136,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "T_mm": [
+     -229.88673,
+     17.9,
+     6.0
+    ]
+   },
+   "A. Arm-1/PlateArm-1": {
+    "file": "Components\\PlateArm.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9925180246,
+     -0.0,
+     -0.1220982017,
+     0.1220982017,
+     0.0,
+     0.9925180246,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -119.22097,
+     6.5,
+     -7.61395
+    ]
+   },
+   "A. Arm-1/ArmSpacer-1": {
+    "file": "Components\\ArmSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9925180246,
+     -0.0,
+     -0.1220982017,
+     0.1220982017,
+     0.0,
+     0.9925180246,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -125.40825,
+     14.89285,
+     22.86511
+    ]
+   },
+   "A. Arm-1/PlateMidarmV2-2": {
+    "file": "Components\\PlateMidarmV2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9935993957,
+     0.0,
+     -0.1129612362,
+     0.1129612362,
+     -0.0,
+     -0.9935993957,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -74.1326,
+     6.0,
+     3.23014
+    ]
+   },
+   "A. Arm-1/PlateMidarmV2_M-1": {
+    "file": "Components\\PlateMidarmV2_M.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9935993957,
+     0.0,
+     -0.1129612362,
+     0.1129612362,
+     -0.0,
+     -0.9935993957,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -42.13923,
+     13.51828,
+     -51.67489
+    ]
+   },
+   "A. Arm-1/M3x8-2": {
+    "file": "Fasteners\\M3\\M3x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8853824555,
+     0.0,
+     0.4648633212,
+     -0.4648633212,
+     0.0,
+     -0.8853824555,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -112.03907,
+     -5.95,
+     -3.66391
+    ]
+   },
+   "A. Arm-1/M3x8-1": {
+    "file": "Fasteners\\M3\\M3x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8853824555,
+     0.0,
+     0.4648633212,
+     -0.4648633212,
+     0.0,
+     -0.8853824555,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -58.78034,
+     -5.95,
+     -17.1662
+    ]
+   },
+   "A. Arm-1/3x27 Dowel-1": {
+    "file": "Fasteners\\3mm\\3x27 Dowel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9999993354,
+     0.0,
+     0.0011529421,
+     -0.0011529421,
+     0.0,
+     -0.9999993354,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -144.13318,
+     -14.5,
+     -4.54928
+    ]
+   },
+   "A. Arm-1/M3x25-1": {
+    "file": "Fasteners\\M3\\M3x25.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.4869605685,
+     0.0,
+     -0.8734239547,
+     0.8734239547,
+     -0.0,
+     0.4869605685,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -8.70141,
+     -14.0,
+     -6.75678
+    ]
+   },
+   "A. Arm-1/M3x25-2": {
+    "file": "Fasteners\\M3\\M3x25.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8853824555,
+     0.0,
+     0.4648633212,
+     -0.4648633212,
+     0.0,
+     -0.8853824555,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -14.90308,
+     -14.0,
+     -6.79989
+    ]
+   },
+   "A. Cam-1": {
+    "file": "Assemblies\\A. Cam.SLDASM",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.906307787,
+     0.4226182617,
+     -1.5743e-06,
+     -0.4226182617,
+     -0.906307787,
+     -7.341e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -69.2591,
+     47.31742,
+     23.27895
+    ]
+   },
+   "A. Cam-1/M4 Nut-2": {
+    "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.7685942475,
+     0.3584018129,
+     -0.5299160529,
+     0.4802673084,
+     -0.2239516369,
+     -0.8480501028,
+     -0.4226182617,
+     -0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -80.77215,
+     36.82495,
+     58.50025
+    ]
+   },
+   "A. Cam-1/LimbClampSpacer-2": {
+    "file": "Components\\LimbClampSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.7371e-06,
+     0.0,
+     1.0,
+     -0.4226182617,
+     -0.906307787,
+     -7.341e-07,
+     0.906307787,
+     -0.4226182617,
+     1.5743e-06
+    ],
+    "T_mm": [
+     -72.53433,
+     40.29353,
+     -10.94237
+    ]
+   },
+   "A. Cam-1/LimbClamp-2": {
+    "file": "Components\\LimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.906307787,
+     -0.4226182617,
+     1.5743e-06,
+     -0.4226182617,
+     -0.906307787,
+     -7.341e-07,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -81.59744,
+     44.51971,
+     4.17893
+    ]
+   },
+   "A. Cam-1/M3x8 Countersunk-2": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.6961845221,
+     0.3246366928,
+     -0.6402641087,
+     -0.5802765858,
+     0.2705867936,
+     0.7681548484,
+     0.4226182617,
+     0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -72.73455,
+     55.22729,
+     31.87895
+    ]
+   },
+   "A. Cam-1/M3x8 Countersunk-3": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6961867465,
+     -0.3246366928,
+     -0.64026169,
+     -0.5802739171,
+     0.2705867936,
+     -0.7681568644,
+     0.4226182617,
+     0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -72.73452,
+     55.22729,
+     14.67895
+    ]
+   },
+   "A. Cam-1/M3x8 Countersunk-4": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6961867465,
+     -0.3246366928,
+     -0.64026169,
+     -0.5802739171,
+     0.2705867936,
+     -0.7681568644,
+     0.4226182617,
+     0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -60.95252,
+     49.73326,
+     14.67897
+    ]
+   },
+   "A. Cam-1/M4x12-3": {
+    "file": "Fasteners\\M4\\M4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6131610104,
+     -0.2859210783,
+     -0.7363984738,
+     -0.6674034613,
+     0.3112158931,
+     -0.6765480676,
+     0.4226182617,
+     0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -63.50423,
+     45.46144,
+     -11.94236
+    ]
+   },
+   "A. Cam-1/M4x12-4": {
+    "file": "Fasteners\\M4\\M4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6131610104,
+     -0.2859210783,
+     -0.7363984738,
+     -0.6674034613,
+     0.3112158931,
+     -0.6765480676,
+     0.4226182617,
+     0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -74.37992,
+     50.53286,
+     -11.94238
+    ]
+   },
+   "A. Cam-1/M4 Washer-2": {
+    "file": "Fasteners\\M4\\M4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8386019887,
+     0.3910468366,
+     -0.3792480404,
+     0.3437157393,
+     -0.160276532,
+     -0.9252950469,
+     -0.4226182617,
+     -0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -80.03256,
+     38.41099,
+     58.50025
+    ]
+   },
+   "A. Cam-1/M4x12-2": {
+    "file": "Fasteners\\M4\\M4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.613158452,
+     0.2859210783,
+     -0.7364006041,
+     -0.6674058117,
+     0.3112158931,
+     0.6765457489,
+     0.4226182617,
+     0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -74.38004,
+     50.53286,
+     58.50026
+    ]
+   },
+   "A. Cam-1/M4 Nut-3": {
+    "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.7685960886,
+     0.3584018129,
+     0.5299133827,
+     0.4802643621,
+     -0.2239516369,
+     0.8480517713,
+     0.4226182617,
+     0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -80.77202,
+     36.82495,
+     -11.94239
+    ]
+   },
+   "A. Cam-1/M4 Washer-4": {
+    "file": "Fasteners\\M4\\M4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8386033062,
+     0.3910468366,
+     0.379245127,
+     0.3437125247,
+     -0.160276532,
+     0.925296241,
+     0.4226182617,
+     0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -80.03244,
+     38.41099,
+     -11.94239
+    ]
+   },
+   "A. Cam-1/M4 Washer-3": {
+    "file": "Fasteners\\M4\\M4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8386033062,
+     0.3910468366,
+     0.379245127,
+     0.3437125247,
+     -0.160276532,
+     0.925296241,
+     0.4226182617,
+     0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -69.15675,
+     33.33957,
+     -11.94237
+    ]
+   },
+   "A. Cam-1/ExtLimbClamp-2": {
+    "file": "Components\\ExtLimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.906307787,
+     0.4226182617,
+     -1.5743e-06,
+     -0.4226182617,
+     -0.906307787,
+     -7.341e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -68.09689,
+     49.80976,
+     14.67895
+    ]
+   },
+   "A. Cam-1/M4 Nut-4": {
+    "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.7685960886,
+     0.3584018129,
+     0.5299133827,
+     0.4802643621,
+     -0.2239516369,
+     0.8480517713,
+     0.4226182617,
+     0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -69.89633,
+     31.75353,
+     -11.94237
+    ]
+   },
+   "A. Cam-1/LimbClamp-1": {
+    "file": "Components\\LimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.906307787,
+     0.4226182617,
+     -1.5743e-06,
+     -0.4226182617,
+     -0.906307787,
+     -7.341e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -63.47135,
+     36.06735,
+     42.37896
+    ]
+   },
+   "A. Cam-1/LeftCam-1": {
+    "file": "Components\\LeftCam.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.175003241,
+     0.9845678573,
+     3.04e-07,
+     -0.9845678573,
+     0.175003241,
+     -1.7103e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -69.2591,
+     47.31742,
+     23.27895
+    ]
+   },
+   "A. Cam-1/M4x12-1": {
+    "file": "Fasteners\\M4\\M4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.613158452,
+     0.2859210783,
+     -0.7364006041,
+     -0.6674058117,
+     0.3112158931,
+     0.6765457489,
+     0.4226182617,
+     0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -63.50435,
+     45.46144,
+     58.50028
+    ]
+   },
+   "A. Cam-1/6X25-1": {
+    "file": "Bearings\\6X25.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.906307787,
+     0.4226182617,
+     -1.5743e-06,
+     -0.4226182617,
+     -0.906307787,
+     -7.341e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -69.2591,
+     47.31742,
+     23.27895
+    ]
+   },
+   "A. Cam-1/M4 Washer-1": {
+    "file": "Fasteners\\M4\\M4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8386019887,
+     0.3910468366,
+     -0.3792480404,
+     0.3437157393,
+     -0.160276532,
+     -0.9252950469,
+     -0.4226182617,
+     -0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -69.15687,
+     33.33957,
+     58.50027
+    ]
+   },
+   "A. Cam-1/ExtLimbClamp-1": {
+    "file": "Components\\ExtLimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.906307787,
+     0.4226182617,
+     -1.5743e-06,
+     -0.4226182617,
+     -0.906307787,
+     -7.341e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -68.09691,
+     49.80976,
+     31.87895
+    ]
+   },
+   "A. Cam-1/M4 Nut-1": {
+    "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.7685942475,
+     0.3584018129,
+     -0.5299160529,
+     0.4802673084,
+     -0.2239516369,
+     -0.8480501028,
+     -0.4226182617,
+     -0.906307787,
+     -7.341e-07
+    ],
+    "T_mm": [
+     -69.89645,
+     31.75353,
+     58.50027
+    ]
+   },
+   "A. Cam-1/LimbClampSpacer-1": {
+    "file": "Components\\LimbClampSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.7371e-06,
+     -0.0,
+     -1.0,
+     -0.4226182617,
+     -0.906307787,
+     -7.341e-07,
+     -0.906307787,
+     0.4226182617,
+     -1.5743e-06
+    ],
+    "T_mm": [
+     -72.53445,
+     40.29353,
+     57.50027
+    ]
+   },
+   "A. Cam-1/M3x8 Countersunk-1": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.6961845221,
+     0.3246366928,
+     -0.6402641087,
+     -0.5802765858,
+     0.2705867936,
+     0.7681548484,
+     0.4226182617,
+     0.906307787,
+     7.341e-07
+    ],
+    "T_mm": [
+     -60.95255,
+     49.73326,
+     31.87897
+    ]
+   },
+   "LoadSecondaryString^PX2-1": {
+    "file": "C:\\Users\\gabri\\AppData\\Local\\Temp\\swx21576\\VC~~\\PX2\\LoadSecondaryString^PX2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": true,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "LoadPrimaryString^PX2-1": {
+    "file": "C:\\Users\\gabri\\AppData\\Local\\Temp\\swx21576\\VC~~\\PX2\\LoadPrimaryString^PX2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": true,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "PreloadPrimaryString^PX2-1": {
+    "file": "C:\\Users\\gabri\\AppData\\Local\\Temp\\swx21576\\VC~~\\PX2\\PreloadPrimaryString^PX2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": true,
+    "virtual": true,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "A. Slider-1": {
+    "file": "Assemblies\\A. Slider.SLDASM",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2": {
+    "file": "Components\\MirrorSliderBody_MidPlateV2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     -7.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/SliderBody_MidPlate2-2": {
+    "file": "Components\\SliderBody_MidPlate2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     -7.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2": {
+    "file": "Bearings\\Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "T_mm": [
+     -7.11049,
+     -3.5,
+     7.9264
+    ]
+   },
+   "A. Slider-1/4.3x0 Oblong Slider-3": {
+    "file": "Bearings\\4.3x0 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -19.17769,
+     -3.5,
+     6.0
+    ]
+   },
+   "A. Slider-1/2x2 Oblong Slider-3": {
+    "file": "Bearings\\2x2 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9702957263,
+     0.0,
+     -0.2419218956,
+     -0.2419218956,
+     -0.0,
+     -0.9702957263,
+     -0.0,
+     1.0,
+     0.0
+    ],
+    "T_mm": [
+     1.28529,
+     -12.5,
+     -4.11267
+    ]
+   },
+   "A. Slider-1/2x2 Oblong Slider-4": {
+    "file": "Bearings\\2x2 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     -0.0,
+     -1.0,
+     -1.0,
+     -0.0,
+     0.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -19.17769,
+     -12.5,
+     6.0
+    ]
+   },
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2": {
+    "file": "Components\\MirrorSliderBody_OutPlateV2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     -12.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/FrontSpacer-2": {
+    "file": "Components\\FrontSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     -1.0,
+     1.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     -7.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/IgliCoating-4": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     -1.0,
+     1.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     -7.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/M3x35-23-2": {
+    "file": "Fasteners\\M3\\M3x35-23.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.5291659853,
+     -0.0,
+     -0.8485183322,
+     -0.8485183322,
+     0.0,
+     0.5291659853,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -195.08975,
+     15.4,
+     14.31346
+    ]
+   },
+   "A. Slider-1/IgliCoating-2": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -0.0,
+     -1.0,
+     -1.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     58.04727,
+     7.5,
+     0.0
+    ]
+   },
+   "A. Slider-1/M3x35-23-3": {
+    "file": "Fasteners\\M3\\M3x35-23.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.5291659853,
+     -0.0,
+     -0.8485183322,
+     -0.8485183322,
+     0.0,
+     0.5291659853,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -215.88673,
+     15.4,
+     6.0
+    ]
+   },
+   "A. Slider-1/IgliCoating-3": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     -1.0,
+     -1.0,
+     0.0,
+     -0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "T_mm": [
+     58.04727,
+     -10.5,
+     0.0
+    ]
+   },
+   "A. Slider-1/FrontSpacer-1": {
+    "file": "Components\\FrontSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     10.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/3x33 Dowel-1": {
+    "file": "Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.4058550536,
+     -0.0,
+     0.9139374571,
+     0.9139374571,
+     0.0,
+     -0.4058550536,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "T_mm": [
+     1.28529,
+     15.5,
+     -4.11267
+    ]
+   },
+   "A. Slider-1/SliderBody_MidPlateV2-1": {
+    "file": "Components\\SliderBody_MidPlateV2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     7.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/SliderBody_OutPlateV2-1": {
+    "file": "Components\\SliderBody_OutPlateV2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     12.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/M3x25-2": {
+    "file": "Fasteners\\M3\\M3x25.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9971761504,
+     -0.0,
+     0.0750981036,
+     0.0750981036,
+     0.0,
+     -0.9971761504,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "T_mm": [
+     9.50027,
+     15.5,
+     1.0
+    ]
+   },
+   "A. Slider-1/SliderBody_MidPlate2-1": {
+    "file": "Components\\SliderBody_MidPlate2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     -0.0,
+     -1.0,
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     10.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/BoltGuide-1": {
+    "file": "Components\\BoltGuide.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9999948939,
+     0.0,
+     0.0031956584,
+     -0.0,
+     1.0,
+     0.0,
+     -0.0031956584,
+     -0.0,
+     0.9999948939
+    ],
+    "T_mm": [
+     -173.10104,
+     0.0,
+     23.06082
+    ]
+   },
+   "A. Slider-1/2x2 Oblong Slider-1": {
+    "file": "Bearings\\2x2 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9702957263,
+     0.0,
+     0.2419218956,
+     -0.2419218956,
+     0.0,
+     -0.9702957263,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     1.28529,
+     12.5,
+     -4.11267
+    ]
+   },
+   "A. Slider-1/2x2 Oblong Slider-2": {
+    "file": "Bearings\\2x2 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -0.0,
+     1.0,
+     -1.0,
+     0.0,
+     0.0,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -19.17769,
+     12.5,
+     6.0
+    ]
+   },
+   "A. Slider-1/PlateSliderV3-4": {
+    "file": "Components\\PlateSliderV3.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9874961461,
+     -0.0,
+     -0.1576431459,
+     0.1576431459,
+     -0.0,
+     -0.9874961461,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -13.14409,
+     10.0,
+     6.9632
+    ]
+   },
+   "A. Slider-1/3x33 Dowel-2": {
+    "file": "Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     -0.0,
+     -0.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -19.17769,
+     15.5,
+     6.0
+    ]
+   },
+   "A. Slider-1/FrontLock-1": {
+    "file": "Components\\FrontLock.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     3.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/2x1 Oblong Slider Trimmed-1": {
+    "file": "Bearings\\2x1 Oblong Slider Trimmed.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "T_mm": [
+     -7.11049,
+     3.5,
+     7.9264
+    ]
+   },
+   "A. Slider-1/4.3x0 Oblong Slider-2": {
+    "file": "Bearings\\4.3x0 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     -0.0,
+     -0.0,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -19.17769,
+     3.5,
+     6.0
+    ]
+   },
+   "A. Slider-1/M3x25-1": {
+    "file": "Fasteners\\M3\\M3x25.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "T_mm": [
+     10.30027,
+     15.5,
+     18.0
+    ]
+   },
+   "A. Slider-1/M3x6-1": {
+    "file": "Fasteners\\M3\\M3x6.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.1228538036,
+     -0.0,
+     -0.9924247795,
+     0.9924247795,
+     0.0,
+     0.1228538036,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -218.62271,
+     -5.25,
+     -12.12002
+    ]
+   },
+   "A. Slider-1/TriggerRight-1": {
+    "file": "Components\\TriggerRight.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9996413344,
+     0.0,
+     0.026780639,
+     0.026780639,
+     -0.0,
+     -0.9996413344,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -215.88673,
+     5.25,
+     6.0
+    ]
+   },
+   "A. Slider-1/M3 Nut-1": {
+    "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9982714942,
+     -0.0,
+     -0.0587709437,
+     0.0587709437,
+     -0.0,
+     0.9982714942,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     10.30027,
+     -13.7,
+     18.0
+    ]
+   },
+   "A. Slider-1/M3x4-1": {
+    "file": "Fasteners\\M3\\M3x4.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -218.58139,
+     -3.75,
+     -34.08654
+    ]
+   },
+   "A. Slider-1/Sear-1": {
+    "file": "Components\\Sear.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9998981388,
+     -0.0,
+     0.0142727754,
+     -0.0142727754,
+     -0.0,
+     -0.9998981388,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -195.08975,
+     5.25,
+     14.31346
+    ]
+   },
+   "A. Slider-1/M3 Nut-2": {
+    "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     9.50027,
+     -13.7,
+     1.0
+    ]
+   },
+   "A. Slider-1/TriggerLeft-1": {
+    "file": "Components\\TriggerLeft.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9996413344,
+     0.0,
+     0.026780639,
+     0.026780639,
+     -0.0,
+     -0.9996413344,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -215.88673,
+     5.25,
+     6.0
+    ]
+   },
+   "A. Slider-1/NutV2-1": {
+    "file": "Components\\NutV2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9999145504,
+     0.0,
+     0.0130725602,
+     -0.0130725602,
+     0.0,
+     0.9999145504,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -185.98673,
+     0.0,
+     16.0
+    ]
+   },
+   "A. Slider-1/M3x35-23-1": {
+    "file": "Fasteners\\M3\\M3x35-23.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.5291659853,
+     -0.0,
+     -0.8485183322,
+     -0.8485183322,
+     0.0,
+     0.5291659853,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -185.98673,
+     15.4,
+     16.0
+    ]
+   },
+   "A. Slider-1/2x1 Oblong Slider-5": {
+    "file": "Bearings\\2x1 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9702957263,
+     -0.0,
+     -0.2419218956,
+     0.2419218956,
+     0.0,
+     0.9702957263,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     1.28529,
+     -3.5,
+     -4.11267
+    ]
+   },
+   "A. Slider-1/M3x20 Countersunk-1": {
+    "file": "Fasteners\\M3\\M3x20 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.8940822376,
+     -0.0,
+     -0.4479028381,
+     0.4479028381,
+     0.0,
+     0.8940822376,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     3.39699,
+     -10.15,
+     14.87182
+    ]
+   },
+   "A. Slider-1/PlateSliderV3_M-2": {
+    "file": "Components\\PlateSliderV3_M.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9874961461,
+     0.0,
+     -0.1576431459,
+     0.1576431459,
+     -0.0,
+     -0.9874961461,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     11.77046,
+     -9.06498,
+     -25.26588
+    ]
+   },
+   "A. Slider-1/M3 4mm Thick Spacer-2": {
+    "file": "Fasteners\\M3\\M3 4mm Thick Spacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.8844463462,
+     -0.0,
+     -0.4666418977,
+     -0.4666418977,
+     -0.0,
+     -0.8844463462,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -19.17769,
+     -18.5,
+     6.0
+    ]
+   },
+   "A. Slider-1/3x7.5 Dowel-1": {
+    "file": "Fasteners\\3mm\\3x7.5 Dowel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.8371691043,
+     0.0,
+     0.5469441386,
+     -0.5469441386,
+     0.0,
+     0.8371691043,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -7.11049,
+     10.0,
+     7.9264
+    ]
+   },
+   "A. Slider-1/TriggerSpringSupport-1": {
+    "file": "Components\\TriggerSpringSupport.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -1.0,
+     0.0,
+     -0.9396926208,
+     -0.0,
+     -0.3420201433,
+     0.3420201433,
+     -0.0,
+     -0.9396926208
+    ],
+    "T_mm": [
+     -213.98477,
+     5.5,
+     12.81939
+    ]
+   },
+   "A. Slider-1/M3 4mm Thick Spacer-1": {
+    "file": "Fasteners\\M3\\M3 4mm Thick Spacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -1.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     1.28529,
+     -18.5,
+     -4.11267
+    ]
+   },
+   "A. Slider-1/SliderSpacer-1": {
+    "file": "Components\\SliderSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9965880671,
+     0.0,
+     -0.0825362012,
+     -0.0825362012,
+     0.0,
+     0.9965880671,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -3.59098,
+     6.49169,
+     46.78854
+    ]
+   },
+   "A. Slider-1/3x7.5 Dowel-2": {
+    "file": "Fasteners\\3mm\\3x7.5 Dowel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -1.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -7.11049,
+     -10.0,
+     7.9264
+    ]
+   },
+   "A. Slider-1/IgliCoating-1": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     10.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/2x1 Oblong Slider-4": {
+    "file": "Bearings\\2x1 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9702957263,
+     0.0,
+     0.2419218956,
+     0.2419218956,
+     0.0,
+     0.9702957263,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     1.28529,
+     3.5,
+     -4.11267
+    ]
+   },
+   "A. Slider-1/IgliCoating-6": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     -10.0,
+     -0.0
+    ]
+   },
+   "A. Slider-1/IgliCoating-7": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     -7.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/IgliCoating-5": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -235.88673,
+     8.0,
+     -0.0
+    ]
+   },
+   "A. Handles-1": {
+    "file": "Assemblies\\A. Handles.SLDASM",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -250.64582,
+     -0.05,
+     22.99996
+    ]
+   },
+   "A. Handles-1/HandleMiddle-1": {
+    "file": "Components\\HandleMiddle.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -236.80395,
+     28.55243,
+     14.00573
+    ]
+   },
+   "A. Handles-1/M6 Washer-1": {
+    "file": "Fasteners\\M6\\M6 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -188.18677,
+     27.67687,
+     11.40016
+    ]
+   },
+   "A. Handles-1/HandleLeft-1": {
+    "file": "Components\\HandleLeft.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -284.99392,
+     -2.72116,
+     19.85258
+    ]
+   },
+   "A. Handles-1/HandleRight-1": {
+    "file": "Components\\HandleRight.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -326.50907,
+     -37.46028,
+     7.68287
+    ]
+   },
+   "A. Handles-1/M4x30-1": {
+    "file": "Fasteners\\M4\\M4x30.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9417145512,
+     -0.0,
+     -0.3364129962,
+     0.3364129962,
+     0.0,
+     0.9417145512,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -304.94399,
+     -15.6,
+     -0.1629
+    ]
+   },
+   "A. Handles-1/BoltSpring-1": {
+    "file": "Components\\BoltSpring.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     -1.0,
+     0.0,
+     1.0,
+     -0.0,
+     1.7371e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -226.14705,
+     -0.05,
+     23.00009
+    ]
+   },
+   "A. Handles-1/TopHandle-1": {
+    "file": "Components\\TopHandle.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.8927723798,
+     0.0,
+     0.450508022,
+     0.0,
+     1.0,
+     -0.0,
+     -0.450508022,
+     0.0,
+     0.8927723798
+    ],
+    "T_mm": [
+     -376.66725,
+     -0.0,
+     -17.637
+    ]
+   },
+   "A. Handles-1/Tensioner-1": {
+    "file": "Components\\Tensioner.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     -0.0,
+     1.7371e-06,
+     -1.7371e-06,
+     0.0,
+     1.0,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -247.48679,
+     -0.05,
+     23.00006
+    ]
+   },
+   "A. Handles-1/M3x8 Countersunk-1": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -221.14705,
+     -0.05,
+     25.4501
+    ]
+   },
+   "A. Handles-1/M6x16 Countersunk-1": {
+    "file": "Fasteners\\M6\\M6x16 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.3231408816,
+     -0.9463508708,
+     5.613e-07,
+     0.9463508708,
+     0.3231408816,
+     1.6439e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -188.18679,
+     27.67687,
+     22.50007
+    ]
+   },
+   "A. Handles-1/M6x16-1": {
+    "file": "Fasteners\\M6\\M6x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.3920016844,
+     0.1083316319,
+     -0.9135638658,
+     -0.0427175832,
+     -0.994114811,
+     -0.0995537571,
+     -0.9189721908,
+     0.0,
+     0.3943223459
+    ],
+    "T_mm": [
+     -316.39315,
+     15.0,
+     18.80266
+    ]
+   },
+   "A. Handles-1/CableKnob-1": {
+    "file": "Components\\CableKnob.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -188.18678,
+     27.67687,
+     18.00007
+    ]
+   },
+   "A. Handles-1/HandleStock-1": {
+    "file": "Components\\HandleStock.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -255.88685,
+     10.5,
+     22.99995
+    ]
+   },
+   "A. Handles-1/M4x30-7": {
+    "file": "Fasteners\\M4\\M4x30.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     -0.0,
+     1.7371e-06,
+     1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -226.38678,
+     17.0,
+     17.66814
+    ]
+   },
+   "A. Handles-1/M4 Nut-1": {
+    "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8660245352,
+     0.0,
+     -0.5000015044,
+     0.5000015044,
+     -0.0,
+     -0.8660245352,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -226.38678,
+     -12.95938,
+     17.66814
+    ]
+   },
+   "A. Handles-1/HandleSwivel-1": {
+    "file": "Components\\HandleSwivel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     -0.0,
+     -0.9999642929,
+     0.0,
+     0.0084506184,
+     0.0084506184,
+     0.0,
+     0.9999642929
+    ],
+    "T_mm": [
+     -330.40863,
+     -20.4167,
+     -11.40248
+    ]
+   },
+   "A. Handles-1/M6 Nut-1": {
+    "file": "Fasteners\\M6\\M6 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -188.18677,
+     27.67687,
+     8.90016
+    ]
+   },
+   "A. Handles-1/M4x30-6": {
+    "file": "Fasteners\\M4\\M4x30.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.235973005,
+     -0.0,
+     -0.9717596107,
+     0.9717596107,
+     -0.0,
+     -0.235973005,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -304.6983,
+     -15.6,
+     -36.89306
+    ]
+   },
+   "A. Handles-1/M6x16-2": {
+    "file": "Fasteners\\M6\\M6x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.3920016844,
+     0.1083316319,
+     -0.9135638658,
+     -0.0427175832,
+     -0.994114811,
+     -0.0995537571,
+     -0.9189721908,
+     0.0,
+     0.3943223459
+    ],
+    "T_mm": [
+     -316.39315,
+     0.0,
+     18.80266
+    ]
+   },
+   "A. Handles-1/M4x30-4": {
+    "file": "Fasteners\\M4\\M4x30.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9417145512,
+     -0.0,
+     -0.3364129962,
+     0.3364129962,
+     0.0,
+     0.9417145512,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -290.30503,
+     -15.6,
+     -13.27627
+    ]
+   },
+   "A. Handles-1/M6x16 Countersunk-2": {
+    "file": "Fasteners\\M6\\M6x16 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.3231408816,
+     -0.9463508708,
+     -5.613e-07,
+     0.9463508708,
+     -0.3231408816,
+     1.6439e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -188.18679,
+     -27.77687,
+     22.50007
+    ]
+   },
+   "A. Handles-1/M4x30-5": {
+    "file": "Fasteners\\M4\\M4x30.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9417145512,
+     -0.0,
+     -0.3364129962,
+     0.3364129962,
+     0.0,
+     0.9417145512,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -272.62739,
+     -15.6,
+     4.40143
+    ]
+   },
+   "A. Handles-1/M3x8 Countersunk-3": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -212.4868,
+     -5.05,
+     25.50012
+    ]
+   },
+   "A. Handles-1/M4x30-3": {
+    "file": "Fasteners\\M4\\M4x30.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9417145512,
+     -0.0,
+     -0.3364129962,
+     0.3364129962,
+     0.0,
+     0.9417145512,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -279.29597,
+     -15.6,
+     12.99991
+    ]
+   },
+   "A. Handles-1/M3x8 Countersunk-2": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -212.4868,
+     4.95,
+     25.50012
+    ]
+   },
+   "A. Handles-1/CableKnob-2": {
+    "file": "Components\\CableKnob.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     -0.0,
+     1.7371e-06,
+     0.0,
+     1.0,
+     -0.0,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -188.18678,
+     -27.77687,
+     18.00007
+    ]
+   },
+   "A. Handles-1/M6 Nut-2": {
+    "file": "Fasteners\\M6\\M6 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     0.0,
+     1.0,
+     -0.0,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -188.18677,
+     -27.77687,
+     8.90016
+    ]
+   },
+   "A. Handles-1/M6x16-3": {
+    "file": "Fasteners\\M6\\M6x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.3920016844,
+     0.1083316319,
+     -0.9135638658,
+     -0.0427175832,
+     -0.994114811,
+     -0.0995537571,
+     -0.9189721908,
+     0.0,
+     0.3943223459
+    ],
+    "T_mm": [
+     -316.39315,
+     -15.0,
+     18.80266
+    ]
+   },
+   "A. Handles-1/M6 Washer-2": {
+    "file": "Fasteners\\M6\\M6 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     0.0,
+     1.0,
+     -0.0,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -188.18677,
+     -27.77687,
+     12.90016
+    ]
+   },
+   "PreloadSecondaryString^PX2-1": {
+    "file": "C:\\Users\\gabri\\AppData\\Local\\Temp\\swx21576\\VC~~\\PX2\\PreloadSecondaryString^PX2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": true,
+    "virtual": true,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "A. Riser-1": {
+    "file": "Assemblies\\A. Riser.SLDASM",
+    "ref_config": "Load",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     -0.0,
+     1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -305.64364,
+     -0.05,
+     23.39986
+    ]
+   },
+   "A. Riser-1/M4x8-5": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6192690104,
+     0.165932274,
+     -0.7674453552,
+     -0.7412952142,
+     -0.1986297524,
+     -0.6411143633,
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07
+    ],
+    "T_mm": [
+     -319.57881,
+     74.72986,
+     23.39984
+    ]
+   },
+   "A. Riser-1/M4x8-4": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6192690104,
+     0.165932274,
+     -0.7674453552,
+     -0.7412952142,
+     -0.1986297524,
+     -0.6411143633,
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07
+    ],
+    "T_mm": [
+     -330.68696,
+     71.75344,
+     23.39982
+    ]
+   },
+   "A. Riser-1/M4x18-7": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     9.387e-07,
+     0.8414126434,
+     0.5403931564,
+     1.4616e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -284.44367,
+     -4.55,
+     35.9999
+    ]
+   },
+   "A. Riser-1/M4x18-2": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     9.387e-07,
+     0.8414126434,
+     0.5403931564,
+     1.4616e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -284.44367,
+     4.45,
+     35.9999
+    ]
+   },
+   "A. Riser-1/M4x18-4": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     9.387e-07,
+     0.8414126434,
+     0.5403931564,
+     1.4616e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -262.44367,
+     13.45,
+     35.99994
+    ]
+   },
+   "A. Riser-1/M3 Washer-2": {
+    "file": "Fasteners\\M3\\M3 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0111637579,
+     0.9999376833,
+     1.94e-08,
+     0.9999376833,
+     -0.0111637579,
+     1.737e-06,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -267.60269,
+     61.73963,
+     16.64993
+    ]
+   },
+   "A. Riser-1/M4x8-3": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2381250387,
+     -0.0638058629,
+     -0.9691363567,
+     -0.9361138648,
+     -0.2508308393,
+     0.2465252972,
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07
+    ],
+    "T_mm": [
+     -275.31349,
+     92.80237,
+     23.39992
+    ]
+   },
+   "A. Riser-1/M4x18-3": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     9.387e-07,
+     0.8414126434,
+     0.5403931564,
+     1.4616e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -269.44367,
+     4.45,
+     35.99993
+    ]
+   },
+   "A. Riser-1/M4x18-6": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     9.387e-07,
+     0.8414126434,
+     0.5403931564,
+     1.4616e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -262.44367,
+     -13.55,
+     35.99994
+    ]
+   },
+   "A. Riser-1/M4x18-5": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     9.387e-07,
+     0.8414126434,
+     0.5403931564,
+     1.4616e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -269.44367,
+     -4.55,
+     35.99993
+    ]
+   },
+   "A. Riser-1/M4x18-8": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     9.387e-07,
+     0.8414126434,
+     0.5403931564,
+     1.4616e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -292.44367,
+     -13.55,
+     35.99989
+    ]
+   },
+   "A. Riser-1/M3x16-2": {
+    "file": "Fasteners\\M3\\M3x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0858651243,
+     0.9963067702,
+     1.492e-07,
+     -0.9963067702,
+     0.0858651243,
+     -1.7307e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -267.60272,
+     61.73963,
+     32.89993
+    ]
+   },
+   "A. Riser-1/M3x16-3": {
+    "file": "Fasteners\\M3\\M3x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9963067702,
+     0.0858651243,
+     -1.7307e-06,
+     -0.0858651243,
+     -0.9963067702,
+     -1.492e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -261.59231,
+     72.14996,
+     32.89994
+    ]
+   },
+   "A. Riser-1/M3 Nut-2": {
+    "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     1.0,
+     -0.0,
+     1.0,
+     0.0,
+     1.7371e-06,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -267.60269,
+     61.73963,
+     15.19993
+    ]
+   },
+   "A. Riser-1/M3 Nut-3": {
+    "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     -0.0,
+     -1.7371e-06,
+     -0.0,
+     1.0,
+     -0.0,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -261.59228,
+     72.14996,
+     15.19994
+    ]
+   },
+   "A. Riser-1/25mm Limb-4": {
+    "file": "Components\\25mm Limb.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     0.2588190451,
+     -1.6779e-06,
+     -0.2588190451,
+     -0.9659258263,
+     -4.496e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -342.45821,
+     -57.82893,
+     4.2998
+    ]
+   },
+   "A. Riser-1/LimbCushion-2": {
+    "file": "Components\\LimbCushion.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.7371e-06,
+     0.0,
+     1.0,
+     -0.9659258263,
+     -0.2588190451,
+     -1.6779e-06,
+     0.2588190451,
+     -0.9659258263,
+     4.496e-07
+    ],
+    "T_mm": [
+     -277.36543,
+     85.00561,
+     5.89991
+    ]
+   },
+   "A. Riser-1/M3x16-6": {
+    "file": "Fasteners\\M3\\M3x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9963067702,
+     -0.0858651243,
+     -1.7307e-06,
+     0.0858651243,
+     -0.9963067702,
+     1.492e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -278.01305,
+     -67.85004,
+     32.89991
+    ]
+   },
+   "A. Riser-1/FrontLimbHolder-2": {
+    "file": "Components\\FrontLimbHolder.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.7371e-06,
+     0.0,
+     1.0,
+     0.9659258263,
+     -0.2588190451,
+     1.6779e-06,
+     0.2588190451,
+     0.9659258263,
+     4.496e-07
+    ],
+    "T_mm": [
+     -278.14192,
+     -88.00339,
+     23.39991
+    ]
+   },
+   "A. Riser-1/TopCylLimbRetainer-3": {
+    "file": "Components\\TopCylLimbRetainer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2588190451,
+     -0.9659258263,
+     -4.496e-07,
+     0.9659258263,
+     -0.2588190451,
+     1.6779e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -248.361,
+     -67.88593,
+     20.24371
+    ]
+   },
+   "A. Riser-1/25mm Limb-2": {
+    "file": "Components\\25mm Limb.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     -0.2588190451,
+     -1.6779e-06,
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -342.45821,
+     57.72893,
+     4.2998
+    ]
+   },
+   "A. Riser-1/M3x6-2": {
+    "file": "Fasteners\\M3\\M3x6.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.8721204757,
+     0.2336837771,
+     -0.4298811093,
+     0.4152331606,
+     0.1112618103,
+     0.9028855032,
+     0.2588190451,
+     -0.9659258263,
+     4.496e-07
+    ],
+    "T_mm": [
+     -275.6831,
+     78.72709,
+     5.39991
+    ]
+   },
+   "A. Riser-1/TopCylLimbRetainer-2": {
+    "file": "Components\\TopCylLimbRetainer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07,
+     0.9659258263,
+     0.2588190451,
+     1.6779e-06,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -248.36101,
+     67.78593,
+     26.55621
+    ]
+   },
+   "A. Riser-1/M5x50-2": {
+    "file": "Fasteners\\M5\\M5x50.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9459005226,
+     0.3244567788,
+     1.6431e-06,
+     -0.3244567788,
+     0.9459005226,
+     -5.636e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -269.80271,
+     -70.05,
+     52.39992
+    ]
+   },
+   "A. Riser-1/25mm Limb-3": {
+    "file": "Components\\25mm Limb.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     0.2588190451,
+     -1.6779e-06,
+     -0.2588190451,
+     -0.9659258263,
+     -4.496e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -342.45828,
+     -57.82893,
+     42.4998
+    ]
+   },
+   "A. Riser-1/M3 Washer-3": {
+    "file": "Fasteners\\M3\\M3 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9999376833,
+     0.0111637579,
+     -1.737e-06,
+     0.0111637579,
+     0.9999376833,
+     1.94e-08,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -261.59228,
+     72.14996,
+     16.64994
+    ]
+   },
+   "A. Riser-1/M3x16-4": {
+    "file": "Fasteners\\M3\\M3x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0858651243,
+     0.9963067702,
+     -1.492e-07,
+     -0.9963067702,
+     -0.0858651243,
+     -1.7307e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -267.60272,
+     -61.83963,
+     32.89993
+    ]
+   },
+   "A. Riser-1/M3x16-5": {
+    "file": "Fasteners\\M3\\M3x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9963067702,
+     0.0858651243,
+     1.7307e-06,
+     -0.0858651243,
+     0.9963067702,
+     -1.492e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -261.59231,
+     -72.24996,
+     32.89994
+    ]
+   },
+   "A. Riser-1/LimbCushion-3": {
+    "file": "Components\\LimbCushion.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.7371e-06,
+     -0.0,
+     -1.0,
+     -0.9659258263,
+     0.2588190451,
+     -1.6779e-06,
+     0.2588190451,
+     0.9659258263,
+     4.496e-07
+    ],
+    "T_mm": [
+     -277.36549,
+     -85.10561,
+     40.89991
+    ]
+   },
+   "A. Riser-1/M4x8-6": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.2381250387,
+     -0.0638058629,
+     0.9691363567,
+     -0.9361138648,
+     0.2508308393,
+     0.2465252972,
+     -0.2588190451,
+     -0.9659258263,
+     -4.496e-07
+    ],
+    "T_mm": [
+     -275.31349,
+     -92.90237,
+     23.39992
+    ]
+   },
+   "A. Riser-1/M4x8-7": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.2381250387,
+     -0.0638058629,
+     0.9691363567,
+     -0.9361138648,
+     0.2508308393,
+     0.2465252972,
+     -0.2588190451,
+     -0.9659258263,
+     -4.496e-07
+    ],
+    "T_mm": [
+     -283.04089,
+     -90.83182,
+     23.3999
+    ]
+   },
+   "A. Riser-1/M4x8-8": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.6192690104,
+     0.165932274,
+     0.7674453552,
+     -0.7412952142,
+     0.1986297524,
+     -0.6411143633,
+     -0.2588190451,
+     -0.9659258263,
+     -4.496e-07
+    ],
+    "T_mm": [
+     -319.57881,
+     -74.82986,
+     23.39984
+    ]
+   },
+   "A. Riser-1/BottomCylLimbRetainer-2": {
+    "file": "Components\\BottomCylLimbRetainer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2588190451,
+     -0.9659258263,
+     -4.496e-07,
+     -0.9659258263,
+     0.2588190451,
+     -1.6779e-06,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -287.28965,
+     -57.45503,
+     26.55614
+    ]
+   },
+   "A. Riser-1/25mm Limb Preload-4": {
+    "file": "Components\\25mm Limb Preload.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     0.2588190451,
+     -1.6779e-06,
+     -0.2588190451,
+     -0.9659258263,
+     -4.496e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -342.45821,
+     -57.82893,
+     4.2998
+    ]
+   },
+   "A. Riser-1/M4x8-9": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.6192690104,
+     0.165932274,
+     0.7674453552,
+     -0.7412952142,
+     0.1986297524,
+     -0.6411143633,
+     -0.2588190451,
+     -0.9659258263,
+     -4.496e-07
+    ],
+    "T_mm": [
+     -341.7951,
+     -68.87702,
+     23.3998
+    ]
+   },
+   "A. Riser-1/M4x8-10": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.6192690104,
+     0.165932274,
+     0.7674453552,
+     -0.7412952142,
+     0.1986297524,
+     -0.6411143633,
+     -0.2588190451,
+     -0.9659258263,
+     -4.496e-07
+    ],
+    "T_mm": [
+     -330.68696,
+     -71.85344,
+     23.39982
+    ]
+   },
+   "A. Riser-1/LimbCushion-4": {
+    "file": "Components\\LimbCushion.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.7371e-06,
+     0.0,
+     1.0,
+     0.9659258263,
+     -0.2588190451,
+     1.6779e-06,
+     0.2588190451,
+     0.9659258263,
+     4.496e-07
+    ],
+    "T_mm": [
+     -277.36543,
+     -85.10561,
+     5.89991
+    ]
+   },
+   "A. Riser-1/M3x6-3": {
+    "file": "Fasteners\\M3\\M3x6.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8721204757,
+     0.2336837771,
+     0.4298811093,
+     0.4152331606,
+     -0.1112618103,
+     0.9028855032,
+     0.2588190451,
+     0.9659258263,
+     4.496e-07
+    ],
+    "T_mm": [
+     -275.6831,
+     -78.82709,
+     5.39991
+    ]
+   },
+   "A. Riser-1/M4x12 Countersunk-2": {
+    "file": "Fasteners\\M4\\M4x12 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9237280213,
+     -0.3830490081,
+     -1.6046e-06,
+     0.3830490081,
+     -0.9237280213,
+     6.654e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -241.64365,
+     -5.3,
+     26.94997
+    ]
+   },
+   "A. Riser-1/M3x6-4": {
+    "file": "Fasteners\\M3\\M3x6.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.8721189823,
+     -0.2336837771,
+     0.4298841392,
+     0.4152362974,
+     -0.1112618103,
+     -0.9028840606,
+     0.2588190451,
+     0.9659258263,
+     4.496e-07
+    ],
+    "T_mm": [
+     -275.68317,
+     -78.82709,
+     41.39991
+    ]
+   },
+   "A. Riser-1/RearLimbHolder-2": {
+    "file": "Components\\RearLimbHolder.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     0.2588190451,
+     -1.6779e-06,
+     -0.2588190451,
+     -0.9659258263,
+     -4.496e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -314.51574,
+     -69.4572,
+     23.39985
+    ]
+   },
+   "A. Riser-1/25mm Limb Preload-2": {
+    "file": "Components\\25mm Limb Preload.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     0.2588190451,
+     -1.6779e-06,
+     -0.2588190451,
+     -0.9659258263,
+     -4.496e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -342.45828,
+     -57.82893,
+     42.4998
+    ]
+   },
+   "A. Riser-1/25mm Limb Preload-3": {
+    "file": "Components\\25mm Limb Preload.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     -0.2588190451,
+     -1.6779e-06,
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -342.45821,
+     57.72893,
+     4.2998
+    ]
+   },
+   "A. Riser-1/RiserClamp-1": {
+    "file": "Components\\RiserClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     -0.0,
+     1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -240.64367,
+     -0.55,
+     35.99998
+    ]
+   },
+   "A. Riser-1/RiserRight-1": {
+    "file": "Components\\RiserRight.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -277.44364,
+     -0.05,
+     22.99991
+    ]
+   },
+   "A. Riser-1/BottomCylLimbRetainer-1": {
+    "file": "Components\\BottomCylLimbRetainer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07,
+     0.9659258263,
+     0.2588190451,
+     1.6779e-06,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -248.36101,
+     67.78593,
+     26.55621
+    ]
+   },
+   "A. Riser-1/FrontLimbHolder-1": {
+    "file": "Components\\FrontLimbHolder.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.7371e-06,
+     -0.0,
+     -1.0,
+     0.9659258263,
+     0.2588190451,
+     1.6779e-06,
+     0.2588190451,
+     -0.9659258263,
+     4.496e-07
+    ],
+    "T_mm": [
+     -278.14192,
+     87.90339,
+     23.39991
+    ]
+   },
+   "A. Riser-1/RearLimbHolder-1": {
+    "file": "Components\\RearLimbHolder.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     -0.2588190451,
+     -1.6779e-06,
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -314.51574,
+     69.3572,
+     23.39985
+    ]
+   },
+   "A. Riser-1/TopCylLimbRetainer-1": {
+    "file": "Components\\TopCylLimbRetainer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07,
+     -0.9659258263,
+     -0.2588190451,
+     -1.6779e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -287.28964,
+     57.35503,
+     20.24365
+    ]
+   },
+   "A. Riser-1/RiserLeft-1": {
+    "file": "Components\\RiserLeft.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -277.44364,
+     -0.05,
+     22.99991
+    ]
+   },
+   "A. Riser-1/M4x8-1": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6192690104,
+     0.165932274,
+     -0.7674453552,
+     -0.7412952142,
+     -0.1986297524,
+     -0.6411143633,
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07
+    ],
+    "T_mm": [
+     -341.7951,
+     68.77702,
+     23.3998
+    ]
+   },
+   "A. Riser-1/M3 Nut-1": {
+    "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     -0.0,
+     1.7371e-06,
+     -0.0,
+     -1.0,
+     0.0,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -278.01302,
+     67.75004,
+     15.19991
+    ]
+   },
+   "A. Riser-1/25mm Limb Preload-1": {
+    "file": "Components\\25mm Limb Preload.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     -0.2588190451,
+     -1.6779e-06,
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -342.45828,
+     57.72893,
+     42.4998
+    ]
+   },
+   "A. Riser-1/M3x16-1": {
+    "file": "Fasteners\\M3\\M3x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9963067702,
+     -0.0858651243,
+     1.7307e-06,
+     0.0858651243,
+     0.9963067702,
+     1.492e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -278.01305,
+     67.75004,
+     32.89991
+    ]
+   },
+   "A. Riser-1/25mm Limb-1": {
+    "file": "Components\\25mm Limb.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     -0.2588190451,
+     -1.6779e-06,
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -342.45828,
+     57.72893,
+     42.4998
+    ]
+   },
+   "A. Riser-1/M3x6-1": {
+    "file": "Fasteners\\M3\\M3x6.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8721189823,
+     -0.2336837771,
+     -0.4298841392,
+     0.4152362974,
+     0.1112618103,
+     -0.9028840606,
+     0.2588190451,
+     -0.9659258263,
+     4.496e-07
+    ],
+    "T_mm": [
+     -275.68317,
+     78.72709,
+     41.39991
+    ]
+   },
+   "A. Riser-1/M4x18-1": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     9.387e-07,
+     0.8414126434,
+     0.5403931564,
+     1.4616e-06,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -292.44367,
+     13.45,
+     35.99989
+    ]
+   },
+   "A. Riser-1/M5x50-1": {
+    "file": "Fasteners\\M5\\M5x50.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9459005226,
+     0.3244567788,
+     -1.6431e-06,
+     -0.3244567788,
+     -0.9459005226,
+     -5.636e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -269.80271,
+     69.95,
+     52.39992
+    ]
+   },
+   "A. Riser-1/M3 Washer-1": {
+    "file": "Fasteners\\M3\\M3 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9999376833,
+     -0.0111637579,
+     1.737e-06,
+     -0.0111637579,
+     -0.9999376833,
+     -1.94e-08,
+     1.7371e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -278.01302,
+     67.75004,
+     16.64991
+    ]
+   },
+   "A. Riser-1/LimbCushion-1": {
+    "file": "Components\\LimbCushion.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.7371e-06,
+     -0.0,
+     -1.0,
+     0.9659258263,
+     0.2588190451,
+     1.6779e-06,
+     0.2588190451,
+     -0.9659258263,
+     4.496e-07
+    ],
+    "T_mm": [
+     -277.36549,
+     85.00561,
+     40.89991
+    ]
+   },
+   "A. Riser-1/M4x8-2": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2381250387,
+     -0.0638058629,
+     -0.9691363567,
+     -0.9361138648,
+     -0.2508308393,
+     0.2465252972,
+     -0.2588190451,
+     0.9659258263,
+     -4.496e-07
+    ],
+    "T_mm": [
+     -283.04089,
+     90.73182,
+     23.3999
+    ]
+   },
+   "A. Riser-1/M4x12 Countersunk-1": {
+    "file": "Fasteners\\M4\\M4x12 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9237280213,
+     -0.3830490081,
+     1.6046e-06,
+     0.3830490081,
+     0.9237280213,
+     6.654e-07,
+     -1.7371e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -241.64365,
+     5.2,
+     26.94997
+    ]
+   }
+  }
+ },
+ "preload_as_solved": {
+  "warning": "NOT a saved pose. Preload re-solves on every activation (document dirty right after open). Both ways tried (ShowConfiguration2 from Load; OpenDoc6 directly in Preload) gave the same result: every body part shifted dx = -231.72 mm from Load, cam axle at (-299.978, 115.511, 23.4) i.e. (-68.258, 115.511) relative to the body, as in HANDOFF section 2. The handoff's P frame (x_B = x_P + 5.24) is NOT reproduced: the world offset is 231.72, so the assembly floats in x (only the virtual Preload/Load string parts are fixed). Use body-relative coordinates for anything read in Preload.",
+  "body_dx_mm_vs_Load": -231.72,
+  "components": {
+   "MirrorA. Cam-3": {
+    "file": "Assemblies\\MirrorA. Cam.SLDASM",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946981,
+     0.0871557427,
+     0.0,
+     0.0871557427,
+     0.9961946981,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -299.97845,
+     -115.51104,
+     23.39991
+    ]
+   },
+   "MirrorA. Cam-3/MirrorExtLimbClamp-1": {
+    "file": "Components\\MirrorExtLimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946981,
+     0.0871557427,
+     0.0,
+     0.0871557427,
+     0.9961946981,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -300.21813,
+     -118.25058,
+     31.99991
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLeftCam-1": {
+    "file": "Components\\MirrorLeftCam.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.6701526399,
+     0.7422233082,
+     -0.0,
+     0.7422233082,
+     0.6701526399,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -299.97845,
+     -115.51104,
+     23.39991
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLimbClamp-1": {
+    "file": "Components\\MirrorLimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946981,
+     0.0871557427,
+     0.0,
+     0.0871557427,
+     0.9961946981,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -289.34105,
+     -108.66209,
+     42.49991
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Nut-2": {
+    "file": "Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9869526293,
+     0.0863471665,
+     0.1358995013,
+     -0.1353823626,
+     0.011844422,
+     -0.990722628,
+     -0.0871557427,
+     -0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -304.70275,
+     -100.66781,
+     58.62123
+    ]
+   },
+   "MirrorA. Cam-3/Mirror6X25-1": {
+    "file": "Bearings\\Mirror6X25.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946981,
+     0.0871557427,
+     0.0,
+     0.0871557427,
+     0.9961946981,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -299.97845,
+     -115.51104,
+     23.39991
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Nut-1": {
+    "file": "Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9869526293,
+     0.0863471665,
+     0.1358995013,
+     -0.1353823626,
+     0.011844422,
+     -0.990722628,
+     -0.0871557427,
+     -0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -292.74842,
+     -101.71368,
+     58.62123
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4x12-1": {
+    "file": "Fasteners\\M4\\MirrorM4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.987408498,
+     0.0863870498,
+     -0.1325206989,
+     -0.1320164176,
+     0.0115499399,
+     0.9911802381,
+     0.0871557427,
+     0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -294.06665,
+     -116.78112,
+     58.62123
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Washer-1": {
+    "file": "Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9499658313,
+     0.083111241,
+     0.3010937413,
+     -0.2999479887,
+     0.0262420487,
+     -0.9535945464,
+     -0.0871557427,
+     -0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -292.90094,
+     -103.45702,
+     58.62123
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-1": {
+    "file": "Components\\MirrorLimbClampSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     -0.0,
+     -1.0,
+     0.0871557427,
+     0.9961946981,
+     -0.0,
+     0.9961946981,
+     -0.0871557427,
+     -0.0
+    ],
+    "T_mm": [
+     -299.30299,
+     -107.79053,
+     57.62123
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-3": {
+    "file": "Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9961946979,
+     -0.0871557427,
+     -1.91342e-05,
+     -1.90614e-05,
+     1.6677e-06,
+     -0.9999999998,
+     0.0871557427,
+     0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -306.94321,
+     -120.62348,
+     14.79991
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-1": {
+    "file": "Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946979,
+     0.0871557427,
+     -1.91342e-05,
+     -1.90614e-05,
+     1.6677e-06,
+     0.9999999998,
+     0.0871557427,
+     0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -293.99267,
+     -121.7565,
+     31.99991
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4x12-3": {
+    "file": "Fasteners\\M4\\MirrorM4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.987408498,
+     -0.0863870498,
+     -0.1325206989,
+     -0.1320164176,
+     0.0115499399,
+     -0.9911802381,
+     0.0871557427,
+     0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -294.06665,
+     -116.78112,
+     -11.82141
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4x12-4": {
+    "file": "Fasteners\\M4\\MirrorM4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.987408498,
+     -0.0863870498,
+     -0.1325206989,
+     -0.1320164176,
+     0.0115499399,
+     -0.9911802381,
+     0.0871557427,
+     0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -306.02099,
+     -115.73526,
+     -11.82141
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Nut-3": {
+    "file": "Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9869526293,
+     0.0863471665,
+     -0.1358995013,
+     -0.1353823626,
+     0.011844422,
+     0.990722628,
+     0.0871557427,
+     0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -304.70275,
+     -100.66781,
+     -11.82141
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-2": {
+    "file": "Components\\MirrorLimbClampSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     1.0,
+     0.0871557427,
+     0.9961946981,
+     -0.0,
+     -0.9961946981,
+     0.0871557427,
+     0.0
+    ],
+    "T_mm": [
+     -299.30299,
+     -107.79053,
+     -10.82141
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLimbClamp-2": {
+    "file": "Components\\MirrorLimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9961946981,
+     -0.0871557427,
+     -0.0,
+     0.0871557427,
+     0.9961946981,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -309.26494,
+     -106.91898,
+     4.29991
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Washer-3": {
+    "file": "Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9499658313,
+     0.083111241,
+     -0.3010937413,
+     -0.2999479887,
+     0.0262420487,
+     0.9535945464,
+     0.0871557427,
+     0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -292.90094,
+     -103.45702,
+     -11.82141
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-2": {
+    "file": "Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946979,
+     0.0871557427,
+     -1.91342e-05,
+     -1.90614e-05,
+     1.6677e-06,
+     0.9999999998,
+     0.0871557427,
+     0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -306.94321,
+     -120.62348,
+     31.99991
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Washer-2": {
+    "file": "Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9499658313,
+     0.083111241,
+     0.3010937413,
+     -0.2999479887,
+     0.0262420487,
+     -0.9535945464,
+     -0.0871557427,
+     -0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -304.85528,
+     -102.41115,
+     58.62123
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4x12-2": {
+    "file": "Fasteners\\M4\\MirrorM4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.987408498,
+     0.0863870498,
+     -0.1325206989,
+     -0.1320164176,
+     0.0115499399,
+     0.9911802381,
+     0.0871557427,
+     0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -306.02099,
+     -115.73526,
+     58.62123
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-4": {
+    "file": "Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9961946979,
+     -0.0871557427,
+     -1.91342e-05,
+     -1.90614e-05,
+     1.6677e-06,
+     -0.9999999998,
+     0.0871557427,
+     0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -293.99267,
+     -121.7565,
+     14.79991
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Nut-4": {
+    "file": "Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9869526293,
+     0.0863471665,
+     -0.1358995013,
+     -0.1353823626,
+     0.011844422,
+     0.990722628,
+     0.0871557427,
+     0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -292.74842,
+     -101.71368,
+     -11.82141
+    ]
+   },
+   "MirrorA. Cam-3/MirrorM4 Washer-4": {
+    "file": "Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9499658313,
+     0.083111241,
+     -0.3010937413,
+     -0.2999479887,
+     0.0262420487,
+     0.9535945464,
+     0.0871557427,
+     0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -304.85528,
+     -102.41115,
+     -11.82141
+    ]
+   },
+   "MirrorA. Cam-3/MirrorExtLimbClamp-2": {
+    "file": "Components\\MirrorExtLimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946981,
+     0.0871557427,
+     0.0,
+     0.0871557427,
+     0.9961946981,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -300.21813,
+     -118.25058,
+     14.79991
+    ]
+   },
+   "A. Handles-1": {
+    "file": "Assemblies\\A. Handles.SLDASM",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     -0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -482.36967,
+     -0.05,
+     22.99991
+    ]
+   },
+   "A. Handles-1/M6x16-3": {
+    "file": "Fasteners\\M6\\M6x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.3941152305,
+     -0.0325315228,
+     -0.9184851034,
+     0.0128279583,
+     -0.9994707099,
+     0.0298955425,
+     -0.9189715058,
+     0.0,
+     0.3943239423
+    ],
+    "T_mm": [
+     -548.117,
+     -15.0,
+     18.80273
+    ]
+   },
+   "A. Handles-1/M4x30-3": {
+    "file": "Fasteners\\M4\\M4x30.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6821285084,
+     -0.0,
+     0.7312323147,
+     -0.7312323147,
+     -0.0,
+     0.6821285084,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -511.01983,
+     -15.6,
+     12.99991
+    ]
+   },
+   "A. Handles-1/M3x8 Countersunk-2": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9181732353,
+     0.3961791387,
+     0.0,
+     -0.3961791387,
+     -0.9181732353,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -444.21063,
+     4.95,
+     25.5
+    ]
+   },
+   "A. Handles-1/M3x8 Countersunk-3": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9181732353,
+     0.3961791387,
+     0.0,
+     -0.3961791387,
+     -0.9181732353,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -444.21063,
+     -5.05,
+     25.5
+    ]
+   },
+   "A. Handles-1/M6x16 Countersunk-2": {
+    "file": "Fasteners\\M6\\M6x16 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.3231408816,
+     -0.9463508708,
+     0.0,
+     0.9463508708,
+     -0.3231408816,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -419.91063,
+     -27.77687,
+     22.5
+    ]
+   },
+   "A. Handles-1/CableKnob-2": {
+    "file": "Components\\CableKnob.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -419.91063,
+     -27.77687,
+     18.0
+    ]
+   },
+   "A. Handles-1/M4x30-4": {
+    "file": "Fasteners\\M4\\M4x30.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6821285084,
+     -0.0,
+     0.7312323147,
+     -0.7312323147,
+     -0.0,
+     0.6821285084,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -522.02893,
+     -15.6,
+     -13.27626
+    ]
+   },
+   "A. Handles-1/M4x30-5": {
+    "file": "Fasteners\\M4\\M4x30.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6821285084,
+     -0.0,
+     0.7312323147,
+     -0.7312323147,
+     -0.0,
+     0.6821285084,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -504.35126,
+     -15.6,
+     4.40141
+    ]
+   },
+   "A. Handles-1/M6x16-2": {
+    "file": "Fasteners\\M6\\M6x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.3941152305,
+     -0.0325315228,
+     -0.9184851034,
+     0.0128279583,
+     -0.9994707099,
+     0.0298955425,
+     -0.9189715058,
+     0.0,
+     0.3943239423
+    ],
+    "T_mm": [
+     -548.117,
+     0.0,
+     18.80273
+    ]
+   },
+   "A. Handles-1/M6 Nut-2": {
+    "file": "Fasteners\\M6\\M6 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     -0.0,
+     0.0,
+     -0.0,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -419.91063,
+     -27.77687,
+     8.9
+    ]
+   },
+   "A. Handles-1/M6 Washer-2": {
+    "file": "Fasteners\\M6\\M6 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     -0.0,
+     0.0,
+     -0.0,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -419.91063,
+     -27.77687,
+     12.9
+    ]
+   },
+   "A. Handles-1/HandleLeft-1": {
+    "file": "Components\\HandleLeft.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     1.0,
+     -0.0,
+     -1.0,
+     -0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -516.71776,
+     -2.72116,
+     19.85259
+    ]
+   },
+   "A. Handles-1/TopHandle-1": {
+    "file": "Components\\TopHandle.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.8927731624,
+     0.0,
+     0.4505064712,
+     -0.0,
+     1.0,
+     -0.0,
+     -0.4505064712,
+     0.0,
+     0.8927731624
+    ],
+    "T_mm": [
+     -608.39116,
+     -0.0,
+     -17.63683
+    ]
+   },
+   "A. Handles-1/HandleMiddle-1": {
+    "file": "Components\\HandleMiddle.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     1.0,
+     -0.0,
+     -1.0,
+     -0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -468.52781,
+     28.55243,
+     14.00566
+    ]
+   },
+   "A. Handles-1/M6x16-1": {
+    "file": "Fasteners\\M6\\M6x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.3941152305,
+     -0.0325315228,
+     -0.9184851034,
+     0.0128279583,
+     -0.9994707099,
+     0.0298955425,
+     -0.9189715058,
+     0.0,
+     0.3943239423
+    ],
+    "T_mm": [
+     -548.117,
+     15.0,
+     18.80273
+    ]
+   },
+   "A. Handles-1/Tensioner-1": {
+    "file": "Components\\Tensioner.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -479.21063,
+     -0.05,
+     23.0
+    ]
+   },
+   "A. Handles-1/HandleRight-1": {
+    "file": "Components\\HandleRight.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     0.0,
+     -1.0,
+     0.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "T_mm": [
+     -558.23294,
+     -37.46028,
+     7.68295
+    ]
+   },
+   "A. Handles-1/M4x30-1": {
+    "file": "Fasteners\\M4\\M4x30.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6821285084,
+     -0.0,
+     0.7312323147,
+     -0.7312323147,
+     -0.0,
+     0.6821285084,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -536.66788,
+     -15.6,
+     -0.16286
+    ]
+   },
+   "A. Handles-1/M3x8 Countersunk-1": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9181732353,
+     0.3961791387,
+     0.0,
+     -0.3961791387,
+     -0.9181732353,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -452.87089,
+     -0.05,
+     25.45
+    ]
+   },
+   "A. Handles-1/M6 Washer-1": {
+    "file": "Fasteners\\M6\\M6 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     -0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -419.91063,
+     27.67687,
+     11.4
+    ]
+   },
+   "A. Handles-1/HandleSwivel-1": {
+    "file": "Components\\HandleSwivel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     1.0,
+     -0.0,
+     -0.9999994362,
+     -0.0,
+     -0.0010618704,
+     -0.0010618704,
+     0.0,
+     0.9999994362
+    ],
+    "T_mm": [
+     -562.37389,
+     -20.4167,
+     -11.64816
+    ]
+   },
+   "A. Handles-1/CableKnob-1": {
+    "file": "Components\\CableKnob.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     -0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -419.91063,
+     27.67687,
+     18.0
+    ]
+   },
+   "A. Handles-1/M4x30-6": {
+    "file": "Fasteners\\M4\\M4x30.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0434645598,
+     0.0,
+     -0.9990549695,
+     0.9990549695,
+     0.0,
+     -0.0434645598,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -536.42225,
+     -15.6,
+     -36.89301
+    ]
+   },
+   "A. Handles-1/M4 Nut-1": {
+    "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.8660254038,
+     0.0,
+     -0.5,
+     0.5,
+     0.0,
+     -0.8660254038,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -458.11063,
+     -12.95938,
+     17.66805
+    ]
+   },
+   "A. Handles-1/M6 Nut-1": {
+    "file": "Fasteners\\M6\\M6 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     -0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -419.91063,
+     27.67687,
+     8.9
+    ]
+   },
+   "A. Handles-1/BoltSpring-1": {
+    "file": "Components\\BoltSpring.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -1.0,
+     0.0,
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -457.87089,
+     -0.05,
+     23.0
+    ]
+   },
+   "A. Handles-1/M6x16 Countersunk-1": {
+    "file": "Fasteners\\M6\\M6x16 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.3231408816,
+     -0.9463508708,
+     -0.0,
+     0.9463508708,
+     0.3231408816,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -419.91063,
+     27.67687,
+     22.5
+    ]
+   },
+   "A. Handles-1/HandleStock-1": {
+    "file": "Components\\HandleStock.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     1.0,
+     -0.0,
+     -1.0,
+     -0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -487.61069,
+     10.5,
+     22.99991
+    ]
+   },
+   "A. Handles-1/M4x30-7": {
+    "file": "Fasteners\\M4\\M4x30.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -458.11063,
+     17.0,
+     17.66805
+    ]
+   },
+   "A. Cam-1": {
+    "file": "Assemblies\\A. Cam.SLDASM",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946981,
+     -0.0871557427,
+     0.0,
+     0.0871557427,
+     -0.9961946981,
+     -0.0,
+     0.0,
+     -0.0,
+     1.0
+    ],
+    "T_mm": [
+     -299.97845,
+     115.51104,
+     23.39991
+    ]
+   },
+   "A. Cam-1/M4 Washer-2": {
+    "file": "Fasteners\\M4\\M4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9499658313,
+     -0.083111241,
+     0.3010937413,
+     -0.2999479887,
+     -0.0262420487,
+     -0.9535945464,
+     0.0871557427,
+     -0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -304.85528,
+     102.41115,
+     58.62123
+    ]
+   },
+   "A. Cam-1/M4 Nut-2": {
+    "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9869526293,
+     -0.0863471665,
+     0.1358995013,
+     -0.1353823626,
+     -0.011844422,
+     -0.990722628,
+     0.0871557427,
+     -0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -304.70275,
+     100.66781,
+     58.62123
+    ]
+   },
+   "A. Cam-1/M4 Washer-3": {
+    "file": "Fasteners\\M4\\M4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9499658313,
+     -0.083111241,
+     -0.3010937413,
+     -0.2999479887,
+     -0.0262420487,
+     0.9535945464,
+     -0.0871557427,
+     0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -292.90094,
+     103.45702,
+     -11.82141
+    ]
+   },
+   "A. Cam-1/M4 Washer-4": {
+    "file": "Fasteners\\M4\\M4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9499658313,
+     -0.083111241,
+     -0.3010937413,
+     -0.2999479887,
+     -0.0262420487,
+     0.9535945464,
+     -0.0871557427,
+     0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -304.85528,
+     102.41115,
+     -11.82141
+    ]
+   },
+   "A. Cam-1/M4x12-4": {
+    "file": "Fasteners\\M4\\M4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.987408498,
+     0.0863870498,
+     -0.1325206989,
+     -0.1320164176,
+     -0.0115499399,
+     -0.9911802381,
+     -0.0871557427,
+     0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -306.02099,
+     115.73526,
+     -11.82141
+    ]
+   },
+   "A. Cam-1/M4 Nut-3": {
+    "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9869526293,
+     -0.0863471665,
+     -0.1358995013,
+     -0.1353823626,
+     -0.011844422,
+     0.990722628,
+     -0.0871557427,
+     0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -304.70275,
+     100.66781,
+     -11.82141
+    ]
+   },
+   "A. Cam-1/M3x8 Countersunk-2": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946979,
+     -0.0871557427,
+     -1.91342e-05,
+     -1.90614e-05,
+     -1.6677e-06,
+     0.9999999998,
+     -0.0871557427,
+     0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -306.94321,
+     120.62348,
+     31.99991
+    ]
+   },
+   "A. Cam-1/M4x12-2": {
+    "file": "Fasteners\\M4\\M4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.987408498,
+     -0.0863870498,
+     -0.1325206989,
+     -0.1320164176,
+     -0.0115499399,
+     0.9911802381,
+     -0.0871557427,
+     0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -306.02099,
+     115.73526,
+     58.62123
+    ]
+   },
+   "A. Cam-1/M3x8 Countersunk-4": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9961946979,
+     0.0871557427,
+     -1.91342e-05,
+     -1.90614e-05,
+     -1.6677e-06,
+     -0.9999999998,
+     -0.0871557427,
+     0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -293.99267,
+     121.7565,
+     14.79991
+    ]
+   },
+   "A. Cam-1/LimbClampSpacer-2": {
+    "file": "Components\\LimbClampSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -0.0,
+     1.0,
+     0.0871557427,
+     -0.9961946981,
+     -0.0,
+     0.9961946981,
+     0.0871557427,
+     -0.0
+    ],
+    "T_mm": [
+     -299.30299,
+     107.79053,
+     -10.82141
+    ]
+   },
+   "A. Cam-1/M4x12-3": {
+    "file": "Fasteners\\M4\\M4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.987408498,
+     0.0863870498,
+     -0.1325206989,
+     -0.1320164176,
+     -0.0115499399,
+     -0.9911802381,
+     -0.0871557427,
+     0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -294.06665,
+     116.78112,
+     -11.82141
+    ]
+   },
+   "A. Cam-1/M3x8 Countersunk-3": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9961946979,
+     0.0871557427,
+     -1.91342e-05,
+     -1.90614e-05,
+     -1.6677e-06,
+     -0.9999999998,
+     -0.0871557427,
+     0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -306.94321,
+     120.62348,
+     14.79991
+    ]
+   },
+   "A. Cam-1/LimbClamp-2": {
+    "file": "Components\\LimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9961946981,
+     0.0871557427,
+     -0.0,
+     0.0871557427,
+     -0.9961946981,
+     -0.0,
+     -0.0,
+     0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -309.26494,
+     106.91898,
+     4.29991
+    ]
+   },
+   "A. Cam-1/M4 Nut-4": {
+    "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9869526293,
+     -0.0863471665,
+     -0.1358995013,
+     -0.1353823626,
+     -0.011844422,
+     0.990722628,
+     -0.0871557427,
+     0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -292.74842,
+     101.71368,
+     -11.82141
+    ]
+   },
+   "A. Cam-1/ExtLimbClamp-2": {
+    "file": "Components\\ExtLimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946981,
+     -0.0871557427,
+     0.0,
+     0.0871557427,
+     -0.9961946981,
+     -0.0,
+     0.0,
+     -0.0,
+     1.0
+    ],
+    "T_mm": [
+     -300.21813,
+     118.25058,
+     14.79991
+    ]
+   },
+   "A. Cam-1/LimbClamp-1": {
+    "file": "Components\\LimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946981,
+     -0.0871557427,
+     0.0,
+     0.0871557427,
+     -0.9961946981,
+     -0.0,
+     0.0,
+     -0.0,
+     1.0
+    ],
+    "T_mm": [
+     -289.34105,
+     108.66209,
+     42.49991
+    ]
+   },
+   "A. Cam-1/LimbClampSpacer-1": {
+    "file": "Components\\LimbClampSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     0.0871557427,
+     -0.9961946981,
+     -0.0,
+     -0.9961946981,
+     -0.0871557427,
+     0.0
+    ],
+    "T_mm": [
+     -299.30299,
+     107.79053,
+     57.62123
+    ]
+   },
+   "A. Cam-1/M4 Nut-1": {
+    "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9869526293,
+     -0.0863471665,
+     0.1358995013,
+     -0.1353823626,
+     -0.011844422,
+     -0.990722628,
+     0.0871557427,
+     -0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -292.74842,
+     101.71368,
+     58.62123
+    ]
+   },
+   "A. Cam-1/LeftCam-1": {
+    "file": "Components\\LeftCam.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.6701526399,
+     -0.7422233082,
+     -0.0,
+     0.7422233082,
+     -0.6701526399,
+     -0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "T_mm": [
+     -299.97845,
+     115.51104,
+     23.39991
+    ]
+   },
+   "A. Cam-1/6X25-1": {
+    "file": "Bearings\\6X25.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946981,
+     -0.0871557427,
+     0.0,
+     0.0871557427,
+     -0.9961946981,
+     -0.0,
+     0.0,
+     -0.0,
+     1.0
+    ],
+    "T_mm": [
+     -299.97845,
+     115.51104,
+     23.39991
+    ]
+   },
+   "A. Cam-1/M4 Washer-1": {
+    "file": "Fasteners\\M4\\M4 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9499658313,
+     -0.083111241,
+     0.3010937413,
+     -0.2999479887,
+     -0.0262420487,
+     -0.9535945464,
+     0.0871557427,
+     -0.9961946981,
+     -0.0
+    ],
+    "T_mm": [
+     -292.90094,
+     103.45702,
+     58.62123
+    ]
+   },
+   "A. Cam-1/M4x12-1": {
+    "file": "Fasteners\\M4\\M4x12.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.987408498,
+     -0.0863870498,
+     -0.1325206989,
+     -0.1320164176,
+     -0.0115499399,
+     0.9911802381,
+     -0.0871557427,
+     0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -294.06665,
+     116.78112,
+     58.62123
+    ]
+   },
+   "A. Cam-1/M3x8 Countersunk-1": {
+    "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946979,
+     -0.0871557427,
+     -1.91342e-05,
+     -1.90614e-05,
+     -1.6677e-06,
+     0.9999999998,
+     -0.0871557427,
+     0.9961946981,
+     0.0
+    ],
+    "T_mm": [
+     -293.99267,
+     121.7565,
+     31.99991
+    ]
+   },
+   "A. Cam-1/ExtLimbClamp-1": {
+    "file": "Components\\ExtLimbClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9961946981,
+     -0.0871557427,
+     0.0,
+     0.0871557427,
+     -0.9961946981,
+     -0.0,
+     0.0,
+     -0.0,
+     1.0
+    ],
+    "T_mm": [
+     -300.21813,
+     118.25058,
+     31.99991
+    ]
+   },
+   "A. Arm-1": {
+    "file": "Assemblies\\A. Arm.SLDASM",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9925180246,
+     0.0,
+     -0.1220982017,
+     -0.0,
+     1.0,
+     0.0,
+     0.1220982017,
+     0.0,
+     0.9925180246
+    ],
+    "T_mm": [
+     -461.61059,
+     0.0,
+     6.0
+    ]
+   },
+   "A. Arm-1/ArmSpacer-1": {
+    "file": "Components\\ArmSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9925180246,
+     0.0,
+     -0.1220982017,
+     0.1220982017,
+     0.0,
+     0.9925180246,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -357.13211,
+     14.89285,
+     22.86511
+    ]
+   },
+   "A. Arm-1/3x33 Dowel-1": {
+    "file": "Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9987635743,
+     -0.0,
+     0.0497123998,
+     0.0497123998,
+     0.0,
+     0.9987635743,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -461.61059,
+     17.9,
+     6.0
+    ]
+   },
+   "A. Arm-1/M3x8-1": {
+    "file": "Fasteners\\M3\\M3x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.7121317423,
+     0.0,
+     -0.7020458544,
+     0.7020458544,
+     0.0,
+     0.7121317423,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -290.5042,
+     -5.95,
+     -17.1662
+    ]
+   },
+   "A. Arm-1/PlateMidarmV2-2": {
+    "file": "Components\\PlateMidarmV2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9935993957,
+     -0.0,
+     -0.1129612362,
+     0.1129612362,
+     0.0,
+     -0.9935993957,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -305.85646,
+     6.0,
+     3.23014
+    ]
+   },
+   "A. Arm-1/3x27 Dowel-1": {
+    "file": "Fasteners\\3mm\\3x27 Dowel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.7096788294,
+     0.0,
+     0.7045253432,
+     -0.7045253432,
+     -0.0,
+     0.7096788294,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -375.85704,
+     -14.5,
+     -4.54928
+    ]
+   },
+   "A. Arm-1/PlateArm-1": {
+    "file": "Components\\PlateArm.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9925180246,
+     0.0,
+     -0.1220982017,
+     0.1220982017,
+     0.0,
+     0.9925180246,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -350.94483,
+     6.5,
+     -7.61395
+    ]
+   },
+   "A. Arm-1/PlateMidarmV2_M-1": {
+    "file": "Components\\PlateMidarmV2_M.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9935993957,
+     -0.0,
+     -0.1129612362,
+     0.1129612362,
+     0.0,
+     -0.9935993957,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -273.86309,
+     13.51828,
+     -51.67489
+    ]
+   },
+   "A. Arm-1/PlateArm_ M-1": {
+    "file": "Components\\PlateArm_ M.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9925180246,
+     0.0,
+     -0.1220982017,
+     0.1220982017,
+     0.0,
+     0.9925180246,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -350.94483,
+     -8.5,
+     -7.61395
+    ]
+   },
+   "A. Arm-1/M3x25-1": {
+    "file": "Fasteners\\M3\\M3x25.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2450311935,
+     -0.0,
+     0.9695151955,
+     -0.9695151955,
+     -0.0,
+     -0.2450311935,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -240.42527,
+     -14.0,
+     -6.75678
+    ]
+   },
+   "A. Arm-1/M3x8-2": {
+    "file": "Fasteners\\M3\\M3x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2450311935,
+     -0.0,
+     0.9695151955,
+     -0.9695151955,
+     -0.0,
+     -0.2450311935,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -343.76293,
+     -5.95,
+     -3.66391
+    ]
+   },
+   "A. Arm-1/M3x25-2": {
+    "file": "Fasteners\\M3\\M3x25.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.2786624218,
+     0.0,
+     -0.9603891163,
+     0.9603891163,
+     0.0,
+     0.2786624218,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -246.62694,
+     -14.0,
+     -6.79989
+    ]
+   },
+   "A. Slider-1": {
+    "file": "Assemblies\\A. Slider.SLDASM",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "A. Slider-1/M3x35-23-2": {
+    "file": "Fasteners\\M3\\M3x35-23.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.4887090806,
+     -0.0,
+     -0.872446809,
+     -0.872446809,
+     -0.0,
+     0.4887090806,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -426.81361,
+     15.4,
+     14.31346
+    ]
+   },
+   "A. Slider-1/SliderBody_MidPlate2-2": {
+    "file": "Components\\SliderBody_MidPlate2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     -0.0,
+     -1.0,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     -7.5,
+     0.0
+    ]
+   },
+   "A. Slider-1/4.3x0 Oblong Slider-3": {
+    "file": "Bearings\\4.3x0 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -250.90155,
+     -3.5,
+     6.0
+    ]
+   },
+   "A. Slider-1/2x2 Oblong Slider-4": {
+    "file": "Bearings\\2x2 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     -1.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "T_mm": [
+     -250.90155,
+     -12.5,
+     6.0
+    ]
+   },
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2": {
+    "file": "Components\\MirrorSliderBody_MidPlateV2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     -7.5,
+     0.0
+    ]
+   },
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2": {
+    "file": "Components\\MirrorSliderBody_OutPlateV2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     -12.5,
+     0.0
+    ]
+   },
+   "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2": {
+    "file": "Bearings\\Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -1.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -238.83435,
+     -3.5,
+     7.9264
+    ]
+   },
+   "A. Slider-1/2x2 Oblong Slider-3": {
+    "file": "Bearings\\2x2 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9702957263,
+     -0.0,
+     -0.2419218956,
+     -0.2419218956,
+     0.0,
+     -0.9702957263,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "T_mm": [
+     -230.43857,
+     -12.5,
+     -4.11267
+    ]
+   },
+   "A. Slider-1/FrontSpacer-2": {
+    "file": "Components\\FrontSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -0.0,
+     -1.0,
+     1.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     -7.5,
+     0.0
+    ]
+   },
+   "A. Slider-1/IgliCoating-3": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     -0.0,
+     -1.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -42.256,
+     -10.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/M3x35-23-3": {
+    "file": "Fasteners\\M3\\M3x35-23.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.4887090806,
+     -0.0,
+     -0.872446809,
+     -0.872446809,
+     -0.0,
+     0.4887090806,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -447.61059,
+     15.4,
+     6.0
+    ]
+   },
+   "A. Slider-1/IgliCoating-4": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -336.19,
+     -7.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/IgliCoating-2": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     -0.0,
+     -1.0,
+     -1.0,
+     -0.0,
+     0.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -42.256,
+     7.5,
+     -0.0
+    ]
+   },
+   "A. Slider-1/SliderBody_MidPlate2-1": {
+    "file": "Components\\SliderBody_MidPlate2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     10.5,
+     0.0
+    ]
+   },
+   "A. Slider-1/PlateSliderV3-4": {
+    "file": "Components\\PlateSliderV3.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9874961461,
+     -0.0,
+     -0.1576431459,
+     0.1576431459,
+     0.0,
+     -0.9874961461,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -244.86795,
+     10.0,
+     6.9632
+    ]
+   },
+   "A. Slider-1/4.3x0 Oblong Slider-2": {
+    "file": "Bearings\\4.3x0 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     1.0,
+     1.0,
+     -0.0,
+     0.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -250.90155,
+     3.5,
+     6.0
+    ]
+   },
+   "A. Slider-1/SliderBody_MidPlateV2-1": {
+    "file": "Components\\SliderBody_MidPlateV2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     7.5,
+     0.0
+    ]
+   },
+   "A. Slider-1/2x2 Oblong Slider-2": {
+    "file": "Bearings\\2x2 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     1.0,
+     -1.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -250.90155,
+     12.5,
+     6.0
+    ]
+   },
+   "A. Slider-1/FrontSpacer-1": {
+    "file": "Components\\FrontSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     10.5,
+     0.0
+    ]
+   },
+   "A. Slider-1/BoltGuide-1": {
+    "file": "Components\\BoltGuide.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9999948939,
+     0.0,
+     0.0031956584,
+     -0.0,
+     1.0,
+     0.0,
+     -0.0031956584,
+     -0.0,
+     0.9999948939
+    ],
+    "T_mm": [
+     -404.8249,
+     -0.0,
+     23.06082
+    ]
+   },
+   "A. Slider-1/3x33 Dowel-1": {
+    "file": "Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.1447308868,
+     0.0,
+     0.9894710559,
+     0.9894710559,
+     -0.0,
+     0.1447308868,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -230.43857,
+     15.5,
+     -4.11267
+    ]
+   },
+   "A. Slider-1/SliderBody_OutPlateV2-1": {
+    "file": "Components\\SliderBody_OutPlateV2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     12.5,
+     0.0
+    ]
+   },
+   "A. Slider-1/3x33 Dowel-2": {
+    "file": "Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6909039986,
+     -0.0,
+     -0.7229465158,
+     -0.7229465158,
+     -0.0,
+     -0.6909039986,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -250.90155,
+     15.5,
+     6.0
+    ]
+   },
+   "A. Slider-1/2x2 Oblong Slider-1": {
+    "file": "Bearings\\2x2 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9702957263,
+     -0.0,
+     0.2419218956,
+     -0.2419218956,
+     -0.0,
+     -0.9702957263,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -230.43857,
+     12.5,
+     -4.11267
+    ]
+   },
+   "A. Slider-1/FrontLock-1": {
+    "file": "Components\\FrontLock.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     3.5,
+     0.0
+    ]
+   },
+   "A. Slider-1/2x1 Oblong Slider Trimmed-1": {
+    "file": "Bearings\\2x1 Oblong Slider Trimmed.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -1.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -238.83435,
+     3.5,
+     7.9264
+    ]
+   },
+   "A. Slider-1/M3x25-2": {
+    "file": "Fasteners\\M3\\M3x25.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9971761504,
+     -0.0,
+     0.0750981036,
+     0.0750981036,
+     0.0,
+     -0.9971761504,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "T_mm": [
+     -222.22359,
+     15.5,
+     1.0
+    ]
+   },
+   "A. Slider-1/M3 Nut-2": {
+    "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -222.22359,
+     -13.7,
+     1.0
+    ]
+   },
+   "A. Slider-1/M3x25-1": {
+    "file": "Fasteners\\M3\\M3x25.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "T_mm": [
+     -221.42359,
+     15.5,
+     18.0
+    ]
+   },
+   "A. Slider-1/TriggerRight-1": {
+    "file": "Components\\TriggerRight.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -1.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -447.61059,
+     5.25,
+     6.0
+    ]
+   },
+   "A. Slider-1/Sear-1": {
+    "file": "Components\\Sear.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     -1.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -426.81361,
+     5.25,
+     14.31346
+    ]
+   },
+   "A. Slider-1/M3 Nut-1": {
+    "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9982714942,
+     -0.0,
+     -0.0587709437,
+     0.0587709437,
+     -0.0,
+     0.9982714942,
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -221.42359,
+     -13.7,
+     18.0
+    ]
+   },
+   "A. Slider-1/NutV2-1": {
+    "file": "Components\\NutV2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     1.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -417.71059,
+     -0.0,
+     16.0
+    ]
+   },
+   "A. Slider-1/M3x6-1": {
+    "file": "Fasteners\\M3\\M3x6.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.1228538036,
+     -0.0,
+     -0.9924247795,
+     0.9924247795,
+     0.0,
+     0.1228538036,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -450.83086,
+     -5.25,
+     -12.04025
+    ]
+   },
+   "A. Slider-1/M3x4-1": {
+    "file": "Fasteners\\M3\\M3x4.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -451.37783,
+     -3.75,
+     -34.0
+    ]
+   },
+   "A. Slider-1/TriggerSpringSupport-1": {
+    "file": "Components\\TriggerSpringSupport.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     -1.0,
+     -0.0,
+     -0.9396926208,
+     -0.0,
+     -0.3420201433,
+     0.3420201433,
+     0.0,
+     -0.9396926208
+    ],
+    "T_mm": [
+     -445.70863,
+     5.5,
+     12.81939
+    ]
+   },
+   "A. Slider-1/M3x35-23-1": {
+    "file": "Fasteners\\M3\\M3x35-23.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.4887090806,
+     -0.0,
+     -0.872446809,
+     -0.872446809,
+     -0.0,
+     0.4887090806,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -417.71059,
+     15.4,
+     16.0
+    ]
+   },
+   "A. Slider-1/TriggerLeft-1": {
+    "file": "Components\\TriggerLeft.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -447.61059,
+     5.25,
+     6.0
+    ]
+   },
+   "A. Slider-1/3x7.5 Dowel-1": {
+    "file": "Fasteners\\3mm\\3x7.5 Dowel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.8371691043,
+     0.0,
+     0.5469441386,
+     -0.5469441386,
+     0.0,
+     0.8371691043,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -238.83435,
+     10.0,
+     7.9264
+    ]
+   },
+   "A. Slider-1/2x1 Oblong Slider-5": {
+    "file": "Bearings\\2x1 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9702957263,
+     0.0,
+     -0.2419218956,
+     0.2419218956,
+     0.0,
+     0.9702957263,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -230.43857,
+     -3.5,
+     -4.11267
+    ]
+   },
+   "A. Slider-1/IgliCoating-6": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     -10.0,
+     0.0
+    ]
+   },
+   "A. Slider-1/M3 4mm Thick Spacer-2": {
+    "file": "Fasteners\\M3\\M3 4mm Thick Spacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9612807066,
+     0.0,
+     0.275571049,
+     0.275571049,
+     -0.0,
+     -0.9612807066,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -250.90155,
+     -18.5,
+     6.0
+    ]
+   },
+   "A. Slider-1/2x1 Oblong Slider-4": {
+    "file": "Bearings\\2x1 Oblong Slider.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9702957263,
+     -0.0,
+     0.2419218956,
+     0.2419218956,
+     0.0,
+     0.9702957263,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -230.43857,
+     3.5,
+     -4.11267
+    ]
+   },
+   "A. Slider-1/IgliCoating-5": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     8.0,
+     0.0
+    ]
+   },
+   "A. Slider-1/M3 4mm Thick Spacer-1": {
+    "file": "Fasteners\\M3\\M3 4mm Thick Spacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9826512448,
+     0.0,
+     0.185463018,
+     0.185463018,
+     -0.0,
+     -0.9826512448,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -230.43857,
+     -18.5,
+     -4.11267
+    ]
+   },
+   "A. Slider-1/IgliCoating-1": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     10.5,
+     0.0
+    ]
+   },
+   "A. Slider-1/PlateSliderV3_M-2": {
+    "file": "Components\\PlateSliderV3_M.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9874961461,
+     -0.0,
+     -0.1576431459,
+     0.1576431459,
+     0.0,
+     -0.9874961461,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -219.9534,
+     -9.06498,
+     -25.26588
+    ]
+   },
+   "A. Slider-1/M3x20 Countersunk-1": {
+    "file": "Fasteners\\M3\\M3x20 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.8940822376,
+     -0.0,
+     -0.4479028381,
+     0.4479028381,
+     0.0,
+     0.8940822376,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "T_mm": [
+     -228.32687,
+     -10.15,
+     14.87182
+    ]
+   },
+   "A. Slider-1/SliderSpacer-1": {
+    "file": "Components\\SliderSpacer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9965880671,
+     0.0,
+     -0.0825362011,
+     -0.0825362011,
+     0.0,
+     0.9965880671,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -235.31484,
+     6.49169,
+     46.78854
+    ]
+   },
+   "A. Slider-1/3x7.5 Dowel-2": {
+    "file": "Fasteners\\3mm\\3x7.5 Dowel.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -1.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -238.83435,
+     -10.0,
+     7.9264
+    ]
+   },
+   "A. Slider-1/IgliCoating-7": {
+    "file": "Components\\IgliCoating.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     -1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "T_mm": [
+     -467.61059,
+     -7.5,
+     0.0
+    ]
+   },
+   "A. Riser-1": {
+    "file": "Assemblies\\A. Riser.SLDASM",
+    "ref_config": "Preload",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -537.36749,
+     -0.05,
+     23.39991
+    ]
+   },
+   "A. Riser-1/M4x18-4": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     -0.0,
+     0.8414126434,
+     0.5403931564,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -494.16749,
+     13.45,
+     35.99991
+    ]
+   },
+   "A. Riser-1/M4x18-5": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     -0.0,
+     0.8414126434,
+     0.5403931564,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -501.16749,
+     -4.55,
+     35.99991
+    ]
+   },
+   "A. Riser-1/M4x18-3": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     -0.0,
+     0.8414126434,
+     0.5403931564,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -501.16749,
+     4.45,
+     35.99991
+    ]
+   },
+   "A. Riser-1/M4x18-6": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     -0.0,
+     0.8414126434,
+     0.5403931564,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -494.16749,
+     -13.55,
+     35.99991
+    ]
+   },
+   "A. Riser-1/M4x18-7": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     -0.0,
+     0.8414126434,
+     0.5403931564,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -516.16749,
+     -4.55,
+     35.99991
+    ]
+   },
+   "A. Riser-1/M4x8-3": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2381267221,
+     -0.0638058629,
+     -0.969135943,
+     -0.9361134366,
+     -0.2508308393,
+     0.2465269233,
+     -0.2588190451,
+     0.9659258263,
+     0.0
+    ],
+    "T_mm": [
+     -507.03733,
+     92.80237,
+     23.39991
+    ]
+   },
+   "A. Riser-1/M4x8-4": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6192676773,
+     0.165932274,
+     -0.7674464309,
+     -0.7412963279,
+     -0.1986297524,
+     -0.6411130756,
+     -0.2588190451,
+     0.9659258263,
+     0.0
+    ],
+    "T_mm": [
+     -562.4108,
+     71.75344,
+     23.39991
+    ]
+   },
+   "A. Riser-1/M4x8-5": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6192676773,
+     0.165932274,
+     -0.7674464309,
+     -0.7412963279,
+     -0.1986297524,
+     -0.6411130756,
+     -0.2588190451,
+     0.9659258263,
+     0.0
+    ],
+    "T_mm": [
+     -551.30265,
+     74.72986,
+     23.39991
+    ]
+   },
+   "A. Riser-1/M4x18-2": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     -0.0,
+     0.8414126434,
+     0.5403931564,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -516.16749,
+     4.45,
+     35.99991
+    ]
+   },
+   "A. Riser-1/M4x18-8": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     -0.0,
+     0.8414126434,
+     0.5403931564,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -524.16749,
+     -13.55,
+     35.99991
+    ]
+   },
+   "A. Riser-1/RiserLeft-1": {
+    "file": "Components\\RiserLeft.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     -0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -509.16749,
+     -0.05,
+     22.99991
+    ]
+   },
+   "A. Riser-1/TopCylLimbRetainer-1": {
+    "file": "Components\\TopCylLimbRetainer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2588190451,
+     0.9659258263,
+     0.0,
+     -0.9659258263,
+     -0.2588190451,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -519.01349,
+     57.35503,
+     20.24366
+    ]
+   },
+   "A. Riser-1/LimbCushion-1": {
+    "file": "Components\\LimbCushion.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     -0.0,
+     -1.0,
+     0.9659258263,
+     0.2588190451,
+     -0.0,
+     0.2588190451,
+     -0.9659258263,
+     -0.0
+    ],
+    "T_mm": [
+     -509.0893,
+     85.00561,
+     40.89991
+    ]
+   },
+   "A. Riser-1/M3x16-1": {
+    "file": "Fasteners\\M3\\M3x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9963067702,
+     -0.0858651243,
+     -0.0,
+     0.0858651243,
+     0.9963067702,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -509.73688,
+     67.75004,
+     32.89991
+    ]
+   },
+   "A. Riser-1/BottomCylLimbRetainer-1": {
+    "file": "Components\\BottomCylLimbRetainer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2588190451,
+     0.9659258263,
+     0.0,
+     0.9659258263,
+     0.2588190451,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -480.08485,
+     67.78593,
+     26.55616
+    ]
+   },
+   "A. Riser-1/M4x8-2": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2381267221,
+     -0.0638058629,
+     -0.969135943,
+     -0.9361134366,
+     -0.2508308393,
+     0.2465269233,
+     -0.2588190451,
+     0.9659258263,
+     0.0
+    ],
+    "T_mm": [
+     -514.76474,
+     90.73182,
+     23.39991
+    ]
+   },
+   "A. Riser-1/M4x18-1": {
+    "file": "Fasteners\\M4\\M4x18.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.5403931564,
+     -0.8414126434,
+     -0.0,
+     0.8414126434,
+     0.5403931564,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -524.16749,
+     13.45,
+     35.99991
+    ]
+   },
+   "A. Riser-1/M3 Nut-1": {
+    "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -509.73688,
+     67.75004,
+     15.19991
+    ]
+   },
+   "A. Riser-1/RearLimbHolder-1": {
+    "file": "Components\\RearLimbHolder.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     -0.2588190451,
+     0.0,
+     -0.2588190451,
+     0.9659258263,
+     0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -546.23959,
+     69.3572,
+     23.39991
+    ]
+   },
+   "A. Riser-1/RiserClamp-1": {
+    "file": "Components\\RiserClamp.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     1.0,
+     0.0,
+     -0.0,
+     0.0,
+     -1.0,
+     0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -472.36749,
+     -0.55,
+     35.99991
+    ]
+   },
+   "A. Riser-1/25mm Limb Preload-1": {
+    "file": "Components\\25mm Limb Preload.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     -0.2588190451,
+     0.0,
+     -0.2588190451,
+     0.9659258263,
+     0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -574.18208,
+     57.72893,
+     42.49991
+    ]
+   },
+   "A. Riser-1/RiserRight-1": {
+    "file": "Components\\RiserRight.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     -0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -509.16749,
+     -0.05,
+     22.99991
+    ]
+   },
+   "A. Riser-1/FrontLimbHolder-1": {
+    "file": "Components\\FrontLimbHolder.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     -0.0,
+     -1.0,
+     0.9659258263,
+     0.2588190451,
+     -0.0,
+     0.2588190451,
+     -0.9659258263,
+     -0.0
+    ],
+    "T_mm": [
+     -509.86576,
+     87.90339,
+     23.39991
+    ]
+   },
+   "A. Riser-1/M4x8-1": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.6192676773,
+     0.165932274,
+     -0.7674464309,
+     -0.7412963279,
+     -0.1986297524,
+     -0.6411130756,
+     -0.2588190451,
+     0.9659258263,
+     0.0
+    ],
+    "T_mm": [
+     -573.51894,
+     68.77702,
+     23.39991
+    ]
+   },
+   "A. Riser-1/M5x50-1": {
+    "file": "Fasteners\\M5\\M5x50.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9459005226,
+     0.3244567788,
+     0.0,
+     -0.3244567788,
+     -0.9459005226,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -501.52651,
+     69.95,
+     52.39991
+    ]
+   },
+   "A. Riser-1/M3x6-1": {
+    "file": "Fasteners\\M3\\M3x6.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.872119729,
+     -0.2336837771,
+     -0.4298826242,
+     0.415234729,
+     0.1112618103,
+     -0.9028847819,
+     0.2588190451,
+     -0.9659258263,
+     -0.0
+    ],
+    "T_mm": [
+     -507.40698,
+     78.72709,
+     41.39991
+    ]
+   },
+   "A. Riser-1/25mm Limb-1": {
+    "file": "Components\\25mm Limb.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     -0.2588190451,
+     0.0,
+     -0.2588190451,
+     0.9659258263,
+     0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -574.18208,
+     57.72893,
+     42.49991
+    ]
+   },
+   "A. Riser-1/M3 Washer-1": {
+    "file": "Fasteners\\M3\\M3 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9999376833,
+     -0.0111637579,
+     -0.0,
+     -0.0111637579,
+     -0.9999376833,
+     0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -509.73688,
+     67.75004,
+     16.64991
+    ]
+   },
+   "A. Riser-1/M4x12 Countersunk-1": {
+    "file": "Fasteners\\M4\\M4x12 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9237280213,
+     -0.3830490081,
+     -0.0,
+     0.3830490081,
+     0.9237280213,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -473.36749,
+     5.2,
+     26.94991
+    ]
+   },
+   "A. Riser-1/M3x6-2": {
+    "file": "Fasteners\\M3\\M3x6.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.872119729,
+     0.2336837771,
+     -0.4298826242,
+     0.415234729,
+     0.1112618103,
+     0.9028847819,
+     0.2588190451,
+     -0.9659258263,
+     -0.0
+    ],
+    "T_mm": [
+     -507.40698,
+     78.72709,
+     5.39991
+    ]
+   },
+   "A. Riser-1/M3 Nut-3": {
+    "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -1.0,
+     -0.0,
+     0.0,
+     -0.0,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -493.31614,
+     72.14996,
+     15.19991
+    ]
+   },
+   "A. Riser-1/M3 Washer-2": {
+    "file": "Fasteners\\M3\\M3 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0111637579,
+     0.9999376833,
+     -0.0,
+     0.9999376833,
+     -0.0111637579,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -499.32654,
+     61.73963,
+     16.64991
+    ]
+   },
+   "A. Riser-1/M3 Nut-2": {
+    "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     1.0,
+     -0.0,
+     1.0,
+     0.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -499.32654,
+     61.73963,
+     15.19991
+    ]
+   },
+   "A. Riser-1/M3x16-3": {
+    "file": "Fasteners\\M3\\M3x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9963067702,
+     0.0858651243,
+     0.0,
+     -0.0858651243,
+     -0.9963067702,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -493.31614,
+     72.14996,
+     32.89991
+    ]
+   },
+   "A. Riser-1/25mm Limb-2": {
+    "file": "Components\\25mm Limb.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     -0.2588190451,
+     0.0,
+     -0.2588190451,
+     0.9659258263,
+     0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -574.18208,
+     57.72893,
+     4.29991
+    ]
+   },
+   "A. Riser-1/M3 Washer-3": {
+    "file": "Fasteners\\M3\\M3 Washer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9999376833,
+     0.0111637579,
+     0.0,
+     0.0111637579,
+     0.9999376833,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -493.31614,
+     72.14996,
+     16.64991
+    ]
+   },
+   "A. Riser-1/M3x16-2": {
+    "file": "Fasteners\\M3\\M3x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0858651243,
+     0.9963067702,
+     -0.0,
+     -0.9963067702,
+     0.0858651243,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -499.32654,
+     61.73963,
+     32.89991
+    ]
+   },
+   "A. Riser-1/TopCylLimbRetainer-2": {
+    "file": "Components\\TopCylLimbRetainer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2588190451,
+     0.9659258263,
+     0.0,
+     0.9659258263,
+     0.2588190451,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -480.08485,
+     67.78593,
+     26.55616
+    ]
+   },
+   "A. Riser-1/LimbCushion-2": {
+    "file": "Components\\LimbCushion.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     1.0,
+     -0.9659258263,
+     -0.2588190451,
+     0.0,
+     0.2588190451,
+     -0.9659258263,
+     -0.0
+    ],
+    "T_mm": [
+     -509.0893,
+     85.00561,
+     5.89991
+    ]
+   },
+   "A. Riser-1/M3x16-4": {
+    "file": "Fasteners\\M3\\M3x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0858651243,
+     0.9963067702,
+     0.0,
+     -0.9963067702,
+     -0.0858651243,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -499.32654,
+     -61.83963,
+     32.89991
+    ]
+   },
+   "A. Riser-1/M4x8-8": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.6192676773,
+     0.165932274,
+     0.7674464309,
+     -0.7412963279,
+     0.1986297524,
+     -0.6411130756,
+     -0.2588190451,
+     -0.9659258263,
+     0.0
+    ],
+    "T_mm": [
+     -551.30265,
+     -74.82986,
+     23.39991
+    ]
+   },
+   "A. Riser-1/TopCylLimbRetainer-3": {
+    "file": "Components\\TopCylLimbRetainer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2588190451,
+     -0.9659258263,
+     0.0,
+     0.9659258263,
+     -0.2588190451,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -480.08485,
+     -67.88593,
+     20.24366
+    ]
+   },
+   "A. Riser-1/M3x16-6": {
+    "file": "Fasteners\\M3\\M3x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9963067702,
+     -0.0858651243,
+     0.0,
+     0.0858651243,
+     -0.9963067702,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -509.73688,
+     -67.85004,
+     32.89991
+    ]
+   },
+   "A. Riser-1/25mm Limb-4": {
+    "file": "Components\\25mm Limb.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     0.2588190451,
+     0.0,
+     -0.2588190451,
+     -0.9659258263,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -574.18208,
+     -57.82893,
+     4.29991
+    ]
+   },
+   "A. Riser-1/FrontLimbHolder-2": {
+    "file": "Components\\FrontLimbHolder.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     1.0,
+     0.9659258263,
+     -0.2588190451,
+     -0.0,
+     0.2588190451,
+     0.9659258263,
+     -0.0
+    ],
+    "T_mm": [
+     -509.86576,
+     -88.00339,
+     23.39991
+    ]
+   },
+   "A. Riser-1/M5x50-2": {
+    "file": "Fasteners\\M5\\M5x50.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9459005226,
+     0.3244567788,
+     -0.0,
+     -0.3244567788,
+     0.9459005226,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -501.52651,
+     -70.05,
+     52.39991
+    ]
+   },
+   "A. Riser-1/M4x8-6": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.2381267221,
+     -0.0638058629,
+     0.969135943,
+     -0.9361134366,
+     0.2508308393,
+     0.2465269233,
+     -0.2588190451,
+     -0.9659258263,
+     0.0
+    ],
+    "T_mm": [
+     -507.03733,
+     -92.90237,
+     23.39991
+    ]
+   },
+   "A. Riser-1/M4x8-7": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.2381267221,
+     -0.0638058629,
+     0.969135943,
+     -0.9361134366,
+     0.2508308393,
+     0.2465269233,
+     -0.2588190451,
+     -0.9659258263,
+     0.0
+    ],
+    "T_mm": [
+     -514.76474,
+     -90.83182,
+     23.39991
+    ]
+   },
+   "A. Riser-1/25mm Limb-3": {
+    "file": "Components\\25mm Limb.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     0.2588190451,
+     0.0,
+     -0.2588190451,
+     -0.9659258263,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -574.18208,
+     -57.82893,
+     42.49991
+    ]
+   },
+   "A. Riser-1/M3x16-5": {
+    "file": "Fasteners\\M3\\M3x16.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.9963067702,
+     0.0858651243,
+     -0.0,
+     -0.0858651243,
+     0.9963067702,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -493.31614,
+     -72.24996,
+     32.89991
+    ]
+   },
+   "A. Riser-1/LimbCushion-3": {
+    "file": "Components\\LimbCushion.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.0,
+     -0.0,
+     -1.0,
+     -0.9659258263,
+     0.2588190451,
+     0.0,
+     0.2588190451,
+     0.9659258263,
+     -0.0
+    ],
+    "T_mm": [
+     -509.0893,
+     -85.10561,
+     40.89991
+    ]
+   },
+   "A. Riser-1/25mm Limb Preload-3": {
+    "file": "Components\\25mm Limb Preload.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     -0.2588190451,
+     0.0,
+     -0.2588190451,
+     0.9659258263,
+     0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -574.18208,
+     57.72893,
+     4.29991
+    ]
+   },
+   "A. Riser-1/M3x6-4": {
+    "file": "Fasteners\\M3\\M3x6.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.872119729,
+     -0.2336837771,
+     0.4298826242,
+     0.415234729,
+     -0.1112618103,
+     -0.9028847819,
+     0.2588190451,
+     0.9659258263,
+     -0.0
+    ],
+    "T_mm": [
+     -507.40698,
+     -78.82709,
+     41.39991
+    ]
+   },
+   "A. Riser-1/M4x8-9": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.6192676773,
+     0.165932274,
+     0.7674464309,
+     -0.7412963279,
+     0.1986297524,
+     -0.6411130756,
+     -0.2588190451,
+     -0.9659258263,
+     0.0
+    ],
+    "T_mm": [
+     -573.51894,
+     -68.87702,
+     23.39991
+    ]
+   },
+   "A. Riser-1/LimbCushion-4": {
+    "file": "Components\\LimbCushion.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     0.0,
+     0.0,
+     1.0,
+     0.9659258263,
+     -0.2588190451,
+     -0.0,
+     0.2588190451,
+     0.9659258263,
+     -0.0
+    ],
+    "T_mm": [
+     -509.0893,
+     -85.10561,
+     5.89991
+    ]
+   },
+   "A. Riser-1/M4x8-10": {
+    "file": "Fasteners\\M4\\M4x8.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.6192676773,
+     0.165932274,
+     0.7674464309,
+     -0.7412963279,
+     0.1986297524,
+     -0.6411130756,
+     -0.2588190451,
+     -0.9659258263,
+     0.0
+    ],
+    "T_mm": [
+     -562.4108,
+     -71.85344,
+     23.39991
+    ]
+   },
+   "A. Riser-1/M4x12 Countersunk-2": {
+    "file": "Fasteners\\M4\\M4x12 Countersunk.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9237280213,
+     -0.3830490081,
+     0.0,
+     0.3830490081,
+     -0.9237280213,
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -473.36749,
+     -5.3,
+     26.94991
+    ]
+   },
+   "A. Riser-1/RearLimbHolder-2": {
+    "file": "Components\\RearLimbHolder.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     0.2588190451,
+     0.0,
+     -0.2588190451,
+     -0.9659258263,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -546.23959,
+     -69.4572,
+     23.39991
+    ]
+   },
+   "A. Riser-1/25mm Limb Preload-4": {
+    "file": "Components\\25mm Limb Preload.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     0.2588190451,
+     0.0,
+     -0.2588190451,
+     -0.9659258263,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -574.18208,
+     -57.82893,
+     4.29991
+    ]
+   },
+   "A. Riser-1/25mm Limb Preload-2": {
+    "file": "Components\\25mm Limb Preload.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.9659258263,
+     0.2588190451,
+     0.0,
+     -0.2588190451,
+     -0.9659258263,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -574.18208,
+     -57.82893,
+     42.49991
+    ]
+   },
+   "A. Riser-1/M3x6-3": {
+    "file": "Fasteners\\M3\\M3x6.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.872119729,
+     0.2336837771,
+     0.4298826242,
+     0.415234729,
+     -0.1112618103,
+     0.9028847819,
+     0.2588190451,
+     0.9659258263,
+     -0.0
+    ],
+    "T_mm": [
+     -507.40698,
+     -78.82709,
+     5.39991
+    ]
+   },
+   "A. Riser-1/BottomCylLimbRetainer-2": {
+    "file": "Components\\BottomCylLimbRetainer.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": false,
+    "virtual": false,
+    "R_rowvec": [
+     -0.2588190451,
+     -0.9659258263,
+     0.0,
+     -0.9659258263,
+     0.2588190451,
+     0.0,
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -519.01349,
+     -57.45503,
+     26.55616
+    ]
+   },
+   "LoadSecondaryString^PX2-1": {
+    "file": "C:\\Users\\gabri\\AppData\\Local\\Temp\\swx21576\\VC~~\\PX2\\LoadSecondaryString^PX2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": true,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "PreloadPrimaryString^PX2-1": {
+    "file": "C:\\Users\\gabri\\AppData\\Local\\Temp\\swx21576\\VC~~\\PX2\\PreloadPrimaryString^PX2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": true,
+    "virtual": true,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "LoadPrimaryString^PX2-1": {
+    "file": "C:\\Users\\gabri\\AppData\\Local\\Temp\\swx21576\\VC~~\\PX2\\LoadPrimaryString^PX2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": true,
+    "fixed": false,
+    "virtual": true,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "PreloadSecondaryString^PX2-1": {
+    "file": "C:\\Users\\gabri\\AppData\\Local\\Temp\\swx21576\\VC~~\\PX2\\PreloadSecondaryString^PX2.SLDPRT",
+    "ref_config": "Default",
+    "suppressed": false,
+    "fixed": true,
+    "virtual": true,
+    "R_rowvec": [
+     0.0,
+     1.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "baseline_errors": {
+  "PX2_whats_wrong_Load": [],
+  "PX2_whats_wrong_Preload": [
+   {
+    "fonction": "MirrorA. Cam-3",
+    "code": 1,
+    "nom": "swFeatureErrorUnknown",
+    "avertissement": true
+   }
+  ],
+  "mate_errors_by_assembly_doc": {
+   "PX2": [],
+   "A. Arm": [],
+   "A. Slider": [],
+   "A. Handles": [],
+   "A. Riser": [],
+   "A. Cam": [],
+   "MirrorA. Cam": [
+    {
+     "mate": "Concentric1",
+     "type": "MateConcentric",
+     "suppressed": false,
+     "err": 48,
+     "warn": false,
+     "err_name": "swFeatureErrorMateBroken"
+    },
+    {
+     "mate": "Concentric2",
+     "type": "MateConcentric",
+     "suppressed": false,
+     "err": 48,
+     "warn": false,
+     "err_name": "swFeatureErrorMateBroken"
+    },
+    {
+     "mate": "Concentric4",
+     "type": "MateConcentric",
+     "suppressed": false,
+     "err": 48,
+     "warn": false,
+     "err_name": "swFeatureErrorMateBroken"
+    },
+    {
+     "mate": "Concentric5",
+     "type": "MateConcentric",
+     "suppressed": false,
+     "err": 48,
+     "warn": false,
+     "err_name": "swFeatureErrorMateBroken"
+    },
+    {
+     "mate": "Concentric6",
+     "type": "MateConcentric",
+     "suppressed": false,
+     "err": 48,
+     "warn": false,
+     "err_name": "swFeatureErrorMateBroken"
+    },
+    {
+     "mate": "Concentric7",
+     "type": "MateConcentric",
+     "suppressed": false,
+     "err": 48,
+     "warn": false,
+     "err_name": "swFeatureErrorMateBroken"
+    }
+   ]
+  },
+  "mate_counts": {
+   "PX2": {
+    "mates": 26,
+    "suppressed": [
+     "Concentric4",
+     "Concentric5",
+     "Concentric8",
+     "Concentric10",
+     "Parallel1",
+     "Coincident11",
+     "Parallel3",
+     "Coincident18",
+     "Parallel4"
+    ]
+   },
+   "A. Arm": {
+    "mates": 26,
+    "suppressed": []
+   },
+   "A. Slider": {
+    "mates": 97,
+    "suppressed": [
+     "Parallel6",
+     "Parallel7"
+    ]
+   },
+   "A. Handles": {
+    "mates": 43,
+    "suppressed": []
+   },
+   "A. Riser": {
+    "mates": 46,
+    "suppressed": []
+   },
+   "A. Cam": {
+    "mates": 19,
+    "suppressed": []
+   },
+   "MirrorA. Cam": {
+    "mates": 15,
+    "suppressed": []
+   }
+  },
+  "feature_errors_other_docs": {
+   "MirrorA. Cam": [
+    {
+     "feature": "Mates",
+     "type": "MateGroup",
+     "err": 1,
+     "name": "swFeatureErrorUnknown",
+     "warn": true
+    }
+   ]
+  }
+ }
+}

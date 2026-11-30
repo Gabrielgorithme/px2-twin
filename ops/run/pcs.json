@@ -68,11 +68,6 @@
      "lane": "STR"
     },
     {
-     "name": "BAL",
-     "role": "lane",
-     "lane": "BAL"
-    },
-    {
      "name": "AUD-W",
      "role": "auditor",
      "model": "fable"
