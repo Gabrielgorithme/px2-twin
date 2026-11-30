@@ -1,7 +1,7 @@
 {
  "task": "CORE-07",
- "state": "auditing",
- "audits": 0,
+ "state": "audited",
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -24,12 +24,19 @@
    "to": "auditing",
    "by": "AUD-M",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T00:11:55+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #1 pass"
   }
  ],
  "branch": "task/CORE-07",
  "by": "AUD-M",
- "time": "2026-12-01T00:04:57+01:00",
- "note": "",
+ "time": "2026-12-01T00:11:55+01:00",
+ "note": "audit #1 pass",
  "commit": "5ce1623176750b1bf86b31eca1072f6a8b248c24",
  "auditor": "AUD-M"
 }
