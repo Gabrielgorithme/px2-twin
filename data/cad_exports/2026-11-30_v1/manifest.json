@@ -1,0 +1,170 @@
+{
+ "id": "2026-11-30_v1",
+ "task": "CAD-01",
+ "source": {
+  "assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+  "assembly_file_mtime": "2026-11-30T07:04:33 (unchanged by this read)",
+  "read": "2026-11-30, CAD lane, task CAD-01, SolidWorks 2025 (33.5.0) API, read-only (no save; Preload switch discarded by close-without-save, Load pose re-verified identical: max |dT| 0)",
+  "provenance": {
+   "geometry": "CAD",
+   "mass_com_inertia": "assumed",
+   "density": "assumed",
+   "material_assignment": "CAD, not confirmed",
+   "measured_values_in_pack": 0,
+   "text": "Geometry (poses, volumes, meshes, landmark positions, mates) is read from the SolidWorks model: the CadSnapshot layer, nominal design geometry, not an as-built part. Masses, centres of mass and inertias are `assumed`: CAD volume x a material-database density, with the material the CAD happens to assign, which nobody has confirmed (the latch parts carry 6061-T6 in the CAD while the twin uses 7075 / steel). Nothing in this pack is a physical measurement and no value from it may be carried as `measured`."
+  }
+ },
+ "frames": {
+  "Load": {
+   "world_to_B": "identity",
+   "matrix_rowvec_homogeneous": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "basis": "PX2 world in the saved Load configuration"
+  },
+  "Preload": {
+   "world_to_B": "p_B = p_world_Preload @ C (row vector, homogeneous)",
+   "matrix_rowvec_homogeneous": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     231.723859827,
+     0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "translation_mm": [
+    231.72386,
+    0.0,
+    -0.0
+   ],
+   "basis": "body reference A. Slider-1/SliderBody_MidPlateV2-1 put back on its Load pose; the Preload solve floats (no structural part is fixed), so this offset is a property of this solve, not a frame P"
+  },
+  "landmarks": {
+   "nut pivot": {
+    "component": "A. Slider-1/NutV2-1",
+    "expected_B_xz": [
+     -185.99,
+     16.0
+    ],
+    "cad_axis_B_xz_Load": [
+     -185.9867,
+     16.0
+    ],
+    "hole_dia_mm": 3.0,
+    "residual_Load_mm": 0.0033,
+    "cad_axis_B_xz_Preload": [
+     -185.9867,
+     16.0
+    ],
+    "residual_Preload_mm": 0.0033
+   },
+   "trigger pivot": {
+    "component": "A. Slider-1/TriggerLeft-1",
+    "expected_B_xz": [
+     -215.89,
+     6.0
+    ],
+    "cad_axis_B_xz_Load": [
+     -215.8867,
+     6.0
+    ],
+    "hole_dia_mm": 3.0,
+    "residual_Load_mm": 0.0033,
+    "cad_axis_B_xz_Preload": [
+     -215.8867,
+     6.0
+    ],
+    "residual_Preload_mm": 0.0033
+   },
+   "lever pivot": {
+    "component": "A. Arm-1/PlateArm-1",
+    "expected_B_xz": [
+     -229.89,
+     6.0
+    ],
+    "cad_axis_B_xz_Load": [
+     -229.8867,
+     6.0
+    ],
+    "hole_dia_mm": 3.05,
+    "residual_Load_mm": 0.0033,
+    "cad_axis_B_xz_Preload": [
+     -229.8867,
+     6.0
+    ],
+    "residual_Preload_mm": 0.0033
+   },
+   "sear pivot": {
+    "component": "A. Slider-1/Sear-1",
+    "expected_B_xz": [
+     -195.09,
+     14.31
+    ],
+    "cad_axis_B_xz_Load": [
+     -195.0898,
+     14.3135
+    ],
+    "hole_dia_mm": 3.0,
+    "residual_Load_mm": 0.0035,
+    "cad_axis_B_xz_Preload": [
+     -195.0898,
+     14.3135
+    ],
+    "residual_Preload_mm": 0.0035
+   }
+  },
+  "max_residual_mm": 0.0035,
+  "body_plates_max_abs_dT_after_C": 3.262555843233408e-11
+ },
+ "files": {
+  "mass_properties.json": "Load, BAL layout; subassembly rows and __assembly__ are the physical content, SolidWorks values with hidden parts under including_hidden",
+  "mass_properties_preload.json": "Preload, same layout",
+  "transforms.json": "per component: Load and Preload pose in B, mesh file, group",
+  "groups.json": "moving-part groups, the joints between them in the Load suppression state, and the mates suppressed in Load",
+  "checks.json": "self-checks",
+  "meshes/": "binary STL per (part file, configuration), part frame, mm, SolidWorks display tessellation",
+  "raw/": "SolidWorks reads this pack is built from"
+ },
+ "rebuild": "python data/cad_exports/tools/build_cad01.py"
+}

@@ -1,7 +1,7 @@
 {
  "task": "CAD-01",
- "state": "doing",
- "audits": 2,
+ "state": "done",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -108,12 +108,40 @@
    "to": "doing",
    "by": "CAD",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T00:23:41+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CAD",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T00:30:48+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T00:35:39+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #3 pass"
+  },
+  {
+   "t": "2026-12-01T00:39:22+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/CAD-01",
- "by": "CAD",
- "time": "2026-12-01T00:18:40+01:00",
- "note": "",
- "commit": "69a9a2997302eb15de9e4e2cc3dcc2bab6877227",
+ "by": "SUP",
+ "time": "2026-12-01T00:39:22+01:00",
+ "note": "merged into main",
+ "commit": "fb5c7be0433f70d1e1da0a888b60fa2668481d69",
  "auditor": "AUD-M"
 }
