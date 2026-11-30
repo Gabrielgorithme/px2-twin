@@ -8,3 +8,4 @@
 {"t": "2026-12-01T00:18:35+01:00", "pc": "MSI", "kind": "milestone", "text": "DRY-01 done: Dry run: prove lane, audit and merge end to end"}
 {"t": "2026-12-01T00:22:16+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-07 done: Helper refuses commits that carry a personal identity"}
 {"t": "2026-12-01T00:39:25+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-01 done: Export pack v1 for the twin (read-only)"}
+{"t": "2026-12-01T00:43:10+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-01 done: Baseline and metrics"}
