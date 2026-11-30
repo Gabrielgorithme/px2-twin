@@ -1,0 +1,1 @@
+- 2026-11-30T21:17:04+01:00 BAL-01: fix list #21 '63 g per side' read as the A. Cam subassembly (cam, clamps, spacers, 6X25 axle, fasteners) without limbs, which sit in A. Riser; the 50 mm of limb inside the tip clamp (18 g/side at 1.9 g/cm3) is added separately. Reversible: CAD-01 masses replace it.
