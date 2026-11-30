@@ -49,7 +49,7 @@ Noticed and filed:
 
 ## For the next lane
 - STR-01..04 and the string_opt map: use 1.0 % as the default. A >1.0 % alternative may use 1.2 % only if labelled "epoxy strips assumed (STR-05)".
-- `px2_twin/sims/string_opt/__init__.py` exists untracked in this clone. It was left by an earlier session for another STR task and is not part of STR-05.
+- `px2_twin/sims/string_opt/__init__.py` (a one-line package docstring, left by an earlier session for the string_opt map) is committed on this branch so the clone is clean for submit. It holds no code and is not part of STR-05.
 - The old wip note was moved to `ops/reports/_archive/`.
 
 ## Session note (final session)
