@@ -1116,7 +1116,9 @@ class _LatchSim:
     PULL_ANGLE_TOL_DEG = 1e-6   # touching angle resolution
     PULL_PROBE_DEG = 0.01       # overlap used to read the contact point and normal of a touching pair
     BREAK_LATTICE_DEG = 2.0 ** -12  # break resolution (0.000244 deg); grid steps 0.25 / 2^n sit on it exactly
-    HOLD_SCAN_DEG = 2.0 ** -6   # hold-test lattice (0.0156 deg); the trigger output step is a multiple of it
+    HOLD_SCAN_DEG = 2.0 ** -8   # hold-test lattice (0.0039 deg); the trigger output step is a multiple of it.
+    # 2^-6 missed a run-away window narrower than 0.0156 deg (mc777_193, mu 0.30: 4.546 deg at 2^-6, 4.159 at 2^-7
+    # and 2^-8; docs/trigger_v3/convergence.md)
     PULL_DIFF_DEG = 2.0 ** -9   # trigger increment for the release-motion derivatives (0.002 deg)
 
     def _sear_open_sign(self) -> float:
@@ -1304,6 +1306,11 @@ class _LatchSim:
                 last_ok, last_ref = deg, dict(ref)
                 if j % sub == 0:
                     record(deg)
+                else:
+                    # peak pull on the scan lattice too, not only on the output grid: the peak can sit between
+                    # two output steps (mc777_102: +2.0 to +3.6 N at quarter step with output-grid sampling)
+                    self.holder, self.held, self.latched = "nut", True, True
+                    peak = max(peak, float(_eval_trigger_forces(self, f_string, mu, lt)["F_trig"]))
                 continue
             fail_deg = deg
             break
