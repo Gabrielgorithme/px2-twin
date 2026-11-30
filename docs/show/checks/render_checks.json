@@ -1,0 +1,153 @@
+{
+ "base": "http://127.0.0.1:59259",
+ "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+ "window": [
+  1600,
+  1000
+ ],
+ "steps": [
+  {
+   "step": "01 part tree loads (realistic look)",
+   "pass": true,
+   "tree_items": 191,
+   "manifest_parts": 191,
+   "look": "realistic",
+   "png": "01_part_tree_realistic.png"
+  },
+  {
+   "step": "02 orbit by mouse drag",
+   "pass": true,
+   "camera_before": [
+    236.0,
+    -510.1,
+    270.1
+   ],
+   "camera_after": [
+    -881.2,
+    -237.1,
+    -215.7
+   ],
+   "moved_mm": 1248.5,
+   "orbit_radius_mm": 746.0,
+   "png": "02_orbit_drag.png"
+  },
+  {
+   "step": "03 select part by mouse click in view",
+   "pass": true,
+   "clicked_px": [
+    968,
+    337
+   ],
+   "selected": "LeftCam#1",
+   "info_panel": "LeftCam#1",
+   "tree_highlight": "LeftCam#1",
+   "png": "03_select_by_click.png"
+  },
+  {
+   "step": "04 look switch realistic -> engineering (button click)",
+   "pass": true,
+   "realistic_material": "MeshStandardMaterial",
+   "engineering_material": "MeshLambertMaterial",
+   "parts_with_edges": 191,
+   "png": "04_look_engineering.png"
+  },
+  {
+   "step": "04b look switch back to realistic",
+   "pass": true,
+   "material": "MeshStandardMaterial"
+  },
+  {
+   "step": "05 timeline band click -> trigger pull frame; contact + force overlays",
+   "pass": true,
+   "frame": {
+    "phase": "trigger_pull",
+    "sim": "latch_contact",
+    "sample": 253,
+    "N_ns": 952.2,
+    "contacts": 2,
+    "forces": 2
+   },
+   "run_N_ns_N": 952.2,
+   "overlay_labels": 4,
+   "png": "05_timeline_trigger_pull_contacts_forces.png"
+  },
+  {
+   "step": "06 slider drag scrubs the Draw phase; values are the raw draw_force sample",
+   "pass": true,
+   "frame": {
+    "phase": "draw",
+    "sim": "draw_force",
+    "sample": 269,
+    "draw_mm": 136.59571488548437,
+    "hook_N": 428.64973544680134,
+    "lines": 5
+   },
+   "run_sample": [
+    136.59571488548437,
+    428.64973544680134
+   ],
+   "png": "06_scrub_draw_simulated_lines.png"
+  },
+  {
+   "step": "07 overlay toggles hide provenance chips and check badges; stress marked n/a",
+   "pass": true,
+   "toggles": [
+    "frame:on",
+    "contacts:off",
+    "forces:on",
+    "simlines:on",
+    "checks:off",
+    "provenance:off",
+    "stress:off"
+   ],
+   "png": "07_overlays_toggled_off.png"
+  },
+  {
+   "step": "08 a phase with no simulation is shown as such",
+   "pass": true,
+   "readout": "Launch no simulation no simulation yet (BAL)",
+   "png": "08_empty_phase_launch.png"
+  },
+  {
+   "step": "09 3D view served by the existing app (same origin), 2D panels still work",
+   "pass": true,
+   "iframe_src": "http://127.0.0.1:59259/web/3d/index.html?embed=1&preset=frozen_2026_11_29",
+   "ready": "1",
+   "status_2d": "2 FAIL, 5 WARN",
+   "external_urls": [],
+   "png": [
+    "09a_main_app_2d_panels.png",
+    "09b_main_app_3d_view.png"
+   ]
+  },
+  {
+   "step": "10 in-page self-test",
+   "pass": true,
+   "parts_loaded": 191,
+   "frames_total": 1345,
+   "frames_expected": 1345,
+   "phases": [
+    "return:361",
+    "catch:0",
+    "draw:288",
+    "latch:253",
+    "stow:361",
+    "trigger_pull:31",
+    "release:51",
+    "launch:0",
+    "after_shot:0"
+   ],
+   "overlays": [
+    "frame:ok",
+    "contacts:na",
+    "forces:ok",
+    "simlines:ok",
+    "checks:ok",
+    "provenance:ok",
+    "stress:na"
+   ],
+   "not_validated": 5
+  }
+ ],
+ "pass": true
+}

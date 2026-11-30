@@ -1,0 +1,4443 @@
+{
+ "id": "px2_2026-11-15",
+ "pipeline": "tools/mesh_pipeline.py 1.0.0",
+ "generated": "2026-11-30T21:24:48+01:00",
+ "source": {
+  "file": "PX2.STEP",
+  "bytes": 16574354,
+  "sha256": "4f47468d963f20ae5484ed6512b07a4a53c7f72b30d1503c1d08b883ccb17335",
+  "step_header_time": "2026-11-15T10:48:11",
+  "n_products": 92
+ },
+ "frame": "B",
+ "units": "mm",
+ "pose": "as exported (Load configuration if frame_check PASS)",
+ "tessellation": {
+  "tol_linear_mm": 0.05,
+  "tol_angular_rad": 0.5,
+  "library": "cascadio (OpenCASCADE) + trimesh"
+ },
+ "frame_check": {
+  "what": "cam axle dowel 6X25 (+Y) bbox centre XY vs snapshot load_pose.axle_B",
+  "snapshot": "2026-11-29_baseline.json",
+  "reference_B": [
+   -69.259,
+   47.317
+  ],
+  "measured_B": [
+   -69.259,
+   47.317
+  ],
+  "distance_mm": 0.0005,
+  "tolerance_mm": 0.05,
+  "status": "PASS",
+  "meaning": "PASS: export is frame B, Load configuration (P would be off by 5.24 mm in x)"
+ },
+ "materials_note": "STEP carries no material. Classes come from name rules in tools/mesh_pipeline.py MATERIAL_RULES: provenance assumed.",
+ "assemblies": [
+  "A. Arm",
+  "A. Cam",
+  "A. Handles",
+  "A. Riser_Load",
+  "A. Slider",
+  "MirrorA. Cam",
+  "PX2"
+ ],
+ "n_parts": 191,
+ "n_faces": 279277,
+ "parts": [
+  {
+   "node": "LoadPrimaryString^PX2#1",
+   "product": "LoadPrimaryString^PX2",
+   "occurrence": 1,
+   "assembly": "PX2",
+   "step_nauo": "NAUO7",
+   "bbox_B": [
+    [
+     -184.557,
+     -69.992,
+     24.01
+    ],
+    [
+     -35.54,
+     69.992,
+     27.01
+    ]
+   ],
+   "faces": 13628,
+   "material_class": "dyneema",
+   "sldmat_material": "Dyneema (UHMWPE fibre)",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "LoadSecondarySpring^PX2#1",
+   "product": "LoadSecondarySpring^PX2",
+   "occurrence": 1,
+   "assembly": "PX2",
+   "step_nauo": "NAUO8",
+   "bbox_B": [
+    [
+     -197.187,
+     -72.924,
+     18.5
+    ],
+    [
+     -46.274,
+     72.924,
+     22.79
+    ]
+   ],
+   "faces": 18422,
+   "material_class": "dyneema",
+   "sldmat_material": "Dyneema (UHMWPE fibre)",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "Mirror6X25#1",
+   "product": "Mirror6X25",
+   "occurrence": 1,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO9",
+   "bbox_B": [
+    [
+     -72.256,
+     -50.309,
+     10.779
+    ],
+    [
+     -66.262,
+     -44.326,
+     35.779
+    ]
+   ],
+   "faces": 828,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorLeftCam#1",
+   "product": "MirrorLeftCam",
+   "occurrence": 1,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO10",
+   "bbox_B": [
+    [
+     -99.681,
+     -71.426,
+     19.079
+    ],
+    [
+     -37.024,
+     -14.848,
+     27.479
+    ]
+   ],
+   "faces": 23769,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorExtLimbClamp#1",
+   "product": "MirrorExtLimbClamp",
+   "occurrence": 1,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO11",
+   "bbox_B": [
+    [
+     -78.428,
+     -56.755,
+     27.879
+    ],
+    [
+     -57.766,
+     -42.865,
+     35.879
+    ]
+   ],
+   "faces": 536,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorLimbClamp#1",
+   "product": "MirrorLimbClamp",
+   "occurrence": 1,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO12",
+   "bbox_B": [
+    [
+     -83.288,
+     -51.317,
+     27.879
+    ],
+    [
+     -60.302,
+     -32.2,
+     62.5
+    ]
+   ],
+   "faces": 1116,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM4 Nut#1",
+   "product": "MirrorM4 Nut",
+   "occurrence": 1,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO13",
+   "bbox_B": [
+    [
+     -73.675,
+     -34.486,
+     54.508
+    ],
+    [
+     -66.118,
+     -29.021,
+     62.492
+    ]
+   ],
+   "faces": 824,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM4 Washer#1",
+   "product": "MirrorM4 Washer",
+   "occurrence": 1,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO14",
+   "bbox_B": [
+    [
+     -72.482,
+     -35.156,
+     55.006
+    ],
+    [
+     -65.832,
+     -31.523,
+     61.994
+    ]
+   ],
+   "faces": 216,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM4x12#1",
+   "product": "MirrorM4x12",
+   "occurrence": 1,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO15",
+   "bbox_B": [
+    [
+     -72.069,
+     -46.937,
+     55.009
+    ],
+    [
+     -60.34,
+     -30.12,
+     61.991
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorLimbClampSpacer#1",
+   "product": "MirrorLimbClampSpacer",
+   "occurrence": 1,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO16",
+   "bbox_B": [
+    [
+     -82.654,
+     -46.785,
+     54.236
+    ],
+    [
+     -62.415,
+     -33.802,
+     62.5
+    ]
+   ],
+   "faces": 392,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM4 Nut#2",
+   "product": "MirrorM4 Nut",
+   "occurrence": 2,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO17",
+   "bbox_B": [
+    [
+     -84.551,
+     -39.557,
+     54.508
+    ],
+    [
+     -76.993,
+     -34.093,
+     62.492
+    ]
+   ],
+   "faces": 824,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM4 Washer#2",
+   "product": "MirrorM4 Washer",
+   "occurrence": 2,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO18",
+   "bbox_B": [
+    [
+     -83.357,
+     -40.227,
+     55.006
+    ],
+    [
+     -76.708,
+     -36.595,
+     61.994
+    ]
+   ],
+   "faces": 216,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM4x12#2",
+   "product": "MirrorM4x12",
+   "occurrence": 2,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO19",
+   "bbox_B": [
+    [
+     -82.945,
+     -52.008,
+     55.009
+    ],
+    [
+     -71.216,
+     -35.191,
+     61.991
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM3x8 Countersunk#1",
+   "product": "MirrorM3x8 Countersunk",
+   "occurrence": 1,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO20",
+   "bbox_B": [
+    [
+     -65.692,
+     -50.895,
+     29.14
+    ],
+    [
+     -58.461,
+     -41.849,
+     34.617
+    ]
+   ],
+   "faces": 260,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM3x8 Countersunk#2",
+   "product": "MirrorM3x8 Countersunk",
+   "occurrence": 2,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO21",
+   "bbox_B": [
+    [
+     -77.474,
+     -56.389,
+     29.14
+    ],
+    [
+     -70.243,
+     -47.343,
+     34.617
+    ]
+   ],
+   "faces": 260,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM3x8 Countersunk#3",
+   "product": "MirrorM3x8 Countersunk",
+   "occurrence": 3,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO22",
+   "bbox_B": [
+    [
+     -77.474,
+     -56.389,
+     11.94
+    ],
+    [
+     -70.243,
+     -47.343,
+     17.417
+    ]
+   ],
+   "faces": 260,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM3x8 Countersunk#4",
+   "product": "MirrorM3x8 Countersunk",
+   "occurrence": 4,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO23",
+   "bbox_B": [
+    [
+     -65.692,
+     -50.895,
+     11.94
+    ],
+    [
+     -58.461,
+     -41.849,
+     17.417
+    ]
+   ],
+   "faces": 260,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorLimbClampSpacer#2",
+   "product": "MirrorLimbClampSpacer",
+   "occurrence": 2,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO24",
+   "bbox_B": [
+    [
+     -82.654,
+     -46.785,
+     -15.943
+    ],
+    [
+     -62.415,
+     -33.802,
+     -7.679
+    ]
+   ],
+   "faces": 392,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM4x12#3",
+   "product": "MirrorM4x12",
+   "occurrence": 3,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO25",
+   "bbox_B": [
+    [
+     -72.069,
+     -46.937,
+     -15.434
+    ],
+    [
+     -60.34,
+     -30.12,
+     -8.451
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM4x12#4",
+   "product": "MirrorM4x12",
+   "occurrence": 4,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO26",
+   "bbox_B": [
+    [
+     -82.945,
+     -52.008,
+     -15.434
+    ],
+    [
+     -71.216,
+     -35.191,
+     -8.451
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM4 Nut#3",
+   "product": "MirrorM4 Nut",
+   "occurrence": 3,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO27",
+   "bbox_B": [
+    [
+     -84.551,
+     -39.557,
+     -15.935
+    ],
+    [
+     -76.993,
+     -34.093,
+     -7.951
+    ]
+   ],
+   "faces": 824,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorLimbClamp#2",
+   "product": "MirrorLimbClamp",
+   "occurrence": 2,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO28",
+   "bbox_B": [
+    [
+     -83.288,
+     -51.317,
+     -15.943
+    ],
+    [
+     -60.302,
+     -32.2,
+     18.679
+    ]
+   ],
+   "faces": 1116,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM4 Washer#3",
+   "product": "MirrorM4 Washer",
+   "occurrence": 3,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO29",
+   "bbox_B": [
+    [
+     -72.482,
+     -35.156,
+     -15.436
+    ],
+    [
+     -65.832,
+     -31.523,
+     -8.449
+    ]
+   ],
+   "faces": 216,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM4 Nut#4",
+   "product": "MirrorM4 Nut",
+   "occurrence": 4,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO30",
+   "bbox_B": [
+    [
+     -73.675,
+     -34.486,
+     -15.935
+    ],
+    [
+     -66.118,
+     -29.021,
+     -7.951
+    ]
+   ],
+   "faces": 824,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorM4 Washer#4",
+   "product": "MirrorM4 Washer",
+   "occurrence": 4,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO31",
+   "bbox_B": [
+    [
+     -83.357,
+     -40.227,
+     -15.436
+    ],
+    [
+     -76.708,
+     -36.595,
+     -8.449
+    ]
+   ],
+   "faces": 216,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorExtLimbClamp#2",
+   "product": "MirrorExtLimbClamp",
+   "occurrence": 2,
+   "assembly": "MirrorA. Cam",
+   "step_nauo": "NAUO32",
+   "bbox_B": [
+    [
+     -78.428,
+     -56.755,
+     10.679
+    ],
+    [
+     -57.766,
+     -42.865,
+     18.679
+    ]
+   ],
+   "faces": 536,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "6X25#1",
+   "product": "6X25",
+   "occurrence": 1,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO33",
+   "bbox_B": [
+    [
+     -72.256,
+     44.326,
+     10.779
+    ],
+    [
+     -66.262,
+     50.309,
+     35.779
+    ]
+   ],
+   "faces": 828,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "LeftCam#1",
+   "product": "LeftCam",
+   "occurrence": 1,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO34",
+   "bbox_B": [
+    [
+     -99.681,
+     14.848,
+     19.079
+    ],
+    [
+     -37.024,
+     71.428,
+     27.479
+    ]
+   ],
+   "faces": 23081,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "ExtLimbClamp#1",
+   "product": "ExtLimbClamp",
+   "occurrence": 1,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO35",
+   "bbox_B": [
+    [
+     -78.428,
+     42.865,
+     27.879
+    ],
+    [
+     -57.766,
+     56.755,
+     35.879
+    ]
+   ],
+   "faces": 536,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "LimbClamp#1",
+   "product": "LimbClamp",
+   "occurrence": 1,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO36",
+   "bbox_B": [
+    [
+     -83.288,
+     32.2,
+     27.879
+    ],
+    [
+     -60.302,
+     51.317,
+     62.5
+    ]
+   ],
+   "faces": 1116,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4 Nut#1",
+   "product": "M4 Nut",
+   "occurrence": 1,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO37",
+   "bbox_B": [
+    [
+     -73.675,
+     29.021,
+     54.508
+    ],
+    [
+     -66.118,
+     34.486,
+     62.492
+    ]
+   ],
+   "faces": 852,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4 Washer#1",
+   "product": "M4 Washer",
+   "occurrence": 1,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO38",
+   "bbox_B": [
+    [
+     -72.482,
+     31.523,
+     55.006
+    ],
+    [
+     -65.832,
+     35.156,
+     61.994
+    ]
+   ],
+   "faces": 216,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x12#1",
+   "product": "M4x12",
+   "occurrence": 1,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO39",
+   "bbox_B": [
+    [
+     -72.069,
+     30.12,
+     55.009
+    ],
+    [
+     -60.34,
+     46.937,
+     61.991
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "LimbClampSpacer#1",
+   "product": "LimbClampSpacer",
+   "occurrence": 1,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO40",
+   "bbox_B": [
+    [
+     -82.654,
+     33.802,
+     54.236
+    ],
+    [
+     -62.415,
+     46.785,
+     62.5
+    ]
+   ],
+   "faces": 392,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4 Nut#2",
+   "product": "M4 Nut",
+   "occurrence": 2,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO41",
+   "bbox_B": [
+    [
+     -84.551,
+     34.093,
+     54.508
+    ],
+    [
+     -76.993,
+     39.557,
+     62.492
+    ]
+   ],
+   "faces": 852,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4 Washer#2",
+   "product": "M4 Washer",
+   "occurrence": 2,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO42",
+   "bbox_B": [
+    [
+     -83.357,
+     36.595,
+     55.006
+    ],
+    [
+     -76.708,
+     40.227,
+     61.994
+    ]
+   ],
+   "faces": 216,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x12#2",
+   "product": "M4x12",
+   "occurrence": 2,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO43",
+   "bbox_B": [
+    [
+     -82.945,
+     35.191,
+     55.009
+    ],
+    [
+     -71.216,
+     52.008,
+     61.991
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x8 Countersunk#1",
+   "product": "M3x8 Countersunk",
+   "occurrence": 1,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO44",
+   "bbox_B": [
+    [
+     -65.692,
+     41.849,
+     29.14
+    ],
+    [
+     -58.461,
+     50.895,
+     34.617
+    ]
+   ],
+   "faces": 260,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x8 Countersunk#2",
+   "product": "M3x8 Countersunk",
+   "occurrence": 2,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO45",
+   "bbox_B": [
+    [
+     -77.474,
+     47.343,
+     29.14
+    ],
+    [
+     -70.243,
+     56.389,
+     34.617
+    ]
+   ],
+   "faces": 260,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x8 Countersunk#3",
+   "product": "M3x8 Countersunk",
+   "occurrence": 3,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO46",
+   "bbox_B": [
+    [
+     -77.474,
+     47.343,
+     11.94
+    ],
+    [
+     -70.243,
+     56.389,
+     17.417
+    ]
+   ],
+   "faces": 260,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x8 Countersunk#4",
+   "product": "M3x8 Countersunk",
+   "occurrence": 4,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO47",
+   "bbox_B": [
+    [
+     -65.692,
+     41.849,
+     11.94
+    ],
+    [
+     -58.461,
+     50.895,
+     17.417
+    ]
+   ],
+   "faces": 260,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "LimbClampSpacer#2",
+   "product": "LimbClampSpacer",
+   "occurrence": 2,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO48",
+   "bbox_B": [
+    [
+     -82.654,
+     33.802,
+     -15.943
+    ],
+    [
+     -62.415,
+     46.785,
+     -7.679
+    ]
+   ],
+   "faces": 392,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x12#3",
+   "product": "M4x12",
+   "occurrence": 3,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO49",
+   "bbox_B": [
+    [
+     -72.069,
+     30.12,
+     -15.434
+    ],
+    [
+     -60.34,
+     46.937,
+     -8.451
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x12#4",
+   "product": "M4x12",
+   "occurrence": 4,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO50",
+   "bbox_B": [
+    [
+     -82.945,
+     35.191,
+     -15.434
+    ],
+    [
+     -71.216,
+     52.008,
+     -8.451
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4 Nut#3",
+   "product": "M4 Nut",
+   "occurrence": 3,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO51",
+   "bbox_B": [
+    [
+     -84.551,
+     34.093,
+     -15.935
+    ],
+    [
+     -76.993,
+     39.557,
+     -7.951
+    ]
+   ],
+   "faces": 852,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "LimbClamp#2",
+   "product": "LimbClamp",
+   "occurrence": 2,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO52",
+   "bbox_B": [
+    [
+     -83.288,
+     32.2,
+     -15.943
+    ],
+    [
+     -60.302,
+     51.317,
+     18.679
+    ]
+   ],
+   "faces": 1116,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4 Washer#3",
+   "product": "M4 Washer",
+   "occurrence": 3,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO53",
+   "bbox_B": [
+    [
+     -72.482,
+     31.523,
+     -15.436
+    ],
+    [
+     -65.832,
+     35.156,
+     -8.449
+    ]
+   ],
+   "faces": 216,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4 Nut#4",
+   "product": "M4 Nut",
+   "occurrence": 4,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO54",
+   "bbox_B": [
+    [
+     -73.675,
+     29.021,
+     -15.935
+    ],
+    [
+     -66.118,
+     34.486,
+     -7.951
+    ]
+   ],
+   "faces": 852,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4 Washer#4",
+   "product": "M4 Washer",
+   "occurrence": 4,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO55",
+   "bbox_B": [
+    [
+     -83.357,
+     36.595,
+     -15.436
+    ],
+    [
+     -76.708,
+     40.227,
+     -8.449
+    ]
+   ],
+   "faces": 216,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "ExtLimbClamp#2",
+   "product": "ExtLimbClamp",
+   "occurrence": 2,
+   "assembly": "A. Cam",
+   "step_nauo": "NAUO56",
+   "bbox_B": [
+    [
+     -78.428,
+     42.865,
+     10.679
+    ],
+    [
+     -57.766,
+     56.755,
+     18.679
+    ]
+   ],
+   "faces": 536,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "RiserLeft#1",
+   "product": "RiserLeft",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO57",
+   "bbox_B": [
+    [
+     -343.493,
+     0.2,
+     16.8
+    ],
+    [
+     -235.644,
+     87.755,
+     30.056
+    ]
+   ],
+   "faces": 6817,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "RiserRight#1",
+   "product": "RiserRight",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO58",
+   "bbox_B": [
+    [
+     -343.493,
+     -87.855,
+     16.8
+    ],
+    [
+     -235.644,
+     -0.3,
+     30.056
+    ]
+   ],
+   "faces": 6821,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "TopCylLimbRetainer#1",
+   "product": "TopCylLimbRetainer",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO59",
+   "bbox_B": [
+    [
+     -282.136,
+     57.601,
+     24.65
+    ],
+    [
+     -257.47,
+     82.299,
+     52.4
+    ]
+   ],
+   "faces": 1938,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "BottomCylLimbRetainer#1",
+   "product": "BottomCylLimbRetainer",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO60",
+   "bbox_B": [
+    [
+     -282.136,
+     57.601,
+     -5.6
+    ],
+    [
+     -257.47,
+     82.299,
+     22.15
+    ]
+   ],
+   "faces": 1818,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "FrontLimbHolder#1",
+   "product": "FrontLimbHolder",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO61",
+   "bbox_B": [
+    [
+     -286.352,
+     81.84,
+     -1.6
+    ],
+    [
+     -268.896,
+     90.103,
+     48.4
+    ]
+   ],
+   "faces": 620,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "RearLimbHolder#1",
+   "product": "RearLimbHolder",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO62",
+   "bbox_B": [
+    [
+     -345.926,
+     55.616,
+     -5.75
+    ],
+    [
+     -314.516,
+     72.738,
+     52.55
+    ]
+   ],
+   "faces": 3722,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "RiserClamp#1",
+   "product": "RiserClamp",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO63",
+   "bbox_B": [
+    [
+     -305.644,
+     -18.55,
+     27.0
+    ],
+    [
+     -241.904,
+     18.45,
+     36.0
+    ]
+   ],
+   "faces": 6218,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "LimbCushion#1",
+   "product": "LimbCushion",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO64",
+   "bbox_B": [
+    [
+     -285.576,
+     76.696,
+     33.4
+    ],
+    [
+     -268.346,
+     87.206,
+     48.4
+    ]
+   ],
+   "faces": 676,
+   "material_class": "tpu",
+   "sldmat_material": "TPU 95A",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x8#1",
+   "product": "M4x8",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO65",
+   "bbox_B": [
+    [
+     -345.175,
+     56.67,
+     19.901
+    ],
+    [
+     -336.766,
+     69.683,
+     26.899
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x18#1",
+   "product": "M4x18",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO66",
+   "bbox_B": [
+    [
+     -295.925,
+     9.968,
+     14.0
+    ],
+    [
+     -288.962,
+     16.932,
+     36.0
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x16#1",
+   "product": "M3x16",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO67",
+   "bbox_B": [
+    [
+     -280.753,
+     65.002,
+     13.9
+    ],
+    [
+     -275.273,
+     70.498,
+     32.9
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M5x50#1",
+   "product": "M5x50",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO68",
+   "bbox_B": [
+    [
+     -274.111,
+     65.626,
+     -2.6
+    ],
+    [
+     -265.495,
+     74.274,
+     52.4
+    ]
+   ],
+   "faces": 7538,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x8#2",
+   "product": "M4x8",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO69",
+   "bbox_B": [
+    [
+     -286.421,
+     78.626,
+     19.901
+    ],
+    [
+     -278.016,
+     91.637,
+     26.899
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x6#1",
+   "product": "M3x6",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO70",
+   "bbox_B": [
+    [
+     -279.46,
+     78.016,
+     38.659
+    ],
+    [
+     -273.029,
+     87.808,
+     44.141
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x8#3",
+   "product": "M4x8",
+   "occurrence": 3,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO71",
+   "bbox_B": [
+    [
+     -278.693,
+     80.697,
+     19.901
+    ],
+    [
+     -270.288,
+     93.708,
+     26.899
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x8#4",
+   "product": "M4x8",
+   "occurrence": 4,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO72",
+   "bbox_B": [
+    [
+     -334.067,
+     59.647,
+     19.901
+    ],
+    [
+     -325.657,
+     72.659,
+     26.899
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x8#5",
+   "product": "M4x8",
+   "occurrence": 5,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO73",
+   "bbox_B": [
+    [
+     -322.959,
+     62.623,
+     19.901
+    ],
+    [
+     -314.549,
+     75.635,
+     26.899
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x18#2",
+   "product": "M4x18",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO74",
+   "bbox_B": [
+    [
+     -287.925,
+     0.968,
+     14.0
+    ],
+    [
+     -280.962,
+     7.932,
+     36.0
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x18#3",
+   "product": "M4x18",
+   "occurrence": 3,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO75",
+   "bbox_B": [
+    [
+     -272.925,
+     0.968,
+     14.0
+    ],
+    [
+     -265.962,
+     7.932,
+     36.0
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x18#4",
+   "product": "M4x18",
+   "occurrence": 4,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO76",
+   "bbox_B": [
+    [
+     -265.925,
+     9.968,
+     14.0
+    ],
+    [
+     -258.962,
+     16.932,
+     36.0
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x18#5",
+   "product": "M4x18",
+   "occurrence": 5,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO77",
+   "bbox_B": [
+    [
+     -272.925,
+     -8.032,
+     14.0
+    ],
+    [
+     -265.962,
+     -1.068,
+     36.0
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x18#6",
+   "product": "M4x18",
+   "occurrence": 6,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO78",
+   "bbox_B": [
+    [
+     -265.925,
+     -17.032,
+     14.0
+    ],
+    [
+     -258.962,
+     -10.068,
+     36.0
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x18#7",
+   "product": "M4x18",
+   "occurrence": 7,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO79",
+   "bbox_B": [
+    [
+     -287.925,
+     -8.032,
+     14.0
+    ],
+    [
+     -280.962,
+     -1.068,
+     36.0
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x18#8",
+   "product": "M4x18",
+   "occurrence": 8,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO80",
+   "bbox_B": [
+    [
+     -295.925,
+     -17.032,
+     14.0
+    ],
+    [
+     -288.962,
+     -10.068,
+     36.0
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "25mm Limb#1",
+   "product": "25mm Limb",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO81",
+   "bbox_B": [
+    [
+     -342.656,
+     33.802,
+     30.0
+    ],
+    [
+     -62.415,
+     84.117,
+     54.999
+    ]
+   ],
+   "faces": 1632,
+   "material_class": "gfrp",
+   "sldmat_material": "GFRP UD glass-epoxy (bow limb)",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x16#2",
+   "product": "M3x16",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO82",
+   "bbox_B": [
+    [
+     -270.351,
+     59.0,
+     13.9
+    ],
+    [
+     -264.854,
+     64.479,
+     32.9
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x16#3",
+   "product": "M3x16",
+   "occurrence": 3,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO83",
+   "bbox_B": [
+    [
+     -264.332,
+     69.402,
+     13.9
+    ],
+    [
+     -258.852,
+     74.898,
+     32.9
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3 Washer#1",
+   "product": "M3 Washer",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO84",
+   "bbox_B": [
+    [
+     -281.513,
+     64.25,
+     16.4
+    ],
+    [
+     -274.513,
+     71.25,
+     16.9
+    ]
+   ],
+   "faces": 216,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3 Nut#1",
+   "product": "M3 Nut",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO85",
+   "bbox_B": [
+    [
+     -281.138,
+     65.0,
+     14.0
+    ],
+    [
+     -274.888,
+     70.5,
+     16.4
+    ]
+   ],
+   "faces": 1008,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3 Nut#2",
+   "product": "M3 Nut",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO86",
+   "bbox_B": [
+    [
+     -270.353,
+     58.614,
+     14.0
+    ],
+    [
+     -264.853,
+     64.865,
+     16.4
+    ]
+   ],
+   "faces": 1008,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3 Nut#3",
+   "product": "M3 Nut",
+   "occurrence": 3,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO87",
+   "bbox_B": [
+    [
+     -264.718,
+     69.4,
+     14.0
+    ],
+    [
+     -258.467,
+     74.9,
+     16.4
+    ]
+   ],
+   "faces": 1008,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3 Washer#2",
+   "product": "M3 Washer",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO88",
+   "bbox_B": [
+    [
+     -271.102,
+     58.24,
+     16.4
+    ],
+    [
+     -264.103,
+     65.239,
+     16.9
+    ]
+   ],
+   "faces": 216,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3 Washer#3",
+   "product": "M3 Washer",
+   "occurrence": 3,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO89",
+   "bbox_B": [
+    [
+     -265.092,
+     68.65,
+     16.4
+    ],
+    [
+     -258.092,
+     75.65,
+     16.9
+    ]
+   ],
+   "faces": 216,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "TopCylLimbRetainer#2",
+   "product": "TopCylLimbRetainer",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO90",
+   "bbox_B": [
+    [
+     -282.136,
+     57.601,
+     -5.6
+    ],
+    [
+     -257.47,
+     82.299,
+     22.15
+    ]
+   ],
+   "faces": 1938,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "25mm Limb#2",
+   "product": "25mm Limb",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO91",
+   "bbox_B": [
+    [
+     -342.655,
+     33.802,
+     -8.2
+    ],
+    [
+     -62.415,
+     84.117,
+     16.799
+    ]
+   ],
+   "faces": 1632,
+   "material_class": "gfrp",
+   "sldmat_material": "GFRP UD glass-epoxy (bow limb)",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "LimbCushion#2",
+   "product": "LimbCushion",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO92",
+   "bbox_B": [
+    [
+     -285.576,
+     76.696,
+     -1.6
+    ],
+    [
+     -268.346,
+     87.206,
+     13.4
+    ]
+   ],
+   "faces": 676,
+   "material_class": "tpu",
+   "sldmat_material": "TPU 95A",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x6#2",
+   "product": "M3x6",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO93",
+   "bbox_B": [
+    [
+     -279.46,
+     78.016,
+     2.659
+    ],
+    [
+     -273.029,
+     87.808,
+     8.141
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "25mm Limb#3",
+   "product": "25mm Limb",
+   "occurrence": 3,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO94",
+   "bbox_B": [
+    [
+     -342.656,
+     -84.217,
+     30.0
+    ],
+    [
+     -62.415,
+     -33.902,
+     54.999
+    ]
+   ],
+   "faces": 1632,
+   "material_class": "gfrp",
+   "sldmat_material": "GFRP UD glass-epoxy (bow limb)",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "25mm Limb#4",
+   "product": "25mm Limb",
+   "occurrence": 4,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO95",
+   "bbox_B": [
+    [
+     -342.655,
+     -84.217,
+     -8.2
+    ],
+    [
+     -62.415,
+     -33.902,
+     16.799
+    ]
+   ],
+   "faces": 1632,
+   "material_class": "gfrp",
+   "sldmat_material": "GFRP UD glass-epoxy (bow limb)",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "TopCylLimbRetainer#3",
+   "product": "TopCylLimbRetainer",
+   "occurrence": 3,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO96",
+   "bbox_B": [
+    [
+     -282.136,
+     -82.399,
+     24.65
+    ],
+    [
+     -257.47,
+     -57.701,
+     52.4
+    ]
+   ],
+   "faces": 1938,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M5x50#2",
+   "product": "M5x50",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO97",
+   "bbox_B": [
+    [
+     -274.111,
+     -74.374,
+     -2.6
+    ],
+    [
+     -265.495,
+     -65.726,
+     52.4
+    ]
+   ],
+   "faces": 7538,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x16#4",
+   "product": "M3x16",
+   "occurrence": 4,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO98",
+   "bbox_B": [
+    [
+     -270.351,
+     -64.579,
+     13.9
+    ],
+    [
+     -264.854,
+     -59.1,
+     32.9
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x16#5",
+   "product": "M3x16",
+   "occurrence": 5,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO99",
+   "bbox_B": [
+    [
+     -264.332,
+     -74.998,
+     13.9
+    ],
+    [
+     -258.852,
+     -69.502,
+     32.9
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x16#6",
+   "product": "M3x16",
+   "occurrence": 6,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO100",
+   "bbox_B": [
+    [
+     -280.753,
+     -70.598,
+     13.9
+    ],
+    [
+     -275.273,
+     -65.102,
+     32.9
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "LimbCushion#3",
+   "product": "LimbCushion",
+   "occurrence": 3,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO101",
+   "bbox_B": [
+    [
+     -285.576,
+     -87.306,
+     33.4
+    ],
+    [
+     -268.346,
+     -76.796,
+     48.4
+    ]
+   ],
+   "faces": 676,
+   "material_class": "tpu",
+   "sldmat_material": "TPU 95A",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "FrontLimbHolder#2",
+   "product": "FrontLimbHolder",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO102",
+   "bbox_B": [
+    [
+     -286.352,
+     -90.203,
+     -1.6
+    ],
+    [
+     -268.896,
+     -81.94,
+     48.4
+    ]
+   ],
+   "faces": 620,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x8#6",
+   "product": "M4x8",
+   "occurrence": 6,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO103",
+   "bbox_B": [
+    [
+     -278.693,
+     -93.808,
+     19.901
+    ],
+    [
+     -270.288,
+     -80.797,
+     26.899
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x8#7",
+   "product": "M4x8",
+   "occurrence": 7,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO104",
+   "bbox_B": [
+    [
+     -286.421,
+     -91.737,
+     19.901
+    ],
+    [
+     -278.016,
+     -78.726,
+     26.899
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x8#8",
+   "product": "M4x8",
+   "occurrence": 8,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO105",
+   "bbox_B": [
+    [
+     -322.959,
+     -75.735,
+     19.901
+    ],
+    [
+     -314.549,
+     -62.723,
+     26.899
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x8#9",
+   "product": "M4x8",
+   "occurrence": 9,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO106",
+   "bbox_B": [
+    [
+     -345.175,
+     -69.783,
+     19.901
+    ],
+    [
+     -336.766,
+     -56.77,
+     26.899
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x8#10",
+   "product": "M4x8",
+   "occurrence": 10,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO107",
+   "bbox_B": [
+    [
+     -334.067,
+     -72.759,
+     19.901
+    ],
+    [
+     -325.657,
+     -59.747,
+     26.899
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "LimbCushion#4",
+   "product": "LimbCushion",
+   "occurrence": 4,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO108",
+   "bbox_B": [
+    [
+     -285.576,
+     -87.306,
+     -1.6
+    ],
+    [
+     -268.346,
+     -76.796,
+     13.4
+    ]
+   ],
+   "faces": 676,
+   "material_class": "tpu",
+   "sldmat_material": "TPU 95A",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x6#3",
+   "product": "M3x6",
+   "occurrence": 3,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO109",
+   "bbox_B": [
+    [
+     -279.46,
+     -87.908,
+     2.659
+    ],
+    [
+     -273.029,
+     -78.116,
+     8.141
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x6#4",
+   "product": "M3x6",
+   "occurrence": 4,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO110",
+   "bbox_B": [
+    [
+     -279.46,
+     -87.908,
+     38.659
+    ],
+    [
+     -273.029,
+     -78.116,
+     44.141
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x12 Countersunk#1",
+   "product": "M4x12 Countersunk",
+   "occurrence": 1,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO111",
+   "bbox_B": [
+    [
+     -245.538,
+     1.306,
+     14.95
+    ],
+    [
+     -237.75,
+     9.094,
+     26.95
+    ]
+   ],
+   "faces": 308,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x12 Countersunk#2",
+   "product": "M4x12 Countersunk",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO112",
+   "bbox_B": [
+    [
+     -245.538,
+     -9.194,
+     14.95
+    ],
+    [
+     -237.75,
+     -1.406,
+     26.95
+    ]
+   ],
+   "faces": 308,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "RearLimbHolder#2",
+   "product": "RearLimbHolder",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO113",
+   "bbox_B": [
+    [
+     -345.926,
+     -72.838,
+     -5.75
+    ],
+    [
+     -314.516,
+     -55.716,
+     52.55
+    ]
+   ],
+   "faces": 3722,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "BottomCylLimbRetainer#2",
+   "product": "BottomCylLimbRetainer",
+   "occurrence": 2,
+   "assembly": "A. Riser_Load",
+   "step_nauo": "NAUO114",
+   "bbox_B": [
+    [
+     -282.136,
+     -82.399,
+     -5.6
+    ],
+    [
+     -257.47,
+     -57.701,
+     22.15
+    ]
+   ],
+   "faces": 1818,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "HandleMiddle#1",
+   "product": "HandleMiddle",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO115",
+   "bbox_B": [
+    [
+     -320.047,
+     -10.6,
+     -28.612
+    ],
+    [
+     -250.646,
+     10.5,
+     23.0
+    ]
+   ],
+   "faces": 1352,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "HandleLeft#1",
+   "product": "HandleLeft",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO116",
+   "bbox_B": [
+    [
+     -324.665,
+     10.5,
+     -126.228
+    ],
+    [
+     -220.887,
+     23.5,
+     23.0
+    ]
+   ],
+   "faces": 10184,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "HandleRight#1",
+   "product": "HandleRight",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO117",
+   "bbox_B": [
+    [
+     -324.665,
+     -23.6,
+     -126.228
+    ],
+    [
+     -220.887,
+     -10.6,
+     23.0
+    ]
+   ],
+   "faces": 10754,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x30#1",
+   "product": "M4x30",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO118",
+   "bbox_B": [
+    [
+     -308.424,
+     -15.6,
+     -3.643
+    ],
+    [
+     -301.464,
+     18.4,
+     3.318
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M6x16#1",
+   "product": "M6x16",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO119",
+   "bbox_B": [
+    [
+     -318.357,
+     10.019,
+     7.387
+    ],
+    [
+     -295.0,
+     19.981,
+     23.38
+    ]
+   ],
+   "faces": 252,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "TopHandle#1",
+   "product": "TopHandle",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO120",
+   "bbox_B": [
+    [
+     -378.233,
+     -45.0,
+     -21.414
+    ],
+    [
+     -306.434,
+     45.0,
+     23.063
+    ]
+   ],
+   "faces": 13550,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x30#2",
+   "product": "M4x30",
+   "occurrence": 2,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO121",
+   "bbox_B": [
+    [
+     -282.776,
+     -15.6,
+     9.519
+    ],
+    [
+     -275.815,
+     18.4,
+     16.48
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x30#3",
+   "product": "M4x30",
+   "occurrence": 3,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO122",
+   "bbox_B": [
+    [
+     -293.786,
+     -15.6,
+     -16.757
+    ],
+    [
+     -286.825,
+     18.4,
+     -9.796
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x30#4",
+   "product": "M4x30",
+   "occurrence": 4,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO123",
+   "bbox_B": [
+    [
+     -276.108,
+     -15.6,
+     0.921
+    ],
+    [
+     -269.147,
+     18.4,
+     7.882
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M6x16#2",
+   "product": "M6x16",
+   "occurrence": 2,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO124",
+   "bbox_B": [
+    [
+     -318.357,
+     -4.981,
+     7.387
+    ],
+    [
+     -295.0,
+     4.981,
+     23.38
+    ]
+   ],
+   "faces": 252,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M6x16#3",
+   "product": "M6x16",
+   "occurrence": 3,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO125",
+   "bbox_B": [
+    [
+     -318.357,
+     -19.981,
+     7.387
+    ],
+    [
+     -295.0,
+     -10.019,
+     23.38
+    ]
+   ],
+   "faces": 252,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "Tensioner#1",
+   "product": "Tensioner",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO126",
+   "bbox_B": [
+    [
+     -250.687,
+     -35.277,
+     12.9
+    ],
+    [
+     -180.687,
+     35.177,
+     23.0
+    ]
+   ],
+   "faces": 3270,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x8 Countersunk#5",
+   "product": "M3x8 Countersunk",
+   "occurrence": 5,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO127",
+   "bbox_B": [
+    [
+     -223.897,
+     -2.78,
+     17.45
+    ],
+    [
+     -218.397,
+     2.68,
+     25.45
+    ]
+   ],
+   "faces": 260,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x8 Countersunk#6",
+   "product": "M3x8 Countersunk",
+   "occurrence": 6,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO128",
+   "bbox_B": [
+    [
+     -215.237,
+     2.22,
+     17.5
+    ],
+    [
+     -209.737,
+     7.68,
+     25.5
+    ]
+   ],
+   "faces": 260,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x8 Countersunk#7",
+   "product": "M3x8 Countersunk",
+   "occurrence": 7,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO129",
+   "bbox_B": [
+    [
+     -215.237,
+     -7.78,
+     17.5
+    ],
+    [
+     -209.737,
+     -2.32,
+     25.5
+    ]
+   ],
+   "faces": 260,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "CableKnob#1",
+   "product": "CableKnob",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO130",
+   "bbox_B": [
+    [
+     -195.687,
+     20.177,
+     18.0
+    ],
+    [
+     -180.687,
+     35.177,
+     22.0
+    ]
+   ],
+   "faces": 1828,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M6x16 Countersunk#1",
+   "product": "M6x16 Countersunk",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO131",
+   "bbox_B": [
+    [
+     -194.277,
+     21.587,
+     6.5
+    ],
+    [
+     -182.097,
+     33.767,
+     22.5
+    ]
+   ],
+   "faces": 1292,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M6 Washer#1",
+   "product": "M6 Washer",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO132",
+   "bbox_B": [
+    [
+     -194.187,
+     21.677,
+     11.4
+    ],
+    [
+     -182.187,
+     33.677,
+     12.9
+    ]
+   ],
+   "faces": 248,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M6 Nut#1",
+   "product": "M6 Nut",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO133",
+   "bbox_B": [
+    [
+     -193.91,
+     22.677,
+     6.4
+    ],
+    [
+     -182.463,
+     32.677,
+     11.4
+    ]
+   ],
+   "faces": 1050,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M6x16 Countersunk#2",
+   "product": "M6x16 Countersunk",
+   "occurrence": 2,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO134",
+   "bbox_B": [
+    [
+     -194.277,
+     -33.863,
+     6.5
+    ],
+    [
+     -182.097,
+     -21.691,
+     22.5
+    ]
+   ],
+   "faces": 1292,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "CableKnob#2",
+   "product": "CableKnob",
+   "occurrence": 2,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO135",
+   "bbox_B": [
+    [
+     -195.687,
+     -35.277,
+     18.0
+    ],
+    [
+     -180.687,
+     -20.277,
+     22.0
+    ]
+   ],
+   "faces": 1828,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M6 Nut#2",
+   "product": "M6 Nut",
+   "occurrence": 2,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO136",
+   "bbox_B": [
+    [
+     -193.91,
+     -32.777,
+     6.4
+    ],
+    [
+     -182.463,
+     -22.777,
+     11.4
+    ]
+   ],
+   "faces": 1050,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M6 Washer#2",
+   "product": "M6 Washer",
+   "occurrence": 2,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO137",
+   "bbox_B": [
+    [
+     -194.187,
+     -33.777,
+     11.4
+    ],
+    [
+     -182.187,
+     -21.777,
+     12.9
+    ]
+   ],
+   "faces": 248,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x30#5",
+   "product": "M4x30",
+   "occurrence": 5,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO138",
+   "bbox_B": [
+    [
+     -308.198,
+     -15.6,
+     -40.393
+    ],
+    [
+     -301.199,
+     18.4,
+     -33.393
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x30#6",
+   "product": "M4x30",
+   "occurrence": 6,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO139",
+   "bbox_B": [
+    [
+     -229.887,
+     -17.0,
+     14.168
+    ],
+    [
+     -222.887,
+     17.0,
+     21.168
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4 Nut#5",
+   "product": "M4 Nut",
+   "occurrence": 5,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO140",
+   "bbox_B": [
+    [
+     -229.887,
+     -14.334,
+     13.677
+    ],
+    [
+     -222.887,
+     -11.584,
+     21.66
+    ]
+   ],
+   "faces": 852,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "HandleSwivel#1",
+   "product": "HandleSwivel",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO141",
+   "bbox_B": [
+    [
+     -325.304,
+     -14.8,
+     -126.306
+    ],
+    [
+     -280.046,
+     15.2,
+     -29.879
+    ]
+   ],
+   "faces": 1012,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "SliderBody_MidPlate2#1",
+   "product": "SliderBody_MidPlate2",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO142",
+   "bbox_B": [
+    [
+     -320.047,
+     7.5,
+     -10.0
+    ],
+    [
+     -183.494,
+     10.5,
+     23.0
+    ]
+   ],
+   "faces": 1204,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "SliderBody_MidPlateV2#1",
+   "product": "SliderBody_MidPlateV2",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO143",
+   "bbox_B": [
+    [
+     -265.674,
+     5.5,
+     -3.539
+    ],
+    [
+     0.113,
+     7.5,
+     23.0
+    ]
+   ],
+   "faces": 1984,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "SliderBody_OutPlateV2#1",
+   "product": "SliderBody_OutPlateV2",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO144",
+   "bbox_B": [
+    [
+     -265.674,
+     10.5,
+     -3.539
+    ],
+    [
+     0.113,
+     12.5,
+     23.0
+    ]
+   ],
+   "faces": 1284,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "FrontSpacer#1",
+   "product": "FrontSpacer",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO145",
+   "bbox_B": [
+    [
+     -32.07,
+     7.5,
+     -0.0
+    ],
+    [
+     0.113,
+     10.5,
+     23.0
+    ]
+   ],
+   "faces": 356,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "BoltGuide#1",
+   "product": "BoltGuide",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO146",
+   "bbox_B": [
+    [
+     -173.095,
+     -6.0,
+     19.1
+    ],
+    [
+     -16.589,
+     6.0,
+     25.5
+    ]
+   ],
+   "faces": 1503,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "2x2 Oblong Slider#1",
+   "product": "2x2 Oblong Slider",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO147",
+   "bbox_B": [
+    [
+     -181.362,
+     10.5,
+     13.787
+    ],
+    [
+     -175.371,
+     14.5,
+     19.774
+    ]
+   ],
+   "faces": 320,
+   "material_class": "iglidur",
+   "sldmat_material": "iglidur G",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "2x2 Oblong Slider#2",
+   "product": "2x2 Oblong Slider",
+   "occurrence": 2,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO148",
+   "bbox_B": [
+    [
+     -187.099,
+     10.5,
+     3.0
+    ],
+    [
+     -181.143,
+     14.5,
+     9.0
+    ]
+   ],
+   "faces": 320,
+   "material_class": "iglidur",
+   "sldmat_material": "iglidur G",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "FrontLock#1",
+   "product": "FrontLock",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO149",
+   "bbox_B": [
+    [
+     -24.624,
+     -5.5,
+     -0.0
+    ],
+    [
+     0.113,
+     5.5,
+     15.0
+    ]
+   ],
+   "faces": 456,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "PlateSliderV3#1",
+   "product": "PlateSliderV3",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO150",
+   "bbox_B": [
+    [
+     -187.618,
+     8.1,
+     2.503
+    ],
+    [
+     -172.467,
+     10.0,
+     32.642
+    ]
+   ],
+   "faces": 660,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "3x27 Dowel#1",
+   "product": "3x27 Dowel",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO151",
+   "bbox_B": [
+    [
+     -180.882,
+     -15.5,
+     13.783
+    ],
+    [
+     -175.38,
+     15.5,
+     19.78
+    ]
+   ],
+   "faces": 1268,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "3x27 Dowel#2",
+   "product": "3x27 Dowel",
+   "occurrence": 2,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO152",
+   "bbox_B": [
+    [
+     -186.854,
+     -15.5,
+     3.02
+    ],
+    [
+     -181.121,
+     15.5,
+     8.987
+    ]
+   ],
+   "faces": 1268,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "2x1 Oblong Slider Trimmed#1",
+   "product": "2x1 Oblong Slider Trimmed",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO153",
+   "bbox_B": [
+    [
+     -181.302,
+     4.5,
+     13.781
+    ],
+    [
+     -175.367,
+     7.5,
+     19.113
+    ]
+   ],
+   "faces": 340,
+   "material_class": "iglidur",
+   "sldmat_material": "iglidur G",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "2x1 Oblong Slider#1",
+   "product": "2x1 Oblong Slider",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO154",
+   "bbox_B": [
+    [
+     -187.099,
+     4.5,
+     3.0
+    ],
+    [
+     -181.143,
+     7.5,
+     9.0
+    ]
+   ],
+   "faces": 320,
+   "material_class": "iglidur",
+   "sldmat_material": "iglidur G",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "SliderBody_MidPlate2#2",
+   "product": "SliderBody_MidPlate2",
+   "occurrence": 2,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO155",
+   "bbox_B": [
+    [
+     -320.047,
+     -10.5,
+     -10.0
+    ],
+    [
+     -183.494,
+     -7.5,
+     23.0
+    ]
+   ],
+   "faces": 1204,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorSliderBody_OutPlateV2#1",
+   "product": "MirrorSliderBody_OutPlateV2",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO156",
+   "bbox_B": [
+    [
+     -265.674,
+     -12.5,
+     -3.539
+    ],
+    [
+     0.113,
+     -10.5,
+     23.0
+    ]
+   ],
+   "faces": 1284,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "2x1 Oblong Slider#2",
+   "product": "2x1 Oblong Slider",
+   "occurrence": 2,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO157",
+   "bbox_B": [
+    [
+     -187.099,
+     -7.5,
+     3.0
+    ],
+    [
+     -181.143,
+     -4.5,
+     9.0
+    ]
+   ],
+   "faces": 320,
+   "material_class": "iglidur",
+   "sldmat_material": "iglidur G",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "2x2 Oblong Slider#3",
+   "product": "2x2 Oblong Slider",
+   "occurrence": 3,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO158",
+   "bbox_B": [
+    [
+     -181.362,
+     -14.5,
+     13.787
+    ],
+    [
+     -175.371,
+     -10.5,
+     19.774
+    ]
+   ],
+   "faces": 320,
+   "material_class": "iglidur",
+   "sldmat_material": "iglidur G",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "2x2 Oblong Slider#4",
+   "product": "2x2 Oblong Slider",
+   "occurrence": 4,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO159",
+   "bbox_B": [
+    [
+     -187.099,
+     -14.5,
+     3.0
+    ],
+    [
+     -181.143,
+     -10.5,
+     9.0
+    ]
+   ],
+   "faces": 320,
+   "material_class": "iglidur",
+   "sldmat_material": "iglidur G",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "MirrorSliderBody_MidPlateV2#1",
+   "product": "MirrorSliderBody_MidPlateV2",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO160",
+   "bbox_B": [
+    [
+     -265.674,
+     -7.5,
+     -3.539
+    ],
+    [
+     0.113,
+     -5.5,
+     23.0
+    ]
+   ],
+   "faces": 1984,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "FrontSpacer#2",
+   "product": "FrontSpacer",
+   "occurrence": 2,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO161",
+   "bbox_B": [
+    [
+     -32.07,
+     -10.5,
+     -0.0
+    ],
+    [
+     0.113,
+     -7.5,
+     23.0
+    ]
+   ],
+   "faces": 356,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x25#1",
+   "product": "M3x25",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO162",
+   "bbox_B": [
+    [
+     -6.637,
+     -12.5,
+     8.77
+    ],
+    [
+     -1.137,
+     15.5,
+     14.23
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x25#2",
+   "product": "M3x25",
+   "occurrence": 2,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO163",
+   "bbox_B": [
+    [
+     -12.629,
+     -12.5,
+     3.003
+    ],
+    [
+     -7.144,
+     15.5,
+     8.497
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3 Nut#4",
+   "product": "M3 Nut",
+   "occurrence": 4,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO164",
+   "bbox_B": [
+    [
+     -7.002,
+     -14.9,
+     8.667
+    ],
+    [
+     -0.772,
+     -12.5,
+     14.333
+    ]
+   ],
+   "faces": 1008,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3 Nut#5",
+   "product": "M3 Nut",
+   "occurrence": 5,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO165",
+   "bbox_B": [
+    [
+     -13.012,
+     -14.9,
+     3.0
+    ],
+    [
+     -6.761,
+     -12.5,
+     8.5
+    ]
+   ],
+   "faces": 1008,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "TriggerRight#1",
+   "product": "TriggerRight",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO166",
+   "bbox_B": [
+    [
+     -234.246,
+     -5.25,
+     -43.029
+    ],
+    [
+     -201.967,
+     0.0,
+     9.992
+    ]
+   ],
+   "faces": 2091,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "TriggerLeft#1",
+   "product": "TriggerLeft",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO167",
+   "bbox_B": [
+    [
+     -234.246,
+     -0.0,
+     -43.029
+    ],
+    [
+     -201.967,
+     5.25,
+     9.992
+    ]
+   ],
+   "faces": 1967,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "Sear#1",
+   "product": "Sear",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO168",
+   "bbox_B": [
+    [
+     -208.659,
+     -5.25,
+     6.135
+    ],
+    [
+     -190.062,
+     5.25,
+     20.982
+    ]
+   ],
+   "faces": 552,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "NutV2#1",
+   "product": "NutV2",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO169",
+   "bbox_B": [
+    [
+     -191.485,
+     -5.25,
+     10.243
+    ],
+    [
+     -178.703,
+     5.25,
+     28.803
+    ]
+   ],
+   "faces": 1108,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x6#5",
+   "product": "M3x6",
+   "occurrence": 5,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO170",
+   "bbox_B": [
+    [
+     -219.031,
+     -5.25,
+     -8.66
+    ],
+    [
+     -213.531,
+     3.75,
+     -3.199
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x4#1",
+   "product": "M3x4",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO171",
+   "bbox_B": [
+    [
+     -224.383,
+     -3.75,
+     -36.18
+    ],
+    [
+     -218.883,
+     3.25,
+     -30.721
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "TriggerSpringSupport#1",
+   "product": "TriggerSpringSupport",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO172",
+   "bbox_B": [
+    [
+     -217.702,
+     -5.5,
+     10.188
+    ],
+    [
+     -211.354,
+     5.5,
+     16.573
+    ]
+   ],
+   "faces": 516,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x35-23#1",
+   "product": "M3x35-23",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO173",
+   "bbox_B": [
+    [
+     -188.725,
+     -10.5,
+     14.251
+    ],
+    [
+     -183.249,
+     15.4,
+     19.749
+    ]
+   ],
+   "faces": 332,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x35-23#2",
+   "product": "M3x35-23",
+   "occurrence": 2,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO174",
+   "bbox_B": [
+    [
+     -197.828,
+     -10.5,
+     11.564
+    ],
+    [
+     -192.352,
+     15.4,
+     17.062
+    ]
+   ],
+   "faces": 332,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x35-23#3",
+   "product": "M3x35-23",
+   "occurrence": 3,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO175",
+   "bbox_B": [
+    [
+     -218.625,
+     -10.5,
+     3.251
+    ],
+    [
+     -213.149,
+     15.4,
+     8.749
+    ]
+   ],
+   "faces": 332,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "PlateSliderV3_M#1",
+   "product": "PlateSliderV3_M",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO176",
+   "bbox_B": [
+    [
+     -187.618,
+     -10.0,
+     2.503
+    ],
+    [
+     -172.467,
+     -8.1,
+     32.642
+    ]
+   ],
+   "faces": 744,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x20 Countersunk#1",
+   "product": "M3x20 Countersunk",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO177",
+   "bbox_B": [
+    [
+     -180.303,
+     -10.15,
+     26.614
+    ],
+    [
+     -174.804,
+     9.85,
+     32.085
+    ]
+   ],
+   "faces": 260,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "SliderSpacer#1",
+   "product": "SliderSpacer",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO178",
+   "bbox_B": [
+    [
+     -180.914,
+     -8.1,
+     27.163
+    ],
+    [
+     -173.954,
+     8.1,
+     32.658
+    ]
+   ],
+   "faces": 180,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "IgliCoating#1",
+   "product": "IgliCoating",
+   "occurrence": 1,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO179",
+   "bbox_B": [
+    [
+     -192.415,
+     10.0,
+     0.0
+    ],
+    [
+     -11.334,
+     10.5,
+     23.0
+    ]
+   ],
+   "faces": 528,
+   "material_class": "iglidur",
+   "sldmat_material": "iglidur G",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "IgliCoating#2",
+   "product": "IgliCoating",
+   "occurrence": 2,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO180",
+   "bbox_B": [
+    [
+     -192.415,
+     7.5,
+     0.0
+    ],
+    [
+     -11.334,
+     8.0,
+     23.0
+    ]
+   ],
+   "faces": 528,
+   "material_class": "iglidur",
+   "sldmat_material": "iglidur G",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "IgliCoating#3",
+   "product": "IgliCoating",
+   "occurrence": 3,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO181",
+   "bbox_B": [
+    [
+     -192.415,
+     -10.5,
+     0.0
+    ],
+    [
+     -11.334,
+     -10.0,
+     23.0
+    ]
+   ],
+   "faces": 528,
+   "material_class": "iglidur",
+   "sldmat_material": "iglidur G",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "IgliCoating#4",
+   "product": "IgliCoating",
+   "occurrence": 4,
+   "assembly": "A. Slider",
+   "step_nauo": "NAUO182",
+   "bbox_B": [
+    [
+     -192.415,
+     -8.0,
+     0.0
+    ],
+    [
+     -11.334,
+     -7.5,
+     23.0
+    ]
+   ],
+   "faces": 528,
+   "material_class": "iglidur",
+   "sldmat_material": "iglidur G",
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "PlateArm#1",
+   "product": "PlateArm",
+   "occurrence": 1,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO183",
+   "bbox_B": [
+    [
+     -333.723,
+     4.0,
+     -202.403
+    ],
+    [
+     -224.909,
+     16.4,
+     10.997
+    ]
+   ],
+   "faces": 3749,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "ArmSpacer#1",
+   "product": "ArmSpacer",
+   "occurrence": 1,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO184",
+   "bbox_B": [
+    [
+     -333.714,
+     -4.0,
+     -202.403
+    ],
+    [
+     -319.634,
+     4.0,
+     -174.959
+    ]
+   ],
+   "faces": 476,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "PlateArm_ M#1",
+   "product": "PlateArm_ M",
+   "occurrence": 1,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO185",
+   "bbox_B": [
+    [
+     -333.722,
+     -16.4,
+     -202.403
+    ],
+    [
+     -224.909,
+     -4.0,
+     10.997
+    ]
+   ],
+   "faces": 4333,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "PlateMidarmV2#1",
+   "product": "PlateMidarmV2",
+   "occurrence": 1,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO186",
+   "bbox_B": [
+    [
+     -275.422,
+     -0.0,
+     -71.37
+    ],
+    [
+     -180.0,
+     6.45,
+     9.996
+    ]
+   ],
+   "faces": 4173,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "PlateMidarmV2_M#1",
+   "product": "PlateMidarmV2_M",
+   "occurrence": 1,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO187",
+   "bbox_B": [
+    [
+     -275.422,
+     -6.45,
+     -71.37
+    ],
+    [
+     -180.0,
+     -0.0,
+     9.996
+    ]
+   ],
+   "faces": 4651,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "Tilt1#1",
+   "product": "Tilt1",
+   "occurrence": 1,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO188",
+   "bbox_B": [
+    [
+     -205.949,
+     -1.3,
+     -4.672
+    ],
+    [
+     -186.933,
+     1.7,
+     6.958
+    ]
+   ],
+   "faces": 366,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "Tilt2#1",
+   "product": "Tilt2",
+   "occurrence": 1,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO189",
+   "bbox_B": [
+    [
+     -247.848,
+     -1.3,
+     -35.585
+    ],
+    [
+     -206.27,
+     1.7,
+     -17.529
+    ]
+   ],
+   "faces": 348,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "3x33 Dowel#1",
+   "product": "3x33 Dowel",
+   "occurrence": 1,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO190",
+   "bbox_B": [
+    [
+     -232.878,
+     -19.6,
+     3.001
+    ],
+    [
+     -226.889,
+     17.4,
+     8.994
+    ]
+   ],
+   "faces": 1268,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "3x27 Dowel#3",
+   "product": "3x27 Dowel",
+   "occurrence": 3,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO191",
+   "bbox_B": [
+    [
+     -274.927,
+     -14.0,
+     -70.853
+    ],
+    [
+     -268.928,
+     17.0,
+     -65.375
+    ]
+   ],
+   "faces": 1268,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x8#1",
+   "product": "M3x8",
+   "occurrence": 1,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO192",
+   "bbox_B": [
+    [
+     -205.884,
+     -6.45,
+     -38.459
+    ],
+    [
+     -200.384,
+     4.55,
+     -32.999
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x8#2",
+   "product": "M3x8",
+   "occurrence": 2,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO193",
+   "bbox_B": [
+    [
+     -247.817,
+     -6.45,
+     -52.206
+    ],
+    [
+     -242.317,
+     4.55,
+     -46.746
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "3x10#1",
+   "product": "3x10",
+   "occurrence": 1,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO194",
+   "bbox_B": [
+    [
+     -192.422,
+     -4.5,
+     0.294
+    ],
+    [
+     -189.423,
+     5.5,
+     3.281
+    ]
+   ],
+   "faces": 100,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "3X11.9#1",
+   "product": "3X11.9",
+   "occurrence": 1,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO195",
+   "bbox_B": [
+    [
+     -211.767,
+     -6.45,
+     -25.887
+    ],
+    [
+     -208.768,
+     5.45,
+     -22.901
+    ]
+   ],
+   "faces": 100,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x25#3",
+   "product": "M3x25",
+   "occurrence": 3,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO196",
+   "bbox_B": [
+    [
+     -330.669,
+     -13.5,
+     -200.557
+    ],
+    [
+     -325.194,
+     14.5,
+     -195.059
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M3x25#4",
+   "product": "M3x25",
+   "occurrence": 4,
+   "assembly": "A. Arm",
+   "step_nauo": "NAUO197",
+   "bbox_B": [
+    [
+     -327.217,
+     -13.5,
+     -192.235
+    ],
+    [
+     -321.717,
+     14.5,
+     -186.769
+    ]
+   ],
+   "faces": 228,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  }
+ ]
+}

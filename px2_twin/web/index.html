@@ -19,6 +19,10 @@
     </label>
     <button id="btn-reset" type="button">Reset Preset</button>
     <button id="btn-run" type="button" class="primary">Run Twin</button>
+    <span class="view-switch" role="group" aria-label="View">
+      <button id="btn-view-2d" type="button" class="on">2D panels</button>
+      <button id="btn-view-3d" type="button">3D view</button>
+    </span>
   </div>
 </header>
 
@@ -100,8 +104,13 @@
       <div id="scorecard-body"></div>
     </section>
   </main>
+
+  <section id="view3d" class="view3d" hidden>
+    <iframe id="view3d-frame" title="PX2 3D twin" data-src="/web/3d/index.html?embed=1"></iframe>
+  </section>
 </div>
 
 <script type="module" src="/web/app.js"></script>
+<script type="module" src="/web/view_switch.js"></script>
 </body>
 </html>
