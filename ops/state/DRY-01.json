@@ -1,7 +1,7 @@
 {
  "task": "DRY-01",
- "state": "auditing",
- "audits": 1,
+ "state": "audited",
+ "audits": 2,
  "attempts": 0,
  "history": [
   {
@@ -52,12 +52,19 @@
    "to": "auditing",
    "by": "AUD-W",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T00:04:48+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W",
+   "note": "audit #2 pass"
   }
  ],
  "branch": "task/DRY-01",
  "by": "AUD-W",
- "time": "2026-11-30T23:52:11+01:00",
- "note": "",
+ "time": "2026-12-01T00:04:48+01:00",
+ "note": "audit #2 pass",
  "commit": "26659ea7a770094e0e1341b44be75075bc01961c",
  "auditor": "AUD-W"
 }
