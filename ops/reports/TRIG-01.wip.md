@@ -44,3 +44,9 @@ x1/4 runs take ~10 min each (lattice 2^-10), the internal study ~1.5 h.
 - Filed SUP-1796078470 (facet discretisation follow-up). If the fix above lands in TRIG-01, note that in the report.
 - Runs left going at session end: audit_out/trig01/s3/conv_step.* and conv_internal.* (2^-8 code). Use them as
   evidence of the spike, not as results.
+
+## s3 runs finished (code at HOLD_SCAN 2^-8, peak pull on the scan lattice)
+- Step mode: 0 of 24 (case, mu) differ; largest spread over all 24: break 0, R3 0, R4 0, hold 0, pull 0 N
+  (the mc777_102 pull spread is gone).
+- Internal mode (all internal increments x1, x1/2, x1/4): 24 of 24 differ; largest spread break 0.614 deg,
+  R4 0.096 mm, pull 3.1 N. Tables: audit_out/trig01/s3/tables.md. This is the facet-transition spike above.
