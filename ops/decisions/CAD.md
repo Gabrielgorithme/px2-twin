@@ -1,0 +1,1 @@
+- 2026-11-30T21:12:14+01:00 CAD-00 backup written to C:\PX2work\run\CAD.scratch\PX2_backup_2026-11-30_CAD-00_SW.zip (157 files, testzip OK, sha256 3c47140e...) instead of OneDrive\PX2_backup_*: writing to the OneDrive root (outside PX2) was denied by the permission system and CLAUDE.md limits writes to C:\PX2work and OneDrive\PX2.

@@ -1,0 +1,1 @@
+- 2026-11-30T21:24:21+01:00 STR-01: added draw_force check draw_brace_cable_tension (Ts>0 at brace). The slack rule covers both strings; only Tp was checked. Tightening only; passes on both presets (25.0 N, 80.4 N).
