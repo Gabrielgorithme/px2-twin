@@ -87,6 +87,32 @@ def main():
     names = [c["name"] for c in L["components"]]
     checks = {}
 
+    # Kind, file and mesh key must not depend on the component being resolved in Load: a component
+    # suppressed in Load has no document there (doc_type null). The file path is known in every state.
+    def kind_of(n):
+        dt = Lc[n].get("doc_type")
+        if dt in (1, 2):
+            return "part" if dt == 1 else "assembly"
+        ext = Path(Lc[n]["path"] or "").suffix.upper()
+        return {".SLDPRT": "part", ".SLDASM": "assembly"}.get(ext)
+
+    def mesh_key(n):
+        return Path(Lc[n]["path"]).stem + "__" + Lc[n]["ref_config"] if kind_of(n) == "part" else None
+
+    def file_of(n):
+        c = Lc[n]
+        if not c["path"]:
+            return None
+        if c["virtual"]:  # stored inside PX2.SLDASM; SolidWorks reports a per-session temp path
+            return "virtual part inside Assemblies\\PX2.SLDASM: " + Path(c["path"]).name
+        return c["path"].split("OneDrive\\PX2\\")[-1]
+
+    def resolved(n, cfg):
+        return (Lc if cfg == "Load" else Pc)[n]["suppression"] != 0
+
+    def hidden(n, cfg):
+        return bool((Lc if cfg == "Load" else Pc)[n]["hidden"])
+
     # ---------------- frames ----------------
     lm = {}
     for k, (xe, ze) in LANDMARKS_B.items():
@@ -189,13 +215,11 @@ def main():
             inst.setdefault(Path(c["path"]).stem, []).append(c["name"])
     frame_group = {"A. Slider-1": "body", "A. Handles-1": "body", "A. Riser-1": "body", "PX2": "body",
                    "A. Cam-1": "limb_tip_left", "MirrorA. Cam-3": "limb_tip_right", "A. Arm-1": "A. Arm frame (plane only)"}
-    joints, intra = [], []
+    joints, intra, supp_mates = [], [], []
     for doc, mates in MG.items():
         prefixes = [""] if doc == "PX2" else [i + "/" for i in inst.get(doc, [])]
         for pre in prefixes:
             for m in mates:
-                if m["suppressed"]:
-                    continue
                 gs = []
                 for cn in m["comps"]:
                     if cn is None:
@@ -209,7 +233,15 @@ def main():
                         gs.append(group_of(full) or frame_group.get(full, full))
                 rec = {"assembly": doc, "instance": pre[:-1] or "PX2", "mate": m["mate"], "type": m["type"],
                        "components": m["comps"], "groups": gs}
-                if m["type"] == "MateInPlace":
+                if m["suppressed"]:
+                    rec["suppressed_in_Load"] = True
+                    rec["state_in_Preload"] = "not read (the mate graph was read with Load active)"
+                    absent = [pre + cn for cn in m["comps"] if cn and pre + cn not in Lc and cn not in (doc, "PX2")
+                              and pre + cn not in frame_group]
+                    if absent:
+                        rec["components_not_in_PX2"] = absent
+                    supp_mates.append(rec)
+                elif m["type"] == "MateInPlace":
                     rec["note"] = "InPlace mate: entities not readable through IMate2"
                     joints.append(rec)
                 elif len(set(gs)) > 1:
@@ -235,8 +267,7 @@ def main():
                 dev = float(np.linalg.norm(pred[3, :3] - act[3, :3]))
             else:
                 # max displacement of the part's mesh bounding box corners
-                key = Path(Lc[n]["path"]).stem + "__" + Lc[n]["ref_config"]
-                tri = read_stl(MESH / MI[key]["file"]).reshape(-1, 3)
+                tri = read_stl(MESH / MI[mesh_key(n)]["file"]).reshape(-1, 3)
                 lo, hi = tri.min(0), tri.max(0)
                 corners = np.array([[x, y, z, 1] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
                 dev = float(np.abs(corners @ pred - corners @ act).max())
@@ -267,28 +298,29 @@ def main():
                 "density_g_cm3": round(c["density"] / 1000, 6), "volume_mm3": round(c["volume_m3"] * 1e9, 4)}
 
     raw_sign = None
-    for c in L["components"]:
-        n = c["name"]
-        if c["doc_type"] != 1 or c["suppression"] == 0:
-            continue
-        key = Path(c["path"]).stem + "__" + c["ref_config"]
-        tri = read_stl(MESH / MI[key]["file"])
-        V, cen, Cc = mesh_props(tri)
-        A = M4(c["T"])
-        R = A[:3, :3]
-        cenB = cen @ R + A[3, :3]
-        rho = c["density"] * 1e-6  # g/mm^3
-        It = R.T @ tensor_from_cov(Cc) @ R * rho  # tensor convention, g mm^2, B axes
-        Isw = np.array(c["I_com"]).reshape(3, 3) * 1e9
-        off = ~np.eye(3, dtype=bool)
-        if np.abs(It[off]).max() > 1e-3 * np.abs(np.diag(It)).max():
-            e_t = np.abs(Isw[off] - It[off]).max()
-            e_p = np.abs(Isw[off] + It[off]).max()
-            sign_votes["tensor(-Ixy)" if e_t < e_p else "plus(+Ixy)"] += 1
-        mesh_chk.append({"component": n, "sw_volume_mm3": c["volume_m3"] * 1e9, "mesh_volume_mm3": V,
-                         "dV_pct": (V / (c["volume_m3"] * 1e9) - 1) * 100,
-                         "dCoM_mm": float(np.linalg.norm(cenB - np.array(c["com_m"]) * 1000)),
-                         "_It": It, "_Isw": Isw})
+    for cfg, comps in (("Load", L["components"]), ("Preload", P["components"])):
+        for c in comps:
+            n = c["name"]
+            if kind_of(n) != "part" or c["suppression"] == 0 or "mass_kg" not in c:
+                continue
+            tri = read_stl(MESH / MI[mesh_key(n)]["file"])
+            V, cen, Cc = mesh_props(tri)
+            A = M4(c["T"])  # the configuration's own world; the SolidWorks values below are in the same world
+            R = A[:3, :3]
+            cenB = cen @ R + A[3, :3]
+            rho = c["density"] * 1e-6  # g/mm^3
+            It = R.T @ tensor_from_cov(Cc) @ R * rho  # tensor convention, g mm^2
+            Isw = np.array(c["I_com"]).reshape(3, 3) * 1e9
+            off = ~np.eye(3, dtype=bool)
+            if np.abs(It[off]).max() > 1e-3 * np.abs(np.diag(It)).max():
+                e_t = np.abs(Isw[off] - It[off]).max()
+                e_p = np.abs(Isw[off] + It[off]).max()
+                sign_votes["tensor(-Ixy)" if e_t < e_p else "plus(+Ixy)"] += 1
+            mesh_chk.append({"component": n, "configuration": cfg, "mesh": MI[mesh_key(n)]["file"],
+                             "sw_volume_mm3": c["volume_m3"] * 1e9, "mesh_volume_mm3": V,
+                             "dV_pct": (V / (c["volume_m3"] * 1e9) - 1) * 100,
+                             "dCoM_mm": float(np.linalg.norm(cenB - np.array(c["com_m"]) * 1000)),
+                             "_It": It, "_Isw": Isw})
     raw_sign = "plus(+Ixy)" if sign_votes["plus(+Ixy)"] > sign_votes["tensor(-Ixy)"] else "tensor(-Ixy)"
     flip = np.where(np.eye(3, dtype=bool), 1.0, -1.0) if raw_sign == "plus(+Ixy)" else np.ones((3, 3))
     for m in mesh_chk:
@@ -296,9 +328,40 @@ def main():
         It = m.pop("_It")
         m["dI_rel_pct"] = float(np.abs(Isw - It).max() / np.abs(np.diag(Isw)).max() * 100)
 
+    def props(c, cfg):
+        """Unrounded (mass g, CoM in B mm, inertia tensor about the CoM on B axes g mm^2) of a raw SolidWorks row."""
+        I = np.array(c["I_com"]).reshape(3, 3) * 1e9 * flip
+        com = (np.append(np.array(c["com_m"]) * 1000, 1) @ (C_P if cfg == "Preload" else np.eye(4)))[:3]
+        if cfg == "Preload":
+            Rc = C_P[:3, :3]
+            I = Rc.T @ I @ Rc
+        return c["mass_kg"] * 1000, com, I
+
+    def compose(items):
+        """Rigid sum of (mass, CoM, inertia about own CoM): parallel-axis theorem."""
+        m = sum(i[0] for i in items)
+        com = sum(i[0] * i[1] for i in items) / m
+        I = np.zeros((3, 3))
+        for mi, ci, Ii in items:
+            d = ci - com
+            I += Ii + mi * (d @ d * np.eye(3) - np.outer(d, d))
+        return m, com, I
+
+    def agg_fields(m, com, I):
+        return {"mass_g": round(float(m), 6), "com_B_mm": [round(float(v), 5) for v in com],
+                "inertia_com_B_gmm2": [[float(f"{v:.6g}") for v in r] for r in np.asarray(I)]}
+
+    def aggregate(prefix, cfg, with_hidden):
+        """Compose the resolved child parts of a subassembly ('' = the whole of PX2) in one configuration."""
+        src = Lc if cfg == "Load" else Pc
+        mem = [n for n in names if n.startswith(prefix) and kind_of(n) == "part" and resolved(n, cfg)
+               and "mass_kg" in src[n] and (with_hidden or not hidden(n, cfg))]
+        m, com, I = compose([props(src[n], cfg) for n in mem])
+        return m, com, I, sum(src[n]["volume_m3"] for n in mem) * 1e9, mem
+
     def finish(c, cfg):
         e = entry(c, None, cfg)
-        I = np.array(e["inertia_com_B_gmm2"]) * flip
+        I = props(c, cfg)[2]
         e["inertia_com_B_gmm2"] = [[float(f"{v:.6g}") for v in r] for r in I]
         return e
 
@@ -308,26 +371,111 @@ def main():
         "A. Slider-1/IgliCoating-5": "hidden in the CAD; mated to SliderBody_MidPlateV2-1 like the visible IgliCoating-1/-7 on the other plates",
         "A. Slider-1/IgliCoating-6": "hidden in the CAD; mated to MirrorSliderBody_OutPlateV2-2",
     }
+    AGG_NOTE = ("composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; "
+                "hidden children are excluded, so the top-level rows sum to __assembly__.mass_g")
+    comp_chk = []
+
+    def assembly_row(n, cfg):
+        """mass_g / com / inertia = physical (visible) content. The SolidWorks row, which counts hidden children, goes under including_hidden."""
+        m, com, I, vol, mem = aggregate(n + "/", cfg, False)
+        mh, comh, Ih, volh, memh = aggregate(n + "/", cfg, True)
+        r = agg_fields(m, com, I)
+        r.update({"material": None, "material_db": None, "density_g_cm3": round(m / vol * 1000, 6), "volume_mm3": round(vol, 4),
+                  "aggregate": AGG_NOTE, "physical_child_parts": len(mem)})
+        hid = sorted(set(memh) - set(mem))
+        ih = agg_fields(mh, comh, Ih)
+        ih.update({"volume_mm3": round(volh, 4), "hidden_children": hid, "source": "composed from all resolved child parts"})
+        c = (Lc if cfg == "Load" else Pc)[n]
+        if "mass_kg" in c:  # SolidWorks gave an aggregate row for this subassembly (it always counts hidden children)
+            ms, coms, Is = props(c, cfg)
+            comp_chk.append({"subassembly": n, "configuration": cfg,
+                             "d_mass_g": float(abs(mh - ms)), "d_com_mm": float(np.linalg.norm(comh - coms)),
+                             "d_inertia_rel_pct": float(np.abs(Ih - Is).max() / np.abs(np.diag(Is)).max() * 100)})
+            ih = agg_fields(ms, coms, Is)
+            ih.update({"volume_mm3": round(c["volume_m3"] * 1e9, 4), "hidden_children": hid,
+                       "source": "SolidWorks subassembly mass properties (hidden children counted)"})
+        r["including_hidden"] = ih if hid else "no hidden child: same as the values above"
+        return r
+
     for c in L["components"]:
         n = c["name"]
-        base = {"file": c["path"].split("OneDrive\\PX2\\")[-1] if c["path"] else None,
-                "ref_config": c["ref_config"], "kind": "assembly" if c["doc_type"] == 2 else ("part" if c["doc_type"] == 1 else None),
+        k = kind_of(n)
+        base = {"file": file_of(n), "ref_config": c["ref_config"], "kind": k,
                 "virtual": c["virtual"], "hidden_Load": c["hidden"], "suppressed_Load": c["suppression"] == 0,
                 "group": group_of(n)}
-        if c["suppression"] != 0 and "mass_kg" in c:
+        if k == "assembly" and c["suppression"] != 0:
+            base.update(assembly_row(n, "Load"))
+        elif c["suppression"] != 0 and "mass_kg" in c:
             base.update(finish(c, "Load"))
         else:
-            base.update({"mass_g": None, "note": "suppressed in Load; see mass_properties_preload.json" if c["suppression"] == 0 else None})
-        base["in_physical_total"] = bool(c["doc_type"] == 1 and c["suppression"] != 0 and not c["hidden"])
+            base.update({"mass_g": None, "note": ("suppressed in Load; see mass_properties_preload.json" if resolved(n, "Preload")
+                                                  else "suppressed in Load and in Preload: no mass properties") if c["suppression"] == 0 else None})
+        base["in_physical_total"] = bool(k == "part" and c["suppression"] != 0 and not c["hidden"])
         if n in hidden_reason:
             base["hidden_reason"] = hidden_reason[n]
         rows[n] = base
     for c in P["components"]:
         n = c["name"]
-        r = {"suppressed_Preload": c["suppression"] == 0, "hidden_Preload": c["hidden"], "group": group_of(n)}
-        if c["suppression"] != 0 and "mass_kg" in c:
+        k = kind_of(n)
+        r = {"file": file_of(n), "ref_config": c["ref_config"], "kind": k, "virtual": Lc[n]["virtual"],
+             "suppressed_Preload": c["suppression"] == 0, "hidden_Preload": c["hidden"], "group": group_of(n)}
+        if k == "assembly" and c["suppression"] != 0:
+            r.update(assembly_row(n, "Preload"))
+        elif c["suppression"] != 0 and "mass_kg" in c:
             r.update(finish(c, "Preload"))
+        else:
+            r["mass_g"] = None
+        r["in_physical_total"] = bool(k == "part" and c["suppression"] != 0 and not c["hidden"])
+        if n in hidden_reason:
+            r["hidden_reason"] = hidden_reason[n]
         preload_rows[n] = r
+
+    # whole-assembly aggregates, visible-only and with hidden, both configurations
+    asm = {}
+    for cfg in ("Load", "Preload"):
+        m, com, I, vol, mem = aggregate("", cfg, False)
+        mh, comh, Ih, volh, memh = aggregate("", cfg, True)
+        asm[cfg] = {"vis": (m, com, I), "all": (mh, comh, Ih), "n_vis": len(mem), "n_all": len(memh)}
+    sw_com_all_L = np.array(L["assembly"]["com_m"]) * 1000
+    sw_I_all_L = np.array(L["assembly"]["I_com"]).reshape(3, 3) * 1e9 * flip
+    sw_com_vis_P = (np.append(np.array(P["assembly"]["com_m"]) * 1000, 1) @ C_P)[:3]
+    AUD_COM_VIS_L = np.array([-229.2497, 0.4083, 1.1286])  # SolidWorks read by the auditor, ops/audits/CAD-01.1.md finding 2
+    top = [n for n in names if "/" not in n]
+    sub = {"rows_compared": len(comp_chk), "max_d_mass_g": max(x["d_mass_g"] for x in comp_chk),
+           "max_d_com_mm": max(x["d_com_mm"] for x in comp_chk),
+           "max_d_inertia_rel_pct": max(x["d_inertia_rel_pct"] for x in comp_chk), "rows": comp_chk}
+    a = {
+        "method": "subassembly and assembly aggregates are composed from the child parts (parallel-axis theorem), then compared with every SolidWorks aggregate available",
+        "subassembly_including_hidden_vs_SolidWorks_row": sub,
+        "assembly_Load_including_hidden_vs_SolidWorks": {
+            "d_mass_g": float(abs(asm["Load"]["all"][0] - L["assembly"]["mass_kg"] * 1000)),
+            "d_com_mm": float(np.linalg.norm(asm["Load"]["all"][1] - sw_com_all_L)),
+            "d_inertia_rel_pct": float(np.abs(asm["Load"]["all"][2] - sw_I_all_L).max() / np.abs(np.diag(sw_I_all_L)).max() * 100)},
+        "assembly_Load_visible_vs_SolidWorks": {
+            "d_mass_g": float(abs(asm["Load"]["vis"][0] - L["assembly"]["mass_kg_visible_only"] * 1000)),
+            "com_composed_B_mm": [round(float(v), 4) for v in asm["Load"]["vis"][1]],
+            "com_SolidWorks_read_by_auditor_B_mm": AUD_COM_VIS_L.tolist(),
+            "d_com_mm": float(np.linalg.norm(asm["Load"]["vis"][1] - AUD_COM_VIS_L)),
+            "note": "the builder's Load read holds the visible-only mass but not the visible-only CoM; the CoM reference is the auditor's own SolidWorks read (4 decimals), ops/audits/CAD-01.1.md"},
+        "assembly_Preload_visible_vs_SolidWorks": {
+            "d_mass_g": float(abs(asm["Preload"]["vis"][0] - P["assembly"]["mass_kg_visible_only"] * 1000)),
+            "com_composed_B_mm": [round(float(v), 4) for v in asm["Preload"]["vis"][1]],
+            "com_SolidWorks_B_mm": [round(float(v), 4) for v in sw_com_vis_P],
+            "d_com_mm": float(np.linalg.norm(asm["Preload"]["vis"][1] - sw_com_vis_P))},
+        "top_level_rows_sum_g": {"Load": round(sum(rows[n]["mass_g"] or 0 for n in top), 4),
+                                 "Preload": round(sum(preload_rows[n]["mass_g"] or 0 for n in top), 4)},
+    }
+    a["pass"] = bool(sub["max_d_mass_g"] < 1e-3 and sub["max_d_com_mm"] < 1e-3 and sub["max_d_inertia_rel_pct"] < 0.01
+                     and a["assembly_Load_including_hidden_vs_SolidWorks"]["d_mass_g"] < 1e-3
+                     and a["assembly_Load_including_hidden_vs_SolidWorks"]["d_com_mm"] < 1e-3
+                     and a["assembly_Load_including_hidden_vs_SolidWorks"]["d_inertia_rel_pct"] < 0.01
+                     and a["assembly_Load_visible_vs_SolidWorks"]["d_mass_g"] < 1e-3
+                     and a["assembly_Load_visible_vs_SolidWorks"]["d_com_mm"] < 1e-3
+                     and a["assembly_Preload_visible_vs_SolidWorks"]["d_mass_g"] < 1e-3
+                     and a["assembly_Preload_visible_vs_SolidWorks"]["d_com_mm"] < 1e-3
+                     and abs(a["top_level_rows_sum_g"]["Load"] - L["assembly"]["mass_kg_visible_only"] * 1000) < 1e-3
+                     and abs(a["top_level_rows_sum_g"]["Preload"] - P["assembly"]["mass_kg_visible_only"] * 1000) < 1e-3)
+    checks["aggregates"] = a
 
     parts_vis = [r for r in rows.values() if r["in_physical_total"]]
     parts_all = [r for r in rows.values() if r["kind"] == "part" and not r["suppressed_Load"]]
@@ -349,20 +497,32 @@ def main():
         "max_rel_err_mass_vs_density_x_volume": max(dv),
         "pass_1pct": abs(s_vis / asm_vis - 1) < 0.01 and abs(s_mesh / asm_vis - 1) < 0.01,
     }
+    def mesh_summary(ms):
+        return {"parts_checked": len(ms), "max_abs_dV_pct": max(abs(m["dV_pct"]) for m in ms),
+                "max_dCoM_mm": max(m["dCoM_mm"] for m in ms), "max_dI_rel_pct": max(m["dI_rel_pct"] for m in ms)}
+    by_file = {}
+    for m in mesh_chk:
+        w = by_file.setdefault(m["mesh"], {"mesh": m["mesh"], "instances": 0, "max_abs_dV_pct": 0.0, "max_dCoM_mm": 0.0, "max_dI_rel_pct": 0.0})
+        w["instances"] += 1
+        w["max_abs_dV_pct"] = max(w["max_abs_dV_pct"], abs(m["dV_pct"]))
+        w["max_dCoM_mm"] = max(w["max_dCoM_mm"], m["dCoM_mm"])
+        w["max_dI_rel_pct"] = max(w["max_dI_rel_pct"], m["dI_rel_pct"])
     checks["mesh_vs_solidworks"] = {
-        "parts_checked": len(mesh_chk),
-        "max_abs_dV_pct": max(abs(m["dV_pct"]) for m in mesh_chk),
-        "max_dCoM_mm": max(m["dCoM_mm"] for m in mesh_chk),
-        "max_dI_rel_pct": max(m["dI_rel_pct"] for m in mesh_chk),
-        "worst_dV": sorted(mesh_chk, key=lambda m: -abs(m["dV_pct"]))[:5],
-        "inertia_sign": f"SolidWorks GetMomentOfInertia(0) off-diagonals are {raw_sign}; votes {sign_votes}. "
+        "scope": "every part instance resolved in Load, and every part instance resolved in Preload, each against the SolidWorks mass properties read in that configuration",
+        **mesh_summary(mesh_chk),
+        "Load": mesh_summary([m for m in mesh_chk if m["configuration"] == "Load"]),
+        "Preload": mesh_summary([m for m in mesh_chk if m["configuration"] == "Preload"]),
+        "Preload_only_parts": [m for m in mesh_chk if m["configuration"] == "Preload" and not resolved(m["component"], "Load")],
+        "mesh_files_checked": len(by_file),
+        "mesh_files_over_1pct_volume": sorted((w for w in by_file.values() if w["max_abs_dV_pct"] > 1.0), key=lambda w: -w["max_abs_dV_pct"]),
+        "worst_dV": sorted(mesh_chk, key=lambda m: -abs(m["dV_pct"]))[:8],
+        "inertia_sign": f"SolidWorks GetMomentOfInertia(0) off-diagonals are {raw_sign}; votes {sign_votes} (Load and Preload instances). "
                         "Exported values are converted to the tensor convention (off-diagonal = -integral xy dm).",
     }
     # Preload string position vs cams (B)
     def bbox_B(n, cfg):
         c = (Lc if cfg == "Load" else Pc)[n]
-        key = Path(Lc[n]["path"]).stem + "__" + Lc[n]["ref_config"]
-        v = read_stl(MESH / MI[key]["file"]).reshape(-1, 3)
+        v = read_stl(MESH / MI[mesh_key(n)]["file"]).reshape(-1, 3)
         v = np.c_[v, np.ones(len(v))] @ M4(c["T"]) @ (C_P if cfg == "Preload" else np.eye(4))
         return v[:, :3]
     sv = {}
@@ -382,19 +542,29 @@ def main():
     mp = {"format": "CAD-1796069835 (BAL) layout; values in Load configuration, frame B", "units": {"mass": "g", "length": "mm", "inertia": "g*mm^2", "density": "g/cm^3"},
           "source": src, "inertia_convention": "tensor about the CoM, B axes; off-diagonal = -integral(x*y) dm",
           "__assembly__": {"mass_g": round(asm_vis, 4), "definition": "SolidWorks assembly mass with hidden components excluded (SolidWorks default); = sum of components with in_physical_total",
-                           "mass_g_including_hidden": round(asm_all, 4),
-                           "com_B_mm_including_hidden": [round(v * 1000, 4) for v in L["assembly"]["com_m"]]},
+                           **{k: v for k, v in agg_fields(*asm["Load"]["vis"]).items() if k != "mass_g"},
+                           "com_and_inertia": "composed from the " + str(asm["Load"]["n_vis"]) + " parts with in_physical_total (parallel-axis theorem); see checks.json aggregates",
+                           "including_hidden": {**agg_fields(asm_all, sw_com_all_L, sw_I_all_L),
+                                                "source": "SolidWorks assembly mass properties with hidden components counted: includes HandleStock (171.3 g master-model body), BoltSpring, IgliCoating-5/-6. Not the bow."}},
+          "subassembly_rows": "kind 'assembly': mass_g, com_B_mm and inertia_com_B_gmm2 are the physical content (hidden children excluded). The SolidWorks row with hidden children is under including_hidden.",
           "components": rows}
     (ROOT / "mass_properties.json").write_text(json.dumps(mp, indent=1), encoding="utf-8")
     mpp = {"format": "same fields as mass_properties.json, Preload configuration as solved on open, expressed in B (see manifest frames.Preload)",
-           "source": src, "__assembly__": {"mass_g": round(P["assembly"]["mass_kg_visible_only"] * 1000, 4)},
+           "source": src, "units": {"mass": "g", "length": "mm", "inertia": "g*mm^2", "density": "g/cm^3"},
+           "inertia_convention": "tensor about the CoM, B axes; off-diagonal = -integral(x*y) dm",
+           "__assembly__": {"mass_g": round(P["assembly"]["mass_kg_visible_only"] * 1000, 4),
+                            "definition": "SolidWorks assembly mass in Preload with hidden components excluded; = sum of components with in_physical_total",
+                            **{k: v for k, v in agg_fields(*asm["Preload"]["vis"]).items() if k != "mass_g"},
+                            "com_and_inertia": "composed from the " + str(asm["Preload"]["n_vis"]) + " parts with in_physical_total; the CoM matches the SolidWorks Preload read (checks.json aggregates)",
+                            "including_hidden": {**agg_fields(*asm["Preload"]["all"]), "source": "composed from all resolved parts (no SolidWorks read with hidden counted exists for Preload)"}},
+           "subassembly_rows": "as in mass_properties.json; every subassembly aggregate in this file is composed from the child parts (SolidWorks subassembly rows were not read in Preload)",
            "components": preload_rows}
     (ROOT / "mass_properties_preload.json").write_text(json.dumps(mpp, indent=1), encoding="utf-8")
 
     tr = {}
     for n in names:
-        key = Path(Lc[n]["path"]).stem + "__" + Lc[n]["ref_config"] if Lc[n]["doc_type"] == 1 else None
-        t = {"group": group_of(n), "mesh": f"meshes/{MI[key]['file']}" if key in MI else None,
+        key = mesh_key(n)
+        t = {"group": group_of(n), "kind": kind_of(n), "mesh": f"meshes/{MI[key]['file']}" if key in MI else None,
              "Load": None if not Lc[n]["T"] else {**rt(M4(Lc[n]["T"])), "suppressed": Lc[n]["suppression"] == 0, "hidden": Lc[n]["hidden"]},
              "Preload": None if not Pc[n]["T"] else {**rt(M4(Pc[n]["T"]) @ C_P), "suppressed": Pc[n]["suppression"] == 0, "hidden": Pc[n]["hidden"],
                                                     "solved_not_saved": True}}
@@ -409,10 +579,41 @@ def main():
                   "(2) every mate is listed as intra-group or as a joint between groups; (3) Load->Preload motion is rigid within each group "
                   "(checks.json group_motion_consistency). The groups are the rigid links of the CAD mechanism, not a solver output.",
         "groups": {g: {"description": GROUP_INFO.get(g, ""), "members": sorted(m)} for g, m in sorted(groups.items())},
-        "joints_between_groups": joints, "intra_group_mate_count": len(intra)}, indent=1), encoding="utf-8")
-    checks["every_component_has_entry"] = {"components_in_PX2": len(names), "mass_properties_entries": len(rows),
-                                         "transforms_entries": len(tr), "parts_without_mesh": [n for n, t in tr.items() if rows[n]["kind"] == "part" and not t["mesh"]],
-                                         "parts_without_group": [n for n in names if rows[n]["kind"] == "part" and not group_of(n)]}
+        "joints_configuration": "Load suppression state. The mate graph was read with the Load configuration active: joints_between_groups "
+                                "and intra_group_mate_count hold the mates that are active in Load. Mates suppressed in Load are in "
+                                "mates_suppressed_in_Load; their state in Preload was not read. Those that reference a part resolved only in "
+                                "Preload (Concentric10, Coincident18: Limb Preload to LimbClamp) can only be active in Preload.",
+        "joints_between_groups": joints, "intra_group_mate_count": len(intra),
+        "mates_suppressed_in_Load": supp_mates,
+        "mirrored_side": "MirrorA. Cam-3 (right, -Y) is placed by a mirror-components feature of PX2, not by mates: no PX2-level mate "
+                         "references it, so limb_tip_right and cam_right have no joint to the limbs or the body in this file. Their joints are the "
+                         "mirror images (plane y = 0) of the left-hand ones: limb_tip_left to limbs, cam_left to limb_tip_left. "
+                         "The mates listed under instance MirrorA. Cam-3 are internal to that subassembly.",
+        }, indent=1), encoding="utf-8")
+    part_names = [n for n in names if kind_of(n) == "part"]
+    used = {t["mesh"].split("/", 1)[1] for t in tr.values() if t["mesh"]}
+    on_disk = sorted(p.name for p in MESH.glob("*.stl"))
+    e = {"components_in_PX2": len(names), "mass_properties_entries": len(rows), "mass_properties_preload_entries": len(preload_rows),
+         "transforms_entries": len(tr),
+         "components_without_kind": [n for n in names if kind_of(n) is None],
+         "scope_of_mesh_and_group_checks": "every part component, whatever its suppression state in Load or Preload",
+         "part_components": len(part_names),
+         "parts_resolved_in_Load": sum(resolved(n, "Load") for n in part_names),
+         "parts_resolved_in_Preload": sum(resolved(n, "Preload") for n in part_names),
+         "parts_resolved_in_neither": [n for n in part_names if not resolved(n, "Load") and not resolved(n, "Preload")],
+         "parts_without_mesh": [n for n in part_names if not tr[n]["mesh"] or not (ROOT / tr[n]["mesh"]).is_file()],
+         "parts_without_group": [n for n in part_names if not group_of(n)],
+         "resolved_parts_without_mass": [f"{cfg}:{n}" for cfg, rr in (("Load", rows), ("Preload", preload_rows)) for n in part_names
+                                         if resolved(n, cfg) and rr[n].get("mass_g") is None],
+         "resolved_parts_without_mesh_check": sorted({f"{cfg}:{n}" for cfg in ("Load", "Preload") for n in part_names if resolved(n, cfg)}
+                                                     - {f"{m['configuration']}:{m['component']}" for m in mesh_chk}),
+         "mesh_files_on_disk": len(on_disk), "mesh_files_referenced": len(used),
+         "mesh_files_unreferenced": [f for f in on_disk if f not in used],
+         "temp_paths_in_file_field": [n for n in names if "AppData" in (rows[n]["file"] or "")]}
+    e["pass"] = bool(not any(e[k] for k in ("components_without_kind", "parts_without_mesh", "parts_without_group", "resolved_parts_without_mass",
+                                            "resolved_parts_without_mesh_check", "mesh_files_unreferenced", "temp_paths_in_file_field"))
+                     and len(names) == len(rows) == len(preload_rows) == len(tr))
+    checks["every_component_has_entry"] = e
     (ROOT / "checks.json").write_text(json.dumps(checks, indent=1, default=float), encoding="utf-8")
     man = {"id": "2026-11-30_v1", "task": "CAD-01", "source": src, "frames": frames,
            "files": {"mass_properties.json": "Load, BAL layout", "mass_properties_preload.json": "Preload, same layout",
@@ -427,6 +628,14 @@ def main():
                       "entries": checks["every_component_has_entry"], "strings": sv}, indent=1, default=float))
     for g, m in motion.items():
         print(g, m)
+    print(json.dumps({"aggregates": {k: v for k, v in checks["aggregates"].items() if k != "subassembly_including_hidden_vs_SolidWorks_row"},
+                      "sub_rows": {k: v for k, v in checks["aggregates"]["subassembly_including_hidden_vs_SolidWorks_row"].items() if k != "rows"},
+                      "mesh_Preload_only": checks["mesh_vs_solidworks"]["Preload_only_parts"],
+                      "mesh_over_1pct": checks["mesh_vs_solidworks"]["mesh_files_over_1pct_volume"],
+                      "suppressed_mates": len(supp_mates)}, indent=1, default=float))
+    failed = [k for k in ("every_component_has_entry", "aggregates") if not checks[k]["pass"]] + ([] if checks["mass_sum"]["pass_1pct"] else ["mass_sum"])
+    if failed:
+        raise SystemExit(f"CAD-01 pack self-check FAILED: {failed}")
 
 
 if __name__ == "__main__":

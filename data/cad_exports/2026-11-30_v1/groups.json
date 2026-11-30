@@ -302,6 +302,7 @@
    ]
   }
  },
+ "joints_configuration": "Load suppression state. The mate graph was read with the Load configuration active: joints_between_groups and intra_group_mate_count hold the mates that are active in Load. Mates suppressed in Load are in mates_suppressed_in_Load; their state in Preload was not read. Those that reference a part resolved only in Preload (Concentric10, Coincident18: Limb Preload to LimbClamp) can only be active in Preload.",
  "joints_between_groups": [
   {
    "assembly": "PX2",
@@ -1091,5 +1092,184 @@
    ]
   }
  ],
- "intra_group_mate_count": 204
+ "intra_group_mate_count": 204,
+ "mates_suppressed_in_Load": [
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Concentric4",
+   "type": "MateConcentric",
+   "components": [
+    "A. Arm-1/PlateMidarmV2-2",
+    "A. Slider-1/PlateSliderV3-4"
+   ],
+   "groups": [
+    "midarm",
+    "carriage"
+   ],
+   "suppressed_in_Load": true,
+   "state_in_Preload": "not read (the mate graph was read with Load active)"
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Concentric5",
+   "type": "MateConcentric",
+   "components": [
+    "A. Arm-1/PlateMidarmV2_M-1",
+    "A. Slider-1/PlateSliderV3_M-2"
+   ],
+   "groups": [
+    "midarm",
+    "carriage"
+   ],
+   "suppressed_in_Load": true,
+   "state_in_Preload": "not read (the mate graph was read with Load active)"
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Concentric8",
+   "type": "MateConcentric",
+   "components": [
+    "A. Slider-1/SliderBody_MidPlate2-1",
+    "A. Handles-1/HandleLeft-1"
+   ],
+   "groups": [
+    "body",
+    "body"
+   ],
+   "suppressed_in_Load": true,
+   "state_in_Preload": "not read (the mate graph was read with Load active)"
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Concentric10",
+   "type": "MateConcentric",
+   "components": [
+    "A. Riser-1/25mm Limb Preload-1",
+    "A. Cam-1/LimbClamp-1"
+   ],
+   "groups": [
+    "limbs_Preload",
+    "limb_tip_left"
+   ],
+   "suppressed_in_Load": true,
+   "state_in_Preload": "not read (the mate graph was read with Load active)"
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Parallel1",
+   "type": "MateParallel",
+   "components": [
+    "A. Slider-1/SliderBody_MidPlate2-1",
+    "A. Handles-1/HandleLeft-1"
+   ],
+   "groups": [
+    "body",
+    "body"
+   ],
+   "suppressed_in_Load": true,
+   "state_in_Preload": "not read (the mate graph was read with Load active)"
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Coincident11",
+   "type": "MateCoincident",
+   "components": [
+    "A. Handles-1/HandleMiddle-1",
+    "A. Riser-1/RiserRight-1"
+   ],
+   "groups": [
+    "body",
+    "body"
+   ],
+   "suppressed_in_Load": true,
+   "state_in_Preload": "not read (the mate graph was read with Load active)"
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Parallel3",
+   "type": "MateParallel",
+   "components": [
+    "A. Cam-1/LeftCam-1",
+    "PX2"
+   ],
+   "groups": [
+    "cam_left",
+    "body"
+   ],
+   "suppressed_in_Load": true,
+   "state_in_Preload": "not read (the mate graph was read with Load active)"
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Coincident18",
+   "type": "MateCoincident",
+   "components": [
+    "A. Riser-1/25mm Limb Preload-3",
+    "A. Cam-1/LimbClamp-2"
+   ],
+   "groups": [
+    "limbs_Preload",
+    "limb_tip_left"
+   ],
+   "suppressed_in_Load": true,
+   "state_in_Preload": "not read (the mate graph was read with Load active)"
+  },
+  {
+   "assembly": "PX2",
+   "instance": "PX2",
+   "mate": "Parallel4",
+   "type": "MateParallel",
+   "components": [
+    "A. Cam-1/LeftCam-1",
+    "PX2"
+   ],
+   "groups": [
+    "cam_left",
+    "body"
+   ],
+   "suppressed_in_Load": true,
+   "state_in_Preload": "not read (the mate graph was read with Load active)"
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Parallel6",
+   "type": "MateParallel",
+   "components": [
+    "TriggerRight-1",
+    "A. Slider"
+   ],
+   "groups": [
+    "trigger",
+    "body"
+   ],
+   "suppressed_in_Load": true,
+   "state_in_Preload": "not read (the mate graph was read with Load active)"
+  },
+  {
+   "assembly": "A. Slider",
+   "instance": "A. Slider-1",
+   "mate": "Parallel7",
+   "type": "MateParallel",
+   "components": [
+    "Sear-1",
+    "A. Slider"
+   ],
+   "groups": [
+    "sear",
+    "body"
+   ],
+   "suppressed_in_Load": true,
+   "state_in_Preload": "not read (the mate graph was read with Load active)"
+  }
+ ],
+ "mirrored_side": "MirrorA. Cam-3 (right, -Y) is placed by a mirror-components feature of PX2, not by mates: no PX2-level mate references it, so limb_tip_right and cam_right have no joint to the limbs or the body in this file. Their joints are the mirror images (plane y = 0) of the left-hand ones: limb_tip_left to limbs, cam_left to limb_tip_left. The mates listed under instance MirrorA. Cam-3 are internal to that subassembly."
 }

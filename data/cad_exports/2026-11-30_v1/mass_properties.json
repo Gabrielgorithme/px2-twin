@@ -16,13 +16,57 @@
  "__assembly__": {
   "mass_g": 1889.3224,
   "definition": "SolidWorks assembly mass with hidden components excluded (SolidWorks default); = sum of components with in_physical_total",
-  "mass_g_including_hidden": 2069.0346,
-  "com_B_mm_including_hidden": [
-   -233.9385,
-   1.8513,
-   -1.6359
-  ]
+  "com_B_mm": [
+   -229.24969,
+   0.40831,
+   1.12855
+  ],
+  "inertia_com_B_gmm2": [
+   [
+    5542690.0,
+    29577.6,
+    -1589840.0
+   ],
+   [
+    29577.6,
+    20074200.0,
+    -7228.99
+   ],
+   [
+    -1589840.0,
+    -7228.99,
+    20716900.0
+   ]
+  ],
+  "com_and_inertia": "composed from the 192 parts with in_physical_total (parallel-axis theorem); see checks.json aggregates",
+  "including_hidden": {
+   "mass_g": 2069.034582,
+   "com_B_mm": [
+    -233.93855,
+    1.85132,
+    -1.63589
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     6096490.0,
+     197737.0,
+     -1996070.0
+    ],
+    [
+     197737.0,
+     21298000.0,
+     94429.9
+    ],
+    [
+     -1996070.0,
+     94429.9,
+     21487600.0
+    ]
+   ],
+   "source": "SolidWorks assembly mass properties with hidden components counted: includes HandleStock (171.3 g master-model body), BoltSpring, IgliCoating-5/-6. Not the bow."
+  }
  },
+ "subassembly_rows": "kind 'assembly': mass_g, com_B_mm and inertia_com_B_gmm2 are the physical content (hidden children excluded). The SolidWorks row with hidden children is under including_hidden.",
  "components": {
   "MirrorA. Cam-3": {
    "file": "Assemblies\\MirrorA. Cam.SLDASM",
@@ -59,6 +103,9 @@
    "material_db": null,
    "density_g_cm3": 3.389081,
    "volume_mm3": 18607.0361,
+   "aggregate": "composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; hidden children are excluded, so the top-level rows sum to __assembly__.mass_g",
+   "physical_child_parts": 24,
+   "including_hidden": "no hidden child: same as the values above",
    "in_physical_total": false
   },
   "MirrorA. Cam-3/MirrorLeftCam-1": {
@@ -984,6 +1031,9 @@
    "material_db": null,
    "density_g_cm3": 2.858733,
    "volume_mm3": 51192.58,
+   "aggregate": "composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; hidden children are excluded, so the top-level rows sum to __assembly__.mass_g",
+   "physical_child_parts": 11,
+   "including_hidden": "no hidden child: same as the values above",
    "in_physical_total": false
   },
   "A. Arm-1/PlateArm-1": {
@@ -1394,7 +1444,7 @@
    "in_physical_total": true
   },
   "LoadPrimaryString^PX2-1": {
-   "file": "C:\\Users\\gabri\\AppData\\Local\\Temp\\swx14392\\VC~~\\PX2\\LoadPrimaryString^PX2.SLDPRT",
+   "file": "virtual part inside Assemblies\\PX2.SLDASM: LoadPrimaryString^PX2.SLDPRT",
    "ref_config": "Default",
    "kind": "part",
    "virtual": true,
@@ -1465,6 +1515,9 @@
    "material_db": null,
    "density_g_cm3": 3.389082,
    "volume_mm3": 18607.0491,
+   "aggregate": "composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; hidden children are excluded, so the top-level rows sum to __assembly__.mass_g",
+   "physical_child_parts": 24,
+   "including_hidden": "no hidden child: same as the values above",
    "in_physical_total": false
   },
   "A. Cam-1/M3x8 Countersunk-4": {
@@ -2356,9 +2409,9 @@
    "in_physical_total": true
   },
   "PreloadPrimaryString^PX2-1": {
-   "file": "C:\\Users\\gabri\\AppData\\Local\\Temp\\swx14392\\VC~~\\PX2\\PreloadPrimaryString^PX2.SLDPRT",
+   "file": "virtual part inside Assemblies\\PX2.SLDASM: PreloadPrimaryString^PX2.SLDPRT",
    "ref_config": "Default",
-   "kind": null,
+   "kind": "part",
    "virtual": true,
    "hidden_Load": true,
    "suppressed_Load": true,
@@ -2375,33 +2428,66 @@
    "hidden_Load": false,
    "suppressed_Load": false,
    "group": null,
-   "mass_g": 236.722091,
+   "mass_g": 233.050604,
    "com_B_mm": [
-    -138.11145,
-    0.03501,
-    8.64297
+    -138.79596,
+    0.05526,
+    8.60615
    ],
    "inertia_com_B_gmm2": [
     [
-     39874.1,
-     2975.37,
-     -40561.3
+     39341.6,
+     2767.15,
+     -40389.0
     ],
     [
-     2975.37,
-     2227780.0,
-     -230.607
+     2767.15,
+     2207920.0,
+     -241.81
     ],
     [
-     -40561.3,
-     -230.607,
-     2218390.0
+     -40389.0,
+     -241.81,
+     2198460.0
     ]
    ],
    "material": null,
    "material_db": null,
-   "density_g_cm3": 2.710186,
-   "volume_mm3": 87345.3288,
+   "density_g_cm3": 2.761772,
+   "volume_mm3": 84384.4516,
+   "aggregate": "composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; hidden children are excluded, so the top-level rows sum to __assembly__.mass_g",
+   "physical_child_parts": 46,
+   "including_hidden": {
+    "mass_g": 236.722091,
+    "com_B_mm": [
+     -138.11145,
+     0.03501,
+     8.64297
+    ],
+    "inertia_com_B_gmm2": [
+     [
+      39874.1,
+      2975.37,
+      -40561.3
+     ],
+     [
+      2975.37,
+      2227780.0,
+      -230.607
+     ],
+     [
+      -40561.3,
+      -230.607,
+      2218390.0
+     ]
+    ],
+    "volume_mm3": 87345.3288,
+    "hidden_children": [
+     "A. Slider-1/IgliCoating-5",
+     "A. Slider-1/IgliCoating-6"
+    ],
+    "source": "SolidWorks subassembly mass properties (hidden children counted)"
+   },
    "in_physical_total": false
   },
   "A. Slider-1/2x2 Oblong Slider-4": {
@@ -2703,37 +2789,37 @@
   "A. Slider-1/IgliCoating-4": {
    "file": "Components\\IgliCoating.SLDPRT",
    "ref_config": "Default",
-   "kind": null,
+   "kind": "part",
    "virtual": false,
    "hidden_Load": true,
    "suppressed_Load": true,
    "group": "body",
    "mass_g": null,
-   "note": "suppressed in Load; see mass_properties_preload.json",
+   "note": "suppressed in Load and in Preload: no mass properties",
    "in_physical_total": false
   },
   "A. Slider-1/IgliCoating-3": {
    "file": "Components\\IgliCoating.SLDPRT",
    "ref_config": "Default",
-   "kind": null,
+   "kind": "part",
    "virtual": false,
    "hidden_Load": true,
    "suppressed_Load": true,
    "group": "body",
    "mass_g": null,
-   "note": "suppressed in Load; see mass_properties_preload.json",
+   "note": "suppressed in Load and in Preload: no mass properties",
    "in_physical_total": false
   },
   "A. Slider-1/IgliCoating-2": {
    "file": "Components\\IgliCoating.SLDPRT",
    "ref_config": "Default",
-   "kind": null,
+   "kind": "part",
    "virtual": false,
    "hidden_Load": true,
    "suppressed_Load": true,
    "group": "body",
    "mass_g": null,
-   "note": "suppressed in Load; see mass_properties_preload.json",
+   "note": "suppressed in Load and in Preload: no mass properties",
    "in_physical_total": false
   },
   "A. Slider-1/M3x35-23-3": {
@@ -4253,6 +4339,9 @@
    "material_db": null,
    "density_g_cm3": 2.443221,
    "volume_mm3": 276471.4609,
+   "aggregate": "composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; hidden children are excluded, so the top-level rows sum to __assembly__.mass_g",
+   "physical_child_parts": 58,
+   "including_hidden": "no hidden child: same as the values above",
    "in_physical_total": false
   },
   "A. Riser-1/M4x8-3": {
@@ -5405,7 +5494,7 @@
   "A. Riser-1/25mm Limb Preload-4": {
    "file": "Components\\25mm Limb Preload.SLDPRT",
    "ref_config": "Default",
-   "kind": null,
+   "kind": "part",
    "virtual": false,
    "hidden_Load": true,
    "suppressed_Load": true,
@@ -5602,7 +5691,7 @@
   "A. Riser-1/25mm Limb Preload-3": {
    "file": "Components\\25mm Limb Preload.SLDPRT",
    "ref_config": "Default",
-   "kind": null,
+   "kind": "part",
    "virtual": false,
    "hidden_Load": true,
    "suppressed_Load": true,
@@ -5725,7 +5814,7 @@
   "A. Riser-1/25mm Limb Preload-2": {
    "file": "Components\\25mm Limb Preload.SLDPRT",
    "ref_config": "Default",
-   "kind": null,
+   "kind": "part",
    "virtual": false,
    "hidden_Load": true,
    "suppressed_Load": true,
@@ -6107,7 +6196,7 @@
   "A. Riser-1/25mm Limb Preload-1": {
    "file": "Components\\25mm Limb Preload.SLDPRT",
    "ref_config": "Default",
-   "kind": null,
+   "kind": "part",
    "virtual": false,
    "hidden_Load": true,
    "suppressed_Load": true,
@@ -6457,33 +6546,66 @@
    "hidden_Load": false,
    "suppressed_Load": false,
    "group": null,
-   "mass_g": 877.197096,
+   "mass_g": 701.156372,
    "com_B_mm": [
-    -291.32048,
-    3.56647,
-    -26.90989
+    -292.36366,
+    0.09256,
+    -25.74042
    ],
    "inertia_com_B_gmm2": [
     [
-     1854510.0,
-     -4622.69,
-     -396163.0
+     1473560.0,
+     -32.6904,
+     -305400.0
     ],
     [
-     -4622.69,
-     2569920.0,
-     25695.7
+     -32.6904,
+     2134630.0,
+     -532.687
     ],
     [
-     -396163.0,
-     25695.7,
-     1227370.0
+     -305400.0,
+     -532.687,
+     1081610.0
     ]
    ],
    "material": null,
    "material_db": null,
-   "density_g_cm3": 2.828654,
-   "volume_mm3": 310111.1691,
+   "density_g_cm3": 2.862904,
+   "volume_mm3": 244910.9009,
+   "aggregate": "composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; hidden children are excluded, so the top-level rows sum to __assembly__.mass_g",
+   "physical_child_parts": 27,
+   "including_hidden": {
+    "mass_g": 877.197096,
+    "com_B_mm": [
+     -291.32048,
+     3.56647,
+     -26.90989
+    ],
+    "inertia_com_B_gmm2": [
+     [
+      1854510.0,
+      -4622.69,
+      -396163.0
+     ],
+     [
+      -4622.69,
+      2569920.0,
+      25695.7
+     ],
+     [
+      -396163.0,
+      25695.7,
+      1227370.0
+     ]
+    ],
+    "volume_mm3": 310111.1691,
+    "hidden_children": [
+     "A. Handles-1/BoltSpring-1",
+     "A. Handles-1/HandleStock-1"
+    ],
+    "source": "SolidWorks subassembly mass properties (hidden children counted)"
+   },
    "in_physical_total": false
   },
   "A. Handles-1/HandleRight-1": {
@@ -7562,9 +7684,9 @@
    "in_physical_total": true
   },
   "PreloadSecondaryString^PX2-1": {
-   "file": "C:\\Users\\gabri\\AppData\\Local\\Temp\\swx14392\\VC~~\\PX2\\PreloadSecondaryString^PX2.SLDPRT",
+   "file": "virtual part inside Assemblies\\PX2.SLDASM: PreloadSecondaryString^PX2.SLDPRT",
    "ref_config": "Default",
-   "kind": null,
+   "kind": "part",
    "virtual": true,
    "hidden_Load": true,
    "suppressed_Load": true,
@@ -7574,7 +7696,7 @@
    "in_physical_total": false
   },
   "LoadSecondaryString^PX2-1": {
-   "file": "C:\\Users\\gabri\\AppData\\Local\\Temp\\swx14392\\VC~~\\PX2\\LoadSecondaryString^PX2.SLDPRT",
+   "file": "virtual part inside Assemblies\\PX2.SLDASM: LoadSecondaryString^PX2.SLDPRT",
    "ref_config": "Default",
    "kind": "part",
    "virtual": true,

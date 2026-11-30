@@ -6,11 +6,11 @@ Read-only export of `OneDrive\PX2\Assemblies\PX2.SLDASM` (file mtime 2026-11-30 
 
 | File | Content |
 |---|---|
-| `mass_properties.json` | Load configuration, in the layout of request CAD-1796069835 (BAL). `components[<component path>]` gives `mass_g`, `com_B_mm`, `inertia_com_B_gmm2`, `material`, `density_g_cm3`, `volume_mm3`, `group`, `in_physical_total`. `__assembly__.mass_g` is also included. All 211 components have an entry. Subassemblies carry aggregate values. Components suppressed in Load have `mass_g: null`. |
-| `mass_properties_preload.json` | The same fields for Preload as SolidWorks solved it, expressed in B. |
-| `transforms.json` | Per component: `Load` and `Preload` pose in B (`R_rowvec`, `T_mm`), the `suppressed` and `hidden` flags, the mesh file and the group. |
+| `mass_properties.json` | Load configuration, in the layout of request CAD-1796069835 (BAL). `components[<component path>]` gives `mass_g`, `com_B_mm`, `inertia_com_B_gmm2`, `material`, `density_g_cm3`, `volume_mm3`, `group`, `in_physical_total`. `__assembly__.mass_g` is also included. All 211 components have an entry. Components suppressed in Load have `mass_g: null`. Subassembly rows and `__assembly__`: see "Aggregates" below. |
+| `mass_properties_preload.json` | The same fields for Preload as SolidWorks solved it, expressed in B. The 4 `25mm Limb Preload` parts and the 2 `Preload…String` parts have their mass properties here only. |
+| `transforms.json` | Per component: `Load` and `Preload` pose in B (`R_rowvec`, `T_mm`), the `suppressed` and `hidden` flags, `kind`, the mesh file and the group. Every one of the 205 part components has a mesh link, including the 6 parts resolved only in Preload and the 3 `IgliCoating` instances suppressed in both. |
 | `meshes/*.stl` | Binary STL, one per (part file, configuration): 90 files, 230 k triangles. Vertices are in the **part frame**, in mm. The SolidWorks display tessellation is used. |
-| `groups.json` | Moving-part groups (the rigid links of the mechanism) and every mate that joins two groups. |
+| `groups.json` | Moving-part groups (the rigid links of the mechanism) and every mate that joins two groups **in the Load suppression state**. The 11 mates suppressed in Load are listed apart. See "Joints" below. |
 | `checks.json` | Self-checks, listed below. |
 | `manifest.json` | Source, the world-to-B transforms, landmark residuals. |
 | `raw/` | The SolidWorks reads this pack is built from. |
@@ -38,8 +38,31 @@ The residuals are the 2-decimal rounding of the landmark constants (x = −x.x86
 ## Checks (`checks.json`)
 
 - **Mass sum.** The SolidWorks assembly mass is 1889.322 g with hidden components excluded (the SolidWorks default). The sum of the visible parts is 1889.322 g (0.000 %). As an independent check, Σ density × mesh volume = 1887.594 g (−0.09 %). With hidden components included: 2069.035 g = sum of all resolved parts.
-- **Mesh against SolidWorks**, all 196 resolved part instances: volume within 1.0 %, CoM within 0.11 mm, inertia within 1.03 % of the largest principal term. The worst cases are the Ø3 strings and the Ø3 dowels, where the error is chordal.
+- **Mesh against SolidWorks**, every part instance resolved in a configuration, against the SolidWorks values read in that configuration (196 in Load + 196 in Preload, all 90 mesh files covered):
+  - Load: volume within 1.00 %, CoM within 0.11 mm, inertia within 1.03 % of the largest principal term.
+  - Preload: 88 of 90 mesh files within the same bounds. **The two Preload string meshes are outside 1 %**: `PreloadPrimaryString` −1.26 % volume, 1.32 % inertia, CoM 0.02 mm; `PreloadSecondaryString` −1.17 %, 1.31 %, 0.09 mm. `25mm Limb Preload`: −0.19 %, 0.18 %, 0.01 mm.
+  - The error is chordal (Ø3 round sections in the display tessellation). The meshes are for drawing. Masses and inertias come from the SolidWorks values in the json files, never from the meshes.
+- **Every part has a mesh.** The check covers all 205 part components whatever their suppression state, and also fails on an STL file that nothing references (`checks.json → every_component_has_entry`).
+- **Aggregates.** Composed subassembly and assembly values against SolidWorks: mass to 1e-12 g, CoM to 1e-12 mm, inertia to 1e-13 % (6 subassembly rows and the Load assembly, hidden counted); visible-only CoM to 5e-5 mm in Load (against the auditor's 4-decimal SolidWorks read) and 4e-13 mm in Preload.
 - **Groups.** Within each group, the Load→Preload motion is rigid to 0.0005 mm. Exception: axisymmetric hardware is free to spin and is compared on its origin only.
+
+The builder exits with an error if the entry, aggregate or mass-sum check fails.
+
+## Aggregates: subassembly rows and `__assembly__`
+
+SolidWorks counts hidden children in a subassembly's mass properties. Four hidden components are resolved in PX2 (table below), and one of them, HandleStock, is a 171.3 g master-model body that is not a part. So in both mass files:
+
+- A subassembly row (`kind: "assembly"`) gives in `mass_g`, `com_B_mm`, `inertia_com_B_gmm2` the **physical content**: the child parts with `in_physical_total`, composed with the parallel-axis theorem. The six top-level rows plus the two strings sum to `__assembly__.mass_g` (1889.322 g in Load, 1892.188 g in Preload).
+- The SolidWorks row with hidden children counted is kept under `including_hidden`, with the list of hidden children. Only two rows differ: `A. Handles-1` 701.156 g physical against 877.197 g, and `A. Slider-1` 233.051 g against 236.722 g.
+- `__assembly__` gives mass, CoM and inertia of the physical content: Load CoM B(−229.250, 0.408, 1.129), Preload CoM B(−228.339, 0.408, 1.169). The SolidWorks values with hidden counted (2069.035 g, CoM (−233.939, 1.851, −1.636)) are under `__assembly__.including_hidden`. They are not the bow.
+- In Preload no SolidWorks subassembly rows were read; every aggregate there is composed. The composed assembly CoM matches the SolidWorks Preload CoM.
+
+## Joints (`groups.json`)
+
+- The mate graph was read with Load active. `joints_between_groups` holds the mates active in Load. `mates_suppressed_in_Load` holds the 11 that are suppressed there (9 at PX2 level, 2 in A. Slider), each with its groups. Their state in Preload was **not read**.
+- Suppressed in Load, so missing from the Load joints: `Concentric10` and `Coincident18` (25mm Limb Preload ↔ LimbClamp: the Preload limb-to-limb-tip joint), `Concentric4` and `Concentric5` (midarm ↔ carriage plates), `Parallel3` and `Parallel4` (LeftCam ↔ PX2, cam angle), `Parallel6` and `Parallel7` (TriggerRight and Sear ↔ A. Slider), and three body-to-body mates.
+- `Concentric8` and `Parallel1` name `SliderBody_MidPlate2-1`, which is a component of A. Slider (group body).
+- **Right-hand side.** `MirrorA. Cam-3` is placed by a mirror-components feature, not by mates. No PX2-level mate references it, so `limb_tip_right` and `cam_right` have no joint to the limbs or the body in the file. Use the mirror image (plane y = 0) of the left-hand joints.
 
 ## Hidden components (excluded from `__assembly__.mass_g`)
 

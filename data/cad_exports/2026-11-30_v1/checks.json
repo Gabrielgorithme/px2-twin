@@ -118,6 +118,98 @@
    "worst_member": "A. Handles-1/HandleSwivel-1"
   }
  },
+ "aggregates": {
+  "method": "subassembly and assembly aggregates are composed from the child parts (parallel-axis theorem), then compared with every SolidWorks aggregate available",
+  "subassembly_including_hidden_vs_SolidWorks_row": {
+   "rows_compared": 6,
+   "max_d_mass_g": 5.684341886080801e-13,
+   "max_d_com_mm": 3.411417463736464e-13,
+   "max_d_inertia_rel_pct": 1.6020219462550822e-13,
+   "rows": [
+    {
+     "subassembly": "MirrorA. Cam-3",
+     "configuration": "Load",
+     "d_mass_g": 7.105427357601002e-15,
+     "d_com_mm": 3.256115871121665e-14,
+     "d_inertia_rel_pct": 4.27466085722389e-14
+    },
+    {
+     "subassembly": "A. Arm-1",
+     "configuration": "Load",
+     "d_mass_g": 0.0,
+     "d_com_mm": 1.4650343557415755e-14,
+     "d_inertia_rel_pct": 2.03621061656351e-14
+    },
+    {
+     "subassembly": "A. Cam-1",
+     "configuration": "Load",
+     "d_mass_g": 2.1316282072803006e-14,
+     "d_com_mm": 2.1316282072803006e-14,
+     "d_inertia_rel_pct": 4.274653483254917e-14
+    },
+    {
+     "subassembly": "A. Slider-1",
+     "configuration": "Load",
+     "d_mass_g": 5.684341886080802e-14,
+     "d_com_mm": 9.922618282587337e-16,
+     "d_inertia_rel_pct": 4.180503225209238e-14
+    },
+    {
+     "subassembly": "A. Riser-1",
+     "configuration": "Load",
+     "d_mass_g": 5.684341886080801e-13,
+     "d_com_mm": 1.228257951386704e-13,
+     "d_inertia_rel_pct": 1.6020219462550822e-13
+    },
+    {
+     "subassembly": "A. Handles-1",
+     "configuration": "Load",
+     "d_mass_g": 3.410605131648481e-13,
+     "d_com_mm": 3.411417463736464e-13,
+     "d_inertia_rel_pct": 5.209413440354288e-14
+    }
+   ]
+  },
+  "assembly_Load_including_hidden_vs_SolidWorks": {
+   "d_mass_g": 3.183231456205249e-12,
+   "d_com_mm": 2.558310405933667e-13,
+   "d_inertia_rel_pct": 3.4673893880944195e-14
+  },
+  "assembly_Load_visible_vs_SolidWorks": {
+   "d_mass_g": 0.0,
+   "com_composed_B_mm": [
+    -229.2497,
+    0.4083,
+    1.1286
+   ],
+   "com_SolidWorks_read_by_auditor_B_mm": [
+    -229.2497,
+    0.4083,
+    1.1286
+   ],
+   "d_com_mm": 5.284448012584624e-05,
+   "note": "the builder's Load read holds the visible-only mass but not the visible-only CoM; the CoM reference is the auditor's own SolidWorks read (4 decimals), ops/audits/CAD-01.1.md"
+  },
+  "assembly_Preload_visible_vs_SolidWorks": {
+   "d_mass_g": 2.2737367544323206e-13,
+   "com_composed_B_mm": [
+    -228.3392,
+    0.4077,
+    1.1686
+   ],
+   "com_SolidWorks_B_mm": [
+    -228.3392,
+    0.4077,
+    1.1686
+   ],
+   "d_com_mm": 3.9795028671273585e-13
+  },
+  "top_level_rows_sum_g": {
+   "Load": 1889.3224,
+   "Preload": 1892.1881
+  },
+  "pass": true
+ },
  "mass_sum": {
   "assembly_mass_g_SolidWorks_default (hidden components excluded)": 1889.3224,
   "sum_of_visible_parts_g": 1889.3224,
@@ -131,13 +223,127 @@
   "pass_1pct": 1.0
  },
  "mesh_vs_solidworks": {
-  "parts_checked": 196,
-  "max_abs_dV_pct": 0.9955156252164588,
+  "scope": "every part instance resolved in Load, and every part instance resolved in Preload, each against the SolidWorks mass properties read in that configuration",
+  "parts_checked": 392,
+  "max_abs_dV_pct": 1.2636408584522307,
   "max_dCoM_mm": 0.11273350437449714,
-  "max_dI_rel_pct": 1.028903418513475,
+  "max_dI_rel_pct": 1.3200134300989612,
+  "Load": {
+   "parts_checked": 196,
+   "max_abs_dV_pct": 0.9955156252164588,
+   "max_dCoM_mm": 0.11273350437449714,
+   "max_dI_rel_pct": 1.028903418513475
+  },
+  "Preload": {
+   "parts_checked": 196,
+   "max_abs_dV_pct": 1.2636408584522307,
+   "max_dCoM_mm": 0.08981867829221661,
+   "max_dI_rel_pct": 1.3200134300989612
+  },
+  "Preload_only_parts": [
+   {
+    "component": "PreloadSecondaryString^PX2-1",
+    "configuration": "Preload",
+    "mesh": "PreloadSecondaryString_PX2__Default.stl",
+    "sw_volume_mm3": 6609.096667325483,
+    "mesh_volume_mm3": 6531.634813846897,
+    "dV_pct": -1.172049031474276,
+    "dCoM_mm": 0.08981867829221661,
+    "dI_rel_pct": 1.3068636111408252
+   },
+   {
+    "component": "PreloadPrimaryString^PX2-1",
+    "configuration": "Preload",
+    "mesh": "PreloadPrimaryString_PX2__Default.stl",
+    "sw_volume_mm3": 3674.058528499313,
+    "mesh_volume_mm3": 3627.631623769747,
+    "dV_pct": -1.2636408584522307,
+    "dCoM_mm": 0.024105492474148917,
+    "dI_rel_pct": 1.3200134300989612
+   },
+   {
+    "component": "A. Riser-1/25mm Limb Preload-1",
+    "configuration": "Preload",
+    "mesh": "25mm_Limb_Preload__Default.stl",
+    "sw_volume_mm3": 34675.80163385518,
+    "mesh_volume_mm3": 34611.59458162461,
+    "dV_pct": -0.18516385838326377,
+    "dCoM_mm": 0.009879900828760608,
+    "dI_rel_pct": 0.18059653368673648
+   },
+   {
+    "component": "A. Riser-1/25mm Limb Preload-2",
+    "configuration": "Preload",
+    "mesh": "25mm_Limb_Preload__Default.stl",
+    "sw_volume_mm3": 34675.801633855175,
+    "mesh_volume_mm3": 34611.59458162461,
+    "dV_pct": -0.18516385838324156,
+    "dCoM_mm": 0.009879900828760751,
+    "dI_rel_pct": 0.18059653368674908
+   },
+   {
+    "component": "A. Riser-1/25mm Limb Preload-3",
+    "configuration": "Preload",
+    "mesh": "25mm_Limb_Preload__Default.stl",
+    "sw_volume_mm3": 34675.80163385518,
+    "mesh_volume_mm3": 34611.59458162461,
+    "dV_pct": -0.18516385838326377,
+    "dCoM_mm": 0.009879900828774222,
+    "dI_rel_pct": 0.18059653368673648
+   },
+   {
+    "component": "A. Riser-1/25mm Limb Preload-4",
+    "configuration": "Preload",
+    "mesh": "25mm_Limb_Preload__Default.stl",
+    "sw_volume_mm3": 34675.801633855175,
+    "mesh_volume_mm3": 34611.59458162461,
+    "dV_pct": -0.18516385838324156,
+    "dCoM_mm": 0.009879900828774293,
+    "dI_rel_pct": 0.18059653368674908
+   }
+  ],
+  "mesh_files_checked": 90,
+  "mesh_files_over_1pct_volume": [
+   {
+    "mesh": "PreloadPrimaryString_PX2__Default.stl",
+    "instances": 1,
+    "max_abs_dV_pct": 1.2636408584522307,
+    "max_dCoM_mm": 0.024105492474148917,
+    "max_dI_rel_pct": 1.3200134300989612
+   },
+   {
+    "mesh": "PreloadSecondaryString_PX2__Default.stl",
+    "instances": 1,
+    "max_abs_dV_pct": 1.172049031474276,
+    "max_dCoM_mm": 0.08981867829221661,
+    "max_dI_rel_pct": 1.3068636111408252
+   }
+  ],
   "worst_dV": [
    {
+    "component": "PreloadPrimaryString^PX2-1",
+    "configuration": "Preload",
+    "mesh": "PreloadPrimaryString_PX2__Default.stl",
+    "sw_volume_mm3": 3674.058528499313,
+    "mesh_volume_mm3": 3627.631623769747,
+    "dV_pct": -1.2636408584522307,
+    "dCoM_mm": 0.024105492474148917,
+    "dI_rel_pct": 1.3200134300989612
+   },
+   {
+    "component": "PreloadSecondaryString^PX2-1",
+    "configuration": "Preload",
+    "mesh": "PreloadSecondaryString_PX2__Default.stl",
+    "sw_volume_mm3": 6609.096667325483,
+    "mesh_volume_mm3": 6531.634813846897,
+    "dV_pct": -1.172049031474276,
+    "dCoM_mm": 0.08981867829221661,
+    "dI_rel_pct": 1.3068636111408252
+   },
+   {
     "component": "LoadPrimaryString^PX2-1",
+    "configuration": "Load",
+    "mesh": "LoadPrimaryString_PX2__Default.stl",
     "sw_volume_mm3": 3260.641643199879,
     "mesh_volume_mm3": 3228.1814461595095,
     "dV_pct": -0.9955156252164588,
@@ -146,6 +352,8 @@
    },
    {
     "component": "LoadSecondaryString^PX2-1",
+    "configuration": "Load",
+    "mesh": "LoadSecondaryString_PX2__Default.stl",
     "sw_volume_mm3": 4090.2928753746564,
     "mesh_volume_mm3": 4052.8117684306962,
     "dV_pct": -0.9163428655589168,
@@ -154,6 +362,8 @@
    },
    {
     "component": "A. Arm-1/3x33 Dowel-1",
+    "configuration": "Load",
+    "mesh": "3x33_Dowel__Default.stl",
     "sw_volume_mm3": 280.1304974923165,
     "mesh_volume_mm3": 277.8004154278041,
     "dV_pct": -0.8317845023554815,
@@ -162,6 +372,8 @@
    },
    {
     "component": "A. Slider-1/3x33 Dowel-1",
+    "configuration": "Load",
+    "mesh": "3x33_Dowel__Default.stl",
     "sw_volume_mm3": 280.1304974923165,
     "mesh_volume_mm3": 277.8004154278041,
     "dV_pct": -0.8317845023554815,
@@ -170,14 +382,26 @@
    },
    {
     "component": "A. Slider-1/3x33 Dowel-2",
+    "configuration": "Load",
+    "mesh": "3x33_Dowel__Default.stl",
     "sw_volume_mm3": 280.1304974923165,
     "mesh_volume_mm3": 277.8004154278041,
     "dV_pct": -0.8317845023554815,
     "dCoM_mm": 0.000918895012535603,
     "dI_rel_pct": 0.7957340894026841
+   },
+   {
+    "component": "A. Arm-1/3x33 Dowel-1",
+    "configuration": "Preload",
+    "mesh": "3x33_Dowel__Default.stl",
+    "sw_volume_mm3": 280.1304974923165,
+    "mesh_volume_mm3": 277.8004154278041,
+    "dV_pct": -0.8317845023554815,
+    "dCoM_mm": 0.0009188950125345994,
+    "dI_rel_pct": 0.7957353628853239
    }
   ],
-  "inertia_sign": "SolidWorks GetMomentOfInertia(0) off-diagonals are plus(+Ixy); votes {'tensor(-Ixy)': 0, 'plus(+Ixy)': 128}. Exported values are converted to the tensor convention (off-diagonal = -integral xy dm)."
+  "inertia_sign": "SolidWorks GetMomentOfInertia(0) off-diagonals are plus(+Ixy); votes {'tensor(-Ixy)': 0, 'plus(+Ixy)': 256} (Load and Preload instances). Exported values are converted to the tensor convention (off-diagonal = -integral xy dm)."
  },
  "strings_vs_cams": {
   "Load": {
@@ -232,8 +456,26 @@
  "every_component_has_entry": {
   "components_in_PX2": 211,
   "mass_properties_entries": 211,
+  "mass_properties_preload_entries": 211,
   "transforms_entries": 211,
+  "components_without_kind": [],
+  "scope_of_mesh_and_group_checks": "every part component, whatever its suppression state in Load or Preload",
+  "part_components": 205,
+  "parts_resolved_in_Load": 196,
+  "parts_resolved_in_Preload": 196,
+  "parts_resolved_in_neither": [
+   "A. Slider-1/IgliCoating-4",
+   "A. Slider-1/IgliCoating-3",
+   "A. Slider-1/IgliCoating-2"
+  ],
   "parts_without_mesh": [],
-  "parts_without_group": []
+  "parts_without_group": [],
+  "resolved_parts_without_mass": [],
+  "resolved_parts_without_mesh_check": [],
+  "mesh_files_on_disk": 90,
+  "mesh_files_referenced": 90,
+  "mesh_files_unreferenced": [],
+  "temp_paths_in_file_field": [],
+  "pass": true
  }
 }
