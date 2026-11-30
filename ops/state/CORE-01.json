@@ -1,6 +1,6 @@
 {
  "task": "CORE-01",
- "state": "rework",
+ "state": "doing",
  "audits": 2,
  "attempts": 0,
  "history": [
@@ -122,12 +122,19 @@
    "to": "rework",
    "by": "AUD-M",
    "note": "audit #2: rework, see ops/audits/CORE-01.2.md"
+  },
+  {
+   "t": "2026-12-01T00:44:51+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
   }
  ],
  "branch": "task/CORE-01",
- "by": "AUD-M",
- "time": "2026-12-01T00:30:18+01:00",
- "note": "audit #2: rework, see ops/audits/CORE-01.2.md",
+ "by": "CORE",
+ "time": "2026-12-01T00:44:51+01:00",
+ "note": "",
  "commit": "8c737c1bb6008787dfcb5aeaf2bd1b42529a90cf",
  "auditor": "AUD-M"
 }
