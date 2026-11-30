@@ -398,7 +398,8 @@
    "priority": 2,
    "deps": [
     "CORE-01",
-    "CAD-02"
+    "CAD-02",
+    "CAD-09"
    ],
    "needs_audit": true,
    "outputs": [
@@ -410,7 +411,9 @@
     "the list of values the twin needs and no snapshot gives (request CAD-1796070246 item 3) is empty, or each remaining value is named with the reason",
     "the midarm pair and handle offset rows still return non-zero unless CAD-02 names their source; an explanation entry quotes that source",
     "frozen presets untouched; no existing drift comparison removed",
-    "from audit CORE-01.1: the as-built preset takes out_bore_outer_y_mm, mid_bore_inner_y_mm and the midarm bands from CAD-02's snapshot (today 14.5 / 4.5 predate the slider change of change log section 4 and feed slider_beam); the Winkler dowel bending (187.5 MPa, simulated, on the stale extents) is rerun and both values reported; the preset description lists every value kept from before"
+    "from audit CORE-01.1: the as-built preset takes out_bore_outer_y_mm, mid_bore_inner_y_mm and the midarm bands from CAD-02's snapshot (today 14.5 / 4.5 predate the slider change of change log section 4 and feed slider_beam); the Winkler dowel bending (187.5 MPa, simulated, on the stale extents) is rerun and both values reported; the preset description lists every value kept from before",
+    "audit CORE-01.2 out of scope 1: a row compared with a typed document value has its own status (not 'match') and its own count in the summary, so it cannot read as agreement with the CAD; each such field that CAD-09 has read is moved to a real comparison",
+    "audit CORE-01.2 out of scope 2: the as-built preset's bolt_nock_tang_width_mm (6.0, in a 3.0 mm groove) is set against CAD-09's read; corrected in a new dated preset if wrong, frozen presets untouched"
    ],
    "notes": "Follow-up of CORE-01, whose notes said to switch to CAD-02's snapshot when it lands. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -718,6 +721,29 @@
    "notes": "Request SUP-1796079103 from TRIG (2026-11-30 23:51). Two simulations that disagree are a finding (North Star section 2). Safety item: nothing here may make R8 easier to pass. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
+   "id": "TRIG-13",
+   "lane": "TRIG",
+   "title": "String seat on the carriage: one value for latch_contact, carriage_statics and draw_force",
+   "priority": 2,
+   "deps": [
+    "TRIG-01",
+    "CAD-09"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "docs/trigger_v3/string_seat.md",
+    "request to CORE for a dated preset if carriage.hx / zs are wrong"
+   ],
+   "acceptance": [
+    "request TRIG-1796081896 (CORE-04, cycle contract section 7, frozen preset, simulated): at the start of latch_contact's approach (rear pin -143.520) the string is at (-145.441, 24.813), i.e. rear pin + (-1.921, 18.813); carriage_statics and draw_force put the hook seat at rear pin + (-2.8, 19.5) (handoff C(-2.8, 19.5), carriage.hx / zs). The report says where each value comes from (which outline the string centre rests on in latch_contact, which sketch the handoff value was read from) and whether the two describe the same point",
+    "both are set against CAD-09's read of the seat (string centre in C when the string bears on the carriage hook, with the feature it is read from); the report says which is right, with the difference in mm",
+    "effect of the difference, from true runs with each seat: string height and x at the hand-over to the nut, nut capture at mu 0.05 / 0.15 / 0.30, carriage statics hand force and pin loads. Reported, not fixed",
+    "no rule, check or threshold on the nut, sear, trigger or latch closing is edited or relaxed; frozen presets untouched. If the handoff value is the wrong one, a request to CORE asks for a dated preset with the corrected hx / zs; if latch_contact's is wrong, the correction is made in latch_contact and every rule is rerun at 517 and 600 N",
+    "the 0.879 mm / -0.687 mm jump in the cycle timeline is either removed or explained as real motion of the string on the hook"
+   ],
+   "notes": "SUP 2026-12-01 00:45. Request TRIG-1796081896 from CORE. Two simulations that disagree are a finding (NORTH_STAR section 2). Behind TRIG-01 because it edits the same sim; needs the CAD read because neither number can be judged from the twin alone."
+  },
+  {
    "id": "CAD-00",
    "lane": "CAD",
    "title": "Backup, open, baseline",
@@ -911,6 +937,31 @@
    "notes": "SUP 2026-12-01 00:30. Request CAD-1796080744 from STR. If it lands before CAD-07 starts, CAD-07's export and snapshot include it; otherwise it re-exports itself."
   },
   {
+   "id": "CAD-09",
+   "lane": "CAD",
+   "title": "Second read: limb holder stack, string seat, carriage pins, values the drift detector still takes from documents",
+   "priority": 1,
+   "deps": [
+    "CAD-02"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "data/cad_snapshots/<date>_asbuilt_2.json (new file; CAD-02's snapshot is not edited)",
+    "docs/cad/CAD-09_second_read.md"
+   ],
+   "acceptance": [
+    "read-only: no save, no configuration left switched, same proof as CAD-01. Anything below that CAD-02's merged snapshot already gives is cited from it, not read again",
+    "limb root (audit STR-05.2 finding 2; request CAD-1796080744): for FrontLimbHolder, RearLimbHolder, the four LimbCushion (TPU 95A), Top/BottomCylLimbRetainer and LimbClamp, in B: which faces bear on the limb, on which limb face, over which length along the limb; where the cushion ends relative to the rear edge of FrontLimbHolder (short of it, flush or overhanging, in mm); the edge radius or chamfer of each metal edge next to the limb; the gap between limb and metal where the cushion sits; the retainer diameters and positions. One section drawing or screenshot through the limb root. If metal does not touch the limb at s = 0, say what does",
+    "string seat (request TRIG-1796081896): the position of the string centre in the carriage frame C when the Load string bears on the carriage hook, with the feature it is read from (hook or bushing outline, radius), next to the handoff's C(-2.8, 19.5) and latch_contact's rear pin + (-1.921, 18.813)",
+    "carriage pins (audit CORE-01.2 findings 1 and 3): diameter, length and position of A. Slider-1/3x33 Dowel-1/-2 and of the closer-rod dowels 3x7.5 Dowel-1/-2, with their suppression state, and the bore they sit in",
+    "the fields the drift detector still compares with a typed document value (audit CORE-01.2, out of scope 1): limb width and thickness and E card, both string length deltas, string seat, carriage plate thickness and y band (PlateSliderV3-4 T y = 10.0: which face), slider flat, across flats and bore, wall clearance, groove floor z with the nut in its latched pose, nock tang width (change log section 10 says a 2.5 mm flat tang; the as-built preset has 6.0 in a 3.0 groove); each with its source feature, or listed as not readable with the reason",
+    "slots of all four body plates (audit CORE-01.2 finding 2): rear slot z, width and end-arc centres, front slot z and width, stow-curve wall radii and centre, for SliderBody_MidPlateV2-1, SliderBody_OutPlateV2-1 and both mirrors, so the detector can compare all four",
+    "one look, reported only: PlateSliderV3_M-2 has T y -9.065 and its origin at C(43.3, 7.5) in CAD-00 (derived part origin, or misplaced?); the interference at stow between the midarm plates' thick zone and the body mid plates (41.9 and 8.5 mm3 in the trigger zone envelope): which bodies, where, and whether the +0.5 mm midarm pair offset causes it",
+    "provenance vocabulary of the CAD-01 pack: geometry read from the CAD, nothing measured"
+   ],
+   "notes": "SUP 2026-12-01 00:45. CAD-02 had started (00:44) when audits CORE-01.2 and STR-05.2 came in, so these reads are a task of their own instead of late lines on a running task. STR-08, TRIG-13 and CORE-09 wait on it. Nut, sear and trigger are read, not touched."
+  },
+  {
    "id": "STR-01",
    "lane": "STR",
    "title": "Baseline and metrics",
@@ -957,7 +1008,8 @@
    "deps": [
     "STR-02",
     "STR-05",
-    "STR-06"
+    "STR-06",
+    "STR-09"
    ],
    "needs_audit": true,
    "outputs": [
@@ -971,7 +1023,9 @@
     "robust across E 30-40 GPa",
     "if the R9-class target is out of reach with cams frozen, a cam proposal is written up, not implemented",
     "peak force at the nut <= 600 N at E 40 GPa for the pick, computed with the stiffest section the ripped strip can have (rectangular) unless Gabriel has said how the strip is ripped (G-03); STR-01 found 591 / 611 / 644 N at E 40 for scaled_25mm / one edge ripped / rectangular on the frozen build",
-    "fatigue (SUP 2026-11-30 23:40, from STR-05's requests): the pick and each alternative state their full-draw strain against STR-05's 1e5-cycle limit and the life that strain gives on STR-05's curve; one alternative holds the strain at or under STR-05's factor-10 limit (0.80 % as requested, or the audited value) and says what it costs in stored energy and bolt energy against the 11 J floor. No limit is changed in this task"
+    "fatigue (SUP 2026-11-30 23:40, from STR-05's requests): the pick and each alternative state their full-draw strain against STR-05's 1e5-cycle limit and the life that strain gives on STR-05's curve; one alternative holds the strain at or under STR-05's factor-10 limit (0.80 % as requested, or the audited value) and says what it costs in stored energy and bolt energy against the 11 J floor. No limit is changed in this task",
+    "SUP 2026-12-01 00:45 (request STR-1796081892): peak force and peak strain of the pick and of each alternative are also given at the rear-stop string position (STR-09), where the over-travel peak sits, at E 30 / 35 / 40; the 600 N line above is judged there as well as at the nut. Tightening only",
+    "audit STR-01.1 O1 and O2: strain is stated both as bending only and with the membrane term on the compression face (frozen build 1.0004 % and 1.0096 %), and the comparison with the strain limit uses the larger; the -y side of the CAD (knob and limb holder 0.1 mm further out: 1.0012 %, 517.21 N) is solved for the pick"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -991,7 +1045,8 @@
    "acceptance": [
     "carriage statics, slider, stow, hand force and latch load rerun",
     "every check that changed status is listed",
-    "request STR-1796079948 / STR-1796080838 (CAD): the stow rule (carriage top <= 23.0, string underside 24.0) is also evaluated with the string underside the CAD has in Load, z 23.89 (geometry read from the CAD, nominal; 0.11 mm less room than the twin assumes), or with CAD-02's value if it is merged; both margins are reported. The rule is not edited"
+    "request STR-1796079948 / STR-1796080838 (CAD): the stow rule (carriage top <= 23.0, string underside 24.0) is also evaluated with the string underside the CAD has in Load, z 23.89 (geometry read from the CAD, nominal; 0.11 mm less room than the twin assumes), or with CAD-02's value if it is merged; both margins are reported. The rule is not edited",
+    "SUP 2026-12-01 00:45: carriage statics, slider, pin bending and hand force are also run with the hook force at the rear stop (STR-09), at E 35 and E 40; every check that fails there and passes at full draw is listed. No check is edited"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -1033,7 +1088,8 @@
     "_compute_I for 'ripped_one_edge' is tested against the closed form and against a numerical integration of the section",
     "peak force at the nut, stored energy and peak strain at E 30, 35, 40 GPa for scaled_25mm, ripped_one_edge and rectangular, 20 mm width, all labelled simulated with E assumed",
     "every case above 517 N nominal or 600 N overload at the nut is listed; no limit is changed",
-    "results of the existing modes bit-identical to STR-01"
+    "results of the existing modes bit-identical to STR-01",
+    "audit STR-01.1 observations, in docs/strings/baseline.md: O1 the strain definition says it leaves out the membrane term (+0.0092 % on the compression face); O3 the axle direction names its side (-158.9 deg on the +Y cam, +158.9 deg on the -Y cam); O4 the 4 mJ against the handoff curve is the handoff file's quadrature (auditor: 19.76242 J independent, 19.75800 J handoff); O5 the 5 % cable under-sizing is 2.7 % lever ratio plus 2.2 % string angle; O6 'cannot reach 41 J through the fill factor' reads as the open question it is until STR-02 shows it; O8 runtime_s leaves the committed json so a rerun is byte-identical"
    ],
    "notes": "From STR-01's finding 2. The trigger, nut and carriage are sized for 517 N nominal and 600 N overload (North Star section 4); that limit is not this lane's to move. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -1063,10 +1119,11 @@
   {
    "id": "STR-08",
    "lane": "STR",
-   "title": "Limb root at the clamp edge: take the peak-strain section off a metal edge (fix list #16)",
+   "title": "Limb root at the clamp edge: what bears on the limb, and take the peak-strain section off a hard edge (fix list #16)",
    "priority": 2,
    "deps": [
-    "STR-05"
+    "STR-05",
+    "CAD-09"
    ],
    "needs_audit": true,
    "outputs": [
@@ -1080,9 +1137,34 @@
     "the pick follows NORTH_STAR section 5.6 (strong over minimal, hard to machine is acceptable, impossible is a defect): it is machinable with the Genmitsu 3030 and a 2 mm smallest end mill, and the machining of the crown is described",
     "no fatigue allowable is invented for the clamp edge: STR-05 states that none is published; the result is a geometry in which the strain at the last metal contact is a stated fraction of the peak, with what remains unknown said plainly and the coupon test that would settle it",
     "results for 5 mm thickness and the frozen build, repeated on STR-03's pick if it is merged when this task runs; convergence in the contact discretisation shown; no limit, check or threshold changed; provenance on every number",
-    "the CAD requirement lists the dimensions CAD-08 has to produce, in frame B"
+    "the CAD requirement lists the dimensions CAD-08 has to produce, in frame B",
+    "SUP 2026-12-01 00:45 (audit STR-05.2 finding 2 and its out-of-scope note): the as-is case is the real stack read by CAD-09, with the TPU 95A LimbCushion and the cylindrical retainers, not a bare aluminium edge; the report says what touches the limb at s = 0. If the limb sits on TPU inside the holder the root is elastically supported: the model gives where the peak-strain section then sits and what the 1.000 % and the 517 N become against the twin's rigid clamp at the holder's rear edge (TPU modulus assumed, range shown; creep of the TPU, fix list #17, stated as not modelled or bounded). A request goes to CORE if the clamp model of draw_force has to change for every lane"
    ],
    "notes": "SUP 2026-12-01 00:30. Why: audit STR-05.1 finding 1. Fix list #16 (limb clamp fretting) was Medium; the limb's life is governed there, so it is treated as High. Fretting on load-carrying fibres is reported to cut life by up to three orders of magnitude on carbon/epoxy (STR-05, assumed, literature). The change to the CAD is CAD-08, not this task. Commit identity: since CORE-07 the helper refuses at submit any commit whose author or committer e-mail is not the px2-<pc> noreply address, and prints the fix. Never write a personal address in a file."
+  },
+  {
+   "id": "STR-09",
+   "lane": "STR",
+   "title": "Draw curve to the rear stop and at the latched position",
+   "priority": 1,
+   "deps": [
+    "STR-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "draw_force point list reaching the rear-stop string position",
+    "docs/strings/baseline.md section: full draw, latched, rear stop",
+    "tests"
+   ],
+   "acceptance": [
+    "request STR-1796081892 (CORE-04, cycle contract section 7, frozen preset, simulated): draw_force ends at string x -183.643 (draw 145.596 mm) while latch_contact takes the string to -185.440 at the rear stop (rear pin -183.520), 1.797 mm further. draw_force is solved to the rear-stop string position, or the report states why it cannot be and where it stops; the existing points and results up to -183.643 stay bit-identical to STR-01",
+    "at three positions, full draw (-183.643), latched (-183.126 per CORE-04) and rear stop (-185.440): hook force, limb energy, peak strain (bending, and with the membrane term of audit STR-01.1 O1), Tp, Ts, axle load and cam rotation, at E 30 / 35 / 40 GPa, all simulated with E assumed. The reference point of 'string x' is stated for each sim that supplies a position (string centre or hook seat), so the three positions are on one definition; the seat offset questioned in TRIG-13 is quoted as open, not resolved here",
+    "every value above a limit at the rear stop is listed against that limit: 517 N nominal and 600 N overload at the carriage hook, 1.0 % strain, cam rotation 120 deg (assumed). Nothing is fixed and no limit, check or threshold is changed in this task: the rear stop is where the over-travel peak sits, and the rule 'at 517 and 600 N' was once checked at 517 only (NORTH_STAR section 7, B5)",
+    "the shot starts from the latched position: the string rests on the nut there, not at full draw (SUP 2026-12-01 00:45). The report gives the limb energy above brace at the latched position (CORE-04 reads 511.6 N and 19.78 J limb energy there against 517.0 N and 20.05 J at full draw) as the number BAL uses, and the work the hand does beyond it up to the rear stop",
+    "convergence: draw step halved twice, results at the three positions hold; work on the hook equals limb energy gain up to the rear stop within the tolerance of STR-01",
+    "a request to CORE says the cycle contract's missing values at the rear stop can be filled, with the file and keys"
+   ],
+   "notes": "SUP 2026-12-01 00:45. Request STR-1796081892 from CORE. Rough size only, not a result: the curve's slope near full draw is about 10 N/mm (517.0 - 511.6 N over 0.517 mm), so about +19 N at the rear stop at E 35 and over 600 N at E 40 on the frozen build (my arithmetic from CORE-04's two points, not simulated). STR-03 and STR-04 now judge force and strain at the rear stop as well."
   },
   {
    "id": "BAL-01",
@@ -1118,7 +1200,8 @@
    ],
    "acceptance": [
     "bolt speed and efficiency vs bolt mass",
-    "limiting cases: massless bow gives 100 %, zero bolt mass gives the dry-fire speed"
+    "limiting cases: massless bow gives 100 %, zero bolt mass gives the dry-fire speed",
+    "SUP 2026-12-01 00:45 (request STR-1796081892): the shot starts from the latched string position (-183.126 per CORE-04; the string rests on the nut there), not from full draw. Energy available = limb energy at the latched position minus limb energy at brace, taken from STR-09 if it is merged; until then both are shown (CORE-04: 19.78 J limb energy latched against 20.05 J at full draw, 0.285 J at brace, simulated) and the result is labelled as waiting for STR-09"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -1217,7 +1300,8 @@
    "acceptance": [
     "one mesh per component, named as in the CAD, in frame B",
     "re-running on a new export needs no manual step",
-    "materials mapped from PX2 Materials"
+    "materials mapped from PX2 Materials",
+    "audit CAD-01.3 out of scope 1: the pack labels geometry 'CAD' (nominal design geometry) and masses 'assumed'. The viewer carries both through; 'CAD' is shown as its own badge and is never mapped to 'measured' or 'simulated'"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -1357,8 +1441,8 @@
   },
   {
    "id": "G-05",
-   "what": "Which resin are the 5 mm pultruded strips: polyester or vinylester, or epoxy? A supplier name or datasheet is enough.",
-   "why": "STR-05 (literature, assumed; audit 1 sent it back, rework not audited yet): with a factor 10 on life the 1e5-cycle limit is 0.80 % (range 0.40-1.23), free span only. Coupons of pultruded polyester/vinylester blade-skin laminate at about 1.0 % lasted 1e4 to 1.8e4 cycles (SAND97-3002); aligned-strand epoxy holds 1.2 % at 1e6. So the 1.0 % default has no life margin unless the strips are epoxy, and the peak strain sits at the limb holder edge (fix list #16), where no allowable is published."
+   "what": "Limb strips: supplier or datasheet of the 5 mm pultruded strips (resin, fibre content, roving-only or with mat). And at the limb root: does the TPU cushion reach the rear edge of FrontLimbHolder, or does the limb touch aluminium there?",
+   "why": "STR-05 (literature, assumed; sent back by audit 2, headline confirmed by the auditor): five of five pultruded blade-skin laminates in SAND97-3002 fail before 1e5 cycles at 1.0 % on the mean curve (1.4e3 to 7.0e4 cycles). 1e5-cycle limit with factor 10 on life: median 0.78 %, range 0.49-1.23 across eight materials. The worst row is an epoxy pultrusion, so the resin alone does not decide; architecture and a clamped-coupon test do. The peak strain sits at the limb holder edge (fix list #16); the CAD has TPU 95A cushions there and what bears on the limb at the edge is not read yet (CAD-09)."
   }
  ]
 }
