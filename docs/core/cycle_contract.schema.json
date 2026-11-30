@@ -1,0 +1,1416 @@
+{
+ "contract_version": "1.0.0",
+ "timeline": {
+  "$defs": {
+   "Contact": {
+    "description": "A contact a sim knows. ``active`` false means the sim says the contact is open.",
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "bodies": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Bodies",
+      "type": "array"
+     },
+     "active": {
+      "title": "Active",
+      "type": "boolean"
+     },
+     "point_B": {
+      "anyOf": [
+       {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Point B"
+     },
+     "normal_B": {
+      "anyOf": [
+       {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Normal B"
+     },
+     "normal_force_N": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Normal Force N"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "provenance": {
+      "default": "simulated",
+      "enum": [
+       "assumed",
+       "simulated",
+       "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "bodies",
+     "active",
+     "source"
+    ],
+    "title": "Contact",
+    "type": "object"
+   },
+   "CycleEvent": {
+    "properties": {
+     "u": {
+      "title": "U",
+      "type": "number"
+     },
+     "phase": {
+      "enum": [
+       "return",
+       "catch",
+       "draw",
+       "latch",
+       "stow",
+       "trigger_pull",
+       "release",
+       "launch",
+       "after_shot"
+      ],
+      "title": "Phase",
+      "type": "string"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "msg": {
+      "title": "Msg",
+      "type": "string"
+     }
+    },
+    "required": [
+     "u",
+     "phase",
+     "source",
+     "msg"
+    ],
+    "title": "CycleEvent",
+    "type": "object"
+   },
+   "CycleSample": {
+    "description": "The whole machine at one point u of the cycle.",
+    "properties": {
+     "contract_version": {
+      "default": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+     },
+     "u": {
+      "title": "U",
+      "type": "number"
+     },
+     "phase": {
+      "enum": [
+       "return",
+       "catch",
+       "draw",
+       "latch",
+       "stow",
+       "trigger_pull",
+       "release",
+       "launch",
+       "after_shot"
+      ],
+      "title": "Phase",
+      "type": "string"
+     },
+     "segment": {
+      "title": "Segment",
+      "type": "string"
+     },
+     "phase_progress": {
+      "title": "Phase Progress",
+      "type": "number"
+     },
+     "coord_name": {
+      "title": "Coord Name",
+      "type": "string"
+     },
+     "coord_value": {
+      "title": "Coord Value",
+      "type": "number"
+     },
+     "coord_unit": {
+      "title": "Coord Unit",
+      "type": "string"
+     },
+     "simulated": {
+      "title": "Simulated",
+      "type": "boolean"
+     },
+     "string_holder": {
+      "anyOf": [
+       {
+        "enum": [
+         "carriage",
+         "nut",
+         "free",
+         "brace"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "String Holder"
+     },
+     "poses": {
+      "additionalProperties": {
+       "$ref": "#/$defs/RigidPose"
+      },
+      "title": "Poses",
+      "type": "object"
+     },
+     "shapes": {
+      "additionalProperties": {
+       "$ref": "#/$defs/Shape"
+      },
+      "title": "Shapes",
+      "type": "object"
+     },
+     "scalars": {
+      "additionalProperties": {
+       "$ref": "#/$defs/Scalar"
+      },
+      "title": "Scalars",
+      "type": "object"
+     },
+     "forces": {
+      "items": {
+       "$ref": "#/$defs/Force"
+      },
+      "title": "Forces",
+      "type": "array"
+     },
+     "contacts": {
+      "items": {
+       "$ref": "#/$defs/Contact"
+      },
+      "title": "Contacts",
+      "type": "array"
+     },
+     "missing": {
+      "items": {
+       "$ref": "#/$defs/Missing"
+      },
+      "title": "Missing",
+      "type": "array"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     }
+    },
+    "required": [
+     "u",
+     "phase",
+     "segment",
+     "phase_progress",
+     "coord_name",
+     "coord_value",
+     "coord_unit",
+     "simulated"
+    ],
+    "title": "CycleSample",
+    "type": "object"
+   },
+   "Force": {
+    "description": "A force a sim computes. ``on`` names the part it acts on.",
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "on": {
+      "title": "On",
+      "type": "string"
+     },
+     "value_N": {
+      "title": "Value N",
+      "type": "number"
+     },
+     "point_B": {
+      "anyOf": [
+       {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Point B"
+     },
+     "direction_B": {
+      "anyOf": [
+       {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Direction B"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "provenance": {
+      "default": "simulated",
+      "enum": [
+       "assumed",
+       "simulated",
+       "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     },
+     "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "on",
+     "value_N",
+     "source"
+    ],
+    "title": "Force",
+    "type": "object"
+   },
+   "Missing": {
+    "description": "Something the contract has a place for and no sim provides at this point of the cycle.",
+    "properties": {
+     "item": {
+      "title": "Item",
+      "type": "string"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     },
+     "owner": {
+      "default": "",
+      "title": "Owner",
+      "type": "string"
+     }
+    },
+    "required": [
+     "item",
+     "reason"
+    ],
+    "title": "Missing",
+    "type": "object"
+   },
+   "PartInfo": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "rigid_xz",
+       "rigid_xy",
+       "flexible",
+       "not_simulated"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "reference": {
+      "title": "Reference",
+      "type": "string"
+     },
+     "geometry_ref": {
+      "additionalProperties": true,
+      "title": "Geometry Ref",
+      "type": "object"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "label",
+     "kind",
+     "reference",
+     "source"
+    ],
+    "title": "PartInfo",
+    "type": "object"
+   },
+   "PointResult": {
+    "description": "A sim that evaluates one pose only (slider_beam), placed on the timeline.",
+    "properties": {
+     "sim": {
+      "title": "Sim",
+      "type": "string"
+     },
+     "u": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "U"
+     },
+     "phase": {
+      "anyOf": [
+       {
+        "enum": [
+         "return",
+         "catch",
+         "draw",
+         "latch",
+         "stow",
+         "trigger_pull",
+         "release",
+         "launch",
+         "after_shot"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phase"
+     },
+     "where": {
+      "title": "Where",
+      "type": "string"
+     },
+     "values": {
+      "additionalProperties": {
+       "$ref": "#/$defs/Scalar"
+      },
+      "title": "Values",
+      "type": "object"
+     }
+    },
+    "required": [
+     "sim",
+     "u",
+     "phase",
+     "where",
+     "values"
+    ],
+    "title": "PointResult",
+    "type": "object"
+   },
+   "RigidPose": {
+    "description": "Pose of a rigid part: its reference point and its rotation from the reference orientation.\n\nA point p_ref given in the part's reference geometry (see ``PartInfo.reference``) is placed at\n``origin_B + R(axis_B, angle_deg) @ p_ref``. The y component of ``origin_B`` is 0 for every\npart simulated in the XZ plane: no sim models y, the part keeps its CAD y.",
+    "properties": {
+     "origin_B": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Origin B",
+      "type": "array"
+     },
+     "axis_B": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Axis B",
+      "type": "array"
+     },
+     "angle_deg": {
+      "title": "Angle Deg",
+      "type": "number"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "provenance": {
+      "default": "simulated",
+      "enum": [
+       "assumed",
+       "simulated",
+       "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     }
+    },
+    "required": [
+     "origin_B",
+     "axis_B",
+     "angle_deg",
+     "source"
+    ],
+    "title": "RigidPose",
+    "type": "object"
+   },
+   "Scalar": {
+    "description": "One number with its unit, the sim it comes from and its provenance.",
+    "properties": {
+     "value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     },
+     "unit": {
+      "default": "",
+      "title": "Unit",
+      "type": "string"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "provenance": {
+      "default": "simulated",
+      "enum": [
+       "assumed",
+       "simulated",
+       "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     }
+    },
+    "required": [
+     "value",
+     "source"
+    ],
+    "title": "Scalar",
+    "type": "object"
+   },
+   "Seam": {
+    "description": "A jump at a segment boundary: two sims, or two parts of one sim, disagree there.",
+    "properties": {
+     "u": {
+      "title": "U",
+      "type": "number"
+     },
+     "between": {
+      "title": "Between",
+      "type": "string"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "string"
+     },
+     "before": {
+      "title": "Before",
+      "type": "number"
+     },
+     "after": {
+      "title": "After",
+      "type": "number"
+     },
+     "delta": {
+      "title": "Delta",
+      "type": "number"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "u",
+     "between",
+     "quantity",
+     "before",
+     "after",
+     "delta",
+     "unit"
+    ],
+    "title": "Seam",
+    "type": "object"
+   },
+   "Segment": {
+    "description": "A stretch of one phase driven by one native coordinate of one sim.",
+    "properties": {
+     "phase": {
+      "enum": [
+       "return",
+       "catch",
+       "draw",
+       "latch",
+       "stow",
+       "trigger_pull",
+       "release",
+       "launch",
+       "after_shot"
+      ],
+      "title": "Phase",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "u0": {
+      "title": "U0",
+      "type": "number"
+     },
+     "u1": {
+      "title": "U1",
+      "type": "number"
+     },
+     "coord_name": {
+      "title": "Coord Name",
+      "type": "string"
+     },
+     "coord_unit": {
+      "title": "Coord Unit",
+      "type": "string"
+     },
+     "coord_start": {
+      "title": "Coord Start",
+      "type": "number"
+     },
+     "coord_end": {
+      "title": "Coord End",
+      "type": "number"
+     },
+     "sources": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "simulated": {
+      "title": "Simulated",
+      "type": "boolean"
+     },
+     "n_native": {
+      "title": "N Native",
+      "type": "integer"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     }
+    },
+    "required": [
+     "phase",
+     "name",
+     "u0",
+     "u1",
+     "coord_name",
+     "coord_unit",
+     "coord_start",
+     "coord_end",
+     "sources",
+     "simulated",
+     "n_native",
+     "description"
+    ],
+    "title": "Segment",
+    "type": "object"
+   },
+   "Shape": {
+    "description": "A flexible part (limb, string leg) as a polyline in frame B.",
+    "properties": {
+     "points_B": {
+      "items": {
+       "maxItems": 3,
+       "minItems": 3,
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Points B",
+      "type": "array"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "provenance": {
+      "default": "simulated",
+      "enum": [
+       "assumed",
+       "simulated",
+       "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     }
+    },
+    "required": [
+     "points_B",
+     "source"
+    ],
+    "title": "Shape",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "contract_version": {
+    "default": "1.0.0",
+    "title": "Contract Version",
+    "type": "string"
+   },
+   "preset_name": {
+    "title": "Preset Name",
+    "type": "string"
+   },
+   "cad_version": {
+    "title": "Cad Version",
+    "type": "string"
+   },
+   "sim_versions": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "title": "Sim Versions",
+    "type": "object"
+   },
+   "phases": {
+    "items": {
+     "enum": [
+      "return",
+      "catch",
+      "draw",
+      "latch",
+      "stow",
+      "trigger_pull",
+      "release",
+      "launch",
+      "after_shot"
+     ],
+     "type": "string"
+    },
+    "title": "Phases",
+    "type": "array"
+   },
+   "parts": {
+    "items": {
+     "$ref": "#/$defs/PartInfo"
+    },
+    "title": "Parts",
+    "type": "array"
+   },
+   "segments": {
+    "items": {
+     "$ref": "#/$defs/Segment"
+    },
+    "title": "Segments",
+    "type": "array"
+   },
+   "seams": {
+    "items": {
+     "$ref": "#/$defs/Seam"
+    },
+    "title": "Seams",
+    "type": "array"
+   },
+   "events": {
+    "items": {
+     "$ref": "#/$defs/CycleEvent"
+    },
+    "title": "Events",
+    "type": "array"
+   },
+   "point_results": {
+    "items": {
+     "$ref": "#/$defs/PointResult"
+    },
+    "title": "Point Results",
+    "type": "array"
+   },
+   "samples": {
+    "items": {
+     "$ref": "#/$defs/CycleSample"
+    },
+    "title": "Samples",
+    "type": "array"
+   }
+  },
+  "required": [
+   "preset_name",
+   "cad_version",
+   "parts",
+   "segments",
+   "seams",
+   "events",
+   "point_results",
+   "samples"
+  ],
+  "title": "CycleTimeline",
+  "type": "object"
+ },
+ "sample": {
+  "$defs": {
+   "Contact": {
+    "description": "A contact a sim knows. ``active`` false means the sim says the contact is open.",
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "bodies": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Bodies",
+      "type": "array"
+     },
+     "active": {
+      "title": "Active",
+      "type": "boolean"
+     },
+     "point_B": {
+      "anyOf": [
+       {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Point B"
+     },
+     "normal_B": {
+      "anyOf": [
+       {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Normal B"
+     },
+     "normal_force_N": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Normal Force N"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "provenance": {
+      "default": "simulated",
+      "enum": [
+       "assumed",
+       "simulated",
+       "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "bodies",
+     "active",
+     "source"
+    ],
+    "title": "Contact",
+    "type": "object"
+   },
+   "Force": {
+    "description": "A force a sim computes. ``on`` names the part it acts on.",
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "on": {
+      "title": "On",
+      "type": "string"
+     },
+     "value_N": {
+      "title": "Value N",
+      "type": "number"
+     },
+     "point_B": {
+      "anyOf": [
+       {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Point B"
+     },
+     "direction_B": {
+      "anyOf": [
+       {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Direction B"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "provenance": {
+      "default": "simulated",
+      "enum": [
+       "assumed",
+       "simulated",
+       "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     },
+     "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "on",
+     "value_N",
+     "source"
+    ],
+    "title": "Force",
+    "type": "object"
+   },
+   "Missing": {
+    "description": "Something the contract has a place for and no sim provides at this point of the cycle.",
+    "properties": {
+     "item": {
+      "title": "Item",
+      "type": "string"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     },
+     "owner": {
+      "default": "",
+      "title": "Owner",
+      "type": "string"
+     }
+    },
+    "required": [
+     "item",
+     "reason"
+    ],
+    "title": "Missing",
+    "type": "object"
+   },
+   "RigidPose": {
+    "description": "Pose of a rigid part: its reference point and its rotation from the reference orientation.\n\nA point p_ref given in the part's reference geometry (see ``PartInfo.reference``) is placed at\n``origin_B + R(axis_B, angle_deg) @ p_ref``. The y component of ``origin_B`` is 0 for every\npart simulated in the XZ plane: no sim models y, the part keeps its CAD y.",
+    "properties": {
+     "origin_B": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Origin B",
+      "type": "array"
+     },
+     "axis_B": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Axis B",
+      "type": "array"
+     },
+     "angle_deg": {
+      "title": "Angle Deg",
+      "type": "number"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "provenance": {
+      "default": "simulated",
+      "enum": [
+       "assumed",
+       "simulated",
+       "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     }
+    },
+    "required": [
+     "origin_B",
+     "axis_B",
+     "angle_deg",
+     "source"
+    ],
+    "title": "RigidPose",
+    "type": "object"
+   },
+   "Scalar": {
+    "description": "One number with its unit, the sim it comes from and its provenance.",
+    "properties": {
+     "value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     },
+     "unit": {
+      "default": "",
+      "title": "Unit",
+      "type": "string"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "provenance": {
+      "default": "simulated",
+      "enum": [
+       "assumed",
+       "simulated",
+       "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     }
+    },
+    "required": [
+     "value",
+     "source"
+    ],
+    "title": "Scalar",
+    "type": "object"
+   },
+   "Shape": {
+    "description": "A flexible part (limb, string leg) as a polyline in frame B.",
+    "properties": {
+     "points_B": {
+      "items": {
+       "maxItems": 3,
+       "minItems": 3,
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array"
+      },
+      "title": "Points B",
+      "type": "array"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "provenance": {
+      "default": "simulated",
+      "enum": [
+       "assumed",
+       "simulated",
+       "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     }
+    },
+    "required": [
+     "points_B",
+     "source"
+    ],
+    "title": "Shape",
+    "type": "object"
+   }
+  },
+  "description": "The whole machine at one point u of the cycle.",
+  "properties": {
+   "contract_version": {
+    "default": "1.0.0",
+    "title": "Contract Version",
+    "type": "string"
+   },
+   "u": {
+    "title": "U",
+    "type": "number"
+   },
+   "phase": {
+    "enum": [
+     "return",
+     "catch",
+     "draw",
+     "latch",
+     "stow",
+     "trigger_pull",
+     "release",
+     "launch",
+     "after_shot"
+    ],
+    "title": "Phase",
+    "type": "string"
+   },
+   "segment": {
+    "title": "Segment",
+    "type": "string"
+   },
+   "phase_progress": {
+    "title": "Phase Progress",
+    "type": "number"
+   },
+   "coord_name": {
+    "title": "Coord Name",
+    "type": "string"
+   },
+   "coord_value": {
+    "title": "Coord Value",
+    "type": "number"
+   },
+   "coord_unit": {
+    "title": "Coord Unit",
+    "type": "string"
+   },
+   "simulated": {
+    "title": "Simulated",
+    "type": "boolean"
+   },
+   "string_holder": {
+    "anyOf": [
+     {
+      "enum": [
+       "carriage",
+       "nut",
+       "free",
+       "brace"
+      ],
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "String Holder"
+   },
+   "poses": {
+    "additionalProperties": {
+     "$ref": "#/$defs/RigidPose"
+    },
+    "title": "Poses",
+    "type": "object"
+   },
+   "shapes": {
+    "additionalProperties": {
+     "$ref": "#/$defs/Shape"
+    },
+    "title": "Shapes",
+    "type": "object"
+   },
+   "scalars": {
+    "additionalProperties": {
+     "$ref": "#/$defs/Scalar"
+    },
+    "title": "Scalars",
+    "type": "object"
+   },
+   "forces": {
+    "items": {
+     "$ref": "#/$defs/Force"
+    },
+    "title": "Forces",
+    "type": "array"
+   },
+   "contacts": {
+    "items": {
+     "$ref": "#/$defs/Contact"
+    },
+    "title": "Contacts",
+    "type": "array"
+   },
+   "missing": {
+    "items": {
+     "$ref": "#/$defs/Missing"
+    },
+    "title": "Missing",
+    "type": "array"
+   },
+   "notes": {
+    "items": {
+     "type": "string"
+    },
+    "title": "Notes",
+    "type": "array"
+   }
+  },
+  "required": [
+   "u",
+   "phase",
+   "segment",
+   "phase_progress",
+   "coord_name",
+   "coord_value",
+   "coord_unit",
+   "simulated"
+  ],
+  "title": "CycleSample",
+  "type": "object"
+ }
+}
