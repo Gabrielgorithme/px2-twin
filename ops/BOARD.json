@@ -258,6 +258,8 @@
    "acceptance": [
     "hand force target 100 N and strain target 1.0 % exist alongside the existing fail limits (150 N, 1.5 %)",
     "no existing check becomes easier to pass",
+    "request CORE-1796077285 (STR): the strain design target is a named value with its source and provenance, so a fatigue-derived value can replace it in one place; the report states STR-05's 1e5-cycle figures (0.80 % with factor 10 on life, range 0.70-1.23, assumed, literature) next to the 1.0 % default. The target stays 1.0 % in this task: changing it is the supervisor's decision after STR-05 has passed audit",
+    "from audit CORE-01.1 (out of scope notes): the crank angle at the rear stop (CAD 139.69 deg) is set against lever.max_cad_angle_deg 135, which the sim checks at full draw only (133.7 deg); the report says what the 135 deg limit protects, from its source, and adds the rear-stop evaluation as a new check row if the limit applies there. No existing check is edited. The as-built hand force 108.7 N (simulated) is reported against the 100 N target",
     "all tests green"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
@@ -407,7 +409,8 @@
     "python -m tools.drift on the as-built preset reads data/cad_snapshots/<date>_asbuilt.json from CAD-02",
     "the list of values the twin needs and no snapshot gives (request CAD-1796070246 item 3) is empty, or each remaining value is named with the reason",
     "the midarm pair and handle offset rows still return non-zero unless CAD-02 names their source; an explanation entry quotes that source",
-    "frozen presets untouched; no existing drift comparison removed"
+    "frozen presets untouched; no existing drift comparison removed",
+    "from audit CORE-01.1: the as-built preset takes out_bore_outer_y_mm, mid_bore_inner_y_mm and the midarm bands from CAD-02's snapshot (today 14.5 / 4.5 predate the slider change of change log section 4 and feed slider_beam); the Winkler dowel bending (187.5 MPa, simulated, on the stale extents) is rerun and both values reported; the preset description lists every value kept from before"
    ],
    "notes": "Follow-up of CORE-01, whose notes said to switch to CAD-02's snapshot when it lands. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -437,7 +440,8 @@
    "title": "R9a on the real contact path, then fix the spine overstress (B2)",
    "priority": 1,
    "deps": [
-    "TRIG-01"
+    "TRIG-01",
+    "TRIG-11"
    ],
    "needs_audit": true,
    "outputs": [
@@ -477,7 +481,9 @@
    "title": "All D5 rules at 517 and 600 N (B5)",
    "priority": 1,
    "deps": [
-    "TRIG-01"
+    "TRIG-01",
+    "TRIG-11",
+    "TRIG-12"
    ],
    "needs_audit": true,
    "outputs": [
@@ -485,7 +491,8 @@
     "design change if needed"
    ],
    "acceptance": [
-    "R8 15-30 N for mu 0.05-0.30 and never > 45 N, at both loads, from true runs not scaling"
+    "R8 15-30 N for mu 0.05-0.30 and never > 45 N, at both loads, from true runs not scaling",
+    "SUP 2026-11-30 23:55: R8 uses the pull model retained by TRIG-12 (at 517 N the contact-constrained statics give 34.1 N at mu 0.15 and 58.7 N at mu 0.30, simulated, against 30 and 45 N); at least two alternative design fixes compared if it fails"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -495,7 +502,8 @@
    "title": "Nut closing against the real midarm eye (B1 / IF-1)",
    "priority": 1,
    "deps": [
-    "TRIG-01"
+    "TRIG-01",
+    "TRIG-11"
    ],
    "needs_audit": true,
    "outputs": [
@@ -516,7 +524,8 @@
    "title": "Physical window definition for R4 / R6 (replaces the 50 % window)",
    "priority": 2,
    "deps": [
-    "TRIG-01"
+    "TRIG-01",
+    "TRIG-11"
    ],
    "needs_audit": true,
    "outputs": [
@@ -570,7 +579,7 @@
     "every feature in the handoff can be sketched with lines and arcs",
     "re-run after the offset change shows no rule regression"
    ],
-   "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+   "notes": "SUP 2026-11-30 23:55: independent of TRIG-11/12, can run while they are in audit; its re-run must be repeated on the converged geometry if TRIG-11 is not merged yet. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "TRIG-09",
@@ -619,6 +628,51 @@
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
+   "id": "TRIG-11",
+   "lane": "TRIG",
+   "title": "Contact geometry that does not depend on faceting (dowels, edge breaks as exact arcs)",
+   "priority": 1,
+   "deps": [
+    "TRIG-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "latch_contact contact against exact arcs for dowels and edge breaks, or an export proven converged",
+    "docs/trigger_v3/convergence.md facet section updated"
+   ],
+   "acceptance": [
+    "break angle, R3, R4, R7 and hold angle for nominal and the reviewer's worst 20, at mu 0.05, 0.15, 0.30, do not move by more than a stated tolerance when the geometry resolution is refined twice more (TRIG-01 found, nominal, k = 1/2/4/8: break at mu 0.30 4.124/4.413/4.368/4.321 deg, R3 0.940/0.907/0.875/0.892 mm, R4 at mu 0.30 0.292/0.213/0.254/0.238, not converged at k 8)",
+    "the tolerance is stated and justified against the margins of the rules it feeds; it is not chosen to make a rule pass",
+    "preferred route: contact against the true arcs (dowel radius, R0.1 edge break) as the part will be machined. No check definition, corner measure or threshold is changed in this task; if the lane concludes a rule's measure must change, it parks that with numbers and still delivers the converged geometry",
+    "every rule that fails on the converged geometry is listed with its value (R4 at mu 0.30 fails the 0.3 limit at every resolution so far); the fix belongs to TRIG-02 / TRIG-07, not to this task",
+    "step independence of TRIG-01 (R14) still holds on the new geometry; pytest green"
+   ],
+   "notes": "Request SUP-1796078470 from TRIG (2026-11-30 23:41). Why before TRIG-02/04/05/06: their numbers are read at the roll-over of the sear tail dowel on the trigger blade edge break, which is where the facets decide the answer. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
+   "id": "TRIG-12",
+   "lane": "TRIG",
+   "title": "Trigger pull: settle the two models (legacy vs contact-constrained statics)",
+   "priority": 1,
+   "deps": [
+    "TRIG-01"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "docs/trigger_v3/pull_model.md",
+    "one pull model reported by the sim, with the other kept as a labelled comparison",
+    "tests"
+   ],
+   "acceptance": [
+    "the disagreement is explained term by term at 517 N, trigger 0 deg, mu 0.05 / 0.15 / 0.30 (TRIG-01: new 19.8 / 34.1 / 58.7 N, legacy 18.6 / 27.7 / 37.4 N, simulated): which friction directions and which kinematic term (sear driven into the nut, dn = -0.083 deg/deg) each model has",
+    "a third, independent derivation decides: work of the finger over a small trigger rotation against string work plus friction work at both contacts, from the solved kinematics, at the three friction values; it must agree with the retained model within a stated tolerance, and both must reduce to the same value at mu 0",
+    "R8 is then evaluated with the model that is shown to be right. Until an audit has passed on that, R8 is judged on the larger of the two pulls. The R8 limits (15-30 N, never over 45 N) are not edited",
+    "both loads, 517 and 600 N, from true runs",
+    "if R8 fails with the retained model, the report gives the numbers and the design levers with their sensitivities (hold angle, contact radii, lever ratio); the design change itself is TRIG-04"
+   ],
+   "notes": "Request SUP-1796079103 from TRIG (2026-11-30 23:51). Two simulations that disagree are a finding (North Star section 2). Safety item: nothing here may make R8 easier to pass. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
    "id": "CAD-00",
    "lane": "CAD",
    "title": "Backup, open, baseline",
@@ -628,7 +682,7 @@
    ],
    "needs_audit": false,
    "outputs": [
-    "OneDrive\\PX2_backup_<date>_SW.zip",
+    "OneDrive\\PX2\\_backups\\PX2_backup_<date>_<ID>_SW.zip",
     "position snapshot",
     "whats_wrong baseline"
    ],
@@ -676,7 +730,8 @@
     "linkage (crank, midarm), slots, pin paths, nut pivot, latch polygons, string anchors read from the CAD, each with its source dimension",
     "the 1 mm nut pivot discrepancy (CAD 16.0 vs sim 17.0) resolved or explained",
     "request CAD-1796070246 (CORE) item 3: the snapshot gives 2x2 Oblong Slider outer y end, rear-pin 4.3x0 slider inner y end, PlateSliderV3 y position and thickness, string seat C, nut open and closed stop angles, trigger finger pad radius, nut/sear contact radius, limb width and material card (E), Load string lengths; a value that cannot be read is listed with the reason",
-    "request CAD-1796070246 items 1 and 2, read-only: for the midarm pair (PlateMidarmV2-2 y 0.5..3.0, PlateMidarmV2_M-1 y -2.0..0.5, pair offset +0.5 mm, no centre gap) and for A. Handles (about 0.05 mm off centre in y), name the mate, sketch dimension or mirror that produces the offset and say whether it reads as designed or as an error. No edit"
+    "request CAD-1796070246 items 1 and 2, read-only: for the midarm pair (PlateMidarmV2-2 y 0.5..3.0, PlateMidarmV2_M-1 y -2.0..0.5, pair offset +0.5 mm, no centre gap) and for A. Handles (about 0.05 mm off centre in y), name the mate, sketch dimension or mirror that produces the offset and say whether it reads as designed or as an error. No edit",
+    "from CAD-01's report: a full-draw pose (crank 133.6 deg) is exported as a third set of transforms next to Load and Preload, without saving, so the moving-group check discriminates carriage, lever, midarm and sliders; if the pose cannot be reached without editing mates, say why and file what is needed"
    ],
    "notes": "SUP 2026-11-30 21:30: the midarm and handle offsets are reported here, not corrected. Whether the CAD or the twin moves is decided after this report and TRIG-05 (ops/decisions/SUP.md)."
   },
@@ -698,7 +753,8 @@
     "P2: MidPlateV2 inner faces at |y| >= 5.5 for x <= -189.5",
     "IF-3: TriggerSpringSupport clearance >= 0.5 mm",
     "fix list #9 (midarm vs oblong slider overlap) and #10 (HandleStock excluded)",
-    "CAD audit checklist passes"
+    "CAD audit checklist passes",
+    "from CAD-01's report: the Preload configuration floats by -231.72 mm in x against Load (no grounded body part). Fixed, or the reason it is left written in the change log; either way no rebuild error and no missing mate"
    ],
    "notes": ""
   },
@@ -740,7 +796,7 @@
     "CAD audit checklist passes",
     "part sanity (E) on every touched part"
    ],
-   "notes": ""
+   "notes": "SUP 2026-11-30 23:55, from CAD-01: NutV2, Sear and the triggers are rotationally free in the CAD today (one concentric mate each), so their saved angles are arbitrary. The new parts get a defined pose per configuration (latched in Load), by a mate or a limit mate that the handoff's angles drive."
   },
   {
    "id": "CAD-06",
@@ -843,7 +899,8 @@
     "one alternative relaxes a default and says what it costs and buys",
     "robust across E 30-40 GPa",
     "if the R9-class target is out of reach with cams frozen, a cam proposal is written up, not implemented",
-    "peak force at the nut <= 600 N at E 40 GPa for the pick, computed with the stiffest section the ripped strip can have (rectangular) unless Gabriel has said how the strip is ripped (G-03); STR-01 found 591 / 611 / 644 N at E 40 for scaled_25mm / one edge ripped / rectangular on the frozen build"
+    "peak force at the nut <= 600 N at E 40 GPa for the pick, computed with the stiffest section the ripped strip can have (rectangular) unless Gabriel has said how the strip is ripped (G-03); STR-01 found 591 / 611 / 644 N at E 40 for scaled_25mm / one edge ripped / rectangular on the frozen build",
+    "fatigue (SUP 2026-11-30 23:40, from STR-05's requests): the pick and each alternative state their full-draw strain against STR-05's 1e5-cycle limit and the life that strain gives on STR-05's curve; one alternative holds the strain at or under STR-05's factor-10 limit (0.80 % as requested, or the audited value) and says what it costs in stored energy and bolt energy against the 11 J floor. No limit is changed in this task"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -907,6 +964,29 @@
     "results of the existing modes bit-identical to STR-01"
    ],
    "notes": "From STR-01's finding 2. The trigger, nut and carriage are sized for 517 N nominal and 600 N overload (North Star section 4); that limit is not this lane's to move. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
+   "id": "STR-07",
+   "lane": "STR",
+   "title": "Limb fatigue of the picked build with the after-shot reversal",
+   "priority": 2,
+   "deps": [
+    "STR-03",
+    "STR-05",
+    "BAL-04"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "docs/strings/fatigue.md section on the picked build",
+    "ops/reports/STR-07.md"
+   ],
+   "acceptance": [
+    "for the STR-03 pick: full-draw strain (simulated) and BAL-04's peak reversed strain per shot, with a bolt and in dry fire (simulated), each set against STR-05's allowables (assumed, literature)",
+    "estimated life in shots for normal shooting and the number of dry fires that uses the same damage, with the damage rule named and its uncertainty",
+    "if the life is under 1e5 shots, alternatives with numbers (lower strain, damping, limb section); no limit changed in this task",
+    "provenance on every number; nothing called validated"
+   ],
+   "notes": "From STR-05's request BAL-1796077288: the reversed strain after the shot was not in any task. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
   {
    "id": "BAL-01",
@@ -980,7 +1060,8 @@
    ],
    "acceptance": [
     "peak string and cable tension, axle load, limb strain after departure, with and without a bolt",
-    "each compared with the static value the parts were sized for (ratio)"
+    "each compared with the static value the parts were sized for (ratio)",
+    "request BAL-1796077288 (STR): peak reversed limb surface strain per shot (the largest strain of sign opposite to the full-draw strain on the same face, during the ringing after departure), in % and as a fraction of the full-draw strain, with a bolt and in dry fire, with the number of reversals above half that peak per shot; set against the fully reversed (R = -1) allowable STR-05 gives for 1e5 cycles (0.78 %, assumed, literature, not audited when this line was written)"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -1177,6 +1258,11 @@
    "id": "G-04",
    "what": "Commits pushed from Winder at 21:11 and 21:24 on 2026-11-30 carry your name and school e-mail address (55db063, f1af6b6, c73846a on task branches, none on main). The branches are being rewritten; the old commits stay retrievable by SHA on GitHub until GitHub support purges them.",
    "why": "Public repository. Only you can ask GitHub to purge, and only you can check Winder's global git identity."
+  },
+  {
+   "id": "G-05",
+   "what": "Which resin are the 5 mm pultruded strips: polyester or vinylester, or epoxy? A supplier name or datasheet is enough.",
+   "why": "STR-05 (literature, assumed, not audited yet): mean 1e5-cycle tension strain of polyester/vinylester E-glass pultrusion is 0.88-1.10 %, so the 1.0 % default has about no life margin; epoxy gives 1.20 % at 1e6. With a factor 10 on life the limit would be 0.80 % (0.70-1.23)."
   }
  ]
 }

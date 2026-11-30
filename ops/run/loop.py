@@ -415,6 +415,7 @@ def main() -> None:
             if a.once:
                 break
             continue
+        t_iter = time.time()
         try:
             d = my_def(name)
             outcome = fn(name, d)
@@ -428,6 +429,10 @@ def main() -> None:
             backoff = 0
             nap(name, s["idle_s"])
         elif outcome == "error":
+            # A session that worked for minutes before failing (killed, crashed, timed out) is not a usage limit,
+            # which fails in seconds: start again from the short backoff instead of inheriting a long one (drill D5).
+            if time.time() - t_iter > 300:
+                backoff = 0
             backoff = min(max(120, backoff * 2), 1800)
             log(name, f"backing off {backoff} s")
             nap(name, backoff, "backoff")
