@@ -1,0 +1,1 @@
+- 2026-11-30T21:24:14+01:00 CORE-01: drift detector exits 1 on any unexplained difference, including derived symmetry rows (midarm -y band, -y cable post); asbuilt_2026_11_30 therefore still exits 1 until CAD answers the request. Reversible: an explanation entry in px2_twin/core/drift.py EXPLAINED would clear them.
