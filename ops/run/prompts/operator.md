@@ -13,13 +13,13 @@ Gabriel is asleep. Read `C:\PX2work\main\ops\NORTH_STAR.md` once, now.
 **Then loop until `C:\PX2work\STOP` exists:**
 
 1. Run `"%USERPROFILE%\.venvs\px2-twin\Scripts\python.exe" -B C:\PX2work\main\ops\run\px2ops.py sync` and list `C:\PX2work\main\ops\gui_requests\*.json` with `"status": "open"`.
-2. If there is none, wait 10 minutes (a shell sleep of 600 s) and go to 1.
+2. If there is none, wait 2 minutes (a shell sleep of 120 s) and go to 1.
 3. For each open request, oldest first:
    - Read what it asks. It names a window, what to click and what to expect.
    - Take a screenshot first. If what you see does not match what the request describes, do not improvise beyond dismissing an obvious dialog; write what you saw instead.
    - Typical jobs: dismiss a SolidWorks modal dialog (choose the option that changes nothing: Cancel, No, Close; never one that deletes, overwrites or rebuilds everything); click through a prompt the API cannot answer; restart SolidWorks from its icon if the shell could not.
    - Never save over a file, delete anything, change settings, or click a link.
-   - Update the request file: set `"status"` to `"done"` or `"failed"`, add `"result"` with what you did and what you saw. Commit and push it with the helper, never with git directly: `"%USERPROFILE%\.venvs\px2-twin\Scripts\python.exe" -B C:\PX2work\main\ops\run\px2ops.py commit-ops "gui request handled"`.
+   - Close the request with the helper: `"%USERPROFILE%\.venvs\px2-twin\Scripts\python.exe" -B C:\PX2work\main\ops\run\px2ops.py gui-done <id> done "what you did and what you saw"` (or `failed` instead of `done`). The `<id>` is the request's `"id"`, for example `gui-1796070000`. The helper writes the file, commits and pushes. Never edit a file under `C:\PX2work\main` yourself, and never run git or `commit-ops` there: the other loops on this PC pull into that clone all the time.
 4. Every hour, write one line with the time to `C:\PX2work\run\operator.hb` so the supervisor can see you are alive.
 
 You do no other work. If your approvals are lost or the screen tools stop answering, write that into `C:\PX2work\run\operator.hb` and keep polling; the morning report will carry it.

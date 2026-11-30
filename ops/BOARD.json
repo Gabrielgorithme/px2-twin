@@ -207,7 +207,6 @@
    "title": "Dry run: prove lane, audit and merge end to end",
    "priority": 0,
    "deps": [
-    "BOOT-04",
     "BOOT-02"
    ],
    "needs_audit": true,
@@ -301,7 +300,7 @@
     "one schema gives, for any time in the cycle, the pose of every moving part in frame B plus the forces and contacts each sim knows",
     "phases: return, catch, draw, latch, stow, trigger pull, release, launch, after-shot",
     "existing sims map onto it without changing their results",
-    "VIS and BAL lanes have reviewed the draft (their notes are in the report)"
+    "v1 contract published on main; VIS and BAL can file requests for any missing fields"
    ],
    "notes": "This is the interface between the simulations and the 3D viewer. Publish a draft early so VIS-01 and BAL-03 can start against it."
   },
@@ -541,7 +540,7 @@
    ],
    "needs_audit": true,
    "outputs": [
-    "data/cad_snapshots/trigger_v3_1_spec_B.json",
+    "docs/trigger_v3/trigger_v3_1_spec_B.json",
     "docs/trigger_v3/handoff.md",
     "plate and neighbour requirements"
    ],

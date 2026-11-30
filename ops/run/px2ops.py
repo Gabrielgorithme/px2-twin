@@ -69,6 +69,36 @@ def git(args: list[str], cwd: str = MAIN, check: bool = True) -> subprocess.Comp
     return r
 
 
+def pid_alive(pid) -> bool:
+    """False only when we are sure the process is gone. Any doubt counts as alive."""
+    try:
+        pid = int(pid)
+    except (TypeError, ValueError):
+        return True
+    if pid <= 0:
+        return True
+    if os.name == "nt":
+        try:
+            r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH", "/FO", "CSV"], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", timeout=30)
+        except Exception:
+            return True
+        if r.returncode != 0:
+            return True
+        for line in r.stdout.splitlines():
+            cells = [c.strip().strip('"') for c in line.split('","')]
+            if len(cells) > 1 and cells[1] == str(pid):
+                return True
+        return False
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except OSError:
+        return True
+    return True
+
+
 class Lock:
     """Cross-process lock on this PC, made with an atomic mkdir."""
 
@@ -76,9 +106,26 @@ class Lock:
         self.path = os.path.join(LOCKS, name + ".lock")
         self.wait_s, self.stale_s = wait_s, stale_s
 
+    def _owner_pid(self):
+        try:
+            with open(os.path.join(self.path, "owner.json"), encoding="utf-8") as f:
+                return json.load(f).get("pid")
+        except (OSError, ValueError):
+            return None  # being created or being removed: no opinion
+
+    def _remove_stale(self) -> None:
+        # rename first: it is atomic, so two waiters cannot both remove, and a fresh lock is not swept away
+        gone = f"{self.path}.stale.{os.getpid()}.{int(time.time() * 1000)}"
+        try:
+            os.rename(self.path, gone)
+        except OSError:
+            return
+        shutil.rmtree(gone, ignore_errors=True)
+
     def __enter__(self):
         os.makedirs(LOCKS, exist_ok=True)
         t0 = time.time()
+        next_pid_check = 0.0
         while True:
             try:
                 os.mkdir(self.path)
@@ -91,8 +138,15 @@ class Lock:
                 except OSError:
                     continue
                 if age > self.stale_s:
-                    shutil.rmtree(self.path, ignore_errors=True)
+                    self._remove_stale()
                     continue
+                if time.time() >= next_pid_check:
+                    # the holder was killed (taskkill, closed window, crash): do not wait for the age limit
+                    next_pid_check = time.time() + 5
+                    pid = self._owner_pid()
+                    if pid is not None and not pid_alive(pid) and self._owner_pid() == pid:
+                        self._remove_stale()
+                        continue
                 if time.time() - t0 > self.wait_s:
                     raise OpsError(f"lock {self.path} held for more than {self.wait_s} s")
                 time.sleep(0.5)
@@ -434,6 +488,24 @@ def c_gui(a):
     print(rid)
 
 
+def c_gui_done(a):
+    """Operator only: close a GUI request with what was done and seen. Pushed at once, nothing left dirty."""
+    relp = rel("gui_requests", a.id + ".json")
+
+    def fn():
+        if not os.path.exists(absp(relp)):
+            raise OpsError(f"unknown gui request {a.id}")
+        with open(absp(relp), encoding="utf-8") as f:
+            req = json.load(f)
+        req["status"], req["result"], req["handled"], req["handled_by"] = a.status, a.result, now(), a.by
+        write_json(relp, req)
+        return [relp]
+
+    mutate(fn, f"gui request {a.id}: {a.status}")
+    event("info", f"gui request {a.id} {a.status}: {a.result[:100]}")
+    print(f"{a.id}: {a.status}")
+
+
 def c_event(a):
     event(a.kind, a.text)
     print("ok")
@@ -493,6 +565,14 @@ def c_merge_audited(a):
                     outcome = ("rework", "merge conflict with main: merge origin/main into your branch, resolve, resubmit")
                     break
                 if not tested:
+                    extra = os.path.join(d, "ops", "run", "requirements.extra.txt")
+                    if os.path.exists(extra):
+                        # packages a lane installed on its own PC: install them here before judging its tests
+                        try:
+                            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-warn-script-location", "-r", extra],
+                                           cwd=d, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
+                        except Exception:
+                            pass
                     cmd = local_cfg().get("test_cmd") or [sys.executable, "-m", "pytest", "-q"]
                     try:
                         r = subprocess.run(cmd, cwd=d, capture_output=True, text=True, encoding="utf-8", errors="replace",
@@ -546,11 +626,26 @@ def c_lock(a):
         print("released")
         return
     if os.path.exists(p):
-        with open(p, encoding="utf-8") as f:
-            cur = json.load(f)
+        try:
+            with open(p, encoding="utf-8") as f:
+                cur = json.load(f)
+        except (OSError, ValueError):
+            cur = {}
         age = time.time() - os.path.getmtime(p)
-        if cur.get("holder") != a.holder and age < 1800:
-            print(f"busy {cur.get('holder')} {int(age)}s")
+        holder = cur.get("holder")
+        # Stale after 3 h (a CAD session lasts up to 3 h and must not lose SolidWorks mid-edit), or as soon as
+        # the holder's loop says its session is over: heartbeat phase not "running", or heartbeat older than 600 s.
+        stale = age >= 10800
+        hb_path = os.path.join(RUN, f"{holder}.hb")
+        if not stale and holder and os.path.exists(hb_path):
+            try:
+                with open(hb_path, encoding="utf-8") as f:
+                    h = json.load(f)
+                stale = h.get("phase") != "running" or time.time() - h.get("epoch", 0) > 600
+            except (OSError, ValueError):
+                pass  # heartbeat being rewritten: no opinion
+        if holder != a.holder and not stale:
+            print(f"busy {holder} {int(age)}s")
             sys.exit(3)
     with open(p, "w", encoding="utf-8") as f:
         json.dump({"holder": a.holder, "task": a.task, "time": now()}, f)
@@ -590,6 +685,8 @@ def main(argv=None):
     add("decision", c_decision, "lane", "text")
     add("request", c_request, "to", "text", by)
     add("gui", c_gui, "text", by)
+    add("gui-done", c_gui_done, "id", (("status",), {"choices": ["done", "failed"]}), "result",
+        (("--by",), {"default": "OPERATOR"}))
     add("event", c_event, (("kind",), {"choices": ["milestone", "blocker", "info"]}), "text")
     add("commit-ops", c_commit_ops, "msg")
     add("merge-audited", c_merge_audited, (("--skip-tests",), {"action": "store_true", "dest": "skip_tests"}))

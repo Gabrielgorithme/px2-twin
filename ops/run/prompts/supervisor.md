@@ -8,7 +8,11 @@ You do no lane work. You never edit code, simulations or CAD. You read, decide, 
 
 ## Where you are
 
-Your working directory is the main clone. `ops/` is here. The loop has already merged every task that passed audit (see `merge_result` in your task file) and will commit and push whatever you change under `ops/` when you finish. For state changes use the helper (`paths.helper` in your task file); it pushes at once.
+Your working directory is your own clone (`paths.your_clone` in your task file, `C:\PX2work\wt\SUP`), on `main`, reset to `origin/main` just before this tick. `ops/` is here. Read and edit here, never in `C:\PX2work\main`: the other loops on this PC pull into that clone all the time. The loop has already merged every task that passed audit (see `merge_result` in your task file) and will commit and push whatever you change under `ops/` in your clone when you finish.
+
+For state changes use the helper (`paths.helper` in your task file); it pushes at once, from the main clone. Two consequences:
+- Never edit by hand a file the helper writes: `ops/state/`, `ops/decisions/`, `ops/parked/`, `ops/health/events.*.jsonl`, the `status` and `result` of a GUI request. Use the helper's commands. What you edit by hand is `ops/BOARD.json`, `ops/run/pcs.json`, `ops/MORNING.md`, `ops/health/usage.md`, and moving request files to `ops/requests/done/`.
+- What the helper changes during this tick does not appear in your clone. Read it back with `<helper> status` or `<helper> show <ID>`.
 
 Useful commands:
 - `<helper> status` (add `--all` for every task), `<helper> show <ID>`

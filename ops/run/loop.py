@@ -59,7 +59,12 @@ def hb(name: str, phase: str, task: str = "", child: int | None = None) -> None:
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump({"name": name, "time": ops.now(), "epoch": time.time(), "pid": os.getpid(), "child": child,
                    "phase": phase, "task": task}, f)
-    os.replace(tmp, os.path.join(RUN, name + ".hb"))
+    for _ in range(3):  # on Windows a reader holding the file makes the replace fail; a missed heartbeat is harmless
+        try:
+            os.replace(tmp, os.path.join(RUN, name + ".hb"))
+            return
+        except OSError:
+            time.sleep(0.1)
 
 
 def stop_requested() -> bool:
@@ -117,17 +122,21 @@ def run_claude(name: str, task: str, prompt: str, cwd: str, add_dirs: list[str],
     with open(out_path, "w", encoding="utf-8") as fo, open(out_path + ".err", "w", encoding="utf-8") as fe:
         p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=fo, stderr=fe, env=env, **kw)
         why = ""
-        while p.poll() is None:
-            hb(name, "running", task, p.pid)
-            if os.path.exists(os.path.join(ROOT, "STOP_NOW")):
-                why = "STOP_NOW"
-            elif time.time() - t0 > timeout_s:
-                why = f"timeout after {int(timeout_s)} s"
-            if why:
+        try:
+            while p.poll() is None:
+                hb(name, "running", task, p.pid)
+                if os.path.exists(os.path.join(ROOT, "STOP_NOW")):
+                    why = "STOP_NOW"
+                elif time.time() - t0 > timeout_s:
+                    why = f"timeout after {int(timeout_s)} s"
+                if why:
+                    kill_tree(p)
+                    p.wait(timeout=60)
+                    break
+                time.sleep(15)
+        finally:
+            if p.poll() is None:  # the loop is being interrupted: never leave a session running without its loop
                 kill_tree(p)
-                p.wait(timeout=60)
-                break
-            time.sleep(15)
     rc = p.returncode if not why else 124
     res: dict = {}
     try:
@@ -284,25 +293,90 @@ def auditor_iter(name: str, d: dict) -> str:
     return "worked" if rc == 0 else "error"
 
 
+def helper_with_hb(name: str, phase: str, *args: str) -> tuple[int, str]:
+    """Run a long helper command (merge-audited runs the test suite) while keeping this loop's heartbeat fresh,
+    so the watchdog never takes the loop for dead. Returns (exit code, combined output)."""
+    env = dict(os.environ, PX2_ROOT=ROOT, PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
+    os.makedirs(RUN, exist_ok=True)
+    out_path = os.path.join(RUN, f"{name}.{phase}.out")
+    with open(out_path, "w", encoding="utf-8") as fo:
+        p = subprocess.Popen([sys.executable, HELPER, *args], cwd=ROOT, stdin=subprocess.DEVNULL, stdout=fo,
+                             stderr=subprocess.STDOUT, env=env)
+        try:
+            while p.poll() is None:
+                hb(name, phase)
+                try:
+                    p.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    pass
+        finally:
+            if p.poll() is None:
+                kill_tree(p)
+    try:
+        with open(out_path, encoding="utf-8", errors="replace") as f:
+            out = f.read().strip()
+    except OSError:
+        out = ""
+    return p.returncode, out
+
+
+def prep_sup_clone(name: str) -> str:
+    """The supervisor's own clone, on main at origin/main. Its session never works in the main clone, where the
+    helper pulls with rebase for every other loop on this PC."""
+    d = ensure_clone(name)
+    g(["rebase", "--abort"], d, check=False)
+    g(["fetch", "origin", "--prune"], d)
+    stash_if_dirty(d, name)  # leftovers of a tick that could not push are kept in the stash, never lost
+    g(["checkout", "-B", "main", "origin/main"], d)
+    g(["reset", "--hard", "origin/main"], d)
+    return d
+
+
+def commit_sup_clone(d: str) -> str:
+    """Commit what the supervisor session changed under ops/ in its clone and push it to main."""
+    g(["add", "-A", "ops"], d)
+    if g(["diff", "--cached", "--quiet"], d, check=False).returncode == 0:
+        return "nothing to commit"
+    g(["commit", "-m", "supervisor tick"], d)
+    last = ""
+    for _ in range(6):
+        r = g(["pull", "--rebase", "origin", "main"], d, check=False)
+        if r.returncode != 0:
+            g(["rebase", "--abort"], d, check=False)
+            raise ops.OpsError("rebase conflict on the supervisor's ops files:\n" + (r.stdout + r.stderr)[-600:])
+        r = g(["push", "origin", "HEAD:main"], d, check=False)
+        if r.returncode == 0:
+            return "pushed"
+        last = r.stdout + r.stderr
+        time.sleep(2)
+    raise ops.OpsError("could not push the supervisor's ops commit:\n" + last[-600:])
+
+
 def supervisor_iter(name: str, d: dict) -> str:
     s = cfg()["settings"]
     t0 = time.time()
-    r = helper("merge-audited")
-    log(name, "merge-audited: " + (r.stdout.strip() or r.stderr.strip())[-300:])
+    mrc, mout = helper_with_hb(name, "merge-audited", "merge-audited")
+    log(name, f"merge-audited rc={mrc}: " + mout[-300:])
+    hb(name, "preparing tick")
+    sup_clone = prep_sup_clone(name)
     tf = write_taskfile(name, {"role": "supervisor", "name": name, "tick_started": ops.now(),
-                               "merge_result": (r.stdout.strip() or r.stderr.strip())[-2000:],
+                               "merge_result": mout[-2000:],
                                "local_health_files": sorted(glob.glob(os.path.join(RUN, "*.hb"))),
-                               "paths": paths_block(name, MAIN)})
+                               "paths": paths_block(name, sup_clone)})
     prompt = (f"You are the PX2 supervisor on the PC '{ops.pc_name()}'. Gabriel is asleep and nobody else can decide. "
               f"Read these files in full, in this order, then do one supervisor tick: "
-              f"(1) {os.path.join(MAIN, 'ops', 'NORTH_STAR.md')} (2) {P('supervisor.md')} (3) {tf}")
-    rc, _ = run_claude(name, "tick", prompt, MAIN, [RUN, ops.local_cfg().get("onedrive_px2", "")],
+              f"(1) {os.path.join(sup_clone, 'ops', 'NORTH_STAR.md')} "
+              f"(2) {os.path.join(sup_clone, 'ops', 'run', 'prompts', 'supervisor.md')} (3) {tf}")
+    rc, _ = run_claude(name, "tick", prompt, sup_clone, [MAIN, RUN, ops.local_cfg().get("onedrive_px2", "")],
                        d.get("timeout_s") or s["sup_timeout_s"])
-    c = helper("commit-ops", "supervisor tick")
-    if c.returncode != 0:
-        log(name, "commit-ops: " + c.stderr.strip()[-300:])
+    hb(name, "committing tick")
+    try:
+        log(name, "tick commit: " + commit_sup_clone(sup_clone))
+    except Exception as e:
+        log(name, f"tick commit failed: {type(e).__name__}: {str(e)[-300:]}")
+        helper("event", "blocker", "supervisor could not push its ops changes; see C:\\PX2work\\logs\\SUP\\loop.out")
     od = ops.local_cfg().get("onedrive_px2", "")
-    src = os.path.join(MAIN, "ops", "MORNING.md")
+    src = os.path.join(sup_clone, "ops", "MORNING.md")
     if od and os.path.isdir(os.path.join(od, "Ops")) and os.path.exists(src):
         try:
             shutil.copyfile(src, os.path.join(od, "Ops", "MORNING.md"))

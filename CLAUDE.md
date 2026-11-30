@@ -25,6 +25,7 @@ This repository is the digital twin of PX2, Gabriel's pistol-scale reverse-draw 
 ## Practical
 
 - Python: use the interpreter named in your task file, always as `python -m ...`. Windows Application Control blocks pip's `.exe` shims on these PCs. Install a package with `python -m pip install --no-warn-script-location <pkg>` and say so in your report.
+- If you install a new package with pip, append its name to `ops/run/requirements.extra.txt` (one per line) and commit it on your branch, so the other PC installs it before running tests.
 - Tests: `python -m pytest -q` from the repository root. They must pass before you submit.
 - Large outputs go in `audit_out/` or `scratch/` (both git-ignored), never in a commit. Keep any committed file under 50 MB.
 - If something on the PC is abnormally slow or a tool stops answering, record it with the helper (`event info "..."`) and say it in your report.

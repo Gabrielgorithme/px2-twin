@@ -15,7 +15,7 @@ You own the twin's core and the things every other lane depends on.
 
 - You are the one lane whose changes can break every other lane. A change to a schema or to the engine keeps every existing simulation's results bit-identical unless the task says otherwise. Prove it with the golden tests.
 - Never edit a frozen preset. Corrected values go in a new preset with a dated name.
-- The cycle timeline contract (CORE-04) is the interface between the simulations and the 3D viewer. Publish a draft in `docs/core/cycle_contract.md` in your first session on it, and tell VIS and BAL with a request so they can build against it. Take their notes into the final version.
+- The cycle timeline contract (CORE-04) is the interface between the simulations and the 3D viewer. Publish it as v1 in `docs/core/cycle_contract.md` and submit; do not wait for the other lanes to review it. Once it is on `main`, VIS and BAL build against it and file a request for any field they miss; those become later tasks.
 - The twin's `LimitsSpec` is looser than the North Star defaults (hand force 150 N against 100 N; strain 1.2 / 1.5 % against 1.0 %). CORE-02 keeps the existing fail limits and adds the targets beside them. No existing check gets easier.
 
 ## Traps
