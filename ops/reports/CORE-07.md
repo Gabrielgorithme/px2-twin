@@ -1,5 +1,5 @@
 # CORE-07 Helper refuses commits that carry a personal identity
-Branch `task/CORE-07`, 3 commits on top of main, 2026-11-30.
+Branch `task/CORE-07`, 3 commits on top of main (code+tests, report, this fix), 2026-11-30.
 
 ## Result
 `ops/run/px2ops.py` gains `foreign_identities(cwd, range)` and `identity_fix_args(base)` (+45 lines, nothing removed).
