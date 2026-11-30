@@ -1,8 +1,8 @@
 {
  "pc": "WINDER",
- "time": "2026-11-30T22:51:58+01:00",
- "epoch": 1796075518.094671,
- "disk_free_gb": 372.0,
+ "time": "2026-11-30T23:07:04+01:00",
+ "epoch": 1796076424.0009212,
+ "disk_free_gb": 371.9,
  "loops": {
   "AUD-W": {
    "alive": true,
@@ -14,25 +14,25 @@
    "alive": true,
    "phase": "backoff",
    "task": "",
-   "heartbeat_age_s": 7
+   "heartbeat_age_s": 13
   },
   "CORE": {
    "alive": true,
    "phase": "backoff",
    "task": "",
-   "heartbeat_age_s": 12
+   "heartbeat_age_s": 17
   },
   "STR": {
    "alive": true,
    "phase": "backoff",
    "task": "",
-   "heartbeat_age_s": 9
+   "heartbeat_age_s": 15
   },
   "TRIG": {
    "alive": true,
    "phase": "backoff",
    "task": "",
-   "heartbeat_age_s": 2
+   "heartbeat_age_s": 7
   }
  },
  "note": ""
