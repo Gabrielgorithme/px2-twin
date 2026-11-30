@@ -1,0 +1,1 @@
+- 2026-12-01T00:05:30+01:00 TRIG-01 not submitted this session: break is step-independent but lattice-dependent through one-point force spikes at facet transitions of the faceted sear-trigger round (nominal mu0.30: -13.8 N at 3.51172 deg only). Fix candidates (smoothed normal / finer export / analytic arcs) listed in ops/reports/TRIG-01.wip.md on task/TRIG-01.

@@ -36,3 +36,17 @@ type C:\PX2work\main\ops\health\events.MSI.jsonl
 type C:\PX2work\main\ops\health\events.WINDER.jsonl
 type C:\PX2work\main\ops\audits\DRY-01.1.md
 ```
+
+## Addendum from Winder, 23:32: D2 and D5 run as drills on the new code
+
+Bootstrap session on Winder. Both drills were run while the lanes were on real tasks, after the usage limit reset.
+
+| # | Result | What happened |
+|---|---|---|
+| D2 Kill a lane's loop process | **Pass** | 23:29:33: `taskkill /T /F` on the STR loop (the real interpreter, PID 15332; on Winder the venv's `python.exe` is a launcher, PID 11232, which exits with it). 23:30:00: `loop started` in `logs\STR\loop.out`, 27 s later. 23:30:40: heartbeat `running`, task STR-05, state still `doing` on `task/STR-05`. No orphan session: the loop was in backoff when killed, so the orphan case fixed in `d7f4e49` was not exercised. The watchdog window's own message was not read (no access to that console from this session). |
+| D5 Kill a running `claude` session | **Pass on detection, fail on the two-minute backoff; fixed** | 23:26:28: `taskkill /T /F` on the STR session (PID 9760, on STR-05 since 23:13:53). 23:26:38: the loop logged `ended rc=1 in 765 s; error=None`, then `backing off 1800 s` instead of 120 s: the backoff counter had been left at 1800 s by the usage-limit failures and only a successful or idle iteration reset it. Fix in `loop.py` (pushed, "short backoff after a session that ran more than 5 min before failing"): an iteration that lasted more than 300 s before failing restarts the backoff at 120 s; limit failures, which end in about 15 s, still double up to 1800 s. Running loops keep the old code until their next restart; STR has it since 23:30. Not shown: the new session reading the wip note, since D2 restarted the loop four minutes later and the session that followed is still running. |
+| D4 Network off for five minutes | **Not run** | Needs Gabriel at the PC: this session would lose its own connection. |
+
+Also observed on Winder:
+- BAL's loop is absent since about 23:07 and VIS's since 21:33. Both follow from `pcs.json` (supervisor ticks `a717c85` and `1d26be1`), not from a fault: the watchdog stops loops that are no longer listed. Their last heartbeat files remain in `C:\PX2work\run`, so `ensure_loops.py status` still prints them, with a growing age.
+- The watchdog on Winder was started from `OneDrive\PX2\Ops\run\start_night.bat`, not from `C:\PX2work\main\ops\run\`. Both run the same `ensure_loops.py` in `C:\PX2work\main`.
