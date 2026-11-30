@@ -344,6 +344,29 @@ def c_bump(a):
     print("ok")
 
 
+NOREPLY = "@users.noreply.github.com"
+
+
+def foreign_identities(cwd: str, rng: str) -> list[str]:
+    """Commits in rng whose author or committer e-mail does not end in NOREPLY (the repository is public).
+    Each entry names the commit and the field only, never the address, so it can go into a state note."""
+    out = git(["log", "--format=%H%x00%ae%x00%ce", rng, "--"], cwd=cwd).stdout
+    bad = []
+    for line in out.splitlines():
+        sha, ae, ce = (line.split("\x00") + ["", ""])[:3]
+        fields = [n for n, e in (("author", ae), ("committer", ce)) if not e.strip().lower().endswith(NOREPLY)]
+        if fields:
+            bad.append(f"{sha[:10]} ({' and '.join(fields)})")
+    return bad
+
+
+def identity_fix_args(base: str) -> list[str]:
+    """The git command that rewrites every commit after base under this PC's noreply identity, keeping content."""
+    who = f"px2-{pc_name().lower()}"
+    return ["git", "-c", f"user.name={who}", "-c", f"user.email={who}{NOREPLY}", "rebase", "-r", "--force-rebase",
+            "--exec", "git commit --amend --no-edit --reset-author", base]
+
+
 def c_submit(a):
     """Run from the lane clone, on branch task/<ID>, with everything committed."""
     cwd = os.getcwd()
@@ -355,6 +378,19 @@ def c_submit(a):
     rep = os.path.join(cwd, "ops", "reports", a.task + ".md")
     if not os.path.exists(rep) or os.path.getsize(rep) < 200:
         raise OpsError(f"missing or empty report ops/reports/{a.task}.md on this branch")
+    git(["fetch", "origin", "main"], cwd=cwd, check=False)
+    bad = foreign_identities(cwd, "origin/main..HEAD")
+    if bad:
+        who = f"px2-{pc_name().lower()}"
+        base = git(["merge-base", "origin/main", "HEAD"], cwd=cwd).stdout.strip()
+        fix = " ".join(f'"{x}"' if " " in x else x for x in identity_fix_args(base))
+        raise OpsError(
+            f"nothing pushed: {len(bad)} commit(s) in origin/main..HEAD carry an e-mail outside {NOREPLY} "
+            f"(public repository):\n  " + "\n  ".join(bad) + "\nFix, in this clone:\n"
+            f"  git config user.name {who}\n  git config user.email {who}{NOREPLY}\n  {fix}\n"
+            f"  git log origin/main..HEAD --format=\"%ae %ce\"   (every line must end in {NOREPLY})\n"
+            f"  git push --force-with-lease origin HEAD:refs/heads/task/{a.task}   (only if the branch was pushed before)\n"
+            f"then submit again. Do not write the old address anywhere.")
     git(["push", "origin", f"HEAD:refs/heads/task/{a.task}"], cwd=cwd)
     sha = git(["rev-parse", "HEAD"], cwd=cwd).stdout.strip()
     new = "needs_audit" if task_def(a.task)["needs_audit"] else "audited"
@@ -559,6 +595,15 @@ def c_merge_audited(a):
                 git(["fetch", "origin"], cwd=d)
                 git(["checkout", "-B", "main", "origin/main"], cwd=d)
                 git(["reset", "--hard", "origin/main"], cwd=d)
+                try:
+                    bad = foreign_identities(d, f"origin/main..{sha}")
+                except OpsError:
+                    outcome = ("rework", f"commit {sha[:10]} not found on origin: push the branch and resubmit")
+                    break
+                if bad:
+                    outcome = ("rework", f"not merged: commit(s) with an e-mail outside {NOREPLY}: {', '.join(bad[:5])}. "
+                                         "Rewrite them under the px2-<pc> identity (submit prints how) and resubmit")
+                    break
                 m = git(["merge", "--no-ff", "--no-edit", "-m", f"merge {tid} (audited)", sha], cwd=d, check=False)
                 if m.returncode != 0:
                     git(["merge", "--abort"], cwd=d, check=False)
