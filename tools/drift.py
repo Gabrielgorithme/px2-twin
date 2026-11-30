@@ -10,6 +10,7 @@ not be read (status `unread`); 2 usage error, missing or unparsable snapshot fil
 3 a file in data/cad_snapshots/ is not classified in KNOWN_SNAPSHOTS, i.e. a CAD pass this version
 has not seen (use --allow-stale to run anyway).
 With --strict, rows whose CAD value is still pending also give exit 1.
+A match printed as MATCH-DOC rests on a value quoted from a document, not on a snapshot read.
 Logic and the field map live in px2_twin/core/drift.py.
 """
 
@@ -30,10 +31,15 @@ ORDER = {"unread": 0, "drift": 1, "explained": 2, "pending": 3, "info": 4, "matc
 
 def _fmt(v) -> str:
     if isinstance(v, float):
-        return f"{v:g}"
+        return f"{v:.8g}"
     if isinstance(v, (list, tuple)):
         return "(" + ", ".join(_fmt(x) for x in v) + ")"
     return str(v)
+
+
+def _quoted_only(r) -> bool:
+    """A match whose CAD side is only a quoted document value (no snapshot read behind it)."""
+    return r.status == "match" and r.kind == "document"
 
 
 def run(argv: list[str] | None = None) -> int:
@@ -81,7 +87,8 @@ def run(argv: list[str] | None = None) -> int:
                 continue
             unit = f" {r.unit}" if r.unit else ""
             d = f"  delta {_fmt(r.delta)}" if r.delta not in (None, 0, 0.0) and r.status != "match" else ""
-            print(f"[{r.status.upper():9s}] {r.field:44s} twin {_fmt(r.twin)} | CAD {_fmt(r.cad)}{unit}{d}")
+            tag = "MATCH-DOC" if _quoted_only(r) else r.status.upper()
+            print(f"[{tag:9s}] {r.field:44s} twin {_fmt(r.twin)} | CAD {_fmt(r.cad)}{unit}{d}")
             if r.status != "match" or not args.quiet:
                 print(f"{'':12s}source ({r.kind or '-'}): {r.source}")
             if r.note and r.status != "match":
@@ -89,7 +96,10 @@ def run(argv: list[str] | None = None) -> int:
         bad = counts.get("drift", 0) + counts.get("unread", 0) + (counts.get("pending", 0) if args.strict else 0)
         if bad:
             worst = 1
-        report["presets"][name] = {"counts": counts, "rows": [r.__dict__ for r in rows]}
+        quoted = sorted(r.field for r in rows if _quoted_only(r))
+        print(f"{len(quoted)} of the {counts.get('match', 0)} match rows are MATCH-DOC: the CAD side is a value quoted from a document, "
+              "not read from a snapshot, so these rows cannot turn red after a CAD pass until a snapshot exports the value.")
+        report["presets"][name] = {"counts": counts, "match_on_document_only": quoted, "rows": [r.__dict__ for r in rows]}
     if args.json_out:
         Path(args.json_out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.json_out).write_text(json.dumps(report, indent=1, default=str), encoding="utf-8")

@@ -18,6 +18,7 @@ from px2_twin.core.drift import (
     KNOWN_SNAPSHOTS,
     LATCH_FACES_FILE,
     POSITIONS_FILE,
+    SLOT_PLATES,
     _READERS,
     Cad,
     compare,
@@ -98,6 +99,7 @@ def test_asbuilt_differs_from_frozen_only_where_the_cad_says():
     assert changed == {
         "lever.crank_radius_mm", "lever.midarm_length_mm", "lever.grip_radius_mm", "plates_sliders.t_midarm_mm",
         "stow.cad_lever_tip_x_B", "stow.cad_lever_top_z_B", "latch.nut_thickness_mm", "latch.bolt_groove_width_mm",
+        "latch.bolt_nock_tang_width_mm",  # not a CAD value: the 2.5 mm flat tang of CAD_CHANGES sec. 10, bounded by the CAD groove
     }
     assert a["latch"]["nut_pivot_B"] == [-185.99, 17.0] or tuple(a["latch"]["nut_pivot_B"]) == (-185.99, 17.0)
 
@@ -158,7 +160,8 @@ def test_cad00_cross_checks_agree_with_envelope(readings):
     xs = {k: r for k, r in rows.items() if k.startswith("cad_crosscheck:")}
     assert set(xs) == {"cad_crosscheck:crank_R", "cad_crosscheck:midarm_L", "cad_crosscheck:alpha_stow",
                        "cad_crosscheck:rear_pin_stow_x", "cad_crosscheck:lever_pivot", "cad_crosscheck:front_curve_R",
-                       "cad_crosscheck:front_curve_arc", "cad_crosscheck:carriage_dx"}
+                       "cad_crosscheck:front_curve_arc", "cad_crosscheck:carriage_dx", "cad_crosscheck:closer_rod_C",
+                       } | {f"cad_crosscheck:slots:{pl}" for pl in SLOT_PLATES[1:]}
     assert all(r.status == "match" for r in xs.values()), {k: (r.twin, r.cad) for k, r in xs.items()}
     # an injected disagreement between the two CAD reads is reported
     bad = copy.deepcopy(readings)
@@ -217,11 +220,18 @@ def _move(seg, dx=0.0, dz=0.0):
         seg["pts"] = [[q[0] + dx, q[1] + dz] for q in seg["pts"]]
 
 
-def _slot(env, which):
-    """Slot openings of the +y mid plate: the rear slot is the plain stadium (2 walls + 2 round ends), the front slot the other."""
-    out = [lp for lp in _loops(env, "SliderBody_MidPlateV2-1") if not lp["outer"] and len(lp["segments"]) > 1
-           and (len(lp["segments"]) == 4) == (which == "rear")]
-    assert len(out) == 2  # one per side face of the plate
+def _slot(env, which, plate="SliderBody_MidPlateV2-1"):
+    """Slot openings of a body plate: the rear slot is the opening around the rear pin, the front slot the one around the front pin."""
+    probe = (-100.0, 6.0) if which == "rear" else (-100.0, 17.0)  # a point inside the straight run of each slot
+
+    def holds(lp):
+        zs = [q[1] for s in lp["segments"] for q in (s.get("pts") or [s.get("p0"), s.get("p1")]) if q]
+        xs = [q[0] for s in lp["segments"] for q in (s.get("pts") or [s.get("p0"), s.get("p1")]) if q]
+        return min(xs) < probe[0] < max(xs) and min(zs) < probe[1] < max(zs) and max(zs) - min(zs) < 30 and (
+            (max(zs) < 12) == (which == "rear"))
+
+    out = [lp for lp in _loops(env, plate) if not lp["outer"] and len(lp["segments"]) > 1 and holds(lp)]
+    assert len(out) == 2, (plate, which, len(out))  # one per side face of the plate
     return out
 
 
@@ -333,7 +343,7 @@ def m_midarm_thicker(env, lf, pos):  # +y midarm plate at the rear pin 2.5 -> 3.
                 f["level_mm"] = 3.5
 
 
-def m_dowel(env, lf, pos):  # crank pin dowel shank 3.0 -> 3.5
+def m_dowel(env, lf, pos):  # crank pin dowel shank 3.0 -> 3.5 (not a carriage pin)
     for s in _segs(env, "3x27 Dowel-1"):
         if s["type"] == "circle" and abs(s["r"] - 1.5) < 1e-6:
             s["r"] = 1.75
@@ -376,6 +386,133 @@ def m_nut_extra_face(env, lf, pos):
     lf["parts"]["NutV2-1"].append({"y": 0.0, "ny": 1, "tris": []})
 
 
+# ---- audit CORE-01.2: CAD-00 components, the other three slot plates, the rear slot end, micrometre sizes ----
+
+def _comps(pos):
+    return pos["load_saved_pose"]["components"]
+
+
+CLOSER_RODS = ("A. Slider-1/3x7.5 Dowel-1", "A. Slider-1/3x7.5 Dowel-2")
+
+
+def m_closer_rod_moved(env, lf, pos):  # both stubs 1 mm along the carriage x axis (C x 5.32 -> 6.32)
+    S, F = pos["load_saved_pose"]["rear_pin_B_xz"], pos["load_saved_pose"]["front_pin_B_xz"]
+    tilt = math.atan2(F[1] - S[1], F[0] - S[0]) - math.atan2(11.0, 20.0)
+    for k in CLOSER_RODS:
+        _comps(pos)[k]["T_mm"][0] += math.cos(tilt)
+        _comps(pos)[k]["T_mm"][2] += math.sin(tilt)
+
+
+def m_closer_rod_suppressed(env, lf, pos):
+    for k in CLOSER_RODS:
+        _comps(pos)[k]["suppressed"] = True
+
+
+def m_closer_rod_deleted(env, lf, pos):
+    for k in CLOSER_RODS:
+        del _comps(pos)[k]
+
+
+def m_closer_rod_one_left(env, lf, pos):
+    _comps(pos)[CLOSER_RODS[1]]["suppressed"] = True
+
+
+def m_limb_removed(env, lf, pos):  # the auditor's edit: one limb gone from CAD-00 and from the envelope list
+    del _comps(pos)["A. Riser-1/25mm Limb-4"]
+    env["limbs_in_box"] = [x for x in env["limbs_in_box"] if not x["instance"].endswith("25mm Limb-4")]
+
+
+def m_limb_suppressed(env, lf, pos):
+    _comps(pos)["A. Riser-1/25mm Limb-1"]["suppressed"] = True
+
+
+def m_carriage_plate_shifted(env, lf, pos):  # the auditor's edit: PlateSliderV3-4 0.4 mm in y
+    _comps(pos)["A. Slider-1/PlateSliderV3-4"]["T_mm"][1] += 0.4
+
+
+def m_carriage_pin_part_thicker(env, lf, pos):  # the 3x33 Dowel part file (carriage pins) 3.0 -> 3.5
+    for s in _segs(env, "3x33 Dowel-1"):
+        if s["type"] == "circle" and abs(s["r"] - 1.5) < 1e-6:
+            s["r"] = 1.75
+
+
+def m_rear_pin_other_part(env, lf, pos):  # the rear pin becomes a part the envelope has no geometry of
+    _comps(pos)["A. Slider-1/3x33 Dowel-2"]["file"] = "Fasteners\\4mm\\4x33 Dowel.SLDPRT"
+
+
+def m_front_pin_gone(env, lf, pos):
+    del _comps(pos)["A. Slider-1/3x33 Dowel-1"]
+
+
+def m_midarm_bore_small(env, lf, pos):  # midarm rear bore 3.1 -> 2.8: the 3 mm pin no longer passes
+    for s in _segs(env, "PlateMidarmV2-2"):
+        if s["type"] == "circle" and math.dist(s["c"], REAR_PIN) < 0.05:
+            s["r"] = 1.4
+
+
+def m_out_front_slot_higher(env, lf, pos):  # the auditor's edits on the +y out plate
+    for lp in _slot(env, "front", "SliderBody_OutPlateV2-1"):
+        for s in lp["segments"]:
+            _move(s, dz=1.0)
+
+
+def _widen(lp, mid_z, dw):
+    for s in lp["segments"]:
+        if s["type"] == "arc":
+            s["r"] += dw / 2
+        for k in ("p0", "p1"):
+            s[k][1] += dw / 2 if s[k][1] > mid_z else -dw / 2
+
+
+def m_out_rear_slot_wider(env, lf, pos):  # 4.2 -> 4.6
+    for lp in _slot(env, "rear", "SliderBody_OutPlateV2-1"):
+        _widen(lp, 6.0, 0.4)
+
+
+def m_out_curve_R18(env, lf, pos):  # inner wall R 14.9 -> 15.9 on the out plate only
+    for s in _segs(env, "SliderBody_OutPlateV2-1"):
+        if s["type"] == "arc" and math.dist(s["c"], C0) < 0.05 and s["r"] < 16.0:
+            s["r"] += 1.0
+
+
+def m_mirror_mid_rear_slot_higher(env, lf, pos):  # z 6 -> 7 on the -y mid plate
+    for lp in _slot(env, "rear", "MirrorSliderBody_MidPlateV2-2"):
+        for s in lp["segments"]:
+            _move(s, dz=1.0)
+
+
+def m_mirror_out_slot_gone(env, lf, pos):
+    gone = [id(lp) for lp in _slot(env, "rear", "MirrorSliderBody_OutPlateV2-2")]
+    for p in _parts(env, "MirrorSliderBody_OutPlateV2-2"):
+        for f in p["side_faces_B"]:
+            f["loops"] = [lp for lp in f["loops"] if id(lp) not in gone]
+
+
+def m_rear_slot_shorter(env, lf, pos):  # the auditor's edit: rear round end centre x -184.97 -> -180.0 (+y mid plate)
+    for lp in _slot(env, "rear"):
+        for s in lp["segments"]:
+            for k in ("p0", "p1", "pm", "c"):
+                if s.get(k) is not None and s[k][0] < -180.0:
+                    s[k][0] += 4.969735
+
+
+def m_rear_slot_4_microns(env, lf, pos):  # 4.2 -> 4.204, walls and round ends together
+    for lp in _slot(env, "rear"):
+        _widen(lp, 6.0, 0.004)
+
+
+def m_outer_wall_small(env, lf, pos):  # the auditor's edit: outer wall R 19.166048 -> 19.157 (clearance 0.050 -> 0.041)
+    for s in _segs(env, "SliderBody_MidPlateV2-1"):
+        if s["type"] == "arc" and math.dist(s["c"], C0) < 0.05 and s["r"] > 16.0:
+            s["r"] = 19.157
+
+
+def m_inner_wall_5_microns(env, lf, pos):  # inner wall R 14.9 -> 14.905 (Rc 17.0 -> 17.005)
+    for s in _segs(env, "SliderBody_MidPlateV2-1"):
+        if s["type"] == "arc" and math.dist(s["c"], C0) < 0.05 and s["r"] < 16.0:
+            s["r"] += 0.005
+
+
 # (reader exercised, edit, row that must report it, its status, the CAD value it must show or None)
 CASES = [
     ("_read_dims", m_crank_dim, "lever.crank_radius_mm", "drift", 87.0),
@@ -397,14 +534,37 @@ CASES = [
     ("_read_liners", m_liner_missing, "derived:plate_y_band_in_liner_gap", "unread", None),
     ("_read_midarm", m_midarm_bore_shift, "carriage.qz", "drift", 1.5),
     ("_read_midarm", m_midarm_thicker, "plates_sliders.t_midarm_mm", "drift", 3.0),
-    ("_read_crank_pin", m_dowel, "plates_sliders.dowel_d_mm", "drift", 3.5),
+    ("_read_crank_pin", m_dowel, "derived:crank_pin_dowel_d", "drift", 3.5),
     ("_read_crank_pin", m_crank_bore, "derived:crank_pin_bore_d", "drift", 4.0),
-    ("_read_crank_pin", m_dowel_missing, "plates_sliders.dowel_d_mm", "unread", None),
+    ("_read_crank_pin", m_dowel_missing, "derived:crank_pin_dowel_d", "unread", None),
     ("_read_lever", m_lever_longer, "stow.cad_lever_tip_x_B", "drift", -2.042),
     ("_read_posts", m_post, "limbs_strings.secondary_post_B", "drift", (-188.187, 28.1769)),
     ("_read_nut", m_nut_thicker, "latch.nut_thickness_mm", "drift", 7.0),
     ("_read_nut", m_nut_groove, "latch.bolt_groove_width_mm", "drift", 4.0),
     ("_read_nut", m_nut_extra_face, "latch.bolt_groove_width_mm", "unread", None),
+    # ---- audit CORE-01.2 ----
+    ("_read_closer_rod", m_closer_rod_moved, "carriage.closer_rod_C", "drift", (6.3225, 11.0)),
+    ("_read_closer_rod", m_closer_rod_suppressed, "carriage.has_closer_rod", "drift", False),
+    ("_read_closer_rod", m_closer_rod_deleted, "carriage.has_closer_rod", "drift", False),
+    ("_read_closer_rod", m_closer_rod_deleted, "carriage.closer_rod_C", "unread", None),
+    ("_read_closer_rod", m_closer_rod_one_left, "carriage.has_closer_rod", "unread", None),
+    ("_read_limbs", m_limb_removed, "derived:limbs_per_cam_neg", "drift", 1),
+    ("_read_limbs", m_limb_suppressed, "limbs_strings.limbs_per_cam", "drift", 1),
+    ("_read_carriage_plate", m_carriage_plate_shifted, "derived:carriage_plate_top_y", "drift", 10.4),
+    ("_read_carriage_pins", m_carriage_pin_part_thicker, "plates_sliders.dowel_d_mm", "drift", 3.5),
+    ("_read_carriage_pins", m_carriage_pin_part_thicker, "derived:front_pin_dowel_d", "drift", 3.5),
+    ("_read_carriage_pins", m_rear_pin_other_part, "plates_sliders.dowel_d_mm", "unread", None),
+    ("_read_carriage_pins", m_front_pin_gone, "derived:front_pin_dowel_d", "unread", None),
+    ("_read_midarm", m_midarm_bore_small, "derived:rear_pin_fits_midarm_bore", "drift", 2.8),
+    ("_read_slot_plates", m_out_front_slot_higher, "cad_crosscheck:slots:SliderBody_OutPlateV2-1", "drift", None),
+    ("_read_slot_plates", m_out_rear_slot_wider, "cad_crosscheck:slots:SliderBody_OutPlateV2-1", "drift", None),
+    ("_read_slot_plates", m_out_curve_R18, "cad_crosscheck:slots:SliderBody_OutPlateV2-1", "drift", None),
+    ("_read_slot_plates", m_mirror_mid_rear_slot_higher, "cad_crosscheck:slots:MirrorSliderBody_MidPlateV2-2", "drift", None),
+    ("_read_slot_plates", m_mirror_out_slot_gone, "cad_crosscheck:slots:MirrorSliderBody_OutPlateV2-2", "unread", None),
+    ("_read_rear_slot", m_rear_slot_shorter, "derived:rear_stop_within_rear_slot", "drift", -180.0),
+    ("_read_rear_slot", m_rear_slot_4_microns, "plates_sliders.slot_width_mm", "drift", 4.204),
+    ("_read_front_slot", m_outer_wall_small, "derived:front_curve_outer_wall_R", "drift", 19.157),
+    ("_read_front_slot", m_inner_wall_5_microns, "stow.Rc_mm", "drift", 17.005),
 ]
 
 
@@ -464,7 +624,7 @@ def test_cli_reports_unreadable_cad_without_a_traceback(tmp_path, capsys):
     sdir, _ = _mutated_rows(tmp_path, m_symmetric, m_rear_slot_gone, m_dowel_missing, m_nut_extra_face, m_liner_missing)
     assert drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30", "--quiet"]) == 1
     out = capsys.readouterr().out
-    for field in ("carriage.zR", "plates_sliders.slot_width_mm", "plates_sliders.dowel_d_mm", "latch.bolt_groove_width_mm"):
+    for field in ("carriage.zR", "plates_sliders.slot_width_mm", "derived:crank_pin_dowel_d", "latch.bolt_groove_width_mm"):
         assert f"[UNREAD   ] {field}" in out, field
     assert "unread CAD value" in out
 
@@ -512,3 +672,62 @@ def test_cad_materials_are_pending(readings):
     """Audit CORE-01.1 finding 5: the CAD assigns materials; not read yet means pending, which --strict sees."""
     rows = _rows("asbuilt_2026_11_30", readings)
     assert rows["latch.nut_material_name"].status == rows["latch.sear_material_name"].status == "pending"
+
+
+def test_only_the_edited_plate_or_pin_is_blamed(tmp_path):
+    """Audit CORE-01.2 findings 2 and 3: a change on one plate or one pin must not be reported on another."""
+    _sdir, rows = _mutated_rows(tmp_path, m_symmetric, m_out_curve_R18)
+    assert _fails(rows) == {"cad_crosscheck:slots:SliderBody_OutPlateV2-1"}, _fails(rows)
+    assert rows["stow.Rc_mm"].status == "match"  # the +y mid plate, which the field row reads, did not change
+    r = rows["cad_crosscheck:slots:SliderBody_OutPlateV2-1"]
+    assert r.delta[8] == -1.0 and all(v == 0 for i, v in enumerate(r.delta) if i != 8), r.delta  # inner wall R only
+
+
+def test_crank_pin_change_is_not_blamed_on_the_carriage_pins(tmp_path):
+    _sdir, rows = _mutated_rows(tmp_path, m_symmetric, m_dowel)
+    assert rows["plates_sliders.dowel_d_mm"].status == "match" and rows["derived:front_pin_dowel_d"].status == "match"
+    assert _fails(rows) == {"derived:crank_pin_dowel_d"}, _fails(rows)
+    # and the source of the field row says which component it is and where the diameter was read
+    src = rows["plates_sliders.dowel_d_mm"].source
+    assert "A. Slider-1/3x33 Dowel-2" in src and "rear pin axis" in src and "same part file and configuration" in src
+
+
+def test_closer_rod_comes_from_the_cad_components(readings):
+    """Audit CORE-01.2 finding 1: C(5.32, 11) and True were typed constants."""
+    rows = _rows("asbuilt_2026_11_30", readings)
+    for f in ("carriage.closer_rod_C", "carriage.has_closer_rod", "limbs_strings.limbs_per_cam"):
+        assert rows[f].kind == "snapshot" and "components" in rows[f].source, rows[f]
+    assert all(abs(a - b) < 1e-3 for a, b in zip(rows["carriage.closer_rod_C"].cad, (5.3225, 11.0)))
+
+
+def test_rear_stop_is_labelled_as_quoted_and_bounded_by_the_slot(readings):
+    """Audit CORE-01.2 finding 4."""
+    rows = _rows("asbuilt_2026_11_30", readings)
+    assert rows["carriage.rear_stop_x_B"].kind == "document"
+    b = rows["derived:rear_stop_within_rear_slot"]
+    assert b.status == "match" and b.kind == "snapshot" and abs(b.cad - (-184.9697)) < 1e-3
+    # a twin rear stop behind the end of the CAD slot is reported
+    assert _rows("asbuilt_2026_11_30", readings, **{"carriage.rear_stop_x_B": -185.5})["derived:rear_stop_within_rear_slot"].status == "drift"
+
+
+def test_size_rows_see_a_few_micrometres(readings):
+    """Audit CORE-01.2 finding 5: the 0.05 mm wall clearance must not hide inside the tolerance."""
+    for field, override in (("derived:front_curve_outer_wall_R", {"plates_sliders.slot_wall_clearance_mm": 0.041}),
+                            ("plates_sliders.slot_width_mm", {"plates_sliders.slot_width_mm": 4.195}),
+                            ("stow.Rc_mm", {"stow.Rc_mm": 17.004}),
+                            ("plates_sliders.dowel_d_mm", {"plates_sliders.dowel_d_mm": 2.995})):
+        assert _rows("asbuilt_2026_11_30", readings, **override)[field].status == "drift", field
+
+
+def test_nock_tang_must_enter_the_cad_groove(readings):
+    assert _rows("asbuilt_2026_11_30", readings)["derived:nock_tang_fits_groove"].status == "match"
+    assert _rows("frozen_2026_11_29", readings)["derived:nock_tang_fits_groove"].status == "drift"  # 6.0 tang, 3.0 CAD groove
+
+
+def test_quoted_matches_are_tagged_in_the_cli(tmp_path, capsys):
+    sdir = _known_copy(tmp_path)
+    drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30"])
+    out = capsys.readouterr().out
+    assert "[MATCH-DOC] plates_sliders.slider_flat_mm" in out and "[MATCH-DOC] carriage.rear_stop_x_B" in out
+    assert "[MATCH    ] carriage.closer_rod_C" in out and "[MATCH    ] plates_sliders.dowel_d_mm" in out
+    assert "match rows are MATCH-DOC" in out

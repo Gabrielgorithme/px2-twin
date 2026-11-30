@@ -1,6 +1,6 @@
 {
   "name": "asbuilt_2026_11_30",
-  "description": "frozen_2026_11_29 with the CAD as built on 2026-11-30 (CORE-01 drift detector). Changed, each read from the CAD (simulated from CAD geometry, not measured): crank 85.0 -> 86.4 (D6@Sketch1@PlateArm), midarm 126.75 -> 125.4 (D14@Sketch1@PlateMidarmV2), midarm plate at the rear pin 3.0 -> 2.5 mm, stowed CAD lever tip x 1.9 -> -3.042 and top z -0.65 -> -1.743 (note only), nut thickness legacy 6.5 -> 6.8, bolt groove 6.0 -> 3.0. Assumed, not read from the CAD: grip radius 228.96 -> 227.46. The old grip point B(-1.24, -5.86) is off the lever since Cut-StowClearance, the CAD defines no grip point, so the value is the farthest PlateArm point from the pivot: an upper bound on the arm, hence a lower bound on the hand force. Kept from frozen_2026_11_29 although the CAD changed the sliders (CAD_CHANGES sec. 4) and no source gives the new values: out_bore_outer_y_mm 14.5, mid_bore_inner_y_mm 4.5 (both feed slider_beam). Kept on purpose: nut pivot z 17.0 (sim) vs CAD 16.0, open item CAD-02; 20 mm limbs, E 35 GPa assumed, primary +20 mm (Gabriel's decisions, CAD not yet updated). Not representable: the CAD midarm pair sits at y -2.0..3.0 (offset +0.5), the twin mirrors it about y 0. Sources: data/cad_snapshots/2026-11-30_*.json and CAD_CHANGES_2026-11-29.md; run python -m tools.drift --preset asbuilt_2026_11_30.",
+  "description": "frozen_2026_11_29 with the CAD as built on 2026-11-30 (CORE-01 drift detector). Changed, each read from the CAD (simulated from CAD geometry, not measured): crank 85.0 -> 86.4 (D6@Sketch1@PlateArm), midarm 126.75 -> 125.4 (D14@Sketch1@PlateMidarmV2), midarm plate at the rear pin 3.0 -> 2.5 mm, stowed CAD lever tip x 1.9 -> -3.042 and top z -0.65 -> -1.743 (note only), nut thickness legacy 6.5 -> 6.8, bolt groove 6.0 -> 3.0. Not in the CAD (there is no bolt part), taken from the decision recorded in CAD_CHANGES sec. 10: bolt nock tang 6.0 -> 2.5 (flat tang, must enter the 3.0 groove; no simulation reads it). Assumed, not read from the CAD: grip radius 228.96 -> 227.46. The old grip point B(-1.24, -5.86) is off the lever since Cut-StowClearance, the CAD defines no grip point, so the value is the farthest PlateArm point from the pivot: an upper bound on the arm, hence a lower bound on the hand force. Kept from frozen_2026_11_29 although the CAD changed the sliders (CAD_CHANGES sec. 4) and no source gives the new values: out_bore_outer_y_mm 14.5, mid_bore_inner_y_mm 4.5 (both feed slider_beam). Kept on purpose: nut pivot z 17.0 (sim) vs CAD 16.0, open item CAD-02; 20 mm limbs, E 35 GPa assumed, primary +20 mm (Gabriel's decisions, CAD not yet updated). Not representable: the CAD midarm pair sits at y -2.0..3.0 (offset +0.5), the twin mirrors it about y 0. Sources: data/cad_snapshots/2026-11-30_*.json and CAD_CHANGES_2026-11-29.md; run python -m tools.drift --preset asbuilt_2026_11_30.",
   "limbs_strings": {
     "limb_width_mm": 20.0,
     "limb_thickness_mm": 5.0,
@@ -99,7 +99,7 @@
     "nut_thickness_mm": 6.8,
     "profile_spec_file": null,
     "bolt_groove_width_mm": 3.0,
-    "bolt_nock_tang_width_mm": 6.0,
+    "bolt_nock_tang_width_mm": 2.5,
     "bolt_groove_floor_z_B": 22.5,
     "nut_yield_MPa": 503.0,
     "nut_material_name": "7075-T6",
