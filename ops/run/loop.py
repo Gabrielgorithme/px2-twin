@@ -168,7 +168,16 @@ def ensure_clone(name: str) -> str:
         os.makedirs(os.path.dirname(d), exist_ok=True)
         url = g(["remote", "get-url", "origin"], MAIN).stdout.strip()
         g(["clone", url, d], ROOT)
+    set_identity(d)
     return d
+
+
+def set_identity(d: str) -> None:
+    """Give the clone its own committer identity. These PCs have no global git identity, and a session's plain
+    `git commit`, `git merge` or `git pull --rebase` fails without one."""
+    who = f"px2-{ops.pc_name().lower()}"
+    g(["config", "user.name", who], d, check=False)
+    g(["config", "user.email", who + "@users.noreply.github.com"], d, check=False)
 
 
 def stash_if_dirty(d: str, name: str) -> None:
@@ -396,6 +405,7 @@ def main() -> None:
     fn = {"lane": lane_iter, "auditor": auditor_iter, "supervisor": supervisor_iter}[d["role"]]
     backoff = 0
     log(name, f"loop started, role {d['role']}, pc {ops.pc_name()}, root {ROOT}")
+    set_identity(MAIN)
     while not stop_requested():
         hb(name, "sync")
         r = helper("sync")
