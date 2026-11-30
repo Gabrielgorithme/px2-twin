@@ -255,14 +255,13 @@ def _read_pivots(c, put, R):
         put(key, tuple(float(v) for v in lm[key]["cad_world_xz"]), "mm", f"{E_SRC} frame.landmarks.{key} ({what})")
 
 
-@_reader("rear_stop_x", "stow_x", "stow_x_saved", "alpha_rear_stop", "alpha_stow")
+@_reader("rear_stop_x", "stow_x_saved", "alpha_rear_stop", "alpha_stow")
 def _read_linkage(c, put, R):
     lk = c["env"]["linkage"]
-    # These two are not CAD reads: the export tool was given them as inputs and wrote them back (kind=document).
-    quoted = (f"an input of the export, echoed in {E_SRC} linkage.{{}} ({DOC_TOOLING}); same number as {DOC_CHANGES} sec. 2 "
-              "(PinPaths rear line z 6, x -183.52 -> -19.18). No snapshot re-reads the PinPaths sketch")
-    put("rear_stop_x", float(lk["rear_pin_x_rear_stop_B"]), "mm", quoted.format("rear_pin_x_rear_stop_B"), kind="document")
-    put("stow_x", float(lk["rear_pin_x_stow_B"]), "mm", quoted.format("rear_pin_x_stow_B"), kind="document")
+    # Not a CAD read: the export tool was given this number as an input and wrote it back (kind=document).
+    put("rear_stop_x", float(lk["rear_pin_x_rear_stop_B"]), "mm",
+        f"an input of the export, echoed in {E_SRC} linkage.rear_pin_x_rear_stop_B ({DOC_TOOLING}); same number as {DOC_CHANGES} sec. 2 "
+        "(PinPaths rear line z 6, x -183.52 -> -19.18). No snapshot re-reads the PinPaths sketch", kind="document")
     put("stow_x_saved", float(lk["validation_vs_saved_assembly"]["cad_slider_pin_B"][0]), "mm",
         f"{E_SRC} linkage.validation_vs_saved_assembly.cad_slider_pin_B (saved Load pose)")
     put("alpha_rear_stop", float(lk["alpha_deg_rear_stop"]), "deg",
@@ -287,7 +286,19 @@ def _read_positions(c, put, R):
         f"{Q_SRC}: |front_pin_B_xz - rear_pin_B_xz| (rigid carriage, any pose)")
 
 
-@_reader("mid_inner_y", "mid_outer_y", "out_inner_y", "out_outer_y", "plates_top_z")
+@_reader("crank_margin_cad")
+def _read_crank_margin(c, put, R):
+    """Crank margin at stow from the CAD itself: R + L - |rear pin (saved pose) - lever pivot|."""
+    need = ("crank_R", "midarm_L", "lever_pivot")
+    miss = [k for k in need if k not in R]
+    if miss:
+        raise ValueError(f"needs the readings {miss}")
+    S, P = _rear_pin_saved(c), R["lever_pivot"].value
+    put("crank_margin_cad", round(R["crank_R"].value + R["midarm_L"].value - math.dist(S, P), 4), "mm",
+        f"{E_SRC}: source_dims crank_R + midarm_L - |cad_slider_pin_B {tuple(S)} - lever pivot bore {P}| (saved Load pose = stow)")
+
+
+@_reader("mid_inner_y", "mid_outer_y", "out_inner_y", "out_outer_y", "plates_top_z", "body_plates_y", "body_plates_y_mirror")
 def _read_plate_levels(c, put, R):
     mid, out = _part(c["env"], MID_PLATE), _part(c["env"], OUT_PLATE)
     put("mid_inner_y", float(mid["y_range_B"][0]), "mm", f"{E_SRC} {MID_PLATE} y_range_B[0] (inner side face)")
@@ -295,6 +306,11 @@ def _read_plate_levels(c, put, R):
     put("out_inner_y", float(out["y_range_B"][0]), "mm", f"{E_SRC} {OUT_PLATE} y_range_B[0]")
     put("out_outer_y", float(out["y_range_B"][1]), "mm", f"{E_SRC} {OUT_PLATE} y_range_B[1]")
     put("plates_top_z", float(mid["bbox_B"]["z"][1]), "mm", f"{E_SRC} {MID_PLATE} bbox_B.z max")
+    put("body_plates_y", tuple(float(v) for v in (*mid["y_range_B"], *out["y_range_B"])), "mm",
+        f"{E_SRC} {MID_PLATE} and {OUT_PLATE} y_range_B (mid inner, mid outer, out inner, out outer)")
+    mm, mo = _part(c["env"], SLOT_PLATES[2]), _part(c["env"], SLOT_PLATES[3])
+    put("body_plates_y_mirror", tuple(-float(v) for v in (mm["y_range_B"][1], mm["y_range_B"][0], mo["y_range_B"][1], mo["y_range_B"][0])), "mm",
+        f"{E_SRC} {SLOT_PLATES[2]} and {SLOT_PLATES[3]} y_range_B, mirrored about y = 0 (mid inner, mid outer, out inner, out outer)")
 
 
 def _rear_pin_saved(c) -> list[float]:
@@ -414,7 +430,7 @@ def _read_front_pin_path(c, put, R):
         "the saved pose is the stow end")
 
 
-@_reader("carriage_gap")
+@_reader("carriage_gap", "carriage_gap_mirror")
 def _read_liners(c, put, R):
     lin = sorted(tuple(n["y_range_B"]) for n in c["env"]["neighbours"]
                  if n["name"].startswith("IgliCoating") and n["y_range_B"][0] > 0)
@@ -422,9 +438,15 @@ def _read_liners(c, put, R):
         raise ValueError(f"expected 2 slot liners at y > 0, found {len(lin)}")
     put("carriage_gap", (float(lin[0][1]), float(lin[1][0])), "mm",
         f"{E_SRC} IgliCoating y_range_B at y > 0 (liner faces either side of the carriage plate)")
+    neg = sorted(tuple(n["y_range_B"]) for n in c["env"]["neighbours"]
+                 if n["name"].startswith("IgliCoating") and n["y_range_B"][1] < 0)
+    if len(neg) != 2:
+        raise ValueError(f"expected 2 slot liners at y < 0, found {len(neg)}")
+    put("carriage_gap_mirror", (-float(neg[1][0]), -float(neg[0][1])), "mm",
+        f"{E_SRC} IgliCoating y_range_B at y < 0, mirrored about y = 0 (liner faces either side of the -y carriage plate)")
 
 
-@_reader("midarm_attach_offset", "midarm_rear_bore_d", "midarm_pos_band", "midarm_neg_band")
+@_reader("midarm_attach_offset", "midarm_rear_bore_d", "midarm_pos_band", "midarm_neg_band", "midarm_attach_offset_neg")
 def _read_midarm(c, put, R):
     """Midarm rear bore = the hole of each midarm plate nearest the rear pin; then the faces that carry it."""
     pin = tuple(c["env"]["linkage"]["validation_vs_saved_assembly"]["cad_slider_pin_B"])
@@ -442,8 +464,10 @@ def _read_midarm(c, put, R):
     put("midarm_rear_bore_d", round(2 * bore["r"], 4), "mm",
         f"{E_SRC} PlateMidarmV2-2: diameter of the hole nearest the rear pin {pin} (the bore the rear pin passes through)")
     put("midarm_pos_band", pos, "mm", f"{E_SRC} PlateMidarmV2-2 side faces carrying its rear bore")
-    _, neg = band("PlateMidarmV2_M-1")
+    nbore, neg = band("PlateMidarmV2_M-1")
     put("midarm_neg_band", neg, "mm", f"{E_SRC} PlateMidarmV2_M-1 side faces carrying its rear bore")
+    put("midarm_attach_offset_neg", (round(nbore["c"][0] - pin[0], 4), round(nbore["c"][1] - pin[1], 4)), "mm",
+        f"{E_SRC} PlateMidarmV2_M-1: centre of the hole nearest the rear pin (R {nbore['r']}) minus cad_slider_pin_B {pin}")
 
 
 def _shank_d(part: dict) -> float:
@@ -566,10 +590,21 @@ def _read_carriage_plate(c, put, R):
         "is not stated in the snapshot")
 
 
-@_reader("lever_reach", "lever_tip_x", "lever_top_z_front")
+@_reader("lever_reach_tip_mirror")
+def _read_lever_mirror(c, put, R):
+    """The -y lever plate, PlateArm_ M-1: same two extremes as the +y plate (CAD against CAD)."""
+    pts = _outer_points(_part(c["env"], "PlateArm_ M-1"))
+    P = c["env"]["frame"]["landmarks"]["lever_pivot"]["cad_world_xz"]
+    put("lever_reach_tip_mirror", (round(max(math.dist(q, P) for q in pts), 3), round(max(q[0] for q in pts), 3)), "mm",
+        f"{E_SRC} PlateArm_ M-1 outer loops: (farthest point from the lever pivot, max x_B), stow pose")
+
+
+@_reader("lever_reach", "lever_tip_x", "lever_top_z_front", "lever_reach_tip")
 def _read_lever(c, put, R):
     arm_pts = _outer_points(_part(c["env"], "PlateArm-1"))
     P = c["env"]["frame"]["landmarks"]["lever_pivot"]["cad_world_xz"]
+    put("lever_reach_tip", (round(max(math.dist(p, P) for p in arm_pts), 3), round(max(p[0] for p in arm_pts), 3)), "mm",
+        f"{E_SRC} PlateArm-1 outer loops: (farthest point from the lever pivot, max x_B), stow pose")
     put("lever_reach", round(max(math.dist(p, P) for p in arm_pts), 3), "mm",
         f"{E_SRC} PlateArm-1 outer loops: farthest point from the lever pivot (stow pose)")
     put("lever_tip_x", round(max(p[0] for p in arm_pts), 3), "mm", f"{E_SRC} PlateArm-1 outer loops: max x_B (stow pose)")
@@ -636,7 +671,7 @@ def read_cad(snapshot_dir: Path | None = None) -> Readings:
 
     doc("alpha_catch", 28.2, "deg", f"{DOC_CHANGES} sec. 1 (alpha at catch, rear pin -35.21)", tol=0.05)
     doc("alpha_full_draw", 133.6, "deg", f"{DOC_CHANGES} sec. 1 (alpha at full draw, rear pin -180.8)", tol=0.05)
-    doc("crank_margin_stow", 1.09, "mm", f"{DOC_CHANGES} sec. 1 (R + L - 210.71)", tol=0.005)
+    doc("crank_margin_doc", 1.09, "mm", f"{DOC_CHANGES} sec. 1 (R + L - 210.71)", tol=0.005)
     doc("front_pin_C", (20.0, 11.0), "mm", f"{DOC_CHANGES} sec. 4 (PlateSliderV3 front-pin arm: R4 boss around C(20, 11))")
     doc("closer_rod_C_doc", (5.32, 11.0), "mm", f"{DOC_TRANSLATION} (closer rod = old D1 hole, PlateSliderV3 Sketch1 D4 = 12.22 pitch); {DOC_CHANGES} sec. 4 (3x7.5 Dowel stubs)")
     doc("string_seat_C", (-2.8, 19.5), "mm", f"{DOC_HANDOFF} sec. 2 (C key points: string seat in the hooks); PlateSliderV3 hooks not changed in {DOC_CHANGES}")
@@ -987,11 +1022,12 @@ def _derived_rows(d: DesignSpec, R: dict[str, CadReading]) -> list[Row]:
         add(f"derived:{key}", [key] + ([x_key] if x_key else []), "deg", alpha_row)
 
     def margin_row():
-        m = round(lv.crank_radius_mm + lv.midarm_length_mm - abs(R["stow_x"].value - P[0]), 3)
-        rd = R["crank_margin_stow"]
-        return _row("derived:crank_margin_stow", m, rd.value, "mm", max(LEN_TOL, rd.tol or 0), rd.source, rd.kind,
-                    "R + L - |S_stow - P|")
-    add("derived:crank_margin_stow", ["crank_margin_stow", "stow_x"], "mm", margin_row)
+        S = (R["stow_x_saved"].value, cg.zR)
+        m = round(lv.crank_radius_mm + lv.midarm_length_mm - math.dist(S, P), 4)
+        rd = R["crank_margin_cad"]
+        return _row("derived:crank_margin_stow", m, rd.value, "mm", LEN_TOL, rd.source, rd.kind,
+                    f"R + L - |S_stow - P| with the twin's R, L, pivot and rear-pin z at the CAD rear pin x {S[0]} of the saved pose")
+    add("derived:crank_margin_stow", ["crank_margin_cad", "stow_x_saved"], "mm", margin_row)
 
     # Crank pin at stow: the twin's R, L and pivot with the CAD rear pin, against the CAD-00 crank pin position.
     def crank_pin_row():
@@ -1158,6 +1194,16 @@ CROSS_CHECKS = (
      "arc angle from the CAD-00 front pin (left) vs the change log (right); not a twin value"),
     ("carriage_dx", "carriage_dx", "front_pin_C", 0,
      "pin offset from the CAD-00 pins and slot heights (left) vs the change log's C(20, 11) (right); not a twin value"),
+    ("crank_margin_stow", "crank_margin_cad", "crank_margin_doc", None,
+     "crank margin at stow from the CAD dimensions and pins (left) vs the change log's 1.09 (right); not a twin value"),
+    ("mirror:body_plates_y", "body_plates_y", "body_plates_y_mirror", None,
+     "+y body plates (left) vs the -y plates mirrored (right): the twin has one t_mid, t_out, mid_outer_y, out_inner_y for both sides"),
+    ("mirror:carriage_gap", "carriage_gap", "carriage_gap_mirror", None,
+     "liner gap around the +y carriage plate (left) vs the -y one mirrored (right); not a twin value"),
+    ("mirror:midarm_attach_offset", "midarm_attach_offset", "midarm_attach_offset_neg", None,
+     "midarm rear bore minus rear pin, +y plate (left) vs -y plate (right); not a twin value"),
+    ("mirror:lever_reach_tip", "lever_reach_tip", "lever_reach_tip_mirror", None,
+     "+y lever plate PlateArm-1 (left) vs -y plate PlateArm_ M-1 (right): (reach from the pivot, tip x); not a twin value"),
     ("closer_rod_C", "closer_rod_C", "closer_rod_C_doc", None,
      "closer rod from the CAD-00 dowel components (left) vs the translation sheet's C(5.32, 11) (right); not a twin value"),
 ) + tuple(

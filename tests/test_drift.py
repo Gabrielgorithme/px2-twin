@@ -161,6 +161,8 @@ def test_cad00_cross_checks_agree_with_envelope(readings):
     assert set(xs) == {"cad_crosscheck:crank_R", "cad_crosscheck:midarm_L", "cad_crosscheck:alpha_stow",
                        "cad_crosscheck:rear_pin_stow_x", "cad_crosscheck:lever_pivot", "cad_crosscheck:front_curve_R",
                        "cad_crosscheck:front_curve_arc", "cad_crosscheck:carriage_dx", "cad_crosscheck:closer_rod_C",
+                       "cad_crosscheck:crank_margin_stow", "cad_crosscheck:mirror:body_plates_y", "cad_crosscheck:mirror:carriage_gap",
+                       "cad_crosscheck:mirror:midarm_attach_offset", "cad_crosscheck:mirror:lever_reach_tip",
                        } | {f"cad_crosscheck:slots:{pl}" for pl in SLOT_PLATES[1:]}
     assert all(r.status == "match" for r in xs.values()), {k: (r.twin, r.cad) for k, r in xs.items()}
     # an injected disagreement between the two CAD reads is reported
@@ -513,6 +515,32 @@ def m_inner_wall_5_microns(env, lf, pos):  # inner wall R 14.9 -> 14.905 (Rc 17.
             s["r"] += 0.005
 
 
+def m_mirror_out_plate_y(env, lf, pos):  # the -y out plate 0.5 mm further out
+    for p in _parts(env, "MirrorSliderBody_OutPlateV2-2"):
+        p["y_range_B"] = [-13.0, -11.0]
+
+
+def m_mirror_liner(env, lf, pos):  # -y liner gap 8.0..10.0 -> 8.0..9.5
+    for p in _parts(env, "IgliCoating-6"):
+        p["y_range_B"] = [-10.0, -9.5]
+
+
+def m_mirror_midarm_bore_shift(env, lf, pos):
+    for s in _segs(env, "PlateMidarmV2_M-1"):
+        if s["type"] == "circle" and math.dist(s["c"], REAR_PIN) < 0.05:
+            s["c"][1] += 0.3
+
+
+def m_mirror_lever_longer(env, lf, pos):  # only the -y lever plate 1 mm further forward
+    for s in _segs(env, "PlateArm_ M-1"):
+        _move(s, dx=1.0)
+
+
+def m_rear_pin_stow_moved(env, lf, pos):  # the saved rear pin 0.2 mm forward in both files (bores and slots follow in neither)
+    env["linkage"]["validation_vs_saved_assembly"]["cad_slider_pin_B"][0] += 0.2
+    pos["load_saved_pose"]["rear_pin_B_xz"][0] += 0.2
+
+
 # (reader exercised, edit, row that must report it, its status, the CAD value it must show or None)
 CASES = [
     ("_read_dims", m_crank_dim, "lever.crank_radius_mm", "drift", 87.0),
@@ -542,6 +570,12 @@ CASES = [
     ("_read_nut", m_nut_thicker, "latch.nut_thickness_mm", "drift", 7.0),
     ("_read_nut", m_nut_groove, "latch.bolt_groove_width_mm", "drift", 4.0),
     ("_read_nut", m_nut_extra_face, "latch.bolt_groove_width_mm", "unread", None),
+    ("_read_crank_margin", m_crank_dim, "derived:crank_margin_stow", "drift", 1.691),
+    ("_read_crank_margin", m_rear_pin_stow_moved, "cad_crosscheck:crank_margin_stow", "drift", 1.09),
+    ("_read_plate_levels", m_mirror_out_plate_y, "cad_crosscheck:mirror:body_plates_y", "drift", (3.5, 7.5, 11.0, 13.0)),
+    ("_read_liners", m_mirror_liner, "cad_crosscheck:mirror:carriage_gap", "drift", (8.0, 9.5)),
+    ("_read_midarm", m_mirror_midarm_bore_shift, "cad_crosscheck:mirror:midarm_attach_offset", "drift", (0.0, 0.3)),
+    ("_read_lever_mirror", m_mirror_lever_longer, "cad_crosscheck:mirror:lever_reach_tip", "drift", None),
     # ---- audit CORE-01.2 ----
     ("_read_closer_rod", m_closer_rod_moved, "carriage.closer_rod_C", "drift", (6.3225, 11.0)),
     ("_read_closer_rod", m_closer_rod_suppressed, "carriage.has_closer_rod", "drift", False),
