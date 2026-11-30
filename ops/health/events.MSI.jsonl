@@ -9,3 +9,4 @@
 {"t": "2026-12-01T00:22:16+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-07 done: Helper refuses commits that carry a personal identity"}
 {"t": "2026-12-01T00:39:25+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-01 done: Export pack v1 for the twin (read-only)"}
 {"t": "2026-12-01T00:43:10+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-01 done: Baseline and metrics"}
+{"t": "2026-12-01T00:57:03+01:00", "pc": "MSI", "kind": "info", "text": "CAD-02 MSI: SolidWorks hung 10 min at 100% CPU on a read-only script (materials + cylinders of 16 components, PX2 opened read-only); killed with taskkill and restarted. No document was dirty."}
