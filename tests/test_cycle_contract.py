@@ -105,6 +105,8 @@ def test_stow_and_catch_samples_reproduce_stow_kinematics_exactly(run):
             c = s.poses["carriage"]
             assert (c.origin_B[0], c.origin_B[2], c.angle_deg) == (r["rear_pin_x_B"], r["rear_pin_z_B"], r["tilt_deg"])
             assert (s.scalars["lever_joint_x_B"].value, s.scalars["lever_joint_z_B"].value) == tuple(r["lever_joint_B"])
+            assert s.scalars["carriage_to_string_clearance_mm"].value == r["plate_to_string_clr_mm"]
+            assert s.scalars["front_pin_z_B"].value == r["front_pin_z_B"]
 
 
 def test_latch_samples_reproduce_latch_contact_frames_exactly(run):

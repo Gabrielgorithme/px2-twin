@@ -294,6 +294,7 @@ class _State:
     holder: str | None
     latch: dict[str, Any] | None
     cs_row: dict[str, Any] | None = None
+    extra: dict[str, Scalar] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
     missing: list[Missing] = field(default_factory=list)
 
@@ -376,7 +377,17 @@ class CycleModel:
                 ))
 
         def st_stow(row: dict[str, Any], string, string_src, holder, latch) -> _State:
-            return _State(
+            extra = {
+                "carriage_to_string_clearance_mm": Scalar(
+                    value=row["plate_to_string_clr_mm"], unit="mm",
+                    source="stow_kinematics (plate vs string at brace, raw per sample; its catch check "
+                    "min_return_clearance_mm only counts |tilt| > 2 deg, where the hooks have not seated)"),
+                "front_pin_x_B": Scalar(value=row["front_pin_x_B"], unit="mm", source="stow_kinematics"),
+                "front_pin_z_B": Scalar(value=row["front_pin_z_B"], unit="mm", source="stow_kinematics"),
+                "closer_rod_x_B": Scalar(value=row["closer_rod_x_B"], unit="mm", source="stow_kinematics"),
+                "closer_rod_z_B": Scalar(value=row["closer_rod_z_B"], unit="mm", source="stow_kinematics"),
+            }
+            return _State(extra=extra,
                 rear_pin=(row["rear_pin_x_B"], row["rear_pin_z_B"]), tilt_deg=row["tilt_deg"],
                 carriage_src="stow_kinematics", joint=tuple(row["lever_joint_B"]), joint_src="stow_kinematics",
                 string=string, string_src=string_src, holder=holder, latch=latch,
@@ -575,6 +586,7 @@ class CycleModel:
             string_holder=st.holder, notes=list(st.notes), missing=list(st.missing),
         )
         P, S = s.poses, s.scalars
+        S.update(st.extra)
 
         # Lever, midarm, carriage (XZ plane)
         j = st.joint
