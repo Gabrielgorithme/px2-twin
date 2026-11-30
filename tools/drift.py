@@ -6,7 +6,8 @@
     px2-twin drift --preset asbuilt_2026_11_30          # same thing through the twin CLI
 
 Exit codes: 0 no unexplained drift; 1 unexplained drift; 2 usage error;
-3 a newer as-built snapshot exists that this version does not read (use --allow-stale to run anyway).
+3 a file in data/cad_snapshots/ is not classified in KNOWN_SNAPSHOTS, i.e. a CAD pass this version
+has not seen (use --allow-stale to run anyway).
 With --strict, rows whose CAD value is still pending also give exit 1.
 Logic and the field map live in px2_twin/core/drift.py.
 """
@@ -49,8 +50,8 @@ def run(argv: list[str] | None = None) -> int:
     sdir = Path(args.snapshot_dir) if args.snapshot_dir else None
     unread = newer_unread_snapshots(sdir)
     if unread and not args.allow_stale:
-        print(f"STALE: as-built snapshot(s) {unread} exist but this drift version reads only the 2026-11-30 snapshots. "
-              "Add a reader in px2_twin/core/drift.py, or rerun with --allow-stale.")
+        print(f"STALE: snapshot file(s) {unread} are not classified in px2_twin/core/drift.py KNOWN_SNAPSHOTS. "
+              "Add a reader (or classify the file as not a CAD reading), or rerun with --allow-stale.")
         return 3
 
     if args.all_presets:

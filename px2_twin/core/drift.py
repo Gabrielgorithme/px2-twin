@@ -33,6 +33,19 @@ from px2_twin.core.schema import CadSnapshot, DesignSpec
 
 ENVELOPE_FILE = "2026-11-30_trigger_zone_envelope.json"
 LATCH_FACES_FILE = "2026-11-30_latch_parts_side_faces_B.json"
+POSITIONS_FILE = "2026-11-30_CAD-00_positions.json"  # optional: CAD-00 component transforms (saved Load pose)
+
+# Every file in data/cad_snapshots/ this version knows about, with what it does with it.
+# A file not listed here makes the CLI stop with exit 3 (a CAD pass happened that drift has not seen).
+KNOWN_SNAPSHOTS = {
+    "2026-11-29_baseline.json": "the twin's CadSnapshot layer (frozen); checked beside the preset as cad_snapshot: rows",
+    ENVELOPE_FILE: "read: SolidWorks dimensions, pivots, plates, slots, midarm, lever, cable posts",
+    LATCH_FACES_FILE: "read: NutV2 side faces",
+    POSITIONS_FILE: "read: saved Load pose (rear/front/crank pin, R, L, alpha) as an independent cross-check (CAD-00)",
+    "trigger_v3_candidate.json": "not a CAD reading: TRIG design candidate (latch profiles), not as-built",
+    "trigger_v3_midarm_keepout.json": "not a CAD reading: TRIG keep-out derived from the envelope",
+    "trigger_v3_spec_B.json": "not a CAD reading: TRIG profile spec, not as-built",
+}
 
 # Documents quoted for values no snapshot carries yet (OneDrive PX2 folder, read-only).
 DOC_CHANGES = "OneDrive PX2/Handoff_2026-11-29/CAD_CHANGES_2026-11-29.md (2026-11-30 06:44 copy, sections 1-10)"
@@ -40,6 +53,7 @@ DOC_HANDOFF = "OneDrive PX2/Handoff_2026-11-29/HANDOFF.md"
 DOC_TRANSLATION = "OneDrive PX2/Handoff_2026-11-29/TRANSLATION_SHEET.md"
 
 LEN_TOL = 0.01   # mm; the envelope's world-to-B residual is 0.0033 mm
+FRAME_RESIDUAL = 0.0035  # mm; largest CAD-vs-B landmark residual (CAD-00 frame_check: sear pivot 0.0035)
 ANG_TOL = 0.01   # deg
 
 
@@ -154,6 +168,19 @@ def read_cad(snapshot_dir: Path | None = None) -> dict[str, CadReading]:
     put("stow_x_saved", float(val["cad_slider_pin_B"][0]), "mm", f"{E} linkage.validation_vs_saved_assembly.cad_slider_pin_B (saved Load pose)")
     put("alpha_rear_stop", float(lk["alpha_deg_rear_stop"]), "deg", f"{E} linkage.alpha_deg_rear_stop")
     put("alpha_stow", float(lk["alpha_deg_stow"]), "deg", f"{E} linkage.alpha_deg_stow", tol=0.005)
+
+    # ---- CAD-00 position record (independent read of the saved Load pose), if present ----
+    pos_path = sdir / POSITIONS_FILE
+    if pos_path.exists():
+        pos = json.loads(pos_path.read_text(encoding="utf-8"))
+        lp = pos["load_saved_pose"]
+        Q = f"data/cad_snapshots/{POSITIONS_FILE} load_saved_pose"
+        put("cad00_crank_R", float(lp["crank_R_mm"]), "mm", f"{Q}.crank_R_mm")
+        put("cad00_midarm_L", float(lp["midarm_L_mm"]), "mm", f"{Q}.midarm_L_mm")
+        put("cad00_alpha_stow", float(lp["crank_alpha_deg"]), "deg", f"{Q}.crank_alpha_deg", tol=0.005)
+        put("cad00_rear_pin_stow", tuple(lp["rear_pin_B_xz"]), "mm", f"{Q}.rear_pin_B_xz")
+        put("cad00_crank_pin_stow", tuple(lp["crank_pin_B_xz"]), "mm", f"{Q}.crank_pin_B_xz")
+        put("cad00_lever_pivot", tuple(lp["lever_pivot_B_xz"]), "mm", f"{Q}.lever_pivot_B_xz")
 
     # ---- body plates (side-face levels and slot geometry) ----
     mid = _part(env, "SliderBody_MidPlateV2-1")
@@ -518,6 +545,7 @@ def compare(design: DesignSpec, readings: dict[str, CadReading], cad_snapshot: C
         rows.append(Row(path, twin_val, cad_val, spec.unit, status, src, kind, _delta(twin_val, cad_val), note))
 
     rows.extend(_derived_rows(design, readings))
+    rows.extend(_cross_check_rows(readings))
     if cad_snapshot is not None:
         rows.extend(_snapshot_rows(cad_snapshot, readings))
     return rows
@@ -553,6 +581,30 @@ def _derived_rows(d: DesignSpec, R: dict[str, CadReading]) -> list[Row]:
         rd = R["crank_margin_stow"]
         rows.append(_row("derived:crank_margin_stow", m, rd.value, "mm", max(LEN_TOL, rd.tol or 0), rd.source, rd.kind,
                          "R + L - |S_stow - P|"))
+    # Crank pin at stow: the twin's R, L and pivot with the CAD rear pin, against the CAD-00 crank pin position.
+    if "cad00_crank_pin_stow" in R and "cad00_rear_pin_stow" in R:
+        S = R["cad00_rear_pin_stow"].value
+
+        def crank_pin(Pv):
+            a = math.radians(_alpha(lv.crank_radius_mm, lv.midarm_length_mm, Pv, S[0], S[1]))
+            ux, uz = S[0] - Pv[0], S[1] - Pv[1]
+            n = math.hypot(ux, uz)
+            ux, uz = ux / n, uz / n
+            # crank below the pivot-to-slider line (CAD stow pose: crank pin z -4.55 < pivot z 6.0)
+            return (Pv[0] + lv.crank_radius_mm * (ux * math.cos(a) + uz * math.sin(a)),
+                    Pv[1] + lv.crank_radius_mm * (uz * math.cos(a) - ux * math.sin(a)))
+
+        cp = crank_pin(P)
+        # Near stow the linkage magnifies a pivot error (alpha 7 deg, close to the dead point). The twin's pivot
+        # is the 2-decimal B value; the CAD bore is FRAME_RESIDUAL away. Propagate that residual into the tolerance.
+        spread = max(math.dist(cp, crank_pin((P[0] + dx, P[1] + dz)))
+                     for dx, dz in ((FRAME_RESIDUAL, 0), (-FRAME_RESIDUAL, 0), (0, FRAME_RESIDUAL), (0, -FRAME_RESIDUAL)))
+        tol = round(LEN_TOL + spread, 4)
+        cp = (round(cp[0], 4), round(cp[1], 4))
+        rd = R["cad00_crank_pin_stow"]
+        rows.append(_row("derived:crank_pin_stow_B", cp, rd.value, "mm", tol, rd.source, rd.kind,
+                         f"P + R(cos, -sin) of alpha from the twin's R, L, pivot and the CAD rear pin {S}; "
+                         f"tol {tol} = {LEN_TOL} + pivot residual {FRAME_RESIDUAL} propagated"))
     # -y midarm plate: the twin mirrors the +y plate about y = 0.
     if "midarm_neg_band" in R:
         ps = d.plates_sliders
@@ -572,6 +624,34 @@ def _derived_rows(d: DesignSpec, R: dict[str, CadReading]) -> list[Row]:
         rows.append(Row("derived:plate_y_band_in_liner_gap", tuple(b), g, "mm", "match" if inside else "drift",
                         R["carriage_gap"].source, R["carriage_gap"].kind, None,
                         "carriage plate band must lie between the liner faces; its exact y position is not in any snapshot"))
+    return rows
+
+
+CROSS_CHECKS = (  # (name, envelope reading, CAD-00 reading): two independent reads of the same CAD value
+    ("crank_R", "crank_R", "cad00_crank_R"),
+    ("midarm_L", "midarm_L", "cad00_midarm_L"),
+    ("alpha_stow", "alpha_stow", "cad00_alpha_stow"),
+    ("rear_pin_stow_x", "stow_x_saved", "cad00_rear_pin_stow"),
+    ("lever_pivot", "lever_pivot", "cad00_lever_pivot"),
+)
+
+
+def _cross_check_rows(R: dict[str, CadReading]) -> list[Row]:
+    """CAD against CAD: the envelope snapshot and the CAD-00 position record must agree.
+
+    Here ``twin`` holds the envelope value and ``cad`` the CAD-00 value. A disagreement is a drift:
+    one of the two CAD reads is wrong, or the CAD changed between them.
+    """
+    rows = []
+    for name, a_key, b_key in CROSS_CHECKS:
+        if a_key not in R or b_key not in R:
+            continue
+        a, b = R[a_key], R[b_key]
+        bv = b.value[0] if name == "rear_pin_stow_x" else b.value
+        tol = max(ANG_TOL if a.unit == "deg" else LEN_TOL, a.tol or 0.0, b.tol or 0.0)
+        status = "match" if _close(a.value, bv, tol) else "drift"
+        rows.append(Row(f"cad_crosscheck:{name}", a.value, bv, a.unit, status, f"{a.source} vs {b.source}", "snapshot",
+                        _delta(a.value, bv), "envelope snapshot (left) vs CAD-00 position record (right); not a twin value"))
     return rows
 
 
@@ -597,9 +677,9 @@ def _snapshot_rows(cad: CadSnapshot, R: dict[str, CadReading]) -> list[Row]:
 # --------------------------------------------------------------------------------------
 
 def newer_unread_snapshots(snapshot_dir: Path | None = None) -> list[str]:
-    """As-built snapshots (CAD-02 and later) that this version does not read yet."""
+    """Snapshot files this version has not classified in KNOWN_SNAPSHOTS (CAD-02 and later passes)."""
     sdir = Path(snapshot_dir) if snapshot_dir else SNAPSHOTS_DIR
-    return sorted(p.name for p in sdir.glob("*asbuilt*.json"))
+    return sorted(p.name for p in sdir.glob("*.json") if p.name not in KNOWN_SNAPSHOTS)
 
 
 def summarize(rows: list[Row]) -> dict[str, int]:

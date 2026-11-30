@@ -13,7 +13,9 @@ from px2_twin.core.drift import (
     ENVELOPE_FILE,
     EXPLAINED,
     FIELD_MAP,
+    KNOWN_SNAPSHOTS,
     LATCH_FACES_FILE,
+    POSITIONS_FILE,
     Cad,
     compare,
     design_leaves,
@@ -123,17 +125,47 @@ def test_frozen_files_untouched():
         assert hashlib.sha256(path.read_bytes()).hexdigest() == sha, path
 
 
+def _known_copy(tmp_path):
+    for f in (ENVELOPE_FILE, LATCH_FACES_FILE, POSITIONS_FILE):
+        shutil.copy(SNAPSHOTS_DIR / f, tmp_path / f)
+    return tmp_path
+
+
 def test_cli_exit_codes(tmp_path, capsys):
-    assert drift_cli(["--preset", "frozen_2026_11_29", "--quiet"]) == 1
+    sdir = str(_known_copy(tmp_path))
+    assert drift_cli(["--snapshot-dir", sdir, "--preset", "frozen_2026_11_29", "--quiet"]) == 1
     out = capsys.readouterr().out
     assert "lever.crank_radius_mm" in out and "86.4" in out and "125.4" in out
-    assert drift_cli(["--preset", "no_such_preset"]) == 2
-    # a newer as-built snapshot this version cannot read -> refuse (3) unless --allow-stale
-    for f in (ENVELOPE_FILE, LATCH_FACES_FILE):
-        shutil.copy(SNAPSHOTS_DIR / f, tmp_path / f)
-    (tmp_path / "2026-12-01_asbuilt.json").write_text("{}", encoding="utf-8")
-    assert drift_cli(["--snapshot-dir", str(tmp_path), "--quiet"]) == 3
-    assert drift_cli(["--snapshot-dir", str(tmp_path), "--quiet", "--allow-stale"]) == 1
+    assert drift_cli(["--snapshot-dir", sdir, "--preset", "no_such_preset"]) == 2
+    # any snapshot file not classified in KNOWN_SNAPSHOTS (a CAD pass drift has not seen) -> 3 unless --allow-stale
+    (tmp_path / "2026-12-01_CAD-02_positions.json").write_text("{}", encoding="utf-8")
+    assert drift_cli(["--snapshot-dir", sdir, "--quiet"]) == 3
+    assert drift_cli(["--snapshot-dir", sdir, "--quiet", "--allow-stale"]) == 1
+
+
+def test_known_snapshots_cover_the_repo_or_cli_says_stale(capsys):
+    """Either every committed snapshot is classified, or the CLI refuses with 3 (never a silent pass)."""
+    unknown = [p.name for p in SNAPSHOTS_DIR.glob("*.json") if p.name not in KNOWN_SNAPSHOTS]
+    rc = drift_cli(["--preset", "asbuilt_2026_11_30", "--quiet"])
+    assert rc == (3 if unknown else 1)
+
+
+def test_cad00_cross_checks_agree_with_envelope(readings):
+    rows = _rows("asbuilt_2026_11_30", readings)
+    xs = {k: r for k, r in rows.items() if k.startswith("cad_crosscheck:")}
+    assert set(xs) == {"cad_crosscheck:crank_R", "cad_crosscheck:midarm_L", "cad_crosscheck:alpha_stow",
+                       "cad_crosscheck:rear_pin_stow_x", "cad_crosscheck:lever_pivot"}
+    assert all(r.status == "match" for r in xs.values()), {k: (r.twin, r.cad) for k, r in xs.items()}
+    # an injected disagreement between the two CAD reads is reported
+    bad = copy.deepcopy(readings)
+    bad["cad00_crank_R"].value = 86.5
+    assert _rows("asbuilt_2026_11_30", bad)["cad_crosscheck:crank_R"].status == "drift"
+
+
+def test_crank_pin_at_stow(readings):
+    assert _rows("asbuilt_2026_11_30", readings)["derived:crank_pin_stow_B"].status == "match"
+    r = _rows("frozen_2026_11_29", readings)["derived:crank_pin_stow_B"]
+    assert r.status == "drift" and abs(r.delta[0]) > 1.0  # R 85 / L 126.75 puts the crank pin 1.38 mm off
 
 
 def test_cli_zero_when_no_unexplained_drift(readings, monkeypatch):
@@ -147,5 +179,5 @@ def test_cli_zero_when_no_unexplained_drift(readings, monkeypatch):
         return r
 
     monkeypatch.setattr(td, "read_cad", symmetric)
-    assert td.run(["--preset", "asbuilt_2026_11_30", "--quiet"]) == 0
-    assert td.run(["--preset", "asbuilt_2026_11_30", "--quiet", "--strict"]) == 1  # pending CAD values remain
+    assert td.run(["--preset", "asbuilt_2026_11_30", "--quiet", "--allow-stale"]) == 0
+    assert td.run(["--preset", "asbuilt_2026_11_30", "--quiet", "--strict", "--allow-stale"]) == 1  # pending CAD values remain
