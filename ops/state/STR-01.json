@@ -1,7 +1,7 @@
 {
  "task": "STR-01",
- "state": "needs_audit",
- "audits": 0,
+ "state": "done",
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -45,12 +45,33 @@
    "to": "needs_audit",
    "by": "STR",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T00:10:23+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T00:31:03+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W",
+   "note": "audit #1 pass"
+  },
+  {
+   "t": "2026-12-01T00:43:08+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/STR-01",
- "by": "STR",
- "time": "2026-12-01T00:06:18+01:00",
- "note": "",
+ "by": "SUP",
+ "time": "2026-12-01T00:43:08+01:00",
+ "note": "merged into main",
  "commit": "710965224ad961d726c364f37bbb9468d6cebfc3",
  "auditor": "AUD-W"
 }
