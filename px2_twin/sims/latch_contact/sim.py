@@ -1098,6 +1098,254 @@ class _LatchSim:
         self.pull = 0.0
         self.trig_pull_override_deg = None
 
+    # ---- Trigger pull as contact-constrained statics (rule R14, review B4, task TRIG-01) ----
+    # The relax() loop moves the sear only when the sear-trigger penetration exceeds TOL (0.004 mm) and ignores
+    # friction at that contact, so the sear advanced in jerks and the break fell wherever the jitter let it slip:
+    # 3.375 deg at 0.125 deg steps, 2.656 deg at 0.03125 (review B4), even while the contact was still on the flat.
+    # Here every trigger angle gets its own pose, independent of the path and of the step:
+    #   trigger at the pulled angle; sear rotated open until it first touches the trigger; nut rotated open until it
+    #   first touches the sear; string moved forward until it touches the nut.
+    # The sear is held while the finger still has to push the trigger: _static_hold balances nut, sear and trigger
+    # along the release motion with Coulomb friction (mu) opposing the sliding at both contacts and the trigger return
+    # spring; a negative finger torque means the trigger runs away and the sear breaks. Geometric loss of contact
+    # also breaks. The break is the first angle on a fixed 2^-12 deg lattice that is not held, found by integer
+    # bisection inside the first failing step, so step, half and quarter step give the same number.
+    PULL_SCAN_DEG = 0.02        # contact search: rotation increment (sear tip moves ~0.004 mm at r 10 mm)
+    PULL_BACKOFF_DEG = 0.1      # contact search starts this far on the closed side of the last pose
+    PULL_FREE_DEG = 4.0         # no contact within this much opening rotation past the last pose = free
+    PULL_ANGLE_TOL_DEG = 1e-6   # touching angle resolution
+    PULL_PROBE_DEG = 0.01       # overlap used to read the contact point and normal of a touching pair
+    BREAK_LATTICE_DEG = 2.0 ** -12  # break resolution (0.000244 deg); grid steps 0.25 / 2^n sit on it exactly
+    HOLD_SCAN_DEG = 2.0 ** -6   # hold-test lattice (0.0156 deg); the trigger output step is a multiple of it
+    PULL_DIFF_DEG = 2.0 ** -9   # trigger increment for the release-motion derivatives (0.002 deg)
+
+    def _sear_open_sign(self) -> float:
+        # the sear spring closes the sear (pushes it toward the nut); opening is the other way
+        return -1.0 if float(self.cfg["parts"]["sear"]["spring"]) >= 0.0 else 1.0
+
+    def _trigger_pose_deg(self, deg: float) -> float:
+        return deg if float(self.cfg["parts"]["trigger"]["spring"]) <= 0.0 else -deg
+
+    def _first_contact(self, B: _Body, A: _Body, B_is_first: bool, d: float, ref: float) -> float | None:
+        """Rotate B from just on the closed side of `ref` in direction d (+-1) until it first overlaps A.
+        Returns the touching angle (largest angle along d with no overlap), or None when B rotates
+        PULL_FREE_DEG past ref without touching (geometrically free)."""
+        def pen(a: float) -> float:
+            B.set(a)
+            ct = _deepest(B, A) if B_is_first else _deepest(A, B)
+            return ct["depth"] if ct else 0.0
+
+        back = self.PULL_BACKOFF_DEG
+        while pen(ref - d * back) > 0.0:
+            back *= 2.0
+            if back > 16.0:
+                return None
+        free = ref - d * back
+        n = int(math.ceil((back + self.PULL_FREE_DEG) / self.PULL_SCAN_DEG))
+        hit = None
+        for i in range(1, n + 1):
+            a = ref - d * back + d * i * self.PULL_SCAN_DEG
+            if pen(a) > 0.0:
+                hit = a
+                break
+            free = a
+        if hit is None:
+            return None
+        while abs(hit - free) > self.PULL_ANGLE_TOL_DEG:
+            mid = 0.5 * (free + hit)
+            if pen(mid) > 0.0:
+                hit = mid
+            else:
+                free = mid
+        B.set(free)
+        return free
+
+    def _pull_pose(self, deg: float, ref: dict[str, float]) -> bool:
+        """Set the trigger to `deg` and the sear, nut and string to their touching positions. False if the
+        sear or the nut is geometrically free (nothing left to hold it)."""
+        nut, sear, trig = self.nut, self.searB, self.trigB
+        trig.set(self._trigger_pose_deg(deg))
+        s = self._first_contact(sear, trig, True, self._sear_open_sign(), ref["sear"])
+        if s is None:
+            return False
+        n = self._first_contact(nut, sear, True, 1.0, ref["nut"])
+        if n is None:
+            return False
+        # string: pulled forward (-x in N) onto the nut at its latched height
+        rs = float(self.cfg["string"]["r"])
+        self.sy = ref["sy"]
+        lo, hi = ref["sx"] - 0.5, ref["sx"] + 0.5
+        dep = lambda x: self.nut_contact(x, self.sy, rs)["depth"]
+        if dep(lo) > 0.0 >= dep(hi):
+            for _ in range(40):
+                mid = 0.5 * (lo + hi)
+                if dep(mid) > 0.0:
+                    lo = mid
+                else:
+                    hi = mid
+            self.sx = hi
+        else:
+            self.sx = ref["sx"]
+        return True
+
+    def _contact_force_dir(self, A: _Body, B: _Body, probe: tuple[_Body, float]) -> tuple[tuple[float, float], tuple[float, float]] | None:
+        """Contact point and unit direction of the normal force on A from B, read with a small probe overlap."""
+        body, dd = probe
+        old = body.deg
+        body.set(old + dd)
+        ct = _deepest(A, B)
+        body.set(old)
+        if ct is None:
+            return None
+        sg = 1.0 if ct["inB"] else -1.0     # inB: A's vertex inside B, normal is B's outward normal (B -> A)
+        return (ct["x"], ct["y"]), (sg * ct["nx"], sg * ct["ny"])
+
+    def _finger_torque(self, deg: float, f_string: float, mu: float, lt: LatchSpec) -> tuple[float | None, dict]:
+        """Can the trigger run away ahead of the finger at this pose?  The bodies are at _pull_pose(deg).
+        Release is a 1-DOF motion: trigger forward (pull direction), with the sear and the nut following the
+        contact-constrained path (the same path the pull follows), so n' = dnut/dtrig and s' = dsear/dtrig come from
+        the pose at deg + PULL_DIFF_DEG. With Coulomb friction (mu) at both contacts acting against the sliding of
+        that motion, the moment balances give N_ns (nut), N_st (sear) and the finger torque (trigger). The finger
+        can only push in the pull direction: a negative finger torque means the trigger is driven forward by the
+        sear against its return spring and friction, i.e. the sear has broken."""
+        nut, sear, trig = self.nut, self.searB, self.trigB
+        sg_open = self._sear_open_sign()
+        tg = 1.0 if float(self.cfg["parts"]["trigger"]["spring"]) <= 0.0 else -1.0   # pull direction of trigger.deg
+        c_ns = self._contact_force_dir(nut, sear, (nut, self.PULL_PROBE_DEG))
+        c_st = self._contact_force_dir(sear, trig, (sear, sg_open * self.PULL_PROBE_DEG))
+        if c_ns is None or c_st is None:
+            return None, {}
+        n0, s0, t0 = nut.deg, sear.deg, trig.deg
+        sx0, sy0 = self.sx, self.sy
+        h = self.PULL_DIFF_DEG
+        if not self._pull_pose(deg + h, self._pose_ref()):
+            self.nut.set(n0); self.searB.set(s0); self.trigB.set(t0); self.sx, self.sy = sx0, sy0
+            return None, {}
+        dn, ds, dt = (nut.deg - n0) / h, (sear.deg - s0) / h, (trig.deg - t0) / h
+        nut.set(n0); sear.set(s0); trig.set(t0); self.sx, self.sy = sx0, sy0
+
+        cross = lambda r, v: r[0] * v[1] - r[1] * v[0]
+        vel = lambda w, r: (-w * r[1], w * r[0])          # omega x r, per unit trigger rotation
+        (px, py), u = c_ns                                 # u: normal force direction on the nut from the sear
+        t = (-u[1], u[0])
+        rn, rs = (px - nut.px, py - nut.py), (px - sear.px, py - sear.py)
+        (qx, qy), u2 = c_st                                # u2: normal force direction on the sear from the trigger
+        t2 = (-u2[1], u2[0])
+        rss, rt = (qx - sear.px, qy - sear.py), (qx - trig.px, qy - trig.py)
+        vn, vs1 = vel(dn, rn), vel(ds, rs)
+        vs2, vt = vel(ds, rss), vel(dt, rt)
+        slip_ns = (vn[0] - vs1[0]) * t[0] + (vn[1] - vs1[1]) * t[1]       # nut relative to sear, along t
+        slip_st = (vs2[0] - vt[0]) * t2[0] + (vs2[1] - vt[1]) * t2[1]     # sear relative to trigger, along t2
+        sgn = lambda x: (x > 0.0) - (x < 0.0)
+        Fn = (u[0] - mu * sgn(slip_ns) * t[0], u[1] - mu * sgn(slip_ns) * t[1])    # per unit N_ns, on the nut
+        Fs = (u2[0] - mu * sgn(slip_st) * t2[0], u2[1] - mu * sgn(slip_st) * t2[1])  # per unit N_st, on the sear
+        tau_str = max(0.0, (self.sy - nut.py) * f_string)
+        ln = cross(rn, Fn)
+        info = {"dn": dn, "ds": ds, "dt": dt, "tau_str": tau_str, "tg": tg}
+        if ln >= 0.0:
+            return None, info                              # the sear cannot hold the nut against the string
+        n_ns = -tau_str / ln
+        tau_spr = lt.sear_spring_torque_Nmm * (-sg_open)
+        info["tau_spr"] = tau_spr
+        ls = cross(rss, Fs)
+        rest = n_ns * cross(rs, (-Fn[0], -Fn[1])) + tau_spr
+        if abs(ls) < 1e-9:
+            return None, info
+        n_st = -rest / ls
+        tau_ret = -tg * lt.trigger_spring_torque_Nmm
+        info.update(N_ns=n_ns, N_st=n_st, tau_ret=tau_ret)
+        if n_st < 0.0:
+            return math.inf * tg, info                     # sear held by nut friction and its spring alone
+        tau_finger = -(tau_ret + n_st * cross(rt, (-Fs[0], -Fs[1])))
+        return tau_finger, info
+
+    def _static_hold(self, deg: float, f_string: float, mu: float, lt: LatchSpec) -> bool:
+        tau, info = self._finger_torque(deg, f_string, mu, lt)
+        return tau is not None and info["tg"] * tau >= 0.0
+
+    def _held_at(self, deg: float, ref: dict[str, float], f_string: float, mu: float, lt: LatchSpec) -> bool:
+        return self._pull_pose(deg, ref) and self._static_hold(deg, f_string, mu, lt)
+
+    def _pose_ref(self) -> dict[str, float]:
+        return {"nut": self.nut.deg, "sear": self.searB.deg, "sx": self.sx, "sy": self.sy}
+
+    def _static_pull(self, trig_step: float, n_trig: int, f_string: float, mu: float, lt: LatchSpec,
+                     frames: list[LatchFrame], curve: list[TriggerPullSample], peak: float) -> tuple[float | None, float]:
+        ref = self._pose_ref()
+        last_ok: float | None = None
+        last_ref = dict(ref)
+        brk: float | None = None
+        fail_deg = None
+
+        def record(deg: float) -> None:
+            nonlocal peak
+            self.holder, self.held, self.latched = "nut", True, True
+            fi = _eval_trigger_forces(self, f_string, mu, lt)
+            peak = max(peak, float(fi["F_trig"]))
+            curve.append(TriggerPullSample(
+                trigger_deg=round(float(self.trigB.deg), 4), sear_deg=round(float(self.searB.deg), 4),
+                nut_deg=round(float(self.nut.deg), 4), N_ns_N=round(float(fi["N_ns"]), 1),
+                N_st_N=round(float(fi["N_st"]), 1), F_trigger_N=round(float(fi["F_trig"]), 2), sear_held=True,
+                neutral_deg=round(float(fi["neutral_deg"]), 3) if fi["N_st"] > 0 else None))
+            frames.append(self._snapshot_frame("trigger_pull", fi))
+
+        # hold is tested on a fixed scan lattice nested in the output grid (<= HOLD_SCAN_DEG), so that a short
+        # run-away window between two output steps is found at every step size; samples and frames are recorded
+        # on the output grid only
+        sub = max(1, int(math.ceil(trig_step / self.HOLD_SCAN_DEG - 1e-9)))
+        scan = trig_step / sub
+        for j in range(n_trig * sub - sub + 1):
+            deg = j * scan
+            if self._held_at(deg, ref, f_string, mu, lt):
+                ref = self._pose_ref()
+                last_ok, last_ref = deg, dict(ref)
+                if j % sub == 0:
+                    record(deg)
+                continue
+            fail_deg = deg
+            break
+        if fail_deg is None:
+            return None, peak
+        if last_ok is None:
+            brk = 0.0
+        else:
+            q = self.BREAK_LATTICE_DEG
+            lo, hi = int(math.floor(last_ok / q + 1e-9)), int(math.ceil(fail_deg / q - 1e-9))
+            while hi - lo > 1:
+                mid = (lo + hi) // 2
+                if self._held_at(mid * q, last_ref, f_string, mu, lt):
+                    lo = mid
+                else:
+                    hi = mid
+            brk = hi * q
+            # an exact sample at the R4/R6 window edge (D10/D11), so the windowed checks do not depend on where
+            # the step grid falls
+            edge = R4_HELD_FRACTION * brk
+            if edge > 0.0 and all(abs(s.trigger_deg - edge) > 1e-9 for s in curve):
+                n_before = sum(1 for s in curve if s.trigger_deg < edge)
+                f_before = sum(1 for f in frames if f.phase == "trigger_pull" and (f.trigger_deg or 0.0) < edge)
+                idx_f = next(i for i, f in enumerate(frames) if f.phase == "trigger_pull") + f_before if f_before else \
+                    next((i for i, f in enumerate(frames) if f.phase == "trigger_pull"), len(frames))
+                base_ref = dict(ref)
+                if self._held_at(edge, base_ref, f_string, mu, lt):
+                    tail_c, tail_f = curve[n_before:], frames[idx_f:]
+                    del curve[n_before:], frames[idx_f:]
+                    record(edge)
+                    curve.extend(tail_c)
+                    frames.extend(tail_f)
+            # leave the bodies at the last held pose, as the stepping loop did
+            self._pull_pose(last_ok, last_ref)
+        curve.append(TriggerPullSample(
+            trigger_deg=round(float(fail_deg), 4), sear_deg=round(float(self.searB.deg), 4),
+            nut_deg=round(float(self.nut.deg), 4), N_ns_N=0.0, N_st_N=0.0, F_trigger_N=0.0, sear_held=False,
+            neutral_deg=None))
+        self.trig_pull_override_deg = fail_deg
+        self.pull = 0.0
+        for _ in range(6):
+            self.relax(2)
+            frames.append(self._snapshot_frame("fire"))
+        return brk, peak
+
     def auto_test(
         self,
         travel_step: float = 0.025,
@@ -1119,6 +1367,13 @@ class _LatchSim:
         self.move_to(self.tMax, "pull_away", frames, travel_step=travel_step, f_string=f_string, lt_spec=lt_spec)
         self.relax(60)
         cap = self.captured()
+        if cap and self.searB is not None and self.trigB is not None:
+            # latched pose from the same contact-constrained solve as the pull (R14): the relax() loop leaves
+            # up to TOL (0.004 mm) of overlap that depends on the travel step
+            ref = self._pose_ref()
+            if not self._pull_pose(0.0, ref):
+                self.nut.set(ref["nut"]); self.searB.set(ref["sear"]); self.trigB.set(0.0)
+                self.sx, self.sy = ref["sx"], ref["sy"]
         cap_x = self.sx
         th_latched = self.th
         latched_fi = _eval_trigger_forces(self, f_string, mu, lt_spec) if cap else _eval_trigger_forces(self, 0.0, mu, lt_spec)
@@ -1140,6 +1395,10 @@ class _LatchSim:
             self.log("trigger pulled")
             trig_step = max(1e-3, float(trigger_step_deg))
             n_trig = int(math.floor(14.0 / trig_step + 1e-9)) + 1  # 0 .. 14 deg (legacy: 57 x 0.25)
+            if self.searB is not None and self.trigB is not None:
+                sear_break_deg, peak_trigger_pull = self._static_pull(
+                    trig_step, n_trig, f_string, mu, lt_spec, frames, trigger_curve, peak_trigger_pull)
+                n_trig = 0  # the iterative loop below is only for the legacy sear-less latch
             for k in range(n_trig):
                 deg = k * trig_step
                 self.trig_pull_override_deg = deg
