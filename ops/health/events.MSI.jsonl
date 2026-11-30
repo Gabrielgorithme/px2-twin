@@ -1,2 +1,3 @@
 {"t": "2026-11-30T21:06:01+01:00", "pc": "MSI", "kind": "milestone", "text": "bootstrap test"}
 {"t": "2026-11-30T21:22:21+01:00", "pc": "MSI", "kind": "info", "text": "AUD-M: DRY-01 commit 55db063 on origin/task/DRY-01 was made on Winder under a personal name and school e-mail instead of px2-winder noreply. Public repo. Not on main. Other Winder lanes may do the same on their first commit; check the git identity there."}
+{"t": "2026-11-30T21:28:53+01:00", "pc": "MSI", "kind": "info", "text": "CAD-00: backup zip to OneDrive root (OneDrive\\PX2_backup_*) denied by permission system; backup kept in C:\\PX2work\\run\\CAD.scratch. Supervisor to decide CAD backup location before CAD-03."}
