@@ -1,0 +1,8 @@
+{
+  "notes": "EXAMPLE ONLY. These numbers are not measurements; they show the file format. A real file goes in data/test_data/ with the real source.",
+  "items": {
+    "limbs_strings.E_GPa": {"value": 33.0, "provenance": "measured", "source": "EXAMPLE: hang test #33, 2 strips, 3-point bend, date", "unit": "GPa"},
+    "plates_sliders.mu": {"value": 0.12, "provenance": "measured", "source": "EXAMPLE: incline test, slider on 7075 slot, dry, 5 runs"},
+    "shot_energy.cam_mass": {"value": 22.0, "provenance": "measured", "source": "EXAMPLE: LeftCam weighed, 0.01 g scale", "unit": "g"}
+  }
+}
