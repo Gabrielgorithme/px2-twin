@@ -45,3 +45,13 @@
 {"t": "2026-12-01T11:04:07+01:00", "pc": "MSI", "kind": "info", "text": "MSI: full pytest on task/CAD-11 took over 10 min (first run stopped by the 10 min background limit, rerun completed)."}
 {"t": "2026-12-01T11:06:44+01:00", "pc": "MSI", "kind": "info", "text": "CAD-11 session 2 ended without submit: content finished, still waiting for a CORE task that adds the CAD-11 snapshot and raw export to drift KNOWN_* (SUP-1796119442). Each such session counts toward the stall limit."}
 {"t": "2026-12-01T11:09:18+01:00", "pc": "MSI", "kind": "info", "text": "CAD-11 session 3 ended without submit: content finished, waiting for CORE-25 (decided by SUP at 11:07 but not yet in BOARD.json at origin/main 804faf4) to classify 2026-12-01_cam_grooves_hooks.json and 2026-12-01_CAD-11_raw in drift.py; test_drift 5 fails on those names only. Third session without submit."}
+{"t": "2026-12-01T12:00:34+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-23 done: Classify CAD-10's anchor envelope in the drift detector so CAD-10 can submit"}
+{"t": "2026-12-01T12:21:55+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-09 done: Second read: limb holder stack, string seat, carriage pins, values the drift detector still takes from documents"}
+{"t": "2026-12-01T12:42:14+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-11 done: Primary string as the CAD has it today: the draw curve on the CAD's string path"}
+{"t": "2026-12-01T12:57:45+01:00", "pc": "MSI", "kind": "milestone", "text": "BAL-02 done: Energy-balance launch model"}
+{"t": "2026-12-01T13:07:16+01:00", "pc": "MSI", "kind": "blocker", "text": "parked CAD-12: CAD-12 is complete on origin/task/CAD-12 (snapshot data/cad_snapshots/2026-12-01_asbuilt_3.json, builder 150/150 self-ch"}
+{"t": "2026-12-01T13:14:41+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-20 done: Gabriel's limits of 2026-12-01: strain 0.77 %, hand force 120 N at the ArmSpacer, crank 140 deg"}
+{"t": "2026-12-01T13:24:45+01:00", "pc": "MSI", "kind": "blocker", "text": "CAD-10 parked after 3 failed audits"}
+{"t": "2026-12-01T13:25:49+01:00", "pc": "MSI", "kind": "info", "text": "CAD-03 MSI: SolidWorks hung (Not Responding, 100% one core, >6 min) on a script that opened SliderBody_MidPlateV2 while PX2 was open and edited Sketch10 (EditSketch, delete Fixed relation, SetCoords). Killed PID 15136, restarting. P2 edit was already saved."}
+{"t": "2026-12-01T13:43:54+01:00", "pc": "MSI", "kind": "info", "text": "AUD-M2: MSI at ~93% CPU from other sessions; full pytest took ~19 min (402 passed)"}
+{"t": "2026-12-01T13:49:32+01:00", "pc": "MSI", "kind": "blocker", "text": "VIS-07 parked after 3 failed audits"}
