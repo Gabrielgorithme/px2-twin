@@ -1,6 +1,8 @@
 # TRIG-11 Contact geometry that does not depend on faceting (dowels, edge breaks as exact arcs)
 
-Branch `task/TRIG-11`, 5 commits on top of `origin/main` (`5078d0b`), 2026-12-01, PC Winder. Every number of the
+Branch `task/TRIG-11`, 5 commits on top of `5078d0b` plus a merge of `origin/main` before submitting (70 commits; the
+only code it brings is `latch_contact/asbuilt_geometry.py` and its tests, which do not import the sim: 23 of 23 pass
+after the merge; the full suite, 348 of 348, ran just before it), 2026-12-01, PC Winder. Every number of the
 twin is `simulated` (2D latch twin, rigid parts, Coulomb friction, quasi-static, 517 N at the nut). Nothing here is
 measured or validated. Frame B, mm, N, deg. All tables and commands: `docs/trigger_v3/convergence.md` section 8.
 
