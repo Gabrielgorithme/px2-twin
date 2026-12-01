@@ -21,7 +21,8 @@ Cross-check family = the engine's own (kink 5.352, handoff string, length kink N
 | BAL-02 reference_2dof | 58.32 | (auditor: 1034–1338 N 2–3 mm past brace) | 147.36 m/s |
 | BAL-02 closure (its result) | 57.48 | 1147 | |
 
-So +1.5 % on the reference and +3.0 % on BAL-02's result: inside 5 %, but it still needs the term-by-term explanation.
+250 gr (dt 0.5 µs): 47.652 m/s, eff 0.943, Tp peak 908 N at s +8.9, Ts 1215, axle 2000 N (BAL-02: 47.3). 400 gr: 38.167 m/s, eff 0.968, Tp 501 N at +6.9 (BAL-02: 38.1); residual −3.3 mJ there (look at why: largest of the three).
+So at 154 gr +1.5 % on the reference and +3.0 % on BAL-02's result: inside 5 %, but it still needs the term-by-term explanation.
 Partition at exit, 154 gr: bolt 17.49, bow PE above brace 0.98, bow KE 0.58, damping 0.34, nock/string KE 0.11 J.
 
 Two earlier versions of the string geometry (in git history of this file only through this session's edits, not committed) are why the exact wrap was needed:
