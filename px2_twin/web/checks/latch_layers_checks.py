@@ -652,12 +652,89 @@ def stack_check(c, view, vis, st, xf):
     return ok, out
 
 
+def voids_check(c, view, vis, xf):
+    """'voids (slots, counterbores)' toggle on the side view: the paint it removes lies inside the void outlines
+    (frame B, + 2.5 px for the dashed outline) and nowhere else, and every void loses hatch paint over at least 10 %
+    of its area (hatch 1.2 px every 8 px diagonally, about 30 % when drawn, 0 when not)."""
+    on, off, s, restored, _ = toggle_diff(c, "voids", "side")
+    diff = np.any(on != off, axis=2)
+    to_px = xf["side"][2]
+    voids = [l for l in view["layers"] if l["id"] in set(vis) and l["kind"] == "void"]
+    polys = {l["id"]: unary_union([Polygon(to_px(r["outer"]), [to_px(h) for h in r["holes"]]) for r in l["rings"]]).buffer(0) for l in voids}
+    zone = unary_union(list(polys.values())).buffer(2.5) if polys else Polygon()
+    ys, xs = np.nonzero(diff)
+    X, Y = (xs + 0.5) / s, (ys + 0.5) / s
+    stray = int((~shapely.contains_xy(zone, X, Y)).sum()) if len(X) else 0
+    per = {i: round(float(shapely.contains_xy(P, X, Y).sum()) / max(P.area * s * s, 1.0), 3) for i, P in polys.items()}
+    ok = restored and stray == 0 and bool(per) and all(v >= 0.1 for v in per.values())
+    return ok, {"restored": restored, "changed_px": int(diff.sum()), "stray_px": stray, "changed_fraction_per_void": per}
+
+
+def colour_check(c, view, vis, st, xf):
+    """Which shape is which row: the table swatch of a layer has the RGB the canvases draw that layer in. Read where
+    the layer is the only one painted (its shape minus every other visible layer, 4 px inside, off the grid lines,
+    labels and markers), on both canvases; median RGB within COLOUR_TOL of the swatch. Hatched voids are skipped.
+    Layers with no such region (identical outlines, fully covered) are counted, not tested."""
+    sw = c.js("Object.fromEntries([...document.querySelectorAll('.ll-table tbody tr')].map(tr=>[tr.dataset.id,"
+              "getComputedStyle(tr.querySelector('.ll-sw')).backgroundColor]))")
+    by_id = {l["id"]: l for l in view["layers"]}
+    bar_z = [xf["stack"][2]([[0.0, ec["point_B"][1]]])[0][1] for ec in E.contacts(view, vis)]   # stack contact bars
+    out = {"checked": [], "no_free_region": [], "bad": []}
+    for cv, shape, grid in (("side", side_shape, (5, 5)), ("stack", stack_shape, (None, 10))):
+        a, s = canvas_rgba(c, cv)
+        sx, sz = xf[cv][0], xf[cv][1]
+        shp = {i: shape(by_id[i]) for i in vis}
+        for i in vis:
+            if by_id[i]["kind"] == "void":
+                continue
+            others = unary_union([shp[j] for j in vis if j != i]) if len(vis) > 1 else Polygon()
+            pts = lattice(shp[i].difference(others), sx, sz, *grid)
+            pix = [q for q in xf[cv][2](pts) if not _excluded({"sx": q[0], "sy": q[1]}, st, cv)
+                   and not (cv == "stack" and any(abs(q[1] - zc) < 5 for zc in bar_z))]
+            if len(pix) < 3:
+                out["no_free_region"].append([cv, i])
+                continue
+            rgb = np.median(np.array([a[int(y * s), int(x * s), :3] for x, y in pix]), axis=0)
+            want = np.array([int(v) for v in re.findall(r"[\d.]+", sw[i])[:3]])
+            d = int(np.abs(rgb - want).sum())
+            out["checked"].append([cv, i, d])
+            if d > COLOUR_TOL:
+                out["bad"].append([cv, i, rgb.tolist(), want.tolist()])
+    ok = not out["bad"] and bool(out["checked"])
+    out["n_checked"] = len(out["checked"])
+    out["max_diff"] = max((x[2] for x in out["checked"]), default=None)
+    out["checked"] = out["checked"][:6]
+    return ok, out
+
+
+def colour_every_layer_check(c, data, src):
+    """colour_check for every non-void layer of a source, each shown alone through the page API (solo by click is
+    steps 02-05), so layers that others cover everywhere in the full view are tested too. Restores 'show all'."""
+    view = data["views"][src]
+    out = {"layers": 0, "bad": [], "max_diff": 0}
+    try:
+        for l in view["layers"]:
+            if l["kind"] == "void":
+                continue
+            c.js(f"window.__latchLayers.solo({json.dumps(l['id'])})")
+            st = c.js("window.__latchLayers.state")
+            o, d = colour_check(c, view, [l["id"]], st, expected_xf(c, view["layers"], [l["id"]]))
+            out["layers"] += 1
+            out["max_diff"] = max(out["max_diff"], d["max_diff"] or 0)
+            if not o or d["no_free_region"]:
+                out["bad"].append([l["id"], d["bad"], d["no_free_region"]])
+    finally:
+        c.js("window.__latchLayers.solo(null)")
+    return not out["bad"] and out["layers"] > 0, out
+
+
 def table_check(c, view, vis, hidden):
     """Every row of the layer table against the JSON: id order, label, kind, y from, y to, thickness (y_to - y_from),
-    z min, z max, area, provenance; the show box and the greyed state against the step's hidden / visible set."""
+    z min, z max, area, provenance, and the tooltip (outline, source, provenance, note); the show box and the greyed
+    state against the step's hidden / visible set."""
     rows = c.js("[...document.querySelectorAll('.ll-table tbody tr')].map(tr=>({id:tr.dataset.id,"
                 "cells:[...tr.cells].map(td=>td.textContent.trim()),checked:!!tr.querySelector('input[data-act=\"vis\"]').checked,"
-                "off:tr.classList.contains('off')}))")
+                "off:tr.classList.contains('off'),title:tr.title}))")
     want = E.table_rows(view, vis, hidden)
     bad = []
     if [r["id"] for r in rows] != [w["id"] for w in want]:
@@ -665,8 +742,11 @@ def table_check(c, view, vis, hidden):
     by = {l["id"]: l for l in view["layers"]}
     for r, w in zip(rows, want):
         lab = w["label"] + (" ⚠" if by[w["id"]].get("note") else "")
-        got = [r["cells"][2], r["cells"][3], *r["cells"][4:10], r["cells"][10], r["checked"], r["off"]]
-        exp = [lab, w["kind"], *w["cells"], w["provenance"], w["checked"], w["off"]]
+        l = by[w["id"]]
+        tip = (f"{l['outline']}\nsource: {l['source']}\nprovenance: {l['provenance']}" + (f"\n{l['note']}" if l.get("note") else "")
+               + (f"\n{l['exception']}" if l.get("exception") else ""))
+        got = [r["cells"][2], r["cells"][3], *r["cells"][4:10], r["cells"][10], r["checked"], r["off"], r["title"]]
+        exp = [lab, w["kind"], *w["cells"], w["provenance"], w["checked"], w["off"], tip]
         if got != exp:
             bad.append([w["id"], got, exp])
     return not bad, {"rows": len(rows), "mismatch": bad[:6]}
@@ -695,7 +775,7 @@ def statements_check(c, data, src, vis, hidden=()):
     ok = True
     for name, (o, d) in (("side_marks", side_marks_check(c, view, vis, st, xf)), ("scale_bar", scale_bar_check(c, xf)),
                          ("stack", stack_check(c, view, vis, st, xf)), ("table", table_check(c, view, vis, hidden)),
-                         ("lists", lists_check(c, view, data, src))):
+                         ("lists", lists_check(c, view, data, src)), ("colour", colour_check(c, view, vis, st, xf))):
         res[name] = {"pass": o, **d}
         ok = ok and o
     return ok, res
@@ -778,6 +858,17 @@ def main(argv=None) -> int:
         over_cad = label_overprint(st, "stack") + label_overprint(st, "side")
         miss_cad, nr_cad, ord_cad = ruler_complete(c, st, cad["layers"], ids(cad))
         sm_ok, sm = statements_check(c, data, "cad", ids(cad))
+        voids = [l["id"] for l in cad["layers"] if l["kind"] == "void"]
+        vd_ok, vd = voids_check(c, cad, ids(cad), expected_xf(c, cad["layers"], ids(cad)))
+        c.click_el('input[data-ctl="voids"]')
+        vo_ok, vo = statements_check(c, data, "cad", [i for i in ids(cad) if i not in voids])
+        c.click_el('input[data-ctl="voids"]')
+        sm["voids_toggle"] = {"pass": vd_ok and vo_ok and bool(voids), "voids": voids, "diff": vd,
+                              "voids_off_statements": {k: v["pass"] for k, v in vo.items()}}
+        sm_ok = sm_ok and sm["voids_toggle"]["pass"]
+        ce_ok, ce = colour_every_layer_check(c, data, "cad")
+        sm["colour_every_layer"] = {"pass": ce_ok, **ce}
+        sm_ok = sm_ok and ce_ok
         step("01 Layers toggle opens the layer view, CAD source, every layer painted on both canvases; side view from -y with -y on top; "
              "labels not overprinted (stack and side), every y boundary labelled; markers, carrier lines, thickness labels, ruler, table and lists as the JSON states",
              zoom and st["src"] == "cad" and len(st["drawnSide"]) == n == len(st["drawnStack"]) and px_ok and order_ok and cap_ok
@@ -876,6 +967,9 @@ def main(argv=None) -> int:
         over = label_overprint(st, "stack") + label_overprint(st, "side")
         miss, nr, ordr = ruler_complete(c, st, spec["layers"], ids(spec))
         st_ok, stm = statements_check(c, data, "spec", ids(spec))
+        ce_ok, ce = colour_every_layer_check(c, data, "spec")
+        stm["colour_every_layer"] = {"pass": ce_ok, **ce}
+        st_ok = st_ok and ce_ok
         step("09 v3 spec: every layer painted, nut-sear on the catch insert x nose dowel, sear-trigger on the tail dowel x blade insert; "
              "labels not overprinted (stack and side), every y boundary labelled; markers, carrier lines, thickness labels, ruler, table, lists and badge as the JSON states",
              st["src"] == "spec" and len(st["drawnSide"]) == len(spec["layers"]) and sorted(st["drawnContacts"]) == ["nut-sear", "sear-trigger"]

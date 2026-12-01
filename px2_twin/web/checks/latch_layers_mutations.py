@@ -53,6 +53,12 @@ M = {
     "N12_faces_of_every_part": ("      if (!parts.has(f.part)) continue;\n", ""),
     "N13_ruler_ticks_0_5mm_off": ("ctx.moveTo(X(y), base + 1); ctx.lineTo(X(y), base + 6);", "ctx.moveTo(X(y + 0.5), base + 1); ctx.lineTo(X(y + 0.5), base + 6);"),
     "N14_contact_marker_grey": ("ctx.fillStyle = c.contact ? th.bad : th.muted;", "ctx.fillStyle = th.muted;"),
+    "N15_table_swatch_of_next_layer": ('<span class="ll-sw" style="background:${colour(l, 0.8)}">',
+                                       '<span class="ll-sw" style="background:${colour(v.layers[(v.layers.indexOf(l) + 1) % v.layers.length], 0.8)}">'),
+    "N16_side_pin_drawn_in_next_layer_colour": ('ctx.fillStyle = colour(l, l.kind === "plate" ? 0.22 : 0.55);',
+                                                'ctx.fillStyle = colour(l.kind === "pin" ? v.layers[(v.layers.indexOf(l) + 1) % v.layers.length] : l, l.kind === "plate" ? 0.22 : 0.55);'),
+    "N17_tooltip_without_provenance": (r"\nprovenance: ${l.provenance}${l.note", "${l.note"),
+    "N18_voids_toggle_ignored": ('  if (l.kind === "void" && !st.showVoids) return false;\n', ""),
 }
 orig = JS.read_text(encoding="utf-8")
 summary = {}
