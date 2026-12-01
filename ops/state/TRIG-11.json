@@ -1,0 +1,27 @@
+{
+ "task": "TRIG-11",
+ "state": "needs_audit",
+ "audits": 0,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-12-01T09:21:44+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T10:23:04+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  }
+ ],
+ "branch": "task/TRIG-11",
+ "by": "TRIG",
+ "time": "2026-12-01T10:23:04+01:00",
+ "note": "",
+ "commit": "e2531d4f48ebec81a223332124a9629dfa0c4a6e"
+}

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "created": "2026-11-30",
- "note": "Plan only. Moving state is in ops/state/<TASK>.json. Only the supervisor edits this file. Standing instruction from Gabriel, 2026-12-01: converge, do not loop on numbers. When a figure moves by a few percent, rerun what depends on it and report the new number once, in place; no new correction paragraph. A question answered in ops/requests/done/gabriel-answers-2026-12-01.md stays answered unless a result makes the build unsafe or impossible.",
+ "note": "Plan only. Moving state is in ops/state/<TASK>.json. Only the supervisor edits this file. Standing instruction from Gabriel, 2026-12-01: converge, do not loop on numbers. When a figure moves by a few percent, rerun what depends on it and report the new number once, in place; no new correction paragraph. A question answered in ops/requests/done/gabriel-answers-2026-12-01.md stays answered unless a result makes the build unsafe or impossible. Gabriel, 2026-12-01 08:04 (request SUP-1796108676): he is awake on his phone. A genuinely new decision that NORTH_STAR.md and gabriel-answers-2026-12-01.md do not answer goes to him as helper event blocker \"NEEDS GABRIEL: <question and options>\" (the cloud watchdog pushes it); no FYI, no small number shifts; other work keeps moving.",
  "states": [
   "todo",
   "doing",
@@ -1375,7 +1375,8 @@
    "title": "Cable-anchor envelope and limb width room (read-only)",
    "priority": 1,
    "deps": [
-    "CAD-01"
+    "CAD-01",
+    "CORE-23"
    ],
    "needs_audit": true,
    "outputs": [
@@ -1389,7 +1390,8 @@
     "the free z band for a cable from the cam's secondary track to such a post: z of the secondary track, z faces of the two limbs of the pair (STR quotes 4.3 and 42.5), z of the CableKnob groove today, the z of the primary string and of the bolt and rail, and what the cable passes on its way in the Load and Preload poses; at full draw from the placement in CAD-02's snapshot if merged, else stated as not checked",
     "STR-02's three moved anchors, B(-165, -15), B(-115, 45) and B(-95, 60 to 75): for each, inside or outside the envelope, what is in the way, the nearest feasible point, and what the straight cable from the cam to it crosses (other cable, primary string, limbs, body, the bolt path). An anchor whose cable crosses the bolt path or the string plane at the same z is reported as not feasible, with the clearance",
     "limb width room (STR-02's best points need limbs up to 29.5 mm wide; the CAD has the 25 mm strip, the target build is 20 mm): the width the root holders (CylLimbRetainer, 22.5 mm today), cushions, tip clamps and the neighbours of the limb pair accept as drawn, the part that limits each, and the list of parts that would have to change for a 30 mm strip. Reported only, nothing edited",
-    "provenance: geometry read from the CAD, nothing measured; every value with its source feature or pack file; python -m pytest -q green"
+    "provenance: geometry read from the CAD, nothing measured; every value with its source feature or pack file; python -m pytest -q green",
+    "SUP 2026-12-01 09:00 (blocker 08:40, request CORE-1796110814): r3 is finished and committed; its one failing test is the unclassified anchor_envelope.json in CORE's drift.py. No work on the content and no edit outside CAD's paths. Once CORE-23 is merged, merge origin/main into task/CAD-10, run the suite, submit. The auditor checks audit CAD-10.2's findings and that the merge changed nothing else"
    ],
    "notes": "SUP 2026-12-01 03:00. Request CAD-1796089052 from STR. Why now: STR-02 finds that moving the cable anchor is the only lever on the draw curve with the cams frozen (24.8 J stored against 19.8 J, simulated, not audited) and none of its moved anchors has been checked against the CAD; STR-03 (the pick) waits on this task. Keep it small: one session. It does not wait for CAD-02; if CAD-02 comes back for rework, CAD-02 goes first. AUD-M may have SolidWorks open for CAD-02's third audit while you work: ping first, open PX2 read-only, never close, rebuild or switch the configuration of a document you did not open, and work from the export pack while the auditor's session is using SolidWorks. SolidWorks hung once tonight on a read-only script (00:47): keep scripts short, record any hang with the helper."
   },
@@ -1525,7 +1527,9 @@
     "SUP 2026-12-01 05:05 (requests STR-1796097306 and CAD-1796097257; CAD-10 rework 2 and STR-02 rework, neither audited when this was written: cite data/cad_snapshots/2026-12-01_anchor_envelope.json, docs/cad/anchor_envelope.md, docs/strings/map.md and docs/strings/buildable.md as merged). (a) The anchors of the pick and of each alternative are builds STR-13 solved inside the merged envelope; no figure of STR-02's map at an anchor outside it is carried into the pick, and the re-solves asked for in the 04:10 line are STR-13's. (b) Where CAD-10's margin (flange R 7.5 plus 3.0 mm for the pose offset) and STR-02's keep-out from the cam axle path disagree, the stricter governs. (c) Limbs wider than 25 mm: CAD-10 section 4 answers the stack question: the strip grows outward only, the inner faces stay at z 16.80 / 30.00, so the limb-to-cam gaps stay 2.3 / 2.6 mm; LimbClamp x4, LimbClampSpacer x4, M4x12 x8 and the limb parts change, and the root retainers and rear holders bear on 22.4 / 22.3 mm of the width unless they grow too. A wider build is admissible as an alternative with that parts list and the root bearing width beside it; the best build at 25 mm or less stays next to it (line of 03:35). No limit is changed by this line",
     "SUP 2026-12-01 06:55 (audit CAD-10.2, rework, finding 1; CAD-10 is in rework, cite it as merged): the point given in place of B(-165, -15), B(-171.5, +-21.0), is a collision at the rear stop: its -Y flange is 1.95 mm inside the front-pin dowel there (the keep-out had been swept from full draw, rear pin -180.79, and the carriage goes 2.73 mm further on every cocking stroke). The limit 'or x <= -171.5' of request STR-1796099652 is withdrawn. With the carriage swept from the rear stop the auditor's rerun of the lane's chain gives B(-174.0, +-21.0) as the nearest clean pair (not audited, not checked against the rear-pin hardware or a bracket seat). The pick takes no anchor that was cleared at full draw only",
     "Gabriel 2026-12-01 (ops/requests/done/gabriel-answers-2026-12-01.md): limb strain at full draw 0.77 % (not 1.0 %). Pick the widest limb that holds 0.77 % and 600 N; show 25 mm and 30 mm full-width builds side by side. Prefer no rip; a width under 25 mm is cut from the 25 mm strip with cut edges rounded like the factory edge (lane picks one or both edges). Widening the limb stack (~4.5 mm: LimbClamp x4, LimbClampSpacer x4, M4x12 x8) is allowed. Rear-stop over-travel stays 1.8 mm. Nothing between the hook plates at string height. If no build reaches 11 J at the bolt at 0.77 % (bolt masses of BAL-08), do not relax the strain: report the best numbers for Gabriel",
-    "Gabriel 2026-12-01 (ops/requests/done/gabriel-answers-2026-12-01.md): loads above 600 N on hooks, pins and sliders are resized, not avoided, if the chosen build needs it; the nut, sear, trigger and latch stay sized for 517 / 600 N at the nut and are never relaxed (North Star section 4). Hand force target 120 N at the ArmSpacer grip, crank 140 deg"
+    "Gabriel 2026-12-01 (ops/requests/done/gabriel-answers-2026-12-01.md): loads above 600 N on hooks, pins and sliders are resized, not avoided, if the chosen build needs it; the nut, sear, trigger and latch stay sized for 517 / 600 N at the nut and are never relaxed (North Star section 4). Hand force target 120 N at the ArmSpacer grip, crank 140 deg",
+    "SUP 2026-12-01 09:00 (request STR-1796109602 from CAD, CAD-10 r3, cite as merged; replaces the B(-174.0, +-21.0) of the 06:55 line). The rear-stop-clean room near B(-165, -15) is a pocket x -174.5 to -177.5 at |y| 21.0, closed rearward by the nut-pivot screw head on +Y; nothing below z 9 there (rear-pin dowel z 3-9). If this direction is solved, solve at B(-176.5, +-21.0) (CAD: 2.86 mm to the front-pin dowel at the rear stop, 1.96 mm to the screw head). B(-171.5, +-21.0) and B(-174.0, +-21.0) are not used. The pocket is beside the nut and sear pivots: a post there is reported as 'latch zone, clearance to TRIG-10 not checked' and cannot enter the pick as buildable until TRIG-10 has cleared it. B(-115, 45), B(-102.5, 60.2), B(-100.5, 75.4), groove z 21.18 and the bracket seat stand as in CAD's first request",
+    "SUP 2026-12-01 09:00 (STR-06, merged): every force of the pick and its alternatives is computed with the section of the limb as it would be built: the whole strip (stadium, 25 or 30 mm stock; Gabriel prefers no rip) or ripped_one_edge if a rip is proposed, never scaled_25mm. STR-06 shows the 20 mm one-edge rip of today's build at 621.0 N on the hooks at the rear stop (E 35, simulated, E assumed) against the 600 N the nut, sear and trigger are sized for: a build over 600 N at the rear stop on its real section is not buildable without a trigger re-sizing and is not picked; the report gives the rear-stop figure of each candidate at E 30, 35 and 40"
    ],
    "notes": "SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -1799,7 +1803,8 @@
     "SUP 2026-12-01 05:50 (request STR-1796099652 from CAD, CAD-10 rework 2, in audit since 05:42; and audit STR-02.2, ops/audits/STR-02.2.md, rework). From CAD: the nearest clean anchor to B(-165, -15) is the pair B(-171.5, +/-21.0), not B(-165, +21.0); the carriage's front-pin hardware stands outboard of the body plates to y +15.5 and -21.5 at z 14 to 20 along the whole front slot (x -164 to -5), so a post near the body needs y >= +23.5 or y <= -29.5 along that travel, or x <= -171.5; at B(-171.5, -21.0) the flange is 0.64 mm from the front-pin dowel at full draw; a bracket on the OutPlateV2 face for B(-115, 45) can seat only on z 20.0 to 23.0 or 9.0 to 14.0. From the audit, all three apply here whatever STR-02's rework does: (F1) the primary track is the one the CAD has: R6 groove from 180 to 131.8 deg, then a flat about 23.0 mm long, then a corner of about R 6.5 (auditor's read of the LeftCam mesh; in a new file, the snapshot is frozen; labelled assumed until CAD-11 has read it from the sketch); no fill or energy is quoted from a row whose brace or full-draw pose leaves the real track. (F2) the cable length is given in a way that does not need the CAD Load pose (absolute length, or a reference at a solved pose); 'cable off the track' is decided from solved poses; an optimum on the edge of the searched range is not a result. (F3) 'own side' uses the knob: post y >= 12.5 + 9.0 = 21.5 with the CAD knob. (O3) the anchor axis is nearly degenerate along the cable's line of action: map in cable direction and length if that needs fewer solves. The auditor's coarse search found 25.07 J at B(-180, -40) (width 29.99, fill 0.334), above the map's 24.95 J: check it against the envelope",
     "SUP 2026-12-01 06:55 (audit CAD-10.2, rework, finding 1; CAD-10 is in rework, cite it as merged): the point given in place of B(-165, -15), B(-171.5, +-21.0), is a collision at the rear stop: its -Y flange is 1.95 mm inside the front-pin dowel there (the keep-out had been swept from full draw, rear pin -180.79, and the carriage goes 2.73 mm further on every cocking stroke). The limit 'or x <= -171.5' of request STR-1796099652 is withdrawn. With the carriage swept from the rear stop the auditor's rerun of the lane's chain gives B(-174.0, +-21.0) as the nearest clean pair (not audited, not checked against the rear-pin hardware or a bracket seat). Every anchor of this map is judged against the mechanism at the rear stop, not at full draw; an anchor rear of x -164 near the body is taken only from CAD-10's merged envelope",
     "SUP 2026-12-01 07:15 (request CORE-1796104925, STR-06): until CORE-15 is merged the schema has no stock-width field and section_mode 'ripped_one_edge' raises above w 22.5 at t 5. For every limb wider than 22.5 mm the map states the stock (30 mm strip), the section used and its I, calls px2_twin.core.sections directly with stock_width 30.0 if the ripped section is run, and keeps the rectangular section as the bound the pick is held to (STR-03, G-03). No limb is reported as buildable from a strip that cannot give its width",
-    "Gabriel 2026-12-01 (ops/requests/done/gabriel-answers-2026-12-01.md): limb strain at full draw 0.77 % (not 1.0 %). Pick the widest limb that holds 0.77 % and 600 N; show 25 mm and 30 mm full-width builds side by side. Prefer no rip; a width under 25 mm is cut from the 25 mm strip with cut edges rounded like the factory edge (lane picks one or both edges). Widening the limb stack (~4.5 mm: LimbClamp x4, LimbClampSpacer x4, M4x12 x8) is allowed. Rear-stop over-travel stays 1.8 mm. Nothing between the hook plates at string height. If no build reaches 11 J at the bolt at 0.77 % (bolt masses of BAL-08), do not relax the strain: report the best numbers for Gabriel"
+    "Gabriel 2026-12-01 (ops/requests/done/gabriel-answers-2026-12-01.md): limb strain at full draw 0.77 % (not 1.0 %). Pick the widest limb that holds 0.77 % and 600 N; show 25 mm and 30 mm full-width builds side by side. Prefer no rip; a width under 25 mm is cut from the 25 mm strip with cut edges rounded like the factory edge (lane picks one or both edges). Widening the limb stack (~4.5 mm: LimbClamp x4, LimbClampSpacer x4, M4x12 x8) is allowed. Rear-stop over-travel stays 1.8 mm. Nothing between the hook plates at string height. If no build reaches 11 J at the bolt at 0.77 % (bolt masses of BAL-08), do not relax the strain: report the best numbers for Gabriel",
+    "SUP 2026-12-01 09:00 (request STR-1796109602 from CAD, CAD-10 r3, cite as merged; replaces the B(-174.0, +-21.0) of the 06:55 line). The rear-stop-clean room near B(-165, -15) is a pocket x -174.5 to -177.5 at |y| 21.0, closed rearward by the nut-pivot screw head on +Y; nothing below z 9 there (rear-pin dowel z 3-9). If this direction is solved, solve at B(-176.5, +-21.0) (CAD: 2.86 mm to the front-pin dowel at the rear stop, 1.96 mm to the screw head). B(-171.5, +-21.0) and B(-174.0, +-21.0) are not used. The pocket is beside the nut and sear pivots: a post there is reported as 'latch zone, clearance to TRIG-10 not checked' and cannot enter the pick as buildable until TRIG-10 has cleared it. B(-115, 45), B(-102.5, 60.2), B(-100.5, 75.4), groove z 21.18 and the bracket seat stand as in CAD's first request"
    ],
    "notes": "SUP 2026-12-01 05:05. Why: STR-02's map was swept before anyone had read where a cable post can stand. CAD-10 (audit 1 and its rework) takes out or moves every one of its moved anchors: B(-165, -15) is not feasible, B(-115, 45) has no carrier, the B(-95, 60 to 75) family moves 5.5 to 7.5 mm rearward and then falls inside STR-02's own cam keep-out. The best build that can be made is therefore not in the map, and three point re-solves inside STR-03 would not find it: the optimum inside the feasible set may sit elsewhere. STR-03 depends on this task and takes its anchors from it. Order in the lane: after STR-09's rework; it needs STR-02 and CAD-10 merged. On Fable from the start: STR-02 failed its first audit on exactly this point (three of eight picks with the post inside the cam, the best point on a grid edge) and the pick waits on the result. Sweeps of this size took 51 min for 2292 solves with 4 workers on Winder (STR, 04:57): plan the refinement, do not rerun the whole map. Winder load: at most 4 worker processes, one pytest at a time, the test files of your own package while you work and the full suite once before submitting. Commit identity: the helper refuses at submit any commit whose author or committer is not exactly the px2-<pc> identity, and prints the fix. Never write a personal address in a file."
   },
@@ -2302,6 +2307,69 @@
     "request CORE-1796106830 (TRIG): pyproject addopts '-q' plus the '-q' every lane is told to use gives -qq and no 'N passed in T s' line. Drop '-q' from addopts so python -m pytest -q prints the summary line; no test selected, skipped or marked differently (same collected count before and after, shown)",
     "small task: no other change; full suite green"
    ]
+  },
+  {
+   "id": "CORE-23",
+   "lane": "CORE",
+   "title": "Classify CAD-10's anchor envelope in the drift detector so CAD-10 can submit",
+   "priority": 1,
+   "deps": [],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/core/drift.py (one KNOWN_SNAPSHOTS entry)",
+    "ops/reports/CORE-23.md"
+   ],
+   "acceptance": [
+    "request CORE-1796110814 from CAD: data/cad_snapshots/2026-12-01_anchor_envelope.json (CAD-10's required output, on task/CAD-10) is not in KNOWN_SNAPSHOTS, so tools/drift.py exits 3 and tests/test_drift.py::test_cad02_snapshot_and_cad01_pack_are_classified_and_read fails on that branch. Add one entry classifying it as not a CAD reading of twin parameters: CAD-10 cable-anchor envelope, derived from the CAD-01 pack and the CAD-02 snapshot, read by STR, no twin parameter read from it",
+    "no test, tolerance or comparison edited; the guard that refuses an unclassified snapshot or export stays as it is",
+    "shown in the report: full suite green on the branch, and tests/test_drift.py green on a local merge of the branch with origin/task/CAD-10",
+    "small task: no other change. CORE-19 edits the same file (KNOWN_EXPORTS): if CORE-19 is merged first, merge origin/main before submitting; if it is still open, the two entries are independent and either merge order must leave tests/test_drift.py green"
+   ],
+   "notes": "SUP 2026-12-01 09:00. Same pattern as CORE-19 (CAD-09 deadlock). CAD-10 is priority 1 and STR-03 (the pick) waits on it. Run tests/test_drift.py while you work and the full suite once; Winder is slow (full suite 20-36 min under load)."
+  },
+  {
+   "id": "BAL-09",
+   "lane": "BAL",
+   "title": "Mass model on STR-10's limb split (212 free / 20 rigid, TipGrip)",
+   "priority": 2,
+   "deps": [
+    "STR-10",
+    "BAL-07"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "docs/ballistics/masses.md",
+    "data file of masses and inertias",
+    "ops/reports/BAL-09.md"
+   ],
+   "acceptance": [
+    "request BAL-1796112195 from STR: once STR-10 is merged, the limb mass split follows TipGrip in px2_twin/sims/draw_force/root.py: 212 mm free and 20 mm rigid in the LimbClamp (axle 10.0 mm from the start of the grip, 7.76 off the axis; CAD-09 key limb_tip_clamp if CAD-09 is merged); with the two-support root the free limb is 190 mm (starts at s 22). Both roots are given, labelled by root option",
+    "the 182 / 50 split of BAL-01 stays as the default for existing presets until a preset selects the new option (CORE-24); the effective moving mass at the nock is given for 182/50, 212/20 and 190/20, with the change in g and %, each labelled simulated or assumed",
+    "no threshold, check or test edited; full suite green"
+   ],
+   "notes": "SUP 2026-12-01 10:05 from request BAL-1796112195. Small task. Winder is slow: run your package's tests while working, the full suite once."
+  },
+  {
+   "id": "CORE-24",
+   "lane": "CORE",
+   "title": "DesignSpec fields for STR-10's limb root and tip grip options",
+   "priority": 2,
+   "deps": [
+    "STR-10"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/core/ (DesignSpec and preset loading)",
+    "tests for the new fields",
+    "ops/reports/CORE-24.md"
+   ],
+   "acceptance": [
+    "request CORE-1796112189 from STR: a preset can select limbs_strings.root_model 'rigid_clamp' (default) | 'two_support' with the RootOption fields (crown_R, blend_R, shifts, tpu_E_MPa, tpu_width_mm, screw_contact) and a tip grip (free_length 212, axle_offset_local (10, 7.76)), passed to draw_force's SIM.run_with(design, cad, root=..., tip=...); the engine and the viewer pick them up from the preset",
+    "defaults leave every existing preset's results bit-identical (shown in the report on every preset, frozen_* and cad_baseline included); frozen presets are not edited; a new preset may be added to exercise the options",
+    "if CAD-09's asbuilt_2 snapshot is merged, the tip grip values may come from its limb_tip_clamp key with provenance; otherwise they are labelled assumed",
+    "no threshold, check or test edited; full suite green"
+   ],
+   "notes": "SUP 2026-12-01 10:05 from request CORE-1796112189. STR-03 calls run_with directly until this merges, so it does not block the pick."
   }
  ],
  "parked_for_gabriel": [

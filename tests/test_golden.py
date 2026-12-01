@@ -30,8 +30,10 @@ def test_end_to_end_golden_presets():
     # - latch_corner_contact (brief v2 section 5.2): the sear nose corner carries both latch contacts;
     # - latch_hold_angle (R6, decision D11): the latched trigger has a +1.82 deg self-opening tendency
     #   (the same number latch_self_hold reports as a WARN).
+    # - lever_rear_stop_angle (CORE-02, new row): with the frozen lever (R 85, L 126.75) the crank opens to
+    #   148.07 deg at the rear stop, past the 135 deg where the lever plates meet the handles in the CAD.
     fails_f = {c.id for c in res_f.checks if c.status == "FAIL"}
-    assert fails_f == {"latch_corner_contact", "latch_hold_angle"}, fails_f
+    assert fails_f == {"latch_corner_contact", "latch_hold_angle", "lever_rear_stop_angle"}, fails_f
 
 
 def test_dag_cache_hits_and_mu_sensitivity():

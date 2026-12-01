@@ -1,7 +1,7 @@
 {
  "task": "CORE-19",
- "state": "doing",
- "audits": 0,
+ "state": "audited",
+ "audits": 2,
  "attempts": 0,
  "history": [
   {
@@ -10,10 +10,68 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T09:11:21+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T09:13:33+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T09:41:58+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M2",
+   "note": "audit #1 pass"
+  },
+  {
+   "t": "2026-12-01T09:58:28+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "tests fail on main after merge:\nbute__(\"exception\")\n>       raise exc_type(*exc_args)\nE       ModuleNotFoundError: No module named 'networkx'\n\nC:\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\trimesh\\exceptions.py:35: ModuleNotFoundError\n============================== warnings summary =============="
+  },
+  {
+   "t": "2026-12-01T09:59:14+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T10:00:11+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "SUP",
+   "note": "Not a task fault: merge on MSI failed only because networkx was missing from MSI's venv (needed by trimesh in string_opt/test_track.py, added by STR-02). Installed at 10:0x, test_track passes 13/13 on MSI, networkx added to ops/run/requirements.extra.txt. Same commit, no change needed: auditor confi"
+  },
+  {
+   "t": "2026-12-01T10:01:15+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T10:22:30+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W2",
+   "note": "audit #2 pass"
   }
  ],
  "branch": "task/CORE-19",
- "by": "CORE",
- "time": "2026-12-01T08:09:30+01:00",
- "note": ""
+ "by": "AUD-W2",
+ "time": "2026-12-01T10:22:30+01:00",
+ "note": "audit #2 pass",
+ "commit": "4bb9e06b7126254d015655d3f20ab83a43093a51",
+ "auditor": "AUD-W2"
 }
