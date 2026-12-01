@@ -1,7 +1,7 @@
 {
  "task": "CORE-20",
- "state": "doing",
- "audits": 0,
+ "state": "done",
+ "audits": 2,
  "attempts": 0,
  "history": [
   {
@@ -10,10 +10,68 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T10:59:03+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T11:02:29+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T11:25:01+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W",
+   "note": "audit #1: rework, see ops/audits/CORE-20.1.md"
+  },
+  {
+   "t": "2026-12-01T12:01:54+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T12:24:34+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T12:28:08+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T12:48:38+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #2 pass"
+  },
+  {
+   "t": "2026-12-01T13:14:34+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/CORE-20",
- "by": "CORE",
- "time": "2026-12-01T10:24:58+01:00",
- "note": ""
+ "by": "SUP",
+ "time": "2026-12-01T13:14:34+01:00",
+ "note": "merged into main",
+ "commit": "8194b47e837e696b738c898e0f615a3e35ce85bd",
+ "auditor": "AUD-M"
 }
