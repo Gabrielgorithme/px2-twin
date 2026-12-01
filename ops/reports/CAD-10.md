@@ -77,8 +77,13 @@ SolidWorks was not opened and the lock was not taken: everything comes from the 
 - **Free z band: PASS for Load, Preload, the simulated stroke, CAD-02's full-draw placement and the rear stop.** `passes.py`, `fulldraw.py`; doc §2, §2b. Limit: two placed poses, not a SolidWorks solve.
 - **Three moved anchors: PASS.** Inside or outside, in the way, nearest point with margin, what the cable crosses, for the pair of posts. B(−165, −15) is reported not feasible. `anchors.py`, `anchors2.py`, `search165.py`; doc §1.
 - **Limb width room: PASS.** Unchanged. `limbw.py`, `contact.py`; doc §4.
-- **Provenance; sources; pytest green: PASS.**
-  - `python -m pytest -q`: @@PYTEST@@ (log `CAD.scratch/pytest_cad10_r3.txt`, run on the final tree; the tools are not imported by any test).
+- **Provenance; sources; pytest green: FAIL on pytest, not on this task's content. Not submitted until it is green.**
+  - Provenance and sources: PASS (every value in the json carries its source; labels as in the header).
+  - `python -m pytest -q` on the final tree: **278 passed, 1 failed**, exit 1 (log `CAD.scratch/pytest_cad10_r3.txt`).
+  - The failure is `tests/test_drift.py::test_cad02_snapshot_and_cad01_pack_are_classified_and_read`: `tools/drift.py` exits 3 because `2026-12-01_anchor_envelope.json` is not listed in `KNOWN_SNAPSHOTS` of `px2_twin/core/drift.py`. That gate came in with CORE-09, after audit 2 (which had 173 tests green). The file is this task's required output; `drift.py` and the test are CORE's.
+  - Nothing was edited to get round it. Request **CORE-1796110814** asks for one entry in `KNOWN_SNAPSHOTS` ("not a CAD reading"). Blocker event recorded.
+  - Shown without editing: `python -m tools.drift --preset asbuilt_2026_12_01 --quiet --allow-stale` exits 1, which is what the test expects; and with the key added in memory only, all 127 tests of `tests/test_drift.py` pass.
+  - The tools of this task are not imported by any test.
   - Reproduction and convergence: last section.
 
 ## Assumptions
@@ -137,4 +142,4 @@ SolidWorks was not opened and the lock was not taken: everything comes from the 
   - recommended points by at most 0.08 mm (the B(−95, 67.5) point on the 75 path, in y);
   - the nearest clean pair stays B(−174.5, ±21.0); no inside/outside or clean/not-clean verdict changes.
 - **Independent cross-check.** The rear-stop numbers of audit 2 (its own placement and distance code) are reproduced by the committed tools: hardware gaps 1.40, 4.06, 4.27, 7.18; body-plate areas to 0.2 mm²; nearest clean pair B(−174.0, ±21.0) before the band fix.
-- **PC.** Each chain took about 20 minutes with three running side by side (about 8 alone in revision 2); `fulldraw.py` is the slow step. No SolidWorks call was made, so no hang to report.
+- **PC.** The full pytest took about 30 minutes with 28–36 python processes on the PC (event recorded). Each chain took about 20 minutes with three running side by side (about 8 alone in revision 2); `fulldraw.py` is the slow step. No SolidWorks call was made, so no hang to report.
