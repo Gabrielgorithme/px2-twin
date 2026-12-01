@@ -1,6 +1,6 @@
 # STR-13 Best build on the anchors and the limb stack the CAD accepts: the map re-run inside CAD-10's envelope
 
-Branch `task/STR-13`, 12 commits, 2026-12-01, WINDER. Two sessions. The session-1 wip note is archived in `ops/reports/_archive/STR-13.wip.session1.md`.
+Branch `task/STR-13`, 10 commits on top of main, 2026-12-01, WINDER. Two sessions. The session-1 wip note is archived in `ops/reports/_archive/STR-13.wip.session1.md`.
 
 ## Result
 
