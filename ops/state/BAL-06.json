@@ -1,7 +1,7 @@
 {
  "task": "BAL-06",
- "state": "auditing",
- "audits": 1,
+ "state": "audited",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -52,12 +52,47 @@
    "to": "auditing",
    "by": "AUD-W2",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T09:22:48+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W2",
+   "note": "audit #2: rework, see ops/audits/BAL-06.2.md"
+  },
+  {
+   "t": "2026-12-01T09:34:47+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T10:04:03+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T10:07:46+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T10:20:20+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M2",
+   "note": "audit #3 pass"
   }
  ],
  "branch": "task/BAL-06",
- "by": "AUD-W2",
- "time": "2026-12-01T08:44:02+01:00",
- "note": "",
- "commit": "354a8030db6b3e58a0a0d68f9ae24076e442521d",
- "auditor": "AUD-W2"
+ "by": "AUD-M2",
+ "time": "2026-12-01T10:20:20+01:00",
+ "note": "audit #3 pass",
+ "commit": "00498e21a2af36268a2610a6d15a4cc3c0dd4db8",
+ "auditor": "AUD-M2"
 }
