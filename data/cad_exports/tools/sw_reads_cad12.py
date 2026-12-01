@@ -16,7 +16,9 @@ What is read:
   points and ellipses in model coordinates of the part (sketch transform applied here).
 - every face of every solid body: surface type and parameters, area, the face's own
   sense (FaceInSurfaceSense) so that the outward normal of a plane is
-  PlaneParams normal * (+1 if sense else -1), and the loops as coedges in loop order:
+  PlaneParams normal * (+1 if sense else -1) [WRONG: checked against the CAD-01 meshes
+  in build_cad12.py, the outward normal is -n_raw if sense else +n_raw; the raw field
+  n_out written by this reader is not used], and the loops as coedges in loop order:
   edge type (line, circle, ellipse, other), start and end points in loop order,
   circle centre/axis/radius, and curve tessellation points (chord 1e-4 mm) for every
   non-line edge. Feature that owns each face (IFace2.GetFeature).
