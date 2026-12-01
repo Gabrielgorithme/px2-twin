@@ -1,0 +1,381 @@
+{
+"relations": [
+{
+"type": 9,
+"type_name": "swConstraintType_COINCIDENT",
+"entity_types": [
+3,
+2
+],
+"entities": [
+{
+"other": true
+},
+{
+"point_sketch_mm": [
+-0.0,
+183.6433
+]
+}
+]
+},
+{
+"type": 6,
+"type_name": "swConstraintType_TANGENT",
+"entity_types": [
+4,
+3
+],
+"entities": [
+{
+"segment_type": 1,
+"length_mm": 2.2273,
+"construction": false
+},
+{
+"segment_type": 0,
+"length_mm": 115.8625,
+"construction": false
+}
+]
+},
+{
+"type": 6,
+"type_name": "swConstraintType_TANGENT",
+"entity_types": [
+4,
+3
+],
+"entities": [
+{
+"segment_type": 1,
+"length_mm": 2.2273,
+"construction": false
+},
+{
+"segment_type": 0,
+"length_mm": 3.5236,
+"construction": false
+}
+]
+},
+{
+"type": 32,
+"type_name": "swConstraintType_USEEDGE",
+"entity_types": [
+7,
+7
+],
+"entities": [
+{
+"other": true
+},
+{
+"segment_type": 3,
+"length_mm": 43.1967,
+"construction": false
+}
+]
+},
+{
+"type": 32,
+"type_name": "swConstraintType_USEEDGE",
+"entity_types": [
+7,
+7
+],
+"entities": [
+{
+"other": true
+},
+{
+"segment_type": 3,
+"length_mm": 12.2473,
+"construction": false
+}
+]
+},
+{
+"type": 6,
+"type_name": "swConstraintType_TANGENT",
+"entity_types": [
+7,
+3
+],
+"entities": [
+{
+"segment_type": 3,
+"length_mm": 8.259,
+"construction": true
+},
+{
+"segment_type": 0,
+"length_mm": 7.1764,
+"construction": false
+}
+]
+},
+{
+"type": 6,
+"type_name": "swConstraintType_TANGENT",
+"entity_types": [
+7,
+3
+],
+"entities": [
+{
+"segment_type": 3,
+"length_mm": 43.1967,
+"construction": false
+},
+{
+"segment_type": 0,
+"length_mm": 115.8625,
+"construction": false
+}
+]
+},
+{
+"type": 14,
+"type_name": "swConstraintType_SAMELENGTH",
+"entity_types": [
+3,
+3
+],
+"entities": [
+{
+"segment_type": 0,
+"length_mm": 10.1192,
+"construction": false
+},
+{
+"segment_type": 0,
+"length_mm": 10.1192,
+"construction": false
+}
+]
+},
+{
+"type": 27,
+"type_name": "swConstraintType_COLINEAR",
+"entity_types": [
+3,
+3
+],
+"entities": [
+{
+"segment_type": 0,
+"length_mm": 7.1764,
+"construction": false
+},
+{
+"segment_type": 0,
+"length_mm": 6.45,
+"construction": true
+}
+]
+},
+{
+"type": 27,
+"type_name": "swConstraintType_COLINEAR",
+"entity_types": [
+3,
+3
+],
+"entities": [
+{
+"segment_type": 0,
+"length_mm": 7.1764,
+"construction": false
+},
+{
+"segment_type": 0,
+"length_mm": 5.55,
+"construction": true
+}
+]
+},
+{
+"type": 32,
+"type_name": "swConstraintType_USEEDGE",
+"entity_types": [
+7,
+7
+],
+"entities": [
+{
+"other": true
+},
+{
+"segment_type": 3,
+"length_mm": 8.259,
+"construction": true
+}
+]
+},
+{
+"type": 13,
+"type_name": "swConstraintType_ATINTERSECT",
+"entity_types": [
+3,
+3,
+2
+],
+"entities": [
+{
+"segment_type": 0,
+"length_mm": 115.8625,
+"construction": false
+},
+{
+"segment_type": 0,
+"length_mm": 3.5236,
+"construction": false
+},
+{
+"point_sketch_mm": [
+4.9,
+183.6433
+]
+}
+]
+},
+{
+"type": 4,
+"type_name": "swConstraintType_HORIZONTAL",
+"entity_types": [
+3
+],
+"entities": [
+{
+"segment_type": 0,
+"length_mm": 3.5236,
+"construction": false
+}
+]
+},
+{
+"type": 17,
+"type_name": "swConstraintType_FIXED",
+"entity_types": [
+2
+],
+"entities": [
+{
+"point_sketch_mm": [
+62.0409,
+58.6595
+]
+}
+]
+},
+{
+"type": 17,
+"type_name": "swConstraintType_FIXED",
+"entity_types": [
+7
+],
+"entities": [
+{
+"segment_type": 3,
+"length_mm": 27.5836,
+"construction": false
+}
+]
+},
+{
+"type": 17,
+"type_name": "swConstraintType_FIXED",
+"entity_types": [
+3
+],
+"entities": [
+{
+"segment_type": 0,
+"length_mm": 3.5236,
+"construction": false
+}
+]
+},
+{
+"type": 1,
+"type_name": "swConstraintType_DISTANCE",
+"entity_types": [
+2,
+2
+],
+"entities": [
+{
+"other": true
+},
+{
+"point_sketch_mm": [
+4.9,
+183.6433
+]
+}
+],
+"dimension": [
+"D3@Sketch2@LoadPrimaryString^PX2.Part",
+1.5
+]
+},
+{
+"type": 1,
+"type_name": "swConstraintType_DISTANCE",
+"entity_types": [
+2,
+2
+],
+"entities": [
+{
+"point_sketch_mm": [
+62.0409,
+58.6595
+]
+},
+{
+"point_sketch_mm": [
+56.0578,
+48.2575
+]
+}
+],
+"dimension": [
+"D1@Sketch2@LoadPrimaryString^PX2.Part",
+12.0
+]
+},
+{
+"type": 3,
+"type_name": "swConstraintType_RADIUS",
+"entity_types": [
+4
+],
+"entities": [
+{
+"segment_type": 1,
+"length_mm": 2.2273,
+"construction": false
+}
+],
+"dimension": [
+"D4@Sketch2@LoadPrimaryString^PX2.Part",
+1.5
+]
+}
+],
+"nut_vertices_within_1.6mm_xy_of_corner_B(-183.6433,4.9)": [
+{
+"vertex_B": [
+-183.9204,
+3.4,
+10.9404
+],
+"dist_xy_to_corner_mm": 1.5254
+}
+],
+"_meta": {
+"read": "ISketchRelationManager.GetRelations(0) of LoadPrimaryString Sketch2: relation type (swConstraintType_e), entity types, the sketch entities (sketch points in sketch mm = part x, y; segments by type, length, construction; 'other' = an entity outside the sketch), the driving dimension if any. Then IBody2.GetVertices of NutV2-1 within 1.6 mm in (x, y) of the sketch corner point. PX2.SLDASM read-only, Load as saved, 2026-12-01 rework 2"
+}
+}

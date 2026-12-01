@@ -1,0 +1,17 @@
+{
+ "_meta": {
+  "read": "text of PX2 Materials.sldmat (UTF-16 XML), material block copied; SI units as stored",
+  "file": "PX2 Materials.sldmat"
+ },
+ "material": "GFRP UD glass-epoxy (bow limb)",
+ "physicalproperties_SI": {
+  "EX": 40000000000.0,
+  "NUXY": 0.28,
+  "ALPX": 7e-06,
+  "DENS": 1900.0,
+  "KX": 0.35,
+  "C": 900.0,
+  "SIGXT": 900000000.0
+ },
+ "source_text": "Typical unidirectional E-glass/epoxy bow laminate, fibre direction"
+}
