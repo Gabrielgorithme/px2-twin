@@ -39,7 +39,7 @@ Command for the snapshot lines: `python -c "import json;d=json.load(open('data/c
 | 15 | SUP 11:10 right tip clamps | **LISTED** | as line 13 | CL C3-6 |
 | 16 | SUP 14:15 (a) midarm route, (b) Cam-3, (c) PinPathsLocal, (d) classification | (a) **fallback taken**: in the one extra session SolidWorks crashed before the first edit; the part is in its pre-edit state (9166.421 mm³, file unchanged); stow clash → CAD-15. (b) listed with cause and UI steps. (c) listed, no edit. (d) CORE-28 is not merged, so every new file is named in one request to CORE (CORE-1796135232) | CL C3-5, C3-6 |
 
-**Tests.** `python -m pytest -q` on this branch: see "What I did not do" for the result of this session's run.
+**Tests.** 1 known failure, the drift stale gate on this task's new snapshot (CORE classifies it). Details are under "What I did not do".
 
 ## Assumptions
 - Masses: CAD volume × SolidWorks database density (`assumed`), e.g. 1897.745 g physical, −171.290 g for HandleStock.
@@ -63,7 +63,7 @@ Command for the snapshot lines: `python -c "import json;d=json.load(open('data/c
 - #9: no sweep through the stroke. The midarm eye and the closer bushings are coplanar at \|y\| 2.5, so they stack with zero axial clearance; the stack's play is the 0.7 per side to the 4.3x0 sliders.
 - MirrorA. Cam-3 warning and the six broken mates are not cleared (UI only).
 - The SolidWorks state was not re-checked in session 3 (the crash, then no further SolidWorks work). The last full check, at the end of session 1 (`cad03_final_read.json`), showed 0 rebuild errors, mate errors only in MirrorA. Cam, and What's Wrong showing only MirrorA. Cam-3. Nothing was saved in SolidWorks after that check.
-- Test suite: TESTS_PLACEHOLDER
+- Test suite (after merging origin/main at dd46287): `python -m pytest -q tests/test_drift.py tests/test_core_line_endings.py` gives **143 passed, 1 failed**. The failure is `test_cad02_snapshot_and_cad01_pack_are_classified_and_read`: `drift_cli` exits 3, not 1, on `2026-12-01_CAD-03_edits.json` alone. That is the stale gate working, because the CAD did change. Not editable by CAD; CORE requests CORE-1796130829 and CORE-1796135232; CORE-30 covers it. Full suite (431 tests): FULL_PLACEHOLDER. The suite ran slowly because two other pytest runs shared the PC. One was my own first run (pid 20228), still running after its shell wrapper was stopped at the 10-min background limit; stopping it was denied by the permission system. The other (pid 24508, 15:36) belongs to another session.
 
 ## For the next lane
 - **CAD-15** (midarm stow): read C3-5 and `docs/cad/CAD-03_midarm_reads/`. Order: back up; open the part alone, with PX2 closed; set user pref 10 False (and keep 101 True, so an over-defining dimension comes in driven, with no dialog); one action per call, `fast=False`; delete `D6`, then the VERTICAL and PARALLEL relations on the top-edge line, then the eye construction line; add a radius dimension on R81.72 and make it driving at 81.72003474645496; move the line's upper end to a 5.66° tilt; add an angle dimension to the pin construction line and set it to 4.0 (176.0 on the obtuse side); re-pick Chamfer2's edge, then Fillet7's two edges; expect 8878.00 mm³; save; then PX2 interference 0 for both pairs. Never list every face of this part. Before tilting, read what the 6.384° Boss-Extrude1 face is (CL C3-5, possible sliver).
