@@ -14,3 +14,4 @@
 {"t": "2026-12-01T03:21:51+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-02 done: As-built snapshot for the twin"}
 {"t": "2026-12-01T03:27:01+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-05 done: Limb fatigue: how far past 1.0 % is defensible"}
 {"t": "2026-12-01T03:42:13+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-08 done: Limb section mode for a strip ripped on one edge"}
+{"t": "2026-12-01T03:49:30+01:00", "pc": "MSI", "kind": "info", "text": "CAD-09: read-only face+tessellation dump of 9 A. Riser components in assembly context ran >14 min (SLDWORKS 1.25->1.6 GB, MCP job 4 never returned); SLDWORKS killed (taskkill /F), restarting. PX2 was open read-only, nothing to save."}
