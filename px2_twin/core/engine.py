@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.paths import PRESETS_DIR
 from px2_twin.core.registry import SimModule, discover_sims, resolve_dag
-from px2_twin.core.schema import CadSnapshot, CheckResult, DesignSpec, TwinResult
+from px2_twin.core.schema import CadSnapshot, CalibrationData, CheckResult, DesignSpec, TwinResult
 
 
 def _sha256_obj(obj: Any) -> str:
@@ -87,9 +87,26 @@ class TwinEngine:
         cad: CadSnapshot | None = None,
         targets: list[str] | None = None,
         preset_name: str | None = None,
+        calibration: CalibrationData | None = None,
     ) -> TwinResult:
+        """Run the DAG. ``calibration`` (CORE-03, px2_twin.core.calibration): its design items are
+        written into a copy of ``design`` before the run, its ``<sim>.<item>`` items go to the sim
+        that declares that ``calibration_namespace``, and ``summary["calibration"]`` records what
+        was applied and the input provenance of every check. None or empty: unchanged behaviour."""
         if cad is None:
             cad = load_snapshot()
+
+        cal_on = False
+        if calibration is not None:
+            from px2_twin.core import calibration as calib
+
+            cal_on = not calib.is_empty(calibration)
+        if cal_on:
+            unread = calib.unread_items(self.sims, calibration)
+            if unread:
+                raise ValueError(f"calibration items nothing reads (refused, not ignored): {unread}")
+            design_in = design
+            design = calib.apply_calibration(design, calibration)
 
         cad_hash = _sha256_obj(cad.model_dump())
         design_dict = design.model_dump()
@@ -105,15 +122,19 @@ class TwinEngine:
             sim = self.sims[name]
             dep_hashes = {d: node_hashes[d] for d in sim.requires}
             relevant_design = sim.design_cache_slice(design_dict)
-            key = _sha256_obj(
-                {
-                    "sim": sim.name,
-                    "version": sim.version,
-                    "design": relevant_design,
-                    "cad": cad_hash,
-                    "deps": dep_hashes,
-                }
-            )
+            key_obj = {
+                "sim": sim.name,
+                "version": sim.version,
+                "design": relevant_design,
+                "cad": cad_hash,
+                "deps": dep_hashes,
+            }
+            sim_cal: dict[str, Any] = {}
+            if cal_on and sim.calibration_namespace:
+                sim_cal = calib.calibration_items(calibration, sim.calibration_namespace)
+                if sim_cal:
+                    key_obj["calibration"] = sim_cal
+            key = _sha256_obj(key_obj)
             t0 = time.perf_counter()
             if key in self._cache:
                 out_model, checks, out_hash = self._cache[key]
@@ -121,7 +142,10 @@ class TwinEngine:
                 cache_hits[name] = True
             else:
                 upstream = {d: outputs[d] for d in sim.requires}
-                out_model, checks = sim.run(design, cad, upstream)
+                if sim_cal:
+                    out_model, checks = sim.run(design, cad, upstream, calibration=sim_cal)
+                else:
+                    out_model, checks = sim.run(design, cad, upstream)
                 out_hash = _sha256_obj(out_model.model_dump())
                 self._cache[key] = (out_model, checks, out_hash)
                 if len(self._cache) > self.max_cache_entries:
@@ -134,6 +158,20 @@ class TwinEngine:
 
         sims_dump = {name: outputs[name].model_dump() for name in order}
         summary = _build_summary(sims_dump, all_checks)
+        if cal_on:
+            res = TwinResult(
+                preset_name=preset_name or design.name,
+                design=design,
+                cad_version=cad.version,
+                sims=sims_dump,
+                checks=all_checks,
+                summary=summary,
+                timings_ms=timings_ms,
+                cache_hits=cache_hits,
+            )
+            ran = {n: self.sims[n] for n in order}
+            res.summary["calibration"] = calib.calibration_summary(res, ran, calibration, design_in)
+            return res
         return TwinResult(
             preset_name=preset_name or design.name,
             design=design,
@@ -151,13 +189,19 @@ class TwinEngine:
         param_path: str,
         values: list[Any],
         cad: CadSnapshot | None = None,
+        calibration: CalibrationData | None = None,
     ) -> list[dict[str, Any]]:
         if cad is None:
             cad = load_snapshot()
+        if calibration is not None:
+            from px2_twin.core.calibration import calibration_items
+
+            if param_path in calibration_items(calibration, "design"):
+                raise ValueError(f"{param_path} is set by the calibration; sweeping it would be overwritten")
         rows: list[dict[str, Any]] = []
         for val in values:
             d_mod = apply_overrides(design, {param_path: val})
-            res = self.run(d_mod, cad=cad)
+            res = self.run(d_mod, cad=cad, calibration=calibration)
             rows.append(
                 {
                     "param": param_path,

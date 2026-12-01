@@ -1,0 +1,318 @@
+"""CORE-03: calibration chain. One measurement updates everything; no calibration changes nothing."""
+
+from __future__ import annotations
+
+import json
+import math
+from typing import ClassVar
+
+import pytest
+from pydantic import BaseModel, ValidationError
+
+from px2_twin.core import calibration as calib
+from px2_twin.core.cad_import import load_snapshot
+from px2_twin.core.engine import TwinEngine, load_preset
+from px2_twin.core.registry import SimModule
+from px2_twin.core.schema import CalibrationData, CheckResult
+
+PRESET = "frozen_2026_11_29"
+E_KEY, SLOT_KEY, LATCH_KEY = "limbs_strings.E_GPa", "plates_sliders.mu", "latch.mu"
+
+
+def _cal(**items) -> CalibrationData:
+    return CalibrationData(items={k.replace("__", "."): v for k, v in items.items()})
+
+
+def _meas(v, src="CORE-03 test value, not a measurement"):
+    return {"value": v, "provenance": "measured", "source": src}
+
+
+def _strip(res) -> dict:
+    d = res.model_dump(mode="json")
+    d.pop("timings_ms")
+    d.pop("cache_hits")
+    return d
+
+
+@pytest.fixture(scope="module")
+def chain():
+    """One engine: the base run, then E, slot friction and latch friction calibrations (short form)."""
+    eng = TwinEngine()
+    cad = load_snapshot()
+    design = load_preset(PRESET)
+    base = eng.run(design, cad=cad)
+    runs = {}
+    for fld, val in (("measured_E_GPa", 33.0), ("measured_slot_mu", 0.12), ("measured_latch_mu", 0.10)):
+        cal = CalibrationData(**{fld: val}, sources={fld: "CORE-03 test value, not a measurement"})
+        runs[fld] = (cal, eng.run(design, cad=cad, calibration=cal))
+    return eng, cad, design, base, runs
+
+
+# ---------------------------------------------------------------- no calibration = unchanged
+
+def test_no_calibration_is_bit_identical():
+    cad = load_snapshot()
+    design = load_preset(PRESET)
+    targets = ["carriage_statics", "stow_kinematics", "slider_beam"]
+    plain = TwinEngine().run(design, cad=cad, targets=targets)
+    for cal in (None, CalibrationData(), CalibrationData(notes="nothing measured yet")):
+        other = TwinEngine().run(design, cad=cad, targets=targets, calibration=cal)
+        assert _strip(other) == _strip(plain)
+        assert "calibration" not in other.summary
+        assert all(hit is False for hit in other.cache_hits.values())
+
+
+# ---------------------------------------------------------------- E
+
+def test_measured_E_reruns_draw_force_and_everything_downstream(chain):
+    eng, _, design, base, runs = chain
+    cal, res = runs["measured_E_GPa"]
+    assert res.cache_hits == {n: False for n in eng.execution_order()}
+    assert res.design.limbs_strings.E_GPa == 33.0
+    assert res.design.limbs_strings.E_provenance == "measured"
+    assert design.limbs_strings.E_provenance == "assumed"  # the caller's design is not mutated
+    assert res.summary["peak_hook_N"] < base.summary["peak_hook_N"] * 0.97  # ~ E ratio 33/35
+    assert res.summary["carriage_max_flank_MPa"] != base.summary["carriage_max_flank_MPa"]
+    assert res.summary["latch_trigger_pull_N"] != base.summary["latch_trigger_pull_N"]
+    blk = res.summary["calibration"]
+    assert blk["items"][E_KEY]["replaces"] == {"value": 35.0, "provenance": "assumed"}
+    assert blk["sims_reached"] == eng.execution_order()
+
+
+def test_measured_E_flips_provenance_on_affected_checks(chain):
+    eng, _, design, base, runs = chain
+    cal, res = runs["measured_E_GPa"]
+    lv0 = {c.id: c.validation_level for c in base.checks}
+    lv1 = {c.id: c.validation_level for c in res.checks}
+    # the checks draw_force labels with E's provenance
+    for cid in ("draw_brace_tension", "draw_brace_cable_tension"):
+        assert (lv0[cid], lv1[cid]) == ("assumed", "measured")
+    # no other label moves: a simulation stays 'simulated', an assumed hand formula stays 'assumed'
+    assert {k for k in lv0 if lv0[k] != lv1[k]} == {"draw_brace_tension", "draw_brace_cable_tension"}
+    assert lv1["latch_nut_sear_stress"] == "assumed"
+    # input provenance: every check downstream of draw_force flips E assumed -> measured
+    before = calib.check_inputs(base, eng.sims, None)
+    after = res.summary["calibration"]["check_inputs"]
+    assert set(after) == {c.id for c in res.checks}
+    for cid in after:
+        assert before[cid][E_KEY] == "assumed" and after[cid][E_KEY] == "measured"
+        assert after[cid].get(SLOT_KEY, "assumed") == "assumed"
+        assert after[cid].get(LATCH_KEY, "assumed") == "assumed"
+
+
+# ---------------------------------------------------------------- friction
+
+@pytest.mark.parametrize(
+    "fld,key,reached",
+    [
+        ("measured_slot_mu", SLOT_KEY, {"carriage_statics", "slider_beam"}),
+        ("measured_latch_mu", LATCH_KEY, {"latch_contact"}),
+    ],
+)
+def test_measured_friction_reruns_exactly_its_sims_and_flips_their_inputs(chain, fld, key, reached):
+    eng, _, design, base, runs = chain
+    cal, res = runs[fld]
+    order = eng.execution_order()
+    assert {n for n, hit in res.cache_hits.items() if not hit} == reached
+    for n in order:
+        same = res.sims[n] == base.sims[n]
+        assert same is (n not in reached), n  # reached sims change, the others are bit-identical
+    assert res.summary["calibration"]["sims_reached"] == [n for n in order if n in reached]
+    before = calib.check_inputs(base, eng.sims, None)
+    after = res.summary["calibration"]["check_inputs"]
+    for c in res.checks:
+        if c.sim in reached:
+            assert (before[c.id][key], after[c.id][key]) == ("assumed", "measured"), c.id
+            assert after[c.id][E_KEY] == "assumed"
+        else:
+            assert key not in after[c.id] and after[c.id] == before[c.id], c.id
+    changed = {c.id for c, c0 in zip(res.checks, base.checks) if c.value != c0.value}
+    assert changed and all(c.sim in reached for c in res.checks if c.id in changed)
+
+
+def test_reach_map_matches_the_dag():
+    eng = TwinEngine()
+    reach = calib.item_reach(eng.sims)
+    assert reach[E_KEY] == set(eng.sims)
+    assert reach[SLOT_KEY] == {"carriage_statics", "slider_beam"}
+    assert reach[LATCH_KEY] == {"latch_contact"}
+
+
+# ---------------------------------------------------------------- refusals
+
+def test_value_without_provenance_or_source_is_refused():
+    with pytest.raises(ValidationError):
+        _cal(limbs_strings__E_GPa={"value": 33.0, "source": "x"})
+    with pytest.raises(ValidationError):
+        _cal(shot_energy__cam_mass={"value": 22.0, "provenance": "measured"})
+    with pytest.raises(ValidationError):
+        _cal(shot_energy__cam_mass={"value": 22.0, "provenance": "measured", "source": ""})
+    with pytest.raises(ValidationError):
+        _cal(shot_energy__cam_mass={"value": 22.0, "provenance": "weighed", "source": "x"})
+    with pytest.raises(ValueError, match="needs its source"):
+        calib.resolved_items(CalibrationData(measured_E_GPa=33.0))
+    with pytest.raises(ValueError, match="needs its source"):
+        TwinEngine().run(load_preset(PRESET), calibration=CalibrationData(measured_latch_mu=0.1))
+
+
+@pytest.mark.parametrize(
+    "items,match",
+    [
+        ({"limbs_strings.limb_width_mm": _meas(20.0)}, "DesignSpec section"),
+        ({"no_such_sim.x": _meas(1.0)}, "no simulation package"),
+        ({"E_GPa": _meas(33.0)}, "unknown calibration item"),
+        ({E_KEY: _meas(float("nan"))}, "finite"),
+        ({E_KEY: _meas(-1.0)}, "outside"),
+        ({SLOT_KEY: _meas(1.2)}, "outside"),
+        ({E_KEY: {**_meas(33.0), "unit": "MPa"}}, "unit"),
+        ({LATCH_KEY: _meas([0.1, 0.2])}, "one number"),
+        ({"shot_energy.cam_mass": _meas(True)}, "finite"),
+    ],
+)
+def test_bad_items_are_refused(items, match):
+    with pytest.raises(ValueError, match=match):
+        calib.resolved_items(CalibrationData(items=items))
+
+
+def test_conflicting_short_and_long_form_refused():
+    cal = CalibrationData(measured_E_GPa=33.0, sources={"measured_E_GPa": "a"}, items={E_KEY: _meas(34.0)})
+    with pytest.raises(ValueError, match="twice"):
+        calib.resolved_items(cal)
+
+
+def test_item_nothing_reads_is_refused_not_ignored():
+    cal = CalibrationData(items={"draw_force.some_input": _meas(1.0)})
+    with pytest.raises(ValueError, match="nothing reads"):
+        TwinEngine().run(load_preset(PRESET), calibration=cal, targets=["draw_force"])
+
+
+def test_sweep_of_a_calibrated_field_is_refused():
+    cal = CalibrationData(items={E_KEY: _meas(33.0)})
+    with pytest.raises(ValueError, match="set by the calibration"):
+        TwinEngine().sweep(load_preset(PRESET), E_KEY, [30.0, 40.0], calibration=cal)
+
+
+def test_assumed_item_stays_assumed():
+    cal = CalibrationData(items={E_KEY: {"value": 30.0, "provenance": "assumed", "source": "what-if"}})
+    d = calib.apply_calibration(load_preset(PRESET), cal)
+    assert d.limbs_strings.E_GPa == 30.0 and d.limbs_strings.E_provenance == "assumed"
+
+
+def test_load_calibration_file(tmp_path):
+    p = tmp_path / "hang_test.json"
+    p.write_text(json.dumps({"items": {E_KEY: _meas(33.1)}, "notes": "x"}), encoding="utf-8")
+    cal = calib.load_calibration(p)
+    assert calib.calibration_items(cal, "design") == {E_KEY: _meas(33.1)}
+    p.write_text(json.dumps({"measured_E_GPa": 33.1, "typo_field": 1}), encoding="utf-8")
+    with pytest.raises(ValidationError):
+        calib.load_calibration(p)
+    with pytest.raises(FileNotFoundError):
+        calib.load_calibration(tmp_path / "missing.json")
+
+
+# ---------------------------------------------------------------- the one entry point, for any sim
+
+def test_entry_point_shape_is_the_mass_loader_override_shape():
+    cal = CalibrationData(items={
+        "shot_energy.cam_mass": {**_meas(22.0), "unit": "g"},
+        "shot_energy.bolt_mass": _meas(25.9),
+        E_KEY: _meas(33.0),
+    })
+    se = calib.calibration_items(cal, "shot_energy")
+    assert se == {"cam_mass": {**_meas(22.0), "unit": "g"}, "bolt_mass": _meas(25.9)}
+    assert calib.calibration_items(cal, "design") == {E_KEY: _meas(33.0)}
+    assert calib.calibration_items(cal, "latch_contact") == {}
+    assert calib.calibration_items(None, "shot_energy") == {}
+
+
+class _ProbeOut(BaseModel):
+    seen: dict
+
+
+class _ProbeSim(SimModule):
+    name = "calib_probe"
+    label = "probe"
+    plane = "0D"
+    requires: ClassVar[list[str]] = []
+    design_sections = ("limits",)
+    calibration_namespace = "shot_energy"  # borrows an existing package name; read inside the engine here
+    OutputModel = _ProbeOut
+
+    def run(self, design, cad, upstream, calibration=None):
+        seen = calibration or {}
+        return _ProbeOut(seen=seen), [CheckResult(id="probe", sim=self.name, name="probe", value=len(seen),
+                                                  status="PASS")]
+
+
+def test_engine_hands_namespace_items_to_the_sim_that_declares_it():
+    eng = TwinEngine()
+    eng.sims = {"calib_probe": _ProbeSim()}
+    cad = load_snapshot()
+    d = load_preset(PRESET)
+    r0 = eng.run(d, cad=cad)
+    assert r0.sims["calib_probe"]["seen"] == {}
+    cal = CalibrationData(items={"shot_energy.cam_mass": _meas(22.0)})
+    r1 = eng.run(d, cad=cad, calibration=cal)
+    assert r1.cache_hits["calib_probe"] is False  # new items -> new cache key -> rerun
+    assert r1.sims["calib_probe"]["seen"] == {"cam_mass": _meas(22.0)}
+    assert r1.summary["calibration"]["items"]["shot_energy.cam_mass"]["reaches"] == ["calib_probe"]
+    r2 = eng.run(d, cad=cad, calibration=cal)
+    assert r2.cache_hits["calib_probe"] is True
+
+
+# ---------------------------------------------------------------- moving masses (BAL-01 loader)
+
+@pytest.fixture(scope="module")
+def draw():
+    from px2_twin.sims.draw_force.sim import SIM as DRAW
+
+    cad = load_snapshot()
+    d = load_preset(PRESET)
+    out, _ = DRAW.run(d, cad, {})
+    return d, cad, out
+
+
+def test_weighed_cam_reruns_mass_model_and_flips_to_measured(draw):
+    d, cad, out = draw
+    base = calib.launch_models(d, cad, out, None)
+    assert base is not None
+    assert all(q["provenance"] != "measured" for q in base["items"].values())
+    cal = CalibrationData(items={"shot_energy.cam_mass": _meas(22.0), "shot_energy.tip_assembly_total": _meas(66.0)})
+    got = calib.launch_models(d, cad, out, cal)
+    assert got["items"]["cam_mass"] == {"value": 22.0, "unit": "g", "provenance": "measured",
+                                        "source": "CORE-03 test value, not a measurement"}
+    assert got["items"]["tip_assembly_total"]["provenance"] == "measured"
+    # tip_rest = total - cam: both inputs measured -> measured
+    assert got["items"]["tip_rest_mass"]["provenance"] == "measured"
+    assert math.isclose(got["items"]["tip_rest_mass"]["value"], 44.0, rel_tol=1e-9)
+    # cam inertia = mass x k^2 with k still assumed -> stays assumed
+    assert got["items"]["cam_I_axle"]["provenance"] == "assumed"
+    assert got["bow_virtual_mass_full_draw_g"] != base["bow_virtual_mass_full_draw_g"]
+
+
+def test_measured_derived_item_takes_effect(draw):
+    d, cad, out = draw
+    base = calib.launch_models(d, cad, out, None)
+    cal = CalibrationData(items={"shot_energy.cam_I_axle": _meas(9000.0)})
+    got = calib.launch_models(d, cad, out, cal)
+    assert got["items"]["cam_I_axle"]["value"] == 9000.0
+    assert got["items"]["cam_I_axle"]["provenance"] == "measured"
+    assert got["bow_virtual_mass_full_draw_g"] > base["bow_virtual_mass_full_draw_g"]  # 7710 -> 9000 g mm^2
+
+
+def test_bad_mass_items_raise(draw):
+    d, cad, out = draw
+    with pytest.raises(ValueError, match="unknown item"):
+        calib.launch_models(d, cad, out, CalibrationData(items={"shot_energy.cam_masss": _meas(22.0)}))
+    with pytest.raises(ValueError):
+        calib.launch_models(d, cad, out, CalibrationData(items={"shot_energy.cam_mass": {**_meas(22.0), "unit": "kg"}}))
+
+
+# ---------------------------------------------------------------- CLI
+
+def test_cli_calibrate_refuses_item_without_provenance(capsys):
+    from px2_twin.cli import main
+
+    assert main(["calibrate", "--item", "latch.mu=0.1", "--source", "x"]) == 2
+    assert main(["calibrate", "--item", "latch.mu=0.1", "--provenance", "measured"]) == 2
+    assert main(["calibrate"]) == 2

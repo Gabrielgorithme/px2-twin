@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import TwinEngine, apply_overrides, list_presets, load_preset
 from px2_twin.core.paths import WEB_DIR
-from px2_twin.core.schema import DesignSpec
+from px2_twin.core.schema import CalibrationData, DesignSpec
 
 app = FastAPI(title="PX2 Digital Twin", version="0.1.0")
 ENGINE = TwinEngine()
@@ -26,6 +26,7 @@ class RunRequest(BaseModel):
     overrides: dict[str, Any] = Field(default_factory=dict)
     cad_snapshot: str = "2026-11-29_baseline"
     targets: list[str] | None = None
+    calibration: CalibrationData | None = None  # CORE-03, docs/core/calibration.md
 
 
 class CycleRequest(BaseModel):
@@ -89,7 +90,8 @@ def run_twin(req: RunRequest):
         base = load_preset(req.preset)
         design = apply_overrides(base, req.overrides)
         cad = load_snapshot(req.cad_snapshot)
-        res = ENGINE.run(design, cad=cad, targets=req.targets, preset_name=req.preset)
+        res = ENGINE.run(design, cad=cad, targets=req.targets, preset_name=req.preset,
+                         calibration=req.calibration)
         return res.model_dump()
     except (FileNotFoundError, KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

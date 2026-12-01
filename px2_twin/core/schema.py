@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Any, Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 Provenance = Literal["assumed", "simulated", "measured"]
 CheckStatus = Literal["PASS", "WARN", "FAIL"]
@@ -235,12 +235,42 @@ class DesignSpec(BaseModel):
 
 # ---- Layer 3: Physical Calibration Data ----
 
+class CalibrationItem(BaseModel):
+    """One calibration value, handed to its consumer exactly in this shape (CORE-03).
+
+    ``provenance`` and ``source`` have no default: a value that does not say what it is
+    is refused, never labelled ``measured`` by default. ``unit`` is optional; a consumer
+    that knows the item's unit refuses a different one. Applied by px2_twin.core.calibration
+    (docs/core/calibration.md).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    value: Any
+    provenance: Provenance
+    source: str = Field(min_length=1)
+    unit: str | None = None
+
+
 class CalibrationData(BaseModel):
+    """Layer 3. Empty = no calibration: the engine runs exactly as without it.
+
+    ``items`` keys: a registered design item (``limbs_strings.E_GPa``, ``plates_sliders.mu``,
+    ``latch.mu``; list in px2_twin.core.calibration.DESIGN_ITEMS) or ``<sim>.<item>`` for an
+    item a simulation reads itself (``shot_energy.cam_mass``). The three ``measured_*`` fields
+    are the original short form: each is a ``measured`` value of the matching design item and
+    needs its source in ``sources`` under the field name.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
     measured_E_GPa: float | None = None
     measured_slot_mu: float | None = None
     measured_latch_mu: float | None = None
     latch_physical_tested: bool = False
     notes: str = ""
+    sources: dict[str, str] = Field(default_factory=dict)
+    items: dict[str, CalibrationItem] = Field(default_factory=dict)
 
 
 # ---- Unified Twin Output ----

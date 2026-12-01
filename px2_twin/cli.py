@@ -38,6 +38,81 @@ def _parse_overrides(items: list[str] | None) -> dict[str, Any]:
     return out
 
 
+def _short(key: str) -> str:
+    return {"limbs_strings.E_GPa": "E", "plates_sliders.mu": "slot_mu", "latch.mu": "latch_mu"}.get(key, key)
+
+
+def _calibrate(args: argparse.Namespace) -> int:
+    """px2-twin calibrate: the uncalibrated and the calibrated run side by side (CORE-03)."""
+    from px2_twin.core import calibration as calib
+    from px2_twin.core.schema import CalibrationData
+
+    cal = calib.load_calibration(args.file) if args.file else CalibrationData()
+    if args.items:
+        if not args.provenance or not (args.source or "").strip():
+            print("--item needs --provenance and --source (a value with no stated provenance is refused)")
+            return 2
+        extra: dict[str, Any] = {k: v.model_dump(exclude_none=True) for k, v in cal.items.items()}
+        for raw in args.items:
+            if "=" not in raw:
+                print(f"--item expects KEY=VALUE, got {raw!r}")
+                return 2
+            k, v = raw.split("=", 1)
+            v = v.strip()
+            val = json.loads(v) if v.startswith("[") else _parse_val(v)
+            extra[k.strip()] = {"value": val, "provenance": args.provenance, "source": args.source}
+        cal = CalibrationData.model_validate({**cal.model_dump(), "items": extra})
+    if not calib.resolved_items(cal):
+        print("Empty calibration: give --file or --item")
+        return 2
+
+    eng = TwinEngine()
+    design = apply_overrides(load_preset(args.preset), _parse_overrides(args.sets))
+    cad = load_snapshot(args.cad)
+    before = eng.run(design, cad=cad, preset_name=args.preset)
+    after = eng.run(design, cad=cad, preset_name=args.preset, calibration=cal)
+    cmp_ = calib.compare_runs(before, after, eng.sims, cal, design)
+    launch = None
+    if not args.no_launch:
+        lb = calib.launch_models(design, cad, before.sims["draw_force"], None)
+        if lb is not None:
+            la = calib.launch_models(after.design, cad, after.sims["draw_force"], cal)
+            launch = {"before": lb, "after": la}
+
+    print(f"PX2 calibration | preset={args.preset} | cad={after.cad_version}")
+    for k, row in after.summary["calibration"]["items"].items():
+        rep = row.get("replaces")
+        was = f" (was {rep['value']} {rep['provenance']})" if rep else ""
+        print(f"  {k} = {row['value']} [{row['provenance']}]{was}  source: {row['source']}")
+        print(f"      reaches: {', '.join(row['reaches']) or row.get('consumer', '-')}")
+    print(f"Rerun: {', '.join(cmp_['rerun']) or '-'} | reused from cache: {', '.join(cmp_['reused']) or '-'}")
+    print("Checks: value | status | label | input provenance, before -> after")
+    for r in cmp_["checks"]:
+        if not (r["changed"] or args.all):
+            continue
+        ib, ia = (",".join(f"{_short(k)}:{v}" for k, v in d.items()) for d in r["inputs"])
+        print(f"  {r['sim']:16s} {r['id']:28s} {r['value'][0]} -> {r['value'][1]} | "
+              f"{r['status'][0]} -> {r['status'][1]} | {r['validation_level'][0]} -> {r['validation_level'][1]} | "
+              f"{{{ib}}} -> {{{ia}}}")
+    if launch:
+        lb, la = launch["before"], launch["after"]
+        print(f"Launch models (px2_twin/sims/shot_energy, outside the engine; simulated on the masses below):")
+        print(f"  bow virtual mass at full draw {lb['bow_virtual_mass_full_draw_g']:.2f} -> "
+              f"{la['bow_virtual_mass_full_draw_g']:.2f} g; bolt {lb['bolt_g']:.3f} -> {la['bolt_g']:.3f} g")
+        for k, q in la["items"].items():
+            o = lb["items"].get(k)
+            if o is None or o["value"] != q["value"] or o["provenance"] != q["provenance"]:
+                ov, op = (o["value"], o["provenance"]) if o else (None, None)
+                print(f"  {k:30s} {ov} [{op}] -> {q['value']} [{q['provenance']}] {q['unit']}")
+    if args.out:
+        Path(args.out).write_text(
+            json.dumps({"calibration": cal.model_dump(), "result": after.model_dump(), "comparison": cmp_,
+                        "launch": launch}, indent=2, default=str),
+            encoding="utf-8",
+        )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="px2-twin", description="PX2 Unified Digital Twin CLI")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -66,6 +141,23 @@ def main(argv: list[str] | None = None) -> int:
     p_cy.add_argument("--n", type=int, default=241, help="Timeline samples uniform in u; 0 = every native sample")
     p_cy.add_argument("--no-shapes", action="store_true", help="Leave limb and string polylines out")
     p_cy.add_argument("--out", help="Write the timeline JSON to this path")
+
+    p_cal = sub.add_parser(
+        "calibrate",
+        help="Apply a calibration (measured E, friction, masses) and show what it changes (docs/core/calibration.md)",
+    )
+    p_cal.add_argument("--file", help="CalibrationData JSON: a path, or a name under data/test_data/")
+    p_cal.add_argument("--item", action="append", dest="items",
+                       help="KEY=VALUE, e.g. limbs_strings.E_GPa=33.1 or shot_energy.cam_mass=22.4")
+    p_cal.add_argument("--provenance", choices=["assumed", "simulated", "measured"],
+                       help="Provenance of every --item; required with --item, no default")
+    p_cal.add_argument("--source", help="Source of every --item (who measured what, how, when); required with --item")
+    p_cal.add_argument("--preset", default="frozen_2026_11_29")
+    p_cal.add_argument("--cad", default="2026-11-29_baseline")
+    p_cal.add_argument("--set", action="append", dest="sets")
+    p_cal.add_argument("--no-launch", action="store_true", help="Skip the launch models (moving masses)")
+    p_cal.add_argument("--all", action="store_true", help="List unchanged checks too")
+    p_cal.add_argument("--out", help="Write {calibration, result, comparison, launch} JSON to this path")
 
     p_df = sub.add_parser("diff-cad", help="Diff two CAD snapshot JSON files")
     p_df.add_argument("snap_a")
@@ -157,6 +249,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  u {sm.u:.3f} {sm.between}: {sm.quantity} {sm.before:.3f} -> {sm.after:.3f} "
                   f"(delta {sm.delta:+.3f} {sm.unit})")
         return 0
+
+    if args.cmd == "calibrate":
+        return _calibrate(args)
 
     if args.cmd == "diff-cad":
         a = load_snapshot(args.snap_a)
