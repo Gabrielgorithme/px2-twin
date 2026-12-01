@@ -157,6 +157,7 @@ def widened(r: dict) -> dict:
             hand_hooks_N=r["hand_N"] * f, hand_hooks_inner_N=inner["hand_peak_N"] * f,
             rear_stop_N=(r["ov_peak_N"] or float("nan")) * f, Ts_full_N=r["Ts_full_N"] * f,
             Ts_rear_stop_N=(r["Ts_ov_max_N"] or float("nan")) * f,
+            Tp_full_N=r["Tp_full_N"] * f, Tp_rear_stop_N=(r.get("Tp_ov_max_N") or float("nan")) * f,
             over_600_at_rear_stop=bool((r["ov_peak_N"] or 0.0) * f > cv.PEAK_OVERLOAD_N))
     return out
 
@@ -294,16 +295,17 @@ def cable_anchor_on_boss(R: float, a_lead: float, s_lo: float, s_hi: float, s_en
     off_line = float(abs(back[0] * dv[1] - back[1] * dv[0]))
     u = -back  # from H1 toward the fixed point
     # eye: throat at q from H1 on the lead; legs tangent to the R8 pitch circle
-    q_ok, legs_at_q = None, None
+    q_ok, legs_at_q, leg_segs = None, None, None
     for q in np.arange(rb + cord + 0.5, L + 1e-9, 0.05):
         ang = math.acos(rb / q)
-        gaps = []
+        gaps, segs = [], []
         for sg in (1.0, -1.0):
             c, s_ = math.cos(sg * ang), math.sin(sg * ang)
             v = np.array([c * u[0] - s_ * u[1], s_ * u[0] + c * u[1]])
             gaps.append(_seg_dist(h1 + rb * v, h1 + q * u, np.zeros(2)) - R - cord)
+            segs.append((h1 + rb * v, h1 + q * u))
         if min(gaps) >= EYE_LEG_CLEAR_MM:
-            q_ok, legs_at_q = float(q), float(min(gaps))
+            q_ok, legs_at_q, leg_segs = float(q), float(min(gaps)), segs
     span_h1 = min(_ray_dist(p, uu, h1) for p, uu in states)
     span_h2 = min(_ray_dist(p, uu, h2) for p, uu in states)
     gap_disc = d1 - rb - R
@@ -340,8 +342,10 @@ def cable_anchor_on_boss(R: float, a_lead: float, s_lo: float, s_hi: float, s_en
     if q_ok is None:
         reasons.append("no eye throat position keeps the legs off the disc")
     checks["reject"] = "; ".join(reasons)
+    # rework 3: the cable's eye (legs at the furthest throat) and its lead, for the primary post's lug to keep clear of
+    eye_segs = [] if leg_segs is None else leg_segs + [(p_fix, h1 + q_ok * u)]
     return dict(
-        a_fix=a_fix, a_end=a_end, s_fix=s_fix, s_end=s_end,
+        a_fix=a_fix, a_end=a_end, s_fix=s_fix, s_end=s_end, eye_segs=eye_segs,
         lead=dict(type="line", p0=[round(v, 4) for v in p_fix], p1=[round(v, 4) for v in h1], length=round(L, 3),
                   note="free cord, tangent to the circle at the fixed point, aimed at the boss centre H1; the eye's "
                        "throat sits on it, no further than eye_throat_max_from_boss_centre_mm from H1"),
@@ -353,9 +357,289 @@ def cable_anchor_on_boss(R: float, a_lead: float, s_lo: float, s_hi: float, s_en
     )
 
 
+# ------------------------------------------------------------------- rework 3: the primary's end eye and its post
+# Audit STR-14.3 F1 / SUP 20:20. CAD-02's string read (data/cad_snapshots/2026-12-01_asbuilt.json, key
+# strings.Load.primary.sketch.Sketch2): today's Load primary leaves the dead end's R10 groove at -19.8 deg about
+# (0.4394, -22.5068), runs a 7.1764 tail to its end eye's throat, and the eye (construction 5.550 + 6.450, legs 10.119
+# tangent to an R6.45 pitch) is on the H2 boss (Cut-Revolve1). The cable circles of D and E sweep H2's support, so the
+# post moves: same feature (R6.45 boss, groove 3.0 x 1.5 to R4.95, Ø6.97 hole), same eye, to a point the free cable
+# never reaches, on a cable-layer lug of the disc. The cord still leaves the R10 groove, only at another angle.
+PRIMARY_R10 = dict(c=(0.4394, -22.5068), r=10.0, a0=-90.0, a1=27.492)  # CAD-11 dead end, first arc (groove to R8.5)
+PRIMARY_EYE = dict(r=6.45, throat=12.0, legs=10.119)  # CAD-02 Load primary Sketch2 (6.450 + 5.550; 10.1192 legs)
+TODAY_PRIMARY_TAIL = dict(a_deg=-19.8, tail=7.1764)  # CAD-02: leaves R10 at -19.8 deg, solid line 7.1764 to the throat
+PRIMARY_FLANGE_Z_PART = 3.8  # primary layer section above its groove (z_part 0.6..3.6, part to 4.0): the lobe outline
+CABLE_LAYER_T_MM = 4.3  # cable layer z_part -4.0..+0.3 (mesh, audit STR-14.2): the lug's thickness
+POST_ROOT_ARM_MM = 1.8  # cord centre z_part 2.1 to the top of the cable layer +0.3
+POST_FILLET_R = 1.5  # concave corner of the lug's lower edge into the pillar (>= R1.05, Ø2 end mill)
+CAM_OUTER_R_TODAY = 33.56  # today's LeftCam overall radius from the axle (mesh)
+YIELD_6061_T6_MPA = 276.0  # CAD material of LeftCam (6061-T6 (SS), assigned in the CAD, not confirmed): assumed
+LUG_EDGE_DESIGN_CLEAR_MM = 1.5  # the lug's lower edge is laid out for this (check: >= FREE_SPAN_CLEAR_MIN), as the anchor wall
+RAY_LEN = 60.0  # free spans are checked over 60 mm from their leaving point (the cam reaches 33.6)
+
+
+def _segs_pts_dist(a, b, pts):
+    """Distance from each point (n x 2) to the segment a-b."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    d = b - a
+    t = np.clip(((pts - a) @ d) / (d @ d), 0.0, 1.0)
+    return np.hypot(*(a + t[:, None] * d - pts).T)
+
+
+def _rays_pts_dist(P0, U, pts) -> float:
+    """Smallest distance between the rays P0 + t U (0 <= t <= RAY_LEN) and the points."""
+    d = pts[None, :, :] - P0[:, None, :]
+    t = np.clip(np.einsum("rpk,rk->rp", d, U), 0.0, RAY_LEN)
+    e = d - t[:, :, None] * U[:, None, :]
+    return float(np.sqrt((e * e).sum(axis=2)).min())
+
+
+def _seg_samples(a, b, n=30):
+    s = np.linspace(0.0, 1.0, n)[:, None]
+    return np.asarray(a, float) + s * (np.asarray(b, float) - np.asarray(a, float))
+
+
+def _arc_samples(c, r, a0, a1, n=60):
+    a = np.radians(np.linspace(a0, a1, n))
+    return np.c_[c[0] + r * np.cos(a), c[1] + r * np.sin(a)]
+
+
+_PRIM_SECTION = None
+
+
+def _primary_lobe_points():
+    """Primary layer outline (flange section of the export mesh) without H2's boss (it goes with its old support);
+    the second array also leaves out the dead end's R10 groove, which the tail leaves tangentially."""
+    global _PRIM_SECTION
+    if _PRIM_SECTION is None:
+        sec = _mesh_section(MESH_Z_B + PRIMARY_FLANGE_Z_PART)
+        mid = sec.mean(axis=1)
+        sec = sec[np.hypot(*(mid - np.array(H2_BOSS["centre"])).T) > H2_BOSS["r"] + 1.0]
+        pts = sec.reshape(-1, 2)
+        on_r10 = np.abs(np.hypot(*(pts - np.array(PRIMARY_R10["c"])).T) - PRIMARY_R10["r"]) < 0.3
+        _PRIM_SECTION = (pts, pts[~on_r10])
+    return _PRIM_SECTION
+
+
+def _post_layout(R: float, ang: float, L: float, theta_last: float) -> dict:
+    """Post centre, tail, eye legs and the cable-layer lug for a tail leaving R10 at `ang` (deg about its centre),
+    the post centre L from the leaving point along the tail."""
+    c10, r10 = np.array(PRIMARY_R10["c"]), PRIMARY_R10["r"]
+    rp, q = PRIMARY_EYE["r"], PRIMARY_EYE["throat"]
+    a = math.radians(ang)
+    T = c10 + r10 * np.array([math.cos(a), math.sin(a)])
+    u = np.array([-math.sin(a), math.cos(a)])  # CCW on R10, away from the fixed point
+    c = T + L * u
+    thr = c - q * u
+    al = math.acos(rp / q)
+    legs = []
+    for sg in (1.0, -1.0):
+        cs, sn = math.cos(sg * al), math.sin(sg * al)
+        v = np.array([cs * -u[0] - sn * -u[1], sn * -u[0] + cs * -u[1]])
+        legs.append(c + rp * v)
+    # lug, cable layer: lower edge tangent to the disc at theta_L, which keeps the cord radius plus
+    # LUG_EDGE_DESIGN_CLEAR_MM from the last free cable at the disc by construction, then a fillet into the pillar;
+    # upper edge the common tangent of disc and pillar
+    dlt = math.degrees(math.acos(1.0 - (cv.CORD_R + LUG_EDGE_DESIGN_CLEAR_MM) / R))
+    th_l = theta_last + math.ceil(dlt * 2.0) / 2.0
+    tl = math.radians(th_l)
+    PL = R * np.array([math.cos(tl), math.sin(tl)])
+    ul = np.array([-math.sin(tl), math.cos(tl)])
+    nl = np.array([math.cos(tl), math.sin(tl)])  # outward side of the lower edge (the cable side)
+    rf = POST_FILLET_R
+    h = rf - float((c - PL) @ nl)
+    w = float((c - PL) @ ul)
+    disc_ = (rp + rf) ** 2 - h**2
+    lug = None
+    if disc_ > 0:
+        s_f = w - math.sqrt(disc_)
+        f = PL + s_f * ul + rf * nl  # fillet centre: rf off the edge on the outer side, rp + rf from the pillar
+        t_line = PL + s_f * ul
+        t_pil = c + rp * (f - c) / np.linalg.norm(f - c)
+        a_f0 = math.degrees(math.atan2((t_line - f)[1], (t_line - f)[0]))
+        a_f1 = math.degrees(math.atan2((t_pil - f)[1], (t_pil - f)[0]))
+        while a_f1 - a_f0 > 180:
+            a_f1 -= 360
+        while a_f0 - a_f1 > 180:
+            a_f1 += 360
+        dc = float(np.hypot(*c))
+        ph = math.atan2(c[1], c[0])
+        be = math.acos(max(-1.0, min(1.0, (R - rp) / dc)))
+        nu = np.array([math.cos(ph + be), math.sin(ph + be)])
+        PU, QU = R * nu, c + rp * nu
+        a_p0 = math.degrees(math.atan2((t_pil - c)[1], (t_pil - c)[0]))
+        a_p1 = math.degrees(math.atan2((QU - c)[1], (QU - c)[0]))
+        while a_p1 < a_p0:
+            a_p1 += 360
+        lug = dict(theta_L=th_l, PL=PL, t_line=t_line, fillet_c=f, fillet_a=(a_f0, a_f1), t_pil=t_pil,
+                   pillar_a=(a_p0, a_p1), QU=QU, PU=PU, theta_U=math.degrees(ph + be), s_f=s_f)
+    return dict(T=T, u=u, c=c, thr=thr, legs=legs, lug=lug, ang=ang, L=L)
+
+
+def _post_checks(lay: dict, P0c, Uc, P0p, Up, h1_leg_segs) -> dict:
+    """Clearances of one layout, mm (each against POST_MINS)."""
+    pts, pts_no_r10 = _primary_lobe_points()
+    rp, cord = PRIMARY_EYE["r"], cv.CORD_R
+    c, T, thr, legs, lug = lay["c"], lay["T"], lay["thr"], lay["legs"], lay["lug"]
+    h1 = np.array(H1_BOSS["centre"])
+    eye_c = _arc_samples(c, rp, 0, 360, 120)
+    leg_pts = np.vstack([_seg_samples(thr, g) for g in legs])
+    tail_pts = _seg_samples(T, thr, 60)
+    out = dict(
+        # primary layer: the eye (cord centre on R6.45, taken as a full circle), its legs and the tail against today's
+        # primary lobe (H2 removed; the tail is not checked against the R10 groove it leaves tangentially)
+        eye_to_primary_lobe=float(np.hypot(*(pts - c).T).min() - rp - cord),
+        legs_to_primary_lobe=float(min(_segs_pts_dist(thr, g, pts).min() for g in legs) - cord),
+        tail_to_primary_lobe=float(_segs_pts_dist(T, thr, pts_no_r10).min() - cord),
+        # the primary's free string over brace, draw and over-travel (cord to cord)
+        eye_to_free_primary=_rays_pts_dist(P0p, Up, eye_c) - 2 * cord,
+        legs_tail_to_free_primary=_rays_pts_dist(P0p, Up, np.vstack([leg_pts, tail_pts])) - 2 * cord,
+        envelope_margin=CAM_OUTER_R_TODAY - float(np.hypot(*c)) - rp - cord,
+    )
+    # cable layer: pillar and lug against the free cable (cord surface), the H1 boss (air gap) and the H1 eye
+    out["pillar_to_free_cable"] = _rays_pts_dist(P0c, Uc, _arc_samples(c, rp, 0, 360, 120)) - cord
+    out["pillar_to_H1_boss_gap"] = float(np.hypot(*(c - h1)) - rp - H1_BOSS["r"])
+    if lug is None:
+        out["lug_to_free_cable"] = out["lug_to_H1_boss_gap"] = out["lug_to_H1_eye"] = -99.0
+        return out
+    edge = np.vstack([_seg_samples(lug["PL"], lug["t_line"]),
+                      _arc_samples(lug["fillet_c"], POST_FILLET_R, *lug["fillet_a"], 30),
+                      _arc_samples(c, rp, *lug["pillar_a"], 120), _seg_samples(lug["QU"], lug["PU"])])
+    out["lug_to_free_cable"] = _rays_pts_dist(P0c, Uc, edge) - cord
+    out["lug_to_H1_boss_gap"] = float(_segs_pts_dist(lug["QU"], lug["PU"], h1[None])[0] - H1_BOSS["r"])
+    up = _seg_samples(lug["QU"], lug["PU"])
+    out["lug_to_H1_eye"] = float(min([_segs_pts_dist(a, b, up).min() for a, b in h1_leg_segs] + [99.0]) - cord)
+    return out
+
+
+POST_MINS = dict(eye_to_primary_lobe=FREE_SPAN_CLEAR_MIN, legs_to_primary_lobe=FREE_SPAN_CLEAR_MIN,
+                 tail_to_primary_lobe=FREE_SPAN_CLEAR_MIN, eye_to_free_primary=FREE_SPAN_CLEAR_MIN,
+                 legs_tail_to_free_primary=FREE_SPAN_CLEAR_MIN, envelope_margin=0.0,
+                 pillar_to_free_cable=FREE_SPAN_CLEAR_MIN, pillar_to_H1_boss_gap=SLOT_MIN_MM,
+                 lug_to_free_cable=FREE_SPAN_CLEAR_MIN, lug_to_H1_boss_gap=SLOT_MIN_MM,
+                 lug_to_H1_eye=FREE_SPAN_CLEAR_MIN)
+
+
+def _post_margin(ch: dict) -> float:
+    return min(ch[k] - v for k, v in POST_MINS.items())
+
+
+def primary_post(R: float, cable_states, primary_states, h1_leg_segs, a_end_cable: float) -> dict:
+    """Place the primary's end-eye post (today's Cut-Revolve1 boss and eye, moved) for the cable circle R.
+
+    The tail leaves the dead end's R10 groove (CAD-11: -90 -> 27.492 deg about (0.4394, -22.5068)) at `ang` and runs
+    straight to the eye's throat; the eye is today's (throat 12.0 from the post centre, legs tangent to R6.45), so the
+    post centre is on the tail line, L from the leaving point. A grid over (ang, L), refined twice, maximises the
+    smallest margin over POST_MINS. The pillar under the post is a cylinder R6.45 through the cable layer, joined to
+    the disc by a lug whose lower edge is tangent to the disc past the last free-cable leaving point."""
+    P0c = np.array([p for p, _ in cable_states], float)
+    Uc = np.array([v for _, v in cable_states], float)
+    P0p = np.array([p for p, _ in primary_states], float)
+    Up = np.array([v for _, v in primary_states], float)
+    theta_last = max(math.degrees(math.atan2(p[1], p[0])) for p in P0c)
+
+    def score(ang, L):
+        lay = _post_layout(R, ang, L, theta_last)
+        return _post_margin(_post_checks(lay, P0c, Uc, P0p, Up, h1_leg_segs)), lay
+
+    best = None
+    for k in range(3):
+        if k == 0:
+            angs, Ls = np.arange(-15.0, 20.01, 1.0), np.arange(26.0, 46.01, 0.5)
+        else:
+            sa, sl = (0.25, 0.1) if k == 1 else (0.05, 0.02)
+            angs = np.arange(best[1] - 4 * sa, best[1] + 4 * sa + 1e-9, sa)
+            Ls = np.arange(best[2] - 5 * sl, best[2] + 5 * sl + 1e-9, sl)
+        for ang in angs:
+            if not PRIMARY_R10["a0"] + 5.0 <= ang <= PRIMARY_R10["a1"] - 3.0:  # leave inside the R10 groove
+                continue
+            for L in Ls:
+                m, _ = score(float(ang), float(L))
+                if best is None or m > best[0] + 1e-12:
+                    best = (m, float(round(ang, 4)), float(round(L, 4)))
+    m, lay = score(best[1], best[2])
+    ch = _post_checks(lay, P0c, Uc, P0p, Up, h1_leg_segs)
+    lug = lay["lug"]
+    if lug is None:
+        return dict(ok=False, smallest_margin_mm=round(m, 3), reject="no lug reaches the post",
+                    checks={k: round(float(v), 3) for k, v in ch.items()})
+    past_groove = lug["theta_L"] - a_end_cable
+    ok = m >= -1e-9 and past_groove > 0
+    r10, rp, q = PRIMARY_R10["r"], PRIMARY_EYE["r"], PRIMARY_EYE["throat"]
+    wrap = math.radians(lay["ang"] - PRIMARY_R10["a0"]) * r10
+    wrap_today = math.radians(TODAY_PRIMARY_TAIL["a_deg"] - PRIMARY_R10["a0"]) * r10
+    tail = lay["L"] - q
+    rd = lambda p: [round(float(v), 4) for v in p]  # noqa: E731
+    return dict(
+        ok=bool(ok), smallest_margin_mm=round(m, 3),
+        post=dict(centre=rd(lay["c"]), centre_from_axle_mm=round(float(np.hypot(*lay["c"])), 3),
+                  feature="today's Cut-Revolve1 boss moved, unchanged: R6.45 outline, full-circle groove 3.0 x 1.5 "
+                          "(bottom R4.95) at the primary layer (z_part 0.6..3.6), Ø6.97 hole; open on the primary face, "
+                          "the eye slipped on from there as today",
+                  pillar="a cylinder R6.45 under the boss through the cable layer (z_part -4.0..+0.3), the Ø6.97 hole "
+                         "through it, joined to the disc by the lug"),
+        tail=dict(leaves_R10_at_deg=round(lay["ang"], 3), leaving_point=rd(lay["T"]), throat=rd(lay["thr"]),
+                  length=round(tail, 3), R10_wrap_from_fixed_point_mm=round(wrap, 3),
+                  note="the cord stays in the dead end's R10 groove from the fixed point to the leaving point (CAD-11 "
+                       "R10 runs to 27.492 deg); the line 9.386, the R4 and the R7.5 axle hub beyond are not used, "
+                       "as today"),
+        eye=dict(throat_from_post_centre_mm=q, pitch_r=rp, legs_mm=round(math.sqrt(q * q - rp * rp), 3),
+                 leg_tangent_points=[rd(g) for g in lay["legs"]], note="today's eye (CAD-02), unchanged"),
+        lug=dict(lower_edge=dict(type="line", p0=rd(lug["PL"]), p1=rd(lug["t_line"]),
+                                 note=f"tangent to the disc at {lug['theta_L']:.2f} deg"),
+                 fillet=dict(type="arc", centre=rd(lug["fillet_c"]), r=POST_FILLET_R,
+                             a0_deg=round(lug["fillet_a"][0], 2), a1_deg=round(lug["fillet_a"][1], 2)),
+                 pillar_arc=dict(type="arc", centre=rd(lay["c"]), r=rp, a0_deg=round(lug["pillar_a"][0], 2),
+                                 a1_deg=round(lug["pillar_a"][1], 2), direction="CCW"),
+                 upper_edge=dict(type="line", p0=rd(lug["QU"]), p1=rd(lug["PU"]),
+                                 note=f"common tangent of pillar and disc, meets the disc at {lug['theta_U']:.2f} deg"),
+                 disc_rim_inside_lug_deg=[round(lug["theta_L"], 2), round(lug["theta_U"], 2)],
+                 lower_edge_past_cable_groove_end_deg=round(past_groove, 2),
+                 thickness_mm=CABLE_LAYER_T_MM),
+        lengths=dict(fixed_point_to_throat_mm=round(wrap + tail, 3),
+                     fixed_point_to_post_centre_mm=round(wrap + tail + q, 3),
+                     today_fixed_point_to_throat_mm=round(wrap_today + TODAY_PRIMARY_TAIL["tail"], 3),
+                     longer_than_today_to_the_throat_mm=round(wrap + tail - wrap_today - TODAY_PRIMARY_TAIL["tail"], 3)),
+        checks={k: round(float(v), 3) for k, v in ch.items()},
+        minimums=dict(POST_MINS),
+        search="grid over the R10 leaving angle (1 deg) and the post distance L (0.5 mm), refined to 0.25 / 0.1 and "
+               "0.05 / 0.02; the point maximises the smallest margin over the minimums",
+    )
+
+
+def post_load(F: float, post: dict) -> dict:
+    """Hand formulas (assumed, not an FE run) for the moved post at the largest primary tension F (N).
+    Boss: the groove-bottom annulus R4.95 / r3.487 as a cantilever from the top of the cable layer, arm 1.8 mm.
+    Lug: in-plane bending of its narrowest section between the two edges, thickness 4.3, F along the tail through
+    the post centre (the section is checked clear of the Ø6.97 hole)."""
+    ro, ri = H2_BOSS["groove_bottom_r"], H2_BOSS["hole_r"]
+    A = math.pi * (ro**2 - ri**2)
+    In = math.pi / 4 * (ro**4 - ri**4)
+    sb = F * POST_ROOT_ARM_MM * ro / In
+    tau = 2 * F / A
+    lug = post["lug"]
+    c = np.array(post["post"]["centre"])
+    lo = _seg_samples(lug["lower_edge"]["p0"], lug["lower_edge"]["p1"], 80)
+    up = _seg_samples(lug["upper_edge"]["p0"], lug["upper_edge"]["p1"], 80)
+    dmat = np.sqrt(((lo[:, None, :] - up[None, :, :]) ** 2).sum(axis=2))
+    i, j = np.unravel_index(int(dmat.argmin()), dmat.shape)
+    w = float(dmat[i, j])
+    mid = 0.5 * (lo[i] + up[j])
+    u = np.array(post["tail"]["throat"]) - np.array(post["tail"]["leaving_point"])
+    u /= np.linalg.norm(u)
+    arm = float(abs(u[0] * (mid - c)[1] - u[1] * (mid - c)[0]))
+    hole_clear = float(_segs_pts_dist(lo[i], up[j], c[None])[0] - ri)
+    t = CABLE_LAYER_T_MM
+    s_lug = 6 * F * arm / (t * w * w) + F / (t * w)
+    return dict(F_N=round(F, 1), boss_groove_bottom_bending_MPa=round(sb, 1), boss_groove_bottom_shear_MPa=round(tau, 1),
+                lug_neck_width_mm=round(w, 2), lug_neck_from_hole_mm=round(hole_clear, 2), lug_arm_mm=round(arm, 2),
+                lug_neck_stress_MPa=round(s_lug, 1), yield_6061_T6_MPa_assumed=YIELD_6061_T6_MPA,
+                label="assumed: hand formulas, not FE")
+
+
 def geometry(name: str, case: dict, r: dict, bore_measured: float | None = None) -> dict:
-    """Machinable 2D geometry in the cam frame: primary unchanged, cable circle from its fixed point to its groove end,
-    the lead and today's H1 boss as the anchor (rework 2)."""
+    """Machinable 2D geometry in the cam frame: primary track unchanged, cable circle from its fixed point to its groove
+    end, the lead and today's H1 boss as the cable anchor (rework 2), and the primary's end-eye post moved off H2 to a
+    point the free cable never sweeps, on a lug of the disc (rework 3, ``primary_post``)."""
     spec = case["spec"]
     R = spec["h_s"]
     pts, s_cum, _ = cv._chain_to_polyline(cv.spec_cable(spec))
@@ -364,6 +648,7 @@ def geometry(name: str, case: dict, r: dict, bore_measured: float | None = None)
     states = [(np.array(p, float), np.array(u, float)) for p, u in r["cable_states"]]
     anc = cable_anchor_on_boss(R, a_lead, s_lo, s_hi, float(s_cum[-1]), states, bore_measured)
     a_fix, a_end, s_fix, s_end = anc["a_fix"], anc["a_end"], anc["s_fix"], anc["s_end"]
+    post = primary_post(R, r["cable_states"], r["primary_states"], anc["eye_segs"], a_end)
 
     def at(a):
         return [round(R * math.cos(math.radians(a)), 4), round(R * math.sin(math.radians(a)), 4)]
@@ -387,8 +672,13 @@ def geometry(name: str, case: dict, r: dict, bore_measured: float | None = None)
         axle_bore="unchanged (cam-frame origin)",
         to_frame_B="B = axle_B + Rot(phi) . p_cam; z unchanged (primary groove z_B 25.51, cable groove z_B 21.29)",
         primary=dict(segments=prim, fixed_point=list(cv.CAD11_PRIMARY["fixed"]),
-                     note="today's primary track and its dead end, unchanged (CAD-11 read: groove to 108.264 mm, then "
-                          "R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788))",
+                     note="today's primary track and dead-end groove, unchanged (CAD-11 read: groove to 108.264 mm; "
+                          "past the fixed point R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788)). The "
+                          "cord does not run to the axle hub: as today (CAD-02), it leaves the R10 for its end eye; the "
+                          "eye's post moves (end_eye_post)",
+                     end_eye_post=post,
+                     pitch_length_nut_to_throat_mm=round(r["Lp"] + post["lengths"]["fixed_point_to_throat_mm"], 3),
+                     pitch_length_nut_to_post_centre_mm=round(r["Lp"] + post["lengths"]["fixed_point_to_post_centre_mm"], 3),
                      string_leaves_between_mm_from_fixed_point=[round(v, 2) for v in r["prim_s"]],
                      margin_to_groove_end_mm=round(cv.CAD11_PRIMARY_GUIDED_MM - r["prim_s"][1], 2)),
         cable=dict(
@@ -400,18 +690,20 @@ def geometry(name: str, case: dict, r: dict, bore_measured: float | None = None)
             normal_deg_range=[round(v, 2) for v in r["cab_normal_deg"]],
             lead=anc["lead"], anchor_hub=anc["hub"], checks=anc["checks"],
             cable_layer=("the disc of the circle (outline = pitch R, groove 3.0 x 1.5 from the fixed point to the groove "
-                         "end, ungrooved rim elsewhere) and today's H1 boss (Cut-Revolve2), unchanged. Everything else "
+                         "end, ungrooved rim elsewhere) with the primary post's lug and pillar (primary.end_eye_post.lug), "
+                         "and today's H1 boss (Cut-Revolve2), unchanged. Everything else "
                          "on the cable layer goes: the R28 track and R5 corner, the R8 corner about (12.8355, -11.4146) "
                          "and the dead end past today's fixed point (line, R10, the R7.5 axle-hub groove to its open end "
                          "(-3.1519, 6.8056)), the lobe with its two pockets, and the lobe's material under H2"),
             keeps=dict(
                 H1=("Cut-Revolve2 boss and its Ø6.97 hole at (-8.1149, 21.3320), unchanged; it hangs from the primary "
                     "lobe, which is unchanged, and becomes the cable's anchor"),
-                H2=("Cut-Revolve1 boss (R6.45, primary layer) and its Ø6.97 hole at (16.351, -7.859): ASSUMED REMOVED. It "
-                    "stands on today's cable lobe, and the free cable of this circle passes "
-                    f"{anc['checks']['free_cable_centreline_to_H2_centre_min_mm']:.2f} mm from its centre, so that "
-                    "support cannot stay. Its purpose is not in the export or CAD-11's read (request to CAD); if it is "
-                    "needed, it must move to where the free cable does not sweep"),
+                H2=("Cut-Revolve1 boss (R6.45, primary layer) and its Ø6.97 hole at (16.351, -7.859) carry the PRIMARY "
+                    "string's end eye (CAD-02 string read). They stand on today's cable lobe, and the free cable of this "
+                    f"circle passes {anc['checks']['free_cable_centreline_to_H2_centre_min_mm']:.3f} mm from H2's centre, "
+                    "so the support cannot stay there: the boss, its hole and the eye MOVE, unchanged, to "
+                    f"({post['post']['centre'][0]:.4f}, {post['post']['centre'][1]:.4f}) on a lug of the disc "
+                    "(primary.end_eye_post)"),
             ),
             pitch_length_post_to_fixed_point_mm=round(r["Ls"] - s_fix, 3),
             pitch_length_post_to_hub_mm=round(r["Ls"] - s_fix + lead_len, 3),
@@ -481,22 +773,37 @@ def run(procs: int):
             r["stack"] = stack_label(r["width"])
         # the draw curve [draw mm, hook N, Tp, Ts, phi, strain %] at E 35 stays in the row
         cs = r.pop("cable_states", None)
+        ps = r.pop("primary_states", None)
         if r.get("case") in GEOMETRY_CASES and r.get("width") == 30.0 and r.get("ok"):
-            r["_states"] = cs
+            r["_states"], r["_pstates"] = cs, ps
         res["rows"].append(r)
     for r in res["rows"]:
         if r.get("ok") and r.get("width") == 30.0 and r["case"] in ("today", *GEOMETRY_CASES, "B_rejected"):
             res["widened"][r["case"]] = widened(r)
         if r.get("ok") and r.get("width") == 30.0 and r["case"] in GEOMETRY_CASES:
-            r["cable_states"] = r.pop("_states")
-            res["geometry"][r["case"]] = geometry(r["case"], CASES[r["case"]], r, bore_meas)
-            r.pop("cable_states")
+            r["cable_states"], r["primary_states"] = r.pop("_states"), r.pop("_pstates")
+            g = geometry(r["case"], CASES[r["case"]], r, bore_meas)
+            r.pop("cable_states"), r.pop("primary_states")
+            # rework 3: load on the moved primary post, the largest primary tension of the case: at 30 mm E 35, and
+            # widened to the first cap at E 40 (full draw and rear stop; wrap friction on R10 not counted)
+            wd = res["widened"][r["case"]]["at_E"]["40.0"]
+            f_max = max(wd["Tp_full_N"], wd["Tp_rear_stop_N"])
+            post = g["primary"]["end_eye_post"]
+            post["load"] = dict(Tp_full_30mm_E35_N=round(r["Tp_full_N"], 1),
+                                Tp_rear_stop_30mm_E35_N=round(r.get("Tp_ov_max_N") or float("nan"), 1),
+                                Tp_max_widened_E40_N=round(f_max, 1),
+                                at_that_load=post_load(f_max, post) if "lug" in post else None)
+            res["geometry"][r["case"]] = g
     res["catch_plate_sweep"] = plate_sweep({r["case"]: r["brace_x"] for r in res["rows"]
                                             if r.get("ok") and r.get("width") == 30.0 and "brace_x" in r})
     for r in res["rows"]:  # rework 2: the anchor against the real part (positions, so every width alike)
         g = res["geometry"].get(r.get("case"))
         if g is not None:
-            r["anchor_ok"], r["anchor_reject"] = g["cable"]["checks"]["ok"], g["cable"]["checks"]["reject"]
+            post = g["primary"]["end_eye_post"]
+            why = [w for w in (g["cable"]["checks"]["reject"],
+                               "" if post["ok"] else f"primary post: smallest margin {post['smallest_margin_mm']} mm") if w]
+            r["anchor_ok"] = bool(g["cable"]["checks"]["ok"] and post["ok"])
+            r["anchor_reject"] = "; ".join(why)
     res["proposed"] = list(PROPOSED)
     (cv.OUT_DIR / "cam_proposal_metrics.json").write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
     figure(res)

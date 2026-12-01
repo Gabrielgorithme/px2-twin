@@ -197,3 +197,103 @@ def test_thirty_mm_stack_is_labelled_outside_the_allowance():
     assert lab["widening_per_limb_mm"] == pytest.approx(5.0)
     assert lab["label"].startswith("OUTSIDE")
     assert "OUTSIDE" not in cr.stack_label(29.5)["label"]
+
+
+# ------------------------------------------------------------------ rework 3 (audit STR-14.3 F1): the primary post
+def _cam_frame():
+    import json
+
+    tr = json.loads((cv.REPO / "data" / "cad_exports" / "2026-11-30_v1" / "transforms.json").read_text())
+    v = tr["components"]["A. Cam-1/LeftCam-1"]["Load"]
+    Rm, T = np.array(v["R_rowvec"]).reshape(3, 3), np.array(v["T_mm"])
+    return lambda b: np.linalg.solve(Rm.T, np.array([b[0], b[1], T[2]]) - T)[:2]
+
+
+def test_cad02_primary_end_eye_is_on_h2_and_leaves_r10():
+    """The facts the post is built on: CAD-02's Load primary leaves the dead end's R10 at -19.8 deg, runs a 7.176
+    tail to the throat, and its eye (6.450 + 5.550 construction, 10.119 legs) is on H2 (Cut-Revolve1, R6.45)."""
+    import json
+
+    from px2_twin.sims.string_opt import cam_report as cr
+
+    sk = json.loads((cv.REPO / "data" / "cad_snapshots" / "2026-12-01_asbuilt.json").read_text())
+    lines = sk["strings"]["Load"]["primary"]["sketch"]["Sketch2"]["lines"]
+    to_c = _cam_frame()
+    h2 = np.array(cr.H2_BOSS["centre"])
+    con = [ln for ln in lines if ln["construction"] and abs(ln["length"] - cr.PRIMARY_EYE["r"]) < 1e-3]
+    assert con and min(np.hypot(*(to_c(con[0][k]) - h2)) for k in ("p0_B", "p1_B")) < 0.01
+    legs = [ln for ln in lines if not ln["construction"] and abs(ln["length"] - cr.PRIMARY_EYE["legs"]) < 1e-3]
+    assert len(legs) == 2
+    q, r = cr.PRIMARY_EYE["throat"], cr.PRIMARY_EYE["r"]
+    assert math.sqrt(q * q - r * r) == pytest.approx(cr.PRIMARY_EYE["legs"], abs=1e-3)
+    tail = [ln for ln in lines if not ln["construction"] and abs(ln["length"] - cr.TODAY_PRIMARY_TAIL["tail"]) < 1e-3]
+    assert len(tail) == 1
+    p = to_c(tail[0]["p0_B"])
+    c10 = np.array(cr.PRIMARY_R10["c"])
+    assert np.hypot(*(p - c10)) == pytest.approx(cr.PRIMARY_R10["r"], abs=0.01)
+    assert math.degrees(math.atan2(*(p - c10)[::-1])) == pytest.approx(cr.TODAY_PRIMARY_TAIL["a_deg"], abs=0.1)
+    # today's layout on the same construction lands on H2
+    lay = cr._post_layout(11.0, cr.TODAY_PRIMARY_TAIL["a_deg"], cr.TODAY_PRIMARY_TAIL["tail"] + q, -46.0)
+    assert np.hypot(*(lay["c"] - h2)) < 0.02
+
+
+def test_post_layout_is_todays_eye_on_a_tangent_tail_and_a_filleted_lug():
+    from px2_twin.sims.string_opt import cam_report as cr
+
+    R, ang, L, th_last = 11.0, -5.0, 34.0, -46.0
+    lay = cr._post_layout(R, ang, L, th_last)
+    c10, u = np.array(cr.PRIMARY_R10["c"]), lay["u"]
+    assert abs((lay["T"] - c10) @ u) < 1e-9  # tail tangent to R10 at its leaving point
+    assert np.hypot(*(lay["c"] - lay["T"])) == pytest.approx(L)
+    assert np.hypot(*(lay["c"] - lay["thr"])) == pytest.approx(cr.PRIMARY_EYE["throat"])
+    for g in lay["legs"]:
+        assert np.hypot(*(g - lay["c"])) == pytest.approx(cr.PRIMARY_EYE["r"])
+        assert abs((g - lay["c"]) @ (g - lay["thr"])) < 1e-9  # leg tangent to the pitch circle
+        assert np.hypot(*(g - lay["thr"])) == pytest.approx(cr.PRIMARY_EYE["legs"], abs=1e-3)
+    lug = lay["lug"]
+    tl = math.radians(lug["theta_L"])
+    n = np.array([math.cos(tl), math.sin(tl)])
+    assert abs((lug["t_line"] - lug["PL"]) @ n) < 1e-9  # lower edge tangent to the disc
+    assert R * (1 - math.cos(math.radians(lug["theta_L"] - th_last))) >= cv.CORD_R + cr.LUG_EDGE_DESIGN_CLEAR_MM - 1e-9
+    f = lug["fillet_c"]
+    assert abs((f - lug["PL"]) @ n) == pytest.approx(cr.POST_FILLET_R)  # fillet tangent to the edge
+    assert np.hypot(*(f - lay["c"])) == pytest.approx(cr.PRIMARY_EYE["r"] + cr.POST_FILLET_R)  # and to the pillar
+
+
+def test_primary_post_leaves_h2_and_places_a_post_that_passes_every_check():
+    """D's circle (R11, its leaving range as a fan): a pillar at today's H2 is in the free cable; primary_post finds a
+    point where every clearance holds, past the cable groove end. The primary free span is put out of the way here
+    (one ray far off), so this tests the cable side and the primary lobe; the report uses the solved spans."""
+    from px2_twin.sims.string_opt import cam_report as cr
+
+    R, a_lead = 11.0, -240.0
+    s_lo, s_hi = 18.2474, 37.1707
+    a0, a1 = a_lead + math.degrees(s_lo / R), a_lead + math.degrees(s_hi / R)
+    fan = _fan(R, a0, a1)
+    anc = cr.cable_anchor_on_boss(R, a_lead, s_lo, s_hi, 1e3, fan)
+    cab = [[list(p), list(u)] for p, u in fan]
+    far = [[[-200.0, 200.0], [-1.0, 0.0]]]
+    P0c, Uc = np.array([p for p, _ in cab]), np.array([u for _, u in cab])
+    P0p, Up = np.array([p for p, _ in far]), np.array([u for _, u in far])
+    today = cr._post_layout(R, cr.TODAY_PRIMARY_TAIL["a_deg"], cr.TODAY_PRIMARY_TAIL["tail"] + 12.0, a1)
+    ch = cr._post_checks(today, P0c, Uc, P0p, Up, anc["eye_segs"])
+    assert ch["pillar_to_free_cable"] < 0  # H2's support is in the cable's way
+    post = cr.primary_post(R, cab, far, anc["eye_segs"], anc["a_end"])
+    assert post["ok"]
+    for k, v in post["minimums"].items():
+        assert post["checks"][k] >= v - 1e-9, k
+    assert np.hypot(*(np.array(post["post"]["centre"]) - np.array(cr.H2_BOSS["centre"]))) > 2 * cr.PRIMARY_EYE["r"]
+    assert cr.PRIMARY_R10["a0"] < post["tail"]["leaves_R10_at_deg"] < cr.PRIMARY_R10["a1"]
+    assert post["lug"]["lower_edge_past_cable_groove_end_deg"] > 0
+
+
+def test_post_load_hand_formula():
+    from px2_twin.sims.string_opt import cam_report as cr
+
+    lay = {"lug": {"lower_edge": {"p0": [11.0, 0.0], "p1": [11.0, 4.0]}, "upper_edge": {"p0": [11.0, 16.0], "p1": [-4.0, 10.0]}},
+           "post": {"centre": [13.5, 10.5]}, "tail": {"leaving_point": [10.4, -23.4], "throat": [12.5, -1.4]}}
+    out = cr.post_load(300.0, lay)
+    ro, ri = cr.H2_BOSS["groove_bottom_r"], cr.H2_BOSS["hole_r"]
+    assert out["boss_groove_bottom_bending_MPa"] == pytest.approx(
+        round(300.0 * 1.8 * ro / (math.pi / 4 * (ro**4 - ri**4)), 1))
+    assert out["boss_groove_bottom_shear_MPa"] == pytest.approx(round(600.0 / (math.pi * (ro**2 - ri**2)), 1))

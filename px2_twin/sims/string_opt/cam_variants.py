@@ -279,10 +279,15 @@ def solve(spec: dict, base: DesignSpec, cad: CadSnapshot, width: float, mode: st
         brace_x=float(b.x_B), catch_margin_mm=float(CATCH_SEAT_X_B - b.x_B),
         Ts_full_N=float(f.Ts_N), Tp_full_N=float(f.Tp_N),
         Ts_ov_max_N=max([p.Ts_N for p in out.overtravel_points], default=None),
+        Tp_ov_max_N=max([p.Tp_N for p in out.overtravel_points], default=None),  # rework 3: primary post load
         ov_kink_y=out.overtravel_kink_y_B,
         cable_states=[[list(_to_cam(st.secondary_tangent_xy, st.axle_xy, st.phi_deg)),
                        list(_dir_to_cam(st.u_secondary if hasattr(st, "u_secondary") else _u_sec(st, d), st.phi_deg))]
                       for st in allpts],
+        # rework 3 (audit STR-14.3 F1): the primary's free span in the cam frame, to place the primary eye's post
+        primary_states=[[list(_to_cam(st.primary_tangent_xy, st.axle_xy, st.phi_deg)),
+                         list(_dir_to_cam(st.u_primary if hasattr(st, "u_primary") else _u_prim(st), st.phi_deg))]
+                        for st in allpts],
     )
     if hand:
         from px2_twin.sims.carriage_statics.sim import SIM as CARRIAGE_SIM
@@ -309,6 +314,11 @@ def _dir_to_cam(u, phi):
 
 def _u_sec(st, d):  # BraceState has no u_secondary: direction from the leaving point to the post centre
     p = np.array(d.limbs_strings.secondary_post_B, float) - np.array(st.secondary_tangent_xy, float)
+    return p / np.linalg.norm(p)
+
+
+def _u_prim(st):  # BraceState has no u_primary: direction from the leaving point to the string at the brace
+    p = np.array([st.x_B, LENGTH_KINK_Y], float) - np.array(st.primary_tangent_xy, float)
     return p / np.linalg.norm(p)
 
 

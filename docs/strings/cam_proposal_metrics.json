@@ -2366,6 +2366,7 @@
    "Ts_full_N": 308.04729071433763,
    "Tp_full_N": 222.70439615507576,
    "Ts_ov_max_N": 368.2679583645396,
+   "Tp_ov_max_N": 264.7856709165306,
    "ov_kink_y": 10.0,
    "hand_points_N": 87.07416190532037,
    "hand_points_at_draw_mm": 126.61561679623418,
@@ -2404,7 +2405,7 @@
    "spec": {
     "kind": "today"
    },
-   "runtime_s": 61.40000867843628,
+   "runtime_s": 36.461796045303345,
    "valid": false,
    "reject": "brace tension low (Tp -6.9 / Ts -9.5 N at E 30)",
    "case": "today",
@@ -4747,6 +4748,7 @@
    "Ts_full_N": 375.14528214988485,
    "Tp_full_N": 271.21490626035796,
    "Ts_ov_max_N": 448.48428629393703,
+   "Tp_ov_max_N": 322.46232475901553,
    "ov_kink_y": 10.0,
    "hand_points_N": 106.03842468494007,
    "hand_points_at_draw_mm": 126.61472565540348,
@@ -4785,7 +4787,7 @@
    "spec": {
     "kind": "today"
    },
-   "runtime_s": 60.459648847579956,
+   "runtime_s": 37.34459376335144,
    "valid": false,
    "reject": "brace tension low (Tp -8.4 / Ts -11.6 N at E 30)",
    "case": "today",
@@ -7120,6 +7122,7 @@
    "Ts_full_N": 354.3595658778007,
    "Tp_full_N": 188.67464108277397,
    "Ts_ov_max_N": 413.63569160877796,
+   "Tp_ov_max_N": 216.2522147874286,
    "ov_kink_y": 10.0,
    "hand_points_N": 79.70225246811339,
    "hand_points_at_draw_mm": 122.5245229665129,
@@ -7162,7 +7165,7 @@
     "h_e": 17.0,
     "lead_from": -240.0
    },
-   "runtime_s": 48.70291090011597,
+   "runtime_s": 30.335641622543335,
    "valid": false,
    "reject": "brace tension low (Tp 8.3 / Ts 14.6 N at E 30)",
    "case": "A",
@@ -7200,7 +7203,7 @@
     "label": "no widening"
    },
    "anchor_ok": false,
-   "anchor_reject": "disc R17 is -2.18 mm from today's H1 boss (needs >= 2.1: \u00d82 end mill); no eye throat position keeps the legs off the disc"
+   "anchor_reject": "disc R17 is -2.18 mm from today's H1 boss (needs >= 2.1: \u00d82 end mill); no eye throat position keeps the legs off the disc; primary post: smallest margin -0.658 mm"
   },
   {
    "ok": true,
@@ -9499,6 +9502,7 @@
    "Ts_full_N": 431.57809089770814,
    "Tp_full_N": 229.78874916952003,
    "Ts_ov_max_N": 503.7710825428415,
+   "Tp_ov_max_N": 263.37575445203225,
    "ov_kink_y": 10.0,
    "hand_points_N": 97.07017750523322,
    "hand_points_at_draw_mm": 122.52452296651336,
@@ -9541,7 +9545,7 @@
     "h_e": 17.0,
     "lead_from": -240.0
    },
-   "runtime_s": 50.12817025184631,
+   "runtime_s": 29.576034784317017,
    "valid": true,
    "reject": "",
    "case": "A",
@@ -9579,7 +9583,7 @@
     "label": "OUTSIDE his allowance: +5.0 mm per limb against ~4.5 (0.5 mm over); 30 mm asked for by name"
    },
    "anchor_ok": false,
-   "anchor_reject": "disc R17 is -2.18 mm from today's H1 boss (needs >= 2.1: \u00d82 end mill); no eye throat position keeps the legs off the disc"
+   "anchor_reject": "disc R17 is -2.18 mm from today's H1 boss (needs >= 2.1: \u00d82 end mill); no eye throat position keeps the legs off the disc; primary post: smallest margin -0.658 mm"
   },
   {
    "ok": true,
@@ -11910,6 +11914,7 @@
    "Ts_full_N": 382.77288008097054,
    "Tp_full_N": 168.1887953747296,
    "Ts_ov_max_N": 437.7506391392749,
+   "Tp_ov_max_N": 189.80016742766958,
    "ov_kink_y": 10.0,
    "hand_points_N": 71.28806297616147,
    "hand_points_at_draw_mm": 117.90726063606995,
@@ -11952,7 +11957,7 @@
     "h_e": 13.0,
     "lead_from": -240.0
    },
-   "runtime_s": 64.88143491744995,
+   "runtime_s": 43.686030864715576,
    "valid": true,
    "reject": "",
    "case": "C",
@@ -11990,7 +11995,7 @@
     "label": "no widening"
    },
    "anchor_ok": false,
-   "anchor_reject": "disc R13 is 1.82 mm from today's H1 boss (needs >= 2.1: \u00d82 end mill); no eye throat position keeps the legs off the disc"
+   "anchor_reject": "disc R13 is 1.82 mm from today's H1 boss (needs >= 2.1: \u00d82 end mill); no eye throat position keeps the legs off the disc; primary post: smallest margin -0.248 mm"
   },
   {
    "ok": true,
@@ -14321,6 +14326,7 @@
    "Ts_full_N": 466.1519465721024,
    "Tp_full_N": 204.81896605981277,
    "Ts_ov_max_N": 533.0906626002892,
+   "Tp_ov_max_N": 231.1488852874266,
    "ov_kink_y": 10.0,
    "hand_points_N": 86.81329211284539,
    "hand_points_at_draw_mm": 117.90636107517352,
@@ -14363,7 +14369,7 @@
     "h_e": 13.0,
     "lead_from": -240.0
    },
-   "runtime_s": 67.03428292274475,
+   "runtime_s": 44.85650277137756,
    "valid": true,
    "reject": "",
    "case": "C",
@@ -14401,7 +14407,7 @@
     "label": "OUTSIDE his allowance: +5.0 mm per limb against ~4.5 (0.5 mm over); 30 mm asked for by name"
    },
    "anchor_ok": false,
-   "anchor_reject": "disc R13 is 1.82 mm from today's H1 boss (needs >= 2.1: \u00d82 end mill); no eye throat position keeps the legs off the disc"
+   "anchor_reject": "disc R13 is 1.82 mm from today's H1 boss (needs >= 2.1: \u00d82 end mill); no eye throat position keeps the legs off the disc; primary post: smallest margin -0.248 mm"
   },
   {
    "ok": true,
@@ -16700,6 +16706,7 @@
    "Ts_full_N": 411.8615945562759,
    "Tp_full_N": 147.65893081745335,
    "Ts_ov_max_N": 460.0109934286366,
+   "Tp_ov_max_N": 166.97703446515717,
    "ov_kink_y": 10.0,
    "hand_points_N": 68.43249779814293,
    "hand_points_at_draw_mm": 113.17789573055695,
@@ -16742,7 +16749,7 @@
     "h_e": 11.0,
     "lead_from": -240.0
    },
-   "runtime_s": 57.69222617149353,
+   "runtime_s": 38.082406759262085,
    "valid": true,
    "reject": "",
    "case": "D",
@@ -19079,6 +19086,7 @@
    "Ts_full_N": 501.5721574198547,
    "Tp_full_N": 179.81947687822463,
    "Ts_ov_max_N": 560.2113430940424,
+   "Tp_ov_max_N": 203.3434028797423,
    "ov_kink_y": 10.0,
    "hand_points_N": 83.33621039250289,
    "hand_points_at_draw_mm": 113.17616239392818,
@@ -19121,7 +19129,7 @@
     "h_e": 11.0,
     "lead_from": -240.0
    },
-   "runtime_s": 57.96886730194092,
+   "runtime_s": 39.03205347061157,
    "valid": true,
    "reject": "",
    "case": "D",
@@ -21482,6 +21490,7 @@
    "Ts_full_N": 397.5307515774715,
    "Tp_full_N": 157.82609126326304,
    "Ts_ov_max_N": 445.92724303073766,
+   "Tp_ov_max_N": 180.86050336796302,
    "ov_kink_y": 10.0,
    "hand_points_N": 69.78818287860916,
    "hand_points_at_draw_mm": 116.09486378985882,
@@ -21524,7 +21533,7 @@
     "h_e": 12.0,
     "lead_from": -240.0
    },
-   "runtime_s": 59.033289432525635,
+   "runtime_s": 37.709545850753784,
    "valid": true,
    "reject": "",
    "case": "E",
@@ -23885,6 +23894,7 @@
    "Ts_full_N": 484.12224442525303,
    "Tp_full_N": 192.1999445663448,
    "Ts_ov_max_N": 543.0624885298018,
+   "Tp_ov_max_N": 220.2492566035034,
    "ov_kink_y": 10.0,
    "hand_points_N": 84.9868856283029,
    "hand_points_at_draw_mm": 116.09361374035966,
@@ -23927,7 +23937,7 @@
     "h_e": 12.0,
     "lead_from": -240.0
    },
-   "runtime_s": 58.80419397354126,
+   "runtime_s": 38.1301851272583,
    "valid": true,
    "reject": "",
    "case": "E",
@@ -26456,6 +26466,7 @@
    "Ts_full_N": 422.53899726585445,
    "Tp_full_N": 140.72426710735883,
    "Ts_ov_max_N": 471.4889484322517,
+   "Tp_ov_max_N": 160.02182428474242,
    "ov_kink_y": 10.0,
    "hand_points_N": 67.34225789155954,
    "hand_points_at_draw_mm": 124.0557269483731,
@@ -26497,7 +26508,7 @@
     "h_s": 13.0,
     "h_e": 13.0
    },
-   "runtime_s": 71.01043772697449,
+   "runtime_s": 46.956583976745605,
    "valid": false,
    "reject": "brace x -31.00 is not 1.0 mm behind the catch seat -38.01 (margin -7.01 mm)",
    "case": "B_rejected",
@@ -29024,6 +29035,7 @@
    "Ts_full_N": 514.5769898838207,
    "Tp_full_N": 171.37274106192433,
    "Ts_ov_max_N": 574.1906404773242,
+   "Tp_ov_max_N": 194.87170304870375,
    "ov_kink_y": 10.0,
    "hand_points_N": 82.00799441970815,
    "hand_points_at_draw_mm": 124.05488667936164,
@@ -29065,7 +29077,7 @@
     "h_s": 13.0,
     "h_e": 13.0
    },
-   "runtime_s": 71.85625171661377,
+   "runtime_s": 47.295143127441406,
    "valid": false,
    "reject": "brace x -31.00 is not 1.0 mm behind the catch seat -38.01 (margin -7.01 mm)",
    "case": "B_rejected",
@@ -31328,6 +31340,7 @@
    "Ts_full_N": 525.5720296480862,
    "Tp_full_N": 162.6708337855549,
    "Ts_ov_max_N": 583.4807236704953,
+   "Tp_ov_max_N": 179.8333565392224,
    "ov_kink_y": 10.0,
    "hand_points_N": 81.77293703865787,
    "hand_points_at_draw_mm": 105.44661002810321,
@@ -31370,7 +31383,7 @@
     "h_e": 9.5,
     "lead_from": -240.0
    },
-   "runtime_s": 58.933284282684326,
+   "runtime_s": 38.624523401260376,
    "valid": true,
    "reject": "",
    "case": "family_h9.5",
@@ -33689,6 +33702,7 @@
    "Ts_full_N": 510.0291696804305,
    "Tp_full_N": 173.87179300630996,
    "Ts_ov_max_N": 568.446901157409,
+   "Tp_ov_max_N": 195.22124839166946,
    "ov_kink_y": 10.0,
    "hand_points_N": 82.66019643033091,
    "hand_points_at_draw_mm": 110.9213441325958,
@@ -33731,7 +33745,7 @@
     "h_e": 10.5,
     "lead_from": -240.0
    },
-   "runtime_s": 52.88901495933533,
+   "runtime_s": 34.849093437194824,
    "valid": true,
    "reject": "",
    "case": "family_h10.5",
@@ -36090,6 +36104,7 @@
    "Ts_full_N": 447.3951150913866,
    "Tp_full_N": 218.38095466869407,
    "Ts_ov_max_N": 519.3208468110626,
+   "Tp_ov_max_N": 246.63240862402574,
    "ov_kink_y": 10.0,
    "hand_points_N": 91.33348650072169,
    "hand_points_at_draw_mm": 123.74512032557946,
@@ -36132,7 +36147,7 @@
     "h_e": 15.0,
     "lead_from": -240.0
    },
-   "runtime_s": 50.30660557746887,
+   "runtime_s": 33.85983657836914,
    "valid": true,
    "reject": "",
    "case": "family_h15",
@@ -38547,6 +38562,7 @@
    "Ts_full_N": 356.2409572799051,
    "Tp_full_N": 262.273403835866,
    "Ts_ov_max_N": 425.90494657630416,
+   "Tp_ov_max_N": 316.95599223756125,
    "ov_kink_y": 10.0,
    "hand_points_N": 113.40491874870384,
    "hand_points_at_draw_mm": 123.3559884913906,
@@ -38644,6 +38660,8 @@
      "rear_stop_N": 520.9527413476621,
      "Ts_full_N": 313.92152218107765,
      "Ts_rear_stop_N": 375.2915910893327,
+     "Tp_full_N": 226.95259746711434,
+     "Tp_rear_stop_N": 269.8364304471108,
      "over_600_at_rear_stop": false
     },
     "35.0": {
@@ -38655,6 +38673,8 @@
      "rear_stop_N": 607.7781982389392,
      "Ts_full_N": 366.24177587792394,
      "Ts_rear_stop_N": 437.8401896042215,
+     "Tp_full_N": 264.77803037830006,
+     "Tp_rear_stop_N": 314.8091688549626,
      "over_600_at_rear_stop": true
     },
     "40.0": {
@@ -38666,6 +38686,8 @@
      "rear_stop_N": 694.6036551302162,
      "Ts_full_N": 418.56202957477024,
      "Ts_rear_stop_N": 500.3887881191103,
+     "Tp_full_N": 302.60346328948583,
+     "Tp_rear_stop_N": 359.7819072628144,
      "over_600_at_rear_stop": true
     }
    }
@@ -38693,6 +38715,8 @@
      "rear_stop_N": 472.1347589671178,
      "Ts_full_N": 402.4059778535007,
      "Ts_rear_stop_N": 469.7191524789825,
+     "Tp_full_N": 214.25639590961114,
+     "Tp_rear_stop_N": 245.57311932290293,
      "over_600_at_rear_stop": false
     },
     "35.0": {
@@ -38704,6 +38728,8 @@
      "rear_stop_N": 550.8238854616375,
      "Ts_full_N": 469.4736408290841,
      "Ts_rear_stop_N": 548.0056778921463,
+     "Tp_full_N": 249.96579522787968,
+     "Tp_rear_stop_N": 286.5019725433867,
      "over_600_at_rear_stop": false
     },
     "40.0": {
@@ -38715,6 +38741,8 @@
      "rear_stop_N": 629.513011956157,
      "Ts_full_N": 536.5413038046676,
      "Ts_rear_stop_N": 626.29220330531,
+     "Tp_full_N": 285.6751945461482,
+     "Tp_rear_stop_N": 327.4308257638706,
      "over_600_at_rear_stop": true
     }
    }
@@ -38742,6 +38770,8 @@
      "rear_stop_N": 467.05401581103104,
      "Ts_full_N": 493.3081596210519,
      "Ts_rear_stop_N": 564.1464668598986,
+     "Tp_full_N": 216.7509284160517,
+     "Tp_rear_stop_N": 244.61472710371004,
      "over_600_at_rear_stop": false
     },
     "35.0": {
@@ -38753,6 +38783,8 @@
      "rear_stop_N": 544.8963517795362,
      "Ts_full_N": 575.5261862245605,
      "Ts_rear_stop_N": 658.170878003215,
+     "Tp_full_N": 252.87608315206032,
+     "Tp_rear_stop_N": 285.3838482876617,
      "over_600_at_rear_stop": false
     },
     "40.0": {
@@ -38764,6 +38796,8 @@
      "rear_stop_N": 622.7386877480413,
      "Ts_full_N": 657.7442128280692,
      "Ts_rear_stop_N": 752.1952891465313,
+     "Tp_full_N": 289.0012378880689,
+     "Tp_rear_stop_N": 326.15296947161335,
      "over_600_at_rear_stop": true
     }
    }
@@ -38791,6 +38825,8 @@
      "rear_stop_N": 432.1255100841247,
      "Ts_full_N": 558.4180982796798,
      "Ts_rear_stop_N": 623.703186505657,
+     "Tp_full_N": 200.19941064617427,
+     "Tp_rear_stop_N": 226.38943301387002,
      "over_600_at_rear_stop": false
     },
     "35.0": {
@@ -38802,6 +38838,8 @@
      "rear_stop_N": 504.1464284314788,
      "Ts_full_N": 651.4877813262931,
      "Ts_rear_stop_N": 727.6537175899332,
+     "Tp_full_N": 233.56597908720332,
+     "Tp_rear_stop_N": 264.12100518284836,
      "over_600_at_rear_stop": false
     },
     "40.0": {
@@ -38813,6 +38851,8 @@
      "rear_stop_N": 576.1673467788329,
      "Ts_full_N": 744.5574643729065,
      "Ts_rear_stop_N": 831.6042486742093,
+     "Tp_full_N": 266.93254752823236,
+     "Tp_rear_stop_N": 301.8525773518267,
      "over_600_at_rear_stop": false
     }
    }
@@ -38840,6 +38880,8 @@
      "rear_stop_N": 456.20693185199804,
      "Ts_full_N": 525.9255034880613,
      "Ts_rear_stop_N": 589.9551528448986,
+     "Tp_full_N": 208.796133167641,
+     "Tp_rear_stop_N": 239.26746293095246,
      "over_600_at_rear_stop": false
     },
     "35.0": {
@@ -38851,6 +38893,8 @@
      "rear_stop_N": 532.2414204939977,
      "Ts_full_N": 613.5797540694048,
      "Ts_rear_stop_N": 688.2810116523817,
+     "Tp_full_N": 243.5954886955811,
+     "Tp_rear_stop_N": 279.1453734194445,
      "over_600_at_rear_stop": false
     },
     "40.0": {
@@ -38862,6 +38906,8 @@
      "rear_stop_N": 608.2759091359973,
      "Ts_full_N": 701.2340046507483,
      "Ts_rear_stop_N": 786.6068704598647,
+     "Tp_full_N": 278.39484422352126,
+     "Tp_rear_stop_N": 319.02328390793656,
      "over_600_at_rear_stop": true
     }
    }
@@ -38889,6 +38935,8 @@
      "rear_stop_N": 426.95221580046507,
      "Ts_full_N": 580.795540748667,
      "Ts_rear_stop_N": 648.08059840403,
+     "Tp_full_N": 193.42591249001188,
+     "Tp_rear_stop_N": 219.94884803212648,
      "over_600_at_rear_stop": false
     },
     "35.0": {
@@ -38900,6 +38948,8 @@
      "rear_stop_N": 498.1109184338759,
      "Ts_full_N": 677.5947975401116,
      "Ts_rear_stop_N": 756.0940314713682,
+     "Tp_full_N": 225.66356457168052,
+     "Tp_rear_stop_N": 256.60698937081423,
      "over_600_at_rear_stop": false
     },
     "40.0": {
@@ -38911,6 +38961,8 @@
      "rear_stop_N": 569.2696210672867,
      "Ts_full_N": 774.394054331556,
      "Ts_rear_stop_N": 864.1074645387066,
+     "Tp_full_N": 257.9012166533492,
+     "Tp_rear_stop_N": 293.26513070950193,
      "over_600_at_rear_stop": false
     }
    }
@@ -38983,7 +39035,154 @@
      0.439,
      -32.507
     ],
-    "note": "today's primary track and its dead end, unchanged (CAD-11 read: groove to 108.264 mm, then R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788))",
+    "note": "today's primary track and dead-end groove, unchanged (CAD-11 read: groove to 108.264 mm; past the fixed point R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788)). The cord does not run to the axle hub: as today (CAD-02), it leaves the R10 for its end eye; the eye's post moves (end_eye_post)",
+    "end_eye_post": {
+     "ok": false,
+     "smallest_margin_mm": -0.658,
+     "post": {
+      "centre": [
+       12.2916,
+       10.3428
+      ],
+      "centre_from_axle_mm": 16.064,
+      "feature": "today's Cut-Revolve1 boss moved, unchanged: R6.45 outline, full-circle groove 3.0 x 1.5 (bottom R4.95) at the primary layer (z_part 0.6..3.6), \u00d86.97 hole; open on the primary face, the eye slipped on from there as today",
+      "pillar": "a cylinder R6.45 under the boss through the cable layer (z_part -4.0..+0.3), the \u00d86.97 hole through it, joined to the disc by the lug"
+     },
+     "tail": {
+      "leaves_R10_at_deg": -3.2,
+      "leaving_point": [
+       10.4238,
+       -23.065
+      ],
+      "throat": [
+       11.6217,
+       -1.6385
+      ],
+      "length": 21.46,
+      "R10_wrap_from_fixed_point_mm": 15.149,
+      "note": "the cord stays in the dead end's R10 groove from the fixed point to the leaving point (CAD-11 R10 runs to 27.492 deg); the line 9.386, the R4 and the R7.5 axle hub beyond are not used, as today"
+     },
+     "eye": {
+      "throat_from_post_centre_mm": 12.0,
+      "pitch_r": 6.45,
+      "legs_mm": 10.119,
+      "leg_tangent_points": [
+       [
+        17.5286,
+        6.5777
+       ],
+       [
+        6.6675,
+        7.185
+       ]
+      ],
+      "note": "today's eye (CAD-02), unchanged"
+     },
+     "lug": {
+      "lower_edge": {
+       "type": "line",
+       "p0": [
+        16.1847,
+        5.2016
+       ],
+       "p1": [
+        16.4862,
+        4.2635
+       ],
+       "note": "tangent to the disc at 17.82 deg"
+      },
+      "fillet": {
+       "type": "arc",
+       "centre": [
+        17.9142,
+        4.7224
+       ],
+       "r": 1.5,
+       "a0_deg": -162.18,
+       "a1_deg": -224.99
+      },
+      "pillar_arc": {
+       "type": "arc",
+       "centre": [
+        12.2916,
+        10.3428
+       ],
+       "r": 6.45,
+       "a0_deg": -44.99,
+       "a1_deg": 89.03,
+       "direction": "CCW"
+      },
+      "upper_edge": {
+       "type": "line",
+       "p0": [
+        12.4011,
+        16.7919
+       ],
+       "p1": [
+        0.2886,
+        16.9975
+       ],
+       "note": "common tangent of pillar and disc, meets the disc at 89.03 deg"
+      },
+      "disc_rim_inside_lug_deg": [
+       17.82,
+       89.03
+      ],
+      "lower_edge_past_cable_groove_end_deg": 14.8,
+      "thickness_mm": 4.3
+     },
+     "lengths": {
+      "fixed_point_to_throat_mm": 36.609,
+      "fixed_point_to_post_centre_mm": 48.609,
+      "today_fixed_point_to_throat_mm": 19.429,
+      "longer_than_today_to_the_throat_mm": 17.181
+     },
+     "checks": {
+      "eye_to_primary_lobe": 0.63,
+      "legs_to_primary_lobe": 0.342,
+      "tail_to_primary_lobe": 2.748,
+      "eye_to_free_primary": 16.202,
+      "legs_tail_to_free_primary": 23.551,
+      "envelope_margin": 9.546,
+      "pillar_to_free_cable": 0.354,
+      "pillar_to_H1_boss_gap": 8.727,
+      "lug_to_free_cable": 0.353,
+      "lug_to_H1_boss_gap": 1.456,
+      "lug_to_H1_eye": 97.5
+     },
+     "minimums": {
+      "eye_to_primary_lobe": 1.0,
+      "legs_to_primary_lobe": 1.0,
+      "tail_to_primary_lobe": 1.0,
+      "eye_to_free_primary": 1.0,
+      "legs_tail_to_free_primary": 1.0,
+      "envelope_margin": 0.0,
+      "pillar_to_free_cable": 1.0,
+      "pillar_to_H1_boss_gap": 2.1,
+      "lug_to_free_cable": 1.0,
+      "lug_to_H1_boss_gap": 2.1,
+      "lug_to_H1_eye": 1.0
+     },
+     "search": "grid over the R10 leaving angle (1 deg) and the post distance L (0.5 mm), refined to 0.25 / 0.1 and 0.05 / 0.02; the point maximises the smallest margin over the minimums",
+     "load": {
+      "Tp_full_30mm_E35_N": 229.8,
+      "Tp_rear_stop_30mm_E35_N": 263.4,
+      "Tp_max_widened_E40_N": 327.4,
+      "at_that_load": {
+       "F_N": 327.4,
+       "boss_groove_bottom_bending_MPa": 8.2,
+       "boss_groove_bottom_shear_MPa": 16.9,
+       "lug_neck_width_mm": 12.19,
+       "lug_neck_from_hole_mm": -1.38,
+       "lug_arm_mm": 1.96,
+       "lug_neck_stress_MPa": 12.3,
+       "yield_6061_T6_MPa_assumed": 276.0,
+       "label": "assumed: hand formulas, not FE"
+      }
+     }
+    },
+    "pitch_length_nut_to_throat_mm": 252.419,
+    "pitch_length_nut_to_post_centre_mm": 264.419,
     "string_leaves_between_mm_from_fixed_point": [
      61.99,
      89.66
@@ -39067,10 +39266,10 @@
      "ok": false,
      "reject": "disc R17 is -2.18 mm from today's H1 boss (needs >= 2.1: \u00d82 end mill); no eye throat position keeps the legs off the disc"
     },
-    "cable_layer": "the disc of the circle (outline = pitch R, groove 3.0 x 1.5 from the fixed point to the groove end, ungrooved rim elsewhere) and today's H1 boss (Cut-Revolve2), unchanged. Everything else on the cable layer goes: the R28 track and R5 corner, the R8 corner about (12.8355, -11.4146) and the dead end past today's fixed point (line, R10, the R7.5 axle-hub groove to its open end (-3.1519, 6.8056)), the lobe with its two pockets, and the lobe's material under H2",
+    "cable_layer": "the disc of the circle (outline = pitch R, groove 3.0 x 1.5 from the fixed point to the groove end, ungrooved rim elsewhere) with the primary post's lug and pillar (primary.end_eye_post.lug), and today's H1 boss (Cut-Revolve2), unchanged. Everything else on the cable layer goes: the R28 track and R5 corner, the R8 corner about (12.8355, -11.4146) and the dead end past today's fixed point (line, R10, the R7.5 axle-hub groove to its open end (-3.1519, 6.8056)), the lobe with its two pockets, and the lobe's material under H2",
     "keeps": {
      "H1": "Cut-Revolve2 boss and its \u00d86.97 hole at (-8.1149, 21.3320), unchanged; it hangs from the primary lobe, which is unchanged, and becomes the cable's anchor",
-     "H2": "Cut-Revolve1 boss (R6.45, primary layer) and its \u00d86.97 hole at (16.351, -7.859): ASSUMED REMOVED. It stands on today's cable lobe, and the free cable of this circle passes 0.01 mm from its centre, so that support cannot stay. Its purpose is not in the export or CAD-11's read (request to CAD); if it is needed, it must move to where the free cable does not sweep"
+     "H2": "Cut-Revolve1 boss (R6.45, primary layer) and its \u00d86.97 hole at (16.351, -7.859) carry the PRIMARY string's end eye (CAD-02 string read). They stand on today's cable lobe, and the free cable of this circle passes 0.012 mm from H2's centre, so the support cannot stay there: the boss, its hole and the eye MOVE, unchanged, to (12.2916, 10.3428) on a lug of the disc (primary.end_eye_post)"
     },
     "pitch_length_post_to_fixed_point_mm": 189.025,
     "pitch_length_post_to_hub_mm": 204.253
@@ -39164,7 +39363,154 @@
      0.439,
      -32.507
     ],
-    "note": "today's primary track and its dead end, unchanged (CAD-11 read: groove to 108.264 mm, then R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788))",
+    "note": "today's primary track and dead-end groove, unchanged (CAD-11 read: groove to 108.264 mm; past the fixed point R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788)). The cord does not run to the axle hub: as today (CAD-02), it leaves the R10 for its end eye; the eye's post moves (end_eye_post)",
+    "end_eye_post": {
+     "ok": false,
+     "smallest_margin_mm": -0.248,
+     "post": {
+      "centre": [
+       12.5098,
+       11.0389
+      ],
+      "centre_from_axle_mm": 16.684,
+      "feature": "today's Cut-Revolve1 boss moved, unchanged: R6.45 outline, full-circle groove 3.0 x 1.5 (bottom R4.95) at the primary layer (z_part 0.6..3.6), \u00d86.97 hole; open on the primary face, the eye slipped on from there as today",
+      "pillar": "a cylinder R6.45 under the boss through the cable layer (z_part -4.0..+0.3), the \u00d86.97 hole through it, joined to the disc by the lug"
+     },
+     "tail": {
+      "leaves_R10_at_deg": -3.5,
+      "leaving_point": [
+       10.4207,
+       -23.1173
+      ],
+      "throat": [
+       11.7772,
+       -0.9387
+      ],
+      "length": 22.22,
+      "R10_wrap_from_fixed_point_mm": 15.097,
+      "note": "the cord stays in the dead end's R10 groove from the fixed point to the leaving point (CAD-11 R10 runs to 27.492 deg); the line 9.386, the R4 and the R7.5 axle hub beyond are not used, as today"
+     },
+     "eye": {
+      "throat_from_post_centre_mm": 12.0,
+      "pitch_r": 6.45,
+      "legs_mm": 10.119,
+      "leg_tangent_points": [
+       [
+        17.7271,
+        7.2464
+       ],
+       [
+        6.8693,
+        7.9105
+       ]
+      ],
+      "note": "today's eye (CAD-02), unchanged"
+     },
+     "lug": {
+      "lower_edge": {
+       "type": "line",
+       "p0": [
+        12.9217,
+        1.4248
+       ],
+       "p1": [
+        12.7356,
+        3.1121
+       ],
+       "note": "tangent to the disc at 6.29 deg"
+      },
+      "fillet": {
+       "type": "arc",
+       "centre": [
+        14.2266,
+        3.2765
+       ],
+       "r": 1.5,
+       "a0_deg": -173.71,
+       "a1_deg": -257.53
+      },
+      "pillar_arc": {
+       "type": "arc",
+       "centre": [
+        12.5098,
+        11.0389
+       ],
+       "r": 6.45,
+       "a0_deg": -77.53,
+       "a1_deg": 108.31,
+       "direction": "CCW"
+      },
+      "upper_edge": {
+       "type": "line",
+       "p0": [
+        10.4835,
+        17.1623
+       ],
+       "p1": [
+        -4.084,
+        12.3418
+       ],
+       "note": "common tangent of pillar and disc, meets the disc at 108.31 deg"
+      },
+      "disc_rim_inside_lug_deg": [
+       6.29,
+       108.31
+      ],
+      "lower_edge_past_cable_groove_end_deg": 13.51,
+      "thickness_mm": 4.3
+     },
+     "lengths": {
+      "fixed_point_to_throat_mm": 37.317,
+      "fixed_point_to_post_centre_mm": 49.317,
+      "today_fixed_point_to_throat_mm": 19.429,
+      "longer_than_today_to_the_throat_mm": 17.888
+     },
+     "checks": {
+      "eye_to_primary_lobe": 1.248,
+      "legs_to_primary_lobe": 0.855,
+      "tail_to_primary_lobe": 2.815,
+      "eye_to_free_primary": 7.887,
+      "legs_tail_to_free_primary": 17.721,
+      "envelope_margin": 8.926,
+      "pillar_to_free_cable": 0.754,
+      "pillar_to_H1_boss_gap": 8.601,
+      "lug_to_free_cable": 0.754,
+      "lug_to_H1_boss_gap": 1.852,
+      "lug_to_H1_eye": 97.5
+     },
+     "minimums": {
+      "eye_to_primary_lobe": 1.0,
+      "legs_to_primary_lobe": 1.0,
+      "tail_to_primary_lobe": 1.0,
+      "eye_to_free_primary": 1.0,
+      "legs_tail_to_free_primary": 1.0,
+      "envelope_margin": 0.0,
+      "pillar_to_free_cable": 1.0,
+      "pillar_to_H1_boss_gap": 2.1,
+      "lug_to_free_cable": 1.0,
+      "lug_to_H1_boss_gap": 2.1,
+      "lug_to_H1_eye": 1.0
+     },
+     "search": "grid over the R10 leaving angle (1 deg) and the post distance L (0.5 mm), refined to 0.25 / 0.1 and 0.05 / 0.02; the point maximises the smallest margin over the minimums",
+     "load": {
+      "Tp_full_30mm_E35_N": 204.8,
+      "Tp_rear_stop_30mm_E35_N": 231.1,
+      "Tp_max_widened_E40_N": 326.2,
+      "at_that_load": {
+       "F_N": 326.2,
+       "boss_groove_bottom_bending_MPa": 8.2,
+       "boss_groove_bottom_shear_MPa": 16.8,
+       "lug_neck_width_mm": 14.05,
+       "lug_neck_from_hole_mm": -1.18,
+       "lug_arm_mm": 1.93,
+       "lug_neck_stress_MPa": 9.8,
+       "yield_6061_T6_MPa_assumed": 276.0,
+       "label": "assumed: hand formulas, not FE"
+      }
+     }
+    },
+    "pitch_length_nut_to_throat_mm": 261.521,
+    "pitch_length_nut_to_post_centre_mm": 273.521,
     "string_leaves_between_mm_from_fixed_point": [
      63.43,
      93.01
@@ -39248,10 +39594,10 @@
      "ok": false,
      "reject": "disc R13 is 1.82 mm from today's H1 boss (needs >= 2.1: \u00d82 end mill); no eye throat position keeps the legs off the disc"
     },
-    "cable_layer": "the disc of the circle (outline = pitch R, groove 3.0 x 1.5 from the fixed point to the groove end, ungrooved rim elsewhere) and today's H1 boss (Cut-Revolve2), unchanged. Everything else on the cable layer goes: the R28 track and R5 corner, the R8 corner about (12.8355, -11.4146) and the dead end past today's fixed point (line, R10, the R7.5 axle-hub groove to its open end (-3.1519, 6.8056)), the lobe with its two pockets, and the lobe's material under H2",
+    "cable_layer": "the disc of the circle (outline = pitch R, groove 3.0 x 1.5 from the fixed point to the groove end, ungrooved rim elsewhere) with the primary post's lug and pillar (primary.end_eye_post.lug), and today's H1 boss (Cut-Revolve2), unchanged. Everything else on the cable layer goes: the R28 track and R5 corner, the R8 corner about (12.8355, -11.4146) and the dead end past today's fixed point (line, R10, the R7.5 axle-hub groove to its open end (-3.1519, 6.8056)), the lobe with its two pockets, and the lobe's material under H2",
     "keeps": {
      "H1": "Cut-Revolve2 boss and its \u00d86.97 hole at (-8.1149, 21.3320), unchanged; it hangs from the primary lobe, which is unchanged, and becomes the cable's anchor",
-     "H2": "Cut-Revolve1 boss (R6.45, primary layer) and its \u00d86.97 hole at (16.351, -7.859): ASSUMED REMOVED. It stands on today's cable lobe, and the free cable of this circle passes 0.00 mm from its centre, so that support cannot stay. Its purpose is not in the export or CAD-11's read (request to CAD); if it is needed, it must move to where the free cable does not sweep"
+     "H2": "Cut-Revolve1 boss (R6.45, primary layer) and its \u00d86.97 hole at (16.351, -7.859) carry the PRIMARY string's end eye (CAD-02 string read). They stand on today's cable lobe, and the free cable of this circle passes 0.002 mm from H2's centre, so the support cannot stay there: the boss, its hole and the eye MOVE, unchanged, to (12.5098, 11.0389) on a lug of the disc (primary.end_eye_post)"
     },
     "pitch_length_post_to_fixed_point_mm": 169.648,
     "pitch_length_post_to_hub_mm": 188.407
@@ -39345,7 +39691,154 @@
      0.439,
      -32.507
     ],
-    "note": "today's primary track and its dead end, unchanged (CAD-11 read: groove to 108.264 mm, then R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788))",
+    "note": "today's primary track and dead-end groove, unchanged (CAD-11 read: groove to 108.264 mm; past the fixed point R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788)). The cord does not run to the axle hub: as today (CAD-02), it leaves the R10 for its end eye; the eye's post moves (end_eye_post)",
+    "end_eye_post": {
+     "ok": true,
+     "smallest_margin_mm": 0.373,
+     "post": {
+      "centre": [
+       13.4618,
+       10.5778
+      ],
+      "centre_from_axle_mm": 17.12,
+      "feature": "today's Cut-Revolve1 boss moved, unchanged: R6.45 outline, full-circle groove 3.0 x 1.5 (bottom R4.95) at the primary layer (z_part 0.6..3.6), \u00d86.97 hole; open on the primary face, the eye slipped on from there as today",
+      "pillar": "a cylinder R6.45 under the boss through the cable layer (z_part -4.0..+0.3), the \u00d86.97 hole through it, joined to the disc by the lug"
+     },
+     "tail": {
+      "leaves_R10_at_deg": -5.15,
+      "leaving_point": [
+       10.399,
+       -23.4044
+      ],
+      "throat": [
+       12.3846,
+       -1.3737
+      ],
+      "length": 22.12,
+      "R10_wrap_from_fixed_point_mm": 14.809,
+      "note": "the cord stays in the dead end's R10 groove from the fixed point to the leaving point (CAD-11 R10 runs to 27.492 deg); the line 9.386, the R4 and the R7.5 axle hub beyond are not used, as today"
+     },
+     "eye": {
+      "throat_from_post_centre_mm": 12.0,
+      "pitch_r": 6.45,
+      "legs_mm": 10.119,
+      "leg_tangent_points": [
+       [
+        18.5677,
+        6.6367
+       ],
+       [
+        7.7335,
+        7.6132
+       ]
+      ],
+      "note": "today's eye (CAD-02), unchanged"
+     },
+     "lug": {
+      "lower_edge": {
+       "type": "line",
+       "p0": [
+        10.9865,
+        -0.5444
+       ],
+       "p1": [
+        11.1495,
+        2.7439
+       ],
+       "note": "tangent to the disc at -2.84 deg"
+      },
+      "fillet": {
+       "type": "arc",
+       "centre": [
+        12.6476,
+        2.6696
+       ],
+       "r": 1.5,
+       "a0_deg": 177.16,
+       "a1_deg": 84.12
+      },
+      "pillar_arc": {
+       "type": "arc",
+       "centre": [
+        13.4618,
+        10.5778
+       ],
+       "r": 6.45,
+       "a0_deg": -95.88,
+       "a1_deg": 112.75,
+       "direction": "CCW"
+      },
+      "upper_edge": {
+       "type": "line",
+       "p0": [
+        10.9678,
+        16.5262
+       ],
+       "p1": [
+        -4.2532,
+        10.1444
+       ],
+       "note": "common tangent of pillar and disc, meets the disc at 112.75 deg"
+      },
+      "disc_rim_inside_lug_deg": [
+       -2.84,
+       112.75
+      ],
+      "lower_edge_past_cable_groove_end_deg": 12.3,
+      "thickness_mm": 4.3
+     },
+     "lengths": {
+      "fixed_point_to_throat_mm": 36.929,
+      "fixed_point_to_post_centre_mm": 48.929,
+      "today_fixed_point_to_throat_mm": 19.429,
+      "longer_than_today_to_the_throat_mm": 17.501
+     },
+     "checks": {
+      "eye_to_primary_lobe": 1.679,
+      "legs_to_primary_lobe": 1.381,
+      "tail_to_primary_lobe": 3.455,
+      "eye_to_free_primary": 1.373,
+      "legs_tail_to_free_primary": 9.805,
+      "envelope_margin": 8.49,
+      "pillar_to_free_cable": 1.389,
+      "pillar_to_H1_boss_gap": 9.658,
+      "lug_to_free_cable": 1.389,
+      "lug_to_H1_boss_gap": 3.811,
+      "lug_to_H1_eye": 1.521
+     },
+     "minimums": {
+      "eye_to_primary_lobe": 1.0,
+      "legs_to_primary_lobe": 1.0,
+      "tail_to_primary_lobe": 1.0,
+      "eye_to_free_primary": 1.0,
+      "legs_tail_to_free_primary": 1.0,
+      "envelope_margin": 0.0,
+      "pillar_to_free_cable": 1.0,
+      "pillar_to_H1_boss_gap": 2.1,
+      "lug_to_free_cable": 1.0,
+      "lug_to_H1_boss_gap": 2.1,
+      "lug_to_H1_eye": 1.0
+     },
+     "search": "grid over the R10 leaving angle (1 deg) and the post distance L (0.5 mm), refined to 0.25 / 0.1 and 0.05 / 0.02; the point maximises the smallest margin over the minimums",
+     "load": {
+      "Tp_full_30mm_E35_N": 179.8,
+      "Tp_rear_stop_30mm_E35_N": 203.3,
+      "Tp_max_widened_E40_N": 301.9,
+      "at_that_load": {
+       "F_N": 301.9,
+       "boss_groove_bottom_bending_MPa": 7.6,
+       "boss_groove_bottom_shear_MPa": 15.6,
+       "lug_neck_width_mm": 12.78,
+       "lug_neck_from_hole_mm": 1.7,
+       "lug_arm_mm": 4.62,
+       "lug_neck_stress_MPa": 17.4,
+       "yield_6061_T6_MPa_assumed": 276.0,
+       "label": "assumed: hand formulas, not FE"
+      }
+     }
+    },
+    "pitch_length_nut_to_throat_mm": 267.483,
+    "pitch_length_nut_to_post_centre_mm": 279.483,
     "string_leaves_between_mm_from_fixed_point": [
      88.03,
      95.39
@@ -39429,10 +39922,10 @@
      "ok": true,
      "reject": ""
     },
-    "cable_layer": "the disc of the circle (outline = pitch R, groove 3.0 x 1.5 from the fixed point to the groove end, ungrooved rim elsewhere) and today's H1 boss (Cut-Revolve2), unchanged. Everything else on the cable layer goes: the R28 track and R5 corner, the R8 corner about (12.8355, -11.4146) and the dead end past today's fixed point (line, R10, the R7.5 axle-hub groove to its open end (-3.1519, 6.8056)), the lobe with its two pockets, and the lobe's material under H2",
+    "cable_layer": "the disc of the circle (outline = pitch R, groove 3.0 x 1.5 from the fixed point to the groove end, ungrooved rim elsewhere) with the primary post's lug and pillar (primary.end_eye_post.lug), and today's H1 boss (Cut-Revolve2), unchanged. Everything else on the cable layer goes: the R28 track and R5 corner, the R8 corner about (12.8355, -11.4146) and the dead end past today's fixed point (line, R10, the R7.5 axle-hub groove to its open end (-3.1519, 6.8056)), the lobe with its two pockets, and the lobe's material under H2",
     "keeps": {
      "H1": "Cut-Revolve2 boss and its \u00d86.97 hole at (-8.1149, 21.3320), unchanged; it hangs from the primary lobe, which is unchanged, and becomes the cable's anchor",
-     "H2": "Cut-Revolve1 boss (R6.45, primary layer) and its \u00d86.97 hole at (16.351, -7.859): ASSUMED REMOVED. It stands on today's cable lobe, and the free cable of this circle passes 0.00 mm from its centre, so that support cannot stay. Its purpose is not in the export or CAD-11's read (request to CAD); if it is needed, it must move to where the free cable does not sweep"
+     "H2": "Cut-Revolve1 boss (R6.45, primary layer) and its \u00d86.97 hole at (16.351, -7.859) carry the PRIMARY string's end eye (CAD-02 string read). They stand on today's cable lobe, and the free cable of this circle passes 0.002 mm from H2's centre, so the support cannot stay there: the boss, its hole and the eye MOVE, unchanged, to (13.4618, 10.5778) on a lug of the disc (primary.end_eye_post)"
     },
     "pitch_length_post_to_fixed_point_mm": 160.867,
     "pitch_length_post_to_hub_mm": 180.865
@@ -39526,7 +40019,154 @@
      0.439,
      -32.507
     ],
-    "note": "today's primary track and its dead end, unchanged (CAD-11 read: groove to 108.264 mm, then R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788))",
+    "note": "today's primary track and dead-end groove, unchanged (CAD-11 read: groove to 108.264 mm; past the fixed point R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788)). The cord does not run to the axle hub: as today (CAD-02), it leaves the R10 for its end eye; the eye's post moves (end_eye_post)",
+    "end_eye_post": {
+     "ok": true,
+     "smallest_margin_mm": 0.138,
+     "post": {
+      "centre": [
+       12.9393,
+       11.1682
+      ],
+      "centre_from_axle_mm": 17.092,
+      "feature": "today's Cut-Revolve1 boss moved, unchanged: R6.45 outline, full-circle groove 3.0 x 1.5 (bottom R4.95) at the primary layer (z_part 0.6..3.6), \u00d86.97 hole; open on the primary face, the eye slipped on from there as today",
+      "pillar": "a cylinder R6.45 under the boss through the cable layer (z_part -4.0..+0.3), the \u00d86.97 hole through it, joined to the disc by the lug"
+     },
+     "tail": {
+      "leaves_R10_at_deg": -4.2,
+      "leaving_point": [
+       10.4125,
+       -23.2392
+      ],
+      "throat": [
+       12.0604,
+       -0.7996
+      ],
+      "length": 22.5,
+      "R10_wrap_from_fixed_point_mm": 14.975,
+      "note": "the cord stays in the dead end's R10 groove from the fixed point to the leaving point (CAD-11 R10 runs to 27.492 deg); the line 9.386, the R4 and the R7.5 axle hub beyond are not used, as today"
+     },
+     "eye": {
+      "throat_from_post_centre_mm": 12.0,
+      "pitch_r": 6.45,
+      "legs_mm": 10.119,
+      "leg_tangent_points": [
+       [
+        18.1098,
+        7.3123
+       ],
+       [
+        7.2609,
+        8.1089
+       ]
+      ],
+      "note": "today's eye (CAD-02), unchanged"
+     },
+     "lug": {
+      "lower_edge": {
+       "type": "line",
+       "p0": [
+        11.9927,
+        0.4194
+       ],
+       "p1": [
+        11.8962,
+        3.1788
+       ],
+       "note": "tangent to the disc at 2.00 deg"
+      },
+      "fillet": {
+       "type": "arc",
+       "centre": [
+        13.3953,
+        3.2313
+       ],
+       "r": 1.5,
+       "a0_deg": -178.0,
+       "a1_deg": -266.71
+      },
+      "pillar_arc": {
+       "type": "arc",
+       "centre": [
+        12.9393,
+        11.1682
+       ],
+       "r": 6.45,
+       "a0_deg": -86.71,
+       "a1_deg": 111.85,
+       "direction": "CCW"
+      },
+      "upper_edge": {
+       "type": "line",
+       "p0": [
+        10.5387,
+        17.1548
+       ],
+       "p1": [
+        -4.4662,
+        11.1379
+       ],
+       "note": "common tangent of pillar and disc, meets the disc at 111.85 deg"
+      },
+      "disc_rim_inside_lug_deg": [
+       2.0,
+       111.85
+      ],
+      "lower_edge_past_cable_groove_end_deg": 12.87,
+      "thickness_mm": 4.3
+     },
+     "lengths": {
+      "fixed_point_to_throat_mm": 37.475,
+      "fixed_point_to_post_centre_mm": 49.475,
+      "today_fixed_point_to_throat_mm": 19.429,
+      "longer_than_today_to_the_throat_mm": 18.046
+     },
+     "checks": {
+      "eye_to_primary_lobe": 1.661,
+      "legs_to_primary_lobe": 1.252,
+      "tail_to_primary_lobe": 3.087,
+      "eye_to_free_primary": 4.711,
+      "legs_tail_to_free_primary": 14.01,
+      "envelope_margin": 8.518,
+      "pillar_to_free_cable": 1.151,
+      "pillar_to_H1_boss_gap": 8.929,
+      "lug_to_free_cable": 1.151,
+      "lug_to_H1_boss_gap": 2.82,
+      "lug_to_H1_eye": 1.138
+     },
+     "minimums": {
+      "eye_to_primary_lobe": 1.0,
+      "legs_to_primary_lobe": 1.0,
+      "tail_to_primary_lobe": 1.0,
+      "eye_to_free_primary": 1.0,
+      "legs_tail_to_free_primary": 1.0,
+      "envelope_margin": 0.0,
+      "pillar_to_free_cable": 1.0,
+      "pillar_to_H1_boss_gap": 2.1,
+      "lug_to_free_cable": 1.0,
+      "lug_to_H1_boss_gap": 2.1,
+      "lug_to_H1_eye": 1.0
+     },
+     "search": "grid over the R10 leaving angle (1 deg) and the post distance L (0.5 mm), refined to 0.25 / 0.1 and 0.05 / 0.02; the point maximises the smallest margin over the minimums",
+     "load": {
+      "Tp_full_30mm_E35_N": 192.2,
+      "Tp_rear_stop_30mm_E35_N": 220.2,
+      "Tp_max_widened_E40_N": 319.0,
+      "at_that_load": {
+       "F_N": 319.0,
+       "boss_groove_bottom_bending_MPa": 8.0,
+       "boss_groove_bottom_shear_MPa": 16.5,
+       "lug_neck_width_mm": 13.48,
+       "lug_neck_from_hole_mm": 0.43,
+       "lug_arm_mm": 3.39,
+       "lug_neck_stress_MPa": 13.8,
+       "yield_6061_T6_MPa_assumed": 276.0,
+       "label": "assumed: hand formulas, not FE"
+      }
+     }
+    },
+    "pitch_length_nut_to_throat_mm": 264.55,
+    "pitch_length_nut_to_post_centre_mm": 276.55,
     "string_leaves_between_mm_from_fixed_point": [
      87.08,
      94.12
@@ -39610,10 +40250,10 @@
      "ok": true,
      "reject": ""
     },
-    "cable_layer": "the disc of the circle (outline = pitch R, groove 3.0 x 1.5 from the fixed point to the groove end, ungrooved rim elsewhere) and today's H1 boss (Cut-Revolve2), unchanged. Everything else on the cable layer goes: the R28 track and R5 corner, the R8 corner about (12.8355, -11.4146) and the dead end past today's fixed point (line, R10, the R7.5 axle-hub groove to its open end (-3.1519, 6.8056)), the lobe with its two pockets, and the lobe's material under H2",
+    "cable_layer": "the disc of the circle (outline = pitch R, groove 3.0 x 1.5 from the fixed point to the groove end, ungrooved rim elsewhere) with the primary post's lug and pillar (primary.end_eye_post.lug), and today's H1 boss (Cut-Revolve2), unchanged. Everything else on the cable layer goes: the R28 track and R5 corner, the R8 corner about (12.8355, -11.4146) and the dead end past today's fixed point (line, R10, the R7.5 axle-hub groove to its open end (-3.1519, 6.8056)), the lobe with its two pockets, and the lobe's material under H2",
     "keeps": {
      "H1": "Cut-Revolve2 boss and its \u00d86.97 hole at (-8.1149, 21.3320), unchanged; it hangs from the primary lobe, which is unchanged, and becomes the cable's anchor",
-     "H2": "Cut-Revolve1 boss (R6.45, primary layer) and its \u00d86.97 hole at (16.351, -7.859): ASSUMED REMOVED. It stands on today's cable lobe, and the free cable of this circle passes 0.02 mm from its centre, so that support cannot stay. Its purpose is not in the export or CAD-11's read (request to CAD); if it is needed, it must move to where the free cable does not sweep"
+     "H2": "Cut-Revolve1 boss (R6.45, primary layer) and its \u00d86.97 hole at (16.351, -7.859) carry the PRIMARY string's end eye (CAD-02 string read). They stand on today's cable lobe, and the free cable of this circle passes 0.023 mm from H2's centre, so the support cannot stay there: the boss, its hole and the eye MOVE, unchanged, to (12.9393, 11.1682) on a lug of the disc (primary.end_eye_post)"
     },
     "pitch_length_post_to_fixed_point_mm": 165.192,
     "pitch_length_post_to_hub_mm": 184.606
