@@ -93,7 +93,8 @@ Findings:
   - Table 7. Command: `python -m px2_twin.sims.string_opt.root_study --only root+tip_refine,root+tip_E35,root_refine4,root_E35`.
 - **Provenance and tests: PASS.**
   - Labels as above.
-  - Rework: `python -m pytest -q -p no:cacheprovider`, full suite once on the final code after merging origin/main: exit code 0, no failure or error mark (log C:/PX2work/run/STR.scratch/rw1/pytest_full.log). First submission: exit code 0, 307 pass marks, no failure mark, about 30 min on Winder (log: C:/PX2work/run/STR.scratch/s10/pytest_full.log).
+  - Rework 2: `python -m pytest -q -p no:cacheprovider`, full suite once on the final code (commit `7aa577a`, after the merge of origin/main): exit code 0, 417 pass marks, no failure or error mark, about 19 min on Winder (log C:/PX2work/run/STR.scratch/merge2/pytest_full.log). The newer origin/main commits (CORE-27 and others, after the merge) merge cleanly (`git merge-tree` exit 0) and touch no draw_force, core or snapshot file.
+  - Rework 1: `python -m pytest -q -p no:cacheprovider`, full suite once on the final code after merging origin/main: exit code 0, no failure or error mark (log C:/PX2work/run/STR.scratch/rw1/pytest_full.log). First submission: exit code 0, 307 pass marks, no failure mark, about 30 min on Winder (log: C:/PX2work/run/STR.scratch/s10/pytest_full.log).
   - 9 new tests: default unchanged, geometry against CAD-09, geometry equal to the merged snapshot key `limb_root` (rework 2), `run_with` passes STR-11's `length_kink_y` (rework 2), statics and E-scaling, a known two-support beam answer, whole-mechanism energy (`test_root.py`); rear-holder profile re-read from the export, invalid runs kept out of the limits table (`test_root_tables.py`).
 - **SUP 02:25 tip grip: PASS.**
   - BAL-01.1 script A reproduced: clamp parts at 30.00–50.00 mm.
@@ -151,6 +152,10 @@ Numerical method, not design:
 - **CAD:** the M3 head interference above (Gabriel's screw fix is with the CAD lane). The holder-blend profile was read from the mesh; CAD-09 does not give it.
 - **BAL:** request BAL-1796112195.
 - **CORE:** request CORE-1796112189.
+
+## Session note (rework 2)
+- Winder shared with BAL-03's full pytest; study rerun with 4 workers took about 22 min, the full suite about 19 min. No package installed. Nothing slow or hung beyond that.
+- A Python rewrite of three files turned their CRLF line endings into LF; caught in `git diff --stat` and restored before commit (the repo stores files byte for byte, `* -text`).
 
 ## Session note (rework)
 - Winder idle at the start; study rerun with 4 workers, about 20 min; one full pytest at the end (log `C:/PX2work/run/STR.scratch/rw1/pytest_full.log`).
