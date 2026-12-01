@@ -22,8 +22,8 @@ from px2_twin.sims.string_opt import cam_variants as cv
 # cable change used with them, from the search (docs/strings/cam_proposal_search.json).
 CASES = {
     "today": dict(spec=dict(kind="today"), dLs=0.0),
-    "A": dict(spec=dict(kind="variant", s_p=1.0, h_s=33.0, h_e=13.0), dLs=0.0),
-    "B": dict(spec=dict(kind="variant", s_p=1.0, h_s=37.0, h_e=9.0), dLs=0.0),
+    "A": dict(spec=dict(kind="variant", s_p=1.0, h_s=17.0, h_e=17.0), dLs=0.0),
+    "B": dict(spec=dict(kind="variant", s_p=1.3, h_s=13.0, h_e=13.0), dLs=0.0),
 }
 WIDTHS = ((25.0, "stadium"), (30.0, "stadium"))
 
@@ -100,6 +100,14 @@ def geometry(name: str, case: dict, r: dict, cad) -> dict:
                         end=[round(v, 4) for v in cv._arc_end(c, seg["r"], a_hi)],
                         length=round(math.radians(a_hi - a_lo) * seg["r"], 4)))
         s0 += L
+    merged = []  # consecutive arcs on one circle (a constant lever law) are one arc
+    for seg in out:
+        if merged and merged[-1]["centre"] == seg["centre"] and merged[-1]["r"] == seg["r"]:
+            m = merged[-1]
+            m["a1_deg"], m["end"], m["length"] = seg["a1_deg"], seg["end"], round(m["length"] + seg["length"], 4)
+        else:
+            merged.append(dict(seg))
+    out = merged
     radii = [math.hypot(*p) for p in pts[(s_cum >= s_fix) & (s_cum <= s_end)]]
     prim_out = []
     for seg in prim:

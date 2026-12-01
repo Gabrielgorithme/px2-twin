@@ -350,6 +350,17 @@ def search2(procs: int) -> list[dict]:
         return list(ex.map(_job, jobs))
 
 
+SEARCH3 = dict(s_p=(1.3, 1.45, 1.6), h=(13.0, 15.0, 17.0))
+
+
+def search3(procs: int) -> list[dict]:
+    """Third pass: the valid points of pass 2 sit on its edge (h 17, s_p 1.3); constant lever, beyond it."""
+    jobs = [(dict(kind="variant", s_p=a, h_s=h, h_e=h), 30.0, "stadium", 0.0, False)
+            for a in SEARCH3["s_p"] for h in SEARCH3["h"]]
+    with ProcessPoolExecutor(max_workers=procs) as ex:
+        return list(ex.map(_job, jobs))
+
+
 def search(procs: int) -> list[dict]:
     jobs = []
     for s_p in (0.85, 1.0, 1.15):
@@ -365,7 +376,7 @@ def search(procs: int) -> list[dict]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=("search", "search2", "report"))
+    ap.add_argument("mode", choices=("search", "search2", "search3", "report"))
     ap.add_argument("--procs", type=int, default=4)
     a = ap.parse_args()
     t = time.time()
@@ -380,6 +391,12 @@ def main():
         (OUT_DIR / "cam_proposal_search2.json").write_text(json.dumps(dict(
             note="STR-14 second pass, as cam_proposal_search.json, smaller cable levers and larger primary.",
             rows=rows), indent=1), encoding="utf-8")
+        print(f"{len(rows)} rows, {time.time() - t:.0f} s")
+    elif a.mode == "search3":
+        rows = search3(a.procs)
+        (OUT_DIR / "cam_proposal_search3.json").write_text(json.dumps(dict(
+            note="STR-14 third pass, constant cable lever h, primary scale s_p beyond pass 2.", rows=rows), indent=1),
+            encoding="utf-8")
         print(f"{len(rows)} rows, {time.time() - t:.0f} s")
     else:
         from px2_twin.sims.string_opt import cam_report
