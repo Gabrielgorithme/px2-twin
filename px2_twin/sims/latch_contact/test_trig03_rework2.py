@@ -50,6 +50,25 @@ def _nut(params):
     return p, L, nut, feats, d, t, out_len
 
 
+def _contacts_equal_but_face_inner_end(cand, over):
+    """Every exact contact feature equal, except the nut-sear catch-face line's inboard start (TRIG-11, merged): it
+    follows ns_blade_len_in_mm, i.e. the insert's own inboard end, far from the contact path (s -0.015 .. 1.345).
+    That point must sit exactly at the insert's inboard end plus the edge break, along the face."""
+    import copy
+    c0, c1 = G.contact_features(cand), G.contact_features({**cand, **over})
+    p = {**G.DEFAULTS, **cand, **over}
+    L = G.derive(p)
+    d = L["d_ns"]
+    t = np.array([-d[1], d[0]])
+    t = t if np.dot(t, L["C_ns"] - L["N"]) > 0 else -t
+    want = L["C_ns"] - t * (p["ns_blade_len_in_mm"] - p["edge_break_mm"]) + d * p["tol_ns_face_mm"] - L["N"]
+    got = np.asarray(c1["nut_sear"]["blade"]["chain_rel_nut_B"][0]["p0"])
+    assert np.allclose(got, want, atol=1e-9)
+    a, b = copy.deepcopy(c0), copy.deepcopy(c1)
+    a["nut_sear"]["blade"]["chain_rel_nut_B"][0]["p0"] = b["nut_sear"]["blade"]["chain_rel_nut_B"][0]["p0"] = None
+    assert a == b
+
+
 def _r_max_near_catch_edge(nut, L):
     N, C = L["N"], L["C_ns"]
     phi = math.degrees(math.atan2(C[1] - N[1], C[0] - N[0]))
@@ -174,7 +193,7 @@ def test_A4_contacts_and_other_parts_unchanged():
     for k in ("sear", "trigger", "sear_vs_nut"):
         assert g0["profiles_rel_B"][k] == g1["profiles_rel_B"][k]
     assert g0["pivots_B"] == g1["pivots_B"]
-    assert G.contact_features(cand) == G.contact_features({**cand, **_over(CHOSEN)})
+    _contacts_equal_but_face_inner_end(cand, _over(CHOSEN))
 
 
 def test_F5_one_seating_geometry():

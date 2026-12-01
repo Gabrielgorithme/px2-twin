@@ -31,6 +31,25 @@ def _over(v):
     return json.loads((DOCS / VARIANTS[v]).read_text(encoding="utf-8"))
 
 
+def _contacts_equal_but_face_inner_end(cand, over):
+    """Every exact contact feature equal, except the nut-sear catch-face line's inboard start (TRIG-11, merged): it
+    follows ns_blade_len_in_mm, i.e. the insert's own inboard end, far from the contact path (s -0.015 .. 1.345).
+    That point must sit exactly at the insert's inboard end plus the edge break, along the face."""
+    import copy
+    c0, c1 = G.contact_features(cand), G.contact_features({**cand, **over})
+    p = {**G.DEFAULTS, **cand, **over}
+    L = G.derive(p)
+    d = L["d_ns"]
+    t = np.array([-d[1], d[0]])
+    t = t if np.dot(t, L["C_ns"] - L["N"]) > 0 else -t
+    want = L["C_ns"] - t * (p["ns_blade_len_in_mm"] - p["edge_break_mm"]) + d * p["tol_ns_face_mm"] - L["N"]
+    got = np.asarray(c1["nut_sear"]["blade"]["chain_rel_nut_B"][0]["p0"])
+    assert np.allclose(got, want, atol=1e-9)
+    a, b = copy.deepcopy(c0), copy.deepcopy(c1)
+    a["nut_sear"]["blade"]["chain_rel_nut_B"][0]["p0"] = b["nut_sear"]["blade"]["chain_rel_nut_B"][0]["p0"] = None
+    assert a == b
+
+
 def _nut(params):
     p = {**G.DEFAULTS, **params}
     L = G.derive(p)
@@ -109,7 +128,7 @@ def test_other_parts_and_contacts_unchanged(v):
     for k in ("sear", "trigger", "sear_vs_nut"):
         assert g0["profiles_rel_B"][k] == g1["profiles_rel_B"][k]
     assert g0["pivots_B"] == g1["pivots_B"]
-    assert G.contact_features(cand) == G.contact_features({**cand, **_over(v)})
+    _contacts_equal_but_face_inner_end(cand, _over(v))
     # the nut outline changes only at the catch blade (face over the contact path untouched)
     p, L, nut, body, d, t, out = _nut({**cand, **_over(v)})
     for s in np.linspace(-0.5, out - 0.15, 10):

@@ -28,8 +28,8 @@
     true
    ],
    "sear_break_deg": [
-    3.376220703125,
-    3.376220703125
+    3.377685546875,
+    3.377685546875
    ],
    "min_push_deg": [
     26.152602341805963,
@@ -40,8 +40,8 @@
     0.0
    ],
    "peak_trigger_pull_N": [
-    18.36,
-    18.36
+    18.15,
+    18.15
    ],
    "max_abs_diff_by_phase": {
     "approach": {
@@ -110,54 +110,44 @@
     },
     "trigger_pull": {
      "n": 29,
-     "nut_deg": 0.0010000000000000009,
+     "nut_deg": 0.0,
      "sear_deg": 0.0,
      "contact_ns_mm": 0.0,
      "N_ns": 0.0,
-     "phase_mismatch": 0,
-     "at_nut_deg": {
-      "t_mm": 120.0,
-      "nut_deg": -0.016,
-      "sear_deg": 0.033,
-      "dowel_rel_nut": {
-       "s": 0.0033,
-       "n": 1.5038,
-       "r_about_nut_pivot": 6.203
-      }
-     }
+     "phase_mismatch": 0
     },
     "fire": {
      "n": 51,
-     "nut_deg": 0.0020000000000024443,
+     "nut_deg": 0.0010000000000047748,
      "sear_deg": 0.010999999999999233,
      "contact_ns_mm": 0.0,
      "N_ns": 0.0,
      "phase_mismatch": 0,
      "at_nut_deg": {
       "t_mm": 120.0,
-      "nut_deg": 35.518,
-      "sear_deg": -30.935,
+      "nut_deg": 35.517,
+      "sear_deg": -30.934,
       "dowel_rel_nut": {
-       "s": -4.842,
-       "n": -2.7646,
+       "s": -4.8418,
+       "n": -2.7645,
        "r_about_nut_pivot": 4.9868
       }
      },
      "at_sear_deg": {
       "t_mm": 120.0,
-      "nut_deg": 7.682,
-      "sear_deg": -20.893,
+      "nut_deg": 7.68,
+      "sear_deg": -20.889,
       "dowel_rel_nut": {
-       "s": -2.0403,
-       "n": -0.6984,
-       "r_about_nut_pivot": 4.9607
+       "s": -2.0399,
+       "n": -0.6979,
+       "r_about_nut_pivot": 4.9608
       }
      }
     }
    },
    "sign_fit_err_mm": [
-    0.0035586703626396196,
-    0.003542818913288362
+    0.0005480747049915485,
+    0.0005634564023354787
    ]
   },
   "0.15": {
@@ -174,8 +164,8 @@
     true
    ],
    "sear_break_deg": [
-    3.757080078125,
-    3.757080078125
+    3.759033203125,
+    3.759033203125
    ],
    "min_push_deg": [
     26.152602341805963,
@@ -186,8 +176,8 @@
     0.0
    ],
    "peak_trigger_pull_N": [
-    27.51,
-    27.51
+    27.14,
+    27.14
    ],
    "max_abs_diff_by_phase": {
     "approach": {
@@ -256,54 +246,44 @@
     },
     "trigger_pull": {
      "n": 32,
-     "nut_deg": 0.0010000000000000009,
+     "nut_deg": 0.0,
      "sear_deg": 0.0,
      "contact_ns_mm": 0.0,
      "N_ns": 0.0,
-     "phase_mismatch": 0,
-     "at_nut_deg": {
-      "t_mm": 120.0,
-      "nut_deg": -0.016,
-      "sear_deg": 0.033,
-      "dowel_rel_nut": {
-       "s": 0.0033,
-       "n": 1.5038,
-       "r_about_nut_pivot": 6.203
-      }
-     }
+     "phase_mismatch": 0
     },
     "fire": {
      "n": 51,
-     "nut_deg": 0.0020000000000024443,
-     "sear_deg": 0.010000000000001563,
+     "nut_deg": 0.0010000000000047748,
+     "sear_deg": 0.010999999999999233,
      "contact_ns_mm": 0.0,
      "N_ns": 0.0,
      "phase_mismatch": 0,
-     "at_nut_deg": {
-      "t_mm": 120.0,
-      "nut_deg": 35.527,
-      "sear_deg": -30.937,
-      "dowel_rel_nut": {
-       "s": -4.8429,
-       "n": -2.7649,
-       "r_about_nut_pivot": 4.9869
-      }
-     },
      "at_sear_deg": {
       "t_mm": 120.0,
-      "nut_deg": 7.726,
-      "sear_deg": -20.986,
+      "nut_deg": 7.723,
+      "sear_deg": -20.982,
       "dowel_rel_nut": {
-       "s": -2.0497,
-       "n": -0.7092,
-       "r_about_nut_pivot": 4.9588
+       "s": -2.0492,
+       "n": -0.7087,
+       "r_about_nut_pivot": 4.9589
+      }
+     },
+     "at_nut_deg": {
+      "t_mm": 120.0,
+      "nut_deg": 35.526,
+      "sear_deg": -30.937,
+      "dowel_rel_nut": {
+       "s": -4.8428,
+       "n": -2.7649,
+       "r_about_nut_pivot": 4.9869
       }
      }
     }
    },
    "sign_fit_err_mm": [
-    0.0035586703626396196,
-    0.003542818913288362
+    0.0005480747049915485,
+    0.0005634564023354787
    ]
   },
   "0.30": {
@@ -320,8 +300,8 @@
     true
    ],
    "sear_break_deg": [
-    4.306640625,
-    4.306640625
+    4.310546875,
+    4.310546875
    ],
    "min_push_deg": [
     26.152602341805963,
@@ -332,8 +312,8 @@
     0.0
    ],
    "peak_trigger_pull_N": [
-    37.28,
-    37.28
+    36.67,
+    36.67
    ],
    "max_abs_diff_by_phase": {
     "approach": {
@@ -402,54 +382,44 @@
     },
     "trigger_pull": {
      "n": 37,
-     "nut_deg": 0.0010000000000000009,
+     "nut_deg": 0.0,
      "sear_deg": 0.0,
      "contact_ns_mm": 0.0,
      "N_ns": 0.0,
-     "phase_mismatch": 0,
-     "at_nut_deg": {
-      "t_mm": 120.0,
-      "nut_deg": -0.016,
-      "sear_deg": 0.033,
-      "dowel_rel_nut": {
-       "s": 0.0033,
-       "n": 1.5038,
-       "r_about_nut_pivot": 6.203
-      }
-     }
+     "phase_mismatch": 0
     },
     "fire": {
      "n": 51,
-     "nut_deg": 0.0010000000000012221,
-     "sear_deg": 0.012000000000000455,
+     "nut_deg": 0.0010000000000047748,
+     "sear_deg": 0.011999999999996902,
      "contact_ns_mm": 0.0,
      "N_ns": 0.0,
      "phase_mismatch": 0,
-     "at_sear_deg": {
-      "t_mm": 120.0,
-      "nut_deg": 7.848,
-      "sear_deg": -21.254,
-      "dowel_rel_nut": {
-       "s": -2.0766,
-       "n": -0.74,
-       "r_about_nut_pivot": 4.9537
-      }
-     },
      "at_nut_deg": {
       "t_mm": 120.0,
-      "nut_deg": 14.216,
-      "sear_deg": -28.832,
+      "nut_deg": 35.551,
+      "sear_deg": -30.945,
       "dowel_rel_nut": {
-       "s": -3.03,
-       "n": -1.7724,
-       "r_about_nut_pivot": 4.9434
+       "s": -4.8457,
+       "n": -2.7659,
+       "r_about_nut_pivot": 4.9871
+      }
+     },
+     "at_sear_deg": {
+      "t_mm": 120.0,
+      "nut_deg": 7.845,
+      "sear_deg": -21.246,
+      "dowel_rel_nut": {
+       "s": -2.0758,
+       "n": -0.7391,
+       "r_about_nut_pivot": 4.9538
       }
      }
     }
    },
    "sign_fit_err_mm": [
-    0.0035586703626396196,
-    0.003542818913288362
+    0.0005480747049915485,
+    0.0005634564023354787
    ]
   }
  }
