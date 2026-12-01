@@ -26,7 +26,7 @@
 ## How the registry is kept
 
 - `python -m px2_twin.core.validation seed` rebuilds it from `ops/state/*.json` (state `done`, with the audited commit), `ops/audits/<task>.<n>.md` (last report `PASS`) and git. A file is attributed to the newest merged audit whose branch changed the sim package and whose audited commit has the file's current bytes; a file with no such audit gets `sha256: null` (not covered). `seed --check` tells whether the file on disk matches.
-- `python -m px2_twin.core.validation record --task <ID> --commit <sha>` adds one audit. `px2ops.py merge-audited` calls it with `--at-merge` inside each merge and amends the merge commit, so `main` carries an up-to-date registry. If it fails, the merge goes on, the registry stays as it was (the sims the task changed then read `changed`, the safe side) and an `info` event is written.
+- `python -m px2_twin.core.validation record --task <ID> --commit <sha>` adds one audit. `px2ops.py merge-audited` runs `seed` (picks up every task already done) and then `record --at-merge` for the task being merged, inside each merge, and amends the merge commit, so `main` carries an up-to-date registry. If it fails, the merge goes on, the registry stays as it was (the sims the task changed then read `changed`, the safe side) and an `info` event is written.
 - `python -m px2_twin.core.validation status` prints the table.
 
 ## Where to read it

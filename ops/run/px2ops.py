@@ -600,11 +600,12 @@ def _record_validation(d: str, tid: str, sha: str) -> None:
     if not os.path.exists(os.path.join(d, "px2_twin", "core", "validation.py")):
         return
     try:
-        r = subprocess.run([sys.executable, "-m", "px2_twin.core.validation", "record", "--task", tid, "--commit", sha,
-                            "--at-merge"], cwd=d, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                           timeout=600)
-        if r.returncode != 0:
-            raise OpsError((r.stdout + r.stderr)[-400:])
+        # seed: every task already done (self-healing); record: the task being merged (its state is still 'audited')
+        for args in (["seed"], ["record", "--task", tid, "--commit", sha, "--at-merge"]):
+            r = subprocess.run([sys.executable, "-m", "px2_twin.core.validation", *args], cwd=d, capture_output=True,
+                               text=True, encoding="utf-8", errors="replace", timeout=600)
+            if r.returncode != 0:
+                raise OpsError((r.stdout + r.stderr)[-400:])
         if git(["status", "--porcelain", "--", "data/validation.json"], cwd=d).stdout.strip():
             git(["add", "--", "data/validation.json"], cwd=d)
             git(["commit", "--amend", "--no-edit"], cwd=d)
