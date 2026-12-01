@@ -15,7 +15,7 @@ that mid-plane is printed as a check.
 
 The face of CylLimbRetainer toward the limb is a shallow crown (audit STR-05.3, finding 1). It is
 described by circle fits through the slice points. The display mesh has three facets across that
-face, so the crown radius is good to about +-20 mm; the blend radius has 13 points.
+face, so the crown radius is good to about +-20 mm; each blend radius has 14 to 15 slice points.
 """
 from __future__ import annotations
 
@@ -159,7 +159,7 @@ def main():
     cx, cy, r_all, e_all = circ(crown)
     cx2, cy2, r_alt, e_alt = circ(crown[::2])
     print(f"CylLimbRetainer face toward the limb (slice z = {Z_SLICE}): a convex crown, not a flat.")
-    print(f"  crown: s {crown[0, 0]:.2f} to {crown[-1, 0]:.2f}, {len(crown)} slice points on {len(big)} facets; apex n = {apex_n:+.3f} at s {cx2:.2f}; "
+    print(f"  crown: s {crown[0, 0]:.2f} to {crown[-1, 0]:.2f}, {len(crown)} slice points on {len(big)} slice segments; apex n = {apex_n:+.3f} at s {cx2:.2f}; "
           f"sag {apex_n - crown[[0, -1], 1].mean():.2f} over +-{(crown[-1, 0] - crown[0, 0]) / 2:.1f}")
     print(f"  circle fits: every other point R {r_alt:.0f} (residual {e_alt:.3f}), all points R {r_all:.0f} (residual {e_all:.3f}). "
           f"Three facets only: read as about R 100, +-20.")
