@@ -71,4 +71,4 @@ At 154 gr: modes −0.03 J, string mass −0.14 J, axle friction −0.15 J, hyst
 - Interface: `simulate_losses(f, setup, LossOptions(..., ringdown, seg_no_push, stop_outside_tables, residual_tol_J), ...)` → `LossResult` (`strain`, `flags`, `seg_clip_J`, `seg_tension_min_N`, `residual_after_stop_max_J`).
 
 ## Tests
-TESTS_PLACEHOLDER
+Package: `python -m pytest -q -p no:cacheprovider px2_twin/sims/shot_dynamics/`: all passed. test_losses.py has 7 tests: 4 from the first submission plus 3 new ones (no-push energy closure, table guard on long runs, ring-down on the extended table). test_long_run_stops_where_the_wrap_table_ends was first written with 2 modes and 4 segments, a run that never leaves the table. It was switched to the nominal options, where the nock leaves at 13.6 ms, before submission. Full suite: `python -m pytest -q -p no:cacheprovider` on WINDER, 2026-12-01, at commit cb436bca (code final): **528 tests, 528 passed**, exit 0, no F or E in the progress marks; warnings only. It took about 55 min under load (event logged). No existing test, threshold or check was changed.
