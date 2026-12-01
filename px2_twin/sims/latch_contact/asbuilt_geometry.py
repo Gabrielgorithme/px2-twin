@@ -188,6 +188,17 @@ class Loop:
     def arcs(self) -> list[Seg]:
         return [s for s in self.segs if s.kind == "arc"]
 
+    def zmin(self) -> float:
+        """Exact lowest z: segment ends, polyline points, and the bottom of every arc whose sweep passes it."""
+        z = min(float(seg.points()[:, 1].min()) if seg.kind == "polyline" else min(seg.p0[1], seg.p1[1])
+                for seg in self.segs)
+        for a in self.arcs():
+            a0 = math.atan2(a.p0[1] - a.c[1], a.p0[0] - a.c[0])
+            to_bottom = (-math.pi / 2 - a0) % (2 * math.pi) if a.sweep > 0 else (a0 + math.pi / 2) % (2 * math.pi)
+            if to_bottom <= abs(a.sweep):
+                z = min(z, float(a.c[1] - a.r))
+        return z
+
     def bbox(self) -> tuple[float, float, float, float]:
         p = self.points()
         return float(p[:, 0].min()), float(p[:, 0].max()), float(p[:, 1].min()), float(p[:, 1].max())
@@ -329,6 +340,7 @@ class Part:
     edge_treatments: Any
     raw: dict
     key: str
+    notes: dict[str, Any] = field(default_factory=dict)
 
     @property
     def y_range(self) -> tuple[float, float]:
@@ -488,6 +500,7 @@ def _part(name: str, p: dict) -> Part:
 
     bands: list[Band] = []
     removed_specs = []
+    part_notes: dict[str, Any] = {}
     for k, sb in enumerate(stack["bands"]):
         lo, hi = sorted((float(sb["y_from"]) + 0.0, float(sb["y_to"]) + 0.0))
         bkey = f"{key}.stack.bands[{k}]"
@@ -510,6 +523,20 @@ def _part(name: str, p: dict) -> Part:
                 new.append(Band(y0, y1, b.outer, list(b.holes), list(b.removed) + ([f.outer] if inside else []),
                                 list(b.features), b.key + (f"; removed {bkey} <- {f.key}" if inside else "")))
         bands = new
+        # a removed region is a face of the part at the slot wall: whatever of it lies outside the outer-face
+        # outline is material the outer flat does not show (edge fillets between the flat and the side wall)
+        from shapely.geometry import Polygon
+        outside = Polygon(f.outer.points()).difference(Polygon(bands[0].outer.points()))
+        removed_specs_out = {"slot_face_outside_flat_mm2": float(outside.area),
+                             "slot_face_outside_flat_bounds_B": [round(v, 4) for v in outside.bounds] if outside.area else None}
+        part_notes.update(removed_specs_out)
+        if outside.area > 1e-3:
+            for b in bands:
+                if not b.removed:
+                    b.note = (f"outline is the flat of the outer face; the section below it is larger where edge fillets "
+                              f"run: the slot wall face ({f.key}) reaches {outside.area:.3f} mm2 outside it, "
+                              f"x {outside.bounds[0]:.3f}..{outside.bounds[2]:.3f}, z {outside.bounds[1]:.3f}..{outside.bounds[3]:.3f}. "
+                              "The fillet surfaces are not in the snapshot")
     # spot face: split the band that holds the y 0 outline at the spot face's |y| limit
     if "spot_face" in stack:
         sf_feat = None
@@ -540,7 +567,7 @@ def _part(name: str, p: dict) -> Part:
                 "mid-plane section of a non-prismatic blade: the blade narrows toward |y| 3.75 (stack.not_prismatic)")
     bands.sort(key=lambda b: b.y_lo)
     return Part(name, p["role"], (float(p["pivot_B"][0]), float(p["pivot_B"][1])), [float(v) + 0.0 for v in p["y_levels"]],
-                faces, bands, features, p.get("edge_treatments"), p, key)
+                faces, bands, features, p.get("edge_treatments"), p, key, part_notes)
 
 
 def load_asbuilt(path: str | Path = SNAPSHOT) -> dict[str, Part]:
