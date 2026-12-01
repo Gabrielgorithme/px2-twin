@@ -1405,7 +1405,121 @@
    "source": "OutPlateV2 front slot rear cap d4.2; MidPlateV2 inner wall R14.9 centre; stow front pin = path end (FrontPin_PathMate on SketchPinPaths)"
   },
   "closer_rod_rear_extension_MidPlate_x_from": -178.1997,
-  "mates": "A. Slider FrontPin_PathMate and RearPin_PathMate (2x2 Oblong Slider-1/-2 on SliderBody_OutPlateV2-1 path sketch), RearPin_TravelLimit (limit distance, current 164.342 mm, limits not read)"
+  "mates": "A. Slider FrontPin_PathMate and RearPin_PathMate (2x2 Oblong Slider-1/-2 on SliderBody_OutPlateV2-1 path sketch), RearPin_TravelLimit (limit distance)",
+  "as_drawn": {
+   "provenance": "CAD: sketch lines and arcs of SliderBody_OutPlateV2-1 (ISketch.GetLines2/GetArcs2), mapped to B with the component transform; B = (x, y, z), the sketches lie in the plate plane",
+   "sketches": {
+    "PinPaths-SliderBody_SlotMaster": {
+     "lines": [
+      {
+       "p0_B": [
+        -183.5197,
+        12.5,
+        6.0
+       ],
+       "p1_B": [
+        -19.1797,
+        12.5,
+        6.0
+       ]
+      },
+      {
+       "p0_B": [
+        -163.5197,
+        12.5,
+        17.0
+       ],
+       "p1_B": [
+        -15.2097,
+        12.5,
+        17.0
+       ]
+      }
+     ],
+     "arcs": [
+      {
+       "p0_B": [
+        -15.2097,
+        12.5,
+        17.0
+       ],
+       "p1_B": [
+        1.2853,
+        12.5,
+        -4.1127
+       ],
+       "c_B": [
+        -15.2097,
+        12.5,
+        0.0
+       ],
+       "r": 17.0
+      }
+     ]
+    },
+    "PinPathsLocal": {
+     "lines": [
+      {
+       "p0_B": [
+        -163.5197,
+        12.5,
+        17.0
+       ],
+       "p1_B": [
+        -15.2097,
+        12.5,
+        17.0
+       ]
+      },
+      {
+       "p0_B": [
+        -183.5197,
+        12.5,
+        6.0
+       ],
+       "p1_B": [
+        -18.1797,
+        12.5,
+        6.0
+       ]
+      }
+     ],
+     "arcs": [
+      {
+       "p0_B": [
+        1.2853,
+        12.5,
+        -4.1127
+       ],
+       "p1_B": [
+        -15.2097,
+        12.5,
+        17.0
+       ],
+       "c_B": [
+        -15.2097,
+        12.5,
+        0.0
+       ],
+       "r": 17.0
+      }
+     ]
+    }
+   },
+   "note": "PinPaths-SliderBody_SlotMaster is the master; PinPathsLocal is a second sketch of the same paths (which of the two the path mates reference was not read). Its rear line runs 1.000 mm further forward than the master (to x -18.1797 instead of -19.1797); the travel limit below uses that extra millimetre."
+  },
+  "rear_pin_travel_limit": {
+   "source": "A. Slider mate RearPin_TravelLimit (limit distance): D1 = current value, IMate2.MaximumVariation / MinimumVariation",
+   "current_mm": 164.34204,
+   "max_variation_mm": 0.99796,
+   "min_variation_mm": -164.34204,
+   "range_mm": [
+    0.0,
+    165.34
+   ],
+   "reading": "distance of the rear pin from the rear end of its path: 0 at x -183.5197, 164.342 at the saved stow pose, upper limit 165.340 = the PinPathsLocal line length (217.707 - 52.367)",
+   "provenance": "CAD"
+  }
  },
  "nut_pivot": {
   "value_B": [
@@ -1416,10 +1530,10 @@
   "provenance": "CAD",
   "discrepancy_1mm": {
    "status": "explained",
-   "cad": "z 16.0 (N(0, -1.0))",
-   "simulator": "the latch simulator (Handoff data/latch_config_*_nut_frame.json) pivots the nut at N(0,0) = B z 17.0",
-   "finding": "the simulator's nut polygon sits where the CAD nut is: in N, its points lie on average 0.25 mm (max 0.61) from the CAD outline at the CAD position, and 0.50 (max 1.53) if the CAD outline is moved up 1 mm to put its bore at N(0,0). So the outline was taken at the right place and only the pivot point was set to the N-frame origin instead of the bore. The sear and trigger pivots convert exactly, so the frame itself is right.",
-   "resolution": "use the CAD bore B(-185.99, 16.00) = N(0, -1.0) as the nut pivot. The 17.0 value is a simulator configuration error, not a CAD error. Latch results computed about N(0,0) rotate the right outline about the wrong point.",
+   "cad": "z 16.0 (N(0, -1.0)): bore, screw and five plate holes",
+   "simulator": "the latch simulator (Handoff_2026-11-29/data/latch_config_new_carriage_nut_frame.json, copied to the raw folder) pivots the nut at N(0,0) = B z 17.0",
+   "finding": "the simulator's nut polygon is NOT the CAD NutV2 outline. It is a different nut shape: its lower flank is an exact arc R 6.750 about N(-1.249, -0.028), where NutV2 has R 5.4652 about its bore N(-0.003, -1.000). The mean outline distance (0.25 mm as placed, 0.52 mm with the CAD outline moved up 1 mm) does not tell 'same outline, wrong pivot' from 'older nut' and is kept only as a number. What holds: in the simulator the pivot lies on the sear-shelf line (0.002 mm off it); in the CAD the bore is 1.000 mm below the shelf line; both shelves are at z about 17 in B. So the simulator and the CAD agree on the shelf height and differ on the nut: the simulator nut turns about a point on its shelf line, NutV2 turns about a bore 1 mm below it.",
+   "resolution": "the CAD value stands: nut pivot B(-185.9867, 16.00) = N(0, -1.0). The 17.0 belongs to a simulator nut that is not NutV2 (outline up to 0.6 mm away, pivot 1 mm away). A latch result computed with that polygon is not a result for NutV2: the outline must be replaced by latch_polygons.parts.NutV2-1 together with the pivot, not the pivot alone.",
    "comparison": {
     "cad_outline_shifted_up_0.0mm": {
      "sim_to_cad_mean_mm": 0.252,
@@ -1429,14 +1543,53 @@
      "sim_to_cad_mean_mm": 0.522,
      "sim_to_cad_max_mm": 1.534
     }
-   }
+   },
+   "shape_comparison": {
+    "simulator_lower_flank": {
+     "points": "nut.poly[6..30]",
+     "circle_centre_N": [
+      -1.2494,
+      -0.0281
+     ],
+     "r": 6.7497,
+     "max_residual_mm": 0.0005
+    },
+    "cad_lower_flank": {
+     "segment": "NutV2-1 outer loop arc",
+     "centre_N": [
+      -0.0033,
+      -1.0
+     ],
+     "r": 5.4652,
+     "span_deg": 122.009
+    },
+    "simulator_pivot_to_its_shelf_line_mm": 0.0016,
+    "cad_bore_to_cad_shelf_line_mm": 1.0,
+    "cad_shelf_line_B": {
+     "p0": [
+      -191.3723,
+      16.9297
+     ],
+     "p1": [
+      -189.8725,
+      16.9493
+     ]
+    }
+   },
+   "correction": "the first issue of this snapshot (commit 6c13c72) said the simulator outline 'sits where the CAD nut is' and that only the pivot was wrong. Audit CAD-02.1 finding 5 showed that is not supported; this text replaces it."
   }
  },
  "latch_polygons": {
-  "provenance": "CAD: outer loop of one y-face per part, true lines and arcs in B (x, z); arcs carry c, r, p0, p1, pm, ccw, span_deg",
+  "provenance": "CAD: every planar face normal to y of each latch part, with its y level, outward normal, exact area and loops as true lines and arcs in B (x, z); arcs carry c, r, p0, p1, pm, ccw, span_deg. Spline edges (fillet run-outs) are polylines from the API tessellation and are counted per loop",
+  "how_to_use": "these parts are 2.5D stacks, not single outlines. Use `stack` for the y band each outline is valid in. `outer_loop` (kept from the first issue) is now the outline of the largest section: for the trigger halves it is the mid-plane face y 0, NOT the outer face.",
+  "correction": "the first issue (commit 6c13c72) gave the trigger halves by their outer face y +-5.25 only. That face is the upper lobe and stops at z -17.67; the finger blade reaches z -42.94 (audit CAD-02.1 finding 1).",
   "parts": {
    "NutV2-1": {
-    "role": "nut, face at y +3.4 (boss 6.8, MidPlane)",
+    "role": "nut",
+    "pivot_B": [
+     -185.9867,
+     16.0
+    ],
     "face_y": 3.4,
     "y_levels": [
      -3.4,
@@ -1650,10 +1803,839 @@
       "span_deg": 66.1413,
       "dir_err": 0.0
      }
+    ],
+    "layers": [
+     {
+      "y": -3.4,
+      "outward_normal_y": -1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 111.304,
+      "faces_at_this_y": 1,
+      "lowest_z_B": 10.5349,
+      "max_radius_from_pivot_mm": 13.4376,
+      "loops": [
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "arc",
+          "c": [
+           -181.556,
+           27.8333
+          ],
+          "r": 1.5,
+          "p0": [
+           -182.9721,
+           28.3278
+          ],
+          "p1": [
+           -183.0406,
+           27.6186
+          ],
+          "pm": [
+           -183.0491,
+           27.9774
+          ],
+          "ccw": true,
+          "span_deg": 27.4794,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -184.1053,
+           25.0831
+          ],
+          "r": 2.75,
+          "p0": [
+           -184.6059,
+           22.3791
+          ],
+          "p1": [
+           -183.0406,
+           27.6186
+          ],
+          "pm": [
+           -181.4704,
+           24.2959
+          ],
+          "ccw": true,
+          "span_deg": 167.7099,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -184.6059,
+           22.3791
+          ],
+          "p1": [
+           -189.6157,
+           20.0846
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -189.4075,
+           19.63
+          ],
+          "r": 0.5,
+          "p0": [
+           -189.6157,
+           20.0846
+          ],
+          "p1": [
+           -189.9074,
+           19.6235
+          ],
+          "pm": [
+           -189.83,
+           19.8973
+          ],
+          "ccw": true,
+          "span_deg": 66.1413,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -189.8725,
+           16.9493
+          ],
+          "p1": [
+           -189.9074,
+           19.6235
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -191.3723,
+           16.9297
+          ],
+          "p1": [
+           -189.8725,
+           16.9493
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -185.9867,
+           16.0
+          ],
+          "r": 5.4652,
+          "p0": [
+           -191.3723,
+           16.9297
+          ],
+          "p1": [
+           -183.9204,
+           10.9404
+          ],
+          "pm": [
+           -189.4105,
+           11.7401
+          ],
+          "ccw": true,
+          "span_deg": 122.009,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -196.2302,
+           22.6652
+          ],
+          "r": 17.0,
+          "p0": [
+           -183.9204,
+           10.9404
+          ],
+          "p1": [
+           -179.4036,
+           25.0875
+          ],
+          "pm": [
+           -180.0355,
+           17.4947
+          ],
+          "ccw": true,
+          "span_deg": 51.7975,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -184.3526,
+           24.375
+          ],
+          "r": 5.0,
+          "p0": [
+           -179.4036,
+           25.0875
+          ],
+          "p1": [
+           -182.1898,
+           28.8831
+          ],
+          "pm": [
+           -180.322,
+           27.3337
+          ],
+          "ccw": true,
+          "span_deg": 56.1779,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -182.4061,
+           28.4323
+          ],
+          "r": 0.5,
+          "p0": [
+           -182.1898,
+           28.8831
+          ],
+          "p1": [
+           -182.8781,
+           28.5971
+          ],
+          "pm": [
+           -182.5979,
+           28.894
+          ],
+          "ccw": true,
+          "span_deg": 96.3794,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -182.9721,
+           28.3278
+          ],
+          "p1": [
+           -182.8781,
+           28.5971
+          ]
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0,
+        "polygon_area_mm2": 118.371,
+        "max_joint_gap_mm": 0.0001
+       },
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -185.9867,
+           16.0
+          ],
+          "r": 1.5
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       }
+      ]
+     },
+     {
+      "y": -1.5,
+      "outward_normal_y": 1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 11.2,
+      "faces_at_this_y": 1,
+      "lowest_z_B": 24.0518,
+      "max_radius_from_pivot_mm": 13.4376,
+      "loops": [
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "arc",
+          "c": [
+           -196.2302,
+           22.6652
+          ],
+          "r": 17.0,
+          "p0": [
+           -179.4036,
+           25.0875
+          ],
+          "p1": [
+           -179.2899,
+           24.0886
+          ],
+          "pm": [
+           -179.3393,
+           24.5889
+          ],
+          "ccw": false,
+          "span_deg": 3.3887,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -179.2899,
+           24.0886
+          ],
+          "p1": [
+           -182.1056,
+           24.0518
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -184.1053,
+           25.0831
+          ],
+          "r": 2.25,
+          "p0": [
+           -182.5757,
+           26.7332
+          ],
+          "p1": [
+           -182.1056,
+           24.0518
+          ],
+          "pm": [
+           -181.8891,
+           25.4717
+          ],
+          "ccw": false,
+          "span_deg": 74.4517,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -181.556,
+           27.8333
+          ],
+          "r": 1.5,
+          "p0": [
+           -182.5757,
+           26.7332
+          ],
+          "p1": [
+           -182.9721,
+           28.3278
+          ],
+          "pm": [
+           -183.0117,
+           27.4714
+          ],
+          "ccw": false,
+          "span_deg": 66.4218,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -182.9721,
+           28.3278
+          ],
+          "p1": [
+           -182.8781,
+           28.5971
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -182.4061,
+           28.4323
+          ],
+          "r": 0.5,
+          "p0": [
+           -182.8781,
+           28.5971
+          ],
+          "p1": [
+           -182.1898,
+           28.8831
+          ],
+          "pm": [
+           -182.5979,
+           28.894
+          ],
+          "ccw": false,
+          "span_deg": 96.3794,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -184.3526,
+           24.375
+          ],
+          "r": 5.0,
+          "p0": [
+           -182.1898,
+           28.8831
+          ],
+          "p1": [
+           -179.4036,
+           25.0875
+          ],
+          "pm": [
+           -180.322,
+           27.3337
+          ],
+          "ccw": false,
+          "span_deg": 56.1779,
+          "dir_err": 0.0
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0,
+        "polygon_area_mm2": 11.2,
+        "max_joint_gap_mm": 0.0001
+       }
+      ]
+     },
+     {
+      "y": 1.5,
+      "outward_normal_y": -1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 11.2,
+      "faces_at_this_y": 1,
+      "lowest_z_B": 24.0518,
+      "max_radius_from_pivot_mm": 13.4376,
+      "loops": [
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "arc",
+          "c": [
+           -196.2302,
+           22.6652
+          ],
+          "r": 17.0,
+          "p0": [
+           -179.2899,
+           24.0886
+          ],
+          "p1": [
+           -179.4036,
+           25.0875
+          ],
+          "pm": [
+           -179.3393,
+           24.5889
+          ],
+          "ccw": true,
+          "span_deg": 3.3887,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -184.3526,
+           24.375
+          ],
+          "r": 5.0,
+          "p0": [
+           -179.4036,
+           25.0875
+          ],
+          "p1": [
+           -182.1898,
+           28.8831
+          ],
+          "pm": [
+           -180.322,
+           27.3337
+          ],
+          "ccw": true,
+          "span_deg": 56.1779,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -182.4061,
+           28.4323
+          ],
+          "r": 0.5,
+          "p0": [
+           -182.1898,
+           28.8831
+          ],
+          "p1": [
+           -182.8781,
+           28.5971
+          ],
+          "pm": [
+           -182.5979,
+           28.894
+          ],
+          "ccw": true,
+          "span_deg": 96.3794,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -182.8781,
+           28.5971
+          ],
+          "p1": [
+           -182.9721,
+           28.3278
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -181.556,
+           27.8333
+          ],
+          "r": 1.5,
+          "p0": [
+           -182.9721,
+           28.3278
+          ],
+          "p1": [
+           -182.5757,
+           26.7332
+          ],
+          "pm": [
+           -183.0117,
+           27.4714
+          ],
+          "ccw": true,
+          "span_deg": 66.4218,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -184.1053,
+           25.0831
+          ],
+          "r": 2.25,
+          "p0": [
+           -182.1056,
+           24.0518
+          ],
+          "p1": [
+           -182.5757,
+           26.7332
+          ],
+          "pm": [
+           -181.8891,
+           25.4717
+          ],
+          "ccw": true,
+          "span_deg": 74.4517,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -179.2899,
+           24.0886
+          ],
+          "p1": [
+           -182.1056,
+           24.0518
+          ]
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0,
+        "polygon_area_mm2": 11.2,
+        "max_joint_gap_mm": 0.0001
+       }
+      ]
+     },
+     {
+      "y": 3.4,
+      "outward_normal_y": 1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 111.304,
+      "faces_at_this_y": 1,
+      "lowest_z_B": 10.5349,
+      "max_radius_from_pivot_mm": 13.4376,
+      "loops": [
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "line",
+          "p0": [
+           -184.6059,
+           22.3791
+          ],
+          "p1": [
+           -189.6157,
+           20.0846
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -184.1053,
+           25.0831
+          ],
+          "r": 2.75,
+          "p0": [
+           -184.6059,
+           22.3791
+          ],
+          "p1": [
+           -183.0406,
+           27.6186
+          ],
+          "pm": [
+           -181.4704,
+           24.2959
+          ],
+          "ccw": true,
+          "span_deg": 167.7099,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -181.556,
+           27.8333
+          ],
+          "r": 1.5,
+          "p0": [
+           -182.9721,
+           28.3278
+          ],
+          "p1": [
+           -183.0406,
+           27.6186
+          ],
+          "pm": [
+           -183.0491,
+           27.9774
+          ],
+          "ccw": true,
+          "span_deg": 27.4794,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -182.9721,
+           28.3278
+          ],
+          "p1": [
+           -182.8781,
+           28.5971
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -182.4061,
+           28.4323
+          ],
+          "r": 0.5,
+          "p0": [
+           -182.1898,
+           28.8831
+          ],
+          "p1": [
+           -182.8781,
+           28.5971
+          ],
+          "pm": [
+           -182.5979,
+           28.894
+          ],
+          "ccw": true,
+          "span_deg": 96.3794,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -184.3526,
+           24.375
+          ],
+          "r": 5.0,
+          "p0": [
+           -179.4036,
+           25.0875
+          ],
+          "p1": [
+           -182.1898,
+           28.8831
+          ],
+          "pm": [
+           -180.322,
+           27.3337
+          ],
+          "ccw": true,
+          "span_deg": 56.1779,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -196.2302,
+           22.6652
+          ],
+          "r": 17.0,
+          "p0": [
+           -183.9204,
+           10.9404
+          ],
+          "p1": [
+           -179.4036,
+           25.0875
+          ],
+          "pm": [
+           -180.0355,
+           17.4947
+          ],
+          "ccw": true,
+          "span_deg": 51.7975,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -185.9867,
+           16.0
+          ],
+          "r": 5.4652,
+          "p0": [
+           -191.3723,
+           16.9297
+          ],
+          "p1": [
+           -183.9204,
+           10.9404
+          ],
+          "pm": [
+           -189.4105,
+           11.7401
+          ],
+          "ccw": true,
+          "span_deg": 122.009,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -191.3723,
+           16.9297
+          ],
+          "p1": [
+           -189.8725,
+           16.9493
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -189.8725,
+           16.9493
+          ],
+          "p1": [
+           -189.9074,
+           19.6235
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -189.4075,
+           19.63
+          ],
+          "r": 0.5,
+          "p0": [
+           -189.6157,
+           20.0846
+          ],
+          "p1": [
+           -189.9074,
+           19.6235
+          ],
+          "pm": [
+           -189.83,
+           19.8973
+          ],
+          "ccw": true,
+          "span_deg": 66.1413,
+          "dir_err": 0.0
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0,
+        "polygon_area_mm2": 118.371,
+        "max_joint_gap_mm": 0.0001
+       },
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -185.9867,
+           16.0
+          ],
+          "r": 1.5
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       }
+      ]
+     }
+    ],
+    "stack": {
+     "bands": [
+      {
+       "y_from": -3.4,
+       "y_to": 3.4,
+       "outline": "outer loop of the faces at y +-3.4"
+      },
+      {
+       "y_from": -1.5,
+       "y_to": 1.5,
+       "outline": "REMOVED region: outer loop of the faces at y +-1.5 (a 3.0 mm wide slot through the nut head; these faces look inward)"
+      }
+     ],
+     "source": "D1@Boss-Extrude1@NutV2 = 6.8 (mid-plane), Cut-Extrude1 with D1@Sketch2 = 1.5, D2@Sketch2 = 4.884",
+     "provenance": "CAD"
+    },
+    "edge_treatments": [
+     {
+      "dimension": "D1@Fillet1@NutV2.Part",
+      "value": 0.5,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D1@Fillet5@NutV2.Part",
+      "value": 1.5,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D1@Fillet4@NutV2.Part",
+      "value": 0.5,
+      "unit": "mm"
+     }
     ]
    },
    "Sear-1": {
-    "role": "sear, face at y +5.25",
+    "role": "sear",
+    "pivot_B": [
+     -195.0898,
+     14.3135
+    ],
     "face_y": 5.25,
     "y_levels": [
      -5.25,
@@ -1931,11 +2913,661 @@
       "span_deg": 44.8285,
       "dir_err": 0.0
      }
+    ],
+    "layers": [
+     {
+      "y": -5.25,
+      "outward_normal_y": -1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 122.663,
+      "faces_at_this_y": 1,
+      "lowest_z_B": 6.3085,
+      "max_radius_from_pivot_mm": 15.4108,
+      "loops": [
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "line",
+          "p0": [
+           -192.9667,
+           20.9528
+          ],
+          "p1": [
+           -196.5965,
+           21.0047
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -196.6393,
+           18.005
+          ],
+          "r": 3.0,
+          "p0": [
+           -196.5965,
+           21.0047
+          ],
+          "p1": [
+           -198.7366,
+           20.1501
+          ],
+          "pm": [
+           -197.7519,
+           20.791
+          ],
+          "ccw": true,
+          "span_deg": 45.1715,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -198.7366,
+           20.1501
+          ],
+          "p1": [
+           -207.2415,
+           11.8349
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -203.7461,
+           8.2597
+          ],
+          "r": 5.0,
+          "p0": [
+           -207.2415,
+           11.8349
+          ],
+          "p1": [
+           -208.7456,
+           8.3311
+          ],
+          "pm": [
+           -208.3407,
+           10.232
+          ],
+          "ccw": true,
+          "span_deg": 44.8285,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -208.7456,
+           8.3311
+          ],
+          "p1": [
+           -208.759,
+           7.3935
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -208.009,
+           7.3828
+          ],
+          "r": 0.75,
+          "p0": [
+           -208.759,
+           7.3935
+          ],
+          "p1": [
+           -208.2756,
+           6.6817
+          ],
+          "pm": [
+           -208.6295,
+           6.9614
+          ],
+          "ccw": true,
+          "span_deg": 70.0,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -208.2756,
+           6.6817
+          ],
+          "p1": [
+           -207.2941,
+           6.3085
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -207.1022,
+           6.3947
+          ],
+          "p1": [
+           -207.2941,
+           6.3085
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -207.1022,
+           6.3947
+          ],
+          "p1": [
+           -207.0628,
+           7.637
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -205.8134,
+           7.5973
+          ],
+          "r": 1.25,
+          "p0": [
+           -207.0628,
+           7.637
+          ],
+          "p1": [
+           -206.0978,
+           8.8145
+          ],
+          "pm": [
+           -206.7802,
+           8.3896
+          ],
+          "ccw": false,
+          "span_deg": 75.0304,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -206.0978,
+           8.8145
+          ],
+          "p1": [
+           -194.4413,
+           11.5382
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -195.0898,
+           14.3135
+          ],
+          "r": 2.85,
+          "p0": [
+           -194.4413,
+           11.5382
+          ],
+          "p1": [
+           -192.4283,
+           15.3329
+          ],
+          "pm": [
+           -192.5721,
+           12.9779
+          ],
+          "ccw": true,
+          "span_deg": 97.8065,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -191.261,
+           15.78
+          ],
+          "r": 1.25,
+          "p0": [
+           -192.4283,
+           15.3329
+          ],
+          "p1": [
+           -191.1343,
+           17.0235
+          ],
+          "pm": [
+           -192.2536,
+           16.5397
+          ],
+          "ccw": false,
+          "span_deg": 116.7762,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -191.1343,
+           17.0235
+          ],
+          "p1": [
+           -190.2231,
+           16.9307
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -190.0215,
+           17.095
+          ],
+          "p1": [
+           -190.2231,
+           16.9307
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -190.0215,
+           17.095
+          ],
+          "p1": [
+           -190.0098,
+           17.9103
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -193.0095,
+           17.9531
+          ],
+          "r": 3.0,
+          "p0": [
+           -190.0098,
+           17.9103
+          ],
+          "p1": [
+           -192.9667,
+           20.9528
+          ],
+          "pm": [
+           -190.8582,
+           20.044
+          ],
+          "ccw": true,
+          "span_deg": 90.0,
+          "dir_err": 0.0
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0,
+        "polygon_area_mm2": 129.731,
+        "max_joint_gap_mm": 0.0001
+       },
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -195.0898,
+           14.3135
+          ],
+          "r": 1.5
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       }
+      ]
+     },
+     {
+      "y": 5.25,
+      "outward_normal_y": 1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 122.663,
+      "faces_at_this_y": 1,
+      "lowest_z_B": 6.3085,
+      "max_radius_from_pivot_mm": 15.4108,
+      "loops": [
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "line",
+          "p0": [
+           -198.7366,
+           20.1501
+          ],
+          "p1": [
+           -207.2415,
+           11.8349
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -196.6393,
+           18.005
+          ],
+          "r": 3.0,
+          "p0": [
+           -196.5965,
+           21.0047
+          ],
+          "p1": [
+           -198.7366,
+           20.1501
+          ],
+          "pm": [
+           -197.7519,
+           20.791
+          ],
+          "ccw": true,
+          "span_deg": 45.1715,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -192.9667,
+           20.9528
+          ],
+          "p1": [
+           -196.5965,
+           21.0047
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -193.0095,
+           17.9531
+          ],
+          "r": 3.0,
+          "p0": [
+           -190.0098,
+           17.9103
+          ],
+          "p1": [
+           -192.9667,
+           20.9528
+          ],
+          "pm": [
+           -190.8582,
+           20.044
+          ],
+          "ccw": true,
+          "span_deg": 90.0,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -190.0215,
+           17.095
+          ],
+          "p1": [
+           -190.0098,
+           17.9103
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -190.2231,
+           16.9307
+          ],
+          "p1": [
+           -190.0215,
+           17.095
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -191.1343,
+           17.0235
+          ],
+          "p1": [
+           -190.2231,
+           16.9307
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -191.261,
+           15.78
+          ],
+          "r": 1.25,
+          "p0": [
+           -192.4283,
+           15.3329
+          ],
+          "p1": [
+           -191.1343,
+           17.0235
+          ],
+          "pm": [
+           -192.2536,
+           16.5397
+          ],
+          "ccw": false,
+          "span_deg": 116.7762,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -195.0898,
+           14.3135
+          ],
+          "r": 2.85,
+          "p0": [
+           -194.4413,
+           11.5382
+          ],
+          "p1": [
+           -192.4283,
+           15.3329
+          ],
+          "pm": [
+           -192.5721,
+           12.9779
+          ],
+          "ccw": true,
+          "span_deg": 97.8065,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -206.0978,
+           8.8145
+          ],
+          "p1": [
+           -194.4413,
+           11.5382
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -205.8134,
+           7.5973
+          ],
+          "r": 1.25,
+          "p0": [
+           -207.0628,
+           7.637
+          ],
+          "p1": [
+           -206.0978,
+           8.8145
+          ],
+          "pm": [
+           -206.7802,
+           8.3896
+          ],
+          "ccw": false,
+          "span_deg": 75.0304,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -207.1022,
+           6.3947
+          ],
+          "p1": [
+           -207.0628,
+           7.637
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -207.2941,
+           6.3085
+          ],
+          "p1": [
+           -207.1022,
+           6.3947
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -208.2756,
+           6.6817
+          ],
+          "p1": [
+           -207.2941,
+           6.3085
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -208.009,
+           7.3828
+          ],
+          "r": 0.75,
+          "p0": [
+           -208.759,
+           7.3935
+          ],
+          "p1": [
+           -208.2756,
+           6.6817
+          ],
+          "pm": [
+           -208.6295,
+           6.9614
+          ],
+          "ccw": true,
+          "span_deg": 70.0,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -208.7456,
+           8.3311
+          ],
+          "p1": [
+           -208.759,
+           7.3935
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -203.7461,
+           8.2597
+          ],
+          "r": 5.0,
+          "p0": [
+           -207.2415,
+           11.8349
+          ],
+          "p1": [
+           -208.7456,
+           8.3311
+          ],
+          "pm": [
+           -208.3407,
+           10.232
+          ],
+          "ccw": true,
+          "span_deg": 44.8285,
+          "dir_err": 0.0
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0,
+        "polygon_area_mm2": 129.731,
+        "max_joint_gap_mm": 0.0001
+       },
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -195.0898,
+           14.3135
+          ],
+          "r": 1.5
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       }
+      ]
+     }
+    ],
+    "stack": {
+     "bands": [
+      {
+       "y_from": -5.25,
+       "y_to": 5.25,
+       "outline": "outer loop of the faces at y +-5.25"
+      }
+     ],
+     "source": "D1@Boss-Extrude1@Sear = 10.5 (mid-plane)",
+     "not_read": "Cut-Extrude1 (D1 = 2.5, Sketch2 1.6 x 1.0) makes no face normal to y; where it cuts was not read",
+     "provenance": "CAD"
+    },
+    "edge_treatments": [
+     {
+      "dimension": "D1@Chamfer1@Sear.Part",
+      "value": 0.2,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D2@Chamfer1@Sear.Part",
+      "value": 45.0,
+      "unit": "deg"
+     },
+     {
+      "dimension": "D1@Fillet1@Sear.Part",
+      "value": 3.0,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D1@Fillet2@Sear.Part",
+      "value": 3.0,
+      "unit": "mm"
+     }
     ]
    },
    "TriggerLeft-1": {
-    "role": "trigger left half, outer face y +5.25",
-    "face_y": 5.25,
+    "role": "trigger, +y half (y 0 .. +5.25)",
+    "pivot_B": [
+     -215.8867,
+     6.0
+    ],
+    "face_y": 0.0,
     "y_levels": [
      -0.0,
      3.75,
@@ -1943,256 +3575,37 @@
     ],
     "outer_loop": [
      {
-      "type": "arc",
-      "c": [
-       -190.9867,
-       -23.4156
-      ],
-      "r": 26.0,
+      "type": "line",
       "p0": [
-       -204.2575,
-       -1.0575
+       -226.8405,
+       7.1248
       ],
       "p1": [
-       -215.9162,
-       -16.0319
-      ],
-      "pm": [
-       -211.5019,
-       -7.443
-      ],
-      "ccw": true,
-      "span_deg": 42.8098,
-      "dir_err": 0.0
-     },
-     {
-      "type": "polyline",
-      "pts": [
-       [
-        -215.9162,
-        -16.0319
-       ],
-       [
-        -216.0096,
-        -16.2909
-       ],
-       [
-        -216.1292,
-        -16.5261
-       ],
-       [
-        -216.275,
-        -16.7374
-       ],
-       [
-        -216.402,
-        -16.8809
-       ],
-       [
-        -216.545,
-        -17.0133
-       ],
-       [
-        -216.7039,
-        -17.1344
-       ],
-       [
-        -216.8789,
-        -17.2442
-       ],
-       [
-        -217.0459,
-        -17.3316
-       ],
-       [
-        -217.2241,
-        -17.4094
-       ],
-       [
-        -217.4132,
-        -17.4776
-       ],
-       [
-        -217.6135,
-        -17.5364
-       ],
-       [
-        -217.8623,
-        -17.5929
-       ],
-       [
-        -218.1213,
-        -17.6346
-       ],
-       [
-        -218.3907,
-        -17.6614
-       ],
-       [
-        -218.9143,
-        -17.6706
-       ],
-       [
-        -219.4408,
-        -17.6264
-       ],
-       [
-        -219.9564,
-        -17.5324
-       ],
-       [
-        -220.4636,
-        -17.3888
-       ],
-       [
-        -220.9559,
-        -17.196
-       ],
-       [
-        -221.4247,
-        -16.9556
-       ]
+       -226.8668,
+       6.9482
       ]
      },
      {
-      "type": "arc",
-      "c": [
-       -218.6227,
-       -12.12
-      ],
-      "r": 5.5887,
+      "type": "line",
       "p0": [
-       -221.4247,
-       -16.9556
+       -226.667,
+       5.3337
       ],
       "p1": [
-       -223.7989,
-       -10.0126
-      ],
-      "pm": [
-       -223.9108,
-       -13.9283
-      ],
-      "ccw": false,
-      "span_deg": 82.0634,
-      "dir_err": 0.0
-     },
-     {
-      "type": "polyline",
-      "pts": [
-       [
-        -223.7989,
-        -10.0126
-       ],
-       [
-        -223.1602,
-        -9.3975
-       ],
-       [
-        -222.4843,
-        -8.8347
-       ],
-       [
-        -221.7676,
-        -8.3249
-       ]
+       -226.8668,
+       6.9482
       ]
      },
      {
-      "type": "polyline",
-      "pts": [
-       [
-        -221.7676,
-        -8.3249
-       ],
-       [
-        -221.3769,
-        -8.0434
-       ],
-       [
-        -221.0128,
-        -7.7336
-       ],
-       [
-        -220.6759,
-        -7.3949
-       ],
-       [
-        -220.3686,
-        -7.0247
-       ],
-       [
-        -220.0987,
-        -6.6231
-       ],
-       [
-        -219.8759,
-        -6.1944
-       ],
-       [
-        -219.7078,
-        -5.7409
-       ],
-       [
-        -219.6022,
-        -5.2704
-       ],
-       [
-        -219.5646,
-        -4.7891
-       ],
-       [
-        -219.598,
-        -4.3119
-       ],
-       [
-        -219.7039,
-        -3.8405
-       ],
-       [
-        -219.8789,
-        -3.393
-       ],
-       [
-        -220.1196,
-        -2.9751
-       ],
-       [
-        -220.419,
-        -2.5968
-       ],
-       [
-        -220.7577,
-        -2.2549
-       ],
-       [
-        -221.1009,
-        -1.9171
-       ]
-      ]
-     },
-     {
-      "type": "arc",
-      "c": [
-       -201.1095,
-       -1.3298
-      ],
-      "r": 20.0,
+      "type": "line",
       "p0": [
-       -221.0734,
-       -0.128
+       -226.667,
+       5.3337
       ],
       "p1": [
-       -221.1009,
-       -1.9171
-      ],
-      "pm": [
-       -221.1071,
-       -1.0222
-      ],
-      "ccw": true,
-      "span_deg": 5.1277,
-      "dir_err": 0.0
+       -221.8399,
+       1.5693
+      ]
      },
      {
       "type": "arc",
@@ -2218,127 +3631,222 @@
       "dir_err": 0.0
      },
      {
-      "type": "line",
+      "type": "arc",
+      "c": [
+       -201.1095,
+       -1.3298
+      ],
+      "r": 20.0,
       "p0": [
-       -226.667,
-       5.3337
+       -221.0734,
+       -0.128
       ],
       "p1": [
-       -221.8399,
-       1.5693
-      ]
+       -220.6767,
+       -5.4678
+      ],
+      "pm": [
+       -221.0546,
+       -2.8112
+      ],
+      "ccw": true,
+      "span_deg": 15.3858,
+      "dir_err": 0.0
+     },
+     {
+      "type": "arc",
+      "c": [
+       -223.1227,
+       -5.9851
+      ],
+      "r": 2.5,
+      "p0": [
+       -220.6767,
+       -5.4678
+      ],
+      "p1": [
+       -221.8414,
+       -8.1318
+      ],
+      "pm": [
+       -220.832,
+       -6.9865
+      ],
+      "ccw": false,
+      "span_deg": 71.1097,
+      "dir_err": 0.0
+     },
+     {
+      "type": "arc",
+      "c": [
+       -211.5913,
+       -25.3054
+      ],
+      "r": 20.0,
+      "p0": [
+       -221.8414,
+       -8.1318
+      ],
+      "p1": [
+       -226.4336,
+       -11.9001
+      ],
+      "pm": [
+       -224.2782,
+       -9.8445
+      ],
+      "ccw": true,
+      "span_deg": 17.0813,
+      "dir_err": 0.0
+     },
+     {
+      "type": "arc",
+      "c": [
+       -224.2073,
+       -13.9109
+      ],
+      "r": 3.0,
+      "p0": [
+       -226.4336,
+       -11.9001
+      ],
+      "p1": [
+       -226.6966,
+       -12.2365
+      ],
+      "pm": [
+       -226.5711,
+       -12.0636
+      ],
+      "ccw": true,
+      "span_deg": 8.1626,
+      "dir_err": 0.0
+     },
+     {
+      "type": "arc",
+      "c": [
+       -259.8873,
+       10.0879
+      ],
+      "r": 40.0,
+      "p0": [
+       -232.8316,
+       -19.3739
+      ],
+      "p1": [
+       -226.6966,
+       -12.2365
+      ],
+      "pm": [
+       -229.5534,
+       -15.9863
+      ],
+      "ccw": true,
+      "span_deg": 13.5126,
+      "dir_err": 0.0
      },
      {
       "type": "line",
       "p0": [
-       -226.8668,
-       6.9482
+       -232.8316,
+       -19.3739
       ],
       "p1": [
-       -226.667,
-       5.3337
-      ]
-     },
-     {
-      "type": "line",
-      "p0": [
-       -226.8405,
-       7.1248
-      ],
-      "p1": [
-       -226.8668,
-       6.9482
-      ]
-     },
-     {
-      "type": "line",
-      "p0": [
-       -226.2723,
-       7.5457
-      ],
-      "p1": [
-       -226.8405,
-       7.1248
-      ]
-     },
-     {
-      "type": "line",
-      "p0": [
-       -221.482,
-       6.8328
-      ],
-      "p1": [
-       -226.2723,
-       7.5457
+       -232.8935,
+       -20.4956
       ]
      },
      {
       "type": "arc",
       "c": [
-       -221.1875,
-       8.811
+       -190.2911,
+       -3.1453
+      ],
+      "r": 46.0,
+      "p0": [
+       -213.8531,
+       -42.6526
+      ],
+      "p1": [
+       -232.8935,
+       -20.4956
+      ],
+      "pm": [
+       -225.179,
+       -33.1258
+      ],
+      "ccw": false,
+      "span_deg": 37.0292,
+      "dir_err": 0.0
+     },
+     {
+      "type": "arc",
+      "c": [
+       -212.8287,
+       -40.9349
       ],
       "r": 2.0,
       "p0": [
-       -221.482,
-       6.8328
+       -211.2685,
+       -39.6836
       ],
       "p1": [
-       -219.4206,
-       7.874
+       -213.8531,
+       -42.6526
       ],
       "pm": [
-       -220.2858,
-       7.0258
+       -211.3202,
+       -42.2481
       ],
-      "ccw": true,
-      "span_deg": 70.5288,
+      "ccw": false,
+      "span_deg": 159.5445,
       "dir_err": 0.0
      },
      {
       "type": "arc",
       "c": [
-       -215.8867,
-       6.0
+       -190.9867,
+       -23.4156
       ],
-      "r": 4.0,
+      "r": 26.0,
       "p0": [
-       -219.4206,
-       7.874
+       -204.2575,
+       -1.0575
       ],
       "p1": [
-       -211.8882,
-       6.1071
+       -211.2685,
+       -39.6836
       ],
       "pm": [
-       -214.9733,
-       9.8943
+       -216.5687,
+       -18.7722
       ],
-      "ccw": false,
-      "span_deg": 150.5288,
+      "ccw": true,
+      "span_deg": 98.0412,
       "dir_err": 0.0
      },
      {
-      "type": "line",
+      "type": "arc",
+      "c": [
+       -206.8096,
+       3.2421
+      ],
+      "r": 5.0,
       "p0": [
-       -211.8882,
-       6.1071
+       -206.6803,
+       8.2404
       ],
       "p1": [
-       -206.89,
-       6.241
-      ]
-     },
-     {
-      "type": "line",
-      "p0": [
-       -206.89,
-       6.241
+       -204.2575,
+       -1.0575
       ],
-      "p1": [
-       -206.9367,
-       7.9838
-      ]
+      "pm": [
+       -201.9712,
+       4.5028
+      ],
+      "ccw": false,
+      "span_deg": 147.826,
+      "dir_err": 0.0
      },
      {
       "type": "arc",
@@ -2364,33 +3872,1583 @@
       "dir_err": 0.0
      },
      {
-      "type": "arc",
-      "c": [
-       -206.8096,
-       3.2421
-      ],
-      "r": 5.0,
+      "type": "line",
       "p0": [
-       -206.6803,
-       8.2404
+       -206.89,
+       6.241
       ],
       "p1": [
-       -204.2575,
-       -1.0575
+       -206.9367,
+       7.9838
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -211.8882,
+       6.1071
+      ],
+      "p1": [
+       -206.89,
+       6.241
+      ]
+     },
+     {
+      "type": "arc",
+      "c": [
+       -215.8867,
+       6.0
+      ],
+      "r": 4.0,
+      "p0": [
+       -219.4206,
+       7.874
+      ],
+      "p1": [
+       -211.8882,
+       6.1071
       ],
       "pm": [
-       -201.9712,
-       4.5028
+       -214.9733,
+       9.8943
       ],
       "ccw": false,
-      "span_deg": 147.826,
+      "span_deg": 150.5288,
       "dir_err": 0.0
+     },
+     {
+      "type": "arc",
+      "c": [
+       -221.1875,
+       8.811
+      ],
+      "r": 2.0,
+      "p0": [
+       -221.482,
+       6.8328
+      ],
+      "p1": [
+       -219.4206,
+       7.874
+      ],
+      "pm": [
+       -220.2858,
+       7.0258
+      ],
+      "ccw": true,
+      "span_deg": 70.5288,
+      "dir_err": 0.0
+     },
+     {
+      "type": "line",
+      "p0": [
+       -221.482,
+       6.8328
+      ],
+      "p1": [
+       -222.0473,
+       6.9169
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -222.1945,
+       5.9278
+      ],
+      "p1": [
+       -222.0473,
+       6.9169
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -222.1945,
+       5.9278
+      ],
+      "p1": [
+       -226.3488,
+       6.5461
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -226.3488,
+       6.5461
+      ],
+      "p1": [
+       -226.2015,
+       7.5352
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -226.2015,
+       7.5352
+      ],
+      "p1": [
+       -226.2723,
+       7.5457
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -226.8405,
+       7.1248
+      ],
+      "p1": [
+       -226.2723,
+       7.5457
+      ]
+     }
+    ],
+    "layers": [
+     {
+      "y": 0.0,
+      "outward_normal_y": -1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 652.702,
+      "faces_at_this_y": 1,
+      "lowest_z_B": -42.9349,
+      "max_radius_from_pivot_mm": 49.0344,
+      "loops": [
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "line",
+          "p0": [
+           -226.8405,
+           7.1248
+          ],
+          "p1": [
+           -226.8668,
+           6.9482
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.667,
+           5.3337
+          ],
+          "p1": [
+           -226.8668,
+           6.9482
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.667,
+           5.3337
+          ],
+          "p1": [
+           -221.8399,
+           1.5693
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -223.0697,
+           -0.0078
+          ],
+          "r": 2.0,
+          "p0": [
+           -221.0734,
+           -0.128
+          ],
+          "p1": [
+           -221.8399,
+           1.5693
+          ],
+          "pm": [
+           -221.247,
+           0.8153
+          ],
+          "ccw": true,
+          "span_deg": 55.4973,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -201.1095,
+           -1.3298
+          ],
+          "r": 20.0,
+          "p0": [
+           -221.0734,
+           -0.128
+          ],
+          "p1": [
+           -220.6767,
+           -5.4678
+          ],
+          "pm": [
+           -221.0546,
+           -2.8112
+          ],
+          "ccw": true,
+          "span_deg": 15.3858,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -223.1227,
+           -5.9851
+          ],
+          "r": 2.5,
+          "p0": [
+           -220.6767,
+           -5.4678
+          ],
+          "p1": [
+           -221.8414,
+           -8.1318
+          ],
+          "pm": [
+           -220.832,
+           -6.9865
+          ],
+          "ccw": false,
+          "span_deg": 71.1097,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -211.5913,
+           -25.3054
+          ],
+          "r": 20.0,
+          "p0": [
+           -221.8414,
+           -8.1318
+          ],
+          "p1": [
+           -226.4336,
+           -11.9001
+          ],
+          "pm": [
+           -224.2782,
+           -9.8445
+          ],
+          "ccw": true,
+          "span_deg": 17.0813,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -224.2073,
+           -13.9109
+          ],
+          "r": 3.0,
+          "p0": [
+           -226.4336,
+           -11.9001
+          ],
+          "p1": [
+           -226.6966,
+           -12.2365
+          ],
+          "pm": [
+           -226.5711,
+           -12.0636
+          ],
+          "ccw": true,
+          "span_deg": 8.1626,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -259.8873,
+           10.0879
+          ],
+          "r": 40.0,
+          "p0": [
+           -232.8316,
+           -19.3739
+          ],
+          "p1": [
+           -226.6966,
+           -12.2365
+          ],
+          "pm": [
+           -229.5534,
+           -15.9863
+          ],
+          "ccw": true,
+          "span_deg": 13.5126,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -232.8316,
+           -19.3739
+          ],
+          "p1": [
+           -232.8935,
+           -20.4956
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -190.2911,
+           -3.1453
+          ],
+          "r": 46.0,
+          "p0": [
+           -213.8531,
+           -42.6526
+          ],
+          "p1": [
+           -232.8935,
+           -20.4956
+          ],
+          "pm": [
+           -225.179,
+           -33.1258
+          ],
+          "ccw": false,
+          "span_deg": 37.0292,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -212.8287,
+           -40.9349
+          ],
+          "r": 2.0,
+          "p0": [
+           -211.2685,
+           -39.6836
+          ],
+          "p1": [
+           -213.8531,
+           -42.6526
+          ],
+          "pm": [
+           -211.3202,
+           -42.2481
+          ],
+          "ccw": false,
+          "span_deg": 159.5445,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -190.9867,
+           -23.4156
+          ],
+          "r": 26.0,
+          "p0": [
+           -204.2575,
+           -1.0575
+          ],
+          "p1": [
+           -211.2685,
+           -39.6836
+          ],
+          "pm": [
+           -216.5687,
+           -18.7722
+          ],
+          "ccw": true,
+          "span_deg": 98.0412,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -206.8096,
+           3.2421
+          ],
+          "r": 5.0,
+          "p0": [
+           -206.6803,
+           8.2404
+          ],
+          "p1": [
+           -204.2575,
+           -1.0575
+          ],
+          "pm": [
+           -201.9712,
+           4.5028
+          ],
+          "ccw": false,
+          "span_deg": 147.826,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -206.6867,
+           7.9905
+          ],
+          "r": 0.25,
+          "p0": [
+           -206.6803,
+           8.2404
+          ],
+          "p1": [
+           -206.9367,
+           7.9838
+          ],
+          "pm": [
+           -206.8636,
+           8.1672
+          ],
+          "ccw": true,
+          "span_deg": 93.017,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -206.89,
+           6.241
+          ],
+          "p1": [
+           -206.9367,
+           7.9838
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -211.8882,
+           6.1071
+          ],
+          "p1": [
+           -206.89,
+           6.241
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -215.8867,
+           6.0
+          ],
+          "r": 4.0,
+          "p0": [
+           -219.4206,
+           7.874
+          ],
+          "p1": [
+           -211.8882,
+           6.1071
+          ],
+          "pm": [
+           -214.9733,
+           9.8943
+          ],
+          "ccw": false,
+          "span_deg": 150.5288,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -221.1875,
+           8.811
+          ],
+          "r": 2.0,
+          "p0": [
+           -221.482,
+           6.8328
+          ],
+          "p1": [
+           -219.4206,
+           7.874
+          ],
+          "pm": [
+           -220.2858,
+           7.0258
+          ],
+          "ccw": true,
+          "span_deg": 70.5288,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -221.482,
+           6.8328
+          ],
+          "p1": [
+           -222.0473,
+           6.9169
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -222.1945,
+           5.9278
+          ],
+          "p1": [
+           -222.0473,
+           6.9169
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -222.1945,
+           5.9278
+          ],
+          "p1": [
+           -226.3488,
+           6.5461
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.3488,
+           6.5461
+          ],
+          "p1": [
+           -226.2015,
+           7.5352
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.2015,
+           7.5352
+          ],
+          "p1": [
+           -226.2723,
+           7.5457
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.8405,
+           7.1248
+          ],
+          "p1": [
+           -226.2723,
+           7.5457
+          ]
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0,
+        "polygon_area_mm2": 669.989,
+        "max_joint_gap_mm": 0.0001
+       },
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -218.6227,
+           -12.12
+          ],
+          "r": 1.275
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       },
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -218.5814,
+           -34.0865
+          ],
+          "r": 1.275
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       },
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -215.8867,
+           6.0
+          ],
+          "r": 1.5
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       }
+      ]
+     },
+     {
+      "y": 3.75,
+      "outward_normal_y": 1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 119.145,
+      "faces_at_this_y": 1,
+      "lowest_z_B": -42.8951,
+      "max_radius_from_pivot_mm": 49.017,
+      "loops": [
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "arc",
+          "c": [
+           -218.6227,
+           -12.12
+          ],
+          "r": 13.1881,
+          "p0": [
+           -221.952,
+           -24.8809
+          ],
+          "p1": [
+           -229.8254,
+           -19.0788
+          ],
+          "pm": [
+           -226.4465,
+           -22.7367
+          ],
+          "ccw": false,
+          "span_deg": 43.5302,
+          "dir_err": 0.0
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -221.952,
+            -24.8809
+           ],
+           [
+            -221.9145,
+            -25.5297
+           ],
+           [
+            -221.8581,
+            -26.1131
+           ],
+           [
+            -221.766,
+            -26.7099
+           ],
+           [
+            -221.6405,
+            -27.3022
+           ],
+           [
+            -221.5625,
+            -27.6089
+           ],
+           [
+            -221.4754,
+            -27.9168
+           ],
+           [
+            -221.3799,
+            -28.2237
+           ],
+           [
+            -221.2775,
+            -28.5257
+           ],
+           [
+            -221.1676,
+            -28.8248
+           ],
+           [
+            -221.0502,
+            -29.121
+           ],
+           [
+            -220.815,
+            -29.6659
+           ],
+           [
+            -220.6152,
+            -30.0803
+           ],
+           [
+            -220.3446,
+            -30.5991
+           ],
+           [
+            -220.0794,
+            -31.0688
+           ],
+           [
+            -219.8052,
+            -31.5196
+           ],
+           [
+            -219.5127,
+            -31.9703
+           ],
+           [
+            -219.2018,
+            -32.4207
+           ],
+           [
+            -218.8725,
+            -32.8709
+           ]
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -218.5814,
+           -34.0865
+          ],
+          "r": 1.25,
+          "p0": [
+           -217.444,
+           -34.6051
+          ],
+          "p1": [
+           -218.8725,
+           -32.8709
+          ],
+          "pm": [
+           -219.5462,
+           -34.8813
+          ],
+          "ccw": false,
+          "span_deg": 232.0208,
+          "dir_err": 0.0
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -217.444,
+            -34.6051
+           ],
+           [
+            -217.0372,
+            -35.0529
+           ],
+           [
+            -216.5875,
+            -35.5319
+           ],
+           [
+            -216.095,
+            -36.0422
+           ],
+           [
+            -215.6624,
+            -36.4811
+           ],
+           [
+            -215.1821,
+            -36.9629
+           ],
+           [
+            -214.7347,
+            -37.4099
+           ],
+           [
+            -214.2543,
+            -37.8914
+           ],
+           [
+            -213.8996,
+            -38.2522
+           ],
+           [
+            -213.577,
+            -38.5859
+           ],
+           [
+            -213.2866,
+            -38.8924
+           ],
+           [
+            -212.9457,
+            -39.2622
+           ],
+           [
+            -212.6249,
+            -39.6226
+           ],
+           [
+            -212.3258,
+            -39.9716
+           ],
+           [
+            -212.0486,
+            -40.3092
+           ]
+          ]
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -212.0486,
+            -40.3092
+           ],
+           [
+            -211.9643,
+            -40.4189
+           ],
+           [
+            -211.8906,
+            -40.5246
+           ],
+           [
+            -211.8231,
+            -40.6337
+           ],
+           [
+            -211.7573,
+            -40.7579
+           ],
+           [
+            -211.6431,
+            -41.0663
+           ],
+           [
+            -211.6249,
+            -41.1446
+           ],
+           [
+            -211.6107,
+            -41.2234
+           ],
+           [
+            -211.6007,
+            -41.3027
+           ],
+           [
+            -211.5948,
+            -41.3824
+           ],
+           [
+            -211.5979,
+            -41.5862
+           ],
+           [
+            -211.6269,
+            -41.7857
+           ],
+           [
+            -211.6606,
+            -41.9162
+           ],
+           [
+            -211.7058,
+            -42.0449
+           ],
+           [
+            -211.7625,
+            -42.1716
+           ],
+           [
+            -211.8392,
+            -42.3095
+           ],
+           [
+            -211.9285,
+            -42.4401
+           ],
+           [
+            -212.0306,
+            -42.5634
+           ],
+           [
+            -212.2181,
+            -42.7426
+           ],
+           [
+            -212.4316,
+            -42.8951
+           ]
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -190.2911,
+           -3.1453
+          ],
+          "r": 45.5,
+          "p0": [
+           -212.4316,
+           -42.8951
+          ],
+          "p1": [
+           -231.0886,
+           -23.2901
+          ],
+          "pm": [
+           -223.2515,
+           -34.5119
+          ],
+          "ccw": false,
+          "span_deg": 34.6033,
+          "dir_err": 0.0
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -231.2984,
+            -23.9875
+           ],
+           [
+            -230.8066,
+            -22.3503
+           ],
+           [
+            -230.3179,
+            -20.7145
+           ],
+           [
+            -229.8254,
+            -19.0788
+           ]
+          ]
+         }
+        ],
+        "unreliable_spline_edges": 1,
+        "spline_edges": 4,
+        "polygon_area_mm2": 119.15,
+        "max_joint_gap_mm": 0.7283
+       }
+      ]
+     },
+     {
+      "y": 5.25,
+      "outward_normal_y": 1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 340.618,
+      "faces_at_this_y": 1,
+      "lowest_z_B": -17.6706,
+      "max_radius_from_pivot_mm": 23.8922,
+      "loops": [
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -215.8867,
+           6.0
+          ],
+          "r": 1.5
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       },
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -218.6227,
+           -12.12
+          ],
+          "r": 1.25
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       },
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "arc",
+          "c": [
+           -190.9867,
+           -23.4156
+          ],
+          "r": 26.0,
+          "p0": [
+           -204.2575,
+           -1.0575
+          ],
+          "p1": [
+           -215.9162,
+           -16.0319
+          ],
+          "pm": [
+           -211.5019,
+           -7.443
+          ],
+          "ccw": true,
+          "span_deg": 42.8098,
+          "dir_err": 0.0
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -215.9162,
+            -16.0319
+           ],
+           [
+            -216.0096,
+            -16.2909
+           ],
+           [
+            -216.1292,
+            -16.5261
+           ],
+           [
+            -216.275,
+            -16.7374
+           ],
+           [
+            -216.402,
+            -16.8809
+           ],
+           [
+            -216.545,
+            -17.0133
+           ],
+           [
+            -216.7039,
+            -17.1344
+           ],
+           [
+            -216.8789,
+            -17.2442
+           ],
+           [
+            -217.0459,
+            -17.3316
+           ],
+           [
+            -217.2241,
+            -17.4094
+           ],
+           [
+            -217.4132,
+            -17.4776
+           ],
+           [
+            -217.6135,
+            -17.5364
+           ],
+           [
+            -217.8623,
+            -17.5929
+           ],
+           [
+            -218.1213,
+            -17.6346
+           ],
+           [
+            -218.3907,
+            -17.6614
+           ],
+           [
+            -218.9143,
+            -17.6706
+           ],
+           [
+            -219.4408,
+            -17.6264
+           ],
+           [
+            -219.9564,
+            -17.5324
+           ],
+           [
+            -220.4636,
+            -17.3888
+           ],
+           [
+            -220.9559,
+            -17.196
+           ],
+           [
+            -221.4247,
+            -16.9556
+           ]
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -218.6227,
+           -12.12
+          ],
+          "r": 5.5887,
+          "p0": [
+           -221.4247,
+           -16.9556
+          ],
+          "p1": [
+           -223.7989,
+           -10.0126
+          ],
+          "pm": [
+           -223.9108,
+           -13.9283
+          ],
+          "ccw": false,
+          "span_deg": 82.0634,
+          "dir_err": 0.0
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -223.7989,
+            -10.0126
+           ],
+           [
+            -223.1602,
+            -9.3975
+           ],
+           [
+            -222.4843,
+            -8.8347
+           ],
+           [
+            -221.7676,
+            -8.3249
+           ]
+          ]
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -221.7676,
+            -8.3249
+           ],
+           [
+            -221.3769,
+            -8.0434
+           ],
+           [
+            -221.0128,
+            -7.7336
+           ],
+           [
+            -220.6759,
+            -7.3949
+           ],
+           [
+            -220.3686,
+            -7.0247
+           ],
+           [
+            -220.0987,
+            -6.6231
+           ],
+           [
+            -219.8759,
+            -6.1944
+           ],
+           [
+            -219.7078,
+            -5.7409
+           ],
+           [
+            -219.6022,
+            -5.2704
+           ],
+           [
+            -219.5646,
+            -4.7891
+           ],
+           [
+            -219.598,
+            -4.3119
+           ],
+           [
+            -219.7039,
+            -3.8405
+           ],
+           [
+            -219.8789,
+            -3.393
+           ],
+           [
+            -220.1196,
+            -2.9751
+           ],
+           [
+            -220.419,
+            -2.5968
+           ],
+           [
+            -220.7577,
+            -2.2549
+           ],
+           [
+            -221.1009,
+            -1.9171
+           ]
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -201.1095,
+           -1.3298
+          ],
+          "r": 20.0,
+          "p0": [
+           -221.0734,
+           -0.128
+          ],
+          "p1": [
+           -221.1009,
+           -1.9171
+          ],
+          "pm": [
+           -221.1071,
+           -1.0222
+          ],
+          "ccw": true,
+          "span_deg": 5.1277,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -223.0697,
+           -0.0078
+          ],
+          "r": 2.0,
+          "p0": [
+           -221.0734,
+           -0.128
+          ],
+          "p1": [
+           -221.8399,
+           1.5693
+          ],
+          "pm": [
+           -221.247,
+           0.8153
+          ],
+          "ccw": true,
+          "span_deg": 55.4973,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.667,
+           5.3337
+          ],
+          "p1": [
+           -221.8399,
+           1.5693
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.8668,
+           6.9482
+          ],
+          "p1": [
+           -226.667,
+           5.3337
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.8405,
+           7.1248
+          ],
+          "p1": [
+           -226.8668,
+           6.9482
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.2723,
+           7.5457
+          ],
+          "p1": [
+           -226.8405,
+           7.1248
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -221.482,
+           6.8328
+          ],
+          "p1": [
+           -226.2723,
+           7.5457
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -221.1875,
+           8.811
+          ],
+          "r": 2.0,
+          "p0": [
+           -221.482,
+           6.8328
+          ],
+          "p1": [
+           -219.4206,
+           7.874
+          ],
+          "pm": [
+           -220.2858,
+           7.0258
+          ],
+          "ccw": true,
+          "span_deg": 70.5288,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -215.8867,
+           6.0
+          ],
+          "r": 4.0,
+          "p0": [
+           -219.4206,
+           7.874
+          ],
+          "p1": [
+           -211.8882,
+           6.1071
+          ],
+          "pm": [
+           -214.9733,
+           9.8943
+          ],
+          "ccw": false,
+          "span_deg": 150.5288,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -211.8882,
+           6.1071
+          ],
+          "p1": [
+           -206.89,
+           6.241
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -206.89,
+           6.241
+          ],
+          "p1": [
+           -206.9367,
+           7.9838
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -206.6867,
+           7.9905
+          ],
+          "r": 0.25,
+          "p0": [
+           -206.6803,
+           8.2404
+          ],
+          "p1": [
+           -206.9367,
+           7.9838
+          ],
+          "pm": [
+           -206.8636,
+           8.1672
+          ],
+          "ccw": true,
+          "span_deg": 93.017,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -206.8096,
+           3.2421
+          ],
+          "r": 5.0,
+          "p0": [
+           -206.6803,
+           8.2404
+          ],
+          "p1": [
+           -204.2575,
+           -1.0575
+          ],
+          "pm": [
+           -201.9712,
+           4.5028
+          ],
+          "ccw": false,
+          "span_deg": 147.826,
+          "dir_err": 0.0
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 3,
+        "polygon_area_mm2": 352.58,
+        "max_joint_gap_mm": 0.0001
+       }
+      ]
+     }
+    ],
+    "stack": {
+     "bands": [
+      {
+       "y_from": 0.0,
+       "y_to": 3.75,
+       "outline": "outer loop of the face at y 0 (the whole part, finger blade included)",
+       "lowest_z_B": -42.9349,
+       "max_radius_from_pivot_mm": 49.0344,
+       "outline_area_mm2": 669.989
+      },
+      {
+       "y_from": 3.75,
+       "y_to": 5.25,
+       "outline": "outer loop of the face at y +5.25 (upper lobe only)",
+       "lowest_z_B": -17.6706,
+       "max_radius_from_pivot_mm": 23.8922,
+       "outline_area_mm2": 352.58
+      }
+     ],
+     "source": "TriggerLeft: D1@Boss-Extrude1 = 5.25 (mid-plane y 0 to the outer face), D1@Cut-Extrude5 = 1.50 (blade lowered to |y| 3.75). TriggerRight is the mirrored TriggerLeft body (features Stock 'TriggerLeft1', Mirror1) with two counterbores D1@Sketch7 = 5.8 / D2@Sketch7 = 3.1",
+     "not_prismatic": "the blade is not a plain 3.75 mm slab. Its edges carry VarFillet1 (radii 0 to 5 mm), Fillet7 R20 and 0.5 mm chamfers, so the flat at |y| 3.75 is much smaller than the blade outline: flat 119.1 mm2 (exact face area), against outline at y 0 minus lobe outline = 317.4 mm2. The band outline above is the mid-plane (largest) section; the section narrows toward |y| 3.75. The rounded surfaces themselves are not in this file (the CAD-01 mesh has them).",
+     "provenance": "CAD (faces, feature dimensions); band limits derived from the two extrusion depths"
+    },
+    "edge_treatments": [
+     {
+      "dimension": "D1@Fillet1@TriggerLeft.Part",
+      "value": 0.25,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D1@Chamfer1@TriggerLeft.Part",
+      "value": 0.5,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D2@Chamfer1@TriggerLeft.Part",
+      "value": 45.0,
+      "unit": "deg"
+     },
+     {
+      "dimension": "D1@Fillet4@TriggerLeft.Part",
+      "value": 3.0,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D1@Fillet6@TriggerLeft.Part",
+      "value": 2.0,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D1@Chamfer3@TriggerLeft.Part",
+      "value": 0.5,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D2@Chamfer3@TriggerLeft.Part",
+      "value": 45.0,
+      "unit": "deg"
+     },
+     {
+      "dimension": "D1@Fillet7@TriggerLeft.Part",
+      "value": 20.0,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D1@Chamfer4@TriggerLeft.Part",
+      "value": 0.5,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D2@Chamfer4@TriggerLeft.Part",
+      "value": 45.0,
+      "unit": "deg"
+     },
+     {
+      "dimension": "D04@VarFillet1@TriggerLeft.Part",
+      "value": 0.0,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D02@VarFillet1@TriggerLeft.Part",
+      "value": 1.0,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D0@VarFillet1@TriggerLeft.Part",
+      "value": 1.0,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D01@VarFillet1@TriggerLeft.Part",
+      "value": 5.0,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D03@VarFillet1@TriggerLeft.Part",
+      "value": 1.0,
+      "unit": "mm"
+     },
+     {
+      "dimension": "D05@VarFillet1@TriggerLeft.Part",
+      "value": 0.0,
+      "unit": "mm"
      }
     ]
    },
    "TriggerRight-1": {
-    "role": "trigger right half, outer face y -5.25",
-    "face_y": -5.25,
+    "role": "trigger, -y half (y -5.25 .. 0)",
+    "pivot_B": [
+     -215.8867,
+     6.0
+    ],
+    "face_y": 0.0,
     "y_levels": [
      -5.25,
      -3.75,
@@ -2400,26 +5458,171 @@
     ],
     "outer_loop": [
      {
-      "type": "arc",
-      "c": [
-       -190.9867,
-       -23.4156
-      ],
-      "r": 26.0,
+      "type": "line",
       "p0": [
-       -204.2575,
-       -1.0575
+       -226.8405,
+       7.1248
       ],
       "p1": [
-       -215.9162,
-       -16.0319
+       -226.8668,
+       6.9482
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -226.8405,
+       7.1248
+      ],
+      "p1": [
+       -226.2723,
+       7.5457
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -226.2015,
+       7.5352
+      ],
+      "p1": [
+       -226.2723,
+       7.5457
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -226.3488,
+       6.5461
+      ],
+      "p1": [
+       -226.2015,
+       7.5352
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -222.1945,
+       5.9278
+      ],
+      "p1": [
+       -226.3488,
+       6.5461
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -222.1945,
+       5.9278
+      ],
+      "p1": [
+       -222.0473,
+       6.9169
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -221.482,
+       6.8328
+      ],
+      "p1": [
+       -222.0473,
+       6.9169
+      ]
+     },
+     {
+      "type": "arc",
+      "c": [
+       -221.1875,
+       8.811
+      ],
+      "r": 2.0,
+      "p0": [
+       -221.482,
+       6.8328
+      ],
+      "p1": [
+       -219.4206,
+       7.874
       ],
       "pm": [
-       -211.5019,
-       -7.443
+       -220.2858,
+       7.0258
       ],
       "ccw": true,
-      "span_deg": 42.8098,
+      "span_deg": 70.5288,
+      "dir_err": 0.0
+     },
+     {
+      "type": "arc",
+      "c": [
+       -215.8867,
+       6.0
+      ],
+      "r": 4.0,
+      "p0": [
+       -219.4206,
+       7.874
+      ],
+      "p1": [
+       -211.8882,
+       6.1071
+      ],
+      "pm": [
+       -214.9733,
+       9.8943
+      ],
+      "ccw": false,
+      "span_deg": 150.5288,
+      "dir_err": 0.0
+     },
+     {
+      "type": "line",
+      "p0": [
+       -211.8882,
+       6.1071
+      ],
+      "p1": [
+       -206.89,
+       6.241
+      ]
+     },
+     {
+      "type": "line",
+      "p0": [
+       -206.89,
+       6.241
+      ],
+      "p1": [
+       -206.9367,
+       7.9838
+      ]
+     },
+     {
+      "type": "arc",
+      "c": [
+       -206.6867,
+       7.9905
+      ],
+      "r": 0.25,
+      "p0": [
+       -206.6803,
+       8.2404
+      ],
+      "p1": [
+       -206.9367,
+       7.9838
+      ],
+      "pm": [
+       -206.8636,
+       8.1672
+      ],
+      "ccw": true,
+      "span_deg": 93.017,
       "dir_err": 0.0
      },
      {
@@ -2448,148 +5651,197 @@
      {
       "type": "arc",
       "c": [
-       -206.6867,
-       7.9905
+       -190.9867,
+       -23.4156
       ],
-      "r": 0.25,
+      "r": 26.0,
       "p0": [
-       -206.6803,
-       8.2404
+       -204.2575,
+       -1.0575
       ],
       "p1": [
-       -206.9367,
-       7.9838
+       -211.2685,
+       -39.6836
       ],
       "pm": [
-       -206.8636,
-       8.1672
+       -216.5687,
+       -18.7722
       ],
       "ccw": true,
-      "span_deg": 93.017,
-      "dir_err": 0.0
-     },
-     {
-      "type": "line",
-      "p0": [
-       -206.89,
-       6.241
-      ],
-      "p1": [
-       -206.9367,
-       7.9838
-      ]
-     },
-     {
-      "type": "line",
-      "p0": [
-       -211.8882,
-       6.1071
-      ],
-      "p1": [
-       -206.89,
-       6.241
-      ]
-     },
-     {
-      "type": "arc",
-      "c": [
-       -215.8867,
-       6.0
-      ],
-      "r": 4.0,
-      "p0": [
-       -219.4206,
-       7.874
-      ],
-      "p1": [
-       -211.8882,
-       6.1071
-      ],
-      "pm": [
-       -214.9733,
-       9.8943
-      ],
-      "ccw": false,
-      "span_deg": 150.5288,
+      "span_deg": 98.0412,
       "dir_err": 0.0
      },
      {
       "type": "arc",
       "c": [
-       -221.1875,
-       8.811
+       -212.8287,
+       -40.9349
       ],
       "r": 2.0,
       "p0": [
-       -221.482,
-       6.8328
+       -211.2685,
+       -39.6836
       ],
       "p1": [
-       -219.4206,
-       7.874
+       -213.8531,
+       -42.6526
       ],
       "pm": [
-       -220.2858,
-       7.0258
+       -211.3202,
+       -42.2481
       ],
-      "ccw": true,
-      "span_deg": 70.5288,
+      "ccw": false,
+      "span_deg": 159.5445,
+      "dir_err": 0.0
+     },
+     {
+      "type": "arc",
+      "c": [
+       -190.2911,
+       -3.1453
+      ],
+      "r": 46.0,
+      "p0": [
+       -213.8531,
+       -42.6526
+      ],
+      "p1": [
+       -232.8935,
+       -20.4956
+      ],
+      "pm": [
+       -225.179,
+       -33.1258
+      ],
+      "ccw": false,
+      "span_deg": 37.0292,
       "dir_err": 0.0
      },
      {
       "type": "line",
       "p0": [
-       -221.482,
-       6.8328
+       -232.8316,
+       -19.3739
       ],
       "p1": [
-       -226.2723,
-       7.5457
+       -232.8935,
+       -20.4956
       ]
      },
      {
-      "type": "line",
+      "type": "arc",
+      "c": [
+       -259.8873,
+       10.0879
+      ],
+      "r": 40.0,
       "p0": [
-       -226.2723,
-       7.5457
+       -232.8316,
+       -19.3739
       ],
       "p1": [
-       -226.8405,
-       7.1248
-      ]
+       -226.6966,
+       -12.2365
+      ],
+      "pm": [
+       -229.5534,
+       -15.9863
+      ],
+      "ccw": true,
+      "span_deg": 13.5126,
+      "dir_err": 0.0
      },
      {
-      "type": "line",
+      "type": "arc",
+      "c": [
+       -224.2073,
+       -13.9109
+      ],
+      "r": 3.0,
       "p0": [
-       -226.8405,
-       7.1248
+       -226.4336,
+       -11.9001
       ],
       "p1": [
-       -226.8668,
-       6.9482
-      ]
+       -226.6966,
+       -12.2365
+      ],
+      "pm": [
+       -226.5711,
+       -12.0636
+      ],
+      "ccw": true,
+      "span_deg": 8.1626,
+      "dir_err": 0.0
      },
      {
-      "type": "line",
+      "type": "arc",
+      "c": [
+       -211.5913,
+       -25.3054
+      ],
+      "r": 20.0,
       "p0": [
-       -226.8668,
-       6.9482
+       -221.8414,
+       -8.1318
       ],
       "p1": [
-       -226.667,
-       5.3337
-      ]
+       -226.4336,
+       -11.9001
+      ],
+      "pm": [
+       -224.2782,
+       -9.8445
+      ],
+      "ccw": true,
+      "span_deg": 17.0813,
+      "dir_err": 0.0
      },
      {
-      "type": "line",
+      "type": "arc",
+      "c": [
+       -223.1227,
+       -5.9851
+      ],
+      "r": 2.5,
       "p0": [
-       -226.667,
-       5.3337
+       -220.6767,
+       -5.4678
       ],
       "p1": [
-       -221.8399,
-       1.5693
-      ]
+       -221.8414,
+       -8.1318
+      ],
+      "pm": [
+       -220.832,
+       -6.9865
+      ],
+      "ccw": false,
+      "span_deg": 71.1097,
+      "dir_err": 0.0
+     },
+     {
+      "type": "arc",
+      "c": [
+       -201.1095,
+       -1.3298
+      ],
+      "r": 20.0,
+      "p0": [
+       -221.0734,
+       -0.128
+      ],
+      "p1": [
+       -220.6767,
+       -5.4678
+      ],
+      "pm": [
+       -221.0546,
+       -2.8112
+      ],
+      "ccw": true,
+      "span_deg": 15.3858,
+      "dir_err": 0.0
      },
      {
       "type": "arc",
@@ -2615,275 +5867,1451 @@
       "dir_err": 0.0
      },
      {
-      "type": "arc",
-      "c": [
-       -201.1095,
-       -1.3298
-      ],
-      "r": 20.0,
+      "type": "line",
       "p0": [
-       -221.0734,
-       -0.128
+       -226.667,
+       5.3337
       ],
       "p1": [
-       -221.1009,
-       -1.9171
-      ],
-      "pm": [
-       -221.1071,
-       -1.0222
-      ],
-      "ccw": true,
-      "span_deg": 5.1277,
-      "dir_err": 0.0
-     },
-     {
-      "type": "polyline",
-      "pts": [
-       [
-        -221.7676,
-        -8.3249
-       ],
-       [
-        -221.5411,
-        -8.1676
-       ],
-       [
-        -221.3239,
-        -8.0014
-       ],
-       [
-        -221.1162,
-        -7.8269
-       ],
-       [
-        -220.9189,
-        -7.6449
-       ],
-       [
-        -220.7254,
-        -7.4485
-       ],
-       [
-        -220.5412,
-        -7.2413
-       ],
-       [
-        -220.3686,
-        -7.0247
-       ],
-       [
-        -220.2374,
-        -6.841
-       ],
-       [
-        -220.0987,
-        -6.6231
-       ],
-       [
-        -219.9811,
-        -6.4123
-       ],
-       [
-        -219.8759,
-        -6.1944
-       ],
-       [
-        -219.7548,
-        -5.8874
-       ],
-       [
-        -219.6648,
-        -5.5836
-       ],
-       [
-        -219.6022,
-        -5.2704
-       ],
-       [
-        -219.5692,
-        -4.9487
-       ],
-       [
-        -219.5677,
-        -4.6312
-       ],
-       [
-        -219.598,
-        -4.3119
-       ],
-       [
-        -219.66,
-        -3.9983
-       ],
-       [
-        -219.7557,
-        -3.6856
-       ],
-       [
-        -219.8789,
-        -3.393
-       ],
-       [
-        -220.0586,
-        -3.0682
-       ],
-       [
-        -220.286,
-        -2.7511
-       ],
-       [
-        -220.5406,
-        -2.4705
-       ],
-       [
-        -220.8256,
-        -2.1879
-       ],
-       [
-        -221.1009,
-        -1.9171
-       ]
+       -221.8399,
+       1.5693
       ]
      },
      {
-      "type": "polyline",
-      "pts": [
-       [
-        -223.7989,
-        -10.0126
-       ],
-       [
-        -223.5559,
-        -9.7684
-       ],
-       [
-        -223.3262,
-        -9.5492
-       ],
-       [
-        -223.0741,
-        -9.321
-       ],
-       [
-        -222.8308,
-        -9.1126
-       ],
-       [
-        -222.4819,
-        -8.8329
-       ],
-       [
-        -222.1287,
-        -8.5713
-       ],
-       [
-        -221.7676,
-        -8.3249
-       ]
-      ]
-     },
-     {
-      "type": "arc",
-      "c": [
-       -218.6227,
-       -12.12
-      ],
-      "r": 5.5887,
+      "type": "line",
       "p0": [
-       -221.4247,
-       -16.9556
+       -226.667,
+       5.3337
       ],
       "p1": [
-       -223.7989,
-       -10.0126
-      ],
-      "pm": [
-       -223.9108,
-       -13.9283
-      ],
-      "ccw": false,
-      "span_deg": 82.0634,
-      "dir_err": 0.0
-     },
-     {
-      "type": "polyline",
-      "pts": [
-       [
-        -215.9162,
-        -16.0319
-       ],
-       [
-        -215.991,
-        -16.2471
-       ],
-       [
-        -216.0816,
-        -16.442
-       ],
-       [
-        -216.187,
-        -16.6176
-       ],
-       [
-        -216.3061,
-        -16.7751
-       ],
-       [
-        -216.4829,
-        -16.9588
-       ],
-       [
-        -216.6757,
-        -17.1144
-       ],
-       [
-        -216.8789,
-        -17.2442
-       ],
-       [
-        -217.2347,
-        -17.4134
-       ],
-       [
-        -217.6135,
-        -17.5364
-       ],
-       [
-        -217.996,
-        -17.6163
-       ],
-       [
-        -218.3907,
-        -17.6614
-       ],
-       [
-        -218.9159,
-        -17.6705
-       ],
-       [
-        -219.4394,
-        -17.6266
-       ],
-       [
-        -219.9564,
-        -17.5324
-       ],
-       [
-        -220.4611,
-        -17.3896
-       ],
-       [
-        -220.9516,
-        -17.1978
-       ],
-       [
-        -221.4247,
-        -16.9556
-       ]
+       -226.8668,
+       6.9482
       ]
      }
-    ]
+    ],
+    "layers": [
+     {
+      "y": -5.25,
+      "outward_normal_y": -1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 319.084,
+      "faces_at_this_y": 1,
+      "lowest_z_B": -17.6705,
+      "max_radius_from_pivot_mm": 23.8922,
+      "loops": [
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -218.6227,
+           -12.12
+          ],
+          "r": 2.9
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       },
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -215.8867,
+           6.0
+          ],
+          "r": 1.5
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       },
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "arc",
+          "c": [
+           -190.9867,
+           -23.4156
+          ],
+          "r": 26.0,
+          "p0": [
+           -204.2575,
+           -1.0575
+          ],
+          "p1": [
+           -215.9162,
+           -16.0319
+          ],
+          "pm": [
+           -211.5019,
+           -7.443
+          ],
+          "ccw": true,
+          "span_deg": 42.8098,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -206.8096,
+           3.2421
+          ],
+          "r": 5.0,
+          "p0": [
+           -206.6803,
+           8.2404
+          ],
+          "p1": [
+           -204.2575,
+           -1.0575
+          ],
+          "pm": [
+           -201.9712,
+           4.5028
+          ],
+          "ccw": false,
+          "span_deg": 147.826,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -206.6867,
+           7.9905
+          ],
+          "r": 0.25,
+          "p0": [
+           -206.6803,
+           8.2404
+          ],
+          "p1": [
+           -206.9367,
+           7.9838
+          ],
+          "pm": [
+           -206.8636,
+           8.1672
+          ],
+          "ccw": true,
+          "span_deg": 93.017,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -206.89,
+           6.241
+          ],
+          "p1": [
+           -206.9367,
+           7.9838
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -211.8882,
+           6.1071
+          ],
+          "p1": [
+           -206.89,
+           6.241
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -215.8867,
+           6.0
+          ],
+          "r": 4.0,
+          "p0": [
+           -219.4206,
+           7.874
+          ],
+          "p1": [
+           -211.8882,
+           6.1071
+          ],
+          "pm": [
+           -214.9733,
+           9.8943
+          ],
+          "ccw": false,
+          "span_deg": 150.5288,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -221.1875,
+           8.811
+          ],
+          "r": 2.0,
+          "p0": [
+           -221.482,
+           6.8328
+          ],
+          "p1": [
+           -219.4206,
+           7.874
+          ],
+          "pm": [
+           -220.2858,
+           7.0258
+          ],
+          "ccw": true,
+          "span_deg": 70.5288,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -221.482,
+           6.8328
+          ],
+          "p1": [
+           -226.2723,
+           7.5457
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.2723,
+           7.5457
+          ],
+          "p1": [
+           -226.8405,
+           7.1248
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.8405,
+           7.1248
+          ],
+          "p1": [
+           -226.8668,
+           6.9482
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.8668,
+           6.9482
+          ],
+          "p1": [
+           -226.667,
+           5.3337
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.667,
+           5.3337
+          ],
+          "p1": [
+           -221.8399,
+           1.5693
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -223.0697,
+           -0.0078
+          ],
+          "r": 2.0,
+          "p0": [
+           -221.0734,
+           -0.128
+          ],
+          "p1": [
+           -221.8399,
+           1.5693
+          ],
+          "pm": [
+           -221.247,
+           0.8153
+          ],
+          "ccw": true,
+          "span_deg": 55.4973,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -201.1095,
+           -1.3298
+          ],
+          "r": 20.0,
+          "p0": [
+           -221.0734,
+           -0.128
+          ],
+          "p1": [
+           -221.1009,
+           -1.9171
+          ],
+          "pm": [
+           -221.1071,
+           -1.0222
+          ],
+          "ccw": true,
+          "span_deg": 5.1277,
+          "dir_err": 0.0
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -221.7676,
+            -8.3249
+           ],
+           [
+            -221.5411,
+            -8.1676
+           ],
+           [
+            -221.3239,
+            -8.0014
+           ],
+           [
+            -221.1162,
+            -7.8269
+           ],
+           [
+            -220.9189,
+            -7.6449
+           ],
+           [
+            -220.7254,
+            -7.4485
+           ],
+           [
+            -220.5412,
+            -7.2413
+           ],
+           [
+            -220.3686,
+            -7.0247
+           ],
+           [
+            -220.2374,
+            -6.841
+           ],
+           [
+            -220.0987,
+            -6.6231
+           ],
+           [
+            -219.9811,
+            -6.4123
+           ],
+           [
+            -219.8759,
+            -6.1944
+           ],
+           [
+            -219.7548,
+            -5.8874
+           ],
+           [
+            -219.6648,
+            -5.5836
+           ],
+           [
+            -219.6022,
+            -5.2704
+           ],
+           [
+            -219.5692,
+            -4.9487
+           ],
+           [
+            -219.5677,
+            -4.6312
+           ],
+           [
+            -219.598,
+            -4.3119
+           ],
+           [
+            -219.66,
+            -3.9983
+           ],
+           [
+            -219.7557,
+            -3.6856
+           ],
+           [
+            -219.8789,
+            -3.393
+           ],
+           [
+            -220.0586,
+            -3.0682
+           ],
+           [
+            -220.286,
+            -2.7511
+           ],
+           [
+            -220.5406,
+            -2.4705
+           ],
+           [
+            -220.8256,
+            -2.1879
+           ],
+           [
+            -221.1009,
+            -1.9171
+           ]
+          ]
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -223.7989,
+            -10.0126
+           ],
+           [
+            -223.5559,
+            -9.7684
+           ],
+           [
+            -223.3262,
+            -9.5492
+           ],
+           [
+            -223.0741,
+            -9.321
+           ],
+           [
+            -222.8308,
+            -9.1126
+           ],
+           [
+            -222.4819,
+            -8.8329
+           ],
+           [
+            -222.1287,
+            -8.5713
+           ],
+           [
+            -221.7676,
+            -8.3249
+           ]
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -218.6227,
+           -12.12
+          ],
+          "r": 5.5887,
+          "p0": [
+           -221.4247,
+           -16.9556
+          ],
+          "p1": [
+           -223.7989,
+           -10.0126
+          ],
+          "pm": [
+           -223.9108,
+           -13.9283
+          ],
+          "ccw": false,
+          "span_deg": 82.0634,
+          "dir_err": 0.0
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -215.9162,
+            -16.0319
+           ],
+           [
+            -215.991,
+            -16.2471
+           ],
+           [
+            -216.0816,
+            -16.442
+           ],
+           [
+            -216.187,
+            -16.6176
+           ],
+           [
+            -216.3061,
+            -16.7751
+           ],
+           [
+            -216.4829,
+            -16.9588
+           ],
+           [
+            -216.6757,
+            -17.1144
+           ],
+           [
+            -216.8789,
+            -17.2442
+           ],
+           [
+            -217.2347,
+            -17.4134
+           ],
+           [
+            -217.6135,
+            -17.5364
+           ],
+           [
+            -217.996,
+            -17.6163
+           ],
+           [
+            -218.3907,
+            -17.6614
+           ],
+           [
+            -218.9159,
+            -17.6705
+           ],
+           [
+            -219.4394,
+            -17.6266
+           ],
+           [
+            -219.9564,
+            -17.5324
+           ],
+           [
+            -220.4611,
+            -17.3896
+           ],
+           [
+            -220.9516,
+            -17.1978
+           ],
+           [
+            -221.4247,
+            -16.9556
+           ]
+          ]
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 3,
+        "polygon_area_mm2": 352.568,
+        "max_joint_gap_mm": 0.0001
+       }
+      ]
+     },
+     {
+      "y": -3.75,
+      "outward_normal_y": -1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 106.369,
+      "faces_at_this_y": 1,
+      "lowest_z_B": -42.8951,
+      "max_radius_from_pivot_mm": 49.017,
+      "loops": [
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "arc",
+          "c": [
+           -218.5814,
+           -34.0865
+          ],
+          "r": 2.9,
+          "p0": [
+           -216.2804,
+           -35.8516
+          ],
+          "p1": [
+           -219.8353,
+           -31.4716
+          ],
+          "pm": [
+           -220.8331,
+           -35.9141
+          ],
+          "ccw": false,
+          "span_deg": 206.891,
+          "dir_err": 0.0
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -221.952,
+            -24.8809
+           ],
+           [
+            -221.9073,
+            -25.6283
+           ],
+           [
+            -221.8268,
+            -26.3413
+           ],
+           [
+            -221.6975,
+            -27.0522
+           ],
+           [
+            -221.5231,
+            -27.7519
+           ],
+           [
+            -221.3061,
+            -28.4433
+           ],
+           [
+            -221.0502,
+            -29.121
+           ],
+           [
+            -220.6952,
+            -29.9195
+           ],
+           [
+            -220.2954,
+            -30.6897
+           ],
+           [
+            -219.8542,
+            -31.4409
+           ],
+           [
+            -219.3779,
+            -32.1685
+           ],
+           [
+            -218.8725,
+            -32.8709
+           ]
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -218.6227,
+           -12.12
+          ],
+          "r": 13.1881,
+          "p0": [
+           -221.952,
+           -24.8809
+          ],
+          "p1": [
+           -229.8254,
+           -19.0788
+          ],
+          "pm": [
+           -226.4465,
+           -22.7367
+          ],
+          "ccw": false,
+          "span_deg": 43.5302,
+          "dir_err": 0.0
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -231.0886,
+            -23.2901
+           ],
+           [
+            -230.4579,
+            -21.1842
+           ],
+           [
+            -230.1442,
+            -20.1308
+           ],
+           [
+            -229.8254,
+            -19.0788
+           ]
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -190.2911,
+           -3.1453
+          ],
+          "r": 45.5,
+          "p0": [
+           -212.4316,
+           -42.8951
+          ],
+          "p1": [
+           -231.0886,
+           -23.2901
+          ],
+          "pm": [
+           -223.2515,
+           -34.5119
+          ],
+          "ccw": false,
+          "span_deg": 34.6033,
+          "dir_err": 0.0
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -212.0486,
+            -40.3092
+           ],
+           [
+            -211.945,
+            -40.4456
+           ],
+           [
+            -211.8473,
+            -40.5928
+           ],
+           [
+            -211.7573,
+            -40.7579
+           ],
+           [
+            -211.6491,
+            -41.043
+           ],
+           [
+            -211.6133,
+            -41.2061
+           ],
+           [
+            -211.5948,
+            -41.3824
+           ],
+           [
+            -211.5968,
+            -41.5694
+           ],
+           [
+            -211.6229,
+            -41.765
+           ],
+           [
+            -211.6774,
+            -41.9674
+           ],
+           [
+            -211.7625,
+            -42.1716
+           ],
+           [
+            -211.8798,
+            -42.372
+           ],
+           [
+            -212.0306,
+            -42.5634
+           ],
+           [
+            -212.215,
+            -42.7398
+           ],
+           [
+            -212.4316,
+            -42.8951
+           ]
+          ]
+         },
+         {
+          "type": "polyline",
+          "pts": [
+           [
+            -217.444,
+            -34.6051
+           ],
+           [
+            -216.5042,
+            -35.6193
+           ],
+           [
+            -215.5573,
+            -36.5869
+           ],
+           [
+            -214.6228,
+            -37.5216
+           ],
+           [
+            -213.8597,
+            -38.2933
+           ],
+           [
+            -213.1259,
+            -39.0652
+           ],
+           [
+            -212.51,
+            -39.7546
+           ],
+           [
+            -212.432,
+            -39.8457
+           ],
+           [
+            -212.3548,
+            -39.9367
+           ],
+           [
+            -212.2788,
+            -40.0275
+           ],
+           [
+            -212.2026,
+            -40.1196
+           ],
+           [
+            -212.1238,
+            -40.2161
+           ],
+           [
+            -212.0486,
+            -40.3092
+           ]
+          ]
+         }
+        ],
+        "unreliable_spline_edges": 2,
+        "spline_edges": 4,
+        "polygon_area_mm2": 106.363,
+        "max_joint_gap_mm": 1.7052
+       }
+      ]
+     },
+     {
+      "y": -2.25,
+      "outward_normal_y": -1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 18.873,
+      "faces_at_this_y": 1,
+      "lowest_z_B": -15.02,
+      "max_radius_from_pivot_mm": 21.2253,
+      "loops": [
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -218.6227,
+           -12.12
+          ],
+          "r": 1.55
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       },
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -218.6227,
+           -12.12
+          ],
+          "r": 2.9
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0,
+        "polygon_area_mm2": 26.416,
+        "max_joint_gap_mm": 0.0
+       }
+      ]
+     },
+     {
+      "y": -0.75,
+      "outward_normal_y": -1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 18.873,
+      "faces_at_this_y": 1,
+      "lowest_z_B": -36.9865,
+      "max_radius_from_pivot_mm": 43.0769,
+      "loops": [
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -218.5814,
+           -34.0865
+          ],
+          "r": 1.55
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       },
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -218.5814,
+           -34.0865
+          ],
+          "r": 2.9
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0,
+        "polygon_area_mm2": 26.416,
+        "max_joint_gap_mm": 0.0
+       }
+      ]
+     },
+     {
+      "y": 0.0,
+      "outward_normal_y": 1,
+      "face_area_mm2_net_of_holes_all_faces_at_this_y": 647.821,
+      "faces_at_this_y": 1,
+      "lowest_z_B": -42.9349,
+      "max_radius_from_pivot_mm": 49.0344,
+      "loops": [
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -218.5814,
+           -34.0865
+          ],
+          "r": 1.55
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       },
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -218.6227,
+           -12.12
+          ],
+          "r": 1.55
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       },
+       {
+        "outer": true,
+        "segments": [
+         {
+          "type": "line",
+          "p0": [
+           -226.8405,
+           7.1248
+          ],
+          "p1": [
+           -226.8668,
+           6.9482
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.8405,
+           7.1248
+          ],
+          "p1": [
+           -226.2723,
+           7.5457
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.2015,
+           7.5352
+          ],
+          "p1": [
+           -226.2723,
+           7.5457
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.3488,
+           6.5461
+          ],
+          "p1": [
+           -226.2015,
+           7.5352
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -222.1945,
+           5.9278
+          ],
+          "p1": [
+           -226.3488,
+           6.5461
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -222.1945,
+           5.9278
+          ],
+          "p1": [
+           -222.0473,
+           6.9169
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -221.482,
+           6.8328
+          ],
+          "p1": [
+           -222.0473,
+           6.9169
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -221.1875,
+           8.811
+          ],
+          "r": 2.0,
+          "p0": [
+           -221.482,
+           6.8328
+          ],
+          "p1": [
+           -219.4206,
+           7.874
+          ],
+          "pm": [
+           -220.2858,
+           7.0258
+          ],
+          "ccw": true,
+          "span_deg": 70.5288,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -215.8867,
+           6.0
+          ],
+          "r": 4.0,
+          "p0": [
+           -219.4206,
+           7.874
+          ],
+          "p1": [
+           -211.8882,
+           6.1071
+          ],
+          "pm": [
+           -214.9733,
+           9.8943
+          ],
+          "ccw": false,
+          "span_deg": 150.5288,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -211.8882,
+           6.1071
+          ],
+          "p1": [
+           -206.89,
+           6.241
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -206.89,
+           6.241
+          ],
+          "p1": [
+           -206.9367,
+           7.9838
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -206.6867,
+           7.9905
+          ],
+          "r": 0.25,
+          "p0": [
+           -206.6803,
+           8.2404
+          ],
+          "p1": [
+           -206.9367,
+           7.9838
+          ],
+          "pm": [
+           -206.8636,
+           8.1672
+          ],
+          "ccw": true,
+          "span_deg": 93.017,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -206.8096,
+           3.2421
+          ],
+          "r": 5.0,
+          "p0": [
+           -206.6803,
+           8.2404
+          ],
+          "p1": [
+           -204.2575,
+           -1.0575
+          ],
+          "pm": [
+           -201.9712,
+           4.5028
+          ],
+          "ccw": false,
+          "span_deg": 147.826,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -190.9867,
+           -23.4156
+          ],
+          "r": 26.0,
+          "p0": [
+           -204.2575,
+           -1.0575
+          ],
+          "p1": [
+           -211.2685,
+           -39.6836
+          ],
+          "pm": [
+           -216.5687,
+           -18.7722
+          ],
+          "ccw": true,
+          "span_deg": 98.0412,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -212.8287,
+           -40.9349
+          ],
+          "r": 2.0,
+          "p0": [
+           -211.2685,
+           -39.6836
+          ],
+          "p1": [
+           -213.8531,
+           -42.6526
+          ],
+          "pm": [
+           -211.3202,
+           -42.2481
+          ],
+          "ccw": false,
+          "span_deg": 159.5445,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -190.2911,
+           -3.1453
+          ],
+          "r": 46.0,
+          "p0": [
+           -213.8531,
+           -42.6526
+          ],
+          "p1": [
+           -232.8935,
+           -20.4956
+          ],
+          "pm": [
+           -225.179,
+           -33.1258
+          ],
+          "ccw": false,
+          "span_deg": 37.0292,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -232.8316,
+           -19.3739
+          ],
+          "p1": [
+           -232.8935,
+           -20.4956
+          ]
+         },
+         {
+          "type": "arc",
+          "c": [
+           -259.8873,
+           10.0879
+          ],
+          "r": 40.0,
+          "p0": [
+           -232.8316,
+           -19.3739
+          ],
+          "p1": [
+           -226.6966,
+           -12.2365
+          ],
+          "pm": [
+           -229.5534,
+           -15.9863
+          ],
+          "ccw": true,
+          "span_deg": 13.5126,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -224.2073,
+           -13.9109
+          ],
+          "r": 3.0,
+          "p0": [
+           -226.4336,
+           -11.9001
+          ],
+          "p1": [
+           -226.6966,
+           -12.2365
+          ],
+          "pm": [
+           -226.5711,
+           -12.0636
+          ],
+          "ccw": true,
+          "span_deg": 8.1626,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -211.5913,
+           -25.3054
+          ],
+          "r": 20.0,
+          "p0": [
+           -221.8414,
+           -8.1318
+          ],
+          "p1": [
+           -226.4336,
+           -11.9001
+          ],
+          "pm": [
+           -224.2782,
+           -9.8445
+          ],
+          "ccw": true,
+          "span_deg": 17.0813,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -223.1227,
+           -5.9851
+          ],
+          "r": 2.5,
+          "p0": [
+           -220.6767,
+           -5.4678
+          ],
+          "p1": [
+           -221.8414,
+           -8.1318
+          ],
+          "pm": [
+           -220.832,
+           -6.9865
+          ],
+          "ccw": false,
+          "span_deg": 71.1097,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -201.1095,
+           -1.3298
+          ],
+          "r": 20.0,
+          "p0": [
+           -221.0734,
+           -0.128
+          ],
+          "p1": [
+           -220.6767,
+           -5.4678
+          ],
+          "pm": [
+           -221.0546,
+           -2.8112
+          ],
+          "ccw": true,
+          "span_deg": 15.3858,
+          "dir_err": 0.0
+         },
+         {
+          "type": "arc",
+          "c": [
+           -223.0697,
+           -0.0078
+          ],
+          "r": 2.0,
+          "p0": [
+           -221.0734,
+           -0.128
+          ],
+          "p1": [
+           -221.8399,
+           1.5693
+          ],
+          "pm": [
+           -221.247,
+           0.8153
+          ],
+          "ccw": true,
+          "span_deg": 55.4973,
+          "dir_err": 0.0
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.667,
+           5.3337
+          ],
+          "p1": [
+           -221.8399,
+           1.5693
+          ]
+         },
+         {
+          "type": "line",
+          "p0": [
+           -226.667,
+           5.3337
+          ],
+          "p1": [
+           -226.8668,
+           6.9482
+          ]
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0,
+        "polygon_area_mm2": 669.989,
+        "max_joint_gap_mm": 0.0001
+       },
+       {
+        "outer": false,
+        "segments": [
+         {
+          "type": "circle",
+          "c": [
+           -215.8867,
+           6.0
+          ],
+          "r": 1.5
+         }
+        ],
+        "unreliable_spline_edges": 0,
+        "spline_edges": 0
+       }
+      ]
+     }
+    ],
+    "stack": {
+     "bands": [
+      {
+       "y_from": 0.0,
+       "y_to": -3.75,
+       "outline": "outer loop of the face at y 0 (the whole part, finger blade included)",
+       "lowest_z_B": -42.9349,
+       "max_radius_from_pivot_mm": 49.0344,
+       "outline_area_mm2": 669.989
+      },
+      {
+       "y_from": -3.75,
+       "y_to": -5.25,
+       "outline": "outer loop of the face at y -5.25 (upper lobe only)",
+       "lowest_z_B": -17.6705,
+       "max_radius_from_pivot_mm": 23.8922,
+       "outline_area_mm2": 352.568
+      }
+     ],
+     "source": "TriggerLeft: D1@Boss-Extrude1 = 5.25 (mid-plane y 0 to the outer face), D1@Cut-Extrude5 = 1.50 (blade lowered to |y| 3.75). TriggerRight is the mirrored TriggerLeft body (features Stock 'TriggerLeft1', Mirror1) with two counterbores D1@Sketch7 = 5.8 / D2@Sketch7 = 3.1",
+     "not_prismatic": "the blade is not a plain 3.75 mm slab. Its edges carry VarFillet1 (radii 0 to 5 mm), Fillet7 R20 and 0.5 mm chamfers, so the flat at |y| 3.75 is much smaller than the blade outline: flat 106.4 mm2 (exact face area), against outline at y 0 minus lobe outline = 317.4 mm2. The band outline above is the mid-plane (largest) section; the section narrows toward |y| 3.75. The rounded surfaces themselves are not in this file (the CAD-01 mesh has them).",
+     "provenance": "CAD (faces, feature dimensions); band limits derived from the two extrusion depths"
+    },
+    "edge_treatments": "as TriggerLeft (mirrored body); own features: counterbores only",
+    "counterbores": "annular faces at y -2.25 (about B(-218.6227, -12.12)) and y -0.75 (about B(-218.5814, -34.0865)): d5.8 screw-head counterbores over d3.1 holes; TriggerLeft has d2.5 tap-drill holes on the same axes (M3). The two halves are screwed together there."
    }
   }
  },
@@ -2899,6 +7327,12 @@
   ],
   "radius_from_nut_pivot_mm": 5.4653,
   "radius_from_sear_pivot_mm": 4.5927,
+  "y_overlap": {
+   "nut": "y -3.4 .. 3.4 (the 3 mm slot of the nut head does not reach this point)",
+   "sear": "y -5.25 .. 5.25",
+   "contact_width_mm": 6.8,
+   "edge_breaks_not_in_this_width": "nut Fillet1/Fillet4 R0.5, Fillet5 R1.5; sear Chamfer1 0.2 x 45 deg: which edges carry them was not read"
+  },
   "provenance": "derived from CAD outlines in the saved Load pose. Nut and sear are rotationally free in the CAD (CAD-01): this is the contact in the pose as saved, not a solved latched pose"
  },
  "trigger_finger": {
@@ -2906,45 +7340,174 @@
    -215.8867,
    6.0
   ],
+  "face": "TriggerLeft-1 / TriggerRight-1 mid-plane face y 0 (the blade exists for |y| <= 3.75; both halves together 7.5 mm wide at the flats, edges rounded by VarFillet1)",
+  "front_edge": {
+   "segment": {
+    "type": "arc",
+    "c": [
+     -190.9867,
+     -23.4156
+    ],
+    "r": 26.0,
+    "p0": [
+     -204.2575,
+     -1.0575
+    ],
+    "p1": [
+     -211.2685,
+     -39.6836
+    ],
+    "pm": [
+     -216.5687,
+     -18.7722
+    ],
+    "ccw": true,
+    "span_deg": 98.0412,
+    "dir_err": 0.0
+   },
+   "source": "arc of radius D2@Sketch1@TriggerLeft = 26.0",
+   "what": "the +x edge of the blade, concave toward +x: the edge a finger pulls rearward on",
+   "radius_from_pivot_range_mm": [
+    12.539,
+    45.916
+   ]
+  },
+  "back_edge": {
+   "segment": {
+    "type": "arc",
+    "c": [
+     -190.2911,
+     -3.1453
+    ],
+    "r": 46.0,
+    "p0": [
+     -213.8531,
+     -42.6526
+    ],
+    "p1": [
+     -232.8935,
+     -20.4956
+    ],
+    "pm": [
+     -225.179,
+     -33.1258
+    ],
+    "ccw": false,
+    "span_deg": 37.0292,
+    "dir_err": 0.0
+   },
+   "source": "arc of radius D3@Sketch1@TriggerLeft = 46.0"
+  },
+  "tip": {
+   "segment": {
+    "type": "arc",
+    "c": [
+     -212.8287,
+     -40.9349
+    ],
+    "r": 2.0,
+    "p0": [
+     -211.2685,
+     -39.6836
+    ],
+    "p1": [
+     -213.8531,
+     -42.6526
+    ],
+    "pm": [
+     -211.3202,
+     -42.2481
+    ],
+    "ccw": false,
+    "span_deg": 159.5445,
+    "dir_err": 0.0
+   },
+   "source": "R 2.0 arc joining the two edges"
+  },
   "lowest_point_B": [
-   -218.9143,
-   -17.6706
+   -212.8323,
+   -42.9349
   ],
-  "max_radius_below_pivot_mm": 23.6141,
-  "segments_below_pivot_minus_10": [
+  "max_radius_from_pivot_mm": 49.0344,
+  "along_the_front_edge": [
    {
-    "seg": {
-     "type": "arc",
-     "c": [
-      -218.6227,
-      -12.12
-     ],
-     "r": 5.5887,
-     "p0": [
-      -221.4247,
-      -16.9556
-     ],
-     "p1": [
-      -223.7989,
-      -10.0126
-     ],
-     "pm": [
-      -223.9108,
-      -13.9283
-     ],
-     "ccw": false,
-     "span_deg": 82.0634,
-     "dir_err": 0.0
-    },
-    "radius_range_mm": [
-     17.861,
-     23.614
-    ]
+    "point_B": [
+     -209.3418,
+     -5.0012
+    ],
+    "radius_from_pivot_mm": 12.801,
+    "moment_arm_of_a_force_normal_to_the_edge_mm": 3.131,
+    "moment_arm_of_a_force_along_x_mm": 11.001
+   },
+   {
+    "point_B": [
+     -213.2446,
+     -9.9773
+    ],
+    "radius_from_pivot_mm": 16.194,
+    "moment_arm_of_a_force_normal_to_the_edge_mm": 12.312,
+    "moment_arm_of_a_force_along_x_mm": 15.977
+   },
+   {
+    "point_B": [
+     -215.5898,
+     -15.0081
+    ],
+    "radius_from_pivot_mm": 21.01,
+    "moment_arm_of_a_force_normal_to_the_edge_mm": 19.783,
+    "moment_arm_of_a_force_along_x_mm": 21.008
+   },
+   {
+    "point_B": [
+     -216.7588,
+     -19.9807
+    ],
+    "radius_from_pivot_mm": 25.995,
+    "moment_arm_of_a_force_normal_to_the_edge_mm": 25.868,
+    "moment_arm_of_a_force_along_x_mm": 25.981
+   },
+   {
+    "point_B": [
+     -216.9399,
+     -24.9747
+    ],
+    "radius_from_pivot_mm": 30.993,
+    "moment_arm_of_a_force_normal_to_the_edge_mm": 30.856,
+    "moment_arm_of_a_force_along_x_mm": 30.975
+   },
+   {
+    "point_B": [
+     -216.1342,
+     -30.0189
+    ],
+    "radius_from_pivot_mm": 36.02,
+    "moment_arm_of_a_force_normal_to_the_edge_mm": 34.775,
+    "moment_arm_of_a_force_along_x_mm": 36.019
+   },
+   {
+    "point_B": [
+     -214.2595,
+     -35.0076
+    ],
+    "radius_from_pivot_mm": 41.04,
+    "moment_arm_of_a_force_normal_to_the_edge_mm": 37.432,
+    "moment_arm_of_a_force_along_x_mm": 41.008
+   },
+   {
+    "point_B": [
+     -211.8133,
+     -38.98
+    ],
+    "radius_from_pivot_mm": 45.164,
+    "moment_arm_of_a_force_normal_to_the_edge_mm": 38.469,
+    "moment_arm_of_a_force_along_x_mm": 44.98
    }
   ],
+  "finger_pad_radius_mm": null,
   "status": "partial",
-  "note": "the CAD has no feature named as finger pad; the trigger outline below the pivot is listed with each segment's radius range from the pivot. Which segment the finger bears on is a TRIG decision. Trigger v3.1 (CAD-05) will replace this part.",
-  "provenance": "derived from CAD outline"
+  "note": "the CAD has no feature that marks a finger pad, so no single pad radius is read. The front edge of the blade is given with, at eight heights, the distance from the pivot and the two moment arms a pull would have there. Where the finger sits on that edge is an assumption for TRIG to state (assumed), not a CAD value. Trigger v3.1 (CAD-05) will replace this part.",
+  "correction": "the first issue gave lowest point (-218.91, -17.67) and max radius 23.61: those were the upper lobe (face y +-5.25), not the blade. A pull computed over 23.6 mm overstates the finger force by 1.7 to 1.9 if the finger sits 40 to 46 mm from the pivot.",
+  "provenance": "derived from CAD outline (face y 0)"
  },
  "string_seat": {
   "handoff_value_C": [
@@ -4179,6 +8742,16 @@
    "detail": "[(14.9, (-15.2097, -0.0)), (19.166, (-15.2097, -0.0))]"
   },
   {
+   "check": "rear_path_derived_vs_drawn",
+   "pass": true,
+   "detail": "{'p0_B': [-183.5197, 12.5, 6.0], 'p1_B': [-19.1797, 12.5, 6.0]}"
+  },
+  {
+   "check": "front_path_derived_vs_drawn",
+   "pass": true,
+   "detail": "{'p0_B': [-163.5197, 12.5, 17.0], 'p1_B': [-15.2097, 12.5, 17.0]} {'p0_B': [-15.2097, 12.5, 17.0], 'p1_B': [1.2853, 12.5, -4.1127], 'c_B': [-15.2097, 12.5, 0.0], 'r': 17.0}"
+  },
+  {
    "check": "rear_path_matches_handoff",
    "pass": true,
    "detail": "-183.5197 -19.1797"
@@ -4187,6 +8760,11 @@
    "check": "front_arc_R17",
    "pass": true,
    "detail": "17.0"
+  },
+  {
+   "check": "sim_nut_is_not_NutV2_outline",
+   "pass": true,
+   "detail": "sim flank R 6.7497 vs CAD 5.4652"
   },
   {
    "check": "closed_loop_NutV2-1_y3.4",
@@ -4209,6 +8787,16 @@
    "detail": "spline edges with loose ends"
   },
   {
+   "check": "closed_loop_TriggerLeft-1_y0.0",
+   "pass": true,
+   "detail": "spline edges with loose ends"
+  },
+  {
+   "check": "closed_loop_TriggerRight-1_y0.0",
+   "pass": true,
+   "detail": "spline edges with loose ends"
+  },
+  {
    "check": "closed_loop_PlateSliderV3-4_y10.0",
    "pass": true,
    "detail": "spline edges with loose ends"
@@ -4217,6 +8805,61 @@
    "check": "closed_loop_ArmSpacer-1_y4.5",
    "pass": true,
    "detail": "spline edges with loose ends"
+  },
+  {
+   "check": "outward_normal_sign_NutV2-1",
+   "pass": true,
+   "detail": "y -3.4..3.4"
+  },
+  {
+   "check": "face_areas_matched_NutV2-1",
+   "pass": true,
+   "detail": "[(-3.4, 1), (-1.5, 1), (1.5, 1), (3.4, 1)]"
+  },
+  {
+   "check": "outward_normal_sign_Sear-1",
+   "pass": true,
+   "detail": "y -5.25..5.25"
+  },
+  {
+   "check": "face_areas_matched_Sear-1",
+   "pass": true,
+   "detail": "[(-5.25, 1), (5.25, 1)]"
+  },
+  {
+   "check": "outward_normal_sign_TriggerLeft-1",
+   "pass": true,
+   "detail": "y 0.0..5.25"
+  },
+  {
+   "check": "face_areas_matched_TriggerLeft-1",
+   "pass": true,
+   "detail": "[(0.0, 1), (3.75, 1), (5.25, 1)]"
+  },
+  {
+   "check": "outward_normal_sign_TriggerRight-1",
+   "pass": true,
+   "detail": "y -5.25..0.0"
+  },
+  {
+   "check": "face_areas_matched_TriggerRight-1",
+   "pass": true,
+   "detail": "[(-5.25, 1), (-3.75, 1), (-2.25, 1), (-0.75, 1), (0.0, 1)]"
+  },
+  {
+   "check": "trigger_blade_below_lobe",
+   "pass": true,
+   "detail": "-42.9349 / -17.6706"
+  },
+  {
+   "check": "trigger_halves_mirror",
+   "pass": true,
+   "detail": "y 0 faces of both halves"
+  },
+  {
+   "check": "finger_front_edge_R26_reaches_blade",
+   "pass": true,
+   "detail": "[12.539, 45.916] max 49.0344"
   },
   {
    "check": "fd_rear_pin_on_rear_path",

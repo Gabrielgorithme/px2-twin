@@ -5,7 +5,13 @@
 Inputs: data/cad_exports/2026-12-01_CAD-02_raw/*.json (read-only SolidWorks reads of PX2.SLDASM,
 Load opened read-only; Preload switched once and discarded) and data/cad_exports/2026-11-30_v1/
 transforms.json + meshes (CAD-01 pack, same saved CAD: Load pose identical to CAD-00 within 5e-6).
-Deterministic. Frame B, mm, deg. No SolidWorks needed.
+Every input is a committed file under data/ (no file outside the repository is read; a missing
+input stops the build with an error). Deterministic. Frame B, mm, deg. No SolidWorks needed.
+
+Rework after audit CAD-02.1 (2026-12-01): raw_*_v2.json are second reads of the same saved CAD
+(string sketches through ISketch.GetLines2/GetArcs2, cable posts, limb dimensions, materials,
+all component transforms, latch part features and faces). handoff_*.json are copies of two
+files of Handoff_2026-11-29/data used only for comparisons.
 
 Provenance vocabulary (same as the CAD-01 pack): geometry "CAD" (nominal design geometry read
 from the model, nothing measured); "derived" (computed here from CAD geometry, method stated);
@@ -52,6 +58,16 @@ PREB = load("raw_preload_bodies.json")
 STRB = load("raw_string_bodies.json")
 DIMS = load("raw_dims.json")
 TR = json.load(open(PACK / "transforms.json", encoding="utf-8"))
+SK2 = load("raw_string_sketches_v2.json")
+SDIM = load("raw_string_dims_v2.json")
+MISC = load("raw_misc_v2.json")
+POSP = load("raw_positions_paths_v2.json")
+LATF = load("raw_latch_features_v2.json")
+CARD = load("raw_limb_material_card.json")
+NUTV = load("raw_nut_vertices_v2.json")
+HO_LATCH = load("handoff_latch_config_new_carriage_nut_frame.json")
+HO_STR = load("handoff_px2_strings_load.json")
+CAD00 = json.load(open(ROOT / "data/cad_snapshots/2026-11-30_CAD-00_positions.json", encoding="utf-8"))
 
 
 def ycyl(comp, d, near=None, tol=0.01):
@@ -244,8 +260,45 @@ pin_paths = {
                       "sweep_deg": round(math.degrees(math.atan2(17.0 - c0[1], 0) - math.atan2(F[1] - c0[1], F[0] - c0[0])), 4)},
               "source": "OutPlateV2 front slot rear cap d4.2; MidPlateV2 inner wall R14.9 centre; stow front pin = path end (FrontPin_PathMate on SketchPinPaths)"},
     "closer_rod_rear_extension_MidPlate_x_from": round(slot_ends["front_slot_rear_end_MidPlate"][0] + 1.45, 4),
-    "mates": "A. Slider FrontPin_PathMate and RearPin_PathMate (2x2 Oblong Slider-1/-2 on SliderBody_OutPlateV2-1 path sketch), RearPin_TravelLimit (limit distance, current 164.342 mm, limits not read)",
+    "mates": "A. Slider FrontPin_PathMate and RearPin_PathMate (2x2 Oblong Slider-1/-2 on SliderBody_OutPlateV2-1 path sketch), RearPin_TravelLimit (limit distance)",
 }
+# the paths as drawn: OutPlateV2 sketches PinPaths-SliderBody_SlotMaster and PinPathsLocal (rework: read, not only derived)
+_ppT = POSP["pin_path_sketches"]["T"]
+
+
+def _pp_B(q):
+    """OutPlateV2 part point (mm) -> B (x, y, z) with the component transform (row vector)."""
+    return [round(sum(q[i] * _ppT[3 * i + j] for i in range(3)) + _ppT[9 + j] * 1000, 4) for j in range(3)]
+
+
+path_sketches = {}
+for _n, _sk in POSP["pin_path_sketches"]["part_frame_mm"].items():
+    path_sketches[_n] = {"lines": [{"p0_B": _pp_B(l["p0"]), "p1_B": _pp_B(l["p1"])} for l in _sk["lines"]],
+                         "arcs": [{"p0_B": _pp_B(a["p0"]), "p1_B": _pp_B(a["p1"]), "c_B": _pp_B(a["c"]),
+                                   "r": round(math.dist(a["c"], a["p0"]), 4)} for a in _sk["arcs"]]}
+pin_paths["as_drawn"] = {
+    "provenance": "CAD: sketch lines and arcs of SliderBody_OutPlateV2-1 (ISketch.GetLines2/GetArcs2), mapped to B with the component transform; B = (x, y, z), the sketches lie in the plate plane",
+    "sketches": path_sketches,
+    "note": "PinPaths-SliderBody_SlotMaster is the master; PinPathsLocal is a second sketch of the same paths (which of the two the path mates reference was not read). Its rear line runs 1.000 mm further forward than the master (to x -18.1797 instead of -19.1797); the travel limit below uses that extra millimetre.",
+}
+_tl = POSP["slider_mates"]["RearPin_TravelLimit"]
+pin_paths["rear_pin_travel_limit"] = {
+    "source": "A. Slider mate RearPin_TravelLimit (limit distance): D1 = current value, IMate2.MaximumVariation / MinimumVariation",
+    "current_mm": _tl["dimension"][1], "max_variation_mm": _tl["MaximumVariation_mm"], "min_variation_mm": _tl["MinimumVariation_mm"],
+    "range_mm": [round(_tl["dimension"][1] + _tl["MinimumVariation_mm"], 4), round(_tl["dimension"][1] + _tl["MaximumVariation_mm"], 4)],
+    "reading": "distance of the rear pin from the rear end of its path: 0 at x -183.5197, 164.342 at the saved stow pose, upper limit 165.340 = the PinPathsLocal line length (217.707 - 52.367)",
+    "provenance": "CAD",
+}
+_m = path_sketches["PinPaths-SliderBody_SlotMaster"]
+_rear = [l for l in _m["lines"] if abs(l["p0_B"][2] - 6.0) < 1e-3][0]
+_front = [l for l in _m["lines"] if abs(l["p0_B"][2] - 17.0) < 1e-3][0]
+_arc = _m["arcs"][0]
+CHECKS += [
+    check("rear_path_derived_vs_drawn", abs(min(_rear["p0_B"][0], _rear["p1_B"][0]) - pin_paths["rear"]["x_from"]) < 1e-3
+          and abs(max(_rear["p0_B"][0], _rear["p1_B"][0]) - pin_paths["rear"]["x_to"]) < 1e-3, f'{_rear}'),
+    check("front_path_derived_vs_drawn", abs(min(_front["p0_B"][0], _front["p1_B"][0]) - pin_paths["front"]["straight"]["x_from"]) < 1e-3
+          and math.dist((_arc["c_B"][0], _arc["c_B"][2]), c0) < 1e-3 and abs(_arc["r"] - 17.0) < 1e-3, f'{_front} {_arc}'),
+]
 slots = {
     "provenance": "CAD: inner loops of SliderBody_MidPlateV2-1 side faces (true lines/arcs, B x,z) and slot end-cap cylinders",
     "slot_width_mm": 4.2,
@@ -261,75 +314,289 @@ CHECKS.append(check("front_arc_R17", abs(pin_paths["front"]["arc"]["r"] - 17.0) 
 NUT = "A. Slider-1/NutV2-1"
 nutp = one(NUT, 3.0, (-185.99, 16.0))
 nut_outline = outer_loop(NUT, 3.4)
-sim_nut = None
-try:
-    sim_nut = json.load(open(Path.home() / "OneDrive/PX2/Handoff_2026-11-29/data/latch_config_new_carriage_nut_frame.json"))["nut"]["poly"]
-except OSError:
-    pass
-nut_cmp = None
-if sim_nut:
-    pts = loop_pts(nut_outline)
-    res = {}
-    for dz in (0.0, 1.0):
-        cad = [(-185.99 - p[0], p[1] - 17.0 + dz) for p in pts]
-        dd = [min(math.dist(q, c) for c in cad) for q in sim_nut]
-        res[f"cad_outline_shifted_up_{dz}mm"] = {"sim_to_cad_mean_mm": round(sum(dd) / len(dd), 3), "sim_to_cad_max_mm": round(max(dd), 3)}
-    nut_cmp = res
+sim_nut = HO_LATCH["nut"]["poly"]
+
+
+def circle_fit(pts):
+    """Algebraic least-squares circle through pts (x, z): returns centre, radius, max residual."""
+    n = len(pts)
+    sx = sum(q[0] for q in pts); sz = sum(q[1] for q in pts)
+    sxx = sum(q[0] ** 2 for q in pts); szz = sum(q[1] ** 2 for q in pts); sxz = sum(q[0] * q[1] for q in pts)
+    b = [sum((q[0] ** 2 + q[1] ** 2) * q[0] for q in pts), sum((q[0] ** 2 + q[1] ** 2) * q[1] for q in pts), sum(q[0] ** 2 + q[1] ** 2 for q in pts)]
+    A = [[2 * sxx, 2 * sxz, sx], [2 * sxz, 2 * szz, sz], [2 * sx, 2 * sz, n]]
+
+    def det(M):
+        return (M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
+                + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]))
+
+    D = det(A)
+    sol = []
+    for k in range(3):
+        M = [row[:] for row in A]
+        for i in range(3):
+            M[i][k] = b[i]
+        sol.append(det(M) / D)
+    c = (sol[0], sol[1]); r = math.sqrt(sol[2] + c[0] ** 2 + c[1] ** 2)
+    return c, r, max(abs(math.dist(q, c) - r) for q in pts)
+
+
+def pt_line(q, a, b):
+    d = (b[0] - a[0], b[1] - a[1])
+    return abs(d[0] * (q[1] - a[1]) - d[1] * (q[0] - a[0])) / math.hypot(*d)
+
+
+def to_N(q):
+    """B (x, z) -> nut frame N of the handoff latch config (x rearward, origin B(-185.99, 17.0))."""
+    return (-185.99 - q[0], q[1] - 17.0)
+
+
+pts = loop_pts(nut_outline)
+nut_cmp = {}
+for dz in (0.0, 1.0):
+    cad = [(-185.99 - q[0], q[1] - 17.0 + dz) for q in pts]
+    dd = [min(math.dist(q, c) for c in cad) for q in sim_nut]
+    nut_cmp[f"cad_outline_shifted_up_{dz}mm"] = {"sim_to_cad_mean_mm": round(sum(dd) / len(dd), 3), "sim_to_cad_max_mm": round(max(dd), 3)}
+_sc, _sr, _sres = circle_fit([tuple(q) for q in sim_nut[6:31]])
+_cad_arc = [sg for sg in nut_outline if sg["type"] == "arc" and sg["r"] > 4.9 and math.dist(sg["c"], nutp) < 0.01][0]
+_cad_shelf = [sg for sg in nut_outline if sg["type"] == "line" and abs(sg["p0"][1] - 16.93) < 0.02][0]
+nut_shape = {
+    "simulator_lower_flank": {"points": "nut.poly[6..30]", "circle_centre_N": r4(_sc), "r": round(_sr, 4), "max_residual_mm": round(_sres, 4)},
+    "cad_lower_flank": {"segment": "NutV2-1 outer loop arc", "centre_N": r4(to_N(_cad_arc["c"])), "r": _cad_arc["r"], "span_deg": _cad_arc["span_deg"]},
+    "simulator_pivot_to_its_shelf_line_mm": round(pt_line((0.0, 0.0), sim_nut[30], sim_nut[31]), 4),
+    "cad_bore_to_cad_shelf_line_mm": round(pt_line(nutp, _cad_shelf["p0"], _cad_shelf["p1"]), 4),
+    "cad_shelf_line_B": {"p0": _cad_shelf["p0"], "p1": _cad_shelf["p1"]},
+}
+CHECKS.append(check("sim_nut_is_not_NutV2_outline", abs(_sr - _cad_arc["r"]) > 1.0, f"sim flank R {_sr:.4f} vs CAD {_cad_arc['r']}"))
 nut_pivot = {
     "value_B": nutp,
     "source": "NutV2-1 d3.0 bore; the M3x35-23-1 screw and the d3.0 holes of SliderBody_MidPlateV2-1, MirrorSliderBody_MidPlateV2-2, SliderBody_OutPlateV2-1 and both SliderBody_MidPlate2 are coaxial with it",
     "provenance": "CAD",
     "discrepancy_1mm": {
         "status": "explained",
-        "cad": "z 16.0 (N(0, -1.0))",
-        "simulator": "the latch simulator (Handoff data/latch_config_*_nut_frame.json) pivots the nut at N(0,0) = B z 17.0",
-        "finding": "the simulator's nut polygon sits where the CAD nut is: in N, its points lie on average 0.25 mm (max 0.61) from the CAD outline at the CAD position, and 0.50 (max 1.53) if the CAD outline is moved up 1 mm to put its bore at N(0,0). So the outline was taken at the right place and only the pivot point was set to the N-frame origin instead of the bore. The sear and trigger pivots convert exactly, so the frame itself is right.",
-        "resolution": "use the CAD bore B(-185.99, 16.00) = N(0, -1.0) as the nut pivot. The 17.0 value is a simulator configuration error, not a CAD error. Latch results computed about N(0,0) rotate the right outline about the wrong point.",
+        "cad": "z 16.0 (N(0, -1.0)): bore, screw and five plate holes",
+        "simulator": "the latch simulator (Handoff_2026-11-29/data/latch_config_new_carriage_nut_frame.json, copied to the raw folder) pivots the nut at N(0,0) = B z 17.0",
+        "finding": "the simulator's nut polygon is NOT the CAD NutV2 outline. It is a different nut shape: its lower flank is an exact arc R 6.750 about N(-1.249, -0.028), where NutV2 has R 5.4652 about its bore N(-0.003, -1.000). The mean outline distance (0.25 mm as placed, 0.52 mm with the CAD outline moved up 1 mm) does not tell 'same outline, wrong pivot' from 'older nut' and is kept only as a number. What holds: in the simulator the pivot lies on the sear-shelf line (0.002 mm off it); in the CAD the bore is 1.000 mm below the shelf line; both shelves are at z about 17 in B. So the simulator and the CAD agree on the shelf height and differ on the nut: the simulator nut turns about a point on its shelf line, NutV2 turns about a bore 1 mm below it.",
+        "resolution": "the CAD value stands: nut pivot B(-185.9867, 16.00) = N(0, -1.0). The 17.0 belongs to a simulator nut that is not NutV2 (outline up to 0.6 mm away, pivot 1 mm away). A latch result computed with that polygon is not a result for NutV2: the outline must be replaced by latch_polygons.parts.NutV2-1 together with the pivot, not the pivot alone.",
         "comparison": nut_cmp,
+        "shape_comparison": nut_shape,
+        "correction": "the first issue of this snapshot (commit 6c13c72) said the simulator outline 'sits where the CAD nut is' and that only the pivot was wrong. Audit CAD-02.1 finding 5 showed that is not supported; this text replaces it.",
     },
 }
 
 # ------------------------------------------------------------------ latch polygons
-for _c, _y in [(NUT, 3.4), ("A. Slider-1/Sear-1", 5.25), ("A. Slider-1/TriggerLeft-1", 5.25), ("A. Slider-1/TriggerRight-1", -5.25), ("A. Slider-1/PlateSliderV3-4", 10.0), ("A. Arm-1/ArmSpacer-1", 4.5)]:
+SEAR, TRL, TRR = "A. Slider-1/Sear-1", "A. Slider-1/TriggerLeft-1", "A. Slider-1/TriggerRight-1"
+for _c, _y in [(NUT, 3.4), (SEAR, 5.25), (TRL, 5.25), (TRR, -5.25), (TRL, 0.0), (TRR, 0.0),
+               ("A. Slider-1/PlateSliderV3-4", 10.0), ("A. Arm-1/ArmSpacer-1", 4.5)]:
     CHECKS.append(check(f"closed_loop_{_c.split('/')[-1]}_y{_y}", not bad_polylines(outer_loop(_c, _y)), "spline edges with loose ends"))
-latch = {"provenance": "CAD: outer loop of one y-face per part, true lines and arcs in B (x, z); arcs carry c, r, p0, p1, pm, ccw, span_deg",
-         "parts": {}}
-for comp, y, role in [(NUT, 3.4, "nut, face at y +3.4 (boss 6.8, MidPlane)"),
-                      ("A. Slider-1/Sear-1", 5.25, "sear, face at y +5.25"),
-                      ("A. Slider-1/TriggerLeft-1", 5.25, "trigger left half, outer face y +5.25"),
-                      ("A. Slider-1/TriggerRight-1", -5.25, "trigger right half, outer face y -5.25")]:
-    latch["parts"][comp.split("/")[-1]] = {"role": role, "face_y": y, "y_levels": ylevels(comp), "outer_loop": outer_loop(comp, y)}
+
+
+def chain(segs, n=200):
+    """Order the segments of a loop head to tail and return the sampled closed polygon and its largest joint gap."""
+    rem = [sample(sg, n) for sg in segs]
+    out = list(rem.pop(0))
+    gap = 0.0
+    while rem:
+        e = out[-1]
+        d, i, rev = min((math.dist(e, (q[-1] if r else q[0])), i, r) for i, q in enumerate(rem) for r in (0, 1))
+        q = rem.pop(i)
+        q = q[::-1] if rev else q
+        gap = max(gap, d)
+        out += list(q[1:]) if d < 1e-2 else list(q)
+    return out, max(gap, math.dist(out[0], out[-1]) if len(segs) > 1 else 0.0)
+
+
+def poly_area(pts):
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))) / 2
+
+
+def inside(q, pts):
+    c = False
+    for a, b in zip(pts, pts[1:] + pts[:1]):
+        if (a[1] > q[1]) != (b[1] > q[1]) and q[0] < a[0] + (q[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1]):
+            c = not c
+    return c
+
+
+def sw_face_area(comp, y, outward):
+    """Exact area (SolidWorks IFace2.GetArea, net of holes) of the planar faces of comp at level y.
+
+    The raw face boxes are in the part frame: both box corners are mapped to B with the component transform."""
+    T = LATF[comp]["T"]
+    tot, n = 0.0, 0
+    for f in LATF[comp]["faces"]:
+        nv = f.get("plane_normal_world")
+        if not nv or abs(abs(nv[1]) - 1) > 1e-4:
+            continue
+        b = f["box_world_mm"]
+        ys = [sum(c[i] * T[3 * i + 1] for i in range(3)) + T[10] * 1000 for c in (b[0:3], b[3:6])]
+        if all(abs(v - y) < 6e-3 for v in ys):
+            tot += f["area_mm2"]; n += 1
+    return round(tot, 3), n
+
+
+def edge_treatments(comp):
+    seen, out = set(), []
+    for name, val, ftype in LATF[comp]["dimensions"]:
+        if ftype in ("Fillet", "Chamfer", "VarFillet") and name not in seen:
+            seen.add(name)
+            is_angle = ftype == "Chamfer" and name.startswith("D2@")
+            out.append({"dimension": name, "value": round(math.degrees(val / 1000), 3) if is_angle else val, "unit": "deg" if is_angle else "mm"})
+    return out
+
+
+def layer_list(comp, pivot):
+    """Every planar face normal to y of a latch part: level, outward normal, exact area, loops (true lines/arcs; splines as polylines)."""
+    rows = []
+    for f in faces(comp):
+        outward = -f["ny"]  # raw 'ny' is the surface normal pointing into the material: checked below on the outermost faces
+        loops = []
+        zmin = rmax = None
+        for lp in f["loops"]:
+            ent = {"outer": lp["outer"], "segments": lp["segments"], "unreliable_spline_edges": len(bad_polylines(lp["segments"])),
+                   "spline_edges": sum(1 for sg in lp["segments"] if sg["type"] == "polyline")}
+            if lp["outer"]:
+                pts, gap = chain(lp["segments"])
+                ent["polygon_area_mm2"] = round(poly_area(pts), 3)
+                ent["max_joint_gap_mm"] = round(gap, 4)
+                zmin = round(min(q[1] for q in pts), 4)
+                rmax = round(max(math.dist(q, pivot) for q in pts), 4)
+            loops.append(ent)
+        area, nf = sw_face_area(comp, f["y"], outward)
+        rows.append({"y": f["y"] + 0.0, "outward_normal_y": outward, "face_area_mm2_net_of_holes_all_faces_at_this_y": area, "faces_at_this_y": nf,
+                     "lowest_z_B": zmin, "max_radius_from_pivot_mm": rmax, "loops": loops})
+    rows.sort(key=lambda r: (r["y"], r["outward_normal_y"]))
+    return rows
+
+
+spv = one(SEAR, 3.0, (-195.09, 14.31))
+tpv = one(TRL, 3.0, (-215.89, 6.0))
+_layers = {NUT: layer_list(NUT, nutp), SEAR: layer_list(SEAR, spv), TRL: layer_list(TRL, tpv), TRR: layer_list(TRR, tpv)}
+for _c, _lvs in _layers.items():
+    ymax = max(r["y"] for r in _lvs); ymin = min(r["y"] for r in _lvs)
+    CHECKS.append(check(f"outward_normal_sign_{_c.split('/')[-1]}",
+                        all(r["outward_normal_y"] > 0 for r in _lvs if r["y"] == ymax and ymax > 0.1) and
+                        all(r["outward_normal_y"] < 0 for r in _lvs if r["y"] == ymin and ymin < -0.1), f"y {ymin}..{ymax}"))
+    CHECKS.append(check(f"face_areas_matched_{_c.split('/')[-1]}", all(r["faces_at_this_y"] >= 1 for r in _lvs),
+                        str([(r["y"], r["faces_at_this_y"]) for r in _lvs])))
+
+
+def _lv(comp, y):
+    return [r for r in _layers[comp] if abs(r["y"] - y) < 1e-3][0]
+
+
+def _fd(comp, name):
+    return [v for n, v, _ in LATF[comp]["dimensions"] if n.startswith(name + "@")][0]
+
+
+def trigger_stack(comp, sgn):
+    a0, a375, a525 = _lv(comp, 0.0), _lv(comp, sgn * 3.75), _lv(comp, sgn * 5.25)
+    g0 = [l for l in a0["loops"] if l["outer"]][0]["polygon_area_mm2"]
+    g525 = [l for l in a525["loops"] if l["outer"]][0]["polygon_area_mm2"]
+    return {
+        "bands": [
+            {"y_from": 0.0, "y_to": sgn * 3.75, "outline": "outer loop of the face at y 0 (the whole part, finger blade included)",
+             "lowest_z_B": a0["lowest_z_B"], "max_radius_from_pivot_mm": a0["max_radius_from_pivot_mm"], "outline_area_mm2": g0},
+            {"y_from": sgn * 3.75, "y_to": sgn * 5.25, "outline": f"outer loop of the face at y {sgn * 5.25:+.2f} (upper lobe only)",
+             "lowest_z_B": a525["lowest_z_B"], "max_radius_from_pivot_mm": a525["max_radius_from_pivot_mm"], "outline_area_mm2": g525},
+        ],
+        "source": "TriggerLeft: D1@Boss-Extrude1 = %.2f (mid-plane y 0 to the outer face), D1@Cut-Extrude5 = %.2f (blade lowered to |y| 3.75). TriggerRight is the mirrored TriggerLeft body (features Stock 'TriggerLeft1', Mirror1) with two counterbores D1@Sketch7 = 5.8 / D2@Sketch7 = 3.1"
+                  % (_fd(TRL, "D1@Boss-Extrude1"), _fd(TRL, "D1@Cut-Extrude5")),
+        "not_prismatic": "the blade is not a plain 3.75 mm slab. Its edges carry VarFillet1 (radii 0 to 5 mm), Fillet7 R20 and 0.5 mm chamfers, so the flat at |y| 3.75 is much smaller than the blade outline: flat %.1f mm2 (exact face area), against outline at y 0 minus lobe outline = %.1f mm2. The band outline above is the mid-plane (largest) section; the section narrows toward |y| 3.75. The rounded surfaces themselves are not in this file (the CAD-01 mesh has them)."
+                         % (a375["face_area_mm2_net_of_holes_all_faces_at_this_y"], g0 - g525),
+        "provenance": "CAD (faces, feature dimensions); band limits derived from the two extrusion depths",
+    }
+
+
+latch = {
+    "provenance": "CAD: every planar face normal to y of each latch part, with its y level, outward normal, exact area and loops as true lines and arcs in B (x, z); arcs carry c, r, p0, p1, pm, ccw, span_deg. Spline edges (fillet run-outs) are polylines from the API tessellation and are counted per loop",
+    "how_to_use": "these parts are 2.5D stacks, not single outlines. Use `stack` for the y band each outline is valid in. `outer_loop` (kept from the first issue) is now the outline of the largest section: for the trigger halves it is the mid-plane face y 0, NOT the outer face.",
+    "correction": "the first issue (commit 6c13c72) gave the trigger halves by their outer face y +-5.25 only. That face is the upper lobe and stops at z -17.67; the finger blade reaches z -42.94 (audit CAD-02.1 finding 1).",
+    "parts": {},
+}
+latch["parts"]["NutV2-1"] = {
+    "role": "nut", "pivot_B": nutp, "face_y": 3.4, "y_levels": ylevels(NUT), "outer_loop": outer_loop(NUT, 3.4),
+    "layers": _layers[NUT],
+    "stack": {"bands": [{"y_from": -3.4, "y_to": 3.4, "outline": "outer loop of the faces at y +-3.4"},
+                        {"y_from": -1.5, "y_to": 1.5, "outline": "REMOVED region: outer loop of the faces at y +-1.5 (a 3.0 mm wide slot through the nut head; these faces look inward)"}],
+              "source": "D1@Boss-Extrude1@NutV2 = %.1f (mid-plane), Cut-Extrude1 with D1@Sketch2 = %.1f, D2@Sketch2 = %.3f" % (_fd(NUT, "D1@Boss-Extrude1"), _fd(NUT, "D1@Sketch2"), _fd(NUT, "D2@Sketch2")),
+              "provenance": "CAD"},
+    "edge_treatments": edge_treatments(NUT),
+}
+latch["parts"]["Sear-1"] = {
+    "role": "sear", "pivot_B": spv, "face_y": 5.25, "y_levels": ylevels(SEAR), "outer_loop": outer_loop(SEAR, 5.25),
+    "layers": _layers[SEAR],
+    "stack": {"bands": [{"y_from": -5.25, "y_to": 5.25, "outline": "outer loop of the faces at y +-5.25"}],
+              "source": "D1@Boss-Extrude1@Sear = %.1f (mid-plane)" % _fd(SEAR, "D1@Boss-Extrude1"),
+              "not_read": "Cut-Extrude1 (D1 = %.1f, Sketch2 %.1f x %.1f) makes no face normal to y; where it cuts was not read" % (_fd(SEAR, "D1@Cut-Extrude1"), _fd(SEAR, "D1@Sketch2"), _fd(SEAR, "D2@Sketch2")),
+              "provenance": "CAD"},
+    "edge_treatments": edge_treatments(SEAR),
+}
+latch["parts"]["TriggerLeft-1"] = {
+    "role": "trigger, +y half (y 0 .. +5.25)", "pivot_B": tpv, "face_y": 0.0, "y_levels": ylevels(TRL), "outer_loop": outer_loop(TRL, 0.0),
+    "layers": _layers[TRL], "stack": trigger_stack(TRL, 1.0), "edge_treatments": edge_treatments(TRL),
+}
+latch["parts"]["TriggerRight-1"] = {
+    "role": "trigger, -y half (y -5.25 .. 0)", "pivot_B": tpv, "face_y": 0.0, "y_levels": ylevels(TRR), "outer_loop": outer_loop(TRR, 0.0),
+    "layers": _layers[TRR], "stack": trigger_stack(TRR, -1.0),
+    "edge_treatments": "as TriggerLeft (mirrored body); own features: counterbores only",
+    "counterbores": "annular faces at y -2.25 (about B(-218.6227, -12.12)) and y -0.75 (about B(-218.5814, -34.0865)): d5.8 screw-head counterbores over d3.1 holes; TriggerLeft has d2.5 tap-drill holes on the same axes (M3). The two halves are screwed together there.",
+}
+CHECKS += [
+    check("trigger_blade_below_lobe", _lv(TRL, 0.0)["lowest_z_B"] < -42.0 and _lv(TRL, 5.25)["lowest_z_B"] > -18.0,
+          f'{_lv(TRL, 0.0)["lowest_z_B"]} / {_lv(TRL, 5.25)["lowest_z_B"]}'),
+    check("trigger_halves_mirror", abs(_lv(TRL, 0.0)["lowest_z_B"] - _lv(TRR, 0.0)["lowest_z_B"]) < 1e-3 and
+          abs(_lv(TRL, 0.0)["max_radius_from_pivot_mm"] - _lv(TRR, 0.0)["max_radius_from_pivot_mm"]) < 1e-3, "y 0 faces of both halves"),
+]
 
 # ------------------------------------------------------------------ contact and radius readings
-sear_pts = loop_pts(outer_loop("A. Slider-1/Sear-1", 5.25), 400)
+sear_pts = loop_pts(outer_loop(SEAR, 5.25), 400)
 nut_pts = loop_pts(nut_outline, 400)
 best = min(((math.dist(a, b), a, b) for a in nut_pts for b in sear_pts), key=lambda t: t[0])
-spv = one("A. Slider-1/Sear-1", 3.0, (-195.09, 14.31))
+_slot, _ = chain(outer_loop(NUT, 1.5))
+_in_slot = inside(best[1], _slot)
 nut_sear = {
     "min_gap_mm_in_saved_pose": round(best[0], 4),
     "nut_point_B": r4(best[1]), "sear_point_B": r4(best[2]),
     "radius_from_nut_pivot_mm": round(math.dist(best[1], nutp), 4),
     "radius_from_sear_pivot_mm": round(math.dist(best[2], spv), 4),
+    "y_overlap": {"nut": "y -3.4 .. 3.4" + (" less the slot -1.5 .. 1.5" if _in_slot else " (the 3 mm slot of the nut head does not reach this point)"),
+                  "sear": "y -5.25 .. 5.25", "contact_width_mm": round(6.8 - (3.0 if _in_slot else 0.0), 3),
+                  "edge_breaks_not_in_this_width": "nut Fillet1/Fillet4 R0.5, Fillet5 R1.5; sear Chamfer1 0.2 x 45 deg: which edges carry them was not read"},
     "provenance": "derived from CAD outlines in the saved Load pose. Nut and sear are rotationally free in the CAD (CAD-01): this is the contact in the pose as saved, not a solved latched pose",
 }
-# trigger finger pad: lowest-front region of the trigger outline; report the radius span of the front face below the pivot
-tpv = one("A. Slider-1/TriggerLeft-1", 3.0, (-215.89, 6.0))
-trig = outer_loop("A. Slider-1/TriggerLeft-1", 5.25)
-pad = []
-for s in trig:
-    pts = sample(s, 40)
-    if all(p[1] < tpv[1] - 10 for p in pts) and s["type"] in ("arc", "line"):
-        pad.append((s, [math.dist(p, tpv) for p in pts]))
-trig_ext = max((max(r) for _, r in pad), default=None)
+# trigger finger: the blade is on the mid-plane face (y 0); the outer face y +-5.25 is the upper lobe only
+trig = outer_loop(TRL, 0.0)
+trig_pts = loop_pts(trig, 400)
+_front = [sg for sg in trig if sg["type"] == "arc" and abs(sg["r"] - 26.0) < 1e-3][0]
+_back = [sg for sg in trig if sg["type"] == "arc" and abs(sg["r"] - 46.0) < 1e-3][0]
+_tip = [sg for sg in trig if sg["type"] == "arc" and abs(sg["r"] - 2.0) < 1e-3 and sg["c"][1] < -30][0]
+_fp = sample(_front, 400)
+_table = []
+for _z in (-5.0, -10.0, -15.0, -20.0, -25.0, -30.0, -35.0, -39.0):
+    q = min(_fp, key=lambda t: abs(t[1] - _z))
+    nrm = ((q[0] - _front["c"][0]) / _front["r"], (q[1] - _front["c"][1]) / _front["r"])
+    arm = abs((q[0] - tpv[0]) * nrm[1] - (q[1] - tpv[1]) * nrm[0])
+    _table.append({"point_B": r4(q), "radius_from_pivot_mm": round(math.dist(q, tpv), 3),
+                   "moment_arm_of_a_force_normal_to_the_edge_mm": round(arm, 3),
+                   "moment_arm_of_a_force_along_x_mm": round(abs(q[1] - tpv[1]), 3)})
 finger = {
     "pivot_B": tpv,
-    "lowest_point_B": r4(min(loop_pts(trig), key=lambda p: p[1])),
-    "max_radius_below_pivot_mm": round(trig_ext, 4) if trig_ext else None,
-    "segments_below_pivot_minus_10": [{"seg": s, "radius_range_mm": [round(min(r), 3), round(max(r), 3)]} for s, r in pad],
+    "face": "TriggerLeft-1 / TriggerRight-1 mid-plane face y 0 (the blade exists for |y| <= 3.75; both halves together 7.5 mm wide at the flats, edges rounded by VarFillet1)",
+    "front_edge": {"segment": _front, "source": "arc of radius D2@Sketch1@TriggerLeft = 26.0", "what": "the +x edge of the blade, concave toward +x: the edge a finger pulls rearward on",
+                   "radius_from_pivot_range_mm": [round(min(math.dist(q, tpv) for q in _fp), 3), round(max(math.dist(q, tpv) for q in _fp), 3)]},
+    "back_edge": {"segment": _back, "source": "arc of radius D3@Sketch1@TriggerLeft = 46.0"},
+    "tip": {"segment": _tip, "source": "R 2.0 arc joining the two edges"},
+    "lowest_point_B": r4(min(trig_pts, key=lambda q: q[1])),
+    "max_radius_from_pivot_mm": round(max(math.dist(q, tpv) for q in trig_pts), 4),
+    "along_the_front_edge": _table,
+    "finger_pad_radius_mm": None,
     "status": "partial",
-    "note": "the CAD has no feature named as finger pad; the trigger outline below the pivot is listed with each segment's radius range from the pivot. Which segment the finger bears on is a TRIG decision. Trigger v3.1 (CAD-05) will replace this part.",
-    "provenance": "derived from CAD outline",
+    "note": "the CAD has no feature that marks a finger pad, so no single pad radius is read. The front edge of the blade is given with, at eight heights, the distance from the pivot and the two moment arms a pull would have there. Where the finger sits on that edge is an assumption for TRIG to state (assumed), not a CAD value. Trigger v3.1 (CAD-05) will replace this part.",
+    "correction": "the first issue gave lowest point (-218.91, -17.67) and max radius 23.61: those were the upper lobe (face y +-5.25), not the blade. A pull computed over 23.6 mm overstates the finger force by 1.7 to 1.9 if the finger sits 40 to 46 mm from the pivot.",
+    "provenance": "derived from CAD outline (face y 0)",
 }
+CHECKS.append(check("finger_front_edge_R26_reaches_blade", finger["front_edge"]["radius_from_pivot_range_mm"][1] > 45.0 and finger["max_radius_from_pivot_mm"] > 49.0,
+                    f'{finger["front_edge"]["radius_from_pivot_range_mm"]} max {finger["max_radius_from_pivot_mm"]}'))
 
 # string seat in the carriage hooks: concave arcs of PlateSliderV3 above the upright z 15 in C
 psv = outer_loop("A. Slider-1/PlateSliderV3-4", 10.0)
