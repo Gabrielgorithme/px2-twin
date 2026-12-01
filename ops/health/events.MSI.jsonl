@@ -12,3 +12,4 @@
 {"t": "2026-12-01T00:57:03+01:00", "pc": "MSI", "kind": "info", "text": "CAD-02 MSI: SolidWorks hung 10 min at 100% CPU on a read-only script (materials + cylinders of 16 components, PX2 opened read-only); killed with taskkill and restarted. No document was dirty."}
 {"t": "2026-12-01T01:40:14+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-01 done: Drift detector: CAD vs twin parameters"}
 {"t": "2026-12-01T03:21:51+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-02 done: As-built snapshot for the twin"}
+{"t": "2026-12-01T03:27:01+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-05 done: Limb fatigue: how far past 1.0 % is defensible"}
