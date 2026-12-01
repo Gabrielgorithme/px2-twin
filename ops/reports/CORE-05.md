@@ -57,9 +57,9 @@ Mutations (each applied alone to `validation.py`, then restored with `git checko
 ## Acceptance
 | Line | Result | Evidence |
 |---|---|---|
-| a sim whose code or CAD snapshot changed since its audit shows as not validated | PASS | `python -m pytest -q tests/test_validation.py` (37 tests). Code: package edit, added file, removed file, edited test, edited data table, CRLF rewrite, imported core module edited, new import, the cad loader's import edited, the auditor's `sections.py` probe on the real tree, all → `changed`, downstream `chain_current` false, gate closed. CAD: another snapshot id, snapshot edited in memory, snapshot file changed on disk, new CAD export read by a sim, edited or removed STL mesh inside a read export folder (real tree) → `changed`. Flags say "audited", never "validated" (NORTH_STAR §2). |
+| a sim whose code or CAD snapshot changed since its audit shows as not validated | PASS | `python -m pytest -q tests/test_validation.py` (38 tests). Code: package edit, added file, removed file, edited test, edited data table, CRLF rewrite, imported core module edited, new import, the cad loader's import edited, the auditor's `sections.py` probe on the real tree, all → `changed`, downstream `chain_current` false, gate closed. CAD: another snapshot id, snapshot edited in memory, snapshot file changed on disk, new CAD export read by a sim, edited or removed STL mesh inside a read export folder (real tree) → `changed`. Flags say "audited", never "validated" (NORTH_STAR §2). |
 | the viewer can read the flag | PASS (API side) | `test_api_exposes_the_flags_to_the_viewer`: `/api/validation`, `/api/run`, `/api/cycle`. `imported_code` is new in the report. The badge itself is VIS-08. |
-| tests pass | PASS | Full suite on the rework-2 code commit 30273af (branch up to date with origin/main), one pytest process: **478 passed, 0 failed**, exit 0 (log `C:\PX2work\run\CORE.scratch\fullsuite.log`). The fake-CORE-05-PASS merge state was covered by audit #2 (471 passed); the test it concerned is unchanged |
+| tests pass | PASS | **After the merge with origin/main 7519c83 (commit d2d6076): full suite 549 passed, 0 failed, exit 0** (log `C:\PX2workun\CORE.scratchullsuite_r3merge.log`). Before: full suite on the rework-2 code commit 30273af (branch up to date with origin/main), one pytest process: **478 passed, 0 failed**, exit 0 (log `C:\PX2work\run\CORE.scratch\fullsuite.log`). The fake-CORE-05-PASS merge state was covered by audit #2 (471 passed); the test it concerned is unchanged |
 
 ## Assumptions
 - `assumed`: every audit so far ran on the engine snapshot `2026-11-29_baseline` (the only file in `data/cad_snapshots/` that loads as a `CadSnapshot`). Recorded with that basis.
@@ -90,6 +90,7 @@ Mutations (each applied alone to `validation.py`, then restored with `git checko
 - Doc: `docs/core/validation.md`.
 
 ## Full suite
+- **Merge with main (d2d6076, origin/main 7519c83 merged)**: `python -m pytest -q` in `C:\PX2work\wt\CORE`, one process, Winder shared with other lanes: **549 passed, 0 failed, 0 skipped**, exit 0 (count from the progress lines; log `C:\PX2workun\CORE.scratchullsuite_r3merge.log`). The first run of `tests/test_validation.py` + `tests/test_golden.py` after the merge had 1 failure, `test_cad_inputs_cover_the_cad_files_sims_name` (stow_kinematics without a `CAD_INPUTS` entry). Fixed by adding the entry, not by changing the test. Later commits touch only this report.
 - **Rework 2 (final code commit 30273af)**: `python -m pytest -q` in `C:\PX2work\wt\CORE`, one process, Winder shared with other lanes: **478 passed, 0 failed**, exit 0 (count from the progress lines; this pytest prints no summary line with `-q`). Later commits touch only this report. `seed --check`: "registry matches the seed" (18 s, measured).
 
 Earlier submissions:
