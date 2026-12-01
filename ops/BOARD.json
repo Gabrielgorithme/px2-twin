@@ -2326,6 +2326,50 @@
     "small task: no other change. CORE-19 edits the same file (KNOWN_EXPORTS): if CORE-19 is merged first, merge origin/main before submitting; if it is still open, the two entries are independent and either merge order must leave tests/test_drift.py green"
    ],
    "notes": "SUP 2026-12-01 09:00. Same pattern as CORE-19 (CAD-09 deadlock). CAD-10 is priority 1 and STR-03 (the pick) waits on it. Run tests/test_drift.py while you work and the full suite once; Winder is slow (full suite 20-36 min under load)."
+  },
+  {
+   "id": "BAL-09",
+   "lane": "BAL",
+   "title": "Mass model on STR-10's limb split (212 free / 20 rigid, TipGrip)",
+   "priority": 2,
+   "deps": [
+    "STR-10",
+    "BAL-07"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "docs/ballistics/masses.md",
+    "data file of masses and inertias",
+    "ops/reports/BAL-09.md"
+   ],
+   "acceptance": [
+    "request BAL-1796112195 from STR: once STR-10 is merged, the limb mass split follows TipGrip in px2_twin/sims/draw_force/root.py: 212 mm free and 20 mm rigid in the LimbClamp (axle 10.0 mm from the start of the grip, 7.76 off the axis; CAD-09 key limb_tip_clamp if CAD-09 is merged); with the two-support root the free limb is 190 mm (starts at s 22). Both roots are given, labelled by root option",
+    "the 182 / 50 split of BAL-01 stays as the default for existing presets until a preset selects the new option (CORE-24); the effective moving mass at the nock is given for 182/50, 212/20 and 190/20, with the change in g and %, each labelled simulated or assumed",
+    "no threshold, check or test edited; full suite green"
+   ],
+   "notes": "SUP 2026-12-01 10:05 from request BAL-1796112195. Small task. Winder is slow: run your package's tests while working, the full suite once."
+  },
+  {
+   "id": "CORE-24",
+   "lane": "CORE",
+   "title": "DesignSpec fields for STR-10's limb root and tip grip options",
+   "priority": 2,
+   "deps": [
+    "STR-10"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/core/ (DesignSpec and preset loading)",
+    "tests for the new fields",
+    "ops/reports/CORE-24.md"
+   ],
+   "acceptance": [
+    "request CORE-1796112189 from STR: a preset can select limbs_strings.root_model 'rigid_clamp' (default) | 'two_support' with the RootOption fields (crown_R, blend_R, shifts, tpu_E_MPa, tpu_width_mm, screw_contact) and a tip grip (free_length 212, axle_offset_local (10, 7.76)), passed to draw_force's SIM.run_with(design, cad, root=..., tip=...); the engine and the viewer pick them up from the preset",
+    "defaults leave every existing preset's results bit-identical (shown in the report on every preset, frozen_* and cad_baseline included); frozen presets are not edited; a new preset may be added to exercise the options",
+    "if CAD-09's asbuilt_2 snapshot is merged, the tip grip values may come from its limb_tip_clamp key with provenance; otherwise they are labelled assumed",
+    "no threshold, check or test edited; full suite green"
+   ],
+   "notes": "SUP 2026-12-01 10:05 from request CORE-1796112189. STR-03 calls run_with directly until this merges, so it does not block the pick."
   }
  ],
  "parked_for_gabriel": [

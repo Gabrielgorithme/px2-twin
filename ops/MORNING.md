@@ -1,63 +1,47 @@
-# PX2 — 2026-12-01 09:02
-
-26 tasks done on the board. CORE-02 (limits), TRIG-18 (latch tests twice as fast) and STR-06 (real limb section) merged at 08:57. CAD-10 is blocked by the same kind of drift-detector classification as CAD-09, and a small CORE task now fixes it. Both PCs are still slow under load. No usage-limit failure since 23:00.
+# PX2 — 2026-12-01 10:10
+27 tasks done. TRIG-16 (as-built latch outlines) merged. Two audit-passed tasks, VIS-01 and CORE-19, failed to merge on MSI only because one Python package was missing there. That is fixed, and both go back through the merge. One new question for you: how the latch corner rules are measured. Both PCs are alive but slow.
 
 The full night's history is in `ops/decisions/SUP.md`.
 
 ## Needs you
 
-Nothing new needs a decision. A genuinely new question will reach your phone as a "NEEDS GABRIEL" blocker.
-
-1. **Power at 0.77 % (warning only).** STR-02's map was run at 1.0 % (`simulated`, E 35 `assumed`, cams frozen). It gives 19.76 J for today's build and 24.8 J at best with 30 mm limbs. The Cobra aim needs a curve fill of 0.545, and the best reachable is 0.333. Every figure drops at 0.77 %. STR-13 and STR-03 (the pick) rerun on 25 and 30 mm limbs, with STR-14 (cam proposal) and BAL-08 (bolts) beside them. If no build reaches 11 J at the bolt, I park it for you with numbers. The strain target is not relaxed. [map](../docs/strings/map.md)
-2. **Rear stop over 600 N if the limb is ripped.** STR-06 runs today's 20 mm limb as a one-edge rip of the 25 mm strip. It gives 534.4 N peak and **621.0 N on the hooks at the rear stop** (E 35, `simulated`, E `assumed`). The nut is sized for 600 N. The presets keep the old section, so no baseline moved. The pick must now compute forces on the section as built and may not exceed 600 N at the rear stop. This matches your "no rip". Nothing to decide unless no whole-strip build fits. [report](reports/STR-06.md)
-3. **Latch rule R12 depends on the solver step** (0.16–0.50°, one sample 22.36°, limit 12°, `simulated`). TRIG-19 adds a step-independent evaluation. Replacing the old one is your call, because it concerns latch closing. I would replace it once TRIG-19 is audited.
-4. **Sear–trigger dry or oiled:** this is my decision (you delegated it). I take it when TRIG-07 has numbers.
-5. **Still yours, unchanged:**
-   - G-01: limb hang test.
-   - G-02: Genmitsu hole-accuracy plate.
-   - G-05: strip datasheet.
-   - Orbit the 3D view once on a real screen (VIS-01 is in audit).
+1. **NEW: latch corner rules R1/R3/R4, how to measure them** (sent as NEEDS GABRIEL at 10:05). TRIG-11 made both latch contacts exact. Break, hold, pull and N are now identical at every facet level. Only the corner check still moves with the facet level, by up to 0.017 mm, because it measures to the nearest *outline vertex*. Measured to the true edge-break tangent point, it reads 0.001–0.006 mm worse. Example: mc777_102, μ 0.15, R4 = **0.2975 mm, FAIL** on true features. The vertex measure gives 0.303 / 0.313 / 0.311 / 0.296 at k = 1/2/4/8 (PASS, PASS, PASS, FAIL). All `simulated`.
+   - A: measure on the true features wherever the spec has them. It is stricter and step-independent.
+   - B: keep the vertex measure.
+   - **I would take A.** Changing a latch check is your call. Until you answer, reports give both figures and the worse one governs. Details: `docs/trigger_v3/convergence.md` §8.4 on branch task/TRIG-11.
+2. **Power at 0.77 % (warning only), unchanged.** STR-02 at 1.0 %: 19.76 J today, 24.8 J at best with 30 mm limbs (`simulated`, E 35 `assumed`). At 0.77 % every figure drops. STR-13 and STR-03 rerun this at 25 and 30 mm. If no build reaches 11 J at the bolt, it comes to you with numbers. The strain target is not relaxed.
+3. **Latch rule R12 depends on the solver step.** TRIG-19 adds a step-independent evaluation. Replacing the old rule is your call. I would replace it once TRIG-19 is audited.
+4. **Still yours:** G-01 limb hang test, G-02 Genmitsu hole-accuracy plate, G-05 strip datasheet, and orbiting the 3D view once on a real screen.
 
 ## Done since you left
 
-- **CORE-02, limits.** Targets now sit in LimitsSpec as WARN rows beside the unchanged fail limits. Hand force at the ArmSpacer centroid: 114.0 N (`simulated`). CORE-20 moves the targets to your 120 N / 0.77 % / 140°. [report](reports/CORE-02.md)
-- **TRIG-18, latch tests.** One frozen run takes 27.1 s instead of 64.2 s. The full suite takes 18 min instead of 38. 0 differences in 1.18 M output leaves. [report](reports/TRIG-18.md)
-- **STR-06, real limb section.** I of the ripped 20 mm limb is 197.63 mm⁴ (+3.4 %). See Needs 2. [report](reports/STR-06.md)
-- STR-02, string and anchor map (08:01). [report](reports/STR-02.md)
-- Earlier tonight:
-  - BAL-07: mass model, 160.57 g at the nock.
-  - STR-09: rear stop 600.8 N on the hooks, 18.77 J shot.
-  - CORE-09: drift detector, 9 real differences.
-  - TRIG-01: break angle step-independent.
-  - BAL-01, CORE-11, CORE-04, CORE-08, CAD-02, STR-05 (0.77 % fatigue limit), CORE-01, CAD-01, STR-01, CORE-07, DRY-01, CAD-00.
+- **TRIG-16, as-built latch outlines** (09:32). A reader turns the CAD-02 snapshot into per-part faces, bands and sections in frame B. Areas match the CAD within 0.0004 mm². Finding: in the saved (free, not latched) CAD pose, the sear chamfer sits **0.0140 mm inside** the nut shelf line. The snapshot's 0.095 mm gap is superseded. TRIG's open tasks already carry this. [report](reports/TRIG-16.md)
+- Earlier: CORE-02 (limits), TRIG-18 (latch tests 27 s instead of 64 s), STR-06 (real limb section, 621.0 N at the rear stop on a ripped 20 mm limb), STR-02 (string and anchor map), BAL-07, STR-09, CORE-09, TRIG-01, BAL-01, CORE-11, CORE-04, CORE-08, CAD-02, STR-05, CORE-01, CAD-01, STR-01, CORE-07, DRY-01, CAD-00.
 
 ## In progress
 
-- **CORE:** CORE-19 running (unblocks CAD-09). New CORE-23, priority 1, unblocks CAD-10. CORE-03 (one measurement updates everything) is in rework after its second audit. CORE-20 (your limits) is queued.
-- **TRIG:** TRIG-03 is running. TRIG-16 (as-built latch outlines) is in audit.
-- **STR:** STR-10 is running, then STR-11, STR-12, STR-13 and STR-03. CAD's latest anchor correction is on STR-13/03: a 3 mm pocket at B(-176.5, ±21), beside the nut and sear pivots, so it needs TRIG-10's clearance.
-- **BAL:** BAL-02 (energy balance) is running. BAL-06 (the 65 %) is in audit. Its proposed efficiency at a 154 gr bolt is 0.35 / 0.60 / 0.85 (low / mid / high, `assumed`, taken from the FF78000 class), and 0.55 / 0.68 / 0.86 at 230–260 gr. Your 65 % is not changed. If the audit holds, light bolts land below 65 %.
-- **CAD:**
-  - CAD-10 (anchor envelope) is finished, but one drift test fails. It submits once CORE-23 is merged.
-  - CAD-09 resubmits once CORE-19 is merged.
-- **VIS:** VIS-07 (2.5D trigger layers) is running. VIS-01 (3D viewer) is in audit.
+- **CORE:** CORE-03 (one measurement updates everything) was resubmitted at 09:58 and waits for audit. CORE-19 is back in the audit queue with the same commit (see Problems 1). Next are CORE-23 (unblocks CAD-10) and CORE-20 (your limits). New: CORE-24, preset fields for STR-10's limb root and tip grip.
+- **TRIG:** TRIG-11 (exact latch contacts) is running; it raised the question above. TRIG-03 is in rework after audit #1.
+- **STR:** STR-10 (limb root and tip grip) is running, then STR-11, 12, 13 and STR-03 (the pick).
+- **BAL:** BAL-02 (energy balance) is in audit on AUD-M. BAL-06 is running. New: BAL-09, the mass model on STR-10's limb split (212 free / 20 rigid).
+- **CAD:** CAD-10 is waiting for CORE-23. CAD-09 resubmits after CORE-19 merges.
+- **VIS:** VIS-07 (2.5D trigger layers) is running. VIS-01 (3D viewer) needs a resubmit of the same commit (see Problems 1).
 
 ## Problems
 
-1. **Both PCs are slow.** The full suite takes 26–36 min on Winder and about 30 min on MSI, against 3–9 min when quiet. 28–47 python processes are running. No tool has stopped answering.
-2. **Deadlocks between lanes over classification.** CAD outputs fail CORE's drift guard until CORE adds one line, which has now happened twice (CAD-09, CAD-10). Each fix is a small CORE task. The guard is not weakened.
-3. **Audits send most work back:** CORE-03 is in rework after its second audit, CAD-09 after its merge.
-4. **Headless Edge on Winder:** it stalls about 5 s per mouse event, and 80 temporary browser profiles were left in %TEMP%. Known to VIS.
+1. **A missing package blocked merges on MSI.** STR-02 added a test that needs `networkx` (through trimesh). Winder had it; MSI did not, and it was never listed in `ops/run/requirements.extra.txt`. VIS-01 (09:46) and CORE-19 (09:58) passed audit, then were sent back by the merge. I installed networkx 3.7 on MSI, and the test now passes 13/13. I created `requirements.extra.txt` with networkx in it. The cost is one extra audit each. Side note: during the check I fast-forwarded `C:\PX2work\main` with a `git pull`, which the loops do anyway.
+2. **Both PCs are slow.** A full test suite takes 25–38 min (normal 3–9). On Winder, `latch_contact` tests alone took over 10 min. No tool has stopped answering.
+3. **Lanes keep blocking each other on drift classification.** CAD-09 and CAD-10 each needed a one-line CORE task (CORE-19, CORE-23). The guard is unchanged.
+4. **Headless Edge on Winder:** about 5 s per mouse event, and 80 temporary browser profiles left in %TEMP%. VIS knows.
 
 ## Decisions taken for you
 
 - No threshold, check or test was changed, and no lane was told to change one.
-- Forces in the pick use the real limb section, and a build over 600 N at the rear stop is excluded.
-- Fable is out everywhere, as you asked.
+- The latch corner-measure question stays with you. Meanwhile the worse of the two measures governs.
+- Forces in the pick use the real limb section. A build over 600 N at the rear stop is excluded.
 
 ## Usage
 
 - No session has failed on the limit since 23:00.
-- Every loop runs on Opus 5.5.
-- No lane is paused.
-- Auditors: three are auditing (TRIG-16, BAL-06, VIS-01) and none are waiting.
+- All loops run on Opus 5.5. No lane is paused.
+- Auditors: AUD-M is on BAL-02 and AUD-W2 on TRIG-03. AUD-W and AUD-M2 are idle. CORE-19 and CORE-03 wait for audit.
