@@ -1,6 +1,6 @@
 {
  "task": "STR-10",
- "state": "doing",
+ "state": "needs_audit",
  "audits": 2,
  "attempts": 0,
  "history": [
@@ -73,12 +73,19 @@
    "to": "doing",
    "by": "STR",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T14:33:56+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
   }
  ],
  "branch": "task/STR-10",
  "by": "STR",
- "time": "2026-12-01T13:53:23+01:00",
+ "time": "2026-12-01T14:33:56+01:00",
  "note": "",
- "commit": "7b21c31c7dbc4d9034139eac7987bf72f1248114",
+ "commit": "d5379f56ce1cb7eaefd4f42890a87226e5e6dca0",
  "auditor": "AUD-M2"
 }
