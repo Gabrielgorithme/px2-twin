@@ -76,7 +76,7 @@ Findings:
   - Table 7. Command: `python -m px2_twin.sims.string_opt.root_study --only root+tip_refine,root+tip_E35`.
 - **Provenance and tests: PASS.**
   - Labels as above.
-  - `python -m pytest -q -p no:cacheprovider`, full suite once on the final code: exit code 0, 307 pass marks, no failure mark, about 30 min on Winder (log: C:\PX2workun\STR.scratch\s10\pytest_full.log).
+  - `python -m pytest -q -p no:cacheprovider`, full suite once on the final code: exit code 0, 307 pass marks, no failure mark, about 30 min on Winder (log: C:/PX2work/run/STR.scratch/s10/pytest_full.log).
   - 5 new tests: default unchanged, geometry against CAD-09, statics and E-scaling, a known two-support beam answer, whole-mechanism energy.
 - **SUP 02:25 tip grip: PASS.**
   - BAL-01.1 script A reproduced: clamp parts at 30.00–50.00 mm.
