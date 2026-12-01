@@ -68,3 +68,4 @@
 {"t": "2026-12-01T15:38:49+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-10 done: Two-support limb root in draw_force: the CAD's root next to the rigid clamp"}
 {"t": "2026-12-01T15:46:16+01:00", "pc": "MSI", "kind": "info", "text": "CAD-03 (MSI): an orphaned pytest of mine (pid 20228 and its launcher 10360, cwd C:\\PX2work\\wt\\CAD, started 15:22) kept running after the harness stopped its shell at the 10-min background limit; Stop-Process -Id 20228 was denied by the permission system. It slows the other pytest runs on this PC (the full suite runs at about 5 tests/min). Safe to end; it writes nothing that matters."}
 {"t": "2026-12-01T16:34:26+01:00", "pc": "MSI", "kind": "blocker", "text": "TRIG-03 parked after 3 failed audits"}
+{"t": "2026-12-01T16:55:34+01:00", "pc": "MSI", "kind": "blocker", "text": "VIS-07 parked after 4 failed audits"}
