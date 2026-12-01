@@ -1,5 +1,5 @@
 # CAD-09 Second read: limb holder stack, string seat, carriage pins, values the drift detector still takes from documents
-Branch `task/CAD-09`, 4 commits, 2026-12-01. Read-only: no SolidWorks file saved; `PX2.SLDASM` file time 1796018673.264 (2026-11-30 07:04:33) before and after, still the newest of the 159 SolidWorks files under PX2. Geometry read from the CAD (nominal), nothing measured; "derived" = computed from that geometry; masses `assumed`.
+Branch `task/CAD-09`, 5 commits, 2026-12-01. Read-only: no SolidWorks file saved; `PX2.SLDASM` file time 1796018673.264 (2026-11-30 07:04:33) before and after, still the newest of the 159 SolidWorks files under PX2. Geometry read from the CAD (nominal), nothing measured; "derived" = computed from that geometry; masses `assumed`.
 
 **PC: SolidWorks was killed and restarted twice** (both logged with `event info`): (1) a face + tessellation dump of 9 A. Riser components through the assembly did not return in 14 min; redone on the part files, seconds each; (2) `EditRebuild3` + `whats_wrong` + `snapshot_positions/compare_positions` + a feature-error scan did not return in 11 min; redone as `EditRebuild3` alone (0.4 s). Both calls were read-only; nothing was open for writing. The kills left `~$` lock files in `Components` and `Assemblies`; not deleted, SolidWorks reopened the files without prompting.
 
@@ -51,7 +51,7 @@ Noticed and reported (not fixed, read-only; requests filed):
 | 13 | SUP 02:40: sear hole, spot face, trigger radii, MirrorA. Cam warning | **PASS** | hole empty; spot face faces TriggerSpringSupport's Ø4.2 seat, no spring; VarFillet1 0→5→1, Fillet7 R 20, chamfers 0.5; warning not reproduced | `latch`, `mirror_cam_warning` |
 | 14 | SUP 03:00: NutV2 vertex, 2026-11-29 reference, hook width, spring/plunger | **PASS** except one item **not established** | vertex: +y claw tip B(−182.878, 3.4, 28.597). Hook width 1.9 per plate. No spring or plunger component. The 2026-11-29 y 5.25 reference is not established: the old files are only in `OneDrive\PX2_backup_2026-11-29_SW.zip`, outside the PX2 folder this lane may touch | `strings.primary_kink_reference`, `strings.reference_2026-11-29_at_y_5.25` |
 
-Tests: `PY -m pytest -q` — result in the next section. No test, threshold, check, preset or `ops/` file touched: `git diff origin/main HEAD --name-only` lists only `data/cad_exports/`, `data/cad_snapshots/`, `docs/cad/` and this report.
+Tests: `PY -m pytest -q`: exit code 0, no F or E, no "failed" line (this run prints no count line), run on commit 42f219e + the doc edit; later commits change only the report and the write-up. No test, threshold, check, preset or `ops/` file touched: `git diff origin/main HEAD --name-only` lists only `data/cad_exports/`, `data/cad_snapshots/`, `docs/cad/` and this report.
 
 ## Assumptions
 - **Latched nut** = NutV2 part axes parallel to B (angle 0), as change log §10 uses for z_B 22.5. The nut is free in the CAD.
