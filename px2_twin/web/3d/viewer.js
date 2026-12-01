@@ -31,7 +31,7 @@ window.PX2V = { S, ready: false };
 
 // ---------------------------------------------------------------- renderer, camera, controls
 const host = $("view");
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ antialias: params.get("aa") !== "0", preserveDrawingBuffer: true }); // ?aa=0: no MSAA (software WebGL on a loaded PC)
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 host.appendChild(renderer.domElement);

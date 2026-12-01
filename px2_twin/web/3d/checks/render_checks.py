@@ -35,7 +35,7 @@ BROWSERS = [
     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
 ]
-W, H = 1600, 1000
+WIN_W, WIN_H = 1600, 1000
 
 
 def free_port() -> int:
@@ -123,7 +123,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=None, help="use a running app instead of starting one")
     ap.add_argument("--out", type=Path, default=OUT_DEFAULT)
+    ap.add_argument("--lite", action="store_true",
+                    help="cheaper rendering for a loaded PC: 1280x800 window and ?aa=0 (no MSAA); pass criteria unchanged")
     a = ap.parse_args(argv)
+    W, H = (1280, 800) if a.lite else (WIN_W, WIN_H)
     a.out.mkdir(parents=True, exist_ok=True)
 
     server = None
@@ -143,7 +146,7 @@ def main(argv=None) -> int:
     prof = tempfile.mkdtemp(prefix="px2v_")
     dport = free_port()
     browser = None
-    results: dict = {"base": base, "browser": browser_exe, "window": [W, H], "steps": []}
+    results: dict = {"base": base, "browser": browser_exe, "window": [W, H], "lite": a.lite, "steps": []}
     ok_all = True
     try:
         wait_http(f"{base}/web/3d/index.html")
@@ -171,6 +174,8 @@ def main(argv=None) -> int:
             print(("PASS " if passed else "FAIL ") + name + " " + json.dumps(data)[:300])
 
         def load(q: str):
+            if a.lite:
+                q = q + ("&" if q else "?") + "aa=0"
             c.goto(f"{base}/web/3d/index.html{q}")
             c.wait("document.body && document.body.dataset.ready")
             st = c.js("document.body.dataset.ready")
