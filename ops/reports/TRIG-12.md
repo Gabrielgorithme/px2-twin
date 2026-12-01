@@ -206,6 +206,10 @@ string torque.
   - The tilted line contact is scaled by the square root.
   - The hand calcs stay with TRIG-02 / 03 / 09.
 - **String friction** (nut face, floor) is in no model.
+- **Open request to TRIG from CAD (TRIG-1796154892, CAD-12 rework):** the as-built snapshot predates CAD-03; the
+  trigger spring seat line after CAD-03 is 11.474 mm (derived, not read) against the 11.32 mm this task quotes from
+  CAD-09. The spring here is a constant torque (`assumed`, ×0 / ×1 / ×2 bracket), so R8's verdicts do not hang on
+  it; left for the TRIG task that specifies the spring (TRIG-10), outside this rework's scope (SUP-1796145630).
 - **The trigger's pose during the pull** is not used for the arms. They are taken at the CAD saved pose (trigger 0),
   which is the worst case for the upper limits.
 - **The y direction.** Tilt of the finger force out of the blade plane was not checked.
@@ -218,13 +222,14 @@ string torque.
 - **Mutation check.** On 60c023f all six were caught. On 02e42c7, after the hold-test change, M7 was not caught: the
   mu 0.15 run no longer writes a pre-break frame. With the new test (f3a3fbf), M7 and M4p were rerun and both are
   caught. Logs: `C:\PX2work\run\TRIG.scratch\r12\mutate.log`, `mutate2.log`; the f3a3fbf rerun was printed only.
-- **TRIG-12 tests on the final commit** f3a3fbf: `test_trig12.py`, 14 passed, 1 min 45 s. The full suite ran on
-  02e42c7. f3a3fbf adds only the new test, the mutation script's subset option, and docs.
-- **Full suite** `python -m pytest -q` on commit 02e42c7, the final simulation code (f3a3fbf adds one test, run
-  above; the commits after it change only docs and this report): 453 tests, no F or E, exit code 0, 27 min 42 s on Winder (log
-  `C:\PX2work\run\TRIG.scratch\fullsuite2.log`; the repository's pytest configuration prints no "N passed" line,
-  so the count is from the progress lines). The earlier run on 60c023f was stopped after its one failure, TRIG-11's
-  facet test (above).
+- **TRIG-12 tests, rework 3** (commit ac62cd1): `test_trig12.py`, 15 passed, 1 min 43 s.
+- **Full suite, rework 3:** `python -m pytest -q` on commit 0afa626, which has the same code and tests as the
+  submitted head (the commits after it change only this report). 536 tests, no F or E, exit code 0, about 15 min on
+  Winder (log `C:\PX2work\run\TRIG.scratch\fullsuite3.log`). The repository's pytest configuration prints no
+  "N passed" line, so the count comes from the progress lines.
+- The mutation check (`pull_model_mutations.py`) was not rerun in rework 3. No simulation code changed, and audit
+  TRIG-12.3 found 6/6 caught on d415203.
+- Earlier, submission 3: full suite on 02e42c7, 453 tests, exit 0 (`fullsuite2.log`).
 
 ## For the next lane
 
