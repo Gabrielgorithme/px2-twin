@@ -1,72 +1,86 @@
 # TRIG-11 Contact geometry that does not depend on faceting (dowels, edge breaks as exact arcs)
 
-Branch `task/TRIG-11`, 5 commits on top of `5078d0b` plus a merge of `origin/main` before submitting (70 commits; the
-only code it brings is `latch_contact/asbuilt_geometry.py` and its tests, which do not import the sim: 23 of 23 pass
-after the merge; the full suite, 348 of 348, ran just before it), 2026-12-01, PC Winder. Every number of the
-twin is `simulated` (2D latch twin, rigid parts, Coulomb friction, quasi-static, 517 N at the nut). Nothing here is
-measured or validated. Frame B, mm, N, deg. All tables and commands: `docs/trigger_v3/convergence.md` section 8.
+Branch `task/TRIG-11`, second submission (rework after `ops/audits/TRIG-11.1.md`), 2026-12-01, PC Winder.
+The rework is 10 commits on top of `e2531d4`, plus ops state commits. The first report is at
+`ops/reports/_archive/TRIG-11.submission1.md`.
+Every number is `simulated` (2D latch twin, rigid parts, Coulomb friction, quasi-static, 517 N at the nut). μ is
+`assumed`. Nothing is measured or validated. Frame B, mm, N, deg. Tables and commands are in
+`docs/trigger_v3/convergence.md` sections 8.7 and 8.8. Study outputs are in `audit_out/trig11r/` (git-ignored).
 
 ## Result
 
-Both contacts of the latch statics are now exact. The sear nose cross dowel is a true circle on the nut catch blade,
-modelled as its true face line, R `edge_break_mm` catch edge break and insert end (`trigger_v3.contact_features`
-→ `nut_sear`, `sim._resolve_ns_exact`, `_LatchSim._nut_on_sear`). This adds to the TRIG-01 sear–trigger contact
-(tail dowel on the blade face, release edge break and spine). The route is the preferred one: contact against the
-arcs as machined. Fallback to polygons is guarded and counted: **0 poses in all 240 runs of the facet, step and internal studies.**
+Both contacts of the pull statics are exact (first submission). With that, break, hold, pull, N_ns and N_st are
+identical at export refinement k = 1, 8, 16 and 32 in all 24 (case, μ) of nominal plus the worst 20.
 
-| study, nominal + 7 worst-20 instances × μ 0.05 / 0.15 / 0.30 (24 (case, μ)) | largest change |
-|---|---|
-| facets k = 1 / 2 / 4 / 8 (QS × k, SIMPLIFY_MM / k) | **break 0, hold 0, pull 0, N_ns 0** (identical in all 24); corner measure R1 / R3 / R4 up to 0.017 mm (see below) |
-| solver step ×1, ½, ¼ (R14) | 0 in break, R3, R4, hold, pull; **0 of 24 differ** |
-| every internal increment ×1, ½, ¼ (audit D) | break 0.000183° (< one 0.000244° lattice step) in 24 of 24; the TRIG-01 miss mc777_55 μ 0.15 (3.7051 → 3.6965°) now 3.700684 / 3.700684 / 3.700623° |
+**New: the corner measure of R1 / R3 / R4 is now read on a converged export.** No measure, window or threshold was
+changed. The measure reads outline vertices.
 
-Compare TRIG-01 (nominal μ 0.30, k = 1 / 2 / 4 / 8): break 4.124 / 4.413 / 4.368 / 4.321° with both contacts
-faceted. Now **4.310547° at every k**.
+| export the corner measure is read on | largest move of R1 / R3 / R4 when refined | mc777_102 μ 0.15 R4 |
+|---|---|---|
+| spec file, k = 1 (first submission) | 0.017 mm over k = 1–8 | 0.303 PASS (wrong) |
+| QS × k, chord tolerance / k (TRIG-01 levels; the audit's k = 8) | **0.0086 mm** over k = 8 / 16 / 32 (mc777_55, mc777_163, mc777_95) | 0.296 |
+| **QS × 16, chord tolerance / 16² (delivered, `sim.CORNER_EXPORT_K`)** | **0.0016 (R1) / 0.0012 (R3, R4)** over k = 16 / 32 / 64; 18 of 24 within 0.001 | **0.2963 FAIL** |
+| true-feature distance (parked option) | 0 (exact) | 0.2975 FAIL |
 
-**Nominal now** (μ 0.05 / 0.15 / 0.30): break 3.378 / 3.759 / 4.311°, reported pull 18.15 / 27.14 / 36.67 N,
-latched N_ns 723.5 / 748.6 / 789.8 N, N_st 233.7 / 214.8 / 183.0 N, hold −4.50°. Compared with TRIG-01: break
-+0.0015 to +0.004°, pull −0.2 to −0.6 N, N −0.6 to −1.5 %. TRIG-01 read the nut–sear point off a dowel vertex up to
-0.05 mm from the true tangent point.
+Why the vertex measure moved:
+- The export's simplification (chord tolerance / k) drops the vertex at an edge break's tangent point. That vertex is
+  where the measure converges to: for an edge break of R ≤ 0.239 mm, the tangent vertex already has ≥ 30° of turn in
+  its half window.
+- A chord tolerance of / k² keeps the arc vertices.
+- The delivered values sit 0.0000–0.0012 mm below the true-feature R4 in all 24, so the error is conservative.
+- PASS / FAIL of R1 / R3 / R4 is identical at k = 16, 32 and 64.
+- **R4 at mc777_102 μ 0.15 is now a FAIL in the twin's own check (0.296); the first submission reported a PASS at
+  0.303.**
 
-**The corner measure is the one facet-dependent quantity left. It is parked and was not changed.** R1 / R3 / R4
-measure to the nearest convex-corner vertex of the exported outline. Those vertices move when the export is
-refined. mc777_102 at μ 0.15: R4 0.303 / 0.313 / 0.311 / 0.296 mm at k = 1 / 2 / 4 / 8, so it passes at three
-resolutions and fails at the fourth. On the true features the same distance is 0.2975 mm (FAIL), bit-identical at
-k = 1 and 4 (`docs/trigger_v3/true_corner_distance.py`, new). Over the 24, check minus true is −0.003 to +0.006 mm.
-The question is in `ops/parked/TRIG-11-corner-measure.md`: adopt the true-feature measure, or keep the vertex
-measure. It is parked under its own ID, so this task is not parked.
+Corrected from the first submission:
+- Its claim that a finer export "would not stop the vertex measure moving" was right only for the 1/k refinement,
+  and it gave no numbers.
+- The audit's premise that the check-minus-true difference is a definitional offset does not hold: it is export
+  error.
+- The parked question now offers three options with the converged numbers.
 
-Noticed and handled within this task:
-- A latch-contact run of the candidate takes about 11 s instead of about 100 s. The polygon nut touching search was
-  the cost.
-- The check's vertex measure reads up to 0.006 mm optimistic, and it hides a real R4 FAIL (mc777_102 μ 0.15). This is
-  reported in the rule list below and parked.
-- `facet_study.py` now covers the worst-20 instances (`cases=worst`). The studies and tables also record which
-  contact model each run used.
+Noticed and fixed within the task:
+- `facet_study`, `convergence_study` and `true_corner_distance` measured R1 / R3 on the spec file's k = 1 outlines.
+  That is `gate3_tolerance.run_case`'s `at_latch`, in `docs/trigger_v2/` and not changed. They now read the sim's own
+  unrounded corner outputs.
+- The check rounds R4 to 0.001 mm, which hid moves smaller than the tolerance. The sim now outputs the unrounded
+  `corner_R1_latch_mm`, `corner_R3_latch_mm`, `corner_R4_mm` and `corner_R1_window_mm`.
+- `convex_corner_points` was O(n²). It now locates each window with `searchsorted` and returns bit-identical results
+  (test on 18 outlines × 3 placements). This keeps the 3000-vertex corner export affordable.
+- The misleading comment at `sim.py` about the nut–sear force (audit, out of scope) is corrected.
 
 ## Acceptance
 
 | line | result | number | command |
 |---|---|---|---|
-| break, R3, R4, R7, hold for nominal + worst 20 at μ 0.05 / 0.15 / 0.30 within a stated tolerance when the geometry is refined twice more | **PASS** for break / R7, hold, pull, N. **FAIL on the check's vertex measure** for R3 / R4 (and R1); PASS for the same distances on the true features | break, hold and pull spread **0** over k = 1, 2, 4, 8 in 24 of 24 (case, μ). The vertex measure spreads 0.017 mm (R3, R4) and 0.008 (R1), against a 0.001 mm tolerance. True-feature R1 / R3 / R4 spread 0 at k = 1 / 4. | `python docs/trigger_v3/facet_study.py audit_out/trig11/facet_worst.json 4 worst 1,2,4,8`; `python docs/trigger_v3/convergence_tables.py facet=audit_out/trig11/facet_worst.json`; `python docs/trigger_v3/true_corner_distance.py <out> <cases> 1,4` |
-| tolerance stated and justified against the rule margins, not chosen to pass | PASS | Break 0.001° against the smallest R7 margin of 0.095° (1/95). Hold 0.01° against 0.50° (R6). R3 / R4 / R1 0.001 mm against the smallest margins: 0.046 mm (R3), **0.0025 mm** (R4, mc777_102 μ 0.15, true value) and 0.225 mm (R1). Pull 0.05 N against 2.9 N. Each tolerance is set from the tightest margin in the 24, below it. | convergence.md 8.3 |
-| preferred route: true arcs; no check, corner measure or threshold changed; a measure question parked with numbers | PASS | Exact circle-on-chain contacts for both dowels. Diff: no test edited (one new file, `test_trig11.py`), no check, threshold or window touched. The measure question is parked. | `git diff --stat origin/main...HEAD`; `ops/parked/TRIG-11-corner-measure.md` |
-| every rule that fails on the converged geometry listed | PASS (list below) | R7 and R4 at μ 0.30 everywhere; R4 at μ 0.15 on mc777_55 and mc777_102; R8 by the contact statics | convergence.md 8.6 |
-| R14 step independence still holds; pytest green | PASS / see the last line | step: **0 of 24 differ**. pytest: **348 of 348 passed** in one full run on the final code (`[100%]`, no F or E; `audit_out/trig11/pytest_full.log`; the run prints no summary line because `-q` plus `addopts -q` is `-qq`) | `python docs/trigger_v3/convergence_study.py audit_out/trig11/conv_step.json 4 step`; `python -m pytest -q` |
-| SUP 03:00: start with the exact nose dowel; mc777_55 μ 0.15 converged | PASS | internal increments ×1 / ½ / ¼: 3.700684 / 3.700684 / 3.700623° (was 3.7051 → 3.6965). Finger force across 3.6875–3.7070° is smooth: second difference < 0.01 N, where the vertex change gave 0.19 N. Both are tests. | `python docs/trigger_v3/convergence_study.py audit_out/trig11/conv_internal.json 4 internal`; `pytest px2_twin/sims/latch_contact/test_trig11.py` |
+| break, R3, R4, R7, hold for nominal + worst 20 at μ 0.05 / 0.15 / 0.30 within a stated tolerance when the geometry is refined twice more | **break / R7, hold, pull, N: PASS. R3 / R4 / R1: PASS in 18 of 24, FAIL in 6 of 24 by ≤ 0.0006 mm over the 0.001 mm tolerance** | Break, hold, pull and N spread 0 at k = 1 / 8 / 16 / 32 (24 of 24). Corner export k = 16 → 32 / 64: R3 / R4 ≤ 0.0012 mm (mc777_55, all μ: +0.0012 at 32, +0.0006 at 64), R1 ≤ 0.0016 mm (mc777_102, all μ: +0.0016 / +0.0008). The residual reverses with k and persists with no simplification at all (mc777_102 μ 0.15 R4 0.29789 at QS × 4 / 8 / 16, 0.29671 at × 32). It is below the smallest R4 margin (0.0037 mm), and PASS / FAIL is identical at every k ≥ 16. | `python docs/trigger_v3/facet_study.py audit_out/trig11r/facet_8_16_32.json 4 worst 1,8,16,32 mech`; `python docs/trigger_v3/facet_study.py audit_out/trig11r/corner_8_16_32_64.json 4 worst 8,16,32,64 corner`; `python docs/trigger_v3/convergence_tables.py facet=<file>` |
+| tolerance stated and justified against the rule margins, not chosen to pass | PASS | Unchanged from the first submission (set before these runs): break 0.001°, hold 0.01°, R1 / R3 / R4 0.001 mm, pull 0.05 N, each below the smallest margin (convergence.md 8.3). The six misses are reported, not absorbed by a wider tolerance. | convergence.md 8.3 |
+| preferred route: true arcs; no check, corner measure or threshold changed; a measure question parked with numbers | PASS | Exact circle-on-chain contacts for both dowels. The corner measure is read on a finer export of the same generator; `CORNER_TURN_DEG`, `CORNER_WINDOW_MM`, `CORNER_CONTACT_MIN_MM`, `R4_HELD_FRACTION` are untouched. `convex_corner_points` returns bit-identical results (test). Parked question restated with three options. | `git diff e2531d4 HEAD -- px2_twin/sims/latch_contact/sim.py`; `ops/parked/TRIG-11-corner-measure.md` |
+| every rule that fails on the converged geometry listed | PASS (list below) | R7 and R4 at μ 0.30 everywhere; R4 at μ 0.15 on mc777_55 and mc777_102; R8 by the contact statics | convergence.md 8.8 |
+| R14 step independence still holds; pytest green | PASS / see last line | step / half / quarter: **0 of 24 differ** (unrounded R4 ≤ 0.000011 mm). pytest: see below. | `python docs/trigger_v3/convergence_study.py audit_out/trig11r/conv_step.json 4 step`; `python -m pytest -q` |
+| SUP 03:00: start with the exact nose dowel; mc777_55 μ 0.15 converged | PASS (first submission) | internal increments ×1 / ½ / ¼: 3.700684 / 3.700684 / 3.700623° | `python docs/trigger_v3/convergence_study.py <out> 4 internal` |
 
-Rules that FAIL on the converged geometry (517 N; values for TRIG-02 / TRIG-04 / TRIG-07, not fixed here):
+Audit #1 findings:
+1. Delivered: R1 / R3 / R4 are read on a converged export with no measure changed. The audit's specific route (k = 8,
+   tolerance / k) was run on all 24 and does not converge (0.0086 mm). The report, convergence.md 8.3 / 8.4 and the
+   parked note are corrected; the parked note now has three options.
+2. The facet test now uses the stated 0.001° (`test_exact_contact_does_not_depend_on_the_facets`). New:
+   `test_corner_measure_converged_on_the_delivered_export` (mc777_55 μ 0.15, k = 16 against 64 within 0.001 mm; the
+   observed k = 32 miss of 0.0012 mm is pinned and named in the docstring, it is not a tolerance),
+   `test_corner_points_identical_to_all_pairs` and `test_spec_whose_outlines_are_not_the_generators_is_not_refined`.
 
-| rule | where | check's value | true-feature value |
-|---|---|---|---|
-| R7 break 2–4° | μ 0.30, nominal and all 7 instances | 4.276–4.495° (nominal 4.311) | same |
-| R4 ≥ 0.3 mm | μ 0.30, nominal and all 7 | 0.208–0.242 (nominal 0.237) | 0.202–0.237 (nominal 0.236) |
-| R4 ≥ 0.3 mm | μ 0.15, mc777_55 | 0.297 | 0.291 |
-| R4 ≥ 0.3 mm | μ 0.15, mc777_102 | 0.303 (PASS; FAIL at k = 8) | **0.2975** |
-| R8 pull, contact statics (TRIG-01 §7; the reported pull is still the legacy one: 27.14 / 36.67 N, PASS) | nominal, trigger 0° | n/a | 33.45 N at μ 0.15 (limit 30), 57.95 N at μ 0.30 (limit 45) |
+Rules that FAIL on the delivered geometry (517 N; for TRIG-02 / TRIG-04 / TRIG-07, not fixed here):
 
-At μ 0.05 everything passes in the 8 geometries. The dry contact (μ 0.30) fails R4 and R7 everywhere, so the release
-relies on oil. This goes in the first lines of the TRIG-10 handoff.
+| rule | where | value |
+|---|---|---|
+| R7 break 2–4° | μ 0.30, nominal and all 7 instances | 4.276–4.495° (nominal 4.311) |
+| R4 ≥ 0.3 mm | μ 0.30, nominal and all 7 | 0.2015–0.2368 mm (nominal 0.2351) |
+| R4 ≥ 0.3 mm | μ 0.15, mc777_55 | 0.2904 |
+| R4 ≥ 0.3 mm | μ 0.15, mc777_102 | 0.2963 (was reported 0.303 PASS) |
+| R8 pull, contact statics (the reported pull is still the legacy one: 27.14 / 36.67 N, PASS) | nominal, trigger 0° | 33.45 N at μ 0.15 (limit 30), 57.95 N at μ 0.30 (limit 45) |
+
+At μ 0.05 everything passes. The dry contact (μ 0.30) fails R4 and R7 everywhere, so the release relies on oil (first
+lines of the TRIG-10 handoff). Nominal R3 is 0.8793 mm and R1 is 1.3448 mm.
 
 ## Assumptions
 
@@ -74,39 +88,53 @@ relies on oil. This goes in the first lines of the TRIG-10 handoff.
 |---|---|---|
 | String force at the nut | 517 N (preset `trigger_v3_candidate`) | simulated (upstream draw_force) |
 | Friction, both contacts | 0.05 / 0.15 / 0.30, Coulomb, same at both | assumed |
-| As-built instances | the reviewer's (`r14.jsonl`, `mc.jsonl`, `corners.jsonl`, copied from `<onedrive_px2>/DigitalTwin/audit_out/review_runs/`) | assumed (tolerance bands D12) |
-| Catch insert geometry | as `_nut` builds it: blade on the face plane through C_ns, `ns_blade_len_in_mm` in, out to 0.05 inside R_periphery, every corner broken with `edge_break_mm` | design parameters (generator) |
-| Fit tolerance of features on outlines / overlap guard | 0.005 mm / 0.003 mm (TRIG-01 values, reused) | solver parameters |
+| As-built instances | the reviewer's (`r14.jsonl`, `mc.jsonl`), copied from `<onedrive_px2>/DigitalTwin/audit_out/review_runs/` | assumed (tolerance bands D12) |
+| Catch insert and blade geometry | as the generator builds it; contact features from `trigger_v3.contact_features` | design parameters |
+| Corner export | QS × 16, SIMPLIFY_MM / 256 (1.2e-5 mm), same features and pivots as the spec | solver/export parameter, chosen from the study (k = 8 still jumped, k = 32 / 64 change nothing in pass/fail; mean run 34 s at k = 16 against 44 / 65 s at 32 / 64) |
+| Fit tolerances | features on outlines 0.005 mm, overlap guard 0.003 mm, spec-vs-generator 1e-6 mm | solver parameters |
 
 ## Alternatives considered
 
-The route was fixed by the task: exact arcs, as the supervisor directed for TRIG-01. The other option, a fine
-export proven converged, was not built. With exact contacts the mechanics are already identical at k = 1–8, and a
-finer export would not stop the vertex measure moving (it moves most between k = 4 and 8 on mc777_102). For the
-measure, the comparison is the two columns of the rule table (vertex vs true features). The pick is parked, not
-made.
+| option | converged? | mc777_102 μ 0.15 R4 | run cost (Winder, loaded) | changes a measure? |
+|---|---|---|---|---|
+| a. corner on the spec export k = 1 (first submission) | no, 0.017 mm | 0.303 PASS | mean 25.5 s | no |
+| b. whole twin on QS × 8, tolerance / 8 (audit's suggestion) | no, 0.0086 mm | 0.296 FAIL | mean 42.3 s | no |
+| **c. corner on QS × 16, tolerance / 256; mechanics on the spec (delivered)** | 0.0012 / 0.0016 mm, 18 of 24 within 0.001 | **0.2963 FAIL** | mean 34.2 s | **no** |
+| d. true-feature distance | exact | 0.2975 FAIL | not timed in the twin | yes, parked |
+
+I picked c: it is the only option that converges the check's own measure without changing it. Its residual is
+conservative and below every margin. Option d is the exact limit; adopting it changes the rule's measure, so it is
+Gabriel's call (`ops/parked/TRIG-11-corner-measure.md`).
+
+I also tried no simplification at all (chord tolerance 1e-9 mm): R4 still steps by 0.0012 mm at QS × 32, and the
+outlines reach 9000–18000 vertices. It was not adopted.
 
 ## What I did not do or check
 
-- No change to R1 / R3 / R4 measures (parked). No design change for the failing rules (TRIG-02 / 04 / 07).
-- 600 N runs (B5), the B1 midarm eye, R9 on the edge break (B2): not rerun; this task changes no geometry.
-- The latching and firing phases still use `relax()` on polygons. Only the pull statics (hold test, break, reported
-  forces, contact points) use the exact contacts. The latched frame used by R3 comes from `relax()`; its R3 is the
-  same at every solver step (8.5).
-- The true-feature distances were checked at k = 1 and 4 on 8 (case, μ), not on all 24. The remaining 16 were run at
-  k = 1 only to save time on a loaded PC. The 8 pairs were bit-identical.
-- The check's corner window (R4 at ≤ 50 % of the break, D10) and the R4 minimum position: the R4 true minimum sits at
-  the window edge in all 24.
+- The 6 (case, μ) that miss the 0.001 mm tolerance by up to 0.0006 mm are not fixed. The residual comes from where
+  shapely's buffer places arc vertices. I found no export that removes it. Option d would.
+- The mechanics (relax, contact searches, interference) stay on the k = 1 spec outlines. They were shown
+  k-independent for break, hold, pull, N_ns and N_st (24 of 24). `max_interf_mm` and `min_push_deg` were not
+  compared across k.
+- The corner export is generated once per spec content and level per process (about 7 s under load). A mean
+  candidate run went from 25.5 s (k = 1, mechanics study) to 34.2 s.
+- `tools/latch_audit.py` renders the mechanics outlines (k = 1). It does not draw the corner export.
+- The internal-increment study (audit D) was not rerun on the corner export. It moves only the break, which does not
+  depend on the export.
+- 600 N (B5), the B1 midarm eye, R9 on the edge break (B2): not run; no geometry changed.
 - 2D only: no y-tilt of the dowels.
+- Winder was at 100 % CPU throughout (logged as an event). Latch runs were 2–3× slower than in the morning.
 
 ## For the next lane
 
-- New output fields of `latch_contact`: `ns_contact_model` (exact / polygon / mixed), `ns_exact_poses`,
-  `ns_fallback_poses`, next to the `st_*` ones. Any spec from `trigger_v3` gets both exact contacts automatically. A
-  spec without generator features (`cad_baseline`, frozen presets) is unchanged.
-- `trigger_v3.contact_features(params)["nut_sear"]` gives the catch insert chain (face, catch edge break, insert end)
-  and the nose dowel. TRIG-10 / CAD-05 can take the catch face line and the edge-break arc from it directly.
-- TRIG-02 / 04 / 07: use the true-feature R4 column until the parked question is answered. mc777_102 μ 0.15 is a real
-  FAIL that the check misses at k = 1.
-- Decision needed: `ops/parked/TRIG-11-corner-measure.md`.
-- Study outputs (git-ignored): `audit_out/trig11/` in the Winder TRIG clone.
+- `sim.EXPORT_FACET_K` (mechanics, default 1) and `sim.CORNER_EXPORT_K` (corner measure, default 16). A
+  generator-backed spec is refined only when its outlines equal the generator's k = 1 export of its parameters.
+  Otherwise its own outlines are used (`corner_export_source` says which).
+- New output fields: `export_facet_k`, `export_source`, `corner_export_facet_k`, `corner_export_source`,
+  `corner_R1_latch_mm`, `corner_R3_latch_mm`, `corner_R4_mm`, `corner_R1_window_mm` (all unrounded). TRIG-02 / 04 /
+  07: read R1 / R3 / R4 from these fields, not from `gate3_tolerance`'s `at_latch`, which uses the k = 1 spec outlines.
+- `trigger_v3.generate(params, facet_k=1, simplify_div=None)`. Committed spec files stay at k = 1.
+- `facet_study.py ... [mech|corner]` refines one export or the other.
+- Decision needed: `ops/parked/TRIG-11-corner-measure.md` (A delivered, B true-feature, C old).
+
+pytest: `python -m pytest -q` full suite on the final code, **402 passed, 0 failed or errored, exit 0** (`audit_out/trig11r/pytest_full.log`; `-q` plus `addopts -q` prints no summary line). `pytest px2_twin/sims/latch_contact/test_trig11.py`: 9 passed.
