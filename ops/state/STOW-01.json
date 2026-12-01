@@ -1,7 +1,7 @@
 {
  "task": "STOW-01",
- "state": "auditing",
- "audits": 0,
+ "state": "doing",
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -24,11 +24,25 @@
    "to": "auditing",
    "by": "AUD-W",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T14:46:28+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W",
+   "note": "audit #1: rework, see ops/audits/STOW-01.1.md"
+  },
+  {
+   "t": "2026-12-01T16:07:40+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "VIS",
+   "note": ""
   }
  ],
  "branch": "task/STOW-01",
- "by": "AUD-W",
- "time": "2026-12-01T14:19:01+01:00",
+ "by": "VIS",
+ "time": "2026-12-01T16:07:40+01:00",
  "note": "",
  "commit": "5b3aa9af1dc987cf58f69acf5241ecc3e3b435c3",
  "auditor": "AUD-W"
