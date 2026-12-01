@@ -115,6 +115,6 @@ None needed. Every question had one CAD answer. "Channel" (the CAD-02 wording) a
 
 ## pytest
 
-**`python -m pytest -q -p no:cacheprovider`: exit 0, 483 progress dots, 0 F, 0 E**, on the rework merged with origin/main (88f7716 plus the report/doc text commits, which change no code). The repo's `addopts = "-q"` plus `-q` suppresses the count line, so the count is from the progress dots. Only warning: IntegrationWarning in `test_sections_ripped.py` (from main). Log: `C:\PX2workun\CAD.scratch\pytest_cad11_rework.log`.
+**`python -m pytest -q -p no:cacheprovider`: exit 0, 483 progress dots, 0 F, 0 E**, on the rework merged with origin/main (88f7716 plus the report/doc text commits, which change no code). The repo's `addopts = "-q"` plus `-q` suppresses the count line, so the count is from the progress dots. Only warning: IntegrationWarning in `test_sections_ripped.py` (from main). Log: `C:\PX2work\run\CAD.scratch\pytest_cad11_rework.log`.
 - `tests/test_drift.py` is in that run. CORE-27 classifies `2026-12-01_cam_grooves_hooks.json` and `2026-12-01_CAD-11_raw` by name; the rework keeps both names.
 - No test, threshold or check was touched: `git diff --name-only origin/main...HEAD` lists no file under `tests/`, `px2_twin/`, `ops/run/` or `ops/state/`.
