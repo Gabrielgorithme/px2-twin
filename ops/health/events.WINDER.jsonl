@@ -8,3 +8,4 @@
 {"t": "2026-12-01T01:11:26+01:00", "pc": "WINDER", "kind": "info", "text": "STR on WINDER: python -m pytest -q took more than 10 minutes (exit 0) during STR-05 rework 2; slower than expected"}
 {"t": "2026-12-01T01:14:04+01:00", "pc": "WINDER", "kind": "info", "text": "CORE-01: one commit pushed to task/CORE-01 after submit (f7f73bd, report only: a path typo in the test-run line; submit recorded 5e7d6ff). No code change."}
 {"t": "2026-12-01T01:32:46+01:00", "pc": "WINDER", "kind": "info", "text": "TRIG on WINDER 01:30: PC slow under my own load (10 study workers + pytest): a tasklist/wmic call hung >120 s; latch runs take 80-300 s each. No tool failure."}
+{"t": "2026-12-01T01:33:29+01:00", "pc": "WINDER", "kind": "info", "text": "BAL on WINDER: full pytest very slow (10 tests in >10 min); PC saturated by TRIG convergence_study (10 workers) and STR string_opt sweep (10 workers) plus 2 other pytest runs. Stopped my own orphaned pytest."}
