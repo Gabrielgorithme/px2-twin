@@ -1918,22 +1918,29 @@ def _resolve_st_exact(design: DesignSpec) -> dict[str, Any] | None:
         return None
     prof = raw["profiles_rel_B"]
     # fit check, in rel-B axes: blade chain on the trigger outline, dowel circle on the sear outline
-    chain, pts = f["blade"]["chain_rel_trigger_B"], []
-    for prim in chain:
+    # The chain is kept up to the first feature that is not on the outline: with the trigger's 7075 outline milled
+    # oversize, the body stands up to 0.02 mm proud of the blade spine, and the spine is then not the surface.
+    # The dowel reaching the end of the kept chain is reported by _ExactST (on_end) and that pose uses polygons.
+    trig_prep = _PolyPrep(_ensure_ccw(prof["trigger"]))
+    chain = []
+    for prim in f["blade"]["chain_rel_trigger_B"]:
         p0, p1 = np.asarray(prim["p0"], float), np.asarray(prim["p1"], float)
         if prim["type"] == "arc":
             c = np.asarray(prim["c"], float)
             a0, a1 = math.atan2(*(p0 - c)[::-1]), math.atan2(*(p1 - c)[::-1])
             da = (a1 - a0 + math.pi) % (2.0 * math.pi) - math.pi
-            pts += [c + prim["r"] * np.array([math.cos(a0 + da * k / 8), math.sin(a0 + da * k / 8)]) for k in range(9)]
+            pts = [c + prim["r"] * np.array([math.cos(a0 + da * k / 8), math.sin(a0 + da * k / 8)]) for k in range(9)]
         else:
-            pts += [p0 + (p1 - p0) * k / 8 for k in range(9)]
-    pts = np.asarray(pts)
-    sd_t, _, _ = _PolyPrep(_ensure_ccw(prof["trigger"])).sd_batch(pts[:, 0].copy(), pts[:, 1].copy())
+            pts = [p0 + (p1 - p0) * k / 8 for k in range(9)]
+        pts = np.asarray(pts)
+        sd_t, _, _ = trig_prep.sd_batch(pts[:, 0].copy(), pts[:, 1].copy())
+        if float(np.max(np.abs(sd_t))) > ST_FEATURE_FIT_MM:
+            break
+        chain.append(prim)
     dc, r = np.asarray(f["dowel"]["c_rel_sear_B"], float), float(f["dowel"]["r"])
     ang = np.radians(np.arange(0.0, 360.0, 5.0))
     sd_s, _, _ = _PolyPrep(_ensure_ccw(prof["sear"])).sd_batch(dc[0] + r * np.cos(ang), dc[1] + r * np.sin(ang))
-    if float(np.max(np.abs(sd_t))) > ST_FEATURE_FIT_MM or float(np.mean(np.abs(sd_s) <= ST_FEATURE_FIT_MM)) < 0.2:
+    if len(chain) < 2 or float(np.mean(np.abs(sd_s) <= ST_FEATURE_FIT_MM)) < 0.2:   # face + release-edge break at least
         return None
     mir = lambda q: [-float(q[0]), float(q[1])]
     return {"dowel_c": mir(dc), "r": r,

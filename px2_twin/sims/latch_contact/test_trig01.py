@@ -187,3 +187,24 @@ def test_break_is_independent_of_the_hold_lattice(mu, monkeypatch):
     b = _run(mu, 0.05, 0.125)
     assert a["st_contact_model"] == "exact" and a["st_fallback_poses"] == 0
     assert a["sear_break_deg"] == b["sear_break_deg"]
+
+
+def test_oversize_trigger_body_keeps_the_exact_face_and_edge_break(tmp_path):
+    """As-built instance with the trigger's 7075 outline milled 0.02 oversize: the body stands proud of the blade
+    spine, so the spine is dropped from the exact chain; the face and the release-edge break are still exact."""
+    import json
+    from px2_twin.core.paths import SNAPSHOTS_DIR
+    from px2_twin.sims.latch_contact import trigger_v3 as G
+
+    d = load_preset(PRESET)
+    raw = json.loads((SNAPSHOTS_DIR / d.latch.profile_spec_file).read_text(encoding="utf-8"))
+    assert [c["name"] for c in S._resolve_st_exact(d)["chain"]] == ["face", "release_edge_break", "spine"]
+    params = {**raw["parameters"], "tol_offset_mm": {"nut": 0.0, "sear": 0.0, "trigger": 0.02}}
+    p = tmp_path / "oversize.json"
+    p.write_text(json.dumps({**raw, **G.generate(params), "parameters": params}))
+    d.latch.profile_spec_file = str(p)
+    assert [c["name"] for c in S._resolve_st_exact(d)["chain"]] == ["face", "release_edge_break"]
+    # outlines that do not come from the stated parameters: no exact contact at all
+    params_bad = {**raw["parameters"], "st_engagement_mm": raw["parameters"].get("st_engagement_mm", 0.85) + 0.3}
+    p.write_text(json.dumps({**raw, "parameters": params_bad}))
+    assert S._resolve_st_exact(d) is None
