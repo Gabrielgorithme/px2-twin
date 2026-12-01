@@ -16,7 +16,8 @@ used for every y).
 Contact point and force: from the as-built runs (design asbuilt16 / asbuilt17), latched frame: contact_st_B and
 fn_st_B (unit normal on the sear from the trigger, B), N_st; friction mu * N_st along the tangent added in the sense
 that increases |M| (worse case; stated). Rule compared: R9(d) of the brief (7075 tooth/lever root bending
-SF >= 2 on 503 MPa at 600 N, i.e. 251.5 MPa): the rule the sear body already carries. Nothing is changed.
+SF >= 2 on 503 MPa at 600 N, i.e. 251.5 MPa): the rule the sear body already carries. The CAD assigns 6061-T6 to
+Sear-1 (Sy 276, SF 2 -> 138 MPa); both are given and the lower governs. Nothing is changed.
 """
 import json
 import math
@@ -29,9 +30,12 @@ from shapely.geometry import LineString
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists())
 sys.path.insert(0, str(ROOT))
 
-SY_7075 = 503.0           # MPa, 7075-T6 yield (brief R9(d) basis), assumed handbook value
+SY_7075 = 503.0           # MPa, 7075-T6 yield (brief R9(d) basis, the design basis), assumed handbook value
+SY_6061 = 276.0           # MPa, 6061-T6 yield: the material the CAD assigns to Sear-1 (CAD-02 `materials`), assumed handbook value
 SF_R9D = 2.0
-NY = 421                  # y samples over -5.25..5.25 (dy 0.025 mm)
+NY = 211                  # y samples over -5.25..5.25 (dy 0.05 mm)
+_SEC = {}
+_CUT = {}
 
 
 def cut_props(P, p0, n_cut, with_hole=True):
@@ -44,7 +48,10 @@ def cut_props(P, p0, n_cut, with_hole=True):
     strips = []                                     # (y, s0, s1) along t from p0
     for y in ys:
         yy = y if with_hole else (0.9 if abs(y) < 0.8 else y)
-        poly = P.section(yy).polygon()
+        key = round(yy, 6) if abs(yy) < 0.8 else 0.9 * (1 if yy > 0 else -1)   # outside the hole band every y is the same face
+        if key not in _SEC:
+            _SEC[key] = P.section(key).polygon()
+        poly = _SEC[key]
         g = poly.intersection(line)
         parts = [g] if g.geom_type == "LineString" else list(getattr(g, "geoms", []))
         for seg in parts:
@@ -94,10 +101,13 @@ def main(runs, out):
         for fr_sign in (+1, -1):
             F = r["N_st"] * (nvec + fr_sign * r["mu"] * np.array([-nvec[1], nvec[0]]))
             for hole_on in (True, False):
-                cuts = [("sweep", S + u * s) for s in np.arange(2.5, np.linalg.norm(C - S) - 0.3, 0.1)]
+                cuts = [("sweep", S + u * s) for s in np.arange(2.5, np.linalg.norm(C - S) - 0.3, 0.25)]
                 cuts += [("hole mouth", mouth), ("hole mid", (mouth + floor) / 2), ("hole floor", floor)]
                 for name, p0 in cuts:
-                    pr = cut_props(P, p0, u, hole_on)
+                    ck = (tuple(np.round(p0, 6)), tuple(np.round(u, 6)), hole_on)
+                    if ck not in _CUT:
+                        _CUT[ck] = cut_props(P, p0, u, hole_on)
+                    pr = _CUT[ck]
                     if pr is None:
                         continue
                     s = stress(pr, C, F)
@@ -109,8 +119,9 @@ def main(runs, out):
                     "cuts": {f"{a} / {b}": {kk: (round(vv, 4) if isinstance(vv, float) else vv) for kk, vv in v.items()}
                              for (a, b), v in sorted(best.items())}})
         print(r["design"], r["mu"], r["F_N"], r["N_st"], {f"{a}/{b}": round(v["sigma"], 1) for (a, b), v in sorted(best.items())}, flush=True)
-    allow = SY_7075 / SF_R9D
-    Path(out).write_text(json.dumps({"allowable_MPa_R9d": allow, "Sy_MPa": SY_7075, "rows": res}, indent=1))
+    allow = {"7075-T6 (design basis)": SY_7075 / SF_R9D, "6061-T6 (CAD assignment)": SY_6061 / SF_R9D}
+    Path(out).write_text(json.dumps({"rule": "R9(d): 7075 tooth/lever root bending SF >= 2 on Sy at 600 N (brief section 3)",
+                                     "allowable_MPa_by_material": allow, "governs": min(allow.values()), "rows": res}, indent=1))
 
 
 if __name__ == "__main__":

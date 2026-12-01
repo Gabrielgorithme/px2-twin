@@ -31,6 +31,8 @@ def r7_ok(r):
 
 def r8_ok(r):
     p, mu = r["pull_N"], r["mu"]
+    if p is None or p <= 0.0 or not r["break_deg"]:      # no held position: nothing to pull (twin latch_trigger_pull FAILs too)
+        return False
     if mu == 0.15:
         return 15.0 <= p <= 30.0
     if mu == 0.05:
