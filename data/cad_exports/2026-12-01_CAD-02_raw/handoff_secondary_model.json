@@ -1,0 +1,21 @@
+{
+ "source": "Handoff_2026-11-29/code/draw_force/strings.py secondary(LOAD['A'], LOAD['phi']) with geom.py constants, run 2026-12-01 on the MSI",
+ "provenance": "simulated: output of the handoff draw-force model (arcs with rounded centres), not a CAD read",
+ "definition": "L = span + s: span = straight from the post centre POST to the tangent point on the secondary pitch curve; s = arc length along the pitch curve from the tangent point to its fixed end",
+ "frame_note": "points as the handoff code returns them (its world frame for the Load configuration)",
+ "L": 165.0199,
+ "span": 116.4167,
+ "wrap": 48.6032,
+ "POST": [
+  -188.187,
+  27.677
+ ],
+ "tangent_point": [
+  -79.565,
+  69.559
+ ],
+ "fixed_point": [
+  -53.8358,
+  50.1946
+ ]
+}

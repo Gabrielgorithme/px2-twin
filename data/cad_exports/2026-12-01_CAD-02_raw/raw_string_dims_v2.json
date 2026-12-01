@@ -1,0 +1,399 @@
+{
+"LoadPrimaryString^PX2-1": {
+"features": [
+[
+"Comments",
+"CommentsFolder"
+],
+[
+"Favorites",
+"FavoriteFolder"
+],
+[
+"History",
+"HistoryFolder"
+],
+[
+"Selection Sets",
+"SelectionSetFolder"
+],
+[
+"Sensors",
+"SensorFolder"
+],
+[
+"Design Binder",
+"DocsFolder"
+],
+[
+"Annotations",
+"DetailCabinet"
+],
+[
+"Surface Bodies",
+"SurfaceBodyFolder"
+],
+[
+"Solid Bodies",
+"SolidBodyFolder"
+],
+[
+"Lights and Cameras",
+"EnvFolder"
+],
+[
+"Markups",
+"InkMarkupFolder"
+],
+[
+"Equations",
+"EqnFolder"
+],
+[
+"Dyneema (UHMWPE fibre)",
+"MaterialFolder"
+],
+[
+"Front Plane",
+"RefPlane"
+],
+[
+"Top Plane",
+"RefPlane"
+],
+[
+"Right Plane",
+"RefPlane"
+],
+[
+"Origin",
+"OriginProfileFeature"
+],
+[
+"Plane1",
+"RefPlane"
+],
+[
+"Sketch2",
+"ProfileFeature"
+],
+[
+"Sweep1",
+"Sweep"
+],
+[
+"Sweep2",
+"Sweep"
+],
+[
+"Mirror1",
+"MirrorSolid"
+]
+],
+"dimensions": [
+[
+"D3@Sketch2@LoadPrimaryString^PX2.Part",
+1.5,
+"ProfileFeature",
+2
+],
+[
+"D4@Sketch2@LoadPrimaryString^PX2.Part",
+1.5,
+"ProfileFeature",
+2
+],
+[
+"D1@Sketch2@LoadPrimaryString^PX2.Part",
+12.0,
+"ProfileFeature",
+2
+],
+[
+"D3@Sweep1@LoadPrimaryString^PX2.Part",
+3.0,
+"Sweep",
+2
+],
+[
+"D3@Sketch2@LoadPrimaryString^PX2.Part",
+1.5,
+"Sweep",
+2
+],
+[
+"D4@Sketch2@LoadPrimaryString^PX2.Part",
+1.5,
+"Sweep",
+2
+],
+[
+"D1@Sketch2@LoadPrimaryString^PX2.Part",
+12.0,
+"Sweep",
+2
+],
+[
+"D3@Sweep2@LoadPrimaryString^PX2.Part",
+3.0,
+"Sweep",
+2
+],
+[
+"D3@Sketch2@LoadPrimaryString^PX2.Part",
+1.5,
+"Sweep",
+2
+],
+[
+"D4@Sketch2@LoadPrimaryString^PX2.Part",
+1.5,
+"Sweep",
+2
+],
+[
+"D1@Sketch2@LoadPrimaryString^PX2.Part",
+12.0,
+"Sweep",
+2
+]
+],
+"external_refs": [
+{
+"modele": "C:\\Users\\gabri\\OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+"composant": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LeftCam.SLDPRT",
+"fonction": "Plane1",
+"type": " Edge",
+"statut": 3,
+"entite": "Edge of A. Cam<1>/LeftCam<1>",
+"fonction_composant": "LoadPrimaryString^PX2<1>"
+},
+{
+"modele": "C:\\Users\\gabri\\OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+"composant": "C:\\Users\\gabri\\OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+"fonction": "Sketch2  of  Sweep1",
+"type": "Line",
+"statut": 3,
+"entite": "Right Plane of PX2",
+"fonction_composant": "LoadPrimaryString^PX2<1>"
+},
+{
+"modele": "C:\\Users\\gabri\\OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+"composant": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LeftCam.SLDPRT",
+"fonction": "Sketch2  of  Sweep1",
+"type": "Spline",
+"statut": 3,
+"entite": "Edge of A. Cam<1>/LeftCam<1>",
+"fonction_composant": "LoadPrimaryString^PX2<1>"
+},
+{
+"modele": "C:\\Users\\gabri\\OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+"composant": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LeftCam.SLDPRT",
+"fonction": "Sketch2  of  Sweep1",
+"type": "Spline",
+"statut": 3,
+"entite": "Edge of A. Cam<1>/LeftCam<1>",
+"fonction_composant": "LoadPrimaryString^PX2<1>"
+},
+{
+"modele": "C:\\Users\\gabri\\OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+"composant": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\NutV2.SLDPRT",
+"fonction": "Sketch2  of  Sweep1",
+"type": "Point",
+"statut": 3,
+"entite": "Vertex of A. Slider<1>/NutV2<1>",
+"fonction_composant": "LoadPrimaryString^PX2<1>"
+}
+]
+},
+"LoadSecondaryString^PX2-1": {
+"features": [
+[
+"Comments",
+"CommentsFolder"
+],
+[
+"Favorites",
+"FavoriteFolder"
+],
+[
+"History",
+"HistoryFolder"
+],
+[
+"Selection Sets",
+"SelectionSetFolder"
+],
+[
+"Sensors",
+"SensorFolder"
+],
+[
+"Design Binder",
+"DocsFolder"
+],
+[
+"Annotations",
+"DetailCabinet"
+],
+[
+"Surface Bodies",
+"SurfaceBodyFolder"
+],
+[
+"Solid Bodies",
+"SolidBodyFolder"
+],
+[
+"Lights and Cameras",
+"EnvFolder"
+],
+[
+"Markups",
+"InkMarkupFolder"
+],
+[
+"Equations",
+"EqnFolder"
+],
+[
+"Dyneema (UHMWPE fibre)",
+"MaterialFolder"
+],
+[
+"Front Plane",
+"RefPlane"
+],
+[
+"Top Plane",
+"RefPlane"
+],
+[
+"Right Plane",
+"RefPlane"
+],
+[
+"Origin",
+"OriginProfileFeature"
+],
+[
+"Plane1",
+"RefPlane"
+],
+[
+"Sketch2",
+"ProfileFeature"
+],
+[
+"Plane2",
+"RefPlane"
+],
+[
+"Sketch3",
+"ProfileFeature"
+],
+[
+"3DSketch1",
+"3DProfileFeature"
+],
+[
+"Sweep1",
+"Sweep"
+],
+[
+"Sweep2",
+"Sweep"
+],
+[
+"Sweep3",
+"Sweep"
+],
+[
+"Mirror2",
+"MirrorSolid"
+]
+],
+"dimensions": [
+[
+"D1@Sketch2@LoadSecondaryString^PX2.Part",
+14.0,
+"ProfileFeature",
+2
+],
+[
+"D1@Sketch3@LoadSecondaryString^PX2.Part",
+14.0,
+"ProfileFeature",
+2
+],
+[
+"D3@Sweep1@LoadSecondaryString^PX2.Part",
+3.0,
+"Sweep",
+2
+],
+[
+"D1@Sketch2@LoadSecondaryString^PX2.Part",
+14.0,
+"Sweep",
+2
+],
+[
+"D3@Sweep2@LoadSecondaryString^PX2.Part",
+3.0,
+"Sweep",
+2
+],
+[
+"D1@Sketch3@LoadSecondaryString^PX2.Part",
+14.0,
+"Sweep",
+2
+],
+[
+"D3@Sweep3@LoadSecondaryString^PX2.Part",
+3.0,
+"Sweep",
+2
+],
+[
+"D1@Sketch2@LoadSecondaryString^PX2.Part",
+14.0,
+"Sweep",
+2
+]
+],
+"external_refs": [
+{
+"modele": "C:\\Users\\gabri\\OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+"composant": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LeftCam.SLDPRT",
+"fonction": "Plane1",
+"type": " Edge",
+"statut": 3,
+"entite": "Edge of A. Cam<1>/LeftCam<1>",
+"fonction_composant": "LoadSecondaryString^PX2<1>"
+},
+{
+"modele": "C:\\Users\\gabri\\OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+"composant": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\CableKnob.SLDPRT",
+"fonction": "Plane2",
+"type": " Face",
+"statut": 0,
+"entite": "Face of A. Handles<1>/CableKnob<1>",
+"fonction_composant": "LoadSecondaryString^PX2<1>"
+},
+{
+"modele": "C:\\Users\\gabri\\OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+"composant": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Tensioner.SLDPRT",
+"fonction": "Plane2",
+"type": " Face",
+"statut": 0,
+"entite": "Face of A. Handles<1>/Tensioner<1>",
+"fonction_composant": "LoadSecondaryString^PX2<1>"
+}
+]
+},
+"_meta": {
+"read": "features, display dimensions (IDimension.SystemValue mm, DrivenState) and external_refs() of the two Load string parts; PX2.SLDASM read-only, Load as saved"
+}
+}

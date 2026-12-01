@@ -1,0 +1,3470 @@
+{
+"A. Slider-1/TriggerLeft-1": {
+"features": [
+[
+"6061-T6 (SS)",
+"MaterialFolder",
+false
+],
+[
+"Front Plane",
+"RefPlane",
+false
+],
+[
+"Top Plane",
+"RefPlane",
+false
+],
+[
+"Right Plane",
+"RefPlane",
+false
+],
+[
+"Origin",
+"OriginProfileFeature",
+false
+],
+[
+"Sketch1",
+"ProfileFeature",
+false
+],
+[
+"Boss-Extrude1",
+"Extrusion",
+false
+],
+[
+"Fillet1",
+"Fillet",
+false
+],
+[
+"Chamfer1",
+"Chamfer",
+false
+],
+[
+"Sketch3",
+"ProfileFeature",
+false
+],
+[
+"Sketch4",
+"ProfileFeature",
+false
+],
+[
+"Cut-Extrude2",
+"Cut",
+false
+],
+[
+"Fillet4",
+"Fillet",
+false
+],
+[
+"Sketch5",
+"ProfileFeature",
+false
+],
+[
+"Tap Drill for M3 Tap1",
+"HoleWzd",
+false
+],
+[
+"Sketch9",
+"ProfileFeature",
+false
+],
+[
+"Sketch7",
+"ProfileFeature",
+false
+],
+[
+"Boss-Extrude2",
+"ICE",
+false
+],
+[
+"Fillet6",
+"Fillet",
+false
+],
+[
+"Sketch8",
+"ProfileFeature",
+false
+],
+[
+"Cut-Extrude3",
+"Cut",
+false
+],
+[
+"Chamfer3",
+"Chamfer",
+false
+],
+[
+"Cut-Extrude5",
+"ICE",
+false
+],
+[
+"Fillet7",
+"Fillet",
+false
+],
+[
+"Chamfer4",
+"Chamfer",
+false
+],
+[
+"VarFillet1",
+"VarFillet",
+false
+]
+],
+"dimensions": [
+[
+"D1@Sketch1@TriggerLeft.Part",
+3.0,
+"ProfileFeature"
+],
+[
+"D4@Sketch1@TriggerLeft.Part",
+4.0,
+"ProfileFeature"
+],
+[
+"D5@Sketch1@TriggerLeft.Part",
+10.0,
+"ProfileFeature"
+],
+[
+"D6@Sketch1@TriggerLeft.Part",
+5.0,
+"ProfileFeature"
+],
+[
+"D7@Sketch1@TriggerLeft.Part",
+5.0,
+"ProfileFeature"
+],
+[
+"D9@Sketch1@TriggerLeft.Part",
+174.53293,
+"ProfileFeature"
+],
+[
+"D2@Sketch1@TriggerLeft.Part",
+26.0,
+"ProfileFeature"
+],
+[
+"D3@Sketch1@TriggerLeft.Part",
+46.0,
+"ProfileFeature"
+],
+[
+"D10@Sketch1@TriggerLeft.Part",
+2.0,
+"ProfileFeature"
+],
+[
+"D14@Sketch1@TriggerLeft.Part",
+1.8,
+"ProfileFeature"
+],
+[
+"D8@Sketch1@TriggerLeft.Part",
+2.0,
+"ProfileFeature"
+],
+[
+"D13@Sketch1@TriggerLeft.Part",
+47.0,
+"ProfileFeature"
+],
+[
+"D11@Sketch1@TriggerLeft.Part",
+40.0,
+"ProfileFeature"
+],
+[
+"D12@Sketch1@TriggerLeft.Part",
+31.0,
+"ProfileFeature"
+],
+[
+"D15@Sketch1@TriggerLeft.Part",
+18.0,
+"ProfileFeature"
+],
+[
+"D1@Boss-Extrude1@TriggerLeft.Part",
+5.25,
+"Extrusion"
+],
+[
+"D1@Sketch1@TriggerLeft.Part",
+3.0,
+"Extrusion"
+],
+[
+"D4@Sketch1@TriggerLeft.Part",
+4.0,
+"Extrusion"
+],
+[
+"D5@Sketch1@TriggerLeft.Part",
+10.0,
+"Extrusion"
+],
+[
+"D6@Sketch1@TriggerLeft.Part",
+5.0,
+"Extrusion"
+],
+[
+"D7@Sketch1@TriggerLeft.Part",
+5.0,
+"Extrusion"
+],
+[
+"D9@Sketch1@TriggerLeft.Part",
+174.53293,
+"Extrusion"
+],
+[
+"D2@Sketch1@TriggerLeft.Part",
+26.0,
+"Extrusion"
+],
+[
+"D3@Sketch1@TriggerLeft.Part",
+46.0,
+"Extrusion"
+],
+[
+"D10@Sketch1@TriggerLeft.Part",
+2.0,
+"Extrusion"
+],
+[
+"D14@Sketch1@TriggerLeft.Part",
+1.8,
+"Extrusion"
+],
+[
+"D8@Sketch1@TriggerLeft.Part",
+2.0,
+"Extrusion"
+],
+[
+"D13@Sketch1@TriggerLeft.Part",
+47.0,
+"Extrusion"
+],
+[
+"D11@Sketch1@TriggerLeft.Part",
+40.0,
+"Extrusion"
+],
+[
+"D12@Sketch1@TriggerLeft.Part",
+31.0,
+"Extrusion"
+],
+[
+"D15@Sketch1@TriggerLeft.Part",
+18.0,
+"Extrusion"
+],
+[
+"D1@Fillet1@TriggerLeft.Part",
+0.25,
+"Fillet"
+],
+[
+"D1@Chamfer1@TriggerLeft.Part",
+0.5,
+"Chamfer"
+],
+[
+"D2@Chamfer1@TriggerLeft.Part",
+785.39816,
+"Chamfer"
+],
+[
+"D2@Sketch3@TriggerLeft.Part",
+15.0,
+"ProfileFeature"
+],
+[
+"D1@Sketch4@TriggerLeft.Part",
+20.0,
+"ProfileFeature"
+],
+[
+"D2@Sketch4@TriggerLeft.Part",
+7.0,
+"ProfileFeature"
+],
+[
+"D3@Sketch4@TriggerLeft.Part",
+7.0,
+"ProfileFeature"
+],
+[
+"D1@Sketch4@TriggerLeft.Part",
+20.0,
+"Cut"
+],
+[
+"D2@Sketch4@TriggerLeft.Part",
+7.0,
+"Cut"
+],
+[
+"D3@Sketch4@TriggerLeft.Part",
+7.0,
+"Cut"
+],
+[
+"D1@Fillet4@TriggerLeft.Part",
+3.0,
+"Fillet"
+],
+[
+"D1@Sketch5@TriggerLeft.Part",
+3.0,
+"ProfileFeature"
+],
+[
+"D2@Sketch5@TriggerLeft.Part",
+3.0,
+"ProfileFeature"
+],
+[
+"D3@Sketch5@TriggerLeft.Part",
+40.0,
+"ProfileFeature"
+],
+[
+"Thru Hole Dia.@Sketch6@TriggerLeft.Part",
+2.5,
+"HoleWzd"
+],
+[
+"Thru Hole Depth@Sketch6@TriggerLeft.Part",
+5.25,
+"HoleWzd"
+],
+[
+"Near C'Sink Dia.@Sketch6@TriggerLeft.Part",
+2.55,
+"HoleWzd"
+],
+[
+"Near C'Sink Angle@Sketch6@TriggerLeft.Part",
+1570.79633,
+"HoleWzd"
+],
+[
+"D1@Sketch5@TriggerLeft.Part",
+3.0,
+"HoleWzd"
+],
+[
+"D2@Sketch5@TriggerLeft.Part",
+3.0,
+"HoleWzd"
+],
+[
+"D3@Sketch5@TriggerLeft.Part",
+40.0,
+"HoleWzd"
+],
+[
+"D1@Sketch9@TriggerLeft.Part",
+0.0,
+"ProfileFeature"
+],
+[
+"D1@Sketch7@TriggerLeft.Part",
+11.0,
+"ProfileFeature"
+],
+[
+"D2@Sketch7@TriggerLeft.Part",
+2967.05973,
+"ProfileFeature"
+],
+[
+"D3@Sketch7@TriggerLeft.Part",
+2.0,
+"ProfileFeature"
+],
+[
+"D1@Sketch7@TriggerLeft.Part",
+11.0,
+"ICE"
+],
+[
+"D2@Sketch7@TriggerLeft.Part",
+2967.05973,
+"ICE"
+],
+[
+"D3@Sketch7@TriggerLeft.Part",
+2.0,
+"ICE"
+],
+[
+"D1@Fillet6@TriggerLeft.Part",
+2.0,
+"Fillet"
+],
+[
+"D1@Sketch8@TriggerLeft.Part",
+4.2,
+"ProfileFeature"
+],
+[
+"D1@Cut-Extrude3@TriggerLeft.Part",
+1.0,
+"Cut"
+],
+[
+"D1@Sketch8@TriggerLeft.Part",
+4.2,
+"Cut"
+],
+[
+"D1@Chamfer3@TriggerLeft.Part",
+0.5,
+"Chamfer"
+],
+[
+"D2@Chamfer3@TriggerLeft.Part",
+785.39816,
+"Chamfer"
+],
+[
+"D1@Cut-Extrude5@TriggerLeft.Part",
+1.5,
+"ICE"
+],
+[
+"D1@Sketch9@TriggerLeft.Part",
+0.0,
+"ICE"
+],
+[
+"D1@Fillet7@TriggerLeft.Part",
+20.0,
+"Fillet"
+],
+[
+"D1@Chamfer4@TriggerLeft.Part",
+0.5,
+"Chamfer"
+],
+[
+"D2@Chamfer4@TriggerLeft.Part",
+785.39816,
+"Chamfer"
+],
+[
+"D04@VarFillet1@TriggerLeft.Part",
+0.0,
+"VarFillet"
+],
+[
+"D02@VarFillet1@TriggerLeft.Part",
+1.0,
+"VarFillet"
+],
+[
+"D0@VarFillet1@TriggerLeft.Part",
+1.0,
+"VarFillet"
+],
+[
+"D01@VarFillet1@TriggerLeft.Part",
+5.0,
+"VarFillet"
+],
+[
+"D03@VarFillet1@TriggerLeft.Part",
+1.0,
+"VarFillet"
+],
+[
+"D05@VarFillet1@TriggerLeft.Part",
+0.0,
+"VarFillet"
+]
+],
+"faces": [
+{
+"surface_identity": 4002,
+"area_mm2": 23.0596,
+"box_world_mm": [
+-17.6187,
+17.9401,
+-5.25,
+-11.294,
+24.9113,
+-1.5919
+],
+"cyl_r_mm": 40.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 92.7447,
+"box_world_mm": [
+-17.7106,
+26.0303,
+-5.25,
+0.73,
+48.6897,
+-1.9996
+],
+"cyl_r_mm": 46.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 17.8377,
+"box_world_mm": [
+0.7299,
+45.7859,
+-5.25,
+3.805,
+49.0,
+-1.4012
+],
+"cyl_r_mm": 2.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 178.0417,
+"box_world_mm": [
+-1.9016,
+7.3664,
+-5.25,
+11.4361,
+45.7959,
+0.005
+],
+"cyl_r_mm": 26.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 340.6176,
+"box_world_mm": [
+-10.9507,
+-4.0,
+-0.005,
+14.0,
+23.5993,
+0.005
+],
+"plane_normal_world": [
+0.0,
+-1.0,
+0.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 0.6658,
+"box_world_mm": [
+-17.7106,
+24.9106,
+-5.25,
+-17.618,
+26.031,
+-4.4624
+],
+"plane_normal_world": [
+-0.998481,
+-0.0,
+0.055098
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 25.6139,
+"box_world_mm": [
+-11.0229,
+13.9669,
+-5.25,
+-6.3306,
+17.6116,
+-0.47
+],
+"cyl_r_mm": 20.0,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 1.5685,
+"box_world_mm": [
+-11.2947,
+17.6108,
+-5.25,
+-11.0221,
+17.9409,
+-1.5518
+],
+"cyl_r_mm": 3.0,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 29.2128,
+"box_world_mm": [
+-5.0173,
+38.745,
+-5.225,
+-2.5122,
+41.25,
+-1.495
+],
+"cyl_r_mm": 1.25,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 67.7263,
+"box_world_mm": [
+9.2632,
+-1.9931,
+-5.25,
+14.0,
+7.3664,
+0.0
+],
+"cyl_r_mm": 5.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 9.1529,
+"box_world_mm": [
+9.0,
+-1.7434,
+-5.25,
+9.0,
+0.0,
+0.0
+],
+"plane_normal_world": [
+-0.999641,
+-0.0,
+-0.026781
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 26.25,
+"box_world_mm": [
+4.0,
+0.0,
+-5.25,
+9.0,
+0.0,
+0.0
+],
+"plane_normal_world": [
+-0.026781,
+0.0,
+0.999641
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 55.1717,
+"box_world_mm": [
+-3.4824,
+-4.0,
+-5.25,
+4.0,
+0.0,
+0.0
+],
+"cyl_r_mm": 4.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 652.7025,
+"box_world_mm": [
+-17.7103,
+-4.0,
+-5.25,
+14.0,
+49.0,
+-5.25
+],
+"plane_normal_world": [
+0.0,
+-1.0,
+0.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 49.4801,
+"box_world_mm": [
+-1.5,
+-1.5,
+-5.25,
+1.5,
+1.5,
+0.0
+],
+"cyl_r_mm": 1.5,
+"cyl_axis_part": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 2.1308,
+"box_world_mm": [
+9.0,
+-1.9934,
+-5.25,
+9.2632,
+-1.7434,
+0.0
+],
+"cyl_r_mm": 0.25,
+"cyl_axis_part": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 24.3828,
+"box_world_mm": [
+-5.4247,
+5.9869,
+-5.25,
+-5.095,
+11.3358,
+0.0004
+],
+"cyl_r_mm": 20.0,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 13.7095,
+"box_world_mm": [
+-6.3313,
+11.335,
+-5.25,
+-5.0539,
+13.9676,
+-0.4569
+],
+"cyl_r_mm": 2.5,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+1.0
+]
+},
+{
+"surface_identity": 4003,
+"area_mm2": 0.2805,
+"box_world_mm": [
+-5.0422,
+38.725,
+-5.25,
+-2.4922,
+41.275,
+-5.225
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 41.0371,
+"box_world_mm": [
+-4.4703,
+16.7902,
+-5.225,
+-1.9703,
+19.2902,
+0.0
+],
+"cyl_r_mm": 1.25,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4003,
+"area_mm2": 0.2805,
+"box_world_mm": [
+-4.4953,
+16.7652,
+-5.25,
+-1.9453,
+19.3152,
+-5.225
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 32.1374,
+"box_world_mm": [
+-10.7943,
+0.3774,
+-5.25,
+-6.0696,
+4.2697,
+0.0
+],
+"plane_normal_world": [
+-0.614943,
+-0.0,
+-0.788572
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 0.937,
+"box_world_mm": [
+-10.9507,
+-1.4177,
+-5.25,
+-10.9197,
+-1.242,
+0.0
+],
+"plane_normal_world": [
+-0.989105,
+-0.0,
+0.147212
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 18.4993,
+"box_world_mm": [
+-10.3405,
+-1.8233,
+-5.25,
+-5.5709,
+-0.9823,
+0.0
+],
+"plane_normal_world": [
+0.147212,
+0.0,
+0.989105
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 10.1704,
+"box_world_mm": [
+-6.0696,
+4.2697,
+-5.25,
+-5.3413,
+5.9869,
+0.0
+],
+"cyl_r_mm": 2.0,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 12.9251,
+"box_world_mm": [
+-5.5709,
+-1.9679,
+-5.25,
+-3.4824,
+-0.9519,
+0.0
+],
+"cyl_r_mm": 2.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 6.5973,
+"box_world_mm": [
+-10.4436,
+-1.8109,
+-5.25,
+-6.1338,
+-0.0967,
+-3.15
+],
+"cyl_r_mm": 2.1,
+"cyl_axis_part": [
+0.173648,
+-0.984808,
+-0.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 6.9272,
+"box_world_mm": [
+-10.4436,
+-0.8261,
+-5.25,
+-6.3075,
+-0.0967,
+-3.15
+],
+"plane_normal_world": [
+0.147212,
+0.0,
+0.989105
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 8.5412,
+"box_world_mm": [
+-10.9507,
+-1.242,
+-5.25,
+-10.7943,
+0.3774,
+0.0
+],
+"plane_normal_world": [
+0.992435,
+0.0,
+0.122774
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 3.7123,
+"box_world_mm": [
+-10.9197,
+-1.8233,
+-5.25,
+-10.3405,
+-1.4177,
+0.0
+],
+"plane_normal_world": [
+0.595308,
+-0.0,
+-0.803497
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 119.1451,
+"box_world_mm": [
+-15.9812,
+24.6962,
+-1.505,
+3.0308,
+48.9751,
+-1.495
+],
+"plane_normal_world": [
+-0.0,
+1.0,
+-0.0
+]
+},
+{
+"surface_identity": 4005,
+"area_mm2": 69.5035,
+"box_world_mm": [
+-16.4087,
+12.7415,
+-1.505,
+-4.7704,
+30.7124,
+0.005
+],
+"torus_R_r_mm": [
+13.1881,
+20.0
+]
+},
+{
+"surface_identity": 4006,
+"area_mm2": 8.6944,
+"box_world_mm": [
+-6.3313,
+7.7743,
+-1.5737,
+-3.9613,
+14.1627,
+0.0004
+]
+},
+{
+"surface_identity": 4006,
+"area_mm2": 31.9254,
+"box_world_mm": [
+-17.7106,
+12.7415,
+-4.8551,
+-6.262,
+29.0822,
+0.0004
+]
+},
+{
+"surface_identity": 4003,
+"area_mm2": 19.2822,
+"box_world_mm": [
+-16.4918,
+28.7503,
+-2.0004,
+2.1495,
+49.0,
+-1.4012
+]
+},
+{
+"surface_identity": 4006,
+"area_mm2": 41.4737,
+"box_world_mm": [
+-6.9232,
+20.7748,
+-2.501,
+-0.6038,
+30.7084,
+1.2615
+]
+},
+{
+"surface_identity": 4006,
+"area_mm2": 58.6875,
+"box_world_mm": [
+-6.8911,
+30.6039,
+-2.501,
+3.3941,
+46.3964,
+-1.499
+]
+},
+{
+"surface_identity": 4006,
+"area_mm2": 3.4614,
+"box_world_mm": [
+2.1435,
+45.7899,
+-2.501,
+3.8071,
+48.9711,
+-1.499
+]
+}
+],
+"T": [
+0.999641334,
+0.0,
+0.026780639,
+0.026780639,
+-0.0,
+-0.999641334,
+-0.0,
+1.0,
+-0.0,
+-0.215886735,
+0.00525,
+0.006
+],
+"mass_props_note": null
+},
+"A. Slider-1/TriggerRight-1": {
+"features": [
+[
+"6061-T6 (SS)",
+"MaterialFolder",
+false
+],
+[
+"Front Plane",
+"RefPlane",
+false
+],
+[
+"Top Plane",
+"RefPlane",
+false
+],
+[
+"Right Plane",
+"RefPlane",
+false
+],
+[
+"Origin",
+"OriginProfileFeature",
+false
+],
+[
+"Sketch1-TriggerLeft1",
+"ProfileFeature",
+false
+],
+[
+"Sketch3-TriggerLeft1",
+"ProfileFeature",
+false
+],
+[
+"Sketch4-TriggerLeft1",
+"ProfileFeature",
+false
+],
+[
+"Sketch5-TriggerLeft1",
+"ProfileFeature",
+false
+],
+[
+"Sketch7-TriggerLeft1",
+"ProfileFeature",
+false
+],
+[
+"Sketch8-TriggerLeft1",
+"ProfileFeature",
+false
+],
+[
+"Sketch9-TriggerLeft1",
+"ProfileFeature",
+false
+],
+[
+"TriggerLeft1",
+"Stock",
+false
+],
+[
+"Sketch7",
+"ProfileFeature",
+false
+],
+[
+"Cut-Extrude1",
+"ICE",
+false
+],
+[
+"Cut-Extrude3",
+"ICE",
+false
+],
+[
+"Cut-Extrude2",
+"ICE",
+false
+],
+[
+"Mirror1",
+"MirrorSolid",
+false
+],
+[
+"Body-Delete/Keep 1",
+"DeleteBody",
+false
+]
+],
+"dimensions": [
+[
+"D1@Sketch1-TriggerLeft1@TriggerRight.Part",
+3.0,
+"ProfileFeature"
+],
+[
+"D4@Sketch1-TriggerLeft1@TriggerRight.Part",
+4.0,
+"ProfileFeature"
+],
+[
+"D5@Sketch1-TriggerLeft1@TriggerRight.Part",
+10.0,
+"ProfileFeature"
+],
+[
+"D6@Sketch1-TriggerLeft1@TriggerRight.Part",
+5.0,
+"ProfileFeature"
+],
+[
+"D7@Sketch1-TriggerLeft1@TriggerRight.Part",
+5.0,
+"ProfileFeature"
+],
+[
+"D9@Sketch1-TriggerLeft1@TriggerRight.Part",
+174.53293,
+"ProfileFeature"
+],
+[
+"D2@Sketch1-TriggerLeft1@TriggerRight.Part",
+26.0,
+"ProfileFeature"
+],
+[
+"D3@Sketch1-TriggerLeft1@TriggerRight.Part",
+46.0,
+"ProfileFeature"
+],
+[
+"D10@Sketch1-TriggerLeft1@TriggerRight.Part",
+2.0,
+"ProfileFeature"
+],
+[
+"D14@Sketch1-TriggerLeft1@TriggerRight.Part",
+1.8,
+"ProfileFeature"
+],
+[
+"D8@Sketch1-TriggerLeft1@TriggerRight.Part",
+2.0,
+"ProfileFeature"
+],
+[
+"D13@Sketch1-TriggerLeft1@TriggerRight.Part",
+47.0,
+"ProfileFeature"
+],
+[
+"D11@Sketch1-TriggerLeft1@TriggerRight.Part",
+40.0,
+"ProfileFeature"
+],
+[
+"D12@Sketch1-TriggerLeft1@TriggerRight.Part",
+31.0,
+"ProfileFeature"
+],
+[
+"D15@Sketch1-TriggerLeft1@TriggerRight.Part",
+18.0,
+"ProfileFeature"
+],
+[
+"D2@Sketch3-TriggerLeft1@TriggerRight.Part",
+15.0,
+"ProfileFeature"
+],
+[
+"D1@Sketch4-TriggerLeft1@TriggerRight.Part",
+20.0,
+"ProfileFeature"
+],
+[
+"D2@Sketch4-TriggerLeft1@TriggerRight.Part",
+7.0,
+"ProfileFeature"
+],
+[
+"D3@Sketch4-TriggerLeft1@TriggerRight.Part",
+7.0,
+"ProfileFeature"
+],
+[
+"D1@Sketch5-TriggerLeft1@TriggerRight.Part",
+3.0,
+"ProfileFeature"
+],
+[
+"D2@Sketch5-TriggerLeft1@TriggerRight.Part",
+3.0,
+"ProfileFeature"
+],
+[
+"D3@Sketch7-TriggerLeft1@TriggerRight.Part",
+2.0,
+"ProfileFeature"
+],
+[
+"D1@Sketch8-TriggerLeft1@TriggerRight.Part",
+4.2,
+"ProfileFeature"
+],
+[
+"D1@Sketch7@TriggerRight.Part",
+5.8,
+"ProfileFeature"
+],
+[
+"D2@Sketch7@TriggerRight.Part",
+3.1,
+"ProfileFeature"
+],
+[
+"D1@Cut-Extrude1@TriggerRight.Part",
+3.0,
+"ICE"
+],
+[
+"D1@Sketch7@TriggerRight.Part",
+5.8,
+"ICE"
+],
+[
+"D2@Sketch7@TriggerRight.Part",
+3.1,
+"ICE"
+],
+[
+"D1@Cut-Extrude3@TriggerRight.Part",
+3.0,
+"ICE"
+],
+[
+"D1@Sketch7@TriggerRight.Part",
+5.8,
+"ICE"
+],
+[
+"D2@Sketch7@TriggerRight.Part",
+3.1,
+"ICE"
+],
+[
+"D1@Sketch7@TriggerRight.Part",
+5.8,
+"ICE"
+],
+[
+"D2@Sketch7@TriggerRight.Part",
+3.1,
+"ICE"
+]
+],
+"faces": [
+{
+"surface_identity": 4002,
+"area_mm2": 23.0582,
+"box_world_mm": [
+-17.6187,
+17.9401,
+-8.9081,
+-11.294,
+24.9113,
+-5.25
+],
+"cyl_r_mm": 40.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 92.7447,
+"box_world_mm": [
+-17.7106,
+26.0303,
+-8.5004,
+0.73,
+48.6897,
+-5.25
+],
+"cyl_r_mm": 46.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 17.8377,
+"box_world_mm": [
+0.7299,
+45.7859,
+-9.0988,
+3.805,
+49.0,
+-5.25
+],
+"cyl_r_mm": 2.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 178.0423,
+"box_world_mm": [
+-1.9016,
+7.3664,
+-10.505,
+11.4361,
+45.7959,
+-5.25
+],
+"cyl_r_mm": 26.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 319.0841,
+"box_world_mm": [
+-10.9507,
+-4.0,
+-10.505,
+14.0,
+23.5993,
+-10.495
+],
+"plane_normal_world": [
+-0.0,
+1.0,
+-0.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 0.6658,
+"box_world_mm": [
+-17.7106,
+24.9106,
+-6.0376,
+-17.618,
+26.031,
+-5.25
+],
+"plane_normal_world": [
+-0.998481,
+-0.0,
+0.055098
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 25.6139,
+"box_world_mm": [
+-11.0229,
+13.9669,
+-10.03,
+-6.3306,
+17.6116,
+-5.25
+],
+"cyl_r_mm": 20.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 1.5685,
+"box_world_mm": [
+-11.2947,
+17.6108,
+-8.9482,
+-11.0221,
+17.9409,
+-5.25
+],
+"cyl_r_mm": 3.0,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 67.7263,
+"box_world_mm": [
+9.2632,
+-1.9931,
+-10.5,
+14.0,
+7.3664,
+-5.25
+],
+"cyl_r_mm": 5.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 9.1529,
+"box_world_mm": [
+9.0,
+-1.7434,
+-10.5,
+9.0,
+0.0,
+-5.25
+],
+"plane_normal_world": [
+-0.999641,
+-0.0,
+-0.026781
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 26.25,
+"box_world_mm": [
+4.0,
+0.0,
+-10.5,
+9.0,
+0.0,
+-5.25
+],
+"plane_normal_world": [
+-0.026781,
+0.0,
+0.999641
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 55.1717,
+"box_world_mm": [
+-3.4824,
+-4.0,
+-10.5,
+4.0,
+0.0,
+-5.25
+],
+"cyl_r_mm": 4.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 647.8212,
+"box_world_mm": [
+-17.7103,
+-4.0,
+-5.25,
+14.0,
+49.0,
+-5.25
+],
+"plane_normal_world": [
+-0.0,
+1.0,
+-0.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 49.4801,
+"box_world_mm": [
+-1.5,
+-1.5,
+-10.5,
+1.5,
+1.5,
+-5.25
+],
+"cyl_r_mm": 1.5,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 2.1308,
+"box_world_mm": [
+9.0,
+-1.9934,
+-10.5,
+9.2632,
+-1.7434,
+-5.25
+],
+"cyl_r_mm": 0.25,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 24.3823,
+"box_world_mm": [
+-5.4247,
+5.9869,
+-10.5004,
+-5.095,
+11.3358,
+-5.25
+],
+"cyl_r_mm": 20.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 13.7091,
+"box_world_mm": [
+-6.3313,
+11.335,
+-10.0431,
+-5.0539,
+13.9676,
+-5.25
+],
+"cyl_r_mm": 2.5,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 32.1374,
+"box_world_mm": [
+-10.7943,
+0.3774,
+-10.5,
+-6.0696,
+4.2697,
+-5.25
+],
+"plane_normal_world": [
+-0.614943,
+-0.0,
+-0.788572
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 0.937,
+"box_world_mm": [
+-10.9507,
+-1.4177,
+-10.5,
+-10.9197,
+-1.242,
+-5.25
+],
+"plane_normal_world": [
+-0.989105,
+-0.0,
+0.147212
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 18.4993,
+"box_world_mm": [
+-10.3405,
+-1.8233,
+-10.5,
+-5.5709,
+-0.9823,
+-5.25
+],
+"plane_normal_world": [
+0.147212,
+0.0,
+0.989105
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 10.1704,
+"box_world_mm": [
+-6.0696,
+4.2697,
+-10.5,
+-5.3413,
+5.9869,
+-5.25
+],
+"cyl_r_mm": 2.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 12.9251,
+"box_world_mm": [
+-5.5709,
+-1.9679,
+-10.5,
+-3.4824,
+-0.9519,
+-5.25
+],
+"cyl_r_mm": 2.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 6.5973,
+"box_world_mm": [
+-10.4436,
+-1.8109,
+-7.35,
+-6.1338,
+-0.0967,
+-5.25
+],
+"cyl_r_mm": 2.1,
+"cyl_axis_part": [
+0.173648,
+-0.984808,
+0.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 6.9272,
+"box_world_mm": [
+-10.4436,
+-0.8261,
+-7.35,
+-6.3075,
+-0.0967,
+-5.25
+],
+"plane_normal_world": [
+0.147212,
+0.0,
+0.989105
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 8.5412,
+"box_world_mm": [
+-10.9507,
+-1.242,
+-10.5,
+-10.7943,
+0.3774,
+-5.25
+],
+"plane_normal_world": [
+0.992435,
+0.0,
+0.122774
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 3.7123,
+"box_world_mm": [
+-10.9197,
+-1.8233,
+-10.5,
+-10.3405,
+-1.4177,
+-5.25
+],
+"plane_normal_world": [
+0.595308,
+-0.0,
+-0.803497
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 106.3694,
+"box_world_mm": [
+-15.9812,
+24.6962,
+-9.0057,
+3.0308,
+48.9751,
+-8.9943
+],
+"plane_normal_world": [
+0.0,
+-1.0,
+0.0
+]
+},
+{
+"surface_identity": 4005,
+"area_mm2": 69.5101,
+"box_world_mm": [
+-16.4087,
+12.7415,
+-10.505,
+-4.7704,
+30.7124,
+-8.995
+],
+"torus_R_r_mm": [
+13.1881,
+20.0
+]
+},
+{
+"surface_identity": 4006,
+"area_mm2": 8.6947,
+"box_world_mm": [
+-6.3313,
+7.7743,
+-10.5004,
+-3.9613,
+14.1627,
+-8.9263
+]
+},
+{
+"surface_identity": 4006,
+"area_mm2": 31.9261,
+"box_world_mm": [
+-17.7106,
+12.7415,
+-10.5004,
+-6.262,
+29.0822,
+-5.6449
+]
+},
+{
+"surface_identity": 4003,
+"area_mm2": 19.2822,
+"box_world_mm": [
+-16.4918,
+28.7503,
+-9.0988,
+2.1495,
+49.0,
+-8.4996
+]
+},
+{
+"surface_identity": 4006,
+"area_mm2": 41.4594,
+"box_world_mm": [
+-6.9232,
+20.7748,
+-11.7615,
+-0.6038,
+30.7084,
+-7.999
+]
+},
+{
+"surface_identity": 4006,
+"area_mm2": 49.8417,
+"box_world_mm": [
+-6.8913,
+30.6038,
+-9.0011,
+3.3942,
+46.3966,
+-7.9989
+]
+},
+{
+"surface_identity": 4006,
+"area_mm2": 3.4614,
+"box_world_mm": [
+2.1435,
+45.7899,
+-9.001,
+3.8071,
+48.9711,
+-7.999
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 18.8731,
+"box_world_mm": [
+-6.1203,
+15.1402,
+-7.5,
+-0.3203,
+20.9402,
+-7.5
+],
+"plane_normal_world": [
+0.0,
+-1.0,
+0.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 54.6637,
+"box_world_mm": [
+-6.1203,
+15.1402,
+-10.5,
+-0.3203,
+20.9402,
+-7.5
+],
+"cyl_r_mm": 2.9,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 18.8731,
+"box_world_mm": [
+-6.6672,
+37.1,
+-6.0,
+-0.8672,
+42.9,
+-6.0
+],
+"plane_normal_world": [
+0.0,
+-1.0,
+0.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 53.2931,
+"box_world_mm": [
+-6.6673,
+37.1,
+-9.1798,
+-0.8672,
+42.9,
+-6.0
+],
+"cyl_r_mm": 2.9,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 7.3042,
+"box_world_mm": [
+-5.3172,
+38.45,
+-6.0,
+-2.2172,
+41.55,
+-5.25
+],
+"cyl_r_mm": 1.55,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 21.9126,
+"box_world_mm": [
+-4.7703,
+16.4902,
+-7.5,
+-1.6703,
+19.5902,
+-5.25
+],
+"cyl_r_mm": 1.55,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+}
+],
+"T": [
+0.999641334,
+0.0,
+0.026780639,
+0.026780639,
+-0.0,
+-0.999641334,
+-0.0,
+1.0,
+-0.0,
+-0.215886735,
+0.00525,
+0.006
+],
+"mass_props_note": null
+},
+"A. Slider-1/Sear-1": {
+"features": [
+[
+"6061-T6 (SS)",
+"MaterialFolder",
+false
+],
+[
+"Front Plane",
+"RefPlane",
+false
+],
+[
+"Top Plane",
+"RefPlane",
+false
+],
+[
+"Right Plane",
+"RefPlane",
+false
+],
+[
+"Origin",
+"OriginProfileFeature",
+false
+],
+[
+"Sketch1",
+"ProfileFeature",
+false
+],
+[
+"Boss-Extrude1",
+"Extrusion",
+false
+],
+[
+"Chamfer1",
+"Chamfer",
+false
+],
+[
+"Fillet1",
+"Fillet",
+false
+],
+[
+"Fillet2",
+"Fillet",
+false
+],
+[
+"Sketch2",
+"ProfileFeature",
+false
+],
+[
+"Cut-Extrude1",
+"Cut",
+false
+],
+[
+"Sketch3",
+"ProfileFeature",
+false
+]
+],
+"dimensions": [
+[
+"D1@Sketch1@Sear.Part",
+3.0,
+"ProfileFeature"
+],
+[
+"D7@Sketch1@Sear.Part",
+0.8,
+"ProfileFeature"
+],
+[
+"D8@Sketch1@Sear.Part",
+1.25,
+"ProfileFeature"
+],
+[
+"D3@Sketch1@Sear.Part",
+87.26646,
+"ProfileFeature"
+],
+[
+"D4@Sketch1@Sear.Part",
+0.8,
+"ProfileFeature"
+],
+[
+"D5@Sketch1@Sear.Part",
+4.0,
+"ProfileFeature"
+],
+[
+"D9@Sketch1@Sear.Part",
+17.45329,
+"ProfileFeature"
+],
+[
+"D10@Sketch1@Sear.Part",
+0.6,
+"ProfileFeature"
+],
+[
+"D2@Sketch1@Sear.Part",
+1.25,
+"ProfileFeature"
+],
+[
+"D13@Sketch1@Sear.Part",
+0.08,
+"ProfileFeature"
+],
+[
+"D14@Sketch1@Sear.Part",
+1.25,
+"ProfileFeature"
+],
+[
+"D6@Sketch1@Sear.Part",
+0.75,
+"ProfileFeature"
+],
+[
+"D12@Sketch1@Sear.Part",
+3.0,
+"ProfileFeature"
+],
+[
+"D15@Sketch1@Sear.Part",
+5.0,
+"ProfileFeature"
+],
+[
+"D16@Sketch1@Sear.Part",
+349.06585,
+"ProfileFeature"
+],
+[
+"D11@Sketch1@Sear.Part",
+2.85,
+"ProfileFeature"
+],
+[
+"D1@Boss-Extrude1@Sear.Part",
+10.5,
+"Extrusion"
+],
+[
+"D1@Sketch1@Sear.Part",
+3.0,
+"Extrusion"
+],
+[
+"D7@Sketch1@Sear.Part",
+0.8,
+"Extrusion"
+],
+[
+"D8@Sketch1@Sear.Part",
+1.25,
+"Extrusion"
+],
+[
+"D3@Sketch1@Sear.Part",
+87.26646,
+"Extrusion"
+],
+[
+"D4@Sketch1@Sear.Part",
+0.8,
+"Extrusion"
+],
+[
+"D5@Sketch1@Sear.Part",
+4.0,
+"Extrusion"
+],
+[
+"D9@Sketch1@Sear.Part",
+17.45329,
+"Extrusion"
+],
+[
+"D10@Sketch1@Sear.Part",
+0.6,
+"Extrusion"
+],
+[
+"D2@Sketch1@Sear.Part",
+1.25,
+"Extrusion"
+],
+[
+"D13@Sketch1@Sear.Part",
+0.08,
+"Extrusion"
+],
+[
+"D14@Sketch1@Sear.Part",
+1.25,
+"Extrusion"
+],
+[
+"D6@Sketch1@Sear.Part",
+0.75,
+"Extrusion"
+],
+[
+"D12@Sketch1@Sear.Part",
+3.0,
+"Extrusion"
+],
+[
+"D15@Sketch1@Sear.Part",
+5.0,
+"Extrusion"
+],
+[
+"D16@Sketch1@Sear.Part",
+349.06585,
+"Extrusion"
+],
+[
+"D11@Sketch1@Sear.Part",
+2.85,
+"Extrusion"
+],
+[
+"D1@Chamfer1@Sear.Part",
+0.2,
+"Chamfer"
+],
+[
+"D2@Chamfer1@Sear.Part",
+785.39816,
+"Chamfer"
+],
+[
+"D1@Fillet1@Sear.Part",
+3.0,
+"Fillet"
+],
+[
+"D1@Fillet2@Sear.Part",
+3.0,
+"Fillet"
+],
+[
+"D1@Sketch2@Sear.Part",
+1.6,
+"ProfileFeature"
+],
+[
+"D2@Sketch2@Sear.Part",
+1.0,
+"ProfileFeature"
+],
+[
+"D1@Cut-Extrude1@Sear.Part",
+2.5,
+"Cut"
+],
+[
+"D1@Sketch2@Sear.Part",
+1.6,
+"Cut"
+],
+[
+"D2@Sketch2@Sear.Part",
+1.0,
+"Cut"
+],
+[
+"D1@Sketch3@Sear.Part",
+3.0,
+"ProfileFeature"
+],
+[
+"D2@Sketch3@Sear.Part",
+2.5,
+"ProfileFeature"
+],
+[
+"D3@Sketch3@Sear.Part",
+1.5,
+"ProfileFeature"
+]
+],
+"faces": [
+{
+"surface_identity": 4001,
+"area_mm2": 122.6627,
+"box_world_mm": [
+-5.028,
+-6.669,
+10.5,
+13.569,
+8.1783,
+10.5
+],
+"plane_normal_world": [
+0.0,
+-1.0,
+0.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 122.6627,
+"box_world_mm": [
+-5.028,
+-6.669,
+0.0,
+13.569,
+8.1783,
+0.0
+],
+"plane_normal_world": [
+0.0,
+-1.0,
+0.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 8.5616,
+"box_world_mm": [
+-5.028,
+-3.669,
+0.0,
+-5.028,
+-2.8536,
+10.5
+],
+"plane_normal_world": [
+-0.999898,
+-0.0,
+0.014273
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 38.1165,
+"box_world_mm": [
+-2.028,
+-6.669,
+0.0,
+1.6021,
+-6.669,
+10.5
+],
+"plane_normal_world": [
+-0.014273,
+-0.0,
+-0.999898
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 122.8804,
+"box_world_mm": [
+3.7298,
+-5.784,
+0.0,
+12.1151,
+2.6518,
+10.5
+],
+"plane_normal_world": [
+0.699086,
+-0.0,
+-0.715038
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 41.0763,
+"box_world_mm": [
+12.1151,
+2.6518,
+0.0,
+13.569,
+6.1767,
+10.5
+],
+"cyl_r_mm": 5.0,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 9.8458,
+"box_world_mm": [
+13.569,
+6.1767,
+0.0,
+13.569,
+7.1144,
+10.5
+],
+"plane_normal_world": [
+0.999898,
+0.0,
+-0.014273
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 9.6211,
+"box_world_mm": [
+13.0756,
+7.1144,
+0.0,
+13.569,
+7.8192,
+10.5
+],
+"cyl_r_mm": 0.75,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 11.025,
+"box_world_mm": [
+12.0889,
+7.8192,
+0.0,
+13.0756,
+8.1783,
+10.5
+],
+"plane_normal_world": [
+0.355397,
+0.0,
+0.934715
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 13.0501,
+"box_world_mm": [
+11.8765,
+6.8467,
+0.0,
+11.8982,
+8.0894,
+10.5
+],
+"plane_normal_world": [
+-0.999497,
+-0.0,
+0.031721
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 17.1875,
+"box_world_mm": [
+10.9285,
+5.6555,
+0.0,
+11.8765,
+6.8467,
+10.5
+],
+"cyl_r_mm": 1.25,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 125.6903,
+"box_world_mm": [
+-0.688,
+2.7657,
+0.0,
+10.9285,
+5.6555,
+10.5
+],
+"plane_normal_world": [
+-0.227532,
+0.0,
+0.973771
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 51.0834,
+"box_world_mm": [
+-2.85,
+-1.0573,
+0.0,
+-0.688,
+2.7657,
+10.5
+],
+"cyl_r_mm": 2.85,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 26.7504,
+"box_world_mm": [
+-3.9164,
+-2.771,
+0.0,
+-2.5574,
+-1.0573,
+10.5
+],
+"cyl_r_mm": 1.25,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 9.6172,
+"box_world_mm": [
+-4.8288,
+-2.7663,
+0.0,
+-3.9164,
+-2.6864,
+10.5
+],
+"plane_normal_world": [
+0.101365,
+0.0,
+0.994849
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 98.9602,
+"box_world_mm": [
+-1.5,
+-1.5,
+0.0,
+1.5,
+1.5,
+10.5
+],
+"cyl_r_mm": 1.5,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 2.7309,
+"box_world_mm": [
+-5.028,
+-2.8536,
+0.0,
+-4.8288,
+-2.6864,
+10.5
+],
+"plane_normal_world": [
+-0.631789,
+0.0,
+0.775141
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 2.2092,
+"box_world_mm": [
+11.8982,
+8.0894,
+0.0,
+12.0889,
+8.1783,
+10.5
+],
+"plane_normal_world": [
+-0.40964,
+0.0,
+0.912247
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 49.4801,
+"box_world_mm": [
+-5.028,
+-6.669,
+0.0,
+-2.028,
+-3.669,
+10.5
+],
+"cyl_r_mm": 3.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 24.8343,
+"box_world_mm": [
+1.6021,
+-6.669,
+0.0,
+3.7298,
+-5.784,
+10.5
+],
+"cyl_r_mm": 3.0,
+"cyl_axis_part": [
+0.0,
+0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 12.5664,
+"box_world_mm": [
+9.0731,
+1.3752,
+4.45,
+11.9741,
+4.2724,
+6.05
+],
+"cyl_r_mm": 0.8,
+"cyl_axis_part": [
+0.70922,
+-0.704987,
+-0.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 2.0106,
+"box_world_mm": [
+9.0731,
+3.1376,
+4.45,
+10.2011,
+4.2724,
+6.05
+],
+"plane_normal_world": [
+-0.699086,
+0.0,
+0.715038
+]
+}
+],
+"T": [
+-0.999898139,
+-0.0,
+0.014272775,
+-0.014272775,
+-0.0,
+-0.999898139,
+0.0,
+-1.0,
+0.0,
+-0.195089751,
+0.00525,
+0.014313461
+],
+"mass_props_note": null
+},
+"A. Slider-1/NutV2-1": {
+"features": [
+[
+"6061-T6 (SS)",
+"MaterialFolder",
+false
+],
+[
+"Front Plane",
+"RefPlane",
+false
+],
+[
+"Top Plane",
+"RefPlane",
+false
+],
+[
+"Right Plane",
+"RefPlane",
+false
+],
+[
+"Origin",
+"OriginProfileFeature",
+false
+],
+[
+"Sketch1",
+"ProfileFeature",
+false
+],
+[
+"Boss-Extrude1",
+"Extrusion",
+false
+],
+[
+"Fillet1",
+"Fillet",
+false
+],
+[
+"Fillet5",
+"Fillet",
+false
+],
+[
+"Sketch2",
+"ProfileFeature",
+false
+],
+[
+"Cut-Extrude1",
+"Cut",
+false
+],
+[
+"Fillet4",
+"Fillet",
+false
+]
+],
+"dimensions": [
+[
+"D1@Sketch1@NutV2.Part",
+3.0,
+"ProfileFeature"
+],
+[
+"D2@Sketch1@NutV2.Part",
+7.0,
+"ProfileFeature"
+],
+[
+"D3@Sketch1@NutV2.Part",
+2.25,
+"ProfileFeature"
+],
+[
+"D7@Sketch1@NutV2.Part",
+4.0,
+"ProfileFeature"
+],
+[
+"D10@Sketch1@NutV2.Part",
+1.5,
+"ProfileFeature"
+],
+[
+"D11@Sketch1@NutV2.Part",
+3.0,
+"ProfileFeature"
+],
+[
+"D15@Sketch1@NutV2.Part",
+349.06585,
+"ProfileFeature"
+],
+[
+"D5@Sketch1@NutV2.Part",
+2.0,
+"ProfileFeature"
+],
+[
+"D13@Sketch1@NutV2.Part",
+5.0,
+"ProfileFeature"
+],
+[
+"D6@Sketch1@NutV2.Part",
+2.0,
+"ProfileFeature"
+],
+[
+"D8@Sketch1@NutV2.Part",
+17.0,
+"ProfileFeature"
+],
+[
+"D9@Sketch1@NutV2.Part",
+1.0,
+"ProfileFeature"
+],
+[
+"D1@Boss-Extrude1@NutV2.Part",
+6.8,
+"Extrusion"
+],
+[
+"D1@Sketch1@NutV2.Part",
+3.0,
+"Extrusion"
+],
+[
+"D2@Sketch1@NutV2.Part",
+7.0,
+"Extrusion"
+],
+[
+"D3@Sketch1@NutV2.Part",
+2.25,
+"Extrusion"
+],
+[
+"D7@Sketch1@NutV2.Part",
+4.0,
+"Extrusion"
+],
+[
+"D10@Sketch1@NutV2.Part",
+1.5,
+"Extrusion"
+],
+[
+"D11@Sketch1@NutV2.Part",
+3.0,
+"Extrusion"
+],
+[
+"D15@Sketch1@NutV2.Part",
+349.06585,
+"Extrusion"
+],
+[
+"D5@Sketch1@NutV2.Part",
+2.0,
+"Extrusion"
+],
+[
+"D13@Sketch1@NutV2.Part",
+5.0,
+"Extrusion"
+],
+[
+"D6@Sketch1@NutV2.Part",
+2.0,
+"Extrusion"
+],
+[
+"D8@Sketch1@NutV2.Part",
+17.0,
+"Extrusion"
+],
+[
+"D9@Sketch1@NutV2.Part",
+1.0,
+"Extrusion"
+],
+[
+"D1@Fillet1@NutV2.Part",
+0.5,
+"Fillet"
+],
+[
+"D1@Fillet5@NutV2.Part",
+1.5,
+"Fillet"
+],
+[
+"D1@Sketch2@NutV2.Part",
+1.5,
+"ProfileFeature"
+],
+[
+"D2@Sketch2@NutV2.Part",
+4.884,
+"ProfileFeature"
+],
+[
+"D1@Sketch2@NutV2.Part",
+1.5,
+"Cut"
+],
+[
+"D2@Sketch2@NutV2.Part",
+4.884,
+"Cut"
+],
+[
+"D1@Fillet4@NutV2.Part",
+0.5,
+"Fillet"
+]
+],
+"faces": [
+{
+"surface_identity": 4002,
+"area_mm2": 97.9539,
+"box_world_mm": [
+2.0,
+-5.0862,
+-3.4,
+6.8446,
+9.0006,
+3.4
+],
+"cyl_r_mm": 17.0,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 9.3147,
+"box_world_mm": [
+3.965,
+9.0006,
+1.5,
+6.7014,
+12.8323,
+3.4
+],
+"cyl_r_mm": 5.0,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 9.3147,
+"box_world_mm": [
+3.965,
+9.0006,
+-3.4,
+6.7014,
+12.8323,
+-1.5
+],
+"cyl_r_mm": 5.0,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 0.5419,
+"box_world_mm": [
+3.1755,
+12.2874,
+1.5,
+3.273,
+12.5554,
+3.4
+],
+"plane_normal_world": [
+-0.944083,
+0.0,
+0.329707
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 0.5419,
+"box_world_mm": [
+3.1755,
+12.2874,
+-3.4,
+3.273,
+12.5554,
+-1.5
+],
+"plane_normal_world": [
+-0.944083,
+0.0,
+0.329707
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 6.4052,
+"box_world_mm": [
+2.9101,
+7.0,
+0.9891,
+4.25,
+10.6877,
+2.9
+],
+"cyl_r_mm": 2.25,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 6.4052,
+"box_world_mm": [
+2.9101,
+7.0,
+-2.9,
+4.25,
+10.6877,
+-0.9974
+],
+"cyl_r_mm": 2.25,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 1.598,
+"box_world_mm": [
+3.273,
+12.5554,
+1.5,
+3.965,
+12.8844,
+3.4
+],
+"cyl_r_mm": 0.5,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 1.598,
+"box_world_mm": [
+3.273,
+12.5554,
+-3.4,
+3.965,
+12.8844,
+-1.5
+],
+"cyl_r_mm": 0.5,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 3.1139,
+"box_world_mm": [
+3.085,
+10.6877,
+1.5,
+3.624,
+12.2874,
+3.4729
+],
+"cyl_r_mm": 1.5,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 3.114,
+"box_world_mm": [
+3.085,
+10.6877,
+-3.4729,
+3.624,
+12.2874,
+-1.5
+],
+"cyl_r_mm": 1.5,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 45.7119,
+"box_world_mm": [
+-3.5752,
+4.1317,
+-3.5178,
+2.9101,
+7.1178,
+3.5178
+],
+"plane_normal_world": [
+0.416404,
+-0.0,
+-0.90918
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 18.1861,
+"box_world_mm": [
+-3.873,
+1.0,
+-3.4,
+-3.873,
+3.6744,
+3.4
+],
+"plane_normal_world": [
+-0.999915,
+-0.0,
+-0.013073
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 10.2,
+"box_world_mm": [
+-5.373,
+1.0,
+-3.4,
+-3.873,
+1.0,
+3.4
+],
+"plane_normal_world": [
+-0.013073,
+0.0,
+0.999915
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 79.1386,
+"box_world_mm": [
+-5.4652,
+-5.4652,
+-3.4,
+2.0,
+1.0,
+3.4
+],
+"cyl_r_mm": 5.4652,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 64.0885,
+"box_world_mm": [
+-1.5,
+-1.5,
+-3.4,
+1.5,
+1.5,
+3.4
+],
+"cyl_r_mm": 1.5,
+"cyl_axis_part": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 111.3043,
+"box_world_mm": [
+-5.4652,
+-5.4652,
+3.4,
+6.8446,
+12.8844,
+3.4
+],
+"plane_normal_world": [
+0.0,
+-1.0,
+0.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 111.3043,
+"box_world_mm": [
+-5.4652,
+-5.4652,
+-3.4,
+6.8446,
+12.8844,
+-3.4
+],
+"plane_normal_world": [
+0.0,
+-1.0,
+0.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 3.9249,
+"box_world_mm": [
+-3.873,
+3.6744,
+-3.4,
+-3.5752,
+4.1317,
+3.4
+],
+"cyl_r_mm": 0.5,
+"cyl_axis_part": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 11.1998,
+"box_world_mm": [
+3.085,
+8.0004,
+1.5,
+6.8021,
+12.8844,
+1.5
+],
+"plane_normal_world": [
+-0.0,
+1.0,
+-0.0
+]
+},
+{
+"surface_identity": 4002,
+"area_mm2": 18.9912,
+"box_world_mm": [
+1.7804,
+6.5004,
+-1.5,
+6.8446,
+8.0851,
+1.5
+],
+"cyl_r_mm": 1.5,
+"cyl_axis_part": [
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"surface_identity": 4001,
+"area_mm2": 11.1998,
+"box_world_mm": [
+3.085,
+8.0004,
+-1.5,
+6.8021,
+12.8844,
+-1.5
+],
+"plane_normal_world": [
+0.0,
+-1.0,
+0.0
+]
+},
+{
+"surface_identity": 4005,
+"area_mm2": 4.8117,
+"box_world_mm": [
+1.4641,
+6.2426,
+-3.5178,
+4.75,
+11.5791,
+-2.7822
+],
+"torus_R_r_mm": [
+2.75,
+0.5
+]
+},
+{
+"surface_identity": 4005,
+"area_mm2": 4.8118,
+"box_world_mm": [
+1.4641,
+6.2426,
+2.7822,
+4.75,
+11.5791,
+3.5178
+],
+"torus_R_r_mm": [
+2.75,
+0.5
+]
+}
+],
+"T": [
+0.99991455,
+0.0,
+0.01307256,
+-0.01307256,
+0.0,
+0.99991455,
+0.0,
+-1.0,
+0.0,
+-0.185986735,
+0.0,
+0.016
+],
+"mass_props_note": null
+},
+"_meta": {
+"read": "feature list, display dimensions (IDimension.SystemValue x1000: mm for lengths, mrad for angles) and every body face (ISurface.Identity: 4001 plane, 4002 cylinder, 4003 cone, 4004 sphere, 4005 torus, 4006 bspline...; area; IFace2.GetBox in the assembly frame, mm) of the four latch parts. Read-only, Load as saved. No edit.",
+"note": "CORRECTION by the builder session: IFace2.GetBox is in the PART frame (key name 'box_world_mm' is wrong and kept only so the file stays as read). Map it with T (row vector, m). 'plane_normal_world' is the surface normal mapped to the assembly frame; it is not corrected for face sense."
+}
+}

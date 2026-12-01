@@ -1,6 +1,6 @@
 # PX2 CAD baseline, 2026-11-30 (task CAD-00, read-only)
 
-No SolidWorks file was edited or saved. Every number here is read from the CAD (label: `measured from CAD`; no physical test).
+No SolidWorks file was edited or saved. Every number here is read from the CAD (label: geometry read from the CAD, nothing measured; no physical test).
 Machine-readable copy: `data/cad_snapshots/2026-11-30_CAD-00_positions.json`.
 
 ## Backup
