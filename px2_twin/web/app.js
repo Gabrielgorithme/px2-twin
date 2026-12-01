@@ -2,6 +2,7 @@ import { observeCanvas } from "/web/panels/canvas_util.js";
 import { renderTopXY } from "/web/panels/top_xy.js";
 import { renderSideXZ } from "/web/panels/side_xz.js";
 import { renderLatchXZ } from "/web/panels/latch_xz.js";
+import { initLatchLayers } from "/web/panels/latch_layers.js";
 import { renderBeamY } from "/web/panels/beam_y.js";
 import { invalidateChartsCache, renderCharts } from "/web/panels/charts.js";
 import { renderScorecard } from "/web/panels/scorecard.js";
@@ -572,6 +573,7 @@ function tick(ts) {
 }
 
 async function init() {
+  initLatchLayers(); // VIS-07: layer view of the latch card; static CAD/spec data, independent of the run
   const resp = await fetch("/api/presets");
   const data = await resp.json();
   state.presets = data.presets;
