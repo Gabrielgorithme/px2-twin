@@ -107,7 +107,7 @@
    "source": "Dia 3 Dyneema-class bowstring (material not chosen, HANDOFF 3.1 / BAL brief). Solid UHMWPE 0.97 g/cm^3 gives 6.86 g/m at full packing; strand packing 0.6-0.85 -> 4.1-5.8 g/m. One weighing of 1 m makes it measured.",
    "range": [
     4.0,
-    6.0
+    6.9
    ]
   },
   "string_secondary_linear_density": {
@@ -117,7 +117,7 @@
    "source": "Same as primary: the cable is the same dia 3 cord in the CAD.",
    "range": [
     4.0,
-    6.0
+    6.9
    ]
   },
   "bolt_mass": {

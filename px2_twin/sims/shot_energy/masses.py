@@ -383,6 +383,12 @@ DERIVED_UNITS = {
     "limb_area": "mm^2", "limb_free_mass_per_side": "g", "limb_tip_rigid_mass_per_side": "g",
     "tip_rest_mass": "g", "cam_I_axle": "g*mm^2",
 }
+# Scalars read from the CAD export that the model does not take as inputs: the tip angle is used
+# inside _apply_cad to place tip_rest_com_local and the clamp grip before any override is seen, and
+# the aluminium mass feeds only the 7075 sensitivity case. An override of either would change the
+# number shown and nothing computed from it (audit BAL-01 #3, observation 1), so it is refused like
+# the cad_* records. To move the tip-rest CoM, override tip_rest_com_local.
+CAD_RECORD_SCALARS = ("tip_angle_cad_load", "tip_rest_aluminium_mass")
 PROVENANCES = ("assumed", "simulated", "measured")
 OVERRIDE_KEYS = ("value", "provenance", "source", "unit")
 # scalar items that may be zero or negative (angles); every other scalar is a mass, a density,
@@ -459,7 +465,9 @@ def load_mass_model(
     given, must equal the item's unit, otherwise the override is refused. Any other key is refused.
     Values must be finite; masses, densities, lengths, areas and inertias must be > 0; a list
     (CoM) must keep its number of components. The ``cad_*`` records read from the export cannot
-    be overridden.
+    be overridden, nor can ``tip_angle_cad_load`` and ``tip_rest_aluminium_mass``
+    (CAD_RECORD_SCALARS): the model does not take them as inputs, so an override would change the
+    label and nothing else.
     Labels: a derived item is ``measured`` only if every input it is computed from is. The limb
     width scaling (DesignSpec) and the free length (CadSnapshot) are ``assumed`` inputs, so
     ``limb_area`` and ``limb_free_mass_per_side`` stay ``assumed`` whatever the mass-file inputs
@@ -501,6 +509,11 @@ def load_mass_model(
             raise ValueError("override bolt_mass_candidates_gr; bolt_mass_candidates_g is its unit conversion")
         if k not in items and k not in DERIVED_ITEMS:
             raise ValueError(f"override of unknown item {k!r}")
+        if k in CAD_RECORD_SCALARS:
+            raise ValueError(
+                f"{k!r} is a record read from the CAD export, not an input of the model; it cannot be overridden"
+                + (" (override tip_rest_com_local to move the tip-rest CoM)" if k == "tip_angle_cad_load" else "")
+            )
         if k in DERIVED_ITEMS:
             _check_override(k, d, None, DERIVED_UNITS[k])
         else:
