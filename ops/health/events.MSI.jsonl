@@ -61,3 +61,4 @@
 {"t": "2026-12-01T13:59:55+01:00", "pc": "MSI", "kind": "info", "text": "gui request gui-1796129992: CAD-03: PX2 What's Wrong shows MirrorA. Cam-3 (warning, code 1) after a rebuild. Cause: 6 concentric"}
 {"t": "2026-12-01T14:03:54+01:00", "pc": "MSI", "kind": "info", "text": "operator MSI 14:03: two 'SOLIDWORKS Error Report' windows open (SLDEXITAPP started 13:19 and 13:51) = SolidWorks crashed twice; SLDWORKS restarted 13:55. GUI requests gui-1796129982/-992 (CAD-03 model edits) returned failed: outside operator remit (delete + save over files)."}
 {"t": "2026-12-01T14:09:03+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-27 done: Classify CAD-11's snapshot and raw export in the drift detector so CAD-11 can submit (deadlock)"}
+{"t": "2026-12-01T14:43:53+01:00", "pc": "MSI", "kind": "milestone", "text": "TRIG-11 done: Contact geometry that does not depend on faceting (dowels, edge breaks as exact arcs)"}
