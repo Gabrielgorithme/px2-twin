@@ -5,6 +5,11 @@ quasi-static). Frame B, mm, N, deg. Load 517 N at the nut. Preset `trigger_v3_ca
 the reviewer's (`<onedrive_px2>/DigitalTwin/audit_out/review_runs/{r14,mc,corners}.jsonl`, copied to
 `audit_out/review_runs/`). No check, threshold, window or tolerance band was changed.
 
+**Read section 8 first.** Sections 1 to 7 are TRIG-01: the sear–trigger contact exact, the nut–sear contact still
+faceted. Section 8 is TRIG-11: both contacts exact, the facet study over nominal and the worst 20, the stated
+convergence tolerances and the current values of every rule. Where a number in sections 2–7 differs from section 8,
+section 8 is the current one (the differences are at most 0.005° on the break and 0.001 mm on R3/R4).
+
 ## 1. What changed in the solver
 
 **Pull statics (first sessions).** The old trigger pull moved the trigger in steps and let `relax()` push the sear out
@@ -223,10 +228,18 @@ the break could depend on the lattice by up to about 0.035° (0.8 N at 23 N/°).
 mc777_55 at μ 0.15, 0.0085°). Making that contact exact is TRIG-11 (supervisor's direction: this task is limited to the
 sear–trigger contact). Request SUP-1796078470 covers it.
 
+**TRIG-11 update (facet section).** The nut–sear contact is now exact as well (section 8.1). The facet study was
+rerun on nominal and the 7 worst-20 instances, μ 0.05 / 0.15 / 0.30, k = 1 / 2 / 4 / 8 (96 runs, section 8.2):
+break, hold angle, pull, N_ns and N_st are **identical at all four k in all 24 (case, μ)**, and no pose of any run
+fell back to a polygon contact. The table above (break within 0.005°, N_st ±3 %) is the TRIG-01 state and is kept
+as history. What still moves with k is the corner measure of R1 / R3 / R4 (next paragraph, section 8.4).
+
 **R3 / R4 measure to facet vertices.** The checks take the distance from the contact point to the nearest convex
 corner vertex of the faceted outline (windowed turning, 30° in 0.25 mm). The contact point is now exact; the corner
 is still wherever the export put a vertex on the R0.1 break (first vertex at the tangent point at k = 1, which is
-why R3 reads the 0.881 mm flat land). This is a check definition and was not touched.
+why R3 reads the 0.881 mm flat land). This is a check definition and was not touched. With both contacts exact it
+is the only facet-dependent quantity left: up to 0.017 mm over k = 1–8 (mc777_102), enough to move R4 across its
+limit in one case (section 8.4). Parked for a decision, with numbers; not changed.
 
 **Two breaks on round numbers.** mc777_95 at μ 0.30 breaks at 4.500000° and mc777_102 at μ 0.15 at 3.750000°. Both
 were traced: the finger force crosses zero smoothly just before (−0.003 N at 4.5°, slope −19.5 N/°; −0.004 N at
@@ -283,3 +296,302 @@ self-closing hold at work. The legacy evaluator fixes the friction directions as
 so friction helps the finger. Once the sear opens the two models agree (3.5°; at μ 0.05 the sear has already broken there, 3.376°). If the statics are right (they pass the
 virtual-work and energy tests), R8 fails at 517 N at μ 0.15 and 0.30. TRIG-01 did not switch the reported pull to
 the new model.
+
+
+## 8. TRIG-11: exact nut–sear contact; geometry that does not depend on faceting
+
+2026-12-01, TRIG lane, PC Winder, branch `task/TRIG-11`. All numbers `simulated` (2D latch twin, rigid parts,
+Coulomb friction, quasi-static, 517 N at the nut). No check, threshold, window, corner measure or tolerance band was
+changed. Outputs of every run here: `audit_out/trig11/` (git-ignored).
+
+### 8.1 What changed
+
+The second contact of the pull statics, the sear nose cross dowel on the nut's catch blade insert, is now exact, by
+the route TRIG-01 used for the sear–trigger contact (the supervisor's direction for this task):
+- `trigger_v3.contact_features` returns a `nut_sear` entry built from the same expressions `_nut` uses for the
+  outline: the dowel (centre `P_n` + `tol_nose_dowel_B`, r = `dowel_d_mm`/2) and the blade as a chain of true
+  features from the flat outward, the way the dowel leaves at release: `catch_face` (line), `catch_edge_break` (arc,
+  `edge_break_mm`), `insert_outer_end` (line), with `tol_ns_face_mm` included.
+- `sim._resolve_ns_exact` keeps them only where they lie on the spec's own nut outline and the dowel on the sear
+  outline the nut meets (`sear_vs_nut`), within 0.005 mm, feature by feature (shared helper `_exact_from_features`;
+  the sear–trigger resolver now uses the same helper, unchanged in effect).
+- `_LatchSim._nut_on_sear` solves the nut's touching angle on the exact gap (bisected to machine precision) and
+  uses it unless the faceted outlines overlap by more than `ST_GUARD_MM` (0.003 mm) at that pose (another feature
+  touches first) or the dowel is at the end of the kept chain; then that pose uses the polygon contact and is counted
+  (`ns_fallback_poses`). Output fields `ns_contact_model` / `ns_exact_poses` / `ns_fallback_poses`.
+- `_finger_torque` (hold test) and `_eval_trigger_forces` (reported N, pull, contact points) read the nut–sear
+  point and normal from the exact contact; the 0.01° / 0.05° probe overlaps are no longer used for it.
+- Specs without generator features (`cad_baseline`, the frozen presets) keep the polygon contact.
+
+**In every run of this section both contacts are exact and the fallback count is 0.**
+
+Side effect: a latch-contact run of the candidate takes about 11 s instead of about 100 s (the polygon touching
+search of the nut was the expensive part; wall clock on Winder, under load from other lanes).
+
+Look at the part: `python -m tools.latch_audit --preset trigger_v3_candidate --tool-r 1.0 --out audit_out/trig11/audit`.
+The render shows the nose dowel on the flat of the catch insert, about 1.35 mm from the catch edge break, at latch and
+at pre-break; the tail dowel at the start of the release edge break at pre-break. Geometry is unchanged (no spec or
+outline was regenerated for the preset).
+
+### 8.2 Facet resolution (the acceptance): nominal and the worst 20, k = 1 / 2 / 4 / 8
+
+`python docs/trigger_v3/facet_study.py audit_out/trig11/facet_worst.json 4 worst 1,2,4,8`: the outlines regenerated
+with QS × k arc segments and SIMPLIFY_MM / k chord tolerance (k = 8: 192 segments per quarter, 0.000375 mm), the
+whole latch cycle rerun, nothing else changed. 8 geometries (nominal + the 7 as-built instances of the reviewer's
+worst-20 list) × 3 μ = the worst 20 (case, μ) and 4 more; 96 runs. Table:
+`python docs/trigger_v3/convergence_tables.py facet=audit_out/trig11/facet_worst.json`.
+
+| case | mu | break deg (each k) | spread deg | R3 mm (each k) | spread | R4 mm (each k) | spread | R1 mm spread | hold deg spread | pull N spread | N_ns N spread |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| mc777_102 | 0.05 | 3.334473 / 3.334473 / 3.334473 / 3.334473 | 0.000000 | 0.8660 / 0.8756 / 0.8739 / 0.8590 | 0.0166 | 0.365 / 0.375 / 0.373 / 0.358 | 0.017 | 0.0055 | 0.00 | 0.00 | 0.0 |
+| mc777_102 | 0.15 | 3.745850 / 3.745850 / 3.745850 / 3.745850 | 0.000000 | 0.8660 / 0.8756 / 0.8739 / 0.8590 | 0.0166 | 0.303 / 0.313 / 0.311 / 0.296 | 0.017 | 0.0055 | 0.00 | 0.00 | 0.0 |
+| mc777_102 | 0.3 | 4.342041 / 4.342041 / 4.342041 / 4.342041 | 0.000000 | 0.8660 / 0.8756 / 0.8739 / 0.8590 | 0.0166 | 0.214 / 0.224 / 0.222 / 0.207 | 0.017 | 0.0055 | 0.00 | 0.00 | 0.0 |
+| mc777_131 | 0.05 | 3.318359 / 3.318359 / 3.318359 / 3.318359 | 0.000000 | 0.8574 / 0.8606 / 0.8606 / 0.8617 | 0.0043 | 0.361 / 0.364 / 0.364 / 0.365 | 0.004 | 0.0026 | 0.00 | 0.00 | 0.0 |
+| mc777_131 | 0.15 | 3.709717 / 3.709717 / 3.709717 / 3.709717 | 0.000000 | 0.8574 / 0.8606 / 0.8606 / 0.8617 | 0.0043 | 0.302 / 0.305 / 0.305 / 0.306 | 0.004 | 0.0026 | 0.00 | 0.00 | 0.0 |
+| mc777_131 | 0.3 | 4.276123 / 4.276123 / 4.276123 / 4.276123 | 0.000000 | 0.8574 / 0.8606 / 0.8606 / 0.8617 | 0.0043 | 0.218 / 0.221 / 0.221 / 0.222 | 0.004 | 0.0026 | 0.00 | 0.00 | 0.0 |
+| mc777_163 | 0.05 | 3.418457 / 3.418457 / 3.418457 / 3.418457 | 0.000000 | 0.8915 / 0.8947 / 0.8932 / 0.8931 | 0.0032 | 0.378 / 0.381 / 0.38 / 0.38 | 0.003 | 0.0085 | 0.00 | 0.00 | 0.0 |
+| mc777_163 | 0.15 | 3.828857 / 3.828857 / 3.828857 / 3.828857 | 0.000000 | 0.8915 / 0.8947 / 0.8932 / 0.8931 | 0.0032 | 0.317 / 0.32 / 0.318 / 0.318 | 0.003 | 0.0085 | 0.00 | 0.00 | 0.0 |
+| mc777_163 | 0.3 | 4.424072 / 4.424072 / 4.424072 / 4.424072 | 0.000000 | 0.8915 / 0.8947 / 0.8932 / 0.8931 | 0.0032 | 0.228 / 0.232 / 0.23 / 0.23 | 0.004 | 0.0085 | 0.00 | 0.00 | 0.0 |
+| mc777_193 | 0.05 | 3.421631 / 3.421631 / 3.421631 / 3.421631 | 0.000000 | 0.8943 / 0.8943 / 0.8954 / 0.8954 | 0.0010 | 0.382 / 0.382 / 0.383 / 0.383 | 0.001 | 0.0021 | 0.00 | 0.00 | 0.0 |
+| mc777_193 | 0.15 | 3.810547 / 3.810547 / 3.810547 / 3.810547 | 0.000000 | 0.8943 / 0.8943 / 0.8954 / 0.8954 | 0.0010 | 0.324 / 0.324 / 0.325 / 0.325 | 0.001 | 0.0021 | 0.00 | 0.00 | 0.0 |
+| mc777_193 | 0.3 | 4.374023 / 4.374023 / 4.374023 / 4.374023 | 0.000000 | 0.8943 / 0.8943 / 0.8954 / 0.8954 | 0.0010 | 0.239 / 0.239 / 0.24 / 0.24 | 0.001 | 0.0021 | 0.00 | 0.00 | 0.0 |
+| mc777_55 | 0.05 | 3.289795 / 3.289795 / 3.289795 / 3.289795 | 0.000000 | 0.8526 / 0.8559 / 0.8543 / 0.8543 | 0.0032 | 0.359 / 0.362 / 0.361 / 0.361 | 0.003 | 0.0031 | 0.00 | 0.00 | 0.0 |
+| mc777_55 | 0.15 | 3.700684 / 3.700684 / 3.700684 / 3.700684 | 0.000000 | 0.8526 / 0.8559 / 0.8543 / 0.8543 | 0.0032 | 0.297 / 0.301 / 0.299 / 0.299 | 0.004 | 0.0031 | 0.00 | 0.00 | 0.0 |
+| mc777_55 | 0.3 | 4.296387 / 4.296387 / 4.296387 / 4.296387 | 0.000000 | 0.8526 / 0.8559 / 0.8543 / 0.8543 | 0.0032 | 0.208 / 0.212 / 0.21 / 0.21 | 0.004 | 0.0031 | 0.00 | 0.00 | 0.0 |
+| mc777_95 | 0.05 | 3.497559 / 3.497559 / 3.497559 / 3.497559 | 0.000000 | 0.9148 / 0.9178 / 0.9164 / 0.9164 | 0.0030 | 0.39 / 0.393 / 0.392 / 0.392 | 0.003 | 0.0051 | 0.00 | 0.00 | 0.0 |
+| mc777_95 | 0.15 | 3.904541 / 3.904541 / 3.904541 / 3.904541 | 0.000000 | 0.9148 / 0.9178 / 0.9164 / 0.9164 | 0.0030 | 0.329 / 0.332 / 0.331 / 0.331 | 0.003 | 0.0051 | 0.00 | 0.00 | 0.0 |
+| mc777_95 | 0.3 | 4.494873 / 4.494873 / 4.494873 / 4.494873 | 0.000000 | 0.9148 / 0.9178 / 0.9164 / 0.9164 | 0.0030 | 0.242 / 0.245 / 0.243 / 0.243 | 0.003 | 0.0051 | 0.00 | 0.00 | 0.0 |
+| nominal | 0.05 | 3.377686 / 3.377686 / 3.377686 / 3.377686 | 0.000000 | 0.8813 / 0.8813 / 0.8821 / 0.8829 | 0.0016 | 0.377 / 0.377 / 0.378 / 0.379 | 0.002 | 0.0045 | 0.00 | 0.00 | 0.0 |
+| nominal | 0.15 | 3.759033 / 3.759033 / 3.759033 / 3.759033 | 0.000000 | 0.8813 / 0.8813 / 0.8821 / 0.8829 | 0.0016 | 0.32 / 0.32 / 0.321 / 0.322 | 0.002 | 0.0045 | 0.00 | 0.00 | 0.0 |
+| nominal | 0.3 | 4.310547 / 4.310547 / 4.310547 / 4.310547 | 0.000000 | 0.8813 / 0.8813 / 0.8821 / 0.8829 | 0.0016 | 0.237 / 0.237 / 0.238 / 0.239 | 0.002 | 0.0045 | 0.00 | 0.00 | 0.0 |
+| pivot_nut[z]-0.048 | 0.05 | 3.378418 / 3.378418 / 3.378418 / 3.378418 | 0.000000 | 0.8813 / 0.8813 / 0.8821 / 0.8829 | 0.0016 | 0.377 / 0.377 / 0.378 / 0.379 | 0.002 | 0.0045 | 0.00 | 0.00 | 0.0 |
+| pivot_nut[z]-0.048 | 0.15 | 3.760498 / 3.760498 / 3.760498 / 3.760498 | 0.000000 | 0.8813 / 0.8813 / 0.8821 / 0.8829 | 0.0016 | 0.32 / 0.32 / 0.321 / 0.322 | 0.002 | 0.0045 | 0.00 | 0.00 | 0.0 |
+| pivot_nut[z]-0.048 | 0.3 | 4.313232 / 4.313232 / 4.313232 / 4.313232 | 0.000000 | 0.8813 / 0.8813 / 0.8821 / 0.8829 | 0.0016 | 0.237 / 0.237 / 0.238 / 0.238 | 0.001 | 0.0045 | 0.00 | 0.00 | 0.0 |
+
+Largest spread over 24 (case, mu): break_deg 0, R3_mm 0.0165993, R4_mm 0.017, R1_mm 0.00847728, hold_deg 0, pull_N 0, N_ns 0
+Sear-trigger contact model: exact; poses that fell back to polygons: 0.
+Nut-sear contact model: exact; poses that fell back to polygons: 0.
+
+**Result.** Break angle, hold angle, peak pull and N_ns are **identical to the last printed digit at k = 1, 2, 4 and
+8 in all 24 (case, μ)** (break to 1e-6°: the same lattice point). With TRIG-01's faceted nut–sear contact the nominal
+break still moved by 0.005° with k and N_st by 3 %; with both contacts faceted it moved by 0.29°. The only columns
+that still move are the R1 / R3 / R4 corner distances: up to 0.017 mm (8.4).
+
+### 8.3 Convergence tolerances, stated against the margins of the rules they feed
+
+A tolerance is the largest change under refinement (facets k = 1→8, solver step ×1→¼, every internal increment
+×1→¼) that still counts as converged. Each is set from the smallest margin that the quantity has to resolve on these
+24 (case, μ), not from the results.
+
+| quantity | rule it feeds | smallest margin in the 24 (case, μ) | tolerance | ratio | observed (facets / internal) |
+|---|---|---|---|---|---|
+| break angle | R7 2–4° (also sets the D10 window edge) | 0.095° (mc777_95, μ 0.15: 3.905°, limit 4.0) | **0.001°** (4 break-lattice steps) | 1/95 | 0 / 0.00018° |
+| hold angle at latch and in the window | R6 −5…−2°, never > 0 | 0.50° (−4.50° against −5.0) | **0.01°** (output resolution) | 1/50 | 0 / 0 |
+| R3 (contact to release edge break at latch) | R3 0.8–1.0 mm | 0.046 mm (true 0.846, mc777_55) | **0.001 mm** | 1/46 | true-feature measure 0; check's vertex measure 0.017 |
+| R4 (same, minimum in the D10 window) | R4 ≥ 0.3 mm | 0.0025 mm (mc777_102, μ 0.15: 0.2975 true) | **0.001 mm** | 1/2.5 | true-feature measure 0; check's vertex measure 0.017 |
+| R1 (nut–sear contact to catch edge) | R1 ≥ 1.0 mm | 0.225 mm (true 1.225, mc777_102) | **0.001 mm** | 1/225 | true-feature measure 0; check's vertex measure 0.008 |
+| peak pull | R8 30 N (μ 0.15) / 45 N (μ 0.30) | 2.9 N (reported 27.14 N, nominal μ 0.15) | **0.05 N** | 1/58 | 0 / 0 |
+
+Why these and not larger: the R4 tolerance must be below the 0.0025 mm margin of mc777_102 at μ 0.15, or a
+converged-looking value could sit on either side of the limit; 0.001 mm is also one third of the export's own chord
+tolerance (0.003 mm), the finest geometry the outlines carry. The break tolerance is set well above the
+break-lattice step (0.000244°), which a converged solver can always meet, and far below the R7 margin. Nothing here
+relaxes a rule: a tolerance only says when a number has stopped moving.
+
+**Against these tolerances:** break, hold, pull and N pass in every study (facets, internal increments; step:
+8.5). R1 / R3 / R4 meet the 0.001 mm tolerance when measured on the true features (identical at k = 1 and 4, 8.4) and
+**do not meet it on the check's own vertex measure**, which moves by up to 0.017 mm with k. (Converged is not
+passed: the converged R4 values are in 8.6.)
+
+### 8.4 The corner measure is the one facet-dependent quantity left (parked, not changed)
+
+The corner check (R1 ≥ 1.0, R3 0.8–1.0, R4 ≥ 0.3) measures from the exact contact point to the nearest convex-corner
+**vertex** of the exported outline (windowed turning ≥ 30° within 0.25 mm). The vertices on an edge break move when
+the export is refined, and with them the value. On an as-built instance whose 7075 trigger body is milled 0.019 mm
+oversize (mc777_102: the body stands proud of the blade spine) the measure jumps between vertices of the insert and
+of the body: R4 at μ 0.15 reads **0.303 / 0.313 / 0.311 / 0.296 mm at k = 1 / 2 / 4 / 8**, PASS at three
+resolutions and FAIL at the fourth.
+
+`python docs/trigger_v3/true_corner_distance.py <out> <cases> <k>` reports beside it the quantity the vertex
+measure approximates: the distance along the true flat from the exact contact point to the tangent point where the
+edge break starts (blade release edge for R3 / R4, nut catch edge for R1), with the poses from the pull statics.
+It is bit-identical at k = 1 and 4 in the 8 (case, μ) checked (nominal and pivot_nut[z]−0.048 at every μ, mc777_55 at μ 0.05 and 0.15).
+
+`python docs/trigger_v3/true_corner_distance.py audit_out/trig11/true_corner_*.json <cases> 1` (merged:
+`audit_out/trig11/true_corner_all.json`). True values at k = 1; the check's values at k = 1 / 2 / 4 / 8 from 8.2.
+**Bold** = below the R4 limit on the true features.
+
+| case | mu | R3 true mm | R3 check, k = 1 / 2 / 4 / 8 | R4 true mm (at trigger deg) | R4 check, k = 1 / 2 / 4 / 8 | R1 true mm | R1 check, k = 1 / 2 / 4 / 8 |
+|---|---|---|---|---|---|---|---|
+| nominal | 0.05 | 0.8800 | 0.8813 / 0.8813 / 0.8821 / 0.8829 | 0.3750 (1.689) | 0.377 / 0.377 / 0.378 / 0.379 | 1.3453 | 1.3480 / 1.3493 / 1.3449 / 1.3449 |
+| nominal | 0.15 | 0.8800 | 0.8813 / 0.8813 / 0.8821 / 0.8829 | 0.3181 (1.880) | 0.32 / 0.32 / 0.321 / 0.322 | 1.3453 | 1.3480 / 1.3493 / 1.3449 / 1.3449 |
+| nominal | 0.3 | 0.8800 | 0.8813 / 0.8813 / 0.8821 / 0.8829 | **0.2360** (2.155) | 0.237 / 0.237 / 0.238 / 0.239 | 1.3453 | 1.3480 / 1.3493 / 1.3449 / 1.3449 |
+| pivot_nut[z]-0.048 | 0.05 | 0.8800 | 0.8813 / 0.8813 / 0.8821 / 0.8829 | 0.3749 (1.689) | 0.377 / 0.377 / 0.378 / 0.379 | 1.3514 | 1.3548 / 1.3561 / 1.3516 / 1.3516 |
+| pivot_nut[z]-0.048 | 0.15 | 0.8800 | 0.8813 / 0.8813 / 0.8821 / 0.8829 | 0.3179 (1.880) | 0.32 / 0.32 / 0.321 / 0.322 | 1.3514 | 1.3548 / 1.3561 / 1.3516 / 1.3516 |
+| pivot_nut[z]-0.048 | 0.3 | 0.8800 | 0.8813 / 0.8813 / 0.8821 / 0.8829 | **0.2356** (2.157) | 0.237 / 0.237 / 0.238 / 0.238 | 1.3514 | 1.3548 / 1.3561 / 1.3516 / 1.3516 |
+| mc777_55 | 0.05 | 0.8460 | 0.8526 / 0.8559 / 0.8543 / 0.8543 | 0.3528 (1.645) | 0.359 / 0.362 / 0.361 / 0.361 | 1.2628 | 1.2656 / 1.2647 / 1.2625 / 1.2625 |
+| mc777_55 | 0.15 | 0.8460 | 0.8526 / 0.8559 / 0.8543 / 0.8543 | **0.2914** (1.850) | 0.297 / 0.301 / 0.299 / 0.299 | 1.2628 | 1.2656 / 1.2647 / 1.2625 / 1.2625 |
+| mc777_55 | 0.3 | 0.8460 | 0.8526 / 0.8559 / 0.8543 / 0.8543 | **0.2024** (2.148) | 0.208 / 0.212 / 0.21 / 0.21 | 1.2628 | 1.2656 / 1.2647 / 1.2625 / 1.2625 |
+| mc777_102 | 0.05 | 0.8593 | 0.8660 / 0.8756 / 0.8739 / 0.8590 | 0.3590 (1.667) | 0.365 / 0.375 / 0.373 / 0.358 | 1.2253 | 1.2225 / 1.2280 / 1.2257 / 1.2257 |
+| mc777_102 | 0.15 | 0.8593 | 0.8660 / 0.8756 / 0.8739 / 0.8590 | **0.2975** (1.873) | 0.303 / 0.313 / 0.311 / 0.296 | 1.2253 | 1.2225 / 1.2280 / 1.2257 / 1.2257 |
+| mc777_102 | 0.3 | 0.8593 | 0.8660 / 0.8756 / 0.8739 / 0.8590 | **0.2084** (2.171) | 0.214 / 0.224 / 0.222 / 0.207 | 1.2253 | 1.2225 / 1.2280 / 1.2257 / 1.2257 |
+| mc777_163 | 0.05 | 0.8850 | 0.8915 / 0.8947 / 0.8932 / 0.8931 | 0.3721 (1.709) | 0.378 / 0.381 / 0.38 / 0.38 | 1.2540 | 1.2567 / 1.2621 / 1.2537 / 1.2537 |
+| mc777_163 | 0.15 | 0.8850 | 0.8915 / 0.8947 / 0.8932 / 0.8931 | 0.3108 (1.914) | 0.317 / 0.32 / 0.318 / 0.318 | 1.2540 | 1.2567 / 1.2621 / 1.2537 / 1.2537 |
+| mc777_163 | 0.3 | 0.8850 | 0.8915 / 0.8947 / 0.8932 / 0.8931 | **0.2218** (2.212) | 0.228 / 0.232 / 0.23 / 0.23 | 1.2540 | 1.2567 / 1.2621 / 1.2537 / 1.2537 |
+| mc777_131 | 0.05 | 0.8596 | 0.8574 / 0.8606 / 0.8606 / 0.8617 | 0.3631 (1.659) | 0.361 / 0.364 / 0.364 / 0.365 | 1.3323 | 1.3297 / 1.3324 / 1.3319 / 1.3319 |
+| mc777_131 | 0.15 | 0.8596 | 0.8574 / 0.8606 / 0.8606 / 0.8617 | 0.3047 (1.855) | 0.302 / 0.305 / 0.305 / 0.306 | 1.3323 | 1.3297 / 1.3324 / 1.3319 / 1.3319 |
+| mc777_131 | 0.3 | 0.8596 | 0.8574 / 0.8606 / 0.8606 / 0.8617 | **0.2203** (2.138) | 0.218 / 0.221 / 0.221 / 0.222 | 1.3323 | 1.3297 / 1.3324 / 1.3319 / 1.3319 |
+| mc777_95 | 0.05 | 0.9088 | 0.9148 / 0.9178 / 0.9164 / 0.9164 | 0.3845 (1.749) | 0.39 / 0.393 / 0.392 / 0.392 | 1.2404 | 1.2377 / 1.2428 / 1.2407 / 1.2407 |
+| mc777_95 | 0.15 | 0.9088 | 0.9148 / 0.9178 / 0.9164 / 0.9164 | 0.3237 (1.952) | 0.329 / 0.332 / 0.331 / 0.331 | 1.2404 | 1.2377 / 1.2428 / 1.2407 / 1.2407 |
+| mc777_95 | 0.3 | 0.9088 | 0.9148 / 0.9178 / 0.9164 / 0.9164 | **0.2356** (2.247) | 0.242 / 0.245 / 0.243 / 0.243 | 1.2404 | 1.2377 / 1.2428 / 1.2407 / 1.2407 |
+| mc777_193 | 0.05 | 0.8929 | 0.8943 / 0.8943 / 0.8954 / 0.8954 | 0.3795 (1.711) | 0.382 / 0.382 / 0.383 / 0.383 | 1.3051 | 1.3035 / 1.3045 / 1.3056 / 1.3056 |
+| mc777_193 | 0.15 | 0.8929 | 0.8943 / 0.8943 / 0.8954 / 0.8954 | 0.3214 (1.905) | 0.324 / 0.324 / 0.325 / 0.325 | 1.3051 | 1.3035 / 1.3045 / 1.3056 / 1.3056 |
+| mc777_193 | 0.3 | 0.8929 | 0.8943 / 0.8943 / 0.8954 / 0.8954 | **0.2372** (2.187) | 0.239 / 0.239 / 0.24 / 0.24 | 1.3051 | 1.3035 / 1.3045 / 1.3056 / 1.3056 |
+
+- The true-feature distances are bit-identical at k = 1 and k = 4 in the 8 (case, μ) run at both. R3_true is the as-machined flat land: 0.880 mm nominal
+  (`st_engagement_mm` 0.88), 0.846–0.909 mm on the instances.
+- The R4 minimum sits at the window edge (0.5 × break) in all 24, on the flat (`face`), as D10 intends.
+- Check minus true, R4 at k = 1: −0.003 to +0.006 mm. Mostly optimistic; it can hide a FAIL (mc777_102 μ 0.15:
+  check 0.303, true 0.2975) and can show one that is not there by a hair (none here).
+- R1 and R3 pass on either measure in all 24.
+
+**Parked** (`ops/parked/TRIG-11-corner-measure.md`, not a task state): adopt the true-feature distance for R1 / R3 / R4
+when the spec carries generator features, or keep the vertex measure. Nothing was changed; the table above and 8.6 give
+both values.
+
+### 8.5 R14 on the new geometry: solver step, half, quarter
+
+`python docs/trigger_v3/convergence_study.py audit_out/trig11/conv_step.json 4 step`: nominal + the 7 instances × 3 μ
+= the worst 20 and 4 more, at the preset step (0.05 mm / 0.125°), half and quarter.
+
+| case | mu | break deg (three levels) | spread deg | R3 mm | spread | R4 mm | spread | hold deg spread | pull N spread |
+|---|---|---|---|---|---|---|---|---|---|
+| nominal | 0.05 | 3.377686 / 3.377686 / 3.377686 | 0.000000 | 0.881 | 0.0e+00 | 0.377 | 0.000 | 0.000 | 0.00 |
+| nominal | 0.15 | 3.759033 / 3.759033 / 3.759033 | 0.000000 | 0.881 | 0.0e+00 | 0.32 | 0.000 | 0.000 | 0.00 |
+| nominal | 0.3 | 4.310547 / 4.310547 / 4.310547 | 0.000000 | 0.881 | 0.0e+00 | 0.237 | 0.000 | 0.000 | 0.00 |
+| pivot_nut[z]-0.048 | 0.05 | 3.378418 / 3.378418 / 3.378418 | 0.000000 | 0.881 | 0.0e+00 | 0.377 | 0.000 | 0.000 | 0.00 |
+| pivot_nut[z]-0.048 | 0.15 | 3.760498 / 3.760498 / 3.760498 | 0.000000 | 0.881 | 0.0e+00 | 0.32 | 0.000 | 0.000 | 0.00 |
+| pivot_nut[z]-0.048 | 0.3 | 4.313232 / 4.313232 / 4.313232 | 0.000000 | 0.881 | 0.0e+00 | 0.237 | 0.000 | 0.000 | 0.00 |
+| mc777_55 | 0.05 | 3.289795 / 3.289795 / 3.289795 | 0.000000 | 0.853 | 0.0e+00 | 0.359 | 0.000 | 0.000 | 0.00 |
+| mc777_55 | 0.15 | 3.700684 / 3.700684 / 3.700684 | 0.000000 | 0.853 | 0.0e+00 | 0.297 | 0.000 | 0.000 | 0.00 |
+| mc777_55 | 0.3 | 4.296387 / 4.296387 / 4.296387 | 0.000000 | 0.853 | 0.0e+00 | 0.208 | 0.000 | 0.000 | 0.00 |
+| mc777_102 | 0.05 | 3.334473 / 3.334473 / 3.334473 | 0.000000 | 0.866 | 0.0e+00 | 0.365 | 0.000 | 0.000 | 0.00 |
+| mc777_102 | 0.15 | 3.745850 / 3.745850 / 3.745850 | 0.000000 | 0.866 | 0.0e+00 | 0.303 | 0.000 | 0.000 | 0.00 |
+| mc777_102 | 0.3 | 4.342041 / 4.342041 / 4.342041 | 0.000000 | 0.866 | 0.0e+00 | 0.214 | 0.000 | 0.000 | 0.00 |
+| mc777_163 | 0.05 | 3.418457 / 3.418457 / 3.418457 | 0.000000 | 0.891 | 0.0e+00 | 0.378 | 0.000 | 0.000 | 0.00 |
+| mc777_163 | 0.15 | 3.828857 / 3.828857 / 3.828857 | 0.000000 | 0.891 | 0.0e+00 | 0.317 | 0.000 | 0.000 | 0.00 |
+| mc777_163 | 0.3 | 4.424072 / 4.424072 / 4.424072 | 0.000000 | 0.891 | 0.0e+00 | 0.228 | 0.000 | 0.000 | 0.00 |
+| mc777_131 | 0.05 | 3.318359 / 3.318359 / 3.318359 | 0.000000 | 0.857 | 0.0e+00 | 0.361 | 0.000 | 0.000 | 0.00 |
+| mc777_131 | 0.15 | 3.709717 / 3.709717 / 3.709717 | 0.000000 | 0.857 | 0.0e+00 | 0.302 | 0.000 | 0.000 | 0.00 |
+| mc777_131 | 0.3 | 4.276123 / 4.276123 / 4.276123 | 0.000000 | 0.857 | 0.0e+00 | 0.218 | 0.000 | 0.000 | 0.00 |
+| mc777_95 | 0.05 | 3.497559 / 3.497559 / 3.497559 | 0.000000 | 0.915 | 0.0e+00 | 0.39 | 0.000 | 0.000 | 0.00 |
+| mc777_95 | 0.15 | 3.904541 / 3.904541 / 3.904541 | 0.000000 | 0.915 | 0.0e+00 | 0.329 | 0.000 | 0.000 | 0.00 |
+| mc777_95 | 0.3 | 4.494873 / 4.494873 / 4.494873 | 0.000000 | 0.915 | 0.0e+00 | 0.242 | 0.000 | 0.000 | 0.00 |
+| mc777_193 | 0.05 | 3.421631 / 3.421631 / 3.421631 | 0.000000 | 0.894 | 0.0e+00 | 0.382 | 0.000 | 0.000 | 0.00 |
+| mc777_193 | 0.15 | 3.810547 / 3.810547 / 3.810547 | 0.000000 | 0.894 | 0.0e+00 | 0.324 | 0.000 | 0.000 | 0.00 |
+| mc777_193 | 0.3 | 4.374023 / 4.374023 / 4.374023 | 0.000000 | 0.894 | 0.0e+00 | 0.239 | 0.000 | 0.000 | 0.00 |
+
+Largest spread over 24 (case, mu): break_deg 0, R3_mm 0, R4_mm 0, hold_deg 0, pull_N 0
+Sear-trigger contact model in these runs: exact; poses that fell back to polygons: 0.
+Nut-sear contact model in these runs: exact; poses that fell back to polygons: 0.
+
+**0 of 24 (case, μ) differ**: break, R3, R4, hold and pull identical at the three steps (the TRIG-01 result holds).
+
+Every internal increment ×1, ½, ¼ (`python docs/trigger_v3/convergence_study.py audit_out/trig11/conv_internal.json 4 internal`;
+the break lattice itself is refined, so one coarse step, 0.000244°, is the resolution):
+
+| case | mu | break deg (three levels) | spread deg | R3 mm | spread | R4 mm | spread | hold deg spread | pull N spread |
+|---|---|---|---|---|---|---|---|---|---|
+| nominal | 0.05 | 3.377686 / 3.377563 / 3.377502 | 0.000183 | 0.881 | 0.0e+00 | 0.377 | 0.000 | 0.000 | 0.00 |
+| nominal | 0.15 | 3.759033 / 3.758911 / 3.758911 | 0.000122 | 0.881 | 0.0e+00 | 0.32 | 0.000 | 0.000 | 0.00 |
+| nominal | 0.3 | 4.310547 / 4.310425 / 4.310364 | 0.000183 | 0.881 | 0.0e+00 | 0.237 | 0.000 | 0.000 | 0.00 |
+| pivot_nut[z]-0.048 | 0.05 | 3.378418 / 3.378418 / 3.378357 | 0.000061 | 0.881 | 0.0e+00 | 0.377 | 0.000 | 0.000 | 0.00 |
+| pivot_nut[z]-0.048 | 0.15 | 3.760498 / 3.760376 / 3.760315 | 0.000183 | 0.881 | 0.0e+00 | 0.32 | 0.000 | 0.000 | 0.00 |
+| pivot_nut[z]-0.048 | 0.3 | 4.313232 / 4.313110 / 4.313049 | 0.000183 | 0.881 | 0.0e+00 | 0.237 | 0.000 | 0.000 | 0.00 |
+| mc777_55 | 0.05 | 3.289795 / 3.289795 / 3.289734 | 0.000061 | 0.853 | 0.0e+00 | 0.359 | 0.000 | 0.000 | 0.00 |
+| mc777_55 | 0.15 | 3.700684 / 3.700684 / 3.700623 | 0.000061 | 0.853 | 0.0e+00 | 0.297 | 0.000 | 0.000 | 0.00 |
+| mc777_55 | 0.3 | 4.296387 / 4.296265 / 4.296265 | 0.000122 | 0.853 | 0.0e+00 | 0.208 | 0.000 | 0.000 | 0.00 |
+| mc777_102 | 0.05 | 3.334473 / 3.334351 / 3.334290 | 0.000183 | 0.866 | 0.0e+00 | 0.365 | 0.000 | 0.000 | 0.00 |
+| mc777_102 | 0.15 | 3.745850 / 3.745728 / 3.745667 | 0.000183 | 0.866 | 0.0e+00 | 0.303 | 0.000 | 0.000 | 0.00 |
+| mc777_102 | 0.3 | 4.342041 / 4.342041 / 4.342041 | 0.000000 | 0.866 | 0.0e+00 | 0.214 | 0.000 | 0.000 | 0.00 |
+| mc777_163 | 0.05 | 3.418457 / 3.418457 / 3.418396 | 0.000061 | 0.891 | 0.0e+00 | 0.378 | 0.000 | 0.000 | 0.00 |
+| mc777_163 | 0.15 | 3.828857 / 3.828857 / 3.828857 | 0.000000 | 0.891 | 0.0e+00 | 0.317 | 0.000 | 0.000 | 0.00 |
+| mc777_163 | 0.3 | 4.424072 / 4.423950 / 4.423950 | 0.000122 | 0.891 | 0.0e+00 | 0.228 | 0.000 | 0.000 | 0.00 |
+| mc777_131 | 0.05 | 3.318359 / 3.318237 / 3.318237 | 0.000122 | 0.857 | 0.0e+00 | 0.361 | 0.000 | 0.000 | 0.00 |
+| mc777_131 | 0.15 | 3.709717 / 3.709595 / 3.709595 | 0.000122 | 0.857 | 0.0e+00 | 0.302 | 0.000 | 0.000 | 0.00 |
+| mc777_131 | 0.3 | 4.276123 / 4.276123 / 4.276062 | 0.000061 | 0.857 | 0.0e+00 | 0.218 | 0.000 | 0.000 | 0.00 |
+| mc777_95 | 0.05 | 3.497559 / 3.497437 / 3.497375 | 0.000183 | 0.915 | 0.0e+00 | 0.39 | 0.000 | 0.000 | 0.00 |
+| mc777_95 | 0.15 | 3.904541 / 3.904541 / 3.904541 | 0.000000 | 0.915 | 0.0e+00 | 0.329 | 0.000 | 0.000 | 0.00 |
+| mc777_95 | 0.3 | 4.494873 / 4.494873 / 4.494812 | 0.000061 | 0.915 | 0.0e+00 | 0.242 | 0.000 | 0.000 | 0.00 |
+| mc777_193 | 0.05 | 3.421631 / 3.421509 / 3.421509 | 0.000122 | 0.894 | 0.0e+00 | 0.382 | 0.000 | 0.000 | 0.00 |
+| mc777_193 | 0.15 | 3.810547 / 3.810547 / 3.810486 | 0.000061 | 0.894 | 0.0e+00 | 0.324 | 0.000 | 0.000 | 0.00 |
+| mc777_193 | 0.3 | 4.374023 / 4.373901 / 4.373901 | 0.000122 | 0.894 | 0.0e+00 | 0.239 | 0.000 | 0.000 | 0.00 |
+
+Largest spread over 24 (case, mu): break_deg 0.000183105, R3_mm 0, R4_mm 0, hold_deg 0, pull_N 0
+Sear-trigger contact model in these runs: exact; poses that fell back to polygons: 0.
+Nut-sear contact model in these runs: exact; poses that fell back to polygons: 0.
+
+**24 of 24 within one coarse break-lattice step** (largest 0.000183°). mc777_55 at μ 0.15, the one TRIG-01 miss
+(3.7051 → 3.6965°), now reads 3.700684 / 3.700684 / 3.700623°. Test: `test_trig11.py::test_mc777_55_break_independent_of_internal_increments`.
+
+### 8.6 Rules on the converged geometry (values, not fixed here: TRIG-02 / TRIG-04 / TRIG-07)
+
+Twin checks at the preset step, from the internal-increment study at ×1
+(`python docs/trigger_v3/convergence_tables.py fails=audit_out/trig11/conv_internal.json`, 517 N):
+
+| case | mu | break deg | R3 mm | R4 mm | pull N | failing checks (value) |
+|---|---|---|---|---|---|---|
+| nominal | 0.05 | 3.378 | 0.881 | 0.377 | 18.15 | none |
+| nominal | 0.15 | 3.759 | 0.881 | 0.32 | 27.14 | none |
+| nominal | 0.3 | 4.311 | 0.881 | 0.237 | 36.67 | latch_corner_contact (0.237); R7 break outside 2-4 deg (4.311) |
+| pivot_nut[z]-0.048 | 0.05 | 3.378 | 0.881 | 0.377 | 18.06 | none |
+| pivot_nut[z]-0.048 | 0.15 | 3.760 | 0.881 | 0.32 | 26.93 | none |
+| pivot_nut[z]-0.048 | 0.3 | 4.313 | 0.881 | 0.237 | 36.18 | latch_corner_contact (0.237); R7 break outside 2-4 deg (4.313) |
+| mc777_55 | 0.05 | 3.290 | 0.853 | 0.359 | 17.64 | none |
+| mc777_55 | 0.15 | 3.701 | 0.853 | 0.297 | 26.37 | latch_corner_contact (0.297) |
+| mc777_55 | 0.3 | 4.296 | 0.853 | 0.208 | 35.37 | latch_corner_contact (0.208); R7 break outside 2-4 deg (4.296) |
+| mc777_102 | 0.05 | 3.334 | 0.866 | 0.365 | 17.53 | none |
+| mc777_102 | 0.15 | 3.746 | 0.866 | 0.303 | 26.08 | none |
+| mc777_102 | 0.3 | 4.342 | 0.866 | 0.214 | 34.81 | latch_corner_contact (0.214); R7 break outside 2-4 deg (4.342) |
+| mc777_163 | 0.05 | 3.418 | 0.891 | 0.378 | 17.78 | none |
+| mc777_163 | 0.15 | 3.829 | 0.891 | 0.317 | 26.4 | none |
+| mc777_163 | 0.3 | 4.424 | 0.891 | 0.228 | 35.19 | latch_corner_contact (0.228); R7 break outside 2-4 deg (4.424) |
+| mc777_131 | 0.05 | 3.318 | 0.857 | 0.361 | 17.96 | none |
+| mc777_131 | 0.15 | 3.710 | 0.857 | 0.302 | 26.9 | none |
+| mc777_131 | 0.3 | 4.276 | 0.857 | 0.218 | 36.31 | latch_corner_contact (0.218); R7 break outside 2-4 deg (4.276) |
+| mc777_95 | 0.05 | 3.498 | 0.915 | 0.39 | 17.91 | none |
+| mc777_95 | 0.15 | 3.905 | 0.915 | 0.329 | 26.49 | none |
+| mc777_95 | 0.3 | 4.495 | 0.915 | 0.242 | 35.22 | latch_corner_contact (0.242); R7 break outside 2-4 deg (4.495) |
+| mc777_193 | 0.05 | 3.422 | 0.894 | 0.382 | 17.77 | none |
+| mc777_193 | 0.15 | 3.811 | 0.894 | 0.324 | 26.36 | none |
+| mc777_193 | 0.3 | 4.374 | 0.894 | 0.239 | 35.14 | latch_corner_contact (0.239); R7 break outside 2-4 deg (4.374) |
+
+Summary of what fails, every value `simulated`:
+
+| rule | where | value (check's measure) | value on the true features (8.4) |
+|---|---|---|---|
+| R7 break 2–4° | μ 0.30, nominal and all 7 instances | 4.276–4.495° (nominal 4.311°) | same (the break does not use the corner measure) |
+| R4 ≥ 0.3 mm (`latch_corner_contact`) | μ 0.30, nominal and all 7 instances | 0.208–0.242 mm (nominal 0.237) | 0.202–0.237 mm (nominal 0.236) |
+| R4 ≥ 0.3 mm | μ 0.15, mc777_55 | 0.297 mm | 0.291 mm |
+| R4 ≥ 0.3 mm | μ 0.15, mc777_102 | 0.303 mm (PASS at k = 1, FAIL at k = 8: 0.296) | **0.2975 mm: FAIL** |
+| R8 pull, contact statics (not the reported legacy value; TRIG-01 section 7) | nominal, trigger at 0° | reported (legacy) 27.14 N at μ 0.15, 36.67 N at μ 0.30: PASS | statics 33.45 N at μ 0.15 (limit 30), 57.95 N at μ 0.30 (limit 45): FAIL |
+
+R8 statics: `python docs/trigger_v3/pull_models.py 0,1,2,3,3.5` (`audit_out/trig11/pull_models.log`): finger force
+at 0 / 1 / 2 / 3 / 3.5°, statics vs legacy: μ 0.05 19.32 / 17.37 / 15.40 / 11.84 / −3.59 against 18.15 / 16.36 /
+14.54 / 11.26 / 0.00 N; μ 0.15 33.45 / 31.31 / 29.16 / 25.24 / 6.93 against 27.14 / 25.53 / 23.88 / 20.81 / 6.93 N;
+μ 0.30 57.95 / 55.44 / 52.89 / 48.26 / 18.62 against 36.67 / 35.35 / 33.95 / 31.20 / 18.62 N. The disagreement
+TRIG-01 reported stands (SUP-1796079103, for TRIG-04); the reported pull is still the legacy one.
+
+Not computed here: the 600 N runs (B5), the B1 midarm eye, R9 Hertz on the edge break (B2). Those belong to their own
+tasks; nothing in this task changes their geometry.
+
+At μ 0.05 everything passes in these 8 geometries. At μ 0.15 two of the 7 instances fail R4 on the true
+features (mc777_55 0.291, mc777_102 0.2975); nominal passes (0.318). The dry contact (μ 0.30) fails R4 and R7
+everywhere: the release relies on oil (first lines of the TRIG-10 handoff).
+
+Compared with TRIG-01 (section 6, faceted nut–sear contact), the exact contact moves the break by +0.0015 to
++0.004° (nominal 3.376 / 3.757 / 4.307 → 3.378 / 3.759 / 4.311°; mc777_55 at μ 0.15 3.705 → 3.701°), the reported
+pull by −0.2 to −0.6 N (nominal 18.36 / 27.51 / 37.28 → 18.15 / 27.14 / 36.67 N), latched N_ns by −0.6 %
+(727.6 / 753.1 / 794.9 → 723.5 / 748.6 / 789.8 N) and N_st by −1.5 % (237.1 / 218.2 / 186.4 → 233.7 / 214.8 /
+183.0 N): the faceted contact point sat on a dowel vertex up to 0.05 mm off the true tangent point. R3 and
+R4 as the check measures them do not move by more than 0.001 mm.

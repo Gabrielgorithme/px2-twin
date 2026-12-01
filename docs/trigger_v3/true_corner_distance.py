@@ -5,7 +5,7 @@ the contact point to the nearest convex-corner VERTEX of the exported (faceted) 
 changed here. This script reports, beside it, the distance along the true flat from the exact contact point to the
 tangent point where the edge break starts (the quantity the vertex measure approximates):
   R3_true : sear-trigger, at the latched pose (trigger 0 deg), to the start of the blade's release edge break
-  R4_true : the smallest R3_true-like distance over trigger 0 .. R4_HELD_FRACTION x break (65 poses)
+  R4_true : the smallest R3_true-like distance over trigger 0 .. R4_HELD_FRACTION x break (N_WIN + 1 poses)
   R1_true : nut-sear, at the latched pose, to the start of the nut catch edge break
 and repeats it at several facet levels k (QS x k, SIMPLIFY_MM / k) to show it does not depend on them.
 
@@ -56,6 +56,9 @@ def _design(G3, dev, mu, name):
     return d
 
 
+N_WIN = 16   # poses over the window: 0 .. edge (the minimum has been at the edge in every run)
+
+
 def one(G3, case, dev, mu, k):
     G = G3.G
     q0, s0 = G.QS, G.SIMPLIFY_MM
@@ -82,8 +85,8 @@ def one(G3, case, dev, mu, k):
     row = {"case": case, "mu": mu, "facet_k": k, "break_deg": brk, "R4_check_mm": corner.value}
     edge = S.R4_HELD_FRACTION * brk
     worst = None
-    for j in range(65):
-        deg = edge * j / 64
+    for j in range(N_WIN + 1):
+        deg = edge * j / N_WIN
         assert sim._pull_pose(deg, ref)
         ref = sim._pose_ref()
         st, fst = _tangent_dist(sim.st_exact, sim.searB, sim.trigB)
