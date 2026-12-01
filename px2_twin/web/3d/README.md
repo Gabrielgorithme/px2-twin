@@ -123,9 +123,11 @@ click and key events: orbit drag, click-pick, look buttons, overlay checkboxes, 
 if any of them is dead. `render_checks.py` does the same from outside with CDP mouse input and
 saves the screenshots.
 
-Headless Edge on Windows may mark its page `hidden` a few seconds after start; then no frame is
-produced and every CDP mouse move returns after exactly 5.0 s (a 12-move drag: 65.2 s) while the
-page sits idle. The harness switches on CDP focus emulation, which keeps the page visible, and
+A headless Edge with a new profile signs in with the Windows account and, 10 to 25 s after
+start, opens tabs of its own (sync dialog, a synced extension's page). The viewer's tab is then
+hidden: no frame is produced and every CDP mouse move returns after exactly 5.0 s (a 12-move
+drag: 65.2 s) while the page sits idle. Both harnesses therefore start the browser with sync,
+implicit sign-in and extensions off; `render_checks.py` also switches on CDP focus emulation and
 fails any step taken on a hidden page. Rendering itself is slow only on the software rasteriser
 (SwiftShader, 1600×1000 with MSAA: about 1.3 s per frame on a loaded Winder; 0.02 s per mouse
 move on the GPU).

@@ -241,6 +241,8 @@ def test_viewer_selftest_in_headless_browser(tmp_path):
                 time.sleep(0.3)
         out = subprocess.run(
             [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+             # no account sign-in, sync or extensions in the throw-away profile (render_checks.py docstring)
+             "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
              f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=60000",
              "--dump-dom", f"http://127.0.0.1:{port}/web/3d/index.html?selftest=1&overrides={OVERRIDE_Q}"],
             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240,

@@ -11,13 +11,16 @@ measured. Exit code 0 only if every step passed.
 Needs: websocket-client (pip), Edge or Chrome installed. WebGL runs on SwiftShader (CPU) by
 default; ``--backend d3d11`` uses the PC's GPU.
 
-Headless Edge on Windows can mark its page ``hidden`` a few seconds after start (measured on
-Winder, 2026-12-01: ``document.visibilityState`` goes to ``hidden``, no animation frame is
-produced, and every ``Input.dispatchMouseEvent`` of type mouseMoved then returns after exactly
-5.0 s: a 12-move drag takes 65.2 s). The page itself is idle during those waits. The harness
-therefore turns on CDP focus emulation (``Emulation.setFocusEmulationEnabled``), which keeps the
-page visible, and records the page's visibility at every step: a step taken on a hidden page is
-reported as failed, whatever it measured.
+Why the browser is started with ``QUIET_FLAGS`` (measured on Winder, 2026-12-01). A headless
+Edge with a new profile signs in with the Windows account, and 10 to 25 s after start it opens
+tabs of its own (``edge://sync-confirmation-dialog/``, then the sign-in page of a synced
+extension). The viewer's tab is then in the background: ``document.visibilityState`` is
+``hidden``, no animation frame is produced, and every ``Input.dispatchMouseEvent`` of type
+mouseMoved returns after exactly 5.0 s (a 12-move drag: 65.2 s) while the page sits idle. That
+was the "timeout under load" of the earlier runs; load had nothing to do with it. With sync,
+implicit sign-in and extensions off, the browser keeps its single tab (checked for 100 s). As
+a second guard the harness turns on CDP focus emulation and records, at every step, the page's
+visibility and the number of tabs: a step taken on a hidden page fails, whatever it measured.
 """
 
 from __future__ import annotations
@@ -46,6 +49,9 @@ BROWSERS = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
 ]
 WIN_W, WIN_H = 1600, 1000
+# No account sign-in, no sync, no extensions: nothing but our tab (see the module docstring).
+QUIET_FLAGS = ["--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
+               "--no-default-browser-check"]
 
 
 def free_port() -> int:
@@ -196,7 +202,7 @@ def main(argv=None) -> int:
             [browser_exe, "--headless=new", f"--remote-debugging-port={dport}", f"--user-data-dir={prof}",
              *(["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] if a.backend == "swiftshader"
                else ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"]), "--hide-scrollbars",
-             f"--window-size={W},{H}", "--no-first-run", "about:blank"],
+             *QUIET_FLAGS, f"--window-size={W},{H}", "--no-first-run", "about:blank"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         wait_http(f"http://127.0.0.1:{dport}/json/version")
@@ -214,9 +220,12 @@ def main(argv=None) -> int:
         def step(name: str, passed: bool, **data):
             nonlocal ok_all
             vis = c.visibility()
+            tabs = sum(1 for t in json.loads(urllib.request.urlopen(f"http://127.0.0.1:{dport}/json").read())
+                       if t["type"] == "page")
             passed = bool(passed) and vis == "visible"  # nothing measured on a hidden page counts
             ok_all = ok_all and bool(passed)
-            rec = {"step": name, "pass": bool(passed), "t_s": round(time.time() - t_start, 1), "page": vis, **data}
+            rec = {"step": name, "pass": bool(passed), "t_s": round(time.time() - t_start, 1), "page": vis,
+                   "tabs": tabs, **data}
             results["steps"].append(rec)
             print(("PASS " if passed else "FAIL ") + name + " " + json.dumps(data)[:300])
 
