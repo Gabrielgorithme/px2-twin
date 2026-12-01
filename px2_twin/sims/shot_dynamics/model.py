@@ -356,12 +356,13 @@ def build_family(df_out: Any, vm: Any, secondary_post: tuple[float, float], kink
 
 def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_near: float = 1.0,
                      s_step_far: float = 2.0, beta_neg: float = 6.0, pose_every: int = 3,
-                     band: tuple[float, float] | None = (40.0, 15.0)) -> dict:
+                     band: tuple[float, float] | None = (40.0, 15.0), s_min: float = -25.0) -> dict:
     """delta(beta, s) per primary half on a grid: bow states = the family's points (every one to 12 mm of
     draw, every second beyond) plus poses extrapolated linearly in beta past brace; nock draw s from -25 mm
     to the family's end. Lengths from draw_force's ``_primary_wrap`` with the string bent at the family's
     kink. Grid points where the wrap routine finds no tangent (far from any state the shot visits) are filled
-    by linear extrapolation along s."""
+    by linear extrapolation along s. ``s_min`` (default -25 mm, BAL-03's table) extends the nock range forward of
+    brace for runs that go on after the bolt has left (BAL-11's ring-down)."""
     from px2_twin.sims.draw_force.sim import _primary_wrap
 
     p1, s1, tau1 = cam_polyline
@@ -374,7 +375,7 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
     b_neg = np.linspace(-beta_neg, 0.0, 13)[:-1]
     poses = [(float(b), ax[0] + sl_ax * b, ph[0] + sl_ph * b) for b in b_neg]
     poses += [(float(beta[i]), ax[i], ph[i]) for i in idx]
-    s_grid = np.r_[np.arange(-25.0, 20.0, s_step_near), np.arange(20.0, float(s[-1]), s_step_far), float(s[-1])]
+    s_grid = np.r_[np.arange(float(s_min), 20.0, s_step_near), np.arange(20.0, float(s[-1]), s_step_far), float(s[-1])]
     dl = np.full((len(poses), len(s_grid)), np.nan)
     n_skip = 0
     for a, (_b, axle, phi) in enumerate(poses):

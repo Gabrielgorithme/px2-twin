@@ -77,13 +77,27 @@ class LossOptions:
     limb_loss: float = 0.0
     modal_eta_cap_hz: float | None = ETA_CAP_HZ
     modal_eta_scale: float = 1.0
-    t_after_ms: float = 0.0  # keep integrating this long after BAL-03's end (strain history only)
+    t_after_ms: float = 0.0  # keep integrating this long after BAL-03's end (strain history only); with
+    #                          ringdown, the cap on that time
     limb_t_mm: float = 5.0  # strip thickness (design limb_thickness_mm), for the surface strain
     strain_every_us: float = 5.0
+    # BAL-11 audit 1, F1: per-shot strain. With ringdown the run goes on after BAL-03's end until no limb node has
+    # reversed by more than ringdown_frac of the running peak reversed strain for ringdown_quiet_ms (or t_after_ms).
+    ringdown: bool = False
+    ringdown_frac: float = 0.25
+    ringdown_quiet_ms: float = 15.0
+    # the run stops (flagged) when the energy residual leaves this tolerance after BAL-03's end; None: 0.1 % of E
+    residual_tol_J: float | None = None
+    # BAL-11 audit 1, F3: a segment cannot push. True clips every segment tension at zero; the clip is not a
+    # potential force, so its work is integrated (``seg_clip_J``) and counted in the energy balance.
+    seg_no_push: bool = False
+    # past BAL-03's end, stop when the nock or the bow leaves the wrap table (s < -25 mm, beta < -6 mm); the time is
+    # flagged either way
+    stop_outside_tables: bool = True
 
     def label(self) -> str:
-        return (f"modes {self.n_modes} (el {self.n_elem}), string seg {self.string_segments}, axle mu {self.axle_mu}, "
-                f"limb_loss {self.limb_loss:.4f}")
+        return (f"modes {self.n_modes} (el {self.n_elem}), string seg {self.string_segments}"
+                f"{' no-push' if self.seg_no_push else ''}, axle mu {self.axle_mu}, limb_loss {self.limb_loss:.4f}")
 
 
 # ---------------------------------------------------------------------------------------------------------- beam
@@ -272,6 +286,11 @@ class LossResult:
     t_end_ms: float = 0.0
     nock_speed_brace_mps: float | None = None
     modes_hz: list[float] = field(default_factory=list)
+    seg_clip_J: float = 0.0  # energy the no-push clip took out (to the run's end), counted in the residual
+    seg_tension_min_N: float | None = None  # lowest segment tension to BAL-03's end (negative: the segment pushes)
+    seg_tension_abs_max_slack_N: float | None = None  # largest |lowest segment tension| while the mean is slack
+    residual_after_stop_max_J: float = 0.0
+    flags: dict[str, Any] = field(default_factory=dict)
 
 
 def _interp_rows(beta_grid: np.ndarray, rows: np.ndarray, b: float, slope_past: bool = False) -> np.ndarray:
@@ -383,6 +402,7 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
         stt = None
         sgrid = None
 
+    seg_no_push = bool(opts.seg_no_push)
     axle_mu = float(opts.axle_mu)
     r_pin = float(opts.pin_r_mm) * 1e-3
 
@@ -438,7 +458,8 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
         dd = ex * sd + dd_db * bd  # m/s
         # ---- string chain
         fAx = fAy = fBx = fBy = 0.0
-        p_dmp_seg = 0.0
+        p_clip = 0.0
+        t_min_seg = math.inf
         v_seg = 0.0
         part_acc: list[float] = []
         ke_part = 0.0
@@ -494,8 +515,14 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
             tj = []
             for j in range(ns):
                 tsd = c_seg * devr[j]
-                tj.append(ten + k_seg * dev[j] + tsd)
+                t_j = ten + k_seg * dev[j] + tsd
                 p_d += 2.0 * tsd * devr[j]
+                if t_j < t_min_seg:
+                    t_min_seg = t_j
+                if seg_no_push and t_j < 0.0:
+                    p_clip += 2.0 * (-t_j) * lrate[j]  # power the clip takes out of the mechanical energy
+                    t_j = 0.0
+                tj.append(t_j)
             # end A (nock): chain pull minus the chord term already in delta_geom's derivative
             fAx = tj[0] * es[0][0] - ten * ecx
             fAy = tj[0] * es[0][1] - ten * ecy
@@ -580,10 +607,11 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
             dy += qdd
         for j in range(n_p):
             dy += [y[ip + 4 * j + 2] * 1e3, y[ip + 4 * j + 3] * 1e3, part_acc[2 * j], part_acc[2 * j + 1]]
+        dy.append(p_clip)
         dy.append(p_loss)
         if not want_parts:
             return dy, None
-        info = {"ten": ten, "delta": delta, "v_pot": v_pot, "row": row, "mu": mu, "ld": ld, "ke_part": ke_part,
+        info = {"t_min_seg": t_min_seg, "ten": ten, "delta": delta, "v_pot": v_pot, "row": row, "mu": mu, "ld": ld, "ke_part": ke_part,
                 "e_modes": e_modes, "ms": ms, "b_dd": b_dd, "string_seg_J": 2.0 * v_seg, "q_pe_ke": e_modes}
         return dy, info
 
@@ -621,7 +649,7 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
         return e
 
     e0 = total_energy(y, info0, contact, 0.0)
-    loss = chatter = fric_free = 0.0
+    loss = chatter = fric_free = clip = 0.0
     t = 0.0
     n_sep = 0
     t_last_sep = None
@@ -678,7 +706,19 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
         q = np.asarray(y_[iq:iq + nm])
         return st + 0.5 * lm.t_m * (lm.curv_nodes @ q)
 
-    loss_split = {"string_damping_J": 0.0}  # not split further: total `loss` holds damping, hysteresis, friction
+    # guards for runs past BAL-03's end (audit BAL-11.1 F1): the wrap table's domain and the energy residual
+    s_min_tab, b_min_tab = float(f.wrap["s"][0]), float(f.wrap["beta"][0])
+    tol = float(opts.residual_tol_J) if opts.residual_tol_J is not None else 1e-3 * float(e_shot_j)
+    flags: dict[str, Any] = {"left_tables_t_ms": None, "residual_exceeded_t_ms": None, "rung_down_t_ms": None,
+                             "residual_tol_J": tol}
+    resid_after = 0.0
+    s_lo, b_lo = math.inf, math.inf
+    v_stop = None
+    t_dep_ring = None  # departure (bolt) or brace crossing (dry fire): ring-down counted from there
+    ring_peak = 0.0
+    ring_last_big = None
+    seg_min = math.inf  # lowest segment tension before t_stop (N), and with the mean tension slack
+    seg_abs_slack = 0.0
     step = 0
     while step < n_max:
         k1, info = deriv(y, contact, True)
@@ -703,11 +743,45 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
                     stop[k_] = v_
                 if not reached and v_ > stroke[k_]:
                     stroke[k_] = v_
-        if step % rec_n == 0 and t_stop is None:
-            resid = total_energy(y, info, contact, vbolt) + loss + chatter + fric_free - e0
-            resid_max = max(resid_max, abs(resid))
+            if ns > 0:
+                seg_min = min(seg_min, info["t_min_seg"])
+                if info["ten"] <= 0.0:
+                    seg_abs_slack = max(seg_abs_slack, abs(info["t_min_seg"]))
+        if step % rec_n == 0:
+            resid = total_energy(y, info, contact, vbolt) + loss + chatter + fric_free + clip - e0
+            if t_stop is None:
+                resid_max = max(resid_max, abs(resid))
+            else:
+                resid_after = max(resid_after, abs(resid))
+                if abs(resid) > tol:
+                    flags["residual_exceeded_t_ms"] = t * 1e3
+                    break
+        if y[0] < s_lo:
+            s_lo = y[0]
+        if y[2] < b_lo:
+            b_lo = y[2]
+        if (y[0] < s_min_tab or y[2] < b_min_tab) and flags["left_tables_t_ms"] is None:
+            flags["left_tables_t_ms"] = t * 1e3
+            flags["left_tables_by"] = "s" if y[0] < s_min_tab else "beta"
+            if t_stop is not None and opts.stop_outside_tables:
+                break
         if step % strain_n == 0:
-            strain_hist.append((t, strain_now(y).tolist(), 1.0 if (contact or mb == 0.0) else 0.0))
+            eps_now = strain_now(y)
+            strain_hist.append((t, eps_now.tolist(), 1.0 if (contact or mb == 0.0) else 0.0))
+            if (mb > 0.0 and (contact or t_last_sep is None)) or (mb == 0.0 and nock_brace_v is None):
+                t_dep_ring = None  # not departed (a re-contact restarts the count)
+                ring_peak, ring_last_big = 0.0, None
+            elif t_dep_ring is None:
+                t_dep_ring = t
+            if t_dep_ring is not None and opts.ringdown:
+                rev_now = float(-eps_now.min())
+                if rev_now > ring_peak:
+                    ring_peak = rev_now
+                if ring_peak > 0.0 and rev_now > opts.ringdown_frac * ring_peak:
+                    ring_last_big = t
+                if ring_last_big is not None and t - ring_last_big >= opts.ringdown_quiet_ms * 1e-3                         and t_stop is not None:
+                    flags["rung_down_t_ms"] = t * 1e3
+                    break
 
         def dv(yy):
             return deriv(yy, contact)[0]
@@ -719,6 +793,7 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
         s_prev, sd_prev = y[0], y[1]
         y = [y[i] + dt / 6.0 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) for i in range(n)]
         loss += dt / 6.0 * (k1[-1] + 2 * k2[-1] + 2 * k3[-1] + k4[-1])
+        clip += dt / 6.0 * (k1[-2] + 2 * k2[-2] + 2 * k3[-2] + k4[-2])
         t += dt
         step += 1
         if not contact and mb > 0.0:
@@ -755,9 +830,10 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
         if t_stop is None and (mb == 0.0 and dry_fire_past_brace or (not contact and t_last_sep is not None)):
             if (y[0] < 0.0 and y[1] > 0.0 and y[3] > 0.0) or (mb > 0.0 and (t - t_last_sep) > 3e-3):
                 t_stop = t
+                v_stop = vbolt
                 _, info_s = deriv(y, contact, True)
                 end_part = partition(y, info_s, -vbolt if mb > 0 else 0.0)
-                resid = total_energy(y, info_s, contact, vbolt) + loss + chatter + fric_free - e0
+                resid = total_energy(y, info_s, contact, vbolt) + loss + chatter + fric_free + clip - e0
                 resid_max = max(resid_max, abs(resid))
                 if opts.t_after_ms <= 0.0:
                     break
@@ -766,10 +842,15 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
     _, info = deriv(y, contact, True)
     if t_stop is None:
         end_part = partition(y, info, -vbolt if mb > 0 else 0.0)
-        resid = total_energy(y, info, contact, vbolt) + loss + chatter + fric_free - e0
+        resid = total_energy(y, info, contact, vbolt) + loss + chatter + fric_free + clip - e0
         resid_max = max(resid_max, abs(resid))
+    else:
+        resid = total_energy(y, info, contact, vbolt) + loss + chatter + fric_free + clip - e0
+        resid_after = max(resid_after, abs(resid))
     if mb > 0.0:
-        v_exit = -vbolt
+        # the bolt's speed at BAL-03's end (3 ms after the last separation), not after the strain window's rail
+        # friction (audit BAL-11.1: a longer window slowed the reported speed by mu g t)
+        v_exit = -(v_stop if v_stop is not None else vbolt)
         t_exit = t_last_sep if t_last_sep is not None else t
     else:
         v_exit = exit_rec.get("v", nock_brace_v or 0.0)
@@ -780,6 +861,10 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
     ts_ = np.array([h[0] for h in strain_hist])
     ss_ = np.array([h[1] for h in strain_hist])
     strain_out = strain_summary(ts_, ss_, t_dep, lms.x_nodes_m)
+    strain_out.update({"run_end_ms": t * 1e3, "rung_down": flags["rung_down_t_ms"] is not None,
+                       "left_tables_t_ms": flags["left_tables_t_ms"],
+                       "residual_exceeded_t_ms": flags["residual_exceeded_t_ms"],
+                       "residual_after_stop_max_J": resid_after})
     return LossResult(
         bolt_g=m_bolt_g, E_shot_J=float(e_shot_j), v_bolt_mps=v_exit, KE_bolt_J=ke_bolt,
         efficiency=ke_bolt / e_shot_j if mb > 0 else 0.0, t_exit_ms=t_exit * 1e3, separations=n_sep,
@@ -787,6 +872,9 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
         peaks=peaks, peaks_t_ms={k_: v_ * 1e3 for k_, v_ in peaks_t.items()}, stroke_peaks=stroke, stop_peaks=stop,
         strain=strain_out, params={"opts": opts.label(), "zeta": zeta, "rail_mu": rail_mu, "dt_us": dt_us,
                                    "ea_N": f.ea},
+        seg_clip_J=clip, seg_tension_min_N=(seg_min if ns > 0 else None),
+        seg_tension_abs_max_slack_N=(seg_abs_slack if ns > 0 else None), residual_after_stop_max_J=resid_after,
+        flags=dict(flags, s_min_mm=s_lo, beta_min_mm=b_lo, s_table_min_mm=s_min_tab, beta_table_min_mm=b_min_tab),
         t_end_ms=t * 1e3, nock_speed_brace_mps=nock_brace_v,
         modes_hz=(lm.freq_hz.tolist() if lm is not None else []),
     )

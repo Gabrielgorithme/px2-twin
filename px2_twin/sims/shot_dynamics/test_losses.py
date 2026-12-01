@@ -58,3 +58,45 @@ def test_beam_modes_match_clamped_clamped_theory(ctx):
     for i, bl in enumerate((4.730041, 7.853205, 10.995608)):
         f_th = bl**2 / (2 * math.pi * lm.L_m**2) * math.sqrt(lm.EI_Nm2 / lm.rhoA_kgm)
         assert math.isclose(lm.freq_hz[i], f_th, rel_tol=2e-3), (i, lm.freq_hz[i], f_th)
+
+
+def test_no_push_segments_close_energy_with_the_clip_counted(ctx):
+    """Audit BAL-11.1 F3: clipped segments never push; the clip's work closes the energy balance."""
+    f, s = ctx["f"], ctx["s"]
+    o = dict(ALL, string_segments=4)
+    a = simulate_losses(f, s, LossOptions(**o), 154 * GRAIN_G, E, X_L)
+    b = simulate_losses(f, s, LossOptions(**o, seg_no_push=True), 154 * GRAIN_G, E, X_L)
+    assert a.seg_tension_min_N < 0.0  # the bilateral chain pushes at the release snap
+    assert b.seg_clip_J != 0.0
+    assert b.energy_residual_max_J <= 1e-3 * E, b.energy_residual_max_J
+    assert b.v_bolt_mps != a.v_bolt_mps
+
+
+def test_long_run_stops_where_the_wrap_table_ends(ctx):
+    """Audit BAL-11.1 F1: past BAL-03's end the run stops (flagged) when the nock leaves the stretch table, and the
+    residual is tracked after BAL-03's end; the reported speed is the one at BAL-03's end."""
+    f, s = ctx["f"], ctx["s"]
+    o = dict(n_modes=2, string_segments=4)
+    a = simulate_losses(f, s, LossOptions(**o), 250 * GRAIN_G, E, X_L)
+    b = simulate_losses(f, s, LossOptions(**o, t_after_ms=150.0), 250 * GRAIN_G, E, X_L)
+    assert b.flags["left_tables_t_ms"] is not None and b.flags["s_min_mm"] >= f.wrap["s"][0] - 5.0
+    assert b.t_end_ms < a.t_end_ms + 150.0
+    assert b.residual_after_stop_max_J <= 1e-3 * E
+    assert math.isclose(b.v_bolt_mps, a.v_bolt_mps, rel_tol=1e-12)
+
+
+def test_ringdown_on_the_extended_table(ctx):
+    """Audit BAL-11.1 F1: on the extended stretch table the 250 gr shot rings down inside the tables and the
+    tolerance, and the departure is unchanged by the extension."""
+    from px2_twin.sims.shot_dynamics.model import Fields, build_wrap_table, family_beta
+
+    s = ctx["s"]
+    w = build_wrap_table(s.family, family_beta(s.family), s.cam_polyline, s_min=-400.0)
+    fx = Fields(s.family, 300e3, s.cam_polyline, wrap_table=w)
+    o = dict(n_modes=2, string_segments=4)
+    a = simulate_losses(ctx["f"], s, LossOptions(**o), 250 * GRAIN_G, E, X_L)
+    b = simulate_losses(fx, s, LossOptions(**o, ringdown=True, t_after_ms=150.0), 250 * GRAIN_G, E, X_L)
+    assert b.strain["rung_down"], b.flags
+    assert b.flags["left_tables_t_ms"] is None and b.flags["residual_exceeded_t_ms"] is None
+    assert math.isclose(b.v_bolt_mps, a.v_bolt_mps, rel_tol=1e-6)
+    assert b.strain["reversals_above_half"] >= 1

@@ -25,6 +25,7 @@ E_SHOT = 19.567
 GRAIN_G = 0.06479891
 BOLTS = (154.0, 250.0, 400.0, 0.0)
 F_LAUNCH_HZ = 30.0  # a launch of about 8 ms taken as a quarter period (BAL-03 exit 8.2-9.2 ms)
+E30, E40 = 16.771, 22.362  # E above brace at limb E 30 / 40 GPa (draw_force, simulated; BAL-03 study section 5)
 BAL06 = {154.0: (0.35, 0.54, 0.86), 250.0: (0.55, 0.70, 0.86)}  # low / mid / ceiling (BAL-06, merged evidence)
 
 HYST_NOM = limb_loss_from_eta(F_LAUNCH_HZ)
@@ -40,10 +41,16 @@ CONFIGS = {
     "all, nominal": dict(n_modes=4, string_segments=8, axle_mu=AXLE_MU_NOMINAL, limb_loss=HYST_NOM),
     "all, low": dict(n_modes=4, string_segments=8, axle_mu=0.05, limb_loss=HYST_LOW),
     "all, high": dict(n_modes=4, string_segments=8, axle_mu=0.30, limb_loss=HYST_HIGH, modal_eta_cap_hz=None),
+    # audit BAL-11.1 observation 1: BAL-06's own nominal launch share (1.2 % of E) instead of (pi/4) eta
+    "all, hyst BAL-06 1.2 %": dict(n_modes=4, string_segments=8, axle_mu=AXLE_MU_NOMINAL, limb_loss=0.012),
 }
 NOMINAL = CONFIGS["all, nominal"]
 
 _SETUP = None
+EA_SWEEP_KN = (75.0, 150.0, 300.0, 600.0, 1200.0)  # BAL-03's EA band (assumed)
+S_MIN_RING = -400.0  # wrap table forward of brace for the ring-down runs (the nock swings far forward once free)
+RING = dict(ringdown=True, t_after_ms=150.0)  # per-shot strain: run until rung down, capped at 150 ms
+_FIELDS: dict = {}
 
 
 def _init() -> None:
@@ -57,11 +64,31 @@ def _init() -> None:
     _SETUP = (s, s.fields(300e3), float(d.limbs_strings.limb_thickness_mm))
 
 
+def _fields(ea_kn: float, ext: bool):
+    """Fields at one EA; ext: on the wrap table extended to S_MIN_RING (built once per worker)."""
+    from px2_twin.sims.shot_dynamics.model import Fields, build_wrap_table, family_beta
+
+    s, f, _ = _SETUP
+    if not ext and ea_kn == 300.0:
+        return f
+    key = (ea_kn, ext)
+    if key not in _FIELDS:
+        if ext:
+            if "wrap_ext" not in _FIELDS:
+                _FIELDS["wrap_ext"] = build_wrap_table(s.family, family_beta(s.family), s.cam_polyline,
+                                                       s_min=S_MIN_RING)
+            _FIELDS[key] = Fields(s.family, ea_kn * 1e3, s.cam_polyline, wrap_table=_FIELDS["wrap_ext"])
+        else:
+            _FIELDS[key] = s.fields(ea_kn * 1e3)
+    return _FIELDS[key]
+
+
 def _run(job: dict) -> dict:
     from px2_twin.sims.shot_dynamics.losses import simulate_losses
     from px2_twin.sims.shot_dynamics.model import simulate
 
-    s, f, t_mm = _SETUP
+    s, _, t_mm = _SETUP
+    f = _fields(job.get("ea", 300.0), job.get("ext", False))
     t0 = time.time()
     gr = job["gr"]
     if job.get("bal03"):
@@ -74,7 +101,9 @@ def _run(job: dict) -> dict:
                         dry_fire_past_brace=job.get("past", False))
     return dict(job, v=r.v_bolt_mps, eff=r.efficiency, t_exit=r.t_exit_ms, part=r.exit_partition_J,
                 end=r.end_partition_J, peaks=r.peaks, stroke=r.stroke_peaks, stop=r.stop_peaks,
-                res=r.energy_residual_max_J, strain=r.strain, modes=r.modes_hz, secs=time.time() - t0)
+                res=r.energy_residual_max_J, strain=r.strain, modes=r.modes_hz, secs=time.time() - t0,
+                clip=r.seg_clip_J, seg_min=r.seg_tension_min_N, seg_slack=r.seg_tension_abs_max_slack_N,
+                res_after=r.residual_after_stop_max_J, flags=r.flags)
 
 
 def jobs() -> list[dict]:
@@ -92,15 +121,35 @@ def jobs() -> list[dict]:
             out.append({"tag": "conv_seg", "gr": gr, "opts": dict(NOMINAL, string_segments=ns), "k": ns})
         for dt in (0.5, 0.25, 0.125):
             out.append({"tag": "conv_dt", "gr": gr, "opts": NOMINAL, "dt": dt, "k": dt})
-    for gr in (154.0, 250.0, 400.0):
-        out.append({"tag": "strain", "gr": gr, "opts": dict(NOMINAL, t_after_ms=20.0)})
-        out.append({"tag": "strain_static", "gr": gr, "opts": dict(t_after_ms=20.0)})
-    out.append({"tag": "strain", "gr": 0.0, "opts": dict(NOMINAL, t_after_ms=20.0), "past": True})
-    out.append({"tag": "strain_static", "gr": 0.0, "opts": dict(t_after_ms=20.0), "past": True})
-    for nmd in (2, 8):
-        out.append({"tag": "strain_conv", "gr": 154.0, "opts": dict(NOMINAL, n_modes=nmd, t_after_ms=20.0), "k": nmd})
-        out.append({"tag": "strain_conv", "gr": 0.0, "opts": dict(NOMINAL, n_modes=nmd, t_after_ms=20.0), "k": nmd,
-                    "past": True})
+    # per-shot strain (audit BAL-11.1 F1): ring-down runs on the extended wrap table
+    for gr in BOLTS:
+        past = gr == 0.0
+        out.append({"tag": "strain", "gr": gr, "opts": dict(NOMINAL, **RING), "past": past, "ext": True})
+        out.append({"tag": "strain_static", "gr": gr, "opts": dict(RING), "past": past, "ext": True})
+    for gr in (154.0, 0.0):
+        past = gr == 0.0
+        for k, o, dt in ((("modes", 2), dict(n_modes=2), 0.5), (("modes", 8), dict(n_modes=8), 0.5),
+                         (("elem", 20), dict(n_elem=20), 0.5), (("elem", 80), dict(n_elem=80), 0.5),
+                         (("seg", 4), dict(string_segments=4), 0.5), (("seg", 16), dict(string_segments=16), 0.5),
+                         (("dt", 0.25), {}, 0.25), (("dt", 0.125), {}, 0.125)):
+            out.append({"tag": "strain_conv", "gr": gr, "opts": dict(NOMINAL, **RING, **o), "k": list(k), "dt": dt,
+                        "past": past, "ext": True})
+    # 20 ms window on BAL-11 #1's table, for comparison with the first submission
+    out.append({"tag": "strain_20ms", "gr": 154.0, "opts": dict(NOMINAL, t_after_ms=20.0)})
+    # EA band with every loss at nominal (audit BAL-11.1 F2)
+    for gr in (154.0, 250.0):
+        for ea in EA_SWEEP_KN:
+            out.append({"tag": "ea", "gr": gr, "opts": NOMINAL, "ea": ea, "k": ea})
+    # segments that cannot push (audit BAL-11.1 F3): clipped at zero, the clip's work counted
+    for gr in BOLTS:
+        out.append({"tag": "nopush", "gr": gr, "opts": dict(NOMINAL, seg_no_push=True), "k": 8})
+    for gr in (154.0, 0.0):
+        for ns in (4, 16):
+            out.append({"tag": "nopush", "gr": gr, "opts": dict(NOMINAL, string_segments=ns, seg_no_push=True), "k": ns})
+    out.append({"tag": "nopush_strain", "gr": 154.0, "opts": dict(NOMINAL, seg_no_push=True, **RING), "ext": True})
+    # 400 gr run maxima with limb modes, string lumped (audit BAL-11.1 observation 4): modes and dt refined
+    for nmd, dt in ((2, 0.5), (4, 0.5), (8, 0.5), (4, 0.25), (4, 0.125)):
+        out.append({"tag": "pk400", "gr": 400.0, "opts": dict(n_modes=nmd), "dt": dt, "k": [nmd, dt]})
     return out
 
 
@@ -112,8 +161,14 @@ def main() -> None:
     a = ap.parse_args()
     t0 = time.time()
     js = jobs()
+    # longest first (ring-down runs, small steps), results back in job order
+    order = sorted(range(len(js)), key=lambda i: -(100.0 if js[i].get("opts", {}).get("ringdown") else 1.0)
+                   * (1.0 + js[i].get("opts", {}).get("string_segments", 0) / 8.0) / js[i].get("dt", 0.5))
     with ProcessPoolExecutor(max_workers=a.workers, initializer=_init) as ex:
-        res = list(ex.map(_run, js))
+        out = list(ex.map(_run, [js[i] for i in order]))
+    res = [None] * len(js)
+    for i, r in zip(order, out):
+        res[i] = r
     if a.json:
         with open(a.json, "w", encoding="utf-8") as fh:
             json.dump(res, fh, indent=1, default=float)
@@ -178,16 +233,59 @@ def write_report(res: list[dict], out_txt: str, secs: float) -> None:
                 f"{r['k']}: v {_v(r):.4f} bolt {r['part']['bolt_J']:.4f} vib {r['part']['limb_vibration_J']:.4f} "
                 f"strKE {r['part']['string_KE_J']:.4f} loss {r['part']['losses_J']:.4f} res {r['res'] * 1e3:.2f} mJ "
                 f"Tp {r['peaks']['Tp']:.1f} pin {r['peaks']['pin']:.1f} clamp {r['peaks']['clamp']:.1f}" for r in rows))
-    p("\n## 5. Limb surface strain after departure (bolt) / after the brace crossing (dry fire, past brace: indication), "
-      "20 ms beyond BAL-03's end; + = tension surface of the drawn bending; reversed = the opposite sign")
-    for tag in ("strain", "strain_static", "strain_conv"):
+    p("\n## 5. Limb surface strain per shot: from departure (bolt) / the brace crossing (dry fire, past brace: "
+      "indication) until no node has reversed by more than 1/4 of the running peak for 15 ms (rung down), capped at "
+      f"150 ms; wrap table extended to s = {S_MIN_RING:.0f} mm; + = tension surface of the drawn bending; reversed = "
+      "the opposite sign. Stops (flagged) if the energy residual leaves 0.1 % of E or the state leaves the tables")
+    for tag in ("strain", "strain_static", "strain_conv", "strain_20ms", "nopush_strain"):
         for r in by.get(tag, []):
             st = r["strain"]
-            p(f"  {tag:13s} {r['gr']:4.0f} gr{(' modes ' + str(r['k'])) if 'k' in r else ''}: peak reversed "
-              f"{st.get('peak_reversed_pct', 0):.4f} % at x {st.get('peak_reversed_x_mm')} mm, reversals above half "
-              f"{st.get('reversals_above_half')}, max after {st.get('max_after_pct', 0):.4f} % at x {st.get('max_after_x_mm')} mm, "
+            fl = r.get("flags") or {}
+            kk = (" " + " ".join(str(x) for x in r["k"])) if "k" in r else ""
+            p(f"  {tag:13s} {r['gr']:4.0f} gr{kk}: peak reversed "
+              f"{st.get('peak_reversed_pct', 0):.4f} % at x {st.get('peak_reversed_x_mm', 0):.1f} mm, reversals above half "
+              f"{st.get('reversals_above_half')}, max after {st.get('max_after_pct', 0):.4f} % at x {st.get('max_after_x_mm', 0):.1f} mm, "
               f"root min {st.get('min_root_pct', 0):.4f} %, range at that node {st.get('range_at_peak_node_pct', 0):.4f} %, "
-              f"window {st.get('window_ms', 0):.1f} ms, res {r['res'] * 1e3:.2f} mJ")
+              f"window {st.get('window_ms', 0):.1f} ms, rung down {st.get('rung_down')}, run end {st.get('run_end_ms', 0):.1f} ms, "
+              f"residual exceeded at {fl.get('residual_exceeded_t_ms')}, left tables at {fl.get('left_tables_t_ms')}, "
+              f"nock s min {fl.get('s_min_mm', 0):.1f} mm, beta min {fl.get('beta_min_mm', 0):.2f} mm, "
+              f"res to end {r['res'] * 1e3:.2f} / after {r.get('res_after', 0) * 1e3:.2f} mJ")
+    p("\n## 6. String EA band, every loss at nominal (EA assumed; BAL-03's band 75-1200 kN). E band applied as v scaled "
+      "by sqrt(E_shot(E)/19.567) at constant efficiency: E 30 GPa 16.771 J, 40 GPa 22.363 J (draw_force, simulated)")
+    for gr in (154.0, 250.0):
+        rows = sorted([r for r in by.get("ea", []) if r["gr"] == gr], key=lambda r: r["k"])
+        for r in rows:
+            v = _v(r)
+            p(f"  {gr:5.0f} gr EA {r['k']:6.0f} kN: v {v:.3f} m/s, eff {r['eff']:.4f}, bolt {r['part']['bolt_J']:.3f} J, "
+              f"v at E 30 / 40 GPa {v * math.sqrt(E30 / E_SHOT):.2f} / {v * math.sqrt(E40 / E_SHOT):.2f} m/s, "
+              f"res {r['res'] * 1e3:.2f} mJ")
+        if gr in BAL06:
+            for lab, e in zip(("low", "mid", "ceiling"), BAL06[gr]):
+                vv = [math.sqrt(2 * e * EE / (gr * GRAIN_G * 1e-3)) for EE in (E30, E_SHOT, E40)]
+                p(f"      BAL-06 {lab} {e}: v {vv[1]:.2f} m/s (E 30 / 40 GPa {vv[0]:.2f} / {vv[2]:.2f})")
+    p("\n## 7. Segment tension: lowest segment tension to BAL-03's end (negative = the segment pushes), largest |lowest "
+      "segment tension| while the mean tension is slack; and the same runs with segments that cannot push (clipped at "
+      "zero; the clip's work counted in the residual)")
+    for name in ("all, nominal",):
+        for gr in BOLTS:
+            r = cfg[(name, gr)]
+            p(f"  pushing (as built) {gr:5.0f} gr seg 8: v {_v(r):.3f} eff {r['eff']:.4f} min seg T {r['seg_min']:.1f} N, "
+              f"slack-phase |T| {r['seg_slack']:.1f} N, Tp / pin / clamp max {r['peaks']['Tp']:.0f} / "
+              f"{r['peaks']['pin']:.0f} / {r['peaks']['clamp']:.0f} N")
+    for r in sorted(by.get("conv_seg", []), key=lambda r: (r["gr"], r["k"])):
+        p(f"  pushing (as built) {r['gr']:5.0f} gr seg {r['k']}: min seg T {r['seg_min']:.1f} N, slack-phase |T| "
+          f"{r['seg_slack']:.1f} N")
+    for r in sorted(by.get("nopush", []), key=lambda r: (r["gr"], r["k"])):
+        p(f"  no-push {r['gr']:5.0f} gr seg {r['k']}: v {_v(r):.3f} eff {r['eff']:.4f} bolt {r['part']['bolt_J']:.4f} "
+          f"strKE {r['part']['string_KE_J']:.4f} clip work {r['clip'] * 1e3:.2f} mJ res {r['res'] * 1e3:.2f} mJ, "
+          f"Tp / pin / clamp max {r['peaks']['Tp']:.0f} / {r['peaks']['pin']:.0f} / {r['peaks']['clamp']:.0f} N")
+    p("\n## 8. 400 gr run maxima, limb modes only (string lumped, no other loss): modes and dt refined; BAL-03 below")
+    a = b03[400.0]
+    p(f"  BAL-03: Tp {a['peaks']['Tp']:.1f} Ts {a['peaks']['Ts']:.1f} pin {a['peaks']['pin']:.1f} clamp "
+      f"{a['peaks']['clamp']:.1f} N")
+    for r in by.get("pk400", []):
+        p(f"  modes {r['k'][0]} dt {r['k'][1]} us: Tp {r['peaks']['Tp']:.1f} Ts {r['peaks']['Ts']:.1f} pin "
+          f"{r['peaks']['pin']:.1f} clamp {r['peaks']['clamp']:.1f} N, v {_v(r):.4f}, res {r['res'] * 1e3:.2f} mJ")
     p(f"\n# {secs:.0f} s")
     with open(out_txt, "w", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
