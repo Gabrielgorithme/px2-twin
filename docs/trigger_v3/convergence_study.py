@@ -138,6 +138,8 @@ def main(out, procs="6", mode="step", cases=""):
                   + " / ".join(f"{r['R4_mm']}" for r in g) + f" | {spread['break_deg']} / {spread['R3_mm']} / {spread['R4_mm']} | {same}")
     models = sorted({str(r["st_contact_model"]) for r in rows})
     print(f"\nsear-trigger contact model: {models}; poses that fell back to polygons: {sum(r['st_fallback_poses'] or 0 for r in rows)}")
+    models = sorted({str(r.get("ns_contact_model")) for r in rows})
+    print(f"nut-sear contact model: {models}; poses that fell back to polygons: {sum(r.get('ns_fallback_poses') or 0 for r in rows)}")
     print(f"\n{n_bad} of {len({(r['case'], r['mu']) for r in rows})} (case, mu) not identical")
 
 
