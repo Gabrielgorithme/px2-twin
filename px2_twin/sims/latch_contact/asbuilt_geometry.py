@@ -6,7 +6,9 @@ NutV2-1, Sear-1, TriggerLeft-1 and TriggerRight-1:
 * every planar y face (``Part.faces``) with its loops in frame B (x, z in mm), exact arcs kept;
 * the solid y bands (``Part.bands``) with the outline valid in each band, the holes, the removed
   regions (nut string slot), the local features (sear blind hole, trigger spot face, counterbores);
-* ``Part.section(y)``: the exact section at any y, the spot-face notch narrowing with y included;
+* ``Part.section(y)``: the section at any y from the bands and the local cuts: the spot-face notch and
+  the sear blind hole are cut into the outline with their width at that y, counterbores widen their hole;
+  what it does not hold is said in the band notes (trigger blade fillets, nut head fillets);
 * the pivot the CAD gives (``Part.pivot_B``) and the same outlines in the part's pivot frame
   (``Part.to_pivot``): B axes, origin at the pivot, i.e. the simulator's ``*_poly_rel_B`` convention
   with angle 0 = the pose saved in the CAD (Load configuration).
@@ -36,6 +38,12 @@ PART_NAMES = ("NutV2-1", "Sear-1", "TriggerLeft-1", "TriggerRight-1")
 JOIN_TOL_MM = 1e-3
 # Chord tolerance used only when an exact arc is turned into points (figures, distances, shapely).
 ARC_CHORD_MM = 1e-3
+# Chord tolerance of the distances between outlines that are reported as numbers (closest_approach).
+GAP_CHORD_MM = 1e-5
+# Segments shorter than this are not kept when a local cut is built into an outline.
+ZERO_LEN_MM = 1e-9
+# Section.polygon(): pieces smaller than this left by cutting a removed region are discretisation slivers.
+SLIVER_MM2 = 1e-3
 
 
 # --------------------------------------------------------------------------------------- segments
@@ -124,6 +132,9 @@ class Loop:
     key: str                          # snapshot key the loop came from
     gaps: list[float] = field(default_factory=list)   # joint gaps closed by straight lines, mm
     circle: tuple[np.ndarray, float] | None = None    # when the loop is one full circle
+    # points-only edges cut back to the exact vertex they must meet (see _trim_polylines)
+    trims: list[dict] = field(default_factory=list)
+    snapshot_gaps: list[float] = field(default_factory=list)   # joint gaps as the snapshot has them, mm
 
     # -- provenance of the outline
     @property
@@ -137,6 +148,16 @@ class Loop:
     @property
     def max_gap(self) -> float:
         return max(self.gaps, default=0.0)
+
+    @property
+    def simple(self) -> bool:
+        """True when the returned outline does not touch or cross itself (a valid polygon ring)."""
+        from shapely.geometry import Polygon
+        return bool(Polygon(self.points()).is_valid)
+
+    def derived(self, segs: list[Seg], key: str) -> "Loop":
+        """A loop made from this one (a local cut applied): same provenance record, new segments."""
+        return Loop(segs, self.outer, key, list(self.gaps), None, list(self.trims), list(self.snapshot_gaps))
 
     def chord_error_bound(self) -> float:
         """Largest chord error of the points-only edges (mm); 0 for an exact loop.
@@ -208,7 +229,7 @@ class Loop:
         segs = [Seg(s.kind, s.p0 + d, s.p1 + d, None if s.c is None else s.c + d, s.r, s.sweep,
                     None if s.pts is None else s.pts + d) for s in self.segs]
         circ = None if self.circle is None else (self.circle[0] + d, self.circle[1])
-        return Loop(segs, self.outer, self.key, list(self.gaps), circ)
+        return Loop(segs, self.outer, self.key, list(self.gaps), circ, list(self.trims), list(self.snapshot_gaps))
 
 
 def _chain(raw: list[Seg]) -> tuple[list[Seg], list[float]]:
@@ -230,14 +251,63 @@ def _chain(raw: list[Seg]) -> tuple[list[Seg], list[float]]:
         out.append(s.reversed() if rev else s)
         gaps.append(d)
     gaps.append(float(np.hypot(*(out[-1].p1 - out[0].p0))))
-    # close every gap above the join tolerance with a straight line, and say so (Loop.gaps)
+    return out, gaps
+
+
+def _project_on_polyline(pts: np.ndarray, v: np.ndarray) -> tuple[float, int, np.ndarray]:
+    """Closest point of the polyline to v: (distance, index of the chord it lies on, the point)."""
+    best = (float("inf"), 0, pts[0])
+    for i in range(len(pts) - 1):
+        a, d = pts[i], pts[i + 1] - pts[i]
+        L2 = float(np.dot(d, d))
+        t = 0.0 if L2 == 0.0 else min(1.0, max(0.0, float(np.dot(v - a, d)) / L2))
+        q = a + t * d
+        dist = float(np.hypot(*(v - q)))
+        if dist < best[0]:
+            best = (dist, i, q)
+    return best
+
+
+def _trim_polylines(out: list[Seg], tol: float) -> list[dict]:
+    """Where a points-only edge does not end on the exact vertex it must meet (joint gap above the join
+    tolerance) but passes within `tol` of that vertex, cut the polyline there and end it on the vertex.
+    The vertex is the end of an exact line or arc of the same loop, so nothing is invented: only points
+    of the tessellation beyond the face's real corner are dropped. In place; returns what was done."""
+    trims = []
+    n = len(out)
+    for k in range(n):
+        s, nxt = out[k], out[(k + 1) % n]
+        gap = float(np.hypot(*(nxt.p0 - s.p1)))
+        if gap <= JOIN_TOL_MM or (s.kind == "polyline") == (nxt.kind == "polyline"):
+            continue
+        tail = s.kind == "polyline"                    # trim the tail of s, or the head of nxt
+        poly, v = (s, nxt.p0) if tail else (nxt, s.p1)
+        dist, i, _ = _project_on_polyline(poly.pts, v)
+        if dist > tol:
+            continue
+        pts = np.vstack([poly.pts[:i + 1], v]) if tail else np.vstack([v, poly.pts[i + 1:]])
+        gone = poly.pts[i + 1:] if tail else poly.pts[:i + 1]
+        cut = np.vstack([v, gone]) if tail else np.vstack([gone, v])
+        trims.append({"vertex_B": [float(v[0]), float(v[1])], "joint_gap_mm": gap,
+                      "removed_length_mm": float(np.sum(np.hypot(*np.diff(cut, axis=0).T))),
+                      "vertex_to_polyline_mm": dist, "points_dropped": int(len(gone)),
+                      "dropped_end_B": [float(c) for c in (poly.p1 if tail else poly.p0)]})
+        out[k if tail else (k + 1) % n] = Seg("polyline", pts[0].copy(), pts[-1].copy(), pts=pts)
+    return trims
+
+
+def _close_joints(out: list[Seg]) -> tuple[list[Seg], list[float]]:
+    """Close every joint still open above the join tolerance with a straight line, and say so."""
     closed: list[Seg] = []
+    left: list[float] = []
     for k, s in enumerate(out):
         closed.append(s)
         nxt = out[(k + 1) % len(out)]
-        if np.hypot(*(nxt.p0 - s.p1)) > JOIN_TOL_MM:
+        d = float(np.hypot(*(nxt.p0 - s.p1)))
+        left.append(d)
+        if d > JOIN_TOL_MM:
             closed.append(Seg("line", s.p1.copy(), nxt.p0.copy()))
-    return closed, gaps
+    return closed, left
 
 
 def _loop_from_snapshot(lo: dict, key: str) -> Loop:
@@ -245,8 +315,13 @@ def _loop_from_snapshot(lo: dict, key: str) -> Loop:
     if len(segs) == 1 and segs[0]["type"] == "circle":
         c, r = np.array(segs[0]["c"], float), float(segs[0]["r"])
         return Loop(_circle_segs(c, r), bool(lo["outer"]), key, [0.0, 0.0], (c, r))
-    chain, gaps = _chain([_seg_from_snapshot(s) for s in segs])
-    loop = Loop(chain, bool(lo["outer"]), key, gaps)
+    chain, raw_gaps = _chain([_seg_from_snapshot(s) for s in segs])
+    # tolerance of the trim: the loop's own chord-error bound (an exact vertex further than that from the
+    # tessellated edge is not on that edge; the joint is then closed by a line and reported)
+    tol = Loop(chain, True, key).chord_error_bound()
+    trims = _trim_polylines(chain, tol) if np.isfinite(tol) and tol > 0.0 else []
+    chain, gaps = _close_joints(chain)
+    loop = Loop(chain, bool(lo["outer"]), key, gaps, None, trims, raw_gaps)
     if loop.area() < 0:
         loop.segs = [s.reversed() for s in reversed(loop.segs)]
     return loop
@@ -265,8 +340,50 @@ def _replace_run(loop: Loop, a: np.ndarray, b: np.ndarray, removed_expected: lis
         if len(inner) == len(exp) and all(np.min(np.hypot(*(exp - p).T)) < JOIN_TOL_MM for p in inner):
             keep = [loop.segs[(i1 + k) % n] for k in range(n - (i1 - i0) % n)]
             new = [Seg("line", v[i0].copy(), v[i1].copy())] + keep
-            return Loop(new, loop.outer, loop.key + " (notch closed)", list(loop.gaps))
+            return loop.derived(new, loop.key + " (notch closed)")
     raise ValueError("notch run not found in loop")
+
+
+def _lines_through(pts: list[np.ndarray]) -> list[Seg]:
+    """Straight segments through the points, zero-length ones dropped."""
+    keep = [np.array(pts[0], float)]
+    for q in pts[1:]:
+        if np.hypot(*(np.asarray(q, float) - keep[-1])) > ZERO_LEN_MM:
+            keep.append(np.array(q, float))
+    return [Seg("line", keep[k].copy(), keep[k + 1].copy()) for k in range(len(keep) - 1)]
+
+
+def _cut_blind_hole(loop: Loop, feat: "Feature", y: float) -> Loop:
+    """Cut the section of a flat-bottomed blind hole (axis in the mid-plane) into the outline at y:
+    a rectangle 2*sqrt(r^2 - y^2) wide across the mouth centre and depth_mm deep along the hole axis.
+    The mouth must lie on one straight edge of the loop, square to the axis; raises otherwise."""
+    d = feat.data
+    r = float(d["r"])
+    h = math.sqrt(max(r * r - y * y, 0.0))
+    if h < ZERO_LEN_MM:
+        return loop
+    m = np.array(d["mouth_centre_B_xz"], float)
+    ax = np.array(d["axis_into_material_B_xz"], float)
+    ax = ax / np.hypot(*ax)
+    depth = float(d["depth_mm"])
+    for k, s in enumerate(loop.segs):
+        if s.kind != "line":
+            continue
+        L = float(np.hypot(*(s.p1 - s.p0)))
+        e = (s.p1 - s.p0) / L
+        w = m - s.p0
+        t = float(np.dot(w, e))
+        off = abs(float(e[0] * w[1] - e[1] * w[0]))
+        if off > JOIN_TOL_MM or abs(float(np.dot(ax, e))) > 1e-3 or not (r <= t <= L - r):
+            continue
+        # material is on the left of a ccw loop's edge: the axis must point there
+        if float(e[0] * ax[1] - e[1] * ax[0]) <= 0.0:
+            continue
+        on = s.p0 + e * t                           # mouth centre put on the edge
+        a, b = on - e * h, on + e * h
+        segs = loop.segs[:k] + _lines_through([s.p0, a, a + ax * depth, b + ax * depth, b, s.p1]) + loop.segs[k + 1:]
+        return loop.derived(segs, f"{loop.key} with {feat.key} at |y| {abs(y):.3f}")
+    raise ValueError(f"{feat.key}: mouth is not on a straight edge of {loop.key} square to the hole axis")
 
 
 # ------------------------------------------------------------------------------------------ faces
@@ -318,13 +435,27 @@ class Section:
     removed: list[Loop]
     features: list[Feature]
     band_key: str
+    slivers_dropped_mm2: float = 0.0
 
     def polygon(self):
-        """shapely polygon of the solid section (removed regions and holes cut)."""
+        """shapely polygon of the solid section: `outer` (local cuts already in it) with the holes and the
+        removed regions (nut slot) cut, arcs at ARC_CHORD_MM."""
         from shapely.geometry import Polygon
         g = Polygon(self.outer.points(), [h.points() for h in self.holes])
         for r in self.removed:
             g = g.difference(Polygon(r.points()))
+        # a removed region shares arcs with the outline (the nut slot wall face and the nut flat); the two
+        # are discretised from different end points, which leaves slivers of about 1e-5 mm2 along the shared
+        # arcs. Pieces under SLIVER_MM2 are dropped and their total kept in slivers_dropped_mm2.
+        self.slivers_dropped_mm2 = 0.0
+        if g.geom_type == "MultiPolygon":
+            keep = [q for q in g.geoms if q.area >= SLIVER_MM2]
+            self.slivers_dropped_mm2 = float(sum(q.area for q in g.geoms if q.area < SLIVER_MM2))
+            if len(keep) == 1:
+                g = keep[0]
+            elif keep:
+                from shapely.geometry import MultiPolygon
+                g = MultiPolygon(keep)
         return g
 
 
@@ -353,17 +484,26 @@ class Part:
         return [b for b in self.bands if b.y_lo - 1e-9 <= y <= b.y_hi + 1e-9]
 
     def section(self, y: float) -> Section | None:
-        """Exact section at y. Spot face: notch length 2*sqrt(r^2 - y^2) along the tab (snapshot law).
-        Counterbore: hole radius replaced by the counterbore radius inside its y span."""
+        """Section at y: the band outline with the local cuts at that y.
+        Spot face: notch length 2*sqrt(r^2 - y^2) along the tab (snapshot law).
+        Blind hole (sear): a flat-bottomed cylinder with its axis in the mid-plane, so a rectangular
+        notch 2*sqrt(r^2 - y^2) wide and `depth_mm` deep along the hole axis, cut into the outline.
+        Counterbore: hole radius replaced by the counterbore radius inside its y span.
+        Exactly on a limit shared by two bands, the band nearer the mid-plane is returned.
+        Not in the section (not in the snapshot, said in Band.note): the fillet surfaces of the trigger
+        blade between y 0 and the 3.75 flat, and of the nut head."""
         inside = [b for b in self.bands if b.y_lo < y < b.y_hi] or self.bands_at(y)
         if not inside:
             return None
-        b = inside[0]
+        # exactly on a limit shared by two bands the section is that of the band nearer the mid-plane
+        b = min(inside, key=lambda q: abs(0.5 * (q.y_lo + q.y_hi)))
         outer, holes = b.outer, list(b.holes)
-        feats = [f for f in self.features if f.y_band[0] - 1e-9 <= y <= f.y_band[1] + 1e-9]
+        feats = [f for f in b.features if f.y_band[0] - 1e-9 <= y <= f.y_band[1] + 1e-9]
         for f in feats:
             if f.kind == "spot_face" and "notch_loop_at_y" in f.data:
                 outer = f.data["notch_loop_at_y"](y)
+            if f.kind == "blind_hole":
+                outer = _cut_blind_hole(outer, f, y)
             if f.kind == "counterbore":
                 c, r = f.data["c"], f.data["r"]
                 holes = [h for h in holes if not (h.circle is not None and np.hypot(*(h.circle[0] - c)) < 1e-3)]
@@ -460,7 +600,8 @@ def _spot_face(name: str, p: dict, y0_outer: Loop, band_lo: float, band_hi: floa
         h = math.sqrt(max(r * r - y * y, 0.0))
         if h < 1e-9:
             return closed
-        s = h / full_half
+        # full_half is read from corners rounded to 1e-4 mm and can be a hair under r: never scale above 1
+        s = min(1.0, h / full_half)
         p_top0, p_top1 = mid + (tops[0] - mid) * s, mid + (tops[-1] - mid) * s
         fmid = 0.5 * (floor[0] + floor[-1])
         p_fl0, p_fl1 = fmid + (floor[0] - fmid) * s, fmid + (floor[-1] - fmid) * s
@@ -470,9 +611,13 @@ def _spot_face(name: str, p: dict, y0_outer: Loop, band_lo: float, band_hi: floa
             raise ValueError("closed tab edge is not the first segment")
         u, v = first.p0, first.p1
         order = [p_top0, p_fl0, p_fl1, p_top1] if np.dot(v - u, t_hat) > 0 else [p_top1, p_fl1, p_fl0, p_top0]
-        poly = [u] + order + [v]
-        segs = [Seg("line", poly[k].copy(), poly[k + 1].copy()) for k in range(len(poly) - 1)] + closed.segs[1:]
-        return Loop(segs, True, f"{y0_outer.key} with {key} at |y| {abs(y):.3f}", list(closed.gaps))
+        # the mouth corners stay on the tab edge u-v (rounding must not carry them past its ends)
+        e = (v - u) / np.hypot(*(v - u))
+        L = float(np.hypot(*(v - u)))
+        order[0] = u + e * min(L, max(0.0, float(np.dot(order[0] - u, e))))
+        order[3] = u + e * min(L, max(0.0, float(np.dot(order[3] - u, e))))
+        segs = _lines_through([u] + order + [v]) + closed.segs[1:]
+        return closed.derived(segs, f"{y0_outer.key} with {key} at |y| {abs(y):.3f}")
 
     feat = Feature("spot_face", (ys[0], ys[1]), {
         "r": r, "depth_mm": float(sf["dimensions"]["D1@Cut-Extrude3@TriggerLeft"]),
@@ -565,6 +710,12 @@ def _part(name: str, p: dict) -> Part:
         if "not_prismatic" in stack and any(b.outer.key.startswith(k) for k in y0_keys):
             b.note = (b.note + "; " if b.note else "") + (
                 "mid-plane section of a non-prismatic blade: the blade narrows toward |y| 3.75 (stack.not_prismatic)")
+        for f in b.features:
+            if f.kind == "blind_hole":
+                b.note = (b.note + "; " if b.note else "") + (
+                    f"band outline is the outer face; for y {f.y_band[0]}..{f.y_band[1]} the blind hole "
+                    f"(d {f.data['d']}, {f.data['depth_mm']} deep, {f.key}) is a void: Part.section(y) cuts it "
+                    "into the outline, 2*sqrt(r^2 - y^2) wide")
     bands.sort(key=lambda b: b.y_lo)
     return Part(name, p["role"], (float(p["pivot_B"][0]), float(p["pivot_B"][1])), [float(v) + 0.0 for v in p["y_levels"]],
                 faces, bands, features, p.get("edge_treatments"), p, key, part_notes)
@@ -620,10 +771,13 @@ def y_intervals_at(part: Part, pt, tol: float = 0.05) -> list[tuple[float, float
     q = Point(float(pt[0]), float(pt[1]))
     out: list[tuple[float, float]] = []
     for b in part.bands:
-        ys = [b.y_lo, b.y_hi]
-        spot = [f for f in b.features if f.kind == "spot_face"]
-        if spot:   # the notch varies with y: sample it
-            ys = list(np.linspace(b.y_lo, b.y_hi, 85))
+        varying = [f for f in b.features if f.kind in ("spot_face", "blind_hole")]
+        cuts = sorted({b.y_lo, b.y_hi} | {v for f in b.features for v in f.y_band if b.y_lo < v < b.y_hi})
+        ys = [cuts[0]]
+        for y0, y1 in zip(cuts[:-1], cuts[1:]):
+            # a cut whose width varies with y (notch, blind hole): sample it
+            n = 84 if any(f.y_band[0] <= y0 and y1 <= f.y_band[1] for f in varying) else 1
+            ys += list(np.linspace(y0, y1, n + 1)[1:])
         segs = []
         for y0, y1 in zip(ys[:-1], ys[1:]):
             s = part.section(0.5 * (y0 + y1))
@@ -647,11 +801,174 @@ def intersect_intervals(a, b) -> list[tuple[float, float]]:
     return out
 
 
-def closest_points(pa, pb):
-    """Closest points between two shapely geometries and their distance."""
+def _feature_at(loop: Loop, q, tol: float = 5.0e-5) -> dict:
+    """The feature of the loop the point q lies on: a vertex (joint of two edges) or one edge."""
+    q = np.asarray(q, float)
+
+    def edge(s: Seg) -> dict:
+        if s.kind == "arc":
+            # on a ccw loop a ccw arc bulges out of the material (convex), a cw arc is an inside radius
+            return {"kind": "arc", "r": s.r, "c_B": [float(s.c[0]), float(s.c[1])],
+                    "shape": "convex" if s.sweep > 0 else "concave"}
+        d = {"kind": s.kind, "p0_B": [float(s.p0[0]), float(s.p0[1])], "p1_B": [float(s.p1[0]), float(s.p1[1])]}
+        return d
+
+    n = len(loop.segs)
+    for k, s in enumerate(loop.segs):
+        if np.hypot(*(s.p1 - q)) <= tol:
+            return {"kind": "vertex", "at_B": [float(s.p1[0]), float(s.p1[1])],
+                    "between": [edge(s), edge(loop.segs[(k + 1) % n])]}
+    from shapely.geometry import LineString, Point
+    pt = Point(float(q[0]), float(q[1]))
+    best = min(loop.segs, key=lambda s: LineString(s.points(GAP_CHORD_MM)).distance(pt))
+    return edge(best)
+
+
+def _describe(f: dict) -> str:
+    if f["kind"] == "vertex":
+        return ("vertex B(%.4f, %.4f) between %s and %s" % (*f["at_B"], _describe(f["between"][0]), _describe(f["between"][1])))
+    if f["kind"] == "arc":
+        return "%s arc R %.4g about B(%.4f, %.4f)" % (f["shape"], f["r"], *f["c_B"])
+    return "%s B(%.4f, %.4f)-(%.4f, %.4f)" % (f["kind"], *f["p0_B"], *f["p1_B"])
+
+
+def _exact_separation(fa: dict, fb: dict) -> float | None:
+    """Distance between two features from their exact definition (unsigned), where a closed form exists:
+    vertex-line, vertex-arc, arc-line, arc-arc. None otherwise (points-only edges, vertex-vertex...)."""
+    def line_dist(pt, ln):
+        p0, p1 = np.array(ln["p0_B"]), np.array(ln["p1_B"])
+        e = (p1 - p0) / np.hypot(*(p1 - p0))
+        w = np.array(pt) - p0
+        return abs(float(e[0] * w[1] - e[1] * w[0]))
+
+    ka, kb = fa["kind"], fb["kind"]
+    if ka == "vertex" and kb == "vertex":
+        return float(np.hypot(*(np.array(fa["at_B"]) - np.array(fb["at_B"]))))
+    for u, v in ((fa, fb), (fb, fa)):
+        if u["kind"] == "vertex" and v["kind"] == "line":
+            return line_dist(u["at_B"], v)
+        if u["kind"] == "vertex" and v["kind"] == "arc":
+            return abs(float(np.hypot(*(np.array(u["at_B"]) - np.array(v["c_B"])))) - v["r"])
+        if u["kind"] == "arc" and v["kind"] == "line":
+            return abs(line_dist(u["c_B"], v) - u["r"])
+    if ka == "arc" and kb == "arc":
+        d = float(np.hypot(*(np.array(fa["c_B"]) - np.array(fb["c_B"]))))
+        if fa["shape"] == "convex" and fb["shape"] == "convex":
+            return abs(d - fa["r"] - fb["r"])
+        return abs(abs(fa["r"] - fb["r"]) - d)        # one corner radius inside the other's inside radius
+    return None
+
+
+def closest_approach(loop_a: Loop, loop_b: Loop, chord: float = GAP_CHORD_MM) -> dict:
+    """Closest approach of two outlines as this reader returns them, in the pose they are given in.
+
+    Located on the outlines discretised at `chord` (default 1e-5 mm, so that the number does not move
+    with the discretisation), then named by the features the two points lie on and, where those have a
+    closed form, recomputed from the exact lines and arcs (`exact_mm`).
+    If the outlines overlap: gap_mm is 0, `overlap_mm2` is the common area and `depth_mm` the largest
+    distance of a boundary point of one outline inside the other from that other's boundary.
+    Geometry of two drawings: not a contact solution."""
+    from shapely.geometry import Point, Polygon
     from shapely.ops import nearest_points
-    a, b = nearest_points(pa, pb)
-    return (a.x, a.y), (b.x, b.y), pa.distance(pb)
+    pa, pb = Polygon(loop_a.points(chord)), Polygon(loop_b.points(chord))
+    if not (pa.is_valid and pb.is_valid):
+        raise ValueError("closest_approach needs simple outlines")
+    out: dict[str, Any] = {"chord_mm": chord}
+    inter = pa.intersection(pb)
+    if inter.area > 0.0:
+        best = (-1.0, None, None)
+        polys = [inter] if inter.geom_type == "Polygon" else [q for q in inter.geoms if q.geom_type == "Polygon"]
+        for poly in polys:
+            for v in poly.exterior.coords:
+                pv = Point(v)
+                da, db = pa.exterior.distance(pv), pb.exterior.distance(pv)
+                # a boundary point of b inside a (da > 0, db = 0), or of a inside b
+                if max(da, db) > best[0]:
+                    best = (max(da, db), pv, "b_in_a" if da >= db else "a_in_b")
+        depth, pv, which = best
+        if which == "b_in_a":
+            qb = (pv.x, pv.y)
+            qa_pt = nearest_points(pa.exterior, pv)[0]
+            qa = (qa_pt.x, qa_pt.y)
+        else:
+            qa = (pv.x, pv.y)
+            qb_pt = nearest_points(pb.exterior, pv)[0]
+            qb = (qb_pt.x, qb_pt.y)
+        out.update({"interfere": True, "gap_mm": 0.0, "overlap_mm2": float(inter.area), "depth_mm": float(depth),
+                    "overlap_bounds_B": [float(v) for v in inter.bounds]})
+    else:
+        a, b = nearest_points(pa, pb)
+        qa, qb = (a.x, a.y), (b.x, b.y)
+        out.update({"interfere": False, "gap_mm": float(pa.distance(pb)), "overlap_mm2": 0.0, "depth_mm": 0.0})
+    fa, fb = _feature_at(loop_a, qa), _feature_at(loop_b, qb)
+    out.update({"point_a_B": [float(qa[0]), float(qa[1])], "point_b_B": [float(qb[0]), float(qb[1])],
+                "feature_a": fa, "feature_b": fb, "on_a": _describe(fa), "on_b": _describe(fb),
+                "exact_mm": _exact_separation(fa, fb)})
+    return out
+
+
+def _merge(iv: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    out: list[tuple[float, float]] = []
+    for lo, hi in sorted(iv):
+        if out and lo <= out[-1][1] + 1e-9:
+            out[-1] = (out[-1][0], max(out[-1][1], hi))
+        else:
+            out.append((lo, hi))
+    return out
+
+
+def pair_table(parts: dict[str, Part], snap: dict) -> list[dict]:
+    """The pairs nut-sear, sear-trigger, nut-closer in the pose saved in the CAD: closest approach of the
+    returned outlines (closest_approach), the y bands in which each part has material there, their
+    overlap and the common width. Geometry only: the saved pose is not a latched pose, nothing is solved.
+    The nut-sear row also carries the snapshot's own summary (nut_sear_contact), which the outlines
+    supersede."""
+    def y_mid(b: Band) -> float:
+        return 0.5 * (b.y_lo + b.y_hi)
+
+    def best_of(A: list[tuple[Part, Band]], B: list[tuple[Part, Band]]) -> dict:
+        best = None
+        for PA, ba in A:
+            for PB, bb in B:
+                r = closest_approach(PA.section(y_mid(ba)).outer, PB.section(y_mid(bb)).outer)
+                # deepest interference first, else smallest gap; first found kept on a tie
+                score = (-r["depth_mm"], r["gap_mm"])
+                if best is None or score < (best[0][0] - 1e-9, best[0][1] - 1e-9):
+                    best = (score, r, (PA.name, y_mid(ba)), (PB.name, y_mid(bb)))
+        r = dict(best[1])
+        r["section_a"], r["section_b"] = [best[2][0], best[2][1]], [best[3][0], best[3][1]]
+        return r
+
+    nut, sear = parts["NutV2-1"], parts["Sear-1"]
+    trig = [parts["TriggerLeft-1"], parts["TriggerRight-1"]]
+    rows = []
+
+    ns = snap["nut_sear_contact"]
+    r = best_of([(nut, b) for b in nut.bands], [(sear, b) for b in sear.bands])
+    a = y_intervals_at(nut, r["point_a_B"])
+    b = y_intervals_at(sear, r["point_b_B"])
+    a_s = y_intervals_at(nut, ns["nut_point_B"])
+    b_s = y_intervals_at(sear, ns["sear_point_B"])
+    rows.append({"pair": "nut-sear", **r, "bands_a": a, "bands_b": b, "overlap": intersect_intervals(a, b),
+                 "snapshot_summary_superseded": {
+                     "key": "nut_sear_contact", "min_gap_mm_in_saved_pose": ns["min_gap_mm_in_saved_pose"],
+                     "nut_point_B": ns["nut_point_B"], "sear_point_B": ns["sear_point_B"],
+                     "distance_between_the_two_places_mm": float(np.hypot(*(np.array(ns["nut_point_B"]) - np.array(r["point_a_B"])))),
+                     "common_width_there_mm": sum(h - l for l, h in intersect_intervals(a_s, b_s))}})
+
+    r = best_of([(sear, b) for b in sear.bands], [(T, b) for T in trig for b in T.bands])
+    a = y_intervals_at(sear, r["point_a_B"])
+    b = _merge([iv for T in trig for iv in y_intervals_at(T, r["point_b_B"])])
+    rows.append({"pair": "sear-trigger", **r, "bands_a": a, "bands_b": b, "overlap": intersect_intervals(a, b)})
+
+    rows.append({"pair": "nut-closer", "missing": "the closer bushing is not in latch_polygons; the snapshot has the "
+                 "closer rod axis only (full_draw_pose.pins_B.closer_rod) and a text on the bushing "
+                 "(full_draw_pose.closer_bushing_warning)",
+                 "bands_a": [nut.y_range], "bands_b": None, "overlap": None,
+                 "closer_rod_full_draw_B": snap["full_draw_pose"]["pins_B"]["closer_rod"]})
+    for row in rows:
+        row["common_width_mm"] = None if row["overlap"] is None else float(sum(h - l for l, h in row["overlap"]))
+    return rows
 
 
 def outline_distance(sim_pts: np.ndarray, cad_pts: np.ndarray, step: float = 0.05) -> dict[str, float]:

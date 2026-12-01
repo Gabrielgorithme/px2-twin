@@ -67,40 +67,33 @@ def main() -> None:
                             "features": [f.kind for f in b.features], "note": b.note} for b in P.bands]
                        for n, P in parts.items()}
 
-    # ---- pair y overlaps (geometry in the saved pose)
-    ns = snap["nut_sear_contact"]
-    a = g.y_intervals_at(parts["NutV2-1"], ns["nut_point_B"])
-    b = g.y_intervals_at(parts["Sear-1"], ns["sear_point_B"])
-    pairs = [{"pair": "nut-sear", "where": "nut_sear_contact.nut_point_B / sear_point_B",
-              "gap_mm": ns["min_gap_mm_in_saved_pose"], "point_B": ns["nut_point_B"],
-              "bands_a": a, "bands_b": b, "overlap": g.intersect_intervals(a, b)}]
-    sear_poly = parts["Sear-1"].section(0.0).polygon()
-    best = None
-    for tn in ("TriggerLeft-1", "TriggerRight-1"):
-        T = parts[tn]
-        for bd in T.bands:
-            pa, pb, d = g.closest_points(sear_poly, T.section(0.5 * (bd.y_lo + bd.y_hi)).polygon())
-            if best is None or d < best[2] - 1e-9:
-                best = (pa, pb, d)
-    pa, pb, d = best
-    tb = g.y_intervals_at(parts["TriggerLeft-1"], pb) + g.y_intervals_at(parts["TriggerRight-1"], pb)
-    tb = sorted(tb)
-    merged = []
-    for iv in tb:
-        if merged and abs(merged[-1][1] - iv[0]) < 1e-9:
-            merged[-1] = (merged[-1][0], iv[1])
-        else:
-            merged.append(iv)
-    sb = g.y_intervals_at(parts["Sear-1"], pa)
-    pairs.append({"pair": "sear-trigger", "where": "closest approach of the sear and trigger outlines in the saved pose (derived here; the snapshot gives no sear-trigger contact)",
-                  "gap_mm": round(d, 4), "point_B": [round(pa[0], 4), round(pa[1], 4)], "trigger_point_B": [round(pb[0], 4), round(pb[1], 4)],
-                  "bands_a": sb, "bands_b": merged, "overlap": g.intersect_intervals(sb, merged)})
-    pairs.append({"pair": "nut-closer", "where": "the closer bushing is not in latch_polygons; the snapshot has the closer rod axis only (full_draw_pose.pins_B.closer_rod) and a text on the bushing (full_draw_pose.closer_bushing_warning)",
-                  "bands_a": [(parts["NutV2-1"].y_range[0], parts["NutV2-1"].y_range[1])], "bands_b": None, "overlap": None,
-                  "closer_rod_full_draw_B": snap["full_draw_pose"]["pins_B"]["closer_rod"]})
-    for p in pairs:
-        p["common_width_mm"] = None if p["overlap"] is None else round(sum(h - l for l, h in p["overlap"]), 4)
-    tables["pairs"] = pairs
+    # ---- pair closest approach and y overlaps (geometry in the saved pose; reader's pair_table)
+    def rnd(o):
+        if isinstance(o, float):
+            return round(o, 6)
+        if isinstance(o, dict):
+            return {k: rnd(v) for k, v in o.items()}
+        if isinstance(o, (list, tuple)):
+            return [rnd(v) for v in o]
+        return o
+
+    tables["pairs"] = rnd(g.pair_table(parts, snap))
+
+    # ---- what the reader did to points-only loops, and whether each returned loop is simple
+    tables["loops"] = [{"part": n, "y": f.y, "key": lo.key, "outer": lo.outer, "exact": lo.exact, "simple": lo.simple,
+                        "polyline_edges": lo.polyline_edges, "joints_closed_by_a_line_mm": rnd([x for x in lo.gaps if x > g.JOIN_TOL_MM]),
+                        "snapshot_max_joint_gap_mm": rnd(max(lo.snapshot_gaps, default=0.0)), "trims": rnd(lo.trims)}
+                       for n, P in parts.items() for f in P.faces for lo in [f.outer] + f.holes]
+
+    # ---- sear blind hole: section areas through its y band
+    S = parts["Sear-1"]
+    bh = next(f for f in S.features if f.kind == "blind_hole")
+    full = S.section(0.5 * (bh.y_band[1] + S.y_range[1])).polygon().area
+    tables["sear_blind_hole"] = {
+        "key": bh.key, "y_band": list(bh.y_band), "d": bh.data["d"], "depth_mm": bh.data["depth_mm"],
+        "section_area_outside_the_band_mm2": round(full, 4),
+        "section_area_by_y_mm2": [[round(y, 3), round(S.section(y).polygon().area, 4)] for y in (0.0, 0.2, 0.4, 0.6, 0.79)],
+        "material_behind_the_floor": bh.data["material_behind_the_floor"]}
 
     # ---- simulator outlines against the CAD outlines
     sims = sim_polygons()
@@ -120,6 +113,10 @@ def main() -> None:
             fl = P.face(3.75).outer.points(0.005)
             fl = np.vstack([fl, fl[:1]])
             ax.plot(fl[:, 0], fl[:, 1], color=GREY, lw=0.8, ls="-", label="CAD blade flat |y| 3.75 (fillets inside it)")
+        if part == "sear":
+            sh = P.section(0.0).outer.points(0.005)
+            sh = np.vstack([sh, sh[:1]])
+            ax.plot(sh[:, 0], sh[:, 1], color=GREY, lw=1.0, ls=":", label="CAD section y 0 (blind hole d1.6, |y| < 0.8)")
         if part == "nut":
             sl = P.faces[1].outer.points(0.005)
             sl = np.vstack([sl, sl[:1]])

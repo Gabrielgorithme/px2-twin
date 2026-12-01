@@ -97,14 +97,14 @@
    "part": "TriggerLeft-1",
    "y": 3.75,
    "key": "latch_polygons.parts.TriggerLeft-1.layers[1]",
-   "area_reader": 119.1509,
+   "area_reader": 119.1507,
    "area_snapshot": 119.145,
-   "diff": 0.0059,
+   "diff": 0.0057,
    "exact": false,
    "polyline_edges": 4,
-   "max_gap": 0.7283,
+   "max_gap": 0.0,
    "chord_error_bound": 0.0084,
-   "tolerance": 0.408
+   "tolerance": 0.1386
   },
   {
    "part": "TriggerLeft-1",
@@ -136,14 +136,14 @@
    "part": "TriggerRight-1",
    "y": -3.75,
    "key": "latch_polygons.parts.TriggerRight-1.layers[1]",
-   "area_reader": 106.3627,
+   "area_reader": 106.3803,
    "area_snapshot": 106.369,
-   "diff": -0.0063,
+   "diff": 0.0113,
    "exact": false,
    "polyline_edges": 4,
-   "max_gap": 1.7052,
+   "max_gap": 0.0,
    "chord_error_bound": 0.0072,
-   "tolerance": 3.0177
+   "tolerance": 0.1045
   },
   {
    "part": "TriggerRight-1",
@@ -247,7 +247,7 @@
     "features": [
      "blind_hole"
     ],
-    "note": ""
+    "note": "band outline is the outer face; for y -0.8..0.8 the blind hole (d 1.6, 2.5 deep, latch_polygons.parts.Sear-1.stack.blind_hole) is a void: Part.section(y) cuts it into the outline, 2*sqrt(r^2 - y^2) wide"
    }
   ],
   "TriggerLeft-1": [
@@ -352,11 +352,77 @@
  "pairs": [
   {
    "pair": "nut-sear",
-   "where": "nut_sear_contact.nut_point_B / sear_point_B",
-   "gap_mm": 0.0949,
-   "point_B": [
-    -191.3723,
-    16.9297
+   "chord_mm": 1e-05,
+   "interfere": true,
+   "gap_mm": 0.0,
+   "overlap_mm2": 0.000978,
+   "depth_mm": 0.014017,
+   "overlap_bounds_B": [
+    -190.345091,
+    16.9307,
+    -190.205619,
+    16.944947
+   ],
+   "point_a_B": [
+    -190.223283,
+    16.944716
+   ],
+   "point_b_B": [
+    -190.2231,
+    16.9307
+   ],
+   "feature_a": {
+    "kind": "line",
+    "p0_B": [
+     -189.8725,
+     16.9493
+    ],
+    "p1_B": [
+     -191.3723,
+     16.9297
+    ]
+   },
+   "feature_b": {
+    "kind": "vertex",
+    "at_B": [
+     -190.2231,
+     16.9307
+    ],
+    "between": [
+     {
+      "kind": "line",
+      "p0_B": [
+       -191.1343,
+       17.0235
+      ],
+      "p1_B": [
+       -190.2231,
+       16.9307
+      ]
+     },
+     {
+      "kind": "line",
+      "p0_B": [
+       -190.2231,
+       16.9307
+      ],
+      "p1_B": [
+       -190.0215,
+       17.095
+      ]
+     }
+    ]
+   },
+   "on_a": "line B(-189.8725, 16.9493)-(-191.3723, 16.9297)",
+   "on_b": "vertex B(-190.2231, 16.9307) between line B(-191.1343, 17.0235)-(-190.2231, 16.9307) and line B(-190.2231, 16.9307)-(-190.0215, 17.0950)",
+   "exact_mm": 0.014017,
+   "section_a": [
+    "NutV2-1",
+    -2.45
+   ],
+   "section_b": [
+    "Sear-1",
+    0.0
    ],
    "bands_a": [
     [
@@ -376,19 +442,65 @@
      3.4
     ]
    ],
+   "snapshot_summary_superseded": {
+    "key": "nut_sear_contact",
+    "min_gap_mm_in_saved_pose": 0.0949,
+    "nut_point_B": [
+     -191.3723,
+     16.9297
+    ],
+    "sear_point_B": [
+     -191.3823,
+     17.0241
+    ],
+    "distance_between_the_two_places_mm": 1.149115,
+    "common_width_there_mm": 6.8
+   },
    "common_width_mm": 6.8
   },
   {
    "pair": "sear-trigger",
-   "where": "closest approach of the sear and trigger outlines in the saved pose (derived here; the snapshot gives no sear-trigger contact)",
-   "gap_mm": 0.0418,
-   "point_B": [
-    -206.9483,
-    8.1199
+   "chord_mm": 1e-05,
+   "interfere": false,
+   "gap_mm": 0.042261,
+   "overlap_mm2": 0.0,
+   "depth_mm": 0.0,
+   "point_a_B": [
+    -206.953665,
+    8.109438
    ],
-   "trigger_point_B": [
-    -206.9107,
-    8.1015
+   "point_b_B": [
+    -206.91506,
+    8.092244
+   ],
+   "feature_a": {
+    "kind": "arc",
+    "r": 1.25,
+    "c_B": [
+     -205.8134,
+     7.5973
+    ],
+    "shape": "concave"
+   },
+   "feature_b": {
+    "kind": "arc",
+    "r": 0.25,
+    "c_B": [
+     -206.6867,
+     7.9905
+    ],
+    "shape": "convex"
+   },
+   "on_a": "concave arc R 1.25 about B(-205.8134, 7.5973)",
+   "on_b": "convex arc R 0.25 about B(-206.6867, 7.9905)",
+   "exact_mm": 0.042264,
+   "section_a": [
+    "Sear-1",
+    0.0
+   ],
+   "section_b": [
+    "TriggerLeft-1",
+    1.05
    ],
    "bands_a": [
     [
@@ -412,7 +524,7 @@
   },
   {
    "pair": "nut-closer",
-   "where": "the closer bushing is not in latch_polygons; the snapshot has the closer rod axis only (full_draw_pose.pins_B.closer_rod) and a text on the bushing (full_draw_pose.closer_bushing_warning)",
+   "missing": "the closer bushing is not in latch_polygons; the snapshot has the closer rod axis only (full_draw_pose.pins_B.closer_rod) and a text on the bushing (full_draw_pose.closer_bushing_warning)",
    "bands_a": [
     [
      -3.4,
@@ -428,6 +540,449 @@
    "common_width_mm": null
   }
  ],
+ "loops": [
+  {
+   "part": "NutV2-1",
+   "y": -3.4,
+   "key": "latch_polygons.parts.NutV2-1.layers[0].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "NutV2-1",
+   "y": -3.4,
+   "key": "latch_polygons.parts.NutV2-1.layers[0].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "NutV2-1",
+   "y": -1.5,
+   "key": "latch_polygons.parts.NutV2-1.layers[1].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "NutV2-1",
+   "y": 1.5,
+   "key": "latch_polygons.parts.NutV2-1.layers[2].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "NutV2-1",
+   "y": 3.4,
+   "key": "latch_polygons.parts.NutV2-1.layers[3].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "NutV2-1",
+   "y": 3.4,
+   "key": "latch_polygons.parts.NutV2-1.layers[3].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "Sear-1",
+   "y": -5.25,
+   "key": "latch_polygons.parts.Sear-1.layers[0].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "Sear-1",
+   "y": -5.25,
+   "key": "latch_polygons.parts.Sear-1.layers[0].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "Sear-1",
+   "y": 5.25,
+   "key": "latch_polygons.parts.Sear-1.layers[1].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "Sear-1",
+   "y": 5.25,
+   "key": "latch_polygons.parts.Sear-1.layers[1].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[0].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[0].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[0].loops[2]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[0].loops[3]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 3.75,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[1].loops[0]",
+   "outer": true,
+   "exact": false,
+   "simple": true,
+   "polyline_edges": 4,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.728274,
+   "trims": [
+    {
+     "vertex_B": [
+      -231.0886,
+      -23.2901
+     ],
+     "joint_gap_mm": 0.728274,
+     "removed_length_mm": 0.728274,
+     "vertex_to_polyline_mm": 0.000294,
+     "points_dropped": 1,
+     "dropped_end_B": [
+      -231.2984,
+      -23.9875
+     ]
+    }
+   ]
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 5.25,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[2].loops[2]",
+   "outer": true,
+   "exact": false,
+   "simple": true,
+   "polyline_edges": 3,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 5.25,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[2].loops[0]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 5.25,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[2].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -5.25,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[0].loops[2]",
+   "outer": true,
+   "exact": false,
+   "simple": true,
+   "polyline_edges": 3,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -5.25,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[0].loops[0]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -5.25,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[0].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -3.75,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[1].loops[0]",
+   "outer": true,
+   "exact": false,
+   "simple": true,
+   "polyline_edges": 4,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 1.705206,
+   "trims": [
+    {
+     "vertex_B": [
+      -219.8353,
+      -31.4716
+     ],
+     "joint_gap_mm": 1.698536,
+     "removed_length_mm": 1.698927,
+     "vertex_to_polyline_mm": 0.001001,
+     "points_dropped": 2,
+     "dropped_end_B": [
+      -218.8725,
+      -32.8709
+     ]
+    },
+    {
+     "vertex_B": [
+      -216.2804,
+      -35.8516
+     ],
+     "joint_gap_mm": 1.705206,
+     "removed_length_mm": 1.705255,
+     "vertex_to_polyline_mm": 0.002523,
+     "points_dropped": 2,
+     "dropped_end_B": [
+      -217.444,
+      -34.6051
+     ]
+    }
+   ]
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -2.25,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[2].loops[1]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -2.25,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[2].loops[0]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -0.75,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[3].loops[1]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -0.75,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[3].loops[0]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[4].loops[2]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[4].loops[0]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[4].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[4].loops[3]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  }
+ ],
+ "sear_blind_hole": {
+  "key": "latch_polygons.parts.Sear-1.stack.blind_hole",
+  "y_band": [
+   -0.8,
+   0.8
+  ],
+  "d": 1.6,
+  "depth_mm": 2.5,
+  "section_area_outside_the_band_mm2": 122.6612,
+  "section_area_by_y_mm2": [
+   [
+    0.0,
+    118.6612
+   ],
+   [
+    0.2,
+    118.7882
+   ],
+   [
+    0.4,
+    119.1971
+   ],
+   [
+    0.6,
+    120.0154
+   ],
+   [
+    0.79,
+    122.0307
+   ]
+  ],
+  "material_behind_the_floor": {
+   "along_the_hole_axis_mm": 1.849,
+   "least_distance_floor_to_sear_outline_mm": 1.167,
+   "provenance": "derived: floor centre and floor edge (CAD) against the sear outline of the y +-5.25 faces; a section under 2 mm in a loaded part, for TRIG to judge"
+  }
+ },
  "sim_vs_cad": [
   {
    "part": "nut",
