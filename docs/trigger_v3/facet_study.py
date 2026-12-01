@@ -7,7 +7,8 @@ whole latch cycle, nothing else changed.
 
     python docs/trigger_v3/facet_study.py <out.json> [procs] [cases] [levels]
 
-cases: comma list of case names from audit_out/review_runs (default "nominal").
+cases: comma list of case names from audit_out/review_runs (default "nominal"); "worst" = nominal plus the
+       instances of the reviewer's worst-20 list (r14.jsonl), as in convergence_study.py.
 levels: comma list of facet refinement factors k (QS * k, SIMPLIFY_MM / k), default "1,2,4,8".
 """
 import json
@@ -31,15 +32,29 @@ def _run(job):
     G.QS, G.SIMPLIFY_MM = int(q0 * k), s0 / k
     G3._GEN.clear()
     t = time.time()
+    cap = {}
+    eng_run = G3.ENG.run
+
+    def run(*a, **kw):                      # keep the sim output: run_case's row has no contact-model fields
+        res = eng_run(*a, **kw)
+        cap["lc"] = res.sims["latch_contact"]
+        return res
+
+    G3.ENG.run = run
     try:
         r = G3.run_case(dev, mu, f"facet_{case}_{mu}_{k}".replace("[", "(").replace("]", ")"))
     finally:
+        G3.ENG.run = eng_run
         G.QS, G.SIMPLIFY_MM = q0, s0
         G3._GEN.clear()
     at = r.get("at_latch") or {}
+    lc = cap.get("lc", {})
     return {"case": case, "mu": mu, "facet_k": k, "QS": int(q0 * k), "simplify_mm": s0 / k,
             "captured": r["captured"], "released": r["released"], "break_deg": r["break_deg"],
             "R3_mm": (at.get("st") or {}).get("trigger"),
+            "R1_mm": min((at.get("ns") or {"x": None}).values(), default=None),
+            "st_contact_model": lc.get("st_contact_model"), "st_fallback_poses": lc.get("st_fallback_poses"),
+            "ns_contact_model": lc.get("ns_contact_model"), "ns_fallback_poses": lc.get("ns_fallback_poses"),
             "R4_mm": r["checks"].get("latch_corner_contact", {}).get("value"),
             "hold_deg": r["neutral_deg"], "pull_N": r["pull_N"], "N_ns": r["N_ns"], "N_st": r["N_st"],
             "checks": r["checks"], "s": round(time.time() - t, 1)}
@@ -47,7 +62,9 @@ def _run(job):
 
 def main(out, procs="4", cases="nominal", levels="1,2,4,8"):
     from convergence_study import _devs
-    devs, _ = _devs()
+    devs, worst = _devs()
+    if cases == "worst":
+        cases = ",".join(["nominal"] + worst)
     ks = [float(x) for x in levels.split(",")]
     jobs = [(c, devs[c], mu, k) for c in cases.split(",") for mu in MUS for k in ks]
     rows = []

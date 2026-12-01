@@ -89,6 +89,8 @@ def _run(job):
             "hold_scan_deg": LATTICE[f] if mode == "lattice" else k0["HOLD_SCAN_DEG"] / (f if mode == "internal" else 1),
             "st_contact_model": cap.get("lc", {}).get("st_contact_model"),
             "st_fallback_poses": cap.get("lc", {}).get("st_fallback_poses"),
+            "ns_contact_model": cap.get("lc", {}).get("ns_contact_model"),
+            "ns_fallback_poses": cap.get("lc", {}).get("ns_fallback_poses"),
             "checks": r["checks"],
             "break_lattice_deg": k0["BREAK_LATTICE_DEG"] / (f if mode == "internal" else 1),
             "captured": r["captured"], "released": r["released"], "break_deg": r["break_deg"],

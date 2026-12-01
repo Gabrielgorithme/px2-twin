@@ -76,6 +76,11 @@ class LatchContactOutput(BaseModel):
     st_contact_model: str = "polygon"
     st_exact_poses: int = 0
     st_fallback_poses: int = 0
+    # nut-sear contact used by the pull statics (TRIG-11): "exact" (nose cross dowel circle on the nut catch
+    # blade's true face line, catch edge break and insert end), "polygon", "mixed"; with the pose counts
+    ns_contact_model: str = "polygon"
+    ns_exact_poses: int = 0
+    ns_fallback_poses: int = 0
     nut_pivot_B: tuple[float, float]
     sear_pivot_B: tuple[float, float]
     trigger_pivot_B: tuple[float, float]

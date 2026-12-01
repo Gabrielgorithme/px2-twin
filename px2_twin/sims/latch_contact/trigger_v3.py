@@ -470,7 +470,8 @@ def generate(params: dict[str, Any]) -> dict[str, Any]:
 
 
 def contact_features(params: dict[str, Any]) -> dict[str, Any]:
-    """True (unfaceted) features of the sear-trigger contact, for the exact contact in the pull statics (TRIG-01).
+    """True (unfaceted) features of the sear-trigger contact (TRIG-01) and of the nut-sear contact (TRIG-11), for
+    the exact contacts in the pull statics.
 
     The exported outlines turn arcs into facets (QS, SIMPLIFY_MM); the contact normal of a faceted dowel on a
     faceted edge break jumps by several degrees. These are the same features the outlines are built from:
@@ -494,7 +495,31 @@ def contact_features(params: dict[str, Any]) -> dict[str, Any]:
     spine0, spine1 = b + d * eb, b + d * (p["blade_t_mm"] - eb)
     rel = lambda q, o: [float(q[0] - o[0]), float(q[1] - o[1])]
     dowel_c = L["P_t"] + np.asarray(p["tol_tail_dowel_B"], float)
-    return {"sear_trigger": {
+    # nut-sear (TRIG-11): the sear nose cross dowel on the nut's catch blade insert, as _nut builds it: the blade is
+    # a rectangle on the face plane through C_ns (normal d_ns, toward the dowel), from ns_blade_len_in toward the
+    # pivot to out_len toward the periphery, every corner broken with edge_break_mm, shifted by tol_ns_face_mm along
+    # d_ns. Chain from the flat outward, the way the dowel leaves at release: ground face, outer (catch) edge break,
+    # outer end of the insert.
+    N, Cn, dn = L["N"], L["C_ns"], L["d_ns"]
+    tn = np.array([-dn[1], dn[0]])
+    if np.dot(tn, Cn - N) < 0:
+        tn = -tn                                                    # radially outward along the face
+    out_len = p["ns_R_periphery_mm"] - float(np.linalg.norm(Cn - N)) - 0.05
+    sh_n = dn * p["tol_ns_face_mm"]
+    a_n = Cn - tn * p["ns_blade_len_in_mm"] + sh_n                  # inner end of the face line (before the break)
+    b_n = Cn + tn * out_len + sh_n                                  # outer end
+    nface0, nface1 = a_n + tn * eb, b_n - tn * eb
+    narc_c = b_n - tn * eb - dn * eb
+    nend0, nend1 = b_n - dn * eb, b_n - dn * (p["blade_t_mm"] - eb)
+    nose_c = L["P_n"] + np.asarray(p["tol_nose_dowel_B"], float)
+    return {"nut_sear": {
+        "dowel": {"c_rel_sear_B": rel(nose_c, S), "r": float(p["dowel_d_mm"] / 2.0)},
+        "blade": {"chain_rel_nut_B": [
+            {"type": "line", "name": "catch_face", "p0": rel(nface0, N), "p1": rel(nface1, N)},
+            {"type": "arc", "name": "catch_edge_break", "c": rel(narc_c, N), "r": eb, "p0": rel(nface1, N), "p1": rel(nend0, N)},
+            {"type": "line", "name": "insert_outer_end", "p0": rel(nend0, N), "p1": rel(nend1, N)},
+        ]},
+    }, "sear_trigger": {
         "dowel": {"c_rel_sear_B": rel(dowel_c, S), "r": float(_rt(p))},
         "blade": {"chain_rel_trigger_B": [
             {"type": "line", "name": "face", "p0": rel(face0, T), "p1": rel(face1, T)},

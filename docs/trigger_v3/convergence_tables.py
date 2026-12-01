@@ -38,6 +38,9 @@ def conv_table(rows, title):
     models = sorted({str(r.get("st_contact_model")) for r in rows})
     print(f"Sear-trigger contact model in these runs: {', '.join(models)}; poses that fell back to polygons: "
           f"{sum(r.get('st_fallback_poses') or 0 for r in rows)}.")
+    models = sorted({str(r.get("ns_contact_model")) for r in rows})
+    print(f"Nut-sear contact model in these runs: {', '.join(models)}; poses that fell back to polygons: "
+          f"{sum(r.get('ns_fallback_poses') or 0 for r in rows)}.")
 
 
 def fails_table(rows):
