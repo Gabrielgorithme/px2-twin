@@ -184,8 +184,8 @@ string torque.
   caught. Logs: `C:\PX2work\run\TRIG.scratch\r12\mutate.log`, `mutate2.log`; the f3a3fbf rerun was printed only.
 - **TRIG-12 tests on the final commit** f3a3fbf: `test_trig12.py`, 14 passed, 1 min 45 s. The full suite ran on
   02e42c7. f3a3fbf adds only the new test, the mutation script's subset option, and docs.
-- **Full suite** `python -m pytest -q` on commit 02e42c7, the final code (later commits change only docs and this
-  report): 453 tests, no F or E, exit code 0, 27 min 42 s on Winder (log
+- **Full suite** `python -m pytest -q` on commit 02e42c7, the final simulation code (f3a3fbf adds one test, run
+  above; the commits after it change only docs and this report): 453 tests, no F or E, exit code 0, 27 min 42 s on Winder (log
   `C:\PX2work\run\TRIG.scratch\fullsuite2.log`; the repository's pytest configuration prints no "N passed" line,
   so the count is from the progress lines). The earlier run on 60c023f was stopped after its one failure, TRIG-11's
   facet test (above).
