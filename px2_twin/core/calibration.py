@@ -91,7 +91,9 @@ DESIGN_ITEMS: dict[str, DesignItem] = {
 }
 LEGACY_FIELDS = {d.legacy_field: k for k, d in DESIGN_ITEMS.items() if d.legacy_field}
 SIMS_DIR = PACKAGE_DIR / "sims"
-# Simulation packages whose items are read outside the engine (by ``launch_models``).
+# Simulation packages whose items are read outside the engine's DAG. Each has a validator and a
+# runner (``_OUTSIDE_VALIDATORS``, ``_OUTSIDE_RUNNERS`` below) that the engine calls in every
+# calibrated run, so an item takes effect or the run raises.
 OUTSIDE_ENGINE_CONSUMERS = ("shot_energy",)
 
 
@@ -111,8 +113,9 @@ def resolved_items(cal: CalibrationData | None) -> dict[str, CalibrationItem]:
     """Every item of ``cal``, the short ``measured_*`` fields included, validated.
 
     Raises ValueError on: a short-form field without its source in ``sources``; the same
-    item given twice with different content; an unknown design item; a ``<sim>.`` prefix
-    that is not a simulation package; a blank source; a non-finite or out-of-range value.
+    item given twice (short field and ``items``) with a different value, provenance or source;
+    an unknown design item; a ``<sim>.`` prefix that is not a simulation package; a blank
+    source; a non-finite or out-of-range value.
     """
     if cal is None:
         return {}
@@ -131,8 +134,16 @@ def resolved_items(cal: CalibrationData | None) -> dict[str, CalibrationItem]:
         if fld not in LEGACY_FIELDS:
             raise ValueError(f"sources.{fld}: sources is only for the short fields {sorted(LEGACY_FIELDS)}")
     for key, it in cal.items.items():
-        if key in out and out[key].value != it.value:
-            raise ValueError(f"{key} given twice with different values ({out[key].value} and {it.value})")
+        if key in out:
+            short, fld = out[key], DESIGN_ITEMS[key].legacy_field
+            pairs = (("value", short.value, it.value), ("provenance", short.provenance, it.provenance),
+                     ("source", short.source.strip(), it.source.strip()))
+            diff = [f"{a} {x!r} against {y!r}" for a, x, y in pairs if x != y]
+            if diff:
+                raise ValueError(
+                    f"{key} given twice ({fld} and items[{key!r}]) and the two disagree: {'; '.join(diff)}. "
+                    f"The short field {fld} always means 'measured'. Keep one of the two"
+                )
         out[key] = it
     for key, it in out.items():
         _validate(key, it)
@@ -233,6 +244,42 @@ def apply_calibration(design: DesignSpec, cal: CalibrationData | None) -> Design
 
 # ------------------------------------------------------------------ what each item reaches
 
+def outside_engine_items(sims: dict[str, Any], cal: CalibrationData | None) -> dict[str, dict[str, dict[str, Any]]]:
+    """package -> its items, for the packages of OUTSIDE_ENGINE_CONSUMERS that have items in
+    ``cal`` and that no engine sim of ``sims`` reads (an engine sim declaring the namespace wins)."""
+    inside = {getattr(s, "calibration_namespace", None) for s in sims.values()}
+    out: dict[str, dict[str, dict[str, Any]]] = {}
+    for ns in OUTSIDE_ENGINE_CONSUMERS:
+        got = {} if ns in inside else calibration_items(cal, ns)
+        if got:
+            out[ns] = got
+    return out
+
+
+def validate_outside_engine(design: DesignSpec, cad: Any, sims: dict[str, Any], cal: CalibrationData | None) -> None:
+    """Refuse, before anything runs, an item its outside-engine consumer would refuse (unknown
+    name, wrong unit, sign or shape, a derived pair that disagrees). Raises ValueError."""
+    for ns in outside_engine_items(sims, cal):
+        _OUTSIDE_VALIDATORS[ns](design, cad, cal)
+
+
+def run_outside_engine(design: DesignSpec, cad: Any, outputs: dict[str, Any], sims: dict[str, Any],
+                       cal: CalibrationData | None) -> dict[str, Any]:
+    """Rerun the outside-engine models whose items ``cal`` holds, on this run's sim outputs.
+
+    Returns {package: result}; each result names the items it applied (``overrides``). Raises
+    ValueError when a package cannot run (a sim it needs is not in ``outputs``): an item takes
+    effect or the run raises, it is never listed and left unused.
+    """
+    out: dict[str, Any] = {}
+    for ns, items in outside_engine_items(sims, cal).items():
+        out[ns] = _OUTSIDE_RUNNERS[ns](design, cad, outputs, cal)
+        missing = sorted(set(items) - set(out[ns]["overrides"]))
+        if missing:  # a runner that drops an item must not let it be reported as applied
+            raise ValueError(f"{ns}: calibration items not consumed: {missing}")
+    return out
+
+
 def unread_items(sims: dict[str, Any], cal: CalibrationData | None) -> list[str]:
     """``<sim>.<item>`` keys that nothing reads: neither an engine sim declaring that
     ``calibration_namespace`` nor a package in OUTSIDE_ENGINE_CONSUMERS. The engine refuses them
@@ -309,8 +356,14 @@ def weakest(labels: list[Provenance] | tuple[Provenance, ...]) -> Provenance | N
 
 
 def calibration_summary(result: Any, sims: dict[str, Any], cal: CalibrationData,
-                        design_in: DesignSpec) -> dict[str, Any]:
-    """The ``summary["calibration"]`` block the engine adds to a calibrated run."""
+                        design_in: DesignSpec, outside: dict[str, Any] | None = None) -> dict[str, Any]:
+    """The ``summary["calibration"]`` block the engine adds to a calibrated run.
+
+    ``outside``: what ``run_outside_engine`` returned for this run. A ``<sim>.<item>`` item is
+    listed only if an engine sim of the run or one of these results consumed it; otherwise this
+    raises (the engine refuses such items before running; this is the last guard).
+    """
+    outside = outside or {}
     items = resolved_items(cal)
     reach = item_reach(sims)
     data_in = design_in.model_dump()
@@ -325,12 +378,19 @@ def calibration_summary(result: Any, sims: dict[str, Any], cal: CalibrationData,
             row["reaches"] = sorted(reach[key], key=list(sims).index)
             rerun |= reach[key]
         else:
-            ns = key.partition(".")[0]
+            ns, _, name = key.partition(".")
             hit = reach.get(f"{ns}.*")
             row["reaches"] = sorted(hit, key=list(sims).index) if hit else []
-            row["consumer"] = (f"engine sim with calibration_namespace {ns!r}" if hit else
-                               f"px2_twin/sims/{ns}/ outside the engine: read through calibration_items(cal, {ns!r}) "
-                               "(px2-twin calibrate runs the launch models)")
+            if hit:
+                row["consumer"] = f"engine sim with calibration_namespace {ns!r}"
+            elif name in outside.get(ns, {}).get("overrides", {}):
+                row["consumer"] = (f"px2_twin/sims/{ns}/ outside the engine DAG: applied in this run, results in "
+                                   f"summary['calibration']['outside_engine'][{ns!r}]")
+                was = outside[ns].get("replaces", {}).get(name)
+                if was is not None:
+                    row["replaces"] = was
+            else:
+                raise ValueError(f"calibration item {key} was consumed by nothing in this run (refused, not ignored)")
             rerun |= hit or set()
         applied[key] = row
     ci = check_inputs(result, sims, cal, design_in)
@@ -338,6 +398,7 @@ def calibration_summary(result: Any, sims: dict[str, Any], cal: CalibrationData,
         "items": applied,
         "sims_reached": [s for s in sims if s in rerun],
         "check_inputs": ci,
+        "outside_engine": outside,
         "notes": cal.notes,
         "latch_physical_tested": cal.latch_physical_tested,
     }
@@ -371,6 +432,29 @@ def launch_models(design: DesignSpec, cad: Any, draw_out: Any, cal: CalibrationD
         "bolt_g": float(vm.bolt_g),
         "cad_export": mm.cad_export,
     }
+
+
+def _validate_shot_energy(design: DesignSpec, cad: Any, cal: CalibrationData | None) -> None:
+    from px2_twin.sims.shot_energy import masses
+
+    masses.load_mass_model(design, cad, overrides=calibration_items(cal, "shot_energy") or None)
+
+
+def _run_shot_energy(design: DesignSpec, cad: Any, outputs: dict[str, Any], cal: CalibrationData | None) -> dict[str, Any]:
+    from px2_twin.sims.shot_energy import masses
+
+    if "draw_force" not in outputs:
+        raise ValueError("shot_energy.* calibration items need draw_force in the run (the launch models read "
+                         "its output): run the full DAG or drop the items")
+    got = launch_models(design, cad, outputs["draw_force"], cal)
+    base = masses.load_mass_model(design, cad).items
+    got["replaces"] = {k: ({"value": base[k].value, "provenance": base[k].provenance} if k in base else None)
+                       for k in got["overrides"]}
+    return got
+
+
+_OUTSIDE_VALIDATORS: dict[str, Callable[..., None]] = {"shot_energy": _validate_shot_energy}
+_OUTSIDE_RUNNERS: dict[str, Callable[..., dict[str, Any]]] = {"shot_energy": _run_shot_energy}
 
 
 # ------------------------------------------------------------------ before / after

@@ -91,8 +91,10 @@ class TwinEngine:
     ) -> TwinResult:
         """Run the DAG. ``calibration`` (CORE-03, px2_twin.core.calibration): its design items are
         written into a copy of ``design`` before the run, its ``<sim>.<item>`` items go to the sim
-        that declares that ``calibration_namespace``, and ``summary["calibration"]`` records what
-        was applied and the input provenance of every check. None or empty: unchanged behaviour."""
+        that declares that ``calibration_namespace`` or, for a package outside the DAG (the moving
+        masses), to that package's models: validated before the run, rerun after it. An item that
+        nothing consumes raises. ``summary["calibration"]`` records what was applied and the input
+        provenance of every check. None or empty: unchanged behaviour."""
         if cad is None:
             cad = load_snapshot()
 
@@ -107,6 +109,9 @@ class TwinEngine:
                 raise ValueError(f"calibration items nothing reads (refused, not ignored): {unread}")
             design_in = design
             design = calib.apply_calibration(design, calibration)
+            # items read outside the DAG (moving masses): refused now if their consumer refuses them
+            calib.validate_outside_engine(design, cad, {n: self.sims[n] for n in self.execution_order(targets)},
+                                          calibration)
 
         cad_hash = _sha256_obj(cad.model_dump())
         design_dict = design.model_dump()
@@ -170,7 +175,8 @@ class TwinEngine:
                 cache_hits=cache_hits,
             )
             ran = {n: self.sims[n] for n in order}
-            res.summary["calibration"] = calib.calibration_summary(res, ran, calibration, design_in)
+            outside = calib.run_outside_engine(design, cad, outputs, ran, calibration)
+            res.summary["calibration"] = calib.calibration_summary(res, ran, calibration, design_in, outside)
             return res
         return TwinResult(
             preset_name=preset_name or design.name,

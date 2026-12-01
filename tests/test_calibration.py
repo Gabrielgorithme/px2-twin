@@ -316,3 +316,114 @@ def test_cli_calibrate_refuses_item_without_provenance(capsys):
     assert main(["calibrate", "--item", "latch.mu=0.1", "--source", "x"]) == 2
     assert main(["calibrate", "--item", "latch.mu=0.1", "--provenance", "measured"]) == 2
     assert main(["calibrate"]) == 2
+
+
+# ---------------------------------------------------------------- audit CORE-03.1
+
+def _friction_notes(res, cad, eng) -> set[str]:
+    from px2_twin.core.cycle_adapters import CycleModel
+
+    tl = CycleModel.from_result(res, cad=cad, engine=eng).timeline(n=41, include_shapes=False)
+    notes = [f.note for s in tl.samples for f in s.forces if f.id.endswith("_friction")]
+    assert len(notes) >= 20
+    return {n.split(" on the ")[0] for n in notes}
+
+
+def test_cycle_timeline_labels_slot_friction_with_the_label_in_force(chain):
+    """Finding 1: a measured slot mu is not shown as an assumed input in the cycle timeline."""
+    eng, cad, design, base, runs = chain
+    assert _friction_notes(base, cad, eng) == {"Coulomb friction mu 0.2 (assumed input)"}
+    _, res = runs["measured_slot_mu"]
+    assert _friction_notes(res, cad, eng) == {"Coulomb friction mu 0.12 (measured input)"}
+    # measured E or latch mu says nothing about the slot: it stays assumed
+    _, res_e = runs["measured_latch_mu"]
+    assert _friction_notes(res_e, cad, eng) == {"Coulomb friction mu 0.2 (assumed input)"}
+
+
+def test_cycle_timeline_keeps_assumed_for_a_what_if_slot_friction(chain):
+    eng, cad, design, _, _ = chain
+    cal = CalibrationData(items={SLOT_KEY: {"value": 0.12, "provenance": "assumed", "source": "what-if"}})
+    res = eng.run(design, cad=cad, calibration=cal)  # same design content as the measured run: all from cache
+    assert _friction_notes(res, cad, eng) == {"Coulomb friction mu 0.12 (assumed input)"}
+
+
+@pytest.mark.parametrize(
+    "item,match",
+    [
+        ({"shot_energy.cam_masss": _meas(22.0)}, "unknown item"),
+        ({"shot_energy.cam_mass": {**_meas(22.0), "unit": "kg"}}, "unit"),
+        ({"shot_energy.cam_mass": _meas(-5.0)}, "> 0"),
+        ({"shot_energy.cam_com_local": _meas(3.0)}, "list"),
+    ],
+)
+def test_engine_refuses_a_mass_item_the_loader_refuses(item, match):
+    """Finding 2: every door that takes a calibration refuses it, before anything runs."""
+    eng = TwinEngine()
+    cal = CalibrationData(items=item)
+    with pytest.raises(ValueError, match=match):
+        eng.run(load_preset(PRESET), calibration=cal)
+    assert not eng._cache  # refused before any simulation ran
+    with pytest.raises(ValueError, match=match):
+        eng.sweep(load_preset(PRESET), "plates_sliders.mu", [0.1], calibration=cal)
+
+
+def test_api_and_cli_refuse_a_mass_item_the_loader_refuses(tmp_path, capsys):
+    from fastapi.testclient import TestClient
+
+    from px2_twin.api.server import app
+    from px2_twin.cli import main
+
+    bad = {"items": {"shot_energy.cam_masss": _meas(22.0)}}
+    client = TestClient(app)
+    for route in ("/api/run", "/api/cycle"):
+        r = client.post(route, json={"preset": PRESET, "calibration": bad})
+        assert r.status_code == 400 and "unknown item" in r.json()["detail"], route
+    p = tmp_path / "typo.json"
+    p.write_text(json.dumps(bad), encoding="utf-8")
+    for argv in (["run", "--calibration", str(p)], ["cycle", "--calibration", str(p)],
+                 ["calibrate", "--file", str(p)]):
+        assert main(argv) == 2, argv
+        assert "unknown item 'cam_masss'" in capsys.readouterr().err
+
+
+def test_engine_run_applies_mass_items_and_reports_what_they_changed(chain):
+    """Finding 2: in a plain run a weighed cam and a measured cam inertia take effect."""
+    eng, cad, design, base, _ = chain
+    ref = calib.launch_models(design, cad, base.sims["draw_force"], None)
+    cal = CalibrationData(items={"shot_energy.cam_mass": _meas(22.0), "shot_energy.cam_I_axle": _meas(9000.0)})
+    res = eng.run(design, cad=cad, calibration=cal, targets=["draw_force"])
+    assert res.cache_hits == {"draw_force": True}  # no design item: no engine sim reruns
+    assert res.sims["draw_force"] == base.sims["draw_force"]
+    blk = res.summary["calibration"]
+    se = blk["outside_engine"]["shot_energy"]
+    assert set(se["overrides"]) == {"cam_mass", "cam_I_axle"}
+    assert se["items"]["cam_mass"]["value"] == 22.0 and se["items"]["cam_mass"]["provenance"] == "measured"
+    assert se["items"]["cam_I_axle"]["value"] == 9000.0 and se["items"]["cam_I_axle"]["provenance"] == "measured"
+    assert se["bow_virtual_mass_full_draw_g"] > ref["bow_virtual_mass_full_draw_g"]
+    direct = calib.launch_models(design, cad, base.sims["draw_force"], cal)
+    assert se["bow_virtual_mass_full_draw_g"] == direct["bow_virtual_mass_full_draw_g"]
+    row = blk["items"]["shot_energy.cam_mass"]
+    assert row["replaces"] == {"value": ref["items"]["cam_mass"]["value"], "provenance": "assumed"}
+    assert "applied in this run" in row["consumer"]
+    json.dumps(res.model_dump(mode="json"))  # the block serialises
+
+
+def test_summary_never_lists_an_item_nothing_consumed(chain):
+    eng, cad, design, base, _ = chain
+    cal = CalibrationData(items={"shot_energy.cam_mass": _meas(22.0)})
+    with pytest.raises(ValueError, match="consumed by nothing"):
+        calib.calibration_summary(base, eng.sims, cal, design, outside={})
+    with pytest.raises(ValueError, match="need draw_force"):
+        calib.run_outside_engine(design, cad, {}, eng.sims, cal)
+
+
+def test_same_item_twice_must_agree_on_provenance_and_source():
+    """Finding 3: a file that contradicts itself about what was measured is refused."""
+    short = dict(measured_E_GPa=33.0, sources={"measured_E_GPa": "hang test"})
+    with pytest.raises(ValueError, match="twice.*provenance 'measured' against 'assumed'"):
+        calib.resolved_items(CalibrationData(**short, items={
+            E_KEY: {"value": 33.0, "provenance": "assumed", "source": "hang test"}}))
+    with pytest.raises(ValueError, match="twice.*source"):
+        calib.resolved_items(CalibrationData(**short, items={E_KEY: _meas(33.0, "another test")}))
+    ok = calib.resolved_items(CalibrationData(**short, items={E_KEY: _meas(33.0, "hang test")}))
+    assert ok[E_KEY].provenance == "measured" and ok[E_KEY].source == "hang test"

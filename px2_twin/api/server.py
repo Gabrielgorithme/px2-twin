@@ -36,6 +36,7 @@ class CycleRequest(BaseModel):
     u: float | None = None          # one sample at u; None -> timeline
     n: int | None = 241             # timeline samples, uniform in u; None -> every native sim sample
     include_shapes: bool = True
+    calibration: CalibrationData | None = None  # CORE-03: the timeline of a calibrated run
 
 
 class SweepRequest(BaseModel):
@@ -107,7 +108,7 @@ def run_cycle(req: CycleRequest):
         base = load_preset(req.preset)
         design = apply_overrides(base, req.overrides)
         cad = load_snapshot(req.cad_snapshot)
-        res = ENGINE.run(design, cad=cad, preset_name=req.preset)
+        res = ENGINE.run(design, cad=cad, preset_name=req.preset, calibration=req.calibration)
         cm = CycleModel.from_result(res, cad=cad, engine=ENGINE)
         if req.u is not None:
             return {"contract_version": CONTRACT_VERSION, "sample": cm.sample(req.u).model_dump()}

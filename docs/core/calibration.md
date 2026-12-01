@@ -35,8 +35,9 @@ is entered as `assumed` and stays `assumed`.
 
 The original short form is still accepted: `measured_E_GPa`, `measured_slot_mu`, `measured_latch_mu`.
 The field name states the provenance (`measured`); the source is required in
-`"sources": {"measured_E_GPa": "..."}`. Giving the same item in both forms with different values is
-refused. `latch_physical_tested` is copied into `summary["calibration"]` of a calibrated run and not
+`"sources": {"measured_E_GPa": "..."}`. Giving the same item in both forms is refused unless the two
+agree on value, provenance and source (a short field next to an `assumed` item of the same value is a
+file that contradicts itself about what was measured). `latch_physical_tested` is copied into `summary["calibration"]` of a calibrated run and not
 applied: no simulation reads it (the `latch_physical_validation` check stays `pending`), and alone it
 does not make a file non-empty.
 
@@ -65,6 +66,19 @@ masses of `px2_twin/sims/shot_energy/moving_masses_v1.json` and BAL-01's derived
 simulation declares no `calibration_namespace` and is not a launch model) makes the engine raise; a
 measurement is never silently ignored.
 
+That holds at every door that takes a calibration (`TwinEngine.run` and `sweep`, `px2-twin run`,
+`cycle` and `calibrate`, `POST /api/run` and `/api/cycle`), because the rule is in the engine:
+
+- before any simulation runs, the items of a package outside the DAG go through that package's own
+  validator (for `shot_energy`: `load_mass_model`), so an unknown name (`cam_masss`), a wrong unit
+  (`kg`), a non-positive mass or a derived pair that disagrees raises `ValueError` (CLI: message and
+  exit 2; API: 400);
+- after the DAG, the package's models are rerun with the items on this run's outputs and the result
+  goes in `summary["calibration"]["outside_engine"]["shot_energy"]` (mass items with value, unit,
+  provenance and source; bow virtual mass at full draw; the items overridden and what they replace);
+- `summary["calibration"]["items"]` lists a `<sim>.<item>` item only if an engine simulation of the
+  run or one of those models consumed it. Anything else raises.
+
 ## The entry point
 
 One function for every simulation:
@@ -86,10 +100,13 @@ How a simulation gets `cal` depends on where it runs:
    Without items the engine calls `run(design, cad, upstream)` as before, so existing simulations need
    no change. Test: `test_engine_hands_namespace_items_to_the_sim_that_declares_it`.
 3. **A model outside the engine** (BAL-01's mass model today) is called with
-   `calibration_items(cal, "<sim>")`. `px2-twin calibrate` runs it through
-   `calibration.launch_models`. When BAL adds a `SimModule` for the launch models, it sets
-   `calibration_namespace = "shot_energy"` and passes `calibration` on to `load_mass_model`; then
-   `shot_energy` leaves `OUTSIDE_ENGINE_CONSUMERS`.
+   `calibration_items(cal, "<sim>")`. The package is named in `OUTSIDE_ENGINE_CONSUMERS` with a
+   validator and a runner (`_OUTSIDE_VALIDATORS`, `_OUTSIDE_RUNNERS` in `calibration.py`; for
+   `shot_energy` the runner is `calibration.launch_models`), and the engine calls both in every
+   calibrated run that holds items for it. `px2-twin calibrate` adds the before/after comparison.
+   When BAL adds a `SimModule` for the launch models, it sets `calibration_namespace = "shot_energy"`
+   and passes `calibration` on to `load_mass_model`; then `shot_energy` leaves
+   `OUTSIDE_ENGINE_CONSUMERS` (an engine sim that declares the namespace already takes precedence).
 
 ### Worked example: a weighed cam
 
@@ -102,6 +119,9 @@ from px2_twin.sims.shot_energy.masses import load_mass_model, virtual_mass
 cal = load_calibration("docs/core/calibration_examples/example_E_cam.json")
 design, cad = load_preset("frozen_2026_11_29"), load_snapshot()
 res = TwinEngine().run(design, cad=cad, calibration=cal)      # E and slot mu applied, chain rerun
+res.summary["calibration"]["outside_engine"]["shot_energy"]   # mass model + virtual mass with the weighed cam
+
+# what the engine did for the cam, spelled out (this is all a simulation of BAL's has to write):
 mm = load_mass_model(res.design, cad, overrides=calibration_items(cal, "shot_energy"))
 vm = virtual_mass(res.sims["draw_force"], mm, res.design.limbs_strings.secondary_post_B,
                   cad.limb.free_length_mm, cad.hook_pin_y_B)
@@ -156,6 +176,12 @@ is "validated".
 `summary["calibration"]` also lists the items applied (value, provenance, source, the preset value they
 replace, the simulations they reach) and `sims_reached`.
 
+The cycle timeline (`docs/core/cycle_contract.md`) names one calibration item in its notes: the slot
+friction of the carriage friction forces. `CycleModel.from_result` takes the label in force from
+`summary["calibration"]["items"]`, so the note reads `Coulomb friction mu 0.12 (measured input)` for a
+measured value and `(assumed input)` for the preset value or a what-if. The force itself stays
+`simulated`. Test: `test_cycle_timeline_labels_slot_friction_with_the_label_in_force`.
+
 ## No calibration changes nothing
 
 `TwinEngine.run(..., calibration=None)` and `calibration=CalibrationData()` take the old code path:
@@ -166,9 +192,13 @@ empty `CalibrationData`, are equal (`docs/core/check_presets_bit_identical.py`; 
 
 ## Other entry points
 
-- API: `POST /api/run` takes `"calibration": {...}` (same JSON).
+- API: `POST /api/run` and `POST /api/cycle` take `"calibration": {...}` (same JSON).
 - `px2-twin run --calibration <file>` and `px2-twin cycle --calibration <file>`: the scorecard and the
-  cycle timeline (built from the calibrated `result.design`) of a calibrated run.
+  cycle timeline (built from the calibrated `result.design`) of a calibrated run. In a calibrated
+  `run` each scorecard line ends with the check's own label and then its input map, e.g.
+  `[simulated] inputs {E:assumed,slot_mu:measured}`.
+- A refused file or item ends any of the three commands with `calibration refused: <reason>` on stderr
+  and exit code 2.
 - `TwinEngine.sweep(..., calibration=cal)` refuses to sweep a field the calibration sets.
 - CLI: `px2-twin calibrate --item limbs_strings.E_GPa=33.1 --provenance measured --source "..."`
   (repeatable `--item`; `--provenance` and `--source` are mandatory with it), `--file`, `--preset`,

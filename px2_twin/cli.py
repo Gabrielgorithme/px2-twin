@@ -38,9 +38,11 @@ def _parse_overrides(items: list[str] | None) -> dict[str, Any]:
     return out
 
 
-def _load_cal(name: str | None):
+def _load_cal(name: Any):
     if not name:
         return None
+    if not isinstance(name, (str, Path)):
+        return name  # already loaded
     from px2_twin.core.calibration import load_calibration
 
     return load_calibration(name)
@@ -187,6 +189,17 @@ def main(argv: list[str] | None = None) -> int:
 
     args = ap.parse_args(argv)
 
+    if getattr(args, "calibration", None):
+        try:
+            args.calibration = _load_cal(args.calibration)
+            return _dispatch(args)
+        except (ValueError, FileNotFoundError) as exc:  # a refused item or file: a message, not a traceback
+            print(f"calibration refused: {exc}", file=sys.stderr)
+            return 2
+    return _dispatch(args)
+
+
+def _dispatch(args: argparse.Namespace) -> int:
     if args.cmd == "list-sims":
         eng = TwinEngine()
         order = eng.execution_order()
@@ -209,12 +222,15 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         print(f"PX2 Digital Twin | preset={res.preset_name} | cad={res.cad_version}")
         print(f"Summary: {json.dumps(res.summary, indent=2)}")
-        print("\nScorecard:")
+        # calibrated run: each check also shows the provenance in force of the calibration items upstream of it
+        ci = (res.summary.get("calibration") or {}).get("check_inputs")
+        print("\nScorecard:" if ci is None else "\nScorecard (result label, then the provenance of its calibration inputs):")
         for c in res.checks:
             fix = f" ({c.fix_id})" if c.fix_id else ""
             lim = f" / {c.limit}" if c.limit is not None else ""
             unit = f" {c.unit}" if c.unit else ""
-            print(f"  [{c.status:4s}] {c.sim:16s} | {c.name}{fix}: {c.value}{lim}{unit} [{c.validation_level}]")
+            inp = "" if ci is None else " inputs {" + ",".join(f"{_short(k)}:{v}" for k, v in ci[c.id].items()) + "}"
+            print(f"  [{c.status:4s}] {c.sim:16s} | {c.name}{fix}: {c.value}{lim}{unit} [{c.validation_level}]{inp}")
         return 0
 
     if args.cmd == "sweep":
@@ -261,7 +277,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "calibrate":
-        return _calibrate(args)
+        try:
+            return _calibrate(args)
+        except (ValueError, FileNotFoundError) as exc:  # a refused item or file: a message, not a traceback
+            print(f"calibration refused: {exc}", file=sys.stderr)
+            return 2
 
     if args.cmd == "diff-cad":
         a = load_snapshot(args.snap_a)
