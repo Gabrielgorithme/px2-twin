@@ -77,3 +77,5 @@
 {"t": "2026-12-01T18:33:55+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-30 done: Classify CAD-12's snapshot and raw export in the drift detector so CAD-12 can submit (deadlock)"}
 {"t": "2026-12-01T18:59:05+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-10 done: Cable-anchor envelope and limb width room (read-only)"}
 {"t": "2026-12-01T19:20:34+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-11 done: Read from the sketches: where the cam grooves end, and the hook edge the string bears on (read-only)"}
+{"t": "2026-12-01T19:49:35+01:00", "pc": "MSI", "kind": "milestone", "text": "BAL-03 done: Time-domain shot model"}
+{"t": "2026-12-01T20:39:23+01:00", "pc": "MSI", "kind": "info", "text": "AUD-M (CAD-12 audit, MSI): full pytest suite in a clean clone abnormally slow, 69 of 510 tests after a long run, 0 failures so far; verdict recorded without waiting (rework on two snapshot findings)"}
