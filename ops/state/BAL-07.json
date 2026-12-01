@@ -1,6 +1,6 @@
 {
  "task": "BAL-07",
- "state": "audited",
+ "state": "done",
  "audits": 1,
  "attempts": 0,
  "history": [
@@ -31,12 +31,19 @@
    "to": "audited",
    "by": "AUD-W2",
    "note": "audit #1 pass"
+  },
+  {
+   "t": "2026-12-01T07:07:15+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/BAL-07",
- "by": "AUD-W2",
- "time": "2026-12-01T06:42:10+01:00",
- "note": "audit #1 pass",
+ "by": "SUP",
+ "time": "2026-12-01T07:07:15+01:00",
+ "note": "merged into main",
  "commit": "afb2b0f51620b386c486733514457e851be6d4f8",
  "auditor": "AUD-W2"
 }
