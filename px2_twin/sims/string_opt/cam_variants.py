@@ -339,6 +339,17 @@ def _job(args):
     return r
 
 
+SEARCH2 = dict(s_p=(1.0, 1.15, 1.3), h_s=(17.0, 21.0, 25.0), h_e=(9.0, 13.0, 17.0), dLs=(-8.0, 0.0))
+
+
+def search2(procs: int) -> list[dict]:
+    """Second pass (all of pass 1 is slack at brace at 0.77 %): smaller cable levers, larger primary."""
+    jobs = [(dict(kind="variant", s_p=a, h_s=b, h_e=c), 30.0, "stadium", d, False)
+            for a in SEARCH2["s_p"] for b in SEARCH2["h_s"] for c in SEARCH2["h_e"] for d in SEARCH2["dLs"] if c <= b]
+    with ProcessPoolExecutor(max_workers=procs) as ex:
+        return list(ex.map(_job, jobs))
+
+
 def search(procs: int) -> list[dict]:
     jobs = []
     for s_p in (0.85, 1.0, 1.15):
@@ -354,7 +365,7 @@ def search(procs: int) -> list[dict]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=("search", "report"))
+    ap.add_argument("mode", choices=("search", "search2", "report"))
     ap.add_argument("--procs", type=int, default=4)
     a = ap.parse_args()
     t = time.time()
@@ -363,6 +374,12 @@ def main():
         (OUT_DIR / "cam_proposal_search.json").write_text(json.dumps(dict(
             note="STR-14 coarse map, 30 x 5 stadium limbs, full-draw strain (bending + membrane) sized to 0.77 % by "
                  "delta_Lp, E 35 (forces scale with E). simulated; E assumed.", rows=rows), indent=1), encoding="utf-8")
+        print(f"{len(rows)} rows, {time.time() - t:.0f} s")
+    elif a.mode == "search2":
+        rows = search2(a.procs)
+        (OUT_DIR / "cam_proposal_search2.json").write_text(json.dumps(dict(
+            note="STR-14 second pass, as cam_proposal_search.json, smaller cable levers and larger primary.",
+            rows=rows), indent=1), encoding="utf-8")
         print(f"{len(rows)} rows, {time.time() - t:.0f} s")
     else:
         from px2_twin.sims.string_opt import cam_report
