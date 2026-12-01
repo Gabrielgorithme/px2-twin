@@ -23,7 +23,8 @@ from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import TwinEngine, load_preset
 from px2_twin.sims.bolt.design import (GRAIN_G, STRING_R, STRING_Z_CAD_SKETCH, GuideClearance, bolts_from, length_for_mass,
                                        load_designs, read_guide)
-from px2_twin.sims.bolt.rail import (Spring, Trough, bolt_body, flex, history_from_bal03, pitch_run, wall_support)
+from px2_twin.sims.bolt.rail import (Spring, Trough, bolt_body, flex, history_from_bal03, pitch_run, string_leg_U,
+                                     wall_support)
 from px2_twin.sims.bolt.sim import SIM as BOLT
 from px2_twin.sims.draw_force.sim import SIM as DRAW
 from px2_twin.sims.shot_dynamics.build import solve_family
@@ -36,6 +37,8 @@ MU_AL_AL_DRY = 1.0  # bare aluminium bolt on the 6061 trough, dry (assumed, hand
 K_SPRING = 5.0  # N/mm, BoltSpring stiffness at the hump (assumed; the part's thickness is not read)
 K_CONTACT = 1e4  # N/mm per floor contact (penalty; assumed; halved / doubled in the convergence block)
 PRELOADS = (0.0, 0.5, 1.0, 2.0, 5.0, 10.0)
+MU_NOCK_SWEEP = (0.0, 0.02, 0.05, 0.1, 0.2, 0.3)  # string on the tang face (assumed; audit BAL-05.1 F2)
+EA_BAND = (150e3, 300e3, 600e3)  # string EA, N (assumed band, BAL-02 section 1 item 4; audit BAL-05.1 F4)
 
 
 class Chain:
@@ -72,7 +75,8 @@ class Chain:
         self.zs_cut = np.array([q.z_band_walls_cut_B[0] for q in san])
         self.t_setup = time.time() - t0
         t0 = time.time()
-        self.fields = solve_family(self.design, self.cad, self.kink, self.len_kink).fields(EA_NOMINAL_N)
+        self.family = solve_family(self.design, self.cad, self.kink, self.len_kink)
+        self.fields = self.family.fields(EA_NOMINAL_N)
         self.t_family = time.time() - t0
         self._walls()
 
@@ -89,6 +93,29 @@ class Chain:
             rows.append(wall_support(self.gc, x + STRING_R, self.a, self.tgt(x), self.r_c, STRING_Z_CAD_SKETCH))
         self.walls = rows
         self.n_per_T = np.array([r["n_per_T"] for r in rows])
+        # string leg from the nock to the cam tangent point (whole half), and the span to the wall support
+        self.U = np.array([string_leg_U(self.x_l + tr + STRING_R, self.a, self.tgt(self.x_l + tr), self.r_c)
+                           for tr in self.st_tr])
+        self.u_sup = np.array([r["u_support"] if r.get("u_support") else math.nan for r in rows])
+
+    def coupling(self, trT: np.ndarray, T: np.ndarray, case: str) -> dict:
+        """String-tang coupling in z (audit BAL-05.1 F1): the string at the nock as a massless transverse spring.
+        Lifting the nock off its rest z: both halves deflect over their whole leg, k = 2 T / U. Pulling it below its
+        rest z where the walls carry the string (walls as drawn): the short span to the wall top, k = 2 T / u."""
+        st, U, us = self.st_tr, self.U, self.u_sup
+
+        def k_up(tr: float) -> float:
+            return 2.0 * float(np.interp(tr, trT, T)) / float(np.interp(tr, st, U))
+
+        if case != "drawn":
+            return dict(k_up=k_up, k_down=None)
+
+        def k_down(tr: float) -> float:
+            i = min(int(np.searchsorted(st, tr)), len(st) - 1)
+            u = us[i] if math.isfinite(us[i]) else float(np.interp(tr, st, U))
+            return 2.0 * float(np.interp(tr, trT, T)) / max(u, 1.0)
+
+        return dict(k_up=k_up, k_down=k_down)
 
     def zs(self, case: str):
         arr = self.zs_drawn if case == "drawn" else self.zs_cut
@@ -176,6 +203,7 @@ def main(argv: list[str]) -> None:
         T_of = lambda x, trT=trT, T=T: float(np.interp(x, trT, T))  # noqa: E731
         n_of = lambda x: float(np.interp(x, C.st_tr, C.n_per_T))  # noqa: E731
         sh0 = history_from_bal03(r0, m)
+        cpl = {cs: C.coupling(trT, T, cs) for cs in ("drawn", "cut")}
         detail.append(f"\n### {b.id} ({b.material}, {b.length:.1f} mm, {m:.3f} g = {m / GRAIN_G:.1f} gr; CoM {body.xi_g:.1f} "
                       f"from the rear face, I_g {body.I_g:.0f} g mm^2)")
         detail.append(f"BAL-03 frictionless: v {r0.v_bolt_mps:.3f} m/s, KE {r0.KE_bolt_J:.3f} J, exit {r0.t_exit_ms:.3f} ms; "
@@ -187,7 +215,7 @@ def main(argv: list[str]) -> None:
                 mu_w = min(mu, 0.3)  # string on the wall: the 0.1-0.3 band; the Al-Al value is the bolt's only
                 spring = Spring(C.res.spring_hump_xz_B[0], C.res.spring_hump_xz_B[1], K_SPRING, mu)
                 pr1 = pitch_run(body, sh0, zs, C.x_r0, C.trough, spring, mu, mu_w, k_c=K_CONTACT, dt_us=dt_pitch,
-                                record_every=1)
+                                record_every=1, **cpl[case])
                 xN, yN = binned(np.array(pr1.hist["travel_mm"]), np.array(pr1.hist["N_floor_N"]) +
                                 np.array(pr1.hist["spring_N"]))
                 wall_on = case == "drawn"
@@ -204,7 +232,7 @@ def main(argv: list[str]) -> None:
                 r1 = C.shot(m, drag=drag, rail_mu=0.0)
                 sh1 = history_from_bal03(r1, m, drag_bolt=lambda x, xN=xN, yN=yN, mu=mu: mu * float(np.interp(x, xN, yN)))
                 pr2 = pitch_run(body, sh1, zs, C.x_r0, C.trough, spring, mu, mu_w, k_c=K_CONTACT, dt_us=dt_pitch,
-                                record_every=1)
+                                record_every=1, **cpl[case])
                 # wall friction work, as applied
                 h = r1.history
                 tt = np.array(h["t_s"]); ss = np.array(h["s_mm"]); vn = np.abs(np.array(h["v_nock_mps"]))
@@ -218,9 +246,12 @@ def main(argv: list[str]) -> None:
         # spring preload proposal and the no-spring case, mu 0.2
         for case in ("drawn", "cut"):
             zs = C.zs(case)
-            pr_ns = pitch_run(body, sh0, zs, C.x_r0, C.trough, None, 0.2, 0.2, k_c=K_CONTACT, dt_us=dt_pitch)
+            pr_ns = pitch_run(body, sh0, zs, C.x_r0, C.trough, None, 0.2, 0.2, k_c=K_CONTACT, dt_us=dt_pitch, **cpl[case])
             pr_n0 = pitch_run(body, sh0, zs, C.x_r0, C.trough, None, 0.2, 0.0, k_c=K_CONTACT, dt_us=dt_pitch)
-            detail.append(f"{case:5s} mu 0.2, no spring: front lift {pr_ns.max_gap_front_mm:.3f}, rear lift "
+            pr_rg = pitch_run(body, sh0, zs, C.x_r0, C.trough, None, 0.2, 0.2, k_c=K_CONTACT, dt_us=dt_pitch)
+            detail.append(f"{case:5s} rigid-string bound, mu 0.2, no spring: front lift {pr_rg.max_gap_front_mm:.3f}, rear "
+                          f"{pr_rg.max_gap_rear_mm:.3f}, pitch at exit {pr_rg.theta_exit_deg:+.3f} deg")
+            detail.append(f"{case:5s} compliant string, mu 0.2, no spring: front lift {pr_ns.max_gap_front_mm:.3f}, rear lift "
                           f"{pr_ns.max_gap_rear_mm:.3f}, pitch at exit {pr_ns.theta_exit_deg:+.3f} deg "
                           f"({pr_ns.theta_dot_exit_dps:+.0f} deg/s), at guide exit {pr_ns.theta_guide_deg:+.3f}; "
                           f"string-tang friction 0: front {pr_n0.max_gap_front_mm:.3f}, rear {pr_n0.max_gap_rear_mm:.3f}, "
@@ -232,12 +263,12 @@ def main(argv: list[str]) -> None:
             pre = []
             for P0 in PRELOADS:
                 sp = Spring(xh, top0 - P0 / K_SPRING, K_SPRING, 0.2) if P0 > 0 else Spring(xh, zh, K_SPRING, 0.2)
-                pr = pitch_run(body, sh0, zs, C.x_r0, C.trough, sp, 0.2, 0.2, k_c=K_CONTACT, dt_us=dt_pitch)
+                pr = pitch_run(body, sh0, zs, C.x_r0, C.trough, sp, 0.2, 0.2, k_c=K_CONTACT, dt_us=dt_pitch, **cpl[case])
                 pre.append(f"P0 {P0:4.1f} N: gap max front {pr.max_gap_front_mm:.3f} rear {pr.max_gap_rear_mm:.3f}, first "
                            f"lift at {pr.lift_travel_mm if pr.lift_travel_mm is not None else float('nan'):.2f} mm, spring "
                            f"peak {pr.spring_peak_N:.1f} N, floor friction {pr.W_floor_J * 1e3:.1f} mJ")
             detail.append(f"{case:5s} spring lowered onto the tang (hump x {xh:.2f}, tang top at rest {top0:.3f}; drawn "
-                          f"{zh:.3f}), k {K_SPRING} N/mm, mu 0.2:")
+                          f"{zh:.3f}), k {K_SPRING} N/mm, mu 0.2, compliant string:")
             detail.extend("    " + s for s in pre)
 
     p("\n## 2. Bolt speed with the friction (BAL-03 rerun with the drag on the nock; second pass of the coupling)")
@@ -247,18 +278,52 @@ def main(argv: list[str]) -> None:
         p(f"{bid}  {case:5s} {mu:.1f}  {v0:7.3f}       {v1:7.3f} {v1 - v0:+.3f}  {k0:6.3f}  {k1:6.3f} {k1 - k0:+.3f}  "
           f"{ww:6.3f}  {wf1:6.3f} / {wf2:6.3f}         {res:+.1e}   ({mg:.4f})")
 
-    p("\n## 3. Bolt on the trough (pitch model, second pass); BoltSpring as drawn (k assumed); string-tang friction = mu "
-      "(1.0 row: string 0.3)")
+    p("\n## 3. Bolt on the trough (pitch model, second pass, compliant string at the nock: 2T/U up, 2T/u down onto the "
+      "wall tops, capped at mu_nock F, contact point with slip memory); BoltSpring as drawn (k assumed); string-tang "
+      "friction mu_nock = mu (1.0 row: string 0.3). Walls as drawn: the string is taken to climb the square rear step "
+      "freely (geometric clearance, no step load; see section 5).")
     p("bolt  walls  mu   lift front  lift rear  first lift at  theta exit (rate)     theta guide exit  rear z at guide exit  "
-      "N_floor peak  M up / down max   face margin  spring  moment sign (travel ranges)")
+      "N_floor peak  M up / down max   face margin  spring  f_z face max (at travel)  moment sign (travel ranges)")
     for bid, case, mu, pr in rows_pitch:
         runs = "; ".join(f"{a:.1f}-{b_:.1f} {s}" for a, b_, s in pr.sign_runs[:6]) + (" ..." if len(pr.sign_runs) > 6 else "")
         lt = f"{pr.lift_travel_mm:.2f}" if pr.lift_travel_mm is not None else "none"
         p(f"{bid}  {case:5s} {mu:.1f}  {pr.max_gap_front_mm:9.3f}  {pr.max_gap_rear_mm:9.3f}  {lt:>12s}  "
           f"{pr.theta_exit_deg:+7.3f} ({pr.theta_dot_exit_dps:+6.0f}/s)  {pr.theta_guide_deg:+7.3f}  {pr.z_rear_guide_mm:+8.3f}  "
           f"{pr.N_floor_peak_N:9.1f}  {pr.M_nose_up_max_Nmm:5.0f} / {pr.M_nose_down_max_Nmm:5.0f}  {pr.face_margin_min_mm:8.3f}  "
-          f"{pr.spring_peak_N:5.1f}  {runs}")
+          f"{pr.spring_peak_N:5.1f}  {pr.fz_face_max_N:5.2f} ({pr.fz_face_travel_mm:6.2f})  {runs}")
     L.extend(detail)
+
+    p("\n## 3a. The string-tang coupling in z decides the pitch answer (audit BAL-05.1 F1, F2, F3). No spring, floor mu 0.2, "
+      "BAL-03 frictionless force.")
+    p("rigid: the string's z prescribed, infinitely stiff; face friction mu_nock F drags the tang (upper bound). compliant: "
+      "massless string, 2T/U up, 2T/u down onto the wall tops, capped at mu_nock F, arm at the contact point (the model of "
+      "record). arm@rest: compliant, but F's arm at the string's rest z (the audit's variant, reproduced). sat: largest "
+      "trial |k dz| / (mu_nock F) (> 1: the face slipped). Tang root: F/A + |F e + f_z l_t| c / I, static, at the worst "
+      "instant; x2: the bending part doubled (step factor).")
+    p("bolt  walls  mu_nock  model      front    rear   theta exit  f_z max N (travel, F)    sat    tang root MPa static / x2  "
+      "yield")
+    for b in C.bolts:
+        m = b.mass_g(); body = bolt_body(b)
+        r0 = C.shot(m, rail_mu=0.0)
+        trT, T = tension_of(r0)
+        sh0 = history_from_bal03(r0, m)
+        At = b.t * b.h
+        for case in ("cut", "drawn"):
+            zs = C.zs(case); cp = C.coupling(trT, T, case)
+            for mun in MU_NOCK_SWEEP:
+                runs_ = [("rigid", {}), ("compliant", cp)]
+                if mun == 0.2:
+                    runs_.append(("arm@rest", dict(cp, arm_at_rest=True)))
+                for lab, kw in runs_:
+                    if mun == 0.0 and lab != "rigid":
+                        continue  # mu_nock 0: no vertical force, all models coincide
+                    pr = pitch_run(body, sh0, zs, C.x_r0, C.trough, None, 0.2, mun, k_c=K_CONTACT, dt_us=dt_pitch, **kw)
+                    sb = pr.tang_root_stress_MPa - pr.tang_root_F_N / At
+                    p(f"{b.id}  {case:5s}  {mun:5.2f}   {lab:9s}  {pr.max_gap_front_mm:6.3f}  {pr.max_gap_rear_mm:6.3f}  "
+                      f"{pr.theta_exit_deg:+7.3f}    {pr.fz_face_max_N:6.2f} ({pr.fz_face_travel_mm:6.2f}, {pr.fz_face_F_N:4.0f})  "
+                      f"{pr.sat_ratio_max:6.2f}  {pr.tang_root_stress_MPa:6.0f} / {pr.tang_root_stress_MPa + sb:4.0f}  "
+                      f"{b.yield_MPa:4.0f}")
+        print("coupling", b.id, flush=True)
 
     # ---------------------------------------------------------------- the string's rise at release
     p("\n## 3c. What lifts the bolt: the string's own z at the nock (no spring, mu floor 0.2; nock = string-tang friction)")
@@ -267,7 +332,9 @@ def main(argv: list[str]) -> None:
       "its free plane (no rise).")
     for b in C.bolts:
         m = b.mass_g(); body = bolt_body(b)
-        sh0 = history_from_bal03(C.shot(m, rail_mu=0.0), m)
+        r0 = C.shot(m, rail_mu=0.0)
+        sh0 = history_from_bal03(r0, m)
+        trT, T = tension_of(r0)
         z_l, z_p = float(C.zs_cut[0]), STRING_Z_CAD_SKETCH
         for case in ("cut", "drawn"):
             base = C.zs(case)
@@ -277,27 +344,30 @@ def main(argv: list[str]) -> None:
                          if (x < 2.0 and base(x) <= z_p + 1e-6) else base(x)),  # walls drawn: the wall lift wins
                 "none": (lambda x, base=base: max(base(x), z_p)),
             }
+            cp = C.coupling(trT, T, case)
             for vn, zf in variants.items():
-                for mun in (0.0, 0.2):
-                    pr = pitch_run(body, sh0, zf, C.x_r0, C.trough, None, 0.2, mun, k_c=K_CONTACT, dt_us=dt_pitch)
-                    p(f"  {b.id} {case:5s} rise {vn:6s} nock mu {mun:.1f}: lift front {pr.max_gap_front_mm:6.3f} rear "
+                for mun, lab, kw in ((0.0, "", {}), (0.2, "rigid", {}), (0.2, "compl", cp)):
+                    pr = pitch_run(body, sh0, zf, C.x_r0, C.trough, None, 0.2, mun, k_c=K_CONTACT, dt_us=dt_pitch, **kw)
+                    p(f"  {b.id} {case:5s} rise {vn:6s} nock mu {mun:.1f} {lab:5s}: lift front {pr.max_gap_front_mm:6.3f} rear "
                       f"{pr.max_gap_rear_mm:6.3f}, pitch at exit {pr.theta_exit_deg:+6.3f} deg ({pr.theta_dot_exit_dps:+5.0f}/s), "
                       f"guide exit {pr.theta_guide_deg:+6.3f}, rear z there {pr.z_rear_guide_mm:+6.3f}, floor friction "
                       f"{pr.W_floor_J * 1e3:5.1f} mJ")
         print("rise", b.id, flush=True)
 
     # ---------------------------------------------------------------- convergence of the pitch model
-    p("\n## 3b. Convergence: pitch step halved twice, floor contact stiffness halved and doubled (walls as drawn, mu 0.2, "
-      "spring as drawn, BAL-03 frictionless force)")
+    p("\n## 3b. Convergence: pitch step halved twice, floor contact stiffness halved and doubled (compliant string, mu 0.2, "
+      "spring as drawn, BAL-03 frictionless force; walls as drawn and cut)")
     for b in C.bolts:
         m = b.mass_g(); body = bolt_body(b)
-        sh0 = history_from_bal03(C.shot(m, rail_mu=0.0), m)
+        r0 = C.shot(m, rail_mu=0.0)
+        sh0 = history_from_bal03(r0, m)
+        trT, T = tension_of(r0)
         sp = Spring(C.res.spring_hump_xz_B[0], C.res.spring_hump_xz_B[1], K_SPRING, 0.2)
-        for lab, kw in (("dt 1.0", dict(dt_us=1.0)), ("dt 0.5", dict(dt_us=0.5)), ("dt 0.25", dict(dt_us=0.25)),
-                        ("k/2", dict(dt_us=1.0, k_c=K_CONTACT / 2)), ("k*2", dict(dt_us=0.5, k_c=K_CONTACT * 2))):
-            kw.setdefault("k_c", K_CONTACT)
-            pr = pitch_run(body, sh0, C.zs("drawn"), C.x_r0, C.trough, sp, 0.2, 0.2, **kw)
-            p(f"  {b.id} {lab:8s}: lift front {pr.max_gap_front_mm:.4f} rear {pr.max_gap_rear_mm:.4f}, theta exit "
+        for case, lab, kw in [(cs, lb, kw_) for cs in ("drawn", "cut") for lb, kw_ in (("dt 1.0", dict(dt_us=1.0)), ("dt 0.5", dict(dt_us=0.5)), ("dt 0.25", dict(dt_us=0.25)),
+                        ("k/2", dict(dt_us=1.0, k_c=K_CONTACT / 2)), ("k*2", dict(dt_us=0.5, k_c=K_CONTACT * 2)))]:
+            kw = dict(kw); kw.setdefault("k_c", K_CONTACT)
+            pr = pitch_run(body, sh0, C.zs(case), C.x_r0, C.trough, sp, 0.2, 0.2, **kw, **C.coupling(trT, T, case))
+            p(f"  {b.id} {case:5s} {lab:8s}: lift front {pr.max_gap_front_mm:.4f} rear {pr.max_gap_rear_mm:.4f}, theta exit "
               f"{pr.theta_exit_deg:+.4f} deg ({pr.theta_dot_exit_dps:+.1f}/s), guide exit {pr.theta_guide_deg:+.4f}, floor "
               f"friction {pr.W_floor_J * 1e3:.2f} mJ, N peak {pr.N_floor_peak_N:.1f}")
         for dt in (0.5, 0.25, 0.125):
@@ -343,6 +413,20 @@ def main(argv: list[str]) -> None:
                   f"{b.yield_MPa:4.0f}  | {f6['lambda_pitch']:5.2f} {f6['lambda_yaw']:5.2f} {f6['tang_stress_MPa']:5.0f}")
     p(f"  e drawn {off_d:.3f} (Ø5), e cut {off_c:.3f} (Ø5). spine150: mid-span deflection (mm) under 8.63 N (880 gf) on a 150 mm "
       "span (a short-bolt version of the ASTM F2031 load; convention of this study).")
+
+    p("\n## 4b. The three BAL-08 bolts across the string EA band (assumed 150 / 300 / 600 kN; audit BAL-05.1 F4). e = the "
+      "largest offset, walls as drawn. Tang: static / x2 step factor on the bending part.")
+    p("bolt  EA kN  F peak N  lam pitch  lam yaw  tang static  tang x2  yield   x2 / yield")
+    for b in C.bolts:
+        body = bolt_body(b)
+        for ea in EA_BAND:
+            r = simulate(C.family.fields(ea), b.mass_g(), C.E_shot, C.x_l, record_every_us=1.0, dt_us=0.5, rail_mu=0.0)
+            Fp = float(history_from_bal03(r, b.mass_g()).F.max())
+            f = flex(body, Fp, off_d)
+            s2 = f["tang_axial_MPa"] + 2.0 * f["tang_bending_MPa"]
+            p(f"{b.id}  {ea / 1e3:5.0f}  {Fp:7.0f}  {f['lambda_pitch']:8.2f}  {f['lambda_yaw']:7.2f}  {f['tang_stress_MPa']:10.0f}  "
+              f"{s2:7.0f}  {b.yield_MPa:5.0f}   {s2 / b.yield_MPa:5.2f}")
+        print("EA", b.id, flush=True)
 
     # ---------------------------------------------------------------- 5. walls kept: lead-in ramp at the rear step
     p("\n## 5. Walls kept: the square rear step (x %.2f) and a lead-in ramp" % C.trough.x_rear)

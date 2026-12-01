@@ -238,13 +238,35 @@ class PitchResult:
     M_nose_down_max_Nmm: float
     sign_runs: list[tuple[float, float, str]]  # (travel from, to, 'up'/'down') while the string pushes
     hist: dict[str, list[float]] = field(default_factory=dict)
+    # vertical string-tang face load and the tang root (audit BAL-05.1 F1, F3)
+    fz_face_max_N: float = 0.0  # largest |vertical force of the string on the tang face|
+    fz_face_F_N: float = 0.0  # string force F at that instant
+    fz_face_travel_mm: float = 0.0
+    sat_ratio_max: float = 0.0  # compliant coupling: largest |k dz| / (mu_nock F); > 1 means the face slipped
+    tang_root_M_max_Nmm: float = 0.0  # largest |F e + f_z l_tang| about the tang root (y axis)
+    tang_root_stress_MPa: float = 0.0  # F/A + |M| c / I at that root, static (no step factor, no P-delta)
+    tang_root_F_N: float = 0.0  # string force at that instant (axial part F / A)
+    coupling: str = "rigid"
 
 
 def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r0: float, trough: Trough,
               spring: Spring | None, mu_floor: float, mu_nock: float, k_c: float = 1e4, zeta_c: float = 0.3,
-              dt_us: float = 1.0, edge_break: float = 0.2, record_every: int = 20, v_eps: float = 0.01) -> PitchResult:
+              dt_us: float = 1.0, edge_break: float = 0.2, record_every: int = 20, v_eps: float = 0.01,
+              k_up: Callable[[float], float] | None = None,
+              k_down: Callable[[float], float] | None = None, arm_at_rest: bool = False) -> PitchResult:
     """Integrate z and pitch of the bolt. k_c: penalty stiffness of each floor contact, N/mm. zs(travel): string
-    centre z at the nock. x_r0: tang rear face x at the latch."""
+    centre z at the nock when the tang exerts no vertical force on it. x_r0: tang rear face x at the latch.
+
+    String-tang coupling in z (audit BAL-05.1 F1):
+    - k_up None ("rigid"): the string's z is prescribed and infinitely stiff; friction mu_nock F on the face drags
+      the tang toward the string's z velocity. An upper bound on what the string can do to the tail.
+    - k_up given ("compliant"): the string is a massless transverse spring at the nock with rest z zs(travel); the
+      tang holds it at z_n, the contact point on the face. Vertical force on the tang f = k (zs - z_n), with
+      k = k_up(travel) when the string is held below its rest z (it pulls the tang up) and k_down(travel) (default
+      k_up) when held above it (it pulls the tang down; where the walls carry the string this is the short span to
+      the wall top). |f| <= mu_nock F: under the cap the contact sticks (z_n moves with the face); at the cap it
+      slips (z_n = zs -+ mu F / k), with slip memory. The arm of F is z_n, where the string actually bears.
+      arm_at_rest=True puts the arm at zs instead (the audit BAL-05.1 variant; kept to reproduce it)."""
     b = body.bolt
     m = body.mass_g * 1e-3  # kg
     Ig = body.I_g * 1e-9  # kg m^2
@@ -269,6 +291,25 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
         return tr_last + v_last * (t - t_last) * 1e3, v_last, 0.0
 
     out_W = [0.0, 0.0]
+    compliant = k_up is not None
+    kd_of = k_down if k_down is not None else k_up
+    # contact point of the string on the face, along the face from the axis (mm); sticks with the tang
+    eta = [(zs(0.0) - (z_c0 - xg * math.sin(th0))) / math.cos(th0)]
+
+    def coupling_force(tr: float, F: float, z_s: float, z_axis_face: float, c: float):
+        """(f_z on the tang, z of the string on the face, |k dz| / cap), or None when rigid."""
+        if not compliant:
+            return None
+        z_n = z_axis_face + eta[0] * c
+        dz = z_s - z_n
+        k = k_up(tr) if dz >= 0.0 else kd_of(tr)  # N/mm
+        f = k * dz
+        cap = mu_nock * F if F > 0.0 else 0.0
+        ratio = abs(f) / cap if cap > 0.0 else 0.0
+        if abs(f) > cap:  # slipping: the string sits where the cap holds it
+            f = math.copysign(cap, f)
+            z_n = z_s - f / k if k > 0.0 else z_s
+        return f, z_n, ratio
     rec: dict[str, list[float]] = {k: [] for k in ("t_ms", "travel_mm", "z_mm", "theta_deg", "gap_front_mm",
                                                    "gap_rear_mm", "N_floor_N", "M_string_Nmm", "spring_N")}
 
@@ -281,12 +322,22 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
         tau = 0.0
         # string on the rear face
         z_s = zs(tr)
-        r_z = (z_s - z_c) * 1e-3
+        z_axis_face = z_c - xg * s
+        cf = coupling_force(tr, F, z_s, z_axis_face, c)
+        if cf is None:
+            z_n, ratio = z_s, 0.0
+            z_s_dot = (zs(tr + dz_tr) - zs(tr - dz_tr)) / (2 * dz_tr) * v
+            v_face = zd - thd * xg * c * 1e-3
+            fn = -mu_nock * F * math.tanh((v_face - z_s_dot) / v_eps) if F > 0.0 else 0.0
+        else:
+            fn, z_n, ratio = cf
+            if F <= 0.0:
+                fn, z_n = 0.0, z_s
+            if arm_at_rest:
+                z_n = z_s
+        r_z = (z_n - z_c) * 1e-3
         r_x = (-xg * c) * 1e-3
         M_str = -r_z * F
-        z_s_dot = (zs(tr + dz_tr) - zs(tr - dz_tr)) / (2 * dz_tr) * v
-        v_face = zd - thd * xg * c * 1e-3
-        fn = -mu_nock * F * math.tanh((v_face - z_s_dot) / v_eps) if F > 0.0 else 0.0
         Fz += fn
         tau += M_str + r_x * fn
         # floor
@@ -330,12 +381,12 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
         acc = (Fz / m, tau / Ig)
         if not want:
             return acc, Wdot
-        face = (z_s - (z_c - xg * s)) / c  # string centre relative to the axis at the rear face
+        face = (z_n - z_axis_face) / c  # string centre relative to the axis at the rear face
         margin = min(face - (-0.5 * b.h + edge_break), (0.5 * b.h - edge_break) - face)
         g_front = min([g for k_, g in gaps.items() if k_ == "front1"] or [math.nan])
         g_rear = min([g for k_, g in gaps.items() if k_ == "rear1"] or [math.nan])
         return acc, Wdot, dict(tr=tr, v=v, F=F, N=Ntot, M=M_str * 1e3, margin=margin, gaps=gaps, g_front=g_front,
-                               g_rear=g_rear, Fsp=Fsp, x_c=x_c)
+                               g_rear=g_rear, Fsp=Fsp, x_c=x_c, fn=fn, face=face, ratio=ratio)
 
     def deriv(t, y):
         (a_z, a_th), Wd = forces(t, y)
@@ -344,7 +395,9 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
     y = np.array([z_c0, th0, 0.0, 0.0])
     dt = dt_us * 1e-6
     t = 0.0
-    res = dict(gf=0.0, gr=0.0, gmax=0.0, lift=None, Np=0.0, margin=math.inf, Fsp=0.0, Mu=0.0, Md=0.0)
+    res = dict(gf=0.0, gr=0.0, gmax=0.0, lift=None, Np=0.0, margin=math.inf, Fsp=0.0, Mu=0.0, Md=0.0,
+               fz=0.0, fzF=0.0, fztr=0.0, sat=0.0, Mr=0.0, sr=0.0, sF=0.0)
+    At, It, ct = b.t * b.h, b.t * b.h ** 3 / 12.0, 0.5 * b.h  # tang section
     exit_state = None
     runs: list[list] = []
     W = 0.0
@@ -355,6 +408,12 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
         tr = info["tr"]
         if info["F"] > 0.0:
             res["margin"] = min(res["margin"], info["margin"])
+            if abs(info["fn"]) > res["fz"]:
+                res["fz"], res["fzF"], res["fztr"] = abs(info["fn"]), info["F"], tr
+            # moment about the tang root (y axis): r = (-l_t, e) from the root, force (F, f_z): M = e F + l_t f_z
+            Mr = abs(info["face"] * info["F"] + lt * info["fn"])
+            if Mr > res["Mr"]:
+                res["Mr"], res["sr"], res["sF"] = Mr, info["F"] / At + Mr * ct / It, info["F"]
             Mn = info["M"]
             res["Mu"] = max(res["Mu"], Mn)
             res["Md"] = max(res["Md"], -Mn)
@@ -398,6 +457,21 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
         W += dt / 6.0 * (w1 + 2 * w2 + 2 * w3 + w4)
         t += dt
         step += 1
+        if compliant:  # stick / slip of the string on the face, with slip memory
+            tr_n, _, F_n = kin(t)
+            c_n, s_n = math.cos(y[1]), math.sin(y[1])
+            z_af = y[0] - xg * s_n
+            z_s_n = zs(tr_n)
+            z_n = z_af + eta[0] * c_n
+            dz = z_s_n - z_n
+            k = max(k_up(tr_n) if dz >= 0.0 else kd_of(tr_n), 1e-9)
+            cap = mu_nock * F_n if F_n > 0.0 else 0.0
+            if cap > 0.0:
+                res["sat"] = max(res["sat"], k * abs(dz) / cap)  # trial force over the cap: > 1 = the face slips
+            if F_n <= 0.0:  # off the string: nothing to stick to; the string sits at its rest z
+                eta[0] = (z_s_n - z_af) / c_n
+            elif k * abs(dz) > cap:
+                eta[0] = (z_s_n - math.copysign(cap / k, dz) - z_af) / c_n
     if exit_state is None:
         exit_state = guide_state[:2]
         W_exit = W
@@ -407,7 +481,9 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
         theta_dot_guide_dps=guide_state[1], z_rear_guide_mm=guide_state[2], W_floor_J=float(W_exit), W_floor_total_J=W,
         N_floor_peak_N=res["Np"], face_margin_min_mm=res["margin"], spring_peak_N=res["Fsp"],
         M_nose_up_max_Nmm=res["Mu"], M_nose_down_max_Nmm=res["Md"],
-        sign_runs=[(float(a), float(b_), c) for a, b_, c in runs], hist=rec)
+        sign_runs=[(float(a), float(b_), c) for a, b_, c in runs], hist=rec,
+        fz_face_max_N=res["fz"], fz_face_F_N=res["fzF"], fz_face_travel_mm=res["fztr"], sat_ratio_max=res["sat"],
+        tang_root_M_max_Nmm=res["Mr"], tang_root_stress_MPa=res["sr"], tang_root_F_N=res["sF"], coupling="compliant" if compliant else "rigid")
 
 
 def history_from_bal03(r: Any, m_bolt_g: float, drag_bolt: Callable[[float], float] | None = None) -> ShotHistory:

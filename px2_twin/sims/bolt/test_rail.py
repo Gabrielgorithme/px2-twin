@@ -124,3 +124,65 @@ def test_bal03_drag_hook(fam):
     # 2 N over the ~146 mm stroke is ~0.29 J of friction work: the bolt loses about that (part comes out of the bow)
     dke = r0.KE_bolt_J - rd.KE_bolt_J
     assert 0.1 < dke < 0.35, dke
+
+
+def _rise_case():
+    b = replace(_rod(L=150.0), lt=1e-6)
+    body = bolt_body(b)
+    tro = Trough(-1000.0, 1000.0, 0.0, 0.0)
+    sh = _hist(20.0, m=body.mass_g * 1e-3)
+    axis = 2.5
+    zs = lambda x: axis + 0.5 * min(max(x - 1.0, 0.0) / 2.0, 1.0)  # noqa: E731  the string rises 0.5 mm over 1-3 mm
+    return body, tro, sh, zs
+
+
+def test_compliant_coupling_limits():
+    """Audit BAL-05.1 F1: the string-tang coupling in z. mu_nock 0 -> no vertical force, whatever the stiffness; a very
+    stiff string -> the rigid model; a very soft string -> no drag on the tail; the face force never exceeds mu F."""
+    body, tro, sh, zs = _rise_case()
+    r0 = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 0.0)
+    c0 = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 0.0, k_up=lambda x: 1e3)
+    assert math.isclose(c0.max_gap_rear_mm, r0.max_gap_rear_mm, abs_tol=1e-6)
+    assert math.isclose(c0.theta_exit_deg, r0.theta_exit_deg, abs_tol=1e-6)
+    assert c0.fz_face_max_N == 0.0
+    rig = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 0.2)
+    stiff = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 0.2, k_up=lambda x: 1e5)
+    soft = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 0.2, k_up=lambda x: 1e-3)
+    assert rig.max_gap_rear_mm > 0.3  # the rigid string carries the tail up
+    assert abs(stiff.max_gap_rear_mm - rig.max_gap_rear_mm) < 0.1 * rig.max_gap_rear_mm
+    assert soft.fz_face_max_N < 1e-2
+    for r in (rig, stiff, soft):
+        assert r.fz_face_max_N <= 0.2 * 20.0 + 1e-9
+    assert stiff.sat_ratio_max >= 1.0 and soft.sat_ratio_max < 1.0
+
+
+def test_soft_string_sticks_and_keeps_its_arm():
+    """A soft string that sticks stays where it touched the face: its arm follows the contact point, not its rest z.
+    String 0.5 below the axis at rest, rising to the axis: stuck, it keeps pushing 0.5 below (nose up)."""
+    b = replace(_rod(L=150.0), lt=1e-6)
+    body = bolt_body(b)
+    tro = Trough(-1000.0, 1000.0, 0.0, 0.0)
+    sh = _hist(20.0, m=body.mass_g * 1e-3)
+    zs = lambda x: 2.5 - (0.5 if x < 0.5 else 0.0)  # noqa: E731
+    slide = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 0.0)
+    stick = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 0.2, k_up=lambda x: 1e-3)
+    rest = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 0.2, k_up=lambda x: 1e-3, arm_at_rest=True)
+    assert stick.max_gap_front_mm > 0.1 > 10 * slide.max_gap_front_mm  # stuck low on the face: the nose lifts
+    assert math.isclose(rest.max_gap_front_mm, slide.max_gap_front_mm, abs_tol=0.01)
+
+
+def test_tang_root_includes_the_face_load():
+    """Audit BAL-05.1 F3: the tang root moment is F e + f_z l_t, so a vertical face load adds to the eccentric one."""
+    b = bolts_from(load_designs())[0]
+    body = bolt_body(b)
+    tro = Trough(-1000.0, 1000.0, 0.0, 0.0)
+    sh = _hist(250.0, t_end=3e-3, m=body.mass_g * 1e-3)
+    axis = 2.5
+    zs = lambda x: axis + (0.5 if x > 1.0 else 0.0)  # noqa: E731
+    r0 = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 0.0)
+    r1 = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 0.3)
+    I, c = b.t * b.h ** 3 / 12.0, 0.5 * b.h
+    assert r1.fz_face_max_N > 1.0
+    assert r1.tang_root_M_max_Nmm >= r0.tang_root_M_max_Nmm
+    assert math.isclose(r1.tang_root_stress_MPa, r1.tang_root_F_N / (b.t * b.h) + r1.tang_root_M_max_Nmm * c / I,
+                        rel_tol=1e-12)
