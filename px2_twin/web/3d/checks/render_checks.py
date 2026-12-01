@@ -201,8 +201,8 @@ def main(argv=None) -> int:
         target = "LeftCam#1"
         c.js("PX2V.setView('iso')")
         pix = c.js(f"""(()=>{{const r=document.getElementById('view').getBoundingClientRect();
-            for(let y=r.top+10;y<r.bottom-10;y+=6)for(let x=r.left+10;x<r.right-10;x+=6)
-              if(PX2V.pickAt(x,y)==={json.dumps(target)})return [x,y]; return null;}})()""")
+            for(const st of [24,6])for(let y=r.top+10;y<r.bottom-10;y+=st)for(let x=r.left+10;x<r.right-10;x+=st)
+              if(PX2V.pickAt(x,y)==={json.dumps(target)})return [x,y]; return null;}})()""")  # coarse grid first: picks are slow in software WebGL
         c.js("PX2V.select(null)")
         c.click(*pix)
         time.sleep(0.3)

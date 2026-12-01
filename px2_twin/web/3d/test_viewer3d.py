@@ -122,7 +122,10 @@ def test_importmap_points_at_vendored_three():
     addons = REPO / "px2_twin" / im["three/addons/"].lstrip("/")
     for f in ("OrbitControls.js", "GLTFLoader.js", "BufferGeometryUtils.js", "RoomEnvironment.js"):
         assert (addons / f).exists(), f
-    assert "REVISION=\"170\"" in (V3D / "vendor" / "three" / "three.module.min.js").read_text(encoding="utf-8").replace(" ", "").replace("'", '"')
+    # the minified build declares the revision under a short name and exports it as REVISION
+    src = (V3D / "vendor" / "three" / "three.module.min.js").read_text(encoding="utf-8")
+    alias = re.search(r"\b(\w+) as REVISION\b", src).group(1)
+    assert re.search(rf"\b{re.escape(alias)}\s*=\s*[\"']170[\"']", src), "vendored three.js must be r170"
     # every relative import inside the viewer resolves to a file
     for js in V3D.glob("*.js"):
         for rel in re.findall(r'from\s+"(\./[^"]+)"', js.read_text(encoding="utf-8")):
