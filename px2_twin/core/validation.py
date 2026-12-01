@@ -51,7 +51,7 @@ ENGINE_CAD_ID = "2026-11-29_baseline"  # engine default (cad_import.load_snapsho
 # 2026-12-01). A new export or snapshot matching a pattern changes the sim's CAD fingerprint.
 CAD_INPUTS: dict[str, list[str]] = {
     "latch_contact": [
-        "data/cad_snapshots/2026-12-01_asbuilt.json",   # asbuilt_geometry.SNAPSHOT
+        "data/cad_snapshots/2026-12-01_asbuilt.json",   # read by latch_contact (as-built latch polygons)
         "data/cad_snapshots/trigger_v3_*.json",          # profile specs and midarm keep-out
     ],
     "shot_energy": [  # masses.py cad_export="auto": newest data/cad_exports/<id>/ with mass_properties.json
