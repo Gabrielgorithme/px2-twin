@@ -10,8 +10,15 @@
  },
  "source": {
   "assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM (file time 2026-11-30 07:04, unchanged since CAD-00)",
-  "opened": "read-only (OpenDoc6 options Silent|ReadOnly), configuration Load as saved; Preload shown once for the mate states and cam/string z, then CloseAllDocuments(True) and reopened; nothing saved",
-  "load_pose_vs_CAD00": "202 resolved components, max |dR|,|dT| 5e-6 (identical)",
+  "opened": "read-only (OpenDoc6 options Silent|ReadOnly), configuration Load as saved; Preload shown once in the first session for the mate states and cam/string z, then CloseAllDocuments(True) and reopened; rework session: four read-only opens, each closed with CloseAllDocuments(True); nothing saved. PX2.SLDASM file time 1796018673.264 (2026-11-30 07:04:33) before and after",
+  "load_pose_vs_CAD00": {
+   "resolved_components_compared": 202,
+   "max_abs_dR": 4.9e-11,
+   "max_abs_dT_mm": 5e-06,
+   "not_in_CAD00": [],
+   "source": "raw_positions_paths_v2.json (rework read) against data/cad_snapshots/2026-11-30_CAD-00_positions.json",
+   "note": "the CAD-00 file is rounded to 5 decimals of a millimetre, which sets the floor of dT"
+  },
   "backup_zip": "OneDrive\\PX2\\_backups\\PX2_backup_2026-12-01_CAD-02_SW.zip (157 files, testzip None, sha256 0c6b1d17ae6df78a904ef1d8fa003780ee10b492fc0d9ba4b3b919f8baa5543e)",
   "raw": "data/cad_exports/2026-12-01_CAD-02_raw/",
   "builder": "data/cad_exports/tools/build_cad02.py"
@@ -7709,86 +7716,553 @@
   "provenance": "derived from CAD geometry; the choice of ArmSpacer centroid as the hand's line of action is an assumption (no grip feature exists in the CAD)"
  },
  "materials": {
-  "provenance": "CAD material assignment (IPartDoc.GetMaterialPropertyName2, configuration Default), reported as assigned, not corrected",
+  "provenance": "CAD material assignment (IPartDoc.GetMaterialPropertyName2 on the referenced configuration, raw_misc_v2.json), reported as assigned, not corrected",
   "assigned": {
-   "NutV2": {
-    "material": "6061-T6 (SS)",
-    "database": "SOLIDWORKS Materials"
-   },
-   "Sear": {
-    "material": "6061-T6 (SS)",
-    "database": "SOLIDWORKS Materials"
-   },
-   "TriggerLeft": {
-    "material": "6061-T6 (SS)",
-    "database": "SOLIDWORKS Materials"
-   },
-   "TriggerRight": {
-    "material": "6061-T6 (SS)",
-    "database": "SOLIDWORKS Materials"
-   },
-   "PlateMidarmV2": {
-    "material": "7075-T6 (SN)",
-    "database": "SOLIDWORKS Materials"
-   },
-   "PlateMidarmV2_M": {
-    "material": "7075-T6 (SN)",
-    "database": "SOLIDWORKS Materials"
-   },
-   "PlateArm": {
-    "material": "6061-T6 (SS)",
-    "database": "SOLIDWORKS Materials"
+   "25mm Limb": {
+    "material": "GFRP UD glass-epoxy (bow limb)",
+    "database": "PX2 Materials",
+    "file": "25mm Limb.SLDPRT",
+    "configuration": "Default"
    },
    "ArmSpacer": {
     "material": "6061-T6 (SS)",
-    "database": "SOLIDWORKS Materials"
+    "database": "SOLIDWORKS Materials",
+    "file": "ArmSpacer.SLDPRT",
+    "configuration": "Default"
    },
-   "PlateSliderV3": {
+   "CableKnob": {
     "material": "6061-T6 (SS)",
-    "database": "SOLIDWORKS Materials"
+    "database": "SOLIDWORKS Materials",
+    "file": "CableKnob.SLDPRT",
+    "configuration": "Default"
    },
    "LeftCam": {
     "material": "6061-T6 (SS)",
-    "database": "SOLIDWORKS Materials"
+    "database": "SOLIDWORKS Materials",
+    "file": "LeftCam.SLDPRT",
+    "configuration": "Default"
    },
-   "25mm Limb": {
-    "material": "GFRP UD glass-epoxy (bow limb)",
-    "database": "PX2 Materials"
+   "LimbClamp": {
+    "material": "6061-T6 (SS)",
+    "database": "SOLIDWORKS Materials",
+    "file": "LimbClamp.SLDPRT",
+    "configuration": "Default"
+   },
+   "NutV2": {
+    "material": "6061-T6 (SS)",
+    "database": "SOLIDWORKS Materials",
+    "file": "NutV2.SLDPRT",
+    "configuration": "Default"
+   },
+   "PlateArm": {
+    "material": "6061-T6 (SS)",
+    "database": "SOLIDWORKS Materials",
+    "file": "PlateArm.SLDPRT",
+    "configuration": "Default"
+   },
+   "PlateMidarmV2": {
+    "material": "7075-T6 (SN)",
+    "database": "SOLIDWORKS Materials",
+    "file": "PlateMidarmV2.SLDPRT",
+    "configuration": "Default"
+   },
+   "PlateMidarmV2_M": {
+    "material": "7075-T6 (SN)",
+    "database": "SOLIDWORKS Materials",
+    "file": "PlateMidarmV2_M.SLDPRT",
+    "configuration": "Default"
+   },
+   "PlateSliderV3": {
+    "material": "6061-T6 (SS)",
+    "database": "SOLIDWORKS Materials",
+    "file": "PlateSliderV3.SLDPRT",
+    "configuration": "Default"
+   },
+   "Sear": {
+    "material": "6061-T6 (SS)",
+    "database": "SOLIDWORKS Materials",
+    "file": "Sear.SLDPRT",
+    "configuration": "Default"
+   },
+   "TriggerLeft": {
+    "material": "6061-T6 (SS)",
+    "database": "SOLIDWORKS Materials",
+    "file": "TriggerLeft.SLDPRT",
+    "configuration": "Default"
+   },
+   "TriggerRight": {
+    "material": "6061-T6 (SS)",
+    "database": "SOLIDWORKS Materials",
+    "file": "TriggerRight.SLDPRT",
+    "configuration": "Default"
    }
   },
   "twin_differs": "twin: nut 7075-T6, sear 4140 steel. CAD: both 6061-T6 (SS). Not corrected here (Nut/Sear are off limits until TRIG-10)."
  },
  "limb": {
-  "part_frame_extents_mm_sorted": [
-   25.0,
-   97.546,
-   265.481
-  ],
-  "width_mm": 25.0,
-  "thickness_mm": null,
-  "thickness_note": "not readable from the bounding box of a bent limb (the two larger extents are the curved length and its sagitta); TRANSLATION_SHEET gives a 25 x 5 stadium",
-  "source": "CAD-01 mesh 25mm_Limb__Default.stl (part frame bounding box; tessellation 0.1 mm class)",
+  "section": "stadium (flat with two round edges), swept along Sketch1",
+  "width_mm": {
+   "value": 25.0,
+   "source": "D2@Sketch3@25mm Limb = 20.0 (flat) + 2 x D1@Sketch3@25mm Limb = 2.5 (edge radius)"
+  },
+  "thickness_mm": {
+   "value": 5.0,
+   "source": "2 x D1@Sketch3@25mm Limb = 2.5 (edge radius = half thickness)"
+  },
+  "sweep_path_dimensions": {
+   "D1@Sketch1_mm": 300.0,
+   "D2@Sketch1_mm": 290.0,
+   "D3@Sketch1_mm": 58.0,
+   "D5@Sketch1_mm": 50.0,
+   "D4@Sketch1_deg": 40.0,
+   "note": "values only: which entity each one dimensions was not read here (audit CAD-02.1 reads D3 58.0 and D5 50.0 as the straight ends of the path)"
+  },
+  "fillet": {
+   "D1@Fillet1_mm": 2.0
+  },
+  "mesh_cross_check": {
+   "smallest_extent_of_CAD01_mesh_mm": 25.0,
+   "mesh": "25mm_Limb__Default.stl",
+   "note": "part-frame bounding box of the CAD-01 STL; the width must equal the dimension"
+  },
+  "build_width_note": "the CAD limb is 25 mm wide. The target build of HANDOFF 3.1 uses 20 mm (ripped) limbs: this value is the CAD, not the build.",
   "material": "GFRP UD glass-epoxy (bow limb), PX2 Materials.sldmat",
   "material_card": {
    "EX_GPa": 40.0,
    "NUXY": 0.28,
-   "DENS_kg_m3": 1900,
-   "SIGXT_MPa": 900,
-   "card_source_text": "Typical unidirectional E-glass/epoxy bow laminate, fibre direction"
+   "DENS_kg_m3": 1900.0,
+   "SIGXT_MPa": 900.0,
+   "card_source_text": "Typical unidirectional E-glass/epoxy bow laminate, fibre direction",
+   "raw": "raw_limb_material_card.json"
   },
-  "provenance": "width/thickness: CAD; E and strength: assumed (a typical-value card typed into the CAD material, not a measurement of the strip)"
+  "provenance": "width and thickness: CAD (sketch dimensions). E and strength: assumed (a typical-value card typed into the CAD material, not a measurement of the strip)"
  },
  "strings": {
-  "provenance": "CAD: in-context string bodies (Ø3 sweep). Lengths derived as volume / (pi 1.5^2) and as lateral area / (2 pi 1.5); the two bound the centreline length (the sweep ends are not planar caps)",
+  "provenance": "CAD: sketch lines, arcs and spline lengths of the in-context Load string parts (ISketch.GetLines2 / GetArcs2 / GetSketchSegments, raw_string_sketches_v2.json), mapped to B with the component transform (B = (-y, x, z) of the part). Cable posts from the CableKnob cylinders. Sums are derived and say which segments they contain",
+  "correction": "the first issue (commit 6c13c72) said the sketch segments could not be read and gave body volume / area figures as bounds of the string length. Both were wrong: the sketches read as plain numbers, and the body figures bound nothing (audit CAD-02.1 findings 2 and 3). The 460.0..461.3 and 288.0..289.3 mm figures must not be used as string lengths.",
   "Load": {
    "primary": {
+    "what": "one string across both cams; the sketch is the +y half, feature Mirror1 makes the -y half. z of the centreline 25.3888",
+    "sketch": {
+     "Sketch2": {
+      "lines": [
+       {
+        "p0_B": [
+         -42.0367,
+         52.4796,
+         25.389
+        ],
+        "p1_B": [
+         -48.2575,
+         56.0578,
+         25.389
+        ],
+        "length": 7.1764,
+        "construction": false
+       },
+       {
+        "p0_B": [
+         -66.8367,
+         14.958,
+         25.389
+        ],
+        "p1_B": [
+         -182.2721,
+         5.0181,
+         25.3888
+        ],
+        "length": 115.8625,
+        "construction": false
+       },
+       {
+        "p0_B": [
+         -183.6434,
+         3.5236,
+         25.3888
+        ],
+        "p1_B": [
+         -183.6434,
+         0.0,
+         25.3888
+        ],
+        "length": 3.5236,
+        "construction": false
+       },
+       {
+        "p0_B": [
+         -48.2575,
+         56.0578,
+         25.389
+        ],
+        "p1_B": [
+         -58.3662,
+         55.5976,
+         25.389
+        ],
+        "length": 10.1192,
+        "construction": false
+       },
+       {
+        "p0_B": [
+         -48.2575,
+         56.0578,
+         25.389
+        ],
+        "p1_B": [
+         -52.9424,
+         65.0271,
+         25.389
+        ],
+        "length": 10.1192,
+        "construction": false
+       },
+       {
+        "p0_B": [
+         -53.0684,
+         58.825,
+         25.389
+        ],
+        "p1_B": [
+         -58.6595,
+         62.0409,
+         25.389
+        ],
+        "length": 6.45,
+        "construction": true
+       },
+       {
+        "p0_B": [
+         -48.2575,
+         56.0578,
+         25.389
+        ],
+        "p1_B": [
+         -53.0684,
+         58.825,
+         25.389
+        ],
+        "length": 5.55,
+        "construction": true
+       }
+      ],
+      "arcs": [
+       {
+        "c_B": [
+         -182.1434,
+         3.5236,
+         25.3888
+        ],
+        "p0_B": [
+         -182.2721,
+         5.0181,
+         25.3888
+        ],
+        "p1_B": [
+         -183.6434,
+         3.5236,
+         25.3888
+        ],
+        "r": 1.5,
+        "sweep_deg": 85.079,
+        "length": 2.2273,
+        "construction": false
+       }
+      ],
+      "spline_end_points": [
+       {
+        "p0_B": [
+         -52.9424,
+         65.0271,
+         25.389
+        ],
+        "p1_B": [
+         -58.3662,
+         55.5976,
+         25.389
+        ],
+        "chord": 10.8781
+       },
+       {
+        "p0_B": [
+         -58.3662,
+         55.5976,
+         25.389
+        ],
+        "p1_B": [
+         -53.0684,
+         58.825,
+         25.389
+        ],
+        "chord": 6.2035
+       },
+       {
+        "p0_B": [
+         -42.0367,
+         52.4796,
+         25.389
+        ],
+        "p1_B": [
+         -50.0153,
+         53.353,
+         25.389
+        ],
+        "chord": 8.0263
+       },
+       {
+        "p0_B": [
+         -66.8367,
+         14.958,
+         25.389
+        ],
+        "p1_B": [
+         -37.177,
+         42.0612,
+         25.389
+        ],
+        "chord": 40.1781
+       },
+       {
+        "p0_B": [
+         -37.177,
+         42.0612,
+         25.389
+        ],
+        "p1_B": [
+         -42.0367,
+         52.4796,
+         25.389
+        ],
+        "chord": 11.4961
+       },
+       {
+        "p0_B": [
+         -53.0684,
+         58.825,
+         25.389
+        ],
+        "p1_B": [
+         -52.9424,
+         65.0271,
+         25.389
+        ],
+        "chord": 6.2034
+       }
+      ],
+      "spline_lengths": [
+       {
+        "length": 27.5836,
+        "construction": false
+       },
+       {
+        "length": 6.4715,
+        "construction": true
+       },
+       {
+        "length": 8.259,
+        "construction": true
+       },
+       {
+        "length": 43.1967,
+        "construction": false
+       },
+       {
+        "length": 12.2473,
+        "construction": false
+       },
+       {
+        "length": 6.4714,
+        "construction": true
+       }
+      ],
+      "solid_total_mm": 232.0559
+     }
+    },
+    "path_per_half": [
+     {
+      "part": "straight from the centreline to the kink arc",
+      "from_B": [
+       -183.6434,
+       0.0,
+       25.3888
+      ],
+      "length": 3.5236
+     },
+     {
+      "part": "kink arc at the nut (the handoff's 'hook pin')",
+      "c_B": [
+       -182.1434,
+       3.5236,
+       25.3888
+      ],
+      "r": 1.5,
+      "sweep_deg": 85.079,
+      "length": 2.2273
+     },
+     {
+      "part": "span to the cam",
+      "from_B": [
+       -182.2721,
+       5.0181,
+       25.3888
+      ],
+      "to_B": [
+       -66.8367,
+       14.958,
+       25.389
+      ],
+      "length": 115.8625
+     },
+     {
+      "part": "wrap on the cam (spline on a LeftCam edge)",
+      "from_B": [
+       -66.8367,
+       14.958,
+       25.389
+      ],
+      "chord": 40.1781,
+      "length": 43.1967
+     },
+     {
+      "part": "second spline on the cam, then a straight tail to the fork",
+      "lengths": [
+       12.2473,
+       7.1764
+      ]
+     },
+     {
+      "part": "end loop: two straight legs from the fork and a closing spline",
+      "fork_B": [
+       -48.2575,
+       56.0578,
+       25.389
+      ],
+      "lengths": [
+       10.1192,
+       10.1192,
+       27.5836
+      ]
+     }
+    ],
+    "length_mm": {
+     "handoff_convention_per_half": {
+      "value": 164.81,
+      "contains": "straight + kink arc + span + cam wrap spline",
+      "parts": {
+       "straight": 3.5236,
+       "pin_arc": 2.2273,
+       "span": 115.8625,
+       "cam_spline": 43.1967
+      }
+     },
+     "to_the_fork_per_half": {
+      "value": 184.234,
+      "contains": "the above + second cam spline + tail"
+     },
+     "end_loop": {
+      "value": 47.822,
+      "contains": "two legs + closing spline"
+     },
+     "all_solid_segments_per_half": {
+      "value": 232.0559,
+      "contains": "every non-construction segment of Sketch2"
+     },
+     "provenance": "derived: sums of CAD sketch segment lengths"
+    },
+    "vs_handoff_2026-11-29": {
+     "handoff_read": {
+      "file": "Handoff_2026-11-29/data/cad_temp/px2_strings_load.json (copied to the raw folder)",
+      "parts": {
+       "straight": 5.352,
+       "pin_arc": 2.251,
+       "span": 115.175,
+       "cam_spline": 43.717
+      },
+      "half": 166.495,
+      "kink_arc_centre_B": [
+       -182.143,
+       5.352,
+       25.51
+      ],
+      "z": 25.51,
+      "HANDOFF_3.1_value": 166.5
+     },
+     "today": {
+      "parts": {
+       "straight": 3.5236,
+       "pin_arc": 2.2273,
+       "span": 115.8625,
+       "cam_spline": 43.1967
+      },
+      "half": 164.81,
+      "kink_arc_centre_B": [
+       -182.1434,
+       3.5236,
+       25.3888
+      ]
+     },
+     "difference_per_half_mm": -1.685,
+     "what_changed": "the kink arc centre moved from y 5.352 to y 3.5236 (x unchanged at -182.143), so the straight is 1.828 shorter, the span 0.688 longer and the cam wrap 0.520 shorter. The cam-end tail and loop are unchanged. z dropped 0.121 (the Load cam z error, see cam_and_string_z).",
+     "why": "not established. Sketch2 has three driving dimensions (D1 12.0, D3 1.5, D4 1.5) and none of them is 3.5236 or 5.352. Its external references are in-context: LeftCam edges (plane and splines), the PX2 Right Plane (line) and a vertex of A. Slider/NutV2 (point). The kink is therefore positioned by relations, one of them to the nut, and the nut is free to turn in the CAD. No NutV2 vertex coincides in (x, y) with a sketch point within 0.01 mm (raw_nut_vertices_v2.json), so which relation carries the 3.5236 was not found.",
+     "consequence": "the Load primary string in the CAD is 1.69 mm shorter per half than the 166.50 every draw-force number was built on (draw_force geom.py PIN_Y = CROSS = 5.352). No force was recomputed here. Until STR decides, 166.50 is the draw-force input (simulated chain) and 164.810 is what the CAD holds today."
+    },
+    "positioned_by": {
+     "dimensions": [
+      [
+       "D3@Sketch2@LoadPrimaryString^PX2.Part",
+       1.5
+      ],
+      [
+       "D4@Sketch2@LoadPrimaryString^PX2.Part",
+       1.5
+      ],
+      [
+       "D1@Sketch2@LoadPrimaryString^PX2.Part",
+       12.0
+      ]
+     ],
+     "external_references": [
+      {
+       "feature": "Plane1",
+       "type": "Edge",
+       "entity": "Edge of A. Cam<1>/LeftCam<1>",
+       "status": 3
+      },
+      {
+       "feature": "Sketch2  of  Sweep1",
+       "type": "Line",
+       "entity": "Right Plane of PX2",
+       "status": 3
+      },
+      {
+       "feature": "Sketch2  of  Sweep1",
+       "type": "Spline",
+       "entity": "Edge of A. Cam<1>/LeftCam<1>",
+       "status": 3
+      },
+      {
+       "feature": "Sketch2  of  Sweep1",
+       "type": "Spline",
+       "entity": "Edge of A. Cam<1>/LeftCam<1>",
+       "status": 3
+      },
+      {
+       "feature": "Sketch2  of  Sweep1",
+       "type": "Point",
+       "entity": "Vertex of A. Slider<1>/NutV2<1>",
+       "status": 3
+      }
+     ],
+     "status_key": "3 in-context, 0 broken"
+    },
     "bodies": [
      {
       "volume_mm3": 3260.6416,
-      "length_from_volume_mm": 461.286,
-      "length_from_lateral_area_mm": 460.002
+      "lateral_area_mm2": 4335.4132,
+      "volume_over_section_mm": 461.286,
+      "area_over_perimeter_mm": 460.002
      }
     ],
+    "bodies_note": "raw body figures only. Volume / section and area / perimeter are NOT centreline lengths and do not bound one; they cover both halves and the end loops.",
     "box_B": {
      "x": [
       -185.1434,
@@ -7805,18 +8279,537 @@
     }
    },
    "secondary": {
+    "what": "one cable per side; the sketches are the +y side, feature Mirror2 makes the -y side",
+    "sketch": {
+     "Sketch3 (post loop, z 20.0)": {
+      "lines": [
+       {
+        "p0_B": [
+         -186.7163,
+         35.0313,
+         20.0
+        ],
+        "p1_B": [
+         -175.1242,
+         32.7136,
+         20.0
+        ],
+        "length": 11.8216,
+        "construction": false
+       },
+       {
+        "p0_B": [
+         -175.1242,
+         32.7136,
+         20.0
+        ],
+        "p1_B": [
+         -182.1595,
+         23.2134,
+         20.0
+        ],
+        "length": 11.8216,
+        "construction": false
+       }
+      ],
+      "arcs": [
+       {
+        "c_B": [
+         -188.1868,
+         27.6769,
+         20.0
+        ],
+        "p0_B": [
+         -186.7163,
+         35.0313,
+         20.0
+        ],
+        "p1_B": [
+         -182.1595,
+         23.2134,
+         20.0
+        ],
+        "r": 7.5,
+        "sweep_deg": 244.785,
+        "length": 32.0423,
+        "construction": false
+       },
+       {
+        "c_B": [
+         -188.1868,
+         27.6769,
+         20.0
+        ],
+        "p0_B": [
+         -182.1595,
+         23.2134,
+         20.0
+        ],
+        "p1_B": [
+         -186.7163,
+         35.0313,
+         20.0
+        ],
+        "r": 7.5,
+        "sweep_deg": 115.215,
+        "length": 15.0816,
+        "construction": true
+       }
+      ],
+      "spline_end_points": [],
+      "spline_lengths": [],
+      "solid_total_mm": 55.6854
+     },
+     "3DSketch1 (run to the cam)": {
+      "lines": [
+       {
+        "p0_B": [
+         -175.1242,
+         32.7136,
+         20.0
+        ],
+        "p1_B": [
+         -79.589,
+         69.5503,
+         21.1689
+        ],
+        "length": 102.3977,
+        "construction": false
+       }
+      ],
+      "arcs": [],
+      "spline_end_points": [],
+      "spline_lengths": [],
+      "solid_total_mm": 102.3977
+     },
+     "Sketch2 (cam plane, z 21.1689)": {
+      "lines": [
+       {
+        "p0_B": [
+         -99.5954,
+         49.8465,
+         21.1689
+        ],
+        "p1_B": [
+         -83.7686,
+         36.2754,
+         21.1689
+        ],
+        "length": 20.8486,
+        "construction": true
+       },
+       {
+        "p0_B": [
+         -77.8335,
+         41.007,
+         21.1689
+        ],
+        "p1_B": [
+         -70.3594,
+         39.8986,
+         21.1689
+        ],
+        "length": 7.5558,
+        "construction": false
+       },
+       {
+        "p0_B": [
+         -86.1969,
+         48.8845,
+         21.1689
+        ],
+        "p1_B": [
+         -77.8335,
+         41.007,
+         21.1689
+        ],
+        "length": 11.4891,
+        "construction": false
+       },
+       {
+        "p0_B": [
+         -77.8335,
+         41.007,
+         21.1689
+        ],
+        "p1_B": [
+         -88.1232,
+         35.8961,
+         21.1689
+        ],
+        "length": 11.4891,
+        "construction": false
+       },
+       {
+        "p0_B": [
+         -91.682,
+         43.0609,
+         21.1689
+        ],
+        "p1_B": [
+         -83.7686,
+         41.8873,
+         21.1689
+        ],
+        "length": 8.0,
+        "construction": true
+       },
+       {
+        "p0_B": [
+         -83.7686,
+         41.8873,
+         21.1689
+        ],
+        "p1_B": [
+         -77.8335,
+         41.007,
+         21.1689
+        ],
+        "length": 6.0,
+        "construction": true
+       },
+       {
+        "p0_B": [
+         -51.0039,
+         51.5352,
+         21.169
+        ],
+        "p1_B": [
+         -64.7867,
+         41.2968,
+         21.169
+        ],
+        "length": 17.1695,
+        "construction": false
+       },
+       {
+        "p0_B": [
+         -79.589,
+         69.5503,
+         21.1689
+        ],
+        "p1_B": [
+         -188.1868,
+         27.6769,
+         21.1687
+        ],
+        "length": 116.3911,
+        "construction": true
+       }
+      ],
+      "arcs": [],
+      "spline_end_points": [
+       {
+        "p0_B": [
+         -86.7393,
+         36.7705,
+         21.1689
+        ],
+        "p1_B": [
+         -88.1232,
+         35.8961,
+         21.1689
+        ],
+        "chord": 1.637
+       },
+       {
+        "p0_B": [
+         -83.7686,
+         41.8873,
+         21.1689
+        ],
+        "p1_B": [
+         -86.7393,
+         36.7705,
+         21.1689
+        ],
+        "chord": 5.9166
+       },
+       {
+        "p0_B": [
+         -76.5112,
+         45.4052,
+         21.1689
+        ],
+        "p1_B": [
+         -70.3594,
+         39.8986,
+         21.169
+        ],
+        "chord": 8.2563
+       },
+       {
+        "p0_B": [
+         -64.7867,
+         41.2968,
+         21.169
+        ],
+        "p1_B": [
+         -62.4449,
+         44.1844,
+         21.169
+        ],
+        "chord": 3.7178
+       },
+       {
+        "p0_B": [
+         -53.8337,
+         50.1962,
+         21.169
+        ],
+        "p1_B": [
+         -51.0039,
+         51.5352,
+         21.169
+        ],
+        "chord": 3.1306
+       },
+       {
+        "p0_B": [
+         -50.278,
+         63.7701,
+         21.169
+        ],
+        "p1_B": [
+         -79.589,
+         69.5503,
+         21.1689
+        ],
+        "chord": 29.8755
+       },
+       {
+        "p0_B": [
+         -51.0039,
+         51.5352,
+         21.169
+        ],
+        "p1_B": [
+         -50.278,
+         63.7701,
+         21.169
+        ],
+        "chord": 12.2564
+       },
+       {
+        "p0_B": [
+         -70.3594,
+         39.8986,
+         21.169
+        ],
+        "p1_B": [
+         -64.7867,
+         41.2968,
+         21.169
+        ],
+        "chord": 5.7454
+       },
+       {
+        "p0_B": [
+         -88.1232,
+         35.8961,
+         21.1689
+        ],
+        "p1_B": [
+         -86.1969,
+         48.8845,
+         21.1689
+        ],
+        "chord": 13.1305
+       },
+       {
+        "p0_B": [
+         -86.1969,
+         48.8845,
+         21.1689
+        ],
+        "p1_B": [
+         -83.7686,
+         41.8873,
+         21.1689
+        ],
+        "chord": 7.4066
+       },
+       {
+        "p0_B": [
+         -79.589,
+         69.5503,
+         21.1689
+        ],
+        "p1_B": [
+         -89.809,
+         62.717,
+         21.1689
+        ],
+        "chord": 12.294
+       }
+      ],
+      "spline_lengths": [
+       {
+        "length": 1.6398,
+        "construction": true
+       },
+       {
+        "length": 6.0606,
+        "construction": true
+       },
+       {
+        "length": 8.7431,
+        "construction": true
+       },
+       {
+        "length": 3.757,
+        "construction": true
+       },
+       {
+        "length": 3.1509,
+        "construction": true
+       },
+       {
+        "length": 31.5124,
+        "construction": false
+       },
+       {
+        "length": 13.9621,
+        "construction": false
+       },
+       {
+        "length": 5.8961,
+        "construction": false
+       },
+       {
+        "length": 34.8647,
+        "construction": false
+       },
+       {
+        "length": 7.7004,
+        "construction": true
+       },
+       {
+        "length": 12.395,
+        "construction": true
+       }
+      ],
+      "solid_total_mm": 133.9388
+     }
+    },
+    "path_per_side": [
+     {
+      "part": "loop round the cable post",
+      "c_B": [
+       -188.1868,
+       27.6769,
+       20.0
+      ],
+      "r": 7.5,
+      "sweep_deg": 244.785,
+      "length": 32.0423
+     },
+     {
+      "part": "two straight legs from the loop to the junction",
+      "junction_B": [
+       -175.1242,
+       32.7136,
+       20.0
+      ],
+      "lengths": [
+       11.8216,
+       11.8216
+      ]
+     },
+     {
+      "part": "straight run from the junction to the cam end (3D line, z rises 1.1689)",
+      "from_B": [
+       -175.1242,
+       32.7136,
+       20.0
+      ],
+      "to_B": [
+       -79.589,
+       69.5503,
+       21.1689
+      ],
+      "length": 102.3977
+     },
+     {
+      "part": "on the cam: solid lines and splines of Sketch2",
+      "line_lengths": [
+       7.5558,
+       11.4891,
+       11.4891,
+       17.1695
+      ],
+      "spline_lengths": [
+       31.5124,
+       13.9621,
+       5.8961,
+       34.8647
+      ]
+     }
+    ],
+    "length_mm": {
+     "post_centre_to_cam_end_line": {
+      "value": 116.3911,
+      "contains": "construction line of Sketch2 from the cam end point to the post centre (the handoff's 'string line through the post centre')"
+     },
+     "all_solid_segments_per_side": {
+      "value": 292.0219,
+      "contains": "every non-construction segment of Sketch2, Sketch3 and 3DSketch1"
+     },
+     "handoff_convention_per_side": {
+      "value": null,
+      "reason": "HANDOFF 3.1 gives 165.02 'in the model's own convention (constant parts dropped)' without listing the segments, and several different subsets of today's segments sum to 165.0 +- 0.03, so the convention cannot be recovered from the number. What can be said: every line, arc and spline length of the secondary read on 2026-11-29 is unchanged today (largest plan deviation 0.0006 mm), so 165.02 still stands for this CAD in whatever convention it was taken."
+     },
+     "provenance": "derived: sums of CAD sketch segment lengths"
+    },
+    "positioned_by": {
+     "dimensions": [
+      [
+       "D1@Sketch2@LoadSecondaryString^PX2.Part",
+       14.0
+      ],
+      [
+       "D1@Sketch3@LoadSecondaryString^PX2.Part",
+       14.0
+      ]
+     ],
+     "external_references": [
+      {
+       "feature": "Plane1",
+       "type": "Edge",
+       "entity": "Edge of A. Cam<1>/LeftCam<1>",
+       "status": 3
+      },
+      {
+       "feature": "Plane2",
+       "type": "Face",
+       "entity": "Face of A. Handles<1>/CableKnob<1>",
+       "status": 0
+      },
+      {
+       "feature": "Plane2",
+       "type": "Face",
+       "entity": "Face of A. Handles<1>/Tensioner<1>",
+       "status": 0
+      }
+     ],
+     "status_key": "3 in-context, 0 broken",
+     "note": "Plane2 (the post-loop sketch plane) has BROKEN references to the CableKnob and Tensioner faces: the loop no longer follows the knob if the knob moves."
+    },
     "bodies": [
      {
       "volume_mm3": 2045.1775,
-      "length_from_volume_mm": 289.333,
-      "length_from_lateral_area_mm": 288.007
+      "lateral_area_mm2": 2714.4028,
+      "volume_over_section_mm": 289.333,
+      "area_over_perimeter_mm": 288.007
      },
      {
       "volume_mm3": 2045.1153,
-      "length_from_volume_mm": 289.325,
-      "length_from_lateral_area_mm": 288.009
+      "lateral_area_mm2": 2714.4191,
+      "volume_over_section_mm": 289.325,
+      "area_over_perimeter_mm": 288.009
      }
     ],
+    "bodies_note": "raw body figures only, not string lengths",
     "box_B": [
      {
       "x": [
@@ -7850,12 +8843,14 @@
    }
   },
   "Preload_in_B": {
+   "note": "Preload string sketches were not read (the Preload parts are suppressed in the saved Load configuration, and the configuration was not switched in the rework session). Only body figures and z bands from the first session's Preload solve are given; they are not string lengths.",
    "primary": {
     "bodies": [
      {
       "volume_mm3": 3674.0585,
-      "length_from_volume_mm": 519.773,
-      "length_from_lateral_area_mm": 518.417
+      "lateral_area_mm2": 4885.9631,
+      "volume_over_section_mm": 519.773,
+      "area_over_perimeter_mm": 518.417
      }
     ],
     "z": [
@@ -7867,13 +8862,15 @@
     "bodies": [
      {
       "volume_mm3": 3304.5481,
-      "length_from_volume_mm": 467.498,
-      "length_from_lateral_area_mm": 466.166
+      "lateral_area_mm2": 4393.515,
+      "volume_over_section_mm": 467.498,
+      "area_over_perimeter_mm": 466.166
      },
      {
       "volume_mm3": 3304.5486,
-      "length_from_volume_mm": 467.498,
-      "length_from_lateral_area_mm": 466.166
+      "lateral_area_mm2": 4393.515,
+      "volume_over_section_mm": 467.498,
+      "area_over_perimeter_mm": 466.166
      }
     ],
     "z": [
@@ -7883,23 +8880,95 @@
    }
   },
   "anchors": {
-   "string_at_nut_Load_B_x": -183.643,
-   "secondary_string_rear_end_Load_B_x": -195.687,
-   "status": "partial",
-   "note": "the anchor points are defined in the in-context string sketches (LoadPrimaryString Sketch2, LoadSecondaryString Sketch2/Sketch3/3DSketch1). Their segments could not be read through this API binding (ISketchLine cast: 'Member not found'); only segment lengths and the 3D sketch line were read. Extents above are the body boxes (string centre = box edge -/+ 1.5). The cable posts are in 2026-11-30_trigger_zone_envelope.json.",
-   "secondary_3DSketch1_line_B": {
-    "p0": [
+   "status": "read",
+   "provenance": "CAD (Load configuration as saved, stow pose)",
+   "primary": {
+    "on_centreline_at_nut_B": [
+     -183.6434,
+     0.0,
+     25.3888
+    ],
+    "kink_arc": {
+     "c_B": [
+      -182.1434,
+      3.5236,
+      25.3888
+     ],
+     "r": 1.5,
+     "mirror": "same at -y",
+     "source": "LoadPrimaryString Sketch2 arc; D3/D4@Sketch2 = 1.5"
+    },
+    "leaves_kink_at_B": [
+     -182.2721,
+     5.0181,
+     25.3888
+    ],
+    "meets_cam_at_B": [
+     -66.8367,
+     14.958,
+     25.389
+    ],
+    "cam_end_fork_B": [
+     -48.2575,
+     56.0578,
+     25.389
+    ],
+    "cam_end_note": "past the fork the string closes in a loop (two legs of 10.1192 and a 27.5836 spline): the end loop on the cam. The cam-side geometry follows LeftCam edges in context."
+   },
+   "secondary": {
+    "post_loop": {
+     "c_B": [
+      -188.1868,
+      27.6769,
+      20.0
+     ],
+     "r": 7.5,
+     "source": "LoadSecondaryString Sketch3 arc (centreline of the cable)"
+    },
+    "cable_posts": {
+     "CableKnob-1": {
+      "axis_B_xy": [
+       -188.1868,
+       27.6769
+      ],
+      "r": 7.5,
+      "z_range_B": [
+       18.0001,
+       22.0001
+      ],
+      "source": "cylindrical face R 7.5 of the component (axis along z)"
+     },
+     "CableKnob-2": {
+      "axis_B_xy": [
+       -188.1868,
+       -27.7769
+      ],
+      "r": 7.5,
+      "z_range_B": [
+       18.0001,
+       22.0001
+      ],
+      "source": "cylindrical face R 7.5 of the component (axis along z)"
+     }
+    },
+    "junction_B": [
      -175.1242,
      32.7136,
      20.0
     ],
-    "p1": [
+    "cam_end_B": [
      -79.589,
      69.5503,
      21.1689
     ],
-    "source": "LoadSecondaryString 3DSketch1 (part coords mapped with world = (-y, x, z))"
-   }
+    "notes": [
+     "the loop centre is on the CableKnob-1 axis to 0.0000 mm in (x, y)",
+     "the -y cable is a mirror of the +y one about y 0, so its loop centre is at y -27.6769 while CableKnob-2 is at y -27.7769: 0.1000 mm apart. This is the A. Handles 0.05 mm offset (midarm_and_handles_offsets) seen twice.",
+     "the cable centreline radius (7.5) equals the knob cylinder radius (7.5) and the cable z (20.0) lies inside the knob (z 18.0..22.0): as drawn, half the O3 cable section is inside the R 7.5 cylinder. Whether the knob has a groove there was not read (only its cylinders were)."
+    ]
+   },
+   "string_at_nut_Load_B_x": -183.643,
+   "secondary_string_rear_end_Load_B_x": -195.687
   }
  },
  "cam_and_string_z": {
@@ -8084,7 +9153,8 @@
  "full_draw_pose": {
   "definition": "crank angle alpha = 133.6 deg (CAD_CHANGES_2026-11-29 sec. 1 full draw)",
   "method": "kinematic placement from CAD geometry, NOT a SolidWorks solve: lever turned about its pivot to alpha; rear pin placed on z 6 by closure with R = D6 and L = D14; midarm placed by its two pins; carriage upright (both pins on the straight slots, pitch from the CAD pins); front-pin sliders turned to lie along x; rear-pin sliders translated; closer bushings translated only (A. Slider Parallel14 keeps them square to the body). Other groups keep their Load transform.",
-  "why_not_solved_in_SolidWorks": "the Load mates do not drive the linkage to an angle: the lever has no angle mate, the carriage is on path mates with a limit distance, and the midarm-to-carriage concentrics Concentric4/5 are suppressed in Load (Concentric24 midarm_M to the rear-pin dowel is the only joint). Reaching the pose in SolidWorks needs a temporary angle or distance mate on the lever (a mate edit). Placing transforms in memory on subassembly children was not attempted in this session after a SolidWorks hang.",
+  "why_not_solved_in_SolidWorks": "two things were tried or weighed. (1) A drag in memory (IDragOperator on the read-only assembly, rework session 2026-12-01): tried and it does not move the mechanism. With PlateArm-1, ArmSpacer-1 or PlateSliderV3-4 added to the operator (children of the flexible subassemblies A. Arm and A. Slider), BeginDrag and Drag return True for translation steps of 2 to 4 mm in modes 0 and 2, and no transform changes. With the subassembly component A. Arm-1 itself, three steps of 4.2 mm moved the carriage by 0.0026 mm in total. The document was closed without saving afterwards. (2) A temporary angle or distance mate on the lever would drive it, but that is a mate edit, which this read-only task does not make. The Load mates themselves do not drive the linkage to an angle: the lever has no angle mate, the carriage is on path mates with a limit distance (0..165.34 mm), and Concentric24 (midarm_M to the rear-pin dowel) is the only midarm-carriage joint.",
+  "what_is_needed": "one of: (a) a CAD task allowed to add a temporary mate in memory (lever angle 133.6 deg, or rear pin distance 2.725 mm on RearPin_TravelLimit), read the transforms and run the interference check, then close without saving; (b) the operator drags the lever to full draw in the SolidWorks window and leaves it unsaved for a CAD session to read. Filed as a GUI request and a request to SUP.",
   "pins_B": {
    "crank_pin": [
     -289.4698,
@@ -8862,6 +9932,51 @@
    "detail": "[12.539, 45.916] max 49.0344"
   },
   {
+   "check": "materials_read_for_latch_and_midarm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "limb_section_25x5",
+   "pass": true,
+   "detail": "25.0 x 5.0"
+  },
+  {
+   "check": "limb_width_dimension_vs_mesh",
+   "pass": true,
+   "detail": "25.0 vs 25.0"
+  },
+  {
+   "check": "primary_string_at_nut_sketch_vs_body",
+   "pass": true,
+   "detail": "[-183.6434, 0.0, 25.3888] vs -183.643"
+  },
+  {
+   "check": "primary_half_handoff_file_reproduces_166.50",
+   "pass": true,
+   "detail": "166.495"
+  },
+  {
+   "check": "primary_solid_total_is_path_plus_loop",
+   "pass": true,
+   "detail": "232.0559 vs 184.234 + 47.822"
+  },
+  {
+   "check": "secondary_loop_on_CableKnob1_axis",
+   "pass": true,
+   "detail": "[-188.1868, 27.6769, 20.0] {'axis_B_xy': [-188.1868, 27.6769], 'r': 7.5, 'z_range_B': [18.0001, 22.0001], 'source': 'cylindrical face R 7.5 of the component (axis along z)'}"
+  },
+  {
+   "check": "secondary_unchanged_in_plan_vs_handoff_read",
+   "pass": true,
+   "detail": "0.00064"
+  },
+  {
+   "check": "secondary_run_joins_loop_legs",
+   "pass": true,
+   "detail": "[-175.1242, 32.7136, 20.0]"
+  },
+  {
    "check": "fd_rear_pin_on_rear_path",
    "pass": true,
    "detail": "x -180.7944"
@@ -8880,6 +9995,11 @@
    "check": "fd_rear_pin_x_vs_handoff_-180.8",
    "pass": true,
    "detail": "-180.7944"
+  },
+  {
+   "check": "load_pose_identical_to_CAD00",
+   "pass": true,
+   "detail": "202 components, dR 4.9e-11, dT 5.0e-06 mm"
   }
  ]
 }

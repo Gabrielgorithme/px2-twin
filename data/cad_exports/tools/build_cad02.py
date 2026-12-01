@@ -680,18 +680,16 @@ grip = {
 }
 
 # ------------------------------------------------------------------ materials
-MAT_RAW = {
-    "NutV2": "6061-T6 (SS)", "Sear": "6061-T6 (SS)", "TriggerLeft": "6061-T6 (SS)", "TriggerRight": "6061-T6 (SS)",
-    "PlateMidarmV2": "7075-T6 (SN)", "PlateMidarmV2_M": "7075-T6 (SN)", "PlateArm": "6061-T6 (SS)", "ArmSpacer": "6061-T6 (SS)",
-    "PlateSliderV3": "6061-T6 (SS)", "LeftCam": "6061-T6 (SS)", "25mm Limb": "GFRP UD glass-epoxy (bow limb)",
-}
 materials = {
-    "provenance": "CAD material assignment (IPartDoc.GetMaterialPropertyName2, configuration Default), reported as assigned, not corrected",
-    "assigned": {k: {"material": v, "database": "PX2 Materials" if "GFRP" in v else "SOLIDWORKS Materials"} for k, v in MAT_RAW.items()},
+    "provenance": "CAD material assignment (IPartDoc.GetMaterialPropertyName2 on the referenced configuration, raw_misc_v2.json), reported as assigned, not corrected",
+    "assigned": {k: {"material": v["material"], "database": v["database"], "file": v["file"], "configuration": v["configuration"]}
+                 for k, v in sorted(MISC["materials"].items())},
     "twin_differs": "twin: nut 7075-T6, sear 4140 steel. CAD: both 6061-T6 (SS). Not corrected here (Nut/Sear are off limits until TRIG-10).",
 }
+CHECKS.append(check("materials_read_for_latch_and_midarm", all(k in MISC["materials"] and MISC["materials"][k].get("material")
+                                                                for k in ("NutV2", "Sear", "TriggerLeft", "TriggerRight", "PlateMidarmV2", "PlateMidarmV2_M")), ""))
 
-# limb: width from the CAD-01 mesh in the part frame, E from the material card
+# limb: section from the sweep profile dimensions; the CAD-01 mesh is only a cross-check
 def stl_extents(path):
     b = path.read_bytes()
     n = struct.unpack_from("<I", b, 80)[0]
@@ -705,31 +703,41 @@ def stl_extents(path):
     return lo, hi
 
 
+_ld = {}
+for _n, _v, _t in MISC["limb_dims"]["A. Riser-1/25mm Limb-1"]:
+    _ld[_n.replace("@25mm Limb.Part", "")] = _v
 limb_mesh = PACK / TR["components"]["A. Riser-1/25mm Limb-1"]["mesh"]
 lo, hi = stl_extents(limb_mesh)
 ext = sorted(round(hi[j] - lo[j], 3) for j in range(3))
+_flat, _rad = _ld["D2@Sketch3"], _ld["D1@Sketch3"]
+_cp = CARD["physicalproperties_SI"]
 limb = {
-    "part_frame_extents_mm_sorted": ext,
-    "width_mm": ext[0], "thickness_mm": None,
-    "thickness_note": "not readable from the bounding box of a bent limb (the two larger extents are the curved length and its sagitta); TRANSLATION_SHEET gives a 25 x 5 stadium",
-    "source": f"CAD-01 mesh {limb_mesh.name} (part frame bounding box; tessellation 0.1 mm class)",
-    "material": "GFRP UD glass-epoxy (bow limb), PX2 Materials.sldmat",
-    "material_card": {"EX_GPa": 40.0, "NUXY": 0.28, "DENS_kg_m3": 1900, "SIGXT_MPa": 900,
-                      "card_source_text": "Typical unidirectional E-glass/epoxy bow laminate, fibre direction"},
-    "provenance": "width/thickness: CAD; E and strength: assumed (a typical-value card typed into the CAD material, not a measurement of the strip)",
+    "section": "stadium (flat with two round edges), swept along Sketch1",
+    "width_mm": {"value": round(_flat + 2 * _rad, 4), "source": "D2@Sketch3@25mm Limb = %.1f (flat) + 2 x D1@Sketch3@25mm Limb = %.1f (edge radius)" % (_flat, _rad)},
+    "thickness_mm": {"value": round(2 * _rad, 4), "source": "2 x D1@Sketch3@25mm Limb = %.1f (edge radius = half thickness)" % _rad},
+    "sweep_path_dimensions": {"D1@Sketch1_mm": _ld["D1@Sketch1"], "D2@Sketch1_mm": _ld["D2@Sketch1"], "D3@Sketch1_mm": _ld["D3@Sketch1"],
+                              "D5@Sketch1_mm": _ld["D5@Sketch1"], "D4@Sketch1_deg": round(math.degrees(_ld["D4@Sketch1"] / 1000), 4),
+                              "note": "values only: which entity each one dimensions was not read here (audit CAD-02.1 reads D3 58.0 and D5 50.0 as the straight ends of the path)"},
+    "fillet": {"D1@Fillet1_mm": _ld["D1@Fillet1"]},
+    "mesh_cross_check": {"smallest_extent_of_CAD01_mesh_mm": ext[0], "mesh": limb_mesh.name, "note": "part-frame bounding box of the CAD-01 STL; the width must equal the dimension"},
+    "build_width_note": "the CAD limb is 25 mm wide. The target build of HANDOFF 3.1 uses 20 mm (ripped) limbs: this value is the CAD, not the build.",
+    "material": CARD["material"] + ", PX2 Materials.sldmat",
+    "material_card": {"EX_GPa": _cp["EX"] / 1e9, "NUXY": _cp["NUXY"], "DENS_kg_m3": _cp["DENS"], "SIGXT_MPa": _cp["SIGXT"] / 1e6,
+                      "card_source_text": CARD["source_text"], "raw": "raw_limb_material_card.json"},
+    "provenance": "width and thickness: CAD (sketch dimensions). E and strength: assumed (a typical-value card typed into the CAD material, not a measurement of the strip)",
 }
+CHECKS += [check("limb_section_25x5", abs(limb["width_mm"]["value"] - 25.0) < 1e-6 and abs(limb["thickness_mm"]["value"] - 5.0) < 1e-6,
+                 f'{limb["width_mm"]["value"]} x {limb["thickness_mm"]["value"]}'),
+           check("limb_width_dimension_vs_mesh", abs(limb["width_mm"]["value"] - ext[0]) < 0.05, f'{limb["width_mm"]["value"]} vs {ext[0]}')]
 
 # ------------------------------------------------------------------ strings, cams
 AREA = math.pi * 1.5 ** 2
 PERIM = 2 * math.pi * 1.5
 
 
-def string_rows(bodies, T=None):
-    rows = []
-    for b in bodies:
-        rows.append({"volume_mm3": b["vol_mm3"], "length_from_volume_mm": round(b["vol_mm3"] / AREA, 3),
-                     "length_from_lateral_area_mm": round(b["area_mm2"] / PERIM, 3)})
-    return rows
+def body_rows(bodies):
+    return [{"volume_mm3": b["vol_mm3"], "lateral_area_mm2": b["area_mm2"], "volume_over_section_mm": round(b["vol_mm3"] / AREA, 3),
+             "area_over_perimeter_mm": round(b["area_mm2"] / PERIM, 3)} for b in bodies]
 
 
 def box_B_from_part(box, R=None):
@@ -738,29 +746,208 @@ def box_B_from_part(box, R=None):
     return {"x": r4([-y1, -y0]), "y": r4([x0, x1]), "z": r4([z0, z1])}
 
 
+def part_to_B(q, T):
+    return [round(sum(q[i] * T[3 * i + j] for i in range(3)) + T[9 + j] * 1000, 4) for j in range(3)]
+
+
+def sketch_rows(comp, name):
+    """Lines, arcs, spline end points (B) and the segment table of one string sketch, from raw_string_sketches_v2.json."""
+    T = SK2[comp]["T"]
+    sk = SK2[comp]["sketches"][name]
+    segs = sk["segments"]
+    used = [False] * len(segs)
+
+    def flag(kind, length):
+        for i, g in enumerate(segs):
+            if not used[i] and g["type"] == kind and abs(g["length"] - length) < 2e-3:
+                used[i] = True
+                return g["construction"], g["length"]
+        FAILS.append(f"{comp} {name}: no segment of type {kind} and length {length}")
+        return None, length
+
+    lines = []
+    for l in sk["lines"]:
+        c, ln = flag(0, math.dist(l["p0"], l["p1"]))
+        lines.append({"p0_B": part_to_B(l["p0"], T), "p1_B": part_to_B(l["p1"], T), "length": round(ln, 4), "construction": c})
+    arcs = []
+    for a in sk["arcs"]:
+        r = math.dist(a["c"], a["p0"])
+        a0 = math.atan2(a["p0"][1] - a["c"][1], a["p0"][0] - a["c"][0]); a1 = math.atan2(a["p1"][1] - a["c"][1], a["p1"][0] - a["c"][0])
+        sw = (a1 - a0) * a["dir"] % (2 * math.pi)
+        c, ln = flag(1, sw * r)
+        arcs.append({"c_B": part_to_B(a["c"], T), "p0_B": part_to_B(a["p0"], T), "p1_B": part_to_B(a["p1"], T), "r": round(r, 4),
+                     "sweep_deg": round(math.degrees(sw), 3), "length": round(ln, 4), "construction": c})
+    A = sk["sketch_to_model"]
+    si = sk["splines_interpolate_raw_sketch_m"]
+    spl = []
+    for i in range(0, len(si), 7):
+        e = []
+        for q in (si[i + 1:i + 4], si[i + 4:i + 7]):
+            m = [(q[0] * A[0 + j] + q[1] * A[3 + j] + q[2] * A[6 + j] + A[9 + j]) * 1000 for j in range(3)]
+            e.append(part_to_B(m, T))
+        spl.append({"p0_B": e[0], "p1_B": e[1], "chord": round(math.dist(e[0], e[1]), 4)})
+    return {"lines": lines, "arcs": arcs, "spline_end_points": spl,
+            "spline_lengths": [{"length": round(g["length"], 4), "construction": g["construction"]} for g in segs if g["type"] == 3],
+            "solid_total_mm": round(sum(g["length"] for g in segs if not g["construction"]), 4)}
+
+
+PRI, SEC = "LoadPrimaryString^PX2-1", "LoadSecondaryString^PX2-1"
+pri = sketch_rows(PRI, "Sketch2")
+sec2, sec3, sec3d = sketch_rows(SEC, "Sketch2"), sketch_rows(SEC, "Sketch3"), sketch_rows(SEC, "3DSketch1")
+# primary, per half (+y side; Mirror1 makes the -y side)
+_kink = [a for a in pri["arcs"] if not a["construction"]][0]
+_straight = [l for l in pri["lines"] if abs(l["p1_B"][1]) < 1e-6 or abs(l["p0_B"][1]) < 1e-6][0]
+_span = max(pri["lines"], key=lambda l: l["length"])
+_span_cam_end = max((_span["p0_B"], _span["p1_B"]), key=lambda q: q[0])
+_span_nut_end = min((_span["p0_B"], _span["p1_B"]), key=lambda q: q[0])
+_wrap = [sp for sp in pri["spline_end_points"] if min(math.dist(sp["p0_B"], _span_cam_end), math.dist(sp["p1_B"], _span_cam_end)) < 1e-2][0]
+_wrap_len = [g["length"] for g in pri["spline_lengths"] if not g["construction"] and g["length"] >= _wrap["chord"]]
+if len(_wrap_len) != 1:
+    FAILS.append(f"primary cam-wrap spline not unique: chord {_wrap['chord']}, candidates {_wrap_len}")
+_wrap_len = _wrap_len[0]
+_solid_spl = sorted(g["length"] for g in pri["spline_lengths"] if not g["construction"])
+_legs = [l for l in pri["lines"] if not l["construction"] and abs(l["length"] - 10.1192) < 2e-3]
+_fork = [q for q in (_legs[0]["p0_B"], _legs[0]["p1_B"]) if any(math.dist(q, w) < 1e-3 for w in (_legs[1]["p0_B"], _legs[1]["p1_B"]))][0]
+_tail = [l for l in pri["lines"] if not l["construction"] and l is not _span and l is not _straight and l not in _legs][0]
+_ho = HO_STR["LoadPrimaryString^PX2-1"]["Sketch2"]
+_ho_arc = [e for e in _ho if e[0] == "A"][0]
+_ho_span = max((e for e in _ho if e[0] == "L"), key=lambda e: math.dist(e[1], e[2]))
+_ho_straight = [e for e in _ho if e[0] == "L" and abs(e[2][1]) < 1e-6][0]
+_ho_spl = [e[2] for e in _ho if e[0] == "type"]
+_ho_sweep = abs(math.atan2(_ho_arc[1][1] - _ho_arc[3][1], _ho_arc[1][0] - _ho_arc[3][0]) - math.atan2(_ho_arc[2][1] - _ho_arc[3][1], _ho_arc[2][0] - _ho_arc[3][0]))
+_ho_parts = {"straight": round(math.dist(_ho_straight[1], _ho_straight[2]), 3), "pin_arc": round(_ho_sweep * _ho_arc[4], 3),
+             "span": round(math.dist(_ho_span[1][:2], _ho_span[2][:2]), 3), "cam_spline": max(_ho_spl)}
+_now_parts = {"straight": _straight["length"], "pin_arc": _kink["length"], "span": _span["length"], "cam_spline": round(_wrap_len, 4)}
+_half_now = round(sum(_now_parts.values()), 3)
+_half_ho = round(sum(_ho_parts.values()), 3)
+_to_fork = round(_half_now + min(_solid_spl) + _tail["length"], 3)
+_loop = round(2 * _legs[0]["length"] + max(x for x in _solid_spl if x != _wrap_len), 3)
+_knobs = {}
+for _k, _v in MISC["cable_knobs"].items():
+    _c = [c for c in _v["cylinders"] if abs(c["rayon"] - 0.0075) < 1e-6][0]
+    _knobs[_k.split("/")[-1]] = {"axis_B_xy": [round(_c["origine"][0], 4), round(_c["origine"][1], 4)], "r": round(_c["rayon"] * 1000, 4),
+                                 "z_range_B": [round(_v["box_world_mm"][2], 4), round(_v["box_world_mm"][5], 4)],
+                                 "source": "cylindrical face R 7.5 of the component (axis along z)"}
+_post = [a for a in sec3["arcs"] if not a["construction"]][0]
+_J = sec3d["lines"][0]["p0_B"] if sec3d["lines"][0]["p0_B"][0] < sec3d["lines"][0]["p1_B"][0] else sec3d["lines"][0]["p1_B"]
+_camend = sec3d["lines"][0]["p1_B"] if _J == sec3d["lines"][0]["p0_B"] else sec3d["lines"][0]["p0_B"]
+_ho_sec = HO_STR["LoadSecondarySpring^PX2-1"]
+_ho_sec_pts = [q[:2] for sk in _ho_sec.values() for e in sk if e[0] in ("L", "A") for q in e[1:4] if isinstance(q, list)]
+_now_sec_pts = [q[:2] for row in (sec2, sec3) for l in row["lines"] for q in (l["p0_B"], l["p1_B"])] + \
+               [q[:2] for a in sec3["arcs"] for q in (a["p0_B"], a["p1_B"], a["c_B"])]
+_sec_dev = max(min(math.dist(q, w) for w in _now_sec_pts) for q in _ho_sec_pts)
+_k1 = _knobs["CableKnob-1"]; _k2 = _knobs["CableKnob-2"]
+
 strings = {
-    "provenance": "CAD: in-context string bodies (Ø3 sweep). Lengths derived as volume / (pi 1.5^2) and as lateral area / (2 pi 1.5); the two bound the centreline length (the sweep ends are not planar caps)",
+    "provenance": "CAD: sketch lines, arcs and spline lengths of the in-context Load string parts (ISketch.GetLines2 / GetArcs2 / GetSketchSegments, raw_string_sketches_v2.json), mapped to B with the component transform (B = (-y, x, z) of the part). Cable posts from the CableKnob cylinders. Sums are derived and say which segments they contain",
+    "correction": "the first issue (commit 6c13c72) said the sketch segments could not be read and gave body volume / area figures as bounds of the string length. Both were wrong: the sketches read as plain numbers, and the body figures bound nothing (audit CAD-02.1 findings 2 and 3). The 460.0..461.3 and 288.0..289.3 mm figures must not be used as string lengths.",
     "Load": {
-        "primary": {"bodies": string_rows(STRB["LoadPrimaryString^PX2-1"]["bodies"]),
-                    "box_B": box_B_from_part(STRB["LoadPrimaryString^PX2-1"]["bodies"][0]["box_part_mm"])},
-        "secondary": {"bodies": string_rows(STRB["LoadSecondaryString^PX2-1"]["bodies"]),
-                      "box_B": [box_B_from_part(b["box_part_mm"]) for b in STRB["LoadSecondaryString^PX2-1"]["bodies"]]},
+        "primary": {
+            "what": "one string across both cams; the sketch is the +y half, feature Mirror1 makes the -y half. z of the centreline %.4f" % _kink["c_B"][2],
+            "sketch": {"Sketch2": pri},
+            "path_per_half": [
+                {"part": "straight from the centreline to the kink arc", "from_B": _straight["p1_B"] if abs(_straight["p1_B"][1]) < 1e-6 else _straight["p0_B"],
+                 "length": _straight["length"]},
+                {"part": "kink arc at the nut (the handoff's 'hook pin')", "c_B": _kink["c_B"], "r": _kink["r"], "sweep_deg": _kink["sweep_deg"], "length": _kink["length"]},
+                {"part": "span to the cam", "from_B": _span_nut_end, "to_B": _span_cam_end, "length": _span["length"]},
+                {"part": "wrap on the cam (spline on a LeftCam edge)", "from_B": _span_cam_end, "chord": _wrap["chord"], "length": round(_wrap_len, 4)},
+                {"part": "second spline on the cam, then a straight tail to the fork", "lengths": [min(_solid_spl), _tail["length"]]},
+                {"part": "end loop: two straight legs from the fork and a closing spline", "fork_B": _fork, "lengths": [_legs[0]["length"], _legs[1]["length"], max(x for x in _solid_spl if x != _wrap_len)]},
+            ],
+            "length_mm": {
+                "handoff_convention_per_half": {"value": _half_now, "contains": "straight + kink arc + span + cam wrap spline", "parts": _now_parts},
+                "to_the_fork_per_half": {"value": _to_fork, "contains": "the above + second cam spline + tail"},
+                "end_loop": {"value": _loop, "contains": "two legs + closing spline"},
+                "all_solid_segments_per_half": {"value": pri["solid_total_mm"], "contains": "every non-construction segment of Sketch2"},
+                "provenance": "derived: sums of CAD sketch segment lengths",
+            },
+            "vs_handoff_2026-11-29": {
+                "handoff_read": {"file": "Handoff_2026-11-29/data/cad_temp/px2_strings_load.json (copied to the raw folder)", "parts": _ho_parts, "half": _half_ho,
+                                 "kink_arc_centre_B": _ho_arc[3], "z": _ho_arc[3][2], "HANDOFF_3.1_value": 166.50},
+                "today": {"parts": _now_parts, "half": _half_now, "kink_arc_centre_B": _kink["c_B"]},
+                "difference_per_half_mm": round(_half_now - _half_ho, 3),
+                "what_changed": "the kink arc centre moved from y %.3f to y %.4f (x unchanged at %.3f), so the straight is %.3f shorter, the span %.3f longer and the cam wrap %.3f shorter. The cam-end tail and loop are unchanged. z dropped %.3f (the Load cam z error, see cam_and_string_z)."
+                                % (_ho_arc[3][1], _kink["c_B"][1], _kink["c_B"][0], _ho_parts["straight"] - _now_parts["straight"],
+                                   _now_parts["span"] - _ho_parts["span"], _ho_parts["cam_spline"] - _now_parts["cam_spline"], _ho_arc[3][2] - _kink["c_B"][2]),
+                "why": "not established. Sketch2 has three driving dimensions (D1 12.0, D3 1.5, D4 1.5) and none of them is 3.5236 or 5.352. Its external references are in-context: LeftCam edges (plane and splines), the PX2 Right Plane (line) and a vertex of A. Slider/NutV2 (point). The kink is therefore positioned by relations, one of them to the nut, and the nut is free to turn in the CAD. No NutV2 vertex coincides in (x, y) with a sketch point within 0.01 mm (raw_nut_vertices_v2.json), so which relation carries the 3.5236 was not found.",
+                "consequence": "the Load primary string in the CAD is %.2f mm shorter per half than the 166.50 every draw-force number was built on (draw_force geom.py PIN_Y = CROSS = 5.352). No force was recomputed here. Until STR decides, 166.50 is the draw-force input (simulated chain) and %.3f is what the CAD holds today." % (_half_ho - _half_now, _half_now),
+            },
+            "positioned_by": {"dimensions": [d[:2] for d in SDIM[PRI]["dimensions"] if d[2] == "ProfileFeature"],
+                              "external_references": [{"feature": e["fonction"], "type": e["type"].strip(), "entity": e["entite"], "status": e["statut"]} for e in SDIM[PRI]["external_refs"]],
+                              "status_key": "3 in-context, 0 broken"},
+            "bodies": body_rows(STRB[PRI]["bodies"]),
+            "bodies_note": "raw body figures only. Volume / section and area / perimeter are NOT centreline lengths and do not bound one; they cover both halves and the end loops.",
+            "box_B": box_B_from_part(STRB[PRI]["bodies"][0]["box_part_mm"]),
+        },
+        "secondary": {
+            "what": "one cable per side; the sketches are the +y side, feature Mirror2 makes the -y side",
+            "sketch": {"Sketch3 (post loop, z %.1f)" % _post["c_B"][2]: sec3, "3DSketch1 (run to the cam)": sec3d, "Sketch2 (cam plane, z %.4f)" % sec2["lines"][0]["p0_B"][2]: sec2},
+            "path_per_side": [
+                {"part": "loop round the cable post", "c_B": _post["c_B"], "r": _post["r"], "sweep_deg": _post["sweep_deg"], "length": _post["length"]},
+                {"part": "two straight legs from the loop to the junction", "junction_B": _J, "lengths": [l["length"] for l in sec3["lines"]]},
+                {"part": "straight run from the junction to the cam end (3D line, z rises %.4f)" % (_camend[2] - _J[2]), "from_B": _J, "to_B": _camend, "length": sec3d["lines"][0]["length"]},
+                {"part": "on the cam: solid lines and splines of Sketch2", "line_lengths": [l["length"] for l in sec2["lines"] if not l["construction"]],
+                 "spline_lengths": [g["length"] for g in sec2["spline_lengths"] if not g["construction"]]},
+            ],
+            "length_mm": {
+                "post_centre_to_cam_end_line": {"value": [l["length"] for l in sec2["lines"] if l["construction"] and l["length"] > 100][0],
+                                                "contains": "construction line of Sketch2 from the cam end point to the post centre (the handoff's 'string line through the post centre')"},
+                "all_solid_segments_per_side": {"value": round(sec2["solid_total_mm"] + sec3["solid_total_mm"] + sec3d["solid_total_mm"], 4),
+                                                "contains": "every non-construction segment of Sketch2, Sketch3 and 3DSketch1"},
+                "handoff_convention_per_side": {"value": None, "reason": "HANDOFF 3.1 gives 165.02 'in the model's own convention (constant parts dropped)' without listing the segments, and several different subsets of today's segments sum to 165.0 +- 0.03, so the convention cannot be recovered from the number. What can be said: every line, arc and spline length of the secondary read on 2026-11-29 is unchanged today (largest plan deviation %.4f mm), so 165.02 still stands for this CAD in whatever convention it was taken." % _sec_dev},
+                "provenance": "derived: sums of CAD sketch segment lengths",
+            },
+            "positioned_by": {"dimensions": [d[:2] for d in SDIM[SEC]["dimensions"] if d[2] == "ProfileFeature"],
+                              "external_references": [{"feature": e["fonction"], "type": e["type"].strip(), "entity": e["entite"], "status": e["statut"]} for e in SDIM[SEC]["external_refs"]],
+                              "status_key": "3 in-context, 0 broken",
+                              "note": "Plane2 (the post-loop sketch plane) has BROKEN references to the CableKnob and Tensioner faces: the loop no longer follows the knob if the knob moves."},
+            "bodies": body_rows(STRB[SEC]["bodies"]),
+            "bodies_note": "raw body figures only, not string lengths",
+            "box_B": [box_B_from_part(b["box_part_mm"]) for b in STRB[SEC]["bodies"]],
+        },
     },
     "Preload_in_B": {
-        "primary": {"bodies": string_rows(PREB["PreloadPrimaryString^PX2-1"]["bodies"]),
+        "note": "Preload string sketches were not read (the Preload parts are suppressed in the saved Load configuration, and the configuration was not switched in the rework session). Only body figures and z bands from the first session's Preload solve are given; they are not string lengths.",
+        "primary": {"bodies": body_rows(PREB["PreloadPrimaryString^PX2-1"]["bodies"]),
                     "z": r4([PREB["PreloadPrimaryString^PX2-1"]["box_world_mm"][2], PREB["PreloadPrimaryString^PX2-1"]["box_world_mm"][5]])},
-        "secondary": {"bodies": string_rows(PREB["PreloadSecondaryString^PX2-1"]["bodies"]),
+        "secondary": {"bodies": body_rows(PREB["PreloadSecondaryString^PX2-1"]["bodies"]),
                       "z": r4([PREB["PreloadSecondaryString^PX2-1"]["box_world_mm"][2], PREB["PreloadSecondaryString^PX2-1"]["box_world_mm"][5]])},
     },
     "anchors": {
-        "string_at_nut_Load_B_x": round(-STRB["LoadPrimaryString^PX2-1"]["bodies"][0]["box_part_mm"][4] + 1.5, 3),
-        "secondary_string_rear_end_Load_B_x": round(-STRB["LoadSecondaryString^PX2-1"]["bodies"][0]["box_part_mm"][4] + 1.5, 3),
-        "status": "partial",
-        "note": "the anchor points are defined in the in-context string sketches (LoadPrimaryString Sketch2, LoadSecondaryString Sketch2/Sketch3/3DSketch1). Their segments could not be read through this API binding (ISketchLine cast: 'Member not found'); only segment lengths and the 3D sketch line were read. Extents above are the body boxes (string centre = box edge -/+ 1.5). The cable posts are in 2026-11-30_trigger_zone_envelope.json.",
-        "secondary_3DSketch1_line_B": {"p0": [-175.1242, 32.7136, 20.0], "p1": [-79.589, 69.5503, 21.1689],
-                                       "source": "LoadSecondaryString 3DSketch1 (part coords mapped with world = (-y, x, z))"},
+        "status": "read",
+        "provenance": "CAD (Load configuration as saved, stow pose)",
+        "primary": {
+            "on_centreline_at_nut_B": _straight["p1_B"] if abs(_straight["p1_B"][1]) < 1e-6 else _straight["p0_B"],
+            "kink_arc": {"c_B": _kink["c_B"], "r": _kink["r"], "mirror": "same at -y", "source": "LoadPrimaryString Sketch2 arc; D3/D4@Sketch2 = 1.5"},
+            "leaves_kink_at_B": _span_nut_end, "meets_cam_at_B": _span_cam_end,
+            "cam_end_fork_B": _fork,
+            "cam_end_note": "past the fork the string closes in a loop (two legs of %.4f and a %.4f spline): the end loop on the cam. The cam-side geometry follows LeftCam edges in context." % (_legs[0]["length"], max(x for x in _solid_spl if x != _wrap_len)),
+        },
+        "secondary": {
+            "post_loop": {"c_B": _post["c_B"], "r": _post["r"], "source": "LoadSecondaryString Sketch3 arc (centreline of the cable)"},
+            "cable_posts": _knobs,
+            "junction_B": _J, "cam_end_B": _camend,
+            "notes": [
+                "the loop centre is on the CableKnob-1 axis to %.4f mm in (x, y)" % math.dist(_post["c_B"][:2], _k1["axis_B_xy"]),
+                "the -y cable is a mirror of the +y one about y 0, so its loop centre is at y %.4f while CableKnob-2 is at y %.4f: %.4f mm apart. This is the A. Handles 0.05 mm offset (midarm_and_handles_offsets) seen twice."
+                % (-_post["c_B"][1], _k2["axis_B_xy"][1], abs(-_post["c_B"][1] - _k2["axis_B_xy"][1])),
+                "the cable centreline radius (%.1f) equals the knob cylinder radius (%.1f) and the cable z (%.1f) lies inside the knob (z %.1f..%.1f): as drawn, half the O3 cable section is inside the R 7.5 cylinder. Whether the knob has a groove there was not read (only its cylinders were)."
+                % (_post["r"], _k1["r"], _post["c_B"][2], _k1["z_range_B"][0], _k1["z_range_B"][1]),
+            ],
+        },
+        "string_at_nut_Load_B_x": round(-STRB[PRI]["bodies"][0]["box_part_mm"][4] + 1.5, 3),
+        "secondary_string_rear_end_Load_B_x": round(-STRB[SEC]["bodies"][0]["box_part_mm"][4] + 1.5, 3),
     },
 }
+CHECKS += [
+    check("primary_string_at_nut_sketch_vs_body", abs(strings["anchors"]["primary"]["on_centreline_at_nut_B"][0] - strings["anchors"]["string_at_nut_Load_B_x"]) < 2e-3,
+          f'{strings["anchors"]["primary"]["on_centreline_at_nut_B"]} vs {strings["anchors"]["string_at_nut_Load_B_x"]}'),
+    check("primary_half_handoff_file_reproduces_166.50", abs(_half_ho - 166.50) < 0.01, str(_half_ho)),
+    check("primary_solid_total_is_path_plus_loop", abs(pri["solid_total_mm"] - (_to_fork + _loop)) < 5e-3, f'{pri["solid_total_mm"]} vs {_to_fork} + {_loop}'),
+    check("secondary_loop_on_CableKnob1_axis", math.dist(_post["c_B"][:2], _k1["axis_B_xy"]) < 1e-3 and abs(_post["r"] - 7.5) < 1e-3, f'{_post["c_B"]} {_k1}'),
+    check("secondary_unchanged_in_plan_vs_handoff_read", _sec_dev < 2e-3, f"{_sec_dev:.5f}"),
+    check("secondary_run_joins_loop_legs", all(min(math.dist(_J, l["p0_B"]), math.dist(_J, l["p1_B"])) < 1e-3 for l in sec3["lines"]), str(_J)),
+]
 cam_load_T = TR["components"]["A. Cam-1/LeftCam-1"]["Load"]["T_mm"]
 cam_pre_T = [x * 1000 for x in PRE["T"]["A. Cam-1/LeftCam-1"][9:12]]
 cam_z = {
@@ -868,7 +1055,8 @@ bush_h = max(c[1] for c in ycyl("A. Slider-1/2x1 Oblong Slider Trimmed-1", 4.1))
 full_draw = {
     "definition": f"crank angle alpha = {ALPHA_FD} deg (CAD_CHANGES_2026-11-29 sec. 1 full draw)",
     "method": "kinematic placement from CAD geometry, NOT a SolidWorks solve: lever turned about its pivot to alpha; rear pin placed on z 6 by closure with R = D6 and L = D14; midarm placed by its two pins; carriage upright (both pins on the straight slots, pitch from the CAD pins); front-pin sliders turned to lie along x; rear-pin sliders translated; closer bushings translated only (A. Slider Parallel14 keeps them square to the body). Other groups keep their Load transform.",
-    "why_not_solved_in_SolidWorks": "the Load mates do not drive the linkage to an angle: the lever has no angle mate, the carriage is on path mates with a limit distance, and the midarm-to-carriage concentrics Concentric4/5 are suppressed in Load (Concentric24 midarm_M to the rear-pin dowel is the only joint). Reaching the pose in SolidWorks needs a temporary angle or distance mate on the lever (a mate edit). Placing transforms in memory on subassembly children was not attempted in this session after a SolidWorks hang.",
+    "why_not_solved_in_SolidWorks": "two things were tried or weighed. (1) A drag in memory (IDragOperator on the read-only assembly, rework session 2026-12-01): tried and it does not move the mechanism. With PlateArm-1, ArmSpacer-1 or PlateSliderV3-4 added to the operator (children of the flexible subassemblies A. Arm and A. Slider), BeginDrag and Drag return True for translation steps of 2 to 4 mm in modes 0 and 2, and no transform changes. With the subassembly component A. Arm-1 itself, three steps of 4.2 mm moved the carriage by 0.0026 mm in total. The document was closed without saving afterwards. (2) A temporary angle or distance mate on the lever would drive it, but that is a mate edit, which this read-only task does not make. The Load mates themselves do not drive the linkage to an angle: the lever has no angle mate, the carriage is on path mates with a limit distance (0..165.34 mm), and Concentric24 (midarm_M to the rear-pin dowel) is the only midarm-carriage joint.",
+    "what_is_needed": "one of: (a) a CAD task allowed to add a temporary mate in memory (lever angle 133.6 deg, or rear pin distance 2.725 mm on RearPin_TravelLimit), read the transforms and run the interference check, then close without saving; (b) the operator drags the lever to full draw in the SolidWorks window and leaves it unsaved for a CAD session to read. Filed as a GUI request and a request to SUP.",
     "pins_B": {"crank_pin": r4(C1), "rear_pin": r4(S1), "front_pin": r4(F1), "closer_rod": r4(K1)},
     "rear_pin_x_vs_handoff": {"handoff": -180.8, "here": round(S1[0], 4)},
     "group_rotation_deg": {g: round(math.degrees(math.atan2(q[0][2], q[0][0])), 4) for g, (q, _) in moves.items()},
@@ -877,6 +1065,25 @@ full_draw = {
     "convention": "p_B = p_part . R + T (row vector), as CAD-01 transforms.json",
     "provenance": "derived from CAD geometry (no SolidWorks solve)",
 }
+
+# ------------------------------------------------------------------ saved Load pose vs CAD-00
+_c00 = CAD00["load_saved_pose"]["components"]
+_n = 0
+_dR = _dT = 0.0
+_missing = []
+for _name, _v in POSP["positions_Load"].items():
+    if _v["suppression"] != 2 or _v["T"] is None:
+        continue
+    if _name not in _c00:
+        _missing.append(_name)
+        continue
+    _n += 1
+    _dR = max(_dR, max(abs(a - b) for a, b in zip(_v["T"][:9], _c00[_name]["R_rowvec"])))
+    _dT = max(_dT, max(abs(a * 1000 - b) for a, b in zip(_v["T"][9:12], _c00[_name]["T_mm"])))
+load_pose_check = {"resolved_components_compared": _n, "max_abs_dR": float(f"{_dR:.2e}"), "max_abs_dT_mm": float(f"{_dT:.2e}"),
+                   "not_in_CAD00": _missing, "source": "raw_positions_paths_v2.json (rework read) against data/cad_snapshots/2026-11-30_CAD-00_positions.json",
+                   "note": "the CAD-00 file is rounded to 5 decimals of a millimetre, which sets the floor of dT"}
+CHECKS.append(check("load_pose_identical_to_CAD00", _n >= 200 and not _missing and _dR < 1e-6 and _dT < 1e-4, f"{_n} components, dR {_dR:.1e}, dT {_dT:.1e} mm"))
 
 # ------------------------------------------------------------------ assemble
 snap = {
@@ -889,8 +1096,8 @@ snap = {
     },
     "source": {
         "assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM (file time 2026-11-30 07:04, unchanged since CAD-00)",
-        "opened": "read-only (OpenDoc6 options Silent|ReadOnly), configuration Load as saved; Preload shown once for the mate states and cam/string z, then CloseAllDocuments(True) and reopened; nothing saved",
-        "load_pose_vs_CAD00": "202 resolved components, max |dR|,|dT| 5e-6 (identical)",
+        "opened": "read-only (OpenDoc6 options Silent|ReadOnly), configuration Load as saved; Preload shown once in the first session for the mate states and cam/string z, then CloseAllDocuments(True) and reopened; rework session: four read-only opens, each closed with CloseAllDocuments(True); nothing saved. PX2.SLDASM file time 1796018673.264 (2026-11-30 07:04:33) before and after",
+        "load_pose_vs_CAD00": load_pose_check,
         "backup_zip": "OneDrive\\PX2\\_backups\\PX2_backup_2026-12-01_CAD-02_SW.zip (157 files, testzip None, sha256 0c6b1d17ae6df78a904ef1d8fa003780ee10b492fc0d9ba4b3b919f8baa5543e)",
         "raw": "data/cad_exports/2026-12-01_CAD-02_raw/",
         "builder": "data/cad_exports/tools/build_cad02.py",
