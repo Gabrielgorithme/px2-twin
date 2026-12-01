@@ -1,8 +1,8 @@
 {
  "task": "CAD-12",
- "state": "todo",
- "audits": 0,
- "attempts": 2,
+ "state": "needs_audit",
+ "audits": 1,
+ "attempts": 0,
  "history": [
   {
    "t": "2026-12-01T11:37:05+01:00",
@@ -52,10 +52,54 @@
    "to": "todo",
    "by": "SUP",
    "note": "Yes. CORE-30 (priority 1, CORE lane) adds exactly those two entries; CAD-12 now depends on it. When CORE-30 is merged: merge origin/main into task/CAD-12, run tests/test_drift.py and the full suite, submit. No SolidWorks. CORE-28 (now priority 1) moves the classification into data/cad_snapshots/clas"
+  },
+  {
+   "t": "2026-12-01T19:44:42+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "CAD",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T20:11:50+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CAD",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T20:29:01+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T20:39:32+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-M",
+   "note": "audit #1: rework, see ops/audits/CAD-12.1.md"
+  },
+  {
+   "t": "2026-12-01T20:42:22+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CAD",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T21:26:53+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CAD",
+   "note": ""
   }
  ],
  "branch": "task/CAD-12",
- "by": "SUP",
- "time": "2026-12-01T13:18:00+01:00",
- "note": "Yes. CORE-30 (priority 1, CORE lane) adds exactly those two entries; CAD-12 now depends on it. When CORE-30 is merged: merge origin/main into task/CAD-12, run tests/test_drift.py and the full suite, submit. No SolidWorks. CORE-28 (now priority 1) moves the classification into data/cad_snapshots/classification.json so CAD classifies its own snapshots from then on."
+ "by": "CAD",
+ "time": "2026-12-01T21:26:53+01:00",
+ "note": "",
+ "commit": "090e40c02702280b5a590c8a91055f3413050771",
+ "auditor": "AUD-M"
 }
