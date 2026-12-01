@@ -1,11 +1,17 @@
-# Cam redesign proposal: geometry in the twin (STR-14, rework 2)
+# Cam redesign proposal: geometry in the twin (STR-14, rework 3)
 
-2026-12-01, WINDER. **This is a proposal.** The frozen cam stays the baseline until Gabriel accepts it (North Star §3). No preset, snapshot or baseline is edited. Step 2, the CAD attempt, belongs to a later CAD task. Earlier versions: `_archive/cam_proposal_submission1_0523798.md`, `_archive/cam_proposal_rework1_2851367.md`. Audits STR-14.1 and STR-14.2 are answered in `ops/reports/STR-14.md`.
+2026-12-01, WINDER. **This is a proposal.** The frozen cam stays the baseline until Gabriel accepts it (North Star §3). No preset, snapshot or baseline is edited. Step 2, the CAD attempt, belongs to a later CAD task. Earlier versions: `_archive/cam_proposal_submission1_0523798.md`, `_archive/cam_proposal_rework1_2851367.md`, `_archive/cam_proposal_rework2_bc2acb5.md`. Audits STR-14.1, STR-14.2 and STR-14.3 are answered in `ops/reports/STR-14.md`.
 
-**What changed in rework 2 (audit STR-14.2):**
-- The cable anchor is placed on the real part. Today's Cut-Revolve2 boss is kept unchanged and is the anchor.
-- A (R17) and C (R13) are rejected, because they run into that boss. The variants are now **D (R11), the pick**, and **E (R12)**.
-- The H2 boss (Cut-Revolve1) has to go in every variant (§3).
+**What changed in rework 3 (audit STR-14.3, SUP 20:20):**
+- **H2 is the post of the primary string's end eye.** CAD-02's string read shows it (`strings.Load.primary.sketch.Sketch2`): the eye's 6.450 construction line ends 0.0004 mm from H2, and its two 10.119 legs are tangent to the R6.45 pitch of Cut-Revolve1. Rework 2 had called H2's purpose unknown and assumed it removed. That was wrong, and it left D and E with no primary termination.
+- H2 cannot stay where it is: its support at the cable layer is in the free cable's path (§3). So **the post moves**: the same boss, hole and eye go to a new point. For D that point is (13.4618, 10.5778), on a lug of the cable disc that the free cable never reaches (§3, "The primary's end-eye post").
+- The cord still leaves the dead end's R10 groove, as it does today. It leaves at −5.15° instead of −19.8° and runs a 22.12 mm tail instead of 7.18. The primary is 17.50 mm longer to the eye's throat. Nothing in the solve changes: every force, energy and position row is bit-identical to rework 2.
+- The "dead end to the axle hub" is not used, as on today's part. The wording that said the cord runs there is corrected.
+- Request `CAD-1796146663` is closed by SUP; CAD-02's snapshot answers it (H1 = cable eye post, H2 = primary eye post).
+
+Rework 2 (audit STR-14.2) is unchanged:
+- The cable anchor is today's Cut-Revolve2 boss (H1), unchanged.
+- A (R17) and C (R13) are rejected. The variants are **D (R11), the pick**, and **E (R12)**.
 - 30 mm limbs are labelled outside Gabriel's allowance.
 
 Provenance:
@@ -14,13 +20,14 @@ Provenance:
   - E 35 GPa (30–40). Forces, energies and hand force scale exactly with E·I.
   - The grip at R 216.77 on the ArmSpacer, and μ 0.2.
   - The 120° rotation limit and the 65 % bolt efficiency.
-  - Margins: brace 10 N, catch 1.0 mm, wall 2.0 mm, eye-leg clearance 1.0 mm.
+  - Margins: brace 10 N, catch 1.0 mm, wall 2.0 mm, eye-leg clearance 1.0 mm, cord-to-part and cord-to-cord clearance 1.0 mm (`FREE_SPAN_CLEAR_MIN`). The lug edge is laid out for 1.5 mm and checked against 1.0.
+  - 6061-T6 for LeftCam (the CAD's assignment, not confirmed), yield 276 MPa, for the post's hand formulas.
   - The 2.1 mm slot needed by the Ø2 end mill.
 - The primary track is CAD-11's read (branch, unaudited). Its R8 hub was confirmed on the export mesh in rework 1.
 - The holes and bosses are read here on the export mesh `data/cad_exports/2026-11-30_v1/meshes/LeftCam__Default.stl`. The mesh sections were cut at z_part −4.0 to +4.0 with a scratch script, quoted in the report.
 - Nothing is measured.
 
-Data: `cam_proposal_metrics.json` holds every row, the widened rows, the geometry and anchor checks for A, C, D and E, and the catch sweep. Generator, about 4.5 min on 4 processes:
+Data: `cam_proposal_metrics.json` holds every row, the widened rows, the geometry and anchor checks for A, C, D and E (with the primary post: `geometry.<case>.primary.end_eye_post`), and the catch sweep. Generator, about 4.5 min on 4 processes:
 ```
 python -m px2_twin.sims.string_opt.cam_variants report --procs 4
 ```
@@ -56,9 +63,10 @@ The limbs set the energy, at 0.43–0.46 of their uniform-bending capacity. The 
    - It needs +13.4 mm of stack per limb, **outside Gabriel's ~4.5 mm by 8.9 mm**.
 
 **Proposal: D, a one-track cam.**
-- Today's primary track and its dead end stay as they are.
+- Today's primary track and its dead-end groove stay as they are.
 - The cable track becomes an R11 circle on the axle.
-- The cable's end eye goes over **today's Cut-Revolve2 boss, unchanged**.
+- The cable's end eye goes over **today's Cut-Revolve2 boss (H1), unchanged**.
+- The primary's end eye stays today's eye on today's boss (Cut-Revolve1), but **the boss moves from H2 to (13.4618, 10.5778)**, on a lug of the R11 disc. The cord leaves R10 at −5.15° and runs a 22.12 mm tail.
 - E (R12) is the same cam with a 1 mm larger circle. It is the alternative.
 - A (R17) and C (R13) store more at 30 mm (15.97 and 15.61 J). But their discs run into the Cut-Revolve2 boss: A overlaps it by 2.18 mm, and C leaves a 1.82 mm slot, which a Ø2 end mill cannot cut. Their rows stay, marked rejected.
 
@@ -186,25 +194,29 @@ From the export mesh and CAD-11's feature read:
 
 | Feature | Where | Layer | How it is held |
 |---|---|---|---|
-| Primary lobe (R33, flat, R6, straight, R8 hub at H1) and the primary dead end (R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788)) | as CAD-11 | primary | the part |
+| Primary lobe (R33, flat, R6, straight, R8 hub at H1) and the primary dead-end groove (R10 about (0.4394, −22.5068) from −90° to 27.492°, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788)). Today's cord uses only the R10, to −19.8° (CAD-02) | as CAD-11 | primary | the part |
 | Cable lobe: R28, R5 corner, R8 corner about (12.8355, −11.4146), and the dead end past the fixed point (5.534, −14.684): line, R10, R7.5 axle hub, open end (−3.1519, 6.8056). Two pockets inside it, at (14.85, 6.79) and (7.85, 13.69) | cable side, −60° to +80° | cable | the part |
 | **H1 boss = Cut-Revolve2**: R8 outline, full-circle groove (bottom R6.5), Ø6.97 hole through the whole part | (−8.1149, 21.3320), 22.82 from the axle | cable | a separate piece at the cable layer's z (z_part −4.0 to −0.3); it joins the **primary lobe** at z_part 0. Open on the cable face |
-| **H2 boss = Cut-Revolve1**: R6.45 outline, full-circle groove (bottom R4.95), Ø6.97 hole through the whole part | (16.351, −7.859), 18.14 from the axle | primary | a separate piece at the primary layer's z (z_part +0.3 to +4.0); it stands on today's **cable lobe**. Open on the primary face |
+| **H2 boss = Cut-Revolve1**: R6.45 outline, full-circle groove (bottom R4.95), Ø6.97 hole through the whole part. **The post of the primary string's end eye** (CAD-02) | (16.351, −7.859), 18.14 from the axle | primary | a separate piece at the primary layer's z (z_part +0.3 to +4.0); it stands on today's **cable lobe**. Open on the primary face |
 
-The purpose of the two bosses and their holes is not in the export or in CAD-11's read. A request has been sent to CAD (`CAD-1796146663`).
+What the two bosses carry is in CAD-02's string read (`data/cad_snapshots/2026-12-01_asbuilt.json`, key `strings.Load`), mapped to the cam frame with LeftCam-1's Load transform. Test `test_cad02_primary_end_eye_is_on_h2_and_leaves_r10` checks it.
+- **H1 carries the cable's end eye.** In `secondary.sketch["Sketch2 (cam plane, z 21.1689)"]`, the 8.000 + 6.000 construction lines run from H1 to the eye's throat, and the legs wrap an R8 pitch.
+- **H2 carries the primary's end eye.** In `primary.sketch.Sketch2`:
+  - the cord leaves the R10 groove at (9.847, −25.899), at −19.8° about (0.4394, −22.5068);
+  - a 7.176 tail runs to the throat at (12.281, −19.148);
+  - the 5.550 + 6.450 construction lines end 0.0004 mm from H2;
+  - the two 10.119 legs are tangent to R6.45 (√(12.0² − 6.45²) = 10.119).
 
-A reading, not confirmed: each dead end's open end points at a pocket, which suggests the cords end in stopper knots there.
-- The primary's open end aims 1.15 mm from the pocket at (−19.52, 7.84).
-- The cable's open end aims 1.62 mm from the pocket at (7.85, 13.69).
+Neither cord follows its dead-end groove to the axle hub.
 
 ### What each variant does to them
 
 | | D and E |
 |---|---|
-| Primary layer | Track and dead end **unchanged**. |
+| Primary layer | Track and dead-end groove **unchanged**. The H2 boss goes and its copy stands at the new point. Nothing else on the primary layer changes. |
 | H1 boss and hole (Cut-Revolve2) | **Kept unchanged, and used as the cable anchor.** The boss hangs from the primary lobe, which does not change. Hole to groove-bottom wall: 3.01 mm, as today. |
-| H2 boss and hole (Cut-Revolve1) | **Assumed removed.** Its only support is today's cable lobe. The free cable of every concentric circle passes over H2's centre: within 0.002 mm for D and 0.023 mm for E (minimum over brace, draw and over-travel). So the lobe under it cannot stay. A support from the primary side is blocked: the gap from the boss to the primary axle hub is 3.9 mm, and the primary dead-end cord runs in it (its surface is 2.7 mm from the boss). Only the 0.6 mm web below the primary groove is left there. **If CAD says H2 carries a cord, it must move to where the free cable does not sweep. Until then, D and E are not ready on that point.** |
-| Cable layer | **Re-cut to two pieces:** (1) the disc of the circle, outline = pitch R, grooved 3.0 × 1.5 from the fixed point to the groove end and plain rim elsewhere; (2) the H1 boss as it is. Everything else on the cable layer goes: the R28 track, the R5 and R8 corners, today's cable dead end with its R7.5 axle-hub groove and open end, the lobe with its two pockets, and the material under H2. |
+| H2 boss and hole (Cut-Revolve1), the primary's eye post | **Moved, unchanged, with today's eye** (next subsection). It cannot stay at H2:<br>• its only support is today's cable lobe, and the free cable of every concentric circle passes over H2's centre (within 0.002 mm for D and 0.023 mm for E, minimum over brace, draw and over-travel);<br>• it cannot be held from the primary side, because the eye is slipped on from the primary face and closes round the post, so no material at the primary layer's z may join it;<br>• above it there is only the 0.6 mm face flange and the 0.4 mm gap to the ExtLimbClamp. |
+| Cable layer | **Re-cut to two pieces:**<br>(1) the disc of the circle (outline = pitch R; grooved 3.0 × 1.5 from the fixed point to the groove end, plain rim elsewhere), **with the primary post's pillar and lug**;<br>(2) the H1 boss as it is.<br>Everything else on the cable layer goes: the R28 track, the R5 and R8 corners, today's cable dead end with its R7.5 axle-hub groove and open end, the lobe with its two pockets, and the material under H2. |
 
 ### Anchor construction
 
@@ -225,10 +237,10 @@ The cord's end eye is slipped over the H1 boss from the cable face, into its ful
 | Air gap from the disc to the boss (≥ 2.1, Ø2 end mill) | **3.82** | 2.82 |
 | Wall from the bore R 5.983 [mesh R 4.967] to the groove | **3.52 [4.53]** | 4.52 [5.53] |
 | Free cable to the boss outline / to the eye (whole draw and over-travel) | **18.16 / 16.66** | 20.48 / 18.98 |
-| Free cable to H2's centre (minimum) | 0.002: **the H2 support goes** | 0.023: the H2 support goes |
+| Free cable to H2's centre (minimum) | 0.002: the H2 support goes, **the post moves** (next subsection) | 0.023: the post moves |
 | Cable layer outer radius from the axle (the boss; today's part overall: 33.56) | 30.82 | 30.82 |
 | Primary leaves (mm from its fixed point), margin to the groove end 108.264 | **88.03–95.39, 12.87, on CAD-11's R8 hub** | 87.08–94.12, 14.15, on the R8 hub |
-| Strings, pitch | **primary half 230.55 (164.81 + 65.74); cable from the post centre to the fixed point 160.87, to the boss centre 180.87** | primary half 227.07 (+62.27); cable 165.19, 184.61 |
+| Strings, pitch | **primary half 230.55 (164.81 + 65.74) to the fixed point, 267.48 to the eye's throat on the moved post; cable from the post centre to the fixed point 160.87, to the boss centre 180.87** | primary half 227.07 (+62.27), 264.55 to the throat; cable 165.19, 184.61 |
 | Full draw: axle B, φ; fixed point and boss centre in B | **(−65.081, 84.955), 174.581°; (−54.381, 82.405), (−59.017, 62.952)** | (−65.081, 84.988), 168.018°; (−54.025, 80.323), (−61.572, 62.436) |
 | Brace: axle B, φ | **(−70.500, 125.427), 278.720°** | (−70.908, 127.036), 268.577° |
 
@@ -240,6 +252,63 @@ The cable post stays at the CAD knob B(−188.187, 27.677). Cable lengths are me
 
 These are small. The primary lobe round H1, which carries it on, was not checked.
 
+### The primary's end-eye post (rework 3)
+
+**Construction.** Today's eye and boss are kept, and only their place changes.
+- The cord runs from the fixed point (0.439, −32.507) in the dead end's R10 groove, as today, and leaves it tangentially at angle α.
+- A straight tail runs to the eye's throat. The throat sits 12.0 from the post centre on the tail's line.
+- The legs (10.119) are tangent to the R6.45 pitch of the boss.
+- The post is a copy of Cut-Revolve1: R6.45 outline, full-circle groove 3.0 × 1.5 (bottom R4.95) at z_part 0.6–3.6, Ø6.97 hole. It is open on the primary face, so the eye goes on from there as today.
+- Under the boss a **pillar** (cylinder R6.45, the hole through it) runs through the cable layer, z_part −4.0 to +0.3. A **lug** of the same layer joins it to the disc:
+  - the lower edge is tangent to the disc at an angle that keeps the cord radius + 1.5 mm from the last free-cable leaving point (checked ≥ 1.0);
+  - a fillet R1.5 (≥ R1.05 for the Ø2 end mill) runs into the pillar;
+  - the upper edge is the common tangent of pillar and disc.
+
+**Placement.** `primary_post` searches α over the R10 groove and the post distance on a grid (1° / 0.5 mm, refined twice to 0.05° / 0.02 mm). It takes the point with the largest smallest margin over these checks, each over brace, the draw and the over-travel of the solved row:
+- the cord of the eye, legs and tail against today's primary lobe (export mesh at z_part 3.8, H2 taken out);
+- the eye, legs and tail against the primary's free string;
+- the pillar and lug against the free cable;
+- the lug against the H1 boss (≥ 2.1, end mill) and against H1's cable eye and lead;
+- the whole inside today's cam radius 33.56.
+
+The minimum is 1.0 mm of cord surface clearance, the doc's existing margin. The free spans are the solver's leaving points and directions, taken over 60 mm.
+
+| | **D (R11)** | E (R12) |
+|---|---|---|
+| Post centre (cam frame) | **(13.4618, 10.5778)**, 17.12 from the axle | (12.9393, 11.1682), 17.09 |
+| Post centre in B, full draw / brace | (−79.482, 75.696) / (−58.004, 113.724) | (−80.057, 76.749) / (−60.065, 113.823) |
+| Cord leaves R10 at (today −19.8°) | **−5.15°, at (10.3990, −23.4044)** | −4.20°, at (10.4125, −23.2392) |
+| Tail, leaving point → throat (today 7.176) | **22.12, throat (12.3846, −1.3737)** | 22.50, throat (12.0604, −0.7996) |
+| Eye legs' tangent points on R6.45 | (18.5677, 6.6367), (7.7335, 7.6132) | (18.1098, 7.3123), (7.2609, 8.1089) |
+| Lug lower edge (line) | (10.9865, −0.5444) → (11.1495, 2.7439), tangent to the disc at −2.84° (12.3° past the cable groove end) | (11.9927, 0.4194) → (11.8962, 3.1788), at 2.00° (12.9° past) |
+| Fillet R1.5 | centre (12.6476, 2.6696), 177.16° → 84.12° | centre (13.3953, 3.2313), −178.00° → −266.71° |
+| Pillar arc R6.45 (outer, CCW) | −95.88° → 112.75° about the post centre | −86.71° → 111.85° |
+| Lug upper edge (line) | (10.9678, 16.5262) → (−4.2532, 10.1444), meets the disc at 112.75° | (10.5387, 17.1548) → (−4.4662, 11.1379), at 111.85° |
+| Clearances, mm (min 1.0): eye / legs / tail to the primary lobe | 1.68 / **1.38** / 3.46 | 1.66 / 1.25 / 3.09 |
+| eye / legs + tail to the free primary | **1.37** / 9.81 | 4.71 / 14.01 |
+| pillar / lug to the free cable | **1.39 / 1.39** | 1.15 / 1.15 |
+| lug to H1's cable eye and lead | 1.52 | **1.14** |
+| Gaps, mm (min 2.1): pillar / lug to the H1 boss | 9.66 / 3.81 | 8.93 / 2.82 |
+| Smallest margin over its minimum | **0.37** | 0.14 |
+| Primary pitch length, fixed point → throat (today's eye: 19.43) | **36.93 (+17.50)**; → post centre 48.93 | 37.48 (+18.05); 49.48 |
+| Primary half, nut → throat / → post centre (30 mm row, Lp 230.554 / 227.075) | **267.48 / 279.48** | 264.55 / 276.55 |
+
+E's margins are thin (0.14 mm on its tightest clearance), which is one more reason D is the pick. Both meet every minimum.
+
+**Load on the post** (hand formulas, `assumed`, not FE). The tail does not move on the cam, so the pull on the post keeps one direction in the cam frame, along the tail toward R10. Its size is at most the primary tension; wrap friction on R10 is not counted.
+
+| | D | E |
+|---|---|---|
+| Primary tension, 30 mm E 35: full draw / rear stop (`simulated`) | 179.8 / 203.3 N | 192.2 / 220.2 N |
+| Largest: widened to the hand cap, E 40, rear stop (`simulated`) | **301.9 N** | 319.0 N |
+| Boss, groove-bottom annulus R4.95 / r3.487 as a cantilever, arm 1.8 mm: bending / shear | 7.6 / 15.6 MPa | 8.0 / 16.5 MPa |
+| Lug, narrowest section between its edges (4.3 thick, clear of the hole by 1.70 / 0.43 mm): width, arm, stress | 12.78 mm, 4.62 mm, 17.4 MPa | 13.48 mm, 3.39 mm, 13.8 MPa |
+| Against 6061-T6 yield 276 MPa (`assumed`) | under 7 % | under 7 % |
+
+Today's H2 carries the same boss on today's lobe. At today's build, on the hooks at E 35 (STR-11, `simulated`), it takes a primary tension of 301.8 N at full draw and 311.9 N at the rear stop. That is about what the moved post takes at its worst (301.9 N for D).
+
+**For STR-03 (strings).** Gabriel's primary half becomes 17.50 mm longer to the eye's throat than today's tail would make it (D), because the tail is longer. The eye itself is today's. The twin's Lp, to the fixed point, is unchanged by the move.
+
 **What CAD-11's groove read constrains** (branch `task/CAD-11`, unaudited):
 - **Section**: 3.0 × 1.5 with a Fillet R1.49, so the pitch curve is the outline. Kept for the circle.
 - **The primary groove ends at 108.264 mm.** D's string leaves on the R8 hub between 88.0 and 95.4 mm, which is 12.9 mm inside that end. The hub groove is confirmed on the mesh (bottom 6.517, flange 8.000).
@@ -247,11 +316,12 @@ These are small. The primary lobe round H1, which carries it on, was not checked
 - **The other grooves**: Cut-Revolve1 and Cut-Revolve2 (the table above).
 
 **For the CAD attempt:**
-1. Re-cut the cable layer to the R11 disc. Keep the H1 boss as it is.
+1. Re-cut the cable layer to the R11 disc, with the pillar and lug of the primary post (lines and arcs above). Keep the H1 boss as it is.
 2. Groove the arc from the fixed point to the groove end.
-3. Remove the H2 boss and its support, unless CAD's answer on H2 says otherwise.
+3. Move Cut-Revolve1 (boss, groove and Ø6.97 hole) from H2 (16.351, −7.859) to (13.4618, 10.5778). Remove the old boss with the cable lobe under it.
+4. Re-draw the primary string's end in the Load sketch: leave R10 at −5.15°, tail 22.12 to the throat, today's eye.
 
-The primary track is not touched.
+The primary track and its dead-end groove are not touched.
 
 ## 4. Rules used
 
@@ -267,7 +337,8 @@ The primary track is not touched.
 - ≥ 3 mm of cable wrapped on the circle at brace, counted from the fixed point set by the boss;
 - a wall ≥ 2.0 mm from the bore to the groove;
 - an eye throat position exists that keeps the legs 1.0 mm off the disc;
-- the free cable ≥ 1.0 mm from the eye.
+- the free cable ≥ 1.0 mm from the eye;
+- (rework 3) the primary's end-eye post is placed with every clearance in §3 ("The primary's end-eye post") at or above its minimum, and the lug's lower edge starts past the cable groove's end. A and C fail this too: A has 0.34 mm of legs to the primary lobe and C has 0.75 mm of pillar to the free cable, both against 1.0.
 
 **Catch sweep with the frozen stow plate.** The plate (`plate_outer_C`) was swept along the handoff's `stow_path_frozen_design.csv`.
 
@@ -297,14 +368,17 @@ The primary track is not touched.
 
 - **Cable tension rises.** At full draw, E 35, 30 mm: D 502 N and E 484 N, against 356 N for today's build. Widened D reaches 651 N at E 35 and 745 N at E 40. The cable, the H1 boss and the CableKnob post on the Tensioner carry it, and so does the limb tip.
 - **The load on the nut falls.** D latches 331 N at 30 mm, against 507 N for today's build.
-- **The H2 boss.** If it holds a cord today, a cable circle cannot be a plain circle at that spot. That would be a new constraint on any cam whose free cable sweeps the lower right of the cam.
+- **The H2 boss is the primary's eye post** (CAD-02). Any cable law whose free cable sweeps the lower right of the cam has to move it, as D and E do.
+- **A new cable is needed** (audit STR-14.3 O1). Today's cable eye has its throat 14.0 mm from H1 (CAD-02). D needs ≤ 12.05 (E ≤ 10.65), so today's cable cannot be reused as made.
+- **E at E 40, widened, is 608 N at the rear stop**, over the 600 N overload (audit STR-14.3 O2). D is 576 N. If E is ever chosen, this goes with it.
 - **Hand force on today's build**, on the CAD string and the hooks: 131.6 N at E 35 (125.7 N inner face). That is over Gabriel's 120 N, as STR-12 found. STR-03 judges it.
 
 ## 6. Not checked
 
 - **Cam stress, beyond the boss-root hand formula above.** Not checked: the primary lobe round H1 under the new cable load, the disc's flange under the groove, and the M3 clamp screws. Cam mass and inertia were not computed.
 - **The eye itself.** A served or spliced eye with legs 83° apart at the throat is assumed possible. The bury or serving must fit in the ≥ 7.95 mm of lead (D). Gabriel makes the strings.
-- **The purpose of H1 and H2** (request to CAD). The Preload strings were not looked at either.
+- **The Preload strings** were not looked at. H1 and H2 are read from the Load strings only (CAD-02's sketch read, not the live model).
+- **The post in FE, and the eye's fit.** The post is today's boss, and only hand formulas were run on it and its lug. The lug's thickness takes the cable layer's z band (4.3 mm) from the mesh.
 - **The cable from the cam to the post through the draw**: its wrap on the post and its clearance to the Tensioner and riser. Only the cam's own parts are checked against the free span.
 - **The return path** for a brace 3.4–4.6 mm behind the seat (STR-03 line (b)). The stow plate was not checked against today's PlateSliderV3 in SolidWorks.
 - **Other cases**: the −y side, the two-support limb root (STR-10), the nut kink on CAD-11's hook read, 6 mm limbs, and rising or eccentric cable laws.
