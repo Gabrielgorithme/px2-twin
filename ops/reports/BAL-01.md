@@ -1,5 +1,5 @@
 # BAL-01 Moving-mass model
-Branch `task/BAL-01`, 2 commits on top of origin/main (fast-forwarded 2026-12-01), 2026-12-01.
+Branch `task/BAL-01`, 3 commits on top of origin/main (fast-forwarded 2026-12-01), 2026-12-01.
 
 ## Result
 
@@ -33,7 +33,7 @@ Noticed, not fixed (another lane's area): the CAD string bodies are 461 mm (prim
 | values from the handoff are 'assumed' until CAD-01's export replaces them | PASS | `test_handoff_values_are_assumed_without_cad_export` (all `assumed` with `cad_export=None`). With CAD-01, `test_cad01_export_values` checks that its values replace the handoff ones (63.0608 / 19.1679 / 43.8929 g) and stay `assumed` |
 | conservation / convergence (lane rule) | PASS | Derivative stencil halved twice: 160.60 / 160.57 / 160.69 g at full draw, ≤ 0.07 %. Rayleigh cantilever limit 33/140 within 0.2 %. String-span limits exact. `test_virtual_mass_frozen_build`, `test_rayleigh_cantilever_limit`, `test_span_limits` |
 
-Whole suite: `python -m pytest -q`. Result in "What I did not do or check".
+Whole suite: `python -m pytest -q` → 58 passed, exit 0 (2026-12-01, WINDER; about 25 min because the PC was saturated by other lanes' 10-worker jobs, event logged).
 
 ## Assumptions
 
@@ -56,7 +56,6 @@ Provenance of the CAD values: `simulated` (the earlier session's choice) or `ass
 - Out-of-plane (z) motion and limb modes are not modelled; plan view, quasi-static shapes.
 - The right-hand side is taken as the mirror image of the left (masses agree to 0.0001 g). Its own pose was not checked.
 - Test change: `test_cad_export_replaces_handoff_values` (written by the earlier session, never committed) asserted `simulated` for CAD values. It now asserts `assumed` plus a CAD-01 source, which is stricter and true. No threshold was moved.
-- Full `python -m pytest -q`: see the last line of this report.
 
 ## For the next lane
 
