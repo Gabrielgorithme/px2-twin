@@ -1,10 +1,12 @@
 """TRIG-03 option A: candidate specs, the latch audit on them, and a render of the nut catch blade (frame B, to scale).
 
 Writes (generated, do not edit by hand):
-  docs/trigger_v3/trigger_v31_nut_optA_spec.json, ..._optA2_spec.json : trigger_v3_candidate + the parameter files
-      trig03_optA_params.json (s_in 2.88, as decided) and trig03_optA2_params.json (s_in 3.2, chosen). Usable as
-      latch.profile_spec_file. Not released; TRIG-10 releases.
-  docs/trigger_v3/trig03_optA_nut.png : nut catch zone, as released vs A2, plus the two blade ends close up.
+  docs/trigger_v3/trigger_v31_nut_optA_spec.json, ..._optA2_spec.json, ..._optA4_spec.json : trigger_v3_candidate +
+      the parameter files trig03_optA_params.json (s_in 2.88, as decided), trig03_optA2_params.json (s_in 3.2,
+      shoulder 1.0 from the catch edge) and trig03_optA4_params.json (chosen in rework 2: s_in 3.4, shoulder 2.2 from
+      the catch edge, inboard of the contact path). Usable as latch.profile_spec_file. Not released; TRIG-10 releases.
+  docs/trigger_v3/trig03_optA_nut.png : nut catch zone, as released vs A4, plus the inboard end, the shoulder and the
+      catch edge close up.
   audit_out/trig03_optA*/ : tools.latch_audit report and contact render on each spec (--tool-r 1.0, edge break 0.1).
 
     python docs/trigger_v3/trig03_optA_spec_and_render.py
@@ -18,7 +20,7 @@ import numpy as np
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists())
 sys.path.insert(0, str(ROOT))
 HERE = Path(__file__).resolve().parent
-VARIANTS = {"optA": "trig03_optA_params.json", "optA2": "trig03_optA2_params.json"}
+VARIANTS = {"optA": "trig03_optA_params.json", "optA2": "trig03_optA2_params.json", "optA4": "trig03_optA4_params.json"}
 
 
 def specs():
@@ -32,7 +34,7 @@ def specs():
                 "note": (f"TRIG-03 option A candidate (generated: do not edit by hand): trigger_v3_candidate + {f}. "
                          "Not released; TRIG-10 releases.")}
         path = HERE / f"trigger_v31_nut_{k}_spec.json"
-        path.write_text(json.dumps(spec, indent=1), encoding="utf-8")
+        path.write_text(json.dumps(spec, indent=1) + "\n", encoding="utf-8", newline="\n")
         out[k] = path
     return out
 
@@ -64,13 +66,15 @@ def render():
     from px2_twin.core.cad_import import load_snapshot
     from px2_twin.sims.latch_contact import trigger_v3 as G
     cand = json.loads((ROOT / "data/cad_snapshots/trigger_v3_candidate.json").read_text(encoding="utf-8"))["parameters"]
-    over = json.loads((HERE / VARIANTS["optA2"]).read_text(encoding="utf-8"))
+    over = json.loads((HERE / VARIANTS["optA4"]).read_text(encoding="utf-8"))
     lc = load_snapshot().latch
-    fig, axs = plt.subplots(2, 2, figsize=(13, 10.5))
+    fig, axs = plt.subplots(2, 3, figsize=(18, 10.5))
     panels = [("as released: 0.65 blade, pocket open at the outboard end", {}, None),
-              ("TRIG-03 A2: insert 1.0, tip step 0.35 x 1.0, s_in 3.2, filed land relief", over, None),
-              ("A2 inboard end: pocket end wall 0.85, filed land + square shoulder", over, "in"),
-              ("A2 outboard end: 7075 step backs the shoulder; tip 0.65 as released", over, "out")]
+              ("TRIG-03 A4: insert 1.0, rebate 0.35 x 2.2 (tip 0.65), s_in 3.4, filed land relief", over, None),
+              ("A4 inboard end: pocket end wall 0.85, filed land + square shoulder", over, "in"),
+              ("A4 shoulder (s -0.755): 7075 step face backs the insert outboard", over, "sh"),
+              ("A4 catch edge: outline as released (step clipped to R8)", over, "out"),
+              ("as released, catch edge (same scale)", {}, "out")]
     for ax, (title, o, zoom) in zip(axs.flat, panels):
         p = {**G.DEFAULTS, **cand, **o}
         L = G.derive(p)
@@ -102,7 +106,9 @@ def render():
             ax.plot([Pn[0] - 2.2, Pn[0] - 1.2], [Pn[1] - 3.3] * 2, "k-", lw=2)
             ax.text(Pn[0] - 2.2, Pn[1] - 3.2, "1 mm", fontsize=7)
         else:
-            c = C - t * p["ns_blade_len_in_mm"] if zoom == "in" else K - t * 0.6
+            st = p.get("ns_blade_end_step") or {"len_mm": 0.0}
+            c = {"in": C - t * p["ns_blade_len_in_mm"], "out": K - t * 0.6,
+                 "sh": C + t * (out_len - st["len_mm"]) - d * 0.8}[zoom]
             ax.set_xlim(c[0] - 1.1, c[0] + 1.1)
             ax.set_ylim(c[1] - 1.0, c[1] + 0.9)
             ax.plot([c[0] - 1.0, c[0] - 0.5], [c[1] - 0.9] * 2, "k-", lw=2)
@@ -113,7 +119,8 @@ def render():
         ax.set_xlabel("x_B (mm)")
         ax.set_ylabel("z_B (mm)")
     axs[0, 0].legend(fontsize=6.5, loc="upper left")
-    fig.suptitle("PX2 nut catch insert, TRIG-03 option A (frame B, latched pose, side view; generated geometry, nominal)",
+    fig.suptitle("PX2 nut catch insert, TRIG-03 option A, variant A4 (frame B, latched pose, side view; generated "
+                 "geometry, nominal)",
                  fontsize=10)
     fig.tight_layout()
     fig.savefig(HERE / "trig03_optA_nut.png", dpi=110)

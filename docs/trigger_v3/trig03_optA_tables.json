@@ -1,4 +1,5 @@
 {
+ "status": "state of audit TRIG-03.2 (variants A, A2; step since clipped to the R_p periphery, audit F1). Superseded in rework 2 by variant A4: docs/trigger_v3/trig03_rework2.md. The seating rows (rebate 0.38 +- 0.01) and the shoulder rows here are NOT the build spec any more",
  "provenance": "loads simulated (2D latch twin); stresses assumed hand calcs; nothing validated",
  "limits": {
   "R9c_MPa": 10.0,
@@ -43,7 +44,7 @@
      ],
      [
       1.31,
-      0.35
+      0.12
      ]
     ],
     "R11_bore_wall_mm": 1.703,
@@ -69,9 +70,14 @@
       "feature": "catch_blade_outboard_step",
       "len_mm": 1.0,
       "h_mm": 0.35,
-      "pocket": "floor steps up 0.35 over the last 1 mm (outboard end); deep part 3.325 long between the inboard wall and the step face; both square inside corners ENGRAVE + FILE, or edge setup with a flat end mill",
-      "blade": "rebate 0.35 deep x 1 long ground on the back of the outboard end, ground 0.03 deeper than the milled step so the blade seats on the deep floor only (no rocking, audit TRIG-03.1 F4); tip 0.65 thick",
-      "assembly": "pocket walls and floors buttered; blade seated on the deep floor and pushed outboard against the step face while the bond cures; squeeze-out at both ends",
+      "root_r_mm": 0.0,
+      "top_break_mm": 0.0,
+      "shoulder_break_mm": 0.1,
+      "shoulder_from_latched_contact_mm": 0.445,
+      "pocket": "deep floor 0.85 below the land, step top 0.35 above the deep floor over the last 1 mm, clipped to the R8 periphery (nothing outside the released outline). Deep floor and step top: \u00d82 profile finishing pass (D12 milled outline +-0.02 each; step measured after milling). Step face, its root (<= 0.03) and the inboard wall root: ENGRAVE + FILE. Step top inboard edge broken 0 (filed)",
+      "blade": "rebate 0.35 deep x 1 long on the back of the outboard end, tip 0.65 thick; rebate root radius 0 (as milled before hardening); shoulder-bottom edge broken 0.1 (stoned); back long edges deburred <= 0.05",
+      "seat": "drawn seated: rebate depth = step height. Fitted at assembly: the tip back is lapped after hardening until rebate - measured step = 0.00 to +0.02 (the insert does not rock when pressed on the tip; a 0.02 shim does not enter under the tip). The deep floor sets the face position; the tip bond line is 0.00-0.02 thicker than the deep one",
+      "assembly": "pocket walls and floors buttered; insert seated and pushed outboard against the step face while the bond cures; squeeze-out at both ends",
       "why": "7075 wall backs the blade in the outboard drag direction at release (R9c, review B3)"
      }
     ]
@@ -163,7 +169,7 @@
      ],
      [
       1.39,
-      0.33
+      0.0
      ]
     ],
     "R11_bore_wall_mm": 1.703,
@@ -189,9 +195,14 @@
       "feature": "catch_blade_outboard_step",
       "len_mm": 1.0,
       "h_mm": 0.35,
-      "pocket": "floor steps up 0.35 over the last 1 mm (outboard end); deep part 3.645 long between the inboard wall and the step face; both square inside corners ENGRAVE + FILE, or edge setup with a flat end mill",
-      "blade": "rebate 0.35 deep x 1 long ground on the back of the outboard end, ground 0.03 deeper than the milled step so the blade seats on the deep floor only (no rocking, audit TRIG-03.1 F4); tip 0.65 thick",
-      "assembly": "pocket walls and floors buttered; blade seated on the deep floor and pushed outboard against the step face while the bond cures; squeeze-out at both ends",
+      "root_r_mm": 0.0,
+      "top_break_mm": 0.0,
+      "shoulder_break_mm": 0.1,
+      "shoulder_from_latched_contact_mm": 0.445,
+      "pocket": "deep floor 0.85 below the land, step top 0.35 above the deep floor over the last 1 mm, clipped to the R8 periphery (nothing outside the released outline). Deep floor and step top: \u00d82 profile finishing pass (D12 milled outline +-0.02 each; step measured after milling). Step face, its root (<= 0.03) and the inboard wall root: ENGRAVE + FILE. Step top inboard edge broken 0 (filed)",
+      "blade": "rebate 0.35 deep x 1 long on the back of the outboard end, tip 0.65 thick; rebate root radius 0 (as milled before hardening); shoulder-bottom edge broken 0.1 (stoned); back long edges deburred <= 0.05",
+      "seat": "drawn seated: rebate depth = step height. Fitted at assembly: the tip back is lapped after hardening until rebate - measured step = 0.00 to +0.02 (the insert does not rock when pressed on the tip; a 0.02 shim does not enter under the tip). The deep floor sets the face position; the tip bond line is 0.00-0.02 thicker than the deep one",
+      "assembly": "pocket walls and floors buttered; insert seated and pushed outboard against the step face while the bond cures; squeeze-out at both ends",
       "why": "7075 wall backs the blade in the outboard drag direction at release (R9c, review B3)"
      }
     ]

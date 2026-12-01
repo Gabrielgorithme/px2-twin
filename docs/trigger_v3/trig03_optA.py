@@ -169,7 +169,10 @@ def shear_lag(F, s_in, out_len, t_ins=1.0, t_al=3.0):
 def main(runs=None):
     files = {"A (s_in 2.88, decided)": "trig03_optA_params.json", "A2 (s_in 3.20)": "trig03_optA2_params.json"}
     runs = runs or [str(ROOT / "audit_out/r9c_optA.json"), str(ROOT / "audit_out/r9c_optA2.json")]
-    rep = {"provenance": "loads simulated (2D latch twin); stresses assumed hand calcs; nothing validated",
+    rep = {"status": ("state of audit TRIG-03.2 (variants A, A2; step since clipped to the R_p periphery, audit F1). "
+                      "Superseded in rework 2 by variant A4: docs/trigger_v3/trig03_rework2.md. The seating rows (rebate "
+                      "0.38 +- 0.01) and the shoulder rows here are NOT the build spec any more"),
+           "provenance": "loads simulated (2D latch twin); stresses assumed hand calcs; nothing validated",
            "limits": {"R9c_MPa": LIMIT_BOND, "R9b_MPa": LIMIT_BEAR, "R11_mm": R11, "R5_backing_mm": R5_BACK},
            "variants": {}}
     F600 = 0.30 * 956.0
@@ -194,7 +197,7 @@ def main(runs=None):
                                                           v["geometry"]["contact_to_outboard_end_mm"])
                                              for k, v in rep["variants"].items()}
     rep["tip_bending_if_bond_only"] = [tip_bending(956.0, tip_t, ln) for ln in (0.05, 0.14)]
-    (HERE / "trig03_optA_tables.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
+    (HERE / "trig03_optA_tables.json").write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     for name, v in rep["variants"].items():
         g = v["geometry"]

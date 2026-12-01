@@ -32,7 +32,8 @@ def main():
     spec = {**cand, **G.generate(params), "parameters": params, "name": "trigger_v31_nut_step",
             "note": ("TRIG-03 candidate (generated: do not edit by hand): trigger_v3_candidate + ns_blade_end_step. "
                      "Not released; TRIG-10 releases.")}
-    (HERE / "trigger_v31_nut_step_spec.json").write_text(json.dumps(spec, indent=1), encoding="utf-8")
+    (HERE / "trigger_v31_nut_step_spec.json").write_text(json.dumps(spec, indent=1) + "\n", encoding="utf-8",
+                                                          newline="\n")
 
     lc = load_snapshot().latch
     fig, axs = plt.subplots(1, 2, figsize=(13, 6.2))

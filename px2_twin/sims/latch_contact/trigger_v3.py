@@ -307,16 +307,39 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
     step_body = None
     if step:
         # rebate on the blade's back at its outboard end; the 7075 left in the pocket footprint there is the step
-        # wall. It lies under the blade tip, inside the footprint, so the nut's outline does not change.
+        # wall. It is only the 7075 that was there before the pocket was cut (clipped to the body, so to the R_p
+        # periphery: audit TRIG-03.2 F1), so the nut's outline outside the pocket does not change.
+        # Optional (both default 0 = geometry of audit TRIG-03.2): root_r_mm = radius of the rebate's inside corner on
+        # the insert (bending root of the tip); top_break_mm = round on the step's top inboard edge, >= root_r_mm so
+        # the two clear. Drawn seated: rebate depth = step height = h_mm (the fit band is in the feature text).
         Ls, hs = float(step["len_mm"]), float(step["h_mm"])
+        r_i, c_top = float(step.get("root_r_mm", 0.0)), float(step.get("top_break_mm", 0.0))
         s0 = b + t_in * Ls                                              # shoulder line on the face, Ls inboard of b
         m = 0.2                                                         # overshoot so the cut leaves no sliver
         rebate = Polygon([s0 - d * (tb - hs), b - t_in * m - d * (tb - hs),
                           b - t_in * m - d * (tb + m), s0 - d * (tb + m)])
         rebate = affinity.translate(rebate, *shift)
-        blade = affinity.translate(_break(blade.difference(affinity.translate(rebate, *(-shift))), p["edge_break_mm"]), *shift)
-        step_body = full.intersection(rebate)
-        L["_nut_step"] = {"shoulder_face_pt": s0 + shift, "len_mm": Ls, "h_mm": hs, "poly": step_body}
+        cut = blade.difference(affinity.translate(rebate, *(-shift)))
+        if r_i > 0:
+            cut = _close(cut, r_i)                                      # fillet in the rebate's inside corner only
+        broken = _break(cut, p["edge_break_mm"])
+        sb = step.get("shoulder_break_mm")                              # insert's shoulder-bottom edge, if specified
+        if sb is not None:
+            Q = s0 - d * tb                                             # shoulder-bottom corner of the insert
+            zone = _circle(Q, 0.15)
+            broken = _largest(unary_union([broken.difference(zone), _break(cut, float(sb)).intersection(zone)])
+                              .buffer(1e-7).buffer(-1e-7))
+        blade = affinity.translate(broken, *shift)
+        if step.get("clip_to_body", True):
+            step_body = full.intersection(rebate).intersection(body)
+        else:
+            step_body = full.intersection(rebate)
+        if c_top > 0:
+            P = s0 - d * (tb - hs) + shift                              # step top inboard corner (7075, convex)
+            q = Polygon([P, P - t_in * c_top, P - t_in * c_top - d * c_top, P - d * c_top])
+            step_body = _largest(step_body.difference(q.difference(_circle(P - t_in * c_top - d * c_top, c_top))))
+        L["_nut_step"] = {"shoulder_face_pt": s0 + shift, "len_mm": Ls, "h_mm": hs, "poly": step_body,
+                          "root_r_mm": r_i, "top_break_mm": c_top}
     else:
         blade = full
     body = body.buffer(p["tol_offset_mm"]["nut"], join_style=2) if p["tol_offset_mm"]["nut"] else body
@@ -330,17 +353,28 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
                   "pocket": f"{tb - (p['blade_t_mm'] - p['blade_pocket_depth_mm']):.2f} deep, square ends: ENGRAVE + FILE (±0.05)", "contact_to_outer_edge_mm": out_len,
                   "contact_to_inner_edge_mm": p["ns_blade_len_in_mm"]})
     if step:
+        Ls, hs = float(step["len_mm"]), float(step["h_mm"])
+        r_i, c_top = float(step.get("root_r_mm", 0.0)), float(step.get("top_break_mm", 0.0))
+        sb = step.get("shoulder_break_mm")
+        sb = float(p["edge_break_mm"] if sb is None else sb)
+        land = p["blade_t_mm"] - p["blade_pocket_depth_mm"]
         feats.append({"feature": "catch_blade_outboard_step",
-                      "len_mm": float(step["len_mm"]), "h_mm": float(step["h_mm"]),
-                      "pocket": (f"floor steps up {float(step['h_mm']):g} over the last {float(step['len_mm']):g} mm "
-                                 f"(outboard end); deep part {p['ns_blade_len_in_mm'] + out_len - float(step['len_mm']):.3f} "
-                                 "long between the inboard wall and the step face; both square inside corners ENGRAVE + "
-                                 "FILE, or edge setup with a flat end mill"),
-                      "blade": (f"rebate {float(step['h_mm']):g} deep x {float(step['len_mm']):g} long ground on the back "
-                                f"of the outboard end, ground 0.03 deeper than the milled step so the blade seats on the deep floor only "
-                                f"(no rocking, audit TRIG-03.1 F4); tip {tb - float(step['h_mm']):.2f} thick"),
-                      "assembly": ("pocket walls and floors buttered; blade seated on the deep floor and pushed outboard "
-                                   "against the step face while the bond cures; squeeze-out at both ends"),
+                      "len_mm": Ls, "h_mm": hs, "root_r_mm": r_i, "top_break_mm": c_top, "shoulder_break_mm": sb,
+                      "shoulder_from_latched_contact_mm": round(out_len - Ls, 3),
+                      "pocket": (f"deep floor {tb - land:.2f} below the land, step top {hs:g} above the deep floor over the "
+                                 f"last {Ls:g} mm, clipped to the R{p['ns_R_periphery_mm']:g} periphery (nothing outside the "
+                                 "released outline). Deep floor and step top: Ø2 profile finishing pass (D12 milled outline "
+                                 f"+-0.02 each; step measured after milling). Step face, its root (<= 0.03) and the inboard "
+                                 f"wall root: ENGRAVE + FILE. Step top inboard edge broken {c_top:g} (filed)"),
+                      "blade": (f"rebate {hs:g} deep x {Ls:g} long on the back of the outboard end, tip {tb - hs:.2f} thick; "
+                                f"rebate root radius {r_i:g} (as milled before hardening); shoulder-bottom edge broken "
+                                f"{sb:g} (stoned); back long edges deburred <= 0.05"),
+                      "seat": ("drawn seated: rebate depth = step height. Fitted at assembly: the tip back is lapped after "
+                               "hardening until rebate - measured step = 0.00 to +0.02 (the insert does not rock when "
+                               "pressed on the tip; a 0.02 shim does not enter under the tip). The deep floor sets the face "
+                               "position; the tip bond line is 0.00-0.02 thicker than the deep one"),
+                      "assembly": ("pocket walls and floors buttered; insert seated and pushed outboard against the step "
+                                   "face while the bond cures; squeeze-out at both ends"),
                       "why": "7075 wall backs the blade in the outboard drag direction at release (R9c, review B3)"})
     # final edge break on the assembled outline: the blade/body junctions (catch edge!) get the same break
     nut = _largest(_break(unary_union([body, blade]).buffer(1e-4).buffer(-1e-4), p["edge_break_mm"]))
