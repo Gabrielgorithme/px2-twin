@@ -33,16 +33,17 @@ def test_default_nut_base_keeps_the_committed_candidate_bit_identical():
 def test_cad_nutv2_base_stays_where_the_cad_has_it_whatever_the_pivot():
     """The groove and claws of NutV2 are far from every v3 feature: with nut_base cad_nutv2 they must sit at the same
     B places for a pivot at z 16 and at z 17, and on the CAD outline; with the simulator base they move with the pivot."""
-    from px2_twin.sims.latch_contact.asbuilt_geometry import load_asbuilt
-    cad = Polygon(load_asbuilt()["NutV2-1"].section(2.5).outer.points(0.001))
+    C = _cases()
+    nut2 = C.nutv2_outline_B()
+    cad = Polygon(nut2)
     probe = [(-182.0, 27.5), (-180.0, 20.0), (-190.0, 20.0)]      # claw tip region, closer face, rear flank (B)
 
     def b_outline(params):
         g = G.generate(params)
         return Polygon(np.asarray(g["profiles_rel_B"]["nut"]) + np.asarray(g["pivots_B"]["nut"]))
 
-    p16 = {**SPEC["parameters"], "nut_base": "cad_nutv2", "nut_pivot_B": list(BORE16)}
-    p17 = {**SPEC["parameters"], "nut_base": "cad_nutv2", "nut_pivot_B": [BORE16[0], 17.0]}
+    p16 = {**SPEC["parameters"], "nut_base": "cad_nutv2", "nut_base_outline_B": nut2, "nut_pivot_B": list(BORE16)}
+    p17 = {**SPEC["parameters"], "nut_base": "cad_nutv2", "nut_base_outline_B": nut2, "nut_pivot_B": [BORE16[0], 17.0]}
     a, b = b_outline(p16), b_outline(p17)
     for q in probe:
         da, db, dc = (a.exterior.distance(Point(q)), b.exterior.distance(Point(q)), cad.exterior.distance(Point(q)))
@@ -56,6 +57,8 @@ def test_cad_nutv2_base_stays_where_the_cad_has_it_whatever_the_pivot():
 def test_unknown_nut_base_is_refused():
     with pytest.raises(ValueError):
         G.generate({**SPEC["parameters"], "nut_base": "nutv1"})
+    with pytest.raises(ValueError):                                   # cad_nutv2 without the CAD outline
+        G.generate({**SPEC["parameters"], "nut_base": "cad_nutv2"})
 
 
 def test_asbuilt_spec_is_the_cad_parts_about_the_cad_pivots():

@@ -53,7 +53,7 @@ B(−185.9867, 16.0) (CAD-02 `nut_pivot`, merged; CAD-12 `pivot_pins.nut`, `2026
 | legacy presets (`legacy17` = `asbuilt_2026_12_01`; also `frozen_2026_11_29`, `cad_baseline`, `asbuilt_2026_11_30`) | simulator nut (STEP study) | N(0,0) = B z 17.0 | B(−185.99, 17.0) | simulator sear and trigger (legacy polygons) | `CadSnapshot.latch.*_poly_rel` |
 | `frozen_cad_nut_z16` (not run here) | simulator nut | moved with the pivot to z 16.0 | B(−185.99, 16.0) | legacy | the mix the task forbids |
 | **v3 candidate as committed** (`v3a16`) | **simulator nut base** (claws, groove, front) + v3 periphery, notch, blade | the generator places `nut_poly_rel` at `nut_pivot_B` z 16.0, i.e. **1.0 mm below where it was drawn** | B(−185.99, 16.0) | v3 sear (derived from the nut pivot), v3 trigger = legacy trigger outline below z −3 + v3 arm and blade | `trigger_v3.py` `_nut(p, L, lc.nut_poly_rel)`, preset `trigger_v3_candidate` |
-| v3 re-derived about the bore (`v3b16`) | CAD NutV2-1 base kept where the CAD has it + v3 features | B(−185.9867, 16.0) | B(−185.9867, 16.0) | v3, derived from that pivot | generator option `nut_base: "cad_nutv2"` (new, this task) |
+| v3 re-derived about the bore (`v3b16`) | CAD NutV2-1 base kept where the CAD has it + v3 features | B(−185.9867, 16.0) | B(−185.9867, 16.0) | v3, derived from that pivot | generator option `nut_base: "cad_nutv2"` with `nut_base_outline_B` = the NutV2 points (new, this task; `nut_pivot_cases.nutv2_outline_B()` reads them, the generator does not import the reader) |
 | v3 with the bore moved (`v3c17`) | CAD NutV2-1 base kept where the CAD has it + v3 features | B(−185.9867, 17.0) | B(−185.9867, 17.0) | v3, derived from that pivot (sear pivot 1.0 mm higher) | same option, `nut_pivot_B` z 17.0 |
 
 So the committed v3 candidate is the "new pivot with the old polygon" mix the task forbids: its nut turns about the
@@ -363,7 +363,7 @@ only because its string arm is 1.0 mm shorter; it is the weaker mechanism on clo
 "c17")` rebuilds each, so no separate alt branch is needed.
 
 No preset was written. If (b) is picked, the dated preset is a new spec (`trigger_v3.generate` with `nut_base:
-"cad_nutv2"`, `nut_pivot_B: [-185.9867, 16.0]`) and a preset pointing to it, both CORE's. The as-built preset with the
+"cad_nutv2"`, `nut_base_outline_B` from `nut_pivot_cases.nutv2_outline_B()`, `nut_pivot_B: [-185.9867, 16.0]`) and a preset pointing to it, both CORE's. The as-built preset with the
 CAD outlines and the bore at 16.0 together is requested the same way (§10).
 
 ## 7. TriggerSpringSupport-1 and the CAD-03 zones

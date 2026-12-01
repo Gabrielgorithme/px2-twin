@@ -10,8 +10,9 @@ springs, friction, E and Sy are `assumed`. Nothing measured, nothing validated. 
   (0.000 mm from the sear corner, 1.138 mm from the nut's shelf corner): the trigger v1 pattern. The legacy simulator
   polygons hid this (hold +1.83°).
 - **The committed v3 candidate is the forbidden mix**: `trigger_v3.py` places the simulator nut (STEP study, drawn about
-  z 17) at the z 16 pivot, 1.0 mm below where it was drawn. New generator option `nut_base: "cad_nutv2"` (default
-  unchanged, candidate bit-identical) builds v3 on NutV2 kept where the CAD has it.
+  z 17) at the z 16 pivot, 1.0 mm below where it was drawn. New generator option `nut_base: "cad_nutv2"` +
+  `nut_base_outline_B` (default unchanged, candidate bit-identical) builds v3 on NutV2 kept where the CAD has it; the
+  outline is passed in, so no `px2_twin` module imports TRIG-16's reader (its test forbids it).
 - **v3 routes, 48 runs each** (nominal + 7 worst instances × μ 0.05/0.15/0.30 × 517/600 N):
 
 | route | string arm mm | R4 fails | R7 fails | R8 fails | closing-push fails | R1, R3, R6, capture, interference |

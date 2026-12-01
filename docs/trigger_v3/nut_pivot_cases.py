@@ -68,14 +68,22 @@ def asbuilt_spec(nut_pivot, trig_y=3.0, sear_y=3.0, nut_y=2.5, chord=0.002, trig
     }
 
 
+def nutv2_outline_B():
+    """CAD NutV2-1 outline, face y +3.4 (band 1.5..3.4, no slot), frame B, from the merged CAD-02 snapshot via TRIG-16's
+    reader. Passed to the v3 generator as nut_base_outline_B (px2_twin modules do not import the reader)."""
+    from px2_twin.sims.latch_contact.asbuilt_geometry import load_asbuilt
+    pts = load_asbuilt()["NutV2-1"].section(2.5).outer.points(0.001)
+    return [[float(x), float(z)] for x, z in pts]
+
+
 def v3_spec(variant, dev=None):
     """v3 spec for one variant ('a16', 'b16', 'c17') and one as-built deviation dict (gate3 format)."""
     from px2_twin.sims.latch_contact import trigger_v3 as G
     params = dict(V3_SPEC["parameters"])
     if variant == "b16":
-        params.update(nut_base="cad_nutv2", nut_pivot_B=list(CAD_BORE_16))
+        params.update(nut_base="cad_nutv2", nut_base_outline_B=nutv2_outline_B(), nut_pivot_B=list(CAD_BORE_16))
     elif variant == "c17":
-        params.update(nut_base="cad_nutv2", nut_pivot_B=list(BORE_17))
+        params.update(nut_base="cad_nutv2", nut_base_outline_B=nutv2_outline_B(), nut_pivot_B=list(BORE_17))
     elif variant != "a16":
         raise ValueError(variant)
     dev = dev or {}

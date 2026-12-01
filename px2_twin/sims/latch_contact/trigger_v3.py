@@ -37,10 +37,11 @@ DEFAULTS: dict[str, Any] = {
     # Base outline of the nut (claws, groove, front), placed at nut_pivot_B (TRIG-14):
     #   "sim"        CadSnapshot.latch.nut_poly_rel, the simulator's STEP-derived nut drawn about B z 17.0. Placed at
     #                nut_pivot_B z 16.0 it sits 1.0 mm below where it was drawn (the committed v3 candidate).
-    #   "cad_nutv2"  the CAD NutV2-1 outline (face y +3.4, data/cad_snapshots/2026-12-01_asbuilt.json via
-    #                asbuilt_geometry), kept where the CAD has it in frame B whatever nut_pivot_B is: the pivot moves,
-    #                the outline does not.
+    #   "cad_nutv2"  the CAD NutV2-1 outline given in `nut_base_outline_B` (frame B points, as the CAD has it: TRIG-14
+    #                passes the face y +3.4 of data/cad_snapshots/2026-12-01_asbuilt.json), kept where it is in frame B
+    #                whatever nut_pivot_B is: the pivot moves, the outline does not.
     "nut_base": "sim",
+    "nut_base_outline_B": None,
     "trigger_pivot_B": [-215.89, 6.0],
     "tool_r_mm": 1.05,
     "edge_break_mm": 0.1,
@@ -232,20 +233,15 @@ def derive(p: dict[str, Any]) -> dict[str, Any]:
             "Rd": Rd}
 
 
-_NUTV2_B = None
-
-
 def _nut_base_rel(p, N, sim_rel):
     """Nut base outline relative to the pivot N (see DEFAULTS["nut_base"])."""
     if p.get("nut_base", "sim") == "sim":
         return sim_rel
     if p["nut_base"] != "cad_nutv2":
         raise ValueError(f"nut_base {p['nut_base']!r}: 'sim' or 'cad_nutv2'")
-    global _NUTV2_B
-    if _NUTV2_B is None:
-        from px2_twin.sims.latch_contact.asbuilt_geometry import load_asbuilt
-        _NUTV2_B = np.asarray(load_asbuilt()["NutV2-1"].section(2.5).outer.points(0.001), float)  # band 1.5..3.4: +-3.4 face, no slot
-    return (_NUTV2_B - np.asarray(N, float)).tolist()
+    if not p.get("nut_base_outline_B"):
+        raise ValueError("nut_base 'cad_nutv2' needs nut_base_outline_B (frame B points of the CAD NutV2 outline)")
+    return (np.asarray(p["nut_base_outline_B"], float) - np.asarray(N, float)).tolist()
 
 
 # ---------------- parts ----------------
