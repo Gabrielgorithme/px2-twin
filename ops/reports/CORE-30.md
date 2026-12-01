@@ -34,7 +34,7 @@ None needed. The task fixes the change.
 
 ## What I did not do or check
 - I did not read either snapshot's values into drift rows. That is out of scope: CORE-33 does CAD-03, and no task yet reads `asbuilt_3`.
-- Scratch merge worktrees `C:\PX2workun\CORE.scratch\m_CAD-12` and `m_CAD-03` are left in place (git worktrees, detached); `git worktree prune` after removing the folders clears them.
+- Scratch merge worktrees `C:\PX2work\run\CORE.scratch\m_CAD-12` and `m_CAD-03` are left in place (git worktrees, detached); `git worktree prune` after removing the folders clears them.
 - The full suite ran once, on the branch only. On the merges I ran only `tests/test_drift.py`.
 - I ran `git pull` once in the read-only `main_clone` by mistake while reading the board. It was a fast-forward to origin/main and wrote no files of mine.
 
