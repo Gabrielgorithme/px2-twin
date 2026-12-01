@@ -84,9 +84,8 @@ def _run(job):
         for k, v in k0.items():
             setattr(_LatchSim, k, v)
     tr0, ts0 = (tr0 / f, ts0 / f) if mode == "step" else (tr0, ts0)
-    from facet_study import at_latch_from_output, r4_unrounded
-    at = at_latch_from_output(cap["lc"]) if cap.get("lc") else {}
-    w = r4_unrounded(cap["lc"]) if cap.get("lc") else {}
+    from facet_study import corner_values
+    cv = corner_values(cap.get("lc", {}))
     return {"case": case, "mu": mu, "mode": mode, "factor": f, "travel_mm": tr0, "trigger_deg": ts0,
             "hold_scan_deg": LATTICE[f] if mode == "lattice" else k0["HOLD_SCAN_DEG"] / (f if mode == "internal" else 1),
             "st_contact_model": cap.get("lc", {}).get("st_contact_model"),
@@ -97,9 +96,9 @@ def _run(job):
             "checks": r["checks"],
             "break_lattice_deg": k0["BREAK_LATTICE_DEG"] / (f if mode == "internal" else 1),
             "captured": r["captured"], "released": r["released"], "break_deg": r["break_deg"],
-            "R3_mm": (at.get("st") or {}).get("trigger"), "R1_mm": min((at.get("ns") or {"x": None}).values(), default=None),
+            **cv,
             "R4_mm": r["checks"].get("latch_corner_contact", {}).get("value"),
-            "R4_raw_mm": w.get("st"), "R1_window_raw_mm": w.get("ns"),
+            "corner_export_facet_k": cap.get("lc", {}).get("corner_export_facet_k"),
             "hold_deg": r["neutral_deg"], "pull_N": r["pull_N"], "N_ns": r["N_ns"], "N_st": r["N_st"],
             "min_push_deg": r["min_push_deg"], "max_interf_mm": r["max_interf_mm"], "s": round(time.time() - t, 1)}
 

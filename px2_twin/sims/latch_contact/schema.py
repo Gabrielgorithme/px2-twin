@@ -85,6 +85,15 @@ class LatchContactOutput(BaseModel):
     # file or the CAD polygons) and where the outlines came from
     export_facet_k: float = 1
     export_source: str = "cad snapshot"
+    # corner measure (TRIG-11): the export it is read on (CORNER_EXPORT_K, chord tolerance / k^2) and its values
+    # before the check rounds them: R1 / R3 at latch (nut-sear, sear-trigger to the trigger blade), and the worst
+    # R4 (sear-trigger) / R1 (nut-sear) over the latched frame and the D10 window, as latch_corner_contact reads them
+    corner_export_facet_k: float = 1
+    corner_export_source: str = "cad snapshot"
+    corner_R1_latch_mm: float | None = None
+    corner_R3_latch_mm: float | None = None
+    corner_R4_mm: float | None = None
+    corner_R1_window_mm: float | None = None
     nut_pivot_B: tuple[float, float]
     sear_pivot_B: tuple[float, float]
     trigger_pivot_B: tuple[float, float]

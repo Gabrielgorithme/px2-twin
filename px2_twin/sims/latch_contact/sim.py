@@ -1997,51 +1997,79 @@ def profile_spec_sha256(spec_file: str | None) -> str | None:
     return hashlib.sha256(resolve_profile_spec_path(spec_file).read_bytes()).hexdigest()
 
 
-# TRIG-11: the export resolution the latch twin runs on, as a refinement factor of the generator's export (arcs in
-# trigger_v3.QS * k segments, chord tolerance trigger_v3.SIMPLIFY_MM / k). The pull statics use exact contacts and
-# do not depend on it; the corner measure of R1 / R3 / R4 reads the outline's convex-corner VERTICES, which move with
-# the facets until k = 8 (mc777_102 mu 0.15, R4 0.303 / 0.313 / 0.311 / 0.296 / 0.296 / 0.296 mm at k = 1 / 2 / 4 /
-# 8 / 16 / 32). k = 8 is the coarsest export whose measure stays within 0.001 mm of k = 16 and 32 for nominal and the
-# reviewer's worst 20 at mu 0.05 / 0.15 / 0.30 (docs/trigger_v3/convergence.md section 8.7). It changes the export,
-# not the measure: the check definition (CORNER_TURN_DEG, CORNER_WINDOW_MM, the thresholds) is untouched.
-EXPORT_FACET_K = 8
-_SPEC_GEOM_CACHE: dict[tuple[str, float], tuple[dict[str, Any], dict[str, Any]]] = {}
+# TRIG-11: export resolutions, as refinement factors of the generator's export (arcs in trigger_v3.QS * k segments,
+# chord tolerance trigger_v3.SIMPLIFY_MM / simplify_div).
+#
+# EXPORT_FACET_K: the outlines the mechanics run on (contact searches, relax, interference). 1 = the committed spec
+# file. Break, hold, pull, N_ns and N_st are identical at k = 1, 2, 4, 8, 16, 32 in all 24 (case, mu) of nominal and
+# the reviewer's worst 20 (both contacts of the pull statics are exact): docs/trigger_v3/convergence.md 8.2 / 8.7.
+#
+# CORNER_EXPORT_K: the outlines the corner measure of R1 / R3 / R4 is read on. The measure (distance to the nearest
+# vertex on a convex corner, CORNER_TURN_DEG within CORNER_WINDOW_MM) is unchanged; it reads VERTICES, so it is only
+# as good as the export. With the chord tolerance refined as 1/k (the TRIG-01 levels) the simplification still drops
+# the vertex at an edge break's tangent point at some k and the value jumps by up to 0.0086 mm between k = 8, 16
+# and 32 (mc777_55, mc777_163, mc777_95). Refined as 1/k^2 (simplify_div = k^2) the arc vertices are kept and the
+# measure converges (convergence.md 8.7): its limit is the distance to the tangent point, because for an edge break
+# of radius <= 0.5 * CORNER_WINDOW_MM / radians(CORNER_TURN_DEG) = 0.239 mm the tangent-point vertex already sees
+# >= 30 deg of turn in its half window. This changes the export, not the measure, the thresholds or the window.
+EXPORT_FACET_K: float = 1
+CORNER_EXPORT_K: float = 16
+_SPEC_GEOM_CACHE: dict[tuple[str, float, float], tuple[dict[str, Any], dict[str, Any]]] = {}
 
 
-def _spec_geometry(spec_file: str) -> tuple[dict[str, Any], dict[str, Any]]:
-    """(spec as used by the twin, export info) for a latch profile spec file.
+def _spec_geometry(spec_file: str, facet_k: float | None = None,
+                   simplify_div: float | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """(spec with the outlines to use, export info) for a latch profile spec file, at refinement facet_k (default
+    EXPORT_FACET_K) and chord-tolerance divisor simplify_div (default facet_k).
 
     A generator-backed spec whose committed outlines are exactly the generator's export of its parameters (k = 1,
-    within profile_spec.GEOM_TOL_MM) is run on the generator's export of the same parameters at EXPORT_FACET_K.
-    Any other spec (no generator, a generator without facet_k, or committed outlines that differ from the
-    generator's) is run on its committed outlines, unchanged."""
+    within profile_spec.GEOM_TOL_MM; pivots are not compared, as-built instances move them) gets the generator's
+    export of the same parameters at that resolution, with the spec's own pivots. Any other spec (no generator, a
+    generator without simplify_div, committed outlines that differ from the generator's) keeps its committed
+    outlines."""
+    k = float(EXPORT_FACET_K if facet_k is None else facet_k)
+    sdiv = float(k if simplify_div is None else simplify_div)
     p = resolve_profile_spec_path(spec_file)
     data = p.read_bytes()
-    key = (hashlib.sha256(data).hexdigest(), float(EXPORT_FACET_K))
+    key = (hashlib.sha256(data).hexdigest(), k, sdiv)
     if key in _SPEC_GEOM_CACHE:
         return _SPEC_GEOM_CACHE[key]
     raw = json.loads(data.decode("utf-8"))
-    info: dict[str, Any] = {"export_facet_k": 1, "export_source": "spec file"}
+    info: dict[str, Any] = {"facet_k": 1.0, "simplify_div": 1.0, "source": "spec file"}
     ref = str(raw.get("generator", ""))
-    if EXPORT_FACET_K != 1 and ref.startswith("px2_twin.") and "parameters" in raw:
+    if (k != 1 or sdiv != 1) and ref.startswith("px2_twin.") and "parameters" in raw:
         import inspect
 
         from px2_twin.sims.latch_contact import profile_spec as PS
 
         fn = PS.load_generator(ref)
-        if "facet_k" in inspect.signature(fn).parameters:
-            # Outlines are compared, pivots are not: an as-built instance moves a part's pivot (gate3_tolerance
-            # run_case) and keeps its outline relative to that pivot; the spec's pivots are kept as they are.
+        if "simplify_div" in inspect.signature(fn).parameters:
             if PS.compare(raw, {**fn(raw["parameters"]), "pivots_B": raw["pivots_B"]}):
-                info["export_source"] = "spec file (outlines differ from the generator's k = 1 export; not refined)"
+                info["source"] = "spec file (outlines differ from the generator's k = 1 export; not refined)"
             else:
-                fine = fn(raw["parameters"], facet_k=EXPORT_FACET_K)
+                fine = fn(raw["parameters"], facet_k=k, simplify_div=sdiv)
                 raw = {**raw, "profiles_rel_B": fine["profiles_rel_B"]}
-                info = {"export_facet_k": EXPORT_FACET_K, "export_source": f"generator {ref}, facet_k {EXPORT_FACET_K}"}
-    if len(_SPEC_GEOM_CACHE) > 64:
+                info = {"facet_k": k, "simplify_div": sdiv, "source": f"generator {ref}"}
+    if len(_SPEC_GEOM_CACHE) > 32:
         _SPEC_GEOM_CACHE.clear()
     _SPEC_GEOM_CACHE[key] = (raw, info)
     return raw, info
+
+
+def _corner_geometry(design: DesignSpec, geom: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Outlines for the corner measure: the spec's export at CORNER_EXPORT_K (chord tolerance / k^2), same pivots as
+    the mechanics; or the mechanics' own outlines when the spec cannot be refined (CAD polygons, frozen presets)."""
+    spec_file = design.latch.profile_spec_file
+    if not spec_file:
+        return geom, {"facet_k": 1.0, "simplify_div": 1.0, "source": "cad snapshot"}
+    if CORNER_EXPORT_K == 1:
+        return geom, _spec_geometry(spec_file)[1]
+    raw, info = _spec_geometry(spec_file, CORNER_EXPORT_K, CORNER_EXPORT_K ** 2)
+    if info["source"].startswith("spec file"):
+        return geom, _spec_geometry(spec_file)[1]
+    prof = raw["profiles_rel_B"]
+    return ({**geom, "nut_poly": prof["nut"], "sear_poly": prof["sear"], "trigger_poly": prof["trigger"],
+             "sear_vs_nut": prof.get("sear_vs_nut") or geom.get("sear_vs_nut")}, info)
 
 
 # Corner-contact rules (brief v2 section 5.2, thresholds frozen at Gate 0 = R1 / R4):
@@ -2063,7 +2091,47 @@ def _place_b(piv: tuple[float, float], poly_rel: list[list[float]], deg_n: float
 
 
 def convex_corner_points(poly: np.ndarray) -> np.ndarray:
-    """Vertices lying on a convex corner (windowed turning, see CORNER_TURN_DEG / CORNER_WINDOW_MM)."""
+    """Vertices lying on a convex corner (windowed turning, see CORNER_TURN_DEG / CORNER_WINDOW_MM).
+
+    TRIG-11: each vertex's window is located with searchsorted on the arc-length coordinate (with a margin), then
+    tested with the same expressions as before (|s_j - s_i|, perim - |s_j - s_i|, against half the window) and the
+    turns summed in the same index order, so the result is bit-identical to the all-pairs version
+    (_convex_corner_points_all_pairs, compared in test_trig11) at O(n log n) instead of O(n^2)."""
+    pts = _ensure_ccw(poly)
+    n = len(pts)
+    prev = np.roll(pts, 1, axis=0)
+    nxt = np.roll(pts, -1, axis=0)
+    v1 = pts - prev
+    v2 = nxt - pts
+    turn = np.degrees(np.arctan2(v1[:, 0] * v2[:, 1] - v1[:, 1] * v2[:, 0], np.sum(v1 * v2, axis=1)))
+    seg = np.hypot(v2[:, 0], v2[:, 1])
+    s_arc = np.concatenate([[0.0], np.cumsum(seg)[:-1]])
+    perim = float(np.sum(seg))
+    out = []
+    lim = 0.5 * CORNER_WINDOW_MM + 1e-12
+    pad = 1e-9 * max(1.0, perim)
+    for i in np.nonzero(turn > 0.0)[0]:
+        si = float(s_arc[i])
+        lo = int(np.searchsorted(s_arc, si - lim - pad, side="left"))
+        hi = int(np.searchsorted(s_arc, si + lim + pad, side="right"))
+        if perim <= 2.0 * (lim + pad):
+            idx = np.arange(n)
+        elif si - lim - pad <= 0.0 or si + lim + pad >= perim:              # the window wraps past the start
+            a = int(np.searchsorted(s_arc, si + lim + pad - perim, side="right"))
+            b = int(np.searchsorted(s_arc, si - lim - pad + perim, side="left"))
+            idx = np.unique(np.concatenate([np.arange(0, a), np.arange(lo, hi), np.arange(b, n)]))
+        else:
+            idx = np.arange(lo, hi)
+        d = np.abs(s_arc[idx] - si)
+        d = np.minimum(d, perim - d)
+        w = float(np.sum(turn[idx[d <= lim]]))
+        if w >= CORNER_TURN_DEG:
+            out.append(pts[i])
+    return np.asarray(out).reshape(-1, 2)
+
+
+def _convex_corner_points_all_pairs(poly: np.ndarray) -> np.ndarray:
+    """The O(n^2) version of convex_corner_points as it was before TRIG-11, kept as the reference for its test."""
     pts = _ensure_ccw(poly)
     n = len(pts)
     prev = np.roll(pts, 1, axis=0)
@@ -2113,8 +2181,9 @@ def contact_corner_distances(frame: LatchFrame, geom: dict[str, Any]) -> dict[st
 def _export_info(design: DesignSpec) -> dict[str, Any]:
     spec_file = design.latch.profile_spec_file
     if not spec_file:
-        return {"export_facet_k": 1, "export_source": "cad snapshot"}
-    return dict(_spec_geometry(spec_file)[1])
+        return {"export_facet_k": 1.0, "export_source": "cad snapshot"}
+    info = _spec_geometry(spec_file)[1]
+    return {"export_facet_k": info["facet_k"], "export_source": info["source"]}
 
 
 def _resolve_latch_geometry(
@@ -2556,6 +2625,7 @@ class LatchContactSim(SimModule):
             # Content hash, not just the file name: editing a spec must invalidate the cache.
             "profile_spec_sha256": profile_spec_sha256(design_dict["latch"].get("profile_spec_file")),
             "export_facet_k": EXPORT_FACET_K,
+            "corner_export_k": CORNER_EXPORT_K,
             "limits": design_dict["limits"],
             "solver": {
                 "latch_travel_step_mm": sv.get("latch_travel_step_mm", 0.05),
@@ -2609,8 +2679,12 @@ class LatchContactSim(SimModule):
             "trigger_pivot_B": trig_pivot_b, "trigger_poly": trig_poly_rel_b,
             "sear_vs_nut": _resolve_sear_vs_nut(design),
         }
+        # TRIG-11: the corner measure reads vertices, so it is read on the converged export (CORNER_EXPORT_K).
+        geom, corner_export = _corner_geometry(design, geom)
         corner_all = _worst_corner_contact(frames, geom)
         corner = _worst_corner_contact(frames, geom, res["sear_break_deg"], R4_HELD_FRACTION)
+        latched_fr = [f for f in frames if f.phase == "pull_away" and f.contact_ns_B is not None]
+        corner_latch = contact_corner_distances(latched_fr[-1], geom) if latched_fr else {}
 
         conv = None
         if design.solver.latch_convergence_check:
@@ -2659,6 +2733,12 @@ class LatchContactSim(SimModule):
             ns_exact_poses=int(res["ns_exact_poses"]),
             ns_fallback_poses=int(res["ns_fallback_poses"]),
             **_export_info(design),
+            corner_export_facet_k=float(corner_export["facet_k"]),
+            corner_export_source=str(corner_export["source"]),
+            corner_R1_latch_mm=(min(corner_latch["ns"].values()) if corner_latch.get("ns") else None),
+            corner_R3_latch_mm=((corner_latch.get("st") or {}).get("trigger")),
+            corner_R4_mm=(corner["st"]["dist_mm"] if corner.get("st") else None),
+            corner_R1_window_mm=(corner["ns"]["dist_mm"] if corner.get("ns") else None),
             nut_pivot_B=design.latch.nut_pivot_B,
             sear_pivot_B=sear_pivot_b,
             trigger_pivot_B=trig_pivot_b,

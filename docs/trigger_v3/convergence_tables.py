@@ -60,11 +60,12 @@ def fails_table(rows):
 def facet_table(rows):
     """One row per (case, mu): values at every facet level k and their spread (QS x k, SIMPLIFY_MM / k)."""
     ks = sorted({r["facet_k"] for r in rows})
-    print("\n### Facet resolution of the generated outlines: QS x k, SIMPLIFY_MM / k, k = "
-          + " / ".join(f"{k:g}" for k in ks) + "\n")
+    what = {r.get("what", "mech") for r in rows}
+    sim_txt = ("corner-measure export (sim.CORNER_EXPORT_K): QS x k, SIMPLIFY_MM / k^2" if what == {"corner"} else
+               "mechanics export (sim.EXPORT_FACET_K, corner measure on the same outlines): QS x k, SIMPLIFY_MM / k")
+    print(f"\n### Facet resolution, {sim_txt}, k = " + " / ".join(f"{k:g}" for k in ks) + "\n")
     if any(r.get("R4_raw_mm") is not None for r in rows):
-        print("R4: the check's value before it is rounded to 0.001 mm (facet_study.r4_unrounded).
-")
+        print("R4: the check's value before it is rounded to 0.001 mm (sim output corner_R4_mm).\n")
     print("| case | mu | break deg (each k) | spread deg | R3 mm (each k) | spread | R4 mm (each k) | spread | R1 mm spread "
           "| hold deg spread | pull N spread | N_ns N spread |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|")

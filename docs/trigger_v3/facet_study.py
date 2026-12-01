@@ -1,16 +1,22 @@
-"""TRIG-01, audit section D applied to the geometry: does the break depend on how finely the generator facets arcs?
+"""TRIG-01 / TRIG-11, audit section D applied to the geometry: do the results depend on how finely the generator
+facets arcs?
 
 The generator turns every arc into straight segments (QS = 24 quad segments, then simplify to SIMPLIFY_MM = 0.003 mm
-chord tolerance). The pull statics read the contact normal from the facet in contact, so the normal turns in jumps
-of several degrees as the sear rolls over a round. This study regenerates the parts with finer facets and reruns the
-whole latch cycle, nothing else changed.
+chord tolerance). The spec file is written at that resolution (k = 1). This study regenerates the outlines finer and
+reruns the whole latch cycle, nothing else changed. Two exports can be refined (sim.py, TRIG-11):
 
-    python docs/trigger_v3/facet_study.py <out.json> [procs] [cases] [levels]
+  mech    the outlines the mechanics run on, sim.EXPORT_FACET_K = k: QS * k, SIMPLIFY_MM / k (the TRIG-01 levels).
+          The corner measure is read on the same outlines (sim.CORNER_EXPORT_K = 1), as before TRIG-11's rework.
+  corner  the outlines the corner measure of R1 / R3 / R4 is read on, sim.CORNER_EXPORT_K = k: QS * k,
+          SIMPLIFY_MM / k^2. The mechanics stay on the spec file (EXPORT_FACET_K = 1).
+
+    python docs/trigger_v3/facet_study.py <out.json> [procs] [cases] [levels] [mech|corner]
 
 cases: comma list of case names from audit_out/review_runs (default "nominal"); "worst" = nominal plus the
        instances of the reviewer's worst-20 list (r14.jsonl), as in convergence_study.py.
-levels: comma list of facet refinement factors k (QS * k, SIMPLIFY_MM / k), default "1,2,4,8". Since the TRIG-11
-        rework the sim itself runs on the export at sim.EXPORT_FACET_K (8); the study sets that factor to k.
+levels: comma list of refinement factors k, default "1,2,4,8".
+R1 / R3 / R4 are the sim's own unrounded corner outputs (corner_R1_latch_mm, corner_R3_latch_mm, corner_R4_mm);
+R4_mm is the check's value as reported (rounded to 0.001 mm).
 """
 import json
 import multiprocessing as mp
@@ -23,33 +29,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 MUS = (0.05, 0.15, 0.30)
 
 
-def at_latch_from_output(lc):
-    """R1 / R3 inputs at latch (contact-to-convex-corner distances in the latched frame) on the outlines the sim ran
-    on (its output fields), not on the spec file. gate3_tolerance.run_case measures them on the spec file's outlines
-    (k = 1), which since the TRIG-11 rework is not the export the sim uses (sim.EXPORT_FACET_K)."""
-    from types import SimpleNamespace
-
-    from px2_twin.sims.latch_contact.sim import contact_corner_distances
-    geom = {"nut_pivot_B": lc["nut_pivot_B"], "nut_poly": lc["nut_poly_rel_B"],
-            "sear_pivot_B": lc["sear_pivot_B"], "sear_poly": lc["sear_poly_rel_B"],
-            "trigger_pivot_B": lc["trigger_pivot_B"], "trigger_poly": lc["trigger_poly_rel_B"],
-            "sear_vs_nut": lc.get("sear_vs_nut_rings_rel_B")}
-    latched = [f for f in lc["frames"] if f["phase"] == "pull_away" and f["contact_ns_B"] is not None]
-    return contact_corner_distances(SimpleNamespace(**latched[-1]), geom) if latched else {}
-
-
-def r4_unrounded(lc):
-    """The check's own R4 / R1 values (sim._worst_corner_contact over the latched frame and the D10 window, the
-    same call the check makes) before the check rounds them to 0.001 mm, on the sim's own outlines and frames."""
-    from px2_twin.sims.latch_contact import sim as S
-    from px2_twin.sims.latch_contact.schema import LatchFrame
-    geom = {"nut_pivot_B": lc["nut_pivot_B"], "nut_poly": lc["nut_poly_rel_B"],
-            "sear_pivot_B": lc["sear_pivot_B"], "sear_poly": lc["sear_poly_rel_B"],
-            "trigger_pivot_B": lc["trigger_pivot_B"], "trigger_poly": lc["trigger_poly_rel_B"],
-            "sear_vs_nut": lc.get("sear_vs_nut_rings_rel_B")}
-    frames = [LatchFrame(**f) for f in lc["frames"]]
-    w = S._worst_corner_contact(frames, geom, lc["sear_break_deg"], S.R4_HELD_FRACTION)
-    return {k: (w[k] or {}).get("dist_mm") for k in ("st", "ns")}
+def corner_values(lc):
+    """R1 / R3 at latch and the worst R4 / R1 in the D10 window, unrounded, as the sim measured them (on its corner
+    export). gate3_tolerance.run_case's own at_latch is read on the spec file's k = 1 outlines and is not used."""
+    return {"R3_mm": lc.get("corner_R3_latch_mm"), "R1_mm": lc.get("corner_R1_latch_mm"),
+            "R4_raw_mm": lc.get("corner_R4_mm"), "R1_window_raw_mm": lc.get("corner_R1_window_mm")}
 
 
 def _run(job):
@@ -58,12 +42,12 @@ def _run(job):
     import gate3_tolerance as G3
     G = G3.G
     from px2_twin.sims.latch_contact import sim as S
-    case, dev, mu, k = job
-    q0, s0, k0 = G.QS, G.SIMPLIFY_MM, S.EXPORT_FACET_K
-    # TRIG-11 rework: the sim runs on the generator's export at sim.EXPORT_FACET_K (the spec file is written at
-    # k = 1); the level is that factor, absolute. Same outlines as the TRIG-01 / TRIG-11 #1 method (QS * k,
-    # SIMPLIFY_MM / k in the generator).
-    S.EXPORT_FACET_K = k
+    case, dev, mu, k, what = job
+    k0, c0 = S.EXPORT_FACET_K, S.CORNER_EXPORT_K
+    if what == "mech":
+        S.EXPORT_FACET_K, S.CORNER_EXPORT_K = k, 1
+    else:
+        S.EXPORT_FACET_K, S.CORNER_EXPORT_K = 1, k
     G3._GEN.clear()
     t = time.time()
     cap = {}
@@ -76,34 +60,33 @@ def _run(job):
 
     G3.ENG.run = run
     try:
-        r = G3.run_case(dev, mu, f"facet_{case}_{mu}_{k}".replace("[", "(").replace("]", ")"))
+        r = G3.run_case(dev, mu, f"facet_{what}_{case}_{mu}_{k}".replace("[", "(").replace("]", ")"))
     finally:
         G3.ENG.run = eng_run
-        S.EXPORT_FACET_K = k0
+        S.EXPORT_FACET_K, S.CORNER_EXPORT_K = k0, c0
         G3._GEN.clear()
     lc = cap.get("lc", {})
-    at = at_latch_from_output(lc) if lc else {}
-    w = r4_unrounded(lc) if lc else {}
-    return {"case": case, "mu": mu, "facet_k": k, "QS": int(q0 * k), "simplify_mm": s0 / k,
+    sd = k if what == "mech" else k * k
+    return {"case": case, "mu": mu, "what": what, "facet_k": k, "QS": int(G.QS * k), "simplify_mm": G.SIMPLIFY_MM / sd,
+            "export_facet_k": lc.get("export_facet_k"), "corner_export_facet_k": lc.get("corner_export_facet_k"),
+            "corner_export_source": lc.get("corner_export_source"),
             "captured": r["captured"], "released": r["released"], "break_deg": r["break_deg"],
-            "export_facet_k": lc.get("export_facet_k"), "export_source": lc.get("export_source"),
-            "R3_mm": (at.get("st") or {}).get("trigger"),
-            "R1_mm": min((at.get("ns") or {"x": None}).values(), default=None),
+            **corner_values(lc),
             "st_contact_model": lc.get("st_contact_model"), "st_fallback_poses": lc.get("st_fallback_poses"),
             "ns_contact_model": lc.get("ns_contact_model"), "ns_fallback_poses": lc.get("ns_fallback_poses"),
             "R4_mm": r["checks"].get("latch_corner_contact", {}).get("value"),
-            "R4_raw_mm": w.get("st"), "R1_window_raw_mm": w.get("ns"),
             "hold_deg": r["neutral_deg"], "pull_N": r["pull_N"], "N_ns": r["N_ns"], "N_st": r["N_st"],
             "checks": r["checks"], "s": round(time.time() - t, 1)}
 
 
-def main(out, procs="4", cases="nominal", levels="1,2,4,8"):
+def main(out, procs="4", cases="nominal", levels="1,2,4,8", what="mech"):
     from convergence_study import _devs
+    assert what in ("mech", "corner")
     devs, worst = _devs()
     if cases == "worst":
         cases = ",".join(["nominal"] + worst)
     ks = [float(x) for x in levels.split(",")]
-    jobs = [(c, devs[c], mu, k) for c in cases.split(",") for mu in MUS for k in ks]
+    jobs = [(c, devs[c], mu, k, what) for c in cases.split(",") for mu in MUS for k in ks]
     rows = []
     with mp.get_context("spawn").Pool(int(procs)) as pool:
         for row in pool.imap_unordered(_run, jobs):
@@ -117,7 +100,7 @@ def main(out, procs="4", cases="nominal", levels="1,2,4,8"):
         for mu in MUS:
             g = [r for r in rows if r["case"] == c and r["mu"] == mu]
             print(f"{c} {mu} | " + " / ".join(f"{r['break_deg']:.4f}" for r in g) + " | "
-                  + " / ".join(str(r["R4_mm"]) for r in g) + " | " + " / ".join(str(r["pull_N"]) for r in g))
+                  + " / ".join(str(r["R4_raw_mm"]) for r in g) + " | " + " / ".join(str(r["pull_N"]) for r in g))
 
 
 if __name__ == "__main__":

@@ -148,16 +148,6 @@ MC777_102 = {"tol_ns_face_mm": 0.005384757595378001, "tol_st_face_mm": -0.068786
                       "trigger": [0.0003791048808143519, -0.013872431698705289]}}
 
 
-def _corner_at_latch(lc):
-    from types import SimpleNamespace
-    geom = {"nut_pivot_B": lc["nut_pivot_B"], "nut_poly": lc["nut_poly_rel_B"], "sear_pivot_B": lc["sear_pivot_B"],
-            "sear_poly": lc["sear_poly_rel_B"], "trigger_pivot_B": lc["trigger_pivot_B"],
-            "trigger_poly": lc["trigger_poly_rel_B"], "sear_vs_nut": lc.get("sear_vs_nut_rings_rel_B")}
-    f = [f for f in lc["frames"] if f["phase"] == "pull_away" and f["contact_ns_B"] is not None][-1]
-    d = S.contact_corner_distances(SimpleNamespace(**f), geom)
-    return d["st"]["trigger"], min(d["ns"].values())
-
-
 def _r4(res):
     return next(c.value for c in res.checks if c.id == "latch_corner_contact")
 
@@ -177,24 +167,40 @@ def test_exact_contact_does_not_depend_on_the_facets(tmp_path, monkeypatch):
     assert abs(a["latched_N_ns_N"] - b["latched_N_ns_N"]) <= 0.5
 
 
-def test_delivered_export_is_converged_for_the_corner_measure(tmp_path, monkeypatch):
-    """TRIG-11 rework (audit #1 finding 1): the twin runs on the generator's export at EXPORT_FACET_K = 8, where the
-    check's own corner measure has stopped moving. mc777_102 at mu 0.15 (R4 0.303 / 0.313 / 0.311 / 0.296 mm at
-    k = 1 / 2 / 4 / 8): R1, R3, R4 and the break at the delivered export match k = 16 within the stated tolerances,
-    and R4 is the converged 0.296 (a FAIL of R4 >= 0.3), not the 0.303 PASS that the k = 1 export reports."""
-    d = _instance(MC777_102, tmp_path, 0.15)
-    assert S.EXPORT_FACET_K == 8
+def test_corner_measure_converged_on_the_delivered_export(tmp_path, monkeypatch):
+    """TRIG-11 rework (audit #1 finding 1): the corner measure of R1 / R3 / R4 is read on the generator's export at
+    CORNER_EXPORT_K (chord tolerance / k^2), where it has stopped moving. mc777_55 at mu 0.15 jumped most with the
+    1/k chord tolerance (R4 0.2974 / 0.2990 / 0.2904 / 0.2904 mm at k = 1 / 8 / 16 / 32, R3 by 0.0086 mm): at the
+    delivered export R1, R3, R4 match the export refined twice more (k = 64) within the stated 0.001 mm, and the
+    break within 0.001 deg."""
+    d = _instance(MC777_55, tmp_path, 0.15)
+    assert S.CORNER_EXPORT_K == 16 and S.EXPORT_FACET_K == 1
     ra = TwinEngine().run(d, targets=["latch_contact"])
-    monkeypatch.setattr(S, "EXPORT_FACET_K", 16)
+    monkeypatch.setattr(S, "CORNER_EXPORT_K", 64)
     rb = TwinEngine().run(d, targets=["latch_contact"])
     a, b = ra.sims["latch_contact"], rb.sims["latch_contact"]
-    assert (a["export_facet_k"], b["export_facet_k"]) == (8, 16)
-    assert a["export_source"].startswith("generator ")
+    assert (a["corner_export_facet_k"], b["corner_export_facet_k"]) == (16, 64)
+    assert a["corner_export_source"].startswith("generator ")
     assert abs(a["sear_break_deg"] - b["sear_break_deg"]) <= TOL_BREAK_DEG
-    assert abs(_r4(ra) - _r4(rb)) <= TOL_CORNER_MM
-    for xa, xb in zip(_corner_at_latch(a), _corner_at_latch(b)):  # R3, R1
-        assert abs(xa - xb) <= TOL_CORNER_MM
-    assert _r4(ra) == pytest.approx(0.296, abs=0.0005)
+    for key in ("corner_R4_mm", "corner_R3_latch_mm", "corner_R1_latch_mm", "corner_R1_window_mm"):
+        assert abs(a[key] - b[key]) <= TOL_CORNER_MM, key
+    assert round(a["corner_R4_mm"], 3) == _r4(ra)                  # the check reads the same value
+
+
+def test_corner_points_identical_to_all_pairs():
+    """The searchsorted version of convex_corner_points returns exactly what the O(n^2) version returns, on the CAD
+    polygons and on the candidate's exports at k = 1, 8 and the corner export, at several placements."""
+    raw = json.loads((SNAPSHOTS_DIR / "trigger_v3_candidate.json").read_text(encoding="utf-8"))
+    lc = load_snapshot().latch
+    polys = [lc.nut_poly_rel, lc.sear_poly_rel, lc.trigger_poly_rel]
+    for k, sd in ((1, 1), (8, 8), (S.CORNER_EXPORT_K, S.CORNER_EXPORT_K ** 2)):
+        g = G.generate(raw["parameters"], facet_k=k, simplify_div=sd)["profiles_rel_B"]
+        polys += [g["nut"], g["sear"], g["trigger"]] + g["sear_vs_nut"]
+    for poly in polys:
+        for ang in (0.0, 13.7, -41.2):
+            q = S._place_b((-200.0, 10.0), poly, ang)
+            a, b = S.convex_corner_points(q), S._convex_corner_points_all_pairs(q)
+            assert a.shape == b.shape and (a == b).all()
 
 
 def test_spec_whose_outlines_are_not_the_generators_is_not_refined(tmp_path):
@@ -206,10 +212,10 @@ def test_spec_whose_outlines_are_not_the_generators_is_not_refined(tmp_path):
     raw["profiles_rel_B"]["sear"][0][0] += 0.01
     q = tmp_path / "edited.json"
     q.write_text(json.dumps(raw))
-    got, info = S._spec_geometry(str(q))
-    assert info["export_facet_k"] == 1 and got["profiles_rel_B"] == raw["profiles_rel_B"]
-    got, info = S._spec_geometry(str(p))
-    assert info["export_facet_k"] == S.EXPORT_FACET_K
+    got, info = S._spec_geometry(str(q), 16, 256)
+    assert info["facet_k"] == 1 and got["profiles_rel_B"] == raw["profiles_rel_B"]
+    got, info = S._spec_geometry(str(p), 16, 256)
+    assert info["facet_k"] == 16 and info["simplify_div"] == 256
     assert len(got["profiles_rel_B"]["trigger"]) > len(raw["profiles_rel_B"]["trigger"])
     assert got["pivots_B"] == raw["pivots_B"]
 

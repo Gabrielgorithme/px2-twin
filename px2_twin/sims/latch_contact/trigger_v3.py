@@ -451,15 +451,17 @@ def _ccw_list(poly: Polygon, origin) -> list[list[float]]:
     return [[round(float(x), 5), round(float(z), 5)] for x, z in rel]
 
 
-def generate(params: dict[str, Any], facet_k: float = 1) -> dict[str, Any]:
+def generate(params: dict[str, Any], facet_k: float = 1, simplify_div: float | None = None) -> dict[str, Any]:
     """Outlines of the three parts from the named features. facet_k refines the export (TRIG-11): arcs get
-    QS * facet_k quad segments and the chord tolerance is SIMPLIFY_MM / facet_k. facet_k = 1 is the export written
-    to the committed spec files; the latch sim runs on a finer export of the same features (sim.EXPORT_FACET_K),
-    because the corner measure of R1 / R3 / R4 reads the outline's vertices (docs/trigger_v3/convergence.md 8.4)."""
+    QS * facet_k quad segments and the chord tolerance is SIMPLIFY_MM / simplify_div (default facet_k). facet_k = 1
+    is the export written to the committed spec files. The corner measure of R1 / R3 / R4 reads the outline's
+    vertices; the latch sim measures it on a finer export of the same features (sim.CORNER_EXPORT_K, with
+    simplify_div = facet_k ** 2 so that the simplification keeps the arc vertices; docs/trigger_v3/convergence.md 8.7)."""
     global QS, SIMPLIFY_MM
-    if facet_k != 1:
+    sdiv = facet_k if simplify_div is None else simplify_div
+    if facet_k != 1 or sdiv != 1:
         q0, s0 = QS, SIMPLIFY_MM
-        QS, SIMPLIFY_MM = int(round(q0 * facet_k)), s0 / facet_k
+        QS, SIMPLIFY_MM = int(round(q0 * facet_k)), s0 / sdiv
         try:
             return generate(params)
         finally:
