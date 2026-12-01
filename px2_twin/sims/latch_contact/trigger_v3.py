@@ -66,6 +66,19 @@ DEFAULTS: dict[str, Any] = {
     # the 7075 step lies entirely under the blade tip (never in the dowel's path) and backs the blade's rebate
     # shoulder in the outboard direction. None = open outboard end (geometry up to TRIG-03).
     "ns_blade_end_step": None,      # {"len_mm": L, "h_mm": h}
+    # Thickness of the nut catch insert alone (TRIG-03 option A, Gabriel 2026-12-01: hardened ground insert >= 1.0
+    # thick, tip step 0.35 so the tip stays 0.65). The face position, the 0.15 proud land and the recess stay as set
+    # by blade_t_mm / blade_pocket_depth_mm; only the pocket floor goes deeper. None = blade_t_mm (shared with the
+    # trigger insert, geometry up to TRIG-03).
+    "ns_blade_t_mm": None,
+    # Land relief over the inboard end of a long nut blade (TRIG-03 option A). When the blade runs inboard past the
+    # old land, its proud part would be buried under the notch fillet: a closed slot nothing can cut, or a 7075 lip
+    # over the blade face. True = the land (blade_t - pocket depth below the face) is FILED flat inboard to
+    # ns_land_relief_clear_mm past the blade end, ending in a square shoulder up to the notch fillet (ENGRAVE + FILE).
+    # Not a Ø2 pass: a cutter whose arc clears the blade face up to s_in 2.88 leaves the pivot bore wall at
+    # 1.38-1.43 (< R11 1.5), docs/trigger_v3/trig03_optA.py.
+    "ns_land_relief": False,
+    "ns_land_relief_clear_mm": 0.05,
     # sear-trigger
     "st_r_trig_mm": 16.0,
     "st_hold_deg": -3.5,
@@ -267,6 +280,18 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
             body = body.difference(mask.difference(shifted))
         feats.append({"feature": "closer_face_setback", "mm": p["ns_closer_face_trim_mm"], "at_rel_pivot": p["ns_closer_face_pt_rel"]})
     body = _largest(_break(_close(body, p["tool_r_mm"]), p["edge_break_mm"]))
+    if p.get("ns_land_relief"):
+        # filed after milling, so the tool-radius fill above must not round its square shoulder
+        tin = -t_face
+        proud = p["blade_t_mm"] - p["blade_pocket_depth_mm"]
+        s_end = p["ns_blade_len_in_mm"] + p["ns_land_relief_clear_mm"]
+        q0, q1 = C - d * proud - tin * 0.2, C - d * proud + tin * s_end
+        relief = Polygon([q0, q1, q1 + d * (proud + 0.6), q0 + d * (proud + 0.6)])   # up into the notch fillet only
+        body = _largest(_break(body.difference(relief), p["edge_break_mm"]))
+        L["_nut_land_relief"] = {"land_end": q1, "s_end": s_end, "land_below_face_mm": proud}
+        feats.append({"feature": "catch_land_relief", "method": "ENGRAVE + FILE: land filed flat, square shoulder",
+                      "land_below_face_mm": proud, "land_to_s_mm": round(s_end, 3),
+                      "why": "opens the proud inboard end of the long catch blade (no closed slot, no 7075 lip)"})
     # blade: from the contact inward (toward the pivot) by blade_len_in, outward to the periphery edge
     r_c = float(np.linalg.norm(C - N))
     out_len = p["ns_R_periphery_mm"] - r_c - 0.05
@@ -274,7 +299,8 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
     t_in = -t_face
     a = C + t_in * p["ns_blade_len_in_mm"]
     b = C - t_in * out_len
-    blade = Polygon([a, b, b - d * p["blade_t_mm"], a - d * p["blade_t_mm"]])
+    tb = float(p.get("ns_blade_t_mm") or p["blade_t_mm"])             # nut insert thickness (face at C, back at C - d tb)
+    blade = Polygon([a, b, b - d * tb, a - d * tb])
     step = p.get("ns_blade_end_step")
     shift = d * p["tol_ns_face_mm"]                                     # as-built: + = face proud (toward the dowel)
     full = affinity.translate(_break(blade, p["edge_break_mm"]), *shift)   # blade footprint = pocket
@@ -285,8 +311,8 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
         Ls, hs = float(step["len_mm"]), float(step["h_mm"])
         s0 = b + t_in * Ls                                              # shoulder line on the face, Ls inboard of b
         m = 0.2                                                         # overshoot so the cut leaves no sliver
-        rebate = Polygon([s0 - d * (p["blade_t_mm"] - hs), b - t_in * m - d * (p["blade_t_mm"] - hs),
-                          b - t_in * m - d * (p["blade_t_mm"] + m), s0 - d * (p["blade_t_mm"] + m)])
+        rebate = Polygon([s0 - d * (tb - hs), b - t_in * m - d * (tb - hs),
+                          b - t_in * m - d * (tb + m), s0 - d * (tb + m)])
         rebate = affinity.translate(rebate, *shift)
         blade = affinity.translate(_break(blade.difference(affinity.translate(rebate, *(-shift))), p["edge_break_mm"]), *shift)
         step_body = full.intersection(rebate)
@@ -300,8 +326,8 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
     if step_body is not None:
         body = _largest(unary_union([body, step_body]).buffer(1e-6).buffer(-1e-6))
     feats.append({"feature": "catch_blade_insert", "material": "SK5/1095 ~Rc60, ground face = contact",
-                  "len_mm": p["ns_blade_len_in_mm"] + out_len, "thick_mm": p["blade_t_mm"],
-                  "pocket": "0.50 deep, square ends: ENGRAVE + FILE (±0.05)", "contact_to_outer_edge_mm": out_len,
+                  "len_mm": p["ns_blade_len_in_mm"] + out_len, "thick_mm": tb,
+                  "pocket": f"{tb - (p['blade_t_mm'] - p['blade_pocket_depth_mm']):.2f} deep, square ends: ENGRAVE + FILE (±0.05)", "contact_to_outer_edge_mm": out_len,
                   "contact_to_inner_edge_mm": p["ns_blade_len_in_mm"]})
     if step:
         feats.append({"feature": "catch_blade_outboard_step",
@@ -311,7 +337,7 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
                                  "long between the inboard wall and the step face; both square inside corners ENGRAVE + "
                                  "FILE, or edge setup with a flat end mill"),
                       "blade": (f"rebate {float(step['h_mm']):g} deep x {float(step['len_mm']):g} long ground on the back "
-                                f"of the outboard end; tip {p['blade_t_mm'] - float(step['h_mm']):.2f} thick"),
+                                f"of the outboard end; tip {tb - float(step['h_mm']):.2f} thick"),
                       "assembly": "blade pushed outboard against the step face while the bond cures",
                       "why": "7075 wall backs the blade in the outboard drag direction at release (R9c, review B3)"})
     # final edge break on the assembled outline: the blade/body junctions (catch edge!) get the same break

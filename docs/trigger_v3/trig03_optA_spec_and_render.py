@@ -1,0 +1,133 @@
+"""TRIG-03 option A: candidate specs, the latch audit on them, and a render of the nut catch blade (frame B, to scale).
+
+Writes (generated, do not edit by hand):
+  docs/trigger_v3/trigger_v31_nut_optA_spec.json, ..._optA2_spec.json : trigger_v3_candidate + the parameter files
+      trig03_optA_params.json (s_in 2.88, as decided) and trig03_optA2_params.json (s_in 3.2, chosen). Usable as
+      latch.profile_spec_file. Not released; TRIG-10 releases.
+  docs/trigger_v3/trig03_optA_nut.png : nut catch zone, as released vs A2, plus the two blade ends close up.
+  audit_out/trig03_optA*/ : tools.latch_audit report and contact render on each spec (--tool-r 1.0, edge break 0.1).
+
+    python docs/trigger_v3/trig03_optA_spec_and_render.py
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists())
+sys.path.insert(0, str(ROOT))
+HERE = Path(__file__).resolve().parent
+VARIANTS = {"optA": "trig03_optA_params.json", "optA2": "trig03_optA2_params.json"}
+
+
+def specs():
+    from px2_twin.sims.latch_contact import trigger_v3 as G
+    cand = json.loads((ROOT / "data/cad_snapshots/trigger_v3_candidate.json").read_text(encoding="utf-8"))
+    out = {}
+    for k, f in VARIANTS.items():
+        over = json.loads((HERE / f).read_text(encoding="utf-8"))
+        params = {**cand["parameters"], **over}
+        spec = {**cand, **G.generate(params), "parameters": params, "name": f"trigger_v31_nut_{k}",
+                "note": (f"TRIG-03 option A candidate (generated: do not edit by hand): trigger_v3_candidate + {f}. "
+                         "Not released; TRIG-10 releases.")}
+        path = HERE / f"trigger_v31_nut_{k}_spec.json"
+        path.write_text(json.dumps(spec, indent=1), encoding="utf-8")
+        out[k] = path
+    return out
+
+
+def audit(name, spec_path):
+    from px2_twin.core.cad_import import load_snapshot
+    from px2_twin.core.engine import TwinEngine, load_preset
+    from tools import latch_audit as LA
+    design = load_preset("trigger_v3_candidate")
+    design.latch.profile_spec_file = str(spec_path)
+    eng, cad = TwinEngine(), load_snapshot()
+    eng.clear_cache()
+    lc = eng.run(design, cad=cad).sims["latch_contact"]
+    out = ROOT / "audit_out" / f"trig03_{name}"
+    out.mkdir(parents=True, exist_ok=True)
+    rep = {"spec": str(spec_path), "captured": lc["captured"], "released": lc["released"],
+           "break_deg": lc["sear_break_deg"], "pull_N": lc["peak_trigger_pull_N"], "frames": {}}
+    for nm, f in LA.key_frames(lc).items():
+        rep["frames"][nm] = {"contacts": LA.contact_metrics(lc, f), "as_machined": LA.as_machined_delta(lc, f, 1.0, 0.1)}
+    rep["render"] = str(LA.render(lc, out, f"trig03_{name}"))
+    (out / f"trig03_{name}_audit.json").write_text(json.dumps(rep, indent=2, default=str))
+    return rep
+
+
+def render():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from px2_twin.core.cad_import import load_snapshot
+    from px2_twin.sims.latch_contact import trigger_v3 as G
+    cand = json.loads((ROOT / "data/cad_snapshots/trigger_v3_candidate.json").read_text(encoding="utf-8"))["parameters"]
+    over = json.loads((HERE / VARIANTS["optA2"]).read_text(encoding="utf-8"))
+    lc = load_snapshot().latch
+    fig, axs = plt.subplots(2, 2, figsize=(13, 10.5))
+    panels = [("as released: 0.65 blade, pocket open at the outboard end", {}, None),
+              ("TRIG-03 A2: insert 1.0, tip step 0.35 x 1.0, s_in 3.2, filed land relief", over, None),
+              ("A2 inboard end: pocket end wall 0.85, filed land + square shoulder", over, "in"),
+              ("A2 outboard end: 7075 step backs the shoulder; tip 0.65 as released", over, "out")]
+    for ax, (title, o, zoom) in zip(axs.flat, panels):
+        p = {**G.DEFAULTS, **cand, **o}
+        L = G.derive(p)
+        nut, _ = G._nut(p, L, lc.nut_poly_rel)
+        blade = L["_nut_blade"]
+        body = nut.difference(blade)
+        for geom, col, lab in ((body, "#b9c0c8", "7075-T6 nut"), (blade, "#34437f", "hardened insert")):
+            for k, q in enumerate([geom] if geom.geom_type == "Polygon" else list(geom.geoms)):
+                if q.area < 1e-6:
+                    continue
+                x, y = q.exterior.xy
+                ax.fill(x, y, color=col, ec="k", lw=0.5, label=lab if k == 0 else None)
+        N, C, d, Pn = L["N"], L["C_ns"], L["d_ns"], L["P_n"]
+        t = np.array([-d[1], d[0]])
+        t = t if np.dot(t, C - N) > 0 else -t
+        out_len = p["ns_R_periphery_mm"] - float(np.linalg.norm(C - N)) - 0.05
+        K = C + t * out_len
+        ax.add_patch(plt.Circle(N, 1.525, fc="white", ec="k", lw=0.6))
+        ax.add_patch(plt.Circle(Pn, 1.5, fc="none", ec="#c0392b", lw=1.2, label="nose dowel Ø3 at latch"))
+        ax.add_patch(plt.Circle(K + d * 1.5, 1.5, fc="none", ec="#c0392b", lw=0.8, ls="--", label="dowel at the catch edge"))
+        if zoom is None:
+            ax.annotate("", xy=C + t * 0.9 - d * 1.5, xytext=C - d * 1.5, arrowprops=dict(arrowstyle="->", color="#c0392b"))
+            ax.text(*(C + t * 0.05 - d * 1.85), "drag at release", fontsize=7, color="#c0392b")
+            ax.annotate("", xy=C - t * 0.9 - d * 2.2, xytext=C - d * 2.2, arrowprops=dict(arrowstyle="->", color="#7f5f00"))
+            ax.text(*(C - t * 1.6 - d * 2.55), "creep: both ways", fontsize=7, color="#7f5f00")
+            c = (C + N) / 2 - t * 0.0
+            ax.set_xlim(Pn[0] - 2.6, N[0] + 1.8)
+            ax.set_ylim(Pn[1] - 3.6, N[1] + 1.8)
+            ax.plot([Pn[0] - 2.2, Pn[0] - 1.2], [Pn[1] - 3.3] * 2, "k-", lw=2)
+            ax.text(Pn[0] - 2.2, Pn[1] - 3.2, "1 mm", fontsize=7)
+        else:
+            c = C - t * p["ns_blade_len_in_mm"] if zoom == "in" else K - t * 0.6
+            ax.set_xlim(c[0] - 1.1, c[0] + 1.1)
+            ax.set_ylim(c[1] - 1.0, c[1] + 0.9)
+            ax.plot([c[0] - 1.0, c[0] - 0.5], [c[1] - 0.9] * 2, "k-", lw=2)
+            ax.text(c[0] - 1.0, c[1] - 0.85, "0.5 mm", fontsize=7)
+        ax.set_aspect("equal")
+        ax.grid(alpha=0.25)
+        ax.set_title(title, fontsize=9)
+        ax.set_xlabel("x_B (mm)")
+        ax.set_ylabel("z_B (mm)")
+    axs[0, 0].legend(fontsize=6.5, loc="upper left")
+    fig.suptitle("PX2 nut catch insert, TRIG-03 option A (frame B, latched pose, side view; generated geometry, nominal)",
+                 fontsize=10)
+    fig.tight_layout()
+    fig.savefig(HERE / "trig03_optA_nut.png", dpi=110)
+
+
+def main():
+    paths = specs()
+    render()
+    for k, pth in paths.items():
+        r = audit(k, pth)
+        print(k, {x: r[x] for x in ("captured", "released", "break_deg", "pull_N", "render")})
+        for nm, f in r["frames"].items():
+            print("  ", nm, json.dumps(f["contacts"], default=str)[:400])
+
+
+if __name__ == "__main__":
+    main()

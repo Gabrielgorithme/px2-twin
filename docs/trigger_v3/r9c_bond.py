@@ -38,6 +38,7 @@ NU_A = 0.38                  # adhesive Poisson ratio (assumed)
 G_AL = 26.9                  # 7075-T6 shear modulus, GPa
 T_BOND = (0.02, 0.08)        # bond line, mm: 0.05 +- 0.03 (D12 band)
 GAPS = (0.0, 0.01, 0.02, 0.05)   # adhesive-filled gap between blade end / shoulder and the wall, mm
+WALL_BREAK = 0.05            # edge break on each mating corner of a wall (step top edge, blade shoulder), mm (assumed spec)
 INBOARD_BASE_MM = 3.0        # nut body behind the inboard pocket wall, taken as a 3 mm block (assumed, conservative)
 
 
@@ -48,16 +49,19 @@ def _geometry(params):
     r_c = float(np.linalg.norm(L["C_ns"] - L["N"]))
     out_len = p["ns_R_periphery_mm"] - r_c - 0.05
     length = p["ns_blade_len_in_mm"] + out_len
-    depth = p["blade_pocket_depth_mm"]
+    tb = float(p.get("ns_blade_t_mm") or p["blade_t_mm"])       # nut insert thickness (option A: 1.0)
+    depth = tb - (p["blade_t_mm"] - p["blade_pocket_depth_mm"])  # pocket depth below the land at the inboard end
     step = p.get("ns_blade_end_step")
     g = {"blade_len_mm": round(length, 4), "contact_to_outboard_end_mm": round(out_len, 4),
          "contact_to_inboard_end_mm": p["ns_blade_len_in_mm"], "bond_area_mm2": round(length * W, 3),
-         "inboard_wall": {"h_mm": depth, "area_mm2": round(depth * W, 3), "base_len_mm": INBOARD_BASE_MM}}
+         "inboard_wall": {"h_mm": depth, "area_mm2": round((depth - 2 * WALL_BREAK) * W, 3), "base_len_mm": INBOARD_BASE_MM}}
     if step:
-        g["outboard_wall"] = {"h_mm": float(step["h_mm"]), "area_mm2": round(float(step["h_mm"]) * W, 3),
+        # bearing area = the flat left between the edge breaks of both mating corners (audit TRIG-03.1 F1)
+        flat = float(step["h_mm"]) - 2 * WALL_BREAK
+        g["outboard_wall"] = {"h_mm": float(step["h_mm"]), "flat_mm": round(flat, 3), "area_mm2": round(flat * W, 3),
                               "base_len_mm": float(step["len_mm"]),
                               "shoulder_to_contact_mm": round(out_len - float(step["len_mm"]), 4),
-                              "blade_tip_thick_mm": round(p["blade_t_mm"] - float(step["h_mm"]), 3)}
+                              "blade_tip_thick_mm": round(tb - float(step["h_mm"]), 3)}
     else:
         g["outboard_wall"] = None
     return g
