@@ -21,10 +21,12 @@ Energy for the shot: **19.567 J** above brace. This is STR-11's build string on 
 | left in the bow and strings at exit | 2.86 J | 1.30 J | 0.61 J |
 | string peak per primary half (closure) | 1151 N | 707 N | 425 N |
 | North Star's 65 % placeholder (`assumed`): J, m/s | 12.72, 50.5 | 12.72, 39.6 | 12.72, 31.3 |
-| BAL-03 as submitted (not merged, not audited): m/s, J, eff | 58.38, 17.00, 0.869 | 47.45, 18.23, 0.932 | 38.08, 18.80, 0.961 |
+| BAL-03 as submitted (not merged, not audited), its nominal nock (kink 1.25): m/s, J, eff | 58.38, 17.00, 0.869 | 47.45, 18.23, 0.932 | 38.08, 18.80, 0.961 |
+| BAL-03's model at this nock (kink 0.585), designed masses (scratch run, not merged) | 58.38, 17.01, 0.869 | 47.43, 18.22, 0.931 | 38.04, 18.76, 0.959 |
+| peak force on the bolt, BAL-03's model at this nock | 298 N at 1.18 ms | 400 N at 1.21 ms | 524 N at 1.26 ms |
 
 - Every row comes from BAL-02's closure (`method` = closure); none needed the reference solution at EA 300 kN. At EA 150 kN the 154 gr row comes from the reference.
-- **The 65 % placeholder is now beaten by the model at every mass.** BAL-02 gives 0.845 to 0.965, an upper estimate with no limb modes, hysteresis or friction. BAL-03 (submitted, not merged) agrees within 2.6 %. Per Gabriel, the 65 % stays the North Star's assumed figure until BAL-03 is merged. It is not edited here.
+- **The 65 % placeholder is now beaten by the model at every mass.** BAL-02 gives 0.845 to 0.965, an upper estimate with no limb modes, hysteresis or friction. BAL-03 (submitted, not merged) agrees within 2.6 % on efficiency, and within 1.4 % on speed at this nock. Per Gabriel, the 65 % stays the North Star's assumed figure until BAL-03 is merged. It is not edited here.
 - From 154 to 250 gr the bolt gains 1.62 J and the string peak drops by 444 N per half. From 250 to 400 gr it gains 0.72 J and drops another 282 N. The North Star floor is 11 J at the bolt; all three clear it at E 35.
 - **Reading (advice, not a decision): B250.** It recovers about 70 % of what is left to gain over B154 (1.62 of 2.34 J). It cuts the after-shot string peak by 39 %. It still leaves at 47 m/s. B400 adds 0.72 J and leaves at 38 m/s with a 14.7 mm shorter reach past the nut (its tip is inside the body). B154 is the benchmark's weight. Its shaft has the least buckling margin (§5), and its string peak is 2.7 × the B400's. BAL-04 has the after-shot loads.
 
@@ -66,7 +68,7 @@ Energy for the shot: **19.567 J** above brace. This is STR-11's build string on 
 - **Geometry.** Per half, the slack is **2.245 mm** with this nock. A square end of the same width gives 1.823 mm (0.2 break) and a sharp one 1.743 mm.
 - **The choice.** The full round costs **0.42 mm per half** more slack than a square end. It gives the cord a bend radius of **1.25 instead of 0.2**; the claws themselves give R 0.5.
 - **Why.** The nock is where the string turns about 76° per side at release and carries the launch. The radius protects the string, which is the part that breaks.
-- **The price in joules is BAL-03's to give.** It needs a run at kink 0.585. If it is more than about 0.2 J at the chosen bolt, the fallback is R 0.5 corners (slack 1.944, kink 0.985, bend R 0.5 like the claws).
+- **The price in joules is small.** BAL-03's model as submitted (scratch run, not merged, not audited; `docs/ballistics/bolt_bal03_crosscheck.py` and `.txt`) gives, against a square end with a 0.2 break, **+0.007 / −0.008 / −0.039 J** at 154 / 250 / 400 gr. Its slack at release, 2.251 mm per half, matches this geometry's 2.245. The threshold for falling back to R 0.5 corners (slack 1.944, kink 0.985, bend R 0.5 like the claws) was 0.2 J, so the full round stays.
 
 **Alternatives** (study §5; tang 12 long and 4 tall on the Ø5 shaft, same latched state):
 
@@ -137,8 +139,10 @@ The design load is 600 N, the nut overload (North Star §4). The force on the ho
 | tang at 600 N: compression + bending from the string offset (≤ 0.57 mm) | 112 MPa against 503 (4.5 ×) | 112 against 880 (7.9 ×) | 112 against 350 (3.1 ×) |
 | tang buckling, fixed-free | 6.4 kN | 10.2 kN | 18.3 kN |
 
-- **B154 has the thin margin.** Its 7075 rod reaches Euler at 1.10 × 600 N under a constant load. A uniform rod pushed at one end carries a load that falls along it, which gives about 2 ×.
-- **The dynamic peak on the bolt is not known here.** It comes when the string comes taut after the slack (BAL-03). BAL-05 owns bolt flex, and should take this first.
+- **Against 600 N, B154 has the thin margin.** Its 7075 rod reaches Euler at 1.10 × 600 N under a constant load. A uniform rod pushed at one end carries a load that falls along it, which gives about 2 ×.
+- **The bolt never sees 600 N.** BAL-03's model as submitted (scratch run at this nock, not merged; `bolt_bal03_crosscheck.txt`) puts the peak force on the bolt at **298 / 400 / 524 N** (154 / 250 / 400 gr). It comes 0.11 to 0.19 ms after the string comes taut, about 0.1 mm into the stroke, and reads the same at 10 µs and 2 µs recording. The mean force over the stroke is 117 to 129 N.
+- **Margins against those peaks.** Constant-load Euler gives **2.2 / 2.5 / 4.2 ×**; the falling-load figure gives 4.2 / 4.6 / 7.8 ×. The tang carries less than 112 MPa.
+- **Still open.** The peak follows the snap after the slack, so it moves with string EA and damping. BAL-05 owns bolt flex and the dynamic check.
 
 ## 6. Findings for other lanes
 
@@ -170,7 +174,13 @@ The design load is 600 N, the nut overload (North Star §4). The force on the ho
 - **Hand formulas.** Euler and the tang stress use handbook constants and are not checks.
 - **Energy cases.** Only E 35 and the STR-11 build string. Other strings, E values and the nut pivot at z 16 are BAL-02's.
 
-## 9. Reproduce
+## 9. Checked, besides the plugin's checks
+
+- **Neighbours in the CAD.** Every visible part of export 2026-11-30_v1 in the Load pose was searched for mesh vertices inside the bolt's envelope (tang box, Ø5 shaft to x +20, and the tang swept forward to brace). Only the BoltGuide's front end has any: 7 vertices at x −16.0, z 23.56. Over its last ~10 mm the trough bottom rises 0.055 above the straight line fitted from x −165 to −25 (residuals there ≤ 0.006), and the bolt rests on that rise. This moves the nock's z by under 0.01 mm. No other part enters the envelope. (Scratch script; the method is the plugin's mesh reader with a 0.02 inset.)
+- **Time step of the launch rows.** BAL-02's closure at dt 2 / 1 / 0.5 µs gives 57.5647 ×3, 47.3528 / 47.3526 / 47.3526 and 38.1581 / 38.1580 / 38.1576 m/s at the designed masses. The reference solution at 1 / 0.5 µs gives 58.4073 ×2, 47.5263 ×2 and 38.1962 ×2. The closure lies 1.4 / 0.4 / 0.1 % under the reference, inside its stated band.
+- **Mutations.** A 2.85 tang fails `bolt_nock_fits_groove`, a 5.0 tall tang fails `bolt_tang_clears_groove_floor`, and a 2 mm tang fails `bolt_string_clears_shaft` (`test_checks_can_fail`).
+
+## 10. Reproduce
 
 ```
 python -m pytest -q px2_twin/sims/bolt/test_sim.py

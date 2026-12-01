@@ -1,0 +1,20 @@
+## 1. Nock end shape (kink y), BAL-03 model
+kink 1.250 2.5 sharp (BAL-03 nominal)   154 gr: v  58.370 m/s  KE 17.003 J  eff 0.8690  string slack at release 1.747 mm/half, first taut 0.909 ms
+kink 1.250 2.5 sharp (BAL-03 nominal)   250 gr: v  47.449 m/s  KE 18.233 J  eff 0.9318  string slack at release 1.747 mm/half, first taut 0.909 ms
+kink 1.250 2.5 sharp (BAL-03 nominal)   400 gr: v  38.077 m/s  KE 18.795 J  eff 0.9606  string slack at release 1.747 mm/half, first taut 0.909 ms
+kink 1.144 2.5, 0.2 edge break          154 gr: v  58.371 m/s  KE 17.003 J  eff 0.8690  string slack at release 1.828 mm/half, first taut 0.936 ms
+kink 1.144 2.5, 0.2 edge break          250 gr: v  47.444 m/s  KE 18.229 J  eff 0.9316  string slack at release 1.828 mm/half, first taut 0.936 ms
+kink 1.144 2.5, 0.2 edge break          400 gr: v  38.075 m/s  KE 18.794 J  eff 0.9605  string slack at release 1.828 mm/half, first taut 0.936 ms
+kink 0.985 2.5, R0.5 corners            154 gr: v  58.373 m/s  KE 17.005 J  eff 0.8691  string slack at release 1.948 mm/half, first taut 0.975 ms
+kink 0.985 2.5, R0.5 corners            250 gr: v  47.437 m/s  KE 18.223 J  eff 0.9313  string slack at release 1.948 mm/half, first taut 0.975 ms
+kink 0.985 2.5, R0.5 corners            400 gr: v  38.071 m/s  KE 18.789 J  eff 0.9602  string slack at release 1.948 mm/half, first taut 0.975 ms
+kink 0.585 2.5 full round (BAL-08)      154 gr: v  58.382 m/s  KE 17.010 J  eff 0.8693  string slack at release 2.251 mm/half, first taut 1.066 ms
+kink 0.585 2.5 full round (BAL-08)      250 gr: v  47.433 m/s  KE 18.221 J  eff 0.9312  string slack at release 2.251 mm/half, first taut 1.066 ms
+kink 0.585 2.5 full round (BAL-08)      400 gr: v  38.036 m/s  KE 18.755 J  eff 0.9585  string slack at release 2.251 mm/half, first taut 1.066 ms
+## 2. Peak force on the bolt, kink 0.585
+154 gr (9.981 g), history every 10.0 us: peak 298 N at 1.180 ms, draw 145.14 mm (string first taut 1.066 ms); mean over the stroke 117 N
+154 gr (9.981 g), history every  2.0 us: peak 298 N at 1.178 ms, draw 145.14 mm (string first taut 1.066 ms); mean over the stroke 117 N
+250 gr (16.197 g), history every 10.0 us: peak 400 N at 1.210 ms, draw 145.11 mm (string first taut 1.066 ms); mean over the stroke 125 N
+250 gr (16.197 g), history every  2.0 us: peak 400 N at 1.214 ms, draw 145.10 mm (string first taut 1.066 ms); mean over the stroke 125 N
+400 gr (25.927 g), history every 10.0 us: peak 524 N at 1.260 ms, draw 145.04 mm (string first taut 1.066 ms); mean over the stroke 129 N
+400 gr (25.927 g), history every  2.0 us: peak 525 N at 1.258 ms, draw 145.05 mm (string first taut 1.066 ms); mean over the stroke 129 N
