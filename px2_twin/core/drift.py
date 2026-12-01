@@ -61,6 +61,11 @@ KNOWN_SNAPSHOTS = {
     "2026-12-01_asbuilt_2.json": "not read yet: CAD-09 second as-built read; readers come in CORE-13",
     "2026-12-01_cam_grooves_hooks.json": "not read yet: CAD-11 cam groove tracks, hook bearing edge, right tip clamps; "
                                          "readers come in CORE-25",
+    "2026-12-01_asbuilt_3.json": "not read yet: CAD-12 third latch read (nut-sear least distance, pivot pins, nut head "
+                                 "sections, trigger blend, TriggerSpringSupport, closer bushing, nut stop); no reader task yet",
+    "2026-12-01_CAD-03_edits.json": "not read yet: CAD-03 record of edits, partial, not a full as-built read (MidPlateV2 rear "
+                                    "relief and Sketch10 hole, A. Slider alignment, A. Arm Distance1 1.05, HandleStock excluded "
+                                    "from BOM); rows come in CORE-33",
 }
 
 # Every entry of data/cad_exports/ this version knows about. An entry not listed here is a CAD export drift has not
@@ -73,6 +78,8 @@ KNOWN_EXPORTS = {
                              "which is not read yet (readers come in CORE-13)",
     "2026-12-01_CAD-11_raw": "not read directly: the raw SolidWorks part reads behind "
                              "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json, which is not read yet (readers come in CORE-25)",
+    "2026-12-01_CAD-12_raw": "not read directly: the raw SolidWorks part reads behind "
+                             "data/cad_snapshots/2026-12-01_asbuilt_3.json, which is not read yet (no reader task yet)",
     "tools": "not a CAD reading: the CAD lane's builder and extraction scripts",
 }
 

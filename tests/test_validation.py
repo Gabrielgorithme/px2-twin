@@ -297,6 +297,15 @@ def test_real_registry_covers_every_mesh_shot_energy_names():
     assert named and named <= set(files), sorted(named - set(files))
 
 
+def test_cad_inputs_match_the_registry_patterns():
+    """Audit CORE-05.3 O1: evaluate() uses the patterns stored in the registry, so a regression in
+    CAD_INPUTS alone would pass every other test until the next reseed. Pin them together."""
+    reg = V.load_registry()["sims"]
+    for sim, pats in V.CAD_INPUTS.items():
+        if sim in reg:
+            assert reg[sim].get("cad_inputs", {}).get("patterns") == pats, sim
+
+
 def test_unaudited_and_uncovered(repo):
     root, reg = repo
     rep = _ev(root, {"schema": V.REGISTRY_SCHEMA, "sims": {}})

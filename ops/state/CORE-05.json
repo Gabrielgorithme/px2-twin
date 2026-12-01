@@ -1,7 +1,7 @@
 {
  "task": "CORE-05",
  "state": "doing",
- "audits": 2,
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -66,12 +66,47 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T17:46:18+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T18:00:24+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T18:32:53+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #3 pass"
+  },
+  {
+   "t": "2026-12-01T18:39:17+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "merge conflict with main: merge origin/main into your branch, resolve, resubmit"
+  },
+  {
+   "t": "2026-12-01T18:43:54+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
   }
  ],
  "branch": "task/CORE-05",
  "by": "CORE",
- "time": "2026-12-01T17:14:54+01:00",
+ "time": "2026-12-01T18:43:54+01:00",
  "note": "",
- "commit": "dbf6c6f3f2db5d7e78c3996475872e19be328296",
- "auditor": "AUD-M2"
+ "commit": "119f8a36a277b7cc34c96bc16130be854296a8fe",
+ "auditor": "AUD-M"
 }
