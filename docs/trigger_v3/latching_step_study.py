@@ -163,6 +163,7 @@ def table(path):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")     # tables hold non-ASCII characters
     if len(sys.argv) > 2 and sys.argv[1] == "table":
         table(sys.argv[2])
     else:
