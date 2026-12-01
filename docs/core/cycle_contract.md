@@ -8,15 +8,15 @@ Code: `px2_twin/core/cycle.py` (schema), `px2_twin/core/cycle_adapters.py` (one 
 
 For any point u in [0, 1] of the full cycle, one `CycleSample` with:
 
-- the pose of every moving part in frame B (lever, midarm, carriage, nut, sear, trigger, both cams);
-- the shape of every flexible part (four limbs, primary string, two secondary cables);
-- every force and contact a sim computes at that point, with where it acts;
+- the pose of every moving part in frame B (lever, midarm, carriage, nut, sear, trigger, both cams, both limb-tip clamp assemblies);
+- the shape of every flexible part (four limbs, primary string in two halves, two secondary cables);
+- every force that acts and every contact a sim computes at that point, with where it acts;
 - what is not known at that point and which lane owns it (`missing`);
 - the phase, the segment and the native sim coordinate behind u.
 
-Every value carries its `source` (the sim) and `provenance`. All values are `simulated` today: they are sim outputs on assumed inputs (E 35 GPa assumed, friction assumed). No value is `measured`.
+Every value carries its `source` (the sim), its `provenance` and its `basis` (section 5.1). A value is `simulated` only where its sim solved that point of the cycle: a sim output on assumed inputs (E 35 GPa assumed, friction assumed). A sim state shown outside its sim's window, a right-side value obtained by mirroring and a motion written by the adapter are `assumed`. No value is `measured`.
 
-Nothing is invented. Where no sim covers a point, the value is absent and a `missing` entry says why. Where two sims disagree at a hand-over, the jump is kept and listed as a `seam` (section 7); it is not smoothed.
+Nothing is invented silently. Where no sim covers a point, the value is absent and a `missing` entry says why, or it is a held state flagged `basis: "held"`. Where two sims disagree at a hand-over, the jump is kept and listed as a `seam` (section 7); it is not smoothed.
 
 ## 2. How to get it
 
@@ -26,8 +26,8 @@ from px2_twin.core.cycle_adapters import CycleModel
 eng = TwinEngine(); res = eng.run(load_preset("frozen_2026_11_29"))
 cm = CycleModel.from_result(res, engine=eng)
 cm.sample(0.43)              # CycleSample
-cm.timeline(n=241)           # CycleTimeline, 241 samples uniform in u (2.3 MB JSON, 1.4 MB without shapes)
-cm.timeline()                # every native sim sample (1504 on the frozen preset, about 15 MB)
+cm.timeline(n=241)           # CycleTimeline, 241 samples uniform in u (3.1 MB JSON, 1.9 MB without shapes)
+cm.timeline()                # every native sim sample (1504 on the frozen preset, about 20 MB)
 ```
 
 - HTTP (`px2-twin serve`): `POST /api/cycle` with `{"preset", "overrides", "cad_snapshot", "u"}` returns `{"contract_version", "sample"}`; with `"n"` (default 241, `null` = native) and `"include_shapes"` it returns the timeline. `GET /api/cycle/schema` returns the JSON Schemas.
@@ -46,7 +46,7 @@ u is a presentation scale for a scrubber. The contract is defined by each segmen
 | draw | draw | 0.120–0.380 | rear_pin_x_B −35.247 → −143.520 mm | carriage_statics, draw_force | Carriage drags the string rearward to the start of the latch window |
 | latch | close | 0.380–0.500 | latch_frame 0→125 | latch_contact (approach, rear_stop), draw_force, carriage_statics | Last 40 mm to the rear stop; bushing closes the nut; sear drops in |
 | latch | pull_away | 0.500–0.600 | latch_frame 0→127 | latch_contact (rear_stop, pull_away), draw_force | Carriage moves off the stop; string transfers to the nut |
-| stow | return_cocked | 0.600–0.680 | rear_pin_x_B −143.520 → −35.247 mm | straight rear slot (z = carriage.zR, tilt 0), latch_contact (last pull_away frame) | Carriage returns forward to the catch position; nut holds the string |
+| stow | return_cocked | 0.600–0.680 | rear_pin_x_B −143.520 → −35.247 mm | **not simulated**: carriage path written by the adapter (straight rear slot z = carriage.zR, tilt 0); latched state held from the last pull_away frame | Carriage returns forward to the catch position; nut holds the string |
 | stow | tilt | 0.680–0.780 | stow_progress 0→1 | stow_kinematics, latch_contact | Carriage slides on and tilts nose-down below the string path |
 | trigger_pull | trigger_pull | 0.780–0.860 | latch_frame 0→30 | latch_contact (trigger_pull), stow_kinematics, draw_force | Trigger pulled in 0.25° steps to 7.5° |
 | release | release | 0.860–0.900 | latch_frame 0→51 | latch_contact (last trigger_pull frame + fire), stow_kinematics, draw_force | Sear breaks, nut opens, string leaves the nut. Quasi-static |
@@ -55,7 +55,7 @@ u is a presentation scale for a scrubber. The contract is defined by each segmen
 
 Values are for the frozen preset; `CycleTimeline.segments` gives them for any run. `latch_frame` is the index into the latch_contact frame sequence of that segment: the sim's frames are its only strictly ordered coordinate (its `t_mm` repeats while the nut closes at the stop and stays at 120 during trigger pull and release). The physical values are in the sample scalars (`latch_t_mm`) and poses (trigger angle).
 
-At every native sim sample the contract returns that sample's values exactly (bit for bit; tested). Between samples it interpolates linearly; categorical values (holder, contact on/off, contact point) take the nearer sample.
+At every native sim sample the contract returns that sample's values exactly (bit for bit; tested). Between samples it interpolates linearly, contact points and normals included when both neighbours have one; categorical values (holder, latch_contact frame phase, a contact that exists in one neighbour only) take the nearer sample.
 
 ## 4. Composition rules
 
@@ -63,8 +63,9 @@ At every native sim sample the contract returns that sample's values exactly (bi
 2. **Lever and midarm.** Joint from the sim that gives it (carriage_statics, stow_kinematics), otherwise from the crank/midarm closure `cycle_adapters.lever_joint`, which uses the same formula and branch (lower z) as both sims and reproduces their joints to < 1e-9 mm (tested).
 3. **String nock point (XZ).** draw: carriage seat, rear pin + carriage.hx, z = carriage.zs. latch, trigger_pull, release: latch_contact `string_B`. stow: last pull_away frame. return and catch: brace from draw_force.
 4. **Cams, limbs, string legs, string force.** draw_force looked up at the nock x. Outside draw_force's range (string x −183.643 to −38.047 on the frozen preset) they are `missing`, not clamped or extrapolated.
-5. **Carriage forces** (slot normals N1 front pin / N2 rear pin, midarm tension, hand force, flank pressures, pin bending). carriage_statics at the rear-pin x, only while the hooks hold the string. When latch_contact says the nut holds it, they are not attached: carriage_statics assumes the string on the hooks.
-6. **Trigger group.** latch_contact angles and contact forces. In launch and after_shot it is held at the last fire frame.
+5. **Carriage forces.** carriage_statics at the rear-pin x, only while the hooks hold the string. The whole set it solves is listed, so the forces with `on: "carriage"` balance (ΣFx, ΣFz and the moment about the rear pin are zero at its samples, < 1e-9 of the string force; tested): `string_on_hooks` (its own `F_N` along +X at its seat, rear pin + carriage.hx, z = carriage.zs), `midarm_on_carriage`, and at each pin a slot normal along ±Z and Coulomb friction μ·|N| along +X, both applied on the slot flank the slider bears on, z = pin z − sign(N)·slot_width/2 (frozen preset: 14.9 front, 8.1 or 3.9 rear). When latch_contact says the nut holds the string they are not attached: carriage_statics assumes the string on the hooks. Outside carriage_statics' range `string_on_hooks` falls back to draw_force at the nock and the rest is `missing`.
+   Two string forces can coexist in one sample: scalar `string_force_N` is draw_force at the contract's nock x; scalar `carriage_F_N` is what carriage_statics solved with at its own seat x (`carriage_string_x_B`). In latch.close they differ over the whole segment (214.24 against 219.31 N at frame 0, 496.19 against 505.26 N at frame 60) because latch_contact's seat is 0.879 mm forward of carriage_statics' (section 7). Every sample where they differ by more than 0.05 N says so in `notes`.
+6. **Trigger group.** latch_contact angles and contact forces. It evaluates the nut → sear → trigger force equilibrium in its pull_away and trigger_pull frames only; in its approach, rear_stop and fire frames the contacts carry `evaluated: false` and a `missing` entry. The finger force is a `Force` on the trigger (`trigger_finger`, scalar `trigger_finger_force_N`) only in trigger_pull frames, when the finger is on the trigger (17.67 → 0.95 N over the pull). While the bow is latched and nobody touches the trigger (latch.pull_away, stow) the same sim output is the scalar `trigger_breakaway_force_N` (17.65 N): the pull that would start to move the trigger, not a load. Outside latch_contact's window the trigger group is a held frame: its first frame during return, catch and draw, the last pull_away frame during stow, the last fire frame in launch and after_shot.
 7. **slider_beam** evaluates one pose only (full draw, 145.596 mm). It is a `point_result` placed at u 0.447 (nearest latch frame by rear-pin x).
 
 ## 5. Conventions
@@ -72,8 +73,34 @@ At every native sim sample the contract returns that sample's values exactly (bi
 - Frame B, mm, N, MPa, deg, J. +X forward, +Y LeftCam/Limb-1 side, +Z up. Every coordinate in a sample is B; the adapters convert N-frame angles (latch_contact) here and nowhere else.
 - **Rigid pose.** A part point given in the part's reference geometry is placed at `origin_B + R(axis_B, angle_deg) · p_ref` (right-handed rotation). Reference implementation: `cycle.place_rigid(pose, pts_ref, plane)`.
 - **XZ parts** (lever, midarm, carriage, nut, sear, trigger): `axis_B = (0, −1, 0)`. A positive angle is counter-clockwise in a side view drawn with +X right and +Z up (the view from −Y). Same sign as the carriage tilt (nose-up positive; stowed −55.1°) and `frames.c_to_b`. `origin_B.y = 0`: no sim models y; each part keeps its CAD y.
-- **XY parts** (cams): `axis_B = (0, 0, 1)`, counter-clockwise seen from above, equal to `frames.cam_to_b`. `origin_B.z` = CAD cam axle z 23.279.
-- **Right side** (cam_right, limb_right_*, cable_secondary_right): the left side mirrored y → −y; cam_right angle = −phi, its reference profile is the mirrored LeftCam profile. Left/right symmetry is assumed, not simulated; the `source` says so.
+- **XY parts** (cams, limb tips): `axis_B = (0, 0, 1)`, counter-clockwise seen from above, equal to `frames.cam_to_b`. `origin_B.z` = CAD cam axle z 23.279.
+- **Limb tips** (`limb_tip_left/right`): origin = last point of the limb centreline, angle = draw_force `tip_deg` (direction of the tip in XY, 0 = along +X). Everything clamped on the limb tips rides this pose and not the cam pose: `A. Cam-1/LimbClamp-*`, `ExtLimbClamp-*`, `LimbClampSpacer-*`, the `6X25` axle, their screws, and the mirror assembly. Only `LeftCam-1` (and `MirrorLeftCam-1`) turns with `cam_left` (`cam_right`). The cam axle is at `limb.axle_offset_local` (40.0, 7.76) in the tip frame; tip pose + offset reproduces the cam axle within 0.007 mm (limb points are rounded to 0.01 mm). `parts[].cad_components` names the CAD components for the cams and limb tips.
+- **Right side** (cam_right, limb_tip_right, limb_right_*, string_primary_right, cable_secondary_right, strings_on_axle_right): the left side mirrored y → −y; angles change sign, the cam reference profile is the mirrored LeftCam profile. Left/right symmetry is assumed, not simulated: `basis: "mirrored"`, `provenance: "assumed"`.
+- **Contacts.** `normal_B` (and `friction_direction_B`) is the direction of the force on the body named in `normal_on`: the carriage for `hook_string` and the slot contacts; the sear for `nut_sear` and the trigger for `sear_trigger` (latch_contact's `fn_ns_B`, `fn_st_B` as exported).
+
+### 5.1 Provenance and basis
+
+`provenance` is the North Star label (`assumed`, `simulated`, `measured`). `basis` says how the value got to this point of the cycle and is what a reader filters on:
+
+| `basis` | Meaning | `provenance` |
+|---|---|---|
+| `sim` | the named sim's own output at this point (exact at its samples, linear between them) | `simulated` |
+| `derived` | rigid geometry computed here from values at the same point: crank/midarm closure, the pin-wrap polyline of the left string half | that of its inputs |
+| `held` | a sim output shown where that sim did not solve: outside its window, or draw_force's static state while the string is free | `assumed` |
+| `mirrored` | the left-side result mirrored y → −y | `assumed` |
+| `adapter` | written by the cycle adapter, no sim computes it (the carriage path in stow.return_cocked) | `assumed` |
+
+Who is `sim` where (frozen preset, tested):
+
+| Group | `sim` in | elsewhere |
+|---|---|---|
+| carriage | return, catch, draw, latch, stow.tilt | `adapter` in stow.return_cocked; `held` (stowed pose) from trigger_pull on |
+| lever, midarm | as the carriage where stow_kinematics or carriage_statics gives the joint; `derived` by closure in latch (and at the draw samples outside carriage_statics' range) | `derived`/`assumed` in stow.return_cocked; `held` from trigger_pull on |
+| nut, sear, trigger, their contacts | latch, trigger_pull, release | `held` |
+| string nock, holder | return to latch (brace, then the seat, then latch_contact), trigger_pull, release | `held` in stow |
+| cams, limb tips, limbs, cables, string force (left side) | wherever the nock is `sim` and something holds the string | `held` in stow and once the string is `free` in release |
+
+A sample that contains a held value says which and why in `notes`. Segment and sample `simulated` is false when the motion that drives the segment is not a sim output: stow.return_cocked, launch, after_shot; no value in those segments is `simulated`. On the frozen preset's 1504 native samples: 46 036 values `simulated` (43 982 `sim`, 2 054 `derived`), 28 144 `assumed` (16 641 `held`, 9 989 `mirrored`, 1 514 `adapter` or derived from it).
 
 | Part | Reference point and angle 0 | Reference geometry (`parts[].geometry_ref`) |
 |---|---|---|
@@ -94,19 +121,25 @@ Not in v1: the transform from these references to the CAD meshes in the Load con
 |---|---|
 | `u`, `phase`, `segment`, `phase_progress` | where in the cycle |
 | `coord_name`, `coord_value`, `coord_unit` | native sim coordinate behind u |
-| `simulated` | false in launch and after_shot |
+| `simulated` | false in stow.return_cocked, launch and after_shot (section 5.1) |
 | `string_holder` | `brace`, `carriage`, `nut`, `free` (latch_contact's `slider` is `carriage`), null where not simulated |
-| `poses` | `lever`, `midarm`, `carriage`, `nut`, `sear`, `trigger`, `cam_left`, `cam_right` |
-| `shapes` | `limb_left_upper`, `limb_left_lower`, `limb_right_upper`, `limb_right_lower` (31-point elastica centrelines at the CAD limb z 42.5 and 4.3); `string_primary` (right tangent point → right hook pin y → left hook pin y → left tangent point; straight legs, cam wrap not drawn); `cable_secondary_left/right` (post → secondary tangent point) |
-| `scalars` | `draw_mm`, `string_force_N`, `Tp_N`, `Ts_N`, `limb_sigma_MPa`, `limb_strain_pct`, `limb_energy_J`, `limb_tip_deg`, `cam_phi_deg`, `string_x_B`, `string_z_B`, `string_holder`, `lever_joint_x_B`, `lever_joint_z_B`, `latch_t_mm`, `trigger_finger_force_N`, `carriage_to_string_clearance_mm`, `front_pin_x_B`, `front_pin_z_B`, `closer_rod_x_B`, `closer_rod_z_B` (catch, stow, and the stowed phases; from stow_kinematics), `carriage_<hand_N, C_N, N1_N, N2_N, p1_MPa, p2_MPa, sb1_MPa, sb2_MPa, lever_angle_deg, jam>`, `bolt` (null) |
-| `forces` | `string_on_hooks` (on carriage), `string_on_nut`, `strings_on_axle_left/right` (resultant on each axle = load on the limb tips), `midarm_on_carriage`, `front_pin_slot_normal`, `rear_pin_slot_normal`, `hand_on_lever` (value only), `trigger_finger` (value only) |
-| `contacts` | `hook_string`, `nut_string`, `nut_sear`, `sear_trigger`, `front_pin_slot`, `rear_pin_slot`: active flag, point, normal, normal force |
+| `poses` | `lever`, `midarm`, `carriage`, `nut`, `sear`, `trigger`, `cam_left`, `cam_right`, `limb_tip_left`, `limb_tip_right` |
+| `shapes` | `limb_left_upper`, `limb_left_lower`, `limb_right_upper`, `limb_right_lower` (31-point elastica centrelines at the CAD limb z 42.5 and 4.3); `string_primary_left/right` (nock centre at y = 0 → cam tangent point; while the carriage holds the string: centre run to the hook pin, a 6-step arc on the Ø3 pin centred at (string x + 1.5, ±5.352) as draw_force models it, then the straight leg; cam wrap not drawn. While the nut holds the string the leg is kinked at y ±5.352 because draw_force models hook pins at every draw; the shape near the nock is then not modelled and the shape's `note` says so); `cable_secondary_left/right` (post → secondary tangent point) |
+| `scalars` | `draw_mm`, `string_force_N`, `Tp_N`, `Ts_N`, `limb_sigma_MPa`, `limb_strain_pct`, `limb_energy_J`, `limb_tip_deg`, `cam_phi_deg`, `string_x_B`, `string_z_B`, `string_holder`, `lever_joint_x_B`, `lever_joint_z_B`, `latch_t_mm`, `trigger_finger_force_N` (trigger_pull only), `trigger_breakaway_force_N` (latched, not applied), `carriage_to_string_clearance_mm`, `front_pin_x_B`, `front_pin_z_B`, `closer_rod_x_B`, `closer_rod_z_B` (catch, stow, and the stowed phases; from stow_kinematics), `carriage_<F_N, hand_N, C_N, N1_N, N2_N, p1_MPa, p2_MPa, sb1_MPa, sb2_MPa, lever_angle_deg, jam>`, `carriage_string_x_B`, `bolt` (null) |
+| `forces` | only forces that act at this point. `string_on_hooks`, `midarm_on_carriage`, `front_pin_slot_normal`, `front_pin_slot_friction`, `rear_pin_slot_normal`, `rear_pin_slot_friction` (on carriage; a balanced set, rule 5), `string_on_nut`, `strings_on_axle_left/right` (resultant on each axle = load on the limb tips), `hand_on_lever` (value only), `trigger_finger` (value only, trigger_pull only) |
+| `contacts` | `hook_string`, `nut_string`, `nut_sear`, `sear_trigger`, `front_pin_slot`, `rear_pin_slot`: `active`, `evaluated`, point, normal, `normal_on`, normal force, friction force and direction (slot contacts) |
 | `missing` | item, reason, owning sim or task |
 | `notes` | composition notes for that sample |
 
-Timeline-level: `parts`, `segments`, `seams`, `events` (segment starts, string holder changes), `point_results`, `sim_versions`.
+Every pose, shape, scalar, force and contact has `source`, `provenance` and `basis`. Timeline-level: `parts` (with `geometry_ref` and `cad_components`), `segments`, `seams`, `events` (segment starts, string holder changes), `point_results`, `sim_versions`.
 
-Known limits of v1, each a candidate request: friction forces are not listed separately (μ is in the note); the hand-force point and direction and the trigger finger direction are not exported by their sims; `string_on_nut` uses draw_force's force at the nock x while latch_contact applies its own constant `F_string_N` (517.0 N), both are given; no physical time anywhere (all modelled phases are quasi-static).
+Known limits of v1, each a candidate request:
+- latch_contact uses friction at the nut/sear and sear/trigger contacts and exports the normals only; the friction vectors there are not in the contract. The slot friction of carriage_statics is.
+- The hand-force point and direction and the trigger finger direction are not exported by their sims (value only).
+- `string_on_nut` uses draw_force's force at the nock x while latch_contact applies its own constant `F_string_N` (517.0 N); both are given.
+- No physical time anywhere: all modelled phases are quasi-static. In release the order of events is latch_contact's, the speeds are not; once the string is `free`, cams and limbs are draw_force's static state at latch_contact's string x (`held`), with the axle load of that static state and nothing holding the nock. BAL-03 replaces this.
+- The lever, midarm and carriage have reference points and (carriage) outlines but no `cad_components` list; only cams and limb tips name their CAD components. The handle side of the lever is not described.
+- carriage_statics takes its string force by interpolating draw_force's points without the brace row, so it reports 0.65 N at the catch position where draw_force has 0; the first 4 draw samples carry the two-forces note for that reason. Upstream, not changed here.
 
 ## 7. Seams on the frozen preset (findings)
 
@@ -118,7 +151,12 @@ From `python -m px2_twin.cli cycle`. A seam is a jump where two sources meet. Al
 | 0.380 | draw → latch.close | string_z_B | 25.500 (carriage.zs) | 24.813 (latch_contact) | −0.687 mm |
 | 0.380 | draw → latch.close | cam_left angle / axle y | 144.946° / 95.486 | 145.748° / 96.088 | +0.802° / +0.602 mm (follows the string x jump) |
 | 0.780 | stow.tilt → trigger_pull | string_x_B, string_z_B | −183.126, 24.928 | −183.124, 24.935 | +0.002, +0.007 mm (latch_contact re-solves between its pull_away and trigger_pull runs) |
+| 0.380 | draw → latch.close | limb_tip_left angle / origin y | −1.233° / 88.591 | −1.002° / 89.031 | +0.231° / +0.440 mm (same cause) |
 | 0.000 (wrap) | after_shot → return | nut angle | −41.718° (open after the shot) | −46.000° (latch_contact's start state) | −4.282° |
+| 0.000 (wrap) | after_shot → return | sear angle | 19.692° | 20.068° | +0.376° |
+| 0.000 (wrap) | after_shot → return | trigger angle | −23.984° | −23.733° | +0.251° |
+
+Right-side seams mirror the left ones. The table is the frozen preset; other presets have others, always in `CycleTimeline.seams`. `cad_baseline` adds a carriage tilt seam: its latch_contact enters the latch window with the carriage tilted 2.276°, the draw segment (carriage_statics) has tilt 0, and so has the adapter's return stroke: +2.276° at draw → latch.close and −2.276° at latch.pull_away → stow.return_cocked.
 
 The first is a real disagreement between the sims' carriage geometry: carriage_statics and draw_force put the string seat at rear pin + (−2.8, 19.5); latch_contact, which uses the CAD bushing outline, has it at rear pin + (−1.921, 18.813). The wrap seam is expected: the nut stays open after the shot (handoff §1) at the angle where the string left it; latch_contact starts its approach from its upper nut limit 46°.
 
@@ -129,8 +167,8 @@ The first is a real disagreement between the sims' carriage geometry: carriage_s
 
 ## 8. Adding a sim (BAL-03, BAL-04)
 
-A new sim gets an adapter in `cycle_adapters.py` (`adapt_<sim>`, registered in `ADAPTERS`) and a segment in `_build_segments`, by request to CORE. BAL-03's launch segment should use physical time `time_s` as its native coordinate and provide, per time step, the nock point, string and cable tensions, cam angle and axle, limb shapes and the bolt position, so the launch and after_shot segments flip to `simulated: true` and drop their `missing` entries. The fields already exist in the sample; a `bolt` pose and `time_s` scalar will be added as the first minor version.
+A new sim gets an adapter in `cycle_adapters.py` (`adapt_<sim>`, registered in `ADAPTERS`) and a segment in `_build_segments`, by request to CORE. BAL-03's launch segment should use physical time `time_s` as its native coordinate and provide, per time step, the nock point, string and cable tensions, cam angle and axle, limb shapes and the bolt position, so the launch and after_shot segments flip to `simulated: true`, their values to `basis: "sim"`, and drop their `missing` entries. The fields already exist in the sample; a `bolt` pose and `time_s` scalar will be added as the first minor version.
 
 ## 9. Versioning
 
-`CONTRACT_VERSION` is semver. A minor version adds fields, parts, segments or scalars; v1 readers keep working if they ignore unknown keys. A major version renames or removes a field or changes a convention in section 5. The default u spans are not part of the contract.
+`CONTRACT_VERSION` is semver. 1.0.0 is the first version on `main`; the draft audited on 2026-12-01 (audit CORE-04 #1) was never merged and differs from it (basis flag, friction forces, `string_primary_left/right`, limb-tip poses, `trigger_breakaway_force_N`). A minor version adds fields, parts, segments or scalars; v1 readers keep working if they ignore unknown keys. A major version renames or removes a field or changes a convention in section 5. The default u spans are not part of the contract.
