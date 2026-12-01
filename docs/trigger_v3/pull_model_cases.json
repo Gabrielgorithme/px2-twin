@@ -8,7 +8,7 @@
    "string_mode": "contact",
    "captured": true,
    "released": true,
-   "break_deg": 3.424072265625,
+   "break_deg": 3.377685546875,
    "peak_models_N": {
     "statics": 15.370253155207946,
     "statics_cad_seat": 20.38034351979491,
@@ -178,7 +178,7 @@
    "string_mode": "contact",
    "captured": true,
    "released": true,
-   "break_deg": 3.810546875,
+   "break_deg": 3.759033203125,
    "peak_models_N": {
     "statics": 25.869535282916736,
     "statics_cad_seat": 35.479684386809645,
@@ -348,7 +348,7 @@
    "string_mode": "contact",
    "captured": true,
    "released": true,
-   "break_deg": 4.380859375,
+   "break_deg": 4.310546875,
    "peak_models_N": {
     "statics": 44.08608717310367,
     "statics_cad_seat": 61.671217271465856,
@@ -518,7 +518,7 @@
    "string_mode": "contact",
    "captured": true,
    "released": true,
-   "break_deg": 3.39892578125,
+   "break_deg": 3.35888671875,
    "peak_models_N": {
     "statics": 17.218332710513724,
     "statics_cad_seat": 23.032750928603043,
@@ -688,7 +688,7 @@
    "string_mode": "contact",
    "captured": true,
    "released": true,
-   "break_deg": 3.782470703125,
+   "break_deg": 3.73828125,
    "peak_models_N": {
     "statics": 29.414445412259045,
     "statics_cad_seat": 40.567423095693755,
@@ -858,7 +858,7 @@
    "string_mode": "contact",
    "captured": true,
    "released": true,
-   "break_deg": 4.34619140625,
+   "break_deg": 4.28564453125,
    "peak_models_N": {
     "statics": 50.572740516102726,
     "statics_cad_seat": 70.98101529176485,
@@ -1028,7 +1028,7 @@
    "string_mode": "contact",
    "captured": true,
    "released": true,
-   "break_deg": 1.399658203125,
+   "break_deg": 1.425537109375,
    "peak_models_N": {
     "statics": 3.165743585573759,
     "statics_cad_seat": 3.3368909849720123,
@@ -1198,7 +1198,7 @@
    "string_mode": "contact",
    "captured": true,
    "released": true,
-   "break_deg": 7.98193359375,
+   "break_deg": 7.99755859375,
    "peak_models_N": {
     "statics": 18.67891818133245,
     "statics_cad_seat": 19.967648494989252,
@@ -1538,7 +1538,7 @@
    "string_mode": "contact",
    "captured": true,
    "released": true,
-   "break_deg": 1.3486328125,
+   "break_deg": 1.370849609375,
    "peak_models_N": {
     "statics": 3.5484580308590163,
     "statics_cad_seat": 3.7470817052090193,
@@ -1708,7 +1708,7 @@
    "string_mode": "contact",
    "captured": true,
    "released": true,
-   "break_deg": 7.91455078125,
+   "break_deg": 7.92822265625,
    "peak_models_N": {
     "statics": 21.56073647858724,
     "statics_cad_seat": 23.0563616008195,
@@ -2045,7 +2045,7 @@
    "preset": "trigger_v3_candidate",
    "F_string": 517.0,
    "mu": 0.05,
-   "string_mode": "flat",
+   "string_mode": "hold_flat",
    "captured": true,
    "released": true,
    "break_deg": 3.377685546875,
@@ -2092,7 +2092,7 @@
     "R_floor": 408.2302525752498,
     "arm_contact": 6.3287002415442934,
     "tau_cad_seat": 4695.9627,
-    "string_mode": "flat"
+    "string_mode": "contact"
    },
    "peak_governing_N": 20.38034351979491,
    "r_finger": 38.0,
@@ -2215,7 +2215,177 @@
    "preset": "trigger_v3_candidate",
    "F_string": 517.0,
    "mu": 0.05,
-   "string_mode": "cad_seat",
+   "string_mode": "hold_contact",
+   "captured": true,
+   "released": true,
+   "break_deg": 3.424072265625,
+   "peak_models_N": {
+    "statics": 15.370253155207946,
+    "statics_cad_seat": 20.38034351979491,
+    "statics_flat": 19.319719083337446,
+    "legacy": 18.149673696411213
+   },
+   "latched_models": {
+    "statics": {
+     "F": 15.370253155207946,
+     "N_ns": 521.1395992047652,
+     "N_st": 187.95053268339217,
+     "tau_str": 3271.9380248783996
+    },
+    "statics_cad_seat": {
+     "F": 20.38034351979491,
+     "N_ns": 747.9518562853824,
+     "N_st": 270.3858521960233,
+     "tau_str": 4695.9627
+    },
+    "statics_flat": {
+     "F": 19.319719083337446,
+     "N_ns": 699.936230849132,
+     "N_st": 252.9344874621093,
+     "tau_str": 4394.5
+    },
+    "legacy": {
+     "F": 18.149673696411213,
+     "N_ns": 723.4468255600569,
+     "N_st": 233.68272585770637
+    }
+   },
+   "string": {
+    "tau_flat": 4394.5,
+    "n_str": [
+     0.7848293409396286,
+     -0.6197119537335617
+    ],
+    "floor_on": true,
+    "tau_contact": 3271.9380248783996,
+    "N_string_nut": 658.7419366623415,
+    "R_floor": 408.2302525752498,
+    "arm_contact": 6.3287002415442934,
+    "tau_cad_seat": 4695.9627,
+    "string_mode": "contact"
+   },
+   "peak_governing_N": 20.38034351979491,
+   "r_finger": 38.0,
+   "springs_Nmm": {
+    "trigger": 150.0,
+    "sear": 15.0
+   },
+   "springs_at_0deg_F_N": {
+    "x0": {
+     "statics": 11.511531687868517,
+     "statics_cad_seat": 16.521622052455477,
+     "statics_flat": 15.460997615998018,
+     "legacy": 14.290952229071781
+    },
+    "x1": {
+     "statics": 15.370253155207946,
+     "statics_cad_seat": 20.38034351979491,
+     "statics_flat": 19.319719083337446,
+     "legacy": 18.149673696411213
+    },
+    "x2": {
+     "statics": 19.228974622547376,
+     "statics_cad_seat": 24.239064987134338,
+     "statics_flat": 23.178440550676875,
+     "legacy": 22.00839516375064
+    }
+   },
+   "slip_senses": {
+    "slip_ns": 0.380442732986335,
+    "slip_st": 18.055635764144004,
+    "dn": -0.07838645866803305,
+    "ds": 0.13675786823217356
+   },
+   "latched_senses": {
+    "(+1,+1)": {
+     "statics": {
+      "N_ns": 521.1395992047652,
+      "N_st": 187.95053268339217,
+      "F": 15.370253155207946
+     },
+     "statics_cad_seat": {
+      "N_ns": 747.9518562853824,
+      "N_st": 270.3858521960233,
+      "F": 20.38034351979491
+     },
+     "statics_flat": {
+      "N_ns": 699.936230849132,
+      "N_st": 252.9344874621093,
+      "F": 19.319719083337446
+     }
+    },
+    "(-1,+1)": {
+     "statics": {
+      "N_ns": 538.6444823136923,
+      "N_st": 173.61657641092884,
+      "F": 14.499092387812903
+     },
+     "statics_cad_seat": {
+      "N_ns": 773.0752777934769,
+      "N_st": 249.8134197455584,
+      "F": 19.130033019325538
+     },
+     "statics_flat": {
+      "N_ns": 723.4468255600569,
+      "N_st": 233.68272585770637,
+      "F": 18.149673696411213
+     }
+    },
+    "(+1,-1)": {
+     "statics": {
+      "N_ns": 521.1395992047652,
+      "N_st": 186.47713324184278,
+      "F": 6.474808025646786
+     },
+     "statics_cad_seat": {
+      "N_ns": 747.9518562853824,
+      "N_st": 268.2662180670817,
+      "F": 7.583345939208165
+     },
+     "statics_flat": {
+      "N_ns": 699.936230849132,
+      "N_st": 250.95165970815432,
+      "F": 7.348671050273363
+     }
+    },
+    "(-1,-1)": {
+     "statics": {
+      "N_ns": 538.6444823136923,
+      "N_st": 172.25554506360893,
+      "F": 6.282054069292899
+     },
+     "statics_cad_seat": {
+      "N_ns": 773.0752777934769,
+      "N_st": 247.85505895833637,
+      "F": 7.306700910349797
+     },
+     "statics_flat": {
+      "N_ns": 723.4468255600569,
+      "N_st": 231.8508183187239,
+      "F": 7.089785565659503
+     }
+    }
+   },
+   "latched_envelope": {
+    "N_ns": 773.0752777934769,
+    "N_st": 270.3858521960233,
+    "N_ns_from": "statics_cad_seat senses (-1,+1)",
+    "N_st_from": "statics_cad_seat",
+    "seat_is_cad": false
+   },
+   "seat_is_cad": false,
+   "governing_keys": [
+    "statics",
+    "statics_cad_seat",
+    "statics_flat",
+    "legacy"
+   ]
+  },
+  {
+   "preset": "trigger_v3_candidate",
+   "F_string": 517.0,
+   "mu": 0.05,
+   "string_mode": "hold_cad_seat",
    "captured": true,
    "released": true,
    "break_deg": 3.368896484375,
@@ -2262,7 +2432,7 @@
     "R_floor": 408.2302525752498,
     "arm_contact": 6.3287002415442934,
     "tau_cad_seat": 4695.9627,
-    "string_mode": "cad_seat"
+    "string_mode": "contact"
    },
    "peak_governing_N": 20.38034351979491,
    "r_finger": 38.0,
@@ -2385,7 +2555,7 @@
    "preset": "trigger_v3_candidate",
    "F_string": 517.0,
    "mu": 0.15,
-   "string_mode": "flat",
+   "string_mode": "hold_flat",
    "captured": true,
    "released": true,
    "break_deg": 3.759033203125,
@@ -2432,7 +2602,7 @@
     "R_floor": 408.2302525752498,
     "arm_contact": 6.3287002415442934,
     "tau_cad_seat": 4695.9627,
-    "string_mode": "flat"
+    "string_mode": "contact"
    },
    "peak_governing_N": 35.479684386809645,
    "r_finger": 38.0,
@@ -2555,7 +2725,177 @@
    "preset": "trigger_v3_candidate",
    "F_string": 517.0,
    "mu": 0.15,
-   "string_mode": "cad_seat",
+   "string_mode": "hold_contact",
+   "captured": true,
+   "released": true,
+   "break_deg": 3.810546875,
+   "peak_models_N": {
+    "statics": 25.869535282916736,
+    "statics_cad_seat": 35.479684386809645,
+    "statics_flat": 33.4452382519386,
+    "legacy": 27.144326535106746
+   },
+   "latched_models": {
+    "statics": {
+     "F": 25.869535282916736,
+     "N_ns": 504.7366536389093,
+     "N_st": 202.98600206537347,
+     "tau_str": 3271.9380248783996
+    },
+    "statics_cad_seat": {
+     "F": 35.479684386809645,
+     "N_ns": 724.4099615545822,
+     "N_st": 291.970168555085,
+     "tau_str": 4695.9627
+    },
+    "statics_flat": {
+     "F": 33.4452382519386,
+     "N_ns": 677.9056349939942,
+     "N_st": 273.13242820136026,
+     "tau_str": 4394.5
+    },
+    "legacy": {
+     "F": 27.144326535106746,
+     "N_ns": 748.5917405395546,
+     "N_st": 214.7897978023774
+    }
+   },
+   "string": {
+    "tau_flat": 4394.5,
+    "n_str": [
+     0.7848293409396286,
+     -0.6197119537335617
+    ],
+    "floor_on": true,
+    "tau_contact": 3271.9380248783996,
+    "N_string_nut": 658.7419366623415,
+    "R_floor": 408.2302525752498,
+    "arm_contact": 6.3287002415442934,
+    "tau_cad_seat": 4695.9627,
+    "string_mode": "contact"
+   },
+   "peak_governing_N": 35.479684386809645,
+   "r_finger": 38.0,
+   "springs_Nmm": {
+    "trigger": 150.0,
+    "sear": 15.0
+   },
+   "springs_at_0deg_F_N": {
+    "x0": {
+     "statics": 22.080946227349063,
+     "statics_cad_seat": 31.691095331241975,
+     "statics_flat": 29.656649196370925,
+     "legacy": 23.355737479539066
+    },
+    "x1": {
+     "statics": 25.869535282916736,
+     "statics_cad_seat": 35.479684386809645,
+     "statics_flat": 33.4452382519386,
+     "legacy": 27.144326535106746
+    },
+    "x2": {
+     "statics": 29.658124338484413,
+     "statics_cad_seat": 39.268273442377314,
+     "statics_flat": 37.23382730750627,
+     "legacy": 30.932915590674412
+    }
+   },
+   "slip_senses": {
+    "slip_ns": 0.380442732986335,
+    "slip_st": 18.055635764144004,
+    "dn": -0.07838645866803305,
+    "ds": 0.13675786823217356
+   },
+   "latched_senses": {
+    "(+1,+1)": {
+     "statics": {
+      "N_ns": 504.7366536389093,
+      "N_st": 202.98600206537347,
+      "F": 25.869535282916736
+     },
+     "statics_cad_seat": {
+      "N_ns": 724.4099615545822,
+      "N_st": 291.970168555085,
+      "F": 35.479684386809645
+     },
+     "statics_flat": {
+      "N_ns": 677.9056349939942,
+      "N_st": 273.13242820136026,
+      "F": 33.4452382519386
+     }
+    },
+    "(-1,+1)": {
+     "statics": {
+      "N_ns": 557.366203431852,
+      "N_st": 159.54682334791792,
+      "F": 21.178172753003437
+     },
+     "statics_cad_seat": {
+      "N_ns": 799.9451339405681,
+      "N_st": 229.62523371073195,
+      "F": 28.746530126203126
+     },
+     "statics_flat": {
+      "N_ns": 748.5917405395546,
+      "N_st": 214.7897978023774,
+      "F": 27.144326535106746
+     }
+    },
+    "(+1,-1)": {
+     "statics": {
+      "N_ns": 504.7366536389093,
+      "N_st": 198.24933349244685,
+      "F": -2.7274454130156216
+     },
+     "statics_cad_seat": {
+      "N_ns": 724.4099615545822,
+      "N_st": 285.15705874674677,
+      "F": -5.653522775272707
+     },
+     "statics_flat": {
+      "N_ns": 677.9056349939942,
+      "N_st": 266.75889615607247,
+      "F": -5.0340790272494695
+     }
+    },
+    "(-1,-1)": {
+     "statics": {
+      "N_ns": 557.366203431852,
+      "N_st": 155.82380591630718,
+      "F": -1.2990295218033054
+     },
+     "statics_cad_seat": {
+      "N_ns": 799.9451339405681,
+      "N_st": 224.26693995154818,
+      "F": -3.603426564948067
+     },
+     "statics_flat": {
+      "N_ns": 748.5917405395546,
+      "N_st": 209.7776882249489,
+      "F": -3.115591089457367
+     }
+    }
+   },
+   "latched_envelope": {
+    "N_ns": 799.9451339405681,
+    "N_st": 291.970168555085,
+    "N_ns_from": "statics_cad_seat senses (-1,+1)",
+    "N_st_from": "statics_cad_seat",
+    "seat_is_cad": false
+   },
+   "seat_is_cad": false,
+   "governing_keys": [
+    "statics",
+    "statics_cad_seat",
+    "statics_flat",
+    "legacy"
+   ]
+  },
+  {
+   "preset": "trigger_v3_candidate",
+   "F_string": 517.0,
+   "mu": 0.15,
+   "string_mode": "hold_cad_seat",
    "captured": true,
    "released": true,
    "break_deg": 3.74951171875,
@@ -2602,7 +2942,7 @@
     "R_floor": 408.2302525752498,
     "arm_contact": 6.3287002415442934,
     "tau_cad_seat": 4695.9627,
-    "string_mode": "cad_seat"
+    "string_mode": "contact"
    },
    "peak_governing_N": 35.479684386809645,
    "r_finger": 38.0,
@@ -2725,7 +3065,7 @@
    "preset": "trigger_v3_candidate",
    "F_string": 517.0,
    "mu": 0.3,
-   "string_mode": "flat",
+   "string_mode": "hold_flat",
    "captured": true,
    "released": true,
    "break_deg": 4.310546875,
@@ -2772,7 +3112,7 @@
     "R_floor": 408.2302525752498,
     "arm_contact": 6.3287002415442934,
     "tau_cad_seat": 4695.9627,
-    "string_mode": "flat"
+    "string_mode": "contact"
    },
    "peak_governing_N": 61.671217271465856,
    "r_finger": 38.0,
@@ -2895,7 +3235,177 @@
    "preset": "trigger_v3_candidate",
    "F_string": 517.0,
    "mu": 0.3,
-   "string_mode": "cad_seat",
+   "string_mode": "hold_contact",
+   "captured": true,
+   "released": true,
+   "break_deg": 4.380859375,
+   "peak_models_N": {
+    "statics": 44.08608717310367,
+    "statics_cad_seat": 61.671217271465856,
+    "statics_flat": 57.94848627394937,
+    "legacy": 36.67201488338386
+   },
+   "latched_models": {
+    "statics": {
+     "F": 44.08608717310367,
+     "N_ns": 481.9810184277941,
+     "N_st": 224.4492874207352,
+     "tau_str": 3271.9380248783996
+    },
+    "statics_cad_seat": {
+     "F": 61.671217271465856,
+     "N_ns": 691.7505366652081,
+     "N_st": 322.78251883651456,
+     "tau_str": 4695.9627
+    },
+    "statics_flat": {
+     "F": 57.94848627394937,
+     "N_ns": 647.342819263717,
+     "N_st": 301.96560325898474,
+     "tau_str": 4394.5
+    },
+    "legacy": {
+     "F": 36.67201488338386,
+     "N_ns": 789.7667453144954,
+     "N_st": 182.99098247101884
+    }
+   },
+   "string": {
+    "tau_flat": 4394.5,
+    "n_str": [
+     0.7848293409396286,
+     -0.6197119537335617
+    ],
+    "floor_on": true,
+    "tau_contact": 3271.9380248783996,
+    "N_string_nut": 658.7419366623415,
+    "R_floor": 408.2302525752498,
+    "arm_contact": 6.3287002415442934,
+    "tau_cad_seat": 4695.9627,
+    "string_mode": "contact"
+   },
+   "peak_governing_N": 61.671217271465856,
+   "r_finger": 38.0,
+   "springs_Nmm": {
+    "trigger": 150.0,
+    "sear": 15.0
+   },
+   "springs_at_0deg_F_N": {
+    "x0": {
+     "statics": 40.40481660639177,
+     "statics_cad_seat": 57.98994670475396,
+     "statics_flat": 54.26721570723746,
+     "legacy": 32.99074431667195
+    },
+    "x1": {
+     "statics": 44.08608717310367,
+     "statics_cad_seat": 61.671217271465856,
+     "statics_flat": 57.94848627394937,
+     "legacy": 36.67201488338386
+    },
+    "x2": {
+     "statics": 47.76735773981557,
+     "statics_cad_seat": 65.35248783817777,
+     "statics_flat": 61.62975684066128,
+     "legacy": 40.353285450095754
+    }
+   },
+   "slip_senses": {
+    "slip_ns": 0.380442732986335,
+    "slip_st": 18.055635764144004,
+    "dn": -0.07838645866803305,
+    "ds": 0.13675786823217356
+   },
+   "latched_senses": {
+    "(+1,+1)": {
+     "statics": {
+      "N_ns": 481.9810184277941,
+      "N_st": 224.4492874207352,
+      "F": 44.08608717310367
+     },
+     "statics_cad_seat": {
+      "N_ns": 691.7505366652081,
+      "N_st": 322.78251883651456,
+      "F": 61.671217271465856
+     },
+     "statics_flat": {
+      "N_ns": 647.342819263717,
+      "N_st": 301.96560325898474,
+      "F": 57.94848627394937
+     }
+    },
+    "(-1,+1)": {
+     "statics": {
+      "N_ns": 588.0231755100585,
+      "N_st": 135.866380206801,
+      "F": 28.244627216788114
+     },
+     "statics_cad_seat": {
+      "N_ns": 843.9447440430698,
+      "N_st": 195.64623906249417,
+      "F": 38.93517994350755
+     },
+     "statics_flat": {
+      "N_ns": 789.7667453144954,
+      "N_st": 182.99098247101884,
+      "F": 36.67201488338386
+     }
+    },
+    "(+1,-1)": {
+     "statics": {
+      "N_ns": 481.9810184277941,
+      "N_st": 214.09506841734319,
+      "F": -18.42607647158798
+     },
+     "statics_cad_seat": {
+      "N_ns": 691.7505366652081,
+      "N_st": 307.8920242891435,
+      "F": -28.228081902205215
+     },
+     "statics_flat": {
+      "N_ns": 647.342819263717,
+      "N_st": 288.03542765644875,
+      "F": -26.153020230765982
+     }
+    },
+    "(-1,-1)": {
+     "statics": {
+      "N_ns": 588.0231755100585,
+      "N_st": 129.59863807214998,
+      "F": -9.595998124020193
+     },
+     "statics_cad_seat": {
+      "N_ns": 843.9447440430698,
+      "N_st": 186.62075259416017,
+      "F": -15.554944989779429
+     },
+     "statics_flat": {
+      "N_ns": 789.7667453144954,
+      "N_st": 174.54930404145406,
+      "F": -14.29344984668795
+     }
+    }
+   },
+   "latched_envelope": {
+    "N_ns": 843.9447440430698,
+    "N_st": 322.78251883651456,
+    "N_ns_from": "statics_cad_seat senses (-1,+1)",
+    "N_st_from": "statics_cad_seat",
+    "seat_is_cad": false
+   },
+   "seat_is_cad": false,
+   "governing_keys": [
+    "statics",
+    "statics_cad_seat",
+    "statics_flat",
+    "legacy"
+   ]
+  },
+  {
+   "preset": "trigger_v3_candidate",
+   "F_string": 517.0,
+   "mu": 0.3,
+   "string_mode": "hold_cad_seat",
    "captured": true,
    "released": true,
    "break_deg": 4.299072265625,
@@ -2942,7 +3452,7 @@
     "R_floor": 408.2302525752498,
     "arm_contact": 6.3287002415442934,
     "tau_cad_seat": 4695.9627,
-    "string_mode": "cad_seat"
+    "string_mode": "contact"
    },
    "peak_governing_N": 61.671217271465856,
    "r_finger": 38.0,

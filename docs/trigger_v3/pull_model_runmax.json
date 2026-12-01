@@ -7,8 +7,8 @@
    "mu": 0.05,
    "captured": true,
    "released": true,
-   "break_deg": 3.424072265625,
-   "poses": 31,
+   "break_deg": 3.377685546875,
+   "poses": 30,
    "frames_max_N_ns_N": 776.3,
    "frames_max_N_st_N": 271.8,
    "legacy_max_N_ns": 726.4277445444493,
@@ -31,7 +31,7 @@
    "factor_of_maxima_N_st": 1.1545502112770971,
    "pose_ratio_N_st_min_max": [
     1.1544876375770738,
-    1.1668151729825187
+    1.1651725672126143
    ],
    "N_st_from": [
     "statics_cad_seat",
@@ -70,10 +70,10 @@
    "mu": 0.15,
    "captured": true,
    "released": true,
-   "break_deg": 3.810546875,
-   "poses": 34,
+   "break_deg": 3.759033203125,
+   "poses": 33,
    "frames_max_N_ns_N": 803.4,
-   "frames_max_N_st_N": 297.8,
+   "frames_max_N_st_N": 296.9,
    "legacy_max_N_ns": 751.7839340192457,
    "legacy_max_N_ns_at_trigger_deg": 3.0,
    "envelope_max_N_ns": 803.356311892966,
@@ -89,12 +89,12 @@
    ],
    "legacy_max_N_st": 216.02800006000467,
    "legacy_max_N_st_at_trigger_deg": 2.375,
-   "envelope_max_N_st": 297.7659153587544,
-   "envelope_max_N_st_at_trigger_deg": 3.796875,
-   "factor_of_maxima_N_st": 1.3783672268226614,
+   "envelope_max_N_st": 296.8802581224922,
+   "envelope_max_N_st_at_trigger_deg": 3.75,
+   "factor_of_maxima_N_st": 1.3742674932880448,
    "pose_ratio_N_st_min_max": [
     1.3500701389904797,
-    1.4440203940988798
+    1.4373953577166831
    ],
    "N_st_from": [
     "statics_cad_seat",
@@ -133,10 +133,10 @@
    "mu": 0.3,
    "captured": true,
    "released": true,
-   "break_deg": 4.380859375,
+   "break_deg": 4.310546875,
    "poses": 38,
    "frames_max_N_ns_N": 847.7,
-   "frames_max_N_st_N": 366.4,
+   "frames_max_N_st_N": 361.2,
    "legacy_max_N_ns": 793.320592137481,
    "legacy_max_N_ns_at_trigger_deg": 3.0,
    "envelope_max_N_ns": 847.7423847581122,
@@ -152,12 +152,12 @@
    ],
    "legacy_max_N_st": 183.9559252632291,
    "legacy_max_N_st_at_trigger_deg": 2.0,
-   "envelope_max_N_st": 366.3542434306166,
-   "envelope_max_N_st_at_trigger_deg": 4.375,
-   "factor_of_maxima_N_st": 1.9915327158197662,
+   "envelope_max_N_st": 361.2224787006495,
+   "envelope_max_N_st_at_trigger_deg": 4.296875,
+   "factor_of_maxima_N_st": 1.963636007830481,
    "pose_ratio_N_st_min_max": [
     1.737882166350256,
-    2.259159626691683
+    2.217027165611717
    ],
    "N_st_from": [
     "statics_cad_seat",
@@ -196,8 +196,8 @@
    "mu": 0.05,
    "captured": true,
    "released": true,
-   "break_deg": 3.39892578125,
-   "poses": 31,
+   "break_deg": 3.35888671875,
+   "poses": 30,
    "frames_max_N_ns_N": 900.9,
    "frames_max_N_st_N": 315.7,
    "legacy_max_N_ns": 843.0496068214112,
@@ -220,7 +220,7 @@
    "factor_of_maxima_N_st": 1.1544193993258745,
    "pose_ratio_N_st_min_max": [
     1.1543566098616491,
-    1.1655856583742152
+    1.1639538161023906
    ],
    "N_st_from": [
     "statics_cad_seat",
@@ -259,10 +259,10 @@
    "mu": 0.15,
    "captured": true,
    "released": true,
-   "break_deg": 3.782470703125,
-   "poses": 34,
+   "break_deg": 3.73828125,
+   "poses": 33,
    "frames_max_N_ns_N": 932.3,
-   "frames_max_N_st_N": 345.5,
+   "frames_max_N_st_N": 344.5,
    "legacy_max_N_ns": 872.4765191712717,
    "legacy_max_N_ns_at_trigger_deg": 3.0,
    "envelope_max_N_ns": 932.3284083864208,
@@ -278,12 +278,12 @@
    ],
    "legacy_max_N_st": 250.94280510130451,
    "legacy_max_N_st_at_trigger_deg": 2.375,
-   "envelope_max_N_st": 345.4590342024176,
-   "envelope_max_N_st_at_trigger_deg": 3.78125,
-   "factor_of_maxima_N_st": 1.376644506954313,
+   "envelope_max_N_st": 344.4505119618554,
+   "envelope_max_N_st_at_trigger_deg": 3.734375,
+   "factor_of_maxima_N_st": 1.3726255742729991,
    "pose_ratio_N_st_min_max": [
     1.3497454732292133,
-    1.4414469663833063
+    1.4348613612617582
    ],
    "N_st_from": [
     "statics_cad_seat",
@@ -322,10 +322,10 @@
    "mu": 0.3,
    "captured": true,
    "released": true,
-   "break_deg": 4.34619140625,
+   "break_deg": 4.28564453125,
    "poses": 38,
    "frames_max_N_ns_N": 983.8,
-   "frames_max_N_st_N": 423.0,
+   "frames_max_N_st_N": 418.3,
    "legacy_max_N_ns": 920.6815382640011,
    "legacy_max_N_ns_at_trigger_deg": 3.0,
    "envelope_max_N_ns": 983.8402917889115,
@@ -341,12 +341,12 @@
    ],
    "legacy_max_N_st": 213.72392275939166,
    "legacy_max_N_st_at_trigger_deg": 2.0,
-   "envelope_max_N_st": 423.00340006199906,
-   "envelope_max_N_st_at_trigger_deg": 4.34375,
-   "factor_of_maxima_N_st": 1.9792047357197924,
+   "envelope_max_N_st": 418.3429503726508,
+   "envelope_max_N_st_at_trigger_deg": 4.28125,
+   "factor_of_maxima_N_st": 1.9573988020218835,
    "pose_ratio_N_st_min_max": [
     1.7370740848026878,
-    2.2409339173010077
+    2.2077698279582254
    ],
    "N_st_from": [
     "statics_cad_seat",

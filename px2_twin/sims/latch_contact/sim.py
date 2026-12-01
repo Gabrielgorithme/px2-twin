@@ -1366,6 +1366,8 @@ class _LatchSim:
     # String torque on the nut in the pull statics (TRIG-12, docs/trigger_v3/pull_model.md): "contact" takes it
     # from the solved string contact, consistent with the string travel of the pose solve (work balance).
     string_torque_mode = "contact"
+    # String torque of the hold test (the break): None = the rule of _hold_string_mode (TRIG-12 rework 2)
+    hold_string_mode: str | None = None
     # Exact sear-trigger contact (_ExactST): at the exact touching pose the faceted outlines, which are inscribed in
     # the true features, must not overlap. More overlap than the export's chord tolerance (trigger_v3.SIMPLIFY_MM)
     # means another feature of the two parts touches first; that pose then falls back to the polygon contact and is
@@ -1762,8 +1764,9 @@ class _LatchSim:
         carriage moves away (TRIG-12 rework, audit TRIG-12.2). The legacy evaluator, whose nut-sear friction is in the
         settling sense (the nut driven open onto the sear), with the string torque of governing_keys: the largest of
         the flat formula, the solved string contact and the CAD groove arm while the simulated seat is not the CAD's;
-        the contact and CAD arms once it is. With the flat 8.5 arm alone these frames read 949.2 N at 600 N, mu 0.30
-        on v3, where the CAD arm gives 1014.3 N."""
+        the contact and CAD arms once it is. With the flat formula alone these frames read up to 949.2 N at 600 N,
+        mu 0.30 on v3 (its arm is 8.807 mm when the latch first takes the load, 8.500 once settled), where the CAD arm
+        gives 979.0 N."""
         tau_c, s = self._string_torque(f_string, "contact")
         taus = {"flat": s["tau_flat"], "contact": tau_c if s.get("tau_contact") is not None else None,
                 "cad_seat": s["tau_cad_seat"]}
@@ -1772,8 +1775,22 @@ class _LatchSim:
         fi = _eval_trigger_forces(self, f_string, mu, lt, tau_str=taus[k])
         return {**fi, "model": f"legacy_settling, string arm {k}"}
 
+    def _hold_string_mode(self, f_string: float) -> str:
+        """String torque of the hold test, i.e. of the break (TRIG-12 rework 2). The solved string contact once the
+        simulated seat is the CAD's (seat_is_cad, TRIG-14); until then the flat formula, as on main (TRIG-01 / TRIG-11
+        as audited). The contact arm of today's simulated seat depends on the facet resolution of the exported nut
+        outline (v3: 6.329 mm at k 1, 6.073 converged, so the break moves by up to 0.0076 deg against TRIG-11's
+        0.001 deg), and the CAD arm on the simulated kinematics would move the break 0.01 deg earlier than main,
+        shrinking the R4 / R6 windows: neither is decided here (docs/trigger_v3/pull_model.md section 0b). Only the
+        break uses this; R8 and the reported forces read every model (governing, force_envelope). hold_string_mode
+        set on an instance forces a mode (comparison studies)."""
+        if self.hold_string_mode is not None:
+            return self.hold_string_mode
+        _, s = self._string_torque(f_string, "contact")
+        return "contact" if self.seat_is_cad(s) else "flat"
+
     def _static_hold(self, deg: float, f_string: float, mu: float, lt: LatchSpec) -> bool:
-        tau, info = self._finger_torque(deg, f_string, mu, lt)
+        tau, info = self._finger_torque(deg, f_string, mu, lt, string_mode=self._hold_string_mode(f_string))
         self._last_hold = (tau, info)
         return tau is not None and info["tg"] * tau >= 0.0
 

@@ -29,7 +29,10 @@ def run(preset: str, f: float, mu: float, mode: str = "contact", trig_step: floa
     d = load_preset(preset)
     d.latch.mu = mu
     sim = S._LatchSim(S._build_latch_cfg(d, load_snapshot()))
-    sim.string_torque_mode = mode
+    # mode "contact": the twin as it runs (pull models from one solve, hold test by sim._hold_string_mode);
+    # "hold_<arm>": the same with the hold test (the break) forced to that string arm, for comparison
+    if mode.startswith("hold_"):
+        sim.hold_string_mode = mode[5:]
     res, frames, curve = sim.auto_test(travel_step=float(d.solver.latch_travel_step_mm), f_string=f, lt_spec=d.latch,
                                        trigger_step_deg=trig_step)
     lfi = res["latched_fi"]
@@ -41,7 +44,6 @@ def run(preset: str, f: float, mu: float, mode: str = "contact", trig_step: floa
     # springs x0 / x2 and the finger band at the latched pose, trigger 0 (the peak of every model is at 0 deg here:
     # checked below against the run's peak)
     sim2 = S._LatchSim(S._build_latch_cfg(d, load_snapshot()))
-    sim2.string_torque_mode = mode
     sim2.reset()
     sim2.move_to(0.0, "approach", None, travel_step=0.05, f_string=f, lt_spec=d.latch)
     sim2.relax(60)
@@ -84,7 +86,7 @@ def job(a):
 def main() -> None:
     from multiprocessing import Pool
     jobs = [(p, f, mu) for p in PRESETS for f in LOADS for mu in MUS]
-    jobs += [("trigger_v3_candidate", 517.0, mu, m) for mu in MUS for m in ("flat", "cad_seat")]
+    jobs += [("trigger_v3_candidate", 517.0, mu, m) for mu in MUS for m in ("hold_flat", "hold_contact", "hold_cad_seat")]
     with Pool(4) as pool:          # Winder: at most 4 workers (SUP 2026-12-01 01:50)
         res = pool.map(job, jobs)
     out = {"provenance": "simulated (2D latch twin); springs and friction assumed; CAD seat arm from CAD "

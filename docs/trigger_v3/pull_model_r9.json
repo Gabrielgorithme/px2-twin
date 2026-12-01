@@ -220,8 +220,8 @@
    "envelope_max_N_ns": 803.356311892966,
    "factor_of_maxima_N_ns": 1.0686,
    "legacy_max_N_st": 216.02800006000467,
-   "envelope_max_N_st": 297.7659153587544,
-   "factor_of_maxima_N_st": 1.3783672268226614,
+   "envelope_max_N_st": 296.8802581224922,
+   "factor_of_maxima_N_st": 1.3742674932880448,
    "reported_max_N_ns_over_run": 803.4,
    "creep": {
     "frames": 88,
@@ -246,8 +246,8 @@
    "envelope_max_N_ns": 847.7423847581122,
    "factor_of_maxima_N_ns": 1.0686,
    "legacy_max_N_st": 183.9559252632291,
-   "envelope_max_N_st": 366.3542434306166,
-   "factor_of_maxima_N_st": 1.9915327158197662,
+   "envelope_max_N_st": 361.2224787006495,
+   "factor_of_maxima_N_st": 1.963636007830481,
    "reported_max_N_ns_over_run": 847.7,
    "creep": {
     "frames": 88,
@@ -298,8 +298,8 @@
    "envelope_max_N_ns": 932.3284083864208,
    "factor_of_maxima_N_ns": 1.0686,
    "legacy_max_N_st": 250.94280510130451,
-   "envelope_max_N_st": 345.4590342024176,
-   "factor_of_maxima_N_st": 1.376644506954313,
+   "envelope_max_N_st": 344.4505119618554,
+   "factor_of_maxima_N_st": 1.3726255742729991,
    "reported_max_N_ns_over_run": 932.3,
    "creep": {
     "frames": 88,
@@ -324,8 +324,8 @@
    "envelope_max_N_ns": 983.8402917889115,
    "factor_of_maxima_N_ns": 1.0685999999999998,
    "legacy_max_N_st": 213.72392275939166,
-   "envelope_max_N_st": 423.00340006199906,
-   "factor_of_maxima_N_st": 1.9792047357197924,
+   "envelope_max_N_st": 418.3429503726508,
+   "factor_of_maxima_N_st": 1.9573988020218835,
    "reported_max_N_ns_over_run": 983.8,
    "creep": {
     "frames": 88,

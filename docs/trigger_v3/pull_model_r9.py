@@ -17,7 +17,8 @@ linear for forces, bearing, bond stress and bending, square root for Hertz. Base
   over the latch taking the load, the latched pose and every pull pose), with the value N used. Factor = (largest
   N_ns the run now reports, today's code: pull_model_runmax.json "reported_max_N_ns_over_run") / N used. Not the
   latched ratio: the N used (956.0 / 823.8 N) is the creep transient of the flat formula, whose arm (string height
-  above the nut pivot) rises to 8.807 mm while the simulated string slides on the v3 nut's sloped face. The CAD
+  above the nut pivot) is 8.807 mm when the latch first takes the load and 8.500 once the simulated string has slid
+  down the v3 nut's sloped face. The CAD
   groove's arcs are concentric, so its arm is 9.0831 wherever the string sits; with it the creep frames read 979.0 N
   and the run's largest is the pull pose near 3 deg (983.8 N at 600 N, mu 0.30). Applying 1.0686 to 956.0 would
   count the arm twice. The latched ratio is printed beside it.
