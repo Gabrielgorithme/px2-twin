@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import math
 import warnings
+from collections import OrderedDict
 
 import numpy as np
 from scipy.optimize import fsolve
@@ -13,6 +15,10 @@ from px2_twin.core.schema import CadSnapshot, CamGeometry, CheckResult, DesignSp
 from px2_twin.core.sections import limb_second_moment
 from px2_twin.sims.draw_force.root import RootModel, RootOption, TipGrip
 from px2_twin.sims.draw_force.schema import BraceState, DrawForceOutput, DrawPoint
+
+# STR-12 rework 3: process-wide memo of DrawForceSim._solve without root / tip (deterministic solve; deep copies out)
+_SOLVE_MEMO: OrderedDict = OrderedDict()
+_SOLVE_MEMO_MAX = 32
 
 
 def _arc(c: tuple[float, float], r: float, a0_deg: float, a1_deg: float, step: float = 0.05) -> np.ndarray:
@@ -286,6 +292,33 @@ class DrawForceSim(SimModule):
     def _solve(self, design: DesignSpec, cad: CadSnapshot, probe_string_xs: list[float] | None = None,
                kink_y: float | None = None, length_kink_y: float | None = None,
                root: RootOption | None = None, tip: TipGrip | None = None):
+        """Memoised front of _solve_raw (STR-12 rework 3: the merge's full suite timed out after hook_points
+        doubled the cost of a run). The solve is deterministic in (design, cad, arguments), so a repeat within
+        the process returns deep copies of the first result: bit-identical, and nothing a caller mutates leaks
+        back. Only without the root / tip options, whose extras are keyed by object id."""
+        if root is not None or tip is not None:
+            return self._solve_raw(design, cad, probe_string_xs, kink_y, length_kink_y, root, tip)
+        key = hashlib.sha256("".join((
+            design.model_dump_json(), cad.model_dump_json(),
+            repr(None if probe_string_xs is None else [float(v) for v in probe_string_xs]),
+            repr(None if kink_y is None else float(kink_y)),
+            repr(None if length_kink_y is None else float(length_kink_y)),
+        )).encode("utf-8")).hexdigest()
+        hit = _SOLVE_MEMO.get(key)
+        if hit is None:
+            hit = self._solve_raw(design, cad, probe_string_xs, kink_y, length_kink_y, None, None)
+            _SOLVE_MEMO[key] = hit
+            while len(_SOLVE_MEMO) > _SOLVE_MEMO_MAX:
+                _SOLVE_MEMO.popitem(last=False)
+        else:
+            _SOLVE_MEMO.move_to_end(key)
+        out, checks, probes, extras = hit
+        return (out.model_copy(deep=True), [c.model_copy(deep=True) for c in checks],
+                [None if p is None else p.model_copy(deep=True) for p in probes], extras)
+
+    def _solve_raw(self, design: DesignSpec, cad: CadSnapshot, probe_string_xs: list[float] | None = None,
+                   kink_y: float | None = None, length_kink_y: float | None = None,
+                   root: RootOption | None = None, tip: TipGrip | None = None):
         warnings.filterwarnings("ignore")
         ls = design.limbs_strings
         sv = design.solver
