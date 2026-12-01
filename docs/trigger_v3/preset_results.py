@@ -194,7 +194,8 @@ Every number is `simulated`: the 2D latch twin (rigid parts, Coulomb friction, q
 - before: `{before}` (`origin/main` before the merge of TRIG-01, the base of audit TRIG-01.1). The break was found by
   the stepping loop of `relax()` and reported on the output grid (0.25 deg, 0.125 for the candidate).
 - after: `{after}`. The break comes from the contact-constrained statics on a 2^-12 deg lattice; the candidate's
-  sear-trigger contact is exact (true circle on true lines and arcs), the three old presets keep polygon contact.
+  sear-trigger contact is exact (true circle on true lines and arcs); the presets without generator features
+  (the three old ones and `asbuilt_2026_11_30`) keep the polygon contact.
 
 A cell with one value did not change. `x → y` is before → after.
 
