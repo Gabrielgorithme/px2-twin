@@ -149,6 +149,23 @@ def tip_bending(N, tip_t, line):
     return {"bond_line_mm": line, "beta_per_mm": round(beta, 3), "sigma_nominal_MPa": round(M / (W * tip_t ** 2 / 6), 0)}
 
 
+def shear_lag(F, s_in, out_len, t_ins=1.0, t_al=3.0):
+    """Peak / average bond shear with the bond alone: 1D shear lag, drag F on the insert at the contact (s = 0),
+    free ends at -s_in and +out_len, 7075 backing taken as a t_al strip. `assumed`, order of magnitude."""
+    E_al = 71.7e3
+    rows = []
+    for e, ta in ((3.0, 0.02), (3.0, 0.05), (2.0, 0.08)):
+        G_a = e * 1e3 / (2 * (1 + NU_A))
+        lam = math.sqrt(G_a / ta * (1 / (E_ST * t_ins) + 1 / (E_al * t_al)))
+        J = F / W * (1 / (E_ST * t_ins) + 1 / (E_al * t_al))
+        ca, cb, sa, sb = (math.cosh(lam * s_in), math.cosh(lam * out_len), math.sinh(lam * s_in), math.sinh(lam * out_len))
+        w0 = J / (lam * (sa + ca / cb * sb)) * ca
+        peak, avg = G_a / ta * w0, F / (W * (s_in + out_len))
+        rows.append({"E_a": e, "bond_line": ta, "lambda": round(lam, 3), "peak_MPa": round(peak, 2),
+                     "avg_MPa": round(avg, 2), "ratio": round(peak / avg, 2)})
+    return rows
+
+
 def main(runs=None):
     files = {"A (s_in 2.88, decided)": "trig03_optA_params.json", "A2 (s_in 3.20)": "trig03_optA2_params.json"}
     runs = runs or [str(ROOT / "audit_out/r9c_optA.json"), str(ROOT / "audit_out/r9c_optA2.json")]
@@ -173,6 +190,9 @@ def main(runs=None):
     rep["wall_lower_bound_N_per_mm"] = {"inboard (0.85 - 2x0.05) x 6.6": wall_lower_bound(0.75 * W),
                                         "outboard shoulder flat 0.23 x 6.6": wall_lower_bound(0.23 * W)}
     rep["seating"] = seating()
+    rep["shear_lag_bond_alone_600_mu030"] = {k: shear_lag(F600, v["geometry"]["contact_to_inboard_end_mm"],
+                                                          v["geometry"]["contact_to_outboard_end_mm"])
+                                             for k, v in rep["variants"].items()}
     rep["tip_bending_if_bond_only"] = [tip_bending(956.0, tip_t, ln) for ln in (0.05, 0.14)]
     (HERE / "trig03_optA_tables.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
 
@@ -194,6 +214,7 @@ def main(runs=None):
     print("latched, deep section 1.0:", rep["latched_deep_section_600_MPa"], "MPa (0.65 blade:", rep["latched_released_0.65_600_MPa"], ")")
     print("wall lower bound:", rep["wall_lower_bound_N_per_mm"])
     print("seating:", [(s["step_h"], s["rebate"], s["seat"], s["tip_bond_line_mm"]) for s in rep["seating"]])
+    print("shear lag, bond alone:", rep["shear_lag_bond_alone_600_mu030"])
     print("tip bending if carried by the bond line only:", rep["tip_bending_if_bond_only"])
 
 

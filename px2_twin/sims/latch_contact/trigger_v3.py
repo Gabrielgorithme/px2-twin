@@ -337,8 +337,10 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
                                  "long between the inboard wall and the step face; both square inside corners ENGRAVE + "
                                  "FILE, or edge setup with a flat end mill"),
                       "blade": (f"rebate {float(step['h_mm']):g} deep x {float(step['len_mm']):g} long ground on the back "
-                                f"of the outboard end; tip {tb - float(step['h_mm']):.2f} thick"),
-                      "assembly": "blade pushed outboard against the step face while the bond cures",
+                                f"of the outboard end, ground 0.03 deeper than the milled step so the blade seats on the deep floor only "
+                                f"(no rocking, audit TRIG-03.1 F4); tip {tb - float(step['h_mm']):.2f} thick"),
+                      "assembly": ("pocket walls and floors buttered; blade seated on the deep floor and pushed outboard "
+                                   "against the step face while the bond cures; squeeze-out at both ends"),
                       "why": "7075 wall backs the blade in the outboard drag direction at release (R9c, review B3)"})
     # final edge break on the assembled outline: the blade/body junctions (catch edge!) get the same break
     nut = _largest(_break(unary_union([body, blade]).buffer(1e-4).buffer(-1e-4), p["edge_break_mm"]))

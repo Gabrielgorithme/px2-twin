@@ -70,8 +70,8 @@
       "len_mm": 1.0,
       "h_mm": 0.35,
       "pocket": "floor steps up 0.35 over the last 1 mm (outboard end); deep part 3.325 long between the inboard wall and the step face; both square inside corners ENGRAVE + FILE, or edge setup with a flat end mill",
-      "blade": "rebate 0.35 deep x 1 long ground on the back of the outboard end; tip 0.65 thick",
-      "assembly": "blade pushed outboard against the step face while the bond cures",
+      "blade": "rebate 0.35 deep x 1 long ground on the back of the outboard end, ground 0.03 deeper than the milled step so the blade seats on the deep floor only (no rocking, audit TRIG-03.1 F4); tip 0.65 thick",
+      "assembly": "pocket walls and floors buttered; blade seated on the deep floor and pushed outboard against the step face while the bond cures; squeeze-out at both ends",
       "why": "7075 wall backs the blade in the outboard drag direction at release (R9c, review B3)"
      }
     ]
@@ -190,8 +190,8 @@
       "len_mm": 1.0,
       "h_mm": 0.35,
       "pocket": "floor steps up 0.35 over the last 1 mm (outboard end); deep part 3.645 long between the inboard wall and the step face; both square inside corners ENGRAVE + FILE, or edge setup with a flat end mill",
-      "blade": "rebate 0.35 deep x 1 long ground on the back of the outboard end; tip 0.65 thick",
-      "assembly": "blade pushed outboard against the step face while the bond cures",
+      "blade": "rebate 0.35 deep x 1 long ground on the back of the outboard end, ground 0.03 deeper than the milled step so the blade seats on the deep floor only (no rocking, audit TRIG-03.1 F4); tip 0.65 thick",
+      "assembly": "pocket walls and floors buttered; blade seated on the deep floor and pushed outboard against the step face while the bond cures; squeeze-out at both ends",
       "why": "7075 wall backs the blade in the outboard drag direction at release (R9c, review B3)"
      }
     ]
@@ -474,6 +474,60 @@
    ]
   }
  ],
+ "shear_lag_bond_alone_600_mu030": {
+  "A (s_in 2.88, decided)": [
+   {
+    "E_a": 3.0,
+    "bond_line": 0.02,
+    "lambda": 0.715,
+    "peak_MPa": 17.83,
+    "avg_MPa": 10.05,
+    "ratio": 1.77
+   },
+   {
+    "E_a": 3.0,
+    "bond_line": 0.05,
+    "lambda": 0.452,
+    "peak_MPa": 13.68,
+    "avg_MPa": 10.05,
+    "ratio": 1.36
+   },
+   {
+    "E_a": 2.0,
+    "bond_line": 0.08,
+    "lambda": 0.292,
+    "peak_MPa": 11.69,
+    "avg_MPa": 10.05,
+    "ratio": 1.16
+   }
+  ],
+  "A2 (s_in 3.20)": [
+   {
+    "E_a": 3.0,
+    "bond_line": 0.02,
+    "lambda": 0.715,
+    "peak_MPa": 17.71,
+    "avg_MPa": 9.35,
+    "ratio": 1.89
+   },
+   {
+    "E_a": 3.0,
+    "bond_line": 0.05,
+    "lambda": 0.452,
+    "peak_MPa": 13.38,
+    "avg_MPa": 9.35,
+    "ratio": 1.43
+   },
+   {
+    "E_a": 2.0,
+    "bond_line": 0.08,
+    "lambda": 0.292,
+    "peak_MPa": 11.22,
+    "avg_MPa": 9.35,
+    "ratio": 1.2
+   }
+  ]
+ },
  "tip_bending_if_bond_only": [
   {
    "bond_line_mm": 0.05,
