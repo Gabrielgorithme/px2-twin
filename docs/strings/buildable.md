@@ -6,14 +6,14 @@
 
 | family | rule | best reachable build | stored J (E 30-40) | over today | at the bolt, 0.65 |
 |---|---|---|---|---|---|
-| today | 517 N, 1.00 %, 20 mm | knob B(-188.19, 27.68) | 19.76 (16.94-22.59) | - | 12.85 |
+| today | 517 N, 1.00 %, 20 mm | knob B(-188.19, 27.68) | 19.76 (16.94-22.59) | - | 12.84 |
 | **P2, Gabriel: ≤ 0.77 %, full-width strip, ≤ 600 N** | | **between-limbs bracket B(-140.0, ±60.0), 30 mm** | **15.66** (13.42-17.90) | **-4.10** | **10.18** |
 | P2 | same | body-plate bracket B(-148.1, ±48.1), 30 mm | 15.55 (13.33-17.77) | -4.21 | 10.11 |
 | P2 | same, 25 mm full width | between-limbs B(-140.0, ±60.0) | 13.05 | -6.71 | 8.48 |
 | P1, acceptance line 3: 517 N, ≤ 1.0 %, ≤ 30 mm | | body-plate bracket B(-119.4, ±39.4), 29.9 mm | 24.71 (21.18-28.24) | +4.95 | 16.06 |
-| P1 | same, ≤ 25 mm | body-plate bracket B(-150.0, ±31.9), 24.9 mm | 22.19 (19.02-25.37) | +2.43 | 14.43 |
+| P1 | same, ≤ 25 mm | body-plate bracket B(-150.0, ±31.9), 24.9 mm | 22.19 (19.02-25.37) | +2.43 | 14.42 |
 
-- **At Gabriel's 0.77 % no build reaches 11 J at the bolt.** 11 J at 0.65 needs 16.9 J stored. The best is 15.66 J (10.18 J at the bolt), 1.27 J short. That best is also slack to within 0.5 N at brace: it is the edge of the slack region, not a build to make. With 17 N of brace tension the best is 14.68 J (9.54 J at the bolt), at B(-115, ±45) (Table 4 of the tables). Per Gabriel's instruction the strain is not relaxed; this goes to him with these numbers.
+- **At Gabriel's 0.77 % no build reaches 11 J at the bolt.** 11 J at 0.65 needs 16.9 J stored. The best is 15.66 J (10.18 J at the bolt), 1.26 J short. That best is also slack to within 0.5 N at brace: it is the edge of the slack region, not a build to make. With 17 N of brace tension the best is 14.68 J (9.54 J at the bolt), at B(-115, ±45) (Table 4 of the tables). Per Gabriel's instruction the strain is not relaxed; this goes to him with these numbers.
 - **The knob slot and a new Tensioner ear give no valid build at 0.77 %.** Every solve there is slack or above the cap. The lowest full-draw strain without slack at today's knob is 0.842 % (19.36 J at 30 mm). The anchor cannot fatten the curve far enough at that strain.
 - **41 J stored is out of reach** with the cams frozen: the best is 24.71 J at 1.0 % (16.3 J short) and 15.66 J at 0.77 % (25.3 J short). The cam proposal stays in STR-03 (and STR-14).
 - Gabriel's interview estimate for 0.77 % (`assumed`, not simulated) was 15-18 J at 25 mm and 18-21 J at 30 mm. The twin gives 13.05 J at 25 mm and 15.66 J at 30 mm, both below his range, on today's cams.
