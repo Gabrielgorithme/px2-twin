@@ -4,8 +4,10 @@ Branch `task/CORE-03`, 2026-12-01, Winder. First submission: 3 commits on `7ae94
 merged in (it holds STR-06 and CORE-02; one import conflict in `core/engine.py`), then code, test, docs, report.
 Rework after audit 3: `origin/main` merged in (clean), then one commit that only converts line endings.
 Rework 5 (SUP 13:39, after audit 4 PASS: tests failed on main after the merge): `origin/main` `3494fc9` and
-`0ff4a53` merged in (both clean). Then 7 commits (`1fa2aec`..`c953182`: code, tests, docs, report) and the
-final report commit.
+`0ff4a53` merged in (both clean). Then 7 commits (`1fa2aec`..`c953182`: code, tests, docs, report) and a
+report commit. Then `origin/main` merged in once more at `fe319dc` (clean; TRIG-11 changed `latch_contact`).
+On that head the acceptance probe and the docs CLI example give the same numbers to the last digit
+(`probe_acc2.txt`, `cal_E_slot2.txt`).
 
 ## Answer to SUP 13:39 (rework 5: `tests/test_calibration.py:159` fails on main)
 **Cause.** BAL-02 was merged into main after audit 4. It registers `shot_energy` as an engine sim
@@ -185,7 +187,10 @@ ignored: now refused.
    preset: `PYTHONPATH=. python docs/core/check_presets_bit_identical.py <out> [empty]`. It ran on the
    `git archive` of `3494fc9` (plain) and on the branch at `148b90e` (empty `CalibrationData`). The
    full-result sha256 is equal on 7 of 7 presets, e.g. frozen_2026_11_29 `bbf0a06c3c838c61...`
-   (`C:\PX2work\run\CORE.scratch\r5\docs_{base,empty}.json`). Earlier rounds, kept for the record: sha256 of the
+   (`C:\PX2work\run\CORE.scratch\r5\docs_{base,empty}.json`). Repeated with the same script after the last
+   merge: `git archive` of `origin/main` `1f30d84` (TRIG-11 in, plain) against the branch at `fe319dc`
+   (empty `CalibrationData`). Equal on 7 of 7, e.g. frozen_2026_11_29 `a965f5c01178713a...`
+   (`docs_{base2,empty2}.json`). Earlier rounds, kept for the record: sha256 of the
    full result (timings removed), base commit
    `7ae94b4` (`docs/core/check_presets_bit_identical.py` on a `git archive`) vs branch with
    `calibration=None` and `calibration=CalibrationData()`, all equal:
@@ -310,6 +315,9 @@ back into "takes effect" with no CORE change once BAL's change lands.
     cannot run until BAL's change lands. The engine side it relies on is covered with probe sims.
   - With `origin/task/BAL-03` only `tests/test_calibration.py` was run on the scratch merge, not the
     full suite (acceptance 6).
+  - Winder was slow from about 15:00: four full pytest runs in parallel (this one and three from other
+    lanes). The second full suite was at 30 % after 23 min; the first took 22 min in total. Logged with
+    the helper (`event info`). Nothing hung.
   - `sim_package` finds a sim by the package its class is defined in. A sim of another package that
     reads `shot_energy`'s file without declaring the namespace cannot be seen by core.
   - Not done: the CLI `calibrate` line "Launch models (px2_twin/sims/shot_energy, outside the engine
