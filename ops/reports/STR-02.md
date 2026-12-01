@@ -1,5 +1,5 @@
 # STR-02 Design-space map: string lengths, cable anchors, limb section
-Branch `task/STR-02`, 2026-12-01, WINDER. Commits by px2-winder only.
+Branch `task/STR-02`, 5 commits, 2026-12-01, WINDER. Commits by px2-winder only.
 
 ## Result
 `docs/strings/map.md` is the map. Sweep data is in `docs/strings/map_sweep.csv`: 4 453 full `draw_force` solutions, one row each. Picks and frontiers are in `docs/strings/map_summary.json`, and there are five figures `docs/strings/map_*.png`. Code: `px2_twin/sims/string_opt/sweep.py`, `sweep_stages.py` and `map_report.py`, with 6 tests in `test_sweep.py`. All values are `simulated`; E is `assumed`.
