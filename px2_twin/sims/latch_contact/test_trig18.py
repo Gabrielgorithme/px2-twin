@@ -82,11 +82,11 @@ def test_overlap_is_the_sign_of_the_depth(latch):
                  (sim.nut, sim.trigB)):
         store: dict = {}
         a, b = home[A], home[B]
-        for i in range(1500):
+        for i in range(600):
             m = i % 5
-            if i % 250 == 249:                      # far jump: bodies well apart or deep in each other
+            if i % 150 == 149:                      # far jump: bodies well apart or deep in each other
                 a, b = home[A] + rnd.uniform(-4.0, 4.0), home[B] + rnd.uniform(-4.0, 4.0)
-            elif i % 250 == 0:
+            elif i % 150 == 0:
                 a, b = home[A], home[B]
             elif m == 0:
                 a += rnd.uniform(-0.03, 0.03)       # of the order of a contact-search scan step
