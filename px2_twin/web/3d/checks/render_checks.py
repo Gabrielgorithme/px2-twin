@@ -190,7 +190,9 @@ def main(argv=None) -> int:
     if not browser_exe:
         print("no Edge/Chrome found", file=sys.stderr)
         return 3
-    prof = tempfile.mkdtemp(prefix="px2v_")
+    # Throw-away browser profile, inside the repository's git-ignored scratch/ (not in %TEMP%).
+    (REPO / "scratch").mkdir(exist_ok=True)
+    prof = tempfile.mkdtemp(prefix="px2v_", dir=str(REPO / "scratch"))
     dport = free_port()
     browser = None
     results: dict = {"base": base, "browser": browser_exe, "window": [W, H], "lite": a.lite, "backend": a.backend,
@@ -462,7 +464,12 @@ def main(argv=None) -> int:
                 browser.kill()
         if server:
             server.terminate()
-        shutil.rmtree(prof, ignore_errors=True)
+        for _ in range(10):  # the browser's child processes release the profile a moment after it exits
+            shutil.rmtree(prof, ignore_errors=True)
+            if not Path(prof).exists():
+                break
+            time.sleep(1.0)
+        results["profile_removed"] = not Path(prof).exists()
     results["pass"] = ok_all
     results["cpu_load_pct_end"] = cpu_load()
     results["elapsed_s"] = round(time.time() - t_run, 1)

@@ -1,5 +1,5 @@
 {
- "base": "http://127.0.0.1:65470",
+ "base": "http://127.0.0.1:56008",
  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
  "window": [
   1600,
@@ -7,12 +7,12 @@
  ],
  "lite": false,
  "backend": "swiftshader",
- "cpu_load_pct_start": 37,
+ "cpu_load_pct_start": 17,
  "steps": [
   {
    "step": "01 part tree loads (realistic look)",
    "pass": true,
-   "t_s": 84.4,
+   "t_s": 65.0,
    "page": "visible",
    "tabs": 1,
    "tree_items": 191,
@@ -23,7 +23,7 @@
   {
    "step": "02 orbit by mouse drag",
    "pass": true,
-   "t_s": 98.8,
+   "t_s": 79.2,
    "page": "visible",
    "tabs": 1,
    "camera_before": [
@@ -43,7 +43,7 @@
   {
    "step": "03 select part by mouse click in view",
    "pass": true,
-   "t_s": 102.8,
+   "t_s": 83.2,
    "page": "visible",
    "tabs": 1,
    "clicked_px": [
@@ -58,7 +58,7 @@
   {
    "step": "04 look switch realistic -> engineering (button click)",
    "pass": true,
-   "t_s": 104.0,
+   "t_s": 84.4,
    "page": "visible",
    "tabs": 1,
    "realistic_material": "MeshStandardMaterial",
@@ -69,7 +69,7 @@
   {
    "step": "04b look switch back to realistic",
    "pass": true,
-   "t_s": 104.3,
+   "t_s": 84.7,
    "page": "visible",
    "tabs": 1,
    "material": "MeshStandardMaterial"
@@ -77,7 +77,7 @@
   {
    "step": "05 timeline band click -> trigger pull frame; contact + force overlays",
    "pass": true,
-   "t_s": 113.7,
+   "t_s": 92.3,
    "page": "visible",
    "tabs": 1,
    "frame": {
@@ -95,7 +95,7 @@
   {
    "step": "06 slider drag scrubs the Draw phase; values are the raw draw_force sample",
    "pass": true,
-   "t_s": 129.0,
+   "t_s": 106.6,
    "page": "visible",
    "tabs": 1,
    "frame": {
@@ -115,7 +115,7 @@
   {
    "step": "07 overlay toggles hide provenance chips and check badges; stress marked n/a",
    "pass": true,
-   "t_s": 130.2,
+   "t_s": 107.8,
    "page": "visible",
    "tabs": 1,
    "toggles": [
@@ -132,7 +132,7 @@
   {
    "step": "08 a phase with no simulation is shown as such",
    "pass": true,
-   "t_s": 131.4,
+   "t_s": 108.9,
    "page": "visible",
    "tabs": 1,
    "readout": "Launch no simulation no simulation yet (BAL)",
@@ -141,10 +141,10 @@
   {
    "step": "09 3D view served by the existing app (same origin), 2D panels still work",
    "pass": true,
-   "t_s": 205.3,
+   "t_s": 182.9,
    "page": "visible",
    "tabs": 1,
-   "iframe_src": "http://127.0.0.1:65470/web/3d/index.html?embed=1&preset=frozen_2026_11_29",
+   "iframe_src": "http://127.0.0.1:56008/web/3d/index.html?embed=1&preset=frozen_2026_11_29",
    "ready": "1",
    "status_2d": "2 FAIL, 5 WARN",
    "canvas_colours": {
@@ -160,7 +160,7 @@
   {
    "step": "10 in-page self-test",
    "pass": true,
-   "t_s": 212.1,
+   "t_s": 190.5,
    "page": "visible",
    "tabs": 1,
    "parts_loaded": 191,
@@ -209,7 +209,7 @@
   {
    "step": "11 pose check equals an independent recomputation and is shown (sim full-draw cam axle vs CAD Load axle)",
    "pass": true,
-   "t_s": 234.4,
+   "t_s": 213.4,
    "page": "visible",
    "tabs": 1,
    "d_mm": {
@@ -237,7 +237,7 @@
   {
    "step": "12 Return shown as assumed (not simulated); mirrored -Y half dashed and labelled assumed",
    "pass": true,
-   "t_s": 252.7,
+   "t_s": 231.6,
    "page": "visible",
    "tabs": 1,
    "return_readout": {
@@ -270,7 +270,7 @@
   {
    "step": "13 embedded: sidebar override reaches the 3D view and is named there",
    "pass": true,
-   "t_s": 314.1,
+   "t_s": 295.3,
    "page": "visible",
    "tabs": 1,
    "limb_width_before": 20,
@@ -291,7 +291,8 @@
   }
  ],
  "focus_emulation": true,
+ "profile_removed": true,
  "pass": true,
- "cpu_load_pct_end": 24,
- "elapsed_s": 320.5
+ "cpu_load_pct_end": 17,
+ "elapsed_s": 301.2
 }
