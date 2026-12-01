@@ -47,7 +47,7 @@ Each entry: what the CAD has, what it means, what the twin must do. "Reads as" i
 - Transforms are given for lever, midarm, carriage, front/rear sliders and closer bushings.
 - This is a kinematic placement from CAD geometry, not a SolidWorks solve.
 - A drag in memory was tried on 2026-12-01 (`IDragOperator`, read-only document): it does not move the mechanism. With a part of A. Arm or A. Slider in the operator, `Drag` returns True and no transform changes. With the A. Arm component itself, 12.7 mm of requested translation moved the carriage 0.0026 mm. Closed without saving.
-- What a solve needs: a temporary lever mate added in memory and never saved, or the operator dragging the lever in the SolidWorks window. Filed.
+- What a solve needs: a temporary lever mate added in memory and never saved, or the operator dragging the lever in the SolidWorks window. Filed to SUP (SUP-1796087111).
 - Travel limit read: `RearPin_TravelLimit` allows 0…165.340 mm from the rear end of the path; the saved pose is at 164.342. `PinPathsLocal` draws the rear path 1.000 mm longer at the front than the master sketch (to x −18.1797).
 
 ## 9. Mate states by configuration (PX2 level)

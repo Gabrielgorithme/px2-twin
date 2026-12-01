@@ -1,5 +1,5 @@
 # CAD-02 As-built snapshot for the twin
-Branch `task/CAD-02`, rework after audit CAD-02.1, 2026-12-01. Read-only: no SolidWorks file was changed or saved. `PX2.SLDASM` file time is 2026-11-30 07:04:33 before and after (1796018673.264). `python -m pytest -q`: PYTEST_RESULT.
+Branch `task/CAD-02`, rework after audit CAD-02.1, 2026-12-01. Read-only: no SolidWorks file was changed or saved. `PX2.SLDASM` file time is 2026-11-30 07:04:33 before and after (1796018673.264). `python -m pytest -q`: exit code 0, 130 tests passed (counted from the progress dots, 72 + 58; this run prints no count line), on the last commit.
 
 All numbers are geometry read from the CAD (nominal), nothing measured, unless labelled `assumed`. "Derived" means computed from that geometry by the builder, with the method in the file. 0 values are `measured`.
 
