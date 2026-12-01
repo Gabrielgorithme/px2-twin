@@ -90,3 +90,5 @@ The finding:
 - **API:** `SIM.solve_at_string_x(design, cad, xs, length_kink_y=3.5236, cam_polylines=cam_variants.polylines(...))` and `cam_variants.solve(spec, ...)`.
 
 No package installed. PC: Winder shared with other lanes; the runs used up to 8 processes; no hang.
+
+Full suite on the submitted code (commit before the report-only commit; no code changed after), run on WINDER: `PY -m pytest -q -p no:warnings` exit code 0, 391 tests passed, no failure or error.
