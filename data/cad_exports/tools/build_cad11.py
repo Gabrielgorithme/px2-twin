@@ -5,6 +5,8 @@ Reads only committed files:
   data/cad_exports/2026-11-30_v1/transforms.json  (CAD-01 SolidWorks transforms, Load)
   data/cad_snapshots/2026-12-01_asbuilt.json      (CAD-02: string seat channel, y extents, full-draw placement)
   data/cad_snapshots/2026-11-29_baseline.json     (twin cam pitch curves, for comparison only)
+  data/cad_snapshots/2026-12-01_asbuilt_2.json    (CAD-09, merged after this task's reads: cited and cross-checked,
+                                                    see snap["cross_check_CAD_09"]; its friction-dependent hook seats are adopted)
 Writes:
   data/cad_snapshots/2026-12-01_cam_grooves_hooks.json
   docs/cad/cam_grooves_hooks_cam.png, docs/cad/cam_grooves_hooks_hook.png
@@ -33,6 +35,7 @@ raw = {p.stem: J(p) for p in RAW.glob("*.json")}
 TR = J(ROOT / "data/cad_exports/2026-11-30_v1/transforms.json")["components"]
 AS = J(ROOT / "data/cad_snapshots/2026-12-01_asbuilt.json")
 BASE = J(ROOT / "data/cad_snapshots/2026-11-29_baseline.json")
+AS2 = J(ROOT / "data/cad_snapshots/2026-12-01_asbuilt_2.json")
 checks: dict[str, dict] = {}
 
 
@@ -362,8 +365,10 @@ def dist_axis(p):
 
 lc_seat = J(RAW / "handoff_latch_geom_nut_frame.json")
 lc_C = [-(lc_seat["string"][0] - lc_seat["pinLower"][0]), lc_seat["string"][1] - lc_seat["pinLower"][1]]
+SEAT9 = AS2["string_seat"]["seats"]
 seats = {
     "channel_bottom_C": r(ax0), "handoff_C": [-2.8, 19.5], "latch_contact_C": r(lc_C, 3),
+    "no_sliding_seat_CAD09_C": SEAT9["no_sliding"]["string_centre_C"],
 }
 seat_vs_channel = {k: {"off_axis_mm": r(dist_axis(v)[0], 4), "along_axis_from_bottom_mm": r(dist_axis(v)[1], 4),
                        "string_overlaps_wall_mm": r(max(0.0, dist_axis(v)[0]), 4)} for k, v in seats.items()}
@@ -385,7 +390,8 @@ def C2B(c, z_part, R, T, shift=np.zeros(2)):
     return (np.array([p[0], p[1], z_part]) @ R + T)
 
 
-edge_pt_C = ax0 + 1.5 * nfw   # forward wall at the seated string's centre height
+edge_pt_C = ax0 + 1.5 * nfw   # forward wall at the seated string's centre height (low-friction seat)
+edge_pt_C_ns = np.array(seats["no_sliding_seat_CAD09_C"]) + 1.5 * nfw   # same, CAD-09 no-sliding seat
 hooks = {
     "plates": {
         "PlateSliderV3-4 (+y)": {"faces_y_B": r(yV3), "outer_face_y": 10.0, "inner_face_y": 8.1, "thickness": 1.9},
@@ -398,10 +404,13 @@ hooks = {
     "what_the_string_touches": "the rear-facing seat notch of each plate (Sketch1: two R1.5 quarter arcs D14 joined by a straight, "
                                "3.0 between the arc centre lines D15, under the R0.82 upper lip; plate 1.9 thick by D1@Boss-Extrude1). "
                                "The notch is open to the rear: at the height of its bottom the plate exists only for x_C >= -1.156. "
-                               "Pulled toward the cams the cord slides down the notch's straight (it leans back %.2f deg from z_C) into "
-                               "the lower R1.5 arc, whose centre is the cord centre: C(-2.656, 18.669). It leaves each plate at its outer "
+                               "Pulled toward the cams the cord bears on the notch's forward straight (it leans back %.2f deg from z_C). "
+                               "Where it seats depends on cord-to-plate friction (CAD-09 string_seat.friction_limit, cited): below "
+                               "mu %.4f it slides down into the lower R1.5 arc, cord centre C(-2.656, 18.669); above it, it stays on the "
+                               "straight at the string-plane height, C(-2.785, 19.389), 0.731 up the axis. Which applies is assumed. "
+                               "Either way it leaves each plate at its outer "
                                "face, |y| 10.000, turning forward round the edge between the notch surface and the outer face. Between "
-                               "the plates the cord is straight along y; nothing bears on it there" % tilt_back,
+                               "the plates the cord is straight along y; nothing bears on it there" % (tilt_back, AS2["string_seat"]["friction_limit"]["mu"]),
     "channel_C": {"axis_from_bottom": r(ax0), "axis_to_top": r(ax1), "width": 3.0, "lean_back_deg": r(tilt_back, 3),
                   "forward_wall_normal_C": r(nfw, 5), "source": "CAD-02 string_seat.seat_channel_C (cited, not re-read); "
                   "Sketch1 D14 1.5, D15 3.0"},
@@ -414,6 +423,11 @@ hooks = {
         "B_Load_saved_pose_stowed": {"+y": r(C2B(edge_pt_C, 0.0, Rp, tp)), "-y": r(C2B(edge_pt_C, 0.935, Rm, tm, shift_M))},
         "B_full_draw_offline_CAD02": {"+y": r(C2B(edge_pt_C, 0.0, Rfd, tfd)), "-y": r(C2B(edge_pt_C, 0.935, Rfm, Tfm, shift_M))},
         "note": "full draw = CAD-02 offline placement (alpha 133.6, rear pin -180.794), not a SolidWorks solve",
+        "point_C_at_no_sliding_seat_CAD09": r(edge_pt_C_ns),
+        "B_full_draw_offline_CAD02_no_sliding_seat": {"+y": r(C2B(edge_pt_C_ns, 0.0, Rfd, tfd)),
+                                                      "-y": r(C2B(edge_pt_C_ns, 0.935, Rfm, Tfm, shift_M))},
+        "seat_note": "point_C_at_seated_string and the B values above are for the low-friction seat (channel bottom); the edge y "
+                     "(+-10.000) and its sharpness are the same for both seats",
     },
     "kink_construction": {
         "rule": "Ø3 cord round a convex edge: centreline arc of radius 1.5 + edge-break radius, centred on the edge's centre "
@@ -432,6 +446,14 @@ hooks = {
     "seat_points_vs_channel": seat_vs_channel,
     "seat_note": "a Ø3 cord in the 3.0 channel has its centre on the channel axis; off-axis distance = how far the drawn cord "
                  "would sit inside a wall",
+    "seat_choice": {"provenance": "assumed",
+                    "text": "two CAD seats, cited from CAD-09 string_seat.seats (merged after this task's reads; reproduced here "
+                            "from the same Sketch1 arcs): channel_bottom_C for mu < %.4f, no_sliding_seat_CAD09_C above it "
+                            "(pull along C +x, carriage upright). The handoff point is %.3f mm from the no-sliding seat and %.3f "
+                            "from the channel bottom; latch_contact's point is on neither"
+                            % (AS2["string_seat"]["friction_limit"]["mu"],
+                               float(np.linalg.norm(np.array([-2.8, 19.5]) - np.array(SEAT9["no_sliding"]["string_centre_C"]))),
+                               float(np.linalg.norm(np.array([-2.8, 19.5]) - ax0)))},
 }
 
 # between the plates and what backs them
@@ -469,20 +491,27 @@ cyl3 = [B2C(np.array(f["o"]) @ Rs + ts)[0] for f in ns["SliderSpacer"]["all_face
 # least distance from the seated cord (circle r1.5 at channel bottom) to the spacer outline (straight sides + R3 ends), plan C
 def seg_dist(p, a, b):
     a, b = np.asarray(a), np.asarray(b); t = np.clip((p - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1); return float(np.linalg.norm(p - a - t * (b - a)))
-dmin = min(float(np.linalg.norm(ax0 - c)) - 3.0 for c in cyl3)
-dmin = min([dmin + 1.5] + [seg_dist(ax0, a_, b_) for a_, b_ in outline]) - 1.5
+def cord_gap(pc_):
+    d_ = min(float(np.linalg.norm(pc_ - c)) - 3.0 for c in cyl3)
+    return min([d_ + 1.5] + [seg_dist(pc_, a_, b_) for a_, b_ in outline]) - 1.5
+
+
+dmin = cord_gap(ax0)
+dmin_ns = cord_gap(np.array(seats["no_sliding_seat_CAD09_C"]))
 between = {
     "parts_between_plates": {
         "SliderSpacer-1": {"y_B": [spy[0], spy[-1]], "C_x_range": r([spC[:, 0].min(), spC[:, 0].max()]), "C_z_range": r([spC[:, 1].min(), spC[:, 1].max()]), "range_note": "ends of the straight sides; the R3 corners (Fillet1, Sketch4) are tangent between them", "outline_segments_C": r([[list(a_), list(b_)] for a_, b_ in outline]), "R3_corner_centres_C": r(cyl3),
                            "length_y": 16.2, "source": "SliderSpacer.SLDPRT Boss-Extrude1 D1 16.2 (Sketch4 5.5 x 6.0, Fillet1 R3), "
                            "derived from PlateSliderV3_M stock; CAD-01 Load transform", "screw": "M3x20 Countersunk-1 through its Ø3 hole at C%s" % r(hole_C),
-                           "least_gap_to_seated_cord_mm": r(dmin, 3)},
+                           "least_gap_to_seated_cord_mm": r(dmin, 3),
+                           "least_gap_to_cord_at_no_sliding_seat_CAD09_mm": r(dmin_ns, 3)},
         "3x7.5 Dowel-1/-2 (closer-rod stubs)": {"C": [5.3225, 11.0], "y_B": "10.0 to 2.5 and -10.0 to -2.5 (7.5 long, inward from the outer face)",
                                                 "note": "inner ends free, 5.0 mm apart; axis 7.67 mm below the notch bottom (C z 11.0 vs 18.669)"},
         "3x33 Dowel-2 (rear pin)": {"C": [0.0, 0.0], "y_B": "15.5 to -17.5", "note": "19.5 below the seat"},
         "the_5.352_of_the_old_sketch": "no carriage part has a face or axis at |y| 5.352: it was the 2026-11-29 string-sketch kink y "
                                        "at a 5.25 nut face (CAD-02), not a carriage feature",
-        "touches_the_string": "nothing: least gap %.3f mm (SliderSpacer) from the cord seated at the channel bottom" % dmin,
+        "touches_the_string": "nothing: least gap %.3f mm (SliderSpacer) from the cord seated at the channel bottom, %.3f mm at the "
+                              "CAD-09 no-sliding seat" % (dmin, dmin_ns),
     },
     "side_load_backing_at_seat_height": {
         "load": "towards y 0 on each hook plate (audit STR-09.2 O3)",
@@ -493,6 +522,7 @@ between = {
                            "carriage plate inner faces; body plates top z_B 23.0 (HANDOFF section 2) = z_C 17.0 with the carriage "
                            "upright (rear pin z 6.0); not re-read here",
         "free_height_of_plate_above_body_top_mm": {"channel_bottom": r(ax0[1] - 17.0, 3), "handoff_seat": r(19.5 - 17.0, 3),
+                                                    "no_sliding_seat_CAD09": r(seats["no_sliding_seat_CAD09_C"][1] - 17.0, 3),
                                                     "plate_top_C_z": 26.91},
         "rear_pin": "3x33 Dowel-2 through both plates at C(0,0); 4.3x0 Oblong Slider inner end y +-3.2 (CAD-02 y_extents)",
         "both_sides": "same on +y and -y: the parts listed span both plates symmetrically (gap 0 at y +-8.1 for the spacer)",
@@ -562,6 +592,79 @@ clamps = {
     "m_sign": "m along the limb part's flat normal (-sin40, cos40, 0) mapped to B",
 }
 
+# ---------------------------------------------------------------- cross-check with CAD-09
+# 2026-12-01_asbuilt_2.json was merged (CAD-09, 12:21) after this task's SolidWorks reads (10:13-11:00). Where it gives the
+# same quantity it is cited and the two independent reads are compared here; nothing was re-read in SolidWorks.
+h9 = AS2["string_seat"]["hook_C"]
+pseg = cam["primary_track"]["pitch_curve_for_twin"]["segments_from_fixed_point"]
+sk9 = {e["name"]: e for e in AS2["strings"]["Preload"]["primary_Sketch2"]}
+cc11 = float(np.linalg.norm(np.array(pseg[0]["center"]) - np.array(pseg[2]["center"])))
+cc09 = float(np.linalg.norm(np.array(sk9["Arc6"]["c_B"][:2]) - np.array(sk9["Arc7"]["c_B"][:2])))
+str_rows = [{"CAD11_cam_segment": "%s %s" % (s["kind"], ("R%g" % s["radius"]) if s["kind"] == "arc" else ""),
+             "CAD11_len_mm": s["len_mm"], "CAD09_string_entity": n, "CAD09_len_mm": round(sk9[n]["length"], 4),
+             "CAD09_r": sk9[n].get("r"), "diff_mm": round(abs(s["len_mm"] - sk9[n]["length"]), 4)}
+            for n, s in zip(("Arc6", "Line3", "Arc7", "Line4"), pseg[:4])]
+check("CAD09_preload_string_sketch_runs_on_the_straight",
+      all(x["diff_mm"] < 1e-3 for x in str_rows) and sk9["Arc6"]["r"] == 33.0 and sk9["Arc7"]["r"] == 6.0 and abs(cc11 - cc09) < 1e-3,
+      rows=str_rows, R33_R6_centre_distance=[r(cc11), r(cc09)])
+arc_d = max(float(np.linalg.norm(np.array(h9["lower_arc"]["centre_C"]) - ax0)),
+            float(np.linalg.norm(np.array(h9["upper_arc"]["centre_C"]) - ax1)))
+check("CAD09_hook_arcs_and_wall_equal", arc_d < 1e-3 and abs(h9["wall"]["tilt_from_C_z_deg"] - tilt_back) < 1e-2,
+      arc_centre_diff_mm=r(arc_d, 5), tilt=[h9["wall"]["tilt_from_C_z_deg"], r(tilt_back, 3)])
+cp9 = AS2["carriage_plate"]
+check("CAD09_plate_bands_equal", np.allclose(cp9["PlateSliderV3-4"]["y_band"], yV3, atol=1e-4)
+      and np.allclose(cp9["PlateSliderV3_M-2"]["y_band"], yM, atol=1e-4))
+lc9_key = next(k for k in AS2["string_seat"] if k.startswith("latch_contact"))
+lc9 = AS2["string_seat"][lc9_key]; ho9 = AS2["string_seat"]["handoff_C(-2.8, 19.5)"]
+check("CAD09_seat_point_readings_agree",
+      abs(ho9["along_wall_from_lower_centre_mm"] - seat_vs_channel["handoff_C"]["along_axis_from_bottom_mm"]) < 1e-3
+      and abs(lc9["off_axis_toward_wall_mm"] - seat_vs_channel["latch_contact_C"]["off_axis_mm"]) < 0.01
+      and abs(SEAT9["no_sliding"]["along_wall_from_lower_centre_mm"] - seat_vs_channel["no_sliding_seat_CAD09_C"]["along_axis_from_bottom_mm"]) < 1e-3
+      and seat_vs_channel["no_sliding_seat_CAD09_C"]["off_axis_mm"] < 1e-3)
+lt9 = AS2["limb_tip_clamp"]["limbs"]
+left9 = {k: {"gaps": [f["gap_to_limb_face_mm"] for f in v["bearing_faces_on_the_limb"]], "clamp_ends_a": v["clamp_ends_a"]}
+         for k, v in lt9.items()}
+check("CAD09_left_clamps_equal",
+      all(g == 0.0 for v in left9.values() for g in v["gaps"]) and all(v["clamp_ends_a"] == [-20.0, 0.0] for v in left9.values())
+      and all(x["wall_minus_face_mm"] == [0.0, 0.0] and x["clamp_span_from_limb_end_towards_root_mm"] == [0.0, 20.0]
+              for x in clamp_rows[:2]), CAD09=left9)
+kr9 = AS2["strings"]["primary_kink_reference"]
+cross9 = {
+    "why": "2026-12-01_asbuilt_2.json (CAD-09) was merged at 12:21, after this task's part reads (10:13-11:00). Where it gives the "
+           "same quantity it is cited; the two reads are independent (different scripts, same part documents) and are compared "
+           "here. Nothing was re-read in SolidWorks for this",
+    "cam_primary_track_vs_CAD09_Preload_string_sketch": {
+        "rows": str_rows, "R33_to_R6_centre_distance_mm": {"CAD11_cam": r(cc11), "CAD09_string_sketch_B": r(cc09)},
+        "reading": "the CAD's own Preload primary string (LoadPrimaryString^PX2 Sketch2, CAD-09 strings.Preload) wraps R33, the "
+                   "6.879 flat, R6 for 5.018 mm (180 to 132.08 deg) and then runs along a 23.046 straight: the string modelled "
+                   "in the CAD follows the straight groove, not the twin's R6 to 61.9 deg"},
+    "hook_profile": {"lower_arc_centre_C": {"CAD11": r(ax0), "CAD09": h9["lower_arc"]["centre_C"]},
+                     "upper_arc_centre_C": {"CAD11": r(ax1), "CAD09": h9["upper_arc"]["centre_C"]},
+                     "wall_lean_deg": {"CAD11": r(tilt_back, 3), "CAD09": h9["wall"]["tilt_from_C_z_deg"]},
+                     "max_diff_mm": r(arc_d, 5)},
+    "plate_y_bands": {"CAD11": {"V3": r(yV3), "M": r(yM)}, "CAD09": {"V3": cp9["PlateSliderV3-4"]["y_band"],
+                                                                     "M": cp9["PlateSliderV3_M-2"]["y_band"]}},
+    "seats": {"adopted_from_CAD09": "friction_limit mu %.4f and the no-sliding seat C%s; this task's first text had only the "
+                                    "channel-bottom seat ('a forward pull seats the cord at the notch bottom'), which holds "
+                                    "below that mu only" % (AS2["string_seat"]["friction_limit"]["mu"], SEAT9["no_sliding"]["string_centre_C"]),
+              "handoff_C_along_axis_mm": {"CAD11": seat_vs_channel["handoff_C"]["along_axis_from_bottom_mm"],
+                                          "CAD09": ho9["along_wall_from_lower_centre_mm"]},
+              "latch_contact": {"CAD11_point_C": seats["latch_contact_C"], "CAD11_source": "handoff_latch_geom_nut_frame.json "
+                                "string - pinLower (x sign flipped)", "CAD11_off_axis_mm": seat_vs_channel["latch_contact_C"]["off_axis_mm"],
+                                "CAD09_key": lc9_key, "CAD09_off_axis_mm": lc9["off_axis_toward_wall_mm"],
+                                "reading": "two twin sources for the latch_contact seat, 0.05 mm apart; both put a Ø3 cord "
+                                           "0.75 mm into the hook's front wall"}},
+    "left_tip_clamps": {"CAD11_rows": [{k: x[k] for k in ("clamp", "wall_minus_face_mm", "clamp_span_from_limb_end_towards_root_mm")}
+                                       for x in clamp_rows[:2]], "CAD09": left9,
+                        "reading": "equal: walls on the limb faces, 20 long, flush with the limb end. CAD-09 did not read the "
+                                   "right-hand clamps; tip_clamps_right here is the first read of them"},
+    "nut_kink_reference": {"CAD09": "strings.primary_kink_reference: D3 1.5 from the NutV2 +y claw vertex at B y %.4f "
+                                    "(corner at y 4.9)" % kr9["nut_vertex_B_saved_pose"][1],
+                           "CAD11": "hooks.kink_construction.nut_CAD_string_sketch: tangent-line corner at face 3.4 + 1.5 (D3), "
+                                    "arc R1.5 centre y 3.5236",
+                           "agree": bool(abs(kr9["nut_vertex_B_saved_pose"][1] - 3.4) < 1e-3)},
+}
+
 # ---------------------------------------------------------------- assemble
 snap = {
     "version": "2026-12-01_cam_grooves_hooks", "task": "CAD-11",
@@ -571,9 +674,12 @@ snap = {
     "source": {"raw": "data/cad_exports/2026-12-01_CAD-11_raw/", "builder": "data/cad_exports/tools/build_cad11.py",
                "read_on": "2026-12-01, MSI, SolidWorks 33.5, part documents opened read-only one at a time and closed unsaved; "
                           "PX2.SLDASM not opened", "cited": ["2026-12-01_asbuilt.json (string_seat, y_extents, full_draw_pose, cam_and_string_z)",
+                                                             "2026-12-01_asbuilt_2.json (CAD-09: string_seat friction limit and seats, "
+                                                             "hook_C, carriage_plate, limb_tip_clamp, strings; see cross_check_CAD_09)",
                                                              "2026-11-30_v1/transforms.json", "HANDOFF section 2, CAD_CHANGES_2026-11-29"]},
     "units": "mm, deg", "frame": "B for world values; cam frame = LeftCam part x-y; C = carriage frame of HANDOFF section 2",
     "cam": cam, "hooks": hooks, "between_and_behind_hook_plates": between, "nock": nock, "tip_clamps_right": clamps,
+    "cross_check_CAD_09": cross9,
     "checks": checks,
 }
 
@@ -633,9 +739,10 @@ z0 = ax0[1]
 xs_cut = sorted(float(a_[0] + (z0 - a_[1]) * (b_[0] - a_[0]) / (b_[1] - a_[1])) for a_, b_ in poly_segs
                 if (a_[1] - z0) * (b_[1] - z0) < 0)
 a1.axhline(z0, color="#1f5fa8", lw=0.6, ls=":")
-for k, col in [("channel_bottom_C", "#1f5fa8"), ("handoff_C", "#2a9d2a"), ("latch_contact_C", "#c0392b")]:
+for k, col, ls in [("channel_bottom_C", "#1f5fa8", "-"), ("handoff_C", "#2a9d2a", "-"), ("no_sliding_seat_CAD09_C", "#7b3fa0", "--"),
+                   ("latch_contact_C", "#c0392b", "-")]:
     p = np.array(seats[k]); tt = np.linspace(0, 2 * math.pi, 80)
-    a1.plot(p[0] + 1.5 * np.cos(tt), p[1] + 1.5 * np.sin(tt), color=col, lw=1.2, label="Ø3 cord at %s %s" % (k, r(p, 3)))
+    a1.plot(p[0] + 1.5 * np.cos(tt), p[1] + 1.5 * np.sin(tt), color=col, lw=1.2, ls=ls, label="Ø3 cord at %s %s" % (k, r(p, 3)))
 a1.plot(spC[:, 0], spC[:, 1], ".", color="#888", ms=3, label="SliderSpacer outline points (between plates)")
 a1.set_xlim(-14, 12); a1.set_ylim(8, 30); a1.set_aspect("equal"); a1.grid(alpha=0.3); a1.legend(fontsize=7, loc="lower right")
 a1.set_title("Hook profile, PlateSliderV3 Sketch1 in carriage frame C (x fwd, z up)", fontsize=9)

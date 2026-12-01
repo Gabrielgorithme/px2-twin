@@ -13,6 +13,7 @@
   "read_on": "2026-12-01, MSI, SolidWorks 33.5, part documents opened read-only one at a time and closed unsaved; PX2.SLDASM not opened",
   "cited": [
    "2026-12-01_asbuilt.json (string_seat, y_extents, full_draw_pose, cam_and_string_z)",
+   "2026-12-01_asbuilt_2.json (CAD-09: string_seat friction limit and seats, hook_C, carriage_plate, limb_tip_clamp, strings; see cross_check_CAD_09)",
    "2026-11-30_v1/transforms.json",
    "HANDOFF section 2, CAD_CHANGES_2026-11-29"
   ]
@@ -494,7 +495,7 @@
    },
    "difference_plus_minus_y": "none in the hook: same Sketch1 profile, same thickness, face levels symmetric to 1e-4 mm"
   },
-  "what_the_string_touches": "the rear-facing seat notch of each plate (Sketch1: two R1.5 quarter arcs D14 joined by a straight, 3.0 between the arc centre lines D15, under the R0.82 upper lip; plate 1.9 thick by D1@Boss-Extrude1). The notch is open to the rear: at the height of its bottom the plate exists only for x_C >= -1.156. Pulled toward the cams the cord slides down the notch's straight (it leans back 10.18 deg from z_C) into the lower R1.5 arc, whose centre is the cord centre: C(-2.656, 18.669). It leaves each plate at its outer face, |y| 10.000, turning forward round the edge between the notch surface and the outer face. Between the plates the cord is straight along y; nothing bears on it there",
+  "what_the_string_touches": "the rear-facing seat notch of each plate (Sketch1: two R1.5 quarter arcs D14 joined by a straight, 3.0 between the arc centre lines D15, under the R0.82 upper lip; plate 1.9 thick by D1@Boss-Extrude1). The notch is open to the rear: at the height of its bottom the plate exists only for x_C >= -1.156. Pulled toward the cams the cord bears on the notch's forward straight (it leans back 10.18 deg from z_C). Where it seats depends on cord-to-plate friction (CAD-09 string_seat.friction_limit, cited): below mu 0.1795 it slides down into the lower R1.5 arc, cord centre C(-2.656, 18.669); above it, it stays on the straight at the string-plane height, C(-2.785, 19.389), 0.731 up the axis. Which applies is assumed. Either way it leaves each plate at its outer face, |y| 10.000, turning forward round the edge between the notch surface and the outer face. Between the plates the cord is straight along y; nothing bears on it there",
   "channel_C": {
    "axis_from_bottom": [
     -2.6559,
@@ -629,7 +630,24 @@
      24.9344
     ]
    },
-   "note": "full draw = CAD-02 offline placement (alpha 133.6, rear pin -180.794), not a SolidWorks solve"
+   "note": "full draw = CAD-02 offline placement (alpha 133.6, rear pin -180.794), not a SolidWorks solve",
+   "point_C_at_no_sliding_seat_CAD09": [
+    -1.3087,
+    19.6539
+   ],
+   "B_full_draw_offline_CAD02_no_sliding_seat": {
+    "+y": [
+     -182.1031,
+     10.0,
+     25.6539
+    ],
+    "-y": [
+     -182.1031,
+     -10.0,
+     25.6539
+    ]
+   },
+   "seat_note": "point_C_at_seated_string and the B values above are for the low-friction seat (channel bottom); the edge y (+-10.000) and its sharpness are the same for both seats"
   },
   "kink_construction": {
    "rule": "Ø3 cord round a convex edge: centreline arc of radius 1.5 + edge-break radius, centred on the edge's centre of curvature (on the edge itself when sharp)",
@@ -866,6 +884,10 @@
    "latch_contact_C": [
     -1.914,
     18.76
+   ],
+   "no_sliding_seat_CAD09_C": [
+    -2.7851,
+    19.3888
    ]
   },
   "seat_points_vs_channel": {
@@ -883,9 +905,18 @@
     "off_axis_mm": 0.7463,
     "along_axis_from_bottom_mm": -0.0418,
     "string_overlaps_wall_mm": 0.7463
+   },
+   "no_sliding_seat_CAD09_C": {
+    "off_axis_mm": 0.0,
+    "along_axis_from_bottom_mm": 0.731,
+    "string_overlaps_wall_mm": 0.0
    }
   },
   "seat_note": "a Ø3 cord in the 3.0 channel has its centre on the channel axis; off-axis distance = how far the drawn cord would sit inside a wall",
+  "seat_choice": {
+   "provenance": "assumed",
+   "text": "two CAD seats, cited from CAD-09 string_seat.seats (merged after this task's reads; reproduced here from the same Sketch1 arcs): channel_bottom_C for mu < 0.1795, no_sliding_seat_CAD09_C above it (pull along C +x, carriage upright). The handoff point is 0.112 mm from the no-sliding seat and 0.843 from the channel bottom; latch_contact's point is on neither"
+  },
   "plate_x_C_intervals_at_channel_bottom_height": {
    "z_C": 18.6693,
    "intervals": [
@@ -968,7 +999,8 @@
     "length_y": 16.2,
     "source": "SliderSpacer.SLDPRT Boss-Extrude1 D1 16.2 (Sketch4 5.5 x 6.0, Fillet1 R3), derived from PlateSliderV3_M stock; CAD-01 Load transform",
     "screw": "M3x20 Countersunk-1 through its Ø3 hole at C[5.636, 23.5915]",
-    "least_gap_to_seated_cord_mm": 5.85
+    "least_gap_to_seated_cord_mm": 5.85,
+    "least_gap_to_cord_at_no_sliding_seat_CAD09_mm": 5.487
    },
    "3x7.5 Dowel-1/-2 (closer-rod stubs)": {
     "C": [
@@ -987,7 +1019,7 @@
     "note": "19.5 below the seat"
    },
    "the_5.352_of_the_old_sketch": "no carriage part has a face or axis at |y| 5.352: it was the 2026-11-29 string-sketch kink y at a 5.25 nut face (CAD-02), not a carriage feature",
-   "touches_the_string": "nothing: least gap 5.850 mm (SliderSpacer) from the cord seated at the channel bottom"
+   "touches_the_string": "nothing: least gap 5.850 mm (SliderSpacer) from the cord seated at the channel bottom, 5.487 mm at the CAD-09 no-sliding seat"
   },
   "side_load_backing_at_seat_height": {
    "load": "towards y 0 on each hook plate (audit STR-09.2 O3)",
@@ -996,6 +1028,7 @@
    "free_height_of_plate_above_body_top_mm": {
     "channel_bottom": 1.669,
     "handoff_seat": 2.5,
+    "no_sliding_seat_CAD09": 2.389,
     "plate_top_C_z": 26.91
    },
    "rear_pin": "3x33 Dowel-2 through both plates at C(0,0); 4.3x0 Oblong Slider inner end y +-3.2 (CAD-02 y_extents)",
@@ -1134,6 +1167,171 @@
   ],
   "reading": "right side: each MirrorLimbClamp slot is 0.1 mm off its limb along y (2 x 0.05) = 0.0905 across the limb and 0.0422 along it. One wall is 0.0905 inside the limb face over the 20 x 20 flat, the other 0.0905 clear; the clamp end is 0.0422 past the limb end. Left side: walls on the faces to 1e-4, end flush. The auditor's figures are confirmed",
   "m_sign": "m along the limb part's flat normal (-sin40, cos40, 0) mapped to B"
+ },
+ "cross_check_CAD_09": {
+  "why": "2026-12-01_asbuilt_2.json (CAD-09) was merged at 12:21, after this task's part reads (10:13-11:00). Where it gives the same quantity it is cited; the two reads are independent (different scripts, same part documents) and are compared here. Nothing was re-read in SolidWorks for this",
+  "cam_primary_track_vs_CAD09_Preload_string_sketch": {
+   "rows": [
+    {
+     "CAD11_cam_segment": "arc R33",
+     "CAD11_len_mm": 51.8363,
+     "CAD09_string_entity": "Arc6",
+     "CAD09_len_mm": 51.8363,
+     "CAD09_r": 33.0,
+     "diff_mm": 0.0
+    },
+    {
+     "CAD11_cam_segment": "line ",
+     "CAD11_len_mm": 6.8788,
+     "CAD09_string_entity": "Line3",
+     "CAD09_len_mm": 6.8788,
+     "CAD09_r": null,
+     "diff_mm": 0.0
+    },
+    {
+     "CAD11_cam_segment": "arc R6",
+     "CAD11_len_mm": 5.0183,
+     "CAD09_string_entity": "Arc7",
+     "CAD09_len_mm": 5.0183,
+     "CAD09_r": 6.0,
+     "diff_mm": 0.0
+    },
+    {
+     "CAD11_cam_segment": "line ",
+     "CAD11_len_mm": 23.0462,
+     "CAD09_string_entity": "Line4",
+     "CAD09_len_mm": 23.0462,
+     "CAD09_r": null,
+     "diff_mm": 0.0
+    }
+   ],
+   "R33_to_R6_centre_distance_mm": {
+    "CAD11_cam": 27.8625,
+    "CAD09_string_sketch_B": 27.8625
+   },
+   "reading": "the CAD's own Preload primary string (LoadPrimaryString^PX2 Sketch2, CAD-09 strings.Preload) wraps R33, the 6.879 flat, R6 for 5.018 mm (180 to 132.08 deg) and then runs along a 23.046 straight: the string modelled in the CAD follows the straight groove, not the twin's R6 to 61.9 deg"
+  },
+  "hook_profile": {
+   "lower_arc_centre_C": {
+    "CAD11": [
+     -2.6559,
+     18.6693
+    ],
+    "CAD09": [
+     -2.6559,
+     18.6693
+    ]
+   },
+   "upper_arc_centre_C": {
+    "CAD11": [
+     -3.0253,
+     20.7268
+    ],
+    "CAD09": [
+     -3.0253,
+     20.7268
+    ]
+   },
+   "wall_lean_deg": {
+    "CAD11": 10.178,
+    "CAD09": 10.178
+   },
+   "max_diff_mm": 0.0
+  },
+  "plate_y_bands": {
+   "CAD11": {
+    "V3": [
+     8.1,
+     10.0
+    ],
+    "M": [
+     -10.0,
+     -8.1
+    ]
+   },
+   "CAD09": {
+    "V3": [
+     8.1,
+     10.0
+    ],
+    "M": [
+     -10.0,
+     -8.1
+    ]
+   }
+  },
+  "seats": {
+   "adopted_from_CAD09": "friction_limit mu 0.1795 and the no-sliding seat C[-2.7851, 19.3888]; this task's first text had only the channel-bottom seat ('a forward pull seats the cord at the notch bottom'), which holds below that mu only",
+   "handoff_C_along_axis_mm": {
+    "CAD11": 0.8431,
+    "CAD09": 0.8431
+   },
+   "latch_contact": {
+    "CAD11_point_C": [
+     -1.914,
+     18.76
+    ],
+    "CAD11_source": "handoff_latch_geom_nut_frame.json string - pinLower (x sign flipped)",
+    "CAD11_off_axis_mm": 0.7463,
+    "CAD09_key": "latch_contact_rearpin+(-1.921, 18.813)",
+    "CAD09_off_axis_mm": 0.7487,
+    "reading": "two twin sources for the latch_contact seat, 0.05 mm apart; both put a Ø3 cord 0.75 mm into the hook's front wall"
+   }
+  },
+  "left_tip_clamps": {
+   "CAD11_rows": [
+    {
+     "clamp": "A. Cam-1/LimbClamp-1",
+     "wall_minus_face_mm": [
+      -0.0,
+      -0.0
+     ],
+     "clamp_span_from_limb_end_towards_root_mm": [
+      0.0,
+      20.0
+     ]
+    },
+    {
+     "clamp": "A. Cam-1/LimbClamp-2",
+     "wall_minus_face_mm": [
+      -0.0,
+      -0.0
+     ],
+     "clamp_span_from_limb_end_towards_root_mm": [
+      0.0,
+      20.0
+     ]
+    }
+   ],
+   "CAD09": {
+    "upper_left": {
+     "gaps": [
+      0.0,
+      0.0
+     ],
+     "clamp_ends_a": [
+      -20.0,
+      0.0
+     ]
+    },
+    "lower_left": {
+     "gaps": [
+      0.0,
+      0.0
+     ],
+     "clamp_ends_a": [
+      -20.0,
+      0.0
+     ]
+    }
+   },
+   "reading": "equal: walls on the limb faces, 20 long, flush with the limb end. CAD-09 did not read the right-hand clamps; tip_clamps_right here is the first read of them"
+  },
+  "nut_kink_reference": {
+   "CAD09": "strings.primary_kink_reference: D3 1.5 from the NutV2 +y claw vertex at B y 3.4000 (corner at y 4.9)",
+   "CAD11": "hooks.kink_construction.nut_CAD_string_sketch: tangent-line corner at face 3.4 + 1.5 (D3), arc R1.5 centre y 3.5236",
+   "agree": true
+  }
  },
  "checks": {
   "cam_frame_is_LeftCam_part_xy": {
@@ -1380,6 +1578,86 @@
   },
   "left_clamp_walls_on_limb_faces": {
    "pass": true
+  },
+  "CAD09_preload_string_sketch_runs_on_the_straight": {
+   "pass": true,
+   "rows": [
+    {
+     "CAD11_cam_segment": "arc R33",
+     "CAD11_len_mm": 51.8363,
+     "CAD09_string_entity": "Arc6",
+     "CAD09_len_mm": 51.8363,
+     "CAD09_r": 33.0,
+     "diff_mm": 0.0
+    },
+    {
+     "CAD11_cam_segment": "line ",
+     "CAD11_len_mm": 6.8788,
+     "CAD09_string_entity": "Line3",
+     "CAD09_len_mm": 6.8788,
+     "CAD09_r": null,
+     "diff_mm": 0.0
+    },
+    {
+     "CAD11_cam_segment": "arc R6",
+     "CAD11_len_mm": 5.0183,
+     "CAD09_string_entity": "Arc7",
+     "CAD09_len_mm": 5.0183,
+     "CAD09_r": 6.0,
+     "diff_mm": 0.0
+    },
+    {
+     "CAD11_cam_segment": "line ",
+     "CAD11_len_mm": 23.0462,
+     "CAD09_string_entity": "Line4",
+     "CAD09_len_mm": 23.0462,
+     "CAD09_r": null,
+     "diff_mm": 0.0
+    }
+   ],
+   "R33_R6_centre_distance": [
+    27.8625,
+    27.8625
+   ]
+  },
+  "CAD09_hook_arcs_and_wall_equal": {
+   "pass": true,
+   "arc_centre_diff_mm": 0.0,
+   "tilt": [
+    10.178,
+    10.178
+   ]
+  },
+  "CAD09_plate_bands_equal": {
+   "pass": true
+  },
+  "CAD09_seat_point_readings_agree": {
+   "pass": true
+  },
+  "CAD09_left_clamps_equal": {
+   "pass": true,
+   "CAD09": {
+    "upper_left": {
+     "gaps": [
+      0.0,
+      0.0
+     ],
+     "clamp_ends_a": [
+      -20.0,
+      0.0
+     ]
+    },
+    "lower_left": {
+     "gaps": [
+      0.0,
+      0.0
+     ],
+     "clamp_ends_a": [
+      -20.0,
+      0.0
+     ]
+    }
+   }
   }
  }
 }

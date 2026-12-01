@@ -1,6 +1,6 @@
 # Cam grooves, hook bearing edge, right-hand tip clamps (CAD-11, read-only)
 
-2026-12-01, MSI. Source: part documents opened read-only one at a time (LeftCam, MirrorLeftCam, PlateSliderV3, PlateSliderV3_M, NutV2, SliderSpacer, LimbClamp, MirrorLimbClamp, ExtLimbClamp, MirrorExtLimbClamp, LimbClampSpacer, MirrorLimbClampSpacer, 25mm Limb), closed unsaved. PX2.SLDASM not opened. Placement from the CAD-01 SolidWorks transforms (Load). All values are CAD geometry (sketch entities, feature dimensions, analytic faces); derived numbers are computed from them by `data/cad_exports/tools/build_cad11.py` (24/24 self-checks). Nothing is measured; no mesh is used.
+2026-12-01, MSI. Source: part documents opened read-only one at a time (LeftCam, MirrorLeftCam, PlateSliderV3, PlateSliderV3_M, NutV2, SliderSpacer, LimbClamp, MirrorLimbClamp, ExtLimbClamp, MirrorExtLimbClamp, LimbClampSpacer, MirrorLimbClampSpacer, 25mm Limb), closed unsaved. PX2.SLDASM not opened. Placement from the CAD-01 SolidWorks transforms (Load). All values are CAD geometry (sketch entities, feature dimensions, analytic faces); derived numbers are computed from them by `data/cad_exports/tools/build_cad11.py` (29/29 self-checks). Nothing is measured; no mesh is used. CAD-09's snapshot (`2026-12-01_asbuilt_2.json`) was merged after these reads; where it gives the same quantity it is cited and compared in section 5.
 
 Data: `data/cad_snapshots/2026-12-01_cam_grooves_hooks.json`. Raw reads: `data/cad_exports/2026-12-01_CAD-11_raw/`.
 
@@ -53,7 +53,10 @@ Two other full-circle grooves exist and are not string tracks of the twin:
   - The notch is two R1.5 quarter arcs (D14) joined by a straight, under an R0.82 upper lip.
   - The straight leans back 10.18° from z_C.
   - At the height of the notch bottom the plate exists only for x_C ≥ −1.156.
-- **Where the cord seats.** Pulled toward the cams, the cord slides down the straight into the lower R1.5 arc. The arc's centre is the cord centre: **C(−2.656, 18.669)**.
+- **Where the cord seats** depends on cord-to-plate friction (CAD-09 `string_seat.friction_limit`, cited; same Sketch1 arcs). Pulled toward the cams, the cord bears on the forward straight, which leans 10.18°:
+  - below μ 0.1795 = tan 10.18° it slides down into the lower R1.5 arc, cord centre **C(−2.656, 18.669)**;
+  - above it, it stays on the straight at the string-plane height, **C(−2.785, 19.389)**, 0.731 up the notch axis.
+  - Which one applies is `assumed`: the CAD holds no friction value.
 - **Where the cord leaves each plate.** At the outer face, **|y| = 10.000**, round the edge between the notch surface and that face.
 - **Edge break: none (sharp, 90°).** All PlateSliderV3 fillets have their axes along the plate normal, so they round profile corners only:
   - Fillet1 R3.5 ×3, Fillet3 R1, Fillet4 R0.5, Fillet5 R3.
@@ -63,13 +66,14 @@ Two other full-circle grooves exist and are not string tracks of the twin:
 
 | Point | C | Off the notch axis | Note |
 |---|---|---|---|
-| notch bottom (cord seated) | (−2.656, 18.669) | 0 | CAD |
-| handoff seat | (−2.8, 19.5) | 0.005 | 0.843 up the notch; the cord does not stay there under a forward pull |
-| latch_contact seat | (−1.914, 18.760) | **0.746** | a Ø3 cord drawn there overlaps the plate by 0.746 mm |
+| notch bottom (seat for μ < 0.1795) | (−2.656, 18.669) | 0 | CAD |
+| no-sliding seat (μ > 0.1795, CAD-09) | (−2.785, 19.389) | 0 | 0.731 up the notch |
+| handoff seat | (−2.8, 19.5) | 0.005 | 0.843 up the notch, 0.112 from the no-sliding seat |
+| latch_contact seat | (−1.914, 18.760) | **0.746** | a Ø3 cord drawn there overlaps the plate by 0.746 mm, at either seat. CAD-09 takes the point from another twin key, (−1.921, 18.813), and gets 0.749 |
 
 **Bearing edge in frame B**, at the height of the seated cord:
 - Load saved pose (stowed): (−4.322, ±10.0, 17.798).
-- Full draw, using the CAD-02 offline placement (not a SolidWorks solve): (−181.974, ±10.0, 24.934).
+- Full draw, using the CAD-02 offline placement (not a SolidWorks solve): (−181.974, ±10.0, 24.934) at the notch-bottom seat, (−182.103, ±10.0, 25.654) at the no-sliding seat. The edge y (±10.000) and its sharpness are the same for both seats.
 - With the carriage upright, the seated cord centre is at z_B 24.67, which is 0.72 below the CAD Load string (25.389).
 
 ### Kink construction (audit STR-09.2 O2)
@@ -86,7 +90,7 @@ One rule for both holders: a centreline arc of radius 1.5 + edge break, centred 
 
 | Part | Where (C) | Touches the cord? |
 |---|---|---|
-| SliderSpacer-1 (16.2 long, y ±8.1, gap 0 to both plates; clamped by M3x20 Countersunk-1 into V3's M3 tapped hole) | straight sides at x 2.18…9.28, z 21.56…26.75; R3 corners | no, least gap **5.85** |
+| SliderSpacer-1 (16.2 long, y ±8.1, gap 0 to both plates; clamped by M3x20 Countersunk-1 into V3's M3 tapped hole) | straight sides at x 2.18…9.28, z 21.56…26.75; R3 corners | no, least gap **5.85** (notch-bottom seat), **5.49** (no-sliding seat) |
 | 3x7.5 Dowel-1/-2 (closer-rod stubs, y ±10 → ±2.5) | (5.32, 11.0) | no, 7.7 below |
 | 3x33 Dowel-2 (rear pin) | (0, 0) | no |
 | anything at \|y\| 5.352 | none | 5.352 was the 2026-11-29 string-sketch kink at a 5.25 nut face (CAD-02) |
@@ -97,6 +101,7 @@ One rule for both holders: a centreline arc of radius 1.5 + edge break, centred 
 - **Body MidPlateV2.** Outer faces at y ±7.5 (CAD_CHANGES_2026-11-29 step 1, cited, not re-read), 0.6 inside the plate inner faces. Body top at z_B 23.0, which is z_C 17.0 with the carriage upright.
 - **Free height of each plate above the body top:**
   - 1.669 to the notch bottom;
+  - 2.389 to the no-sliding seat;
   - 2.500 to the handoff seat;
   - plate top at z_C 26.91.
 - **Rear pin.** 3x33 dowel through both plates at C(0, 0). The 4.3x0 slider inner end is at y ±3.2.
@@ -121,3 +126,22 @@ No bolt is modelled. None of the 211 components is a bolt or nock. BoltSpring is
 - The auditor's mesh figures are confirmed to 1e-4: −2.5906 / +2.4094 and 0.0423.
 - Over the 20 × 20 flat the interference is 36.3 mm³ per limb.
 - `limb_tip_clamp` "gap 0, no squeeze" holds for the left limbs only.
+
+## 5. Cross-check with CAD-09 (`2026-12-01_asbuilt_2.json`)
+
+CAD-09 merged at 12:21, after this task's part reads (10:13 to 11:00). The two reads are independent: different scripts on the same part documents. Where CAD-09 gives the same quantity it is cited and compared below, under key `cross_check_CAD_09`. Nothing was re-read in SolidWorks for this. Five builder checks cover it (`CAD09_*`).
+
+| Quantity | CAD-11 | CAD-09 | Difference |
+|---|---|---|---|
+| Hook lower / upper R1.5 arc centres, C | (−2.6559, 18.6693) / (−3.0253, 20.7268) | same (`string_seat.hook_C`) | 0 |
+| Notch straight lean | 10.178° | 10.178° | 0 |
+| Plate y bands | 8.1…10.0, −10.0…−8.1 | same (`carriage_plate`) | 0 |
+| Handoff seat, distance up the notch axis | 0.8431 | 0.8431 | 0 |
+| latch_contact overlap with the front wall | 0.7463 at (−1.914, 18.760) | 0.7487 at (−1.921, 18.813) | 0.0024; two twin sources for the point, 0.05 apart |
+| Left tip clamps: walls on limb faces, 20 long, flush with the limb end | yes | yes (`limb_tip_clamp`, left limbs only) | 0 |
+| Primary track R33 / flat / R6 / straight, lengths | 51.8363 / 6.8788 / 5.0183 / 23.0462 | CAD Preload string sketch Arc6 / Line3 / Arc7 / Line4, same lengths (`strings.Preload`) | 0; R33-to-R6 centre distance 27.8625 in both |
+| Nut kink reference | tangent-line corner at face 3.4 + 1.5 (D3) | D3 1.5 from the NutV2 claw vertex at y 3.4 | same |
+
+What CAD-09 adds, adopted here: **the friction-dependent seat** (μ limit 0.1795 and the no-sliding seat). This task's first text said a forward pull always seats the cord at the notch bottom. That holds only below μ 0.1795.
+
+What the comparison adds: **the CAD's own Preload primary string runs on the straight.** It wraps R6 for only 5.018 mm, to 132.08°, then lies along the 23.046 straight. The CAD string model and the cam groove agree with each other, and both disagree with the twin's R6 to 61.9°.
