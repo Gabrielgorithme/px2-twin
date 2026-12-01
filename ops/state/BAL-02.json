@@ -1,7 +1,7 @@
 {
  "task": "BAL-02",
- "state": "auditing",
- "audits": 3,
+ "state": "audited",
+ "audits": 4,
  "attempts": 0,
  "history": [
   {
@@ -115,12 +115,19 @@
    "to": "auditing",
    "by": "AUD-M2",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T12:17:25+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M2",
+   "note": "audit #4 pass"
   }
  ],
  "branch": "task/BAL-02",
  "by": "AUD-M2",
- "time": "2026-12-01T11:57:20+01:00",
- "note": "",
+ "time": "2026-12-01T12:17:25+01:00",
+ "note": "audit #4 pass",
  "commit": "b0ef4d9631a1176d395ca50fcc0dc0fe03fff72f",
  "auditor": "AUD-M2"
 }
