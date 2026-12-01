@@ -45,7 +45,7 @@ Session-1 numbers (59.20 m/s and others) are void: a spline bug past brace, docu
 | 10. Gabriel: 154 / 250 / ~400 gr side by side; 65 % stays an assumed placeholder | PASS | Doc §6, with a recommendation. 65 % is not used anywhere in this model | – |
 | 11. STR-11 build string: Lp 184.810, 19.567 J rigid; 19.512 / 19.458 / 19.351 / 19.140 J at EA 600 / 300 / 150 / 75 kN | PASS | Used as given: `E_RIGID`, `E_UNSTRETCHED` in study.py | study §2–3 |
 
-Full suite: see the last section.
+Full suite: 415 passed (last section).
 
 ## Assumptions
 - **Masses** (assumed): BAL-01 masses (CAD volume × database density, export 2026-11-30_v1), including the tip assembly at 63.06 g per side.
@@ -98,4 +98,4 @@ The other two failing tests were fixed in the model:
 - **CAD-11 / Gabriel**: the nock width is wanted; it sets the slack time and the heavy-bolt loss.
 
 ## Tests
-FULL_SUITE_RESULT
+`python -m pytest -q` on WINDER, 2026-12-01, at commit 17a1bd8 + doc/report: **415 passed**, 0 failed (warnings only: starlette deprecation, scipy quad roundoff in draw_force section tests). It took about 30 min (slow PC; event logged). `pytest px2_twin/sims/shot_dynamics/test_sim.py`: 7 passed, 37 s.
