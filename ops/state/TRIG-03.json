@@ -143,11 +143,32 @@
    "to": "doing",
    "by": "TRIG",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T21:07:46+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "TRIG",
+   "note": "Gabriel: option A (insert 1.0 / rebate 0.35 / tip 0.65) cannot pass the bond-lost rebate-root check, and every fix leaves option A. A6 (ground from bought-hardened stock, root radius = wheel corner, 7075 chamfer + floor reliefs) passes R9b on the shoulder flat with the heel bond line (worst 242.7 MP"
+  },
+  {
+   "t": "2026-12-01T22:45:50+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 22:45: option A fails the bond-lost root check (968/1124 MPa vs 763.5/1000, simulated); the check stays. Option (c) changes brief 2.1, only Gabriel can, not taken. Carry A7 (1.2/0.45/0.75, root r 0.10, ground hardened stock) through every check of this task (R9b heel bond line, R9c run-max, R5, "
+  },
+  {
+   "t": "2026-12-01T22:49:13+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
   }
  ],
  "branch": "task/TRIG-03",
  "by": "TRIG",
- "time": "2026-12-01T20:16:58+01:00",
+ "time": "2026-12-01T22:49:13+01:00",
  "note": "",
  "commit": "3d28fca987114f196ef0a9943c0c5e243ee19409",
  "auditor": "AUD-M2"

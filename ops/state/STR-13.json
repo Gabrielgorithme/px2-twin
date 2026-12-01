@@ -1,8 +1,8 @@
 {
  "task": "STR-13",
- "state": "doing",
- "audits": 0,
- "attempts": 1,
+ "state": "rework",
+ "audits": 1,
+ "attempts": 0,
  "history": [
   {
    "t": "2026-12-01T19:27:02+01:00",
@@ -24,10 +24,33 @@
    "to": "doing",
    "by": "STR",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T21:16:29+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T21:18:57+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T21:38:49+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W",
+   "note": "audit #1: rework, see ops/audits/STR-13.1.md"
   }
  ],
  "branch": "task/STR-13",
- "by": "STR",
- "time": "2026-12-01T19:50:54+01:00",
- "note": ""
+ "by": "AUD-W",
+ "time": "2026-12-01T21:38:49+01:00",
+ "note": "audit #1: rework, see ops/audits/STR-13.1.md",
+ "commit": "d197a34bda9f08f3062733807a9e3858a86c417f",
+ "auditor": "AUD-W"
 }
