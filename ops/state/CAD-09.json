@@ -1,7 +1,7 @@
 {
  "task": "CAD-09",
- "state": "needs_audit",
- "audits": 0,
+ "state": "audited",
+ "audits": 2,
  "attempts": 0,
  "history": [
   {
@@ -17,11 +17,54 @@
    "to": "needs_audit",
    "by": "CAD",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T04:37:21+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T04:49:52+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-M",
+   "note": "audit #1: rework, see ops/audits/CAD-09.1.md"
+  },
+  {
+   "t": "2026-12-01T05:41:39+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CAD",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T06:44:26+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CAD",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T06:44:41+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T07:01:17+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #2 pass"
   }
  ],
  "branch": "task/CAD-09",
- "by": "CAD",
- "time": "2026-12-01T04:30:22+01:00",
- "note": "",
- "commit": "21a3e4143b1f3629b88fb26fe88ec05486aad936"
+ "by": "AUD-M",
+ "time": "2026-12-01T07:01:17+01:00",
+ "note": "audit #2 pass",
+ "commit": "c1a168a4ad9b8241db5ad8eba1a682943ebc4842",
+ "auditor": "AUD-M"
 }
