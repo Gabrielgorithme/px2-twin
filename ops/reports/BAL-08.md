@@ -113,4 +113,4 @@ Reading, as advice: **B250**. Gabriel picks.
 ## Tests
 
 - **Own package.** `python -m pytest -q px2_twin/sims/bolt/test_sim.py`: 9 passed (one new test, `test_string_z_over_the_guide`).
-- **Full suite.** `python -m pytest -q -p no:cacheprovider` on commit b87d07b (the last code commit; later commits change only this report): **all passed**: dots only, no F or E, exit 0; started 17:16, finished 17:42 on WINDER (about 26 min, with the all-presets run sharing the PC). Warnings only: the starlette/httpx deprecation, and scipy quad roundoff in `test_sections_ripped`. Log: `C:\PX2workun\BAL.scratch\BAL-08ull_suite_rw1.txt`.
+- **Full suite.** `python -m pytest -q -p no:cacheprovider` on commit b87d07b (the last code commit; later commits change only this report): **all passed**: dots only, no F or E, exit 0; started 17:16, finished 17:42 on WINDER (about 26 min, with the all-presets run sharing the PC). Warnings only: the starlette/httpx deprecation, and scipy quad roundoff in `test_sections_ripped`. Log: `C:/PX2work/run/BAL.scratch/BAL-08/full_suite_rw1.txt`.
