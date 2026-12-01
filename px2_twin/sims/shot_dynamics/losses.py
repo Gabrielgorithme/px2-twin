@@ -43,13 +43,17 @@ Added after audit BAL-11.1 (none of them changes a run that stops at BAL-03's en
   (beyond it the table's polynomial extension is meaningless). The reported bolt speed is the one at BAL-03's end.
 - ``ringdown``: the run goes on until no limb node has reversed by more than ``ringdown_frac`` of the running peak
   reversed strain for ``ringdown_quiet_ms``, so the strain figures are per shot. It needs a stretch table that
-  reaches far forward of brace (``model.build_wrap_table(s_min=-400)``): once free, the nock swings forward.
+  reaches forward of brace and is computed everywhere (``model.build_wrap_table(s_min=..., band=None,
+  keep_mask=True)``): once free, the nock swings forward and the string re-draws the bow.
+Added after audit BAL-11.2 (F1): with a table that carries ``computed`` the run flags (``extrapolated_t_ms``) any
+state in a grid cell the wrap routine did not compute, and stops there past BAL-03's end (``stop_outside_tables``).
 Units: mm, N, J, g in tables; integration in SI.
 """
 
 from __future__ import annotations
 
 import math
+from bisect import bisect_right
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -105,6 +109,9 @@ class LossOptions:
     # past BAL-03's end, stop when the nock or the bow leaves the wrap table (s < -25 mm, beta < -6 mm); the time is
     # flagged either way
     stop_outside_tables: bool = True
+    # BAL-11 audit 2: the string grid's derivative columns as the exact cell slopes of their columns (energy-
+    # consistent). False restores the second submission's centred differences (comparison only).
+    seg_cell_slopes: bool = True
 
     def label(self) -> str:
         return (f"modes {self.n_modes} (el {self.n_elem}), string seg {self.string_segments}"
@@ -322,9 +329,12 @@ def _interp_rows(beta_grid: np.ndarray, rows: np.ndarray, b: float, slope_past: 
 class _Grid:
     """Uniform grid in beta (BAL-03's Fields grid) of extra columns, python lists for speed."""
 
-    def __init__(self, xu: np.ndarray, cols: list[np.ndarray]):
+    def __init__(self, xu: np.ndarray, cols: list[np.ndarray], slopes: dict[int, int] | None = None):
         self.x0, self.h, self.n = float(xu[0]), float(xu[1] - xu[0]), len(xu) - 1
         self.cols = [np.asarray(c, float).tolist() for c in cols]
+        # slopes {k: j}: column k is returned as the cell slope of column j, the exact derivative of j's linear
+        # interpolant, so that a force taken from k is the gradient of a potential (or kinetic term) taken from j
+        self.slopes = dict(slopes or {})
 
     def at(self, x: float) -> list[float]:
         u = (x - self.x0) / self.h
@@ -334,7 +344,11 @@ class _Grid:
         elif i >= self.n:
             i = self.n - 1
         f_ = u - i
-        return [c[i] + f_ * (c[i + 1] - c[i]) for c in self.cols]
+        out = [c[i] + f_ * (c[i + 1] - c[i]) for c in self.cols]
+        for k_, j_ in self.slopes.items():
+            c = self.cols[j_]
+            out[k_] = (c[i + 1] - c[i]) / self.h
+        return out
 
 
 def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e_shot_j: float, x_latched_B: float,
@@ -406,6 +420,11 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
                       + [np.array([_interp_rows(stt.beta, stt.mu_add_g, x) for x in xu])])
         mu_add = np.asarray(sgrid.cols[4])
         sgrid.cols.append(np.gradient(mu_add, tab.h).tolist())
+        if opts.seg_cell_slopes:
+            # audit BAL-11.2 F1: dB/dbeta and dmu_add/dbeta as the cell slopes of B and mu_add (np.gradient's
+            # centred values are not the derivative of the linear interpolant; the mismatch made the residual of
+            # the long ring-down runs creep to 0.1 % of E, string segments being its only source)
+            sgrid.slopes = {2: 0, 3: 1, 5: 4}
         m_p = stt.m_particle_kg
         m_nock_str = stt.m_nock_kg
         k_seg_fac = ns * f.ea  # N*mm: k_seg = N EA / l (N/mm) with l in mm
@@ -721,7 +740,11 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
     s_min_tab, b_min_tab = float(f.wrap["s"][0]), float(f.wrap["beta"][0])
     tol = float(opts.residual_tol_J) if opts.residual_tol_J is not None else 1e-3 * float(e_shot_j)
     flags: dict[str, Any] = {"left_tables_t_ms": None, "residual_exceeded_t_ms": None, "rung_down_t_ms": None,
-                             "residual_tol_J": tol}
+                             "residual_tol_J": tol, "extrapolated_t_ms": None,
+                             "table_mask": "computed" in f.wrap}
+    w_mask = f.wrap["computed"].tolist() if "computed" in f.wrap else None
+    w_beta = [float(v) for v in f.wrap["beta"]]
+    w_s = [float(v) for v in f.wrap["s"]]
     resid_after = 0.0
     s_lo, b_lo = math.inf, math.inf
     v_stop = None
@@ -776,6 +799,16 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
             flags["left_tables_by"] = "s" if y[0] < s_min_tab else "beta"
             if t_stop is not None and opts.stop_outside_tables:
                 break
+        # audit BAL-11.2 F1: a state in a grid cell whose corners the wrap routine did not compute (skipped by the
+        # band or filled by extrapolation along s) is on extrapolated geometry: flagged, and stopped past BAL-03's end
+        if w_mask is not None and step % rec_n == 0 and flags["extrapolated_t_ms"] is None:
+            i_ = min(max(bisect_right(w_beta, y[2]) - 1, 0), len(w_beta) - 2)
+            j_ = min(max(bisect_right(w_s, y[0]) - 1, 0), len(w_s) - 2)
+            if not (w_mask[i_][j_] and w_mask[i_ + 1][j_] and w_mask[i_][j_ + 1] and w_mask[i_ + 1][j_ + 1]):
+                flags["extrapolated_t_ms"] = t * 1e3
+                flags["extrapolated_at"] = (float(y[0]), float(y[2]))
+                if t_stop is not None and opts.stop_outside_tables:
+                    break
         if step % strain_n == 0:
             eps_now = strain_now(y)
             strain_hist.append((t, eps_now.tolist(), 1.0 if (contact or mb == 0.0) else 0.0))
@@ -875,6 +908,7 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
     strain_out.update({"run_end_ms": t * 1e3, "rung_down": flags["rung_down_t_ms"] is not None,
                        "left_tables_t_ms": flags["left_tables_t_ms"],
                        "residual_exceeded_t_ms": flags["residual_exceeded_t_ms"],
+                       "extrapolated_t_ms": flags["extrapolated_t_ms"],
                        "residual_after_stop_max_J": resid_after})
     return LossResult(
         bolt_g=m_bolt_g, E_shot_J=float(e_shot_j), v_bolt_mps=v_exit, KE_bolt_J=ke_bolt,
@@ -907,7 +941,16 @@ def strain_summary(t: np.ndarray, eps: np.ndarray, t_dep: float, x_nodes: np.nda
     peak_rev = float(max(rev.max(), 0.0))
     col = e[:, j]
     mins = [i for i in range(1, len(col) - 1) if col[i] <= col[i - 1] and col[i] < col[i + 1]]
-    n_half = sum(1 for i in mins if -col[i] > 0.5 * peak_rev) if peak_rev > 0 else 0
+    big = [i for i in mins if -col[i] > 0.5 * peak_rev] if peak_rev > 0 else []
+    n_half = len(big)
+    # audit BAL-11.2 F1: how the count is closed when the run stops before the ring-down test is met. The last
+    # reversal above half the peak, and the largest reversal at that node over the run's last 10 ms: if that tail is
+    # well under half the peak and the last big reversal is long past, no further reversal above half is coming
+    # (the ringing decays; nothing feeds it once the bolt has left).
+    te = t[m]
+    tail = te >= te[-1] - 10e-3
+    out["last_above_half_ms"] = float((te[big[-1]] - t_dep) * 1e3) if big else None
+    out["tail10ms_reversed_pct"] = 100.0 * float(max(-col[tail].min(), 0.0))
     jmax = int(np.unravel_index(np.argmax(e), e.shape)[1])
     out.update({
         "peak_reversed_pct": 100.0 * peak_rev,

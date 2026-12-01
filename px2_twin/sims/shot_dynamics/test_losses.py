@@ -85,17 +85,36 @@ def test_long_run_stops_where_the_wrap_table_ends(ctx):
 
 
 def test_ringdown_on_the_extended_table(ctx):
-    """Audit BAL-11.1 F1: on the extended stretch table the 250 gr shot rings down inside the tables and the
-    tolerance, and the departure is unchanged by the extension."""
+    """Audit BAL-11.1 F1 and BAL-11.2 F1: on a stretch table computed everywhere forward of brace (no band), the
+    250 gr shot rings down inside the tables, on computed geometry and within the tolerance; the departure is
+    unchanged by the extension."""
     from px2_twin.sims.shot_dynamics.model import Fields, build_wrap_table, family_beta
 
     s = ctx["s"]
-    w = build_wrap_table(s.family, family_beta(s.family), s.cam_polyline, s_min=-400.0)
+    w = build_wrap_table(s.family, family_beta(s.family), s.cam_polyline, s_min=-150.0, band=None, keep_mask=True)
     fx = Fields(s.family, 300e3, s.cam_polyline, wrap_table=w)
     o = dict(n_modes=2, string_segments=4)
     a = simulate_losses(ctx["f"], s, LossOptions(**o), 250 * GRAIN_G, E, X_L)
     b = simulate_losses(fx, s, LossOptions(**o, ringdown=True, t_after_ms=150.0), 250 * GRAIN_G, E, X_L)
+    assert b.flags["table_mask"]
+    assert b.flags["extrapolated_t_ms"] is None, b.flags
     assert b.strain["rung_down"], b.flags
     assert b.flags["left_tables_t_ms"] is None and b.flags["residual_exceeded_t_ms"] is None
     assert math.isclose(b.v_bolt_mps, a.v_bolt_mps, rel_tol=1e-6)
     assert b.strain["reversals_above_half"] >= 1
+
+
+def test_ringdown_stops_on_extrapolated_geometry(ctx):
+    """Audit BAL-11.2 F1: on the banded table (the wrap computed only near the static draw of each bow state) the
+    250 gr ring-down reaches cells that were filled by extrapolation; the guard must flag it and stop the run."""
+    from px2_twin.sims.shot_dynamics.model import Fields, build_wrap_table, family_beta
+
+    s = ctx["s"]
+    w = build_wrap_table(s.family, family_beta(s.family), s.cam_polyline, s_min=-400.0, keep_mask=True)
+    assert w["skipped"] > 0
+    fx = Fields(s.family, 300e3, s.cam_polyline, wrap_table=w)
+    o = dict(n_modes=2, string_segments=4)
+    b = simulate_losses(fx, s, LossOptions(**o, ringdown=True, t_after_ms=150.0), 250 * GRAIN_G, E, X_L)
+    assert b.flags["extrapolated_t_ms"] is not None, b.flags
+    assert not b.strain["rung_down"]
+    assert b.t_end_ms <= b.flags["extrapolated_t_ms"] + 0.02
