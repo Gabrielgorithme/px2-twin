@@ -3,7 +3,7 @@
  "timeline": {
   "$defs": {
    "Contact": {
-    "description": "A contact a sim knows.\n\n``evaluated`` false: the sim does not evaluate this contact at this point (latch_contact\ncomputes the nut/sear/trigger contact forces in its pull_away and trigger_pull frames only);\n``active`` is then false and ``normal_force_N`` is the sim's placeholder 0.0; neither means anything. ``evaluated`` true and ``active`` false: the sim\nsays the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions\nof the force on the body named in ``normal_on``. Friction is listed where the sim exports its\ndirection (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and\nexports the normals only.",
+    "description": "A contact a sim knows.\n\n``evaluated`` false: the sim did not evaluate this contact at this point. latch_contact computes\nthe nut/sear/trigger contact forces only once its nut is latched (in its pull_away frames from\nthe frame where the sear has taken the load, and in its trigger_pull frames); a frame without\nthem carries no contact point and zero forces, and that is how the adapter recognises it, not\nby the frame's phase name. Between two frames the contact is evaluated only if both are.\n``active`` is then false and ``normal_force_N`` is the sim's placeholder 0.0; neither means\nanything. ``evaluated`` true and ``active`` false: the sim says the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions\nof the force on the body named in ``normal_on``. Friction is listed where the sim exports its\ndirection (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and\nexports the normals only.",
     "properties": {
      "id": {
       "title": "Id",
@@ -449,6 +449,107 @@
     "title": "Force",
     "type": "object"
    },
+   "LineContact": {
+    "description": "A contact resolved along y (across the plate stack) by a sim that evaluates one pose.\n\nslider_beam: one slider flank bearing on a dowel pin over ``y_range_B``. The x, z of the line\nis the pin axis of ``on_pin`` in the carriage reference (``parts[carriage].geometry_ref``).",
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "bodies": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Bodies",
+      "type": "array"
+     },
+     "on_pin": {
+      "title": "On Pin",
+      "type": "string"
+     },
+     "cad_part": {
+      "default": "",
+      "title": "Cad Part",
+      "type": "string"
+     },
+     "y_range_B": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Y Range B",
+      "type": "array"
+     },
+     "load_N": {
+      "title": "Load N",
+      "type": "number"
+     },
+     "p_mean_MPa": {
+      "title": "P Mean Mpa",
+      "type": "number"
+     },
+     "p_peak_MPa": {
+      "title": "P Peak Mpa",
+      "type": "number"
+     },
+     "p_bore_peak_MPa": {
+      "title": "P Bore Peak Mpa",
+      "type": "number"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "provenance": {
+      "default": "simulated",
+      "enum": [
+       "assumed",
+       "simulated",
+       "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     },
+     "basis": {
+      "default": "sim",
+      "enum": [
+       "sim",
+       "derived",
+       "held",
+       "mirrored",
+       "adapter"
+      ],
+      "title": "Basis",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "bodies",
+     "on_pin",
+     "y_range_B",
+     "load_N",
+     "p_mean_MPa",
+     "p_peak_MPa",
+     "p_bore_peak_MPa",
+     "source"
+    ],
+    "title": "LineContact",
+    "type": "object"
+   },
    "Missing": {
     "description": "Something the contract has a place for and no sim provides at this point of the cycle.",
     "properties": {
@@ -574,6 +675,13 @@
       },
       "title": "Values",
       "type": "object"
+     },
+     "line_contacts": {
+      "items": {
+       "$ref": "#/$defs/LineContact"
+      },
+      "title": "Line Contacts",
+      "type": "array"
      }
     },
     "required": [
@@ -1015,7 +1123,7 @@
  "sample": {
   "$defs": {
    "Contact": {
-    "description": "A contact a sim knows.\n\n``evaluated`` false: the sim does not evaluate this contact at this point (latch_contact\ncomputes the nut/sear/trigger contact forces in its pull_away and trigger_pull frames only);\n``active`` is then false and ``normal_force_N`` is the sim's placeholder 0.0; neither means anything. ``evaluated`` true and ``active`` false: the sim\nsays the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions\nof the force on the body named in ``normal_on``. Friction is listed where the sim exports its\ndirection (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and\nexports the normals only.",
+    "description": "A contact a sim knows.\n\n``evaluated`` false: the sim did not evaluate this contact at this point. latch_contact computes\nthe nut/sear/trigger contact forces only once its nut is latched (in its pull_away frames from\nthe frame where the sear has taken the load, and in its trigger_pull frames); a frame without\nthem carries no contact point and zero forces, and that is how the adapter recognises it, not\nby the frame's phase name. Between two frames the contact is evaluated only if both are.\n``active`` is then false and ``normal_force_N`` is the sim's placeholder 0.0; neither means\nanything. ``evaluated`` true and ``active`` false: the sim says the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions\nof the force on the body named in ``normal_on``. Friction is listed where the sim exports its\ndirection (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and\nexports the normals only.",
     "properties": {
      "id": {
       "title": "Id",

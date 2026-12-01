@@ -140,10 +140,13 @@ class Force(BaseModel):
 class Contact(BaseModel):
     """A contact a sim knows.
 
-    ``evaluated`` false: the sim does not evaluate this contact at this point (latch_contact
-    computes the nut/sear/trigger contact forces in its pull_away and trigger_pull frames only);
-    ``active`` is then false and ``normal_force_N`` is the sim's placeholder 0.0; neither means anything. ``evaluated`` true and ``active`` false: the sim
-    says the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions
+    ``evaluated`` false: the sim did not evaluate this contact at this point. latch_contact computes
+    the nut/sear/trigger contact forces only once its nut is latched (in its pull_away frames from
+    the frame where the sear has taken the load, and in its trigger_pull frames); a frame without
+    them carries no contact point and zero forces, and that is how the adapter recognises it, not
+    by the frame's phase name. Between two frames the contact is evaluated only if both are.
+    ``active`` is then false and ``normal_force_N`` is the sim's placeholder 0.0; neither means
+    anything. ``evaluated`` true and ``active`` false: the sim says the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions
     of the force on the body named in ``normal_on``. Friction is listed where the sim exports its
     direction (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and
     exports the normals only.
@@ -241,6 +244,27 @@ class CycleEvent(BaseModel):
     msg: str
 
 
+class LineContact(BaseModel):
+    """A contact resolved along y (across the plate stack) by a sim that evaluates one pose.
+
+    slider_beam: one slider flank bearing on a dowel pin over ``y_range_B``. The x, z of the line
+    is the pin axis of ``on_pin`` in the carriage reference (``parts[carriage].geometry_ref``).
+    """
+
+    id: str
+    bodies: tuple[str, str]
+    on_pin: str
+    cad_part: str = ""
+    y_range_B: tuple[float, float]
+    load_N: float
+    p_mean_MPa: float
+    p_peak_MPa: float
+    p_bore_peak_MPa: float
+    source: str
+    provenance: Provenance = "simulated"
+    basis: Basis = "sim"
+
+
 class PointResult(BaseModel):
     """A sim that evaluates one pose only (slider_beam), placed on the timeline."""
 
@@ -249,6 +273,7 @@ class PointResult(BaseModel):
     phase: PhaseName | None
     where: str
     values: dict[str, Scalar]
+    line_contacts: list[LineContact] = Field(default_factory=list)
 
 
 class CycleTimeline(BaseModel):

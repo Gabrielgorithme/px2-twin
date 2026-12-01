@@ -25,6 +25,7 @@ from px2_twin.core.cycle import (
     CycleSample,
     CycleTimeline,
     Force,
+    LineContact,
     Missing,
     PartInfo,
     PointResult,
@@ -181,6 +182,57 @@ class LatchTracks:
     geometry: dict[str, Any]
 
 
+def latch_frame_has_force_info(fr: dict[str, Any]) -> bool:
+    """True when a latch_contact frame carries the nut -> sear -> trigger equilibrium.
+
+    latch_contact evaluates it only once its nut is latched (sim.py move_to: ``if lt_spec and
+    self.latched``), for the frame it appends after pull_away, and in every trigger_pull frame. A
+    frame it did not evaluate holds placeholders: no contact point and 0.0 for the three forces.
+    The frame's phase name does not tell the two apart (the first pull_away frames are not
+    evaluated), so the data decides.
+    """
+    return (fr.get("contact_ns_B") is not None or fr.get("contact_st_B") is not None
+            or any(float(fr.get(k) or 0.0) != 0.0 for k in ("N_ns_N", "N_st_N", "F_trigger_N")))
+
+
+def _track_evaluated(track: "Track", c: float) -> bool:
+    """Force info at track coordinate c: at a frame, that frame; between two frames, both."""
+    n = len(track.rows) - 1
+    c = min(float(n), max(0.0, c))
+    i, j = int(math.floor(c)), int(math.ceil(c))
+    return latch_frame_has_force_info(track.rows[i]) and latch_frame_has_force_info(track.rows[j])
+
+
+def _bushings_in_c(frames: list[dict[str, Any]]) -> tuple[list[list[list[float]]], float]:
+    """Carriage bushing outlines in frame C, and how rigidly they follow the contract's carriage pose.
+
+    latch_contact exports its bushing outlines in B per frame (``bushings_B``). They are taken into
+    C from the approach / rear_stop / pull_away frame with the smallest carriage tilt. The second
+    value is the largest distance (mm) between a bushing vertex placed with the contract's carriage
+    pose and the same vertex in the sim's frame, over all those frames: about the sim's rounding
+    (0.001) when the bushings are rigid with the carriage, larger when the sim lets them follow the
+    slots separately (cad_baseline).
+    """
+    fs = [f for f in frames if f.get("phase") in ("approach", "rear_stop", "pull_away") and f.get("bushings_B")]
+    if not fs:
+        return [], 0.0
+
+    def to_c(f: dict[str, Any]) -> list[list[tuple[float, float]]]:
+        rx, rz = f["rear_pin_B"]
+        a = math.radians(f["carriage_tilt_deg"])
+        ca, sa = math.cos(a), math.sin(a)
+        return [[((x - rx) * ca + (z - rz) * sa, -(x - rx) * sa + (z - rz) * ca) for x, z in poly]
+                for poly in f["bushings_B"]]
+
+    ref = to_c(min(fs, key=lambda f: abs(f["carriage_tilt_deg"])))
+    dev = 0.0
+    for f in fs:
+        for pa, pb in zip(to_c(f), ref):
+            if len(pa) == len(pb):
+                dev = max(dev, max(math.hypot(p[0] - q[0], p[1] - q[1]) for p, q in zip(pa, pb)))
+    return [[[round(x, 4), round(z, 4)] for x, z in poly] for poly in ref], dev
+
+
 def adapt_latch_contact(lc: dict[str, Any]) -> LatchTracks:
     """latch_contact: quasi-static frame sequence, split by the sim's own phase labels."""
     frames = lc["frames"]
@@ -202,6 +254,7 @@ def adapt_latch_contact(lc: dict[str, Any]) -> LatchTracks:
         "trigger_poly_rel_B": lc["trigger_poly_rel_B"],
         "slider_poly_C": lc.get("slider_poly_C", []),
     }
+    geometry["bushings_C"], geometry["bushings_C_max_dev_mm"] = _bushings_in_c(frames)
     return LatchTracks(
         close=_index_track("latch_contact", close),
         pull_away=_index_track("latch_contact", pull),
@@ -216,17 +269,37 @@ def adapt_latch_contact(lc: dict[str, Any]) -> LatchTracks:
 
 
 def adapt_slider_beam(sb: dict[str, Any]) -> dict[str, Any]:
-    """slider_beam: one pose only (the draw position it evaluates). Returned as a point result."""
+    """slider_beam: one pose only (the draw position it evaluates). Returned as a point result.
+
+    Everything it resolves except the y profiles (``y_mm``, ``w_mm``, ``q_Nmm``, ``M_Nmm``): the
+    loads it took from carriage_statics, the bending of each dowel, and the flank contacts along y.
+    D1 is the front pin dowel (load N1), D2 the rear pin dowel (load N2, with the midarm).
+    """
+    src = "slider_beam"
     vals = {
-        "evaluated_draw_mm": Scalar(value=sb["evaluated_draw_mm"], unit="mm", source="slider_beam"),
-        "evaluated_F_N": Scalar(value=sb["evaluated_F_N"], unit="N", source="slider_beam"),
-        "D1_sigma_bend_MPa": Scalar(value=sb["D1"]["sigma_bend_MPa"], unit="MPa", source="slider_beam"),
-        "D2_sigma_bend_MPa": Scalar(value=sb["D2"]["sigma_bend_MPa"], unit="MPa", source="slider_beam"),
-        "worst_flank_peak_MPa": Scalar(value=sb["worst_flank_peak_MPa"], unit="MPa", source="slider_beam"),
-        "worst_bore_peak_MPa": Scalar(value=sb["worst_bore_peak_MPa"], unit="MPa", source="slider_beam"),
-        "midarm_slider_overlap_mm": Scalar(value=sb["midarm_slider_overlap_mm"], unit="mm", source="slider_beam"),
+        "evaluated_draw_mm": Scalar(value=sb["evaluated_draw_mm"], unit="mm", source=src),
+        "evaluated_F_N": Scalar(value=sb["evaluated_F_N"], unit="N", source=src),
     }
-    return {"draw_mm": float(sb["evaluated_draw_mm"]), "values": vals}
+    for k in ("evaluated_C_N", "evaluated_N1_N", "evaluated_N2_N"):
+        if k in sb:
+            vals[k] = Scalar(value=sb[k], unit="N", source=src)
+    lines: list[LineContact] = []
+    for d, pin in (("D1", "front_pin"), ("D2", "rear_pin")):
+        dr = sb[d]
+        for k, unit in (("total_normal_N", "N"), ("M_max_Nmm", "N*mm"), ("sigma_bend_MPa", "MPa")):
+            if k in dr:
+                vals[f"{d}_{k}"] = Scalar(value=dr[k], unit=unit, source=src)
+        for fl in dr.get("flanks", []):
+            lines.append(LineContact(
+                id=f"{d}_{fl['name']}", bodies=("carriage", "plates"), on_pin=pin, cad_part=str(fl.get("part", "")),
+                y_range_B=(float(fl["flank_y_range"][0]), float(fl["flank_y_range"][1])),
+                load_N=float(fl["load_N"]), p_mean_MPa=float(fl["p_mean_MPa"]),
+                p_peak_MPa=float(fl["p_peak_MPa"]), p_bore_peak_MPa=float(fl["p_bore_peak_MPa"]), source=src))
+    for k, unit in (("worst_flank_peak_MPa", "MPa"), ("worst_bore_peak_MPa", "MPa"), ("worst_bend_MPa", "MPa"),
+                    ("midarm_slider_overlap_mm", "mm")):
+        if k in sb:
+            vals[k] = Scalar(value=sb[k], unit=unit, source=src)
+    return {"draw_mm": float(sb["evaluated_draw_mm"]), "values": vals, "line_contacts": lines}
 
 
 ADAPTERS: dict[str, Callable[[dict[str, Any]], Any]] = {
@@ -265,9 +338,9 @@ SEAM_TOL = 1e-3
 
 HOLDER_MAP = {"slider": "carriage", "nut": "nut", "free": "free", "brace": "brace"}
 
-# latch_contact frame phases in which it evaluates the nut -> sear -> trigger force equilibrium
-# (sim.py: _snapshot_frame is given force_info for these only).
-LATCH_FORCE_PHASES = ("pull_away", "trigger_pull")
+# A carriage tilt above this (deg) while carriage_statics forces are attached gets a per-sample note:
+# carriage_statics solves the carriage at tilt 0. latch_contact rounds its tilt to 0.001 deg.
+TILT_NOTE_TOL = 1e-3
 
 # A per-sample note is written when draw_force's string force at the contract nock and the string
 # force carriage_statics solved with differ by more than this (N).
@@ -304,6 +377,13 @@ class _State:
     holder: str | None
     latch: dict[str, Any] | None
     cs_row: dict[str, Any] | None = None
+    # Whether latch_contact evaluated the trigger-group equilibrium here. None: decide from the frame.
+    latch_evaluated: bool | None = None
+    # latch_contact bushing outlines (frame B, XZ) at this point; only where its carriage is the one shown.
+    bushings_B: list[list[list[float]]] | None = None
+    # False when latch_contact names its own (parked) carriage as holder while the contract shows the
+    # carriage stowed: the hook contact then has no place on the contract's carriage.
+    hooks_placed: bool = True
     # Basis of each group of values (cycle.Basis): the carriage pose, the lever joint, the string
     # nock point and holder, the trigger group. "sim" only where that group's sim solved this point.
     carriage_basis: str = "sim"
@@ -463,6 +543,7 @@ class CycleModel:
                     joint=closure(rp), joint_src="cycle closure (crank/midarm, same branch as carriage_statics)",
                     string=tuple(fr["string_B"]), string_src="latch_contact",
                     holder=HOLDER_MAP.get(fr["holder"], None), latch=fr, joint_basis="derived",
+                    latch_evaluated=_track_evaluated(track, c), bushings_B=fr.get("bushings_B") or None,
                 )
                 if st.holder == "carriage":
                     cs_at(rp[0], st)
@@ -502,6 +583,12 @@ class CycleModel:
                 fr = track.at(c)
                 st = st_stow(stowed, tuple(fr["string_B"]), "latch_contact", HOLDER_MAP.get(fr["holder"]), fr,
                              basis="held")
+                st.latch_evaluated = _track_evaluated(track, c)
+                if st.holder == "carriage":
+                    st.hooks_placed = False
+                    st.notes.append("latch_contact reports the string back on its own carriage, which it parks "
+                                    f"at rear pin x {fr['rear_pin_B'][0]:.2f}; the contract shows the carriage "
+                                    "stowed, so hook_string is not placed and no carriage forces are attached")
                 st.notes.append(stowed_note + "; latch_contact parks its own carriage at rear pin x "
                                 f"{fr['rear_pin_B'][0]:.2f}, not used")
                 if fr.get("phase") == "fire":
@@ -672,12 +759,14 @@ class CycleModel:
                                     source=lsrc, **lpv)
             S["latch_t_mm"] = Scalar(value=fr["t_mm"], unit="mm", source=lsrc, **lpv)
             # latch_contact evaluates the nut -> sear -> trigger equilibrium (contact forces and the
-            # finger force that balances the trigger) in its pull_away and trigger_pull frames only.
+            # finger force that balances the trigger) only once its nut is latched, and in its
+            # trigger_pull frames. A frame without it holds placeholders (0.0, no contact point): the
+            # frame data decides, not the phase name (latch_frame_has_force_info).
             lphase = fr.get("phase")
-            evaluated = lphase in LATCH_FORCE_PHASES
+            evaluated = st.latch_evaluated if st.latch_evaluated is not None else latch_frame_has_force_info(fr)
             f_trig = float(fr.get("F_trigger_N", 0.0) or 0.0)
             pulling = lphase == "trigger_pull" and st.latch_basis == "sim"
-            if pulling:
+            if evaluated and pulling:
                 # The finger is on the trigger: the force acts.
                 S["trigger_finger_force_N"] = Scalar(value=f_trig, unit="N", source=lsrc, **lpv)
                 if f_trig > 0:
@@ -691,10 +780,15 @@ class CycleModel:
                     value=f_trig, unit="N",
                     source=f"{lsrc}: finger force that would balance the trigger at this state; not applied", **lpv)
             elif st.latch_basis == "sim":
+                why = (f"latch_contact does not evaluate the trigger-group equilibrium here ({lphase} frame): it "
+                       "does so only once its nut is latched with the sear engaged, and in its trigger_pull "
+                       "frames; its frame holds placeholders (0 N, no contact point)")
+                if st.holder == "nut":
+                    why += (". The nut already holds the string in this frame: the reaction at the sear and the "
+                            "break-away pull exist physically and are not computed")
                 s.missing.append(Missing(
-                    item="trigger finger force; nut_sear and sear_trigger contact forces",
-                    reason=f"latch_contact does not evaluate the trigger-group equilibrium in its {lphase} frames",
-                    owner="latch_contact (TRIG)"))
+                    item="trigger finger / break-away force; nut_sear and sear_trigger contact forces",
+                    reason=why, owner="latch_contact (TRIG)"))
             # latch_contact's fn_ns_B is the normal force of the nut on the sear, fn_st_B of the sear on
             # the trigger (sim.py _eval_trigger_forces): both act on the second body.
             for cid, bodies, pk, nk, fk in (("nut_sear", ("nut", "sear"), "contact_ns_B", "fn_ns_B", "N_ns_N"),
@@ -703,9 +797,20 @@ class CycleModel:
                 s.contacts.append(Contact(
                     id=cid, bodies=bodies, active=evaluated and pt is not None, evaluated=evaluated,
                     normal_on=bodies[1],
-                    point_B=_v3(pt) if pt is not None else None, normal_B=_v3(nv) if nv is not None else None,
-                    normal_force_N=float(fr.get(fk, 0.0)), source=lsrc, **lpv,
+                    point_B=_v3(pt) if (evaluated and pt is not None) else None,
+                    normal_B=_v3(nv) if (evaluated and nv is not None) else None,
+                    # not evaluated: the sim's placeholder 0.0 (never a value interpolated toward an
+                    # evaluated neighbour frame)
+                    normal_force_N=float(fr.get(fk, 0.0)) if evaluated else 0.0, source=lsrc, **lpv,
                 ))
+
+        # Carriage bushings as latch_contact places them (the one that closes the nut is not round).
+        if st.bushings_B:
+            for i, poly in enumerate(st.bushings_B):
+                s.shapes[f"carriage_bushing_{i}"] = Shape(
+                    points_B=[_v3(p) for p in poly], source="latch_contact (bushings_B)",
+                    note="closed outline in the XZ plane, y not modelled; rides the carriage "
+                    "(parts[carriage].geometry_ref.bushings_C is the same outline in frame C)")
 
         # String (nock point in XZ) and the draw_force state at that string position
         S["bolt"] = Scalar(value=None, source="none", provenance="assumed", basis="adapter")
@@ -717,9 +822,10 @@ class CycleModel:
             S["string_x_B"] = Scalar(value=sx, unit="mm", source=st.string_src, **spv)
             S["string_z_B"] = Scalar(value=sz, unit="mm", source=st.string_src, **spv)
             holder = st.holder
-            hook = Contact(id="hook_string", bodies=("carriage", "string"), active=holder == "carriage",
+            hooked = holder == "carriage" and st.hooks_placed
+            hook = Contact(id="hook_string", bodies=("carriage", "string"), active=hooked,
                            normal_on="carriage",
-                           point_B=_v3((sx, sz)) if holder == "carriage" else None, source=st.string_src, **spv)
+                           point_B=_v3((sx, sz)) if hooked else None, source=st.string_src, **spv)
             s.contacts.append(hook)
             s.contacts.append(Contact(id="nut_string", bodies=("nut", "string"), active=holder == "nut",
                                       point_B=_v3((sx, sz)) if holder == "nut" else None,
@@ -731,8 +837,9 @@ class CycleModel:
                 s.notes.append("string is free: cams, limbs, string legs and axle forces are draw_force's static "
                                "state at latch_contact's quasi-static string x, not a simulation of the moving "
                                "string (basis held, provenance assumed); nothing holds the nock. BAL-03 replaces this")
-            dr = self._draw_state(s, sx, sz, holder, draw_basis, hooks_from_draw_force=row is None)
-            if dr is not None and holder == "carriage":
+            dr = self._draw_state(s, sx, sz, holder, draw_basis,
+                                  hooks_from_draw_force=row is None and st.hooks_placed)
+            if dr is not None and hooked:
                 hook.normal_force_N = float(dr["hook_N"])
                 hook.normal_B = (1.0, 0.0, 0.0)  # force on the carriage (bodies[0]): the string pulls it forward
         S["string_holder"] = Scalar(value=st.holder, source=st.string_src or "none", **spv)
@@ -746,6 +853,16 @@ class CycleModel:
             fp = (rp[0] + dsg.carriage.dx, dsg.carriage.zF)
             uc = row["u_coupler"]
             cs = "carriage_statics"
+            if abs(float(st.tilt_deg)) > TILT_NOTE_TOL:
+                a = math.radians(float(st.tilt_deg))
+                lx, lz = dsg.carriage.dx, dsg.carriage.zF - dsg.carriage.zR
+                fpt = (rp[0] + lx * math.cos(a) - lz * math.sin(a), rp[1] + lx * math.sin(a) + lz * math.cos(a))
+                s.notes.append(
+                    f"carriage forces are carriage_statics' solve at this rear-pin x for a carriage at tilt 0; the "
+                    f"carriage pose shown is {st.carriage_src}'s, tilted {float(st.tilt_deg):.3f} deg. Force and "
+                    f"contact points are on the untilted pins: the front pin of the pose shown is at "
+                    f"({fpt[0]:.3f}, {fpt[1]:.3f}), carriage_statics has it at ({fp[0]:.3f}, {fp[1]:.3f}) "
+                    f"({fpt[0] - fp[0]:+.3f}, {fpt[1] - fp[1]:+.3f} mm). No sim solves the forces on the tilted carriage")
             for k, unit in (("F_N", "N"), ("hand_N", "N"), ("C_N", "N"), ("N1_N", "N"), ("N2_N", "N"),
                             ("p1_MPa", "MPa"), ("p2_MPa", "MPa"), ("sb1_MPa", "MPa"), ("sb2_MPa", "MPa"),
                             ("lever_angle_deg", "deg"), ("jam", "")):
@@ -908,6 +1025,8 @@ class CycleModel:
                                    "closer_rod_C": dsg.carriage.closer_rod_C,
                                    "string_seat_C": (dsg.carriage.hx, dsg.carriage.zs - dsg.carriage.zR),
                                    "slider_poly_C": g["slider_poly_C"],
+                                   "bushings_C": g["bushings_C"],
+                                   "bushings_C_max_dev_mm": round(g["bushings_C_max_dev_mm"], 4),
                                    "plate_local_with_bridge_C": self.sk.plate_local_with_bridge_C},
                      source="design.carriage, latch_contact, stow_kinematics"),
             PartInfo(id="nut", label="Nut", kind="rigid_xz",
@@ -1047,4 +1166,4 @@ class CycleModel:
         return [PointResult(sim="slider_beam", u=u, phase=phase,
                             where=f"draw {draw:.3f} mm (rear pin x {x_r:.3f}, carriage_statics convention); "
                             "u is the nearest latch frame by rear-pin x when the pose is inside the latch window",
-                            values=self.sb["values"])]
+                            values=self.sb["values"], line_contacts=self.sb["line_contacts"])]

@@ -423,22 +423,122 @@ def test_provenance_follows_basis_and_nothing_held_is_called_simulated(run, nati
     assert all(p.provenance == "assumed" for p in cm.sample(0.92).poses.values())
 
 
+def _frame_has_force_info(fr) -> bool:
+    """Independent of the adapter: a latch_contact frame the sim evaluated carries a contact point or a force."""
+    return (fr["contact_ns_B"] is not None or fr["contact_st_B"] is not None
+            or fr["N_ns_N"] != 0 or fr["N_st_N"] != 0 or fr["F_trigger_N"] != 0)
+
+
 def test_contacts_not_evaluated_by_the_sim_say_so(run, native):
-    """latch_contact evaluates nut/sear/trigger forces in pull_away and trigger_pull frames only."""
+    """Audit 2 finding 1: latch_contact evaluates nut/sear/trigger forces only once its nut is latched.
+
+    The frame data decides, not the phase name: the first pull_away frames hold placeholders.
+    """
     _, cm, _, _ = run
     tracks = {"close": cm.lc.close, "pull_away": cm.lc.pull_away, "trigger_pull": cm.lc.trigger_pull,
               "release": cm.lc.release}
+    n = {"placeholder_pull_away": 0, "placeholder_nut_held": 0, "evaluated": 0}
     for seg, c, s in native:
         if seg.meta.name not in tracks:
             continue
         fr = tracks[seg.meta.name].rows[int(c)]
-        ev = fr["phase"] in ("pull_away", "trigger_pull")
+        ev = _frame_has_force_info(fr)
+        if fr["phase"] in ("approach", "rear_stop", "fire"):
+            assert not ev  # the sim passes no force info to these frames
+        if fr["phase"] == "trigger_pull":
+            assert ev
         for cid in ("nut_sear", "sear_trigger"):
             k = next(x for x in s.contacts if x.id == cid)
-            assert k.evaluated == ev
+            assert k.evaluated == ev, (seg.meta.name, c)
             if not ev:
-                assert not k.active and k.point_B is None
-        assert ev or any("does not evaluate" in m.reason for m in s.missing)
+                assert not k.active and k.point_B is None and k.normal_B is None and k.normal_force_N == 0.0
+        if ev:
+            n["evaluated"] += 1
+            assert not any("does not evaluate" in m.reason for m in s.missing)
+            assert ("trigger_breakaway_force_N" in s.scalars) != ("trigger_finger_force_N" in s.scalars)
+        else:
+            # A placeholder is never shown as a result: no break-away pull, no finger force, a missing entry.
+            assert "trigger_breakaway_force_N" not in s.scalars and "trigger_finger_force_N" not in s.scalars
+            assert not any(f.on in ("sear", "trigger") for f in s.forces)
+            assert any("does not evaluate" in m.reason for m in s.missing)
+            if fr["phase"] == "pull_away":
+                n["placeholder_pull_away"] += 1
+                if fr["holder"] == "nut":
+                    # The string is already on the nut and the sim has no sear reaction yet: say so.
+                    n["placeholder_nut_held"] += 1
+                    assert s.string_holder == "nut"
+                    assert next(k for k in s.contacts if k.id == "nut_string").active
+                    assert any("not computed" in m.reason for m in s.missing)
+    # Frozen preset: 45 pull_away frames without force info, 15 of them with the string on the nut.
+    assert n["placeholder_pull_away"] == 45 and n["placeholder_nut_held"] == 15 and n["evaluated"] > 100
+    # The audit's probe.
+    s = cm.sample(0.5307)
+    assert s.phase == "latch" and s.string_holder == "nut" and "trigger_breakaway_force_N" not in s.scalars
+    assert all(not k.evaluated for k in s.contacts if k.id in ("nut_sear", "sear_trigger"))
+    # Between an unevaluated frame and an evaluated one nothing is interpolated toward the evaluated value.
+    pa = cm.lc.pull_away
+    first = next(i for i, fr in enumerate(pa.rows) if _frame_has_force_info(fr))
+    assert first > 0 and pa.rows[first]["N_ns_N"] > 100
+    seg = _seg(cm, "pull_away")
+    for c in (first - 0.5, first - 0.01):
+        s = cm.sample_segment(seg, c)
+        for k in s.contacts:
+            if k.id in ("nut_sear", "sear_trigger"):
+                assert (k.evaluated, k.active, k.normal_force_N, k.point_B) == (False, False, 0.0, None)
+        assert "trigger_breakaway_force_N" not in s.scalars
+    s = cm.sample_segment(seg, first + 0.5)
+    assert next(k for k in s.contacts if k.id == "nut_sear").evaluated
+    for s in cm.timeline(n=2001).samples:
+        for k in s.contacts:
+            if k.id in ("nut_sear", "sear_trigger") and not k.evaluated:
+                assert not k.active and k.normal_force_N == 0.0 and k.point_B is None
+
+
+def test_carriage_bushings_are_in_the_contract(run, native):
+    """Audit 2 finding 3: the bushing that closes the nut is placed by the contract, as latch_contact has it."""
+    res, cm, _, _ = run
+    frames = {id(f): f for f in res.sims["latch_contact"]["frames"]}
+    car = next(p for p in cm.parts() if p.id == "carriage")
+    polys_c = car.geometry_ref["bushings_C"]
+    assert len(polys_c) == len(res.sims["latch_contact"]["frames"][0]["bushings_B"]) >= 1
+    assert car.geometry_ref["bushings_C_max_dev_mm"] < 0.003  # frozen preset: rigid with the carriage
+    tracks = {"close": cm.lc.close, "pull_away": cm.lc.pull_away}
+    n = 0
+    for seg, c, s in native:
+        has = [k for k in s.shapes if k.startswith("carriage_bushing_")]
+        if seg.meta.name not in tracks:
+            assert has == []  # only where latch_contact's carriage is the carriage shown
+            continue
+        fr = tracks[seg.meta.name].rows[int(c)]
+        assert id(fr) in frames
+        for i, poly_b in enumerate(fr["bushings_B"]):
+            sh = s.shapes[f"carriage_bushing_{i}"]
+            assert (sh.basis, sh.provenance) == ("sim", "simulated")
+            assert [(q[0], q[2]) for q in sh.points_B] == [tuple(q) for q in poly_b]  # the sim's own points
+            placed = place_rigid(s.poses["carriage"], polys_c[i], "XZ")
+            assert max(math.hypot(a[0] - q[0], a[2] - q[1]) for a, q in zip(placed, poly_b)) < 0.003
+            n += 1
+    assert n > 400
+
+
+def test_slider_beam_flank_contacts_are_in_the_point_result(run):
+    """Audit 2 finding 4: slider_beam's contacts along y and the loads it solved with are exported."""
+    res, cm, _, _ = run
+    sb = res.sims["slider_beam"]
+    pr = cm.timeline(n=3).point_results[0]
+    for k in ("evaluated_F_N", "evaluated_C_N", "evaluated_N1_N", "evaluated_N2_N", "worst_flank_peak_MPa",
+              "worst_bore_peak_MPa", "worst_bend_MPa"):
+        assert pr.values[k].value == sb[k]
+    want = [(f"{d}_{fl['name']}", pin, tuple(fl["flank_y_range"]), fl["load_N"], fl["p_mean_MPa"], fl["p_peak_MPa"],
+             fl["p_bore_peak_MPa"])
+            for d, pin in (("D1", "front_pin"), ("D2", "rear_pin")) for fl in sb[d]["flanks"]]
+    got = [(c.id, c.on_pin, c.y_range_B, c.load_N, c.p_mean_MPa, c.p_peak_MPa, c.p_bore_peak_MPa)
+           for c in pr.line_contacts]
+    assert got == want and len(got) == 8
+    for d, key in (("D1", "evaluated_N1_N"), ("D2", "evaluated_N2_N")):
+        assert pr.values[f"{d}_total_normal_N"].value == sb[key]
+        assert pr.values[f"{d}_sigma_bend_MPa"].value == sb[d]["sigma_bend_MPa"]
+    assert max(c.p_peak_MPa for c in pr.line_contacts) == sb["worst_flank_peak_MPa"]
 
 
 def test_latch_close_shows_both_string_forces(run):
@@ -525,6 +625,44 @@ def test_another_preset_builds_and_round_trips(run_cad_baseline):
     tilt = [s for s in tl.seams if s.quantity == "carriage.angle" and s.between == "draw.draw -> latch.close"]
     entry = res.sims["latch_contact"]["frames"][0]["carriage_tilt_deg"]
     assert len(tilt) == 1 and tilt[0].after == entry and abs(entry) > 1.0
+
+
+def test_carriage_forces_on_a_tilted_carriage_say_so(run_cad_baseline, run):
+    """Audit 2 finding 2: carriage_statics solves tilt 0; a sample that shows them on a tilted carriage says it."""
+    _, cm = run_cad_baseline
+    n = 0
+    for seg in cm.segs:
+        for c in seg.keys:
+            s = cm.sample_segment(seg, c)
+            has_set = any(f.id == "midarm_on_carriage" for f in s.forces)
+            tilted = abs(s.poses["carriage"].angle_deg) > 1e-3
+            noted = any("for a carriage at tilt 0" in x for x in s.notes)
+            assert noted == (has_set and tilted), (seg.meta.name, c)
+            n += noted
+    assert n == 67
+    s = cm.sample_segment(_seg(cm, "close"), 0.0)
+    note = next(x for x in s.notes if "for a carriage at tilt 0" in x)
+    assert "2.276" in note and "-0.441" in note
+    # Frozen preset: the carriage is never tilted while the forces are attached.
+    _, cm0, _, _ = run
+    for u in (0.2, 0.39, 0.45):
+        assert not any("for a carriage at tilt 0" in x for x in cm0.sample(u).notes)
+
+
+def test_string_back_on_the_sims_parked_carriage_is_not_placed_on_the_stowed_one(run):
+    """latch_contact can report holder "slider" in a fire frame; the contract's carriage is stowed then."""
+    res, _, _, _ = run
+    sims = copy.deepcopy(res.sims)
+    fire = [f for f in sims["latch_contact"]["frames"] if f["phase"] == "fire"]
+    fire[-1]["holder"] = "slider"
+    cm = CycleModel(sims, res.design, load_snapshot())
+    seg = _seg(cm, "release")
+    s = cm.sample_segment(seg, seg.keys[-1])
+    assert s.string_holder == "carriage"  # the sim's statement is kept
+    hook = next(k for k in s.contacts if k.id == "hook_string")
+    assert not hook.active and hook.point_B is None
+    assert not any(f.on == "carriage" for f in s.forces)
+    assert any("hook_string is not placed" in x for x in s.notes)
 
 
 def test_latch_that_does_not_capture_still_builds(run):
