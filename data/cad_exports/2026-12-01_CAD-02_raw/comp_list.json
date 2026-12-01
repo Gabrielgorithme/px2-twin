@@ -1,0 +1,1268 @@
+[
+[
+"PreloadPrimaryString^PX2-1",
+"PreloadPrimaryString^PX2.SLDPRT",
+0,
+true
+],
+[
+"A. Slider-1",
+"A. Slider.SLDASM",
+2,
+false
+],
+[
+"A. Slider-1/M3 4mm Thick Spacer-2",
+"M3 4mm Thick Spacer.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/3x7.5 Dowel-2",
+"3x7.5 Dowel.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/PlateSliderV3_M-2",
+"PlateSliderV3_M.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/M3x6-1",
+"M3x6.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/M3x20 Countersunk-1",
+"M3x20 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/IgliCoating-1",
+"IgliCoating.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/M3x35-23-1",
+"M3x35-23.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/TriggerSpringSupport-1",
+"TriggerSpringSupport.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/SliderSpacer-1",
+"SliderSpacer.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/M3 4mm Thick Spacer-1",
+"M3 4mm Thick Spacer.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/M3x4-1",
+"M3x4.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/3x7.5 Dowel-1",
+"3x7.5 Dowel.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/2x1 Oblong Slider-4",
+"2x1 Oblong Slider.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/IgliCoating-6",
+"IgliCoating.SLDPRT",
+2,
+true
+],
+[
+"A. Slider-1/2x1 Oblong Slider-5",
+"2x1 Oblong Slider.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/IgliCoating-5",
+"IgliCoating.SLDPRT",
+2,
+true
+],
+[
+"A. Slider-1/IgliCoating-7",
+"IgliCoating.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/2x2 Oblong Slider-1",
+"2x2 Oblong Slider.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/BoltGuide-1",
+"BoltGuide.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/SliderBody_OutPlateV2-1",
+"SliderBody_OutPlateV2.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/SliderBody_MidPlate2-1",
+"SliderBody_MidPlate2.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/FrontSpacer-1",
+"FrontSpacer.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/SliderBody_MidPlateV2-1",
+"SliderBody_MidPlateV2.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/2x2 Oblong Slider-2",
+"2x2 Oblong Slider.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/3x33 Dowel-1",
+"3x33 Dowel.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/2x1 Oblong Slider Trimmed-1",
+"2x1 Oblong Slider Trimmed.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/TriggerRight-1",
+"TriggerRight.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/4.3x0 Oblong Slider-2",
+"4.3x0 Oblong Slider.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/M3 Nut-2",
+"M3 Nut.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/FrontLock-1",
+"FrontLock.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/PlateSliderV3-4",
+"PlateSliderV3.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/3x33 Dowel-2",
+"3x33 Dowel.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/M3x25-2",
+"M3x25.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/M3x25-1",
+"M3x25.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/M3 Nut-1",
+"M3 Nut.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/TriggerLeft-1",
+"TriggerLeft.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/Sear-1",
+"Sear.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/NutV2-1",
+"NutV2.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/SliderBody_MidPlate2-2",
+"SliderBody_MidPlate2.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/4.3x0 Oblong Slider-3",
+"4.3x0 Oblong Slider.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+"MirrorSliderBody_OutPlateV2.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/IgliCoating-4",
+"IgliCoating.SLDPRT",
+0,
+true
+],
+[
+"A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+"MirrorSliderBody_MidPlateV2.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/2x2 Oblong Slider-4",
+"2x2 Oblong Slider.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/2x2 Oblong Slider-3",
+"2x2 Oblong Slider.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/M3x35-23-2",
+"M3x35-23.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/FrontSpacer-2",
+"FrontSpacer.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/M3x35-23-3",
+"M3x35-23.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/IgliCoating-2",
+"IgliCoating.SLDPRT",
+0,
+true
+],
+[
+"A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+"Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+2,
+false
+],
+[
+"A. Slider-1/IgliCoating-3",
+"IgliCoating.SLDPRT",
+0,
+true
+],
+[
+"A. Arm-1",
+"A. Arm.SLDASM",
+2,
+false
+],
+[
+"A. Arm-1/M3x8-1",
+"M3x8.SLDPRT",
+2,
+false
+],
+[
+"A. Arm-1/PlateArm-1",
+"PlateArm.SLDPRT",
+2,
+false
+],
+[
+"A. Arm-1/PlateArm_ M-1",
+"PlateArm_ M.SLDPRT",
+2,
+false
+],
+[
+"A. Arm-1/PlateMidarmV2-2",
+"PlateMidarmV2.SLDPRT",
+2,
+false
+],
+[
+"A. Arm-1/ArmSpacer-1",
+"ArmSpacer.SLDPRT",
+2,
+false
+],
+[
+"A. Arm-1/PlateMidarmV2_M-1",
+"PlateMidarmV2_M.SLDPRT",
+2,
+false
+],
+[
+"A. Arm-1/3x33 Dowel-1",
+"3x33 Dowel.SLDPRT",
+2,
+false
+],
+[
+"A. Arm-1/3x27 Dowel-1",
+"3x27 Dowel.SLDPRT",
+2,
+false
+],
+[
+"A. Arm-1/M3x25-2",
+"M3x25.SLDPRT",
+2,
+false
+],
+[
+"A. Arm-1/M3x25-1",
+"M3x25.SLDPRT",
+2,
+false
+],
+[
+"A. Arm-1/M3x8-2",
+"M3x8.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1",
+"A. Handles.SLDASM",
+2,
+false
+],
+[
+"A. Handles-1/M3x8 Countersunk-3",
+"M3x8 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M6x16 Countersunk-2",
+"M6x16 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M3x8 Countersunk-2",
+"M3x8 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/CableKnob-2",
+"CableKnob.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M6 Nut-2",
+"M6 Nut.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M6 Washer-2",
+"M6 Washer.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M4x30-3",
+"M4x30.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M4x30-5",
+"M4x30.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M4x30-4",
+"M4x30.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M6x16-2",
+"M6x16.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M6x16-3",
+"M6x16.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M6x16 Countersunk-1",
+"M6x16 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M6x16-1",
+"M6x16.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/HandleRight-1",
+"HandleRight.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M4x30-1",
+"M4x30.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/TopHandle-1",
+"TopHandle.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/Tensioner-1",
+"Tensioner.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/HandleLeft-1",
+"HandleLeft.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M3x8 Countersunk-1",
+"M3x8 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/HandleMiddle-1",
+"HandleMiddle.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/BoltSpring-1",
+"BoltSpring.SLDPRT",
+2,
+true
+],
+[
+"A. Handles-1/CableKnob-1",
+"CableKnob.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M4x30-7",
+"M4x30.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M4x30-6",
+"M4x30.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M4 Nut-1",
+"M4 Nut.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M6 Washer-1",
+"M6 Washer.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/M6 Nut-1",
+"M6 Nut.SLDPRT",
+2,
+false
+],
+[
+"A. Handles-1/HandleStock-1",
+"HandleStock.SLDPRT",
+2,
+true
+],
+[
+"A. Handles-1/HandleSwivel-1",
+"HandleSwivel.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1",
+"A. Riser.SLDASM",
+2,
+false
+],
+[
+"A. Riser-1/M4x18-2",
+"M4x18.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x18-4",
+"M4x18.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x18-6",
+"M4x18.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x8-4",
+"M4x8.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x8-3",
+"M4x8.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x8-5",
+"M4x8.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x18-3",
+"M4x18.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x18-5",
+"M4x18.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3x16-2",
+"M3x16.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x18-8",
+"M4x18.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3 Washer-2",
+"M3 Washer.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/25mm Limb-3",
+"25mm Limb.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/25mm Limb-2",
+"25mm Limb.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3x16-3",
+"M3x16.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/LimbCushion-2",
+"LimbCushion.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3 Washer-3",
+"M3 Washer.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/25mm Limb-4",
+"25mm Limb.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x18-7",
+"M4x18.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3 Nut-2",
+"M3 Nut.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3 Nut-3",
+"M3 Nut.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/TopCylLimbRetainer-2",
+"TopCylLimbRetainer.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3x6-2",
+"M3x6.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/LimbCushion-3",
+"LimbCushion.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M5x50-2",
+"M5x50.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x8-7",
+"M4x8.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x8-9",
+"M4x8.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3x6-4",
+"M3x6.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x8-8",
+"M4x8.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/LimbCushion-4",
+"LimbCushion.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3x16-5",
+"M3x16.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3x16-6",
+"M3x16.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3x16-4",
+"M3x16.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/TopCylLimbRetainer-3",
+"TopCylLimbRetainer.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x8-6",
+"M4x8.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/FrontLimbHolder-2",
+"FrontLimbHolder.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3x6-3",
+"M3x6.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x8-10",
+"M4x8.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x12 Countersunk-2",
+"M4x12 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/RearLimbHolder-2",
+"RearLimbHolder.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/25mm Limb Preload-3",
+"25mm Limb Preload.SLDPRT",
+0,
+true
+],
+[
+"A. Riser-1/25mm Limb Preload-2",
+"25mm Limb Preload.SLDPRT",
+0,
+true
+],
+[
+"A. Riser-1/BottomCylLimbRetainer-2",
+"BottomCylLimbRetainer.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/25mm Limb Preload-4",
+"25mm Limb Preload.SLDPRT",
+0,
+true
+],
+[
+"A. Riser-1/TopCylLimbRetainer-1",
+"TopCylLimbRetainer.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/RiserClamp-1",
+"RiserClamp.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/RiserRight-1",
+"RiserRight.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x18-1",
+"M4x18.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/RearLimbHolder-1",
+"RearLimbHolder.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/25mm Limb Preload-1",
+"25mm Limb Preload.SLDPRT",
+0,
+true
+],
+[
+"A. Riser-1/BottomCylLimbRetainer-1",
+"BottomCylLimbRetainer.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/RiserLeft-1",
+"RiserLeft.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/FrontLimbHolder-1",
+"FrontLimbHolder.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/LimbCushion-1",
+"LimbCushion.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x8-1",
+"M4x8.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3x16-1",
+"M3x16.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M5x50-1",
+"M5x50.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x8-2",
+"M4x8.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3x6-1",
+"M3x6.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/25mm Limb-1",
+"25mm Limb.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3 Washer-1",
+"M3 Washer.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M3 Nut-1",
+"M3 Nut.SLDPRT",
+2,
+false
+],
+[
+"A. Riser-1/M4x12 Countersunk-1",
+"M4x12 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1",
+"A. Cam.SLDASM",
+2,
+false
+],
+[
+"A. Cam-1/M3x8 Countersunk-4",
+"M3x8 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M4 Washer-2",
+"M4 Washer.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M4x12-2",
+"M4x12.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M3x8 Countersunk-2",
+"M3x8 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M4 Nut-2",
+"M4 Nut.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M3x8 Countersunk-3",
+"M3x8 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M4 Nut-3",
+"M4 Nut.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M4 Washer-4",
+"M4 Washer.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M4x12-4",
+"M4x12.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/LimbClamp-2",
+"LimbClamp.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M4 Washer-3",
+"M4 Washer.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M4x12-3",
+"M4x12.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/LimbClampSpacer-2",
+"LimbClampSpacer.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M4 Nut-4",
+"M4 Nut.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/ExtLimbClamp-2",
+"ExtLimbClamp.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/LeftCam-1",
+"LeftCam.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/ExtLimbClamp-1",
+"ExtLimbClamp.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/6X25-1",
+"6X25.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M4 Nut-1",
+"M4 Nut.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M3x8 Countersunk-1",
+"M3x8 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M4 Washer-1",
+"M4 Washer.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/LimbClamp-1",
+"LimbClamp.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/M4x12-1",
+"M4x12.SLDPRT",
+2,
+false
+],
+[
+"A. Cam-1/LimbClampSpacer-1",
+"LimbClampSpacer.SLDPRT",
+2,
+false
+],
+[
+"PreloadSecondaryString^PX2-1",
+"PreloadSecondaryString^PX2.SLDPRT",
+0,
+true
+],
+[
+"LoadPrimaryString^PX2-1",
+"LoadPrimaryString^PX2.SLDPRT",
+2,
+false
+],
+[
+"LoadSecondaryString^PX2-1",
+"LoadSecondaryString^PX2.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3",
+"MirrorA. Cam.SLDASM",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorLimbClamp-1",
+"MirrorLimbClamp.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM4 Washer-1",
+"MirrorM4 Washer.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+"MirrorLimbClampSpacer.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM4 Washer-2",
+"MirrorM4 Washer.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorExtLimbClamp-1",
+"MirrorExtLimbClamp.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM3x8 Countersunk-2",
+"MirrorM3x8 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorLeftCam-1",
+"MirrorLeftCam.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/Mirror6X25-1",
+"Mirror6X25.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM4 Nut-1",
+"MirrorM4 Nut.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM4x12-1",
+"MirrorM4x12.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM4 Nut-2",
+"MirrorM4 Nut.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM4x12-2",
+"MirrorM4x12.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM3x8 Countersunk-1",
+"MirrorM3x8 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+"MirrorLimbClampSpacer.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+"MirrorM3x8 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+"MirrorM3x8 Countersunk.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM4x12-3",
+"MirrorM4x12.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM4x12-4",
+"MirrorM4x12.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM4 Nut-3",
+"MirrorM4 Nut.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorExtLimbClamp-2",
+"MirrorExtLimbClamp.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM4 Nut-4",
+"MirrorM4 Nut.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorLimbClamp-2",
+"MirrorLimbClamp.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM4 Washer-3",
+"MirrorM4 Washer.SLDPRT",
+2,
+false
+],
+[
+"MirrorA. Cam-3/MirrorM4 Washer-4",
+"MirrorM4 Washer.SLDPRT",
+2,
+false
+]
+]

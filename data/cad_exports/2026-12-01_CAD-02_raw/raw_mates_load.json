@@ -1,0 +1,9994 @@
+{
+"PX2": [
+{
+"name": "Concentric1",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "A. Arm-1/PlateArm_ M-1",
+"etype": 2,
+"params": [
+-229.8867,
+-16.9,
+6.0,
+0.0,
+-1.0,
+0.0,
+1.525,
+0.0
+]
+},
+{
+"comp": "A. Slider-1/SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-229.8867,
+10.5,
+6.0,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric4",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": true,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "A. Arm-1/PlateMidarmV2-2",
+"etype": 2,
+"params": [
+-19.1777,
+0.5,
+6.0,
+0.0,
+1.0,
+-0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "A. Slider-1/PlateSliderV3-4",
+"etype": 2,
+"params": [
+-19.1777,
+0.0,
+6.0,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident3",
+"type_name": "MateCoordinate",
+"folder": "",
+"suppressed": false,
+"mtype": 20,
+"align": 2,
+"ents": [
+{
+"comp": "A. Slider-1",
+"etype": 25,
+"params": [
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "PX2",
+"etype": 11,
+"params": [
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric5",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": true,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "A. Arm-1/PlateMidarmV2_M-1",
+"etype": 2,
+"params": [
+-19.1777,
+0.5,
+6.0,
+-0.0,
+-1.0,
+0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "A. Slider-1/PlateSliderV3_M-2",
+"etype": 2,
+"params": [
+-19.1777,
+-18.1,
+6.0,
+0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident4",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "A. Arm-1",
+"etype": 4,
+"params": [
+-229.8867,
+-0.0,
+6.0,
+0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "PX2",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric8",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": true,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "A. Slider-1/SliderBody_MidPlate2-1",
+"etype": 2,
+"params": [
+-304.944,
+10.5,
+-0.1629,
+-0.0,
+1.0,
+-0.0,
+2.0,
+0.0
+]
+},
+{
+"comp": "A. Handles-1/HandleLeft-1",
+"etype": 2,
+"params": [
+-304.944,
+10.5,
+-0.1629,
+-0.0,
+-1.0,
+0.0,
+1.65,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident5",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "A. Slider-1/SliderBody_MidPlate2-1",
+"etype": 2,
+"params": [
+-235.8867,
+10.5,
+-0.0,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Handles-1/HandleLeft-1",
+"etype": 2,
+"params": [
+-317.4399,
+10.5,
+-27.5432,
+-0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric10",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": true,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "A. Riser-1/25mm Limb Preload-1",
+"etype": 2,
+"params": [
+-112.6702,
+104.3043,
+32.4993,
+0.996195,
+0.087156,
+-0.0,
+2.5,
+0.0
+]
+},
+{
+"comp": "A. Cam-1/LimbClamp-1",
+"etype": 2,
+"params": [
+-81.5975,
+44.5197,
+32.3789,
+0.906308,
+-0.422618,
+2e-06,
+2.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel1",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": true,
+"mtype": 3,
+"align": 1,
+"ents": [
+{
+"comp": "A. Slider-1/SliderBody_MidPlate2-1",
+"etype": 2,
+"params": [
+-272.6274,
+10.5,
+4.4014,
+-0.0,
+1.0,
+-0.0,
+2.0,
+0.0
+]
+},
+{
+"comp": "A. Handles-1/HandleLeft-1",
+"etype": 2,
+"params": [
+-272.6274,
+10.5,
+4.4014,
+-0.0,
+-1.0,
+0.0,
+1.65,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric15",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "A. Slider-1/SliderBody_MidPlate2-1",
+"etype": 2,
+"params": [
+-279.296,
+10.5,
+12.9999,
+-0.0,
+1.0,
+-0.0,
+2.0,
+0.0
+]
+},
+{
+"comp": "A. Handles-1/HandleLeft-1",
+"etype": 2,
+"params": [
+-279.296,
+10.5,
+12.9999,
+-0.0,
+-1.0,
+0.0,
+1.65,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric18",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "A. Handles-1/HandleMiddle-1",
+"etype": 2,
+"params": [
+-284.4436,
+-4.55,
+-2.0001,
+-2e-06,
+0.0,
+1.0,
+1.65,
+0.0
+]
+},
+{
+"comp": "A. Riser-1/RiserRight-1",
+"etype": 2,
+"params": [
+-284.4436,
+-4.55,
+15.2999,
+-2e-06,
+0.0,
+1.0,
+2.05,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident11",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": true,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "A. Handles-1/HandleMiddle-1",
+"etype": 2,
+"params": [
+-324.7045,
+-1.2874,
+20.3373,
+-1e-06,
+0.707107,
+0.707107,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Riser-1/RiserRight-1",
+"etype": 2,
+"params": [
+-224.7766,
+-3.95,
+23.0,
+1e-06,
+-0.707107,
+-0.707107,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric19",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "A. Riser-1/25mm Limb-1",
+"etype": 2,
+"params": [
+-108.7868,
+57.1983,
+52.5002,
+0.906308,
+-0.422618,
+2e-06,
+2.5,
+0.0
+]
+},
+{
+"comp": "A. Cam-1/LimbClampSpacer-1",
+"etype": 2,
+"params": [
+-81.5975,
+44.5197,
+52.5003,
+0.906308,
+-0.422618,
+2e-06,
+2.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric20",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "A. Handles-1/HandleMiddle-1",
+"etype": 2,
+"params": [
+-284.4436,
+4.45,
+-2.0001,
+-2e-06,
+0.0,
+1.0,
+1.65,
+0.0
+]
+},
+{
+"comp": "A. Riser-1/M4x18-2",
+"etype": 2,
+"params": [
+-284.4436,
+4.45,
+13.9999,
+2e-06,
+-0.0,
+-1.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident13",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "A. Handles-1/HandleMiddle-1",
+"etype": 2,
+"params": [
+-324.7045,
+3.85,
+22.9998,
+-1e-06,
+-0.707107,
+0.707107,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Riser-1/RiserLeft-1",
+"etype": 2,
+"params": [
+-224.7766,
+3.85,
+23.0,
+1e-06,
+0.707107,
+-0.707107,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric21",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "A. Slider-1/SliderBody_MidPlate2-1",
+"etype": 2,
+"params": [
+-272.6274,
+10.5,
+4.4014,
+-0.0,
+1.0,
+-0.0,
+2.0,
+0.0
+]
+},
+{
+"comp": "A. Handles-1/M4x30-5",
+"etype": 2,
+"params": [
+-272.6274,
+18.4,
+4.4014,
+0.0,
+1.0,
+-0.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel2",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": false,
+"mtype": 3,
+"align": 0,
+"ents": [
+{
+"comp": "A. Riser-1/25mm Limb-2",
+"etype": 1,
+"params": [
+-62.4148,
+38.3331,
+14.3003,
+2e-06,
+-0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Cam-1/LimbClamp-2",
+"etype": 1,
+"params": [
+-62.4148,
+38.3331,
+14.179,
+2e-06,
+-0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident17",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "A. Riser-1/25mm Limb-1",
+"etype": 2,
+"params": [
+-63.4714,
+36.0673,
+52.5003,
+0.906308,
+-0.422618,
+2e-06,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Cam-1/LimbClamp-1",
+"etype": 2,
+"params": [
+-63.4713,
+36.0673,
+32.379,
+0.906308,
+-0.422618,
+2e-06,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel3",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": true,
+"mtype": 3,
+"align": 2,
+"ents": [
+{
+"comp": "A. Cam-1/LeftCam-1",
+"etype": 1,
+"params": [
+-98.4664,
+38.8216,
+27.4789,
+0.529919,
+-0.848048,
+1e-06,
+0.0,
+0.0
+]
+},
+{
+"comp": "PX2",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "InPlace1",
+"type_name": "MateInPlace",
+"folder": "",
+"suppressed": false,
+"imate_err": "L'objet ne supporte pas IMate2 (No such interface supported)"
+},
+{
+"name": "Coincident18",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": true,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "A. Riser-1/25mm Limb Preload-3",
+"etype": 1,
+"params": [
+-63.0784,
+111.1526,
+14.2993,
+-0.0,
+-0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Cam-1/LimbClamp-2",
+"etype": 1,
+"params": [
+-62.4148,
+38.3331,
+14.179,
+2e-06,
+-0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel4",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": true,
+"mtype": 3,
+"align": 0,
+"ents": [
+{
+"comp": "A. Cam-1/LeftCam-1",
+"etype": 2,
+"params": [
+-98.4664,
+38.8216,
+23.2789,
+-0.848048,
+-0.529919,
+-1e-06,
+0.0,
+0.0
+]
+},
+{
+"comp": "PX2",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Angle1",
+"type_name": "MatePlanarAngleDim",
+"folder": "",
+"suppressed": false,
+"mtype": 6,
+"align": 0,
+"value": 0.57595865315813,
+"ents": [
+{
+"comp": "A. Cam-1/LeftCam-1",
+"etype": 2,
+"params": [
+-98.4664,
+38.8216,
+23.2789,
+-0.848048,
+-0.529919,
+-1e-06,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Riser-1/25mm Limb-1",
+"etype": 2,
+"params": [
+-109.8433,
+54.9325,
+52.5002,
+-0.422618,
+-0.906308,
+-1e-06,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "InPlace2",
+"type_name": "MateInPlace",
+"folder": "",
+"suppressed": false,
+"imate_err": "L'objet ne supporte pas IMate2 (No such interface supported)"
+},
+{
+"name": "InPlace3",
+"type_name": "MateInPlace",
+"folder": "",
+"suppressed": false,
+"imate_err": "L'objet ne supporte pas IMate2 (No such interface supported)"
+},
+{
+"name": "Concentric24",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "A. Arm-1/PlateMidarmV2_M-1",
+"etype": 2,
+"params": [
+-19.1777,
+0.5,
+6.0,
+-0.0,
+-1.0,
+0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "A. Slider-1/3x33 Dowel-2",
+"etype": 2,
+"params": [
+-19.1777,
+14.5,
+6.0,
+0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+}
+],
+"A. Arm-1": {
+"cfg": "Default",
+"mates": [
+{
+"name": "Concentric2",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "PlateArm-1",
+"etype": 2,
+"params": [
+214.938,
+14.5,
+13.545,
+0.0,
+-1.0,
+0.0,
+1.25,
+0.0
+]
+},
+{
+"comp": "ArmSpacer-1",
+"etype": 2,
+"params": [
+214.938,
+5.5,
+13.545,
+0.0,
+-1.0,
+0.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident1",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "PlateArm-1",
+"etype": 2,
+"params": [
+111.5,
+4.5,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "ArmSpacer-1",
+"etype": 2,
+"params": [
+214.7099,
+4.5,
+17.6041,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric4",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "ArmSpacer-1",
+"etype": 2,
+"params": [
+214.938,
+5.5,
+13.545,
+0.0,
+-1.0,
+0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "PlateArm_ M-1",
+"etype": 2,
+"params": [
+214.938,
+-16.9005,
+13.545,
+-0.0,
+1.0,
+-0.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident2",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "ArmSpacer-1",
+"etype": 2,
+"params": [
+214.7099,
+-4.5,
+17.6041,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "PlateArm_ M-1",
+"etype": 2,
+"params": [
+111.5,
+-4.5,
+-0.0,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric5",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "PlateMidarmV2-2",
+"etype": 2,
+"params": [
+199.1429,
+0.5,
+54.9016,
+-0.0,
+1.0,
+-0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "PlateMidarmV2_M-1",
+"etype": 2,
+"params": [
+199.1429,
+0.5,
+54.9016,
+0.0,
+-1.0,
+0.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric6",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "PlateMidarmV2-2",
+"etype": 2,
+"params": [
+86.4,
+0.5,
+-0.0,
+-0.0,
+1.0,
+-0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "PlateMidarmV2_M-1",
+"etype": 2,
+"params": [
+86.4,
+0.5,
+0.0,
+0.0,
+-1.0,
+0.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident3",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "PlateMidarmV2-2",
+"etype": 2,
+"params": [
+148.8848,
+0.5,
+32.5,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "PlateMidarmV2_M-1",
+"etype": 2,
+"params": [
+148.8848,
+0.5,
+32.5,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Distance1",
+"type_name": "MateDistanceDim",
+"folder": "",
+"suppressed": false,
+"mtype": 5,
+"align": 1,
+"value": 0.00055,
+"ents": [
+{
+"comp": "PlateMidarmV2-2",
+"etype": 2,
+"params": [
+148.8848,
+6.95,
+32.5,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "PlateArm-1",
+"etype": 2,
+"params": [
+111.5,
+7.5,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric7",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "PlateArm_ M-1",
+"etype": 2,
+"params": [
+86.4,
+-12.6,
+-0.0,
+0.0,
+-1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "PlateMidarmV2_M-1",
+"etype": 2,
+"params": [
+86.4,
+0.5,
+0.0,
+0.0,
+-1.0,
+0.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident11",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "ArmSpacer-1",
+"etype": 4,
+"params": [
+101.6376,
+0.0,
+29.4956,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Arm",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident13",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 2,
+"ents": [
+{
+"comp": "PlateArm-1",
+"etype": 5,
+"params": [
+0.0,
+12.6,
+0.0,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Arm",
+"etype": 11,
+"params": [
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident16",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "PlateArm-1",
+"etype": 4,
+"params": [
+111.5,
+6.5,
+-0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Arm",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric10",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "PlateArm_ M-1",
+"etype": 2,
+"params": [
+-0.0,
+-16.9,
+-0.0,
+0.0,
+-1.0,
+0.0,
+1.525,
+0.0
+]
+},
+{
+"comp": "3x33 Dowel-1",
+"etype": 2,
+"params": [
+-0.0,
+16.9,
+-0.0,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident17",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "PlateArm-1",
+"etype": 2,
+"params": [
+111.5,
+16.9,
+-0.0,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "3x33 Dowel-1",
+"etype": 2,
+"params": [
+-1.441,
+16.9,
+-0.4166,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric11",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "PlateArm_ M-1",
+"etype": 2,
+"params": [
+86.4,
+-12.6,
+-0.0,
+0.0,
+-1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "3x27 Dowel-1",
+"etype": 2,
+"params": [
+86.4,
+-13.5,
+0.0,
+-0.0,
+-1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident18",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "PlateArm_ M-1",
+"etype": 2,
+"params": [
+86.4,
+-13.5,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "3x27 Dowel-1",
+"etype": 2,
+"params": [
+87.7093,
+-13.5,
+-0.732,
+0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric12",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "PlateMidarmV2_M-1",
+"etype": 2,
+"params": [
+170.5595,
+-9.5,
+19.0125,
+-0.0,
+1.0,
+-0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "M3x8-1",
+"etype": 2,
+"params": [
+170.5595,
+5.05,
+19.0125,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident19",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "PlateMidarmV2_M-1",
+"etype": 2,
+"params": [
+170.5595,
+-2.95,
+19.0125,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3x8-1",
+"etype": 2,
+"params": [
+172.0636,
+-2.95,
+16.7103,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric13",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "PlateMidarmV2_M-1",
+"etype": 2,
+"params": [
+116.0152,
+-9.5,
+12.3998,
+-0.0,
+1.0,
+-0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "M3x8-2",
+"etype": 2,
+"params": [
+116.0152,
+5.05,
+12.3998,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident20",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "PlateMidarmV2_M-1",
+"etype": 2,
+"params": [
+115.0551,
+-2.95,
+14.87,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3x8-2",
+"etype": 2,
+"params": [
+117.5193,
+-2.95,
+10.0976,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric18",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "PlateArm_ M-1",
+"etype": 2,
+"params": [
+214.938,
+-16.9005,
+13.545,
+-0.0,
+1.0,
+-0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "M3x25-2",
+"etype": 2,
+"params": [
+214.938,
+14.0,
+13.545,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident27",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "PlateArm_ M-1",
+"etype": 2,
+"params": [
+214.938,
+-11.0,
+13.545,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3x25-2",
+"etype": 2,
+"params": [
+216.4421,
+-11.0,
+11.2428,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric19",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "PlateArm_ M-1",
+"etype": 2,
+"params": [
+221.088,
+-16.9005,
+14.345,
+-0.0,
+1.0,
+-0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "M3x25-1",
+"etype": 2,
+"params": [
+221.088,
+14.0,
+14.345,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric21",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "PlateArm-1",
+"etype": 2,
+"params": [
+86.4,
+12.6,
+0.0,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "3x27 Dowel-1",
+"etype": 2,
+"params": [
+86.4,
+-13.5,
+0.0,
+-0.0,
+-1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident28",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "PlateArm_ M-1",
+"etype": 2,
+"params": [
+221.088,
+-11.0,
+14.345,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3x25-1",
+"etype": 2,
+"params": [
+223.7414,
+-11.0,
+13.6227,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric22",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "PlateArm-1",
+"etype": 2,
+"params": [
+221.088,
+14.5,
+14.345,
+0.0,
+-1.0,
+0.0,
+1.25,
+0.0
+]
+},
+{
+"comp": "ArmSpacer-1",
+"etype": 2,
+"params": [
+221.088,
+5.5,
+14.345,
+0.0,
+-1.0,
+0.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+}
+]
+},
+"A. Handles-1": {
+"cfg": "Default",
+"mates": [
+{
+"name": "Coincident1",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "HandleMiddle-1",
+"etype": 4,
+"params": [
+-13.8419,
+0.0,
+-8.9942,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Handles",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident2",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "HandleMiddle-1",
+"etype": 4,
+"params": [
+-13.8419,
+-28.6024,
+-0.0,
+-0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Handles",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident3",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 2,
+"ents": [
+{
+"comp": "HandleMiddle-1",
+"etype": 2,
+"params": [
+-0.0,
+10.55,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Handles",
+"etype": 11,
+"params": [
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident5",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "HandleMiddle-1",
+"etype": 2,
+"params": [
+66.7942,
+10.55,
+-50.543,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "HandleRight-1",
+"etype": 2,
+"params": [
+66.7942,
+10.55,
+-50.543,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident7",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "HandleMiddle-1",
+"etype": 2,
+"params": [
+55.241,
+10.55,
+0.0,
+0.918972,
+0.0,
+0.394324,
+0.0,
+0.0
+]
+},
+{
+"comp": "TopHandle-1",
+"etype": 2,
+"params": [
+55.7884,
+44.95,
+-1.2757,
+-0.918972,
+-0.0,
+-0.394324,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric8",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "M4x30-1",
+"etype": 2,
+"params": [
+54.2982,
+-18.45,
+-23.1628,
+0.0,
+-1.0,
+-0.0,
+3.5,
+0.0
+]
+},
+{
+"comp": "HandleRight-1",
+"etype": 2,
+"params": [
+54.2982,
+23.55,
+-23.1628,
+-0.0,
+1.0,
+0.0,
+3.75,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident8",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "HandleRight-1",
+"etype": 2,
+"params": [
+54.2982,
+11.55,
+-23.1628,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M4x30-1",
+"etype": 2,
+"params": [
+53.1208,
+11.55,
+-19.8668,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident9",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "M6x16-1",
+"etype": 2,
+"params": [
+60.4471,
+-10.0794,
+-7.0609,
+-0.918972,
+-0.0,
+-0.394324,
+0.0,
+0.0
+]
+},
+{
+"comp": "TopHandle-1",
+"etype": 2,
+"params": [
+60.2335,
+-15.05,
+-6.5631,
+0.918972,
+0.0,
+0.394324,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric9",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "M6x16-1",
+"etype": 2,
+"params": [
+45.53,
+-15.05,
+-12.8723,
+-0.918972,
+-0.0,
+-0.394324,
+5.0,
+0.0
+]
+},
+{
+"comp": "TopHandle-1",
+"etype": 2,
+"params": [
+81.3698,
+-15.05,
+2.5063,
+-0.918972,
+-0.0,
+-0.394324,
+5.25,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric10",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "HandleLeft-1",
+"etype": 2,
+"params": [
+-24.259,
+-20.55,
+-5.3319,
+-0.0,
+1.0,
+0.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "Tensioner-1",
+"etype": 2,
+"params": [
+-24.259,
+35.2269,
+-5.3319,
+0.0,
+-1.0,
+-0.0,
+2.05,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident10",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "Tensioner-1",
+"etype": 2,
+"params": [
+-48.159,
+6.6,
+0.0001,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Handles",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident11",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "HandleRight-1",
+"etype": 2,
+"params": [
+66.7942,
+10.55,
+-50.543,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "Tensioner-1",
+"etype": 2,
+"params": [
+-34.659,
+10.55,
+-17.0999,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric11",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "Tensioner-1",
+"etype": 2,
+"params": [
+-29.4988,
+-0.0,
+-9.9999,
+0.0,
+-0.0,
+1.0,
+1.25,
+0.0
+]
+},
+{
+"comp": "BoltSpring-1",
+"etype": 2,
+"params": [
+-29.4988,
+-0.0,
+-7.4999,
+-0.0,
+-0.0,
+1.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident12",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "Tensioner-1",
+"etype": 2,
+"params": [
+-48.159,
+6.6,
+0.0001,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "BoltSpring-1",
+"etype": 2,
+"params": [
+-24.4988,
+10.0,
+0.0001,
+0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric12",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "Tensioner-1",
+"etype": 2,
+"params": [
+-38.159,
+5.0,
+-9.9999,
+0.0,
+-0.0,
+1.0,
+1.25,
+0.0
+]
+},
+{
+"comp": "BoltSpring-1",
+"etype": 2,
+"params": [
+-38.159,
+5.0,
+-7.4999,
+-0.0,
+-0.0,
+1.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident13",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "BoltSpring-1",
+"etype": 2,
+"params": [
+-29.4988,
+-0.0,
+0.8501,
+0.0,
+0.0,
+-1.0,
+785.3982,
+0.0
+]
+},
+{
+"comp": "M3x8 Countersunk-1",
+"etype": 2,
+"params": [
+-29.4988,
+-0.0,
+0.8001,
+-0.0,
+-0.0,
+-1.0,
+785.3982,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric13",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "Tensioner-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-10.1224,
+0.0,
+-0.0,
+1.0,
+3.05,
+0.0
+]
+},
+{
+"comp": "CableKnob-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-1.0,
+-0.0,
+-0.0,
+1.0,
+3.2,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident14",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "Tensioner-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-4.9999,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "CableKnob-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-5.0,
+-0.0,
+-0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident151",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "CableKnob-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-1.0,
+0.0,
+0.0,
+-1.0,
+785.3982,
+0.0
+]
+},
+{
+"comp": "M6x16 Countersunk-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-4.3,
+0.0,
+0.0,
+-1.0,
+785.3982,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric14",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "M6x16 Countersunk-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-16.5,
+0.0,
+0.0,
+-1.0,
+3.0,
+0.0
+]
+},
+{
+"comp": "M6 Washer-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-10.0999,
+-0.0,
+-0.0,
+-1.0,
+3.15,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident16",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "Tensioner-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-10.0999,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M6 Washer-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-10.0999,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric15",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "M6x16 Countersunk-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-16.5,
+0.0,
+0.0,
+-1.0,
+3.0,
+0.0
+]
+},
+{
+"comp": "M6 Nut-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-11.5999,
+-0.0,
+-0.0,
+-1.0,
+2.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident17",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "M6 Washer-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-11.5999,
+-0.0,
+-0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M6 Nut-1",
+"etype": 2,
+"params": [
+-62.459,
+-27.7269,
+-11.5999,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident152",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "HandleRight-1",
+"etype": 2,
+"params": [
+54.0526,
+11.55,
+-59.8929,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M4x30-6",
+"etype": 2,
+"params": [
+50.6514,
+11.55,
+-60.7188,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric17",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "HandleLeft-1",
+"etype": 2,
+"params": [
+12.0388,
+-13.55,
+-12.0,
+-0.0,
+-0.0,
+1.0,
+1.65,
+0.0
+]
+},
+{
+"comp": "HandleStock-1",
+"etype": 2,
+"params": [
+12.0388,
+-13.55,
+-12.0,
+-0.0,
+-0.0,
+1.0,
+1.65,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident154",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "HandleLeft-1",
+"etype": 2,
+"params": [
+55.241,
+-23.55,
+0.0,
+-0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "HandleStock-1",
+"etype": 2,
+"params": [
+55.241,
+-23.55,
+0.0,
+-0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident155",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "HandleLeft-1",
+"etype": 1,
+"params": [
+55.241,
+-17.45,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "HandleStock-1",
+"etype": 1,
+"params": [
+55.241,
+-17.45,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric18",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "HandleLeft-1",
+"etype": 2,
+"params": [
+21.9816,
+-10.55,
+-18.5985,
+-0.0,
+1.0,
+0.0,
+1.65,
+0.0
+]
+},
+{
+"comp": "M4x30-5",
+"etype": 2,
+"params": [
+21.9816,
+-18.45,
+-18.5985,
+0.0,
+-1.0,
+-0.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric19",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "HandleMiddle-1",
+"etype": 2,
+"params": [
+28.6502,
+-23.6374,
+-10.0,
+-0.0,
+1.0,
+0.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "HandleLeft-1",
+"etype": 2,
+"params": [
+28.6502,
+-10.55,
+-10.0,
+-0.0,
+1.0,
+0.0,
+1.65,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric23",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "HandleLeft-1",
+"etype": 2,
+"params": [
+40.0161,
+-15.05,
+-15.2383,
+0.918972,
+0.0,
+0.394324,
+2.6,
+0.0
+]
+},
+{
+"comp": "M6x16-1",
+"etype": 2,
+"params": [
+45.53,
+-15.05,
+-12.8723,
+-0.918972,
+-0.0,
+-0.394324,
+3.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric24",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "HandleMiddle-1",
+"etype": 2,
+"params": [
+54.2982,
+-23.6374,
+-23.1628,
+-0.0,
+1.0,
+0.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "M4x30-1",
+"etype": 2,
+"params": [
+54.2982,
+-18.45,
+-23.1628,
+0.0,
+-1.0,
+-0.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident156",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "HandleMiddle-1",
+"etype": 2,
+"params": [
+66.7942,
+-10.55,
+-50.543,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "HandleLeft-1",
+"etype": 2,
+"params": [
+66.7942,
+-10.55,
+-50.543,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric25",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "TopHandle-1",
+"etype": 2,
+"params": [
+106.9646,
+14.95,
+13.4888,
+-0.918972,
+-0.0,
+-0.394324,
+3.0,
+0.0
+]
+},
+{
+"comp": "M6x16-3",
+"etype": 2,
+"params": [
+45.53,
+14.95,
+-12.8723,
+-0.918972,
+-0.0,
+-0.394324,
+3.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric26",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "HandleLeft-1",
+"etype": 2,
+"params": [
+-24.259,
+-20.55,
+-5.3319,
+-0.0,
+1.0,
+0.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "A. Handles",
+"etype": 2,
+"params": [
+-24.259,
+5.2541,
+-5.3319,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric27",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "HandleLeft-1",
+"etype": 2,
+"params": [
+-24.259,
+-20.55,
+-5.3319,
+-0.0,
+1.0,
+0.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "M4x30-7",
+"etype": 2,
+"params": [
+-24.259,
+16.95,
+-5.3319,
+-0.0,
+1.0,
+0.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident157",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "HandleLeft-1",
+"etype": 2,
+"params": [
+-24.259,
+-13.05,
+-5.3319,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M4x30-7",
+"etype": 2,
+"params": [
+-24.259,
+-13.05,
+-8.8319,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric28",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "M4x30-7",
+"etype": 2,
+"params": [
+-24.259,
+16.95,
+-5.3319,
+-0.0,
+1.0,
+0.0,
+2.0,
+0.0
+]
+},
+{
+"comp": "M4 Nut-1",
+"etype": 2,
+"params": [
+-24.259,
+14.2844,
+-5.3319,
+0.0,
+-1.0,
+-0.0,
+1.65,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident158",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "HandleRight-1",
+"etype": 2,
+"params": [
+75.8633,
+11.5344,
+-15.317,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M4 Nut-1",
+"etype": 2,
+"params": [
+-24.259,
+11.5344,
+-5.3319,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric29",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "M4x30-6",
+"etype": 2,
+"params": [
+54.0526,
+-18.45,
+-59.8929,
+0.0,
+-1.0,
+-0.0,
+2.0,
+0.0
+]
+},
+{
+"comp": "HandleSwivel-1",
+"etype": 2,
+"params": [
+54.0526,
+-15.2516,
+-59.8929,
+-0.0,
+1.0,
+0.0,
+2.05,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident159",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "HandleLeft-1",
+"etype": 2,
+"params": [
+54.0526,
+-15.25,
+-59.8929,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "HandleSwivel-1",
+"etype": 2,
+"params": [
+34.971,
+-15.25,
+-108.4851,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident160",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "HandleRight-1",
+"etype": 2,
+"params": [
+54.0526,
+11.55,
+-59.8929,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M4x30-6",
+"etype": 2,
+"params": [
+50.6514,
+11.55,
+-60.7188,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric30",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "HandleLeft-1",
+"etype": 2,
+"params": [
+54.0526,
+-10.55,
+-59.8929,
+-0.0,
+1.0,
+0.0,
+1.65,
+0.0
+]
+},
+{
+"comp": "M4x30-6",
+"etype": 2,
+"params": [
+54.0526,
+-18.45,
+-59.8929,
+0.0,
+-1.0,
+-0.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel1",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": false,
+"mtype": 3,
+"align": 1,
+"ents": [
+{
+"comp": "HandleRight-1",
+"etype": 2,
+"params": [
+-24.259,
+11.5344,
+-1.2904,
+0.5,
+0.0,
+-0.866025,
+0.0,
+0.0
+]
+},
+{
+"comp": "M4 Nut-1",
+"etype": 2,
+"params": [
+-27.759,
+14.2844,
+-3.3111,
+-0.5,
+-0.0,
+0.866025,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+}
+]
+},
+"A. Cam-1": {
+"cfg": "Default",
+"mates": [
+{
+"name": "Coincident3",
+"type_name": "MateCoordinate",
+"folder": "",
+"suppressed": false,
+"mtype": 20,
+"align": 2,
+"ents": [
+{
+"comp": "6X25-1",
+"etype": 25,
+"params": [
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Cam",
+"etype": 11,
+"params": [
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric1",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "6X25-1",
+"etype": 2,
+"params": [
+0.0,
+0.0,
+12.5,
+-0.0,
+-0.0,
+-1.0,
+3.0,
+0.0
+]
+},
+{
+"comp": "LimbClamp-1",
+"etype": 2,
+"params": [
+0.0,
+-0.0,
+14.6,
+-0.0,
+0.0,
+-1.0,
+3.025,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric2",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "6X25-1",
+"etype": 2,
+"params": [
+0.0,
+0.0,
+12.5,
+-0.0,
+-0.0,
+-1.0,
+3.0,
+0.0
+]
+},
+{
+"comp": "ExtLimbClamp-1",
+"etype": 2,
+"params": [
+-0.0,
+-0.0,
+-2.4,
+-0.0,
+-0.0,
+1.0,
+3.025,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel2",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": false,
+"mtype": 3,
+"align": 1,
+"ents": [
+{
+"comp": "ExtLimbClamp-1",
+"etype": 2,
+"params": [
+10.0,
+0.25,
+4.6,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "LimbClamp-1",
+"etype": 2,
+"params": [
+10.0,
+0.25,
+4.6,
+-0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric3",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "ExtLimbClamp-1",
+"etype": 2,
+"params": [
+-6.5073,
+-14.75,
+8.6,
+-0.0,
+1.0,
+-0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "LimbClamp-1",
+"etype": 2,
+"params": [
+-6.5073,
+4.25,
+8.6,
+-0.0,
+-1.0,
+-0.0,
+1.25,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric4",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "6X25-1",
+"etype": 2,
+"params": [
+0.0,
+0.0,
+12.5,
+-0.0,
+-0.0,
+-1.0,
+3.0,
+0.0
+]
+},
+{
+"comp": "LeftCam-1",
+"etype": 2,
+"params": [
+0.0,
+0.0,
+4.2,
+0.0,
+0.0,
+-1.0,
+5.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident6",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "LeftCam-1",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Cam",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric6",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "LimbClamp-1",
+"etype": 2,
+"params": [
+-6.0,
+12.25,
+35.2213,
+-0.0,
+-1.0,
+-0.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "M4x12-1",
+"etype": 2,
+"params": [
+-6.0,
+15.25,
+35.2213,
+-0.0,
+1.0,
+-0.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident7",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "LimbClamp-1",
+"etype": 2,
+"params": [
+10.0,
+3.25,
+12.6,
+-0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M4x12-1",
+"etype": 2,
+"params": [
+-5.5362,
+3.25,
+38.6905,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric7",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "M4 Washer-1",
+"etype": 2,
+"params": [
+-6.0,
+13.0,
+35.2213,
+0.0,
+-1.0,
+0.0,
+1.65,
+0.0
+]
+},
+{
+"comp": "M4x12-1",
+"etype": 2,
+"params": [
+-6.0,
+15.25,
+35.2213,
+-0.0,
+1.0,
+-0.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident8",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "LimbClamp-1",
+"etype": 2,
+"params": [
+10.0,
+12.25,
+39.2213,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M4 Washer-1",
+"etype": 2,
+"params": [
+-6.0,
+12.25,
+35.2213,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Distance1",
+"type_name": "MateDistanceDim",
+"folder": "",
+"suppressed": false,
+"mtype": 5,
+"align": 1,
+"value": 0.0004,
+"ents": [
+{
+"comp": "LeftCam-1",
+"etype": 2,
+"params": [
+-0.4355,
+-0.4967,
+4.2,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "ExtLimbClamp-1",
+"etype": 2,
+"params": [
+10.0,
+0.25,
+4.6,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric8",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "M4 Nut-1",
+"etype": 2,
+"params": [
+-6.0,
+15.75,
+35.2213,
+0.0,
+-1.0,
+-0.0,
+1.65,
+0.0
+]
+},
+{
+"comp": "M4x12-1",
+"etype": 2,
+"params": [
+-6.0,
+15.25,
+35.2213,
+-0.0,
+1.0,
+-0.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident10",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "M4 Nut-1",
+"etype": 2,
+"params": [
+-6.0,
+13.0,
+35.2213,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M4 Washer-1",
+"etype": 2,
+"params": [
+-6.0,
+13.0,
+35.2213,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric9",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "LimbClamp-1",
+"etype": 2,
+"params": [
+6.0,
+12.25,
+35.2213,
+-0.0,
+-1.0,
+-0.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "LimbClampSpacer-1",
+"etype": 2,
+"params": [
+6.0,
+-9.75,
+35.2213,
+-0.0,
+1.0,
+-0.0,
+2.05,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident11",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "LimbClamp-1",
+"etype": 2,
+"params": [
+10.0,
+10.25,
+9.1,
+-0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "LimbClampSpacer-1",
+"etype": 2,
+"params": [
+10.0,
+10.25,
+31.4574,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident12",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "LimbClamp-1",
+"etype": 2,
+"params": [
+10.0,
+10.25,
+39.2213,
+-0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "LimbClampSpacer-1",
+"etype": 2,
+"params": [
+10.0,
+5.25,
+39.2213,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel3",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": false,
+"mtype": 3,
+"align": 0,
+"ents": [
+{
+"comp": "LimbClamp-1",
+"etype": 2,
+"params": [
+10.0,
+12.25,
+39.2213,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Cam",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident14",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "ExtLimbClamp-1",
+"etype": 2,
+"params": [
+-6.5073,
+-5.75,
+8.6,
+0.0,
+1.0,
+0.0,
+785.3982,
+0.0
+]
+},
+{
+"comp": "M3x8 Countersunk-1",
+"etype": 2,
+"params": [
+-6.5073,
+-4.05,
+8.6,
+-0.0,
+1.0,
+-0.0,
+785.3982,
+0.0
+]
+}
+],
+"error": 0
+}
+]
+},
+"A. Slider-1": {
+"cfg": "Default",
+"mates": [
+{
+"name": "Concentric2",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_MidPlate2-1",
+"etype": 2,
+"params": [
+-461.6106,
+7.5,
+6.0,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-461.6106,
+10.5,
+6.0,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident1",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_MidPlate2-1",
+"etype": 2,
+"params": [
+-467.6106,
+10.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+10.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric4",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-461.6106,
+3.5,
+6.0,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-461.6106,
+10.5,
+6.0,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident2",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_MidPlate2-1",
+"etype": 2,
+"params": [
+-467.6106,
+7.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+7.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric13",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-2",
+"etype": 2,
+"params": [
+-250.9016,
+14.5,
+6.0,
+-0.0,
+-1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "PlateSliderV3-4",
+"etype": 2,
+"params": [
+-250.9016,
+0.0,
+6.0,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Distance2",
+"type_name": "MateDistanceDim",
+"folder": "",
+"suppressed": false,
+"mtype": 5,
+"align": 1,
+"value": 0.0005,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+10.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "PlateSliderV3-4",
+"etype": 2,
+"params": [
+-244.868,
+10.0,
+6.9632,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric14",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-1",
+"etype": 2,
+"params": [
+-230.4386,
+14.5,
+-4.1127,
+0.0,
+-1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "3x33 Dowel-1",
+"etype": 2,
+"params": [
+-230.4386,
+14.5,
+-4.1127,
+0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric15",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-2",
+"etype": 2,
+"params": [
+-250.9016,
+14.5,
+6.0,
+-0.0,
+-1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "3x33 Dowel-2",
+"etype": 2,
+"params": [
+-250.9016,
+14.5,
+6.0,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric17",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-2",
+"etype": 2,
+"params": [
+-250.9016,
+14.5,
+6.0,
+-0.0,
+-1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "4.3x0 Oblong Slider-2",
+"etype": 2,
+"params": [
+-250.9016,
+3.2,
+6.0,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident17",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 4,
+"params": [
+-467.6106,
+7.5,
+0.0,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Slider",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident19",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "BoltGuide-1",
+"etype": 4,
+"params": [
+-404.8249,
+-0.0,
+23.0608,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Slider",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident22",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+12.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3x25-1",
+"etype": 2,
+"params": [
+-221.4236,
+12.5,
+20.75,
+-0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident23",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+12.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3x25-2",
+"etype": 2,
+"params": [
+-222.0171,
+12.5,
+-1.7422,
+-0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric20",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "M3x25-1",
+"etype": 2,
+"params": [
+-221.4236,
+-12.5,
+18.0,
+-0.0,
+-1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "M3 Nut-1",
+"etype": 2,
+"params": [
+-221.4236,
+-14.9,
+18.0,
+0.0,
+1.0,
+0.0,
+1.25,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric21",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "M3x25-2",
+"etype": 2,
+"params": [
+-222.2236,
+-12.5,
+1.0,
+-0.0,
+-1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "M3 Nut-2",
+"etype": 2,
+"params": [
+-222.2236,
+-14.9,
+1.0,
+0.0,
+1.0,
+0.0,
+1.25,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident24",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "MirrorSliderBody_OutPlateV2-2",
+"etype": 2,
+"params": [
+-467.6106,
+-12.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3 Nut-1",
+"etype": 2,
+"params": [
+-221.4236,
+-12.5,
+18.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident25",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "MirrorSliderBody_OutPlateV2-2",
+"etype": 2,
+"params": [
+-467.6106,
+-12.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3 Nut-2",
+"etype": 2,
+"params": [
+-222.2236,
+-12.5,
+1.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric22",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "TriggerRight-1",
+"etype": 2,
+"params": [
+-450.8309,
+0.0,
+-12.0402,
+0.0,
+-1.0,
+0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "TriggerLeft-1",
+"etype": 2,
+"params": [
+-450.8309,
+0.0,
+-12.0402,
+0.0,
+-1.0,
+0.0,
+1.25,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident26",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "TriggerRight-1",
+"etype": 2,
+"params": [
+-442.057,
+0.0,
+3.729,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "TriggerLeft-1",
+"etype": 2,
+"params": [
+-442.057,
+0.0,
+3.729,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric23",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-447.6106,
+10.5,
+6.0,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "TriggerLeft-1",
+"etype": 2,
+"params": [
+-447.6106,
+0.0,
+6.0,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric25",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "TriggerRight-1",
+"etype": 2,
+"params": [
+-447.6106,
+0.0,
+6.0,
+0.0,
+-1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "TriggerLeft-1",
+"etype": 2,
+"params": [
+-447.6106,
+0.0,
+6.0,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Distance3",
+"type_name": "MateDistanceDim",
+"folder": "",
+"suppressed": false,
+"mtype": 5,
+"align": 0,
+"value": 0.00025,
+"ents": [
+{
+"comp": "TriggerLeft-1",
+"etype": 2,
+"params": [
+-442.057,
+5.25,
+3.729,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+5.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric26",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "Sear-1",
+"etype": 2,
+"params": [
+-426.8136,
+-5.25,
+14.3135,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-426.8136,
+2.5,
+14.3135,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Distance4",
+"type_name": "MateDistanceDim",
+"folder": "",
+"suppressed": false,
+"mtype": 5,
+"align": 0,
+"value": 0.00025,
+"ents": [
+{
+"comp": "Sear-1",
+"etype": 2,
+"params": [
+-423.0062,
+5.25,
+15.8345,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+5.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric27",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "NutV2-1",
+"etype": 2,
+"params": [
+-417.7106,
+-3.4,
+16.0,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-417.7106,
+10.5,
+16.0,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel6",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": true,
+"mtype": 3,
+"align": 0,
+"ents": [
+{
+"comp": "TriggerRight-1",
+"etype": 2,
+"params": [
+-443.6106,
+0.0,
+6.0,
+-0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Slider",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel7",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": true,
+"mtype": 3,
+"align": 1,
+"ents": [
+{
+"comp": "Sear-1",
+"etype": 4,
+"params": [
+-426.8136,
+5.25,
+14.3135,
+-1.0,
+-0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Slider",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric28",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "M3x6-1",
+"etype": 2,
+"params": [
+-450.8309,
+3.75,
+-12.0402,
+-0.0,
+1.0,
+-0.0,
+2.75,
+0.0
+]
+},
+{
+"comp": "TriggerRight-1",
+"etype": 2,
+"params": [
+-450.8309,
+-2.25,
+-12.0402,
+0.0,
+-1.0,
+0.0,
+2.9,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident33",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "M3x6-1",
+"etype": 2,
+"params": [
+-448.1017,
+-2.25,
+-11.7024,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "TriggerRight-1",
+"etype": 2,
+"params": [
+-447.6106,
+-2.25,
+6.0,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric29",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "TriggerRight-1",
+"etype": 2,
+"params": [
+-451.3778,
+0.0,
+-34.0,
+0.0,
+-1.0,
+0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "M3x4-1",
+"etype": 2,
+"params": [
+-451.3778,
+3.25,
+-34.0,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident34",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "TriggerRight-1",
+"etype": 2,
+"params": [
+-447.6106,
+-0.75,
+6.0,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3x4-1",
+"etype": 2,
+"params": [
+-451.3778,
+-0.75,
+-31.25,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric30",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-445.7086,
+7.5,
+12.8194,
+0.0,
+-1.0,
+-0.0,
+0.8,
+0.0
+]
+},
+{
+"comp": "TriggerSpringSupport-1",
+"etype": 2,
+"params": [
+-445.7086,
+-5.5,
+12.8194,
+-0.0,
+1.0,
+0.0,
+1.05,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident35",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+5.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "TriggerSpringSupport-1",
+"etype": 2,
+"params": [
+-445.7086,
+5.5,
+12.8194,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Angle1",
+"type_name": "MatePlanarAngleDim",
+"folder": "",
+"suppressed": false,
+"mtype": 6,
+"align": 1,
+"value": 2.7925268031909334,
+"ents": [
+{
+"comp": "TriggerSpringSupport-1",
+"etype": 2,
+"params": [
+-447.0767,
+-5.5,
+16.5782,
+-0.34202,
+-0.0,
+0.939693,
+0.0,
+0.0
+]
+},
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-430.2606,
+7.5,
+17.6,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric31",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-417.7106,
+10.5,
+16.0,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "M3x35-23-1",
+"etype": 2,
+"params": [
+-417.7106,
+-10.5,
+16.0,
+0.0,
+-1.0,
+0.0,
+1.45,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident36",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+12.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3x35-23-1",
+"etype": 2,
+"params": [
+-420.1098,
+12.5,
+17.3439,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric32",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-426.8136,
+2.5,
+14.3135,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "M3x35-23-2",
+"etype": 2,
+"params": [
+-426.8136,
+-10.5,
+14.3135,
+0.0,
+-1.0,
+0.0,
+1.45,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric35",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "3x33 Dowel-2",
+"etype": 2,
+"params": [
+-250.9016,
+14.5,
+6.0,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "PlateSliderV3_M-2",
+"etype": 2,
+"params": [
+-250.9016,
+-18.1,
+6.0,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Distance6",
+"type_name": "MateDistanceDim",
+"folder": "",
+"suppressed": false,
+"mtype": 5,
+"align": 1,
+"value": 0.0005,
+"ents": [
+{
+"comp": "PlateSliderV3_M-2",
+"etype": 2,
+"params": [
+-244.868,
+-10.0,
+6.9632,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "MirrorSliderBody_OutPlateV2-2",
+"etype": 2,
+"params": [
+-467.6106,
+-10.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident40",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "PlateSliderV3_M-2",
+"etype": 2,
+"params": [
+-228.3269,
+-8.5,
+14.8718,
+-0.0,
+1.0,
+0.0,
+785.3982,
+0.0
+]
+},
+{
+"comp": "M3x20 Countersunk-1",
+"etype": 2,
+"params": [
+-228.3269,
+-8.5,
+14.8718,
+0.0,
+1.0,
+-0.0,
+785.3982,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric39",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "M3x20 Countersunk-1",
+"etype": 2,
+"params": [
+-228.3269,
+9.85,
+14.8718,
+0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "SliderSpacer-1",
+"etype": 2,
+"params": [
+-228.3269,
+-8.1,
+14.8718,
+0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident41",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "PlateSliderV3_M-2",
+"etype": 2,
+"params": [
+-244.868,
+-8.1,
+6.9632,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "SliderSpacer-1",
+"etype": 2,
+"params": [
+-227.971,
+-8.1,
+14.9225,
+-0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel11",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": false,
+"mtype": 3,
+"align": 0,
+"ents": [
+{
+"comp": "PlateSliderV3-4",
+"etype": 2,
+"params": [
+-236.651,
+8.1,
+0.0077,
+0.763263,
+0.0,
+-0.646088,
+0.0,
+0.0
+]
+},
+{
+"comp": "SliderSpacer-1",
+"etype": 2,
+"params": [
+-227.1552,
+-8.1,
+11.2429,
+0.763263,
+-0.0,
+-0.646088,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric40",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_MidPlate2-1",
+"etype": 2,
+"params": [
+-417.7106,
+7.5,
+16.0,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-417.7106,
+10.5,
+16.0,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric41",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-3",
+"etype": 2,
+"params": [
+-230.4386,
+-14.5,
+-4.1127,
+0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "M3 4mm Thick Spacer-1",
+"etype": 2,
+"params": [
+-230.4386,
+-14.5,
+-4.1127,
+0.0,
+-1.0,
+0.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric42",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-4",
+"etype": 2,
+"params": [
+-250.9016,
+-14.5,
+6.0,
+0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "M3 4mm Thick Spacer-2",
+"etype": 2,
+"params": [
+-250.9016,
+-14.5,
+6.0,
+0.0,
+-1.0,
+0.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Distance11",
+"type_name": "MateDistanceDim",
+"folder": "",
+"suppressed": false,
+"mtype": 5,
+"align": 1,
+"value": 0.0075,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 4,
+"params": [
+-467.6106,
+7.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Slider",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident50",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+3.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "4.3x0 Oblong Slider-2",
+"etype": 4,
+"params": [
+-250.9016,
+3.5,
+6.0,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident51",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+3.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "2x1 Oblong Slider Trimmed-1",
+"etype": 4,
+"params": [
+-238.8344,
+3.5,
+7.9264,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident52",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-1",
+"etype": 2,
+"params": [
+-230.4386,
+14.5,
+-4.1127,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "3x33 Dowel-1",
+"etype": 2,
+"params": [
+-228.9481,
+14.5,
+-4.2811,
+-0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident53",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-2",
+"etype": 2,
+"params": [
+-250.9016,
+14.5,
+6.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "3x33 Dowel-2",
+"etype": 2,
+"params": [
+-251.986,
+14.5,
+4.9636,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric43",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "PlateSliderV3-4",
+"etype": 2,
+"params": [
+-230.4386,
+8.1,
+-4.1127,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "3x33 Dowel-1",
+"etype": 2,
+"params": [
+-230.4386,
+14.5,
+-4.1127,
+0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric44",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "PlateSliderV3-4",
+"etype": 2,
+"params": [
+-230.4386,
+8.1,
+-4.1127,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "3x33 Dowel-1",
+"etype": 2,
+"params": [
+-230.4386,
+14.5,
+-4.1127,
+0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric45",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "3x33 Dowel-1",
+"etype": 2,
+"params": [
+-230.4386,
+14.5,
+-4.1127,
+0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "PlateSliderV3_M-2",
+"etype": 2,
+"params": [
+-230.4386,
+-10.0,
+-4.1127,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric46",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "PlateSliderV3-4",
+"etype": 2,
+"params": [
+-238.8344,
+0.0,
+7.9264,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "3x7.5 Dowel-1",
+"etype": 2,
+"params": [
+-238.8344,
+2.5,
+7.9264,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident54",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "PlateSliderV3-4",
+"etype": 2,
+"params": [
+-244.868,
+10.0,
+6.9632,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "3x7.5 Dowel-1",
+"etype": 2,
+"params": [
+-238.8344,
+10.0,
+7.9264,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric47",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "PlateSliderV3_M-2",
+"etype": 2,
+"params": [
+-238.8344,
+-18.1,
+7.9264,
+-0.0,
+1.0,
+0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "3x7.5 Dowel-2",
+"etype": 2,
+"params": [
+-238.8344,
+-2.5,
+7.9264,
+0.0,
+-1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident55",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "PlateSliderV3_M-2",
+"etype": 2,
+"params": [
+-244.868,
+-10.0,
+6.9632,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "3x7.5 Dowel-2",
+"etype": 2,
+"params": [
+-238.8344,
+-10.0,
+7.9264,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric48",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "2x1 Oblong Slider Trimmed-1",
+"etype": 2,
+"params": [
+-238.8344,
+2.5,
+7.9264,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "3x7.5 Dowel-1",
+"etype": 2,
+"params": [
+-238.8344,
+2.5,
+7.9264,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel14",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": false,
+"mtype": 3,
+"align": 1,
+"ents": [
+{
+"comp": "2x1 Oblong Slider Trimmed-1",
+"etype": 4,
+"params": [
+-238.8344,
+3.5,
+7.9264,
+0.0,
+-0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Slider",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric49",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "3x33 Dowel-1",
+"etype": 2,
+"params": [
+-230.4386,
+14.5,
+-4.1127,
+0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "2x1 Oblong Slider-4",
+"etype": 2,
+"params": [
+-230.4386,
+2.5,
+-4.1127,
+-0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident56",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+3.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "2x1 Oblong Slider-4",
+"etype": 4,
+"params": [
+-230.4386,
+3.5,
+-4.1127,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric50",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "3x33 Dowel-1",
+"etype": 2,
+"params": [
+-230.4386,
+14.5,
+-4.1127,
+0.0,
+1.0,
+-0.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "2x1 Oblong Slider-5",
+"etype": 2,
+"params": [
+-230.4386,
+-2.5,
+-4.1127,
+0.0,
+-1.0,
+0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident57",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "MirrorSliderBody_MidPlateV2-2",
+"etype": 2,
+"params": [
+-467.6106,
+-3.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "2x1 Oblong Slider-5",
+"etype": 4,
+"params": [
+-230.4386,
+-3.5,
+-4.1127,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident96",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+10.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "IgliCoating-1",
+"etype": 4,
+"params": [
+-467.6106,
+10.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident97",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 4,
+"params": [
+-467.6106,
+12.5,
+0.0,
+0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "IgliCoating-1",
+"etype": 4,
+"params": [
+-467.6106,
+10.5,
+0.0,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident98",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 4,
+"params": [
+-467.6106,
+12.5,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "IgliCoating-1",
+"etype": 4,
+"params": [
+-467.6106,
+10.5,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident99",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+10.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "FrontSpacer-1",
+"etype": 4,
+"params": [
+-467.6106,
+10.5,
+-0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident100",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 4,
+"params": [
+-467.6106,
+12.5,
+0.0,
+0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "FrontSpacer-1",
+"etype": 4,
+"params": [
+-467.6106,
+10.5,
+-0.0,
+0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident101",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 4,
+"params": [
+-467.6106,
+12.5,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "FrontSpacer-1",
+"etype": 4,
+"params": [
+-467.6106,
+10.5,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident102",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+3.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "FrontLock-1",
+"etype": 4,
+"params": [
+-467.6106,
+3.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident103",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 4,
+"params": [
+-467.6106,
+7.5,
+0.0,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "FrontLock-1",
+"etype": 4,
+"params": [
+-467.6106,
+3.5,
+0.0,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident104",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 4,
+"params": [
+-467.6106,
+7.5,
+0.0,
+1.0,
+0.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "FrontLock-1",
+"etype": 4,
+"params": [
+-467.6106,
+3.5,
+0.0,
+1.0,
+0.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric51",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-221.4236,
+12.5,
+18.0,
+0.0,
+-1.0,
+-0.0,
+1.6,
+0.0
+]
+},
+{
+"comp": "M3x25-1",
+"etype": 2,
+"params": [
+-221.4236,
+-12.5,
+18.0,
+-0.0,
+-1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric52",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-222.2236,
+12.5,
+1.0,
+0.0,
+-1.0,
+-0.0,
+1.6,
+0.0
+]
+},
+{
+"comp": "M3x25-2",
+"etype": 2,
+"params": [
+-222.2236,
+-12.5,
+1.0,
+-0.0,
+-1.0,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric53",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-221.4236,
+7.5,
+18.0,
+0.0,
+-1.0,
+-0.0,
+1.6,
+0.0
+]
+},
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 2,
+"params": [
+-221.4236,
+12.5,
+18.0,
+0.0,
+-1.0,
+-0.0,
+1.6,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric54",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-267.3909,
+4.1,
+21.3,
+0.0,
+-1.0,
+-0.0,
+1.575,
+0.0
+]
+},
+{
+"comp": "BoltGuide-1",
+"etype": 2,
+"params": [
+-267.3909,
+3.9,
+21.3,
+0.0,
+-1.0,
+0.0,
+1.525,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric55",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-267.3909,
+4.1,
+21.3,
+0.0,
+-1.0,
+-0.0,
+1.575,
+0.0
+]
+},
+{
+"comp": "BoltGuide-1",
+"etype": 2,
+"params": [
+-267.3909,
+3.9,
+21.3,
+0.0,
+-1.0,
+0.0,
+1.525,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric57",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-398.8186,
+4.1,
+21.3,
+0.0,
+-1.0,
+-0.0,
+1.575,
+0.0
+]
+},
+{
+"comp": "BoltGuide-1",
+"etype": 2,
+"params": [
+-398.8192,
+3.9,
+21.3,
+0.0,
+-1.0,
+0.0,
+1.525,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident105",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "NutV2-1",
+"etype": 4,
+"params": [
+-417.7106,
+-0.0,
+16.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Slider",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident106",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "SliderBody_MidPlateV2-1",
+"etype": 2,
+"params": [
+-467.6106,
+7.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "IgliCoating-5",
+"etype": 2,
+"params": [
+-467.6106,
+7.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident107",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "MirrorSliderBody_OutPlateV2-2",
+"etype": 2,
+"params": [
+-467.6106,
+-10.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "IgliCoating-6",
+"etype": 2,
+"params": [
+-467.6106,
+-10.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident108",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "IgliCoating-1",
+"etype": 4,
+"params": [
+-467.6106,
+10.5,
+0.0,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "IgliCoating-5",
+"etype": 4,
+"params": [
+-467.6106,
+8.0,
+0.0,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident110",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "IgliCoating-1",
+"etype": 4,
+"params": [
+-467.6106,
+10.5,
+0.0,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "IgliCoating-6",
+"etype": 4,
+"params": [
+-467.6106,
+-10.0,
+0.0,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident112",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "IgliCoating-1",
+"etype": 4,
+"params": [
+-467.6106,
+10.5,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "IgliCoating-5",
+"etype": 4,
+"params": [
+-467.6106,
+8.0,
+0.0,
+1.0,
+0.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident113",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "IgliCoating-1",
+"etype": 4,
+"params": [
+-467.6106,
+10.5,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "IgliCoating-6",
+"etype": 4,
+"params": [
+-467.6106,
+-10.0,
+0.0,
+1.0,
+0.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "FrontPin_PathMate",
+"type_name": "MatePath",
+"folder": "",
+"suppressed": false,
+"mtype": 15,
+"align": 2,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-1",
+"etype": 6,
+"params": [
+-230.4386,
+12.5,
+-4.1127,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 0,
+"params": [
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Slider",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "RearPin_PathMate",
+"type_name": "MatePath",
+"folder": "",
+"suppressed": false,
+"mtype": 15,
+"align": 2,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-2",
+"etype": 6,
+"params": [
+-250.9016,
+12.5,
+6.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 24,
+"params": [
+-415.2436,
+12.5,
+6.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Slider",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident114",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-4",
+"etype": 2,
+"params": [
+-250.9016,
+-14.5,
+6.0,
+-0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3 4mm Thick Spacer-2",
+"etype": 2,
+"params": [
+-250.9016,
+-14.5,
+6.0,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident115",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-3",
+"etype": 2,
+"params": [
+-230.4386,
+-14.5,
+-4.1127,
+-0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3 4mm Thick Spacer-1",
+"etype": 2,
+"params": [
+-230.4386,
+-14.5,
+-4.1127,
+-0.0,
+1.0,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel15",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": false,
+"mtype": 3,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-2",
+"etype": 4,
+"params": [
+-250.9016,
+12.5,
+6.0,
+-1.0,
+-0.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "4.3x0 Oblong Slider-2",
+"etype": 4,
+"params": [
+-250.9016,
+3.5,
+6.0,
+1.0,
+-0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel16",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": false,
+"mtype": 3,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-1",
+"etype": 4,
+"params": [
+-230.4386,
+12.5,
+-4.1127,
+-0.241922,
+-0.0,
+-0.970296,
+0.0,
+0.0
+]
+},
+{
+"comp": "2x1 Oblong Slider-4",
+"etype": 4,
+"params": [
+-230.4386,
+3.5,
+-4.1127,
+0.241922,
+0.0,
+0.970296,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel17",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": false,
+"mtype": 3,
+"align": 1,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-1",
+"etype": 4,
+"params": [
+-230.4386,
+12.5,
+-4.1127,
+-0.241922,
+-0.0,
+-0.970296,
+0.0,
+0.0
+]
+},
+{
+"comp": "2x1 Oblong Slider-5",
+"etype": 4,
+"params": [
+-230.4386,
+-3.5,
+-4.1127,
+0.241922,
+0.0,
+0.970296,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "RearPin_TravelLimit",
+"type_name": "MateLimitDistanceDim",
+"folder": "",
+"suppressed": false,
+"mtype": 5,
+"align": 2,
+"value": 0.16434203977236594,
+"ents": [
+{
+"comp": "2x2 Oblong Slider-2",
+"etype": 6,
+"params": [
+-250.9016,
+12.5,
+6.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "SliderBody_OutPlateV2-1",
+"etype": 25,
+"params": [
+-415.2436,
+12.5,
+6.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident116",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "IgliCoating-1",
+"etype": 4,
+"params": [
+-467.6106,
+10.5,
+0.0,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "IgliCoating-7",
+"etype": 4,
+"params": [
+-467.6106,
+-7.5,
+0.0,
+0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident117",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "IgliCoating-1",
+"etype": 4,
+"params": [
+-467.6106,
+10.5,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "IgliCoating-7",
+"etype": 4,
+"params": [
+-467.6106,
+-7.5,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident118",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "MirrorSliderBody_MidPlateV2-2",
+"etype": 2,
+"params": [
+-467.6106,
+-7.5,
+0.0,
+0.0,
+-1.0,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "IgliCoating-7",
+"etype": 2,
+"params": [
+-467.6106,
+-7.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+}
+]
+},
+"A. Riser-1": {
+"cfg": "Load",
+"mates": [
+{
+"name": "Coincident1",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 4,
+"params": [
+28.2,
+0.0,
+0.4,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Riser",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident3",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+0.0,
+0.0,
+-3.6,
+-1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Riser",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident6",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RiserRight-1",
+"etype": 2,
+"params": [
+0.0,
+0.0,
+-3.6,
+-1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Riser",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident8",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "RiserRight-1",
+"etype": 4,
+"params": [
+28.2,
+-0.0,
+0.4,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Riser",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident15",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RearLimbHolder-1",
+"etype": 2,
+"params": [
+-36.3358,
+-55.992,
+-0.0,
+0.965926,
+-0.258819,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "25mm Limb Preload-1",
+"etype": 2,
+"params": [
+-36.8146,
+-57.7789,
+-29.1,
+-0.965926,
+0.258819,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident16",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RearLimbHolder-1",
+"etype": 2,
+"params": [
+-37.4616,
+-60.1937,
+-9.15,
+0.258819,
+0.965926,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "25mm Limb Preload-1",
+"etype": 2,
+"params": [
+-37.4616,
+-60.1937,
+-29.1,
+-0.258819,
+-0.965926,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident17",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 2,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+28.2,
+0.0,
+-6.6,
+0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "25mm Limb Preload-1",
+"etype": 1,
+"params": [
+19.2091,
+-72.7904,
+-6.6,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric14",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "FrontLimbHolder-1",
+"etype": 2,
+"params": [
+27.5017,
+-87.9534,
+-18.0,
+0.258819,
+0.965926,
+0.0,
+1.25,
+0.0
+]
+},
+{
+"comp": "LimbCushion-1",
+"etype": 2,
+"params": [
+30.2193,
+-77.8112,
+-18.0,
+-0.258819,
+-0.965926,
+-0.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Parallel3",
+"type_name": "MateParallel",
+"folder": "",
+"suppressed": false,
+"mtype": 3,
+"align": 1,
+"ents": [
+{
+"comp": "FrontLimbHolder-1",
+"etype": 2,
+"params": [
+36.4886,
+-87.2556,
+-9.8,
+0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "LimbCushion-1",
+"etype": 2,
+"params": [
+38.4297,
+-80.0111,
+-10.0,
+-0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident19",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "FrontLimbHolder-1",
+"etype": 2,
+"params": [
+28.2782,
+-85.0556,
+-0.0,
+0.258819,
+0.965926,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "LimbCushion-1",
+"etype": 2,
+"params": [
+28.2782,
+-85.0556,
+-17.5,
+-0.258819,
+-0.965926,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric15",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "TopCylLimbRetainer-1",
+"etype": 2,
+"params": [
+35.841,
+-70.0,
+-1.25,
+-0.0,
+0.0,
+-1.0,
+2.55,
+0.0
+]
+},
+{
+"comp": "M5x50-1",
+"etype": 2,
+"params": [
+35.841,
+-70.0,
+26.0,
+0.0,
+-0.0,
+1.0,
+2.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident21",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "TopCylLimbRetainer-1",
+"etype": 2,
+"params": [
+35.841,
+-70.0,
+-24.0,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M5x50-1",
+"etype": 2,
+"params": [
+34.4377,
+-65.909,
+-24.0,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident22",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RiserClamp-1",
+"etype": 2,
+"params": [
+13.2,
+-13.5,
+-8.6,
+0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M4x18-1",
+"etype": 2,
+"params": [
+16.1449,
+-15.3914,
+-8.6,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric17",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "TopCylLimbRetainer-1",
+"etype": 2,
+"params": [
+27.6306,
+-67.8,
+-1.25,
+-0.0,
+0.0,
+-1.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "M3x16-1",
+"etype": 2,
+"params": [
+27.6306,
+-67.8,
+9.5,
+0.0,
+-0.0,
+1.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident23",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "TopCylLimbRetainer-1",
+"etype": 2,
+"params": [
+23.9118,
+-66.8036,
+-6.5,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3x16-1",
+"etype": 2,
+"params": [
+27.8667,
+-70.5399,
+-6.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric18",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "RearLimbHolder-1",
+"etype": 2,
+"params": [
+-32.955,
+-56.8978,
+-0.0,
+-0.258819,
+-0.965926,
+-0.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "M4x8-1",
+"etype": 2,
+"params": [
+-33.0456,
+-57.2359,
+-0.0,
+0.258819,
+0.965926,
+-0.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident24",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RearLimbHolder-1",
+"etype": 2,
+"params": [
+-35.1162,
+-64.9633,
+-0.0,
+-0.258819,
+-0.965926,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M4x8-1",
+"etype": 2,
+"params": [
+-37.7107,
+-64.2681,
+2.2439,
+0.258819,
+0.965926,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric19",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "FrontLimbHolder-1",
+"etype": 2,
+"params": [
+23.638,
+-86.9181,
+-0.0,
+0.258819,
+0.965926,
+0.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "M4x8-2",
+"etype": 2,
+"params": [
+25.7086,
+-79.1907,
+-0.0,
+0.258819,
+0.965926,
+-0.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident25",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "FrontLimbHolder-1",
+"etype": 2,
+"params": [
+27.5017,
+-87.9534,
+-0.0,
+-0.258819,
+-0.965926,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M4x8-2",
+"etype": 2,
+"params": [
+20.3616,
+-86.0402,
+-0.8628,
+0.258819,
+0.965926,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric20",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "LimbCushion-1",
+"etype": 2,
+"params": [
+30.2193,
+-77.8112,
+-18.0,
+-0.258819,
+-0.965926,
+-0.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "M3x6-1",
+"etype": 2,
+"params": [
+27.6311,
+-87.4704,
+-18.0,
+-0.258819,
+-0.965926,
+-0.0,
+1.5,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident26",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "LimbCushion-1",
+"etype": 2,
+"params": [
+29.1841,
+-81.6749,
+-18.0,
+0.258819,
+0.965926,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3x6-1",
+"etype": 2,
+"params": [
+30.3259,
+-81.9808,
+-15.5171,
+-0.258819,
+-0.965926,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident27",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RearLimbHolder-1",
+"etype": 2,
+"params": [
+-36.3358,
+-55.992,
+-0.0,
+0.965926,
+-0.258819,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "25mm Limb-1",
+"etype": 2,
+"params": [
+-36.8146,
+-57.7789,
+-29.1,
+-0.965926,
+0.258819,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident28",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RearLimbHolder-1",
+"etype": 2,
+"params": [
+-37.4616,
+-60.1937,
+-9.15,
+0.258819,
+0.965926,
+-0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "25mm Limb-1",
+"etype": 2,
+"params": [
+-37.4616,
+-60.1937,
+-29.1,
+-0.258819,
+-0.965926,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident29",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 2,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+28.2,
+0.0,
+-6.6,
+0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "25mm Limb-1",
+"etype": 1,
+"params": [
+19.2091,
+-72.7904,
+-6.6,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident32",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+80.8671,
+-1.4142,
+-6.0858,
+0.0,
+-0.707107,
+-0.707107,
+0.0,
+0.0
+]
+},
+{
+"comp": "RiserClamp-1",
+"etype": 2,
+"params": [
+-2.5509,
+-1.2374,
+-6.2626,
+-0.0,
+0.707107,
+0.707107,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident33",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RiserRight-1",
+"etype": 2,
+"params": [
+80.8671,
+1.4142,
+-6.0858,
+-0.0,
+0.707107,
+-0.707107,
+0.0,
+0.0
+]
+},
+{
+"comp": "RiserClamp-1",
+"etype": 2,
+"params": [
+-2.5509,
+1.2374,
+-6.2626,
+-0.0,
+-0.707107,
+0.707107,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric22",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "RiserRight-1",
+"etype": 2,
+"params": [
+43.2,
+13.5,
+-3.6,
+0.0,
+0.0,
+1.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "M4x18-6",
+"etype": 2,
+"params": [
+43.2,
+13.5,
+9.4,
+0.0,
+-0.0,
+1.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric23",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "RiserClamp-1",
+"etype": 2,
+"params": [
+13.2,
+-13.5,
+-3.5898,
+-0.0,
+0.0,
+-1.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "M4x18-1",
+"etype": 2,
+"params": [
+13.2,
+-13.5,
+9.4,
+0.0,
+-0.0,
+1.0,
+2.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric24",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+38.0409,
+-61.7896,
+6.0,
+0.0,
+0.0,
+-1.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "TopCylLimbRetainer-1",
+"etype": 2,
+"params": [
+38.0409,
+-61.7896,
+-1.25,
+-0.0,
+0.0,
+-1.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric25",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+44.0513,
+-72.2,
+6.0,
+0.0,
+0.0,
+-1.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "TopCylLimbRetainer-1",
+"etype": 2,
+"params": [
+44.0513,
+-72.2,
+-1.25,
+-0.0,
+0.0,
+-1.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident34",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+35.841,
+-70.0,
+-2.5,
+0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "TopCylLimbRetainer-1",
+"etype": 2,
+"params": [
+31.1562,
+-68.7447,
+-2.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric26",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+38.0409,
+-61.7896,
+6.0,
+0.0,
+0.0,
+-1.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "BottomCylLimbRetainer-1",
+"etype": 2,
+"params": [
+38.0409,
+-61.7896,
+1.25,
+0.0,
+-0.0,
+1.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric27",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+44.0513,
+-72.2,
+6.0,
+0.0,
+0.0,
+-1.0,
+1.55,
+0.0
+]
+},
+{
+"comp": "BottomCylLimbRetainer-1",
+"etype": 2,
+"params": [
+44.0513,
+-72.2,
+1.25,
+0.0,
+-0.0,
+1.0,
+1.55,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident35",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+35.841,
+-70.0,
+2.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "BottomCylLimbRetainer-1",
+"etype": 2,
+"params": [
+40.5257,
+-71.2553,
+2.5,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident36",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+6.8119,
+-79.8214,
+0.4,
+-0.258819,
+-0.965926,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "FrontLimbHolder-1",
+"etype": 2,
+"params": [
+28.1488,
+-85.5386,
+-0.0,
+0.258819,
+0.965926,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric28",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "FrontLimbHolder-1",
+"etype": 2,
+"params": [
+23.638,
+-86.9181,
+-0.0,
+0.258819,
+0.965926,
+0.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+25.838,
+-78.7077,
+-0.0,
+-0.258819,
+-0.965926,
+0.0,
+1.65,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric29",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "FrontLimbHolder-1",
+"etype": 2,
+"params": [
+31.3654,
+-88.9887,
+-0.0,
+0.258819,
+0.965926,
+0.0,
+2.05,
+0.0
+]
+},
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+32.6595,
+-84.159,
+-0.0,
+-0.258819,
+-0.965926,
+0.0,
+1.65,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident38",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+8.3648,
+-74.0258,
+0.4,
+-0.258819,
+-0.965926,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "RearLimbHolder-1",
+"etype": 2,
+"params": [
+-37.8499,
+-61.6426,
+-0.0,
+0.258819,
+0.965926,
+-0.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric30",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+-10.0529,
+-60.291,
+-0.0,
+-0.258819,
+-0.965926,
+0.0,
+1.65,
+0.0
+]
+},
+{
+"comp": "RearLimbHolder-1",
+"etype": 2,
+"params": [
+-10.7387,
+-62.8507,
+-0.0,
+-0.258819,
+-0.965926,
+-0.0,
+2.05,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric31",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 0,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+-32.2692,
+-54.3381,
+-0.0,
+-0.258819,
+-0.965926,
+0.0,
+1.65,
+0.0
+]
+},
+{
+"comp": "RearLimbHolder-1",
+"etype": 2,
+"params": [
+-32.955,
+-56.8978,
+-0.0,
+-0.258819,
+-0.965926,
+-0.0,
+2.05,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric32",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "M3x16-1",
+"etype": 2,
+"params": [
+27.6306,
+-67.8,
+9.5,
+0.0,
+-0.0,
+1.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "M3 Washer-1",
+"etype": 2,
+"params": [
+27.6306,
+-67.8,
+7.0,
+0.0,
+-0.0,
+-1.0,
+1.65,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident39",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "BottomCylLimbRetainer-1",
+"etype": 2,
+"params": [
+47.7702,
+-73.1964,
+6.5,
+0.0,
+-0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3 Washer-1",
+"etype": 2,
+"params": [
+27.6306,
+-67.8,
+6.5,
+0.0,
+-0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Concentric33",
+"type_name": "MateConcentric",
+"folder": "",
+"suppressed": false,
+"mtype": 1,
+"align": 1,
+"ents": [
+{
+"comp": "M3x16-1",
+"etype": 2,
+"params": [
+27.6306,
+-67.8,
+9.5,
+0.0,
+-0.0,
+1.0,
+1.5,
+0.0
+]
+},
+{
+"comp": "M3 Nut-1",
+"etype": 2,
+"params": [
+27.6306,
+-67.8,
+9.4,
+-0.0,
+-0.0,
+-1.0,
+1.25,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident40",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "M3 Washer-1",
+"etype": 2,
+"params": [
+27.6306,
+-67.8,
+7.0,
+-0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "M3 Nut-1",
+"etype": 2,
+"params": [
+27.6306,
+-67.8,
+7.0,
+-0.0,
+-0.0,
+-1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident41",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 1,
+"ents": [
+{
+"comp": "RiserRight-1",
+"etype": 4,
+"params": [
+28.2,
+-0.0,
+0.0,
+-0.0,
+0.0,
+-1.0,
+0.0,
+0.0
+]
+},
+{
+"comp": "A. Riser",
+"etype": 4,
+"params": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0
+]
+}
+],
+"error": 0
+},
+{
+"name": "Coincident42",
+"type_name": "MateCoincident",
+"folder": "",
+"suppressed": false,
+"mtype": 0,
+"align": 0,
+"ents": [
+{
+"comp": "RiserLeft-1",
+"etype": 2,
+"params": [
+64.0,
+-5.25,
+-1.1,
+0.0,
+-0.0,
+1.0,
+785.3982,
+0.0
+]
+},
+{
+"comp": "M4x12 Countersunk-1",
+"etype": 2,
+"params": [
+64.0,
+-5.25,
+-1.05,
+-0.0,
+0.0,
+1.0,
+785.3982,
+0.0
+]
+}
+],
+"error": 0
+}
+]
+}
+}

@@ -108,7 +108,9 @@ class LimbsStringsSpec(BaseModel):
     limbs_per_cam: int = 2
     E_GPa: float = 35.0
     E_provenance: Provenance = "assumed"
-    section_mode: Literal["scaled_25mm", "stadium", "rectangular"] = "scaled_25mm"
+    # Section formulas: px2_twin/core/sections.py. 'ripped_one_edge' (CORE-08) = 25 mm stadium
+    # strip ripped to width: flat (w - t/2) + one half-round end.
+    section_mode: Literal["scaled_25mm", "stadium", "rectangular", "ripped_one_edge"] = "scaled_25mm"
     delta_Lp_mm: float = 20.0
     delta_Ls_mm: float = 0.0
     secondary_post_B: tuple[float, float] = (-188.187, 27.677)
