@@ -1,7 +1,7 @@
 # BAL-03 axle friction, first order (not fed back), build case nock 1.25, E 19.567, EA 300 kN; pin radius 3.0 mm assumed, mu assumed (0.05, 0.15, 0.3)
-     154 gr  bolt KE 17.003 J (eff 0.8689); bore friction both cams mu 0.05: 0.072 J (0.37 % of E)  mu 0.15: 0.217 J (1.11 % of E)  mu 0.3: 0.434 J (2.22 % of E)  over 8.40 ms (to the end of the run)
-     250 gr  bolt KE 18.233 J (eff 0.9318); bore friction both cams mu 0.05: 0.075 J (0.38 % of E)  mu 0.15: 0.225 J (1.15 % of E)  mu 0.3: 0.449 J (2.29 % of E)  over 8.90 ms (to the end of the run)
-     400 gr  bolt KE 18.795 J (eff 0.9605); bore friction both cams mu 0.05: 0.077 J (0.40 % of E)  mu 0.15: 0.232 J (1.19 % of E)  mu 0.3: 0.464 J (2.37 % of E)  over 12.23 ms (to the end of the run)
+     154 gr  bolt KE 17.010 J (eff 0.8693); bore friction both cams mu 0.05: 0.072 J (0.37 % of E)  mu 0.15: 0.217 J (1.11 % of E)  mu 0.3: 0.434 J (2.22 % of E)  over 8.40 ms (to the end of the run)
+     250 gr  bolt KE 18.237 J (eff 0.9321); bore friction both cams mu 0.05: 0.075 J (0.38 % of E)  mu 0.15: 0.225 J (1.15 % of E)  mu 0.3: 0.449 J (2.30 % of E)  over 8.91 ms (to the end of the run)
+     400 gr  bolt KE 18.797 J (eff 0.9606); bore friction both cams mu 0.05: 0.077 J (0.40 % of E)  mu 0.15: 0.232 J (1.19 % of E)  mu 0.3: 0.464 J (2.37 % of E)  over 12.23 ms (to the end of the run)
        0 gr  bolt KE  0.000 J (eff 0.0000); bore friction both cams mu 0.05: 0.033 J (0.17 % of E)  mu 0.15: 0.100 J (0.51 % of E)  mu 0.3: 0.200 J (1.02 % of E)  over 7.31 ms (to the end of the run; dry fire to brace)
 
 # 30 s
