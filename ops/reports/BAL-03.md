@@ -1,5 +1,5 @@
 # BAL-03 Time-domain shot model
-Branch `task/BAL-03`, 21 commits ahead of `origin/main`, 2026-12-01, WINDER, lane BAL. Rework 3, after audit BAL-03.2 (BAL-03.1 answered in rework 2, unchanged below where not restated).
+Branch `task/BAL-03`, 24 commits ahead of `origin/main`, 2026-12-01, WINDER, lane BAL. Rework 3, after audit BAL-03.2 (BAL-03.1 answered in rework 2, unchanged below where not restated).
 
 ## Result
 Plugin `px2_twin/sims/shot_dynamics/` (model, build, schema, sim, study, 11 tests) and `docs/ballistics/shot_dynamics.md`. A 2-DOF time-domain model: nock with the bolt, and the bow on draw_force's static family solved with the string bent at the nock; exact plan-view string length; elastic string and cable in series; RK4 in physical time; cable tension and pin / clamp loads from Newton–Euler on the cam and tip. All figures `simulated` on `assumed` inputs; every efficiency is an upper estimate (no limb modes, hysteresis 0, no bore friction in the dynamics: BAL-11).
@@ -73,4 +73,4 @@ Full suite: see Tests.
 - **BAL-01**: `virtual_mass` is unchanged; `referred_bow_mass_beta` in shot_dynamics uses the same bodies and items with β-derivatives.
 
 ## Tests
-Package: `python -m pytest -q -p no:cacheprovider px2_twin/sims/shot_dynamics/test_sim.py`: 11 passed on WINDER (two new: `test_bow_mass_referred_to_beta_has_no_jolt`, `test_release_snap_is_a_reported_peak`; no existing test, threshold or tolerance changed). Full suite: FULL_SUITE_RESULT.
+Package: `python -m pytest -q -p no:cacheprovider px2_twin/sims/shot_dynamics/test_sim.py`: 11 passed on WINDER (two new: `test_bow_mass_referred_to_beta_has_no_jolt`, `test_release_snap_is_a_reported_peak`; no existing test, threshold or tolerance changed). Full suite: `python -m pytest -q -p no:cacheprovider` on WINDER, 2026-12-01, at commit c66564e (code and doc final; the report commit after it changes nothing tested): **494 tests, 494 passed**, exit code 0, no F, E or s in the progress output; warnings only (starlette deprecation, scipy quad roundoff in draw_force section tests). The count is the progress marks (pyproject addopts -q plus -q drops the final count line). About 60 min under load (about 18 python processes on Winder; event logged). Run once, as lane.md now asks. Branch merges clean with origin/main (git merge-tree).
