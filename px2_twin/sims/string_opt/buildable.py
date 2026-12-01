@@ -288,6 +288,8 @@ def objective(e: dict, r: dict) -> float:
         return float(e["E_J"])
     if e["ok"] and e["flat"]:
         return -100.0 + 0.1 * float(r["pri_leave_brace_deg"])
+    if e.get("why") == "brace_floor":  # valid but under the brace floor: climbs toward tension
+        return -500.0 + float(e["minTp_N"])
     return -1.0e3
 
 
