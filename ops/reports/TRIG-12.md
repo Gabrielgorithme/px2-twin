@@ -1,9 +1,10 @@
 # TRIG-12 Trigger pull: settle the two models (legacy vs contact-constrained statics)
 
-- Branch `task/TRIG-12`, rework 2 after audit TRIG-12.2 (and TRIG-12.1). 2026-12-01, PC Winder.
+- Branch `task/TRIG-12`, rework 3 after audit TRIG-12.3 (and TRIG-12.1, TRIG-12.2), on Gabriel's one unpark
+  (request SUP-1796145630). 2026-12-01, PC Winder.
 - Commit identity: px2-winder@users.noreply.github.com only.
-- Details and every table: `docs/trigger_v3/pull_model.md`. Section 0b lists what this rework changed.
-- Earlier reports: `ops/reports/_archive/TRIG-12.submission1.md` and `TRIG-12.submission2.md`.
+- Details and every table: `docs/trigger_v3/pull_model.md`. Section 0c lists what this rework changed, 0b the previous one.
+- Earlier reports: `ops/reports/_archive/TRIG-12.submission1.md`, `TRIG-12.submission2.md`, `TRIG-12.submission3.md`.
 - All numbers are `simulated` unless labelled `CAD` or `assumed`. Every number is on the code as merged with main
   after TRIG-11 (exact nut-sear contact). Against the last submission, v3 pulls are 0.4-1.6 % lower; as-built pulls
   are unchanged. No verdict moved.
@@ -17,7 +18,40 @@ solved release motion and the string torque from the solved string contact.
 - R8 and the reported forces read the largest model while `seat_is_cad` is false, which is true on both presets today
   (CAD-arm model, 9.0831 mm). The break (hold test) uses the flat arm, as on main, until then (below).
 
-**Audit TRIG-12.2, by finding:**
+**Audit TRIG-12.3, by finding (this rework; scope as SUP-1796145630: nothing else changes).** No file under
+`px2_twin/` changed except one new test; the model, the break, R8 and the reported forces are as audited.
+
+- **F1, N_st-driven R9 rows restated on the basis they were computed on.** On v3 the reported N_st grows toward the
+  break (easing-off sense (+1,-1) from about 3.1° at mu 0.30) while legacy falls. `pull_model_runmax.py` now records
+  N_st frame by frame up to the break, with the review's B2 spine criterion (sear-trigger contact < 0.05 mm from a
+  convex corner, `sim.contact_corner_distances` on the sim's own corner geometry).
+
+  | load | mu | N_st latched: legacy / reported | pre-break frame max (deg; corner mm) | / latched | spine frames | largest per-pose ratio |
+  |---|---|---|---|---|---|---|
+  | 517 | 0.30 | 183.0 / 322.8 | **361.2** (4.297; 0.001) | 1.119 | 13 (2.875–4.297°) | 2.217 |
+  | 600 | 0.30 | 212.6 / 374.8 | **418.3** (4.281; 0.000) | 1.116 | 13 (2.875–4.281°) | 2.208 |
+
+  (all six runs in `pull_model.md` §4.2.)
+  - Spine rows (B2: 172 N on the spine, 517 N, mu 0.30): three readings printed, largest applied: direct 361.2 / 172
+    = 2.100, ratio of maxima 1.966, per-pose **2.217**. **Spine 3725 → 5546 MPa at 517 N, 4013 → 5962 MPa at
+    600 N** (was 4947 / 5328; the auditor's direct reading 5398 / 5815, mine is the larger).
+  - Worst-over-mu N_st rows on the pre-break frame maximum: 418.3 / 271.4 = **1.5411** at 600 N (latched-only 1.3810,
+    no longer applied). Tilt 3440 → **4270**, flat land 1363 → 1692 MPa, trigger blade bond 4.5 → 6.94 MPa, sear
+    tail 72 → 111, hook 44 → 67.8, 7075 under the trigger blade 37 → 57.0, tail dowel seat 15 → 23.1 MPa.
+  - **No verdict flips** (spine and tilt failed already; the rest keep margin, the closest is the sear tail at 111
+    against 251.5).
+  - `pull_model.md` §4.1, §4.2 and §8 corrected (§8 no longer says the latched ratio was used for N_st). The TRIG-02
+    line below is corrected. No request had carried the old spine figure (searched `ops/requests`, open and done), so
+    none needed amending.
+  - New test `test_r9_n_st_restatement_is_not_below_what_the_frames_carry`: every v3 N_st row's factor ≥ the frame
+    maximum over mu / the latched legacy maximum, and every spine row's ≥ the largest per-pose ratio on the spine.
+    With the submission-3 JSON it fails (factor 1.3810 < 1.5411; the old run-max JSON has no N_st frames at all).
+- **F2, run-maximum table.** §4.2 prints all six runs, including 600 N, mu 0.30 (creep legacy 949.2 (8.807), creep
+  now 979.0, pull legacy 920.7, envelope **983.8**), and a second table with the N_st run maxima: latched, frame
+  maximum, pose and source of the maximum, corner distance, spine frames, per-pose ratio. Both are printed by
+  `pull_model_r9.py` from the JSON.
+
+**Audit TRIG-12.2, by finding (previous rework, unchanged):**
 
 - **F1, R9 restatement: complete, and the headline corrected.** `pull_model_r9.py` now lists every figure on file for
   three designs:
@@ -103,7 +137,7 @@ TRIG-04 / CAD-05).
 | Finger radius, direction and source per model; band; R8 at the worst point | PASS | All models report at r 38 (preset, `assumed`) and are converted by arm. Band: s ±9 mm about the rearmost point of the CAD R 26 edge (`assumed`). Directions: normal to the edge and along -x; the smaller arm is taken | `pull_model_r8.json` keys `band`, `seat`, `edge_bottom` |
 | Band taken on the CAD edge from the snapshot, position labelled `assumed` | PASS | `trigger_finger.front_edge.segment` (arc c, R 26, p0, p1). The CAD has no pad feature | `pull_model_r8.py` |
 | Springs: rate, preload, line of action and source; R8 at x0 and x2 | PASS | Constant torques: trigger 150 N.mm (v3) / 30 N.mm (as-built), sear 15 N.mm; preset values, `assumed`. Spot-face equivalent: 18.0 / 3.6 N at an 8.33 mm arm. R8 at x0 / x1 / x2 at both loads | §5, §6 |
-| String arm settled from the CAD nut face; N_ns, N_st, R8, R9 and Hertz restated; energy test fails if the two disagree; row reads the settled model | PASS | Arm 9.0831 about the z 16 bore (CAD). Forces: envelope at every held pose and frame (§4.1). R9: every figure on file for three designs (§4.2). `test_work_balance_rejects_the_flat_string_arm` fails at +17 %. Row `latch_trigger_pull` reads 35.5 N (governing model), limits unchanged. Hertz row 1234.3 MPa (N_ns 800.0) | `pull_model_r9.py`, `pull_model_runmax.py`; test file |
+| String arm settled from the CAD nut face; N_ns, N_st, R8, R9 and Hertz restated; energy test fails if the two disagree; row reads the settled model | PASS | Arm 9.0831 about the z 16 bore (CAD). Forces: envelope at every held pose and frame (§4.1). R9: every figure on file for three designs (§4.2); N_ns on the latched ratio (exact), N_st on the frames it was computed on (pre-break frame max 418.3 N, spine per-pose 2.217 / 2.208), no verdict flip from N_st. `test_work_balance_rejects_the_flat_string_arm` fails at +17 %. Row `latch_trigger_pull` reads 35.5 N (governing model), limits unchanged. Hertz row 1234.3 MPa (N_ns 800.0) | `pull_model_r9.py`, `pull_model_runmax.py`; test file |
 
 ## Assumptions
 
@@ -165,8 +199,10 @@ string torque.
 - **TRIG-14 not run.** The low v3 seat and the floor stay for TRIG-14 / TRIG-04. `seat_is_cad` has never been true on a
   real run.
 - **R9 figures scaled, not recomputed.**
-  - The merged v3 rows use the latched ratio. For N_ns it is 1.0686 at every recorded pose of every run, so it is
-    exact.
+  - N_ns rows use the latched ratio, 1.0686 at every recorded pose of every run, so it is exact. N_st rows use the
+    run's frames (above), on the 1/8° output grid only; N_st growth toward the break was not checked on a finer grid.
+  - `handcalc_review.py` was not rerun (it needs the review's saved run set); its spine criterion was applied to this
+    branch's frames instead.
   - The tilted line contact is scaled by the square root.
   - The hand calcs stay with TRIG-02 / 03 / 09.
 - **String friction** (nut face, floor) is in no model.
@@ -216,7 +252,10 @@ string torque.
   - the trigger needs oil, and R8 fails at mu 0.15 on v3;
   - the spring specs (§5);
   - that a finger feature is required.
-- **TRIG-02.** The spine Hertz on the envelope forces is 4947 MPa at 517 N and 5328 MPa at 600 N.
+- **TRIG-02.** On the forces the twin now reports (pre-break frames on the spine, mu 0.30): spine Hertz **5546 MPa
+  at 517 N and 5962 MPa at 600 N** (R0.1, 5.4 mm), on N_st **361.2 / 418.3 N** (not the 172 N of review B2; the
+  per-pose ratio 2.217 / 2.208 is applied, which is the larger reading). Tail-dowel tilt 4270 MPa. Size any spine
+  radius on these loads: at fixed p0 the needed R scales with N. The earlier 4947 / 5328 MPa of submission 3 was low.
 - **VIS (record only, deferred under the 16:10 wrap-up).** Request VIS-1796138234. The frames' `N_ns_N` / `N_st_N` are
   the envelope, not the advancing-pull forces; the arrows should say so.
 - **API.**

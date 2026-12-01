@@ -22,7 +22,7 @@ repository root:
 - `python docs/trigger_v3/pull_model_r9.py`: force envelope and every R9 figure on file, restated. Output
   `pull_model_r9.json`. No solve (reads the two JSON above).
 - `python docs/trigger_v3/pull_model_levers.py`: design levers and sensitivities.
-- Tests: `python -m pytest -q px2_twin/sims/latch_contact/test_trig12.py` (14 tests).
+- Tests: `python -m pytest -q px2_twin/sims/latch_contact/test_trig12.py` (15 tests).
 - Every JSON writer uses LF (`newline="\n"`).
 
 ## 0c. What rework 3 changed (audit TRIG-12.3)
