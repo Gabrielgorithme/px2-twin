@@ -91,8 +91,10 @@ The wip note listed three fixes for the facet spikes; the supervisor chose befor
 | | fix | outcome |
 |---|---|---|
 | a | smooth the polygon normal near vertices | rejected by the supervisor (a patch TRIG-11 would throw away) |
-| b | finer export (QS × 8) in a new spec | measured earlier: reduces, does not remove (k = 8 vs 16 still 0.04° apart); needs paths outside the lane |
+| b | finer export (QS × 8) in a new spec | simulated earlier: reduces, does not remove (k = 8 vs 16 still 0.04° apart); needs paths outside the lane |
 | c | exact contact from the generator's features, sear–trigger only | built; results above |
+
+Correction 2026-12-01 (TRIG-18, audit TRIG-01.1 N2): row b is a simulated comparison of export resolutions (facet study, k = 8 against 16). It first carried the word reserved for physical tests; nothing in this report comes from a physical test.
 
 A minimum run-away width in the hold test was never an option (a tuned definition).
 
