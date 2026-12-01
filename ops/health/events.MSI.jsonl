@@ -56,3 +56,4 @@
 {"t": "2026-12-01T13:43:54+01:00", "pc": "MSI", "kind": "info", "text": "AUD-M2: MSI at ~93% CPU from other sessions; full pytest took ~19 min (402 passed)"}
 {"t": "2026-12-01T13:49:32+01:00", "pc": "MSI", "kind": "blocker", "text": "VIS-07 parked after 3 failed audits"}
 {"t": "2026-12-01T13:54:15+01:00", "pc": "MSI", "kind": "milestone", "text": "VIS-01 done: 3D viewer skeleton"}
+{"t": "2026-12-01T13:54:48+01:00", "pc": "MSI", "kind": "info", "text": "CAD-03 MSI: second SolidWorks hang today (Not Responding, 100% one core, >3 min) on a script that entered Sketch1 of PlateMidarmV2 (part open alone) and added a dimension / deleted relations in one call. Killed PID 19100, restarting. Nothing unsaved was lost (outline edit was not saved)."}
