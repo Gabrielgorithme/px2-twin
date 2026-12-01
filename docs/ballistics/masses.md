@@ -10,6 +10,8 @@ Date 2026-12-01. Lane BAL. Preset `frozen_2026_11_29` (20 × 5 mm limbs, E 35 GP
 
 Revised 2026-12-01 after audit BAL-01 #1: the 50 mm of limb at the tip is named for what it is (section 2 and the note under it), its sensitivity case now moves the clamp grip (section 4), the override rules are strict (section 6), and the derivative window is fixed in mm of draw (section 3). No nominal number changed. Renamed: item `limb_in_clamp_length` → `limb_tip_rigid_length`, `limb_clamped_mass_per_side` → `limb_tip_rigid_mass_per_side`, term and CSV column `limb_clamped` → `limb_tip_rigid`.
 
+Revised again 2026-12-01 after audit BAL-01 #2, override path only (section 6): a derived item is `measured` only if every input is, the preset width scaling and the snapshot free length included; an override in another unit, with an unknown key, or with a value that is not a usable number is refused. One sensitivity row added (tip clamps drawn for 25 mm limbs, section 4 and 7). No nominal number changed: the CSV and the resolved JSON regenerate byte for byte.
+
 **Provenance.** Nothing has been weighed. The CAD-01 masses are CAD volume × a material-database density, with the material the CAD assigns; the export itself labels them `assumed` (its `manifest.json → source.provenance`), so they stay `assumed` here. What the CAD adds is real geometry: part volumes, centres of mass and inertias of the parts as drawn. **Every mass below is `assumed`. The virtual masses are `simulated` (draw_force kinematics) on those assumed masses.**
 
 ## 1. What moves in the shot
@@ -107,11 +109,14 @@ Bow m_eq with each assumed input at the end of its band, others at the CAD-01 no
 | tip rest k −30 / +30 % | 14.40 / 14.42 | 74.08 / 74.19 | 160.45 / 160.73 | −0.1 / +0.1 % |
 | strings 4.0 / 6.9 g/m | 14.28 / 14.65 | 73.81 / 74.73 | 159.99 / 161.68 | −0.4 / +0.7 % |
 | limb section 94.6 (stadium) / 100 mm² (rectangle) | 14.37 / 14.57 | 73.93 / 74.94 | 160.15 / 162.32 | −0.3 / +1.1 % |
+| tip clamps 5 mm narrower, for the 20 mm limbs of the preset: tip −2.46 g per side, CoM kept | 14.04 | 72.18 | 156.24 | −2.7 % |
 | limb free up to the CAD clamp grip: 212 mm free, 20 mm rigid, axle offset (10, 7.76), draw_force rerun | 14.43 | 74.19 | 160.40 | −0.1 % |
 
 The grip case replaces the "limb in clamp 40 / 60 mm" row of the first version (−4.2 / +4.8 %). That row did not move the grip: it made the limb itself 10 mm shorter or longer past its end, and the CAD limb ends at 50.00 mm. It is withdrawn. Term by term at full draw, as modelled → with the CAD grip: limb_free 12.79 → 25.68 g, limb_tip_rigid 25.87 → 12.76 g, tip_rest 77.38 → 77.40 g, cam 41.62 → 41.66 g. The 30 mm of limb changes column and keeps its speed.
 
 Why these bands: ±10 % on the tip covers machining, the real bearing/bushing in the cam (not in the CAD), thread-locker and the screw lengths actually fitted. 7075 vs 6061: the North Star says 7075/6061 sandwich and the CAD assigns 6061 to the cam and clamps; which one is built is not recorded. The limb section depends on how the strip is ripped from stock (question G-03, open). The CoM and k bands are wider than the CAD warrants on purpose; they show these inputs barely matter.
+
+The clamp row (seen by AUD-W, audit #2): the CAD tip clamps are drawn for 25 mm limbs (limb z 30.00 to 55.00; each LimbClamp 8.506 g, z 27.88 to 62.50, 34.62 mm) and the preset limbs are 20 mm. The limb mass is scaled to 20 mm here; the 43.9 g tip rest is the 25 mm clamp as drawn. If both LimbClamps are shortened by the same 5 mm at constant section the tip loses 2 × 8.506 × 5 / 34.62 = 2.46 g per side (`assumed`, an upper bound: no 20 mm clamp exists in the CAD, and pin, screws and spacers are kept). That is −2.7 % on the bow virtual mass, inside the ±10 % tip band. The nominal stays on the CAD as drawn.
 
 With the CAD in, the band on the bow virtual mass is set by, in order: the tip assembly mass (±4.8 % for ±10 %), the 7075 case (+2.1 %), the limb density (−1.3 / +1.9 %) and the limb section (−0.3 / +1.1 %). About ±5 % in all, down from ±10 % with handoff estimates. Where the clamp grips the limb is not one of them (−0.1 %). One weighing of an A. Cam assembly settles the first two together.
 
@@ -132,7 +137,10 @@ A one-degree-of-freedom launch with the handoff masses (164 g, within 2 % of the
   - an unknown item name raises, so a typo cannot pass silently.
   - an override of a derived item takes effect: `cam_I_axle` (a measured cam inertia; the radius of gyration is reset to √(I/m)), `tip_rest_mass` (the tip total is reset to cam + rest), `limb_area`, `limb_free_mass_per_side`, `limb_tip_rigid_mass_per_side`. (The first version recomputed them and dropped the override without a word.)
   - overriding both members of a pair with values that disagree raises; so does a cam inertia below m·|c|².
-  - derived values keep the weakest label among their inputs.
+  - derived values keep the weakest label among **all** their inputs, including the ones that are not items of the mass file. Two of those exist and both are `assumed`: the width scaling of the section (25 mm stock section × 20/25, or the stadium / rectangle formula, from the DesignSpec) and the free length (CadSnapshot, draw_force's convention; the CAD limb is free for 212 mm, section 2). So `limb_area` and `limb_free_mass_per_side` stay `assumed` even with every mass-file input `measured`, and `limb_tip_rigid_mass_per_side` with them through the section. A measured section of the 20 mm strip is entered as `limb_area`; a weighed limb as `limb_free_mass_per_side` / `limb_tip_rigid_mass_per_side`. (Before audit #2 a measured 25 mm stock section made the 20 mm section and the free limb mass `measured`.)
+  - values are in the item's own unit (g, g/cm³, g/m, mm, mm², g·mm²; the bolt in g, not grains). Nothing is converted. A `unit` key is optional; if it differs from the item's unit the override raises. Any key other than `value`, `provenance`, `source`, `unit` raises. (Before audit #2 "300 gr" was stored as typed and computed as 300 g.)
+  - a value must be a finite number; masses, densities, lengths, areas and inertias must be > 0; a CoM keeps its two components. The `cad_*` records read from the export are not inputs and cannot be overridden.
+  - `cam_mass` and `tip_assembly_total` are separate inputs. A heavier cam entered alone leaves the total where it is, so the tip rest gets lighter by the same amount. Enter both, or enter `tip_rest_mass` (the total then follows).
 - The cheap weighings that settle most of the band: one A. Cam assembly (±5 %), one limb strip of known length, 1 m of string, the bolt.
 - **One chronograph reading** (bolt speed at a known bolt mass) does not calibrate these masses. It calibrates the efficiency of BAL-02/03, i.e. the losses in section 5, once the masses are weighed.
 
@@ -141,6 +149,8 @@ A one-degree-of-freedom launch with the handoff masses (164 g, within 2 % of the
 - Plan view only, like draw_force. The z offsets of the two string tracks (25.51 and 21.29) and of the stacked limbs (z 42.5 and 4.3) do not enter the kinetic energy of in-plane motion. Out-of-plane motion is not modelled.
 - Quasi-static shapes: the limb shape at each draw is the static elastica. Limb modes are BAL-03's.
 - The first solved point is 2.1 mm behind brace. There the bow m_eq is 0.49 g, almost all primary string.
+- The full-draw value is taken with a one-sided derivative on `limb_xy` rounded to 0.01 mm. AUD-W reran draw_force with the rounding switched off (scratch, audit #2): 160.63 g at every step and window, against 160.57 g here (0.04 % low, all in the free-limb term). If draw_force exposes unrounded limb shapes the window question goes away.
+- The tip clamps in the CAD are for 25 mm limbs, the preset limbs are 20 mm (section 4, clamp row: at most −2.46 g per side, −2.7 %). Request `CAD-1796091403`.
 - **String lengths disagree with the CAD.** The CAD Load string parts are 461 mm (primary, 3 260.6 mm³ / 7.069 mm²) and 579 mm (secondary, both cables); draw_force carries 2 × 186.5 = 373 mm and 2 × 165 = 330 mm. Probably loops, servings and wraps around posts that the CAD string bodies include and the draw_force lengths do not. Mass effect: at most +0.7 % on the bow m_eq (the 6.9 g/m case brackets it). The lengths themselves belong to the string lane; not chased here.
 - The cam bearing or bushing is not in the CAD (the cam bore runs on the 6X25 pin), and neither are thread-locker or the real screw lengths fitted.
 - The hand-set inputs live in `moving_masses_v1.json` in the sim folder and `overrides` is a function argument. Neither is linked to the twin's `CalibrationData` layer yet, so "one measurement updates everything" does not reach these masses until CORE makes that link (request filed).
