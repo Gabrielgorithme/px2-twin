@@ -512,7 +512,7 @@ STR-02's best points use limbs of 21 to 29.5 mm. A rip from the 25 mm strip can 
 
 ## 10. Hand force and carriage loads to the rear stop (STR-12)
 
-2026-12-01, WINDER. `carriage_statics` 1.0.0 → 1.1.0; `draw_force` unchanged (1.1.1). Every number is `simulated` unless marked. E `assumed` 30–40 GPa; μ `assumed` 0.1 / 0.2 / 0.3; grip radius `assumed` (point on the ArmSpacer, Gabriel 2026-12-01); hook kink y: 10.0 = CAD-11 branch read (`hooks.kink_construction`, not merged), 8.1 = inner face, lower bound.
+2026-12-01, WINDER. `carriage_statics` 1.0.0 → 1.1.0, then 1.2.0 in the rework (10.8); `draw_force` 1.2.0 → 1.3.0 in the rework (`hook_points` added, every other output unchanged). Every number is `simulated` unless marked. E `assumed` 30–40 GPa; μ `assumed` 0.1 / 0.2 / 0.3; grip radius `assumed` (point on the ArmSpacer, Gabriel 2026-12-01); hook kink y: 10.0 = CAD-11 branch read (`hooks.kink_construction`, not merged), 8.1 = inner face, lower bound.
 
 Reproduce:
 
@@ -527,7 +527,7 @@ Outputs: `docs/strings/carriage_rear_stop_metrics.json` (every case, convergence
 
 - Before: it stopped at rear pin −180.843 (string at full draw −183.643). The carriage travels to the rear stop −183.520, so the last **2.677 mm** were not solved.
 - Now: a second list, `overtravel_points`, from full-draw string x to the rear stop (rear pin `carriage.rear_stop_x_B`, string at rear pin + `hx` = −186.320). Same carriage/lever solve, same sample spacing (0.4876 mm on the frozen preset), last sample exactly at the rear stop. The force is draw_force's `overtravel_points`: string on the hook plates, bent at y 10.0. Its first entry, at the full-draw carriage position, therefore carries 578.8 N, not the 517.0 N of `points[-1]` (E 35). **The two lists are on different holders; do not join them.**
-- New scalars: `rear_stop`, `rear_stop_string_x_B`, `rear_stop_lever_deg`, `worst_*_overtravel_*`, `jam_overtravel`, `overtravel_strain_pct` / `_total_pct`, and `hand_peak_whole_travel_N` with `hand_peak_xR_B` and `hand_peak_list`.
+- New scalars: `rear_stop`, `rear_stop_string_x_B`, `rear_stop_lever_deg`, `worst_*_overtravel_*`, `jam_overtravel`, `overtravel_strain_pct` / `_total_pct`, and `hand_peak_whole_travel_N` with `hand_peak_xR_B` and `hand_peak_list`. In the first submission that peak was a max across two holders (`points` then `overtravel_points`) and read 114.0 N as-built where the cocking value is 127.1 N (audit STR-12.1 finding 1). Since the rework it is taken on the hooks only; see 10.8.
 - New check rows beside the old ones, with the same limits and rules: `carriage_flank_pressure_rear_stop`, `carriage_pin_bending_rear_stop`, `carriage_hand_force_rear_stop`, `carriage_no_jam_rear_stop`, `draw_strain_rear_stop`. No rear-stop row is emitted when there is no over-travel.
 - `draw_strain_rear_stop` is emitted by `carriage_statics`, not `draw_force`. In `draw_force` it would WARN on `cad_baseline` (1.258 % against the 1.2 % warn). The existing test `draw_force/test_sim.py::test_draw_force_cad_baseline` asserts that every draw_force row passes, and I may not edit it. The WARN shows on the scorecard either way. `draw_strain` (row, value, limits) is untouched.
 - `lever_full_draw_angle` (request STR-1796117553): the status was always set by `usable_angle_deg` 112, but the limit and margin columns showed `max_cad_angle_deg`. They now show 112, and the note gives the 135 and its margin. The value, the status rule and both preset values are unchanged. Frozen: 140.5 / 112 / −28.5 / WARN (was 140.5 / 135 / −5.5 / WARN).
@@ -536,10 +536,10 @@ Outputs: `docs/strings/carriage_rear_stop_metrics.json` (every case, convergence
 
 ### 10.2 Engine output (what the scorecard shows), E 35, μ 0.2
 
-| Preset (lever R / L, grip) | Hand, brace → full draw (`points`) | Hand peak, whole travel, at rear pin | Hand at the rear stop | String force at the rear stop | Lever at rear stop | Flank / pin bending, full draw → rear stop |
+| Preset (lever R / L, grip) | Hand, brace → full draw (`points`, row `carriage_hand_force`) | Hand peak, whole travel on the hooks, at rear pin (row `carriage_hand_force_hooks`, rework) | Hand at the rear stop | String force at the rear stop | Lever at rear stop | Flank / pin bending, full draw → rear stop |
 |---|---|---|---|---|---|---|
-| `frozen_2026_11_29` (85 / 126.75, 228.96) | 100.9 N | 100.9 N at −159.90 (on `points`) | 62.6 N | 611.3 N | 148.07° | 20.24 / 112.4 MPa |
-| `asbuilt_2026_12_01` (86.4 / 125.4, 216.77) | 114.0 N | 114.0 N at −161.85 (on `points`) | 84.8 N | 611.3 N | 139.69° | 20.18 / 112.1 MPa |
+| `frozen_2026_11_29` (85 / 126.75, 228.96) | 100.9 N | 112.4 N at −160.39 (`hook_points`) | 62.6 N | 611.3 N | 148.07° (past the CAD reach, 10.7) | 20.24 / 112.4 MPa |
+| `asbuilt_2026_12_01` (86.4 / 125.4, 216.77) | 114.0 N | 127.1 N at −161.85 (`hook_points`) | 84.8 N | 611.3 N | 139.69° | 20.18 / 112.1 MPa |
 
 **The hand force does not peak at the rear stop.** Over the last 2.677 mm the string force rises from 517 N (`points`), or 579 N on the hooks, to 611 N. Over the same travel the crank nears toggle (lever 140.5° → 148.1° frozen, 133.7° → 139.7° as-built), and the moment it needs falls faster than the string force rises. The hand-force peak is at rear pin −156 to −162 (string draw about 121 to 127 mm of 145.6), on a flat top: on the hook-held curve, within 1 % of the peak from rear pin −166.2 to −155.0 (as-built, μ 0.2) and −164.3 to −156.0 (frozen); 10.5.
 
@@ -562,7 +562,7 @@ Against the limits (as-built lever, ArmSpacer grip, worse face):
 - **150 N** (`LimitsSpec` fail): **exceeded at E 40 μ 0.3: 162.8 N** (155.6 N inner). Nothing else crosses it.
 - Every one of these peaks is mid-draw, not at the rear stop; there the hand force is 64 to 109 N.
 
-On the engine's `points` curve (CAD Load kink y 5.352) the same case gives 114.0 N. **The hook-held curve raises the hand-force peak by 11.5 % at E 35 μ 0.2** (127.1 / 114.0), at the same position: the 7 to 12 % that request SUP-1796099306 announced. The engine row `carriage_hand_force` (100.9 / 114.0 N) is low by that much. Moving `points` onto the hooks is a draw_force change that moves every full-draw result. It is not done here; see the report, "For the next lane".
+On the engine's `points` curve (CAD Load kink y 5.352) the same case gives 114.0 N. **The hook-held curve raises the hand-force peak by 11.5 % at E 35 μ 0.2** (127.1 / 114.0), at the same position: the 7 to 12 % that request SUP-1796099306 announced. The engine row `carriage_hand_force` (100.9 / 114.0 N) is low by that much. It is unchanged (it reads `points`, which must stay bit-identical). Since the rework the engine also carries the hook-held curve (`hook_points`) and the row `carriage_hand_force_hooks` (112.4 / 127.1 N), equal to this table's outer-face value; 10.8. Moving `points` themselves onto the hooks would move every full-draw result and is not done.
 
 Seat at CAD-11's notch bottom C(−2.656, 18.669) instead of the handoff C(−2.8, 19.5) (CAD-11 branch): the hand peak is 0.5 % lower (126.5 against 127.1 N, as-built, E 35, μ 0.2), and the rear-stop string x is −186.176 (hook 609.6 against 611.3 N). Every seat case is in the JSON under `carriage.<E>.<lever>|cad11_notch_bottom|mu<μ>`.
 
@@ -586,7 +586,8 @@ Frozen lever, handoff seat, μ 0.2, E 35. Draw step 0.5 / 0.25 / 0.125 mm togeth
 | | 0.5 / 300 | 0.25 / 600 | 0.125 / 1200 |
 |---|---|---|---|
 | Rear stop F, hand, N1, N2, C (engine and hook-held, outer) | 611.267857, 62.562503, 662.358406, −353.445085, 871.046102 | identical to 9 digits | identical to 9 digits |
-| Engine hand peak N (rear pin) | 100.9300 (−159.904) | 100.9300 (−159.939) | 100.9299 (−159.957) |
+| Engine `carriage_hand_force` N (`points`, brace → full draw) | 100.9300 | 100.9300 | 100.9299 |
+| Engine `hand_peak_whole_travel_N` since the rework (hooks) N (rear pin) | 112.4193 (−160.391) | 112.4213 (−160.183) | 112.4211 (−160.200) |
 | Hook-held hand peak N (rear pin) | 112.4193 (−160.391) | 112.4213 (−160.183) | 112.4211 (−160.200) |
 
 The rear-stop values are solved end points, not interpolations, so they do not move. The peak moves by 0.002 N and its position by at most 0.2 mm, within one sample, on a flat top. `hand_peak.within_1pct_xR_B` in the JSON gives the rear-pin range over which the hand force is within 1 % of its peak. Linearity: carriage forces scale exactly with F (test). Frictionless limit: C·|u_x| = F (test).
@@ -658,3 +659,35 @@ Alternatives at E 40, rear stop:
 - Friction at the hook kink: the side load is frictionless.
 - Today's CAD string (164.81 per half, STR-11). It raises every force, and the hand force with it, by about 3 % (audit STR-09.2 O1: 619.8 against 600.8 N at the rear stop).
 - The frozen lever past its CAD reach (148°, beyond the 140° cap). It is solved there because the linkage closes; the core row `lever_rear_stop_angle` FAILs it.
+
+### 10.8 Rework (audit STR-12.1 finding 1): the whole-travel hand peak on one holder
+
+The finding: the engine field `hand_peak_whole_travel_N` (with `hand_peak_xR_B`, `hand_peak_list`) was the max over `points` (string bent at the CAD Load kink, y 5.352) and `overtravel_points` (hooks, y 10.0). The two lists meet at rear pin −180.843 with a step of 517.0 → 578.8 N (E 35). On `asbuilt_2026_12_01` it read 114.0 N, under Gabriel's 120 N, where the cocking value (10.3) is 127.1 N, over it. A test pinned the low value. CORE was told to carry the field towards the viewer.
+
+What changed:
+- **draw_force 1.2.0 → 1.3.0.** New list `hook_points`: the whole draw with the string on the hooks, solved exactly at the string x of every entry of `points`. Same string lengths. Same holder as the over-travel (outer face of `plates_sliders.plate_y_band`, y 10.0). It is marched forward from the hook-held full-draw state, so its full-draw entry is the same state as `overtravel_points[0]`. New scalars: `hook_note`, `hook_kink_y_B`. The block runs after everything else in the solve and nothing reads it, so every other output is unchanged (bit identity below). When `solve_at_string_x` is given a `kink_y`, `points` are already on that holder and the list stays empty. Cost: one more sweep. A draw_force run goes from about 3 s to about 7 s on WINDER; the engine caches it.
+- **carriage_statics 1.1.0 → 1.2.0.**
+  - New lists and scalars: `hook_points` (on the same samples as `points`), `worst_hand_hook_N`, `hook_note`, `hook_kink_y_B`.
+  - The `hand_peak_*` fields are now taken over `hook_points` then `overtravel_points` only, and carry `hand_peak_kink_y_B` and `hand_peak_note`.
+  - If the hook-held draw is missing, the over-travel is needed but not solved, or the two lists are on different holders, the peak is `None` and its note says why. A max across holders is not a hand force anybody applies.
+- **New row `carriage_hand_force_hooks`**, "Max lever hand force, brace to rear stop, string on the hooks". Same limit (`hand_force_limit_N`) and rule as `carriage_hand_force`, which is unchanged. No row is emitted when the peak is `None`.
+
+Engine values, E 35, μ 0.2, simulated (grip and μ `assumed`):
+
+| Preset | `carriage_hand_force` (`points`, unchanged) | `carriage_hand_force_hooks` | Peak at rear pin | Hook force at full draw: `points` / hooks |
+|---|---|---|---|---|
+| `frozen_2026_11_29`, `frozen_cad_nut_z16`, `trigger_v3_candidate` | 100.9 N PASS | 112.4 N PASS | −160.39 | 517.0 / 578.8 N |
+| `asbuilt_2026_11_30` | 108.7 N PASS | 121.1 N PASS | −161.85 | 517.0 / 578.8 N |
+| `asbuilt_2026_12_01`, `..._gabriel_limits` | 114.0 N PASS | 127.1 N PASS (limit 150) | −161.85 | 517.0 / 578.8 N |
+| `cad_baseline` | 653.2 N FAIL | 737.3 N FAIL | −166.55 | 1053.5 / 1192.2 N |
+
+On every preset the peak is in `hook_points`, mid-draw, not at the rear stop. The new row is judged against `hand_force_limit_N` (150 N), the same limit as the row beside it. Gabriel's 120 N is the core row `hand_force_target`, which is CORE's and still reads `points` (114.04 N PASS on `asbuilt_2026_12_01_gabriel_limits`). On the hooks the same case gives 127.07 N, over 120. Request **CORE-1796132778** asks CORE to read the hook-held peak, and to take the cycle contract's cocking samples from `hook_points` + `overtravel_points`.
+
+How it was checked:
+- **Same solve as the study.** `hook_points` equals `DRAW_SIM.solve_at_string_x(..., kink_y=10.0).points` within 2.4e-9 N at all 288 string x (as-built). The engine's `hand_peak_whole_travel_N` equals the study's `hook_outer.hand_peak.hand_N` within 4.8e-13 N in all 36 study cases (E × lever × seat × μ). As-built: 127.0745 N; frozen: 112.4193 N.
+- **Conservation on the new curve.** The work of the hook force from the brace equals the limb energy rise within 0.3 mJ: frozen, 21.8948 J of work against 21.8950 J. On `points` the same check gives 0.4 mJ (19.7620 against 19.7624 J). On the hooks the limbs hold 2.13 J more at full draw (22.180 against 20.048 J total). That is the bend at y 10.0 against 5.352: same string, more deflection.
+- **Convergence** (10.5): 112.4193 / 112.4213 / 112.4211 N as the draw step and carriage spacing are halved twice. It moves in both directions, by 0.002 N; the position stays within one sample.
+- **Bit identity, against `origin/main` 829606e**, seven presets (`asbuilt_2026_12_01_gabriel_limits` added). The dump now includes draw_force's full output: 32 614 values per preset (33 064 on `cad_baseline`). Only the three display fields of `lever_full_draw_angle` (10.1) differ. draw_force adds `hook_points`, `hook_note` and `hook_kink_y_B`; carriage_statics adds the fields above; the only new row is `carriage_hand_force_hooks`, beside the five rear-stop rows. Log: `docs/strings/bit_identity_STR-12_rework.txt`.
+- **Tests.** `px2_twin/sims/draw_force/test_hook_points.py`, four tests: same x and holder, equal to the whole run on the hooks, work = energy, `points` untouched. In `carriage_statics/test_rear_stop.py`, the test that pinned `hand_peak_list == "points"` is replaced by `test_hand_peak_is_mid_draw_on_the_hooks` (frozen 112.42 N on `hook_points`, more than 1.08 × the `points` value). New: `test_hook_points_are_the_cocking_curve`, `test_no_peak_across_holders` and `test_asbuilt_hand_peak_on_the_hooks` (127.07 against 114.04 N).
+
+Not changed: `points`, `carriage_hand_force` and every row over the old range. Moving `points` onto the hooks would move the stored energy, the nut force and every full-draw result. That is STR-09's split and is not done here.

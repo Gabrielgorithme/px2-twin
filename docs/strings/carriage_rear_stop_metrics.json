@@ -24,6 +24,11 @@
        "status": "PASS",
        "value": 88.1
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 98.1
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -60,9 +65,10 @@
        "value": 134.0
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 88.08289060732307,
-     "hand_peak_xR_B": -161.0223701996493,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 98.1314640037972,
+     "hand_peak_xR_B": -161.50931238990174,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 665.1430849186054,
@@ -80,6 +86,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 98.1314640037972,
      "worst_hand_old_range_N": 88.08289060732307
     },
     "hook_inner": {
@@ -207,6 +214,11 @@
        "status": "PASS",
        "value": 97.4
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 108.4
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -243,9 +255,10 @@
        "value": 134.0
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 97.38171838733417,
-     "hand_peak_xR_B": -158.587659248387,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 108.43708962139469,
+     "hand_peak_xR_B": -159.07460143863946,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 750.313326492203,
@@ -263,6 +276,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 108.43708962139469,
      "worst_hand_old_range_N": 97.38171838733417
     },
     "hook_inner": {
@@ -390,6 +404,11 @@
        "status": "PASS",
        "value": 109.3
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 121.7
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -426,9 +445,10 @@
        "value": 134.0
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 109.28274869906711,
-     "hand_peak_xR_B": -157.6137748678821,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 121.66127829993809,
+     "hand_peak_xR_B": -158.10071705813456,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 840.2102639091606,
@@ -446,6 +466,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 121.66127829993809,
      "worst_hand_old_range_N": 109.28274869906711
     },
     "hook_inner": {
@@ -573,6 +594,11 @@
        "status": "PASS",
        "value": 89.0
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 99.2
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -609,9 +635,10 @@
        "value": 133.7
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 89.02126357593886,
-     "hand_peak_xR_B": -160.87837019964928,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 99.18276559526713,
+     "hand_peak_xR_B": -161.36531238990173,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 671.8838976339682,
@@ -629,6 +656,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 99.18276559526713,
      "worst_hand_old_range_N": 89.02126357593886
     },
     "hook_inner": {
@@ -756,6 +784,11 @@
        "status": "PASS",
        "value": 97.8
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 108.9
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -792,8 +825,9 @@
        "value": 133.7
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 97.75022969782172,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 108.92102827104003,
      "hand_peak_xR_B": -161.8522545801542,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -812,6 +846,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 108.92102827104003,
      "worst_hand_old_range_N": 97.75022969782172
     },
     "hook_inner": {
@@ -939,6 +974,11 @@
        "status": "PASS",
        "value": 109.7
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 122.1
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -975,8 +1015,9 @@
        "value": 133.7
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 109.65295106004523,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 122.07849746940116,
      "hand_peak_xR_B": -157.95671705813456,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -995,6 +1036,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 122.07849746940116,
      "worst_hand_old_range_N": 109.65295106004523
     },
     "hook_inner": {
@@ -1122,6 +1164,11 @@
        "status": "PASS",
        "value": 77.6
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 86.4
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -1158,8 +1205,9 @@
        "value": 140.9
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 77.6121214995751,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 86.4355157115254,
      "hand_peak_xR_B": -159.56154362889194,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -1178,6 +1226,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 86.4355157115254,
      "worst_hand_old_range_N": 77.6121214995751
     },
     "hook_inner": {
@@ -1313,6 +1362,11 @@
        "status": "PASS",
        "value": 85.1
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 94.8
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -1349,8 +1403,9 @@
        "value": 140.9
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 85.10462863490575,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 94.79006832964468,
      "hand_peak_xR_B": -160.0484858191444,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -1369,6 +1424,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 94.79006832964468,
      "worst_hand_old_range_N": 85.10462863490575
     },
     "hook_inner": {
@@ -1504,6 +1560,11 @@
        "status": "PASS",
        "value": 93.8
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 104.4
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -1540,8 +1601,9 @@
        "value": 140.9
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 93.83460346757077,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 104.41970833983547,
      "hand_peak_xR_B": -156.15294829712474,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -1560,6 +1622,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 104.41970833983547,
      "worst_hand_old_range_N": 93.83460346757077
     },
     "hook_inner": {
@@ -1695,6 +1758,11 @@
        "status": "PASS",
        "value": 78.4
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 87.4
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -1731,8 +1799,9 @@
        "value": 140.5
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 78.44562932904563,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 87.36378152487875,
      "hand_peak_xR_B": -159.41754362889193,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -1751,6 +1820,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 87.36378152487875,
      "worst_hand_old_range_N": 78.44562932904563
     },
     "hook_inner": {
@@ -1886,6 +1956,11 @@
        "status": "PASS",
        "value": 86.5
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 96.4
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -1922,9 +1997,10 @@
        "value": 140.5
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 86.51143882530354,
-     "hand_peak_xR_B": -159.90448581914438,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 96.35937318639148,
+     "hand_peak_xR_B": -160.39142800939683,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 746.6109444301054,
@@ -1942,6 +2018,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 96.35937318639148,
      "worst_hand_old_range_N": 86.51143882530354
     },
     "hook_inner": {
@@ -2077,6 +2154,11 @@
        "status": "PASS",
        "value": 94.8
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 105.6
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -2113,9 +2195,10 @@
        "value": 140.5
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 94.83005031761972,
-     "hand_peak_xR_B": -160.39142800939683,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 105.6442990019135,
+     "hand_peak_xR_B": -160.87837019964928,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 849.0564769620153,
@@ -2133,6 +2216,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 105.6442990019135,
      "worst_hand_old_range_N": 94.83005031761972
     },
     "hook_inner": {
@@ -2270,6 +2354,11 @@
        "status": "PASS",
        "value": 102.8
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 114.5
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -2306,9 +2395,10 @@
        "value": 134.0
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 102.76337237521034,
-     "hand_peak_xR_B": -161.0223701996493,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 114.48670800442976,
+     "hand_peak_xR_B": -161.50931238990174,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 776.0002657370507,
@@ -2326,6 +2416,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 114.48670800442976,
      "worst_hand_old_range_N": 102.76337237521034
     },
     "hook_inner": {
@@ -2453,6 +2544,11 @@
        "status": "PASS",
        "value": 113.6
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 126.5
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -2489,9 +2585,10 @@
        "value": 134.0
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 113.61200478522363,
-     "hand_peak_xR_B": -158.587659248387,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 126.50993789162743,
+     "hand_peak_xR_B": -159.07460143863946,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 875.3655475727451,
@@ -2509,6 +2606,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 126.50993789162743,
      "worst_hand_old_range_N": 113.61200478522363
     },
     "hook_inner": {
@@ -2636,6 +2734,11 @@
        "status": "PASS",
        "value": 127.5
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 141.9
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -2672,9 +2775,10 @@
        "value": 134.0
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 127.4965401489123,
-     "hand_peak_xR_B": -157.6137748678821,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 141.93815801659477,
+     "hand_peak_xR_B": -158.10071705813456,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 980.2453078923503,
@@ -2692,6 +2796,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 141.93815801659477,
      "worst_hand_old_range_N": 127.4965401489123
     },
     "hook_inner": {
@@ -2819,6 +2924,11 @@
        "status": "PASS",
        "value": 103.9
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 115.7
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -2855,9 +2965,10 @@
        "value": 133.7
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 103.85814083859545,
-     "hand_peak_xR_B": -160.87837019964928,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 115.71322652781132,
+     "hand_peak_xR_B": -161.36531238990173,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 783.8645472396237,
@@ -2875,6 +2986,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 115.71322652781132,
      "worst_hand_old_range_N": 103.85814083859545
     },
     "hook_inner": {
@@ -3002,6 +3114,11 @@
        "status": "PASS",
        "value": 114.0
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 127.1
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -3038,8 +3155,9 @@
        "value": 133.7
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 114.0419346474592,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 127.07453298287945,
      "hand_peak_xR_B": -161.8522545801542,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -3058,6 +3176,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 127.07453298287945,
      "worst_hand_old_range_N": 114.0419346474592
     },
     "hook_inner": {
@@ -3185,6 +3304,11 @@
        "status": "PASS",
        "value": 127.9
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 142.4
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -3221,8 +3345,9 @@
        "value": 133.7
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 127.92844290338672,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 142.4249137143017,
      "hand_peak_xR_B": -157.95671705813456,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -3241,6 +3366,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 142.4249137143017,
      "worst_hand_old_range_N": 127.92844290338672
     },
     "hook_inner": {
@@ -3368,6 +3494,11 @@
        "status": "PASS",
        "value": 90.5
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 100.8
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -3404,8 +3535,9 @@
        "value": 140.9
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 90.54747508283809,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 100.84143499677967,
      "hand_peak_xR_B": -159.56154362889194,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -3424,6 +3556,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 100.84143499677967,
      "worst_hand_old_range_N": 90.54747508283809
     },
     "hook_inner": {
@@ -3559,6 +3692,11 @@
        "status": "PASS",
        "value": 99.3
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 110.6
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -3595,8 +3733,9 @@
        "value": 140.9
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 99.28873340739051,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 110.58841305125213,
      "hand_peak_xR_B": -160.0484858191444,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -3615,6 +3754,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 110.58841305125213,
      "worst_hand_old_range_N": 99.28873340739051
     },
     "hook_inner": {
@@ -3750,6 +3890,11 @@
        "status": "PASS",
        "value": 109.5
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 121.8
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -3786,8 +3931,9 @@
        "value": 140.9
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 109.47370404549967,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 121.82299306314212,
      "hand_peak_xR_B": -156.15294829712474,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -3806,6 +3952,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 121.82299306314212,
      "worst_hand_old_range_N": 109.47370404549967
     },
     "hook_inner": {
@@ -3941,6 +4088,11 @@
        "status": "PASS",
        "value": 91.5
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 101.9
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -3977,8 +4129,9 @@
        "value": 140.5
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 91.51990088388706,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 101.92441177902522,
      "hand_peak_xR_B": -159.41754362889193,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -3997,6 +4150,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 101.92441177902522,
      "worst_hand_old_range_N": 91.51990088388706
     },
     "hook_inner": {
@@ -4132,6 +4286,11 @@
        "status": "PASS",
        "value": 100.9
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 112.4
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -4168,9 +4327,10 @@
        "value": 140.5
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 100.93001196285464,
-     "hand_peak_xR_B": -159.90448581914438,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 112.41926871745606,
+     "hand_peak_xR_B": -160.39142800939683,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 871.0461018351165,
@@ -4188,6 +4348,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 112.41926871745606,
      "worst_hand_old_range_N": 100.93001196285464
     },
     "hook_inner": {
@@ -4323,6 +4484,11 @@
        "status": "PASS",
        "value": 110.6
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 123.3
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -4359,9 +4525,10 @@
        "value": 140.5
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 110.6350587038901,
-     "hand_peak_xR_B": -160.39142800939683,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 123.25168216889817,
+     "hand_peak_xR_B": -160.87837019964928,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 990.5658897890106,
@@ -4379,6 +4546,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 123.25168216889817,
      "worst_hand_old_range_N": 110.6350587038901
     },
     "hook_inner": {
@@ -4516,6 +4684,11 @@
        "status": "PASS",
        "value": 117.4
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 130.8
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -4552,9 +4725,10 @@
        "value": 134.0
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 117.44385414309764,
-     "hand_peak_xR_B": -161.0223701996493,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 130.84195200506258,
+     "hand_peak_xR_B": -161.50931238990174,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 886.8574465557429,
@@ -4572,6 +4746,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 130.84195200506258,
      "worst_hand_old_range_N": 117.44385414309764
     },
     "hook_inner": {
@@ -4699,6 +4874,11 @@
        "status": "PASS",
        "value": 129.8
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 144.6
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -4735,9 +4915,10 @@
        "value": 134.0
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 129.84229118311322,
-     "hand_peak_xR_B": -158.587659248387,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 144.5827861618602,
+     "hand_peak_xR_B": -159.07460143863946,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 1000.417768653566,
@@ -4755,6 +4936,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 144.5827861618602,
      "worst_hand_old_range_N": 129.84229118311322
     },
     "hook_inner": {
@@ -4882,6 +5064,11 @@
        "status": "PASS",
        "value": 145.7
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "FAIL",
+       "value": 162.2
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -4918,9 +5105,10 @@
        "value": 134.0
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 145.71033159875736,
-     "hand_peak_xR_B": -157.61377486788209,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 162.21503773325153,
+     "hand_peak_xR_B": -158.10071705813453,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 1120.2803518758521,
@@ -4938,6 +5126,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 162.21503773325153,
      "worst_hand_old_range_N": 145.71033159875736
     },
     "hook_inner": {
@@ -5065,6 +5254,11 @@
        "status": "PASS",
        "value": 118.7
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 132.2
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -5101,9 +5295,10 @@
        "value": 133.7
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 118.695018101252,
-     "hand_peak_xR_B": -160.87837019964928,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 132.2436874603558,
+     "hand_peak_xR_B": -161.36531238990173,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 895.8451968452903,
@@ -5121,6 +5316,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 132.2436874603558,
      "worst_hand_old_range_N": 118.695018101252
     },
     "hook_inner": {
@@ -5248,6 +5444,11 @@
        "status": "PASS",
        "value": 130.3
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 145.2
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -5284,8 +5485,9 @@
        "value": 133.7
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 130.33363959709664,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 145.22803769471827,
      "hand_peak_xR_B": -161.85225458015418,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -5304,6 +5506,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 145.22803769471827,
      "worst_hand_old_range_N": 130.33363959709664
     },
     "hook_inner": {
@@ -5431,6 +5634,11 @@
        "status": "PASS",
        "value": 146.2
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "FAIL",
+       "value": 162.8
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -5467,8 +5675,9 @@
        "value": 133.7
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 146.20393474672824,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 162.77132995920235,
      "hand_peak_xR_B": -157.95671705813453,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -5487,6 +5696,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 162.77132995920235,
      "worst_hand_old_range_N": 146.20393474672824
     },
     "hook_inner": {
@@ -5614,6 +5824,11 @@
        "status": "PASS",
        "value": 103.5
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 115.2
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -5650,8 +5865,9 @@
        "value": 140.9
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 103.48282866610113,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 115.24735428203444,
      "hand_peak_xR_B": -159.5615436288919,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -5670,6 +5886,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 115.24735428203444,
      "worst_hand_old_range_N": 103.48282866610113
     },
     "hook_inner": {
@@ -5805,6 +6022,11 @@
        "status": "PASS",
        "value": 113.5
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 126.4
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -5841,8 +6063,9 @@
        "value": 140.9
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 113.47283817987503,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 126.38675777285938,
      "hand_peak_xR_B": -160.04848581914436,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -5861,6 +6084,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 126.38675777285938,
      "worst_hand_old_range_N": 113.47283817987503
     },
     "hook_inner": {
@@ -5996,6 +6220,11 @@
        "status": "PASS",
        "value": 125.1
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 139.2
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -6032,8 +6261,9 @@
        "value": 140.9
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 125.1128046234287,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 139.2262777864486,
      "hand_peak_xR_B": -156.1529482971247,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.176 (rear pin -183.520 + hx -2.656), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -6052,6 +6282,7 @@
       "string_x_B": -186.17600000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 139.2262777864486,
      "worst_hand_old_range_N": 125.1128046234287
     },
     "hook_inner": {
@@ -6187,6 +6418,11 @@
        "status": "PASS",
        "value": 104.6
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 116.5
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -6223,8 +6459,9 @@
        "value": 140.5
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 104.5941724387285,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 116.4850420331722,
      "hand_peak_xR_B": -159.4175436288919,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
@@ -6243,6 +6480,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 116.4850420331722,
      "worst_hand_old_range_N": 104.5941724387285
     },
     "hook_inner": {
@@ -6378,6 +6616,11 @@
        "status": "PASS",
        "value": 115.3
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 128.5
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -6414,9 +6657,10 @@
        "value": 140.5
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 115.3485851004054,
-     "hand_peak_xR_B": -159.90448581914436,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 128.47916424852113,
+     "hand_peak_xR_B": -160.3914280093968,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 995.4812592401397,
@@ -6434,6 +6678,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 128.47916424852113,
      "worst_hand_old_range_N": 115.3485851004054
     },
     "hook_inner": {
@@ -6569,6 +6814,11 @@
        "status": "PASS",
        "value": 126.4
       },
+      "carriage_hand_force_hooks": {
+       "limit": 150.0,
+       "status": "PASS",
+       "value": 140.9
+      },
       "carriage_hand_force_rear_stop": {
        "limit": 150.0,
        "status": "PASS",
@@ -6605,9 +6855,10 @@
        "value": 140.5
       }
      },
-     "hand_peak_list": "points",
-     "hand_peak_whole_travel_N": 126.44006709016037,
-     "hand_peak_xR_B": -160.3914280093968,
+     "hand_peak_kink_y_B": 10.0,
+     "hand_peak_list": "hook_points",
+     "hand_peak_whole_travel_N": 140.85906533588366,
+     "hand_peak_xR_B": -160.87837019964928,
      "overtravel_note": "full draw string x -183.643 to the rear stop -186.320 (rear pin -183.520 + hx -2.800), 7 samples at 0.4869 mm, on draw_force overtravel_points: string on the hooks, bent at y 10.0; not the `points` curve",
      "rear_stop": {
       "C_N": 1132.0753026160198,
@@ -6625,6 +6876,7 @@
       "string_x_B": -186.32000000000002,
       "xR_B": -183.52
      },
+     "worst_hand_hook_N": 140.85906533588366,
      "worst_hand_old_range_N": 126.44006709016037
     },
     "hook_inner": {
@@ -6746,8 +6998,8 @@
  },
  "convergence": {
   "draw_step_0.125|samples_1200": {
-   "engine_hand_peak_N": 100.92987270669005,
-   "engine_hand_peak_xR_B": -159.95687576288296,
+   "engine_hand_peak_N": 112.42106263011169,
+   "engine_hand_peak_xR_B": -160.1997376726169,
    "engine_rear_stop": {
     "C_N": 871.0461018252909,
     "F_N": 611.2678572326687,
@@ -6795,8 +7047,8 @@
    }
   },
   "draw_step_0.25|samples_600": {
-   "engine_hand_peak_N": 100.9300370960306,
-   "engine_hand_peak_xR_B": -159.93944160241793,
+   "engine_hand_peak_N": 112.42129210022236,
+   "engine_hand_peak_xR_B": -160.18250623494794,
    "engine_rear_stop": {
     "C_N": 871.0461018351195,
     "F_N": 611.2678572395661,
@@ -6844,8 +7096,8 @@
    }
   },
   "draw_step_0.5|samples_300": {
-   "engine_hand_peak_N": 100.93001196285464,
-   "engine_hand_peak_xR_B": -159.90448581914438,
+   "engine_hand_peak_N": 112.41926871745606,
+   "engine_hand_peak_xR_B": -160.39142800939683,
    "engine_rear_stop": {
     "C_N": 871.0461018351165,
     "F_N": 611.2678572395639,
