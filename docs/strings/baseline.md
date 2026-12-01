@@ -575,9 +575,14 @@ Seat at CAD-11's notch bottom C(−2.656, 18.669) instead of the handoff C(−2.
 | as-built | 30 / 35 / 40 | 0.2 | 523.9 / 611.3 / 698.6 | 762.3 / 889.3 / 1016.4 | 566.0 / 660.3 / 754.6 ; −226.2 / −263.9 / −301.6 | 17.3 / 20.2 / 23.1 | 96.1 / 112.1 / 128.1 | no |
 | as-built | 40 | 0.3 | 698.6 | 1143.5 | 796.5 ; −286.8 | 24.3 | 135.2 | no |
 
-The flank and pin maxima are over the whole draw on the hooks, and they occur at the rear stop. The worst case (as-built, E 40, μ 0.3) is 24.3 MPa against the 30 MPa target and 135.2 MPa against 500.
+The flank and pin values in this table are carriage_statics' **concept rows** (pin bending with the calibrated constant a = 1.8, flank as mean pressure). Over the whole draw on the hooks they peak at the rear stop. They are not the twin's best pin and flank model: see 10.9, where the merged `slider_beam` (Winkler dowel) gives 1.4 to 2.0 × the pin bending and turns its flank row from PASS to WARN at the rear stop.
 
-**Checks that pass at full draw and fail at the rear stop: none.** This holds on the six presets (engine rows) and in every case of 10.3/10.4 (hook-held study), for flank, pin bending, jam and the 150 N hand limit judged at the rear stop. The only status change at the rear stop is `cad_baseline`: `draw_strain` PASS 1.190 % → `draw_strain_rear_stop` WARN 1.258 %. Frozen: 1.000 % → 1.060 % bending (1.071 % with membrane), PASS. Both are over Gabriel's 0.77 %; that is STR-05/STR-03's question, not a check row here. Hook force above 600 N at the rear stop is STR-09's finding (611.3 N at E 35). Gabriel (2026-12-01) said hooks, pins and sliders are resized above 600 N if needed. The pin bending (112–135 MPa) and flank (20–24 MPa) above say the pins and sliders do not need it at these loads.
+**Checks that pass at full draw and do not pass at the rear stop** (none goes to FAIL):
+- `slider_beam` `beam_flank_peak` (target 30, limit 60 MPa), on the shipped presets, scorecard input (`points`) → rear stop (`overtravel_points`), PASS → WARN in six cases: **as-built E 35 μ 0.2 (nominal) 28.91 → 33.11**, as-built E 30 μ 0.3 27.78 → 30.44, as-built E 35 μ 0.1 26.98 → 30.87; **frozen E 35 μ 0.2 (nominal) 27.44 → 31.36**, frozen E 35 μ 0.3 29.44 → 33.49, frozen E 40 μ 0.1 29.26 → 33.64. At the rear stop it WARNs in 12 of 18 lever × E × μ cases. Table and point-by-point values in 10.9.
+- `cad_baseline`: `draw_strain` PASS 1.190 % → `draw_strain_rear_stop` WARN 1.258 %.
+- carriage_statics' own rows (flank, pin bending, jam, 150 N hand) and `beam_dowel_bending`: no status change in any preset or study case.
+
+Frozen strain: 1.000 % → 1.060 % bending (1.071 % with membrane), PASS. Both are over Gabriel's 0.77 %; that is STR-05/STR-03's question. Hook force above 600 N at the rear stop is STR-09's finding (611.3 N at E 35). Gabriel (2026-12-01) said hooks, pins and sliders are resized above 600 N if needed. **This task draws no conclusion on whether the pins and sliders need it.** The flank WARN of `slider_beam` says the sliders are past their target at the rear stop at nominal E and μ. The rear pin's bending from the midarm pull along x is not modelled anywhere in the twin (audit STR-12.2 O1; the auditor's `assumed` hand estimate is 575 to 1169 MPa at the rear stop, as-built, nominal, against 500): request SUP-1796142351.
 
 ### 10.5 Convergence
 
@@ -622,6 +627,8 @@ So the load enters the plate as an out-of-plane edge load at the notch, carried 
 
 Spans bracketed by CAD-11: 1.669 (body top), 2.5 (handoff seat), 2.89 (spacer lower edge), 5.64 (spacer corner).
 
+Audit CAD-11.1 F2 (read from the STEP by the auditor) puts the SliderSpacer lower edge at 2.728 above the notch bottom, not 2.89, and its corner at 5.56, not 5.64 (audit STR-12.2 O2). σ does not depend on L; the deflection at the corner becomes 0.081 mm instead of 0.083. Nothing concluded below changes. The spans here stay CAD-11's until its rework merges.
+
 | E, position | P per plate N | σ k = 2 / k = 1 MPa, t 1.9 | δ at L 5.64, 6061, k = 1 |
 |---|---|---|---|
 | 35, full draw | 250.9 | 208.5 / 417.0 | 0.068 mm |
@@ -658,6 +665,7 @@ Alternatives at E 40, rear stop:
 - Carriage tilt: carriage_statics solves the carriage at tilt 0.
 - Friction at the hook kink: the side load is frictionless.
 - Today's CAD string (164.81 per half, STR-11). It raises every force, and the hand force with it, by about 3 % (audit STR-09.2 O1: 619.8 against 600.8 N at the rear stop).
+- The rear pin's bending from the midarm pull along x (audit STR-12.2 O1): in no model of the twin; request SUP-1796142351.
 - The frozen lever past its CAD reach (148°, beyond the 140° cap). It is solved there because the linkage closes; the core row `lever_rear_stop_angle` FAILs it.
 
 ### 10.8 Rework (audit STR-12.1 finding 1): the whole-travel hand peak on one holder
@@ -692,3 +700,46 @@ How it was checked:
 - **Tests.** `px2_twin/sims/draw_force/test_hook_points.py`, four tests: same x and holder, equal to the whole run on the hooks, work = energy, `points` untouched. In `carriage_statics/test_rear_stop.py`, the test that pinned `hand_peak_list == "points"` is replaced by `test_hand_peak_is_mid_draw_on_the_hooks` (frozen 112.42 N on `hook_points`, more than 1.08 × the `points` value). New: `test_hook_points_are_the_cocking_curve`, `test_no_peak_across_holders`, `test_partial_hook_draw_is_not_used` and `test_asbuilt_hand_peak_on_the_hooks` (127.07 against 114.04 N).
 
 Not changed: `points`, `carriage_hand_force` and every row over the old range. Moving `points` onto the hooks would move the stored energy, the nut force and every full-draw result. That is STR-09's split and is not done here.
+
+### 10.9 Rework 2 (audit STR-12.2 finding 1): the twin's pin and flank model at the rear stop
+
+The finding: 10.4 and the report concluded "no status change except `cad_baseline`" and "pins and sliders within limits" from carriage_statics' concept rows only. The twin's Winkler model, `slider_beam` (TRIG, merged), reads only one point of `carriage_statics.points`, so it never saw the rear stop.
+
+What I did: `rear_stop_study` now runs the **unedited** `slider_beam` with its input list replaced (the carriage_statics output with `points` swapped by `model_copy`), on the two shipped presets with their own plates_sliders, lever and grip, E 30 / 35 / 40, μ 0.1 / 0.2 / 0.3. JSON key `slider_beam_presets.<preset>.E<E>|mu<μ>`. Lists:
+- `points`: what the scorecard runs today (CAD Load kink y 5.352, brace → full draw);
+- `overtravel_points`: full draw → rear stop on the hooks. slider_beam takes the largest |N| of it, which is the rear stop;
+- `hook_points` + `overtravel_points`: the whole cocking path on the hooks. Same result as the line above in every case;
+- point by point: slider_beam called on each point alone, max of flank and of dowel bending over the list, and where (`path_max_points`, `path_max_hooks`).
+
+The study's lever-only cases (frozen build with the as-built lever) also carry slider_beam, under `carriage.<E>.<lever>|handoff|mu<μ>.engine.slider_beam` and `.hook_outer|hook_inner.slider_beam`. They differ from the as-built preset because the preset also changes `mid_bore_inner_y_mm` (3.2 → 4.5) and `t_midarm_mm` (3.0 → 2.5). The table is from the presets.
+
+`beam_flank_peak` MPa (target 30 → WARN, limit 60 → FAIL) / `beam_dowel_bending` MPa (limit 500). P / W = PASS / WARN. Simulated; E and μ `assumed`. **Bold W**: PASS on `points`, WARN at the rear stop.
+
+| Preset | E | μ | Scorecard (`points`) | Rear stop | Point by point on `points`: flank @ rear pin / dowel @ rear pin | Point by point on the hooks: flank @ / dowel @ | Concept rows, full draw → rear stop: flank / pin |
+|---|---|---|---|---|---|---|---|
+| as-built | 30 | 0.1 | 23.13 P / 144.7 | 26.46 P / 154.1 | 23.99 @ −172.08 / 148.9 @ −175.97 | 26.79 P @ −172.08 / 166.5 @ −175.97 | 13.87 → 16.42 / 77.1 → 91.2 |
+| as-built | 30 | 0.2 | 24.78 P / 160.7 | 28.38 P / 171.8 | 26.81 @ −173.05 / 164.4 @ −176.46 | 29.95 P @ −173.05 / 183.8 @ −176.46 | 14.60 → 17.29 / 81.1 → 96.1 |
+| as-built | 30 | 0.3 | 27.78 P / 177.5 | **30.44 W** / 190.6 | 29.75 @ −173.54 / 180.6 @ −176.95 | 33.24 W @ −174.03 / 201.9 @ −177.43 | 15.39 → 18.25 / 85.5 → 101.4 |
+| as-built | 35 | 0.1 | 26.98 P / 168.8 | **30.87 W** / 179.7 | 27.99 @ −172.08 / 173.7 @ −175.97 | 31.25 W @ −172.08 / 194.2 @ −175.97 | 16.18 → 19.15 / 89.9 → 106.4 |
+| as-built | **35** | **0.2** | 28.91 P / 187.5 | **33.11 W** / 200.4 | 31.28 W @ −173.05 / 191.7 @ −176.46 | 34.94 W @ −173.05 / 214.4 @ −176.46 | 17.03 → 20.18 / 94.6 → 112.1 |
+| as-built | 35 | 0.3 | 32.41 W / 207.1 | 35.51 W / 222.3 | 34.71 @ −173.54 / 210.7 @ −176.95 | 38.78 W @ −174.03 / 235.6 @ −177.43 | 17.96 → 21.30 / 99.8 → 118.3 |
+| as-built | 40 | 0.1 | 30.83 W / 192.9 | 35.28 W / 205.4 | 31.98 @ −172.08 / 198.5 @ −175.97 | 35.72 W @ −172.08 / 221.9 @ −175.97 | 18.50 → 21.89 / 102.8 → 121.6 |
+| as-built | 40 | 0.2 | 33.04 W / 214.3 | 37.84 W / 229.1 | 35.75 @ −173.05 / 219.1 @ −176.46 | 39.93 W @ −173.05 / 245.0 @ −176.46 | 19.46 → 23.06 / 108.1 → 128.1 |
+| as-built | 40 | 0.3 | 37.04 W / 236.7 | 40.59 W / 254.1 | 39.67 @ −173.54 / 240.8 @ −176.95 | 44.32 W @ −174.03 / 269.2 @ −177.43 | 20.52 → 24.34 / 114.0 → 135.2 |
+| frozen | 30 | 0.1 | 21.94 P / 117.5 | 25.23 P / 119.8 | 21.94 @ −180.84 / 126.3 @ −173.54 | 25.23 P @ −183.52 / 141.0 @ −173.54 | 13.89 → 16.44 / 77.2 → 91.3 |
+| frozen | 30 | 0.2 | 23.52 P / 131.0 | 26.88 P / 134.0 | 23.52 @ −180.84 / 139.6 @ −174.03 | 26.88 P @ −183.52 / 156.0 @ −174.03 | 14.64 → 17.35 / 81.3 → 96.4 |
+| frozen | 30 | 0.3 | 25.23 P / 145.4 | 28.71 P / 149.3 | 26.07 @ −171.10 / 153.6 @ −174.51 | 29.11 P @ −171.10 / 171.7 @ −175.00 | 15.46 → 18.35 / 85.9 → 101.9 |
+| frozen | 35 | 0.1 | 25.60 P / 137.1 | 29.44 P / 139.7 | 25.60 @ −180.84 / 147.3 @ −173.54 | 29.44 P @ −183.52 / 164.6 @ −173.54 | 16.20 → 19.18 / 90.0 → 106.6 |
+| frozen | **35** | **0.2** | 27.44 P / 152.9 | **31.36 W** / 156.3 | 27.44 @ −180.84 / 162.9 @ −174.03 | 31.36 W @ −183.52 / 182.0 @ −174.03 | 17.08 → 20.24 / 94.9 → 112.4 |
+| frozen | 35 | 0.3 | 29.44 P / 169.7 | **33.49 W** / 174.2 | 30.42 W @ −171.10 / 179.2 @ −174.51 | 33.96 W @ −171.10 / 200.3 @ −175.00 | 18.03 → 21.40 / 100.2 → 118.9 |
+| frozen | 40 | 0.1 | 29.26 P / 156.7 | **33.64 W** / 159.7 | 29.26 @ −180.84 / 168.3 @ −173.54 | 33.64 W @ −183.52 / 188.1 @ −173.54 | 18.52 → 21.92 / 102.9 → 121.8 |
+| frozen | 40 | 0.2 | 31.37 W / 174.7 | 35.84 W / 178.7 | 31.37 @ −180.84 / 186.1 @ −174.03 | 35.84 W @ −183.52 / 207.9 @ −174.03 | 19.52 → 23.13 / 108.4 → 128.5 |
+| frozen | 40 | 0.3 | 33.64 W / 193.9 | 38.28 W / 199.1 | 34.76 @ −171.10 / 204.8 @ −174.51 | 38.81 W @ −171.10 / 228.9 @ −175.00 | 20.61 → 24.46 / 114.5 → 135.9 |
+
+What it says:
+- **Six PASS → WARN at the rear stop**, both shipped presets at the nominal E 35 μ 0.2 among them. 12 of 18 cases WARN at the rear stop. None reaches the 60 MPa FAIL; the worst is 40.59 MPa at the rear stop and 44.32 MPa point by point on the hooks (as-built, E 40, μ 0.3).
+- `beam_dowel_bending` passes everywhere (max 269.2 MPa against 500), at 1.4 to 2.0 × the concept row. It does not include the pull along x on the rear pin (O1), so it is not a pin verdict.
+- **slider_beam's point choice under-reports its own peak.** It evaluates only the point with the largest |N1|, |N2|. Called point by point, its flank peak on the as-built preset is late in the draw (rear pin −172 to −174), not at full draw or the rear stop, and higher: E 35 μ 0.2, 28.91 PASS as the scorecard shows it, 31.28 WARN point by point on `points`, 34.94 WARN point by point on the hooks. The dowel bending peak is at rear pin −174 to −177 on both presets. slider_beam is TRIG's and is not edited: requests **TRIG-1796142341** (evaluate over the cocking path, or add rear-stop rows) and **TRIG-1796143254** (the point choice).
+- The study reproduces the auditor's figures to the printed digit: as-built 28.91 → 33.11 / 187.5 → 200.4, frozen 27.44 → 31.36 / 152.9 → 156.3, worst 40.59 / 254.1.
+- Test: `test_slider_beam_flank_warns_at_the_rear_stop` (frozen, E 35, μ 0.2: PASS on `points`, WARN 31.36 on `overtravel_points`, same value on the whole hook path).
+- No row is added for this: slider_beam is TRIG's (lane paths), and a rear-stop slider_beam row belongs beside its existing rows.

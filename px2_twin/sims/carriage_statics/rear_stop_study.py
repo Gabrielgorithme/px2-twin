@@ -18,6 +18,9 @@ What it solves (all `simulated` unless labelled):
 - The engine next to it (carriage_statics on the engine draw_force): `points` to full draw at the CAD Load kink
   (the old rows, unchanged), and since the STR-12 rework `hook_points` + `overtravel_points` on the outer face,
   whose whole-travel hand peak must equal this study's hook_outer peak (it is the same solve).
+- The merged, unedited slider_beam (TRIG, Winkler dowel) on engine `points`, on the engine over-travel and on the
+  hook-held curve to full draw and to the rear stop, and on the shipped presets point by point (audit STR-12.2
+  finding 1).
 - Convergence: draw step and carriage spacing halved twice.
 """
 
@@ -37,6 +40,7 @@ from px2_twin.core.schema import CadSnapshot, DesignSpec
 from px2_twin.sims.carriage_statics.sim import SIM as CAR_SIM
 from px2_twin.sims.carriage_statics.sim import _carriage_point, overtravel_string_xs
 from px2_twin.sims.draw_force.sim import SIM as DRAW_SIM
+from px2_twin.sims.slider_beam.sim import SIM as BEAM_SIM
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT_DIR = ROOT / "docs" / "strings"
@@ -156,6 +160,67 @@ def summarise(cps: list, design: DesignSpec, x_full: float) -> dict:
     )
 
 
+def beam_on(cad: CadSnapshot, design: DesignSpec, cout, pts: list) -> dict | None:
+    """The merged, unedited slider_beam (TRIG) fed `pts` as carriage_statics' `points`. slider_beam takes the
+    point with the largest |N1|, |N2| of the list it is given; nothing else of its input changes. Audit STR-12.2
+    finding 1: its rows at the rear stop, next to its rows on the engine `points` (what the scorecard shows)."""
+    if not pts:
+        return None
+    out, chk = BEAM_SIM.run(design, cad, {"carriage_statics": cout.model_copy(update={"points": list(pts)})})
+    rows = {c.id: dict(value=c.value, limit=c.limit, status=c.status) for c in chk}
+    return dict(evaluated_draw_mm=out.evaluated_draw_mm, evaluated_F_N=out.evaluated_F_N,
+                evaluated_C_N=out.evaluated_C_N, evaluated_N1_N=out.evaluated_N1_N,
+                evaluated_N2_N=out.evaluated_N2_N, worst_flank_peak_MPa=out.worst_flank_peak_MPa,
+                worst_bore_peak_MPa=out.worst_bore_peak_MPa, worst_bend_MPa=out.worst_bend_MPa,
+                D1_bend_MPa=out.D1.sigma_bend_MPa, D2_bend_MPa=out.D2.sigma_bend_MPa, checks=rows)
+
+
+BEAM_PRESETS = ("frozen_2026_11_29", "asbuilt_2026_12_01")
+
+
+def beam_path_max(cad: CadSnapshot, design: DesignSpec, cout, pts: list) -> dict | None:
+    """slider_beam evaluated at EVERY point of `pts` (one-point lists), max of each quantity over the list and where.
+    slider_beam itself picks its point by the largest |N|, which is not always where flank or dowel bending peak."""
+    if not pts:
+        return None
+    best: dict = {}
+    for p in pts:
+        r = beam_on(cad, design, cout, [p])
+        for q in ("worst_flank_peak_MPa", "worst_bend_MPa"):
+            if q not in best or r[q] > best[q]["value"]:
+                best[q] = dict(value=r[q], xR_B=p.xR_B, string_x_B=p.string_x_B, draw_mm=p.draw_mm, F_N=p.F_N,
+                               status=r["checks"]["beam_flank_peak" if q == "worst_flank_peak_MPa"
+                                                 else "beam_dowel_bending"]["status"])
+    return best
+
+
+def beam_presets(cad: CadSnapshot) -> dict:
+    """Audit STR-12.2 finding 1: the unedited slider_beam on the shipped presets (their own plates_sliders, lever
+    and grip), E 30/35/40, mu 0.1/0.2/0.3: as the scorecard runs it (`points`), at the rear stop
+    (`overtravel_points`), on the whole cocking path on the hooks (`hook_points` + `overtravel_points`), and
+    point by point over `points` and over the hook path."""
+    res: dict = {}
+    for name in BEAM_PRESETS:
+        res[name] = {}
+        for E in E_LIST:
+            d0 = apply_overrides(load_preset(name), {"limbs_strings.E_GPa": E})
+            df, _ = DRAW_SIM.run(d0, cad, {})
+            for mu in MU_LIST:
+                d = apply_overrides(d0, {"plates_sliders.mu": mu})
+                cout, cchk = CAR_SIM.run(d, cad, {"draw_force": df})
+                hook_path = list(cout.hook_points) + list(cout.overtravel_points)
+                res[name][f"E{E}|mu{mu}"] = dict(
+                    points=beam_on(cad, d, cout, cout.points),
+                    overtravel_points=beam_on(cad, d, cout, cout.overtravel_points),
+                    hook_points_and_overtravel=beam_on(cad, d, cout, hook_path),
+                    path_max_points=beam_path_max(cad, d, cout, cout.points),
+                    path_max_hooks=beam_path_max(cad, d, cout, hook_path),
+                    concept_rows={c.id: dict(value=c.value, status=c.status) for c in cchk
+                                  if c.id.startswith(("carriage_flank", "carriage_pin"))},
+                )
+    return res
+
+
 def side_load(p, Tp_key: str = "Tp_N") -> dict:
     """Per hook plate: along y toward the centre plane Tp (1 - |u_y|); along x hook/2 (no friction)."""
     tp = float(getattr(p, Tp_key))
@@ -250,11 +315,26 @@ def run(quick: bool = False) -> dict:
                         worst_hand_hook_N=cout.worst_hand_hook_N, overtravel_note=cout.overtravel_note,
                         checks={c.id: dict(value=c.value, limit=c.limit, status=c.status) for c in cchk},
                     )
+                    if seat == "handoff":
+                        # slider_beam as the scorecard runs it (engine `points`, CAD Load kink) and on the engine
+                        # over-travel (hooks, outer face, full draw -> rear stop)
+                        entry["engine"]["slider_beam"] = dict(
+                            points=beam_on(cad, d, cout, cout.points),
+                            overtravel_points=beam_on(cad, d, cout, cout.overtravel_points),
+                            hook_points_and_overtravel=beam_on(cad, d, cout, list(cout.hook_points)
+                                                               + list(cout.overtravel_points)),
+                        )
                     for face in HOOK_FACES:
                         out, _ = curves[E][face]
                         xs, fs = _xs_fs(list(out.points) + list(out.overtravel_points))
                         cps = carriage_along(d, xs, fs, xb, x_full)
                         entry[face] = summarise(cps, d, x_full)
+                        if seat == "handoff":
+                            entry[face]["slider_beam"] = dict(
+                                hooks_to_full_draw=beam_on(cad, d, cout, [p for p in cps
+                                                                          if p.string_x_B >= x_full - 1e-9]),
+                                hooks_whole_travel=beam_on(cad, d, cout, cps),
+                            )
                         if E == 35.0 and mu == 0.2 and seat == "handoff" and face == "hook_outer":
                             for p in cps:
                                 rows_csv.append(dict(lever=lever, **{k: round(v, 6) if isinstance(v, float) else v
@@ -267,6 +347,8 @@ def run(quick: bool = False) -> dict:
                                 peak_N=entry[face]["hand_peak"]["hand_N"] * d.lever.grip_radius_mm / GRIP_ARMSPACER)
                     cs[str(E)][key] = entry
     res["carriage"] = cs
+
+    res["slider_beam_presets"] = beam_presets(cad)
 
     # 3. Plate side load bending at the worst case (outer face) per E and position
     pl: dict = {}

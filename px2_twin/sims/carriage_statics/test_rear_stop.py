@@ -208,3 +208,26 @@ def test_no_overtravel_means_no_rear_stop_rows(frozen):
     assert out.overtravel_points == [] and out.rear_stop is None
     assert "no over-travel" in out.overtravel_note
     assert not [c for c in checks if c.id.endswith("_rear_stop")]
+
+
+def test_slider_beam_flank_warns_at_the_rear_stop(frozen):
+    """Audit STR-12.2 finding 1: the merged, unedited slider_beam (TRIG) reads only the worst point of `points`.
+    Fed the rear-stop list, its flank row goes PASS -> WARN on the frozen preset at the nominal E 35, mu 0.2.
+    Pins what the report and baseline.md 10.4 list; slider_beam itself is not edited."""
+    from px2_twin.sims.slider_beam.sim import SIM as BEAM_SIM
+
+    d, cad, _, _, out, _ = frozen
+
+    def rows(pts):
+        _, chk = BEAM_SIM.run(d, cad, {"carriage_statics": out.model_copy(update={"points": list(pts)})})
+        return {c.id: c for c in chk}
+
+    full = rows(out.points)
+    rear = rows(out.overtravel_points)
+    assert full["beam_flank_peak"].status == "PASS"
+    assert rear["beam_flank_peak"].status == "WARN"
+    assert rear["beam_flank_peak"].value == pytest.approx(31.36, abs=0.01)
+    assert rear["beam_dowel_bending"].value > full["beam_dowel_bending"].value
+    # the rear-stop list holds the largest slot normal of the cocking path on the hooks
+    whole = rows(list(out.hook_points) + list(out.overtravel_points))
+    assert whole["beam_flank_peak"].value == rear["beam_flank_peak"].value
