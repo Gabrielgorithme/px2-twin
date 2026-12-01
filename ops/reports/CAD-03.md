@@ -47,7 +47,7 @@ Command for the snapshot lines: `python -c "import json;d=json.load(open('data/c
 | 15 | SUP 11:10 right tip clamps | **LISTED** | as line 13 | CL C3-6 |
 | 16 | SUP 14:15 (a) midarm route, (b) Cam-3, (c) PinPathsLocal, (d) classification | (a) **fallback taken**: in the one extra session SolidWorks crashed before the first edit; the part is in its pre-edit state (9166.421 mm³, file unchanged); stow clash → CAD-15. (b) listed with cause and UI steps. (c) listed, no edit. (d) CORE-28 is not merged, so every new file is named in one request to CORE (CORE-1796135232); CORE-30 classified it and the drift test passes | CL C3-5, C3-6 |
 
-**Tests.** 439 passed, 1 failed on the final merge (8f36590). The failure is the drift stale gate on this task's new snapshot, which CORE classifies. Details are under "What I did not do".
+**Tests (rework, after merging origin/main at bdac6ea, CORE-30 done).** `python -m pytest -q -p no:cacheprovider -W ignore`: **510 passed, 0 failed**, exit 0 (19:19–19:40; pyproject adds `-q`, so the summary line is suppressed; counted from the result marks). `tests/test_drift.py` passes, also after the last snapshot edit. Earlier sessions (439 passed / 1 failed, drift stale gate) are superseded; history under "What I did not do".
 
 ## Assumptions
 - Masses: CAD volume × SolidWorks database density (`assumed`), e.g. 1897.745 g physical, −171.290 g for HandleStock.
@@ -65,6 +65,7 @@ Command for the snapshot lines: `python -c "import json;d=json.load(open('data/c
 | Preload float | ground a body part in Preload and save (re-solves the free mechanisms); leave it | leave it |
 
 ## What I did not do or check
+- SolidWorks was not opened in the rework session: no CAD file changed, the rework is records and an offline check. `manifold3d` was installed with pip (`python -m pip install --no-warn-script-location manifold3d`) and added to `ops/run/requirements.extra.txt`.
 - **Midarm stow fix**: not saved (C3-5). SolidWorks was down from 14:46 to 15:26. After the restart I did not try the edit again: about an hour was left, the part had just crashed SolidWorks, and the reads show a possible sliver (next item) that needs a design check, not a rushed re-pick.
 - **Possible sliver in the 4.0° design** (derived, not seen in SolidWorks). A Boss-Extrude1 plane next to Fillet7 contains Sketch1 S19 and the eye tangent point to within 3e-4 mm, at 6.384° from sketch vertical, against 5.660° for the designed line: 0.13 / 0.25 / 0.38 mm apart at 10 / 20 / 30 mm. CL C3-5 has the details; CAD-15 checks it first.
 - **Export pack not regenerated.** `2026-11-30_v1` is stale for MidPlateV2 ×2, TriggerSpringSupport-1, PlateMidarmV2 ×2, M3x8-1/-2 and HandleStock-1 (BOM flag). The new poses are in the edits snapshot. The re-export belongs after the midarm fix (CAD-15).
