@@ -116,7 +116,7 @@ function label(ctx, cvName, text, x, y) {
   const al = ctx.textAlign;
   const x0 = al === "center" ? x - wd / 2 : al === "right" || al === "end" ? x - wd : x;
   const asc = m.actualBoundingBoxAscent, des = m.actualBoundingBoxDescent;
-  (st.drawnText[cvName] ||= []).push({ text, box: [x0, y - asc, x0 + wd, y + des] });
+  (st.drawnText[cvName] ||= []).push({ text, box: [x0, y - asc, x0 + wd, y + des], canvas: [ctx.canvas._cssW, ctx.canvas._cssH] });
 }
 
 // ------------------------------------------------------------------ side view (x, z)
@@ -250,7 +250,14 @@ function renderSide() {
       const txt = `${c.groups.join("–")}: y ${ys} (${wtxt}), gap ${vc.gap.toFixed(3)}`;
       ctx.fillStyle = th.ink;
       ctx.textBaseline = "middle";
-      const tx = sx + 9 + ctx.measureText(txt).width > w ? sx - 9 - ctx.measureText(txt).width : sx + 9;
+      const tw1 = ctx.measureText(txt).width;
+      // right of the marker if it fits, else left of it, else as far left as the canvas allows
+      const tx = sx + 9 + tw1 <= w - 4 ? sx + 9 : sx - 9 - tw1 >= 4 ? sx - 9 - tw1 : Math.max(4, w - 4 - tw1);
+      ctx.fillStyle = th.bg;
+      ctx.globalAlpha = 0.85;
+      ctx.fillRect(tx - 2, sy - 17, tw1 + 4, 14);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = th.ink;
       label(ctx, "side", txt, tx, sy - 10);
       const sideA = compactLayers(carried.map(([a]) => a));
       const sideB = compactLayers(carried.map(([, b]) => b));

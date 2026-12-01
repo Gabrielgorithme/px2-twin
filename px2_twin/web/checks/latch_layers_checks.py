@@ -229,9 +229,10 @@ def pixel_check(c, layers, drawn_ids, hidden_ids):
 
 
 def label_overprint(st, cv):
-    """Pairs of labels on a canvas whose boxes overlap by more than 1 px."""
+    """Pairs of labels on a canvas whose boxes overlap by more than 1 px, and labels that leave the canvas."""
     t = (st.get("text") or {}).get(cv, [])
-    bad = []
+    bad = [[x["text"], "outside the canvas"] for x in t
+           if x.get("canvas") and (x["box"][0] < -0.5 or x["box"][2] > x["canvas"][0] + 0.5 or x["box"][1] < -0.5 or x["box"][3] > x["canvas"][1] + 0.5)]
     for i in range(len(t)):
         for j in range(i + 1, len(t)):
             a, b = t[i]["box"], t[j]["box"]
@@ -385,8 +386,10 @@ def main(argv=None) -> int:
         def reddish(p):
             return p["rgba"][3] > 200 and sum(abs(p["rgba"][j] - bad[j]) for j in range(3)) < 90
 
-        step("08 contact with carriers hidden: label and bar give the visible pair's y width only",
-             any(want_side in t for t in side_txt) and want_stack in stack_txt and reddish(pr_in) and not reddish(pr_out),
+        over8 = label_overprint(st, "side") + label_overprint(st, "stack")
+        step("08 contact with carriers hidden: label and bar give the visible pair's y width only; labels inside the canvas, not overprinted",
+             any(want_side in t for t in side_txt) and want_stack in stack_txt and reddish(pr_in) and not reddish(pr_out) and not over8,
+             overprint=over8,
              visible_pair=[pair["a"], pair["b"], pair["y_intervals"], pair["y_width_mm"]], full_width=summ["y_width_mm"],
              side_labels=side_txt, stack_contact_label=[t for t in stack_txt if "sear" in t], bar_at_y_plus_1_9=pr_in["rgba"],
              bar_at_y_minus_2_6=pr_out["rgba"], bad_colour=bad, z_contact=zc, png="vis07_08_cad_partial_carriers.png")
