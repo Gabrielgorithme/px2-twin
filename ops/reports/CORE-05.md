@@ -8,7 +8,7 @@ Branch `task/CORE-05`, 2026-12-01, first submission. Commits: `git log origin/ma
 - `ops/run/px2ops.py merge-audited`: inside each merge, runs `validation seed` then `record --at-merge` for the task and amends the merge commit, so main's registry follows every merge. Best effort: a failure leaves the file as it was (sims read `changed`, the safe side), writes an `info` event, never blocks a merge. Simulated in a scratch clone (fake task FAKE-01 changing shot_energy, fake PASS report): registry amended into the merge commit, shot_energy attributed to FAKE-01, tree clean, 24.5 s. A task without a PASS report: refused, event written, file restored, tree clean.
 - Words: flags say "audited", never "validated" (NORTH_STAR §2: validated = physical test). The file keeps the board's name.
 
-State now (`python -m px2_twin.core.validation status`, origin/main 5ec26bf merged):
+State now (`python -m px2_twin.core.validation status`, origin/main 9c54b10 merged):
 
 | sim | status | chain_current | audits covering its files |
 |---|---|---|---|
@@ -56,6 +56,6 @@ Registry integrity: `test_real_registry_hashes_are_the_audited_bytes` checks eve
 - Cycle contract is 1.1.0; v1 readers that ignore unknown keys are unaffected.
 
 ## Full suite
-- `python -m pytest -q` on Winder at 53f6ac1 + reseed (origin/main 5ec26bf merged), 426 tests collected. A first run was stopped at the 20-minute tool limit (Winder loaded by other lanes; event logged). The second, complete run: **425 passed, 1 failed**: `latch_contact/test_asbuilt_geometry.py::test_no_existing_module_imports_the_reader`. TRIG's isolation test forbids the text "asbuilt_geometry" in any other module, and a comment in my `validation.py` named it. Fixed by rewording the comment; the test is not touched.
+- `python -m pytest -q` on Winder at 06acc71 (origin/main 9c54b10 merged, registry reseeded), 426 tests collected. A first run was stopped at the 20-minute tool limit (Winder loaded by other lanes; event logged). The second, complete run: **425 passed, 1 failed**: `latch_contact/test_asbuilt_geometry.py::test_no_existing_module_imports_the_reader`. TRIG's isolation test forbids the text "asbuilt_geometry" in any other module, and a comment in my `validation.py` named it. Fixed by rewording the comment; the test is not touched.
 - After the fix, rerun: that test + `tests/test_px2ops_identity.py` + `tests/test_core_line_endings.py` 40 passed; `tests/test_validation.py` + `test_cycle_contract.py::test_json_schema_file_is_current` 18 passed. The full suite was not run a third time (over 20 min on this PC today); the only change since the complete run is that one comment.
 - `engine.validation()` takes 43 ms on the frozen run (measured).
