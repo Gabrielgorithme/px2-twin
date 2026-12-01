@@ -1,7 +1,7 @@
 {
  "task": "CAD-10",
- "state": "auditing",
- "audits": 2,
+ "state": "parked",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -108,12 +108,19 @@
    "to": "auditing",
    "by": "AUD-M",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T13:24:42+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-M",
+   "note": "failed audit 3 times; see ops/audits/CAD-10.*.md"
   }
  ],
  "branch": "task/CAD-10",
  "by": "AUD-M",
- "time": "2026-12-01T13:02:26+01:00",
- "note": "",
+ "time": "2026-12-01T13:24:42+01:00",
+ "note": "failed audit 3 times; see ops/audits/CAD-10.*.md",
  "commit": "4820796a662961f261a7d8a289f1b3e3e2ba0877",
  "auditor": "AUD-M"
 }
