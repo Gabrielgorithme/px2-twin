@@ -97,8 +97,8 @@ Noticed and fixed within the task:
 |---|---|---|---|---|---|---|---|
 | A (Gabriel's 2.88) | 2.88 | +0.445 | 1523 / 5891 | 229* (no flat at D12) | 11.03 | 1.703 | no |
 | A2 (audit #2) | 3.2 | +0.445 | 1523 / 5891 | 229* | 10.22 | 1.703 | no |
-| rebate 1.6 | 3.4 | −0.155 | 1503 / – | 207 | 9.71 | 1.559 | no |
-| rebate 2.0 | 3.4 | −0.555 | 358 / 1382 | 207 | 9.71 | 1.559 | no: needs a defined minimum root radius |
+| rebate 1.6 | 3.4 | −0.155 | 1451 / 5613 | 207 | 9.71 | 1.559 | no |
+| rebate 2.0 | 3.4 | −0.555 | 308 / 1193 | 207 | 9.71 | 1.559 | no: needs a defined minimum root radius |
 | **A4, rebate 2.2** | **3.4** | **−0.755** | **138 / 533** | **207** | **9.71** | **1.559** | **yes** |
 
 \* With the old build-spec breaks (≤ 0.07).

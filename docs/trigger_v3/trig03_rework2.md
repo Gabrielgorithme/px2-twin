@@ -31,7 +31,7 @@ Commands (run from the clone root):
 | Rebate | 0.35 deep × 2.2 long on the back of the outboard end. Tip 0.65, as released. Shoulder at s −0.755. |
 | Rebate root radius | ≤ 0.02, as milled before hardening |
 | Pocket | 1.0 below the face (0.85 below the land) from s −3.4 to −0.755. Then the step top, 0.65 below the face, out to the R8 periphery. |
-| Step | Clipped to the nut body, so nothing stands outside the released outline. Top inboard edge broken 0.04 ± 0.01. Its root is filed ≤ 0.03. |
+| Step | Clipped to the R8 periphery sector, so nothing stands outside the released outline. Top inboard edge broken 0.04 ± 0.01. Its root is filed ≤ 0.03. |
 | Insert shoulder-bottom edge | broken 0.04 ± 0.01 (stoned) |
 | Inboard wall | 0.85, filed square |
 | Land relief | filed, to 0.05 past the insert (as in A2) |
@@ -61,7 +61,7 @@ A first version clipped the step to the pre-pocket body instead. That body also 
   - fire: ≤ 0.012° sear;
   - approach: ≤ 0.027° nut and 0.034° sear.
 - The tab had pushed the sear out by 1.43–1.54°.
-- Where the small differences sit (`trig03_dowel_path_tables.json`, `at_sear_deg`, `at_nut_deg`; the angle sign convention fitted on every contact frame to 0.0036 mm):
+- Where the small differences sit (`trig03_dowel_path_tables.json`, `at_sear_deg`, `at_nut_deg`; the angle sign convention fitted on every contact frame to 0.0005 mm):
   - approach maximum: nut open 44.9°, dowel 4.99 from the nut pivot at s −5.6;
   - fire maximum: s −2.0, r 4.96.
 
@@ -75,7 +75,7 @@ A first version clipped the step to the pre-pocket body instead. That body also 
 - E_a 2 and 3 GPa.
 - Three support cases:
   - `drawn`;
-  - `no_wedge`: no support where the 7075 under the tip is thinner than 0.35;
+  - `no_wedge`: no support where the 7075 under the insert is thinner than 0.35 in the outboard half (the thin R8 wedge near the catch edge), same rule for every variant, released included;
   - `soft3`: every line × 3, a stand-in for the 7075 compliance.
 - The load N_ns is swept over the whole contact path, s −0.015 to 1.345, at 517 N (823.8 N) and 600 N (956.0 N).
 - The moment comes from statics of the discretised system and keeps its sign. Sagging puts the root fillet in tension.
@@ -96,11 +96,13 @@ A first version clipped the step to the pre-pocket body instead. That body also 
 | Rebate length (shoulder s) | root sagging, nominal, 600 N (worst case) | where the load is | peak at r 0.03 (Kt 3.32) | peak, sharp bound (Kt 12.8) |
 |---|---|---|---|---|
 | 1.0 (s +0.445, A / A2) | 459 MPa | on the root (s 0.446), during the release slide | 1523 | 5891 |
-| 1.6 (s −0.155) | 453 | creep, s −0.015 | 1503 | |
-| 2.0 (s −0.555) | 108 | creep | 358 | 1382 |
+| 1.6 (s −0.155) | 437 | creep, s −0.015 | 1451 | 5613 |
+| 2.0 (s −0.555) | 93 | creep | 308 | 1193 |
 | **2.2 (s −0.755, A4)** | **41.5** (drawn 29.1); 517 N: 35.8 | creep | **138** (517 N: 119) | **533** (517 N: 459) |
 
-At Ls 1.0 the release slide carries the full load straight over the root. A radius big enough to pass (≥ 0.15, Kt 1.92 → 881 / 759) needs a step-top break ≥ 0.17, which leaves 0.33 − 0.17 − 0.07 = 0.09 of shoulder flat (→ 480 MPa). The auditor's conclusion holds there.
+The rebate 1.6 and 2.0 rows are the same parameters as A4 with only `len_mm` changed (s_in 3.4): `trig03_tip_root.study(params)`.
+
+At Ls 1.0 the release slide carries the full load straight over the root. A radius big enough to pass (≥ 0.15, Kt 1.92 → 881 / 759) needs a step-top break ≥ 0.17, which leaves 0.33 − 0.17 − 0.07 = 0.09 of shoulder flat (→ 483 MPa). The auditor's conclusion holds there.
 
 At Ls 2.2 the root is 0.74 inboard of the furthest inboard point the contact reaches. The sharp-notch bound passes both limits with 40 % (517 N, 459 against 764) and 47 % (600 N, 533 against 1000) margin, so no minimum radius is needed and the root radius only has to clear the step-top break.
 
@@ -157,7 +159,7 @@ All spec writers and table writers use `newline="\n"`. The specs, tables and rep
 |---|---|---|---|---|---|---|---|
 | A (Gabriel's figure) | 2.88 | +0.445 | 1523 / 5891 | 0.19 → 229* | 11.03 | 1.703 | no |
 | A2 (audit #2) | 3.2 | +0.445 | 1523 / 5891 | 0.19 → 229* | 10.22 | 1.703 | no |
-| Ls 2.0 | 3.4 | −0.555 | 358 / 1382 | 207 | 9.71 | 1.559 | no: needs a defined root radius |
+| Ls 2.0 | 3.4 | −0.555 | 308 / 1193 | 207 | 9.71 | 1.559 | no: needs a defined root radius |
 | **A4** | **3.4** | **−0.755** | **138 / 533** | **207** | **9.71** | **1.559** | **yes** |
 
 \* With the old build spec breaks (0.07, top sharp); at D12's band, no flat.
