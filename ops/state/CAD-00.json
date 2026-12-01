@@ -1,6 +1,6 @@
 {
  "task": "CAD-00",
- "state": "audited",
+ "state": "done",
  "audits": 0,
  "attempts": 0,
  "history": [
@@ -17,11 +17,18 @@
    "to": "audited",
    "by": "CAD",
    "note": ""
+  },
+  {
+   "t": "2026-11-30T21:49:34+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/CAD-00",
- "by": "CAD",
- "time": "2026-11-30T21:29:00+01:00",
- "note": "",
+ "by": "SUP",
+ "time": "2026-11-30T21:49:34+01:00",
+ "note": "merged into main",
  "commit": "65d052afb3a4b111578d01f016a522b0823b8ef2"
 }

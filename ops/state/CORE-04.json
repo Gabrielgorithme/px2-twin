@@ -1,0 +1,63 @@
+{
+ "task": "CORE-04",
+ "state": "auditing",
+ "audits": 1,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-12-01T00:22:53+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T00:44:17+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T00:46:03+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T00:55:16+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-M",
+   "note": "audit #1: rework, see ops/audits/CORE-04.1.md"
+  },
+  {
+   "t": "2026-12-01T01:14:53+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T02:29:10+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T02:30:09+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  }
+ ],
+ "branch": "task/CORE-04",
+ "by": "AUD-W",
+ "time": "2026-12-01T02:30:09+01:00",
+ "note": "",
+ "commit": "667084661a4921f040ffe96abdaa09b664b0882d",
+ "auditor": "AUD-W"
+}

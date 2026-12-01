@@ -1,0 +1,3270 @@
+{
+ "PX2": [
+  {
+   "mate": "Concentric1",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Arm-1/PlateArm_ M-1",
+    "A. Slider-1/SliderBody_OutPlateV2-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric4",
+   "type": "MateConcentric",
+   "suppressed": true,
+   "folder": "",
+   "comps": [
+    "A. Arm-1/PlateMidarmV2-2",
+    "A. Slider-1/PlateSliderV3-4"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident3",
+   "type": "MateCoordinate",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Slider-1",
+    "PX2"
+   ],
+   "mtype": 20,
+   "align": 2
+  },
+  {
+   "mate": "Concentric5",
+   "type": "MateConcentric",
+   "suppressed": true,
+   "folder": "",
+   "comps": [
+    "A. Arm-1/PlateMidarmV2_M-1",
+    "A. Slider-1/PlateSliderV3_M-2"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident4",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Arm-1",
+    "PX2"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Concentric8",
+   "type": "MateConcentric",
+   "suppressed": true,
+   "folder": "",
+   "comps": [
+    "A. Slider-1/SliderBody_MidPlate2-1",
+    "A. Handles-1/HandleLeft-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident5",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Slider-1/SliderBody_MidPlate2-1",
+    "A. Handles-1/HandleLeft-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric10",
+   "type": "MateConcentric",
+   "suppressed": true,
+   "folder": "",
+   "comps": [
+    "A. Riser-1/25mm Limb Preload-1",
+    "A. Cam-1/LimbClamp-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Parallel1",
+   "type": "MateParallel",
+   "suppressed": true,
+   "folder": "",
+   "comps": [
+    "A. Slider-1/SliderBody_MidPlate2-1",
+    "A. Handles-1/HandleLeft-1"
+   ],
+   "mtype": 3,
+   "align": 1
+  },
+  {
+   "mate": "Concentric15",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Slider-1/SliderBody_MidPlate2-1",
+    "A. Handles-1/HandleLeft-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric18",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Handles-1/HandleMiddle-1",
+    "A. Riser-1/RiserRight-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident11",
+   "type": "MateCoincident",
+   "suppressed": true,
+   "folder": "",
+   "comps": [
+    "A. Handles-1/HandleMiddle-1",
+    "A. Riser-1/RiserRight-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric19",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Riser-1/25mm Limb-1",
+    "A. Cam-1/LimbClampSpacer-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric20",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Handles-1/HandleMiddle-1",
+    "A. Riser-1/M4x18-2"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident13",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Handles-1/HandleMiddle-1",
+    "A. Riser-1/RiserLeft-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric21",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Slider-1/SliderBody_MidPlate2-1",
+    "A. Handles-1/M4x30-5"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Parallel2",
+   "type": "MateParallel",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Riser-1/25mm Limb-2",
+    "A. Cam-1/LimbClamp-2"
+   ],
+   "mtype": 3,
+   "align": 0
+  },
+  {
+   "mate": "Coincident17",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Riser-1/25mm Limb-1",
+    "A. Cam-1/LimbClamp-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Parallel3",
+   "type": "MateParallel",
+   "suppressed": true,
+   "folder": "",
+   "comps": [
+    "A. Cam-1/LeftCam-1",
+    "PX2"
+   ],
+   "mtype": 3,
+   "align": 2
+  },
+  {
+   "mate": "InPlace1",
+   "type": "MateInPlace",
+   "suppressed": false,
+   "folder": "",
+   "comps": [],
+   "err": "L'objet ne supporte pas IMate2 (No such interface supported)"
+  },
+  {
+   "mate": "Coincident18",
+   "type": "MateCoincident",
+   "suppressed": true,
+   "folder": "",
+   "comps": [
+    "A. Riser-1/25mm Limb Preload-3",
+    "A. Cam-1/LimbClamp-2"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Parallel4",
+   "type": "MateParallel",
+   "suppressed": true,
+   "folder": "",
+   "comps": [
+    "A. Cam-1/LeftCam-1",
+    "PX2"
+   ],
+   "mtype": 3,
+   "align": 0
+  },
+  {
+   "mate": "Angle1",
+   "type": "MatePlanarAngleDim",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Cam-1/LeftCam-1",
+    "A. Riser-1/25mm Limb-1"
+   ],
+   "mtype": 6,
+   "align": 0
+  },
+  {
+   "mate": "InPlace2",
+   "type": "MateInPlace",
+   "suppressed": false,
+   "folder": "",
+   "comps": [],
+   "err": "L'objet ne supporte pas IMate2 (No such interface supported)"
+  },
+  {
+   "mate": "InPlace3",
+   "type": "MateInPlace",
+   "suppressed": false,
+   "folder": "",
+   "comps": [],
+   "err": "L'objet ne supporte pas IMate2 (No such interface supported)"
+  },
+  {
+   "mate": "Concentric24",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "A. Arm-1/PlateMidarmV2_M-1",
+    "A. Slider-1/3x33 Dowel-2"
+   ],
+   "mtype": 1,
+   "align": 1
+  }
+ ],
+ "MirrorA. Cam": [
+  {
+   "mate": "Coincident1",
+   "type": "MateCoordinate",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Mirror6X25-1",
+    "MirrorA. Cam"
+   ],
+   "mtype": 20,
+   "align": 2
+  },
+  {
+   "mate": "Concentric1",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Mirror6X25-1",
+    "MirrorLimbClamp-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric2",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Mirror6X25-1",
+    "MirrorExtLimbClamp-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Parallel1",
+   "type": "MateParallel",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorExtLimbClamp-1",
+    "MirrorLimbClamp-1"
+   ],
+   "mtype": 3,
+   "align": 1
+  },
+  {
+   "mate": "Concentric3",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorExtLimbClamp-1",
+    "MirrorLimbClamp-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric4",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Mirror6X25-1",
+    "MirrorLeftCam-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident2",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorLeftCam-1",
+    "MirrorA. Cam"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Concentric5",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorLimbClamp-1",
+    "MirrorM4x12-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric6",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorM4 Washer-1",
+    "MirrorM4x12-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Distance1",
+   "type": "MateDistanceDim",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorLeftCam-1",
+    "MirrorExtLimbClamp-1"
+   ],
+   "mtype": 5,
+   "align": 1
+  },
+  {
+   "mate": "Concentric7",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorM4 Nut-1",
+    "MirrorM4x12-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric8",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorLimbClamp-1",
+    "MirrorLimbClampSpacer-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident3",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorLimbClamp-1",
+    "MirrorLimbClampSpacer-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident4",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorLimbClamp-1",
+    "MirrorLimbClampSpacer-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Parallel2",
+   "type": "MateParallel",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorLimbClamp-1",
+    "MirrorA. Cam"
+   ],
+   "mtype": 3,
+   "align": 0
+  }
+ ],
+ "A. Riser": [
+  {
+   "mate": "Coincident1",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "A. Riser"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident3",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "A. Riser"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident6",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserRight-1",
+    "A. Riser"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident8",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserRight-1",
+    "A. Riser"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident15",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RearLimbHolder-1",
+    "25mm Limb Preload-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident16",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RearLimbHolder-1",
+    "25mm Limb Preload-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident17",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "25mm Limb Preload-1"
+   ],
+   "mtype": 0,
+   "align": 2
+  },
+  {
+   "mate": "Concentric14",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "FrontLimbHolder-1",
+    "LimbCushion-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Parallel3",
+   "type": "MateParallel",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "FrontLimbHolder-1",
+    "LimbCushion-1"
+   ],
+   "mtype": 3,
+   "align": 1
+  },
+  {
+   "mate": "Coincident19",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "FrontLimbHolder-1",
+    "LimbCushion-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric15",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "TopCylLimbRetainer-1",
+    "M5x50-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident21",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "TopCylLimbRetainer-1",
+    "M5x50-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident22",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserClamp-1",
+    "M4x18-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric17",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "TopCylLimbRetainer-1",
+    "M3x16-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident23",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "TopCylLimbRetainer-1",
+    "M3x16-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric18",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RearLimbHolder-1",
+    "M4x8-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident24",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RearLimbHolder-1",
+    "M4x8-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric19",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "FrontLimbHolder-1",
+    "M4x8-2"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident25",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "FrontLimbHolder-1",
+    "M4x8-2"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric20",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "LimbCushion-1",
+    "M3x6-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident26",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "LimbCushion-1",
+    "M3x6-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident27",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RearLimbHolder-1",
+    "25mm Limb-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident28",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RearLimbHolder-1",
+    "25mm Limb-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident29",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "25mm Limb-1"
+   ],
+   "mtype": 0,
+   "align": 2
+  },
+  {
+   "mate": "Coincident32",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "RiserClamp-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident33",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserRight-1",
+    "RiserClamp-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric22",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserRight-1",
+    "M4x18-6"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric23",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserClamp-1",
+    "M4x18-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric24",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "TopCylLimbRetainer-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric25",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "TopCylLimbRetainer-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident34",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "TopCylLimbRetainer-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric26",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "BottomCylLimbRetainer-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric27",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "BottomCylLimbRetainer-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident35",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "BottomCylLimbRetainer-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident36",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "FrontLimbHolder-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric28",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "FrontLimbHolder-1",
+    "RiserLeft-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric29",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "FrontLimbHolder-1",
+    "RiserLeft-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident38",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "RearLimbHolder-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric30",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "RearLimbHolder-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric31",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "RearLimbHolder-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric32",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M3x16-1",
+    "M3 Washer-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident39",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "BottomCylLimbRetainer-1",
+    "M3 Washer-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric33",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M3x16-1",
+    "M3 Nut-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident40",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M3 Washer-1",
+    "M3 Nut-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident41",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserRight-1",
+    "A. Riser"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident42",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "RiserLeft-1",
+    "M4x12 Countersunk-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  }
+ ],
+ "A. Arm": [
+  {
+   "mate": "Concentric2",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm-1",
+    "ArmSpacer-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident1",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm-1",
+    "ArmSpacer-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric4",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "ArmSpacer-1",
+    "PlateArm_ M-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident2",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "ArmSpacer-1",
+    "PlateArm_ M-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric5",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateMidarmV2-2",
+    "PlateMidarmV2_M-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric6",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateMidarmV2-2",
+    "PlateMidarmV2_M-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident3",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateMidarmV2-2",
+    "PlateMidarmV2_M-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Distance1",
+   "type": "MateDistanceDim",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateMidarmV2-2",
+    "PlateArm-1"
+   ],
+   "mtype": 5,
+   "align": 1
+  },
+  {
+   "mate": "Concentric7",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm_ M-1",
+    "PlateMidarmV2_M-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident11",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "ArmSpacer-1",
+    "A. Arm"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident13",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm-1",
+    "A. Arm"
+   ],
+   "mtype": 0,
+   "align": 2
+  },
+  {
+   "mate": "Coincident16",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm-1",
+    "A. Arm"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Concentric10",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm_ M-1",
+    "3x33 Dowel-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident17",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm-1",
+    "3x33 Dowel-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric11",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm_ M-1",
+    "3x27 Dowel-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident18",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm_ M-1",
+    "3x27 Dowel-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric12",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateMidarmV2_M-1",
+    "M3x8-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident19",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateMidarmV2_M-1",
+    "M3x8-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric13",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateMidarmV2_M-1",
+    "M3x8-2"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident20",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateMidarmV2_M-1",
+    "M3x8-2"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric18",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm_ M-1",
+    "M3x25-2"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident27",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm_ M-1",
+    "M3x25-2"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric19",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm_ M-1",
+    "M3x25-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric21",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm-1",
+    "3x27 Dowel-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident28",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm_ M-1",
+    "M3x25-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric22",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateArm-1",
+    "ArmSpacer-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  }
+ ],
+ "A. Slider": [
+  {
+   "mate": "Concentric2",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlate2-1",
+    "SliderBody_OutPlateV2-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident1",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlate2-1",
+    "SliderBody_OutPlateV2-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric4",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "SliderBody_OutPlateV2-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident2",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlate2-1",
+    "SliderBody_MidPlateV2-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric13",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-2",
+    "PlateSliderV3-4"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Distance2",
+   "type": "MateDistanceDim",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "PlateSliderV3-4"
+   ],
+   "mtype": 5,
+   "align": 1
+  },
+  {
+   "mate": "Concentric14",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-1",
+    "3x33 Dowel-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric15",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-2",
+    "3x33 Dowel-2"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric17",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-2",
+    "4.3x0 Oblong Slider-2"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident17",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "A. Slider"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident19",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "BoltGuide-1",
+    "A. Slider"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident22",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "M3x25-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident23",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "M3x25-2"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric20",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M3x25-1",
+    "M3 Nut-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric21",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M3x25-2",
+    "M3 Nut-2"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident24",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorSliderBody_OutPlateV2-2",
+    "M3 Nut-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident25",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorSliderBody_OutPlateV2-2",
+    "M3 Nut-2"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric22",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "TriggerRight-1",
+    "TriggerLeft-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident26",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "TriggerRight-1",
+    "TriggerLeft-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric23",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "TriggerLeft-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric25",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "TriggerRight-1",
+    "TriggerLeft-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Distance3",
+   "type": "MateDistanceDim",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "TriggerLeft-1",
+    "SliderBody_MidPlateV2-1"
+   ],
+   "mtype": 5,
+   "align": 0
+  },
+  {
+   "mate": "Concentric26",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Sear-1",
+    "SliderBody_OutPlateV2-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Distance4",
+   "type": "MateDistanceDim",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Sear-1",
+    "SliderBody_MidPlateV2-1"
+   ],
+   "mtype": 5,
+   "align": 0
+  },
+  {
+   "mate": "Concentric27",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "NutV2-1",
+    "SliderBody_OutPlateV2-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Parallel6",
+   "type": "MateParallel",
+   "suppressed": true,
+   "folder": "",
+   "comps": [
+    "TriggerRight-1",
+    "A. Slider"
+   ],
+   "mtype": 3,
+   "align": 0
+  },
+  {
+   "mate": "Parallel7",
+   "type": "MateParallel",
+   "suppressed": true,
+   "folder": "",
+   "comps": [
+    "Sear-1",
+    "A. Slider"
+   ],
+   "mtype": 3,
+   "align": 1
+  },
+  {
+   "mate": "Concentric28",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M3x6-1",
+    "TriggerRight-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident33",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M3x6-1",
+    "TriggerRight-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric29",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "TriggerRight-1",
+    "M3x4-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident34",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "TriggerRight-1",
+    "M3x4-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric30",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "TriggerSpringSupport-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident35",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "TriggerSpringSupport-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Angle1",
+   "type": "MatePlanarAngleDim",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "TriggerSpringSupport-1",
+    "SliderBody_MidPlateV2-1"
+   ],
+   "mtype": 6,
+   "align": 1
+  },
+  {
+   "mate": "Concentric31",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "M3x35-23-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident36",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "M3x35-23-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric32",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "M3x35-23-2"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric35",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "3x33 Dowel-2",
+    "PlateSliderV3_M-2"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Distance6",
+   "type": "MateDistanceDim",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateSliderV3_M-2",
+    "MirrorSliderBody_OutPlateV2-2"
+   ],
+   "mtype": 5,
+   "align": 1
+  },
+  {
+   "mate": "Coincident40",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateSliderV3_M-2",
+    "M3x20 Countersunk-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Concentric39",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M3x20 Countersunk-1",
+    "SliderSpacer-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident41",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateSliderV3_M-2",
+    "SliderSpacer-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Parallel11",
+   "type": "MateParallel",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateSliderV3-4",
+    "SliderSpacer-1"
+   ],
+   "mtype": 3,
+   "align": 0
+  },
+  {
+   "mate": "Concentric40",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlate2-1",
+    "SliderBody_OutPlateV2-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric41",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-3",
+    "M3 4mm Thick Spacer-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric42",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-4",
+    "M3 4mm Thick Spacer-2"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Distance11",
+   "type": "MateDistanceDim",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "A. Slider"
+   ],
+   "mtype": 5,
+   "align": 1
+  },
+  {
+   "mate": "Coincident50",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "4.3x0 Oblong Slider-2"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident51",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "2x1 Oblong Slider Trimmed-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident52",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-1",
+    "3x33 Dowel-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident53",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-2",
+    "3x33 Dowel-2"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric43",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateSliderV3-4",
+    "3x33 Dowel-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric44",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateSliderV3-4",
+    "3x33 Dowel-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric45",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "3x33 Dowel-1",
+    "PlateSliderV3_M-2"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric46",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateSliderV3-4",
+    "3x7.5 Dowel-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident54",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateSliderV3-4",
+    "3x7.5 Dowel-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Concentric47",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateSliderV3_M-2",
+    "3x7.5 Dowel-2"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident55",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "PlateSliderV3_M-2",
+    "3x7.5 Dowel-2"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Concentric48",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x1 Oblong Slider Trimmed-1",
+    "3x7.5 Dowel-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Parallel14",
+   "type": "MateParallel",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x1 Oblong Slider Trimmed-1",
+    "A. Slider"
+   ],
+   "mtype": 3,
+   "align": 1
+  },
+  {
+   "mate": "Concentric49",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "3x33 Dowel-1",
+    "2x1 Oblong Slider-4"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident56",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "2x1 Oblong Slider-4"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric50",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "3x33 Dowel-1",
+    "2x1 Oblong Slider-5"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident57",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorSliderBody_MidPlateV2-2",
+    "2x1 Oblong Slider-5"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident96",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "IgliCoating-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident97",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "IgliCoating-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident98",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "IgliCoating-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident99",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "FrontSpacer-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident100",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "FrontSpacer-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident101",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "FrontSpacer-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident102",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "FrontLock-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident103",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "FrontLock-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident104",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "FrontLock-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Concentric51",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "M3x25-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric52",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_OutPlateV2-1",
+    "M3x25-2"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric53",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "SliderBody_OutPlateV2-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric54",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "BoltGuide-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric55",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "BoltGuide-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric57",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "BoltGuide-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident105",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "NutV2-1",
+    "A. Slider"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident106",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "SliderBody_MidPlateV2-1",
+    "IgliCoating-5"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident107",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorSliderBody_OutPlateV2-2",
+    "IgliCoating-6"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident108",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "IgliCoating-1",
+    "IgliCoating-5"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident110",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "IgliCoating-1",
+    "IgliCoating-6"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident112",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "IgliCoating-1",
+    "IgliCoating-5"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident113",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "IgliCoating-1",
+    "IgliCoating-6"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "FrontPin_PathMate",
+   "type": "MatePath",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-1",
+    "SliderBody_OutPlateV2-1",
+    "A. Slider"
+   ],
+   "mtype": 15,
+   "align": 2
+  },
+  {
+   "mate": "RearPin_PathMate",
+   "type": "MatePath",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-2",
+    "SliderBody_OutPlateV2-1",
+    "A. Slider"
+   ],
+   "mtype": 15,
+   "align": 2
+  },
+  {
+   "mate": "Coincident114",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-4",
+    "M3 4mm Thick Spacer-2"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident115",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-3",
+    "M3 4mm Thick Spacer-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Parallel15",
+   "type": "MateParallel",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-2",
+    "4.3x0 Oblong Slider-2"
+   ],
+   "mtype": 3,
+   "align": 1
+  },
+  {
+   "mate": "Parallel16",
+   "type": "MateParallel",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-1",
+    "2x1 Oblong Slider-4"
+   ],
+   "mtype": 3,
+   "align": 1
+  },
+  {
+   "mate": "Parallel17",
+   "type": "MateParallel",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-1",
+    "2x1 Oblong Slider-5"
+   ],
+   "mtype": 3,
+   "align": 1
+  },
+  {
+   "mate": "RearPin_TravelLimit",
+   "type": "MateLimitDistanceDim",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "2x2 Oblong Slider-2",
+    "SliderBody_OutPlateV2-1"
+   ],
+   "mtype": 5,
+   "align": 2
+  },
+  {
+   "mate": "Coincident116",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "IgliCoating-1",
+    "IgliCoating-7"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident117",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "IgliCoating-1",
+    "IgliCoating-7"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident118",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "MirrorSliderBody_MidPlateV2-2",
+    "IgliCoating-7"
+   ],
+   "mtype": 0,
+   "align": 1
+  }
+ ],
+ "A. Handles": [
+  {
+   "mate": "Coincident1",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleMiddle-1",
+    "A. Handles"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident2",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleMiddle-1",
+    "A. Handles"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident3",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleMiddle-1",
+    "A. Handles"
+   ],
+   "mtype": 0,
+   "align": 2
+  },
+  {
+   "mate": "Coincident5",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleMiddle-1",
+    "HandleRight-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident7",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleMiddle-1",
+    "TopHandle-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric8",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M4x30-1",
+    "HandleRight-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident8",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleRight-1",
+    "M4x30-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident9",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M6x16-1",
+    "TopHandle-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric9",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M6x16-1",
+    "TopHandle-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric10",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleLeft-1",
+    "Tensioner-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident10",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Tensioner-1",
+    "A. Handles"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident11",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleRight-1",
+    "Tensioner-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric11",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Tensioner-1",
+    "BoltSpring-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident12",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Tensioner-1",
+    "BoltSpring-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric12",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Tensioner-1",
+    "BoltSpring-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident13",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "BoltSpring-1",
+    "M3x8 Countersunk-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Concentric13",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Tensioner-1",
+    "CableKnob-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident14",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Tensioner-1",
+    "CableKnob-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident151",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "CableKnob-1",
+    "M6x16 Countersunk-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Concentric14",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M6x16 Countersunk-1",
+    "M6 Washer-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident16",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "Tensioner-1",
+    "M6 Washer-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric15",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M6x16 Countersunk-1",
+    "M6 Nut-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident17",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M6 Washer-1",
+    "M6 Nut-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident152",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleRight-1",
+    "M4x30-6"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric17",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleLeft-1",
+    "HandleStock-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident154",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleLeft-1",
+    "HandleStock-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Coincident155",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleLeft-1",
+    "HandleStock-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Concentric18",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleLeft-1",
+    "M4x30-5"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric19",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleMiddle-1",
+    "HandleLeft-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric23",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleLeft-1",
+    "M6x16-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric24",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleMiddle-1",
+    "M4x30-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident156",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleMiddle-1",
+    "HandleLeft-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric25",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "TopHandle-1",
+    "M6x16-3"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric26",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleLeft-1",
+    "A. Handles"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric27",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleLeft-1",
+    "M4x30-7"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident157",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleLeft-1",
+    "M4x30-7"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric28",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M4x30-7",
+    "M4 Nut-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident158",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleRight-1",
+    "M4 Nut-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric29",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M4x30-6",
+    "HandleSwivel-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident159",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleLeft-1",
+    "HandleSwivel-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident160",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleRight-1",
+    "M4x30-6"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric30",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleLeft-1",
+    "M4x30-6"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Parallel1",
+   "type": "MateParallel",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "HandleRight-1",
+    "M4 Nut-1"
+   ],
+   "mtype": 3,
+   "align": 1
+  }
+ ],
+ "A. Cam": [
+  {
+   "mate": "Coincident3",
+   "type": "MateCoordinate",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "6X25-1",
+    "A. Cam"
+   ],
+   "mtype": 20,
+   "align": 2
+  },
+  {
+   "mate": "Concentric1",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "6X25-1",
+    "LimbClamp-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Concentric2",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "6X25-1",
+    "ExtLimbClamp-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Parallel2",
+   "type": "MateParallel",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "ExtLimbClamp-1",
+    "LimbClamp-1"
+   ],
+   "mtype": 3,
+   "align": 1
+  },
+  {
+   "mate": "Concentric3",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "ExtLimbClamp-1",
+    "LimbClamp-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Concentric4",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "6X25-1",
+    "LeftCam-1"
+   ],
+   "mtype": 1,
+   "align": 0
+  },
+  {
+   "mate": "Coincident6",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "LeftCam-1",
+    "A. Cam"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Concentric6",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "LimbClamp-1",
+    "M4x12-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident7",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "LimbClamp-1",
+    "M4x12-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric7",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M4 Washer-1",
+    "M4x12-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident8",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "LimbClamp-1",
+    "M4 Washer-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Distance1",
+   "type": "MateDistanceDim",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "LeftCam-1",
+    "ExtLimbClamp-1"
+   ],
+   "mtype": 5,
+   "align": 1
+  },
+  {
+   "mate": "Concentric8",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M4 Nut-1",
+    "M4x12-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident10",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "M4 Nut-1",
+    "M4 Washer-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Concentric9",
+   "type": "MateConcentric",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "LimbClamp-1",
+    "LimbClampSpacer-1"
+   ],
+   "mtype": 1,
+   "align": 1
+  },
+  {
+   "mate": "Coincident11",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "LimbClamp-1",
+    "LimbClampSpacer-1"
+   ],
+   "mtype": 0,
+   "align": 1
+  },
+  {
+   "mate": "Coincident12",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "LimbClamp-1",
+    "LimbClampSpacer-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  },
+  {
+   "mate": "Parallel3",
+   "type": "MateParallel",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "LimbClamp-1",
+    "A. Cam"
+   ],
+   "mtype": 3,
+   "align": 0
+  },
+  {
+   "mate": "Coincident14",
+   "type": "MateCoincident",
+   "suppressed": false,
+   "folder": "",
+   "comps": [
+    "ExtLimbClamp-1",
+    "M3x8 Countersunk-1"
+   ],
+   "mtype": 0,
+   "align": 0
+  }
+ ]
+}

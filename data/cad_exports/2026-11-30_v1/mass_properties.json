@@ -1,0 +1,7743 @@
+{
+ "format": "CAD-1796069835 (BAL) layout; values in Load configuration, frame B",
+ "units": {
+  "mass": "g",
+  "length": "mm",
+  "inertia": "g*mm^2",
+  "density": "g/cm^3"
+ },
+ "source": {
+  "assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+  "assembly_file_mtime": "2026-11-30T07:04:33 (unchanged by this read)",
+  "read": "2026-11-30, CAD lane, task CAD-01, SolidWorks 2025 (33.5.0) API, read-only (no save; Preload switch discarded by close-without-save, Load pose re-verified identical: max |dT| 0)",
+  "provenance": {
+   "geometry": "CAD",
+   "mass_com_inertia": "assumed",
+   "density": "assumed",
+   "material_assignment": "CAD, not confirmed",
+   "measured_values_in_pack": 0,
+   "text": "Geometry (poses, volumes, meshes, landmark positions, mates) is read from the SolidWorks model: the CadSnapshot layer, nominal design geometry, not an as-built part. Masses, centres of mass and inertias are `assumed`: CAD volume x a material-database density, with the material the CAD happens to assign, which nobody has confirmed (the latch parts carry 6061-T6 in the CAD while the twin uses 7075 / steel). Nothing in this pack is a physical measurement and no value from it may be carried as `measured`."
+  }
+ },
+ "inertia_convention": "tensor about the CoM, B axes; off-diagonal = -integral(x*y) dm",
+ "__assembly__": {
+  "mass_g": 1889.3224,
+  "definition": "SolidWorks assembly mass with hidden components excluded (SolidWorks default); = sum of components with in_physical_total",
+  "com_B_mm": [
+   -229.24969,
+   0.40831,
+   1.12855
+  ],
+  "inertia_com_B_gmm2": [
+   [
+    5542690.0,
+    29577.6,
+    -1589840.0
+   ],
+   [
+    29577.6,
+    20074200.0,
+    -7228.99
+   ],
+   [
+    -1589840.0,
+    -7228.99,
+    20716900.0
+   ]
+  ],
+  "com_and_inertia": "composed from the 192 parts with in_physical_total (parallel-axis theorem); see checks.json aggregates",
+  "including_hidden": {
+   "mass_g": 2069.034582,
+   "com_B_mm": [
+    -233.93855,
+    1.85132,
+    -1.63589
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     6096490.0,
+     197737.0,
+     -1996070.0
+    ],
+    [
+     197737.0,
+     21298000.0,
+     94429.9
+    ],
+    [
+     -1996070.0,
+     94429.9,
+     21487600.0
+    ]
+   ],
+   "source": "SolidWorks assembly mass properties with hidden components counted: includes HandleStock (171.3 g master-model body), BoltSpring, IgliCoating-5/-6. Not the bow."
+  }
+ },
+ "subassembly_rows": "kind 'assembly': mass_g, com_B_mm and inertia_com_B_gmm2 are the physical content (hidden children excluded). The SolidWorks row with hidden children is under including_hidden.",
+ "components": {
+  "MirrorA. Cam-3": {
+   "file": "Assemblies\\MirrorA. Cam.SLDASM",
+   "ref_config": "Default",
+   "kind": "assembly",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": null,
+   "mass_g": 63.060745,
+   "com_B_mm": [
+    -71.03864,
+    -43.35314,
+    23.41412
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     33002.0,
+     421.629,
+     -77.1876
+    ],
+    [
+     421.629,
+     34042.3,
+     -304.593
+    ],
+    [
+     -77.1876,
+     -304.593,
+     10409.8
+    ]
+   ],
+   "material": null,
+   "material_db": null,
+   "density_g_cm3": 3.389081,
+   "volume_mm3": 18607.0361,
+   "aggregate": "composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; hidden children are excluded, so the top-level rows sum to __assembly__.mass_g",
+   "physical_child_parts": 24,
+   "including_hidden": "no hidden child: same as the values above",
+   "in_physical_total": false
+  },
+  "MirrorA. Cam-3/MirrorLeftCam-1": {
+   "file": "Components\\MirrorLeftCam.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "cam_right",
+   "mass_g": 19.167921,
+   "com_B_mm": [
+    -70.09717,
+    -45.03487,
+    23.72364
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3379.07,
+     398.286,
+     -69.2093
+    ],
+    [
+     398.286,
+     4438.58,
+     -318.927
+    ],
+    [
+     -69.2093,
+     -318.927,
+     7596.71
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 7099.2299,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/Mirror6X25-1": {
+   "file": "Bearings\\Mirror6X25.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 5.427815,
+   "com_B_mm": [
+    -69.2591,
+    -47.31742,
+    23.27895
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     293.363,
+     -6.61735e-15,
+     0.000467267
+    ],
+    [
+     -6.61735e-15,
+     293.363,
+     5.81921e-13
+    ],
+    [
+     0.000467267,
+     5.81921e-13,
+     24.3672
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 704.9111,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorExtLimbClamp-1": {
+   "file": "Components\\MirrorExtLimbClamp.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 1.893928,
+   "com_B_mm": [
+    -68.02486,
+    -49.96429,
+    31.87895
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     28.1968,
+     -24.7953,
+     -8.14382e-05
+    ],
+    [
+     -24.7953,
+     69.8082,
+     -4.30715e-05
+    ],
+    [
+     -8.14382e-05,
+     -4.30715e-05,
+     75.079
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 701.4547,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM4 Washer-1": {
+   "file": "Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 0.172855,
+   "com_B_mm": [
+    -69.15687,
+    -33.33957,
+    58.50027
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.769233,
+     -0.244718,
+     1.98225e-07
+    ],
+    [
+     -0.244718,
+     1.17992,
+     -4.25096e-07
+    ],
+    [
+     1.98225e-07,
+     -4.25096e-07,
+     0.655119
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 22.4486,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM4x12-1": {
+   "file": "Fasteners\\M4\\MirrorM4x12.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 2.226424,
+   "com_B_mm": [
+    -66.13561,
+    -39.81868,
+    58.50028
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     46.5483,
+     17.3074,
+     -1.40193e-05
+    ],
+    [
+     17.3074,
+     17.5029,
+     3.00645e-05
+    ],
+    [
+     -1.40193e-05,
+     3.00645e-05,
+     54.6189
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 289.146,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM3x8 Countersunk-3": {
+   "file": "Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 0.471251,
+   "com_B_mm": [
+    -74.22704,
+    -52.02659,
+    14.67894
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.16121,
+     1.01772,
+     -8.2437e-07
+    ],
+    [
+     1.01772,
+     1.45327,
+     1.76787e-06
+    ],
+    [
+     -8.2437e-07,
+     1.76787e-06,
+     3.63578
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 61.2014,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM4 Nut-1": {
+   "file": "Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 0.708889,
+   "com_B_mm": [
+    -69.89645,
+    -31.75353,
+    58.50027
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.78019,
+     -0.942999,
+     -5.2112e-06
+    ],
+    [
+     -0.942999,
+     5.36273,
+     -4.16351e-06
+    ],
+    [
+     -5.2112e-06,
+     -4.16351e-06,
+     3.34047
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 92.0635,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM3x8 Countersunk-4": {
+   "file": "Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 0.471251,
+   "com_B_mm": [
+    -62.44504,
+    -46.53255,
+    14.67896
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.16121,
+     1.01772,
+     -8.2437e-07
+    ],
+    [
+     1.01772,
+     1.45327,
+     1.76787e-06
+    ],
+    [
+     -8.2437e-07,
+     1.76787e-06,
+     3.63578
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 61.2014,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM4 Washer-2": {
+   "file": "Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 0.172855,
+   "com_B_mm": [
+    -80.03256,
+    -38.41099,
+    58.50025
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.769233,
+     -0.244718,
+     1.98225e-07
+    ],
+    [
+     -0.244718,
+     1.17992,
+     -4.25096e-07
+    ],
+    [
+     1.98225e-07,
+     -4.25096e-07,
+     0.655119
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 22.4486,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM3x8 Countersunk-2": {
+   "file": "Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 0.471251,
+   "com_B_mm": [
+    -74.22707,
+    -52.02659,
+    31.87894
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.16121,
+     1.01772,
+     -8.2437e-07
+    ],
+    [
+     1.01772,
+     1.45327,
+     1.76787e-06
+    ],
+    [
+     -8.2437e-07,
+     1.76787e-06,
+     3.63578
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 61.2014,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM4 Washer-3": {
+   "file": "Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 0.172855,
+   "com_B_mm": [
+    -69.15675,
+    -33.33957,
+    -11.94237
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.769233,
+     -0.244718,
+     1.98225e-07
+    ],
+    [
+     -0.244718,
+     1.17992,
+     -4.25096e-07
+    ],
+    [
+     1.98225e-07,
+     -4.25096e-07,
+     0.655119
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 22.4486,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM3x8 Countersunk-1": {
+   "file": "Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 0.471251,
+   "com_B_mm": [
+    -62.44506,
+    -46.53255,
+    31.87896
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.16121,
+     1.01772,
+     -8.2437e-07
+    ],
+    [
+     1.01772,
+     1.45327,
+     1.76787e-06
+    ],
+    [
+     -8.2437e-07,
+     1.76787e-06,
+     3.63578
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 61.2014,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorLimbClampSpacer-1": {
+   "file": "Components\\MirrorLimbClampSpacer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 1.673354,
+   "com_B_mm": [
+    -72.53445,
+    -40.29353,
+    58.40989
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     21.5469,
+     -17.6935,
+     -5.53525e-05
+    ],
+    [
+     -17.6935,
+     51.2402,
+     -3.07351e-05
+    ],
+    [
+     -5.53525e-05,
+     -3.07351e-05,
+     53.4121
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 619.7609,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorLimbClamp-1": {
+   "file": "Components\\MirrorLimbClamp.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 8.506384,
+   "com_B_mm": [
+    -72.20299,
+    -41.0043,
+    42.23783
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1025.47,
+     -63.9914,
+     29.2636
+    ],
+    [
+     -63.9914,
+     1132.86,
+     -62.7539
+    ],
+    [
+     29.2636,
+     -62.7539,
+     401.016
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 3150.5127,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM4x12-2": {
+   "file": "Fasteners\\M4\\MirrorM4x12.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 2.226424,
+   "com_B_mm": [
+    -77.01131,
+    -44.89009,
+    58.50026
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     46.5483,
+     17.3074,
+     -1.40193e-05
+    ],
+    [
+     17.3074,
+     17.5029,
+     3.00645e-05
+    ],
+    [
+     -1.40193e-05,
+     3.00645e-05,
+     54.6189
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 289.146,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM4 Nut-2": {
+   "file": "Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 0.708889,
+   "com_B_mm": [
+    -80.77214,
+    -36.82495,
+    58.50025
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.78019,
+     -0.942999,
+     -5.2112e-06
+    ],
+    [
+     -0.942999,
+     5.36273,
+     -4.16351e-06
+    ],
+    [
+     -5.2112e-06,
+     -4.16351e-06,
+     3.34047
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 92.0635,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorLimbClampSpacer-2": {
+   "file": "Components\\MirrorLimbClampSpacer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 1.673354,
+   "com_B_mm": [
+    -72.53433,
+    -40.29353,
+    -11.85199
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     21.5469,
+     -17.6935,
+     -5.53525e-05
+    ],
+    [
+     -17.6935,
+     51.2402,
+     -3.07351e-05
+    ],
+    [
+     -5.53525e-05,
+     -3.07351e-05,
+     53.4121
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 619.7609,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM4x12-3": {
+   "file": "Fasteners\\M4\\MirrorM4x12.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 2.226424,
+   "com_B_mm": [
+    -66.13549,
+    -39.81868,
+    -11.94236
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     46.5483,
+     17.3074,
+     -1.40193e-05
+    ],
+    [
+     17.3074,
+     17.5029,
+     3.00645e-05
+    ],
+    [
+     -1.40193e-05,
+     3.00645e-05,
+     54.6189
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 289.146,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM4x12-4": {
+   "file": "Fasteners\\M4\\MirrorM4x12.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 2.226424,
+   "com_B_mm": [
+    -77.01119,
+    -44.89009,
+    -11.94238
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     46.5483,
+     17.3074,
+     -1.40193e-05
+    ],
+    [
+     17.3074,
+     17.5029,
+     3.00645e-05
+    ],
+    [
+     -1.40193e-05,
+     3.00645e-05,
+     54.6189
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 289.146,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM4 Nut-3": {
+   "file": "Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 0.708889,
+   "com_B_mm": [
+    -80.77202,
+    -36.82495,
+    -11.94239
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.78019,
+     -0.942999,
+     6.53912e-06
+    ],
+    [
+     -0.942999,
+     5.36273,
+     1.31575e-06
+    ],
+    [
+     6.53912e-06,
+     1.31575e-06,
+     3.34047
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 92.0635,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorLimbClamp-2": {
+   "file": "Components\\MirrorLimbClamp.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 8.506384,
+   "com_B_mm": [
+    -72.20292,
+    -41.0043,
+    4.32007
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1025.47,
+     -63.9916,
+     -29.2615
+    ],
+    [
+     -63.9916,
+     1132.86,
+     62.7536
+    ],
+    [
+     -29.2615,
+     62.7536,
+     401.016
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 3150.5127,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM4 Nut-4": {
+   "file": "Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 0.708889,
+   "com_B_mm": [
+    -69.89633,
+    -31.75353,
+    -11.94237
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.78019,
+     -0.942999,
+     6.53912e-06
+    ],
+    [
+     -0.942999,
+     5.36273,
+     1.31575e-06
+    ],
+    [
+     6.53912e-06,
+     1.31575e-06,
+     3.34047
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 92.0635,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorExtLimbClamp-2": {
+   "file": "Components\\MirrorExtLimbClamp.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 1.893928,
+   "com_B_mm": [
+    -68.02483,
+    -49.96429,
+    14.67895
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     28.1968,
+     -24.7953,
+     -8.14382e-05
+    ],
+    [
+     -24.7953,
+     69.8082,
+     -4.30715e-05
+    ],
+    [
+     -8.14382e-05,
+     -4.30715e-05,
+     75.079
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 701.4547,
+   "in_physical_total": true
+  },
+  "MirrorA. Cam-3/MirrorM4 Washer-4": {
+   "file": "Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_right",
+   "mass_g": 0.172855,
+   "com_B_mm": [
+    -80.03244,
+    -38.41099,
+    -11.94239
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.769233,
+     -0.244718,
+     1.98225e-07
+    ],
+    [
+     -0.244718,
+     1.17992,
+     -4.25096e-07
+    ],
+    [
+     1.98225e-07,
+     -4.25096e-07,
+     0.655119
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 22.4486,
+   "in_physical_total": true
+  },
+  "A. Arm-1": {
+   "file": "Assemblies\\A. Arm.SLDASM",
+   "ref_config": "Default",
+   "kind": "assembly",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": null,
+   "mass_g": 146.345897,
+   "com_B_mm": [
+    -101.2983,
+    0.17228,
+    -7.99585
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     19323.7,
+     -497.963,
+     10005.7
+    ],
+    [
+     -497.963,
+     565900.0,
+     74.0305
+    ],
+    [
+     10005.7,
+     74.0305,
+     571725.0
+    ]
+   ],
+   "material": null,
+   "material_db": null,
+   "density_g_cm3": 2.858733,
+   "volume_mm3": 51192.58,
+   "aggregate": "composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; hidden children are excluded, so the top-level rows sum to __assembly__.mass_g",
+   "physical_child_parts": 11,
+   "including_hidden": "no hidden child: same as the values above",
+   "in_physical_total": false
+  },
+  "A. Arm-1/PlateArm-1": {
+   "file": "Components\\PlateArm.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "lever",
+   "mass_g": 41.741216,
+   "com_B_mm": [
+    -119.2438,
+    11.32175,
+    -6.64384
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     825.805,
+     2703.3,
+     -409.194
+    ],
+    [
+     2703.3,
+     179189.0,
+     -34.2613
+    ],
+    [
+     -409.194,
+     -34.2613,
+     178843.0
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 15459.7096,
+   "in_physical_total": true
+  },
+  "A. Arm-1/3x33 Dowel-1": {
+   "file": "Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "lever",
+   "mass_g": 2.157005,
+   "com_B_mm": [
+    -229.87226,
+    -0.32537,
+    5.99252
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     273.005,
+     0.500164,
+     -0.0315055
+    ],
+    [
+     0.500164,
+     2.94403,
+     -0.258624
+    ],
+    [
+     -0.0315055,
+     -0.258624,
+     272.96
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 280.1305,
+   "in_physical_total": true
+  },
+  "A. Arm-1/M3x8-2": {
+   "file": "Fasteners\\M3\\M3x8.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "midarm",
+   "mass_g": 0.900886,
+   "com_B_mm": [
+    -112.03907,
+    -1.74543,
+    -3.66391
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     10.5135,
+     -1.10683e-14,
+     8.27181e-16
+    ],
+    [
+     -1.10683e-14,
+     2.49271,
+     -1.20091e-14
+    ],
+    [
+     8.27181e-16,
+     -1.20091e-14,
+     10.5135
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 116.9982,
+   "in_physical_total": true
+  },
+  "A. Arm-1/PlateMidarmV2-2": {
+   "file": "Components\\PlateMidarmV2.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "midarm",
+   "mass_g": 25.757644,
+   "com_B_mm": [
+    -76.41713,
+    3.68271,
+    -10.93691
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     2314.94,
+     95.4385,
+     586.917
+    ],
+    [
+     95.4385,
+     29424.3,
+     15.0359
+    ],
+    [
+     586.917,
+     15.0359,
+     27298.7
+    ]
+   ],
+   "material": "7075-T6 (SN)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.81,
+   "volume_mm3": 9166.4212,
+   "in_physical_total": true
+  },
+  "A. Arm-1/PlateMidarmV2_M-1": {
+   "file": "Components\\PlateMidarmV2_M.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "midarm",
+   "mass_g": 25.207054,
+   "com_B_mm": [
+    -76.14281,
+    -2.65207,
+    -10.97754
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     2281.5,
+     -85.834,
+     470.956
+    ],
+    [
+     -85.834,
+     28918.3,
+     -16.3673
+    ],
+    [
+     470.956,
+     -16.3673,
+     26822.1
+    ]
+   ],
+   "material": "7075-T6 (SN)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.81,
+   "volume_mm3": 8970.482,
+   "in_physical_total": true
+  },
+  "A. Arm-1/PlateArm_ M-1": {
+   "file": "Components\\PlateArm_ M.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "lever",
+   "mass_g": 41.145279,
+   "com_B_mm": [
+    -120.57264,
+    -11.31052,
+    -6.64624
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     820.752,
+     -2728.5,
+     -417.917
+    ],
+    [
+     -2728.5,
+     173001.0,
+     33.8349
+    ],
+    [
+     -417.917,
+     33.8349,
+     172654.0
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 15238.9922,
+   "in_physical_total": true
+  },
+  "A. Arm-1/ArmSpacer-1": {
+   "file": "Components\\ArmSpacer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "lever",
+   "mass_g": 3.053162,
+   "com_B_mm": [
+    -13.72213,
+    0.0,
+    -7.20505
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     41.6914,
+     -2.61104e-16,
+     -15.3476
+    ],
+    [
+     -2.61104e-16,
+     129.833,
+     1.47756e-15
+    ],
+    [
+     -15.3476,
+     1.47756e-15,
+     131.344
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 1130.8007,
+   "in_physical_total": true
+  },
+  "A. Arm-1/M3x25-1": {
+   "file": "Fasteners\\M3\\M3x25.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "lever",
+   "mass_g": 1.826164,
+   "com_B_mm": [
+    -8.70141,
+    -2.04557,
+    -6.75678
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     140.106,
+     -2.21958e-13,
+     1.46937e-30
+    ],
+    [
+     -2.21958e-13,
+     3.53365,
+     -1.98255e-13
+    ],
+    [
+     1.46937e-30,
+     -1.98255e-13,
+     140.106
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 237.1642,
+   "in_physical_total": true
+  },
+  "A. Arm-1/3x27 Dowel-1": {
+   "file": "Fasteners\\3mm\\3x27 Dowel.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "lever",
+   "mass_g": 1.830436,
+   "com_B_mm": [
+    -144.1332,
+    0.71826,
+    -4.56848
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     164.775,
+     0.000527942,
+     8.91487e-05
+    ],
+    [
+     0.000527942,
+     2.57654,
+     0.457908
+    ],
+    [
+     8.91487e-05,
+     0.457908,
+     164.852
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 237.719,
+   "in_physical_total": true
+  },
+  "A. Arm-1/M3x8-1": {
+   "file": "Fasteners\\M3\\M3x8.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "midarm",
+   "mass_g": 0.900886,
+   "com_B_mm": [
+    -58.78034,
+    -1.74543,
+    -17.1662
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     10.5135,
+     -1.10749e-14,
+     8.27181e-16
+    ],
+    [
+     -1.10749e-14,
+     2.49271,
+     -1.20091e-14
+    ],
+    [
+     8.27181e-16,
+     -1.20091e-14,
+     10.5135
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 116.9982,
+   "in_physical_total": true
+  },
+  "A. Arm-1/M3x25-2": {
+   "file": "Fasteners\\M3\\M3x25.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "lever",
+   "mass_g": 1.826164,
+   "com_B_mm": [
+    -14.90308,
+    -2.04557,
+    -6.79989
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     140.106,
+     -1.89582e-13,
+     1.08028e-29
+    ],
+    [
+     -1.89582e-13,
+     3.53365,
+     -2.03241e-13
+    ],
+    [
+     1.08028e-29,
+     -2.03241e-13,
+     140.106
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 237.1642,
+   "in_physical_total": true
+  },
+  "LoadPrimaryString^PX2-1": {
+   "file": "virtual part inside Assemblies\\PX2.SLDASM: LoadPrimaryString^PX2.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": true,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "strings_Load",
+   "mass_g": 3.179126,
+   "com_B_mm": [
+    -91.30019,
+    -0.0,
+    25.38894
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3691.77,
+     1.64795e-06,
+     -0.0147247
+    ],
+    [
+     1.64795e-06,
+     6770.49,
+     0.00121242
+    ],
+    [
+     -0.0147247,
+     0.00121242,
+     10458.7
+    ]
+   ],
+   "material": "Dyneema (UHMWPE fibre)",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 0.975,
+   "volume_mm3": 3260.6416,
+   "in_physical_total": true
+  },
+  "A. Cam-1": {
+   "file": "Assemblies\\A. Cam.SLDASM",
+   "ref_config": "Default",
+   "kind": "assembly",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": null,
+   "mass_g": 63.060809,
+   "com_B_mm": [
+    -71.03865,
+    43.35313,
+    23.41412
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     33002.0,
+     -421.631,
+     -77.1873
+    ],
+    [
+     -421.631,
+     34042.3,
+     304.593
+    ],
+    [
+     -77.1873,
+     304.593,
+     10409.8
+    ]
+   ],
+   "material": null,
+   "material_db": null,
+   "density_g_cm3": 3.389082,
+   "volume_mm3": 18607.0491,
+   "aggregate": "composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; hidden children are excluded, so the top-level rows sum to __assembly__.mass_g",
+   "physical_child_parts": 24,
+   "including_hidden": "no hidden child: same as the values above",
+   "in_physical_total": false
+  },
+  "A. Cam-1/M3x8 Countersunk-4": {
+   "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 0.471251,
+   "com_B_mm": [
+    -62.44504,
+    46.53255,
+    14.67896
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.16121,
+     -1.01772,
+     -8.2437e-07
+    ],
+    [
+     -1.01772,
+     1.45327,
+     -1.76787e-06
+    ],
+    [
+     -8.2437e-07,
+     -1.76787e-06,
+     3.63578
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 61.2014,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M4 Nut-3": {
+   "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 0.7089,
+   "com_B_mm": [
+    -80.77202,
+    36.82495,
+    -11.94239
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.78026,
+     0.943022,
+     6.64625e-06
+    ],
+    [
+     0.943022,
+     5.36283,
+     -2.6823e-07
+    ],
+    [
+     6.64625e-06,
+     -2.6823e-07,
+     3.34053
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 92.065,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M4 Washer-2": {
+   "file": "Fasteners\\M4\\M4 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 0.172855,
+   "com_B_mm": [
+    -80.03256,
+    38.41099,
+    58.50025
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.769233,
+     0.244718,
+     1.98225e-07
+    ],
+    [
+     0.244718,
+     1.17992,
+     4.25096e-07
+    ],
+    [
+     1.98225e-07,
+     4.25096e-07,
+     0.655119
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 22.4486,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M3x8 Countersunk-3": {
+   "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 0.471251,
+   "com_B_mm": [
+    -74.22704,
+    52.02659,
+    14.67894
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.16121,
+     -1.01772,
+     -8.2437e-07
+    ],
+    [
+     -1.01772,
+     1.45327,
+     -1.76787e-06
+    ],
+    [
+     -8.2437e-07,
+     -1.76787e-06,
+     3.63578
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 61.2014,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M4 Nut-2": {
+   "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 0.7089,
+   "com_B_mm": [
+    -80.77214,
+    36.82495,
+    58.50025
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.78026,
+     0.943018,
+     -4.47763e-06
+    ],
+    [
+     0.943018,
+     5.36284,
+     4.91891e-06
+    ],
+    [
+     -4.47763e-06,
+     4.91891e-06,
+     3.34053
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 92.065,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M4x12-4": {
+   "file": "Fasteners\\M4\\M4x12.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 2.226424,
+   "com_B_mm": [
+    -77.01119,
+    44.89009,
+    -11.94238
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     46.5483,
+     -17.3074,
+     -1.40193e-05
+    ],
+    [
+     -17.3074,
+     17.5029,
+     -3.00645e-05
+    ],
+    [
+     -1.40193e-05,
+     -3.00645e-05,
+     54.6189
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 289.146,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M4x12-3": {
+   "file": "Fasteners\\M4\\M4x12.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 2.226424,
+   "com_B_mm": [
+    -66.13549,
+    39.81868,
+    -11.94236
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     46.5483,
+     -17.3074,
+     -1.40193e-05
+    ],
+    [
+     -17.3074,
+     17.5029,
+     -3.00645e-05
+    ],
+    [
+     -1.40193e-05,
+     -3.00645e-05,
+     54.6189
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 289.146,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M4x12-2": {
+   "file": "Fasteners\\M4\\M4x12.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 2.226424,
+   "com_B_mm": [
+    -77.01131,
+    44.89009,
+    58.50026
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     46.5483,
+     -17.3074,
+     -1.40193e-05
+    ],
+    [
+     -17.3074,
+     17.5029,
+     -3.00645e-05
+    ],
+    [
+     -1.40193e-05,
+     -3.00645e-05,
+     54.6189
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 289.146,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M3x8 Countersunk-2": {
+   "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 0.471251,
+   "com_B_mm": [
+    -74.22707,
+    52.02659,
+    31.87894
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.16121,
+     -1.01772,
+     -8.2437e-07
+    ],
+    [
+     -1.01772,
+     1.45327,
+     -1.76787e-06
+    ],
+    [
+     -8.2437e-07,
+     -1.76787e-06,
+     3.63578
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 61.2014,
+   "in_physical_total": true
+  },
+  "A. Cam-1/LimbClampSpacer-2": {
+   "file": "Components\\LimbClampSpacer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 1.673354,
+   "com_B_mm": [
+    -72.53433,
+    40.29353,
+    -11.85199
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     21.5469,
+     17.6935,
+     -5.53525e-05
+    ],
+    [
+     17.6935,
+     51.2402,
+     3.07351e-05
+    ],
+    [
+     -5.53525e-05,
+     3.07351e-05,
+     53.4121
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 619.7609,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M4 Washer-3": {
+   "file": "Fasteners\\M4\\M4 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 0.172855,
+   "com_B_mm": [
+    -69.15675,
+    33.33957,
+    -11.94237
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.769233,
+     0.244718,
+     1.98225e-07
+    ],
+    [
+     0.244718,
+     1.17992,
+     4.25096e-07
+    ],
+    [
+     1.98225e-07,
+     4.25096e-07,
+     0.655119
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 22.4486,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M4 Washer-4": {
+   "file": "Fasteners\\M4\\M4 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 0.172855,
+   "com_B_mm": [
+    -80.03244,
+    38.41099,
+    -11.94239
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.769233,
+     0.244718,
+     1.98225e-07
+    ],
+    [
+     0.244718,
+     1.17992,
+     4.25096e-07
+    ],
+    [
+     1.98225e-07,
+     4.25096e-07,
+     0.655119
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 22.4486,
+   "in_physical_total": true
+  },
+  "A. Cam-1/LimbClamp-2": {
+   "file": "Components\\LimbClamp.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 8.506384,
+   "com_B_mm": [
+    -72.20292,
+    41.0043,
+    4.32007
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1025.47,
+     63.9916,
+     -29.2615
+    ],
+    [
+     63.9916,
+     1132.86,
+     -62.7536
+    ],
+    [
+     -29.2615,
+     -62.7536,
+     401.016
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 3150.5126,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M4 Nut-4": {
+   "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 0.7089,
+   "com_B_mm": [
+    -69.89633,
+    31.75353,
+    -11.94237
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.78026,
+     0.943022,
+     6.64625e-06
+    ],
+    [
+     0.943022,
+     5.36283,
+     -2.6823e-07
+    ],
+    [
+     6.64625e-06,
+     -2.6823e-07,
+     3.34053
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 92.065,
+   "in_physical_total": true
+  },
+  "A. Cam-1/ExtLimbClamp-2": {
+   "file": "Components\\ExtLimbClamp.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 1.893928,
+   "com_B_mm": [
+    -68.02483,
+    49.96429,
+    14.67895
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     28.1968,
+     24.7953,
+     -8.14382e-05
+    ],
+    [
+     24.7953,
+     69.8082,
+     4.30715e-05
+    ],
+    [
+     -8.14382e-05,
+     4.30715e-05,
+     75.079
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 701.4547,
+   "in_physical_total": true
+  },
+  "A. Cam-1/LeftCam-1": {
+   "file": "Components\\LeftCam.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "cam_left",
+   "mass_g": 19.167941,
+   "com_B_mm": [
+    -70.09718,
+    45.03486,
+    23.72364
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3379.07,
+     -398.287,
+     -69.209
+    ],
+    [
+     -398.287,
+     4438.58,
+     318.928
+    ],
+    [
+     -69.209,
+     318.928,
+     7596.72
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 7099.2373,
+   "in_physical_total": true
+  },
+  "A. Cam-1/LimbClamp-1": {
+   "file": "Components\\LimbClamp.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 8.506384,
+   "com_B_mm": [
+    -72.20299,
+    41.0043,
+    42.23783
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1025.47,
+     63.9914,
+     29.2636
+    ],
+    [
+     63.9914,
+     1132.86,
+     62.7539
+    ],
+    [
+     29.2636,
+     62.7539,
+     401.016
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 3150.5126,
+   "in_physical_total": true
+  },
+  "A. Cam-1/6X25-1": {
+   "file": "Bearings\\6X25.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 5.427815,
+   "com_B_mm": [
+    -69.2591,
+    47.31742,
+    23.27895
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     293.363,
+     6.61735e-15,
+     0.000467267
+    ],
+    [
+     6.61735e-15,
+     293.363,
+     -5.81921e-13
+    ],
+    [
+     0.000467267,
+     -5.81921e-13,
+     24.3672
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 704.9111,
+   "in_physical_total": true
+  },
+  "A. Cam-1/LimbClampSpacer-1": {
+   "file": "Components\\LimbClampSpacer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 1.673354,
+   "com_B_mm": [
+    -72.53445,
+    40.29353,
+    58.40989
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     21.5469,
+     17.6935,
+     -5.53525e-05
+    ],
+    [
+     17.6935,
+     51.2402,
+     3.07351e-05
+    ],
+    [
+     -5.53525e-05,
+     3.07351e-05,
+     53.4121
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 619.7609,
+   "in_physical_total": true
+  },
+  "A. Cam-1/ExtLimbClamp-1": {
+   "file": "Components\\ExtLimbClamp.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 1.893928,
+   "com_B_mm": [
+    -68.02486,
+    49.96429,
+    31.87895
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     28.1968,
+     24.7953,
+     -8.14382e-05
+    ],
+    [
+     24.7953,
+     69.8082,
+     4.30715e-05
+    ],
+    [
+     -8.14382e-05,
+     4.30715e-05,
+     75.079
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 701.4547,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M4 Nut-1": {
+   "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 0.7089,
+   "com_B_mm": [
+    -69.89645,
+    31.75353,
+    58.50027
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.78026,
+     0.943018,
+     -4.47763e-06
+    ],
+    [
+     0.943018,
+     5.36284,
+     4.91891e-06
+    ],
+    [
+     -4.47763e-06,
+     4.91891e-06,
+     3.34053
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 92.065,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M4x12-1": {
+   "file": "Fasteners\\M4\\M4x12.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 2.226424,
+   "com_B_mm": [
+    -66.13561,
+    39.81868,
+    58.50028
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     46.5483,
+     -17.3074,
+     -1.40193e-05
+    ],
+    [
+     -17.3074,
+     17.5029,
+     -3.00645e-05
+    ],
+    [
+     -1.40193e-05,
+     -3.00645e-05,
+     54.6189
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 289.146,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M4 Washer-1": {
+   "file": "Fasteners\\M4\\M4 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 0.172855,
+   "com_B_mm": [
+    -69.15687,
+    33.33957,
+    58.50027
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.769233,
+     0.244718,
+     1.98225e-07
+    ],
+    [
+     0.244718,
+     1.17992,
+     4.25096e-07
+    ],
+    [
+     1.98225e-07,
+     4.25096e-07,
+     0.655119
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 22.4486,
+   "in_physical_total": true
+  },
+  "A. Cam-1/M3x8 Countersunk-1": {
+   "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limb_tip_left",
+   "mass_g": 0.471251,
+   "com_B_mm": [
+    -62.44506,
+    46.53255,
+    31.87896
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.16121,
+     -1.01772,
+     -8.2437e-07
+    ],
+    [
+     -1.01772,
+     1.45327,
+     -1.76787e-06
+    ],
+    [
+     -8.2437e-07,
+     -1.76787e-06,
+     3.63578
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 61.2014,
+   "in_physical_total": true
+  },
+  "PreloadPrimaryString^PX2-1": {
+   "file": "virtual part inside Assemblies\\PX2.SLDASM: PreloadPrimaryString^PX2.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": true,
+   "hidden_Load": true,
+   "suppressed_Load": true,
+   "group": "strings_Preload",
+   "mass_g": null,
+   "note": "suppressed in Load; see mass_properties_preload.json",
+   "in_physical_total": false
+  },
+  "A. Slider-1": {
+   "file": "Assemblies\\A. Slider.SLDASM",
+   "ref_config": "Default",
+   "kind": "assembly",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": null,
+   "mass_g": 233.050604,
+   "com_B_mm": [
+    -138.79596,
+    0.05526,
+    8.60615
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     39341.6,
+     2767.15,
+     -40389.0
+    ],
+    [
+     2767.15,
+     2207920.0,
+     -241.81
+    ],
+    [
+     -40389.0,
+     -241.81,
+     2198460.0
+    ]
+   ],
+   "material": null,
+   "material_db": null,
+   "density_g_cm3": 2.761772,
+   "volume_mm3": 84384.4516,
+   "aggregate": "composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; hidden children are excluded, so the top-level rows sum to __assembly__.mass_g",
+   "physical_child_parts": 46,
+   "including_hidden": {
+    "mass_g": 236.722091,
+    "com_B_mm": [
+     -138.11145,
+     0.03501,
+     8.64297
+    ],
+    "inertia_com_B_gmm2": [
+     [
+      39874.1,
+      2975.37,
+      -40561.3
+     ],
+     [
+      2975.37,
+      2227780.0,
+      -230.607
+     ],
+     [
+      -40561.3,
+      -230.607,
+      2218390.0
+     ]
+    ],
+    "volume_mm3": 87345.3288,
+    "hidden_children": [
+     "A. Slider-1/IgliCoating-5",
+     "A. Slider-1/IgliCoating-6"
+    ],
+    "source": "SolidWorks subassembly mass properties (hidden children counted)"
+   },
+   "in_physical_total": false
+  },
+  "A. Slider-1/2x2 Oblong Slider-4": {
+   "file": "Bearings\\2x2 Oblong Slider.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "rear_pin_sliders",
+   "mass_g": 0.098306,
+   "com_B_mm": [
+    -19.17769,
+    -12.56992,
+    6.0
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.345775,
+     -1.67918e-17,
+     1.79673e-13
+    ],
+    [
+     -1.67918e-17,
+     0.56964,
+     -1.82103e-17
+    ],
+    [
+     1.79673e-13,
+     -1.82103e-17,
+     0.485054
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 79.2794,
+   "in_physical_total": true
+  },
+  "A. Slider-1/2x2 Oblong Slider-3": {
+   "file": "Bearings\\2x2 Oblong Slider.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "front_pin_sliders",
+   "mass_g": 0.098306,
+   "com_B_mm": [
+    1.28529,
+    -12.56992,
+    -4.11267
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.476903,
+     -8.94624e-17,
+     -0.0326938
+    ],
+    [
+     -8.94624e-17,
+     0.56964,
+     -2.40275e-17
+    ],
+    [
+     -0.0326938,
+     -2.40275e-17,
+     0.353926
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 79.2794,
+   "in_physical_total": true
+  },
+  "A. Slider-1/FrontSpacer-2": {
+   "file": "Components\\FrontSpacer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.442425,
+   "com_B_mm": [
+    10.06393,
+    -9.0,
+    7.96909
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     93.4836,
+     2.94286e-15,
+     -2.21166
+    ],
+    [
+     2.94286e-15,
+     98.9693,
+     7.30772e-14
+    ],
+    [
+     -2.21166,
+     7.30772e-14,
+     7.64931
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 534.2313,
+   "in_physical_total": true
+  },
+  "A. Slider-1/SliderBody_MidPlate2-2": {
+   "file": "Components\\SliderBody_MidPlate2.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 22.188509,
+   "com_B_mm": [
+    -258.12097,
+    -9.0,
+    8.25167
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1283.91,
+     6.00127e-12,
+     -1129.54
+    ],
+    [
+     6.00127e-12,
+     32148.6,
+     1.25023e-12
+    ],
+    [
+     -1129.54,
+     1.25023e-12,
+     30898.0
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 8217.9664,
+   "in_physical_total": true
+  },
+  "A. Slider-1/MirrorSliderBody_OutPlateV2-2": {
+   "file": "Components\\MirrorSliderBody_OutPlateV2.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 23.480792,
+   "com_B_mm": [
+    -117.46089,
+    -11.5,
+    10.24466
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1239.17,
+     -3.29588e-11,
+     -1336.02
+    ],
+    [
+     -3.29588e-11,
+     153362.0,
+     -1.14888e-12
+    ],
+    [
+     -1336.02,
+     -1.14888e-12,
+     152138.0
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 8696.5898,
+   "in_physical_total": true
+  },
+  "A. Slider-1/4.3x0 Oblong Slider-3": {
+   "file": "Bearings\\4.3x0 Oblong Slider.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "rear_pin_sliders",
+   "mass_g": 0.09829,
+   "com_B_mm": [
+    -19.17769,
+    -5.35,
+    6.0
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.296079,
+     -3.22778e-17,
+     3.86249e-13
+    ],
+    [
+     -3.22778e-17,
+     0.588712,
+     -7.67267e-18
+    ],
+    [
+     3.86249e-13,
+     -7.67267e-18,
+     0.59553
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 79.266,
+   "in_physical_total": true
+  },
+  "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2": {
+   "file": "Bearings\\Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "closer_bushings",
+   "mass_g": 0.090326,
+   "com_B_mm": [
+    -7.02376,
+    -4.8552,
+    7.90859
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.488621,
+     -0.0145342,
+     -0.00254558
+    ],
+    [
+     -0.0145342,
+     0.44287,
+     0.00298419
+    ],
+    [
+     -0.00254558,
+     0.00298419,
+     0.35298
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 72.8438,
+   "in_physical_total": true
+  },
+  "A. Slider-1/MirrorSliderBody_MidPlateV2-2": {
+   "file": "Components\\MirrorSliderBody_MidPlateV2.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 39.045229,
+   "com_B_mm": [
+    -106.71366,
+    -5.35198,
+    10.33131
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     2200.46,
+     665.114,
+     11.8507
+    ],
+    [
+     665.114,
+     216247.0,
+     15.3332
+    ],
+    [
+     11.8507,
+     15.3332,
+     214148.0
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 14461.1959,
+   "in_physical_total": true
+  },
+  "A. Slider-1/IgliCoating-4": {
+   "file": "Components\\IgliCoating.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": true,
+   "suppressed_Load": true,
+   "group": "body",
+   "mass_g": null,
+   "note": "suppressed in Load and in Preload: no mass properties",
+   "in_physical_total": false
+  },
+  "A. Slider-1/IgliCoating-3": {
+   "file": "Components\\IgliCoating.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": true,
+   "suppressed_Load": true,
+   "group": "body",
+   "mass_g": null,
+   "note": "suppressed in Load and in Preload: no mass properties",
+   "in_physical_total": false
+  },
+  "A. Slider-1/IgliCoating-2": {
+   "file": "Components\\IgliCoating.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": true,
+   "suppressed_Load": true,
+   "group": "body",
+   "mass_g": null,
+   "note": "suppressed in Load and in Preload: no mass properties",
+   "in_physical_total": false
+  },
+  "A. Slider-1/M3x35-23-3": {
+   "file": "Fasteners\\M3\\M3x35-23.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.562762,
+   "com_B_mm": [
+    -215.88673,
+    4.94155,
+    6.0
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     99.8274,
+     2.1632e-14,
+     3.67342e-31
+    ],
+    [
+     2.1632e-14,
+     3.05707,
+     7.60681e-14
+    ],
+    [
+     3.67342e-31,
+     7.60681e-14,
+     99.8274
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 202.9561,
+   "in_physical_total": true
+  },
+  "A. Slider-1/M3x35-23-2": {
+   "file": "Fasteners\\M3\\M3x35-23.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.562762,
+   "com_B_mm": [
+    -195.08975,
+    4.94155,
+    14.31346
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     99.8274,
+     2.1632e-14,
+     3.67342e-31
+    ],
+    [
+     2.1632e-14,
+     3.05707,
+     7.60681e-14
+    ],
+    [
+     3.67342e-31,
+     7.60681e-14,
+     99.8274
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 202.9561,
+   "in_physical_total": true
+  },
+  "A. Slider-1/SliderBody_OutPlateV2-1": {
+   "file": "Components\\SliderBody_OutPlateV2.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 23.445803,
+   "com_B_mm": [
+    -117.33923,
+    11.5,
+    10.24189
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1238.33,
+     -3.48227e-11,
+     -1339.44
+    ],
+    [
+     -3.48227e-11,
+     153122.0,
+     -1.39568e-12
+    ],
+    [
+     -1339.44,
+     -1.39568e-12,
+     151900.0
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 8683.6307,
+   "in_physical_total": true
+  },
+  "A. Slider-1/SliderBody_MidPlate2-1": {
+   "file": "Components\\SliderBody_MidPlate2.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 22.188509,
+   "com_B_mm": [
+    -258.12097,
+    9.0,
+    8.25167
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1283.91,
+     -2.41908e-12,
+     -1129.54
+    ],
+    [
+     -2.41908e-12,
+     32148.6,
+     -9.64855e-13
+    ],
+    [
+     -1129.54,
+     -9.64855e-13,
+     30898.0
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 8217.9664,
+   "in_physical_total": true
+  },
+  "A. Slider-1/SliderBody_MidPlateV2-1": {
+   "file": "Components\\SliderBody_MidPlateV2.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 39.043629,
+   "com_B_mm": [
+    -106.71651,
+    5.35197,
+    10.33169
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     2200.34,
+     -665.089,
+     10.8006
+    ],
+    [
+     -665.089,
+     216238.0,
+     -15.3317
+    ],
+    [
+     10.8006,
+     -15.3317,
+     214140.0
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 14460.6032,
+   "in_physical_total": true
+  },
+  "A. Slider-1/2x2 Oblong Slider-1": {
+   "file": "Bearings\\2x2 Oblong Slider.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "front_pin_sliders",
+   "mass_g": 0.098306,
+   "com_B_mm": [
+    1.28529,
+    12.56992,
+    -4.11267
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.476903,
+     1.10005e-16,
+     -0.0326938
+    ],
+    [
+     1.10005e-16,
+     0.56964,
+     1.89057e-17
+    ],
+    [
+     -0.0326938,
+     1.89057e-17,
+     0.353926
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 79.2794,
+   "in_physical_total": true
+  },
+  "A. Slider-1/FrontSpacer-1": {
+   "file": "Components\\FrontSpacer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.442425,
+   "com_B_mm": [
+    10.06393,
+    9.0,
+    7.96909
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     93.4836,
+     1.90328e-14,
+     -2.21166
+    ],
+    [
+     1.90328e-14,
+     98.9693,
+     -7.18524e-14
+    ],
+    [
+     -2.21166,
+     -7.18524e-14,
+     7.64931
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 534.2313,
+   "in_physical_total": true
+  },
+  "A. Slider-1/FrontLock-1": {
+   "file": "Components\\FrontLock.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 3.365657,
+   "com_B_mm": [
+    10.06393,
+    0.0,
+    7.96909
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     229.347,
+     -3.83209e-15,
+     -5.16054
+    ],
+    [
+     -3.83209e-15,
+     230.928,
+     -1.67219e-13
+    ],
+    [
+     -5.16054,
+     -1.67219e-13,
+     29.0673
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 1246.5398,
+   "in_physical_total": true
+  },
+  "A. Slider-1/2x2 Oblong Slider-2": {
+   "file": "Bearings\\2x2 Oblong Slider.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "rear_pin_sliders",
+   "mass_g": 0.098306,
+   "com_B_mm": [
+    -19.17769,
+    12.56992,
+    6.0
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.345775,
+     -3.65692e-17,
+     1.79672e-13
+    ],
+    [
+     -3.65692e-17,
+     0.56964,
+     -2.92469e-18
+    ],
+    [
+     1.79672e-13,
+     -2.92469e-18,
+     0.485054
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 79.2794,
+   "in_physical_total": true
+  },
+  "A. Slider-1/M3x25-2": {
+   "file": "Fasteners\\M3\\M3x25.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.826164,
+   "com_B_mm": [
+    9.50027,
+    3.54557,
+    1.0
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     140.106,
+     -3.31551e-14,
+     -1.65436e-15
+    ],
+    [
+     -3.31551e-14,
+     3.53365,
+     -1.12962e-13
+    ],
+    [
+     -1.65436e-15,
+     -1.12962e-13,
+     140.106
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 237.1642,
+   "in_physical_total": true
+  },
+  "A. Slider-1/TriggerLeft-1": {
+   "file": "Components\\TriggerLeft.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "trigger",
+   "mass_g": 8.070181,
+   "com_B_mm": [
+    -217.79711,
+    2.35302,
+    -11.46504
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1558.94,
+     -9.56882,
+     -334.774
+    ],
+    [
+     -9.56882,
+     1869.92,
+     -35.5678
+    ],
+    [
+     -334.774,
+     -35.5678,
+     343.6
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 2988.956,
+   "in_physical_total": true
+  },
+  "A. Slider-1/TriggerRight-1": {
+   "file": "Components\\TriggerRight.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "trigger",
+   "mass_g": 7.702416,
+   "com_B_mm": [
+    -217.7582,
+    -2.32802,
+    -10.92754
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1464.18,
+     9.7412,
+     -331.279
+    ],
+    [
+     9.7412,
+     1774.68,
+     35.1107
+    ],
+    [
+     -331.279,
+     35.1107,
+     341.81
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 2852.7467,
+   "in_physical_total": true
+  },
+  "A. Slider-1/3x33 Dowel-1": {
+   "file": "Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "carriage",
+   "mass_g": 2.157005,
+   "com_B_mm": [
+    1.30018,
+    -2.72537,
+    -4.11928
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     273.008,
+     0.514613,
+     -0.0286432
+    ],
+    [
+     0.514613,
+     2.94403,
+     -0.228526
+    ],
+    [
+     -0.0286432,
+     -0.228526,
+     272.957
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 280.1305,
+   "in_physical_total": true
+  },
+  "A. Slider-1/4.3x0 Oblong Slider-2": {
+   "file": "Bearings\\4.3x0 Oblong Slider.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "rear_pin_sliders",
+   "mass_g": 0.09829,
+   "com_B_mm": [
+    -19.17769,
+    5.35,
+    6.0
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.296079,
+     8.74254e-17,
+     3.86268e-13
+    ],
+    [
+     8.74254e-17,
+     0.588712,
+     3.04104e-18
+    ],
+    [
+     3.86268e-13,
+     3.04104e-18,
+     0.59553
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 79.266,
+   "in_physical_total": true
+  },
+  "A. Slider-1/M3x25-1": {
+   "file": "Fasteners\\M3\\M3x25.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.826164,
+   "com_B_mm": [
+    10.30027,
+    3.54557,
+    18.0
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     140.106,
+     -2.5218e-14,
+     -9.14931e-16
+    ],
+    [
+     -2.5218e-14,
+     3.53365,
+     -1.02683e-13
+    ],
+    [
+     -9.14931e-16,
+     -1.02683e-13,
+     140.106
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 237.1642,
+   "in_physical_total": true
+  },
+  "A. Slider-1/BoltGuide-1": {
+   "file": "Components\\BoltGuide.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 9.339455,
+   "com_B_mm": [
+    -93.51646,
+    0.0,
+    22.32478
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     52.395,
+     0.000211071,
+     -57.5417
+    ],
+    [
+     0.000211071,
+     18785.6,
+     0.000144625
+    ],
+    [
+     -57.5417,
+     0.000144625,
+     18817.5
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 3459.0576,
+   "in_physical_total": true
+  },
+  "A. Slider-1/2x1 Oblong Slider Trimmed-1": {
+   "file": "Bearings\\2x1 Oblong Slider Trimmed.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "closer_bushings",
+   "mass_g": 0.090326,
+   "com_B_mm": [
+    -7.02376,
+    4.8552,
+    7.90859
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.488621,
+     0.0145342,
+     -0.00254558
+    ],
+    [
+     0.0145342,
+     0.44287,
+     -0.00298419
+    ],
+    [
+     -0.00254558,
+     -0.00298419,
+     0.35298
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 72.8438,
+   "in_physical_total": true
+  },
+  "A. Slider-1/3x33 Dowel-2": {
+   "file": "Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "carriage",
+   "mass_g": 2.157005,
+   "com_B_mm": [
+    -19.17769,
+    -2.72537,
+    6.01629
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     272.944,
+     -6.8258e-13,
+     5.41772e-15
+    ],
+    [
+     -6.8258e-13,
+     2.94403,
+     0.563072
+    ],
+    [
+     5.41772e-15,
+     0.563072,
+     273.021
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 280.1305,
+   "in_physical_total": true
+  },
+  "A. Slider-1/PlateSliderV3-4": {
+   "file": "Components\\PlateSliderV3.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "carriage",
+   "mass_g": 1.807542,
+   "com_B_mm": [
+    -3.91456,
+    9.05,
+    7.56195
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     81.147,
+     -2.10647e-14,
+     -0.0915219
+    ],
+    [
+     -2.10647e-14,
+     174.346,
+     -6.28992e-14
+    ],
+    [
+     -0.0915219,
+     -6.28992e-14,
+     94.2865
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 669.4601,
+   "in_physical_total": true
+  },
+  "A. Slider-1/M3 Nut-1": {
+   "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.386219,
+   "com_B_mm": [
+    10.30026,
+    -13.70002,
+    17.99991
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1.14389,
+     -3.98602e-06,
+     7.51266e-06
+    ],
+    [
+     -3.98602e-06,
+     1.92664,
+     -2.74471e-05
+    ],
+    [
+     7.51266e-06,
+     -2.74471e-05,
+     1.14415
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 50.1583,
+   "in_physical_total": true
+  },
+  "A. Slider-1/M3 Nut-2": {
+   "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.386219,
+   "com_B_mm": [
+    9.50026,
+    -13.70002,
+    0.99991
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1.14389,
+     -2.36604e-06,
+     -8.10026e-06
+    ],
+    [
+     -2.36604e-06,
+     1.92664,
+     -2.7634e-05
+    ],
+    [
+     -8.10026e-06,
+     -2.7634e-05,
+     1.14415
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 50.1583,
+   "in_physical_total": true
+  },
+  "A. Slider-1/PlateSliderV3_M-2": {
+   "file": "Components\\PlateSliderV3_M.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "carriage",
+   "mass_g": 1.758292,
+   "com_B_mm": [
+    -4.11936,
+    -9.03955,
+    7.3572
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     78.3305,
+     -0.138071,
+     2.61447
+    ],
+    [
+     -0.138071,
+     168.745,
+     -0.13804
+    ],
+    [
+     2.61447,
+     -0.13804,
+     91.4687
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 651.2192,
+   "in_physical_total": true
+  },
+  "A. Slider-1/M3 4mm Thick Spacer-1": {
+   "file": "Fasteners\\M3\\M3 4mm Thick Spacer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "carriage",
+   "mass_g": 0.11524,
+   "com_B_mm": [
+    1.28529,
+    -16.5,
+    -4.11267
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.48216,
+     -2.13089e-18,
+     2.00778e-33
+    ],
+    [
+     -2.13089e-18,
+     0.657013,
+     -1.37853e-16
+    ],
+    [
+     2.00778e-33,
+     -1.37853e-16,
+     0.48216
+    ]
+   ],
+   "material": "POM Acetal Copolymer",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 1.39,
+   "volume_mm3": 82.9066,
+   "in_physical_total": true
+  },
+  "A. Slider-1/M3 4mm Thick Spacer-2": {
+   "file": "Fasteners\\M3\\M3 4mm Thick Spacer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "carriage",
+   "mass_g": 0.11524,
+   "com_B_mm": [
+    -19.17769,
+    -16.5,
+    6.0
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.48216,
+     -2.19668e-18,
+     6.50463e-33
+    ],
+    [
+     -2.19668e-18,
+     0.657013,
+     -1.37793e-16
+    ],
+    [
+     6.50463e-33,
+     -1.37793e-16,
+     0.48216
+    ]
+   ],
+   "material": "POM Acetal Copolymer",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 1.39,
+   "volume_mm3": 82.9066,
+   "in_physical_total": true
+  },
+  "A. Slider-1/NutV2-1": {
+   "file": "Components\\NutV2.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "nut",
+   "mass_g": 1.978734,
+   "com_B_mm": [
+    -184.83298,
+    0.0,
+    17.59798
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     38.3066,
+     -1.24756e-05,
+     -11.6847
+    ],
+    [
+     -1.24756e-05,
+     49.7992,
+     -1.06634e-05
+    ],
+    [
+     -11.6847,
+     -1.06634e-05,
+     27.5028
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 732.8645,
+   "in_physical_total": true
+  },
+  "A. Slider-1/M3x20 Countersunk-1": {
+   "file": "Fasteners\\M3\\M3x20 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "carriage",
+   "mass_g": 1.124388,
+   "com_B_mm": [
+    3.39699,
+    -0.5375,
+    14.87182
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     41.8395,
+     -1.50562e-15,
+     -7.45712e-31
+    ],
+    [
+     -1.50562e-15,
+     1.71348,
+     1.90416e-14
+    ],
+    [
+     -7.45712e-31,
+     1.90416e-14,
+     41.8395
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 146.0244,
+   "in_physical_total": true
+  },
+  "A. Slider-1/M3x4-1": {
+   "file": "Fasteners\\M3\\M3x4.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "trigger",
+   "mass_g": 0.683174,
+   "com_B_mm": [
+    -218.58139,
+    -1.07362,
+    -34.08654
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.49872,
+     4.26282e-16,
+     2.05005e-17
+    ],
+    [
+     4.26282e-16,
+     2.24778,
+     1.12118e-15
+    ],
+    [
+     2.05005e-17,
+     1.12118e-15,
+     3.49872
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 88.7239,
+   "in_physical_total": true
+  },
+  "A. Slider-1/SliderSpacer-1": {
+   "file": "Components\\SliderSpacer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "carriage",
+   "mass_g": 0.937483,
+   "com_B_mm": [
+    4.08567,
+    -0.0,
+    15.19373
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     23.83,
+     -9.81096e-15,
+     0.441284
+    ],
+    [
+     -9.81096e-15,
+     5.40512,
+     1.42612e-14
+    ],
+    [
+     0.441284,
+     1.42612e-14,
+     22.5806
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 347.2159,
+   "in_physical_total": true
+  },
+  "A. Slider-1/M3x6-1": {
+   "file": "Fasteners\\M3\\M3x6.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "trigger",
+   "mass_g": 0.79203,
+   "com_B_mm": [
+    -218.62271,
+    -1.84195,
+    -12.12002
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     6.25731,
+     1.10646e-15,
+     -1.03398e-16
+    ],
+    [
+     1.10646e-15,
+     2.37025,
+     2.65083e-15
+    ],
+    [
+     -1.03398e-16,
+     2.65083e-15,
+     6.25731
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 102.8611,
+   "in_physical_total": true
+  },
+  "A. Slider-1/Sear-1": {
+   "file": "Components\\Sear.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "sear",
+   "mass_g": 3.463915,
+   "com_B_mm": [
+    -199.03223,
+    -0.0,
+    14.66805
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     72.6281,
+     -4.1978e-14,
+     -38.8514
+    ],
+    [
+     -4.1978e-14,
+     114.978,
+     -1.33784e-14
+    ],
+    [
+     -38.8514,
+     -1.33784e-14,
+     106.245
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 1282.9313,
+   "in_physical_total": true
+  },
+  "A. Slider-1/TriggerSpringSupport-1": {
+   "file": "Components\\TriggerSpringSupport.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.59865,
+   "com_B_mm": [
+    -214.35899,
+    -0.0,
+    13.70027
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     7.2827,
+     1.40468e-15,
+     0.438725
+    ],
+    [
+     1.40468e-15,
+     3.42908,
+     2.63215e-15
+    ],
+    [
+     0.438725,
+     2.63215e-15,
+     6.79429
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 221.7221,
+   "in_physical_total": true
+  },
+  "A. Slider-1/M3x35-23-1": {
+   "file": "Fasteners\\M3\\M3x35-23.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.562762,
+   "com_B_mm": [
+    -185.98673,
+    4.94155,
+    16.0
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     99.8274,
+     2.16437e-14,
+     3.67342e-31
+    ],
+    [
+     2.16437e-14,
+     3.05707,
+     7.60703e-14
+    ],
+    [
+     3.67342e-31,
+     7.60703e-14,
+     99.8274
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 202.9561,
+   "in_physical_total": true
+  },
+  "A. Slider-1/IgliCoating-1": {
+   "file": "Components\\IgliCoating.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.835744,
+   "com_B_mm": [
+    -94.66162,
+    10.25,
+    10.98064
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     104.28,
+     -9.68195e-05,
+     103.218
+    ],
+    [
+     -9.68195e-05,
+     6399.43,
+     -1.03725e-07
+    ],
+    [
+     103.218,
+     -1.03725e-07,
+     6295.23
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 1480.4386,
+   "in_physical_total": true
+  },
+  "A. Slider-1/2x1 Oblong Slider-5": {
+   "file": "Bearings\\2x1 Oblong Slider.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "front_pin_sliders",
+   "mass_g": 0.117728,
+   "com_B_mm": [
+    1.28529,
+    -4.94161,
+    -4.11267
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.722489,
+     -8.41092e-17,
+     -0.0653876
+    ],
+    [
+     -8.41092e-17,
+     0.695549,
+     -2.14623e-16
+    ],
+    [
+     -0.0653876,
+     -2.14623e-16,
+     0.476537
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 94.9416,
+   "in_physical_total": true
+  },
+  "A. Slider-1/IgliCoating-6": {
+   "file": "Components\\IgliCoating.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": true,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.835744,
+   "com_B_mm": [
+    -94.66162,
+    -10.25,
+    10.98064
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     104.28,
+     -9.68195e-05,
+     103.218
+    ],
+    [
+     -9.68195e-05,
+     6399.43,
+     -1.03725e-07
+    ],
+    [
+     103.218,
+     -1.03725e-07,
+     6295.23
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 1480.4386,
+   "in_physical_total": false,
+   "hidden_reason": "hidden in the CAD; mated to MirrorSliderBody_OutPlateV2-2"
+  },
+  "A. Slider-1/IgliCoating-7": {
+   "file": "Components\\IgliCoating.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.835744,
+   "com_B_mm": [
+    -94.66162,
+    -7.75,
+    10.98064
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     104.28,
+     -9.68195e-05,
+     103.218
+    ],
+    [
+     -9.68195e-05,
+     6399.43,
+     -1.03725e-07
+    ],
+    [
+     103.218,
+     -1.03725e-07,
+     6295.23
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 1480.4386,
+   "in_physical_total": true
+  },
+  "A. Slider-1/2x1 Oblong Slider-4": {
+   "file": "Bearings\\2x1 Oblong Slider.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "front_pin_sliders",
+   "mass_g": 0.117728,
+   "com_B_mm": [
+    1.28529,
+    4.94161,
+    -4.11267
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.722489,
+     -8.37998e-17,
+     -0.0653876
+    ],
+    [
+     -8.37998e-17,
+     0.695549,
+     -2.07704e-16
+    ],
+    [
+     -0.0653876,
+     -2.07704e-16,
+     0.476537
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 94.9416,
+   "in_physical_total": true
+  },
+  "A. Slider-1/3x7.5 Dowel-1": {
+   "file": "Fasteners\\3mm\\3x7.5 Dowel.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "carriage",
+   "mass_g": 0.408211,
+   "com_B_mm": [
+    -7.11049,
+    6.25,
+    7.9264
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     2.14311,
+     5.10017e-16,
+     -2.06795e-16
+    ],
+    [
+     5.10017e-16,
+     0.459237,
+     8.50226e-16
+    ],
+    [
+     -2.06795e-16,
+     8.50226e-16,
+     2.14311
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 53.0144,
+   "in_physical_total": true
+  },
+  "A. Slider-1/3x7.5 Dowel-2": {
+   "file": "Fasteners\\3mm\\3x7.5 Dowel.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "carriage",
+   "mass_g": 0.408211,
+   "com_B_mm": [
+    -7.11049,
+    -6.25,
+    7.9264
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     2.14311,
+     3.20509e-16,
+     -3.90424e-31
+    ],
+    [
+     3.20509e-16,
+     0.459237,
+     1.32445e-15
+    ],
+    [
+     -3.90424e-31,
+     1.32445e-15,
+     2.14311
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 53.0144,
+   "in_physical_total": true
+  },
+  "A. Slider-1/IgliCoating-5": {
+   "file": "Components\\IgliCoating.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": true,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.835744,
+   "com_B_mm": [
+    -94.66162,
+    7.75,
+    10.98064
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     104.28,
+     -9.68195e-05,
+     103.218
+    ],
+    [
+     -9.68195e-05,
+     6399.43,
+     -1.03725e-07
+    ],
+    [
+     103.218,
+     -1.03725e-07,
+     6295.23
+    ]
+   ],
+   "material": "iglidur W300",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.24,
+   "volume_mm3": 1480.4386,
+   "in_physical_total": false,
+   "hidden_reason": "hidden in the CAD; mated to SliderBody_MidPlateV2-1 like the visible IgliCoating-1/-7 on the other plates"
+  },
+  "A. Riser-1": {
+   "file": "Assemblies\\A. Riser.SLDASM",
+   "ref_config": "Load",
+   "kind": "assembly",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": null,
+   "mass_g": 675.480782,
+   "com_B_mm": [
+    -253.53686,
+    0.98957,
+    24.02479
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     2742320.0,
+     11402.2,
+     10714.1
+    ],
+    [
+     11402.2,
+     3365870.0,
+     6898.71
+    ],
+    [
+     10714.1,
+     6898.71,
+     5813420.0
+    ]
+   ],
+   "material": null,
+   "material_db": null,
+   "density_g_cm3": 2.443221,
+   "volume_mm3": 276471.4609,
+   "aggregate": "composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; hidden children are excluded, so the top-level rows sum to __assembly__.mass_g",
+   "physical_child_parts": 58,
+   "including_hidden": "no hidden child: same as the values above",
+   "in_physical_total": false
+  },
+  "A. Riser-1/M4x8-3": {
+   "file": "Fasteners\\M4\\M4x8.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.83938,
+   "com_B_mm": [
+    -274.12543,
+    88.36847,
+    23.39992
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     24.2818,
+     4.18631,
+     -1.94852e-06
+    ],
+    [
+     4.18631,
+     9.77996,
+     7.27197e-06
+    ],
+    [
+     -1.94852e-06,
+     7.27197e-06,
+     25.4035
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 238.8805,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x18-6": {
+   "file": "Fasteners\\M4\\M4x18.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 2.806991,
+   "com_B_mm": [
+    -262.44365,
+    -13.55,
+    27.13183
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     132.08,
+     -1.15163e-20,
+     0.000211033
+    ],
+    [
+     -1.15163e-20,
+     132.08,
+     -7.84949e-14
+    ],
+    [
+     0.000211033,
+     -7.84949e-14,
+     10.5935
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 364.5443,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x18-2": {
+   "file": "Fasteners\\M4\\M4x18.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 2.806991,
+   "com_B_mm": [
+    -284.44365,
+    4.45,
+    27.13179
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     132.08,
+     -1.15163e-20,
+     0.000211033
+    ],
+    [
+     -1.15163e-20,
+     132.08,
+     -7.84949e-14
+    ],
+    [
+     0.000211033,
+     -7.84949e-14,
+     10.5935
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 364.5443,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x18-8": {
+   "file": "Fasteners\\M4\\M4x18.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 2.806991,
+   "com_B_mm": [
+    -292.44365,
+    -13.55,
+    27.13178
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     132.08,
+     -1.15163e-20,
+     0.000211033
+    ],
+    [
+     -1.15163e-20,
+     132.08,
+     -7.84949e-14
+    ],
+    [
+     0.000211033,
+     -7.84949e-14,
+     10.5935
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 364.5443,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x8-4": {
+   "file": "Fasteners\\M4\\M4x8.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.83938,
+   "com_B_mm": [
+    -329.4989,
+    67.31954,
+    23.39982
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     24.2818,
+     4.18631,
+     -1.94852e-06
+    ],
+    [
+     4.18631,
+     9.77996,
+     7.27197e-06
+    ],
+    [
+     -1.94852e-06,
+     7.27197e-06,
+     25.4035
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 238.8805,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x8-5": {
+   "file": "Fasteners\\M4\\M4x8.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.83938,
+   "com_B_mm": [
+    -318.39075,
+    70.29596,
+    23.39984
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     24.2818,
+     4.18631,
+     -1.94852e-06
+    ],
+    [
+     4.18631,
+     9.77996,
+     7.27197e-06
+    ],
+    [
+     -1.94852e-06,
+     7.27197e-06,
+     25.4035
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 238.8805,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x18-4": {
+   "file": "Fasteners\\M4\\M4x18.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 2.806991,
+   "com_B_mm": [
+    -262.44365,
+    13.45,
+    27.13183
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     132.08,
+     -1.15228e-20,
+     0.000211033
+    ],
+    [
+     -1.15228e-20,
+     132.08,
+     -7.84875e-14
+    ],
+    [
+     0.000211033,
+     -7.84875e-14,
+     10.5935
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 364.5443,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x18-3": {
+   "file": "Fasteners\\M4\\M4x18.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 2.806991,
+   "com_B_mm": [
+    -269.44365,
+    4.45,
+    27.13182
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     132.08,
+     -1.15228e-20,
+     0.000211033
+    ],
+    [
+     -1.15228e-20,
+     132.08,
+     -7.84875e-14
+    ],
+    [
+     0.000211033,
+     -7.84875e-14,
+     10.5935
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 364.5443,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x18-5": {
+   "file": "Fasteners\\M4\\M4x18.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 2.806991,
+   "com_B_mm": [
+    -269.44365,
+    -4.55,
+    27.13182
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     132.08,
+     -1.15228e-20,
+     0.000211033
+    ],
+    [
+     -1.15228e-20,
+     132.08,
+     -7.84875e-14
+    ],
+    [
+     0.000211033,
+     -7.84875e-14,
+     10.5935
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 364.5443,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3x6-2": {
+   "file": "Fasteners\\M3\\M3x6.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.79203,
+   "com_B_mm": [
+    -276.56517,
+    82.01902,
+    5.39991
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     5.99693,
+     0.971766,
+     -4.52309e-07
+    ],
+    [
+     0.971766,
+     2.63063,
+     1.68804e-06
+    ],
+    [
+     -4.52309e-07,
+     1.68804e-06,
+     6.25731
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 102.8611,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x18-7": {
+   "file": "Fasteners\\M4\\M4x18.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 2.806991,
+   "com_B_mm": [
+    -284.44365,
+    -4.55,
+    27.13179
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     132.08,
+     -1.15204e-20,
+     0.000211033
+    ],
+    [
+     -1.15204e-20,
+     132.08,
+     -7.84903e-14
+    ],
+    [
+     0.000211033,
+     -7.84903e-14,
+     10.5935
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 364.5443,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3x16-2": {
+   "file": "Fasteners\\M3\\M3x16.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.336311,
+   "com_B_mm": [
+    -267.60271,
+    61.73963,
+    25.17776
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     47.2908,
+     -4.54949e-15,
+     7.69671e-05
+    ],
+    [
+     -4.54949e-15,
+     47.2908,
+     -1.86963e-14
+    ],
+    [
+     7.69671e-05,
+     -1.86963e-14,
+     2.98256
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 173.5469,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3x16-3": {
+   "file": "Fasteners\\M3\\M3x16.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.336311,
+   "com_B_mm": [
+    -261.5923,
+    72.14996,
+    25.17777
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     47.2908,
+     -1.24077e-15,
+     7.69671e-05
+    ],
+    [
+     -1.24077e-15,
+     47.2908,
+     -2.53526e-14
+    ],
+    [
+     7.69671e-05,
+     -2.53526e-14,
+     2.98256
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 173.5469,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3 Washer-2": {
+   "file": "Fasteners\\M3\\M3 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.115236,
+   "com_B_mm": [
+    -267.60269,
+    61.73963,
+    16.64993
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.433745,
+     2.42275e-18,
+     -7.4511e-07
+    ],
+    [
+     2.42275e-18,
+     0.433745,
+     1.80611e-16
+    ],
+    [
+     -7.4511e-07,
+     1.80611e-16,
+     0.862688
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 14.9658,
+   "in_physical_total": true
+  },
+  "A. Riser-1/25mm Limb-2": {
+   "file": "Components\\25mm Limb.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limbs_Load",
+   "mass_g": 65.88232,
+   "com_B_mm": [
+    -201.10584,
+    68.40952,
+    4.30016
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     13247.6,
+     32051.9,
+     0.13333
+    ],
+    [
+     32051.9,
+     438855.0,
+     0.140436
+    ],
+    [
+     0.13333,
+     0.140436,
+     445776.0
+    ]
+   ],
+   "material": "GFRP UD glass-epoxy (bow limb)",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.9,
+   "volume_mm3": 34674.9055,
+   "in_physical_total": true
+  },
+  "A. Riser-1/TopCylLimbRetainer-2": {
+   "file": "Components\\TopCylLimbRetainer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 8.534928,
+   "com_B_mm": [
+    -269.91583,
+    70.3724,
+    14.00902
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     648.664,
+     0.0552264,
+     -5.28081
+    ],
+    [
+     0.0552264,
+     648.473,
+     19.7121
+    ],
+    [
+     -5.28081,
+     19.7121,
+     449.114
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 3161.0843,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3 Nut-3": {
+   "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.386219,
+   "com_B_mm": [
+    -261.59228,
+    72.14987,
+    15.19992
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1.14389,
+     8.10031e-06,
+     1.00634e-06
+    ],
+    [
+     8.10031e-06,
+     1.14415,
+     -2.76339e-05
+    ],
+    [
+     1.00634e-06,
+     -2.76339e-05,
+     1.92664
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 50.1583,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3 Washer-3": {
+   "file": "Fasteners\\M3\\M3 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.115236,
+   "com_B_mm": [
+    -261.59228,
+    72.14996,
+    16.64994
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.433745,
+     -4.04195e-19,
+     -7.4511e-07
+    ],
+    [
+     -4.04195e-19,
+     0.433745,
+     8.53669e-17
+    ],
+    [
+     -7.4511e-07,
+     8.53669e-17,
+     0.862688
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 14.9658,
+   "in_physical_total": true
+  },
+  "A. Riser-1/LimbCushion-2": {
+   "file": "Components\\LimbCushion.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.675011,
+   "com_B_mm": [
+    -276.55274,
+    81.97194,
+    6.34599
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     36.3899,
+     -7.61439,
+     -0.0122816
+    ],
+    [
+     -7.61439,
+     62.7623,
+     0.0480702
+    ],
+    [
+     -0.0122816,
+     0.0480702,
+     43.1261
+    ]
+   ],
+   "material": "TPU 95A",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.21,
+   "volume_mm3": 1384.3069,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3 Nut-2": {
+   "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.386219,
+   "com_B_mm": [
+    -267.60278,
+    61.73963,
+    15.19991
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1.14415,
+     -8.10026e-06,
+     -2.89932e-05
+    ],
+    [
+     -8.10026e-06,
+     1.14389,
+     -2.36605e-06
+    ],
+    [
+     -2.89932e-05,
+     -2.36605e-06,
+     1.92664
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 50.1583,
+   "in_physical_total": true
+  },
+  "A. Riser-1/25mm Limb-3": {
+   "file": "Components\\25mm Limb.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limbs_Load",
+   "mass_g": 65.88232,
+   "com_B_mm": [
+    -201.1059,
+    -68.50952,
+    42.49993
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     13247.6,
+     -32051.9,
+     -1.636
+    ],
+    [
+     -32051.9,
+     438855.0,
+     0.0290822
+    ],
+    [
+     -1.636,
+     0.0290822,
+     445776.0
+    ]
+   ],
+   "material": "GFRP UD glass-epoxy (bow limb)",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.9,
+   "volume_mm3": 34674.9055,
+   "in_physical_total": true
+  },
+  "A. Riser-1/25mm Limb-4": {
+   "file": "Components\\25mm Limb.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limbs_Load",
+   "mass_g": 65.88232,
+   "com_B_mm": [
+    -201.10584,
+    -68.50952,
+    4.29993
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     13247.6,
+     -32051.9,
+     -1.636
+    ],
+    [
+     -32051.9,
+     438855.0,
+     0.0290822
+    ],
+    [
+     -1.636,
+     0.0290822,
+     445776.0
+    ]
+   ],
+   "material": "GFRP UD glass-epoxy (bow limb)",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.9,
+   "volume_mm3": 34674.9055,
+   "in_physical_total": true
+  },
+  "A. Riser-1/TopCylLimbRetainer-3": {
+   "file": "Components\\TopCylLimbRetainer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 8.534928,
+   "com_B_mm": [
+    -269.91586,
+    -70.4724,
+    32.79082
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     648.664,
+     -0.0552948,
+     5.2815
+    ],
+    [
+     -0.0552948,
+     648.473,
+     19.7121
+    ],
+    [
+     5.2815,
+     19.7121,
+     449.114
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 3161.0843,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M5x50-2": {
+   "file": "Fasteners\\M5\\M5x50.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 8.941561,
+   "com_B_mm": [
+    -269.80386,
+    -70.05049,
+    29.62247
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     2522.32,
+     0.00320049,
+     -0.14932
+    ],
+    [
+     0.00320049,
+     2522.33,
+     -0.0880944
+    ],
+    [
+     -0.14932,
+     -0.0880944,
+     40.6812
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 1161.2417,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3x16-4": {
+   "file": "Fasteners\\M3\\M3x16.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.336311,
+   "com_B_mm": [
+    -267.60271,
+    -61.83963,
+    25.17776
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     47.2908,
+     -1.24077e-15,
+     7.69671e-05
+    ],
+    [
+     -1.24077e-15,
+     47.2908,
+     -4.07083e-14
+    ],
+    [
+     7.69671e-05,
+     -4.07083e-14,
+     2.98256
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 173.5469,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3x16-5": {
+   "file": "Fasteners\\M3\\M3x16.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.336311,
+   "com_B_mm": [
+    -261.5923,
+    -72.24996,
+    25.17777
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     47.2908,
+     -4.87295e-21,
+     7.69671e-05
+    ],
+    [
+     -4.87295e-21,
+     47.2908,
+     -3.18454e-14
+    ],
+    [
+     7.69671e-05,
+     -3.18454e-14,
+     2.98256
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 173.5469,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3x16-6": {
+   "file": "Fasteners\\M3\\M3x16.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.336311,
+   "com_B_mm": [
+    -278.01304,
+    -67.85004,
+    25.17775
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     47.2908,
+     4.13586e-16,
+     7.69671e-05
+    ],
+    [
+     4.13586e-16,
+     47.2908,
+     -4.48213e-14
+    ],
+    [
+     7.69671e-05,
+     -4.48213e-14,
+     2.98256
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 173.5469,
+   "in_physical_total": true
+  },
+  "A. Riser-1/FrontLimbHolder-2": {
+   "file": "Components\\FrontLimbHolder.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 6.360868,
+   "com_B_mm": [
+    -277.74387,
+    -86.51785,
+    23.39991
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1298.38,
+     35.9269,
+     0.00198666
+    ],
+    [
+     35.9269,
+     1422.84,
+     6.2408e-05
+    ],
+    [
+     0.00198666,
+     6.2408e-05,
+     154.709
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 2355.8769,
+   "in_physical_total": true
+  },
+  "A. Riser-1/LimbCushion-4": {
+   "file": "Components\\LimbCushion.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.675011,
+   "com_B_mm": [
+    -276.5524,
+    -82.07203,
+    6.34599
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     36.3888,
+     7.61238,
+     -0.0134274
+    ],
+    [
+     7.61238,
+     62.7635,
+     -0.0477632
+    ],
+    [
+     -0.0134274,
+     -0.0477632,
+     43.1261
+    ]
+   ],
+   "material": "TPU 95A",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.21,
+   "volume_mm3": 1384.3069,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x8-10": {
+   "file": "Fasteners\\M4\\M4x8.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.83938,
+   "com_B_mm": [
+    -329.4989,
+    -67.41954,
+    23.39982
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     24.2818,
+     -4.18631,
+     -1.94852e-06
+    ],
+    [
+     -4.18631,
+     9.77996,
+     -7.27197e-06
+    ],
+    [
+     -1.94852e-06,
+     -7.27197e-06,
+     25.4035
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 238.8805,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x8-6": {
+   "file": "Fasteners\\M4\\M4x8.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.83938,
+   "com_B_mm": [
+    -274.12543,
+    -88.46847,
+    23.39992
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     24.2818,
+     -4.18631,
+     -1.94852e-06
+    ],
+    [
+     -4.18631,
+     9.77996,
+     -7.27197e-06
+    ],
+    [
+     -1.94852e-06,
+     -7.27197e-06,
+     25.4035
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 238.8805,
+   "in_physical_total": true
+  },
+  "A. Riser-1/25mm Limb Preload-4": {
+   "file": "Components\\25mm Limb Preload.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": true,
+   "suppressed_Load": true,
+   "group": "limbs_Preload",
+   "mass_g": null,
+   "note": "suppressed in Load; see mass_properties_preload.json",
+   "in_physical_total": false
+  },
+  "A. Riser-1/M4x8-8": {
+   "file": "Fasteners\\M4\\M4x8.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.83938,
+   "com_B_mm": [
+    -318.39075,
+    -70.39596,
+    23.39984
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     24.2818,
+     -4.18631,
+     -1.94852e-06
+    ],
+    [
+     -4.18631,
+     9.77996,
+     -7.27197e-06
+    ],
+    [
+     -1.94852e-06,
+     -7.27197e-06,
+     25.4035
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 238.8805,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x8-9": {
+   "file": "Fasteners\\M4\\M4x8.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.83938,
+   "com_B_mm": [
+    -340.60704,
+    -64.44312,
+    23.3998
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     24.2818,
+     -4.18631,
+     -1.94852e-06
+    ],
+    [
+     -4.18631,
+     9.77996,
+     -7.27197e-06
+    ],
+    [
+     -1.94852e-06,
+     -7.27197e-06,
+     25.4035
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 238.8805,
+   "in_physical_total": true
+  },
+  "A. Riser-1/LimbCushion-3": {
+   "file": "Components\\LimbCushion.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.675011,
+   "com_B_mm": [
+    -276.5528,
+    -82.07194,
+    40.45384
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     36.3899,
+     7.61439,
+     0.0122582
+    ],
+    [
+     7.61439,
+     62.7623,
+     0.0480967
+    ],
+    [
+     0.0122582,
+     0.0480967,
+     43.1261
+    ]
+   ],
+   "material": "TPU 95A",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.21,
+   "volume_mm3": 1384.3069,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x8-7": {
+   "file": "Fasteners\\M4\\M4x8.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.83938,
+   "com_B_mm": [
+    -281.85284,
+    -86.39792,
+    23.3999
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     24.2818,
+     -4.18631,
+     -1.94852e-06
+    ],
+    [
+     -4.18631,
+     9.77996,
+     -7.27197e-06
+    ],
+    [
+     -1.94852e-06,
+     -7.27197e-06,
+     25.4035
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 238.8805,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3x6-4": {
+   "file": "Fasteners\\M3\\M3x6.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.79203,
+   "com_B_mm": [
+    -276.56523,
+    -82.11902,
+    41.39991
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     5.99693,
+     -0.971766,
+     -4.52309e-07
+    ],
+    [
+     -0.971766,
+     2.63063,
+     -1.68804e-06
+    ],
+    [
+     -4.52309e-07,
+     -1.68804e-06,
+     6.25731
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 102.8611,
+   "in_physical_total": true
+  },
+  "A. Riser-1/25mm Limb Preload-3": {
+   "file": "Components\\25mm Limb Preload.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": true,
+   "suppressed_Load": true,
+   "group": "limbs_Preload",
+   "mass_g": null,
+   "note": "suppressed in Load; see mass_properties_preload.json",
+   "in_physical_total": false
+  },
+  "A. Riser-1/M3x6-3": {
+   "file": "Fasteners\\M3\\M3x6.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.79203,
+   "com_B_mm": [
+    -276.56517,
+    -82.11902,
+    5.39991
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     5.99693,
+     -0.971766,
+     -4.52309e-07
+    ],
+    [
+     -0.971766,
+     2.63063,
+     -1.68804e-06
+    ],
+    [
+     -4.52309e-07,
+     -1.68804e-06,
+     6.25731
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 102.8611,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x12 Countersunk-2": {
+   "file": "Fasteners\\M4\\M4x12 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.416261,
+   "com_B_mm": [
+    -241.64364,
+    -5.3,
+    21.96252
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     23.1492,
+     -2.48155e-15,
+     3.06528e-05
+    ],
+    [
+     -2.48155e-15,
+     23.1492,
+     -1.26127e-14
+    ],
+    [
+     3.06528e-05,
+     -1.26127e-14,
+     5.50309
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 183.9301,
+   "in_physical_total": true
+  },
+  "A. Riser-1/RearLimbHolder-2": {
+   "file": "Components\\RearLimbHolder.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 22.998021,
+   "com_B_mm": [
+    -332.11157,
+    -65.50879,
+    23.40032
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     7211.87,
+     630.267,
+     -0.157974
+    ],
+    [
+     630.267,
+     8695.53,
+     0.033703
+    ],
+    [
+     -0.157974,
+     0.033703,
+     2075.17
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 8517.7857,
+   "in_physical_total": true
+  },
+  "A. Riser-1/25mm Limb Preload-2": {
+   "file": "Components\\25mm Limb Preload.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": true,
+   "suppressed_Load": true,
+   "group": "limbs_Preload",
+   "mass_g": null,
+   "note": "suppressed in Load; see mass_properties_preload.json",
+   "in_physical_total": false
+  },
+  "A. Riser-1/BottomCylLimbRetainer-2": {
+   "file": "Components\\BottomCylLimbRetainer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 9.582131,
+   "com_B_mm": [
+    -269.90346,
+    -70.42623,
+    12.72392
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     849.285,
+     -0.0998365,
+     -4.0403
+    ],
+    [
+     -0.0998365,
+     848.939,
+     -15.0788
+    ],
+    [
+     -4.0403,
+     -15.0788,
+     459.214
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 3548.9375,
+   "in_physical_total": true
+  },
+  "A. Riser-1/RiserLeft-1": {
+   "file": "Components\\RiserLeft.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 93.26021,
+   "com_B_mm": [
+    -285.8414,
+    45.85923,
+    23.5515
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     51083.3,
+     6199.29,
+     120.113
+    ],
+    [
+     6199.29,
+     59434.1,
+     869.518
+    ],
+    [
+     120.113,
+     869.518,
+     108443.0
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 34540.8184,
+   "in_physical_total": true
+  },
+  "A. Riser-1/TopCylLimbRetainer-1": {
+   "file": "Components\\TopCylLimbRetainer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 8.534928,
+   "com_B_mm": [
+    -269.91587,
+    70.3724,
+    32.79082
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     648.664,
+     0.0553025,
+     5.28277
+    ],
+    [
+     0.0553025,
+     648.473,
+     -19.7117
+    ],
+    [
+     5.28277,
+     -19.7117,
+     449.114
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 3161.0843,
+   "in_physical_total": true
+  },
+  "A. Riser-1/RiserRight-1": {
+   "file": "Components\\RiserRight.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 93.261051,
+   "com_B_mm": [
+    -285.84136,
+    -45.95904,
+    23.55152
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     51083.6,
+     -6199.32,
+     120.149
+    ],
+    [
+     -6199.32,
+     59434.0,
+     -869.562
+    ],
+    [
+     120.149,
+     -869.562,
+     108443.0
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 34541.13,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M5x50-1": {
+   "file": "Fasteners\\M5\\M5x50.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 8.941561,
+   "com_B_mm": [
+    -269.80144,
+    69.94967,
+    29.62247
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     2522.33,
+     0.00602457,
+     0.179668
+    ],
+    [
+     0.00602457,
+     2522.33,
+     -0.0247531
+    ],
+    [
+     0.179668,
+     -0.0247531,
+     40.6812
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 1161.2417,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3x6-1": {
+   "file": "Fasteners\\M3\\M3x6.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.79203,
+   "com_B_mm": [
+    -276.56523,
+    82.01902,
+    41.39991
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     5.99693,
+     0.971766,
+     -4.52309e-07
+    ],
+    [
+     0.971766,
+     2.63063,
+     1.68804e-06
+    ],
+    [
+     -4.52309e-07,
+     1.68804e-06,
+     6.25731
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 102.8611,
+   "in_physical_total": true
+  },
+  "A. Riser-1/BottomCylLimbRetainer-1": {
+   "file": "Components\\BottomCylLimbRetainer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 9.582131,
+   "com_B_mm": [
+    -269.90345,
+    70.32624,
+    12.72392
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     849.285,
+     0.0998259,
+     -4.03911
+    ],
+    [
+     0.0998259,
+     848.939,
+     15.0791
+    ],
+    [
+     -4.03911,
+     15.0791,
+     459.214
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 3548.9375,
+   "in_physical_total": true
+  },
+  "A. Riser-1/RearLimbHolder-1": {
+   "file": "Components\\RearLimbHolder.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 22.998021,
+   "com_B_mm": [
+    -332.11157,
+    65.40879,
+    23.39932
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     7211.87,
+     -630.267,
+     0.17582
+    ],
+    [
+     -630.267,
+     8695.53,
+     0.0315134
+    ],
+    [
+     0.17582,
+     0.0315134,
+     2075.17
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 8517.7857,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x8-1": {
+   "file": "Fasteners\\M4\\M4x8.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.83938,
+   "com_B_mm": [
+    -340.60704,
+    64.34312,
+    23.3998
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     24.2818,
+     4.18631,
+     -1.94852e-06
+    ],
+    [
+     4.18631,
+     9.77996,
+     7.27197e-06
+    ],
+    [
+     -1.94852e-06,
+     7.27197e-06,
+     25.4035
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 238.8805,
+   "in_physical_total": true
+  },
+  "A. Riser-1/FrontLimbHolder-1": {
+   "file": "Components\\FrontLimbHolder.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 6.360868,
+   "com_B_mm": [
+    -277.74387,
+    86.41785,
+    23.39991
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1298.38,
+     -35.9269,
+     0.00198666
+    ],
+    [
+     -35.9269,
+     1422.84,
+     -6.2408e-05
+    ],
+    [
+     0.00198666,
+     -6.2408e-05,
+     154.709
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 2355.8769,
+   "in_physical_total": true
+  },
+  "A. Riser-1/25mm Limb Preload-1": {
+   "file": "Components\\25mm Limb Preload.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": true,
+   "suppressed_Load": true,
+   "group": "limbs_Preload",
+   "mass_g": null,
+   "note": "suppressed in Load; see mass_properties_preload.json",
+   "in_physical_total": false
+  },
+  "A. Riser-1/LimbCushion-1": {
+   "file": "Components\\LimbCushion.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.675011,
+   "com_B_mm": [
+    -276.55246,
+    81.97203,
+    40.45384
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     36.3888,
+     -7.61238,
+     0.013404
+    ],
+    [
+     -7.61238,
+     62.7635,
+     -0.0477897
+    ],
+    [
+     0.013404,
+     -0.0477897,
+     43.1261
+    ]
+   ],
+   "material": "TPU 95A",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.21,
+   "volume_mm3": 1384.3069,
+   "in_physical_total": true
+  },
+  "A. Riser-1/RiserClamp-1": {
+   "file": "Components\\RiserClamp.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 40.987645,
+   "com_B_mm": [
+    -276.83083,
+    -0.04996,
+    31.32441
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     5078.72,
+     0.0092058,
+     159.434
+    ],
+    [
+     0.0092058,
+     11207.9,
+     0.00707288
+    ],
+    [
+     159.434,
+     0.00707288,
+     15787.5
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 15180.6092,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x18-1": {
+   "file": "Fasteners\\M4\\M4x18.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 2.806991,
+   "com_B_mm": [
+    -292.44365,
+    13.45,
+    27.13178
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     132.08,
+     -1.15228e-20,
+     0.000211033
+    ],
+    [
+     -1.15228e-20,
+     132.08,
+     -7.84875e-14
+    ],
+    [
+     0.000211033,
+     -7.84875e-14,
+     10.5935
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 364.5443,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3x16-1": {
+   "file": "Fasteners\\M3\\M3x16.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.336311,
+   "com_B_mm": [
+    -278.01304,
+    67.75004,
+    25.17775
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     47.2908,
+     8.27178e-16,
+     7.69671e-05
+    ],
+    [
+     8.27178e-16,
+     47.2908,
+     -1.19609e-14
+    ],
+    [
+     7.69671e-05,
+     -1.19609e-14,
+     2.98256
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 173.5469,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x8-2": {
+   "file": "Fasteners\\M4\\M4x8.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.83938,
+   "com_B_mm": [
+    -281.85284,
+    86.29792,
+    23.3999
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     24.2818,
+     4.18631,
+     -1.94852e-06
+    ],
+    [
+     4.18631,
+     9.77996,
+     7.27197e-06
+    ],
+    [
+     -1.94852e-06,
+     7.27197e-06,
+     25.4035
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 238.8805,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3 Washer-1": {
+   "file": "Fasteners\\M3\\M3 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.115236,
+   "com_B_mm": [
+    -278.01302,
+    67.75004,
+    16.64991
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     0.433745,
+     -8.08757e-19,
+     -7.4511e-07
+    ],
+    [
+     -8.08757e-19,
+     0.433745,
+     2.75856e-16
+    ],
+    [
+     -7.4511e-07,
+     2.75856e-16,
+     0.862688
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 14.9658,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M3 Nut-1": {
+   "file": "Fasteners\\M3\\M3 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.386219,
+   "com_B_mm": [
+    -278.01302,
+    67.75013,
+    15.19989
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1.14389,
+     8.10021e-06,
+     -3.72574e-06
+    ],
+    [
+     8.10021e-06,
+     1.14415,
+     2.7634e-05
+    ],
+    [
+     -3.72574e-06,
+     2.7634e-05,
+     1.92664
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 50.1583,
+   "in_physical_total": true
+  },
+  "A. Riser-1/M4x12 Countersunk-1": {
+   "file": "Fasteners\\M4\\M4x12 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 1.416261,
+   "com_B_mm": [
+    -241.64364,
+    5.2,
+    21.96252
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     23.1492,
+     4.96308e-15,
+     3.06528e-05
+    ],
+    [
+     4.96308e-15,
+     23.1492,
+     -1.15634e-14
+    ],
+    [
+     3.06528e-05,
+     -1.15634e-14,
+     5.50309
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 183.9301,
+   "in_physical_total": true
+  },
+  "A. Riser-1/25mm Limb-1": {
+   "file": "Components\\25mm Limb.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "limbs_Load",
+   "mass_g": 65.88232,
+   "com_B_mm": [
+    -201.1059,
+    68.40952,
+    42.50016
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     13247.6,
+     32051.9,
+     0.13333
+    ],
+    [
+     32051.9,
+     438855.0,
+     0.140436
+    ],
+    [
+     0.13333,
+     0.140436,
+     445776.0
+    ]
+   ],
+   "material": "GFRP UD glass-epoxy (bow limb)",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 1.9,
+   "volume_mm3": 34674.9055,
+   "in_physical_total": true
+  },
+  "A. Handles-1": {
+   "file": "Assemblies\\A. Handles.SLDASM",
+   "ref_config": "Default",
+   "kind": "assembly",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": null,
+   "mass_g": 701.156372,
+   "com_B_mm": [
+    -292.36366,
+    0.09256,
+    -25.74042
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     1473560.0,
+     -32.6904,
+     -305400.0
+    ],
+    [
+     -32.6904,
+     2134630.0,
+     -532.687
+    ],
+    [
+     -305400.0,
+     -532.687,
+     1081610.0
+    ]
+   ],
+   "material": null,
+   "material_db": null,
+   "density_g_cm3": 2.862904,
+   "volume_mm3": 244910.9009,
+   "aggregate": "composed here from the child parts that count as physical (in_physical_total), parallel-axis theorem; hidden children are excluded, so the top-level rows sum to __assembly__.mass_g",
+   "physical_child_parts": 27,
+   "including_hidden": {
+    "mass_g": 877.197096,
+    "com_B_mm": [
+     -291.32048,
+     3.56647,
+     -26.90989
+    ],
+    "inertia_com_B_gmm2": [
+     [
+      1854510.0,
+      -4622.69,
+      -396163.0
+     ],
+     [
+      -4622.69,
+      2569920.0,
+      25695.7
+     ],
+     [
+      -396163.0,
+      25695.7,
+      1227370.0
+     ]
+    ],
+    "volume_mm3": 310111.1691,
+    "hidden_children": [
+     "A. Handles-1/BoltSpring-1",
+     "A. Handles-1/HandleStock-1"
+    ],
+    "source": "SolidWorks subassembly mass properties (hidden children counted)"
+   },
+   "in_physical_total": false
+  },
+  "A. Handles-1/HandleRight-1": {
+   "file": "Components\\HandleRight.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 164.268757,
+   "com_B_mm": [
+    -289.6454,
+    -18.02964,
+    -34.47204
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     306946.0,
+     -689.823,
+     -68419.0
+    ],
+    [
+     -689.823,
+     362207.0,
+     -6830.08
+    ],
+    [
+     -68419.0,
+     -6830.08,
+     58870.1
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 60840.2802,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M6x16-1": {
+   "file": "Fasteners\\M6\\M6x16.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 6.611808,
+   "com_B_mm": [
+    -308.20625,
+    15.0,
+    15.28974
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     97.344,
+     2.22647e-13,
+     88.6724
+    ],
+    [
+     2.22647e-13,
+     303.996,
+     -1.03429e-13
+    ],
+    [
+     88.6724,
+     -1.03429e-13,
+     265.947
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 858.6763,
+   "in_physical_total": true
+  },
+  "A. Handles-1/Tensioner-1": {
+   "file": "Components\\Tensioner.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 32.315611,
+   "com_B_mm": [
+    -218.10891,
+    -0.05004,
+    17.84763
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     8243.52,
+     0.0250778,
+     499.729
+    ],
+    [
+     0.0250778,
+     11522.4,
+     -0.00348591
+    ],
+    [
+     499.729,
+     -0.00348591,
+     19266.9
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 11968.7448,
+   "in_physical_total": true
+  },
+  "A. Handles-1/HandleMiddle-1": {
+   "file": "Components\\HandleMiddle.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 94.169818,
+   "com_B_mm": [
+    -289.45305,
+    -0.04999,
+    -0.46968
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     18546.9,
+     0.000707264,
+     -9660.97
+    ],
+    [
+     0.000707264,
+     42240.0,
+     -0.013122
+    ],
+    [
+     -9660.97,
+     -0.013122,
+     28541.6
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 34877.7103,
+   "in_physical_total": true
+  },
+  "A. Handles-1/HandleLeft-1": {
+   "file": "Components\\HandleLeft.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 169.763924,
+   "com_B_mm": [
+    -289.601,
+    17.90091,
+    -33.48037
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     313417.0,
+     697.011,
+     -69429.0
+    ],
+    [
+     697.011,
+     369850.0,
+     6931.94
+    ],
+    [
+     -69429.0,
+     6931.94,
+     60185.0
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 62875.5273,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M4x30-1": {
+   "file": "Fasteners\\M4\\M4x30.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 3.968123,
+   "com_B_mm": [
+    -304.94399,
+    -1.13361,
+    -0.1629
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     447.82,
+     -3.71535e-13,
+     -4.65529e-30
+    ],
+    [
+     -3.71535e-13,
+     12.9157,
+     2.74334e-13
+    ],
+    [
+     -4.65529e-30,
+     2.74334e-13,
+     447.82
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 515.3407,
+   "in_physical_total": true
+  },
+  "A. Handles-1/TopHandle-1": {
+   "file": "Components\\TopHandle.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 81.852766,
+   "com_B_mm": [
+    -347.25201,
+    -0.03169,
+    -2.77539
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     72413.1,
+     23.0005,
+     -18113.1
+    ],
+    [
+     23.0005,
+     46090.2,
+     11.6216
+    ],
+    [
+     -18113.1,
+     11.6216,
+     98918.0
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 30315.8391,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M4 Nut-1": {
+   "file": "Fasteners\\M4\\M4 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.7089,
+   "com_B_mm": [
+    -226.38678,
+    -12.95938,
+    17.66814
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.34052,
+     -2.81864e-06,
+     -5.92197e-06
+    ],
+    [
+     -2.81864e-06,
+     5.80257,
+     8.57152e-07
+    ],
+    [
+     -5.92197e-06,
+     8.57152e-07,
+     3.34053
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 92.065,
+   "in_physical_total": true
+  },
+  "A. Handles-1/CableKnob-1": {
+   "file": "Components\\CableKnob.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.796127,
+   "com_B_mm": [
+    -188.18679,
+    27.67687,
+    19.55373
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     13.6795,
+     -9.74532e-21,
+     -1.9849e-05
+    ],
+    [
+     -9.74532e-21,
+     13.6795,
+     5.61017e-15
+    ],
+    [
+     -1.9849e-05,
+     5.61017e-15,
+     25.1061
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 294.862,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M6 Washer-1": {
+   "file": "Fasteners\\M6\\M6 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.946232,
+   "com_B_mm": [
+    -188.18677,
+    27.67687,
+    12.15016
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     11.0408,
+     -9.11362e-21,
+     -1.85623e-05
+    ],
+    [
+     -9.11362e-21,
+     11.0408,
+     5.24651e-15
+    ],
+    [
+     -1.85623e-05,
+     5.24651e-15,
+     21.7267
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 122.8873,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M4x30-6": {
+   "file": "Fasteners\\M4\\M4x30.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 3.968123,
+   "com_B_mm": [
+    -304.6983,
+    -1.13361,
+    -36.89306
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     447.82,
+     -3.64655e-13,
+     7.34684e-31
+    ],
+    [
+     -3.64655e-13,
+     12.9157,
+     2.92689e-13
+    ],
+    [
+     7.34684e-31,
+     2.92689e-13,
+     447.82
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 515.3407,
+   "in_physical_total": true
+  },
+  "A. Handles-1/HandleStock-1": {
+   "file": "Components\\HandleStock.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": true,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 171.289255,
+   "com_B_mm": [
+    -289.55337,
+    17.88691,
+    -33.20551
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     315294.0,
+     734.975,
+     -70015.2
+    ],
+    [
+     734.975,
+     372425.0,
+     7002.59
+    ],
+    [
+     -70015.2,
+     7002.59,
+     60933.8
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 63440.4647,
+   "in_physical_total": false,
+   "hidden_reason": "master-model stock body for the handle parts (derived parts are separate components): not a physical part, counting it double-counts the handles"
+  },
+  "A. Handles-1/M3x8 Countersunk-1": {
+   "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.471251,
+   "com_B_mm": [
+    -221.14704,
+    -0.05,
+    21.91851
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.63578,
+     -1.51759e-17,
+     4.61557e-06
+    ],
+    [
+     -1.51759e-17,
+     3.63578,
+     -1.29951e-15
+    ],
+    [
+     4.61557e-06,
+     -1.29951e-15,
+     0.9787
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 61.2014,
+   "in_physical_total": true
+  },
+  "A. Handles-1/BoltSpring-1": {
+   "file": "Components\\BoltSpring.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": true,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 4.751469,
+   "com_B_mm": [
+    -201.08613,
+    -0.05004,
+    27.47064
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     210.722,
+     0.00377607,
+     -192.454
+    ],
+    [
+     0.00377607,
+     1082.4,
+     0.000637502
+    ],
+    [
+     -192.454,
+     0.000637502,
+     1190.77
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 1759.8034,
+   "in_physical_total": false,
+   "hidden_reason": "hidden in the CAD; material 6061-T6 assigned to a part named BoltSpring"
+  },
+  "A. Handles-1/M6x16 Countersunk-1": {
+   "file": "Fasteners\\M6\\M6x16 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 4.329986,
+   "com_B_mm": [
+    -188.18678,
+    27.67687,
+    15.875
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     128.827,
+     -6.61749e-15,
+     0.000152667
+    ],
+    [
+     -6.61749e-15,
+     128.827,
+     -3.1817e-14
+    ],
+    [
+     0.000152667,
+     -3.1817e-14,
+     40.9395
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 562.3358,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M6 Nut-1": {
+   "file": "Fasteners\\M6\\M6 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 2.561017,
+   "com_B_mm": [
+    -188.18676,
+    27.67686,
+    8.90015
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     27.0836,
+     7.3439e-05,
+     -9.52694e-06
+    ],
+    [
+     7.3439e-05,
+     27.0836,
+     -3.33397e-05
+    ],
+    [
+     -9.52694e-06,
+     -3.33397e-05,
+     43.6051
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 332.5996,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M4x30-7": {
+   "file": "Fasteners\\M4\\M4x30.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 3.968123,
+   "com_B_mm": [
+    -226.38678,
+    2.53361,
+    17.66814
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     447.82,
+     -3.42111e-13,
+     2.4291e-14
+    ],
+    [
+     -3.42111e-13,
+     12.9157,
+     3.34413e-13
+    ],
+    [
+     2.4291e-14,
+     3.34413e-13,
+     447.82
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 515.3407,
+   "in_physical_total": true
+  },
+  "A. Handles-1/HandleSwivel-1": {
+   "file": "Components\\HandleSwivel.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "handle_swivel",
+   "mass_g": 95.751955,
+   "com_B_mm": [
+    -303.20293,
+    0.20008,
+    -78.64529
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     85180.1,
+     -0.10106,
+     -4376.25
+    ],
+    [
+     -0.10106,
+     96190.5,
+     0.0165705
+    ],
+    [
+     -4376.25,
+     0.0165705,
+     23892.2
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 35463.6871,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M4x30-3": {
+   "file": "Fasteners\\M4\\M4x30.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 3.968123,
+   "com_B_mm": [
+    -279.29597,
+    -1.13361,
+    12.99991
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     447.82,
+     -3.71535e-13,
+     -4.65529e-30
+    ],
+    [
+     -3.71535e-13,
+     12.9157,
+     2.74334e-13
+    ],
+    [
+     -4.65529e-30,
+     2.74334e-13,
+     447.82
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 515.3407,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M6x16-3": {
+   "file": "Fasteners\\M6\\M6x16.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 6.611808,
+   "com_B_mm": [
+    -308.20625,
+    -15.0,
+    15.28974
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     97.344,
+     2.2265e-13,
+     88.6724
+    ],
+    [
+     2.2265e-13,
+     303.996,
+     -1.0343e-13
+    ],
+    [
+     88.6724,
+     -1.0343e-13,
+     265.947
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 858.6763,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M4x30-5": {
+   "file": "Fasteners\\M4\\M4x30.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 3.968123,
+   "com_B_mm": [
+    -272.62739,
+    -1.13361,
+    4.40143
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     447.82,
+     -3.71525e-13,
+     -4.66196e-30
+    ],
+    [
+     -3.71525e-13,
+     12.9157,
+     2.74326e-13
+    ],
+    [
+     -4.66196e-30,
+     2.74326e-13,
+     447.82
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 515.3407,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M4x30-4": {
+   "file": "Fasteners\\M4\\M4x30.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 3.968123,
+   "com_B_mm": [
+    -290.30503,
+    -1.13361,
+    -13.27627
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     447.82,
+     -3.71525e-13,
+     -4.66196e-30
+    ],
+    [
+     -3.71525e-13,
+     12.9157,
+     2.74326e-13
+    ],
+    [
+     -4.66196e-30,
+     2.74326e-13,
+     447.82
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 515.3407,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M6x16-2": {
+   "file": "Fasteners\\M6\\M6x16.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 6.611808,
+   "com_B_mm": [
+    -308.20625,
+    0.0,
+    15.28974
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     97.344,
+     2.2265e-13,
+     88.6724
+    ],
+    [
+     2.2265e-13,
+     303.996,
+     -1.0343e-13
+    ],
+    [
+     88.6724,
+     -1.0343e-13,
+     265.947
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 858.6763,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M3x8 Countersunk-3": {
+   "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.471251,
+   "com_B_mm": [
+    -212.48679,
+    -5.05,
+    21.96853
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.63578,
+     -1.51759e-17,
+     4.61557e-06
+    ],
+    [
+     -1.51759e-17,
+     3.63578,
+     -1.29914e-15
+    ],
+    [
+     4.61557e-06,
+     -1.29914e-15,
+     0.9787
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 61.2014,
+   "in_physical_total": true
+  },
+  "A. Handles-1/CableKnob-2": {
+   "file": "Components\\CableKnob.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.796127,
+   "com_B_mm": [
+    -188.18679,
+    -27.77687,
+    19.55373
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     13.6795,
+     -9.74532e-21,
+     -1.9849e-05
+    ],
+    [
+     -9.74532e-21,
+     13.6795,
+     5.61017e-15
+    ],
+    [
+     -1.9849e-05,
+     5.61017e-15,
+     25.1061
+    ]
+   ],
+   "material": "6061-T6 (SS)",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 294.862,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M6 Nut-2": {
+   "file": "Fasteners\\M6\\M6 Nut.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 2.561017,
+   "com_B_mm": [
+    -188.18676,
+    -27.77686,
+    8.90017
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     27.0836,
+     -7.34389e-05,
+     -4.78714e-05
+    ],
+    [
+     -7.34389e-05,
+     27.0836,
+     -3.33399e-05
+    ],
+    [
+     -4.78714e-05,
+     -3.33399e-05,
+     43.6051
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 332.5996,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M6x16 Countersunk-2": {
+   "file": "Fasteners\\M6\\M6x16 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 4.329986,
+   "com_B_mm": [
+    -188.18678,
+    -27.77687,
+    15.875
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     128.827,
+     -4.35963e-20,
+     0.000152667
+    ],
+    [
+     -4.35963e-20,
+     128.827,
+     -2.77192e-14
+    ],
+    [
+     0.000152667,
+     -2.77192e-14,
+     40.9395
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 562.3358,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M6 Washer-2": {
+   "file": "Fasteners\\M6\\M6 Washer.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.946232,
+   "com_B_mm": [
+    -188.18677,
+    -27.77687,
+    12.15016
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     11.0408,
+     -9.11362e-21,
+     -1.85623e-05
+    ],
+    [
+     -9.11362e-21,
+     11.0408,
+     5.24651e-15
+    ],
+    [
+     -1.85623e-05,
+     5.24651e-15,
+     21.7267
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 122.8873,
+   "in_physical_total": true
+  },
+  "A. Handles-1/M3x8 Countersunk-2": {
+   "file": "Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": false,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "body",
+   "mass_g": 0.471251,
+   "com_B_mm": [
+    -212.48679,
+    4.95,
+    21.96853
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3.63578,
+     -1.51833e-17,
+     4.61557e-06
+    ],
+    [
+     -1.51833e-17,
+     3.63578,
+     -1.29968e-15
+    ],
+    [
+     4.61557e-06,
+     -1.29968e-15,
+     0.9787
+    ]
+   ],
+   "material": "Alloy Steel",
+   "material_db": "SOLIDWORKS Materials",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 61.2014,
+   "in_physical_total": true
+  },
+  "PreloadSecondaryString^PX2-1": {
+   "file": "virtual part inside Assemblies\\PX2.SLDASM: PreloadSecondaryString^PX2.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": true,
+   "hidden_Load": true,
+   "suppressed_Load": true,
+   "group": "strings_Preload",
+   "mass_g": null,
+   "note": "suppressed in Load; see mass_properties_preload.json",
+   "in_physical_total": false
+  },
+  "LoadSecondaryString^PX2-1": {
+   "file": "virtual part inside Assemblies\\PX2.SLDASM: LoadSecondaryString^PX2.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "virtual": true,
+   "hidden_Load": false,
+   "suppressed_Load": false,
+   "group": "strings_Load",
+   "mass_g": 3.988036,
+   "com_B_mm": [
+    -113.79201,
+    0.00097,
+    20.74275
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     9482.17,
+     -0.140375,
+     -87.9523
+    ],
+    [
+     -0.140375,
+     8789.74,
+     -0.00385675
+    ],
+    [
+     -87.9523,
+     -0.00385675,
+     18265.5
+    ]
+   ],
+   "material": "Dyneema (UHMWPE fibre)",
+   "material_db": "PX2 Materials",
+   "density_g_cm3": 0.975,
+   "volume_mm3": 4090.2929,
+   "in_physical_total": true
+  }
+ }
+}

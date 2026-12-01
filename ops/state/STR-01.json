@@ -1,7 +1,7 @@
 {
  "task": "STR-01",
- "state": "rework",
- "audits": 0,
+ "state": "done",
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -31,12 +31,47 @@
    "to": "rework",
    "by": "SUP",
    "note": "SUP 21:40: sent back before the audit verdict; content not judged. Both commits on origin/task/STR-01 (f1af6b6, c73846a) carry a personal name and school e-mail as author and committer. The repository is public (CLAUDE.md, never relaxed) and a merge would put the address on main for good. Same fault"
+  },
+  {
+   "t": "2026-11-30T23:53:10+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T00:06:18+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T00:10:23+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T00:31:03+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W",
+   "note": "audit #1 pass"
+  },
+  {
+   "t": "2026-12-01T00:43:08+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/STR-01",
  "by": "SUP",
- "time": "2026-11-30T21:29:56+01:00",
- "note": "SUP 21:40: sent back before the audit verdict; content not judged. Both commits on origin/task/STR-01 (f1af6b6, c73846a) carry a personal name and school e-mail as author and committer. The repository is public (CLAUDE.md, never relaxed) and a merge would put the address on main for good. Same fault as DRY-01 (ops/audits/DRY-01.1.md). Do: (1) in your clone run git config --show-origin --get-all user.email (and user.name) and say in the report where the personal identity comes from; (2) recreate the branch commits with author AND committer px2-winder at users.noreply.github.com (the helper does it with git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com), file contents unchanged; (3) replace origin/task/STR-01 so that neither old commit is on any ref; (4) check that git log origin/main..HEAD with format %ae %ce shows only the noreply address, then submit. If the forced push is denied, write the exact command in the wip note and stop. Do not write the personal address in any file.",
- "commit": "c73846a87ccb9309811ce4a6cd807113697f943e",
+ "time": "2026-12-01T00:43:08+01:00",
+ "note": "merged into main",
+ "commit": "710965224ad961d726c364f37bbb9468d6cebfc3",
  "auditor": "AUD-W"
 }
