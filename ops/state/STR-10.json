@@ -1,6 +1,6 @@
 {
  "task": "STR-10",
- "state": "audited",
+ "state": "rework",
  "audits": 2,
  "attempts": 0,
  "history": [
@@ -59,12 +59,19 @@
    "to": "audited",
    "by": "AUD-M2",
    "note": "audit #2 pass"
+  },
+  {
+   "t": "2026-12-01T13:39:43+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "merge conflict with main: merge origin/main into your branch, resolve, resubmit"
   }
  ],
  "branch": "task/STR-10",
- "by": "AUD-M2",
- "time": "2026-12-01T12:53:46+01:00",
- "note": "audit #2 pass",
+ "by": "SUP",
+ "time": "2026-12-01T13:39:43+01:00",
+ "note": "merge conflict with main: merge origin/main into your branch, resolve, resubmit",
  "commit": "7b21c31c7dbc4d9034139eac7987bf72f1248114",
  "auditor": "AUD-M2"
 }
