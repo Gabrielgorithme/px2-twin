@@ -129,12 +129,33 @@
    "to": "parked",
    "by": "GABRIEL",
    "note": "Held by Gabriel: the running session started on the superseded heat-treat direction. Unpark to rework once request SUP-1796142134 is applied (insert ground from pre-hardened stock, no heat treatment, uncalibrated microscope)."
+  },
+  {
+   "t": "2026-12-01T18:37:27+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 18:40 per Gabriel (request SUP-1796142134): rework with audit TRIG-03.3 'What would close it' as the direction, under Gabriel's means. Insert from already-hardened stock, ground to shape, NO heat treatment, nothing milled in it; every insert feature makeable by grinding, spec names the grinding "
+  },
+  {
+   "t": "2026-12-01T20:16:58+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T21:07:46+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "TRIG",
+   "note": "Gabriel: option A (insert 1.0 / rebate 0.35 / tip 0.65) cannot pass the bond-lost rebate-root check, and every fix leaves option A. A6 (ground from bought-hardened stock, root radius = wheel corner, 7075 chamfer + floor reliefs) passes R9b on the shoulder flat with the heel bond line (worst 242.7 MP"
   }
  ],
  "branch": "task/TRIG-03",
- "by": "GABRIEL",
- "time": "2026-12-01T18:14:26+01:00",
- "note": "Held by Gabriel: the running session started on the superseded heat-treat direction. Unpark to rework once request SUP-1796142134 is applied (insert ground from pre-hardened stock, no heat treatment, uncalibrated microscope).",
+ "by": "TRIG",
+ "time": "2026-12-01T21:07:46+01:00",
+ "note": "Gabriel: option A (insert 1.0 / rebate 0.35 / tip 0.65) cannot pass the bond-lost rebate-root check, and every fix leaves option A. A6 (ground from bought-hardened stock, root radius = wheel corner, 7075 chamfer + floor reliefs) passes R9b on the shoulder flat with the heel bond line (worst 242.7 MP",
  "commit": "3d28fca987114f196ef0a9943c0c5e243ee19409",
  "auditor": "AUD-M2"
 }
