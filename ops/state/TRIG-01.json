@@ -1,7 +1,7 @@
 {
  "task": "TRIG-01",
- "state": "auditing",
- "audits": 0,
+ "state": "audited",
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -94,12 +94,19 @@
    "to": "auditing",
    "by": "AUD-W",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T05:09:16+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W",
+   "note": "audit #1 pass"
   }
  ],
  "branch": "task/TRIG-01",
  "by": "AUD-W",
- "time": "2026-12-01T03:37:15+01:00",
- "note": "",
+ "time": "2026-12-01T05:09:16+01:00",
+ "note": "audit #1 pass",
  "commit": "a2f3e45a44a00aa41cb422a46e46a3031d8df77d",
  "auditor": "AUD-W"
 }
