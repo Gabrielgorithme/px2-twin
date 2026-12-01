@@ -57,7 +57,7 @@
     "before": 3.5011,
     "after": 3.5968
    },
-   "computed_by": "C:/PX2work/run/CAD.scratch/if3_after.py (shapely on latch_polygons of the CAD-02 snapshot and the CAD-01 envelope support face, support translated by +0.2306 z); interference check in SolidWorks (trigger zone, Load): no interference involving the support, triggers or MidPlates"
+   "computed_by": "data/cad_exports/tools/cad03_if3_gap.py (shapely on the latch polygons of the CAD-02 snapshot and the CAD-01 envelope support face, support translated by +0.2306 z; first run as a scratch script in session 1, same numbers); interference check in SolidWorks (trigger zone, Load): no interference involving the support, triggers or MidPlates"
   },
   "fix10_HandleStock": {
    "component": "A. Handles-1/HandleStock-1",
