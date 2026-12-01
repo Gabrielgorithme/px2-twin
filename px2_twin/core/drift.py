@@ -54,7 +54,8 @@ KNOWN_SNAPSHOTS = {
     "trigger_v3_midarm_keepout.json": "not a CAD reading: TRIG keep-out derived from the envelope",
     "trigger_v3_spec_B.json": "not a CAD reading: TRIG profile spec, not as-built",
     ASBUILT_FILE: "read (CAD-02, as merged): y_extents (sliders, carriage plates, midarm levels), string_seat channel, lever_grip, "
-                  "materials, limb section and card, Load primary string sketch, cable posts, nut pivot, trigger blade front edge",
+                  "materials, limb section and card, Load primary string sketch, cable posts, nut pivot, trigger blade front edge, "
+                  "PinPaths rear line (rear stop)",
 }
 
 # Every entry of data/cad_exports/ this version knows about. An entry not listed here is a CAD export drift has not
@@ -268,13 +269,15 @@ def _read_pivots(c, put, R):
         put(key, tuple(float(v) for v in lm[key]["cad_world_xz"]), "mm", f"{E_SRC} frame.landmarks.{key} ({what})")
 
 
-@_reader("rear_stop_x", "stow_x_saved", "alpha_rear_stop", "alpha_stow")
+@_reader("rear_stop_x_doc", "stow_x_saved", "alpha_rear_stop", "alpha_stow")
 def _read_linkage(c, put, R):
     lk = c["env"]["linkage"]
     # Not a CAD read: the export tool was given this number as an input and wrote it back (kind=document).
-    put("rear_stop_x", float(lk["rear_pin_x_rear_stop_B"]), "mm",
+    # The CAD read of the rear stop is `rear_stop_x` (_read_asb_pin_paths); this quoted value is its cross-check.
+    put("rear_stop_x_doc", float(lk["rear_pin_x_rear_stop_B"]), "mm",
         f"an input of the export, echoed in {E_SRC} linkage.rear_pin_x_rear_stop_B ({DOC_TOOLING}); same number as {DOC_CHANGES} sec. 2 "
-        "(PinPaths rear line z 6, x -183.52 -> -19.18). No snapshot re-reads the PinPaths sketch", kind="document")
+        "(PinPaths rear line z 6, x -183.52 -> -19.18). A quoted value: the sketch itself is read from the CAD-02 snapshot "
+        "(reading rear_stop_x)", kind="document")
     put("stow_x_saved", float(lk["validation_vs_saved_assembly"]["cad_slider_pin_B"][0]), "mm",
         f"{E_SRC} linkage.validation_vs_saved_assembly.cad_slider_pin_B (saved Load pose)")
     put("alpha_rear_stop", float(lk["alpha_deg_rear_stop"]), "deg",
@@ -813,6 +816,49 @@ def _read_asb_nut_pivot(c, put, R):
     put("asb_nut_pivot", tuple(round(float(v), 4) for v in npv["value_B"]), "mm", f"{A_SRC} nut_pivot.value_B ({npv['source']})")
 
 
+PIN_PATHS_MASTER = "PinPaths-SliderBody_SlotMaster"
+
+
+def _rear_path_line(sketch: dict, pin, what: str) -> tuple[float, float, float]:
+    """(rear end x, front end x, z) of the sketch line that carries the rear pin of the saved pose.
+
+    Found by where it is: the one line parallel to x, at the pin's z, whose x range holds the pin. Its ends are then
+    reported whatever they are.
+    """
+    hits = []
+    for ln in sketch["lines"]:
+        p0, p1 = [float(v) for v in ln["p0_B"]], [float(v) for v in ln["p1_B"]]
+        if abs(p0[2] - p1[2]) > SIZE_TOL or abs(p0[2] - pin[1]) > LEN_TOL:
+            continue
+        lo, hi = min(p0[0], p1[0]), max(p0[0], p1[0])
+        if lo - LEN_TOL <= pin[0] <= hi + LEN_TOL:
+            hits.append((round(lo, 4), round(hi, 4), round(p0[2], 4) + 0.0))
+    if len(hits) != 1:
+        raise ValueError(f"{what}: expected one line parallel to x holding the rear pin {tuple(pin)}, found {len(hits)}")
+    return hits[0]
+
+
+@_reader("rear_stop_x", "asb_rear_path_z", "asb_rear_stop_x_slot", "asb_rear_stop_x_local")
+def _read_asb_pin_paths(c, put, R):
+    """Rear stop = rear end of the rear-pin path line of the PinPaths sketch (CAD-02 as_drawn: ISketch.GetLines2 mapped to B).
+
+    Audit CORE-09.1 finding 1: until this reader the rear stop was compared with a quoted value only.
+    """
+    pp = _asb(c)["pin_paths"]
+    pin = _rear_pin_saved(c)
+    sk = pp["as_drawn"]["sketches"]
+    where = f"{A_SRC} pin_paths.as_drawn.sketches['{PIN_PATHS_MASTER}'].lines"
+    x_rear, _x_front, z = _rear_path_line(sk[PIN_PATHS_MASTER], pin, PIN_PATHS_MASTER)
+    put("rear_stop_x", x_rear, "mm",
+        f"{where}: rear end of the line that holds the rear pin of the saved pose {tuple(pin)} (sketch of SliderBody_OutPlateV2-1 read "
+        "with ISketch.GetLines2, mapped to B; mate RearPin_TravelLimit counts its 0 from this end)")
+    put("asb_rear_path_z", z, "mm", f"{where}: z of the line that holds the rear pin of the saved pose")
+    put("asb_rear_stop_x_slot", round(float(pp["rear"]["x_from"]), 4), "mm",
+        f"{A_SRC} pin_paths.rear.x_from ({pp['rear']['source']}; {pp.get('provenance')})")
+    put("asb_rear_stop_x_local", _rear_path_line(sk["PinPathsLocal"], pin, "PinPathsLocal")[0], "mm",
+        f"{A_SRC} pin_paths.as_drawn.sketches['PinPathsLocal'].lines: rear end of the line that holds the rear pin of the saved pose")
+
+
 @_reader("trigger_blade_R_range")
 def _read_asb_trigger_blade(c, put, R):
     fe = _asb(c)["trigger_finger"]["front_edge"]
@@ -1058,7 +1104,8 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
     "carriage.has_closer_rod": Cad(["closer_rod_present"], _v("closer_rod_present"), tol=0, unit=""),
     "carriage.closer_rod_C": Cad(["closer_rod_C"], _v("closer_rod_C")),
     "carriage.rear_stop_x_B": Cad(["rear_stop_x"], _v("rear_stop_x"),
-                                  note="compared with a quoted value only; the CAD read that bounds it is derived:rear_stop_within_rear_slot"),
+                                  note="read from the PinPaths sketch line (CAD-02 snapshot); the quoted -183.52 is cad_crosscheck:doc:rear_stop_x "
+                                       "and the slot that bounds it is derived:rear_stop_within_rear_slot"),
     # ---- plates and sliders ----
     "plates_sliders.t_mid_mm": Cad(["mid_outer_y", "mid_inner_y"], lambda R: R["mid_outer_y"].value - R["mid_inner_y"].value, tol=SIZE_TOL,
                                    note="4 mm only for x >= -189.5 (Cut-MidRearRelief); the slot zone is inside it"),
@@ -1366,7 +1413,7 @@ def _derived_rows(d: DesignSpec, R: dict[str, CadReading]) -> list[Row]:
 
     kin = "alpha = acos((R^2 + d^2 - L^2) / (2 R d)), d = |S - P|, with the twin's R, L, pivot and rear-pin z"
     for key, x_key, x_fixed in (("alpha_stow", "stow_x_saved", None), ("alpha_catch", None, -35.21),
-                                ("alpha_full_draw", None, -180.8), ("alpha_rear_stop", "rear_stop_x", None)):
+                                ("alpha_full_draw", None, -180.8), ("alpha_rear_stop", "rear_stop_x_doc", None)):
         def alpha_row(key=key, x_key=x_key, x_fixed=x_fixed):
             x_s = R[x_key].value if x_key else x_fixed
             a = round(_alpha(lv.crank_radius_mm, lv.midarm_length_mm, P, x_s, cg.zR), 3)
@@ -1471,8 +1518,8 @@ def _derived_rows(d: DesignSpec, R: dict[str, CadReading]) -> list[Row]:
                    f"(diametral clearance {round(rd.value - ps.dowel_d_mm, 4)} mm)")
     add("derived:rear_pin_fits_midarm_bore", ["midarm_rear_bore_d"], "mm", midarm_bore_row)
 
-    # The rear pin axis cannot go further back than the centre of the rear slot's round end. A bound, and the only
-    # CAD read behind the rear stop: carriage.rear_stop_x_B itself is compared with a quoted value.
+    # The rear pin axis cannot go further back than the centre of the rear slot's round end. A bound. The rear stop itself
+    # (carriage.rear_stop_x_B) is compared with the PinPaths sketch line of the CAD-02 snapshot.
     def rear_stop_row():
         rd = R["rear_slot_rear_end_x"]
         ok = cg.rear_stop_x_B >= rd.value - LEN_TOL
@@ -1692,6 +1739,16 @@ CROSS_CHECKS = (
     ("asb:post_loop_on_knob", "asb_post_pos", "asb_post_loop", None,
      "CableKnob-1 axis (left) vs the +y cable loop centre of LoadSecondaryString Sketch3 (right): the cable sits in the knob groove"),
     ("asb:lever_reach", "lever_reach", "asb_lever_reach", None, "PlateArm-1 farthest point, envelope (left) vs CAD-02 lever_grip (right)"),
+    ("doc:rear_stop_x", "rear_stop_x", "rear_stop_x_doc", None,
+     "rear stop: rear end of the PinPaths rear line, CAD-02 sketch read (left) vs the quoted -183.52 (right: change log sec. 2, "
+     "echoed by the envelope export, which computed alpha at the rear stop with it); not a twin value"),
+    ("asb:rear_stop_x_slot", "rear_stop_x", "asb_rear_stop_x_slot", None,
+     "rear stop: PinPaths sketch line (left) vs CAD-02's pin_paths.rear.x_from, derived from the OutPlateV2 rear slot end cap + 1.45 "
+     "(right); not a twin value"),
+    ("asb:rear_stop_x_local", "rear_stop_x", "asb_rear_stop_x_local", None,
+     "rear stop: master sketch PinPaths-SliderBody_SlotMaster (left) vs the second sketch PinPathsLocal (right); not a twin value"),
+    ("asb:rear_path_z", "rear_slot_z", "asb_rear_path_z", None,
+     "rear-pin path z: centre line of the mid plate's rear slot, envelope (left) vs the PinPaths rear line, CAD-02 (right); not a twin value"),
     ("mirror:slider_y", "asb_slider_y", "asb_slider_y_mirror", None,
      "+y sliders (left) vs -y sliders mirrored (right), CAD-02; not a twin value"),
     ("mirror:carriage_plate_band", "asb_carriage_plate_band", "asb_carriage_plate_band_mirror", None,

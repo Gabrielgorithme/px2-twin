@@ -126,6 +126,9 @@ def test_new_asbuilt_preset_changes_only_what_cad02_gives():
     assert (a["latch"]["nut_material_name"], a["latch"]["sear_material_name"]) == ("7075-T6", "4140 steel")
     desc = load_preset(AS_BUILT).description
     assert "Assumed, not read from the CAD: grip_radius_mm" in desc and "Kept from before" in desc
+    # audit CORE-09.1 finding 2: the half gap is not a CAD value (the CAD pair is face to face) and must not be listed as confirmed
+    confirmed, kept = desc.split("Kept from before")[0], desc.split("Kept from before")[1]
+    assert "midarm_gap_half_mm" not in confirmed and "midarm_gap_half_mm 0.5" in kept and "NOT confirmed by the CAD" in kept
 
 
 def test_asbuilt_differs_from_frozen_only_where_the_cad_says():
@@ -227,7 +230,10 @@ def test_cad00_cross_checks_agree_with_envelope(readings):
                        "cad_crosscheck:doc:limb_width", "cad_crosscheck:doc:limb_thickness", "cad_crosscheck:doc:limb_E",
                        "cad_crosscheck:doc:string_seat_C", "cad_crosscheck:asb:nut_pivot", "cad_crosscheck:asb:post_pos",
                        "cad_crosscheck:asb:post_neg", "cad_crosscheck:asb:post_loop_on_knob", "cad_crosscheck:asb:lever_reach",
-                       "cad_crosscheck:mirror:slider_y", "cad_crosscheck:mirror:carriage_plate_band", "cad_crosscheck:asb:midarm_levels"}
+                       "cad_crosscheck:mirror:slider_y", "cad_crosscheck:mirror:carriage_plate_band", "cad_crosscheck:asb:midarm_levels",
+                       # rework CORE-09.1 finding 1: the rear stop from the PinPaths sketch, with its quoted value as a cross-check
+                       "cad_crosscheck:doc:rear_stop_x", "cad_crosscheck:asb:rear_stop_x_slot",
+                       "cad_crosscheck:asb:rear_stop_x_local", "cad_crosscheck:asb:rear_path_z"}
     assert all(r.status == "match" for r in xs.values()), {k: (r.twin, r.cad) for k, r in xs.items()}
     # an injected disagreement between the two CAD reads is reported
     bad = copy.deepcopy(readings)
@@ -775,6 +781,32 @@ def m_asb_post_moved(X):
     X["asb"]["strings"]["anchors"]["secondary"]["cable_posts"]["CableKnob-1"]["axis_B_xy"][1] += 0.5
 
 
+def _rear_lines(X):
+    """The rear-pin path line (z 6) of both PinPaths sketches in the CAD-02 snapshot copy."""
+    sk = X["asb"]["pin_paths"]["as_drawn"]["sketches"]
+    return [ln for name in ("PinPaths-SliderBody_SlotMaster", "PinPathsLocal") for ln in sk[name]["lines"] if ln["p0_B"][2] == 6.0]
+
+
+@_x
+def m_asb_rear_stop_moved(X):
+    """A CAD pass that moves the rear stop 1 mm forward: both sketches and the slot-derived value (audit CORE-09.1 finding 1)."""
+    for ln in _rear_lines(X):
+        ln["p0_B"][0] += 1.0
+    X["asb"]["pin_paths"]["rear"]["x_from"] += 1.0
+
+
+@_x
+def m_asb_rear_stop_sketch_only(X):
+    """Only the master sketch line moves: the slot-derived value and the second sketch no longer agree with it."""
+    _rear_lines(X)[0]["p0_B"][0] += 1.0
+
+
+@_x
+def m_asb_rear_line_gone(X):
+    sk = X["asb"]["pin_paths"]["as_drawn"]["sketches"]["PinPaths-SliderBody_SlotMaster"]
+    sk["lines"] = [ln for ln in sk["lines"] if ln["p0_B"][2] != 6.0]
+
+
 @_x
 def m_asb_nut_pivot(X):
     X["asb"]["nut_pivot"]["value_B"][1] = 16.5
@@ -827,7 +859,15 @@ def m_pack_nut_material(X):
 CASES = [
     ("_read_dims", m_crank_dim, "lever.crank_radius_mm", "drift", 87.0),
     ("_read_pivots", m_lever_pivot, "lever.pivot_B", "drift", (-229.8867, 7.0)),
-    ("_read_linkage", m_rear_stop, "carriage.rear_stop_x_B", "drift", -182.0),
+    # Rework CORE-09.1 finding 1: the rear stop is read from the PinPaths sketch (CAD-02). The quoted value the envelope export
+    # echoes is now the right-hand side of a cross-check, so the same edit is reported there (and on alpha at the rear stop).
+    ("_read_linkage", m_rear_stop, "cad_crosscheck:doc:rear_stop_x", "drift", -182.0),
+    ("_read_linkage", m_rear_stop, "derived:alpha_rear_stop", "drift", None),
+    ("_read_asb_pin_paths", m_asb_rear_stop_moved, "carriage.rear_stop_x_B", "drift", -182.5197),
+    ("_read_asb_pin_paths", m_asb_rear_stop_moved, "cad_crosscheck:doc:rear_stop_x", "drift", -183.52),
+    ("_read_asb_pin_paths", m_asb_rear_stop_sketch_only, "cad_crosscheck:asb:rear_stop_x_slot", "drift", -183.5197),
+    ("_read_asb_pin_paths", m_asb_rear_stop_sketch_only, "cad_crosscheck:asb:rear_stop_x_local", "drift", -183.5197),
+    ("_read_asb_pin_paths", m_asb_rear_line_gone, "carriage.rear_stop_x_B", "unread", None),
     ("_read_positions", m_cad00_crank, "cad_crosscheck:crank_R", "drift", 86.5),
     ("_read_positions", m_front_pin_moved, "carriage.dx", "drift", 20.5114),
     ("_read_front_pin_path", m_front_pin_moved, "stow.arc_deg", "drift", None),
@@ -1071,10 +1111,21 @@ def test_closer_rod_comes_from_the_cad_components(readings):
     assert all(abs(a - b) < 1e-3 for a, b in zip(rows["carriage.closer_rod_C"].cad, (5.3225, 11.0)))
 
 
-def test_rear_stop_is_labelled_as_quoted_and_bounded_by_the_slot(readings):
-    """Audit CORE-01.2 finding 4."""
+def test_rear_stop_is_read_from_the_pinpaths_sketch_and_bounded_by_the_slot(readings):
+    """Audit CORE-01.2 finding 4, then audit CORE-09.1 finding 1: CAD-02's merged snapshot reads the PinPaths sketch, so the row is a
+    snapshot read (it was a quoted value, kind document, until then) and the quoted -183.52 is a cross-check."""
     rows = _rows("asbuilt_2026_11_30", readings)
-    assert rows["carriage.rear_stop_x_B"].kind == "document"
+    r = rows["carriage.rear_stop_x_B"]
+    assert r.status == "match" and r.kind == "snapshot" and abs(r.cad - (-183.5197)) < 1e-6
+    assert ASBUILT_FILE in r.source and "PinPaths-SliderBody_SlotMaster" in r.source and "No snapshot re-reads" not in r.source
+    x = rows["cad_crosscheck:doc:rear_stop_x"]
+    assert x.status == "match" and (x.twin, x.cad) == (-183.5197, -183.52)
+    for f in ("cad_crosscheck:asb:rear_stop_x_slot", "cad_crosscheck:asb:rear_stop_x_local", "cad_crosscheck:asb:rear_path_z"):
+        assert rows[f].status == "match", rows[f]
+    # a twin rear stop 0.02 mm away from the sketch line is seen
+    assert _rows("asbuilt_2026_11_30", readings, **{"carriage.rear_stop_x_B": -183.54})["carriage.rear_stop_x_B"].status == "drift"
+    for rd in readings.values():
+        assert "No snapshot re-reads" not in rd.source, rd.key
     b = rows["derived:rear_stop_within_rear_slot"]
     assert b.status == "match" and b.kind == "snapshot" and abs(b.cad - (-184.9697)) < 1e-3
     # a twin rear stop behind the end of the CAD slot is reported
@@ -1099,7 +1150,8 @@ def test_quoted_matches_are_tagged_in_the_cli(tmp_path, capsys):
     sdir = _known_copy(tmp_path)
     drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30"])
     out = capsys.readouterr().out
-    assert "[MATCH-DOC] plates_sliders.slider_flat_mm" in out and "[MATCH-DOC] carriage.rear_stop_x_B" in out
+    assert "[MATCH-DOC] plates_sliders.slider_flat_mm" in out and "[MATCH-DOC] carriage.hx" in out
+    assert "[MATCH    ] carriage.rear_stop_x_B" in out  # read from the CAD-02 snapshot since rework CORE-09.1 finding 1
     assert "[MATCH    ] carriage.closer_rod_C" in out and "[MATCH    ] plates_sliders.dowel_d_mm" in out
     assert "match rows are MATCH-DOC" in out
 
@@ -1114,6 +1166,7 @@ def test_each_cad02_edit_is_blamed_on_its_own_rows_only(tmp_path):
                                                   "cad_crosscheck:mirror:slider_y"}),
                          (m_asb_nut_6061, {"latch.nut_material_name", "cad_crosscheck:pack:nut_material"}),
                          (m_asb_seat_moved, {"derived:string_seat_on_channel_axis"}),
+                         (m_asb_rear_stop_moved, {"carriage.rear_stop_x_B", "cad_crosscheck:doc:rear_stop_x"}),
                          (m_pack_plate_moved, {"cad_crosscheck:pack:carriage_plate_band"})):
         sub = tmp_path / edit.__name__
         sub.mkdir()
