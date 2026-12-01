@@ -361,9 +361,14 @@ class DrawForceSim(SimModule):
             def shoot_limb(m0: float, f_vec: np.ndarray, record: bool = False):  # noqa: F811
                 fx_v = float(f_vec[0])
                 fy_v = float(f_vec[1])
-                rs = root_m.solve(float(m0), float(f_vec @ n0), float(-(f_vec @ t0)))
+                try:
+                    rs = root_m.solve(float(m0), float(f_vec @ n0), float(-(f_vec @ t0)))
+                except ValueError:
+                    if record:
+                        raise
+                    return np.array([1e6, 1e6]), 1e9, None  # no root solution for this trial: large residual
                 p0 = clamp + t0 * (s_j - rs["shorten"]) + n0 * float(rs["w"][-1])
-                x, y, th, m = float(p0[0]), float(p0[1]), th0 + math.atan(float(rs["th"][-1])), float(m0)
+                x, y, th, m = float(p0[0]), float(p0[1]), th0 + float(rs["th"][-1]), float(m0)
                 h = rk_hr
                 if record:
                     xs = np.empty(rk_n + 1, dtype=float)

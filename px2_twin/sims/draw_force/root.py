@@ -69,6 +69,7 @@ def _fit_rear_blend() -> tuple[float, float, float]:
 
 
 REAR_BLEND_COEF = _fit_rear_blend()
+SLOPE_CUT = math.sqrt(0.5)  # surfaces are cut where their slope reaches 45 deg
 
 
 @dataclass(frozen=True)
@@ -128,8 +129,9 @@ class RootGeometry:
             root = np.sqrt(self.crown_R**2 - dx**2)
             n[mid] = a_n - self.crown_R + root
             dn[mid] = -dx / root
+        cut = rb * SLOPE_CUT  # blends end where their slope reaches 45 deg (the limb is never that steep)
         for side, (bs, bn) in enumerate(zip(bc_s, bc_n)):
-            k = ((s < tang[0]) & (s >= e0)) if side == 0 else ((s > tang[1]) & (s <= e1))
+            k = ((s < tang[0]) & (s >= bs - cut)) if side == 0 else ((s > tang[1]) & (s <= bs + cut))
             dx = s[k] - bs
             root = np.sqrt(np.maximum(rb**2 - dx**2, 1e-12))
             n[k] = bn + root
@@ -162,7 +164,7 @@ class RootGeometry:
         n[k] = n0 + c2 * x**2 + c3 * x**3 + c4 * x**4
         dn[k] = 2 * c2 * x + 3 * c3 * x**2 + 4 * c4 * x**3
         r = self.rear_end_R
-        k = (s < f0) & (s >= f0 - r * 0.999)
+        k = (s < f0) & (s >= f0 - r * SLOPE_CUT)
         dx = f0 - s[k]
         root = np.sqrt(r**2 - dx**2)
         n[k] = n0 + r - root
@@ -178,7 +180,7 @@ class RootGeometry:
         dn = np.zeros(s.shape)
         k = (s >= a) & (s <= b)
         n[k] = self.cushion_flat_n
-        for lo, hi, ref, sg in ((max(b0, a - r * 0.999), a, a, -1.0), (b, min(b1, b + r * 0.999), b, 1.0)):
+        for lo, hi, ref, sg in ((max(b0, a - r * SLOPE_CUT), a, a, -1.0), (b, min(b1, b + r * SLOPE_CUT), b, 1.0)):
             k = (s >= lo) & (s < hi) if sg < 0 else (s > lo) & (s <= hi)
             dx = s[k] - ref
             root = np.sqrt(r**2 - dx**2)
@@ -229,6 +231,23 @@ def _hermite(xi: np.ndarray, h: np.ndarray):
                    -2 * xi + 3 * xi**2], axis=-1)
     d2n = np.stack([(-6 + 12 * xi) / h**2, (-4 + 6 * xi) / h, (6 - 12 * xi) / h**2, (-2 + 6 * xi) / h], axis=-1)
     return n, dn, d2n
+
+
+def _hermite01(xi: np.ndarray, h: np.ndarray):
+    """Same as _hermite, shape functions and first derivatives only (hot path)."""
+    x2 = xi * xi
+    x3 = x2 * xi
+    n = np.empty(xi.shape + (4,))
+    dn = np.empty(xi.shape + (4,))
+    n[..., 0] = 1.0 - 3.0 * x2 + 2.0 * x3
+    n[..., 1] = h * (xi - 2.0 * x2 + x3)
+    n[..., 2] = 3.0 * x2 - 2.0 * x3
+    n[..., 3] = h * (x3 - x2)
+    dn[..., 0] = 6.0 * (x2 - xi) / h
+    dn[..., 1] = 1.0 - 4.0 * xi + 3.0 * x2
+    dn[..., 2] = -dn[..., 0]
+    dn[..., 3] = 3.0 * x2 - 2.0 * xi
+    return n, dn
 
 
 class RootModel:
@@ -308,11 +327,11 @@ class RootModel:
                 kk = k * ds[ok]
             else:
                 kk = np.full(ok.sum(), k)
-            if side > 0:  # surface above the +n face: gap = S - S' (t/2) w' - w - t/2
-                a = -nn[ok] - (sd[ok] * half)[:, None] * dn[ok]
+            if side > 0:  # surface above the +n face: gap = S - w - t/2 (the 1/cos w' term is added at solve)
+                a = -nn[ok]
                 b = sn[ok] - half
-            else:  # surface below the -n face: gap = w - t/2 - S - S' (t/2) w'
-                a = nn[ok] - (sd[ok] * half)[:, None] * dn[ok]
+            else:  # surface below the -n face: gap = w - t/2 - S
+                a = nn[ok]
                 b = -half - sn[ok]
             rows.append(dict(group=name, e=e_idx[ok], a=a, b=b, k=kk, s=s_samp[ok], side=side))
         self.rows = {r["group"]: r for r in rows}
@@ -326,19 +345,17 @@ class RootModel:
             s=np.concatenate([r["s"] for r in rows]),
             side=np.concatenate([np.full(len(r["e"]), r["side"]) for r in rows]),
         )
-        # outer products of each sample row (for banded assembly)
         a = self.cat["a"]
-        self.aa = a[:, :, None] * a[:, None, :]
+        self.aa = a[:, :, None] * a[:, None, :]  # outer products of each sample row (banded assembly)
+        self.surf = {name: (fn, side, k) for name, fn, side, k in surfaces}
+        self.k_pen = k_pen
+        self._grp = np.array(self.cat["names"])[self.cat["group"]]
+        self._point_groups = [r["group"] for r in rows if r["group"] != "cushion"]
         # start: rear flat front end and crown apex
-        cs = self.cat["s"]
-        grp = np.array(self.cat["names"])[self.cat["group"]]
-        act = np.zeros(len(cs), dtype=bool)
-        for name, s0 in (("rear", g.rear_flat_s[1] + g.rear_shift_s), ("crown", g.crown_apex_s + g.crown_shift_s)):
-            k = np.where(grp == name)[0]
-            if len(k):
-                act[k[np.argmin(np.abs(cs[k] - s0))]] = True
-        self._active0 = act
-        self._active = act.copy()
+        self._pts0 = [("rear", g.rear_flat_s[1] + g.rear_shift_s), ("crown", g.crown_apex_s + g.crown_shift_s)]
+        self._pts = list(self._pts0)
+        self._u_last = None
+        self._cact = np.zeros(len(self.cat["s"]), dtype=bool)
         # quadrature for the axial shortening (3-point Gauss per element)
         gx = np.array([0.5 - math.sqrt(0.15), 0.5, 0.5 + math.sqrt(0.15)])
         gw = np.array([5.0, 8.0, 5.0]) / 18.0
@@ -353,6 +370,61 @@ class RootModel:
                 np.add.at(ab[3 + i - j], 2 * e + j, mats[:, i, j])
         return ab
 
+    # ---------------------------------------------------------------------------------------------------
+    # Rigid supports (rear holder, retainer, screw head) are point contacts at the minimum of the continuous
+    # gap (smooth in the loads: no jumps from sample to sample). The cushion is a sampled Winkler foundation.
+    # The fixed samples of the rigid supports only detect where a new contact appears.
+    # ---------------------------------------------------------------------------------------------------
+    def _rows_at(self, name: str, s: np.ndarray, u_corr: np.ndarray | None = None):
+        """Gap rows at sections s: gap = a . u_e + b. The face is the mid-plane offset along n by
+        (t/2) sqrt(1 + w'^2) = (t/2) / cos(slope), linearised about the slope of u_corr (exact at u_corr);
+        u_corr None = slope 0."""
+        fn, side, k = self.surf[name]
+        s = np.atleast_1d(np.asarray(s, dtype=float))
+        e = np.clip(np.searchsorted(self.s, s, side="right") - 1, 0, self.ne - 1)
+        xi = (s - self.s[e]) / self.h[e]
+        nn, dn = _hermite01(xi, self.h[e])
+        sn, _ = fn(s)
+        half = self.t / 2.0
+        if u_corr is not None:
+            th = np.einsum("ij,ij->i", dn, u_corr[self.dof[e]])
+        else:
+            th = np.zeros(len(s))
+        r0 = np.sqrt(1.0 + th * th)
+        a_th = (half * th / r0)[:, None] * dn
+        if side > 0:
+            a = -nn - a_th
+            b = sn - half / r0
+        else:
+            a = nn - a_th
+            b = -sn - half / r0
+        return e, a, b
+
+    def _gap_at(self, name: str, s: np.ndarray, u: np.ndarray) -> np.ndarray:
+        e, a, b = self._rows_at(name, s, u)
+        g = np.einsum("ij,ij->i", a, u[self.dof[e]]) + b
+        return np.where(np.isfinite(g), g, np.inf)
+
+    def _refine_min(self, name: str, s0: float, u: np.ndarray, lo: float, hi: float) -> tuple[float, float]:
+        """Minimum of the (convex) gap of support `name` from s0: parabola-vertex steps on three points 1e-4 mm
+        apart, each step limited to 0.2 mm and to [lo, hi]."""
+        x = float(np.clip(s0, lo, hi))
+        d = 1e-4
+        for _ in range(6):
+            xs = np.array([x - d, x, x + d])
+            g = self._gap_at(name, xs, u)
+            den = g[0] - 2.0 * g[1] + g[2]
+            if not np.all(np.isfinite(g)) or den <= 0.0:
+                xs = np.clip(np.linspace(x - 0.2, x + 0.2, 9), lo, hi)
+                g = self._gap_at(name, xs, u)
+                x = float(xs[int(np.argmin(g))])
+                continue
+            step = float(np.clip(0.5 * d * (g[0] - g[2]) / den, -0.2, 0.2))
+            x = float(np.clip(x + step, lo, hi))
+            if abs(step) < 1e-7:
+                break
+        return x, float(self._gap_at(name, np.array([x]), u)[0])
+
     def solve(self, m_j: float, v_j: float, p_comp: float) -> dict:
         """m_j: moment at s_j (CCW +), v_j: force along +n at s_j, p_comp: axial compression (both limbs)."""
         base = self.band_e - (p_comp * self.band_g_unit if self.opt.geometric_stiffness else 0.0)
@@ -360,71 +432,133 @@ class RootModel:
         f[-2] = v_j
         f[-1] = m_j
         c = self.cat
-        act = self._active.copy()
-        u = None
-        for _ in range(60):
-            if not act.any():
-                act = self._active0.copy()
-            kk = c["k"][act]
-            ab = base + self._band(self.aa[act] * kk[:, None, None], c["e"][act])
-            rhs = f.copy()
-            np.add.at(rhs, self.dof[c["e"][act]], -(kk * c["b"][act])[:, None] * c["a"][act])
-            try:
-                u = solveh_banded(ab, rhs, lower=False, check_finite=False)
-            except LinAlgError as exc:
-                raise ValueError("root: singular (contacts lost)") from exc
-            gap = np.einsum("ij,ij->i", c["a"], u[self.dof[c["e"]]]) + c["b"]
-            new = gap < 0.0
-            if np.array_equal(new, act):
-                break
-            act = new
-        else:
-            raise ValueError("root: contact active set did not converge")
-        self._active = act
-        return self._post(u, gap, act, p_comp, m_j, v_j)
+        grp = self._grp
+        cush = grp == "cushion"
+        k_pen = self.k_pen
 
-    def _post(self, u: np.ndarray, gap: np.ndarray, act: np.ndarray, p_comp: float, m_j: float, v_j: float) -> dict:
+        def lin(pts_, cact_, u_prev):
+            ab = base.copy()
+            rhs = f.copy()
+            if cact_.any():
+                kk = c["k"][cact_]
+                ab += self._band(self.aa[cact_] * kk[:, None, None], c["e"][cact_])
+                np.add.at(rhs, self.dof[c["e"][cact_]], -(kk * c["b"][cact_])[:, None] * c["a"][cact_])
+            for name, s_p in pts_:
+                e, a, b = self._rows_at(name, np.array([s_p]), u_prev)
+                ab += self._band((k_pen * a[:, :, None] * a[:, None, :]), e)
+                np.add.at(rhs, self.dof[e], -(k_pen * b)[:, None] * a)
+            try:
+                return solveh_banded(ab, rhs, lower=False, check_finite=False)
+            except (LinAlgError, ValueError):
+                return None
+
+        def update(pts_, u_):
+            gs = np.einsum("ij,ij->i", c["a"], u_[self.dof[c["e"]]]) + c["b"]
+            new = []
+            for name in self._point_groups:
+                k = np.where(grp == name)[0]
+                lo, hi = float(c["s"][k].min()), float(c["s"][k].max())
+                # a contact held in the last solve is kept while it moves (it may open slightly on the way);
+                # a new one enters only where the sampled gap is negative
+                held_s = [s_p for nm, s_p in pts_ if nm == name]
+                cands = [(s_p, True) for s_p in held_s]
+                g = gs[k]
+                for i in range(len(k)):
+                    if g[i] < 0.0 and (i == 0 or g[i] <= g[i - 1]) and (i == len(k) - 1 or g[i] <= g[i + 1]):
+                        s_i = float(c["s"][k[i]])
+                        if all(abs(s_i - q) > 0.5 for q in held_s):
+                            cands.append((s_i, False))
+                found: list[tuple[float, float]] = []
+                for s0, held in cands:
+                    s_m, g_m = self._refine_min(name, s0, u_, lo, hi)
+                    if (g_m < 0.0 or (held and g_m < 0.05)) and all(abs(s_m - q) > 0.2 for q, _ in found):
+                        found.append((s_m, g_m))
+                new.extend((name, s_m, g_m) for s_m, g_m in sorted(found))
+            return new, gs < 0.0
+
+        def same(p1, p2):
+            return len(p1) == len(p2) and all(a[0] == b[0] and abs(a[1] - b[1]) < 1e-4 for a, b in zip(p1, p2))
+
+        def strip(p3):
+            return [(a, b) for a, b, _ in p3]
+
+        for start in (0, 1):
+            pts = list(self._pts) if start == 0 else list(self._pts0)
+            cact = (self._cact.copy() if start == 0 else np.zeros(len(c["s"]), dtype=bool)) & cush
+            ok = False
+            u = None
+            u_prev = self._u_last if start == 0 else None
+            for _ in range(40):
+                u = lin(pts, cact, u_prev)
+                if u is None:
+                    break
+                new3, gneg = update(pts, u)
+                new_c = gneg & cush
+                new_pts = strip(new3)
+                if (same(new_pts, pts) and np.array_equal(new_c, cact) and u_prev is not None
+                        and float(np.abs(u[1::2] - u_prev[1::2]).max()) < 1e-8):
+                    gmax = max((g_ for _, _, g_ in new3), default=-1.0)
+                    if gmax <= 0.0:
+                        ok = True
+                        break
+                    # converged with a contact that pulls: release the most open one
+                    i_open = int(np.argmax([g_ for _, _, g_ in new3]))
+                    new_pts = [q for i, q in enumerate(new_pts) if i != i_open]
+                u_prev = u
+                if not new_pts:  # lost every rigid contact: keep the start set
+                    new_pts = list(self._pts0)
+                pts, cact = new_pts, new_c
+            if ok:
+                break
+        else:
+            raise ValueError("root: contact iteration did not converge")
+        self._pts, self._cact, self._u_last = pts, cact, u
+        return self._post(u, pts, cact, p_comp, m_j, v_j)
+
+    def _post(self, u: np.ndarray, pts, cact, p_comp: float, m_j: float, v_j: float) -> dict:
         c = self.cat
-        force = np.where(act, -c["k"] * gap, 0.0)  # >0, pushes the limb away from the surface
-        grp = np.array(c["names"])[c["group"]]
-        ue = u[self.dof]
-        _, dq, _ = _hermite(np.array([0.0, 1.0])[None, :].repeat(self.ne, 0), self.h[:, None])
-        _, _, d2 = _hermite(np.array([0.0, 1.0])[None, :].repeat(self.ne, 0), self.h[:, None])
-        curv = np.einsum("ekj,ej->ek", d2, ue)  # w'' at both ends of each element
-        mom = self.ei * curv  # both limbs
+        half = self.t / 2.0
+        # every contact force: (group, section s, side, force >= 0, gap, stiffness)
+        F = []
+        for name, s_p in pts:
+            g = float(self._gap_at(name, np.array([s_p]), u)[0])
+            F.append((name, s_p, self.surf[name][1], max(0.0, -self.k_pen * g), g, self.k_pen))
+        idx = np.where(cact)[0]
+        gs = np.einsum("ij,ij->i", c["a"][idx], u[self.dof[c["e"][idx]]]) + c["b"][idx]
+        for i, g in zip(idx, gs):
+            F.append(("cushion", float(c["s"][i]), float(c["side"][i]), max(0.0, -float(c["k"][i]) * g), float(g),
+                      float(c["k"][i])))
         w = u[0::2]
         th = u[1::2]
+        ue = u[self.dof]
         dqq, gw = self._gq
         slope_g = np.einsum("ekj,ej->ek", dqq, ue)
         shorten = float(np.sum((0.5 * slope_g**2) @ gw * self.h))
         energy_e = 0.5 * float(u @ self._kmul(u))
-        energy_c = float(np.sum(0.5 * np.where(act, c["k"] * gap**2, 0.0)))
-        # bending moment by statics (exact for the linear beam-column; the curvature of the cubic elements is
-        # not, next to a contact force inside an element): loads on the tip side of the section
-        th_s = np.interp(c["s"], self.s, th)
-        s_f = c["s"] - c["side"] * (self.t / 2.0) * th_s  # where the force acts on the limb face
-        f_n = np.where(c["side"] > 0, -force, force)  # along +n, on the limb
-        on = force > 0
-        s_eval = np.unique(np.r_[self.s, s_f[on], s_f[on] - 1e-9, s_f[on] + 1e-9])
+        energy_c = float(sum(0.5 * k * g * g for _, _, _, fo, g, k in F if fo > 0))
+        names = [x[0] for x in F]
+        s_sec = np.array([x[1] for x in F], dtype=float)
+        side = np.array([x[2] for x in F], dtype=float)
+        force = np.array([x[3] for x in F], dtype=float)
+        th_s = np.interp(s_sec, self.s, th) if len(F) else np.zeros(0)
+        s_f = s_sec - side * half * th_s  # where the force acts on the limb face
+        f_n = np.where(side > 0, -force, force)  # along +n, on the limb
+        # bending moment by statics (loads on the tip side of the section)
+        s_eval = np.unique(np.r_[self.s, s_f, s_f - 1e-9, s_f + 1e-9])
         s_eval = s_eval[(s_eval >= self.s[0]) & (s_eval <= self.s[-1])]
         w_eval = np.interp(s_eval, self.s, w)
-        sj, wj = self.s[-1], w[-1]
-        lev = s_f[on][None, :] - s_eval[:, None]
-        m_stat = m_j + (sj - s_eval) * v_j + (wj - w_eval) * p_comp + np.sum(np.where(lev > 0, lev, 0.0) * f_n[on][None, :], 1)
-        out = dict(w=w, th=th, mom_e=mom, s_eval=s_eval, m_stat=m_stat, shorten=shorten,
-                   energy=energy_e + energy_c, energy_elastic=energy_e, p_comp=p_comp)
+        lev = s_f[None, :] - s_eval[:, None]
+        m_stat = (m_j + (self.s[-1] - s_eval) * v_j + (w[-1] - w_eval) * p_comp
+                  + np.sum(np.where(lev > 0, lev, 0.0) * f_n[None, :], 1))
+        out = dict(w=w, th=th, s_eval=s_eval, m_stat=m_stat, shorten=shorten, energy=energy_e + energy_c,
+                   energy_elastic=energy_e, p_comp=p_comp, contacts=[(n, float(s), float(fo)) for n, s, fo in
+                                                                     zip(names, s_f, force)])
         for name in self.GROUPS:
-            k = grp == name
-            fk = force[k]
-            tot = float(fk.sum())
-            sk = c["s"][k]
-            # face point of the section: s - side * t/2 * w'  (side +1 for +n face)
+            k = np.array([n == name for n in names], dtype=bool) & (force > 0)
+            tot = float(force[k].sum()) if k.any() else 0.0
             if tot > 0:
-                ths = np.interp(sk, self.s, th)
-                s_face = sk - c["side"][k] * (self.t / 2.0) * ths
-                on = fk > 0
-                out[name] = dict(R=tot, s=float((fk * s_face).sum() / tot), s_min=float(s_face[on].min()),
-                                 s_max=float(s_face[on].max()))
+                out[name] = dict(R=tot, s=float((force[k] * s_f[k]).sum() / tot), s_min=float(s_f[k].min()),
+                                 s_max=float(s_f[k].max()))
             else:
                 out[name] = dict(R=0.0, s=float("nan"), s_min=float("nan"), s_max=float("nan"))
         return out
