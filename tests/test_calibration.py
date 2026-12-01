@@ -344,6 +344,17 @@ def test_a_sim_that_would_ignore_its_package_items_refuses_the_run():
         eng.run(load_preset(PRESET), calibration=CalibrationData(items={"shot_energy.cam_masss": _meas(22.0)}))
 
 
+def test_package_items_are_validated_before_the_run_when_an_engine_sim_consumes_them():
+    """The loader's refusal comes before anything runs even when the consumer is inside the engine (the
+    runner outside the engine stands down then, and with it the validation it used to carry)."""
+    eng = TwinEngine()
+    eng.sims = {"calib_probe": _ProbeSim()}
+    assert calib.outside_engine_items(eng.sims, CalibrationData(items={"shot_energy.cam_mass": _meas(22.0)})) == {}
+    with pytest.raises(ValueError, match="unknown item"):
+        eng.run(load_preset(PRESET), calibration=CalibrationData(items={"shot_energy.cam_masss": _meas(22.0)}))
+    assert not eng._cache
+
+
 def test_two_sims_declaring_one_namespace_reach_the_union():
     """BAL-03's shot_dynamics declares 'shot_energy' and requires shot_energy: the reach is the union of
     both sims and their descendants, whatever the order the sims are listed in."""
