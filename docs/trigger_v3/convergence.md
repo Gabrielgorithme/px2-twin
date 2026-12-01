@@ -304,6 +304,11 @@ the new model.
 Coulomb friction, quasi-static, 517 N at the nut). No check, threshold, window, corner measure or tolerance band was
 changed. Outputs of every run here: `audit_out/trig11/` (git-ignored).
 
+**Rework after audit #1 (8.7, 8.8):** the corner measure of R1 / R3 / R4 is now read on a converged export of the
+generator (`sim.CORNER_EXPORT_K = 16`, chord tolerance / 256). Sections 8.2 to 8.6 are the first submission and keep
+its numbers, read on the k = 1 export. Where they disagree with 8.7 / 8.8, those sections govern. The values the twin
+reports now are in 8.7 (R1 / R3 / R4) and 8.8 (R14 and the rule list).
+
 ### 8.1 What changed
 
 The second contact of the pull statics, the sear nose cross dowel on the nut's catch blade insert, is now exact, by
@@ -387,9 +392,9 @@ A tolerance is the largest change under refinement (facets k = 1→8, solver ste
 |---|---|---|---|---|---|
 | break angle | R7 2–4° (also sets the D10 window edge) | 0.095° (mc777_95, μ 0.15: 3.905°, limit 4.0) | **0.001°** (4 break-lattice steps) | 1/95 | 0 / 0.00018° |
 | hold angle at latch and in the window | R6 −5…−2°, never > 0 | 0.50° (−4.50° against −5.0) | **0.01°** (output resolution) | 1/50 | 0 / 0 |
-| R3 (contact to release edge break at latch) | R3 0.8–1.0 mm | 0.046 mm (true 0.846, mc777_55) | **0.001 mm** | 1/46 | true-feature measure 0; check's vertex measure 0.017 |
-| R4 (same, minimum in the D10 window) | R4 ≥ 0.3 mm | 0.0025 mm (mc777_102, μ 0.15: 0.2975 true) | **0.001 mm** | 1/2.5 | true-feature measure 0; check's vertex measure 0.017 |
-| R1 (nut–sear contact to catch edge) | R1 ≥ 1.0 mm | 0.225 mm (true 1.225, mc777_102) | **0.001 mm** | 1/225 | true-feature measure 0; check's vertex measure 0.008 |
+| R3 (contact to release edge break at latch) | R3 0.8–1.0 mm | 0.046 mm (true 0.846, mc777_55) | **0.001 mm** | 1/46 | true-feature measure 0; check's vertex measure 0.017 on the k = 1 export; **0.0012 on the delivered corner export (8.7)** |
+| R4 (same, minimum in the D10 window) | R4 ≥ 0.3 mm | 0.0025 mm (mc777_102, μ 0.15: 0.2975 true) | **0.001 mm** | 1/2.5 | true-feature measure 0; check's vertex measure 0.017 on the k = 1 export; **0.0012 on the delivered corner export (8.7)** |
+| R1 (nut–sear contact to catch edge) | R1 ≥ 1.0 mm | 0.225 mm (true 1.225, mc777_102) | **0.001 mm** | 1/225 | true-feature measure 0; check's vertex measure 0.008 on the k = 1 export; **0.0016 on the delivered corner export (8.7)** |
 | peak pull | R8 30 N (μ 0.15) / 45 N (μ 0.30) | 2.9 N (reported 27.14 N, nominal μ 0.15) | **0.05 N** | 1/58 | 0 / 0 |
 
 Why these and not larger: the R4 tolerance must be below the 0.0025 mm margin of mc777_102 at μ 0.15, or a
@@ -403,7 +408,20 @@ relaxes a rule: a tolerance only says when a number has stopped moving.
 **do not meet it on the check's own vertex measure**, which moves by up to 0.017 mm with k. (Converged is not
 passed: the converged R4 values are in 8.6.)
 
+Rework (8.7): on the delivered corner export (k = 16, chord tolerance / k²), refined to k = 32 and 64, 18 of 24
+(case, μ) meet 0.001 mm for R1, R3 and R4. Six miss it by up to 0.0006 mm: mc777_55 R3 / R4 0.0012, mc777_102 R1
+0.0016. These are residuals that reverse with k, not drifts. The tolerance is not changed. The smallest R4 margin on
+that export is 0.0037 mm.
+
 ### 8.4 The corner measure is the one facet-dependent quantity left (parked, not changed)
+
+*Corrected in the rework (8.7). Two statements below were wrong or unsupported:*
+- *"the one facet-dependent quantity left" holds for the k = 1 export.*
+- *The first report said a finer export "would not stop the vertex measure moving". With the chord tolerance refined
+  as 1/k that is true, now with numbers: 0.0086 mm between k = 8, 16 and 32. With it refined as 1/k² the measure
+  converges to within 0.0012 mm (R3 / R4) and 0.0016 mm (R1), and the twin now reads it there.*
+- *The check-minus-true differences below (−0.003 to +0.006 mm) are mostly export error, not a definitional offset.
+  On the converged export the check reads 0.0000–0.0012 mm below the true-feature R4.*
 
 The corner check (R1 ≥ 1.0, R3 0.8–1.0, R4 ≥ 0.3) measures from the exact contact point to the nearest convex-corner
 **vertex** of the exported outline (windowed turning ≥ 30° within 0.25 mm). The vertices on an edge break move when
@@ -455,9 +473,9 @@ It is bit-identical at k = 1 and 4 in the 8 (case, μ) checked (nominal and pivo
   check 0.303, true 0.2975) and can show one that is not there by a hair (none here).
 - R1 and R3 pass on either measure in all 24.
 
-**Parked** (`ops/parked/TRIG-11-corner-measure.md`, not a task state): adopt the true-feature distance for R1 / R3 / R4
-when the spec carries generator features, or keep the vertex measure. Nothing was changed; the table above and 8.6 give
-both values.
+**Parked** (`ops/parked/TRIG-11-corner-measure.md`, not a task state; restated in the rework with three options and
+the converged numbers, 8.7 point 5): keep the vertex measure on the converged export (delivered), adopt the
+true-feature distance (its exact limit), or keep the vertex measure on the k = 1 export (before the rework).
 
 ### 8.5 R14 on the new geometry: solver step, half, quarter
 
@@ -595,3 +613,136 @@ pull by −0.2 to −0.6 N (nominal 18.36 / 27.51 / 37.28 → 18.15 / 27.14 / 36
 (727.6 / 753.1 / 794.9 → 723.5 / 748.6 / 789.8 N) and N_st by −1.5 % (237.1 / 218.2 / 186.4 → 233.7 / 214.8 /
 183.0 N): the faceted contact point sat on a dowel vertex up to 0.05 mm off the true tangent point. R3 and
 R4 as the check measures them do not move by more than 0.001 mm.
+
+### 8.7 TRIG-11 rework (audit #1): the corner measure on a converged export
+
+Audit #1 (`ops/audits/TRIG-11.1.md`, finding 1) asked for R1 / R3 / R4 converged without changing any measure, for
+example by a converged export, and showed k = 8 / 16 / 32 stable on nominal and mc777_102. This section runs that on
+all 24 (case, μ), finds why the vertex measure moves, and delivers an export on which it has stopped moving.
+No check definition, corner window (30° in 0.25 mm), threshold or D10 window was changed. Outputs:
+`audit_out/trig11r/` (git-ignored).
+
+**1. The TRIG-01 refinement (QS × k, SIMPLIFY_MM / k) does not converge the vertex measure on all 24.**
+`python docs/trigger_v3/facet_study.py audit_out/trig11r/facet_8_16_32.json 4 worst 1,8,16,32 mech` (96 runs;
+table `python docs/trigger_v3/convergence_tables.py facet=audit_out/trig11r/facet_8_16_32.json`). Break, hold, pull
+and N_ns: **spread 0 at k = 1 / 8 / 16 / 32 in 24 of 24**, both contacts exact, 0 fallback poses. R3 / R4 (the
+check's value before rounding) at k = 8 / 16 / 32:
+
+| case (all three μ move together) | R3 mm, k = 1 / 8 / 16 / 32 | R4 at μ 0.15, k = 1 / 8 / 16 / 32 |
+|---|---|---|
+| nominal | 0.8813 / 0.8829 / 0.8829 / 0.8827 | 0.3201 / 0.3217 / 0.3217 / 0.3215 |
+| mc777_102 | 0.8660 / 0.8590 / 0.8590 / 0.8590 | 0.3033 / 0.2963 / 0.2963 / 0.2963 |
+| mc777_55 | 0.8526 / 0.8543 / **0.8457 / 0.8457** | 0.2974 / 0.2990 / **0.2904 / 0.2904** |
+| mc777_163 | 0.8915 / 0.8931 / 0.8924 / **0.8846** | 0.3166 / 0.3183 / 0.3175 / **0.3097** |
+| mc777_95 | 0.9148 / 0.9164 / 0.9156 / **0.9083** | 0.3292 / 0.3308 / 0.3300 / **0.3227** |
+
+The audit's two cases are stable from k = 8, as it found. Three other instances jump by 0.0073–0.0086 mm after
+k = 8 (largest spread over k = 8 / 16 / 32: 0.0086 mm, against the 0.001 mm tolerance). The earlier report's claim that a finer export "would not stop the vertex measure
+moving" was right for this refinement but was stated without these numbers. The audit's other premise, that the
+move is a definitional offset, is wrong: see point 2.
+
+**2. Why it moves.** The measure is the distance to the nearest outline vertex where the outline turns ≥ 30° within
+0.25 mm. On an edge break of radius r ≤ 0.5 × 0.25 / radians(30°) = 0.239 mm (all of them here: 0.1 nominal, up to
+0.19 as built) the vertex at the tangent point already has ≥ 30° of arc inside its half window, so the limit of the
+measure is the distance to the tangent point: the true-feature distance of section 8.4. The export's
+Douglas–Peucker simplification (chord tolerance SIMPLIFY_MM / k) removes vertices whose deviation from the chord is
+below the tolerance. Near a tangent point that deviation is about r·θ² for a segment angle θ, which is below the
+tolerance at every k of that refinement, so the first vertex kept on the arc lands at a different place on the arc at
+each k. Holding the poses fixed (mc777_55 μ 0.15, `C:\PX2work\run\TRIG.scratch\measure_res.py`): QS × 8 with chord
+tolerance / 8 gives R4 0.29901, and the same QS × 8 with tolerance / 64, / 512 or 1e-7 mm gives 0.29042.
+
+**3. The export the twin now reads the corner measure on.** `sim.CORNER_EXPORT_K = 16`: the generator's own export of
+the spec's parameters with QS × 16 segments and chord tolerance SIMPLIFY_MM / 16² (1.2e-5 mm), same pivots
+(`sim._corner_geometry`; about 3000 vertices per part instead of 200–270). The mechanics stay on the spec file
+(`sim.EXPORT_FACET_K = 1`): point 1 shows them identical at every k. The spec's outlines are used only if they are the
+generator's k = 1 export of those parameters (checked to 1e-6 mm); a spec that cannot be refined (CAD polygons,
+frozen presets) keeps the measure on its own outlines (`corner_export_source` says which). New output fields, all
+unrounded: `corner_R1_latch_mm`, `corner_R3_latch_mm`, `corner_R4_mm`, `corner_R1_window_mm`, with
+`corner_export_facet_k` / `corner_export_source`. `convex_corner_points` now locates each vertex's window with
+`searchsorted` and sums the same turns in the same order. The result is bit-identical to the all-pairs version (test
+on 18 outlines × 3 placements). This was needed for 3000-vertex outlines.
+
+`python docs/trigger_v3/facet_study.py audit_out/trig11r/corner_8_16_32_64.json 4 worst 8,16,32,64 corner` (96 runs;
+table `python docs/trigger_v3/convergence_tables.py facet=audit_out/trig11r/corner_8_16_32_64.json`). Break, hold, pull,
+N_ns spread 0. The delivered k = 16, and its deviation when the corner export is refined twice more (k = 32, 64);
+"R4 true" from section 8.4; "R4 check k = 1" is what the twin reported before this rework:
+
+| case | mu | R3 mm k = 16 (Δ at 32 / 64) | R4 mm k = 16 (Δ at 32 / 64) | R1 mm k = 16 (Δ at 32 / 64) | R4 true | R4 check k = 1 | R4 k = 1 / k = 16 |
+|---|---|---|---|---|---|---|---|
+| nominal | 0.05 | 0.8793 (+0.0000 / +0.0007) | 0.3750 (+0.0000 / +0.0007) | 1.3448 (-0.0000 / +0.0001) | 0.3750 | 0.3770 | PASS / PASS |
+| nominal | 0.15 | 0.8793 (+0.0000 / +0.0007) | 0.3180 (+0.0000 / +0.0007) | 1.3448 (-0.0000 / +0.0001) | 0.3181 | 0.3201 | PASS / PASS |
+| nominal | 0.3 | 0.8793 (+0.0000 / +0.0007) | 0.2351 (+0.0000 / +0.0007) | 1.3448 (-0.0000 / +0.0001) | 0.2360 | 0.2371 | FAIL / FAIL |
+| pivot_nut[z]-0.048 | 0.05 | 0.8793 (+0.0000 / +0.0007) | 0.3749 (+0.0000 / +0.0007) | 1.3516 (-0.0000 / +0.0001) | 0.3749 | 0.3769 | PASS / PASS |
+| pivot_nut[z]-0.048 | 0.15 | 0.8793 (+0.0000 / +0.0007) | 0.3178 (+0.0000 / +0.0007) | 1.3516 (-0.0000 / +0.0001) | 0.3179 | 0.3199 | PASS / PASS |
+| pivot_nut[z]-0.048 | 0.3 | 0.8793 (+0.0000 / +0.0007) | 0.2347 (+0.0000 / +0.0007) | 1.3516 (-0.0000 / +0.0001) | 0.2356 | 0.2367 | FAIL / FAIL |
+| mc777_55 | 0.05 | 0.8457 (**+0.0012 / +0.0006**) | 0.3521 (**+0.0012 / +0.0006**) | 1.2625 (+0.0004 / +0.0002) | 0.3528 | 0.3591 | PASS / PASS |
+| mc777_55 | 0.15 | 0.8457 (**+0.0012 / +0.0006**) | 0.2904 (**+0.0012 / +0.0006**) | 1.2625 (+0.0004 / +0.0002) | 0.2914 | 0.2974 | FAIL / FAIL |
+| mc777_55 | 0.3 | 0.8457 (**+0.0012 / +0.0006**) | 0.2015 (**+0.0012 / +0.0006**) | 1.2625 (+0.0004 / +0.0002) | 0.2024 | 0.2085 | FAIL / FAIL |
+| mc777_102 | 0.05 | 0.8590 (+0.0000 / +0.0010) | 0.3582 (+0.0000 / +0.0010) | 1.2257 (**+0.0016 / +0.0008**) | 0.3590 | 0.3652 | PASS / PASS |
+| mc777_102 | 0.15 | 0.8590 (+0.0000 / +0.0010) | 0.2963 (+0.0000 / +0.0010) | 1.2257 (**+0.0016 / +0.0008**) | 0.2975 | 0.3033 | PASS / FAIL |
+| mc777_102 | 0.3 | 0.8590 (+0.0000 / +0.0010) | 0.2073 (+0.0000 / +0.0010) | 1.2257 (**+0.0016 / +0.0008**) | 0.2084 | 0.2143 | FAIL / FAIL |
+| mc777_163 | 0.05 | 0.8846 (+0.0000 / +0.0000) | 0.3711 (+0.0000 / +0.0000) | 1.2536 (+0.0004 / +0.0002) | 0.3721 | 0.3780 | PASS / PASS |
+| mc777_163 | 0.15 | 0.8846 (+0.0000 / +0.0000) | 0.3097 (+0.0000 / +0.0000) | 1.2536 (+0.0004 / +0.0002) | 0.3108 | 0.3166 | PASS / PASS |
+| mc777_163 | 0.3 | 0.8846 (+0.0000 / +0.0000) | 0.2215 (+0.0000 / +0.0000) | 1.2536 (+0.0004 / +0.0002) | 0.2218 | 0.2284 | FAIL / FAIL |
+| mc777_131 | 0.05 | 0.8590 (+0.0000 / +0.0000) | 0.3623 (+0.0000 / +0.0000) | 1.3319 (+0.0000 / +0.0001) | 0.3631 | 0.3607 | PASS / PASS |
+| mc777_131 | 0.15 | 0.8590 (+0.0000 / +0.0000) | 0.3038 (+0.0000 / +0.0000) | 1.3319 (+0.0000 / +0.0001) | 0.3047 | 0.3022 | PASS / PASS |
+| mc777_131 | 0.3 | 0.8590 (+0.0000 / +0.0000) | 0.2197 (+0.0000 / +0.0000) | 1.3319 (+0.0000 / +0.0001) | 0.2203 | 0.2181 | FAIL / FAIL |
+| mc777_95 | 0.05 | 0.9083 (+0.0000 / +0.0009) | 0.3835 (+0.0000 / +0.0009) | 1.2407 (+0.0004 / +0.0007) | 0.3845 | 0.3900 | PASS / PASS |
+| mc777_95 | 0.15 | 0.9083 (+0.0000 / +0.0009) | 0.3227 (+0.0000 / +0.0009) | 1.2407 (+0.0004 / +0.0007) | 0.3237 | 0.3292 | PASS / PASS |
+| mc777_95 | 0.3 | 0.9083 (+0.0000 / +0.0009) | 0.2354 (+0.0000 / +0.0009) | 1.2407 (+0.0004 / +0.0007) | 0.2356 | 0.2419 | FAIL / FAIL |
+| mc777_193 | 0.05 | 0.8918 (+0.0000 / +0.0000) | 0.3790 (+0.0000 / +0.0000) | 1.3055 (+0.0008 / +0.0001) | 0.3795 | 0.3815 | PASS / PASS |
+| mc777_193 | 0.15 | 0.8918 (+0.0000 / +0.0000) | 0.3210 (+0.0000 / +0.0000) | 1.3055 (+0.0008 / +0.0001) | 0.3214 | 0.3235 | PASS / PASS |
+| mc777_193 | 0.3 | 0.8918 (+0.0000 / +0.0000) | 0.2368 (+0.0000 / +0.0000) | 1.3055 (+0.0008 / +0.0001) | 0.2372 | 0.2393 | FAIL / FAIL |
+
+Bold: a change larger than the 0.001 mm tolerance.
+
+**Against the stated 0.001 mm tolerance (8.3):**
+- 18 of 24 (case, μ) meet it for R1, R3 and R4 at k = 16 against both k = 32 and k = 64.
+- **6 of 24 do not, by up to 0.0006 mm.** mc777_55 (all μ): R3 / R4 +0.0012 at k = 32, +0.0006 at k = 64.
+  mc777_102 (all μ): R1 +0.0016 / +0.0008; R3 / R4 meet it (+0.0010 at k = 64).
+- These six moves are not a drift, because they reverse between k = 32 and 64.
+- They are not the simplification either. With no simplification at all (chord tolerance 1e-9 mm, poses held
+  fixed), mc777_102 μ 0.15 reads R4 0.29789 at QS × 4, × 8 and × 16, and 0.29671 at × 32. mc777_55 reads 0.29042
+  at × 4 / 8 / 16 and 0.29080 at × 32.
+- The vertex measure keeps a residual of about 1–2 µm from where the generator's buffer operations place arc
+  vertices. No finer export removed it in these tests.
+- The tolerance stays 0.001 mm (it was set from the margins before these runs and is not changed now). These six
+  are reported as misses.
+
+What the residual does not change:
+- PASS / FAIL of R1, R3 and R4 is the same at k = 16, 32 and 64 in all 24.
+- The smallest R4 margin on the delivered export is 0.0037 mm (mc777_102 μ 0.15: 0.2963), and the largest residual
+  is 0.0016 mm.
+- The k = 16 value sits 0.0000–0.0012 mm **below** the true-feature R4 in all 24, so the error is on the
+  conservative side.
+- R1's largest residual is 0.0016 mm, against a margin of 0.226 mm.
+
+**4. What changes for the rules:**
+- mc777_102 at μ 0.15 now FAILs R4 in the twin's own check: 0.2963 (the check reports 0.296). It used to report a
+  PASS at 0.303.
+- R4 at μ 0.30 (0.2015–0.2368 mm, nominal 0.2351) and mc777_55 at μ 0.15 (0.2904) still fail.
+- From k = 1 to the delivered export, R3 / R4 move by −0.0070 to +0.0016 mm and R1 by −0.0032 to +0.0032 mm.
+- R3 is 0.8457–0.9083 mm (rule 0.8–1.0), and nominal reads 0.8793.
+- R1 is 1.2257–1.3516 mm (rule ≥ 1.0).
+- No rule changes from PASS to FAIL or back except mc777_102 μ 0.15 R4.
+
+**5. Alternatives, compared on the same 24 (case, μ):**
+
+| export / measure | R4 / R3 converged? | mc777_102 μ 0.15 R4 | cost per run (Winder, loaded) | changes a measure? |
+|---|---|---|---|---|
+| a. spec export k = 1 (before this rework) | no: 0.017 mm over k = 1–8 | 0.303 PASS (wrong) | 20–30 s | no |
+| b. QS × 8, SIMPLIFY / 8 (audit's suggestion) | no: 0.0086 mm over k = 8–32 on mc777_55 / 163 / 95 | 0.296 FAIL | 30–40 s | no |
+| **c. corner export QS × 16, SIMPLIFY / 256 (delivered)** | to 0.0012 (R3 / R4), 0.0016 (R1); 18 of 24 within 0.001 | **0.2963 FAIL** | 30–45 s | **no** |
+| d. true-feature distance (parked, `true_corner_distance.py`) | exact: identical at every k | 0.2975 FAIL | +5 s | yes: needs Gabriel |
+
+Pick: c. It is the only option that converges the check's own measure without changing it. Its residual is below
+every margin and on the conservative side. Option d is the measure's limit computed exactly; whether to adopt it
+stays with Gabriel (`ops/parked/TRIG-11-corner-measure.md`, restated with these three options).
+
+Tests: `test_trig11.py::test_corner_measure_converged_on_the_delivered_export` (mc777_55 μ 0.15, k = 16 against 64:
+R1, R3 and R4 within 0.001 mm, break within 0.001°). `::test_corner_points_identical_to_all_pairs` checks the fast
+corner search. `::test_exact_contact_does_not_depend_on_the_facets` now uses the stated 0.001° (was 0.005°).
+`::test_spec_whose_outlines_are_not_the_generators_is_not_refined` checks that a spec whose outlines are not the
+generator's is not refined.
+
+SEC88

@@ -172,18 +172,24 @@ def test_corner_measure_converged_on_the_delivered_export(tmp_path, monkeypatch)
     CORNER_EXPORT_K (chord tolerance / k^2), where it has stopped moving. mc777_55 at mu 0.15 jumped most with the
     1/k chord tolerance (R4 0.2974 / 0.2990 / 0.2904 / 0.2904 mm at k = 1 / 8 / 16 / 32, R3 by 0.0086 mm): at the
     delivered export R1, R3, R4 match the export refined twice more (k = 64) within the stated 0.001 mm, and the
-    break within 0.001 deg."""
+    break within 0.001 deg. At k = 32 this instance is one of the six (case, mu) that miss the 0.001 mm tolerance
+    (R3 / R4 +0.0012 mm, a residual that reverses at k = 64; convergence.md 8.7 point 3): that observed value is
+    pinned here so that a regression past it fails, it is not a tolerance."""
     d = _instance(MC777_55, tmp_path, 0.15)
     assert S.CORNER_EXPORT_K == 16 and S.EXPORT_FACET_K == 1
     ra = TwinEngine().run(d, targets=["latch_contact"])
-    monkeypatch.setattr(S, "CORNER_EXPORT_K", 64)
-    rb = TwinEngine().run(d, targets=["latch_contact"])
-    a, b = ra.sims["latch_contact"], rb.sims["latch_contact"]
-    assert (a["corner_export_facet_k"], b["corner_export_facet_k"]) == (16, 64)
+    runs = {}
+    for k in (32, 64):
+        monkeypatch.setattr(S, "CORNER_EXPORT_K", k)
+        runs[k] = TwinEngine().run(d, targets=["latch_contact"]).sims["latch_contact"]
+    a, b, c = ra.sims["latch_contact"], runs[64], runs[32]
+    assert (a["corner_export_facet_k"], c["corner_export_facet_k"], b["corner_export_facet_k"]) == (16, 32, 64)
     assert a["corner_export_source"].startswith("generator ")
     assert abs(a["sear_break_deg"] - b["sear_break_deg"]) <= TOL_BREAK_DEG
     for key in ("corner_R4_mm", "corner_R3_latch_mm", "corner_R1_latch_mm", "corner_R1_window_mm"):
         assert abs(a[key] - b[key]) <= TOL_CORNER_MM, key
+        assert abs(a[key] - c[key]) <= 0.0012 + 1e-5, key           # observed miss at k = 32, see docstring
+    assert a["corner_R4_mm"] < 0.3                                  # FAIL of R4 >= 0.3 at every k >= 16
     assert round(a["corner_R4_mm"], 3) == _r4(ra)                  # the check reads the same value
 
 
