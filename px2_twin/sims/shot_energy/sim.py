@@ -24,7 +24,9 @@ PROVENANCE = (
     "simulated: energy balance on the draw_force path and BAL-01 virtual masses, closed by the bow's response on an "
     "elastic string inside the closure's domain, by the direct solution of the same elastic system outside it and "
     "at zero bolt mass (each row's method); masses, string EA and string damping are assumed; limb E assumed "
-    "(preset). Upper estimate: no limb modes, hysteresis or friction"
+    "(preset). The closure's band against the direct solution (-3.5 to -0.1 points) and the bolt mass where the "
+    "method switches were scanned on the frozen build (cad_baseline: -3.8 to -0.1, switch at 247 gr, inside the bolt "
+    "grid); docs/ballistics/shot_energy.md section 1 item 5. Upper estimate: no limb modes, hysteresis or friction"
 )
 WAITING = (
     "energy for the shot: STR-09 is merged (docs/strings/baseline.md section 8); the string (STR-11) and the nut "

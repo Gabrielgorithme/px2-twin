@@ -1,0 +1,28 @@
+python -m px2_twin.sims.shot_energy.domain_scan frozen_2026_11_29 <json> (Winder, 333 s, 4 workers); re-printed with --report after a fix to the speed-error line
+preset frozen_2026_11_29, from C:/PX2work/run/BAL.scratch/scan_frozen.json (simulated on assumed masses, EA, damping)
+2280 points: EA 100-1200 kN (12), zeta 0.02-0.2 (10), bolts 2-30 g (19); reference energy drift max 27.0 mJ
+
+closure - reference, points of efficiency, kept fraction <= 0.15, by zeta (each zeta alone):
+| zeta | in domain | min pt | max pt | worst point (EA kN, g) |
+|---|---|---|---|---|
+| 0.02 | 143 | -5.67 | +0.71 | low 125, 16; high 150, 18 |
+| 0.025 | 143 | -4.88 | +0.28 | low 200, 11; high 125, 23 |
+| 0.03 | 143 | -4.75 | +0.06 | low 100, 18; high 150, 30 |
+| 0.04 | 143 | -4.09 | -0.01 | low 150, 13; high 100, 30 |
+| 0.05 | 143 | -3.38 | -0.10 | low 200, 11; high 1200, 30 |
+| 0.06 | 143 | -3.34 | -0.10 | low 200, 11; high 1200, 30 |
+| 0.075 | 145 | -3.50 | -0.10 | low 100, 16; high 1200, 30 |
+| 0.1 | 145 | -3.41 | -0.10 | low 125, 14; high 1200, 30 |
+| 0.15 | 146 | -3.34 | -0.10 | low 400, 7; high 1200, 30 |
+| 0.2 | 151 | -3.33 | -0.10 | low 300, 8; high 1200, 30 |
+
+band over the whole domain for each choice of the zeta limit (kept fraction <= 0.15):
+  zeta >= 0.02: 1445 points, -5.67 to +0.71 pt
+  zeta >= 0.025: 1302 points, -4.88 to +0.28 pt
+  zeta >= 0.03: 1159 points, -4.75 to +0.06 pt
+  zeta >= 0.04: 1016 points, -4.09 to -0.01 pt
+  zeta >= 0.05: 873 points, -3.50 to -0.10 pt   <- CLOSURE_ZETA_MIN
+  zeta >= 0.06: 730 points, -3.50 to -0.10 pt
+
+in the domain (kept <= 0.15, zeta >= 0.05): 873 of 2280 points, -3.50 to -0.10 pt of efficiency; bolt speed -2.12 to -0.05 %
+  lightest in-domain bolt by EA at zeta 0.05 / 0.2 (g): 100 kN 18 / 16; 125 kN 16 / 14; 150 kN 13 / 12; 200 kN 11 / 11; 250 kN 10 / 9; 300 kN 9 / 8; 400 kN 8 / 7; 500 kN 7 / 6; 600 kN 6 / 6; 800 kN 5 / 5; 1000 kN 5 / 4; 1200 kN 4 / 4

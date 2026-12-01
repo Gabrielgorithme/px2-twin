@@ -21,12 +21,14 @@ m(s) = bow mass referred to the nock (BAL-01 ``virtual_mass``, both sides), m_b 
    compared with a direct solution of the same elastic system, ``elastic.reference_2dof``
    (docs/ballistics/shot_energy.md section 3).
    Limits: EA -> infinity gives the rigid bound; a massless bow gives L = D = 0 and 100 %.
-4. Domain of the closure (audit BAL-02.2, finding 1). Being first order, the closure is only good while
-   the bow keeps a small part of E. Scanned against the reference over EA 75-1200 kN, zeta 0 / 0.02 / 0.03 / 0.05 / 0.2
-   and 77-400 gr (docs/ballistics/shot_energy.md section 3): with zeta >= 0.02 and L + D <= 0.15 E it is
-   between 3.7 points of efficiency below and 0.2 above the reference (bolt speed 2.2 % low to 0.1 % high); past that the error
-   grows to tens of points and, for a light enough bolt, L + D exceeds E (2.2 E at 1e-4 g). Undamped
-   (zeta 0) it is erratic, -8.5 to +19 points, because the ringing is not settled at brace.
+4. Domain of the closure (audit BAL-02.2 finding 1; limit and band reset after audit BAL-02.3 finding 1). Being first
+   order, the closure is only good while the bow keeps a small part of E. Dense scan against the reference
+   (``domain_scan``, frozen build, latched x -183.126: EA 100-1200 kN x 12, zeta 0.02-0.2 x 10, bolts 2-30 g x 19,
+   2280 points): with zeta >= 0.05 and L + D <= 0.15 E it is between 3.5 and 0.1 points of efficiency below the
+   reference (873 points; never above it). Below zeta 0.05 the ringing is not settled at brace and the band widens
+   (zeta >= 0.02: -5.7 to +0.7 points), so those rows go to the reference. Past the kept limit the error grows to
+   tens of points and, for a light enough bolt, L + D exceeds E (2.2 E at 1e-4 g). The band was scanned on the
+   frozen build only (docs/ballistics/shot_energy.md section 1 item 5 for other builds).
    Outside the domain, and at zero bolt mass, ``launch`` returns the direct solution of the same
    elastic system (``reference_2dof``) and says so in ``method``; it never rescales. So the zero-bolt
    limit is the elastic system's dry fire (nock speed at brace, 147 m/s on the frozen build at EA 300 kN),
@@ -59,7 +61,7 @@ ZETA_BAND = (0.0, 0.2)
 # Domain of the first-order closure (section 4 of the docstring). Model limits of this file, not design rules:
 # kept fraction (L + D) / E, and the string damping ratio below which the ringing is not settled at brace.
 CLOSURE_KEPT_MAX = 0.15
-CLOSURE_ZETA_MIN = 0.02
+CLOSURE_ZETA_MIN = 0.05  # 0.02 until audit BAL-02.3: the stated band did not hold at zeta 0.02-0.04
 METHODS = ("auto", "closure", "reference")
 REFERENCE_DT_US = 1.0
 

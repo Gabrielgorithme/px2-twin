@@ -206,6 +206,29 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
         print(f"| {ea/1e3:.0f} | " + " | ".join(_cell(r) for r in rs) + " |")
     print("| rigid (bound) | " + " | ".join(f"{rr['efficiency']:.3f}" for _, rr in sweep_rows) + " |")
     res["band"] = band
+    # steps in bolt energy between the three bolts and 300 gr, one method on both sides of each step (audit BAL-02.3
+    # finding 2, the rule of the J/g table): where the two bolts fall on different methods, both are the reference
+    step_gr = [g for g in (154.0, 250.0, 300.0, 400.0) if g in bolts_gr]
+    print("\n## Steps in bolt energy J, one method per step (result; reference solution in brackets; "
+          "'ref' = the two bolts fell on different methods, both taken from the reference)")
+    print("| EA kN | " + " | ".join(f"{a:.0f} -> {b:.0f} gr" for a, b in zip(step_gr, step_gr[1:])) + " |")
+    print("|---" * len(step_gr) + "|")
+    steps = {}
+    for ea in (EA_BAND_N[0], EA_NOMINAL_N, EA_BAND_N[1]):
+        ra = [launch(path, g * GRAIN_G, s_l, ea, fields=fld) for g in step_gr]
+        rq = [launch(path, g * GRAIN_G, s_l, ea, fields=fld, use="reference") for g in step_gr]
+        cells, st = [], []
+        for i in range(len(step_gr) - 1):
+            dq = rq[i + 1]["KE_bolt_J"] - rq[i]["KE_bolt_J"]
+            if ra[i]["method"] == ra[i + 1]["method"]:
+                d, tag = ra[i + 1]["KE_bolt_J"] - ra[i]["KE_bolt_J"], ra[i]["method"]
+            else:
+                d, tag = dq, "ref"
+            st.append((d, dq, tag))
+            cells.append(f"{d:+.2f} [{dq:+.2f}]" + (" ref" if tag == "ref" else ("*" if tag != "closure" else "")))
+        steps[ea] = st
+        print(f"| {ea/1e3:.0f} | " + " | ".join(cells) + " |")
+    res["steps"] = steps
     print(f"\n## String damping: efficiency at each bolt, EA {EA_NOMINAL_N/1e3:.0f} kN")
     print("| zeta | " + " | ".join(f"{g:.0f} gr" for g in bolts_gr) + " |")
     print("|---" * (len(bolts) + 1) + "|")
@@ -220,7 +243,7 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
     print("|---" * (len(i3) + 3) + "|")
     ref_rows = []
     cases = [(ea, ZETA_NOMINAL) for ea in EA_TABLE_N] + [(5000e3, ZETA_NOMINAL), (EA_NOMINAL_N, 0.2), (EA_NOMINAL_N, 0.0),
-                                                         (EA_BAND_N[0], CLOSURE_ZETA_MIN), (EA_NOMINAL_N, CLOSURE_ZETA_MIN)]
+                                                         (EA_BAND_N[0], 0.02), (EA_NOMINAL_N, 0.02)]
     for ea, z in cases:
         cells, drift = [], 0.0
         for i in i3:

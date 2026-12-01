@@ -13,6 +13,7 @@ from px2_twin.sims.draw_force.sim import SIM as DRAW
 from px2_twin.sims.shot_energy.elastic import ElasticFields, reference_2dof
 from px2_twin.sims.shot_energy.energy import (
     CLOSURE_KEPT_MAX,
+    CLOSURE_ZETA_MIN,
     LATCHED_X_CORE04,
     ClosureDomainError,
     ShotPath,
@@ -94,6 +95,27 @@ def test_closure_follows_the_reference_solution(frozen):
     rigid = launch(path, b, s_l, None)["efficiency"]
     assert launch(path, b, s_l, 3e8, fields=fld)["efficiency"] == pytest.approx(rigid, abs=5e-4)
     assert reference_2dof(fld, b, s_l, 5e6, 0.05, dt_us=2.0)["efficiency"] == pytest.approx(rigid, abs=3e-3)
+
+
+def test_closure_band_holds_across_its_domain(frozen):
+    """Audit BAL-02.3 finding 1: the stated band (3.5 to 0.1 points below the reference, never above) must hold at
+    more than one EA and zeta. Points are the worst of the dense scan (domain_scan, 2280 points, frozen build) and
+    one at each corner of the domain; below CLOSURE_ZETA_MIN the closure is refused."""
+    *_, path = frozen
+    s_l = path.s_at_x(LATCHED_X_CORE04)
+    fld = ElasticFields(path)
+    pts = [(200e3, 0.05, 11.0), (100e3, 0.075, 16.0), (125e3, 0.1, 14.0), (400e3, 0.15, 7.0), (300e3, 0.2, 8.0),
+           (1200e3, 0.05, 30.0), (1200e3, 0.2, 4.0), (150e3, 0.05, 30.0), (600e3, 0.06, 6.0)]
+    for ea, z, g in pts:
+        r = launch(path, g, s_l, ea, z, fields=fld, use="closure")
+        q = reference_2dof(fld, g, s_l, ea, z)
+        d = (r["efficiency"] - q["efficiency"]) * 100
+        assert -3.6 <= d <= -0.05, (ea, z, g, d)
+    assert CLOSURE_ZETA_MIN == pytest.approx(0.05)
+    for ea, z, g in ((150e3, 0.02, 18.0), (200e3, 0.025, 11.0), (150e3, 0.04, 13.0)):  # the audit's out-of-band points
+        with pytest.raises(ClosureDomainError):
+            launch(path, g, s_l, ea, z, fields=fld, use="closure")
+        assert launch(path, g, s_l, ea, z, fields=fld)["method"] == "reference_2dof"
 
 
 def test_elastic_fields_are_consistent_with_draw_force(frozen):
