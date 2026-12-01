@@ -295,8 +295,10 @@ class DrawForceSim(SimModule):
         """Memoised front of _solve_raw (STR-12 rework 3: the merge's full suite timed out after hook_points
         doubled the cost of a run). The solve is deterministic in (design, cad, arguments), so a repeat within
         the process returns deep copies of the first result: bit-identical, and nothing a caller mutates leaks
-        back. Only without the root / tip options, whose extras are keyed by object id."""
-        if root is not None or tip is not None:
+        back. Only without the root / tip options, whose extras are keyed by object id, and only while every
+        module-level name of this module and every attribute of DrawForceSim is the object it was at import:
+        string_opt.mesh_track swaps _build_cam_polylines, which no content key sees, so then no memo at all."""
+        if root is not None or tip is not None or not _module_pristine():
             return self._solve_raw(design, cad, probe_string_xs, kink_y, length_kink_y, root, tip)
         key = hashlib.sha256("".join((
             design.model_dump_json(), cad.model_dump_json(),
@@ -1062,3 +1064,18 @@ def _root_diag(root_m: RootModel, rs: dict, s_arr, m_arr, ei: float, ea: float, 
 
 
 SIM = DrawForceSim()
+
+# STR-12 rework 3: what the memo of DrawForceSim._solve assumes unchanged (see _module_pristine)
+_PRISTINE_GLOBALS = {k: v for k, v in globals().items()
+                     if not k.startswith("__") and k not in ("_SOLVE_MEMO", "_SOLVE_MEMO_MAX")}
+_PRISTINE_CLASS = dict(vars(DrawForceSim))
+
+
+def _module_pristine() -> bool:
+    """True when no module-level name of draw_force.sim and no DrawForceSim attribute was replaced since import
+    (a swap, e.g. string_opt.mesh_track.primary_track('mesh'), changes the solve without changing its inputs)."""
+    g = globals()
+    if any(g.get(k) is not v for k, v in _PRISTINE_GLOBALS.items()):
+        return False
+    c = vars(DrawForceSim)
+    return len(c) == len(_PRISTINE_CLASS) and all(c.get(k) is v for k, v in _PRISTINE_CLASS.items())

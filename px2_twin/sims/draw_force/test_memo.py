@@ -36,3 +36,21 @@ def test_memo_key_sees_every_design_change():
     out_b, _ = DRAW_SIM.run(d2, cad, {})
     assert out_b.peak_hook_N != out_a.peak_hook_N
     assert len(df_sim._SOLVE_MEMO) <= df_sim._SOLVE_MEMO_MAX
+
+
+def test_memo_is_bypassed_while_a_module_function_is_swapped():
+    """string_opt.mesh_track swaps _build_cam_polylines (no input changes): no memo read or write inside."""
+    from px2_twin.sims.string_opt import mesh_track as mt
+
+    d = load_preset("frozen_2026_11_29")
+    cad = load_snapshot()
+    twin, _ = DRAW_SIM.run(d, cad, {})  # fills the memo on the twin track
+    n = len(df_sim._SOLVE_MEMO)
+    with mt.primary_track("mesh"):
+        assert not df_sim._module_pristine()
+        mesh, _ = DRAW_SIM.run(d, cad, {})
+    assert len(df_sim._SOLVE_MEMO) == n
+    assert mesh.model_dump_json() != twin.model_dump_json()
+    assert df_sim._module_pristine()
+    again, _ = DRAW_SIM.run(d, cad, {})
+    assert again.model_dump_json() == twin.model_dump_json()
