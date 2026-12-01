@@ -1,5 +1,5 @@
 # CORE-29 Add a test that fails on CRLF line endings in tracked Python, Markdown and JSON files written by the lanes
-Branch `task/CORE-29`, 2 commits on top of main e751a6f (test, report), 2026-12-01.
+Branch `task/CORE-29`, 3 commits on top of main e751a6f (test, report, report final), 2026-12-01.
 
 ## Result
 New `tests/test_line_endings.py` (4 tests). It scans every file git knows about (`git ls-files --cached --others --exclude-standard`: tracked, plus untracked non-ignored so a new file is caught before its commit) matching `px2_twin/**/*.py`, `tests/**/*.py`, `docs/**/*.md|json`, `data/presets/**/*.md|json`: 153 tracked files on main today. A file fails on any CR byte (CRLF, mixed, or lone CR). The 28 in-scope files that are CRLF on main sit in a named `LEGACY` dict, each tagged with its owning lane; a listed file that becomes LF passes with no CORE change. CORE's own paths hold **0** CRLF files, so nothing was converted and no file other than the new test and this report changed (`git diff --name-status origin/main..HEAD`).
@@ -27,10 +27,10 @@ None of these is a SolidWorks export, so the "external tool" exclusion is not us
 ## Acceptance
 1. **New test only; no existing test, threshold or check edited; `.gitattributes` unchanged.** PASS. `git diff --name-status origin/main..HEAD` gives `A tests/test_line_endings.py` and `A ops/reports/CORE-29.md` only. `tests/test_core_line_endings.py` (CORE-20) is left as it is, overlapping on presets and docs/core.
 2. **Scope and CRLF files on main listed, then converted or excluded with a reason.** PASS. Scope as above. The 28 files are listed by lane above. 0 are in CORE's paths, so 0 were converted. The `git diff --ignore-cr-at-eol` proof is vacuous because nothing was converted. Command: `python -m pytest -q tests/test_line_endings.py`.
-3. **Full suite green.** See the final line of this section, filled in from the run at submit.
+3. **Full suite green.** PASS, 487 passed (details below).
 4. **SUP ruling: legacy list with owners; strict elsewhere; a converted file passes.** PASS. `LEGACY` maps path to lane. The gate only skips files in `LEGACY`. The check is "CR present", so an owner's LF conversion passes with no CORE edit.
 
-Full suite: FULL_SUITE_RESULT
+Full suite: **PASS**, 487 passed, 0 failed, 0 skipped, exit 0 (`python -m pytest -q -p no:cacheprovider` on branch commit 26e5c7b; the project addopts `-q` doubles to `-qq`, which drops the count line, so the count comes from the 487 progress dots). Warnings: a Starlette deprecation and scipy IntegrationWarning in STR's `test_sections_ripped.py`, both already on main. The first attempt was killed at its 20 min tool limit, about 16 % done: Winder was CPU-bound, with another lane's process using about 1480 s of CPU. This was logged with `event info`. The rerun completed.
 
 ## Assumptions
 None numeric. The owner prefixes in the test are copied from `ops/BOARD.json` (2026-12-01). If a lane's paths change, `test_legacy_entries_are_in_scope_and_owned_by_their_lane` may need the copy updated.
