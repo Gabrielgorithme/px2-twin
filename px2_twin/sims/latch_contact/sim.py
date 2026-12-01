@@ -22,6 +22,11 @@ from px2_twin.sims.stow_kinematics.schema import StowKinematicsOutput
 
 DEG = math.pi / 180.0
 TOL = 0.004
+# Speed only (TRIG-18): none of these enters a result (see _overlap).
+_OV_PAD = 1                 # cells (of 0.25 mm) by which the `near` grid is widened to pick candidate points
+_OV_MOVE_MM = 0.20          # a candidate set is reused while no point can have moved more than this (< _OV_PAD cells)
+_OV_BAND_MM = 0.25          # half height of the y band of a candidate point (checked for every point, every call)
+_OV_ON_EDGE_MM2 = 1e-20     # a point this close (squared distance) to an edge is decided by _deepest itself
 
 
 def _clamp(v: float, a: float, b: float) -> float:
@@ -51,6 +56,7 @@ class _PolyPrep:
         "poly", "ax", "ay", "ex", "ey", "l2", "inv_l2", "elen",
         "xi", "yi", "xj", "yj", "dy_edge", "dx_edge",
         "pts", "bb", "near", "gx", "gy", "h", "edges_list", "rings",
+        "near_rows", "near_wide", "e_ylo", "e_yhi",
     )
 
     def __init__(self, poly: np.ndarray | list[np.ndarray]) -> None:
@@ -120,6 +126,38 @@ class _PolyPrep:
         d_arr, _, _ = self.sd_batch(grid_x.ravel(), grid_y.ravel())
         self.near = (d_arr < 0.18).reshape(gy, gx)
 
+        # Speed only (TRIG-18), no result depends on these: see _overlap and edges_within.
+        self.near_rows = [row.tobytes() for row in self.near]       # near[iy][ix] without an array lookup
+        # near_wide[j + PAD, i + PAD] = some `near` cell within _OV_PAD cells of cell (i, j), cells outside the box
+        # included: a point that is not in a near_wide cell cannot be in a near cell after moving < _OV_PAD * h.
+        k = _OV_PAD
+        wide = np.zeros((gy + 4 * k, gx + 4 * k), dtype=bool)
+        wide[2 * k:2 * k + gy, 2 * k:2 * k + gx] = self.near
+        acc = np.zeros((gy + 2 * k, gx + 2 * k), dtype=bool)
+        for dj in range(2 * k + 1):
+            for di in range(2 * k + 1):
+                acc |= wide[dj:dj + gy + 2 * k, di:di + gx + 2 * k]
+        self.near_wide = acc
+        self.e_ylo = np.minimum(self.yi, self.yj)
+        self.e_yhi = np.maximum(self.yi, self.yj)
+
+    def edges_within(self, x: float, y: float, rho: float) -> list[tuple]:
+        """The edges (same tuples and order as edges_list) that decide sd_single at every point within rho of
+        (x, y): any edge that can be the nearest one there, and any edge a horizontal ray from there can cross.
+        sd_single over this list returns the same three floats as over all edges (TRIG-18, speed only).
+
+        Nearest: with dmin the distance from (x, y) to the outline, a point within rho is at most dmin + rho from
+        the outline and at least d - rho from an edge at distance d; edges with d > dmin + 2 rho + 0.001 are left
+        out, they are farther than the nearest by 0.001 mm at least. Crossings: an edge is crossed only if its y
+        range contains the point's y; edges whose y range misses [y - rho, y + rho] by 0.001 mm are left out."""
+        dx = x - self.ax
+        dy = y - self.ay
+        t = np.clip((dx * self.ex + dy * self.ey) * self.inv_l2, 0.0, 1.0)
+        d = np.hypot(dx - t * self.ex, dy - t * self.ey)
+        keep = (d <= float(d.min()) + 2.0 * rho + 1e-3) | ((self.e_yhi >= y - rho - 1e-3) & (self.e_ylo <= y + rho + 1e-3))
+        el = self.edges_list
+        return [el[i] for i in np.nonzero(keep)[0].tolist()]
+
     def inside_batch(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
         x_col = x[:, None]
         y_col = y[:, None]
@@ -162,13 +200,18 @@ class _PolyPrep:
         signed_d = np.where(inside, -best_d, best_d)
         return signed_d, nx, ny
 
-    def sd_single(self, x: float, y: float) -> tuple[float, float, float]:
+    def sd_single(self, x: float, y: float, edges: list[tuple] | None = None) -> tuple[float, float, float]:
+        """Signed distance and outward normal at one point. `edges`: a list from edges_within that covers (x, y)
+        (same result, fewer edges to visit)."""
+        if edges is None:
+            edges = self.edges_list
         best = 1e30
         bx = 0.0
         by = 0.0
-        bi = 0
+        be = edges[0]
         inside = False
-        for i, (ax, ay, ex, ey, inv_l2, _el, xi, yi, xj, yj) in enumerate(self.edges_list):
+        for e in edges:
+            ax, ay, ex, ey, inv_l2, _el, xi, yi, xj, yj = e
             t = ((x - ax) * ex + (y - ay) * ey) * inv_l2 if inv_l2 > 0.0 else 0.0
             if t < 0.0:
                 t = 0.0
@@ -183,7 +226,7 @@ class _PolyPrep:
                 best = d2
                 bx = cx
                 by = cy
-                bi = i
+                be = e
             if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
                 inside = not inside
         d = math.sqrt(best)
@@ -194,7 +237,7 @@ class _PolyPrep:
                 nx = -nx
                 ny = -ny
         else:
-            _, _, ex, ey, _, el, *_ = self.edges_list[bi]
+            _, _, ex, ey, _, el, *_ = be
             el = el or 1.0
             nx = ey / el
             ny = -ex / el
@@ -230,14 +273,13 @@ class _Body:
         self.s = math.sin(rad)
 
 
-def _deepest(A: _Body, B: _Body) -> dict | None:
-    gA, rA = A.geom_for(B.name)
-    gB, rB = B.geom_for(A.name)
+def _apart(A: _Body, B: _Body, gA: _PolyPrep, rA: float, gB: _PolyPrep, rB: float) -> bool:
+    """True when the two bodies cannot touch: pivot distance against the radii, then the rotated bounding boxes."""
     dx_ab = A.px - B.px
     dy_ab = A.py - B.py
     rmax = rA + rB
     if dx_ab * dx_ab + dy_ab * dy_ab > rmax * rmax:
-        return None
+        return True
 
     # Exact rotated world-AABB rejection before array transforms
     ax0, ay0, ax1, ay1 = gA.bb
@@ -277,6 +319,14 @@ def _deepest(A: _Body, B: _Body) -> dict | None:
         byy0 += bx1 * bs
         byy1 += bx0 * bs
     if (A.px + axx1 < B.px + bxx0) or (A.px + axx0 > B.px + bxx1) or (A.py + ayy1 < B.py + byy0) or (A.py + ayy0 > B.py + byy1):
+        return True
+    return False
+
+
+def _deepest(A: _Body, B: _Body) -> dict | None:
+    gA, rA = A.geom_for(B.name)
+    gB, rB = B.geom_for(A.name)
+    if _apart(A, B, gA, rA, gB, rB):
         return None
 
     b_cache = B.cache.setdefault(A.name, {})
@@ -347,6 +397,109 @@ def _deepest(A: _Body, B: _Body) -> dict | None:
         b_cache.clear()
     b_cache[ckey] = best
     return best
+
+
+def _overlap_candidates(P: _Body, Q: _Body, gP: _PolyPrep, gQ: _PolyPrep) -> tuple | None:
+    """Sample points of P that lie in or near Q at this pose (in a near_wide cell of Q); with each, the y band
+    it may be in while the set is in use and the edges of Q whose y range reaches that band."""
+    pts = gP.pts
+    wx = P.px + pts[:, 0] * P.c - pts[:, 1] * P.s - Q.px
+    wy = P.py + pts[:, 0] * P.s + pts[:, 1] * P.c - Q.py
+    lx = wx * Q.c + wy * Q.s
+    ly = -wx * Q.s + wy * Q.c
+    k, h, bb = _OV_PAD, gQ.h, gQ.bb
+    jx = np.floor((lx - bb[0]) / h).astype(int) + k
+    jy = np.floor((ly - bb[1]) / h).astype(int) + k
+    idx = np.nonzero((jx >= 0) & (jx < gQ.gx + 2 * k) & (jy >= 0) & (jy < gQ.gy + 2 * k))[0]
+    idx = idx[gQ.near_wide[jy[idx], jx[idx]]]
+    if len(idx) == 0:
+        return None
+    el = gQ.edges_list
+    y0 = ly[idx]
+    reach = (gQ.e_yhi[None, :] >= (y0 - _OV_BAND_MM)[:, None]) & (gQ.e_ylo[None, :] <= (y0 + _OV_BAND_MM)[:, None])
+    # the points as Python floats (same values as the array elements), in the order of gP.pts
+    return [(x, y, yc - _OV_BAND_MM + 1e-6, yc + _OV_BAND_MM - 1e-6, [el[i] for i in np.nonzero(row)[0].tolist()])
+            for x, y, yc, row in zip(pts[idx, 0].tolist(), pts[idx, 1].tolist(), y0.tolist(), reach)]
+
+
+def _overlap(A: _Body, B: _Body, store: dict) -> bool:
+    """Exactly `(_deepest(A, B) or {"depth": 0.0})["depth"] > 0.0`, for the contact searches of the pull statics,
+    which ask it about 40 times per pose and only use the sign (TRIG-18: speed, same results).
+
+    _deepest transforms every sample point of each body into the other's axes, keeps those that fall in the box, in
+    a `near` cell and inside the outline, and returns a positive depth when one of them has a negative signed
+    distance, that is, when it is inside and not exactly on an edge. Here the same test is made point by point on
+    a few candidates only: the sample points within _OV_PAD cells of a near cell at a reference pose. The set is
+    kept while the two bodies have turned so little since that no point can have moved more than _OV_MOVE_MM, so
+    no other point can have reached a near cell. For each candidate the coordinates are computed with the same
+    operations in the same order as in _deepest (same floats), then the same box and cell tests, then the same
+    crossing count over the edges that can be crossed (those whose y range contains the point). Whenever the
+    short cut cannot be guaranteed (a point outside the y band its edges were chosen for, or inside and within
+    1e-10 mm of an edge) the answer is taken from _deepest."""
+    gA, rA = A.geom_for(B.name)
+    gB, rB = B.geom_for(A.name)
+    if _apart(A, B, gA, rA, gB, rB):
+        return False
+    key = (A.name, B.name)
+    ent = store.get(key)
+    if ent is not None:
+        ref = ent[0]
+        if (ref[2] != A.px or ref[3] != A.py or ref[4] != B.px or ref[5] != B.py or ref[7] is not gA or ref[8] is not gB
+                or abs(A.deg - ref[0]) + abs(B.deg - ref[1]) > ref[6]):
+            ent = None
+    if ent is None:
+        reach = math.hypot(A.px - B.px, A.py - B.py) + rA + rB      # no point is farther than this from either pivot
+        ent = ((A.deg, B.deg, A.px, A.py, B.px, B.py, _OV_MOVE_MM / (reach * DEG), gA, gB),
+               _overlap_candidates(A, B, gA, gB), _overlap_candidates(B, A, gB, gA))
+        store[key] = ent
+    for p_idx in (0, 1):
+        cand = ent[1 + p_idx]
+        if cand is None:
+            continue
+        P = B if p_idx else A
+        Q = A if p_idx else B
+        gQ = gA if p_idx else gB
+        b0, b1, b2, b3 = gQ.bb
+        h, gx1, gy1, near = gQ.h, gQ.gx - 1, gQ.gy - 1, gQ.near_rows
+        ppx, ppy, pc, ps = P.px, P.py, P.c, P.s
+        qpx, qpy, qc, qs = Q.px, Q.py, Q.c, Q.s
+        for x, y, y_lo, y_hi, edges in cand:
+            wx = ppx + x * pc - y * ps - qpx
+            wy = ppy + x * ps + y * pc - qpy
+            lx = wx * qc + wy * qs
+            ly = -wx * qs + wy * qc
+            if not (lx >= b0 and lx < b2 and ly >= b1 and ly < b3):
+                continue
+            ix = int((lx - b0) / h)
+            iy = int((ly - b1) / h)
+            if not near[gy1 if iy > gy1 else (0 if iy < 0 else iy)][gx1 if ix > gx1 else (0 if ix < 0 else ix)]:
+                continue
+            if not (y_lo <= ly <= y_hi):
+                return _overlap_full(A, B)
+            inside = False
+            for _ax, _ay, _ex, _ey, _inv, _el, xi, yi, xj, yj in edges:
+                if (yi > ly) != (yj > ly) and lx < (xj - xi) * (ly - yi) / (yj - yi) + xi:
+                    inside = not inside
+            if not inside:
+                continue
+            # inside: the signed distance is negative unless the point is exactly on an edge
+            for ax, ay, ex, ey, inv_l2, _el, _xi, _yi, _xj, _yj in edges:
+                t = ((lx - ax) * ex + (ly - ay) * ey) * inv_l2
+                if t < 0.0:
+                    t = 0.0
+                elif t > 1.0:
+                    t = 1.0
+                dx = lx - (ax + t * ex)
+                dy = ly - (ay + t * ey)
+                if dx * dx + dy * dy < _OV_ON_EDGE_MM2:
+                    return _overlap_full(A, B)
+            return True
+    return False
+
+
+def _overlap_full(A: _Body, B: _Body) -> bool:
+    ct = _deepest(A, B)
+    return bool(ct) and ct["depth"] > 0.0
 
 
 class _ExactST:
@@ -600,6 +753,7 @@ class _LatchSim:
     def build(self) -> None:
         c = self.cfg
         self.blocked = {}
+        self._ov: dict = {}     # candidate points of _overlap, per pair of bodies (speed only)
         nut_poly = _ensure_ccw(c["nut"]["poly"])
         slider_poly = _ensure_ccw(c["slider"]["poly"])
         self.slider_prep = _PolyPrep(slider_poly)
@@ -720,7 +874,8 @@ class _LatchSim:
             out.append({"x": wx, "y": wy, "r": p["r"], "nut": p.get("hitsNut", True), "name": p.get("name", f"pin {i+1}")})
         return out
 
-    def nut_contact(self, x: float, y: float, r: float, check_only: bool = False) -> dict[str, float] | None:
+    def nut_contact(self, x: float, y: float, r: float, check_only: bool = False,
+                    edges: list[tuple] | None = None) -> dict[str, float] | None:
         B = self.nut
         dx, dy = x - B.px, y - B.py
         qx = dx * B.c + dy * B.s
@@ -729,7 +884,7 @@ class _LatchSim:
             xmin, ymin, xmax, ymax = B.g.bb
             if qx < xmin - r or qx > xmax + r or qy < ymin - r or qy > ymax + r:
                 return None
-        sd_val, sd_nx, sd_ny = B.g.sd_single(qx, qy)
+        sd_val, sd_nx, sd_ny = B.g.sd_single(qx, qy, edges)
         cpx = qx - sd_nx * sd_val
         cpy = qy - sd_ny * sd_val
         lever = cpx * (-sd_ny) - cpy * (-sd_nx)
@@ -1264,13 +1419,15 @@ class _LatchSim:
         """Rotate B from just on the closed side of `ref` in direction d (+-1) until it first overlaps A.
         Returns the touching angle (largest angle along d with no overlap), or None when B rotates
         PULL_FREE_DEG past ref without touching (geometrically free)."""
-        def pen(a: float) -> float:
+        store = self._ov
+
+        def pen(a: float) -> bool:
+            # overlap or not: _overlap gives exactly the sign of the depth _deepest returns
             B.set(a)
-            ct = _deepest(B, A) if B_is_first else _deepest(A, B)
-            return ct["depth"] if ct else 0.0
+            return _overlap(B, A, store) if B_is_first else _overlap(A, B, store)
 
         back = self.PULL_BACKOFF_DEG
-        while pen(ref - d * back) > 0.0:
+        while pen(ref - d * back):
             back *= 2.0
             if back > 16.0:
                 return None
@@ -1279,7 +1436,7 @@ class _LatchSim:
         hit = None
         for i in range(1, n + 1):
             a = ref - d * back + d * i * self.PULL_SCAN_DEG
-            if pen(a) > 0.0:
+            if pen(a):
                 hit = a
                 break
             free = a
@@ -1287,7 +1444,7 @@ class _LatchSim:
             return None
         while abs(hit - free) > self.PULL_ANGLE_TOL_DEG:
             mid = 0.5 * (free + hit)
-            if pen(mid) > 0.0:
+            if pen(mid):
                 hit = mid
             else:
                 free = mid
@@ -1309,7 +1466,10 @@ class _LatchSim:
         rs = float(self.cfg["string"]["r"])
         self.sy = ref["sy"]
         lo, hi = ref["sx"] - 0.5, ref["sx"] + 0.5
-        dep = lambda x: self.nut_contact(x, self.sy, rs)["depth"]
+        # every query below is at (x, sy) with lo <= x <= hi: within 0.5 mm of the middle one, in the nut's axes too
+        mx, my = ref["sx"] - nut.px, self.sy - nut.py
+        near = nut.g.edges_within(mx * nut.c + my * nut.s, -mx * nut.s + my * nut.c, 0.5 + 1e-6)
+        dep = lambda x: self.nut_contact(x, self.sy, rs, edges=near)["depth"]
         if dep(lo) > 0.0 >= dep(hi):
             for _ in range(40):
                 mid = 0.5 * (lo + hi)
