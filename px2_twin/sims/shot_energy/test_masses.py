@@ -146,6 +146,105 @@ def test_override_of_derived_item_takes_effect(draw_out):
     assert math.isclose(r_rigid, 19.0 / base.v("limb_tip_rigid_mass_per_side"), rel_tol=1e-9)
 
 
+def _all_inputs_measured(mm):
+    """Every scalar or list item of a resolved model, overridden with its own value as 'measured'."""
+    meas = {"provenance": "measured", "source": "test: every input measured"}
+    raw = json.loads(MASS_DATA_FILE.read_text(encoding="utf-8"))["items"]
+    return {k: {"value": mm.v(k), **meas} for k in raw}
+
+
+def test_derived_label_needs_every_input_measured():
+    """Audit BAL-01 #2 finding 1: the preset width scaling and the snapshot free length are inputs
+    too, and they are assumed. With every item of the mass file measured, the derived limb items
+    are still not."""
+    meas = {"provenance": "measured", "source": "test"}
+    ov = _all_inputs_measured(_mm())
+    mm = _mm(overrides=ov)
+    raw = json.loads(MASS_DATA_FILE.read_text(encoding="utf-8"))["items"]
+    for k in raw:
+        assert mm.items[k].provenance == "measured", k
+    # 25 mm stock section scaled by a rule to 20 mm: not a measurement of the 20 mm strip
+    assert mm.items["limb_area"].provenance == "assumed"
+    # 2 x lambda x free length, and the free length is draw_force's convention (assumed)
+    assert mm.items["limb_free_mass_per_side"].provenance == "assumed"
+    # depends on limb_area
+    assert mm.items["limb_tip_rigid_mass_per_side"].provenance == "assumed"
+    # items whose every input is in the mass file do become measured
+    assert mm.items["tip_rest_mass"].provenance == "measured"
+    assert mm.items["cam_I_axle"].provenance == "measured"
+    assert mm.items["bolt_mass_candidates_g"].provenance == "measured"
+    # values untouched
+    base = _mm()
+    for k in ("limb_area", "limb_free_mass_per_side", "limb_tip_rigid_mass_per_side", "tip_rest_mass", "cam_I_axle"):
+        assert math.isclose(mm.v(k), base.v(k), rel_tol=1e-12), k
+
+    # the auditor's case: density and 25 mm section measured
+    mm = _mm(overrides={"limb_density": {"value": 1.95, **meas}, "limb_area_25mm_stadium": {"value": 119.6, **meas}})
+    for k in ("limb_area", "limb_free_mass_per_side", "limb_tip_rigid_mass_per_side"):
+        assert mm.items[k].provenance == "assumed", k
+
+    # the 20 mm section measured directly: the rigid tip mass follows (density, section and length
+    # all measured), the free mass still carries the assumed free length
+    mm = _mm(overrides={**ov, "limb_area": {"value": 96.0, **meas}})
+    assert mm.items["limb_area"].provenance == "measured"
+    assert mm.items["limb_tip_rigid_mass_per_side"].provenance == "measured"
+    assert mm.items["limb_free_mass_per_side"].provenance == "assumed"
+    # a weighed limb is entered directly
+    mm = _mm(overrides={"limb_free_mass_per_side": {"value": 70.0, **meas}})
+    assert mm.items["limb_free_mass_per_side"].provenance == "measured"
+
+    # no other section rule escapes: stadium and rectangular sections come from the DesignSpec alone
+    for mode in ("stadium", "rectangular"):
+        d2 = DESIGN.model_copy(update={"limbs_strings": DESIGN.limbs_strings.model_copy(update={"section_mode": mode})})
+        mm = load_mass_model(d2, CAD, cad_export=None, overrides=ov)
+        assert mm.items["limb_area"].provenance == "assumed", mode
+        assert mm.items["limb_free_mass_per_side"].provenance == "assumed", mode
+
+
+def test_override_unit_must_be_the_items_own():
+    """Audit BAL-01 #2 finding 2: a unit other than the item's is refused, not stored and ignored."""
+    meas = {"provenance": "measured", "source": "test"}
+    with pytest.raises(ValueError, match="unit"):
+        _mm(overrides={"limb_density": {"value": 1900.0, "unit": "kg/m^3", **meas}})
+    with pytest.raises(ValueError, match="unit"):
+        _mm(overrides={"bolt_mass": {"value": 300.0, "unit": "gr", **meas}})
+    with pytest.raises(ValueError, match="unit"):
+        _mm(overrides={"cam_I_axle": {"value": 9.999, "unit": "kg*mm^2", **meas}})  # derived item
+    with pytest.raises(ValueError, match="unit"):
+        _mm(overrides={"limb_area": {"value": 1.0, "unit": "cm^2", **meas}})
+    # the item's own unit, or none, is accepted and the item keeps its unit
+    base = _mm()
+    for k, v in (("bolt_mass", 19.44), ("limb_density", 1.95), ("cam_I_axle", 9999.0)):
+        a = _mm(overrides={k: {"value": v, "unit": base.items[k].unit, **meas}})
+        b = _mm(overrides={k: {"value": v, **meas}})
+        assert a.v(k) == b.v(k) == v and a.items[k].unit == b.items[k].unit == base.items[k].unit, k
+    # a misspelt key ('units') is refused, not ignored
+    with pytest.raises(ValueError, match="unknown keys"):
+        _mm(overrides={"bolt_mass": {"value": 300.0, "units": "gr", **meas}})
+
+
+def test_override_value_must_be_usable():
+    """Audit BAL-01 #2, remark under the findings: NaN and a negative density were accepted."""
+    meas = {"provenance": "measured", "source": "test"}
+    for k, v in (
+        ("cam_mass", float("nan")), ("cam_mass", float("inf")), ("cam_mass", 0.0), ("cam_mass", "22"), ("cam_mass", True),
+        ("cam_mass", [22.0]), ("limb_density", -1.9), ("limb_area", -95.0), ("cam_I_axle", float("nan")),
+        ("tip_rest_mass", -1.0), ("limb_free_mass_per_side", 0.0), ("cam_com_local", [1.0]),
+        ("cam_com_local", [float("nan"), 0.0]), ("cam_com_local", 1.0), ("tip_rest_com_local", [1.0, 2.0, 3.0]),
+        ("bolt_mass_candidates_gr", [154, -200]), ("bolt_mass_candidates_gr", []),
+    ):
+        with pytest.raises(ValueError):
+            _mm(overrides={k: {"value": v, **meas}})
+    # a CoM may be negative or on the axle; a candidate list may change length
+    mm = _mm(
+        overrides={
+            "cam_com_local": {"value": [0.0, -1.5], **meas},
+            "bolt_mass_candidates_gr": {"value": [300, 350], **meas},
+        }
+    )
+    assert mm.v("cam_com_local") == [0.0, -1.5] and len(mm.v("bolt_mass_candidates_g")) == 2
+
+
 def test_derivative_window_is_in_mm_of_draw(draw_out):
     vm = virtual_mass(draw_out, _mm(), DESIGN.limbs_strings.secondary_post_B, CAD.limb.free_length_mm, CAD.hook_pin_y_B)
     assert vm.deriv_half_window == round(2.0 / DESIGN.solver.draw_step_mm) == 4
@@ -335,3 +434,15 @@ def test_grip_case_virtual_mass():
     gc = grip_case(DESIGN, CAD, (100.0, 145.6), cad_export=CAD01)
     assert math.isclose(gc["values"][-1], 160.40, abs_tol=0.5)
     assert math.isclose(gc["rigid_length_from_cad_mm"], gc["rigid_length_mm"], abs_tol=0.01)
+
+
+@needs_cad01
+def test_cad_records_cannot_be_overridden_and_labels_hold_with_cad01():
+    meas = {"provenance": "measured", "source": "test"}
+    with pytest.raises(ValueError, match="record"):
+        load_mass_model(DESIGN, CAD, cad_export=CAD01, overrides={"cad_tip_clamp_grip": {"value": {"limb_not_gripped_mm": 10.0}, **meas}})
+    base = load_mass_model(DESIGN, CAD, cad_export=CAD01)
+    mm = load_mass_model(DESIGN, CAD, cad_export=CAD01, overrides=_all_inputs_measured(base))
+    for k in ("limb_area", "limb_free_mass_per_side", "limb_tip_rigid_mass_per_side"):
+        assert mm.items[k].provenance == "assumed", k
+        assert math.isclose(mm.v(k), base.v(k), rel_tol=1e-12), k

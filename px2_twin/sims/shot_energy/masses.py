@@ -11,7 +11,8 @@ Two layers:
    ``assumed``: CAD volume x database density, as the export itself labels them.
    ``overrides`` replaces any item, input or derived. Each override must state its own
    provenance and source; one without them is refused, so nothing becomes ``measured``
-   by default.
+   by default. A derived item is ``measured`` only if everything it is computed from is,
+   the preset and snapshot inputs included (they are ``assumed``).
 
 2. ``virtual_mass``: the quasi-static kinematics of ``draw_force`` turn those
    masses into masses referred to the nock. For a draw rate v = d(draw)/dt,
@@ -36,6 +37,7 @@ from __future__ import annotations
 
 import json
 import math
+import numbers
 from pathlib import Path
 from typing import Any
 
@@ -377,7 +379,65 @@ def _apply_cad_tip_limb(
 
 # items computed from the others; an override of one of them takes effect (see load_mass_model)
 DERIVED_ITEMS = ("limb_area", "limb_free_mass_per_side", "limb_tip_rigid_mass_per_side", "tip_rest_mass", "cam_I_axle")
+DERIVED_UNITS = {
+    "limb_area": "mm^2", "limb_free_mass_per_side": "g", "limb_tip_rigid_mass_per_side": "g",
+    "tip_rest_mass": "g", "cam_I_axle": "g*mm^2",
+}
 PROVENANCES = ("assumed", "simulated", "measured")
+OVERRIDE_KEYS = ("value", "provenance", "source", "unit")
+# scalar items that may be zero or negative (angles); every other scalar is a mass, a density,
+# a length, an area or an inertia and must be > 0
+SIGNED_SCALAR_UNITS = ("deg",)
+
+# Inputs of the derived limb items that are not items of the mass file. They count in the
+# weakest-label rule: a derived item is `measured` only if everything it is computed from is.
+# Both are `assumed` (docs/ballistics/masses.md section 2). To enter a measured 20 mm section
+# or a weighed limb, override limb_area / limb_free_mass_per_side directly.
+OUTSIDE_SECTION_RULE: Provenance = "assumed"  # DesignSpec width, thickness and section_mode scaling rule
+OUTSIDE_FREE_LENGTH: Provenance = "assumed"  # CadSnapshot limb.free_length_mm, draw_force's convention
+
+
+def _is_number(x: Any) -> bool:
+    return isinstance(x, numbers.Real) and not isinstance(x, bool)
+
+
+def _check_override(k: str, d: Any, ref: Any, unit: str) -> None:
+    """Refuse an override that is unlabelled, in another unit, of the wrong shape or not a usable number.
+
+    ref: value of the item being replaced (None for a derived item, which is a scalar); unit: its unit.
+    """
+    if not isinstance(d, dict) or "value" not in d:
+        raise ValueError(f"override of {k!r} needs a 'value'")
+    extra = sorted(set(d) - set(OVERRIDE_KEYS))
+    if extra:
+        raise ValueError(f"override of {k!r} has unknown keys {extra}; allowed: {OVERRIDE_KEYS}")
+    if d.get("provenance") not in PROVENANCES:
+        raise ValueError(
+            f"override of {k!r} must state its provenance, one of {PROVENANCES}; got {d.get('provenance')!r}"
+        )
+    if not str(d.get("source") or "").strip():
+        raise ValueError(f"override of {k!r} must state its source")
+    if "unit" in d and d["unit"] != unit:
+        raise ValueError(
+            f"override of {k!r} is given in unit {d['unit']!r}; the model uses {unit!r} and does not convert. "
+            "Convert the value and drop the 'unit' key."
+        )
+    v = d["value"]
+    if isinstance(ref, dict):
+        raise ValueError(f"{k!r} is a record read from the CAD export, not an input; it cannot be overridden")
+    if isinstance(ref, (list, tuple)):
+        if not isinstance(v, (list, tuple)) or not v or not all(_is_number(x) and math.isfinite(x) for x in v):
+            raise ValueError(f"override of {k!r} must be a list of finite numbers; got {v!r}")
+        if k == "bolt_mass_candidates_gr":
+            if not all(x > 0 for x in v):
+                raise ValueError(f"override of {k!r} must be > 0; got {v!r}")
+        elif len(v) != len(ref):
+            raise ValueError(f"override of {k!r} must have {len(ref)} components; got {v!r}")
+        return
+    if not _is_number(v) or not math.isfinite(v):
+        raise ValueError(f"override of {k!r} must be a finite number; got {v!r}")
+    if unit not in SIGNED_SCALAR_UNITS and not v > 0:
+        raise ValueError(f"override of {k!r} must be > 0 ({unit}); got {v!r}")
 
 
 def load_mass_model(
@@ -394,7 +454,20 @@ def load_mass_model(
     a path = that export; None = handoff values only.
     overrides: {item: {"value": .., "provenance": "assumed" | "simulated" | "measured", "source": ".."}}.
     Provenance and source are mandatory (ValueError without them): a what-if value must say it is
-    one. An unknown item is refused. An override of an input is applied before the derived items
+    one. An unknown item is refused. The value is in the item's own unit (g, g/cm^3, g/m, mm, mm^2,
+    g*mm^2; the bolt in g, not grains): there is no conversion. A "unit" key is optional and, if
+    given, must equal the item's unit, otherwise the override is refused. Any other key is refused.
+    Values must be finite; masses, densities, lengths, areas and inertias must be > 0; a list
+    (CoM) must keep its number of components. The ``cad_*`` records read from the export cannot
+    be overridden.
+    Labels: a derived item is ``measured`` only if every input it is computed from is. The limb
+    width scaling (DesignSpec) and the free length (CadSnapshot) are ``assumed`` inputs, so
+    ``limb_area`` and ``limb_free_mass_per_side`` stay ``assumed`` whatever the mass-file inputs
+    say, until they are overridden directly (a measured 20 mm section, a weighed limb).
+    ``cam_mass`` and ``tip_assembly_total`` are separate inputs: overriding ``cam_mass`` alone
+    leaves the total where it is, so a heavier cam makes ``tip_rest_mass`` lighter by the same
+    amount. Weigh and enter both, or enter ``tip_rest_mass``.
+    An override of an input is applied before the derived items
     are computed. An override of a derived item (DERIVED_ITEMS) takes effect as given:
     ``cam_I_axle`` also resets ``cam_radius_of_gyration`` to sqrt(I / cam_mass), and
     ``tip_rest_mass`` resets ``tip_assembly_total`` to cam + rest; overriding both members of
@@ -428,33 +501,35 @@ def load_mass_model(
             raise ValueError("override bolt_mass_candidates_gr; bolt_mass_candidates_g is its unit conversion")
         if k not in items and k not in DERIVED_ITEMS:
             raise ValueError(f"override of unknown item {k!r}")
-        if not isinstance(d, dict) or "value" not in d:
-            raise ValueError(f"override of {k!r} needs a 'value'")
-        if d.get("provenance") not in PROVENANCES:
-            raise ValueError(
-                f"override of {k!r} must state its provenance, one of {PROVENANCES}; got {d.get('provenance')!r}"
-            )
-        if not str(d.get("source") or "").strip():
-            raise ValueError(f"override of {k!r} must state its source")
+        if k in DERIVED_ITEMS:
+            _check_override(k, d, None, DERIVED_UNITS[k])
+        else:
+            _check_override(k, d, items[k].value, items[k].unit)
 
     def overridden(k: str, unit: str) -> Quantity:
-        d = ov[k]
-        return Quantity(value=d["value"], unit=d.get("unit", unit), provenance=d["provenance"], source=d["source"])
+        d = ov[k]  # checked above: the unit, if stated, is the item's own
+        return Quantity(value=d["value"], unit=unit, provenance=d["provenance"], source=d["source"])
 
     for k in ov:
         if k not in DERIVED_ITEMS:
             items[k] = overridden(k, items[k].unit)
 
-    def worst(*keys: str) -> Provenance:
+    def worst(*keys: str, outside: tuple[Provenance, ...] = ()) -> Provenance:
         order = {"assumed": 0, "simulated": 1, "measured": 2}
-        return min((items[k].provenance for k in keys), key=lambda p: order[p])
+        return min((*(items[k].provenance for k in keys), *outside), key=lambda p: order[p])
 
-    def derive(k: str, value: float, unit: str, inputs: tuple[str, ...], source: str) -> float:
-        """Set a derived item, or the override given for it. Returns the value in force."""
+    def derive(
+        k: str, value: float, unit: str, inputs: tuple[str, ...], source: str, outside: tuple[Provenance, ...] = ()
+    ) -> float:
+        """Set a derived item, or the override given for it. Returns the value in force.
+
+        inputs: items it is computed from; outside: labels of its inputs that are not items
+        (DesignSpec, CadSnapshot). The label is the weakest of all of them.
+        """
         if k in ov:
             items[k] = overridden(k, unit)
         else:
-            items[k] = Quantity(value=value, unit=unit, provenance=worst(*inputs), source=source)
+            items[k] = Quantity(value=value, unit=unit, provenance=worst(*inputs, outside=outside), source=source)
         return float(items[k].value)
 
     def agree(x: float, y: float) -> bool:
@@ -467,6 +542,7 @@ def load_mass_model(
         "limb_area", _limb_area_mm2(design, float(items["limb_area_25mm_stadium"].value)), "mm^2",
         ("limb_area_25mm_stadium",),
         f"{ls.limb_width_mm} x {ls.limb_thickness_mm} mm, section_mode {ls.section_mode} (DesignSpec)",
+        outside=(OUTSIDE_SECTION_RULE,),
     )
     rho = float(items["limb_density"].value) * 1e-3  # g/mm^3
     lam = rho * area  # g/mm per limb
@@ -475,6 +551,7 @@ def load_mass_model(
     derive(
         "limb_free_mass_per_side", n * lam * lfree, "g", ("limb_density", "limb_area"),
         f"{n} limbs x {lfree} mm free length (CAD snapshot) x {area:.1f} mm^2 x density",
+        outside=(OUTSIDE_FREE_LENGTH,),
     )
     derive(
         "limb_tip_rigid_mass_per_side", n * lam * lrigid, "g", ("limb_density", "limb_area", "limb_tip_rigid_length"),
@@ -751,7 +828,17 @@ SENSITIVITY_CASES: list[tuple[str, Any]] = [
     ("strings 6.9 g/m (solid, as in the CAD)", lambda m: {"string_primary_linear_density": 6.9, "string_secondary_linear_density": 6.9}),
     ("limb section 94.6 mm2 (stadium, both edges rounded)", lambda m: {"limb_area": 94.63}),
     ("limb section 100 mm2 (rectangle, ripped on both edges)", lambda m: {"limb_area": 100.0}),
+    (
+        "tip clamps 5 mm narrower, for the 20 mm limbs of the preset (CoM kept)",
+        lambda m: {"tip_assembly_total": m.v("tip_assembly_total") - CLAMP_NARROWING_G},
+    ),
 ]
+
+# The CAD tip clamps are drawn for 25 mm limbs (limb z 30.00..55.00, LimbClamp z 27.88..62.50 in
+# CAD-01); the preset limbs are 20 mm. If each LimbClamp (8.506 g, 34.62 mm in z) is shortened by
+# the same 5 mm at constant section, the tip loses this much per side. Upper bound, assumed: the
+# CAD has no 20 mm clamp, and pin, screws and spacers are left as drawn.
+CLAMP_NARROWING_G = 2 * 8.506 * 5.0 / 34.62
 
 # Limb length the CAD tip clamp leaves free beyond draw_force's free-length end (30 mm in CAD-01).
 # Fallback for a model without a CAD export; with one, the value comes from cad_tip_clamp_grip.
