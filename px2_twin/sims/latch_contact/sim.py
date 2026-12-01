@@ -1482,10 +1482,12 @@ class _LatchSim:
                     record(edge)
                     curve.extend(tail_c)
                     frames.extend(tail_f)
-            # leave the bodies at the last held pose, as the stepping loop did, and record it: it is the pre-break
-            # pose (the output grid alone stops up to one step earlier), and the firing frames start from it
+            # leave the bodies at the last held pose, as the stepping loop did, and keep it as a frame: it is the
+            # pre-break pose (the output grid alone stops up to one step earlier) and the firing frames start from
+            # it. Frame only: the pull curve stays on the output grid (plus the window-edge sample).
             if self._pull_pose(last_ok, last_ref) and abs(curve[-1].trigger_deg - round(float(self.trigB.deg), 4)) > 1e-9:
-                record(last_ok)
+                self.holder, self.held, self.latched = "nut", True, True
+                frames.append(self._snapshot_frame("trigger_pull", _eval_trigger_forces(self, f_string, mu, lt)))
         curve.append(TriggerPullSample(
             trigger_deg=round(float(fail_deg), 4), sear_deg=round(float(self.searB.deg), 4),
             nut_deg=round(float(self.nut.deg), 4), N_ns_N=0.0, N_st_N=0.0, F_trigger_N=0.0, sear_held=False,
