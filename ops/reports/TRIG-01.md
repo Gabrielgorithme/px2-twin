@@ -1,6 +1,6 @@
 # TRIG-01 Step-independent break detection (review B4)
 
-Branch `task/TRIG-01`, COMMITS commits ahead of `origin/main`, 2026-12-01, PC Winder. Every number is `simulated`
+Branch `task/TRIG-01`, 18 commits ahead of `origin/main`, 2026-12-01, PC Winder. Every number is `simulated`
 (2D latch twin, rigid parts, Coulomb friction, quasi-static, 517 N at the nut). Details and all tables:
 `docs/trigger_v3/convergence.md`.
 
@@ -17,7 +17,7 @@ the break no longer depends on the step, on the hold lattice or (to 0.005°) on 
 | nominal break, μ 0.05 / 0.15 / 0.30 | 3.406 / 3.923 / 4.124° at 2^-6; 3.406 / 3.512 / 3.512° at 2^-8 | 3.376 / 3.757 / 4.307° at 2^-6, 2^-8 and 2^-10 |
 | largest spread over 24 (case, μ), step ×1, ½, ¼ | 0 | 0 (break, R3, R4, hold, pull) |
 | largest spread over 24 (case, μ), hold lattice 2^-6, 2^-8, 2^-10 | break 0.61°, R4 0.096 mm, pull 3.1 N (all increments together) | 0 (break, R3, R4, hold, pull) |
-| every internal increment ×1, ½, ¼ | 24 of 24 differ | INTERNAL_SUMMARY |
+| every internal increment ×1, ½, ¼ (audit D) | 24 of 24 differ, up to 0.61° | 23 of 24 within one break-lattice step (0.000244°); **1 of 24 off by 0.0085°** (mc777_55, μ 0.15: 3.7051 → 3.6965°, R4 0.297 → 0.298), traced to the faceted nut–sear contact |
 | break vs facet resolution of the export (nominal, k = 1, 2, 4) | up to 0.29° | up to 0.005° |
 | finger force across 3.50–3.52°, μ 0.30, 2^-10° spacing | 15.17 / −13.82 / +26.11 / 14.52 N | steps below 0.2 N (test) |
 | poses that fell back to the polygon contact | n/a | 0 in every run |
@@ -26,7 +26,23 @@ the break no longer depends on the step, on the hold lattice or (to 0.005°) on 
 The values in the last row moved because the contact point is now the true tangent point, not a dowel vertex up to
 0.058 mm away. The checks that read them are unchanged.
 
+**The one miss, not fixed here.** When every internal increment is quartered, mc777_55 at μ 0.15 breaks 0.0085°
+earlier. Traced: the nose dowel changes its bearing vertex on the nut's catch face (N_ns 760.3 → 747.6 N, +0.19 N on
+the finger) at 3.688° with the 0.01° contact probe and at 3.702° with a 0.0025° probe; the force crosses zero at
+3.6965° on one vertex and at 3.7051° on the other. That is the nut–sear contact, still polygon on polygon, which the
+supervisor's direction leaves to TRIG-11 (request TRIG-1796089786). The two studies named in the acceptance (step;
+hold lattice) are clean. Until TRIG-11 the break carries about ±0.01° from this source (bound 0.035°).
+
 Also in this task (noticed, small, fixed):
+- The pre-break pose is now recorded as the last `trigger_pull` frame (frame only: as a pull-curve sample it broke
+  `test_trigger_step_is_a_solver_parameter`, which allows two off-grid samples, 67 against 68; the curve is
+  unchanged). Before, the last held frame
+  was the last output-grid point, up to one step before the break, so the `pre_break` render and the firing
+  animation started from the wrong pose. This came up because `tests/test_trajectory_continuity.py` failed on the
+  branch: the frozen preset's break moved 7.75 → 7.998° with the converged statics and the animated trigger step at
+  the start of firing read 5.023° against the test's 5.0 (4.692 on `origin/main`). With the pre-break frame it reads
+  4.789°. The test and its bound were not touched; the bound has little margin and depends on frame sampling
+  (request SUP-1796089792). An auditor should judge whether this is the right fix: I think it is, on its own merits.
 - With the trigger body milled oversize the 7075 stands up to 0.02 mm proud of the blade spine (instances
   mc777_55, _102, _95). The exact chain is fitted to the outlines feature by feature and drops the spine there.
 - Output fields `st_contact_model`, `st_exact_poses`, `st_fallback_poses` say which contact model each run used.
@@ -51,10 +67,10 @@ pull 17.3–27.5 N). The sear–trigger contact therefore relies on oil for R4 a
 
 | line | result | number | command |
 |---|---|---|---|
-| R14: nominal and the reviewer's worst 20 give the same break, R3, R4, R7 at step, half, quarter step, at μ 0.05, 0.15, 0.30 | PASS | 0 of 24 (case, μ) differ; spreads 0 (nominal + the 7 instances of the worst-20 list × 3 μ = the worst 20 and 4 more) | `python docs/trigger_v3/convergence_study.py audit_out/trig01/s5/conv_step.json 5 step` (run at hold lattice 2^-8; STEP6_SUMMARY) |
+| R14: nominal and the reviewer's worst 20 give the same break, R3, R4, R7 at step, half, quarter step, at μ 0.05, 0.15, 0.30 | PASS | 0 of 24 (case, μ) differ; spreads 0 (nominal + the 7 instances of the worst-20 list × 3 μ = the worst 20 and 4 more) | `python docs/trigger_v3/convergence_study.py audit_out/trig01/s5/conv_step.json 5 step` (run at hold lattice 2^-8; at the committed 2^-6: 0 of 9 on nominal, mc777_95, mc777_193, `... conv_step_2m6.json 2 step nominal,mc777_95,mc777_193`; nominal again on the final code: 0 of 3, same numbers, `... conv_step_final2_nominal.json 3 step nominal`) |
 | same at internal lattice 2^-6, 2^-8, 2^-10 (supervisor, 2026-12-01 00:30) | PASS | 0 of 24 differ; spreads 0 | `python docs/trigger_v3/convergence_study.py audit_out/trig01/s5/conv_lattice.json 5 lattice` |
 | no check or threshold changed | PASS | 15 lines removed in `sim.py` vs `origin/main`: the polygon probe block of `_eval_trigger_forces` (re-indented, kept as fallback) and the version string. No test file other than the new `test_trig01.py` touched | `git diff origin/main...HEAD -- px2_twin/sims/latch_contact/sim.py \| grep "^-[^-]"` ; `git diff origin/main...HEAD --stat` |
-| pytest green | PYTEST_RESULT | PYTEST_NUMBERS | `python -m pytest -q` |
+| pytest green | PASS | 60 of 60 passed in one run on the final code (`[100%]`, no F; `audit_out/trig01/s5/pytest_full_final2.log`), about 27 min on Winder; the same 60 also as four parallel shards (14 + 11 + 15 + 20) | `python -m pytest -q` |
 
 ## Assumptions
 
@@ -88,7 +104,11 @@ A minimum run-away width in the hold test was never an option (a tuned definitio
   by about 0.035°. Not seen in 24 (case, μ); not excluded for other instances.
 - R3/R4 still measure to the facet vertices of the edge break (check definition, untouched). R3 0.881 is the flat
   land to the first vertex.
-- INTERNAL_NOT_DONE
+- The step and lattice studies (72 runs each) ran on the commit before the pre-break frame was added and before the
+  hold-lattice default went back to 2^-6. Neither changes how the break, R3, R4, hold or pull are computed (the frame
+  is recorded after the break is found; the lattice study covers 2^-6). Re-checked on the final code: nominal only.
+- The all-increments study (audit D) ran from the 2^-8 lattice, in three pools, and was not repeated from 2^-6.
+- I did not make the nut–sear contact exact (out of this task's scope by direction), so the miss above stands.
 - The 900-run tolerance set was not rerun with the new solver: only nominal and the 7 worst-list instances. The
   pass rates in `docs/trigger_v2/03_tolerances.md` are from the old solver and no longer hold.
 - 600 N overload not run (B5 is another task). Nothing here was run at 600 N.
@@ -97,8 +117,9 @@ A minimum run-away width in the hold test was never an option (a tuned definitio
 - Third direction (tilt along y, dowel end contact), elastic deformation, and the true shape of a hand-stoned edge.
 - Latching and firing phases still use `relax()` with its 0.004 mm overlap tolerance; only the pull was reworked.
 - Specs without generator features (frozen baseline, `cad_baseline`) keep the faceted contact and its spikes.
-- Test-suite run time: the pull statics make the three frozen-baseline latch tests slow (minutes each with the
-  PC loaded). I did not measure the suite on an idle PC or compare with `origin/main`.
+- Test-suite run time: the pull statics make the frozen-baseline latch tests slow (polygon contact over a pull to
+  8°): the suite takes about 27 min on Winder. I did not time `origin/main` or try to speed the polygon path up.
+  This will cost every lane that runs the suite; flagged in request SUP-1796089792.
 - PC: Winder became slow under my own load (10 study workers plus pytest; a process listing hung for 2 min).
   Logged with the helper. No tool failure.
 

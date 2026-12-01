@@ -21,6 +21,8 @@ broke wherever the jitter let it slip (review B4: nominal μ 0.15 3.375° → 2.
   one session, to catch the facet spikes below; with the exact contact 2^-6, 2^-8 and 2^-10 agree, section 3, and
   2^-6 keeps the frozen-baseline tests, which have no exact features, at a workable run time.)
 - The latched pose comes from the same contact solve. The peak pull (R8) is sampled on the hold lattice.
+- The last held pose (the pre-break pose) is kept as the last `trigger_pull` frame; the output grid alone stopped up
+  to one step before the break. The pull curve is unchanged.
 
 **Exact sear–trigger contact (this session, supervisor direction of 2026-12-01 00:30).** The exported outlines turn
 arcs into facets (24 segments per quarter, then simplified to 0.003 mm). The tail dowel is then a polygon with a
@@ -154,6 +156,11 @@ step, 0.000244°; anything more would be a real dependence.
 | pivot_nut[z]-0.048 | 0.15 | 3.757568 / 3.757446 / 3.757446 | 0.000122 | 0.881 | 0.0e+00 | 0.32 | 0.000 | 0.000 | 0.00 |
 | pivot_nut[z]-0.048 | 0.3 | 4.308105 / 4.307983 / 4.307922 | 0.000183 | 0.881 | 0.0e+00 | 0.238 | 0.000 | 0.000 | 0.00 |
 | mc777_55 | 0.05 | 3.286865 / 3.286743 / 3.286682 | 0.000183 | 0.853 | 0.0e+00 | 0.36 | 0.000 | 0.000 | 0.00 |
+| mc777_55 | 0.15 | 3.705078 / 3.704956 / 3.696533 | 0.008545 | 0.853 | 0.0e+00 | 0.297 | 0.001 | 0.000 | 0.00 |
+| mc777_55 | 0.3 | 4.301270 / 4.301270 / 4.301208 | 0.000061 | 0.853 | 0.0e+00 | 0.208 | 0.000 | 0.000 | 0.00 |
+| mc777_102 | 0.05 | 3.331055 / 3.331055 / 3.330994 | 0.000061 | 0.866 | 0.0e+00 | 0.366 | 0.000 | 0.000 | 0.00 |
+| mc777_102 | 0.15 | 3.750000 / 3.749878 / 3.749817 | 0.000183 | 0.866 | 0.0e+00 | 0.303 | 0.000 | 0.000 | 0.00 |
+| mc777_102 | 0.3 | 4.346680 / 4.346680 / 4.346680 | 0.000000 | 0.866 | 0.0e+00 | 0.215 | 0.000 | 0.000 | 0.00 |
 | mc777_163 | 0.05 | 3.421875 / 3.421875 / 3.421875 | 0.000000 | 0.891 | 0.0e+00 | 0.377 | 0.000 | 0.000 | 0.00 |
 | mc777_163 | 0.15 | 3.833008 / 3.832764 / 3.832764 | 0.000244 | 0.891 | 0.0e+00 | 0.316 | 0.000 | 0.000 | 0.00 |
 | mc777_163 | 0.3 | 4.428467 / 4.428345 / 4.428284 | 0.000183 | 0.891 | 0.0e+00 | 0.228 | 0.000 | 0.000 | 0.00 |
@@ -167,12 +174,25 @@ step, 0.000244°; anything more would be a real dependence.
 | mc777_193 | 0.15 | 3.814453 / 3.814453 / 3.814392 | 0.000061 | 0.894 | 0.0e+00 | 0.323 | 0.000 | 0.000 | 0.00 |
 | mc777_193 | 0.3 | 4.378418 / 4.378418 / 4.378357 | 0.000061 | 0.894 | 0.0e+00 | 0.239 | 0.000 | 0.000 | 0.00 |
 
-Largest spread over 19 (case, mu): break_deg 0.000244141, R3_mm 0, R4_mm 0, hold_deg 0, pull_N 0
+Largest spread over 24 (case, mu): break_deg 0.00854492, R3_mm 0, R4_mm 0.001, hold_deg 0, pull_N 0
 Sear-trigger contact model in these runs: exact; poses that fell back to polygons: 0.
 
-These runs started from the 2^-8° hold lattice (so 2^-8, 2^-9, 2^-10°). The break moves by at most one coarse lattice
-step and always toward the earlier side: it is the first lattice point not held, so a finer lattice rounds the same
-zero crossing up by less. R3, R4, hold and pull do not move at all. INTERNAL_COVERAGE
+These runs started from the 2^-8° hold lattice (so 2^-8, 2^-9, 2^-10°); mc777_55 and mc777_102 were completed in a
+third pool (`conv_internal_c.json 6 internal mc777_55,mc777_102`); the table merges the three logs.
+
+**23 of 24 (case, μ):** the break moves by at most one coarse lattice step (0.000244°) and always toward the
+earlier side: it is the first lattice point not held, so a finer lattice rounds the same zero crossing up by less.
+R3, R4, hold and pull do not move.
+
+**1 of 24, mc777_55 at μ 0.15: NOT converged, break 3.7051 → 3.6965° (−0.0085°), R4 0.297 → 0.298 mm at ×1/4.**
+Cause, traced (finger force at 2^-9° spacing, 3.6875–3.7070°): the nose dowel changes its bearing vertex on the nut's
+catch face there (N_ns 760.3 → 747.6 N, N_st 205.8 → 195.5 N, +0.19 N on the finger). With the 0.01° probe that
+reads the nut–sear contact the change happens at 3.688°, with the 0.0025° probe at 3.702°. On the first vertex the
+force crosses zero at 3.6965°; on the second at 3.7051°. So the break is whichever crossing the probe size selects.
+Quartering PULL_DIFF alone changes nothing. This is the faceted nut–sear contact, the residual described in
+section 5 and left to TRIG-11 by the supervisor's direction; the sear–trigger contact is exact in all these runs.
+Until TRIG-11, the break carries an uncertainty of about ±0.01° from this source (bound: one vertex step, about
+0.2–0.8 N on the finger at 19–30 N/°, i.e. up to 0.035°).
 
 ## 5. What is still discretised
 
@@ -199,7 +219,8 @@ dowel bears on the catch face through whichever of its vertices is deepest, so t
 and the pull by 0.3–1.0 N. When the deepest vertex changes during the pull the finger force steps (nominal μ 0.30:
 N_ns 793 → 778 N at 4.75°, +0.8 N on the finger). If such a step fell within one hold-lattice step of the break,
 the break could depend on the lattice by up to about 0.035° (0.8 N at 23 N/°). It did not happen in any of the 24
-(case, μ) here. Making that contact exact is TRIG-11 (supervisor's direction: this task is limited to the
+(case, μ) in the step and lattice studies; it does show once when the probe overlap is quartered (section 4,
+mc777_55 at μ 0.15, 0.0085°). Making that contact exact is TRIG-11 (supervisor's direction: this task is limited to the
 sear–trigger contact). Request SUP-1796078470 covers it.
 
 **R3 / R4 measure to facet vertices.** The checks take the distance from the contact point to the nearest convex
