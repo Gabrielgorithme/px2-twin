@@ -85,3 +85,55 @@ Each entry: what the CAD has, what it means, what the twin must do. "Reads as" i
 ## 13. Limb section
 - `D2@Sketch3@25mm Limb` = 20.0 (flat), `D1@Sketch3` = 2.5 (edge radius): stadium 25.0 × 5.0. Path dimensions D1 300.0, D2 290.0, D3 58.0, D5 50.0, D4 40°. `D1@Fillet1` = 2.0.
 - The CAD limb is 25 mm wide. The target build uses 20 mm.
+
+---
+
+# CAD-03 pass 2026-12-01 (edits, saved)
+
+Backup before the first edit: `OneDrive PX2/_backups/PX2_backup_2026-12-01_CAD-03_SW.zip` (157 SolidWorks files, `testzip()` clean). Values: `data/cad_snapshots/2026-12-01_CAD-03_edits.json`. Frame B, Load (saved pose = stowed). Geometry read from the CAD; masses assumed (database densities); nothing measured. Every step was followed by `EditRebuild3`, a mate scan of all subassemblies and a position compare against the session-start snapshot. Only the parts named below moved.
+
+## C3-1. MidPlateV2 rear relief on the wrong side (P2)
+- Was: `Cut-MidRearRelief` (start 2.0 off the sketch plane = `D19`, through all) removed the **outer** half behind x −189.5. SliderBody_MidPlateV2-1 had material at y 3.5…5.5 there and a 2 mm gap against SliderBody_MidPlate2 (y 7.5…10.5). The mirror did the same.
+- Is: `ReverseDirection` True. Behind x −189.5 the plates sit at |y| 5.5…7.5; inner faces at |y| 5.5 (x ≤ −189.5) and 3.5 (x ≥ −189.5); outer face |y| 7.5 full length. Volume unchanged (14460.603 mm³). The mirror follows (`MirrorStock`, rebuilt and saved).
+- Knock-on: A. Slider `Coincident35` (TriggerSpringSupport end face), `Distance3` (TriggerLeft y 5.25 face, 0.25) and `Distance4` (Sear y 5.25 face, 0.25) reference that face; its normal flipped, so they went error 47. Alignment flipped 0 → 1 on all three; trigger and sear did not move.
+- Why: CAD_CHANGES 2026-11-29 §3 and trigger handoff P2 (11 mm gap behind −189.5). The trigger zone now has no interference involving the triggers, support or MidPlates (SolidWorks check, Load). The export had 168 mm² (trigger) and 89 mm² (cheeks) of overlap.
+- Twin: MidPlate gap 11.0 behind x −189.5, 7.0 ahead.
+
+## C3-2. TriggerSpringSupport raised 0.2306 mm (IF-3)
+- Was: gap 0.383 mm between the trigger boss (R 4.0 about the pivot B(−215.887, 6.0)) and the support's lower R2 corner. It stays 0.383 for any trigger angle from −30° to +30°, because the closest trigger feature is the boss circle.
+- Is: the support's locating hole, MidPlateV2 `Sketch10` (a Fixed point, d1.6, `Cut-Extrude5`, which `Concentric30` places the support on), moved from z 12.8194 to **13.0500**, x unchanged. The support moved +0.2306 in z, no rotation (T (−213.9848, 5.5, 13.05)). Gap **0.607** over −30…+30°. Sear to support: 3.501 → 3.597.
+- Alternatives rejected: `Angle1` (160°) would need about 24° of rotation; a larger lower-left fillet R2.5 would let the d4.2 × 1.0 spring seat break into it.
+- Twin: support pose and spring seat +0.2306 z (the spring is not modelled; CAD-12).
+
+## C3-3. HandleStock out of the BOM (fix #10)
+- `A. Handles-1/HandleStock-1`: hidden, resolved, `ExcludeFromBOM` = True.
+- Not suppressed: HandleLeft/Right/Middle/Swivel take their shape from HandleStock in context (reference status 3). Suppressing the instance turns them out-of-context (status 4), which breaks Gabriel's master-model update. That was tried and reverted.
+- Mass (Load): 2069.035 g with every part; **1897.745 g without HandleStock** (−171.290); 1889.322 with all hidden parts left out (that also drops BoltSpring-1 and IgliCoating-5/-6, which are real parts).
+- Twin: the physical mass is 1897.745 g (assumed densities). The export's `hidden` flag must not be used as "not physical".
+
+## C3-4. Midarm pair centred (fix #9)
+- A. Arm `Distance1` 0.55 → **1.05** (Gabriel 2026-12-01). PlateMidarmV2-2, PlateMidarmV2_M-1 and M3x8-1/-2 moved −0.5 in y. The pair is now y 0…5.5 and −5.5…0, with thin rear-eye zones of |y| ≤ 2.5.
+- Fix #9 (midarm vs oblong slider, 0.5 mm): at the rear-pin eye the overlap with the closer bushings (2x1 Oblong Slider Trimmed-1 / Mirror-2, |y| ≥ 2.5) goes from 0.5 mm on +y to 0.0. The faces are coplanar, so there is no y clearance. The gap to the 4.3x0 sliders is 0.7 per side (was 0.2 / 1.2). A sweep through the stroke was not run (the mechanism cannot be driven through the API).
+- Twin: midarm 2 × 2.5 mm thin zone centred on y 0, no centre gap.
+
+## C3-5. Midarm stow interference (open, GUI request gui-1796129982)
+- After centring: 26.391 + 17.443 mm³ (MidPlateV2 pair), box x −132.72…−106.99, |y| 3.5…5.5, z 0…1.931. This is the same as CAD-09's centred figures.
+- Cause: in PlateMidarmV2 `Sketch1` the crank-end top edge is a line tangent to the R3.5 eye. The sketch holds it vertical, 1.660° off the pin line on the outer side. Its length is `D6` 28.0, and the R17 fillet joins it to the R81.72 top arc. At stow it humps to z 2.200 (x −114.79), with the plates' bottom at z 0.
+- No existing dimension clears it. Per +0.5 mm: `D4` (eye Ø7) +0.248, `D6` +0.057, `D8` (R17) +0.003. `D12` turns the whole outline about the pins.
+- Designed fix: top-edge line at **4.0° to the pin line** on the material side. D6 is replaced by an angle dimension, the eye construction line is removed and R81.72 is held by its own dimension. Stow apex z −0.59 (outline); volume 9166.42 → 8878.00 mm³; the banana is unchanged (checked segment by segment). Line angle at stow → apex: 4.83° → 1.44, 3° → 0.55, 2° → 0.04, 1° → −0.50, 0° → −1.05.
+- Built twice in memory and not saved. `Fillet7` (R1.5, two edges along the crank-end top edge, tangent propagation) loses its edges, and the API does not expose its edge list. It needs a UI re-pick.
+- No patch cut, per Gabriel.
+
+## C3-6. Listed, not fixed (Gabriel 2026-12-01: minor faults are list only)
+- **0.1213 mm Load/Preload cam offset** (CAD-02 §4). Source per CAD-09 1b, not re-read here: the tip clamp's two R2.5 seats (LimbClamp-2 slot end and LimbClampSpacer) are 20.1213 apart for a 20.0 limb flat. The stack is 0.1213 wider than the limb, so Load (`Parallel2`, 0.1213 gap) and Preload (`Coincident18`) put the cam in different places. Reads as an error in the clamp stack.
+- **Right tip clamps 0.0907 mm into Limb-3/-4** (36.3 mm³ each, 0.0422 past the limb end): riser right side mirrored about y −0.05, cam side about y 0.
+- **Duplicate retainer**: A. Riser-1/TopCylLimbRetainer-2 (MirrorComponent1 instance, no mate) lies wholly inside BottomCylLimbRetainer-1, 8.53 g (assumed).
+- **String sketch references**: `Plane2` of the Load secondary string, broken references to CableKnob/Tensioner; `PinPathsLocal` rear line 1.000 mm longer than the master `PinPaths`.
+- **Cable mirror**: the −y cable drawn 0.100 mm off CableKnob-2's groove.
+- **HandleMiddle** 21.1 against the 21.0 plate span (0.05 mm off centre).
+- **Preload float** (−231.72 mm in x against Load): left as is. Preload has no fixed structural part, so SolidWorks re-solves it on activation as a pure translation (all body plates agree to 3e-11 mm; CAD-01 maps it). Grounding it needs Preload activated and saved, which re-solves the free mechanisms (carriage, lever) and moves them, against the lane rule. There is no rebuild error and no missing mate either way.
+- **MirrorA. Cam-3 warning**: after a rebuild it shows in PX2 What's Wrong (code 1, warning), and it is in the saved PX2. It comes from the six broken concentric mates on mirrored hardware inside MirrorA. Cam (error 48, known since CAD-00). The API cannot change mirror opposite-hand settings, so this is a UI fix (gui-1796129992). It changes no geometry.
+
+## Not done in this pass
+- Interference at catch, mid-stroke, full draw and rear stop. Only the saved (stowed) pose can be read: the mechanism cannot be driven through the API (CAD-02 §8).
+- Re-export of the CAD-01 pack and drift baseline (requested from CORE; the CAD lane re-exports after C3-5).

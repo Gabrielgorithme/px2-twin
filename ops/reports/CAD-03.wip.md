@@ -1,12 +1,27 @@
-# CAD-03 wip (session 1, 2026-12-01)
+# CAD-03 wip (end of session 1, 2026-12-01)
 
-Backup: OneDrive PX2/_backups/PX2_backup_2026-12-01_CAD-03_SW.zip (157 files, 56.4 MB, testzip None), before any edit.
+Read first: docs/cad/CAD_CHANGES_2026-12-01.md section "CAD-03 pass" and data/cad_snapshots/2026-12-01_CAD-03_edits.json. They hold every number.
 
-Done and saved in SolidWorks:
-1. P2: SliderBody_MidPlateV2 `Cut-MidRearRelief` ReverseDirection False -> True (start offset 2.0 = D19, through all). It cut the OUTER half (y 5.5..7.5) behind x -189.5; now it cuts the inner half. MidPlateV2-1 faces: y 3.5 for x >= -189.5, y 5.5 for x <= -189.5, y 7.5 full length. Mirror follows (rebuilt, saved). Volume unchanged 14460.603 mm3.
-   Knock-on: A. Slider mates Coincident35 (TriggerSpringSupport), Distance3 (TriggerLeft 0.25), Distance4 (Sear 0.25) referenced that face; its normal flipped, so they went error 47. Alignment flipped 0 -> 1 on all three (A. Slider standalone; in-context ModifyDefinition returns False). Nothing but the support moved.
-2. IF-3: MidPlateV2 Sketch10 hole (Fixed point, d1.6, Cut-Extrude5; Concentric30 places the support on it) moved z_B 12.8194 -> 13.0500 (sketch x -12.8194 -> -13.05), x unchanged. Support moved +0.2306 z only. Gap trigger boss R4 vs support lower R2 corner 0.383 -> 0.607 for trigger rotation -30..+30 deg (scratch if3_after.py).
-3. #10: HandleStock-1 ExcludeFromBOM True, stays hidden and RESOLVED (suppressing turned the handle parts' in-context refs 3 -> 4, reverted). Mass PX2 Load: 2069.035 incl; 1897.745 without HandleStock (-171.290); 1889.322 with all hidden excluded (BoltSpring, IgliCoating-5/-6 are hidden too).
-SolidWorks hang 13:2x: script opening the part while PX2 open + sketch edit -> killed PID 15136, restarted (event logged). Do sketch edits in small calls.
+## Done and saved in SolidWorks (backup zip _backups/PX2_backup_2026-12-01_CAD-03_SW.zip taken first)
+- C3-1 P2: MidPlateV2 Cut-MidRearRelief reversed. A. Slider Coincident35/Distance3/Distance4 alignment flipped (the face normal flipped). Trigger-zone interference: none except the known Sear/NutV2 graze.
+- C3-2 IF-3: MidPlateV2 Sketch10 fixed hole point z 12.8194 -> 13.05. Support +0.2306 z. Gap 0.383 -> 0.607 (trigger -30..+30 deg).
+- C3-3 #10: HandleStock-1 ExcludeFromBOM, stays hidden and resolved. Physical mass 1897.745 g.
+- C3-4 midarm centred: A. Arm Distance1 1.05. #9 y-overlap 0.5 -> 0.0.
+- Saved docs: SliderBody_MidPlateV2, MirrorSliderBody_MidPlateV2, A. Slider, A. Handles, A. Arm, PX2. MirrorA. Cam is dirty on every open; never saved (not ours).
+- State on open: mate errors only the 6 known MirrorA. Cam ones; What's Wrong shows MirrorA. Cam-3 warning (GUI request gui-1796129992).
 
-Next: #9 + midarm stow interference (centre pair, fix from history), Preload float note, list-only items, change log, snapshot/export regen, report.
+## Open, next session
+1. Check whether GUI request gui-1796129982 (midarm Sketch1 top edge at 4.0 deg to the pin line + Fillet7 re-pick) was done:
+   - PlateMidarmV2 volume 8878.00 mm3 (was 9166.42).
+   - Interference PlateMidarmV2-2 x SliderBody_MidPlateV2-1 and _M-1 x Mirror MidPlate both 0 (were 26.391 / 17.443). Use body copies + Operations2(15901), see the change log.
+   - Rebuild clean, positions unchanged.
+   If not done: try the API route again, ONE action per sw_run_script call with fast=False:
+   - set user pref 10 (swInputDimValOnCreate) False first, restore it after;
+   - sequence: radius dim on R81.72 -> make it driving = 81.72003474645496; delete VERTICAL/PARALLEL/DISTANCE(D6) on the top line (x_sk -3.6777); delete the horizontal construction line at y_sk -70.4313; SetCoords the top line's upper end to a 5.66 deg tilt; angle dim to the pin construction line (-0.1777,-70.4313)-(3.4556,54.916) and set 176.0 deg.
+   Blocker: Fillet7 edges. ISimpleFilletFeatureData2.Edges works (original: 2 edges, between the top-edge face and Chamfer2 faces). After the edit no face reported a Chamfer2 feature. Find the edges by geometry (the new top-edge face is adjacent to the eye R3.5 cylinder), then set fd.Edges.
+2. Re-export (CAD-01 pack tools, data/cad_exports/tools/build_cad01.py) or at least regenerate the transforms of the moved parts, after the midarm is final. Request CORE-1796130026 filed.
+3. Write ops/reports/CAD-03.md (acceptance table: P2 PASS, IF-3 PASS, #9 PASS, #10 PASS, Preload float reason, list-only items, MirrorA. Cam-3 reason, midarm stow per item 1), self-audit A-H, submit.
+
+## SolidWorks hangs this session (both logged with event info)
+Both were sketch edits in one big script: MidPlateV2 Sketch10 with PX2 open, and PlateMidarmV2 Sketch1 with the part open alone. 100 % of one core, Not Responding; killed by PID. Small single-action calls with fast=False worked.
+Also: AddDimension2 opens a "Modify" dialog when pref 10 is on. Dismissed it with PostMessage WM_COMMAND IDOK.

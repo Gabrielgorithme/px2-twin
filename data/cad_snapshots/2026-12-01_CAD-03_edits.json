@@ -1,0 +1,137 @@
+{
+ "id": "2026-12-01_CAD-03_edits",
+ "task": "CAD-03",
+ "frame": "B (PX2 world in configuration Load), mm, g, deg",
+ "provenance": "geometry read from the CAD after the CAD-03 edits (saved Load pose = stowed pose). Masses: CAD volume x SolidWorks database density, assumed. Nothing measured.",
+ "backup_before_edits": "OneDrive PX2/_backups/PX2_backup_2026-12-01_CAD-03_SW.zip (157 files, testzip clean)",
+ "edits": {
+  "P2_mid_rear_relief": {
+   "feature": "SliderBody_MidPlateV2 Cut-MidRearRelief (start offset D19@Cut-MidRearRelief = 2.0 from the sketch plane, through all); ReverseDirection False -> True. MirrorSliderBody_MidPlateV2 follows (MirrorStock).",
+   "was": "x <= -189.5: plate material at |y| 3.5..5.5, nothing at 5.5..7.5 (the cut removed the outer half)",
+   "is": "x <= -189.5: plate material at |y| 5.5..7.5; inner face |y| 5.5 for x <= -189.5, |y| 3.5 for x >= -189.5; outer face |y| 7.5 full length",
+   "faces_B": {
+    "SliderBody_MidPlateV2-1": {
+     "y3.5": "x -189.50..14.00",
+     "y5.5": "x -265.67..-189.50",
+     "y7.5": "x -265.67..14.00"
+    },
+    "MirrorSliderBody_MidPlateV2-2": {
+     "y-3.5": "x -189.50..14.00",
+     "y-5.5": "x -265.67..-189.50",
+     "y-7.5": "x -265.67..14.00"
+    }
+   },
+   "volume_mm3": {
+    "before": 14460.603,
+    "after": 14460.603
+   },
+   "mates_realigned": {
+    "A. Slider Coincident35 (TriggerSpringSupport end face)": "alignment 0 -> 1",
+    "A. Slider Distance3 (TriggerLeft y 5.25 face, 0.25)": "alignment 0 -> 1",
+    "A. Slider Distance4 (Sear y 5.25 face, 0.25)": "alignment 0 -> 1",
+    "why": "the three mates reference the MidPlateV2 face at y 5.5 whose normal flipped from +y to -y; without the flip they are error 47. Trigger and sear did not move."
+   }
+  },
+  "IF3_trigger_spring_support": {
+   "feature": "SliderBody_MidPlateV2 Sketch10: Fixed point at the centre of the d1.6 hole (Cut-Extrude5) that places TriggerSpringSupport-1 (A. Slider Concentric30). Moved z_B 12.8194 -> 13.0500 (sketch x -12.8194 -> -13.0500), x_B unchanged -213.9848; Fixed relation restored. The support outline copy in Sketch10 follows.",
+   "support_transform_T_mm": {
+    "before": [
+     -213.9848,
+     5.5,
+     12.8194
+    ],
+    "after": [
+     -213.9848,
+     5.5,
+     13.05
+    ]
+   },
+   "support_rotation_unchanged": true,
+   "closest_pair": "trigger boss R4.0 about the trigger pivot B(-215.8867, 6.0) vs support lower R2 corner (Sketch1 arc), centre B(-214.2836, 12.1785) before, (-214.2836, 12.4091) after",
+   "gap_mm_trigger_rotation_-30_to_+30deg": {
+    "before": 0.3831,
+    "after": 0.6066
+   },
+   "gap_constant_over_rotation": "yes (the closest trigger feature is the boss circle about the pivot)",
+   "sear_to_support_mm": {
+    "before": 3.5011,
+    "after": 3.5968
+   },
+   "computed_by": "C:/PX2work/run/CAD.scratch/if3_after.py (shapely on latch_polygons of the CAD-02 snapshot and the CAD-01 envelope support face, support translated by +0.2306 z); interference check in SolidWorks (trigger zone, Load): no interference involving the support, triggers or MidPlates"
+  },
+  "fix10_HandleStock": {
+   "component": "A. Handles-1/HandleStock-1",
+   "is": {
+    "suppression": 2,
+    "visible": 0,
+    "exclude_from_bom": true
+   },
+   "why_not_suppressed": "HandleLeft/Right/Middle/Swivel reference HandleStock in context (status 3). Suppressing the instance turns them out-of-context (status 4, tried and reverted), which stops the master-model update. Hidden + excluded from BOM keeps it.",
+   "mass_g": {
+    "incl_hidden": 2069.035,
+    "without_HandleStock": 1897.745,
+    "excl_all_hidden": 1889.322,
+    "note": "excl_all_hidden also drops BoltSpring-1 and IgliCoating-5/-6, which are real parts; the physical figure is without_HandleStock (2069.035 - 171.290)"
+   }
+  },
+  "midarm_centred": {
+   "dimension": "A. Arm Distance1 (PlateMidarmV2-2 face to PlateArm-1 face) 0.55 -> 1.05",
+   "moved": "PlateMidarmV2-2, PlateMidarmV2_M-1, M3x8-1, M3x8-2: -0.5 mm in y, no rotation",
+   "midarm_y_faces_after": {
+    "PlateMidarmV2-2": [
+     0.0,
+     2.5,
+     5.5
+    ],
+    "PlateMidarmV2_M-1": [
+     -5.5,
+     -3.45,
+     -2.5,
+     0.0
+    ]
+   },
+   "rear_pin_eye_gaps_y_mm": {
+    "to 4.3x0 Oblong Slider-2/-3 (|y| >= 3.2)": {
+     "before": {
+      "+y": 0.2,
+      "-y": 1.2
+     },
+     "after": {
+      "+y": 0.7,
+      "-y": 0.7
+     }
+    },
+    "to closer bushings 2x1 Oblong Slider Trimmed-1 / Mirror-2 (|y| >= 2.5)": {
+     "before": {
+      "+y": -0.5,
+      "-y": 0.5
+     },
+     "after": {
+      "+y": 0.0,
+      "-y": 0.0
+     }
+    }
+   }
+  }
+ },
+ "open": {
+  "midarm_stow_interference": {
+   "mm3_after_centring": {
+    "PlateMidarmV2-2 x SliderBody_MidPlateV2-1": 26.391,
+    "PlateMidarmV2_M-1 x MirrorSliderBody_MidPlateV2-2": 17.443
+   },
+   "box_B": "x -132.72..-106.99, |y| 3.5..5.5, z 0..1.931",
+   "cause": "PlateMidarmV2 Sketch1: the top-edge line is tangent to the crank eye R3.5 and set VERTICAL in the sketch (1.660 deg off the pin-to-pin line, on the outer side); with D6 = 28.0 and the R17 fillet (D8) into the R81.72 arc it humps to z 2.200 at x -114.79 at stow",
+   "designed_fix_not_saved": "top-edge line at 4.000 deg to the pin-to-pin line on the material side (D6 replaced by an angle dimension, construction line through the eye centre removed, R81.72 held by a new radius dimension): sketch-only change, banana unchanged, volume 9166.421 -> 8878.002 mm3, stow apex z -0.59 (outline). Blocked: Fillet7 (R1.5, 2 edges + tangent propagation) loses its edges and its edge list is not reachable by the API; filed as a GUI request",
+   "apex_vs_line_angle_B_at_stow": {
+    "6.486 (today)": 2.2,
+    "4.826 (parallel to pin line)": 1.439,
+    "3.0": 0.55,
+    "2.0": 0.038,
+    "1.0": -0.495,
+    "0.826 (4.0 deg to pin line, proposed)": -0.59,
+    "0.0": -1.049
+   }
+  }
+ }
+}
