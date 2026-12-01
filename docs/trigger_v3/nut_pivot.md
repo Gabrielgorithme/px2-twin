@@ -349,7 +349,7 @@ waived. All three v3 routes keep the patch edge ≥ 1.17 mm from any corner (R1 
 Pick **(b)** by North Star 5.6: CAD numbers over assumptions (the NutV2 outline and the bore as built; Gabriel: the
 bore stands), strong over minimal (no plate wall goes to 0.06 mm, no hole moves, the dry closing push keeps 33.7–36.1°
 instead of 14.2–16.0°). It costs R8 at the 600 N overload with μ 0.15, 31.05–32.38 N against 30. The pull budget is
-TRIG-04's, and the B5 finding was already there on the committed candidate (30.00–30.89 N, 5 fails). (c) passes R8
+TRIG-04's, and the B5 finding was already there on the committed candidate (30.03–30.89 N, 5 fails). (c) passes R8
 only because its string arm is 1.0 mm shorter; it is the weaker mechanism on closing. The supervisor picks (Gabriel
 2026-12-01). The other routes stay on this branch as generator parameters: `nut_pivot_cases.v3_spec("a16" | "b16" |
 "c17")` rebuilds each, so no separate alt branch is needed.
