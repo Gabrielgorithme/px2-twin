@@ -2,7 +2,7 @@
  "schema": 1,
  "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its code (package and imported px2_twin modules) and the CAD they ran on; audits newest merge first. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
  "generated_from": {
-  "ref": "64353057fc64423d2eb051ad041d5b47c333779b",
+  "ref": "55b2cebb0c1ea6fba240fa9cad65015dcaf6cff0",
   "states": "ops/state/*.json (state done)",
   "audits": "ops/audits/<task>.<n>.md (PASS)",
   "board": "ops/BOARD.json (lanes.<lane>.owns, tasks[].audits_sims)"
@@ -17,10 +17,10 @@
   "draw_force": {
    "audits": [
     {
-     "task": "STR-11",
-     "audit_report": "ops/audits/STR-11.1.md",
-     "commit": "df1d1bb866fd53612b2b46e19354bfe8d1cb17c4",
-     "merged_as": "2fe13c697a8ecfa1286af16809be756902fda038",
+     "task": "STR-10",
+     "audit_report": "ops/audits/STR-10.3.md",
+     "commit": "d5379f56ce1cb7eaefd4f42890a87226e5e6dca0",
+     "merged_as": "c2acc2ee3c45d6031cc77d0713cf8d996bd40765",
      "credited_by": "lane STR owns the package"
     }
    ],
@@ -37,52 +37,60 @@
    "files": {
     "px2_twin/sims/draw_force/__init__.py": {
      "sha256": "31412ea51fac1c5a227fd4af4353e58b2e892eb443afe7fdccc4e8e5c515da1b",
-     "task": "STR-11"
+     "task": "STR-10"
+    },
+    "px2_twin/sims/draw_force/root.py": {
+     "sha256": "977e941e20013ea5e4ab6ea889dd3af3cc096167ceafcaea99c250f019edc2c0",
+     "task": "STR-10"
     },
     "px2_twin/sims/draw_force/schema.py": {
      "sha256": "286a69d3d76742f289e5d8e19d087735a13130fccdec734b60885bf4012335f5",
-     "task": "STR-11"
+     "task": "STR-10"
     },
     "px2_twin/sims/draw_force/sim.py": {
-     "sha256": "2c033a1f365c702bfc6d207b1f13ef7f58e810bb73ed469ab5d678c543cca811",
-     "task": "STR-11"
+     "sha256": "77d9845482e7cc4f8690d0594c1bfcb1282b90602a0e6cfc9e56a4ee645ccf7d",
+     "task": "STR-10"
+    },
+    "px2_twin/sims/draw_force/test_root.py": {
+     "sha256": "513810a562d848d20e7dc03b330b96b8f0301111ac1df0001fb3417784310149",
+     "task": "STR-10"
     },
     "px2_twin/sims/draw_force/test_sections_ripped.py": {
      "sha256": "dfff151db046920fac0886be8e1aff120a576bad34d690f545eb1cf4b1028a30",
-     "task": "STR-11"
+     "task": "STR-10"
     },
     "px2_twin/sims/draw_force/test_sim.py": {
      "sha256": "840251047e5d3baa72090b623b79f75e4616c2bbea55f89abe668601bdbeaba5",
-     "task": "STR-11"
+     "task": "STR-10"
     },
     "px2_twin/__init__.py": {
      "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
-     "task": "STR-11",
+     "task": "STR-10",
      "via": "import"
     },
     "px2_twin/core/__init__.py": {
      "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
-     "task": "STR-11",
+     "task": "STR-10",
      "via": "import"
     },
     "px2_twin/core/cad_import.py": {
      "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
-     "task": "STR-11",
+     "task": "STR-10",
      "via": "import"
     },
     "px2_twin/core/frames.py": {
      "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
-     "task": "STR-11",
+     "task": "STR-10",
      "via": "import"
     },
     "px2_twin/core/sections.py": {
      "sha256": "b289c8d733250af1fe9bfe9ba9fc29e50b8a654133b7514cf157ff850ab167f3",
-     "task": "STR-11",
+     "task": "STR-10",
      "via": "import"
     },
     "px2_twin/sims/__init__.py": {
      "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
-     "task": "STR-11",
+     "task": "STR-10",
      "via": "import"
     }
    }
