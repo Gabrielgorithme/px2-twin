@@ -3,5 +3,6 @@
  "time": "2026-12-01T13:59:52+01:00",
  "by": "CAD",
  "text": "CAD-03: PX2 What's Wrong shows MirrorA. Cam-3 (warning, code 1) after a rebuild. Cause: 6 concentric mates in MirrorA. Cam.SLDASM are broken (error 48: Concentric1, 2, 4, 5, 6, 7), all on mirrored hardware (Mirror6X25, MirrorM4x12 / Nut / Washer), known since CAD-00. The API cannot change opposite-hand settings of a mirror component (IMirrorComponentFeatureData ModifyDefinition returns False). In the UI: Edit MirrorComponent1, step 2, untick 'create opposite hand' for the fasteners and the 6x25 dowel, OK, then repair the 6 mates in MirrorA. Cam if still broken. Expected: MirrorA. Cam mate errors 0 and no MirrorA. Cam-3 warning in PX2.",
- "status": "open"
+ "status": "failed",
+ "result": "Not done: outside the operator's remit. Editing MirrorComponent1 (unticking 'create opposite hand') and repairing 6 concentric mates changes the MirrorA. Cam assembly and only persists if it is saved over. The operator's brief forbids saving over a file and allows only dismissing dialogs, clicking through prompts and restarting SolidWorks. Park it for Gabriel (the API cannot change opposite-hand settings, per the request). Nothing was changed. Screen at 14:03: SLDWORKS pid 12584 running since 13:55 with no document window shown; two 'SOLIDWORKS Error Report' windows (SLDEXITAPP, started 13:19 and 13:51) are open from earlier SolidWorks crashes. I left them as they are. Nothing was clicked in SolidWorks."
 }
