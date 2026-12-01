@@ -1,5 +1,5 @@
-# PX2 — 2026-12-01 11:15
-29 tasks done (BAL-06 and CORE-19 merged this hour). Your corner-measure answer (A) is now task TRIG-20. CAD-11 found two real geometry gaps: the twin's cam groove is not the part's, and the string bears on a sharp hook edge. One new question for you: the nut catch-blade insert (TRIG-03). Both PCs alive, still slow.
+# PX2 — 2026-12-01 11:10
+29 tasks done (BAL-06 and CORE-19 merged this hour). Your corner-measure answer (A) is now task TRIG-20. CAD-11 found two real geometry gaps: the twin's cam groove is not the part's, and the string bears on a sharp hook edge. One new question for you: the nut catch-blade insert (TRIG-03). CAD-11 was deadlocked behind its own drift entry; new CORE-27 unblocks it. Both PCs alive, still slow.
 
 The full night's history is in `ops/decisions/SUP.md`.
 
@@ -27,18 +27,19 @@ The full night's history is in `ops/decisions/SUP.md`.
 
 - **TRIG:** TRIG-11 (exact latch contacts) is in audit on AUD-M. TRIG-12 (trigger pull, two models) is running. Next: **TRIG-20** applies your corner-measure answer A. It edits only how R1/R3/R4 are measured, not their limits. TRIG-03 is parked for you.
 - **STR:** STR-10 is in audit on AUD-M2. STR-11 (the build's string on the CAD path) is running. **New STR-15:** the draw curve on the cam grooves the part really has, plus the bend radius the cord needs at the hook edge. The pick STR-03 now waits on it.
-- **CORE:** CORE-20 (your limits) is in audit on AUD-W. CORE-23 (unblocks CAD-10) is running. CORE-03 is back in rework: the only finding is a line-ending rewrite. New tasks: CORE-25 and CORE-26, drift rows for CAD-11 and for the build string.
+- **CORE:** CORE-20 (your limits) is in audit on AUD-W. CORE-23 (unblocks CAD-10) is running. CORE-03 is back in rework: the only finding is a line-ending rewrite. New tasks: CORE-27 (classify CAD-11's files, priority 1), CORE-25 and CORE-26, drift rows for CAD-11 and for the build string.
 - **BAL:** BAL-02 is back in rework: tighten the closure's stated error band and fix one mixed-method step. The lane was idle behind it.
-- **CAD:** CAD-10 and CAD-11 are running. CAD-09 resubmits now that CORE-19 is merged.
+- **CAD:** CAD-10 waits on CORE-23 and CAD-11 waits on **CORE-27** (new, priority 1): both have finished content and only need the drift detector to classify their files. CAD-09 resubmits now that CORE-19 is merged.
 - **VIS:** VIS-07 (2.5D trigger layers) is running. VIS-01 resubmits the same commit; its merge failed only on the missing networkx.
 
 ## Problems
 
 1. **The twin's cam groove is not the part's (CAD-11).** The part leaves R6 at 132.079° onto a 23.046 mm straight and an R8 hub. The twin runs R6 to 61.9°. Any build that wraps past 132° at brace was computed on geometry that does not exist. STR-15 reruns those builds on the real groove. The cam itself is not changed.
 2. **The string bears on a sharp edge.** Both PlateSliderV3 plates, at |y| 10.000: the string turns about 83° there at around 600 N. STR-15 gives the radius it needs. CAD-06 adds the edge break after the pick.
-3. **Both PCs are slow.** A full test suite takes 20–38 min (normal 3–9). No tool has stopped answering. MSI health is 14 min old, Winder 2 min. Disk is fine (209 / 354 GB).
-4. **Two tasks failed audit three times (BAL-02, CORE-03).** In both cases the conclusion held and the findings were narrow. Both are back in rework with only those findings to fix.
-5. Right tip clamps overlap the limbs by 0.09 mm (mirror plane y −0.05 vs 0). I listed it under your list-only rule for minor faults. It is not fixed.
+3. **Both PCs are slow.** A full test suite takes 10–38 min (normal 3–9). No tool has stopped answering. MSI health is 4 min old, Winder 7 min.
+4. **Third drift-classification deadlock (CAD-11).** Every new CAD snapshot fails tests/test_drift.py until CORE adds one entry, and only CORE may edit drift.py. That cost CAD-09, CAD-10 and now CAD-11 a session each. The guard is right; the order of work is the problem. Disk is fine (209 / 354 GB).
+5. **Two tasks failed audit three times (BAL-02, CORE-03).** In both cases the conclusion held and the findings were narrow. Both are back in rework with only those findings to fix.
+6. Right tip clamps overlap the limbs by 0.09 mm (mirror plane y −0.05 vs 0). I listed it under your list-only rule for minor faults. It is not fixed.
 
 ## Decisions taken for you
 

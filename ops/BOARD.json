@@ -1406,7 +1406,8 @@
    "title": "Read from the sketches: where the cam grooves end, and the hook edge the string bears on (read-only)",
    "priority": 1,
    "deps": [
-    "CAD-02"
+    "CAD-02",
+    "CORE-27"
    ],
    "needs_audit": true,
    "outputs": [
@@ -1425,7 +1426,7 @@
     "SUP 2026-12-01 06:55 (request STR-1796101779, audit STR-09.2 observations O2 and O3; read-only as the rest of this task): (a) say which construction each kink uses. Today the hook kink is taken with the R 1.5 arc centred on the plate face (y 10.0), the nut kink from the CAD string sketch (face 3.4 + 0.124: corner of the two tangent lines at face + 1.5, turn of 85 deg). On one construction the nut gives 489.17 N / 18.718 J latched, or the hooks 602.70 N at -185.440 (simulated, auditor): the hook value is 0.8 N from the 600 N line, so the read gives the edge, its break if any, and the arc centre for both holders the same way. (b) What backs the two 1.9 mm hook plates against a load along y towards the centre plane at seat height (about 19.5 mm above the rear pin): the parts between and beside the plates at that height, the gaps in y, and the free height of each plate above its last support, both sides; keys named in the request to STR (STR-12)",
     "SUP 2026-12-01 07:15 (request CAD-1796104425 from audit CAD-09.2, out of scope 1; read-only, one part document per script, no assembly rebuild): the right-hand tip clamp parts, MirrorLimbClamp-1 / -2, MirrorExtLimbClamp and MirrorLimbClampSpacer, and the two mirror planes involved (riser right side mirrored about y -0.05, MirrorA. Cam-3 about y 0). The auditor's figures from the CAD-01 meshes, to confirm or correct from the part and mirror features: slot walls at m -2.5906 and +2.4094 on limb faces at +-2.5, so the tension-side wall is 0.0906 mm inside 25mm Limb-3 / Limb-4 over the 20 x 20 mm flat (about 36 mm3 per limb), the compression side 0.0906 clear, the clamp 0.0423 past the limb end. The right side goes into the snapshot next to the left; limb_tip_clamp ('gap 0, no squeeze') is stated as left limbs only until then"
    ],
-   "notes": "SUP 2026-12-01 04:10, SolidWorks: two hangs tonight on read-only bulk reads in the assembly context (00:47, materials and cylinders of 16 components, 10 min at 100 % CPU; 03:49, faces and tessellation of 9 A. Riser components, over 14 min, memory 1.25 to 1.6 GB, the MCP job never returned). Read faces and tessellation from the part document, or at most 3 components per script, and give every script a time limit; if SolidWorks must be killed, by its PID, then ping and reopen read-only, and record it with event info. SUP 2026-12-01 03:50. Requests CAD-1796092216 (STR) and audit STR-09.1. Why priority 1: the rear-stop string force depends on where the string bends on the hooks (573 to 611 N at E 35 across the plate band, against the 600 N overload; auditor's runs, hook y assumed), and STR-02's best builds wrap the primary to 69 mm of a 71.1 mm track whose real end has never been read. Runs after CAD-09, before CAD-03. SolidWorks rules: ping before any work, few windows, take the lock, close without saving. Never stop python by image name (taskkill /IM python.exe would stop the loops on this PC; it was refused once in CAD-10): stop your own process by its PID. Commit identity: the helper refuses at submit any commit whose author or committer e-mail is not the px2-<pc> noreply address, and prints the fix. Never write a personal address in a file."
+   "notes": "SUP 2026-12-01 04:10, SolidWorks: two hangs tonight on read-only bulk reads in the assembly context (00:47, materials and cylinders of 16 components, 10 min at 100 % CPU; 03:49, faces and tessellation of 9 A. Riser components, over 14 min, memory 1.25 to 1.6 GB, the MCP job never returned). Read faces and tessellation from the part document, or at most 3 components per script, and give every script a time limit; if SolidWorks must be killed, by its PID, then ping and reopen read-only, and record it with event info. SUP 2026-12-01 03:50. Requests CAD-1796092216 (STR) and audit STR-09.1. Why priority 1: the rear-stop string force depends on where the string bends on the hooks (573 to 611 N at E 35 across the plate band, against the 600 N overload; auditor's runs, hook y assumed), and STR-02's best builds wrap the primary to 69 mm of a 71.1 mm track whose real end has never been read. Runs after CAD-09, before CAD-03. SolidWorks rules: ping before any work, few windows, take the lock, close without saving. Never stop python by image name (taskkill /IM python.exe would stop the loops on this PC; it was refused once in CAD-10): stop your own process by its PID. Commit identity: the helper refuses at submit any commit whose author or committer e-mail is not the px2-<pc> noreply address, and prints the fix. Never write a personal address in a file. SUP 2026-12-01 11:10: content is finished on task/CAD-11; now depends on CORE-27 (classification of the snapshot and raw export, request SUP-1796119442). After CORE-27 merges: merge origin/main, run tests/test_drift.py and the full suite, submit. No SolidWorks needed. Sessions spent waiting on CORE-27 are not a stall of this task's content."
   },
   {
    "id": "CAD-12",
@@ -2413,7 +2414,8 @@
    "title": "Drift detector: classify CAD-11's snapshot and export, and add its rows (cam grooves, cable corner, hook edge, tip clamps)",
    "priority": 2,
    "deps": [
-    "CAD-11"
+    "CAD-11",
+    "CORE-27"
    ],
    "needs_audit": true,
    "outputs": [
@@ -2421,7 +2423,7 @@
     "ops/reports/CORE-25.md"
    ],
    "acceptance": [
-    "request CORE-1796117554 from CAD: data/cad_snapshots/2026-12-01_cam_grooves_hooks.json in KNOWN_SNAPSHOTS and data/cad_exports/2026-12-01_CAD-11_raw/ in KNOWN_EXPORTS, classified like CORE-19 / CORE-23",
+    "classification of the snapshot and raw export is done by CORE-27 (split out 11:10 to break the deadlock with CAD-11); this task adds the rows only and does not reclassify",
     "drift rows read from the snapshot, each with its CAD key and the twin value it is compared with: primary pitch curve past 132.079 deg (twin R6 to 61.9; CAD tangent straight 23.046 + R8 hub), cable R28 end 56.528 vs 56.5, hook kink y 10.000 sharp vs the frozen hook_pin_y_B 5.352, right tip clamp interference 0.0907. A real difference shows as a difference; no tolerance is widened to hide one",
     "no existing test, tolerance or comparison edited; full suite green on the branch"
    ],
@@ -2448,6 +2450,25 @@
     "with no field set, every preset's result hash is unchanged (shown for all presets); full suite green"
    ],
    "notes": "SUP 2026-12-01 11:10."
+  },
+  {
+   "id": "CORE-27",
+   "lane": "CORE",
+   "title": "Classify CAD-11's snapshot and raw export in the drift detector so CAD-11 can submit (deadlock)",
+   "priority": 1,
+   "deps": [],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/core/drift.py (one KNOWN_SNAPSHOTS and one KNOWN_EXPORTS entry)",
+    "ops/reports/CORE-27.md"
+   ],
+   "acceptance": [
+    "request SUP-1796119442 from CAD: data/cad_snapshots/2026-12-01_cam_grooves_hooks.json in KNOWN_SNAPSHOTS (CAD-11: cam groove tracks, hook bearing edge, right tip clamps; not read yet, readers in CORE-25) and data/cad_exports/2026-12-01_CAD-11_raw in KNOWN_EXPORTS (not read directly: the raw part reads behind that snapshot), worded like the CORE-19 and CORE-23 entries",
+    "no test, tolerance or comparison edited; the guard that refuses an unclassified snapshot or export stays as it is",
+    "shown in the report: full suite green on the branch, and tests/test_drift.py green on a local merge of the branch with origin/task/CAD-11 (the five tests CAD names: test_cli_exit_codes, test_cad02_snapshot_and_cad01_pack_are_classified_and_read, test_missing_positions_file_is_a_failure_not_a_skip, test_unparsable_snapshot_is_exit_2, test_quoted_matches_are_tagged_in_the_cli)",
+    "small task: no other change. CORE-23 edits the same file: merge origin/main before submitting if it has merged; either merge order must leave tests/test_drift.py green"
+   ],
+   "notes": "SUP 2026-12-01 11:10. Third instance of the CORE-19 / CORE-23 deadlock. CORE-25 (the drift rows) depended on CAD-11 while CAD-11 needed the classification, so nothing could move; the classification is split out here and CORE-25 keeps the rows. Run tests/test_drift.py while you work and the full suite once; both PCs are slow (full suite 10-38 min)."
   },
   {
    "id": "STR-15",
