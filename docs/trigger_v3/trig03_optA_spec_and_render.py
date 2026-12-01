@@ -7,7 +7,7 @@ Writes (generated, do not edit by hand):
       the catch edge, inboard of the contact path). Usable as latch.profile_spec_file. Not released; TRIG-10 releases.
   docs/trigger_v3/trig03_optA_nut.png : nut catch zone, as released vs A4, plus the inboard end, the shoulder and the
       catch edge close up.
-  docs/trigger_v3/trig03_optA6_nut.png : A6 (rework 4: ground insert, 7075 reliefs): overview, the shoulder drawn
+  docs/trigger_v3/trig03_optA6_nut.png, trig03_optA7_nut.png : A6 / A7 (rework 5) (rework 4: ground insert, 7075 reliefs): overview, the shoulder drawn
       seated and with the insert lifted by the heel bond line 0.02 and 0.08, the inboard end and the catch edge.
       (trigger_v31_nut_optA6_spec.json is written with the others.)
   audit_out/trig03_optA*/ : tools.latch_audit report and contact render on each spec (--tool-r 1.0, edge break 0.1).
@@ -25,7 +25,7 @@ ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml"
 sys.path.insert(0, str(ROOT))
 HERE = Path(__file__).resolve().parent
 VARIANTS = {"optA": "trig03_optA_params.json", "optA2": "trig03_optA2_params.json", "optA4": "trig03_optA4_params.json",
-            "optA6": "trig03_optA6_params.json"}
+            "optA6": "trig03_optA6_params.json", "optA7": "trig03_optA7_params.json"}
 
 
 def specs():
@@ -131,8 +131,22 @@ def render():
     fig.savefig(HERE / "trig03_optA_nut.png", dpi=110)
 
 
-def render_a6():
-    """A6 close-ups. The insert is drawn seated by the generator; panels 3-4 lift it by the heel bond line b (the
+A6_PANELS = [("A6: insert 1.0 ground from hardened stock, rebate 0.35 x 2.4, s_in 3.4", 0.0, None, 1.0),
+             ("A6 shoulder, drawn seated: root R 0.05 (wheel corner), 7075 chamfer 0.05, floor relief 0.04", 0.0, "sh", 0.45),
+             ("A6 shoulder, heel bond line b 0.08 (insert lifted): bearing flat h - b - c - e", 0.08, "sh", 0.45),
+             ("A6 shoulder, b 0.02 (thinnest line): root radius clears the chamfer", 0.02, "sh", 0.45),
+             ("A6 inboard end: wall relief 1.05 x 0.04, filed land", 0.0, "in", 1.0),
+             ("A6 catch edge: outline as released (step clipped to R8)", 0.0, "out", 1.0)]
+A7_PANELS = [("A7: insert 1.2 ground from hardened stock, rebate 0.45 x 2.4 (tip 0.75), s_in 3.4", 0.0, None, 1.0),
+             ("A7 shoulder, drawn seated: root R 0.10 (wheel corner), 7075 chamfer 0.10, floor relief 0.04", 0.0, "sh", 0.5),
+             ("A7 shoulder, heel bond line b 0.08 (insert lifted): bearing flat h - b - c - e", 0.08, "sh", 0.5),
+             ("A7 shoulder, b 0.02 (thinnest line): root radius clears the chamfer", 0.02, "sh", 0.5),
+             ("A7 inboard end: wall relief 1.05 x 0.04, pocket 0.2 deeper than A6", 0.0, "in", 1.0),
+             ("A7 catch edge: outline as released (step clipped to R8); 7075 under the tip", 0.0, "out", 1.0)]
+
+
+def render_a6(key="optA6", panels=None, label="TRIG-03 rework 4, variant A6"):
+    """A6 / A7 close-ups. The insert is drawn seated by the generator; panels 3-4 lift it by the heel bond line b (the
     real assembly: the heel floats b above the deep floor, the tip b + 0.00..0.02 above the step top)."""
     import matplotlib
     matplotlib.use("Agg")
@@ -141,7 +155,7 @@ def render_a6():
     from px2_twin.core.cad_import import load_snapshot
     from px2_twin.sims.latch_contact import trigger_v3 as G
     cand = json.loads((ROOT / "data/cad_snapshots/trigger_v3_candidate.json").read_text(encoding="utf-8"))["parameters"]
-    over = json.loads((HERE / VARIANTS["optA6"]).read_text(encoding="utf-8"))
+    over = json.loads((HERE / VARIANTS[key]).read_text(encoding="utf-8"))
     lc = load_snapshot().latch
     p = {**G.DEFAULTS, **cand, **over}
     L = G.derive(p)
@@ -156,12 +170,7 @@ def render_a6():
     st = p["ns_blade_end_step"]
     sh = L["_nut_step"]["shoulder_face_pt"]
     fig, axs = plt.subplots(2, 3, figsize=(18, 10.5))
-    panels = [("A6: insert 1.0 ground from hardened stock, rebate 0.35 x 2.4, s_in 3.4", 0.0, None, 1.0),
-              ("A6 shoulder, drawn seated: root R 0.05 (wheel corner), 7075 chamfer 0.05, floor relief 0.04", 0.0, "sh", 0.45),
-              ("A6 shoulder, heel bond line b 0.08 (insert lifted): bearing flat h - b - c - e", 0.08, "sh", 0.45),
-              ("A6 shoulder, b 0.02 (thinnest line): root radius clears the chamfer", 0.02, "sh", 0.45),
-              ("A6 inboard end: wall relief 1.05 x 0.04, filed land", 0.0, "in", 1.0),
-              ("A6 catch edge: outline as released (step clipped to R8)", 0.0, "out", 1.0)]
+    panels = panels or A6_PANELS
     for ax, (title, b, zoom, sc) in zip(axs.flat, panels):
         blade = affinity.translate(blade0, *(d * b))
         for geom, col, lab in ((body, "#b9c0c8", "7075-T6 nut"), (blade, "#34437f", "hardened insert (ground)")):
@@ -180,7 +189,7 @@ def render_a6():
             ax.text(Pn[0] - 2.2, Pn[1] - 3.2, "1 mm", fontsize=7)
         else:
             c = {"in": C - t * p["ns_blade_len_in_mm"], "out": K - t * 0.6,
-                 "sh": sh - d * (1.0 - st["h_mm"] / 2)}[zoom]
+                 "sh": sh - d * (p["ns_blade_t_mm"] - st["h_mm"] / 2)}[zoom]
             ax.set_xlim(c[0] - 1.1 * sc, c[0] + 1.1 * sc)
             ax.set_ylim(c[1] - 1.0 * sc, c[1] + 0.9 * sc)
             bar = 0.1 if sc < 1 else 0.5
@@ -194,16 +203,17 @@ def render_a6():
         ax.set_xlabel("x_B (mm)")
         ax.set_ylabel("z_B (mm)")
     axs[0, 0].legend(fontsize=6.5, loc="upper left")
-    fig.suptitle("PX2 nut catch insert, TRIG-03 rework 4, variant A6 (frame B, latched pose, side view; generated "
+    fig.suptitle(f"PX2 nut catch insert, {label} (frame B, latched pose, side view; generated "
                  "geometry, nominal; bond line shown by lifting the insert)", fontsize=10)
     fig.tight_layout()
-    fig.savefig(HERE / "trig03_optA6_nut.png", dpi=110)
+    fig.savefig(HERE / f"trig03_{key}_nut.png", dpi=110)
 
 
 def main():
     paths = specs()
     render()
     render_a6()
+    render_a6("optA7", A7_PANELS, "TRIG-03 rework 5, variant A7")
     only = sys.argv[1:]
     for k, pth in paths.items():
         if only and k not in only:
