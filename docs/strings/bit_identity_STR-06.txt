@@ -1,0 +1,109 @@
+asbuilt_2026_11_30|rectangular|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+asbuilt_2026_11_30|rectangular|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+asbuilt_2026_11_30|scaled_25mm|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+asbuilt_2026_11_30|scaled_25mm|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+asbuilt_2026_11_30|stadium|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+asbuilt_2026_11_30|stadium|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+asbuilt_2026_12_01|rectangular|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+asbuilt_2026_12_01|rectangular|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+asbuilt_2026_12_01|scaled_25mm|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+asbuilt_2026_12_01|scaled_25mm|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+asbuilt_2026_12_01|stadium|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+asbuilt_2026_12_01|stadium|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+cad_baseline|rectangular|20.0: 27600 leaves, 27598 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+cad_baseline|rectangular|preset_w: 27600 leaves, 27598 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+cad_baseline|scaled_25mm|20.0: 27600 leaves, 27598 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+cad_baseline|scaled_25mm|preset_w: 27600 leaves, 27598 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+cad_baseline|stadium|20.0: 27600 leaves, 27598 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+cad_baseline|stadium|preset_w: 27600 leaves, 27598 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+frozen_2026_11_29|rectangular|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+frozen_2026_11_29|rectangular|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+frozen_2026_11_29|scaled_25mm|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+frozen_2026_11_29|scaled_25mm|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+frozen_2026_11_29|stadium|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+frozen_2026_11_29|stadium|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+frozen_cad_nut_z16|rectangular|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+frozen_cad_nut_z16|rectangular|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+frozen_cad_nut_z16|scaled_25mm|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+frozen_cad_nut_z16|scaled_25mm|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+frozen_cad_nut_z16|stadium|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+frozen_cad_nut_z16|stadium|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+trigger_v3_candidate|rectangular|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+trigger_v3_candidate|rectangular|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+trigger_v3_candidate|scaled_25mm|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+trigger_v3_candidate|scaled_25mm|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+trigger_v3_candidate|stadium|20.0: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+trigger_v3_candidate|stadium|preset_w: 27150 leaves, 27148 identical, 2 differ
+    checks[1].validation_level: 'assumed' -> 'simulated'
+    checks[2].validation_level: 'assumed' -> 'simulated'
+total leaves differing: 72

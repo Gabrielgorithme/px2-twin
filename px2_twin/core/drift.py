@@ -53,9 +53,12 @@ KNOWN_SNAPSHOTS = {
     "trigger_v3_candidate.json": "not a CAD reading: TRIG design candidate (latch profiles), not as-built",
     "trigger_v3_midarm_keepout.json": "not a CAD reading: TRIG keep-out derived from the envelope",
     "trigger_v3_spec_B.json": "not a CAD reading: TRIG profile spec, not as-built",
+    "2026-12-01_anchor_envelope.json": "not a CAD reading of twin parameters: CAD-10 cable-anchor envelope, derived from the "
+                                       "CAD-01 pack and the CAD-02 snapshot; read by STR, no twin parameter read from it",
     ASBUILT_FILE: "read (CAD-02, as merged): y_extents (sliders, carriage plates, midarm levels), string_seat channel, lever_grip, "
                   "materials, limb section and card, Load primary string sketch, cable posts, nut pivot, trigger blade front edge, "
                   "PinPaths rear line (rear stop)",
+    "2026-12-01_asbuilt_2.json": "not read yet: CAD-09 second as-built read; readers come in CORE-13",
 }
 
 # Every entry of data/cad_exports/ this version knows about. An entry not listed here is a CAD export drift has not
@@ -64,6 +67,8 @@ KNOWN_EXPORTS = {
     PACK_DIR: "read (CAD-01 pack): transforms.json + meshes (slider, carriage plate and limb extents), mass_properties.json "
               "(material assignments, limb density)",
     "2026-12-01_CAD-02_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-01_asbuilt.json, which is read",
+    "2026-12-01_CAD-09_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-01_asbuilt_2.json, "
+                             "which is not read yet (readers come in CORE-13)",
     "tools": "not a CAD reading: the CAD lane's builder and extraction scripts",
 }
 
@@ -1199,8 +1204,12 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
                                          "its material is set by the trigger spec (TRIG-09, TRIG-10) and assigned in the CAD by CAD-05. Red until then"),
 }
 for _sec in ("limits", "solver"):
-    for _k in DesignSpec.model_fields[_sec].annotation.model_fields:
-        FIELD_MAP[f"{_sec}.{_k}"] = NotCad("rule" if _sec == "limits" else "solver", f"{_sec} setting, no CAD counterpart")
+    for _k, _f in DesignSpec.model_fields[_sec].annotation.model_fields.items():
+        # A sub-model (CORE-02 DesignTarget: value, unit, provenance, source, note) is a rule leaf per field.
+        _subs = list(_f.annotation.model_fields) if hasattr(_f.annotation, "model_fields") else [None]
+        for _s in _subs:
+            FIELD_MAP[f"{_sec}.{_k}" + (f".{_s}" if _s else "")] = NotCad(
+                "rule" if _sec == "limits" else "solver", f"{_sec} setting, no CAD counterpart")
 for _k in ("name", "description"):
     FIELD_MAP[_k] = NotCad("model", "preset metadata")
 
