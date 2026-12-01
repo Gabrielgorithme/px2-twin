@@ -12,3 +12,6 @@ Do not edit drift.py or any test.
 
 ## Session 2 (2026-12-01, MSI)
 Still blocked. origin/main (bbeaf75) has no KNOWN_SNAPSHOTS / KNOWN_EXPORTS entry for either name, and no CORE task on the board classifies them (CORE-23 is CAD-10's). SUP-1796119442 and CORE-1796117554 are still open. Merged main; builder still 24/24 with byte-identical output; tests/test_drift.py still has the same 5 failures (STALE on the two CAD-11 names only). SolidWorks not opened, lock not taken. Next session: same three steps as above, once a CORE task has merged.
+
+## Session 3 (2026-12-01 ~11:15, MSI)
+Still blocked, nothing else to do. SUP decided at 11:07 (ops/decisions/SUP.md, "Tick 11:03, part 3") to create CORE-25 "CAD-11 drift rows", but at origin/main 804faf4 CORE-25 is not in ops/BOARD.json and has no state file, so nothing classifies the two names yet. CORE-23 (CAD-10's equivalent) has been `doing` since 10:59. Branch merged with origin/main (up to date); tests/test_drift.py: same 5 failures (exit 3 on the two CAD-11 names only). SolidWorks not opened, lock not taken. This is the third session without submit; one more and the task is parked as stalled. Next session: if CORE-25 is merged, do steps 2-3 above and submit; if not, end immediately with a one-line note (do not edit drift.py or any test).
