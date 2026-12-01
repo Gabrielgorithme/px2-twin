@@ -1,5 +1,5 @@
 # CORE-20 Gabriel's limits of 2026-12-01: strain 0.77 %, hand force 120 N at the ArmSpacer, crank 140 deg
-Branch `task/CORE-20`, 3 commits on top of 8e79898, 2026-12-01.
+Branch `task/CORE-20`, 3 commits on top of 8e79898 plus the rework commit for audit CORE-20.1, 2026-12-01.
 
 ## Result
 New preset `asbuilt_2026_12_01_gabriel_limits` = `asbuilt_2026_12_01` (grip R 216.77, ArmSpacer-1 centroid) plus
@@ -27,13 +27,19 @@ CORE-02 question to Gabriel as answered.
 frozen presets carry no target, so changing defaults would both edit frozen results and break those tests. The
 DesignTarget docstring names the preset override as the other "one place". Decision logged (CORE, 2026-12-01).
 
-## Acceptance
+## Rework for audit CORE-20.1
+| Finding | Fix | Check |
+|---|---|---|
+| 1. `docs/core/limits.md` and the new preset committed CRLF | `limits.md`: CR stripped (content unchanged). Generator `make_gabriel_limits_preset.py` and `limits_before_after.py` now call `write_text(..., newline="
+")`; preset regenerated with `PYTHONPATH=. python docs/core/make_gabriel_limits_preset.py` | CR count: `limits.md` 0, preset 0, every `data/presets/*.json` 0. `git diff --stat 8e79898 -- docs/core/limits.md data/presets/asbuilt_2026_12_01_gabriel_limits.json` = 209 changed lines, equal to the same with `--ignore-cr-at-eol`. `git diff --ignore-cr-at-eol` of the two files against the audited commit 3cad5c5 is empty: values unchanged |
+| (guard) JSON-level test could not see it | New test file `tests/test_core_line_endings.py` (no existing test edited): no CR byte in any `data/presets/*.json`, `docs/core/*.md`, `docs/core/*.py`; generator output byte-identical to the committed preset | `python -m pytest -q tests/test_core_line_endings.py` |
+
 | Line | Result | Evidence |
 |---|---|---|
 | 0.77 %, 120 N at R 216.77, 140 replaces 135, each in the named place, source = the file, provenance assumed | PASS | `python -m pytest -q tests/test_gabriel_limits.py` (5 passed): values, `SRC in source`, `provenance == "assumed"`, only those fields differ from the base, preset equals `docs/core/make_gabriel_limits_preset.py` output |
 | fail limits (150 N, 1.5 %) and every check definition unchanged | PASS | `git diff 8e79898 -- px2_twin/sims` empty; `targets.py` status logic unchanged (only the note); `carriage_hand_force` 150, `draw_strain` 1.5 in the new preset, test above |
 | report: per preset, which rows change status | PASS | table below; `PYTHONPATH=. python docs/core/limits_before_after.py out.json` |
-| frozen presets untouched; no test edited; full suite green | PASS | `git diff 8e79898 --stat -- data/presets tests` shows only the two new files; all six shipped presets bit-identical (sha256 of the full result, `timings_ms` removed) base vs branch; full suite `python -m pytest -q`: 370 tests, all pass, exit 0, 14 min 52 s on WINDER (slow, logged as event) |
+| frozen presets untouched; no test edited; full suite green | PASS | `git diff 8e79898 --stat -- data/presets tests` shows only new files (preset, `test_gabriel_limits.py`, `test_core_line_endings.py`); all six shipped presets bit-identical (sha256 of the full result, `timings_ms` removed) base vs branch; full suite `python -m pytest -q`: 370 tests, all pass, exit 0, 14 min 52 s on WINDER (slow, logged as event) |
 
 Before/after, per shipped preset (before = preset as shipped, after = same preset with the overrides;
 31 rows each, only these four differ anywhere, no value moves; values simulated):

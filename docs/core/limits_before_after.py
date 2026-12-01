@@ -40,7 +40,7 @@ def main(out_path: str) -> None:
         print(f"\n== {name}: {len(b)} rows, {len(changed)} differ")
         for k, v in changed.items():
             print(f"  {k}: {v['before']} -> {v['after']}")
-    Path(out_path).write_text(json.dumps(report, indent=1, sort_keys=True), encoding="utf-8")
+    Path(out_path).write_text(json.dumps(report, indent=1, sort_keys=True), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

@@ -75,7 +75,7 @@ def build() -> dict:
 
 def main() -> None:
     out = ROOT / "data" / "presets" / f"{NAME}.json"
-    out.write_text(json.dumps(build(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(build(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(out)
 
 
