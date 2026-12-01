@@ -1,7 +1,7 @@
 {
  "task": "STR-05",
- "state": "needs_audit",
- "audits": 2,
+ "state": "auditing",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -136,12 +136,54 @@
    "to": "needs_audit",
    "by": "STR",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T01:12:43+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T01:58:07+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-W",
+   "note": "failed audit 3 times; see ops/audits/STR-05.*.md"
+  },
+  {
+   "t": "2026-12-01T02:01:00+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "Third audit: the literature part and the limit (0.77 %, range 0.40-1.23) pass; only the limb-root section added in rework 2 fails. Do exactly the four Required clauses of ops/audits/STR-05.3.md and nothing more: (1) retainer face described as the crown it is (about R 100, R 1 blends), contact positi"
+  },
+  {
+   "t": "2026-12-01T02:47:32+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T03:01:22+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T03:14:03+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
   }
  ],
  "branch": "task/STR-05",
- "by": "STR",
- "time": "2026-12-01T01:11:43+01:00",
+ "by": "AUD-M",
+ "time": "2026-12-01T03:14:03+01:00",
  "note": "",
- "commit": "6b46e93fa4260fb3bc2c964cb8ddceec7fe9009d",
- "auditor": "AUD-W"
+ "commit": "fbed7102e030b59eb8edf473e85d42b419551594",
+ "auditor": "AUD-M"
 }

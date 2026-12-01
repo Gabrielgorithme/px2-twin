@@ -1,0 +1,27 @@
+{
+ "task": "STR-09",
+ "state": "needs_audit",
+ "audits": 0,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-12-01T03:01:47+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T03:19:25+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  }
+ ],
+ "branch": "task/STR-09",
+ "by": "STR",
+ "time": "2026-12-01T03:19:25+01:00",
+ "note": "",
+ "commit": "118fdbdb58a09f0117008278c93b6375a41741b8"
+}
