@@ -1,0 +1,354 @@
+"""BAL-05 study: the bolt on the rail, walls as drawn and walls cut, mu 0.1 / 0.2 / 0.3, the three BAL-08 bolts.
+
+    python -m px2_twin.sims.bolt.rail_study [preset] [out.txt] [--dt-us 1.0]
+
+Chain: draw_force, latch_contact, shot_energy and the bolt plugin on the preset (string at the nock, guide and spring
+reads, nock, energy); BAL-03's time-domain shot on the BAL-08 nock for each bolt (force on the bolt, string tension);
+`rail.wall_support` along the stroke (string on the wall tops); `rail.pitch_run` (bolt z and pitch on the trough);
+BAL-03 rerun with the wall and floor friction as a drag on the nock (bolt speed); `rail.flex` (buckling, frequency,
+tang stress) over bolt masses, materials and diameters. Single process, about 3 min on Winder.
+Everything `simulated` on `assumed` inputs; the friction coefficients, the spring stiffness and the contact stiffness
+are `assumed` (sources in docs/ballistics/bolt_rail.md).
+"""
+from __future__ import annotations
+
+import math
+import sys
+import time
+from dataclasses import replace
+
+import numpy as np
+
+from px2_twin.core.cad_import import load_snapshot
+from px2_twin.core.engine import TwinEngine, load_preset
+from px2_twin.sims.bolt.design import (GRAIN_G, STRING_R, STRING_Z_CAD_SKETCH, GuideClearance, bolts_from, length_for_mass,
+                                       load_designs, read_guide)
+from px2_twin.sims.bolt.rail import (Spring, Trough, bolt_body, flex, history_from_bal03, pitch_run, wall_support)
+from px2_twin.sims.bolt.sim import SIM as BOLT
+from px2_twin.sims.draw_force.sim import SIM as DRAW
+from px2_twin.sims.shot_dynamics.build import solve_family
+from px2_twin.sims.shot_dynamics.model import EA_NOMINAL_N, simulate
+from px2_twin.sims.shot_energy.masses import latest_cad_export
+from px2_twin.sims.shot_energy.sim import SIM as SHOT
+
+MUS = (0.1, 0.2, 0.3)
+MU_AL_AL_DRY = 1.0  # bare aluminium bolt on the 6061 trough, dry (assumed, handbook order); sensitivity only
+K_SPRING = 5.0  # N/mm, BoltSpring stiffness at the hump (assumed; the part's thickness is not read)
+K_CONTACT = 1e4  # N/mm per floor contact (penalty; assumed; halved / doubled in the convergence block)
+PRELOADS = (0.0, 0.5, 1.0, 2.0, 5.0, 10.0)
+
+
+class Chain:
+    def __init__(self, preset: str):
+        t0 = time.time()
+        self.design, self.cad = load_preset(preset), load_snapshot()
+        df, _ = DRAW.run(self.design, self.cad, {})
+        lc = TwinEngine().run(self.design, self.cad, targets=["latch_contact"], preset_name=preset).sims["latch_contact"]
+        se, _ = SHOT.run(self.design, self.cad, {"draw_force": df, "latch_contact": lc})
+        res, _ = BOLT.run(self.design, self.cad, {"draw_force": df, "latch_contact": lc, "shot_energy": se})
+        self.df, self.se, self.res = df, se, res
+        self.doc = load_designs()
+        self.bolts = bolts_from(self.doc)
+        self.exp = latest_cad_export()
+        self.guide = read_guide(self.exp)
+        self.gc = GuideClearance(self.exp)
+        nk = res.nock
+        self.x_l = float(se.latched_string_x_B)
+        self.x_r0 = nk.rear_face_x_B
+        self.a = 0.5 * nk.thickness_mm
+        self.r_c = nk.plan_end_radius_mm
+        self.kink = nk.kink_y_equivalent_B
+        self.len_kink = nk.nut_kink_y_B
+        self.E_shot = res.rows[0].E_shot_J
+        g = self.guide
+        self.trough = Trough(g["rear_x"], g["front_x"], g["bottom_z0"], g["bottom_slope"])
+        xs = np.array([p.string_x_B for p in df.points]); ty = np.array([p.primary_tangent_xy for p in df.points])
+        o = np.argsort(xs)
+        self._tx, self._ty = xs[o], ty[o]
+        san = res.string_at_nock
+        self.st_tr = np.array([q.stroke_mm for q in san])
+        self.st_axis = np.array([q.axis_z_B for q in san])
+        self.zs_drawn = np.array([q.z_band_B[0] for q in san])
+        self.zs_cut = np.array([q.z_band_walls_cut_B[0] for q in san])
+        self.t_setup = time.time() - t0
+        t0 = time.time()
+        self.fields = solve_family(self.design, self.cad, self.kink, self.len_kink).fields(EA_NOMINAL_N)
+        self.t_family = time.time() - t0
+        self._walls()
+
+    def tgt(self, x: float) -> np.ndarray:
+        return np.array([np.interp(x, self._tx, self._ty[:, 0]), np.interp(x, self._tx, self._ty[:, 1])])
+
+    def _walls(self):
+        rows = []
+        for tr in self.st_tr:
+            x = self.x_l + tr
+            if tr <= 1e-9:  # on the nut
+                rows.append(dict(z_nock=self.zs_drawn[0], slope=0.0, n_per_T=0.0, support_xy=None, leg_mm=math.nan))
+                continue
+            rows.append(wall_support(self.gc, x + STRING_R, self.a, self.tgt(x), self.r_c, STRING_Z_CAD_SKETCH))
+        self.walls = rows
+        self.n_per_T = np.array([r["n_per_T"] for r in rows])
+
+    def zs(self, case: str):
+        arr = self.zs_drawn if case == "drawn" else self.zs_cut
+        tr = self.st_tr
+        return lambda x: float(np.interp(x, tr, arr))
+
+    def shot(self, m_g: float, drag=None, rail_mu: float | None = None, dt_us: float = 0.5):
+        kw = {} if rail_mu is None else {"rail_mu": rail_mu}
+        return simulate(self.fields, m_g, self.E_shot, self.x_l, record_every_us=1.0, drag=drag, dt_us=dt_us, **kw)
+
+
+def tension_of(r) -> tuple[np.ndarray, np.ndarray]:
+    h = r.history
+    s = np.array(h["s_mm"]); T = np.array(h["Tp_N"])
+    tr = s[0] - s
+    # before the first brace crossing only (travel rising)
+    k = int(np.argmax(tr)) + 1
+    return tr[:k], T[:k]
+
+
+def binned(x: np.ndarray, y: np.ndarray, width: float = 1.0) -> tuple[np.ndarray, np.ndarray]:
+    if len(x) == 0:
+        return np.array([0.0, 1.0]), np.array([0.0, 0.0])
+    edges = np.arange(0.0, x.max() + width, width)
+    idx = np.digitize(x, edges)
+    xc, yc = [], []
+    for i in range(1, len(edges) + 1):
+        m = idx == i
+        if m.any():
+            xc.append(float(x[m].mean())); yc.append(float(y[m].mean()))
+    return np.array(xc), np.array(yc)
+
+
+def main(argv: list[str]) -> None:
+    args = [a for a in argv if not a.startswith("--")]
+    preset = args[0] if args else "frozen_2026_11_29"
+    out = args[1] if len(args) > 1 else f"docs/ballistics/bolt_rail_{preset}.txt"
+    dt_pitch = 1.0
+    if "--dt-us" in argv:
+        dt_pitch = float(argv[argv.index("--dt-us") + 1])
+    t_start = time.time()
+    C = Chain(preset)
+    L: list[str] = []
+    p = L.append
+    p(f"BAL-05 bolt on the rail, preset {preset}. Frame B, mm, N, J, deg. simulated on assumed inputs; mu, spring and "
+      "contact stiffness assumed.")
+    p(f"Chain: latched string x {C.x_l:.3f}, tang rear apex {C.x_r0:.3f}, nock kink {C.kink:.3f}, string-length kink "
+      f"{C.len_kink:.4f}, E_shot {C.E_shot:.3f} J (bolt plugin / STR-11), EA {EA_NOMINAL_N / 1e3:.0f} kN. BAL-03 dt 0.5 us; "
+      f"pitch dt {dt_pitch} us; floor contact {K_CONTACT:.0e} N/mm; BoltSpring k {K_SPRING} N/mm (assumed).")
+    g = C.guide
+    p(f"Trough: x {g['rear_x']:.2f} to {g['front_x']:.2f}, bottom z {g['bottom_z0']:.4f} + {g['bottom_slope']:.6f} x, R "
+      f"{g['trough_R']:.3f}; wall tops {g['wall_top_min']:.2f} to {g['wall_top_max']:.2f}. BoltSpring hump "
+      f"({C.res.spring_hump_xz_B[0]:.2f}, {C.res.spring_hump_xz_B[1]:.2f}); string plane z {STRING_Z_CAD_SKETCH}.")
+
+    # ---------------------------------------------------------------- 1. string on the wall tops (geometry)
+    p("\n## 1. String on the BoltGuide wall tops, walls as drawn (geometry; walls cut: no contact)")
+    p("travel  z_nock  plugin_z  slope    2sin(th)  support (x, y)        leg to cam")
+    zg_plugin = [q.z_guide_B for q in C.res.string_at_nock]
+    dev = 0.0
+    for i, (tr, w) in enumerate(zip(C.st_tr, C.walls)):
+        zp = zg_plugin[i]
+        if zp is not None and w["support_xy"] is not None:
+            dev = max(dev, abs(w["z_nock"] - zp))
+        if tr in (0.0, 0.1, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0, 7.5, 10.0) or i % 40 == 0 or i == len(C.st_tr) - 1:
+            sx = "-" if w["support_xy"] is None else f"({w['support_xy'][0]:8.2f}, {w['support_xy'][1]:5.2f})"
+            p(f"{tr:7.2f} {w['z_nock']:7.3f} {zp if zp is not None else float('nan'):8.3f} {w['slope']:.5f} {w['n_per_T']:.5f}  "
+              f"{sx:22s} {w['leg_mm']:7.1f}")
+    p(f"largest |z_nock - plugin z_guide| where lifted: {dev:.4f} mm (same geometry, recomputed)")
+    i1 = int(np.argmax(C.n_per_T > 0))
+    p(f"first station with wall contact: travel {C.st_tr[i1]:.2f} mm; 2 sin(theta) over the stroke "
+      f"{C.n_per_T[C.n_per_T > 0].min():.4f} to {C.n_per_T.max():.4f}")
+
+    # ---------------------------------------------------------------- 2. per bolt
+    rows_speed = []
+    rows_pitch = []
+    detail = []
+    for b in C.bolts:
+        m = b.mass_g()
+        body = bolt_body(b)
+        r0 = C.shot(m, rail_mu=0.0)  # frictionless reference
+        rn = C.shot(m)  # BAL-03 as merged (rail mu 0.2 x m g)
+        trT, T = tension_of(r0)
+        s0 = r0.history["s_mm"][0]
+        tr_max = float(C.st_tr[-1])
+        T_of = lambda x, trT=trT, T=T: float(np.interp(x, trT, T))  # noqa: E731
+        n_of = lambda x: float(np.interp(x, C.st_tr, C.n_per_T))  # noqa: E731
+        sh0 = history_from_bal03(r0, m)
+        detail.append(f"\n### {b.id} ({b.material}, {b.length:.1f} mm, {m:.3f} g = {m / GRAIN_G:.1f} gr; CoM {body.xi_g:.1f} "
+                      f"from the rear face, I_g {body.I_g:.0f} g mm^2)")
+        detail.append(f"BAL-03 frictionless: v {r0.v_bolt_mps:.3f} m/s, KE {r0.KE_bolt_J:.3f} J, exit {r0.t_exit_ms:.3f} ms; "
+                      f"as merged (rail mu 0.2 x m g): v {rn.v_bolt_mps:.3f}, KE {rn.KE_bolt_J:.3f}; residual "
+                      f"{r0.energy_residual_J:.2e} J; peak F on the bolt {sh0.F.max():.0f} N")
+        for case in ("drawn", "cut"):
+            zs = C.zs(case)
+            for mu in MUS + ((MU_AL_AL_DRY,) if case == "drawn" else ()):
+                mu_w = min(mu, 0.3)  # string on the wall: the 0.1-0.3 band; the Al-Al value is the bolt's only
+                spring = Spring(C.res.spring_hump_xz_B[0], C.res.spring_hump_xz_B[1], K_SPRING, mu)
+                pr1 = pitch_run(body, sh0, zs, C.x_r0, C.trough, spring, mu, mu_w, k_c=K_CONTACT, dt_us=dt_pitch,
+                                record_every=1)
+                xN, yN = binned(np.array(pr1.hist["travel_mm"]), np.array(pr1.hist["N_floor_N"]) +
+                                np.array(pr1.hist["spring_N"]))
+                wall_on = case == "drawn"
+
+                def drag(s_mm, contact, mu=mu, mu_w=mu_w, xN=xN, yN=yN, wall_on=wall_on, s0=s0):
+                    tr = s0 - s_mm
+                    d = 0.0
+                    if wall_on and 0.0 < tr <= tr_max:
+                        d += mu_w * n_of(tr) * T_of(tr)
+                    if contact:
+                        d += mu * float(np.interp(tr, xN, yN))
+                    return d
+
+                r1 = C.shot(m, drag=drag, rail_mu=0.0)
+                sh1 = history_from_bal03(r1, m, drag_bolt=lambda x, xN=xN, yN=yN, mu=mu: mu * float(np.interp(x, xN, yN)))
+                pr2 = pitch_run(body, sh1, zs, C.x_r0, C.trough, spring, mu, mu_w, k_c=K_CONTACT, dt_us=dt_pitch,
+                                record_every=1)
+                # wall friction work, as applied
+                h = r1.history
+                tt = np.array(h["t_s"]); ss = np.array(h["s_mm"]); vn = np.abs(np.array(h["v_nock_mps"]))
+                trr = s0 - ss
+                wd = np.array([mu_w * n_of(x) * T_of(x) if (wall_on and 0.0 < x <= tr_max) else 0.0 for x in trr])
+                W_wall = float(np.trapezoid(wd * vn, tt)) if hasattr(np, "trapezoid") else float(np.trapz(wd * vn, tt))
+                rows_speed.append((b.id, case, mu, r0.v_bolt_mps, r1.v_bolt_mps, r0.KE_bolt_J, r1.KE_bolt_J, W_wall,
+                                   pr1.W_floor_J, pr2.W_floor_J, r1.energy_residual_J, mu * m * 1e-3 * 9.80665 *
+                                   (r0.s_exit_mm if False else tr_max) * 1e-3))
+                rows_pitch.append((b.id, case, mu, pr2))
+        # spring preload proposal and the no-spring case, mu 0.2
+        for case in ("drawn", "cut"):
+            zs = C.zs(case)
+            pr_ns = pitch_run(body, sh0, zs, C.x_r0, C.trough, None, 0.2, 0.2, k_c=K_CONTACT, dt_us=dt_pitch)
+            pr_n0 = pitch_run(body, sh0, zs, C.x_r0, C.trough, None, 0.2, 0.0, k_c=K_CONTACT, dt_us=dt_pitch)
+            detail.append(f"{case:5s} mu 0.2, no spring: front lift {pr_ns.max_gap_front_mm:.3f}, rear lift "
+                          f"{pr_ns.max_gap_rear_mm:.3f}, pitch at exit {pr_ns.theta_exit_deg:+.3f} deg "
+                          f"({pr_ns.theta_dot_exit_dps:+.0f} deg/s), at guide exit {pr_ns.theta_guide_deg:+.3f}; "
+                          f"string-tang friction 0: front {pr_n0.max_gap_front_mm:.3f}, rear {pr_n0.max_gap_rear_mm:.3f}, "
+                          f"exit {pr_n0.theta_exit_deg:+.3f} deg")
+            # preload: spring lowered so it bears on the tang at rest with P0
+            xh, zh = C.res.spring_hump_xz_B
+            xi_h = xh - C.x_r0
+            top0 = (C.trough.z(xh) + 0.5 * b.od + 0.5 * b.h) if xi_h < b.lt else math.nan
+            pre = []
+            for P0 in PRELOADS:
+                sp = Spring(xh, top0 - P0 / K_SPRING, K_SPRING, 0.2) if P0 > 0 else Spring(xh, zh, K_SPRING, 0.2)
+                pr = pitch_run(body, sh0, zs, C.x_r0, C.trough, sp, 0.2, 0.2, k_c=K_CONTACT, dt_us=dt_pitch)
+                pre.append(f"P0 {P0:4.1f} N: gap max front {pr.max_gap_front_mm:.3f} rear {pr.max_gap_rear_mm:.3f}, first "
+                           f"lift at {pr.lift_travel_mm if pr.lift_travel_mm is not None else float('nan'):.2f} mm, spring "
+                           f"peak {pr.spring_peak_N:.1f} N, floor friction {pr.W_floor_J * 1e3:.1f} mJ")
+            detail.append(f"{case:5s} spring lowered onto the tang (hump x {xh:.2f}, tang top at rest {top0:.3f}; drawn "
+                          f"{zh:.3f}), k {K_SPRING} N/mm, mu 0.2:")
+            detail.extend("    " + s for s in pre)
+
+    p("\n## 2. Bolt speed with the friction (BAL-03 rerun with the drag on the nock; second pass of the coupling)")
+    p("bolt  walls  mu   v_frictionless  v      dv     KE0     KE     dKE    W_wall  W_floor(1st/2nd pass)  "
+      "residual   (m g mu over the stroke)")
+    for (bid, case, mu, v0, v1, k0, k1, ww, wf1, wf2, res, mg) in rows_speed:
+        p(f"{bid}  {case:5s} {mu:.1f}  {v0:7.3f}       {v1:7.3f} {v1 - v0:+.3f}  {k0:6.3f}  {k1:6.3f} {k1 - k0:+.3f}  "
+          f"{ww:6.3f}  {wf1:6.3f} / {wf2:6.3f}         {res:+.1e}   ({mg:.4f})")
+
+    p("\n## 3. Bolt on the trough (pitch model, second pass); BoltSpring as drawn (k assumed); string-tang friction = mu "
+      "(1.0 row: string 0.3)")
+    p("bolt  walls  mu   lift front  lift rear  first lift at  theta exit (rate)     theta guide exit  rear z at guide exit  "
+      "N_floor peak  M up / down max   face margin  spring  moment sign (travel ranges)")
+    for bid, case, mu, pr in rows_pitch:
+        runs = "; ".join(f"{a:.1f}-{b_:.1f} {s}" for a, b_, s in pr.sign_runs[:6]) + (" ..." if len(pr.sign_runs) > 6 else "")
+        lt = f"{pr.lift_travel_mm:.2f}" if pr.lift_travel_mm is not None else "none"
+        p(f"{bid}  {case:5s} {mu:.1f}  {pr.max_gap_front_mm:9.3f}  {pr.max_gap_rear_mm:9.3f}  {lt:>12s}  "
+          f"{pr.theta_exit_deg:+7.3f} ({pr.theta_dot_exit_dps:+6.0f}/s)  {pr.theta_guide_deg:+7.3f}  {pr.z_rear_guide_mm:+8.3f}  "
+          f"{pr.N_floor_peak_N:9.1f}  {pr.M_nose_up_max_Nmm:5.0f} / {pr.M_nose_down_max_Nmm:5.0f}  {pr.face_margin_min_mm:8.3f}  "
+          f"{pr.spring_peak_N:5.1f}  {runs}")
+    L.extend(detail)
+
+    # ---------------------------------------------------------------- 4. flex over masses, materials, diameters
+    p("\n## 4. Flex and stability under the launch force (beam model; pinned at the nock and the shaft front end)")
+    p("F: BAL-03 peak on the bolt for that mass (frictionless), and the 600 N design load. e: largest string offset "
+      "from the axis over the stroke (walls as drawn / cut), Ø-adjusted.")
+    p("bolt / material / OD   L      mass gr  EI shaft   spine150  f1 Hz   F N   lam pitch  lam yaw  tang MPa drawn/cut  "
+      "shaft MPa  yield  | at 600 N: lam pitch, yaw, tang drawn")
+    peakF = {}
+    for b in C.bolts:
+        sh = history_from_bal03(C.shot(b.mass_g(), rail_mu=0.0), b.mass_g())
+        peakF[round(b.mass_g() / GRAIN_G)] = sh.F.max()
+        i_pk = int(np.argmax(sh.F)); F10, F90 = 0.1 * sh.F[i_pk], 0.9 * sh.F[i_pk]
+        t10 = sh.t[np.argmax(sh.F >= F10)]; t90 = sh.t[np.argmax(sh.F >= F90)]
+        f1 = flex(bolt_body(b), sh.F[i_pk], 0.0)["f1_Hz"]
+        p(f"  {b.id}: rise of the first force peak 10-90 % {1e6 * (t90 - t10):.0f} us; first bending period {1e6 / f1:.0f} us "
+          f"(f1 {f1:.0f} Hz): ratio {(t90 - t10) * f1:.2f} periods")
+    off_d = np.max(np.abs(C.zs_drawn - C.st_axis)); off_c = np.max(np.abs(C.zs_cut - C.st_axis))
+    mats = C.doc["materials"]
+    base = C.bolts[0]
+    for target in (154.0, 250.0, 400.0):
+        F = peakF.get(round(target), max(peakF.values()))
+        for mat in ("7075-T6", "Ti-6Al-4V", "carbon steel"):
+            for od in (5.0, 6.0):
+                mm_ = mats[mat]
+                b = replace(base, id=f"{int(target)}", material=mat, rho=mm_["density_g_cm3"], E_GPa=mm_["E_GPa"],
+                            yield_MPa=mm_["yield_MPa"], od=od)
+                b = replace(b, length=length_for_mass(b, target * GRAIN_G))
+                if b.shaft_len < 20.0:
+                    p(f"  {int(target)} gr {mat:12s} Ø{od:g}: shaft under 20 mm, not a bolt"); continue
+                body = bolt_body(b)
+                ed = abs(off_d - 0.5 * (od - 5.0)) if od > 5 else off_d
+                ec = off_c + 0.5 * (od - 5.0)
+                fd = flex(body, F, ed); fc = flex(body, F, ec); f6 = flex(body, 600.0, ed)
+                p(f"  {int(target)} gr {mat:12s} Ø{od:g}  {b.length:6.1f}  {body.mass_g / GRAIN_G:6.1f}  {fd['EI_shaft_Nmm2']:9.3g}  "
+                  f"{fd['spine_150_mm']:6.3f}  {fd['f1_Hz']:6.0f}  {F:4.0f}  {fd['lambda_pitch']:7.2f}  {fd['lambda_yaw']:7.2f}  "
+                  f"{fd['tang_stress_MPa']:6.0f} / {fc['tang_stress_MPa']:4.0f}  {fd['shaft_root_stress_MPa']:6.0f}  "
+                  f"{b.yield_MPa:4.0f}  | {f6['lambda_pitch']:5.2f} {f6['lambda_yaw']:5.2f} {f6['tang_stress_MPa']:5.0f}")
+    p(f"  e drawn {off_d:.3f} (Ø5), e cut {off_c:.3f} (Ø5). spine150: mid-span deflection (mm) under 8.63 N (880 gf) on a 150 mm "
+      "span (a short-bolt version of the ASTM F2031 load; convention of this study).")
+
+    # ---------------------------------------------------------------- 5. walls kept: lead-in ramp at the rear step
+    p("\n## 5. Walls kept: the square rear step (x %.2f) and a lead-in ramp" % C.trough.x_rear)
+    early = [(tr, w) for tr, w in zip(C.st_tr, C.walls) if 0.0 < tr <= 5.0 + 1e-9]
+    for tr, w in early:
+        sx = "-" if w["support_xy"] is None else f"({w['support_xy'][0]:.2f}, {w['support_xy'][1]:.2f})"
+        p(f"  travel {tr:5.2f}: string centre {w['z_nock']:.3f} (underside {w['z_nock'] - STRING_R:.3f}); bears at {sx}; "
+          f"2 sin(theta) {w['n_per_T']:.4f}")
+    # step height seen by the string at the latch
+    from px2_twin.sims.bolt.design import _part_B, _section_x  # noqa: E402
+    tri = _part_B(C.exp, "/BoltGuide-1")
+    tops = []
+    for x in (C.trough.x_rear + 0.05, C.trough.x_rear + 0.25, C.trough.x_rear + 1.0):
+        q = _section_x(tri, x)
+        sel = np.abs(q[:, 0]) > 3.0
+        tops.append((x, float(q[sel, 1].max())))
+    z_under_latch = C.zs_drawn[0] - STRING_R
+    z_under_free = STRING_Z_CAD_SKETCH - STRING_R
+    for x, zt in tops:
+        p(f"  wall top at x {x:.2f}: z {zt:.3f}; above the string underside by {zt - z_under_latch:.3f} (latch) / "
+          f"{zt - z_under_free:.3f} (string plane)")
+    h = max(zt for _, zt in tops) - (z_under_latch - 0.1)
+    T_early = {}
+    for b in C.bolts:
+        trT, T = tension_of(C.shot(b.mass_g(), rail_mu=0.0))
+        T_early[b.id] = float(np.max(T[(trT > 0.0) & (trT <= 5.0)]))
+    nmax = max(w["n_per_T"] for _, w in early) if early else 0.0
+    p(f"  ramp height to cover: {h:.3f} mm (highest wall top near the step to 0.1 below the string underside at the latch)")
+    p("  phi deg  ramp length  drag while climbing at mu 0.2 (N, both walls; B154 / B250 / B400: string tension peak in the "
+      "first 5 mm x 2 sin(theta) x tan(phi + atan mu))")
+    for phi in (15.0, 20.0, 30.0, 45.0, 90.0):
+        Lr = h / math.tan(math.radians(phi)) if phi < 90 else 0.0
+        fac = math.tan(math.radians(phi) + math.atan(0.2)) if phi + math.degrees(math.atan(0.2)) < 90 else math.inf
+        dr = " / ".join(f"{T_early[b.id] * nmax * fac:6.1f}" for b in C.bolts)
+        p(f"  {phi:5.0f}   {Lr:6.2f}       {dr}")
+
+    # ---------------------------------------------------------------- 6. spring to string window (BAL-08 plugin)
+    p("\n## 6. BoltSpring-to-string window (bolt plugin, BAL-08)")
+    ssd, ssc = C.res.spring_string_clearance_mm
+    p(f"  spring hump to the bolt top (Ø5 tang) at the latch: {C.res.spring_gap_mm:.3f} mm. Spring underside to the cord top "
+      f"as the string passes: walls as drawn {ssd:.3f}, walls cut {ssc:.3f}.")
+    p(f"  walls cut below z 23.4 (proposal, |y| >= 1.9): string underside at the latch {z_under_latch:.3f} (clear "
+      f"{z_under_latch - 23.4:.3f}), after release {z_under_free:.3f} (clear {z_under_free - 23.4:.3f}); Ø5 shaft bottom at the "
+      f"rear of the trough {C.trough.z(C.trough.x_rear):.3f}, so the trough holds it {23.4 - C.trough.z(C.trough.x_rear):.3f} "
+      f"to {23.4 - C.trough.z(C.trough.x_front):.3f} deep (rear / front, the floor rises forward).")
+    p(f"\nrun time {time.time() - t_start:.0f} s (setup {C.t_setup:.0f}, family {C.t_family:.0f})")
+    text = "\n".join(L) + "\n"
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    print(text)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
