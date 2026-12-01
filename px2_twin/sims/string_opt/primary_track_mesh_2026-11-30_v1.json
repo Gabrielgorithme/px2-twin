@@ -1,0 +1,29 @@
+{
+ "source": "data/cad_exports/2026-11-30_v1/meshes/LeftCam__Default.stl, section at z_B 25.51 (cam z 2.231)",
+ "provenance": "assumed: read from a display tessellation, not from the sketch (CAD-11 reads the sketch)",
+ "r6_center": [
+  -26.561,
+  7.372
+ ],
+ "r6_bottom_mm": 4.5,
+ "r6_end_deg": 131.8248829625534,
+ "flat_from": [
+  -29.567449478156135,
+  10.731593241202006
+ ],
+ "flat_to": [
+  -12.47597870754875,
+  26.17738812766115
+ ],
+ "flat_len_mm": 23.03673051405286,
+ "flat_dir_deg": 42.10455070815202,
+ "r6_tangent_dir_at_end_deg": 41.8248829625534,
+ "corner_center": [
+  -8.11759461571478,
+  21.328779365906883
+ ],
+ "corner_bottom_r_mm": 6.5103106311098875,
+ "corner_fit_points": 46,
+ "corner_fit_residual_mm": 0.011573029996365669,
+ "corner_sweep_deg": 153.88495349278395
+}

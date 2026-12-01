@@ -1,8 +1,8 @@
 {
  "task": "VIS-01",
  "state": "doing",
- "audits": 0,
- "attempts": 1,
+ "audits": 1,
+ "attempts": 0,
  "history": [
   {
    "t": "2026-11-30T21:06:48+01:00",
@@ -45,10 +45,40 @@
    "to": "doing",
    "by": "VIS",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T04:15:36+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "VIS",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T04:59:00+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T06:20:26+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W2",
+   "note": "audit #1: rework, see ops/audits/VIS-01.1.md"
+  },
+  {
+   "t": "2026-12-01T06:23:19+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "VIS",
+   "note": ""
   }
  ],
  "branch": "task/VIS-01",
  "by": "VIS",
- "time": "2026-12-01T03:34:04+01:00",
- "note": ""
+ "time": "2026-12-01T06:23:19+01:00",
+ "note": "",
+ "commit": "c33ac743624d8ac97303f2e68517026cc4c50b6a",
+ "auditor": "AUD-W2"
 }

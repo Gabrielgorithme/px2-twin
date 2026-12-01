@@ -469,6 +469,41 @@ def generate(params: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def contact_features(params: dict[str, Any]) -> dict[str, Any]:
+    """True (unfaceted) features of the sear-trigger contact, for the exact contact in the pull statics (TRIG-01).
+
+    The exported outlines turn arcs into facets (QS, SIMPLIFY_MM); the contact normal of a faceted dowel on a
+    faceted edge break jumps by several degrees. These are the same features the outlines are built from:
+      dowel  : the sear tail dowel, a circle (centre relative to the sear pivot, B axes)
+      blade  : the trigger blade insert on its contact side, as a chain of true lines and arcs (relative to the
+               trigger pivot, B axes): ground face, release-edge break (edge_break_mm), spine.
+    As-built deviations (tol_tail_dowel_B, tol_st_face_mm, edge_break_mm) are included, as in _sear / _trigger.
+    """
+    p = {**DEFAULTS, **(params or {})}
+    L = derive(p)
+    S, T, C, d = L["S"], L["T"], L["C_st"], L["d_t"]
+    t_face = np.array([-d[1], d[0]])
+    if t_face[1] < 0:
+        t_face = -t_face
+    eb = float(p["edge_break_mm"])
+    shift = -d * p["tol_st_face_mm"]
+    a = C - t_face * p["st_blade_len_below_mm"] + shift
+    b = C + t_face * (p["st_engagement_mm"] + eb) + shift
+    face0, face1 = a + t_face * eb, b - t_face * eb          # flat land between the two edge breaks
+    arc_c = b - t_face * eb + d * eb
+    spine0, spine1 = b + d * eb, b + d * (p["blade_t_mm"] - eb)
+    rel = lambda q, o: [float(q[0] - o[0]), float(q[1] - o[1])]
+    dowel_c = L["P_t"] + np.asarray(p["tol_tail_dowel_B"], float)
+    return {"sear_trigger": {
+        "dowel": {"c_rel_sear_B": rel(dowel_c, S), "r": float(_rt(p))},
+        "blade": {"chain_rel_trigger_B": [
+            {"type": "line", "name": "face", "p0": rel(face0, T), "p1": rel(face1, T)},
+            {"type": "arc", "name": "release_edge_break", "c": rel(arc_c, T), "r": eb, "p0": rel(face1, T), "p1": rel(spine0, T)},
+            {"type": "line", "name": "spine", "p0": rel(spine0, T), "p1": rel(spine1, T)},
+        ]},
+    }}
+
+
 def describe(params: dict[str, Any]) -> dict[str, Any]:
     """Derived layout points and feature list (for docs / handoff), not used by the sim."""
     from px2_twin.core.cad_import import load_snapshot
