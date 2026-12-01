@@ -132,6 +132,9 @@ class ShotEnergySim(SimModule):
             waiting_for=WAITING,
         )
         r154 = rows[0]
+        range_note = (f"as-built range {rng[0]:.2f} to {rng[1]:.2f} J, {NORTH_STAR_ASSUMED_EFFICIENCY * rng[0]:.2f} to "
+                      f"{NORTH_STAR_ASSUMED_EFFICIENCY * rng[1]:.2f} J at 65 %" if cases else
+                      "draw_force path of this preset; the frozen build's as-built range is not applied")
         at_assumed = NORTH_STAR_ASSUMED_EFFICIENCY * e_shot
         checks = [
             # One check, and it can fail: it does not use this model's efficiency (an upper estimate proves
@@ -147,8 +150,7 @@ class ShotEnergySim(SimModule):
                 margin=round(at_assumed - FLOOR_J, 2),
                 status="PASS" if at_assumed > FLOOR_J else "WARN",
                 validation_level="assumed",
-                note=f"energy for the shot {e_shot:.2f} J (simulated, E assumed; as-built range {rng[0]:.2f} to {rng[1]:.2f} J, "
-                f"{NORTH_STAR_ASSUMED_EFFICIENCY * rng[0]:.2f} to {NORTH_STAR_ASSUMED_EFFICIENCY * rng[1]:.2f} J at 65 %) x 0.65 (assumed, North Star section 3); "
+                note=f"energy for the shot {e_shot:.2f} J (simulated, E assumed; {range_note}) x 0.65 (assumed, North Star section 3); "
                 f"the floor needs {needed * 100:.0f} % efficiency. This model gives {r154['KE_bolt_J']:.1f} J at "
                 f"{r154['bolt_gr']:.0f} gr, an upper estimate (no limb modes, hysteresis or friction), not used for the status. "
                 "WARN, not FAIL: a target, not a rule.",

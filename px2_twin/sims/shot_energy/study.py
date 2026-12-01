@@ -219,7 +219,8 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
     print("| EA kN | zeta | " + " | ".join(f"{bolts_gr[i]:.0f} gr" for i in i3) + " | reference energy drift mJ (max) |")
     print("|---" * (len(i3) + 3) + "|")
     ref_rows = []
-    cases = [(ea, ZETA_NOMINAL) for ea in EA_TABLE_N] + [(5000e3, ZETA_NOMINAL), (EA_NOMINAL_N, 0.2), (EA_NOMINAL_N, 0.0)]
+    cases = [(ea, ZETA_NOMINAL) for ea in EA_TABLE_N] + [(5000e3, ZETA_NOMINAL), (EA_NOMINAL_N, 0.2), (EA_NOMINAL_N, 0.0),
+                                                         (EA_BAND_N[0], CLOSURE_ZETA_MIN), (EA_NOMINAL_N, CLOSURE_ZETA_MIN)]
     for ea, z in cases:
         cells, drift = [], 0.0
         for i in i3:

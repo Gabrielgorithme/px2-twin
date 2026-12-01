@@ -69,6 +69,8 @@ string spring per half at EA 300 kN: 623 N/mm (length 481.9 mm); bow mass on the
 | 5000 | 0.05 | 0.949 / 0.952 / -0.3 | 0.969 / 0.971 / -0.2 | 0.981 / 0.982 / -0.1 | 0.2 |
 | 300 | 0.2 | 0.854 / 0.874 / -2.1 | 0.928 / 0.935 / -0.6 | 0.964 / 0.966 / -0.2 | 2.2 |
 | 300 | 0.0 | out (0.18) / 0.843 | out (0.06) / 0.933 | out (0.01) / 0.981 | 7.6 |
+| 150 | 0.02 | out (0.22) / 0.836 | 0.876 / 0.875 / +0.1 | 0.946 / 0.959 / -1.4 | 6.5 |
+| 300 | 0.02 | 0.844 / 0.876 / -3.3 | 0.928 / 0.929 / -0.1 | 0.965 / 0.970 / -0.5 | 5.1 |
   reference at nominal (EA 300 kN, zeta 0.05), what the bow holds when the bolt leaves:
     154 gr: reference v 58.32 m/s, KE bow 0.04 J, stretch + limb energy above brace 1.57 J, damping 0.15 J, peak Tp before exit 1019 N, peak to the end of the run 1054 N; closure v 57.48 m/s, peak Tp 1147 N
     250 gr: reference v 47.44 m/s, KE bow 0.00 J, stretch + limb energy above brace 0.65 J, damping 0.11 J, peak Tp before exit 653 N, peak to the end of the run 654 N; closure v 47.27 m/s, peak Tp 704 N

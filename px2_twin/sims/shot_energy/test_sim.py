@@ -273,6 +273,7 @@ def test_sim_plugin_takes_the_latched_position_as_an_input(frozen):
     assert res2.E_shot_J == pytest.approx(18.956, abs=0.002)
     assert res2.rows[0].KE_bolt_J < res.rows[0].KE_bolt_J
     assert res2.energy_cases == [] and "not applied" in res2.E_shot_basis
+    assert "not applied" in SIM.run(design, cad, {"draw_force": out, "latch_contact": _latch(-182.058)})[1][0].note
     # without latch_contact (direct callers only) the source says it is a fallback
     res3, _ = SIM.run(design, cad, {"draw_force": out})
     assert res3.latched_string_x_B == LATCHED_X_CORE04 and "fallback" in res3.latched_source

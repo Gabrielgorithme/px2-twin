@@ -22,9 +22,9 @@ m(s) = bow mass referred to the nock (BAL-01 ``virtual_mass``, both sides), m_b 
    (docs/ballistics/shot_energy.md section 3).
    Limits: EA -> infinity gives the rigid bound; a massless bow gives L = D = 0 and 100 %.
 4. Domain of the closure (audit BAL-02.2, finding 1). Being first order, the closure is only good while
-   the bow keeps a small part of E. Scanned against the reference over EA 75-1200 kN, zeta 0 / 0.05 / 0.2
-   and 77-400 gr (docs/ballistics/shot_energy.md section 3): with zeta >= 0.05 and L + D <= 0.15 E it is
-   0 to 3.7 points of efficiency below the reference (bolt speed 0 to 2.2 % low); past that the error
+   the bow keeps a small part of E. Scanned against the reference over EA 75-1200 kN, zeta 0 / 0.02 / 0.03 / 0.05 / 0.2
+   and 77-400 gr (docs/ballistics/shot_energy.md section 3): with zeta >= 0.02 and L + D <= 0.15 E it is
+   between 3.7 points of efficiency below and 0.2 above the reference (bolt speed 2.2 % low to 0.1 % high); past that the error
    grows to tens of points and, for a light enough bolt, L + D exceeds E (2.2 E at 1e-4 g). Undamped
    (zeta 0) it is erratic, -8.5 to +19 points, because the ringing is not settled at brace.
    Outside the domain, and at zero bolt mass, ``launch`` returns the direct solution of the same
