@@ -56,7 +56,7 @@ def main(preset: str = "frozen_2026_11_29") -> str:
     nut = read_nut()
     exp = latest_cad_export()
     guide = read_guide(exp)
-    spring = read_spring(exp)
+    spring = read_spring(exp, x_from=res.nock.rear_face_x_B)
     n = res.nock
     x_r = n.rear_face_x_B
     x_l = x_r - STRING_R
@@ -105,6 +105,16 @@ def main(preset: str = "frozen_2026_11_29") -> str:
         print(f"    EA {ea / 1e3:4.0f} kN: " + "; ".join(cells))
     rig = [launch(path, r.mass_g, s_l, ea_n=None, e_shot_j=e) for r in res.rows]
     print("    rigid-string bound (not a result): " + "; ".join(f"{r.id} {d['efficiency']:.3f}" for r, d in zip(res.rows, rig)))
+    if res.E_shot_strain_pct is not None:
+        sb, sm = res.E_shot_strain_pct
+        print(f"  energy case strain: {sb:.3f} % bending, {sm:.3f} % with membrane (STR-11); Gabriel's cap is 0.77 %. The 0.77 % "
+              "build is not simulated (STR-13 / STR-03). Rough energies at 0.77 %, ASSUMED, not simulated, times each bolt's "
+              "simulated efficiency above (efficiency taken as carried over):")
+        for lab, ej in ((f"this build scaled by strain squared, {e:.3f} x (0.77/{sb:.3f})^2", e * (0.77 / sb) ** 2),
+                        ("interview, 25 mm unripped, low", 15.0), ("interview, 25 mm unripped, high", 18.0),
+                        ("interview, 30 mm, low", 18.0), ("interview, 30 mm, high", 21.0)):
+            print(f"    {lab:58s} {ej:6.2f} J stored -> at the bolt " +
+                  " / ".join(f"{r.id} {ej * r.efficiency:5.2f} J" for r in res.rows))
     print("  steps between the bolts (same method on both sides): " + "; ".join(
         f"{a.id}->{b.id} {b.KE_bolt_J - a.KE_bolt_J:+.2f} J, string peak {(b.T_peak_N or 0) - (a.T_peak_N or 0):+.0f} N/half"
         for a, b in zip(res.rows, res.rows[1:])))
@@ -143,26 +153,54 @@ def main(preset: str = "frozen_2026_11_29") -> str:
     print()
 
     lt = doc["tang"]["length_mm"]
-    print(f"## 6. Shaft diameter (tang 2.5 x 4 x {lt:g} centred on the axis, full-round end)")
-    print("  OD   axis z@nock  string below axis  spring gap  string-shaft build  CAD pose  floor clr  7075/Ti/steel g per 100 mm  "
-          "Euler 7075 L 180")
+    san = res.string_at_nock
+    print("## 6. Where the string bears on the nock, latch to brace (audit #1 F1; frame B z, Ø5 axis)")
+    print("  The nock's rear face is flat in z: the string sits at its free z (latch_contact 24.93 at the latch, the CAD "
+          "string plane 25.39 after release) unless the BoltGuide wall tops lift it. z_guide: lowest cord-centre z that "
+          "clears the guide (CAD-01 mesh) along the wrap and the first 30 mm of the string.")
+    print("  stroke mm  string x   axis z   z_guide   string z (walls drawn)  - axis   | walls cut: string z  - axis   binds at (x, y)")
+    for q in san:
+        if q.stroke_mm in (0.0,) or any(abs(q.stroke_mm - d) < 1e-6 for d in (0.1, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.5, 10.0))                 or q is san[-1] or (q.stroke_mm > 10 and abs((q.stroke_mm % 20.0)) < 0.6):
+            zg = f"{q.z_guide_B:7.3f}" if q.z_guide_B is not None else "   none"
+            b = f"({q.binds_at_xy_B[0]:.2f}, {q.binds_at_xy_B[1]:.2f})" if q.binds_at_xy_B else ""
+            print(f"  {q.stroke_mm:8.2f}  {q.string_x_B:8.2f}  {q.axis_z_B:7.3f}  {zg}   {q.z_band_B[0]:6.3f}..{q.z_band_B[1]:6.3f}  "
+                  f"{q.z_band_B[0] - q.axis_z_B:+5.2f}..{q.z_band_B[1] - q.axis_z_B:+5.2f}  |  {q.z_band_walls_cut_B[0]:6.3f}..{q.z_band_walls_cut_B[1]:6.3f}  "
+                  f"{q.z_band_walls_cut_B[0] - q.axis_z_B:+5.2f}..{q.z_band_walls_cut_B[1] - q.axis_z_B:+5.2f}   {b}")
+    print(f"  lift-off at {n.string_lift_off_stroke_mm} mm, crosses the Ø5 axis at {n.string_crosses_axis_stroke_mm} mm; "
+          f"{len(san)} stations. String on the tang (check): margin {n.string_z_margin_mm:.3f} latch to brace, "
+          f"{n.string_z_margin_latch_mm:.3f} at the latch")
+    print()
+
+    print(f"## 7. Shaft diameter (tang 2.5 x 4 x {lt:g} centred on the axis, full-round end)")
+    print("  string - axis: + above (nose-down), - below (nose-up). Phases: at the latch (peak force); over the guide from "
+          "7.5 mm to brace, walls as drawn; latch to brace, walls cut. Spring: hump underside minus the bolt top under it")
+    print("  OD   axis z@nock  latch          guide 7.5..brace  walls cut       spring gap 4-tall / full  string-shaft build / CAD pose  "
+          "floor clr  7075/Ti/steel g per 100 mm  Euler 7075 L 180")
+    hx, hz = res.spring_hump_xz_B
     for od in (4.0, 5.0, 6.0, 7.0):
+        dz = 0.5 * (od - 5.0)  # the axis moves with OD; the string's z does not
         za = guide["bottom_z0"] + guide["bottom_slope"] * x_r + 0.5 * od
-        lo, hi = za - n.string_z_band_B[1], za - n.string_z_band_B[0]
-        top = max(guide["bottom_z0"] + guide["bottom_slope"] * xn + 0.5 * od + (2.0 if xn < x_r + lt else 0.5 * od)
-                  for xn in spring["nose_x"])
+        lat = (n.string_z_band_B[0] - za, n.string_z_band_B[1] - za)
+        gp = [q for q in san if q.stroke_mm >= 7.5 - 1e-9]
+        gd = (min(q.z_band_B[0] - q.axis_z_B for q in gp) - dz, max(q.z_band_B[1] - q.axis_z_B for q in gp) - dz)
+        wc = (min(q.z_band_walls_cut_B[0] - q.axis_z_B for q in san) - dz, max(q.z_band_walls_cut_B[1] - q.axis_z_B for q in san) - dz)
+        zah = guide["bottom_z0"] + guide["bottom_slope"] * hx + 0.5 * od
+        on_tang = hx < x_r + lt
+        g4 = hz - (zah + (2.0 if on_tang else 0.5 * od))
+        gf = hz - (zah + 0.5 * od)
         cb = string_shaft_clearance(x_r, 1.25, lt, od, T)
         cc = string_shaft_clearance(x_r, 1.25, lt, od, T_cad)
         fl = (za - 2.0) - floor_z_at(nut, 1.25)
         per = [0.25 * math.pi * od ** 2 * 100 * rho * 1e-3 for rho in (2.81, 4.43, 7.85)]
-        print(f"  {od:3.0f}  {za:9.2f}    {lo:5.2f} .. {hi:5.2f}     {spring['nose_bottom_z'] - top:6.2f}"
-              f"      {cb:6.2f}          {cc:6.2f}   {fl:6.2f}     {per[0]:5.2f} / {per[1]:5.2f} / {per[2]:5.2f}"
-              f"        {euler_pinned(71.7, od, 180.0):6.0f}")
-    print("  (spring gap: BoltSpring nose bottom minus the bolt top under the nose; with this tang the nose is over the "
-          "tang, whose top is the axis + 2.0)")
+        print(f"  {od:3.0f}  {za:9.2f}    {lat[0]:+5.2f}..{lat[1]:+5.2f}   {gd[0]:+5.2f}..{gd[1]:+5.2f}     {wc[0]:+5.2f}..{wc[1]:+5.2f}"
+              f"     {g4:+6.2f} / {gf:+6.2f}           {cb:6.2f} / {cc:6.2f}            {fl:6.2f}     "
+              f"{per[0]:5.2f} / {per[1]:5.2f} / {per[2]:5.2f}        {euler_pinned(71.7, od, 180.0):6.0f}")
+    print(f"  spring hump at x {hx:.2f}, underside z {hz:.3f} (lead-in lip {res.spring_lip_bottom_z_B:.2f}, not the contact). "
+          f"The string passes {res.spring_string_clearance_mm[0]:.2f} mm under the spring as the nock goes by, walls as drawn "
+          f"({res.spring_string_clearance_mm[1]:.2f} with the walls cut).")
     print()
 
-    print("## 7. Material alternatives at each mass (Ø5, same tang and point)")
+    print("## 8. Material alternatives at each mass (Ø5, same tang and point)")
     tang = doc["tang"]
     for lab, rho, E, rest in (
         ("154 gr, 7075 solid (chosen)", 2.81, 71.7, None),
@@ -200,7 +238,7 @@ def main(preset: str = "frozen_2026_11_29") -> str:
             print(f"  {lab:80s} L {L:6.1f}  needs {dm:.2f} g more: a steel nose {l_steel:.0f} mm long in place of "
                   f"aluminium (FOC rises), or a 7.85 g/cm3 insert; Euler {euler_pinned(71.7, 5.0, L - lt):5.0f} N")
     print()
-    print("## 8. Findings")
+    print("## 9. Findings")
     for fnd in res.findings:
         print(f"  - {fnd}")
     for note in res.notes:

@@ -15,6 +15,22 @@ class Interface(BaseModel):
     source: str
 
 
+class StringAtNock(BaseModel):
+    """Where the string bears on the nock's rear face, at one point of the stroke (BAL-08 audit #1 F1).
+
+    The face is flat in z, so the string's z there is its free z (latch_contact at the latch, the CAD string
+    plane after release) unless the BoltGuide wall tops lift it: then it is the lowest cord-centre z that clears
+    the guide along the string's path near the nock."""
+
+    stroke_mm: float  # nock travel from the latch
+    string_x_B: float
+    axis_z_B: float  # bolt axis at the nock (trough bottom + OD/2 at the nock's x)
+    z_guide_B: float | None  # lowest string centre z that clears the guide as drawn; None: no guide under the string
+    z_band_B: tuple[float, float]  # string centre z at the nock, guide as drawn: free band lifted to z_guide
+    z_band_walls_cut_B: tuple[float, float]  # the same with the walls cut below the string (CAD-1796133406)
+    binds_at_xy_B: tuple[float, float] | None  # where on its plan path the string bears on the guide
+
+
 class NockDesign(BaseModel):
     """The flat-tang nock, common to the three bolts. All dimensions assumed (BAL-08 design)."""
 
@@ -37,8 +53,15 @@ class NockDesign(BaseModel):
     fit: str
     floor_clearance_mm: float  # tang bottom corner over the R 1.5 groove floor
     string_z_band_B: tuple[float, float]  # string centre z at the latch: latch_contact, CAD sketch
-    string_z_margin_mm: float  # smallest distance from a string-contact z to a tang edge (after the edge break)
-    string_offset_below_axis_mm: tuple[float, float]  # bolt axis minus string centre z at the nock
+    string_z_margin_mm: float  # smallest distance from a string-contact z to a tang edge (after the edge break), latch to brace, guide as drawn
+    string_z_margin_latch_mm: float  # the same at the latch only
+    string_offset_below_axis_mm: tuple[float, float]  # bolt axis minus string centre z at the nock, AT THE LATCH (+: string below, nose-up)
+    string_lift_off_stroke_mm: float | None  # stroke at which the guide walls first lift the string above its free band
+    string_crosses_axis_stroke_mm: float | None  # stroke from which the string bears above the bolt axis (walls as drawn)
+    string_above_axis_over_guide_mm: tuple[float, float]  # string centre minus bolt axis, from lift-off to brace, walls as drawn (+: above, nose-down)
+    string_above_axis_walls_cut_mm: tuple[float, float]  # the same, latch to brace, walls cut below the string
+    lateral_play_mm: float  # trough radius minus shaft radius: the bolt's free sideways travel in the trough
+    cant_groove_contact_deg: tuple[float, float, float]  # roll angle at which the tang meets a groove wall: nominal, bands, bands + position
 
 
 class BoltRow(BaseModel):
@@ -75,7 +98,7 @@ class BoltRow(BaseModel):
     tang_buckling_N: float  # fixed-free, about the thin direction
     yield_MPa: float
     string_shaft_clearance_mm: float  # plan, at the latch (the smallest over the stroke)
-    spring_gap_mm: float  # BoltSpring nose bottom minus the bolt top under it (> 0: no contact)
+    spring_gap_mm: float  # BoltSpring underside minus the bolt top, lowest over the bolt's length (> 0: no contact)
 
 
 class BoltOutput(BaseModel):
@@ -88,6 +111,12 @@ class BoltOutput(BaseModel):
     F_design_N: float
     string_clearance_stroke_min_mm: float
     string_clearance_cad_pose_mm: float  # on the CAD's drawn Load pose (string 20 mm shorter than the build)
-    guide_over_string_mm: tuple[float, float]  # how far the BoltGuide walls reach above the string's underside
+    guide_over_string_mm: tuple[float, float]  # how far the BoltGuide walls reach above the free string's underside
+    string_at_nock: list[StringAtNock]  # latch to brace
+    spring_hump_xz_B: tuple[float, float]  # lowest point of the BoltSpring underside over the bolt
+    spring_lip_bottom_z_B: float  # the upturned lead-in lip (the first version's read, for reference)
+    spring_gap_mm: float  # hump minus the bolt top under it, at the latch (> 0: no contact)
+    spring_string_clearance_mm: tuple[float, float]  # spring underside minus the cord top as the string passes: walls as drawn, walls cut
+    E_shot_strain_pct: tuple[float, float] | None  # limb strain of the energy case: bending, with membrane (None: not the STR-11 case)
     findings: list[str]
     notes: list[str]

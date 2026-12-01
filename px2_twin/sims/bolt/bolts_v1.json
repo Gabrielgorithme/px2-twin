@@ -4,7 +4,7 @@
   "shaft": {
     "od_mm": 5.0,
     "provenance": "assumed",
-    "source": "BAL-08. Puts the bolt axis 0.13 to 0.59 mm above the string at the nock (string z 24.93 latch_contact .. 25.39 CAD sketch; trough bottom 23.06): the smallest stock diameter whose axis is not below the string. Docs/ballistics/bolt.md section 3 compares 5, 6 and 7 mm."
+    "source": "BAL-08 (rework after audit #1 F1). The diameter sets the string's offset from the bolt axis at the nock, and so the pitching moment. At the latch, where the force peaks (BAL-03: 298 to 524 N), the string is 0.11 to 0.57 mm below a Ø5 axis (z 24.93 latch_contact .. 25.39 CAD plane; axis 25.50): the smallest offset of any buildable size (Ø6 0.61-1.07, Ø7 1.11-1.57; Ø4 puts the tang in the groove floor and buckles at 274 N). From about 1.5 mm into the stroke the BoltGuide walls as drawn lift the string 0.82 mm above the Ø5 axis (Ø7: 0.18 below), at the mean force (117-129 N): peak moment Ø5 about 300 N mm at the snap against 820 for Ø7. With the walls cut below the string (CAD-1796133406) it stays 0.11 to 0.55 below the Ø5 axis throughout. Docs/ballistics/bolt.md section 3 compares 4 to 7 mm."
   },
   "tang": {
     "thickness_mm": 2.5,

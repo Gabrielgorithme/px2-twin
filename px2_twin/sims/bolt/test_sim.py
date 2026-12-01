@@ -20,10 +20,12 @@ from px2_twin.sims.bolt.design import (
     read_guide,
     read_nut,
     read_spring,
+    GuideClearance,
     slack_at_release,
     string_path_round,
     string_path_sharp,
     string_shaft_clearance,
+    string_z_at_nock,
 )
 from px2_twin.sims.bolt.sim import SIM, BoltSim
 from px2_twin.sims.draw_force.sim import SIM as DRAW
@@ -58,9 +60,30 @@ def test_cad_reads():
     assert 3.5 < g["trough_R"] < 3.65
     assert all(s["fit_rms"] < 0.02 for s in g["sections"])
     assert g["bottom_slope"] > 0  # the trough rises forward (BoltGuide pose 0.183 deg)
-    sp = read_spring(exp)
+    sp = read_spring(exp, x_from=X_LATCH + 1.5)
     assert sp["front_x"] == pytest.approx(-169.90, abs=0.05)
-    assert sp["nose_bottom_z"] > 30.0
+    # audit #1 F2: the contact is the underside hump over the tang, not the upturned lead-in lip at the front
+    assert sp["lip_bottom_z"] > 30.0
+    assert sp["hump_z"] == pytest.approx(28.21, abs=0.05)
+    assert sp["hump_x"] == pytest.approx(-174.2, abs=0.3)
+
+
+def test_string_z_over_the_guide():
+    """Audit #1 F1: where the string bears on the nock is set by the BoltGuide wall tops once it is over them."""
+    exp = latest_cad_export()
+    gc = GuideClearance(exp)
+    # mid-guide, centred on a wall top: the cord centre sits 1.5 above the section's highest point
+    top = [r["wall_top"] for r in read_guide(exp)["sections"] if r["x"] == -110.0][0]
+    assert gc.z_needed(-110.0, 3.3) == pytest.approx(top + 1.5, abs=0.03)
+    # off the guide (beyond its sides, behind its rear end): nothing to clear
+    assert gc.z_needed(-110.0, 6.0) == -np.inf
+    assert gc.z_needed(-175.0, 0.0) == -np.inf
+    # at the latch the string runs behind the guide's rear end: not lifted above its free z (24.93..25.39)
+    z0, _ = string_z_at_nock(gc, X_LATCH + 1.5, 1.25, CAM_T_LATCH)
+    assert z0 < 25.0
+    # 20 mm into the stroke it rides on the walls, above the Ø5 axis (25.56 there)
+    z20, at = string_z_at_nock(gc, X_LATCH + 21.5, 1.25, CAM_T_LATCH)
+    assert 26.2 < z20 < 26.6 and abs(at[1]) == pytest.approx(3.4, abs=0.1)
 
 
 def test_string_path_limits():
@@ -108,10 +131,24 @@ def test_plugin_frozen(frozen):
                 "bolt_string_clears_shaft", "bolt_mass_on_target"):
         assert st[cid] == "PASS", cid
     # interface findings, reported as WARN with their numbers
-    assert st["bolt_spring_reaches_bolt"] == "WARN" and res.rows[0].spring_gap_mm > 2.0
+    assert st["bolt_spring_reaches_bolt"] == "WARN" and 0.6 < res.spring_gap_mm < 0.8
+    assert res.rows[0].spring_gap_mm == pytest.approx(res.spring_gap_mm, abs=1e-12)
     assert st["bolt_string_clears_guide"] == "WARN" and res.guide_over_string_mm[1] > 1.0
-    assert len(res.findings) == 3
+    assert len(res.findings) == 4
     n = res.nock
+    # the string's z at the nock over the whole stroke (audit #1 F1): below the axis at the latch, above it over the guide
+    assert 0.0 < n.string_offset_below_axis_mm[0] < n.string_offset_below_axis_mm[1] < 0.6
+    assert 0.5 < n.string_lift_off_stroke_mm < 2.0 and n.string_crosses_axis_stroke_mm < 2.0
+    assert 0.75 < n.string_above_axis_over_guide_mm[1] < 0.9
+    assert n.string_above_axis_walls_cut_mm[1] < 0.0
+    assert 0.9 < n.string_z_margin_mm < n.string_z_margin_latch_mm
+    assert res.string_at_nock[0].stroke_mm == 0.0 and res.string_at_nock[-1].stroke_mm > 140.0
+    # lateral play in the trough (audit #1 F3)
+    assert n.lateral_play_mm == pytest.approx(1.068, abs=0.01)
+    assert n.cant_groove_contact_deg[0] > n.cant_groove_contact_deg[1] > n.cant_groove_contact_deg[2] > 5.0
+    # the energy case's strain is stated (audit #1 F4)
+    assert res.E_shot_strain_pct is not None and res.E_shot_strain_pct[0] > 0.77
+    assert "0.77" in res.E_shot_basis
     assert n.clearance_per_side_nominal_mm == pytest.approx(0.25, abs=1e-9)
     assert n.rear_face_x_B == pytest.approx(X_LATCH + 1.5, abs=1e-9)
     assert n.centre_y_B == 0.0
@@ -162,6 +199,10 @@ def test_checks_can_fail(frozen, tmp_path):
     # a 2 mm tang: the shaft end meets the string
     _, ch = _variant(tmp_path, length_mm=2.0).run(design, cad, _up(out))
     assert {c.id: c.status for c in ch}["bolt_string_clears_shaft"] == "FAIL"
+    # a 2 mm tall tang holds the string at the latch but not once the guide walls lift it (audit #1 F1)
+    r, ch = _variant(tmp_path, height_mm=2.0).run(design, cad, _up(out))
+    assert r.nock.string_z_margin_latch_mm > 0
+    assert {c.id: c.status for c in ch}["bolt_string_on_tang"] == "FAIL"
 
 
 def test_editing_the_bolt_file_changes_the_cache_key(tmp_path):

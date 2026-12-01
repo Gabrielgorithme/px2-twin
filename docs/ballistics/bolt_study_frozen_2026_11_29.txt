@@ -1,5 +1,5 @@
 BAL-08 bolt study, preset frozen_2026_11_29. Frame B, mm, N, J, g. Provenance: dimensions assumed; CAD reads; launch simulated (BAL-02 energy balance) on assumed masses, EA, zeta, limb E; hand formulas assumed.
-energy for the shot: STR-11 as merged: build string (CAD path, Lp 184.810) on today's nut, latched x -183.135, E 35 (assumed), rigid: 19.567 J above brace, 506.6 N on the nut (docs/strings/cad_string_path_metrics.json E_sweep.35.cad_today.nut_asbuilt.positions.latched; simulated)
+energy for the shot: STR-11 as merged: build string (CAD path, Lp 184.810) on today's nut, latched x -183.135, E 35 (assumed), rigid: 19.567 J above brace, 506.6 N on the nut, limb strain 1.000 % bending / 1.009 % with membrane, ABOVE Gabriel's 0.77 % cap: the joules are this build's; the build at 0.77 % is not simulated yet (STR-13 / STR-03) (docs/strings/cad_string_path_metrics.json E_sweep.35.cad_today.nut_asbuilt.positions.latched; simulated)
 
 ## 1. Interfaces
   groove width                                              3.000 mm   CAD       data/cad_snapshots/2026-12-01_asbuilt.json latch_polygons.parts.NutV2-1 (y_levels, layer at the groove wall: l
@@ -13,8 +13,11 @@ energy for the shot: STR-11 as merged: build string (CAD path, Lp 184.810) on to
   BoltGuide trough radius                                   3.568 mm   CAD       data/cad_exports/2026-11-30_v1 BoltGuide mesh (display tessellation), Load pose; circle fitted to the trough s
   BoltGuide trough bottom z at the nock (extrapolated)     23.002 mm   CAD       data/cad_exports/2026-11-30_v1 BoltGuide mesh (display tessellation), Load pose; circle fitted to the trough s
   BoltGuide trough slope (rises forward)                    0.174 deg  CAD       data/cad_exports/2026-11-30_v1 BoltGuide mesh (display tessellation), Load pose; circle fitted to the trough s
-  BoltSpring nose bottom z                                 30.202 mm   CAD       data/cad_exports/2026-11-30_v1 BoltSpring mesh (A. Handles), Load pose
-  BoltSpring front x                                     -169.904 mm   CAD       data/cad_exports/2026-11-30_v1 BoltSpring mesh (A. Handles), Load pose
+  BoltSpring underside, lowest over the bolt (hump) z      28.200 mm   CAD       data/cad_exports/2026-11-30_v1 BoltSpring mesh (A. Handles; hidden in Load), Load pose; lowest point of each x
+  BoltSpring hump x                                      -174.135 mm   CAD       data/cad_exports/2026-11-30_v1 BoltSpring mesh (A. Handles; hidden in Load), Load pose; lowest point of each x
+  BoltSpring lead-in lip bottom z (not the contact)        30.202 mm   CAD       data/cad_exports/2026-11-30_v1 BoltSpring mesh (A. Handles; hidden in Load), Load pose; lowest point of each x
+  bolt lateral play in the trough (radial)                  1.068 mm   CAD       data/cad_exports/2026-11-30_v1 BoltGuide mesh (display tessellation), Load pose; circle fitted to the trough s
+  BoltSpring front x                                     -169.904 mm   CAD       data/cad_exports/2026-11-30_v1 BoltSpring mesh (A. Handles; hidden in Load), Load pose; lowest point of each x
   string x at the latch                                  -183.135 mm   simulated shot_energy.latched_string_x_B (latch_contact)
   string z at the latch                                    24.928 mm   simulated latch_contact, first trigger_pull frame (simulated)
   string z, CAD sketch plane                               25.389 mm   CAD       2026-12-01_asbuilt strings.anchors.primary.on_centreline_at_nut_B
@@ -22,12 +25,12 @@ energy for the shot: STR-11 as merged: build string (CAD path, Lp 184.810) on to
   string leaves for the cam tangent point (draw_force, latched x -183.135): (-64.56, 32.03); CAD drawn Load pose: (-66.84, 14.96)
 
 ## 2. Checks
-  PASS bolt_nock_fits_groove            value 0.1 mm (limit 0.0) [assumed] clearance (sliding) fit: 2.50 tang in the 3.00 groove, 0.25 per side nominal, 0.20 at the machining bands, 0.10 with the bolt axis 0.10 off the groove
+  PASS bolt_nock_fits_groove            value 0.1 mm (limit 0.0) [assumed] clearance (sliding) fit: 2.50 tang in the 3.00 groove, 0.25 per side nominal, 0.20 at the machining bands, 0.10 with the trough centre 0.10 off the gr
   PASS bolt_tang_clears_groove_floor    value 0.279 mm (limit 0.0) [assumed] tang bottom z 23.50, floor z 23.22 at |y| 1.25
-  PASS bolt_string_on_tang              value 1.2264 mm (limit 0.0) [assumed] string z 24.93..25.39, tang 23.50..27.50 less 0.2 edge break
+  PASS bolt_string_on_tang              value 0.9721 mm (limit 0.0) [simulated] guide as drawn: string z 24.93..26.76 over the stroke (latch 24.93..25.39), tang 23.50..27.50 at the latch, rising with the trough, less 0.2 edge brea
   PASS bolt_string_clears_shaft         value 2.9195 mm (limit 0.0) [simulated] CAD drawn pose 0.55 mm (not the build string)
   PASS bolt_mass_on_target              value 0.0126 % (limit 2.0) [assumed] B154 154.0 gr, B250 250.0 gr, B400 400.0 gr
-  WARN bolt_spring_reaches_bolt         value 2.6645 mm (limit 0.0) [assumed] BoltSpring does not reach the bolt: its nose bottom is at z 30.20 over x -172.4..-169.9, over the tang; the bolt top there is 27.54 (gap 2.66 mm). The
+  WARN bolt_spring_reaches_bolt         value 0.6759 mm (limit 0.0) [assumed] BoltSpring does not reach the bolt: its underside hump is at z 28.20, x -174.13, over the tang; the tang top there is 27.52 (gap 0.68 mm). A full-heig
   WARN bolt_string_clears_guide         value -1.8849 mm (limit 0.0) [simulated] the string rides on the guide walls
 
 ## 3. The three bolts side by side (EA 300 kN, zeta 0.05)
@@ -40,13 +43,19 @@ energy for the shot: STR-11 as merged: build string (CAD path, Lp 184.810) on to
     EA  300 kN: B154 57.57 m/s 0.845 [closure]; B250 47.35 m/s 0.928 [closure]; B400 38.16 m/s 0.965 [closure]
     EA  600 kN: B154 59.48 m/s 0.902 [closure]; B250 47.95 m/s 0.952 [closure]; B400 38.34 m/s 0.974 [closure]
     rigid-string bound (not a result): B154 0.954; B250 0.971; B400 0.982
+  energy case strain: 1.000 % bending, 1.009 % with membrane (STR-11); Gabriel's cap is 0.77 %. The 0.77 % build is not simulated (STR-13 / STR-03). Rough energies at 0.77 %, ASSUMED, not simulated, times each bolt's simulated efficiency above (efficiency taken as carried over):
+    this build scaled by strain squared, 19.567 x (0.77/1.000)^2  11.60 J stored -> at the bolt B154  9.81 J / B250 10.77 J / B400 11.19 J
+    interview, 25 mm unripped, low                              15.00 J stored -> at the bolt B154 12.68 J / B250 13.92 J / B400 14.47 J
+    interview, 25 mm unripped, high                             18.00 J stored -> at the bolt B154 15.21 J / B250 16.71 J / B400 17.36 J
+    interview, 30 mm, low                                       18.00 J stored -> at the bolt B154 15.21 J / B250 16.71 J / B400 17.36 J
+    interview, 30 mm, high                                      21.00 J stored -> at the bolt B154 17.75 J / B250 19.49 J / B400 20.26 J
   steps between the bolts (same method on both sides): B154->B250 +1.62 J, string peak -445 N/half; B250->B400 +0.72 J, string peak -282 N/half
 
 ## 4. Hand formulas (assumed constants; numbers for BAL-05, not checks)
   force on the string holder at the latch 511.7 N (draw_force, this preset); design load 600 N (nut overload, North Star section 4)
-  B154: shaft free length 178.5; Euler pinned, constant load 681 N (1.14 x 600 N); load falling to 0 along the rod 1284 N (2.14); tang 112 MPa at 600 N vs yield 503 (4.5 x); tang buckling (fixed-free) 2844 N
-  B250: shaft free length 183.9; Euler pinned, constant load 1019 N (1.70 x 600 N); load falling to 0 along the rod 1920 N (3.20); tang 112 MPa at 600 N vs yield 880 (7.9 x); tang buckling (fixed-free) 4514 N
-  B400: shaft free length 165.8; Euler pinned, constant load 2258 N (3.76 x 600 N); load falling to 0 along the rod 4255 N (7.09); tang 112 MPa at 600 N vs yield 350 (3.1 x); tang buckling (fixed-free) 8131 N
+  B154: shaft free length 178.5; Euler pinned, constant load 681 N (1.14 x 600 N); load falling to 0 along the rod 1284 N (2.14); tang 135 MPa at 600 N vs yield 503 (3.7 x); tang buckling (fixed-free) 2844 N
+  B250: shaft free length 183.9; Euler pinned, constant load 1019 N (1.70 x 600 N); load falling to 0 along the rod 1920 N (3.20); tang 135 MPa at 600 N vs yield 880 (6.5 x); tang buckling (fixed-free) 4514 N
+  B400: shaft free length 165.8; Euler pinned, constant load 2258 N (3.76 x 600 N); load falling to 0 along the rod 4255 N (7.09); tang 135 MPa at 600 N vs yield 350 (2.6 x); tang buckling (fixed-free) 8131 N
 
 ## 5. Nock alternatives (tang 18 long, 4 tall, on the Ø5 shaft; same latched state)
   width  end           bend R  clr nom  clr min  clr min+pos  kink eq  slack/half  string-shaft  floor clr  tang buckling N (7075)
@@ -61,15 +70,40 @@ energy for the shot: STR-11 as merged: build string (CAD path, Lp 184.810) on to
    2.8   full round         1.40    0.10     0.05       -0.05    0.656      2.192         3.02      -0.01      3995
   nut path for comparison: kink 3.5236 (claws), slack 0 by definition. BAL-03 ran the nock at kink 1.25 (square 2.5): slack 1.743/half, 0.91 ms slack, 0.1075 J at release
 
-## 6. Shaft diameter (tang 2.5 x 4 x 18 centred on the axis, full-round end)
-  OD   axis z@nock  string below axis  spring gap  string-shaft build  CAD pose  floor clr  7075/Ti/steel g per 100 mm  Euler 7075 L 180
-    4      25.00    -0.39 ..  0.07       3.16        3.40            1.05    -0.22      3.53 /  5.57 /  9.86           274
-    5      25.50     0.11 ..  0.57       2.66        2.92            0.55     0.28      5.52 /  8.70 / 15.41           670
-    6      26.00     0.61 ..  1.07       2.16        2.43            0.06     0.78      7.95 / 12.53 / 22.20          1389
-    7      26.50     1.11 ..  1.57       1.66        1.95           -0.44     1.28     10.81 / 17.05 / 30.21          2574
-  (spring gap: BoltSpring nose bottom minus the bolt top under the nose; with this tang the nose is over the tang, whose top is the axis + 2.0)
+## 6. Where the string bears on the nock, latch to brace (audit #1 F1; frame B z, Ø5 axis)
+  The nock's rear face is flat in z: the string sits at its free z (latch_contact 24.93 at the latch, the CAD string plane 25.39 after release) unless the BoltGuide wall tops lift it. z_guide: lowest cord-centre z that clears the guide (CAD-01 mesh) along the wrap and the first 30 mm of the string.
+  stroke mm  string x   axis z   z_guide   string z (walls drawn)  - axis   | walls cut: string z  - axis   binds at (x, y)
+      0.00   -183.13   25.502     none   24.928..25.389  -0.57..-0.11  |  24.928..25.389  -0.57..-0.11   
+      0.10   -183.03   25.502     none   25.389..25.389  -0.11..-0.11  |  25.389..25.389  -0.11..-0.11   
+      0.50   -182.63   25.503   25.154   25.389..25.389  -0.11..-0.11  |  25.389..25.389  -0.11..-0.11   (-172.04, 4.85)
+      1.00   -182.13   25.505   25.413   25.413..25.413  -0.09..-0.09  |  25.389..25.389  -0.12..-0.12   (-171.95, 4.78)
+      1.50   -181.63   25.506   25.604   25.604..25.604  +0.10..+0.10  |  25.389..25.389  -0.12..-0.12   (-171.95, 4.68)
+      2.00   -181.13   25.508   25.751   25.751..25.751  +0.24..+0.24  |  25.389..25.389  -0.12..-0.12   (-171.96, 4.58)
+      3.00   -180.13   25.511   25.974   25.974..25.974  +0.46..+0.46  |  25.389..25.389  -0.12..-0.12   (-171.96, 4.37)
+      4.00   -179.13   25.514   26.135   26.135..26.135  +0.62..+0.62  |  25.389..25.389  -0.12..-0.12   (-171.86, 4.16)
+      5.00   -178.13   25.517   26.252   26.252..26.252  +0.73..+0.73  |  25.389..25.389  -0.13..-0.13   (-171.85, 3.92)
+      7.50   -175.63   25.524   26.346   26.346..26.346  +0.82..+0.82  |  25.389..25.389  -0.14..-0.14   (-171.25, 3.41)
+     10.00   -173.13   25.532   26.353   26.353..26.353  +0.82..+0.82  |  25.389..25.389  -0.14..-0.14   (-168.92, 3.42)
+     20.49   -162.64   25.564   26.384   26.384..26.384  +0.82..+0.82  |  25.389..25.389  -0.18..-0.18   (-159.04, 3.42)
+     40.49   -142.64   25.625   26.446   26.446..26.446  +0.82..+0.82  |  25.389..25.389  -0.24..-0.24   (-139.88, 3.40)
+     60.49   -122.64   25.686   26.508   26.508..26.508  +0.82..+0.82  |  25.389..25.389  -0.30..-0.30   (-120.49, 3.41)
+     80.49   -102.64   25.747   26.570   26.570..26.570  +0.82..+0.82  |  25.389..25.389  -0.36..-0.36   (-101.03, 3.40)
+    100.49    -82.64   25.807   26.632   26.632..26.632  +0.82..+0.82  |  25.389..25.389  -0.42..-0.42   (-81.52, 3.42)
+    120.49    -62.64   25.868   26.695   26.695..26.695  +0.83..+0.83  |  25.389..25.389  -0.48..-0.48   (-62.02, 3.39)
+    140.49    -42.64   25.929   26.757   26.757..26.757  +0.83..+0.83  |  25.389..25.389  -0.54..-0.54   (-42.52, 3.40)
+    142.99    -40.14   25.937   26.764   26.764..26.764  +0.83..+0.83  |  25.389..25.389  -0.55..-0.55   (-40.09, 3.45)
+  lift-off at 0.9919999999999902 mm, crosses the Ø5 axis at 1.4919999999999902 mm; 300 stations. String on the tang (check): margin 0.972 latch to brace, 1.226 at the latch
 
-## 7. Material alternatives at each mass (Ø5, same tang and point)
+## 7. Shaft diameter (tang 2.5 x 4 x 18 centred on the axis, full-round end)
+  string - axis: + above (nose-down), - below (nose-up). Phases: at the latch (peak force); over the guide from 7.5 mm to brace, walls as drawn; latch to brace, walls cut. Spring: hump underside minus the bolt top under it
+  OD   axis z@nock  latch          guide 7.5..brace  walls cut       spring gap 4-tall / full  string-shaft build / CAD pose  floor clr  7075/Ti/steel g per 100 mm  Euler 7075 L 180
+    4      25.00    -0.07..+0.39   +1.32..+1.33     -0.07..+0.39      +1.18 /  +1.18             3.40 /   1.05             -0.22      3.53 /  5.57 /  9.86           274
+    5      25.50    -0.57..-0.11   +0.82..+0.83     -0.57..-0.11      +0.68 /  +0.18             2.92 /   0.55              0.28      5.52 /  8.70 / 15.41           670
+    6      26.00    -1.07..-0.61   +0.32..+0.33     -1.07..-0.61      +0.18 /  -0.82             2.43 /   0.06              0.78      7.95 / 12.53 / 22.20          1389
+    7      26.50    -1.57..-1.11   -0.18..-0.17     -1.57..-1.11      -0.32 /  -1.82             1.95 /  -0.44              1.28     10.81 / 17.05 / 30.21          2574
+  spring hump at x -174.13, underside z 28.200 (lead-in lip 30.20, not the contact). The string passes 0.35 mm under the spring as the nock goes by, walls as drawn (1.31 with the walls cut).
+
+## 8. Material alternatives at each mass (Ø5, same tang and point)
   154 gr, 7075 solid (chosen)                                                      L  196.5  FOC   0.5 %  Euler   681 N
   154 gr, carbon tube 5x3 (1.55 g/cm3, E 120 assumed) + 7075 nock + steel point    L  196.5  shaft 3.28 g, nock 0.70 g, steel point 6.00 g = Ø5 x 42 mm; FOC  25.7 %; Euler   993 N; bonded nock and point
   250 gr, Ti-6Al-4V solid (chosen)                                                 L  201.9  FOC   0.5 %  Euler  1019 N
@@ -77,10 +111,13 @@ energy for the shot: STR-11 as merged: build string (CAD path, Lp 184.810) on to
   400 gr, carbon steel solid (chosen)                                              L  183.8  FOC   0.5 %  Euler  2258 N
   400 gr, brass CW614N solid (8.47)                                                L  171.5  FOC   0.5 %  Euler  1247 N
 
-## 8. Findings
-  - BoltSpring does not reach the bolt: its nose bottom is at z 30.20 over x -172.4..-169.9, over the tang; the bolt top there is 27.54 (gap 2.66 mm). The top of a Ø7 bolt lying in the same trough would be at 30.04: the spring matches a Ø7 bolt, or is meant to be bent down on assembly; CAD/Gabriel
-  - The BoltGuide walls reach 0.98 to 1.88 mm above the string's underside (wall top z 24.87..25.31 at |y| 3.4..3.9; string centre z 24.93..25.39, Ø3). The string rides on the guide walls over the whole power stroke: friction and wear that no model here carries (BAL-03 has rail friction on the bolt only)
-  - The string pushes the nock 0.11 to 0.57 mm below the bolt axis (axis z 25.50): a nose-up moment on the bolt during the stroke, for BAL-05
+## 9. Findings
+  - BoltSpring does not reach the bolt: its underside hump is at z 28.20, x -174.13, over the tang; the tang top there is 27.52 (gap 0.68 mm). A full-height (Ø5) section under the hump would leave 0.18; a Ø7 shaft would sit 1.82 mm into it. The lead-in lip (30.20) is not the contact. The spring is hidden in Load, so its free shape says little about intent; CAD/Gabriel
+  - The BoltGuide walls reach 0.98 to 1.88 mm above the free string's underside (wall top z 24.87..25.31 at |y| 3.4..3.9; string centre z 24.93..25.39, Ø3). The string rides on the guide walls from 0.99 mm after the latch to brace: friction and wear that no model here carries (BAL-03 has rail friction on the bolt only)
+  - Where the string bears on the nock (Ø5 axis): at the latch, where BAL-03 puts the peak force, 0.11 to 0.57 mm BELOW the axis (nose-up); the guide walls lift it from 0.99 mm after the latch; it crosses the axis at 1.49 mm and sits 0.82 to 0.83 mm ABOVE the axis from 7.5 mm to brace (largest 0.83; nose-down, into the trough). With the walls cut below the string (CAD-1796133406) it stays 0.11 to 0.57 mm below the axis over the whole stroke (the trough rises 0.174 deg). For BAL-05
+  - The string passes 0.35 mm under the BoltSpring as the nock goes by (walls as drawn; 1.31 with the walls cut). A spring brought down onto the tang top (27.52) is in the string's path unless the walls are cut: any spring change has to clear the string as well as hold the bolt
+  note: energy case at 1.000 % bending strain (1.009 % with membrane), over Gabriel's 0.77 % cap: the efficiencies and the mass comparison carry over, the joules belong to this build; the 0.77 % build is STR-13 / STR-03's
   note: string path: draw_force's cam tangent points of this preset (string bent at its default kink); the slack phase after release (BAL-03) is not a straight string and is not checked
   note: string to shaft end on the CAD's drawn Load pose (string 20 mm shorter than the build): 0.55 mm
-  note: tang stress and buckling at F_design 600 N (nut overload, assumed); the dynamic peak on the bolt after the slack is taken up is BAL-03/BAL-05's
+  note: tang stress and buckling at F_design 600 N (nut overload, assumed) with the largest string-to-axis offset of the stroke, 0.83 mm; the dynamic peak on the bolt after the slack is taken up is BAL-03/BAL-05's
+  note: string on the tang, walls cut below the string: margin 1.23 mm (latch to brace)

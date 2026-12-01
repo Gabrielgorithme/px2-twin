@@ -144,14 +144,130 @@ def read_guide(export_dir: Path, xs: tuple[float, ...] = (-165.0, -140.0, -110.0
     }
 
 
-def read_spring(export_dir: Path) -> dict[str, Any]:
-    """BoltSpring nose: lowest point of the front 2.5 mm of the part, |y| <= 3 (over the bolt)."""
+def read_spring(export_dir: Path, x_from: float | None = None, step: float = 0.25) -> dict[str, Any]:
+    """BoltSpring underside over the bolt: the lowest z of the part's section at each x from ``x_from`` (the
+    nock's rear face at the latch) to the spring's front end, where the section spans the bolt (|y| <= 1.25).
+    The part is a bent sheet, flat across y, so the section's lowest point is its underside at that x.
+
+    BAL-08 audit #1 F2: the first version read only the front 2.5 mm, which is the upturned lead-in lip
+    (``lip_bottom_z``, kept for reference). The contact hump is 2 mm lower and further back, over the tang."""
     tri = _part_B(export_dir, "/BoltSpring-1")
     v = tri.reshape(-1, 3)
     xf = float(v[:, 0].max())
     m = (v[:, 0] >= xf - 2.5) & (np.abs(v[:, 1]) <= 3.0)
-    return {"front_x": xf, "nose_x": (xf - 2.5, xf), "nose_bottom_z": float(v[m, 2].min()),
-            "source": f"data/cad_exports/{export_dir.name} BoltSpring mesh (A. Handles), Load pose"}
+    lip = float(v[m, 2].min())
+    x0 = float(v[:, 0].min()) if x_from is None else max(float(x_from), float(v[:, 0].min()))
+    prof = []
+    for x in np.arange(x0, xf - 1e-6, step):
+        p = _section_x(tri, float(x))
+        if len(p) == 0 or p[:, 0].min() > -1.25 or p[:, 0].max() < 1.25:
+            continue
+        prof.append((float(x), float(p[:, 1].min())))
+    P = np.array(prof)
+    i = int(np.argmin(P[:, 1]))
+    return {"front_x": xf, "nose_x": (xf - 2.5, xf), "lip_bottom_z": lip, "nose_bottom_z": lip,
+            "profile_x": P[:, 0].tolist(), "profile_z": P[:, 1].tolist(),
+            "hump_x": float(P[i, 0]), "hump_z": float(P[i, 1]),
+            "source": f"data/cad_exports/{export_dir.name} BoltSpring mesh (A. Handles; hidden in Load), Load pose; "
+                      f"lowest point of each x-section, every {step} mm from the nock to the front end"}
+
+
+def underside_at(spring: dict[str, Any], x: float) -> float:
+    """BoltSpring underside z at x (linear between the profile stations; +inf outside the part)."""
+    X, Z = spring["profile_x"], spring["profile_z"]
+    if x < X[0] or x > X[-1]:
+        return math.inf
+    return float(np.interp(x, X, Z))
+
+
+def _section_segments(tri: np.ndarray, x: float) -> np.ndarray:
+    """Segments (n, 2, 2) of (y, z) where the mesh crosses the plane x = const (two crossing edges per triangle)."""
+    d = tri[:, :, 0] - x
+    s = np.sign(d)
+    m = (s.min(1) < 0) & (s.max(1) > 0)
+    T, D = tri[m], d[m]
+    pts = []
+    for i, j in ((0, 1), (1, 2), (2, 0)):
+        a, b = T[:, i], T[:, j]
+        da, db = D[:, i], D[:, j]
+        c = da * db < 0
+        t = np.where(c, da / np.where(c, da - db, 1.0), np.nan)[:, None]
+        pts.append(a + (b - a) * t)
+    P = np.stack(pts, 1)[:, :, 1:]  # (n, 3 edges, (y, z)); the edge that does not cross is nan
+    ok = ~np.isnan(P[:, :, 0])
+    keep = ok.sum(1) == 2
+    P, ok = P[keep], ok[keep]
+    return np.stack([P[k][ok[k]] for k in range(len(P))]) if len(P) else np.zeros((0, 2, 2))
+
+
+class GuideClearance:
+    """Lowest centre z of the Ø3 string that clears the BoltGuide at a point (x, y) of its plan path.
+
+    The BoltGuide's x-sections (CAD-01 mesh, Load pose) are cut every ``dx`` mm and cached; each section segment
+    is sampled at 9 points and the cord circle (r 1.5, in the y-z plane) is lifted until it clears all of them."""
+
+    def __init__(self, export_dir: Path, dx: float = 0.05):
+        self.tri = _part_B(export_dir, "/BoltGuide-1")
+        v = self.tri.reshape(-1, 3)
+        self.x_min, self.x_max = float(v[:, 0].min()), float(v[:, 0].max())
+        self.y_max = float(np.abs(v[:, 1]).max())
+        self.dx = dx
+        self._cache: dict[int, np.ndarray] = {}
+
+    def _pts(self, x: float) -> np.ndarray | None:
+        k = int(round(x / self.dx))
+        if k not in self._cache:
+            xs = k * self.dx
+            if xs <= self.x_min + 1e-6 or xs >= self.x_max - 1e-6:
+                self._cache[k] = None
+            else:
+                seg = _section_segments(self.tri, xs)
+                f = np.linspace(0.0, 1.0, 9)[None, :, None]
+                self._cache[k] = (seg[:, :1] + (seg[:, 1:] - seg[:, :1]) * f).reshape(-1, 2)
+        return self._cache[k]
+
+    def z_needed(self, x: float, y: float) -> float:
+        if abs(y) >= self.y_max + STRING_R or x <= self.x_min or x >= self.x_max:
+            return -math.inf
+        p = self._pts(x)
+        if p is None:
+            return -math.inf
+        dy = p[:, 0] - y
+        m = np.abs(dy) < STRING_R
+        if not m.any():
+            return -math.inf
+        return float(np.max(p[m, 1] + np.sqrt(STRING_R ** 2 - dy[m] ** 2)))
+
+
+def string_samples(x_r: float, a: float, target: np.ndarray, r_c: float | None = None, straight_mm: float = 30.0,
+                   n_wrap: int = 30, ds: float = 0.1) -> np.ndarray:
+    """Points (x, y) of the string centre's plan path, +y half: the wrap round the nock end and the first
+    ``straight_mm`` of the line towards the cam tangent point (the -y half is the mirror)."""
+    r_c = a if r_c is None else r_c
+    sp = string_path_round(x_r, a, target, r_c)
+    c = np.array([x_r + r_c, a - r_c])
+    rho = r_c + STRING_R
+    t, u = sp["leave"], sp["dir"]
+    phi1 = math.atan2(t[1] - c[1], t[0] - c[0])
+    ph = np.linspace(math.pi, phi1, n_wrap)
+    wrap = c + rho * np.c_[np.cos(ph), np.sin(ph)]
+    s = np.arange(0.0, straight_mm + 1e-9, ds)
+    flat = np.c_[np.full(2, x_r - STRING_R), [0.0, a - r_c]] if a - r_c > 1e-9 else np.zeros((0, 2))
+    return np.vstack([flat, wrap, t + s[:, None] * u])
+
+
+def string_z_at_nock(gc: GuideClearance, x_r: float, a: float, target: np.ndarray, r_c: float | None = None
+                     ) -> tuple[float, tuple[float, float] | None]:
+    """Lowest string-centre z at the nock that clears the BoltGuide along the string's path near the nock.
+    The tang's rear face is flat in z, so nothing else sets the string's height there: the string lies straight
+    across the nock between the points where it bears on the guide, on both sides. Returns (z, (x, y) of the
+    binding point) or (-inf, None) when the guide is nowhere under the string."""
+    best, at = -math.inf, None
+    for q in string_samples(x_r, a, target, r_c):
+        z = gc.z_needed(float(q[0]), float(q[1]))
+        if z > best:
+            best, at = z, (float(q[0]), float(q[1]))
+    return best, at
 
 
 # ---------------------------------------------------------------- bolt design
