@@ -446,3 +446,72 @@ def test_cad_records_cannot_be_overridden_and_labels_hold_with_cad01():
     for k in ("limb_area", "limb_free_mass_per_side", "limb_tip_rigid_mass_per_side"):
         assert mm.items[k].provenance == "assumed", k
         assert math.isclose(mm.v(k), base.v(k), rel_tol=1e-12), k
+
+
+# ---------------------------------------------------------------- BAL-07 (audit BAL-01 #3 observations)
+
+
+@needs_cad01
+def test_tip_angle_cad_load_cannot_be_overridden():
+    """Observation 1: the tip angle is used inside the CAD swap to place tip_rest_com_local, before any
+    override is seen. An override would show -13.12 'measured' with the CoM still placed at -25.00."""
+    meas = {"provenance": "measured", "source": "test"}
+    with pytest.raises(ValueError, match="record read from the CAD export"):
+        load_mass_model(DESIGN, CAD, cad_export=CAD01, overrides={"tip_angle_cad_load": {"value": -13.12, **meas}})
+    # the CoM is moved directly instead
+    mm = load_mass_model(DESIGN, CAD, cad_export=CAD01, overrides={"tip_rest_com_local": {"value": [38.0, 2.0], **meas}})
+    assert mm.v("tip_rest_com_local") == [38.0, 2.0] and mm.items["tip_rest_com_local"].provenance == "measured"
+
+
+@needs_cad01
+def test_tip_rest_aluminium_mass_cannot_be_overridden():
+    """Observation 1: the aluminium mass of the tip rest feeds only the 7075 sensitivity case, not the
+    tip mass; an override would change the label and nothing computed."""
+    meas = {"provenance": "measured", "source": "test"}
+    with pytest.raises(ValueError, match="record read from the CAD export"):
+        load_mass_model(DESIGN, CAD, cad_export=CAD01, overrides={"tip_rest_aluminium_mass": {"value": 20.0, **meas}})
+
+
+@needs_cad01
+def test_cad01_cam_com_local_and_m_eq_at_100mm(draw_out):
+    """Observation 2a: the cam CoM is placed in the cam frame with _rot(-phi). Pinned values from the
+    generator on the merged BAL-01 code (docs/ballistics/moving_masses_resolved_frozen_2026_11_29.json
+    and virtual_mass_frozen_2026_11_29.csv). With _rot(phi) instead, m_eq at 100 mm moves by -1.97 g."""
+    mm = load_mass_model(DESIGN, CAD, cad_export=CAD01)
+    c = mm.v("cam_com_local")
+    assert math.isclose(c[0], -2.3940, abs_tol=1e-3) and math.isclose(c[1], 0.4257, abs_tol=1e-3)
+    vm = virtual_mass(draw_out, mm, DESIGN.limbs_strings.secondary_post_B, CAD.limb.free_length_mm, CAD.hook_pin_y_B)
+    assert math.isclose(float(np.interp(100.0, vm.draw_mm, vm.bow_total_g)), 74.13, abs_tol=0.5)
+    assert math.isclose(float(np.interp(100.0, vm.draw_mm, vm.terms_g["cam"])), 19.73, abs_tol=0.1)
+
+
+def test_derivative_window_is_in_mm_at_a_second_draw_step(draw_out):
+    """Observation 2b: at a 0.25 mm draw step the window is still +-2 mm, i.e. 8 samples, and the
+    result agrees with the 0.5 mm run."""
+    from px2_twin.sims.draw_force.sim import SIM
+
+    d2 = DESIGN.model_copy(update={"solver": DESIGN.solver.model_copy(update={"draw_step_mm": 0.25})})
+    out2, _ = SIM.run(d2, CAD, {})
+    mm = _mm()
+    post = DESIGN.limbs_strings.secondary_post_B
+    vm2 = virtual_mass(out2, mm, post, CAD.limb.free_length_mm, CAD.hook_pin_y_B)
+    vm1 = virtual_mass(draw_out, mm, post, CAD.limb.free_length_mm, CAD.hook_pin_y_B)
+    assert vm2.deriv_half_window == round(2.0 / 0.25) == 8
+    assert vm1.deriv_half_window == 4
+    assert abs(vm2.bow_total_g[-1] / vm1.bow_total_g[-1] - 1) < 0.002
+
+
+def test_string_density_range_is_the_band_run():
+    """Observation 3: the string range in the data file is the band the sensitivity run uses."""
+    from px2_twin.sims.shot_energy.masses import SENSITIVITY_CASES
+
+    run = sorted(
+        v
+        for label, fn in SENSITIVITY_CASES
+        if label.startswith("strings ")
+        for v in {fn(None)["string_primary_linear_density"], fn(None)["string_secondary_linear_density"]}
+    )
+    raw = json.loads(MASS_DATA_FILE.read_text(encoding="utf-8"))["items"]
+    for k in ("string_primary_linear_density", "string_secondary_linear_density"):
+        assert raw[k]["range"] == [run[0], run[-1]] == [4.0, 6.9], k
+        assert _mm().items[k].range == [4.0, 6.9], k

@@ -7,8 +7,8 @@
 
 Exit codes: 0 no unexplained drift; 1 unexplained drift, or a CAD value the tool is built to read could
 not be read (status `unread`); 2 usage error, missing or unparsable snapshot file;
-3 a file in data/cad_snapshots/ is not classified in KNOWN_SNAPSHOTS, i.e. a CAD pass this version
-has not seen (use --allow-stale to run anyway).
+3 a file in data/cad_snapshots/ is not classified in KNOWN_SNAPSHOTS, or an entry of data/cad_exports/ is not
+classified in KNOWN_EXPORTS, i.e. a CAD pass this version has not seen (use --allow-stale to run anyway).
 With --strict, rows whose CAD value is still pending also give exit 1.
 A match printed as MATCH-DOC rests on a value quoted from a document, not on a snapshot read.
 Logic and the field map live in px2_twin/core/drift.py.
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 from px2_twin.core.cad_import import load_snapshot
-from px2_twin.core.drift import compare, newer_unread_snapshots, read_cad, summarize
+from px2_twin.core.drift import compare, newer_unread_snapshots, read_cad, summarize, unclassified_exports
 from px2_twin.core.engine import load_preset
 from px2_twin.core.paths import PRESETS_DIR
 
@@ -48,6 +48,7 @@ def run(argv: list[str] | None = None) -> int:
     ap.add_argument("--all-presets", action="store_true", help="check every preset in data/presets")
     ap.add_argument("--cad", default="2026-11-29_baseline", help="twin CadSnapshot to check beside the preset")
     ap.add_argument("--snapshot-dir", help="folder holding the CAD readings (default data/cad_snapshots)")
+    ap.add_argument("--exports-dir", help="folder holding the CAD export packs (default data/cad_exports)")
     ap.add_argument("--json", dest="json_out", help="write all rows to this JSON file")
     ap.add_argument("--strict", action="store_true", help="pending CAD values also fail")
     ap.add_argument("--allow-stale", action="store_true", help="run even if a newer as-built snapshot is unread")
@@ -55,10 +56,15 @@ def run(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     sdir = Path(args.snapshot_dir) if args.snapshot_dir else None
+    edir = Path(args.exports_dir) if args.exports_dir else None
     unread = newer_unread_snapshots(sdir)
-    if unread and not args.allow_stale:
-        print(f"STALE: snapshot file(s) {unread} are not classified in px2_twin/core/drift.py KNOWN_SNAPSHOTS. "
-              "Add a reader (or classify the file as not a CAD reading), or rerun with --allow-stale.")
+    unread_exp = unclassified_exports(edir)
+    if (unread or unread_exp) and not args.allow_stale:
+        if unread:
+            print(f"STALE: snapshot file(s) {unread} are not classified in px2_twin/core/drift.py KNOWN_SNAPSHOTS.")
+        if unread_exp:
+            print(f"STALE: CAD export(s) {unread_exp} in data/cad_exports are not classified in px2_twin/core/drift.py KNOWN_EXPORTS.")
+        print("Add a reader (or classify the entry as not a CAD reading), or rerun with --allow-stale.")
         return 3
 
     if args.all_presets:
@@ -66,7 +72,7 @@ def run(argv: list[str] | None = None) -> int:
     else:
         presets = args.presets or ["frozen_2026_11_29"]
     try:
-        readings = read_cad(sdir)
+        readings = read_cad(sdir, edir)
         cad = load_snapshot(args.cad)
         designs = {p: load_preset(p) for p in presets}
     except (FileNotFoundError, KeyError, ValueError) as exc:  # ValueError: a snapshot file that is not JSON
@@ -81,7 +87,7 @@ def run(argv: list[str] | None = None) -> int:
     for name, design in designs.items():
         rows = compare(design, readings, cad)
         counts = summarize(rows)
-        print(f"\n=== drift: preset {name} vs CAD (2026-11-30 snapshots + change log) | {counts}")
+        print(f"\n=== drift: preset {name} vs CAD (snapshots, CAD-01 pack, change log) | {counts}")
         for r in sorted(rows, key=lambda r: (ORDER[r.status], r.field)):
             if args.quiet and r.status not in ("unread", "drift", "explained"):
                 continue

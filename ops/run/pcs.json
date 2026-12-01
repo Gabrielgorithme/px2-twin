@@ -23,11 +23,11 @@
   "idle_s": 300,
   "max_attempts": 4,
   "models": {
-   "fable": "claude-fable-5-2",
+   "fable": "claude-opus-5-5",
    "opus": "claude-opus-5-5"
   },
   "default_model": "opus",
-  "escalate_to": "fable"
+  "escalate_to": "opus"
  },
  "pcs": {
   "MSI": {
@@ -35,18 +35,24 @@
     {
      "name": "SUP",
      "role": "supervisor",
-     "model": "fable"
+     "model": "opus"
     },
     {
      "name": "CAD",
      "role": "lane",
-     "lane": "CAD"
+     "lane": "CAD",
+     "model": "opus"
     },
     {
      "name": "AUD-M",
      "role": "auditor",
      "cad": true,
-     "model": "fable"
+     "model": "opus"
+    },
+    {
+     "name": "AUD-M2",
+     "role": "auditor",
+     "model": "opus"
     }
    ]
   },
@@ -55,37 +61,42 @@
     {
      "name": "CORE",
      "role": "lane",
-     "lane": "CORE"
+     "lane": "CORE",
+     "model": "opus"
     },
     {
      "name": "TRIG",
      "role": "lane",
-     "lane": "TRIG"
+     "lane": "TRIG",
+     "model": "opus"
     },
     {
      "name": "STR",
      "role": "lane",
-     "lane": "STR"
+     "lane": "STR",
+     "model": "opus"
     },
     {
      "name": "BAL",
      "role": "lane",
-     "lane": "BAL"
+     "lane": "BAL",
+     "model": "opus"
     },
     {
      "name": "VIS",
      "role": "lane",
-     "lane": "VIS"
+     "lane": "VIS",
+     "model": "opus"
     },
     {
      "name": "AUD-W",
      "role": "auditor",
-     "model": "fable"
+     "model": "opus"
     },
     {
      "name": "AUD-W2",
      "role": "auditor",
-     "model": "fable"
+     "model": "opus"
     }
    ]
   }
