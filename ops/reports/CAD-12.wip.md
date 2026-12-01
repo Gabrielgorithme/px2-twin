@@ -22,7 +22,7 @@ Before this run, the first 224 tests passed. I did not change the test or drift.
 - `origin/main` (fa788dc) still does not classify either name; CORE-27 covers CAD-11 only. Merged main at 4bf59d1 (up to date).
 - Builder rerun: 150/150, snapshot sha256 0dce708d… unchanged.
 - Scratch copy (`git archive HEAD`, outside git) with only the two drift entries added: `tests/test_drift.py` all pass. So those entries are the only blocker. drift.py was not edited in git.
-- Rest of the suite (`PY -m pytest -q --ignore=tests/test_drift.py`) on the branch at d01d424: exit 0, ``.
+- Rest of the suite (`PY -m pytest -o addopts="" -q --ignore=tests/test_drift.py`) on the branch at d01d424: 238 passed, 4 warnings, 683 s. With the scratch check above, the whole suite passes once the two entries exist.
 - Filed SUP-1796125552: asks SUP for a CORE task like CORE-27 for the two entries (fourth instance of the deadlock).
 - Not for this task: request CAD-1796125316 (STR-12, PlateSliderV3 material 7075-T6 suggestion) is for CAD-05 / a later CAD task; not touched here.
 - Next session: same steps 1-5 above. This is session 3; if a fourth starts and CORE still has not acted, park CAD-12 with the question rather than stall.
