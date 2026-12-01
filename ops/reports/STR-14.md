@@ -1,5 +1,5 @@
 # STR-14 Cam redesign proposal: a fatter draw curve under the same peak force (geometry in the twin first)
-Branch `task/STR-14`, rework 1: __NCOMMITS__ commits since the first submission (0523798), 2026-12-01, WINDER. The first submission's doc is archived in `docs/strings/_archive/cam_proposal_submission1_0523798.md`.
+Branch `task/STR-14`, rework 1: since the first submission (0523798), one merge of origin/main and 4 rework commits (this report's included), 2026-12-01, WINDER. The first submission's doc is archived in `docs/strings/_archive/cam_proposal_submission1_0523798.md`.
 
 Every force, energy, strain and hand force is `simulated`:
 - draw_force 1.3.0, the whole system at every position, cams swapped through `cam_polylines`;
@@ -62,8 +62,7 @@ Widened until the first cap binds (the hand force, every time), E 35:
 1. The hand force of every row now uses the hooks. On the CAD string, today's build is 131.6 N at E 35 (125.7 N on the inner face), over 120 N. This is STR-12's finding (127.1 N on the handoff string). STR-03 judges it.
 2. The cable layer of today's part is a lobe on the cable side only (mesh sections at seven z levels). The anchor lobe is placed with that in mind.
 3. Bore R 4.967 on the mesh against the auditor's 5.983. The walls use the larger.
-4. Line endings. `Path.write_text` on Windows writes CRLF, and this task's generated JSON were CRLF in submission 1. The generator now writes LF (`newline="
-"`), and every file touched in the rework is LF. `git diff 0523798 -- px2_twin/sims/string_opt` is a line diff, not a whole-file one.
+4. Line endings. `Path.write_text` on Windows writes CRLF, and this task's generated JSON were CRLF in submission 1. The generator now writes LF (`newline="\n"`), and every file touched in the rework is LF. `git diff 0523798 -- px2_twin/sims/string_opt` is a line diff, not a whole-file one.
 
 **Noticed, for other lanes:**
 1. Cable tension rises with the fatter cam. At full draw, E 35: D 502 N at 30 mm and 651 N widened (745 N at E 40), against 356 N for today's build. The CableKnob post, the Tensioner ear and the limb tip carry it. Listed for the CAD step.
@@ -77,7 +76,7 @@ Widened until the first cap binds (the hand force, every time), E 35:
 | 1. Proposal, geometry in the twin; frozen cam stays the baseline; no preset or baseline edited | PASS | `git diff origin/main --stat -- data/` is empty. Cams enter only through `cam_polylines` (default None, bit-identical test). | `git diff origin/main --stat -- data/`; `PY -m pytest -q px2_twin/sims/string_opt/test_cam_variants.py -k bit_identical` |
 | 2. ≥ 2 variants against today's cam on the CAD string: energy, peak at the nut, fill, strain (0.77), hand at the ArmSpacer (120), 25 and 30 mm, labelled | PASS | **3 variants (A, C, D)**, plus today's cam and today's build, at 25 and 30 mm, E 30/35/40 (doc §1). String: STR-11's CAD string (length kink y 3.5236). Peak at full draw and latched on the nut. Strain 0.770 % at full draw on every sized row. Hand on the hooks: 65.0–126.1 N over the valid rows at E 30–40. Over 120 N: A at 30 mm, E 40 (126.1 N), and today's cam at 30 mm (122.9 N at E 35, slack anyway) | metrics `rows[]`, keys `E_scaled`, `hand_N`, `hooks_8.1`, `latched_N`, `strain_total_full` |
 | 3. Machinable 2D geometry (lines and arcs, groove ends, axle) in frame B, ready for CAD; CAD-11's groove ends cited | PASS | Doc §3. For each variant: the arc, fixed point, groove end, lead line, anchor hub, walls and clearances in the cam frame; the transform to B; axle_B and φ at brace and full draw; the fixed point and hub centre in B at full draw. CAD-11 cited: section 3.0 × 1.5; primary groove end 108.264, with D 12.9 mm inside it, on the R8 hub, mesh-confirmed; the cable R28 / R5 and the anchor hub are replaced | metrics `geometry.{A,C,D}` |
-| 4. No threshold or test edited; full suite green | __SUITE__ | No limit, preset or check changed. Two changes are tightening only: the catch rule added to `valid`, and the anchor rules. In this task's own unmerged test `test_valid_rejects_slack_and_track_end`, the fixture gets `brace_x`, which the stricter `valid` needs; the assertions are unchanged | `git diff origin/main --stat -- tests px2_twin/core data` (empty); `PY -m pytest -q` |
+| 4. No threshold or test edited; full suite green | PASS | No limit, preset or check changed. Two changes are tightening only: the catch rule added to `valid`, and the anchor rules. In this task's own unmerged test `test_valid_rejects_slack_and_track_end`, the fixture gets `brace_x`, which the stricter `valid` needs; the assertions are unchanged | `git diff origin/main --stat -- tests px2_twin/core data` (empty); `PY -m pytest -q` |
 | 5. SUP 14:55: (a) 0.77 % at full draw, rear-stop strain beside, nothing re-sized to it; (b) hand = cocking value on the hooks (STR-12 not merged: curve named); widened rows sized to the first of 517 N / 120 N at E 35 / 0.77 %, binding cap at E 30/35/40; (c) stack widening beyond ~4.5 mm stated and labelled | PASS | (a) Rear-stop strain 0.820–0.848 % beside each row; sizing at full draw only. (b) Hand on the hooks, y 10.0 [8.1], whole travel; the curve is named in the doc and the JSON note. Every widened row: binds = hand at all three E, at E 35 peak 434–495 N against 517. At E 40, hand 137.1 N; rear stop A 630 and C 623 N over 600, D 576 N. (c) +7.5 / +11.6 / +13.4 mm, labelled OUTSIDE; 30 mm +5.0 labelled 0.5 over | metrics `widened.*.{binds, at_E, stack}` |
 
 **Convergence** (`PY -m px2_twin.sims.string_opt.cam_variants convergence`, writes `docs/strings/cam_proposal_convergence.json`). Every step is divided by 1, 2 and 4: draw step, RK4 steps, cam polyline step and carriage samples.
@@ -145,4 +144,4 @@ Pick D: it gives the most energy per newton of hand short of the wall limit, the
 
 No package installed. PC: Winder shared with other lanes; at most 4 worker processes; no hang or slow tool.
 
-__SUITELINE__
+Full suite on dd3cdf3, the last code commit (only this report changed after it), on WINDER: `PY -m pytest -q -p no:warnings` exit code 0, **440 passed**, no failure, error, skip or xfail. It ran 16:18–16:49 with other lanes on the PC. An earlier run was stopped on purpose because code changed under it.
