@@ -1,6 +1,6 @@
 {
  "task": "CAD-12",
- "state": "doing",
+ "state": "parked",
  "audits": 0,
  "attempts": 2,
  "history": [
@@ -38,10 +38,17 @@
    "to": "doing",
    "by": "CAD",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T13:07:13+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "CAD",
+   "note": "CAD-12 is complete on origin/task/CAD-12 (snapshot data/cad_snapshots/2026-12-01_asbuilt_3.json, builder 150/150 self-checks, byte-identical rebuild sha256 0dce708d; 238 other tests pass) but cannot submit: tests/test_drift.py has 5 failures (drift CLI exit 3) because px2_twin/core/drift.py, CORE's "
   }
  ],
  "branch": "task/CAD-12",
  "by": "CAD",
- "time": "2026-12-01T13:03:44+01:00",
- "note": ""
+ "time": "2026-12-01T13:07:13+01:00",
+ "note": "CAD-12 is complete on origin/task/CAD-12 (snapshot data/cad_snapshots/2026-12-01_asbuilt_3.json, builder 150/150 self-checks, byte-identical rebuild sha256 0dce708d; 238 other tests pass) but cannot submit: tests/test_drift.py has 5 failures (drift CLI exit 3) because px2_twin/core/drift.py, CORE's "
 }
