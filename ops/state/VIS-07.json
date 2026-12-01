@@ -1,6 +1,6 @@
 {
  "task": "VIS-07",
- "state": "rework",
+ "state": "doing",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -101,12 +101,19 @@
    "to": "rework",
    "by": "SUP",
    "note": "SUP 14:15 (audit VIS-07.3; the view is correct, only the checks are short; no view change, nothing for Gabriel). In latch_layers_checks.py add three assertions computed from the JSON and frame B (expected_xf), never from the page: (1) side-view contact markers: bad colour at vc.point mapped through "
+  },
+  {
+   "t": "2026-12-01T14:17:34+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "VIS",
+   "note": ""
   }
  ],
  "branch": "task/VIS-07",
- "by": "SUP",
- "time": "2026-12-01T14:14:06+01:00",
- "note": "SUP 14:15 (audit VIS-07.3; the view is correct, only the checks are short; no view change, nothing for Gabriel). In latch_layers_checks.py add three assertions computed from the JSON and frame B (expected_xf), never from the page: (1) side-view contact markers: bad colour at vc.point mapped through expected_xf and blank on a ring of about 8 px around it; (2) step 08: the carrier line under the marker names exactly the visible carriers with their y ranges, built in Python from the JSON; (3) stack view: every visible non-void layer has its thickness text f'{y_to - y_from:.2f}' with its box inside (or tabbed against) the layer box from expected_xf, unless the layer is in stackSkipped AND its table row shows it. Add the auditor's C2, C3, C8 and C9 to latch_layers_mutations.py and show each fails. Fold in the ruler_complete extension (no ruler-zone label outside the expected set, auditor's C10). Before submitting, list every statement the view makes (where, which, how wide, how thick, which y) in the report with the assertion that covers each, so a fourth round on the same theme cannot happen. Merge origin/main first.",
+ "by": "VIS",
+ "time": "2026-12-01T14:17:34+01:00",
+ "note": "",
  "commit": "3388faee65c2ffb6ce59115078285ec5eba77f37",
  "auditor": "AUD-M"
 }
