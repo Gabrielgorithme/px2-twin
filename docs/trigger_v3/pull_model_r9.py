@@ -45,6 +45,10 @@ A4 = "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)"
 T3R = "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
 RUN600 = ("run", 0.30, 956.0)     # TRIG-03: "N_ns max 823.8 / 956.0 N (517 / 600 N, mu 0.30)", pre-TRIG-11 legacy
 RUN517 = ("run", 0.30, 823.8)
+# 05_review.md B2: "172 N on the spine at mu 0.30" (handcalc_review.py: the largest frame N_st_N on the trigger_pull
+# frames whose sear-trigger contact is within 0.05 mm of a corner); its 600 N figure is the same N x 600/517.
+SPINE517 = ("spine", 0.30, 172.0)
+SPINE600 = ("spine", 0.30, 172.0 * 600.0 / 517.0)
 SUT2, FAT = 1000.0, 764.0         # TRIG-03 A4's stated allowables for the hardened insert (Sut/2; Goodman R 0, 517 N)
 
 # (design, rule, item, value on file, unit, limit, driving force, law, load N, basis, source)
@@ -58,9 +62,9 @@ FIGURES = [
      "D13 (00_constraints.md), review agrees"),
     (V3, "R9a", "tail dowel on trigger blade, axis tilt (upper end)", 3440.0, "MPa", 3000.0, "N_st", "sqrt", 600.0,
      "worst", "05_review.md R9a"),
-    (V3, "R9a", "tail dowel on the R0.1 blade spine, 517 N", 3725.0, "MPa", 3000.0, "N_st", "sqrt", 517.0, 0.30,
+    (V3, "R9a", "tail dowel on the R0.1 blade spine, 517 N", 3725.0, "MPa", 3000.0, "N_st", "sqrt", 517.0, SPINE517,
      "05_review.md B2 (N_st on the spine at mu 0.30)"),
-    (V3, "R9a", "tail dowel on the R0.1 blade spine, 600 N", 4013.0, "MPa", 3000.0, "N_st", "sqrt", 600.0, 0.30,
+    (V3, "R9a", "tail dowel on the R0.1 blade spine, 600 N", 4013.0, "MPa", 3000.0, "N_st", "sqrt", 600.0, SPINE600,
      "05_review.md B2"),
     (V3, "R9b", "7075 under the nut blade", 103.0, "MPa", 250.0, "N_ns", "lin", 600.0, "worst",
      "02_profiles.md R9b; 05_review.md R9b agrees"),
@@ -160,6 +164,25 @@ def main() -> None:
             env = max(v["envelope"][q] for (ff, mu), v in forces.items() if ff == f)
             worst[(f, q)] = env / leg
     print("\nworst-over-mu latched factors:", {f"{k[0]:.0f} {k[1]}": round(v, 4) for k, v in worst.items()})
+    frame_st_top, latched_st_leg, worst_frame_st = {}, {}, {}
+    for f in (517.0, 600.0):
+        frame_st_top[f] = max(r["N_st_pre_break"]["pre_break_frame_max_N_st"] for (ff, mu), r in runmax.items()
+                              if ff == f)
+        latched_st_leg[f] = max(v["legacy"]["N_st"] for (ff, mu), v in forces.items() if ff == f)
+        worst_frame_st[f] = frame_st_top[f] / latched_st_leg[f]
+    print("worst-over-mu N_st on the pre-break frame maximum:",
+          {f"{f:.0f}": f"{frame_st_top[f]:.1f} / {latched_st_leg[f]:.1f} = {worst_frame_st[f]:.4f}" for f in frame_st_top})
+    print("\n| load | mu | N_st latched: legacy / reported | N_st pre-break frame max (trigger deg; from; st corner mm) | "
+          "frame max / latched reported | spine frames (deg) | spine max: reported / legacy | largest per-pose ratio |"
+          "\n|---|---|---|---|---|---|---|---|")
+    for (f, mu), r in sorted(runmax.items()):
+        n = r["N_st_pre_break"]
+        print(f"| {f:.0f} | {mu} | {n['latched_legacy_N_st']:.1f} / {n['latched_N_st']:.1f} | "
+              f"**{n['pre_break_frame_max_N_st']:.1f}** ({n['pre_break_frame_max_at_trigger_deg']:.4f}; "
+              f"{n['pre_break_frame_max_from']}; {n['pre_break_frame_max_st_corner_mm']:.3f}) | "
+              f"{n['frame_max_over_latched']:.4f} | {n['spine_frames']} ({n['spine_trigger_deg'][0]:.3f}-"
+              f"{n['spine_trigger_deg'][1]:.3f}) | {n['spine_max_N_st']:.1f} / {n['spine_max_legacy_N_st']:.1f} | "
+              f"{n['pre_break_max_pose_ratio']:.4f} |")
     print("\n| load | mu | creep: legacy max N_ns (flat arm there) | creep: now | pull poses: legacy max | pull poses: "
           "envelope max | reported max over the run |\n|---|---|---|---|---|---|---|")
     for (f, mu), r in sorted(runmax.items()):
@@ -172,8 +195,29 @@ def main() -> None:
     print("\n| design | rule | item | on file | basis | factor | restated | limit | verdict | source |"
           "\n|---|---|---|---|---|---|---|---|---|---|")
     for design, rule, item, val, unit, lim, q, law, f, basis, src in FIGURES:
-        if basis == "worst":
+        if basis == "worst" and q == "N_st":
+            # audit TRIG-12.3 F1: N_st grows toward the break on the easing-off sense, so a worst-case N_st figure is
+            # restated on the largest N_st any held frame reports (pre-break poses, all mu), not the latched one
+            k = worst_frame_st[f]
+            btxt = (f"N_st {f:.0f} N, worst over mu: pre-break frame max {frame_st_top[f]:.1f} / legacy latched "
+                    f"{latched_st_leg[f]:.1f} (latched-only ratio {worst[(f, q)]:.4f}, not applied)")
+        elif basis == "worst":
             k, btxt = worst[(f, q)], f"{q} {f:.0f} N, worst over mu, latched"
+        elif isinstance(basis, tuple) and basis[0] == "spine":
+            # audit TRIG-12.3 F1: B2's figure is a pre-break figure (frames on the spine). Three readings of
+            # "the force the twin now reports on those frames"; the largest is applied (nothing may get easier)
+            _, mu, used = basis
+            ns = runmax[(f, mu)]["N_st_pre_break"]
+            cand = {"direct": ns["spine_max_N_st"] / used,
+                    "ratio of maxima": ns["spine_max_N_st"] / ns["spine_max_legacy_N_st"],
+                    "per-pose": ns["spine_max_pose_ratio"]}
+            pick = max(cand, key=cand.get)
+            k = cand[pick]
+            btxt = (f"N_st {f:.0f} N mu {mu}, {ns['spine_frames']} spine frames "
+                    f"{ns['spine_trigger_deg'][0]:.3f}-{ns['spine_trigger_deg'][1]:.3f} deg: direct "
+                    f"{ns['spine_max_N_st']:.1f} / {used:.1f} used = {cand['direct']:.4f}; ratio of maxima "
+                    f"{ns['spine_max_N_st']:.1f} / {ns['spine_max_legacy_N_st']:.1f} = {cand['ratio of maxima']:.4f}; "
+                    f"largest per-pose ratio {cand['per-pose']:.4f}; applied: {pick}")
         elif isinstance(basis, tuple):
             _, mu, used = basis
             assert q == "N_ns"                  # the run figures on file are all nut-sear
@@ -213,6 +257,9 @@ def main() -> None:
                                                               "envelope_max_N_st", "factor_of_maxima_N_st",
                                                               "reported_max_N_ns_over_run")}, "creep": r["creep"]}
                        for (f, mu), r in runmax.items()},
+           "N_st_pre_break": {f"{f:.0f}_{mu}": {k: v for k, v in r["N_st_pre_break"].items() if k != "frames"}
+                              for (f, mu), r in runmax.items()},
+           "worst_over_mu_N_st_frame_factor": {f"{f:.0f}": worst_frame_st[f] for f in worst_frame_st},
            "rows": rows, "flips": [f"{r['design']} | {r['rule']} | {r['item']}" for r in flips]}
     (HERE / "pull_model_r9.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")  # LF
 

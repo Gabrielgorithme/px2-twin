@@ -241,3 +241,36 @@ def test_last_held_frame_before_the_break_carries_the_envelope():
     assert held[-1].trigger_deg + 1e-6 < last.trigger_deg < res["sear_break_deg"]      # the extra pre-break frame
     assert last.N_ns_N >= 0.99 * res["latched_fi"]["N_ns"]
     assert last.N_st_N >= held[-1].N_st_N - 1.0                                       # N_st grows toward the break
+
+
+def test_r9_n_st_restatement_is_not_below_what_the_frames_carry():
+    """Audit TRIG-12.3 F1: N_st grows toward the break (easing-off sense), so no N_st-driven R9 figure may be restated
+    with a factor below the run's own frames: worst-over-mu rows against the pre-break frame maximum over mu, spine
+    rows against the largest per-pose ratio on the spine frames (review B2's criterion). Reads the committed outputs of
+    docs/trigger_v3/pull_model_runmax.py and pull_model_r9.py (no solve)."""
+    import json
+    import re
+    from pathlib import Path
+
+    root = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists())
+    runs = json.loads((root / "docs/trigger_v3/pull_model_runmax.json").read_text())["runs"]
+    r9 = json.loads((root / "docs/trigger_v3/pull_model_r9.json").read_text())
+    nst = {(r["F_string"], r["mu"]): r["N_st_pre_break"] for r in runs}
+    assert len(nst) == 6
+    for (f, mu), n in nst.items():
+        frames = n["frames"]
+        assert frames and n["pre_break_frame_max_N_st"] == max(p["N_st_N"] for p in frames)
+        assert n["pre_break_frame_max_N_st"] >= n["latched_N_st"] - 1e-6
+    # the run's frames carry more than the latched pose at mu 0.30 (the finding): x1.116 at 600 N
+    assert nst[(600.0, 0.30)]["frame_max_over_latched"] > 1.10
+    latched_leg = {f: max(v["legacy"]["N_st"] for k, v in r9["forces"].items() if k.startswith(f"{f:.0f}_"))
+                   for f in (517.0, 600.0)}
+    frame_top = {f: max(n["pre_break_frame_max_N_st"] for (ff, _), n in nst.items() if ff == f) for f in latched_leg}
+    rows = [r for r in r9["rows"] if r["design"] == "v3 merged" and r["basis"].startswith("N_st")]
+    assert len(rows) == 9
+    for r in rows:
+        f = float(re.match(r"N_st (\d+) N", r["basis"]).group(1))
+        assert r["factor"] >= frame_top[f] / latched_leg[f] - 1e-4, r["item"]
+        if "spine" in r["item"]:
+            assert r["factor"] >= nst[(f, 0.30)]["spine_max_pose_ratio"] - 1e-4, r["item"]
+            assert nst[(f, 0.30)]["spine_frames"] > 0

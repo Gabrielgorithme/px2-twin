@@ -1,6 +1,6 @@
 # Trigger pull: the two models settled (TRIG-12)
 
-2026-12-01, rework 2 after audits TRIG-12.1 and TRIG-12.2. Every number is `simulated` (2D latch twin, rigid parts,
+2026-12-01, rework 3 after audits TRIG-12.1, TRIG-12.2 and TRIG-12.3. Every number is `simulated` (2D latch twin, rigid parts,
 Coulomb friction, quasi-static) unless it is labelled `CAD` (read from `data/cad_snapshots/2026-12-01_asbuilt.json`)
 or `assumed`. Every number is on the code as merged with main after TRIG-11 (exact nut-sear contact): the v3 pulls
 are 0.4-1.6 % below the first two submissions, the as-built ones are unchanged (section 0b). Scripts, all from the
@@ -14,8 +14,9 @@ repository root:
   `pull_model_cases.json` (4 workers, 2 min 12 s on Winder). Runs `hold_flat` / `hold_contact` / `hold_cad_seat`
   force the hold test (the break) onto one string arm, for comparison.
 - `python docs/trigger_v3/pull_model_runmax.py`: N_ns and N_st over whole true runs (the latch taking the load, the
-  latched pose, every pull pose), legacy against what the run reports. Output `pull_model_runmax.json` (3 workers,
-  35 s).
+  latched pose, every pull pose), legacy against what the run reports, and N_st frame by frame up to the break with
+  the review's spine criterion (sear-trigger contact within 0.05 mm of a corner). Output `pull_model_runmax.json`
+  (3 workers, 45 s).
 - `python docs/trigger_v3/pull_model_r8.py`: finger band from the CAD blade, R8 as D5 writes it. Output
   `pull_model_r8.json`. No solve.
 - `python docs/trigger_v3/pull_model_r9.py`: force envelope and every R9 figure on file, restated. Output
@@ -23,6 +24,16 @@ repository root:
 - `python docs/trigger_v3/pull_model_levers.py`: design levers and sensitivities.
 - Tests: `python -m pytest -q px2_twin/sims/latch_contact/test_trig12.py` (14 tests).
 - Every JSON writer uses LF (`newline="\n"`).
+
+## 0c. What rework 3 changed (audit TRIG-12.3)
+
+The pull model, the governing rule, R8 and the code are unchanged (no file under `px2_twin/` changed in this rework).
+Only the R9 restatement of N_st-driven figures and its tables.
+
+| Finding | Change | Where |
+|---|---|---|
+| F1: N_st-driven R9 rows restated on the latched-pose ratio, below the N_st the run's frames carry | On v3 the reported N_st grows toward the break: from about 3.1° (mu 0.30) it comes from the easing-off sense (+1,-1) while legacy falls. The pre-break frame maximum is **361.2 N at 517 N and 418.3 N at 600 N** (mu 0.30, at 4.297° / 4.281°, 0.001 / 0.000 mm from the trigger corner, i.e. on the spine), against latched 322.8 / 374.8 N (×1.119 / ×1.116). Each N_st figure is now restated on the basis it was computed on. (a) The spine rows (review B2: largest frame N_st on the spine, 172 N at 517 N, mu 0.30) on the spine frames of this branch's runs, by the review's own criterion (13 frames, 2.875–4.297°). Three readings are printed: direct 361.2 / 172 = 2.100, ratio of maxima 361.2 / 183.8 = 1.966, largest per-pose ratio 2.217. The largest is applied: **spine 3725 → 5546 MPa at 517 N, 4013 → 5962 MPa at 600 N** (was 4947 / 5328; the auditor's direct reading gives 5398 / 5815). (b) The "worst over mu" N_st rows on the frame maximum, not the latched pose: 418.3 / 271.4 = **1.5411** at 600 N (was 1.3810). Tail-dowel tilt 4043 → **4270** MPa, flat land 1602 → 1692, trigger blade bond 6.21 → 6.94 MPa, sear tail 99.4 → 111, hook 60.8 → 67.8, 7075 under the trigger blade 51.1 → 57.0, tail dowel seat 20.7 → 23.1. No verdict flips: spine and tilt already failed, the rest keep margin. Section 8 corrected. No request carried the old spine figure; it was in the report's TRIG-02 line, now corrected. | section 4.2; `pull_model_r9.py`, `pull_model_runmax.py` |
+| F2: run-maximum table missed the 600 N, mu 0.30 row; no N_st columns | The table prints all six runs (600 N, mu 0.30: creep legacy 949.2 (8.807), creep now 979.0, pull legacy 920.7, envelope **983.8**). A second table gives N_st per run: latched legacy / reported, pre-break frame maximum with its pose, source and corner distance, frame max / latched, spine frames, and the largest per-pose ratio. Both tables are printed by `pull_model_r9.py` from the JSON. | section 4.2 |
 
 ## 0b. What rework 2 changed (audit TRIG-12.2)
 
@@ -196,7 +207,9 @@ Forces in N.
 - The largest N_ns is the rest state with the CAD arm (= legacy × 9.0831/8.5).
 - The largest N_st is the advancing pull with the CAD arm.
 - Factor = envelope / legacy. The legacy force is the one every R9 figure on file was computed from.
-- Worst over mu: N_ns 1.0686, N_st 1.3810 (600 N) / 1.3813 (517 N).
+- Worst over mu at the latched pose: N_ns 1.0686, N_st 1.3810 (600 N) / 1.3813 (517 N). These are latched-pose
+  factors only. N_st grows along the pull (up to ×1.119 the latched envelope before the break, section 4.2), so the
+  N_st-driven R9 figures are restated on the pre-break frame maximum (1.5411 at 600 N), not on these.
 - Over a whole run the largest N_ns is the envelope at a pull pose near 3° (600 N, mu 0.30: 983.8 N); the frames of the
   latch taking the load now read 979.0 N (`pull_model_runmax.py`, section 4.2).
 - As-built envelope, 517 / 600 N (`pull_model_cases.json`, `latched_envelope`): N_ns 1089.8 / 1264.8 N; N_st
@@ -216,9 +229,18 @@ Three designs are listed, because their figures are all on file:
 - **TRIG-03 A2**: TRIG-03's second submission, set aside by audit TRIG-03.2. Its F3 and F4 figures are included.
 - **TRIG-03 A4**: TRIG-03's third submission, in audit now (branch `task/TRIG-03`, commit 3d28fca).
 
-**Two bases.**
-- v3 merged figures were computed at the latched pose (or as worst cases over mu). Factor = envelope / legacy at
-  that pose, same code (section 4.1): N_ns 1.0686 = 9.0831 / 8.5 at every mu; N_st 1.157-1.764.
+**Bases.** Each figure is restated against the force the twin now reports on the poses the figure was computed on.
+- v3 merged, N_ns: latched pose (or worst over mu). Factor = envelope / legacy at that pose, same code (section 4.1):
+  1.0686 = 9.0831 / 8.5. It is 1.0686 at every recorded pose of every run, so the latched ratio is exact for N_ns.
+- v3 merged, N_st, worst over mu (D13, 02_profiles, review R9a/R9c): restated on the largest N_st any held frame
+  reports up to the break, over mu: 418.3 / 271.4 = **1.5411** at 600 N (audit TRIG-12.3 F1). The latched-only
+  ratio 1.3810 would leave out up to ×1.116 that the pull path carries before the break (N_st table below).
+- v3 merged, N_st on the spine (review B2, `handcalc_review.py`: the largest frame N_st where the sear-trigger
+  contact is within 0.05 mm of a corner; 172 N at 517 N, mu 0.30; its 600 N figure is ×600/517): restated on the
+  spine frames of this branch's runs, picked by the same criterion. Three readings are printed in the basis column;
+  the largest is applied, so nothing gets easier: direct (spine max now / N used), ratio of maxima (spine max now /
+  legacy spine max now) and the largest per-pose ratio (now / legacy at the same pose). The per-pose ratio governs:
+  2.217 / 2.208.
 - TRIG-03's figures were computed from the largest N_ns of a whole run: 956.0 N at 600 N and 823.8 N at 517 N, mu
   0.30, read from the frames before TRIG-11 was merged. Those maxima are not at the latched pose. They are a transient
   of the flat formula while the latch takes the load: the formula's arm, the string height above the nut pivot, is
@@ -241,25 +263,37 @@ latch taking the load):
 | 517 | 0.3 | 817.9 (8.807) | 843.6 | 793.3 | 847.7 | **847.7** |
 | 600 | 0.05 | 869.5 (8.807) | 896.9 | 843.0 | 900.9 | **900.9** |
 | 600 | 0.15 | 899.8 (8.807) | 928.0 | 872.5 | 932.3 | **932.3** |
+| 600 | 0.3 | 949.2 (8.807) | 979.0 | 920.7 | 983.8 | **983.8** |
+
+N_st over the same runs (`pull_model_runmax.json`, `N_st_pre_break`; N). "Pre-break frame max" is the largest N_st_N of the trigger_pull frames up to the break, with the pose, the friction sense / model it comes from, and the distance of the sear-trigger contact from the nearest convex corner (`sim.contact_corner_distances`, on the corner geometry the sim's own corner check uses). "Spine frames" are the frames within 0.05 mm of a corner, the review's B2 criterion (`handcalc_review.py`). "Largest per-pose ratio" is reported / legacy at the same pose.
+
+| load | mu | N_st latched: legacy / reported | N_st pre-break frame max (trigger deg; from; st corner mm) | frame max / latched reported | spine frames (deg) | spine max: reported / legacy | largest per-pose ratio |
+|---|---|---|---|---|---|---|---|
+| 517 | 0.05 | 233.7 / 270.4 | **271.8** (2.2500; statics_cad_seat; 0.207) | 1.0052 | 5 (2.875-3.375) | 271.8 / 235.4 | 1.1651 |
+| 517 | 0.15 | 214.8 / 292.0 | **296.9** (3.7500; statics_cad_seat senses (+1,-1); 0.001) | 1.0169 | 8 (2.875-3.750) | 296.9 / 216.0 | 1.4375 |
+| 517 | 0.3 | 183.0 / 322.8 | **361.2** (4.2970; statics_cad_seat senses (+1,-1); 0.001) | 1.1190 | 13 (2.875-4.297) | 361.2 / 183.8 | 2.2169 |
+| 600 | 0.05 | 271.4 / 314.0 | **315.7** (2.3750; statics_cad_seat; 0.170) | 1.0053 | 5 (2.875-3.344) | 315.7 / 273.5 | 1.1640 |
+| 600 | 0.15 | 249.5 / 339.1 | **344.5** (3.7340; statics_cad_seat senses (+1,-1); 0.001) | 1.0160 | 8 (2.875-3.734) | 344.5 / 250.9 | 1.4351 |
+| 600 | 0.3 | 212.6 / 374.8 | **418.3** (4.2810; statics_cad_seat senses (+1,-1); 0.000) | 1.1159 | 13 (2.875-4.281) | 418.3 / 213.5 | 2.2075 |
 
 | design | rule | item | on file | basis | factor | restated | limit | verdict | source |
 |---|---|---|---|---|---|---|---|---|---|
 | v3 merged | R9a | nose dowel on nut blade, flat land, Hertz | 1879 | N_ns 600 N mu 0.3, latched (sqrt) | 1.0686 | **1942** | 3000 | PASS | 02_profiles.md R9a (designer), review agrees |
 | v3 merged | R9a | nose dowel on nut blade, axis tilt 2-5.6 mrad (upper end) | 4000 | N_ns 600 N, worst over mu, latched (sqrt) | 1.0686 | **4135** | 3000 | FAIL (was FAIL) | 05_review.md R9a (handcalc_review.py misalignment) |
-| v3 merged | R9a | tail dowel on trigger blade, flat land, Hertz | 1363 | N_st 600 N, worst over mu, latched (sqrt) | 1.3810 | **1602** | 3000 | PASS | D13 (00_constraints.md), review agrees |
-| v3 merged | R9a | tail dowel on trigger blade, axis tilt (upper end) | 3440 | N_st 600 N, worst over mu, latched (sqrt) | 1.3810 | **4043** | 3000 | FAIL (was FAIL) | 05_review.md R9a |
-| v3 merged | R9a | tail dowel on the R0.1 blade spine, 517 N | 3725 | N_st 517 N mu 0.3, latched (sqrt) | 1.7639 | **4947** | 3000 | FAIL (was FAIL) | 05_review.md B2 (N_st on the spine at mu 0.30) |
-| v3 merged | R9a | tail dowel on the R0.1 blade spine, 600 N | 4013 | N_st 600 N mu 0.3, latched (sqrt) | 1.7631 | **5328** | 3000 | FAIL (was FAIL) | 05_review.md B2 |
+| v3 merged | R9a | tail dowel on trigger blade, flat land, Hertz | 1363 | N_st 600 N, worst over mu: pre-break frame max 418.3 / legacy latched 271.4 (latched-only ratio 1.3810, not applied) (sqrt) | 1.5411 | **1692** | 3000 | PASS | D13 (00_constraints.md), review agrees |
+| v3 merged | R9a | tail dowel on trigger blade, axis tilt (upper end) | 3440 | N_st 600 N, worst over mu: pre-break frame max 418.3 / legacy latched 271.4 (latched-only ratio 1.3810, not applied) (sqrt) | 1.5411 | **4270** | 3000 | FAIL (was FAIL) | 05_review.md R9a |
+| v3 merged | R9a | tail dowel on the R0.1 blade spine, 517 N | 3725 | N_st 517 N mu 0.3, 13 spine frames 2.875-4.297 deg: direct 361.2 / 172.0 used = 2.1000; ratio of maxima 361.2 / 183.8 = 1.9655; largest per-pose ratio 2.2169; applied: per-pose (sqrt) | 2.2169 | **5546** | 3000 | FAIL (was FAIL) | 05_review.md B2 (N_st on the spine at mu 0.30) |
+| v3 merged | R9a | tail dowel on the R0.1 blade spine, 600 N | 4013 | N_st 600 N mu 0.3, 13 spine frames 2.875-4.281 deg: direct 418.3 / 199.6 used = 2.0956; ratio of maxima 418.3 / 213.5 = 1.9592; largest per-pose ratio 2.2075; applied: per-pose (sqrt) | 2.2075 | **5962** | 3000 | FAIL (was FAIL) | 05_review.md B2 |
 | v3 merged | R9b | 7075 under the nut blade | 103 | N_ns 600 N, worst over mu, latched | 1.0686 | **110.1** | 250 | PASS | 02_profiles.md R9b; 05_review.md R9b agrees |
 | v3 merged | R9b | nut blade pocket, square end wall, all the drag | 67 | N_ns 600 N mu 0.3, latched | 1.0686 | **71.6** | 250 | PASS | 02_profiles.md R9c line (277 N at mu 0.30) |
-| v3 merged | R9b | 7075 under the trigger blade | 37 | N_st 600 N, worst over mu, latched | 1.3810 | **51.1** | 250 | PASS | 02_profiles.md R9b |
+| v3 merged | R9b | 7075 under the trigger blade | 37 | N_st 600 N, worst over mu: pre-break frame max 418.3 / legacy latched 271.4 (latched-only ratio 1.3810, not applied) | 1.5411 | **57.02** | 250 | PASS | 02_profiles.md R9b |
 | v3 merged | R9b | sear cheek holes (nose dowel) | 88 | N_ns 600 N, worst over mu, latched | 1.0686 | **94.04** | 250 | PASS | 02_profiles.md R9b |
-| v3 merged | R9b | tail dowel seat | 15 | N_st 600 N, worst over mu, latched | 1.3810 | **20.71** | 250 | PASS | 02_profiles.md R9b |
+| v3 merged | R9b | tail dowel seat | 15 | N_st 600 N, worst over mu: pre-break frame max 418.3 / legacy latched 271.4 (latched-only ratio 1.3810, not applied) | 1.5411 | **23.12** | 250 | PASS | 02_profiles.md R9b |
 | v3 merged | R9c | nut blade bond alone at release, open outboard end (B3) | 13.8 | N_ns 600 N mu 0.3, latched | 1.0686 | **14.75** | 10 | FAIL (was FAIL) | 05_review.md B3 (0.30 x 922.7 / 20.1 mm2) |
-| v3 merged | R9c | trigger blade bond | 4.5 | N_st 600 N, worst over mu, latched | 1.3810 | **6.214** | 10 | PASS | 05_review.md R9c |
+| v3 merged | R9c | trigger blade bond | 4.5 | N_st 600 N, worst over mu: pre-break frame max 418.3 / legacy latched 271.4 (latched-only ratio 1.3810, not applied) | 1.5411 | **6.935** | 10 | PASS | 05_review.md R9c |
 | v3 merged | R9d | sear cheeks, root bending | 154 | N_ns 600 N, worst over mu, latched | 1.0686 | **164.6** | 251.5 | PASS | 02_profiles.md R9d (review: 149) |
-| v3 merged | R9d | sear centre-plate tail, root bending | 72 | N_st 600 N, worst over mu, latched | 1.3810 | **99.43** | 251.5 | PASS | 02_profiles.md R9d (review: 65) |
-| v3 merged | R9d | trigger hook, root bending | 44 | N_st 600 N, worst over mu, latched | 1.3810 | **60.76** | 251.5 | PASS | 02_profiles.md R9d |
+| v3 merged | R9d | sear centre-plate tail, root bending | 72 | N_st 600 N, worst over mu: pre-break frame max 418.3 / legacy latched 271.4 (latched-only ratio 1.3810, not applied) | 1.5411 | **111** | 251.5 | PASS | 02_profiles.md R9d (review: 65) |
+| v3 merged | R9d | trigger hook, root bending | 44 | N_st 600 N, worst over mu: pre-break frame max 418.3 / legacy latched 271.4 (latched-only ratio 1.3810, not applied) | 1.5411 | **67.81** | 251.5 | PASS | 02_profiles.md R9d |
 | v3 merged | R9d | nut catch, root bending | 84 | N_ns 600 N, worst over mu, latched | 1.0686 | **89.76** | 251.5 | PASS | 02_profiles.md R9d |
 | v3 merged | R9d | sear lock pin (hardened), shear | 215 | N_ns 600 N, worst over mu, latched | 1.0686 | **229.7** |  | no limit in R9 | 05_review.md R9d (no limit in R9d: hardened pin) |
 | v3 merged | R9d | nose cross-dowel bending (hardened) | 305 | N_ns 600 N, worst over mu, latched | 1.0686 | **325.9** |  | no limit in R9 | 02_profiles.md R9d (no limit in R9d: hardened) |
@@ -289,16 +323,18 @@ latch taking the load):
 | TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | insert | unnotched bending, largest on the path, 517 N (fatigue) | 647 | N_ns 517 N mu 0.3: run max 847.7 / 823.8 used (latched ratio 1.0686, not applied) | 1.0290 | **665.8** | 764 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
 
 What moves:
-- Every N_st-driven figure of the merged v3 rises by 1.16-1.76: the legacy N_st was low because its nut-sear friction
-  was reversed. Every N_ns-driven figure rises by 1.0686, the CAD arm.
+- Every N_st-driven figure of the merged v3 rises by 1.54 (worst over mu, frame maximum) to 2.22 (spine, per-pose):
+  the legacy N_st was low because its nut-sear friction was reversed, and the easing-off sense raises N_st toward
+  the break. Every N_ns-driven figure rises by 1.0686, the CAD arm.
 - **One verdict flips: TRIG-03 A2's bond alone on its generated flat floors, 9.91 → 10.20 MPa > 10** (audit TRIG-03.2
   F4's figure). A2 is already set aside by that audit.
 - **TRIG-03 A4 (in audit): bond alone at width 6.4 (the brief's stoned edges), 600 N, mu 0.30: 9.71 → 9.99 MPa against
   10, a margin of 0.008 MPa (0.08 %).** At 6.5 / 6.6 wide: 9.84 / 9.69. At 517 N: 8.61. Every other A4 figure keeps a
   clear margin: shoulder flat 212.9 MPa (h 0.31) against 250; tip-root peak 548.5 / 472.3 against TRIG-03's 1000 /
   764; unnotched bending 772.8 / 665.8 against the same.
-- The R9a failures of the merged v3 (tilt, spine) were failures already, and they grow: spine 4013 → 5328 MPa at
-  600 N (TRIG-02).
+- The R9a failures of the merged v3 (tilt, spine) were failures already, and they grow: spine 3725 → **5546** MPa at
+  517 N and 4013 → **5962** MPa at 600 N on 361.2 / 418.3 N on the spine; tail-dowel tilt 3440 → 4270 MPa
+  (TRIG-02). A spine radius sized for 3000 MPa must carry those loads (R scales with N at fixed p0).
 - The merged v3 bond at release (review B3, open outboard end) grows 13.8 → 14.75 MPa (was a failure; TRIG-03's
   closed pocket is the fix in progress).
 - **Correction to the first rework.** It restated A2's nominal-footprint bond as 9.35 x 1.0681 = 9.987 MPa and said
@@ -528,10 +564,16 @@ The design change itself is TRIG-04, the blade shape CAD-05.
   - the CAD arm bounds the string torque, and the contact arm of the simulated seat does not;
   - "largest of four" is not a proven upper bound on the true pull, because with the CAD outline the nut-sear contact
     moves too (audit TRIG-12.1, out of scope).
-- The R9 restatement scales the figures on file by the force factor; the hand calcs are not redone. Approximations:
-  the merged v3 figures take the latched-pose ratio, also where they were peak-held figures (N_ns: the ratio is
-  1.0686 at every recorded pose of every run, `pull_model_runmax.json`, so this one is exact); the tilted line contact
-  is scaled by the square root. The R9a spine and tilt figures belong to TRIG-02, the insert figures to TRIG-03.
+- The R9 restatement scales the figures on file by the force factor; the hand calcs are not redone. Bases: N_ns
+  figures take the latched-pose ratio, which is exact (1.0686 at every recorded pose of every run,
+  `pull_model_runmax.json`). N_st figures do **not** take the latched ratio: the per-pose N_st ratio runs from 1.16
+  (mu 0.05) to 2.22 (mu 0.30, last pre-break frame), so worst-over-mu N_st figures take the pre-break frame maximum
+  and the spine figures the spine frames (section 4.2, audit TRIG-12.3 F1). The tilted line contact is scaled by
+  the square root. `handcalc_review.py` itself was not rerun (it reads the review's saved run set); its spine
+  criterion was applied to this branch's frames instead. N_st growth toward the break is checked on the 1/8° grid
+  only. The R9a spine and tilt figures belong to TRIG-02, the insert figures to TRIG-03.
+- For information, not applied (N_ns closed in audit TRIG-12.3): the largest N_ns over a run is 1.004 × the latched
+  envelope (983.8 / 979.4 N at 600 N, mu 0.30), at a pull pose near 3°.
 - The frames of the latch taking the load carry the legacy evaluator's settling sense with the governing string
   torque, not the envelope over four friction senses: nobody is pulling the trigger while the latch takes the load.
   Their N_ns (979.0 N at 600 N, mu 0.30) is below the latched envelope (979.4 N) and the run's largest (983.8 N), so
