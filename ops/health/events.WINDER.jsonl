@@ -15,3 +15,4 @@
 {"t": "2026-12-01T01:58:15+01:00", "pc": "WINDER", "kind": "blocker", "text": "STR-05 parked after 3 failed audits"}
 {"t": "2026-12-01T03:00:02+01:00", "pc": "WINDER", "kind": "info", "text": "WINDER VIS 03:00: headless Edge render checks time out (CDP recv >120 s on the look switch, picks ~1 min); passed 21:27 on the same code. PC loaded."}
 {"t": "2026-12-01T03:55:52+01:00", "pc": "WINDER", "kind": "info", "text": "VIS-01 render checks (headless Edge, SwiftShader) 03:35-03:56: steps 01-03 pass but take 2-9 min each, step 04 look switch exceeds the 600 s CDP timeout; Winder CPU 100 % (string_opt sweep 4 workers + 2 pytest runs). Same code passed in about 3 min at 21:27."}
+{"t": "2026-12-01T04:31:25+01:00", "pc": "WINDER", "kind": "info", "text": "WINDER: full pytest suite took over 10 min for BAL-06 (single run, nothing else of BAL's running)"}
