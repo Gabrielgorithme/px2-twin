@@ -8,8 +8,9 @@ Model (all `assumed`; loads `simulated`):
     only where the generator's nut body has 7075 directly under the insert's back (the clipped step ends at the R_p
     periphery). Bond lines from D12 (0.05 +- 0.03) under the deep floor; under the tip the same line plus the
     rebate-minus-step fit (0.00 / +0.02). E_a 2 and 3 GPa (EA 9492 / DP460 class).
-  * Support cases: "drawn" = foundation wherever 7075 is under the back; "no_wedge" = nothing under the tip where the
-    7075 below it is thinner than 0.35 (the thin R_p wedge taken as not supporting); "soft3" = every line x3 (stand-in
+  * Support cases: "drawn" = foundation wherever 7075 is under the back; "no_wedge" = nothing under the insert where the
+    7075 below it is thinner than 0.35 in the outboard half (the thin R_p wedge near the catch edge taken as not
+    supporting; same rule for every variant); "soft3" = every line x3 (stand-in
     for the 7075 substrate compliance, which the Winkler model ignores).
   * Load N_ns (true runs, 517 / 600 N, mu 0.30 = the largest) as a point load swept over the contact path: latched
     s 0, creep -0.015..+0.018, release slide outward to s 1.345 (start of the catch-edge break).
@@ -138,8 +139,8 @@ def solve(g, P, s_loads, E_a, line_deep, fit, case):
     if case == "soft3":
         line = line * 3.0
     sup = g["under"] > 1e-3
-    if case == "no_wedge":
-        sup = sup & ~(tip & (g["under"] < 0.35))
+    if case == "no_wedge":                      # outboard half (toward the catch edge), any section
+        sup = sup & ~((s > 0.0) & (g["under"] < 0.35))
     k = np.where(sup, _M(E_a) * W / line, 0.0)
     D = np.zeros((n - 2, n))
     for i in range(1, n - 1):

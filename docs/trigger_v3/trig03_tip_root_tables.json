@@ -72,12 +72,12 @@
    "nut_r_max_near_tip": 8.0549,
    "envelope": {
     "517": {
-     "root_sag_nom_MPa_max": 35.4,
+     "root_sag_nom_MPa_max": 35.8,
      "root_sag_nom_MPa_drawn_max": 25.1,
      "unnotched_max_MPa": 646.8
     },
     "600": {
-     "root_sag_nom_MPa_max": 41.1,
+     "root_sag_nom_MPa_max": 41.5,
      "root_sag_nom_MPa_drawn_max": 29.1,
      "unnotched_max_MPa": 750.6
     }
@@ -90,8 +90,8 @@
     {
      "root_r": 0.03,
      "Kt": 3.317,
-     "peak_600_MPa": 136.0,
-     "peak_517_MPa": 117.0,
+     "peak_600_MPa": 138.0,
+     "peak_517_MPa": 119.0,
      "peak_600_drawn_MPa": 97.0,
      "static_600_ok": true,
      "fatigue_517_1e5_ok": true,
@@ -100,8 +100,8 @@
     {
      "root_r": 0.05,
      "Kt": 2.787,
-     "peak_600_MPa": 115.0,
-     "peak_517_MPa": 99.0,
+     "peak_600_MPa": 116.0,
+     "peak_517_MPa": 100.0,
      "peak_600_drawn_MPa": 81.0,
      "static_600_ok": true,
      "fatigue_517_1e5_ok": true,
@@ -110,8 +110,8 @@
     {
      "root_r": 0.08,
      "Kt": 2.371,
-     "peak_600_MPa": 97.0,
-     "peak_517_MPa": 84.0,
+     "peak_600_MPa": 98.0,
+     "peak_517_MPa": 85.0,
      "peak_600_drawn_MPa": 69.0,
      "static_600_ok": true,
      "fatigue_517_1e5_ok": true,
@@ -120,8 +120,8 @@
     {
      "root_r": 0.1,
      "Kt": 2.197,
-     "peak_600_MPa": 90.0,
-     "peak_517_MPa": 78.0,
+     "peak_600_MPa": 91.0,
+     "peak_517_MPa": 79.0,
      "peak_600_drawn_MPa": 64.0,
      "static_600_ok": true,
      "fatigue_517_1e5_ok": true,
@@ -130,8 +130,8 @@
     {
      "root_r": 0.15,
      "Kt": 1.918,
-     "peak_600_MPa": 79.0,
-     "peak_517_MPa": 68.0,
+     "peak_600_MPa": 80.0,
+     "peak_517_MPa": 69.0,
      "peak_600_drawn_MPa": 56.0,
      "static_600_ok": true,
      "fatigue_517_1e5_ok": true,
@@ -140,8 +140,8 @@
    ],
    "sharp_root_bound": {
     "Kt_bound_r0.01": 12.83,
-    "peak_600_MPa": 527.0,
-    "peak_517_MPa": 454.0
+    "peak_600_MPa": 533.0,
+    "peak_517_MPa": 459.0
    },
    "shoulder": [
     {
@@ -317,10 +317,10 @@
      "E_a": 3.0,
      "line": 0.02,
      "fit": 0.0,
-     "root_sag_Nmm": 12.8,
-     "root_sag_nom_MPa": 27.5,
+     "root_sag_Nmm": 12.9,
+     "root_sag_nom_MPa": 27.7,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 73.5,
+     "root_hog_nom_MPa": 74.2,
      "s_load_root_hog": -0.015,
      "max_unnotched_back_MPa": 236.8,
      "max_unnotched_face_MPa": 444.9,
@@ -334,14 +334,14 @@
      "E_a": 3.0,
      "line": 0.02,
      "fit": 0.02,
-     "root_sag_Nmm": 16.5,
-     "root_sag_nom_MPa": 35.4,
+     "root_sag_Nmm": 16.6,
+     "root_sag_nom_MPa": 35.8,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 103.5,
+     "root_hog_nom_MPa": 104.1,
      "s_load_root_hog": 0.045,
      "max_unnotched_back_MPa": 281.4,
      "max_unnotched_face_MPa": 498.8,
-     "bond_comp_max_MPa": 489.7,
+     "bond_comp_max_MPa": 489.6,
      "bond_tension_max_MPa": 36.4
     },
     {
@@ -351,15 +351,15 @@
      "E_a": 3.0,
      "line": 0.05,
      "fit": 0.0,
-     "root_sag_Nmm": 9.0,
-     "root_sag_nom_MPa": 19.4,
+     "root_sag_Nmm": 9.3,
+     "root_sag_nom_MPa": 20.0,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 94.4,
+     "root_hog_nom_MPa": 95.2,
      "s_load_root_hog": 0.164,
-     "max_unnotched_back_MPa": 295.0,
-     "max_unnotched_face_MPa": 517.7,
-     "bond_comp_max_MPa": 459.5,
-     "bond_tension_max_MPa": 35.2
+     "max_unnotched_back_MPa": 295.1,
+     "max_unnotched_face_MPa": 517.8,
+     "bond_comp_max_MPa": 459.4,
+     "bond_tension_max_MPa": 35.1
     },
     {
      "F": 517,
@@ -368,15 +368,15 @@
      "E_a": 3.0,
      "line": 0.05,
      "fit": 0.02,
-     "root_sag_Nmm": 1.8,
-     "root_sag_nom_MPa": 3.8,
+     "root_sag_Nmm": 2.0,
+     "root_sag_nom_MPa": 4.3,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 110.1,
+     "root_hog_nom_MPa": 110.8,
      "s_load_root_hog": 0.204,
      "max_unnotched_back_MPa": 319.3,
      "max_unnotched_face_MPa": 549.7,
-     "bond_comp_max_MPa": 416.7,
-     "bond_tension_max_MPa": 30.8
+     "bond_comp_max_MPa": 416.6,
+     "bond_tension_max_MPa": 30.7
     },
     {
      "F": 517,
@@ -388,12 +388,12 @@
      "root_sag_Nmm": 0.0,
      "root_sag_nom_MPa": 0.0,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 104.6,
+     "root_hog_nom_MPa": 105.4,
      "s_load_root_hog": 0.264,
-     "max_unnotched_back_MPa": 322.8,
+     "max_unnotched_back_MPa": 322.9,
      "max_unnotched_face_MPa": 555.9,
      "bond_comp_max_MPa": 409.0,
-     "bond_tension_max_MPa": 31.0
+     "bond_tension_max_MPa": 30.9
     },
     {
      "F": 517,
@@ -405,12 +405,12 @@
      "root_sag_Nmm": 0.0,
      "root_sag_nom_MPa": 0.0,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 123.2,
-     "s_load_root_hog": 0.334,
+     "root_hog_nom_MPa": 123.9,
+     "s_load_root_hog": 0.324,
      "max_unnotched_back_MPa": 348.4,
      "max_unnotched_face_MPa": 591.8,
      "bond_comp_max_MPa": 371.0,
-     "bond_tension_max_MPa": 31.5
+     "bond_tension_max_MPa": 31.4
     },
     {
      "F": 517,
@@ -422,12 +422,12 @@
      "root_sag_Nmm": 0.0,
      "root_sag_nom_MPa": 0.0,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 121.4,
-     "s_load_root_hog": 0.456,
+     "root_hog_nom_MPa": 122.0,
+     "s_load_root_hog": 0.446,
      "max_unnotched_back_MPa": 357.0,
-     "max_unnotched_face_MPa": 605.8,
+     "max_unnotched_face_MPa": 605.9,
      "bond_comp_max_MPa": 357.9,
-     "bond_tension_max_MPa": 26.8
+     "bond_tension_max_MPa": 26.7
     },
     {
      "F": 517,
@@ -439,12 +439,12 @@
      "root_sag_Nmm": 0.0,
      "root_sag_nom_MPa": 0.0,
      "s_load_root_sag": -0.015,
-     "root_hog_nom_MPa": 139.3,
-     "s_load_root_hog": 0.546,
-     "max_unnotched_back_MPa": 375.3,
+     "root_hog_nom_MPa": 139.8,
+     "s_load_root_hog": 0.536,
+     "max_unnotched_back_MPa": 375.2,
      "max_unnotched_face_MPa": 632.9,
      "bond_comp_max_MPa": 335.4,
-     "bond_tension_max_MPa": 27.5
+     "bond_tension_max_MPa": 27.3
     },
     {
      "F": 517,
@@ -725,14 +725,14 @@
      "E_a": 3.0,
      "line": 0.02,
      "fit": 0.0,
-     "root_sag_Nmm": 14.8,
-     "root_sag_nom_MPa": 31.9,
+     "root_sag_Nmm": 14.9,
+     "root_sag_nom_MPa": 32.1,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 85.3,
+     "root_hog_nom_MPa": 86.1,
      "s_load_root_hog": -0.015,
      "max_unnotched_back_MPa": 274.8,
      "max_unnotched_face_MPa": 516.3,
-     "bond_comp_max_MPa": 697.5,
+     "bond_comp_max_MPa": 697.4,
      "bond_tension_max_MPa": 56.7
     },
     {
@@ -742,15 +742,15 @@
      "E_a": 3.0,
      "line": 0.02,
      "fit": 0.02,
-     "root_sag_Nmm": 19.1,
-     "root_sag_nom_MPa": 41.1,
+     "root_sag_Nmm": 19.3,
+     "root_sag_nom_MPa": 41.5,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 120.1,
+     "root_hog_nom_MPa": 120.8,
      "s_load_root_hog": 0.045,
-     "max_unnotched_back_MPa": 326.5,
+     "max_unnotched_back_MPa": 326.6,
      "max_unnotched_face_MPa": 578.8,
      "bond_comp_max_MPa": 568.2,
-     "bond_tension_max_MPa": 42.3
+     "bond_tension_max_MPa": 42.2
     },
     {
      "F": 600,
@@ -759,15 +759,15 @@
      "E_a": 3.0,
      "line": 0.05,
      "fit": 0.0,
-     "root_sag_Nmm": 10.5,
-     "root_sag_nom_MPa": 22.5,
+     "root_sag_Nmm": 10.8,
+     "root_sag_nom_MPa": 23.2,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 109.6,
+     "root_hog_nom_MPa": 110.4,
      "s_load_root_hog": 0.164,
-     "max_unnotched_back_MPa": 342.4,
+     "max_unnotched_back_MPa": 342.5,
      "max_unnotched_face_MPa": 600.8,
      "bond_comp_max_MPa": 533.2,
-     "bond_tension_max_MPa": 40.8
+     "bond_tension_max_MPa": 40.7
     },
     {
      "F": 600,
@@ -776,14 +776,31 @@
      "E_a": 3.0,
      "line": 0.05,
      "fit": 0.02,
-     "root_sag_Nmm": 2.0,
-     "root_sag_nom_MPa": 4.4,
+     "root_sag_Nmm": 2.3,
+     "root_sag_nom_MPa": 5.0,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 127.8,
+     "root_hog_nom_MPa": 128.6,
      "s_load_root_hog": 0.204,
-     "max_unnotched_back_MPa": 370.5,
+     "max_unnotched_back_MPa": 370.6,
      "max_unnotched_face_MPa": 637.9,
      "bond_comp_max_MPa": 483.5,
+     "bond_tension_max_MPa": 35.6
+    },
+    {
+     "F": 600,
+     "N": 956.0,
+     "case": "no_wedge",
+     "E_a": 2.0,
+     "line": 0.05,
+     "fit": 0.0,
+     "root_sag_Nmm": 0.0,
+     "root_sag_nom_MPa": 0.0,
+     "s_load_root_sag": 1.346,
+     "root_hog_nom_MPa": 122.3,
+     "s_load_root_hog": 0.264,
+     "max_unnotched_back_MPa": 374.7,
+     "max_unnotched_face_MPa": 645.2,
+     "bond_comp_max_MPa": 474.6,
      "bond_tension_max_MPa": 35.8
     },
     {
@@ -792,33 +809,16 @@
      "case": "no_wedge",
      "E_a": 2.0,
      "line": 0.05,
-     "fit": 0.0,
-     "root_sag_Nmm": 0.0,
-     "root_sag_nom_MPa": 0.0,
-     "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 121.4,
-     "s_load_root_hog": 0.264,
-     "max_unnotched_back_MPa": 374.6,
-     "max_unnotched_face_MPa": 645.1,
-     "bond_comp_max_MPa": 474.7,
-     "bond_tension_max_MPa": 36.0
-    },
-    {
-     "F": 600,
-     "N": 956.0,
-     "case": "no_wedge",
-     "E_a": 2.0,
-     "line": 0.05,
      "fit": 0.02,
      "root_sag_Nmm": 0.0,
      "root_sag_nom_MPa": 0.0,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 143.0,
-     "s_load_root_hog": 0.334,
+     "root_hog_nom_MPa": 143.7,
+     "s_load_root_hog": 0.324,
      "max_unnotched_back_MPa": 404.3,
      "max_unnotched_face_MPa": 686.8,
-     "bond_comp_max_MPa": 430.6,
-     "bond_tension_max_MPa": 36.6
+     "bond_comp_max_MPa": 430.5,
+     "bond_tension_max_MPa": 36.4
     },
     {
      "F": 600,
@@ -830,12 +830,12 @@
      "root_sag_Nmm": 0.0,
      "root_sag_nom_MPa": 0.0,
      "s_load_root_sag": 1.346,
-     "root_hog_nom_MPa": 140.9,
-     "s_load_root_hog": 0.456,
+     "root_hog_nom_MPa": 141.6,
+     "s_load_root_hog": 0.446,
      "max_unnotched_back_MPa": 414.2,
      "max_unnotched_face_MPa": 703.1,
      "bond_comp_max_MPa": 415.3,
-     "bond_tension_max_MPa": 31.1
+     "bond_tension_max_MPa": 30.9
     },
     {
      "F": 600,
@@ -847,12 +847,12 @@
      "root_sag_Nmm": 0.0,
      "root_sag_nom_MPa": 0.0,
      "s_load_root_sag": -0.015,
-     "root_hog_nom_MPa": 161.7,
-     "s_load_root_hog": 0.546,
-     "max_unnotched_back_MPa": 435.5,
+     "root_hog_nom_MPa": 162.3,
+     "s_load_root_hog": 0.536,
+     "max_unnotched_back_MPa": 435.4,
      "max_unnotched_face_MPa": 734.5,
      "bond_comp_max_MPa": 389.2,
-     "bond_tension_max_MPa": 31.9
+     "bond_tension_max_MPa": 31.7
     },
     {
      "F": 600,
@@ -1955,12 +1955,12 @@
     "517": {
      "root_sag_nom_MPa_max": 0.0,
      "root_sag_nom_MPa_drawn_max": 0.0,
-     "unnotched_max_MPa": 574.7
+     "unnotched_max_MPa": 606.1
     },
     "600": {
      "root_sag_nom_MPa_max": 0.0,
      "root_sag_nom_MPa_drawn_max": 0.0,
-     "unnotched_max_MPa": 666.9
+     "unnotched_max_MPa": 703.4
     }
    },
    "kt": [
@@ -2203,10 +2203,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 236.5,
-     "max_unnotched_face_MPa": 279.3,
-     "bond_comp_max_MPa": 476.2,
-     "bond_tension_max_MPa": 32.7
+     "max_unnotched_back_MPa": 236.4,
+     "max_unnotched_face_MPa": 445.9,
+     "bond_comp_max_MPa": 603.0,
+     "bond_tension_max_MPa": 50.1
     },
     {
      "F": 517,
@@ -2220,10 +2220,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 236.5,
-     "max_unnotched_face_MPa": 279.3,
-     "bond_comp_max_MPa": 476.2,
-     "bond_tension_max_MPa": 32.7
+     "max_unnotched_back_MPa": 236.4,
+     "max_unnotched_face_MPa": 445.9,
+     "bond_comp_max_MPa": 603.0,
+     "bond_tension_max_MPa": 50.1
     },
     {
      "F": 517,
@@ -2237,10 +2237,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 297.0,
-     "max_unnotched_face_MPa": 354.3,
-     "bond_comp_max_MPa": 380.8,
-     "bond_tension_max_MPa": 26.6
+     "max_unnotched_back_MPa": 297.5,
+     "max_unnotched_face_MPa": 518.4,
+     "bond_comp_max_MPa": 461.2,
+     "bond_tension_max_MPa": 37.9
     },
     {
      "F": 517,
@@ -2254,10 +2254,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 297.0,
-     "max_unnotched_face_MPa": 354.3,
-     "bond_comp_max_MPa": 380.8,
-     "bond_tension_max_MPa": 26.6
+     "max_unnotched_back_MPa": 297.5,
+     "max_unnotched_face_MPa": 518.4,
+     "bond_comp_max_MPa": 461.2,
+     "bond_tension_max_MPa": 37.9
     },
     {
      "F": 517,
@@ -2271,10 +2271,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 330.7,
-     "max_unnotched_face_MPa": 393.5,
-     "bond_comp_max_MPa": 344.8,
-     "bond_tension_max_MPa": 24.5
+     "max_unnotched_back_MPa": 333.0,
+     "max_unnotched_face_MPa": 556.6,
+     "bond_comp_max_MPa": 410.5,
+     "bond_tension_max_MPa": 33.6
     },
     {
      "F": 517,
@@ -2288,10 +2288,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 330.7,
-     "max_unnotched_face_MPa": 393.5,
-     "bond_comp_max_MPa": 344.8,
-     "bond_tension_max_MPa": 24.5
+     "max_unnotched_back_MPa": 333.0,
+     "max_unnotched_face_MPa": 556.6,
+     "bond_comp_max_MPa": 410.5,
+     "bond_tension_max_MPa": 33.6
     },
     {
      "F": 517,
@@ -2305,10 +2305,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 379.7,
-     "max_unnotched_face_MPa": 444.1,
-     "bond_comp_max_MPa": 307.2,
-     "bond_tension_max_MPa": 21.9
+     "max_unnotched_back_MPa": 380.9,
+     "max_unnotched_face_MPa": 606.1,
+     "bond_comp_max_MPa": 359.2,
+     "bond_tension_max_MPa": 29.0
     },
     {
      "F": 517,
@@ -2322,10 +2322,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 379.7,
-     "max_unnotched_face_MPa": 444.1,
-     "bond_comp_max_MPa": 307.2,
-     "bond_tension_max_MPa": 21.9
+     "max_unnotched_back_MPa": 380.9,
+     "max_unnotched_face_MPa": 606.1,
+     "bond_comp_max_MPa": 359.2,
+     "bond_tension_max_MPa": 29.0
     },
     {
      "F": 517,
@@ -2611,10 +2611,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 274.4,
-     "max_unnotched_face_MPa": 324.2,
-     "bond_comp_max_MPa": 552.6,
-     "bond_tension_max_MPa": 37.9
+     "max_unnotched_back_MPa": 274.3,
+     "max_unnotched_face_MPa": 517.5,
+     "bond_comp_max_MPa": 699.8,
+     "bond_tension_max_MPa": 58.1
     },
     {
      "F": 600,
@@ -2628,10 +2628,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 274.4,
-     "max_unnotched_face_MPa": 324.2,
-     "bond_comp_max_MPa": 552.6,
-     "bond_tension_max_MPa": 37.9
+     "max_unnotched_back_MPa": 274.3,
+     "max_unnotched_face_MPa": 517.5,
+     "bond_comp_max_MPa": 699.8,
+     "bond_tension_max_MPa": 58.1
     },
     {
      "F": 600,
@@ -2645,10 +2645,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 344.7,
-     "max_unnotched_face_MPa": 411.2,
-     "bond_comp_max_MPa": 441.9,
-     "bond_tension_max_MPa": 30.9
+     "max_unnotched_back_MPa": 345.2,
+     "max_unnotched_face_MPa": 601.6,
+     "bond_comp_max_MPa": 535.2,
+     "bond_tension_max_MPa": 44.0
     },
     {
      "F": 600,
@@ -2662,10 +2662,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 344.7,
-     "max_unnotched_face_MPa": 411.2,
-     "bond_comp_max_MPa": 441.9,
-     "bond_tension_max_MPa": 30.9
+     "max_unnotched_back_MPa": 345.2,
+     "max_unnotched_face_MPa": 601.6,
+     "bond_comp_max_MPa": 535.2,
+     "bond_tension_max_MPa": 44.0
     },
     {
      "F": 600,
@@ -2679,10 +2679,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 383.8,
-     "max_unnotched_face_MPa": 456.6,
-     "bond_comp_max_MPa": 400.1,
-     "bond_tension_max_MPa": 28.5
+     "max_unnotched_back_MPa": 386.5,
+     "max_unnotched_face_MPa": 645.9,
+     "bond_comp_max_MPa": 476.4,
+     "bond_tension_max_MPa": 39.0
     },
     {
      "F": 600,
@@ -2696,10 +2696,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 383.8,
-     "max_unnotched_face_MPa": 456.6,
-     "bond_comp_max_MPa": 400.1,
-     "bond_tension_max_MPa": 28.5
+     "max_unnotched_back_MPa": 386.5,
+     "max_unnotched_face_MPa": 645.9,
+     "bond_comp_max_MPa": 476.4,
+     "bond_tension_max_MPa": 39.0
     },
     {
      "F": 600,
@@ -2713,10 +2713,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 440.7,
-     "max_unnotched_face_MPa": 515.3,
-     "bond_comp_max_MPa": 356.5,
-     "bond_tension_max_MPa": 25.4
+     "max_unnotched_back_MPa": 442.0,
+     "max_unnotched_face_MPa": 703.4,
+     "bond_comp_max_MPa": 416.8,
+     "bond_tension_max_MPa": 33.7
     },
     {
      "F": 600,
@@ -2730,10 +2730,10 @@
      "s_load_root_sag": -0.015,
      "root_hog_nom_MPa": 0.0,
      "s_load_root_hog": -0.015,
-     "max_unnotched_back_MPa": 440.7,
-     "max_unnotched_face_MPa": 515.3,
-     "bond_comp_max_MPa": 356.5,
-     "bond_tension_max_MPa": 25.4
+     "max_unnotched_back_MPa": 442.0,
+     "max_unnotched_face_MPa": 703.4,
+     "bond_comp_max_MPa": 416.8,
+     "bond_tension_max_MPa": 33.7
     },
     {
      "F": 600,

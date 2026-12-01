@@ -72,7 +72,7 @@ def test_F1_no_7075_outside_the_released_outline(f, tol_face):
 def test_F1_the_check_sees_the_tab_when_the_clip_is_off():
     cand = _cand()
     over = _over("trig03_optA2_params.json")
-    over = {**over, "ns_blade_end_step": {**over["ns_blade_end_step"], "clip_to_body": False}}
+    over = {**over, "ns_blade_end_step": {**over["ns_blade_end_step"], "clip_to_periphery": False}}
     _, L0, nut0, _, _, _, _ = _nut(cand)
     _, L1, nut1, _, _, _, _ = _nut({**cand, **over})
     assert nut1.difference(nut0).difference(L1["_nut_blade"].buffer(1e-3)).area > 0.04

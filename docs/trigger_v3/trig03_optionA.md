@@ -1,3 +1,5 @@
+> **Superseded in rework 2 (audit TRIG-03.2):** the chosen variant is now A4 (rebate 2.2 long, shoulder inboard of the contact path, s_in 3.4, step clipped to R8, fitted seat). Its numbers and build spec are in `trig03_rework2.md`. This note keeps the state of A and A2 as audited; its build spec (rebate 0.38 +- 0.01, breaks <= 0.07) no longer applies.
+
 # TRIG-03 option A: nut catch insert 1.0 thick, closed at both ends (review B3)
 
 2026-12-01, TRIG lane, Winder. Gabriel's decision (request SUP-1796120682, 11:24): option A, hardened ground insert

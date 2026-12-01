@@ -1,96 +1,123 @@
 # TRIG-03 Nut insert pocket closed at the outboard end (B3)
 
-Branch `task/TRIG-03`, rework 2 after audit TRIG-03.1 and Gabriel's option A decision, 2026-12-01, Winder. Loads are
-`simulated` (2D latch twin, TRIG-01 solver). Stresses are `assumed` hand calcs. Nothing is validated. Full note:
-`docs/trigger_v3/trig03_optionA.md`. The earlier submission and wip note are in `ops/reports/_archive/`.
+Branch `task/TRIG-03`, rework 2 after audit TRIG-03.2 (AUD-W, 6 findings), 2026-12-01, Winder. Loads and angles are `simulated` (2D latch twin, TRIG-01 solver, true runs at 517 and 600 N). Every stress is an `assumed` hand calc; nothing is validated.
+- Design note: `docs/trigger_v3/trig03_rework2.md`.
+- Earlier submissions: `ops/reports/_archive/TRIG-03.submission1.md` and `TRIG-03.submission2.md`.
 
 ## Result
 
-Option A is in the generator. Two new opt-in parameters, both off by default, so every released spec regenerates
-bit-identically:
-- `ns_blade_t_mm`: thickness of the nut insert alone. `blade_t_mm` is shared with the trigger insert.
-- `ns_land_relief`: a filed land over the inboard end of a long blade.
+Variant **A4** (`docs/trigger_v3/trig03_optA4_params.json`) is Gabriel's option A as he decided it:
+- insert 1.0 hardened ground;
+- rebate h 0.35, tip 0.65;
+- blade lengthened inboard.
 
-With `ns_blade_end_step {1.0, 0.35}`, the nut catch insert is 1.0 thick with a 0.65 tip. The face, catch edge, sear,
-trigger, pivots and contact features are unchanged (tested).
+The lane chose:
+- the rebate runs 2.2 long, so the shoulder sits at s −0.755, inboard of the whole contact path (creep −0.015 to release 1.345);
+- s_in 3.4;
+- the 7075 step is clipped to the R8 periphery sector.
 
-7075 backs the insert in both drag directions:
-- **outboard**, the step face: 0.35 high, 0.25 flat;
-- **inboard**, the pocket end wall: 0.85 high.
+The catch face, catch edge and the nut outline outside the insert are the released ones. The dowel path over the whole cycle matches the released run at three μ.
 
-Chosen variant **A2, s_in 3.2** (`trig03_optA2_params.json`). Gabriel's figure was s_in 2.88; it is kept as `trig03_optA_params.json` with full numbers.
+Both drag directions are backed by 7075:
+- outboard, the step face (0.35 high, flat ≥ 0.21);
+- inboard, the end wall (0.85).
 
-Why A2: the 2.88 bound came from a Ø2 relief pass. Rechecked, that pass either:
-- leaves a 0.05 mm 7075 lip over the blade face (the park note's bound), or
-- once it clears the face, cuts the pivot bore wall to 1.38–1.43, below R11's 1.5.
+| A4, worst case | Number | Limit |
+|---|---|---|
+| R9c bond alone, generated floors, w 6.4, 600 N μ 0.30 | **9.71 MPa** (w 6.5: 9.56; 517 N: 8.37) | 10 |
+| tip-root peak, sharp-notch bound Kt 12.8, 600 N / 517 N | **533 / 459 MPa** | 1000 static / 764 fatigue (R = 0, infinite life) |
+| tip-root peak, r 0.03 (Kt 3.32) | 138 / 119 MPa | same |
+| unnotched bending anywhere, 600 / 517 N | 751 / 647 (released blade 703 / 606) | 1000 / 764 |
+| R9b shoulder flat, all 286.8 N of drag, h 0.31 (stacked low) | **206.9 MPa** (h 0.35: 173.8) | 250 |
+| R9b inboard wall, all the drag | 57.9 | 250 |
+| R9b under the latched contact / under the tip at the end of the slide | 103.6 / 181.3 (both as released) | 250 |
+| R11 nut bore wall | 1.559 | ≥ 1.5 |
+| R5 behind the heel | ≥ 2.90 | ≥ 1.0 |
+| 7075 outside the released outline (outside the insert) | 1e-5 mm² (A2 before the fix: 0.049, out to r 8.176) | 0 |
+| latch, μ 0.05 / 0.15 / 0.30 | captured, released, break 3.376 / 3.757 / 4.307°, pull 18.36 / 27.51 / 37.28 N, min push 26.15°, interference 0: identical to released | |
 
-A filed relief keeps the bore wall at the released 1.703 up to s_in 3.2. At that length the bond alone passes R9c, with no dependence on the wall stiffness model (audit F3). The decision is logged and reversible: one parameter.
-
-| 600 N, μ 0.30 (worst corner) | A2 (s_in 3.2) | A (2.88) | as released | Limit |
-|---|---|---|---|---|
-| R9c bond alone (drag 286.8 N) | **9.35** | 10.05 | 14.27 | 10 |
-| R9c with the outboard step / inboard wall, gaps 0–0.05 | ≤ 8.65 / ≤ 7.95 | ≤ 9.24 / ≤ 8.44 | no wall outboard | 10 |
-| R9b shoulder flat, all drag, h 0.35 / 0.33, breaks 0.05 | 173.8 / 188.9 | same | — | 250 |
-| R9b under the tip at the end of the release slide | 181.3 | 181.3 | 181.3 | 250 |
-| R9b under the latched contact | 69.0 | 69.0 | 103.6 | 250 |
-| R11 nut bore wall | 1.703 | 1.703 | 1.703 | ≥ 1.5 |
-| R5 7075 behind the deep section | ≥ 1.53 | ≥ 1.53 | — | ≥ 1.0 |
-
-The latch is unchanged: runs on both specs give N_ns, break, creep and release slides identical to the released
-geometry. N_max 956.0 N; break 3.358–4.307°; creep inward 0.0146–0.0148, outward up to 0.0181; release slide 1.475–1.491.
-`tools.latch_audit` on the A and A2 specs: captured, released, break 3.757°, pull 27.51 N at μ 0.15. Contact metrics are identical in the latched and pre-break frames.
+Audit TRIG-03.2, all six findings answered (details and numbers: `trig03_rework2.md`):
+- **F1, tab beyond R8 (fixed).** The step is clipped to the same R_p sector polygon the nut body is built from, so it stops at R8 for every variant and face tolerance. Two tests cover it, one of which shows the tab returns when the clip is off. Dowel path released vs A4, every frame of every phase: approach ≤ 0.034° sear, fire ≤ 0.012°, pull-away and trigger pull ≤ 0.001°. The tab had shifted the sear 1.43–1.54°. The approach and fire maxima sit at the inboard end of the insert and land relief (dowel at r 4.96–4.99 from the nut pivot, s −2.0 to −5.6), as on A2, not at the step or the catch edge.
+  - A first clip to the pre-pocket body also took in the notch-recess cut. That notched a thin-tip step, which `test_trig03.py` caught (0.238 gap with the h 0.25 variant). It moves A4 by only 0.00026 mm; replaced.
+- **F2, tip bending at a sharp root (fixed by moving the root).** At shoulder s +0.445 (A2) the release slide carries the full load over the root: 459 MPa nominal, and no root radius passes together with the shoulder flat (the auditor was right). At s −0.755 the root never sees the load: 41.5 MPa nominal, worst of 48 foundation cases (24 per load). With a stated allowable and source (Shigley, R9(d) form) any root radius passes, so none is required. The FD beam matches the closed forms to 1.000.
+- **F3, bands (decided and logged).** At h 0.35, D12's 0.20 breaks leave no flat whatever the design. Two non-contact edges at the shoulder get 0.04 ± 0.01 (method and inspection stated; decisions TRIG, rework 2). The step height comes from two surfaces of the Ø2 finishing pass (D12 milled ±0.02 each); the checks run at the stacked 0.31, with 17 % margin. The seat is a fit (rebate lapped to the measured step, 0.00 to +0.02, no-rock check), not a stack.
+- **F4, as-built bond area (fixed).** The floors are taken from the generated outline: 4.615 for A4, against 4.385 for A2. s_in 3.4 instead of 3.2 brings the bond alone to 9.71 at the brief's narrowest width, with no wall credit.
+  - Both margins are small and I say so: R9c 2.9 % (9.71 against 10, at 600 N, μ 0.30 dry, width 6.4) and R11 3.9 % (1.559 against 1.5).
+  - The nut does not give both more. A longer insert eats the bore wall; the width is the nut's 6.6 (D2).
+  - The bond-alone figure is an upper bound: the 7075 walls take part of the drag and are not credited.
+  - If more margin on R9c is wanted, the routes are a wall-share model (to be checked) or a larger nut, which is Gabriel's call.
+- **F5 (fixed).** The contours draw the insert seated; the text gives only the fit band.
+- **F6 (fixed).** All writers use LF. Specs, tables, both reports and the option A note are LF.
 
 Noticed and fixed within the task:
-- **The relief the park note assumed was wrong.** At s_in 2.88, the Ø2 relief pass left the 0.05 lip described above. With no relief at all, the blade's inboard end sits in a closed slot under the notch fillet that neither the cutter nor a file can reach. The fix is the filed land; a test fails if the relief is off.
-- **The seating floor is now specified (audit F4).** The rebate is ground 0.03 deeper than the milled step (0.38 ± 0.01 against 0.35 ± 0.02). The blade therefore seats on the 3.645 deep floor only and cannot rock. The tip sits on the step through a bond line of 0.03–0.14.
-- **`r9c_bond.py` now counts walls tighter.** The wall area is the flat between the edge breaks, not the full height (audit F1). The inboard wall height follows the insert thickness.
+- The insert's peak unnotched bending is now computed with its sign over the whole contact path; before, there was a single end-of-slide figure. It shows where A2 failed.
+- `trig03_optA.py` and `trig03_optionA.md` are marked superseded, so their old build spec (rebate 0.38, breaks ≤ 0.07) cannot be taken for the current one.
+- Pre-existing and not fixed:
+  - `docs/trigger_v3/make_asbuilt_geometry.py` and `asbuilt_geometry_tables.json` (TRIG-16) are CRLF. Not this task's files; the CORE-29 test will flag them.
+  - Peel: see below.
 
 ## Acceptance
 
 | Line | Verdict | Number | Command |
 |---|---|---|---|
-| bond shear ≤ 10 MPa during creep and at release | PASS (A2), on the average bond shear as R9c is written and as the review computed it | bond alone 9.35 MPa at 600 N μ 0.30 and 8.06 at 517 N, with no wall credit. Both directions: creep moves the contact inward then outward, release moves it outward. With walls: ≤ 8.65 outward, ≤ 7.95 inward. | `python docs/trigger_v3/r9c_runs.py audit_out/r9c_optA2.json 4 docs/trigger_v3/trig03_optA2_params.json`, then `python docs/trigger_v3/r9c_bond.py audit_out/r9c_optA2.json audit_out/r9c_optA2_bond.json docs/trigger_v3/trig03_optA2_params.json`; `python docs/trigger_v3/trig03_optA.py`; test `test_chosen_variant_bond_alone_within_R9c` |
-| a 7075 wall backs the insert in the direction it is dragged | PASS | Outboard: step face 0.35, flat 0.25 → 173.8 MPa with all the drag (188.9 at h 0.33). Inboard: end wall 0.85 → 57.9 MPa. Checked at face tolerance ±0.08. | `python -m pytest -q px2_twin/sims/latch_contact/test_trig03_optA.py` (22 passed together with `test_trig03.py`) |
-
-Variant A (s_in 2.88) passes acceptance line 1 only through the wall share. Its bond alone is 10.05; the wall must provide ≥ 7.2e3 N/mm, against a softest credible estimate of 3.7e4 N/mm.
+| bond shear ≤ 10 MPa during creep and at release | **PASS** (A4) | Bond alone (no wall credit) on the generated bonded floors (4.615), 600 N μ 0.30 (drag 286.8 N, the largest of creep and release): 9.42 / 9.56 / 9.71 MPa at w 6.6 / 6.5 / 6.4. 517 N: 8.11 / 8.24 / 8.37. Creep drags the insert both ways and release drags it outward; the bond-alone figure covers both, because it takes the full drag whatever its direction. | `python docs/trigger_v3/trig03_bond_asbuilt.py`; loads `python docs/trigger_v3/r9c_runs.py audit_out/r9c_optA4.json 4 docs/trigger_v3/trig03_optA4_params.json`; test `test_F4_bond_alone_on_the_generated_floors` |
+| a 7075 wall backs the insert in the direction it is dragged | **PASS** | Outboard: step face 0.35 (accepted 0.31–0.39), flat ≥ 0.21 → ≤ 206.9 MPa with all the drag. Inboard: end wall 0.85 → 57.9 MPa. Face tolerance ±0.08. The step stands nowhere outside the released outline. The rebate root behind the shoulder stays ≤ 533 MPa even when sharp (limit 764 / 1000). | `python docs/trigger_v3/trig03_tip_root.py`; `python -m pytest -q px2_twin/sims/latch_contact/test_trig03_rework2.py px2_twin/sims/latch_contact/test_trig03_optA.py px2_twin/sims/latch_contact/test_trig03.py` |
 
 ## Assumptions
 
-- **Loads (`simulated`):** N_ns from true latch runs at 517 and 600 N (`r9c_runs.py`).
-- **Adhesive (`assumed`):** E_a 2–3 GPa, ν 0.38, bond line 0.05 ± 0.03 (D12).
-- **Wall-share model (`assumed`):** adhesive-filled gaps 0–0.05. The softest-wall estimate is a 0.10 adhesive gap in series with the audit's 1.05e5 N/mm strip contact.
-- **Hertz half-width (`assumed`):** 0.049. The 45° spread is truncated at the blade end for the tip check.
-- **Build spec (`assumed`; the numbers rely on it):**
-  - step 0.35 ± 0.02;
-  - rebate 0.38 ± 0.01;
-  - shoulder-corner breaks ≤ 0.07 each (≤ 0.078 is needed at h 0.33);
-  - pocket root and rebate inside corner ≤ 0.04;
-  - buttered walls, blade pushed outboard during cure.
-- **Insert stock:** hardened ground flat stock, 1.0 thick, ~Rc 58. This is Gabriel's decision, a departure from brief §2.1.
+- **Loads (`simulated`).** N_ns max 823.8 N (517 N) and 956.0 N (600 N), μ 0.30, from true runs. The A4 runs reproduce the A2 and released numbers frame by frame (≤ 0.001°, ≤ 0.1 N, output rounding).
+- **Adhesive (`assumed`).** E_a 2–3 GPa, ν 0.38. Bond line 0.05 ± 0.03 (D12) plus the fit (0.00 / +0.02) under the tip.
+- **Foundation.** Winkler, 7075 compliance ignored; × 3 softer as a sensitivity case.
+- **Hardened stock (`assumed`).** 1095 / O1 class, ~HRC 58, Sut 2000 MPa (hardness conversion).
+  - Static: peak ≤ Sut / 2 at 600 N (the form of R9(d)).
+  - Fatigue at 517 N, R = 0 (Shigley 10th ed. eq. 6-8, ka ground 0.83, ke 0.814; Goodman): infinite life 764 MPa, 10⁵ cycles 1037 MPa.
+- **Kt (`assumed`).** Peterson / Roark stepped flat bar in bending, the larger of two readings, and the sharp-notch bound 1 + 2√(h/r).
+- **Build spec.** The numbers rely on it; it goes to TRIG-10. Full list in `trig03_rework2.md`:
+  - shoulder edges 0.04 ± 0.01;
+  - step accepted 0.31–0.39;
+  - rebate root ≤ 0.02, milled before hardening;
+  - rebate lapped to fit, 0.00 to +0.02;
+  - back long edges ≤ 0.05.
+- **Insert.** 1.0 hardened ground stock is Gabriel's decision, a departure from brief 2.1 logged by SUP.
 
 ## Alternatives considered
 
-| | s_in | bond alone 600 / 517 N | R11 bore wall | depends on wall stiffness | pick |
-|---|---|---|---|---|---|
-| A, Ø2 relief pass | 2.88 | 10.05 / 8.66 | 1.50, but leaves a 0.05 lip; 1.38–1.43 if it clears the face | yes | no |
-| A, filed relief | 2.88 | 10.05 / 8.66 | 1.703 | yes (≥ 7.2e3 N/mm) | kept as the decided figure |
-| **A2, filed relief** | **3.2** | **9.35 / 8.06** | **1.703** | **no** | **yes** |
-| A3, filed relief | 3.4 | 8.97 / 7.73 | 1.559 | no | no: the bore-wall margin starts to go |
+| | s_in | shoulder s | tip-root peak 600 N (r 0.03 / sharp) | shoulder flat at h 0.31 | bond alone w 6.4 | R11 | pick |
+|---|---|---|---|---|---|---|---|
+| A (Gabriel's 2.88) | 2.88 | +0.445 | 1523 / 5891 | 229* (no flat at D12) | 11.03 | 1.703 | no |
+| A2 (audit #2) | 3.2 | +0.445 | 1523 / 5891 | 229* | 10.22 | 1.703 | no |
+| rebate 1.6 | 3.4 | −0.155 | 1503 / – | 207 | 9.71 | 1.559 | no |
+| rebate 2.0 | 3.4 | −0.555 | 358 / 1382 | 207 | 9.71 | 1.559 | no: needs a defined minimum root radius |
+| **A4, rebate 2.2** | **3.4** | **−0.755** | **138 / 533** | **207** | **9.71** | **1.559** | **yes** |
+
+\* With the old build-spec breaks (≤ 0.07).
+
+Rejected without a run:
+- **A thicker insert (h = tb − 0.65) or a thinner tip.** Either departs from Gabriel's h 0.35, and none was needed, so nothing is parked.
+- **s_in > 3.4.** R11 falls toward 1.5.
+
+A and A2 stay as parameter files with their numbers.
 
 ## What I did not do or check
 
-- **Shear-lag peak.** With the bond alone, the peak bond shear under the load is 1.2–1.9 × the average: 11.2–17.7 MPa at 600 N μ 0.30 for A2 (`trig03_optA.py`, 1D shear lag). R9c compares the average with lap shear / 3, and the lap-shear coupon (D1002 class) has its own peak/average of about 3–4. On that basis, the average is the consistent measure, and the peak is reported, not a pass condition. Only a coupon test (option D) would make this `measured`.
-- **Tip on its bond line.** At the end of the slide the tip rests on a 0.03–0.14 bond line over the step. If the epoxy alone carried it: 472–611 MPa nominal bending, before the Kt of the rebate corner. Not computed with FE; no fracture check of the hardened rebate corner.
-- **7075 under the tip (pre-existing, TRIG-09).** The R8 periphery thins the 7075 under the tip to 0.33–0.35 at s ≈ 1.3–1.4, as on the released nut. Option A does not change it. R5 (≥ 1.0) is not met there on either geometry. This is TRIG-09's item.
-- **Tolerance, convergence and CAD.** No gate-3 tolerance sweep on the A2 spec, and no tilt term. Convergence is not redone (TRIG-01 step, N_ns identical to the converged runs). No CAD check.
-- **Third direction.** The y direction (dowel tilt loading one end of the shoulder) was not computed.
-- **Full test suite.** `python -m pytest -q` on commit 1feeb37 exited with code 0 and no failures. It took about 50 min on the loaded Winder (logged as an event). After it started, only feature text in the generator changed (seating and assembly notes). The TRIG test files were rerun after that change: 22 passed.
+- **Peel and epoxy compression, pre-existing.** The Winkler model puts parts of the bond line in tension (`assumed`), against "never peel":
+  - A4: 37.1 MPa drawn, 56.7 in the worst support case;
+  - released blade: 37.9 / 58.1;
+  - A2: 24.0 / 34.8.
+
+  Point-load bond compression peaks reach about 550–700 MPa on A4 and the released blade alike. The model overstates both peaks; a contact FE with the Hertz patch and the epoxy's nonlinearity is needed. Not TRIG-03's acceptance; listed for TRIG-09. With the same support rule for every variant, A4 is no worse than the released blade on peel (56.7 against 58.1) or on compression (697 against 700).
+- **No FE.** The tip study is a 1D beam with assumed constants; the shoulder is a bearing hand calc.
+- **Third direction.** Dowel tilt of 2–5.6 mrad loading one y end of the tip and of the shoulder: not computed.
+- **Tolerance Monte Carlo and latch convergence** on the A4 spec: not redone. The face, contacts and the dowel path are those of the released geometry. The beam model's own convergence was done: grid halved twice and load step halved, A4 root 32.12 / 32.22 / 32.13 MPa (`trig03_tip_root_convergence.py`).
+- **R5 under the tip near the catch edge** (< 1.0 beyond s ≈ 0.94): as released, TRIG-09.
+- **CAD.** Not checked; Winder, not a CAD task.
+- **Full suite.** `python -m pytest -q`: see "For the next lane", last line.
 
 ## For the next lane
 
-- **TRIG-10 handoff:**
-  - generator parameters: `docs/trigger_v3/trig03_optA2_params.json`;
-  - generated spec: `docs/trigger_v3/trigger_v31_nut_optA2_spec.json`;
-  - build spec: `trig03_optionA.md`, section "Build spec". It covers insert stock 1.0, rebate 0.38 deeper than the 0.35 step, filed land relief (ENGRAVE + FILE), seating on the deep floor, and the break limits on the shoulder corners.
-- **CAD-05:** the nut pocket is 1.0 deep below the face (0.85 below the land) over 3.645, with a 0.35 step under the 1.0 tip length. The land is filed 0.05 past the blade's inboard end, with a square shoulder about 0.6 high into the notch fillet.
-- **TRIG-09:** the tip support issue above stands.
+- **TRIG-10 handoff.**
+  - Parameters `docs/trigger_v3/trig03_optA4_params.json`; spec `docs/trigger_v3/trigger_v31_nut_optA4_spec.json`.
+  - Build spec in `docs/trigger_v3/trig03_rework2.md` (insert 1.0 × 6.6 × 4.845, rebate 0.35 × 2.2, fitted seat, edges, method per feature).
+  - Generator keys under `ns_blade_end_step`: `root_r_mm`, `top_break_mm`, `shoulder_break_mm`, `clip_to_periphery` (default true).
+- **CAD-05.** The nut pocket is 1.0 below the face from s −3.4 to −0.755 (s from the latched contact along the face, + outboard). From there the step top is 0.65 below the face out to the R8 periphery. The step is clipped to R8, so the outline outside the pocket is unchanged. The land is filed to 0.05 past the insert's inboard end.
+- **TRIG-09.** Bond peel and epoxy compression, numbers above. R5 under the tip near the catch edge.

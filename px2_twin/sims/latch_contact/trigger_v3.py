@@ -307,8 +307,8 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
     step_body = None
     if step:
         # rebate on the blade's back at its outboard end; the 7075 left in the pocket footprint there is the step
-        # wall. It is only the 7075 that was there before the pocket was cut (clipped to the body, so to the R_p
-        # periphery: audit TRIG-03.2 F1), so the nut's outline outside the pocket does not change.
+        # wall. It is clipped to the R_p periphery sector (audit TRIG-03.2 F1), so the nut's outline outside the
+        # pocket does not grow.
         # Optional (both default 0 = geometry of audit TRIG-03.2): root_r_mm = radius of the rebate's inside corner on
         # the insert (bending root of the tip); top_break_mm = round on the step's top inboard edge, >= root_r_mm so
         # the two clear. Drawn seated: rebate depth = step height = h_mm (the fit band is in the feature text).
@@ -330,8 +330,9 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
             broken = _largest(unary_union([broken.difference(zone), _break(cut, float(sb)).intersection(zone)])
                               .buffer(1e-7).buffer(-1e-7))
         blade = affinity.translate(broken, *shift)
-        if step.get("clip_to_body", True):
-            step_body = full.intersection(rebate).intersection(body)
+        if step.get("clip_to_periphery", True):
+            # the same R_p sector polygon the body was built from: the step cannot stand outside the periphery
+            step_body = full.intersection(rebate).intersection(_sector(N, p["ns_R_periphery_mm"], a0 - 2.0, a1))
         else:
             step_body = full.intersection(rebate)
         if c_top > 0:

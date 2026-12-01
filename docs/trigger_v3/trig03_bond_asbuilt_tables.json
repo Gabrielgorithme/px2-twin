@@ -27,7 +27,7 @@
     "R5_backing_deep_min_mm": 2.895,
     "lip_on_face_mm2": 0.0,
     "nut_r_max_near_catch_edge": 8.0549,
-    "added_outside_insert_mm2": 1e-05
+    "added_outside_insert_mm2": 1.3e-05
    },
    "bond_alone_MPa": {
     "517N_mu0.05": {
@@ -96,7 +96,7 @@
     "R5_backing_deep_min_mm": 1.533,
     "lip_on_face_mm2": 0.0,
     "nut_r_max_near_catch_edge": 8.0551,
-    "added_outside_insert_mm2": 1e-05
+    "added_outside_insert_mm2": 1.3e-05
    },
    "bond_alone_MPa": {
     "517N_mu0.05": {
@@ -165,7 +165,7 @@
     "R5_backing_deep_min_mm": 1.533,
     "lip_on_face_mm2": 0.0,
     "nut_r_max_near_catch_edge": 8.0551,
-    "added_outside_insert_mm2": 1e-05
+    "added_outside_insert_mm2": 1.3e-05
    },
    "bond_alone_MPa": {
     "517N_mu0.05": {
