@@ -38,8 +38,8 @@ def test_twin_closed_form_reproduces_both_cad_paths(ctx):
     assert old["half"] == pytest.approx(cp["half_2026_11_29"], abs=0.002)
     assert today["half"] - old["half"] == pytest.approx(cp["difference_per_half_mm"], abs=0.002)
     # segment by segment, the arc to 1e-4 and span / wrap to the CAD spline-tangent resolution (0.02)
-    for k in ("straight", "pin_arc", "span", "cam_wrap"):
-        assert today[k] == pytest.approx(cp["parts_today"][k], abs=0.02), k
+    for k_twin, k_cad in (("straight", "straight"), ("pin_arc", "pin_arc"), ("span", "span"), ("cam_wrap", "cam_spline")):
+        assert today[k_twin] == pytest.approx(cp["parts_today"][k_cad], abs=0.02), k_twin
     assert today["pin_arc"] == pytest.approx(cp["parts_today"]["pin_arc"], abs=1e-4)
     # secondary unchanged: twin 165.0199 against the CAD 165.0165 in the handoff convention
     assert today["secondary_L"] == pytest.approx(cp["secondary_handoff_convention"]["value"], abs=0.005)

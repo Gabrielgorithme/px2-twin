@@ -111,7 +111,7 @@ def curve_summary(out: DrawForceOutput) -> dict:
         brace=dict(x_B=out.brace.x_B, Tp_N=out.brace.Tp_N, Ts_N=out.brace.Ts_N, U_J=out.brace.U_J,
                    phi_deg=out.brace.phi_deg, strain_pct=out.brace.strain_pct),
         full_draw_string_x_B=full.string_x_B, stroke_mm=full.draw_mm, peak_to_full_draw_N=out.peak_hook_N,
-        dU_to_full_draw_J=du_full, fill_factor_full_draw=du_full / (out.peak_hook_N * full.draw_mm),
+        dU_to_full_draw_J=du_full, fill_factor_full_draw=1000.0 * du_full / (out.peak_hook_N * full.draw_mm),  # J / (N mm) x 1000
         cam_rotation_full_draw_deg=out.cam_rotation_deg, work_energy_diff_full_draw_J=out.work_energy_diff_J,
         n_points=len(out.points), n_overtravel=len(out.overtravel_points), overtravel_note=out.overtravel_note,
     )
@@ -131,7 +131,7 @@ def solve_case(design: DesignSpec, cad: CadSnapshot, xs: dict[str, float], lengt
             continue
         m = point_metrics(p, out.brace, clamp, cad)
         m["work_from_brace"] = work_to(out, p)
-        m["fill_factor_here"] = m["U_above_brace_J"] / (m["hook_N"] * m["draw_mm"])
+        m["fill_factor_here"] = 1000.0 * m["U_above_brace_J"] / (m["hook_N"] * m["draw_mm"])
         pos[n] = m
     return out, pos, curve_summary(out)
 
