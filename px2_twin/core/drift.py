@@ -53,9 +53,12 @@ KNOWN_SNAPSHOTS = {
     "trigger_v3_candidate.json": "not a CAD reading: TRIG design candidate (latch profiles), not as-built",
     "trigger_v3_midarm_keepout.json": "not a CAD reading: TRIG keep-out derived from the envelope",
     "trigger_v3_spec_B.json": "not a CAD reading: TRIG profile spec, not as-built",
+    "2026-12-01_anchor_envelope.json": "not a CAD reading of twin parameters: CAD-10 cable-anchor envelope, derived from the "
+                                       "CAD-01 pack and the CAD-02 snapshot; read by STR, no twin parameter read from it",
     ASBUILT_FILE: "read (CAD-02, as merged): y_extents (sliders, carriage plates, midarm levels), string_seat channel, lever_grip, "
                   "materials, limb section and card, Load primary string sketch, cable posts, nut pivot, trigger blade front edge, "
                   "PinPaths rear line (rear stop)",
+    "2026-12-01_asbuilt_2.json": "not read yet: CAD-09 second as-built read; readers come in CORE-13",
 }
 
 # Every entry of data/cad_exports/ this version knows about. An entry not listed here is a CAD export drift has not
@@ -64,6 +67,8 @@ KNOWN_EXPORTS = {
     PACK_DIR: "read (CAD-01 pack): transforms.json + meshes (slider, carriage plate and limb extents), mass_properties.json "
               "(material assignments, limb density)",
     "2026-12-01_CAD-02_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-01_asbuilt.json, which is read",
+    "2026-12-01_CAD-09_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-01_asbuilt_2.json, "
+                             "which is not read yet (readers come in CORE-13)",
     "tools": "not a CAD reading: the CAD lane's builder and extraction scripts",
 }
 

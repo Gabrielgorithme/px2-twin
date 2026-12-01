@@ -38,11 +38,18 @@
    "to": "doing",
    "by": "VIS",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T11:26:50+01:00",
+   "from": "doing",
+   "to": "doing",
+   "by": "VIS",
+   "note": ""
   }
  ],
  "branch": "task/VIS-07",
  "by": "VIS",
- "time": "2026-12-01T08:24:39+01:00",
+ "time": "2026-12-01T11:26:50+01:00",
  "note": "",
  "commit": "bb3a4f3cb9383cf4cef6eafc05a5a13273e76c80",
  "auditor": "AUD-M"
