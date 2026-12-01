@@ -437,16 +437,16 @@
    "mu": 0.05,
    "springs": "x0",
    "F_r38": {
-    "statics": 11.67,
-    "statics_cad_seat": 16.75,
-    "statics_flat": 15.68,
-    "legacy": 14.5
+    "statics": 11.51,
+    "statics_cad_seat": 16.52,
+    "statics_flat": 15.46,
+    "legacy": 14.29
    },
    "model_max": "statics_cad_seat",
    "model_min": "statics",
-   "F_seat_max": 21.64,
-   "F_upper_judged": 33.11,
-   "F_lower_judged": 9.71,
+   "F_seat_max": 21.34,
+   "F_upper_judged": 32.66,
+   "F_lower_judged": 9.58,
    "limits": {
     "min": 10.0,
     "max": null
@@ -459,16 +459,16 @@
    "mu": 0.05,
    "springs": "x1",
    "F_r38": {
-    "statics": 15.53,
-    "statics_cad_seat": 20.61,
-    "statics_flat": 19.53,
-    "legacy": 18.36
+    "statics": 15.37,
+    "statics_cad_seat": 20.38,
+    "statics_flat": 19.32,
+    "legacy": 18.15
    },
    "model_max": "statics_cad_seat",
    "model_min": "statics",
-   "F_seat_max": 26.62,
-   "F_upper_judged": 40.74,
-   "F_lower_judged": 12.92,
+   "F_seat_max": 26.33,
+   "F_upper_judged": 40.29,
+   "F_lower_judged": 12.79,
    "limits": {
     "min": 10.0,
     "max": null
@@ -481,16 +481,16 @@
    "mu": 0.05,
    "springs": "x2",
    "F_r38": {
-    "statics": 19.39,
-    "statics_cad_seat": 24.47,
-    "statics_flat": 23.39,
-    "legacy": 22.22
+    "statics": 19.23,
+    "statics_cad_seat": 24.24,
+    "statics_flat": 23.18,
+    "legacy": 22.01
    },
    "model_max": "statics_cad_seat",
    "model_min": "statics",
-   "F_seat_max": 31.61,
-   "F_upper_judged": 48.37,
-   "F_lower_judged": 16.13,
+   "F_seat_max": 31.31,
+   "F_upper_judged": 47.92,
+   "F_lower_judged": 15.99,
    "limits": {
     "min": 10.0,
     "max": null
@@ -503,16 +503,16 @@
    "mu": 0.15,
    "springs": "x0",
    "F_r38": {
-    "statics": 22.37,
-    "statics_cad_seat": 32.1,
-    "statics_flat": 30.04,
-    "legacy": 23.73
+    "statics": 22.08,
+    "statics_cad_seat": 31.69,
+    "statics_flat": 29.66,
+    "legacy": 23.36
    },
    "model_max": "statics_cad_seat",
    "model_min": "statics",
-   "F_seat_max": 41.47,
-   "F_upper_judged": 63.46,
-   "F_lower_judged": 18.6,
+   "F_seat_max": 40.94,
+   "F_upper_judged": 62.65,
+   "F_lower_judged": 18.37,
    "limits": {
     "min": 15.0,
     "max": 30.0
@@ -525,16 +525,16 @@
    "mu": 0.15,
    "springs": "x1",
    "F_r38": {
-    "statics": 26.15,
-    "statics_cad_seat": 35.89,
-    "statics_flat": 33.83,
-    "legacy": 27.51
+    "statics": 25.87,
+    "statics_cad_seat": 35.48,
+    "statics_flat": 33.45,
+    "legacy": 27.14
    },
    "model_max": "statics_cad_seat",
    "model_min": "statics",
-   "F_seat_max": 46.36,
-   "F_upper_judged": 70.95,
-   "F_lower_judged": 21.76,
+   "F_seat_max": 45.83,
+   "F_upper_judged": 70.14,
+   "F_lower_judged": 21.52,
    "limits": {
     "min": 15.0,
     "max": 30.0
@@ -547,16 +547,16 @@
    "mu": 0.15,
    "springs": "x2",
    "F_r38": {
-    "statics": 29.94,
-    "statics_cad_seat": 39.68,
-    "statics_flat": 37.62,
-    "legacy": 31.3
+    "statics": 29.66,
+    "statics_cad_seat": 39.27,
+    "statics_flat": 37.23,
+    "legacy": 30.93
    },
    "model_max": "statics_cad_seat",
    "model_min": "statics",
-   "F_seat_max": 51.26,
-   "F_upper_judged": 78.44,
-   "F_lower_judged": 24.91,
+   "F_seat_max": 50.73,
+   "F_upper_judged": 77.63,
+   "F_lower_judged": 24.67,
    "limits": {
     "min": 15.0,
     "max": 30.0
@@ -569,16 +569,16 @@
    "mu": 0.3,
    "springs": "x0",
    "F_r38": {
-    "statics": 40.88,
-    "statics_cad_seat": 58.67,
-    "statics_flat": 54.9,
-    "legacy": 33.6
+    "statics": 40.4,
+    "statics_cad_seat": 57.99,
+    "statics_flat": 54.27,
+    "legacy": 32.99
    },
    "model_max": "statics_cad_seat",
    "model_min": "legacy",
-   "F_seat_max": 75.79,
-   "F_upper_judged": 115.98,
-   "F_lower_judged": 27.95,
+   "F_seat_max": 74.91,
+   "F_upper_judged": 114.64,
+   "F_lower_judged": 27.44,
    "limits": {
     "min": null,
     "max": 45.0
@@ -591,16 +591,16 @@
    "mu": 0.3,
    "springs": "x1",
    "F_r38": {
-    "statics": 44.56,
-    "statics_cad_seat": 62.35,
-    "statics_flat": 58.58,
-    "legacy": 37.28
+    "statics": 44.09,
+    "statics_cad_seat": 61.67,
+    "statics_flat": 57.95,
+    "legacy": 36.67
    },
    "model_max": "statics_cad_seat",
    "model_min": "legacy",
-   "F_seat_max": 80.55,
-   "F_upper_judged": 123.26,
-   "F_lower_judged": 31.01,
+   "F_seat_max": 79.67,
+   "F_upper_judged": 121.91,
+   "F_lower_judged": 30.5,
    "limits": {
     "min": null,
     "max": 45.0
@@ -613,16 +613,16 @@
    "mu": 0.3,
    "springs": "x2",
    "F_r38": {
-    "statics": 48.24,
-    "statics_cad_seat": 66.03,
-    "statics_flat": 62.27,
-    "legacy": 40.96
+    "statics": 47.77,
+    "statics_cad_seat": 65.35,
+    "statics_flat": 61.63,
+    "legacy": 40.35
    },
    "model_max": "statics_cad_seat",
    "model_min": "legacy",
-   "F_seat_max": 85.3,
-   "F_upper_judged": 130.53,
-   "F_lower_judged": 34.07,
+   "F_seat_max": 84.42,
+   "F_upper_judged": 129.19,
+   "F_lower_judged": 33.57,
    "limits": {
     "min": null,
     "max": 45.0
@@ -635,16 +635,16 @@
    "mu": 0.05,
    "springs": "x0",
    "F_r38": {
-    "statics": 13.55,
-    "statics_cad_seat": 19.44,
-    "statics_flat": 18.19,
-    "legacy": 16.83
+    "statics": 13.36,
+    "statics_cad_seat": 19.17,
+    "statics_flat": 17.94,
+    "legacy": 16.59
    },
    "model_max": "statics_cad_seat",
    "model_min": "statics",
-   "F_seat_max": 25.11,
-   "F_upper_judged": 38.43,
-   "F_lower_judged": 11.27,
+   "F_seat_max": 24.77,
+   "F_upper_judged": 37.9,
+   "F_lower_judged": 11.11,
    "limits": {
     "min": 10.0,
     "max": null
@@ -657,16 +657,16 @@
    "mu": 0.05,
    "springs": "x1",
    "F_r38": {
-    "statics": 17.4,
-    "statics_cad_seat": 23.3,
-    "statics_flat": 22.05,
-    "legacy": 20.68
+    "statics": 17.22,
+    "statics_cad_seat": 23.03,
+    "statics_flat": 21.8,
+    "legacy": 20.44
    },
    "model_max": "statics_cad_seat",
    "model_min": "statics",
-   "F_seat_max": 30.1,
-   "F_upper_judged": 46.06,
-   "F_lower_judged": 14.48,
+   "F_seat_max": 29.75,
+   "F_upper_judged": 45.53,
+   "F_lower_judged": 14.32,
    "limits": {
     "min": 10.0,
     "max": null
@@ -679,16 +679,16 @@
    "mu": 0.05,
    "springs": "x2",
    "F_r38": {
-    "statics": 21.26,
-    "statics_cad_seat": 27.16,
-    "statics_flat": 25.91,
-    "legacy": 24.54
+    "statics": 21.08,
+    "statics_cad_seat": 26.89,
+    "statics_flat": 25.66,
+    "legacy": 24.3
    },
    "model_max": "statics_cad_seat",
    "model_min": "statics",
-   "F_seat_max": 35.08,
-   "F_upper_judged": 53.69,
-   "F_lower_judged": 17.69,
+   "F_seat_max": 34.74,
+   "F_upper_judged": 53.16,
+   "F_lower_judged": 17.53,
    "limits": {
     "min": 10.0,
     "max": null
@@ -701,16 +701,16 @@
    "mu": 0.15,
    "springs": "x0",
    "F_r38": {
-    "statics": 25.96,
-    "statics_cad_seat": 37.25,
-    "statics_flat": 34.86,
-    "legacy": 27.53
+    "statics": 25.63,
+    "statics_cad_seat": 36.78,
+    "statics_flat": 34.42,
+    "legacy": 27.11
    },
    "model_max": "statics_cad_seat",
    "model_min": "statics",
-   "F_seat_max": 48.13,
-   "F_upper_judged": 73.64,
-   "F_lower_judged": 21.59,
+   "F_seat_max": 47.51,
+   "F_upper_judged": 72.71,
+   "F_lower_judged": 21.32,
    "limits": {
     "min": 15.0,
     "max": 30.0
@@ -723,16 +723,16 @@
    "mu": 0.15,
    "springs": "x1",
    "F_r38": {
-    "statics": 29.75,
-    "statics_cad_seat": 41.04,
-    "statics_flat": 38.65,
-    "legacy": 31.32
+    "statics": 29.41,
+    "statics_cad_seat": 40.57,
+    "statics_flat": 38.21,
+    "legacy": 30.89
    },
    "model_max": "statics_cad_seat",
    "model_min": "statics",
-   "F_seat_max": 53.02,
-   "F_upper_judged": 81.13,
-   "F_lower_judged": 24.74,
+   "F_seat_max": 52.41,
+   "F_upper_judged": 80.19,
+   "F_lower_judged": 24.47,
    "limits": {
     "min": 15.0,
     "max": 30.0
@@ -745,16 +745,16 @@
    "mu": 0.15,
    "springs": "x2",
    "F_r38": {
-    "statics": 33.53,
-    "statics_cad_seat": 44.83,
-    "statics_flat": 42.44,
-    "legacy": 35.11
+    "statics": 33.2,
+    "statics_cad_seat": 44.36,
+    "statics_flat": 41.99,
+    "legacy": 34.68
    },
    "model_max": "statics_cad_seat",
    "model_min": "statics",
-   "F_seat_max": 57.91,
-   "F_upper_judged": 88.62,
-   "F_lower_judged": 27.89,
+   "F_seat_max": 57.3,
+   "F_upper_judged": 87.68,
+   "F_lower_judged": 27.62,
    "limits": {
     "min": 15.0,
     "max": 30.0
@@ -767,16 +767,16 @@
    "mu": 0.3,
    "springs": "x0",
    "F_r38": {
-    "statics": 47.44,
-    "statics_cad_seat": 68.09,
-    "statics_flat": 63.72,
-    "legacy": 39.0
+    "statics": 46.89,
+    "statics_cad_seat": 67.3,
+    "statics_flat": 62.98,
+    "legacy": 38.29
    },
    "model_max": "statics_cad_seat",
    "model_min": "legacy",
-   "F_seat_max": 87.96,
-   "F_upper_judged": 134.6,
-   "F_lower_judged": 32.44,
+   "F_seat_max": 86.94,
+   "F_upper_judged": 133.04,
+   "F_lower_judged": 31.85,
    "limits": {
     "min": null,
     "max": 45.0
@@ -789,16 +789,16 @@
    "mu": 0.3,
    "springs": "x1",
    "F_r38": {
-    "statics": 51.12,
-    "statics_cad_seat": 71.77,
-    "statics_flat": 67.4,
-    "legacy": 42.68
+    "statics": 50.57,
+    "statics_cad_seat": 70.98,
+    "statics_flat": 66.66,
+    "legacy": 41.97
    },
    "model_max": "statics_cad_seat",
    "model_min": "legacy",
-   "F_seat_max": 92.71,
-   "F_upper_judged": 141.88,
-   "F_lower_judged": 35.5,
+   "F_seat_max": 91.7,
+   "F_upper_judged": 140.32,
+   "F_lower_judged": 34.91,
    "limits": {
     "min": null,
     "max": 45.0
@@ -811,16 +811,16 @@
    "mu": 0.3,
    "springs": "x2",
    "F_r38": {
-    "statics": 54.8,
-    "statics_cad_seat": 75.45,
-    "statics_flat": 71.08,
-    "legacy": 46.36
+    "statics": 54.25,
+    "statics_cad_seat": 74.66,
+    "statics_flat": 70.34,
+    "legacy": 45.65
    },
    "model_max": "statics_cad_seat",
    "model_min": "legacy",
-   "F_seat_max": 97.47,
-   "F_upper_judged": 149.15,
-   "F_lower_judged": 38.56,
+   "F_seat_max": 96.45,
+   "F_upper_judged": 147.59,
+   "F_lower_judged": 37.97,
    "limits": {
     "min": null,
     "max": 45.0

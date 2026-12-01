@@ -1,23 +1,41 @@
 # Trigger pull: the two models settled (TRIG-12)
 
-2026-12-01, rework after audit TRIG-12.1. Every number is `simulated` (2D latch twin, rigid parts, Coulomb friction,
-quasi-static) unless it is labelled `CAD` (read from `data/cad_snapshots/2026-12-01_asbuilt.json`) or `assumed`.
-Scripts, all from the repository root:
+2026-12-01, rework 2 after audits TRIG-12.1 and TRIG-12.2. Every number is `simulated` (2D latch twin, rigid parts,
+Coulomb friction, quasi-static) unless it is labelled `CAD` (read from `data/cad_snapshots/2026-12-01_asbuilt.json`)
+or `assumed`. Every number is on the code as merged with main after TRIG-11 (exact nut-sear contact): the v3 pulls
+are 0.4-1.6 % below the first two submissions, the as-built ones are unchanged (section 0b). Scripts, all from the
+repository root:
 
 - `python docs/trigger_v3/pull_model_study.py [preset] [loads]`: models side by side at trigger 0, friction-sense
   decomposition, work balance. Output `pull_model_tables.json`.
 - `python docs/trigger_v3/pull_model_cases.py`: true runs (latch, pull to the break, release), v3 and as-built,
   517 and 600 N, mu 0.05 / 0.15 / 0.30. At the latched pose it also gives every model at r 38 with the springs
   x0 / x1 / x2, and the contact forces for the four friction senses x three string arms. Output
-  `pull_model_cases.json` (4 workers, 2 min 16 s on Winder).
+  `pull_model_cases.json` (4 workers, 2 min 24 s on Winder).
+- `python docs/trigger_v3/pull_model_runmax.py`: N_ns and N_st over whole true runs (the latch taking the load, the
+  latched pose, every pull pose), legacy against what the run reports. Output `pull_model_runmax.json` (3 workers,
+  35 s).
 - `python docs/trigger_v3/pull_model_r8.py`: finger band from the CAD blade, R8 as D5 writes it. Output
   `pull_model_r8.json`. No solve.
 - `python docs/trigger_v3/pull_model_r9.py`: force envelope and every R9 figure on file, restated. Output
-  `pull_model_r9.json`. No solve.
+  `pull_model_r9.json`. No solve (reads the two JSON above).
 - `python docs/trigger_v3/pull_model_levers.py`: design levers and sensitivities.
-- Tests: `python -m pytest -q px2_twin/sims/latch_contact/test_trig12.py` (12 tests).
+- Tests: `python -m pytest -q px2_twin/sims/latch_contact/test_trig12.py` (13 tests).
+- Every JSON writer uses LF (`newline="\n"`).
 
-## 0. What the rework changed (audit TRIG-12.1)
+## 0b. What rework 2 changed (audit TRIG-12.2)
+
+| Finding | Change | Where |
+|---|---|---|
+| F1: R9 restatement incomplete; "no verdict flips" wrong | The table now has every figure on file for three designs: the merged v3 (02_profiles, 05_review, now with the nut blade rows 103 MPa and B3's 13.8 MPa), TRIG-03 A2 (its second submission and audit TRIG-03.2's F3 and F4 figures) and TRIG-03 A4 (its third submission, in audit). Figures computed from a run's largest N_ns (all TRIG-03's) are restated against the largest N_ns the run now reports, not with the latched ratio (section 4.2). One flip: A2's bond alone on its generated floors, 9.91 → **10.20 MPa > 10**. A4's bond alone at width 6.4 comes to **9.99 MPa against 10** (0.08 % margin). My first rework told TRIG-03 "9.987" for A2's nominal footprint; that applied the latched ratio 1.068 to a creep transient and is corrected to 9.62 (section 4.2). | section 4.2; `pull_model_r9.py`, `pull_model_runmax.py` |
+| F2: no test on what a run reports | `test_true_run_reports_the_governing_pull_and_the_force_envelope`: a true run (TwinEngine, v3, 517 N, mu 0.15) must report the largest pull of every model (35.48 N, not legacy 27.14) in the output, the scorecard row and every pull sample, the force envelope in `latched_N_ns_N` / `latched_N_st_N`, the Hertz row and the frames, and every held frame at ≥ 0.99 × the latched N_ns. Mutation check (section 8): the audit's M4′ and M5 and four more are each caught. | `test_trig12.py` |
+| F3: CRLF outputs | The four writers pass `newline="\n"`; the JSON are LF and regenerated. | the scripts |
+| Found while doing F1 | Two kinds of frame still read the legacy evaluator. (1) The frames of the latch taking the load (pull_away, before the last): flat 8.5 arm, whose value moves to 8.807 mm while the simulated string slides on the v3 slope. That transient is TRIG-03's 949.2 / 956.0 N. (2) The last held pose before the break: 915.0 N where the envelope is 977.8 N. Both now carry the governing string torque: `_settling_forces` for (1), the same envelope as every pull sample for (2). No run result changes: `pull_model_cases.json` is bit-identical before and after this change. | `sim.py`: `_settling_forces`, `_static_pull`; `_eval_trigger_forces(tau_str=)` |
+| Merged main (TRIG-11, exact nut-sear contact) | Every JSON regenerated. The v3 legacy pull is now the flat-arm statics with the nut-sear friction reversed **exactly** (27.1443 N both, at mu 0.15): the 0.05° probe that made the 0.1 % difference is gone. | sections 2-7 |
+
+## 0. What the first rework changed (audit TRIG-12.1)
+
+Numbers in this table are that submission's, on the code before TRIG-11.
 
 | Finding | Change | Where |
 |---|---|---|
@@ -33,8 +51,8 @@ Scripts, all from the repository root:
 | Retained model (physics) | The contact-constrained statics (`_LatchSim._finger_torque`). Friction acts against the slip of the solved release motion; the string torque comes from the solved string contact (`_string_torque`, mode `contact`). It is the only model whose finger work equals string work (from the string travel) + spring work + friction work, to 0.01 % (section 3). |
 | Kept as labelled comparison | `legacy` (the old evaluator, with the nut-sear friction reversed); `statics_flat` (string arm 8.5, TRIG-01 as merged); `statics_cad_seat` (string arm of the CAD NutV2 groove, 9.0831 mm). Every pull sample carries all four (`F_models_N`), and the output carries `peak_pull_models_N` and `latched_pull_models`. |
 | What R8 is judged on | `governing`: **the largest pull of every model while the simulated string seat is not the CAD's**. `seat_is_cad` tests that the contact arm is within `SEAT_MATCH_TOL_MM` (0.05) of `CAD_STRING_SEAT_ARM_MM` (9.0831) and that the string is off the floor. Once it holds, R8 uses the larger of `statics` and `statics_cad_seat`. Today `seat_is_cad` is false on both presets (v3: 6.329 mm, string wedged on the floor; as-built: 8.475 mm), so R8 reads the CAD-arm model, which is the largest everywhere. The rule depends on the geometry, not on an audit verdict. It changes only when TRIG-14 puts the CAD NutV2 outline about the CAD bore and the contact arm comes out at the CAD value. |
-| Forces reported (`latched_N_ns_N`, `latched_N_st_N`, the Hertz row, and `N_ns_N` / `N_st_N` of every sample) | `force_envelope`: the largest N_ns and N_st over the four friction senses at both contacts and over the governing models (legacy included while it governs). A held pose is static, so its friction sense depends on how it was reached: settling onto the sear, pulling, or easing off. Any of the four senses can be present. v3, 517 N, mu 0.15: N_ns 804.5 N (rest sense, CAD arm) and N_st 295.8 N (pull sense, CAD arm), against 753.1 / 218.2 N reported before TRIG-12 (legacy). `latched_force_envelope` records where each comes from. |
-| R8 | **FAIL** on v3 at mu 0.15 and 0.30, at both loads and every spring scale. 517 N, mu 0.15: judged 71.0 N (band top, limit 30). mu 0.30: 123.3 N (limit 45). At mu 0.05 the ≥ 10 N floor passes with the assumed springs (12.9 N at 517 N) and fails with none (9.7 N). The as-built trigger fails at every mu. Section 6. On today's blade, no pull level passes D5 at mu 0.15 unless the finger is located (section 7). |
+| Forces reported (`latched_N_ns_N`, `latched_N_st_N`, the Hertz row, and `N_ns_N` / `N_st_N` of every sample) | `force_envelope`: the largest N_ns and N_st over the four friction senses at both contacts and over the governing models (legacy included while it governs). A held pose is static, so its friction sense depends on how it was reached: settling onto the sear, pulling, or easing off. Any of the four senses can be present. v3, 517 N, mu 0.15: N_ns 799.9 N (rest sense, CAD arm) and N_st 292.0 N (pull sense, CAD arm), against 748.6 / 214.8 N from the legacy evaluator. `latched_force_envelope` records where each comes from. The frames of the latch taking the load carry the legacy evaluator with the string torque of the governing models (`_settling_forces`, section 0b). |
+| R8 | **FAIL** on v3 at mu 0.15 and 0.30, at both loads and every spring scale. 517 N, mu 0.15: judged 70.1 N (band top, limit 30). mu 0.30: 121.9 N (limit 45). At mu 0.05 the ≥ 10 N floor passes with the assumed springs (12.8 N at 517 N) and fails with none (9.6 N). The as-built trigger fails at every mu. Section 6. On today's blade, no pull level passes D5 at mu 0.15 unless the finger is located (section 7). |
 
 ## 2. Term by term at 517 N, trigger 0, v3 candidate
 
@@ -42,38 +60,39 @@ Same solved pose for every model (latched, trigger at 0). F at r 38 mm, the R8 r
 
 | mu | legacy | statics, arm 8.5 (TRIG-01) | statics, contact arm 6.329 (retained) | statics, CAD arm 9.083 |
 |---|---|---|---|---|
-| 0 | 13.09 | 13.09 | 10.74 | 13.72 |
-| 0.05 | 18.36 | 19.53 | 15.53 | 20.61 |
-| 0.15 | 27.51 | 33.83 | 26.15 | 35.89 |
-| 0.30 | 37.28 | 58.58 | 44.56 | 62.35 |
+| 0 | 12.96 | 12.96 | 10.64 | 13.58 |
+| 0.05 | 18.15 | 19.32 | 15.37 | 20.38 |
+| 0.15 | 27.14 | 33.45 | 25.87 | 35.48 |
+| 0.30 | 36.67 | 57.95 | 44.09 | 61.67 |
 
-(The task quotes 19.8 / 34.1 / 58.7 and 18.6 / 27.7 / 37.4 N from an earlier TRIG-01 session; TRIG-01 as merged and
-its audit give 19.53 / 33.83 / 58.58 and 18.36 / 27.51 / 37.28, reproduced here.)
+(The task quotes 19.8 / 34.1 / 58.7 and 18.6 / 27.7 / 37.4 N from an earlier TRIG-01 session. TRIG-01 as merged and
+its audit gave 19.53 / 33.83 / 58.58 and 18.36 / 27.51 / 37.28; on the code after TRIG-11 (exact nut-sear contact)
+the same models give 19.32 / 33.45 / 57.95 and 18.15 / 27.14 / 36.67.)
 
-**At mu 0 the two models give the same pull (13.09 N) with the same string arm.** Both are the same moment chain
+**At mu 0 the two models give the same pull (12.96 N) with the same string arm.** Both are the same moment chain
 nut -> sear -> trigger; without friction the kinematics do not enter. So the whole legacy/statics difference is
 friction, and the whole statics/statics difference is the string arm.
 
 **Friction senses.** The statics take each friction force against the relative slip of the release motion,
-computed from the solved kinematics: per radian of trigger, the nut turns dn = -0.0797 (the sear drives the nut
-**closed**, the string is pushed back), the sear ds = +0.1368; the slip is +0.378 mm at the nut-sear contact and
+computed from the solved kinematics: per radian of trigger, the nut turns dn = -0.0784 (the sear drives the nut
+**closed**, the string is pushed back), the sear ds = +0.1368; the slip is +0.380 mm at the nut-sear contact and
 +18.06 mm at the sear-trigger contact (the tail dowel slides along the blade). The legacy evaluator fixes the senses
 from the lever geometry instead. Imposing each combination of senses on the statics (arm 8.5):
 
 | mu | (ns, st) = slip senses (+,+) = statics | (-,+) | (+,-) | (-,-) | legacy |
 |---|---|---|---|---|---|
-| 0.05 | 19.53 | **18.37** | 7.40 | 7.14 | **18.36** |
-| 0.15 | 33.83 | **27.53** | -5.15 | -3.23 | **27.51** |
-| 0.30 | 58.58 | **37.32** | -26.51 | -14.65 | **37.28** |
+| 0.05 | 19.32 | **18.15** | 7.35 | 7.09 | **18.15** |
+| 0.15 | 33.45 | **27.14** | -5.03 | -3.12 | **27.14** |
+| 0.30 | 57.95 | **36.67** | -26.15 | -14.29 | **36.67** |
 
-The legacy evaluator **is** the statics with the nut-sear friction reversed (to 0.1 %; the remainder is its 0.05°
-contact probe), with the same sear-trigger sense. Reversed means: friction at the nut-sear contact acts as if the
+The legacy evaluator **is** the statics with the nut-sear friction reversed (exactly since TRIG-11: 27.1443 N both
+at mu 0.15; before, its 0.05° contact probe left 0.1 %), with the same sear-trigger sense. Reversed means: friction at the nut-sear contact acts as if the
 nut were sliding open on the sear (the sense the string would drive it in if the sear did not hold), while the
-solved motion has the sear driving the nut closed (the kinematic term dn = -0.0797 deg/deg; -0.083 in the task text
-is the earlier session's value). Only the sense matters, not the size of that slip: the ns friction force has a long
-lever about the sear pivot, so reversing it lowers N_st from 277 to 218 N at mu 0.15, and N_st carries the
+solved motion has the sear driving the nut closed (the kinematic term dn = -0.0784 deg/deg; -0.0797 before TRIG-11,
+-0.083 in the task text from an earlier session). Only the sense matters, not the size of that slip: the ns friction force has a long
+lever about the sear pivot, so reversing it lowers N_st from 273.1 to 214.8 N at mu 0.15, and N_st carries the
 sear-trigger friction, which is where the pull goes (friction at the two contacts, nearly all of it at the
-sear-trigger, is 64 % of the finger work over 0-3° at mu 0.15). Energy says the
+sear-trigger, is 64 % of the finger work over 0-3° at mu 0.15: 29.73 of 46.70 N.mm). Energy says the
 same (section 3): the legacy pull implies -42.7 N.mm/rad of friction work at the nut-sear contact at mu 0.15, i.e.
 friction feeding energy in. That is impossible, so the legacy evaluator is wrong, not merely different.
 
@@ -97,26 +116,28 @@ trapezoid. v3, 517 N. "Residual" = (finger work of the model - right-hand side) 
 
 | mu | range | string work | springs | friction (retained model's N) | finger work, retained | residual retained | residual arm 8.5 | residual CAD arm | F from work, at r 38 | F retained (mean) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 0-0.25° | 1.106 | 0.646 | 0 | 1.751 | -0.01 % | +17.80 % | +21.55 % | 10.56 | 10.56 |
-| 0 | 0-3° | 9.304 | 7.781 | 0 | 17.083 | -0.01 % | +15.73 % | +19.15 % | 8.59 | 8.59 |
-| 0.05 | 0-0.25° | 1.106 | 0.646 | 0.793 | 2.544 | -0.01 % | +11.86 % | +14.26 % | 15.34 | 15.34 |
-| 0.15 | 0-0.25° | 1.106 | 0.646 | 2.551 | 4.303 | -0.00 % | +6.82 % | +8.15 % | 25.95 | 25.95 |
-| 0.15 | 0-3° | 9.304 | 7.781 | 30.021 | 47.105 | -0.00 % | +5.26 % | +6.29 % | 23.68 | 23.67 |
-| 0.30 | 0-0.25° | 1.106 | 0.646 | 5.596 | 7.348 | -0.00 % | +3.93 % | +4.68 % | 44.32 | 44.32 |
-| 0.30 | 0-3° | 9.304 | 7.781 | 65.709 | 82.793 | -0.00 % | +2.94 % | +3.50 % | 41.61 | 41.61 |
+| 0 | 0-0.25° | 1.090 | 0.646 | 0 | 1.736 | -0.00 % | +17.73 % | +21.46 % | 10.47 | 10.47 |
+| 0 | 0-3° | 9.194 | 7.781 | 0 | 16.974 | -0.00 % | +15.66 % | +19.07 % | 8.53 | 8.53 |
+| 0.05 | 0-0.25° | 1.090 | 0.646 | 0.783 | 2.519 | +0.00 % | +11.83 % | +14.22 % | 15.19 | 15.19 |
+| 0.15 | 0-0.25° | 1.090 | 0.646 | 2.521 | 4.257 | +0.00 % | +6.80 % | +8.13 % | 25.67 | 25.67 |
+| 0.15 | 0-3° | 9.194 | 7.781 | 29.726 | 46.701 | +0.00 % | +5.24 % | +6.28 % | 23.47 | 23.47 |
+| 0.30 | 0-0.25° | 1.090 | 0.646 | 5.535 | 7.271 | +0.00 % | +3.91 % | +4.67 % | 43.85 | 43.85 |
+| 0.30 | 0-3° | 9.194 | 7.781 | 65.119 | 82.095 | +0.00 % | +2.93 % | +3.49 % | 41.26 | 41.26 |
 
-(N.mm. The 0.05 / 0-3° row is in `pull_model_tables.json`: residuals -0.01 / +9.71 / +11.70 %.) Stated tolerance:
+(N.mm. The 0.05 / 0-3° row is in `pull_model_tables.json`: residuals -0.00 / +9.68 / +11.67 %.) Stated tolerance:
 0.5 % (test `test_work_balance_with_string_travel`, 0-1°, 1/32°); met by 50x. With the 8.5 arm the same test fails
 at mu 0 by +17 % (`test_work_balance_rejects_the_flat_string_arm`), which is audit TRIG-01.1 O1 (auditor: 20.58
-against 17.48 N.mm over 0-3.25°; here 20.27 against 17.08 over 0-3°). All four models reduce to one value at mu 0
-when they use the same arm (13.09 N at 8.5; legacy = statics to 0.01 N).
+against 17.48 N.mm over 0-3.25°; here 20.13 against 16.97 over 0-3°). All four models reduce to one value at mu 0
+when they use the same arm (12.96 N at 8.5; legacy = statics to 0.0001 N).
 
-The legacy evaluator's finger work over 0-3° at mu 0.15 is 49.63 N.mm; with the true string and spring work that
-leaves 32.5 N.mm for friction where its own forces dissipate 40.4: it under-counts friction (section 2).
+The legacy evaluator's finger work over 0-3° at mu 0.15 is 49.11 N.mm. It cannot be balanced term by term against
+the right-hand side, because it carries two errors that partly cancel: the 8.5 arm (517 x 8.5 x 0.161° of nut
+rotation = 12.35 N.mm of string work, where the string travel gives 9.19) and the reversed nut-sear friction, which
+feeds energy in at the nut-sear contact (-42.7 N.mm/rad at trigger 0, section 2).
 
 Not in any model: friction at the string (string on the nut face and on the floor). On the v3 seat the string slides
 0.018 mm over 0-3° under 659 N (nut) and 408 N (floor): at mu 0.15 about 0.15 x 1067 x 0.018 = 2.9 N.mm against
-47.1 N.mm of finger work, +6 %. On the CAD groove (section 4) the string sits at the bottom of the groove and moves
+46.7 N.mm of finger work, +6 %. On the CAD groove (section 4) the string sits at the bottom of the groove and moves
 with it; that term is about zero.
 
 ## 4. The string arm from the CAD (audit TRIG-01.1 O1)
@@ -159,70 +180,129 @@ v3 candidate, trigger 0 (`pull_model_r9.py`, from `pull_model_cases.json`).
   onto the sear. This is the same sense the legacy evaluator uses.
 - The envelope also covers (+,-) and (-,-), easing off. Neither sets the envelope here.
 
-| load | mu | N_ns: legacy (on file) / pull, contact arm / pull, CAD arm / rest, CAD arm / **envelope** | N_st: legacy / pull contact / pull CAD / rest CAD / **envelope** | factor N_ns | factor N_st |
+| load | mu | N_ns: legacy / pull, contact arm / pull, CAD arm / rest, CAD arm / **envelope** | N_st: legacy / pull contact / pull CAD / rest CAD / **envelope** | factor N_ns | factor N_st |
 |---|---|---|---|---|---|
-| 517 | 0.05 | 727.6 / 523.9 / 751.9 / 777.3 / **777.3** | 237.1 / 190.6 / 274.2 / 253.6 / **274.2** | 1.0683 | 1.1564 |
-| 517 | 0.15 | 753.1 / 507.3 / 728.1 / 804.5 / **804.5** | 218.2 / 205.6 / 295.8 / 233.4 / **295.8** | 1.0682 | 1.3554 |
-| 517 | 0.30 | 794.9 / 484.3 / 695.1 / 849.0 / **849.0** | 186.4 / 227.1 / 326.6 / 199.5 / **326.6** | 1.0681 | 1.7520 |
-| 600 | 0.05 | 844.4 / 608.0 / 872.6 / 902.1 / **902.1** | 275.4 / 221.4 / 318.4 / 294.5 / **318.4** | 1.0683 | 1.1562 |
-| 600 | 0.15 | 874.0 / 588.8 / 845.0 / 933.7 / **933.7** | 253.5 / 238.9 / 343.5 / 271.2 / **343.5** | 1.0682 | 1.3551 |
-| 600 | 0.30 | 922.5 / 562.1 / 806.7 / 985.3 / **985.3** | 216.6 / 263.8 / 379.3 / 231.8 / **379.3** | 1.0681 | 1.7511 |
+| 517 | 0.05 | 723.4 / 521.1 / 748.0 / 773.1 / **773.1** | 233.7 / 188.0 / 270.4 / 249.8 / **270.4** | 1.0686 | 1.1571 |
+| 517 | 0.15 | 748.6 / 504.7 / 724.4 / 799.9 / **799.9** | 214.8 / 203.0 / 292.0 / 229.6 / **292.0** | 1.0686 | 1.3593 |
+| 517 | 0.3 | 789.8 / 482.0 / 691.8 / 843.9 / **843.9** | 183.0 / 224.4 / 322.8 / 195.6 / **322.8** | 1.0686 | 1.7639 |
+| 600 | 0.05 | 839.6 / 604.8 / 868.0 / 897.2 / **897.2** | 271.4 / 218.4 / 314.0 / 290.2 / **314.0** | 1.0686 | 1.1569 |
+| 600 | 0.15 | 868.8 / 585.8 / 840.7 / 928.4 / **928.4** | 249.5 / 235.8 / 339.1 / 266.7 / **339.1** | 1.0686 | 1.3590 |
+| 600 | 0.3 | 916.6 / 559.4 / 802.8 / 979.4 / **979.4** | 212.6 / 260.7 / 374.8 / 227.3 / **374.8** | 1.0686 | 1.7631 |
 
 Forces in N.
 - The largest N_ns is the rest state with the CAD arm (= legacy × 9.0831/8.5).
 - The largest N_st is the advancing pull with the CAD arm.
 - Factor = envelope / legacy. The legacy force is the one every R9 figure on file was computed from.
-- Worst over mu: N_ns 1.0681, N_st 1.3775, at both loads.
+- Worst over mu: N_ns 1.0686, N_st 1.3810 (600 N) / 1.3813 (517 N).
+- Over a whole run the largest N_ns is the envelope at a pull pose near 3° (600 N, mu 0.30: 983.8 N); the frames of the
+  latch taking the load now read 979.0 N (`pull_model_runmax.py`, section 4.2).
 - As-built envelope, 517 / 600 N (`pull_model_cases.json`, `latched_envelope`): N_ns 1089.8 / 1264.8 N; N_st
-  668–1201 / 776–1395 N over mu.
+  668–1201 / 776–1395 N over mu (unchanged by TRIG-11).
 
 ### 4.2 R9 restated
 
 The R9 figures on file are hand calcs (`assumed` constants on `simulated` loads), computed from the legacy N_ns and
-N_st.
-- Each figure is scaled by the factor of the force that drives it, at its own load and mu. A worst-case figure uses
-  the worst factor over mu.
-- The scaling is linear for bearing, bond and bending, and square root for Hertz (approximately square root for the
-  tilted line contact).
-- The factors are taken at the latched pose and applied to figures taken at the peak held pose.
-- The hand calcs themselves belong to TRIG-02 (R9a), TRIG-03 (R9b and R9c on the nut insert, in audit) and TRIG-09.
+N_st. `pull_model_r9.py` restates each as figure x (force the twin now reports, on the figure's own basis) / (force
+the figure was computed from): linear for bearing, bond and bending, square root for Hertz (approximately square root
+for the tilted line contact). Nothing but the load is recomputed; the hand calcs belong to TRIG-02 (R9a), TRIG-03 (the
+nut insert, R9b / R9c) and TRIG-09.
 
-| rule | item | on file | basis | factor on the force | restated | limit | verdict | source |
-|---|---|---|---|---|---|---|---|---|
-| R9a | nose dowel on nut blade, flat land, Hertz | 1879 | N_ns 600 N mu 0.30 (sqrt) | 1.068 | **1942** | 3000 | PASS | 02_profiles.md R9a, review agrees |
-| R9a | nose dowel on nut blade, axis tilt 2–5.6 mrad (upper end) | 4000 | N_ns 600 N worst (sqrt) | 1.068 | **4134** | 3000 | FAIL (was FAIL) | 05_review.md R9a |
-| R9a | tail dowel on trigger blade, flat land, Hertz | 1363 | N_st 600 N worst (sqrt) | 1.377 | **1600** | 3000 | PASS | D13, review agrees |
-| R9a | tail dowel on trigger blade, axis tilt (upper end) | 3440 | N_st 600 N worst (sqrt) | 1.377 | **4037** | 3000 | FAIL (was FAIL) | 05_review.md R9a |
-| R9a | tail dowel on the R0.1 blade spine, 517 N | 3725 | N_st 517 N mu 0.30 (sqrt) | 1.752 | **4930** | 3000 | FAIL (was FAIL) | 05_review.md B2 |
-| R9a | tail dowel on the R0.1 blade spine, 600 N | 4013 | N_st 600 N mu 0.30 (sqrt) | 1.751 | **5310** | 3000 | FAIL (was FAIL) | 05_review.md B2 |
-| R9b | 7075 under the nut blade, latched contact (TRIG-03 A2) | 69.0 | N_ns 600 N mu 0.30 | 1.068 | **73.7** | 250 | PASS | TRIG-03 report (branch, in audit) |
-| R9b | 7075 under the nut blade tip, end of the release slide | 181.3 | N_ns 600 N mu 0.30 | 1.068 | **193.6** | 250 | PASS | TRIG-03 report |
-| R9b | nut blade shoulder flat, all the drag, h 0.33 (TRIG-03 A2) | 188.9 | N_ns 600 N mu 0.30 | 1.068 | **201.8** | 250 | PASS | TRIG-03 report |
-| R9b | 7075 under the trigger blade | 37 | N_st 600 N worst | 1.377 | **51.0** | 250 | PASS | 02_profiles.md R9b |
-| R9b | sear cheek holes (nose dowel) | 88 | N_ns 600 N worst | 1.068 | **94.0** | 250 | PASS | 02_profiles.md R9b |
-| R9b | tail dowel seat | 15 | N_st 600 N worst | 1.377 | **20.7** | 250 | PASS | 02_profiles.md R9b |
-| R9c | nut blade bond alone, 600 N (TRIG-03 A2) | 9.35 | N_ns 600 N mu 0.30 | 1.068 | **9.987** | 10 | PASS, **0.13 % margin** | TRIG-03 report |
-| R9c | nut blade bond alone, 517 N (TRIG-03 A2) | 8.06 | N_ns 517 N mu 0.30 | 1.068 | **8.61** | 10 | PASS | TRIG-03 report |
-| R9c | nut blade bond with the walls, gaps 0–0.05 (TRIG-03 A2) | 8.65 | N_ns 600 N mu 0.30 | 1.068 | **9.24** | 10 | PASS | TRIG-03 report |
-| R9c | trigger blade bond | 4.5 | N_st 600 N worst | 1.377 | **6.20** | 10 | PASS | 05_review.md R9c |
-| R9d | sear cheeks, root bending (SF on 503) | 154 | N_ns 600 N worst | 1.068 | **164.5** (SF 3.06) | 251.5 (SF 2) | PASS | 02_profiles.md R9d (review 149) |
-| R9d | sear centre-plate tail, root bending | 72 | N_st 600 N worst | 1.377 | **99.2** (SF 5.07) | 251.5 | PASS | 02_profiles.md R9d (review 65) |
-| R9d | trigger hook, root bending | 44 | N_st 600 N worst | 1.377 | **60.6** (SF 8.3) | 251.5 | PASS | 02_profiles.md R9d |
-| R9d | nut catch, root bending | 84 | N_ns 600 N worst | 1.068 | **89.7** (SF 5.6) | 251.5 | PASS | 02_profiles.md R9d |
-| R9d | sear lock pin (hardened), shear | 215 | N_ns 600 N worst | 1.068 | **229.6** | none in R9 | - | 05_review.md R9d |
-| R9d | nose cross-dowel bending (hardened) | 305 | N_ns 600 N worst | 1.068 | **325.8** | none in R9 | - | 02_profiles.md R9d |
+Three designs are listed, because their figures are all on file:
+- **v3 merged**: the trigger v3 candidate on main (`02_profiles.md`, `05_review.md`), including the nut blade rows
+  (R9b 103 MPa, B3's bond 13.8 MPa) that the first rework had replaced by TRIG-03's.
+- **TRIG-03 A2**: TRIG-03's second submission, set aside by audit TRIG-03.2. Its F3 and F4 figures are included.
+- **TRIG-03 A4**: TRIG-03's third submission, in audit now (branch `task/TRIG-03`, commit 3d28fca).
+
+**Two bases.**
+- v3 merged figures were computed at the latched pose (or as worst cases over mu). Factor = envelope / legacy at
+  that pose, same code (section 4.1): N_ns 1.0686 = 9.0831 / 8.5 at every mu; N_st 1.157-1.764.
+- TRIG-03's figures were computed from the largest N_ns of a whole run: 956.0 N at 600 N and 823.8 N at 517 N, mu
+  0.30, read from the frames before TRIG-11 was merged. Those maxima are not at the latched pose. They are a transient
+  of the flat formula while the latch takes the load: the formula's arm, the string height above the nut pivot, rises
+  from 8.500 to 8.807 mm while the simulated string slides on the v3 nut's sloped face (table below, column 3; 949.2 /
+  817.9 N on today's code, the values TRIG-03 quotes for the merged code). The CAD groove's arcs are concentric, so its
+  arm is 9.0831 mm wherever the string sits. With the governing string torque those frames read 979.0 N, and the
+  largest N_ns of the run is a pull pose near 3°: **983.8 N** at 600 N, **847.7 N** at 517 N. TRIG-03's figures are
+  restated with that run maximum: factor 983.8 / 956.0 = 1.0291 and 847.7 / 823.8 = 1.0290. Applying the latched
+  ratio 1.0686 to 956.0 would count the arm twice; the first rework did that (below).
+
+Largest N_ns over a whole true run, v3, from `pull_model_runmax.json` (N; the creep columns are the frames of the
+latch taking the load):
+
+
+| load | mu | creep: legacy max N_ns (flat arm there) | creep: now | pull poses: legacy max | pull poses: envelope max | reported max over the run |
+|---|---|---|---|---|---|---|
+| 517 | 0.05 | 749.3 (8.807) | 772.8 | 726.4 | 776.3 | **776.3** |
+| 517 | 0.15 | 775.3 (8.807) | 799.6 | 751.8 | 803.4 | **803.4** |
+| 517 | 0.3 | 817.9 (8.807) | 843.6 | 793.3 | 847.7 | **847.7** |
+| 600 | 0.05 | 869.5 (8.807) | 896.9 | 843.0 | 900.9 | **900.9** |
+| 600 | 0.15 | 899.8 (8.807) | 928.0 | 872.5 | 932.3 | **932.3** |
+
+| design | rule | item | on file | basis | factor | restated | limit | verdict | source |
+|---|---|---|---|---|---|---|---|---|---|
+| v3 merged | R9a | nose dowel on nut blade, flat land, Hertz | 1879 | N_ns 600 N mu 0.3, latched (sqrt) | 1.0686 | **1942** | 3000 | PASS | 02_profiles.md R9a (designer), review agrees |
+| v3 merged | R9a | nose dowel on nut blade, axis tilt 2-5.6 mrad (upper end) | 4000 | N_ns 600 N, worst over mu, latched (sqrt) | 1.0686 | **4135** | 3000 | FAIL (was FAIL) | 05_review.md R9a (handcalc_review.py misalignment) |
+| v3 merged | R9a | tail dowel on trigger blade, flat land, Hertz | 1363 | N_st 600 N, worst over mu, latched (sqrt) | 1.3810 | **1602** | 3000 | PASS | D13 (00_constraints.md), review agrees |
+| v3 merged | R9a | tail dowel on trigger blade, axis tilt (upper end) | 3440 | N_st 600 N, worst over mu, latched (sqrt) | 1.3810 | **4043** | 3000 | FAIL (was FAIL) | 05_review.md R9a |
+| v3 merged | R9a | tail dowel on the R0.1 blade spine, 517 N | 3725 | N_st 517 N mu 0.3, latched (sqrt) | 1.7639 | **4947** | 3000 | FAIL (was FAIL) | 05_review.md B2 (N_st on the spine at mu 0.30) |
+| v3 merged | R9a | tail dowel on the R0.1 blade spine, 600 N | 4013 | N_st 600 N mu 0.3, latched (sqrt) | 1.7631 | **5328** | 3000 | FAIL (was FAIL) | 05_review.md B2 |
+| v3 merged | R9b | 7075 under the nut blade | 103 | N_ns 600 N, worst over mu, latched | 1.0686 | **110.1** | 250 | PASS | 02_profiles.md R9b; 05_review.md R9b agrees |
+| v3 merged | R9b | nut blade pocket, square end wall, all the drag | 67 | N_ns 600 N mu 0.3, latched | 1.0686 | **71.6** | 250 | PASS | 02_profiles.md R9c line (277 N at mu 0.30) |
+| v3 merged | R9b | 7075 under the trigger blade | 37 | N_st 600 N, worst over mu, latched | 1.3810 | **51.1** | 250 | PASS | 02_profiles.md R9b |
+| v3 merged | R9b | sear cheek holes (nose dowel) | 88 | N_ns 600 N, worst over mu, latched | 1.0686 | **94.04** | 250 | PASS | 02_profiles.md R9b |
+| v3 merged | R9b | tail dowel seat | 15 | N_st 600 N, worst over mu, latched | 1.3810 | **20.71** | 250 | PASS | 02_profiles.md R9b |
+| v3 merged | R9c | nut blade bond alone at release, open outboard end (B3) | 13.8 | N_ns 600 N mu 0.3, latched | 1.0686 | **14.75** | 10 | FAIL (was FAIL) | 05_review.md B3 (0.30 x 922.7 / 20.1 mm2) |
+| v3 merged | R9c | trigger blade bond | 4.5 | N_st 600 N, worst over mu, latched | 1.3810 | **6.214** | 10 | PASS | 05_review.md R9c |
+| v3 merged | R9d | sear cheeks, root bending | 154 | N_ns 600 N, worst over mu, latched | 1.0686 | **164.6** | 251.5 | PASS | 02_profiles.md R9d (review: 149) |
+| v3 merged | R9d | sear centre-plate tail, root bending | 72 | N_st 600 N, worst over mu, latched | 1.3810 | **99.43** | 251.5 | PASS | 02_profiles.md R9d (review: 65) |
+| v3 merged | R9d | trigger hook, root bending | 44 | N_st 600 N, worst over mu, latched | 1.3810 | **60.76** | 251.5 | PASS | 02_profiles.md R9d |
+| v3 merged | R9d | nut catch, root bending | 84 | N_ns 600 N, worst over mu, latched | 1.0686 | **89.76** | 251.5 | PASS | 02_profiles.md R9d |
+| v3 merged | R9d | sear lock pin (hardened), shear | 215 | N_ns 600 N, worst over mu, latched | 1.0686 | **229.7** |  | no limit in R9 | 05_review.md R9d (no limit in R9d: hardened pin) |
+| v3 merged | R9d | nose cross-dowel bending (hardened) | 305 | N_ns 600 N, worst over mu, latched | 1.0686 | **325.9** |  | no limit in R9 | 02_profiles.md R9d (no limit in R9d: hardened) |
+| TRIG-03 A2 (set aside, audit TRIG-03.2) | R9b | 7075 under the nut blade, latched contact | 69 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **71.01** | 250 | PASS | TRIG-03 submission 2 (task/TRIG-03: ops/reports/_archive/TRIG-03.submission2.md) |
+| TRIG-03 A2 (set aside, audit TRIG-03.2) | R9b | 7075 under the nut blade tip, end of the release slide | 181.3 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **186.6** | 250 | PASS | TRIG-03 submission 2 |
+| TRIG-03 A2 (set aside, audit TRIG-03.2) | R9b | shoulder flat, all the drag, h 0.33, build-spec breaks <= 0.07 | 188.9 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **194.4** | 250 | PASS | TRIG-03 submission 2 |
+| TRIG-03 A2 (set aside, audit TRIG-03.2) | R9b | shoulder flat, all the drag, h 0.35, brief's 0.1 breaks | 290 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **298.4** | 250 | FAIL (was FAIL) | audit TRIG-03.2 F3 |
+| TRIG-03 A2 (set aside, audit TRIG-03.2) | R9b | shoulder flat, all the drag, h 0.33, brief's 0.1 breaks | 334 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **343.7** | 250 | FAIL (was FAIL) | audit TRIG-03.2 F3 |
+| TRIG-03 A2 (set aside, audit TRIG-03.2) | R9b | shoulder flat, all the drag, h 0.30, D12 0.10 breaks | 435 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **447.6** | 250 | FAIL (was FAIL) | audit TRIG-03.2 F3 |
+| TRIG-03 A2 (set aside, audit TRIG-03.2) | R9c | bond alone, nominal footprint 4.645 x 6.6, 600 N | 9.35 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **9.622** | 10 | PASS | TRIG-03 submission 2 |
+| TRIG-03 A2 (set aside, audit TRIG-03.2) | R9c | bond alone, nominal footprint, 517 N | 8.06 | N_ns 517 N mu 0.3: run max 847.7 / 823.8 used (latched ratio 1.0686, not applied) | 1.0290 | **8.294** | 10 | PASS | TRIG-03 submission 2 |
+| TRIG-03 A2 (set aside, audit TRIG-03.2) | R9c | bond alone, generated flat floors 4.385 x 6.6, 600 N | 9.91 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **10.2** | 10 | FAIL (FLIP: was PASS) | audit TRIG-03.2 F4 |
+| TRIG-03 A2 (set aside, audit TRIG-03.2) | R9c | bond alone, nominal length x 6.4 (brief's stoned edges), 600 N | 10.22 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **10.52** | 10 | FAIL (was FAIL) | audit TRIG-03.2 F4 |
+| TRIG-03 A2 (set aside, audit TRIG-03.2) | R9c | bond with the walls, gaps 0-0.05, 600 N | 8.65 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **8.902** | 10 | PASS | TRIG-03 submission 2 |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | R9c | bond alone, generated floors 4.615 x 6.6, 600 N | 9.42 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **9.694** | 10 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | R9c | bond alone, generated floors 4.615 x 6.5, 600 N | 9.56 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **9.838** | 10 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | R9c | bond alone, generated floors 4.615 x 6.4, 600 N | 9.71 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **9.992** | 10 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | R9c | bond alone, generated floors 4.615 x 6.4, 517 N | 8.37 | N_ns 517 N mu 0.3: run max 847.7 / 823.8 used (latched ratio 1.0686, not applied) | 1.0290 | **8.613** | 10 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | R9b | shoulder flat, all the drag, h 0.31 (stacked low) | 206.9 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **212.9** | 250 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | R9b | shoulder flat, all the drag, h 0.35 | 173.8 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **178.9** | 250 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | R9b | inboard end wall, all the drag | 57.9 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **59.58** | 250 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | R9b | 7075 under the latched contact | 103.6 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **106.6** | 250 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | R9b | 7075 under the tip, end of the release slide | 181.3 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **186.6** | 250 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | insert | tip-root peak, sharp-notch bound Kt 12.8, 600 N (static, Sut/2) | 533 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **548.5** | 1000 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca); allowables are TRIG-03's (assumed) |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | insert | tip-root peak, sharp-notch bound, 517 N (fatigue, R 0) | 459 | N_ns 517 N mu 0.3: run max 847.7 / 823.8 used (latched ratio 1.0686, not applied) | 1.0290 | **472.3** | 764 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | insert | unnotched bending, largest on the path, 600 N (static) | 751 | N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied) | 1.0291 | **772.8** | 1000 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
+| TRIG-03 A4 (in audit, task/TRIG-03 3d28fca) | insert | unnotched bending, largest on the path, 517 N (fatigue) | 647 | N_ns 517 N mu 0.3: run max 847.7 / 823.8 used (latched ratio 1.0686, not applied) | 1.0290 | **665.8** | 764 | PASS | ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca) |
 
 What moves:
-- Every N_st-driven figure rises by 1.16–1.75. The legacy N_st was low because its nut-sear friction was reversed.
-- Every N_ns-driven figure rises by 1.068, the CAD arm.
-- No verdict flips. The R9a failures (tilt, spine) were failures already, and they grow: spine 4013 → 5310 MPa at
+- Every N_st-driven figure of the merged v3 rises by 1.16-1.76: the legacy N_st was low because its nut-sear friction
+  was reversed. Every N_ns-driven figure rises by 1.0686, the CAD arm.
+- **One verdict flips: TRIG-03 A2's bond alone on its generated flat floors, 9.91 → 10.20 MPa > 10** (audit TRIG-03.2
+  F4's figure). A2 is already set aside by that audit.
+- **TRIG-03 A4 (in audit): bond alone at width 6.4 (the brief's stoned edges), 600 N, mu 0.30: 9.71 → 9.99 MPa against
+  10, a margin of 0.008 MPa (0.08 %).** At 6.5 / 6.6 wide: 9.84 / 9.69. At 517 N: 8.61. Every other A4 figure keeps a
+  clear margin: shoulder flat 212.9 MPa (h 0.31) against 250; tip-root peak 548.5 / 472.3 against TRIG-03's 1000 /
+  764; unnotched bending 772.8 / 665.8 against the same.
+- The R9a failures of the merged v3 (tilt, spine) were failures already, and they grow: spine 4013 → 5328 MPa at
   600 N (TRIG-02).
-- **R9c, nut bond alone at 600 N, comes to 9.987 MPa against 10.** TRIG-03's pass "with no dependence on the wall
-  model" holds by 0.013 MPa; with the walls it is 9.24. The bond drags only while the dowel slides. The advancing
-  pull alone would give 9.35 × 806.7/922.5 = 8.18 MPa. But easing off the trigger slides the dowel in the rest sense
-  (985.3 N), so the envelope stands.
-- The scorecard Hertz row (`latch_nut_sear_stress`, assumed-crown hand formula) now reads the envelope N_ns: 804.5 N
-  at 517 N, mu 0.15. Main reads 753.1 N.
+- The merged v3 bond at release (review B3, open outboard end) grows 13.8 → 14.75 MPa (was a failure; TRIG-03's
+  closed pocket is the fix in progress).
+- **Correction to the first rework.** It restated A2's nominal-footprint bond as 9.35 x 1.0681 = 9.987 MPa and said
+  so to the supervisor (request SUP-1796130560). That applied the latched ratio to a figure computed from the creep
+  transient above. With the run maximum it is 9.62 MPa. The correction does not ease anything that is judged: on
+  A2 the figure that governs is the generated-floor one, which now fails, and A4's own figure has 0.08 % margin.
+- The scorecard Hertz row (`latch_nut_sear_stress`, assumed-crown hand formula) reads the envelope N_ns: 799.9 N at
+  517 N, mu 0.15 (legacy 748.6).
 
 ## 5. Finger position and springs
 
@@ -293,12 +373,12 @@ F at r 38 (R8 is judged with the band factors of section 6), trigger 0, v3, spri
 
 | load | mu | retained (contact arm) | CAD arm (largest model) |
 |---|---|---|---|
-| 517 | 0.05 | 11.7 / 15.5 / 19.4 | 16.8 / 20.6 / 24.5 |
-| 517 | 0.15 | 22.4 / 26.2 / 29.9 | 32.1 / 35.9 / 39.7 |
-| 517 | 0.30 | 40.9 / 44.6 / 48.2 | 58.7 / 62.4 / 66.0 |
-| 600 | 0.05 | 13.5 / 17.4 / 21.3 | 19.4 / 23.3 / 27.2 |
-| 600 | 0.15 | 26.0 / 29.7 / 33.5 | 37.3 / 41.0 / 44.8 |
-| 600 | 0.30 | 47.4 / 51.1 / 54.8 | 68.1 / 71.8 / 75.5 |
+| 517 | 0.05 | 11.5 / 15.4 / 19.2 | 16.5 / 20.4 / 24.2 |
+| 517 | 0.15 | 22.1 / 25.9 / 29.7 | 31.7 / 35.5 / 39.3 |
+| 517 | 0.30 | 40.4 / 44.1 / 47.8 | 58.0 / 61.7 / 65.4 |
+| 600 | 0.05 | 13.4 / 17.2 / 21.1 | 19.2 / 23.0 / 26.9 |
+| 600 | 0.15 | 25.6 / 29.4 / 33.2 | 36.8 / 40.6 / 44.4 |
+| 600 | 0.30 | 46.9 / 50.6 / 54.3 | 67.3 / 71.0 / 74.7 |
 
 As-built (trigger 30 N.mm): 517 N 2.6 / 3.3 / 4.1 (mu 0.05), 19.2 / 20.0 / 20.7 (0.15), 53.2 / 53.8 / 54.4 (0.30);
 600 N 3.0 / 3.7 / 4.5, 22.3 / 23.1 / 23.8, 61.7 / 62.3 / 62.9 (CAD arm). What the release package must specify for
@@ -307,7 +387,8 @@ both springs goes to TRIG-10.
 ## 6. R8 at 517 and 600 N (true runs)
 
 **The runs.** `pull_model_cases.py` latches, pulls on the 1/8° grid with the 2^-6 hold lattice, breaks and releases;
-all 18 runs released. The run peaks are identical to the first submission's.
+all 18 runs released. On the code after TRIG-11 the v3 peaks are 0.4-1.6 % below the first two submissions' (517 N,
+mu 0.15: 35.48 against 35.89 N); the as-built peaks are identical.
 
 **The rule.** D5 (`docs/trigger_v2/00_constraints.md`), at 517 and 600 N; the limits are not edited:
 - 15–30 N at mu 0.15;
@@ -323,12 +404,12 @@ all 18 runs released. The run peaks are identical to the first submission's.
 
 | case | load | mu | D5 | F_r38, x1: smallest / largest model | lower judged x0 / x1 / x2 | at the seat, x1 | upper judged x0 / x1 / x2 | R8 x0 / x1 / x2 |
 |---|---|---|---|---|---|---|---|---|
-| v3 | 517 | 0.05 | ≥ 10 | 15.53 statics / 20.61 statics_cad_seat | **9.7** / 12.9 / 16.1 | 26.6 | 33.1 / 40.7 / 48.4 | **FAIL < 10** / PASS / PASS |
-| v3 | 517 | 0.15 | 15–30 | 26.15 statics / 35.89 statics_cad_seat | 18.6 / 21.8 / 24.9 | 46.4 | **63.5 / 71.0 / 78.4** | **FAIL > 30** (all) |
-| v3 | 517 | 0.30 | ≤ 45 | 37.28 legacy / 62.35 statics_cad_seat | 27.9 / 31.0 / 34.1 | 80.5 | **116.0 / 123.3 / 130.5** | **FAIL > 45** (all) |
-| v3 | 600 | 0.05 | ≥ 10 | 17.40 statics / 23.30 statics_cad_seat | 11.3 / 14.5 / 17.7 | 30.1 | 38.4 / 46.1 / 53.7 | PASS / PASS / PASS |
-| v3 | 600 | 0.15 | 15–30 | 29.75 statics / 41.04 statics_cad_seat | 21.6 / 24.7 / 27.9 | 53.0 | **73.6 / 81.1 / 88.6** | **FAIL > 30** (all) |
-| v3 | 600 | 0.30 | ≤ 45 | 42.68 legacy / 71.77 statics_cad_seat | 32.4 / 35.5 / 38.6 | 92.7 | **134.6 / 141.9 / 149.2** | **FAIL > 45** (all) |
+| v3 | 517 | 0.05 | ≥ 10 | 15.37 statics / 20.38 statics_cad_seat | **9.6** / 12.8 / 16.0 | 26.3 | 32.7 / 40.3 / 47.9 | **FAIL < 10** / PASS / PASS |
+| v3 | 517 | 0.15 | 15–30 | 25.87 statics / 35.48 statics_cad_seat | 18.4 / 21.5 / 24.7 | 45.8 | **62.6 / 70.1 / 77.6** | **FAIL > 30** (all) |
+| v3 | 517 | 0.30 | ≤ 45 | 36.67 legacy / 61.67 statics_cad_seat | 27.4 / 30.5 / 33.6 | 79.7 | **114.6 / 121.9 / 129.2** | **FAIL > 45** (all) |
+| v3 | 600 | 0.05 | ≥ 10 | 17.22 statics / 23.03 statics_cad_seat | 11.1 / 14.3 / 17.5 | 29.8 | 37.9 / 45.5 / 53.2 | PASS / PASS / PASS |
+| v3 | 600 | 0.15 | 15–30 | 29.41 statics / 40.57 statics_cad_seat | 21.3 / 24.5 / 27.6 | 52.4 | **72.7 / 80.2 / 87.7** | **FAIL > 30** (all) |
+| v3 | 600 | 0.30 | ≤ 45 | 41.97 legacy / 70.98 statics_cad_seat | 31.9 / 34.9 / 38.0 | 91.7 | **133.0 / 140.3 / 147.6** | **FAIL > 45** (all) |
 | as-built | 517 | 0.05 | ≥ 10 | 3.01 statics_flat / 3.34 statics_cad_seat | **1.9 / 2.5 / 3.2** | 4.3 | 5.0 / 6.6 / 8.1 | **FAIL < 10** (all) |
 | as-built | 517 | 0.15 | 15–30 | 17.52 statics_flat / 19.97 statics_cad_seat | **14.0 / 14.6** / 15.2 | 25.8 | **38.0 / 39.5 / 40.9** | **FAIL < 15 and > 30 / FAIL < 15 and > 30 / FAIL > 30** |
 | as-built | 517 | 0.30 | ≤ 45 | 47.02 statics_flat / 53.79 statics_cad_seat | 38.6 / 39.1 / 39.6 | 69.5 | **105.1 / 106.3 / 107.5** | **FAIL > 45** (all) |
@@ -341,22 +422,25 @@ All forces in N, from `pull_model_r8.json` (`rows`).
 **What changed against the first submission.**
 - As-built, 600 N, mu 0.15 was reported PASS at 28.4 N. It now fails: 45.6 N at the band top, 29.8 N even at the seat.
 - As-built at mu 0.15 also fails the lower limit at 517 N (14.6 < 15).
-- v3 at mu 0.05, 517 N, fails ≥ 10 with no springs (9.7).
-- Nothing got easier: every upper value went up, every lower value went down, and the first submission's only PASS
-  cells at mu 0.05 still pass with the assumed springs.
+- v3 at mu 0.05, 517 N, fails ≥ 10 with no springs (9.6).
+- Against the first rework, the merge of TRIG-11 moved every v3 cell by 0.4-1.6 % (upper values down, lower values
+  down); no verdict changed. Against the first submission nothing got easier: the only PASS cells are still the mu
+  0.05 lower limits with springs.
 
 **Dry and oil.** Dry (mu 0.30) is reported in every case, as asked. On v3 at 517 N the sear-trigger contact needs oil
 even before R8 (TRIG-01: R4 and R7). R8 adds that v3 fails at mu 0.15 too, so oil alone does not make v3 pass R8.
 
 **Break angle and the string torque.** The hold test uses the retained model, and the break moves with the string
-arm. v3, 517 N, arm 6.329 / 8.5 / 9.083 mm:
-- mu 0.05: 3.422 / 3.376 / 3.368°;
-- mu 0.15: 3.808 / 3.757 / 3.748°;
-- mu 0.30: 4.375 / 4.307 / 4.295°.
+arm. v3, 517 N, arm 6.329 / 8.5 / 9.083 mm (`pull_model_cases.json`, string modes contact / flat / cad_seat):
+- mu 0.05: 3.424 / 3.378 / 3.369°;
+- mu 0.15: 3.811 / 3.759 / 3.750°;
+- mu 0.30: 4.381 / 4.311 / 4.299°.
 
-The retained model moves TRIG-01's audited break by +0.046 / +0.051 / +0.069°; the CAD arm would move it by -0.009 /
--0.010 / -0.011°. Step-independence (TRIG-01) is unaffected, because the arm is a property of the pose. The audit
-reproduced the break to 0.0002° at the quarter step.
+The flat column is TRIG-01's model on the code after TRIG-11 (TRIG-03 reports the same 3.378 / 3.759 / 4.311°). The
+retained model moves it by +0.046 / +0.052 / +0.070°; the CAD arm would move it by -0.009 / -0.010 / -0.011°.
+Step-independence (TRIG-01) is unaffected, because the arm is a property of the pose. Audit TRIG-12.1 reproduced the
+break to 0.0002° at the quarter step, and audit TRIG-12.2 the forces and pulls at a quarter step (both on the code
+before TRIG-11).
 
 ## 7. Levers (for TRIG-04)
 
@@ -366,21 +450,21 @@ tau_f = tau_str x (nut stage) x (sear stage) + spring terms, with the stage rati
 
 | mu | nut stage \|a/ln\| | sear stage | hold angle | F at r 38 | share from the string | dF for -1 % of the string arm, nut stage or sear stage | dF for +1 % r_finger | dF per -0.1 mm string arm |
 |---|---|---|---|---|---|---|---|---|
-| 0 | 0.582 | 0.137 | -4.50° | 13.72 | 0.716 | -0.098 | -0.137 | -0.108 |
-| 0.05 | 0.604 | 0.225 | -4.50° | 20.61 | 0.813 | -0.168 | -0.206 | -0.184 |
-| 0.15 | 0.646 | 0.402 | -4.50° | 35.89 | 0.894 | -0.321 | -0.359 | -0.353 |
-| 0.30 | 0.704 | 0.674 | -4.50° | 62.35 | 0.941 | -0.587 | -0.624 | -0.646 |
+| 0 | 0.573 | 0.137 | -4.50° | 13.58 | 0.713 | -0.097 | -0.136 | -0.107 |
+| 0.05 | 0.595 | 0.225 | -4.50° | 20.38 | 0.811 | -0.165 | -0.204 | -0.182 |
+| 0.15 | 0.638 | 0.402 | -4.50° | 35.48 | 0.893 | -0.317 | -0.355 | -0.349 |
+| 0.30 | 0.696 | 0.674 | -4.50° | 61.67 | 0.940 | -0.580 | -0.617 | -0.638 |
 
 **Sear-trigger sliding is the largest friction lever.** The sear stage grows from 0.137 (= ds, frictionless) to 0.674
 dry, about 0.137 + 1.8 mu. That growth is the sear-trigger friction: the tail dowel slides 18.06 mm along the blade
-per radian of trigger. At mu 0.15, dF/d(slip) = mu N_st / r = 0.15 × 296 / 38 = 1.17 N per mm/rad. A tail roller
+per radian of trigger. At mu 0.15, dF/d(slip) = mu N_st / r = 0.15 × 292 / 38 = 1.15 N per mm/rad. A tail roller
 instead of a fixed dowel, or a contact that slides less per degree, removes most of it.
 
 **What it takes to reach the limits at r 38** (CAD arm, mu 0.15):
-- To reach 30 N, the string-driven part must fall 18.4 %. Examples: the string arm from 9.083 to 7.42 mm (seat
-  1.67 mm lower, but section 4 shows a low seat wedges the string on the plate top), or the product of the two stage
-  ratios down 18.4 %.
-- To reach 45 N dry: -29.6 % of the string-driven part.
+- To reach 30 N, the string-driven part must fall 17.3 %. Examples: the string arm from 9.083 to 7.51 mm (seat
+  1.57 mm lower, but section 4 shows a low seat wedges the string on the plate top), or the product of the two stage
+  ratios down 17.3 %.
+- To reach 45 N dry: -28.8 % of the string-driven part.
 
 **The hold angle is not a lever to spend.** It is -4.50° at the latched pose, unchanged by mu. It sets the
 frictionless sear stage, and it is also the R6 safety margin.
@@ -396,7 +480,7 @@ frictionless sear stage, and it is also the R6 safety margin.
 So R8 needs a feature that locates the finger: a finger groove or pad on the blade. For example, a groove centred on
 an arm A that holds the pad within ±4.5 mm gives arms of about 0.84 A to 1.15 A (ratio 1.37 on this R 26 edge). It
 also needs the pull brought down:
-- at the present seat (arm 29.42): tau from 1364 (CAD arm, x1) to ≤ 30 × 24.69 = 741 N.mm, -46 %;
+- at the present seat (arm 29.42): tau from 1348 (CAD arm, x1) to ≤ 30 × 24.69 = 741 N.mm, -45 %;
 - or the seat moved lower on the blade (a larger arm), which is the cheapest lever: F falls as 1/arm.
 
 The design change itself is TRIG-04, the blade shape CAD-05.
@@ -412,9 +496,16 @@ The design change itself is TRIG-04, the blade shape CAD-05.
   - the CAD arm bounds the string torque, and the contact arm of the simulated seat does not;
   - "largest of four" is not a proven upper bound on the true pull, because with the CAD outline the nut-sear contact
     moves too (audit TRIG-12.1, out of scope).
-- The R9 restatement scales the figures on file by the force factor. Two approximations: latched-pose factors are
-  applied to peak-held figures, and the tilted line contact is scaled by the square root. The hand calcs are not
-  redone. The R9a spine and tilt figures belong to TRIG-02.
+- The R9 restatement scales the figures on file by the force factor; the hand calcs are not redone. Approximations:
+  the merged v3 figures take the latched-pose ratio, also where they were peak-held figures (N_ns: the ratio is
+  1.0686 at every recorded pose of every run, `pull_model_runmax.json`, so this one is exact); the tilted line contact
+  is scaled by the square root. The R9a spine and tilt figures belong to TRIG-02, the insert figures to TRIG-03.
+- The frames of the latch taking the load carry the legacy evaluator's settling sense with the governing string
+  torque, not the envelope over four friction senses: nobody is pulling the trigger while the latch takes the load.
+  Their N_ns (979.0 N at 600 N, mu 0.30) is below the latched envelope (979.4 N) and the run's largest (983.8 N), so
+  no maximum depends on that choice.
+- After the frame change (section 0b) the 18 true runs were rerun and `pull_model_cases.json` came out bit-identical;
+  the convergence of the frames themselves (a quarter step) was not rerun.
 - The finger band, the pad width, the force directions, both spring torques and the friction values are `assumed`.
   The arms are taken on the trigger at its CAD saved pose (trigger 0). During the pull the trigger turns up to the break (1.4–10.5°) and the
   arm at the seat grows by about 0.43 mm per degree, so trigger 0 is the worst case for the upper limits.
