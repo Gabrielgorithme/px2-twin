@@ -121,3 +121,114 @@ The handoff code and the twin share the physics and were ported from one another
 - `run_metrics(with_overrides(load_preset("frozen_2026_11_29"), delta_Lp_mm=..., delta_Ls_mm=..., secondary_post_B=(x, y), limb_width_mm=..., E_GPa=...), load_snapshot())` returns `(DrawForceOutput, CurveMetrics)`. One run: about 2–4 s on Winder.
 - `CurveMetrics.slack` is True when either brace tension ≤ 0: discard those combinations.
 - Run at E 35 only and scale forces by E/35; positions, strain, fill factor and cam rotation are E-free (tested to 10⁻⁶).
+
+## 8. Full draw, latched, rear stop (STR-09)
+
+2026-12-01. Same preset, snapshot and solver as above. Every number is `simulated`. E is `assumed` (30–40 GPa) and so is the 120° cam limit.
+
+Reproduce (repo root, about 1 min on Winder):
+
+```
+python -m px2_twin.sims.string_opt.positions
+python -m pytest -q px2_twin/sims/string_opt/test_positions.py
+```
+
+Outputs: `docs/strings/positions_metrics.json` (positions, E sweep, limit table, energy, convergence) and `docs/strings/overtravel_curve_E35.csv` (full draw and the over-travel points).
+
+What changed in `draw_force` (version unchanged, outputs added, nothing removed):
+- `overtravel_points`: the whole system solved past full draw in `draw_step_mm` steps, to `overtravel_end_string_x_B` = `carriage.rear_stop_x_B` + min(`carriage.hx`, latch_contact's seat dx) = −183.520 − 2.800 = **−186.320**. It is a separate list. `points`, `peak_hook_N`, `stored_energy_J`, `stroke_mm`, `cam_rotation_deg` and the checks are still full-draw values, bit-identical to STR-01. This is tested against `baseline_curve_E35.csv`, and the whole output was compared field by field on `frozen_2026_11_29` and `cad_baseline`. carriage_statics and latch_contact read `points` and are unaffected.
+- `strain_total_pct` and `axial_clamp_N` on every point and on the brace: bending plus membrane strain, the max over the limb of |M|·(t/2)/(EI) + |N|/(EA), with N = −F·t(s) the column force (audit STR-01.1 O1). `strain_pct` stays bending only. A uses the same section model as I (`scaled_25mm`: 0.8 × (20·5 + π·2.5²) = 95.7 mm² per limb).
+- `DrawForceSim.solve_at_string_x(design, cad, xs)` solves the whole system exactly at the given string x values, starting from the nearest solved point. It is used for the positions below. The engine does not call it.
+
+No check was added or changed. The over-travel values are reported, not checked.
+
+### 8.1 What "string x" means in each sim
+
+| Sim | Field | Reference point | Value used here |
+|---|---|---|---|
+| draw_force | `string_x_B` = `pin_x_B` − 1.5 | Where the primary string crosses the centre plane y = 0. The string is a zero-thickness line behind the two Ø3 hook pins (y ±5.352), so this is the string centre for a string of negligible diameter. Full draw is the CAD Load pose hook pin −182.143 − 1.5. | full draw −183.643 |
+| latch_contact | frame `string_B` | Centre of the string, modelled in XZ as a circle of r 1.5 and carried at a seat offset from the rear pin: rear pin + (−1.920, 18.807) at the rear stop (snapshot `step_string_B − step_pin_lower_B` = (−1.914, 18.76)). | latched −183.126 (last pull_away frame, holder `nut`); rear stop −185.440 (rear_stop frame, rear pin −183.520) |
+| carriage_statics (and the cycle contract's draw segment) | seat = rear pin + (`hx`, `zs`) | Hook seat, handoff C(−2.8, 19.5). | rear stop −183.520 − 2.800 = −186.320 |
+
+draw_force takes string x as its input coordinate and does not know where the rear pin is. The three positions −183.643, −183.126 and −185.440 are therefore on one definition: string centre x in B. What is not settled is the rear-stop string x. It equals rear pin + seat dx, and the two sims carry seat dx −1.920 and −2.800, 0.880 mm apart. That is the seat question of TRIG-13. It is **open** and is not resolved here. Both rear-stop values are solved. −185.440 is the one the task names, and −186.320 is the bound if the handoff seat turns out to be right. `positions.latch_positions` reads the latched and rear-stop x from a live latch_contact run. They are not copied.
+
+### 8.2 Values at the positions
+
+| Quantity | Full draw −183.643 | **Latched −183.126** | **Rear stop −185.440** | Rear stop, hx seat −186.320 | E-free? |
+|---|---|---|---|---|---|
+| Draw from brace (mm) | 145.596 | 145.079 | 147.393 | 148.273 | yes |
+| Hook force E 30 / **35** / 40 (N) | 443.2 / **517.0** / 590.9 | 438.5 / **511.6** / 584.7 | 459.7 / **536.3** / 612.9 | 468.0 / **546.0** / 624.0 | no |
+| Limb energy U, absolute, E 35 (J) | 20.048 | 19.782 | 20.994 | 21.470 | no |
+| U above brace E 30 / **35** / 40 (J) | 16.939 / **19.762** / 22.586 | 16.711 / **19.497** / 22.282 | 17.750 / **20.709** / 23.667 | 18.158 / **21.185** / 24.211 | no |
+| Peak strain, bending (%) | 1.0004 | 0.9953 | 1.0181 | 1.0267 | yes |
+| Peak strain, bending + membrane (%) | 1.0096 | 1.0044 | 1.0276 | 1.0363 | yes |
+| Column force at the clamp, 2 limbs, E 35 (N) | 614.9 | 609.3 | 634.8 | 644.6 | no |
+| Tp per primary half E 30 / **35** / 40 (N) | 226.4 / **264.2** / 301.9 | 224.3 / **261.6** / 299.0 | 234.2 / **273.2** / 312.3 | 238.1 / **277.8** / 317.5 | no |
+| Ts per cable E 30 / **35** / 40 (N) | 308.7 / **360.1** / 411.6 | 306.1 / **357.1** / 408.2 | 317.6 / **370.5** / 423.5 | 322.0 / **375.6** / 429.3 | no |
+| Axle load, one cam E 30 / **35** / 40 (N) | 530.1 / **618.4** / 706.8 | 525.4 / **613.0** / 700.5 | 546.5 / **637.5** / 728.6 | 554.6 / **647.1** / 739.5 | no |
+| — direction in B (+Y cam; the −Y cam is mirrored) | −158.9° | −158.7° | −159.7° | −160.0° | yes |
+| — axial / transverse, E 35 (N) | 568.8 / −242.6 | 563.5 / −241.3 | 587.8 / −247.0 | 597.2 / −249.1 | no |
+| — column angle | 23.1° | 23.2° | 22.8° | 22.7° | yes |
+| Cam rotation from brace (margin to 120°) | 85.52° (34.5°) | 84.89° (35.1°) | 87.73° (32.3°) | 88.81° (31.2°) | yes |
+
+Forces scale with E to 2 × 10⁻¹⁵, and the strains are identical across E (`E_scaling_rear_stop`). Near full draw the slope is 10.6 N/mm at E 35. The curve is still rising at the rear stop, so the over-travel peak sits at the rear stop. CORE-04 read 511.6 N and 19.78 J (absolute U) at the latched position; the twin reproduces them as 511.57 N and 19.782 J.
+
+### 8.3 Values above a limit at the rear stop
+
+The limits are the ones the task gives: 517 N nominal and 600 N overload at the carriage hook (North Star §4), 1.0 % strain (North Star default) and 120° cam rotation (assumed). Nothing is fixed here and no limit is changed.
+
+| Rear stop | E 30 | E 35 | E 40 |
+|---|---|---|---|
+| Hook vs 517 N nominal, −185.440 | 459.7 (under) | **536.3 (+19.3 N)** | **612.9 (+95.9 N)** |
+| Hook vs 600 N overload, −185.440 | under | under (63.7 N margin) | **612.9 (+12.9 N)** |
+| Hook vs 517 / 600 N, −186.320 (hx seat) | 468.0 (under both) | **546.0 (+29.0)** / under | **624.0 (+107.0 / +24.0)** |
+| Strain, bending, vs 1.0 %, −185.440 / −186.320 | **1.0181 / 1.0267** | same | same |
+| Strain, bending + membrane, vs 1.0 %, −185.440 / −186.320 | **1.0276 / 1.0363** | same | same |
+| Cam rotation vs 120° | 87.73° / 88.81°, under | same | same |
+
+For comparison, at full draw the bending strain is already 1.0004 % (the inherited target, STR-01) and 1.0096 % with the membrane term. At the latched position it is 0.9953 % and 1.0044 %. At E 40 the hook force is over 517 N at all three positions (590.9 N at full draw, 584.7 N latched).
+
+What the table says:
+- **At E 40 the hook force at the rear stop is over the 600 N overload**: 612.9 N with latch_contact's seat, 624.0 N with the handoff seat. This happens only at the top of the E range. With −185.440 the line is crossed at E 39.15, with −186.320 at E 38.46. E is unmeasured (hang test #33), so the twin cannot say that the frozen build stays under 600 N at the carriage hook.
+- **At E 35 the 517 N nominal is exceeded by 19.3 N (3.7 %)** at the rear stop. The carriage hook and the rear-stop rules were sized at full draw. STR-04 reruns carriage statics, slider and pin bending at these forces.
+- At the rear stop −185.440 the strain is 0.018 (bending) to 0.028 (with membrane) percentage points over the 1.0 % default, up to 0.036 at −186.320. Each cycle reaches it once, during cocking. STR-05's fatigue limit is the measure for it.
+- Cam rotation keeps 32° of margin. The string track is not a limit here.
+
+### 8.4 Energy: what the shot uses and what the hand adds
+
+At the latched position the string rests on the nut, not at full draw (SUP 2026-12-01 00:45). **The number BAL uses is the limb energy above brace at the latched position: 19.497 J at E 35 (16.711 / 22.282 J at E 30 / 40).** It is 0.266 J (1.3 %) below the 19.762 J at full draw.
+
+The hand puts in more work than the shot keeps. That extra work is the hook force integrated over the over-travel, which equals U(rear stop) − U(latched), checked against the trapezoid on the points:
+
+| E | Latched → rear stop −185.440 | Latched → rear stop −186.320 | Full draw → rear stop −185.440 |
+|---|---|---|---|
+| 30 | 1.039 J | 1.447 J | 0.811 J |
+| 35 | **1.212 J** | 1.688 J | 0.946 J |
+| 40 | 1.385 J | 1.930 J | 1.081 J |
+
+This is work at the string, not at the lever. The carriage's slot friction and the lever ratio over the last 2.7 mm of rear-pin travel belong to carriage_statics, which stops at rear pin −180.843 (cycle contract §7). The limbs return the 1.212 J as the string runs forward onto the nut during pull-away.
+
+### 8.5 Conservation and convergence
+
+Work on the hook from the first solved point to each position (trapezoid on the list, with the exact probe appended) is compared with U − U_brace at E 35. The differences are −0.448 mJ to full draw, −0.465 mJ to latched, −0.387 mJ to the rear stop and −0.354 mJ to −186.320. Against the STR-01 tolerance of 0.01 J, all pass by a factor of 20. Pointwise over the over-travel, dU/d(draw) matches the mean hook force of each step to < 0.05 N (tested).
+
+Each step halved twice (E 35):
+
+| Variant | Latched hook N | Latched ΔU J | Rear stop hook N | Rear stop ΔU J | Rear stop strain bend / total % | Rear stop W − ΔU mJ | Rear stop from the list (interp) N | Over-travel points |
+|---|---|---|---|---|---|---|---|---|
+| nominal (0.5 mm, 60 RK4, 0.025 mm cam) | 511.5697 | 19.49653 | 536.3178 | 20.70867 | 1.018080 / 1.027555 | −0.387 | 536.3236 | 6 |
+| draw step 0.25 | 511.5697 | 19.49653 | 536.3178 | 20.70867 | 1.018080 / 1.027555 | −0.723 | 536.3187 | 11 |
+| draw step 0.125 | 511.5697 | 19.49653 | 536.3178 | 20.70867 | 1.018080 / 1.027555 | −0.765 | 536.3181 | 22 |
+| RK4 120 | 511.5697 | 19.49653 | 536.3178 | 20.70873 | 1.018080 / 1.027555 | −0.440 | 536.3236 | 6 |
+| RK4 240 | 511.5697 | 19.49653 | 536.3178 | 20.70874 | 1.018080 / 1.027555 | −0.453 | 536.3236 | 6 |
+| cam polyline 0.0125 | 511.5696 | 19.49653 | 536.3177 | 20.70867 | 1.018080 / 1.027555 | −0.388 | 536.3236 | 6 |
+| cam polyline 0.00625 | 511.5696 | 19.49653 | 536.3176 | 20.70867 | 1.018080 / 1.027555 | −0.388 | 536.3235 | 6 |
+
+The exact solves hold to 6–7 significant figures. Linear interpolation in the 0.5 mm list gives a value 0.006 N high at −185.440 (0.0005 N at 0.125 mm). W − ΔU grows by 0.4 mJ at finer steps for the reason given in section 4: the first solved point moves from 2.10 to 2.35 mm.
+
+### 8.6 Not modelled at these positions
+
+- At the latched position the nut holds the string, but draw_force still wraps it on the two hook pins at y ±5.352. The width of the nut's own string contact is not modelled. The cycle contract flags the same thing.
+- The seat offset (TRIG-13, open) and the string diameter. With latch_contact's seat the over-travel is 1.797 mm past full draw; with the handoff's it is 2.677 mm.
+- Hand force at the lever beyond rear pin −180.843 (outside carriage_statics' range).
+- The −y side (audit STR-01.1 O2), string stretch and 3D effects, as in STR-01.
