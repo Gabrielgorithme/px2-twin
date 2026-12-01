@@ -13,3 +13,11 @@
 {"t": "2026-12-01T01:40:14+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-01 done: Drift detector: CAD vs twin parameters"}
 {"t": "2026-12-01T03:21:51+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-02 done: As-built snapshot for the twin"}
 {"t": "2026-12-01T03:27:01+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-05 done: Limb fatigue: how far past 1.0 % is defensible"}
+{"t": "2026-12-01T03:42:13+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-08 done: Limb section mode for a strip ripped on one edge"}
+{"t": "2026-12-01T03:49:30+01:00", "pc": "MSI", "kind": "info", "text": "CAD-09: read-only face+tessellation dump of 9 A. Riser components in assembly context ran >14 min (SLDWORKS 1.25->1.6 GB, MCP job 4 never returned); SLDWORKS killed (taskkill /F), restarting. PX2 was open read-only, nothing to save."}
+{"t": "2026-12-01T04:02:17+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-04 done: Cycle timeline contract"}
+{"t": "2026-12-01T04:13:03+01:00", "pc": "MSI", "kind": "info", "text": "CAD-09: second SLDWORKS kill. Read-only PX2 open; script EditRebuild3 + whats_wrong + snapshot_positions/compare_positions + feature error scan ran >11 min at ~1 core CPU (MCP job 21). Killed, restarting. Nothing saved (opened ReadOnly)."}
+{"t": "2026-12-01T04:43:46+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-11 done: Identity guard: name field, exact address, a fix that survives a hand-resolved merge"}
+{"t": "2026-12-01T04:51:06+01:00", "pc": "MSI", "kind": "milestone", "text": "BAL-01 done: Moving-mass model"}
+{"t": "2026-12-01T05:40:42+01:00", "pc": "MSI", "kind": "milestone", "text": "TRIG-01 done: Step-independent break detection (review B4)"}
+{"t": "2026-12-01T05:41:01+01:00", "pc": "MSI", "kind": "info", "text": "MSI CAD-10: first push of task/CAD-10 at submit was rejected by GitHub (remote unpack failed: index-pack failed); the same push succeeded on retry one minute later. No other tool problem this session."}
