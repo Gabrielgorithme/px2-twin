@@ -309,6 +309,25 @@
    }
   },
   "reading": "the CAD-03 edits add no interference at catch, mid-stroke or full draw (none before or after). At the rear stop the known IF-2 midarm/trigger overlap (trigger redesign item, D15 keep-out) changes layer with the centring: PlateMidarmV2-2 x TriggerLeft 236.2 -> 271.7, PlateMidarmV2_M-1 x TriggerRight 263.2 -> 262.4, PlateMidarmV2_M-1 x TriggerLeft 35.5 -> 0, x M3x4-1 7.67 -> 7.67. The sweep maximum besides the rear stop is the stow clash tail (0.16 + 0.14 at x_r -19.68).",
-  "why_not_SolidWorks": "driving the mechanism needs a temporary lever mate in Load (route (a) of asbuilt full_draw_pose) and a full assembly interference run at each pose; on this PC assembly-context reads around the midarm hung or crashed SolidWorks four times on 2026-12-01 (00:47, 03:49, session-1 sketch edits, 14:46 crash). The offline check is exact for the meshes and repeatable from the repository."
+  "why_not_SolidWorks": "driving the mechanism needs a temporary lever mate in Load (route (a) of asbuilt full_draw_pose) and a full assembly interference run at each pose; on this PC assembly-context reads around the midarm hung or crashed SolidWorks four times on 2026-12-01 (00:47, 03:49, session-1 sketch edits, 14:46 crash). The offline check is exact for the meshes and repeatable from the repository.",
+  "IF2_onset_after_edits_mm3": {
+   "-180.79 (full draw)": {},
+   "-181.5": {},
+   "-182.5": {
+    "PlateMidarmV2-2 x TriggerLeft-1": 76.207,
+    "PlateMidarmV2_M-1 x TriggerRight-1": 75.992
+   },
+   "-183.0": {
+    "PlateMidarmV2-2 x TriggerLeft-1": 167.385,
+    "PlateMidarmV2_M-1 x TriggerRight-1": 165.567,
+    "PlateMidarmV2_M-1 x M3x4-1": 0.727
+   },
+   "-183.4": {
+    "PlateMidarmV2-2 x TriggerLeft-1": 246.904,
+    "PlateMidarmV2_M-1 x TriggerRight-1": 239.616,
+    "PlateMidarmV2_M-1 x M3x4-1": 5.741
+   }
+  },
+  "convergence": "sweep steps 2.0, 1.0, 0.5 mm: same maxima to 0.001 mm3"
  }
 }
