@@ -59,6 +59,8 @@ KNOWN_SNAPSHOTS = {
                   "materials, limb section and card, Load primary string sketch, cable posts, nut pivot, trigger blade front edge, "
                   "PinPaths rear line (rear stop)",
     "2026-12-01_asbuilt_2.json": "not read yet: CAD-09 second as-built read; readers come in CORE-13",
+    "2026-12-01_cam_grooves_hooks.json": "not read yet: CAD-11 cam groove tracks, hook bearing edge, right tip clamps; "
+                                         "readers come in CORE-25",
 }
 
 # Every entry of data/cad_exports/ this version knows about. An entry not listed here is a CAD export drift has not
@@ -69,6 +71,8 @@ KNOWN_EXPORTS = {
     "2026-12-01_CAD-02_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-01_asbuilt.json, which is read",
     "2026-12-01_CAD-09_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-01_asbuilt_2.json, "
                              "which is not read yet (readers come in CORE-13)",
+    "2026-12-01_CAD-11_raw": "not read directly: the raw SolidWorks part reads behind "
+                             "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json, which is not read yet (readers come in CORE-25)",
     "tools": "not a CAD reading: the CAD lane's builder and extraction scripts",
 }
 

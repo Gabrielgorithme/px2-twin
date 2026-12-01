@@ -1,6 +1,6 @@
 {
  "task": "CORE-03",
- "state": "rework",
+ "state": "auditing",
  "audits": 4,
  "attempts": 0,
  "history": [
@@ -129,12 +129,33 @@
    "to": "rework",
    "by": "SUP",
    "note": "tests fail on main after merge:\n Use -v to get more diff\n\ntests\\test_calibration.py:159: AssertionError\n============================== warnings summary ===============================\n..\\..\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\gabri\\.venvs\\px2-twin\\Lib\\sit"
+  },
+  {
+   "t": "2026-12-01T14:07:13+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T15:34:42+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T15:37:42+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
   }
  ],
  "branch": "task/CORE-03",
- "by": "SUP",
- "time": "2026-12-01T13:39:36+01:00",
- "note": "tests fail on main after merge:\n Use -v to get more diff\n\ntests\\test_calibration.py:159: AssertionError\n============================== warnings summary ===============================\n..\\..\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\npx2_twin/sims/draw_force/test_sections_ripped.py::test_ripped_I_and_A_against_integration[20.0-5.0]\npx2_twin/sims/draw_force/test_sections_ripped.py::test_ripped_I_and_A_against_integration[22.5-5.0]\npx2_twin/sims/draw_force/test_sections_ripped.py::test_ripped_I_and_A_against_integration[20.0-6.0]\n  C:\\PX2work\\merge\\px2_twin\\sims\\draw_force\\test_sections_ripped.py:30: IntegrationWarning: The occurrence of roundoff error is detected, which prevents \n    the requested tolerance from being achieved.  The error may be \n    underestimated.\n    q = quad(lambda z: z * _width_at(z, w, t), -r, r, epsabs=1e-12, epsrel=1e-12, limit=200)[0]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/test_calibration.py::test_measured_friction_reruns_exactly_its_sims_and_flips_their_inputs[measured_latch_mu-latch.mu-reached1]\nFAILED tests/test_calibration.py::test_reach_map_matches_the_dag - AssertionE...\n",
- "commit": "4439671f9d9fe99ce6cdb7c513957d16aa8407a9",
+ "by": "AUD-W",
+ "time": "2026-12-01T15:37:42+01:00",
+ "note": "",
+ "commit": "180017ad0151837202bdafad605378b120a33889",
  "auditor": "AUD-W"
 }
