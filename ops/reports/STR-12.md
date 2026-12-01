@@ -1,7 +1,7 @@
 # STR-12 Carriage statics to the rear stop: hand force and carriage loads over the last 2.7 mm
 Branch `task/STR-12`. 4 commits on 815393d for the first submission, then a merge of `origin/main` 829606e and 8 rework commits, then rework 2 after a merge of `origin/main` (this report included). 2026-12-01, WINDER.
 
-All values are `simulated` unless labelled. E is `assumed` at 30–40 GPa. μ is `assumed`. The grip radius is `assumed`: a point on the ArmSpacer, chosen by Gabriel on 2026-12-01. Hook kink y 10.0 is CAD-11's read, `assumed` until CAD-11 merges (it is in needs_audit); 8.1, the inner face, is the lower bound. Full write-up: `docs/strings/baseline.md` section 10, rework in 10.8.
+All values are `simulated` unless labelled. E is `assumed` at 30–40 GPa. μ is `assumed`. The grip radius is `assumed`: a point on the ArmSpacer, chosen by Gabriel on 2026-12-01. Hook kink y 10.0 is CAD-11's read, `assumed` until CAD-11 merges (it is in needs_audit); 8.1, the inner face, is the lower bound. Full write-up: `docs/strings/baseline.md` section 10, rework 1 in 10.8, rework 2 in 10.9.
 
 ## Rework 2 (audit STR-12.2)
 
@@ -102,7 +102,7 @@ Hand-force peak at the grip on the hook-held curve over the whole draw. Worse fa
 | CAD-11 side-load backing keys | PASS | Used from branch `task/CAD-11` (not merged), labelled | `git show origin/task/CAD-11:data/cad_snapshots/2026-12-01_cam_grooves_hooks.json` |
 | STR-1796117553: lever row limit / margin show the 112 | PASS | Frozen 140.5 / 112 / −28.5 / WARN. The note names 135 and its margin −5.5. Status rule unchanged. | `test_lever_row_shows_the_bound_that_sets_its_status` |
 
-Tests: `PY -m pytest -q px2_twin/sims/carriage_statics px2_twin/sims/draw_force/test_hook_points.py` gives 19 passed (35 s). 14 are in `test_rear_stop.py` and 1, unchanged, in `test_sim.py`. They include the frictionless limit C·|u_x| = F, linearity in F, no peak across holders, and no use of a partial hook-held draw. 4 are in `test_hook_points.py`: equal to `solve_at_string_x(kink_y=10)` to 1e-6 N (measured 2.4e-9), and work = energy.
+Tests: `PY -m pytest -q px2_twin/sims/carriage_statics px2_twin/sims/draw_force/test_hook_points.py` gives 20 passed. 15 are in `test_rear_stop.py` (rework 2 added `test_slider_beam_flank_warns_at_the_rear_stop`) and 1, unchanged, in `test_sim.py`. They include the frictionless limit C·|u_x| = F, linearity in F, no peak across holders, and no use of a partial hook-held draw. 4 are in `test_hook_points.py`: equal to `solve_at_string_x(kink_y=10)` to 1e-6 N (measured 2.4e-9), and work = energy.
 
 Reproduction: the rework rerun of `rear_stop_study` changed only the JSON's `engine` entries: `hand_peak_*`, the new `worst_hand_hook_N` and `hand_peak_kink_y_B`, and the new row. Every hook-held, plate and convergence figure is unchanged, and the CSV is byte-identical.
 
@@ -172,7 +172,7 @@ Hook plate at E 40, rear stop; σ bracket 257–515 MPa at t 1.9:
 
 Decisions logged: rear-stop list kept separate; no plate check row (assumed formula); strain row placement; rework option for finding 1.
 
-FULL_SUITE_PLACEHOLDER
+Full suite, rework 2, on 30a366d (the final code; the commit after it changes only this report): `PY -m pytest -q -p no:cacheprovider` exited 0, 502 dots to [100%], no F, E or s; `PY -m pytest --co -q -p no:cacheprovider -o addopts=""` gives "502 tests collected" (more than the auditor's 440 because this branch now includes the latest `origin/main`). The only warnings are scipy IntegrationWarnings in `draw_force/test_sections_ripped.py` and a starlette deprecation. It took about 50 min, with about 34 python processes on WINDER (logged with `event info`).
 
 The earlier report gave 535 tests for the run on 95c4f52. That count was wrong (audit O5: 440 items are collected at d9bf7d5); it is replaced by the line above.
 
