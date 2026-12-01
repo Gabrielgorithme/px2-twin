@@ -52,7 +52,7 @@ A cam change is the only route to the 41 J aim with these limbs at 1.0 %. It mus
 | Axis | Range | How |
 |---|---|---|
 | Primary half, from the Load string 166.50 | −10 to +80 mm (today +20) | grid 10–15 mm, then root-finding on the strain line |
-| Cable | 54 to 248 mm absolute (CAD 165.02) | grid 5–7.5 mm; 2.5 mm around the leading anchors |
+| Cable | 34 to 255 mm absolute (CAD 165.02) | grid 5–7.5 mm; 2.5 mm around the leading anchors |
 | Cable anchor x in B | −240 to −85 (CAD −188.187) | 175 anchors: 161 from the first two issues, 12 on the lines y 21.5 and y 23.5, 2 beyond y −40 on the ridge |
 | Cable anchor y in B | −80 to +75 (CAD +27.677) | |
 | Limb width | whatever gives 517 N; reported against ≤ 30 (stock) and ≤ 25 (CAD stack) | exact scaling |
@@ -172,7 +172,7 @@ Width is sized to 517 N at E 35; "(rect.)" is the width of a rectangular rip (ST
 | max energy, 0.77 %, ≤ 25 | none valid | | | | | | | | | | | | | | | | | | |
 
 Notes:
-- **A 6 mm limb does not help at 1.0 %.** Its best is 23.4 J against 24.8 J (own side), with the primary 30 mm longer than today's. It fits the 25 mm stack at 22.9 J, 1.1 J more than the 5 mm limb there, with the post 13 mm from the cam's sweep. No 6 mm case is valid at 0.77 %.
+- **A 6 mm limb does not help at 1.0 %.** Its best found is 23.4 J against 24.8 J (own side), with the primary 30 mm longer than today's. That point is at 0.969 %, not on the cap: the 40 anchors were root-found for t 5 only, so the 6 mm figures are lower bounds, by a few tenths of a joule at most. It fits the 25 mm stack at 22.9 J, 1.1 J more than the 5 mm limb there, with the post 13 mm from the cam's sweep. No 6 mm case is valid at 0.77 %.
 - **Energy ranks the picks** (decision 2026-12-01 02:37). On the mesh track the same build has the best fill.
 - The 1.2 % rows are what-ifs and lower bounds: no root search was run on a 1.2 % line.
 - Every pick's strain is on the cap by construction, the best picks have −0.2 to +0.2 mm between limb and cam on today's centres, and the knob-in-x pick braces 1.6 mm behind the catch. STR-03 must take its margin on all three.
