@@ -349,6 +349,14 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
             P = s0 - d * (tb - hs) + shift                              # step top inboard corner (7075, convex)
             q = Polygon([P, P - t_in * c_top, P - t_in * c_top - d * c_top, P - d * c_top])
             step_body = _largest(step_body.difference(q.difference(_circle(P - t_in * c_top - d * c_top, c_top))))
+        c_ch = float(step.get("top_chamfer_mm", 0.0))
+        if c_ch > 0:
+            # TRIG-03 rework 4: 45 deg filed chamfer (leg c_ch) on the step's top inboard edge instead of a round; it
+            # clears the insert's ground root radius (clearance with the tip bond line g: c >= (2 - sqrt2) r - g)
+            P = s0 - d * (tb - hs) + shift
+            step_body = _largest(step_body.difference(Polygon([P + t_in * 0.01 + d * 0.01, P - t_in * c_ch,
+                                                                 P - d * c_ch])))
+            L["_nut_step_chamfer"] = {"corner": P, "c": c_ch}
         L["_nut_step"] = {"shoulder_face_pt": s0 + shift, "len_mm": Ls, "h_mm": hs, "poly": step_body,
                           "root_r_mm": r_i, "top_break_mm": c_top}
     else:
@@ -422,6 +430,33 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
             f["seat"] = ("drawn seated: rebate depth = step height. Rebate milled 0.02 shallow of the measured step before "
                          "hardening, tip back lapped after hardening until the insert seats without rocking and a 0.02 "
                          "feeler does not enter under the tip (rebate - step 0.00..+0.02)")
+            if step.get("process") == "ground_prehardened":
+                # rework 4 (SUP 18:40, Gabriel SUP-1796142134): insert cut from stock bought hardened and ground to
+                # shape; nothing milled or heat treated in it; radii and reliefs in the 7075 where possible.
+                # Full build and inspection spec: docs/trigger_v3/trig03_rework4.md
+                c_ch = float(step.get("top_chamfer_mm", 0.0))
+                f["material"] = ("bought already hardened (grade and hardness assumed, see the build spec); "
+                                 "no heat treatment")
+                for fi in feats:
+                    if fi["feature"] == "catch_blade_insert":
+                        fi["material"] = ("bought hardened flat stock (HSS / tool steel, HRC 56-64 assumed), surface "
+                                          "ground to shape, no heat treatment; ground face = contact")
+                f["pocket"] = (f"deep floor {tb - land:.2f} below the land, step top above the deep floor over the "
+                               f"last {Ls:g} mm, clipped to the R{p['ns_R_periphery_mm']:g} periphery; profile cut "
+                               "through the full plate width. Step top milled high, measured with a DTI against the "
+                               "deep floor and skimmed until it reads 0.35-0.37. Floor reliefs filed {:g} (0.02-0.05: a "
+                               "0.02 feeler enters under the dry-fitted heel, a 0.05 does not) below the milled floor "
+                               "over {:g} in front of the step face and {:g} in front of the inboard wall; step face and "
+                               "inboard wall filed square down into them. Step top inboard edge: 45 deg filed chamfer "
+                               f"{c_ch:g} drawn (0.02-0.05, seen beside a 0.05 feeler)"
+                               ).format(*(fr["depth_mm"], fr["step_side_len_mm"], fr["wall_side_len_mm"]) if fr else (0, 0, 0))
+                f["blade"] = (f"surface ground from hardened {tb:g} flat stock; rebate {hs:g} nominal (= measured step "
+                              f"+ 0.00..0.02, ground to fit) x {Ls:g} long; root radius = dressed wheel corner, "
+                              f"{r_i:g} drawn, >= 0.03 (witness profile beside a 0.10 reference); shoulder-bottom edge "
+                              "as ground, burr stoned off the faces; tip >= 0.61 (micrometer)")
+                f["seat"] = ("drawn seated: rebate depth = step height. Pocket first; rebate ground in 0.01 passes and "
+                             "dry-fitted until the insert does not rock and a 0.02 feeler enters neither under the heel "
+                             "nor under the tip (rebate - step 0.00..+0.02; the root radius clears the chamfer)")
     # final edge break on the assembled outline: the blade/body junctions (catch edge!) get the same break
     nut = _largest(_break(unary_union([body, blade]).buffer(1e-4).buffer(-1e-4), p["edge_break_mm"]))
     return nut, feats
