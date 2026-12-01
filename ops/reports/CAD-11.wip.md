@@ -9,3 +9,6 @@ Next session:
 2. `git merge origin/main`, rerun `python data/cad_exports/tools/build_cad11.py` (expect 24/24, byte-identical), then `python -m pytest -q` (takes > 10 min on MSI: use a long background timeout).
 3. In the report, replace the pytest section and set acceptance line 5 to PASS with the count; delete this wip note (move it to an `_archive/` folder, do not delete), commit, submit.
 Do not edit drift.py or any test.
+
+## Session 2 (2026-12-01, MSI)
+Still blocked. origin/main (bbeaf75) has no KNOWN_SNAPSHOTS / KNOWN_EXPORTS entry for either name, and no CORE task on the board classifies them (CORE-23 is CAD-10's). SUP-1796119442 and CORE-1796117554 are still open. Merged main; builder still 24/24 with byte-identical output; tests/test_drift.py still has the same 5 failures (STALE on the two CAD-11 names only). SolidWorks not opened, lock not taken. Next session: same three steps as above, once a CORE task has merged.
