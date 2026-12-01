@@ -72,3 +72,27 @@ def test_stack_grown_outward():
     assert s["z_centres"] == pytest.approx([4.3 - 2.5, 42.5 + 2.5])
     assert s["lower_limb_z"][1] == pytest.approx(16.8) and s["upper_limb_z"][0] == pytest.approx(30.0)
     assert stack_z(25.0)["grown_per_side_mm"] == 0.0
+
+
+def test_section_line_states_stock_and_bound():
+    from px2_twin.sims.string_opt.buildable_tables import section_line
+
+    s30 = section_line(30.0)
+    assert "30 mm strip full width" in s30 and "rectangular" in s30 and "bound" in s30
+    assert "25 mm strip full width" in section_line(25.0)
+    assert "30 mm strip ripped" in section_line(27.3)
+    assert section_line(20.0).startswith("25 mm strip ripped")
+
+
+def test_probe_points_lie_in_unmapped_parts_of_the_regions():
+    from shapely.geometry import Point, box
+
+    from px2_twin.sims.string_opt.buildable_probe import MAP_BOX, probe_points
+
+    reg = B.regions()
+    pts = probe_points()
+    assert pts
+    for name, x, y in pts:
+        car = name.split("_")[0]
+        assert B.in_region(reg[car], x, y)
+        assert not box(*MAP_BOX).contains(Point(x, y))
