@@ -55,3 +55,4 @@
 {"t": "2026-12-01T13:25:49+01:00", "pc": "MSI", "kind": "info", "text": "CAD-03 MSI: SolidWorks hung (Not Responding, 100% one core, >6 min) on a script that opened SliderBody_MidPlateV2 while PX2 was open and edited Sketch10 (EditSketch, delete Fixed relation, SetCoords). Killed PID 15136, restarting. P2 edit was already saved."}
 {"t": "2026-12-01T13:43:54+01:00", "pc": "MSI", "kind": "info", "text": "AUD-M2: MSI at ~93% CPU from other sessions; full pytest took ~19 min (402 passed)"}
 {"t": "2026-12-01T13:49:32+01:00", "pc": "MSI", "kind": "blocker", "text": "VIS-07 parked after 3 failed audits"}
+{"t": "2026-12-01T13:54:15+01:00", "pc": "MSI", "kind": "milestone", "text": "VIS-01 done: 3D viewer skeleton"}
