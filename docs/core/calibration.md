@@ -136,13 +136,14 @@ example values, frozen preset, CAD export 2026-11-30_v1, all outputs `simulated`
       reaches: draw_force, carriage_statics, stow_kinematics, slider_beam, latch_contact
   plates_sliders.mu = 0.12 [measured] (was 0.2 assumed)
       reaches: carriage_statics, slider_beam
-  shot_energy.cam_mass = 22.0 [measured]
+  shot_energy.cam_mass = 22.0 [measured] (was 19.167941 assumed)
+      reaches: px2_twin/sims/shot_energy/ outside the engine DAG: applied in this run, ...
 Rerun: draw_force, carriage_statics, stow_kinematics, slider_beam, latch_contact
 Checks: value | status | label | input provenance, before -> after
   draw_force       draw_brace_tension       18.7 -> 17.6 | PASS -> PASS | assumed -> measured | {E:assumed} -> {E:measured}
   carriage_statics carriage_hand_force      100.9 -> 88.0 | PASS -> PASS | simulated -> simulated | {E:assumed,slot_mu:assumed} -> {E:measured,slot_mu:measured}
   slider_beam      beam_dowel_bending       152.9 -> 132.2 | ...
-  latch_contact    latch_trigger_pull       17.7 -> 16.7 | ... | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  latch_contact    latch_trigger_pull       17.6 -> 16.7 | ... | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
 Launch models (px2_twin/sims/shot_energy, outside the engine):
   bow virtual mass at full draw 160.57 -> 161.73 g
   cam_mass       19.167941 [assumed] -> 22.0 [measured] g

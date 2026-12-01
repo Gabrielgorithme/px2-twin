@@ -1,5 +1,21 @@
 # CORE-03 Calibration chain: one measurement updates everything
-Branch `task/CORE-03`, 3 commits on top of `7ae94b4`, 2026-12-01. Winder.
+Branch `task/CORE-03`, 2026-12-01, Winder. First submission: 3 commits on `7ae94b4`. Rework after audit 1:
+`origin/main` `8a74076` merged in, then 2 commits (code, report).
+
+## Answer to audit CORE-03.1
+All three findings held and are fixed. Probe values are not measurements; outputs are `simulated`.
+
+| # | Finding | Fix | After | Shows it |
+|---|---|---|---|---|
+| 1 | Measured slot mu shown as "assumed input" in the cycle timeline | `CycleModel.from_result` reads the label in force from `summary["calibration"]["items"]`; the note of the slot friction forces uses it. Force provenance stays `simulated` | mu 0.12 `measured`, 41-sample timeline: 26 of 26 friction notes read `Coulomb friction mu 0.12 (measured input)`, 0 read `(assumed input)`. Uncalibrated and what-if (`assumed`) runs still read `(assumed input)` | `python -m px2_twin.cli cycle --calibration <slot.json> --n 41 --no-shapes --out cyc.json`; `pytest tests/test_calibration.py -k cycle_timeline` |
+| 2 | A mass item the loader would refuse was accepted and reported as applied everywhere except `calibrate`; a valid one took no effect in `run` | The rule moved into the engine. Before any sim runs, `shot_energy.*` items go through BAL's `load_mass_model` (unknown name, unit, sign, shape, disagreeing derived pair raise). After the DAG the launch models are rerun with the items; result in `summary["calibration"]["outside_engine"]["shot_energy"]`. The summary lists a `<sim>.<item>` only if something consumed it, else raises | `cam_masss` 22.0, `cam_mass` in `kg`, `cam_mass` -5.0, scalar `cam_com_local`: `ValueError` from `TwinEngine.run` and `sweep` with an empty cache (nothing ran); `px2-twin run`, `cycle`, `calibrate`: exit 2, `calibration refused: override of unknown item 'cam_masss'`; `POST /api/run` and `/api/cycle`: 400. Valid `cam_mass` 22.0 + `cam_I_axle` 9000 in a plain `run`: both `measured` in the result, virtual mass equals `launch_models` called directly and is above the uncalibrated value | `pytest tests/test_calibration.py -k "refuses or applies_mass or never_lists"` |
+| 3 | Same item twice, same value, different provenance accepted | `resolved_items` compares value, provenance and source | `measured_E_GPa=33.0` + `items[E]=33.0 assumed`: `ValueError ... given twice ... provenance 'measured' against 'assumed'`; different source: refused; identical: accepted | `pytest tests/test_calibration.py -k twice` |
+
+Also taken from the audit's out-of-scope list, being small and in CORE's paths: O1, `px2-twin run --calibration`
+prints each check's input map after its label (`[simulated] inputs {E:measured,slot_mu:measured}`); O3, a refused
+file or item ends `run`, `cycle` and `calibrate` with a one-line message and exit 2, no traceback. `POST /api/cycle`
+now takes `calibration` (the CLI had it, the API did not). O2, O4, O5 are unchanged: they need the sims (STR) or a
+path owner (SUP); requests already filed.
 
 ## Result
 `CalibrationData` is now applied by the engine. A file (or `--item`) of values, each with mandatory
@@ -13,17 +29,18 @@ entry point, `calibration_items(cal, "<sim>")`, in the shape BAL's loader alread
 (mass model and virtual mass). No calibration: every result bit-identical.
 
 Example values, NOT measurements (`docs/core/calibration_examples/example_E_cam.json`), frozen preset,
-all outputs `simulated`:
+all outputs `simulated`. Rerun after merging `origin/main` `8a74076` (latch_contact changed there: the
+uncalibrated trigger pull is 17.6 N, it was 17.7 N on the first submission's base):
 
 | Item (example) | Reruns | Effect (before -> after) |
 |---|---|---|
-| E 35 assumed -> 33 measured | all 5 sims | peak brace tension 18.7 -> 17.6 N, label assumed -> measured; hand force 100.9 -> 95.2 N; trigger pull 17.7 -> 16.7 N |
+| E 35 assumed -> 33 measured | all 5 sims | peak brace tension 18.7 -> 17.6 N, label assumed -> measured; peak hook 517.012 -> 487.469 N; hand force 100.9 -> 95.2 N; trigger pull 17.6 -> 16.7 N |
 | slot mu 0.20 -> 0.12 measured | carriage_statics, slider_beam (3 others from cache, bit-identical) | hand force 100.9 -> 93.4 N, dowel bending 152.9 -> 140.2 MPa |
-| latch mu 0.15 -> 0.10 measured | latch_contact only | trigger pull 17.7 -> 10.1 N |
+| latch mu 0.15 -> 0.10 measured | latch_contact only | trigger pull 17.6 -> 10.0 N |
 | cam 19.17 assumed -> 22.0 g measured | mass model + virtual mass | bow virtual mass at full draw 160.57 -> 161.73 g (with E 33); cam_I_axle stays assumed (k still estimated) |
 
 New: `px2_twin/core/calibration.py`, `docs/core/calibration.md`, `docs/core/calibration_examples/`,
-`tests/test_calibration.py` (27 tests). Changed: `core/schema.py` (`CalibrationItem`; `CalibrationData`
+`tests/test_calibration.py` (37 tests, 10 added in the rework). Changed: `core/schema.py` (`CalibrationItem`; `CalibrationData`
 gains `items`, `sources`, `extra="forbid"`), `core/engine.py` (`calibration=` on `run` and `sweep`),
 `core/registry.py` (`SimModule.calibration_namespace`, default None), `cli.py` (`calibrate`;
 `--calibration` on `run` and `cycle`), `api/server.py` (`calibration` in `POST /api/run`).
@@ -56,6 +73,12 @@ ignored: now refused.
    cad_baseline `264dfe107e6abb1c`, frozen_2026_11_29 `88186bfc6677b9ed`, frozen_cad_nut_z16
    `42b46c08ce3ed894`, asbuilt_2026_11_30 `d32c177df7ce056b`, trigger_v3_candidate `f03b7e3058a06274`.
    Test: `test_no_calibration_is_bit_identical`. No existing test touched.
+   Rework: `origin/main` moved (other lanes' sims merged), so the comparison was redone, `git archive`
+   of `origin/main` `8a74076` against the branch after the rework commit, same script, all equal:
+   cad_baseline `9652955e448ccf07`, frozen_2026_11_29 `00592e67ff419ee3`, frozen_cad_nut_z16
+   `fc88e77aabe77d95`, asbuilt_2026_11_30 `3ac87b157a655091`, trigger_v3_candidate `e342efdef9988a1e`.
+   The uncalibrated cycle timeline is unchanged too (the friction note still reads `(assumed input)`;
+   `tests/test_cycle_contract.py` untouched and passing).
 4. **Moving masses reachable from CalibrationData through BAL-01's override path: PASS** (BAL-01 merged,
    `8b2e402`). `shot_energy.<item>` keys; `calibration.launch_models` reruns `load_mass_model` +
    `virtual_mass`, the launch models that exist (no shot_energy SimModule yet). Weighed cam + tip assembly
@@ -63,6 +86,10 @@ ignored: now refused.
    refused at load (pydantic, no default). Measured `cam_I_axle` 9000 g mm^2 takes effect (virtual mass
    up). Unknown item / wrong unit -> raises (BAL's loader). `pytest tests/test_calibration.py -k "cam or
    derived or mass"`. Nothing under `px2_twin/sims/shot_energy/` changed.
+   Rework (audit finding 2): the above is now true at every door, not only in `calibrate`:
+   `TwinEngine.run`/`sweep`, `px2-twin run`/`cycle`, `POST /api/run` and `/api/cycle` validate the
+   items with the loader before running and rerun the launch models after
+   (`summary["calibration"]["outside_engine"]["shot_energy"]`).
 5. **One entry point, the same for every simulation, documented with a worked example: PASS.**
    `docs/core/calibration.md`, section "The entry point". Answer to BAL in two lines:
    *Read items with `px2_twin.core.calibration.calibration_items(cal, "shot_energy")`; it returns
@@ -86,16 +113,36 @@ ignored: now refused.
 | b. Post-pass relabels affected checks `measured` | yes | no: simulated numbers shown as measured | no |
 | c. Separate per-check input-provenance map in `summary["calibration"]`, sims' own labels untouched | yes | yes | **yes** |
 
+Rework, audit finding 2 (a mass item in `run`, `cycle`, API):
+
+| Option | A bad item | A good item in a plain run | Pick |
+|---|---|---|---|
+| a. Refuse every `shot_energy.*` item outside `calibrate`, message points to `calibrate` | raises | raises: one file holding E and a weighed cam could not be given to `run`, `cycle` or the API | no |
+| b. Validate with the loader, list the item, do not run the launch models | raises | listed, not consumed: the audit's objection stands | no |
+| c. Engine validates with the loader before the DAG and reruns the launch models after it (2 loader calls + virtual mass, about 0.3 s against about 60 s for the chain on Winder) | raises, nothing has run | takes effect, result in the summary | **yes** |
+
 ## What I did not do or check
 - No sim code changed (other lanes). draw_force's two E-labelled checks read `measured` on a simulated
   force when E is measured: pre-existing convention, raised with STR (STR-1796100134).
 - Per-check input declarations (to drop E from `draw_strain`): needs the sims; offered to STR.
 - `latch_physical_tested` is carried, not applied.
 - No real calibration file exists; `data/test_data/` has no owner (SUP-1796100129).
-- The full suite ran once, before the report commit (report-only change after it); the calibration tests
-  alone take ~60 s. Not halved-step convergence: this task adds no solver.
+- Not halved-step convergence: this task adds no solver.
+- Rework: no mutation run on the 10 new tests (each asserts behaviour the audited commit did not have, so
+  they fail on it by construction; not executed against it). Concurrent calibrated requests on the API's
+  one shared engine: not tried. A calibrated run with `shot_energy.*` items on presets other than
+  `frozen_2026_11_29`: not run. The viewer shows nothing of calibration yet (VIS).
+- `summary["calibration"]["outside_engine"]["shot_energy"]["cad_export"]` is the absolute path BAL's loader
+  returns (a `C:\PX2work\...` path, no personal data); it is not made relative here.
 
 ## For the next lane
+- A calibrated run with mass items now carries the launch models:
+  `res.summary["calibration"]["outside_engine"]["shot_energy"]` = `{overrides, replaces, items{value, unit,
+  provenance, source}, bow_virtual_mass_full_draw_g, full_draw_mm, bolt_g, cad_export}`. BAL: when
+  shot_energy becomes a SimModule with `calibration_namespace = "shot_energy"`, the engine sim takes
+  precedence at once; then ask CORE to drop the package from `OUTSIDE_ENGINE_CONSUMERS`.
+- VIS: the slot friction force note in the cycle timeline ends `(measured input)` or `(assumed input)`; the
+  force's `provenance` stays `simulated`. `POST /api/cycle` accepts `calibration`.
 - Calibrated run: `TwinEngine().run(design, cad, calibration=load_calibration(path))`; read
   `res.summary["calibration"]["check_inputs"][check_id]` for input labels (VIS: badge a check whose
   inputs include `assumed`).
