@@ -2,7 +2,7 @@
 
     python -m px2_twin.sims.shot_dynamics.study <out.txt> [<sweep.csv>]
 
-Single process (about 8 min on Winder). Frozen preset (E 35 GPa assumed); the build string is STR-11's
+Single process (3 to 8 min on Winder). Frozen preset (E 35 GPa assumed); the build string is STR-11's
 (length kink 3.5236, Lp 184.810; docs/strings/cad_string_path.md, merged); the handoff string is draw_force's
 default (length kink 5.352). Every number printed is simulated on assumed masses, EA, damping, friction and E.
 """
