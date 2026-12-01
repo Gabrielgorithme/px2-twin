@@ -593,6 +593,30 @@ def _merge_clone() -> str:
     return d
 
 
+def _record_validation(d: str, tid: str, sha: str) -> None:
+    """CORE-05: fold the passed audit into data/validation.json inside the merge commit, so the registry
+    follows main. Best effort: on any failure the file is left as it was (the sims the task changed then
+    show as changed since their audit, the safe side) and an info event says so. The suite runs after."""
+    if not os.path.exists(os.path.join(d, "px2_twin", "core", "validation.py")):
+        return
+    try:
+        # seed: every task already done (self-healing); record: the task being merged (its state is still 'audited')
+        for args in (["seed"], ["record", "--task", tid, "--commit", sha, "--at-merge"]):
+            r = subprocess.run([sys.executable, "-m", "px2_twin.core.validation", *args], cwd=d, capture_output=True,
+                               text=True, encoding="utf-8", errors="replace", timeout=600)
+            if r.returncode != 0:
+                raise OpsError((r.stdout + r.stderr)[-400:])
+        if git(["status", "--porcelain", "--", "data/validation.json"], cwd=d).stdout.strip():
+            git(["add", "--", "data/validation.json"], cwd=d)
+            git(["commit", "--amend", "--no-edit"], cwd=d)
+    except Exception as exc:  # never block a merge on the registry
+        git(["checkout", "--", "data/validation.json"], cwd=d, check=False)
+        try:
+            event("info", f"validation registry not updated for {tid}: {exc}")
+        except Exception:
+            pass
+
+
 def c_merge_audited(a):
     """Supervisor only. Merge every audited task into main, test, push. A red suite or a conflict sends it back."""
     merged = []
@@ -627,6 +651,7 @@ def c_merge_audited(a):
                     git(["merge", "--abort"], cwd=d, check=False)
                     outcome = ("rework", "merge conflict with main: merge origin/main into your branch, resolve, resubmit")
                     break
+                _record_validation(d, tid, sha)
                 if not tested:
                     extra = os.path.join(d, "ops", "run", "requirements.extra.txt")
                     if os.path.exists(extra):
