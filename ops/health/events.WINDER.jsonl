@@ -27,3 +27,4 @@
 {"t": "2026-12-01T06:38:10+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W on WINDER, audit TRIG-16 #2: full pytest suite took over 20 minutes (exit 0) with 46 python processes alive on the PC"}
 {"t": "2026-12-01T06:45:14+01:00", "pc": "WINDER", "kind": "info", "text": "CORE-02 rework: full pytest suite on Winder past 33 min and at about 75 % (started 06:11:58), with three other pytest runs and 19 python processes active at 06:35"}
 {"t": "2026-12-01T07:02:25+01:00", "pc": "WINDER", "kind": "blocker", "text": "parked STR-06-label: STR-06 acceptance line SUP 06:55 (brace-tension labels): done on task/STR-06, draw_force 1.1.1 labels draw_brace_tension"}
+{"t": "2026-12-01T07:06:24+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W2 auditing CORE-02 on Winder: a 5-preset engine run that took about 4 min on the base tree had not finished on the branch tree after 6 min with the full pytest suite running beside it; 47 python processes on the PC around 07:20"}
