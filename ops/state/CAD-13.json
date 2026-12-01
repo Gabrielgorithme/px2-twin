@@ -1,6 +1,6 @@
 {
  "task": "CAD-13",
- "state": "needs_audit",
+ "state": "auditing",
  "audits": 1,
  "attempts": 0,
  "history": [
@@ -52,11 +52,18 @@
    "to": "needs_audit",
    "by": "CAD",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T22:51:18+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
   }
  ],
  "branch": "task/CAD-13",
- "by": "CAD",
- "time": "2026-12-01T22:49:51+01:00",
+ "by": "AUD-M",
+ "time": "2026-12-01T22:51:18+01:00",
  "note": "",
  "commit": "44236d795f285dc2c2a6b8a2c47a52ed22fdc372",
  "auditor": "AUD-M"
