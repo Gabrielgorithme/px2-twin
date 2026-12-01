@@ -1,5 +1,5 @@
 # TRIG-16 As-built latch geometry from the CAD-02 snapshot: outlines, layers, pivots (no solver run)
-Branch `task/TRIG-16`, 10 task commits (6 first issue, 3 rework 1, 1+ rework 2), 2026-12-01. Rework after audits
+Branch `task/TRIG-16`, 11 task commits (6 first issue, 3 rework 1, 2 rework 2), 2026-12-01. Rework after audits
 TRIG-16.1 and TRIG-16.2.
 Identity: px2-winder@users.noreply.github.com only.
 
