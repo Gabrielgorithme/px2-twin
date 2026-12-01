@@ -1,6 +1,6 @@
 {
  "task": "STR-05",
- "state": "audited",
+ "state": "done",
  "audits": 4,
  "attempts": 0,
  "history": [
@@ -185,12 +185,19 @@
    "to": "audited",
    "by": "AUD-M",
    "note": "audit #4 pass"
+  },
+  {
+   "t": "2026-12-01T03:26:58+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/STR-05",
- "by": "AUD-M",
- "time": "2026-12-01T03:21:02+01:00",
- "note": "audit #4 pass",
+ "by": "SUP",
+ "time": "2026-12-01T03:26:58+01:00",
+ "note": "merged into main",
  "commit": "fbed7102e030b59eb8edf473e85d42b419551594",
  "auditor": "AUD-M"
 }
