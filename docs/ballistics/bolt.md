@@ -132,6 +132,7 @@ Energy for the shot: **19.567 J** above brace. This is STR-11's build string on 
 
 The numbers are §0's: `shot_energy.launch(path, m, s_latch, EA 300 kN, ζ 0.05, e_shot_j=19.567)` at each designed mass, unchanged (test `test_launch_rows_are_shot_energy_unchanged`).
 
+- **Force path and energy.** On the frozen preset the force path is draw_force's own (handoff string, kink 5.352). Only the energy is STR-11's 19.567 J: `launch(..., e_shot_j=...)` moves the start along that path, as BAL-02's energy cases do. The energy balance is path-independent (SUP 05:50); the force path's effect is BAL-03's.
 - **Other presets.** The plugin uses the preset's own energy at the latched x. The STR-11 build-string energy belongs to the frozen preset only (`E_shot_basis` says which).
 - **Rigid-string bound.** 0.954 / 0.971 / 0.982; a bound, not a result.
 - **Limb E 30 / 40 GPa.** Not rerun here. BAL-02 gives ±1.5 points of efficiency and 14.39 / 18.50 J at 154 gr against 16.48 J. It is the largest uncertainty on the energy at the bolt.
