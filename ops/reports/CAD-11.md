@@ -1,6 +1,6 @@
 # CAD-11 Read from the sketches: where the cam grooves end, and the hook edge the string bears on (read-only)
 
-Branch `task/CAD-11`, 7 commits of its own (plus merges of origin/main), 2026-12-01, MSI.
+Branch `task/CAD-11`, 8 commits of its own (plus merges of origin/main), 2026-12-01, MSI.
 - **Read-only.** Thirteen part documents were opened read-only in SolidWorks 33.5, one script each or fewer, and closed unsaved (save flag False every time).
 - **Assemblies.** PX2.SLDASM and the other assemblies were not opened. No configuration was touched and nothing was rebuilt.
 - **Files untouched by this task.** At the end of the reads (session 1, about 11:00) no `*.SLD*` under PX2 was newer than 2026-12-01 10:00.
@@ -62,7 +62,7 @@ All are in request SUP-1796117578.
 | 2 | CAD-1796092216 item 1 (cable) | **PASS** | R28 end 56.528°. R5 corner follows, grooved, R5 pitch (bottom R3.5), to 166.118°. Depth 1.5 | `PY data/cad_exports/tools/build_cad11.py`; key `cam.cable_track` |
 | 3 | Item 2 (primary) and STR-09.1 O3 | **PASS** | R6 to 132.079°, straight 23.046, R8 hub; groove ends at (−0.6867, 18.3618) and at the axle hub (0.5638, 7.4788). Guided 108.264. Flat at 180° grooved, 6.879 | key `cam.primary_track` |
 | 4 | STR-09.1 finding 1 (hooks) | **PASS** | Bearing edge at \|y\| 10.000, sharp. Profile in C (`hooks.hook_profile_C`). Seats C(−2.656, 18.669) / C(−2.785, 19.389), set against handoff (−2.8, 19.5) and latch_contact (−1.914, 18.760). Nothing between the plates touches the string. B values at Load and full draw, for both seats. Section drawn with a Ø3 cord | keys `hooks.*`, `between_and_behind_hook_plates.parts_between_plates`; figure `docs/cad/cam_grooves_hooks_hook.png` |
-| 5 | Both sides read, difference reported; sources; nothing measured; pytest green | see pytest below | Cams: difference 0 (303/303 faces). Hooks: same profile; V3_M differs only by the countersunk screw hole. Clamps: left 0, right 0.0907 / 0.0422 | `PY -m pytest -q` |
+| 5 | Both sides read, difference reported; sources; nothing measured; pytest green | **PASS** | pytest: 422 passed, 0 failed, 0 errors, exit 0 (commit 6091329). Cams: difference 0 (303/303 faces). Hooks: same profile; V3_M differs only by the countersunk screw hole. Clamps: left 0, right 0.0907 / 0.0422 | `PY -m pytest -q` |
 | 6 | Requests to STR and TRIG with file and keys; nothing edited; findings reported | **PASS** | STR-1796117535, TRIG-1796117545, CORE-1796117554 (drift classification, done by CORE-27), SUP-1796117578 (findings) | `ls C:/PX2work/main/ops/requests` |
 | 7 | SUP 05:50: (a) primary from the sketch, as keys; (b) the groove at the rear stop; (c) nock | **PASS** | (a) The part has the straight + R8 hub, not the R6 to 61.9. Keys `cam.primary_track.pitch_curve_for_twin.segments_from_fixed_point`. (b) At 179.94° and beyond the string is on the grooved flat and R33. (c) No bolt in the CAD: ask Gabriel | keys as listed; `nock` |
 | 8 | SUP 06:55: (a) construction per kink; (b) what backs the plates | **PASS** | (a) Hook R1.5 about y 10.000 (sharp). Nut on the same rule R2.0 about y 2.900; the sketch has 3.5236 R1.5. (b) SliderSpacer strut (gap 0), MidPlate 0.6 inside up to z_C 17.0, free height 1.669 / 2.389 / 2.500 (notch bottom / no-sliding seat / handoff); both sides the same | keys `hooks.kink_construction`, `between_and_behind_hook_plates.side_load_backing_at_seat_height` |
@@ -102,4 +102,7 @@ None needed. Every question had one CAD answer. "Channel" (the CAD-02 wording) a
 
 ## pytest
 
-PENDING
+**`python -m pytest -q`: exit 0, 422 passed, 0 failed, 0 errors, 0 skipped**, on commit 6091329. That commit has the final builder, snapshot and doc; later commits change only the report and the archived wip note. The repo's `addopts = "-q"` plus `-q` suppresses the count line, so the count is from the progress dots.
+- `tests/test_drift.py` alone: exit 0. CORE-27 classifies `2026-12-01_cam_grooves_hooks.json` and `2026-12-01_CAD-11_raw`.
+- The run took about 16 min on MSI (14:21 to 14:38), with two other full-suite runs from other sessions on the PC at the same time.
+- No test, threshold or check was touched: `git diff --name-only origin/main...HEAD` lists no file under `tests/`, `px2_twin/`, `ops/run/` or `ops/state/`.
