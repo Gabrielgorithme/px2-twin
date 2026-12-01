@@ -519,6 +519,10 @@ class ShotResult:
     at_brace: dict[str, float] = field(default_factory=dict)  # every load at the nock's brace crossing (s = 0)
     end_partition_J: dict[str, float] = field(default_factory=dict)  # the same partition at the end of the run
     release_loads: dict[str, float] = field(default_factory=dict)  # the same at t = 0
+    # the same peaks over the time the bow is at or past brace (beta <= 0): the string stopping the bow
+    stop_peaks: dict[str, float] = field(default_factory=dict)
+    stop_peaks_t_ms: dict[str, float] = field(default_factory=dict)
+    stop_peaks_s_mm: dict[str, float] = field(default_factory=dict)
 
 
 def simulate(
@@ -676,14 +680,21 @@ def simulate(
     q0, ld0 = quantities(st0, 0.0, a0[1])
     peak = {k_: (v_, 0.0, s) for k_, v_ in q0.items()}
     peak_on = {k_: (v_, s) for k_, v_ in q0.items()}
+    # Stop peaks: over the time the bow is at or past brace (beta <= 0), where the string stops the limbs and cams.
+    # Before brace, the loads that carry the bow's acceleration (Ts, pin, clamp, limb end) also see the jolt
+    # -1/2 mu'(beta) beta_dot^2 where the held bow mass meets the family's steep mu(beta) at 3.5 to 5 mm of draw,
+    # a 0/0 region of BAL-01's referred mass whose height grows as draw_force's step is refined (convergence study).
+    peak_stop = {k_: (0.0, 0.0, 0.0) for k_ in q0}
     ts_min = (q0["Ts"], 0.0)
 
-    def update_peaks(q: dict[str, float], t_: float, s_: float, on: bool) -> None:
+    def update_peaks(q: dict[str, float], t_: float, s_: float, on: bool, b_: float = 1.0) -> None:
         for k_, v_ in q.items():
             if v_ > peak[k_][0]:
                 peak[k_] = (v_, t_, s_)
             if on and v_ > peak_on[k_][0]:
                 peak_on[k_] = (v_, s_)
+            if b_ <= 0.0 and v_ > peak_stop[k_][0]:
+                peak_stop[k_] = (v_, t_, s_)
 
     slack_t = 0.0
     t_taut = None  # first instant the string carries tension after release
@@ -746,7 +757,7 @@ def simulate(
         elif t_taut is None:
             t_taut = t
         q, ld = quantities(st, bd, a1[1])
-        update_peaks(q, t, s, contact or mb == 0.0)
+        update_peaks(q, t, s, contact or mb == 0.0, b)
         if q["Ts"] < ts_min[0]:
             ts_min = (q["Ts"], t)
         if step % rec_n == 0:
@@ -802,7 +813,7 @@ def simulate(
             t_b = t - dt + w * dt
             brace_state = dict(q_b, t_ms=t_b * 1e3, v_mps=nock_brace_v)
             if mb == 0.0:
-                update_peaks(q_b, t_b, 0.0, True)
+                update_peaks(q_b, t_b, 0.0, True, min(b, 0.0))
                 exit_rec = {"t": t_b, "s": 0.0, "v": nock_brace_v}
                 exit_part = partition(s, sd, b, bd, a_e[3], 0.0)
                 if not dry_fire_past_brace:
@@ -853,6 +864,9 @@ def simulate(
         clamp_peak_t_ms=peak["clamp"][1] * 1e3, limb_end_peak_N=peak["limb_end"][0], Ts_min_N=ts_min[0],
         Ts_min_t_ms=ts_min[1] * 1e3, cam_load_peak_on_N=peak_on["cam"][0], clamp_peak_on_N=peak_on["clamp"][0],
         at_brace=brace_state, release_loads={k_: float(v_) for k_, v_ in q0.items()},
+        stop_peaks={k_: float(v_[0]) for k_, v_ in peak_stop.items()},
+        stop_peaks_t_ms={k_: float(v_[1]) * 1e3 for k_, v_ in peak_stop.items()},
+        stop_peaks_s_mm={k_: float(v_[2]) for k_, v_ in peak_stop.items()},
         nock_speed_brace_mps=nock_brace_v, recoil=recoil, history=hist,
         params={"ea_N": f.ea, "zeta": zeta, "rail_mu": rail_mu, "limb_loss": limb_loss, "dt_us": dt_us,
                 "kink_y": fam.kink_y, "x_latched_B": x_latched_B},

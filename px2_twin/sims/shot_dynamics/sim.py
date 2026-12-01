@@ -122,6 +122,7 @@ def _row(r: ShotResult, bal02: dict[float, float], e_ratio: float | None) -> Sho
         cam_load_peak_N=r.cam_load_peak_N, clamp_peak_N=r.clamp_peak_N, clamp_peak_t_ms=r.clamp_peak_t_ms,
         limb_end_peak_N=r.limb_end_peak_N, Ts_min_N=r.Ts_min_N, cam_load_peak_launch_N=r.cam_load_peak_on_N,
         clamp_peak_launch_N=r.clamp_peak_on_N, at_brace=r.at_brace, release_loads=r.release_loads,
+        stop_peaks=r.stop_peaks, stop_peaks_t_ms=r.stop_peaks_t_ms,
         end_partition_J=r.end_partition_J,
     )
 

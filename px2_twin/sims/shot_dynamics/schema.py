@@ -57,6 +57,11 @@ class ShotRow(BaseModel):
     Ts_min_N: float = 0.0
     at_brace: dict[str, float] = {}  # every load at the nock's brace crossing (s = 0 exactly, interpolated)
     release_loads: dict[str, float] = {}  # the same at t = 0
+    # Stop peaks (keys Tp, Ts, cam, pin, clamp, limb_end): the largest value while the bow is at or past brace, where
+    # the string stops the limbs and cams. These are the after-shot loads to quote. Before brace the loads carrying
+    # the bow's acceleration also see a jolt from the held bow mass near brace (docs/ballistics/shot_dynamics.md 7).
+    stop_peaks: dict[str, float] = {}
+    stop_peaks_t_ms: dict[str, float] = {}
     end_partition_J: dict[str, float] = {}  # where E_shot is at the end of the run (exit_partition_J: at exit)
 
 

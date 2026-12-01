@@ -58,6 +58,10 @@ def shot_line(r) -> str:
          f"cam {r.cam_load_peak_N:6.1f}  pin {r.axle_peak_N:6.1f} (launch {r.axle_peak_on_N:6.1f}, release {r.axle_release_N:5.1f})  "
          f"clamp {r.clamp_peak_N:6.1f} ({r.clamp_peak_t_ms:6.3f} ms)  limb end {r.limb_end_peak_N:6.1f}  "
          f"left at exit {left_in_bow(r.exit_partition_J):5.3f} J  res {r.energy_residual_max_J * 1e3:6.2f} mJ")
+    sp = r.stop_peaks
+    if sp:
+        s += ("  | stop (bow past brace): " + " ".join(f"{k} {sp[k]:6.1f}" for k in ("Tp", "Ts", "cam", "pin", "clamp", "limb_end"))
+              + f" (pin at {r.stop_peaks_t_ms['pin']:6.3f} ms)")
     if r.bolt_g == 0 and r.at_brace:
         s += "  | at brace: " + " ".join(f"{k} {r.at_brace[k]:6.1f}" for k in DRY_BRACE_KEYS)
     return s
@@ -148,6 +152,9 @@ def run_main(out_txt: str, out_csv: str | None) -> None:
                                  Ts_min_N=round(r.Ts_min_N, 1), pin_run_N=round(r.axle_peak_N, 1),
                                  pin_launch_N=round(r.axle_peak_on_N, 1), cam_load_run_N=round(r.cam_load_peak_N, 1),
                                  clamp_run_N=round(r.clamp_peak_N, 1), limb_end_run_N=round(r.limb_end_peak_N, 1),
+                                 Tp_stop_N=round(r.stop_peaks["Tp"], 1), Ts_stop_N=round(r.stop_peaks["Ts"], 1),
+                                 pin_stop_N=round(r.stop_peaks["pin"], 1), clamp_stop_N=round(r.stop_peaks["clamp"], 1),
+                                 limb_end_stop_N=round(r.stop_peaks["limb_end"], 1),
                                  pin_release_N=round(r.axle_release_N, 1), T_release_N=round(r.T_release_N, 1),
                                  taut_ms=round(r.t_first_taut_ms, 3),
                                  left_at_exit_J=round(left_in_bow(p), 4), bow_KE_J=round(p["bow_KE_J"], 4),
