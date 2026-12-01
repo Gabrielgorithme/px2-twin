@@ -1,7 +1,7 @@
 {
  "task": "VIS-07",
- "state": "doing",
- "audits": 2,
+ "state": "parked",
+ "audits": 4,
  "attempts": 0,
  "history": [
   {
@@ -73,12 +73,68 @@
    "to": "doing",
    "by": "VIS",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T13:08:06+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "VIS",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:25:13+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:49:29+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-M",
+   "note": "failed audit 3 times; see ops/audits/VIS-07.*.md"
+  },
+  {
+   "t": "2026-12-01T14:14:06+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 14:15 (audit VIS-07.3; the view is correct, only the checks are short; no view change, nothing for Gabriel). In latch_layers_checks.py add three assertions computed from the JSON and frame B (expected_xf), never from the page: (1) side-view contact markers: bad colour at vc.point mapped through "
+  },
+  {
+   "t": "2026-12-01T14:17:34+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "VIS",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T16:07:12+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "VIS",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T16:09:13+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T16:55:30+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-M",
+   "note": "failed audit 4 times; see ops/audits/VIS-07.*.md"
   }
  ],
  "branch": "task/VIS-07",
- "by": "VIS",
- "time": "2026-12-01T12:40:36+01:00",
- "note": "",
- "commit": "7fc8a24327baa1903407a828991771a66f5e8e70",
- "auditor": "AUD-W2"
+ "by": "AUD-M",
+ "time": "2026-12-01T16:55:30+01:00",
+ "note": "failed audit 4 times; see ops/audits/VIS-07.*.md",
+ "commit": "ff8ed621a3355e8c9f50e99097b03d9b30754613",
+ "auditor": "AUD-M"
 }

@@ -15,6 +15,8 @@ own rows.
 
 The rear-stop row: PASS up to 135, WARN above 135 up to and including limits.lever_rear_stop_cap
 (140 deg), FAIL above the cap (SUP decision 2026-12-01 05:45, after audit CORE-02.1 finding 2).
+Gabriel 2026-12-01: 140 replaces 135 (CORE-20). The preset asbuilt_2026_12_01_gabriel_limits sets
+lever.max_cad_angle_deg 140, so its band is PASS up to 140, FAIL above; the defaults keep 135.
 What the source says about the 135 deg, in full:
 
 - HANDOFF.md (Handoff_2026-11-29) line 281: "Lever angle: Gabriel measures 112 deg usable, 135 deg
@@ -44,6 +46,15 @@ from pydantic import BaseModel
 from px2_twin.core.schema import CheckResult, DesignSpec, DesignTarget
 
 SIM_NAME = "core_targets"
+
+# Engine sims whose outputs each row's value is computed from (CORE-03: a calibrated run gives each row
+# the input provenance of these sims). lever_rear_stop_angle is linkage geometry of the design only
+# (carriage_statics' output is quoted in its note, not used in its value), so it reads no sim.
+READS: dict[str, tuple[str, ...]] = {
+    "hand_force_target": ("carriage_statics",),
+    "lever_rear_stop_angle": (),
+    "limb_strain_target": ("draw_force",),
+}
 
 
 def lever_angle_deg(design: DesignSpec, x_rear_pin_B: float) -> float:
@@ -112,6 +123,25 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
             status = "WARN"
         else:
             status = "PASS"
+        if lv.max_cad_angle_deg >= cap.value:
+            # CORE-20: 140 replaces 135 (Gabriel 2026-12-01, preset asbuilt_2026_12_01_gabriel_limits).
+            # Same status rule; the WARN band is empty, so the note must not describe one. The handle clash
+            # measured on 2026-11-29 is still named: a PASS here does not mean the handles clear.
+            note = (
+                f"Rear pin at carriage.rear_stop_x_B {x_stop} (largest opening of the cycle). "
+                f"PASS up to lever.max_cad_angle_deg {lv.max_cad_angle_deg}; FAIL above the crank cap {cap.value} "
+                f"({cap.provenance}; {cap.source}). No WARN band: the limit is at or above the cap. "
+                f"Margin to the cap {round(cap.value - a, 2)} deg; "
+                f"margin to the HandleSwivel pivot bolt at about {bolt.value} deg ({bolt.provenance}, "
+                f"CAD_CHANGES_2026-11-29 sec. 1) {round(bolt.value - a, 2)} deg. "
+                "OPEN INTERFERENCE above 134.5 deg until the handles are changed in the CAD: the lever plates cut "
+                "HandleLeft and HandleRight from alpha ~134.5 deg, 39 mm3 each at 139.7 deg (CAD_CHANGES sec. 6, "
+                "CAD analysis of 2026-11-29, not re-measured; CAD-04 checks today's CAD). Gabriel 2026-12-01: "
+                "the handles may be changed (HandleLeft / HandleRight relief). "
+                f"Full-draw angle {round(float(cs.full_draw_lever_deg), 2)} deg is checked by lever_full_draw_angle."
+            )
+        else:
+            note = None
         rows.append(
             CheckResult(
                 id="lever_rear_stop_angle",
@@ -124,7 +154,7 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
                 status=status,
                 validation_level="simulated",
                 fix_id="#38/#41",
-                note=(
+                note=note or (
                     f"Rear pin at carriage.rear_stop_x_B {x_stop} (largest opening of the cycle). "
                     f"PASS up to lever.max_cad_angle_deg {lv.max_cad_angle_deg}; WARN above it up to and including "
                     f"the crank cap {cap.value} ({cap.provenance}; CAD_CHANGES_2026-11-29 sec. 1: Gabriel capped "

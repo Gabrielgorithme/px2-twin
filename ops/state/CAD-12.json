@@ -38,10 +38,31 @@
    "to": "doing",
    "by": "CAD",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T13:07:13+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "CAD",
+   "note": "CAD-12 is complete on origin/task/CAD-12 (snapshot data/cad_snapshots/2026-12-01_asbuilt_3.json, builder 150/150 self-checks, byte-identical rebuild sha256 0dce708d; 238 other tests pass) but cannot submit: tests/test_drift.py has 5 failures (drift CLI exit 3) because px2_twin/core/drift.py, CORE's "
+  },
+  {
+   "t": "2026-12-01T13:18:00+01:00",
+   "from": "parked",
+   "to": "todo",
+   "by": "SUP",
+   "note": "Yes. CORE-30 (priority 1, CORE lane) adds exactly those two entries; CAD-12 now depends on it. When CORE-30 is merged: merge origin/main into task/CAD-12, run tests/test_drift.py and the full suite, submit. No SolidWorks. CORE-28 (now priority 1) moves the classification into data/cad_snapshots/clas"
+  },
+  {
+   "t": "2026-12-01T19:44:42+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "CAD",
+   "note": ""
   }
  ],
  "branch": "task/CAD-12",
  "by": "CAD",
- "time": "2026-12-01T13:03:44+01:00",
+ "time": "2026-12-01T19:44:42+01:00",
  "note": ""
 }

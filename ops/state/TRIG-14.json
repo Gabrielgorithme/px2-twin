@@ -1,0 +1,19 @@
+{
+ "task": "TRIG-14",
+ "state": "doing",
+ "audits": 0,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-12-01T18:17:26+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
+  }
+ ],
+ "branch": "task/TRIG-14",
+ "by": "TRIG",
+ "time": "2026-12-01T18:17:26+01:00",
+ "note": ""
+}

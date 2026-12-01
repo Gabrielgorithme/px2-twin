@@ -1,0 +1,906 @@
+{
+ "features": [
+  [
+   "Front Plane",
+   "RefPlane",
+   false,
+   [],
+   "",
+   [],
+   []
+  ],
+  [
+   "Top Plane",
+   "RefPlane",
+   false,
+   [],
+   "",
+   [],
+   []
+  ],
+  [
+   "Right Plane",
+   "RefPlane",
+   false,
+   [],
+   "",
+   [],
+   []
+  ],
+  [
+   "Origin",
+   "OriginProfileFeature",
+   false,
+   [
+    "Top Plane"
+   ],
+   "",
+   [],
+   []
+  ],
+  [
+   "Front Plane-PlateSliderV3_M",
+   "RefPlane",
+   false,
+   [],
+   "",
+   [],
+   []
+  ],
+  [
+   "Top Plane-PlateSliderV3_M",
+   "RefPlane",
+   false,
+   [],
+   "",
+   [],
+   []
+  ],
+  [
+   "Right Plane-PlateSliderV3_M",
+   "RefPlane",
+   false,
+   [],
+   "",
+   [],
+   []
+  ],
+  [
+   "Sketch1-PlateSliderV3_M",
+   "ProfileFeature",
+   false,
+   [],
+   "",
+   [
+    [
+     "D2@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+     3.0
+    ],
+    [
+     "D3@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+     7.0
+    ],
+    [
+     "D4@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+     12.22
+    ],
+    [
+     "D5@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+     3.5
+    ],
+    [
+     "D10@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+     0.5
+    ],
+    [
+     "D13@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+     0.8
+    ],
+    [
+     "D14@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+     1.5
+    ],
+    [
+     "D15@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+     3.0
+    ],
+    [
+     "D6@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+     13.0
+    ]
+   ],
+   []
+  ],
+  [
+   "Plane1-PlateSliderV3_M",
+   "RefPlane",
+   false,
+   [],
+   "",
+   [],
+   []
+  ],
+  [
+   "Sketch3-PlateSliderV3_M",
+   "ProfileFeature",
+   false,
+   [],
+   "",
+   [
+    [
+     "D1@Sketch3-PlateSliderV3_M@PlateSliderV3_M.Part",
+     1.75
+    ]
+   ],
+   []
+  ],
+  [
+   "Plane2-PlateSliderV3_M",
+   "RefPlane",
+   false,
+   [],
+   "",
+   [],
+   []
+  ],
+  [
+   "Sketch7-PlateSliderV3_M",
+   "ProfileFeature",
+   false,
+   [],
+   "",
+   [
+    [
+     "D2@Sketch7-PlateSliderV3_M@PlateSliderV3_M.Part",
+     3.0
+    ]
+   ],
+   []
+  ],
+  [
+   "Sketch_FrontPinBar-PlateSliderV3_M",
+   "ProfileFeature",
+   false,
+   [],
+   "",
+   [],
+   []
+  ],
+  [
+   "Sketch_FrontPinArm-PlateSliderV3_M",
+   "ProfileFeature",
+   false,
+   [],
+   "",
+   [],
+   []
+  ],
+  [
+   "PlateSliderV3_M",
+   "Stock",
+   false,
+   [],
+   "",
+   [],
+   []
+  ],
+  [
+   "Sketch4",
+   "ProfileFeature",
+   false,
+   [
+    "PlateSliderV3_M"
+   ],
+   "",
+   [
+    [
+     "D1@Sketch4@PlateSliderV3_M.Part",
+     3.0
+    ]
+   ],
+   []
+  ],
+  [
+   "Cut-Extrude1",
+   "ICE",
+   false,
+   [
+    "Sketch4",
+    "PlateSliderV3_M"
+   ],
+   "D1=7.0000 end=0 rev=False",
+   [
+    [
+     "D1@Cut-Extrude1@PlateSliderV3_M.Part",
+     7.0
+    ],
+    [
+     "D1@Sketch4@PlateSliderV3_M.Part",
+     3.0
+    ]
+   ],
+   []
+  ],
+  [
+   "Chamfer1",
+   "Chamfer",
+   false,
+   [
+    "Cut-Extrude1",
+    "PlateSliderV3_M"
+   ],
+   "",
+   [
+    [
+     "D1@Chamfer1@PlateSliderV3_M.Part",
+     1.5
+    ],
+    [
+     "D2@Chamfer1@PlateSliderV3_M.Part",
+     785.39816
+    ]
+   ],
+   [
+    {
+     "area": 29.9895,
+     "box": [
+      -1.0587,
+      -43.9558,
+      -0.565,
+      4.9413,
+      -37.9558,
+      0.935
+     ],
+     "k": "cone",
+     "o": [
+      1.9413,
+      -40.9558,
+      -0.565
+     ],
+     "ax": [
+      -0.0,
+      -0.0,
+      -1.0
+     ],
+     "r": 1.5
+    }
+   ]
+  ]
+ ],
+ "all_faces": [
+  {
+   "area": 29.8695,
+   "box": [
+    9.9116,
+    -32.2537,
+    -0.965,
+    25.6323,
+    -32.2537,
+    0.935
+   ],
+   "k": "plane",
+   "n": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "p": [
+    19.5223,
+    -32.2537,
+    0.935
+   ]
+  },
+  {
+   "area": 5.4986,
+   "box": [
+    -0.3731,
+    -38.6597,
+    -0.965,
+    1.8215,
+    -36.7732,
+    0.935
+   ],
+   "k": "plane",
+   "n": [
+    -0.65187,
+    0.75833,
+    0.0
+   ],
+   "p": [
+    12.5046,
+    -27.5898,
+    0.935
+   ]
+  },
+  {
+   "area": 4.4768,
+   "box": [
+    6.7926,
+    -48.3864,
+    -0.965,
+    7.4109,
+    -46.2912,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    8.2926,
+    -47.5048,
+    0.935
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "area": 3.9719,
+   "box": [
+    7.4109,
+    -46.2912,
+    -0.965,
+    9.1021,
+    -45.0625,
+    0.935
+   ],
+   "k": "plane",
+   "n": [
+    0.58779,
+    -0.80902,
+    0.0
+   ],
+   "p": [
+    20.3488,
+    -36.8913,
+    0.935
+   ]
+  },
+  {
+   "area": 4.4768,
+   "box": [
+    9.1021,
+    -45.3943,
+    -0.965,
+    11.1973,
+    -44.776,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    9.9838,
+    -46.276,
+    0.935
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "area": 0.57,
+   "box": [
+    11.8957,
+    -45.505,
+    -0.965,
+    12.1384,
+    -45.3286,
+    0.935
+   ],
+   "k": "plane",
+   "n": [
+    0.58779,
+    -0.80902,
+    0.0
+   ],
+   "p": [
+    21.5244,
+    -38.5093,
+    0.935
+   ]
+  },
+  {
+   "area": 2.7736,
+   "box": [
+    11.6362,
+    -45.3286,
+    -0.965,
+    12.1384,
+    -43.9579,
+    0.935
+   ],
+   "k": "plane",
+   "n": [
+    0.93894,
+    0.34407,
+    -0.0
+   ],
+   "p": [
+    9.9193,
+    -39.2727,
+    0.935
+   ]
+  },
+  {
+   "area": 15.5292,
+   "box": [
+    17.4591,
+    -39.2537,
+    -0.965,
+    25.6323,
+    -39.2537,
+    0.935
+   ],
+   "k": "plane",
+   "n": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "p": [
+    19.5223,
+    -39.2537,
+    0.935
+   ]
+  },
+  {
+   "area": 16.9104,
+   "box": [
+    -0.5395,
+    -49.3507,
+    -0.965,
+    5.7518,
+    -43.0553,
+    0.935
+   ],
+   "k": "plane",
+   "n": [
+    -0.70733,
+    -0.70688,
+    0.0
+   ],
+   "p": [
+    5.8342,
+    -49.4331,
+    0.935
+   ]
+  },
+  {
+   "area": 4.8962,
+   "box": [
+    5.7518,
+    -49.6888,
+    -0.965,
+    7.2357,
+    -48.3864,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    6.4154,
+    -48.8686,
+    0.935
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 0.8203
+  },
+  {
+   "area": 328.9818,
+   "box": [
+    -1.4175,
+    -49.6888,
+    0.935,
+    29.1323,
+    -18.5416,
+    0.935
+   ],
+   "k": "plane",
+   "n": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "p": [
+    19.5223,
+    -35.7537,
+    0.935
+   ]
+  },
+  {
+   "area": 350.1876,
+   "box": [
+    -1.4175,
+    -49.6888,
+    -0.965,
+    29.1323,
+    -18.5416,
+    -0.965
+   ],
+   "k": "plane",
+   "n": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "p": [
+    19.5223,
+    -35.7537,
+    -0.965
+   ]
+  },
+  {
+   "area": 11.2349,
+   "box": [
+    11.4225,
+    -43.9579,
+    -0.965,
+    14.1158,
+    -39.3479,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    14.9225,
+    -42.7537,
+    0.935
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "r": 3.5
+  },
+  {
+   "area": 10.4458,
+   "box": [
+    25.6323,
+    -35.7537,
+    -0.965,
+    29.1323,
+    -32.2537,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    25.6323,
+    -35.7537,
+    0.935
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 3.5
+  },
+  {
+   "area": 10.4458,
+   "box": [
+    25.6323,
+    -39.2537,
+    -0.965,
+    29.1323,
+    -35.7537,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    25.6323,
+    -35.7537,
+    0.935
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "r": 3.5
+  },
+  {
+   "area": 1.4923,
+   "box": [
+    11.1973,
+    -45.6004,
+    -0.965,
+    11.8957,
+    -45.3943,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    11.6018,
+    -45.1004,
+    0.935
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 0.5
+  },
+  {
+   "area": 5.8308,
+   "box": [
+    14.1158,
+    -39.3479,
+    -0.965,
+    16.7823,
+    -38.5283,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    15.598,
+    -40.2783,
+    -0.966
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "r": 1.75
+  },
+  {
+   "area": 1.4124,
+   "box": [
+    16.7823,
+    -39.2537,
+    -0.965,
+    17.4591,
+    -38.9899,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    17.4591,
+    -38.2537,
+    -0.966
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "r": 1.0
+  },
+  {
+   "area": 0.0015,
+   "box": [
+    9.9116,
+    -32.2537,
+    -0.965,
+    9.9122,
+    -32.2532,
+    0.935
+   ],
+   "k": "plane",
+   "n": [
+    -0.57377,
+    0.81901,
+    0.0
+   ],
+   "p": [
+    1.72,
+    -37.9924,
+    0.935
+   ]
+  },
+  {
+   "area": 17.6898,
+   "box": [
+    9.9122,
+    -32.2532,
+    -0.965,
+    10.9924,
+    -23.0057,
+    0.935
+   ],
+   "k": "plane",
+   "n": [
+    -0.99325,
+    0.11602,
+    0.0
+   ],
+   "p": [
+    9.9122,
+    -32.2532,
+    0.935
+   ]
+  },
+  {
+   "area": 24.129,
+   "box": [
+    3.0332,
+    -23.0057,
+    -0.965,
+    11.0194,
+    -18.5416,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    7.0194,
+    -22.5416,
+    0.935
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 4.0
+  },
+  {
+   "area": 27.7657,
+   "box": [
+    1.8215,
+    -36.7732,
+    -0.965,
+    3.0332,
+    -22.21,
+    0.935
+   ],
+   "k": "plane",
+   "n": [
+    0.99656,
+    -0.08292,
+    0.0
+   ],
+   "p": [
+    3.0332,
+    -22.21,
+    0.935
+   ]
+  },
+  {
+   "area": 17.9071,
+   "box": [
+    5.5194,
+    -24.0416,
+    -0.965,
+    8.5194,
+    -21.0416,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    7.0194,
+    -22.5416,
+    0.935
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "area": 17.9071,
+   "box": [
+    24.1323,
+    -37.2537,
+    -0.965,
+    27.1323,
+    -34.2537,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    25.6323,
+    -35.7537,
+    9.035
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "area": 17.9071,
+   "box": [
+    11.9123,
+    -37.2537,
+    -0.965,
+    14.9123,
+    -34.2537,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    13.4123,
+    -35.7537,
+    9.035
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "area": 9.3812,
+   "box": [
+    -1.4175,
+    -43.0553,
+    -0.965,
+    -0.3731,
+    -38.6597,
+    0.935
+   ],
+   "k": "cyl",
+   "o": [
+    1.5825,
+    -40.9347,
+    0.935
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 3.0
+  },
+  {
+   "area": 3.7699,
+   "box": [
+    0.4413,
+    -42.4558,
+    -0.965,
+    3.4413,
+    -39.4558,
+    -0.565
+   ],
+   "k": "cyl",
+   "o": [
+    1.9413,
+    -40.9558,
+    -6.065
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "area": 29.9895,
+   "box": [
+    -1.0587,
+    -43.9558,
+    -0.565,
+    4.9413,
+    -37.9558,
+    0.935
+   ],
+   "k": "cone",
+   "o": [
+    1.9413,
+    -40.9558,
+    -0.565
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.5
+  }
+ ],
+ "vol": 651.2191886698437,
+ "ext_refs": "(('C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT'), ('C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT'), ('PlateSliderV3_M', 'PlateSliderV3_M', 'PlateSliderV3_M', 'PlateSliderV3_M', 'PlateSliderV3_M', 'PlateSliderV3_M', 'PlateSliderV3_M', 'PlateSliderV3_M', 'PlateSliderV3_M', 'PlateSliderV3_M', 'PlateSliderV3_M', 'PlateSliderV3_M'), ('Body', 'Feature', 'Feature', 'Feature', 'Feature', 'Feature', 'Feature', 'Feature', 'Feature', 'Feature', 'Feature', 'Feature'), (4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4), ('Body of PlateSliderV3', 'Feature of PlateSliderV3', 'Feature of PlateSliderV3', 'Feature of PlateSliderV3', 'Feature of PlateSliderV3', 'Feature of PlateSliderV3', 'Feature of PlateSliderV3', 'Feature of PlateSliderV3', 'Feature of PlateSliderV3', 'Feature of PlateSliderV3', 'Feature of PlateSliderV3', 'Feature of PlateSliderV3'), ('', '', '', '', '', '', '', '', '', '', '', ''), 0, '')"
+}

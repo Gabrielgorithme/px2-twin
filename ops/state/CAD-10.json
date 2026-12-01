@@ -1,7 +1,7 @@
 {
  "task": "CAD-10",
- "state": "auditing",
- "audits": 2,
+ "state": "done",
+ "audits": 4,
  "attempts": 0,
  "history": [
   {
@@ -108,12 +108,61 @@
    "to": "auditing",
    "by": "AUD-M",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T13:24:42+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-M",
+   "note": "failed audit 3 times; see ops/audits/CAD-10.*.md"
+  },
+  {
+   "t": "2026-12-01T14:14:02+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 14:15 (audit CAD-10.3, one defect; the rest of the file has passed three rounds, do not reopen it). The post band starts at z 18.01 and skips the Tensioner ear top face at z 18.000. Fix: make the ear an obstacle at z 18.00 for every carrier except the ear itself (section static parts at 18.00 - "
+  },
+  {
+   "t": "2026-12-01T16:24:03+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CAD",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T17:26:40+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CAD",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T17:32:50+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T17:59:55+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #4 pass"
+  },
+  {
+   "t": "2026-12-01T18:59:02+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/CAD-10",
- "by": "AUD-M",
- "time": "2026-12-01T13:02:26+01:00",
- "note": "",
- "commit": "4820796a662961f261a7d8a289f1b3e3e2ba0877",
+ "by": "SUP",
+ "time": "2026-12-01T18:59:02+01:00",
+ "note": "merged into main",
+ "commit": "16aed42eb2a6233f5fd41fe689b082bd3e00abe7",
  "auditor": "AUD-M"
 }
