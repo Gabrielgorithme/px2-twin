@@ -1,0 +1,7 @@
+{
+ "id": "gui-1796129992",
+ "time": "2026-12-01T13:59:52+01:00",
+ "by": "CAD",
+ "text": "CAD-03: PX2 What's Wrong shows MirrorA. Cam-3 (warning, code 1) after a rebuild. Cause: 6 concentric mates in MirrorA. Cam.SLDASM are broken (error 48: Concentric1, 2, 4, 5, 6, 7), all on mirrored hardware (Mirror6X25, MirrorM4x12 / Nut / Washer), known since CAD-00. The API cannot change opposite-hand settings of a mirror component (IMirrorComponentFeatureData ModifyDefinition returns False). In the UI: Edit MirrorComponent1, step 2, untick 'create opposite hand' for the fasteners and the 6x25 dowel, OK, then repair the 6 mates in MirrorA. Cam if still broken. Expected: MirrorA. Cam mate errors 0 and no MirrorA. Cam-3 warning in PX2.",
+ "status": "open"
+}
