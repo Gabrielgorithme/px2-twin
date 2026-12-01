@@ -1,6 +1,6 @@
 {
  "task": "BAL-03",
- "state": "needs_audit",
+ "state": "auditing",
  "audits": 2,
  "attempts": 0,
  "history": [
@@ -101,12 +101,19 @@
    "to": "needs_audit",
    "by": "BAL",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T18:47:21+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
   }
  ],
  "branch": "task/BAL-03",
- "by": "BAL",
- "time": "2026-12-01T18:46:22+01:00",
+ "by": "AUD-W",
+ "time": "2026-12-01T18:47:21+01:00",
  "note": "",
  "commit": "63c71c90875199ef2f4795097ab392acdd9527b5",
- "auditor": "AUD-W2"
+ "auditor": "AUD-W"
 }
