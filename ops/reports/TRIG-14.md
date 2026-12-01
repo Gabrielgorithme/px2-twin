@@ -25,11 +25,30 @@ springs, friction, E and Sy are `assumed`. Nothing measured, nothing validated. 
 - (c) also moves six holes and leaves SliderBody_MidPlate2 0.06 mm of wall (1.00 as built).
 - Sear tail with the blind hole: 92.3 MPa at the mouth (600 N, μ 0.30), 83.9 without the hole, against 138 (6061, CAD)
   / 251.5 (7075) MPa: R9(d) passes. The 0.201 mm wall at the hole mouth is listed for TRIG-09.
+- **The closing push angle (latching phase) is not step-independent**: its minimum moves ≤ 2° on v3 and 5° on the
+  as-built at z 17 between step, half and quarter step; v3c17 nominal μ 0.30 16.73 → 16.66° (< 16.70). Break, R3, R4,
+  hold and pull hold to ≤ 0.00024°, 0.00016 mm, 0.01 N.
 - Found on the way: the CAD assigns 6061-T6 to all four latch parts; the nut screw has 0.15 mm radial play in NutV2;
   MidPlate2's 1.0 mm wall at the nut screw (request to CAD).
 
 ## Acceptance
-@@ACCEPT@@
+| # | Line (short) | Verdict | Numbers | Shown by |
+|---|---|---|---|---|
+| 1 | Bore, screw, plate holes coaxial at B(−185.9867, 16.0); where the simulator polygon and 17.0 come from; outline and pivot of the as-built parts and of v3 | PASS | simulator nut = `Handoff_2026-11-29/data/latch_geom_nut_frame.json` "nut", frame N origin = nut axis of `Nut_Slider_study.step` = B z 17.0; as-built drawn and run about the bore; v3 candidate = that nut placed at z 16 (1.0 mm below) + v3 features about z 16 | doc §1, `nut_pivot_nut_bases.png`; CAD-02 `nut_pivot` (merged) |
+| 2 | As-built on CAD outlines (NutV2, Sear, both trigger halves by y layer) about the bore; old polygon only as labelled comparison | PASS | asbuilt16/17 from the merged CAD-02 snapshot via TRIG-16's loader (no second reader); trigger bands y 1.0 / 3.0 / 4.5 / bracket identical; legacy17 labelled comparison | doc §3; `python docs/trigger_v3/nut_pivot_study.py audit_out/trig14/runs.jsonl 4 main,tband` then `nut_pivot_tables.py` |
+| 3 | True runs at both pivots, v3 nominal + worst 20, μ 0.05/0.15/0.30, 517/600 N: capture, break, R3, R4, R7, hold, pull, string arm; side by side; status changes listed; worse of the pivots | PASS (rules themselves FAIL as listed) | 48 runs per route + 18 as-built; flips: R8 (8, z 16 fails), push (12, z 17 fails), R4 (1); worse: R4 20, R7 16, R8 8, push 12 of 48 | doc §4, `nut_pivot_tables.md` |
+| 4 | ≥ 3 alternatives with numbers and CAD cost; pick by NS 5.6 | PASS | (a)/(b)/(c) table; pick (b); (c): MidPlate2 wall 1.00 → 0.06, nut wall 2.50 → 2.39, six holes | doc §6; `nut_pivot_bore_walls.py` |
+| 5 | Item 2: latched nut-sear contact vs corners, both pivots, tolerance extremes, next to R3 | PASS (R1 FAILS on the as-built, reported) | as-built: on the sear's vertex (0.000), 1.138 from the nut corner (0.988 with the screw play); v3: patch edge ≥ 1.173 mm, R3 ≥ 0.846 | doc §5, §3.2 |
+| 6 | Nothing relaxed; frozen presets untouched; pivot change via CORE | PASS | `git diff --name-status origin/main...HEAD`: no file under data/, no check or test edited; generator default unchanged (test); CORE-1796148262 | doc §6, §10 |
+| 7 | Step and lattice independence on the runs reported; pytest green | PASS for TRIG-01's quantities; push angle NOT step-independent (reported) | break ≤ 0.00024°, R3/R4 ≤ 0.00016 mm, pull ≤ 0.01 N; push min moves ≤ 2° (v3), 5° (asbuilt17); suite: @@SUITE@@ | doc §8; `python -m pytest -q` |
+| 8 | SUP 02:25: y bands and common width per pair before any plan-view run; stress on the common width; blade rounding stated; edge treatments with and without | PASS | nut-sear 6.80 / v3 6.6; sear-trigger 10.50 (8.5 with chamfers) / v3 6.0; nut-closer 2 × 0.90 / v3 2 × 0.80 | doc §2, §3 |
+| 9 | SUP 02:40 / 03:00: trigger tab notch; sear blind hole section at 517 and 600 N | PASS | tab: y 1.0 band with notch and y 3.0 without give identical runs; hole section 92.3 MPa max (83.9 without) vs 138 / 251.5 | doc §3, §3.1 |
+| 10 | SUP 04:20: build on TRIG-16's loader | PASS | `asbuilt_geometry.load_asbuilt` only | `nut_pivot_cases.asbuilt_spec` |
+| 11 | SUP 06:55: first, where the nut bears latched; surfaces and edge distances; 0.0140 supersedes 0.095; limits of the sections; TriggerSpringSupport reach; sear mouth; no trimesh in tests | PASS | §3 first paragraph; bands run both outlines; support: trigger ≥ 0.607, sear ≥ 3.28 mm; mouth wall 0.201 listed; test_trig14 uses no trimesh | doc §3, §7 |
+| 12 | Gabriel: bore stands; compare routes, supervisor picks; NutV2 6.8 with 3 mm groove intended | PASS | routes compared, (b) recommended, NutV2 6.8 used as is | doc §6 |
+| 13 | Request TRIG-1796122867: CAD-12 values used, what each changes, say which source | PASS | read from `origin/task/CAD-12` (not merged) | doc §9 |
+| 14 | SUP 14:15: CAD-03 zones re-read | PASS | support +0.2306 z (`origin/task/CAD-03`, not merged): 0.607 mm; MidPlateV2 |y| 5.5 not in any contact | doc §7 |
+| 15 | SUP 15:40: each run says which trigger outline | PASS | as-built: CAD R 26 blade (y 0 face); v3: legacy-based v3 trigger | doc §3, §4 |
 
 ## Assumptions
 - Springs: preset torques (trigger 150 N·mm, sear 15 N·mm), assumed; CAD has none (CAD-12 `springs`).
@@ -57,6 +76,8 @@ The supervisor picks (Gabriel 2026-12-01). All routes rebuild from `nut_pivot_ca
 - The v3 runs use the reviewer's 7 instances, not a new Monte Carlo at the new pivot.
 - The pull is the twin's reported (legacy) pull; TRIG-12 (parked) found the contact statics higher.
 - The trigger outline of v3 is still not the CAD R 26 blade (15:40 line): stated, not changed here.
+- The latching phase (`relax()`) is not converged in step: the push angle moves by up to 2–5°. Not fixed here (it is
+  the solver, outside this task's acceptance); it needs its own TRIG task like TRIG-01 for the pull statics.
 - Request TRIG-1796147824 (CAD-03 rework: midarm/closer statement withdrawn, IF-2 volumes) belongs to the B1/IF-2 task;
   only the sentence in §7 that repeated the withdrawn statement was corrected.
 

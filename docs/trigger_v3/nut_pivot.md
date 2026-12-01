@@ -20,6 +20,9 @@ preset was changed.
   R8 fails 8 of 48 (z 16, 600 N, μ 0.15: 31.05–32.38 N > 30), the twin's closing-push check fails 12 of 48 (z 17, μ 0.30:
   14.2–16.0° < 16.7°). R1, R3, R6, capture and interference pass everywhere.
 - **The dry contact (μ 0.30) fails R4 and R7 on every route: the release relies on oil** (unchanged from TRIG-11).
+- Break, R3, R4, hold and pull are step- and lattice-independent on every run (≤ 0.00024°, ≤ 0.00016 mm, ≤ 0.01 N).
+  **The closing push angle is not** (latching phase): its minimum moves by up to 2° on v3 and 5° on the as-built at z 17
+  between step, half and quarter step (§8).
 - **Recommended route: (b)**, v3 re-derived on NutV2 about the bore as built. The supervisor picks (Gabriel 2026-12-01).
   Its one new failure against (c) is R8 at 600 N, μ 0.15, by 1.0–2.4 N: the pull budget TRIG-04 owns. (c) moves six
   holes, leaves 0.06 mm of SliderBody_MidPlate2 wall unless that plate's end arc is re-centred, and fails the dry
@@ -170,7 +173,12 @@ sear would carry if it were held there.
 
 ### 3.2 As-built with the nut screw's play
 
-@@PLAY@@
+`nut_pivot_study.py ... play`: the whole nut (outline and bore) moved by ±0.15 mm in x and in z, the radial play of the
+M3x35-23-1 screw's reduced shank (r 1.35) in the r 1.5 NutV2 bore (CAD-12 `pivot_pins.nut`), at both pivots, every μ and
+both loads: 48 runs. Break 0° and pull 0 N in all 48; hold +36.58° (z and +x shifts) and +47.98° (nut −0.15 in x); the
+nut-sear contact stays on the sear's chamfer vertex (sear corner ≤ 0.0005 mm), 0.988–1.225 mm from the nut's shelf
+corner (0.988 with the nut +0.15 in x: below 1.0 on the nut side as well); string arm 7.881–8.949 mm; interference
+0–2.37 mm (closer into the nut, string squeezed at μ 0.30). Nothing in the as-built verdict depends on the play.
 
 ## 4. v3 at both pivots (nominal and the reviewer's worst 20)
 
@@ -299,7 +307,7 @@ table, grouped):
 | rule | where | z 16 (b) | z 17 (c) |
 |---|---|---|---|
 | R8 (D5: ≤ 30 N at μ 0.15, both loads) | 600 N, μ 0.15, all 8 cases | FAIL 31.05–32.38 N | PASS 27.11–28.28 N |
-| twin closing push (wedging limit atan μ = 16.7° at μ 0.30) | μ 0.30, both loads: pivot_nut[z]−0.048, mc777_55, _102, _163, _131, _193 | PASS 33.7–36.1° | FAIL 14.2–16.0° |
+| twin closing push (wedging limit atan μ = 16.7° at μ 0.30) | μ 0.30, both loads: pivot_nut[z]−0.048, mc777_55, _102, _163, _131, _193 (and nominal at half / quarter step, §8) | PASS 33.7–36.1° | FAIL 14.2–16.0° |
 | R4 (≥ 0.3 mm) | mc777_102, 600 N, μ 0.15 | PASS 0.301 | FAIL 0.297 |
 
 Nominal at z 17, μ 0.30: push 16.73° against 16.70°, 0.03° of margin. R12 as the brief writes it (≥ 12°) passes on all
@@ -379,7 +387,27 @@ volumes after centring, for that task.
 
 ## 8. Step, lattice, outline and band independence (TRIG-01, on the runs reported)
 
-@@STEP@@
+Generated table: `nut_pivot_tables.md` (section "Step, lattice, chord and trigger-band independence"). Reference: the
+preset's steps (0.05 mm / 0.125°), hold lattice 2^-6°, outlines as in §3–§4.
+
+| design | variant | runs | largest change: break ° / R3 mm / R4 mm / pull N | rule status changed |
+|---|---|---|---|---|
+| v3a16, v3b16, v3c17 | step /2 and /4 (nominal + 7 instances × 3 μ, 517 N) | 3 × 48 | 0.00024 / 0 / 0.00012 / 0.01 | only the closing push of v3c17 nominal μ 0.30 (below) |
+| every design | hold lattice 2^-8 and 2^-10° (nominal × 3 μ, 517 N) | 36 | 0 / 0 / 0 / 0 | none |
+| asbuilt16, asbuilt17 | outline chord 0.0005 mm (default 0.002) | 12 | 0 / 6e-5 / 6e-5 / 0 | none |
+| asbuilt16, asbuilt17 | trigger band y 1.0, y 4.5 lobe, y 4.5 bracket | 36 | 0 / 0 / 0 / 0 | none |
+| asbuilt16, asbuilt17, legacy17 | step /2 and /4 | 18 | 0.00024 / 0 / 0.00016 / 0.01 | none |
+
+The break moves by at most one break-lattice step (2^-12° = 0.00024°), R3/R4 by ≤ 0.00016 mm, the pull by ≤ 0.01 N,
+the hold angle not at all: TRIG-01's step and lattice independence holds on every run reported.
+
+**Not step-independent: the closing push angle** (latching phase, `relax()`, which TRIG-01 did not touch). Minimum over
+the 8 cases and 3 μ, at step / half / quarter: v3a16 26.12 / 25.91 / 25.91°; v3b16 33.72 / 35.80 / 35.80°; v3c17
+14.22 / 15.16 / 14.08°; asbuilt16 27.43 / 27.46 / 27.43°; asbuilt17 13.87 / **8.75** / 13.88°. v3c17 nominal μ 0.30:
+16.73 / 16.68 / 16.66° against 16.70: it passes at the preset step and fails when refined, so route (c) fails the dry
+closing push at nominal as well. The route comparison does not depend on it (b ≥ 33.7° at every step, c ≤ 17.1°). The
+push numbers in this doc are at the preset step and carry an uncertainty of about 2° (5° on asbuilt17); a latching-phase
+convergence task is listed in the report.
 
 ## 9. What the CAD-12 values change (`2026-12-01_asbuilt_3.json`, read from `origin/task/CAD-12`, not merged)
 
