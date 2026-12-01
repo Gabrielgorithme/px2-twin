@@ -23,8 +23,15 @@
 - Strings (Load): primary vol 3260.64 mm³ → L 461.28 (vol/πr²) / 460.00 (area/2πr); secondary each 2045.18 → 289.33 / 288.01. Sketch segments could not be cast (ISketchLine "Member not found").
 - Lever: ArmSpacer Ø3.1 screw holes at (−8.7014, −6.7568) and (−14.9031, −6.7999); PlateArm max x −1.23 (box).
 
-## Next
-1. Write `data/cad_exports/tools/build_cad02.py` → `data/cad_snapshots/2026-12-01_asbuilt.json` from the raw files (each value with source).
-2. Full-draw pose offline: α 133.6 exact, solve rear pin x by closure (expect ≈ −180.8), rigid transforms per group (lever rotation about P, midarm by its 2 pins, carriage by rear+front pin → tilt 0, sliders aligned with x). Write as third transform set; say it is a kinematic placement from CAD geometry, not a SW solve.
-3. String seat C from PlateSliderV3 hook arcs (transform by carriage pose into C frame); nut/sear contact radius; trigger finger pad radius; nut stops (no stop feature in CAD: unread with reason; empty Ø3 hole in MidPlate2 at (−184.7863, 19.8156)).
-4. docs/cad/CAD_CHANGES_2026-12-01.md (no CAD change; findings), report, requests to CORE (KNOWN_SNAPSHOTS needs the new file), STR (cam z cause), TRIG (nut pivot).
+## Done in session 1 (after the notes above)
+- `data/cad_exports/tools/build_cad02.py` → `data/cad_snapshots/2026-12-01_asbuilt.json`, 12/12 self-checks, commit 3156278. No SolidWorks needed to rebuild.
+- Full-draw pose (offline kinematic placement, α 133.6): rear pin −180.7944 (handoff −180.8), crank pin (−289.4698, −56.5684), front pin (−160.7944, 17), closer rod (−175.4719, 17); group rotations lever −126.59°, midarm +25.10°, carriage +55.11°, front sliders −76.0°. Transforms for lever, midarm, carriage, sliders, closer bushings in `full_draw_pose.transforms`.
+- Finding: closer bushing (2x1 Oblong Slider Trimmed) is held square to the body by A. Slider `Parallel14`; its stadium is 5.9 mm tall in z, so at full draw it cannot sit in the 4.2 slot at z 17. Must be filed (CAD/TRIG).
+- Finding: in the saved pose the sear is 0.095 mm from the nut at the nut's corner vertex B(−191.37, 16.93) (line/arc R5.4652 junction), radius 5.465 from the nut pivot. Pose is free, so not a latched contact; pass to TRIG.
+- Lever grip: ArmSpacer centroid B(−13.35, −4.19), R 216.77 (ArmSpacer 203.21..227.46). PlateArm farthest point 228.41 from my face loops vs CORE's 227.462: CHECK which (GetBox x max −1.23).
+
+## Next session (no SolidWorks needed)
+1. Builder fixes: limb `width_mm` = ext[0] (25.0); thickness not readable from the bbox of a bent limb (set None + reason). String seat: the hook has two R1.5 quarter arcs, centres C(−2.656, 18.669) and C(−3.025, 20.727): a 3 mm channel; report the channel axis and the handoff point's distance from it (≈0.07) instead of the nearest arc. Check the PlateArm farthest-point number.
+2. `docs/cad/CAD_CHANGES_2026-12-01.md`: no CAD change; list findings (midarm Distance1, handles 21.1, Parallel2 vs Coincident18, nut pivot sim error, Parallel14 bushing, empty Ø3 hole, nut/sear corner).
+3. Requests: CORE (add `2026-12-01_asbuilt.json` to drift `KNOWN_SNAPSHOTS` + readers for the pending fields; nut pivot resolution), STR (cam z cause: Parallel2 gap 0.1213), TRIG (nut pivot z 16 not 17; nut/sear corner; bushing Parallel14; materials as assigned), SUP/CAD-03 (Distance1 1.05?, Parallel2→Coincident, HandleMiddle 21.0 or centre mate) — decisions, not edits.
+4. Report `ops/reports/CAD-02.md` with acceptance table; self-audit A–H; pytest; submit.
