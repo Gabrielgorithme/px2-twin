@@ -744,7 +744,8 @@ def record(task: str, commit: str, root: Path = PROJECT_DIR, sims: list[str] | N
         used = {v["task"] for v in files.values() if v["task"]}
         new = {"task": task, "audit_report": report, "commit": commit, "merged_as": merged_as, "credited_by": why}
         rec["audits"] = [a for a in [new] + [a for a in rec.get("audits", []) if a["task"] != task] if a["task"] in used]
-        rec["cad_snapshot"], rec["cad_inputs"] = _cad_record(root, commit, name)
+        # CAD as at the newest covering audit, audits[0] (as seed does)
+        rec["cad_snapshot"], rec["cad_inputs"] = _cad_record(root, rec["audits"][0]["commit"] if rec["audits"] else commit, name)
     return reg
 
 
