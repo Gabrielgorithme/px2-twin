@@ -1,6 +1,6 @@
 {
  "task": "TRIG-16",
- "state": "doing",
+ "state": "auditing",
  "audits": 1,
  "attempts": 0,
  "history": [
@@ -38,12 +38,26 @@
    "to": "doing",
    "by": "TRIG",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T06:03:43+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T06:10:45+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
   }
  ],
  "branch": "task/TRIG-16",
- "by": "TRIG",
- "time": "2026-12-01T05:39:06+01:00",
+ "by": "AUD-W",
+ "time": "2026-12-01T06:10:45+01:00",
  "note": "",
- "commit": "36336b2040a4e3934edb2754d35b5ee10a30596b",
- "auditor": "AUD-M"
+ "commit": "43e7d0d35ffe2562f7e534816639f01a4e4ac39e",
+ "auditor": "AUD-W"
 }
