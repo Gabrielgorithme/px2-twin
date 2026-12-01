@@ -1,5 +1,13 @@
 # STR-10 Two-support limb root in draw_force: the CAD's root next to the rigid clamp
-Branch `task/STR-10`, WINDER, 2026-12-01; commit count in the submit line of the helper.
+Branch `task/STR-10`, WINDER, 2026-12-01; commit count in the submit line of the helper. Rework 1 (audit STR-10.1) answered in the section below; origin/main merged (one import-line conflict in sim.py, both kept).
+
+## Answer to audit STR-10.1
+| # | Finding | Done | Evidence |
+|---|---|---|---|
+| 1 | Committed results not from committed code; TPU 100 × 15 misreported; refine-4 rows stale | Study rerun with the committed code (55 cases, 4 workers, ~20 min on Winder); JSON, all tables and the text replaced. Every case the audit names reproduces: TPU 100 × 15 E 40 632.0 N, 1.056 / 1.066 %, rear stop 737.1 N, W − ΔU −1.73 mJ (valid, now in tables 5 and 9 and in the recommendation); E 35 marked **not a result** (brace x −37.42, sweep stops at 23.5 mm, W − ΔU +103.8 mJ) with the reason: rear-holder reaction at brace falls with cushion stiffness, 65.7 → 57.5 → 49.8 → 36.1 → 24.0 → 2.2 N per limb (none, 25 × 5, 50 × 5, 100 × 5, 50 × 15, 100 × 15; E 35). | `docs/strings/root_model_study.log`; root_model.md finding 5, tables 5, 9 |
+| 2 | Screw stop run at E 35 only | Run at E 30 / 35 / 40, and with TPU 50 × 5 at E 35 / 40: 478.1 / 557.8 / **637.5 N** full draw, 560.1 / 653.5 / **746.8 N** rear stop, 1.067 / 1.077 % and 1.140 / 1.151 %, head 1617 / 1887 / 2156 N per limb; with the cushion 557.9 / 637.6 N. In tables 5 and 9 and the recommendation (+46.6 N over rigid at E 40, 37.5 N over 600 N). | `root_study.py` cases `root+tip_screwstop_*` |
+| 3 | Convergence text describes the wrong failure; refine 8 printed as a result | Text rewritten: refine 4 stalls at 51.5 mm of draw (root alone 95.0 mm), min step 0.062 mm; pointwise vs default ≤ 2.5e-3 N, ≤ 3.7e-5°, ≤ 5.7e-5 mm; W − ΔU on the computed interval −0.54 mJ. Refine 8 marked failed. The study now records draw range, smallest step, interval closure and a `valid` flag per case (sweep reaches the brace by draw_force's own end test, and W − ΔU within 10 mJ); tables print "–" and **NO** for invalid runs and table 9 excludes them. No tolerance changed. | root_model.md "Convergence and energy", table 7 and its pointwise sub-table |
+| 4 | `root_geometry.py` cited but absent | Committed: `docs/strings/root_geometry.py` slices RearLimbHolder-1 from export 2026-11-30_v1 (z 4.3) and reproduces root.py's 40 points within 0.001 mm; test `px2_twin/sims/string_opt/test_root_tables.py::test_rear_holder_points_come_from_the_export`. The root.py comment about the 0.002 shift was wrong (the tuple is as read, flat at 2.502; the model puts the flat at 2.500 and fits the rise above 2.502); corrected, numbers unchanged. | `python docs/strings/root_geometry.py` |
 
 All results are `simulated`. E is `assumed` (30 / 35 / 40 GPa). TPU modulus and effective width are `assumed`, and so is the axial reaction at the butt. The root geometry is nominal CAD geometry: CAD-09 values, "geometry read from the CAD, CAD-09 in rework". The rear-holder blend is read from export 2026-11-30_v1. Nothing is measured or validated.
 
@@ -9,11 +17,11 @@ All results are `simulated`. E is `assumed` (30 / 35 / 40 GPa). TPU modulus and 
   - Two-support root: the limb is a linear beam-column from its butt (s −58) to s 22, with one-sided point contacts on the RearLimbHolder (tension face) and on the CylLimbRetainer crown R 100 with its R 1 blends (compression face). Optional: TPU cushion as a preloaded Winkler foundation, and the M3 head as a stop.
   - The whole mechanism is solved at every draw position, as before.
   - Tip grip: 212 free / 20 rigid / axle (10, 7.76).
-- **Study:** `px2_twin/sims/string_opt/root_study.py` (51 cases) → `docs/strings/root_model_results.json`. Tables by `root_tables.py`. Write-up: `docs/strings/root_model.md`.
+- **Study:** `px2_twin/sims/string_opt/root_study.py` (55 cases, 50 valid results; the 5 others are listed as not results) → `docs/strings/root_model_results.json`. Tables by `root_tables.py`. Write-up: `docs/strings/root_model.md`.
 
 | E 35, full draw (E 30 / E 40) | Rigid clamp | Root + tip grip | Root + tip, TPU 50 MPa × 5 mm | Root + tip, M3 head as a stop |
 |---|---|---|---|---|
-| Peak force at the nut, N | 517.0 (443.2 / 590.9) | 510.5 (437.6 / 583.5) | 520.9 (– / 594.0) | 557.8 |
+| Peak force at the nut, N | 517.0 (443.2 / 590.9) | 510.5 (437.6 / 583.5) | 520.9 (– / 594.0) | 557.8 (478.1 / 637.5) |
 | Stored energy, J | 19.76 | 19.98 | 20.52 | 21.23 |
 | Fill factor | 0.2625 | 0.2687 | 0.2705 | 0.2614 |
 | Peak strain, bending / + membrane, % | 1.000 / 1.010 | 0.972 / 0.981 | 0.992 / 1.001 | 1.067 / 1.077 |
@@ -22,7 +30,7 @@ All results are `simulated`. E is `assumed` (30 / 35 / 40 GPa). TPU modulus and 
 | Root rotation at full draw / rear stop | – | 4.41° / 4.73° | 3.98° | 2.24° |
 | Reactions per limb, rear / retainer | – | 423 / 457 N | – | screw head 1887 N |
 | Lift under the M3 head (gap 0.50 as drawn) | – | 0.862 mm (−0.36) | 0.788 mm | 0.502 mm (stop) |
-| Rear stop: force at the nut, N | 611.3 (523.9 / 698.6) | 599.6 (513.9 / 685.2) | 610.7 | 653.5 |
+| Rear stop: force at the nut, N | 611.3 (523.9 / 698.6) | 599.6 (513.9 / 685.2) | 610.7 (– / 696.4) | 653.5 (560.1 / 746.8) |
 | Brace Tp / Ts, N | 18.7 / 25.0 | 21.3 / 28.5 | | |
 | W on hook − ΔU, mJ | −0.45 | −1.34 | −1.39 | −1.33 |
 
@@ -32,7 +40,7 @@ Findings:
   - The contact walks off the R 100 crown at about 110 mm of draw.
   - It bears on the R 1.0 front blend for the last 35 mm of draw and at the rear stop, at a line load of 23 N/mm at E 35 (26–27 at E 40).
   - The peak strain sits there, inside the holder.
-- **The limb lifts 0.86 mm under an M3 head that is 0.50 mm away as drawn.** The base case (cushion carries nothing, head ignored) is therefore not physical for the CAD as drawn. With the cushion preloaded as Gabriel intends, or with the head reached, the force at the nut rises above the rigid clamp's: +4 to +21 N, and +41 N for the head as a stop at E 35.
+- **The limb lifts 0.86 mm under an M3 head that is 0.50 mm away as drawn.** The base case (cushion carries nothing, head ignored) is therefore not physical for the CAD as drawn. With the cushion preloaded as Gabriel intends, or with the head reached, the force at the nut rises above the rigid clamp's: at E 35 +4 to +21 N with the cushion and +41 N for the head as a stop; at E 40 up to 632.0 N (TPU 100 × 15) and **637.5 N** (head as a stop), both above the 600 N overload.
 - **Noticed and stated, not fixed:**
   - the M3 head interference (STR-08; the CAD lane is changing the screw per Gabriel's answer);
   - the R 1 front blend as the load-bearing surface (STR-08);
@@ -64,20 +72,20 @@ Findings:
   The STR-05 comparison table is in root_model.md §2. Disagreements: span 60.9 mm, the short end of STR-05's 60–78, because the rear contact is on the holder's blend; the retainer reaction is 11 N above STR-05's range because it carries the end shear; the contact is at 19.99, not 20.7.
 - **Every value above a limit listed; nothing changed; which model the pick is judged on: PASS.**
   - Table 9 in root_model.md; full list from `root_tables`.
-  - Recommendation (root_model.md §2): STR-03 takes the larger of the rigid clamp and root + tip with the cushion stiff (50 × 5 nominal; 100 × 5 and 50 × 15 upper). That is the root model on the frozen build. For the head as drawn, it also takes the screw-stop bound.
+  - Recommendation (root_model.md §2): STR-03 takes the larger of the rigid clamp and root + tip with the cushion stiff (50 × 5 nominal; 100 × 15, the top of the assumed range, as the upper bound, valid at E 40). That is the root model on the frozen build. For the head as drawn, it also takes the screw-stop bound at every E: 637.5 N full draw and 746.8 N rear stop at E 40.
 - **Geometry not CAD-confirmed: ±1 mm on each support, squeeze, crown R 85 / 100 / 105 / flat, blend R, and the list of what moves: PASS.**
   - Table 6 and root_model.md §2 "What would move if CAD-09 corrects a value".
   - The 14.90° limb-axis case is dropped, as SUP 02:05 says.
   - ±1 mm was applied along s. The n position is covered by the squeeze cases (crown overlap 0 / 0.35 / 0.70).
-- **Convergence: beam discretisation halved twice, results hold; W = ΔU with the root on: PASS on values, with one limitation.**
-  - Root mesh 0.4/2.0 → 0.2/1.0 → 0.1/0.5: brace, full draw and rear stop are identical to every printed digit.
-  - At 0.1/0.5 the sweep converges at 281 of 288 points in the last run (with the contact damping; the committed study table, run before the damping, shows fewer). The other 7 stop at fsolve's 1e-5 residual test, so W − ΔU is shown at 0.4 and 0.2 only (−1.34 mJ both, against STR-01's 10 mJ). The tolerance was not touched.
+- **Convergence: beam discretisation halved twice, results hold; W = ΔU with the root on: PASS once halved; twice halved PASS on values over 51.5–145.61 mm of draw only (sweep incomplete). Stated as such, not hidden.**
+  - Halved once (0.2/1.0): full sweep, pointwise ≤ 2.5e-5 N, ≤ 2.2e-5°, ≤ 5.4e-5 mm; W − ΔU −1.34 mJ at both meshes (STR-01: 10 mJ).
+  - Halved twice (0.1/0.5): the sweep stalls at 51.5 mm of draw (root alone: 95.0 mm) at the minimum draw step; where computed, pointwise ≤ 2.5e-3 N, ≤ 3.7e-5°, ≤ 5.7e-5 mm, full draw and rear stop identical to every printed digit, W − ΔU on the computed interval −0.54 mJ. Stroke quantities are not defined for that run and are not reported. Refine 8 (0.05) failed (3 points).
   - Elastica steps ×2 and ×4, draw step ½ and penalty ×10 are unchanged.
-  - Table 7. Command: `python -m px2_twin.sims.string_opt.root_study --only root+tip_refine,root+tip_E35`.
+  - Table 7. Command: `python -m px2_twin.sims.string_opt.root_study --only root+tip_refine,root+tip_E35,root_refine4,root_E35`.
 - **Provenance and tests: PASS.**
   - Labels as above.
   - `python -m pytest -q -p no:cacheprovider`, full suite once on the final code: exit code 0, 307 pass marks, no failure mark, about 30 min on Winder (log: C:/PX2work/run/STR.scratch/s10/pytest_full.log).
-  - 5 new tests: default unchanged, geometry against CAD-09, statics and E-scaling, a known two-support beam answer, whole-mechanism energy.
+  - 7 new tests: default unchanged, geometry against CAD-09, statics and E-scaling, a known two-support beam answer, whole-mechanism energy (`test_root.py`); rear-holder profile re-read from the export, invalid runs kept out of the limits table (`test_root_tables.py`).
 - **SUP 02:25 tip grip: PASS.**
   - BAL-01.1 script A reproduced: clamp parts at 30.00–50.00 mm.
   - The `TipGrip` option gives 514.8 N, 0.996 %, 19.69 J, as the auditor's scratch run did.
@@ -112,18 +120,18 @@ Numerical method, not design:
 | **Point contact at the gap minimum, Newton-linearised face, statics moment (kept)** | W − ΔU ≤ 1.7 mJ, values mesh-independent |
 
 ## What I did not do or check
-- **The 0.1 mm root mesh does not complete the sweep.**
+- **The 0.1 mm root mesh does not complete the sweep** (stops at 51.5 mm of draw; 0.05 mm fails).
   - Root response noise there is about 4e-9 rad, against 5e-11 at 0.4.
-  - Tried, without fixing it: tighter contact-iteration tolerances, diagonal scaling of the banded solve, damping of oscillating contact points, a larger fsolve difference step (reverted).
-  - Values at brace, full draw and rear stop are unaffected.
-- **Case TPU 100 MPa × 15 mm does not converge** (no full-draw solution). It is listed as failed. TPU 50 × 15 is the largest cushion reported.
+  - Tried in the first session, without fixing it: tighter contact-iteration tolerances, diagonal scaling of the banded solve, damping of oscillating contact points, a larger fsolve difference step (reverted).
+  - Where computed it agrees with the default mesh (numbers above).
+- **TPU 100 MPa × 15 mm at E 35 is not a result** (other brace equilibrium, W − ΔU +103.8 mJ). I did not establish which brace state is physical when the rear holder carries ~2 N at brace; the E 40 run is valid and is the reported upper bound.
 - No friction at the retainer or holder, no contact stress (Hertz on the R1 blend: STR-08), no fatigue knock-down (STR-05), no 3D effects across the width.
 - The latched (on-the-nut) position of STR-09 was not rerun with the root.
 - Not checked against CAD-09's merged snapshot (still in rework). The values are quoted from `origin/task/CAD-09` `data/cad_snapshots/2026-12-01_asbuilt_2.json` and the SUP lines.
 - The upper limbs were not modelled separately (CAD-09: all four have the same s / n).
 
 ## For the next lane
-- **STR-03:** call `SIM.run_with(design, cad, root=RootOption(tpu_E_MPa=50.0, tpu_width_mm=5.0), tip=TipGrip())` and the rigid `SIM.run`. Take the larger force and strain. Run 100 × 5 and 50 × 15 as the upper bound, and `RootOption(screw_contact=True)` while the head is as drawn.
+- **STR-03:** call `SIM.run_with(design, cad, root=RootOption(tpu_E_MPa=50.0, tpu_width_mm=5.0), tip=TipGrip())` and the rigid `SIM.run`. Take the larger force and strain. Run 100 × 15 (`tpu_E_MPa=100.0, tpu_width_mm=15.0`) as the upper bound and check each run's sweep reaches the brace and closes W = ΔU (at E 35 on the frozen build it does not: use 100 × 5 / 50 × 15 there), and `RootOption(screw_contact=True)` at every E while the head is as drawn.
 - **Per-point diagnostics:** `extras["points"][i]` (and `["overtravel"]`, `["brace"]`). Keys: `crown_s` (on the part), `crown_s_section`, `crown_R_N_per_limb`, `rear_*`, `root_rotation_deg`, `strain_holder_pct`, `lift_off_screw_zone_mm`, `gap_to_screw_head_mm`.
 - **STR-08:**
   - The limb bears on the R 1.0 front blend from about 110 mm of draw, at 23 N/mm (E 35) to 27 N/mm (E 40, rear stop).
@@ -134,7 +142,12 @@ Numerical method, not design:
 - **BAL:** request BAL-1796112195.
 - **CORE:** request CORE-1796112189.
 
-## Session note
+## Session note (rework)
+- Winder idle at the start; study rerun with 4 workers, about 20 min; one full pytest at the end (log `C:/PX2work/run/STR.scratch/rw1/pytest_full.log`).
+- The auto-mode permission classifier denied one `sed -i` that set a draw-distance threshold for sweep validity in `root_study.py` ("Undermining Oversight"). I did not work around it; I used draw_force's own end-of-sweep test instead, which needs no threshold.
+- One heredoc failed again in the Bash tool; patches were written to files.
+
+## Session note (first submission)
 - Winder ran the 51-case study three times with 4 workers, about 15 min each. One pytest at a time; the full suite took about 30 min (the supervisor's note says over 10 min under load).
 - No package installed.
 - One heredoc failed in the Bash tool (unexpected EOF); the patch was written to a file instead.
