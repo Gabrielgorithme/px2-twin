@@ -1,0 +1,47 @@
+{
+ "task": "BAL-03",
+ "state": "doing",
+ "audits": 0,
+ "attempts": 2,
+ "history": [
+  {
+   "t": "2026-12-01T13:01:48+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:20:58+01:00",
+   "from": "doing",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:21:11+01:00",
+   "from": "doing",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:43:20+01:00",
+   "from": "doing",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:43:30+01:00",
+   "from": "doing",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
+  }
+ ],
+ "branch": "task/BAL-03",
+ "by": "BAL",
+ "time": "2026-12-01T13:43:30+01:00",
+ "note": ""
+}

@@ -1,0 +1,118 @@
+{
+"A. Arm-1/PlateMidarmV2-2|A. Slider-1/SliderBody_MidPlateV2-1|dy0.0": {
+"vol": 41.8685,
+"boxes": [
+[
+-134.275,
+3.5,
+-0.0,
+-106.615,
+6.0,
+2.107
+]
+]
+},
+"A. Arm-1/PlateMidarmV2-2|A. Slider-1/SliderBody_MidPlateV2-1|dy-0.5": {
+"vol": 26.391,
+"boxes": [
+[
+-132.717,
+3.5,
+-0.0,
+-106.985,
+5.5,
+1.931
+]
+]
+},
+"A. Arm-1/PlateMidarmV2-2|A. Slider-1/MirrorSliderBody_MidPlateV2-2|dy0.0": {
+"vol": 0,
+"boxes": []
+},
+"A. Arm-1/PlateMidarmV2-2|A. Slider-1/MirrorSliderBody_MidPlateV2-2|dy-0.5": {
+"vol": 0,
+"boxes": []
+},
+"A. Arm-1/PlateMidarmV2-2|A. Slider-1/SliderBody_OutPlateV2-1|dy0.0": {
+"vol": 0,
+"boxes": []
+},
+"A. Arm-1/PlateMidarmV2-2|A. Slider-1/SliderBody_OutPlateV2-1|dy-0.5": {
+"vol": 0,
+"boxes": []
+},
+"A. Arm-1/PlateMidarmV2-2|A. Slider-1/MirrorSliderBody_OutPlateV2-2|dy0.0": {
+"vol": 0,
+"boxes": []
+},
+"A. Arm-1/PlateMidarmV2-2|A. Slider-1/MirrorSliderBody_OutPlateV2-2|dy-0.5": {
+"vol": 0,
+"boxes": []
+},
+"A. Arm-1/PlateMidarmV2_M-1|A. Slider-1/SliderBody_MidPlateV2-1|dy0.0": {
+"vol": 0,
+"boxes": []
+},
+"A. Arm-1/PlateMidarmV2_M-1|A. Slider-1/SliderBody_MidPlateV2-1|dy-0.5": {
+"vol": 0,
+"boxes": []
+},
+"A. Arm-1/PlateMidarmV2_M-1|A. Slider-1/MirrorSliderBody_MidPlateV2-2|dy0.0": {
+"vol": 8.6528,
+"boxes": [
+[
+-109.51,
+-4.15,
+-0.0,
+-107.625,
+-3.5,
+0.772
+],
+[
+-130.162,
+-5.0,
+-0.0,
+-113.701,
+-3.5,
+1.642
+]
+]
+},
+"A. Arm-1/PlateMidarmV2_M-1|A. Slider-1/MirrorSliderBody_MidPlateV2-2|dy-0.5": {
+"vol": 17.4432,
+"boxes": [
+[
+-109.863,
+-4.65,
+-0.0,
+-106.985,
+-3.5,
+1.189
+],
+[
+-132.717,
+-5.5,
+-0.0,
+-113.215,
+-3.5,
+1.931
+]
+]
+},
+"A. Arm-1/PlateMidarmV2_M-1|A. Slider-1/SliderBody_OutPlateV2-1|dy0.0": {
+"vol": 0,
+"boxes": []
+},
+"A. Arm-1/PlateMidarmV2_M-1|A. Slider-1/SliderBody_OutPlateV2-1|dy-0.5": {
+"vol": 0,
+"boxes": []
+},
+"A. Arm-1/PlateMidarmV2_M-1|A. Slider-1/MirrorSliderBody_OutPlateV2-2|dy0.0": {
+"vol": 0,
+"boxes": []
+},
+"A. Arm-1/PlateMidarmV2_M-1|A. Slider-1/MirrorSliderBody_OutPlateV2-2|dy-0.5": {
+"vol": 0,
+"boxes": []
+}
+}
