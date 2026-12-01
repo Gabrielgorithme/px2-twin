@@ -1,7 +1,7 @@
 {
  "task": "CORE-19",
  "state": "doing",
- "audits": 0,
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -10,10 +10,47 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T09:11:21+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T09:13:33+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T09:41:58+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M2",
+   "note": "audit #1 pass"
+  },
+  {
+   "t": "2026-12-01T09:58:28+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "tests fail on main after merge:\nbute__(\"exception\")\n>       raise exc_type(*exc_args)\nE       ModuleNotFoundError: No module named 'networkx'\n\nC:\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\trimesh\\exceptions.py:35: ModuleNotFoundError\n============================== warnings summary =============="
+  },
+  {
+   "t": "2026-12-01T09:59:14+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
   }
  ],
  "branch": "task/CORE-19",
  "by": "CORE",
- "time": "2026-12-01T08:09:30+01:00",
- "note": ""
+ "time": "2026-12-01T09:59:14+01:00",
+ "note": "",
+ "commit": "4bb9e06b7126254d015655d3f20ab83a43093a51",
+ "auditor": "AUD-M2"
 }
