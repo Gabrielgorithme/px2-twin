@@ -1,50 +1,63 @@
 # BAL-08 Bolt design at 154, 250 and ~400 gr, nock for the 3 mm groove
-Branch `task/BAL-08`, 8 commits on e99c1ba (the report commit last), 2026-12-01, WINDER, lane BAL, one session.
+Branch `task/BAL-08`, rework after audit BAL-08.1. the first submission's 8 commits (base e99c1ba), a merge of origin/main (9b90993), 2 rework commits (818e317, b87d07b) and this report, 2026-12-01, WINDER, lane BAL. Second session.
+
+## Answers to audit BAL-08.1
+
+| # | finding | answer | where |
+|---|---|---|---|
+| F1 | The string's z at the nock was taken at the latch only; over the guide the walls lift it 0.61 to 0.82 above the Ø5 axis | **Fixed.** New `GuideClearance` / `string_z_at_nock` in `design.py` find the lowest cord-centre z that clears the BoltGuide mesh along the wrap and the first 30 mm of the string, at 300 stations from the latch to brace (14 fine stations in the first 10 mm). Results reproduce the auditor's: lift-off at 0.99 mm of travel, crosses the Ø5 axis at 1.49 mm, **+0.62 at 4 mm, +0.82 to +0.83 from 7.5 mm to brace** (auditor: 0.61, 0.82). `bolt_string_on_tang` now runs latch to brace: margin **0.97** (auditor 0.97 to 0.98; 1.23 at the latch alone and with the walls cut). Both phases and the walls-cut case are given per OD (doc §3, study §6 and §7). The Ø5 reason is restated as the peak pitching moment, force × offset: **Ø5 299 N·mm** at the snap (524 N × 0.57), 107 over the guide; Ø6 561; Ø7 823. Ø5 stays, on the new reason (decision logged). Tang stress now uses the 0.83 offset: 135 MPa nominal at 600 N (auditor 134). `bolts_v1.json` shaft.source, finding 3 and doc §3 are corrected. | `sim.py` (stations, phases, check), `design.py`, doc §3 and §6.3, study §6 and §7; correction SUP-1796141757 |
+| F2 | The BoltSpring was read at its lead-in lip | **Fixed.** `read_spring` now takes the lowest point of each x-section, every 0.25 mm from the nock to the front end. **Hump at z 28.20, x −174.13; gap 0.68** to the Ø5 tang (auditor 0.685); full Ø5 section 0.18; Ø7 4-tall tang −0.32; **Ø7 shaft −1.82**. The "drawn for Ø7" reading and the "bend 3 mm down" remedy are withdrawn. The check value, finding 1, doc §1 and §6 and the per-OD column are corrected. Added: O2, the string passes **0.35 mm** under the hump as the nock goes by (walls as drawn; 1.31 walls cut). With the walls as drawn there is no spring height that holds a Ø5 tang and clears the string; with the walls cut the window is 0.63 mm (doc §6.1 table). | `design.py read_spring`, `sim.py`, doc §6.1; correction SUP-1796141757 (CAD-1796133400 is closed into BAL-05, whose line quotes 2.66 and "0.16 clear") |
+| F3 | "The trough locates the bolt" is false: 1.068 mm radial play | **Fixed.** The fit text now states it is for a level bolt, gives the radial play **1.068 mm**, and gives the roll angle at which the tang meets a groove wall: **13.5° / 10.8° / 5.4°** (nominal / bands / bands + position). The side load past that is about 0.06 N (B400 at 13.5°). New fields `lateral_play_mm`, `cant_groove_contact_deg`. The check `bolt_nock_fits_groove` is unchanged. | doc §2, `NockDesign.fit` |
+| F4 | The joules are on a 1.00 %-strain build, over Gabriel's 0.77 % cap, with no caveat | **Fixed.** The strain, **1.000 % bending / 1.009 % with membrane**, is now in the energy basis string, in `E_shot_strain_pct`, in a plugin note and in doc §0. The 11 J sentence is qualified. Rough figures at 0.77 %, labelled `assumed` and multiplied by the simulated efficiencies: this limb scaled by ε² gives 11.60 J stored, **9.81 / 10.77 / 11.19 J** at the bolt, under 11 J for B154 and B250. The interview's 25 mm (15 to 18 J) and 30 mm (18 to 21 J) figures give 12.7 to 20.3 J. | doc §0, study §3 |
+| O1 | Guide rear end is a square step | Recorded in doc §6.2, and sent to SUP for the walls question (SUP-1796141771). No CAD change from this lane. | |
+| O2 | String under the spring hump | Computed in the plugin (`spring_string_clearance_mm`), finding 4, doc §6.1 | |
+| O3 | The frozen-preset energy gate switches silently | The gate is kept as it was. When the frozen preset's own energy has moved, the basis string now starts with "WARNING" and a note says the STR-11 energy was not applied | `sim.py` |
+| O4 | Flight | Unchanged, out of scope | |
 
 ## Result
 
-New plugin `bolt` (`px2_twin/sims/bolt/`: `bolts_v1.json` design data, `design.py`, `sim.py`, `schema.py`, `study.py`, `test_sim.py`; requires draw_force, latch_contact, shot_energy). New docs: `docs/ballistics/bolt.md`, the study tables `bolt_study_frozen_2026_11_29.txt`, and a cross-check on BAL-03's submitted model (`bolt_bal03_crosscheck.py` / `.txt`).
-
-**The three bolts.** One drawing in three materials: a Ø5 solid rod, a flat-tang nock milled on it, a 10 mm cone point. Each length is set to its mass. Launch from BAL-02's energy balance as merged, on STR-11's build-string energy **19.567 J** (E 35, EA 300 kN, ζ 0.05):
+The plugin `bolt` (`px2_twin/sims/bolt/`) and `docs/ballistics/bolt.md` are as in the first submission, plus the above. The three bolts, their launch rows and the nock geometry are unchanged. Launch is from BAL-02's energy balance as merged, on STR-11's build-string energy **19.567 J at 1.00 % strain** (E 35, EA 300 kN, ζ 0.05):
 
 | | B154 7075-T6 | B250 Ti-6Al-4V | B400 carbon steel |
 |---|---|---|---|
 | length / mass (assumed) | 196.5 mm, 9.979 g = 154.0 gr | 201.9 mm, 16.202 g = 250.0 gr | 183.8 mm, 25.920 g = 400.0 gr |
 | bolt speed (simulated) | 57.57 m/s (188.9 fps) | 47.35 m/s (155.3 fps) | 38.16 m/s (125.2 fps) |
-| energy at the bolt (simulated) | 16.54 J | 18.16 J | 18.88 J |
+| energy at the bolt (simulated, 1.00 % build) | 16.54 J | 18.16 J | 18.88 J |
 | efficiency (simulated; EA 150–600 kN) | 0.845 (0.808–0.902) | 0.928 (0.876–0.952) | 0.965 (0.944–0.974) |
+| at 0.77 %, this limb scaled by ε² (11.60 J stored, assumed) | 9.81 J | 10.77 J | 11.19 J |
 | left in bow at exit / string peak per half | 2.86 J / 1151 N | 1.30 J / 707 N | 0.61 J / 425 N |
 | 65 % placeholder (assumed) | 12.72 J, 50.5 m/s | 12.72 J, 39.6 m/s | 12.72 J, 31.3 m/s |
 | BAL-03 at this nock (not merged; scratch run of its submitted code) | 58.38 m/s, 17.01 J, 0.869 | 47.43, 18.22, 0.931 | 38.04, 18.76, 0.959 |
 | peak force on the bolt (same run) | 298 N | 400 N | 524 N |
 
-Reading, as advice: **B250**. It recovers 1.62 of the 2.34 J between B154 and B400, and cuts the string peak by 39 %. Gabriel picks.
+Reading, as advice: **B250**. Gabriel picks.
 
-**The nock.** A flat tang, **2.5 thick × 4.0 tall × 18 long**, with a **full-round end R 1.25 in plan**, centred on **y 0.000**. At the latch its rear apex is at x −181.635, on the string, with its z band 23.50 to 27.50.
+**Nock.** A flat tang, 2.5 × 4.0 × 18, with a full-round R 1.25 end, on y 0.000. Rear apex at x −181.635 at the latch.
+- **Fit.** Clearance 0.25 / 0.20 / 0.10 per side for a level bolt. The bolt has 1.068 radial play in the trough; the groove takes the tang past 13.5° / 10.8° / 5.4° of roll.
+- **Floor.** 0.28 mm.
+- **String on the tang, latch to brace.** Margin 0.97 mm.
 
-- **Fit in the 3.00 groove.** A clearance (sliding) fit: **0.25 per side nominal**, 0.20 at ±0.05 machining bands, 0.10 with the bolt axis 0.10 off centre. The BoltGuide trough locates the bolt; the groove does not.
-- **Floor.** The tang bottom clears the groove floor by 0.28 mm.
-- **Kink for the string models.** The round end bends the string as draw_force's sharp kink at **y 0.585**, not 1.25. It leaves 2.245 mm of slack per half at release, against 1.823 for a square end. BAL-03's model prices that difference at +0.007 / −0.008 / −0.039 J (154 / 250 / 400 gr); in return the cord's bend radius is 1.25 instead of 0.2.
-- **Length.** 18, not the CAD log's 12. With 12 the string crosses the shaft end on `cad_baseline` (−0.24 mm) and on the CAD's drawn pose (−0.09). With 18 it clears every preset by at least 0.32, and the build by 2.92.
+**Checks on frozen:** 5 PASS, 2 WARN (`bolt_spring_reaches_bolt` 0.68; `bolt_string_clears_guide`), no FAIL. **On all 7 presets** through `TwinEngine` (the auditor's `all_presets.py`, rerun on b87d07b): the same 5 PASS / 2 WARN on each.
+- `bolt_string_on_tang` margin: 0.97 on six presets, 0.80 on `trigger_v3_candidate` (latch-limited there).
+- Spring gap 0.676 to 0.679.
+- Launch rows unchanged from the first submission.
 
-**Noticed and reported** (outside this lane; requests filed):
+**Noticed and reported** (findings in the plugin and doc §6):
 
-1. **The BoltSpring does not reach the bolt.** Its nose is at z 30.20; the tang top under it is 27.54, a gap of 2.66 mm. The spring height matches a Ø7 bolt (CAD-1796133400).
-2. **The string rides on the BoltGuide walls.** The wall tops are 0.98 to 1.88 mm above the string's underside over the whole power stroke, a friction and wear interface that no model carries (CAD-1796133406).
-3. **The string pushes 0.11 to 0.57 mm below the bolt axis.** That gives a nose-up moment, for BAL-05.
-4. **The nock width now has two sources.** They are `bolts_v1.json` and the DesignSpec field the drift row and BAL-03 read (CORE-1796134722).
-
-Plugin checks on all 7 presets: 5 PASS (fit, floor, string on tang, string clears shaft, masses) and 2 WARN (findings 1 and 2), no FAIL.
+1. **The BoltSpring hump is 0.68 mm above the Ø5 tang.** The string passes 0.35 mm under it. With the walls as drawn, no spring height both holds a Ø5 tang and clears the string.
+2. **The string rides on the BoltGuide walls** from 0.99 mm of travel to brace. The guide's rear end is a square step.
+3. **Where the string bears on the nock changes sign.** It is 0.11 to 0.57 below the axis at the latch, then up to 0.83 above from 1.5 mm (walls as drawn). With the walls cut it is below throughout.
+4. **Cutting the walls (CAD-1796133406) resolves 1, 2 and 3 together.** Sent to SUP as one item for Gabriel (SUP-1796141771).
 
 ## Acceptance
 
 | # | line | verdict | number | command |
 |---|---|---|---|---|
-| 1 | Gabriel: 154, 250, ~400 gr side by side; he picks; 65 % stays an assumed placeholder | PASS | Table above and doc §0. The 65 % appears only as a labelled `assumed` row. NORTH_STAR is not edited. | `python -m px2_twin.sims.bolt.study frozen_2026_11_29 out.txt` §3 |
-| 2 | nock width designed as part of the bolt for the NutV2 3 mm groove, fit stated | PASS | 2.5 in 3.0: clearance fit, 0.25 / 0.20 / 0.10 per side (nominal / bands / plus position); floor 0.28 | `pytest px2_twin/sims/bolt/test_sim.py -k plugin_frozen`; check `bolt_nock_fits_groove` |
-| 3 | per mass: speed, energy at the bolt and efficiency from the energy balance (and BAL-03 when merged), labelled; one table | PASS | Table above. Each row's `method` is closure. BAL-03 is not merged: its submitted numbers, and a scratch run of its submitted code at this nock, are on the table, labelled not merged and not audited. The rows equal `shot_energy.launch` called directly. | `-k launch_rows_are_shot_energy_unchanged`; `docs/ballistics/bolt_bal03_crosscheck.txt` |
-| 4 | no threshold or test edited; full suite green | PASS: 430 passed, 0 failed, exit 0 | `git diff origin/main --stat` touches only new files under `px2_twin/sims/bolt/` and `docs/ballistics/`, plus this report. No existing test, threshold or check changed. | `python -m pytest -q` |
-| 5 | SUP 11:10: nock width and its y designed, labelled assumed, with the 3 mm groove and the string seat (STR-15) as constraints; Gabriel can override | PASS, with a note | Width 2.5, centre y 0.000, kink y 0.585 equivalent (1.25 square), all `assumed`, in `bolts_v1.json` (a data edit overrides; it also changes the engine cache key, test `test_editing_the_bolt_file_changes_the_cache_key`). Constraints used: the 3.0 groove and its floor (CAD); the string where the nut holds it at the latch, x −183.135, z 24.928 (latch_contact), with the bearing line at −181.635 (STR-11) and the CAD sketch z 25.389. **Note:** STR-15 is not started. Its "string seat" C(−2.656, 18.669) (CAD-11) is the carriage hook seat, which sets the string at the rear stop, not on the nut. The nock's rear face is computed from the preset's latched x at run time, so if STR-15 or TRIG-14 move it, the nock follows. | study §1, §2 |
+| 1 | Gabriel: 154, 250, ~400 gr side by side; he picks; 65 % stays an assumed placeholder | PASS | Table above and doc §0. The 65 % appears only as a labelled `assumed` row. The strain of the energy case is now stated. | `python -m px2_twin.sims.bolt.study frozen_2026_11_29 out.txt` §3 |
+| 2 | nock width designed as part of the bolt for the NutV2 3 mm groove, fit stated | PASS | 2.5 in 3.0: clearance 0.25 / 0.20 / 0.10 per side, level bolt. Lateral play 1.068; groove contact at 13.5 / 10.8 / 5.4° of roll. Floor 0.28. | `pytest px2_twin/sims/bolt/test_sim.py -k plugin_frozen`; study §2 |
+| 3 | per mass: speed, energy at the bolt and efficiency from the energy balance (and BAL-03 when merged), labelled; one table | PASS | Table above, unchanged rows (`-k launch_rows_are_shot_energy_unchanged`). BAL-03 is not merged; its figures are labelled. | `docs/ballistics/bolt_bal03_crosscheck.txt` |
+| 4 | no threshold or test edited; full suite green | PASS | No threshold or check limit changed. In my own package's tests (new on this branch, unmerged), the assertions on the wrong spring read (`nose_bottom_z > 30`, gap > 2.0, 3 findings) are replaced by the corrected values (hump 28.21 ± 0.05, gap 0.6 to 0.8, 4 findings). New assertions were added for F1, F3 and F4, and one new mutation (a 2 mm tall tang fails `bolt_string_on_tang` only over the stroke). `bolt_string_on_tang` was widened from the latch to the whole stroke, which makes it stricter. | `git diff b694469 -- px2_twin/sims/bolt/test_sim.py` |
+| 5 | SUP 11:10: nock width and its y designed, labelled assumed, with the 3 mm groove and the string seat (STR-15) as constraints | PASS, with a note | As in the first submission: width 2.5, y 0.000, kink 0.585 equivalent, all `assumed`, in `bolts_v1.json`. STR-15 is not started; the nock's rear face follows the preset's latched x at run time. | study §1, §2 |
 
 ## Assumptions
 
@@ -52,59 +65,52 @@ Plugin checks on all 7 presets: 5 PASS (fit, floor, string on tang, string clear
 |---|---|---|---|
 | bolt geometry: Ø5 shaft, tang 2.5 × 4 × 18, R 1.25 end, 0.2 edge breaks, 10 mm cone, lengths | `bolts_v1.json` | assumed | BAL-08 design; tang thickness from CAD_CHANGES §10 |
 | densities / E / yield | 7075 2.81 / 71.7 / 503; Ti-6Al-4V 4.43 / 113.8 / 880; carbon steel 7.85 / 205 / 350 | assumed | handbook |
-| machining bands | groove ±0.05, tang ±0.05, bolt axis to groove ±0.10 | assumed | Genmitsu feature tolerance (AUDIT_STANDARD E) |
-| string Ø3, string z at the latch | 24.928 (latch_contact) to 25.389 (CAD sketch) | simulated / CAD | latch_contact; snapshot |
-| energy for the shot | 19.567 J above brace, E 35, applied on the frozen preset's draw_force path via `launch(e_shot_j=...)` (as BAL-02's energy cases; the balance is path-independent) | simulated, E assumed | STR-11 metrics `E_sweep.35.cad_today.nut_asbuilt.positions.latched` |
-| masses of the bow, EA 300 kN (150–600), ζ 0.05, limb E 35 | as BAL-02 | assumed | BAL-01, BAL-02 |
+| machining bands | groove ±0.05, tang ±0.05, trough centre to groove ±0.10 | assumed | Genmitsu feature tolerance (AUDIT_STANDARD E) |
+| string z at the latch / after release | 24.928 (latch_contact) to 25.389 (CAD string plane); 25.389 once released, unless the guide lifts it | simulated / CAD | latch_contact; snapshot |
+| string z over the guide | lowest cord-centre z clearing the BoltGuide display mesh; cord straight across the nock | CAD read + geometry | `GuideClearance` |
+| BoltSpring | underside of the hidden part as exported (free shape, intent unknown) | CAD read | export 2026-11-30_v1 |
+| energy for the shot | 19.567 J above brace at 1.000 % strain, E 35 | simulated, E assumed | STR-11 metrics |
+| energies at 0.77 % | ε² scaling of this limb; interview figures 15–18 / 18–21 J | assumed, not simulated | doc §0 |
+| masses of the bow, EA 300 kN (150–600), ζ 0.05 | as BAL-02 | assumed | BAL-01, BAL-02 |
 | design load on the bolt | 600 N (nut overload) | assumed | North Star §4 |
-| buckling and tang stress | hand formulas (Euler; 18.6 EI/L² for a load falling to zero; Kt 1.5–2 at the tang root) | assumed | handbook; shown as numbers, not checks |
-| BAL-03 figures | at this nock and masses | simulated, not merged, not audited | scratch worktree of `task/BAL-03` (2c23975). BAL-03 went to rework during this session (audit BAL-03.1). Its F1 (the engine's start energy) and F2 (axle and cable loads without cam inertia) do not touch what is used here: the cross-check starts from 19.567 J, and only bolt speed, energy and the force on the bolt are taken |
+| moment forces | 524 N peak at the snap, 129 N mean over the stroke | simulated, not merged | BAL-03 scratch run |
+| hand formulas | Euler, tang stress with Kt 1.5–2 | assumed | handbook; numbers, not checks |
 
 ## Alternatives considered
 
-Full tables in doc §2, §3 and study §5 to §7.
-
 | question | options (key numbers) | pick |
 |---|---|---|
-| tang width | 2.0: 0.35 worst-case clearance, bend R 1.00 · **2.5: 0.10, R 1.25** · 2.8: −0.05 worst case, floor −0.01 | 2.5 |
-| end shape | square 0.2 break: slack 1.823, bend R 0.2 · R 0.5: 1.944, R 0.5 · **full round: 2.245, R 1.25**; BAL-03 run: ≤ 0.04 J between them | full round |
-| tang length | 12: −0.24 on cad_baseline, −0.09 on the CAD pose · 15: 0.04 / 0.23 · **18: 0.32 / 0.55** · 20: 0.50 / 0.77 | 18 |
-| shaft OD | 4: tang in the floor, Euler 274 N · **5: string 0.11–0.57 below axis** · 6: 0.61–1.07 · 7: 1.11–1.57, fails the CAD pose | 5 |
-| material per mass | 154: **7075 rod** / carbon tube + steel point (FOC 26 %, bonded) · 250: **Ti rod** / 7075 + 63 mm steel nose · 400: **steel rod** / brass (Euler 1247 against 2258 N) | as bold |
+| shaft OD (re-argued, F1) | largest pitching moment, snap / over the guide: 4: tang in the floor, Euler 274 N · **5: 299 / 107 N·mm** · 6: 561 / 43 · 7: 823 / 23, and 1.82 mm into the spring, −0.44 on the CAD pose | 5 |
+| BoltSpring vs string (O2) | walls drawn: no window for the Ø5 tang (27.52 < string top 27.85); Ø6 or a full Ø5 section gives 0.17, Ø7 0.67 · **walls cut: 0.63 for the Ø5 tang** | walls cut (proposal via SUP; not this lane's part) |
+| tang width / end / length | unchanged from the first submission (doc §2) | 2.5, full round, 18 |
+| material per mass | unchanged (doc §3) | 7075 / Ti / steel rods |
 
 ## What I did not do or check
 
-- **No dynamic bolt model here.** The peak force on the bolt (298 / 400 / 524 N) comes from BAL-03's submitted code, which is not merged. Bolt flex, buckling and stability are BAL-05's; the hand formulas are not checks.
-- **Flight.** No fletching and no flight stability. The solid rods balance at the middle (FOC +0.5 %).
-- **String path.** The string-to-shaft clearance uses draw_force's cam tangent points on its default kink. The string during the slack phase after release is not straight and is not checked.
-- **Nut rotation.** Checked by direction only, not by swept volume: it turns top forward and the floor drops away.
-- **Roll of the flat tang in the groove.** About 7° allowed; set by hand when loading.
-- **Friction of the string on the BoltGuide.** Not computed: finding 2, BAL-05.
-- **E 30 / 40 and other strings.** Not rerun for the bolts; doc §4 cites BAL-02.
-- **Viewer.** No viewer panel for the bolt. The viewer was not opened.
-- **Checked against current main.** `origin/main` moved 77 commits during the session (latch_contact changed, TRIG-11). The plugin, copied onto a scratch worktree of `origin/main` 53f6ffc and run through the engine on the frozen preset, gives identical results: x_r −181.635, kink 0.5852, clearance 2.919, 57.568 / 47.346 / 38.163 m/s, the same 5 PASS and 2 WARN. The branch was not merged with main; all its files are new.
-- **Scratch left in place.** Detached worktrees of `task/BAL-03` and `origin/main` remain at `C:\PX2work\run\BAL.scratch\BAL-08\bal03` and `\mainck` (scratch, not committed); they were not deleted, per the no-delete rule.
+- **No dynamic bolt model.** Pitch under the two-phase moment, whether the bolt lifts, and how fast the string climbs onto the walls are BAL-05's.
+- **The string's z** is static geometry. The cord is taken straight across the nock between its wall contacts. Its z under the spring is taken as its z at the nock. The slack phase is not modelled.
+- **Wall-top edge breaks** not in the CAD would lower the string by up to their size. The mesh is a display tessellation.
+- **`bolt_checks.py` / `bolt_checks.txt` were not rerun.** Their code and inputs are unchanged (they do not use `read_spring`). `bolt_bal03_crosscheck` was not rerun either (unchanged, needs `task/BAL-03`).
+- **The 0.77 % energies are not simulated.** They are labelled `assumed`; STR-13 / STR-03 own them.
+- **E 30 / 40, other strings, and the viewer** are not done, as before.
+- **Speed.** The plugin now takes about 5 s on its own, against 0.5 s before (300 string stations over the guide mesh).
 
 ## For the next lane
 
-- **BAL-03 (next rework) and draw_force callers.** Use the nock kink `bolt.nock.kink_y_equivalent_B` = 0.585 for this nock; 1.25 is the square end. The slack at release is 2.245 mm per half (geometric; BAL-03's own value is 2.251). The bolt masses are in `bolt.rows[*].mass_g`.
-- **BAL-04.** String peaks per mass (closure): 1151 / 707 / 425 N per half.
-- **BAL-05.** Extend this package (same plugin name `bolt`, owned outputs). Inputs:
-  - peak force on the bolt 298 / 400 / 524 N, about 0.15 ms after the string comes taut;
-  - Euler against that peak, 2.3 / 2.5 / 4.3 ×;
-  - the string meets the nock 0.11–0.57 mm below the axis, and the trough rises 0.174°;
-  - the string rides on the guide walls (0.98–1.88 mm overlap);
-  - the BoltSpring gap;
-  - the trough's front 10 mm sits 0.055 above its line.
-- **CAD.**
-  - CAD-1796133400: the BoltSpring's design intent, or the bolt diameter.
-  - CAD-1796133406: the guide walls against the string.
-  - If Gabriel picks a bolt, the CAD can model it from `bolts_v1.json`: tang 2.5 × 4 × 18 at y 0, rear face x −181.635, axis z 25.50 at the nock.
-- **CORE-1796134722.** One source for the nock width (the drift row reads the DesignSpec field).
-- **Gabriel.** Pick B154, B250 or B400. Say whether the bolt is Ø5 (this design) or Ø7 (what the BoltSpring and trough suggest).
+- **BAL-05.**
+  - The string's z at the nock per station is in `bolt.string_at_nock[*]` (stroke, axis z, z guide, band walls drawn / walls cut, binding point).
+  - The two-phase offsets and the moments are in doc §3: snap 524 N × 0.11–0.57 nose-up; over the guide about 129 N × 0.82–0.83 nose-down.
+  - The spring is over the bolt only for the first 7.5 mm.
+  - Spring gap 0.68 at x −174.13; the string passes 0.35 under it.
+  - Lateral play 1.068.
+- **SUP / Gabriel.**
+  - Walls cut or kept (SUP-1796141771).
+  - Corrections to BAL-05's acceptance lines (SUP-1796141757).
+  - Pick B154, B250 or B400.
+- **BAL-12.** Unchanged: the nock width comes from DesignSpec.
+- **BAL-03 / draw_force.** Nock kink 0.585, slack 2.245 mm per half, unchanged.
 
 ## Tests
 
-- **Own package.** `python -m pytest -q px2_twin/sims/bolt/test_sim.py`: 8 passed, 13 s. They cover the masses, CAD reads, path limits, clearance signs, the plugin on frozen, the rows against `launch`, three mutations (fit, floor and string–shaft each FAIL when broken) and the cache key.
-- **Full suite.** `python -m pytest -q` from the repository root on WINDER, commit 0925ce0 (the last code commit; the later ones change docs and this report only): **430 passed, 0 failed, 0 errors, exit 0**, 15:18:31 to 15:38:07 (19.6 min). Warnings only: the starlette/httpx deprecation, and scipy quad roundoff in the draw_force section tests. Output in `C:\PX2work\run\BAL.scratch\BAL-08\full_suite3.txt`.
-- **Earlier runs.** Two were stopped by their PID because the code under test had changed (cache key, tang length). They were slow, 51 to 64 tests in about 16 min, while my own study and cross-check runs shared the PC with other lanes; no event was logged for that.
+- **Own package.** `python -m pytest -q px2_twin/sims/bolt/test_sim.py`: 9 passed (one new test, `test_string_z_over_the_guide`).
+- **Full suite.** `python -m pytest -q -p no:cacheprovider` on commit b87d07b (the last code commit; later commits change only this report): **all passed**: dots only, no F or E, exit 0; started 17:16, finished 17:42 on WINDER (about 26 min, with the all-presets run sharing the PC). Warnings only: the starlette/httpx deprecation, and scipy quad roundoff in `test_sections_ripped`. Log: `C:\PX2workun\BAL.scratch\BAL-08ull_suite_rw1.txt`.
