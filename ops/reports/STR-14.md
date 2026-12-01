@@ -1,13 +1,56 @@
 # STR-14 Cam redesign proposal: a fatter draw curve under the same peak force (geometry in the twin first)
-Branch `task/STR-14`, rework 1: since the first submission (0523798), two merges of origin/main and 5 rework commits (this report's included), 2026-12-01, WINDER. The second merge (6e945ae) brought in STR-10's root option. It conflicted in `draw_force/sim.py` `_solve`, and both were kept: STR-10's `root` / `tip` and the 4-value return, plus STR-14's `cam_polylines`. The generator rerun on the merged tree gives the same 27,680 values (0 differences; only the runtimes differ). The first submission's doc is archived in `docs/strings/_archive/cam_proposal_submission1_0523798.md`.
 
-Every force, energy, strain and hand force is `simulated`:
-- draw_force 1.3.0, the whole system at every position, cams swapped through `cam_polylines`;
-- carriage_statics for the hand force.
+Branch `task/STR-14`, 2026-12-01, WINDER. History:
+- submission 1: 0523798;
+- rework 1: 2851367, which audit STR-14.2 judged;
+- rework 2: one merge of origin/main (7386e40, no conflict) and 3 commits, this report's included.
 
-E is `assumed` (35 GPa, 30–40). Forces, energies and hand force scale exactly with E·I. The other `assumed` inputs are listed under Assumptions. The primary track is CAD-11's read (unaudited, in rework), confirmed here on the mesh where D uses it. Nothing is measured.
+Earlier docs are archived in `docs/strings/_archive/`: `cam_proposal_submission1_0523798.md` and `cam_proposal_rework1_2851367.md`.
 
-## Rework 1 (audit STR-14.1)
+Provenance:
+- Every force, energy, strain and hand force is `simulated`: draw_force 1.3.0 (the whole system at every position, cams through `cam_polylines`) and carriage_statics.
+- E is `assumed`: 35 GPa, range 30–40. Forces, energies and hand force scale exactly with E·I.
+- The part's holes and bosses are read here on the export mesh `data/cad_exports/2026-11-30_v1` and from CAD-11's feature list (branch, unaudited).
+- Nothing is measured.
+
+`PY` = `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe`. Run every command from the repository root.
+
+## Rework 2 (audit STR-14.2)
+
+| Item | Answer |
+|---|---|
+| **F1 (a).** Today's Cut-Revolve2 was put at (12.835, −11.415); it is at (−8.115, 21.332) | **Fixed.** That point is the R8 track corner, not the anchor. The proposal now names the two bosses from CAD-11's `other_grooves` and the mesh: **H1** = Cut-Revolve2, an R8 boss on the cable layer at (−8.1149, 21.3320); **H2** = Cut-Revolve1, an R6.45 boss on the primary layer at (16.351, −7.859). Each has a Ø6.97 through hole. On the mesh, the H1 boss is a separate piece at the cable layer's z and joins the primary lobe at z_part 0. The H2 boss is a separate piece at the primary layer's z and stands on the cable lobe. Command: see the Reproduce block under this table. |
+| **F1 (b).** The holes cut the new cable layer | **Fixed.** Each variant states what happens to each boss and hole (doc §3, "What each variant does to them"). **H1: kept unchanged and used as the anchor.** **H2: assumed removed.** Every concentric cable circle's free cable passes over H2's centre: within 0.002 mm (D) and 0.023 mm (E), and 0.002–0.061 mm over the whole family. So the cable lobe under the H2 boss cannot stay. A support from the primary side is blocked: the 3.9 mm gap to the primary axle hub carries the primary dead-end cord, whose surface is 2.7 mm from the boss. The purpose of both bosses is unknown, so a request has gone to CAD (`CAD-1796146663`). If H2 carries a cord, D and E are not ready on that point, and the post must move out of the free cable's sweep. |
+| **F1 (c).** The construction cannot be built: a full-circle revolve groove sits inside a closed lobe, and the eye cannot be fitted | **Fixed, by not building a new anchor.** The anchor is **today's H1 boss, unchanged**: a free boss whose full-circle groove is open on the cable face. The eye is slipped on axially, as today. The new function `cable_anchor_on_boss`: <br>• sets the fixed point where the tangent to the circle passes through the boss centre (the eye is symmetric about the standing part); <br>• bounds the eye's throat so that the leg nearer the axle keeps 1.0 mm off the disc's plain rim. <br>Checked against the disc, the arc, the free cable over every solved state, the bore and the hole. **D**: air gap to the disc 3.82 mm (≥ 2.1, Ø2 end mill); 8.26 mm wrapped at brace (≥ 3); lead 19.998 mm; throat ≤ 12.05 mm from the boss centre (legs ≥ 83.2° apart); free cable 16.7 mm from the eye; bore wall 3.52 mm [4.53 on the mesh bore]; hole wall 3.01 mm (today's). **E**: 2.82 / 11.94 / 19.414 / ≤ 10.65 (97.4°) / 19.0 / 4.52 [5.53]. **A and C are rejected on the part**: A's disc overlaps the boss by 2.18 mm, and C leaves a 1.82 mm slot. Their rows stay, with `anchor_ok` false and the reason. |
+| **F2.** The 30 mm rows are not labelled outside the allowance, and §1 calls them inside | **Fixed.** `stack_label` gives 30 mm the OUTSIDE label: "OUTSIDE his allowance: +5.0 mm per limb against ~4.5 (0.5 mm over); 30 mm asked for by name". §1 now says it once, in place, and so do the table headers. The 11 J sentence now reads "no row at 25 or 30 mm reaches it". Test: `test_thirty_mm_stack_is_labelled_outside_the_allowance`. |
+| O1 (audit 1's coordinate) | Noted. I had copied it from that audit's F3. |
+| O2 (anchor load) | Hand formula, labelled `assumed`. Load: 745 N (D widened, E 40), 2.1 mm from the boss's root. Root stresses: bending about 4.0 MPa, shear 4.6 MPa. Not run: an FE check of the boss, and the primary lobe round H1 (listed). |
+| O3 (true bore R 5.0) | The walls are quoted on both bores. |
+| O4 (A at its brace margin) | A is now rejected on the part anyway. |
+
+**Reproduce the reading of H1 and H2.** The mesh section, even–odd rings, and the piece that carries each boss:
+
+```
+PY -c "import numpy as np; from shapely.geometry import LineString, MultiLineString, Polygon, Point; from shapely.ops import linemerge; from px2_twin.sims.string_opt import cam_report as cr
+for z in (-2.1, -0.3, 0.3, 2.1):
+    m = linemerge(MultiLineString([LineString(q) for q in np.round(cr._mesh_section(z + cr.MESH_Z_B), 5)])); s = None
+    for l in m.geoms:
+        if l.is_ring: s = Polygon(l.coords) if s is None else s.symmetric_difference(Polygon(l.coords))
+    s = s.buffer(0)
+    for h, c in (('H1', cr.H1_BOSS['centre']), ('H2', cr.H2_BOSS['centre'])): print(z, h, round([g for g in s.geoms if g.distance(Point(c)) < 4][0].area, 1))"
+```
+
+Output: H1 is a piece of 94.0 / 162.4 mm² at z_part −2.1 / −0.3 (on its own) and part of the 1069 mm² primary lobe at +0.3. H2 is part of the 491 / 613 mm² cable lobe at −2.1 / −0.3, and a piece of 91.9 / 38.4 mm² on its own at +0.3 / +2.1.
+
+**Reproduce the anchor and H2 numbers:**
+
+```
+PY -c "import json; m=json.load(open('docs/strings/cam_proposal_metrics.json')); [print(k, m['geometry'][k]['cable']['checks']) for k in 'ACDE']"
+```
+
+## Rework 1 (audit STR-14.1), as answered then
+
+F3's anchor (a new R8 hub) is superseded by rework 2. A and C are now rejected on the part. The rest stands.
 
 | Item | Answer |
 |---|---|
@@ -26,124 +69,156 @@ E is `assumed` (35 GPa, 30–40). Forces, energies and hand force scale exactly 
 
 ## Result
 
-- **Three one-track cam variants** with machinable geometry: today's primary and its dead end unchanged, plus a cable circle on the axle with a tangent lead and an R8 anchor hub.
-  - **A**: R17. **C**: R13. **D**: R11, the pick.
-  - All three are valid at 30 mm with taut strings and the catch. C and D are also valid at 25 mm.
-- New in the code (`string_opt`):
-  - the catch rule in `valid`;
-  - `hand_on_hooks` (the cocking hand force);
-  - `spec_cable` (lead start);
-  - widened rows to the first cap;
-  - anchor geometry with its checks;
-  - the plate sweep;
-  - a `convergence` mode;
-  - the figure `docs/strings/cam_proposal_curves.png` (draw curves and normalised curves);
-  - 4 new tests.
-- draw_force is not touched in this rework.
+**What now exists:**
+- Two one-track cam variants, with geometry checked against the real LeftCam:
+  - **D (R11 cable circle, the pick)** and **E (R12)**;
+  - today's primary track and dead end, unchanged;
+  - a cable circle on the axle;
+  - the cord's end eye on today's Cut-Revolve2 boss, unchanged;
+  - the H2 boss removed (assumed, request to CAD).
+- A (R17) and C (R13) are solved but rejected on the part.
 
-E 35, 0.77 % at full draw, 30 mm limbs (E 30 / 40 and 25 mm in the doc):
+New in the code (`string_opt/cam_report.py`):
+- `cable_anchor_on_boss`, with the H1/H2 constants read from the mesh;
+- `anchor_ok` / `anchor_reject` on every row;
+- the 30 mm stack label;
+- E in the cases;
+- 4 new tests.
 
-| Cam | Peak N | ΔU J | Fill | Hand on the hooks N | Latched on the nut N | Brace Tp / Ts N | Behind catch mm | Rear-stop strain % / force N |
-|---|---|---|---|---|---|---|---|---|
-| Today's build (1.0 %, 20 mm, reference) | 511.8 | 19.83 | 0.266 | 131.6 | 506.6 | 20.7 / 27.7 | −0.15 | 1.087 / 630 |
-| Today's cam at 0.77 % | 507.3 | 15.94 | 0.222 | 122.9 | 501.6 | **−9.8 / −13.5, slack** | 3.84 | 0.848 / 623 |
-| A (R17) | 428.1 | 15.97 | 0.265 | 110.3 | 424.3 | 11.7 / 20.8 | 4.73 | 0.834 / 506 |
-| C (R13) | 379.1 | 15.61 | 0.288 | 97.2 | 375.3 | 24.5 / 57.4 | 2.90 | 0.826 / 441 |
-| **D (R11)** | **334.0** | **15.24** | **0.324** | **92.4** | **331.2** | 32.0 / 81.1 | 4.63 | 0.820 / 388 |
+The rework-1 `cable_anchor` and its test are kept unchanged. draw_force is not touched.
+
+E 35, 0.77 % at full draw, 30 mm limbs (+5.0 mm of stack, outside the ~4.5 mm allowance). E 30 / 40 and the 25 mm rows are in the doc.
+
+| Cam | Peak N | ΔU J | Fill | Hand on the hooks N | Latched on the nut N | Brace Tp / Ts N | Behind catch mm | Rear-stop strain % / force N | Anchor on the part |
+|---|---|---|---|---|---|---|---|---|---|
+| Today's build (1.0 %, 20 mm, reference) | 511.8 | 19.83 | 0.266 | 131.6 | 506.6 | 20.7 / 27.7 | −0.15 | 1.087 / 630 | today's |
+| Today's cam at 0.77 % | 507.3 | 15.94 | 0.222 | 122.9 | 501.6 | **−9.8 / −13.5, slack** | 3.84 | 0.848 / 623 | today's |
+| **D (R11)** | **334.0** | **15.24** | **0.324** | **92.4** | **331.2** | 32.0 / 81.1 | 4.63 | 0.820 / 388 | **yes** |
+| E (R12) | 356.5 | 15.44 | 0.305 | 94.7 | 353.2 | 28.2 / 69.3 | 3.37 | 0.823 / 420 | yes |
+| A (R17) | 428.1 | 15.97 | 0.265 | 110.3 | 424.3 | 11.7 / 20.8 | 4.73 | 0.834 / 506 | no: overlaps the H1 boss by 2.18 mm |
+| C (R13) | 379.1 | 15.61 | 0.288 | 97.2 | 375.3 | 24.5 / 57.4 | 2.90 | 0.826 / 441 | no: 1.82 mm slot |
 
 Widened until the first cap binds (the hand force, every time), E 35:
-- A: 32.45 mm → 17.37 J;
-- C: 36.56 mm → 19.27 J;
-- **D: 38.35 mm → 19.80 J at 434 N.** That is today's build energy at 0.77 % instead of 1.0 %, with 120 N of hand against 131.6 N. It needs +13.4 mm of stack per limb, outside the ~4.5 mm allowance.
+- **D: 38.35 mm → 19.80 J at 434 N, 120 N of hand.**
+- E: 37.47 mm → 19.57 J. At E 40 its rear-stop force is 608 N.
 
-**Headline:** inside the allowance, the cam does not raise the energy. It lowers the peak and the hand force at a given energy, and only wider limbs turn that into energy.
+Both are outside the stack allowance: +13.4 and +12.5 mm per limb.
+
+**Headline.** The cam does not raise the energy of a given limb. It lowers the peak and the hand force at a given energy. Only wider limbs turn that into energy.
 
 **Noticed and handled in this task:**
-1. The hand force of every row now uses the hooks. On the CAD string, today's build is 131.6 N at E 35 (125.7 N on the inner face), over 120 N. This is STR-12's finding (127.1 N on the handoff string). STR-03 judges it.
-2. The cable layer of today's part is a lobe on the cable side only (mesh sections at seven z levels). The anchor lobe is placed with that in mind.
-3. Bore R 4.967 on the mesh against the auditor's 5.983. The walls use the larger.
-4. Line endings. `Path.write_text` on Windows writes CRLF, and this task's generated JSON were CRLF in submission 1. The generator now writes LF (`newline="\n"`), and every file touched in the rework is LF. `git diff 0523798 -- px2_twin/sims/string_opt` is a line diff, not a whole-file one.
+1. The two cross-layer bosses H1 and H2 were not in the twin or in any doc. They now are, with what holds each one (doc §3).
+2. Reading, not confirmed, sent to CAD with the request. Each groove's open end aims into a pocket, which suggests stopper knots:
+   - primary: 1.15 mm from the pocket at (−19.52, 7.84);
+   - cable: 1.62 mm from the pocket at (7.85, 13.69).
 
 **Noticed, for other lanes:**
-1. Cable tension rises with the fatter cam. At full draw, E 35: D 502 N at 30 mm and 651 N widened (745 N at E 40), against 356 N for today's build. The CableKnob post, the Tensioner ear and the limb tip carry it. Listed for the CAD step.
+1. CAD request `CAD-1796146663`: what H1, H2 and their bosses are for, and what holds each cord past its open end.
+2. Cable tension rises with these cams: D 502 N at 30 mm and 651 N widened (745 N at E 40), against 356 N today. The H1 boss's root, the primary lobe round H1, the CableKnob post and the Tensioner ear carry it.
 
 ## Acceptance
 
-`PY` = `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe`. Generator: `PY -m px2_twin.sims.string_opt.cam_variants report` (about 4 min, 4 processes). Rerun after the last code change: 2,282 values, bit-identical to the run before it.
+Generator: `PY -m px2_twin.sims.string_opt.cam_variants report --procs 4` (259 s on WINDER).
 
 | Line | Status | Number | Command |
 |---|---|---|---|
-| 1. Proposal, geometry in the twin; frozen cam stays the baseline; no preset or baseline edited | PASS | `git diff origin/main --stat -- data/` is empty. Cams enter only through `cam_polylines` (default None, bit-identical test). | `git diff origin/main --stat -- data/`; `PY -m pytest -q px2_twin/sims/string_opt/test_cam_variants.py -k bit_identical` |
-| 2. ≥ 2 variants against today's cam on the CAD string: energy, peak at the nut, fill, strain (0.77), hand at the ArmSpacer (120), 25 and 30 mm, labelled | PASS | **3 variants (A, C, D)**, plus today's cam and today's build, at 25 and 30 mm, E 30/35/40 (doc §1). String: STR-11's CAD string (length kink y 3.5236). Peak at full draw and latched on the nut. Strain 0.770 % at full draw on every sized row. Hand on the hooks: 65.0–126.1 N over the valid rows at E 30–40. Over 120 N: A at 30 mm, E 40 (126.1 N), and today's cam at 30 mm (122.9 N at E 35, slack anyway) | metrics `rows[]`, keys `E_scaled`, `hand_N`, `hooks_8.1`, `latched_N`, `strain_total_full` |
-| 3. Machinable 2D geometry (lines and arcs, groove ends, axle) in frame B, ready for CAD; CAD-11's groove ends cited | PASS | Doc §3. For each variant: the arc, fixed point, groove end, lead line, anchor hub, walls and clearances in the cam frame; the transform to B; axle_B and φ at brace and full draw; the fixed point and hub centre in B at full draw. CAD-11 cited: section 3.0 × 1.5; primary groove end 108.264, with D 12.9 mm inside it, on the R8 hub, mesh-confirmed; the cable R28 / R5 and the anchor hub are replaced | metrics `geometry.{A,C,D}` |
-| 4. No threshold or test edited; full suite green | PASS | No limit, preset or check changed. Two changes are tightening only: the catch rule added to `valid`, and the anchor rules. In this task's own unmerged test `test_valid_rejects_slack_and_track_end`, the fixture gets `brace_x`, which the stricter `valid` needs; the assertions are unchanged | `git diff origin/main --stat -- tests px2_twin/core data` (empty); `PY -m pytest -q` |
-| 5. SUP 14:55: (a) 0.77 % at full draw, rear-stop strain beside, nothing re-sized to it; (b) hand = cocking value on the hooks (STR-12 not merged: curve named); widened rows sized to the first of 517 N / 120 N at E 35 / 0.77 %, binding cap at E 30/35/40; (c) stack widening beyond ~4.5 mm stated and labelled | PASS | (a) Rear-stop strain 0.820–0.848 % beside each row; sizing at full draw only. (b) Hand on the hooks, y 10.0 [8.1], whole travel; the curve is named in the doc and the JSON note. Every widened row: binds = hand at all three E, at E 35 peak 434–495 N against 517. At E 40, hand 137.1 N; rear stop A 630 and C 623 N over 600, D 576 N. (c) +7.5 / +11.6 / +13.4 mm, labelled OUTSIDE; 30 mm +5.0 labelled 0.5 over | metrics `widened.*.{binds, at_E, stack}` |
+| 1. Proposal, geometry in the twin; the frozen cam stays the baseline; no preset or baseline edited | PASS | `git diff origin/main --stat -- data/` is empty. Cams enter only through `cam_polylines` (default None; bit-identical test) | `git diff origin/main --stat -- data/`; `PY -m pytest -q px2_twin/sims/string_opt/test_cam_variants.py -k bit_identical` |
+| 2. ≥ 2 variants against today's cam on the CAD string: energy, peak at the nut, fill, strain (0.77), hand at the ArmSpacer (120), 25 and 30 mm, labelled | PASS | **2 variants that pass on the part, D and E**, plus A and C shown and rejected. All against today's cam and today's build, at 25 and 30 mm, E 30/35/40 (doc §1). CAD string: STR-11, kink y 3.5236. Strain 0.770 % at full draw on every sized row. Hand on the hooks: D and E 65.0–108.2 N over E 30–40; all ≤ 120 N | metrics `rows[]`: `E_scaled`, `hand_N`, `hooks_8.1`, `latched_N`, `strain_total_full`, `anchor_ok` |
+| 3. Machinable 2D geometry (lines and arcs, groove ends, axle) in frame B, ready for CAD; CAD-11's groove ends cited | PASS, with one open assumption | Doc §3, for D and E: the arc, fixed point, groove end, lead and anchor (today's H1 boss), walls and clearances in the cam frame; the transform to B; axle_B and φ at brace and full draw; the fixed point and boss centre in B. Every existing feature in the zone is placed against the part (H1 kept; H2 removed). CAD-11 cited: section 3.0 × 1.5; primary groove end at 108.264 (D 12.9 mm inside, on the R8 hub); the cable R28 / R5 / dead end replaced; Cut-Revolve1/2. **Open:** H2's purpose (request `CAD-1796146663`). If H2 carries a cord, its post must move | metrics `geometry.{D,E}` (and A, C with the reasons) |
+| 4. No threshold or test edited; full suite green | see the suite line below | No limit, preset, check or existing test changed in rework 2. `git diff 2851367 -- px2_twin/sims/string_opt/test_cam_variants.py` adds lines only. The new rules (`anchor_ok`) only reject | `git diff 2851367 --stat -- px2_twin/sims docs/strings` (cam_report.py, test_cam_variants.py and the generated docs only; the other files there came with the merge of main); `git diff 2851367 -- px2_twin/sims/string_opt/test_cam_variants.py \| grep "^-[^-]"` (empty) |
+| 5. SUP 14:55: (a) 0.77 % at full draw, rear-stop strain beside, nothing re-sized to it; (b) hand = cocking value on the hooks (STR-12 not merged: curve named); widened rows sized to the first of 517 N / 120 N at E 35, with the binding cap at E 30/35/40; (c) stack widening beyond ~4.5 mm stated and labelled | PASS | (a) Rear-stop strain 0.820 % (D) and 0.823 % (E) beside each row. (b) Hand on the hooks, y 10.0 [8.1], whole travel. The curve is named in the doc and the JSON note. Widened: hand binds at all three E. At E 35 the peak is 434 (D) and 452 (E) N. (c) Every row ≥ 30 mm carries "OUTSIDE his allowance": 30 mm +5.0 (0.5 over), D widened +13.4, E +12.5 | metrics `widened.*.{binds, at_E, stack}`, `rows[].stack` |
 
-**Convergence** (`PY -m px2_twin.sims.string_opt.cam_variants convergence`, writes `docs/strings/cam_proposal_convergence.json`). Every step is divided by 1, 2 and 4: draw step, RK4 steps, cam polyline step and carriage samples.
+**Convergence** (`PY -m px2_twin.sims.string_opt.cam_variants convergence --procs 4`, which writes `docs/strings/cam_proposal_convergence.json`). Every step is divided by k = 1, 2 and 4: draw step, RK4 steps, cam polyline step and carriage samples.
 
-| Variant | k | Peak N | ΔU J | Hand on the hooks N [inner] | Brace Tp N | Brace x | Rear-stop force N |
-|---|---|---|---|---|---|---|---|
-| A | 1 / 2 / 4 | 428.10766 / 428.10766 / 428.10764 | 15.96961 / 15.96929 / 15.96921 | 110.31369 / 110.31381 / 110.31392 [106.16276 / 106.16194 / 106.16250] | 11.74803 / 11.74802 / 11.74802 | −42.73980 / −42.73979 / −42.73978 | 506.36181 / 506.36178 / 506.36177 |
-| C | 1 / 2 / 4 | 379.10356 / 379.10360 / 379.10360 | 15.60510 / 15.60482 / 15.60475 | 97.19494 / 97.19602 / 97.19591 [93.94672 / 93.94825 / 93.94809] | 24.52487 / 24.52486 / 24.52486 | −40.91425 / −40.91423 / −40.91423 | 441.34307 / 441.34311 / 441.34311 |
-| D | 1 / 2 / 4 | 333.96562 / 333.96573 / 333.96576 | 15.24204 / 15.24179 / 15.24173 | 92.38647 / 92.38775 / 92.38790 [89.56961 / 89.57113 / 89.57105] | 32.03599 / 32.03598 / 32.03598 | −42.64436 / −42.64435 / −42.64434 | 388.13592 / 388.13607 / 388.13611 |
+| Variant | Quantity | k = 1 | k = 2 | k = 4 |
+|---|---|---|---|---|
+| D | Peak N | 333.96562 | 333.96573 | 333.96576 |
+| D | ΔU J | 15.24204 | 15.24179 | 15.24173 |
+| D | Hand on the hooks N | 92.38647 | 92.38775 | 92.38790 |
+| D | Hand, inner face N | 89.56961 | 89.57113 | 89.57105 |
+| D | Brace Tp N | 32.03599 | 32.03598 | 32.03598 |
+| D | Brace x | −42.64436 | −42.64435 | −42.64434 |
+| D | Rear-stop force N | 388.13592 | 388.13607 | 388.13611 |
+| E | Peak N | 356.45657 | 356.45665 | 356.45668 |
+| E | ΔU J | 15.44337 | 15.44310 | 15.44303 |
+| E | Hand on the hooks N | 94.68153 | 94.68078 | 94.68118 |
+| E | Hand, inner face N | 91.65673 | 91.65601 | 91.65639 |
+| E | Brace Tp N | 28.16072 | 28.16071 | 28.16071 |
+| E | Brace x | −41.38074 | −41.38073 | −41.38073 |
+| E | Rear-stop force N | 419.94526 | 419.94532 | 419.94533 |
 
-ΔU moves by at most 0.40 mJ, hand by at most 1.4 mN, peak by at most 0.14 mN. Directions are mixed: ΔU goes down while hand and peak go up. Conservation |W − ΔU| ≤ 2.0 mJ on every row.
+Largest change over the three runs: ΔU 0.34 mJ, hand 1.5 mN, peak 0.13 mN. Directions are mixed. |W − ΔU| ≤ 1.8 mJ on every run. The anchor geometry is set by the leaving range, whose solved positions move by ≤ 2e-5 mm.
 
 ## Assumptions
 
 - **E**: 35 GPa (30–40), `assumed`. μ 0.2 and the grip at R 216.77 on the ArmSpacer (preset `asbuilt_2026_12_01`): `assumed`.
-- **Hook kink**: y 10.0 outer / 8.1 inner, CAD-11's read (branch). The handoff seat is C(−2.8, 19.5).
+- **Hook kink**: y 10.0 outer / 8.1 inner, from CAD-11's read (branch).
 - **Limits and margins**, all `assumed`:
-  - rotation 120° (lane brief), bolt efficiency 65 % (North Star);
-  - brace margin 10 N at E 30 and catch margin 1.0 mm (this task);
-  - anchor wall ≥ 2.0 mm, with 2.5 mm used to choose the lead; lobe wall 2.0 mm; lead ≥ 10 mm; free-cable gap ≥ 1.0 mm;
-  - R8 anchor hub, today's size.
-- **Catch seat** x −38.01 and the stow path: HANDOFF §3.3 and the handoff CSV, read-only. Plate outline: snapshot `plate_outer_C`.
-- **Bore** R 5.983 (the auditor's read). The mesh gives 4.967, so the walls quoted are conservative.
-- **Stack**: today's limb width in the stack is 25 mm and wider strips grow outward (CAD-10 §4). The ~4.5 mm allowance is Gabriel's.
-- **Limb sections**: stadium 25 × 5 and 30 × 5; the widened rows use stadium sections with exact E·I scaling.
+  - rotation 120°; bolt efficiency 65 %;
+  - brace margin 10 N at E 30; catch margin 1.0 mm;
+  - wall ≥ 2.0 mm;
+  - eye legs ≥ 1.0 mm off the disc; free cable ≥ 1.0 mm from the eye;
+  - a 2.1 mm minimum air gap (Ø2 end mill, AUDIT_STANDARD E).
+- **Part features**, `CAD`, read on the export mesh 2026-11-30_v1 and in CAD-11's `other_grooves` (unaudited):
+  - H1 (−8.1149, 21.3320): R8 boss, groove bottom R6.5;
+  - H2 (16.351, −7.859): R6.45 boss;
+  - each hole Ø6.97 (r 3.487).
+- **The H2 boss and hole are removed** (`assumed`, pending CAD).
+- **The eye is fitted over the H1 boss** like today's construction allows (`assumed`). A served or spliced eye with legs 83° apart at the throat, and its bury in the ≥ 7.95 mm of lead, is assumed possible.
+- **Boss-root stress**: a hand formula, `assumed`.
+- **Catch seat** x −38.01 and the stow path: HANDOFF §3.3 and the handoff CSV, read-only.
+- **Bore**: R 5.983 (the auditor's) used for the walls; 4.967 on the mesh. Both are quoted.
+- **Stack**: today's limbs are 25 mm in the stack, and wider strips grow outward (CAD-10 §4). Gabriel's allowance is ~4.5 mm.
 
 ## Alternatives considered
 
-| Cam (30 mm, E 35) | ΔU J | Peak N | Hand N | ΔU at 120 N, J | Brace behind catch | Brace slack after (E 30) | Wall | Rotation | Pick |
-|---|---|---|---|---|---|---|---|---|---|
-| B: primary ×1.3, R13 (submission 1) | 15.45 | 325.4 | 91.1 | 20.34 | **−7.01** | n/a | 5.5 | 93.6° | no: catch |
-| s_p 1.1, R11 (scratch, not in the generator) | 15.14 | 315.6 | 90.1 | — | 1.23 | — | — | 102.1° | no: second track, 1.2 mm from the catch |
-| A: R17 | **15.97** | 428.1 | 110.3 | 17.37 | 4.73 | 7.6 mm | 9.5 | 87.8° | alternative: the most energy inside the allowance, at its brace margin |
-| C: R13 | 15.61 | 379.1 | 97.2 | 19.27 | 2.90 | 21.0 mm | 5.5 | 97.6° | alternative |
-| **D: R11** | 15.24 | 334.0 | 92.4 | **19.80** | 4.63 | **32.1 mm** | 3.5 | 104.1° | **pick** |
-| R9.5 (family edge) | 14.91 | 302.2 | 90.0 | 19.88 | 9.15 | — | **2.0** | 111.7° | no: on the wall rule, +0.4 % over D |
+| Cam (30 mm, E 35) | ΔU J | Peak N | Hand N | ΔU at 120 N, J | Behind catch mm | Brace Tp at E 30 N | Bore wall mm | Gap to the H1 boss mm | Wrap at brace mm | Rotation | Pick |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| B: primary ×1.3, R13 (submission 1) | 15.45 | 325.4 | 91.1 | 20.34 | **−7.01** | 21.4 | 5.5 | 1.82 | — | 93.6° | no: catch |
+| A: R17 | **15.97** | 428.1 | 110.3 | 17.37 | 4.73 | 10.1 | 9.5 | **−2.18** | 33.1 | 87.8° | no: runs into the boss |
+| R15 | 15.85 | 405.5 | 103.4 | 18.40 | 3.33 | 15.3 | 7.5 | **−0.18** | 24.0 | 92.5° | no: runs into the boss |
+| C: R13 | 15.61 | 379.1 | 97.2 | 19.27 | 2.90 | 21.0 | 5.5 | **1.82** | 15.8 | 97.6° | no: slot under 2.1 |
+| E: R12 | 15.44 | 356.5 | 94.7 | 19.57 | 3.37 | 24.1 | 4.5 | 2.82 | 11.9 | 100.6° | alternative |
+| **D: R11** | 15.24 | 334.0 | 92.4 | **19.80** | 4.63 | 27.5 | 3.5 | 3.82 | 8.3 | 104.1° | **pick** |
+| R10.5 | 15.13 | 323.0 | 91.4 | 19.87 | 5.69 | 29.3 | 3.0 | 4.32 | 6.5 | 106.3° | no: +0.07 J for 0.5 mm of wall and 1.8 mm of wrap |
+| R9.5 | 14.91 | 302.2 | 90.0 | 19.88 | 9.15 | 33.7 | **2.0** | 5.32 | **2.9** | 111.7° | no: the wrap rule and the wall |
 
-Pick D: it gives the most energy per newton of hand short of the wall limit, the largest brace margin, and the lowest load on the nut. A is the alternative if the stack stays at 30 mm and every joule counts: +0.73 J for +18 N of hand and +94 N at the nut.
+**Why D.**
+- It gives the most energy per newton of hand among the cams that fit the part with margin.
+- It has the largest brace margin of the buildable set: 32 mm of primary creep before slack.
+- It puts the lowest load on the nut.
+- Its eye is less splayed than E's (83° against 97°).
+
+**E** keeps 1 mm more wall and 3.7 mm more wrap at brace, for 0.23 J less widened. At E 40, widened, it reaches 608 N at the rear stop.
 
 ## What I did not do or check
 
-- **Cam stress.** The lobe root, the hub boss, the 0.71 mm flange under the cable groove (the same as today's part) and the M3 clamp screws were not checked. Cam mass and inertia were not computed.
-- **The cable from the cam to the post.** Its wrap on the post and its clearance to the Tensioner and riser were not checked; only the cam's own lobe is checked against the free span. The higher cable tension at the CableKnob and the Tensioner ear was not checked either (see Noticed).
-- **The return path** for a brace 2.9–4.7 mm behind the seat (STR-03 (b)), and the plate sweep against today's PlateSliderV3 in SolidWorks. The sweep uses the 2026-11-29 snapshot outline.
-- **Not run:** the −y side, the two-support limb root (STR-10), the nut kink on CAD-11's read, 6 mm limbs, rising or eccentric cable laws, and a primary profile other than today's or a scale of it.
-- **The hand force over the over-travel** is computed with carriage_statics' point solver, not STR-12's engine code; it matches STR-12 on its case to 0.005 N. The STR-12 branch itself was not merged or run.
-- **The table of string lengths around the pick** is STR-03's, not done here. The first trims: dLp sensitivity is −0.0075 % strain and −1.0 N brace Tp per mm of primary for D.
+- **The purpose of H1 and H2.** Asked of CAD. The H2 removal is an assumption. If H2 carries a cord, D and E need the post moved, and that is not drawn.
+- **Cam stress, beyond the boss-root hand formula.** Not checked: the primary lobe round H1 under 500–745 N of cable, the disc flange under the groove, and the M3 clamp screws. Cam mass and inertia were not computed.
+- **The eye.** Its make (served or spliced, bury length) and its fit over the boss flange were not checked. Only the geometric envelope is given.
+- **The cable from the cam to the post.** Not checked: its wrap on the post, its clearance to the Tensioner and riser, and the CableKnob and Tensioner ear at the higher tension.
+- **The return path** for a brace 3.4–4.6 mm behind the seat (STR-03 (b)). The stow plate was not checked against today's PlateSliderV3 in SolidWorks.
+- **Not run:** the −y side (CAD-11: mirror, identical), the two-support limb root (STR-10), the nut kink on CAD-11's read, 6 mm limbs, rising or eccentric cable laws, and the Preload strings.
+- **The hand force over the over-travel** uses carriage_statics' point solver, not STR-12's engine code. It matches STR-12's case to 0.005 N.
+- **The string-length table around the pick** belongs to STR-03.
 
 ## For the next lane
 
-- **CAD (step 2):** the geometry is in `docs/strings/cam_proposal.md` §3 and in metrics `geometry.D` (A and C too). The CAD work:
-  1. re-cut the cable layer to the R11 disc plus the anchor lobe;
-  2. groove the arc and the lead (3.0 × 1.5);
-  3. move the R8 hub and its revolve groove;
-  4. leave the primary layer untouched.
+- **CAD (step 2).** The geometry is in `docs/strings/cam_proposal.md` §3 and in metrics `geometry.D` (and E).
+  1. Re-cut the cable layer to the R11 disc, grooved from (−10.8933, 1.5283) to (10.6184, −2.8723) CCW. Keep the H1 boss as it is.
+  2. Remove the H2 boss and its cable-lobe support, unless the answer to `CAD-1796146663` says otherwise.
+  3. Leave the primary track as it is.
   
-  Then check the cable to the post, the Tensioner and CableKnob at 500–750 N, and the catch in the assembly.
-- **STR-03:**
-  - At 0.77 %, with stock widths up to 30 mm, every cam stores 14.9–16.0 J, so no build reaches 16.9 J stored (11 J at the bolt at 65 %). Widened, D gives 19.80 J at 38.35 mm (12.9 J at the bolt), outside the stack allowance. Gabriel's reading says to park that for him rather than relax the strain. That belongs with the pick, so it is not parked here.
-  - Use the hook-held hand force, as here.
+  Then check the boss root and the primary lobe round H1 at 500–745 N, the cable to the post, and the catch in the assembly.
+- **STR-03.**
+  - At 0.77 %, no build at 25 or 30 mm reaches 16.9 J stored (11 J at the bolt at 65 %).
+  - Widened, D gives 19.80 J at 38.35 mm (+13.4 mm of stack, outside the allowance). Gabriel decides that with the pick.
+  - Use the hook-held hand force.
 - **API:**
-  - `cam_variants.solve(spec, base, cad, width, mode, dLp, dLs, hand=True)`, where `spec = dict(kind="variant", s_p=1.0, h_s=11, h_e=11, lead_from=-240)`;
-  - `cam_variants.hand_on_hooks(design, cad, polys, ky, length_kink_y=3.5236)`;
-  - `cam_report.cable_anchor(R, a_fix, a_end, states)`.
+  - `cam_report.cable_anchor_on_boss(R, a_lead, s_lo, s_hi, s_end_max, states)`;
+  - `cam_report.H1_BOSS`, `cam_report.H2_BOSS`;
+  - `cam_variants.solve(spec, ...)` with `spec = dict(kind="variant", s_p=1.0, h_s=11, h_e=11, lead_from=-240)`;
+  - `cam_variants.hand_on_hooks(...)`.
 
-No package installed. PC: Winder shared with other lanes; at most 4 worker processes; no hang or slow tool.
+No package installed. PC: WINDER, shared with other lanes. 4 worker processes for the generator and the convergence runs. No hang or slow tool.
 
-Full suite on WINDER, `PY -m pytest -q -p no:warnings`:
-- on dd3cdf3, the last rework code commit before the merge: exit code 0, **440 passed**, no failure, error, skip or xfail. It ran 16:18–16:49 with other lanes on the PC. An earlier run was stopped on purpose because code changed under it.
-- on the merge 6e945ae, the submitted code (only this report changed after it): exit code 0, **449 passed** (the merge added STR-10's tests), no failure, error, skip or xfail. It ran 16:56–17:23.
