@@ -1,6 +1,6 @@
 {
  "task": "CORE-05",
- "state": "rework",
+ "state": "doing",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -94,12 +94,19 @@
    "to": "rework",
    "by": "SUP",
    "note": "merge conflict with main: merge origin/main into your branch, resolve, resubmit"
+  },
+  {
+   "t": "2026-12-01T18:43:54+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
   }
  ],
  "branch": "task/CORE-05",
- "by": "SUP",
- "time": "2026-12-01T18:39:17+01:00",
- "note": "merge conflict with main: merge origin/main into your branch, resolve, resubmit",
+ "by": "CORE",
+ "time": "2026-12-01T18:43:54+01:00",
+ "note": "",
  "commit": "119f8a36a277b7cc34c96bc16130be854296a8fe",
  "auditor": "AUD-M"
 }
