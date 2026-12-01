@@ -2,7 +2,7 @@
  "schema": 1,
  "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its code (package and imported px2_twin modules) and the CAD they ran on; audits newest merge first. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
  "generated_from": {
-  "ref": "e7b38723e1bc0c3d5bd3855d174e103d5b8dceb6",
+  "ref": "51f7476094a7a38cc6eb9d1614389cadb5291555",
   "states": "ops/state/*.json (state done)",
   "audits": "ops/audits/<task>.<n>.md (PASS)",
   "board": "ops/BOARD.json (lanes.<lane>.owns, tasks[].audits_sims)"
@@ -399,14 +399,102 @@
   "slider_beam": {
    "audits": [],
    "files": {},
-   "owner": "TRIG",
-   "note": "no passed audit covers this sim (owner lane TRIG; seed from ops/state and the board)"
+   "owner": "CORE",
+   "note": "no passed audit covers this sim (owner lane CORE; seed from ops/state and the board)"
   },
   "stow_kinematics": {
-   "audits": [],
-   "files": {},
+   "audits": [
+    {
+     "task": "STOW-01",
+     "audit_report": "ops/audits/STOW-01.2.md",
+     "commit": "6d8e86d89992530fb300e422ba367ce51f743f19",
+     "merged_as": "01e84b7c8d6cac8a56dd49fd2a5dc08e70a01000",
+     "credited_by": "board audits_sims"
+    }
+   ],
    "owner": "VIS",
-   "note": "no passed audit covers this sim (owner lane VIS; seed from ops/state and the board)"
+   "cad_snapshot": {
+    "id": "2026-11-29_baseline",
+    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
+   },
+   "cad_inputs": {
+    "patterns": [
+     "data/cad_snapshots/2026-11-29_baseline.json",
+     "data/cad_snapshots/2026-12-01_asbuilt.json",
+     "data/cad_snapshots/2026-12-01_asbuilt_2.json",
+     "data/cad_exports/2026-12-01_CAD-09_raw/part2_PlateSliderV3.json"
+    ],
+    "files": {
+     "data/cad_exports/2026-12-01_CAD-09_raw/part2_PlateSliderV3.json": "0afee339cee1fd6940a48b41c14f0681c3712178ccfcc17e1fb0a752b2016492",
+     "data/cad_snapshots/2026-11-29_baseline.json": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+     "data/cad_snapshots/2026-12-01_asbuilt.json": "716df6dcff676185658f932076775cee3a29a1d7f681c8dd42e632cfa5ea76d9",
+     "data/cad_snapshots/2026-12-01_asbuilt_2.json": "b6234c84a1d0593589479cc5bcdd0bd997a318c6e8a27f0a52f1a29f29f6cbcc"
+    }
+   },
+   "files": {
+    "px2_twin/sims/stow_kinematics/__init__.py": {
+     "sha256": "79822ccc1d9dc10f2c1217894fe2854036e96b94115182e06b7a5ec490130e41",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/asbuilt_plate.py": {
+     "sha256": "410e3f305fe593b917f7172027f58ecf0188b4aab1fcf6996d8f86eaa454c46f",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/independent.py": {
+     "sha256": "e11d8957318d5c202086c5e478b3d8935f8bbf2065d0a55439166f235aee1cbf",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/schema.py": {
+     "sha256": "3a3448c5edd0896fbdf26d14e0fee01be828662bc67796cdc8b58286f7bfff8a",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/sim.py": {
+     "sha256": "d3b398582ba43abffa746837456ef8d5864ef09dd4a7c0d7f8da90847a1d2831",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/stops.py": {
+     "sha256": "9f666c1ceaf928cef385393c432caa176bdd68693691c98e5adbc24192aad350",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/test_sim.py": {
+     "sha256": "ae6a8bf22fd365bf5c957e4b2378d2a4c8f28694d85ed1c17cbd288c518c4c23",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/test_stow_checks_fail.py": {
+     "sha256": "46355750f0e65d8bd9ceb4b29ee393eabb7e76286ba719401d5c9d362ac33402",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/test_stow_independent.py": {
+     "sha256": "f190931a43bfbcc31f5e3c1b9ab9059b193283aaa475f6cd746e262b68e4bb55",
+     "task": "STOW-01"
+    },
+    "px2_twin/__init__.py": {
+     "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
+     "task": "STOW-01",
+     "via": "import"
+    },
+    "px2_twin/core/__init__.py": {
+     "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
+     "task": "STOW-01",
+     "via": "import"
+    },
+    "px2_twin/core/cad_import.py": {
+     "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
+     "task": "STOW-01",
+     "via": "import"
+    },
+    "px2_twin/core/frames.py": {
+     "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
+     "task": "STOW-01",
+     "via": "import"
+    },
+    "px2_twin/sims/__init__.py": {
+     "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
+     "task": "STOW-01",
+     "via": "import"
+    }
+   }
   }
  }
 }

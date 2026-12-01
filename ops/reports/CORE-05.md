@@ -1,5 +1,5 @@
 # CORE-05 Validation registry and aggregation gate
-Branch `task/CORE-05`, 2026-12-01, third submission (rework after audits CORE-05.1 and CORE-05.2). Commits: `git log origin/main..task/CORE-05` (both submissions), all px2-winder noreply. `TwinEngine.run` is not edited: no sim result changes. Nothing here is a physics number; timings are measured on Winder under load from other lanes.
+Branch `task/CORE-05`, 2026-12-01, fourth submission (audit CORE-05.3 PASS; returned by SUP only for a merge conflict with main, now resolved). Commits: `git log origin/main..task/CORE-05` (both submissions), all px2-winder noreply. `TwinEngine.run` is not edited: no sim result changes. Nothing here is a physics number; timings are measured on Winder under load from other lanes.
 
 ## Result
 - `data/validation.json`: per engine sim, the passed audits that cover its code (newest merge first, each with `credited_by`), the sha256 of every code file as audited, the engine CAD snapshot the audits ran on (`2026-11-29_baseline` + sha256) and the CAD files the sim reads directly (for shot_energy: every file of every `data/cad_exports/<id>/` that holds `mass_properties.json`, STL meshes included; 102 files today).
@@ -7,18 +7,18 @@ Branch `task/CORE-05`, 2026-12-01, third submission (rework after audits CORE-05
 - **Credit**: an audit covers a sim if the board lists the sim in the task's `audits_sims`, or the task's **own** diff (`merge-base..audited commit`) touches the package and the task's lane owns it.
 - `evaluate()` gives `status` audited / changed / unaudited, `audit_current`, `chain_current`, `reasons`, `imported_code`, and the gate. Engine: `TwinEngine.validation()`, 0.09 s (was 0.04 s: it now parses imports; cached by file hash). API: `GET /api/validation`, `validation` in `POST /api/run` and `POST /api/cycle` (contract 1.1.0). `px2ops merge-audited` keeps the file current (seed + record inside each merge).
 
-State now (`python -m px2_twin.core.validation status` at 89bd93b, origin/main afca500 merged; no sim change since ad6a753):
+State now (`python -m px2_twin.core.validation status` at the merge 51f7476, origin/main 7519c83 merged, registry reseeded):
 
 | sim | status | chain_current | audits covering its code |
 |---|---|---|---|
 | draw_force | audited | yes | STR-10 |
 | carriage_statics | **unaudited** | no | none (owner STR) |
-| stow_kinematics | **unaudited** | no | none (owner VIS; STOW-01 in progress) |
-| slider_beam | **unaudited** | no | none (owner TRIG) |
-| latch_contact | audited | no (upstream stow_kinematics) | TRIG-11 |
-| shot_energy | audited | no (upstream latch_contact, stow_kinematics) | BAL-02 |
+| stow_kinematics | audited | yes | STOW-01 (merged on main since audit #3) |
+| slider_beam | **unaudited** | no | none (owner now CORE on the board, was TRIG) |
+| latch_contact | audited | yes | TRIG-11 |
+| shot_energy | audited | yes | BAL-02 |
 
-**Gate: closed.** Three of the six engine sims have never been covered by a passed audit, and every sim downstream of stow_kinematics inherits that. Request SUP-1796137036 asks the supervisor for audit tasks and explains `audits_sims`.
+**Gate: closed** (blocking: carriage_statics, slider_beam). Two of the six engine sims have never been covered by a passed audit. Request SUP-1796137036 asks the supervisor for audit tasks and explains `audits_sims`.
 
 ## Answers to audit CORE-05.1
 | # | Finding | Fix | Evidence |
@@ -31,6 +31,16 @@ State now (`python -m px2_twin.core.validation status` at 89bd93b, origin/main a
 | O2 | Flag ignores preset and overrides | Not changed; stated in the doc and in the SUP request for VIS-08 | `docs/core/validation.md` "What the flag does not see" |
 | O4 | `seed --ref HEAD` on a task branch missed task merges brought in by `merge origin/main` | Task merges are looked up on the first-parent line first, then in the rest of the graph (`_merges_by_parent`), so the branch also sees the task merges its `merge origin/main` brought in | `seed --check` on this branch matches; the hook simulation on simulated main gives identical `sims` |
 | O5 | `CAD_INPUTS` is a hand list | `test_cad_inputs_cover_the_cad_files_sims_name`: an AST scan of each sim's non-test code for CAD folder strings (docstrings excluded) and folder constants; a hit without a `CAD_INPUTS` entry fails | Today: hits only in latch_contact and shot_energy, both listed. draw_force's new `root.py` (STR-10) names `2026-12-01_asbuilt_2.json` only in docstrings and reads no file |
+
+## Merge with main and audit CORE-05.3 (PASS)
+| Item | Action | Evidence |
+|---|---|---|
+| Merge conflict `px2_twin/api/server.py` `run_twin` (CORE-03 `calibration=req.calibration` vs CORE-05 `validation` key) | Resolved exactly as the auditor tested in `m3`: `ENGINE.run(..., calibration=req.calibration)`, then `body["validation"] = ENGINE.validation(...)`. `run_cycle` merged cleanly (both calibration and validation present) | merge commit 51f7476 |
+| Registry after the merge | `seed` rerun. Changes: `generated_from.ref`; stow_kinematics now credited to STOW-01 (done on main), `audited`; slider_beam owner TRIG -> CORE (board). draw_force, latch_contact, shot_energy records unchanged | `python -m px2_twin.core.validation status`; `seed --check` |
+| New sim from main: stow_kinematics (STOW-01) names CAD files in its package (`independent.py`, `asbuilt_plate.py`), and `test_cad_inputs_cover_the_cad_files_sims_name` failed after the merge (`stow_kinematics` has no `CAD_INPUTS` entry) | Test left as is; added `CAD_INPUTS["stow_kinematics"]` with the four files the package reads (`2026-11-29_baseline.json`, `2026-12-01_asbuilt.json`, `2026-12-01_asbuilt_2.json`, `cad_exports/2026-12-01_CAD-09_raw/part2_PlateSliderV3.json`). The engine `sim.py` reads none; the independent check and its tests do. All four blobs are identical at STOW-01's audited commit 6d8e86d and on disk (`git rev-parse 6d8e86d:<f>` = `git hash-object <f>`), so stow stays `audited`. Doc updated | `pytest tests/test_validation.py`; `status` |
+| O1: `CAD_INPUTS` not pinned by a unit test | Added `test_cad_inputs_match_the_registry_patterns`: every `CAD_INPUTS` entry must equal the patterns stored in the registry, so reverting shot_energy to the three JSON patterns fails on the branch, not only after a reseed | `tests/test_validation.py` |
+| O2: calibration not listed among what the flag does not see | Added to `docs/core/validation.md` "What the flag does not see" | |
+| O3, O4 | No action (disclosed limits unchanged; auditor housekeeping) | |
 
 ## Answers to audit CORE-05.2
 | # | Finding | Fix | Evidence |

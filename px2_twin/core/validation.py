@@ -82,6 +82,14 @@ CORE_INTERFACE: dict[str, str] = {
 #   "a/*/**"               every file at any depth below each directory matching "a/*";
 #   "a/*{marker}/**"       the same, only for directories that hold the file ``marker`` directly.
 CAD_INPUTS: dict[str, list[str]] = {
+    # stow_kinematics (STOW-01): the engine sim.py reads no CAD file, but the package's independent check
+    # (independent.py, stops.py, asbuilt_plate.py) reads these, and its tests are part of the audited package.
+    "stow_kinematics": [
+        "data/cad_snapshots/2026-11-29_baseline.json",                   # independent.SNAP_BASE (sim plate)
+        "data/cad_snapshots/2026-12-01_asbuilt.json",                    # independent.SNAP_ASBUILT (strings, pins)
+        "data/cad_snapshots/2026-12-01_asbuilt_2.json",                  # independent.SNAP_ASBUILT_2
+        "data/cad_exports/2026-12-01_CAD-09_raw/part2_PlateSliderV3.json",  # asbuilt_plate.RAW
+    ],
     "latch_contact": [
         "data/cad_snapshots/2026-12-01_asbuilt.json",   # read by latch_contact (as-built latch polygons)
         "data/cad_snapshots/trigger_v3_*.json",          # profile specs and midarm keep-out

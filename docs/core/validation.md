@@ -39,7 +39,7 @@ Today (2026-12-01) this gives: draw_force `core/sections.py` (limb second moment
 
 ## What counts as the CAD
 
-The engine's `CadSnapshot` (id and sha256 of `data/cad_snapshots/<id>.json`; a run on another snapshot, a changed file, or a snapshot edited in memory all count), plus the CAD files a sim reads directly, by pattern (`CAD_INPUTS` in `validation.py`): latch_contact reads `2026-12-01_asbuilt.json` and `trigger_v3_*.json`; shot_energy reads the newest `data/cad_exports/<id>/` that holds `mass_properties.json`: `mass_properties.json`, `groups.json`, `transforms.json`, and the binary STL meshes that `transforms.json` names (limb and limb clamps, in `masses.py` `_mesh_xy_load`; they set `limb_tip_rigid_length`). Because those mesh paths come from data, the pattern covers every file at any depth in every export folder that holds `mass_properties.json` (`data/cad_exports/*{mass_properties.json}/**`, audit CORE-05.2 finding 1); folders without it (raw dumps, `tools/`) are never picked by `cad_export="auto"` and are left out. An edited, added or removed file there, or a new export that would become the newest, makes shot_energy `changed` until it is re-audited on it. Pattern forms: `a/*.json` matches at that depth only (a `*` never crosses `/`); `a/*/**` every file below each matching folder; `a/*{marker}/**` the same, only for folders that hold `marker` directly. A new sim that reads a CAD file directly must be added to `CAD_INPUTS` by request to CORE. Every audit so far ran on `2026-11-29_baseline`, the only file that loads as a `CadSnapshot`; the registry records that with basis `assumed`.
+The engine's `CadSnapshot` (id and sha256 of `data/cad_snapshots/<id>.json`; a run on another snapshot, a changed file, or a snapshot edited in memory all count), plus the CAD files a sim reads directly, by pattern (`CAD_INPUTS` in `validation.py`): latch_contact reads `2026-12-01_asbuilt.json` and `trigger_v3_*.json`; stow_kinematics (its independent check `independent.py`/`stops.py`/`asbuilt_plate.py`, not the engine `sim.py`) reads `2026-11-29_baseline.json`, `2026-12-01_asbuilt.json`, `2026-12-01_asbuilt_2.json` and `cad_exports/2026-12-01_CAD-09_raw/part2_PlateSliderV3.json`; shot_energy reads the newest `data/cad_exports/<id>/` that holds `mass_properties.json`: `mass_properties.json`, `groups.json`, `transforms.json`, and the binary STL meshes that `transforms.json` names (limb and limb clamps, in `masses.py` `_mesh_xy_load`; they set `limb_tip_rigid_length`). Because those mesh paths come from data, the pattern covers every file at any depth in every export folder that holds `mass_properties.json` (`data/cad_exports/*{mass_properties.json}/**`, audit CORE-05.2 finding 1); folders without it (raw dumps, `tools/`) are never picked by `cad_export="auto"` and are left out. An edited, added or removed file there, or a new export that would become the newest, makes shot_energy `changed` until it is re-audited on it. Pattern forms: `a/*.json` matches at that depth only (a `*` never crosses `/`); `a/*/**` every file below each matching folder; `a/*{marker}/**` the same, only for folders that hold `marker` directly. A new sim that reads a CAD file directly must be added to `CAD_INPUTS` by request to CORE. Every audit so far ran on `2026-11-29_baseline`, the only file that loads as a `CadSnapshot`; the registry records that with basis `assumed`.
 
 ## Which audit covers a sim (`credits`)
 
@@ -73,15 +73,15 @@ Each code file is attributed to the newest covering audit whose audited commit h
 - Python: `TwinEngine().validation(cad=load_snapshot(...), targets=None)` returns a `ValidationReport`. It reads files only; it runs no sim (about 0.1 s on Winder).
 - HTTP: `GET /api/validation?cad_snapshot=<id>`; `POST /api/run` returns it under `validation` (for the run's targets and CAD); `POST /api/cycle` under `validation` (contract 1.1.0).
 
-## State on 2026-12-01 at task/CORE-05 (origin/main ad6a753 merged)
+## State on 2026-12-01 at task/CORE-05 (origin/main 7519c83 merged)
 
 | sim | status | chain | audits covering the code (newest first) |
 |---|---|---|---|
 | draw_force | audited | current | STR-10 |
 | carriage_statics | unaudited | not current | none (owner STR) |
-| stow_kinematics | unaudited | not current | none (owner VIS; STOW-01 in progress) |
-| slider_beam | unaudited | not current | none (owner TRIG) |
-| latch_contact | audited | not current (upstream stow_kinematics) | TRIG-11 |
-| shot_energy | audited | not current (upstream latch_contact, stow_kinematics) | BAL-02 |
+| stow_kinematics | audited | current | STOW-01 |
+| slider_beam | unaudited | not current | none (owner CORE) |
+| latch_contact | audited | current | TRIG-11 |
+| shot_energy | audited | current | BAL-02 |
 
-Gate: closed, blocking carriage_statics, stow_kinematics, slider_beam, latch_contact, shot_energy. Reproduce: `python -m px2_twin.core.validation status`.
+Gate: closed, blocking carriage_statics, slider_beam. Reproduce: `python -m px2_twin.core.validation status`.
