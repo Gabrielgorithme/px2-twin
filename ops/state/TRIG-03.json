@@ -1,6 +1,6 @@
 {
  "task": "TRIG-03",
- "state": "parked",
+ "state": "rework",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -108,12 +108,19 @@
    "to": "parked",
    "by": "AUD-M2",
    "note": "failed audit 3 times; see ops/audits/TRIG-03.*.md"
+  },
+  {
+   "t": "2026-12-01T17:18:47+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 17:25, after audit TRIG-03.3 (third fail). Approach, not size, is wrong: the shoulder flat ignored the heel bond line (271.6 MPa at h 0.31 b 0.05, vs 250), the rebate root check had no axial drag term (bond lost 600 N: 1006-1378 MPa vs 1000), the fit sequence cannot hold rebate-step 0..+0.02 ove"
   }
  ],
  "branch": "task/TRIG-03",
- "by": "AUD-M2",
- "time": "2026-12-01T16:34:23+01:00",
- "note": "failed audit 3 times; see ops/audits/TRIG-03.*.md",
+ "by": "SUP",
+ "time": "2026-12-01T17:18:47+01:00",
+ "note": "SUP 17:25, after audit TRIG-03.3 (third fail). Approach, not size, is wrong: the shoulder flat ignored the heel bond line (271.6 MPa at h 0.31 b 0.05, vs 250), the rebate root check had no axial drag term (bond lost 600 N: 1006-1378 MPa vs 1000), the fit sequence cannot hold rebate-step 0..+0.02 over the 0.31-0.39 band, and the 0.04+-0.01 breaks cannot be inspected with his means. Keep Gabriel's 1.0 / 0.35 / 0.65 insert. New direction: radiused undercut reliefs made before hardening (e.g. R 0.1 groove at the rebate root + deep-floor relief at the step face) instead of breaks; root check with axial term, bond intact and lost, 517 and 600 N, as-made surface; pocket first, measure step, then mill rebate to it; build spec names instrument, end-mill corner, heat-treat route (default O1 oil quench, foil, temper, flatness + crack check) as assumed, with the hardening route as a question for Gabriel. Five new acceptance lines on the board (17:25). Nothing relaxed; limits 10 / 250 MPa unchanged.",
  "commit": "3d28fca987114f196ef0a9943c0c5e243ee19409",
  "auditor": "AUD-M2"
 }
