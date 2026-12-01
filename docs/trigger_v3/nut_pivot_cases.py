@@ -176,7 +176,13 @@ def build(design, dev=None, mu=0.15, step_div=1.0, **kw):
         return design_for("legacy17", mu, step_div=step_div)
     if design in ("asbuilt16", "asbuilt17"):
         piv = CAD_BORE_16 if design == "asbuilt16" else BORE_17
-        return design_for(design, mu, asbuilt_spec(piv, **kw), piv, step_div)
+        kw = dict(kw)
+        sh = kw.pop("nut_shift", None)      # whole nut (outline and bore) moved by the screw clearance: [dx, dz]
+        spec = asbuilt_spec(piv, **kw)
+        if sh:
+            piv = (piv[0] + sh[0], piv[1] + sh[1])
+            spec["pivots_B"]["nut"] = list(piv)
+        return design_for(design, mu, spec, piv, step_div)
     variant = design[2:]
     spec, piv = v3_spec(variant, dev)
     return design_for(design, mu, spec, piv, step_div)

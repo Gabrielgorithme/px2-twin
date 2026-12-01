@@ -10,6 +10,8 @@ Sets:
   step     v3b16 / v3c17 / v3a16 / asbuilt16 / asbuilt17: nominal + instances (v3) at half and quarter step, 517 N
   lattice  nominal of every design at hold lattice 2^-8 and 2^-10 deg, 517 N
   chord    asbuilt16 / asbuilt17 with the CAD outlines discretised at chord 0.0005 mm (default 0.002), nominal x mu x load
+  play     asbuilt16 / asbuilt17 with the whole nut moved +-0.15 mm in x and in z (CAD-12 pivot_pins: the M3 screw's
+           r 1.35 reduced shank in the r 1.5 NutV2 bore), nominal x mu x load
 Uses at most 4 worker processes by default (Winder load rule of the task notes).
 """
 import json
@@ -43,6 +45,9 @@ def jobs(sets):
     if "lattice" in sets:
         out += [(dsg, "nominal", None, mu, 517.0, 1.0, {"_lattice": L}) for L in (8, 10)
                 for dsg in V3 + AB + ("legacy17",) for mu in MUS]
+    if "play" in sets:      # CAD-12 pivot_pins: M3 screw r1.35 reduced shank in the r1.5 NutV2 bore, 0.15 mm radial
+        out += [(dsg, "nominal", None, mu, F, 1.0, {"nut_shift": sh}) for sh in ([0.15, 0.0], [-0.15, 0.0], [0.0, 0.15], [0.0, -0.15])
+                for dsg in AB for mu in MUS for F in LOADS]
     if "chord" in sets:
         out += [(dsg, "nominal", None, mu, F, 1.0, {"chord": 0.0005}) for dsg in AB for mu in MUS for F in LOADS]
     return out
