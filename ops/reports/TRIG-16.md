@@ -44,7 +44,7 @@ trigger_v3_candidate f03b7e3058a06274 f03b7e3058a06274
 ```
 (run from `C:\PX2work\run\TRIG.scratch`, where `before/` and `after/` hold the run outputs; not committed, 5 MB+ each.)
 
-Full suite (`python -m pytest -q -p no:warnings`, run once at HEAD with the docs commit): 188 tests, progress line all passes, no F or E (this repo's pytest prints no summary line under -q). Own file: 15 passed.
+Full suite (`python -m pytest -q -p no:warnings`, run twice: the first run, chained after the preset runs, had its last lines cut by `tail`; the second at the docs commit): 188 tests, progress line all passes, no F or E (this repo's pytest prints no summary line under -q). Own file: 15 passed.
 
 ## Assumptions
 - Chord-error bound on spline polylines: the edge bends no more sharply between samples than the sharpest circle
