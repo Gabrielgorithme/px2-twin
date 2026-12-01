@@ -15,10 +15,11 @@
 - Cause: `tools/drift.py` exits 3 because `data/cad_snapshots/2026-12-01_anchor_envelope.json` is not in `KNOWN_SNAPSHOTS` of `px2_twin/core/drift.py` (CORE's file; the gate arrived with CORE-09).
 - Request **CORE-1796110814** asks CORE to add one entry classifying the file as "not a CAD reading". Blocker event recorded.
 - Do not edit `drift.py` or the test from this lane, and do not move or rename the snapshot (other tasks cite its path).
+- **Session 4 (08:41–10:20):** SUP answered at 08:57 (decisions/SUP.md, tick 08:57): new task **CORE-23** (priority 1) adds the entry; CAD-10 now depends on CORE-23 and resubmits after merging main, no content work. At 10:01 CORE-23 had not started (no state file) and the entry was not on origin/main (polled every 3 min, 08:42–10:01, log `CAD.scratch/poll_core23.txt`). origin/main merged into the branch at 10:02 (brought STR-06's change to `px2_twin/sims/draw_force/sim.py`); chain rerun in `CAD.scratch/cad10_r11` (11 min 41 s): all 12 json files byte-identical to `cad10_r9`, `snap.json` identical to the committed snapshot, figure identical to `docs/cad/anchor_envelope_top.png`. Nothing to recommit. pytest not rerun this session (the one failure cannot clear before CORE-23 merges).
 
 ## Next session
 1. `git fetch origin && git merge origin/main`.
-2. Check: `grep -n anchor_envelope px2_twin/core/drift.py`. If the entry is there:
+2. Check: `grep -n anchor_envelope px2_twin/core/drift.py` (and `ops/state/CORE-23.json` in the main clone). If the entry is there:
    - `python -m pytest -q` (one run, about 10–30 min on this PC). If green:
    - in `ops/reports/CAD-10.md`, section Acceptance, replace the "pytest green: FAIL" block with PASS and the new counts; say in one line that CORE-1796110814 was done;
    - move this note to `ops/reports/_archive/CAD-10.wip_2026-12-01.md` (do not delete);
