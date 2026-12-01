@@ -126,5 +126,5 @@ Reading, as advice: **B250**. Gabriel picks.
 
 ## Tests
 
-- **Own package.** `python -m pytest -q px2_twin/sims/bolt/test_sim.py`: 9 passed (one new test, `test_string_z_over_the_guide`).
-- **Full suite.** `python -m pytest -q -p no:cacheprovider` on commit b87d07b (the last code commit; later commits change only this report): **all passed**: dots only, no F or E, exit 0; started 17:16, finished 17:42 on WINDER (about 26 min, with the all-presets run sharing the PC). Warnings only: the starlette/httpx deprecation, and scipy quad roundoff in `test_sections_ripped`. Log: `C:/PX2work/run/BAL.scratch/BAL-08/full_suite_rw1.txt`.
+- **Own package.** `python -m pytest -q px2_twin/sims/bolt`: 10 passed. One new test, `test_offset_csv_is_the_plugins`: the CSV behind the moment table equals the plugin's `string_at_nock` within 1e-3 mm, and the offset over the guide is above 0.8.
+- **Full suite.** `python -m pytest -q -p no:cacheprovider` on commit db6aacc (the later commit 9a6a72d changes only two sentences of bolt.md): **all passed**: dots only, no F or E, exit 0. It ran from 18:57 to 19:42 on WINDER, with other lanes sharing the CPU. Warnings only: the starlette/httpx deprecation, and scipy quad roundoff in `test_sections_ripped`. Log: `C:/PX2work/run/BAL.scratch/BAL-08/full_suite_rw2.txt`.
