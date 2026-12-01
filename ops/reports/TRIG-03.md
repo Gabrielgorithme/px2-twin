@@ -84,7 +84,7 @@ Variant A (s_in 2.88) passes acceptance line 1 only through the wall share. Its 
 - **7075 under the tip (pre-existing, TRIG-09).** The R8 periphery thins the 7075 under the tip to 0.33–0.35 at s ≈ 1.3–1.4, as on the released nut. Option A does not change it. R5 (≥ 1.0) is not met there on either geometry. This is TRIG-09's item.
 - **Tolerance, convergence and CAD.** No gate-3 tolerance sweep on the A2 spec, and no tilt term. Convergence is not redone (TRIG-01 step, N_ns identical to the converged runs). No CAD check.
 - **Third direction.** The y direction (dowel tilt loading one end of the shoulder) was not computed.
-- **Full test suite.** `python -m pytest -q` was run on commit 1feeb37; the result is in the Result line of the submission (see below). After it started, only feature text in the generator changed (seating and assembly notes); the TRIG test files were rerun after that change: pass.
+- **Full test suite.** `python -m pytest -q` on commit 1feeb37 exited with code 0 and no failures. It took about 50 min on the loaded Winder (logged as an event). After it started, only feature text in the generator changed (seating and assembly notes). The TRIG test files were rerun after that change: 22 passed.
 
 ## For the next lane
 
