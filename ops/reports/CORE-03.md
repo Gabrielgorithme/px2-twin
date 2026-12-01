@@ -234,7 +234,12 @@ ignored: now refused.
    `{item: {value, provenance, source[, unit]}}`, the exact shape `load_mass_model(overrides=...)` takes, so
    the loader needs no change. File to read: `docs/core/calibration.md`.* (Also sent as request
    BAL-1796100137.)
-6. **Rework 5, full suite: 465 of 465 pass, exit 0.** Run as `python -m pytest -q -p no:cacheprovider` on
+6. **Rework 5, full suite on the submitted code: 474 passed, exit 0.** Run as
+   `python -m pytest -p no:cacheprovider` on `fe319dc`, this branch merged with `origin/main` `1f30d84`
+   (TRIG-11 and everything else on main first, CORE-03 last). Output: "474 passed, 4 warnings in
+   1976.18s", 15:01:16 -> 15:34:14 on a loaded Winder (`C:\PX2work\run\CORE.scratch\r5\full_suite2.txt`).
+   After `fe319dc` only this report changed.
+   The run before it gave 465 of 465 pass, exit 0. It was run as `python -m pytest -q -p no:cacheprovider` on
    `659db1d`, this branch merged with `origin/main` `0ff4a53`: STR-06, CORE-02, BAL-02 and everything else
    on main first, CORE-03 last. 14:23:04 -> 14:44:52 on Winder. The count is 465 dots and
    `--collect-only` collects 465; with `addopts = "-q"` the run is `-qq` and prints no summary line. After
@@ -316,8 +321,8 @@ back into "takes effect" with no CORE change once BAL's change lands.
   - With `origin/task/BAL-03` only `tests/test_calibration.py` was run on the scratch merge, not the
     full suite (acceptance 6).
   - Winder was slow from about 15:00: four full pytest runs in parallel (this one and three from other
-    lanes). The second full suite was at 30 % after 23 min; the first took 22 min in total. Logged with
-    the helper (`event info`). Nothing hung.
+    lanes). The second full suite took 33 min against 22 min for the first. Logged with the helper
+    (`event info`). Nothing hung.
   - `sim_package` finds a sim by the package its class is defined in. A sim of another package that
     reads `shot_energy`'s file without declaring the namespace cannot be seen by core.
   - Not done: the CLI `calibrate` line "Launch models (px2_twin/sims/shot_energy, outside the engine
