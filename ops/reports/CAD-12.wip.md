@@ -32,3 +32,6 @@ Before this run, the first 224 tests passed. I did not change the test or drift.
 - Builder rerun: 150/150, snapshot sha256 0dce708d… unchanged. `tests/test_drift.py`: 5 failed, 122 passed, the same five tests, drift CLI exit 3.
 - Parked CAD-12 with the question (fourth session; protocol says park rather than stall). No SolidWorks work this session; lock not taken.
 - To unpark: once CORE adds the two entries on main, merge `origin/main`, run `PY -m pytest -q`, fill PYTEST_RESULT in `ops/reports/CAD-12.md`, submit.
+
+## Session 5 (2026-12-01 evening, MSI)
+- CORE-30 merged on main; branch already contains origin/main. `tests/test_drift.py` passes; full suite 510 passed, exit 0. Builder 150/150, sha256 unchanged. Report updated, task submitted. No SolidWorks.
