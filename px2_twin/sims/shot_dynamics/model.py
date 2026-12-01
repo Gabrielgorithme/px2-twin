@@ -37,6 +37,7 @@ Units: mm, N, J, g, m/s, s; integration in SI.
 from __future__ import annotations
 
 import math
+from bisect import bisect_right
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -72,6 +73,55 @@ class _Tab:
             i = self.n - 1
         f = u - i
         return [c[i] + f * (c[i + 1] - c[i]) for c in self.cols]
+
+
+class CellPoly:
+    """Exact piecewise form of a bicubic RectBivariateSpline: one tensor-product cubic per knot cell,
+    evaluated in plain Python (value, d/dy, d/dx in one call). Outside the knot box the end cell's
+    polynomial is extended (smooth extrapolation; scipy's ev clamps instead)."""
+
+    def __init__(self, spl: RectBivariateSpline):
+        tx, ty = (np.unique(np.asarray(k_, float)) for k_ in spl.get_knots())
+        self.xk = [float(v) for v in tx]
+        self.yk = [float(v) for v in ty]
+        nx, ny = len(tx) - 1, len(ty) - 1
+        tt = np.array([0.0, 1.0 / 3.0, 2.0 / 3.0, 1.0])
+        V = np.vander(tt, 4, increasing=True)
+        Vi = np.linalg.inv(V)
+        hx, hy = np.diff(tx), np.diff(ty)
+        xs = (tx[:-1, None] + hx[:, None] * tt[None, :]).ravel()
+        ys = (ty[:-1, None] + hy[:, None] * tt[None, :]).ravel()
+        Z = spl(xs, ys, grid=True).reshape(nx, 4, ny, 4)
+        C = np.einsum("am,imjn,bn->ijab", Vi, Z, Vi)  # C[i, j, a, b] * u^a v^b, u, v in [0, 1]
+        self.C = C.tolist()
+        self.hx, self.hy = hx.tolist(), hy.tolist()
+        self.nx, self.ny = nx, ny
+
+    def eval3(self, x: float, y: float) -> tuple[float, float, float]:
+        """(f, df/dy, df/dx) at (x, y)."""
+        i = bisect_right(self.xk, x) - 1
+        if i < 0:
+            i = 0
+        elif i >= self.nx:
+            i = self.nx - 1
+        j = bisect_right(self.yk, y) - 1
+        if j < 0:
+            j = 0
+        elif j >= self.ny:
+            j = self.ny - 1
+        hx, hy = self.hx[i], self.hy[j]
+        u = (x - self.xk[i]) / hx
+        v = (y - self.yk[j]) / hy
+        c = self.C[i][j]
+        f = fu = fv = 0.0
+        for a in (3, 2, 1, 0):
+            r = c[a]
+            g = ((r[3] * v + r[2]) * v + r[1]) * v + r[0]
+            gv = (3.0 * r[3] * v + 2.0 * r[2]) * v + r[1]
+            fu = fu * u + f
+            f = f * u + g
+            fv = fv * u + gv
+        return f, fv / hy, fu / hx
 
 
 def leg_geometry(cx: float, cy: float, tx: float, ty: float, r: float) -> tuple[float, float, float]:
@@ -210,6 +260,7 @@ class Fields:
         self.wrap = wrap_table if wrap_table is not None else build_wrap_table(fam, beta, cam_polyline)
         w = self.wrap
         self.spl = RectBivariateSpline(w["beta"], w["s"], w["delta"], kx=3, ky=3)
+        self.poly = CellPoly(self.spl)
         self.delta_on_family_max_mm = float(np.max(np.abs(self.spl.ev(beta[1:], s[1:]))))
         ratio = fam.Ts / fam.Tp
         k = ea_n / (fam.Lp + ratio**2 * fam.Ls)  # N/mm per half
@@ -344,7 +395,7 @@ def simulate(
     dt = dt_us * 1e-6
     I_TP, I_DTP, I_K, I_DK, I_MU, I_DMU = (ix[k] for k in ("tp", "dtp", "k", "dk", "mu", "dmu"))
     I_DUC, I_UC, I_RATIO, I_UPX, I_UPY = ix["dUc"], ix["Uc"], ix["ratio"], ix["upx"], ix["upy"]
-    spl_ev = f.spl.ev
+    poly3 = f.poly.eval3
     tab, tab_s = f.tab, f.tab_s
     f_fric = rail_mu * mb * G_ACC
     v_eta = 0.05  # m/s, smoothing of the limb-loss sign
@@ -359,9 +410,8 @@ def simulate(
         row = tab.at(b)
         tp, dtp, k, dk = row[I_TP], row[I_DTP], row[I_K], row[I_DK]
         mu = row[I_MU] * 1e-3
-        delta = float(spl_ev(b, s))
-        ex = float(spl_ev(b, s, dy=1))  # d delta / d s: the leg's x direction cosine at the nock
-        dd_db = float(spl_ev(b, s, dx=1))  # d delta / d beta
+        # delta, d delta / d s (the leg's x direction cosine at the nock), d delta / d beta
+        delta, ex, dd_db = poly3(b, s)
         ey = 0.0
         t_el = tp + k * delta
         if t_el <= 0.0:
