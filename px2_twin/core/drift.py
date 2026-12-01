@@ -13,7 +13,7 @@ Three inputs:
   value, so if either side moves the difference is no longer explained.
 
 Statuses: ``match`` (within tolerance), ``drift`` (unexplained difference), ``explained``,
-``pending`` (a CAD counterpart exists but no source gives its value yet; listed, not compared),
+``pending`` (a CAD counterpart is meant but the CAD has no feature for it or no read gives it; the reason says which; listed, not compared),
 ``unread`` (a value this tool is built to read from the snapshots could not be read: the snapshot
 changed shape or a file is missing; counted like a drift, the exit code is 1),
 ``info`` (rules and limits shown beside the CAD value they refer to; never a drift).
