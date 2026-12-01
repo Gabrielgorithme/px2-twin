@@ -163,6 +163,24 @@ def test_plugin_frozen(frozen):
     assert "assumed" in res.provenance and "simulated" in res.provenance
 
 
+def test_offset_csv_is_the_plugins(frozen):
+    """docs/ballistics/bolt_string_offset_frozen_2026_11_29.csv feeds the pitching-moment table of bolt.md section 3
+    (audit BAL-08.2 F5): it must be the plugin's own string-at-nock output, not a stale copy."""
+    from pathlib import Path
+
+    design, cad, out = frozen
+    res, _ = SIM.run(design, cad, _up(out))
+    csv = Path(__file__).resolve().parents[3] / "docs" / "ballistics" / "bolt_string_offset_frozen_2026_11_29.csv"
+    rows = np.genfromtxt(csv, delimiter=",", names=True, skip_header=1)
+    assert len(rows) == len(res.string_at_nock)
+    got = np.array([[q.stroke_mm, q.axis_z_B, *q.z_band_B, *q.z_band_walls_cut_B] for q in res.string_at_nock])
+    want = np.c_[rows["travel_mm"], rows["axis_z_B"], rows["z_lo_drawn"], rows["z_hi_drawn"], rows["z_lo_cut"],
+                 rows["z_hi_cut"]]
+    assert np.allclose(got, want, atol=1e-3)
+    off = rows["z_lo_drawn"] - rows["axis_z_B"]
+    assert off[rows["travel_mm"] >= 7.5].min() > 0.8  # nose-down over the guide, the offset the moment table uses
+
+
 def test_launch_rows_are_shot_energy_unchanged(frozen):
     design, cad, out = frozen
     res, _ = SIM.run(design, cad, _up(out))

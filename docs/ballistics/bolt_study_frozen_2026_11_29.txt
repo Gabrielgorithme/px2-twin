@@ -35,8 +35,8 @@ energy for the shot: STR-11 as merged: build string (CAD path, Lp 184.810) on to
 
 ## 3. The three bolts side by side (EA 300 kN, zeta 0.05)
   id    material      L mm   mass g   gr     CoM mm  FOC %   tip x_B | v m/s (fps)    KE J    eff    method   left in bow J  T peak N/half | 65 % placeholder: KE J, v m/s | BAL-03 submitted (not merged): v, KE, eff
-  B154 7075-T6        196.5   9.979  154.0    99.2   0.48    14.87 |  57.57 (188.9)  16.536  0.845 closure    2.860       1151 |  12.72  50.49 | 58.38, 17.00, 0.869
-  B250 Ti-6Al-4V      201.9  16.202  250.0   101.9   0.47    20.27 |  47.35 (155.3)  18.160  0.928 closure    1.298        707 |  12.72  39.62 | 47.45, 18.23, 0.932
+  B154 7075-T6        196.5   9.979  154.0    99.2   0.48    14.87 |  57.57 (188.9)  16.536  0.845 closure    2.860       1151 |  12.72  50.49 | 58.39, 17.01, 0.869
+  B250 Ti-6Al-4V      201.9  16.202  250.0   101.9   0.47    20.27 |  47.35 (155.3)  18.160  0.928 closure    1.298        707 |  12.72  39.62 | 47.45, 18.24, 0.932
   B400 carbon steel   183.8  25.920  400.0    92.8   0.50     2.17 |  38.16 (125.2)  18.875  0.965 closure    0.605        425 |  12.72  31.33 | 38.08, 18.80, 0.961
   string EA band (assumed), efficiency [method]:
     EA  150 kN: B154 56.29 m/s 0.808 [reference_2dof]; B250 46.01 m/s 0.876 [closure]; B400 37.75 m/s 0.944 [closure]

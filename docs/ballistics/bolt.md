@@ -23,12 +23,12 @@ Energy for the shot: **19.567 J** above brace. This is STR-11's build string on 
 | left in the bow and strings at exit | 2.86 J | 1.30 J | 0.61 J |
 | string peak per primary half (closure) | 1151 N | 707 N | 425 N |
 | North Star's 65 % placeholder (`assumed`): J, m/s | 12.72, 50.5 | 12.72, 39.6 | 12.72, 31.3 |
-| BAL-03 as submitted (not merged, not audited), its nominal nock (kink 1.25): m/s, J, eff | 58.38, 17.00, 0.869 | 47.45, 18.23, 0.932 | 38.08, 18.80, 0.961 |
-| BAL-03's model at this nock (kink 0.585), masses within 7 mg of these (scratch run, not merged) | 58.38, 17.01, 0.869 | 47.43, 18.22, 0.931 | 38.04, 18.76, 0.959 |
+| BAL-03 as submitted (not merged, not audited), its nominal nock (kink 1.25): m/s, J, eff | 58.39, 17.01, 0.869 | 47.45, 18.24, 0.932 | 38.08, 18.80, 0.961 |
+| BAL-03's model at this nock (kink 0.585), masses within 7 mg of these (scratch run, not merged) | 58.40, 17.02, 0.870 | 47.44, 18.23, 0.931 | 38.04, 18.76, 0.959 |
 | peak force on the bolt, BAL-03's model at this nock | 298 N at 1.18 ms | 400 N at 1.21 ms | 524 N at 1.26 ms |
 
 - Every row comes from BAL-02's closure (`method` = closure); none needed the reference solution at EA 300 kN. At EA 150 kN the 154 gr row comes from the reference.
-- **The 65 % placeholder is now beaten by the model at every mass.** BAL-02 gives 0.845 to 0.965, an upper estimate with no limb modes, hysteresis or friction. BAL-03 (submitted, not merged) agrees within 2.6 % on efficiency, and within 1.4 % on speed at this nock. Per Gabriel, the 65 % stays the North Star's assumed figure until BAL-03 is merged. It is not edited here.
+- **The 65 % placeholder is now beaten by the model at every mass.** BAL-02 gives 0.845 to 0.965, an upper estimate with no limb modes, hysteresis or friction. BAL-03 (submitted, not merged; 63c71c9) agrees within 2.9 % on efficiency (0.870 against 0.845 at 154 gr) and within 1.5 % on speed at this nock. The earlier "2.6 %" understated the 154 gr gap. Per Gabriel, the 65 % stays the North Star's assumed figure until BAL-03 is merged. It is not edited here.
 - From 154 to 250 gr the bolt gains 1.62 J and the string peak drops by 445 N per half. From 250 to 400 gr it gains 0.72 J and drops another 282 N.
 - **The 11 J floor.** All three clear it on this 1.00 % build at E 35. Whether they clear it at 0.77 % is open: the stored energy at 0.77 % is not simulated. Rough figures, **`assumed`** energies times the simulated efficiencies above (study §3):
 
@@ -38,7 +38,7 @@ Energy for the shot: **19.567 J** above brace. This is STR-11's build string on 
 | interview figure, 25 mm unripped, 15–18 J | 12.7–15.2 J | 13.9–16.7 J | 14.5–17.4 J |
 | interview figure, 30 mm, 18–21 J | 15.2–17.7 J | 16.7–19.5 J | 17.4–20.3 J |
 
-  Today's limb scaled down to 0.77 % misses the floor at 154 and 250 gr. A wider limb at 0.77 % (Gabriel's route) clears it with every bolt, if the interview figures hold. The heavier bolt is worth about 1.4 J of that margin at these energies.
+  Today's limb scaled down to 0.77 % misses the floor at 154 and 250 gr, and B400 sits at it (11.19 J on an `assumed` scaling, 0.19 J over, inside that scaling's error). A wider limb at 0.77 % (Gabriel's route) clears it with every bolt, if the interview figures hold. The heavier bolt is worth about 1.4 J of that margin at these energies.
 - **Reading (advice, not a decision): B250.** It recovers about 70 % of what is left to gain over B154 (1.62 of 2.34 J). It cuts the after-shot string peak by 39 %. It still leaves at 47 m/s. B400 adds 0.72 J and leaves at 38 m/s; its tip sits 11.8 mm inside the body front. B154 is the benchmark's weight. Its shaft has the least buckling margin (§5), and its string peak is 2.7 × the B400's. BAL-04 has the after-shot loads. At 0.77 % strain the heavier bolts also carry more of a thinner margin over 11 J (table above).
 
 ## Audit #1 (BAL-08.1), what changed
@@ -142,7 +142,7 @@ Past that the groove guides the tang, pushed by a fraction of the bolt's weight 
 
 Negative: the string below the axis, a nose-up moment. Positive: above, nose-down.
 
-- **Two phases.** The walls lift the string from 0.99 mm of travel; it crosses the Ø5 axis at 1.49 mm, and from 7.5 mm to brace it bears 0.82 to 0.83 mm above the axis. The peak force on the bolt falls before that: BAL-03 (unmerged) puts it about 0.1 mm into the stroke, where the string is still at its free z, 0.11 mm under the axis (0.57 with the latch's lower z).
+- **Two phases.** The walls lift the string from 0.99 mm of travel; it crosses the Ø5 axis at 1.49 mm, and from 7.5 mm to brace it bears 0.82 to 0.83 mm above the axis. The largest force on the bolt falls before that: BAL-03 (unmerged) puts it 0.13 to 0.23 mm into the stroke, where the string is still at its free z, 0.11 mm under the axis (0.57 with the latch's lower z). **But the force over the guide is not small** (audit #2 F5): in BAL-03 the string leaves the nock after the snap and strikes it again, at 10 to 12 mm of travel for B250 and B400 (254 and 354 N) and near 114 mm for B154 (241 N), while the string rides 0.82 mm above the axis. Both phases matter; the table below has both.
 - **The tang still holds the string** over both phases: margin 0.97 mm to the tang top less its 0.2 break (check `bolt_string_on_tang`, now latch to brace).
 - **The auditor's figures reproduce** within 0.02 mm (0.61 at 4 mm against 0.62 here, 0.82 against 0.82 to 0.83).
 - **Cut the walls and the first version's picture comes back.** The string then stays in its plane and the trough rises under it, so the offset grows from 0.11 below at the latch to 0.55 below at brace.
@@ -156,18 +156,31 @@ Negative: the string below the axis, a nose-up moment. Positive: above, nose-dow
 | 6 | 26.00 | −1.07 to −0.61 | +0.32 to +0.33 | −1.07 to −0.61 | +0.18 / −0.82 | 2.43 / 0.06 | 0.78 | 8.0 / 12.5 / 22.2 |
 | 7 | 26.50 | −1.57 to −1.11 | −0.18 to −0.17 | −1.57 to −1.11 | −0.32 / −1.82 | 1.95 / −0.44 | 1.28 | 10.8 / 17.1 / 30.2 |
 
-- **The pitching moment is force times offset, and the force peaks at the snap.** At the snap (BAL-03: 298 to 524 N) the offset is the latch column; over the guide the force is the stroke mean (117 to 129 N). The largest moment per OD, with 524 N at the snap and 129 N over the guide:
+- **The pitching moment is force times offset, in both phases** (audit #2 F5; the first rework multiplied the over-guide offset by the stroke-mean force, 117 to 129 N = KE / 145 mm, and got 107 N·mm: wrong by 1.9 to 2.7 ×).
+  - **Snap phase** (travel under 0.99 mm, before the walls lift the string): BAL-03's peak force (298 / 400 / 524 N) times the latch column, as an envelope. Where in the first 0.2 mm the string goes from latch_contact's z 24.93 back to its plane at 25.39 is not modelled, so the low end assumes it is already back (offset 0.11 for Ø5) and the high end assumes it is still at 24.93 (0.57).
+  - **Guide phase** (0.99 mm to brace): BAL-03's force history, m·dv/dt while the string is on the nock, times the plugin's offset at each station (`bolt_bal03_moment.py` on `bolt_string_offset_frozen_2026_11_29.csv`, output `bolt_bal03_moment.txt`). The result is the same at 1 µs and 0.5 µs recording. The offsets for Ø6 and Ø7 are Ø5's minus 0.5 and 1.0.
+  - The largest moment, N·mm, walls as drawn (+ nose-down, − nose-up; BAL-03 at 63c71c9, not merged, not audited; simulated on assumed inputs):
 
-| OD | at the snap, N·mm | over the guide, N·mm | largest |
-|---|---|---|---|
-| **5** | **58–299** | **107** | **299** |
-| 6 | 320–561 | 43 | 561 |
-| 7 | 582–823 | 23 | 823 |
+| OD | mass | snap, envelope | guide phase, from BAL-03's history | largest |
+|---|---|---|---|---|
+| **5** | B154 | −33 to −170 | **+199** (241 N at 114 mm) | **199, guide phase** |
+| **5** | B250 | −44 to −228 | **+208** (254 N at 10.5 mm) | **228** |
+| **5** | B400 | −58 to −299 | **+291** (354 N at 11.7 mm) | **299** |
+| 6 | B154 / B250 / B400 | −182 to −319 / −244 to −428 / −320 to −561 | +79 / +81 / +114 | 319 / 428 / 561 |
+| 7 | B154 / B250 / B400 | −331 to −468 / −444 to −628 / −582 to −823 | −42 / −140 / −292 | 468 / 628 / 823 |
 
-- **Ø5 stays** (reversible in `bolts_v1.json`; decision logged). It gives the smallest peak moment of any buildable size, with the walls as drawn or cut. The old reason ("the smallest stock whose axis is not below the string") held only at the latch, and is withdrawn. By that old criterion applied over the guide, Ø7 would win; by force × offset, it is the worst.
+  - The auditor's figures reproduce exactly: 199 / 208 / 291 N·mm at 113.9 / 10.5 / 11.7 mm.
+  - **Walls cut** (CAD-1796133406): the string stays under the Ø5 axis. The guide phase gives −112 / −101 / −85 N·mm, so the snap governs at 170 / 228 / 299.
+  - The guide-phase force comes from BAL-03's separation and re-strike of the string on the nock (audit #2 O5). If BAL-03's audit finds that this is a contact-model artefact, the guide phase falls back towards the rigid energy balance (241 / 208 / 180 N·mm, auditor's run). The quasi-static draw force at 6.5 mm (447 N × 0.82 = 366 N·mm) is the upper bound.
+
+- **Ø5 stays** (reversible in `bolts_v1.json`; decision logged). It gives the smallest largest moment of any buildable size, at every mass, with the walls as drawn or cut. **The margin is thin for B400:** 299 against Ø6's 561 at the snap, but its own guide phase (291) is only 3 % under its snap (299). For B154 the guide phase governs (199 against 170). The first rework's "Ø5 wins by a factor of 3" (299 against 107 over the guide) is withdrawn. The old reason ("the smallest stock whose axis is not below the string") held only at the latch, and is withdrawn. By that old criterion applied over the guide, Ø7 would win; by force × offset, it is the worst.
 - **Ø4 is out.** Its 4 mm tang would sit in the groove floor, and a 7075 Ø4 rod buckles at 274 N, under the 507 N at the latch.
 - **Ø7 is out on moment, on the CAD pose (−0.44), and on the spring.** A full Ø7 section sits 1.82 mm into the BoltSpring hump. The first version said "0.16 clear"; it had read the lip.
-- **Which way the moment acts matters for the hold-down, not for the choice.** Nose-up at the snap: the rear bears in the trough and the front tends to lift. With Ø5 at 524 N × 0.11 to 0.57 mm, the moment needs 0.6 to 3.2 N at the front, against the bolt's weight of 0.1 to 0.25 N. Nose-down over the guide: the front bears and the rear tends to lift, 1.2 N at 129 N × 0.83 mm. The BoltSpring is over the bolt only for the first 7.5 mm, until the nock passes the hump. Neither phase is held by weight alone. Whether the bolt actually lifts in the time available is BAL-05's dynamics.
+- **Which way the moment acts matters for the hold-down, not for the choice.** Nose-up at the snap: the rear bears in the trough and the front tends to lift. With Ø5 at 524 N × 0.11 to 0.57 mm, the moment needs 0.6 to 3.2 N at the front, against the bolt's weight of 0.1 to 0.25 N. Nose-down over the guide: the front bears and the rear tends to lift. Per mass, B154 / B250 / B400 (lever: half the bolt length, so the force is comparable with the weight, which acts there; at the far end it is half this):
+  - **Snap, nose-up** (Ø5, 0.57 mm): 170 / 228 / 299 N·mm, **1.7 / 2.3 / 3.3 N**.
+  - **Guide, nose-down** (Ø5, from BAL-03's history): 199 / 208 / 291 N·mm at 114 / 10.5 / 11.7 mm of travel, **2.0 / 2.1 / 3.2 N**. The first rework's 1.2 N (at 129 N) is withdrawn.
+  - **Against the weight:** 0.10 / 0.16 / 0.25 N.
+  - **The BoltSpring does not cover the guide phase.** It is over the bolt only for the first 7.5 mm, until the nock passes the hump, and all three guide-phase peaks fall later. Neither phase is held by weight alone. Whether the bolt actually lifts in the time available is BAL-05's dynamics.
 
 **One drawing, three materials.** The geometry is the same for all three: Ø5 rod, the tang above, a 10 mm solid cone point. Only the length changes, set so each bolt hits its mass (`length_for_mass`). Solid rods carry no bonded joint: the nock is the rod. Study §7 compares other ways to the same masses:
 
@@ -182,7 +195,7 @@ Negative: the string below the axis, a nose-up moment. Positive: above, nose-dow
 - **Flats.** The four flats of the tang are outside cuts on the rod held in a V-block. 7075 goes on the Genmitsu; Ti and steel go on the school mill at low speed (the Genmitsu takes no sustained steel).
 - **Ends.** The R 1.25 plan round and the 0.2 edge breaks are filed. The cone point is filed or milled with the rod turning in a hand drill.
 - **Feasibility.** Every step is possible, and the titanium is the slowest.
-- **Tang root.** Where the flats stop, the tang meets the full Ø5 at the end mill corner, R 1.0 at least with the Ø2 cutter. Under 600 N, with the largest string offset of the stroke (0.83 mm, over the guide), the nominal 135 MPa rises to about 200 to 270 MPa with Kt 1.5 to 2 (assumed). That is 1.9 / 3.3 / 1.3 × under yield for 7075 / Ti / steel at Kt 2. It is conservative twice over: the 600 N acts at the latch, where the offset is at most 0.57 (the first version's 112 MPa), and over the guide the force is the 117 to 129 N stroke mean.
+- **Tang root.** Where the flats stop, the tang meets the full Ø5 at the end mill corner, R 1.0 at least with the Ø2 cutter. Under 600 N, with the largest string offset of the stroke (0.83 mm, over the guide), the nominal 135 MPa rises to about 200 to 270 MPa with Kt 1.5 to 2 (assumed). That is 1.9 / 3.3 / 1.3 × under yield for 7075 / Ti / steel at Kt 2. It is conservative once, not twice (audit #2 F5): the largest force (298 to 524 N) acts at the latch, where the offset is at most 0.57 (the first version's 112 MPa at 600 N). Over the guide, at the 0.82 offset, BAL-03's force reaches 241 / 254 / 354 N, not the 117 to 129 N stroke mean. At 354 N × 0.82 the tang carries 79 MPa nominal, under the 135 MPa design case.
 - **Balance.** All three balance at the middle (FOC +0.5 %) because the rods are uniform. Flight is out of scope, but a flying bolt needs FOC and vanes; see §8.
 
 ## 4. The launch, per mass
@@ -206,7 +219,7 @@ The design load is 600 N, the nut overload (North Star §4). The force on the ho
 | tang buckling, fixed-free (18 mm) | 2.8 kN | 4.5 kN | 8.1 kN |
 
 - **Against 600 N, B154 has the thin margin.** Its 7075 rod reaches Euler at 1.14 × 600 N under a constant load. A uniform rod pushed at one end carries a load that falls along it, which gives about 2 ×.
-- **The bolt never sees 600 N.** BAL-03's model as submitted (scratch run at this nock, not merged; `bolt_bal03_crosscheck.txt`) puts the peak force on the bolt at **298 / 400 / 524 N** (154 / 250 / 400 gr). It comes 0.11 to 0.19 ms after the string comes taut, about 0.1 mm into the stroke, and reads the same at 10 µs and 2 µs recording. The mean force over the stroke is 117 to 129 N.
+- **The bolt never sees 600 N.** BAL-03's model as submitted (scratch run at this nock, not merged; `bolt_bal03_crosscheck.txt`) puts the peak force on the bolt at **298 / 400 / 524 N** (154 / 250 / 400 gr). It comes 0.11 to 0.19 ms after the string comes taut, about 0.1 mm into the stroke, and reads the same at 10 µs and 2 µs recording. The mean force over the stroke is 117 to 129 N, but it is not the force while the string rides the guide. There, the string strikes the nock again at 241 / 254 / 354 N (§3).
 - **Margins against those peaks.** Constant-load Euler gives **2.3 / 2.5 / 4.3 ×**; the falling-load figure gives 4.3 / 4.8 / 8.1 ×. At 524 N and the latch's 0.57 mm the tang carries 98 MPa nominal.
 - **Still open.** The peak follows the snap after the slack, so it moves with string EA and damping. BAL-05 owns bolt flex and the dynamic check.
 
@@ -235,7 +248,7 @@ The design load is 600 N, the nut overload (North Star §4). The force on the ho
    - **Status.** WARN `bolt_string_clears_guide`. In BAL-05 (SUP 15:40).
 3. **Where the string bears on the nock changes sign during the stroke** (corrected after audit #1 F1; §3).
    - **At the latch,** where the force peaks: 0.11 to 0.57 mm below the Ø5 axis, nose-up.
-   - **From 1.5 mm to brace, walls as drawn:** the walls hold it up to 0.83 mm above the axis, nose-down.
+   - **From 1.5 mm to brace, walls as drawn:** the walls hold it up to 0.83 mm above the axis, nose-down. BAL-03's force there reaches 241 to 354 N, so the nose-down moment (199 to 291 N·mm) is as large as the nose-up one at the snap (§3).
    - **Walls cut:** below the axis throughout, 0.11 growing to 0.55 at brace, as the trough rises 0.174° under a string that stays in its plane.
    - The first version's "0.11 to 0.57 below, nose-up through the stroke" holds only with the walls cut. Correction sent to SUP for BAL-05's acceptance line.
 4. **The CAD's drawn Load pose is not the build's.** Its string is 20 mm shorter than the build string, so it leaves the nock at a shallower angle (cam tangent point y 14.96 against 32.0). That is why the tang is 18 and not 12 (§2). It is noted for anyone who checks the bolt against the CAD pose.

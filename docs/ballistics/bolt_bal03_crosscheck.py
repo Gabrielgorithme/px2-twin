@@ -1,4 +1,4 @@
-"""BAL-08 cross-check against BAL-03's time-domain model as submitted (task/BAL-03, commit 2c23975; NOT merged,
+"""BAL-08 cross-check against BAL-03's time-domain model as submitted (task/BAL-03, commit 63c71c9; NOT merged,
 NOT audited). Evidence for docs/ballistics/bolt.md sections 2 and 5, not a result of the bolt plugin.
 
 Run from a checkout of task/BAL-03 (the module px2_twin.sims.shot_dynamics exists only there):

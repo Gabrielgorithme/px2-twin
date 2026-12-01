@@ -39,9 +39,9 @@ from px2_twin.sims.shot_energy.energy import ShotPath, launch
 from px2_twin.sims.shot_energy.masses import latest_cad_export, load_mass_model, virtual_mass
 from px2_twin.sims.shot_energy.sim import SIM as SHOT
 
-# BAL-03 as submitted (task/BAL-03, ops/reports/BAL-03.md, build case: STR-11 string, E 19.567 J, nock half width
-# 1.25 sharp, EA 300 kN). NOT merged, NOT audited: quoted for comparison, not computed here.
-BAL03_SUBMITTED = {154: (58.375, 17.003, 0.869), 250: (47.446, 18.233, 0.932), 400: (38.082, 18.795, 0.961)}
+# BAL-03 as submitted (task/BAL-03 63c71c9, rework 3, ops/reports/BAL-03.md, build case: STR-11 string,
+# E 19.567 J, nock half width 1.25 sharp, EA 300 kN). NOT merged, NOT audited: quoted for comparison, not computed here.
+BAL03_SUBMITTED = {154: (58.388, 17.010, 0.869), 250: (47.451, 18.237, 0.932), 400: (38.084, 18.797, 0.961)}
 
 
 def main(preset: str = "frozen_2026_11_29") -> str:
