@@ -122,7 +122,7 @@ A and A2 stay as parameter files with their numbers.
 - **Tolerance Monte Carlo and latch convergence** on the A4 spec: not redone. The face, contacts and the dowel path are those of the released geometry. The beam model's own convergence was done: grid halved twice and load step halved, A4 root 32.12 / 32.22 / 32.13 MPa (`trig03_tip_root_convergence.py`).
 - **R5 under the tip near the catch edge** (< 1.0 beyond s ≈ 0.94): as released, TRIG-09.
 - **CAD.** Not checked; Winder, not a CAD task.
-- **Full suite.** `python -m pytest -q` on the merged branch: FULL_SUITE_RESULT.
+- **Full suite.** `python -m pytest -q` on the merged branch (code as in commit f844548; later commits are docs only): 474 tests, all passed, exit 0, 25 min 19 s on Winder (15:24–15:49, 34 python processes on the PC at the start; logged as an event). Only warnings: scipy IntegrationWarning in `draw_force/test_sections_ripped.py`. Log: `audit_out/trig03_full_suite_rw2.txt` (git-ignored).
 
 ## For the next lane
 
