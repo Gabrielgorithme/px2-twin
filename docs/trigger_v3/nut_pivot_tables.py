@@ -143,6 +143,35 @@ def main(path, out):
             continue
         print(f"| {dsg} | {len(rs)} | " + " | ".join(str(sum(not status(r)[k] for r in rs)) for k in val) + " |")
 
+    # item 2 of request TRIG-1796084562: latched nut-sear contact relative to the corners, patch edge, next to R3
+    print("\n## Latched nut-sear contact against the corners (item 2), with R3\n")
+    print("Corner distance = twin measure (convex turn >= 30 deg within 0.25 mm), latched frame. Patch half-width b: Hertz "
+          "line contact, steel on steel E* 115 385 MPa (assumed), on the common width of the pair (as-built 6.80 mm, v3 6.6 mm); "
+          "radius 1.5 mm (v3 nose dowel on the flat blade). As-built: the sear bears with a vertex (radius 0), b is not "
+          "defined and the patch edge is the corner itself.\n")
+    print("| design | case | mu | F N | contact B | nut corner mm | sear corner mm | N_ns N | b mm | patch edge to nearest corner mm | R3 mm | patch edge >= 1.0 (R1) |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    summary["item2"] = []
+    import math
+    for dsg in DESIGNS:
+        for c in cases:
+            for mu in (0.05, 0.15, 0.3):
+                for F in (517.0, 600.0):
+                    r = idx.get((dsg, c, mu, F))
+                    if r is None or not r.get("at_latch", {}).get("ns"):
+                        continue
+                    ns = r["at_latch"]["ns"]
+                    nc, sc = ns.get("nut"), ns.get("sear")
+                    v3 = dsg.startswith("v3")
+                    width = 6.6 if v3 else 6.80
+                    b = math.sqrt(4 * (r["N_ns"] / width) * 1.5 / (math.pi * 115385.0)) if v3 else 0.0
+                    edge = min(nc, sc) - b
+                    cb = r["latched_frame"]["contact_ns_B"]
+                    summary["item2"].append({"design": dsg, "case": c, "mu": mu, "F": F, "contact_B": cb, "nut_corner": nc,
+                                             "sear_corner": sc, "b": b, "edge": edge, "R3": r["R3_mm"]})
+                    print(f"| {dsg} | {c} | {mu} | {F:.0f} | ({cb[0]:.3f}, {cb[1]:.3f}) | {nc:.3f} | {sc:.3f} | {r['N_ns']:.0f} | "
+                          f"{b:.4f} | {edge:.3f} | {fmt(r['R3_mm'])} | {'PASS' if edge >= 1.0 else 'FAIL'} |")
+
     # step / lattice / chord / band independence
     print("\n## Step, lattice, chord and trigger-band independence (517 N unless the row says)\n")
     print("| design | case | mu | F | variant | break deg | R3 mm | R4 mm | R1 mm | hold deg | pull N | d break | d R3 | d R4 | d pull | same rule status |")
