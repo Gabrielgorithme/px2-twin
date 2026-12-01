@@ -1,7 +1,7 @@
 {
  "task": "VIS-07",
- "state": "auditing",
- "audits": 0,
+ "state": "rework",
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -24,12 +24,19 @@
    "to": "auditing",
    "by": "AUD-M",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T06:44:15+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-M",
+   "note": "audit #1: rework, see ops/audits/VIS-07.1.md"
   }
  ],
  "branch": "task/VIS-07",
  "by": "AUD-M",
- "time": "2026-12-01T06:28:27+01:00",
- "note": "",
+ "time": "2026-12-01T06:44:15+01:00",
+ "note": "audit #1: rework, see ops/audits/VIS-07.1.md",
  "commit": "bb3a4f3cb9383cf4cef6eafc05a5a13273e76c80",
  "auditor": "AUD-M"
 }
