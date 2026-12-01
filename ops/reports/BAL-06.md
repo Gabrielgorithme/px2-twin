@@ -78,4 +78,4 @@ Mid: 0.65 (NORTH_STAR) was weighed and not proposed, because two of the three pi
 - Calibration (doc §7): measured draw curve + chronograph with two bolt masses + a let-down curve.
 - SUP: findings 1–4 above. NORTH_STAR not edited.
 
-pytest: PENDING
+pytest: `python -m pytest -q -p no:cacheprovider` on e5da6ce (full suite, run once, alone, on WINDER; the report commit on top changes only ops/reports): exit 0, every test dot, no F or E, 100 %; warnings summary only (fastapi testclient deprecation). Took about 35 minutes; logged as an event.
