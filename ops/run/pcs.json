@@ -81,6 +81,11 @@
      "name": "AUD-W",
      "role": "auditor",
      "model": "fable"
+    },
+    {
+     "name": "AUD-W2",
+     "role": "auditor",
+     "model": "fable"
     }
    ]
   }
