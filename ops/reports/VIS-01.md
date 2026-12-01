@@ -1,5 +1,5 @@
 # VIS-01 3D viewer skeleton
-Branch `task/VIS-01`, @@COMMITS@@ commits ahead of origin/main (merged at `ccfcbb2`+77), 2026-12-01. PC Winder. Rework after audit `ops/audits/VIS-01.1.md`; the first report is in `ops/reports/_archive/VIS-01_v1_2026-12-01.md`.
+Branch `task/VIS-01`, 22 commits ahead of origin/main (merged at `ccfcbb2`+77), 2026-12-01. PC Winder. Rework after audit `ops/audits/VIS-01.1.md`; the first report is in `ops/reports/_archive/VIS-01_v1_2026-12-01.md`.
 
 `PY` = `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe`; `S` = `C:\PX2work\run\VIS.scratch` (probes, logs, mutants; not committed).
 
@@ -13,7 +13,7 @@ The 3D view of the first submission, with the eleven audit findings answered. He
 | Cause of the earlier "timeouts" | the viewer's tab was in the background: headless Edge opened tabs of its own 10 to 25 s after start; hidden page, 0 frames, 5.0 s per mouse move | measured |
 | Fresh clone | 3D view loads: `/web/3d/meshes/…/px2.glb` 200, sha256 `ec824a935ff74e17…` = `data/meshes` | measured |
 | Viewer tests | 14 passed (was 9); the three audit mutants (dead orbit, dead pick, dead toggles) each fail | — |
-| Full suite | @@FULL@@ | — |
+| Full suite | `PY -m pytest -q` after merging origin/main: 293 passed, 0 failed, 0 skipped, exit 0, 30 min (07:53 to 08:24, two to four other pytest runs on Winder, CPU 8 to 37 %) | — |
 | Geometry, parts, frame check, materials | unchanged: 191 parts, frame check 0.000 mm, 6 material classes | from CAD / `assumed` |
 | Timeline | 9 phases, 1351 frames (main's latch_contact now gives 337 frames: 253 + 33 + 51), every one a raw sim sample | `assumed` per sim, Return all `assumed` |
 
