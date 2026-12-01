@@ -3,19 +3,61 @@
 Branch `task/STR-14`, 2026-12-01, WINDER. History:
 - submission 1: 0523798;
 - rework 1: 2851367, which audit STR-14.2 judged;
-- rework 2: one merge of origin/main (7386e40, no conflict) and 3 commits, this report's included.
+- rework 2: bc2acb5, which audit STR-14.3 judged;
+- rework 3 (after SUP's unpark, 20:20): one merge of origin/main (f77a0d4, no conflict) and 3 commits, this report's included.
 
-Earlier docs are archived in `docs/strings/_archive/`: `cam_proposal_submission1_0523798.md` and `cam_proposal_rework1_2851367.md`.
+Earlier docs are archived in `docs/strings/_archive/`: `cam_proposal_submission1_0523798.md`, `cam_proposal_rework1_2851367.md` and `cam_proposal_rework2_bc2acb5.md`. The rework-2 report is in `ops/reports/_archive/STR-14.rework2.md`.
 
 Provenance:
 - Every force, energy, strain and hand force is `simulated`: draw_force 1.3.0 (the whole system at every position, cams through `cam_polylines`) and carriage_statics.
 - E is `assumed`: 35 GPa, range 30–40. Forces, energies and hand force scale exactly with E·I.
-- The part's holes and bosses are read here on the export mesh `data/cad_exports/2026-11-30_v1` and from CAD-11's feature list (branch, unaudited).
+- The part's holes and bosses are read on the export mesh `data/cad_exports/2026-11-30_v1` and from CAD-11's feature list. What they carry is read from CAD-02's string sketches (`data/cad_snapshots/2026-12-01_asbuilt.json`).
 - Nothing is measured.
 
 `PY` = `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe`. Run every command from the repository root.
 
-## Rework 2 (audit STR-14.2)
+## Rework 3 (audit STR-14.3, SUP 20:20)
+
+| Item | Answer |
+|---|---|
+| **F1.** D and E remove the primary string's anchor: H2 (Cut-Revolve1) is the post of the primary's end eye (CAD-02), and the proposal "assumed removed" it | **Fixed by moving the post** (SUP option 2). H2 cannot stay: the free cable of D and E passes 0.002 / 0.023 mm from its centre, and its only possible support is at the cable layer. So the same boss, groove, Ø6.97 hole and eye go to a point the free cable never reaches, carried by a cable-layer pillar and a lug of the disc. **D: post (13.4618, 10.5778).** The cord leaves the dead end's R10 groove at −5.15° (today −19.8°) and runs a 22.12 mm tail (today 7.176) to today's eye. **E: post (12.9393, 11.1682)**, −4.20°, tail 22.50. The new `cam_report.primary_post` places it, searching the R10 leaving angle and the post distance, and checks it over brace, draw and over-travel. All clearances are in mm against 1.0 (2.1 for gaps):<br>• eye / legs / tail to today's primary lobe: D 1.68 / 1.38 / 3.46; E 1.66 / 1.25 / 3.09;<br>• eye to the primary's free string: D 1.37; E 4.71;<br>• pillar and lug to the free cable: D 1.39; E 1.15;<br>• lug to H1's cable eye and lead: D 1.52; E 1.14;<br>• lug to the H1 boss: D 3.81; E 2.82.<br>Smallest margin: **D 0.37**, E 0.14 mm. The lug's lower edge starts 12.3° (D) past the cable groove's end. Load (hand formula, `assumed`): the largest primary tension is 301.9 N (D widened, E 40, rear stop). That gives the boss's groove-bottom annulus 7.6 MPa of bending and 15.6 MPa of shear, and the lug neck (12.8 mm wide, 4.3 thick) 17.4 MPa, against 276 MPa (6061-T6, `assumed`). A and C fail the post too (A legs 0.34, C pillar 0.75 mm); they were already rejected. Doc §3, "The primary's end-eye post"; metrics `geometry.{D,E}.primary.end_eye_post`. |
+| What the rework needs 2: say it in doc §3, in `geometry.{D,E}.primary` and in the CAD list; correct "dead end" / "dead-end cord" | **Done.** In doc §3 the H2 row now reads "Moved, unchanged, with today's eye", and the CAD list gains steps 3 and 4. In the metrics, `geometry.*.cable.keeps.H2` says it moves, and `geometry.*.primary.note` says the cord leaves R10 for its eye and does not run to the axle hub. The "primary dead-end cord runs in the 3.9 mm gap" sentence is gone. The R10 → line → R4 → R7.5 hub groove is described as unused, as on today's part (CAD-02). |
+| What the rework needs 3: the primary's built length to the eye for STR-03 | **Given.** Fixed point → throat: D 36.93 mm (today's eye 19.43, so +17.50); E 37.48 (+18.05). Nut → throat on the 30 mm row: D 267.48, E 264.55 (`geometry.*.primary.pitch_length_nut_to_throat_mm`). The twin's Lp (to the fixed point) and every solved number are unchanged: a diff of the regenerated metrics against rework 2 differs only in runtimes, the corrected wording and the new fields. |
+| What the rework needs 4: request CAD-1796146663 | Closed by SUP (20:20). The answer is in CAD-02's snapshot: H1 is the cable eye's post, H2 the primary eye's post. The doc says so. |
+| O1 a new cable is implied | Stated plainly in doc §5. Today's cable eye throat is 14.0 from H1; D needs ≤ 12.05, so Gabriel makes a new cable. |
+| O2 E widened at E 40: 608 N at the rear stop | Kept in every E row (doc §1 widened table, §5, and `widened.E.at_E["40.0"].over_600_at_rear_stop`). |
+| O3 grep the snapshots before a request | Taken. H1 and H2 are now read from `data/cad_snapshots/2026-12-01_asbuilt.json` and checked by a test. |
+| O4 the primary lobe round H1 | Still not checked (listed). |
+
+**Code.**
+- `cam_variants.solve` records `primary_states` (the primary's free span in the cam frame) and `Tp_ov_max_N`.
+- `cam_report` adds:
+  - `primary_post`, `_post_layout`, `_post_checks` and `post_load`;
+  - the constants `PRIMARY_R10` (CAD-11), `PRIMARY_EYE` and `TODAY_PRIMARY_TAIL` (CAD-02);
+  - `eye_segs` from `cable_anchor_on_boss`;
+  - `Tp_full_N` and `Tp_rear_stop_N` in the widened rows;
+  - `anchor_ok`, which now also needs the post to pass.
+
+**Tests**, 4 new:
+- `test_cad02_primary_end_eye_is_on_h2_and_leaves_r10`;
+- `test_post_layout_is_todays_eye_on_a_tangent_tail_and_a_filleted_lug`;
+- `test_primary_post_leaves_h2_and_places_a_post_that_passes_every_check`;
+- `test_post_load_hand_formula`.
+
+Mutation: with `cam_report._rays_pts_dist` patched to return 99 (free spans ignored), the placement test fails.
+
+**Part sanity of the moved post (my own audit, E–G).**
+- **Thin wall.** From the Ø6.97 hole to the groove bottom R4.95 is 1.46 mm, under the 2.0 mm trigger. It is today's Cut-Revolve1 wall, copied unchanged: the stress there is 7.6 / 15.6 MPa at 302 N, and 1.5 × the load stays under 25 MPa.
+- **Free strength left unused.** CAD-02 shows nothing passing through the hole; the eye goes round the boss. So at the new post the hole can probably be left out or made smaller, which gives a solid R4.95 core. I kept it so that the feature is a straight copy. This is a choice for the CAD attempt.
+- **Along z.** The tail and legs run at z_part 0.6–3.6, over the lug, whose top is +0.3. That 0.3 mm gap is today's gap between the H2 eye and today's cable lobe.
+- **Margins.** The search places the post at the largest smallest margin available, not at the limit. That margin is 0.37 mm for D, which is thin but real. E's 0.14 mm is thinner: one more reason D is the pick.
+
+**Convergence of the post.** Not rerun at k = 2 and 4. The placement depends only on the solved leaving points and directions, which move ≤ 2e-5 mm between k = 1 and 4 (the brace x column above). The smallest margins, 0.37 / 0.14 mm, are 4 orders larger than that.
+
+## Rework 2 (audit STR-14.2), as answered then
+
+The H2 entry below ("assumed removed", request to CAD) is superseded by rework 3.
+
 
 | Item | Answer |
 |---|---|
@@ -74,8 +116,8 @@ F3's anchor (a new R8 hub) is superseded by rework 2. A and C are now rejected o
   - **D (R11 cable circle, the pick)** and **E (R12)**;
   - today's primary track and dead end, unchanged;
   - a cable circle on the axle;
-  - the cord's end eye on today's Cut-Revolve2 boss, unchanged;
-  - the H2 boss removed (assumed, request to CAD).
+  - the cable's end eye on today's Cut-Revolve2 boss (H1), unchanged;
+  - the primary's end eye unchanged, on today's Cut-Revolve1 boss moved from H2 to (13.4618, 10.5778) (D), on a pillar and lug of the disc. The cord leaves R10 at −5.15° and runs a 22.12 mm tail (rework 3).
 - A (R17) and C (R13) are solved but rejected on the part.
 
 New in the code (`string_opt/cam_report.py`):
@@ -107,14 +149,13 @@ Both are outside the stack allowance: +13.4 and +12.5 mm per limb.
 **Headline.** The cam does not raise the energy of a given limb. It lowers the peak and the hand force at a given energy. Only wider limbs turn that into energy.
 
 **Noticed and handled in this task:**
-1. The two cross-layer bosses H1 and H2 were not in the twin or in any doc. They now are, with what holds each one (doc §3).
-2. Reading, not confirmed, sent to CAD with the request. Each groove's open end aims into a pocket, which suggests stopper knots:
-   - primary: 1.15 mm from the pocket at (−19.52, 7.84);
-   - cable: 1.62 mm from the pocket at (7.85, 13.69).
+1. The two cross-layer bosses H1 and H2 were not in the twin or in any doc. They now are, with what each carries (CAD-02) and what holds each one (doc §3).
+2. Neither cord uses its dead-end groove past the first arc. Today's primary leaves R10 for H2, and the cable goes to H1. The groove beyond (line, R4, R7.5 axle hub) carries no cord on today's part. The doc says so instead of calling it the termination.
+3. Rework 2's knot-in-pocket reading is withdrawn: CAD-02 shows eyes on posts.
 
 **Noticed, for other lanes:**
-1. CAD request `CAD-1796146663`: what H1, H2 and their bosses are for, and what holds each cord past its open end.
-2. Cable tension rises with these cams: D 502 N at 30 mm and 651 N widened (745 N at E 40), against 356 N today. The H1 boss's root, the primary lobe round H1, the CableKnob post and the Tensioner ear carry it.
+1. Cable tension rises with these cams: D 502 N at 30 mm and 651 N widened (745 N at E 40), against 356 N today. The H1 boss's root, the primary lobe round H1, the CableKnob post and the Tensioner ear carry it.
+2. Gabriel needs a new cable (eye throat ≤ 12.05 mm from H1 for D, against 14.0 today) and a primary 17.50 mm longer to the eye.
 
 ## Acceptance
 
@@ -124,9 +165,10 @@ Generator: `PY -m px2_twin.sims.string_opt.cam_variants report --procs 4` (259 s
 |---|---|---|---|
 | 1. Proposal, geometry in the twin; the frozen cam stays the baseline; no preset or baseline edited | PASS | `git diff origin/main --stat -- data/` is empty. Cams enter only through `cam_polylines` (default None; bit-identical test) | `git diff origin/main --stat -- data/`; `PY -m pytest -q px2_twin/sims/string_opt/test_cam_variants.py -k bit_identical` |
 | 2. ≥ 2 variants against today's cam on the CAD string: energy, peak at the nut, fill, strain (0.77), hand at the ArmSpacer (120), 25 and 30 mm, labelled | PASS | **2 variants that pass on the part, D and E**, plus A and C shown and rejected. All against today's cam and today's build, at 25 and 30 mm, E 30/35/40 (doc §1). CAD string: STR-11, kink y 3.5236. Strain 0.770 % at full draw on every sized row. Hand on the hooks: D and E 65.0–108.2 N over E 30–40; all ≤ 120 N | metrics `rows[]`: `E_scaled`, `hand_N`, `hooks_8.1`, `latched_N`, `strain_total_full`, `anchor_ok` |
-| 3. Machinable 2D geometry (lines and arcs, groove ends, axle) in frame B, ready for CAD; CAD-11's groove ends cited | PASS, with one open assumption | Doc §3, for D and E: the arc, fixed point, groove end, lead and anchor (today's H1 boss), walls and clearances in the cam frame; the transform to B; axle_B and φ at brace and full draw; the fixed point and boss centre in B. Every existing feature in the zone is placed against the part (H1 kept; H2 removed). CAD-11 cited: section 3.0 × 1.5; primary groove end at 108.264 (D 12.9 mm inside, on the R8 hub); the cable R28 / R5 / dead end replaced; Cut-Revolve1/2. **Open:** H2's purpose (request `CAD-1796146663`). If H2 carries a cord, its post must move | metrics `geometry.{D,E}` (and A, C with the reasons) |
+| 3. Machinable 2D geometry (lines and arcs, groove ends, axle) in frame B, ready for CAD; CAD-11's groove ends cited | PASS | Doc §3, for D and E, in the cam frame: the arc, fixed point, groove end, the cable's lead and its anchor (today's H1 boss); **the primary's end eye on the moved Cut-Revolve1 post, with the tail, the eye legs and the lug (two lines, a fillet R1.5 and the pillar arc)**; walls and clearances. Also the transform to B, axle_B and φ at brace and full draw, and the fixed point, boss centre and post centre in B. Both cords end on a post the part holds through the whole rotation (D smallest margin 0.37 mm, E 0.14). CAD-11 cited: section 3.0 × 1.5; primary groove end at 108.264 (D 12.9 mm inside, on the R8 hub); the dead end's R10 to 27.492° (the cord leaves it at −5.15°); the cable R28 / R5 / dead end replaced; Cut-Revolve1/2 | metrics `geometry.{D,E}.cable`, `geometry.{D,E}.primary.end_eye_post`; `PY -m pytest -q px2_twin/sims/string_opt/test_cam_variants.py -k "post or cad02"` |
 | 4. No threshold or test edited; full suite green | PASS | **Full suite on WINDER, bf646b9** (the last code and doc commit; only this report changed after it), `PY -m pytest -q -p no:warnings -p no:cacheprovider`: exit code 0, **523 passed**, no F, E, s or x. It ran 18:45–19:26 with other lanes on the PC. No limit, preset, check or existing test changed in rework 2. `git diff 2851367 -- px2_twin/sims/string_opt/test_cam_variants.py` adds lines only. The new rules (`anchor_ok`) only reject | `git diff 2851367 --stat -- px2_twin/sims docs/strings` (cam_report.py, test_cam_variants.py and the generated docs only; the other files there came with the merge of main); `git diff 2851367 -- px2_twin/sims/string_opt/test_cam_variants.py \| grep "^-[^-]"` (empty) |
 | 5. SUP 14:55: (a) 0.77 % at full draw, rear-stop strain beside, nothing re-sized to it; (b) hand = cocking value on the hooks (STR-12 not merged: curve named); widened rows sized to the first of 517 N / 120 N at E 35, with the binding cap at E 30/35/40; (c) stack widening beyond ~4.5 mm stated and labelled | PASS | (a) Rear-stop strain 0.820 % (D) and 0.823 % (E) beside each row. (b) Hand on the hooks, y 10.0 [8.1], whole travel. The curve is named in the doc and the JSON note. Widened: hand binds at all three E. At E 35 the peak is 434 (D) and 452 (E) N. (c) Every row ≥ 30 mm carries "OUTSIDE his allowance": 30 mm +5.0 (0.5 over), D widened +13.4, E +12.5 | metrics `widened.*.{binds, at_E, stack}`, `rows[].stack` |
+| 6. SUP 20:20: H2 is the primary eye's post; keep it and route the cable clear, or move the post to a stated, supported point and re-solve the primary path; E's 600 N overrun at E 40 kept on every E row; grep the snapshots before a request; no threshold or test edited | PASS | Moved: D (13.4618, 10.5778), E (12.9393, 11.1682), each on a cable-layer pillar and lug that clear the free cable by 1.39 / 1.15 mm (≥ 1.0, the doc's margin). Load 301.9 / 319.0 N at worst (hand formula, `assumed`). The primary path is re-solved to it: R10 leave −5.15° / −4.20°, tail 22.12 / 22.50, length to the throat +17.50 / +18.05 mm. The dead end to the axle hub is not used. E's 608 N at the rear stop (E 40, widened) is in the doc §1 table and in §5. The new rules only reject. Existing test lines are unchanged | `git diff bc2acb5 -- px2_twin/sims/string_opt/test_cam_variants.py \| grep "^-[^-]"` (empty); metrics `geometry.*.primary.end_eye_post.checks` |
 
 **Convergence** (`PY -m px2_twin.sims.string_opt.cam_variants convergence --procs 4`, which writes `docs/strings/cam_proposal_convergence.json`). Every step is divided by k = 1, 2 and 4: draw step, RK4 steps, cam polyline step and carriage samples.
 
@@ -163,7 +205,10 @@ Largest change over the three runs: ΔU 0.34 mJ, hand 1.5 mN, peak 0.13 mN. Dire
   - H1 (−8.1149, 21.3320): R8 boss, groove bottom R6.5;
   - H2 (16.351, −7.859): R6.45 boss;
   - each hole Ø6.97 (r 3.487).
-- **The H2 boss and hole are removed** (`assumed`, pending CAD).
+- **H1 and H2 carry the cable's and the primary's end eyes**: CAD-02's Load string sketches, read in the cam frame. The Preload strings were not read.
+- **The moved primary post** is today's Cut-Revolve1 feature and today's eye (throat 12.0, legs 10.119). Its pillar is R6.45 through the cable layer (z_part −4.0 to +0.3, from the mesh). Its lug edge is laid out for 1.5 mm from the last free cable and checked against 1.0. The fillet is R1.5. All `assumed` design values.
+- **Clearance minimum 1.0 mm** (cord surface to part, or cord to cord) and 2.1 mm air gaps, the doc's existing values (`assumed`).
+- **6061-T6**, yield 276 MPa: the CAD's material assignment, not confirmed (`assumed`). Post and lug stresses are hand formulas.
 - **The eye is fitted over the H1 boss** like today's construction allows (`assumed`). A served or spliced eye with legs 83° apart at the throat, and its bury in the ≥ 7.95 mm of lead, is assumed possible.
 - **Boss-root stress**: a hand formula, `assumed`.
 - **Catch seat** x −38.01 and the stow path: HANDOFF §3.3 and the handoff CSV, read-only.
@@ -193,7 +238,10 @@ Largest change over the three runs: ΔU 0.34 mJ, hand 1.5 mN, peak 0.13 mN. Dire
 
 ## What I did not do or check
 
-- **The purpose of H1 and H2.** Asked of CAD. The H2 removal is an assumption. If H2 carries a cord, D and E need the post moved, and that is not drawn.
+- **The moved post in FE**, and whether the primary lobe round H1 takes the higher cable load. Only hand formulas were run.
+- **The eye's fit at the new post.** It is today's eye on today's boss. Nobody has checked by hand that it can be slipped on with the lug beside the pillar, though the lug sits only at the cable layer's z.
+- **A plan drawing of D's new cam** (a figure). The geometry is given as tables and JSON only.
+- **Convergence of the post placement at k = 2 and 4**: reasoned from the leaving points (≤ 2e-5 mm), not rerun.
 - **Cam stress, beyond the boss-root hand formula.** Not checked: the primary lobe round H1 under 500–745 N of cable, the disc flange under the groove, and the M3 clamp screws. Cam mass and inertia were not computed.
 - **The eye.** Its make (served or spliced, bury length) and its fit over the boss flange were not checked. Only the geometric envelope is given.
 - **The cable from the cam to the post.** Not checked: its wrap on the post, its clearance to the Tensioner and riser, and the CableKnob and Tensioner ear at the higher tension.
@@ -205,11 +253,12 @@ Largest change over the three runs: ΔU 0.34 mJ, hand 1.5 mN, peak 0.13 mN. Dire
 ## For the next lane
 
 - **CAD (step 2).** The geometry is in `docs/strings/cam_proposal.md` §3 and in metrics `geometry.D` (and E).
-  1. Re-cut the cable layer to the R11 disc, grooved from (−10.8933, 1.5283) to (10.6184, −2.8723) CCW. Keep the H1 boss as it is.
-  2. Remove the H2 boss and its cable-lobe support, unless the answer to `CAD-1796146663` says otherwise.
-  3. Leave the primary track as it is.
-  
-  Then check the boss root and the primary lobe round H1 at 500–745 N, the cable to the post, and the catch in the assembly.
+  1. Re-cut the cable layer to the R11 disc, grooved from (−10.8933, 1.5283) to (10.6184, −2.8723) CCW, with the primary post's pillar and lug (doc §3). Keep the H1 boss as it is.
+  2. Move Cut-Revolve1 (boss, groove, Ø6.97 hole) from H2 to (13.4618, 10.5778). Remove the old boss with the cable lobe under it.
+  3. Re-draw the Load primary's end: leave R10 at −5.15°, tail 22.12 to the throat, today's eye.
+  4. Leave the primary track as it is.
+
+  Then check the boss root and the primary lobe round H1 at 500–745 N, the moved post at up to 302 N, the cable to the post, and the catch in the assembly.
 - **STR-03.**
   - At 0.77 %, no build at 25 or 30 mm reaches 16.9 J stored (11 J at the bolt at 65 %).
   - Widened, D gives 19.80 J at 38.35 mm (+13.4 mm of stack, outside the allowance). Gabriel decides that with the pick.
@@ -217,6 +266,7 @@ Largest change over the three runs: ΔU 0.34 mJ, hand 1.5 mN, peak 0.13 mN. Dire
 - **API:**
   - `cam_report.cable_anchor_on_boss(R, a_lead, s_lo, s_hi, s_end_max, states)`;
   - `cam_report.H1_BOSS`, `cam_report.H2_BOSS`;
+  - `cam_report.primary_post(R, cable_states, primary_states, eye_segs, a_end)`, `cam_report.post_load(F, post)`;
   - `cam_variants.solve(spec, ...)` with `spec = dict(kind="variant", s_p=1.0, h_s=11, h_e=11, lead_from=-240)`;
   - `cam_variants.hand_on_hooks(...)`.
 
