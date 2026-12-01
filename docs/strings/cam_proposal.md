@@ -15,7 +15,7 @@ python -m px2_twin.sims.string_opt.cam_variants report
 
 **Conventions of every table.**
 - Strings sized so the **full-draw** strain (CAD Load kink y 3.5236, the build string of STR-11), bending plus membrane, is 0.770 %. Gabriel's 0.77 % is judged there, as he wrote it. The **rear-stop** strain (string on the hooks, 1.8 mm further) is given beside it. No row is re-sized to the rear stop (SUP 14:55 (a)).
-- **Hand force** is the cocking value: string on the hook plates, outer face y 10.0 (the worse), over the whole travel to the rear stop, at the ArmSpacer grip. Inner face y 8.1 in brackets. STR-12, which does this in the engine, is not merged. This task computes the same thing with main's carriage_statics, on `solve_at_string_x(kink_y=10.0 / 8.1)` plus the point solver over the over-travel. On STR-12's case it gives 127.075 / 121.455 N, against STR-12's 127.07 / 121.5 (test `test_hand_on_hooks_reproduces_str12`). The old `points` value (y 3.5236) is in the JSON as `hand_points_N` and is 7–13 % lower.
+- **Hand force** is the cocking value: string on the hook plates, outer face y 10.0 (the worse), over the whole travel to the rear stop, at the ArmSpacer grip. Inner face y 8.1 in brackets. STR-12, which does this in the engine, is not merged. This task computes the same thing with main's carriage_statics, on `solve_at_string_x(kink_y=10.0 / 8.1)` plus the point solver over the over-travel. On STR-12's case it gives 127.075 / 121.455 N, against STR-12's 127.07 / 121.5 (test `test_hand_on_hooks_reproduces_str12`). The old `points` value (y 3.5236) is in the JSON as `hand_points_N` and is 9–14 % lower (today's build: 113.4 against 131.6 N).
 - **Brace behind the catch**: −38.01 − brace x. The frozen carriage seats the string at x −38.01 (HANDOFF §3.3).
 - **Rear-stop force**: string on the hooks (outer face), at the rear stop.
 
@@ -143,7 +143,7 @@ Searches (`cam_proposal_search{,2,3}.json`, submission 1; their `valid` flags pr
    - the hook-held hand peak sits at 105–122 mm of draw (127 mm today);
    - the ratio of hand to peak rises from 0.258 (A) to 0.277 (D) and 0.298 (R9.5);
    - so the hand cap binds before 517 N on every cam.
-3. **The catch** rules out a larger primary. The brace string runs along y at x = axle x + primary lever at brace. The axle sits at x −70.5 to −72.8 at brace, so the lever at brace must stay at about 33 mm or less. B (×1.3, lever about 40) braces 7.0 mm forward. s_p 1.1 with R13 braces 0.44 mm forward. s_p 1.1 with R11 is 1.23 mm behind, with fill 0.332 against D's 0.324, but it needs a second track redrawn. Not proposed.
+3. **The catch** rules out a larger primary. The brace string runs along y at x = axle x + primary lever at brace. The axle sits at x −70.5 to −72.8 at brace, so with the 1.0 mm margin the lever at brace must stay under 31.5–33.8 mm. A, C and D have 30.1, 30.4 and 27.9 mm. B (×1.3, lever about 40) braces 7.0 mm forward. s_p 1.1 with R13 braces 0.44 mm forward. s_p 1.1 with R11 is 1.23 mm behind, with fill 0.332 against D's 0.324, but it needs a second track redrawn. Not proposed.
 4. **The bore wall and the rotation** end the cable circle at about R9.5.
 5. **Brace tension** limits the large circles. A is at its 10 N margin, and fails it at 25 mm.
 
@@ -182,7 +182,7 @@ The cable post stays at the CAD knob B(−188.187, 27.677). The cable lengths ar
 
 **What CAD-11's groove read constrains** (branch `task/CAD-11`, `docs/cad/cam_grooves_hooks.md`, unaudited):
 - **Section** 3.0 × 1.5 with Fillet R1.49, so the pitch curve is the outline. Kept for the new tracks and the hub.
-- **The primary groove ends at 108.264 mm.** D's string leaves on the R8 hub between 88.0 and 95.4 mm, 12.9 mm inside that end. A and C start on the straight. The twin's old R6 continuation to 61.9° does not exist in the part and is not used.
+- **The primary groove ends at 108.264 mm.** D's string leaves on the R8 hub between 88.0 and 95.4 mm, 12.9 mm inside that end. A (62.0–89.7) and C (63.4–93.0) start at the end of the R6 (63.7 mm), run along the straight (to 86.78 mm) and onto the first 2.9 and 6.2 mm of the hub. The twin's old R6 continuation to 61.9° does not exist in the part and is not used.
 - **Cable:** today's R28 ends at 56.528°, then a grooved R5 corner. All three variants replace that track and the anchor hub, so neither constrains them.
 
 **For the CAD attempt:**

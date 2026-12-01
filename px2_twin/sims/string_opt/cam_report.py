@@ -354,7 +354,7 @@ def run(procs: int):
             r.pop("cable_states")
     res["catch_plate_sweep"] = plate_sweep({r["case"]: r["brace_x"] for r in res["rows"]
                                             if r.get("ok") and r.get("width") == 30.0 and "brace_x" in r})
-    (cv.OUT_DIR / "cam_proposal_metrics.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    (cv.OUT_DIR / "cam_proposal_metrics.json").write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
     figure(res)
     print(f"report: {len(rows)} rows, {time.time() - t:.0f} s")
     for r in res["rows"]:
@@ -453,7 +453,7 @@ def convergence(procs: int):
     (cv.OUT_DIR / "cam_proposal_convergence.json").write_text(json.dumps(dict(
         note="STR-14 rework 1, audit standard D: every solver step divided by k = 1, 2, 4 (draw step, RK4 steps, "
              "cam polyline step, carriage samples) at the sized strings of cam_proposal_metrics.json. simulated, "
-             "E 35 assumed.", rows=rows), indent=1), encoding="utf-8")
+             "E 35 assumed.", rows=rows), indent=1), encoding="utf-8", newline="\n")
     for r in rows:
         print(r["case"], r["k"], " ".join(f"{k}={r[k]:.5f}" for k in ("peak_N", "dU_J", "brace_Tp", "brace_x",
                                                                          "hand_N", "hand_inner_N", "rear_stop_N")))

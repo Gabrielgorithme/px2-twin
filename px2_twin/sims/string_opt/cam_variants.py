@@ -486,19 +486,19 @@ def main():
         rows = search(a.procs)
         (OUT_DIR / "cam_proposal_search.json").write_text(json.dumps(dict(
             note="STR-14 coarse map, 30 x 5 stadium limbs, full-draw strain (bending + membrane) sized to 0.77 % by "
-                 "delta_Lp, E 35 (forces scale with E). simulated; E assumed.", rows=rows), indent=1), encoding="utf-8")
+                 "delta_Lp, E 35 (forces scale with E). simulated; E assumed.", rows=rows), indent=1), encoding="utf-8", newline="\n")
         print(f"{len(rows)} rows, {time.time() - t:.0f} s")
     elif a.mode == "search2":
         rows = search2(a.procs)
         (OUT_DIR / "cam_proposal_search2.json").write_text(json.dumps(dict(
             note="STR-14 second pass, as cam_proposal_search.json, smaller cable levers and larger primary.",
-            rows=rows), indent=1), encoding="utf-8")
+            rows=rows), indent=1), encoding="utf-8", newline="\n")
         print(f"{len(rows)} rows, {time.time() - t:.0f} s")
     elif a.mode == "search3":
         rows = search3(a.procs)
         (OUT_DIR / "cam_proposal_search3.json").write_text(json.dumps(dict(
             note="STR-14 third pass, constant cable lever h, primary scale s_p beyond pass 2.", rows=rows), indent=1),
-            encoding="utf-8")
+            encoding="utf-8", newline="\n")
         print(f"{len(rows)} rows, {time.time() - t:.0f} s")
     elif a.mode == "convergence":
         from px2_twin.sims.string_opt import cam_report
