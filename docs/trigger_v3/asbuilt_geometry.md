@@ -147,8 +147,8 @@ depends on them.
 | Spot-face notch for \|y\| < 2.1 only | notch point (mid of mouth and floor centres) outside the section at \|y\| 0, 1.05, 2.0; inside at 2.12 and 3.0; notch area = 2√(2.1²-y²) x 1.0 at each y to 0.001 mm2 | `stack.spot_face` (`cylinder.r`, `D1@Cut-Extrude3`, centres) | `test_spot_face_notch_only_below_its_y_limit` |
 | Sear blind hole d1.6, mouth B(-206.527, 12.534), floor B(-204.779, 10.746) on the mid-plane layer | feature of `section(0)`, y -0.8..0.8; absent at \|y\| 4.99; mouth on the outer-face outline (< 0.01 mm); cut from the section for \|y\| < 0.8: the hole's mid-axis point is outside the solid at y 0, ±0.4, 0.79 and inside at 0.81 and 3.0; area removed = 2√(0.8²-y²) x 2.5 to 0.001 mm2 (4.000 at y 0) | `stack.blind_hole` | `test_sear_blind_hole_is_a_feature_of_the_mid_plane_layer`, `test_sear_blind_hole_is_cut_from_the_section_inside_its_y_band` |
 
-A reader that draws each part from one face fails five of the tests (checked by monkeypatching `Part.section`
-to return the outer-face band at every y: 5 failed, see the report).
+A reader that draws each part from one face fails these tests (first issue: 5 failed with `Part.section`
+monkeypatched to the outer-face band at every y; the auditor's own one-face mutation: 6 failed, audit TRIG-16.1).
 
 ## 4. Pairs: y bands and real overlap (geometry, saved Load pose)
 
