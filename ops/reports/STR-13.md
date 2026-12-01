@@ -39,7 +39,7 @@ Noticed and fixed within the task:
 | 5 | One table per carrier and family, today first; second table at today's hand force; rear stop from STR-09 | PASS | Table 1 (17 rows + today; margin to the nearest part = region edge + 0.5 mm static, + 3.5 mm moving, buildable.md §3), Table 2 (frozen lever ≤ 100.9 N), rear stop at STR-09's x -185.44 on `hook_outer`: 330-611 N | `python -m px2_twin.sims.string_opt.buildable_report --workers 4; python -m px2_twin.sims.string_opt.buildable_tables` |
 | 6 | Cable force on the post through the draw, groove z 21.18, root moment | PASS | peak 250-369 N at full draw; brace 1-59 N; root moments (upper bound) 6.8-12.3 N·m at the OutPlateV2 face, 27.7-44.5 N·m at the riser front edge; Table 3 | same |
 | 7 | What each carrier buys, one line each; 41 J gap | PASS | see Result; gap 16.3 J (1.0 %) / 25.3 J (0.77 %) | `docs/strings/buildable.md` §9 |
-| 8 | New files only; draw_force, carriage_statics, STR-02's map untouched; presets bit-identical; no limit or test changed; suite green once | PASS (suite: see below) | `git diff --name-status origin/main...HEAD` lists only added files (A) under `string_opt`, `docs/strings/buildable*`, `ops/reports`. No sim code is changed, so every preset result is bit-identical by construction | `git diff --stat origin/main...HEAD -- px2_twin/sims/draw_force px2_twin/sims/carriage_statics px2_twin/core data docs/strings/map*` (empty) |
+| 8 | New files only; draw_force, carriage_statics, STR-02's map untouched; presets bit-identical; no limit or test changed; suite green once | PASS | `git diff --name-status origin/main...HEAD` lists only added files (A) under `string_opt`, `docs/strings/buildable*`, `ops/reports`. No sim code is changed, so every preset result is bit-identical by construction | `git diff --stat origin/main...HEAD -- px2_twin/sims/draw_force px2_twin/sims/carriage_statics px2_twin/core data docs/strings/map*` (empty) |
 | 9 | SUP 05:50: F1 CAD track, F2 absolute cable length, F3 own side y ≥ 21.5, O3, auditor's 25.07 J | PASS | F1: every solve on the mesh primary track (`track == "mesh"` required). F2: Ls absolute in mm; "off the track" from solved poses. F3: all regions lie at y ≥ 22.0. O3: compass search in (x, y, Ls). B(-180, -40) is a crossed anchor, 60.7 mm outside CAD-10's body region for the +Y cam: out of the envelope | `python -c "from px2_twin.sims.string_opt.buildable import regions; print(regions()['body'].bounds)"` |
 | 10 | SUP 06:55: anchors judged at the rear stop; B(-171.5) withdrawn | PASS | regions are CAD-10 r4's (swept from the rear stop); B(-171.5 / -174 / -174.5 / -176.5, ±21) not used (test) | test `test_regions_are_symmetric_pairs_and_contain_cad10_points` |
 | 11 | SUP 07:15 CORE-15: stock, section and I for every limb > 22.5 mm; rectangular as the bound | PASS | Table 1 "width" column: P2 full-width 25 / 30 mm strips (scaled_25mm I 239 / 287 mm⁴, rectangular 260 / 312); P1 29.9 mm from the 30 mm strip (0.1 mm trim). `ripped_one_edge` not run (raises above 22.5) | `test_section_line_states_stock_and_bound` |
@@ -48,7 +48,7 @@ Noticed and fixed within the task:
 | 14 | SUP 11:10: flag wrap at brace past 132.079° | PASS | flagged builds are never picked; picks within 2° of the end are named "R6 groove end" in "bound by" | Table 1 |
 | 15 | SUP 17:25: B(-170.5, ±31.0) solved; screw head under the primary flagged | PASS | post to primary in plan ≥ 9.9 mm on every row (> R 7.5): none flagged | Table 1 column "post to primary" |
 
-Full suite: see "What I did not do or check" for the run result.
+Full suite: `python -m pytest -q -p no:cacheprovider`, run once on WINDER (20:40-21:16, about 35 min): exit 0, 527 tests, 0 failed (warnings only: scipy IntegrationWarning in test_sections_ripped).
 
 Solver steps (audit D): draw step ÷4, RK4 ×4, cam polyline ÷4 on five picks: stored energy within 0.0007 J, peak and brace tension unchanged in the digits shown (`python -m px2_twin.sims.string_opt.buildable_convergence --workers 4`, `docs/strings/buildable_convergence.json`).
 
@@ -79,7 +79,8 @@ Solver steps (audit D): draw step ÷4, RK4 ×4, cam polyline ÷4 on five picks: 
 - Rear stop forces use STR-09's method as merged (rear stop x -185.44). Not cross-checked against TRIG lanes.
 - No bracket drawn or sized; no interference check of a bracket against the lever swing (CAD-10's own note).
 - The 1.0 % picks are 0.2-1.9° inside the R6 end; STR-15's CAD curve may move them.
-- Full suite: run once before submit; result in the commit message of the submit commit and below.
+- `ripped_one_edge` was not run for widths above 22.5 mm (it raises until CORE-15).
+- The bit-identity tool (`bit_identity.py dump/compare`) was not run. No sim, core or preset file is changed, which `git diff` shows.
 
 ## For the next lane
 
