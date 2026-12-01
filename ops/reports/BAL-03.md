@@ -1,5 +1,5 @@
 # BAL-03 Time-domain shot model
-Branch `task/BAL-03`, ⟨NCOMMITS⟩ commits ahead of `origin/main`, 2026-12-01, WINDER, lane BAL. Rework after audit BAL-03.1 (four sessions in all).
+Branch `task/BAL-03`, 19 commits ahead of `origin/main`, 2026-12-01, WINDER, lane BAL. Rework after audit BAL-03.1 (four sessions in all).
 
 ## Result
 Plugin `px2_twin/sims/shot_dynamics/` (model, build, schema, sim, study, 9 tests) and `docs/ballistics/shot_dynamics.md`. A 2-DOF time-domain model: nock with the bolt, and the bow on draw_force's static family solved with the string bent at the nock; exact plan-view string length; elastic string and cable in series; RK4 in physical time. All figures `simulated` on `assumed` inputs; every efficiency is an upper estimate (no limb modes, hysteresis 0, no bore friction in the dynamics).
@@ -46,7 +46,7 @@ Requests filed: CORE-1796137333 (timeline field `axle_force_xy_N` replaced by `p
 | 10. Gabriel: 154 / 250 / ~400 gr side by side; 65 % stays a placeholder | PASS | Doc §6, recommendation at least 250 gr; 65 % not used | – |
 | 11. STR-11 build string: Lp 184.810, 19.567 J rigid; 19.512 / 19.458 / 19.351 / 19.140 J | PASS | `E_RIGID`, `E_UNSTRETCHED` in study.py | study §2–3 |
 
-Full suite: ⟨SUITE⟩.
+Full suite: 477 tests, all passed (see Tests).
 
 ## Assumptions
 - **Masses** (assumed): BAL-01 (CAD volume × database density, export 2026-11-30_v1): tip assembly 63.06 g per side, of which cam 19.168 g (I about the axle 7 710 g·mm², CoM (−2.39, 0.43) mm) and tip rest 43.893 g (CoM 5.18 mm from the axle); rigid limb tip 18.18 g.
@@ -83,4 +83,4 @@ Full suite: ⟨SUITE⟩.
 - **Engine**: frozen run now ~25 s for shot_dynamics on Winder under load (one more draw_force probe). Checks PASS: energy 2.8 mJ against 18.7 mJ; vs BAL-02 −1.98 %.
 
 ## Tests
-⟨TESTS⟩
+`python -m pytest -q -p no:cacheprovider` on WINDER, 2026-12-01, at commit 990a4e1 (code final): **477 tests, 477 passed**, no F, E or s in the progress output, no failure summary; warnings only (starlette deprecation, scipy quad roundoff in draw_force section tests). The log has no final count line because pyproject's `addopts = "-q"` plus `-q` is `-qq`, which drops it; the count is the 477 progress marks. Took about 37 min under load (four other lanes' pytest runs; event logged). Package: `python -m pytest -q -p no:cacheprovider -rA px2_twin/sims/shot_dynamics/test_sim.py`: 9 PASSED, exit code 0. Branch merges clean with origin/main (66 commits behind, none in draw_force, shot_energy, latch_contact, the engine or the core schema).
