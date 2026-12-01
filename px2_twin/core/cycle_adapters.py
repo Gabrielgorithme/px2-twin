@@ -425,7 +425,11 @@ class CycleModel:
         preset_name: str = "",
         sim_versions: dict[str, str] | None = None,
         spans: list[tuple[str, str, float]] | None = None,
+        input_provenance: dict[str, str] | None = None,
     ) -> None:
+        # Provenance in force of the design inputs the adapter itself reads and names in a note
+        # (today plates_sliders.mu). Empty = uncalibrated run: the preset's inputs, 'assumed'.
+        self.input_provenance = dict(input_provenance or {})
         missing = [s for s in REQUIRED_SIMS if s not in sims]
         if missing:
             raise ValueError(f"cycle timeline needs sims {missing}; run the full DAG")
@@ -449,7 +453,11 @@ class CycleModel:
         versions: dict[str, str] = {}
         if engine is not None:
             versions = {n: s.version for n, s in engine.sims.items() if n in res.sims}
-        return cls(res.sims, res.design, cad, preset_name=res.preset_name, sim_versions=versions)
+        # A calibrated run (CORE-03) carries the label in force of each item it applied.
+        cal_items = (res.summary.get("calibration") or {}).get("items", {})
+        inputs = {k: row["provenance"] for k, row in cal_items.items()}
+        return cls(res.sims, res.design, cad, preset_name=res.preset_name, sim_versions=versions,
+                   input_provenance=inputs)
 
     # ---- segments -------------------------------------------------------
 
@@ -849,6 +857,7 @@ class CycleModel:
         if row is not None:
             ps = dsg.plates_sliders
             mu, hw = float(ps.mu), float(ps.slot_width_mm) / 2.0
+            mu_prov = self.input_provenance.get("plates_sliders.mu", "assumed")
             rp = st.rear_pin
             fp = (rp[0] + dsg.carriage.dx, dsg.carriage.zF)
             uc = row["u_coupler"]
@@ -904,7 +913,7 @@ class CycleModel:
                                       direction_B=(0.0, 0.0, sgn), source=cs, note=f"{wall} slot wall"))
                 s.forces.append(Force(id=f"{cid}_friction", on="carriage", value_N=mu * abs(n), point_B=_v3(pt),
                                       direction_B=(1.0, 0.0, 0.0), source=cs,
-                                      note=f"Coulomb friction mu {mu} (assumed input) on the {wall} slot wall, "
+                                      note=f"Coulomb friction mu {mu} ({mu_prov} input) on the {wall} slot wall, "
                                       "opposing the rearward draw motion"))
         return s
 
