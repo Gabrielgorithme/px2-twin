@@ -1,0 +1,2037 @@
+{
+ "provenance": "simulated on CAD geometry (stow_kinematics + independent route); slot play and midarm zone motion assumed as stated; nothing measured",
+ "asbuilt_plate": {
+  "source": "data/cad_exports/2026-12-01_CAD-09_raw/part2_PlateSliderV3.json",
+  "face_area_mm2_raw": 352.3474005340789,
+  "face_area_mm2_rebuilt": 352.34941251500015,
+  "n_triangles": 194,
+  "pin_fit_residual_mm": 2.7559876457228156e-05,
+  "det": 0.9999999999999999,
+  "holes_part_xy": {
+   "rear": [
+    6.11,
+    0.0
+   ],
+   "closer": [
+    -6.11,
+    1.3777276490407731e-16
+   ],
+   "front": [
+    -12.502927903940623,
+    13.21207458516473
+   ]
+  },
+  "provenance": "CAD (tessellated face of PlateSliderV3, placed in C by its three pin holes)"
+ },
+ "cad_strings": {
+  "preload_brace_x": -38.9833,
+  "preload_brace_y": [
+   0.0,
+   107.2384
+  ],
+  "preload_z_band": [
+   23.9999,
+   26.9999
+  ],
+  "load_z_band": [
+   23.8888,
+   26.889
+  ],
+  "load_span_p0": [
+   -66.8367,
+   14.958,
+   25.389
+  ],
+  "load_span_p1": [
+   -182.2721,
+   5.0181,
+   25.3888
+  ]
+ },
+ "presets": {
+  "frozen_2026_11_29": {
+   "brace_x": -38.0473,
+   "sim_checks": {
+    "stow_top_height": {
+     "value": 22.8,
+     "limit": 23.0,
+     "margin": 0.2,
+     "status": "PASS"
+    },
+    "stow_return_clearance": {
+     "value": 3.62,
+     "limit": 0.0,
+     "margin": 3.62,
+     "status": "PASS"
+    },
+    "stow_crank_margin": {
+     "value": 1.08,
+     "limit": 1.0,
+     "margin": 0.08,
+     "status": "PASS"
+    },
+    "stow_lever_floor": {
+     "value": 3.97,
+     "limit": -2.4,
+     "margin": 6.37,
+     "status": "PASS"
+    }
+   },
+   "sim_outputs": {
+    "catch_rear_pin_x_B": -35.2473,
+    "front_arc_center_B": [
+     -15.2473,
+     0.0
+    ],
+    "front_arc_radius_mm": 17.0,
+    "front_arc_deg": 104.0,
+    "stowed_tilt_deg": -55.1091,
+    "stowed_rear_pin_x_B": -19.2152,
+    "rear_pin_travel_past_catch_mm": 16.032,
+    "stowed_front_pin_B": [
+     1.2477,
+     -4.1127
+    ],
+    "stowed_closer_rod_B": [
+     -7.1495,
+     7.9285
+    ],
+    "stowed_top_z_B": 22.7971,
+    "min_return_clearance_mm": 3.6243,
+    "min_return_clearance_at": 0.1611,
+    "crank_reach_margin_mm": 1.0752,
+    "front_slot_min_z_B": -4.1127,
+    "slot_bottom_min_z_under_lever_B": 3.9706,
+    "exact_front_outer_wall_radius_mm": 19.166,
+    "exact_front_arc_widening_mm": 0.066,
+    "legacy_sagitta_widening_mm": 0.3707,
+    "closer_branch_min_radius_mm": 13.0809,
+    "closer_branch_max_widening_mm": 0.0857
+   },
+   "inputs_vs_cad": [
+    {
+     "input": "brace x (string centre at brace), sets the catch",
+     "sim": -38.0473,
+     "cad": -38.9833,
+     "sim_minus_cad": 0.936,
+     "source": "draw_force (simulated) vs CAD Preload string Line10 x"
+    },
+    {
+     "input": "catch rear pin x = brace - hx",
+     "sim": -35.2473,
+     "cad": null,
+     "sim_minus_cad": null,
+     "source": "derived in the sim; no CAD value (the CAD has no catch pose)"
+    },
+    {
+     "input": "front arc centre x = catch + dx",
+     "sim": -15.2473,
+     "cad": -15.2097,
+     "sim_minus_cad": -0.0376,
+     "source": "sim rule vs CAD R14.9 wall centre / PinPaths arc"
+    },
+    {
+     "input": "front arc centre z = zF - Rc",
+     "sim": 0.0,
+     "cad": -0.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "front arc radius Rc",
+     "sim": 17.0,
+     "cad": 17.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD PinPaths arc r"
+    },
+    {
+     "input": "front arc sweep (deg)",
+     "sim": 104.0,
+     "cad": 104.0001,
+     "sim_minus_cad": -0.0001,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "rear path z zR",
+     "sim": 6.0,
+     "cad": 6.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "front straight z zF",
+     "sim": 17.0,
+     "cad": 17.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "pin pitch |(dx, zF-zR)|",
+     "sim": 22.8254,
+     "cad": 22.8254,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "front pin C x (dx)",
+     "sim": 20.0,
+     "cad": 20.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "closer rod C x",
+     "sim": 5.32,
+     "cad": 5.3225,
+     "sim_minus_cad": -0.0025,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "closer rod C z",
+     "sim": 11.0,
+     "cad": 11.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "string seat C x (hx)",
+     "sim": -2.8,
+     "cad": -2.7851,
+     "sim_minus_cad": -0.0149,
+     "source": "preset vs CAD-09 no-sliding seat (mu > 0.18); low-friction seat -2.6559"
+    },
+    {
+     "input": "string seat C z (zs - zR)",
+     "sim": 19.5,
+     "cad": 19.3888,
+     "sim_minus_cad": 0.1112,
+     "source": "preset vs CAD-09 no-sliding seat; low-friction seat 18.6693"
+    },
+    {
+     "input": "string centre z at brace zs",
+     "sim": 25.5,
+     "cad": 25.5,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD Preload band 24.0..27.0 centre (Load band centre 25.389)"
+    },
+    {
+     "input": "string radius",
+     "sim": 1.5,
+     "cad": 1.5,
+     "sim_minus_cad": 0.0,
+     "source": "baseline snapshot hook_pin_r vs CAD string band width 3.0 / 2"
+    },
+    {
+     "input": "lever pivot x",
+     "sim": -229.89,
+     "cad": -229.8867,
+     "sim_minus_cad": -0.0033,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "lever pivot z",
+     "sim": 6.0,
+     "cad": 6.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "crank radius",
+     "sim": 85.0,
+     "cad": 86.4,
+     "sim_minus_cad": -1.4,
+     "source": "preset vs CAD D6@Sketch1@PlateArm"
+    },
+    {
+     "input": "midarm length",
+     "sim": 126.75,
+     "cad": 125.4,
+     "sim_minus_cad": 1.35,
+     "source": "preset vs CAD D14@Sketch1@PlateMidarmV2"
+    },
+    {
+     "input": "slot width",
+     "sim": 4.2,
+     "cad": 4.2,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "stow zone top zmax (rule)",
+     "sim": 23.0,
+     "cad": 23.0,
+     "sim_minus_cad": 0.0,
+     "source": "rule; CAD plates top z 23.0 (AGENT_GUIDE)"
+    },
+    {
+     "input": "lever tip x for the floor check",
+     "sim": 0.0,
+     "cad": 1.9,
+     "sim_minus_cad": -1.9,
+     "source": "preset rule value vs the preset's own CAD note"
+    },
+    {
+     "input": "lever top z for the floor check",
+     "sim": -2.4,
+     "cad": -0.65,
+     "sim_minus_cad": -1.75,
+     "source": "preset rule value vs the preset's own CAD note"
+    },
+    {
+     "input": "stowed rear pin x (sim output)",
+     "sim": null,
+     "cad": -19.1777,
+     "sim_minus_cad": null,
+     "source": "CAD stow pose; sim value in the pose table"
+    },
+    {
+     "input": "rear path end (stop) x",
+     "sim": null,
+     "cad": -19.1797,
+     "sim_minus_cad": null,
+     "source": "CAD: rear slot front end cap - 1.45; the sim has no rear stop, the arc end sets the stow"
+    }
+   ],
+   "poses_sim_vs_independent": [
+    {
+     "pose": "catch",
+     "progress": 0.0,
+     "rear_x": [
+      -35.2473,
+      -35.2473
+     ],
+     "tilt_deg": [
+      0.0,
+      0.0
+     ],
+     "front": [
+      [
+       -15.2473,
+       17.0
+      ],
+      [
+       -15.2473,
+       17.0
+      ]
+     ],
+     "closer": [
+      [
+       -29.9273,
+       17.0
+      ],
+      [
+       -29.9273,
+       17.0
+      ]
+     ],
+     "clearance": [
+      -0.0387,
+      -0.0087
+     ],
+     "max_abs_diff_pose_mm": 0.0,
+     "tilt_diff_deg": 0.0,
+     "clearance_diff_mm": -0.03
+    },
+    {
+     "pose": "mid-stow",
+     "progress": 0.5,
+     "rear_x": [
+      -24.2353,
+      -24.2353
+     ],
+     "tilt_deg": [
+      -17.5269,
+      -17.5269
+     ],
+     "front": [
+      [
+       -1.8511,
+       10.4662
+      ],
+      [
+       -1.8511,
+       10.4662
+      ]
+     ],
+     "closer": [
+      [
+       -15.8496,
+       14.8872
+      ],
+      [
+       -15.8496,
+       14.8872
+      ]
+     ],
+     "clearance": [
+      14.8964,
+      14.8959
+     ],
+     "max_abs_diff_pose_mm": 0.0,
+     "tilt_diff_deg": 0.0,
+     "clearance_diff_mm": 0.0005
+    },
+    {
+     "pose": "stowed",
+     "progress": 1.0,
+     "rear_x": [
+      -19.2152,
+      -19.2152
+     ],
+     "tilt_deg": [
+      -55.1091,
+      -55.1091
+     ],
+     "front": [
+      [
+       1.2477,
+       -4.1127
+      ],
+      [
+       1.2477,
+       -4.1127
+      ]
+     ],
+     "closer": [
+      [
+       -7.1495,
+       7.9285
+      ],
+      [
+       -7.1495,
+       7.9285
+      ]
+     ],
+     "clearance": [
+      22.1132,
+      22.1127
+     ],
+     "max_abs_diff_pose_mm": 0.0,
+     "tilt_diff_deg": 0.0,
+     "clearance_diff_mm": 0.0005
+    },
+    {
+     "pose": "sim min-clearance sample",
+     "progress": 0.1611,
+     "rear_x": [
+      -30.7267,
+      -30.7267
+     ],
+     "tilt_deg": [
+      -2.048,
+      -2.048
+     ],
+     "front": [
+      [
+       -10.3464,
+       16.2782
+      ],
+      [
+       -10.3464,
+       16.2782
+      ]
+     ],
+     "closer": [
+      [
+       -25.017,
+       16.8029
+      ],
+      [
+       -25.017,
+       16.8029
+      ]
+     ],
+     "clearance": [
+      3.6243,
+      3.6225
+     ],
+     "max_abs_diff_pose_mm": 0.0,
+     "tilt_diff_deg": -0.0,
+     "clearance_diff_mm": 0.0018
+    }
+   ],
+   "checks_independent_sim_plate": {
+    "stow_top_height": 22.7971,
+    "stow_return_clearance": 3.567,
+    "stow_return_clearance_at_progress": 0.1592,
+    "tilt_exclusion_boundary_progress": 0.1592,
+    "stow_crank_margin": 1.0752,
+    "stow_lever_floor": 3.918,
+    "stow_lever_floor_at_phi_deg": 63.7534
+   },
+   "checks_independent_asbuilt_plate": {
+    "stow_top_height": 22.8005,
+    "stow_return_clearance": 3.5641,
+    "stow_return_clearance_at_progress": 0.1592,
+    "tilt_exclusion_boundary_progress": 0.1592,
+    "stow_crank_margin": 1.0752,
+    "stow_lever_floor": 3.918,
+    "stow_lever_floor_at_phi_deg": 63.7534
+   },
+   "checks_independent_asbuilt_plate_cad_arc_centre": {
+    "stow_top_height": 22.8005,
+    "stow_return_clearance": 3.5938,
+    "stow_return_clearance_at_progress": 0.1592,
+    "tilt_exclusion_boundary_progress": 0.1592,
+    "stow_crank_margin": 1.0377,
+    "stow_lever_floor": 3.9937,
+    "stow_lever_floor_at_phi_deg": 63.4684
+   },
+   "stowed_pose_cad_arc_centre": {
+    "rear_x": -19.1777,
+    "front": [
+     1.2853,
+     -4.1127
+    ],
+    "tilt": -55.1091,
+    "cad_rear": [
+     -19.1777,
+     6.0
+    ],
+    "cad_front": [
+     1.2853,
+     -4.1127
+    ],
+    "cad_tilt": -55.1091
+   },
+   "convergence": [
+    {
+     "stow_steps": 360,
+     "step_deg": 0.2889,
+     "stow_top_height": [
+      22.8,
+      0.2
+     ],
+     "stow_return_clearance": [
+      3.62,
+      3.62
+     ],
+     "stow_crank_margin": [
+      1.08,
+      0.08
+     ],
+     "stow_lever_floor": [
+      3.97,
+      6.37
+     ],
+     "min_return_clearance_at": 0.1611,
+     "closer_branch_min_radius_mm": 13.0809,
+     "closer_branch_max_widening_mm": 0.0857,
+     "stowed_rear_pin_x_B": -19.2152,
+     "stowed_tilt_deg": -55.1091
+    },
+    {
+     "stow_steps": 720,
+     "step_deg": 0.1444,
+     "stow_top_height": [
+      22.8,
+      0.2
+     ],
+     "stow_return_clearance": [
+      3.58,
+      3.58
+     ],
+     "stow_crank_margin": [
+      1.08,
+      0.08
+     ],
+     "stow_lever_floor": [
+      3.93,
+      6.33
+     ],
+     "min_return_clearance_at": 0.1597,
+     "closer_branch_min_radius_mm": 13.0545,
+     "closer_branch_max_widening_mm": 0.0859,
+     "stowed_rear_pin_x_B": -19.2152,
+     "stowed_tilt_deg": -55.1091
+    },
+    {
+     "stow_steps": 1440,
+     "step_deg": 0.0722,
+     "stow_top_height": [
+      22.8,
+      0.2
+     ],
+     "stow_return_clearance": [
+      3.58,
+      3.58
+     ],
+     "stow_crank_margin": [
+      1.08,
+      0.08
+     ],
+     "stow_lever_floor": [
+      3.93,
+      6.33
+     ],
+     "min_return_clearance_at": 0.1597,
+     "closer_branch_min_radius_mm": null,
+     "closer_branch_max_widening_mm": null,
+     "stowed_rear_pin_x_B": -19.2152,
+     "stowed_tilt_deg": -55.1091
+    }
+   ],
+   "convergence_flags": [
+    {
+     "check": "stow_top_height",
+     "values": [
+      22.8,
+      22.8,
+      22.8
+     ],
+     "spread": 0.0,
+     "min_abs_margin": 0.2,
+     "moves_more_than_margin": false
+    },
+    {
+     "check": "stow_return_clearance",
+     "values": [
+      3.62,
+      3.58,
+      3.58
+     ],
+     "spread": 0.04,
+     "min_abs_margin": 3.58,
+     "moves_more_than_margin": false
+    },
+    {
+     "check": "stow_crank_margin",
+     "values": [
+      1.08,
+      1.08,
+      1.08
+     ],
+     "spread": 0.0,
+     "min_abs_margin": 0.08,
+     "moves_more_than_margin": false
+    },
+    {
+     "check": "stow_lever_floor",
+     "values": [
+      3.97,
+      3.93,
+      3.93
+     ],
+     "spread": 0.04,
+     "min_abs_margin": 6.33,
+     "moves_more_than_margin": false
+    }
+   ],
+   "strings_sim_plate": {
+    "brace_sim (draw_force x, z 25.5)": {
+     "string_xz": [
+      -38.0473,
+      25.5
+     ],
+     "check_definition_min_tilt_gt_2deg": 3.567,
+     "at_progress": 0.1592,
+     "exclusion_boundary_progress": 0.1592,
+     "at_catch_all_outline": -0.0087,
+     "at_catch_nearest_C": [
+      -1.3317,
+      19.7612
+     ],
+     "non_seat_min": 0.8819,
+     "non_seat_min_at_progress": 0.0,
+     "non_seat_at_catch": 0.8819,
+     "non_seat_nearest_C_at_catch": [
+      -2.5669,
+      17.1295
+     ]
+    },
+    "brace_CAD_Preload (x -38.983, z 25.5)": {
+     "string_xz": [
+      -38.9833,
+      25.4999
+     ],
+     "check_definition_min_tilt_gt_2deg": 4.3332,
+     "at_progress": 0.1592,
+     "exclusion_boundary_progress": 0.1592,
+     "at_catch_all_outline": 0.9129,
+     "at_catch_nearest_C": [
+      -1.3604,
+      19.9224
+     ],
+     "non_seat_min": 1.143,
+     "non_seat_min_at_progress": 0.0,
+     "non_seat_at_catch": 1.143,
+     "non_seat_nearest_C_at_catch": [
+      -2.5669,
+      17.1295
+     ]
+    },
+    "brace_CAD_Load_z (draw_force x, z 25.389)": {
+     "string_xz": [
+      -38.0473,
+      25.3889
+     ],
+     "check_definition_min_tilt_gt_2deg": 3.6347,
+     "at_progress": 0.1592,
+     "exclusion_boundary_progress": 0.1592,
+     "at_catch_all_outline": 0.0108,
+     "at_catch_nearest_C": [
+      -1.3126,
+      19.6535
+     ],
+     "non_seat_min": 0.7714,
+     "non_seat_min_at_progress": 0.0,
+     "non_seat_at_catch": 0.7714,
+     "non_seat_nearest_C_at_catch": [
+      -2.5669,
+      17.1295
+     ]
+    },
+    "load_string_drawn_at_nut (stow.tilt)": {
+     "y8.1": {
+      "string_xz": [
+       -146.481,
+       25.3889
+      ],
+      "min_clearance_over_stow": 105.5441
+     },
+     "y10.0": {
+      "string_xz": [
+       -124.4156,
+       25.3889
+      ],
+      "min_clearance_over_stow": 83.4935
+     }
+    }
+   },
+   "strings_asbuilt_plate": {
+    "brace_sim (draw_force x, z 25.5)": {
+     "string_xz": [
+      -38.0473,
+      25.5
+     ],
+     "check_definition_min_tilt_gt_2deg": 3.5641,
+     "at_progress": 0.1592,
+     "exclusion_boundary_progress": 0.1592,
+     "at_catch_all_outline": -0.005,
+     "at_catch_nearest_C": [
+      -1.3285,
+      19.7642
+     ],
+     "non_seat_min": 0.8639,
+     "non_seat_min_at_progress": 0.0,
+     "non_seat_at_catch": 0.8639,
+     "non_seat_nearest_C_at_catch": [
+      -2.5152,
+      17.1533
+     ]
+    },
+    "brace_CAD_Preload (x -38.983, z 25.5)": {
+     "string_xz": [
+      -38.9833,
+      25.4999
+     ],
+     "check_definition_min_tilt_gt_2deg": 4.3313,
+     "at_progress": 0.1592,
+     "exclusion_boundary_progress": 0.1592,
+     "at_catch_all_outline": 0.9163,
+     "at_catch_nearest_C": [
+      -1.3578,
+      19.9269
+     ],
+     "non_seat_min": 1.1452,
+     "non_seat_min_at_progress": 0.0,
+     "non_seat_at_catch": 1.1452,
+     "non_seat_nearest_C_at_catch": [
+      -2.5152,
+      17.1533
+     ]
+    },
+    "brace_CAD_Load_z (draw_force x, z 25.389)": {
+     "string_xz": [
+      -38.0473,
+      25.3889
+     ],
+     "check_definition_min_tilt_gt_2deg": 3.633,
+     "at_progress": 0.1592,
+     "exclusion_boundary_progress": 0.1592,
+     "at_catch_all_outline": 0.0146,
+     "at_catch_nearest_C": [
+      -1.3092,
+      19.6566
+     ],
+     "non_seat_min": 0.7537,
+     "non_seat_min_at_progress": 0.0,
+     "non_seat_at_catch": 0.7537,
+     "non_seat_nearest_C_at_catch": [
+      -2.5152,
+      17.1533
+     ]
+    },
+    "load_string_drawn_at_nut (stow.tilt)": {
+     "y8.1": {
+      "string_xz": [
+       -146.481,
+       25.3889
+      ],
+      "min_clearance_over_stow": 105.5445
+     },
+     "y10.0": {
+      "string_xz": [
+       -124.4156,
+       25.3889
+      ],
+      "min_clearance_over_stow": 83.4957
+     }
+    }
+   },
+   "slot_play_asbuilt_plate": {
+    "cases": [
+     {
+      "rear_dz": -0.05,
+      "front_dr": -0.05,
+      "check_min": 3.5278,
+      "non_seat_at_catch": 0.9136,
+      "stowed_top": 22.8017,
+      "crank_margin": 1.1543,
+      "stowed_tilt": -54.9353,
+      "midarm_zone_top_z": 1.8205
+     },
+     {
+      "rear_dz": -0.05,
+      "front_dr": 0.0,
+      "check_min": 3.6656,
+      "non_seat_at_catch": 0.9181,
+      "stowed_top": 22.7918,
+      "crank_margin": 1.0999,
+      "stowed_tilt": -54.9692,
+      "midarm_zone_top_z": 1.9987
+     },
+     {
+      "rear_dz": -0.05,
+      "front_dr": 0.05,
+      "check_min": 3.8012,
+      "non_seat_at_catch": 0.9229,
+      "stowed_top": 22.7818,
+      "crank_margin": 1.0454,
+      "stowed_tilt": -55.003,
+      "midarm_zone_top_z": 2.2198
+     },
+     {
+      "rear_dz": 0.0,
+      "front_dr": -0.05,
+      "check_min": 3.4244,
+      "non_seat_at_catch": 0.8597,
+      "stowed_top": 22.8105,
+      "crank_margin": 1.1297,
+      "stowed_tilt": -55.0752,
+      "midarm_zone_top_z": 1.9297
+     },
+     {
+      "rear_dz": 0.0,
+      "front_dr": 0.0,
+      "check_min": 3.5641,
+      "non_seat_at_catch": 0.8639,
+      "stowed_top": 22.8005,
+      "crank_margin": 1.0752,
+      "stowed_tilt": -55.1091,
+      "midarm_zone_top_z": 2.11
+     },
+     {
+      "rear_dz": 0.0,
+      "front_dr": 0.05,
+      "check_min": 3.7014,
+      "non_seat_at_catch": 0.8684,
+      "stowed_top": 22.7905,
+      "crank_margin": 1.0207,
+      "stowed_tilt": -55.1429,
+      "midarm_zone_top_z": 2.3535
+     },
+     {
+      "rear_dz": 0.05,
+      "front_dr": -0.05,
+      "check_min": 3.3201,
+      "non_seat_at_catch": 0.8061,
+      "stowed_top": 22.8192,
+      "crank_margin": 1.105,
+      "stowed_tilt": -55.2152,
+      "midarm_zone_top_z": 2.0403
+     },
+     {
+      "rear_dz": 0.05,
+      "front_dr": 0.0,
+      "check_min": 3.4615,
+      "non_seat_at_catch": 0.8101,
+      "stowed_top": 22.8091,
+      "crank_margin": 1.0505,
+      "stowed_tilt": -55.2492,
+      "midarm_zone_top_z": 2.2427
+     },
+     {
+      "rear_dz": 0.05,
+      "front_dr": 0.05,
+      "check_min": 3.6006,
+      "non_seat_at_catch": 0.8143,
+      "stowed_top": 22.7991,
+      "crank_margin": 0.9959,
+      "stowed_tilt": -55.2831,
+      "midarm_zone_top_z": 2.4893
+     }
+    ],
+    "range": {
+     "check_min": [
+      3.3201,
+      3.8012
+     ],
+     "non_seat_at_catch": [
+      0.8061,
+      0.9229
+     ],
+     "stowed_top": [
+      22.7818,
+      22.8192
+     ],
+     "crank_margin": [
+      0.9959,
+      1.1543
+     ],
+     "stowed_tilt": [
+      -55.2831,
+      -54.9353
+     ],
+     "midarm_zone_top_z": [
+      1.8205,
+      2.4893
+     ]
+    }
+   },
+   "travel_limit": {
+    "rear_pin_x": -18.1797,
+    "front_pin": [
+     -0.4624,
+     -8.3908
+    ],
+    "phi_deg": 119.576,
+    "phi_past_arc_end_deg": 15.576,
+    "front_pin_past_arc_end_mm": 4.6215,
+    "tilt_deg": -67.8958,
+    "tilt_change_deg": -12.7868,
+    "crank_margin": 0.0397,
+    "stowed_top": 18.6612,
+    "dead_centre_rear_x": -18.14,
+    "front_curve_end_cap": [
+     0.9062,
+     -5.5136
+    ],
+    "midarm_zone_top_z": 9.781
+   },
+   "midarm_zone": {
+    "rows": [
+     {
+      "progress": 0.0,
+      "rear_x": -35.2473,
+      "midarm_deg": -161.2608,
+      "zone_top_z_max": -18.9377,
+      "zone_x": [
+       -145.9462,
+       -118.5984
+      ]
+     },
+     {
+      "progress": 0.1,
+      "rear_x": -32.3295,
+      "midarm_deg": -162.912,
+      "zone_top_z_max": -16.511,
+      "zone_x": [
+       -143.894,
+       -116.4236
+      ]
+     },
+     {
+      "progress": 0.2,
+      "rear_x": -29.781,
+      "midarm_deg": -164.5063,
+      "zone_top_z_max": -14.15,
+      "zone_x": [
+       -142.0934,
+       -114.5261
+      ]
+     },
+     {
+      "progress": 0.3,
+      "rear_x": -27.608,
+      "midarm_deg": -166.0151,
+      "zone_top_z_max": -11.9011,
+      "zone_x": [
+       -140.548,
+       -112.9089
+      ]
+     },
+     {
+      "progress": 0.4,
+      "rear_x": -25.7766,
+      "midarm_deg": -167.4316,
+      "zone_top_z_max": -9.7786,
+      "zone_x": [
+       -139.2347,
+       -111.5455
+      ]
+     },
+     {
+      "progress": 0.5,
+      "rear_x": -24.2353,
+      "midarm_deg": -168.7651,
+      "zone_top_z_max": -7.7717,
+      "zone_x": [
+       -138.1177,
+       -110.3967
+      ]
+     },
+     {
+      "progress": 0.6,
+      "rear_x": -22.93,
+      "midarm_deg": -170.0359,
+      "zone_top_z_max": -5.8522,
+      "zone_x": [
+       -137.1593,
+       -109.4222
+      ]
+     },
+     {
+      "progress": 0.7,
+      "rear_x": -21.8122,
+      "midarm_deg": -171.2722,
+      "zone_top_z_max": -3.9791,
+      "zone_x": [
+       -136.3251,
+       -108.5853
+      ]
+     },
+     {
+      "progress": 0.8,
+      "rear_x": -20.8414,
+      "midarm_deg": -172.5119,
+      "zone_top_z_max": -2.0962,
+      "zone_x": [
+       -135.5851,
+       -107.8556
+      ]
+     },
+     {
+      "progress": 0.9,
+      "rear_x": -19.9845,
+      "midarm_deg": -173.8106,
+      "zone_top_z_max": -0.1197,
+      "zone_x": [
+       -134.9125,
+       -107.2077
+      ]
+     },
+     {
+      "progress": 1.0,
+      "rear_x": -19.2152,
+      "midarm_deg": -175.2732,
+      "zone_top_z_max": 2.11,
+      "zone_x": [
+       -134.28,
+       -106.62
+      ]
+     }
+    ],
+    "max_depth_mm": 2.11,
+    "at_stow_mm": 2.11
+   },
+   "closer_branch_radius_independent": {
+    "min_radius_mm": 13.0293,
+    "at_phi_deg": 103.9896,
+    "n": 20001
+   }
+  },
+  "asbuilt_2026_12_01": {
+   "brace_x": -38.0473,
+   "sim_checks": {
+    "stow_top_height": {
+     "value": 22.8,
+     "limit": 23.0,
+     "margin": 0.2,
+     "status": "PASS"
+    },
+    "stow_return_clearance": {
+     "value": 3.62,
+     "limit": 0.0,
+     "margin": 3.62,
+     "status": "PASS"
+    },
+    "stow_crank_margin": {
+     "value": 1.13,
+     "limit": 1.0,
+     "margin": 0.13,
+     "status": "PASS"
+    },
+    "stow_lever_floor": {
+     "value": 3.97,
+     "limit": -2.4,
+     "margin": 6.37,
+     "status": "PASS"
+    }
+   },
+   "sim_outputs": {
+    "catch_rear_pin_x_B": -35.2473,
+    "front_arc_center_B": [
+     -15.2473,
+     0.0
+    ],
+    "front_arc_radius_mm": 17.0,
+    "front_arc_deg": 104.0,
+    "stowed_tilt_deg": -55.1091,
+    "stowed_rear_pin_x_B": -19.2152,
+    "rear_pin_travel_past_catch_mm": 16.032,
+    "stowed_front_pin_B": [
+     1.2477,
+     -4.1127
+    ],
+    "stowed_closer_rod_B": [
+     -7.1495,
+     7.9285
+    ],
+    "stowed_top_z_B": 22.7971,
+    "min_return_clearance_mm": 3.6243,
+    "min_return_clearance_at": 0.1611,
+    "crank_reach_margin_mm": 1.1252,
+    "front_slot_min_z_B": -4.1127,
+    "slot_bottom_min_z_under_lever_B": 3.9706,
+    "exact_front_outer_wall_radius_mm": 19.166,
+    "exact_front_arc_widening_mm": 0.066,
+    "legacy_sagitta_widening_mm": 0.3707,
+    "closer_branch_min_radius_mm": 13.0809,
+    "closer_branch_max_widening_mm": 0.0857
+   },
+   "inputs_vs_cad": [
+    {
+     "input": "brace x (string centre at brace), sets the catch",
+     "sim": -38.0473,
+     "cad": -38.9833,
+     "sim_minus_cad": 0.936,
+     "source": "draw_force (simulated) vs CAD Preload string Line10 x"
+    },
+    {
+     "input": "catch rear pin x = brace - hx",
+     "sim": -35.2473,
+     "cad": null,
+     "sim_minus_cad": null,
+     "source": "derived in the sim; no CAD value (the CAD has no catch pose)"
+    },
+    {
+     "input": "front arc centre x = catch + dx",
+     "sim": -15.2473,
+     "cad": -15.2097,
+     "sim_minus_cad": -0.0376,
+     "source": "sim rule vs CAD R14.9 wall centre / PinPaths arc"
+    },
+    {
+     "input": "front arc centre z = zF - Rc",
+     "sim": 0.0,
+     "cad": -0.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "front arc radius Rc",
+     "sim": 17.0,
+     "cad": 17.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD PinPaths arc r"
+    },
+    {
+     "input": "front arc sweep (deg)",
+     "sim": 104.0,
+     "cad": 104.0001,
+     "sim_minus_cad": -0.0001,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "rear path z zR",
+     "sim": 6.0,
+     "cad": 6.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "front straight z zF",
+     "sim": 17.0,
+     "cad": 17.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "pin pitch |(dx, zF-zR)|",
+     "sim": 22.8254,
+     "cad": 22.8254,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "front pin C x (dx)",
+     "sim": 20.0,
+     "cad": 20.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "closer rod C x",
+     "sim": 5.32,
+     "cad": 5.3225,
+     "sim_minus_cad": -0.0025,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "closer rod C z",
+     "sim": 11.0,
+     "cad": 11.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "string seat C x (hx)",
+     "sim": -2.8,
+     "cad": -2.7851,
+     "sim_minus_cad": -0.0149,
+     "source": "preset vs CAD-09 no-sliding seat (mu > 0.18); low-friction seat -2.6559"
+    },
+    {
+     "input": "string seat C z (zs - zR)",
+     "sim": 19.5,
+     "cad": 19.3888,
+     "sim_minus_cad": 0.1112,
+     "source": "preset vs CAD-09 no-sliding seat; low-friction seat 18.6693"
+    },
+    {
+     "input": "string centre z at brace zs",
+     "sim": 25.5,
+     "cad": 25.5,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD Preload band 24.0..27.0 centre (Load band centre 25.389)"
+    },
+    {
+     "input": "string radius",
+     "sim": 1.5,
+     "cad": 1.5,
+     "sim_minus_cad": 0.0,
+     "source": "baseline snapshot hook_pin_r vs CAD string band width 3.0 / 2"
+    },
+    {
+     "input": "lever pivot x",
+     "sim": -229.89,
+     "cad": -229.8867,
+     "sim_minus_cad": -0.0033,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "lever pivot z",
+     "sim": 6.0,
+     "cad": 6.0,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "crank radius",
+     "sim": 86.4,
+     "cad": 86.4,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD D6@Sketch1@PlateArm"
+    },
+    {
+     "input": "midarm length",
+     "sim": 125.4,
+     "cad": 125.4,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD D14@Sketch1@PlateMidarmV2"
+    },
+    {
+     "input": "slot width",
+     "sim": 4.2,
+     "cad": 4.2,
+     "sim_minus_cad": 0.0,
+     "source": "preset vs CAD"
+    },
+    {
+     "input": "stow zone top zmax (rule)",
+     "sim": 23.0,
+     "cad": 23.0,
+     "sim_minus_cad": 0.0,
+     "source": "rule; CAD plates top z 23.0 (AGENT_GUIDE)"
+    },
+    {
+     "input": "lever tip x for the floor check",
+     "sim": 0.0,
+     "cad": -3.042,
+     "sim_minus_cad": 3.042,
+     "source": "preset rule value vs the preset's own CAD note"
+    },
+    {
+     "input": "lever top z for the floor check",
+     "sim": -2.4,
+     "cad": -1.743,
+     "sim_minus_cad": -0.657,
+     "source": "preset rule value vs the preset's own CAD note"
+    },
+    {
+     "input": "stowed rear pin x (sim output)",
+     "sim": null,
+     "cad": -19.1777,
+     "sim_minus_cad": null,
+     "source": "CAD stow pose; sim value in the pose table"
+    },
+    {
+     "input": "rear path end (stop) x",
+     "sim": null,
+     "cad": -19.1797,
+     "sim_minus_cad": null,
+     "source": "CAD: rear slot front end cap - 1.45; the sim has no rear stop, the arc end sets the stow"
+    }
+   ],
+   "poses_sim_vs_independent": [
+    {
+     "pose": "catch",
+     "progress": 0.0,
+     "rear_x": [
+      -35.2473,
+      -35.2473
+     ],
+     "tilt_deg": [
+      0.0,
+      0.0
+     ],
+     "front": [
+      [
+       -15.2473,
+       17.0
+      ],
+      [
+       -15.2473,
+       17.0
+      ]
+     ],
+     "closer": [
+      [
+       -29.9273,
+       17.0
+      ],
+      [
+       -29.9273,
+       17.0
+      ]
+     ],
+     "clearance": [
+      -0.0387,
+      -0.0087
+     ],
+     "max_abs_diff_pose_mm": 0.0,
+     "tilt_diff_deg": 0.0,
+     "clearance_diff_mm": -0.03
+    },
+    {
+     "pose": "mid-stow",
+     "progress": 0.5,
+     "rear_x": [
+      -24.2353,
+      -24.2353
+     ],
+     "tilt_deg": [
+      -17.5269,
+      -17.5269
+     ],
+     "front": [
+      [
+       -1.8511,
+       10.4662
+      ],
+      [
+       -1.8511,
+       10.4662
+      ]
+     ],
+     "closer": [
+      [
+       -15.8496,
+       14.8872
+      ],
+      [
+       -15.8496,
+       14.8872
+      ]
+     ],
+     "clearance": [
+      14.8964,
+      14.8959
+     ],
+     "max_abs_diff_pose_mm": 0.0,
+     "tilt_diff_deg": 0.0,
+     "clearance_diff_mm": 0.0005
+    },
+    {
+     "pose": "stowed",
+     "progress": 1.0,
+     "rear_x": [
+      -19.2152,
+      -19.2152
+     ],
+     "tilt_deg": [
+      -55.1091,
+      -55.1091
+     ],
+     "front": [
+      [
+       1.2477,
+       -4.1127
+      ],
+      [
+       1.2477,
+       -4.1127
+      ]
+     ],
+     "closer": [
+      [
+       -7.1495,
+       7.9285
+      ],
+      [
+       -7.1495,
+       7.9285
+      ]
+     ],
+     "clearance": [
+      22.1132,
+      22.1127
+     ],
+     "max_abs_diff_pose_mm": 0.0,
+     "tilt_diff_deg": 0.0,
+     "clearance_diff_mm": 0.0005
+    },
+    {
+     "pose": "sim min-clearance sample",
+     "progress": 0.1611,
+     "rear_x": [
+      -30.7267,
+      -30.7267
+     ],
+     "tilt_deg": [
+      -2.048,
+      -2.048
+     ],
+     "front": [
+      [
+       -10.3464,
+       16.2782
+      ],
+      [
+       -10.3464,
+       16.2782
+      ]
+     ],
+     "closer": [
+      [
+       -25.017,
+       16.8029
+      ],
+      [
+       -25.017,
+       16.8029
+      ]
+     ],
+     "clearance": [
+      3.6243,
+      3.6225
+     ],
+     "max_abs_diff_pose_mm": 0.0,
+     "tilt_diff_deg": -0.0,
+     "clearance_diff_mm": 0.0018
+    }
+   ],
+   "checks_independent_sim_plate": {
+    "stow_top_height": 22.7971,
+    "stow_return_clearance": 3.567,
+    "stow_return_clearance_at_progress": 0.1592,
+    "tilt_exclusion_boundary_progress": 0.1592,
+    "stow_crank_margin": 1.1252,
+    "stow_lever_floor": 3.918,
+    "stow_lever_floor_at_phi_deg": 63.7534
+   },
+   "checks_independent_asbuilt_plate": {
+    "stow_top_height": 22.8005,
+    "stow_return_clearance": 3.5641,
+    "stow_return_clearance_at_progress": 0.1592,
+    "tilt_exclusion_boundary_progress": 0.1592,
+    "stow_crank_margin": 1.1252,
+    "stow_lever_floor": 3.918,
+    "stow_lever_floor_at_phi_deg": 63.7534
+   },
+   "checks_independent_asbuilt_plate_cad_arc_centre": {
+    "stow_top_height": 22.8005,
+    "stow_return_clearance": 3.5938,
+    "stow_return_clearance_at_progress": 0.1592,
+    "tilt_exclusion_boundary_progress": 0.1592,
+    "stow_crank_margin": 1.0877,
+    "stow_lever_floor": 3.9937,
+    "stow_lever_floor_at_phi_deg": 63.4684
+   },
+   "stowed_pose_cad_arc_centre": {
+    "rear_x": -19.1777,
+    "front": [
+     1.2853,
+     -4.1127
+    ],
+    "tilt": -55.1091,
+    "cad_rear": [
+     -19.1777,
+     6.0
+    ],
+    "cad_front": [
+     1.2853,
+     -4.1127
+    ],
+    "cad_tilt": -55.1091
+   },
+   "convergence": [
+    {
+     "stow_steps": 360,
+     "step_deg": 0.2889,
+     "stow_top_height": [
+      22.8,
+      0.2
+     ],
+     "stow_return_clearance": [
+      3.62,
+      3.62
+     ],
+     "stow_crank_margin": [
+      1.13,
+      0.13
+     ],
+     "stow_lever_floor": [
+      3.97,
+      6.37
+     ],
+     "min_return_clearance_at": 0.1611,
+     "closer_branch_min_radius_mm": 13.0809,
+     "closer_branch_max_widening_mm": 0.0857,
+     "stowed_rear_pin_x_B": -19.2152,
+     "stowed_tilt_deg": -55.1091
+    },
+    {
+     "stow_steps": 720,
+     "step_deg": 0.1444,
+     "stow_top_height": [
+      22.8,
+      0.2
+     ],
+     "stow_return_clearance": [
+      3.58,
+      3.58
+     ],
+     "stow_crank_margin": [
+      1.13,
+      0.13
+     ],
+     "stow_lever_floor": [
+      3.93,
+      6.33
+     ],
+     "min_return_clearance_at": 0.1597,
+     "closer_branch_min_radius_mm": 13.0545,
+     "closer_branch_max_widening_mm": 0.0859,
+     "stowed_rear_pin_x_B": -19.2152,
+     "stowed_tilt_deg": -55.1091
+    },
+    {
+     "stow_steps": 1440,
+     "step_deg": 0.0722,
+     "stow_top_height": [
+      22.8,
+      0.2
+     ],
+     "stow_return_clearance": [
+      3.58,
+      3.58
+     ],
+     "stow_crank_margin": [
+      1.13,
+      0.13
+     ],
+     "stow_lever_floor": [
+      3.93,
+      6.33
+     ],
+     "min_return_clearance_at": 0.1597,
+     "closer_branch_min_radius_mm": null,
+     "closer_branch_max_widening_mm": null,
+     "stowed_rear_pin_x_B": -19.2152,
+     "stowed_tilt_deg": -55.1091
+    }
+   ],
+   "convergence_flags": [
+    {
+     "check": "stow_top_height",
+     "values": [
+      22.8,
+      22.8,
+      22.8
+     ],
+     "spread": 0.0,
+     "min_abs_margin": 0.2,
+     "moves_more_than_margin": false
+    },
+    {
+     "check": "stow_return_clearance",
+     "values": [
+      3.62,
+      3.58,
+      3.58
+     ],
+     "spread": 0.04,
+     "min_abs_margin": 3.58,
+     "moves_more_than_margin": false
+    },
+    {
+     "check": "stow_crank_margin",
+     "values": [
+      1.13,
+      1.13,
+      1.13
+     ],
+     "spread": 0.0,
+     "min_abs_margin": 0.13,
+     "moves_more_than_margin": false
+    },
+    {
+     "check": "stow_lever_floor",
+     "values": [
+      3.97,
+      3.93,
+      3.93
+     ],
+     "spread": 0.04,
+     "min_abs_margin": 6.33,
+     "moves_more_than_margin": false
+    }
+   ],
+   "strings_sim_plate": {
+    "brace_sim (draw_force x, z 25.5)": {
+     "string_xz": [
+      -38.0473,
+      25.5
+     ],
+     "check_definition_min_tilt_gt_2deg": 3.567,
+     "at_progress": 0.1592,
+     "exclusion_boundary_progress": 0.1592,
+     "at_catch_all_outline": -0.0087,
+     "at_catch_nearest_C": [
+      -1.3317,
+      19.7612
+     ],
+     "non_seat_min": 0.8819,
+     "non_seat_min_at_progress": 0.0,
+     "non_seat_at_catch": 0.8819,
+     "non_seat_nearest_C_at_catch": [
+      -2.5669,
+      17.1295
+     ]
+    },
+    "brace_CAD_Preload (x -38.983, z 25.5)": {
+     "string_xz": [
+      -38.9833,
+      25.4999
+     ],
+     "check_definition_min_tilt_gt_2deg": 4.3332,
+     "at_progress": 0.1592,
+     "exclusion_boundary_progress": 0.1592,
+     "at_catch_all_outline": 0.9129,
+     "at_catch_nearest_C": [
+      -1.3604,
+      19.9224
+     ],
+     "non_seat_min": 1.143,
+     "non_seat_min_at_progress": 0.0,
+     "non_seat_at_catch": 1.143,
+     "non_seat_nearest_C_at_catch": [
+      -2.5669,
+      17.1295
+     ]
+    },
+    "brace_CAD_Load_z (draw_force x, z 25.389)": {
+     "string_xz": [
+      -38.0473,
+      25.3889
+     ],
+     "check_definition_min_tilt_gt_2deg": 3.6347,
+     "at_progress": 0.1592,
+     "exclusion_boundary_progress": 0.1592,
+     "at_catch_all_outline": 0.0108,
+     "at_catch_nearest_C": [
+      -1.3126,
+      19.6535
+     ],
+     "non_seat_min": 0.7714,
+     "non_seat_min_at_progress": 0.0,
+     "non_seat_at_catch": 0.7714,
+     "non_seat_nearest_C_at_catch": [
+      -2.5669,
+      17.1295
+     ]
+    },
+    "load_string_drawn_at_nut (stow.tilt)": {
+     "y8.1": {
+      "string_xz": [
+       -146.481,
+       25.3889
+      ],
+      "min_clearance_over_stow": 105.5441
+     },
+     "y10.0": {
+      "string_xz": [
+       -124.4156,
+       25.3889
+      ],
+      "min_clearance_over_stow": 83.4935
+     }
+    }
+   },
+   "strings_asbuilt_plate": {
+    "brace_sim (draw_force x, z 25.5)": {
+     "string_xz": [
+      -38.0473,
+      25.5
+     ],
+     "check_definition_min_tilt_gt_2deg": 3.5641,
+     "at_progress": 0.1592,
+     "exclusion_boundary_progress": 0.1592,
+     "at_catch_all_outline": -0.005,
+     "at_catch_nearest_C": [
+      -1.3285,
+      19.7642
+     ],
+     "non_seat_min": 0.8639,
+     "non_seat_min_at_progress": 0.0,
+     "non_seat_at_catch": 0.8639,
+     "non_seat_nearest_C_at_catch": [
+      -2.5152,
+      17.1533
+     ]
+    },
+    "brace_CAD_Preload (x -38.983, z 25.5)": {
+     "string_xz": [
+      -38.9833,
+      25.4999
+     ],
+     "check_definition_min_tilt_gt_2deg": 4.3313,
+     "at_progress": 0.1592,
+     "exclusion_boundary_progress": 0.1592,
+     "at_catch_all_outline": 0.9163,
+     "at_catch_nearest_C": [
+      -1.3578,
+      19.9269
+     ],
+     "non_seat_min": 1.1452,
+     "non_seat_min_at_progress": 0.0,
+     "non_seat_at_catch": 1.1452,
+     "non_seat_nearest_C_at_catch": [
+      -2.5152,
+      17.1533
+     ]
+    },
+    "brace_CAD_Load_z (draw_force x, z 25.389)": {
+     "string_xz": [
+      -38.0473,
+      25.3889
+     ],
+     "check_definition_min_tilt_gt_2deg": 3.633,
+     "at_progress": 0.1592,
+     "exclusion_boundary_progress": 0.1592,
+     "at_catch_all_outline": 0.0146,
+     "at_catch_nearest_C": [
+      -1.3092,
+      19.6566
+     ],
+     "non_seat_min": 0.7537,
+     "non_seat_min_at_progress": 0.0,
+     "non_seat_at_catch": 0.7537,
+     "non_seat_nearest_C_at_catch": [
+      -2.5152,
+      17.1533
+     ]
+    },
+    "load_string_drawn_at_nut (stow.tilt)": {
+     "y8.1": {
+      "string_xz": [
+       -146.481,
+       25.3889
+      ],
+      "min_clearance_over_stow": 105.5445
+     },
+     "y10.0": {
+      "string_xz": [
+       -124.4156,
+       25.3889
+      ],
+      "min_clearance_over_stow": 83.4957
+     }
+    }
+   },
+   "slot_play_asbuilt_plate": {
+    "cases": [
+     {
+      "rear_dz": -0.05,
+      "front_dr": -0.05,
+      "check_min": 3.5278,
+      "non_seat_at_catch": 0.9136,
+      "stowed_top": 22.8017,
+      "crank_margin": 1.2043,
+      "stowed_tilt": -54.9353,
+      "midarm_zone_top_z": 1.8227
+     },
+     {
+      "rear_dz": -0.05,
+      "front_dr": 0.0,
+      "check_min": 3.6656,
+      "non_seat_at_catch": 0.9181,
+      "stowed_top": 22.7918,
+      "crank_margin": 1.1499,
+      "stowed_tilt": -54.9692,
+      "midarm_zone_top_z": 1.9994
+     },
+     {
+      "rear_dz": -0.05,
+      "front_dr": 0.05,
+      "check_min": 3.8012,
+      "non_seat_at_catch": 0.9229,
+      "stowed_top": 22.7818,
+      "crank_margin": 1.0954,
+      "stowed_tilt": -55.003,
+      "midarm_zone_top_z": 2.2186
+     },
+     {
+      "rear_dz": 0.0,
+      "front_dr": -0.05,
+      "check_min": 3.4244,
+      "non_seat_at_catch": 0.8597,
+      "stowed_top": 22.8105,
+      "crank_margin": 1.1797,
+      "stowed_tilt": -55.0752,
+      "midarm_zone_top_z": 1.9312
+     },
+     {
+      "rear_dz": 0.0,
+      "front_dr": 0.0,
+      "check_min": 3.5641,
+      "non_seat_at_catch": 0.8639,
+      "stowed_top": 22.8005,
+      "crank_margin": 1.1252,
+      "stowed_tilt": -55.1091,
+      "midarm_zone_top_z": 2.11
+     },
+     {
+      "rear_dz": 0.0,
+      "front_dr": 0.05,
+      "check_min": 3.7014,
+      "non_seat_at_catch": 0.8684,
+      "stowed_top": 22.7905,
+      "crank_margin": 1.0707,
+      "stowed_tilt": -55.1429,
+      "midarm_zone_top_z": 2.3512
+     },
+     {
+      "rear_dz": 0.05,
+      "front_dr": -0.05,
+      "check_min": 3.3201,
+      "non_seat_at_catch": 0.8061,
+      "stowed_top": 22.8192,
+      "crank_margin": 1.155,
+      "stowed_tilt": -55.2152,
+      "midarm_zone_top_z": 2.0412
+     },
+     {
+      "rear_dz": 0.05,
+      "front_dr": 0.0,
+      "check_min": 3.4615,
+      "non_seat_at_catch": 0.8101,
+      "stowed_top": 22.8091,
+      "crank_margin": 1.1005,
+      "stowed_tilt": -55.2492,
+      "midarm_zone_top_z": 2.2417
+     },
+     {
+      "rear_dz": 0.05,
+      "front_dr": 0.05,
+      "check_min": 3.6006,
+      "non_seat_at_catch": 0.8143,
+      "stowed_top": 22.7991,
+      "crank_margin": 1.0459,
+      "stowed_tilt": -55.2831,
+      "midarm_zone_top_z": 2.4858
+     }
+    ],
+    "range": {
+     "check_min": [
+      3.3201,
+      3.8012
+     ],
+     "non_seat_at_catch": [
+      0.8061,
+      0.9229
+     ],
+     "stowed_top": [
+      22.7818,
+      22.8192
+     ],
+     "crank_margin": [
+      1.0459,
+      1.2043
+     ],
+     "stowed_tilt": [
+      -55.2831,
+      -54.9353
+     ],
+     "midarm_zone_top_z": [
+      1.8227,
+      2.4858
+     ]
+    }
+   },
+   "travel_limit": {
+    "rear_pin_x": -18.1797,
+    "front_pin": [
+     -0.4624,
+     -8.3908
+    ],
+    "phi_deg": 119.576,
+    "phi_past_arc_end_deg": 15.576,
+    "front_pin_past_arc_end_mm": 4.6215,
+    "tilt_deg": -67.8958,
+    "tilt_change_deg": -12.7868,
+    "crank_margin": 0.0897,
+    "stowed_top": 18.6612,
+    "dead_centre_rear_x": -18.09,
+    "front_curve_end_cap": [
+     0.9062,
+     -5.5136
+    ],
+    "midarm_zone_top_z": 9.1756
+   },
+   "midarm_zone": {
+    "rows": [
+     {
+      "progress": 0.0,
+      "rear_x": -35.2473,
+      "midarm_deg": -160.961,
+      "zone_top_z_max": -19.1216,
+      "zone_x": [
+       -145.8766,
+       -118.539
+      ]
+     },
+     {
+      "progress": 0.1,
+      "rear_x": -32.3295,
+      "midarm_deg": -162.6367,
+      "zone_top_z_max": -16.6602,
+      "zone_x": [
+       -143.8437,
+       -116.3801
+      ]
+     },
+     {
+      "progress": 0.2,
+      "rear_x": -29.781,
+      "midarm_deg": -164.2531,
+      "zone_top_z_max": -14.2674,
+      "zone_x": [
+       -142.0583,
+       -114.4954
+      ]
+     },
+     {
+      "progress": 0.3,
+      "rear_x": -27.608,
+      "midarm_deg": -165.7816,
+      "zone_top_z_max": -11.99,
+      "zone_x": [
+       -140.5248,
+       -112.8881
+      ]
+     },
+     {
+      "progress": 0.4,
+      "rear_x": -25.7766,
+      "midarm_deg": -167.2151,
+      "zone_top_z_max": -9.8424,
+      "zone_x": [
+       -139.2202,
+       -111.5322
+      ]
+     },
+     {
+      "progress": 0.5,
+      "rear_x": -24.2353,
+      "midarm_deg": -168.5632,
+      "zone_top_z_max": -7.8137,
+      "zone_x": [
+       -138.1094,
+       -110.389
+      ]
+     },
+     {
+      "progress": 0.6,
+      "rear_x": -22.93,
+      "midarm_deg": -169.8463,
+      "zone_top_z_max": -5.8756,
+      "zone_x": [
+       -137.1554,
+       -109.4184
+      ]
+     },
+     {
+      "progress": 0.7,
+      "rear_x": -21.8122,
+      "midarm_deg": -171.0928,
+      "zone_top_z_max": -3.9872,
+      "zone_x": [
+       -136.324,
+       -108.5842
+      ]
+     },
+     {
+      "progress": 0.8,
+      "rear_x": -20.8414,
+      "midarm_deg": -172.3399,
+      "zone_top_z_max": -2.093,
+      "zone_x": [
+       -135.5855,
+       -107.856
+      ]
+     },
+     {
+      "progress": 0.9,
+      "rear_x": -19.9845,
+      "midarm_deg": -173.6421,
+      "zone_top_z_max": -0.1112,
+      "zone_x": [
+       -134.9132,
+       -107.2085
+      ]
+     },
+     {
+      "progress": 1.0,
+      "rear_x": -19.2152,
+      "midarm_deg": -175.0991,
+      "zone_top_z_max": 2.11,
+      "zone_x": [
+       -134.28,
+       -106.62
+      ]
+     }
+    ],
+    "max_depth_mm": 2.11,
+    "at_stow_mm": 2.11
+   },
+   "closer_branch_radius_independent": {
+    "min_radius_mm": 13.0293,
+    "at_phi_deg": 103.9896,
+    "n": 20001
+   }
+  }
+ }
+}
