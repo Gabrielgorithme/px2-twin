@@ -75,3 +75,4 @@
 {"t": "2026-12-01T20:59:52+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W2 (WINDER): full pytest suite reached ~50% in 30 min under load (other lanes + 3 audit repro workers), killed by the auditor's own timeout and restarted with 2 h"}
 {"t": "2026-12-01T21:07:49+01:00", "pc": "WINDER", "kind": "blocker", "text": "parked TRIG-03: Gabriel: option A (insert 1.0 / rebate 0.35 / tip 0.65) cannot pass the bond-lost rebate-root check, and every fix leave"}
 {"t": "2026-12-01T21:08:17+01:00", "pc": "WINDER", "kind": "blocker", "text": "BAL-08 parked after 3 failed audits"}
+{"t": "2026-12-01T21:54:56+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W (CORE-05 audit #5, WINDER): full pytest suite reached 70 of ~560 tests after 12 min, with 3 pytest runs (BAL, TRIG, AUD-W) and string_opt cam_variants --procs 4 running concurrently. AUD-W stopped its own suite and ran tests/test_validation.py only."}
