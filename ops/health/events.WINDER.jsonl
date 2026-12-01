@@ -31,3 +31,4 @@
 {"t": "2026-12-01T07:31:59+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W on WINDER: full pytest suite took over 20 min during audit STR-02 #3 (228 tests, exit 0) while other lanes ran; nothing hung"}
 {"t": "2026-12-01T07:47:10+01:00", "pc": "WINDER", "kind": "info", "text": "CORE-03 rework on Winder: tests/test_calibration.py alone took over 10 min (about 60 s of engine work per chain when idle); full suite still running after 20 min"}
 {"t": "2026-12-01T07:50:09+01:00", "pc": "WINDER", "kind": "info", "text": "Winder: full pytest suite took 36 min 10 s for STR-06 (290 passed), other lanes running"}
+{"t": "2026-12-01T08:02:53+01:00", "pc": "WINDER", "kind": "info", "text": "BAL on Winder: full pytest (276 tests) did not finish inside a 10 min background limit (83 % at 9 min, no failure); second run completed, exit 0"}
