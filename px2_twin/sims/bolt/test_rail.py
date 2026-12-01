@@ -1,0 +1,126 @@
+"""BAL-05 rail model: limiting cases with known answers, and the BAL-03 drag hook."""
+from __future__ import annotations
+
+import math
+from dataclasses import replace
+
+import numpy as np
+import pytest
+
+from px2_twin.sims.bolt.design import Bolt, bolts_from, euler_linear, load_designs
+from px2_twin.sims.bolt.rail import (ShotHistory, Trough, bolt_body, flex, pitch_run, wall_support)
+
+
+def _rod(L=200.0, od=5.0, E=71.7, rho=2.81) -> Bolt:
+    """A plain round rod: no tang, no cone."""
+    return Bolt("rod", "7075-T6", rho, E, 503.0, od, L, 2.5, 4.0, 0.0, 0.0)
+
+
+def test_rod_mass_inertia_frequency_and_buckling():
+    b = _rod()
+    body = bolt_body(b)
+    m = 0.25 * math.pi * 25.0 * 200.0 * 2.81e-3
+    assert math.isclose(body.mass_g, m, rel_tol=1e-9)
+    assert math.isclose(body.xi_g, 100.0, rel_tol=1e-9)
+    assert math.isclose(body.I_g, m * 200.0 ** 2 / 12.0, rel_tol=1e-6)
+    EI = 71.7e3 * math.pi * 5.0 ** 4 / 64.0
+    # free-free beam: f1 = (4.7300^2 / 2 pi) sqrt(EI / (m' L^4))
+    mp = m * 1e-3 / 0.2  # kg/m
+    r = flex(body, 300.0, 0.0)
+    f1_exact = 4.7300 ** 2 / (2 * math.pi) * math.sqrt((EI * 1e-6) / (mp * 0.2 ** 4))  # EI N mm^2 -> N m^2
+    assert math.isclose(r["f1_Hz"], f1_exact, rel_tol=5e-3), (r["f1_Hz"], f1_exact)
+    # axial force falling linearly to zero, pinned-pinned: 18.6 EI / L^2 (Timoshenko; BAL-08 euler_linear)
+    F_cr = euler_linear(71.7, 5.0, 200.0)
+    assert math.isclose(r["F_cr_pitch_N"], F_cr, rel_tol=0.01), (r["F_cr_pitch_N"], F_cr)
+    assert math.isclose(r["F_cr_yaw_N"], F_cr, rel_tol=0.01)
+    # no eccentricity: tang stress is the axial stress only
+    assert math.isclose(r["tang_stress_MPa"], 300.0 / (math.pi * 6.25), rel_tol=1e-9)
+
+
+def test_tang_is_the_weak_plane_and_stress_grows_with_offset():
+    b = bolts_from(load_designs())[0]
+    body = bolt_body(b)
+    assert math.isclose(body.mass_g, b.mass_g(), rel_tol=1e-9)
+    r0, r1 = flex(body, 300.0, 0.0), flex(body, 300.0, 0.8)
+    assert r1["tang_stress_MPa"] > r0["tang_stress_MPa"] + 0.8 * 300.0 * 2.0 / (2.5 * 4.0 ** 3 / 12.0)
+    assert r0["lambda_yaw"] < r0["lambda_pitch"]  # tang 2.5 wide in y, 4 tall in z
+
+
+class _Wall:
+    """A guide made of one wall line at |y| = 3.6 whose top makes the cord centre clear z_top."""
+
+    def __init__(self, z_top: float, x_from: float):
+        self.z_top, self.x_from = z_top, x_from
+
+    def z_needed(self, x: float, y: float) -> float:
+        return self.z_top if (x >= self.x_from and 3.4 <= abs(y) <= 3.9) else -math.inf
+
+
+def test_wall_support_is_the_tangent_from_the_cam():
+    tgt = np.array([-66.8, 15.0])
+    x_r = -180.0
+    w0 = wall_support(_Wall(25.0, -200.0), x_r, 1.25, tgt, 1.25, 25.389)  # wall below the string plane
+    assert w0["n_per_T"] == 0.0
+    w = wall_support(_Wall(26.5, -200.0), x_r, 1.25, tgt, 1.25, 25.389)
+    assert w["z_nock"] == 26.5
+    th = math.atan(w["slope"])
+    assert math.isclose(w["n_per_T"], 2 * math.sin(th), rel_tol=1e-12)
+    # the outermost point of the wall band carries the leg: slope = (z - plane) / distance to the cam
+    assert math.isclose(w["slope"], (26.5 - 25.389) / w["leg_mm"], rel_tol=1e-9)
+    assert 3.4 <= abs(w["support_xy"][1]) <= 3.9
+
+
+def _hist(F: float, t_end=4e-3, m=0.01):
+    t = np.linspace(0.0, t_end, 4001)
+    a = F / m
+    v = a * t
+    tr = 0.5 * a * t ** 2 * 1e3
+    return ShotHistory(t, tr, v, np.full_like(t, F), t_end, float(v[-1]))
+
+
+def test_pitch_seated_without_offset_and_sign_of_the_moment():
+    b = _rod(L=150.0)
+    b = replace(b, lt=1e-6)
+    body = bolt_body(b)
+    tro = Trough(-1000.0, 1000.0, 0.0, 0.0)
+    sh = _hist(20.0, m=body.mass_g * 1e-3)
+    axis = 2.5
+    r0 = pitch_run(body, sh, lambda x: axis, 0.0, tro, None, 0.0, 0.0)
+    assert r0.max_gap_mm < 1e-3 and abs(r0.theta_exit_deg) < 1e-3
+    up = pitch_run(body, sh, lambda x: axis - 0.5, 0.0, tro, None, 0.0, 0.0)  # string below the axis: nose up
+    assert up.max_gap_front_mm > 0.05 and up.theta_exit_deg > 0 and up.M_nose_up_max_Nmm > 9.0
+    dn = pitch_run(body, sh, lambda x: axis + 0.5, 0.0, tro, None, 0.0, 0.0)  # above: nose down, rear lifts
+    assert dn.max_gap_rear_mm > dn.max_gap_front_mm and dn.M_nose_down_max_Nmm > 9.0
+
+
+def test_pitch_converges_with_step():
+    b = bolts_from(load_designs())[0]
+    body = bolt_body(b)
+    tro = Trough(-172.15, -16.0, 23.554, 0.003)
+    sh = _hist(250.0, t_end=3e-3, m=body.mass_g * 1e-3)
+    zs = lambda x: 25.39 if x > 1.0 else 24.93  # noqa: E731
+    r = [pitch_run(body, sh, zs, -181.635, tro, None, 0.2, 0.2, dt_us=dt) for dt in (1.0, 0.5, 0.25)]
+    for k in ("max_gap_front_mm", "theta_exit_deg"):
+        v = [getattr(x, k) for x in r]
+        assert abs(v[1] - v[2]) <= 0.01 * max(abs(v[2]), 1e-3) + 1e-4, (k, v)
+        assert abs(v[0] - v[2]) <= 0.02 * max(abs(v[2]), 1e-3) + 1e-4, (k, v)
+
+
+@pytest.fixture(scope="module")
+def fam():
+    from px2_twin.core.cad_import import load_snapshot
+    from px2_twin.core.engine import load_preset
+    from px2_twin.sims.shot_dynamics.build import solve_family
+    return solve_family(load_preset("frozen_2026_11_29"), load_snapshot(), 0.585, 3.5236).fields(300e3)
+
+
+def test_bal03_drag_hook(fam):
+    from px2_twin.sims.shot_dynamics.model import simulate
+    r0 = simulate(fam, 9.981, 19.567, -183.135, rail_mu=0.0)
+    rz = simulate(fam, 9.981, 19.567, -183.135, rail_mu=0.0, drag=lambda s, c: 0.0)
+    assert rz.v_bolt_mps == r0.v_bolt_mps
+    rd = simulate(fam, 9.981, 19.567, -183.135, rail_mu=0.0, drag=lambda s, c: 2.0 if c else 0.0)
+    assert rd.energy_residual_max_J <= 1e-3 * 19.567
+    # 2 N over the ~146 mm stroke is ~0.29 J of friction work: the bolt loses about that (part comes out of the bow)
+    dke = r0.KE_bolt_J - rd.KE_bolt_J
+    assert 0.1 < dke < 0.35, dke

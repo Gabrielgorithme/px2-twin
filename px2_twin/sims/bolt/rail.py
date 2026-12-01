@@ -109,7 +109,8 @@ def bolt_body(b: Bolt, n_tang: int = 12, n_shaft: int = 60, n_cone: int = 10) ->
     # mass from the design's own volumes (tang round end, exact cone); distribute the difference on the tang
     m_true = b.mass_g()
     tang = mid < b.lt
-    m_el[tang] += (m_true - m_el.sum()) * m_el[tang] / m_el[tang].sum()
+    if tang.any():
+        m_el[tang] += (m_true - m_el.sum()) * m_el[tang] / m_el[tang].sum()
     xg = float((m_el * mid).sum() / m_el.sum())
     Ig = float((m_el * ((mid - xg) ** 2 + le ** 2 / 12.0)).sum())
     return BoltBody(b, xi, A, Iz, Iy, cz, m_el, float(m_el.sum()), xg, Ig)
@@ -220,7 +221,7 @@ class ShotHistory:
 @dataclass
 class PitchResult:
     max_gap_front_mm: float  # largest gap under the shaft's front contact (nose lift) while over the floor
-    max_gap_rear_mm: float  # largest gap under the shaft's rear end (or the tang if lower)
+    max_gap_rear_mm: float  # largest gap under the shaft's rear end
     max_gap_mm: float
     lift_travel_mm: float | None  # travel at which a floor contact first opens by more than 0.01 mm
     theta_exit_deg: float  # pitch relative to the floor slope at string exit (+ nose up)
@@ -332,7 +333,7 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
         face = (z_s - (z_c - xg * s)) / c  # string centre relative to the axis at the rear face
         margin = min(face - (-0.5 * b.h + edge_break), (0.5 * b.h - edge_break) - face)
         g_front = min([g for k_, g in gaps.items() if k_ == "front1"] or [math.nan])
-        g_rear = min([g for k_, g in gaps.items() if k_ in ("rear1", "rear0")] or [math.nan])
+        g_rear = min([g for k_, g in gaps.items() if k_ == "rear1"] or [math.nan])
         return acc, Wdot, dict(tr=tr, v=v, F=F, N=Ntot, M=M_str * 1e3, margin=margin, gaps=gaps, g_front=g_front,
                                g_rear=g_rear, Fsp=Fsp, x_c=x_c)
 
@@ -364,10 +365,12 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
                 else:
                     runs.append([tr, tr, sgn])
         for kk, g in info["gaps"].items():
+            if kk not in ("front1", "rear1"):  # the tang sits 0.5 above the floor line: a contact, not a lift measure
+                continue
             res["gmax"] = max(res["gmax"], g)
             if kk == "front1":
                 res["gf"] = max(res["gf"], g)
-            if kk in ("rear0", "rear1"):
+            else:
                 res["gr"] = max(res["gr"], g)
             if g > 0.01 and res["lift"] is None:
                 res["lift"] = tr

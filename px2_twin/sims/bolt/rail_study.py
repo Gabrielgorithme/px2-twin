@@ -212,9 +212,9 @@ def main(argv: list[str]) -> None:
                 wd = np.array([mu_w * n_of(x) * T_of(x) if (wall_on and 0.0 < x <= tr_max) else 0.0 for x in trr])
                 W_wall = float(np.trapezoid(wd * vn, tt)) if hasattr(np, "trapezoid") else float(np.trapz(wd * vn, tt))
                 rows_speed.append((b.id, case, mu, r0.v_bolt_mps, r1.v_bolt_mps, r0.KE_bolt_J, r1.KE_bolt_J, W_wall,
-                                   pr1.W_floor_J, pr2.W_floor_J, r1.energy_residual_J, mu * m * 1e-3 * 9.80665 *
-                                   (r0.s_exit_mm if False else tr_max) * 1e-3))
+                                   pr1.W_floor_J, pr2.W_floor_J, r1.energy_residual_max_J, mu * m * 1e-3 * 9.80665 * tr_max * 1e-3))
                 rows_pitch.append((b.id, case, mu, pr2))
+                print(b.id, case, mu, f"{r1.v_bolt_mps:.3f}", f"{pr2.max_gap_front_mm:.3f}", f"{pr2.max_gap_rear_mm:.3f}", flush=True)
         # spring preload proposal and the no-spring case, mu 0.2
         for case in ("drawn", "cut"):
             zs = C.zs(case)
@@ -259,6 +259,25 @@ def main(argv: list[str]) -> None:
           f"{pr.N_floor_peak_N:9.1f}  {pr.M_nose_up_max_Nmm:5.0f} / {pr.M_nose_down_max_Nmm:5.0f}  {pr.face_margin_min_mm:8.3f}  "
           f"{pr.spring_peak_N:5.1f}  {runs}")
     L.extend(detail)
+
+    # ---------------------------------------------------------------- convergence of the pitch model
+    p("\n## 3b. Convergence: pitch step halved twice, floor contact stiffness halved and doubled (walls as drawn, mu 0.2, "
+      "spring as drawn, BAL-03 frictionless force)")
+    for b in C.bolts:
+        m = b.mass_g(); body = bolt_body(b)
+        sh0 = history_from_bal03(C.shot(m, rail_mu=0.0), m)
+        sp = Spring(C.res.spring_hump_xz_B[0], C.res.spring_hump_xz_B[1], K_SPRING, 0.2)
+        for lab, kw in (("dt 1.0", dict(dt_us=1.0)), ("dt 0.5", dict(dt_us=0.5)), ("dt 0.25", dict(dt_us=0.25)),
+                        ("k/2", dict(dt_us=1.0, k_c=K_CONTACT / 2)), ("k*2", dict(dt_us=0.5, k_c=K_CONTACT * 2))):
+            kw.setdefault("k_c", K_CONTACT)
+            pr = pitch_run(body, sh0, C.zs("drawn"), C.x_r0, C.trough, sp, 0.2, 0.2, **kw)
+            p(f"  {b.id} {lab:8s}: lift front {pr.max_gap_front_mm:.4f} rear {pr.max_gap_rear_mm:.4f}, theta exit "
+              f"{pr.theta_exit_deg:+.4f} deg ({pr.theta_dot_exit_dps:+.1f}/s), guide exit {pr.theta_guide_deg:+.4f}, floor "
+              f"friction {pr.W_floor_J * 1e3:.2f} mJ, N peak {pr.N_floor_peak_N:.1f}")
+        for dt in (0.5, 0.25, 0.125):
+            r = simulate(C.fields, m, C.E_shot, C.x_l, record_every_us=10.0, dt_us=dt, rail_mu=0.0)
+            p(f"  {b.id} BAL-03 dt {dt} us: v {r.v_bolt_mps:.4f} m/s")
+        print("convergence", b.id, flush=True)
 
     # ---------------------------------------------------------------- 4. flex over masses, materials, diameters
     p("\n## 4. Flex and stability under the launch force (beam model; pinned at the nock and the shaft front end)")
