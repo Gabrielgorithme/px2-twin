@@ -1,16 +1,18 @@
 {
  "schema": 1,
- "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its package and the CAD they ran on. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
+ "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its code (package and imported px2_twin modules) and the CAD they ran on; audits newest merge first. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
  "generated_from": {
-  "ref": "13d1642256e06ccee412b7300e908cd3c5ecbdc0",
+  "ref": "64353057fc64423d2eb051ad041d5b47c333779b",
   "states": "ops/state/*.json (state done)",
-  "audits": "ops/audits/<task>.<n>.md (PASS)"
+  "audits": "ops/audits/<task>.<n>.md (PASS)",
+  "board": "ops/BOARD.json (lanes.<lane>.owns, tasks[].audits_sims)"
  },
  "sims": {
   "carriage_statics": {
    "audits": [],
    "files": {},
-   "note": "no passed audit has changed or reviewed this sim package (seed from ops/state)"
+   "owner": "STR",
+   "note": "no passed audit covers this sim (owner lane STR; seed from ops/state and the board)"
   },
   "draw_force": {
    "audits": [
@@ -18,15 +20,11 @@
      "task": "STR-11",
      "audit_report": "ops/audits/STR-11.1.md",
      "commit": "df1d1bb866fd53612b2b46e19354bfe8d1cb17c4",
-     "merged_as": "2fe13c697a8ecfa1286af16809be756902fda038"
-    },
-    {
-     "task": "BAL-02",
-     "audit_report": "ops/audits/BAL-02.4.md",
-     "commit": "b0ef4d9631a1176d395ca50fcc0dc0fe03fff72f",
-     "merged_as": "7991a502d2ed6bb1110582b26a5bbcedb495a53b"
+     "merged_as": "2fe13c697a8ecfa1286af16809be756902fda038",
+     "credited_by": "lane STR owns the package"
     }
    ],
+   "owner": "STR",
    "cad_snapshot": {
     "id": "2026-11-29_baseline",
     "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
@@ -39,11 +37,11 @@
    "files": {
     "px2_twin/sims/draw_force/__init__.py": {
      "sha256": "31412ea51fac1c5a227fd4af4353e58b2e892eb443afe7fdccc4e8e5c515da1b",
-     "task": "BAL-02"
+     "task": "STR-11"
     },
     "px2_twin/sims/draw_force/schema.py": {
      "sha256": "286a69d3d76742f289e5d8e19d087735a13130fccdec734b60885bf4012335f5",
-     "task": "BAL-02"
+     "task": "STR-11"
     },
     "px2_twin/sims/draw_force/sim.py": {
      "sha256": "2c033a1f365c702bfc6d207b1f13ef7f58e810bb73ed469ab5d678c543cca811",
@@ -51,35 +49,55 @@
     },
     "px2_twin/sims/draw_force/test_sections_ripped.py": {
      "sha256": "dfff151db046920fac0886be8e1aff120a576bad34d690f545eb1cf4b1028a30",
-     "task": "BAL-02"
+     "task": "STR-11"
     },
     "px2_twin/sims/draw_force/test_sim.py": {
      "sha256": "840251047e5d3baa72090b623b79f75e4616c2bbea55f89abe668601bdbeaba5",
-     "task": "BAL-02"
+     "task": "STR-11"
+    },
+    "px2_twin/__init__.py": {
+     "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
+     "task": "STR-11",
+     "via": "import"
+    },
+    "px2_twin/core/__init__.py": {
+     "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
+     "task": "STR-11",
+     "via": "import"
+    },
+    "px2_twin/core/cad_import.py": {
+     "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
+     "task": "STR-11",
+     "via": "import"
+    },
+    "px2_twin/core/frames.py": {
+     "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
+     "task": "STR-11",
+     "via": "import"
+    },
+    "px2_twin/core/sections.py": {
+     "sha256": "b289c8d733250af1fe9bfe9ba9fc29e50b8a654133b7514cf157ff850ab167f3",
+     "task": "STR-11",
+     "via": "import"
+    },
+    "px2_twin/sims/__init__.py": {
+     "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
+     "task": "STR-11",
+     "via": "import"
     }
    }
   },
   "latch_contact": {
    "audits": [
     {
-     "task": "TRIG-18",
-     "audit_report": "ops/audits/TRIG-18.1.md",
-     "commit": "aecda166e2418311bfd74bff8cab96c1411d440a",
-     "merged_as": "feefe8c3231bec725e7d6e0e853ee9907d2428dc"
-    },
-    {
-     "task": "TRIG-16",
-     "audit_report": "ops/audits/TRIG-16.3.md",
-     "commit": "75878899145448e6795b1382c89f01d409af0584",
-     "merged_as": "3ae9fbbe3967124f2142374539681121c92ccfab"
-    },
-    {
-     "task": "CORE-19",
-     "audit_report": "ops/audits/CORE-19.2.md",
-     "commit": "4bb9e06b7126254d015655d3f20ab83a43093a51",
-     "merged_as": "7113cf7b1402a8b95a38dce4f4aec29786fea450"
+     "task": "TRIG-11",
+     "audit_report": "ops/audits/TRIG-11.2.md",
+     "commit": "28470bf9c789404c2f8429076f35cd78cf82699c",
+     "merged_as": "394c7769c8d1c5014ade86168aaff71fdc9197ec",
+     "credited_by": "lane TRIG owns the package"
     }
    ],
+   "owner": "TRIG",
    "cad_snapshot": {
     "id": "2026-11-29_baseline",
     "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
@@ -100,47 +118,76 @@
    "files": {
     "px2_twin/sims/latch_contact/__init__.py": {
      "sha256": "c3ac3ffc656370d4143f1b1d6ce9b11108c6a4cb84b2951ed09c7acda4cb23f7",
-     "task": "CORE-19"
+     "task": "TRIG-11"
     },
     "px2_twin/sims/latch_contact/asbuilt_geometry.py": {
      "sha256": "9398f13280c921e56c14f10098da2e1556bc6c7d4fb1cc6499c57da39dc1ee7f",
-     "task": "TRIG-16"
+     "task": "TRIG-11"
     },
     "px2_twin/sims/latch_contact/profile_spec.py": {
      "sha256": "3e20cf6839523fec6e9eeaad05424c35c79fc2752a2dad256dbb4223d8394f06",
-     "task": "CORE-19"
+     "task": "TRIG-11"
     },
     "px2_twin/sims/latch_contact/schema.py": {
-     "sha256": "c2b8606db2816ed3a627fc5c8394f198595deb133cfdb4de79e06a53bade4f3f",
-     "task": "CORE-19"
+     "sha256": "a6faa551ca473c3cb2aab2cc70013439fec0cea9e34ee0e2f259767e17caf35c",
+     "task": "TRIG-11"
     },
     "px2_twin/sims/latch_contact/sim.py": {
-     "sha256": "0259e23aad4cdda06651892a0101aa632a3b5d4818afe217f658f5d5303cf1d1",
-     "task": "TRIG-18"
+     "sha256": "b0c88534ef1dcb68c85375ae9e32502fca1f0126a970b8ede7839888739f28be",
+     "task": "TRIG-11"
     },
     "px2_twin/sims/latch_contact/test_asbuilt_geometry.py": {
      "sha256": "4f223c8c27ede592ddb4d931c6f73ab6fcf9584c1afadcd19eee16f04354311f",
-     "task": "TRIG-16"
+     "task": "TRIG-11"
     },
     "px2_twin/sims/latch_contact/test_sim.py": {
      "sha256": "14ab743d8352bf420a7023bb45959609eaebc18d94ac7b2f9123fc6dacff0dad",
-     "task": "CORE-19"
+     "task": "TRIG-11"
     },
     "px2_twin/sims/latch_contact/test_trig01.py": {
      "sha256": "3613efed804a34c81eef194642e9632739042de242fadd473c980e4ed9a45dff",
-     "task": "CORE-19"
+     "task": "TRIG-11"
+    },
+    "px2_twin/sims/latch_contact/test_trig11.py": {
+     "sha256": "61d592693efa1f93a18ee5ca26503e48bac29e17a308dc7d62bdc5261fd3ed90",
+     "task": "TRIG-11"
     },
     "px2_twin/sims/latch_contact/test_trig18.py": {
      "sha256": "88783bf71a53525f4033164d93f77c185fda94be5a44f37c3046840c2bf5d79e",
-     "task": "TRIG-18"
+     "task": "TRIG-11"
     },
     "px2_twin/sims/latch_contact/test_twin_fixes.py": {
      "sha256": "869c09c4ed5c7e8b3bd6b1d27f62cce2b9f399572fc5754c5a1c2f2f64a49a2c",
-     "task": "CORE-19"
+     "task": "TRIG-11"
     },
     "px2_twin/sims/latch_contact/trigger_v3.py": {
-     "sha256": "4577872d2f956367af4bf2c529f05fdbef2562b5dead9b3264b03074a2afd079",
-     "task": "CORE-19"
+     "sha256": "d5441734cf7db95d513d6aedbaf3f8515e78a7f1c7a97b0ffcfa0c6ee782a92c",
+     "task": "TRIG-11"
+    },
+    "px2_twin/__init__.py": {
+     "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
+     "task": "TRIG-11",
+     "via": "import"
+    },
+    "px2_twin/core/__init__.py": {
+     "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
+     "task": "TRIG-11",
+     "via": "import"
+    },
+    "px2_twin/core/cad_import.py": {
+     "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
+     "task": "TRIG-11",
+     "via": "import"
+    },
+    "px2_twin/core/frames.py": {
+     "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
+     "task": "TRIG-11",
+     "via": "import"
+    },
+    "px2_twin/sims/__init__.py": {
+     "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
+     "task": "TRIG-11",
+     "via": "import"
     }
    }
   },
@@ -150,9 +197,11 @@
      "task": "BAL-02",
      "audit_report": "ops/audits/BAL-02.4.md",
      "commit": "b0ef4d9631a1176d395ca50fcc0dc0fe03fff72f",
-     "merged_as": "7991a502d2ed6bb1110582b26a5bbcedb495a53b"
+     "merged_as": "7991a502d2ed6bb1110582b26a5bbcedb495a53b",
+     "credited_by": "lane BAL owns the package"
     }
    ],
+   "owner": "BAL",
    "cad_snapshot": {
     "id": "2026-11-29_baseline",
     "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
@@ -214,18 +263,45 @@
     "px2_twin/sims/shot_energy/test_sim.py": {
      "sha256": "b0ecddeb30ed1febd0e584963b4cafbc07388c384ab71e1c77882e5dab9a1bce",
      "task": "BAL-02"
+    },
+    "px2_twin/__init__.py": {
+     "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
+     "task": "BAL-02",
+     "via": "import"
+    },
+    "px2_twin/core/__init__.py": {
+     "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
+     "task": "BAL-02",
+     "via": "import"
+    },
+    "px2_twin/core/cad_import.py": {
+     "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
+     "task": "BAL-02",
+     "via": "import"
+    },
+    "px2_twin/core/frames.py": {
+     "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
+     "task": "BAL-02",
+     "via": "import"
+    },
+    "px2_twin/sims/__init__.py": {
+     "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
+     "task": "BAL-02",
+     "via": "import"
     }
    }
   },
   "slider_beam": {
    "audits": [],
    "files": {},
-   "note": "no passed audit has changed or reviewed this sim package (seed from ops/state)"
+   "owner": "TRIG",
+   "note": "no passed audit covers this sim (owner lane TRIG; seed from ops/state and the board)"
   },
   "stow_kinematics": {
    "audits": [],
    "files": {},
-   "note": "no passed audit has changed or reviewed this sim package (seed from ops/state)"
+   "owner": "VIS",
+   "note": "no passed audit covers this sim (owner lane VIS; seed from ops/state and the board)"
   }
  }
 }
