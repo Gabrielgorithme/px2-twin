@@ -1,6 +1,6 @@
 {
  "task": "CAD-12",
- "state": "rework",
+ "state": "doing",
  "audits": 1,
  "attempts": 0,
  "history": [
@@ -80,12 +80,19 @@
    "to": "rework",
    "by": "AUD-M",
    "note": "audit #1: rework, see ops/audits/CAD-12.1.md"
+  },
+  {
+   "t": "2026-12-01T20:42:22+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CAD",
+   "note": ""
   }
  ],
  "branch": "task/CAD-12",
- "by": "AUD-M",
- "time": "2026-12-01T20:39:32+01:00",
- "note": "audit #1: rework, see ops/audits/CAD-12.1.md",
+ "by": "CAD",
+ "time": "2026-12-01T20:42:22+01:00",
+ "note": "",
  "commit": "7f061f93ad49a852cd1598696f30d73dda609a60",
  "auditor": "AUD-M"
 }
