@@ -429,6 +429,36 @@ def test_real_code_closure_holds_the_core_physics_modules():
         assert (PROJECT_DIR / path).is_file() and len(why) > 20, path
 
 
+def _names_cad_files(sim: str) -> list[str]:
+    """Where a sim's non-test code names a CAD folder: a path string (docstrings excluded) or a folder constant."""
+    import ast
+
+    hits = []
+    for p in sorted((PROJECT_DIR / V.SIMS_REL / sim).rglob("*.py")):
+        if p.name.startswith("test_") or "__pycache__" in p.parts:
+            continue
+        tree = ast.parse(p.read_bytes())
+        docs = {id(n.body[0].value) for n in ast.walk(tree)
+                if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+                and n.body and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
+        for n in ast.walk(tree):
+            if (isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs
+                    and ("cad_snapshots" in n.value or "cad_exports" in n.value)):
+                hits.append(f"{p.name}: {n.value[:60]!r}")
+            elif isinstance(n, ast.Name) and n.id in ("SNAPSHOTS_DIR", "EXPORTS_DIR", "DATA_DIR", "HANDOFF_DIR"):
+                hits.append(f"{p.name}: {n.id}")
+    return hits
+
+
+def test_cad_inputs_cover_the_cad_files_sims_name():
+    """Audit CORE-05.1 O5: CAD_INPUTS is a hand list; a sim whose code names a CAD folder must have an entry."""
+    ups = V._sim_upstreams()
+    for sim in ups:
+        hits = _names_cad_files(sim)
+        assert not hits or V.CAD_INPUTS.get(sim), (sim, hits)
+    assert set(V.CAD_INPUTS) <= set(ups)
+
+
 def test_real_tree_core_edit_drops_draw_force(tmp_path):
     """Audit CORE-05.1 finding 2, the auditor's probe: limb_second_moment x 1.005 in a copy of the tree."""
     reg = V.load_registry()
