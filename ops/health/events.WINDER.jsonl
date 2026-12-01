@@ -67,3 +67,5 @@
 {"t": "2026-12-01T18:06:27+01:00", "pc": "WINDER", "kind": "blocker", "text": "TRIG-12 parked after 3 failed audits"}
 {"t": "2026-12-01T18:09:58+01:00", "pc": "WINDER", "kind": "info", "text": "CORE-29 on WINDER: full pytest suite reached only ~16% after 20 min (brief says ~3 min total); rerunning with 2 h limit"}
 {"t": "2026-12-01T18:27:35+01:00", "pc": "WINDER", "kind": "info", "text": "BAL (BAL-03 rework 3): full pytest suite on WINDER at about 231 of ~480 tests after ~35 min; about 18 python processes running. Waiting for it before submitting."}
+{"t": "2026-12-01T19:36:05+01:00", "pc": "WINDER", "kind": "info", "text": "STR-13 on WINDER: draw_force solves at ~4.5/min with 4 workers (40 python processes on the PC); STR-02 saw ~60/min. The STR-13 search is cut to Gabriel's 0.77 % family first."}
+{"t": "2026-12-01T19:49:19+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W: full pytest suite on CORE-29 branch exceeded 40 min on WINDER (builder reported CPU contention); rerunning with 2 h limit"}
