@@ -863,7 +863,8 @@
    "deps": [
     "TRIG-02",
     "TRIG-03",
-    "TRIG-05"
+    "TRIG-05",
+    "TRIG-21"
    ],
    "needs_audit": true,
    "outputs": [
@@ -875,7 +876,8 @@
     "no loaded section under the defaults without a written reason",
     "requests TRIG-1796079951 / TRIG-1796080834 (CAD): the sanity pass uses the material the trigger spec gives each part, and says so per part; the CAD assigns 6061-T6 to NutV2, Sear and both triggers today (as assigned, not confirmed), so no strength, mass or wear number is taken from the CAD material or from the export pack's latch-part masses",
     "SUP 2026-12-01 06:55 (audit TRIG-16.2, out of scope; as-built parts, CAD snapshot loops): the sanity pass looks at the sear tail, where the wall between the Ø1.6 blind hole and the tail radius is 0.201 mm at the mouth, in the part that holds the nut, 2.6 mm from the sear-trigger place; and at the trigger rear tab, where the Ø4.2 spot face takes the whole 4.2 mm tab top. v3.1 carries neither forward without a stated wall and a reason",
-    "SUP 2026-12-01 14:55 (request SUP-1796130560): R9c on TRIG-03's merged insert at TRIG-12's envelope N_ns. On TRIG-12's branch the bond alone at 600 N reads 9.35 x 1.068 = 9.987 MPa against 10 (0.13 % margin; 9.24 with the walls), simulated. The report states the margin; if the geometry can give the bond or the 7075 wall clearly more margin at no cost elsewhere (blade length, bond area, wall share), that stronger variant is proposed (North Star section 7, trigger v2/v3: a part left fragile when it could easily be stronger). The 10 MPa rule is not changed"
+    "SUP 2026-12-01 14:55 (request SUP-1796130560): R9c on TRIG-03's merged insert at TRIG-12's envelope N_ns. On TRIG-12's branch the bond alone at 600 N reads 9.35 x 1.068 = 9.987 MPa against 10 (0.13 % margin; 9.24 with the walls), simulated. The report states the margin; if the geometry can give the bond or the 7075 wall clearly more margin at no cost elsewhere (blade length, bond area, wall share), that stronger variant is proposed (North Star section 7, trigger v2/v3: a part left fragile when it could easily be stronger). The 10 MPa rule is not changed",
+    "SUP 2026-12-01 15:55: the section E row 'Load into the joint' (bonded inserts in compression and shear, never peel) is taken per insert from TRIG-21; TRIG-03's Winkler peel and epoxy-compression figures are not used as the verdict. Where TRIG-21 proposes a geometry that keeps a bond in compression, the sanity pass carries it or states why not"
    ],
    "notes": "SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -2450,6 +2452,32 @@
    "notes": "SUP 2026-12-01 11:10. Gabriel answered the parked question himself; the parked note stays as history (helper-written). Merge origin/main once TRIG-11 is merged. Winder is slow: run latch_contact tests alone, at most 4 workers. SUP 2026-12-01 14:55: the parked note was restated at 12:39, after Gabriel's 10:29 answer, and its letters changed. Gabriel's choice is the true-feature distance (the restated note's B, docs/trigger_v3/true_corner_distance.py; mc777_102 mu 0.15 R4 0.2975). The converged vertex measure TRIG-11 merged (sim.CORNER_EXPORT_K 16) stays only for specs without features. Read R1/R3/R4 from TRIG-11's unrounded output fields, not from gate3_tolerance's at_latch."
   },
   {
+   "id": "TRIG-21",
+   "lane": "TRIG",
+   "title": "Bonded inserts never peel: the bond line checked in the normal direction for every latch insert (AUDIT_STANDARD E, brief 2.1, B3)",
+   "priority": 1,
+   "deps": [
+    "TRIG-03"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/sims/latch_contact/ (bond-line model)",
+    "docs/trigger_v3/bond_normal.md",
+    "ops/reports/TRIG-21.md"
+   ],
+   "acceptance": [
+    "SUP 2026-12-01 15:55 (TRIG-03 report, rework 2, and audit TRIG-03.2, out of scope): nobody has checked the bond line of any latch insert in the normal direction. TRIG-03's Winkler beam (assumed constants, an upper bound by its own account) puts the bond in tension at 37.1 MPa drawn and 56.7 MPa in the worst support case on A4 (released blade 37.9 / 58.1), and epoxy compression peaks at 550-700 MPa against roughly 70-100 MPa bulk compressive strength for toughened epoxy (assumed). The rule is AUDIT_STANDARD E, row 'Load into the joint', and brief 2.1: compression and shear on the bond, never peel, in every phase of the motion, both directions of sliding. The rule is not changed",
+    "every bonded insert of the current spec, listed from the spec with part, face and bonded area: the nut catch insert (A4 as merged by TRIG-03), the sear inserts at the nut-sear and sear-trigger faces, the trigger insert at the sear-trigger face, and any other bonded part the spec carries",
+    "loads from the latch sim on merged main (TRIG-11 exact contacts), every phase: latched, creep in both directions, release slide, pull-away; at 517 and 600 N, mu 0.05 / 0.15 / 0.30, nominal and the worst tolerance cases the lane already uses; N_ns and N_st take TRIG-12's envelope maximum where it is larger (SUP 14:55 line on TRIG-04)",
+    "a continuum model, not the Winkler beam alone: 2D plane strain (FE or equivalent) of insert, bond layer (0.05 +- 0.03 thick, E_a 2-3 GPa, nu 0.38, assumed) and the 7075 pocket with its floor and backing wall, the contact load applied as a pressure patch at the exact contact point; mesh convergence shown on the peak bond normal and shear stress (three refinements, change stated); the Winkler beam reproduced as a limiting case or the difference explained. Per insert and phase: peak bond tension, peak bond compression, peak bond shear and the length in tension, each against an allowable with its source (assumed)",
+    "any bond tension in any phase is a FAIL of the AUDIT_STANDARD E row and is reported as one. For each insert that fails, a geometry that keeps its bond in compression is proposed with numbers (for example a 7075 lip or wall that captures the insert against lift-off, the contact moved over the pocket floor, a pin or a screw), with its cost in R5, R9b, R11 and machinability (Ø2 end mill, inside corners >= R1.05). Proposals go to TRIG-09 and TRIG-10; a change to Gabriel's insert concept (brief 2.1) is parked for him, not made",
+    "epoxy compression above the allowable: where, by how much, and whether seating the insert metal to metal on the pocket floor (bond on the walls only) removes it, with numbers",
+    "third direction as a sensitivity: dowel tilt 2-5.6 mrad loading one y end of each insert",
+    "labels: contact loads simulated; stresses simulated on assumed constants; nothing validated"
+   ],
+   "notes": "SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
    "id": "CORE-25",
    "lane": "CORE",
    "title": "Drift detector: classify CAD-11's snapshot and export, and add its rows (cam grooves, cable corner, hook edge, tip clamps)",
@@ -2573,7 +2601,8 @@
    "acceptance": [
     "new test only; no existing test, threshold or check edited; .gitattributes (* -text) left as it is",
     "covers git-tracked *.py under px2_twin/ and tests/, and *.md / *.json under docs/ and data/presets/; files that are CRLF on main today are listed in the report and either converted to LF in this task (byte content otherwise unchanged, shown by git diff --ignore-cr-at-eol being empty) or, if they come from an external tool (SolidWorks exports), excluded by an explicit named list with the reason",
-    "full suite green"
+    "full suite green",
+    "SUP 2026-12-01 15:55 (TRIG-03 report): at 15:50 the 27 in-scope files that are CRLF on main all lie outside CORE's paths (STR 20: docs/strings/ and px2_twin/sims/string_opt/, draw_force/root.py; TRIG 3: latch_contact/asbuilt_geometry*.py, docs/trigger_v3/asbuilt_geometry_tables.json; BAL 2; CAD 1: docs/cad/; VIS 1: docs/show/). CORE does not write outside its paths, and a whole-file conversion would conflict with any open branch that touches the file. These files go in a named legacy list inside the test, each with its owning lane; the test fails on any in-scope CRLF file not on the list; a listed file that has become LF passes, so an owner converts its own file without a CORE change. The report lists them by lane. CRLF files in CORE's own paths, if any, are converted. This replaces the 'converted to LF in this task' option for files outside CORE's paths only; the test stays strict on every other file"
    ],
    "notes": "SUP 2026-12-01 11:30. CRLF rewrites failed CORE-02 #1, CORE-03 #3 and CORE-20 #1, each a full audit cycle (20-40 min on these PCs) for line endings only. A test catches it before submit. Adding a check is tightening, not relaxing."
   },

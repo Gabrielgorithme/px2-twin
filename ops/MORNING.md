@@ -1,12 +1,17 @@
-# PX2 — 2026-12-01 15:50
-38 tasks are done. STR-10 (two-support limb root) merged at 15:38. Three audits came back as rework: the time-domain shot (BAL-03), trigger pull (TRIG-12) and the cam-groove read (CAD-11). Every lane has work and both PCs are alive. SolidWorks crashed once more at 14:46 and was restarted at 15:26.
+# PX2 — 2026-12-01 15:57
+38 tasks are done. TRIG-03 (hardened nut insert) is in its third and last audit since 15:53. A new check, TRIG-21, now stands between the trigger and its release: nobody has yet checked that the bonded inserts are never peeled off their pockets (item 2). Every lane has work and both PCs are alive.
 
 The full history is in `ops/decisions/SUP.md`.
 
 ## Needs you
 
 1. **Hand force is over your 120 N target on the curve you actually cock on (`simulated`, not audited).** The as-built preset at E 35 and μ 0.2 gives 127.1 N outer and 121.5 N inner at the ArmSpacer grip with the string on the hooks. The twin's own `hand_force_target` row still shows 114.04 N PASS, because it reads the string bent at y 5.352. CORE-34 adds a second row on the cocking curve; the existing row is not edited. The 150 N fail limit is far off. STR-03 (the pick) judges every build on the hook-held value. Nothing to decide until the pick.
-2. **Power at your 0.77 % strain.**
+2. **The bonded contact inserts may be loaded in peel. Nobody has checked yet (`assumed` model, nothing to decide yet).**
+   - Your rule (brief 2.1, audit standard E): the bond line sees only compression and shear, never peel.
+   - The only model so far is TRIG-03's Winkler beam, which overstates peaks. It puts the nut insert's bond in tension at 37–57 MPa (released blade 38–58) and epoxy compression peaks at 550–700 MPa against about 70–100 MPa for toughened epoxy.
+   - New TRIG-21 runs a converged continuum model (insert, bond, pocket) for every insert of nut, sear and trigger in every phase, at 517 and 600 N. Any tension is a FAIL. It comes with a geometry that keeps the bond in compression, such as a lip that captures the insert or a pin.
+   - A change to your insert concept would come to you, not into the design. The release (TRIG-10) now waits for it.
+3. **Power at your 0.77 % strain.**
    - The as-built preset is at 1.0004 %. On the build string at E 35, STR-11 gives 506.6 N and 19.567 J above brace.
    - **The cam proposal's first round does not hold up (audit STR-14.1, auditor's runs, `simulated`, not audited).**
      - Variant B (24.5 J) braces 7.0 mm forward of where the frozen carriage catches the string. Building it means moving the front-slot arc and the stow slide, so it is not a cam-only change.
@@ -15,22 +20,22 @@ The full history is in `ops/decisions/SUP.md`.
      - STR-14 is being reworked with the catch, the hook-held hand force and drawn cord anchors.
    - **I read your 0.77 % as at full draw, as you wrote it.** Every cocking stroke goes 1.8 mm further, to the rear stop, where the variants sit at 0.82–0.83 %. Held at the rear stop instead, variant A drops from 16.0 to 13.2 J and its brace tension falls to 1.6 N, nearly slack. STR-03 will give that figure for each build. Tell me if you meant the rear stop.
    - **New from STR-10 (merged, `simulated`):** the limb root as the CAD holds it pushes the force at the nut up once the TPU cushion is preloaded (+4 to +21 N at E 35) or the M3 head is reached (+41 N). At E 40 that is 632–637.5 N at full draw, above the 600 N the nut, sear and carriage are sized for. STR-03 judges each build on the larger of the rigid clamp and the root model.
-3. **The 65 % efficiency looks optimistic at 154 gr (BAL-06, `assumed` evidence).** Kooi's model gives 0.54–0.58, and 0.54 puts the bolt at 10.7 J, under the 11 J floor. At 230–260 gr the evidence gives 0.69–0.75.
+4. **The 65 % efficiency looks optimistic at 154 gr (BAL-06, `assumed` evidence).** Kooi's model gives 0.54–0.58, and 0.54 puts the bolt at 10.7 J, under the 11 J floor. At 230–260 gr the evidence gives 0.69–0.75.
    - Both twin models give about 0.87 at 154 gr (`simulated`). They share one bow model, so their agreement is a code check, not a physics check (audit BAL-03.1).
    - At 154 gr that 0.87 is above the evidence ceiling (0.86). BAL-03 must now call it an upper estimate.
    - **New BAL-11** adds what both lack: limb modes, string mass, axle friction and hysteresis. It explains the gap term by term and names the one chronograph reading that would settle it.
-4. **The Cobra R9 row in NORTH_STAR §3 does not match the maker (BAL-06).** The maker gives 220 fps, 165 gr and 24.05 J, so the aim needs 37 J stored, not 41 J. I have not edited your file.
-5. **Bolt diameter: the twin uses Ø5, but your CAD looks drawn for Ø7 (BAL-08, in audit, `assumed`).**
+5. **The Cobra R9 row in NORTH_STAR §3 does not match the maker (BAL-06).** The maker gives 220 fps, 165 gr and 24.05 J, so the aim needs 37 J stored, not 41 J. I have not edited your file.
+6. **Bolt diameter: the twin uses Ø5, but your CAD looks drawn for Ø7 (BAL-08, in audit, `assumed`).**
    - BAL-08 picked Ø5 because on Ø7 the string pushes 1.1–1.6 mm under the bolt axis instead of 0.11–0.57: three times the nose-up moment. Ø7 also fails the string-to-shaft clearance in the CAD pose.
    - The BoltGuide trough (R 3.57) and the BoltSpring fit a Ø7 bolt. On Ø5 the spring nose sits 2.66 mm above the bolt and holds nothing. Even a Ø7 bolt would clear it by 0.16.
    - The BoltGuide walls stand 0.98–1.88 mm above the string's underside over the whole stroke, so the string rides on them.
    - BAL-05 will give the wall friction in J, whether the bolt stays down without the spring, and the spring preload if it does not. No CAD change until you say. Override the diameter in `bolts_v1.json` if Ø7 was your intent.
-6. **Two CAD edits only you can make.** The API cannot do them, and the operator is not allowed to.
+7. **Two CAD edits only you can make.** The API cannot do them, and the operator is not allowed to.
    - (a) MirrorA. Cam: in MirrorComponent1, step 2, untick "create opposite hand" for the fasteners and the 6x25 dowel, then repair Concentric1, 2, 4, 5, 6 and 7.
    - (b) The midarm stow relief, only if CAD-15 cannot do it through the API. CAD-03 could not save it (SolidWorks failed three times on that part). The designed fix is the top-edge line at 4.0° to the pin line. CAD-15 must first check a possible sliver against a face at 6.384°. The relief must clear 2.27 mm + 0.2.
-7. **Stowed height with slot play (audit STOW-01.1, `simulated`, not audited).** With the slot end caps as the stops, the stowed carriage top reaches 23.23 mm in 3 of 9 play cases, against the ≤ 23.0 rule. The string underside is at 24.0. Making the front cap the only stop keeps the top under 22.84, but the crank margin drops to 0.97 against the 1.0 limit. STOW-01's rework lists the options. Nothing to decide yet.
-8. **Latch rule R12 depends on the solver step.** TRIG-19 adds an evaluation that does not. Replacing the old rule is your call once that evaluation passes audit.
-9. **Still yours:**
+8. **Stowed height with slot play (audit STOW-01.1, `simulated`, not audited).** With the slot end caps as the stops, the stowed carriage top reaches 23.23 mm in 3 of 9 play cases, against the ≤ 23.0 rule. The string underside is at 24.0. Making the front cap the only stop keeps the top under 22.84, but the crank margin drops to 0.97 against the 1.0 limit. STOW-01's rework lists the options. Nothing to decide yet.
+9. **Latch rule R12 depends on the solver step.** TRIG-19 adds an evaluation that does not. Replacing the old rule is your call once that evaluation passes audit.
+10. **Still yours:**
    - G-01 limb hang test, G-02 Genmitsu hole plate, G-05 strip datasheet.
    - Orbit the 3D view once on a real screen.
    - List-only CAD faults: PinPathsLocal 1.000 mm past the master, and RearPin_TravelLimit 165.340 against the stow 164.342.
@@ -54,13 +59,17 @@ The full history is in `ops/decisions/SUP.md`.
 ## In progress
 
 - **TRIG:**
-  - TRIG-03 (hardened nut insert) is in its last rework. One more failed audit parks it.
-    - New variant A4 is your option A with a 2.2 mm rebate and s_in 3.4. It gives an R9c bond-alone stress of 9.71 MPa against 10 (lane's figure, not audited).
+  - TRIG-03 (hardened nut insert) was submitted at 15:50 and has been in audit #3 since 15:53. One more failed audit parks it.
+    - A4 is your option A with a 2.2 mm rebate and s_in 3.4 (lane's figures, not audited, all at 600 N μ 0.30).
+      - R9c bond alone: 9.71 MPa against 10.
+      - R11 bore wall: 1.559 against 1.5.
+      - The report says both margins are small. More margin needs a wall-share model or a larger nut.
+    - The sharp rebate root now sits inboard of the whole contact path: 533 MPa even if sharp, against 764 fatigue.
     - It needs 0.04 ± 0.01 edge breaks on two non-contact edges. I asked the auditor to check that you can make and inspect them.
-  - TRIG-12 (trigger pull) is back in rework after audit #2, with three small fixes.
+  - TRIG-12 (trigger pull) is being reworked since 15:50 after audit #2, with three small fixes.
     - Its claim "no verdict flips" is wrong. On the generated floors, the earlier A2 insert's bond alone reads 10.58 MPa, over the 10 limit.
     - No test sees the sim's pull fall back to the old 27.5 N evaluator.
-  - Next: TRIG-14 (nut at the CAD bore), TRIG-20. TRIG-04 gets a new row that reads R8 the way D5 writes it. Today the trigger-pull row shows PASS while D5 fails in every cell.
+  - Next: TRIG-14 (nut at the CAD bore), TRIG-20, then TRIG-21 (bond peel, item 2) once TRIG-03 merges. TRIG-04 gets a new row that reads R8 the way D5 writes it. Today the trigger-pull row shows PASS while D5 fails in every cell.
 - **STR:** STR-12 (carriage statics) is in audit. STR-14 (cam proposal) is in rework. Next: STR-17 (over-push at the rear stop), STR-16, STR-08. STR-03 (the pick) waits on CAD-10, CAD-11, STR-13 and STR-15.
 - **CORE:**
   - CORE-03 (one measurement updates everything) is in audit again.
@@ -72,11 +81,11 @@ The full history is in `ops/decisions/SUP.md`.
     - Axle and cable peaks leave out the cam's own inertia, so they read 12–33 % high.
     - The efficiency is not called an upper estimate.
     - The dry-fire peak still moves 1.5 % when the grid is refined.
-  - BAL-08 (bolts and nock) is in audit. Next: BAL-10, BAL-11 (item 3), BAL-12 (one source for the nock width).
+  - BAL-08 (bolts and nock) is in audit. Next: BAL-10, BAL-11 (item 4), BAL-12 (one source for the nock width).
 - **CAD:**
   - CAD-03 is finished and waits only for CORE-30 to classify its snapshot.
     - Saved: MidPlateV2 inner faces at |y| 5.5, TriggerSpringSupport gap 0.383 → 0.607 mm, midarm pair centred, HandleStock out of the BOM.
-    - The stow relief moves to CAD-15 (item 6b).
+    - The stow relief moves to CAD-15 (item 7b).
   - Meanwhile the CAD lane does the CAD-11 and CAD-10 reworks, which the pick waits on.
     - CAD-11: the seated cable groove ends at 148.80°, not 166.12°.
     - CAD-11: the SliderSpacer sits 2.728 mm above the notch, not 2.89; STR-12 quoted 2.89.
@@ -90,8 +99,9 @@ The full history is in `ops/decisions/SUP.md`.
 2. **Both PCs are short of headroom.**
    - Winder runs 4–5 full test suites at once. One suite takes 30–80 min.
    - One auditor's run died at test 196 of 420 with no summary, at 5.7 GB free.
-   - MSI has 2.8 GB free of 15.8 with SolidWorks open, so no lane moved there.
-   - Every loop is alive. Disk is 208 GB free (MSI) and 351 GB (Winder).
+   - MSI has 3.0 GB of RAM free of 15.8 with SolidWorks open, so no lane moved there.
+   - An orphaned CAD pytest slowed MSI's test runs from 15:22. The lane could not stop it (permission denied), and it had exited by 15:55.
+   - Every loop is alive. Disk is 208 GB free (MSI) and 346 GB (Winder).
 3. **CORE is still the bottleneck.** CAD-12 has waited on CORE-30 since 13:07, and CAD-03 waits too. CORE-28 (CAD classifies its own snapshots) ends this kind of wait for good.
 4. **Figures withdrawn or corrected this afternoon:**
    - Audit CAD-11.1: the SliderSpacer lower edge is 2.728 mm, not 2.89, with a gap of 5.605, not 5.85.
@@ -104,12 +114,14 @@ The full history is in `ops/decisions/SUP.md`.
 
 ## Decisions taken for you
 
-- **The bolt stays at Ø5 in the twin, the diameter BAL-08 picked** (item 5). It is reversible in one file.
+- **The bolt stays at Ø5 in the twin, the diameter BAL-08 picked** (item 6). It is reversible in one file.
 - **The nock width has one source, the DesignSpec field.** The bolt is one of your knobs, and DesignSpec is where the knobs live. Frozen presets are untouched (BAL-12).
 - **A losses model is added (BAL-11)**, because the two shot models agreeing proves nothing about losses neither has.
-- **0.77 % is read at full draw, as you wrote it.** The rear-stop strain is shown beside it (item 2).
+- **0.77 % is read at full draw, as you wrote it.** The rear-stop strain is shown beside it (item 3).
 - **Nut–sear rules take the largest N_ns of TRIG-12's envelope.** A thin bond margin must come with a proposal for stronger geometry. This only tightens rules.
 - **Hand force: a second row on the cocking curve** (CORE-34), and the trigger pull gets a D5 row (TRIG-04). The existing rows are not redefined.
+- **The trigger release waits on a peel check of every bonded insert (TRIG-21, item 2).** That is a new gate on TRIG-10. Your rule is unchanged.
+- **The CRLF test (CORE-29) keeps a named list of the 27 existing CRLF files, each with the lane that owns it.** Every other file must be LF. CORE may not edit other lanes' files, and converting them would conflict with open branches.
 - Earlier today:
   - CAD-03 handed the midarm stow clash to CAD-15.
   - PlateSliderV3 goes to 7075-T6.
@@ -119,6 +131,7 @@ The full history is in `ops/decisions/SUP.md`.
 
 ## Usage
 
-- No session has failed on a usage limit since 23:00. The MSI logs through 15:38 all show is_error false.
+- No session has failed on a usage limit since 23:00. Every MSI session that has ended since 15:00 shows no error (the 15:39 tick, the audits of CAD-11 and STR-10). The CAD-03 session and three audits are still running.
 - List prices since 15:00: audit CAD-11 #1 8.72 USD (28 min), audit STR-10 #3 3.24 (25 min), tick 14:55 0.68.
-- All loops run on Opus 5.5. No lane is paused and no auditor was added. Three audits are running (CORE-03, STR-12, BAL-08), and none is waiting.
+- All loops and tasks run on Opus 5.5, as you asked at 07:31. No lane is paused and no auditor was added.
+- Four audits are running (CORE-03, STR-12, BAL-08, TRIG-03), and none is waiting.
