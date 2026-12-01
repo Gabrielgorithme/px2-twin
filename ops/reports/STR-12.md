@@ -1,7 +1,20 @@
 # STR-12 Carriage statics to the rear stop: hand force and carriage loads over the last 2.7 mm
-Branch `task/STR-12`. 4 commits on 815393d for the first submission, then a merge of `origin/main` 829606e and 8 rework commits, then rework 2 after a merge of `origin/main` (this report included). 2026-12-01, WINDER.
+Branch `task/STR-12`. 4 commits on 815393d for the first submission, then a merge of `origin/main` 829606e and 8 rework commits, then rework 2 after a merge of `origin/main`, then rework 3 (suite time: draw_force memo, this report included). 2026-12-01, WINDER.
 
 All values are `simulated` unless labelled. E is `assumed` at 30–40 GPa. μ is `assumed`. The grip radius is `assumed`: a point on the ArmSpacer, chosen by Gabriel on 2026-12-01. Hook kink y 10.0 is CAD-11's read, `assumed` until CAD-11 merges (it is in needs_audit); 8.1, the inner face, is the lower bound. Full write-up: `docs/strings/baseline.md` section 10, rework 1 in 10.8, rework 2 in 10.9.
+
+## Rework 3 (SUP, 2026-12-01 21:47: "tests fail on main after merge: test suite timed out")
+
+| Item | Answer |
+|---|---|
+| Cause on my side | `hook_points` (rework 1) solves a second whole draw in every draw_force run: 2.47 → 5.56 s per run (frozen preset, engine `timings_ms`, WINDER under load; 3.5–4.5 → 7.4–9.0 s alone on the seven presets). A full engine run is about 41 s, of which latch_contact 20.2 s and shot_dynamics 17.0 s, so STR-12 added about 8 % to each engine run. Rework 1 said "the engine caches it": true only inside one `TwinEngine`. The suite builds a new engine in most tests, so it paid the extra cost every time. The 1800 s merge limit also stopped CAD-03 today, so the suite was already near the limit. |
+| Fix | `DrawForceSim._solve` is now a memo in front of `_solve_raw` (the old body, unchanged). The key is a sha256 of the full design JSON, the full CAD snapshot JSON and the arguments (probe xs, kink_y, length_kink_y). It is a process-wide LRU of 32 entries and returns deep copies. The root / tip options bypass it, because their extras are keyed by object id. Any repeat solve of the same design in one process now costs about 10 ms instead of 5–9 s. This also covers the draw_force runs that main itself repeated before STR-12. No output, check, threshold or test changed; version stays 1.3.0 (no output changed). |
+| Bit identity | Engine on all 7 presets, branch (first call and memo hit) against `origin/main` 19fd208, checks keyed by id. The only differences on base keys are `lever_full_draw_angle` limit / margin / note (the requested display) and the summary counts (six added rows), the same as audit STR-12.3. The memo hit equals the first call on all 7 presets. Scripts: `STR.scratch/t/dump.py`, `cmp.py`. |
+| Test | `px2_twin/sims/draw_force/test_memo.py`: a memo hit is equal, JSON for JSON, to `_solve_raw`; it is a distinct object; mutating a returned result does not reach the next call; a changed E misses the memo. |
+| Audit STR-12.3 O1, O2 | Added to baseline.md 10.9 (the frozen rows are past the 140° cap; the as-built flank WARNs before the stop on the cocking path). |
+| Not mine | Request **SUP-1796162403**: if the suite still exceeds 1800 s on MSI under load, the levers are `test_timeout_s` in the local config or a cache in latch_contact / shot_dynamics (37 of the 41 s). I touched neither. |
+
+SUITE_LINE_R3
 
 ## Rework 2 (audit STR-12.2)
 

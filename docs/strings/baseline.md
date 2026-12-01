@@ -743,3 +743,5 @@ What it says:
 - The study reproduces the auditor's figures to the printed digit: as-built 28.91 → 33.11 / 187.5 → 200.4, frozen 27.44 → 31.36 / 152.9 → 156.3, worst 40.59 / 254.1.
 - Test: `test_slider_beam_flank_warns_at_the_rear_stop` (frozen, E 35, μ 0.2: PASS on `points`, WARN 31.36 on `overtravel_points`, same value on the whole hook path).
 - No row is added for this: slider_beam is TRIG's (lane paths), and a rear-stop slider_beam row belongs beside its existing rows.
+- Caveat (audit STR-12.3 O1): the **frozen** rows' rear-stop and hook-path values are at a pose the frozen lever cannot reach (148.07° at the rear stop, past the 140° cap; see 10.7). The as-built lever reaches the stop at 139.69° and WARNs there too, so no conclusion above rests on the frozen rows.
+- On the cocking path the as-built flank WARNs before the rear stop (audit STR-12.3 O2): point by point on the hooks, 34.94 MPa at rear pin −173.05 against 33.11 at the stop (E 35, μ 0.2). Whoever takes TRIG-1796142341 should treat the flank target as exceeded over the late draw on the as-built lever, not only at the stop.
