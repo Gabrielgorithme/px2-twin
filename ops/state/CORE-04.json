@@ -1,7 +1,7 @@
 {
  "task": "CORE-04",
- "state": "auditing",
- "audits": 1,
+ "state": "rework",
+ "audits": 2,
  "attempts": 0,
  "history": [
   {
@@ -52,12 +52,19 @@
    "to": "auditing",
    "by": "AUD-W",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T02:51:35+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W",
+   "note": "audit #2: rework, see ops/audits/CORE-04.2.md"
   }
  ],
  "branch": "task/CORE-04",
  "by": "AUD-W",
- "time": "2026-12-01T02:30:09+01:00",
- "note": "",
+ "time": "2026-12-01T02:51:35+01:00",
+ "note": "audit #2: rework, see ops/audits/CORE-04.2.md",
  "commit": "667084661a4921f040ffe96abdaa09b664b0882d",
  "auditor": "AUD-W"
 }
