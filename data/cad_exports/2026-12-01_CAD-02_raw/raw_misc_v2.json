@@ -1,0 +1,309 @@
+{
+"cable_knobs": {
+"A. Handles-1/CableKnob-1": {
+"cylinders": [
+{
+"origine": [
+-188.18678,
+27.67687,
+18.00007
+],
+"axe": [
+1.737e-06,
+-0.0,
+-1.0
+],
+"rayon": 0.0075
+},
+{
+"origine": [
+-188.18678,
+27.67687,
+18.00007
+],
+"axe": [
+1.737e-06,
+-0.0,
+-1.0
+],
+"rayon": 0.0075
+},
+{
+"origine": [
+-188.18679,
+27.67687,
+22.00007
+],
+"axe": [
+-1.737e-06,
+0.0,
+1.0
+],
+"rayon": 0.0031999999999999993
+}
+],
+"box_world_mm": [
+-195.6868,
+20.1769,
+18.0001,
+-180.6868,
+35.1769,
+22.0001
+],
+"T": [
+-1.0,
+0.0,
+-1.737e-06,
+-0.0,
+-1.0,
+0.0,
+-1.737e-06,
+0.0,
+1.0,
+-0.188186783,
+0.027676867,
+0.018000066
+]
+},
+"A. Handles-1/CableKnob-2": {
+"cylinders": [
+{
+"origine": [
+-188.18678,
+-27.77687,
+18.00007
+],
+"axe": [
+1.737e-06,
+-0.0,
+-1.0
+],
+"rayon": 0.0075
+},
+{
+"origine": [
+-188.18678,
+-27.77687,
+18.00007
+],
+"axe": [
+1.737e-06,
+-0.0,
+-1.0
+],
+"rayon": 0.0075
+},
+{
+"origine": [
+-188.18679,
+-27.77687,
+22.00007
+],
+"axe": [
+-1.737e-06,
+0.0,
+1.0
+],
+"rayon": 0.0031999999999999993
+}
+],
+"box_world_mm": [
+-195.6868,
+-35.2769,
+18.0001,
+-180.6868,
+-20.2769,
+22.0001
+],
+"T": [
+1.0,
+-0.0,
+1.737e-06,
+0.0,
+1.0,
+-0.0,
+-1.737e-06,
+0.0,
+1.0,
+-0.188186783,
+-0.027776867,
+0.018000066
+]
+}
+},
+"limb_dims": {
+"A. Riser-1/25mm Limb-1": [
+[
+"D1@Sketch1@25mm Limb.Part",
+300.0,
+"ProfileFeature"
+],
+[
+"D3@Sketch1@25mm Limb.Part",
+58.0,
+"ProfileFeature"
+],
+[
+"D2@Sketch1@25mm Limb.Part",
+290.0,
+"ProfileFeature"
+],
+[
+"D4@Sketch1@25mm Limb.Part",
+698.1317,
+"ProfileFeature"
+],
+[
+"D5@Sketch1@25mm Limb.Part",
+50.0,
+"ProfileFeature"
+],
+[
+"D1@Sketch3@25mm Limb.Part",
+2.5,
+"ProfileFeature"
+],
+[
+"D2@Sketch3@25mm Limb.Part",
+20.0,
+"ProfileFeature"
+],
+[
+"D1@Sketch3@25mm Limb.Part",
+2.5,
+"Sweep"
+],
+[
+"D2@Sketch3@25mm Limb.Part",
+20.0,
+"Sweep"
+],
+[
+"D1@Sketch1@25mm Limb.Part",
+300.0,
+"Sweep"
+],
+[
+"D3@Sketch1@25mm Limb.Part",
+58.0,
+"Sweep"
+],
+[
+"D2@Sketch1@25mm Limb.Part",
+290.0,
+"Sweep"
+],
+[
+"D4@Sketch1@25mm Limb.Part",
+698.1317,
+"Sweep"
+],
+[
+"D5@Sketch1@25mm Limb.Part",
+50.0,
+"Sweep"
+],
+[
+"D1@Fillet1@25mm Limb.Part",
+2.0,
+"Fillet"
+]
+]
+},
+"materials": {
+"LimbClamp": {
+"component": "A. Cam-1/LimbClamp-2",
+"configuration": "Default",
+"material": "6061-T6 (SS)",
+"database": "SOLIDWORKS Materials",
+"file": "LimbClamp.SLDPRT"
+},
+"LeftCam": {
+"component": "A. Cam-1/LeftCam-1",
+"configuration": "Default",
+"material": "6061-T6 (SS)",
+"database": "SOLIDWORKS Materials",
+"file": "LeftCam.SLDPRT"
+},
+"CableKnob": {
+"component": "A. Handles-1/CableKnob-2",
+"configuration": "Default",
+"material": "6061-T6 (SS)",
+"database": "SOLIDWORKS Materials",
+"file": "CableKnob.SLDPRT"
+},
+"PlateSliderV3": {
+"component": "A. Slider-1/PlateSliderV3-4",
+"configuration": "Default",
+"material": "6061-T6 (SS)",
+"database": "SOLIDWORKS Materials",
+"file": "PlateSliderV3.SLDPRT"
+},
+"TriggerRight": {
+"component": "A. Slider-1/TriggerRight-1",
+"configuration": "Default",
+"material": "6061-T6 (SS)",
+"database": "SOLIDWORKS Materials",
+"file": "TriggerRight.SLDPRT"
+},
+"NutV2": {
+"component": "A. Slider-1/NutV2-1",
+"configuration": "Default",
+"material": "6061-T6 (SS)",
+"database": "SOLIDWORKS Materials",
+"file": "NutV2.SLDPRT"
+},
+"TriggerLeft": {
+"component": "A. Slider-1/TriggerLeft-1",
+"configuration": "Default",
+"material": "6061-T6 (SS)",
+"database": "SOLIDWORKS Materials",
+"file": "TriggerLeft.SLDPRT"
+},
+"Sear": {
+"component": "A. Slider-1/Sear-1",
+"configuration": "Default",
+"material": "6061-T6 (SS)",
+"database": "SOLIDWORKS Materials",
+"file": "Sear.SLDPRT"
+},
+"25mm Limb": {
+"component": "A. Riser-1/25mm Limb-1",
+"configuration": "Default",
+"material": "GFRP UD glass-epoxy (bow limb)",
+"database": "PX2 Materials",
+"file": "25mm Limb.SLDPRT"
+},
+"PlateArm": {
+"component": "A. Arm-1/PlateArm-1",
+"configuration": "Default",
+"material": "6061-T6 (SS)",
+"database": "SOLIDWORKS Materials",
+"file": "PlateArm.SLDPRT"
+},
+"ArmSpacer": {
+"component": "A. Arm-1/ArmSpacer-1",
+"configuration": "Default",
+"material": "6061-T6 (SS)",
+"database": "SOLIDWORKS Materials",
+"file": "ArmSpacer.SLDPRT"
+},
+"PlateMidarmV2": {
+"component": "A. Arm-1/PlateMidarmV2-2",
+"configuration": "Default",
+"material": "7075-T6 (SN)",
+"database": "SOLIDWORKS Materials",
+"file": "PlateMidarmV2.SLDPRT"
+},
+"PlateMidarmV2_M": {
+"component": "A. Arm-1/PlateMidarmV2_M-1",
+"configuration": "Default",
+"material": "7075-T6 (SN)",
+"database": "SOLIDWORKS Materials",
+"file": "PlateMidarmV2_M.SLDPRT"
+}
+},
+"_meta": {
+"read": "cylinders() helper on the two CableKnob components (world, origine in mm); IDimension.SystemValue (mm) of every display dimension of 25mm Limb; IPartDoc.GetMaterialPropertyName2(referenced configuration). PX2.SLDASM read-only, Load as saved"
+}
+}

@@ -1,0 +1,335 @@
+{
+"component": "LoadSecondaryString^PX2-1",
+"T": [
+0.0,
+1.0,
+0.0,
+-1.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0
+],
+"sketches": {
+"Sketch2": {
+"sketch_to_model": [
+-1.0,
+0.0,
+0.0,
+-0.0,
+1.0,
+-1.737e-06,
+-0.0,
+-1.737e-06,
+-1.0,
+0.0,
+3.7e-08,
+0.021169073
+],
+"segments": [
+{
+"type": 0,
+"construction": true,
+"length_mm": 20.84858
+},
+{
+"type": 0,
+"construction": false,
+"length_mm": 7.55584
+},
+{
+"type": 0,
+"construction": false,
+"length_mm": 11.48913
+},
+{
+"type": 0,
+"construction": false,
+"length_mm": 11.48913
+},
+{
+"type": 0,
+"construction": true,
+"length_mm": 8.0
+},
+{
+"type": 0,
+"construction": true,
+"length_mm": 6.0
+},
+{
+"type": 0,
+"construction": false,
+"length_mm": 17.16949
+},
+{
+"type": 0,
+"construction": true,
+"length_mm": 116.39105
+},
+{
+"type": 3,
+"construction": true,
+"length_mm": 1.63982,
+"end_params_raw": [
+true,
+0.0,
+0.030657208511706946,
+false,
+false
+],
+"curve_length_between_params_mm": 1.63982,
+"p0_sketch_m": [
+-0.036770471,
+0.086739299,
+0.0
+],
+"p1_sketch_m": [
+-0.035896101,
+0.088123163,
+0.0
+]
+},
+{
+"type": 3,
+"construction": true,
+"length_mm": 6.06059,
+"end_params_raw": [
+true,
+0.0,
+0.09895742547480901,
+false,
+false
+],
+"curve_length_between_params_mm": 6.06059,
+"p0_sketch_m": [
+-0.041887289,
+0.083768532,
+0.0
+],
+"p1_sketch_m": [
+-0.036770471,
+0.086739299,
+0.0
+]
+},
+{
+"type": 3,
+"construction": true,
+"length_mm": 8.74312,
+"end_params_raw": [
+true,
+0.0,
+0.4784419227685783,
+false,
+false
+],
+"curve_length_between_params_mm": 8.74312,
+"p0_sketch_m": [
+-0.045405196,
+0.076511203,
+0.0
+],
+"p1_sketch_m": [
+-0.039898566,
+0.070359367,
+0.0
+]
+},
+{
+"type": 3,
+"construction": true,
+"length_mm": 3.75701,
+"end_params_raw": [
+true,
+0.0,
+0.23033113298865626,
+false,
+false
+],
+"curve_length_between_params_mm": 3.75701,
+"p0_sketch_m": [
+-0.041296794,
+0.064786702,
+0.0
+],
+"p1_sketch_m": [
+-0.04418436,
+0.062444825,
+0.0
+]
+},
+{
+"type": 3,
+"construction": true,
+"length_mm": 3.15093,
+"end_params_raw": [
+true,
+0.0,
+0.20345780125869706,
+false,
+false
+],
+"curve_length_between_params_mm": 3.15093,
+"p0_sketch_m": [
+-0.05019621,
+0.053833677,
+0.0
+],
+"p1_sketch_m": [
+-0.051535235,
+0.051003897,
+0.0
+]
+},
+{
+"type": 3,
+"construction": false,
+"length_mm": 31.51239,
+"end_params_raw": [
+true,
+0.0,
+0.7084616393250514,
+false,
+false
+],
+"curve_length_between_params_mm": 31.51239,
+"p0_sketch_m": [
+-0.063770086,
+0.050277995,
+0.0
+],
+"p1_sketch_m": [
+-0.069550303,
+0.079588924,
+0.0
+]
+},
+{
+"type": 3,
+"construction": false,
+"length_mm": 13.9621,
+"end_params_raw": [
+true,
+0.0,
+0.7965421987413029,
+false,
+false
+],
+"curve_length_between_params_mm": 13.9621,
+"p0_sketch_m": [
+-0.051535235,
+0.051003897,
+0.0
+],
+"p1_sketch_m": [
+-0.063770086,
+0.050277995,
+0.0
+]
+},
+{
+"type": 3,
+"construction": false,
+"length_mm": 5.89606,
+"end_params_raw": [
+true,
+0.0,
+0.2912269442427654,
+false,
+false
+],
+"curve_length_between_params_mm": 5.89606,
+"p0_sketch_m": [
+-0.039898566,
+0.070359367,
+0.0
+],
+"p1_sketch_m": [
+-0.041296794,
+0.064786702,
+0.0
+]
+},
+{
+"type": 3,
+"construction": false,
+"length_mm": 34.86467,
+"end_params_raw": [
+true,
+0.0,
+0.7388152039411471,
+false,
+false
+],
+"curve_length_between_params_mm": 34.86467,
+"p0_sketch_m": [
+-0.035896101,
+0.088123163,
+0.0
+],
+"p1_sketch_m": [
+-0.048884461,
+0.08619685,
+0.0
+]
+},
+{
+"type": 3,
+"construction": true,
+"length_mm": 7.70041,
+"end_params_raw": [
+true,
+0.0,
+0.13157016207233663,
+false,
+false
+],
+"curve_length_between_params_mm": 7.70041,
+"p0_sketch_m": [
+-0.048884461,
+0.08619685,
+0.0
+],
+"p1_sketch_m": [
+-0.041887289,
+0.083768532,
+0.0
+]
+},
+{
+"type": 3,
+"construction": true,
+"length_mm": 12.39497,
+"end_params_raw": [
+true,
+0.0,
+0.29153836067494865,
+false,
+false
+],
+"curve_length_between_params_mm": 12.39497,
+"p0_sketch_m": [
+-0.069550303,
+0.079588924,
+0.0
+],
+"p1_sketch_m": [
+-0.062716987,
+0.089808927,
+0.0
+]
+}
+]
+}
+},
+"_meta": {
+"read": "ISketch.GetSketchSegments() of LoadSecondaryString Sketch2, in the API order: type, ConstructionGeometry, GetLength; for splines also ISketchSegment.GetCurve() -> ICurve.GetEndParams / Evaluate2 (end points in sketch space, m) and GetLength3 between the end parameters. Line end points are in raw_string_sketches_v2.json (the ICurve of a sketch line is unbounded, so its end parameters were dropped here). PX2.SLDASM read-only, Load as saved, 2026-12-01 rework 2",
+"segment_type": "0 line, 1 arc, 3 spline (swSketchSegments_e)",
+"sketch_to_part": "p_part = p_sketch . R(3x3 rows) + T, array sketch_to_model"
+}
+}

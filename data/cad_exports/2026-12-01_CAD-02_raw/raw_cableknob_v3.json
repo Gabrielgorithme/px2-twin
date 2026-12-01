@@ -1,0 +1,654 @@
+{
+"A. Handles-1/CableKnob-1": {
+"faces": [
+{
+"kind": "plane",
+"area_mm2": 144.5447,
+"box_B_lo": [
+-195.6868,
+20.1769,
+18.0001
+],
+"box_B_hi": [
+-180.6868,
+35.1769,
+18.0001
+],
+"feature": "Revolve1",
+"normal_B": [
+0.0,
+-0.0,
+-1.0
+]
+},
+{
+"kind": "cylinder",
+"area_mm2": 11.781,
+"box_B_lo": [
+-195.6868,
+20.1769,
+18.0001
+],
+"box_B_hi": [
+-180.6868,
+35.1769,
+18.2501
+],
+"feature": "Revolve1",
+"r_mm": 7.5,
+"axis_point_B": [
+-188.1868,
+27.6769,
+18.0001
+],
+"axis_B": [
+0.0,
+-0.0,
+-1.0
+]
+},
+{
+"kind": "torus",
+"area_mm2": 168.1573,
+"box_B_lo": [
+-195.4113,
+20.4524,
+18.5256
+],
+"box_B_hi": [
+-180.9623,
+34.9013,
+21.4746
+],
+"feature": "Revolve1",
+"centre_B": [
+-188.1868,
+27.6769,
+20.0001
+],
+"axis_B": [
+0.0,
+-0.0,
+-1.0
+],
+"major_r_mm": 7.5,
+"minor_r_mm": 1.5,
+"raw_params": [
+0.0,
+0.0,
+0.002,
+-0.0,
+-0.0,
+-1.0,
+0.0075,
+0.0015
+]
+},
+{
+"kind": "cylinder",
+"area_mm2": 11.781,
+"box_B_lo": [
+-195.6868,
+20.1769,
+21.7501
+],
+"box_B_hi": [
+-180.6868,
+35.1769,
+22.0001
+],
+"feature": "Revolve1",
+"r_mm": 7.5,
+"axis_point_B": [
+-188.1868,
+27.6769,
+18.0001
+],
+"axis_B": [
+0.0,
+-0.0,
+-1.0
+]
+},
+{
+"kind": "plane",
+"area_mm2": 52.0248,
+"box_B_lo": [
+-195.6868,
+20.1769,
+22.0001
+],
+"box_B_hi": [
+-180.6868,
+35.1769,
+22.0001
+],
+"feature": "Revolve1",
+"normal_B": [
+-0.0,
+0.0,
+1.0
+]
+},
+{
+"kind": "cone",
+"area_mm2": 18.0243,
+"box_B_lo": [
+-195.6868,
+20.1769,
+18.2501
+],
+"box_B_hi": [
+-180.6868,
+35.1769,
+18.5256
+],
+"feature": "Chamfer1",
+"raw_params": [
+0.0,
+0.0,
+0.00025,
+0.0,
+0.0,
+1.0,
+0.0075,
+0.78539816
+]
+},
+{
+"kind": "cone",
+"area_mm2": 18.0243,
+"box_B_lo": [
+-195.6868,
+20.1769,
+21.4745
+],
+"box_B_hi": [
+-180.6868,
+35.1769,
+21.7501
+],
+"feature": "Chamfer1",
+"raw_params": [
+0.0,
+0.0,
+0.00347448,
+-0.0,
+-0.0,
+-1.0,
+0.00722448,
+0.78539816
+]
+},
+{
+"kind": "cylinder",
+"area_mm2": 18.0956,
+"box_B_lo": [
+-191.3868,
+24.4769,
+18.0001
+],
+"box_B_hi": [
+-184.9868,
+30.8769,
+18.9001
+],
+"feature": "CSK for M6 Countersunk Flat Head Screw1",
+"r_mm": 3.2,
+"axis_point_B": [
+-188.1868,
+27.6769,
+22.0001
+],
+"axis_B": [
+-0.0,
+0.0,
+1.0
+]
+},
+{
+"kind": "cone",
+"area_mm2": 130.8429,
+"box_B_lo": [
+-194.4868,
+21.3769,
+18.9001
+],
+"box_B_hi": [
+-181.8868,
+33.9769,
+22.0001
+],
+"feature": "CSK for M6 Countersunk Flat Head Screw1",
+"raw_params": [
+0.0,
+0.0,
+0.004,
+0.0,
+0.0,
+-1.0,
+0.0063,
+0.78539816
+]
+}
+]
+},
+"A. Handles-1/CableKnob-2": {
+"faces": [
+{
+"kind": "plane",
+"area_mm2": 144.5447,
+"box_B_lo": [
+-195.6868,
+-35.2769,
+18.0001
+],
+"box_B_hi": [
+-180.6868,
+-20.2769,
+18.0001
+],
+"feature": "Revolve1",
+"normal_B": [
+0.0,
+-0.0,
+-1.0
+]
+},
+{
+"kind": "cylinder",
+"area_mm2": 11.781,
+"box_B_lo": [
+-195.6868,
+-35.2769,
+18.0001
+],
+"box_B_hi": [
+-180.6868,
+-20.2769,
+18.2501
+],
+"feature": "Revolve1",
+"r_mm": 7.5,
+"axis_point_B": [
+-188.1868,
+-27.7769,
+18.0001
+],
+"axis_B": [
+0.0,
+-0.0,
+-1.0
+]
+},
+{
+"kind": "torus",
+"area_mm2": 168.1573,
+"box_B_lo": [
+-195.4113,
+-35.0013,
+18.5256
+],
+"box_B_hi": [
+-180.9623,
+-20.5524,
+21.4746
+],
+"feature": "Revolve1",
+"centre_B": [
+-188.1868,
+-27.7769,
+20.0001
+],
+"axis_B": [
+0.0,
+-0.0,
+-1.0
+],
+"major_r_mm": 7.5,
+"minor_r_mm": 1.5,
+"raw_params": [
+0.0,
+0.0,
+0.002,
+-0.0,
+-0.0,
+-1.0,
+0.0075,
+0.0015
+]
+},
+{
+"kind": "cylinder",
+"area_mm2": 11.781,
+"box_B_lo": [
+-195.6868,
+-35.2769,
+21.7501
+],
+"box_B_hi": [
+-180.6868,
+-20.2769,
+22.0001
+],
+"feature": "Revolve1",
+"r_mm": 7.5,
+"axis_point_B": [
+-188.1868,
+-27.7769,
+18.0001
+],
+"axis_B": [
+0.0,
+-0.0,
+-1.0
+]
+},
+{
+"kind": "plane",
+"area_mm2": 52.0248,
+"box_B_lo": [
+-195.6868,
+-35.2769,
+22.0001
+],
+"box_B_hi": [
+-180.6868,
+-20.2769,
+22.0001
+],
+"feature": "Revolve1",
+"normal_B": [
+-0.0,
+0.0,
+1.0
+]
+},
+{
+"kind": "cone",
+"area_mm2": 18.0243,
+"box_B_lo": [
+-195.6868,
+-35.2769,
+18.2501
+],
+"box_B_hi": [
+-180.6868,
+-20.2769,
+18.5256
+],
+"feature": "Chamfer1",
+"raw_params": [
+0.0,
+0.0,
+0.00025,
+0.0,
+0.0,
+1.0,
+0.0075,
+0.78539816
+]
+},
+{
+"kind": "cone",
+"area_mm2": 18.0243,
+"box_B_lo": [
+-195.6868,
+-35.2769,
+21.4745
+],
+"box_B_hi": [
+-180.6868,
+-20.2769,
+21.7501
+],
+"feature": "Chamfer1",
+"raw_params": [
+0.0,
+0.0,
+0.00347448,
+-0.0,
+-0.0,
+-1.0,
+0.00722448,
+0.78539816
+]
+},
+{
+"kind": "cylinder",
+"area_mm2": 18.0956,
+"box_B_lo": [
+-191.3868,
+-30.9769,
+18.0001
+],
+"box_B_hi": [
+-184.9868,
+-24.5769,
+18.9001
+],
+"feature": "CSK for M6 Countersunk Flat Head Screw1",
+"r_mm": 3.2,
+"axis_point_B": [
+-188.1868,
+-27.7769,
+22.0001
+],
+"axis_B": [
+-0.0,
+0.0,
+1.0
+]
+},
+{
+"kind": "cone",
+"area_mm2": 130.8429,
+"box_B_lo": [
+-194.4868,
+-34.0769,
+18.9001
+],
+"box_B_hi": [
+-181.8868,
+-21.4769,
+22.0001
+],
+"feature": "CSK for M6 Countersunk Flat Head Screw1",
+"raw_params": [
+0.0,
+0.0,
+0.004,
+0.0,
+0.0,
+-1.0,
+0.0063,
+0.78539816
+]
+}
+]
+},
+"CableKnob_part": {
+"file": "CableKnob.SLDPRT",
+"features": [
+[
+"Comments",
+"CommentsFolder"
+],
+[
+"Favorites",
+"FavoriteFolder"
+],
+[
+"History",
+"HistoryFolder"
+],
+[
+"Selection Sets",
+"SelectionSetFolder"
+],
+[
+"Sensors",
+"SensorFolder"
+],
+[
+"Design Binder",
+"DocsFolder"
+],
+[
+"Annotations",
+"DetailCabinet"
+],
+[
+"Surface Bodies",
+"SurfaceBodyFolder"
+],
+[
+"Solid Bodies",
+"SolidBodyFolder"
+],
+[
+"Lights and Cameras",
+"EnvFolder"
+],
+[
+"Markups",
+"InkMarkupFolder"
+],
+[
+"Equations",
+"EqnFolder"
+],
+[
+"6061-T6 (SS)",
+"MaterialFolder"
+],
+[
+"Front Plane",
+"RefPlane"
+],
+[
+"Top Plane",
+"RefPlane"
+],
+[
+"Right Plane",
+"RefPlane"
+],
+[
+"Origin",
+"OriginProfileFeature"
+],
+[
+"Sketch1",
+"ProfileFeature"
+],
+[
+"Revolve1",
+"Revolution"
+],
+[
+"Chamfer1",
+"Chamfer"
+],
+[
+"CSK for M6 Countersunk Flat Head Screw1",
+"HoleWzd"
+]
+],
+"dimensions": [
+[
+"D1@Sketch1@CableKnob.Part",
+1.5,
+"ProfileFeature",
+"Sketch1"
+],
+[
+"D2@Sketch1@CableKnob.Part",
+7.5,
+"ProfileFeature",
+"Sketch1"
+],
+[
+"D3@Sketch1@CableKnob.Part",
+0.5,
+"ProfileFeature",
+"Sketch1"
+],
+[
+"D4@Sketch1@CableKnob.Part",
+0.5,
+"ProfileFeature",
+"Sketch1"
+],
+[
+"D1@Revolve1@CableKnob.Part",
+6283.18531,
+"Revolution",
+"Revolve1"
+],
+[
+"D1@Sketch1@CableKnob.Part",
+1.5,
+"Revolution",
+"Revolve1"
+],
+[
+"D2@Sketch1@CableKnob.Part",
+7.5,
+"Revolution",
+"Revolve1"
+],
+[
+"D3@Sketch1@CableKnob.Part",
+0.5,
+"Revolution",
+"Revolve1"
+],
+[
+"D4@Sketch1@CableKnob.Part",
+0.5,
+"Revolution",
+"Revolve1"
+],
+[
+"D1@Chamfer1@CableKnob.Part",
+0.25,
+"Chamfer",
+"Chamfer1"
+],
+[
+"D2@Chamfer1@CableKnob.Part",
+785.39816,
+"Chamfer",
+"Chamfer1"
+],
+[
+"Thru Hole Dia.@Sketch3@CableKnob.Part",
+6.4,
+"HoleWzd",
+"CSK for M6 Countersunk Flat Head Screw1"
+],
+[
+"Thru Hole Depth@Sketch3@CableKnob.Part",
+4.0,
+"HoleWzd",
+"CSK for M6 Countersunk Flat Head Screw1"
+],
+[
+"Near C'Sink Dia.@Sketch3@CableKnob.Part",
+12.6,
+"HoleWzd",
+"CSK for M6 Countersunk Flat Head Screw1"
+],
+[
+"Near C'Sink Angle@Sketch3@CableKnob.Part",
+1570.79633,
+"HoleWzd",
+"CSK for M6 Countersunk Flat Head Screw1"
+]
+]
+},
+"_meta": {
+"read": "every face of CableKnob-1 and CableKnob-2: surface kind (ISurface.IsPlane/IsCylinder/IsTorus/IsCone), IFace2.GetArea, face box mapped to B, CylinderParams / TorusParams mapped to B, owning feature; display dimensions of CableKnob.SLDPRT (mm; angles in mrad). PX2.SLDASM read-only, Load as saved, 2026-12-01 rework 2"
+}
+}

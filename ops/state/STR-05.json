@@ -1,7 +1,7 @@
 {
  "task": "STR-05",
- "state": "rework",
- "audits": 3,
+ "state": "done",
+ "audits": 4,
  "attempts": 0,
  "history": [
   {
@@ -157,12 +157,47 @@
    "to": "rework",
    "by": "SUP",
    "note": "Third audit: the literature part and the limit (0.77 %, range 0.40-1.23) pass; only the limb-root section added in rework 2 fails. Do exactly the four Required clauses of ops/audits/STR-05.3.md and nothing more: (1) retainer face described as the crown it is (about R 100, R 1 blends), contact positi"
+  },
+  {
+   "t": "2026-12-01T02:47:32+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T03:01:22+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T03:14:03+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T03:21:02+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #4 pass"
+  },
+  {
+   "t": "2026-12-01T03:26:58+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/STR-05",
  "by": "SUP",
- "time": "2026-12-01T02:01:00+01:00",
- "note": "Third audit: the literature part and the limit (0.77 %, range 0.40-1.23) pass; only the limb-root section added in rework 2 fails. Do exactly the four Required clauses of ops/audits/STR-05.3.md and nothing more: (1) retainer face described as the crown it is (about R 100, R 1 blends), contact position stated as not determined here (STR-10 computes it), test-plan step 4 variant redefined; (2) limb frame from the flat faces (15.000 deg, 5.000 mm), table and figure regenerated; (3) material B coupons 111B, 129B, 133B added or the exclusion stated; (4) fix #16 sentence reworded. One short corrected request to CAD withdrawing items 3 and 4 of CAD-1796083096. No new section, read or analysis; literature tables and limit untouched.",
- "commit": "6b46e93fa4260fb3bc2c964cb8ddceec7fe9009d",
- "auditor": "AUD-W"
+ "time": "2026-12-01T03:26:58+01:00",
+ "note": "merged into main",
+ "commit": "fbed7102e030b59eb8edf473e85d42b419551594",
+ "auditor": "AUD-M"
 }
