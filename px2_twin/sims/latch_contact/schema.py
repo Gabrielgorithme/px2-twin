@@ -19,6 +19,10 @@ class TriggerPullSample(BaseModel):
     F_trigger_N: float
     sear_held: bool
     neutral_deg: float | None = None  # hold angle at this trigger position (+ = self-opening)
+    # TRIG-12: model that gave F_trigger_N / N_ns_N / N_st_N (the larger pull while TRIG-12 is unaudited) and the
+    # finger force of every model at r_finger: statics (settled), statics_cad_seat, statics_flat, legacy
+    pull_model: str | None = None
+    F_models_N: dict[str, float] | None = None
 
 
 class LatchFrame(BaseModel):
@@ -69,6 +73,12 @@ class LatchContactOutput(BaseModel):
     trigger_neutral_angle_deg: float
     mu_min_self_hold: float
     peak_trigger_pull_N: float
+    # TRIG-12 (docs/trigger_v3/pull_model.md): peak finger force of each pull model, the latched forces of each,
+    # the model peak_trigger_pull_N comes from, and the string arms (flat, contact, CAD seat) at the latched pose
+    peak_pull_models_N: dict[str, float] = Field(default_factory=dict)
+    latched_pull_models: dict[str, dict[str, float]] = Field(default_factory=dict)
+    pull_model_governing: str | None = None
+    string_arm_mm: dict[str, float | None] = Field(default_factory=dict)
     sear_break_deg: float | None
     # sear-trigger contact used by the pull statics: "exact" (tail dowel circle on the blade's true lines and arcs,
     # every pose), "polygon" (faceted outlines), "mixed" (some poses fell back to polygons: another feature touched

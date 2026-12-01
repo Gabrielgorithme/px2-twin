@@ -1,0 +1,118 @@
+"""TRIG-12: the trigger-pull models settled (docs/trigger_v3/pull_model.md).
+
+- the energy test takes the string work from the string travel of the pose solve and the finger torque from the
+  force balance; it fails with the old string torque (F x string height above the pivot), see
+  test_work_balance_rejects_the_flat_string_arm;
+- legacy and statics reduce to the same pull at mu 0 with the same string arm, and the legacy evaluator is the
+  statics with the nut-sear friction sense reversed;
+- the reported pull is never below any model's (R8 judged on the larger pull until audited);
+- the CAD string-seat arm is recomputed from the CAD snapshot.
+"""
+from __future__ import annotations
+
+import math
+
+import pytest
+
+from px2_twin.sims.latch_contact import sim as S
+from px2_twin.sims.latch_contact.test_trig01 import _latched_sim
+
+F = 517.0
+
+
+def _path(mu: float, b_deg: float, h: float = 1.0 / 32, mode: str | None = None):
+    sim, d = _latched_sim(mu)
+    lt = d.latch
+    ref = sim._pose_ref()
+    rows = []
+    for j in range(int(round(b_deg / h)) + 1):
+        deg = j * h
+        assert sim._pull_pose(deg, ref)
+        ref = sim._pose_ref()
+        tau, i = sim._finger_torque(deg, F, mu, lt, string_mode=mode)
+        assert tau is not None and math.isfinite(tau)
+        rows.append({"deg": deg, "tau": tau * i["tg"], "sx": sim.sx, "nut": sim.nut.deg, "sear": sim.searB.deg,
+                     "trig": sim.trigB.deg, "i": i})
+    return rows, mu
+
+
+def _residual(rows, mu):
+    """finger work - (string work from the string travel + spring work + friction work), relative to finger work"""
+    rad = math.radians
+    w_f = sum(0.5 * (p["tau"] + q["tau"]) * rad(q["deg"] - p["deg"]) for p, q in zip(rows, rows[1:]))
+    p, q = rows[0], rows[-1]
+    assert q["nut"] < p["nut"]                           # the sear drives the nut closed: the string is pushed back
+    w_str = F * abs(q["sx"] - p["sx"])
+    i0 = p["i"]
+    w_spr = -(i0["tau_spr"] * rad(q["sear"] - p["sear"]) + i0["tau_ret"] * rad(q["trig"] - p["trig"]))
+    w_mu = sum(mu * 0.5 * sum(x["i"]["N_ns"] * abs(x["i"]["slip_ns"]) + x["i"]["N_st"] * abs(x["i"]["slip_st"])
+                              for x in (u, v)) * rad(abs(v["trig"] - u["trig"])) for u, v in zip(rows, rows[1:]))
+    return (w_f - (w_str + w_spr + w_mu)) / w_f
+
+
+@pytest.mark.parametrize("mu", [0.0, 0.15, 0.30])
+def test_work_balance_with_string_travel(mu):
+    rows, mu = _path(mu, 1.0)
+    assert abs(_residual(rows, mu)) < 0.005
+
+
+def test_work_balance_rejects_the_flat_string_arm():
+    # the test above must be able to fail: with the old string torque (517 x 8.5) it is off by more than 10 % at
+    # mu 0 (audit TRIG-01.1 O1: +17 % over 0-1 deg)
+    rows, mu = _path(0.0, 1.0, mode="flat")
+    assert _residual(rows, mu) > 0.10
+
+
+def test_string_torque_is_string_force_times_travel_per_nut_radian():
+    sim, d = _latched_sim(0.15)
+    ref = sim._pose_ref()
+    assert sim._pull_pose(0.0, ref)
+    tau0, info = sim._string_torque(F)
+    n0, x0 = sim.nut.deg, sim.sx
+    assert sim._pull_pose(0.5, sim._pose_ref())
+    k = (sim.sx - x0) / math.radians(sim.nut.deg - n0)        # mm of string per radian of nut
+    assert tau0 == pytest.approx(F * abs(k), rel=0.002)
+
+
+def test_legacy_and_statics_agree_at_mu0_and_differ_by_the_nut_sear_friction_sense():
+    for mu in (0.0, 0.15):
+        sim, d = _latched_sim(mu)
+        ref = sim._pose_ref()
+        assert sim._pull_pose(0.0, ref)
+        sim.holder = "nut"
+        leg = S._eval_trigger_forces(sim, F, mu, d.latch)["F_trig"]
+        r = d.latch.trigger_finger_radius_mm
+        tau, i = sim._finger_torque(0.0, F, mu, d.latch, string_mode="flat")
+        if mu == 0.0:
+            assert tau * i["tg"] / r == pytest.approx(leg, rel=0.005)
+        else:
+            assert i["slip_ns"] > 0.0 and i["slip_st"] > 0.0
+            tau_r, j = sim._finger_torque(0.0, F, mu, d.latch, string_mode="flat", fric=(-1.0, 1.0))
+            assert tau_r * j["tg"] / r == pytest.approx(leg, rel=0.01)
+            assert tau * i["tg"] / r > leg + 5.0               # the slip sense raises the pull
+
+
+def test_reported_pull_is_the_largest_model():
+    sim, d = _latched_sim(0.15)
+    ref = sim._pose_ref()
+    assert sim._pull_pose(0.0, ref)
+    sim.holder = "nut"
+    tau, info = sim._finger_torque(0.0, F, 0.15, d.latch)
+    m = sim.pull_models(info, F, d.latch, S._eval_trigger_forces(sim, F, 0.15, d.latch))
+    assert set(m) == {"statics", "statics_cad_seat", "statics_flat", "legacy"}
+    k, g = sim.governing(m)
+    assert all(g["F"] >= v["F"] for v in m.values())
+    assert m["statics"]["F"] == pytest.approx(tau * info["tg"] / d.latch.trigger_finger_radius_mm, rel=1e-9)
+
+
+def test_cad_string_seat_arm_from_the_snapshot():
+    from px2_twin.sims.latch_contact.asbuilt_geometry import load_asbuilt
+    nut = load_asbuilt()["NutV2-1"]
+    cz = set()
+    for f in nut.faces:
+        for s in f.outer.segs:
+            if s.kind == "arc" and abs(s.r - 2.75) < 1e-6 or (s.kind == "arc" and abs(s.r - 2.25) < 1e-6):
+                cz.add((round(float(s.c[0]), 4), round(float(s.c[1]), 4)))
+    assert len(cz) == 1                                       # one groove centre for the R 2.75 and R 2.25 arcs
+    (cx, czz), = cz
+    assert czz - nut.pivot_B[1] == pytest.approx(S.CAD_STRING_SEAT_ARM_MM, abs=1e-3)
