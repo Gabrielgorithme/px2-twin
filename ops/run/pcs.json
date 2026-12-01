@@ -16,7 +16,7 @@
    "mcp__claude_ai_Claude_Docs",
    "mcp__claude-in-chrome",
    "--effort",
-   "xhigh"
+   "medium"
   ],
   "task_timeout_s": 10800,
   "audit_timeout_s": 7200,
@@ -49,11 +49,6 @@
      "name": "AUD-M",
      "role": "auditor",
      "cad": true,
-     "model": "opus"
-    },
-    {
-     "name": "AUD-M2",
-     "role": "auditor",
      "model": "opus"
     }
    ]
