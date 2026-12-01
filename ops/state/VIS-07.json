@@ -1,7 +1,7 @@
 {
  "task": "VIS-07",
- "state": "auditing",
- "audits": 2,
+ "state": "parked",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -87,12 +87,19 @@
    "to": "auditing",
    "by": "AUD-M",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T13:49:29+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-M",
+   "note": "failed audit 3 times; see ops/audits/VIS-07.*.md"
   }
  ],
  "branch": "task/VIS-07",
  "by": "AUD-M",
- "time": "2026-12-01T13:25:13+01:00",
- "note": "",
+ "time": "2026-12-01T13:49:29+01:00",
+ "note": "failed audit 3 times; see ops/audits/VIS-07.*.md",
  "commit": "3388faee65c2ffb6ce59115078285ec5eba77f37",
  "auditor": "AUD-M"
 }
