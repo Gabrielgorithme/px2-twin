@@ -127,13 +127,47 @@ So the root peak with the bond lost is about 2.5–3 × the bond-intact one. Eve
 - **Lower or higher bearing:** the band is already all of the 0.35 shoulder less b, c and e.
 - **Thinner bond line under the heel:** D12 is a rule (0.05 ± 0.03).
 
-The alternatives (FE at the 0.002 mesh, flat, R11) are tabulated in the report.
+
+### FE results (`trig03_root_fe_tables.json`)
+
+**A6, convergence.** Root peak, bond lost, per kN of N_ns; it sits on the root radius:
+
+| h_root | nodes | MPa per kN |
+|---|---|---|
+| 0.004 | 3826 | 1111.2 |
+| 0.002 | 5045 | 1142.1 |
+| 0.001 | 7187 | 1148.7 (+0.6 %) |
+
+The worst case: dowel at s −0.015 (nearest the root), soft shoulder film, bearing band starting 0.80 below the face (g 0.10).
+
+**Variants** (mesh 0.002, run-maximum N_ns 847.7 / 983.8 N):
+
+| Variant | Root, bond lost, 517 / 600 | Root, bond intact, 517 / 600 | Tip face, intact, 517 | Worst flat → R9b at 295.1 N, w 6.4 | R11 |
+|---|---|---|---|---|---|
+| A6 1.0 / 0.35 / 0.65, r 0.05 | **968 / 1124** | 485 / 563 | 838 | 0.19 → 242.7 (spec bands; the coarser alternative rule with c ≤ 0.06 gives 256) | 1.5586 |
+| A6 with r 0.10, c 0.10 | 787 / 913 | 354 / 410 | 834 | **0.13 → 355** | 1.5586 |
+| A7 1.2 / 0.45 / 0.75, r 0.10, c 0.10 | **742 / 861** | 295 / 342 | 746 | 0.23 → 200.5 | 1.5586 |
+| A8 1.2 / 0.55 / 0.65, r 0.10, c 0.10 | 844 / 980 | 320 / 371 | 834 | 0.33 → 140 | 1.5586 |
+
+Limits: 763.5 fatigue at 517 N, 1000 static at 600 N (ground, Sut 2000 `assumed`).
+
+**A7 passes every line computed here.** Its margin at 517 N is thin: 2.8 % on the root, 2.3 % on the tip face.
+
+A7 has not been checked for:
+- R9c on its floors: the segment rule reads 10.09 at 956 N, w 6.4; with the reliefs counted it should read about 9.5 (not computed);
+- R5 behind the heel: the pocket is 0.2 deeper; estimate 2.7 ≥ 1.0;
+- its latch audit and true runs.
+
+A8 shows that depth alone does not help: the reaction moves further below the tip axis.
+
+Without the bond (lost case), the insert has no equilibrium with the dowel at s 0.94–1.345 on the `no_wedge` foundation, nor at 1.2–1.345 on the drawn one: the heel lifts. Those load positions give no stress result. They are a peel and retention case for TRIG-21.
+
 
 ### Not in TRIG-03 but found here
 
 On the FE, with the bond intact and the load at the catch edge (`no_wedge` foundation), the face fibre of the tip about 0.5 inboard of the contact reaches about 940 MPa at 600 N (friction plus hogging). That is about 810 MPa at 517 N, against 763.5. The tip is the released blade's section on the same support, so this concerns the released design too. It goes to TRIG-09 / TRIG-21.
 
-With the bond lost and the dowel at the end of the release slide (s 1.345), the load is 0.008 outboard of the last 7075 under the tip, which is clipped to R8. The insert has no equilibrium without the bond: the heel lifts. This is a peel case for TRIG-21.
+With the bond lost and the dowel at the end of the release slide (s 1.345; on the `no_wedge` foundation already from s 0.94), the load is 0.008 outboard of the last 7075 under the tip, which is clipped to R8. The insert has no equilibrium without the bond: the heel lifts. This is a peel case for TRIG-21.
 
 ## 6. Build and inspection spec (A6), with Gabriel's means
 

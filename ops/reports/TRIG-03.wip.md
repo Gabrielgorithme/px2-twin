@@ -35,7 +35,13 @@ Inside 1.0 / 0.35 / 0.65:
 - that radius needs a chamfer ≥ 0.08;
 - the R9b flat then fails.
 
-Alternatives outside option A are in the FE tables, `alternatives`.
+FE, run-maximum N_ns:
+- A6: bond-lost root 968 / 1124 MPa (517 / 600) against 763.5 / 1000; converged within 0.6 %.
+- A6 with r 0.10: 787 / 913, flat R9b 355.
+- A7 (1.2 / 0.45 / 0.75, r 0.10): 742 / 861, flat 200.5. It passes, with a thin margin at 517 N.
+- A8 (1.2 / 0.55 / 0.65): 844 / 980.
+
+The full table is in section 5 of the design note.
 
 ## Next session, by Gabriel's answer
 
