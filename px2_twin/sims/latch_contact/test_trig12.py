@@ -106,13 +106,13 @@ def test_reported_pull_is_the_largest_model():
 
 
 def test_cad_string_seat_arm_from_the_snapshot():
-    from px2_twin.sims.latch_contact.asbuilt_geometry import load_asbuilt
-    nut = load_asbuilt()["NutV2-1"]
-    cz = set()
-    for f in nut.faces:
-        for s in f.outer.segs:
-            if s.kind == "arc" and abs(s.r - 2.75) < 1e-6 or (s.kind == "arc" and abs(s.r - 2.25) < 1e-6):
-                cz.add((round(float(s.c[0]), 4), round(float(s.c[1]), 4)))
+    # read straight from the CAD snapshot (the as-built reader must not be imported elsewhere: TRIG-16 isolation test)
+    import json
+    from px2_twin.core.paths import SNAPSHOTS_DIR
+    nut = json.loads((SNAPSHOTS_DIR / "2026-12-01_asbuilt.json").read_text())["latch_polygons"]["parts"]["NutV2-1"]
+    cz = {(round(sg["c"][0], 4), round(sg["c"][1], 4))
+          for layer in nut["layers"] for lo in layer["loops"] for sg in lo["segments"]
+          if sg.get("type") == "arc" and any(abs(sg["r"] - r) < 1e-6 for r in (2.75, 2.25))}
     assert len(cz) == 1                                       # one groove centre for the R 2.75 and R 2.25 arcs
     (cx, czz), = cz
-    assert czz - nut.pivot_B[1] == pytest.approx(S.CAD_STRING_SEAT_ARM_MM, abs=1e-3)
+    assert czz - nut["pivot_B"][1] == pytest.approx(S.CAD_STRING_SEAT_ARM_MM, abs=1e-3)

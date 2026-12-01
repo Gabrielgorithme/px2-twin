@@ -73,7 +73,11 @@ mu 0.15 (all three mu in pull_model.md section 6). Default break now moves TRIG-
 - String friction (on the nut face and on the floor) is in no model: about +6 % of finger work on the v3 seat, about 0
   on the CAD groove (estimate, not simulated).
 - R3, R4, R7 with the moved break are not re-tabulated here (the break moves by <= 0.069°); the package tests ran
-  (result below), the 24-case convergence study of TRIG-01 was not rerun.
+  (`python -m pytest -q px2_twin/sims/latch_contact`: 61 tests, exit 0, about 35 min on a loaded Winder), the
+  24-case convergence study of TRIG-01 was not rerun.
+- Full suite (`python -m pytest -q`) once: 1 failure, `test_no_existing_module_imports_the_reader` (TRIG-16 isolation:
+  my CAD-arm test imported the as-built reader). Fixed in my test only (it now reads the snapshot JSON); that test and
+  the isolation test pass. The full suite was not rerun after this one-file change.
 - `pull_model_tables.json` holds the 517 N study only; 600 N comes from the case runs.
 - R9 a-d not recomputed; only the scale factor 1.0686 is given. The edge-break Hertz is TRIG-06's.
 - The CAD arm is a constant (nut rotation in the pull -0.16 to +0.06°: ±0.005 mm).
