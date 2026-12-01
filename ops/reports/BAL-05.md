@@ -126,4 +126,6 @@ Branch `task/BAL-05`, rework after audit BAL-05.1. It carries BAL-08's branch (m
 ## Tests
 
 - Own package: `python -m pytest -q px2_twin/sims/bolt/test_rail.py`: 9 passed.
-- Full suite: see the last line of this section (run once before submit).
+- Full suite, run once on commit `c7` before submit (`python -m pytest -q -p no:cacheprovider`, alone, WINDER; log `C:/PX2work/run/BAL.scratch/BAL-05/full_suite_r2.txt`). **2 failed**, both from checks merged from main that the bolt plugin, carried from BAL-08, did not meet:
+  - `tests/test_line_endings.py::test_no_cr_outside_legacy_list`: CRLF in 5 bolt files from BAL-08 (design, schema, sim, study, test_sim). **Fixed** here by converting them to LF; no content change. `tests/test_line_endings.py` and `px2_twin/sims/bolt` now pass (23 passed).
+  - `tests/test_validation.py::test_cad_inputs_cover_the_cad_files_sims_name`: `px2_twin/core/validation.py` CAD_INPUTS has no `bolt` entry. That file is CORE's. **Not fixed by BAL**: request CORE-1796168982 gives the exact entry. The test was not touched. This blocks the merge until CORE adds the entry, and the merge already waits on BAL-08 (O1).
