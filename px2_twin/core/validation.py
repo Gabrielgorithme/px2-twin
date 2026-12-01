@@ -549,13 +549,28 @@ def credits(task: dict[str, Any], sim: str, touched_own: bool, owner: str | None
     return None
 
 
+def _merges_by_parent(root: Path, ref: str) -> dict[str, tuple[int, str, str]]:
+    """{merged-in commit: (rank, merge commit, first parent)}, rank 0 = newest merge.
+
+    Merges on the first-parent line of ``ref`` (main's task merges) take precedence; the other merges
+    reachable from ``ref`` fill in, so a task branch that merged origin/main sees the task merges it
+    brought in (audit CORE-05.1, O4).
+    """
+    allm = [ln.split() for ln in _git(root, "log", "--merges", "--date-order", "--format=%H %P", ref).splitlines()]
+    rank = {m[0]: i for i, m in enumerate(allm)}
+    fp = [ln.split() for ln in _git(root, "log", "--merges", "--first-parent", "--format=%H %P", ref).splitlines()]
+    out: dict[str, tuple[int, str, str]] = {}
+    for group in (fp, allm):
+        for h, p1, *ps in group:
+            for p in ps:
+                out.setdefault(p, (rank[h], h, p1))
+    return out
+
+
 def _task_merge(root: Path, commit: str, ref: str = "HEAD") -> tuple[str, str] | None:
-    """(merge commit, its first parent) of the merge that brought ``commit`` in, newest first, full graph."""
-    for line in _git(root, "log", "--merges", "--date-order", "--format=%H %P", ref).splitlines():
-        h, p1, *ps = line.split()
-        if commit in ps:
-            return h, p1
-    return None
+    """(merge commit, its first parent) of the merge that brought ``commit`` into ``ref``, or None."""
+    hit = _merges_by_parent(root, ref).get(commit)
+    return (hit[1], hit[2]) if hit else None
 
 
 def own_changes(root: Path, base: str, commit: str, prefix: str = SIMS_REL) -> list[str]:
@@ -577,17 +592,8 @@ def _touches(changed: list[str], prefix: str) -> bool:
 
 
 def _merged_tasks(root: Path, ref: str) -> list[dict[str, Any]]:
-    """Done tasks with an audited commit merged into ``ref`` and a PASS report, newest merge first.
-
-    All merges reachable from ``ref`` count (not only the first-parent line), so a task branch that merged
-    origin/main sees the task merges it brought in.
-    """
-    merges = _git(root, "log", "--merges", "--date-order", "--format=%H %P", ref).splitlines()
-    by_parent: dict[str, tuple[int, str, str]] = {}
-    for i, line in enumerate(merges):  # newest first
-        h, p1, *ps = line.split()
-        for p in ps:
-            by_parent.setdefault(p, (i, h, p1))
+    """Done tasks with an audited commit merged into ``ref`` and a PASS report, newest merge first."""
+    by_parent = _merges_by_parent(root, ref)
     board_tasks = {t["id"]: t for t in _board(root).get("tasks", [])}
     out = []
     for f in sorted((root / "ops" / "state").glob("*.json")):
