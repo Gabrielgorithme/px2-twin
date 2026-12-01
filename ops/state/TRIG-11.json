@@ -1,7 +1,7 @@
 {
  "task": "TRIG-11",
  "state": "doing",
- "audits": 0,
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -10,10 +10,40 @@
    "to": "doing",
    "by": "TRIG",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T10:23:04+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T10:23:55+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T11:03:54+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-M",
+   "note": "audit #1: rework, see ops/audits/TRIG-11.1.md"
+  },
+  {
+   "t": "2026-12-01T11:28:09+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
   }
  ],
  "branch": "task/TRIG-11",
  "by": "TRIG",
- "time": "2026-12-01T09:21:44+01:00",
- "note": ""
+ "time": "2026-12-01T11:28:09+01:00",
+ "note": "",
+ "commit": "e2531d4f48ebec81a223332124a9629dfa0c4a6e",
+ "auditor": "AUD-M"
 }

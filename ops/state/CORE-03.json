@@ -1,7 +1,7 @@
 {
  "task": "CORE-03",
- "state": "doing",
- "audits": 2,
+ "state": "auditing",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -66,12 +66,61 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T09:58:41+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T09:59:32+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T10:41:49+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-W",
+   "note": "failed audit 3 times; see ops/audits/CORE-03.*.md"
+  },
+  {
+   "t": "2026-12-01T11:05:15+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 11:10 (audit CORE-03.3, one mechanical finding; the chain itself passes). Put px2_twin/core/engine.py and targets.py back to LF keeping only the real lines (git diff --stat 3d65bee HEAD must equal the --ignore-cr-at-eol stat: 74 and 9 lines), write core/calibration.py, tests/test_calibration.py,"
+  },
+  {
+   "t": "2026-12-01T11:24:24+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T12:01:26+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T12:02:48+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
   }
  ],
  "branch": "task/CORE-03",
- "by": "CORE",
- "time": "2026-12-01T09:12:14+01:00",
+ "by": "AUD-W",
+ "time": "2026-12-01T12:02:48+01:00",
  "note": "",
- "commit": "1bf831736682fb7b3a2edac1321edf5934551a75",
- "auditor": "AUD-M"
+ "commit": "4439671f9d9fe99ce6cdb7c513957d16aa8407a9",
+ "auditor": "AUD-W"
 }
