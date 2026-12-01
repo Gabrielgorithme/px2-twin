@@ -6,6 +6,8 @@ from shapely.geometry import Point, Polygon, MultiPolygon, box, LineString
 from shapely.ops import unary_union, nearest_points
 free, post = free_post(['cad', 'today'])
 free_m, post_m = free_post(['cad', 'today'], M_POSE)    # same, the cam and clamp footprints grown by the pose margin
+# r4: for a post on the Tensioner ear the ear top flat is its seat; for every other carrier it is an obstacle (in post / post_m)
+_, post_e = free_post(['cad', 'today'], ear_carrier=True); _, post_em = free_post(['cad', 'today'], M_POSE, ear_carrier=True)
 def holes_near(region, n, z, axis=2, within=5.0):
     s = section(world(n), z, axis=axis); out = []
     for g in (s.geoms if hasattr(s, 'geoms') else [s]):
@@ -29,11 +31,11 @@ for side, sg in (('+Y', 1), ('-Y', -1)):
     earfill = Polygon(ear.exterior); slot = Polygon(ear.interiors[0])
     locus = LineString(KS[side]['slot']['screw_axis_locus_B'])
     assert slot.buffer(0.01).contains(locus)
-    loc_free = locus.intersection(post); loc_free_m = locus.intersection(post_m)
-    reg_new = earfill.buffer(-(R_HOLE + WALL)).intersection(post)          # remade ear: wall to the ear outline only
+    loc_free = locus.intersection(post_e); loc_free_m = locus.intersection(post_em)
+    reg_new = earfill.buffer(-(R_HOLE + WALL)).intersection(post_e)          # remade ear: wall to the ear outline only
     reg_keep = reg_new.difference(slot.buffer(R_HOLE + WALL))              # same, keeping the existing slot with a 3.0 wall to it
     reg_break = reg_new.intersection(slot.buffer(R_HOLE))                  # where a new hole breaks into the existing slot
-    reg_full = earfill.buffer(-7.5).intersection(post)
+    reg_full = earfill.buffer(-7.5).intersection(post_e)
     C['Tensioner_ear_' + side] = dict(
         part='A. Handles-1/Tensioner-1', as_drawn=True,
         material=dict(z_bottom=12.90, z_top=18.00, thickness=5.10, edge_chamfer='1.0 x 45 deg on the top and bottom edges (outline at z 12.95, 13.9..17.0, 17.99 differs by 1.0)',

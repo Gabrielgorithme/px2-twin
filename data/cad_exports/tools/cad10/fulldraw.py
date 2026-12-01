@@ -11,7 +11,7 @@ Here the pack meshes are put in the three poses (stowed, full draw, rear stop) a
 Output: fulldraw.json. Run after anchors2.py and search165.py."""
 import json, os, re, numpy as np
 from load import *
-from envelope import Z_GROOVE, Z_TRACK_L, R_CAB
+from envelope import Z_GROOVE, Z_TRACK_L, R_CAB, Z_BAND_LO
 from anchors import cable, check
 from passes import closest
 from shapely.geometry import Point
@@ -105,7 +105,7 @@ if __name__ == '__main__':
                 disc = Point(q_[0], sg_ * q_[1]).buffer(8.0)
                 for n_, d_ in _per.items():
                     if re.search('CableKnob|M6x16 Countersunk', n_): continue
-                    gg = [g_ for z_, g_ in d_.items() if z_ >= 18.005 and disc.intersects(g_)]
+                    gg = [g_ for z_, g_ in d_.items() if z_ >= Z_BAND_LO and disc.intersects(g_)]
                     if gg: way['%s on %s' % (n_.split('/')[-1], '+Y' if sg_ > 0 else '-Y')] = round(min(g_.distance(Point(q_[0], sg_ * q_[1])) for g_ in gg) - R_FLANGE, 2)
             rec['in_the_way_flange_gap_mm'] = way
         out.setdefault('nearest_clean_pair_moved_rearward', {})['%.1f mm' % dxr] = rec

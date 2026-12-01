@@ -7,7 +7,7 @@ from shapely.plotting import plot_polygon
 from shapely.geometry import shape, LineString
 CC = pickle.load(open('carriers.pkl', 'rb')); C = CC['C']
 fig, ax = plt.subplots(figsize=(15, 10.5))
-plot_polygon(STAT_BAND, ax=ax, add_points=False, facecolor='0.55', edgecolor='k', lw=0.3, label='static parts at z 18.0-23.0 (Load) + mechanism, full draw to rear stop')
+plot_polygon(STAT_BAND, ax=ax, add_points=False, facecolor='0.55', edgecolor='k', lw=0.3, label='static parts at z 17.99-23.0 (Load) + mechanism, full draw to rear stop')
 for f in (lambda g: g, mirror):
     plot_polygon(f(SW['cad']['limb']).union(f(SW['today']['limb'])), ax=ax, add_points=False, facecolor='g', alpha=0.10, lw=0)
     plot_polygon(f(SW['cad']['cam']).union(f(SW['today']['cam'])).union(f(SW['cad']['tipb'])).union(f(SW['today']['tipb'])), ax=ax, add_points=False, facecolor='orange', alpha=0.45, lw=0)
@@ -40,7 +40,7 @@ for e in json.load(open('anchors2.json')):
 ax.set_aspect('equal'); ax.set_xlim(-355, 20); ax.set_ylim(-135, 135); ax.grid(lw=0.3)
 ax.set_xlabel('x_B (mm, + forward)'); ax.set_ylabel('y_B (mm, + LeftCam side)')
 ax.set_title('PX2 cable-post envelope, top view, frame B (geometry read from the CAD export 2026-11-30_v1; sweeps simulated by draw_force)\n'
-  'grey: static parts at cable-post height z 18.0-23.0, with the cocking mechanism from full draw to the rear stop and its front-pin travel (CAD-02 placement) | orange: cam + tip-clamp sweep at that height | green: limb sweep (limbs at z<=16.8, >=30.0)\n'
+  'grey: static parts at cable-post height z 17.99-23.0 (Tensioner ear top flat included), with the cocking mechanism from full draw to the rear stop and its front-pin travel (CAD-02 placement) | orange: cam + tip-clamp sweep at that height | green: limb sweep (limbs at z<=16.8, >=30.0)\n'
   'blue dotted: free for a post centre (R 8.0) | blue dashed: same with the 3.0 mm pose margin on every moving footprint | red line: knob-slot axis (as drawn) | red fill: ear, needs a new Tensioner\n'
   'blue fill: outboard of the body plates, whole flange clear of the limbs (new bracket) | green fill: some of the flange over a limb, post between the limbs (new bracket)\n'
   'lines: cable at full draw and at brace, solid +Y, dotted mirror | + recommended nearest point (with margin) | x same, flange clear of the limbs', fontsize=8)

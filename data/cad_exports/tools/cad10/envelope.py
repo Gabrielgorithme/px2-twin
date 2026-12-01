@@ -1,6 +1,6 @@
 import json, math, pickle, numpy as np, re
 from load import *
-from analyse import S, ZS, A_L, PHI_L, Z_LO, DZ
+from analyse import S, ZS, A_L, PHI_L, Z_LO, Z_EAR, DZ
 from shapely.geometry import LineString, Point, Polygon, MultiPolygon, box
 from shapely.ops import unary_union, nearest_points
 from shapely import affinity
@@ -17,8 +17,13 @@ M_POSE = 3.0
 def static_union(z, exclude=KNOB):
     return unary_union([d[z] for n, d in per.items() if z in d and not exclude.search(n)])
 STAT = {float(z): static_union(float(z)) for z in ZS}
-Z_BAND_LO = Z_LO - 0.005
-# Post band z 18.01..23.0: the whole height of the knob flange (18.00..22.00) and up to the plate top. Until revision 3 the band
+Z_BAND_LO = Z_EAR - 0.005
+# Revision 4 (audit CAD-10.3): the band starts at z 17.99, under the flange bottom (18.00). A face at 18.00 under the flange is touching it
+# (zero clearance) unless it is the post's own carrier: the Tensioner ear top flat is an obstacle for every carrier but the ear itself.
+EAR = re.compile(r'A\. Handles-1/Tensioner-1$')
+STAT_EAR_CARRIER = {float(z): (static_union(float(z), re.compile(KNOB.pattern + '|' + EAR.pattern)) if z < Z_LO - 0.005 else STAT[float(z)]) for z in ZS}
+STAT_BAND_EAR_CARRIER = unary_union([g for z, g in STAT_EAR_CARRIER.items() if z >= Z_BAND_LO])   # for posts carried by the ear itself
+# Post band z 17.99..23.0 (r3: 18.01..23.0): the whole height of the knob flange (18.00..22.00) and up to the plate top. Until revision 3 the band
 # started at 18.25, which missed parts that are wider between 18.0 and 18.25 (round pin hardware, chamfered plate edges: up to 0.24 mm).
 STAT_BAND = unary_union([g for z, g in STAT.items() if z >= Z_BAND_LO])
 # ---- moving parts: CAD Load footprints, re-posed along the sim path
@@ -77,4 +82,4 @@ if __name__ == '__main__':
         sw = sweep(case)
         out[case] = sw
         print(case, {k: round(v.area) for k, v in sw.items()})
-    pickle.dump(dict(STAT=STAT, STAT_BAND=STAT_BAND, CAM_BAND=CAM_BAND, TIP=TIP, sweeps=out), open('sweeps.pkl', 'wb'))
+    pickle.dump(dict(STAT=STAT, STAT_BAND=STAT_BAND, STAT_BAND_EAR_CARRIER=STAT_BAND_EAR_CARRIER, CAM_BAND=CAM_BAND, TIP=TIP, sweeps=out), open('sweeps.pkl', 'wb'))

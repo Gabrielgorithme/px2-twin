@@ -6,8 +6,9 @@ from shapely import affinity
 S = json.load(open('sims.json'))
 import os
 DZ = float(os.environ.get('CAD10_DZ', '0.25'))             # z step of the static sections; halve it (CAD10_DZ=0.125) for the convergence check
-Z_LO = 18.01                                             # first level of the post band: just above the knob flange bottom / Tensioner ear top face (18.00)
-ZS = np.unique(np.round(np.concatenate([np.arange(18.0, 23.01, DZ), [Z_LO]]), 3))   # cable band slices (knob flange bottom 18.0 .. plate top 23.0)
+Z_LO = 18.01                                             # first level above the knob flange bottom / Tensioner ear top face (18.00)
+Z_EAR = 17.99                                            # r4 (audit CAD-10.3): 0.01 under the flange bottom, so a part whose top face is at 18.00 (the Tensioner ear) is an obstacle
+ZS = np.unique(np.round(np.concatenate([np.arange(18.0, 23.01, DZ), [Z_EAR, Z_LO]]), 3))   # cable band slices (knob flange bottom 18.0 .. plate top 23.0)
 MOVING = re.compile(r'^(A\. Cam-1|MirrorA\. Cam-3)/|Limb|String')
 A_L = np.array([-69.259, 47.317]); PHI_L = 79.92116831202642   # CAD Load cam pose (baseline snapshot load_pose)
 def static_slices():

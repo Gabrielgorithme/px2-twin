@@ -23,10 +23,11 @@ def moving_band(cases, margin=0.0):
             g += [f(SW[c]['cam']), f(SW[c]['tipb'])]
     g = unary_union(g)
     return g.buffer(margin) if margin else g
-def occupied(cases, margin=0.0):
-    return unary_union([STAT_BAND, moving_band(cases, margin)])
-def free_post(cases, margin=0.0):
-    free = WIN.difference(occupied(cases, margin))
+def occupied(cases, margin=0.0, ear_carrier=False):
+    """ear_carrier=True only for a post carried by the Tensioner ear: its top flat (z 18.00) is then the seat, not an obstacle."""
+    return unary_union([STAT_BAND_EAR_CARRIER if ear_carrier else STAT_BAND, moving_band(cases, margin)])
+def free_post(cases, margin=0.0, ear_carrier=False):
+    free = WIN.difference(occupied(cases, margin, ear_carrier))
     return free, free.buffer(-R_POST)
 def both_sides(post):
     """points whose mirror image in y is free too. An anchor is a pair, one post per side, and the static parts and the mechanism are not symmetric."""
