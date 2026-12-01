@@ -1,5 +1,5 @@
 # CORE-05 Validation registry and aggregation gate
-Branch `task/CORE-05`, 2026-12-01, second submission (rework after audit CORE-05.1). 16 commits over origin/main (12 non-merge, both submissions), all px2-winder noreply. `TwinEngine.run` is not edited: no sim result changes. Nothing here is a physics number; timings are measured on Winder under load from other lanes.
+Branch `task/CORE-05`, 2026-12-01, second submission (rework after audit CORE-05.1). Commits: `git log origin/main..task/CORE-05` (both submissions), all px2-winder noreply. `TwinEngine.run` is not edited: no sim result changes. Nothing here is a physics number; timings are measured on Winder under load from other lanes.
 
 ## Result
 - `data/validation.json`: per engine sim, the passed audits that cover its code (newest merge first, each with `credited_by`), the sha256 of every code file as audited, the engine CAD snapshot the audits ran on (`2026-11-29_baseline` + sha256) and the CAD files the sim reads directly.
