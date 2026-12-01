@@ -142,8 +142,9 @@ def test_convergence_step_halved_twice():
 def test_asbuilt_plate_input():
     """The as-built PlateSliderV3 outline lands on the three CAD pins (residual < 1e-3 mm), keeps the CAD face
     area, and differs from the plate the sim uses (Hausdorff > 3 mm): the input difference is real and stays
-    documented, not adopted. Mutation caught: the sim's plate rebuilt from the as-built outline would make the
-    Hausdorff distance 0."""
+    documented, not adopted. The sim's plate area (398.0 mm2, docs/stow/stow.md 3.2) is pinned so a change of
+    the sim's plate input is seen; when CORE replaces it with the as-built outline, update this test and the doc.
+    Mutation caught: M13 sim plate built from the as-built outline (area 352 + bar)."""
     from shapely.geometry import Polygon
 
     from px2_twin.sims.stow_kinematics.asbuilt_plate import load_asbuilt_plate_C
@@ -154,6 +155,7 @@ def test_asbuilt_plate_input():
     assert abs(poly.area - 352.35) < 0.05
     _, out, _, _, _ = _run("asbuilt_2026_12_01")
     sim_plate = Polygon(out.plate_local_with_bridge_C)
+    assert abs(sim_plate.area - 397.98) < 0.05
     assert sim_plate.exterior.hausdorff_distance(poly.exterior) > 3.0
 
 
