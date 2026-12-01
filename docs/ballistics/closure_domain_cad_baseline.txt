@@ -1,0 +1,28 @@
+python -m px2_twin.sims.shot_energy.domain_scan cad_baseline <json> --x -183.136 (Winder, 232 s, 4 workers)
+preset cad_baseline, from C:/PX2work/run/BAL.scratch/scan_cad.json (simulated on assumed masses, EA, damping)
+2280 points: EA 100-1200 kN (12), zeta 0.02-0.2 (10), bolts 2-30 g (19); reference energy drift max 81.2 mJ
+
+closure - reference, points of efficiency, kept fraction <= 0.15, by zeta (each zeta alone):
+| zeta | in domain | min pt | max pt | worst point (EA kN, g) |
+|---|---|---|---|---|
+| 0.02 | 82 | -6.09 | +0.70 | low 200, 20; high 250, 23 |
+| 0.025 | 82 | -5.14 | +0.84 | low 200, 20; high 125, 30 |
+| 0.03 | 82 | -4.39 | +0.72 | low 300, 16; high 125, 26 |
+| 0.04 | 83 | -4.11 | -0.11 | low 150, 26; high 1200, 30 |
+| 0.05 | 84 | -3.50 | -0.11 | low 800, 9; high 1200, 30 |
+| 0.06 | 85 | -3.81 | -0.11 | low 125, 26; high 1200, 30 |
+| 0.075 | 85 | -3.37 | -0.11 | low 800, 9; high 1200, 30 |
+| 0.1 | 86 | -3.32 | -0.11 | low 400, 13; high 1200, 30 |
+| 0.15 | 87 | -3.23 | -0.11 | low 1200, 7; high 1200, 30 |
+| 0.2 | 89 | -3.20 | -0.11 | low 500, 11; high 1200, 30 |
+
+band over the whole domain for each choice of the zeta limit (kept fraction <= 0.15):
+  zeta >= 0.02: 845 points, -6.09 to +0.84 pt
+  zeta >= 0.025: 763 points, -5.14 to +0.84 pt
+  zeta >= 0.03: 681 points, -4.39 to +0.72 pt
+  zeta >= 0.04: 599 points, -4.11 to -0.11 pt
+  zeta >= 0.05: 516 points, -3.81 to -0.11 pt   <- CLOSURE_ZETA_MIN
+  zeta >= 0.06: 432 points, -3.81 to -0.11 pt
+
+in the domain (kept <= 0.15, zeta >= 0.05): 516 of 2280 points, -3.81 to -0.11 pt of efficiency; bolt speed -2.19 to -0.05 %
+  lightest in-domain bolt by EA at zeta 0.05 / 0.2 (g): 100 kN 30 / 30; 125 kN 26 / 26; 150 kN 26 / 23; 200 kN 20 / 20; 250 kN 18 / 18; 300 kN 16 / 16; 400 kN 14 / 13; 500 kN 12 / 11; 600 kN 11 / 10; 800 kN 9 / 9; 1000 kN 8 / 8; 1200 kN 8 / 7

@@ -1,7 +1,7 @@
 {
  "task": "STR-12",
  "state": "doing",
- "audits": 0,
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -10,10 +10,40 @@
    "to": "doing",
    "by": "STR",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T13:00:17+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:02:21+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:35:14+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W2",
+   "note": "audit #1: rework, see ops/audits/STR-12.1.md"
+  },
+  {
+   "t": "2026-12-01T14:34:27+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
   }
  ],
  "branch": "task/STR-12",
  "by": "STR",
- "time": "2026-12-01T12:20:39+01:00",
- "note": ""
+ "time": "2026-12-01T14:34:27+01:00",
+ "note": "",
+ "commit": "b18f5c7460b88531086c2a65f3e3b3640408e3a6",
+ "auditor": "AUD-W2"
 }
