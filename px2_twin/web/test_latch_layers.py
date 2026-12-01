@@ -174,3 +174,48 @@ def test_layer_view_in_headless_browser(tmp_path):
     res = json.loads(out.read_text(encoding="utf-8"))
     assert res["all_pass"], r.stdout[-3000:]
     assert len(res["steps"]) == 11
+
+
+def _expect():
+    """px2_twin/web/checks/latch_layers_expect.py: what the view must state, from the JSON only (audit VIS-07.3)."""
+    import importlib.util
+    p = Path(ll.__file__).parent / "checks" / "latch_layers_expect.py"
+    spec = importlib.util.spec_from_file_location("latch_layers_expect", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_expected_carrier_line_names_only_the_visible_pair():
+    """Audit VIS-07.3 finding 2 at the data level: with only Sear-1 and TriggerLeft-1 y 0..3.75 shown, the view must
+    name those two layers and no other, give 3.75 of 10.50 mm, and put the marker at that pair's point."""
+    E = _expect()
+    (c,) = E.contacts(CAD, ["Sear-1#band0", "TriggerLeft-1#band0"])
+    assert c["side_line2"] == "Sear-1 y −5.25..+5.25  ×  TriggerLeft-1 y +0.00..+3.75"
+    assert c["side_line1"] == "sear–trigger: y +0.00..+3.75 (3.75 of 10.50 mm; other carriers hidden), gap 0.042"
+    assert c["stack_label"] == "sear–trigger 3.75 of 10.50 mm" and c["iv"] == [[0.0, 3.75]]
+    pair = next(p for p in CAD["contacts"] if p["a"] == "Sear-1#band0" and p["b"] == "TriggerLeft-1#band0")
+    assert c["point_B"] == pair["point_a_B"]
+
+
+def test_expected_statements_with_every_layer_and_with_the_sear_hidden():
+    E = _expect()
+    ids = [l["id"] for l in CAD["layers"]]
+    got = {c["name"]: c for c in E.contacts(CAD, ids)}
+    assert sorted(got) == ["nut-sear", "sear-trigger"]
+    assert got["sear-trigger"]["side_line2"] == ("Sear-1 y −5.25..+5.25  ×  TriggerLeft-1 y +0.00..+5.25 + "
+                                                 "TriggerRight-1 y −5.25..+0.00")
+    assert got["nut-sear"]["side_line1"] == "nut–sear: y −3.40..+3.40 (6.80 mm), gap 0.000"
+    no_sear = [i for i in ids if i != "Sear-1#band0"]
+    assert E.contacts(CAD, no_sear) == []
+    assert (-195.0898, 14.3135) in E.bearing_centres(CAD, ids) and (-195.0898, 14.3135) not in E.bearing_centres(CAD, no_sear)
+    assert len(E.ruler_values(CAD, ids)) == 19 and len(E.ruler_values(SPEC, [l["id"] for l in SPEC["layers"]])) == 21
+    assert all(E.thickness(l) == f"{l['thickness']:.2f}" for v in (CAD, SPEC) for l in v["layers"])
+
+
+def test_expected_number_format_follows_javascript_tofixed():
+    E = _expect()
+    assert E.to_fixed(0.125, 2) == "0.13"      # exact binary tie: JavaScript takes the larger, Python's format the even
+    assert E.to_fixed(1.005, 2) == "1.00"      # 1.00499999... in binary
+    assert E.to_fixed(2.5, 0) == "3" and E.to_fixed(-0.001, 2) == "-0.00"
+    assert E.signed(-0.0) == "+0.00" and E.signed(-3.4) == "−3.40" and E.signed(5.25) == "+5.25"

@@ -25,22 +25,28 @@ from __future__ import annotations
 
 import argparse
 import base64
+import io
 import json
+import re
 import shutil
 import socket
 import subprocess
 import sys
 import time
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
+import shapely
+from PIL import Image
 from shapely.affinity import scale as shp_scale
-from shapely.geometry import Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cdp_ws  # noqa: E402  (standard-library WebSocket client)
+import latch_layers_expect as E  # noqa: E402  (what the view must state, from the JSON only)
 
 REPO = Path(__file__).resolve().parents[3]
 OUT_DEFAULT = REPO / "docs" / "show" / "checks"
@@ -223,7 +229,8 @@ def expected_xf(c, layers, vis_ids):
     def stack(pts):
         return [[STACK_PAD_L + (y - y0) * ky, h2 - pad_b - (z - s0) * kz] for y, z in pts]
 
-    return {"side": (k, k, side), "stack": (ky, kz, stack), "stack_ruler_top": h2 - pad_b}
+    return {"side": (k, k, side), "stack": (ky, kz, stack), "stack_ruler_top": h2 - pad_b,
+            "side_size": (w, h), "stack_size": (w2, h2), "stack_z": (s0, s1)}
 
 
 def probe(c, cv, pts, xf):
@@ -327,12 +334,382 @@ def ruler_complete(c, st, layers, vis_ids):
     return missing, len(want), bad
 
 
+# ------------------------------------------------------------------ statements of the view (audit VIS-07.3)
+# Every statement the view makes is checked against a value computed from the JSON (latch_layers_expect.py) and,
+# for positions, from frame B (expected_xf). The page supplies only pixels, label texts with their boxes as drawn,
+# and the DOM text of the table and lists.
+#
+#   side    where each contact is        marker colour at the B point; the paint the 'contacts' toggle adds lies
+#                                        only on the expected markers, crosses and their labels   side_marks_check
+#           which layers carry it        second label line, exact text from the visible carriers  side_marks_check
+#           how wide, which y, gap       first label line, exact text                              side_marks_check
+#           where each pin bears         a cross at each pin centre of a visible bearing pair      side_marks_check
+#           scale                        5 mm bar = 5 k px, k from frame B                          scale_bar_check
+#           every y face (step 07)       dashed paint only on the face outlines of shown parts      faces_check
+#   stack   how thick                    a label y_to - y_from inside / next to each layer box      stack_check
+#           which y                      ruler: every boundary once, nothing else; ticks at X(y)    stack_check
+#           which z                      z grid labels at Z(z)                                       stack_check
+#           which contact, how wide      label text and place; bar colour over the visible y only   stack_check
+#   table   y from/to, t, z, area, kind, provenance, shown/hidden per row                            table_check
+#   lists   carried-by, widths, gaps; bearing lengths; notes; source badge                          lists_check
+
+DEBUG_DIR = None         # set by --debug-dir: images of a toggle that did not restore the canvas
+COLOUR_TOL = 40          # sum |dRGB| for "this pixel is that opaque colour" (the colours compared are far apart)
+
+
+def canvas_rgba(c, cv):
+    """The canvas as drawn (device pixels, RGBA) and device px per CSS px."""
+    url = c.js(f"document.querySelector('[data-cv=\"{cv}\"]').toDataURL('image/png')")
+    a = np.asarray(Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1]))).convert("RGBA")).astype(np.int32)
+    w, _ = c.js(f"window.__latchLayers.canvasSize({json.dumps(cv)})")
+    return a, a.shape[1] / w
+
+
+def hex_rgb(s: str):
+    s = s.strip().lstrip("#")
+    if len(s) == 3:
+        s = "".join(ch * 2 for ch in s)
+    return np.array([int(s[i:i + 2], 16) for i in (0, 2, 4)])
+
+
+def is_colour(a, rgb):
+    return (np.abs(a[..., :3] - rgb).sum(axis=-1) <= COLOUR_TOL) & (a[..., 3] >= 250)
+
+
+def px_centres(a, s):
+    hh, ww = a.shape[:2]
+    yy, xx = np.mgrid[0:hh, 0:ww]
+    return (xx + 0.5) / s, (yy + 0.5) / s
+
+
+def box_dist(b, x, y):
+    dx = max(b[0] - x, 0, x - b[2])
+    dy = max(b[1] - y, 0, y - b[3])
+    return float(np.hypot(dx, dy))
+
+
+def rect_gap(a, b):
+    dx = max(a[0] - b[2], b[0] - a[2], 0)
+    dy = max(a[1] - b[3], b[1] - a[3], 0)
+    return float(np.hypot(dx, dy))
+
+
+def toggle_diff(c, ctl, cv):
+    """Canvas with a bar toggle on, then off, then on again (real clicks). Returns (on, off, s, restored, state_off).
+    The reference 'on' image is taken after one off/on cycle: Chrome moves a canvas from GPU to CPU raster after
+    repeated getImageData reads, and the two rasterise anti-aliased edges a few levels apart (seen on WINDER: every
+    edge pixel of the first render of step 01 differed by a median 3/255 from later renders of the same state)."""
+    c.click_el(f'input[data-ctl="{ctl}"]')
+    c.click_el(f'input[data-ctl="{ctl}"]')
+    on, s = canvas_rgba(c, cv)
+    c.click_el(f'input[data-ctl="{ctl}"]')
+    off, _ = canvas_rgba(c, cv)
+    st_off = c.js("window.__latchLayers.state")
+    c.click_el(f'input[data-ctl="{ctl}"]')
+    again, _ = canvas_rgba(c, cv)
+    if DEBUG_DIR and not np.array_equal(on, again):
+        for n, im in (("on", on), ("off", off), ("again", again)):
+            Image.fromarray(im.astype(np.uint8)).save(DEBUG_DIR / f"toggle_{ctl}_{cv}_{n}_{time.time():.0f}.png")
+    return on, off, s, bool(np.array_equal(on, again)), st_off
+
+
+def side_marks_check(c, view, vis, st, xf):
+    """Contacts and pin crosses on the side view. Where: the marker's colour fills a 3 px disc at the contact point
+    of the visible carriers (B, mapped by frame B), and no marker colour lies 8.5-16 px around it. Which / how wide:
+    the two label lines equal the texts built from the JSON, once each, within 16 px of that point. Nothing else:
+    every pixel that the 'contacts' toggle changes lies on an expected marker (7.5 px), an expected pin cross
+    (plus-shaped, 5 px arms) or an expected label (box + 5 px)."""
+    on, off, s, restored, st_off = toggle_diff(c, "contacts", "side")
+    diff = np.any(on != off, axis=2)
+    cx, cy = px_centres(on, s)
+    zone = np.zeros(diff.shape, bool)
+    th = c.js("window.__latchLayers.theme()")
+    texts = st["text"].get("side", [])
+    to_px = xf["side"][2]
+    out = {"contacts": [], "crosses": [], "restored": restored, "contacts_off_drawn": st_off["drawnContacts"]}
+    ok = restored and st_off["drawnContacts"] == []
+    exp = E.contacts(view, vis)
+    for ec in exp:
+        sx, sy = to_px([ec["point_B"]])[0]
+        r2 = (cx - sx) ** 2 + (cy - sy) ** 2
+        zone |= r2 <= 7.5 ** 2
+        col = is_colour(on, hex_rgb(th["bad"] if ec["contact"] else th["muted"]))
+        core = float(col[r2 <= 3.0 ** 2].mean())
+        ring = int(col[(r2 >= 8.5 ** 2) & (r2 <= 16 ** 2)].sum())
+        rec = {"name": ec["name"], "point_B": ec["point_B"], "px": [round(sx, 1), round(sy, 1)], "core_marker_frac": round(core, 3),
+               "ring_marker_px": ring}
+        for key in ("side_line1", "side_line2"):
+            hits = [t for t in texts if t["text"] == ec[key]]
+            d = [round(box_dist(t["box"], sx, sy), 1) for t in hits]
+            rec[key] = {"want": ec[key], "n": len(hits), "dist_px": d}
+            ok = ok and len(hits) == 1 and d[0] <= 16
+            for t in hits:
+                b = t["box"]
+                zone |= (cx >= b[0] - 5) & (cx <= b[2] + 5) & (cy >= b[1] - 5) & (cy <= b[3] + 5)
+        ok = ok and core == 1.0 and ring == 0
+        out["contacts"].append(rec)
+    for bx, bz in E.bearing_centres(view, vis):
+        sx, sy = to_px([[bx, bz]])[0]
+        dx, dy = cx - sx, cy - sy
+        zone |= ((np.abs(dx) <= 5.1) & (np.abs(dy) <= 1.6)) | ((np.abs(dy) <= 5.1) & (np.abs(dx) <= 1.6))
+        arms = [int((diff & (np.abs(dy) <= 1.1) & (dx >= 1.9) & (dx <= 4.1)).sum()), int((diff & (np.abs(dy) <= 1.1) & (dx <= -1.9) & (dx >= -4.1)).sum()),
+                int((diff & (np.abs(dx) <= 1.1) & (dy >= 1.9) & (dy <= 4.1)).sum()), int((diff & (np.abs(dx) <= 1.1) & (dy <= -1.9) & (dy >= -4.1)).sum())]
+        out["crosses"].append({"centre_B": [bx, bz], "px": [round(sx, 1), round(sy, 1)], "arm_px": arms})
+        ok = ok and min(arms) >= 2
+    stray = diff & ~zone
+    out["stray_px"] = int(stray.sum())
+    if out["stray_px"]:
+        ys, xs = np.nonzero(stray)
+        out["stray_bbox_css"] = [round(float(xs.min()) / s, 1), round(float(ys.min()) / s, 1), round(float(xs.max()) / s, 1), round(float(ys.max()) / s, 1)]
+    out["absent"] = ["-".join(a["groups"]) for a in E.absent_contacts(view, vis)]
+    out["drawn_page"] = st["drawnContacts"]
+    ok = ok and out["stray_px"] == 0 and sorted(st["drawnContacts"]) == sorted(e["name"] for e in exp)
+    return ok, out
+
+
+def scale_bar_check(c, xf):
+    """The 5 mm bar at the foot of the side view runs from x 14 to 14 + 5 k (k from frame B), 2 px thick on y h - 12:
+    the run of ink pixels on that row starting at x 14 must end in the pixel that holds 14 + 5 k (the last, partly
+    covered pixel may or may not read as ink)."""
+    a, s = canvas_rgba(c, "side")
+    th = c.js("window.__latchLayers.theme()")
+    k = xf["side"][0]
+    _, h = xf["side_size"]
+    row = int(np.floor((h - 12.5) * s))
+    ink = is_colour(a[row], hex_rgb(th["ink"]))
+    x = int(round(14 * s))
+    n = 0
+    while x + n < ink.shape[0] and ink[x + n]:
+        n += 1
+    end = (14 + 5 * k) * s
+    lo, hi = int(np.floor(end)) - x, int(np.ceil(end)) - x
+    return lo <= n <= hi, {"ink_run_px": round(n / s, 1), "expected_px": round(5 * k, 2), "allowed_run_px": [lo, hi], "k_px_per_mm": round(k, 3)}
+
+
+def faces_check(c, view, vis, xf):
+    """'every y face (dashed)': the paint the toggle adds lies within 2.2 px of a face outline (frame B) of a part
+    that has a visible layer, and every ring of those faces gets dashes along at least 20 % of its length (dash 2 px
+    on, 3 px off: 40 % when drawn, 0 when not)."""
+    on, off, s, restored, _ = toggle_diff(c, "faces", "side")
+    diff = np.any(on != off, axis=2)
+    to_px = xf["side"][2]
+    parts = {l["part"] for l in view["layers"] if l["id"] in set(vis)}
+    lines, cover = [], []
+    for f in view["faces"]:
+        if f["part"] not in parts:
+            continue
+        for r in f["rings"]:
+            for ring in [r["outer"], *r["holes"]]:
+                ls = LineString(to_px(ring + [ring[0]]))
+                lines.append(ls)
+                pts = [ls.interpolate(d) for d in np.arange(0, ls.length, 1.0)]
+                cover.append((f["id"], pts))
+    zone_geom = unary_union(lines).buffer(2.2) if lines else Polygon()
+    ys, xs = np.nonzero(diff)
+    inside = shapely.contains_xy(zone_geom, (xs + 0.5) / s, (ys + 0.5) / s) if len(xs) else np.array([], bool)
+    stray = int((~inside).sum())
+    # dilate the changed pixels by 2 px, then read each ring's samples on it
+    dil = diff.copy()
+    for _ in range(2):
+        d2 = dil.copy()
+        d2[1:] |= dil[:-1]; d2[:-1] |= dil[1:]; d2[:, 1:] |= dil[:, :-1]; d2[:, :-1] |= dil[:, 1:]
+        dil = d2
+    cov = []
+    for fid, pts in cover:
+        hit = [dil[min(dil.shape[0] - 1, int(p.y * s)), min(dil.shape[1] - 1, int(p.x * s))] for p in pts]
+        cov.append([fid, round(float(np.mean(hit)) if hit else 0.0, 2)])
+    low = [x for x in cov if x[1] < 0.2]
+    ok = restored and stray == 0 and bool(cov) and not low
+    return ok, {"restored": restored, "changed_px": int(diff.sum()), "stray_px": stray, "rings": len(cov),
+                "min_ring_cover": min((x[1] for x in cov), default=None), "rings_under_20pct": low, "parts": sorted(parts)}
+
+
+def _match(cands):
+    """Maximum bipartite matching; cands: {left: [right, ...]}. Returns {left: right}."""
+    match_r: dict = {}
+
+    def aug(u, seen):
+        for v in cands[u]:
+            if v in seen:
+                continue
+            seen.add(v)
+            if v not in match_r or aug(match_r[v], seen):
+                match_r[v] = u
+                return True
+        return False
+
+    for u in cands:
+        aug(u, set())
+    return {u: v for v, u in match_r.items()}
+
+
+def stack_check(c, view, vis, st, xf):
+    """Stack view. Thickness: every visible non-void layer has its own label reading y_to - y_from (JSON), inside
+    its box or within 8 px of it (box from frame B); a layer without one must be listed by the page as sent to the
+    table; no other number is printed above the ruler. Ruler: exactly the JSON boundaries, once each, plus the axis
+    legend; a tick at X(y) for each and no other tick. z grid labels at Z(z). Contacts: the label text from the JSON,
+    just above its bar; the bar colour over the visible carriers' y intervals at the contact z, not 0.6 mm outside
+    them, and nowhere else on the canvas."""
+    ky, kz, to_px = xf["stack"]
+    w2, _ = xf["stack_size"]
+    top = xf["stack_ruler_top"]
+    texts = st["text"].get("stack", [])
+    a, s = canvas_rgba(c, "stack")
+    th = c.js("window.__latchLayers.theme()")
+    out: dict = {}
+    by_id = {l["id"]: l for l in view["layers"]}
+
+    # thickness
+    lay = [l for l in view["layers"] if l["id"] in set(vis) and l["kind"] != "void"]
+    nums = [i for i, t in enumerate(texts) if re.fullmatch(r"\d+\.\d\d", t["text"]) and t["box"][1] < top - 0.5]
+
+    def lbox(l):
+        (x0, y0), (x1, y1) = to_px([[l["y_from"], l["extent"]["z"][1]], [l["y_to"], l["extent"]["z"][0]]])
+        return [x0, y0, x1, y1]
+
+    cands = {l["id"]: [i for i in nums if texts[i]["text"] == E.thickness(l) and rect_gap(texts[i]["box"], lbox(l)) <= 8.0] for l in lay}
+    m = _match(cands)
+    unlabelled = [l["id"] for l in lay if l["id"] not in m]
+    not_sent = [i for i in unlabelled if i not in set(st.get("stackSkipped") or [])]
+    stray_nums = [texts[i]["text"] for i in nums if i not in set(m.values())]
+    note_ok = True
+    if st.get("stackSkipped"):
+        note_ok = any(t["text"] == f"thickness of {len(st['stackSkipped'])} narrow layer(s): see the table" for t in texts)
+    out["thickness"] = {"layers": len(lay), "labelled": len(m), "sent_to_table": [i for i in unlabelled if i not in not_sent],
+                        "unlabelled_not_sent": not_sent, "numbers_matching_no_layer": stray_nums}
+    ok = not not_sent and not stray_nums and note_ok
+
+    # ruler: labels and ticks
+    want = E.ruler_values(view, vis)
+    legend = "y (mm) →  +y = LeftCam side"
+    zone_txt = [t["text"] for t in texts if t["box"][1] >= top - 0.5]
+    have = Counter(x for x in zone_txt if x != legend)
+    extra = sorted((have - Counter(want)).elements())
+    missing = sorted((Counter(want) - have).elements())
+    ys = sorted({round(v, 3) + 0.0 for l in view["layers"] if l["id"] in set(vis) for v in (l["y_from"], l["y_to"])})
+    tick_x = np.array([to_px([[y, 0.0]])[0][0] for y in ys])
+    cols_bad, ticks_missing = [], []
+    for r in range(int(np.ceil((top + 1.5) * s)), int(np.floor((top + 5.5) * s))):
+        painted = np.nonzero(a[r, :, 3] > 8)[0]
+        pc = (painted + 0.5) / s
+        pc = pc[pc >= STACK_PAD_L - 1]
+        cols_bad += [round(float(x), 1) for x in pc if np.min(np.abs(tick_x - x)) > 1.5]
+        ticks_missing += [round(float(x), 1) for x in tick_x if not len(pc) or np.min(np.abs(pc - x)) > 1.0]
+    out["ruler"] = {"n": len(want), "extra_labels": extra, "missing_labels": missing, "legend": legend in zone_txt,
+                    "paint_off_ticks_px": sorted(set(cols_bad))[:10], "ticks_without_paint_px": sorted(set(ticks_missing))[:10]}
+    ok = ok and not extra and not missing and legend in zone_txt and not cols_bad and not ticks_missing
+
+    # z grid labels
+    zbad = []
+    s0, s1 = xf["stack_z"]
+    zl = [t for t in texts if re.fullmatch(r"z-?\d+", t["text"])]
+    for z, txt in E.z_grid(s0, s1):
+        zy = to_px([[0.0, z]])[0][1]
+        hits = [t for t in zl if t["text"] == txt and t["box"][1] - 0.5 <= zy <= t["box"][3] + 0.5]
+        if len(hits) != 1:
+            zbad.append([txt, round(zy, 1), [t["box"] for t in zl if t["text"] == txt]])
+    zextra = sorted(set(t["text"] for t in zl) - {txt for _, txt in E.z_grid(s0, s1)})
+    out["z_labels"] = {"n": len(E.z_grid(s0, s1)), "misplaced": zbad, "extra": zextra}
+    ok = ok and not zbad and not zextra
+
+    # contacts: label and bar
+    bad_rgb = hex_rgb(th["bad"])
+    allowed = np.zeros(a.shape[:2], bool)
+    cx, cy = px_centres(a, s)
+    crec = []
+    for ec in E.contacts(view, vis):
+        zc = to_px([[0.0, ec["point_B"][1]]])[0][1]
+        col = is_colour(a, hex_rgb(th["bad"] if ec["contact"] else th["muted"]))
+        hits = [t for t in texts if t["text"] == ec["stack_label"]]
+        rec = {"name": ec["name"], "label": ec["stack_label"], "n_labels": len(hits), "z_px": round(zc, 1)}
+        lab_ok = len(hits) == 1
+        if hits:
+            b = hits[0]["box"]
+            lx = max(2.0, min(to_px([[ec["iv"][0][0], 0.0]])[0][0], w2 - 4 - (b[2] - b[0])))
+            rec["label_box"] = [round(v, 1) for v in b]
+            rec["label_left_expected"] = round(lx, 1)
+            lab_ok = lab_ok and abs(b[0] - lx) <= 1.0 and zc - 10 <= b[3] <= zc - 2
+        bar_in, bar_out = [], []
+        row = int(zc * s)
+        for y_a, y_b in ec["iv"]:
+            xa, xb = to_px([[y_a, 0.0]])[0][0], to_px([[y_b, 0.0]])[0][0]
+            allowed |= (cx >= xa - 1.5) & (cx <= xb + 1.5) & (np.abs(cy - zc) <= 2.6)
+            for f in (0.1, 0.25, 0.5, 0.75, 0.9):
+                bar_in.append(bool(col[row, int((xa + f * (xb - xa)) * s)]))
+        for yo in (ec["iv"][0][0] - 0.6, ec["iv"][-1][1] + 0.6):
+            xo = to_px([[yo, 0.0]])[0][0]
+            if STACK_PAD_L < xo < w2 - STACK_PAD_R:
+                bar_out.append(bool(col[row, int(xo * s)]))
+        rec["bar_colour_inside"] = bar_in
+        rec["bar_colour_0_6mm_outside"] = bar_out
+        lab_ok = lab_ok and all(bar_in) and not any(bar_out)
+        ok = ok and lab_ok
+        crec.append(rec)
+    stray_bar = int((is_colour(a, bad_rgb) & ~allowed).sum())
+    out["contacts"] = crec
+    out["bar_colour_elsewhere_px"] = stray_bar
+    ok = ok and stray_bar == 0 and sorted(r["name"] for r in crec) == sorted(st["drawnContacts"])
+    return ok, out
+
+
+def table_check(c, view, vis, hidden):
+    """Every row of the layer table against the JSON: id order, label, kind, y from, y to, thickness (y_to - y_from),
+    z min, z max, area, provenance; the show box and the greyed state against the step's hidden / visible set."""
+    rows = c.js("[...document.querySelectorAll('.ll-table tbody tr')].map(tr=>({id:tr.dataset.id,"
+                "cells:[...tr.cells].map(td=>td.textContent.trim()),checked:!!tr.querySelector('input[data-act=\"vis\"]').checked,"
+                "off:tr.classList.contains('off')}))")
+    want = E.table_rows(view, vis, hidden)
+    bad = []
+    if [r["id"] for r in rows] != [w["id"] for w in want]:
+        bad.append(["row ids", [r["id"] for r in rows][:5]])
+    by = {l["id"]: l for l in view["layers"]}
+    for r, w in zip(rows, want):
+        lab = w["label"] + (" ⚠" if by[w["id"]].get("note") else "")
+        got = [r["cells"][2], r["cells"][3], *r["cells"][4:10], r["cells"][10], r["checked"], r["off"]]
+        exp = [lab, w["kind"], *w["cells"], w["provenance"], w["checked"], w["off"]]
+        if got != exp:
+            bad.append([w["id"], got, exp])
+    return not bad, {"rows": len(rows), "mismatch": bad[:6]}
+
+
+def lists_check(c, view, data, src):
+    """The contact list, the bearing list and the notes under the table, and the source badge, against the JSON."""
+    items = [E.norm(x) for x in c.js("[...document.querySelectorAll('.ll-contacts li')].map(li=>li.textContent)")]
+    want = E.contact_list_items(view) + E.bearing_list_items(view) + E.note_items(view, data["provenance_note"])
+    missing = [w for w in want if items.count(w) != 1]
+    extra = [i for i in items if i not in want]
+    status = E.norm(c.js("document.querySelector('.ll-bar [data-ctl=\"status\"]').textContent"))
+    badge = "CAD geometry · nominal" if src == "cad" else "spec · NOT BUILT · not validated"
+    badge_ok = status.startswith(badge) and E.norm(view["label"]) in status and E.norm(view["pose"]) in status
+    if src == "cad":
+        badge_ok = badge_ok and "not validated" not in status
+    return not missing and not extra and badge_ok, {"items": len(items), "missing": missing[:4], "extra": extra[:4], "status": status[:160]}
+
+
+def statements_check(c, data, src, vis, hidden=()):
+    """All of the above for one state of the view. Returns (ok, details)."""
+    view = data["views"][src]
+    st = c.js("window.__latchLayers.state")
+    xf = expected_xf(c, view["layers"], vis)
+    res = {}
+    ok = True
+    for name, (o, d) in (("side_marks", side_marks_check(c, view, vis, st, xf)), ("scale_bar", scale_bar_check(c, xf)),
+                         ("stack", stack_check(c, view, vis, st, xf)), ("table", table_check(c, view, vis, hidden)),
+                         ("lists", lists_check(c, view, data, src))):
+        res[name] = {"pass": o, **d}
+        ok = ok and o
+    return ok, res
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=None)
     ap.add_argument("--out", type=Path, default=OUT_DEFAULT)
     ap.add_argument("--quick", action="store_true", help="do not wait for the twin run before the last screenshot (pytest)")
+    ap.add_argument("--debug-dir", type=Path, default=None)
     a = ap.parse_args(argv)
+    global DEBUG_DIR
+    DEBUG_DIR = a.debug_dir
     a.out.mkdir(parents=True, exist_ok=True)
     data = json.loads(DATA.read_text(encoding="utf-8"))
     cad, spec = data["views"]["cad"], data["views"]["spec"]
@@ -373,7 +750,11 @@ def main(argv=None) -> int:
             nonlocal ok_all
             ok_all = ok_all and bool(passed)
             res["steps"].append({"step": name, "pass": bool(passed), "t_s": round(time.time() - t0, 1), **kw})
-            print(("PASS " if passed else "FAIL ") + name + " " + json.dumps(kw)[:600])
+            sm = kw.get("statements") or {}
+            failed = {k: v for k, v in sm.items() if not v.get("pass")}
+            brief = {k: v for k, v in kw.items() if k != "statements"}
+            print(("PASS " if passed else "FAIL ") + name + " " + json.dumps(brief)[:400]
+                  + (" statements failed: " + json.dumps(failed, ensure_ascii=False)[:1500] if failed else ""))
 
         S = "window.__latchLayers.state"
 
@@ -396,11 +777,12 @@ def main(argv=None) -> int:
         cap_ok = "seen from −y" in st["sideCaption"] and "+x forward to the right" in st["sideCaption"]
         over_cad = label_overprint(st, "stack") + label_overprint(st, "side")
         miss_cad, nr_cad, ord_cad = ruler_complete(c, st, cad["layers"], ids(cad))
+        sm_ok, sm = statements_check(c, data, "cad", ids(cad))
         step("01 Layers toggle opens the layer view, CAD source, every layer painted on both canvases; side view from -y with -y on top; "
-             "labels not overprinted (stack and side), every y boundary labelled",
+             "labels not overprinted (stack and side), every y boundary labelled; markers, carrier lines, thickness labels, ruler, table and lists as the JSON states",
              zoom and st["src"] == "cad" and len(st["drawnSide"]) == n == len(st["drawnStack"]) and px_ok and order_ok and cap_ok
-             and not over_cad and not miss_cad and not ord_cad and sorted(st["drawnContacts"]) == ["nut-sear", "sear-trigger"],
-             layers=n, pixels=px, side_order_near_last=order_ok, caption=st["sideCaption"], stack_overprint=over_cad,
+             and not over_cad and not miss_cad and not ord_cad and sorted(st["drawnContacts"]) == ["nut-sear", "sear-trigger"] and sm_ok,
+             layers=n, pixels=px, statements=sm, side_order_near_last=order_ok, caption=st["sideCaption"], stack_overprint=over_cad,
              ruler_missing=miss_cad, ruler_n=nr_cad, ruler_out_of_order=ord_cad, contacts=st["drawnContacts"], png="vis07_01_cad_all_layers.png")
 
         # 02-05 SUP check case: isolate the upper lobe band and the y 0 band of TriggerLeft, then TriggerRight
@@ -412,9 +794,10 @@ def main(argv=None) -> int:
             png = f"vis07_{2 + k:02d}_solo_{lid.replace('#', '_')}.png"
             c.shot(a.out / png)
             px_ok, px = pixel_check(c, cad["layers"], [lid], [i for i in ids(cad) if i != lid])
-            step(f"{2 + k:02d} solo {lid}: only it is painted, on both canvases",
-                 st["solo"] == lid and px_ok and abs(lay["extent"]["z"][0] - zmin) < 0.01,
-                 y=[lay["y_from"], lay["y_to"]], z_min=lay["extent"]["z"][0], expected_z_min=zmin, pixels=px, png=png)
+            sm_ok, sm = statements_check(c, data, "cad", [lid])
+            step(f"{2 + k:02d} solo {lid}: only it is painted, on both canvases; its thickness and y boundaries, no contact or cross",
+                 st["solo"] == lid and px_ok and abs(lay["extent"]["z"][0] - zmin) < 0.01 and sm_ok,
+                 y=[lay["y_from"], lay["y_to"]], z_min=lay["extent"]["z"][0], expected_z_min=zmin, pixels=px, statements=sm, png=png)
         c.click_el('tr[data-id="TriggerRight-1#band0"] button[data-act="solo"]')   # back to all
 
         # 06 hide the sear with its checkbox: the sear is not painted and neither are its two contacts
@@ -423,8 +806,10 @@ def main(argv=None) -> int:
         c.shot(a.out / "vis07_06_cad_sear_hidden.png")
         rest = [i for i in ids(cad) if i != "Sear-1#band0"]
         px_ok, px = pixel_check(c, cad["layers"], rest, ["Sear-1#band0"])
-        step("06 hide Sear-1 (checkbox): not painted, its contacts gone", px_ok and st["drawnContacts"] == [] and "Sear-1#band0" not in st["drawnSide"],
-             hidden=st["hidden"], contacts=st["drawnContacts"], pixels=px, png="vis07_06_cad_sear_hidden.png")
+        sm_ok, sm = statements_check(c, data, "cad", rest, ["Sear-1#band0"])
+        step("06 hide Sear-1 (checkbox): not painted, its contacts and its pivot cross gone",
+             px_ok and st["drawnContacts"] == [] and "Sear-1#band0" not in st["drawnSide"] and sm_ok,
+             hidden=st["hidden"], contacts=st["drawnContacts"], pixels=px, statements=sm, png="vis07_06_cad_sear_hidden.png")
         c.click_el('tr[data-id="Sear-1#band0"] input[data-act="vis"]')
 
         # 07 every y face (dashed) on the trigger halves only: hide everything else
@@ -437,9 +822,12 @@ def main(argv=None) -> int:
         c.shot(a.out / "vis07_07_trigger_halves_faces.png")
         trig_ids = sorted(l["id"] for l in cad["layers"] if l["part"].startswith("Trigger"))
         px_ok, px = pixel_check(c, cad["layers"], trig_ids, [i for i in ids(cad) if i not in trig_ids])
-        step("07 trigger halves only, every y face dashed, y0 band selected", sorted(st["drawnSide"]) == trig_ids and st["sel"] == "TriggerLeft-1#band0" and px_ok,
+        fc_ok, fc = faces_check(c, cad, trig_ids, expected_xf(c, cad["layers"], trig_ids))
+        sm_ok, sm = statements_check(c, data, "cad", trig_ids, [i for i in ids(cad) if i not in trig_ids])
+        step("07 trigger halves only, every y face dashed (on the face outlines of the shown parts only), y0 band selected",
+             sorted(st["drawnSide"]) == trig_ids and st["sel"] == "TriggerLeft-1#band0" and px_ok and fc_ok and sm_ok,
              drawn=st["drawnSide"], faces_of_trigger=sum(1 for f in cad["faces"] if f["part"].startswith("Trigger")), pixels=px,
-             png="vis07_07_trigger_halves_faces.png")
+             faces=fc, statements=sm, png="vis07_07_trigger_halves_faces.png")
         c.click_el('[data-ctl="faces"]')
         c.click_el('tr[data-id="TriggerLeft-1#band0"]')   # deselect
 
@@ -468,9 +856,11 @@ def main(argv=None) -> int:
             return p["rgba"][3] > 200 and sum(abs(p["rgba"][j] - bad[j]) for j in range(3)) < 90
 
         over8 = label_overprint(st, "side") + label_overprint(st, "stack")
-        step("08 contact with carriers hidden: label and bar give the visible pair's y width only; labels inside the canvas, not overprinted",
-             any(want_side in t for t in side_txt) and want_stack in stack_txt and reddish(pr_in) and not reddish(pr_out) and not over8,
-             overprint=over8,
+        sm_ok, sm = statements_check(c, data, "cad", sorted(keep), [i for i in ids(cad) if i not in keep])
+        step("08 contact with carriers hidden: label and bar give the visible pair's y width only, the carrier line names the visible pair only; "
+             "labels inside the canvas, not overprinted",
+             any(want_side in t for t in side_txt) and want_stack in stack_txt and reddish(pr_in) and not reddish(pr_out) and not over8 and sm_ok,
+             overprint=over8, statements=sm,
              visible_pair=[pair["a"], pair["b"], pair["y_intervals"], pair["y_width_mm"]], full_width=summ["y_width_mm"],
              side_labels=side_txt, stack_contact_label=[t for t in stack_txt if "sear" in t], bar_at_y_plus_1_9=pr_in["rgba"],
              bar_at_y_minus_2_6=pr_out["rgba"], bad_colour=bad, z_contact=zc, png="vis07_08_cad_partial_carriers.png")
@@ -485,12 +875,13 @@ def main(argv=None) -> int:
         px_ok, px = pixel_check(c, spec["layers"], ids(spec), [])
         over = label_overprint(st, "stack") + label_overprint(st, "side")
         miss, nr, ordr = ruler_complete(c, st, spec["layers"], ids(spec))
+        st_ok, stm = statements_check(c, data, "spec", ids(spec))
         step("09 v3 spec: every layer painted, nut-sear on the catch insert x nose dowel, sear-trigger on the tail dowel x blade insert; "
-             "labels not overprinted (stack and side), every y boundary labelled",
+             "labels not overprinted (stack and side), every y boundary labelled; markers, carrier lines, thickness labels, ruler, table, lists and badge as the JSON states",
              st["src"] == "spec" and len(st["drawnSide"]) == len(spec["layers"]) and sorted(st["drawnContacts"]) == ["nut-sear", "sear-trigger"]
              and sm["nut-sear"]["carried_by"] == [["nut#insert", "sear#nose"]] and sm["sear-trigger"]["carried_by"] == [["sear#tail", "trig#insert"]]
-             and px_ok and not over and not miss and not ordr,
-             layers=len(spec["layers"]), contacts={k: [v["carried_by"], v["y_width_mm"]] for k, v in sm.items()}, pixels=px,
+             and px_ok and not over and not miss and not ordr and st_ok,
+             layers=len(spec["layers"]), contacts={k: [v["carried_by"], v["y_width_mm"]] for k, v in sm.items()}, pixels=px, statements=stm,
              stack_overprint=over, ruler_missing=miss, ruler_n=nr, ruler_out_of_order=ordr, thickness_in_table_only=st["stackSkipped"], png="vis07_09_spec_all_layers.png")
 
         # 10 spec sear stack alone (+ nut): hide the trigger and the pivot pins with their checkboxes
@@ -501,8 +892,10 @@ def main(argv=None) -> int:
         c.shot(a.out / "vis07_10_spec_sear_and_nut.png")
         want = sorted(l["id"] for l in spec["layers"] if l["group"] in ("nut", "sear"))
         px_ok, px = pixel_check(c, spec["layers"], want, [i for i in ids(spec) if i not in want])
-        step("10 spec: trigger and pins hidden; nut, sear centre plate, cheeks and dowels remain", sorted(st["drawnSide"]) == want and px_ok,
-             drawn=st["drawnSide"], pixels=px, png="vis07_10_spec_sear_and_nut.png")
+        sm_ok, sm = statements_check(c, data, "spec", want, [i for i in ids(spec) if i not in want])
+        step("10 spec: trigger and pins hidden; nut, sear centre plate, cheeks and dowels remain; nut-sear contact only, no pin cross",
+             sorted(st["drawnSide"]) == want and px_ok and sm_ok,
+             drawn=st["drawnSide"], pixels=px, statements=sm, png="vis07_10_spec_sear_and_nut.png")
 
         # 11 back to Motion: the card leaves the zoom, the latch simulation canvas is shown again
         c.click_el('.ll-toggle button[data-m="motion"]')
