@@ -1,5 +1,5 @@
 # STOW-01 Stow kinematics: the simulation nobody owned, checked against the CAD as built
-Branch `task/STOW-01`, COMMITS, 2026-12-01, rework 1 (answers audit STOW-01.1). Full write-up: `docs/stow/stow.md`; numbers: `docs/stow/stow_check.json` (from `python docs/stow/stow_check.py`, ~5 min on Winder). All `simulated` on CAD geometry unless marked `assumed`; nothing measured, nothing validated.
+Branch `task/STOW-01`, 12 commits since the base (first submission 6, this rework 6, merges of origin/main included), 2026-12-01, rework 1 (answers audit STOW-01.1). Full write-up: `docs/stow/stow.md`; numbers: `docs/stow/stow_check.json` (from `python docs/stow/stow_check.py`, ~5 min on Winder). All `simulated` on CAD geometry unless marked `assumed`; nothing measured, nothing validated.
 
 ## Result
 Audit STOW-01.1, answered:
@@ -36,7 +36,7 @@ New in this rework: `px2_twin/sims/stow_kinematics/stops.py`, `test_stow_checks_
 | 5 | return stroke: whether simulated; assumption; what could differ | PASS | §7: nothing simulates it; reversed path `assumed`; play with caps (check 2 −0.245/+0.238, tilt −0.07/+1.27°), string tension, gravity, the catch |
 | 6 | smallest clearance, where, which string, both presets; < 0.5 with alternatives | PASS | §5 and §1 report-only row: 0.864 (Preload) / 0.754 (Load z) at the catch, hook lower tip; Load string drawn ≥ 83.5 mm; nothing under 0.5 mm but the intended seat contact |
 | 7 | outputs bit-identical on shipped presets; no check/threshold/test edited | PASS | `git diff origin/main --name-only` outside `ops/`: only new files under `px2_twin/sims/stow_kinematics/` and `docs/stow/` (none imported by `sim.py`); hash table below on all 7 presets |
-| 8 | tests where the sim has one file; each new test fails under a named mutation; pytest green | PASS | 27 new tests (17 + 10); mutation table below; `python -m pytest -q`: SUITE |
+| 8 | tests where the sim has one file; each new test fails under a named mutation; pytest green | PASS | 27 new tests (17 + 10); mutation table below; `python -m pytest -q` on the merged tree: 467 passed, 0 failed (exit 0, 32 min 24 s on Winder; the stow package alone: 28 passed) |
 | 9 | provenance; requests to CORE (CORE-18) and VIS-03 | PASS | first submission: CORE-1796127966, VIS-1796127975, CAD-1796127984; rework: CORE-1796138806, VIS-1796138816, CAD-1796138811 |
 | 10 | SUP 14:15: window kept; report-only row next to it; window-edge on every preset said plainly | PASS | `stow.md` §1 (row and 7-preset table), `stow_check.json` `report_only_geometric_min`; `test_windowed_minimum_is_window_edge_value`, `test_report_only_geometric_minimum_at_the_sim_catch` |
 
@@ -104,13 +104,14 @@ Pick: **D**, for the CAD lane and Gabriel (request CAD-1796138811). It clears th
 - The strength of the hook's upper jaw after trim D (jaw 1.6 mm deep at C x −3.6 before the trim).
 - The sim itself still has no stops and no play: adding them changes its outputs, which this task keeps bit-identical. The play study lives in `docs/stow/` and `stops.py`.
 - The `stow_zone_clear` term of `stow_top_height` has no test of its own: with `overshoot_zone_mm` 400 the zone covers the whole plate and the term differs from `stowed_top <= zmax` only for a vertex exactly on z 23.0. A mutation that drops it survives; listed, not tested.
-- M2, M3, M5..M7, M10, M11, M13 were not rerun on the unchanged `test_stow_independent.py` (first submission's results stand; the runner reruns them). Each rerun costs 2–3 min on Winder under load.
+- M1..M13 were not rerun against the unchanged `test_stow_independent.py` (first submission's results stand; the runner reruns them); in this rework M1, M4, M8..M13 were run against the new file only, A1..A7 against the whole stow package. Each run costs 1–3 min on Winder under load; `test_golden.py` was left out of the runs for that reason.
 - The y direction (both carriage plates and all four body plates are taken as identical; their caps are, per `asbuilt_2`).
 - The auditor's out-of-scope note on `midplate_slot_loops` (spline through the merged front slot) is for CAD; not opened.
 - `_curvature_min_radius` still returns None at ≥ 1440 steps (output only; listed for the next sim version).
 
 ## For the next lane
 - CAD (CAD-03 / CAD-15): relief ≥ 2.27 + 0.2 mm; trim D region C(−4.25 .. −3.41, 22.78 .. 23.88) of PlateSliderV3 (`stow_check.json` `stowed_height_alternatives_cad_arc.D_trim_rear_top_corner_margin_0.1`), with A..C as alternatives; the jaw needs a strength check.
-- CORE: a report-only `CheckStatus` (or a `report_only` flag) would let the geometric-minimum row live in the scorecard next to `stow_return_clearance`; CORE-32's arc-centre preset would put the sim's nominal pose on the rear cap.
+- CORE: a report-only `CheckStatus` (or a `report_only` flag) would let the geometric-minimum row live in the scorecard next to `stow_return_clearance`; with CORE-32's CAD arc centre the sim's arc end becomes the CAD saved pose, 0.002 mm past the rear-cap stop (−19.1777 against −19.1797): `test_sim_stowed_pose_within_cad_stops` checks only the shipped preset; a sim run on that preset should end at the first cap, not at the arc end.
+- CAD: the saved stow pose puts the rear slider 0.002 mm into its slot cap (arc sweep 104.0001° ends past the cap); an interference check at stow would show it.
 - VIS-03: `catch.unstow` = stow path reversed, `assumed`, starting from the pose the first cap stopped (rear cap with no play).
 - Next stow sim version: take the slot play and the caps as inputs (`stops.py` is the reference: `cad_caps()`, `stop_pose()`, `rear_stop_x()`, `front_stop_phi()`), report the stowed top over the play box, fix `_curvature_min_radius`.
