@@ -108,7 +108,10 @@ UD_RAW = {
     "B": ("vinyl ester", 30, "[0]5, 407 g/m2 UD fabric", [
         (328, 1.6, 2640), (256, 1.29, 38133), (332, 1.53, 2841), (372, 1.90, 415), (321, 1.6, 3008),
         (321, 1.4, 32640), (343, 2.12, 981), (229, 1.08, 16156), (237, 1.24, 206864), (229, 0.99, 671333),
-        (190, 0.90, 2310849), (188, 0.79, 7475243), (187, 0.84, 2720584), (343, 1.64, 6085)]),
+        (190, 0.90, 2310849), (188, 0.79, 7475243), (187, 0.84, 2720584), (343, 1.64, 6085),
+        # added after audit STR-05.3 finding 3: the three coupons with a recorded strain that were missing.
+        # 111B (0.1 Hz, 7 cycles); 129B and 133B are run-outs ("25R"), counted as failures like the others.
+        (387, 2.0, 7), (154, 0.76, 40000000), (152, 0.70, 37906456)]),
 }
 # modulus GPa of every coupon with one recorded, static tensile strain %, static compressive strength MPa
 UD_STATIC = {

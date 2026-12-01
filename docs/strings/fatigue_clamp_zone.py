@@ -7,8 +7,15 @@ reports, in the frame of the straight part of the lower left limb, which parts f
 Everything printed is nominal CAD geometry read from the display tessellation (not measured, not
 simulated). Mesh accuracy is that of the export (chordal error on curved faces, a few 0.01 mm).
 
-Frame: origin = the twin's clamp point B(-286.43, 72.74); s along the straight limb toward the tip;
-n normal to the limb in the xy plane; z = B z. The limb's faces are n = +t/2 and n = -t/2.
+Frame (audit STR-05.3, finding 2): taken from the limb's own flat faces, which the mesh slice gives as
+long straight segments. s along those faces toward the tip, s = 0 at the twin's clamp point
+B(-286.43, 72.74); n normal to the limb in the xy plane, n = 0 on the mid-plane between the two flat
+faces; z = B z. The limb's faces are n = +t/2 and n = -t/2. The distance of the twin clamp point from
+that mid-plane is printed as a check.
+
+The face of CylLimbRetainer toward the limb is a shallow crown (audit STR-05.3, finding 1). It is
+described by circle fits through the slice points. The display mesh has three facets across that
+face, so the crown radius is good to about +-20 mm; the blend radius has 13 points.
 """
 from __future__ import annotations
 
@@ -64,29 +71,42 @@ def main():
     mats = json.load(open(EXP / "mass_properties.json"))["components"]
 
     limb = load(comps, LIMB)
-    p = limb.reshape(-1, 3)
+    # frame from the flat faces: the long straight segments of the limb slice at the root end
+    sl = zslice(limb, Z_SLICE)
     d0 = np.array([math.cos(math.radians(15)), math.sin(math.radians(15))])
-    n0 = np.array([-d0[1], d0[0]])
-    r = p[:, :2] - CLAMP_B
-    face = p[(r @ d0 < 0.5) & (r @ n0 > 0)][:, :2]          # one face of the straight part
-    vt = np.linalg.svd(face - face.mean(0))[2]
-    d = vt[0] * np.sign(vt[0] @ d0)
+    long_ = [g for g in sl if np.linalg.norm(g[1] - g[0]) > 20 and (g.mean(0) - CLAMP_B) @ d0 < 0]
+    dirs = []
+    for g in long_:
+        v = (g[1] - g[0]) / np.linalg.norm(g[1] - g[0])
+        dirs.append(v * np.sign(v @ d0))
+    d = np.mean(dirs, 0)
+    d /= np.linalg.norm(d)
     nrm = np.array([-d[1], d[0]])
+    angs = [math.degrees(math.atan2(v[1], v[0])) for v in dirs]
+    nv = sorted(float((g.mean(0) - CLAMP_B) @ nrm) for g in long_)
+    n_mid, thick = (nv[0] + nv[-1]) / 2, nv[-1] - nv[0]
 
     def loc(v):
         q = np.asarray(v, dtype=float)
         sh = q.shape
         q = q.reshape(-1, sh[-1])
         rr = q[:, :2] - CLAMP_B
-        out = np.c_[rr @ d, rr @ nrm, q[:, 2]] if sh[-1] == 3 else np.c_[rr @ d, rr @ nrm]
+        out = np.c_[rr @ d, rr @ nrm - n_mid, q[:, 2]] if sh[-1] == 3 else np.c_[rr @ d, rr @ nrm - n_mid]
         return out.reshape(sh)
 
+    def circ(q):
+        A = np.c_[2 * q[:, 0], 2 * q[:, 1], np.ones(len(q))]
+        x = np.linalg.lstsq(A, (q ** 2).sum(1), rcond=None)[0]
+        r = math.sqrt(x[2] + x[0] ** 2 + x[1] ** 2)
+        return x[0], x[1], r, float(np.abs(np.hypot(q[:, 0] - x[0], q[:, 1] - x[1]) - r).max())
+
     L = loc(limb).reshape(-1, 3)
-    st = L[L[:, 0] < 0.5]
-    top, bot = st[:, 1].max(), st[:, 1].min()
+    top, bot = thick / 2, -thick / 2
     print("All values: nominal CAD geometry, Load pose, read from the export meshes. mm.")
-    print(f"Limb straight part: axis {math.degrees(math.atan2(d[1], d[0])):.2f} deg in B (twin: 15), s {st[:, 0].min():.2f} to {st[:, 0].max():.2f}, "
-          f"faces n = {bot:+.2f} and {top:+.2f} (thickness {top - bot:.2f}), z {L[:, 2].min():.2f} to {L[:, 2].max():.2f}")
+    print(f"Limb straight part, from its {len(long_)} flat-face segments in the slice: axis {math.degrees(math.atan2(d[1], d[0])):.3f} deg in B "
+          f"(segments {min(angs):.3f} to {max(angs):.3f}; twin: 15), thickness {thick:.3f}, faces n = {bot:+.3f} and {top:+.3f}, "
+          f"root end at s {L[:, 0].min():.2f}, z {L[:, 2].min():.2f} to {L[:, 2].max():.2f}")
+    print(f"  check: the twin clamp point B({CLAMP_B[0]}, {CLAMP_B[1]}) is {abs(n_mid):.3f} mm from the mid-plane of the flat faces")
     print(f"  CAD material of the limb: {mats[LIMB]['material']} (an assignment in the CAD, not an identification of the strips)")
     print("  The CAD limb is drawn curving from s = 0. Its mid-plane, n at given s:")
     for sq in (0.0, 10.0, 20.6, 30.0, 60.0):
@@ -120,9 +140,35 @@ def main():
             if not c.any():
                 print(f"      nearest to the limb {lab}: gap {g.min():+.2f} at s {w[int(np.argmin(g)), 0]:.2f} (no nominal contact)")
                 continue
-            land = c & (g < g.min() + 0.15)
-            print(f"      on the limb {lab}: nominal contact s {w[c, 0].min():.2f} to {w[c, 0].max():.2f}, deepest overlap {-g.min():.2f}, "
-                  f"land (within 0.15 of the deepest) s {w[land, 0].min():.2f} to {w[land, 0].max():.2f}")
+            print(f"      on the limb {lab}: nominal overlap with the straight limb s {w[c, 0].min():.2f} to {w[c, 0].max():.2f}, deepest {-g.min():.2f}")
+            on = np.abs(g) < 0.01
+            if on.sum() >= 2:
+                i0, i1 = np.where(on)[0][[0, -1]]
+                if g[i0:i1 + 1].min() > -0.01:              # a flat lying on the limb face, nothing deeper in between
+                    print(f"          flat lying on that face (within 0.01): s {w[i0, 0]:.2f} to {w[i1, 0]:.2f}")
+    print()
+    # the retainer face toward the limb: a crown with end blends
+    re_ = np.unique(slices["BottomCylLimbRetainer-1"].reshape(-1, 2).round(4), axis=0)
+    apex_n = re_[:, 1].max()
+    f = re_[re_[:, 1] > apex_n - 0.6]
+    f = f[np.argsort(f[:, 0])]
+    step = np.diff(f[:, 0])
+    big = np.where(step > 0.5)[0]                       # the long facets are the crown, the short ones the blends
+    crown = f[big[0]:big[-1] + 2]
+    rear, front = f[:big[0] + 1], f[big[-1] + 1:]
+    cx, cy, r_all, e_all = circ(crown)
+    cx2, cy2, r_alt, e_alt = circ(crown[::2])
+    print(f"CylLimbRetainer face toward the limb (slice z = {Z_SLICE}): a convex crown, not a flat.")
+    print(f"  crown: s {crown[0, 0]:.2f} to {crown[-1, 0]:.2f}, {len(crown)} slice points on {len(big)} facets; apex n = {apex_n:+.3f} at s {cx2:.2f}; "
+          f"sag {apex_n - crown[[0, -1], 1].mean():.2f} over +-{(crown[-1, 0] - crown[0, 0]) / 2:.1f}")
+    print(f"  circle fits: every other point R {r_alt:.0f} (residual {e_alt:.3f}), all points R {r_all:.0f} (residual {e_all:.3f}). "
+          f"Three facets only: read as about R 100, +-20.")
+    print(f"  tangent of the crown where the blend starts: {math.degrees(math.asin((crown[-1, 0] - cx2) / r_alt)):.1f} deg")
+    for nm, bl in (("rear", rear), ("front", front)):
+        _, _, rb, eb = circ(bl)
+        print(f"  {nm} blend: {len(bl)} points, s {bl[:, 0].min():.2f} to {bl[:, 0].max():.2f}, R {rb:.2f} (residual {eb:.3f})")
+    apex_fit = cy2 + r_alt
+    print(f"  overlap of the apex with the straight limb's -n face: {apex_n - bot:.2f} (highest slice point) to {apex_fit - bot:.2f} (apex of the fitted circle)")
     print()
     cu = slices["LimbCushion-2"].reshape(-1, 2)
     sc = loc(load(comps, "A. Riser-1/M3x6-2")).reshape(-1, 3)
@@ -131,11 +177,11 @@ def main():
     inhole = cu[(cu[:, 0] > sc[:, 0].min() + 0.3) & (cu[:, 0] < sc[:, 0].max() - 0.3) & (cu[:, 1] < sc[:, 1].min() - 0.05)]
     print("  cushion material between that screw and the limb in this slice: "
           + ("none (the hole is open to the limb face)" if len(inhole) == 0 else "present"))
-    re_ = slices["BottomCylLimbRetainer-1"].reshape(-1, 2)
-    flat = re_[(re_[:, 1] > bot - 0.2)]
     cf = cu[cu[:, 1] < top + 0.1]
-    print(f"Nominal squeeze: retainer flat at n = {flat[:, 1].max():+.2f}, cushion face at n = {cf[:, 1].min():+.2f}: "
-          f"opening {cf[:, 1].min() - flat[:, 1].max():.2f} mm for a {top - bot:.2f} mm limb.")
+    opening = cf[:, 1].min() - apex_n
+    op2 = cf[:, 1].min() - apex_fit
+    print(f"Nominal squeeze: retainer crown apex at n = {apex_fit:+.3f} (fitted circle) to {apex_n:+.3f} (highest slice point), cushion face at n = {cf[:, 1].min():+.3f}: "
+          f"opening {op2:.2f} to {opening:.2f} mm for a {thick:.2f} mm limb, squeeze {thick - opening:.2f} to {thick - op2:.2f} mm.")
 
     if "--png" in sys.argv:
         import matplotlib

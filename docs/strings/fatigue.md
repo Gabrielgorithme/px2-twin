@@ -1,16 +1,16 @@
 # PX2 limb fatigue: how far past 1.0 % strain is defensible for 10⁵ cycles
 
-STR-05, reworked 2026-12-01 after audits STR-05.1 and STR-05.2. All material numbers are **assumed (literature)**. The twin's strain demand and moment profile are **simulated**. The root-clamp geometry is **nominal CAD geometry** read from the export pack. Nothing here has been measured on PX2 strips.
+STR-05, reworked 2026-12-01 after audits STR-05.1, STR-05.2 and STR-05.3. All material numbers are **assumed (literature)**. The twin's strain demand and moment profile are **simulated**. The root-clamp geometry is **nominal CAD geometry** read from the export pack. Nothing here has been measured on PX2 strips.
 
 Reproduce every number:
 - `python docs/strings/fatigue_calc.py --twin` (literature tables, limit, twin demand)
 - `python docs/strings/fatigue_clamp_zone.py` (what the CAD has at the limb root)
 
-Earlier versions: `docs/strings/_archive/fatigue_v1_2026-11-30.md`, `fatigue_v2_2026-12-01.md`.
+Earlier versions: `docs/strings/_archive/fatigue_v1_2026-11-30.md`, `fatigue_v2_2026-12-01.md`, `fatigue_v3_2026-12-01.md` (with the figure and script of that version).
 
 ## Answer
 
-**No strain above 1.0 % is defensible for 10⁵ cycles, and 1.0 % itself is not.** The limit below is a gauge-section value. At the limb root the compression face bears on a 6061 flat with a small corner radius at the peak-strain section, and no source quantifies what that costs. Until a coupon is tested in the real root stack, every number here is an **upper bound** at the root.
+**No strain above 1.0 % is defensible for 10⁵ cycles, and 1.0 % itself is not.** The limit below is a gauge-section value. At the limb root the compression face bears on the 6061 retainer (a shallow crown of about R 100 mm with R 1 mm end blends) next to the peak-strain section, and no source quantifies what that costs. Until a coupon is tested in the real root stack, every number here is an **upper bound** at the root.
 
 | Quantity | Value | Provenance |
 |---|---|---|
@@ -69,28 +69,30 @@ The previous version called the root "a bare aluminium edge" without reading the
 
 ![limb root, CAD slice](fatigue_clamp_zone.png)
 
-Frame: s along the straight limb from the twin's clamp point toward the tip, n normal to the limb. The CAD limb is straight from s = −58.0 to 0 and drawn curving toward −n from s = 0. So the −n face is the concave, **compression** face and the +n face is the **tension** face.
+Frame: taken from the limb's flat faces in the slice (audit 3, finding 2). s along the straight limb from the twin's clamp point toward the tip, n normal to the limb, n = 0 on the mid-plane. The CAD limb is straight from s = −58.0 to 0 and drawn curving toward −n from s = 0. So the −n face is the concave, **compression** face and the +n face is the **tension** face.
 
 | Part | CAD material | Where it meets the limb (nominal) |
 |---|---|---|
-| RearLimbHolder | 6061-T6 | A pocket around the root end. Its flat lies on the **tension** face from s ≈ −57 to −40, then a relief curves away from the limb (1 mm clear at s = −33; part ends at s = −28). |
-| LimbCushion | TPU 95A | On the **tension** face, contact s 6.2 to 17.6 (land 7.4 to 16.5), 15 mm wide on the 25 mm CAD limb. Nominal overlap with the limb 0.48 mm. Held by an M3x6 steel screw in a hole that is open toward the limb. |
-| M3x6 screw | alloy steel | Inside the cushion, s 9.2 to 14.7, z over 5.5 mm of the width. Its nearest point is **0.52 mm from the limb's tension face**, with no cushion material in between. |
+| RearLimbHolder | 6061-T6 | A pocket around the root end. Its flat lies on the **tension** face from s −56.3 to about −43, then a relief curves away from the limb (1 mm clear at s = −33; part ends at s = −28). |
+| LimbCushion | TPU 95A | On the **tension** face, contact s 6.2 to 17.6, 15 mm wide on the 25 mm CAD limb. Nominal overlap with the limb 0.50 mm. Held by an M3x6 steel screw in a hole that is open toward the limb. |
+| M3x6 screw | alloy steel | Inside the cushion, s 9.2 to 14.7, z over 5.5 mm of the width. Its nearest point is **0.50 mm from the limb's tension face**, with no cushion material in between. |
 | FrontLimbHolder | 6061-T6 | Backs the cushion (n 8.5 to 12.5). Does not touch the limb. |
-| Top/BottomCylLimbRetainer | 6061-T6 | A flat on the **compression** face, contact s 10.0 to 20.7 (land 10.6 to 20.2), corner radii about 0.4 mm at both ends, 22.5 mm wide. Nominal overlap with the limb 0.4 to 0.5 mm. |
+| Top/BottomCylLimbRetainer | 6061-T6 | On the **compression** face, nominal contact s 10.1 to 20.6, 22.5 mm wide. The face toward the limb is **not flat: a cylindrical crown of about R 100 mm** (circle fits 85 to 105 mm), s 10.7 to 20.0, apex at s 15.3, convex by 0.10 mm over ±4.6 mm, with end blends of about R 1.0 mm (front blend s 20.0 to 20.8). Nominal overlap of the apex with the straight limb 0.34 to 0.35 mm. The retainer is fixed (M5x50 through it, two M3x16 through its flange). |
 
-- Opening between the retainer flat and the cushion face: 4.14 mm, for a limb meshed 5.10 mm thick. The nominal squeeze of about 1 mm has to go into the TPU.
-- The straight-part axis of the CAD limb is 14.90° in B (twin: 15°).
+- Opening between the retainer's crown apex and the cushion face: 4.15 mm (4.15 to 4.16), for a limb 5.000 mm thick. The nominal squeeze of 0.85 mm (0.84 to 0.85) has to go into the TPU.
+- The straight part of the CAD limb is 5.000 mm thick with its axis at 15.000° in B, and its mid-plane passes through the twin's clamp point to 0.002 mm. CAD and twin agree here. (The previous version reported 14.90° and 5.10 mm; both came from a badly fitted frame and are withdrawn.)
+- Tessellation caveat: these are readings of the export's display mesh. The retainer face has three facets across it, so the crown radius is good to perhaps ±20 mm; that the face is convex by 0.10 mm is not in doubt. The blend radii rest on 14 to 15 slice points each. CAD-09 reads the true dimensions.
 - The CAD assigns the limb "GFRP UD glass-epoxy (bow limb)". That is a material assignment, not an identification of the strips.
 - The CAD limb is 25 mm wide; the target build uses 20 mm.
 
 What this means for the limb (my reading; the statics are a hand estimate, **assumed**):
 
-- Under draw the limb bends toward −n. The support on the concave side nearest the tip is the retainer flat, and the limb rocks onto its front corner at s ≈ 20.7. The root couple is closed by the RearLimbHolder flat at the root end. **The physical peak-moment section is at the retainer, s ≈ 10 to 21 mm ahead of the twin's clamp point, and the part touching the limb there is 6061 on the compression face.** The TPU is on the tension face.
-- Root reactions: peak moment over the distance between the two supports. With an arm of 60 to 78 mm, 343 to 446 N per limb on each support at E 35 GPa (scales with E). Carried on the front corner of the retainer over 20 to 22.5 mm of width, that is a line load of 15 to 22 N/mm.
-- Fix #16 ("2-3 mm edge radius or crowned face; TPU overhanging 1-2 mm") describes the cushion. The cushion is on the other face. The metal contact that matters for the draw load is the retainer flat and its 0.4 mm corners.
-- After release the load reverses for part of each ringing cycle and the tension face is pushed into the cushion. The steel screw is 0.52 mm behind the cushion face, in an open hole, at the peak-strain section. With the nominal 0.48 mm overlap and TPU creep (fix #17) the margin between that screw and the tension face is not established.
-- The twin's rigid clamp at s = 0 is not what the CAD has. Two effects, of opposite sign: the free span starts about 20.7 mm later (161 mm against 182), and the limb between the two supports bends as well, which rotates the root by M·a/(3·E·I) = 4.2 to 5.5° at full draw and is equivalent to an extra cantilever length of a/3 = 20 to 26 mm. On this estimate the stiffness is about right and the strain peak sits 10 to 21 mm further out than modelled. This needs a two-support root in `draw_force`; filed as a request, not done here.
+- Under draw the limb bends toward −n. The support on the concave side nearest the tip is the retainer's crowned face. The root couple is closed by the RearLimbHolder flat at the root end. **The physical peak-moment section is at the retainer, s ≈ 10 to 21 mm ahead of the twin's clamp point, and the part touching the limb there is 6061 on the compression face.** The TPU is on the tension face.
+- **Where on the retainer face the limb bears is not determined here; STR-10 computes it against root rotation.** What the geometry says: the crown's tangent reaches only 2.6° where the R 1 blend starts. The hand estimate of the root rotation (below) is 0.6 to 0.7° at brace and 4.2 to 5.5° at full draw. On that estimate the contact starts on the crown and may run onto the front blend (s 20.0 to 20.8) before full draw. That is possible, not established.
+- Root reactions: peak moment over the distance between the two supports. With an arm of 60 to 78 mm, 343 to 446 N per limb on each support at E 35 GPa (scales with E). Over 20 to 22.5 mm of width that is 15 to 22 N per mm of width, wherever the contact sits. Whether it is carried on the R 100 crown or on the R 1 blend is the undetermined point above.
+- Fix #16 reads "Fretting at limb clamp edges: 2-3 mm edge radius or crowned face; TPU overhanging 1-2 mm; optional sacrificial layer". Its TPU clause concerns the cushion, which is on the tension face. Its first clause is already partly in the CAD: the retainer has a crowned face, and R 1 end blends where the fix asks for 2 to 3 mm. Whether the R 1 blend and the R 100 crown are enough is the open question.
+- After release the load reverses for part of each ringing cycle and the tension face is pushed into the cushion. The steel screw is 0.50 mm from the limb's tension face, in an open hole, at the peak-strain section. With the nominal 0.50 mm overlap of the cushion and TPU creep (fix #17) the margin between that screw and the tension face is not established.
+- The twin's rigid clamp at s = 0 is not what the CAD has. Two effects, of opposite sign: the free span starts where the limb leaves the retainer, up to about 21 mm later (161 mm against 182 if that is at the front blend), and the limb between the two supports bends as well, which rotates the root by M·a/(3·E·I) = 4.2 to 5.5° at full draw and is equivalent to an extra cantilever length of a/3 = 20 to 26 mm. On this estimate the stiffness is about right and the strain peak sits 10 to 21 mm further out than modelled. This needs a two-support root in `draw_force`; filed as a request, not done here.
 
 What the literature says about a metal contact on load-carrying fibres:
 
@@ -105,9 +107,9 @@ No source found gives a knock-down for a metal support on unidirectional glass i
 
 - The limits in this document are gauge-section values. At the root they are an upper bound.
 - The root support is the open unknown that governs the limb's life. It is closed by a design change plus a test, not by reading.
-- A crowned support face keeps the limb off a corner only if its radius is below the limb's own radius of curvature at the root, t/(2ε) = 250 mm at 1.0 %. A larger corner radius alone removes the knife edge but leaves the peak-strain section on the contact. A compliant liner on the retainer flat does both jobs partly. This is my inference, labelled assumed.
+- A crowned support face keeps the limb off its end blend only if two things hold: its radius is below the limb's own radius of curvature at the root, t/(2ε) = 250 mm at 1.0 %, and the crown is long enough to span the root rotation from brace to full draw. The retainer as drawn (about R 100) meets the first. Whether it meets the second is not determined here; STR-10 computes the contact position against root rotation. Audit STR-05.3 puts the need at roughly R ≤ 60 mm on the 10.9 mm long face for a rotation of 5° (the auditor's estimate, assumed). A larger end blend alone softens the edge but leaves the peak-strain section on the contact. A compliant liner on the retainer face does both jobs partly. This is my inference, labelled assumed.
 
-Requests filed: CAD (the contact that governs is the retainer flat on the compression face; the screw clearance; corrected wording of the earlier request), CORE (updated numbers), STR (root support model in `draw_force`).
+Requests filed: CAD (the contact that governs is the retainer's crowned face on the compression face; the screw clearance; a corrected request after audit 3 that withdraws the 14.90° and 5.10 mm items), CORE (updated numbers), STR (root support model in `draw_force`).
 
 ## Strain-life data, axial coupons
 
@@ -136,7 +138,7 @@ Raw coupon rows, R = 0.1, read from the page images. Each entry is one stress le
 | EEB | 1.42 %: 425 (2; 358 to 504) · 1.21 %: 1.05·10⁴ (3; 8 392 to 12 141) · 0.81 %: 4.11·10⁵ (2; 365 195 to 462 172) |
 | EEC | 1.42 %: 149 (3; 86 to 257) · 1.06 %: 3.39·10³ (3; 2 474 to 5 070) · 0.77 %: 1.86·10⁵ (3; 141 150 to 285 157) · 0.68 %: 1.29·10⁶ (1) |
 
-Scatter: within one stress level the longest life is 1.1 to 3.4 times the shortest, except one EE level (0.66 %) where it is 12.7. The unidirectional laminates below scatter by a factor 3.4 on life at one standard deviation. **The factor 10 on life therefore does not cover the scatter with room**: it is about two standard deviations of the unidirectional data and less than the spread of the worst EE level. The samples are too small for 95/95 statistics.
+Scatter: within one stress level the longest life is 1.1 to 3.4 times the shortest, except one EE level (0.66 %) where it is 12.7. The unidirectional laminates below scatter by a factor 3.3 to 4.7 on life at one standard deviation (3.4 for L). **The factor 10 on life therefore does not cover the scatter with room**: it is about one and a half to two standard deviations of the unidirectional data and less than the spread of the worst EE level. The samples are too small for 95/95 statistics.
 
 Strain at 10⁵ and 10⁶ cycles is interpolated on straight lines in (log N, strain) between the level means. The published fit constants (p.116, S/S₀ = 1 − b log N; no EE row) are shown next to it. Seven of the eight fit estimates overstate the life of the coupons at 1.0 %, by a factor of 1.2 to 13.
 
@@ -155,8 +157,9 @@ Same report, pdf pp.151–153 (appendix pp.17–20). Industry laminates, hand la
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | L | polyester | 50 | [0]₃, A260 woven warp UD | 35.8 (29.0 to 43.3) | 2.20 | **1.02** (0.91 to 1.24) | 12 | 0.83 | 0.63 (extrapolated 0.35 decade) | 1.5·10⁴ | 1.5·10³ | ×3.4 |
 | A | polyester | 30 | [0]₅, 407 g/m² UD | 22.9 | 2.56 | 1.37 | 11 | 1.09 | 0.86 | 2.5·10⁵ | 3.2·10⁴ | ×3.3 |
-| B | vinyl ester | 30 | [0]₅, 407 g/m² UD | 21.0 | 2.68 | 1.37 | 14 | 1.21 | 0.90 | 4.7·10⁵ | 1.1·10⁵ | ×3.5 |
+| B | vinyl ester | 30 | [0]₅, 407 g/m² UD | 21.0 | 2.68 | 1.37 | 17 | 1.24 | 0.98 | 8.5·10⁵ | 1.4·10⁵ | ×4.7 |
 
+- B now holds all 17 coupons with a recorded strain. The previous version had 14: 111B (387 MPa, 2 %, 7 cycles) and the run-outs 129B (154 MPa, 0.76 %, 4.0·10⁷) and 133B (152 MPa, 0.70 %, 3.79·10⁷) were missing (audit 3, finding 3). B is not in the headline; the 11-row sensitivity median stays 0.79 %.
 - L is the only unidirectional material in the report at PX2's assumed modulus and fibre content. It is in the headline. A and B (V_f 30 %, 21 to 23 GPa) are far below PX2's modulus range and are shown for context and in the sensitivity row only.
 - L's static compressive strain is about 1.0 %, the same as PX2's demand on the compression face. The source attributes it to the woven A-series fabric (the strands are woven over a bead). A pultruded strip has straight rovings, so this is not expected to carry over, but it is the reason the static bend test in the plan below comes before any fatigue test.
 
@@ -173,7 +176,7 @@ EE (31.4 GPa) and L (35.8 GPa) sit in PX2's modulus range; they give 0.49 and 0.
 
 ### Trends from [S97] pp.29–31
 - Fibre-dominated "best" behaviour is b ≈ 0.10; matrix-dominated "worst" is b ≈ 0.14. The source gives b = 0.11 for A and 0.135 for L.
-- Stranded-fabric laminates drift from best to worst as V_f rises past about 42 to 44 %; the million-cycle strain falls from 1.0–1.2 % to 0.6–0.7 %. L (V_f 50 %, 0.63 %) and A, B (V_f 30 %, 0.86 to 0.90 %) follow that trend.
+- Stranded-fabric laminates drift from best to worst as V_f rises past about 42 to 44 %; the million-cycle strain falls from 1.0–1.2 % to 0.6–0.7 %. L (V_f 50 %, 0.63 %) and A, B (V_f 30 %, 0.86 to 0.98 %) follow that trend.
 - Prepreg with uniformly dispersed fibres keeps b ≈ 0.10 at 50 to 60 % V_f.
 - Whether a pure roving strip behaves like the aligned-strand rows or like L is not shown by any source obtained.
 
@@ -229,7 +232,7 @@ Axial compression coupons, R = 10 [S97] raw rows. Strain is stress over mean mod
 | Point | Value | Effect on the limit |
 |---|---|---|
 | Stress ratio | R = 0.135 / 1.000 = 0.135 (simulated) | Matches the R = 0.1 data. |
-| Location of the peak | The root; 25 % of the free length above 0.90 of the peak (simulated). In the CAD the support there is a 6061 flat on the compression face. | Literature limits are gauge-section values. Upper bound at the root. |
+| Location of the peak | The root; 25 % of the free length above 0.90 of the peak (simulated). In the CAD the support there is the crowned face of the 6061 retainer on the compression face. | Literature limits are gauge-section values. Upper bound at the root. |
 | Bending against axial data | The twin's strain is the bending surface strain M·c/(E·I) | No credit and no proven conservatism. Bending data set the lower end of the range. |
 | Axial load | −615 N per cam at the root, 0.0096 % | Negligible. Independent of E. |
 | Edges | Strips ripped from 25 to 20 mm: one sawn edge. [L99] saw cracks start at the cut edge of the tension face. | The MSU and NIST coupons are also saw-cut, so the data include a cut edge. Sand the ripped edge and break its corners. |
@@ -242,8 +245,8 @@ Axial compression coupons, R = 10 [S97] raw rows. Strain is stress over mean mod
 
 1. **Look at the architecture, then the resin.** Burn off an offcut (600 °C, or a torch outdoors): the glass that remains shows whether there are mat, veil or off-axis layers or only straight rovings, and weighing before and after gives the fibre content. Then the supplier datasheet or a solvent rub for the resin. Neither result decides the limit alone; together they say whether condition (a) is open at all.
 2. **Static bend to failure, three offcuts.** Three-point bend over a 100 mm span, record the deflection at the first crack or kink and which face failed. ε_f = 6·t·δ/L². Below 2 % on the compression face: reject or derate.
-3. **Fatigue jig: the real root stack, not a plain clamp and not a three-point bend.** Hold the strip as the CAD does: RearLimbHolder flat on one face at the root end, the 6061 retainer flat with its as-drawn corners on the other face 60 to 78 mm further out, the TPU 95A cushion with its M3 screw opposite the retainer, squeezed to the 4.14 mm opening. Drive the tip at constant deflection so that the retainer face is the compression face. Small-deflection estimate ε = 3·t·δ/(2·L²) with L measured from the retainer's front corner: with t = 5 mm and L = 120 mm, δ = 15.4 / 19.2 / 23.0 mm for 0.8 / 1.0 / 1.2 %. At these deflections the linear formula is a few per cent off and the root rotates; set the deflection with a strain gauge or by measuring the curvature just beyond the retainer (radius 250 mm at 1.0 %).
-4. **Two root variants side by side:** the stack as drawn, and a modified retainer (crowned below R 250 mm or lined with a compliant layer on the flat, larger corner radius). The difference is the knock-down that no source provides.
+3. **Fatigue jig: the real root stack, not a plain clamp and not a three-point bend.** Hold the strip as the CAD does: RearLimbHolder flat on one face at the root end, the 6061 retainer with its as-drawn face (crown of about R 100 mm, R 1 end blends) on the other face 60 to 78 mm further out, the TPU 95A cushion with its M3 screw opposite the retainer, squeezed to the 4.15 mm opening (0.85 mm on a 5.00 mm strip). Drive the tip at constant deflection so that the retainer face is the compression face. Small-deflection estimate ε = 3·t·δ/(2·L²) with L measured from the front end of the retainer face (s ≈ 20.6): with t = 5 mm and L = 120 mm, δ = 15.4 / 19.2 / 23.0 mm for 0.8 / 1.0 / 1.2 %. At these deflections the linear formula is a few per cent off and the root rotates; set the deflection with a strain gauge or by measuring the curvature just beyond the retainer (radius 250 mm at 1.0 %).
+4. **Two root variants side by side:** the stack as drawn (retainer crown about R 100 mm, R 1 end blends), and a modified retainer on which the limb cannot reach an end blend: a crown tight and long enough to span the whole root rotation from brace to full draw with margin (radius and length from STR-08, using the rotation STR-10 computes), or the as-drawn retainer with a compliant liner on its face. "Crowned below R 250 mm" is not a modification: the part as drawn already is. The difference between the two variants is the knock-down that no source provides.
 5. **Plan:** three strips per variant at 1.0 %, then 0.8 % or 1.2 % depending on the result. A crank at 2 Hz gives 10⁵ cycles in 14 h.
 6. **Record:** cycles to visible whitening or cracking at the retainer line on either face, the stiffness drop, the cushion thickness before and after (fix #17), and any witness mark of the screw on the tension face. A limb is finished when its draw weight has fallen, long before it separates.
 
