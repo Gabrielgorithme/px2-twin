@@ -1,6 +1,6 @@
 {
  "task": "CAD-03",
- "state": "audited",
+ "state": "rework",
  "audits": 2,
  "attempts": 0,
  "history": [
@@ -73,12 +73,19 @@
    "to": "audited",
    "by": "AUD-M",
    "note": "audit #2 pass"
+  },
+  {
+   "t": "2026-12-01T21:17:24+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "tests fail on main after merge:\ntest suite timed out"
   }
  ],
  "branch": "task/CAD-03",
- "by": "AUD-M",
- "time": "2026-12-01T20:28:34+01:00",
- "note": "audit #2 pass",
+ "by": "SUP",
+ "time": "2026-12-01T21:17:24+01:00",
+ "note": "tests fail on main after merge:\ntest suite timed out",
  "commit": "0a17a8ce4e43d3443ce104459bd1da36e151c40c",
  "auditor": "AUD-M"
 }

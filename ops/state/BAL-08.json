@@ -1,7 +1,7 @@
 {
  "task": "BAL-08",
- "state": "auditing",
- "audits": 2,
+ "state": "parked",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -80,12 +80,19 @@
    "to": "auditing",
    "by": "AUD-W",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T21:08:15+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-W",
+   "note": "failed audit 3 times; see ops/audits/BAL-08.*.md"
   }
  ],
  "branch": "task/BAL-08",
  "by": "AUD-W",
- "time": "2026-12-01T20:24:21+01:00",
- "note": "",
+ "time": "2026-12-01T21:08:15+01:00",
+ "note": "failed audit 3 times; see ops/audits/BAL-08.*.md",
  "commit": "b8d3d6379f02685fee7e4111c832e16fac8a6b73",
  "auditor": "AUD-W"
 }

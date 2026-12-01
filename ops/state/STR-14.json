@@ -1,6 +1,6 @@
 {
  "task": "STR-14",
- "state": "rework",
+ "state": "doing",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -94,12 +94,19 @@
    "to": "rework",
    "by": "SUP",
    "note": "One unpark after audit STR-14.3. Same approach, narrow fix: H2 (Cut-Revolve1, R6.45) is the post of the PRIMARY string's end eye per CAD-02's string read; keep it and route the cable clear, or move the primary post to a stated, supported point and re-solve the primary path. See the SUP 20:20 line on"
+  },
+  {
+   "t": "2026-12-01T21:16:54+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
   }
  ],
  "branch": "task/STR-14",
- "by": "SUP",
- "time": "2026-12-01T20:19:59+01:00",
- "note": "One unpark after audit STR-14.3. Same approach, narrow fix: H2 (Cut-Revolve1, R6.45) is the post of the PRIMARY string's end eye per CAD-02's string read; keep it and route the cable clear, or move the primary post to a stated, supported point and re-solve the primary path. See the SUP 20:20 line on the board. Request CAD-1796146663 closed: answered from CAD-02's snapshot.",
+ "by": "STR",
+ "time": "2026-12-01T21:16:54+01:00",
+ "note": "",
  "commit": "bc2acb55837d6cedaa6280e9e8810b47d4818e51",
  "auditor": "AUD-W2"
 }
