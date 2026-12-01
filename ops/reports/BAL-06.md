@@ -1,5 +1,5 @@
 # BAL-06 Launch efficiency: what the 65 % assumption rests on
-Branch `task/BAL-06`, one work commit plus this report, 2026-12-01. Documents only.
+Branch `task/BAL-06`, 2 commits, 2026-12-01. Documents only.
 
 ## Result
 
@@ -58,4 +58,4 @@ The 50–60 % low bound was weighed. 0.50 would include the worst SCA row (UHMW 
 - Calibration plan (document §7): a measured draw-force curve plus chronograph shots with two bolt masses separate mass-scaled losses from fixed losses and check BAL-01's referred mass.
 - SUP: the two NORTH_STAR §3 discrepancies above.
 
-pytest: (filled below at submit)
+pytest: `python -m pytest -q` on c360782 (full suite, run once, alone, on WINDER): no failure or error, only the fastapi testclient deprecation warning; the quiet output prints no summary count. It took over 10 minutes. The task notes allow it, but it is slow.
