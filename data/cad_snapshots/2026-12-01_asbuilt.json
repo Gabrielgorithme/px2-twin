@@ -9066,7 +9066,7 @@
         50.1946
        ],
        "HANDOFF_3.1_value": 165.02,
-       "provenance": "handoff model run 2026-12-01 (tools/read_handoff_secondary_cad02.py), not a CAD read; it uses arcs with rounded centres",
+       "provenance": "simulated: output of the handoff draw-force model, run 2026-12-01 (tools/read_handoff_secondary_cad02.py), not a CAD read; the model uses arcs with rounded centres",
        "span_vs_CAD_line": 0.0256,
        "wrap_vs_CAD_splines": -0.0222
       },

@@ -7,7 +7,7 @@ s = arc length along that pitch curve from the tangent point to its fixed end.
 
 Run on the MSI (needs the OneDrive handoff folder), from the clone root:
     python -I data/cad_exports/tools/read_handoff_secondary_cad02.py
-Output: data/cad_exports/2026-12-01_CAD-02_raw/handoff_secondary_model.json  (provenance: handoff model, simulated geometry; not a CAD read)
+Output: data/cad_exports/2026-12-01_CAD-02_raw/handoff_secondary_model.json  (provenance: simulated, the handoff model output; not a CAD read)
 """
 import json
 import sys as _sys
@@ -25,7 +25,7 @@ s = secondary(LOAD["A"], LOAD["phi"])
 fixed = to_world(P2, LOAD["A"], LOAD["phi"])[0]
 out = {
     "source": "Handoff_2026-11-29/code/draw_force/strings.py secondary(LOAD['A'], LOAD['phi']) with geom.py constants, run 2026-12-01 on the MSI",
-    "provenance": "handoff model (arcs with rounded centres), not a CAD read",
+    "provenance": "simulated: output of the handoff draw-force model (arcs with rounded centres), not a CAD read",
     "definition": "L = span + s: span = straight from the post centre POST to the tangent point on the secondary pitch curve; s = arc length along the pitch curve from the tangent point to its fixed end",
     "frame_note": "points as the handoff code returns them (its world frame for the Load configuration)",
     "L": round(float(s["L"]), 4),

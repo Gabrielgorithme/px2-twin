@@ -1094,7 +1094,7 @@ strings = {
                     "segments": _sec_chain,
                     "convention_source": "Handoff_2026-11-29/code/draw_force/strings.py, secondary(): L = span + s, the span from POST to the tangent point on the secondary pitch curve and s along that curve to its fixed end",
                     "handoff_model": {"L": HO_SEC["L"], "span": HO_SEC["span"], "wrap": HO_SEC["wrap"], "tangent_point": HO_SEC["tangent_point"], "fixed_point": HO_SEC["fixed_point"],
-                                      "HANDOFF_3.1_value": 165.02, "provenance": "handoff model run 2026-12-01 (tools/read_handoff_secondary_cad02.py), not a CAD read; it uses arcs with rounded centres",
+                                      "HANDOFF_3.1_value": 165.02, "provenance": "simulated: output of the handoff draw-force model, run 2026-12-01 (tools/read_handoff_secondary_cad02.py), not a CAD read; the model uses arcs with rounded centres",
                                       "span_vs_CAD_line": round(HO_SEC["span"] - _cline["length"], 4), "wrap_vs_CAD_splines": round(HO_SEC["wrap"] - (_sec_ho_sum - _cline["length"]), 4)},
                     "difference_CAD_minus_handoff_model_mm": round(_sec_ho_sum - HO_SEC["L"], 4),
                     "unchanged_since_2026-11-29": "every line, arc and spline length of the secondary read on 2026-11-29 is unchanged today (largest plan deviation %.4f mm)" % _sec_dev,
