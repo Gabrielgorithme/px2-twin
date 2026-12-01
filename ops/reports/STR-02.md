@@ -1,5 +1,5 @@
 # STR-02 Design-space map: string lengths, cable anchors, limb section
-Branch `task/STR-02`, second submission (rework after audit STR-02.1), 2026-12-01, WINDER. Commits by px2-winder only. The first report is in `ops/reports/_archive/STR-02.submission1.md`.
+Branch `task/STR-02`, 13 commits (7 in the rework), second submission (rework after audit STR-02.1), 2026-12-01, WINDER. Commits by px2-winder only. The first report is in `ops/reports/_archive/STR-02.submission1.md`.
 
 All numbers are `simulated` unless marked; E 35 GPa and the `scaled_25mm` section are `assumed`.
 
@@ -55,7 +55,7 @@ What limits it (map.md §1): the material bound (η ≤ 0.68 sampled → 39.8 J 
 | slack (negative brace tension) and cam-rotation-limited combinations excluded and shown | PASS | 859 slack, 359 over 120°, 1 118 without a cable tangent, 132 unsolved, 104 discarded; of the 3 489 `ok` rows, 118 with the post inside the cam and 733 braced forward of the catch. All in the CSV with status and `reject_1.0_w30`; figures 1 to 3 | `python -m px2_twin.sims.string_opt.map_report --details audit_out/str02/details.json`; `map_tables.md` → Counts |
 | the best fill factor reachable with cams frozen is stated, with what limits it | PASS | 0.373 at 1.0 %, t 5, ≤ 30 mm (23.98 J); best energy 24.95 J at fill 0.336; 0.330 and 22.18 J at ≤ 25 mm. Limits in map.md §1, each with its number; the cost of each constraint in §5.2 | same; `map_summary.json` → `limiting`, `frontier` |
 
-Full suite: `python -m pytest -q` from the repository root on WINDER: see the last line of this report.
+Full suite: `python -m pytest -q` from the repository root on WINDER: exit code 0, 140 progress dots, no F or E (this run prints no count line; one third-party deprecation warning). It ran on the tree before the last figure-only edit of `map_report.py`; `python -m pytest -q px2_twin/sims/string_opt` was rerun on the final tree: 17 dots, no F or E.
 
 ## Assumptions
 - E 35 GPa (30–40): `assumed`. Section `scaled_25mm`: `assumed`; the rectangular-rip width is given next to it.
