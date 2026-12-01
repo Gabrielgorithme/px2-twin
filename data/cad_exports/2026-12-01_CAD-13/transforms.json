@@ -1,0 +1,209 @@
+{
+ "convention": "p_B = p_part @ R + T (row vectors), mm; same as the CAD-01 pack",
+ "provenance": {
+  "Load": "CAD",
+  "Preload": "derived"
+ },
+ "components": {
+  "A. Riser-1/M3x8-1": {
+   "replaces": "A. Riser-1/M3x6-1",
+   "group": "body",
+   "kind": "part",
+   "mesh": "meshes/M3x8__Default.stl",
+   "Load": {
+    "R_rowvec": [
+     -0.460473428416,
+     -0.123383074123,
+     0.879056789259,
+     0.849103600048,
+     0.227516845811,
+     0.476717066253,
+     -0.258819045102,
+     0.965925826289,
+     -4.4959e-07
+    ],
+    "T_mm": [
+     -278.918404,
+     90.801167,
+     41.399909
+    ],
+    "source": "read: PX2 Load after the edit"
+   },
+   "Preload": {
+    "R_rowvec": [
+     -0.460471901421,
+     -0.123383074123,
+     0.879057589138,
+     0.849104428144,
+     0.227516845812,
+     0.476715591289,
+     -0.258819045103,
+     0.965925826289,
+     0.0
+    ],
+    "T_mm": [
+     -278.918355,
+     90.801167,
+     41.399908
+    ],
+    "source": "derived: Load pose carried by the holder's Load->Preload motion (CAD-01 pack)"
+   }
+  },
+  "A. Riser-1/M3x8-2": {
+   "replaces": "A. Riser-1/M3x6-2",
+   "group": "body",
+   "kind": "part",
+   "mesh": "meshes/M3x8__Default.stl",
+   "Load": {
+    "R_rowvec": [
+     0.460470374424,
+     0.123383074123,
+     0.879058389015,
+     0.849105256237,
+     0.227516845811,
+     -0.476714116324,
+     -0.258819045102,
+     0.965925826289,
+     -4.4959e-07
+    ],
+    "T_mm": [
+     -278.918341,
+     90.801167,
+     5.399909
+    ],
+    "source": "read: PX2 Load after the edit"
+   },
+   "Preload": {
+    "R_rowvec": [
+     0.460471901421,
+     0.123383074123,
+     0.879057589138,
+     0.849104428145,
+     0.227516845812,
+     -0.476715591289,
+     -0.258819045103,
+     0.965925826289,
+     0.0
+    ],
+    "T_mm": [
+     -278.918355,
+     90.801167,
+     5.399908
+    ],
+    "source": "derived: Load pose carried by the holder's Load->Preload motion (CAD-01 pack)"
+   }
+  },
+  "A. Riser-1/M3x8-3": {
+   "replaces": "A. Riser-1/M3x6-3",
+   "group": "body",
+   "kind": "part",
+   "mesh": "meshes/M3x8__Default.stl",
+   "Load": {
+    "R_rowvec": [
+     -0.460470374424,
+     0.123383074123,
+     -0.879058389015,
+     0.849105256237,
+     -0.227516845811,
+     -0.476714116324,
+     -0.258819045102,
+     -0.965925826289,
+     -4.4959e-07
+    ],
+    "T_mm": [
+     -278.918341,
+     -90.901167,
+     5.399909
+    ],
+    "source": "read: PX2 Load after the edit"
+   },
+   "Preload": {
+    "R_rowvec": [
+     -0.460471901421,
+     0.123383074123,
+     -0.879057589138,
+     0.849104428145,
+     -0.227516845812,
+     -0.476715591289,
+     -0.258819045103,
+     -0.965925826289,
+     0.0
+    ],
+    "T_mm": [
+     -278.918355,
+     -90.901167,
+     5.399908
+    ],
+    "source": "derived: Load pose carried by the holder's Load->Preload motion (CAD-01 pack)"
+   }
+  },
+  "A. Riser-1/M3x8-4": {
+   "replaces": "A. Riser-1/M3x6-4",
+   "group": "body",
+   "kind": "part",
+   "mesh": "meshes/M3x8__Default.stl",
+   "Load": {
+    "R_rowvec": [
+     0.460473428416,
+     -0.123383074123,
+     -0.879056789259,
+     0.849103600048,
+     -0.227516845811,
+     0.476717066253,
+     -0.258819045102,
+     -0.965925826289,
+     -4.4959e-07
+    ],
+    "T_mm": [
+     -278.918404,
+     -90.901167,
+     41.399909
+    ],
+    "source": "read: PX2 Load after the edit"
+   },
+   "Preload": {
+    "R_rowvec": [
+     0.460471901421,
+     -0.123383074123,
+     -0.879057589138,
+     0.849104428144,
+     -0.227516845812,
+     0.476715591289,
+     -0.258819045103,
+     -0.965925826289,
+     0.0
+    ],
+    "T_mm": [
+     -278.918355,
+     -90.901167,
+     41.399908
+    ],
+    "source": "derived: Load pose carried by the holder's Load->Preload motion (CAD-01 pack)"
+   }
+  },
+  "A. Riser-1/FrontLimbHolder-1": {
+   "pose": "unchanged: use data/cad_exports/2026-11-30_v1/transforms.json",
+   "mesh": "meshes/FrontLimbHolder__Default.stl"
+  },
+  "A. Riser-1/FrontLimbHolder-2": {
+   "pose": "unchanged: use data/cad_exports/2026-11-30_v1/transforms.json",
+   "mesh": "meshes/FrontLimbHolder__Default.stl"
+  },
+  "A. Riser-1/LimbCushion-1": {
+   "pose": "unchanged: use data/cad_exports/2026-11-30_v1/transforms.json",
+   "mesh": "meshes/LimbCushion__Default.stl"
+  },
+  "A. Riser-1/LimbCushion-2": {
+   "pose": "unchanged: use data/cad_exports/2026-11-30_v1/transforms.json",
+   "mesh": "meshes/LimbCushion__Default.stl"
+  },
+  "A. Riser-1/LimbCushion-3": {
+   "pose": "unchanged: use data/cad_exports/2026-11-30_v1/transforms.json",
+   "mesh": "meshes/LimbCushion__Default.stl"
+  },
+  "A. Riser-1/LimbCushion-4": {
+   "pose": "unchanged: use data/cad_exports/2026-11-30_v1/transforms.json",
+   "mesh": "meshes/LimbCushion__Default.stl"
+  }
+ }
+}
