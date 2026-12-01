@@ -25,3 +25,4 @@
 {"t": "2026-12-01T06:22:35+01:00", "pc": "MSI", "kind": "info", "text": "MSI CAD-09 rework: python -m pytest -q reached 82 % in 25 min and was stopped by the session's background limit (PC loaded by other lanes); rerun started with a 90 min limit"}
 {"t": "2026-12-01T06:28:01+01:00", "pc": "MSI", "kind": "info", "text": "AUD-M on MSI: slow during CORE-03 audit, full pytest and a 10-run engine identity check each took over 10 min when run side by side"}
 {"t": "2026-12-01T06:41:29+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-09 done: Draw curve to the rear stop and at the latched position"}
+{"t": "2026-12-01T07:07:17+01:00", "pc": "MSI", "kind": "milestone", "text": "BAL-07 done: Mass model: two overrides that do nothing, two thin tests, one range (audit BAL-01.3 observations)"}
