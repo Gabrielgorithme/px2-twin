@@ -30,3 +30,4 @@
 {"t": "2026-12-01T08:01:31+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-02 done: Design-space map: string lengths, cable anchors, limb section"}
 {"t": "2026-12-01T08:31:36+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-02 done: Reconcile twin limits with North Star defaults"}
 {"t": "2026-12-01T08:40:18+01:00", "pc": "MSI", "kind": "blocker", "text": "CAD-10 r3 is finished and committed but not submitted: pytest has 1 failure (tests/test_drift.py stale gate) because CORE's drift.py does not classify data/cad_snapshots/2026-12-01_anchor_envelope.json. One line in KNOWN_SNAPSHOTS (CORE's file) fixes it; request filed to CORE. STR-03 waits on CAD-10."}
+{"t": "2026-12-01T08:40:21+01:00", "pc": "MSI", "kind": "info", "text": "MSI slow around 08:00-08:45: full pytest took about 30 min and a CAD-10 chain 20 min (8 alone) with 28-36 python processes running (three CAD-10 chains plus other sessions). No tool stopped answering."}
