@@ -27,6 +27,18 @@
    "thickness_source": "Sketch3@25mm Limb: two R 2.5 arcs (D1@Sketch3 = 2.5) on a 20.0 flat (D2@Sketch3); cited from CAD-02 (limb.thickness_mm) and confirmed on the sweep profile",
    "axis_source": "Sketch1@25mm Limb Line3 (D3@Sketch1 58.0) is the straight root along part -x; the A. Riser placement (Coincident27/28 to RearLimbHolder-1; the other three limbs are MirrorComponent1/2 instances) puts it at 15.000000 deg in B (component transform)",
    "path": "straight 58.0 (D3), arc R 260.6958 over 182.0 (D4 40 deg), straight 50.0 (D5). The arc starts at s = 0: in the CAD the limb is curved from the clamp point on, toward -n",
+   "root_end_fillet": {
+    "radius_mm": 2.0,
+    "s": [
+     -58.0,
+     -55.7787
+    ],
+    "n": [
+     0.2787,
+     2.5
+    ],
+    "where": "Fillet1@25mm Limb R 2.0: the edge of the limb's butt end (part x = 0) on the tension (+n) side, across the width; it faces RearLimbHolder's R 1.7 (Fillet6) at the rear end of the holder flat. 56 mm behind the clamp point; not near the crown or the cushion"
+   },
    "preload_limb": "25mm Limb Preload: same 58.0 straight; arc R 1042.783 (D4 10 deg). Its inner face at the crown apex is at n -2.613: the crown overlaps it by 0.46 mm (derived)"
   },
   "retainer_sketch": {
@@ -62,7 +74,41 @@
    "part": "M3x6 socket head: head dia 5.5 x 3.0 (D4@Sketch1 2.75 radius, D3 3.0), shank dia 3.0 x 6.0 (D1 1.5, D2 6.0), hex socket 2.5 AF x 2.0 deep",
    "seating": "head in the cushion's dia 6.0 x 4.0 counterbore (Sketch2/Cut-Extrude1 of LimbCushion), head underside on the counterbore floor at n +6.0 (Coincident26, Concentric20 for M3x6-1; the others are mirror instances); shank through the cushion's dia 3.1 hole (n 6.0..9.5) into FrontLimbHolder's dia 2.5 tap-drill hole (Cut-Extrude4, D2@Sketch4 2.5, n 9.5..12.5 through): thread engagement n 9.5..12.0 = 2.5 mm, tip 0.5 short of the holder's outer face",
    "head_vs_limb": "head top at n +3.00, 1.00 below the cushion flat (n +2.00). To a straight limb face at n +2.50: 0.50 mm. To the drawn (curved) limb: 0.66 mm at the head's rear edge. To a straight 5.0 limb seated on the crown apex (tension face at n +2.85): 0.15 mm",
-   "can_it_reach_the_limb": "the head is fixed to the metal holder and the limb's tension face is fixed by the metal crown, so cushion compression or creep does not close the gap; it only lowers the clamp force. The gap closes if the limb moves toward +n at s 9.2..14.7 by more than 0.15 mm (straight limb on the apex) to 0.50 mm (limb on the straight-face line): e.g. if the limb lifts off the crown between the rear holder and the cushion under draw. That motion is STR-10's to compute"
+   "what_seats_the_screw": {
+    "head": "on TPU, not on metal: the head underside bears on the cushion's counterbore floor at n +6.0, with 3.5 mm of TPU 95A between it and the FrontLimbHolder pocket floor (n 6.0..9.5)",
+    "thread": "2.5 mm of M3 in FrontLimbHolder (n 9.5..12.0); the hole is through, so nothing bottoms the screw. The thread is the only metal that locates it",
+    "head_position": "head top n +3.00 is the drawn position, head just on the uncompressed counterbore floor. Tightening compresses the TPU under the head and draws the head away from the limb; the CAD gives no torque or stop",
+    "tpu_under_head_mm": 3.5,
+    "thread_engagement_mm": 2.5,
+    "provenance": "geometry read from the CAD (mates Coincident26 / Concentric20 on the seed M3x6-1, part dimensions); distances derived"
+   },
+   "can_it_reach_the_limb": {
+    "answer": "yes: the CAD geometry does not prevent it. Two paths, below. Which of them happens under load is not a CAD read (assumed mechanisms, for STR-10 and fix #17)",
+    "gap_head_to_limb_mm": {
+     "limb_on_the_straight_line": 0.5,
+     "straight_limb_seated_on_the_crown": 0.15
+    },
+    "path_1_back_out": {
+     "text": "the limb squeezes the cushion by 0.50 mm (limb on the straight line) to 0.85 mm (straight limb on the crown) of its 7.5 mm, i.e. 7 to 11 %. The cushion is pushed toward the holder (and TPU creeps), which unloads the TPU seat under the head: the screw then carries no preload, and a screw without preload can turn out, toward the limb. The gap is 0.50 / 0.15 mm = 1.0 / 0.3 turn of M3",
+     "cushion_squeeze_mm": [
+      0.5,
+      0.85
+     ],
+     "cushion_squeeze_fraction": [
+      0.0667,
+      0.1133
+     ],
+     "turns_to_contact": [
+      1.0,
+      0.3
+     ],
+     "thread_pitch_mm": 0.5,
+     "thread_pitch_provenance": "assumed: ISO coarse pitch of M3; the thread is not modelled (dia 2.5 tap-drill hole)",
+     "provenance": "distances derived from CAD geometry; the loss of preload and the back-out are assumed (no simulation, no test)"
+    },
+    "path_2_limb_lift_off": "the limb's tension face moves toward +n at s 9.2..14.7 by more than 0.15 mm (straight limb on the apex) to 0.50 mm (limb on the straight-face line), e.g. if the limb lifts off the crown between the rear holder and the cushion under draw. That motion is STR-10's to compute",
+    "note": "the earlier wording of this entry (head held by the metal holder, so compression or creep cannot close the gap) was wrong and is withdrawn (audit CAD-09.1 finding 1)"
+   }
   },
   "stray_retainer": {
    "finding": "confirmed: at the lower left limb TopCylLimbRetainer-2 and BottomCylLimbRetainer-1 occupy the same place (identical bounding box; body intersection 3161.08 mm3, i.e. the whole part)",
@@ -324,6 +370,15 @@
   },
   "interference_note": "body booleans on copies (IBody2.Operations2 intersect), Load pose. Limb vs RearLimbHolder 1.42 mm3: the holder's R 2.5 channel edge is centred at w -9.95 while the limb's edge radius is centred at w -10.0 (0.05 mm)",
   "twenty_mm_limb": "the CAD defines no 20 mm limb. The 22.5 mm is the retainer post length (D4@Sketch2), not a diameter. The crown spans w -10.0..+9.9 (lower left), the flange face is at w -12.6, the 25 mm limb at w -12.5..+12.5 (flat -10..+10). A 20 mm limb (flat 15 + 2 x R 2.5) pushed against the flange would span w -12.6..+7.4 and bear on the crown over w -10.0..+5.0 of its flat; centred on the 25 mm limb's centre it spans w -10..+10 and its edge radii start at w -7.5 / +7.5. Neither placement is in the CAD",
+  "left_right": {
+   "clamp_point_y_B": {
+    "upper_left": 72.7404,
+    "lower_left": 72.7404,
+    "upper_right": -72.8404,
+    "lower_right": -72.8404
+   },
+   "note": "the left and right clamp points are not mirror images about y = 0: |y| differs by 0.1000 mm, their midpoint is at y = -0.0500 (which plane A. Riser's MirrorComponent2 uses in PX2 coordinates was not read). The s, n, w numbers are the same on all four limbs"
+  },
   "limbs": {
    "upper_left": {
     "components": {
@@ -480,7 +535,9 @@
      ],
      "head_top_to_straight_limb_face_mm": 0.5,
      "head_top_to_drawn_limb_mm_min": 0.6604,
-     "head_top_to_straight_limb_seated_on_apex_mm": 0.15
+     "head_top_to_straight_limb_seated_on_apex_mm": 0.15,
+     "head_underside_n": 6.0,
+     "pocket_floor_n_at_screw": 9.5
     },
     "opening_apex_to_cushion_mm": 4.15,
     "squeeze_vs_5mm_straight_limb_mm": 0.85
@@ -641,7 +698,9 @@
      ],
      "head_top_to_straight_limb_face_mm": 0.5,
      "head_top_to_drawn_limb_mm_min": 0.6604,
-     "head_top_to_straight_limb_seated_on_apex_mm": 0.15
+     "head_top_to_straight_limb_seated_on_apex_mm": 0.15,
+     "head_underside_n": 6.0,
+     "pocket_floor_n_at_screw": 9.5
     },
     "opening_apex_to_cushion_mm": 4.15,
     "squeeze_vs_5mm_straight_limb_mm": 0.85
@@ -801,7 +860,9 @@
      ],
      "head_top_to_straight_limb_face_mm": 0.5,
      "head_top_to_drawn_limb_mm_min": 0.6604,
-     "head_top_to_straight_limb_seated_on_apex_mm": 0.15
+     "head_top_to_straight_limb_seated_on_apex_mm": 0.15,
+     "head_underside_n": 6.0,
+     "pocket_floor_n_at_screw": 9.5
     },
     "opening_apex_to_cushion_mm": 4.15,
     "squeeze_vs_5mm_straight_limb_mm": 0.85
@@ -961,7 +1022,9 @@
      ],
      "head_top_to_straight_limb_face_mm": 0.5,
      "head_top_to_drawn_limb_mm_min": 0.6604,
-     "head_top_to_straight_limb_seated_on_apex_mm": 0.15
+     "head_top_to_straight_limb_seated_on_apex_mm": 0.15,
+     "head_underside_n": 6.0,
+     "pocket_floor_n_at_screw": 9.5
     },
     "opening_apex_to_cushion_mm": 4.15,
     "squeeze_vs_5mm_straight_limb_mm": 0.85
@@ -1082,7 +1145,7 @@
   "which_is_which": {
    "3x33 Dowel-1": "front pin (stow: at the front path end B(1.2853, -4.1127) = PinPaths arc end); C(20.0, 11.0)",
    "3x33 Dowel-2": "rear pin (stow: B(-19.1777, 6.0)); C(0, 0)",
-   "3x7.5 Dowel-1/-2": "closer rod stubs, +y and -y, B(-7.1105, 7.9264) at stow = C(5.323, 11.0)"
+   "3x7.5 Dowel-1/-2": "closer rod stubs, +y and -y, B(-7.1105, 7.9264) at stow = C(5.3225, 11.0000) (computed here from the pin axes; CAD-02 gives C(5.3225, 11.0))"
   },
   "bores": {
    "3x33 Dowel-1 (front pin)": "head y 15.5..14.5 against 2x2 Oblong Slider-1 (y 10.5..14.5, bore dia 3.0); PlateSliderV3-4 dia 3.0 hole inside the R 4 boss (Boss-FrontPinArm), y 8.1..10.0; 2x1 Oblong Slider-4 (flange y 2.5..3.5, stadium 3.5..7.5, bore 3.0); mirror side 2x1 Oblong Slider-5, PlateSliderV3_M-2 (y -10.0..-8.1), 2x2 Oblong Slider-3 (y -14.5..-10.5), M3 4mm Thick Spacer-1 (y -18.5..-14.5), clip y -18.5..-19.0, tail to y -21.5",
@@ -1093,14 +1156,14 @@
   "all_four_resolved": true
  },
  "sliders": {
-  "provenance": "geometry read from the CAD (Sketch1 and extrusion dimensions of the slider parts)",
+  "provenance": "geometry read from the CAD (Sketch1 and extrusion dimensions of the slider parts, part2_*Oblong Slider*.json dims)",
   "stadium": {
    "flat_length_mm": 3.0,
    "across_flats_mm": 4.1,
    "end_radius_mm": 2.05,
    "overall_length_mm": 7.1,
    "bore_mm": 3.0,
-   "source": "Sketch1 of 2x2 / 2x1 / 4.3x0 Oblong Slider: D2@Sketch1 3.0 (flat), D1@Sketch1 2.05 (end radius), D3@Sketch1 3.0 (bore), D4@Sketch1 6.0 (flange dia)"
+   "source": "Sketch1 of 2x2 / 2x1 / 4.3x0 Oblong Slider: D2@Sketch1 (flat), D1@Sketch1 (end radius), D3@Sketch1 (bore), D4@Sketch1 (flange dia)"
   },
   "2x2 Oblong Slider": {
    "flange_mm": 2.0,
@@ -1115,19 +1178,20 @@
   "4.3x0 Oblong Slider": {
    "flange_mm": 0.0,
    "standoff_mm": 0.3,
-   "stadium_length_mm": 4.0
+   "stadium_length_mm": 4.0,
+   "note": "D1@Boss-Extrude1 0.3 is a dia 6.0 stand-off, not a flange"
   },
   "2x1 Oblong Slider Trimmed": {
    "flat_length_mm": 1.8,
    "flange_mm": 1.0,
    "stadium_length_mm": 4.0,
-   "source": "D2@Sketch1 1.8, Cut-Extrude1 10.0, Fillet2 R 0.5"
+   "source": "D2@Sketch1 1.8, D1@Cut-Extrude1 10.0, D1@Fillet2 R 0.5"
   },
   "wall_clearance_mm_per_side": {
    "straight": 0.05,
    "front_curve_inner": 0.05,
-   "front_curve_outer": 0.05,
-   "derivation": "straight: slot width 4.2 (end caps R 2.1, walls z 3.9/8.1 and 14.9/19.1) minus across flats 4.1, halved. Curve: path R 17 about (-15.2097, 0); inner wall R 14.9: 17 - 14.9 - 2.05; outer wall R 19.166: 19.166 - (sqrt(17^2 + 1.5^2) + 2.05). Derived from CAD dimensions"
+   "front_curve_outer": 0.04995,
+   "derivation": "straight: slot width 4.2 (walls z 3.9/8.1 and 14.9/19.1, slot faces of all four plates) minus across flats 4.1, halved. Curve: path R 17.0 about (-15.2097, 0) (CAD-02 pin_paths, cited); inner wall R 14.9: path R - wall R - end radius; outer wall R 19.166: wall R - (sqrt(path R^2 + half flat^2) + end radius), half flat 1.5. Derived from CAD dimensions"
   }
  },
  "carriage_plate": {
@@ -1167,49 +1231,118 @@
     1.2853,
     -4.1127
    ],
-   "diameter_mm": 3.0
+   "diameter_mm": 3.0,
+   "source": "axes of 3x33 Dowel-2, 3x7.5 Dowel-1, 3x33 Dowel-1 (Load transforms); equal to CAD-02 linkage.pins_at_stow_B"
   }
  },
  "string_seat": {
-  "provenance": "channel geometry: CAD (PlateSliderV3 Sketch1 outline, cited from CAD-02 string_seat); seat point and distances derived",
-  "channel_C": {
-   "lower_arc_centre": [
-    -2.6559,
-    18.6693
-   ],
-   "upper_arc_centre": [
-    -3.0253,
-    20.7268
-   ],
-   "arc_radius_mm": 1.5,
-   "width_mm": 3.0,
+  "provenance": "hook geometry: CAD (PlateSliderV3 Sketch1 outline, raw read part2_PlateSliderV3.json; arc centres in C cited from CAD-02 string_seat). The two seat points and the friction limit are derived from that geometry. Which seat applies is assumed (it depends on string-to-hook friction and on the pull direction, neither of which the CAD holds)",
+  "hook_C": {
+   "shape": "one straight wall on the front (+x) side of the string, with an R 1.5 quarter arc at each end; open to the rear. There is no rear wall, so it is not a 3.0 wide channel: 3.0 is the string diameter the two R 1.5 arcs fit",
+   "lower_arc": {
+    "centre_C": [
+     -2.6559,
+     18.6693
+    ],
+    "radius_mm": 1.5,
+    "span_deg_from_C_+x": [
+     -79.82,
+     10.18
+    ],
+    "sketch_entity": "Arc13@Sketch1@PlateSliderV3",
+    "covers": "below and in front of the string"
+   },
+   "upper_arc": {
+    "centre_C": [
+     -3.0253,
+     20.7268
+    ],
+    "radius_mm": 1.5,
+    "span_deg_from_C_+x": [
+     10.18,
+     100.18
+    ],
+    "sketch_entity": "Arc14@Sketch1@PlateSliderV3",
+    "covers": "in front of and above the string"
+   },
+   "wall": {
+    "from_C": [
+     -1.1795,
+     18.9344
+    ],
+    "to_C": [
+     -1.5489,
+     20.9919
+    ],
+    "length_mm": 2.0905,
+    "sketch_entity": "Line14@Sketch1@PlateSliderV3",
+    "side_of_string_C": [
+     0.9843,
+     0.1767
+    ],
+    "tilt_from_C_z_deg": 10.178,
+    "leans": "rearward at the top (upper centre is 0.3694 behind the lower one)"
+   },
+   "lip": "upper lip arc R 0.8203 at C(-3.4353, 23.0106) (Arc11)",
+   "rear_side": "opposite the wall there is no outline segment within 3.0 mm behind the axis (checked on every non-construction segment of Sketch1). Below the string the lower arc is continued 0.5 mm rearward by a tangent flat (Line13), then the hook's tip face (Line11, 0.8 long) turns away; above it the upper arc ends over the string centre at the lip",
+   "plate": "cut through the 1.9 mm plate, y [8.1, 10.0] (mirror on PlateSliderV3_M-2, y [-10.0, -8.1])",
    "axis_direction_C": [
     -0.1767,
     0.9843
-   ],
-   "feature": "two R 1.5 arcs of PlateSliderV3 Sketch1 (faces cut through the 1.9 mm plate, y 8.1..10.0; mirror on PlateSliderV3_M-2)"
+   ]
+  },
+  "friction_limit": {
+   "mu": 0.1795,
+   "meaning": "under a pull along C +x the string is pressed on the wall, which is tilted 10.18 deg; it slides down the wall to the lower arc only if string-to-hook friction is below tan(10.18 deg) = 0.180. The North Star friction range goes to 0.30, so both seats below are possible",
+   "provenance": "derived from CAD geometry for a pull along C +x with the carriage upright (assumed load direction)"
+  },
+  "seats": {
+   "low_friction": {
+    "string_centre_C": [
+     -2.6559,
+     18.6693
+    ],
+    "condition": "mu < 0.180: the string slides down the wall and bears on the lower R 1.5 arc, whose centre is then the string centre",
+    "string_centre_z_B_at_full_draw": 24.6693
+   },
+   "no_sliding": {
+    "string_centre_C": [
+     -2.7851,
+     19.3888
+    ],
+    "condition": "mu > 0.180: the string stays on the wall at the height of the string plane (Load primary string centreline z_B 25.3888, CAD-02; rear pin z_B 6.0; carriage upright at full draw)",
+    "along_wall_from_lower_centre_mm": 0.731,
+    "string_centre_z_B_at_full_draw": 25.3888
+   },
+   "z_B_difference_at_the_handover_to_the_nut_mm": 0.7195,
+   "choice": {
+    "provenance": "assumed",
+    "text": "the CAD does not decide between the two. TRIG-13 should carry both, or pick by the friction case it runs: the low-friction seat below mu 0.180, the no-sliding seat above it"
+   }
   },
   "seated_string_centre_C": {
    "value": [
     -2.6559,
     18.6693
    ],
-   "why": "a dia 3 string pulled with any +x component in C (the string runs forward to the cams) slides down the channel (axis tilted 10.2 deg back from C +z) until it bears on the lower R 1.5 arc, whose centre is then the string centre. Valid for the carriage upright or near it; at a tilt the pull direction in C changes and so may the end it bears on",
-   "lip": "upper lip arc R 0.8203 at C(-3.4355, 23.0105)"
+   "valid_for": "mu < 0.180 only (low-friction seat); see seats.no_sliding for the other case",
+   "why": "kept under this key because requests TRIG-1796095700 and CORE-1796095704 name it. The earlier text here (any +x pull slides the string down a 3.0 wide channel) was wrong above mu 0.180 and is withdrawn (audit CAD-09.1 finding 2)"
   },
   "handoff_C(-2.8, 19.5)": {
-   "along_channel_from_lower_centre_mm": 0.8431,
-   "off_axis_mm": 0.005,
-   "distance_to_seated_centre_mm": 0.8431,
-   "reading": "on the channel axis, 0.84 mm up from the bottom: a point the string can occupy, not where it bears under a +x pull"
+   "along_wall_from_lower_centre_mm": 0.8431,
+   "off_axis_toward_wall_mm": 0.005,
+   "distance_to_low_friction_seat_mm": 0.8431,
+   "distance_to_no_sliding_seat_mm": 0.1122,
+   "reading": "on the wall axis, 0.112 mm from the no-sliding seat and 0.843 from the low-friction seat: it is where the string sits when it does not slide, to about 0.11 mm"
   },
   "latch_contact_rearpin+(-1.921, 18.813)": {
-   "along_channel_from_lower_centre_mm": 0.0116,
-   "off_axis_mm": 0.7487,
-   "distance_to_seated_centre_mm": 0.7488,
-   "reading": "0.75 mm off the channel axis toward +x: a dia 3 string centred there overlaps the hook's front wall by 0.75 mm. Not on any hook feature; it is not a seat the CAD allows"
+   "along_wall_from_lower_centre_mm": 0.0116,
+   "off_axis_toward_wall_mm": 0.7487,
+   "distance_to_low_friction_seat_mm": 0.7488,
+   "distance_to_no_sliding_seat_mm": 1.0384,
+   "reading": "0.749 mm off the wall axis toward the wall (+x): a dia 3 string centred there overlaps the hook's front wall by that much. Not on any hook feature; not a seat the CAD allows, at any friction"
   },
-  "for_TRIG-13": "use C(-2.6559, 18.6693) (lower seat arc centre) when the string bears on the hook under a forward pull; it is 0.84 mm from the handoff point and 0.75 mm from latch_contact's point"
+  "for_TRIG-13": "two seats: C(-2.6559, 18.6693) for mu < 0.180, C(-2.7851, 19.3888) for mu > 0.180 (pull along C +x, carriage upright: assumed). They differ by 0.72 mm in z at the handover to the nut. latch_contact's point is 0.75 mm into the front wall in both cases"
  },
  "slots_all_plates": {
   "provenance": "geometry read from the CAD: faces of each plate part (cylinders with axis along y, planes normal to z), mapped to B with the Load transforms. All four plates take their slots from SliderBody_SlotMaster (Stock feature; the mirrors are MirrorStock of the +y parts)",
@@ -1418,13 +1551,14 @@
   "summary": "identical on all four plates: rear slot z 6.0, width 4.2, end-arc centres x -184.9697 / -17.7297 (R 2.1); front slot z 17.0, width 4.2, rear end-arc centre x -164.9697 on the OutPlates and -179.6497 on the MidPlates (closer-rod extension); stow curve walls R 14.9 and R 19.166 about B(-15.2097, 0), end cap R 2.133 at B(0.9062, -5.5136); MidPlates only: closer branch, end cap R 2.1433 at B(-6.3507, 6.6837). The mirror OutPlate has dia 2.5 holes (R 1.25) at the nut, sear and trigger pivots where the +y OutPlate has dia 3.0"
  },
  "latch": {
-  "provenance": "geometry read from the CAD part files (feature faces and their neighbours), placed with the CAD-01 Load transforms (saved pose; nut, sear and triggers are rotationally free in the CAD). Contact locations derived from the CAD-01 meshes (vertex distance)",
+  "provenance": "geometry read from the CAD part files (feature faces and their neighbours), placed with the CAD-01 Load transforms (saved pose; nut, sear and triggers are rotationally free in the CAD). Plane normals are outward normals: direction from the CAD face, sign from the CAD-01 mesh of the same part. Contact locations derived from the CAD-01 meshes (vertex distance) and CAD-02 (nut-sear closest points)",
   "edge_treatments_summary": {
-   "NutV2": "Fillet1 R 0.5 (D1@Fillet1): the two claw tips at the top of the head, joining the +-3.4 side faces, the sloped claw face (normal (-0.94, 0, 0.33)) and the R 5 top, B x -182.9..-182.2, z 28.6..28.9; and the rear edge of the head across the full width (y -3.4..3.4) at B(-189.9, z 19.6..20.1), joining the rear face (normal -x) and the sloped top (normal (0.42, 0, -0.91)). Fillet4 R 0.5: torus around the groove mouth at the sloped top face, z 22.3..27.6. Fillet5 R 1.5: the groove walls' top edges at the claw, z 26.7..28.3. Cut-Extrude1: the bolt groove (R 1.5 floor, walls y +-1.5, D1@Sketch2 1.5, D2@Sketch2 4.884)",
-   "Sear": "Chamfer1 0.2 x 45 deg (D1@Chamfer1 0.2): two edges across the full width (y -5.25..5.25): the nose, B x -190.22..-190.02, z 16.93..17.10, between the top flat (normal (0.10, 0, 0.995)) and the front face (normal -x); and the tail bottom, B x -207.29..-207.10, z 6.31..6.40. Fillet1 R 3.0 and Fillet2 R 3.0: the top corners of the sear body (z 17.9..21.0 and 20.1..21.0). Cut-Extrude1: dia 1.6 blind hole on the mid-plane",
-   "TriggerLeft": "Fillet1 R 0.25: the edge of the front-top catch face, B x -206.94..-206.67, z 7.98..8.24, y 0..5.25, joining the face with normal -x (z 6.24..7.98) and the R 5 top. Chamfer1 0.5 (D1@Chamfer1): a short blade edge at the rear of the finger (x -232.9, z -20.5..-19.4). Chamfer3 0.5: two edges of the rear tab (x -226.9..-226.3, z 5.3..7.5). Chamfer4 0.5: the blade's outer edges at |y| 3.25..3.85 along the R 46 and R 45.5 front of the finger (z -43.4..-6.9). Fillet4 R 3.0, Fillet6 R 2.0 (D1@Fillet6): inside corners of the outline. Fillet7 R 20.0 (torus, D1@Fillet7): blends the |y| 3.75 step face into the blade, B x -231.9..-219.8, z -25.1..-6.9. VarFillet1: radius 0 to 5 to 1 (D0 1.0, D01 5.0, D02 1.0, D03 1.0, D04 0, D05 0) along the front of the blade between |y| 2.75 and 3.75, x -222.3..-210.8, z -42.9..-14.8. TriggerRight is derived from TriggerLeft (no own treatment features)"
+   "NutV2": "Fillet1 R 0.5 (D1@Fillet1): the two claw tips at the top of the head, joining the +-3.4 side faces, the sloped claw face (outward normal (-0.94, 0, 0.33)) and the R 5 top, B x -182.9..-182.2, z 28.6..28.9; and the rear edge of the head across the full width (y -3.4..3.4) at B(-189.9, z 19.6..20.1), joining the head's rear face (outward normal -x) and the sloped top of the head (outward normal (-0.42, 0, 0.91): it faces up and to the rear). Fillet4 R 0.5: torus around the groove mouth at the sloped top face, z 22.3..27.6. Fillet5 R 1.5: the groove walls' top edges at the claw, z 26.7..28.3. Cut-Extrude1: the bolt groove (R 1.5 floor, walls y +-1.5, D1@Sketch2 1.5, D2@Sketch2 4.884)",
+   "Sear": "Chamfer1 0.2 x 45 deg (D1@Chamfer1 0.2): two edges across the full width (y -5.25..5.25): the lower front edge of the nose, B x -190.22..-190.02, z 16.93..17.10, between the underside flat of the nose (outward normal (-0.10, 0, -0.995): it faces down, the sear's material is above it; x -191.135..-190.222) and the nose's end face (outward normal +x, x -190.02, z 17.10..17.91); and the tail's lower front edge, B x -207.29..-207.10, z 6.31..6.40, between the tail underside (outward normal (-0.36, 0, -0.94)) and the tail's front step (outward normal +x, z 6.40..7.64). Neither chamfered edge is a contact edge in the saved pose. Fillet1 R 3.0 and Fillet2 R 3.0: the top corners of the sear body (z 17.9..21.0 and 20.1..21.0). Cut-Extrude1: dia 1.6 blind hole on the mid-plane",
+   "TriggerLeft": "Fillet1 R 0.25: the edge of the front-top catch face, B x -206.94..-206.67, z 7.98..8.24, y 0..5.25, joining the catch face (outward normal -x, z 6.24..7.98) and the R 5 top. Chamfer1 0.5 (D1@Chamfer1): a short blade edge at the rear of the finger (x -232.9, z -20.5..-19.4). Chamfer3 0.5: two edges of the rear tab (x -226.9..-226.3, z 5.3..7.5). Chamfer4 0.5: the blade's outer edges at |y| 3.25..3.85 along the R 46 and R 45.5 front of the finger (z -43.4..-6.9). Fillet4 R 3.0, Fillet6 R 2.0 (D1@Fillet6): inside corners of the outline. Fillet7 R 20.0 (torus, D1@Fillet7): blends the |y| 3.75 step face into the blade, B x -231.9..-219.8, z -25.1..-6.9. VarFillet1: radius 0 to 5 to 1 (D0 1.0, D01 5.0, D02 1.0, D03 1.0, D04 0, D05 0) along the front of the blade between |y| 2.75 and 3.75, x -222.3..-210.8, z -42.9..-14.8. TriggerRight is derived from TriggerLeft (no own treatment features)"
   },
   "contacts_vs_treatments": {
+   "provenance": "positions: CAD-02 closest points (nut-sear) and CAD-01 mesh vertices (sear-trigger), saved pose. Surfaces: CAD faces of the part files (radius, axis), outward side from the CAD-01 mesh. Derived, nothing measured",
    "nut_sear": {
     "nut_point_B": [
      -191.3723,
@@ -1434,8 +1568,27 @@
      -191.3823,
      17.0241
     ],
-    "edges": "no treatment on either contact edge. The nearest are the sear nose chamfer 0.2, 1.16 mm ahead of the sear contact point (x -190.22 vs -191.38), and the nut's R 0.5 rear fillet 2.7 mm above it (z 19.6 vs 16.93)",
-    "y_overlap": "nut y -3.4..3.4 (full width at the shelf; its 3 mm groove is in the head, z 22.5 and above), sear y -5.25..5.25: overlap y -3.4..3.4 = 6.8 mm (CAD-02); section drawn in CAD-09_figures/nut_sear_section_x.png"
+    "gap_mm_saved_pose": 0.0949,
+    "nut_side": {
+     "surface": "the corner between the nut's lobe flat (outward normal up, x -191.372..-189.872, z 16.930..16.949) and its R 5.4652 body cylinder about the pivot: the point is the rear end of the flat, |point - pivot| = 5.4653. A plain corner across y -3.4..3.4: no fillet or chamfer feature makes it (nearest treated face: Fillet1, 3.06 mm away)",
+     "on_an_edge": true,
+     "edge_treatment": null
+    },
+    "sear_side": {
+     "surface": "the concave R 1.25 of the nose's notch, axis at B(-191.261, 15.780) (Sketch1 arc; D2, D8 and D14@Sketch1 are all 1.25, which of them drives this arc was not read). The point is 0.25 mm past the rear end of the nose's underside flat, which is 0.92 mm long (x -191.135..-190.222)",
+     "on_an_edge": false,
+     "radius_mm": 1.25,
+     "concave": true,
+     "centre_B_xz": [
+      -191.261,
+      15.78
+     ],
+     "underside_flat_length_mm": 0.918,
+     "point_past_end_of_flat_mm": 0.247,
+     "nearest_treatment": "Chamfer1 0.2 at the nose's lower front edge, 1.16 mm ahead of the point; the R 3.0 top corner (Fillet1) starts 0.89 mm above it"
+    },
+    "reading": "in the saved pose the nut bears with a plain corner on the sear's concave notch radius, just past the end of a 0.92 mm flat; it does not bear flat on flat. Saved pose with free parts (not a solved latched pose): TRIG-13 should look at this first (North Star case law, trigger v1: nut on its corner)",
+    "y_overlap": "nut y -3.4..3.4 (full width at the lobe; its 3 mm groove is in the head, z 22.5 and above), sear y -5.25..5.25: overlap y -3.4..3.4 = 6.8 mm (CAD-02); section drawn in CAD-09_figures/nut_sear_section_x.png (left panel: sear above z 17.0, nut below 16.93)"
    },
    "sear_trigger": {
     "sear_point_B": [
@@ -1449,10 +1602,27 @@
      8.146
     ],
     "vertex_gap_mm": 0.049,
-    "edges": "the trigger's contact edge is Fillet1 R 0.25 (between the -x face and the R 5 top of the catch); the sear side carries no treatment there (its tail chamfer 0.2 is 1.8 mm lower, z 6.3..6.4)",
+    "sear_side": {
+     "surface": "the concave R 1.25 of the tail's notch, axis at B(-205.813, 7.597) (Sketch1 arc, one of D2 / D8 / D14@Sketch1 1.25); not on an edge. The tail chamfer 0.2 is 1.8 mm lower (z 6.31..6.40)",
+     "on_an_edge": false,
+     "radius_mm": 1.25,
+     "concave": true,
+     "centre_B_xz": [
+      -205.813,
+      7.597
+     ]
+    },
+    "trigger_side": {
+     "surface": "the catch edge, which is Fillet1 R 0.25 (D1@Fillet1@TriggerLeft), between the catch face (outward normal -x) and the R 5 top; TriggerRight carries the mirrored fillet",
+     "on_an_edge": true,
+     "edge_treatment": "Fillet1 R 0.25",
+     "radius_mm": 0.25
+    },
+    "reading": "a convex R 0.25 on the trigger in a concave R 1.25 on the sear, across the full width in the saved pose (parts free)",
     "y_overlap": "sear y -5.25..5.25, each trigger half y 0..+-5.25: the contact runs across the full 10.5 mm in the saved pose"
    }
   },
+  "sear_Sketch3": "Sketch3@Sear is the last feature of the part and no feature uses it: dimensions D1 3.0, D2 2.5, D3 1.5 (a stadium 5.0 wide with centres 1.5 apart, audit CAD-09.1 out of scope 2). It removes or adds nothing. Possibly an unfinished pocket; purpose not readable",
   "sear_blind_hole": {
    "cited_from": "CAD-02 latch_polygons.parts.Sear-1.stack.blind_hole (dia 1.6, 2.5 deep, floor centre B(-204.779, 10.746), 1.85 mm behind the floor along the axis, 1.17 least)",
    "what_sits_in_it": "nothing: no component of A. Slider has its bounding box at the hole (CAD-01 meshes, Load). No spring or plunger is modelled"
@@ -1464,7 +1634,7 @@
   "groove_floor": {
    "value_z_B_latched": 22.5004,
    "definition": "latched = NutV2 part axes parallel to B (nut angle 0, the pose of change log section 10)",
-   "source": "Cut-Extrude1 R 1.5 groove floor cylinder, axis along part x at part y 8.0004, lowest line at part y 6.5004; pivot z_B 16.0",
+   "source": "Cut-Extrude1 R 1.5 groove floor cylinder (D1@Sketch2@NutV2), axis along part x at part y 8.0004, lowest line at part y 6.5004; pivot z_B 16.0 (CAD-02 nut_pivot), pivot bore on the part origin",
    "saved_pose": "nut turned 0.749 deg in the saved pose: floor z_B 22.523..22.589 over x -184.29..-179.23"
   },
   "nock_tang": "not readable: there is no bolt or nock part in the CAD (change log section 10: the 2.5 x 12.0 flat-tang nock is not modelled). The CAD has the 3.0 mm groove (2 x D1@Sketch2 1.5) only; the as-built preset's 6.0 mm tang has no CAD counterpart",
@@ -1515,6 +1685,7 @@
           1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 11.2,
          "box_B": [
           [
@@ -1536,6 +1707,7 @@
           0.0,
           0.33
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 0.542,
          "box_B": [
           [
@@ -1557,6 +1729,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 111.304,
          "box_B": [
           [
@@ -1597,6 +1770,7 @@
           0.0,
           0.33
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 0.542,
          "box_B": [
           [
@@ -1618,6 +1792,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 11.2,
          "box_B": [
           [
@@ -1652,10 +1827,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 111.304,
          "box_B": [
           [
@@ -1696,6 +1872,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 111.304,
          "box_B": [
           [
@@ -1713,10 +1890,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.416,
-          0.0,
-          -0.909
+          -0.416,
+          -0.0,
+          0.909
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 45.712,
          "box_B": [
           [
@@ -1734,10 +1912,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 111.304,
          "box_B": [
           [
@@ -1759,6 +1938,7 @@
           0.0,
           -0.013
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 18.186,
          "box_B": [
           [
@@ -1840,6 +2020,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 111.304,
          "box_B": [
           [
@@ -1861,6 +2042,7 @@
           0.0,
           0.33
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 0.542,
          "box_B": [
           [
@@ -1882,6 +2064,7 @@
           1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 11.2,
          "box_B": [
           [
@@ -1918,10 +2101,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 111.304,
          "box_B": [
           [
@@ -1978,6 +2162,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 11.2,
          "box_B": [
           [
@@ -1999,6 +2184,7 @@
           0.0,
           0.33
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 0.542,
          "box_B": [
           [
@@ -2028,6 +2214,7 @@
         -1.0,
         0.0
        ],
+       "normal_is": "outward (sign from the CAD-01 mesh)",
        "area_mm2": 11.2,
        "box_B": [
         [
@@ -2100,6 +2287,7 @@
           0.0,
           0.33
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 0.542,
          "box_B": [
           [
@@ -2208,6 +2396,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 11.2,
          "box_B": [
           [
@@ -2242,10 +2431,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.416,
-          0.0,
-          -0.909
+          -0.416,
+          -0.0,
+          0.909
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 45.712,
          "box_B": [
           [
@@ -2284,6 +2474,7 @@
           1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 11.2,
          "box_B": [
           [
@@ -2307,6 +2498,7 @@
         1.0,
         0.0
        ],
+       "normal_is": "outward (sign from the CAD-01 mesh)",
        "area_mm2": 11.2,
        "box_B": [
         [
@@ -2396,6 +2588,7 @@
           0.0,
           0.33
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 0.542,
          "box_B": [
           [
@@ -2507,10 +2700,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.416,
-          0.0,
-          -0.909
+          -0.416,
+          -0.0,
+          0.909
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 45.712,
          "box_B": [
           [
@@ -2532,6 +2726,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 111.304,
          "box_B": [
           [
@@ -2586,10 +2781,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 111.304,
          "box_B": [
           [
@@ -2607,10 +2803,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.416,
-          0.0,
-          -0.909
+          -0.416,
+          -0.0,
+          0.909
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 45.712,
          "box_B": [
           [
@@ -2655,10 +2852,11 @@
       {
        "type": "plane",
        "normal_B": [
-        -0.41,
-        0.0,
-        0.912
+        0.41,
+        -0.0,
+        -0.912
        ],
+       "normal_is": "outward (sign from the CAD-01 mesh)",
        "area_mm2": 2.209,
        "box_B": [
         [
@@ -2680,6 +2878,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 122.663,
          "box_B": [
           [
@@ -2697,10 +2896,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.355,
-          0.0,
-          0.935
+          -0.355,
+          -0.0,
+          -0.935
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 11.025,
          "box_B": [
           [
@@ -2718,10 +2918,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 122.663,
          "box_B": [
           [
@@ -2739,10 +2940,11 @@
         {
          "type": "plane",
          "normal_B": [
-          -0.999,
-          0.0,
-          0.032
+          0.999,
+          -0.0,
+          -0.032
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 13.05,
          "box_B": [
           [
@@ -2762,10 +2964,11 @@
       {
        "type": "plane",
        "normal_B": [
-        -0.632,
-        0.0,
-        0.775
+        0.632,
+        -0.0,
+        -0.775
        ],
+       "normal_is": "outward (sign from the CAD-01 mesh)",
        "area_mm2": 2.731,
        "box_B": [
         [
@@ -2787,6 +2990,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 122.663,
          "box_B": [
           [
@@ -2804,10 +3008,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.101,
-          0.0,
-          0.995
+          -0.101,
+          -0.0,
+          -0.995
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 9.617,
          "box_B": [
           [
@@ -2825,10 +3030,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 122.663,
          "box_B": [
           [
@@ -2846,10 +3052,11 @@
         {
          "type": "plane",
          "normal_B": [
-          -1.0,
-          0.0,
-          0.014
+          1.0,
+          -0.0,
+          -0.014
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 8.562,
          "box_B": [
           [
@@ -2896,6 +3103,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 122.663,
          "box_B": [
           [
@@ -2913,10 +3121,11 @@
         {
          "type": "plane",
          "normal_B": [
-          -1.0,
-          0.0,
-          0.014
+          1.0,
+          -0.0,
+          -0.014
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 8.562,
          "box_B": [
           [
@@ -2934,10 +3143,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 122.663,
          "box_B": [
           [
@@ -2955,10 +3165,11 @@
         {
          "type": "plane",
          "normal_B": [
-          -0.014,
-          0.0,
-          -1.0
+          0.014,
+          -0.0,
+          1.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 38.117,
          "box_B": [
           [
@@ -3005,6 +3216,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 122.663,
          "box_B": [
           [
@@ -3022,10 +3234,11 @@
         {
          "type": "plane",
          "normal_B": [
-          -0.014,
-          0.0,
-          -1.0
+          0.014,
+          -0.0,
+          1.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 38.117,
          "box_B": [
           [
@@ -3043,10 +3256,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 122.663,
          "box_B": [
           [
@@ -3064,10 +3278,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.699,
-          0.0,
-          -0.715
+          -0.699,
+          -0.0,
+          0.715
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 122.88,
          "box_B": [
           [
@@ -3097,6 +3312,7 @@
         0.0,
         0.715
        ],
+       "normal_is": "outward (sign from the CAD-01 mesh)",
        "area_mm2": 2.011,
        "box_B": [
         [
@@ -3154,6 +3370,7 @@
           0.0,
           0.715
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 2.011,
          "box_B": [
           [
@@ -3171,10 +3388,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.699,
-          0.0,
-          -0.715
+          -0.699,
+          -0.0,
+          0.715
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 122.88,
          "box_B": [
           [
@@ -3223,6 +3441,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 652.702,
          "box_B": [
           [
@@ -3257,10 +3476,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 340.618,
          "box_B": [
           [
@@ -3282,6 +3502,7 @@
           0.0,
           -0.027
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 9.153,
          "box_B": [
           [
@@ -3311,6 +3532,7 @@
         0.0,
         0.055
        ],
+       "normal_is": "outward (sign from the CAD-01 mesh)",
        "area_mm2": 0.666,
        "box_B": [
         [
@@ -3382,6 +3604,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 652.702,
          "box_B": [
           [
@@ -3478,6 +3701,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 652.702,
          "box_B": [
           [
@@ -3568,6 +3792,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 652.702,
          "box_B": [
           [
@@ -3604,10 +3829,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 340.618,
          "box_B": [
           [
@@ -3662,6 +3888,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 652.702,
          "box_B": [
           [
@@ -3775,6 +4002,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 652.702,
          "box_B": [
           [
@@ -3817,10 +4045,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 340.618,
          "box_B": [
           [
@@ -3842,6 +4071,7 @@
           0.0,
           0.989
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 18.499,
          "box_B": [
           [
@@ -3863,6 +4093,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 652.702,
          "box_B": [
           [
@@ -3916,10 +4147,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 340.618,
          "box_B": [
           [
@@ -3958,6 +4190,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 652.702,
          "box_B": [
           [
@@ -3979,6 +4212,7 @@
           0.0,
           -0.789
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 32.137,
          "box_B": [
           [
@@ -4008,6 +4242,7 @@
         0.0,
         0.989
        ],
+       "normal_is": "outward (sign from the CAD-01 mesh)",
        "area_mm2": 6.927,
        "box_B": [
         [
@@ -4046,6 +4281,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 652.702,
          "box_B": [
           [
@@ -4086,6 +4322,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 652.702,
          "box_B": [
           [
@@ -4107,6 +4344,7 @@
           0.0,
           0.989
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 18.499,
          "box_B": [
           [
@@ -4128,6 +4366,7 @@
           0.0,
           0.989
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 6.927,
          "box_B": [
           [
@@ -4153,10 +4392,11 @@
       {
        "type": "plane",
        "normal_B": [
-        0.595,
-        0.0,
-        -0.804
+        -0.595,
+        -0.0,
+        0.804
        ],
+       "normal_is": "outward (sign from the CAD-01 mesh)",
        "area_mm2": 3.712,
        "box_B": [
         [
@@ -4174,10 +4414,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 340.618,
          "box_B": [
           [
@@ -4199,6 +4440,7 @@
           0.0,
           0.147
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 0.937,
          "box_B": [
           [
@@ -4220,6 +4462,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 652.702,
          "box_B": [
           [
@@ -4241,6 +4484,7 @@
           0.0,
           0.989
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 18.499,
          "box_B": [
           [
@@ -4260,10 +4504,11 @@
       {
        "type": "plane",
        "normal_B": [
-        0.992,
-        0.0,
-        0.123
+        -0.992,
+        -0.0,
+        -0.123
        ],
+       "normal_is": "outward (sign from the CAD-01 mesh)",
        "area_mm2": 8.541,
        "box_B": [
         [
@@ -4281,10 +4526,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 340.618,
          "box_B": [
           [
@@ -4306,6 +4552,7 @@
           0.0,
           -0.789
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 32.137,
          "box_B": [
           [
@@ -4327,6 +4574,7 @@
           -1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 652.702,
          "box_B": [
           [
@@ -4348,6 +4596,7 @@
           0.0,
           0.147
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 0.937,
          "box_B": [
           [
@@ -4377,6 +4626,7 @@
         1.0,
         0.0
        ],
+       "normal_is": "outward (sign from the CAD-01 mesh)",
        "area_mm2": 119.145,
        "box_B": [
         [
@@ -4520,10 +4770,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 340.618,
          "box_B": [
           [
@@ -4561,6 +4812,7 @@
           1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 119.145,
          "box_B": [
           [
@@ -4673,6 +4925,7 @@
           1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 119.145,
          "box_B": [
           [
@@ -4730,6 +4983,7 @@
           1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 119.145,
          "box_B": [
           [
@@ -4785,6 +5039,7 @@
           0.0,
           0.055
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 0.666,
          "box_B": [
           [
@@ -4869,10 +5124,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 340.618,
          "box_B": [
           [
@@ -4925,10 +5181,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 340.618,
          "box_B": [
           [
@@ -5040,6 +5297,7 @@
           1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 119.145,
          "box_B": [
           [
@@ -5128,6 +5386,7 @@
           1.0,
           0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 119.145,
          "box_B": [
           [
@@ -5180,10 +5439,11 @@
         {
          "type": "plane",
          "normal_B": [
-          0.0,
-          -1.0,
-          0.0
+          -0.0,
+          1.0,
+          -0.0
          ],
+         "normal_is": "outward (sign from the CAD-01 mesh)",
          "area_mm2": 340.618,
          "box_B": [
           [
@@ -6399,15 +6659,24 @@
    "cited": true
   },
   "string_seat_C": {
-   "value": [
+   "low_friction_mu_below_0.180": [
     -2.6559,
     18.6693
    ],
-   "channel_axis_point_nearest_handoff_C": [
+   "no_sliding_mu_above_0.180": [
+    -2.7851,
+    19.3888
+   ],
+   "handoff": [
+    -2.8,
+    19.5
+   ],
+   "wall_axis_point_nearest_handoff_C": [
     -2.8049,
     19.4991
    ],
-   "source": "PlateSliderV3 Sketch1 R 1.5 seat arcs (this snapshot string_seat; channel cited from CAD-02)"
+   "which_applies": "assumed (friction and pull direction); see string_seat.seats",
+   "source": "PlateSliderV3 Sketch1: R 1.5 arcs Arc13 / Arc14 and wall Line14 (this snapshot string_seat; arc centres in C cited from CAD-02)"
   },
   "carriage_plate_thickness_mm": {
    "value": 1.9,
@@ -6422,10 +6691,12 @@
    "mirror": [
     -10.0,
     -8.1
-   ]
+   ],
+   "source": "the two large faces of PlateSliderV3 / PlateSliderV3_M, Load transforms"
   },
   "slider_flat_mm": {
    "value": 3.0,
+   "trimmed": 1.8,
    "source": "D2@Sketch1 of 2x2 / 2x1 / 4.3x0 Oblong Slider (Trimmed: 1.8)"
   },
   "slider_across_flats_mm": {
@@ -6438,11 +6709,11 @@
   },
   "wall_clearance_mm": {
    "value": 0.05,
-   "source": "derived: slot width 4.2 (all four plates) - across flats 4.1, halved; curve inner 0.05, outer 0.0500"
+   "source": "derived: slot width 4.2 (all four plates) - across flats 4.1, halved; curve inner 0.05, outer 0.04995"
   },
   "groove_floor_z_latched": {
    "value": 22.5004,
-   "source": "Cut-Extrude1 R 1.5 groove floor cylinder, axis along part x at part y 8.0004, lowest line at part y 6.5004; pivot z_B 16.0",
+   "source": "Cut-Extrude1 R 1.5 groove floor cylinder (D1@Sketch2@NutV2), axis along part x at part y 8.0004, lowest line at part y 6.5004; pivot z_B 16.0 (CAD-02 nut_pivot), pivot bore on the part origin",
    "definition": "latched = NutV2 part axes parallel to B (nut angle 0, the pose of change log section 10)"
   },
   "nock_tang_width": {
@@ -6454,6 +6725,10 @@
    "B_stow": [
     -7.1105,
     7.9264
+   ],
+   "C_computed": [
+    5.3225,
+    11.0
    ],
    "instances": [
     "3x7.5 Dowel-1",
@@ -6474,7 +6749,8 @@
   },
   "rear_slot_rear_end_arc_centre_x": {
    "value": -184.9697,
-   "all_four_plates": true
+   "all_four_plates": true,
+   "source": "R 2.1 end-cap cylinder faces of the four plate parts (slots_all_plates)"
   },
   "pin_paths_and_travel_limit": {
    "cited": true,
@@ -6542,14 +6818,54 @@
    "detail": "[100.0, 100.0]"
   },
   {
-   "name": "3x33_shank_33_dia3",
+   "name": "screw_head_seats_on_TPU_not_metal",
    "pass": true,
-   "detail": "D7@Sketch1 33.0"
+   "detail": "head underside n 6.0, pocket floor n 9.5, TPU under the head 3.5, thread 2.5, counterbore depth 4.0, cushion 7.5"
   },
   {
-   "name": "closer_rod_C_5.323_11",
+   "name": "limb_root_literals_equal_raw_dims",
    "pass": true,
-   "detail": "closer rod B(-7.1105, 7.9264) at stow; C value cited from CAD-02 linkage.closer_rod_C"
+   "detail": "every dimension quoted in the limb_root text strings is compared here with the raw part reads (part_*.json dims)"
+  },
+  {
+   "name": "pin_dimensions_from_raw_sketch",
+   "pass": true,
+   "detail": "3x33: {'shank_dia': 3.0, 'head_dia': 5.0, 'head_t': 1.0, 'head_to_clip': 33.0, 'clip_t': 0.5, 'clip_dia': 6.0, 'tail': 2.5, 'overall': 37.0}; axis line 36.0 + head 1.0; 3x7.5: {'dia': 3.0, 'len': 7.5}"
+  },
+  {
+   "name": "closer_rod_C_computed_vs_CAD02",
+   "pass": true,
+   "detail": "3x7.5 Dowel-1/-2 at B[[-7.1105, 7.9264], [-7.1105, 7.9264]] -> C[[5.3225, 11.0], [5.3225, 11.0]] against CAD-02 linkage.closer_rod_C [5.3225, 11.0]; tilt -55.1091 deg; pin pitch 22.8254"
+  },
+  {
+   "name": "slider_stadium_same_on_the_three_plain_sliders",
+   "pass": true,
+   "detail": "{\"2x2 Oblong Slider\": {\"flat_length_mm\": 3.0, \"end_radius_mm\": 2.05, \"across_flats_mm\": 4.1, \"bore_mm\": 3.0, \"flange_dia_mm\": 6.0, \"flange_mm\": 2.0, \"stadium_length_mm\": 2.0}, \"2x1 Oblong Slider\": {\"flat_length_mm\": 3.0, \"end_radius_mm\": 2.05, \"across_flats_mm\": 4.1, \"bore_mm\": 3.0, \"flange_dia_mm\": 6.0, \"flange_mm\": 1.0, \"stadium_length_mm\": 4.0}, \"4.3x0 Oblong Slider\": {\"flat_length_mm\": 3.0, \"end_radius_mm\": 2.05, \"across_flats_mm\": 4.1, \"bore_mm\": 3.0, \"flange_dia_mm\": 6.0, \"flange_mm\": 0.3, \"stadium_length_mm\": 4.0}, \"2x1 Oblong Slider Trimmed\": {\"flat_length_mm\": 1.8, \"end_radius_mm\": 2.05, \"across_flats_mm\": 4.1, \"bore_mm\": 3.0, \"flange_dia_mm\": 6.0, \"flange_mm\": 1.0, \"stadium_length_mm\": 4.0}}"
+  },
+  {
+   "name": "carriage_plate_band_from_faces",
+   "pass": true,
+   "detail": "PlateSliderV3-4 faces part z [1.9, 0.0] -> y_B [8.1, 10.0], T y 10.0000; PlateSliderV3_M-2 faces part z [-0.965, 0.935] -> y_B [-8.1, -10.0], origin B [11.7705, -9.065, -25.2659]"
+  },
+  {
+   "name": "carriage_holes_equal_CAD02_pins_at_stow",
+   "pass": true,
+   "detail": "rear [-19.1777, 6.0], front [1.2853, -4.1127], closer rod [-7.1105, 7.9264]"
+  },
+  {
+   "name": "hook_is_one_wall_two_quarter_arcs_open_to_the_rear",
+   "pass": true,
+   "detail": "Arc13 R 1.5000 span [-79.82, 10.18] deg, Arc14 R 1.5000 span [10.18, 100.18] deg (from C +x), Line14 2.0905 long on the side [0.9843, 0.1767] of the string; outline segments opposite the wall on the rear side within 3.0 mm: []"
+  },
+  {
+   "name": "carriage_upright_at_full_draw",
+   "pass": true,
+   "detail": "front - rear pin at full draw [20.0, 11.0] against C(20, 11)"
+  },
+  {
+   "name": "string_seat_friction_limit",
+   "pass": true,
+   "detail": "wall tilt 10.178 deg, tan = 0.1795; no-sliding seat C[-2.7851, 19.3888] is 0.7310 up the wall"
   },
   {
    "name": "slots_SliderBody_MidPlateV2-1",
@@ -6570,6 +6886,31 @@
    "name": "slots_MirrorSliderBody_OutPlateV2-2",
    "pass": true,
    "detail": "{\"z\": 6.0, \"walls_z\": [3.9, 8.1], \"width_mm\": 4.2, \"end_arc_centres_x\": [-184.9697, -17.7297], \"end_arc_radius_mm\": 2.1}{\"z\": 17.0, \"walls_z\": [14.9, 19.1], \"width_mm\": 4.2, \"rear_end_arc_centre_x\": [-164.9697]}[14.9, 19.166]"
+  },
+  {
+   "name": "wall_clearance_0.05_per_side",
+   "pass": true,
+   "detail": "{\"straight\": 0.05, \"front_curve_inner\": 0.05, \"front_curve_outer\": 0.04995}"
+  },
+  {
+   "name": "plane_normals_outward_sign_found_for_every_face",
+   "pass": true,
+   "detail": "90 plane faces of the treatment tables, 0 without a sign"
+  },
+  {
+   "name": "nut_sear_contact_surfaces",
+   "pass": true,
+   "detail": "nut point on the end of the lobe flat (x -191.372..-189.872) and on R 5.4652 about the pivot; sear point on {'radius_mm': 1.25, 'centre_B_xz': [-191.261, 15.78], 'residual_mm': 0.0, 'concave': True, 'outward_normal_xz': [0.03, -1.0]}; sear underside flat x -191.135..-190.222, 0.918 long, point 0.247 past its end; nearest fillet or chamfer face (box distance in x-z, must be clear of the point): {'NutV2': (3.063, 'NutV2', 'Fillet1'), 'Sear': (0.886, 'Sear', 'Fillet1')}; sear Chamfer1 1.159 away"
+  },
+  {
+   "name": "sear_trigger_contact_surfaces",
+   "pass": true,
+   "detail": "sear point on {'radius_mm': 1.25, 'centre_B_xz': [-205.813, 7.597], 'residual_mm': 0.0001, 'concave': True, 'outward_normal_xz': [0.89, -0.45]}; trigger point 0.0004 from the Fillet1 R 0.25 surface (axis B x, z [-206.687, 7.99])"
+  },
+  {
+   "name": "groove_floor_z_latched_from_raw_face",
+   "pass": true,
+   "detail": "floor cylinder R 1.5000 at part y 8.0004 -> lowest line part y 6.5004; pivot z_B 16.0; nut angle in the saved pose 0.7490 deg"
   },
   {
    "name": "preload_primary_handoff_convention_vs_194.02",
