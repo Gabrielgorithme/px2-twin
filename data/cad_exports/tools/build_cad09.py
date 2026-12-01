@@ -512,7 +512,7 @@ latch = {
     },
     "contacts_vs_treatments": {
         "nut_sear": {"nut_point_B": S02["nut_sear_contact"]["nut_point_B"], "sear_point_B": S02["nut_sear_contact"]["sear_point_B"],
-                     "edges": "no treatment on either contact edge. The nearest are the sear nose chamfer 0.2, 1.15 mm ahead of the sear contact point (x -190.22 vs -191.38), and the nut's R 0.5 rear fillet 2.7 mm above it (z 19.6 vs 16.93)",
+                     "edges": "no treatment on either contact edge. The nearest are the sear nose chamfer 0.2, 1.16 mm ahead of the sear contact point (x -190.22 vs -191.38), and the nut's R 0.5 rear fillet 2.7 mm above it (z 19.6 vs 16.93)",
                      "y_overlap": "nut y -3.4..3.4 (full width at the shelf; its 3 mm groove is in the head, z 22.5 and above), sear y -5.25..5.25: overlap y -3.4..3.4 = 6.8 mm (CAD-02); section drawn in CAD-09_figures/nut_sear_section_x.png"},
         "sear_trigger": {"sear_point_B": [-206.929, 5.25, 8.161], "trigger_point_B": [-206.883, 5.25, 8.146], "vertex_gap_mm": 0.049,
                          "edges": "the trigger's contact edge is Fillet1 R 0.25 (between the -x face and the R 5 top of the catch); the sear side carries no treatment there (its tail chamfer 0.2 is 1.8 mm lower, z 6.3..6.4)",
