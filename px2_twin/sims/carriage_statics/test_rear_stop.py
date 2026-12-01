@@ -104,18 +104,18 @@ def test_lever_row_shows_the_bound_that_sets_its_status(frozen):
 
 
 def test_draw_strain_rear_stop_row(frozen):
-    _, _, df, dch, _, _ = frozen
-    by = {c.id: c for c in dch}
-    old = by["draw_strain"]
-    assert old.value == round(df.peak_strain_pct, 3)
+    _, _, df, dch, out, by = frozen
+    old = {c.id: c for c in dch}["draw_strain"]
+    assert old.value == round(df.peak_strain_pct, 3)  # draw_force's row as merged
+    assert "draw_strain_rear_stop" not in {c.id for c in dch}  # draw_force untouched
     new = by["draw_strain_rear_stop"]
-    mx = max(p.strain_pct for p in df.overtravel_points)
+    end = out.rear_stop_string_x_B
+    mx = max(p.strain_pct for p in df.overtravel_points if p.string_x_B >= end - 1e-9)
     assert new.value == round(mx, 3)
     assert new.limit == old.limit
     assert new.value > old.value
-    assert "10.000" in new.note
-    ids = [c.id for c in dch]
-    assert ids.index("draw_strain_rear_stop") == ids.index("draw_strain") + 1
+    assert out.overtravel_strain_total_pct > out.overtravel_strain_pct
+    assert "10.0" in new.note
 
 
 def test_forces_linear_in_string_force():

@@ -52,6 +52,10 @@ class CarriageStaticsOutput(BaseModel):
     worst_N_abs_overtravel_N: float | None = None
     worst_C_overtravel_N: float | None = None
     jam_overtravel: bool | None = None
+    # Limb strain over the same range (draw_force overtravel_points up to the rear stop), E-free
+    overtravel_strain_pct: float | None = None  # bending, max
+    overtravel_strain_at_string_x_B: float | None = None
+    overtravel_strain_total_pct: float | None = None  # bending + membrane, max
     # Hand-force peak over the whole travel: `points` (CAD Load kink curve) then `overtravel_points` (hooks)
     hand_peak_whole_travel_N: float | None = None
     hand_peak_xR_B: float | None = None

@@ -180,6 +180,15 @@ def _overtravel(design: DesignSpec, df: DrawForceOutput, x_full: float, xb: floa
         worst_C_overtravel_N=max(p.C_N for p in pts),
         jam_overtravel=any(p.jam for p in pts if p.F_N > 5.0),
     )
+    # limb strain over the same range, from draw_force's over-travel (geometry only, E-free)
+    dsel = [p for p in ovp if p.string_x_B >= x_end - 1e-9]
+    sb = max(dsel, key=lambda p: p.strain_pct)
+    st = [p.strain_total_pct for p in dsel if p.strain_total_pct is not None]
+    fields.update(
+        overtravel_strain_pct=float(sb.strain_pct),
+        overtravel_strain_at_string_x_B=float(sb.string_x_B),
+        overtravel_strain_total_pct=float(max(st)) if st else None,
+    )
     return dict(fields=fields, pts=pts)
 
 
@@ -207,6 +216,7 @@ def _rear_stop_checks(sim: str, design: DesignSpec, ov: dict) -> list[CheckResul
     wb = f["worst_bend_overtravel_MPa"]
     wh = f["worst_hand_overtravel_N"]
     jam = bool(f["jam_overtravel"])
+    ss = f["overtravel_strain_pct"]
     return [
         CheckResult(
             id="carriage_flank_pressure_rear_stop",
@@ -259,6 +269,31 @@ def _rear_stop_checks(sim: str, design: DesignSpec, ov: dict) -> list[CheckResul
             validation_level="simulated",
             fix_id="#1",
             note=where,
+        ),
+        # SUP 2026-12-01 03:50 (audit STR-09.1 O4): peak limb strain past full draw, same limits and rule as
+        # draw_force's draw_strain, whose row is untouched. Emitted here, with the other rear-stop rows, so that
+        # draw_force's outputs and checks stay exactly as merged (see docs/strings/baseline.md section 10).
+        CheckResult(
+            id="draw_strain_rear_stop",
+            sim=sim,
+            name="Peak limb surface strain, full draw to rear stop",
+            value=round(ss, 3),
+            limit=lim.limb_strain_fail_pct,
+            unit="%",
+            margin=round(lim.limb_strain_fail_pct - ss, 3),
+            status=("FAIL" if ss > lim.limb_strain_fail_pct
+                    else ("WARN" if ss > lim.limb_strain_warn_pct else "PASS")),
+            validation_level="simulated",
+            fix_id="#32",
+            note=(f"Bending strain, max over draw_force overtravel_points up to the rear stop string x "
+                  f"{f['rear_stop_string_x_B']:.3f}, at string x {f['overtravel_strain_at_string_x_B']:.3f}; with "
+                  f"the membrane term "
+                  + (f"{f['overtravel_strain_total_pct']:.3f} %" if f['overtravel_strain_total_pct'] is not None
+                     else "n/a")
+                  + f". Solved with the string bent at y {f['overtravel_kink_y_B']} (hook plates, outer face of "
+                  f"plates_sliders.plate_y_band) on the string lengths of the CAD Load pose. Geometry only, "
+                  f"independent of E. Same limits (warn {lim.limb_strain_warn_pct} / fail "
+                  f"{lim.limb_strain_fail_pct} %) and rule as draw_strain (draw_force, full draw, unchanged)."),
         ),
     ]
 

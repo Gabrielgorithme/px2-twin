@@ -205,7 +205,7 @@ class DrawForceSim(SimModule):
     name = "draw_force"
     label = "Limbs, Cams & Strings (XY)"
     plane = "XY"
-    version = "1.2.0"  # STR-12: row draw_strain_rear_stop. STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
+    version = "1.1.1"  # STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
     requires = []
     design_sections = ("limbs_strings", "limits", "solver", "carriage", "plates_sliders")
     OutputModel = DrawForceOutput
@@ -742,35 +742,6 @@ class DrawForceSim(SimModule):
                 fix_id="#32",
                 note="Geometry-only strain; independent of E.",
             ),
-        ]
-        # STR-12 (SUP 2026-12-01 03:50, audit STR-09.1 O4): the peak limb strain past full draw, up to the rear
-        # stop, on the holder the over-travel was solved on. Same limits and status rule as draw_strain, whose
-        # row, value and limits are unchanged. No row when there is no over-travel.
-        if ov_pts:
-            ov_b = max(ov_pts, key=lambda q: q.strain_pct)
-            ov_t = max((q.strain_total_pct for q in ov_pts if q.strain_total_pct is not None), default=None)
-            ov_strain = float(ov_b.strain_pct)
-            checks.append(CheckResult(
-                id="draw_strain_rear_stop",
-                sim=self.name,
-                name="Peak limb surface strain, full draw to rear stop",
-                value=round(ov_strain, 3),
-                limit=lim.limb_strain_fail_pct,
-                unit="%",
-                margin=round(lim.limb_strain_fail_pct - ov_strain, 3),
-                status=("FAIL" if ov_strain > lim.limb_strain_fail_pct
-                        else ("WARN" if ov_strain > lim.limb_strain_warn_pct else "PASS")),
-                validation_level="simulated",
-                fix_id="#32",
-                note=(f"Bending strain, max over overtravel_points (string x {full_string_x:.3f} to {ov_end:.3f}), at "
-                      f"string x {ov_b.string_x_B:.3f}; with the membrane term "
-                      + (f"{ov_t:.3f} %" if ov_t is not None else "n/a")
-                      + f". Solved with the string bent at y {ky_ov:.3f} (hook plates, outer face of "
-                      f"plates_sliders.plate_y_band) on the string lengths of the CAD Load pose; the over-travel "
-                      f"end is the more rearward of rear stop + carriage.hx and rear stop + latch seat dx. "
-                      f"Geometry-only; independent of E. Same limits and rule as draw_strain."),
-            ))
-        checks += [
             CheckResult(
                 id="draw_brace_tension",
                 sim=self.name,
