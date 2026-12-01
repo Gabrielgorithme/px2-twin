@@ -14,7 +14,7 @@ For any point u in [0, 1] of the full cycle, one `CycleSample` with:
 - what is not known at that point and which lane owns it (`missing`);
 - the phase, the segment and the native sim coordinate behind u.
 
-Every value carries its `source` (the sim), its `provenance` and its `basis` (section 5.1). A value is `simulated` only where its sim solved that point of the cycle: a sim output on assumed inputs (E 35 GPa assumed, friction assumed). A sim state shown outside its sim's window, a right-side value obtained by mirroring and a motion written by the adapter are `assumed`. No value is `measured`.
+Every value carries its `source` (the sim), its `provenance` and its `basis` (section 5.1). A value is `simulated` only where its sim solved that point of the cycle: a sim output on assumed inputs (E 35 GPa assumed, friction assumed). A sim state shown outside its sim's window, a right-side value obtained by mirroring and a motion written by the adapter are `assumed`. No value is `measured`. In the timeline of a calibrated run (`docs/core/calibration.md`) the values are still `simulated`; the note of the slot friction forces states the provenance in force of the friction coefficient (`measured input` when it was measured, `assumed input` otherwise).
 
 Nothing is invented silently. Where no sim covers a point, the value is absent and a `missing` entry says why, or it is a held state flagged `basis: "held"`. Where two sims disagree at a hand-over, the jump is kept and listed as a `seam` (section 7); it is not smoothed.
 

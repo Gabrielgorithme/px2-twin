@@ -1,7 +1,7 @@
 {
  "task": "TRIG-12",
- "state": "doing",
- "audits": 2,
+ "state": "parked",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -66,12 +66,33 @@
    "to": "doing",
    "by": "TRIG",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T17:37:15+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T17:41:13+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T18:06:23+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-W",
+   "note": "failed audit 3 times; see ops/audits/TRIG-12.*.md"
   }
  ],
  "branch": "task/TRIG-12",
- "by": "TRIG",
- "time": "2026-12-01T15:50:46+01:00",
- "note": "",
- "commit": "3b71713520e3553e4ff1ae14b44a864138d92c16",
+ "by": "AUD-W",
+ "time": "2026-12-01T18:06:23+01:00",
+ "note": "failed audit 3 times; see ops/audits/TRIG-12.*.md",
+ "commit": "d41520320c0e808fe5d2c9dacd7559c2f19298ce",
  "auditor": "AUD-W"
 }
