@@ -1,6 +1,6 @@
 {
  "task": "STOW-01",
- "state": "doing",
+ "state": "auditing",
  "audits": 0,
  "attempts": 0,
  "history": [
@@ -10,10 +10,26 @@
    "to": "doing",
    "by": "VIS",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T14:16:57+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "VIS",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T14:19:01+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
   }
  ],
  "branch": "task/STOW-01",
- "by": "VIS",
- "time": "2026-12-01T13:08:34+01:00",
- "note": ""
+ "by": "AUD-W",
+ "time": "2026-12-01T14:19:01+01:00",
+ "note": "",
+ "commit": "5b3aa9af1dc987cf58f69acf5241ecc3e3b435c3",
+ "auditor": "AUD-W"
 }
