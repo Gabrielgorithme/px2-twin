@@ -1,5 +1,5 @@
 # BAL-11 The losses the shot models lack: limb modes, string mass and axle friction, against BAL-06's efficiency gap at 154 gr
-Branch `task/BAL-11`, 2026-12-01, WINDER, lane BAL. One session.
+Branch `task/BAL-11`, 5 commits ahead of origin/main, 2026-12-01, WINDER, lane BAL. One session.
 
 ## Result
 New option module `px2_twin/sims/shot_dynamics/losses.py` on BAL-03's model, with `model.py` untouched. It adds Craig-Bampton limb modes (Euler-Bernoulli FE, fixed interface, inertial and axial-load coupling to β), a segmented string with free particles (transverse and axial waves), axle friction on the CAD's Ø6 pin, and hysteresis from BAL-06's loss factor. Also new: `losses_study.py`, `test_losses.py` (4 tests), `docs/ballistics/losses.md` and `losses_study_frozen_2026_11_29.txt`. All `simulated`, inputs `assumed`, an estimate, not validated.
@@ -56,4 +56,4 @@ Found and noted in passing:
 - **Gabriel**: the 154 gr chronograph reading (doc §6) is the cheapest way to decide between the twin and BAL-06's evidence.
 
 ## Tests
-Package: `python -m pytest -q -p no:cacheprovider px2_twin/sims/shot_dynamics/test_losses.py`: 4 passed. Full suite: FILLED BELOW.
+Package: `python -m pytest -q -p no:cacheprovider px2_twin/sims/shot_dynamics/test_losses.py`: 4 passed. Full suite: `python -m pytest -q -p no:cacheprovider` on WINDER, 2026-12-01, at commit 69da43a (code final; later commits are doc/report only): **525 tests, 525 passed**, exit 0, no F or E in the progress marks; warnings only (starlette deprecation, scipy quad roundoff). About 80 min under load (event logged). No existing test, threshold or check changed; `model.py` untouched (`git diff origin/main --stat`: new files only).
