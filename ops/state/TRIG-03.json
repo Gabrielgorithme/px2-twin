@@ -1,7 +1,7 @@
 {
  "task": "TRIG-03",
- "state": "auditing",
- "audits": 2,
+ "state": "parked",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -101,12 +101,19 @@
    "to": "auditing",
    "by": "AUD-M2",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T16:34:23+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-M2",
+   "note": "failed audit 3 times; see ops/audits/TRIG-03.*.md"
   }
  ],
  "branch": "task/TRIG-03",
  "by": "AUD-M2",
- "time": "2026-12-01T15:53:27+01:00",
- "note": "",
+ "time": "2026-12-01T16:34:23+01:00",
+ "note": "failed audit 3 times; see ops/audits/TRIG-03.*.md",
  "commit": "3d28fca987114f196ef0a9943c0c5e243ee19409",
  "auditor": "AUD-M2"
 }
