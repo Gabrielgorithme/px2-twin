@@ -1199,8 +1199,12 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
                                          "its material is set by the trigger spec (TRIG-09, TRIG-10) and assigned in the CAD by CAD-05. Red until then"),
 }
 for _sec in ("limits", "solver"):
-    for _k in DesignSpec.model_fields[_sec].annotation.model_fields:
-        FIELD_MAP[f"{_sec}.{_k}"] = NotCad("rule" if _sec == "limits" else "solver", f"{_sec} setting, no CAD counterpart")
+    for _k, _f in DesignSpec.model_fields[_sec].annotation.model_fields.items():
+        # A sub-model (CORE-02 DesignTarget: value, unit, provenance, source, note) is a rule leaf per field.
+        _subs = list(_f.annotation.model_fields) if hasattr(_f.annotation, "model_fields") else [None]
+        for _s in _subs:
+            FIELD_MAP[f"{_sec}.{_k}" + (f".{_s}" if _s else "")] = NotCad(
+                "rule" if _sec == "limits" else "solver", f"{_sec} setting, no CAD counterpart")
 for _k in ("name", "description"):
     FIELD_MAP[_k] = NotCad("model", "preset metadata")
 

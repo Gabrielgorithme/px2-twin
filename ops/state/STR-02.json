@@ -1,7 +1,7 @@
 {
  "task": "STR-02",
- "state": "auditing",
- "audits": 2,
+ "state": "done",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -80,12 +80,26 @@
    "to": "auditing",
    "by": "AUD-W",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T07:32:09+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W",
+   "note": "audit #3 pass"
+  },
+  {
+   "t": "2026-12-01T08:01:27+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/STR-02",
- "by": "AUD-W",
- "time": "2026-12-01T06:58:55+01:00",
- "note": "",
+ "by": "SUP",
+ "time": "2026-12-01T08:01:27+01:00",
+ "note": "merged into main",
  "commit": "791a832cbbab33b1d410433f25d94eea990c3a32",
  "auditor": "AUD-W"
 }
