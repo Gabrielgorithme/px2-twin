@@ -14,7 +14,7 @@ python -m px2_twin.cli drift --preset asbuilt_2026_11_30   # same, through the t
 | 0 | no unexplained drift |
 | 1 | unexplained drift, or a CAD value the tool is built to read could not be read (`unread`); with `--strict`: also any CAD value still `pending` |
 | 2 | usage error (unknown preset, missing or unparsable snapshot file) |
-| 3 | a file in `data/cad_snapshots/` is not listed in `KNOWN_SNAPSHOTS` (a CAD pass drift has not seen); add a reader or classify the file, or pass `--allow-stale` |
+| 3 | a file in `data/cad_snapshots/` is not listed in `KNOWN_SNAPSHOTS`, or an entry of `data/cad_exports/` is not listed in `KNOWN_EXPORTS` (a CAD pass drift has not seen); add a reader or classify the entry, or pass `--allow-stale` |
 
 A match printed as `MATCH-DOC` has a value quoted from a document on its CAD side, not a snapshot read. It cannot turn red after a CAD pass until a snapshot exports that value. The count is printed under each preset and listed in the JSON (`match_on_document_only`).
 
@@ -22,7 +22,7 @@ A match printed as `MATCH-DOC` has a value quoted from a document on its CAD sid
 
 1. **CAD readings** (`read_cad`). Every value carries its source.
    - `snapshot`: read by code from `data/cad_snapshots/2026-11-30_trigger_zone_envelope.json` (geometry), `2026-11-30_latch_parts_side_faces_B.json` (nut faces) and `2026-11-30_CAD-00_positions.json` (CAD-00: saved Load pose, mechanism stowed; pin positions and the component list with file, configuration, suppression flag and transform).
-   - `document`: quoted from `CAD_CHANGES_2026-11-29.md` (the 2026-11-30 06:44 copy in `Handoff_2026-11-29`, which has sections 7–10 that the `Claude outputs` copy lacks), `HANDOFF.md` or `TRANSLATION_SHEET.md`, with the section. Used only where no snapshot carries the value. The rear stop x −183.52 is in this class although the envelope file contains it: the export was given that number as an input and wrote it back.
+   - `document`: quoted from `CAD_CHANGES_2026-11-29.md` (the 2026-11-30 06:44 copy in `Handoff_2026-11-29`, which has sections 7–10 that the `Claude outputs` copy lacks), `HANDOFF.md` or `TRANSLATION_SHEET.md`, with the section. Used only where no snapshot carries the value. The rear stop x −183.52 that the envelope file contains is in this class: the export was given that number as an input and wrote it back. Since the CORE-09 rework it is only a cross-check; the rear stop itself is read from the PinPaths sketch in the CAD-02 snapshot.
    - **A feature is found by where it is, never by the size the twin expects.** One reader function per feature group, each declaring the keys it must produce:
 
      | Reading | How the feature is located | What is reported |
@@ -43,9 +43,10 @@ A match printed as `MATCH-DOC` has a value quoted from a document on its CAD sid
      | lever reach, tip x, top z | `PlateArm-1` outer loops in the stow pose (and `PlateArm_ M-1` for the mirror check) | extreme points |
      | crank margin at stow | CAD R + L − distance from the saved rear pin to the lever pivot bore | mm |
      | R, L, pivots, α | the SolidWorks dimensions and landmark bores recorded in the envelope | as recorded |
+     | rear stop x | in the CAD-02 snapshot's `pin_paths.as_drawn` sketch `PinPaths-SliderBody_SlotMaster`, the one line parallel to x that holds the rear pin of the saved pose | x of its rear end (−183.5197); z of the line |
 
-   - A reader that cannot find its feature (part gone, slot not straight, walls and round ends disagreeing, a third face in the nut groove, one closer-rod stub of two, the CAD-00 file missing) does not raise. Its keys go to `Readings.failed` with the reason, and every row that needs them gets status **`unread`**, which fails the run like a drift. `pending` is reserved for values no source gives at all.
-2. **Field map** (`FIELD_MAP`). Every leaf of `DesignSpec` is listed once, either as `Cad` (compared) or `NotCad` with a category and a reason: `assumed`, `material`, `model`, `rule`, `solver`, or `pending` (a CAD counterpart exists but no source gives its value yet). `tests/test_drift.py` fails if a new DesignSpec field is not classified.
+   - A reader that cannot find its feature (part gone, slot not straight, walls and round ends disagreeing, a third face in the nut groove, one closer-rod stub of two, the CAD-00 file missing) does not raise. Its keys go to `Readings.failed` with the reason, and every row that needs them gets status **`unread`**, which fails the run like a drift. `pending` is reserved for values the CAD does not contain (no stop feature, no finger pad, no grip feature) or that no read gives (the contact edge radius).
+2. **Field map** (`FIELD_MAP`). Every leaf of `DesignSpec` is listed once, either as `Cad` (compared) or `NotCad` with a category and a reason: `assumed`, `material`, `model`, `rule`, `solver`, or `pending` (a CAD counterpart is meant, but the CAD has no feature for it or no read gives it; the reason names which). `tests/test_drift.py` fails if a new DesignSpec field is not classified.
 3. **Tolerances.** Positions 0.01 mm (the twin holds B positions to 2 decimals; the world-to-B residual is 0.0033 mm). Sizes 0.001 mm: radii, widths, thicknesses and diameters do not depend on the frame and the snapshots give them to 1e-6; the stow-curve wall clearance is 0.05 mm in all, so a size row has to see a few micrometres. Angles 0.01°. A quoted value carries its printed rounding.
 4. **Derived rows.** Consequences of the twin's numbers compared with the CAD:
    - crank angle α at stow, catch, full draw and rear stop; crank margin at stow; crank pin position at stow;
@@ -63,31 +64,40 @@ A match printed as `MATCH-DOC` has a value quoted from a document on its CAD sid
 
 Rules and limits (`stow.zmax_mm`, `lever.max_cad_angle_deg`, the lever-space rule) are shown as `info` beside the CAD value they refer to. They are never compared and never changed by this tool.
 
-**Grip radius.** `lever.grip_radius_mm` is where the hand acts. No CAD source defines that point, so the field is `pending`, not compared. The tool shows the lever's farthest point from the pivot beside it (227.462) and checks only that the grip radius does not exceed it. `frozen_2026_11_29` fails that check: its grip point B(−1.24, −5.86), R 228.96, is 1.5 mm beyond the lever as built.
+**Grip radius.** `lever.grip_radius_mm` is where the hand acts. The CAD has no grip feature (CAD-02), so the field stays `pending`. Beside it the tool shows CAD-02's proposed point, the ArmSpacer-1 centroid at R 216.7747, which CAD-02 itself labels an assumption. Two bounds are compared: the grip radius must not exceed the lever's farthest point (227.462), and it must lie on the ArmSpacer (203.21…227.46 from the pivot). `frozen_2026_11_29` fails both: its grip point B(−1.24, −5.86), R 228.96, is beyond the lever as built.
+
+**Materials.** `latch.nut_material_name` and `latch.sear_material_name` are compared with the material the CAD assigns (CAD-02 `materials.assigned`, cross-checked against the CAD-01 pack). The comparison drops the SolidWorks database suffix (`6061-T6 (SS)` → `6061-T6`) and nothing else. Both rows are red on every preset (twin 7075-T6 and 4140 steel, CAD 6061-T6). They are not explained and not copied into a preset: the nut and the sear hold the string, the material is set by the trigger spec (TRIG-09, TRIG-10) and assigned in the CAD by CAD-05.
+
+**Strings.** The Load primary string is compared in the handoff convention, +y half: straight + kink arc + span + cam wrap spline. The twin side is computed by `draw_force`'s own `_primary_wrap` at the Load pose with the CadSnapshot (the string every draw-force number rests on, 166.496 per half). The CAD side is CAD-02's sketch read (164.810). The body volume / area figures of the snapshot are not lengths and are not used. Rows `derived:string_primary_half`, `_parts`, `_kink_centre`, `_z`, `_cam_point`: drift, not explained, until STR-11 has run the CAD string. `limbs_strings.delta_Lp_mm` is still counted from the twin's zero and keeps its explanation (Gabriel's +20 mm).
+
+**Diagnosed rows.** `DIAGNOSED` entries attach a cause named by the CAD lane to a drift row without changing its status: the row stays red and the note says "Cause named, still red". Like explanations they pin both values. Two today: the midarm pair offset (A. Arm mate Distance1 = 0.55) and CableKnob-2 / A. Handles (HandleMiddle 21.1 with the one-sided mate Coincident5).
+
+**Midarm pair.** The twin holds `t_midarm_mm` 2.5 and `midarm_gap_half_mm` 0.5: two plates mirrored about y 0 with a 1 mm gap, ±(0.5…3.0). The CAD pair is face to face with no gap, +y plate 0.5…3.0 and −y plate −2.0…0.5 (CAD-02). The plate thickness is a CAD value; the half gap is not: 0.5 is the joint face of a pair that sits 0.5 mm off centre. `DesignSpec` cannot hold an off-centre pair, so no preset can carry the CAD band and `derived:midarm_neg_band_y` stays red. `slider_beam` loads the rear pin over the twin's bands; with the CAD bands its D2 dowel bending is 214.70 MPa and its flank pressure 31.37 MPa, against 187.47 and 28.91 (simulated, audit CORE-09.1 finding 2, report CORE-09). A request to the TRIG lane (TRIG-17) carries these numbers.
 
 **Dowel diameter.** `plates_sliders.dowel_d_mm` is used by `carriage_statics` and `slider_beam` for the two carriage pins. The field row is the rear pin. The crank pin is a separate row and a change there is not reported on the field.
 
-**Rear stop.** `carriage.rear_stop_x_B` is compared with the quoted −183.52 only (`MATCH-DOC`). What the CAD geometry says about it is the bound row: the rear slot's round end is centred at x −184.97.
+**Rear stop.** `carriage.rear_stop_x_B` is compared with the rear end of the rear-pin line of the PinPaths sketch, x −183.5197, which CAD-02 read from `SliderBody_OutPlateV2-1` with `ISketch.GetLines2` (`pin_paths.as_drawn` in `2026-12-01_asbuilt.json`). Four cross-checks stand beside it: the quoted −183.52 (`doc:rear_stop_x`; the envelope export's α at the rear stop was computed with that quoted x, so `derived:alpha_rear_stop` uses it too), CAD-02's slot-derived value `pin_paths.rear.x_from` (`asb:rear_stop_x_slot`), the second sketch `PinPathsLocal` (`asb:rear_stop_x_local`) and the line's z against the rear slot centre line (`asb:rear_path_z`). The bound row stays: the rear slot's round end is centred at x −184.97. Until audit CORE-09.1 the row was `MATCH-DOC` on the quoted value and a CAD pass that moved the rear stop was not seen.
 
-## State on 2026-12-01
+## State on 2026-12-01 (CORE-09: CAD-02 snapshot and CAD-01 pack read)
 
 | Preset | match | of which MATCH-DOC | drift | unread | explained | pending | info |
 |---|---|---|---|---|---|---|---|
-| `frozen_2026_11_29` | 62 | 10 | 17 | 0 | 4 | 9 | 5 |
-| `asbuilt_2026_11_30` | 77 | 12 | 2 | 0 | 4 | 9 | 5 |
+| `frozen_2026_11_29` | 92 | 7 | 27 | 0 | 4 | 5 | 5 |
+| `asbuilt_2026_11_30` | 108 | 9 | 11 | 0 | 4 | 5 | 5 |
+| `asbuilt_2026_12_01` | 110 | 9 | 9 | 0 | 4 | 5 | 5 |
 
-97 rows per preset: 55 field rows (41 compared, 9 pending, 5 info), 21 derived, 17 cross-checks, 4 snapshot-layer rows.
+133 rows per preset: 55 field rows (45 compared, 5 pending, 5 info), 31 derived, 43 cross-checks, 4 snapshot-layer rows.
 
-The two drifts left on `asbuilt_2026_11_30` are CAD asymmetries that the twin's mirror models cannot represent: the midarm pair sits at y −2.0…3.0 at the rear pin (the twin mirrors the +y plate about y = 0), and CableKnob-2 is at y −27.777 against +27.677. Both are with the CAD lane.
+The 9 drifts of `asbuilt_2026_12_01`: the two CAD asymmetries (midarm pair at y −2.0…3.0; CableKnob-2 at y −27.7769), both with a cause named by CAD-02 and still red; nut and sear material; the five Load primary string rows.
 
-The 9 `pending` fields: slider y extents (2), nut stop angles (2), trigger finger radius, nut/sear contact radius, nut and sear material names, grip radius.
+The 5 `pending` fields: nut stop angles (2, not in the CAD: no stop feature), trigger finger radius (partial: no pad feature; bounded by the blade's front edge 12.54…45.92), nut/sear contact edge radius (no read gives which edge carries the contact), grip radius (no grip feature; CAD-02's ArmSpacer centroid 216.77 shown beside it).
 
-The 14 compared fields that still rest on a quoted value: limb width, thickness and E card; both string deltas; string seat (`hx`, and `zs` together with the CAD slot z); rear stop x; carriage plate thickness; slider flat, across flats and bore; slot wall clearance; groove floor z. Request `CAD-1796083011` asks for them in the next export.
+The 9 compared rows that still rest on a quoted value (`MATCH-DOC`): `carriage.hx`, α at catch and at full draw, the carriage plate thickness quoted 1.9 against the twin's band, groove floor z, `delta_Ls`, slider bore, slider flat, slot wall clearance. Limb width, thickness and card E, slider across flats and the carriage plate band are now read (CAD-02, CAD-01 pack); the quoted values are cross-check rows. The rear stop is read from the PinPaths sketch (CAD-02); its quoted value is a cross-check row too.
 
-## When CAD-02 lands
+## When the next CAD pass lands
 
-Any new file in `data/cad_snapshots/` makes the tool exit 3 until it is listed in `KNOWN_SNAPSHOTS` with what drift does with it (a reader in `read_cad`, or "not a CAD reading"). A snapshot with a new file name also needs its name in `ENVELOPE_FILE` / `LATCH_FACES_FILE` / `POSITIONS_FILE`. `tests/test_drift.py` accepts either state for the committed folder (exit 3 with unknown files, otherwise 1), so a new CAD file does not break other lanes' test suites. Readings that the new snapshot supplies should replace the `document` ones, and the `pending` fields should become `Cad` entries.
+Any new file in `data/cad_snapshots/` or new entry in `data/cad_exports/` makes the tool exit 3 until it is listed in `KNOWN_SNAPSHOTS` / `KNOWN_EXPORTS` with what drift does with it (a reader in `read_cad`, or "not a CAD reading"). A snapshot with a new file name also needs its name in `ENVELOPE_FILE` / `LATCH_FACES_FILE` / `POSITIONS_FILE` / `ASBUILT_FILE` / `PACK_DIR`. `tests/test_drift.py` accepts either state for the committed folders (exit 3 with unknown entries, otherwise 1), so a new CAD file does not break other lanes' test suites.
 
 ## Tests
 
-`tests/test_drift.py` edits copies of the snapshot files the way a CAD pass would (slot wider by 0.4 mm or by 4 µm, slot moved or shortened, curve wall changed on one plate, bore moved, closer rod moved, suppressed or deleted, limb removed, pin replaced by another part, part removed, file missing) and runs the real readers. Every reader has at least one such case (`test_every_reader_has_a_mutation_case`). On a CAD copy with the two known asymmetries removed the CLI exits 0; each edit must turn the named row into `drift` with the new CAD value, or into `unread` with the reason. Two tests check that an edit on one plate or one pin is not reported on another.
+`tests/test_drift.py` edits copies of the snapshot files the way a CAD pass would (slot wider by 0.4 mm or by 4 µm, slot moved or shortened, curve wall changed on one plate, bore moved, closer rod moved, suppressed or deleted, limb removed, pin replaced by another part, part removed, file missing) and runs the real readers. Every reader has at least one such case (`test_every_reader_has_a_mutation_case`). The CAD-02 snapshot and the CAD-01 pack (transforms, mass properties and the five meshes the readers use) are copied and edited the same way. On a CAD copy with the two known asymmetries removed, and with the twin's nut/sear materials and string written into the copy, the CLI exits 0; each edit must turn the named row into `drift` with the new CAD value, or into `unread` with the reason. Two tests check that an edit on one plate or one pin is not reported on another.
