@@ -1,7 +1,7 @@
 {
  "task": "BAL-08",
  "state": "needs_audit",
- "audits": 0,
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -17,11 +17,40 @@
    "to": "needs_audit",
    "by": "BAL",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T15:39:41+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T16:17:45+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W2",
+   "note": "audit #1: rework, see ops/audits/BAL-08.1.md"
+  },
+  {
+   "t": "2026-12-01T17:00:14+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T17:43:02+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "BAL",
+   "note": ""
   }
  ],
  "branch": "task/BAL-08",
  "by": "BAL",
- "time": "2026-12-01T15:38:35+01:00",
+ "time": "2026-12-01T17:43:02+01:00",
  "note": "",
- "commit": "b6944690f2306b53a60ae4be91bb406397375dd6"
+ "commit": "668114dca75f6a9dc86c5f3ab8676deaa1b777fd",
+ "auditor": "AUD-W2"
 }
