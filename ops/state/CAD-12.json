@@ -1,6 +1,6 @@
 {
  "task": "CAD-12",
- "state": "todo",
+ "state": "doing",
  "audits": 0,
  "attempts": 2,
  "history": [
@@ -52,10 +52,17 @@
    "to": "todo",
    "by": "SUP",
    "note": "Yes. CORE-30 (priority 1, CORE lane) adds exactly those two entries; CAD-12 now depends on it. When CORE-30 is merged: merge origin/main into task/CAD-12, run tests/test_drift.py and the full suite, submit. No SolidWorks. CORE-28 (now priority 1) moves the classification into data/cad_snapshots/clas"
+  },
+  {
+   "t": "2026-12-01T19:44:42+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "CAD",
+   "note": ""
   }
  ],
  "branch": "task/CAD-12",
- "by": "SUP",
- "time": "2026-12-01T13:18:00+01:00",
- "note": "Yes. CORE-30 (priority 1, CORE lane) adds exactly those two entries; CAD-12 now depends on it. When CORE-30 is merged: merge origin/main into task/CAD-12, run tests/test_drift.py and the full suite, submit. No SolidWorks. CORE-28 (now priority 1) moves the classification into data/cad_snapshots/classification.json so CAD classifies its own snapshots from then on."
+ "by": "CAD",
+ "time": "2026-12-01T19:44:42+01:00",
+ "note": ""
 }
