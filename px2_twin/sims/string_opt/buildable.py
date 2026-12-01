@@ -360,10 +360,11 @@ def seeds_from_map(reg, fam: str, n: int = 1) -> list[tuple]:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["search", "points"])
+    ap.add_argument("stage", choices=["search", "points", "refine"])
     ap.add_argument("--workers", type=int, required=True)
     ap.add_argument("--carriers", default="body,between,ear,slot")
     ap.add_argument("--families", default="P1_w30,P1_w25,P2")
+    ap.add_argument("--keys", default="")
     a = ap.parse_args(argv)
     store = Store()
     if a.stage == "points":
@@ -374,6 +375,25 @@ def main(argv=None):
     reg = regions()
     res_path = OUT / "search_results.json"
     results = json.loads(res_path.read_text()) if res_path.exists() else {}
+    if a.stage == "refine":
+        # continue a finished search at finer steps until the last level moves the best by < 0.1 J (acceptance 3)
+        for key in a.keys.split(","):
+            car, fam = key.split("|")
+            v = results[key]
+            steps = [(0.3125, 0.25), (0.15625, 0.125), (0.078125, 0.0625)]
+            for da, dl in steps:
+                e0 = v["E"]
+                sr = pattern_search(store, reg[car], fam, (v["x"], v["y"], v["ls"], v["dLp"]), a.workers,
+                                    steps=((da, dl),), log=lambda s: print(s, flush=True))
+                b = sr["best"]
+                v.update(x=b["x"], y=b["y"], ls=b["ls"], E=b["E"], dLp=b["row"].get("dLp_mm"))
+                v["history"] += [dict(h, step=da) for h in sr["history"][1:]]
+                results[key] = v
+                res_path.write_text(json.dumps(results, indent=1))
+                print(key, "level", da, "best", b["E"], "moved", b["E"] - e0, flush=True)
+                if b["E"] - e0 < 0.1:
+                    break
+        return
     for car in a.carriers.split(","):
         for fam in a.families.split(","):
             key = f"{car}|{fam}"
