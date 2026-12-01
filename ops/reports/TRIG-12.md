@@ -65,6 +65,10 @@ solved release motion and the string torque from the solved string contact.
   - N_ns / N_st = envelope, 800.0 / 292.0 N (legacy 748.6 / 214.8);
   - every held frame ≥ 0.99 × the latched N_ns.
 
+  A second test, `test_last_held_frame_before_the_break_carries_the_envelope` (v3, 517 N, mu 0.30), checks the frame
+  of the last held pose before the break. At mu 0.15 on the final break that pose falls on the output grid, so no
+  separate frame is written there; mutation M7 went uncaught until this test was added.
+
   The six mutations are each caught (`docs/trigger_v3/pull_model_mutations.py`, log below):
   - M4p and M5: the audit's M4′ and M5;
   - M6: the creep frames on the legacy evaluator;
@@ -175,7 +179,11 @@ string torque.
   `git ls-files --eol docs/`): not touched; CORE-29's test will list them. In my lane, TRIG-16's
   `px2_twin/sims/latch_contact/asbuilt_geometry.py` and `test_asbuilt_geometry.py` are CRLF too. I left them: a
   byte change to a test file has no place in this diff. It is a one-line `newline` job for TRIG-16's next touch.
-- **Mutation check** run on 60c023f. The hold-test change touches none of the mutated lines.
+- **Mutation check.** On 60c023f all six were caught. On 02e42c7, after the hold-test change, M7 was not caught: the
+  mu 0.15 run no longer writes a pre-break frame. With the new test (f3a3fbf), M7 and M4p were rerun and both are
+  caught. Logs: `C:\PX2work\run\TRIG.scratch\r12\mutate.log`, `mutate2.log`; the f3a3fbf rerun was printed only.
+- **TRIG-12 tests on the final commit** f3a3fbf: `test_trig12.py`, 14 passed, 1 min 45 s. The full suite ran on
+  02e42c7. f3a3fbf adds only the new test, the mutation script's subset option, and docs.
 - **Full suite** `python -m pytest -q` on commit 02e42c7, the final code (later commits change only docs and this
   report): 453 tests, no F or E, exit code 0, 27 min 42 s on Winder (log
   `C:\PX2work\run\TRIG.scratch\fullsuite2.log`; the repository's pytest configuration prints no "N passed" line,
@@ -219,5 +227,5 @@ string torque.
   - Output fields `string_seat_is_cad`, `latched_force_envelope`.
   - Every held frame and sample carries the envelope, or the settling force with the governing torque while the latch
     takes the load.
-- **Mutation log** (6/6 caught): `python docs/trigger_v3/pull_model_mutations.py . <workdir>`. My log:
-  `C:\PX2work\run\TRIG.scratch\r12\mutate.log` (copy in `audit_out/`).
+- **Mutation check** (6/6 caught with the 14 tests): `python docs/trigger_v3/pull_model_mutations.py . <workdir>
+  [names]`. Logs in `C:\PX2work\run\TRIG.scratch\r12\`.
