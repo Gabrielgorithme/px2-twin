@@ -1,0 +1,146 @@
+{
+ "base": "http://127.0.0.1:56962",
+ "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+ "window": [
+  1600,
+  1000
+ ],
+ "steps": [
+  {
+   "step": "01 Layers toggle opens the layer view, CAD source, every layer drawn",
+   "pass": true,
+   "t_s": 2.5,
+   "layers": 27,
+   "drawn": 27,
+   "contacts": [
+    "nut-sear",
+    "sear-trigger"
+   ],
+   "png": "vis07_01_cad_all_layers.png"
+  },
+  {
+   "step": "02 solo TriggerLeft-1#band1",
+   "pass": true,
+   "t_s": 3.9,
+   "y": [
+    3.75,
+    5.25
+   ],
+   "z_min": -17.6706,
+   "expected_z_min": -17.67,
+   "png": "vis07_02_solo_TriggerLeft-1_band1.png"
+  },
+  {
+   "step": "03 solo TriggerLeft-1#band0",
+   "pass": true,
+   "t_s": 5.4,
+   "y": [
+    0.0,
+    3.75
+   ],
+   "z_min": -42.9348,
+   "expected_z_min": -42.94,
+   "png": "vis07_03_solo_TriggerLeft-1_band0.png"
+  },
+  {
+   "step": "04 solo TriggerRight-1#band1",
+   "pass": true,
+   "t_s": 6.6,
+   "y": [
+    -5.25,
+    -3.75
+   ],
+   "z_min": -17.6705,
+   "expected_z_min": -17.67,
+   "png": "vis07_04_solo_TriggerRight-1_band1.png"
+  },
+  {
+   "step": "05 solo TriggerRight-1#band0",
+   "pass": true,
+   "t_s": 7.7,
+   "y": [
+    -3.75,
+    0.0
+   ],
+   "z_min": -42.9348,
+   "expected_z_min": -42.94,
+   "png": "vis07_05_solo_TriggerRight-1_band0.png"
+  },
+  {
+   "step": "06 hide Sear-1 (checkbox): not drawn, its contacts gone",
+   "pass": true,
+   "t_s": 9.5,
+   "hidden": [
+    "Sear-1#band0"
+   ],
+   "contacts": [],
+   "png": "vis07_06_cad_sear_hidden.png"
+  },
+  {
+   "step": "07 trigger halves only, every y face dashed, y0 band selected",
+   "pass": true,
+   "t_s": 12.6,
+   "drawn": [
+    "TriggerLeft-1#band0",
+    "TriggerLeft-1#band1",
+    "TriggerRight-1#band0",
+    "TriggerRight-1#band1",
+    "TriggerRight-1#pocket@y-2.25",
+    "TriggerRight-1#pocket@y-0.75"
+   ],
+   "faces_of_trigger": 8,
+   "png": "vis07_07_trigger_halves_faces.png"
+  },
+  {
+   "step": "08 v3 spec: every layer, nut-sear on the catch insert x nose dowel, sear-trigger on the tail dowel x blade insert",
+   "pass": true,
+   "t_s": 14.0,
+   "layers": 16,
+   "contacts": {
+    "nut-sear": [
+     [
+      [
+       "nut#insert",
+       "sear#nose"
+      ]
+     ],
+     6.6
+    ],
+    "sear-trigger": [
+     [
+      [
+       "sear#tail",
+       "trig#insert"
+      ]
+     ],
+     6.0
+    ]
+   },
+   "png": "vis07_08_spec_all_layers.png"
+  },
+  {
+   "step": "09 spec: trigger and pins hidden; nut, sear centre plate, cheeks and dowels remain",
+   "pass": true,
+   "t_s": 72.8,
+   "drawn": [
+    "nut#body",
+    "nut#insert",
+    "sear#centre",
+    "sear#cheek-",
+    "sear#cheek+",
+    "sear#nose",
+    "sear#tail",
+    "sear#lock"
+   ],
+   "png": "vis07_09_spec_sear_and_nut.png"
+  },
+  {
+   "step": "10 Motion toggle restores the 2D latch panel and the other panels",
+   "pass": true,
+   "t_s": 154.3,
+   "status": "2 FAIL, 5 WARN",
+   "png": "vis07_10_motion_mode_2d_app.png"
+  }
+ ],
+ "all_pass": true
+}
