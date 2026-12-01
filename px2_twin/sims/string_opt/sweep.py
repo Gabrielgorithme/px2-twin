@@ -20,8 +20,14 @@ string (165.02); dLs_rel = 0 then means "same full-draw cam pose as the CAD".
 `dLp_mm` is the primary per-half delta from the Load string (166.50); today's build is +20.
 
 Usage (repo root):
-    python -m px2_twin.sims.string_opt.sweep --stage coarse --workers 10
-    python -m px2_twin.sims.string_opt.sweep --stage report
+    python -m px2_twin.sims.string_opt.sweep --stage coarse --workers 4
+    python -m px2_twin.sims.string_opt.map_report
+
+Physical exclusions added in the rework after audit STR-02.1 (all geometry, E-free):
+- cam keep-out: the cable post may not sit inside the cam's swept radius plus the post. Each solve records
+  `post_axle_min_mm`, the least distance from the post centre to the cam axle over brace and every draw
+  position. KEEP_OUT_MM is the cam's largest pitch radius plus the CAD CableKnob with its cable loop.
+- catch: the frozen catch seats the string at CATCH_SEAT_X; a brace forward of it cannot be caught.
 """
 
 from __future__ import annotations
@@ -52,6 +58,30 @@ STRAIN_LIMIT_PCT = 1.0  # North Star default
 WIDTH_RANGE = (20.0, 30.0)  # mm, stock 25/30 ripped narrower; acceptance range
 THICKNESSES = (5.0, 6.0)  # mm, stock
 TARGET_STORED_J = 41.0  # R9-class aim (North Star 3, derived)
+# Catch: rear pin at x -35.21 (HANDOFF 3.3, 4) and string seat in the hooks C(-2.8, 19.5) -> string at x -38.01.
+CATCH_SEAT_X = -38.01
+# CableKnob (CAD-02 snapshot 2026-12-01, geometry read from the CAD): lips R 7.5, the cable loop lies in a
+# groove whose centre circle is R 7.5, cable radius 1.5 -> the post with its cable reaches R 9.0. z 18..22,
+# inside the cam's z 19.08..27.48 (CAD export 2026-11-30_v1), so cam and post share a plane.
+KNOB_WITH_CABLE_R = 9.0
+STACK_WIDTH_MM = 25.0  # the CAD limb stack (holders, clamps, cam between the pair) is built for 25 mm limbs
+# Primary track: the twin runs the R6 corner from 180 to 61.9 deg about its centre (cam frame). In the CAD export
+# mesh 2026-11-30_v1 (LeftCam, display tessellation) the R6 groove is present from 180 to 131.8 deg only. Where
+# the primary string leaves the cam past that angle, the result rests on track geometry the mesh does not
+# confirm (request CAD-1796092216). A flag, not an exclusion.
+PRI_R6_MESH_END_DEG = 131.8
+
+
+def cam_swept_radius(cad=None) -> float:
+    """Largest distance from the cam axle to either pitch curve (twin cam geometry, frozen snapshot)."""
+    cad = cad or load_snapshot()
+    (p1, _, _), (p2, _, _) = _build_cam_polylines(cad.cam, step=0.05)
+    return float(max(np.hypot(p1[:, 0], p1[:, 1]).max(), np.hypot(p2[:, 0], p2[:, 1]).max()))
+
+
+def keep_out_mm(cad=None) -> float:
+    """Least allowed distance from the cable post centre to the cam axle, at every draw position."""
+    return cam_swept_radius(cad) + KNOB_WITH_CABLE_R
 
 FIELDS = [
     "dLp_mm", "dLs_rel_mm", "post_x", "post_y", "Lp_mm", "Ls_mm", "Ls_ref_mm", "status", "error",
@@ -60,6 +90,9 @@ FIELDS = [
     "axle_full_N", "axle_axial_N", "axle_transverse_N", "column_angle_deg", "axle_dir_deg",
     "work_err_mJ", "pw_err_N", "monotonic", "n_points", "first_draw_mm", "draw_at_peak_mm",
     "F_mid_over_peak", "hand_N", "hand_at_draw_mm", "runtime_s",
+    # added in the rework (audit STR-02.1 F2): empty in rows solved before it
+    "post_axle_min_mm", "post_axle_at_draw_mm", "cable_span_min_mm", "axle_bx", "axle_by", "axle_fx", "axle_fy",
+    "pri_leave_brace_deg", "pri_leave_full_deg", "pri_leave_min_deg",
 ]
 
 
@@ -124,11 +157,36 @@ def solve_case(dLp: float, dLs_rel: float, post: tuple[float, float], width=REF_
         first_draw_mm=m.first_draw_mm, draw_at_peak_mm=m.draw_at_peak_mm, F_mid_over_peak=f_mid / m.peak_hook_N,
         hand_N=hand[0], hand_at_draw_mm=hand[1],
         runtime_s=time.perf_counter() - t0,
+        **post_axle_fields(out, post),
     )
     if keep_curve:
         row["curve"] = dict(draw=draws.tolist(), hook=hooks.tolist(),
                             strain=[p.strain_pct for p in out.points], phi=[p.phi_deg for p in out.points])
     return row
+
+
+def post_axle_fields(out, post) -> dict:
+    """Post-to-cam-axle distance and free cable span, least over brace and every solved draw position."""
+    a = np.array(post, float)
+    states = [(0.0, out.brace.axle_xy, out.brace.secondary_tangent_xy)] + [
+        (p.draw_mm, p.axle_xy, p.secondary_tangent_xy) for p in out.points]
+    d = [(float(np.hypot(*(a - np.array(ax, float)))), dr) for dr, ax, _ in states]
+    span = min(float(np.hypot(*(a - np.array(t, float)))) for _, _, t in states)
+    dmin, at = min(d)
+    cam = load_snapshot().cam
+    c6 = np.array(cam.primary_arcs[1].center, float)
+
+    def leave(st):  # where the primary leaves the cam: angle about the R6 corner centre, cam frame (180 = corner start)
+        ph = math.radians(st.phi_deg)
+        v = np.array(st.primary_tangent_xy, float) - np.array(st.axle_xy, float)
+        q = np.array([v[0] * math.cos(ph) + v[1] * math.sin(ph), -v[0] * math.sin(ph) + v[1] * math.cos(ph)]) - c6
+        return math.degrees(math.atan2(q[1], q[0])) % 360.0
+
+    lv = [leave(out.brace)] + [leave(p) for p in out.points]
+    return dict(pri_leave_brace_deg=lv[0], pri_leave_full_deg=lv[-1], pri_leave_min_deg=min(lv),
+                post_axle_min_mm=dmin, post_axle_at_draw_mm=at, cable_span_min_mm=span,
+                axle_bx=float(out.brace.axle_xy[0]), axle_by=float(out.brace.axle_xy[1]),
+                axle_fx=float(out.points[-1].axle_xy[0]), axle_fy=float(out.points[-1].axle_xy[1]))
 
 
 def _hand(design, cad, out) -> tuple[float, float]:
@@ -238,7 +296,8 @@ def at_nominal_peak(r: dict, thick: float, mode="scaled_25mm") -> dict:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", required=True)
-    ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
+    ap.add_argument("--workers", type=int, default=max(1, min(4, (os.cpu_count() or 2) - 2)),
+                    help="worker processes (default at most 4: the PCs run several lanes)")
     ap.add_argument("--out", type=Path, default=Path("audit_out/str02"))
     a = ap.parse_args(argv)
     from px2_twin.sims.string_opt import sweep_stages
@@ -286,8 +345,12 @@ def cable_limb_clearance(out, post) -> dict:
 
 
 def detail_case(dLp: float, dLs_rel: float, post: tuple[float, float], width: float, thick: float, E: float = REF_E,
-                section_mode: str = "scaled_25mm", draw_step_mm: float | None = None) -> dict:
-    """One candidate in full: metrics, curve, and the lever hand force from carriage_statics (read-only use)."""
+                section_mode: str = "scaled_25mm", draw_step_mm: float | None = None,
+                steps_div: float | None = None) -> dict:
+    """One candidate in full: metrics, curve, and the lever hand force from carriage_statics (read-only use).
+
+    steps_div divides all three draw_force solver steps together (draw step, cam polyline step, and RK4 step
+    through the step count): 2 and 4 are the convergence runs, 0.5 the coarser one."""
     from px2_twin.sims.carriage_statics.sim import SIM as CARRIAGE_SIM
     from px2_twin.sims.string_opt.metrics import with_solver
 
@@ -300,12 +363,19 @@ def detail_case(dLp: float, dLs_rel: float, post: tuple[float, float], width: fl
                        limb_thickness_mm=float(thick), E_GPa=float(E), section_mode=section_mode)
     if draw_step_mm is not None:
         d = with_solver(d, draw_step_mm=float(draw_step_mm))
+    if steps_div is not None:
+        sv = d.solver
+        d = with_solver(d, draw_step_mm=sv.draw_step_mm / steps_div,
+                        elastica_rk4_steps=int(round(sv.elastica_rk4_steps * steps_div)),
+                        cam_polyline_step_mm=sv.cam_polyline_step_mm / steps_div)
     out, m = run_metrics(d, cad)
     cs, _ = CARRIAGE_SIM.run(d, cad, {"draw_force": out})
     hand_pk = max(cs.points, key=lambda p: p.hand_N)
     return dict(
         inputs=dict(dLp_mm=dLp, dLs_rel_mm=dLs_rel, post_B=list(post), width_mm=width, thickness_mm=thick, E_GPa=E,
-                    section_mode=section_mode, draw_step_mm=d.solver.draw_step_mm, Ls_ref_mm=lref),
+                    section_mode=section_mode, draw_step_mm=d.solver.draw_step_mm,
+                    elastica_rk4_steps=d.solver.elastica_rk4_steps,
+                    cam_polyline_step_mm=d.solver.cam_polyline_step_mm, Ls_ref_mm=lref),
         metrics=m.model_dump(),
         status=classify(m),
         hand_max_N=float(hand_pk.hand_N), hand_max_at_draw_mm=float(hand_pk.draw_mm),
@@ -314,5 +384,6 @@ def detail_case(dLp: float, dLs_rel: float, post: tuple[float, float], width: fl
                    Ts=[p.Ts_N for p in out.points], Tp=[p.Tp_N for p in out.points]),
         brace_limb_xy=out.brace.limb_xy, full_limb_xy=out.points[-1].limb_xy,
         cable_limb=cable_limb_clearance(out, post),
+        post_axle=post_axle_fields(out, post),
         axle_brace=list(out.brace.axle_xy), axle_full=list(out.points[-1].axle_xy),
     )

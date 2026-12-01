@@ -5,10 +5,14 @@ docs/strings/map_sweep.csv (all cases, committed), docs/strings/map_summary.json
 
 Feasibility of a geometry for thickness t (all simulated, E assumed):
 - status ok: brace Tp > 0 and Ts > 0 (not slack), cam rotation <= 120 deg (assumed), solved, energy conserved;
-- width needed for 517 N at the nut at E 35 (scaled_25mm section) <= 30 mm (stock);
+- the cable post is outside the cam: post centre to cam axle >= KEEP_OUT at every draw position (audit F2);
+- the brace is at or behind the frozen catch seat, brace x <= CATCH_SEAT_X (audit F5);
+- width needed for 517 N at the nut at E 35 (scaled_25mm section) <= 30 mm (stock). The CAD limb stack takes
+  25 mm; every pick is also given at <= 25 mm (audit F3);
 - peak strain <= cap, where strain = bending (t/2 * kappa) + an upper bound of the membrane term
   (full axle load as axial force on 2 limbs). The larger of the two definitions is used (audit STR-01.1 O1).
-At 517 N the stored energy is 517 * fill * stroke, so at fixed peak, energy and fill rank the same.
+At 517 N the stored energy is 517 * fill * stroke. Picks are ranked by that energy (decision 2026-12-01 02:37);
+the best fill is reported next to it because the task asks for it.
 
 Usage: python -m px2_twin.sims.string_opt.map_report [--src audit_out/str02] [--out docs/strings]
 """
@@ -24,11 +28,29 @@ from pathlib import Path
 import numpy as np
 
 from px2_twin.sims.string_opt.sweep import (
-    FIELDS, PEAK_NOMINAL_N, POST0, REF_E, REF_T, REF_W, TARGET_STORED_J, I_single, membrane_strain_pct,
-    read_rows, width_for_peak,
+    CATCH_SEAT_X, FIELDS, PEAK_NOMINAL_N, POST0, PRI_R6_MESH_END_DEG, REF_E, REF_T, REF_W, STACK_WIDTH_MM, TARGET_STORED_J, I_single,
+    keep_out_mm, membrane_strain_pct, read_rows, width_for_peak,
 )
 
 WMAX = 30.0
+KEEP_OUT = keep_out_mm()  # mm, cam swept radius + CableKnob with its cable loop
+# Rows of the first sweep did not record the axle path. For those the post-to-axle distance is estimated as
+# the distance to this segment, which spans the axle positions of the rows that did record it (checked in
+# main(): summary key axle_envelope_check). Rows whose anchor is within 60 mm of it were re-solved (stage axle).
+AXLE_ENVELOPE = ((-70.0, 132.0), (-69.3, 47.3))
+EXTRA_FIELDS = ["stage", "post_axle_src", "cam_clear_mm", "catch_ok", "pri_in_mesh_groove", "width517_t5_mm", "strain_t5_pct",
+                "stored517_J", "valid_1.0_w30", "valid_1.0_w25", "reject_1.0_w30"]
+
+
+def ref_axle_path():
+    return AXLE_ENVELOPE
+
+
+def dist_to_path(p, path=AXLE_ENVELOPE) -> float:
+    a, b, q = np.array(path[0], float), np.array(path[1], float), np.array(p, float)
+    d = b - a
+    t = float(np.clip(np.dot(q - a, d) / np.dot(d, d), 0.0, 1.0))
+    return float(np.linalg.norm(q - (a + t * d)))
 CAPS = (0.77, 1.0, 1.2)  # 0.77: STR-05 draft (unaudited), 1.0: North Star default, 1.2: what-if
 L_FREE = 182.0
 STATUS_ORDER = ["ok", "slack", "cam_rotation", "nosolve", "no_tangent", "suspect"]
@@ -39,12 +61,15 @@ C = dict(blue="#257de0", orange="#f47230", aqua="#00b894", yellow="#f2a600", mag
 def load(src: Path) -> list[dict]:
     """All sweep rows, one per geometry. hand.csv re-solves rows to add the hand force; it is merged in."""
     rows, seen = [], {}
-    hand = {}
+    hand, axle = {}, {}
     for f in sorted(src.glob("*.csv")):
         for r in read_rows(f):
             key = (r["dLp_mm"], r["dLs_rel_mm"], r["post_x"], r["post_y"])
             if f.stem == "hand":
                 hand[key] = r
+                continue
+            if f.stem == "axle":
+                axle[key] = r
                 continue
             if key in seen:
                 continue
@@ -58,6 +83,27 @@ def load(src: Path) -> list[dict]:
                 if h.get(k) is not None and r.get(k) is not None and abs(h[k] - r[k]) > 1e-6 * max(1.0, abs(r[k])):
                     raise RuntimeError(f"hand pass does not reproduce {key} {k}: {h[k]} vs {r[k]}")
             r["hand_N"], r["hand_at_draw_mm"] = h["hand_N"], h["hand_at_draw_mm"]
+    for key, h in axle.items():  # same re-solve pattern: adds the post-to-axle distance to first-sweep rows
+        r = seen.get(key)
+        if r is not None and r.get("pri_leave_brace_deg") is None and h.get("pri_leave_brace_deg") is not None:
+            for k in ("peak_N", "fill", "strain_pct"):
+                if h.get(k) is not None and r.get(k) is not None and abs(h[k] - r[k]) > 1e-6 * max(1.0, abs(r[k])):
+                    raise RuntimeError(f"axle pass does not reproduce {key} {k}: {h[k]} vs {r[k]}")
+            for k in ("post_axle_min_mm", "post_axle_at_draw_mm", "cable_span_min_mm", "axle_bx", "axle_by",
+                      "axle_fx", "axle_fy", "pri_leave_brace_deg", "pri_leave_full_deg", "pri_leave_min_deg"):
+                r[k] = h[k]
+            if r.get("hand_N") is None:
+                r["hand_N"], r["hand_at_draw_mm"] = h.get("hand_N"), h.get("hand_at_draw_mm")
+    for r in rows:
+        if r.get("post_axle_min_mm") is not None:
+            r["post_axle_src"] = "solved"
+        else:
+            r["post_axle_min_mm"] = dist_to_path((r["post_x"], r["post_y"]))
+            r["post_axle_src"] = "envelope"
+        r["cam_clear_mm"] = r["post_axle_min_mm"] - KEEP_OUT
+        r["catch_ok"] = (r["brace_x"] <= CATCH_SEAT_X) if r.get("brace_x") is not None else None
+        lv = r.get("pri_leave_min_deg")
+        r["pri_in_mesh_groove"] = None if lv is None else bool(lv >= PRI_R6_MESH_END_DEG)
     return rows
 
 
@@ -78,8 +124,24 @@ def derive(r: dict, t: float) -> dict:
 HAND_TODAY_N = 100.93  # today's build, carriage_statics, simulated (North Star default "about 100 N")
 
 
-def feasible(r: dict, t: float, cap: float, wmax: float = WMAX, hand_cap: float | None = None) -> bool:
+def reject(r: dict, t: float, cap: float, wmax: float = WMAX) -> str:
+    """Why a geometry is not valid ('' if it is). First reason in the order of the feasibility list."""
     if r["status"] != "ok":
+        return r["status"]
+    if r["cam_clear_mm"] < 0.0:
+        return "cam_keep_out"
+    if not r["catch_ok"]:
+        return "brace_forward_of_catch"
+    d = derive(r, t)
+    if d["width"] > wmax:
+        return "width"
+    if d["eps"] > cap:
+        return "strain"
+    return ""
+
+
+def feasible(r: dict, t: float, cap: float, wmax: float = WMAX, hand_cap: float | None = None) -> bool:
+    if r["status"] != "ok" or r["cam_clear_mm"] < 0.0 or not r["catch_ok"]:
         return False
     d = derive(r, t)
     if hand_cap is not None and (d["hand517"] is None or d["hand517"] > hand_cap):
@@ -94,7 +156,12 @@ ANCHOR_SETS = {
     "y15": lambda r: r["post_y"] >= 15.0,
     # strings only: the CAD CableKnob post
     "cadpost": lambda r: abs(r["post_x"] - POST0[0]) < 1e-6 and abs(r["post_y"] - POST0[1]) < 1e-6,
+    # the knob moved along x only, at the CAD y
+    "cady": lambda r: abs(r["post_y"] - POST0[1]) < 1e-6,
 }
+# "pri" variants: the primary leaves the cam inside the R6 groove the CAD mesh shows, over the whole stroke
+for _k in ("any", "y15", "cady", "cadpost"):
+    ANCHOR_SETS[_k + "_pri"] = (lambda f: lambda r: f(r) and r.get("pri_in_mesh_groove") is True)(ANCHOR_SETS[_k])
 
 
 def best(rows, t, cap, wmax=WMAX, anchors="any", key="fill", hand_cap=None):
@@ -104,16 +171,27 @@ def best(rows, t, cap, wmax=WMAX, anchors="any", key="fill", hand_cap=None):
     return max(c, key=lambda r: r["fill"]) if c else None
 
 
-def limiting(rows, r_best, t, cap) -> dict:
-    """Which constraint stops the fill rising: best fill when each constraint is dropped in turn."""
-    ok = [r for r in rows if r["status"] == "ok"]
-    out = {}
-    out["without_strain_cap"] = max((r["fill"] for r in ok if derive(r, t)["width"] <= WMAX), default=None)
-    out["without_width_cap"] = max((r["fill"] for r in ok if derive(r, t)["eps"] <= cap), default=None)
-    rot = [r for r in rows if r["status"] == "cam_rotation" and derive(r, t)["eps"] <= cap
-           and derive(r, t)["width"] <= WMAX]
-    out["cam_rotation_limited_fill_max"] = max((r["fill"] for r in rot), default=None)
-    return out
+def limiting(rows, r_best, t, cap, wmax=WMAX) -> dict:
+    """Which constraint stops the curve: best fill and best energy (J at 517 N) with each constraint dropped."""
+    def top(c):
+        c = list(c)
+        if not c:
+            return None
+        return dict(fill=max(r["fill"] for r in c), energy_J=max(derive(r, t)["stored517"] for r in c), n=len(c))
+
+    def sel(status="ok", cam=True, catch=True, width=True, strain=True):
+        for r in rows:
+            if r["status"] != status or r.get("fill") is None:
+                continue
+            d = derive(r, t)
+            if ((not cam or r["cam_clear_mm"] >= 0.0) and (not catch or r["catch_ok"])
+                    and (not width or d["width"] <= wmax) and (not strain or d["eps"] <= cap)):
+                yield r
+
+    return dict(all_constraints=top(sel()), without_strain_cap=top(sel(strain=False)),
+                without_width_cap=top(sel(width=False)), without_cam_keep_out=top(sel(cam=False)),
+                without_catch=top(sel(catch=False)), over_120deg_rotation=top(sel(status="cam_rotation")),
+                discarded_suspect=top(sel(status="suspect")))
 
 
 def summarise(r: dict, t: float) -> dict:
@@ -133,6 +211,11 @@ def summarise(r: dict, t: float) -> dict:
         F_mid_over_peak=r["F_mid_over_peak"], energy_capacity_use_eta=d["eta"],
         hand_max_N_E35=d["hand517"], hand_max_N_E40=(d["hand517"] * 40 / 35) if d["hand517"] else None,
         hand_at_draw_mm=r.get("hand_at_draw_mm"),
+        post_axle_min_mm=r["post_axle_min_mm"], post_axle_src=r["post_axle_src"], cam_clear_mm=r["cam_clear_mm"],
+        cable_span_min_mm=r.get("cable_span_min_mm"), catch_margin_mm=CATCH_SEAT_X - r["brace_x"],
+        fits_25mm_stack=bool(d["width"] <= STACK_WIDTH_MM), stage=r.get("stage"),
+        pri_leave_brace_deg=r.get("pri_leave_brace_deg"), pri_leave_min_deg=r.get("pri_leave_min_deg"),
+        pri_in_mesh_groove=r.get("pri_in_mesh_groove"),
         anchor_moved=not (abs(r["post_x"] - POST0[0]) < 1e-6 and abs(r["post_y"] - POST0[1]) < 1e-6),
         provenance="simulated (E assumed 35, 30-40 GPa; section scaled_25mm assumed)",
     )
@@ -153,14 +236,22 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    ok = [r for r in rows if r["status"] == "ok"]
+    ok = [r for r in rows if r["status"] == "ok" and r["cam_clear_mm"] >= 0.0 and r["catch_ok"]]
+
+    def cls(r):
+        if r["status"] != "ok":
+            return r["status"]
+        return "cam" if r["cam_clear_mm"] < 0.0 else ("ok" if r["catch_ok"] else "catch")
+
     # 1. fill vs strain, every solved geometry, t = 5
     fig, ax = plt.subplots(figsize=(7.5, 4.8))
-    cols = {"ok": C["blue"], "slack": C["grey"], "cam_rotation": C["orange"], "suspect": C["red"]}
+    cols = {"ok": C["blue"], "slack": C["grey"], "cam_rotation": C["orange"], "suspect": C["red"],
+            "cam": C["magenta"], "catch": C["yellow"]}
     lab = {"ok": "valid", "slack": "slack at brace (invalid)", "cam_rotation": "cam rotation > 120° (invalid)",
-           "suspect": "energy not conserved (discarded)"}
-    for st in ("slack", "cam_rotation", "suspect", "ok"):
-        rr = [r for r in rows if r["status"] == st and r.get("fill") is not None]
+           "suspect": "energy not conserved (discarded)", "cam": "cable post inside the cam (invalid)",
+           "catch": "brace forward of the catch (invalid)"}
+    for st in ("slack", "cam_rotation", "suspect", "cam", "catch", "ok"):
+        rr = [r for r in rows if cls(r) == st and r.get("fill") is not None]
         if not rr:
             continue
         x = [derive(r, 5.0)["eps"] for r in rr]
@@ -206,31 +297,53 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
     fig.savefig(out / "map_fill_vs_strain.png", dpi=130)
     plt.close(fig)
 
-    # 2. best feasible fill per anchor position (t = 5, cap 1.0)
-    xs = sorted({r["post_x"] for r in rows})
-    ys = sorted({r["post_y"] for r in rows})
-    grid = np.full((len(ys), len(xs)), np.nan)
-    for i, y in enumerate(ys):
-        for j, x in enumerate(xs):
-            c = [r["fill"] for r in rows if r["post_x"] == x and r["post_y"] == y and feasible(r, 5.0, 1.0)]
-            if c:
-                grid[i, j] = max(c)
-    fig, ax = plt.subplots(figsize=(7.0, 4.2))
-    im = ax.imshow(grid, origin="lower", cmap="Blues", vmin=0.2, vmax=0.4, aspect="auto")
-    ax.set_xticks(range(len(xs)), [f"{x:.0f}" for x in xs])
-    ax.set_yticks(range(len(ys)), [f"{y:.1f}" for y in ys])
-    for i in range(len(ys)):
-        for j in range(len(xs)):
-            v = grid[i, j]
-            searched = any(r["post_x"] == xs[j] and r["post_y"] == ys[i] for r in rows)
-            ax.text(j, i, ("none" if searched else "·") if np.isnan(v) else f"{v:.3f}", ha="center", va="center",
-                    fontsize=7,
-                    color="white" if (not np.isnan(v) and v > 0.33) else C["text"])
-    ax.set_xlabel("cable anchor x in B, mm (CAD post -188.2)", fontsize=8)
-    ax.set_ylabel("cable anchor y in B, mm (CAD post 27.7)", fontsize=8)
-    ax.set_title("Best valid fill per anchor, t 5, strain ≤ 1.0 %, width ≤ 30 mm  (none: searched, nothing valid; ·: not searched)",
-                 fontsize=9, loc="left")
-    fig.colorbar(im, ax=ax, shrink=0.8).ax.tick_params(labelsize=7)
+    # 2. anchor map in B: best valid energy and best valid fill per anchor (t 5, 1.0 %, <= 30 mm)
+    anchors = sorted({(r["post_x"], r["post_y"]) for r in rows})
+    fig, axs = plt.subplots(1, 2, figsize=(12.5, 4.9))
+    for ax, (key, title, vmin, vmax, fmt) in zip(axs, (
+            ("stored517", "best valid stored energy at 517 N, J (E 35)", 16.0, 25.0, "{:.1f}"),
+            ("fill", "best valid fill factor", 0.22, 0.36, "{:.2f}"))):
+        px, py, pv, nx, ny, kx, ky, ex, ey = [], [], [], [], [], [], [], [], []
+        for (x, y) in anchors:
+            rr = [r for r in rows if r["post_x"] == x and r["post_y"] == y]
+            fe = [r for r in rr if feasible(r, 5.0, 1.0)]
+            if fe:
+                px.append(x), py.append(y)
+                pv.append(max((derive(r, 5.0)["stored517"] if key == "stored517" else r["fill"]) for r in fe))
+            elif all(r["status"] == "no_tangent" for r in rr):
+                nx.append(x), ny.append(y)
+            elif any(r["status"] == "ok" and r["cam_clear_mm"] < 0.0 for r in rr):
+                kx.append(x), ky.append(y)
+            else:
+                ex.append(x), ey.append(y)
+        ax.axhspan(-15, 15, color="#f0f0f0", zorder=0)
+        ax.axhline(0, color=C["text2"], lw=0.6, ls=":")
+        ax.add_patch(plt.Rectangle((-250.69, -35.2), 70.0, 70.4, fill=False, ec=C["text2"], lw=0.8, ls="--"))
+        ax.text(-249, 30.5, "Tensioner (CAD)", fontsize=6, color=C["text2"])
+        sc = ax.scatter(px, py, c=pv, cmap="Blues", vmin=vmin, vmax=vmax, s=46, edgecolors=C["text"], lw=0.4, zorder=3)
+        ax.scatter(nx, ny, marker="x", s=22, color=C["grey"], lw=0.9, label="no cable tangent on the R8/R28 track")
+        ax.scatter(kx, ky, marker="s", s=22, color=C["magenta"], lw=0, label="cable post inside the cam")
+        ax.scatter(ex, ey, marker="o", s=16, facecolors="none", edgecolors=C["grey"], lw=0.7,
+                   label="searched, nothing valid")
+        top = sorted(zip(pv, px, py), reverse=True)[:6]
+        for k, (v, x, y) in enumerate(top):
+            ax.annotate(fmt.format(v), (x, y), fontsize=6.5, color=C["text"], xytext=(5, 4 + 7 * (k % 3)),
+                        textcoords="offset points", arrowprops=dict(arrowstyle="-", lw=0.4, color=C["text2"]))
+        ax.scatter([POST0[0]], [POST0[1]], marker="D", s=44, color=C["orange"], zorder=4, label="CAD CableKnob")
+        sol = [r for r in rows if r.get("axle_fx") is not None]
+        if sol:
+            ax.scatter([r["axle_fx"] for r in sol] + [r["axle_bx"] for r in sol],
+                       [r["axle_fy"] for r in sol] + [r["axle_by"] for r in sol], s=2, color=C["red"], alpha=0.25,
+                       lw=0, label="cam axle, brace and full draw (solved rows)")
+        ax.set_xlim(-255, -55)
+        ax.set_ylim(-48, 135)
+        ax.set_aspect("equal")
+        ax.set_xlabel("cable anchor x in B, mm", fontsize=8)
+        ax.set_ylabel("cable anchor y in B, mm (+Y side; grey band: body, |y| < 15)", fontsize=8)
+        ax.set_title(f"Per anchor: {title}\nt 5, strain ≤ 1.0 %, width ≤ 30 mm (simulated)", fontsize=8.5, loc="left")
+        ax.legend(fontsize=6, frameon=False, loc="upper left")
+        fig.colorbar(sc, ax=ax, shrink=0.75).ax.tick_params(labelsize=7)
+        _ax_style(ax)
     fig.tight_layout()
     fig.savefig(out / "map_anchor_best_fill.png", dpi=130)
     plt.close(fig)
@@ -244,22 +357,23 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
     mk = {"slack": "x", "cam_rotation": "^", "nosolve": "s", "no_tangent": "s", "suspect": "D"}
     for ax, (name, p) in zip(axs[0], posts):
         rr = [r for r in rows if abs(r["post_x"] - p[0]) < 1e-6 and abs(r["post_y"] - p[1]) < 1e-6]
-        grid_rr = [r for r in rr if not r["stage"].startswith("contour")]
-        cont = sorted([r for r in rr if r["stage"].startswith("contour") and r["status"] == "ok"
+        grid_rr = [r for r in rr if r["stage"] in ("coarse", "fine", "edge")]
+        cont = sorted([r for r in rr if r["stage"].startswith(("contour", "refine")) and r["status"] == "ok"
                        and abs(derive(r, 5.0)["eps"] - 1.0) < 0.01], key=lambda r: r["dLs_rel_mm"])
         ok = [r for r in grid_rr if r["status"] == "ok"]
         fe = [r for r in ok if feasible(r, 5.0, 1.0)]
         nf = [r for r in ok if not feasible(r, 5.0, 1.0)]
         sc = ax.scatter([r["dLs_rel_mm"] for r in fe], [r["dLp_mm"] for r in fe], c=[r["fill"] for r in fe],
                         cmap="Blues", vmin=0.15, vmax=0.4, s=80, edgecolors=C["text"], lw=0.6,
-                        label="valid, strain ≤ 1.0 % and width ≤ 30 mm (t 5)")
+                        label="valid at 1.0 %, width ≤ 30 mm (t 5)")
         ax.scatter([r["dLs_rel_mm"] for r in nf], [r["dLp_mm"] for r in nf], c=[r["fill"] for r in nf],
                    cmap="Blues", vmin=0.15, vmax=0.4, s=80, edgecolors=C["red"], lw=1.4,
-                   label="valid curve, but strain > 1.0 % or width > 30 mm")
-        for r in ok:
+                   label="solved, but strain, width, catch or cam keep-out fails")
+        for r in ok:  # coarse labels below the marker, fine/edge labels above: the two grids interleave
+            up = r["stage"] != "coarse"
             ax.annotate(f"{r['fill']:.2f} / {derive(r, 5.0)['eps']:.2f}", (r["dLs_rel_mm"], r["dLp_mm"]),
-                        fontsize=5.5, ha="center", va="top", xytext=(0, -6), textcoords="offset points",
-                        color=C["text2"])
+                        fontsize=5, ha="center", va="bottom" if up else "top", xytext=(0, 6 if up else -6),
+                        textcoords="offset points", color=C["text2"])
         for st in ("slack", "cam_rotation", "nosolve", "no_tangent", "suspect"):
             q = [r for r in grid_rr if r["status"] == st]
             if q:
@@ -314,14 +428,15 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
         fig, ax = plt.subplots(figsize=(7.0, 4.2))
         shown, seen = [], set()
         for name, d in details.items():
-            if name.startswith("main pick") or "curve" not in d:
+            if name.startswith(("main pick", "conv |")) or "curve" not in d:
                 continue
             key = json.dumps(d["inputs"], sort_keys=True)
             if key in seen:
                 continue
             seen.add(key)
             shown.append((name, d))
-        order = [C["text"], C["blue"], C["orange"], C["aqua"], C["violet"], C["magenta"], C["yellow"]]
+        order = [C["text"], C["blue"], C["orange"], C["aqua"], C["violet"], C["magenta"], C["yellow"], C["green"],
+                 C["red"], C["grey"], "#7a5230", "#1b3a6b"]
         for (name, d), col in zip(shown, order):
             cv = d["curve"]
             ax.plot(cv["draw"], cv["hook"], color=col, lw=2, label=f"{name}: fill {d['metrics']['fill_factor']:.3f}, "
@@ -344,70 +459,109 @@ def main(argv=None):
     a = ap.parse_args(argv)
     rows = load(a.src)
     a.out.mkdir(parents=True, exist_ok=True)
+    for r in rows:
+        if r.get("fill") is not None and r.get("peak_N"):
+            d = derive(r, 5.0)
+            r["width517_t5_mm"], r["strain_t5_pct"], r["stored517_J"] = d["width"], d["eps"], d["stored517"]
+        r["valid_1.0_w30"] = feasible(r, 5.0, 1.0, WMAX)
+        r["valid_1.0_w25"] = feasible(r, 5.0, 1.0, STACK_WIDTH_MM)
+        r["reject_1.0_w30"] = reject(r, 5.0, 1.0, WMAX)
     with open(a.out / "map_sweep.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=FIELDS + ["stage"], extrasaction="ignore", lineterminator="\n")
+        w = csv.DictWriter(fh, fieldnames=FIELDS + EXTRA_FIELDS, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         for r in sorted(rows, key=lambda r: (r["post_x"], r["post_y"], r["dLp_mm"], r["dLs_rel_mm"])):
             w.writerow({k: (f"{v:.6g}" if isinstance(v, float) else v) for k, v in r.items()})
 
     counts = {s: sum(1 for r in rows if r["status"] == s) for s in STATUS_ORDER}
+    rejects = {}
+    for r in rows:
+        k = r["reject_1.0_w30"] or "valid"
+        rejects[k] = rejects.get(k, 0) + 1
     picks, lims = {}, {}
     for t in (5.0, 6.0):
         for cap in CAPS:
-            b = best(rows, t, cap)
             key = f"t{t:.0f}_cap{cap}"
-            picks[key] = summarise(b, t) if b else None
-            lims[key] = limiting(rows, b, t, cap)
-            for anchors in ("y15", "cadpost"):
-                b = best(rows, t, cap, anchors=anchors)
-                picks[f"{key}_{anchors}"] = summarise(b, t) if b else None
-            b = best(rows, t, cap, key="energy")
-            picks[f"{key}_maxenergy"] = summarise(b, t) if b else None
-            for anchors in ("any", "y15", "cadpost"):
-                b = best(rows, t, cap, anchors=anchors, hand_cap=HAND_TODAY_N)
-                picks[f"{key}_{anchors}_hand"] = summarise(b, t) if b else None
-    # frontier of fill against strain cap, t 5 and t 6
+            lims[key] = limiting(rows, None, t, cap)
+            lims[key + "_w25"] = limiting(rows, None, t, cap, STACK_WIDTH_MM)
+            for wtag, wmax in (("", WMAX), ("_w25", STACK_WIDTH_MM)):
+                for anchors in ("any", "y15", "cady", "cadpost", "any_pri", "y15_pri"):
+                    atag = {"any": "", "any_pri": "_pri"}.get(anchors, f"_{anchors}")
+                    b = best(rows, t, cap, wmax, anchors, key="fill")
+                    picks[f"{key}{atag}{wtag}"] = summarise(b, t) if b else None
+                    b = best(rows, t, cap, wmax, anchors, key="energy")
+                    picks[f"{key}{atag}{wtag}_maxenergy"] = summarise(b, t) if b else None
+                    b = best(rows, t, cap, wmax, anchors, key="energy", hand_cap=HAND_TODAY_N)
+                    picks[f"{key}{atag}{wtag}_hand"] = summarise(b, t) if b else None
+    # frontier of fill and energy against the strain cap
     frontier = {}
     for t in (5.0, 6.0):
-        frontier[f"t{t:.0f}"] = [
-            dict(cap=c, fill=(best(rows, t, c) or {}).get("fill"))
-            for c in np.round(np.arange(0.6, 2.01, 0.1), 2).tolist()]
-    # energy-capacity utilisation over all valid geometries
+        for wtag, wmax in (("", WMAX), ("_w25", STACK_WIDTH_MM)):
+            fr = []
+            for c in np.round(np.arange(0.6, 2.01, 0.1), 2).tolist():
+                bf, be = best(rows, t, c, wmax), best(rows, t, c, wmax, key="energy")
+                fr.append(dict(cap=c, fill=bf["fill"] if bf else None,
+                               energy_J=derive(be, t)["stored517"] if be else None))
+            frontier[f"t{t:.0f}{wtag}"] = fr
+    # energy-capacity utilisation over all solved, non-slack geometries within the rotation limit
     ok = [r for r in rows if r["status"] == "ok"]
     etas = [derive(r, 5.0)["eta"] for r in ok]
     eta_max = max(etas)
+    r_eta = max(ok, key=lambda r: derive(r, 5.0)["eta"])
+    corr_eta_fill = float(np.corrcoef(etas, [r["fill"] for r in ok])[0, 1])
+    sus = [r for r in rows if r["status"] == "suspect" and r.get("fill") is not None]
+    solved = [r for r in rows if r["post_axle_src"] == "solved" and r.get("axle_fx") is not None]
+    env_dev = max([max(dist_to_path((r["axle_bx"], r["axle_by"])), dist_to_path((r["axle_fx"], r["axle_fy"])))
+                   for r in solved], default=None)
+    est = [r for r in rows if r["post_axle_src"] == "envelope" and r["status"] in ("ok", "cam_rotation")]
     # material bound: dU <= eta * E*I*(2 eps/t)^2 * L, for 4 limbs of the widest stock
     bound = {}
     for t in (5.0, 6.0):
         for cap in CAPS:
-            ei = 2.0 * REF_E * 1000.0 * I_single(WMAX, t)
-            kap = 2.0 * cap / 100.0 / t
-            bound[f"t{t:.0f}_cap{cap}"] = dict(
-                full_curvature_J=ei * kap**2 * L_FREE / 1000.0,
-                at_eta_max_J=eta_max * ei * kap**2 * L_FREE / 1000.0,
-                eta_needed_for_41J=TARGET_STORED_J * 1000.0 / (ei * kap**2 * L_FREE))
+            for wtag, wmax in (("", WMAX), ("_w25", STACK_WIDTH_MM)):
+                ei = 2.0 * REF_E * 1000.0 * I_single(wmax, t)
+                kap = 2.0 * cap / 100.0 / t
+                bound[f"t{t:.0f}_cap{cap}{wtag}"] = dict(
+                    full_curvature_J=ei * kap**2 * L_FREE / 1000.0,
+                    at_eta_max_J=eta_max * ei * kap**2 * L_FREE / 1000.0,
+                    eta_needed_for_41J=TARGET_STORED_J * 1000.0 / (ei * kap**2 * L_FREE))
     summary = dict(
         provenance="simulated; E assumed 35 GPa (30-40); section scaled_25mm assumed; cam rotation limit 120 deg assumed",
-        n_cases=len(rows), status_counts=counts, picks=picks, limiting=lims, frontier=frontier,
-        eta_max=eta_max, eta_today=derive(min(ok, key=lambda r: abs(r["post_x"] - POST0[0]) + abs(r["post_y"] - POST0[1])
+        n_cases=len(rows), status_counts=counts, reject_counts_t5_cap1p0_w30=rejects,
+        keep_out_mm=KEEP_OUT, catch_seat_x_B=CATCH_SEAT_X, stack_width_mm=STACK_WIDTH_MM,
+        picks=picks, limiting=lims, frontier=frontier,
+        eta_max=eta_max, eta_max_at=dict(post_B=[r_eta["post_x"], r_eta["post_y"]], dLp_mm=r_eta["dLp_mm"],
+                                         dLs_rel_mm=r_eta["dLs_rel_mm"], note="sampled maximum, not a proof"),
+        corr_eta_fill_status_ok=corr_eta_fill, n_status_ok=len(ok),
+        suspect=dict(n=len(sus), fill_max=max((r["fill"] for r in sus), default=None),
+                     n_fill_over_0_30=sum(1 for r in sus if r["fill"] > 0.30)),
+        axle_envelope_check=dict(
+            segment_B=AXLE_ENVELOPE, n_rows_with_solved_axle=len(solved), max_axle_distance_from_segment_mm=env_dev,
+            n_rows_estimated=len(est),
+            min_estimated_post_axle_mm=min((r["post_axle_min_mm"] for r in est), default=None),
+            note="estimated rows are clear of the cam if min_estimated - max_distance >= keep_out"),
+        eta_today=derive(min(ok, key=lambda r: abs(r["post_x"] - POST0[0]) + abs(r["post_y"] - POST0[1])
                                                + abs(r["dLp_mm"] - 20) + abs(r["dLs_rel_mm"])), 5.0)["eta"],
         energy_bound=bound,
         fill_needed_41J=TARGET_STORED_J * 1000.0 / (PEAK_NOMINAL_N * 145.6),
     )
     details = json.loads(a.details.read_text()) if a.details and a.details.exists() else None
     if details:
-        summary["details"] = {k: {kk: v[kk] for kk in ("inputs", "status", "hand_max_N", "hand_max_at_draw_mm")}
+        summary["details"] = {k: {kk: v[kk] for kk in ("inputs", "status", "hand_max_N", "hand_max_at_draw_mm",
+                                                       "post_axle")}
                               | {"metrics": {m: v["metrics"][m] for m in (
                                   "peak_hook_N", "stored_energy_J", "fill_factor", "stroke_mm", "peak_strain_pct",
                                   "cam_rotation_deg", "brace_Tp_N", "brace_Ts_N", "full_Tp_N", "full_Ts_N",
-                                  "work_energy_diff_J", "monotonic")}} for k, v in details.items()}
+                                  "work_energy_diff_J", "monotonic", "brace_x_B")}}
+                              for k, v in details.items() if "metrics" in v}
     (a.out / "map_summary.json").write_text(json.dumps(summary, indent=1, default=float), encoding="utf-8")
     plot_all(rows, a.out, picks, details)
     print(json.dumps(dict(counts=counts, picks={k: (v and (round(v["fill"], 4), round(v["stored_J"]["E35"], 2),
                                                            round(v["strain_with_membrane_bound_pct"], 3),
                                                            v["post_B"], v["dLp_mm"], v["dLs_rel_mm"],
                                                            v["width_mm_scaled25"])) for k, v in picks.items()},
-                          limiting=lims, eta_max=eta_max, eta_today=summary["eta_today"]), indent=1, default=float))
+                          rejects=rejects, limiting={k: lims[k] for k in ("t5_cap1.0", "t5_cap1.0_w25")},
+                          eta_max=eta_max, corr=corr_eta_fill, suspect=summary["suspect"],
+                          axle=summary["axle_envelope_check"]), indent=1, default=float))
 
 
 if __name__ == "__main__":

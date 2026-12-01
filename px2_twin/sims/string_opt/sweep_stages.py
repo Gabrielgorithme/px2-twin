@@ -43,9 +43,120 @@ def cases_for(stage: str) -> list[tuple]:
             for x in g["post_x"] for y in g["post_y"] for a in g["dLp"] for b in g["dLs"]]
 
 
+# ----------------------------------------------------------------------------- refine stages (rework, audit STR-02.1)
+# Anchors next to the two boundaries of the anchor region, with no source grid: the strain line is root-found
+# directly. Chosen from the anchor map (docs/strings/map_anchor.png): "." valid, "x" no cable tangent,
+# "k" inside the cam keep-out.
+def _strip_anchors() -> list[tuple[float, float]]:
+    """The two valid 5 mm grid anchors nearest the no-tangent line, for y -25..40 (energy optimum, F4)."""
+    from px2_twin.core.cad_import import load_snapshot
+    from px2_twin.sims.string_opt.sweep import ref_cable_length
+
+    cad = load_snapshot()
+    out = []
+    for y in np.arange(-25.0, 40.1, 5.0):
+        valid = []
+        for x in np.arange(-110.0, -200.1, -5.0):  # from the cam rearward: first two with a tangent
+            try:
+                ref_cable_length((float(x), float(y)), cad)
+            except ValueError:
+                continue
+            valid.append((float(x), float(y)))
+            if len(valid) == 2:
+                break
+        out += valid
+    return out
+
+
+REFINE = {
+    # energy optimum along the no-tangent line; cable near its reference, where the energy peaks (audit O1)
+    "refine_energy": dict(anchors=_strip_anchors, dLs=[-2.5, 0.0, 2.5, 5.0]),
+    # forward corner, where the best fill sits between the cam keep-out, 120 deg and the strain line (F1, F2)
+    "refine_fill": dict(
+        anchors=lambda: [(x, y) for x in (-120.0, -117.5, -115.0, -112.5) for y in (40.0, 42.5, 45.0, 47.5, 50.0, 55.0)],
+        dLs=[-17.5, -15.0, -12.5, -10.0, -7.5, -5.0, 0.0]),
+}
+
+
+def refine_job(args):
+    """Secant search on the primary length for strain(t) = cap at one (anchor, cable). No source grid needed."""
+    from px2_twin.sims.string_opt.sweep import solve_case
+
+    dLs, post, cap, t = args
+    rows, pts = [], []
+    guess = 31.5 - 1.27 * dLs  # slope of the 1.0 % line seen in the first sweep
+    for x in (guess, guess + 5.0, guess - 8.0, guess + 12.0):
+        x = float(np.clip(x, -10.0, 75.0))
+        r = solve_case(round(x, 3), dLs, post)
+        rows.append(r)
+        e = _strain_t(r, t)
+        if e is not None:
+            pts.append((x, e))
+        if len(pts) == 2:
+            break
+    if len(pts) < 2:
+        return rows
+    (a, ea), (b, eb) = pts
+    for _ in range(4):
+        if abs(eb - cap) < 0.003 or abs(eb - ea) < 1e-9:
+            break
+        x = float(np.clip(b + (cap - eb) * (b - a) / (eb - ea), -10.0, 75.0))
+        if abs(x - b) < 1e-3:
+            break
+        r = solve_case(round(x, 3), dLs, post)
+        rows.append(r)
+        e = _strain_t(r, t)
+        if e is None:
+            break
+        (a, ea), (b, eb) = (b, eb), (x, e)
+    return rows
+
+
+def run_refine(stage: str, out: Path, workers: int, cap: float = 1.0, t: float = 5.0):
+    import csv
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+
+    from px2_twin.sims.string_opt.sweep import FIELDS
+
+    g = REFINE[stage]
+    jobs = [(float(d), a, cap, t) for a in g["anchors"]() for d in g["dLs"]]
+    out_csv = out / f"{stage}.csv"
+    if out_csv.exists():
+        raise SystemExit(f"{out_csv} exists: move it away to rerun this stage")
+    out.mkdir(parents=True, exist_ok=True)
+    print(f"{stage}: {len(jobs)} root searches, {workers} workers", flush=True)
+    with open(out_csv, "a", newline="", encoding="utf-8") as fh, ProcessPoolExecutor(max_workers=workers) as ex:
+        w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
+        w.writeheader()
+        for k, f in enumerate(as_completed([ex.submit(refine_job, j) for j in jobs]), 1):
+            for r in f.result():
+                w.writerow(r)
+            fh.flush()
+            if k % 20 == 0:
+                print(f"{k}/{len(jobs)}", flush=True)
+
+
+def run_axle(out: Path, workers: int, eps_max: float = 1.3):
+    """Re-solve the rows of the first sweep (and of refine_energy) that could matter (strain at t 5 <= eps_max),
+    to record what those solves did not keep: the post-to-axle distance over the stroke and where the primary
+    leaves the cam. The merge checks that peak, fill and strain reproduce to 1e-6."""
+    from px2_twin.sims.string_opt.map_report import derive, load
+
+    rows = load(out)
+    todo = [(r["dLp_mm"], r["dLs_rel_mm"], (r["post_x"], r["post_y"])) for r in rows
+            if r["status"] in ("ok", "cam_rotation") and r.get("pri_leave_brace_deg") is None
+            and derive(r, 5.0)["eps"] <= eps_max]
+    print(f"axle pass: {len(todo)} rows", flush=True)
+    run_grid(todo, out / "axle.csv", workers)
+
+
 def run_stage(stage: str, out: Path, workers: int):
     if stage == "hand":
         return run_hand(out, workers)
+    if stage == "axle":
+        return run_axle(out, workers)
+    if stage in REFINE:
+        return run_refine(stage, out, workers)
     if stage == "details":
         return run_details(Path("docs/strings/map_summary.json"), out / "details.json", workers)
     if stage.startswith("contour"):  # contour_<src>_<cap>_<t>, e.g. contour_coarse_1.0_5
@@ -141,14 +252,19 @@ def run_contour(src: Path, out_csv: Path, cap: float, t: float, workers: int):
 
 # ----------------------------------------------------------------------------- detail stage
 DETAIL_PICKS = [  # (label, pick key in map_summary.json); the first is the main pick (max energy at 517 N)
-    ("max energy, t5, 1.0 %", "t5_cap1.0_maxenergy"),
+    ("max energy, t5, 1.0 %, width <= 30", "t5_cap1.0_maxenergy"),
+    ("max energy, own side (y >= 15), width <= 30", "t5_cap1.0_y15_maxenergy"),
+    ("max energy, width <= 25 (CAD stack)", "t5_cap1.0_w25_maxenergy"),
+    ("max energy, own side, width <= 25", "t5_cap1.0_y15_w25_maxenergy"),
+    ("max energy, knob moved along x only (CAD y)", "t5_cap1.0_cady_maxenergy"),
     ("max fill, t5, 1.0 %", "t5_cap1.0"),
-    ("max fill, anchor y >= 15, t5, 1.0 %", "t5_cap1.0_y15"),
-    ("max fill, CAD anchor (strings only), t5, 1.0 %", "t5_cap1.0_cadpost"),
-    ("max fill, hand <= today, t5, 1.0 %", "t5_cap1.0_any_hand"),
+    ("strings only (CAD anchor), t5, 1.0 %", "t5_cap1.0_cadpost_maxenergy"),
+    ("max energy, hand <= today, t5, 1.0 %", "t5_cap1.0_hand"),
     ("max energy, t6, 1.0 %", "t6_cap1.0_maxenergy"),
     ("max energy, t5, 1.2 % (what-if)", "t5_cap1.2_maxenergy"),
+    ("max energy, t5, 0.77 % (STR-05 draft)", "t5_cap0.77_maxenergy"),
 ]
+CONVERGENCE_PICKS = ("t5_cap1.0_maxenergy", "t5_cap1.0_y15_maxenergy", "t5_cap1.0")  # all solver steps x2, /2, /4
 
 
 def _detail_job(args):
@@ -167,7 +283,7 @@ def run_details(summary_json: Path, out_json: Path, workers: int):
 
     picks = json.loads(summary_json.read_text())["picks"]
     jobs = [("today's build", dict(dLp=20.0, dLs_rel=0.0, post=POST0, width=20.0, thick=5.0))]
-    main = None
+    kws = {}
     for label, key in DETAIL_PICKS:
         p = picks.get(key)
         if not p:
@@ -175,11 +291,14 @@ def run_details(summary_json: Path, out_json: Path, workers: int):
         kw = dict(dLp=p["dLp_mm"], dLs_rel=p["dLs_rel_mm"], post=tuple(p["post_B"]), width=p["width_mm_scaled25"],
                   thick=p["thickness_mm"])
         jobs.append((label, kw))
-        if main is None:
-            main = kw
-    # convergence (draw step halved twice) and direct E 30 / 40 on the main pick
-    for st in (0.25, 0.125):
-        jobs.append((f"main pick, draw step {st}", dict(main, draw_step_mm=st)))
+        kws[key] = (label, kw)
+    main = kws["t5_cap1.0_maxenergy"][1]
+    # convergence: every solver step (draw, RK4, cam polyline) doubled, halved and quartered together
+    for key in CONVERGENCE_PICKS:
+        if key in kws:
+            label, kw = kws[key]
+            for div, name in ((0.5, "all steps x2 (coarser)"), (2.0, "all steps /2"), (4.0, "all steps /4")):
+                jobs.append((f"conv | {label} | {name}", dict(kw, steps_div=div)))
     for e in (30.0, 40.0):
         jobs.append((f"main pick, E {e:.0f}", dict(main, E=e)))
     jobs.append(("main pick, rectangular rip", dict(main, section_mode="rectangular")))
