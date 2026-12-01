@@ -90,13 +90,24 @@ def test_material_rules():
     assert mp.material_for("Widget")[0] == "unassigned"
 
 
-@pytest.mark.skipif(not mp.default_step_path().exists(), reason="PX2.STEP not available on this PC")
 def test_step_structure_resolves_names():
-    st = mp.parse_step_structure(mp.default_step_path())
-    assert st["n_products"] == 92
+    """Runs only on the very STEP file the committed mesh set was made from (same sha256).
+
+    The file lives outside the repository; another export at that path must not turn the
+    shared suite red, it is simply not the file these numbers describe.
+    """
+    step = mp.default_step_path()
+    if not step.exists():
+        pytest.skip("PX2.STEP not available on this PC")
+    src = manifest()["source"]
+    if mp.sha256(step) != src["sha256"]:
+        pytest.skip("the STEP at the default path is not the one the committed mesh set was made from")
+    st = mp.parse_step_structure(step)
+    assert st["n_products"] == src["n_products"] == 92
     assert len(st["occurrences"]) == 197
     prods = {o["product"] for o in st["occurrences"].values()}
     assert {"NutV2", "Sear", "LeftCam", "A. Cam"} <= prods
+    assert st["header_time"] == src["step_header_time"]
     assert st["header_time"].startswith("2026-11-15")
 
 
@@ -137,7 +148,7 @@ def test_served_by_existing_app():
 
     from px2_twin.api.server import app
 
-    mp.mirror(MESH_ID)
+    # No mirror step here: the served copy is committed, a fresh clone must answer 200.
     c = TestClient(app)
     for url in ("/web/3d/index.html", "/web/3d/viewer.js", "/web/3d/cycle.js",
                 "/web/3d/vendor/three/three.module.min.js", "/web/3d/meshes/index.json",
@@ -146,6 +157,59 @@ def test_served_by_existing_app():
     main = c.get("/").text
     assert 'id="btn-view-3d"' in main and "/web/3d/index.html" in main
     assert 'id="cv-top-xy"' in main and 'id="cv-latch-xz"' in main, "2D panels must stay"
+    idx = c.get("/web/3d/meshes/index.json").json()
+    assert idx["default"] == MESH_ID and MESH_ID in idx["ids"]
+
+
+def test_served_mesh_copy_is_tracked_and_identical():
+    """The copy the app serves is in git (works on a clone) and equals data/meshes byte for byte."""
+    assert mp.mirror_differences() == []
+    tracked = subprocess.run(["git", "ls-files", "px2_twin/web/3d/meshes"], cwd=str(REPO), capture_output=True,
+                             text=True).stdout.split()
+    if not tracked and not (REPO / ".git").exists():
+        pytest.skip("not a git checkout")
+    for f in ("index.json", f"{MESH_ID}/parts.json", f"{MESH_ID}/px2.glb"):
+        assert f"px2_twin/web/3d/meshes/{f}" in tracked, f"{f} must be committed, not generated"
+    ignored = subprocess.run(["git", "check-ignore", "-q", "px2_twin/web/3d/meshes/index.json"], cwd=str(REPO))
+    assert ignored.returncode == 1, "the served mesh copy must not be git-ignored"
+
+
+def test_default_preset_of_the_app_and_api_unchanged():
+    """The 3D view opens on cad_baseline; the twin's default stays frozen_2026_11_29."""
+    from px2_twin.api.server import CycleRequest, RunRequest
+
+    assert RunRequest().preset == "frozen_2026_11_29" and CycleRequest().preset == "frozen_2026_11_29"
+    app_js = (WEB / "app.js").read_text(encoding="utf-8")
+    assert 'currentPreset: "frozen_2026_11_29"' in app_js
+
+
+def test_overrides_are_passed_to_the_3d_view():
+    """Static half of the check (the running half is in the browser test and render step 12)."""
+    app_js = (WEB / "app.js").read_text(encoding="utf-8")
+    sw = (WEB / "view_switch.js").read_text(encoding="utf-8")
+    assert "PX2_APP" in app_js and '"px2:run"' in app_js
+    assert "lastRun" in sw and "overrides=" in sw and '"px2:run"' in sw
+    assert "Sidebar overrides are not passed" not in sw
+
+
+def test_lane_text_files_have_lf_endings():
+    files = [p for p in _own_web_files()] + [WEB / "app.js", WEB / "styles.css", V3D / "README.md",
+                                             V3D / "test_viewer3d.py", V3D / "checks" / "render_checks.py",
+                                             REPO / "tools" / "mesh_pipeline.py"]
+    bad = [p.name for p in files if b"\r\n" in p.read_bytes()]
+    assert not bad, f"CRLF line endings in {bad}"
+
+
+def test_no_validated_badge_in_the_viewer_source():
+    """'Validated' is for physical tests: no badge may read 'validated' or 'all sims validated'.
+
+    (What the running page shows is checked in the browser test: ui_validated_claims == 0.)
+    """
+    for name in ("viewer.js", "overlays.js", "cycle.js", "index.html"):
+        txt = (V3D / name).read_text(encoding="utf-8")
+        assert not re.search(r">\s*validated\s*<", txt, re.I), name
+        assert "all sims validated" not in txt.lower(), name
+        assert ".validated" not in txt, f"{name}: audit state is read through auditState() only"
 
 
 # ------------------------------------------------------------------ in-browser self-test
@@ -155,11 +219,11 @@ BROWSERS = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
 ]
 BROWSER = next((b for b in BROWSERS if Path(b).exists()), None)
+OVERRIDE_Q = "%7B%22limbs_strings.limb_width_mm%22%3A22%7D"  # {"limbs_strings.limb_width_mm":22}
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
 def test_viewer_selftest_in_headless_browser(tmp_path):
-    mp.mirror(MESH_ID)
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -178,7 +242,7 @@ def test_viewer_selftest_in_headless_browser(tmp_path):
         out = subprocess.run(
             [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
              f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=60000",
-             "--dump-dom", f"http://127.0.0.1:{port}/web/3d/index.html?selftest=1"],
+             "--dump-dom", f"http://127.0.0.1:{port}/web/3d/index.html?selftest=1&overrides={OVERRIDE_Q}"],
             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240,
         ).stdout
     finally:
@@ -193,4 +257,27 @@ def test_viewer_selftest_in_headless_browser(tmp_path):
     assert [p.split(":")[0] for p in res["phases"]] == [
         "return", "catch", "draw", "latch", "stow", "trigger_pull", "release", "launch", "after_shot"]
     assert res["external_scripts"] == 0
+    # the real UI paths, driven by events through the page's own listeners
+    assert res["orbit_moved_mm"] > 50 and res["orbit_radius_change_mm"] < 0.01, "pointer drag must orbit the camera"
+    assert res["orbit_selected_nothing"] is True, "a drag is not a click"
+    assert res["click_selected"] == res["click_tree"] == res["click_info"] == res["click_target"], "click must pick the part"
+    assert res["look_click_engineering"] != res["look_click_realistic"]
+    assert res["toggle_simlines"][0] is False and res["toggle_simlines"][1] is True and res["toggle_simlines"][2] > 0 \
+        and res["toggle_simlines"][3] is False, "overlay checkbox must show and hide its overlay"
+    assert res["toggle_provenance"] == [False, True, False]
+    assert res["slider_unreachable"] == 0 and res["slider_input"][1] == res["slider_input"][2]
+    assert res["slider_key"][1] == res["slider_key"][2]
+    assert res["scale_contrast"]["engineering"] >= 3 and res["scale_contrast"]["realistic"] >= 3
+    # truthfulness
+    assert res["audit_no_registry"] is False and res["audit_missing_entry"] is False
+    assert res["audit_truthy_not_true"] is False and res["audit_true"] is True
+    assert "not audited" in res["badge_missing_entry"]
+    assert res["ui_validated_claims"] == 0
+    assert res["simulated_in_nonsim_frames"] == 0
+    assert res["return_basis"] == "reversed" and res["return_chips_simulated"] == 0 and res["return_flagged"] is True
+    assert res["mirror_derived"] > 0 and res["mirror_dashed"] is True and res["mirror_labels"] == res["mirror_derived"]
+    # overrides given in the URL (as the 2D app passes them) are run and named
+    assert res["overrides"] == {"limbs_strings.limb_width_mm": 22}
+    assert res["design_limb_width_mm"] == 22
+    assert "+ 1 override" in res["run_badge"]
     assert res["pass"] is True, res

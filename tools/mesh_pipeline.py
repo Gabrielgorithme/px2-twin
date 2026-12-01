@@ -5,6 +5,7 @@ One command, no manual step:
     python -m tools.mesh_pipeline                 # convert the default STEP, write data/meshes/<id>/
     python -m tools.mesh_pipeline --step <file>   # any other export
     python -m tools.mesh_pipeline --mirror-only   # only refresh the copy the web app serves
+    python -m tools.mesh_pipeline --check-mirror  # exit 1 if the served copy differs from data/meshes
 
 Output, in ``data/meshes/<id>/``:
   * ``px2.glb``    one node per component occurrence, named ``<CAD product name>#<occurrence>``,
@@ -14,7 +15,10 @@ Output, in ``data/meshes/<id>/``:
                    material class and the provenance of that material assignment.
 
 The app only serves ``px2_twin/web/``, so the result is also mirrored to
-``px2_twin/web/3d/meshes/<id>/`` (git-ignored) until the API mounts ``data/meshes``.
+``px2_twin/web/3d/meshes/<id>/``. That mirror is committed (a clone must show the 3D view with
+no command to run); git stores the identical files once. A test fails if the mirror and
+``data/meshes`` differ. The mirror goes away when the API mounts ``data/meshes`` at ``/meshes``
+(request to CORE; the viewer already looks there first).
 
 Libraries: ``cascadio`` (OpenCASCADE STEP -> GLB) and ``trimesh``.
 Units: SolidWorks STEP is in mm; cascadio writes glTF metres; we scale back to mm here.
@@ -277,6 +281,25 @@ def mirror(mesh_id: str | None) -> list[str]:
     return ids
 
 
+def mirror_differences() -> list[str]:
+    """Files of data/meshes/<id>/ whose served copy is missing or differs (empty list = in sync)."""
+    bad: list[str] = []
+    ids = sorted(p.name for p in MESH_DIR.iterdir() if (p / "parts.json").exists()) if MESH_DIR.exists() else []
+    for i in ids:
+        for f in ("px2.glb", "parts.json"):
+            src, dst = MESH_DIR / i / f, WEB_MIRROR_DIR / i / f
+            if not dst.exists() or sha256(src) != sha256(dst):
+                bad.append(f"{i}/{f}")
+    idx = WEB_MIRROR_DIR / "index.json"
+    if not idx.exists():
+        bad.append("index.json")
+    else:
+        j = json.loads(idx.read_text(encoding="utf-8"))
+        if j.get("ids") != ids or j.get("default") not in ids:
+            bad.append("index.json")
+    return bad
+
+
 def default_id(step: Path) -> str:
     stem = re.sub(r"[^A-Za-z0-9]+", "_", step.stem).strip("_").lower()
     date = _dt.date.fromtimestamp(step.stat().st_mtime).isoformat()
@@ -292,7 +315,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tol-angular", type=float, default=0.5, help="angular deflection, rad")
     ap.add_argument("--snapshot", type=Path, default=SNAPSHOT_DEFAULT)
     ap.add_argument("--mirror-only", action="store_true", help="only refresh px2_twin/web/3d/meshes/")
+    ap.add_argument("--check-mirror", action="store_true", help="compare the served copy with data/meshes")
     a = ap.parse_args(argv)
+
+    if a.check_mirror:
+        bad = mirror_differences()
+        print("served mesh copy in sync" if not bad else f"served mesh copy differs: {bad}")
+        return 1 if bad else 0
 
     if a.mirror_only:
         ids = mirror(a.id)
