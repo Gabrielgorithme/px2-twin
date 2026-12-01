@@ -1,6 +1,6 @@
 {
  "task": "STR-10",
- "state": "rework",
+ "state": "doing",
  "audits": 1,
  "attempts": 0,
  "history": [
@@ -31,12 +31,19 @@
    "to": "rework",
    "by": "AUD-M2",
    "note": "audit #1: rework, see ops/audits/STR-10.1.md"
+  },
+  {
+   "t": "2026-12-01T11:36:06+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
   }
  ],
  "branch": "task/STR-10",
- "by": "AUD-M2",
- "time": "2026-12-01T11:16:33+01:00",
- "note": "audit #1: rework, see ops/audits/STR-10.1.md",
+ "by": "STR",
+ "time": "2026-12-01T11:36:06+01:00",
+ "note": "",
  "commit": "92c40d41929596b18f925c7ad30540b729f5eaee",
  "auditor": "AUD-M2"
 }
