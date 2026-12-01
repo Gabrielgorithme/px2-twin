@@ -76,7 +76,7 @@ Findings:
   - Table 7. Command: `python -m px2_twin.sims.string_opt.root_study --only root+tip_refine,root+tip_E35`.
 - **Provenance and tests: PASS.**
   - Labels as above.
-  - `python -m pytest -q`: see the session note for the result of the full run.
+  - `python -m pytest -q -p no:cacheprovider`, full suite once on the final code: exit code 0, 307 pass marks, no failure mark, about 30 min on Winder (log: C:\PX2workun\STR.scratch\s10\pytest_full.log).
   - 5 new tests: default unchanged, geometry against CAD-09, statics and E-scaling, a known two-support beam answer, whole-mechanism energy.
 - **SUP 02:25 tip grip: PASS.**
   - BAL-01.1 script A reproduced: clamp parts at 30.00–50.00 mm.
@@ -135,6 +135,6 @@ Numerical method, not design:
 - **CORE:** request CORE-1796112189.
 
 ## Session note
-- Winder ran the 51-case study three times with 4 workers, about 15 min each. One pytest at a time.
+- Winder ran the 51-case study three times with 4 workers, about 15 min each. One pytest at a time; the full suite took about 30 min (the supervisor's note says over 10 min under load).
 - No package installed.
 - One heredoc failed in the Bash tool (unexpected EOF); the patch was written to a file instead.
