@@ -259,6 +259,7 @@
     "hand force target 100 N and strain target 1.0 % exist alongside the existing fail limits (150 N, 1.5 %)",
     "no existing check becomes easier to pass",
     "requests CORE-1796077285 and CORE-1796080749 (STR; the second supersedes the numbers of the first): the strain design target is a named value with its source and provenance, so a fatigue-derived value can replace it in one place; the report states STR-05's figures next to the 1.0 % default, taken from docs/strings/fatigue.md as it stands on main if STR-05 is merged, else quoted as not audited: 1e5-cycle limit with factor 10 on life 0.80 % (range 0.40-1.23 after the rework, free span only, an upper bound at the clamp edge where the peak strain sits), assumed, literature. The target stays 1.0 % in this task: changing it is the supervisor's decision after STR-05 has passed audit",
+    "request CORE-1796083100 (STR-05 rework 2) supersedes the figures of the line above: 1e5-cycle limit, free span, factor 10 on life 0.77 % (median of nine materials, range 0.40-1.23 %); the five pultruded materials alone 0.71 % (0.49-0.80 %); all five fail before 1e5 cycles at 1.0 % on the mean curve (1.4e3 to 7.0e4); assumed, literature; an upper bound at the limb root, where the compression face bears on a 6061 retainer flat. Quoted from docs/strings/fatigue.md on main if STR-05 is merged, else as not audited. The target still stays 1.0 % in this task",
     "from audit CORE-01.1 (out of scope notes): the crank angle at the rear stop (CAD 139.69 deg) is set against lever.max_cad_angle_deg 135, which the sim checks at full draw only (133.7 deg); the report says what the 135 deg limit protects, from its source, and adds the rear-stop evaluation as a new check row if the limit applies there. No existing check is edited. The as-built hand force 108.7 N (simulated) is reported against the 100 N target",
     "all tests green"
    ],
@@ -953,7 +954,8 @@
     "built from the CAD requirement of docs/strings/clamp_edge.md; every dimension it lists is in the CAD within the stated tolerance",
     "new backup zip before the first edit; CAD audit checklist passes; no rebuild error, no missing mate",
     "limb free length, limb angle and string anchor positions unchanged unless the requirement says otherwise; the drift detector is run afterwards and its output quoted",
-    "part sanity (E) on every touched part; fix list #16 closed or what remains is stated"
+    "part sanity (E) on every touched part; fix list #16 closed or what remains is stated",
+    "SUP 2026-12-01 01:20 (request CAD-1796083096): the part changed is the one docs/strings/clamp_edge.md names; by STR-05's reading of the export that is the CylLimbRetainer flat on the limb's compression face rather than FrontLimbHolder. The cushion screw M3x6-2 cannot touch the limb (fix list #17 considered with it), and the squeeze of the limb between retainer and cushion is the value the requirement states, with the mate or dimension that sets it named in the change log"
    ],
    "notes": "SUP 2026-12-01 00:30. Request CAD-1796080744 from STR. If it lands before CAD-07 starts, CAD-07's export and snapshot include it; otherwise it re-exports itself."
   },
@@ -978,7 +980,9 @@
     "the fields the drift detector still compares with a typed document value (audit CORE-01.2, out of scope 1): limb width and thickness and E card, both string length deltas, string seat, carriage plate thickness and y band (PlateSliderV3-4 T y = 10.0: which face), slider flat, across flats and bore, wall clearance, groove floor z with the nut in its latched pose, nock tang width (change log section 10 says a 2.5 mm flat tang; the as-built preset has 6.0 in a 3.0 groove); each with its source feature, or listed as not readable with the reason",
     "slots of all four body plates (audit CORE-01.2 finding 2): rear slot z, width and end-arc centres, front slot z and width, stow-curve wall radii and centre, for SliderBody_MidPlateV2-1, SliderBody_OutPlateV2-1 and both mirrors, so the detector can compare all four",
     "one look, reported only: PlateSliderV3_M-2 has T y -9.065 and its origin at C(43.3, 7.5) in CAD-00 (derived part origin, or misplaced?); the interference at stow between the midarm plates' thick zone and the body mid plates (41.9 and 8.5 mm3 in the trigger zone envelope): which bodies, where, and whether the +0.5 mm midarm pair offset causes it",
-    "provenance vocabulary of the CAD-01 pack: geometry read from the CAD, nothing measured"
+    "provenance vocabulary of the CAD-01 pack: geometry read from the CAD, nothing measured",
+    "request CAD-1796083096 (STR-05 rework 2; it corrects CAD-1796080744 and the limb-root line above, which names the rear edge of FrontLimbHolder). STR's reading of export 2026-11-30_v1, lower left limb, s along the limb from the twin clamp point B(-286.43, 72.74), not audited when this line was written, is confirmed or corrected against the CAD, for all four limbs: (1) the limb's compression face bears on the 6061 CylLimbRetainer flat over s 10.0 to 20.7 mm with corner radii about 0.4 mm, the RearLimbHolder flat bears on the tension face over s -57 to -40 mm, and the TPU LimbCushion is on the tension face opposite the retainer; (2) the steel screw M3x6-2 sits in a hole through the cushion that is open to the limb, nearest point 0.52 mm from the limb's tension face, while the cushion overlaps the limb by 0.48 mm nominal: give the distance, what seats the screw (head, thread depth) and whether it can reach the limb when the cushion is compressed or creeps (fix list #17); (3) the opening between retainer and cushion is 4.14 mm for a limb 5.10 mm thick in the mesh: give the limb thickness in the CAD, the interference, the mate or dimension that sets it and whether it reads as designed or as an error; (4) the limb's straight axis is at 14.90 deg in the CAD against 15 in the twin: value and source; (5) where a 20 mm limb sits across the 22.5 mm retainer, if the CAD defines it. Reported only, no edit",
+    "request CAD-1796083011 (CORE-01, audit 2): the end points of the PinPaths / PinPathsLocal sketches (rear stop x -183.52 and the stow x are only export inputs today) and the range of the RearPin_TravelLimit mate, each with its source, so the drift detector reads them instead of quoting them. The other items of that request (carriage pins, PlateSliderV3-4, the oblong sliders, limb section and material card, string lengths, NutV2 groove floor z 22.5 in the latched pose, PlateSliderV3_M-2) are the lines above; whatever CAD-02's snapshot already holds is cited from it"
    ],
    "notes": "SUP 2026-12-01 00:45. CAD-02 had started (00:44) when audits CORE-01.2 and STR-05.2 came in, so these reads are a task of their own instead of late lines on a running task. STR-08, TRIG-13 and CORE-09 wait on it. Nut, sear and trigger are read, not touched."
   },
@@ -1030,7 +1034,8 @@
     "STR-02",
     "STR-05",
     "STR-06",
-    "STR-09"
+    "STR-09",
+    "STR-10"
    ],
    "needs_audit": true,
    "outputs": [
@@ -1046,7 +1051,8 @@
     "peak force at the nut <= 600 N at E 40 GPa for the pick, computed with the stiffest section the ripped strip can have (rectangular) unless Gabriel has said how the strip is ripped (G-03); STR-01 found 591 / 611 / 644 N at E 40 for scaled_25mm / one edge ripped / rectangular on the frozen build",
     "fatigue (SUP 2026-11-30 23:40, from STR-05's requests): the pick and each alternative state their full-draw strain against STR-05's 1e5-cycle limit and the life that strain gives on STR-05's curve; one alternative holds the strain at or under STR-05's factor-10 limit (0.80 % as requested, or the audited value) and says what it costs in stored energy and bolt energy against the 11 J floor. No limit is changed in this task",
     "SUP 2026-12-01 00:45 (request STR-1796081892): peak force and peak strain of the pick and of each alternative are also given at the rear-stop string position (STR-09), where the over-travel peak sits, at E 30 / 35 / 40; the 600 N line above is judged there as well as at the nut. Tightening only",
-    "audit STR-01.1 O1 and O2: strain is stated both as bending only and with the membrane term on the compression face (frozen build 1.0004 % and 1.0096 %), and the comparison with the strain limit uses the larger; the -y side of the CAD (knob and limb holder 0.1 mm further out: 1.0012 %, 517.21 N) is solved for the pick"
+    "audit STR-01.1 O1 and O2: strain is stated both as bending only and with the membrane term on the compression face (frozen build 1.0004 % and 1.0096 %), and the comparison with the strain limit uses the larger; the -y side of the CAD (knob and limb holder 0.1 mm further out: 1.0012 %, 517.21 N) is solved for the pick",
+    "SUP 2026-12-01 01:20 (requests CORE-1796083100 and STR-1796083103): STR-05's factor-10 limit is 0.77 % after its second rework (0.71 % on the five pultruded materials), or the audited value: the fatigue line above uses it in place of 0.80 %. The pick and each alternative are solved with both limb roots, the rigid clamp and the two-support root of STR-10; the 600 N line, the 517 N nominal and the strain comparison are judged on the larger of the two. Tightening only"
    ],
    "notes": "Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -1145,7 +1151,8 @@
    "priority": 2,
    "deps": [
     "STR-05",
-    "CAD-09"
+    "CAD-09",
+    "STR-10"
    ],
    "needs_audit": true,
    "outputs": [
@@ -1160,7 +1167,8 @@
     "no fatigue allowable is invented for the clamp edge: STR-05 states that none is published; the result is a geometry in which the strain at the last metal contact is a stated fraction of the peak, with what remains unknown said plainly and the coupon test that would settle it",
     "results for 5 mm thickness and the frozen build, repeated on STR-03's pick if it is merged when this task runs; convergence in the contact discretisation shown; no limit, check or threshold changed; provenance on every number",
     "the CAD requirement lists the dimensions CAD-08 has to produce, in frame B",
-    "SUP 2026-12-01 00:45 (audit STR-05.2 finding 2 and its out-of-scope note): the as-is case is the real stack read by CAD-09, with the TPU 95A LimbCushion and the cylindrical retainers, not a bare aluminium edge; the report says what touches the limb at s = 0. If the limb sits on TPU inside the holder the root is elastically supported: the model gives where the peak-strain section then sits and what the 1.000 % and the 517 N become against the twin's rigid clamp at the holder's rear edge (TPU modulus assumed, range shown; creep of the TPU, fix list #17, stated as not modelled or bounded). A request goes to CORE if the clamp model of draw_force has to change for every lane"
+    "SUP 2026-12-01 00:45 (audit STR-05.2 finding 2 and its out-of-scope note): the as-is case is the real stack read by CAD-09, with the TPU 95A LimbCushion and the cylindrical retainers, not a bare aluminium edge; the report says what touches the limb at s = 0. If the limb sits on TPU inside the holder the root is elastically supported: the model gives where the peak-strain section then sits and what the 1.000 % and the 517 N become against the twin's rigid clamp at the holder's rear edge (TPU modulus assumed, range shown; creep of the TPU, fix list #17, stated as not modelled or bounded). A request goes to CORE if the clamp model of draw_force has to change for every lane",
+    "SUP 2026-12-01 01:20 (request CAD-1796083096, STR-05 rework 2, to be confirmed by CAD-09): the metal that bears on the limb under draw load is the 6061 CylLimbRetainer flat on the compression face (contact s 10.0-20.7 mm, corners about R 0.4, 15-22 N/mm on the corner by hand statics, assumed), not the rear edge of FrontLimbHolder named in the first line, and the TPU cushion is on the tension face; fix list #16's overhanging TPU therefore addresses the wrong face. The as-is case and the alternatives are about the retainer flat: a crown below R 250 mm, a compliant liner on the retainer, a larger corner radius, and combinations. The root model is STR-10's two-support root, extended with the contact detail, not a second model. The steel screw M3x6-2, 0.52 mm from the limb's tension face at the peak-strain section, is in the CAD requirement: it cannot reach the limb with the cushion compressed or crept"
    ],
    "notes": "SUP 2026-12-01 00:30. Why: audit STR-05.1 finding 1. Fix list #16 (limb clamp fretting) was Medium; the limb's life is governed there, so it is treated as High. Fretting on load-carrying fibres is reported to cut life by up to three orders of magnitude on carbon/epoxy (STR-05, assumed, literature). The change to the CAD is CAD-08, not this task. Commit identity: since CORE-07 the helper refuses at submit any commit whose author or committer e-mail is not the px2-<pc> noreply address, and prints the fix. Never write a personal address in a file."
   },
@@ -1187,6 +1195,32 @@
     "a request to CORE says the cycle contract's missing values at the rear stop can be filled, with the file and keys"
    ],
    "notes": "SUP 2026-12-01 00:45. Request STR-1796081892 from CORE. Rough size only, not a result: the curve's slope near full draw is about 10 N/mm (517.0 - 511.6 N over 0.517 mm), so about +19 N at the rear stop at E 35 and over 600 N at E 40 on the frozen build (my arithmetic from CORE-04's two points, not simulated). STR-03 and STR-04 now judge force and strain at the rear stop as well."
+  },
+  {
+   "id": "STR-10",
+   "lane": "STR",
+   "title": "Two-support limb root in draw_force: the CAD's root next to the rigid clamp",
+   "priority": 1,
+   "deps": [
+    "STR-01",
+    "STR-05"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "root option in px2_twin/sims/draw_force/ (default unchanged)",
+    "docs/strings/root_model.md",
+    "tests"
+   ],
+   "acceptance": [
+    "request STR-1796083103 (STR-05 rework 2): draw_force gains a root option. The default stays the rigid clamp at B(-286.43, 72.74) with 182 mm free length and its results are bit-identical to STR-01. Frozen presets untouched. If a DesignSpec field or a new preset under data/presets/ is needed, a request goes to CORE (as CORE-08 for STR-06) and until then the option is a parameter of draw_force",
+    "the two-support root: the limb continues as a beam through the holder and bears on the RearLimbHolder flat (tension face, s -57 to -40 mm) and on the CylLimbRetainer flat (compression face, s 10.0 to 20.7 mm), geometry taken from export pack 2026-11-30_v1 as read by docs/strings/fatigue_clamp_zone.py, each value with its source. Contact is one-sided: the limb may lift off and the contact may walk along the flat as the load rises; the report says where it bears at brace and at full draw. The TPU cushion carries nothing in the base case; one case gives it a stiffness (modulus assumed, range shown). Solved with the whole mechanism, not back-solved from one pose (NORTH_STAR section 7, lesson 2)",
+    "against the rigid clamp, at E 30 / 35 / 40 GPa, at full draw and at the rear-stop string position if STR-09 is merged: peak force at the nut, stored energy, fill factor, peak strain (bending only, and with the membrane term), where the peak-strain section sits, the strain inside the holder, both support reactions and the line load on the retainer corner, the root rotation, brace Tp and Ts, cam rotation. STR-05's hand estimates (free span 161 mm, root rotation 4.2-5.5 deg, reactions 343-446 N per limb at E 35, stiffness about unchanged) are set next to the simulated values and any disagreement explained",
+    "every value above a limit is listed against it (517 N nominal and 600 N overload at the nut, 1.0 % strain). No limit, check or threshold is changed and nothing is fixed here. The report says which root model the string pick should be judged on and why; STR-03 judges on both and the larger force and strain govern",
+    "the geometry is not yet confirmed by a CAD read (CAD-09): sensitivity to each support position +-1 mm, to the nominal squeeze (opening 4.14 mm for a 5.10 mm limb in the mesh) and to the limb axis at 14.90 deg instead of 15, with a list of the results that would move if CAD-09 corrects a value",
+    "convergence: beam discretisation halved twice, results hold; work on the hook equals the limb energy gain within STR-01's tolerance with the root option on",
+    "provenance: simulated, with E assumed and the root geometry labelled nominal CAD geometry read from the export; python -m pytest -q green"
+   ],
+   "notes": "SUP 2026-12-01 01:20. Request STR-1796083103. Why a task of its own and before the pick: draw_force clamps the limb rigidly where the CAD holds it between two flats 60 to 78 mm apart, so the peak-strain section and possibly the stiffness are not the build's; at E 40 the frozen build is 9 N under the 600 N overload, and the pick (STR-03) would otherwise be made on a root the CAD does not have. STR-08 (what to change at the retainer) builds on this model. Commit identity: since CORE-07 the helper refuses at submit any commit whose author or committer e-mail is not the px2-<pc> noreply address, and prints the fix. Never write a personal address in a file."
   },
   {
    "id": "BAL-01",
@@ -1464,8 +1498,8 @@
   },
   {
    "id": "G-05",
-   "what": "Limb strips: supplier or datasheet of the 5 mm pultruded strips (resin, fibre content, roving-only or with mat). And at the limb root: does the TPU cushion reach the rear edge of FrontLimbHolder, or does the limb touch aluminium there?",
-   "why": "STR-05 (literature, assumed; sent back by audit 2, headline confirmed by the auditor): five of five pultruded blade-skin laminates in SAND97-3002 fail before 1e5 cycles at 1.0 % on the mean curve (1.4e3 to 7.0e4 cycles). 1e5-cycle limit with factor 10 on life: median 0.78 %, range 0.49-1.23 across eight materials. The worst row is an epoxy pultrusion, so the resin alone does not decide; architecture and a clamped-coupon test do. The peak strain sits at the limb holder edge (fix list #16); the CAD has TPU 95A cushions there and what bears on the limb at the edge is not read yet (CAD-09)."
+   "what": "Limb strips: supplier or datasheet of the 5 mm pultruded strips (resin, fibre content, roving-only or with mat). And at the limb root: is it intended that the limb's compression face bears directly on the aluminium CylLimbRetainer flat, with the TPU cushion on the other face, and that the limb is squeezed by about 1 mm between them (opening 4.14 mm, limb 5.10 mm in the CAD mesh)?",
+   "why": "STR-05 (literature, assumed; third audit running at 01:20, headline confirmed by the second auditor): five of five pultruded blade-skin laminates in SAND97-3002 fail before 1e5 cycles at 1.0 % on the mean curve (1.4e3 to 7.0e4 cycles). 1e5-cycle limit with factor 10 on life: 0.77 % (median of nine materials, range 0.40-1.23), 0.71 % on the five pultruded ones, free span only. Architecture and a coupon test in the real root stack decide, not the resin alone. STR-05 read the export pack: under draw load the limb bears on the 6061 retainer flat (corners about R 0.4) on its compression face, and a steel M3x6 screw sits 0.52 mm from its tension face (nominal CAD geometry; CAD-09 confirms)."
   }
  ]
 }
