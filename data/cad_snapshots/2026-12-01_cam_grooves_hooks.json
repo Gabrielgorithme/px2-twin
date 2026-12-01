@@ -1,0 +1,1385 @@
+{
+ "version": "2026-12-01_cam_grooves_hooks",
+ "task": "CAD-11",
+ "provenance": {
+  "geometry": "CAD (sketch entities, feature dimensions, analytic faces of part documents; CAD-01 SolidWorks transforms for placement)",
+  "measured_values": 0,
+  "mesh_used": false,
+  "derived": "angles, lengths, C-frame values and gaps are computed from that geometry by build_cad11.py"
+ },
+ "source": {
+  "raw": "data/cad_exports/2026-12-01_CAD-11_raw/",
+  "builder": "data/cad_exports/tools/build_cad11.py",
+  "read_on": "2026-12-01, MSI, SolidWorks 33.5, part documents opened read-only one at a time and closed unsaved; PX2.SLDASM not opened",
+  "cited": [
+   "2026-12-01_asbuilt.json (string_seat, y_extents, full_draw_pose, cam_and_string_z)",
+   "2026-11-30_v1/transforms.json",
+   "HANDOFF section 2, CAD_CHANGES_2026-11-29"
+  ]
+ },
+ "units": "mm, deg",
+ "frame": "B for world values; cam frame = LeftCam part x-y; C = carriage frame of HANDOFF section 2",
+ "cam": {
+  "frame": "cam frame of the twin = LeftCam part x-y (snapshot 2026-11-29_baseline cam section uses the same numbers; p_B = A + px*r0 + py*r1). Angles in deg about each arc's own centre, atan2 in the cam frame",
+  "primary_track": {
+   "source": "CompCurve2 (edges of Boss-Extrude7, Boss-Extrude1, Fillet2) swept by Cut-Sweep2 with profile Sketch4; outline sketches Sketch1 (Boss-Extrude1) and Sketch9 (Boss-Extrude7)",
+   "answer": "the part has an R6 groove from 180 to 132.079 deg, then a 23.046 mm straight groove tangent to it, then the R8 hub (groove bottom R6.5); the rest of the R6 arc, down to 61.9 deg, that the twin and HANDOFF 3.1 use, is inside Boss-Extrude7 and carries no groove (it is an outline of Sketch9 only, a body edge nowhere)",
+   "path_from_open_end": [
+    {
+     "kind": "arc",
+     "len_mm": 21.4847,
+     "centre": [
+      -8.1149,
+      21.332
+     ],
+     "R": 8.0,
+     "groove_bottom_R": 6.5,
+     "a_start_deg": -21.794,
+     "a_end_deg": 132.079,
+     "start": [
+      -0.6867,
+      18.3618
+     ],
+     "end": [
+      -13.4761,
+      27.2698
+     ],
+     "sweep_deg": 153.873
+    },
+    {
+     "kind": "line",
+     "len_mm": 23.0462,
+     "start": [
+      -13.4761,
+      27.2698
+     ],
+     "end": [
+      -30.5815,
+      11.8253
+     ]
+    },
+    {
+     "kind": "arc",
+     "len_mm": 5.0183,
+     "centre": [
+      -26.5606,
+      7.372
+     ],
+     "R": 6.0,
+     "groove_bottom_R": 4.5,
+     "a_start_deg": 132.079,
+     "a_end_deg": 180.0,
+     "start": [
+      -30.5815,
+      11.8253
+     ],
+     "end": [
+      -32.5606,
+      7.372
+     ],
+     "sweep_deg": 47.921
+    },
+    {
+     "kind": "line",
+     "len_mm": 6.8788,
+     "start": [
+      -32.5606,
+      7.372
+     ],
+     "end": [
+      -32.5606,
+      0.4932
+     ]
+    },
+    {
+     "kind": "arc",
+     "len_mm": 51.8363,
+     "centre": [
+      0.4394,
+      0.4932
+     ],
+     "R": 33.0,
+     "groove_bottom_R": 31.5,
+     "a_start_deg": 180.0,
+     "a_end_deg": -90.0,
+     "start": [
+      -32.5606,
+      0.4932
+     ],
+     "end": [
+      0.4394,
+      -32.5068
+     ],
+     "sweep_deg": 90.0
+    },
+    {
+     "kind": "arc",
+     "len_mm": 20.5063,
+     "centre": [
+      0.4394,
+      -22.5068
+     ],
+     "R": 10.0,
+     "groove_bottom_R": 8.5,
+     "a_start_deg": -90.0,
+     "a_end_deg": 27.492,
+     "start": [
+      0.4394,
+      -32.5068
+     ],
+     "end": [
+      9.3102,
+      -17.8906
+     ],
+     "sweep_deg": 117.492
+    },
+    {
+     "kind": "line",
+     "len_mm": 9.3861,
+     "start": [
+      9.3102,
+      -17.8906
+     ],
+     "end": [
+      4.9772,
+      -9.5644
+     ]
+    },
+    {
+     "kind": "arc",
+     "len_mm": 4.8622,
+     "centre": [
+      8.5255,
+      -7.7179
+     ],
+     "R": 4.0,
+     "groove_bottom_R": 2.5,
+     "a_start_deg": -152.508,
+     "a_end_deg": 137.847,
+     "start": [
+      4.9772,
+      -9.5644
+     ],
+     "end": [
+      5.5601,
+      -5.0334
+     ],
+     "sweep_deg": -69.646
+    },
+    {
+     "kind": "arc",
+     "len_mm": 16.7345,
+     "centre": [
+      0.0,
+      0.0
+     ],
+     "R": 7.5,
+     "groove_bottom_R": 6.0,
+     "a_start_deg": -42.153,
+     "a_end_deg": 85.689,
+     "start": [
+      5.5601,
+      -5.0334
+     ],
+     "end": [
+      0.5638,
+      7.4788
+     ],
+     "sweep_deg": 127.842
+    }
+   ],
+   "open_end_1": {
+    "point": [
+     -0.6867,
+     18.3618
+    ],
+    "on": "R8 hub, -21.794 deg about its centre",
+    "how": "Cut-Sweep2 ends with a flat cap normal (-0.359, -0.933): the groove stops where the hub meets the flank line to the axle (Sketch9 line 15.97 mm)"
+   },
+   "open_end_2": {
+    "point": [
+     0.5638,
+     7.4788
+    ],
+    "on": "R7.5 axle hub",
+    "how": "flat cap normal (0.998, -0.062)"
+   },
+   "pitch_curve_for_twin": {
+    "fixed_point": [
+     0.439,
+     -32.507
+    ],
+    "segments_from_fixed_point": [
+     {
+      "kind": "arc",
+      "center": [
+       0.4394,
+       0.4932
+      ],
+      "radius": 33.0,
+      "a0_deg": 270.0,
+      "a1_deg": 180.0,
+      "len_mm": 51.8363,
+      "source": "Sketch1 R33 / CompCurve2"
+     },
+     {
+      "kind": "line",
+      "p0": [
+       -32.5606,
+       0.4932
+      ],
+      "p1": [
+       -32.5606,
+       7.372
+      ],
+      "len_mm": 6.8788,
+      "source": "Sketch1 line 6.879 / CompCurve2"
+     },
+     {
+      "kind": "arc",
+      "center": [
+       -26.5606,
+       7.372
+      ],
+      "radius": 6.0,
+      "a0_deg": 180.0,
+      "a1_deg": 132.0789,
+      "len_mm": 5.0183,
+      "source": "Sketch9 construction arc + CompCurve2 (Fillet4 torus, Cut-Sweep2 bottom R4.503)"
+     },
+     {
+      "kind": "line",
+      "p0": [
+       -30.5815,
+       11.8253
+      ],
+      "p1": [
+       -13.4761,
+       27.2698
+      ],
+      "len_mm": 23.0462,
+      "direction": [
+       0.742223,
+       0.670153
+      ],
+      "source": "Sketch9 line 23.046 (Boss-Extrude7) / CompCurve2"
+     },
+     {
+      "kind": "arc",
+      "center": [
+       -8.1149,
+       21.332
+      ],
+      "radius": 8.0,
+      "a0_deg": 132.0789,
+      "a1_deg": -21.794,
+      "len_mm": 21.4847,
+      "source": "Sketch9 R8 (D1@Sketch9 16.0 dia) / CompCurve2; groove ends at a1"
+     }
+    ],
+    "end_point": [
+     -0.6867,
+     18.3618
+    ],
+    "length_fixed_point_to_groove_end_mm": 108.264,
+    "length_twin_track_mm": 71.083,
+    "length_cad_until_R6_ends_mm": 63.733,
+    "provenance": "CAD (sketch entities and composite-curve edges); nothing measured"
+   },
+   "flat_at_180": {
+    "from": [
+     -32.5606,
+     7.372
+    ],
+    "to": [
+     -32.5606,
+     0.4932
+    ],
+    "direction_from_R6_to_R33": [
+     0.0,
+     -1.0
+    ],
+    "len_mm": 6.8788,
+    "grooved": true,
+    "source": "Sketch1 line 6.879; Cut-Sweep2 bottom plane x -31.064; Fillet4 cylinder axis (0,-1,0)"
+   },
+   "vs_mesh_read_STR_02_2": "auditor (mesh): R6 to 131.82 deg, flat 23.03 mm, corner R 6.51 -> CAD: 132.075 deg, 23.046 mm, hub R8 pitch / R6.503 groove bottom"
+  },
+  "cable_track": {
+   "source": "CompCurve1 (edges of Boss-Extrude2, Fillet8) swept by Cut-Sweep1 with profile Sketch3; outline Sketch2",
+   "answer": "R28 ends at 56.528 deg; it is followed by an R5 corner (Sketch2, D3@Sketch2 5.0) internally tangent to R28 (centre on the same ray, 23.000 from the R28 centre) from 56.53 to 166.12 deg about its own centre, grooved (bottom R3.50, same 3 x 1.5 section, Fillet4 tori R4.9935). The groove ends at the end of the R5 corner, where the flank line to the axle starts; Fillet4 rounds that end (cylinder R1.49 axis z)",
+   "path_from_open_end": [
+    {
+     "kind": "arc",
+     "len_mm": 9.5636,
+     "centre": [
+      8.808,
+      18.7569
+     ],
+     "R": 5.0,
+     "groove_bottom_R": 3.5,
+     "a_start_deg": 166.119,
+     "a_end_deg": 56.528,
+     "start": [
+      3.954,
+      19.9565
+     ],
+     "end": [
+      11.5656,
+      22.9277
+     ],
+     "sweep_deg": -109.591
+    },
+    {
+     "kind": "arc",
+     "len_mm": 43.9074,
+     "centre": [
+      -3.8771,
+      -0.4287
+     ],
+     "R": 28.0,
+     "groove_bottom_R": 26.5,
+     "a_start_deg": 56.528,
+     "a_end_deg": -33.318,
+     "start": [
+      11.5656,
+      22.9277
+     ],
+     "end": [
+      19.5205,
+      -15.8089
+     ],
+     "sweep_deg": -89.847
+    },
+    {
+     "kind": "arc",
+     "len_mm": 17.113,
+     "centre": [
+      12.8355,
+      -11.4146
+     ],
+     "R": 8.0,
+     "groove_bottom_R": 6.5,
+     "a_start_deg": -33.318,
+     "a_end_deg": -155.882,
+     "start": [
+      19.5205,
+      -15.8089
+     ],
+     "end": [
+      5.5339,
+      -14.6836
+     ],
+     "sweep_deg": -122.563
+    },
+    {
+     "kind": "line",
+     "len_mm": 2.0115,
+     "start": [
+      5.5339,
+      -14.6836
+     ],
+     "end": [
+      4.7119,
+      -12.8476
+     ]
+    },
+    {
+     "kind": "arc",
+     "len_mm": 8.948,
+     "centre": [
+      -4.4151,
+      -16.9339
+     ],
+     "R": 10.0,
+     "groove_bottom_R": 8.5,
+     "a_start_deg": 24.118,
+     "a_end_deg": 75.387,
+     "start": [
+      4.7119,
+      -12.8476
+     ],
+     "end": [
+      -1.8922,
+      -7.2574
+     ],
+     "sweep_deg": 51.268
+    },
+    {
+     "kind": "arc",
+     "len_mm": 18.3962,
+     "centre": [
+      0.0,
+      0.0
+     ],
+     "R": 7.5,
+     "groove_bottom_R": 6.0,
+     "a_start_deg": -104.613,
+     "a_end_deg": 114.85,
+     "start": [
+      -1.8922,
+      -7.2574
+     ],
+     "end": [
+      -3.1519,
+      6.8056
+     ],
+     "sweep_deg": -140.537
+    }
+   ],
+   "R28_end_deg": 56.528,
+   "R5_corner": {
+    "centre": [
+     8.808,
+     18.7569
+    ],
+    "R": 5.0,
+    "groove_bottom_R": 3.5,
+    "a_from_deg": 56.529,
+    "a_to_deg": 166.118,
+    "len_mm": 9.5636,
+    "cable_may_bear": "yes: grooved to the same depth, pitch R5 (cord centreline radius 5.0)"
+   },
+   "length_fixed_point_to_groove_end_mm": 70.584,
+   "length_twin_track_mm": 61.003
+  },
+  "groove_section": {
+   "width_mm": 3.0,
+   "depth_mm": 1.5,
+   "source_width": "D2@Sketch4 (primary) / D2@Sketch3 (cable) = 3.0",
+   "source_depth": "D1@Sketch4 / D1@Sketch3 = 1.5 (from the outline inward)",
+   "bottom_fillets": "Fillet4 R1.49 on both bottom corners of both sweeps (58 faces): the bottom is a near-semicircle R1.49 whose centre lies 0.0069 mm inside the outline; the walls left between fillet and outline are 0.01 mm",
+   "lip_edge_break": "none: no fillet or chamfer feature lists a groove lip edge (Fillet1 R1 is on cut-extrude pockets, Fillet2/8/9 on outline corners). The lips are 90 deg corners at the pitch line",
+   "cord_centre": "a Ø3 cord seated in the groove has its centre on the outline = the pitch curve (to 0.007 mm)",
+   "primary_z_part": [
+    0.6,
+    3.6
+   ],
+   "cable_z_part": [
+    -3.6,
+    -0.6
+   ],
+   "z_B_Load": "part z + 23.279 (LeftCam origin z, CAD-02 cam_and_string_z); Preload 23.400"
+  },
+  "other_grooves": {
+   "Cut-Revolve1": "full 360 deg groove round the R6.45 hub centred (16.351, -7.859), primary layer z 0.6..3.6, bottom R4.95 (Sketch5 D1 12.9, Sketch6)",
+   "Cut-Revolve2": "full 360 deg groove round the R8 hub centred (-8.115, 21.332), cable layer z -3.6..-0.6, bottom R6.5 (Sketch10, Sketch11)"
+  },
+  "minus_y_side": {
+   "part": "MirrorLeftCam.SLDPRT = MirrorStock 'LeftCam_Mirrored' of LeftCam about a PX2 plane (out-of-context ref)",
+   "result": "same tracks, same angles, groove z mirrored (primary z -3.6..-0.6, cable 0.6..3.6 in its part); 303 of 303 analytic faces match after z -> -z (centres/radii to 2e-3 mm, areas to 0.01 mm2)",
+   "difference_mm": 0.0
+  }
+ },
+ "hooks": {
+  "plates": {
+   "PlateSliderV3-4 (+y)": {
+    "faces_y_B": [
+     8.1,
+     10.0
+    ],
+    "outer_face_y": 10.0,
+    "inner_face_y": 8.1,
+    "thickness": 1.9
+   },
+   "PlateSliderV3_M-2 (-y)": {
+    "faces_y_B": [
+     -10.0,
+     -8.1
+    ],
+    "outer_face_y": -10.0,
+    "inner_face_y": -8.1,
+    "thickness": 1.9,
+    "part": "derived Stock of PlateSliderV3 (offset (19.5223, -35.7537, -0.965) in its frame); adds Cut-Extrude1 Ø3 through hole + Chamfer1 1.5 x 45 deg (countersink for M3x20 Countersunk-1) at the place of V3's M3 tapped hole; the hook outline is the same entity set"
+   },
+   "difference_plus_minus_y": "none in the hook: same Sketch1 profile, same thickness, face levels symmetric to 1e-4 mm"
+  },
+  "what_the_string_touches": "the rear-facing seat notch of each plate (Sketch1: two R1.5 quarter arcs D14 joined by a straight, 3.0 between the arc centre lines D15, under the R0.82 upper lip; plate 1.9 thick by D1@Boss-Extrude1). The notch is open to the rear: at the height of its bottom the plate exists only for x_C >= -1.156. Pulled toward the cams the cord slides down the notch's straight (it leans back 10.18 deg from z_C) into the lower R1.5 arc, whose centre is the cord centre: C(-2.656, 18.669). It leaves each plate at its outer face, |y| 10.000, turning forward round the edge between the notch surface and the outer face. Between the plates the cord is straight along y; nothing bears on it there",
+  "channel_C": {
+   "axis_from_bottom": [
+    -2.6559,
+    18.6693
+   ],
+   "axis_to_top": [
+    -3.0253,
+    20.7268
+   ],
+   "width": 3.0,
+   "lean_back_deg": 10.178,
+   "forward_wall_normal_C": [
+    0.98426,
+    0.17671
+   ],
+   "source": "CAD-02 string_seat.seat_channel_C (cited, not re-read); Sketch1 D14 1.5, D15 3.0"
+  },
+  "edge_break": {
+   "value": "sharp (90 deg)",
+   "evidence": "all four fillets of PlateSliderV3 (Fillet1 R3.5 x3, Fillet3 R1, Fillet4 R0.5, Fillet5 R3) have axes along the plate normal, i.e. they round profile corners; no chamfer; _M adds only Chamfer1 on the screw hole",
+   "fillets": [
+    {
+     "feature": "Fillet1",
+     "r": 3.5,
+     "axis_part": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_C": [
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "feature": "Fillet1",
+     "r": 3.5,
+     "axis_part": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "centre_C": [
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "feature": "Fillet1",
+     "r": 3.5,
+     "axis_part": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_C": [
+      -1.6363,
+      12.6895
+     ]
+    },
+    {
+     "feature": "Fillet4",
+     "r": 0.5,
+     "axis_part": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "centre_C": [
+      -2.3024,
+      16.7007
+     ]
+    },
+    {
+     "feature": "Fillet3",
+     "r": 1.0,
+     "axis_part": [
+      -0.0,
+      -0.0,
+      1.0
+     ],
+     "centre_C": [
+      1.3095,
+      8.4461
+     ]
+    },
+    {
+     "feature": "Fillet5",
+     "r": 3.0,
+     "axis_part": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "centre_C": [
+      5.8114,
+      23.9054
+     ]
+    }
+   ]
+  },
+  "bearing_edge": {
+   "y_B": {
+    "+y": 10.0,
+    "-y": -10.0
+   },
+   "point_C_at_seated_string": [
+    -1.1795,
+    18.9344
+   ],
+   "B_Load_saved_pose_stowed": {
+    "+y": [
+     -4.3216,
+     10.0,
+     17.7983
+    ],
+    "-y": [
+     -4.3216,
+     -10.0,
+     17.7983
+    ]
+   },
+   "B_full_draw_offline_CAD02": {
+    "+y": [
+     -181.9739,
+     10.0,
+     24.9344
+    ],
+    "-y": [
+     -181.9739,
+     -10.0,
+     24.9344
+    ]
+   },
+   "note": "full draw = CAD-02 offline placement (alpha 133.6, rear pin -180.794), not a SolidWorks solve"
+  },
+  "kink_construction": {
+   "rule": "Ø3 cord round a convex edge: centreline arc of radius 1.5 + edge-break radius, centred on the edge's centre of curvature (on the edge itself when sharp)",
+   "hook": {
+    "arc_centre_y": {
+     "+y": 10.0,
+     "-y": -10.0
+    },
+    "arc_R": 1.5,
+    "edge_break": 0.0
+   },
+   "nut_same_rule": {
+    "bearing_face": "NutV2 concave R2.25 (centre B(-184.1053, 25.0831), axis y)",
+    "edge_break": "Fillet4 R0.5 on both edges of that face at y +-3.4 (torus major 2.75, tube 0.5, centre y +-2.9)",
+    "arc_centre_y": {
+     "+y": 2.9,
+     "-y": -2.9
+    },
+    "arc_R": 2.0
+   },
+   "nut_CAD_string_sketch": {
+    "arc_centre_y": 3.5236,
+    "arc_R": 1.5,
+    "how": "Sketch2 of LoadPrimaryString: corner of the tangent lines at face 3.4 + 1.5 (D3), R1.5 (D4), 85.079 deg turn (CAD-02 'Noticed' 1)"
+   },
+   "STR_09_2_O2": "the hook value on the plate face (10.0, R1.5) is this rule; the nut on this rule is (2.9, R2.0), not 3.4 (face) nor 3.5236 (sketch)"
+  },
+  "hook_profile_C": [
+   {
+    "kind": "arc",
+    "p0_C": [
+     1.4823,
+     -0.23
+    ],
+    "p1_C": [
+     1.4823,
+     -0.23
+    ],
+    "c_C": [
+     0.0,
+     -0.0
+    ],
+    "r": 1.5,
+    "ccw": true
+   },
+   {
+    "kind": "arc",
+    "p0_C": [
+     6.8048,
+     10.7699
+    ],
+    "p1_C": [
+     6.8048,
+     10.7699
+    ],
+    "c_C": [
+     5.3225,
+     10.9999
+    ],
+    "r": 1.5,
+    "ccw": true
+   },
+   {
+    "kind": "arc",
+    "p0_C": [
+     -3.5804,
+     23.8179
+    ],
+    "p1_C": [
+     -3.2905,
+     22.2032
+    ],
+    "c_C": [
+     -3.4354,
+     23.0105
+    ],
+    "r": 0.820264,
+    "ccw": true
+   },
+   {
+    "kind": "arc",
+    "p0_C": [
+     -2.3908,
+     17.1929
+    ],
+    "p1_C": [
+     -1.1795,
+     18.9343
+    ],
+    "c_C": [
+     -2.6559,
+     18.6692
+    ],
+    "r": 1.5,
+    "ccw": true
+   },
+   {
+    "kind": "arc",
+    "p0_C": [
+     -1.549,
+     20.9919
+    ],
+    "p1_C": [
+     -3.2905,
+     22.2032
+    ],
+    "c_C": [
+     -3.0254,
+     20.7268
+    ],
+    "r": 1.5,
+    "ccw": true
+   },
+   {
+    "kind": "line",
+    "p0_C": [
+     -4.675,
+     -1.6261
+    ],
+    "p1_C": [
+     1.6261,
+     -4.675
+    ]
+   },
+   {
+    "kind": "line",
+    "p0_C": [
+     -4.675,
+     -1.6261
+    ],
+    "p1_C": [
+     3.6964,
+     15.6749
+    ]
+   },
+   {
+    "kind": "line",
+    "p0_C": [
+     1.6261,
+     -4.675
+    ],
+    "p1_C": [
+     9.9975,
+     12.626
+    ]
+   },
+   {
+    "kind": "line",
+    "p0_C": [
+     3.6964,
+     15.6749
+    ],
+    "p1_C": [
+     -2.7416,
+     16.3171
+    ]
+   },
+   {
+    "kind": "line",
+    "p0_C": [
+     -2.7416,
+     16.3171
+    ],
+    "p1_C": [
+     -2.883,
+     17.1045
+    ]
+   },
+   {
+    "kind": "line",
+    "p0_C": [
+     -2.883,
+     17.1045
+    ],
+    "p1_C": [
+     -2.3908,
+     17.1929
+    ]
+   },
+   {
+    "kind": "line",
+    "p0_C": [
+     -1.1795,
+     18.9343
+    ],
+    "p1_C": [
+     -1.549,
+     20.9919
+    ]
+   },
+   {
+    "kind": "line",
+    "p0_C": [
+     -3.5804,
+     23.8179
+    ],
+    "p1_C": [
+     7.8816,
+     27.8006
+    ]
+   },
+   {
+    "kind": "line",
+    "p0_C": [
+     7.8816,
+     27.8006
+    ],
+    "p1_C": [
+     11.2316,
+     15.1765
+    ]
+   },
+   {
+    "kind": "line",
+    "p0_C": [
+     11.2316,
+     15.1765
+    ],
+    "p1_C": [
+     9.9975,
+     12.626
+    ]
+   }
+  ],
+  "seat_points": {
+   "channel_bottom_C": [
+    -2.6559,
+    18.6693
+   ],
+   "handoff_C": [
+    -2.8,
+    19.5
+   ],
+   "latch_contact_C": [
+    -1.914,
+    18.76
+   ]
+  },
+  "seat_points_vs_channel": {
+   "channel_bottom_C": {
+    "off_axis_mm": 0.0,
+    "along_axis_from_bottom_mm": 0.0,
+    "string_overlaps_wall_mm": 0.0
+   },
+   "handoff_C": {
+    "off_axis_mm": 0.005,
+    "along_axis_from_bottom_mm": 0.8431,
+    "string_overlaps_wall_mm": 0.005
+   },
+   "latch_contact_C": {
+    "off_axis_mm": 0.7463,
+    "along_axis_from_bottom_mm": -0.0418,
+    "string_overlaps_wall_mm": 0.7463
+   }
+  },
+  "seat_note": "a Ø3 cord in the 3.0 channel has its centre on the channel axis; off-axis distance = how far the drawn cord would sit inside a wall",
+  "plate_x_C_intervals_at_channel_bottom_height": {
+   "z_C": 18.6693,
+   "intervals": [
+    [
+     -1.156,
+     10.3047
+    ]
+   ],
+   "source": "Sketch1 profile of PlateSliderV3 cut at z_C of the channel bottom"
+  }
+ },
+ "between_and_behind_hook_plates": {
+  "parts_between_plates": {
+   "SliderSpacer-1": {
+    "y_B": [
+     -8.1,
+     8.1
+    ],
+    "C_x_range": [
+     2.1846,
+     9.2829
+    ],
+    "C_z_range": [
+     21.5633,
+     26.7462
+    ],
+    "range_note": "ends of the straight sides; the R3 corners (Fillet1, Sketch4) are tangent between them",
+    "outline_segments_C": [
+     [
+      [
+       2.1846,
+       25.8328
+      ],
+      [
+       2.7698,
+       23.6277
+      ]
+     ],
+     [
+      [
+       9.2829,
+       22.4767
+      ],
+      [
+       6.6541,
+       21.5633
+      ]
+     ],
+     [
+      [
+       8.6977,
+       24.6819
+      ],
+      [
+       9.2829,
+       22.4767
+      ]
+     ],
+     [
+      [
+       4.8133,
+       26.7462
+      ],
+      [
+       2.1846,
+       25.8328
+      ]
+     ]
+    ],
+    "R3_corner_centres_C": [
+     [
+      5.798,
+      23.9124
+     ],
+     [
+      5.6694,
+      24.3971
+     ]
+    ],
+    "length_y": 16.2,
+    "source": "SliderSpacer.SLDPRT Boss-Extrude1 D1 16.2 (Sketch4 5.5 x 6.0, Fillet1 R3), derived from PlateSliderV3_M stock; CAD-01 Load transform",
+    "screw": "M3x20 Countersunk-1 through its Ø3 hole at C[5.636, 23.5915]",
+    "least_gap_to_seated_cord_mm": 5.85
+   },
+   "3x7.5 Dowel-1/-2 (closer-rod stubs)": {
+    "C": [
+     5.3225,
+     11.0
+    ],
+    "y_B": "10.0 to 2.5 and -10.0 to -2.5 (7.5 long, inward from the outer face)",
+    "note": "inner ends free, 5.0 mm apart; 7.8 mm below the channel bottom"
+   },
+   "3x33 Dowel-2 (rear pin)": {
+    "C": [
+     0.0,
+     0.0
+    ],
+    "y_B": "15.5 to -17.5",
+    "note": "19.5 below the seat"
+   },
+   "the_5.352_of_the_old_sketch": "no carriage part has a face or axis at |y| 5.352: it was the 2026-11-29 string-sketch kink y at a 5.25 nut face (CAD-02), not a carriage feature",
+   "touches_the_string": "nothing: least gap 5.850 mm (SliderSpacer) from the cord seated at the channel bottom"
+  },
+  "side_load_backing_at_seat_height": {
+   "load": "towards y 0 on each hook plate (audit STR-09.2 O3)",
+   "SliderSpacer": "compression strut between the two plate inner faces (y +-8.1, gap 0), clamped by M3x20 Countersunk-1 (head in _M countersink, thread in V3's M3 tapped hole, D1@Hole Thread2 6.0 deep). Its nearest edge to the seat is 4.84 mm forward and its lower edge 2.89 mm above the channel bottom",
+   "body_MidPlateV2": "outer faces y +-7.5 (cited: CAD_CHANGES_2026-11-29 step 1, outer face stays at 7.5), 0.6 mm inside the carriage plate inner faces; body plates top z_B 23.0 (HANDOFF section 2) = z_C 17.0 with the carriage upright (rear pin z 6.0); not re-read here",
+   "free_height_of_plate_above_body_top_mm": {
+    "channel_bottom": 1.669,
+    "handoff_seat": 2.5,
+    "plate_top_C_z": 26.91
+   },
+   "rear_pin": "3x33 Dowel-2 through both plates at C(0,0); 4.3x0 Oblong Slider inner end y +-3.2 (CAD-02 y_extents)",
+   "both_sides": "same on +y and -y: the parts listed span both plates symmetrically (gap 0 at y +-8.1 for the spacer)",
+   "provenance": "CAD geometry; which of these carries the side load is not computed here"
+  }
+ },
+ "nock": {
+  "bolt_modelled": false,
+  "evidence": "no bolt or nock component among the 211 components of CAD-01 transforms.json; BoltSpring (A. Handles) is hidden; BoltGuide is a body part, y +-3.4 / +-3.9 (CAD-02 y_extents)",
+  "ask_Gabriel": "nock width where the string bears and its y position are not in the CAD"
+ },
+ "tip_clamps_right": {
+  "parts": {
+   "MirrorLimbClamp": "MirrorStock 'LimbClamp_Mirrored' of LimbClamp (vol 3150.513 both)",
+   "MirrorExtLimbClamp": "MirrorStock of ExtLimbClamp (vol 701.455 both)",
+   "MirrorLimbClampSpacer": "MirrorStock of LimbClampSpacer (vol 619.761 both)",
+   "slot": "LimbClamp Sketch1 D2 5.0 (walls at part y +-2.5), Boss-Extrude1 D1 20.0 long; 0.5 x 45 deg chamfers Chamfer1/2"
+  },
+  "mirror_planes_from_SolidWorks_transforms": {
+   "LimbClamp-1 | MirrorLimbClamp-1": {
+    "mirror_plane_y_B": 0.0,
+    "xz_deviation_mm": 0.0
+   },
+   "LeftCam-1 | MirrorLeftCam-1": {
+    "mirror_plane_y_B": 0.0,
+    "xz_deviation_mm": 0.0
+   },
+   "25mm Limb-1 | 25mm Limb-3": {
+    "mirror_plane_y_B": -0.05,
+    "xz_deviation_mm": 0.0
+   },
+   "25mm Limb-2 | 25mm Limb-4": {
+    "mirror_plane_y_B": -0.05,
+    "xz_deviation_mm": 0.0
+   }
+  },
+  "mirror_note": "derived from the CAD-01 SolidWorks transforms (Load) of the original and mirrored instances, not from the mirror features themselves (assemblies not opened in this task): cam side y 0.0000, limbs y -0.0500",
+  "rows": [
+   {
+    "clamp": "A. Cam-1/LimbClamp-1",
+    "limb": "A. Riser-1/25mm Limb-1",
+    "slot_walls_m_mm": [
+     -2.5,
+     2.5
+    ],
+    "limb_faces_m_mm": [
+     -2.5,
+     2.5
+    ],
+    "wall_minus_face_mm": [
+     -0.0,
+     -0.0
+    ],
+    "interference_mm": 0.0,
+    "clearance_mm": 0.0,
+    "clamp_end_past_limb_end_mm": -0.0,
+    "clamp_span_from_limb_end_towards_root_mm": [
+     0.0,
+     20.0
+    ],
+    "overlap_volume_mm3_over_20x20_flat": 0.0
+   },
+   {
+    "clamp": "A. Cam-1/LimbClamp-2",
+    "limb": "A. Riser-1/25mm Limb-2",
+    "slot_walls_m_mm": [
+     -2.5,
+     2.5
+    ],
+    "limb_faces_m_mm": [
+     -2.5,
+     2.5
+    ],
+    "wall_minus_face_mm": [
+     -0.0,
+     -0.0
+    ],
+    "interference_mm": 0.0,
+    "clearance_mm": 0.0,
+    "clamp_end_past_limb_end_mm": -0.0,
+    "clamp_span_from_limb_end_towards_root_mm": [
+     0.0,
+     20.0
+    ],
+    "overlap_volume_mm3_over_20x20_flat": 0.0
+   },
+   {
+    "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+    "limb": "A. Riser-1/25mm Limb-3",
+    "slot_walls_m_mm": [
+     -2.5907,
+     2.4093
+    ],
+    "limb_faces_m_mm": [
+     -2.5,
+     2.5
+    ],
+    "wall_minus_face_mm": [
+     -0.0907,
+     -0.0907
+    ],
+    "interference_mm": 0.0907,
+    "clearance_mm": 0.0907,
+    "clamp_end_past_limb_end_mm": 0.0422,
+    "clamp_span_from_limb_end_towards_root_mm": [
+     -0.0422,
+     19.9578
+    ],
+    "overlap_volume_mm3_over_20x20_flat": 36.3
+   },
+   {
+    "clamp": "MirrorA. Cam-3/MirrorLimbClamp-2",
+    "limb": "A. Riser-1/25mm Limb-4",
+    "slot_walls_m_mm": [
+     -2.5907,
+     2.4093
+    ],
+    "limb_faces_m_mm": [
+     -2.5,
+     2.5
+    ],
+    "wall_minus_face_mm": [
+     -0.0907,
+     -0.0907
+    ],
+    "interference_mm": 0.0907,
+    "clearance_mm": 0.0907,
+    "clamp_end_past_limb_end_mm": 0.0422,
+    "clamp_span_from_limb_end_towards_root_mm": [
+     -0.0422,
+     19.9578
+    ],
+    "overlap_volume_mm3_over_20x20_flat": 36.3
+   }
+  ],
+  "reading": "right side: each MirrorLimbClamp slot is 0.1 mm off its limb along y (2 x 0.05) = 0.0905 across the limb and 0.0422 along it. One wall is 0.0905 inside the limb face over the 20 x 20 flat, the other 0.0905 clear; the clamp end is 0.0422 past the limb end. Left side: walls on the faces to 1e-4, end flush. The auditor's figures are confirmed",
+  "m_sign": "m along the limb part's flat normal (-sin40, cos40, 0) mapped to B"
+ },
+ "checks": {
+  "cam_frame_is_LeftCam_part_xy": {
+   "pass": true,
+   "part_x_axis_in_B": [
+    0.175003,
+    0.984568,
+    0.0
+   ],
+   "handoff_r0": [
+    0.175003,
+    0.984568
+   ],
+   "part_origin_B": [
+    -69.2591,
+    47.3174,
+    23.279
+   ]
+  },
+  "primary_chain_continuous": {
+   "pass": true,
+   "n": 9
+  },
+  "secondary_chain_continuous": {
+   "pass": true,
+   "n": 6
+  },
+  "primary_track_is_G1_everywhere": {
+   "pass": true,
+   "kinks_deg": [
+    0.0003,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0011,
+    0.0007,
+    0.0001
+   ]
+  },
+  "secondary_track_is_G1_everywhere": {
+   "pass": true,
+   "kinks_deg": [
+    0.0003,
+    0.0001,
+    0.0001,
+    0.0002,
+    0.0001
+   ]
+  },
+  "R6_centre_equals_twin": {
+   "pass": true,
+   "cad": [
+    -26.5606,
+    7.372
+   ]
+  },
+  "R33_centre_equals_twin": {
+   "pass": true,
+   "cad": [
+    0.4394,
+    0.4932
+   ]
+  },
+  "R28_centre_equals_twin": {
+   "pass": true,
+   "cad": [
+    -3.8771,
+    -0.4287
+   ]
+  },
+  "R8_cable_centre_equals_twin": {
+   "pass": true,
+   "cad": [
+    12.8355,
+    -11.4146
+   ]
+  },
+  "R6_groove_ends_at_132": {
+   "pass": true,
+   "deg_from_line_direction": 132.0789,
+   "deg_from_end_point": 132.079
+  },
+  "R28_groove_ends_at_56.5": {
+   "pass": true,
+   "deg": 56.528
+  },
+  "R5_internally_tangent_to_R28": {
+   "pass": true,
+   "centre_distance": 22.99998
+  },
+  "primary_fixed_point_is_R33_end": {
+   "pass": true
+  },
+  "secondary_fixed_point_is_R8_end": {
+   "pass": true
+  },
+  "groove_bottom_fillet_R1.49_on_both_tracks": {
+   "pass": true,
+   "tubes": [
+    1.49
+   ]
+  },
+  "MirrorLeftCam_is_LeftCam_mirrored_in_part_z": {
+   "pass": true,
+   "faces": 303,
+   "matched": 303,
+   "vol": [
+    7099.2373,
+    7099.2299
+   ]
+  },
+  "PlateSliderV3_part_to_C_rigid_fit": {
+   "pass": true,
+   "residual_mm": 9.6e-05
+  },
+  "no_edge_break_on_plate_face_edges_V3": {
+   "pass": true,
+   "fillets": [
+    [
+     "Fillet1",
+     3.5,
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     "Fillet1",
+     3.5,
+     [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    ],
+    [
+     "Fillet1",
+     3.5,
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     "Fillet4",
+     0.5,
+     [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    ],
+    [
+     "Fillet3",
+     1.0,
+     [
+      -0.0,
+      -0.0,
+      1.0
+     ]
+    ],
+    [
+     "Fillet5",
+     3.0,
+     [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    ]
+   ]
+  },
+  "PlateSliderV3_M_adds_only_screw_countersink": {
+   "pass": true,
+   "extra": [
+    [
+     "Cut-Extrude1",
+     [
+      [
+       "D1@Cut-Extrude1@PlateSliderV3_M.Part",
+       7.0
+      ],
+      [
+       "D1@Sketch4@PlateSliderV3_M.Part",
+       3.0
+      ]
+     ]
+    ],
+    [
+     "Chamfer1",
+     [
+      [
+       "D1@Chamfer1@PlateSliderV3_M.Part",
+       1.5
+      ],
+      [
+       "D2@Chamfer1@PlateSliderV3_M.Part",
+       785.39816
+      ]
+     ]
+    ]
+   ]
+  },
+  "plate_y_levels_equal_CAD02": {
+   "pass": true,
+   "V3": [
+    8.1,
+    10.0
+   ],
+   "M": [
+    -10.0,
+    -8.1
+   ]
+  },
+  "no_bolt_component": {
+   "pass": true
+  },
+  "limb_tip_flats_read": {
+   "pass": true
+  },
+  "right_clamp_walls_match_auditor": {
+   "pass": true,
+   "rows": [
+    [
+     -2.5,
+     2.5
+    ],
+    [
+     -2.5,
+     2.5
+    ],
+    [
+     -2.5907,
+     2.4093
+    ],
+    [
+     -2.5907,
+     2.4093
+    ]
+   ]
+  },
+  "left_clamp_walls_on_limb_faces": {
+   "pass": true
+  }
+ }
+}
