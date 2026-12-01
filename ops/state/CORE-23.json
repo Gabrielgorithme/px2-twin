@@ -1,0 +1,19 @@
+{
+ "task": "CORE-23",
+ "state": "doing",
+ "audits": 0,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-12-01T10:59:41+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  }
+ ],
+ "branch": "task/CORE-23",
+ "by": "CORE",
+ "time": "2026-12-01T10:59:41+01:00",
+ "note": ""
+}
