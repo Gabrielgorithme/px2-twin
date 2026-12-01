@@ -27,3 +27,5 @@ Run from an empty scratch folder (outputs are written to the current directory),
 run the chain again in another folder with `CAD10_DZ=0.125` and compare with `compare_runs.py <folder a> <folder b>`.
 
 The scripts import each other, so put `<tools>/cad10` on `PYTHONPATH` (or run them with it as the working directory and copy the outputs out).
+
+After the chain, in the same folder: `python <tools>/cad10/pocket.py` prints the gap from a post flange to the nut-pivot screw head for the points rearward of the nearest clean pair (doc section 1); `python <tools>/cad10/doc_tables.py <snapshot>` prints the doc tables.

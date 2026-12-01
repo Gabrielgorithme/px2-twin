@@ -27,22 +27,22 @@
   - Revision 1 gave B(−165, +22.5). The front-pin dowel is inside that post's flange.
 - **The room there is a pocket 3 mm long.** At \|y\| 21.0 a post fits from x −174.5 back to x −177.5. Forward of it stands the front-pin dowel at the rear stop; rearward, the head of the nut-pivot screw (M3x35-23, +Y face, x −187.9 … −184.1).
 
-| Pair, R 7.5 flange, knob z 18–22 | Flange to the mechanism at full draw (+Y / −Y) | At the rear stop (+Y / −Y) | Cable |
-|---|---|---|---|
-| B(−174.5, ±21.0), nearest | 3.50 / 3.50 | 2.93 / **0.90** (front-pin dowel) | clean, all states |
-| B(−175.5, ±21.0) | 3.50 / 3.50 | 3.50 / 1.88 | clean (every 4th state) |
-| **B(−176.5, ±21.0), middle of the pocket** | 3.50 / 3.50 | 3.50 / 2.86 | clean (every 4th state) |
-| B(−177.5, ±21.0) | 3.50 / 3.50 | 3.50 / 3.50 | clean (every 4th state) |
-| B(−178.5, ±21.0) | – | – | **does not fit:** +Y flange 0.43 mm from the nut-pivot screw head (0.5 needed) |
+| Pair, R 7.5 flange, knob z 18–22 | Flange to the mechanism at full draw (+Y / −Y) | At the rear stop (+Y / −Y) | Flange to the nut-pivot screw head (+Y, static) | Cable |
+|---|---|---|---|---|
+| B(−174.5, ±21.0), nearest | 3.50 / 3.50 | 2.93 / **0.90** (front-pin dowel) | 3.63 | clean, all states |
+| B(−175.5, ±21.0) | 3.50 / 3.50 | 3.50 / 1.88 | 2.78 | clean (every 4th state) |
+| **B(−176.5, ±21.0), suggested** | 3.50 / 3.50 | 3.50 / **2.86** | **1.96** | clean (every 4th state) |
+| B(−177.5, ±21.0) | 3.50 / 3.50 | 3.50 / 3.50 | 1.17 | clean (every 4th state) |
+| B(−178.5, ±21.0) | – | – | 0.43: **does not fit** (0.5 needed) | – |
 
   - 3.50 is the carriage plate face at \|y\| 10.0, abeam of the post.
-  - If STR wants this direction, B(−176.5, ±21.0) is the point to solve at, not the nearest one: the nearest keeps only the 0.5 mm clearance to a moving part.
+  - If STR wants this direction, B(−176.5, ±21.0) is the point to solve at, not the nearest one: the nearest keeps only the 0.5 mm clearance to a moving part. At B(−176.5, ±21.0) the flange has 2.86 mm to the moving dowel and 1.96 mm to the fixed screw head. (Screw-head column: `pocket.py`; the others: json `full_draw.posts_against_the_mechanism`.)
   - **Nothing may hang below z 9 there.** Held like today's knob (screw, washer and nut down to z 6.4), an R 7.5 column overlaps the rear-pin dowel (z 3.0–9.0) on both sides at one pose or the other: by up to 3.58 mm on −Y and 0.60 mm on +Y at B(−174.5, ±21.0), more further rearward. The post has to be held from z 9 upward.
   - The pocket is beside the nut pivot (−185.99, z 16.0) and the sear pivot. A bracket there is in the latch zone and waits for TRIG-10.
 
 **B(−115, 45), max fill: in free space, no carrier.**
-- It is 7.41 mm inside the envelope, 4.41 mm inside with the pose margin. The flange is 7.90 mm from the nearest cam or clamp footprint and 3.67 mm from the limb footprint in XY.
-- Its cable is clean in all 246 states: no static part, no bolt strip, no other cable, no primary string. It passes 2.28 mm above the lower limb, 7.32 mm below the upper one, and @@TIP@@ mm (XY) from its own tip clamps.
+- It is 7.40 mm inside the envelope, 4.40 mm inside with the pose margin. The flange is 7.90 mm from the nearest cam or clamp footprint and 3.67 mm from the limb footprint in XY.
+- Its cable is clean in all 246 states: no static part, no bolt strip, no other cable, no primary string. It passes 2.28 mm above the lower limb, 7.32 mm below the upper one, and 6.83 mm (XY) from its own tip clamps.
 - The mechanism is never closer to the flange than 45.2 mm (+Y) and 42.7 mm (−Y), at full draw; at the rear stop it is 47.4 and 45.1 mm.
 - Nothing is there to hold it. It needs a new bracket from the OutPlateV2 outer face, 32.5 mm away.
 - The bracket's seat on that face is narrow: the front-pin hardware runs along the front slot at z 14.0–20.0, from x −167.1 (rear stop) forward, and stands 3.0 mm (+Y) and 9.0 mm (−Y) proud of the face. Above the slot, 3.0 mm of rail is left (z 20.0–23.0). Between the slots, z 9.0–14.0 (§3).
@@ -167,7 +167,7 @@ The Load configuration has the string at the nut but the lever, midarm and carri
 | Slot rear end | −Y | 182.1 | 12.56 | 11.11 | 25.6 | 4.27 | 1.85 |
 | B(−174.5, ±21.0), nearest clean to B(−165, −15) | +Y | 163.2 | 3.50 (carriage plate face) | 2.93 (2x2 Oblong Slider-1) | 42.6 | **−0.60** (rear-pin dowel) | 1.26 |
 | same | −Y | 163.2 | 3.50 | **0.90** (front-pin dowel) | 42.6 | **−3.58** (rear-pin dowel) | **−1.09** |
-| B(−176.5, ±21.0), middle of the pocket | +Y | 165.2 | 3.50 | 3.50 | 40.6 | **−1.56** | **−0.15** |
+| B(−176.5, ±21.0), suggested | +Y | 165.2 | 3.50 | 3.50 | 40.6 | **−1.56** | **−0.15** |
 | same | −Y | 165.2 | 3.50 | 2.86 (front-pin dowel) | 40.6 | **−5.08** | **−2.94** |
 | B(−115, 45) | +Y | 108.8 | 45.19 | 47.44 | 86.3 | 45.06 | 47.30 |
 | B(−115, 45) | −Y | 108.8 | 42.73 | 45.08 | 86.7 | 42.58 | 44.93 |
@@ -202,7 +202,7 @@ In the figure, the dotted blue outline is the free region with the 0.5 mm cleara
 | **Tensioner ear, anywhere else: needs a new Tensioner** | x −197.5 … −186.9, y 25.3 … 28.9 (+Y) and x −197.1 … −186.9, y −29.0 … −25.5 (−Y): 18.1 and 17.0 mm². New M6 hole R 3.2 with a 3.0 mm wall to the ear outline. Everywhere in it the hole breaks into today's slot (18.1 of 18.1 and 17.0 of 17.0 mm²); nowhere does it keep a 3.0 mm wall to it. So the slot has to go or move: a remade part. Nowhere is the whole Ø15 flange on the ear. (Revision 2 gave 27.7 mm²: its band started at z 18.25 and missed what is wider between z 18.0 and 18.25) | same ear | same slot |
 | **Handles** (top face, z 23.0) | **None.** RiserLeft/Right (z 16.80–30.06, x ≤ −235.64), RiserClamp, M4 screw heads and TopHandle cover the top face. A post here would put the groove at z ≥ 25.0, inside the primary-string z band | Handle plates 13 mm thick (y 10.5–23.5), top 23.0 | – |
 | **Body plates +Y / −Y** (new bracket on the OutPlateV2 outer face y ±12.5) | x −265.7 … +12.0, with the **whole flange clear of the limb pair in XY** (limb footprint grown by R 8.0 and subtracted). Inner edge: \|y\| 20.5 from x −178 to x −172 (+Y) or −175 (−Y); along the front pin's travel (x −164 … −5) it is **y +23.5 on +Y and y −29.5 on −Y**, and it runs out to those values between x −175 and −164, around the front-pin hardware at the rear stop. 14 720 mm² (+Y) and 13 837 mm² (−Y); 13 265 and 12 514 mm² with the pose margin. Most of it is out of reach of a bracket | OutPlateV2 is 2.0 mm thick. At the cable's z only the rail above the front slot is there: z 19.1–23.0, 3.9 mm high, from x −164.97 forward (the pin hardware reaches back to x −167.1 at the rear stop). Rear of that, the plate is solid z 8.1–23.0. **Bracket seat:** the pin hardware needs z 14.0–20.0 (front) and 3.0–9.0 (rear) free, out to 3.0 mm (+Y) or 9.0 mm (−Y) from the face. That leaves z 20.0–23.0 on the rail (3.0 mm) and z 9.0–14.0 between the slots | Openings in the face above z 15: Ø3.0 at the nut pivot (−185.99, z 16.0) and the sear pivot (−195.09, z 14.31) on +Y (**Ø2.5** on −Y). Front bolt Ø3.2 at (10.3, z 18.0). Front slot z 14.9–19.1 |
-| **Between the limbs +Y / −Y** (gap z 16.80–30.00) | Wherever some of the flange is over a limb in XY: x −254.5 … −69.4, \|y\| 26.0 … 125.2. 7 475 / 7 473 mm² per side; 8 088 / 8 085 mm² with the pose margin. No carrier forward of the riser | Nothing is there. At the root, RiserLeft/Right fill the gap (z 16.80–30.06, 13.26 thick, x ≤ −235.64). A bracket here must stay within z 16.80–30.00: below the knob (z 16.80–18.00, only 1.2 mm with today's knob) or above it. Above it, it would cross the primary-string sweep (z 23.89+) wherever that sweep passes | Riser holes are in the json (`riser_holes`) |
+| **Between the limbs +Y / −Y** (gap z 16.80–30.00) | Wherever some of the flange is over a limb in XY: x −254.5 … −73.4, \|y\| 27.5 … 125.2. 7 475 / 7 473 mm² per side; 8 087 / 8 085 mm² with the pose margin. No carrier forward of the riser | Nothing is there. At the root, RiserLeft/Right fill the gap (z 16.80–30.06, 13.26 thick, x ≤ −235.64). A bracket here must stay within z 16.80–30.00: below the knob (z 16.80–18.00, only 1.2 mm with today's knob) or above it. Above it, it would cross the primary-string sweep (z 23.89+) wherever that sweep passes | Riser holes are in the json (`riser_holes`) |
 
 - Polygons are in the json, `carriers`, simplified to 0.25 mm. The areas above are those of the unsimplified regions.
 - The body-plate and between-the-limbs regions now split on the flange, not on the post centre. In the first revision a post "outside the limb sweep" could have up to 7.5 mm of flange over the limbs.
