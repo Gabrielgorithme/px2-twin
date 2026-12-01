@@ -70,3 +70,4 @@
 {"t": "2026-12-01T19:36:05+01:00", "pc": "WINDER", "kind": "info", "text": "STR-13 on WINDER: draw_force solves at ~4.5/min with 4 workers (40 python processes on the PC); STR-02 saw ~60/min. The STR-13 search is cut to Gabriel's 0.77 % family first."}
 {"t": "2026-12-01T19:49:19+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W: full pytest suite on CORE-29 branch exceeded 40 min on WINDER (builder reported CPU contention); rerunning with 2 h limit"}
 {"t": "2026-12-01T19:53:49+01:00", "pc": "WINDER", "kind": "info", "text": "STR-13 (WINDER 19:55): draw_force roots at ~2/min with 4 workers while four full pytest suites (AUD-W, TRIG, CORE, AUD-W2) run on the same PC; search scope ordered 0.77 % first"}
+{"t": "2026-12-01T20:14:03+01:00", "pc": "WINDER", "kind": "blocker", "text": "STR-14 parked after 3 failed audits"}
