@@ -1,6 +1,6 @@
 {
  "task": "CORE-19",
- "state": "doing",
+ "state": "needs_audit",
  "audits": 1,
  "attempts": 0,
  "history": [
@@ -45,12 +45,19 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T10:00:11+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "SUP",
+   "note": "Not a task fault: merge on MSI failed only because networkx was missing from MSI's venv (needed by trimesh in string_opt/test_track.py, added by STR-02). Installed at 10:0x, test_track passes 13/13 on MSI, networkx added to ops/run/requirements.extra.txt. Same commit, no change needed: auditor confi"
   }
  ],
  "branch": "task/CORE-19",
- "by": "CORE",
- "time": "2026-12-01T09:59:14+01:00",
- "note": "",
+ "by": "SUP",
+ "time": "2026-12-01T10:00:11+01:00",
+ "note": "Not a task fault: merge on MSI failed only because networkx was missing from MSI's venv (needed by trimesh in string_opt/test_track.py, added by STR-02). Installed at 10:0x, test_track passes 13/13 on MSI, networkx added to ops/run/requirements.extra.txt. Same commit, no change needed: auditor confirm the commit is unchanged since the passing audit and pass it again.",
  "commit": "4bb9e06b7126254d015655d3f20ab83a43093a51",
  "auditor": "AUD-M2"
 }
