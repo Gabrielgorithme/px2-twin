@@ -1,255 +1,310 @@
-# Cam redesign proposal: geometry in the twin (STR-14, rework 1)
+# Cam redesign proposal: geometry in the twin (STR-14, rework 2)
 
-2026-12-01, WINDER. **This is a proposal.** The frozen cam stays the baseline until Gabriel accepts it (North Star §3). No preset, snapshot or baseline is edited. Step 2, the CAD attempt, belongs to a later CAD task. The first submission is archived in `_archive/cam_proposal_submission1_0523798.md`; audit STR-14.1 answered in `ops/reports/STR-14.md`.
+2026-12-01, WINDER. **This is a proposal.** The frozen cam stays the baseline until Gabriel accepts it (North Star §3). No preset, snapshot or baseline is edited. Step 2, the CAD attempt, belongs to a later CAD task. Earlier versions: `_archive/cam_proposal_submission1_0523798.md`, `_archive/cam_proposal_rework1_2851367.md`. Audits STR-14.1 and STR-14.2 are answered in `ops/reports/STR-14.md`.
+
+**What changed in rework 2 (audit STR-14.2):**
+- The cable anchor is placed on the real part. Today's Cut-Revolve2 boss is kept unchanged and is the anchor.
+- A (R17) and C (R13) are rejected, because they run into that boss. The variants are now **D (R11), the pick**, and **E (R12)**.
+- The H2 boss (Cut-Revolve1) has to go in every variant (§3).
+- 30 mm limbs are labelled outside Gabriel's allowance.
 
 Provenance:
-- Every force, energy, strain and hand force is `simulated`: draw_force 1.3.0 solves the whole limb–cam–string system at every hook position, with the cam tracks swapped through `cam_polylines`. Hand force is carriage_statics.
-- `assumed`: E 35 GPa (30–40; forces, energies and hand force scale exactly with E·I), the grip at R 216.77 on the ArmSpacer, μ 0.2, the 120° rotation limit, the 65 % bolt efficiency, the 10 N brace margin, the 1.0 mm catch margin, the 2.0 mm wall and the R8 anchor hub size.
-- Primary track: CAD-11's read (branch, unaudited, in rework). Its R6 end and straight agree with the STR-02.2 mesh read; its R8 hub is confirmed here on the export mesh (groove bottom 6.517 about (−8.1149, 21.3320) from −20° to 130°, flange 8.000).
+- Every force, energy, strain and hand force is `simulated`. draw_force 1.3.0 solves the whole limb–cam–string system at every hook position, with the cam tracks swapped through `cam_polylines`. The hand force comes from carriage_statics.
+- `assumed`:
+  - E 35 GPa (30–40). Forces, energies and hand force scale exactly with E·I.
+  - The grip at R 216.77 on the ArmSpacer, and μ 0.2.
+  - The 120° rotation limit and the 65 % bolt efficiency.
+  - Margins: brace 10 N, catch 1.0 mm, wall 2.0 mm, eye-leg clearance 1.0 mm.
+  - The 2.1 mm slot needed by the Ø2 end mill.
+- The primary track is CAD-11's read (branch, unaudited). Its R8 hub was confirmed on the export mesh in rework 1.
+- The holes and bosses are read here on the export mesh `data/cad_exports/2026-11-30_v1/meshes/LeftCam__Default.stl`. The mesh sections were cut at z_part −4.0 to +4.0 with a scratch script, quoted in the report.
 - Nothing is measured.
 
-Data: `cam_proposal_metrics.json` (every row, the widened rows, the geometry, the catch sweep). Generator, about 4 min on 4 processes:
+Data: `cam_proposal_metrics.json` holds every row, the widened rows, the geometry and anchor checks for A, C, D and E, and the catch sweep. Generator, about 4.5 min on 4 processes:
 ```
-python -m px2_twin.sims.string_opt.cam_variants report
+python -m px2_twin.sims.string_opt.cam_variants report --procs 4
 ```
 
 **Conventions of every table.**
-- Strings sized so the **full-draw** strain (CAD Load kink y 3.5236, the build string of STR-11), bending plus membrane, is 0.770 %. Gabriel's 0.77 % is judged there, as he wrote it. The **rear-stop** strain (string on the hooks, 1.8 mm further) is given beside it. No row is re-sized to the rear stop (SUP 14:55 (a)).
-- **Hand force** is the cocking value: string on the hook plates, outer face y 10.0 (the worse), over the whole travel to the rear stop, at the ArmSpacer grip. Inner face y 8.1 in brackets. STR-12, which does this in the engine, is not merged. This task computes the same thing with main's carriage_statics, on `solve_at_string_x(kink_y=10.0 / 8.1)` plus the point solver over the over-travel. On STR-12's case it gives 127.075 / 121.455 N, against STR-12's 127.07 / 121.5 (test `test_hand_on_hooks_reproduces_str12`). The old `points` value (y 3.5236) is in the JSON as `hand_points_N` and is 9–14 % lower (today's build: 113.4 against 131.6 N).
-- **Brace behind the catch**: −38.01 − brace x. The frozen carriage seats the string at x −38.01 (HANDOFF §3.3).
-- **Rear-stop force**: string on the hooks (outer face), at the rear stop.
+- **Strain.** The strings are sized so that the full-draw strain is 0.770 %. That strain is bending plus membrane, on the CAD Load kink at y 3.5236 (the build string of STR-11). Gabriel's 0.77 % is judged at full draw, as he wrote it.
+  - The **rear-stop** strain is given beside it. At the rear stop the string is on the hooks, 1.8 mm further back.
+  - No row is re-sized to the rear stop (SUP 14:55 (a)).
+- **Hand force** is the cocking value at the ArmSpacer grip, over the whole travel to the rear stop, with the string on the hook plates. The outer face, y 10.0, is the worse and is quoted; the inner face, y 8.1, is in brackets.
+  - STR-12, which does this in the engine, is not merged. This task computes the same thing with main's carriage_statics, plus its point solver over the over-travel.
+  - On STR-12's case this gives 127.075 / 121.455 N, against STR-12's 127.07 / 121.5 (test `test_hand_on_hooks_reproduces_str12`).
+- **Brace behind the catch** = −38.01 − brace x. The frozen carriage seats the string at x −38.01 (HANDOFF §3.3).
+- **Rear-stop force**: the string on the hooks (outer face), at the rear stop.
+- **Stack**: today's limbs are 25 mm wide in the stack. Gabriel allows about 4.5 mm of widening. **A 30 mm limb is +5.0 mm per limb: outside his allowance, by 0.5 mm.** He asked for 30 mm builds by name, so they are shown. CAD-10 §4: a wider strip grows outward only, and LimbClamp ×4, LimbClampSpacer ×4 and M4×12 ×8 change.
 
 ## 1. Answer
 
-**Inside Gabriel's stack allowance, the cam does not change the stored energy.** At 0.77 % at full draw and E 35:
-- four 30 × 5 limbs store **14.9–16.0 J** with every valid cam (15.2–16.0 J for A, C and D);
-- four 25 × 5 limbs store **12.5–12.8 J** on the valid rows (C, D). A and today's cam give 13.1 J at 25 mm, but A is under its brace margin there and today's cam is slack.
+**The cam does not change the stored energy for a given limb.** At 0.77 % at full draw and E 35:
+- four 25 × 5 limbs (no widening) store **12.5–12.7 J** with the proposed cams;
+- four 30 × 5 limbs (+5.0 mm, **outside the allowance by 0.5 mm**) store **15.2–15.4 J**;
+- over every cam that is valid in the solve (A and C included, though they fail on the part), the range is 12.5–12.8 J at 25 mm and 14.9–16.0 J at 30 mm.
 
 The limbs set the energy, at 0.43–0.46 of their uniform-bending capacity. The cam only changes the shape of the curve.
 
 **What a cam change buys:**
-1. **A build that exists at all at 0.77 %.** With today's cam both strings are slack at brace (Tp −8 to −10 N at E 35). Every proposed cam is taut and braces behind the catch.
+1. **A build that exists at all at 0.77 %.** With today's cam both strings are slack at brace (Tp −8 to −10 N at E 35). D and E are taut, and they brace behind the catch.
 2. **A fatter curve: a lower peak and less hand force for the same energy.** At 30 mm:
-   - Today's cam, if it were taut: 507 N, 122.9 N of hand.
-   - **D**: **334 N** at the nut-side peak (331 N latched on the nut), **92.4 N** of hand.
-   - That is 34 % off the nut, sear and latch load, and 30 N off the hand. It costs 0.70 J against today's cam (or 0.73 J against A).
-3. **Energy only with more limb.** Widened until the first cap binds, **the hand force binds first for every cam, at every E**: hand and peak both scale with E·I, so their ratio does not depend on E.
-   - **D at 38.35 mm stores 19.80 J at 120 N.** That is today's build energy (19.83 J at 1.0 %) at 0.77 %, with less hand force (131.6 N today on the hooks) and a lower peak (434 against 512 N).
-   - D at 38.35 mm needs +13.4 mm of stack per limb, **outside Gabriel's ~4.5 mm**.
+   - today's cam, if it were taut: 507 N, 122.9 N of hand;
+   - **D: 334 N** at the nut-side peak (331 N latched on the nut), **92.4 N** of hand;
+   - that is 34 % off the nut, sear and latch load and 30 N off the hand, for 0.70 J less than today's cam.
+3. **Energy only with more limb.** Widened until the first cap binds, **the hand force binds first for every cam, at every E**. Hand and peak both scale with E·I, so their ratio does not depend on E.
+   - **D at 38.35 mm stores 19.80 J at 120 N.** That is today's build energy (19.83 J at 1.0 %) at 0.77 % strain, with less hand force (131.6 N today, on the hooks) and a lower peak (434 against 512 N).
+   - It needs +13.4 mm of stack per limb, **outside Gabriel's ~4.5 mm by 8.9 mm**.
 
-**Proposal: D, a one-track cam.** Today's primary track and its dead end stay as they are. The cable track becomes an R11 circle on the axle, with a new anchor hub.
-- A (R17) and C (R13) are the same cam with a larger cable circle. They are listed as alternatives.
-- A stores the most at 30 mm (15.97 J). But it is at its own brace margin: Tp 10.1 N at E 30 against 10 N, and slack after 7.6 mm of primary creep. It is not valid at 25 mm, and its hand force is 126.1 N at E 40.
+**Proposal: D, a one-track cam.**
+- Today's primary track and its dead end stay as they are.
+- The cable track becomes an R11 circle on the axle.
+- The cable's end eye goes over **today's Cut-Revolve2 boss, unchanged**.
+- E (R12) is the same cam with a 1 mm larger circle. It is the alternative.
+- A (R17) and C (R13) store more at 30 mm (15.97 and 15.61 J). But their discs run into the Cut-Revolve2 boss: A overlaps it by 2.18 mm, and C leaves a 1.82 mm slot, which a Ø2 end mill cannot cut. Their rows stay, marked rejected.
 
 **Floors and aims** (bolt energy at the assumed 65 %):
-- **11 J at the bolt needs 16.9 J stored.** No row inside the allowance reaches it: the best is A at 30 mm, 15.97 J, which is 10.4 J at the bolt.
-- Widened to the hand cap, three rows reach it:
+- **11 J at the bolt needs 16.9 J stored.** No row at 25 or 30 mm reaches it. The best proposed row is E at 30 mm with 15.44 J, which is 10.0 J at the bolt (D: 15.24 J, 9.9 J).
+- Widened to the hand cap, two proposed rows reach it, both outside the stack allowance:
   - D: 19.80 J, 12.9 J at the bolt;
-  - C: 19.27 J, 12.5 J;
-  - A: 17.37 J, 11.3 J.
-  
-  All three are outside the stack allowance.
+  - E: 19.57 J, 12.7 J at the bolt.
 - **The 41 J aim (or 37 J on BAL-06's maker figures) is out of reach at 0.77 %.**
-  - Under the hand cap the energy per newton of hand saturates at 0.166 J/N. 41 J would need 247 N of hand.
-  - At a fixed hand force, energy needs more limb volume, not a different cam.
+  - Under the hand cap, the energy per newton of hand saturates at 0.166 J/N. 41 J would need 247 N of hand.
+  - At a fixed hand force, more energy needs more limb volume, not a different cam.
 
-![Hook force over the draw for D, A, today's cam at 0.77 % and today's build, and the same curves normalised](cam_proposal_curves.png)
+![Hook force over the draw for D, E, today's cam at 0.77 % and today's build, and the same curves normalised](cam_proposal_curves.png)
 
-`cam_proposal_curves.png` (written by the generator from the rows below, E 35, simulated). Left: hook force over the draw. Right: the same curves divided by their peak and stroke. D carries more force early for the same strain and stores its energy under a 334 N peak. Colours: reference palette slots 1–4 in their documented order; the palette validator could not be run (no Node.js on WINDER).
+`cam_proposal_curves.png` is written by the generator from the rows below (E 35, simulated).
+- Left: hook force over the draw.
+- Right: the same curves divided by their peak and stroke.
 
-### Results at 25 and 30 mm (stock, unwidened)
+D carries more force early for the same strain and stores its energy under a 334 N peak.
 
-Figures are E 30 / **35** / 40.
+### Results at 25 and 30 mm (stock widths)
+
+Figures are E 30 / **35** / 40. Stack per limb: 25 mm none; 30 mm +5.0 (OUTSIDE the ~4.5 mm, 0.5 over).
 
 | Cam | Limbs | Peak at full draw N | ΔU J | Fill | Strain full / rear stop % | Hand on the hooks N [inner, E 35] | Brace Tp / Ts N, E 35 (Tp E 30) | Brace behind catch mm | Rotation | Rear-stop force N | Valid |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Today's build (reference, 1.0 %) | 20 ripped | 439 / **512** / 585 | 16.99 / **19.83** / 22.66 | 0.266 | 1.014 / 1.087 | 112.8 / **131.6** / 150.4 [125.7] | 20.7 / 27.7 (17.8) | −0.15 | 84.5° | 540 / **630** / 720 | at 1.0 %, not 0.77 %; braces 0.15 mm forward of the seat (the auditor: plate clears by 3.57 mm) |
+| Today's build (reference, 1.0 %) | 20 ripped | 439 / **512** / 585 | 16.99 / **19.83** / 22.66 | 0.266 | 1.014 / 1.087 | 112.8 / **131.6** / 150.4 [125.7] | 20.7 / 27.7 (17.8) | −0.15 | 84.5° | 540 / **630** / 720 | at 1.0 %, not 0.77 %; braces 0.15 mm forward of the seat (plate clears by 3.57 mm) |
 | Today's cam, 0.77 % | 25 | 357 / **417** / 476 | 11.22 / **13.09** / 14.96 | 0.222 | 0.770 / 0.848 | 86.5 / **100.9** / 115.4 [96.5] | **−8.1 / −11.1** | 3.84 | 74.7° | 438 / 511 / 584 | **no: slack** |
 | Today's cam, 0.77 % | 30 | 435 / **507** / 580 | 13.66 / **15.94** / 18.22 | 0.222 | 0.770 / 0.848 | 105.4 / **122.9** / 140.5 [117.6] | **−9.8 / −13.5** | 3.84 | 74.7° | 534 / 623 / 712 | **no: slack** |
-| A (cable R17) | 25 | 301 / **352** / 402 | 11.24 / **13.11** / 14.99 | 0.265 | 0.770 / 0.834 | 77.6 / **90.6** / 103.5 [87.2] | 9.6 / 17.1 (8.3) | 4.73 | 87.8° | 356 / 416 / 475 | **no: Tp 8.3 N at E 30** |
-| A (cable R17) | 30 | 367 / **428** / 489 | 13.69 / **15.97** / 18.25 | 0.265 | 0.770 / 0.834 | 94.6 / **110.3** / 126.1 [106.2] | 11.7 / 20.8 (10.1) | 4.73 | 87.8° | 434 / 506 / 579 | yes (Tp 0.1 N over its margin) |
-| C (cable R13) | 25 | 267 / **311** / 356 | 10.98 / **12.81** / 14.65 | 0.288 | 0.770 / 0.826 | 68.4 / **79.8** / 91.2 [77.1] | 20.1 / 47.1 (17.3) | 2.90 | 97.6° | 311 / 362 / 414 | yes |
-| C (cable R13) | 30 | 325 / **379** / 433 | 13.38 / **15.61** / 17.83 | 0.288 | 0.770 / 0.826 | 83.3 / **97.2** / 111.1 [93.9] | 24.5 / 57.4 (21.0) | 2.90 | 97.6° | 378 / 441 / 504 | yes |
 | **D (cable R11)** | 25 | 235 / **274** / 313 | 10.73 / **12.52** / 14.30 | **0.324** | 0.770 / 0.820 | 65.0 / **75.9** / 86.7 [73.6] | 26.3 / 66.6 (22.6) | 4.63 | 104.1° | 273 / 319 / 364 | yes |
 | **D (cable R11)** | 30 | 286 / **334** / 382 | 13.06 / **15.24** / 17.42 | **0.324** | 0.770 / 0.820 | 79.2 / **92.4** / 105.6 [89.6] | 32.0 / 81.1 (27.5) | 4.63 | 104.1° | 333 / 388 / 444 | yes |
+| E (cable R12) | 25 | 251 / **293** / 335 | 10.87 / **12.68** / 14.49 | 0.305 | 0.770 / 0.823 | 66.6 / **77.7** / 88.9 [75.3] | 23.1 / 56.9 (19.8) | 3.37 | 100.6° | 296 / 345 / 394 | yes |
+| E (cable R12) | 30 | 306 / **356** / 407 | 13.24 / **15.44** / 17.65 | 0.305 | 0.770 / 0.823 | 81.2 / **94.7** / 108.2 [91.7] | 28.2 / 69.3 (24.1) | 3.37 | 100.6° | 360 / 420 / 480 | yes |
+| A (cable R17), rejected on the part | 30 | 367 / 428 / 489 | 13.69 / 15.97 / 18.25 | 0.265 | 0.770 / 0.834 | 94.6 / 110.3 / 126.1 [106.2] | 11.7 / 20.8 (10.1) | 4.73 | 87.8° | 434 / 506 / 579 | solve yes (at 25 mm: no, Tp 8.3 N); **anchor no: the disc overlaps today's H1 boss by 2.18 mm** |
+| C (cable R13), rejected on the part | 30 | 325 / 379 / 433 | 13.38 / 15.61 / 17.83 | 0.288 | 0.770 / 0.826 | 83.3 / 97.2 / 111.1 [93.9] | 24.5 / 57.4 (21.0) | 2.90 | 97.6° | 378 / 441 / 504 | solve yes; **anchor no: 1.82 mm slot to the boss** |
 | B of submission 1 (primary ×1.3, cable R13) | 30 | 279 / 325 / 372 | 13.24 / 15.45 / 17.65 | 0.311 | 0.770 / 0.820 | 78.1 / 91.1 / 104.1 | 25.0 / 76.6 | **−7.01** | 93.6° | 324 / 378 / 432 | **no: braces 7.0 mm forward of the catch** |
-
-Stack widening: none at 25 mm. At 30 mm, **+5.0 mm per limb**, 0.5 mm over the ~4.5 mm Gabriel quoted. He asked for 30 mm builds by name. CAD-10 §4: the strip grows outward only; LimbClamp ×4, LimbClampSpacer ×4 and M4×12 ×8 change.
 
 Latched on the nut (x −183.135), E 35, 30 mm:
 
 | Row | Force on the nut |
 |---|---|
 | Today's cam | 501.6 N |
-| A | 424.3 N |
-| C | 375.3 N |
+| E | 353.2 N |
 | D | 331.2 N |
 | Today's build | 506.6 N |
 
 ### Widened to the first cap (517 N or 120 N hand at E 35; 0.77 % holds by construction)
 
-Stadium section, exact E·I scaling from the 30 mm row. Positions and strains do not depend on E·I. Each cell gives peak at full draw N / ΔU J / hand on the hooks N [inner face, E 35 only] / rear-stop force N.
+Stadium section, exact E·I scaling from the 30 mm row. Positions and strains do not depend on E·I.
+
+Each cell gives: peak at full draw N / ΔU J / hand on the hooks N [inner face, E 35 only] / rear-stop force N.
 
 | Cam | Width (stack per limb) | Binds | E 30 | E 35 | E 40 | Cable tension at full draw, E 35 / 40 |
 |---|---|---|---|---|---|---|
 | Today's cam | 29.34 (+4.3, within) | hand | 425 / 13.34 / 102.9 / 521 | 495 / 15.56 / 120.0 [114.8] / 608 | 566 / 17.79 / 137.1 / 695 | 366 / 419 N. **Slack: not buildable** |
-| A | 32.45 (**+7.5, outside by 3.0**) | hand | 399 / 14.89 / 102.9 / 472 | 466 / **17.37** / 120.0 [115.5] / 551 | 532 / 19.85 / 137.1 / **630** | 469 / 537 N |
-| C | 36.56 (**+11.6, outside by 7.1**) | hand | 401 / 16.51 / 102.9 / 467 | 468 / **19.27** / 120.0 [116.0] / 545 | 535 / 22.02 / 137.1 / **623** | 576 / 658 N |
-| **D** | **38.35 (+13.4, outside by 8.9)** | hand | 372 / 16.97 / 102.9 / 432 | 434 / **19.80** / 120.0 [116.3] / 504 | 496 / 22.63 / 137.1 / 576 | 651 / 745 N |
+| **D** | **38.35 (+13.4, OUTSIDE by 8.9)** | hand | 372 / 16.97 / 102.9 / 432 | 434 / **19.80** / 120.0 [116.3] / 504 | 496 / 22.63 / 137.1 / 576 | 651 / 745 N |
+| E | 37.47 (+12.5, OUTSIDE by 8.0) | hand | 387 / 16.78 / 102.9 / 456 | 452 / **19.57** / 120.0 [116.2] / 532 | 516 / 22.37 / 137.1 / **608** | 614 / 701 N |
+| A (rejected on the part) | 32.45 (+7.5, OUTSIDE by 3.0) | hand | 399 / 14.89 / 102.9 / 472 | 466 / 17.37 / 120.0 [115.5] / 551 | 532 / 19.85 / 137.1 / **630** | 469 / 537 N |
+| C (rejected on the part) | 36.56 (+11.6, OUTSIDE by 7.1) | hand | 401 / 16.51 / 102.9 / 467 | 468 / 19.27 / 120.0 [116.0] / 545 | 535 / 22.02 / 137.1 / **623** | 576 / 658 N |
 
-- Rear-stop strain of every widened row: A 0.834 %, C 0.826 %, D 0.820 % (same as at 30 mm).
-- At E 40 the hand force of every widened row is 137.1 N: over Gabriel's 120 N and under the 150 N fail limit.
-- A and C pass 600 N at the rear stop at E 40 (630 and 623 N); D stays at 576 N. The hooks, pins and sliders are resized above 600 N if needed. The nut sees the latched force: D 430 N at E 35, 492 N at E 40.
-- Sizing at E 40 instead of E 35 scales every width's E·I by 35/40.
+- Rear-stop strain of the widened rows: D 0.820 %, E 0.823 % (the same as at 30 mm).
+- At E 40, the hand force of every widened row is 137.1 N. That is over Gabriel's 120 N and under the 150 N fail limit.
+- At E 40, widened E reaches 608 N at the rear stop, over the 600 N overload. D stays at 576 N.
+- The nut sees the latched force: widened D carries 430 N at E 35 and 492 N at E 40.
 
 ### The one-track family at 30 mm (where the trend ends)
 
-| Cable circle R | 17 (A) | 15 | 13 (C) | 12 | **11 (D)** | 10.5 | 9.5 |
+The anchor row is `cable_anchor_on_boss` run on each row's solved leaving range.
+
+| Cable circle R | 17 (A) | 15 | 13 (C) | **12 (E)** | **11 (D)** | 10.5 | 9.5 |
 |---|---|---|---|---|---|---|---|
 | Fill | 0.265 | 0.275 | 0.288 | 0.305 | **0.324** | 0.335 | 0.361 |
 | Peak at full draw N, E 35 | 428.1 | 405.5 | 379.1 | 356.5 | **334.0** | 323.0 | 302.2 |
 | ΔU J, E 35 | 15.97 | 15.85 | 15.61 | 15.44 | **15.24** | 15.13 | 14.91 |
 | Hand on the hooks N, E 35 | 110.3 | 103.4 | 97.2 | 94.7 | **92.4** | 91.4 | 90.0 |
-| ΔU per N of hand, J/N | 0.145 | 0.153 | 0.161 | 0.163 | **0.165** | 0.166 | 0.166 |
-| ΔU when widened to 120 N, J | 17.37 | 18.39 | 19.27 | 19.56 | **19.80** | 19.86 | 19.88 |
+| ΔU at 120 N of hand (× 120 / hand), J | 17.37 | 18.40 | 19.27 | 19.57 | **19.80** | 19.87 | 19.88 |
 | Brace behind the catch mm | 4.73 | 3.33 | 2.90 | 3.37 | **4.63** | 5.69 | 9.15 |
 | Brace Tp at E 30, N | 10.1 | 15.3 | 21.0 | 24.1 | **27.5** | 29.3 | 33.7 |
 | Rotation (120° assumed) | 87.8° | 92.5° | 97.6° | 100.6° | **104.1°** | 106.3° | 111.7° |
-| Groove-bottom wall to the bore R 5.983, mm | 9.5 | 7.5 | 5.5 | 4.5 | **3.5** | 3.0 | **2.0** |
+| Wall from the bore R 5.983 to the groove, mm | 9.5 | 7.5 | 5.5 | 4.5 | **3.5** | 3.0 | **2.0** |
+| Air gap from the disc to today's H1 boss mm (≥ 2.1) | **−2.18** | **−0.18** | **1.82** | 2.82 | **3.82** | 4.32 | 5.32 |
+| Cable wrapped at brace on the circle mm (≥ 3) | 33.1 | 24.0 | 15.8 | 11.9 | **8.3** | 6.5 | **2.9** |
+| Anchor on today's H1 boss | no | no | no | yes | **yes** | yes | no |
 | Cable tension at full draw N, E 35 | 432 | 447 | 466 | 484 | **502** | 510 | 526 |
 
 **Why D.**
-- What decides once the stack grows is the energy per newton of hand. It saturates: R11 is within 0.4 % of R9.5.
-- Against R9.5, R11 keeps:
-  - 3.5 mm of wall under the groove, against 2.0 mm, which is on the investigate line of AUDIT_STANDARD E;
-  - 104° of rotation, against 112° (120° limit, assumed).
-- It has the most brace tension of the proposed three: 27.5 N at E 30, and **32 mm of primary creep before slack**, against 7.6 mm for A and about 17 mm for today's build (audit O2). Creep moves the brace rearward: D −0.35 mm per mm of primary, so the catch margin grows.
-- The searched range runs past it to R9.5, so D is not on the edge of the search.
+- What decides, once the stack grows, is the energy per newton of hand. It saturates: R11 is within 0.4 % of R9.5.
+- R9.5 fails the anchor: 2.9 mm wrapped at brace. It also sits on the 2.0 mm wall.
+- Against R10.5, D keeps a thicker wall (3.5 against 3.0 mm), more wrap at brace (8.3 against 6.5 mm) and less rotation (104° against 106°), for 0.07 J less.
+- Against E, D gives +0.23 J widened, 22 N less at the nut, 3.4 N more brace Tp and 1.3 mm more catch margin. It also allows a less splayed eye (83° against 97°, §3). E has 1 mm more wall.
+- D's primary can creep **32 mm before the string goes slack** (audit O2). For today's build that figure is about 17 mm. Creep moves the brace rearward, 0.35 mm per mm of primary, so the catch margin grows.
 
 ## 2. Why the curve stacks, and what limits a fatter one
 
 | Track | Behaviour over the draw (today's build) | What a profile can do |
 |---|---|---|
-| Primary | Leaves the R6 corner between 152.8° and 178.4° about its centre. The direction is non-monotonic: 171° → 153° → 178°. dp stays 32.8–33.6. | It can change only the mean primary lever, not early against late. |
-| Cable | The normal at the leaving point sweeps monotonically, −48.8° → +20.6°. ds runs 25.2 → 24.1. | The only track whose lever can be shaped along the draw. |
+| Primary | Leaves the R6 corner between 152.8° and 178.4° about its centre. The direction is non-monotonic (171° → 153° → 178°). dp stays 32.8–33.6 | It can change only the mean primary lever, not early against late |
+| Cable | The normal at the leaving point sweeps monotonically, −48.8° → +20.6°. ds runs 25.2 → 24.1 | The only track whose lever can be shaped along the draw |
 
-Searches (`cam_proposal_search{,2,3}.json`, submission 1; their `valid` flags predate the catch rule):
-- Falling cable levers (let-off laws, h 25–37 → 9–21) are slack at 0.77 %. They take up too much cable, and the brace state must then hold negative deflection.
+Searches (`cam_proposal_search{,2,3}.json`, from submission 1; their `valid` flags predate the catch rule):
+- Falling cable levers (let-off laws, h 25–37 → 9–21) are slack at 0.77 %.
 - Constant low levers are taut. Fill rises as the ratio of cable lever to primary lever falls.
 
 **Limits, hardest first:**
-1. **Limb capacity at 0.77 %.** ΔU = η × uniform-bending capacity. η is 0.43–0.46 for every taut cam. The cam does not make the limbs bend more evenly.
-2. **Hand force at the grip, once the stack is widened.** A fatter curve puts force mid-stroke, where the crank's leverage is poorest:
-   - the hook-held hand peak sits at 105–122 mm of draw (127 mm today);
-   - the ratio of hand to peak rises from 0.258 (A) to 0.277 (D) and 0.298 (R9.5);
-   - so the hand cap binds before 517 N on every cam.
-3. **The catch** rules out a larger primary. The brace string runs along y at x = axle x + primary lever at brace. The axle sits at x −70.5 to −72.8 at brace, so with the 1.0 mm margin the lever at brace must stay under 31.5–33.8 mm. A, C and D have 30.1, 30.4 and 27.9 mm. B (×1.3, lever about 40) braces 7.0 mm forward. s_p 1.1 with R13 braces 0.44 mm forward. s_p 1.1 with R11 is 1.23 mm behind, with fill 0.332 against D's 0.324, but it needs a second track redrawn. Not proposed.
-4. **The bore wall and the rotation** end the cable circle at about R9.5.
-5. **Brace tension** limits the large circles. A is at its 10 N margin, and fails it at 25 mm.
+1. **Limb capacity at 0.77 %.** ΔU = η × uniform-bending capacity, with η 0.43–0.46 for every taut cam.
+2. **Hand force at the grip, once the stack is widened.** A fatter curve puts force mid-stroke, where the crank's leverage is poorest. The ratio of hand to peak rises from 0.258 (R17) to 0.277 (D) and 0.298 (R9.5). So the hand cap binds before 517 N on every cam.
+3. **The catch** rules out a larger primary. B (×1.3) braces 7.0 mm forward of the seat. With s_p 1.1 and R11 the brace is 1.23 mm behind, but that needs a second track redrawn. It is not proposed.
+4. **The part.** Today's Cut-Revolve2 boss sits 22.82 mm from the axle, so the disc can be at most R12.7 for a 2.1 mm gap. That ends the family above R12.
+5. **The bore wall, the wrap at brace and the rotation** end it below R10.5.
 
-## 3. Machinable geometry (variants A, C, D)
+## 3. Machinable geometry (D, the pick; E, the alternative)
 
-All dimensions are in the **cam frame**: the LeftCam part x-y, origin on the axle. The export mesh `data/cad_exports/2026-11-30_v1/meshes/LeftCam__Default.stl` is in this frame (its x min −32.5606 is the primary flat). Every track is a **pitch curve**: CAD-11's groove is 3.0 × 1.5 with Fillet R1.49, so a Ø3 cord sits with its centre on the outline.
+All dimensions are in the **cam frame**: the LeftCam part x-y, with the origin on the axle. The export mesh is in this frame. Every track is a **pitch curve**: CAD-11's groove is 3.0 × 1.5 with a Fillet R1.49, so a Ø3 cord sits with its centre on the outline.
 
-- **Layers unchanged**: primary groove z_B 25.51, cable groove z_B 21.29. The part spans z_B 19.079–27.479 (z_B = z_part + 23.279).
+- **Layers**, unchanged:
+  - primary groove at z_B 25.51 (z_part 0.6–3.6);
+  - cable groove at z_B 21.29 (z_part −3.6 to −0.6);
+  - the part spans z_B 19.079–27.479 (z_B = z_part + 23.279).
 - **To frame B**: B = axle_B + Rot(φ)·p_cam.
-- The **axle bore is unchanged.** Its radius at the cable groove's z is 4.967 on the mesh. The auditor read 5.983 in the 20.5–23.0 band. Every wall below uses the larger figure, 5.983. The mesh value adds about 1.0 mm.
-- **Primary: today's track and its dead end, unchanged** (CAD-11): R33 about (0.4394, 0.4932) 270° → 180°, flat to (−32.5606, 7.3720), R6 about (−26.5606, 7.3720) to 132.079°, tangent straight 23.046, R8 hub about (−8.1149, 21.3320) to −21.794°. Groove to 108.264 mm, then R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788).
-- **The cable layer is re-cut.** Today's part carries cable-layer material only on the cable side (−60° to +80°, out to R 22–25) and is cut back to about R 6–7 elsewhere; the primary layer is the opposite lobe. The new cable layer is:
-  - the disc of the circle, rim = pitch, grooved 3.0 × 1.5 from the fixed point to the groove end;
-  - a lobe round the anchor hub. Its outline is the hull of the disc and a circle of R 11.5 about the hub centre (8 + 1.5 cord + 2.0 wall). It holds the hub's full-circle groove, which is today's anchor feature (Cut-Revolve2) moved, with the lead groove on its edge.
-  
-  Everything else on the cable layer goes: the R28 track, the R5 corner, today's R8 anchor hub at (12.835, −11.415) and its groove. The cable's free span passes there.
-- **Anchor:** the cord's end eye goes round the R8 hub. The lead is a straight line tangent to the circle at the fixed point and to the hub. The cord turns the same way all along, so there is no reverse bend. The eye's throat sits on the lead (≥ 10 mm).
+- **Axle bore**, unchanged. It is R 4.967 on the mesh. The walls below use the auditor's larger 5.983, so each wall gains 1.0 mm on the true bore.
 
-| | A (R17) | C (R13) | **D (R11)** |
+### What is on today's part in this zone
+
+From the export mesh and CAD-11's feature read:
+
+| Feature | Where | Layer | How it is held |
 |---|---|---|---|
-| Cable arc | R17 about (0, 0), −129.353° → 3.019°, CCW | R13 about (0, 0), −168.528° → −7.222°, CCW | **R11 about (0, 0), −197.041° → −15.136°, CCW** |
-| Fixed point → groove end | (−10.7796, −13.1454) → (16.9764, 0.8952), 39.275 mm | (−12.7403, −2.5856) → (12.8969, −1.6344), 36.599 mm | **(−10.5170, 3.2237) → (10.6184, −2.8723), 34.923 mm** |
-| Cable leaves (mm from fixed point), brace → rear stop | 10.0 → 33.28; groove 6.0 past | 10.0 → 30.60; 6.0 past | **10.0 → 28.92; 6.0 past** |
-| Lead line | (−10.7796, −13.1454) → (−23.1517, −2.9999), 16.0 | (−12.7403, −2.5856) → (−16.2209, 14.5648), 17.5 | **(−10.5170, 3.2237) → (−5.2419, 20.4334), 18.0** |
-| Anchor hub R8, full-circle groove | centre (−18.0790, 3.1861), 18.358 from the axle | (−8.3807, 16.1559), 18.200 | **(2.4069, 18.0889), 18.248** |
-| Wall, bore R 5.983 → track groove / hub eye | 9.52 / 2.88 | 5.52 / 2.72 | **3.52 / 2.77** |
-| Hub eye → cord on the grooved arc | 6.89 | 8.24 | **8.70** |
-| Free cable (whole draw and over-travel) → hub eye / lobe outline | 14.94 / 12.94 | 15.90 / 13.90 | **11.41 / 9.41** |
-| Lobe outer radius from the axle (today's cam: 33.56) | 29.86 | 29.70 | **29.75** |
-| Primary leaves (mm from fixed point), margin to the groove end 108.264 | 62.0–89.7, 18.6 | 63.4–93.0, 15.3 | **88.0–95.4, 12.9 (on the R8 hub)** |
-| Strings, pitch per half | primary 215.81 (164.81 + 51.00); cable, post centre → fixed point 165.89, → hub 181.89 | 224.20 (+59.39); 163.89, 181.39 | **230.55 (+65.74); 162.61, 180.61** |
-| Full draw: axle B, φ | (−65.083, 85.111), 146.678° | (−65.082, 85.034), 162.489° | **(−65.081, 84.955), 174.581°** |
-| Brace: axle B, φ | (−72.819, 133.891), 234.504° | (−71.328, 128.632), 260.050° | **(−70.500, 125.427), 278.720°** |
+| Primary lobe (R33, flat, R6, straight, R8 hub at H1) and the primary dead end (R10, line 9.386, R4, R7.5 axle hub, open end (0.5638, 7.4788)) | as CAD-11 | primary | the part |
+| Cable lobe: R28, R5 corner, R8 corner about (12.8355, −11.4146), and the dead end past the fixed point (5.534, −14.684): line, R10, R7.5 axle hub, open end (−3.1519, 6.8056). Two pockets inside it, at (14.85, 6.79) and (7.85, 13.69) | cable side, −60° to +80° | cable | the part |
+| **H1 boss = Cut-Revolve2**: R8 outline, full-circle groove (bottom R6.5), Ø6.97 hole through the whole part | (−8.1149, 21.3320), 22.82 from the axle | cable | a separate piece at the cable layer's z (z_part −4.0 to −0.3); it joins the **primary lobe** at z_part 0. Open on the cable face |
+| **H2 boss = Cut-Revolve1**: R6.45 outline, full-circle groove (bottom R4.95), Ø6.97 hole through the whole part | (16.351, −7.859), 18.14 from the axle | primary | a separate piece at the primary layer's z (z_part +0.3 to +4.0); it stands on today's **cable lobe**. Open on the primary face |
 
-The cable post stays at the CAD knob B(−188.187, 27.677). The cable lengths are measured the twin's way, to the post centre.
+The purpose of the two bosses and their holes is not in the export or in CAD-11's read. A request has been sent to CAD (`CAD-1796146663`).
 
-**What CAD-11's groove read constrains** (branch `task/CAD-11`, `docs/cad/cam_grooves_hooks.md`, unaudited):
-- **Section** 3.0 × 1.5 with Fillet R1.49, so the pitch curve is the outline. Kept for the new tracks and the hub.
-- **The primary groove ends at 108.264 mm.** D's string leaves on the R8 hub between 88.0 and 95.4 mm, 12.9 mm inside that end. A (62.0–89.7) and C (63.4–93.0) start at the end of the R6 (63.7 mm), run along the straight (to 86.78 mm) and onto the first 2.9 and 6.2 mm of the hub. The twin's old R6 continuation to 61.9° does not exist in the part and is not used.
-- **Cable:** today's R28 ends at 56.528°, then a grooved R5 corner. All three variants replace that track and the anchor hub, so neither constrains them.
+A reading, not confirmed: each dead end's open end points at a pocket, which suggests the cords end in stopper knots there.
+- The primary's open end aims 1.15 mm from the pocket at (−19.52, 7.84).
+- The cable's open end aims 1.62 mm from the pocket at (7.85, 13.69).
+
+### What each variant does to them
+
+| | D and E |
+|---|---|
+| Primary layer | Track and dead end **unchanged**. |
+| H1 boss and hole (Cut-Revolve2) | **Kept unchanged, and used as the cable anchor.** The boss hangs from the primary lobe, which does not change. Hole to groove-bottom wall: 3.01 mm, as today. |
+| H2 boss and hole (Cut-Revolve1) | **Assumed removed.** Its only support is today's cable lobe. The free cable of every concentric circle passes over H2's centre: within 0.002 mm for D and 0.023 mm for E (minimum over brace, draw and over-travel). So the lobe under it cannot stay. A support from the primary side is blocked: the gap from the boss to the primary axle hub is 3.9 mm, and the primary dead-end cord runs in it (its surface is 2.7 mm from the boss). Only the 0.6 mm web below the primary groove is left there. **If CAD says H2 carries a cord, it must move to where the free cable does not sweep. Until then, D and E are not ready on that point.** |
+| Cable layer | **Re-cut to two pieces:** (1) the disc of the circle, outline = pitch R, grooved 3.0 × 1.5 from the fixed point to the groove end and plain rim elsewhere; (2) the H1 boss as it is. Everything else on the cable layer goes: the R28 track, the R5 and R8 corners, today's cable dead end with its R7.5 axle-hub groove and open end, the lobe with its two pockets, and the material under H2. |
+
+### Anchor construction
+
+The cord's end eye is slipped over the H1 boss from the cable face, into its full-circle groove, as the boss allows today.
+- Under tension the eye is symmetric about the standing part. So the **lead**, the free cord from the circle's fixed point to the eye's throat, lies on the tangent to the circle through the boss centre.
+- That tangent sets the fixed point.
+- The eye's legs leave the boss's R8 pitch circle tangentially and meet at the throat on the lead.
+- The throat must be close enough to the boss for the leg nearer the axle to clear the disc's plain rim by 1.0 mm (`assumed`). That fixes how far the eye may reach.
+- Nothing new is machined for the anchor.
+
+| | **D (R11)** | E (R12) |
+|---|---|---|
+| Cable arc | **R11 about (0, 0), −187.986° → −15.136°, CCW** | R12 about (0, 0), −190.893° → −10.871°, CCW |
+| Fixed point → groove end | **(−10.8933, 1.5283) → (10.6184, −2.8723), 33.185 mm** | (−11.7838, 2.2678) → (11.7846, −2.2633), 37.704 mm |
+| Cable leaves (mm from the fixed point), brace → rear stop | **8.26 → 27.18**; groove 6.0 past | 11.94 → 31.70; 6.0 past |
+| Lead (free cord) | **(−10.8933, 1.5283) → boss centre (−8.1149, 21.3320), 19.998 mm** | (−11.7838, 2.2678) → boss centre, 19.414 mm |
+| Eye: throat from the boss centre (from the fixed point) | **≤ 12.05 mm (≥ 7.95 mm); legs ≥ 83.2° apart at the throat** | ≤ 10.65 mm (≥ 8.76 mm); legs ≥ 97.4° apart |
+| Air gap from the disc to the boss (≥ 2.1, Ø2 end mill) | **3.82** | 2.82 |
+| Wall from the bore R 5.983 [mesh R 4.967] to the groove | **3.52 [4.53]** | 4.52 [5.53] |
+| Free cable to the boss outline / to the eye (whole draw and over-travel) | **18.16 / 16.66** | 20.48 / 18.98 |
+| Free cable to H2's centre (minimum) | 0.002: **the H2 support goes** | 0.023: the H2 support goes |
+| Cable layer outer radius from the axle (the boss; today's part overall: 33.56) | 30.82 | 30.82 |
+| Primary leaves (mm from its fixed point), margin to the groove end 108.264 | **88.03–95.39, 12.87, on CAD-11's R8 hub** | 87.08–94.12, 14.15, on the R8 hub |
+| Strings, pitch | **primary half 230.55 (164.81 + 65.74); cable from the post centre to the fixed point 160.87, to the boss centre 180.87** | primary half 227.07 (+62.27); cable 165.19, 184.61 |
+| Full draw: axle B, φ; fixed point and boss centre in B | **(−65.081, 84.955), 174.581°; (−54.381, 82.405), (−59.017, 62.952)** | (−65.081, 84.988), 168.018°; (−54.025, 80.323), (−61.572, 62.436) |
+| Brace: axle B, φ | **(−70.500, 125.427), 278.720°** | (−70.908, 127.036), 268.577° |
+
+The cable post stays at the CAD knob B(−188.187, 27.677). Cable lengths are measured the twin's way, to the post centre and to the boss centre. The eye itself (throat to bearing) is the string maker's; the row above bounds it.
+
+**Boss load** (a hand formula, `assumed`, not an FE run). Load case: the cable at 745 N (D widened, E 40), applied at the groove's mid-plane, 2.1 mm from the boss's root on the primary lobe. At the root (R8 outer, Ø6.97 hole):
+- bending stress about 4.0 MPa;
+- shear stress about 4.6 MPa.
+
+These are small. The primary lobe round H1, which carries it on, was not checked.
+
+**What CAD-11's groove read constrains** (branch `task/CAD-11`, unaudited):
+- **Section**: 3.0 × 1.5 with a Fillet R1.49, so the pitch curve is the outline. Kept for the circle.
+- **The primary groove ends at 108.264 mm.** D's string leaves on the R8 hub between 88.0 and 95.4 mm, which is 12.9 mm inside that end. The hub groove is confirmed on the mesh (bottom 6.517, flange 8.000).
+- **Cable.** Today's R28 ends at 56.528°, followed by a grooved R5 corner. The dead end runs on the R7.5 axle hub to the open end at 114.85°, with a Fillet4 end round. D and E replace all of it.
+- **The other grooves**: Cut-Revolve1 and Cut-Revolve2 (the table above).
 
 **For the CAD attempt:**
-1. Re-cut the cable layer. The new outline is the R_c disc plus the lobe.
-2. Groove the arc and the lead.
-3. Move the anchor hub and its revolve groove.
+1. Re-cut the cable layer to the R11 disc. Keep the H1 boss as it is.
+2. Groove the arc from the fixed point to the groove end.
+3. Remove the H2 boss and its support, unless CAD's answer on H2 says otherwise.
 
-The primary layer is not touched.
+The primary track is not touched.
 
 ## 4. Rules used
 
-**Valid** means all of these hold:
-- brace Tp and Ts ≥ 10 N at E 30 (`assumed`, this task; the twin's check is > 0);
+**Valid** (the solve) means all of these hold:
+- brace Tp and Ts ≥ 10 N at E 30 (`assumed`; the twin's own check is > 0);
 - rotation ≤ 120° (`assumed`);
-- |W − ΔU| ≤ 0.01 J + 0.1 % (the variants close to 0.3–2.0 mJ);
-- each string leaves ≥ 3 mm inside each end of its track over brace, the draw and the over-travel;
-- **new in rework 1: the brace is at least 1.0 mm behind the catch seat x −38.01** (`assumed` margin).
+- |W − ΔU| ≤ 0.01 J + 0.1 %;
+- each string leaves ≥ 3 mm inside each end of its track, over brace, the draw and the over-travel;
+- the brace is ≥ 1.0 mm behind the catch seat at x −38.01 (`assumed` margin).
 
-The catch is also swept with the frozen stow plate (`plate_outer_C` on the handoff's `stow_path_frozen_design.csv`, audit appendix 1):
+**Anchor on the part** (rework 2; `anchor_ok` in each row of the JSON), all of these hold:
+- an air gap ≥ 2.1 mm between the disc and today's H1 boss;
+- ≥ 3 mm of cable wrapped on the circle at brace, counted from the fixed point set by the boss;
+- a wall ≥ 2.0 mm from the bore to the groove;
+- an eye throat position exists that keeps the legs 1.0 mm off the disc;
+- the free cable ≥ 1.0 mm from the eye.
+
+**Catch sweep with the frozen stow plate.** The plate (`plate_outer_C`) was swept along the handoff's `stow_path_frozen_design.csv`.
 
 | Row | Plate clearance to the brace string |
 |---|---|
-| A | 7.87 mm |
-| C | 6.18 mm |
 | D | 7.78 mm |
+| E | 6.61 mm |
 | Today's cam at 0.77 % | 7.04 mm |
-| B | 0, with 6 intersecting samples (tilt −3.5° to −2.1°) |
-| Handoff brace, for reference (auditor) | 3.68 mm |
-
-No brace is more than 9.2 mm behind the seat. The return-path check at a brace behind the seat (STR-03 line (b)) is not run.
+| B | 0, with 6 hits |
 
 **Strain sizing.** `delta_Lp` is root-found to 0.770 ± 0.0002 % at full draw. `delta_Ls` is 0.
 
-**Anchor rules:**
-- wall ≥ 2.0 mm from the bore to any groove; the lead is chosen for 2.5 mm, so the result is not tuned to the rule;
-- lead ≥ 10 mm;
-- cord-to-cord gap ≥ 0 to the grooved arc;
-- ≥ 1.0 mm from the free cable to the hub eye and to the lobe outline, over every solved state.
+**No threshold, check or test was edited.**
+- The rework-1 anchor function (`cable_anchor`, a new R8 hub) and its test are kept unchanged, for the record.
+- The new rules only add rejections.
 
-**No threshold, check or test was edited.** Submission 1's own new test got the brace x in its fixture, because `valid` now needs it; its assertions are unchanged.
+**Convergence** (`cam_proposal_convergence.json`). Every step was halved twice: draw step 0.5 → 0.125, RK4 60 → 240, polyline 0.025 → 0.00625, carriage samples 300 → 1200. For D and E at 30 mm the largest change over the three runs is:
+- ΔU 0.34 mJ;
+- hand on the hooks 1.5 mN;
+- peak 0.13 mN;
+- rear-stop force 0.18 mN;
+- brace Tp and brace x 2e-5.
 
-**Convergence** (`cam_proposal_convergence.json`; every step halved twice: draw step 0.5 → 0.125, RK4 60 → 240, polyline 0.025 → 0.00625, carriage samples 300 → 1200) for A, C and D at 30 mm:
-- ΔU moves by at most 0.40 mJ;
-- the hand force on the hooks by at most 1.4 mN;
-- the peak by at most 0.14 mN;
-- the rear-stop force by at most 0.2 mN;
-- brace Tp and brace x by 1e-5.
-
-Hand moves up and ΔU down: no one-way drift.
+|W − ΔU| ≤ 1.8 mJ on every run. Directions are mixed: ΔU falls as the step shrinks, while the peak rises, and E's hand goes down and then up.
 
 ## 5. Knock-ons (noticed; not in this task's acceptance)
 
-- **Cable tension rises.** At full draw, E 35:
-  - 30 mm: A 432 N, C 466 N, D 502 N, against 356 N for today's build;
-  - widened D: 651 N at E 35, 745 N at E 40.
-  
-  The cable, the new anchor hub and the CableKnob post on the Tensioner carry it, and so does the limb tip.
-- **Load on the nut falls.** D latches 331 N at 30 mm, against 507 N for today's build. That is margin for the nut, sear and trigger, which are sized for 517 / 600 N.
-- **Bore read.** The mesh gives R 4.967 at the cable groove's z. The auditor's 5.983 in the 20.5–23.0 band is the larger. The walls above use 5.983.
-- **Hand force on today's build** on the CAD string and the hooks is 131.6 N at E 35 (125.7 inner), over Gabriel's 120 N, as STR-12 found on the handoff string (127.1 N). STR-03 judges this; it is not a cam matter.
+- **Cable tension rises.** At full draw, E 35, 30 mm: D 502 N and E 484 N, against 356 N for today's build. Widened D reaches 651 N at E 35 and 745 N at E 40. The cable, the H1 boss and the CableKnob post on the Tensioner carry it, and so does the limb tip.
+- **The load on the nut falls.** D latches 331 N at 30 mm, against 507 N for today's build.
+- **The H2 boss.** If it holds a cord today, a cable circle cannot be a plain circle at that spot. That would be a new constraint on any cam whose free cable sweeps the lower right of the cam.
+- **Hand force on today's build**, on the CAD string and the hooks: 131.6 N at E 35 (125.7 N inner face). That is over Gabriel's 120 N, as STR-12 found. STR-03 judges it.
 
 ## 6. Not checked
 
-- **Cam stress**: the walls round the bore and the hub, the lobe's root, the M3 clamp screws. Not run. Cam mass and inertia (launch efficiency, dry fire) not run.
-- **The cable from the cam to the post through the draw**: its wrap on the post and its clearance to the Tensioner and riser. Not run. Only the cam's own lobe is checked against the free span.
-- **The return path** for a brace 2.9–4.7 mm behind the seat (STR-03 line (b)), and the stow plate against today's PlateSliderV3 in SolidWorks. The sweep above uses the 2026-11-29 snapshot outline.
-- **Other states and sides**: the −y side, the two-support limb root (STR-10), and the nut kink on CAD-11's hook read.
-- **6 mm limbs.** Not solved. At a fixed strain, energy scales with w·t and force with w·t² (`assumed`): 6 mm would give about +20 % energy for +44 % force and hand, and needs its own strings.
-- **Rising and non-linear cable laws** were not searched. Neither were eccentric circles.
-- **Where each new track meets the bearing**: not known. The 120° rotation limit is the lane brief's, `assumed`.
+- **Cam stress, beyond the boss-root hand formula above.** Not checked: the primary lobe round H1 under the new cable load, the disc's flange under the groove, and the M3 clamp screws. Cam mass and inertia were not computed.
+- **The eye itself.** A served or spliced eye with legs 83° apart at the throat is assumed possible. The bury or serving must fit in the ≥ 7.95 mm of lead (D). Gabriel makes the strings.
+- **The purpose of H1 and H2** (request to CAD). The Preload strings were not looked at either.
+- **The cable from the cam to the post through the draw**: its wrap on the post and its clearance to the Tensioner and riser. Only the cam's own parts are checked against the free span.
+- **The return path** for a brace 3.4–4.6 mm behind the seat (STR-03 line (b)). The stow plate was not checked against today's PlateSliderV3 in SolidWorks.
+- **Other cases**: the −y side, the two-support limb root (STR-10), the nut kink on CAD-11's hook read, 6 mm limbs, and rising or eccentric cable laws.
