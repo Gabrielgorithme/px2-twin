@@ -42,11 +42,39 @@ New in this rework: `px2_twin/sims/stow_kinematics/stops.py`, `test_stow_checks_
 
 Bit-identity (sha256 of `out.model_dump_json()` + checks, `PYTHONPATH=. python docs/stow/hash_presets.py out.json`):
 
-HASHES
+| preset | first submission (before = main `98c41e4`) | this rework | |
+|---|---|---|---|
+| asbuilt_2026_11_30 | fbb5a4458f5b6be5 | fbb5a4458f5b6be5 | identical |
+| asbuilt_2026_12_01 | fbb5a4458f5b6be5 | fbb5a4458f5b6be5 | identical |
+| asbuilt_2026_12_01_gabriel_limits | not hashed then | fbb5a4458f5b6be5 | same as asbuilt_2026_12_01 |
+| cad_baseline | 44555fd26300ccde | 44555fd26300ccde | identical |
+| frozen_2026_11_29 | afc3867fd2ce604a | afc3867fd2ce604a | identical |
+| frozen_cad_nut_z16 | afc3867fd2ce604a | afc3867fd2ce604a | identical |
+| trigger_v3_candidate | afc3867fd2ce604a | afc3867fd2ce604a | identical |
 
 Mutations of `sim.py` (`python docs/stow/mutate_sim.py OUT.json SCRATCH --tests ... --only ...`, applied alone in a scratch copy):
 
-MUTATIONS
+| Mutation (run on) | Tests that fail |
+|---|---|
+| A1 stow_return_clearance status always PASS (stow package, 28 tests) | test_return_clearance_penetration_fails |
+| A2 penetration reported positive (stow package, 28 tests) | test_return_clearance_penetration_fails |
+| A3 stow_top_height status always PASS (stow package, 28 tests) | test_cad_baseline_fails_top_height_and_crank_margin, test_top_height_switches_at_zmax |
+| A4 stow_crank_margin status always PASS (stow package, 28 tests) | test_cad_baseline_fails_top_height_and_crank_margin, test_crank_margin_switches_at_limit |
+| A5 stowed top only within brace + 20 (stow package, 28 tests) | test_cad_baseline_fails_top_height_and_crank_margin, test_top_height_switches_at_zmax, test_stowed_top_independent[asbuilt_2026_12_01], test_stowed_top_independent[frozen_2026_11_29] |
+| A6 tilt window 2 -> 3 deg (stow package, 28 tests) | test_stow_kinematics_frozen, test_return_clearance_penetration_fails, test_windowed_minimum_is_window_edge_value[asbuilt_2026_12_01], test_windowed_minimum_is_window_edge_value[cad_baseline], test_windowed_minimum_is_window_edge_value[frozen_2026_11_29], test_convergence_step_halved_twice, test_return_clearance_against_step_free_minimum[asbuilt_2026_12_01], test_return_clearance_against_step_free_minimum[frozen_2026_11_29] |
+| A7 stow_lever_floor status always PASS (stow package, 28 tests) | test_lever_floor_switches_at_lever_top |
+| M1 rear-pin branch flipped (`test_stow_checks_fail.py`) | test_cad_baseline_fails_top_height_and_crank_margin, test_report_only_geometric_minimum_at_the_sim_catch, test_return_clearance_penetration_fails, test_sim_stowed_pose_within_cad_stops, test_top_height_switches_at_zmax |
+| M4 arc swept to 105 deg (`test_stow_checks_fail.py`) | test_cad_baseline_fails_top_height_and_crank_margin, test_sim_stowed_pose_within_cad_stops, test_top_height_switches_at_zmax |
+| M8 tilt exclusion 0.5 deg (`test_stow_checks_fail.py`) | test_return_clearance_penetration_fails, test_windowed_minimum_is_window_edge_value[asbuilt_2026_12_01], test_windowed_minimum_is_window_edge_value[cad_baseline], test_windowed_minimum_is_window_edge_value[frozen_2026_11_29] |
+| M9 no tilt exclusion (`test_stow_checks_fail.py`) | test_return_clearance_penetration_fails, test_windowed_minimum_is_window_edge_value[asbuilt_2026_12_01], test_windowed_minimum_is_window_edge_value[cad_baseline], test_windowed_minimum_is_window_edge_value[frozen_2026_11_29] |
+| M10 slot half-width left out of floor (`test_stow_checks_fail.py`) | none |
+| M11 stow_steps ignored (30) (`test_stow_checks_fail.py`) | none |
+| M12 catch = brace + hx (`test_stow_checks_fail.py`) | test_cad_baseline_fails_top_height_and_crank_margin, test_report_only_geometric_minimum_at_the_sim_catch, test_return_clearance_penetration_fails |
+| M13 sim plate from as-built outline (`test_stow_checks_fail.py`) | test_top_height_switches_at_zmax |
+
+Every new test of the rework is killed by at least one named mutation: `test_cad_baseline_fails_top_height_and_crank_margin` (A3, A4, A5, M1, M12, M4); `test_crank_margin_switches_at_limit` (A4); `test_lever_floor_switches_at_lever_top` (A7); `test_report_only_geometric_minimum_at_the_sim_catch` (M1, M12); `test_return_clearance_penetration_fails` (A1, A2, A6, M1, M12, M8, M9); `test_sim_stowed_pose_within_cad_stops` (M1, M4); `test_top_height_switches_at_zmax` (A3, A5, M1, M13, M4); `test_windowed_minimum_is_window_edge_value` (A6, M8, M9).
+
+First submission (unchanged file `test_stow_independent.py`, run then on the stow package; results stand): M1 to M13 each killed at least one of its 10 test functions (17 tests; test functions failed: M1: 8, M2: 6, M3: 2, M4: 6, M5: 1, M6: 1, M7: 3, M8: 2, M9: 2, M10: 1, M11: 3, M12: 8, M13: 2; names in `git show 5b3aa9a:ops/reports/STOW-01.md`).
 
 ## Assumptions
 - Slot play ±0.05 mm per pin normal to its path: `assumed` from 4.2 slot − 4.1 slider across flats (preset and CAD), uniform both ways.

@@ -192,7 +192,7 @@ An 11 × 11 grid over the same ±0.05 box puts the extremes on its corners: top 
 
 Reading:
 - **The rear cap protects the toggle.** The rear pin can never pass −19.1797, so the crank margin cannot fall below 1.0397 (frozen) / 1.0897 (as-built), whatever the play. The first submission's 0.996 came from a pose 0.094 mm through the cap.
-- **The caps do not protect the height.** A slider on a wall meets the R 2.1 cap 0.05 mm early (−19.2297), and a front pin on the outer wall reaches a given rear-pin x at a smaller tilt. Both lift the stowed top: 3.3 mm of top per mm of rear-stop position at the stow (audit STOW-01.1). Worst case dz +0.05, dr +0.05: top **23.228**, 0.228 over the rule, 0.77 under the Preload string underside (24.0) and 0.66 under the Load string underside (23.889).
+- **The caps do not protect the height.** A slider on a wall meets the R 2.1 cap 0.05 mm early (−19.2297), and a front pin on the outer wall reaches a given rear-pin x at a smaller tilt. Both lift the stowed top: at the stow the top falls 3.37 mm and the tilt grows 11.4° per mm the rear-pin stop moves forward (central difference ±0.01 mm about −19.1797, CAD arc; audit STOW-01.1 gives 3.3 and 11.3). Worst case dz +0.05, dr +0.05: top **23.228**, 0.228 over the rule, 0.77 under the Preload string underside (24.0) and 0.66 under the Load string underside (23.889).
 - **Which walls the pins bear on is a force question the sim does not answer.** Auditor's qualitative reading (not modelled here, `assumed`): the midarm pushes the rear pin up at the stow (the crank pin is 10.5 mm below the slot line, dz → +0.05) and gravity, crossbow upright, pushes the front pin inward (dr → −0.05): top 22.894, inside the rule. The exceedance needs the front slider on its outer wall (dr ≥ 0): crossbow canted or inverted, or the carriage rattling.
 - The rule is the handoff's ("whole stowed carriage ≤ 23.0", 3.3 req. 1). It is not changed here. The plate is the highest carriage part at the stow (dowels ≤ z 10, sliders on the pins).
 
@@ -244,8 +244,34 @@ Rework (audit STOW-01.1), filed after §6 was redone:
 
 ## 10. Tests
 
-`px2_twin/sims/stow_kinematics/test_stow_independent.py`, 17 tests (10 functions, 7 of them run on both presets). Each was run against a named mutation of `sim.py` (`python docs/stow/mutate_sim.py out.json`, then `git checkout -- px2_twin/sims/stow_kinematics/sim.py`; results in `ops/reports/STOW-01.md`). Bit-identity: `PYTHONPATH=. python docs/stow/hash_presets.py out.json`. The existing `test_sim.py` is untouched.
+Two files next to the untouched `test_sim.py`:
+- `test_stow_independent.py` (first submission, unchanged): 17 tests, the sim against the independent route, the CAD as built and the as-built plate.
+- `test_stow_checks_fail.py` (rework, audit STOW-01.1 finding 2): 10 tests. Each feeds an input that must make a check FAIL, or sits on both sides of its limit, with the value cross-checked by the independent route: `cad_baseline` (stowed top 23.88 and crank margin −0.72, both FAIL); the string radius 6.0 instead of 1.5 (the plate penetrates it where \|tilt\| > 2°: value negative, FAIL; the true circle agrees on the sign); the plate raised 0.20 / 0.50 mm in C (PASS / FAIL); the crank radius set for a margin of 1.01 / 0.99 (PASS / FAIL); the lever top 0.01 below / above the slot floor (PASS / FAIL). Two more pin the SUP 14:15 statements (window-edge minimum on `frozen_2026_11_29`, `asbuilt_2026_12_01`, `cad_baseline`; the report-only row at the sim's catch pose), and one keeps the sim's stowed pose inside the CAD stops.
+
+Mutations of `sim.py`, each applied alone in a scratch copy (`python docs/stow/mutate_sim.py OUT.json SCRATCH_DIR --tests <paths> --only <names>`; the working tree is not touched). A1..A7 are the auditor's; A1, A2, A3, A4 and A7 survived every test of the first submission.
+
+| Mutation (run on) | Tests that fail |
+|---|---|
+| A1 stow_return_clearance status always PASS (stow package, 28 tests) | test_return_clearance_penetration_fails |
+| A2 penetration reported positive (stow package, 28 tests) | test_return_clearance_penetration_fails |
+| A3 stow_top_height status always PASS (stow package, 28 tests) | test_cad_baseline_fails_top_height_and_crank_margin, test_top_height_switches_at_zmax |
+| A4 stow_crank_margin status always PASS (stow package, 28 tests) | test_cad_baseline_fails_top_height_and_crank_margin, test_crank_margin_switches_at_limit |
+| A5 stowed top only within brace + 20 (stow package, 28 tests) | test_cad_baseline_fails_top_height_and_crank_margin, test_top_height_switches_at_zmax, test_stowed_top_independent[asbuilt_2026_12_01], test_stowed_top_independent[frozen_2026_11_29] |
+| A6 tilt window 2 -> 3 deg (stow package, 28 tests) | test_stow_kinematics_frozen, test_return_clearance_penetration_fails, test_windowed_minimum_is_window_edge_value[asbuilt_2026_12_01], test_windowed_minimum_is_window_edge_value[cad_baseline], test_windowed_minimum_is_window_edge_value[frozen_2026_11_29], test_convergence_step_halved_twice, test_return_clearance_against_step_free_minimum[asbuilt_2026_12_01], test_return_clearance_against_step_free_minimum[frozen_2026_11_29] |
+| A7 stow_lever_floor status always PASS (stow package, 28 tests) | test_lever_floor_switches_at_lever_top |
+| M1 rear-pin branch flipped (`test_stow_checks_fail.py`) | test_cad_baseline_fails_top_height_and_crank_margin, test_report_only_geometric_minimum_at_the_sim_catch, test_return_clearance_penetration_fails, test_sim_stowed_pose_within_cad_stops, test_top_height_switches_at_zmax |
+| M4 arc swept to 105 deg (`test_stow_checks_fail.py`) | test_cad_baseline_fails_top_height_and_crank_margin, test_sim_stowed_pose_within_cad_stops, test_top_height_switches_at_zmax |
+| M8 tilt exclusion 0.5 deg (`test_stow_checks_fail.py`) | test_return_clearance_penetration_fails, test_windowed_minimum_is_window_edge_value[asbuilt_2026_12_01], test_windowed_minimum_is_window_edge_value[cad_baseline], test_windowed_minimum_is_window_edge_value[frozen_2026_11_29] |
+| M9 no tilt exclusion (`test_stow_checks_fail.py`) | test_return_clearance_penetration_fails, test_windowed_minimum_is_window_edge_value[asbuilt_2026_12_01], test_windowed_minimum_is_window_edge_value[cad_baseline], test_windowed_minimum_is_window_edge_value[frozen_2026_11_29] |
+| M10 slot half-width left out of floor (`test_stow_checks_fail.py`) | none |
+| M11 stow_steps ignored (30) (`test_stow_checks_fail.py`) | none |
+| M12 catch = brace + hx (`test_stow_checks_fail.py`) | test_cad_baseline_fails_top_height_and_crank_margin, test_report_only_geometric_minimum_at_the_sim_catch, test_return_clearance_penetration_fails |
+| M13 sim plate from as-built outline (`test_stow_checks_fail.py`) | test_top_height_switches_at_zmax |
+
+Every new test of the rework is killed by at least one named mutation: `test_cad_baseline_fails_top_height_and_crank_margin` (A3, A4, A5, M1, M12, M4); `test_crank_margin_switches_at_limit` (A4); `test_lever_floor_switches_at_lever_top` (A7); `test_report_only_geometric_minimum_at_the_sim_catch` (M1, M12); `test_return_clearance_penetration_fails` (A1, A2, A6, M1, M12, M8, M9); `test_sim_stowed_pose_within_cad_stops` (M1, M4); `test_top_height_switches_at_zmax` (A3, A5, M1, M13, M4); `test_windowed_minimum_is_window_edge_value` (A6, M8, M9). The first submission's M1..M13 table for `test_stow_independent.py` is in `ops/reports/STOW-01.md`; that file is unchanged and its results stand.
+
+Not covered by a test: the `stow_zone_clear` term of `stow_top_height`. With `overshoot_zone_mm` 400 the zone covers the whole plate, so the term differs from `stowed_top <= zmax` only for a vertex exactly on z 23.0; a mutation that drops it survives.
 
 ## 11. Bit-identity
 
-`sim.py`, `schema.py`, `test_sim.py` and every preset are unchanged. The sim's outputs and checks (sha256 of `out.model_dump_json()` + checks) on the six presets in `data/presets/` are identical before and after this branch (report).
+`sim.py`, `schema.py`, `test_sim.py`, every preset, every snapshot and every file under `px2_twin/core/` are unchanged: outside `ops/`, `git diff origin/main --name-only` lists only new files under `px2_twin/sims/stow_kinematics/` (`independent.py`, `asbuilt_plate.py`, `stops.py`, two test files) and `docs/stow/`, and `sim.py` imports none of them. The sim's outputs and checks (sha256 of `out.model_dump_json()` + checks, `PYTHONPATH=. python docs/stow/hash_presets.py out.json`) on the seven presets in `data/presets/` are in the report.
