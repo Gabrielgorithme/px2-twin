@@ -1,0 +1,265 @@
+"""STR-02 design-space map: string lengths, cable anchor, limb section, E (Frame B: mm, N, J, deg).
+
+Every case is a full draw_force solution (whole limb-cam-string system solved at every hook position,
+brace to the nut). Nothing is back-solved from one pose.
+
+Separation used (exact, tested in test_sweep.py):
+- Positions, cam angles, curvatures, stroke, fill factor and cam rotation depend only on the geometry:
+  primary length, cable length, cable anchor (post) position. They do not depend on E, width or
+  thickness, because the equilibrium equations are homogeneous in (forces, moments, E*I).
+- Forces and energies scale exactly with E*I (2 limbs per cam).
+- Bending strain = (t/2) * curvature, so it scales with t only.
+So the geometric sweep is solved once at a reference section (20 x 5 mm, scaled_25mm, E 35 GPa) and the
+section/E axes are applied as exact scalings. test_sweep.py re-solves a sample at other widths,
+thicknesses and E and checks the scalings to 1e-6.
+
+Cable length convention: for an anchor moved from the CAD post B(-188.187, +27.677), the cable length
+reference L_s,ref(post) is the cable length that puts the cam exactly at the CAD Load pose (axle, phi)
+with that anchor. `dLs_rel_mm` is measured from that reference. For the CAD post this is the Load
+string (165.02); dLs_rel = 0 then means "same full-draw cam pose as the CAD".
+`dLp_mm` is the primary per-half delta from the Load string (166.50); today's build is +20.
+
+Usage (repo root):
+    python -m px2_twin.sims.string_opt.sweep --stage coarse --workers 10
+    python -m px2_twin.sims.string_opt.sweep --stage report
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import os
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
+
+import numpy as np
+
+from px2_twin.core.cad_import import load_snapshot
+from px2_twin.core.engine import load_preset
+from px2_twin.sims.draw_force.sim import _build_cam_polylines, _compute_I, _secondary_wrap
+from px2_twin.sims.string_opt.metrics import CAM_ROTATION_LIMIT_DEG, run_metrics, with_overrides
+
+PRESET = "frozen_2026_11_29"
+POST0 = (-188.187, 27.677)  # CAD CableKnob post centre, +Y side (snapshot 2026-11-29_baseline)
+REF_W, REF_T, REF_E = 20.0, 5.0, 35.0  # reference section for the geometric sweep
+E_RANGE = (30.0, 35.0, 40.0)  # GPa, assumed
+PEAK_NOMINAL_N = 517.0  # North Star: nut/carriage sized for 517 N nominal
+PEAK_OVERLOAD_N = 600.0  # and 600 N overload
+STRAIN_LIMIT_PCT = 1.0  # North Star default
+WIDTH_RANGE = (20.0, 30.0)  # mm, stock 25/30 ripped narrower; acceptance range
+THICKNESSES = (5.0, 6.0)  # mm, stock
+TARGET_STORED_J = 41.0  # R9-class aim (North Star 3, derived)
+
+FIELDS = [
+    "dLp_mm", "dLs_rel_mm", "post_x", "post_y", "Lp_mm", "Ls_mm", "Ls_ref_mm", "status", "error",
+    "peak_N", "stored_J", "fill", "stroke_mm", "brace_x", "strain_pct", "brace_strain_pct",
+    "cam_rot_deg", "brace_Tp_N", "brace_Ts_N", "full_Tp_N", "full_Ts_N", "lever_full",
+    "axle_full_N", "axle_axial_N", "axle_transverse_N", "column_angle_deg", "axle_dir_deg",
+    "work_err_mJ", "pw_err_N", "monotonic", "n_points", "first_draw_mm", "draw_at_peak_mm",
+    "F_mid_over_peak", "runtime_s",
+]
+
+
+def ref_cable_length(post: tuple[float, float], cad=None) -> float:
+    """Cable length that puts the cam at the CAD Load pose with the given anchor."""
+    cad = cad or load_snapshot()
+    _, (p2, s2, tau2) = _build_cam_polylines(cad.cam, step=0.025)
+    lp = cad.load_pose
+    return float(_secondary_wrap(p2, s2, tau2, np.array(post, float), np.array(lp.axle_B, float), lp.phi_deg)["L"])
+
+
+def classify(m) -> str:
+    if m.slack:
+        return "slack"
+    if m.cam_rotation_deg > CAM_ROTATION_LIMIT_DEG:
+        return "cam_rotation"
+    return "ok"
+
+
+def solve_case(dLp: float, dLs_rel: float, post: tuple[float, float], width=REF_W, thick=REF_T, E=REF_E,
+               section_mode="scaled_25mm", keep_curve=False) -> dict:
+    cad = load_snapshot()
+    base = load_preset(PRESET)
+    row = dict(dLp_mm=dLp, dLs_rel_mm=dLs_rel, post_x=post[0], post_y=post[1])
+    t0 = time.perf_counter()
+    try:
+        lref = ref_cable_length(post, cad)
+    except ValueError:
+        # no tangent from the anchor to the cable track at the CAD Load pose: the cable would leave
+        # the R28/R8 track; geometrically impossible with the frozen cam
+        row.update(status="no_tangent", error="cable tangent off the cam track at the Load pose", runtime_s=0.0)
+        return row
+    row["Ls_ref_mm"] = lref
+    try:
+        # draw_force measures delta_Ls from the cable length at the CAD post (Ls0).
+        ls0 = ref_cable_length(POST0, cad)
+        d = with_overrides(base, delta_Lp_mm=float(dLp), delta_Ls_mm=float(lref - ls0 + dLs_rel),
+                           secondary_post_B=(float(post[0]), float(post[1])), limb_width_mm=float(width),
+                           limb_thickness_mm=float(thick), E_GPa=float(E), section_mode=section_mode)
+        out, m = run_metrics(d, cad)
+    except Exception as e:  # solver did not converge for this combination
+        row.update(status="nosolve", error=str(e)[:80], runtime_s=time.perf_counter() - t0)
+        return row
+    hooks = np.array([p.hook_N for p in out.points])
+    draws = np.array([p.draw_mm for p in out.points])
+    f_mid = float(np.interp(0.5 * m.stroke_mm, draws, hooks))
+    status = classify(m)
+    # sanity: a solution that does not conserve energy or is not monotonic is flagged, not used
+    if status == "ok" and (abs(m.work_energy_diff_J) > 0.01 + 0.001 * abs(m.stored_energy_J) or m.first_draw_mm > 6.0):
+        status = "suspect"
+    row.update(
+        Lp_mm=m.Lp_mm, Ls_mm=m.Ls_mm, status=status, error="",
+        peak_N=m.peak_hook_N, stored_J=m.stored_energy_J, fill=m.fill_factor, stroke_mm=m.stroke_mm,
+        brace_x=m.brace_x_B, strain_pct=m.peak_strain_pct, brace_strain_pct=m.brace_strain_pct,
+        cam_rot_deg=m.cam_rotation_deg, brace_Tp_N=m.brace_Tp_N, brace_Ts_N=m.brace_Ts_N,
+        full_Tp_N=m.full_Tp_N, full_Ts_N=m.full_Ts_N, lever_full=m.lever_ratio_full,
+        axle_full_N=m.axle_full.F_N, axle_axial_N=m.axle_full.axial_N,
+        axle_transverse_N=m.axle_full.transverse_N, column_angle_deg=m.axle_full.column_angle_deg,
+        axle_dir_deg=m.axle_full.direction_deg, work_err_mJ=m.work_energy_diff_J * 1000.0,
+        pw_err_N=m.pointwise_dUdx_err_max_N, monotonic=m.monotonic, n_points=m.n_points,
+        first_draw_mm=m.first_draw_mm, draw_at_peak_mm=m.draw_at_peak_mm, F_mid_over_peak=f_mid / m.peak_hook_N,
+        runtime_s=time.perf_counter() - t0,
+    )
+    if keep_curve:
+        row["curve"] = dict(draw=draws.tolist(), hook=hooks.tolist(),
+                            strain=[p.strain_pct for p in out.points], phi=[p.phi_deg for p in out.points])
+    return row
+
+
+def _job(args):
+    return solve_case(*args)
+
+
+def run_grid(cases: list[tuple], out_csv: Path, workers: int) -> list[dict]:
+    """cases: (dLp, dLs_rel, (post_x, post_y)). Resumable: rows already in out_csv are skipped."""
+    done = {}
+    if out_csv.exists():
+        for r in read_rows(out_csv):
+            done[(r["dLp_mm"], r["dLs_rel_mm"], r["post_x"], r["post_y"])] = r
+    todo = [c for c in cases if (float(c[0]), float(c[1]), float(c[2][0]), float(c[2][1])) not in done]
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
+    new = not out_csv.exists()
+    t0 = time.perf_counter()
+    with open(out_csv, "a", newline="", encoding="utf-8") as fh, ProcessPoolExecutor(max_workers=workers) as ex:
+        w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
+        if new:
+            w.writeheader()
+        futs = [ex.submit(_job, c) for c in todo]
+        for k, f in enumerate(as_completed(futs), 1):
+            w.writerow(f.result())
+            fh.flush()
+            if k % 50 == 0:
+                print(f"{k}/{len(todo)}  {time.perf_counter() - t0:.0f}s", flush=True)
+    return read_rows(out_csv)
+
+
+def _num(v):
+    if v in ("", None):
+        return None
+    if v in ("True", "False"):
+        return v == "True"
+    try:
+        return float(v)
+    except ValueError:
+        return v
+
+
+def read_rows(path: Path) -> list[dict]:
+    with open(path, newline="", encoding="utf-8") as fh:
+        return [{k: _num(v) for k, v in r.items()} for r in csv.DictReader(fh)]
+
+
+# ----------------------------------------------------------------------------- section / E post-processing
+
+def I_single(width: float, thick: float, mode: str = "scaled_25mm") -> float:
+    return _compute_I(width, thick, mode)
+
+
+def width_for_peak(peak_ref_N: float, thick: float, peak_target=PEAK_NOMINAL_N, E=REF_E,
+                   mode: str = "scaled_25mm") -> float:
+    """Width (mm) that gives peak_target at E with thickness thick, from the reference-section peak.
+
+    scaled_25mm and rectangular are linear in width; stadium is affine (flat part). Solved exactly.
+    """
+    i_need = I_single(REF_W, REF_T, "scaled_25mm") * (peak_target / peak_ref_N) * (REF_E / E)
+    if mode in ("scaled_25mm", "rectangular"):
+        return REF_W * i_need / I_single(REF_W, thick, mode) if mode == "scaled_25mm" else 12.0 * i_need / thick**3
+    lo, hi = 1.0, 60.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if I_single(mid, thick, mode) < i_need else (lo, mid)
+    return 0.5 * (lo + hi)
+
+
+def scale_row(r: dict, width: float, thick: float, E: float, mode: str = "scaled_25mm") -> dict:
+    k = (E / REF_E) * I_single(width, thick, mode) / I_single(REF_W, REF_T, "scaled_25mm")
+    return dict(peak_N=r["peak_N"] * k, stored_J=r["stored_J"] * k, strain_pct=r["strain_pct"] * thick / REF_T,
+                full_Tp_N=r["full_Tp_N"] * k, full_Ts_N=r["full_Ts_N"] * k, brace_Tp_N=r["brace_Tp_N"] * k,
+                axle_full_N=r["axle_full_N"] * k)
+
+
+def membrane_strain_pct(r: dict, width: float, thick: float) -> float:
+    """Upper bound of the axial (membrane) strain: full axle load on 2 limbs of area w*t, E-free."""
+    # axle force at the reference section scales with E*I; membrane strain = F/(2 E A)
+    i_ref = I_single(REF_W, REF_T, "scaled_25mm")
+    f_per_ei = r["axle_full_N"] / (2.0 * REF_E * 1000.0 * i_ref)
+    return 100.0 * f_per_ei * I_single(width, thick) / (width * thick)
+
+
+def at_nominal_peak(r: dict, thick: float, mode="scaled_25mm") -> dict:
+    """Size the width so the peak is PEAK_NOMINAL_N at E 35; return width and what follows."""
+    w = width_for_peak(r["peak_N"], thick, mode=mode)
+    return dict(width=w, stored_J=PEAK_NOMINAL_N * r["fill"] * r["stroke_mm"] / 1000.0,
+                strain_pct=r["strain_pct"] * thick / REF_T, peak_E40=PEAK_NOMINAL_N * 40.0 / 35.0,
+                stored_E30=PEAK_NOMINAL_N * r["fill"] * r["stroke_mm"] / 1000.0 * 30 / 35,
+                stored_E40=PEAK_NOMINAL_N * r["fill"] * r["stroke_mm"] / 1000.0 * 40 / 35)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--stage", required=True)
+    ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
+    ap.add_argument("--out", type=Path, default=Path("audit_out/str02"))
+    a = ap.parse_args(argv)
+    from px2_twin.sims.string_opt import sweep_stages
+
+    sweep_stages.run_stage(a.stage, a.out, a.workers)
+
+
+if __name__ == "__main__":
+    main()
+
+
+def detail_case(dLp: float, dLs_rel: float, post: tuple[float, float], width: float, thick: float, E: float = REF_E,
+                section_mode: str = "scaled_25mm", draw_step_mm: float | None = None) -> dict:
+    """One candidate in full: metrics, curve, and the lever hand force from carriage_statics (read-only use)."""
+    from px2_twin.sims.carriage_statics.sim import SIM as CARRIAGE_SIM
+    from px2_twin.sims.string_opt.metrics import with_solver
+
+    cad = load_snapshot()
+    base = load_preset(PRESET)
+    lref = ref_cable_length(post, cad)
+    ls0 = ref_cable_length(POST0, cad)
+    d = with_overrides(base, delta_Lp_mm=float(dLp), delta_Ls_mm=float(lref - ls0 + dLs_rel),
+                       secondary_post_B=(float(post[0]), float(post[1])), limb_width_mm=float(width),
+                       limb_thickness_mm=float(thick), E_GPa=float(E), section_mode=section_mode)
+    if draw_step_mm is not None:
+        d = with_solver(d, draw_step_mm=float(draw_step_mm))
+    out, m = run_metrics(d, cad)
+    cs, _ = CARRIAGE_SIM.run(d, cad, {"draw_force": out})
+    hand_pk = max(cs.points, key=lambda p: p.hand_N)
+    return dict(
+        inputs=dict(dLp_mm=dLp, dLs_rel_mm=dLs_rel, post_B=list(post), width_mm=width, thickness_mm=thick, E_GPa=E,
+                    section_mode=section_mode, draw_step_mm=d.solver.draw_step_mm, Ls_ref_mm=lref),
+        metrics=m.model_dump(),
+        status=classify(m),
+        hand_max_N=float(hand_pk.hand_N), hand_max_at_draw_mm=float(hand_pk.draw_mm),
+        curve=dict(draw=[p.draw_mm for p in out.points], hook=[p.hook_N for p in out.points],
+                   strain=[p.strain_pct for p in out.points], phi=[p.phi_deg for p in out.points],
+                   Ts=[p.Ts_N for p in out.points], Tp=[p.Tp_N for p in out.points]),
+        brace_limb_xy=out.brace.limb_xy, full_limb_xy=out.points[-1].limb_xy,
+        axle_brace=list(out.brace.axle_xy), axle_full=list(out.points[-1].axle_xy),
+    )
