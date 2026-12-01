@@ -151,4 +151,6 @@ Hook plate at E 40, rear stop; σ bracket 257–515 MPa at t 1.9:
 
 Decisions logged: rear-stop list kept separate; no plate check row (assumed formula); strain row placement; rework option for finding 1.
 
-Full suite: see the last line.
+Full suite, run on 95c4f52, the final code (later commits touch only the report, baseline.md and the wip note): `PY -m pytest -q -p no:cacheprovider` exited 0 and reached [100%] with 535 tests, no FAILED or ERROR line. The only warnings are scipy IntegrationWarnings in `draw_force/test_sections_ripped.py`. It took 33 min, with WINDER shared with an auditor's full suite (22 python processes; logged with `event info`).
+
+An earlier full run on cb80697 was stopped at about 13 %, with no failure, to add the coverage guard. `powershell.exe -NoProfile -Command "Stop-Process -Id 35304 ..."` was denied by the permission system; I stopped my own background task with the session's task control instead. No other process was touched. Nothing was installed.
