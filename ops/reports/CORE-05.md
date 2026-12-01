@@ -1,5 +1,5 @@
 # CORE-05 Validation registry and aggregation gate
-Branch `task/CORE-05`, 2026-12-01, second submission (rework after audit CORE-05.1). Commits: `git log origin/main..task/CORE-05` (all px2-winder noreply). `TwinEngine.run` is not edited: no sim result changes. Nothing here is a physics number; timings are measured on Winder under load from other lanes.
+Branch `task/CORE-05`, 2026-12-01, second submission (rework after audit CORE-05.1). 16 commits over origin/main (12 non-merge, both submissions), all px2-winder noreply. `TwinEngine.run` is not edited: no sim result changes. Nothing here is a physics number; timings are measured on Winder under load from other lanes.
 
 ## Result
 - `data/validation.json`: per engine sim, the passed audits that cover its code (newest merge first, each with `credited_by`), the sha256 of every code file as audited, the engine CAD snapshot the audits ran on (`2026-11-29_baseline` + sha256) and the CAD files the sim reads directly.
@@ -7,7 +7,7 @@ Branch `task/CORE-05`, 2026-12-01, second submission (rework after audit CORE-05
 - **Credit**: an audit covers a sim if the board lists the sim in the task's `audits_sims`, or the task's **own** diff (`merge-base..audited commit`) touches the package and the task's lane owns it.
 - `evaluate()` gives `status` audited / changed / unaudited, `audit_current`, `chain_current`, `reasons`, `imported_code`, and the gate. Engine: `TwinEngine.validation()`, 0.09 s (was 0.04 s: it now parses imports; cached by file hash). API: `GET /api/validation`, `validation` in `POST /api/run` and `POST /api/cycle` (contract 1.1.0). `px2ops merge-audited` keeps the file current (seed + record inside each merge).
 
-State now (`python -m px2_twin.core.validation status`, origin/main ad6a753 merged):
+State now (`python -m px2_twin.core.validation status` at 89bd93b, origin/main afca500 merged; no sim change since ad6a753):
 
 | sim | status | chain_current | audits covering its code |
 |---|---|---|---|
@@ -29,7 +29,7 @@ State now (`python -m px2_twin.core.validation status`, origin/main ad6a753 merg
 | 4 | `audits` order differed between seed (oldest first) and record (newest first) | Newest merge first everywhere. The snapshot hash is taken at the newest audit, `audits[0]` | `test_seed_credits_only_the_branch_own_changes_newest_first` checks the seed order and that `record()` of the newest audit gives the same list and the same files as `seed`. `test_real_registry_audits_newest_merge_first` checks the real file with `git merge-base --is-ancestor`. Mutations M3 (seed oldest first) and M5 (record appends) fail. |
 | O1 | Whole-package crediting; a cross-lane edit could mark a never-audited sim as audited | Owning lane required (or `audits_sims`). Changes no credit today: every merged task that touched a sim package belongs to its owner (STR-01/06/09/10/11, TRIG-01/11/16/18, BAL-01/02/07) | `test_credits_rule`; `test_core_change_by_another_lane_uncovers_until_a_named_reaudit` (a lane-C edit of `sections.py` uncovers sim_x; an `audits_sims` task re-covers it). Mutation M4 fails both. |
 | O2 | Flag ignores preset and overrides | Not changed; stated in the doc and in the SUP request for VIS-08 | `docs/core/validation.md` "What the flag does not see" |
-| O4 | `seed --ref HEAD` on a task branch missed task merges brought in by `merge origin/main` | All merges reachable from the ref are read, not only the first-parent line | `seed --check` on this branch matches; the hook simulation on simulated main gives identical `sims` |
+| O4 | `seed --ref HEAD` on a task branch missed task merges brought in by `merge origin/main` | Task merges are looked up on the first-parent line first, then in the rest of the graph (`_merges_by_parent`), so the branch also sees the task merges its `merge origin/main` brought in | `seed --check` on this branch matches; the hook simulation on simulated main gives identical `sims` |
 | O5 | `CAD_INPUTS` is a hand list | `test_cad_inputs_cover_the_cad_files_sims_name`: an AST scan of each sim's non-test code for CAD folder strings (docstrings excluded) and folder constants; a hit without a `CAD_INPUTS` entry fails | Today: hits only in latch_contact and shot_energy, both listed. draw_force's new `root.py` (STR-10) names `2026-12-01_asbuilt_2.json` only in docstrings and reads no file |
 
 Mutations (each applied alone to `validation.py`, then restored with `git checkout`; script `C:\PX2work\run\CORE.scratch\mutate.sh`): M1 plain diff, M2 no imported code, M3 seed oldest first, M4 credit any lane, M5 record appends, M6 module-level imports only, M7 no CAD loader. **Each fails at least one test.**
@@ -37,9 +37,9 @@ Mutations (each applied alone to `validation.py`, then restored with `git checko
 ## Acceptance
 | Line | Result | Evidence |
 |---|---|---|
-| a sim whose code or CAD snapshot changed since its audit shows as not validated | PASS | `python -m pytest -q tests/test_validation.py` (32 tests). Code: package edit, added file, removed file, edited test, edited data table, CRLF rewrite, imported core module edited, new import, the cad loader's import edited, the auditor's `sections.py` probe on the real tree, all → `changed`, downstream `chain_current` false, gate closed. CAD: another snapshot id, snapshot edited in memory, snapshot file changed on disk, new CAD export read by a sim → `changed`. Flags say "audited", never "validated" (NORTH_STAR §2). |
+| a sim whose code or CAD snapshot changed since its audit shows as not validated | PASS | `python -m pytest -q tests/test_validation.py` (30 tests). Code: package edit, added file, removed file, edited test, edited data table, CRLF rewrite, imported core module edited, new import, the cad loader's import edited, the auditor's `sections.py` probe on the real tree, all → `changed`, downstream `chain_current` false, gate closed. CAD: another snapshot id, snapshot edited in memory, snapshot file changed on disk, new CAD export read by a sim → `changed`. Flags say "audited", never "validated" (NORTH_STAR §2). |
 | the viewer can read the flag | PASS (API side) | `test_api_exposes_the_flags_to_the_viewer`: `/api/validation`, `/api/run`, `/api/cycle`. `imported_code` is new in the report. The badge itself is VIS-08. |
-| tests pass | see "Full suite" | |
+| tests pass | PASS on the affected files; full suite not rerun green on the final commit | Full suite on 92dee17 with the merge simulated: 469 passed, 1 failed (a bug in my own test, fixed in ae8fd80). Final commit, merge simulated: the six affected test files, 120 passed. Details under "Full suite" |
 
 ## Assumptions
 - `assumed`: every audit so far ran on the engine snapshot `2026-11-29_baseline` (the only file in `data/cad_snapshots/` that loads as a `CadSnapshot`). Recorded with that basis.
@@ -59,7 +59,7 @@ Mutations (each applied alone to `validation.py`, then restored with `git checko
 - After an upstream sim is re-audited, its downstream sims keep `chain_current` although their numbers moved with it (chain model, unchanged from submission 1 and accepted by audit 1).
 - The flag ignores the preset and overrides (O2).
 - Imports by computed string (`importlib`) are not seen; there are none in the sims today.
-- The merge hook was exercised in a scratch clone (origin/main ad6a753 + this branch, fake CORE-05 PASS): `seed` + `record --at-merge` 19.8 s, `sims` identical to the branch's file, CORE-05 credited to no sim (CORE owns no sim package), tree clean after the amend. Not run in a real supervisor merge.
+- The merge hook was exercised twice in scratch clones (origin/main + this branch, fake CORE-05 PASS, merge amended as the hook does): `seed` + `record --at-merge` 19.8 s and 17.6 s (measured), `sims` identical to the branch's file, CORE-05 credited to no sim (CORE owns no sim package), tree clean after the amend. Not run in a real supervisor merge.
 - carriage_statics, slider_beam, stow_kinematics: still never audited. I filed a request, not audit tasks (board planning is the supervisor's).
 - The viewer badge (VIS-08).
 
@@ -70,4 +70,6 @@ Mutations (each applied alone to `validation.py`, then restored with `git checko
 - Doc: `docs/core/validation.md`.
 
 ## Full suite
-PENDING
+- **Full suite**, one pytest process, in scratch clone `C:\PX2work\run\CORE.scratch\m05` = origin/main ad6a753 merged with this branch at 92dee17, hook run and amended, **fake `ops/audits/CORE-05.9.md` PASS present** (audit item 3): **469 passed, 1 failed**, 37 min on Winder (measured; 20 python processes from other lanes). The failure was in my own rewritten test, `test_record_attributes_files_to_the_audited_commit`: it ran `git show <STR-11 commit>:<path>` for every current draw_force file, and `root.py` (added by STR-10, merged at 15:39) does not exist at STR-11's commit. Fixed in ae8fd80 by reading through `_Tree.sha` (absent = different bytes); the assertion is unchanged. My earlier local run of the file predated the STR-10 merge.
+- **After the fix**, scratch clone `m05b` = origin/main merged with the final branch 89bd93b, hook rerun and amended, fake CORE-05 PASS present: `tests/test_validation.py tests/test_api.py tests/test_cycle_contract.py tests/test_core_line_endings.py tests/test_px2ops_identity.py px2_twin/sims/latch_contact/test_asbuilt_geometry.py` → **120 passed** in 240 s. Commits after 92dee17 touch only `validation.py` (merge lookup, CAD record in `record`), `tests/test_validation.py`, docs and this report; `TwinEngine.run` and every sim are untouched, so the other 350 tests were not rerun on the final commit.
+- `python -m px2_twin.core.validation seed --check` on the branch: "registry matches the seed".
