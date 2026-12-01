@@ -60,7 +60,7 @@ Changes to tests and checks (all this task's own; logged in `ops/decisions/BAL.m
 | Gabriel 2026-12-01: 154, 250, ~400 gr side by side; 65 % stays an assumed placeholder | PASS | doc §2 and §3 tables; NORTH_STAR not edited; the 65 % is used only in the floor check, labelled `assumed` | doc §2, §7 |
 | conservation (lane brief) | PASS | The reference solution's energy drift is 0.2–11 mJ of 19.5 J over the EA table (5 mJ at nominal) and up to 32 mJ for bolts under 1 g. It is shown as `balance_residual_J` on every reference row. The closure's balance is an identity and is not used as a check. | study §"Closure against…", §"Limiting cases" |
 | convergence: step halved twice (lane brief) | PASS | Draw step 0.5 / 0.25 / 0.125 mm with closure dt 2 / 1 / 0.5 µs: v 57.479 / 57.483 / 57.484 m/s. Reference dt 2 / 1 / 0.5 µs: v 58.316 three times. | `... study ... --convergence` |
-| tests | see "What I did not do" for the full-suite line | own package: 42 passed | `python -m pytest -q px2_twin/sims/shot_energy` |
+| tests | PASS | Own package: 41 passed on the final commit (1 min 10 s). Full suite: 351 tests, all dots, no F or E, exit 0, 37 min 51 s on Winder. It started before the last three edits, all inside `shot_energy` (floor-check note, docstring, two study rows), and nothing outside the package imports it. | `python -m pytest -q px2_twin/sims/shot_energy`; `python -m pytest -q` |
 
 ## Assumptions
 
@@ -105,7 +105,7 @@ How to answer the zero-bolt limit:
 - The range energies are applied as start points moved along draw_force's path: no draw_force run with the nut bend or today's string along the whole shot.
 - After-shot loads on limbs, cam clamps and stops are not computed; string tensions are pointers only.
 - 200, 300 and 350 gr were not run through the reference at the off-nominal EA values.
-- Full test suite: see the last lines of this report.
+- The full suite was not rerun after the last three edits inside `shot_energy` (the package tests were). Winder was slow: 37 min 51 s for the full suite, logged with the helper.
 - The viewer was not opened; whether it badges this sim as not audited was not checked.
 
 ## For the next lane
