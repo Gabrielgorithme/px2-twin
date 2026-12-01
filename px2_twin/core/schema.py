@@ -196,6 +196,45 @@ class LatchSpec(BaseModel):
     sear_material_name: str = "4140 steel"
 
 
+class DesignTarget(BaseModel):
+    """A named design target: the value a design aims for, beside (never instead of) a fail limit.
+
+    Exceeding a target gives a WARN row (px2_twin/core/targets.py); the fail limit keeps its own row.
+    To replace a target (e.g. a fatigue-derived strain), change `value`, `source` and `provenance`
+    here, in one place, or override `limits.<name>.value` in a new preset.
+    """
+
+    value: float
+    unit: str
+    provenance: Provenance = "assumed"
+    source: str
+    note: str = ""
+
+
+def _hand_force_target() -> DesignTarget:
+    return DesignTarget(
+        value=100.0,
+        unit="N",
+        provenance="assumed",
+        source="ops/NORTH_STAR.md sec. 4, 'Cocking hand force: about 100 N, at the lever grip' (default)",
+        note="Governs design. The fail limit stays hand_force_limit_N 150 N (check carriage_hand_force). "
+        "Grip point: lever.grip_radius_mm, itself assumed (no grip feature in the CAD).",
+    )
+
+
+def _limb_strain_target() -> DesignTarget:
+    return DesignTarget(
+        value=1.0,
+        unit="%",
+        provenance="assumed",
+        source="ops/NORTH_STAR.md sec. 4, 'Limb strain at full draw: 1.0 %' (default; may be relaxed or "
+        "tightened with fatigue evidence by the supervisor)",
+        note="Fail limit stays limb_strain_fail_pct 1.5 %, warn 1.2 % (check draw_force strain row). "
+        "Fatigue evidence: docs/strings/fatigue.md (STR-05, merged) gives 0.77 % (0.40-1.23) for 1e5 cycles, "
+        "free span, factor 10 on life, assumed (literature), an upper bound at the limb root.",
+    )
+
+
 class LimitsSpec(BaseModel):
     w300_static_limit_MPa: float = 60.0
     flank_pressure_target_MPa: float = 30.0
@@ -205,6 +244,9 @@ class LimitsSpec(BaseModel):
     limb_strain_fail_pct: float = 1.5
     crank_min_reach_margin_mm: float = 1.0
     latch_max_interf_mm: float = 0.05
+    # Design targets (CORE-02): beside the fail limits above, which are unchanged.
+    hand_force_target: DesignTarget = Field(default_factory=_hand_force_target)
+    limb_strain_target: DesignTarget = Field(default_factory=_limb_strain_target)
 
 
 class SolverSpec(BaseModel):
