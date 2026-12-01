@@ -1,7 +1,7 @@
 # TRIG-11 Contact geometry that does not depend on faceting (dowels, edge breaks as exact arcs)
 
 Branch `task/TRIG-11`, second submission (rework after `ops/audits/TRIG-11.1.md`), 2026-12-01, PC Winder.
-The rework is 10 commits on top of `e2531d4`, plus ops state commits. The first report is at
+The rework is 12 commits on top of `e2531d4`, plus ops state commits. The first report is at
 `ops/reports/_archive/TRIG-11.submission1.md`.
 Every number is `simulated` (2D latch twin, rigid parts, Coulomb friction, quasi-static, 517 N at the nut). μ is
 `assumed`. Nothing is measured or validated. Frame B, mm, N, deg. Tables and commands are in
