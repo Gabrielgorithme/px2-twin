@@ -204,6 +204,29 @@ def best(rows, t, cap, wmax=WMAX, anchors="any", key="fill", hand_cap=None):
     return max(c, key=lambda r: r["fill"]) if c else None
 
 
+def best_width_capped(rows, t, cap, wmax=WMAX, anchors="any") -> dict | None:
+    """Best stored energy when the limb is at most wmax wide and the peak may be below 517 N (audit STR-02.2 O4).
+    A geometry that needs more than wmax for 517 N is built with wmax limbs: peak and energy scale by wmax/width.
+    Every other test is kept."""
+    best = None
+    for r in rows:
+        if (r["status"] != "ok" or r.get("fill") is None or not track_ok(r) or r["cam_clear_mm"] < 0.0
+                or not r["catch_ok"] or not ANCHOR_SETS[anchors](r)):
+            continue
+        d = derive(r, t)
+        if d["eps"] > cap:
+            continue
+        k = min(1.0, wmax / d["width"])
+        if best is None or d["stored517"] * k > best["energy_J"]:
+            best = dict(energy_J=d["stored517"] * k, peak_N=PEAK_NOMINAL_N * k, width_mm=min(d["width"], wmax),
+                        fill=r["fill"], stroke_mm=r["stroke_mm"], brace_x_B=r["brace_x"], post_B=[r["post_x"], r["post_y"]],
+                        dLp_mm=r["dLp_mm"], Ls_mm=r["Ls_mm"], track=r["track"], strain_pct=d["eps"],
+                        brace_Tp_N=r["brace_Tp_N"] * PEAK_NOMINAL_N * k / r["peak_N"],
+                        brace_Ts_N=r["brace_Ts_N"] * PEAK_NOMINAL_N * k / r["peak_N"],
+                        hand_N=(d["hand517"] * k) if d["hand517"] is not None else None)
+    return best
+
+
 def limiting(rows, r_best, t, cap, wmax=WMAX) -> dict:
     """Which constraint stops the curve: best fill and best energy (J at 517 N) with each constraint dropped."""
     def top(c):
@@ -331,14 +354,14 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
             fx.append(derive(r, 5.0)["eps"])
             fy.append(m)
     ax.step(fx, fy, where="post", color=C["text"], lw=1.2, label="frontier (valid, width ≤ 30)")
-    b = picks.get("t5_cap1.0")
+    b = picks.get("t5_cap1.0_own")
     if b:
         ax.scatter([b["strain_with_membrane_bound_pct"]], [b["fill"]], s=60, marker="*", color=C["green"], zorder=5,
-                   label=f"max fill at 1.0 %: {b['fill']:.3f} ({b['stored_J']['E35']:.1f} J)")
-    be = picks.get("t5_cap1.0_maxenergy")
+                   label=f"max fill at 1.0 %, anchor on its own side: {b['fill']:.3f} ({b['stored_J']['E35']:.1f} J)")
+    be = picks.get("t5_cap1.0")
     if be:
         ax.scatter([be["strain_with_membrane_bound_pct"]], [be["fill"]], s=60, marker="P", color=C["violet"], zorder=5,
-                   label=f"max energy at 1.0 %: {be['stored_J']['E35']:.1f} J, fill {be['fill']:.3f}")
+                   label=f"max fill at 1.0 %, any anchor: {be['fill']:.3f} ({be['stored_J']['E35']:.1f} J)")
     ax.scatter([1.0096], [0.2625], s=40, marker="D", color=C["text"], zorder=5, label="today's build 0.2625")
     ax.set_xlim(0.4, 2.2)
     ax.set_ylim(0.1, 0.58)
@@ -382,9 +405,10 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
         ax.scatter(ex, ey, marker="o", s=16, facecolors="none", edgecolors=C["grey"], lw=0.7,
                    label="searched, nothing valid")
         top = sorted(zip(pv, px, py), reverse=True)[:1]  # the best anchor only: its neighbours are within the colour step
-        for v, x, y in top:
-            ax.annotate(f"best {fmt.format(v)} at B({x:.1f}, {y:.1f})", (x, y), fontsize=7, color=C["text"],
-                        xytext=(-120, 118), textcoords="offset points",
+        top_own = sorted([q for q in zip(pv, px, py) if q[2] >= OWN_SIDE_Y_MIN], reverse=True)[:1]
+        for (v, x, y), name, off in [(q, "best", (45, 22)) for q in top] + [(q, "best, own side", (-150, 95)) for q in top_own]:
+            ax.annotate(f"{name} {fmt.format(v)} at B({x:.1f}, {y:.1f})", (x, y), fontsize=7, color=C["text"],
+                        xytext=off, textcoords="offset points",
                         arrowprops=dict(arrowstyle="-", lw=0.5, color=C["text2"]))
         ax.scatter([POST0[0]], [POST0[1]], marker="D", s=44, color=C["orange"], zorder=4, label="CAD CableKnob")
         sol = [r for r in rows if r.get("axle_fx") is not None]
@@ -394,7 +418,7 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
                        lw=0)
             ax.scatter([], [], s=14, color=C["red"], lw=0, label="cam axle at brace (top) and full draw")
         ax.set_xlim(-255, -55)
-        ax.set_ylim(-48, 135)
+        ax.set_ylim(-90, 135)
         ax.set_aspect("equal")
         ax.set_xlabel("cable anchor x in B, mm", fontsize=8)
         ax.set_ylabel("cable anchor y in B, mm (+Y cam)", fontsize=8)
@@ -405,6 +429,7 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
         fig.colorbar(sc, ax=ax, shrink=0.75).ax.tick_params(labelsize=7)
         _ax_style(ax)
     fig.tight_layout()
+    fig.subplots_adjust(bottom=0.2)
     fig.savefig(out / "map_anchor_best_fill.png", dpi=130)
     plt.close(fig)
 
@@ -582,6 +607,32 @@ TABLE_PICKS = [  # (row label, pick key)
 ]
 
 
+def flat_radius_table(details: dict) -> dict:
+    """The flat of the mesh track is solved with a large radius R (mesh_track.FLAT_RADIUS_MM, 400). For the picks
+    re-solved at other radii: the values per radius and the straight-flat limit. The error goes as 1/R, so the limit
+    is taken from the two largest radii R1 < R2 as v(R2) + (v(R2) - v(R1)) * R1 / (R2 - R1)."""
+    out = {}
+    for name, d in details.items():
+        if not name.startswith("flat |") or "metrics" not in d:
+            continue
+        label = name.split("|")[1].strip()
+        base = details.get(label)
+        if base is None or "metrics" not in base:
+            continue
+        e = out.setdefault(label, {"runs": {float(base["inputs"].get("flat_radius") or 400.0): base["metrics"]}})
+        e["runs"][float(d["inputs"]["flat_radius"])] = d["metrics"]
+    keys = ("fill_factor", "stored_energy_J", "stroke_mm", "brace_x_B", "peak_hook_N", "cam_rotation_deg")
+    for label, e in out.items():
+        rr = sorted(e["runs"])
+        r1, r2 = rr[-2], rr[-1]
+        e["limit"] = {k: e["runs"][r2][k] + (e["runs"][r2][k] - e["runs"][r1][k]) * r1 / (r2 - r1) for k in keys}
+        e["runs"] = {f"{r:.0f}": {k: e["runs"][r][k] for k in keys} for r in rr}
+        tw = details.get(f"twin | {label} | twin track (arc the cam does not have)")
+        if tw and "metrics" in tw:
+            e["twin_track"] = {k: tw["metrics"][k] for k in keys}
+    return out
+
+
 def write_tables(summary: dict, out: Path):
     """docs/strings/map_tables.md: the tables of map.md, generated, so the text cannot drift from the data."""
     def f(v, n=1):
@@ -633,6 +684,20 @@ def write_tables(summary: dict, out: Path):
         for k in ("t5", "t5_w25", "t6", "t6_w25"):
             cells += [f(fr[k][i]["fill"], 4), f(fr[k][i]["energy_J"], 2)]
         L.append(f"| {row['cap']:.1f} | " + " | ".join(cells) + " |")
+    L += ["", "## Limbs at the width cap, peak allowed below 517 N", "",
+          "The picks size the width to 517 N. Here a geometry that would need more than the cap is built with limbs at "
+          "the cap; its peak and energy scale down together. All other tests kept.", "",
+          "| Cap %, thickness | Anchors | Width cap | Stored J E35 | Peak N E35 | Width | Fill | Stroke | Anchor B | "
+          "Primary Δ | Cable Ls | Track | Brace Tp / Ts N | Hand N |", "|" + "---|" * 14]
+    for key, c in summary["width_capped"].items():
+        tt, cap, aset = key.split("_")[:3]
+        lab = f"| {cap[3:]}, t {tt[1:]} | {'own side' if aset == 'own' else 'any'} | {'25' if key.endswith('_w25') else '30'} |"
+        if not c:
+            L.append(lab + " none |" + " |" * 10)
+            continue
+        L.append(lab + f" **{c['energy_J']:.2f}** | {c['peak_N']:.0f} | {c['width_mm']:.2f} | {c['fill']:.4f} | "
+                 f"{c['stroke_mm']:.1f} | {c['post_B'][0]:.1f}, {c['post_B'][1]:.1f} | {c['dLp_mm']:+.2f} | {c['Ls_mm']:.2f} | "
+                 f"{c['track']} | {c['brace_Tp_N']:.1f} / {c['brace_Ts_N']:.1f} | {f(c['hand_N'])} |")
     L += ["", "## Counts", "", "Status of every solve: " + ", ".join(f"{k} {v}" for k, v in summary["status_counts"].items()),
           "", "First reason a row is not valid at t 5, 1.0 %, ≤ 30 mm: "
           + ", ".join(f"{k} {v}" for k, v in sorted(summary["reject_counts_t5_cap1p0_w30"].items())), ""]
@@ -641,10 +706,24 @@ def write_tables(summary: dict, out: Path):
               "| Run | Peak N | ΔU J | Fill | Strain % (bending) | Cam rot. ° | Brace x | Hand N | W − ΔU mJ | Monotonic |",
               "|" + "---|" * 10]
         for k, v in summary["details"].items():
+            if k.startswith(("flat |", "twin |")):
+                continue
             m = v["metrics"]
             L.append(f"| {k} | {m['peak_hook_N']:.3f} | {m['stored_energy_J']:.4f} | {m['fill_factor']:.5f} | "
                      f"{m['peak_strain_pct']:.4f} | {m['cam_rotation_deg']:.3f} | {m['brace_x_B']:.3f} | "
                      f"{v['hand_max_N']:.2f} | {m['work_energy_diff_J'] * 1000:.2f} | {m['monotonic']} |")
+    if summary.get("flat_radius"):
+        L += ["", "## Radius given to the flat of the mesh track", "",
+              "Same build, same width; only the radius that stands for the straight flat changes (400 in every sweep row). "
+              "The limit is the straight flat, extrapolated in 1/R from the two largest radii.", "",
+              "| Pick | Flat radius mm | Fill | ΔU J | Stroke | Brace x | Peak N | Cam rot. ° |", "|" + "---|" * 8]
+        for label, e in summary["flat_radius"].items():
+            lines = [(f"{r}", m) for r, m in e["runs"].items()] + [("**straight flat (limit)**", e["limit"])]
+            if e.get("twin_track"):
+                lines.append(("twin's R6 arc (not on the part)", e["twin_track"]))
+            for r, m in lines:
+                L.append(f"| {label} | {r} | {m['fill_factor']:.5f} | {m['stored_energy_J']:.4f} | {m['stroke_mm']:.2f} | "
+                         f"{m['brace_x_B']:.2f} | {m['peak_hook_N']:.2f} | {m['cam_rotation_deg']:.2f} |")
     (out / "map_tables.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
@@ -700,6 +779,12 @@ def main(argv=None):
                 fr.append(dict(cap=c, fill=bf["fill"] if bf else None,
                                energy_J=derive(be, t)["stored517"] if be else None))
             frontier[f"t{t:.0f}{wtag}"] = fr
+    capped = {}
+    for t in (5.0, 6.0):
+        for cap in CAPS:
+            for wtag, wmax in (("", WMAX), ("_w25", STACK_WIDTH_MM)):
+                for aset in ("any", "own"):
+                    capped[f"t{t:.0f}_cap{cap}_{aset}{wtag}"] = best_width_capped(rows, t, cap, wmax, aset)
     # energy-capacity utilisation over all solved, non-slack geometries within the rotation limit
     ok = [r for r in rows if r["status"] == "ok" and r["track_ok"]]
     etas = [derive(r, 5.0)["eta"] for r in ok]
@@ -730,7 +815,7 @@ def main(argv=None):
         track_counts={k: sum(1 for r in rows if r["track"] == k) for k in ("twin", "mesh")},
         n_twin_rows_past_groove=sum(1 for r in rows if r["track"] == "twin" and r["status"] in ("ok", "cam_rotation")
                                     and not r["track_ok"]),
-        picks=picks, limiting=lims, frontier=frontier,
+        picks=picks, limiting=lims, frontier=frontier, width_capped=capped,
         eta_max=eta_max, eta_max_at=dict(post_B=[r_eta["post_x"], r_eta["post_y"]], dLp_mm=r_eta["dLp_mm"],
                                          dLs_rel_mm=r_eta["dLs_rel_mm"], note="sampled maximum, not a proof"),
         corr_eta_fill_status_ok=corr_eta_fill, n_status_ok=len(ok),
@@ -757,6 +842,8 @@ def main(argv=None):
                                   "cam_rotation_deg", "brace_Tp_N", "brace_Ts_N", "full_Tp_N", "full_Ts_N",
                                   "work_energy_diff_J", "monotonic", "brace_x_B")}}
                               for k, v in details.items() if "metrics" in v}
+    if details:
+        summary["flat_radius"] = flat_radius_table(details)
     (a.out / "map_summary.json").write_text(json.dumps(summary, indent=1, default=float), encoding="utf-8")
     write_tables(summary, a.out)
     plot_all(rows, a.out, picks, details)

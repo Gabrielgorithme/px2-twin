@@ -131,3 +131,51 @@ def test_own_side_uses_the_knob_radius():
     assert not mr.ANCHOR_SETS["own"](dict(post_y=20.0)) and not mr.ANCHOR_SETS["own"](dict(post_y=21.49))
     assert mr.ANCHOR_SETS["own"](dict(post_y=21.5)) and mr.ANCHOR_SETS["own"](dict(post_y=27.677))
     assert not mr.ANCHOR_SETS["own235"](dict(post_y=21.5)) and mr.ANCHOR_SETS["own235"](dict(post_y=23.5))
+
+
+def test_width_capped_scales_peak_and_energy_together():
+    # audit STR-02.2 O4: a limb at the width cap that peaks below 517 N is also a build
+    r = dict(solve_case(20.0, 0.0, POST0), cam_clear_mm=10.0, catch_ok=True)
+    full = mr.best_width_capped([r], 5.0, 1.2, wmax=30.0)
+    assert math.isclose(full["peak_N"], 517.0, rel_tol=1e-9) and math.isclose(full["width_mm"], 20.0, abs_tol=0.01)
+    capped = mr.best_width_capped([r], 5.0, 1.2, wmax=15.0)
+    k = 15.0 / full["width_mm"]
+    assert math.isclose(capped["peak_N"], 517.0 * k, rel_tol=1e-9)
+    assert math.isclose(capped["energy_J"], full["energy_J"] * k, rel_tol=1e-9)
+    assert capped["width_mm"] == 15.0 and math.isclose(capped["fill"], full["fill"], rel_tol=1e-12)
+    # the other tests are kept: strain 1.009 % fails the 1.0 % cap, a post inside the cam fails
+    assert mr.best_width_capped([r], 5.0, 1.0, wmax=30.0) is None
+    assert mr.best_width_capped([dict(r, cam_clear_mm=-0.1)], 5.0, 1.2, wmax=30.0) is None
+
+
+def test_flat_radius_limit_is_the_one_over_r_extrapolation():
+    keys = ("fill_factor", "stored_energy_J", "stroke_mm", "brace_x_B", "peak_hook_N", "cam_rotation_deg")
+
+    def run(radius):  # a quantity that goes as a + b / R
+        return dict(inputs=dict(flat_radius=radius), metrics={k: 2.0 + 30.0 / (radius or 400.0) for k in keys})
+
+    details = {"pick": run(None), "flat | pick | flat radius 1600": run(1600.0), "flat | pick | flat radius 6400": run(6400.0),
+               "flat | other | flat radius 200": run(200.0)}  # 'other' has no base run: ignored
+    t = mr.flat_radius_table(details)
+    assert list(t) == ["pick"] and list(t["pick"]["runs"]) == ["400", "1600", "6400"]
+    assert all(math.isclose(t["pick"]["limit"][k], 2.0, abs_tol=1e-12) for k in keys)
+
+
+def test_committed_map_keeps_no_row_on_the_arc_the_cam_does_not_have():
+    import csv
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[3] / "docs" / "strings" / "map_sweep.csv"
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    valid = [r for r in rows if r["valid_1.0_w30"] == "True"]
+    assert len(valid) > 500
+    for r in valid:
+        on_shown_track = r["track"] == "mesh" or (float(r["pri_leave_brace_deg"]) >= PRI_R6_MESH_END_DEG
+                                                   and float(r["pri_leave_full_deg"]) >= PRI_R6_MESH_END_DEG)
+        assert on_shown_track and r["status"] == "ok" and float(r["strain_t5_pct"]) <= 1.0
+        assert float(r["width517_t5_mm"]) <= 30.0 and float(r["brace_x"]) <= -38.01 and float(r["cam_clear_mm"]) >= 0.0
+    assert not any(r["status"] == "no_tangent" for r in rows)
+    solved = {(float(r["post_x"]), float(r["post_y"])) for r in rows if r["status"] in ("ok", "cam_rotation", "slack")}
+    assert all(a in solved for a in NO_REFERENCE_ANCHORS)  # F2: every one of the 40 anchors has a solution
+    # the cable never reaches the end of its track in any solved row that recorded it
+    assert max(float(r["sec_leave_max_deg"]) for r in rows if r["sec_leave_max_deg"] != "") < SEC_R28_END_DEG

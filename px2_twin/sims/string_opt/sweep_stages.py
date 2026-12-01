@@ -246,15 +246,85 @@ def mesh_resolve_jobs(out: Path, cap: float, t: float, only_otherwise_valid: boo
     return [((k[0], k[1]), k[2], r["dLp_mm"], cap, t, "mesh") for k, (r, _) in sorted(best.items())]
 
 
+# The energy ridge runs along the cable's line of action (audit STR-02.2 O3): anchors further out on that line,
+# beyond the searched y -40, to show the ridge is flat there and the edge of the range hides nothing.
+RIDGE_EXTENSION_ANCHORS = [(-195.0, -60.0), (-210.0, -80.0)]
+
+
+def refine_jobs(out: Path, cap: float = 1.0, t: float = 5.0, n_top: int = 8, step: float = 2.5) -> list[tuple]:
+    """Cable length refined around the best valid point of the leading anchors: for the top anchors by energy
+    and by fill, on the own side and over all anchors, at <= 30 and <= 25 mm, add cable lengths +/- step and
+    +/- 2 step around the best one. Solved on the mesh track (the same curve as the twin's inside the groove)."""
+    from px2_twin.sims.string_opt.map_report import ANCHOR_SETS, STACK_WIDTH_MM, WMAX, derive, feasible, load
+
+    rows = load(out)
+    have = {(r["post_x"], r["post_y"], round(r["Ls_mm"], 1)) for r in rows if r.get("Ls_mm") is not None}
+    jobs = {}
+    for aset in ("any", "own"):
+        for wmax in (WMAX, STACK_WIDTH_MM):
+            v = [r for r in rows if feasible(r, t, cap, wmax) and ANCHOR_SETS[aset](r)]
+            for key in (lambda r: derive(r, t)["stored517"], lambda r: r["fill"]):
+                best = {}
+                for r in v:
+                    k = (r["post_x"], r["post_y"])
+                    if k not in best or key(r) > key(best[k]):
+                        best[k] = r
+                for k, r in sorted(best.items(), key=lambda kv: -key(kv[1]))[:n_top]:
+                    for d in (-2 * step, -step, step, 2 * step):
+                        ls = round(r["Ls_mm"] + d, 2)
+                        if not any((k[0], k[1], round(ls + e, 1)) in have for e in (-0.5, -0.3, -0.1, 0.0, 0.1, 0.3, 0.5)):
+                            jobs[(k, ls)] = (k, ls, r["dLp_mm"] - 1.27 * d, cap, t, "mesh")
+    return list(jobs.values())
+
+
+def gap_jobs(out: Path, cap: float = 1.0, t: float = 5.0, min_gap: float = 3.0) -> list[tuple]:
+    """For the 40 anchors that still have no valid point: along the strain line, wherever two neighbouring cable
+    lengths fail for different reasons (say width on one side, catch on the other), a valid point may sit between
+    them. Solve the middle cable length. One round takes the cable resolution there from 5 to 2.5 mm."""
+    from px2_twin.sims.string_opt.map_report import derive, feasible, load, reject
+
+    rows = load(out)
+    jobs = []
+    for a in NO_REFERENCE_ANCHORS:
+        rr = [r for r in rows if (r["post_x"], r["post_y"]) == a and r["track"] == "mesh"
+              and r["status"] in ("ok", "cam_rotation") and r.get("strain_pct") is not None]
+        if any(feasible(r, t, cap) for r in rr):
+            continue
+        band = sorted([r for r in rr if cap - 0.0031 <= derive(r, t)["eps"] <= cap], key=lambda r: r["Ls_mm"])
+        for u, v in zip(band[:-1], band[1:]):
+            if v["Ls_mm"] - u["Ls_mm"] >= min_gap and reject(u, t, cap) != reject(v, t, cap):
+                jobs.append((a, round(0.5 * (u["Ls_mm"] + v["Ls_mm"]), 2), 0.5 * (u["dLp_mm"] + v["dLp_mm"]), cap, t, "mesh"))
+    return jobs
+
+
 ABS_STAGES = {
     "abs_notan": lambda: _window_jobs(NO_REFERENCE_ANCHORS),
     "abs_own": lambda: _window_jobs(OWN_SIDE_LINE_ANCHORS),
+    # the same 40 anchors, cable window widened on both sides (shorter and longer cables)
+    "abs_notan_wide": lambda: _window_jobs(NO_REFERENCE_ANCHORS, offsets=(12.5, 17.5, 47.5, 52.5)),
+    "abs_ridge": lambda: _window_jobs(RIDGE_EXTENSION_ANCHORS, offsets=(37.5, 40.0, 42.5, 45.0, 47.5)),
 }
 
 
 def run_stage(stage: str, out: Path, workers: int):
     if stage in ABS_STAGES:
         return run_abs(stage, out, workers)
+    if stage.startswith("abs_gap"):  # abs_gap1, ...: each round reads the data so far
+        from px2_twin.sims.string_opt.sweep import run_root_jobs
+
+        if (out / f"{stage}.csv").exists():
+            raise SystemExit(f"{stage}.csv exists: a new round takes a new number")
+        jobs = gap_jobs(out)
+        print(f"{stage}: {len(jobs)} root searches, {workers} workers", flush=True)
+        return run_root_jobs(jobs, out / f"{stage}.csv", workers)
+    if stage.startswith("abs_refine"):  # abs_refine1, abs_refine2, ...: each round reads the data so far
+        from px2_twin.sims.string_opt.sweep import run_root_jobs
+
+        if (out / f"{stage}.csv").exists():
+            raise SystemExit(f"{stage}.csv exists: a new round takes a new number")
+        jobs = refine_jobs(out)
+        print(f"{stage}: {len(jobs)} root searches, {workers} workers", flush=True)
+        return run_root_jobs(jobs, out / f"{stage}.csv", workers)
     if stage.startswith("mesh_resolve_"):  # mesh_resolve_<cap>_<t>[_valid]
         from px2_twin.sims.string_opt.sweep import run_root_jobs
 
@@ -420,7 +490,7 @@ DETAIL_PICKS = [  # (label, pick key in map_summary.json)
 ]
 # all solver steps x2, /2, /4; and, for picks solved on the mesh track, the flat's regularisation radius
 CONVERGENCE_PICKS = ("t5_cap1.0_own_maxenergy", "t5_cap1.0_own", "t5_cap1.0_maxenergy", "t5_cap1.0")
-FLAT_RADII = (200.0, 1600.0)  # nominal 400 (mesh_track.FLAT_RADIUS_MM)
+FLAT_RADII = (200.0, 800.0, 1600.0, 3200.0, 6400.0)  # nominal 400 (mesh_track.FLAT_RADIUS_MM)
 
 
 def _detail_job(args):
