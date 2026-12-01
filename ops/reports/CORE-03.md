@@ -8,6 +8,7 @@ Rework after audit 3: `origin/main` merged in (clean), then one commit that only
 | # | Finding | Fix | Shows it |
 |---|---|---|---|
 | 1 | engine.py and targets.py rewritten LF -> CRLF; the 4 new files CRLF | All six files converted to LF (`sed -i 's/\r$//'`), no other byte changed. | `git -c core.autocrlf=false diff --stat 3d65bee HEAD -- px2_twin/core/engine.py px2_twin/core/targets.py` = 74 and 9 lines, equal to the `--ignore-cr-at-eol` stat. `git diff --name-only origin/main HEAD \| xargs git ls-files --eol`: 13 of 13 files `i/lf`. |
+| - | Suite after the fix | Branch with `origin/main` `7795a01` merged in (STR-06, CORE-02, CORE-19 and TRIG-16 all in): full suite 403 passed, exit 0; `tests/test_calibration.py` 38 passed. | `python -m pytest -q` |
 | O2 | A lane adding a core row must add a `targets.READS` line | One line in `docs/core/calibration.md`, section on check provenance, and in "For the next lane" below. | - |
 
 
