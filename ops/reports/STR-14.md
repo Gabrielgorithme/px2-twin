@@ -1,5 +1,5 @@
 # STR-14 Cam redesign proposal: a fatter draw curve under the same peak force (geometry in the twin first)
-Branch `task/STR-14`, rework 1: since the first submission (0523798), one merge of origin/main and 4 rework commits (this report's included), 2026-12-01, WINDER. The first submission's doc is archived in `docs/strings/_archive/cam_proposal_submission1_0523798.md`.
+Branch `task/STR-14`, rework 1: since the first submission (0523798), two merges of origin/main and 5 rework commits (this report's included), 2026-12-01, WINDER. The second merge (6e945ae) brought in STR-10's root option. It conflicted in `draw_force/sim.py` `_solve`, and both were kept: STR-10's `root` / `tip` and the 4-value return, plus STR-14's `cam_polylines`. The generator rerun on the merged tree gives the same 27,680 values (0 differences; only the runtimes differ). The first submission's doc is archived in `docs/strings/_archive/cam_proposal_submission1_0523798.md`.
 
 Every force, energy, strain and hand force is `simulated`:
 - draw_force 1.3.0, the whole system at every position, cams swapped through `cam_polylines`;
@@ -144,4 +144,6 @@ Pick D: it gives the most energy per newton of hand short of the wall limit, the
 
 No package installed. PC: Winder shared with other lanes; at most 4 worker processes; no hang or slow tool.
 
-Full suite on dd3cdf3, the last code commit (only this report changed after it), on WINDER: `PY -m pytest -q -p no:warnings` exit code 0, **440 passed**, no failure, error, skip or xfail. It ran 16:18–16:49 with other lanes on the PC. An earlier run was stopped on purpose because code changed under it.
+Full suite on WINDER, `PY -m pytest -q -p no:warnings`:
+- on dd3cdf3, the last rework code commit before the merge: exit code 0, **440 passed**, no failure, error, skip or xfail. It ran 16:18–16:49 with other lanes on the PC. An earlier run was stopped on purpose because code changed under it.
+- on the merge 6e945ae, the submitted code (only this report changed after it): exit code 0, **449 passed** (the merge added STR-10's tests), no failure, error, skip or xfail. It ran 16:56–17:23.
