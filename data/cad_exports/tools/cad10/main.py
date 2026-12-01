@@ -15,15 +15,18 @@ def cfgfoot(cfg, pat, zlo, zhi):
             gs += [section(tri, z).buffer(0) for z in zz]
     return unary_union(gs)
 CADMOV = unary_union([cfgfoot(c, r'^(A\. Cam-1|MirrorA\. Cam-3)/', 18.2, 23.0) for c in ('Load', 'Preload')])
-def moving_band(cases):
+def moving_band(cases, margin=0.0):
+    """cams and tip clamp stacks at post height: CAD Load and Preload footprints, plus the simulated sweeps, all grown by margin."""
     g = [CADMOV]
     for c in cases:
         for f in (lambda x: x, mirror):
             g += [f(SW[c]['cam']), f(SW[c]['tipb'])]
-    return unary_union(g)
-def free_post(cases):
-    occ = unary_union([STAT_BAND, moving_band(cases)])
-    free = WIN.difference(occ)
+    g = unary_union(g)
+    return g.buffer(margin) if margin else g
+def occupied(cases, margin=0.0):
+    return unary_union([STAT_BAND, moving_band(cases, margin)])
+def free_post(cases, margin=0.0):
+    free = WIN.difference(occupied(cases, margin))
     return free, free.buffer(-R_POST)
 def rnd(g, tol=0.25):
     g = g.simplify(tol)
@@ -36,7 +39,9 @@ def rnd(g, tol=0.25):
     return {'type': m['type'], 'coordinates': r(m['coordinates'])}
 if __name__ == '__main__':
     free_c, post_c = free_post(['cad', 'today'])
-    pickle.dump(dict(free=free_c, post=post_c, CADMOV=CADMOV), open('free.pkl', 'wb'))
+    free_m, post_m = free_post(['cad', 'today'], M_POSE)
+    pickle.dump(dict(free=free_c, post=post_c, post_margin=post_m, CADMOV=CADMOV), open('free.pkl', 'wb'))
+    print('with the pose margin', M_POSE, ':', round(post_m.area))
     print('free post-centre area today/cad', round(post_c.area))
     for p in [(-165, -15), (-115, 45), (-95, 60), (-95, 67.5), (-95, 75), (-188.187, 27.677), (-188.187, -27.777)]:
         P = Point(p)

@@ -8,7 +8,12 @@ per = pickle.load(open('static_slices.pkl', 'rb'))
 KNOB = re.compile(r'CableKnob|M6x16 Countersunk')   # today's posts and their screws: excluded (they move with the post)
 R_POST = 7.5 + 0.5   # today's CableKnob flange radius 7.5 (CAD) + 0.5 clearance (assumed)
 R_CAB = 1.5          # cable radius (CAD string mesh, 3.0 mm)
-Z_TRACK_L, Z_TRACK_P, Z_GROOVE = 21.18, 21.30, 19.99
+Z_TRACK_L, Z_TRACK_P, Z_GROOVE = 21.18, 21.30, 20.00   # groove: torus centre of the CableKnob mesh (knobslot.py checks it)
+# Pose margin (assumed; sized on the simulated-vs-CAD pose difference, which posemargin.py computes and checks this covers).
+# Grown onto every moving footprint (simulated sweeps and CAD Load/Preload poses) before a point is recommended.
+# Sim full draw against CAD Load: cam footprint 2.30 mm, tip clamp stack 2.12 mm. The limb differs by 5.37 mm at mid-span;
+# there both footprints (simulated sweep and CAD limbs) are in the keep-out, and the margin goes on top.
+M_POSE = 3.0
 def static_union(z, exclude=KNOB):
     return unary_union([d[z] for n, d in per.items() if z in d and not exclude.search(n)])
 STAT = {float(z): static_union(float(z)) for z in ZS}
@@ -44,6 +49,20 @@ def sweep(case, every=3):
         pin = s.get('pin_x', s.get('x'))
         prims.append(LineString([(pin, 5.352), tuple(s['pt'])]).buffer(1.5))
     return dict(cam=unary_union(cams), tip=unary_union(tips), tipb=unary_union(tipb), limb=unary_union(limbs), prim=unary_union(prims))
+def _limb_cad():
+    gs = []
+    for cfg, names in (('Load', ['A. Riser-1/25mm Limb-1', 'A. Riser-1/25mm Limb-2']), ('Preload', ['A. Riser-1/25mm Limb Preload-1', 'A. Riser-1/25mm Limb Preload-3'])):
+        for n in names:
+            tri = world(n, cfg); gs.append(section(tri, (tri[:, :, 2].min() + tri[:, :, 2].max()) / 2).buffer(0))
+    g = unary_union(gs)
+    assert g.centroid.y > 0
+    return g
+LIMB_CAD = _limb_cad()     # +Y limb pair as drawn, Load and Preload (CAD); mirror() gives the -Y side
+def limb_keep(sweeps, cases, sg=1, margin=0.0):
+    """XY footprint of the limb pair of one side over the stroke: simulated sweeps plus the CAD Load/Preload limbs, grown by margin."""
+    g = unary_union([sweeps[c]['limb'] for c in cases] + [LIMB_CAD])
+    if margin: g = g.buffer(margin)
+    return g if sg > 0 else mirror(g)
 if __name__ == '__main__':
     out = {}
     for case in S:

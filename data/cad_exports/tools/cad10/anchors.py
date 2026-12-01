@@ -18,10 +18,9 @@ def cable(axle, phi, post):
 def check(case, post, zpost=Z_GROOVE, every=1, use_sim_tangent=True):
     v = S[case]; sts = [v['brace']] + v['points']
     post = np.array(post, float); postm = post * [1, -1]
-    hits = {}; res = dict(static={}, other_cable=None, primary=None, limbs=None, bolt=None, other_side_moving=None, body_y12=None)
+    hits = {}; res = dict(static={}, other_cable=None, primary=None, limbs=None, bolt=None, other_side_moving=None, own_tip_clamps=None)
     other_mov = unary_union([mirror(SW[case]['cam']), mirror(SW[case]['tipb'])])
-    own_mov_tip = SW[case]['tipb']
-    worst_prim = None; worst_limb = None; cross_cable = []; bolt = []; om = []; tipx = []
+    worst_prim = None; worst_limb = None; cross_cable = []; bolt = []; om = []; own_clamp = None
     for k, s in enumerate(sts):
         if k % every and k != len(sts) - 1: continue
         t = np.array(s['st']) if use_sim_tangent else cable(s['axle'], s['phi'], post)
@@ -66,8 +65,17 @@ def check(case, post, zpost=Z_GROOVE, every=1, use_sim_tangent=True):
         Lb = np.array(s['limb'])
         tt = math.radians(s['tip'])
         limb = LineString(np.vstack([Lb, Lb[-1] + 45.0 * np.array([math.cos(tt), math.sin(tt)])])).buffer(2.5)
-        if L.intersects(limb):
-            worst_limb = dict(z_gap_lower_mm=round(min(zt, zpost) - R_CAB - Z_LIMB_LO_TOP, 2), z_gap_upper_mm=round(Z_LIMB_HI_BOT - max(zt, zpost) - R_CAB, 2))
+        ix = L.buffer(R_CAB).intersection(limb)
+        if not ix.is_empty:
+            # z of the cable axis over the part of its length that is above/below the limb in XY
+            ff = [np.dot(np.array(c) - t, post - t) / max(np.dot(post - t, post - t), 1e-9) for g in (ix.geoms if hasattr(ix, 'geoms') else [ix]) for c in g.exterior.coords]
+            zz = [zt + (zpost - zt) * min(1, max(0, f)) for f in ff]
+            lo = round(min(zz) - R_CAB - Z_LIMB_LO_TOP, 2); up = round(Z_LIMB_HI_BOT - max(zz) - R_CAB, 2)
+            if worst_limb is None: worst_limb = dict(z_gap_lower_mm=lo, z_gap_upper_mm=up, n_states=0)
+            worst_limb['z_gap_lower_mm'] = min(worst_limb['z_gap_lower_mm'], lo); worst_limb['z_gap_upper_mm'] = min(worst_limb['z_gap_upper_mm'], up); worst_limb['n_states'] += 1
+        # own tip clamp stack at cable height (LimbClamp / ExtLimbClamp / 6X25 at z 18.2..23), posed at this state
+        dc = L.distance(pose(TIP_BAND, s['axle'], s['tip'], ref_ang=TIP_REF)) - R_CAB
+        if own_clamp is None or dc < own_clamp['min_gap_xy_mm']: own_clamp = dict(min_gap_xy_mm=round(dc, 2), at_pin_x=round(pin, 2))
         if L.buffer(R_CAB).intersects(BOLT_STRIP): bolt.append(round(pin, 2))
         if L.buffer(R_CAB).intersects(other_mov): om.append(round(pin, 2))
     res['other_cable'] = dict(crosses=bool(cross_cable), n_states=len(cross_cable), pin_x_range=[min(cross_cable), max(cross_cable)] if cross_cable else None, z_gap_mm=-3.0 if cross_cable else None)
@@ -75,6 +83,7 @@ def check(case, post, zpost=Z_GROOVE, every=1, use_sim_tangent=True):
     res['limbs'] = worst_limb
     res['bolt'] = dict(crosses=bool(bolt), n_states=len(bolt))
     res['other_side_moving'] = dict(crosses=bool(om), n_states=len(om))
+    res['own_tip_clamps'] = own_clamp
     res['n_states'] = len(sts)
     return res
 if __name__ == '__main__':

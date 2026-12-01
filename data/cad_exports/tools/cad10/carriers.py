@@ -5,6 +5,7 @@ from main import free_post, WIN, SW, rnd, CADMOV
 from shapely.geometry import Point, Polygon, MultiPolygon, box, LineString
 from shapely.ops import unary_union, nearest_points
 free, post = free_post(['cad', 'today'])
+free_m, post_m = free_post(['cad', 'today'], M_POSE)    # same, the cam and clamp footprints grown by the pose margin
 def holes_near(region, n, z, axis=2, within=5.0):
     s = section(world(n), z, axis=axis); out = []
     for g in (s.geoms if hasattr(s, 'geoms') else [s]):
@@ -14,22 +15,44 @@ def holes_near(region, n, z, axis=2, within=5.0):
                 out.append(dict(part=n.split('/')[-1], centre=[round(hp.centroid.x, 2), round(hp.centroid.y, 2)], size=[round(b[2]-b[0], 2), round(b[3]-b[1], 2)]))
     return out
 C = {}
-# 1. Tensioner ears (as drawn)
-ten = section(world('A. Handles-1/Tensioner-1'), 17.5)
-for side, sg, knob in (('+Y', 1, (-188.187, 27.677)), ('-Y', -1, (-188.187, -27.777))):
+# 1. Tensioner ears. As drawn, the post stands where its M6 screw can stand: on the axis of the knob slot, nowhere else.
+#    Anywhere else on the ear is a remade Tensioner (the slot moved or left out).
+KS = json.load(open('knobslot.json'))
+WALL = 3.0; R_HOLE = 3.2                                    # assumed: M6 clearance hole R 3.2, 3.0 mm wall
+ten = section(world('A. Handles-1/Tensioner-1'), 15.0)      # full ear outline (z 13.9..17.0, between the two 1.0 mm edge chamfers)
+ten_top = section(world('A. Handles-1/Tensioner-1'), 17.99) # top flat the knob sits on
+for side, sg in (('+Y', 1), ('-Y', -1)):
+    knob = KS[side]['axis_B']
     ear = [g for g in ten.geoms if g.centroid.y * sg > 15][0]
-    earfill = Polygon(ear.exterior)
-    reg_hole = earfill.buffer(-(3.2 + 3.0)).intersection(post)       # new M6 hole: r 3.2 + 3.0 wall (assumed), knob clear
-    reg_full = earfill.buffer(-7.5).intersection(post)               # knob flange fully on the ear
+    earfill = Polygon(ear.exterior); slot = Polygon(ear.interiors[0])
+    locus = LineString(KS[side]['slot']['screw_axis_locus_B'])
+    assert slot.buffer(0.01).contains(locus)
+    loc_free = locus.intersection(post); loc_free_m = locus.intersection(post_m)
+    reg_new = earfill.buffer(-(R_HOLE + WALL)).intersection(post)          # remade ear: wall to the ear outline only
+    reg_keep = reg_new.difference(slot.buffer(R_HOLE + WALL))              # same, keeping the existing slot with a 3.0 wall to it
+    reg_break = reg_new.intersection(slot.buffer(R_HOLE))                  # where a new hole breaks into the existing slot
+    reg_full = earfill.buffer(-7.5).intersection(post)
     C['Tensioner_ear_' + side] = dict(
         part='A. Handles-1/Tensioner-1', as_drawn=True,
-        material=dict(z_bottom=12.90, z_top=18.00, thickness=5.10, source='Tensioner mesh sections z 12.9..18.0 (section area steps at 18.0)'),
-        ear_outline=rnd(earfill), post_centre_region_new_hole=rnd(reg_hole), area_new_hole_mm2=round(reg_hole.area, 1),
-        post_centre_region_flange_on_ear=rnd(reg_full), area_flange_on_ear_mm2=round(reg_full.area, 1),
-        x_range=[round(reg_hole.bounds[0], 2), round(reg_hole.bounds[2], 2)] if not reg_hole.is_empty else None,
-        y_range=[round(reg_hole.bounds[1], 2), round(reg_hole.bounds[3], 2)] if not reg_hole.is_empty else None,
-        holes_within_5mm=holes_near(reg_hole if not reg_hole.is_empty else earfill, 'A. Handles-1/Tensioner-1', 15.0),
-        today_post=list(knob), today_post_in_region=bool(reg_hole.contains(Point(knob))))
+        material=dict(z_bottom=12.90, z_top=18.00, thickness=5.10, edge_chamfer='1.0 x 45 deg on the top and bottom edges (outline at z 12.95, 13.9..17.0, 17.99 differs by 1.0)',
+                      source='Tensioner mesh sections z 12.95..18.05'),
+        as_drawn_post_centre_locus=dict(type='LineString', coordinates=KS[side]['slot']['screw_axis_locus_B'], length_mm=KS[side]['slot']['locus_length'],
+            play='slot width %.2f for an M6 shank: 0.05 mm each side' % KS[side]['slot']['width'],
+            length_free_for_a_post_mm=round(loc_free.length, 2), length_free_with_pose_margin_mm=round(loc_free_m.length, 2),
+            note='the axis of the existing knob slot; the knob of today is at its forward end'),
+        x_range=[round(locus.bounds[0], 2), round(locus.bounds[2], 2)], y_range=[round(locus.bounds[1], 2), round(locus.bounds[3], 2)],
+        today_post=knob, today_post_on_locus=bool(locus.distance(Point(knob)) < 0.02), today_post_distance_to_forward_end=KS[side]['knob_axis_to_forward_end_of_locus'],
+        slot=KS[side]['slot'],
+        knob_axis_to_ear_outline=dict(full_outline_z15=round(earfill.exterior.distance(Point(knob)), 2), flange_overhang_full_outline=round(7.5 - earfill.exterior.distance(Point(knob)), 2),
+            top_flat_z17p99=round(min(Polygon(g.exterior).exterior.distance(Point(knob)) for g in ten_top.geoms), 2),
+            flange_overhang_top_flat=round(7.5 - min(Polygon(g.exterior).exterior.distance(Point(knob)) for g in ten_top.geoms), 2)),
+        needs_new_tensioner=dict(rule='assumed: new M6 hole R 3.2 with a 3.0 mm wall to the ear outline (z 15 section), post R 8.0 clear at post height',
+            ear_outline=rnd(earfill), post_centre_region=rnd(reg_new), area_mm2=round(reg_new.area, 2),
+            x_range=[round(reg_new.bounds[0], 2), round(reg_new.bounds[2], 2)], y_range=[round(reg_new.bounds[1], 2), round(reg_new.bounds[3], 2)],
+            area_where_the_new_hole_breaks_into_the_existing_slot_mm2=round(reg_break.area, 2),
+            area_keeping_the_existing_slot_with_a_3mm_wall_mm2=round(reg_keep.area, 2),
+            area_with_the_whole_flange_on_the_ear_mm2=round(reg_full.area, 2)),
+        holes_within_5mm=holes_near(locus, 'A. Handles-1/Tensioner-1', 15.0))
 # 2. Handles top face (post sits on z 23.0, groove >= 25.0 with today's knob)
 hand = unary_union([section(world(n), 22.9).buffer(0) for n in ['A. Handles-1/HandleLeft-1', 'A. Handles-1/HandleRight-1', 'A. Handles-1/HandleMiddle-1']])
 above = unary_union([section(world(n), z).buffer(0) for n in parts('Load') if not KNOB.search(n) and not re.search('String|Limb', n) for z in np.arange(23.25, 29.3, 0.5)
@@ -46,8 +69,10 @@ C['Handles_top'] = dict(part='A. Handles-1/HandleLeft-1, HandleRight-1, HandleMi
 # 3. Body plates: bracket on the OutPlateV2 outer face, post outboard
 for side, sg in (('+Y', 1), ('-Y', -1)):
     strip = box(-265.67, 12.5, 14.0, 140) if sg > 0 else box(-265.67, -140, 14.0, -12.5)
-    lsw0 = unary_union([SW[c]['limb'] if sg > 0 else mirror(SW[c]['limb']) for c in ('cad', 'today')])
-    reg = post.intersection(strip).difference(lsw0)   # outboard of the plates, outside the limb sweep
+    lk = limb_keep(SW, ('cad', 'today'), sg).buffer(R_POST)               # limb pair footprint grown by the post radius: the whole flange is clear of the limbs in XY
+    lkm = limb_keep(SW, ('cad', 'today'), sg, M_POSE).buffer(R_POST)
+    reg = post.intersection(strip).difference(lk)
+    regm = post_m.intersection(strip).difference(lkm)
     plate = 'A. Slider-1/SliderBody_OutPlateV2-1' if sg > 0 else 'A. Slider-1/MirrorSliderBody_OutPlateV2-2'
     sxz = section(world(plate), 11.5 * sg, axis=1)
     holes = []
@@ -59,20 +84,27 @@ for side, sg in (('+Y', 1), ('-Y', -1)):
         material=dict(face_y=12.5 * sg, plate_thickness=2.0, plate_stack='OutPlateV2 2.0 (y 10.5..12.5) + IgliCoating 0.5 + slot + MidPlateV2 4.0 (y 3.5..7.5)',
                       z_top=23.0, rail_above_front_slot_z=[19.1, 23.0], rail_height=3.9, note='front slot z 14.9..19.1 from x -164.97 forward; rear of it the plate is solid z 8.1..23.0'),
         post_centre_region=rnd(reg), area_mm2=round(reg.area, 1),
+        region_rule='post centre R 8.0 clear at post height, outboard of the plate face, and the limb-pair footprint (sim sweep + CAD Load/Preload limbs) grown by R 8.0 subtracted: no part of the flange is over a limb in XY',
+        post_centre_region_with_pose_margin=rnd(regm), area_with_pose_margin_mm2=round(regm.area, 1),
         openings_in_face_above_z15=holes)
 # 4. Between the limbs of a pair (z 16.80..30.00): forward of the riser no carrier; the riser plates fill the gap at the root
 for side, sg in (('+Y', 1), ('-Y', -1)):
-    lsw = unary_union([SW[c]['limb'] if sg > 0 else mirror(SW[c]['limb']) for c in ('cad', 'today')])
-    reg = post.intersection(lsw)
+    strip = box(-265.67, 12.5, 14.0, 140) if sg > 0 else box(-265.67, -140, 14.0, -12.5)
+    lsw = limb_keep(SW, ('cad', 'today'), sg)
+    lk = lsw.buffer(R_POST); lkm = limb_keep(SW, ('cad', 'today'), sg, M_POSE).buffer(R_POST)
+    reg = post.intersection(strip).intersection(lk)                       # any part of the flange over a limb in XY: the post lives in the gap between the limbs
+    regm = post_m.intersection(strip).intersection(lkm)
     rp = 'A. Riser-1/RiserLeft-1' if sg > 0 else 'A. Riser-1/RiserRight-1'
     rs = section(world(rp), 23.0)
     C['Between_limbs_' + side] = dict(part='none forward of x -235.64 (needs a new bracket); ' + rp.split('/')[-1] + ' fills the gap at the root', as_drawn=False,
         material=dict(gap_z=[16.80, 30.00], gap=13.20, limb_inner_faces='25mm Limb-2/-4 top 16.80, 25mm Limb-1/-3 bottom 30.00 (Load and Preload)',
                       at_tip_between_ExtLimbClamps=[18.68, 27.88], riser=dict(z=[16.80, 30.06], thickness=13.26, x=[-343.49, -235.64])),
         post_centre_region=rnd(reg), area_mm2=round(reg.area, 1),
+        region_rule='post centre R 8.0 clear at post height and within R 8.0 of the limb-pair footprint in XY (some of the flange is over a limb)',
+        post_centre_region_with_pose_margin=rnd(regm), area_with_pose_margin_mm2=round(regm.area, 1),
         limb_sweep_footprint=rnd(lsw, 0.5),
         riser_outline=rnd(rs, 0.3), riser_holes=[dict(centre=[round(Polygon(h).centroid.x, 2), round(Polygon(h).centroid.y, 2)], size=[round(Polygon(h).bounds[2]-Polygon(h).bounds[0], 2), round(Polygon(h).bounds[3]-Polygon(h).bounds[1], 2)]) for g in (rs.geoms if hasattr(rs, 'geoms') else [rs]) for h in g.interiors if Polygon(h).area < 60])
 for k, v in C.items():
-    print(k, v.get('area_new_hole_mm2', v.get('area_mm2')), v.get('x_range'), v.get('y_range'), v.get('today_post_in_region'), str(v.get('holes_within_5mm', v.get('openings_in_face_above_z15', v.get('what_is_above', ''))))[:400])
-pickle.dump(dict(C=C, free=free, post=post), open('carriers.pkl', 'wb'))
+    print(k, v.get('area_mm2', v.get('needs_new_tensioner', {}).get('area_mm2')), v.get('area_with_pose_margin_mm2'), v.get('x_range'), v.get('y_range'), v.get('today_post_on_locus'), str(v.get('holes_within_5mm', v.get('openings_in_face_above_z15', v.get('what_is_above', ''))))[:400])
+pickle.dump(dict(C=C, free=free, post=post, post_margin=post_m), open('carriers.pkl', 'wb'))
 json.dump(C, open('carriers.json', 'w'), indent=1)
