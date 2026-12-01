@@ -1,6 +1,6 @@
 {
  "task": "VIS-07",
- "state": "needs_audit",
+ "state": "auditing",
  "audits": 2,
  "attempts": 0,
  "history": [
@@ -80,12 +80,19 @@
    "to": "needs_audit",
    "by": "VIS",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T13:25:13+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
   }
  ],
  "branch": "task/VIS-07",
- "by": "VIS",
- "time": "2026-12-01T13:08:06+01:00",
+ "by": "AUD-M",
+ "time": "2026-12-01T13:25:13+01:00",
  "note": "",
  "commit": "3388faee65c2ffb6ce59115078285ec5eba77f37",
- "auditor": "AUD-W2"
+ "auditor": "AUD-M"
 }
