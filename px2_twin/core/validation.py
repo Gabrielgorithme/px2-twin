@@ -101,6 +101,11 @@ CAD_INPUTS: dict[str, list[str]] = {
     "shot_energy": [
         "data/cad_exports/*{mass_properties.json}/**",
     ],
+    # shot_dynamics (BAL-03, merged 2026-12-01): sim.ASBUILT_SNAPSHOT, the NutV2 arc offset (found by
+    # test_cad_inputs_cover_the_cad_files_sims_name after the merge of main).
+    "shot_dynamics": [
+        "data/cad_snapshots/2026-12-01_asbuilt.json",
+    ],
 }
 
 Status = Literal["audited", "changed", "unaudited"]
