@@ -73,10 +73,12 @@ def solve_family(design: DesignSpec, cad: CadSnapshot, kink_y: float | None, len
     from px2_twin.sims.shot_energy.masses import load_mass_model, virtual_mass
 
     ky = float(cad.hook_pin_y_B) if kink_y is None else float(kink_y)
+    mm = load_mass_model(design, cad, overrides=mass_overrides)  # first: a bad item is refused before the solve
     if df_out is None:
-        df_out, _ = DRAW_SIM.solve_at_string_x(design, cad, [], kink_y=kink_y, length_kink_y=length_kink_y)
+        # kink always explicit: with kink_y None draw_force solves its over-travel on another holder (the nut), and
+        # points and over-travel would then be merged from two holders (Uc residual 1.5 J, found by the study)
+        df_out, _ = DRAW_SIM.solve_at_string_x(design, cad, [], kink_y=ky, length_kink_y=length_kink_y)
     od = merged_points(df_out)
-    mm = load_mass_model(design, cad, overrides=mass_overrides)
     post = design.limbs_strings.secondary_post_B
     vm = virtual_mass(od, mm, post, cad.limb.free_length_mm, ky)
     fam = build_family(od, vm, post, ky, cad.hook_pin_r_mm, source=source)

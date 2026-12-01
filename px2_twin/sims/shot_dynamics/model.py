@@ -640,9 +640,13 @@ def simulate(
         "damping_and_limb_loss_J": loss - 0.0,
         "rail_friction_free_J": fric_free,
         "recontact_loss_J": chatter,
+        # E_shot is the bow's energy above brace with the string at the family's tension (strain included). If the
+        # string is slack the instant the nut lets go (nock narrower than the nut), its strain energy at the latch
+        # leaves the model at t = 0 (it goes into string motion, not modelled); negative if the start is stretched.
+        "released_at_release_J": (fam.U_brace + e_shot_j) - e0,
     }
     # rail friction while in contact is inside `loss`; split it out for the table
-    e_shot = e0 - fam.U_brace
+    e_shot = float(e_shot_j)  # the input; e0 - U_brace differs from it by released_at_release_J
     recoil = {
         "crossbow_mass_g": crossbow_mass_g,
         "bolt_momentum_Ns": mb * v_exit,
