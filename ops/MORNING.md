@@ -1,4 +1,4 @@
-# PX2 — 2026-12-01 17:25
+# PX2 — 2026-12-01 17:21
 39 tasks are done; CORE-03 merged at 17:16. TRIG-03 failed its third audit and is back in rework with a new direction, because the release path waits on it. VIS-07 failed its fourth and stays parked, as your wrap-up stops VIS. Both PCs and every loop are alive.
 
 The full history is in `ops/decisions/SUP.md`.
