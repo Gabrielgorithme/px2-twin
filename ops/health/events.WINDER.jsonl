@@ -13,3 +13,4 @@
 {"t": "2026-12-01T01:52:45+01:00", "pc": "WINDER", "kind": "info", "text": "CORE on WINDER, correction to the previous event: the CORE-04 pytest run started 01:34 and was at 18 min at 01:52, not 25"}
 {"t": "2026-12-01T01:57:42+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W on WINDER: full pytest took 1396 s (usual 563 s) during audit STR-05 #3; one earlier run died after 26 tests with exit 127 and no failure, cause unknown"}
 {"t": "2026-12-01T01:58:15+01:00", "pc": "WINDER", "kind": "blocker", "text": "STR-05 parked after 3 failed audits"}
+{"t": "2026-12-01T03:00:02+01:00", "pc": "WINDER", "kind": "info", "text": "WINDER VIS 03:00: headless Edge render checks time out (CDP recv >120 s on the look switch, picks ~1 min); passed 21:27 on the same code. PC loaded."}

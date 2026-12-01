@@ -1,0 +1,35 @@
+{
+ "task": "CORE-08",
+ "state": "auditing",
+ "audits": 0,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-12-01T02:29:50+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T02:54:39+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T03:08:02+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  }
+ ],
+ "branch": "task/CORE-08",
+ "by": "AUD-W",
+ "time": "2026-12-01T03:08:02+01:00",
+ "note": "",
+ "commit": "fbad5bc19b561dce4d9bca490c28aa80882eb9c6",
+ "auditor": "AUD-W"
+}
