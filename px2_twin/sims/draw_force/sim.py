@@ -10,6 +10,7 @@ from scipy.optimize import fsolve
 
 from px2_twin.core.registry import SimModule
 from px2_twin.core.schema import CadSnapshot, CamGeometry, CheckResult, DesignSpec
+from px2_twin.sims.draw_force.root import RootModel, RootOption, TipGrip
 from px2_twin.sims.draw_force.schema import BraceState, DrawForceOutput, DrawPoint
 
 
@@ -232,8 +233,24 @@ class DrawForceSim(SimModule):
         cad: CadSnapshot,
         upstream: dict,
     ) -> tuple[DrawForceOutput, list[CheckResult]]:
-        out, checks, _ = self._solve(design, cad)
+        out, checks, _, _ = self._solve(design, cad)
         return out, checks
+
+    def run_with(
+        self,
+        design: DesignSpec,
+        cad: CadSnapshot,
+        root: RootOption | None = None,
+        tip: TipGrip | None = None,
+        probe_string_xs: list[float] | None = None,
+        kink_y: float | None = None,
+    ):
+        """STR-10: run with the two-support root and/or the CAD tip grip (options; None = the default model,
+        identical to run()). Returns (out, checks, probes, extras). extras is None without the root option;
+        with it, it holds for the brace, every point, every over-travel point and every probe the root
+        diagnostics (reactions, contact positions, root rotation, strain in the holder, lift-off under the
+        M3x6 head). See px2_twin/sims/draw_force/root.py."""
+        return self._solve(design, cad, probe_string_xs=probe_string_xs, kink_y=kink_y, root=root, tip=tip)
 
     def solve_at_string_x(
         self, design: DesignSpec, cad: CadSnapshot, string_xs: list[float], kink_y: float | None = None
@@ -249,11 +266,11 @@ class DrawForceSim(SimModule):
         Each probe is marched from the nearest solved point of the sweep. A probe that does not
         converge, or lies outside [over-travel end, brace], returns None.
         """
-        out, _, probes = self._solve(design, cad, probe_string_xs=list(string_xs), kink_y=kink_y)
+        out, _, probes, _ = self._solve(design, cad, probe_string_xs=list(string_xs), kink_y=kink_y)
         return out, probes
 
     def _solve(self, design: DesignSpec, cad: CadSnapshot, probe_string_xs: list[float] | None = None,
-               kink_y: float | None = None):
+               kink_y: float | None = None, root: RootOption | None = None, tip: TipGrip | None = None):
         warnings.filterwarnings("ignore")
         ls = design.limbs_strings
         sv = design.solver
@@ -276,6 +293,9 @@ class DrawForceSim(SimModule):
         th0 = math.radians(limb_cad.clamp_angle_deg)
         lfree = limb_cad.free_length_mm
         ax_off = np.array(limb_cad.axle_offset_local, dtype=float)
+        if tip is not None:  # STR-10: CAD tip grip
+            lfree = float(tip.free_length_mm)
+            ax_off = np.array(tip.axle_offset_local, dtype=float)
         pin_y = cad.hook_pin_y_B
         pin_r = cad.hook_pin_r_mm
         rk_n = max(20, int(sv.elastica_rk4_steps))
@@ -327,6 +347,63 @@ class DrawForceSim(SimModule):
                 return axle, float(m_res), (s_arr, xs, ys, ths, ms)
             return axle, float(m_res), None
 
+        root_m = None
+        if root is not None:  # STR-10: two-support root; the free elastica starts at s_junction
+            root_m = RootModel(root, ei, ls.limb_thickness_mm)
+            t0 = np.array([math.cos(th0), math.sin(th0)])
+            n0 = np.array([-math.sin(th0), math.cos(th0)])
+            s_j = float(root.s_junction)
+            lfree_r = lfree - s_j
+            if lfree_r <= 0.0:
+                raise ValueError("root option: s_junction beyond the free length")
+            rk_hr = lfree_r / rk_n
+
+            def shoot_limb(m0: float, f_vec: np.ndarray, record: bool = False):  # noqa: F811
+                fx_v = float(f_vec[0])
+                fy_v = float(f_vec[1])
+                rs = root_m.solve(float(m0), float(f_vec @ n0), float(-(f_vec @ t0)))
+                p0 = clamp + t0 * (s_j - rs["shorten"]) + n0 * float(rs["w"][-1])
+                x, y, th, m = float(p0[0]), float(p0[1]), th0 + math.atan(float(rs["th"][-1])), float(m0)
+                h = rk_hr
+                if record:
+                    xs = np.empty(rk_n + 1, dtype=float)
+                    ys = np.empty(rk_n + 1, dtype=float)
+                    ths = np.empty(rk_n + 1, dtype=float)
+                    ms = np.empty(rk_n + 1, dtype=float)
+                    xs[0], ys[0], ths[0], ms[0] = x, y, th, m
+                for idx in range(rk_n):
+                    c1, s1_ = math.cos(th), math.sin(th)
+                    k1x, k1y, k1t, k1m = c1, s1_, m * inv_ei, -(c1 * fy_v - s1_ * fx_v)
+                    th2, m2 = th + 0.5 * h * k1t, m + 0.5 * h * k1m
+                    c2, s2_ = math.cos(th2), math.sin(th2)
+                    k2x, k2y, k2t, k2m = c2, s2_, m2 * inv_ei, -(c2 * fy_v - s2_ * fx_v)
+                    th3, m3 = th + 0.5 * h * k2t, m + 0.5 * h * k2m
+                    c3, s3_ = math.cos(th3), math.sin(th3)
+                    k3x, k3y, k3t, k3m = c3, s3_, m3 * inv_ei, -(c3 * fy_v - s3_ * fx_v)
+                    th4, m4 = th + h * k3t, m + h * k3m
+                    c4, s4_ = math.cos(th4), math.sin(th4)
+                    k4x, k4y, k4t, k4m = c4, s4_, m4 * inv_ei, -(c4 * fy_v - s4_ * fx_v)
+                    x += (h / 6.0) * (k1x + 2.0 * k2x + 2.0 * k3x + k4x)
+                    y += (h / 6.0) * (k1y + 2.0 * k2y + 2.0 * k3y + k4y)
+                    th += (h / 6.0) * (k1t + 2.0 * k2t + 2.0 * k3t + k4t)
+                    m += (h / 6.0) * (k1m + 2.0 * k2m + 2.0 * k3m + k4m)
+                    if record:
+                        xs[idx + 1] = x
+                        ys[idx + 1] = y
+                        ths[idx + 1] = th
+                        ms[idx + 1] = m
+                c_end, s_end = math.cos(th), math.sin(th)
+                t_vec = np.array([c_end, s_end])
+                n_vec = np.array([-s_end, c_end])
+                tip_xy = np.array([x, y])
+                axle = tip_xy + ax_off[0] * t_vec + ax_off[1] * n_vec
+                r = axle - tip_xy
+                m_res = m - (r[0] * fy_v - r[1] * fx_v)
+                if record:
+                    s_arr = s_j + np.linspace(0.0, lfree_r, rk_n + 1)
+                    return axle, float(m_res), (s_arr, xs, ys, ths, ms, rs)
+                return axle, float(m_res), None
+
         load_axle = np.array(cad.load_pose.axle_B, dtype=float)
         load_phi = cad.load_pose.phi_deg
         load_pin_x = cad.load_pose.pin_x_B if cad.load_pose.pin_x_B is not None else -182.143
@@ -363,7 +440,7 @@ class DrawForceSim(SimModule):
             m0, fx, fy, phi, tp = x_vec
             f_vec = np.array([fx, fy], dtype=float)
             axle, _, traj = shoot_limb(m0, f_vec, record=True)
-            s_arr, xs_arr, ys_arr, ths_arr, m_arr = traj
+            s_arr, xs_arr, ys_arr, ths_arr, m_arr = traj[:5]
             pr = _primary_wrap(p1, s1, tau1, ky, pin_r, axle, phi, pin_x)
             sc = _secondary_wrap(p2, s2, tau2, post, axle, phi)
             dp = _lever_arm(axle, pr["t"], pr["u"])
@@ -380,7 +457,18 @@ class DrawForceSim(SimModule):
             strain_total_pct = float(eps_tot.max() * 100.0)
             idx_samp = np.unique(np.round(np.linspace(0, len(s_arr) - 1, 31)).astype(int))
             limb_xy = [[round(float(xs_arr[k]), 2), round(float(ys_arr[k]), 2)] for k in idx_samp]
+            root_diag = None
+            if root_m is not None:
+                root_diag = _root_diag(root_m, traj[5], s_arr, m_arr, ei, ea, e_mpa, ls.limb_thickness_mm, nl,
+                                       clamp, th0)
+                u_j += root_diag["U_root_J"]
+                if root_diag["strain_root_pct"] > strain_pct:
+                    strain_pct = root_diag["strain_root_pct"]
+                    sig = strain_pct / 100.0 * e_mpa
+                strain_total_pct = max(strain_total_pct, root_diag["strain_total_root_pct"])
+                limb_xy = root_diag.pop("limb_xy_root") + limb_xy
             return dict(
+                root=root_diag,
                 axle=axle,
                 phi=float(phi),
                 tp=float(tp),
@@ -436,8 +524,16 @@ class DrawForceSim(SimModule):
                 s_cur = s_tgt
             return x_state
 
+        extras_by_id: dict[int, dict] = {}
+
         def make_point(st: dict, pin_x: float, brace_x: float) -> DrawPoint:
             string_x = pin_x - pin_r
+            pt = _make_point(st, pin_x, string_x, brace_x)
+            if st.get("root") is not None:
+                extras_by_id[id(pt)] = st["root"]
+            return pt
+
+        def _make_point(st: dict, pin_x: float, string_x: float, brace_x: float) -> DrawPoint:
             return DrawPoint(
                 pin_x_B=float(pin_x),
                 string_x_B=float(string_x),
@@ -777,7 +873,90 @@ class DrawForceSim(SimModule):
                 validation_level="simulated",
             ),
         ]
-        return out, checks, probes
+        extras = None
+        if root_m is not None:
+            extras = dict(
+                brace=b_st["root"],
+                points=[extras_by_id.get(id(p)) for p in pts_sorted],
+                overtravel=[extras_by_id.get(id(p)) for p in ov_pts],
+                probes=[None if p is None else extras_by_id.get(id(p)) for p in probes],
+                n_root_elements=root_m.ne,
+                s_junction=float(root.s_junction),
+            )
+        return out, checks, probes, extras
+
+
+def _root_diag(root_m: RootModel, rs: dict, s_arr, m_arr, ei: float, ea: float, e_mpa: float, t: float, nl: int,
+               clamp: np.ndarray, th0: float) -> dict:
+    """STR-10: diagnostics of the root segment for one solved state. 'per limb' values are for one of the
+    nl limbs of a cam; strains are E-free (geometry only) when the cushion is off."""
+    g = root_m.opt.geometry
+    s_nodes = root_m.s
+    am = np.abs(rs["m_stat"])  # |M| by statics at the nodes and at every contact force, both limbs
+    s_e = rs["s_eval"]
+    k = int(np.argmax(am))
+    m_root_max = float(am[k])
+    s_root_max = float(s_e[k])
+    p_comp = float(rs["p_comp"])
+    strain_root = m_root_max * (t / 2.0) / ei * 100.0
+    strain_total_root = (m_root_max * (t / 2.0) / ei + abs(p_comp) / ea) * 100.0
+    cr = rs["crown"]
+    s_c = cr["s"] if cr["R"] > 0 else float("nan")
+    inside = s_e <= (s_c if np.isfinite(s_c) else g.crown_apex_s)
+    m_hold = float(am[inside].max()) if inside.any() else 0.0
+    th = rs["th"]
+    w = rs["w"]
+    rot_c = math.degrees(math.atan(float(np.interp(s_c, s_nodes, th)))) if np.isfinite(s_c) else float("nan")
+    lo, hi = g.crown_face_s()
+    on_blend = bool(np.isfinite(s_c) and (cr["s_max"] > hi or cr["s_min"] < lo))
+    zs = np.linspace(g.screw_head_s[0], g.screw_head_s[1], 23)
+    plus_face = np.interp(zs, s_nodes, w) + t / 2.0
+    am_f = np.abs(np.asarray(m_arr))
+    kf = int(np.argmax(am_f))
+    peak_free = float(am_f[kf]) * (t / 2.0) / ei * 100.0
+    if peak_free >= strain_root:
+        s_peak, where = float(s_arr[kf]), "free span"
+    else:
+        s_peak, where = s_root_max, "root segment"
+    t0 = np.array([math.cos(th0), math.sin(th0)])
+    n0 = np.array([-math.sin(th0), math.cos(th0)])
+    limb_xy_root = []
+    for sq in (0.0, 5.0, 10.0, 15.0, 20.0):
+        if sq >= s_nodes[-1]:
+            continue
+        p = clamp + t0 * sq + n0 * float(np.interp(sq, s_nodes, w))
+        limb_xy_root.append([round(float(p[0]), 2), round(float(p[1]), 2)])
+    per = 1.0 / nl
+    return dict(
+        U_root_J=float(rs["energy"]) * 2.0 / 1000.0,
+        strain_root_pct=strain_root,
+        strain_total_root_pct=strain_total_root,
+        strain_holder_pct=m_hold * (t / 2.0) / ei * 100.0,
+        s_root_moment_max=s_root_max,
+        moment_root_max_Nmm_per_limb=m_root_max * per,
+        strain_free_max_pct=peak_free,
+        s_free_max=float(s_arr[kf]),
+        peak_strain_s=s_peak,
+        peak_strain_where=where,
+        rear_R_N_per_limb=rs["rear"]["R"] * per,
+        rear_s=rs["rear"]["s"],
+        rear_s_range=(rs["rear"]["s_min"], rs["rear"]["s_max"]),
+        crown_R_N_per_limb=cr["R"] * per,
+        crown_s=s_c,
+        crown_s_range=(cr["s_min"], cr["s_max"]),
+        crown_on_blend=on_blend,
+        cushion_R_N_per_limb=rs["cushion"]["R"] * per,
+        screw_R_N_per_limb=rs["screw"]["R"] * per,
+        root_rotation_deg=rot_c,
+        junction_rotation_deg=math.degrees(math.atan(float(th[-1]))),
+        junction_w_mm=float(w[-1]),
+        w_at_s0_mm=float(np.interp(0.0, s_nodes, w)),
+        shorten_mm=float(rs["shorten"]),
+        axial_comp_N_per_limb=p_comp * per,
+        lift_off_screw_zone_mm=float(plus_face.max() - t / 2.0),
+        gap_to_screw_head_mm=float(g.screw_head_n - plus_face.max()),
+        limb_xy_root=limb_xy_root,
+    )
 
 
 SIM = DrawForceSim()
