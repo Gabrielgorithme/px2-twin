@@ -6,6 +6,7 @@ BAL-05 (bolt on the rail) extends this package; the design data is bolts_v1.json
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -97,6 +98,15 @@ class BoltSim(SimModule):
     design_sections = ("limbs_strings", "solver", "latch")
     OutputModel = BoltOutput
     design_file = DESIGN_FILE  # the bolt designs (data): a test or a what-if may point this at another file
+
+    def design_cache_slice(self, design_dict: dict[str, Any]) -> Any:
+        """The DesignSpec sections, plus the bolt data file and the CAD export it reads: editing bolts_v1.json
+        (Gabriel's override) must not return a cached result."""
+        sl = {sec: design_dict[sec] for sec in self.design_sections}
+        sl["_bolts_file_sha256"] = hashlib.sha256(Path(self.design_file).read_bytes()).hexdigest()
+        exp = latest_cad_export()
+        sl["_cad_export"] = exp.name if exp is not None else None
+        return sl
 
     def run(self, design: DesignSpec, cad: CadSnapshot, upstream: dict) -> tuple[BoltOutput, list[CheckResult]]:
         doc = load_designs(self.design_file)

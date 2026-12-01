@@ -162,3 +162,11 @@ def test_checks_can_fail(frozen, tmp_path):
     # a 2 mm tang: the shaft end meets the string
     _, ch = _variant(tmp_path, length_mm=2.0).run(design, cad, _up(out))
     assert {c.id: c.status for c in ch}["bolt_string_clears_shaft"] == "FAIL"
+
+
+def test_editing_the_bolt_file_changes_the_cache_key(tmp_path):
+    design = load_preset("frozen_2026_11_29").model_dump()
+    k0 = SIM.design_cache_slice(design)
+    s = _variant(tmp_path, length_mm=13.0)
+    assert s.design_cache_slice(design) != k0
+    assert SIM.design_cache_slice(design) == k0
