@@ -16,6 +16,19 @@ Rework 1 (audit STR-14.1):
   layer, the grooved arc and the cable's free span over the whole draw, and placed on the cam body.
 - SUP 14:55 (a) and (c): the rear-stop strain is stated beside the full-draw strain; the limb stack widening of
   each row is given against Gabriel's ~4.5 mm.
+
+Rework 2 (audit STR-14.2):
+- F1: the cable anchor is placed against the real LeftCam (export mesh 2026-11-30_v1, CAD-11's feature read).
+  Today's Cut-Revolve2 boss (R8, full-circle groove, cable layer, centre H1 (-8.1149, 21.3320), hanging from the
+  primary lobe, open on the cable face) is kept unchanged and becomes the cable's anchor: the lead runs from the
+  circle's fixed point along the tangent through H1, and the cord's end eye goes over the boss as on today's part
+  (``cable_anchor_on_boss``). Its Ø6.97 hole stays. Cut-Revolve1 (R6.45 boss in the primary layer, centre H2
+  (16.351, -7.859)) stands on today's cable lobe; every concentric cable circle's free span crosses H2, so that
+  support cannot stay; the geometry assumes the H2 boss and hole go with the lobe (purpose asked of CAD). A (R17)
+  and C (R13) clash with the kept H1 boss (gap -2.18 / 1.82 mm, under the 2.1 mm a Ø2 end mill needs) and are kept
+  as rejected rows. The variants are D (R11) and E (R12). The rework-1 anchor (``cable_anchor``, a new R8 hub) is
+  kept for the record only.
+- F2: a 30 mm row is labelled OUTSIDE the ~4.5 mm allowance (+5.0, 0.5 over), like every other row past it.
 """
 
 from __future__ import annotations
@@ -42,12 +55,14 @@ CASES = {
     "A": dict(spec=dict(kind="variant", s_p=1.0, h_s=17.0, h_e=17.0, lead_from=LEAD), dLs=0.0),
     "C": dict(spec=dict(kind="variant", s_p=1.0, h_s=13.0, h_e=13.0, lead_from=LEAD), dLs=0.0),
     "D": dict(spec=dict(kind="variant", s_p=1.0, h_s=11.0, h_e=11.0, lead_from=LEAD), dLs=0.0),
+    "E": dict(spec=dict(kind="variant", s_p=1.0, h_s=12.0, h_e=12.0, lead_from=LEAD), dLs=0.0),  # rework 2
     # first submission's B, rejected on the catch (audit STR-14.1 F1); kept as a record
     "B_rejected": dict(spec=dict(kind="variant", s_p=1.3, h_s=13.0, h_e=13.0), dLs=0.0),
 }
-PROPOSED = ("A", "C", "D")
+PROPOSED = ("D", "E")  # rework 2: A and C clash with today's H1 boss (audit STR-14.2 F1); rows kept, rejected
+GEOMETRY_CASES = ("A", "C", "D", "E")  # anchor checks for all four, so the rejection is shown in numbers
 # the one-track family at 30 mm, to show the trend and where it ends (bore wall, rotation)
-FAMILY_H = (9.5, 10.5, 12.0, 15.0)
+FAMILY_H = (9.5, 10.5, 15.0)  # R11 = D, R12 = E, R13 = C, R17 = A
 WIDTHS = ((25.0, "stadium"), (30.0, "stadium"))
 ANCHOR_HUB_R = 8.0  # today's cable anchor hub (R8, full-circle groove), CAD
 ANCHOR_LEAD_MIN = 10.0  # room on the lead for the eye's throat (assumed)
@@ -58,6 +73,16 @@ GROOVE_PAST_REAR_STOP = 6.0
 FREE_SPAN_CLEAR_MIN = 1.0  # cord-to-cord clearance between the free cable and the hub's eye (assumed)
 MESH = cv.REPO / "data" / "cad_exports" / "2026-11-30_v1" / "meshes" / "LeftCam__Default.stl"
 MESH_Z_B = 23.278953  # transforms.json, LeftCam Load: z_B = z_part + T_z
+# Rework 2 (audit STR-14.2 F1). LeftCam features (CAD-11 json other_grooves, unaudited; holes and boss pieces read
+# here on the export mesh, sections at z_part -4.0 .. +4.0, scratch script in the report):
+# - H1: Cut-Revolve2, full-circle groove round an R8 boss, cable layer (groove bottom R6.5). At the cable layer it is a
+#   separate piece from the cable lobe; it joins the primary lobe at z_part 0. Ø6.97 hole through the whole part.
+# - H2: Cut-Revolve1, full-circle groove round an R6.45 boss, primary layer (bottom R4.95). At the primary layer it is
+#   a separate piece; it stands on today's cable lobe. Ø6.97 hole through the whole part.
+H1_BOSS = dict(centre=(-8.1149, 21.3320), r=8.0, groove_bottom_r=6.5, hole_r=3.487)
+H2_BOSS = dict(centre=(16.351, -7.859), r=6.45, groove_bottom_r=4.95, hole_r=3.487)
+SLOT_MIN_MM = 2.1  # AUDIT_STANDARD E: Ø2 mm smallest end mill, inside corners >= R1.05, so an air gap >= 2.1 mm
+EYE_LEG_CLEAR_MM = 1.0  # cord-surface clearance of the eye's legs to the disc's ungrooved rim (assumed)
 STOW_CSV = Path(r"C:\Users\gabri\OneDrive\PX2\Handoff_2026-11-29\data\stow_path_frozen_design.csv")
 
 
@@ -105,10 +130,10 @@ def stack_label(width: float) -> dict:
         lab = "no widening"
     elif grow <= cv.STACK_ALLOWANCE_MM + 1e-9:
         lab = "within Gabriel's ~4.5 mm"
-    elif width <= 30.0 + 1e-9:
-        lab = f"+{grow:.1f} mm per limb, {grow - cv.STACK_ALLOWANCE_MM:.1f} mm over the ~4.5 mm quoted; 30 mm asked by name"
-    else:
+    else:  # rework 2 (audit STR-14.2 F2): 30 mm included, SUP 14:55 (c)
         lab = f"OUTSIDE his allowance: +{grow:.1f} mm per limb against ~4.5 ({grow - cv.STACK_ALLOWANCE_MM:.1f} mm over)"
+        if width <= 30.0 + 1e-9:
+            lab += "; 30 mm asked for by name"
     return dict(widening_per_limb_mm=grow, label=lab)
 
 
@@ -223,20 +248,122 @@ def cable_anchor(R: float, a_fix: float, a_end: float, states, bore_measured: fl
     )
 
 
+def _seg_dist(p, q, c) -> float:
+    """Distance from point c to the segment p-q."""
+    p, q, c = (np.asarray(v, float) for v in (p, q, c))
+    d = q - p
+    t = float(np.clip((c - p) @ d / (d @ d), 0.0, 1.0))
+    return float(np.hypot(*(p + t * d - c)))
+
+
+def cable_anchor_on_boss(R: float, a_lead: float, s_lo: float, s_hi: float, s_end_max: float, states,
+                         bore_measured: float | None = None) -> dict:
+    """Rework 2 (audit STR-14.2 F1): the cable circle R (about the axle, groove CCW from its fixed point) anchored on
+    today's Cut-Revolve2 boss at H1, unchanged.
+
+    The cord's end eye goes over the boss (full-circle groove, open on the cable face: fitted axially, as on today's
+    part). Under tension the eye is symmetric about the standing part, so the standing part points at the boss
+    centre: the lead is the tangent to the circle that passes through H1, with H1 behind the fixed point. That sets
+    the fixed point (a_fix). The eye's legs leave the boss's pitch circle (R8) tangentially and meet at the throat on
+    the lead; the throat may sit no further from H1 than the distance at which the leg nearer the axle keeps
+    EYE_LEG_CLEAR_MM to the disc's ungrooved rim. `a_lead` and s (arc length from a_lead) are the solver polyline's.
+
+    Checks, each against the real part: the boss-to-disc air gap (>= SLOT_MIN_MM, Ø2 end mill), the cable wrapped on
+    the circle at brace (>= 3 mm, the track rule of `valid`), the free cable against the boss and the eye over every
+    solved state, the walls from the bore, and where the free cable passes H2 (Cut-Revolve1's boss stands on today's
+    cable lobe there)."""
+    h1 = np.array(H1_BOSS["centre"], float)
+    h2 = np.array(H2_BOSS["centre"], float)
+    rb, bore, cord = H1_BOSS["r"], cv.CABLE_LAYER_BORE_R, cv.CORD_R
+    d1 = float(np.hypot(*h1))
+    th1 = math.degrees(math.atan2(h1[1], h1[0]))
+    a_fix = th1 + math.degrees(math.acos(R / d1))  # tangent at a_fix passes through H1; H1 lies behind (CW side)
+    a_lo = a_lead + math.degrees(s_lo / R)
+    while a_fix > a_lo:
+        a_fix -= 360.0
+    while a_fix + 360.0 < a_lo:
+        a_fix += 360.0
+    s_fix = math.radians(a_fix - a_lead) * R
+    s_end = min(s_end_max, s_hi + GROOVE_PAST_REAR_STOP)
+    a_end = a_lead + math.degrees(s_end / R)
+    n = np.array([math.cos(math.radians(a_fix)), math.sin(math.radians(a_fix))])
+    back = np.array([math.sin(math.radians(a_fix)), -math.cos(math.radians(a_fix))])  # CW tangent, toward H1
+    p_fix = R * n
+    L = float((h1 - p_fix) @ back)
+    dv = h1 - p_fix
+    off_line = float(abs(back[0] * dv[1] - back[1] * dv[0]))
+    u = -back  # from H1 toward the fixed point
+    # eye: throat at q from H1 on the lead; legs tangent to the R8 pitch circle
+    q_ok, legs_at_q = None, None
+    for q in np.arange(rb + cord + 0.5, L + 1e-9, 0.05):
+        ang = math.acos(rb / q)
+        gaps = []
+        for sg in (1.0, -1.0):
+            c, s_ = math.cos(sg * ang), math.sin(sg * ang)
+            v = np.array([c * u[0] - s_ * u[1], s_ * u[0] + c * u[1]])
+            gaps.append(_seg_dist(h1 + rb * v, h1 + q * u, np.zeros(2)) - R - cord)
+        if min(gaps) >= EYE_LEG_CLEAR_MM:
+            q_ok, legs_at_q = float(q), float(min(gaps))
+    span_h1 = min(_ray_dist(p, uu, h1) for p, uu in states)
+    span_h2 = min(_ray_dist(p, uu, h2) for p, uu in states)
+    gap_disc = d1 - rb - R
+    groove_wall = R - cv.GROOVE_DEPTH - bore
+    wrap_brace = s_lo - s_fix
+    checks = dict(
+        bore_R_assumed=bore,
+        wall_bore_to_track_groove_mm=round(groove_wall, 3),
+        bore_R_measured_mesh=None if bore_measured is None else round(bore_measured, 3),
+        wall_on_measured_bore_mm=None if bore_measured is None else round(R - cv.GROOVE_DEPTH - bore_measured, 3),
+        boss_to_disc_air_gap_mm=round(gap_disc, 3),
+        boss_to_disc_gap_min_mm=SLOT_MIN_MM,
+        cable_wrapped_at_brace_mm=round(wrap_brace, 3),
+        lead_fixed_point_to_boss_centre_mm=round(L, 3),
+        lead_line_miss_of_boss_centre_mm=round(off_line, 6),
+        eye_throat_max_from_boss_centre_mm=None if q_ok is None else round(q_ok, 2),
+        eye_throat_min_from_fixed_point_mm=None if q_ok is None else round(L - q_ok, 2),
+        eye_leg_gap_to_disc_at_that_throat_mm=None if legs_at_q is None else round(legs_at_q, 3),
+        eye_legs_included_angle_at_that_throat_deg=None if q_ok is None else round(2 * math.degrees(math.asin(rb / q_ok)), 1),
+        free_cable_to_boss_outline_gap_mm=round(span_h1 - rb - cord, 3),
+        free_cable_to_eye_gap_mm=round(span_h1 - rb - 2 * cord, 3),
+        free_cable_centreline_to_H2_centre_min_mm=round(span_h2, 3),
+        H2_support_must_go=bool(span_h2 < H2_BOSS["r"] + cord + FREE_SPAN_CLEAR_MIN),
+        hole_H1_to_boss_groove_bottom_wall_mm=round(H1_BOSS["groove_bottom_r"] - H1_BOSS["hole_r"], 3),
+        outer_radius_of_cable_layer_from_axle_mm=round(max(R, d1 + rb), 3),
+    )
+    checks["ok"] = bool(gap_disc >= SLOT_MIN_MM - 1e-9 and wrap_brace >= 3.0 and groove_wall >= cv.ANCHOR_WALL_MIN_MM - 1e-9
+                        and q_ok is not None and span_h1 - rb - 2 * cord >= FREE_SPAN_CLEAR_MIN)
+    reasons = []
+    if gap_disc < SLOT_MIN_MM - 1e-9:
+        reasons.append(f"disc R{R:g} is {gap_disc:.2f} mm from today's H1 boss (needs >= {SLOT_MIN_MM}: Ø2 end mill)")
+    if wrap_brace < 3.0:
+        reasons.append(f"only {wrap_brace:.2f} mm wrapped at brace")
+    if q_ok is None:
+        reasons.append("no eye throat position keeps the legs off the disc")
+    checks["reject"] = "; ".join(reasons)
+    return dict(
+        a_fix=a_fix, a_end=a_end, s_fix=s_fix, s_end=s_end,
+        lead=dict(type="line", p0=[round(v, 4) for v in p_fix], p1=[round(v, 4) for v in h1], length=round(L, 3),
+                  note="free cord, tangent to the circle at the fixed point, aimed at the boss centre H1; the eye's "
+                       "throat sits on it, no further than eye_throat_max_from_boss_centre_mm from H1"),
+        hub=dict(type="circle", centre=[round(v, 4) for v in h1], r=rb, centre_from_axle_mm=round(d1, 3),
+                 feature="today's Cut-Revolve2 boss, unchanged: R8 outline, full-circle groove 3.0 x 1.5 (bottom R6.5), "
+                         "cable layer, joined to the primary lobe at z_part 0, open on the cable face; Ø6.97 hole kept",
+                 eye="the cord's end eye is slipped over the boss from the cable face, as on today's part"),
+        checks=checks,
+    )
+
+
 def geometry(name: str, case: dict, r: dict, bore_measured: float | None = None) -> dict:
-    """Machinable 2D geometry in the cam frame: primary unchanged, cable circle trimmed to fixed point and groove
-    end, lead and anchor hub."""
+    """Machinable 2D geometry in the cam frame: primary unchanged, cable circle from its fixed point to its groove end,
+    the lead and today's H1 boss as the anchor (rework 2)."""
     spec = case["spec"]
     R = spec["h_s"]
     pts, s_cum, _ = cv._chain_to_polyline(cv.spec_cable(spec))
     s_lo, s_hi = r["cab_s"]
-    s_fix = s_lo - WRAP_AT_BRACE
-    s_end = min(float(s_cum[-1]), s_hi + GROOVE_PAST_REAR_STOP)
     a_lead = spec["lead_from"]
-    a_fix = a_lead + math.degrees(s_fix / R)
-    a_end = a_lead + math.degrees(s_end / R)
     states = [(np.array(p, float), np.array(u, float)) for p, u in r["cable_states"]]
-    anc = cable_anchor(R, a_fix, a_end, states, bore_measured)
+    anc = cable_anchor_on_boss(R, a_lead, s_lo, s_hi, float(s_cum[-1]), states, bore_measured)
+    a_fix, a_end, s_fix, s_end = anc["a_fix"], anc["a_end"], anc["s_fix"], anc["s_end"]
 
     def at(a):
         return [round(R * math.cos(math.radians(a)), 4), round(R * math.sin(math.radians(a)), 4)]
@@ -272,8 +399,20 @@ def geometry(name: str, case: dict, r: dict, bore_measured: float | None = None)
             groove_past_last_leaving_point_mm=round(s_end - s_hi, 2),
             normal_deg_range=[round(v, 2) for v in r["cab_normal_deg"]],
             lead=anc["lead"], anchor_hub=anc["hub"], checks=anc["checks"],
-            replaces="today's cable layer: R28 track, R5 corner, the R8 anchor hub at (12.835, -11.415) and its "
-                     "full-circle groove; outside the circle and the hub the cable layer is cut back",
+            cable_layer=("the disc of the circle (outline = pitch R, groove 3.0 x 1.5 from the fixed point to the groove "
+                         "end, ungrooved rim elsewhere) and today's H1 boss (Cut-Revolve2), unchanged. Everything else "
+                         "on the cable layer goes: the R28 track and R5 corner, the R8 corner about (12.8355, -11.4146) "
+                         "and the dead end past today's fixed point (line, R10, the R7.5 axle-hub groove to its open end "
+                         "(-3.1519, 6.8056)), the lobe with its two pockets, and the lobe's material under H2"),
+            keeps=dict(
+                H1=("Cut-Revolve2 boss and its Ø6.97 hole at (-8.1149, 21.3320), unchanged; it hangs from the primary "
+                    "lobe, which is unchanged, and becomes the cable's anchor"),
+                H2=("Cut-Revolve1 boss (R6.45, primary layer) and its Ø6.97 hole at (16.351, -7.859): ASSUMED REMOVED. It "
+                    "stands on today's cable lobe, and the free cable of this circle passes "
+                    f"{anc['checks']['free_cable_centreline_to_H2_centre_min_mm']:.2f} mm from its centre, so that "
+                    "support cannot stay. Its purpose is not in the export or CAD-11's read (request to CAD); if it is "
+                    "needed, it must move to where the free cable does not sweep"),
+            ),
             pitch_length_post_to_fixed_point_mm=round(r["Ls"] - s_fix, 3),
             pitch_length_post_to_hub_mm=round(r["Ls"] - s_fix + lead_len, 3),
         ),
@@ -342,18 +481,23 @@ def run(procs: int):
             r["stack"] = stack_label(r["width"])
         # the draw curve [draw mm, hook N, Tp, Ts, phi, strain %] at E 35 stays in the row
         cs = r.pop("cable_states", None)
-        if r.get("case") in PROPOSED and r.get("width") == 30.0 and r.get("ok"):
+        if r.get("case") in GEOMETRY_CASES and r.get("width") == 30.0 and r.get("ok"):
             r["_states"] = cs
         res["rows"].append(r)
     for r in res["rows"]:
-        if r.get("ok") and r.get("width") == 30.0 and r["case"] in ("today", *PROPOSED, "B_rejected"):
+        if r.get("ok") and r.get("width") == 30.0 and r["case"] in ("today", *GEOMETRY_CASES, "B_rejected"):
             res["widened"][r["case"]] = widened(r)
-        if r.get("ok") and r.get("width") == 30.0 and r["case"] in PROPOSED:
+        if r.get("ok") and r.get("width") == 30.0 and r["case"] in GEOMETRY_CASES:
             r["cable_states"] = r.pop("_states")
             res["geometry"][r["case"]] = geometry(r["case"], CASES[r["case"]], r, bore_meas)
             r.pop("cable_states")
     res["catch_plate_sweep"] = plate_sweep({r["case"]: r["brace_x"] for r in res["rows"]
                                             if r.get("ok") and r.get("width") == 30.0 and "brace_x" in r})
+    for r in res["rows"]:  # rework 2: the anchor against the real part (positions, so every width alike)
+        g = res["geometry"].get(r.get("case"))
+        if g is not None:
+            r["anchor_ok"], r["anchor_reject"] = g["cable"]["checks"]["ok"], g["cable"]["checks"]["reject"]
+    res["proposed"] = list(PROPOSED)
     (cv.OUT_DIR / "cam_proposal_metrics.json").write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
     figure(res)
     print(f"report: {len(rows)} rows, {time.time() - t:.0f} s")
@@ -375,7 +519,7 @@ def run(procs: int):
 # adjacent-pair CVD and normal-vision gates in light mode). Text stays in text inks; slots 2-4 sit under 3:1 on
 # white, so every line also carries a direct label and the doc has the tables.
 FIG_SERIES = (("D", 30.0, "D, cable R11, 30 mm, 0.77 %", "#257de0", 0),
-              ("A", 30.0, "A, cable R17, 30 mm, 0.77 %", "#f47230", 0),
+              ("E", 30.0, "E, cable R12, 30 mm, 0.77 %", "#f47230", 0),
               ("today", 30.0, "today's cam, 30 mm, 0.77 % (slack at brace)", "#00b894", -9),
               ("today_build_1pct", 20.0, "today's build, 20 mm, 1.0 % (reference)", "#f2a600", 9))
 

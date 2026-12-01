@@ -145,3 +145,55 @@ def test_cable_anchor_is_tangent_and_clear_of_the_bore():
     assert np.sign((c - p0) @ nrm) == np.sign((np.zeros(2) - p0) @ nrm)
     assert anc["checks"]["wall_bore_to_hub_eye_mm"] >= cv.ANCHOR_WALL_MIN_MM
     assert anc["lead"]["length"] >= cr.ANCHOR_LEAD_MIN
+
+
+def _fan(R, a0, a1, n=60):
+    """Leaving states of a concentric cable circle: point on the circle, direction tangent CCW (cam frame)."""
+    out = []
+    for a in np.linspace(a0, a1, n):
+        r = math.radians(a)
+        out.append((np.array([R * math.cos(r), R * math.sin(r)]), np.array([-math.sin(r), math.cos(r)])))
+    return out
+
+
+def test_anchor_on_boss_aims_the_lead_at_todays_h1_boss():
+    """Rework 2 (audit STR-14.2 F1): the lead is tangent to the circle at the fixed point and passes through the
+    centre of today's Cut-Revolve2 boss (H1); the boss clears the disc for a Ø2 end mill; the free cable crosses H2."""
+    from px2_twin.sims.string_opt import cam_report as cr
+
+    R, a_lead = 11.0, -240.0
+    s_lo, s_hi = 18.2474, 37.1707  # D's leaving range on the solver polyline (cam_proposal_metrics.json)
+    a0, a1 = a_lead + math.degrees(s_lo / R), a_lead + math.degrees(s_hi / R)
+    anc = cr.cable_anchor_on_boss(R, a_lead, s_lo, s_hi, 1e3, _fan(R, a0, a1))
+    p0, h1 = np.array(anc["lead"]["p0"]), np.array(cr.H1_BOSS["centre"])
+    u = (h1 - p0) / np.linalg.norm(h1 - p0)
+    assert np.linalg.norm(p0) == pytest.approx(R, abs=1e-3) and abs(p0 @ u) < 1e-3  # tangent at the fixed point
+    assert anc["lead"]["p1"] == pytest.approx(list(cr.H1_BOSS["centre"]), abs=1e-4)
+    assert anc["checks"]["lead_line_miss_of_boss_centre_mm"] < 1e-6
+    assert anc["a_fix"] < a0  # the fixed point is behind the first leaving point
+    c = anc["checks"]
+    assert c["boss_to_disc_air_gap_mm"] == pytest.approx(np.hypot(*h1) - 8.0 - R, abs=1e-3)
+    assert c["ok"] and c["cable_wrapped_at_brace_mm"] >= 3.0
+    assert c["free_cable_centreline_to_H2_centre_min_mm"] < 1.0 and c["H2_support_must_go"]
+
+
+@pytest.mark.parametrize("R", [13.0, 17.0])
+def test_anchor_on_boss_rejects_circles_that_reach_todays_h1_boss(R):
+    """A (R17) and C (R13): the disc comes within 2.1 mm of (or into) today's H1 boss, which stays."""
+    from px2_twin.sims.string_opt import cam_report as cr
+
+    a0, a1 = -120.0, -30.0
+    anc = cr.cable_anchor_on_boss(R, -240.0, math.radians(a0 + 240.0) * R, math.radians(a1 + 240.0) * R, 1e3,
+                                  _fan(R, a0, a1))
+    assert not anc["checks"]["ok"]
+    assert "H1 boss" in anc["checks"]["reject"]
+
+
+def test_thirty_mm_stack_is_labelled_outside_the_allowance():
+    """Audit STR-14.2 F2 / SUP 14:55 (c): +5.0 mm per limb is outside Gabriel's ~4.5 mm and says so."""
+    from px2_twin.sims.string_opt import cam_report as cr
+
+    lab = cr.stack_label(30.0)
+    assert lab["widening_per_limb_mm"] == pytest.approx(5.0)
+    assert lab["label"].startswith("OUTSIDE")
+    assert "OUTSIDE" not in cr.stack_label(29.5)["label"]
