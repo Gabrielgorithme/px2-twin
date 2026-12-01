@@ -1,8 +1,8 @@
 {
  "pc": "WINDER",
- "time": "2026-12-01T09:15:28+01:00",
- "epoch": 1796112928.9239073,
- "disk_free_gb": 353.7,
+ "time": "2026-12-01T09:30:38+01:00",
+ "epoch": 1796113838.7553003,
+ "disk_free_gb": 352.1,
  "loops": {
   "AUD-W": {
    "alive": true,
@@ -14,37 +14,37 @@
    "alive": true,
    "phase": "running",
    "task": "BAL-02",
-   "heartbeat_age_s": 6
+   "heartbeat_age_s": 1
   },
   "CORE": {
    "alive": true,
    "phase": "running",
    "task": "CORE-03",
-   "heartbeat_age_s": 8
+   "heartbeat_age_s": 2
   },
   "STR": {
    "alive": true,
    "phase": "running",
    "task": "STR-10",
-   "heartbeat_age_s": 1
+   "heartbeat_age_s": 10
   },
   "TRIG": {
    "alive": true,
    "phase": "running",
-   "task": "TRIG-03",
-   "heartbeat_age_s": 8
+   "task": "TRIG-11",
+   "heartbeat_age_s": 4
   },
   "VIS": {
    "alive": true,
    "phase": "running",
    "task": "VIS-07",
-   "heartbeat_age_s": 13
+   "heartbeat_age_s": 7
   },
   "AUD-W2": {
    "alive": true,
    "phase": "running",
-   "task": "BAL-06",
-   "heartbeat_age_s": 6
+   "task": "TRIG-03",
+   "heartbeat_age_s": 1
   }
  },
  "note": ""
