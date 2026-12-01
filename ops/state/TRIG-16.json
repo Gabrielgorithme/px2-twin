@@ -1,6 +1,6 @@
 {
  "task": "TRIG-16",
- "state": "rework",
+ "state": "doing",
  "audits": 1,
  "attempts": 0,
  "history": [
@@ -31,12 +31,19 @@
    "to": "rework",
    "by": "AUD-M",
    "note": "audit #1: rework, see ops/audits/TRIG-16.1.md"
+  },
+  {
+   "t": "2026-12-01T05:39:06+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
   }
  ],
  "branch": "task/TRIG-16",
- "by": "AUD-M",
- "time": "2026-12-01T05:12:53+01:00",
- "note": "audit #1: rework, see ops/audits/TRIG-16.1.md",
+ "by": "TRIG",
+ "time": "2026-12-01T05:39:06+01:00",
+ "note": "",
  "commit": "36336b2040a4e3934edb2754d35b5ee10a30596b",
  "auditor": "AUD-M"
 }
