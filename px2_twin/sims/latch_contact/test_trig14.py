@@ -88,3 +88,18 @@ def test_load_override_reaches_the_latch_and_scales_the_string_torque(F):
     assert rows[None]["F_N"] == pytest.approx(517.0, abs=0.5)
     assert rows[F]["string_arm_mm"] == pytest.approx(rows[None]["string_arm_mm"], abs=1e-6)
     assert rows[F]["N_ns"] / rows[None]["N_ns"] == pytest.approx(F / rows[None]["F_N"], rel=2e-3)
+
+
+def test_route_b_spec_file_regenerates_from_its_parameters():
+    """Audit TRIG-14.1 finding 2: the route (b) spec CORE is asked to copy is committed data and regenerates
+    bit-identically from its own parameters (which carry the CAD NutV2 outline), with the nut about the CAD bore."""
+    d = ROOT / "docs" / "trigger_v3"
+    spec = json.loads((d / "nut_pivot_v3b16_spec.json").read_text())
+    outline = json.loads((d / "nut_pivot_nutv2_outline_B.json").read_text())
+    p = spec["parameters"]
+    assert p["nut_base"] == "cad_nutv2" and p["nut_pivot_B"] == list(BORE16)
+    assert p["nut_base_outline_B"] == outline["points_B"]
+    assert {k: v for k, v in p.items() if not k.startswith("nut_")} == \
+        {k: v for k, v in SPEC["parameters"].items() if not k.startswith("nut_")}
+    out = G.generate(p)
+    assert out["profiles_rel_B"] == spec["profiles_rel_B"] and out["pivots_B"] == spec["pivots_B"]
