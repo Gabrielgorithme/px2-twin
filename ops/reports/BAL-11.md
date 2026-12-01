@@ -1,8 +1,8 @@
 # BAL-11 The losses the shot models lack: limb modes, string mass and axle friction, against BAL-06's efficiency gap at 154 gr
-Branch `task/BAL-11`, 5 commits ahead of origin/main, 2026-12-01, WINDER, lane BAL. One session.
+Branch `task/BAL-11`, second submission after audit BAL-11.1 (REWORK), 2026-12-01, WINDER, lane BAL. First submission's report and doc: git history and `docs/ballistics/_archive/losses.audit1.md`.
 
 ## Result
-New option module `px2_twin/sims/shot_dynamics/losses.py` on BAL-03's model, with `model.py` untouched. It adds Craig-Bampton limb modes (Euler-Bernoulli FE, fixed interface, inertial and axial-load coupling to β), a segmented string with free particles (transverse and axial waves), axle friction on the CAD's Ø6 pin, and hysteresis from BAL-06's loss factor. Also new: `losses_study.py`, `test_losses.py` (4 tests), `docs/ballistics/losses.md` and `losses_study_frozen_2026_11_29.txt`. All `simulated`, inputs `assumed`, an estimate, not validated.
+`px2_twin/sims/shot_dynamics/losses.py` is an option module on BAL-03's model. It adds Craig-Bampton limb modes, a segmented string, axle friction on the Ø6 pin and hysteresis. Also: `losses_study.py`, `test_losses.py` (7 tests), `docs/ballistics/losses.md` and `losses_study_frozen_2026_11_29.txt`. All `simulated`, inputs `assumed`, an estimate, never validated. The efficiency results are unchanged from the first submission (study §1–4 regenerate identically):
 
 | bolt | BAL-03 v / η | BAL-11 nominal v / η | high-loss η | BAL-06 low / mid / ceiling | unexplained to mid |
 |---|---|---|---|---|---|
@@ -10,50 +10,65 @@ New option module `px2_twin/sims/shot_dynamics/losses.py` on BAL-03's model, wit
 | 250 gr | 47.45 / 0.932 | 47.18 / 0.921 | 0.887 | 0.55 / 0.70 / 0.86 | 4.33 J |
 | 400 gr | 38.08 / 0.961 | 37.74 / 0.943 | 0.907 | – | – |
 
-At 154 gr, each term's cost in bolt energy is: modes −0.03 J, string mass −0.14 J, axle friction μ 0.15 −0.15 J, hysteresis −0.08 J. The terms explain 5.8 % of the gap to BAL-06's mid (14.5 % at high loss). The twin stays at BAL-06's ceiling. The leading candidate for the rest is that the evidence does not apply to a cam whose ratio runs to zero at brace (doc §5). A single chronograph shot with the 154 gr bolt decides it: the twin predicts 57.7 m/s (53.5–61.7 over E 30–40 GPa), BAL-06's mid predicts 46.0 (42.6–49.2), and the bands do not overlap. A 250 gr shot cannot decide it (doc §6).
+At 154 gr: modes −0.03 J, string mass −0.14 J, axle friction −0.15 J, hysteresis −0.08 J. Together they explain 5.8 % of the gap (14.5 % at high loss).
 
-Found and noted in passing:
-- BAL-01's lumped string mass at the nock overstates the string KE at departure for heavy bolts: 0.48 → 0.38 J at 250 gr, η +0.003.
-- In dry fire the distributed string holds about 1.8 J more than BAL-03's lump does.
-- **The 4 limb modes raise BAL-03's 400 gr run maxima by about 5.7 %** (pin 768 → 812 N, Tp 436 → 460 N). This matters for #14 and BAL-08's heavy-bolt pick.
+### Answers to audit BAL-11.1
+| # | answer | numbers |
+|---|---|---|
+| F1 strain per window | **Fixed.** The run goes on until the ringing has died out (no node reversed by more than ¼ of the running peak for 15 ms), capped at 150 ms. The residual is tracked to the run's end; the run stops and is flagged at 0.1 % of E, or when the state leaves the stretch table. The reported speed is the one at BAL-03's end (a long window used to slow it by μgt). Found on the way: **BAL-03's stretch table ends 25 mm forward of brace, and its polynomial extension beyond is meaningless** (δ −26 000 mm at β 1, s −300). Once free, the nock swings 58–316 mm forward, so the first submission's and the audit's long windows partly ran on that extension (the nock left the table about 13 ms after release at 250/400 gr and in dry fire). The ring-down runs use the same table built to 400 mm (`build_wrap_table(s_min=-400)`, default unchanged). | per shot: 154 gr **0.096 %, 69 reversals** (0.095–0.108 %, 51–83), rung down at 122 ms; 250 gr 0.071 %, 13; 400 gr **0.054 %**, 25; dry fire 0.31 % (0.30–0.33), **≥ 26** reversals (lower bound, see below). The audit's 400 gr 31 at 60 ms came from the meaningless extension; inside the table it is 25. |
+| F2 EA left out of the chronograph | **Fixed.** EA 75–1200 kN run at 154 and 250 gr with every loss at nominal. The twin's band and BAL-06's mid overlap at 47.7–49.2 m/s. The doc now says the shot decides in every case only with stored energy (draw-force curve with a scale) and EA (static pull test of the string) measured. | 154 gr EA 75/150/300/600/1200 kN: η 0.701/0.786/0.850/0.885/0.906, v 52.4/55.5/57.7/58.9/59.6 m/s; at E 30 GPa and EA 75 kN 48.5 m/s; BAL-06 mid 42.6–49.2 |
+| F3 segments push | **Statement withdrawn; force and bounded effect given.** New option `seg_no_push` clips segment tensions at zero and counts the clip's work in the energy balance (residual ≤ 5.5 mJ). Headline numbers keep the bilateral chain, for comparability. | min segment tension −58 N (154 gr), **−628 N (250 gr)**, −387 N (400 gr), −15 N dry. No-push: η −0.0015 / −0.0006 / +0.0009 at 154/250/400 gr; 154 gr count 69 → 51, peak +4 % |
+| F4 "BAL-03's peaks stand" | **Withdrawn.** BAL-11 could not determine the snap or stop loads with a distributed string. BAL-03's peaks are neither confirmed nor bounded; the question is open for BAL-04 / #14. Answering it needs a free tip/cam DOF. | clamp 4096/7002/8863 N at 4/8/16 seg (no-push 4057/6978/8858) |
+| obs 1 hysteresis | Documented as a departure from BAL-06, and run at BAL-06's 1.2 %. | 154 gr η 0.8446 (−0.11 J) |
+| obs 2 static strain −6 % | Stated in doc §7; not corrected. The reversed strain comes from the modes. | 0.953 vs 1.015 % |
+| obs 4 400 gr peaks | Refined over modes 2/4/8 and dt 0.5/0.25/0.125 µs: converged. | Tp 460.1, pin 810–813, Ts 540–541 N (+5.6 %) |
 
 ## Acceptance
 | line | verdict | number | command |
 |---|---|---|---|
 | 1. Add what neither model has; say how much of the gap each term explains | PASS | Table above; doc §5 term by term | `python -m px2_twin.sims.shot_dynamics.losses_study out.txt --workers 4` |
-| 2. Limb as a beam with distributed mass (≥ 2 modes, section and E from draw_force, mass BAL-01); string as lumped segments; axle friction (pin from CAD, μ sourced); hysteresis from BAL-06; off reproduces BAL-03 | PASS | Modes 652 / 1798 / 3525 / 5827 Hz (theory within 0.2 %); EI 13.38 N·m² and L 182 mm from draw_force; ρA BAL-01 66.17 g per side; string 4/8/16 segments; pin r 3.0 (6X25 pin, bore Ø6.05); η(f) Jamaludin via BAL-06. Off: speed and peaks identical to the last digit at 154/250/400/dry | study §1; `test_off_reproduces_bal03`, `test_beam_modes_match_clamped_clamped_theory` |
-| 3. η and v at 154/250/~400 gr and dry fire, every loss in J at departure, against BAL-06; gap term by term or unexplained part stated | PASS | doc §4–5; unexplained 6.07 J at 154 gr, 4.33 J at 250 gr; called an estimate | study §2–3 |
-| 4. Limb strain after departure, bolt and dry fire: peak reversed strain, reversals above half (BAL-04) | PASS, dry fire an indication | Peak reversed 0.096 / 0.071 / 0.041 % (154/250/400 gr), 31 / 13 / 15 reversals in 20 ms; dry fire 0.31 % (0.30–0.35), 41 (33–46), root −0.215 %; all at the tip clamp node | study §5; doc §7 |
-| 5. Convergence: modes, elements, segments and dt each refined twice; energy closed to a stated tolerance; peaks' drift stated | PASS on speed, energy and closure; **load peaks with the segmented string do not converge (stated, not used)** | 154 gr v: modes 57.739/57.738/57.736, elements 57.737/.738/.738, segments 57.687/57.738/57.763, dt 57.7375/.7376/.7376. Residual ≤ 4.4 mJ (0.022 % of E; tolerance 0.1 %). Clamp run maximum 4096/7002/8863 N over segments: not a load (doc §8) | study §4; `test_energy_closes_with_every_loss_on` |
-| 6. Which single chronograph reading separates the hypotheses, with predicted speeds | PASS | 154 gr: twin 57.7 m/s (189 fps), ceiling 58.1, mid 46.0 (151), low 37.0 (122), with E bands | doc §6 |
-| 7. No threshold, check or test edited; BAL-03 default unchanged; full suite green | see Tests | `git diff origin/main --stat` shows new files only, plus this report and the doc | – |
+| 2. Limb beam ≥ 2 modes, string segments, axle friction, hysteresis; off reproduces BAL-03 | PASS | Modes 652/1798/3525/5827 Hz (theory within 0.2 %); off: speed and peaks identical (Δ 0) at 154/250/400/dry | study §1; `test_off_reproduces_bal03` |
+| 3. η and v at 154/250/~400/dry, losses itemised in J, gap term by term | PASS | doc §4–5; unexplained 6.07 J (154 gr), 4.33 J (250 gr) | study §2–3 |
+| 4. Limb strain after departure, bolt and dry fire: peak reversed, reversals above half (BAL-04) | **PASS with bolts; dry fire an indication, count a lower bound** | per shot, see F1. The dry fire cannot ring down in this model: the free nock swings 220–400 mm forward and the residual passes 0.1 % of E at 20–21 ms, or the nock leaves the 400 mm table at 24 ms. Peak usable (0.30–0.33 %), count ≥ 24–40 in the first 13–17 ms | study §5; doc §7 |
+| 5. Convergence: modes, elements, segments, dt each refined twice; energy closed; peaks' drift | PASS on speed, energy, closure, peak reversed strain, 400 gr modal peaks. **The distributed-string load peaks do not converge** (stated, not used). The count spreads 67–83 | residual ≤ 4.4 mJ to BAL-03's end; ≤ 19.6 mJ in ring-down runs (guarded) | study §4–5, §8; doc §8 |
+| 6. One chronograph reading with predicted speeds | PASS | 154 gr: twin 57.7 (47.7–63.7 over EA, E and losses), mid 46.0 (42.6–49.2); decisive with stored energy and EA measured | study §6; doc §6 |
+| 7. No threshold, check or test edited; BAL-03 default unchanged; suite green | see Tests | `model.py`: one keyword `s_min=-25.0` added to `build_wrap_table`, default identical; no existing test touched | `git diff origin/main --stat` |
 
 ## Assumptions
-- **Masses** (`assumed`, BAL-01): limb free mass 66.17 g per side (2 strips, 95.68 mm² × 1.9 g/cm³); string 5.0 g/m; tip, cam and cable as BAL-03.
-- **Limb** (`assumed` E 35 GPa through draw_force): EI 13.38 N·m² for the two strips of one cam, L 182 mm, t 5 mm. Uniform, straight beam for the modes: the curvature of the drawn shape is ignored in the mode shapes. Clamped at both ends (root clamp, tip clamp).
-- **Axle**: r 3.0 mm from the CAD's 6X25 pin; μ 0.15 nominal, 0.05–0.30 band (`assumed`, no PX2 test).
-- **Hysteresis** (`assumed`): Jamaludin η(f) via BAL-06; launch loss (π/4)η(30 Hz) = 0.50 % of E; band 0.38–3.24 %; modal η capped at its 320 Hz value (0.0206) except in high loss. Decision logged.
-- **String**: EA 300 kN, ζ 0.05 on mean and segment stretch (`assumed`). The differential segment spring is not clamped at zero (a string cannot push; the differential is small).
-- Everything else is BAL-03's: instant release, plan view, cam slaved to the static family, rail μ 0.2.
+- **Masses** (`assumed`, BAL-01): limb free mass 66.17 g per side; string 5.0 g/m; tip, cam, cable as BAL-03.
+- **Limb** (`assumed` E 35 GPa through draw_force): EI 13.38 N·m², L 182 mm (draw_force's free length; BAL-01 notes 212 mm free in the CAD, upstream), t 5 mm. Straight uniform beam, clamped both ends.
+- **Axle**: r 3.0 mm (6X25 pin); μ 0.15, band 0.05–0.30 (`assumed`).
+- **Hysteresis**: (π/4)η(30 Hz) = 0.50 % of E, band 0.38–3.24 %; BAL-06's 1.2 % also run. Modal η from Jamaludin, held above 320 Hz.
+- **String**: EA 300 kN (band 75–1200 run), ζ 0.05. Bilateral segments in the headline (no-push variant run).
+- **E band in §6**: v scaled at constant η (η assumed independent of E).
+- Everything else is BAL-03's: instant release, plan view, cam and tip slaved to the static family, rail μ 0.2.
 
 ## Alternatives considered
-- **Limb modes, how to couple them.** (a) Free-interface modes of a cantilever with the tip mass, replacing β: this rebuilds BAL-03's bow and loses the exact draw_force static family. (b) Fixed-interface (Craig-Bampton) modes on top of the static family. **Chose (b).** It keeps BAL-03 exact when off, converges in mode count (vibration 0.0550/0.0553/0.0551 J), and leaves the tip loads' equations intact. Its cost: the tip's own lag behind the static family is still absent.
-- **String.** (a) Transverse sine modes about the chord: needs a configuration-dependent mass matrix, since the chord rotates about 60° in the stroke. (b) Cartesian particles with the stretch from BAL-03's exact geometry plus the chain excess, and axial waves by a segment spring. **Chose (b).** It is energy-consistent (residual ≤ 4.4 mJ), but the axial waves it carries are what makes the slaved tip report non-physical peaks.
-- No alternatives branch was needed: no check fails. The non-converging peaks are reported as not loads, not tuned.
+- **Ring-down domain (F1).** (a) Stop at the 25 mm table edge: per-shot counts impossible (stops at about 13 ms). (b) Extend the table to 150 mm: the 154 gr and 250 gr nock still leaves it. (c) Extend it to 400 mm: the three nominal bolt runs ring down inside it (some refinement runs reach the residual guard first). **Chose (c)**, with the guard kept, so any exit is flagged, not extrapolated.
+- **No-push string (F3).** (a) A unilateral string with its own series compliance DOF (energy-consistent by construction): a rewrite of the string model. (b) Clip at zero and count the clip's work. **Chose (b)**: it closes energy within the tolerance and bounds the effect, which is under 0.002 of η.
+- Limb modes and string choices as in the first submission (Craig-Bampton on the static family; Cartesian particles).
 
 ## What I did not do or check
-- **Load peaks with the distributed string**: not converged, not reported as loads. BAL-03's peaks stand. Fixing this needs the tip and cam free of the static family (a 3-DOF tip per side). Not done.
-- The 400 gr peak rise with modes was not refined over mode count or dt.
-- Strain was not refined over elements or dt. The tip-clamp node takes the reversal, and a fully clamped joint is an upper estimate there. Dry-fire strain past brace rests on BAL-03's extrapolated poses (indication). Strain is taken from the curvature of the rounded `limb_xy`, polynomial-smoothed: 0.953 % at full draw against draw_force's 1.015 %.
-- No EA or E sweep with the losses. The E band in §6 scales speed at constant η.
-- The cam DOF, nut dynamics, y/z motions and limb twist are not modelled (doc §5 lists them with their likely size).
-- Not run through the engine plugin. The option is study-only, and the plugin's outputs are BAL-03's.
+- **The snap and stop loads with a distributed string**: not determined. That needs a free tip/cam DOF (3 DOF per side). BAL-03's peaks are not confirmed.
+- **Dry fire per shot**: not achieved. The model has nothing in front of the string, and its past-brace poses are extrapolated.
+- Strain count: depends on modal damping and on a rigid tip clamp; not swept over ζ.
+- The static strain under-read (−6 %) is not corrected.
+- E band by scaling, not by rerunning draw_force at 30 / 40 GPa.
+- Cam DOF, nut dynamics, out-of-plane motions, curved-beam modes: not modelled.
+- Not wired into the engine plugin. The option is study-only.
 
 ## For the next lane
-- **BAL-04**: doc §7. Peak reversed strain 0.096 % at 154 gr, 31 reversals above half in 20 ms. Dry fire 0.31 %, 41 reversals, the root reversing to −0.215 % (indication). All at the tip clamp (x 182 mm from the root clamp). Per-run JSON: `audit_out/bal11_losses.json` (regenerate with `--json`).
-- **BAL-08 / #14**: with limb modes, the 400 gr run maxima rise about 5.7 % (pin 812 N against 768).
-- **Interface**: `simulate_losses(fields, setup, LossOptions(n_modes, n_elem, string_segments, axle_mu, limb_loss, t_after_ms, ...), bolt_g, E, x_latched)` returns `LossResult` (`exit_partition_J`, `peaks`, `strain`).
-- **Gabriel**: the 154 gr chronograph reading (doc §6) is the cheapest way to decide between the twin and BAL-06's evidence.
+- **BAL-04 / STR-07** (request BAL-1796077288), per shot at the tip clamp node (182 mm from the root clamp), all nominal:
+  - 154 gr: peak reversed 0.096 % (0.10 of full draw), 69 reversals above half (51–83), ringing amplitude 0.11 %.
+  - 250 gr: 0.071 %, 13.
+  - 400 gr: 0.054 %, 25.
+  - Dry fire (indication): 0.31 % (0.32 of full draw), ≥ 26 reversals, ringing amplitude 0.34 %; the root reverses to −0.215 %.
+  - Compare against STR-05's 0.78 % (R = −1, 1e5, `assumed`).
+- **BAL-04 / #14**: BAL-03's snap and stop peaks are neither confirmed nor bounded (doc §8). A free tip/cam model is the open item.
+- **BAL-08 / #14**: 400 gr run maxima with limb modes +5.6 % (Tp 460, pin 812, Ts 541 N), converged.
+- **Anyone running BAL-03's model past the bolt's departure**: δ(s, β) beyond 25 mm forward of brace is a meaningless extension. Use `build_wrap_table(s_min=...)`.
+- **Gabriel**: the 154 gr chronograph shot decides only with the draw-force curve (stored energy) and a string pull test (EA) taken on the same bow (doc §6).
+- Interface: `simulate_losses(f, setup, LossOptions(..., ringdown, seg_no_push, stop_outside_tables, residual_tol_J), ...)` → `LossResult` (`strain`, `flags`, `seg_clip_J`, `seg_tension_min_N`, `residual_after_stop_max_J`).
 
 ## Tests
-Package: `python -m pytest -q -p no:cacheprovider px2_twin/sims/shot_dynamics/test_losses.py`: 4 passed. Full suite: `python -m pytest -q -p no:cacheprovider` on WINDER, 2026-12-01, at commit 69da43a (code final; later commits are doc/report only): **525 tests, 525 passed**, exit 0, no F or E in the progress marks; warnings only (starlette deprecation, scipy quad roundoff). About 80 min under load (event logged). No existing test, threshold or check changed; `model.py` untouched (`git diff origin/main --stat`: new files only).
+TESTS_PLACEHOLDER

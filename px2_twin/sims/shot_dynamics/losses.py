@@ -33,6 +33,17 @@ damping / rail / separation / internal-load equations) with four terms that can 
 
 Everything else is BAL-03's. Off (n_modes 0, string_segments 0, axle_mu 0, limb_loss 0) the equations are
 BAL-03's; ``test_losses.py`` checks the numbers. All results simulated on assumed inputs.
+
+Added after audit BAL-11.1 (none of them changes a run that stops at BAL-03's end):
+- ``seg_no_push``: segment tensions clipped at zero (a string cannot push). The clip is not a potential force; its
+  work is integrated (``LossResult.seg_clip_J``) and counted in the energy residual. ``seg_tension_min_N`` reports
+  how far the bilateral chain goes into compression.
+- Runs past BAL-03's end (``t_after_ms``): the energy residual is tracked to the run's end and the run stops,
+  flagged, when it leaves ``residual_tol_J`` (0.1 % of E) or when the nock or the bow leaves the stretch table
+  (beyond it the table's polynomial extension is meaningless). The reported bolt speed is the one at BAL-03's end.
+- ``ringdown``: the run goes on until no limb node has reversed by more than ``ringdown_frac`` of the running peak
+  reversed strain for ``ringdown_quiet_ms``, so the strain figures are per shot. It needs a stretch table that
+  reaches far forward of brace (``model.build_wrap_table(s_min=-400)``): once free, the nock swings forward.
 Units: mm, N, J, g in tables; integration in SI.
 """
 

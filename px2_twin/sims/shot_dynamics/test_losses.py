@@ -76,9 +76,8 @@ def test_long_run_stops_where_the_wrap_table_ends(ctx):
     """Audit BAL-11.1 F1: past BAL-03's end the run stops (flagged) when the nock leaves the stretch table, and the
     residual is tracked after BAL-03's end; the reported speed is the one at BAL-03's end."""
     f, s = ctx["f"], ctx["s"]
-    o = dict(n_modes=2, string_segments=4)
-    a = simulate_losses(f, s, LossOptions(**o), 250 * GRAIN_G, E, X_L)
-    b = simulate_losses(f, s, LossOptions(**o, t_after_ms=150.0), 250 * GRAIN_G, E, X_L)
+    a = simulate_losses(f, s, LossOptions(**ALL), 250 * GRAIN_G, E, X_L)
+    b = simulate_losses(f, s, LossOptions(**ALL, t_after_ms=150.0), 250 * GRAIN_G, E, X_L)
     assert b.flags["left_tables_t_ms"] is not None and b.flags["s_min_mm"] >= f.wrap["s"][0] - 5.0
     assert b.t_end_ms < a.t_end_ms + 150.0
     assert b.residual_after_stop_max_J <= 1e-3 * E
