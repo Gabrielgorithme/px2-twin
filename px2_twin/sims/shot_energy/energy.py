@@ -20,8 +20,17 @@ m(s) = bow mass referred to the nock (BAL-01 ``virtual_mass``, both sides), m_b 
    The closure is first order in the string compliance (the nock path is the rigid one). It is
    compared with a direct solution of the same elastic system, ``elastic.reference_2dof``
    (docs/ballistics/shot_energy.md section 3).
-   Limits: EA -> infinity gives the rigid bound; a massless bow gives L = D = 0 and 100 %;
-   on the rigid path m_b -> 0 gives v_f -> sqrt(2 E / m_0), the dry-fire nock speed.
+   Limits: EA -> infinity gives the rigid bound; a massless bow gives L = D = 0 and 100 %.
+4. Domain of the closure (audit BAL-02.2, finding 1). Being first order, the closure is only good while
+   the bow keeps a small part of E. Scanned against the reference over EA 75-1200 kN, zeta 0 / 0.05 / 0.2
+   and 77-400 gr (docs/ballistics/shot_energy.md section 3): with zeta >= 0.05 and L + D <= 0.15 E it is
+   0 to 3.7 points of efficiency below the reference (bolt speed 0 to 2.2 % low); past that the error
+   grows to tens of points and, for a light enough bolt, L + D exceeds E (2.2 E at 1e-4 g). Undamped
+   (zeta 0) it is erratic, -8.5 to +19 points, because the ringing is not settled at brace.
+   Outside the domain, and at zero bolt mass, ``launch`` returns the direct solution of the same
+   elastic system (``reference_2dof``) and says so in ``method``; it never rescales. So the zero-bolt
+   limit is the elastic system's dry fire (nock speed at brace, 147 m/s on the frozen build at EA 300 kN),
+   reached continuously. sqrt(2 E / m_0) (283 m/s) is the rigid-string dry fire: a bound, not a result.
 
 EA and the string damping ratio zeta are assumed. Limb hysteresis, rail friction, air and limb
 modes beyond the static shape are not in this model: BAL-03 (time domain) carries the limb modes.
@@ -35,7 +44,7 @@ from typing import Any
 
 import numpy as np
 
-from px2_twin.sims.shot_energy.elastic import ElasticFields, bow_response
+from px2_twin.sims.shot_energy.elastic import ElasticFields, bow_response, reference_2dof
 from px2_twin.sims.shot_energy.masses import GRAIN_G
 
 # String axial stiffness EA (N), Dyneema-class cord, assumed. 5 g/m at 0.975 g/cm^3 = 5.13 mm^2 of
@@ -46,6 +55,18 @@ EA_BAND_N = (150e3, 600e3)
 # cyclic load loses a few per cent per cycle; 0 (none) and 0.2 are the band shown.
 ZETA_NOMINAL = 0.05
 ZETA_BAND = (0.0, 0.2)
+
+# Domain of the first-order closure (section 4 of the docstring). Model limits of this file, not design rules:
+# kept fraction (L + D) / E, and the string damping ratio below which the ringing is not settled at brace.
+CLOSURE_KEPT_MAX = 0.15
+CLOSURE_ZETA_MIN = 0.02
+METHODS = ("auto", "closure", "reference")
+REFERENCE_DT_US = 1.0
+
+
+class ClosureDomainError(ValueError):
+    """The first-order closure was asked for outside its domain (use="closure")."""
+
 
 # Latched string x (B, mm): latch_contact via CORE-04 (docs/core/cycle_contract.md section 7),
 # frozen preset, simulated. The string rests on the nut there; the shot starts from it.
@@ -123,6 +144,7 @@ def launch(
     e_shot_j: float | None = None,
     fields: ElasticFields | None = None,
     dt_us: float = 2.0,
+    use: str = "auto",
 ) -> dict[str, Any]:
     """Bolt speed and energy partition for one bolt mass.
 
@@ -130,9 +152,14 @@ def launch(
     If e_shot_j is given, the start is moved along the curve to the draw where U - U_brace equals it
     (a lower energy at the latch is read as a shorter effective draw, dU/ds about 0.51 J/mm there).
     ea_n None = rigid string (upper bound). fields: ElasticFields(path) if the caller already has it.
+    use: "auto" = the closure inside its domain, the reference solution outside it and at zero bolt
+    mass; "closure" = the closure, ClosureDomainError outside its domain; "reference" = always the
+    reference solution. The row's ``method`` says which one gave it.
     """
     if m_bolt_g < 0:
         raise ValueError("bolt mass must be >= 0")
+    if use not in METHODS:
+        raise ValueError(f"use must be one of {METHODS}")
     if e_shot_j is not None:
         s_l = path.s_at_energy(e_shot_j)
     s, U, terms, _idx = _path_to(path, s_l)
@@ -148,15 +175,28 @@ def launch(
     resp: dict[str, float] = {}
     ke_bow = e_str = damp = 0.0
     shares: dict[str, float] = {n: 0.0 for n in terms}
-    if ea_n is not None and mb > 0:
+    method = "rigid"
+    frac: float | None = None
+    if ea_n is not None:
         f = fields if fields is not None else ElasticFields(path)
-        resp = bow_response(f, m_bolt_g, s_l, ea_n, zeta, dt_us)
-        ke_bow, e_str, damp = resp["KE_bow_J"], resp["E_stretch_J"], resp["D_damp_J"]
         shares.update({n: float(v[0]) for n, v in f.share.items()})
+        if f.massless:
+            frac, in_domain, why = 0.0, True, ""  # nothing to keep: the closure is exact
+        elif mb > 0 and use != "reference":
+            resp = bow_response(f, m_bolt_g, s_l, ea_n, zeta, dt_us)
+            ke_bow, e_str, damp = resp["KE_bow_J"], resp["E_stretch_J"], resp["D_damp_J"]
+            frac = (ke_bow + e_str + damp) / E if E > 0 else float("inf")
+            in_domain = frac <= CLOSURE_KEPT_MAX and zeta >= CLOSURE_ZETA_MIN
+            why = f"kept fraction {frac:.3f} (max {CLOSURE_KEPT_MAX}), zeta {zeta} (min {CLOSURE_ZETA_MIN})"
+        else:
+            in_domain = False
+            why = "zero bolt mass" if mb <= 0 else "reference asked for"
+        if not in_domain:
+            if use == "closure":
+                raise ClosureDomainError(f"closure outside its domain at {m_bolt_g:g} g: {why}")
+            return _from_reference(f, m_bolt_g, s_l, E, ea_n, zeta, shares, frac)
+        method = "closure"
     kept = ke_bow + e_str + damp
-    if kept > E:  # the first-order closure has run out of energy: nothing is left for the nock
-        ke_bow, e_str, damp = (x * E / kept for x in (ke_bow, e_str, damp))
-        kept = E
     vf = math.sqrt(max(2.0 * (E - kept) / (mb + m0 * 1e-3), 0.0))
     ke_bolt = 0.5 * mb * vf**2
     ke_str_exit = 0.5 * m0 * 1e-3 * vf**2
@@ -185,6 +225,56 @@ def launch(
         "time_to_brace_ms": _time_ms(s, v2, float(s[0])) if mb > 0 else nan,
         "ea_N": ea_n,
         "zeta": zeta,
+        "method": method,
+        "closure_kept_fraction": frac,
+    }
+
+
+def _from_reference(
+    f: ElasticFields, m_bolt_g: float, s_l: float, E: float, ea_n: float, zeta: float,
+    shares: dict[str, float], frac: float | None,
+) -> dict[str, Any]:
+    """A launch row from the direct solution of the elastic system (outside the closure's domain).
+
+    The bolt leaves when the string would pull it back; with no bolt, the values are taken when the
+    nock crosses brace (the dry fire). The row's terms are the state at that instant: bolt and string
+    kinetic energy, bow kinetic energy, potential above brace (string stretch and limbs, in
+    E_string_stretch_J), and the losses (string damping plus any re-contact of nock and bolt, in
+    E_string_damping_J). Their sum differs from E by the solution's energy drift: the residual.
+    """
+    q = reference_2dof(f, m_bolt_g, s_l, ea_n, zeta, dt_us=REFERENCE_DT_US)
+    v = float(q["v_bolt_mps"])
+    mb = m_bolt_g * 1e-3
+    ke_bolt = 0.5 * mb * v * v
+    ke_str, ke_bow, e_pot = float(q["KE_string_J"]), float(q["KE_bow_J"]), float(q["E_pot_above_brace_J"])
+    loss = float(q["D_damp_J"]) + float(q["chatter_J"])
+    nan = float("nan")
+    return {
+        "bolt_g": m_bolt_g,
+        "bolt_gr": m_bolt_g / GRAIN_G,
+        "s_release_mm": float(s_l),
+        "E_shot_J": E,
+        "v_mps": v,
+        "v_fps": v / GW_PER_FPS,
+        "KE_bolt_J": ke_bolt,
+        "efficiency": ke_bolt / E if E > 0 else nan,
+        "KE_string_exit_J": ke_str,
+        "KE_bow_retained_J": ke_bow,
+        "KE_bow_retained_by_term_J": {n: ke_bow * sh for n, sh in shares.items()},
+        "E_string_stretch_J": e_pot,
+        "E_string_damping_J": loss,
+        "E_left_in_bow_J": ke_bow + e_pot + ke_str,
+        "balance_residual_J": E - ke_bolt - ke_str - ke_bow - e_pot - loss,
+        "m0_g": float(f.m_tot[0]),
+        "T_peak_N": float(q["T_peak_before_exit_N"]),
+        "T_peak_at_mm": nan,
+        "T_rigid_peak_N": None,
+        "T_exit_N": float(q["T_exit_N"]),
+        "time_to_brace_ms": float(q["t_exit_ms"]),
+        "ea_N": ea_n,
+        "zeta": zeta,
+        "method": "reference_2dof",
+        "closure_kept_fraction": frac,
     }
 
 
@@ -211,9 +301,18 @@ def sweep(
     return [launch(path, b, s_l, ea_n, zeta, e_shot_j, fields=f) for b in bolts_g]
 
 
-def dry_fire_speed(path: ShotPath, s_l: float, e_shot_j: float | None = None) -> float:
-    """Nock speed at brace with no bolt on the rigid path: sqrt(2 E / m_0) (m/s)."""
-    if e_shot_j is not None:
-        s_l = path.s_at_energy(e_shot_j)
-    e = path.energy_above_brace(s_l)
-    return math.sqrt(2.0 * e / (path.m[0] * 1e-3))
+def dry_fire_speed(
+    path: ShotPath, s_l: float, e_shot_j: float | None = None, ea_n: float | None = EA_NOMINAL_N,
+    zeta: float = ZETA_NOMINAL, fields: ElasticFields | None = None,
+) -> float:
+    """Dry fire: nock speed when it crosses brace with no bolt (m/s).
+
+    On the elastic string this is the reference solution of the elastic system, the limit of ``launch``
+    as the bolt mass goes to zero. ea_n None: the rigid-string value sqrt(2 E / m_0), an upper bound.
+    """
+    return float(launch(path, 0.0, s_l, ea_n, zeta, e_shot_j, fields)["v_mps"])
+
+
+def dry_fire_rigid_bound(path: ShotPath, s_l: float, e_shot_j: float | None = None) -> float:
+    """Rigid-string dry fire, sqrt(2 E / m_0) (m/s): the bound, not a result."""
+    return dry_fire_speed(path, s_l, e_shot_j, None)

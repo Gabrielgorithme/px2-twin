@@ -11,7 +11,15 @@ from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import load_preset
 from px2_twin.sims.draw_force.sim import SIM as DRAW
 from px2_twin.sims.shot_energy.elastic import ElasticFields, reference_2dof
-from px2_twin.sims.shot_energy.energy import LATCHED_X_CORE04, ShotPath, dry_fire_speed, launch
+from px2_twin.sims.shot_energy.energy import (
+    CLOSURE_KEPT_MAX,
+    LATCHED_X_CORE04,
+    ClosureDomainError,
+    ShotPath,
+    dry_fire_rigid_bound,
+    dry_fire_speed,
+    launch,
+)
 from px2_twin.sims.shot_energy.masses import GRAIN_G, load_mass_model, virtual_mass
 from px2_twin.sims.shot_energy.sim import SIM
 from px2_twin.sims.shot_energy.study import _setup, _string_overrides, steel_swap_overrides, tip_mass_cases
@@ -44,6 +52,7 @@ def test_balance_closes_and_efficiency_rises_with_bolt_mass(frozen):
     fld = ElasticFields(path)
     rows = [launch(path, b, s_l, fields=fld) for b in mm.v("bolt_mass_candidates_g")]
     for r in rows:
+        assert r["method"] == "closure"  # every candidate bolt is inside the closure's domain at the nominal string
         assert abs(r["balance_residual_J"]) < 1e-9
         assert 0 < r["efficiency"] < 1
     eff = [r["efficiency"] for r in rows]
@@ -141,14 +150,66 @@ def test_limit_massless_bow_gives_100_percent(frozen):
 
 
 def test_limit_zero_bolt_gives_dry_fire_speed(frozen):
+    """Audit BAL-02.2 finding 1: the zero-bolt limit on the elastic model that gives the results, reached continuously.
+
+    This fails if the closure is used near zero bolt mass (it goes to 0 m/s there) or if the rigid value is returned.
+    """
     *_, path = frozen
     s_l = path.s_at_x(LATCHED_X_CORE04)
-    vd = dry_fire_speed(path, s_l)
-    assert vd == pytest.approx(math.sqrt(2 * path.energy_above_brace(s_l) / (path.m[0] * 1e-3)))
-    assert launch(path, 0.0, s_l)["v_mps"] == pytest.approx(vd, rel=1e-12)
-    assert launch(path, 0.0, s_l, None)["v_mps"] == pytest.approx(vd, rel=1e-12)
-    # continuous on the rigid path as the bolt mass goes to zero
-    assert launch(path, 1e-6, s_l, None)["v_mps"] == pytest.approx(vd, rel=1e-4)
+    fld = ElasticFields(path)
+    e = path.energy_above_brace(s_l)
+    v0 = launch(path, 0.0, s_l, fields=fld)
+    assert v0["method"] == "reference_2dof"
+    assert v0["v_mps"] == pytest.approx(dry_fire_speed(path, s_l, fields=fld), rel=1e-12)
+    # the elastic system's dry fire on the frozen build, EA 300 kN, zeta 0.05 (simulated; pinned)
+    assert v0["v_mps"] == pytest.approx(147.36, abs=0.3)
+    # continuous: the bolt speed tends to it, and falls monotonically as the bolt gets heavier
+    vs = [launch(path, b, s_l, fields=fld)["v_mps"] for b in (1e-6, 1e-4, 1e-2, 0.1, 0.5, 2.0, 5.0, 10.0)]
+    assert vs[0] == pytest.approx(v0["v_mps"], rel=1e-4)
+    assert vs[1] == pytest.approx(v0["v_mps"], rel=1e-3)
+    assert all(b < a for a, b in zip(vs, vs[1:]))
+    # nothing is rescaled: what the rows hold never exceeds E beyond the reference's drift
+    for b in (1e-6, 0.1, 1.0, 5.0):
+        r = launch(path, b, s_l, fields=fld)
+        assert r["method"] == "reference_2dof" and r["closure_kept_fraction"] > CLOSURE_KEPT_MAX
+        assert abs(r["balance_residual_J"]) < 0.05
+        assert r["KE_bolt_J"] > 0
+    # the closure itself refuses to answer there
+    with pytest.raises(ClosureDomainError):
+        launch(path, 1.0, s_l, fields=fld, use="closure")
+    # the rigid string's dry fire is a bound, above the elastic one
+    vr = dry_fire_rigid_bound(path, s_l)
+    assert vr == pytest.approx(math.sqrt(2 * e / (path.m[0] * 1e-3)), rel=1e-12)
+    assert launch(path, 0.0, s_l, None)["v_mps"] == pytest.approx(vr, rel=1e-12)
+    assert launch(path, 1e-6, s_l, None)["v_mps"] == pytest.approx(vr, rel=1e-4)
+    assert v0["v_mps"] < 0.6 * vr
+
+
+def test_closure_domain_is_explicit(frozen):
+    """Inside its domain the closure gives the row; outside it the reference does, and the row says so."""
+    *_, path = frozen
+    s_l = path.s_at_x(LATCHED_X_CORE04)
+    fld = ElasticFields(path)
+    b = 154 * GRAIN_G
+    r = launch(path, b, s_l, fields=fld)
+    assert r["method"] == "closure" and r["closure_kept_fraction"] == pytest.approx(0.113, abs=0.003)
+    q = reference_2dof(fld, b, s_l, 150e3, 0.05, dt_us=1.0)
+    r150 = launch(path, b, s_l, 150e3, fields=fld)  # soft string: the bow keeps 22 % in the closure
+    assert r150["method"] == "reference_2dof" and r150["v_mps"] == pytest.approx(q["v_bolt_mps"], rel=1e-12)
+    r0 = launch(path, 250 * GRAIN_G, s_l, 300e3, 0.0, fields=fld)  # undamped: outside whatever the kept fraction
+    assert r0["method"] == "reference_2dof" and r0["closure_kept_fraction"] < CLOSURE_KEPT_MAX
+    assert launch(path, b, s_l, None)["method"] == "rigid"
+    with pytest.raises(ValueError):
+        launch(path, b, s_l, use="kappa")
+    # inside the domain, at every scanned point, the closure is below the reference by at most 4 points
+    for ea in (150e3, 300e3, 600e3):
+        for gr in (154, 250, 400):
+            try:
+                rc = launch(path, gr * GRAIN_G, s_l, ea, fields=fld, use="closure")
+            except ClosureDomainError:
+                continue
+            qq = reference_2dof(fld, gr * GRAIN_G, s_l, ea, 0.05, dt_us=2.0)
+            assert -0.04 < rc["efficiency"] - qq["efficiency"] <= 0.002
 
 
 def test_stiffer_string_never_loses_more(frozen):
@@ -197,11 +258,21 @@ def test_sim_plugin_takes_the_latched_position_as_an_input(frozen):
     assert res.latched_string_x_B == -183.126 and "latch_contact of this preset" in res.latched_source
     assert res.E_shot_J == pytest.approx(19.497, abs=0.002)
     assert len(res.rows) == len(res.rigid_upper_bound) == 6
+    # audit BAL-02.2: the dry fire is the elastic system's; the rigid value is carried as a bound under its own name
+    assert res.dry_fire_nock_mps == pytest.approx(147.36, abs=0.3)
+    assert res.dry_fire_rigid_bound_mps == pytest.approx(283.4, abs=0.2)
+    assert all(r.method == "closure" for r in res.rows) and all(r.method == "rigid" for r in res.rigid_upper_bound)
+    # SUP 06:55: the shot over the as-built range, no single figure called as-built
+    assert res.E_shot_range_J == pytest.approx([18.708, 19.562])
+    assert [c.E_shot_J for c in res.energy_cases] == pytest.approx([18.708, 18.766, 19.562])
+    assert all(len(c.rows) == 3 and c.rows[0].KE_bolt_J / c.rows[0].efficiency == pytest.approx(c.E_shot_J, abs=1e-6) for c in res.energy_cases)
+    assert "not the as-built" in res.E_shot_basis and "STR-11" in res.waiting_for
     assert "simulated" in res.provenance and "assumed" in res.provenance
     # another latch (nut pivot z 16.0: x -182.058) gives that preset's energy, not the frozen constant's
     res2, _ = SIM.run(design, cad, {"draw_force": out, "latch_contact": _latch(-182.058)})
     assert res2.E_shot_J == pytest.approx(18.956, abs=0.002)
     assert res2.rows[0].KE_bolt_J < res.rows[0].KE_bolt_J
+    assert res2.energy_cases == [] and "not applied" in res2.E_shot_basis
     # without latch_contact (direct callers only) the source says it is a fallback
     res3, _ = SIM.run(design, cad, {"draw_force": out})
     assert res3.latched_string_x_B == LATCHED_X_CORE04 and "fallback" in res3.latched_source

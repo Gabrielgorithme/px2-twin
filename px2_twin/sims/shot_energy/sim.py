@@ -12,21 +12,41 @@ from px2_twin.sims.shot_energy.energy import (
     LATCHED_X_CORE04,
     ZETA_NOMINAL,
     ShotPath,
+    dry_fire_rigid_bound,
     dry_fire_speed,
     launch,
 )
+from px2_twin.sims.shot_energy.masses import GRAIN_G
 from px2_twin.sims.shot_energy.masses import load_mass_model, virtual_mass
-from px2_twin.sims.shot_energy.schema import LaunchRow, ShotEnergyOutput
+from px2_twin.sims.shot_energy.schema import EnergyCase, LaunchRow, ShotEnergyOutput
 
 PROVENANCE = (
     "simulated: energy balance on the draw_force path and BAL-01 virtual masses, closed by the bow's response on an "
-    "elastic string; masses, string EA and string damping are assumed; limb E assumed (preset). Upper estimate: "
-    "no limb modes, hysteresis or friction"
+    "elastic string inside the closure's domain, by the direct solution of the same elastic system outside it and "
+    "at zero bolt mass (each row's method); masses, string EA and string damping are assumed; limb E assumed "
+    "(preset). Upper estimate: no limb modes, hysteresis or friction"
 )
 WAITING = (
-    "energy for the shot waits for STR-09 (latched position and nut-face bend; in rework), STR-11 and TRIG-14; "
-    "see docs/ballistics/shot_energy.md section 2 for the range"
+    "energy for the shot: STR-09 is merged (docs/strings/baseline.md section 8); the string (STR-11) and the nut "
+    "pivot (TRIG-14) are open, so the shot is shown over 18.7 to 19.6 J at E 35 and no single figure is as-built; "
+    "see docs/ballistics/shot_energy.md section 2"
 )
+E_SHOT_BASIS = (
+    "limb energy above brace at the latched x on draw_force's string kink (y 5.352, the CAD Load pose of 2026-11-29 "
+    "that fixes the string length): the frozen design's reference path, not the as-built nut (STR-09 section 8)"
+)
+# Energy for the shot at E 35 GPa, J above brace (simulated, E assumed). SUP 2026-12-01 06:55 and STR-09 section 8.
+# These are the frozen build's numbers: for another preset the plugin uses its own E_shot, and these are not applied.
+ENERGY_RANGE_E35: list[tuple[str, float, str]] = [
+    ("frozen nut (face 3.25), handoff string 166.50 + 20 - lowest", 18.708,
+     "docs/strings/baseline.md section 8 (STR-09, merged; simulated, E assumed)"),
+    ("today's CAD nut (face 3.4), handoff string 166.50 + 20", 18.766,
+     "docs/strings/baseline.md section 8 (STR-09, merged; simulated, E assumed)"),
+    ("today's CAD nut (face 3.4), today's CAD string 164.81 + 20 - highest", 19.562,
+     "auditor's run for audit STR-09.2 O1 via SUP 06:55 (simulated, E assumed, not audited; STR-11 owns the string)"),
+]
+RANGE_BOLTS_GR = (154.0, 250.0, 400.0)  # Gabriel 2026-12-01: 154, 250 and ~400 gr side by side
+FROZEN_PRESET = "frozen_2026_11_29"
 # North Star section 3: floor of 11 J at the bolt, and the efficiency it assumes for PX2 today (65 %, assumed).
 FLOOR_J = 11.0
 NORTH_STAR_ASSUMED_EFFICIENCY = 0.65
@@ -63,7 +83,7 @@ class ShotEnergySim(SimModule):
     name = "shot_energy"
     label = "Shot energy balance (0D)"
     plane = "0D"
-    version = "2.0.0"
+    version = "2.1.0"
     # latch_contact gives the latched string position of the preset in hand (audit BAL-02.1 finding 3)
     requires = ["draw_force", "latch_contact"]
     design_sections = ("limbs_strings", "solver")
@@ -81,6 +101,14 @@ class ShotEnergySim(SimModule):
         rows = [launch(path, b, s_l, EA_NOMINAL_N, ZETA_NOMINAL, fields=fields) for b in bolts]
         rigid = [launch(path, b, s_l, None) for b in bolts]
         e_shot = path.energy_above_brace(s_l)
+        # the range belongs to the frozen build latched at E 35 (19.497 J on this path); not applied to anything else
+        frozen = getattr(design, "name", None) == FROZEN_PRESET and abs(e_shot - 19.497) < 0.01
+        cases = []
+        if frozen:
+            for lab, e, csrc in ENERGY_RANGE_E35:
+                rr = [launch(path, g * GRAIN_G, s_l, EA_NOMINAL_N, ZETA_NOMINAL, e_shot_j=e, fields=fields) for g in RANGE_BOLTS_GR]
+                cases.append(EnergyCase(label=lab, E_shot_J=e, source=csrc, rows=[_row(r) for r in rr]))
+        rng = [min(c.E_shot_J for c in cases), max(c.E_shot_J for c in cases)] if cases else [e_shot, e_shot]
         needed = FLOOR_J / e_shot if e_shot > 0 else float("inf")
         out = ShotEnergyOutput(
             provenance=PROVENANCE,
@@ -93,7 +121,11 @@ class ShotEnergySim(SimModule):
             ea_N=EA_NOMINAL_N,
             zeta=ZETA_NOMINAL,
             m0_g=float(path.m[0]),
-            dry_fire_nock_mps=dry_fire_speed(path, s_l),
+            dry_fire_nock_mps=dry_fire_speed(path, s_l, fields=fields),
+            dry_fire_rigid_bound_mps=dry_fire_rigid_bound(path, s_l),
+            E_shot_basis=E_SHOT_BASIS if frozen else E_SHOT_BASIS + "; the as-built range of the frozen build is not applied to this preset",
+            E_shot_range_J=rng,
+            energy_cases=cases,
             rows=[_row(r) for r in rows],
             rigid_upper_bound=[_row(r) for r in rigid],
             efficiency_needed_for_floor=needed,
@@ -115,7 +147,8 @@ class ShotEnergySim(SimModule):
                 margin=round(at_assumed - FLOOR_J, 2),
                 status="PASS" if at_assumed > FLOOR_J else "WARN",
                 validation_level="assumed",
-                note=f"energy for the shot {e_shot:.2f} J (simulated, E assumed) x 0.65 (assumed, North Star section 3); "
+                note=f"energy for the shot {e_shot:.2f} J (simulated, E assumed; as-built range {rng[0]:.2f} to {rng[1]:.2f} J, "
+                f"{NORTH_STAR_ASSUMED_EFFICIENCY * rng[0]:.2f} to {NORTH_STAR_ASSUMED_EFFICIENCY * rng[1]:.2f} J at 65 %) x 0.65 (assumed, North Star section 3); "
                 f"the floor needs {needed * 100:.0f} % efficiency. This model gives {r154['KE_bolt_J']:.1f} J at "
                 f"{r154['bolt_gr']:.0f} gr, an upper estimate (no limb modes, hysteresis or friction), not used for the status. "
                 "WARN, not FAIL: a target, not a rule.",

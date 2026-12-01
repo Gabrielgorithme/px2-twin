@@ -15,27 +15,31 @@ from typing import Any
 
 import numpy as np
 
-from px2_twin.sims.shot_energy.elastic import ElasticFields, reference_2dof
+from px2_twin.sims.shot_energy.elastic import ElasticFields, bow_response, reference_2dof
 from px2_twin.sims.shot_energy.energy import (
+    CLOSURE_KEPT_MAX,
+    CLOSURE_ZETA_MIN,
     EA_BAND_N,
     EA_NOMINAL_N,
     LATCHED_X_CORE04,
     ZETA_BAND,
     ZETA_NOMINAL,
+    ClosureDomainError,
     ShotPath,
+    dry_fire_rigid_bound,
     dry_fire_speed,
     launch,
 )
+from px2_twin.sims.shot_energy.sim import ENERGY_RANGE_E35
 from px2_twin.sims.shot_energy.masses import GRAIN_G, _rot, load_mass_model, virtual_mass
 
-# Energy for the shot, J above brace, frozen preset, E 35 GPa (simulated, E assumed).
-# STR-09 is in rework: the auditor's scratch figures (audit STR-09.1, SUP 2026-12-01 03:50) are inputs here.
-ENERGY_CASES: list[tuple[str, float | None, str]] = [
-    ("latched x -183.126, nut bend y 5.352 (draw_force here; = CORE-04 19.78 - 0.285; = STR-09 as first submitted 19.497)",
-     None, "simulated here"),
-    ("today's CAD nut, face y 3.4 (AUD scratch, STR-09.1) - lowest", 18.766, "AUD scratch, not audited"),
-    ("nut pivot z 16.0, first geometry, latched x -182.058 (AUD scratch; draw_force here gives 18.956)", 18.956,
-     "AUD scratch, reproduced here"),
+# Energy for the shot, J above brace, frozen preset, E 35 GPa (simulated, E assumed). SUP 2026-12-01 06:55: STR-09 is
+# merged (docs/strings/baseline.md section 8); the string (STR-11) and the nut pivot (TRIG-14) are open, so the shot is
+# shown over the range 18.7 to 19.6 J and no single figure is called as-built. The range is in sim.ENERGY_RANGE_E35.
+ENERGY_CASES: list[tuple[str, float | None, str]] = [(f"{lab} [range]", e, src) for lab, e, src in ENERGY_RANGE_E35] + [
+    ("draw_force path: latched x -183.126 on the 2026-11-29 CAD Load kink y 5.352 (comparison only; the path of "
+     "the detailed tables below)", None, "simulated here"),
+    ("nut pivot z 16.0, latched x -182.058, CAD Load kink (comparison only; TRIG-14)", 18.956, "simulated here"),
 ]
 
 STEEL_DENSITY = 7.7  # g/cm^3, CAD-01 "Alloy Steel"
@@ -116,6 +120,11 @@ STRING_DENSITIES = (4.0, 5.0, 6.9)  # g/m, BAL-01 band
 LIMB_E_GPA = (30.0, 35.0, 40.0)  # audit standard: sensitivity to the assumed E
 
 
+def _cell(r: dict) -> str:
+    """Efficiency, starred when the row is outside the closure's domain (reference solution)."""
+    return f"{r['efficiency']:.3f}" + ("" if r["method"] in ("closure", "rigid") else "*")
+
+
 def _string_overrides(mu: float) -> dict:
     src = {"provenance": "assumed", "source": f"sensitivity: string linear density {mu} g/m (BAL-01 band 4.0-6.9)"}
     return {k: {"value": mu, **src} for k in ("string_primary_linear_density", "string_secondary_linear_density")}
@@ -135,7 +144,8 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
     e_l = path.energy_above_brace(s_l)
     e_f = path.energy_above_brace(float(path.s[-1]))
     print(f"E above brace: latched {e_l:.4f} J, full draw {e_f:.4f} J (U latched {e_l + path.U_brace:.4f}, full {e_f + path.U_brace:.4f})")
-    print(f"dry-fire nock speed (no bolt, rigid path): {dry_fire_speed(path, s_l):.1f} m/s")
+    print(f"dry fire (no bolt), elastic string EA {EA_NOMINAL_N/1e3:.0f} kN, zeta {ZETA_NOMINAL}: nock crosses brace at "
+          f"{dry_fire_speed(path, s_l, fields=fld):.1f} m/s; rigid-string bound sqrt(2E/m0) {dry_fire_rigid_bound(path, s_l):.1f} m/s (not a result)")
     print(f"18.956 J check: draw_force at x -182.058 gives {path.energy_above_brace(path.s_at_x(-182.058)):.4f} J")
     k_half = EA_NOMINAL_N / float(fld.leff[0])
     print(f"string spring per half at EA {EA_NOMINAL_N/1e3:.0f} kN: {k_half:.0f} N/mm (length {fld.leff[0]:.1f} mm); bow mass on the string "
@@ -145,8 +155,8 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
     # 1. bolt sweep at nominal, with the rigid bound
     print(f"\n## Bolt sweep, latched start, EA {EA_NOMINAL_N/1e3:.0f} kN, zeta {ZETA_NOMINAL}")
     print("| bolt gr | g | v m/s | fps | KE bolt J | eff | KE string exit J | KE bow J | string stretch J | string damping J | "
-          "peak Tp N per half (at mm) | time to brace ms | rigid bound eff | rigid v m/s |")
-    print("|---" * 14 + "|")
+          "peak Tp N per half (at mm) | time to brace ms | rigid bound eff | rigid v m/s | method (kept fraction) |")
+    print("|---" * 15 + "|")
     sweep_rows = []
     for gr, b in zip(bolts_gr, bolts):
         r = launch(path, b, s_l, fields=fld)
@@ -154,16 +164,25 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
         sweep_rows.append((r, rr))
         print(f"| {gr:.0f} | {b:.3f} | {r['v_mps']:.1f} | {r['v_fps']:.0f} | {r['KE_bolt_J']:.2f} | {r['efficiency']:.3f} | "
               f"{r['KE_string_exit_J']:.2f} | {r['KE_bow_retained_J']:.2f} | {r['E_string_stretch_J']:.2f} | {r['E_string_damping_J']:.2f} | "
-              f"{r['T_peak_N']:.0f} ({r['T_peak_at_mm']:.1f}) | {r['time_to_brace_ms']:.2f} | {rr['efficiency']:.3f} | {rr['v_mps']:.1f} |")
+              f"{r['T_peak_N']:.0f} ({r['T_peak_at_mm']:.1f}) | {r['time_to_brace_ms']:.2f} | {rr['efficiency']:.3f} | {rr['v_mps']:.1f} | "
+              f"{r['method']} ({r['closure_kept_fraction']:.3f}) |")
     res["sweep"] = [r for r, _ in sweep_rows]
     print("  dynamic tension the rigid path asks of the string (N per half, at mm): "
           + "; ".join(f"{g:.0f} gr {r['T_rigid_peak_N']:.0f}" for g, (r, _) in zip(bolts_gr, sweep_rows))
           + f"; static at the latch {float(np.interp(s_l, path.s, path.Tp)):.0f}")
 
     print("\n## Limiting cases")
-    for lab, b in (("bolt 0 g", 0.0), ("bolt 1e-4 g", 1e-4), ("bolt 0.01 g", 0.01)):
-        r = launch(path, b, s_l, None)
-        print(f"  rigid path, {lab}: nock/bolt v {r['v_mps']:.2f} m/s (dry fire sqrt(2E/m0) {dry_fire_speed(path, s_l):.2f})")
+    print(f"  zero bolt mass, elastic string (EA {EA_NOMINAL_N/1e3:.0f} kN, zeta {ZETA_NOMINAL}); closure domain: kept fraction <= "
+          f"{CLOSURE_KEPT_MAX}, zeta >= {CLOSURE_ZETA_MIN}")
+    print("| bolt g | method | v m/s | efficiency | closure kept fraction | residual mJ |")
+    print("|---" * 6 + "|")
+    for b in (0.0, 1e-6, 1e-4, 1e-2, 0.1, 0.5, 1.0, 2.0, 5.0, 8.0, 8.5, 10.0):
+        r = launch(path, b, s_l, fields=fld)
+        kf = r["closure_kept_fraction"]
+        print(f"| {b:g} | {r['method']} | {r['v_mps']:.2f} | {r['efficiency']:.4f} | {'-' if kf is None else f'{kf:.3f}'} | "
+              f"{r['balance_residual_J'] * 1e3:+.1f} |")
+    print(f"  rigid path (bound, not a result): bolt 0 g {launch(path, 0.0, s_l, None)['v_mps']:.2f} m/s, "
+          f"1e-4 g {launch(path, 1e-4, s_l, None)['v_mps']:.2f} m/s")
     _, _, _, _, p_massless = _setup(preset, design=design, cad=cad, draw_out=out)
     for k in p_massless.terms:
         p_massless.terms[k] = np.zeros_like(p_massless.terms[k])
@@ -181,19 +200,22 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
     print("|---" * (len(bolts) + 1) + "|")
     band = {}
     for ea in EA_TABLE_N:
-        effs = [launch(path, b, s_l, ea, fields=fld)["efficiency"] for b in bolts]
+        rs = [launch(path, b, s_l, ea, fields=fld) for b in bolts]
+        effs = [r["efficiency"] for r in rs]
         band[ea] = effs
-        print(f"| {ea/1e3:.0f} | " + " | ".join(f"{e:.3f}" for e in effs) + " |")
+        print(f"| {ea/1e3:.0f} | " + " | ".join(_cell(r) for r in rs) + " |")
     print("| rigid (bound) | " + " | ".join(f"{rr['efficiency']:.3f}" for _, rr in sweep_rows) + " |")
     res["band"] = band
     print(f"\n## String damping: efficiency at each bolt, EA {EA_NOMINAL_N/1e3:.0f} kN")
     print("| zeta | " + " | ".join(f"{g:.0f} gr" for g in bolts_gr) + " |")
     print("|---" * (len(bolts) + 1) + "|")
     for z in (ZETA_BAND[0], 0.02, ZETA_NOMINAL, 0.1, ZETA_BAND[1]):
-        print(f"| {z} | " + " | ".join(f"{launch(path, b, s_l, EA_NOMINAL_N, z, fields=fld)['efficiency']:.3f}" for b in bolts) + " |")
+        print(f"| {z} | " + " | ".join(_cell(launch(path, b, s_l, EA_NOMINAL_N, z, fields=fld)) for b in bolts) + " |")
+    print("  * = outside the closure's domain: the reference solution's value")
 
     # 3. the closure against the direct solution of the same elastic system
-    print("\n## Closure against the two-degree-of-freedom reference (efficiency: closure / reference / difference in points)")
+    print("\n## Closure against the two-degree-of-freedom reference (efficiency: closure / reference / difference in points; "
+          "'out' = closure outside its domain, kept fraction in brackets, the reference is the result there)")
     print("| EA kN | zeta | " + " | ".join(f"{bolts_gr[i]:.0f} gr" for i in i3) + " | reference energy drift mJ (max) |")
     print("|---" * (len(i3) + 3) + "|")
     ref_rows = []
@@ -201,10 +223,16 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
     for ea, z in cases:
         cells, drift = [], 0.0
         for i in i3:
-            r = launch(path, bolts[i], s_l, ea, z, fields=fld)
             q = reference_2dof(fld, bolts[i], s_l, ea, z)
             drift = max(drift, abs(q["energy_drift_J"]))
-            cells.append(f"{r['efficiency']:.3f} / {q['efficiency']:.3f} / {(r['efficiency'] - q['efficiency']) * 100:+.1f}")
+            try:
+                r = launch(path, bolts[i], s_l, ea, z, fields=fld, use="closure")
+                cells.append(f"{r['efficiency']:.3f} / {q['efficiency']:.3f} / {(r['efficiency'] - q['efficiency']) * 100:+.1f}")
+            except ClosureDomainError:
+                rb = bow_response(fld, bolts[i], s_l, ea, z)
+                kf = (rb["KE_bow_J"] + rb["E_stretch_J"] + rb["D_damp_J"]) / q["E_shot_J"]
+                r = launch(path, bolts[i], s_l, ea, z, fields=fld)  # the reference row, kept for ref_rows
+                cells.append(f"out ({kf:.2f}) / {q['efficiency']:.3f}")
             ref_rows.append({"ea_N": ea, "zeta": z, "bolt_gr": bolts_gr[i], "closure": r, "reference": q})
         print(f"| {ea/1e3:.0f} | {z} | " + " | ".join(cells) + f" | {drift * 1e3:.1f} |")
     res["reference"] = ref_rows
@@ -218,6 +246,21 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
     q0 = reference_2dof(fld, 0.0, s_l, EA_NOMINAL_N, ZETA_NOMINAL)
     print(f"  reference dry fire (no bolt), EA 300 kN: nock crosses brace at {q0['v_bolt_mps']:.0f} m/s after {q0['t_exit_ms']:.2f} ms; "
           f"peak Tp {q0['T_peak_N']:.0f} N per half; all {q0['E_shot_J']:.1f} J stay in the bow and strings")
+    print("\n## Domain of the closure: closure against reference along the bolt mass (EA kN / zeta; cells kept fraction: closure / reference eff)")
+    scan_g = (2.0, 5.0, 7.0, 8.0, 8.5, 10.0, 13.0, 16.2, 25.9)
+    print("| EA kN | zeta | " + " | ".join(f"{g:g} g" for g in scan_g) + " |")
+    print("|---" * (len(scan_g) + 2) + "|")
+    for ea, z in ((EA_BAND_N[0], ZETA_NOMINAL), (EA_NOMINAL_N, ZETA_NOMINAL), (EA_NOMINAL_N, 0.2), (EA_NOMINAL_N, 0.0), (EA_BAND_N[1], ZETA_NOMINAL)):
+        cells = []
+        for g in scan_g:
+            rb = bow_response(fld, g, s_l, ea, z)
+            q = reference_2dof(fld, g, s_l, ea, z)
+            kf = (rb["KE_bow_J"] + rb["E_stretch_J"] + rb["D_damp_J"]) / e_l
+            ec = max(e_l * (1 - kf), 0.0) * g / (g + path.m[0]) / e_l
+            mark = "" if (kf <= CLOSURE_KEPT_MAX and z >= CLOSURE_ZETA_MIN) else "*"
+            cells.append(f"{kf:.2f}: {ec:.3f}{mark} / {q['efficiency']:.3f}")
+        print(f"| {ea/1e3:.0f} | {z} | " + " | ".join(cells) + " |")
+    print("  * = outside the domain (the reference is the result); step at the edge: closure below reference by the last in-domain difference")
     if convergence:
         print("  reference time step, 154 gr, EA 300 kN, zeta 0.05:")
         for dtq in (2.0, 1.0, 0.5):
@@ -228,9 +271,12 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
     print("\n## Energy cases (bolt energy J / efficiency, nominal string)")
     print("| case | E J | " + " | ".join(f"{g:.0f} gr" for g in bolts_gr) + " |")
     print("|---" * (len(bolts) + 2) + "|")
-    for lab, e, _src in ENERGY_CASES + [("full draw (comparison only, not the shot)", e_f, "simulated here")]:
+    for lab, e, _src in ENERGY_CASES + [("full draw on the CAD Load kink (comparison only, not the shot)", e_f, "simulated here")]:
         rs = [launch(path, b, s_l, e_shot_j=e, fields=fld) for b in bolts]
-        print(f"| {lab} | {rs[0]['E_shot_J']:.3f} | " + " | ".join(f"{r['KE_bolt_J']:.2f} / {r['efficiency']:.3f}" for r in rs) + " |")
+        print(f"| {lab} | {rs[0]['E_shot_J']:.3f} | " + " | ".join(f"{r['KE_bolt_J']:.2f} / {_cell(r)}" for r in rs) + " |")
+    print("  speeds m/s at 154 / 250 / 400 gr: " + "; ".join(
+        f"{e if e is not None else e_l:.3f} J " + " / ".join(f"{launch(path, g * GRAIN_G, s_l, e_shot_j=e, fields=fld)['v_mps']:.1f}" for g in (154.0, 250.0, 400.0))
+        for _l, e, _s in ENERGY_CASES[:3]))
 
     # 5. tip mass
     eas = (EA_BAND_N[0], EA_NOMINAL_N, EA_BAND_N[1])
@@ -243,6 +289,12 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
         _, _, _, mmc, pc = _setup(preset, overrides=ov or None, design=design, cad=cad, draw_out=out)
         fc = ElasticFields(pc)
         per_c = {ea: [launch(pc, b, s_l, ea, fields=fc) for b in bolts] for ea in eas}
+        if base is not None:  # a J/g difference must come from one method: where either side is outside, both are the reference
+            for ea in eas:
+                for j, b in enumerate(bolts):
+                    if per_c[ea][j]["method"] != base[ea][j]["method"]:
+                        per_c[ea][j] = launch(pc, b, s_l, ea, fields=fc, use="reference")
+                        base[ea][j] = launch(path, b, s_l, ea, fields=fld, use="reference")
         rs = per_c[EA_NOMINAL_N]
         rg = [launch(pc, b, s_l, None) for b in bolts]
         if base is None:
@@ -253,7 +305,8 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
                          "rigid_eff": [r["efficiency"] for r in rg], "J_per_g": jpg, "m_full_g": float(pc.m[-1]),
                          "KE_by_ea": {c: [r["KE_bolt_J"] for r in v] for c, v in per_c.items()}})
         print(f"| {lab} | {float(mmc.v('tip_assembly_total')):.2f} | {dm:.2f} | "
-              + " | ".join(f"{r['KE_bolt_J']:.2f} ({r['efficiency']:.3f}) [{q['efficiency']:.3f}]" for r, q in zip(rs, rg)) + " |")
+              + " | ".join(f"{r['KE_bolt_J']:.2f} ({r['efficiency']:.3f}{'*' if r['method'] != 'closure' else ''}) [{q['efficiency']:.3f}]"
+                           for r, q in zip(rs, rg)) + " |")
     print("\n## Tip mass: J at the bolt per gram removed per side, by string EA (154 gr / 250 gr / 400 gr)")
     print("| case | " + " | ".join(f"{c/1e3:.0f} kN" for c in eas) + " | bow m_eq full draw g |")
     print("|---" * (len(eas) + 2) + "|")
@@ -324,14 +377,14 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, converge
 
     if csv_out:
         keys = ["bolt_gr", "bolt_g", "v_mps", "v_fps", "KE_bolt_J", "efficiency", "KE_string_exit_J", "KE_bow_retained_J",
-                "E_string_stretch_J", "E_string_damping_J", "T_peak_N", "time_to_brace_ms"]
+                "E_string_stretch_J", "E_string_damping_J", "T_peak_N", "time_to_brace_ms", "closure_kept_fraction"]
         with open(csv_out, "w", encoding="utf-8", newline="\n") as f:
             f.write(f"# BAL-02 energy balance, preset {preset}, start at latched x {latched_x_B} (E {e_l:.4f} J above brace), "
                     f"EA {EA_NOMINAL_N:.0f} N, zeta {ZETA_NOMINAL}. provenance: simulated on assumed masses, EA, string damping, limb E. "
                     "rigid_* = rigid-string upper bound, not a result\n")
-            f.write(",".join(keys) + ",rigid_v_mps,rigid_efficiency\n")
+            f.write(",".join(keys) + ",method,rigid_v_mps,rigid_efficiency\n")
             for r, rr in sweep_rows:
-                f.write(",".join(f"{r[k]:.4f}" for k in keys) + f",{rr['v_mps']:.4f},{rr['efficiency']:.4f}\n")
+                f.write(",".join(f"{r[k]:.4f}" for k in keys) + f",{r['method']},{rr['v_mps']:.4f},{rr['efficiency']:.4f}\n")
         print(f"\nwrote {csv_out}")
     return res
 
