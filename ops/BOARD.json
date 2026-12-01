@@ -2493,6 +2493,47 @@
     "every figure labelled simulated or assumed; no threshold or test edited; full suite green"
    ],
    "notes": "SUP 2026-12-01 11:10. CAD-11 found that the twin's primary pitch curve runs an R6 arc where the part has a straight and a hub. The pick (STR-03) waits on this."
+  },
+  {
+   "id": "CORE-28",
+   "lane": "CORE",
+   "title": "Move the drift detector's KNOWN_SNAPSHOTS / KNOWN_EXPORTS classification into a data file the CAD lane owns, guard unchanged",
+   "priority": 2,
+   "deps": [
+    "CORE-27",
+    "CORE-23"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/core/drift.py (reads the classification from data/cad_snapshots/classification.json)",
+    "data/cad_snapshots/classification.json (every current KNOWN_* entry, same wording)",
+    "ops/reports/CORE-28.md"
+   ],
+   "acceptance": [
+    "every entry now in KNOWN_SNAPSHOTS and KNOWN_EXPORTS moves to data/cad_snapshots/classification.json with identical meaning; drift output on every current snapshot is byte-identical before and after (shown in the report)",
+    "the guard is unchanged: a snapshot or export with no classification entry still fails exactly as now; a malformed or missing classification file is a failure, never a skip",
+    "no existing test edited; new tests cover: entry read from the file, unclassified snapshot still fails, malformed file fails",
+    "docs/core/ (or the drift docstring) says that a CAD task adds its own classification entry on its branch, so a new CAD snapshot no longer needs a CORE task"
+   ],
+   "notes": "SUP 2026-12-01 11:30. CAD-09, CAD-10 and CAD-11 each lost one to three sessions waiting for a CORE task that only added one dict entry (CORE-19, CORE-23, CORE-27). The guard is right; the ownership is the problem. data/cad_snapshots/ is already CAD's path, so after this CAD classifies its own files. This is not a relaxation: the same check, the same failure for unclassified files."
+  },
+  {
+   "id": "CORE-29",
+   "lane": "CORE",
+   "title": "Add a test that fails on CRLF line endings in tracked Python, Markdown and JSON files written by the lanes",
+   "priority": 2,
+   "deps": [],
+   "needs_audit": true,
+   "outputs": [
+    "tests/test_line_endings.py",
+    "ops/reports/CORE-29.md"
+   ],
+   "acceptance": [
+    "new test only; no existing test, threshold or check edited; .gitattributes (* -text) left as it is",
+    "covers git-tracked *.py under px2_twin/ and tests/, and *.md / *.json under docs/ and data/presets/; files that are CRLF on main today are listed in the report and either converted to LF in this task (byte content otherwise unchanged, shown by git diff --ignore-cr-at-eol being empty) or, if they come from an external tool (SolidWorks exports), excluded by an explicit named list with the reason",
+    "full suite green"
+   ],
+   "notes": "SUP 2026-12-01 11:30. CRLF rewrites failed CORE-02 #1, CORE-03 #3 and CORE-20 #1, each a full audit cycle (20-40 min on these PCs) for line endings only. A test catches it before submit. Adding a check is tightening, not relaxing."
   }
  ],
  "parked_for_gabriel": [
@@ -2514,7 +2555,8 @@
   {
    "id": "G-06",
    "what": "TRIG-03 nut catch blade: 0.65 knife-blade inserts cannot close B3 (outboard retention) in the current nut layout. Options: A hardened ground insert >= 1.0 thick with a 0.35 tip step (flat 174 MPa, tip 181 MPa as released, bond-alone bound 10.04 MPa at 600 N mu 0.30); B nut/sear layout change for a keyed 0.65 blade (every TRIG-01 number changes); C nose roller on a dowel >= 4 mm (layout change, changes latch friction); D coupon test of the bonded blade.",
-   "why": "A departs from your brief 2.1 (knife blades), so the lane parked it for you. Loads simulated, stresses assumed hand calcs. SUP would take A: strong over minimal, keeps the converged TRIG-01 layout. docs/trigger_v3/trig03_rework.md on task/TRIG-03."
+   "why": "A departs from your brief 2.1 (knife blades), so the lane parked it for you. Loads simulated, stresses assumed hand calcs. SUP would take A: strong over minimal, keeps the converged TRIG-01 layout. docs/trigger_v3/trig03_rework.md on task/TRIG-03.",
+   "answered": "2026-12-01 11:24, Gabriel: option A (insert >= 1.0 thick, tip step 0.35, s_in 2.88). TRIG-03 unparked to rework by SUP 11:28."
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "task": "VIS-01",
- "state": "rework",
+ "state": "needs_audit",
  "audits": 2,
  "attempts": 0,
  "history": [
@@ -101,12 +101,26 @@
    "to": "rework",
    "by": "SUP",
    "note": "tests fail on main after merge:\nbute__(\"exception\")\n>       raise exc_type(*exc_args)\nE       ModuleNotFoundError: No module named 'networkx'\n\nC:\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\trimesh\\exceptions.py:35: ModuleNotFoundError\n============================== warnings summary =============="
+  },
+  {
+   "t": "2026-12-01T12:15:35+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "VIS",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T12:40:06+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "VIS",
+   "note": ""
   }
  ],
  "branch": "task/VIS-01",
- "by": "SUP",
- "time": "2026-12-01T09:46:11+01:00",
- "note": "tests fail on main after merge:\nbute__(\"exception\")\n>       raise exc_type(*exc_args)\nE       ModuleNotFoundError: No module named 'networkx'\n\nC:\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\trimesh\\exceptions.py:35: ModuleNotFoundError\n============================== warnings summary ===============================\n..\\..\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\npx2_twin/sims/draw_force/test_sections_ripped.py::test_ripped_I_and_A_against_integration[20.0-5.0]\npx2_twin/sims/draw_force/test_sections_ripped.py::test_ripped_I_and_A_against_integration[22.5-5.0]\npx2_twin/sims/draw_force/test_sections_ripped.py::test_ripped_I_and_A_against_integration[20.0-6.0]\n  C:\\PX2work\\merge\\px2_twin\\sims\\draw_force\\test_sections_ripped.py:30: IntegrationWarning: The occurrence of roundoff error is detected, which prevents \n    the requested tolerance from being achieved.  The error may be \n    underestimated.\n    q = quad(lambda z: z * _width_at(z, w, t), -r, r, epsabs=1e-12, epsrel=1e-12, limit=200)[0]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED px2_twin/sims/string_opt/test_track.py::test_track_file_reproduces_from_the_mesh\n",
- "commit": "50f151913db04316e78a74a79aa05d45a723b4fa",
+ "by": "VIS",
+ "time": "2026-12-01T12:40:06+01:00",
+ "note": "",
+ "commit": "4c4e9563f0248482015ac55fff901ac48b8348b9",
  "auditor": "AUD-M2"
 }
