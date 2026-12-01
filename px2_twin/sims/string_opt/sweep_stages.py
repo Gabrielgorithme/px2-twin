@@ -68,6 +68,16 @@ def _strip_anchors() -> list[tuple[float, float]]:
     return out
 
 
+def _has_tangent(post) -> bool:
+    from px2_twin.sims.string_opt.sweep import ref_cable_length
+
+    try:
+        ref_cable_length(post)
+        return True
+    except ValueError:
+        return False
+
+
 REFINE = {
     # energy optimum along the no-tangent line; cable near its reference, where the energy peaks (audit O1)
     "refine_energy": dict(anchors=_strip_anchors, dLs=[-2.5, 0.0, 2.5, 5.0]),
@@ -75,6 +85,14 @@ REFINE = {
     "refine_fill": dict(
         anchors=lambda: [(x, y) for x in (-120.0, -117.5, -115.0, -112.5) for y in (40.0, 42.5, 45.0, 47.5, 50.0, 55.0)],
         dLs=[-17.5, -15.0, -12.5, -10.0, -7.5, -5.0, 0.0]),
+    # refine_fill put the best fill on its own forward, inward edge (B(-112.5, 40)), and the solved axle path
+    # leaves more room there than the audit's estimate: 2.5 mm grid up to the no-tangent line
+    "refine_corner": dict(
+        # every 2.5 mm anchor of x -115..-102.5, y 35..50 that has a cable tangent and is not in refine_fill
+        anchors=lambda: [(-115.0, 37.5), (-110.0, 42.5), (-110.0, 45.0), (-110.0, 47.5), (-110.0, 50.0),
+                         (-107.5, 45.0), (-107.5, 47.5), (-107.5, 50.0), (-105.0, 47.5), (-105.0, 50.0),
+                         (-102.5, 50.0)],
+        dLs=[-17.5, -15.0, -12.5, -10.0, -7.5]),
 }
 
 
