@@ -276,7 +276,7 @@ def _stl_vertices(path):
 
 @needs_cad01
 def test_cad01_tip_frame_matches_limb_mesh():
-    """Tip angle taken from LimbClamp-1 agrees with the straight clamped end of the Load limb mesh,
+    """Tip angle taken from LimbClamp-1 agrees with the straight tip end of the Load limb mesh,
     and the snapshot axle offset (40, 7.76) is recovered from that mesh."""
     tr = json.loads((CAD01 / "transforms.json").read_text(encoding="utf-8"))["components"]
     c = tr["A. Riser-1/25mm Limb-1"]
@@ -285,7 +285,7 @@ def test_cad01_tip_frame_matches_limb_mesh():
     edge = v[np.abs(v[:, 2] - v[:, 2].max()) < 0.01][:, :2]
     root = np.asarray(CAD.limb.clamp_B, float)
     edge = edge[np.argsort(np.hypot(*(edge - root).T))]
-    end, start = edge[-1], edge[-2]  # last mesh segment = the 50 mm inside the tip clamp
+    end, start = edge[-1], edge[-2]  # last mesh segment = the 50 mm straight at the tip (the clamp grips 30 to 50)
     assert math.isclose(float(np.hypot(*(end - start))), 50.0, abs_tol=0.05)
     ang = math.degrees(math.atan2(*(end - start)[::-1]))
     mm = load_mass_model(DESIGN, CAD, cad_export=CAD01)

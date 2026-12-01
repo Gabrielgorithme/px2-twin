@@ -186,7 +186,7 @@ def _mesh_xy_load(export_dir: Path, transforms: dict, name: str) -> np.ndarray |
 # CAD component names of the +Y side (groups.json of CAD-01). The -Y side is its mirror image.
 CAD_CAM = "A. Cam-1/LeftCam-1"
 CAD_TIP_SUBASSEMBLY = "A. Cam-1"
-# x axis of this part runs along the clamped limb, pointing to the limb root (checked against
+# x axis of this part runs along the straight limb tip, pointing to the limb root (checked against
 # the Load limb mesh in docs/ballistics/masses.md section 6)
 CAD_TIP_REF_PART = "A. Cam-1/LimbClamp-1"
 # parts that grip the limb at the tip (the screws pass beside the limb, in z)
@@ -743,7 +743,7 @@ SENSITIVITY_CASES: list[tuple[str, Any]] = [
     ("cam radius of gyration -10 %", lambda m: {"cam_radius_of_gyration": 0.9 * m.v("cam_radius_of_gyration")}),
     ("cam radius of gyration +10 %", lambda m: {"cam_radius_of_gyration": 1.1 * m.v("cam_radius_of_gyration")}),
     ("cam CoM on the axle", lambda m: {"cam_com_local": [0.0, 0.0]}),
-    ("tip rest CoM 3 mm toward the clamp middle", lambda m: {"tip_rest_com_local": [m.v("tip_rest_com_local")[0] - 3.0, m.v("tip_rest_com_local")[1]]}),
+    ("tip rest CoM 3 mm toward the limb root", lambda m: {"tip_rest_com_local": [m.v("tip_rest_com_local")[0] - 3.0, m.v("tip_rest_com_local")[1]]}),
     ("tip rest CoM 3 mm outboard", lambda m: {"tip_rest_com_local": [m.v("tip_rest_com_local")[0], m.v("tip_rest_com_local")[1] + 3.0]}),
     ("tip rest radius of gyration -30 %", lambda m: {"tip_rest_radius_of_gyration": 0.7 * m.v("tip_rest_radius_of_gyration")}),
     ("tip rest radius of gyration +30 %", lambda m: {"tip_rest_radius_of_gyration": 1.3 * m.v("tip_rest_radius_of_gyration")}),

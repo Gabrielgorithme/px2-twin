@@ -58,7 +58,7 @@
     "tip_rest_com_local": {
       "value": [30.0, 4.0],
       "unit": "mm (tip frame: x along the limb tangent at the free-length end, y outboard)",
-      "range_note": "sensitivity run with the CoM on the axle (40.0, 7.76) and at the clamp middle (25, 0)",
+      "range_note": "handoff-only estimate; with the CAD in, the sensitivity moves the CAD CoM 3 mm toward the limb root and 3 mm outboard (masses.md section 4)",
       "provenance": "assumed",
       "source": "Handoff-only estimate, made before the CAD export: clamps, spacers, screws and axle pin minus the cam, placed between the middle of the 50 mm tip straight (25, 0) and the axle (40, 7.76). The CAD puts the clamp parts at 30 to 50 mm and the CoM at (40.0, 2.6).",
       "cad_components": ["A. Cam-1"]
