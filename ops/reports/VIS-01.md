@@ -1,9 +1,19 @@
 # VIS-01 3D viewer skeleton
-Branch `task/VIS-01`, 22 commits ahead of origin/main (merged at `ccfcbb2`+77), 2026-12-01. PC Winder. Rework after audit `ops/audits/VIS-01.1.md`; the first report is in `ops/reports/_archive/VIS-01_v1_2026-12-01.md`.
+Branch `task/VIS-01`, 24 commits ahead of origin/main (merged at `37d0406`), 2026-12-01. PC Winder. Third pass: SUP sent the audited branch (audit #2 PASS, `ops/audits/VIS-01.2.md`) back at 09:46 because the tests failed on main after the merge. Audit #1's answer is below. The audit #2 report is in `ops/reports/_archive/VIS-01_v2_2026-12-01.md`, the first report in `ops/reports/_archive/VIS-01_v1_2026-12-01.md`.
 
 `PY` = `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe`; `S` = `C:\PX2work\run\VIS.scratch` (probes, logs, mutants; not committed).
 
 ## Result
+
+## Rework 09:46 (tests fail on main after merge, `networkx`)
+
+| Item | Value | Label |
+|---|---|---|
+| Cause | `ModuleNotFoundError: networkx`, raised inside trimesh. It comes from `px2_twin/sims/string_opt/test_track.py` (STR-02): `trimesh.Trimesh.section()` needs networkx. It is not VIS code. VIS's own trimesh test loads the GLB scene, and that still works with networkx blocked (`sys.modules['networkx']=None`: 191 geometry nodes). SUP's note on CORE-19 says the same: the MSI venv lacked networkx. | measured |
+| Fix | merged origin/main (`37d0406`). The one conflict was `ops/run/requirements.extra.txt` (add/add); it now holds the union: `cascadio==0.1.1`, `networkx` (main's line, unpinned as SUP wrote it), `trimesh==5.2.2`, `websocket-client==1.9.2`. No code or test changed. | — |
+| Full suite after the merge | `PY -m pytest -q`: 379 tests, 379 passed, 0 skipped, 0 failed, exit 0, 22 min 45 s (12:16:40 to 12:39:25). The trimesh tests and `test_track` ran because networkx 3.7 and trimesh 5.2.2 are in the Winder venv. Log: `Sull_suite_merge3.txt`. The pyproject `addopts=-q` plus `-q` means pytest prints no summary line, so the counts are taken from the progress dots and the exit code. | — |
+| Render run | not rerun: no file under `px2_twin/web/`, `tools/` or `data/meshes/` changed since `50f1519` (audit #2 reran it: 14/14, 274.8 s). | — |
+
 
 The 3D view of the first submission, with the eleven audit findings answered. Headline numbers:
 
@@ -68,7 +78,7 @@ Noticed and fixed besides:
 
 Render run of record: `docs/show/checks/render_checks.json` (`"lite": false`, `"backend": "swiftshader"`, window 1600×1000, `elapsed_s` 301.2, `cpu_load_pct_start` 17, `cpu_load_pct_end` 17, `profile_removed` true, every step `"page": "visible"`, `"tabs": 1`; taken while this lane's full pytest run was going, 3 pytest processes on the PC). All 14 PNGs are from that run, on the submitted code. No `--lite` run is part of the evidence any more.
 
-SUP's four points (04:20): (1) Return and the mirror halves are now labelled `assumed` on screen; launch and after-shot show "no simulation". (2) API and 2D defaults unchanged and now tested; the 3D bar names its preset, and its overrides. (3) Default run: PASS, 301.2 s, load above. (4) `requirements.extra.txt` unchanged (cascadio, trimesh, websocket-client); no new package this session.
+SUP's four points (04:20): (1) Return and the mirror halves are now labelled `assumed` on screen; launch and after-shot show "no simulation". (2) API and 2D defaults unchanged and now tested; the 3D bar names its preset, and its overrides. (3) Default run: PASS, 301.2 s, load above. (4) `requirements.extra.txt`: cascadio, trimesh, websocket-client (this lane), plus networkx (main, for STR-02's test). No package was installed this session.
 
 ## Assumptions
 
