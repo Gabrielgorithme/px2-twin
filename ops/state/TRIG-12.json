@@ -1,7 +1,7 @@
 {
  "task": "TRIG-12",
- "state": "rework",
- "audits": 3,
+ "state": "audited",
+ "audits": 4,
  "attempts": 0,
  "history": [
   {
@@ -94,12 +94,40 @@
    "to": "rework",
    "by": "SUP",
    "note": "SUP 18:40 per Gabriel (request SUP-1796145630): rework with audit TRIG-12.3 'What closes them'. F1: restate every merged-v3 N_st figure on the basis it was computed on (spine rows on the frame maximum over pre-break poses; latched worst-over-mu rows shown as latched-pose figures with up to x1.116 on"
+  },
+  {
+   "t": "2026-12-01T21:10:43+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T21:56:15+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T22:00:57+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T22:06:41+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W",
+   "note": "audit #4 pass"
   }
  ],
  "branch": "task/TRIG-12",
- "by": "SUP",
- "time": "2026-12-01T18:37:31+01:00",
- "note": "SUP 18:40 per Gabriel (request SUP-1796145630): rework with audit TRIG-12.3 'What closes them'. F1: restate every merged-v3 N_st figure on the basis it was computed on (spine rows on the frame maximum over pre-break poses; latched worst-over-mu rows shown as latched-pose figures with up to x1.116 on the pull path, or restated on the frame maximum; fix section 8 and the TRIG-02 line, amend any request to TRIG-02). F2: print the sixth row (600 N mu 0.30) and the N_st run maxima (latched, frame max, pose). Nothing else; model and R8 passed. Gabriel's one unpark for this task.",
- "commit": "d41520320c0e808fe5d2c9dacd7559c2f19298ce",
+ "by": "AUD-W",
+ "time": "2026-12-01T22:06:41+01:00",
+ "note": "audit #4 pass",
+ "commit": "a0c789f1039c0b0dbaa00aa4a1e34078d907898f",
  "auditor": "AUD-W"
 }

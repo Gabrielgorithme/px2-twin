@@ -52,6 +52,8 @@ The SolidWorks files are not in git. What the other lanes need from you is:
 - `data/cad_snapshots/<date>_<what>.json`: the geometry the simulations read. Every value with the dimension or entity it came from.
 - `docs/cad/CAD_CHANGES_<date>.md`: one entry per change, in the style of the 2026-11-29 file: what was, what is, why, what the twin must update.
 
+Any new file in `data/cad_snapshots/` or entry in `data/cad_exports/` gets its own entry in `data/cad_snapshots/classification.json` on your branch (`not read yet: <what it holds>` or `not a CAD reading: ...`); see `docs/core/drift.md`, "When the next CAD pass lands". Without it `tools/drift.py` exits 3 and your merge fails. Never relabel or remove the five `read` entries: the file then counts as malformed (exit 2).
+
 World to B: the CAD change log states that PX2 world = B, while frame P (Preload-based data) is B shifted by 5.24 mm in x. Do not take either on trust. Verify against landmarks (nut pivot (−185.99, 16.0), trigger pivot (−215.89, 6.00), lever pivot (−229.89, 6.0)) and report the residuals in every export.
 
 ## The trigger
