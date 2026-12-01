@@ -59,7 +59,7 @@ FIELDS = [
     "cam_rot_deg", "brace_Tp_N", "brace_Ts_N", "full_Tp_N", "full_Ts_N", "lever_full",
     "axle_full_N", "axle_axial_N", "axle_transverse_N", "column_angle_deg", "axle_dir_deg",
     "work_err_mJ", "pw_err_N", "monotonic", "n_points", "first_draw_mm", "draw_at_peak_mm",
-    "F_mid_over_peak", "runtime_s",
+    "F_mid_over_peak", "hand_N", "hand_at_draw_mm", "runtime_s",
 ]
 
 
@@ -105,6 +105,7 @@ def solve_case(dLp: float, dLs_rel: float, post: tuple[float, float], width=REF_
         return row
     hooks = np.array([p.hook_N for p in out.points])
     draws = np.array([p.draw_mm for p in out.points])
+    hand = _hand(d, cad, out)
     f_mid = float(np.interp(0.5 * m.stroke_mm, draws, hooks))
     status = classify(m)
     # sanity: a solution that does not conserve energy or is not monotonic is flagged, not used
@@ -121,12 +122,28 @@ def solve_case(dLp: float, dLs_rel: float, post: tuple[float, float], width=REF_
         axle_dir_deg=m.axle_full.direction_deg, work_err_mJ=m.work_energy_diff_J * 1000.0,
         pw_err_N=m.pointwise_dUdx_err_max_N, monotonic=m.monotonic, n_points=m.n_points,
         first_draw_mm=m.first_draw_mm, draw_at_peak_mm=m.draw_at_peak_mm, F_mid_over_peak=f_mid / m.peak_hook_N,
+        hand_N=hand[0], hand_at_draw_mm=hand[1],
         runtime_s=time.perf_counter() - t0,
     )
     if keep_curve:
         row["curve"] = dict(draw=draws.tolist(), hook=hooks.tolist(),
                             strain=[p.strain_pct for p in out.points], phi=[p.phi_deg for p in out.points])
     return row
+
+
+def _hand(design, cad, out) -> tuple[float, float]:
+    """Max lever hand force over the stroke (carriage_statics, read-only use) and where it occurs.
+
+    carriage_statics is linear in the string force (Coulomb contacts, sign pattern independent of scale),
+    so the hand force scales with E*I like every force here (tested)."""
+    from px2_twin.sims.carriage_statics.sim import SIM as CARRIAGE_SIM
+
+    try:
+        cs, _ = CARRIAGE_SIM.run(design, cad, {"draw_force": out})
+    except Exception:
+        return float("nan"), float("nan")
+    pk = max(cs.points, key=lambda p: p.hand_N)
+    return float(pk.hand_N), float(pk.draw_mm)
 
 
 def _job(args):
@@ -198,7 +215,7 @@ def scale_row(r: dict, width: float, thick: float, E: float, mode: str = "scaled
     k = (E / REF_E) * I_single(width, thick, mode) / I_single(REF_W, REF_T, "scaled_25mm")
     return dict(peak_N=r["peak_N"] * k, stored_J=r["stored_J"] * k, strain_pct=r["strain_pct"] * thick / REF_T,
                 full_Tp_N=r["full_Tp_N"] * k, full_Ts_N=r["full_Ts_N"] * k, brace_Tp_N=r["brace_Tp_N"] * k,
-                axle_full_N=r["axle_full_N"] * k)
+                axle_full_N=r["axle_full_N"] * k, hand_N=r.get("hand_N", float("nan")) * k)
 
 
 def membrane_strain_pct(r: dict, width: float, thick: float) -> float:

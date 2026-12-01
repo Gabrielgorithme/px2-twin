@@ -45,7 +45,7 @@ def test_section_and_E_are_exact_scalings(ref_row, width, thick, E, mode):
     assert ref_row["status"] == "ok"
     direct = solve_case(*GEOM, width=width, thick=thick, E=E, section_mode=mode)
     scaled = scale_row(ref_row, width, thick, E, mode)
-    for k in ("peak_N", "stored_J", "full_Tp_N", "full_Ts_N", "brace_Tp_N", "axle_full_N"):
+    for k in ("peak_N", "stored_J", "full_Tp_N", "full_Ts_N", "brace_Tp_N", "axle_full_N", "hand_N"):
         assert math.isclose(direct[k], scaled[k], rel_tol=1e-6), k
     assert math.isclose(direct["strain_pct"], scaled["strain_pct"], rel_tol=1e-6)
     for k in ("fill", "stroke_mm", "cam_rot_deg", "brace_x", "column_angle_deg"):

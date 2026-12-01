@@ -37,15 +37,27 @@ C = dict(blue="#257de0", orange="#f47230", aqua="#00b894", yellow="#f2a600", mag
 
 
 def load(src: Path) -> list[dict]:
-    rows, seen = [], set()
+    """All sweep rows, one per geometry. hand.csv re-solves rows to add the hand force; it is merged in."""
+    rows, seen = [], {}
+    hand = {}
     for f in sorted(src.glob("*.csv")):
         for r in read_rows(f):
             key = (r["dLp_mm"], r["dLs_rel_mm"], r["post_x"], r["post_y"])
+            if f.stem == "hand":
+                hand[key] = r
+                continue
             if key in seen:
                 continue
-            seen.add(key)
+            seen[key] = r
             r["stage"] = f.stem
             rows.append(r)
+    for key, h in hand.items():
+        r = seen.get(key)
+        if r is not None and r.get("hand_N") is None:
+            for k in ("peak_N", "fill", "strain_pct"):  # same geometry, same solution
+                if h.get(k) is not None and r.get(k) is not None and abs(h[k] - r[k]) > 1e-6 * max(1.0, abs(r[k])):
+                    raise RuntimeError(f"hand pass does not reproduce {key} {k}: {h[k]} vs {r[k]}")
+            r["hand_N"], r["hand_at_draw_mm"] = h["hand_N"], h["hand_at_draw_mm"]
     return rows
 
 
@@ -57,19 +69,38 @@ def derive(r: dict, t: float) -> dict:
     kappa = r["strain_pct"] / 100.0 / (REF_T / 2.0)  # 1/mm, geometry only
     ei_ref = 2.0 * REF_E * 1000.0 * I_single(REF_W, REF_T)
     eta = r["stored_J"] * 1000.0 / (ei_ref * kappa**2 * L_FREE)  # dU / (EI kappa_max^2 L), both sides
+    hand = r.get("hand_N")
     return dict(width=w, eps_bend=eps_b, eps=eps_b + eps_m, eps_membrane=eps_m, eta=eta,
-                stored517=PEAK_NOMINAL_N * r["fill"] * r["stroke_mm"] / 1000.0)
+                stored517=PEAK_NOMINAL_N * r["fill"] * r["stroke_mm"] / 1000.0,
+                hand517=(hand * PEAK_NOMINAL_N / r["peak_N"]) if hand is not None and hand == hand else None)
 
 
-def feasible(r: dict, t: float, cap: float, wmax: float = WMAX) -> bool:
+HAND_TODAY_N = 100.93  # today's build, carriage_statics, simulated (North Star default "about 100 N")
+
+
+def feasible(r: dict, t: float, cap: float, wmax: float = WMAX, hand_cap: float | None = None) -> bool:
     if r["status"] != "ok":
         return False
     d = derive(r, t)
+    if hand_cap is not None and (d["hand517"] is None or d["hand517"] > hand_cap):
+        return False
     return d["eps"] <= cap and d["width"] <= wmax
 
 
-def best(rows, t, cap, wmax=WMAX):
-    c = [r for r in rows if feasible(r, t, cap, wmax)]
+ANCHOR_SETS = {
+    # all anchors searched (most need a CAD check: see map.md)
+    "any": lambda r: True,
+    # outside the body band |y| < 15 (sliders reach y 14.5) where the cable would cross the carriage path
+    "y15": lambda r: r["post_y"] >= 15.0,
+    # strings only: the CAD CableKnob post
+    "cadpost": lambda r: abs(r["post_x"] - POST0[0]) < 1e-6 and abs(r["post_y"] - POST0[1]) < 1e-6,
+}
+
+
+def best(rows, t, cap, wmax=WMAX, anchors="any", key="fill", hand_cap=None):
+    c = [r for r in rows if feasible(r, t, cap, wmax, hand_cap) and ANCHOR_SETS[anchors](r)]
+    if key == "energy":
+        return max(c, key=lambda r: r["fill"] * r["stroke_mm"]) if c else None
     return max(c, key=lambda r: r["fill"]) if c else None
 
 
@@ -100,6 +131,8 @@ def summarise(r: dict, t: float) -> dict:
         full_Tp_N_E40=r["full_Tp_N"] * k35 * 40 / 35, full_Ts_N_E40=r["full_Ts_N"] * k35 * 40 / 35,
         axle_full_N_E35=r["axle_full_N"] * k35, column_angle_deg=r["column_angle_deg"],
         F_mid_over_peak=r["F_mid_over_peak"], energy_capacity_use_eta=d["eta"],
+        hand_max_N_E35=d["hand517"], hand_max_N_E40=(d["hand517"] * 40 / 35) if d["hand517"] else None,
+        hand_at_draw_mm=r.get("hand_at_draw_mm"),
         anchor_moved=not (abs(r["post_x"] - POST0[0]) < 1e-6 and abs(r["post_y"] - POST0[1]) < 1e-6),
         provenance="simulated (E assumed 35, 30-40 GPa; section scaled_25mm assumed)",
     )
@@ -273,6 +306,14 @@ def main(argv=None):
             key = f"t{t:.0f}_cap{cap}"
             picks[key] = summarise(b, t) if b else None
             lims[key] = limiting(rows, b, t, cap)
+            for anchors in ("y15", "cadpost"):
+                b = best(rows, t, cap, anchors=anchors)
+                picks[f"{key}_{anchors}"] = summarise(b, t) if b else None
+            b = best(rows, t, cap, key="energy")
+            picks[f"{key}_maxenergy"] = summarise(b, t) if b else None
+            for anchors in ("any", "y15", "cadpost"):
+                b = best(rows, t, cap, anchors=anchors, hand_cap=HAND_TODAY_N)
+                picks[f"{key}_{anchors}_hand"] = summarise(b, t) if b else None
     # frontier of fill against strain cap, t 5 and t 6
     frontier = {}
     for t in (5.0, 6.0):
