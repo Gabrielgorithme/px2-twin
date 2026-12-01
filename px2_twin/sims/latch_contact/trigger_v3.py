@@ -329,6 +329,16 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
             zone = _circle(Q, 0.15)
             broken = _largest(unary_union([broken.difference(zone), _break(cut, float(sb)).intersection(zone)])
                               .buffer(1e-7).buffer(-1e-7))
+        g_r = float(step.get("groove_r_mm", 0.0))
+        if g_r > 0:
+            # TRIG-03 rework 3 (audit TRIG-03.3 F1/F2): radiused relief groove in the insert's tip back at the rebate
+            # root, cut before hardening: centre on the tip back plane, g_r outboard of the shoulder line, so the
+            # groove is tangent to the shoulder face and replaces the sharp inside corner. The 7075 step's top
+            # inboard corner sits under it and needs no break to clear a root fillet.
+            gc = s0 - t_in * g_r - d * (tb - hs)
+            blade_g = broken.difference(_circle(gc, g_r))
+            broken = _largest(blade_g.buffer(1e-7).buffer(-1e-7))
+            L["_nut_groove"] = {"centre": gc + shift, "r": g_r}
         blade = affinity.translate(broken, *shift)
         if step.get("clip_to_periphery", True):
             # the same R_p sector polygon the body was built from: the step cannot stand outside the periphery
@@ -349,6 +359,21 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
     body = body.difference(pocket)
     if step_body is not None:
         body = _largest(unary_union([body, step_body]).buffer(1e-6).buffer(-1e-6))
+    fr = (step or {}).get("floor_relief")
+    if fr:
+        # TRIG-03 rework 3 (audit TRIG-03.3 F3c): the strips of the deep floor that the Ø2 profile pass cannot reach
+        # (its R1.0 corner next to the step face and the inboard wall) are filed as reliefs below the milled floor,
+        # not as seating faces. The step face and the inboard wall are filed square down into them.
+        depth = float(fr["depth_mm"])
+        s0f = b + t_in * float(step["len_mm"])
+        a_ = C + t_in * p["ns_blade_len_in_mm"]
+        floor = -d * tb
+        strips = [(s0f, s0f + t_in * float(fr["step_side_len_mm"])), (a_ - t_in * float(fr["wall_side_len_mm"]), a_)]
+        for q0, q1 in strips:
+            rel = Polygon([q0 + floor + d * 1e-4, q1 + floor + d * 1e-4, q1 + floor - d * depth, q0 + floor - d * depth])
+            body = _largest(body.difference(affinity.translate(rel, *shift)))
+        L["_nut_floor_relief"] = {"depth_mm": depth, "strips": [(q0 + floor + shift, q1 + floor + shift)
+                                                                  for q0, q1 in strips]}
     feats.append({"feature": "catch_blade_insert", "material": "SK5/1095 ~Rc60, ground face = contact",
                   "len_mm": p["ns_blade_len_in_mm"] + out_len, "thick_mm": tb,
                   "pocket": f"{tb - (p['blade_t_mm'] - p['blade_pocket_depth_mm']):.2f} deep, square ends: ENGRAVE + FILE (±0.05)", "contact_to_outer_edge_mm": out_len,
@@ -377,6 +402,26 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
                       "assembly": ("pocket walls and floors buttered; insert seated and pushed outboard against the step "
                                    "face while the bond cures; squeeze-out at both ends"),
                       "why": "7075 wall backs the blade in the outboard drag direction at release (R9c, review B3)"})
+        g_r, fr = float(step.get("groove_r_mm", 0.0)), step.get("floor_relief")
+        if g_r > 0 or fr:
+            # rework 3 (audit TRIG-03.3): reliefs instead of toleranced breaks; fit sequence step first, rebate to it.
+            # Build spec in full: docs/trigger_v3/trig03_rework3.md
+            f = feats[-1]
+            f.update({"groove_r_mm": g_r, "floor_relief": fr})
+            f["pocket"] = (f"deep floor {tb - land:.2f} below the land, step top {hs:g} above the deep floor over the last "
+                           f"{Ls:g} mm, clipped to the R{p['ns_R_periphery_mm']:g} periphery. Deep floor: Ø2 profile "
+                           "finishing pass. Floor reliefs filed {:g} below the milled floor over {:g} in front of the step "
+                           "face and {:g} in front of the inboard wall (not seating faces); step face and inboard wall "
+                           "filed square down into them. Step top: left high, measured, skimmed until the step reads "
+                           "0.35-0.37 (DTI). Step top inboard edge sharp, deburred only (no visible facet at 10x)"
+                           ).format(*(fr["depth_mm"], fr["step_side_len_mm"], fr["wall_side_len_mm"]) if fr else (0, 0, 0))
+            f["blade"] = (f"rebate {hs:g} nominal (= measured step + 0.00..0.02 after lapping) x {Ls:g} long; R {g_r:g} "
+                          "groove in the tip back tangent to the shoulder face, cut before hardening; shoulder-bottom "
+                          "edge sharp, deburred only (no visible facet at 10x); tip >= 0.61 (micrometer); back long "
+                          "edges deburred <= 0.05")
+            f["seat"] = ("drawn seated: rebate depth = step height. Rebate milled 0.02 shallow of the measured step before "
+                         "hardening, tip back lapped after hardening until the insert seats without rocking and a 0.02 "
+                         "feeler does not enter under the tip (rebate - step 0.00..+0.02)")
     # final edge break on the assembled outline: the blade/body junctions (catch edge!) get the same break
     nut = _largest(_break(unary_union([body, blade]).buffer(1e-4).buffer(-1e-4), p["edge_break_mm"]))
     return nut, feats
