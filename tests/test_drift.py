@@ -12,8 +12,12 @@ import pytest
 
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.drift import (
+    ASBUILT_FILE,
+    DIAGNOSED,
     ENVELOPE_FILE,
     EXPLAINED,
+    KNOWN_EXPORTS,
+    PACK_DIR,
     FIELD_MAP,
     KNOWN_SNAPSHOTS,
     LATCH_FACES_FILE,
@@ -24,9 +28,10 @@ from px2_twin.core.drift import (
     compare,
     design_leaves,
     read_cad,
+    unclassified_exports,
 )
 from px2_twin.core.engine import apply_overrides, load_preset
-from px2_twin.core.paths import PRESETS_DIR, SNAPSHOTS_DIR
+from px2_twin.core.paths import EXPORTS_DIR, PRESETS_DIR, SNAPSHOTS_DIR
 from tools.drift import run as drift_cli
 
 # Frozen inputs (CLAUDE.md): their bytes must never change. Hashes taken on 2026-11-30 at commit 609050b.
@@ -36,6 +41,14 @@ FROZEN_SHA256 = {
     PRESETS_DIR / "frozen_cad_nut_z16.json": "c1d6f7253099eb85ea453634e31f0f8181b934c67d853a5eb06cb67af99cb6e7",
     SNAPSHOTS_DIR / "2026-11-29_baseline.json": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
 }
+
+
+AS_BUILT = "asbuilt_2026_12_01"  # CORE-09: the as-built preset that reads CAD-02's snapshot
+
+# Rows that are red on every as-built preset on purpose (CORE-09 acceptance): string-holding materials until TRIG-09/10 and
+# CAD-05, and the Load primary string against the twin's zero until STR-11 has run the CAD string.
+KNOWN_RED = {"latch.nut_material_name", "latch.sear_material_name", "derived:string_primary_half", "derived:string_primary_parts",
+             "derived:string_primary_kink_centre", "derived:string_primary_z", "derived:string_primary_cam_point"}
 
 
 @pytest.fixture(scope="module")
@@ -82,14 +95,37 @@ def test_cad_fields_are_all_compared(readings):
 
 
 def test_asbuilt_preset_matches_the_cad(readings):
-    rows = _rows("asbuilt_2026_11_30", readings)
+    rows = _rows(AS_BUILT, readings)
     for path, spec in FIELD_MAP.items():
-        if isinstance(spec, Cad):
+        if isinstance(spec, Cad) and path not in KNOWN_RED:
             assert rows[path].status in ("match", "explained"), rows[path]
     for k in ("alpha_stow", "alpha_catch", "alpha_full_draw", "alpha_rear_stop", "crank_margin_stow"):
         assert rows[f"derived:{k}"].status == "match", rows[f"derived:{k}"]
-    # The two remaining drifts are CAD asymmetries the twin's mirror models cannot represent (filed with the CAD lane).
-    assert {f for f, r in rows.items() if r.status == "drift"} == {"derived:midarm_neg_band_y", "derived:secondary_post_neg_B"}
+    # The two CAD asymmetries the twin's mirror models cannot represent (cause named by CAD-02, still red), plus the rows
+    # that stay red on purpose. Nothing else.
+    assert {f for f, r in rows.items() if r.status == "drift"} == {"derived:midarm_neg_band_y", "derived:secondary_post_neg_B"} | KNOWN_RED
+    assert not [f for f, r in rows.items() if r.status == "unread"]
+
+
+def test_asbuilt_2026_11_30_now_shows_the_slider_change(readings):
+    """CORE-09: the 2026-11-30 preset stays as merged; CAD-02 shows its pre-change 4.5 slider end is wrong on both sides."""
+    rows = _rows("asbuilt_2026_11_30", readings)
+    extra = {"plates_sliders.mid_bore_inner_y_mm", "derived:slider_ends_neg_y"}
+    assert {f for f, r in rows.items() if r.status == "drift"} == {"derived:midarm_neg_band_y", "derived:secondary_post_neg_B"} | KNOWN_RED | extra
+    r = rows["plates_sliders.mid_bore_inner_y_mm"]
+    assert (r.twin, r.cad) == (4.5, 3.2) and ASBUILT_FILE in r.source
+
+
+def test_new_asbuilt_preset_changes_only_what_cad02_gives():
+    a = load_preset(AS_BUILT).model_dump()
+    b = load_preset("asbuilt_2026_11_30").model_dump()
+    changed = {f"{s}.{k}" for s in a if isinstance(a[s], dict) for k in a[s] if a[s][k] != b[s][k]}
+    assert changed == {"plates_sliders.mid_bore_inner_y_mm", "lever.grip_radius_mm"}
+    assert a["plates_sliders"]["mid_bore_inner_y_mm"] == 3.2 and a["lever"]["grip_radius_mm"] == 216.77
+    # string-holding materials are not copied from the CAD into a preset (CORE-09): they stay the twin's until TRIG-09/10
+    assert (a["latch"]["nut_material_name"], a["latch"]["sear_material_name"]) == ("7075-T6", "4140 steel")
+    desc = load_preset(AS_BUILT).description
+    assert "Assumed, not read from the CAD: grip_radius_mm" in desc and "Kept from before" in desc
 
 
 def test_asbuilt_differs_from_frozen_only_where_the_cad_says():
@@ -131,7 +167,7 @@ def test_frozen_files_untouched():
 
 
 def _known_copy(tmp_path):
-    for f in (ENVELOPE_FILE, LATCH_FACES_FILE, POSITIONS_FILE):
+    for f in (ENVELOPE_FILE, LATCH_FACES_FILE, POSITIONS_FILE, ASBUILT_FILE):
         shutil.copy(SNAPSHOTS_DIR / f, tmp_path / f)
     return tmp_path
 
@@ -149,10 +185,29 @@ def test_cli_exit_codes(tmp_path, capsys):
 
 
 def test_known_snapshots_cover_the_repo_or_cli_says_stale(capsys):
-    """Either every committed snapshot is classified, or the CLI refuses with 3 (never a silent pass)."""
-    unknown = [p.name for p in SNAPSHOTS_DIR.glob("*.json") if p.name not in KNOWN_SNAPSHOTS]
+    """Either every committed snapshot and export is classified, or the CLI refuses with 3 (never a silent pass)."""
+    unknown = [p.name for p in SNAPSHOTS_DIR.glob("*.json") if p.name not in KNOWN_SNAPSHOTS] + unclassified_exports()
     rc = drift_cli(["--preset", "asbuilt_2026_11_30", "--quiet"])
     assert rc == (3 if unknown else 1)
+
+
+def test_cad02_snapshot_and_cad01_pack_are_classified_and_read():
+    """Request CORE-1796084558 / CORE-1796084709: main must not exit 3 on CAD-02's snapshot or the CAD-01 pack."""
+    assert ASBUILT_FILE in KNOWN_SNAPSHOTS and KNOWN_SNAPSHOTS[ASBUILT_FILE].startswith("read")
+    assert PACK_DIR in KNOWN_EXPORTS and KNOWN_EXPORTS[PACK_DIR].startswith("read")
+    assert drift_cli(["--preset", AS_BUILT, "--quiet"]) == 1  # red rows remain on purpose; not 3
+
+
+def test_stale_gate_watches_the_exports_folder(tmp_path, capsys):
+    """Audit CORE-01.3 out of scope 2: an unclassified export pack must stop the CLI like an unclassified snapshot."""
+    sdir = _known_copy(tmp_path / "s") if (tmp_path / "s").mkdir() is None else None
+    edir = tmp_path / "e"
+    _pack_copy(edir, *_load_pack())
+    assert drift_cli(["--snapshot-dir", str(sdir), "--exports-dir", str(edir), "--quiet"]) == 1
+    (edir / "2026-12-02_v2").mkdir()
+    assert drift_cli(["--snapshot-dir", str(sdir), "--exports-dir", str(edir), "--quiet"]) == 3
+    assert "KNOWN_EXPORTS" in capsys.readouterr().out
+    assert drift_cli(["--snapshot-dir", str(sdir), "--exports-dir", str(edir), "--quiet", "--allow-stale"]) == 1
 
 
 def test_cad00_cross_checks_agree_with_envelope(readings):
@@ -163,7 +218,16 @@ def test_cad00_cross_checks_agree_with_envelope(readings):
                        "cad_crosscheck:front_curve_arc", "cad_crosscheck:carriage_dx", "cad_crosscheck:closer_rod_C",
                        "cad_crosscheck:crank_margin_stow", "cad_crosscheck:mirror:body_plates_y", "cad_crosscheck:mirror:carriage_gap",
                        "cad_crosscheck:mirror:midarm_attach_offset", "cad_crosscheck:mirror:lever_reach_tip",
-                       } | {f"cad_crosscheck:slots:{pl}" for pl in SLOT_PLATES[1:]}
+                       } | {f"cad_crosscheck:slots:{pl}" for pl in SLOT_PLATES[1:]} | {
+                       # CORE-09: CAD-02 snapshot against the CAD-01 pack, the envelope and the quoted documents
+                       "cad_crosscheck:pack:slider_y", "cad_crosscheck:pack:carriage_plate_band",
+                       "cad_crosscheck:pack:carriage_plate_band_mirror", "cad_crosscheck:pack:nut_material",
+                       "cad_crosscheck:pack:sear_material", "cad_crosscheck:pack:limb_material", "cad_crosscheck:pack:limb_density",
+                       "cad_crosscheck:pack:limb_width", "cad_crosscheck:doc:slider_across_flats", "cad_crosscheck:doc:carriage_plate_t",
+                       "cad_crosscheck:doc:limb_width", "cad_crosscheck:doc:limb_thickness", "cad_crosscheck:doc:limb_E",
+                       "cad_crosscheck:doc:string_seat_C", "cad_crosscheck:asb:nut_pivot", "cad_crosscheck:asb:post_pos",
+                       "cad_crosscheck:asb:post_neg", "cad_crosscheck:asb:post_loop_on_knob", "cad_crosscheck:asb:lever_reach",
+                       "cad_crosscheck:mirror:slider_y", "cad_crosscheck:mirror:carriage_plate_band", "cad_crosscheck:asb:midarm_levels"}
     assert all(r.status == "match" for r in xs.values()), {k: (r.twin, r.cad) for k, r in xs.items()}
     # an injected disagreement between the two CAD reads is reported
     bad = copy.deepcopy(readings)
@@ -188,12 +252,49 @@ def _load():
     return [json.loads((SNAPSHOTS_DIR / f).read_text(encoding="utf-8")) for f in (ENVELOPE_FILE, LATCH_FACES_FILE, POSITIONS_FILE)]
 
 
-def _write(tmp_path, env, lf, pos):
+def _load_asb():
+    return json.loads((SNAPSHOTS_DIR / ASBUILT_FILE).read_text(encoding="utf-8"))
+
+
+PACK_SRC = EXPORTS_DIR / PACK_DIR
+PACK_MESHES = ("4.3x0_Oblong_Slider__Default.stl", "2x2_Oblong_Slider__Default.stl", "PlateSliderV3__Default.stl",
+               "PlateSliderV3_M__Default.stl", "25mm_Limb__Default.stl")
+
+
+def _load_pack():
+    tr = json.loads((PACK_SRC / "transforms.json").read_text(encoding="utf-8"))
+    mass = json.loads((PACK_SRC / "mass_properties.json").read_text(encoding="utf-8"))
+    return tr, mass, {}
+
+
+def _pack_copy(edir, tr, mass, stl):
+    """A CAD-01 pack in a temporary exports folder: the two JSON files and the meshes the readers use (stl: name -> bytes override)."""
+    pdir = edir / PACK_DIR
+    (pdir / "meshes").mkdir(parents=True, exist_ok=True)
+    (pdir / "transforms.json").write_text(json.dumps(tr), encoding="utf-8")
+    (pdir / "mass_properties.json").write_text(json.dumps(mass), encoding="utf-8")
+    for m in PACK_MESHES:
+        if m in stl:
+            (pdir / "meshes" / m).write_bytes(stl[m])
+        else:
+            shutil.copy(PACK_SRC / "meshes" / m, pdir / "meshes" / m)
+    return edir
+
+
+def _write(tmp_path, env, lf, pos, asb=None):
     (tmp_path / ENVELOPE_FILE).write_text(json.dumps(env), encoding="utf-8")
     (tmp_path / LATCH_FACES_FILE).write_text(json.dumps(lf), encoding="utf-8")
     if pos is not None:
         (tmp_path / POSITIONS_FILE).write_text(json.dumps(pos), encoding="utf-8")
+    if asb is not None:
+        (tmp_path / ASBUILT_FILE).write_text(json.dumps(asb), encoding="utf-8")
     return tmp_path
+
+
+def _x(fn):
+    """Marks an edit of the CAD-02 snapshot or the CAD-01 pack: it takes one dict X (env, lf, pos, asb, tr, mass, stl)."""
+    fn.ext = True
+    return fn
 
 
 def _parts(env, name):
@@ -541,6 +642,187 @@ def m_rear_pin_stow_moved(env, lf, pos):  # the saved rear pin 0.2 mm forward in
     pos["load_saved_pose"]["rear_pin_B_xz"][0] += 0.2
 
 
+# ---- CORE-09: edits of the CAD-02 snapshot and the CAD-01 pack ----
+TWIN_STRING = {"parts": (5.352, 2.251, 115.1877, 43.7052), "kink": (-182.143, 5.352), "z": 25.51, "cam": (-67.3434, 14.9175)}
+
+
+def _asb_string_set(X, parts=None, kink=None, z=None, cam=None, stated_delta=0.0):
+    """Write a Load primary string into the CAD-02 copy, consistently in path_per_half, the sketch segment list and the stated sum."""
+    pr = X["asb"]["strings"]["Load"]["primary"]
+    path, sk = pr["path_per_half"], pr["sketch"]["Sketch2"]
+    roles = {"straight from the centreline": 0, "kink arc": 1, "span to the cam": 2, "wrap on the cam": 3}
+    old = {}
+    for seg in path:
+        for start, i in roles.items():
+            if seg["part"].startswith(start):
+                old[i] = seg
+    if parts is not None:
+        for i, seg in old.items():
+            prev = round(seg["length"], 4)
+            seg["length"] = parts[i]
+            for coll in (sk["lines"], sk["spline_lengths"], sk["arcs"]):
+                for e in coll:
+                    if not e["construction"] and round(e["length"], 4) == prev:
+                        e["length"] = parts[i]
+        pr["length_mm"]["handoff_convention_per_half"]["value"] = round(sum(parts), 4) + stated_delta
+    if kink is not None or z is not None:
+        c = old[1]["c_B"]
+        old[1]["c_B"] = [kink[0] if kink else c[0], kink[1] if kink else c[1], z if z is not None else c[2]]
+    if cam is not None:
+        old[2]["to_B"] = [cam[0], cam[1], old[2]["to_B"][2]]
+
+
+@_x
+def m_clean_asb(X):
+    """The clean CAD-02 copy: the two asymmetries removed as m_symmetric does in the envelope, the nut and sear given the twin's
+    materials and the Load primary string set to the twin's own (so that the deliberate red rows are green on this copy only)."""
+    a = X["asb"]
+    cp = a["strings"]["anchors"]["secondary"]["cable_posts"]
+    cp["CableKnob-2"]["axis_B_xy"] = [cp["CableKnob-1"]["axis_B_xy"][0], -cp["CableKnob-1"]["axis_B_xy"][1]]
+    a["y_extents"]["PlateMidarmV2_M-1"]["y_levels"] = [round(v - 1.0, 4) for v in a["y_extents"]["PlateMidarmV2_M-1"]["y_levels"]]
+    a["materials"]["assigned"]["NutV2"]["material"] = "7075-T6 (SN)"
+    a["materials"]["assigned"]["Sear"]["material"] = "4140 steel"
+    X["mass"]["components"]["A. Slider-1/NutV2-1"]["material"] = "7075-T6 (SN)"
+    X["mass"]["components"]["A. Slider-1/Sear-1"]["material"] = "4140 steel"
+    _asb_string_set(X, TWIN_STRING["parts"], TWIN_STRING["kink"], TWIN_STRING["z"], TWIN_STRING["cam"])
+
+
+@_x
+def m_asb_slider_inner_3(X):
+    e = X["asb"]["y_extents"]["4.3x0_Oblong_Slider_rear_pin_+y"]
+    e["y"][0], e["inner_end_y"] = 3.0, 3.0
+
+
+@_x
+def m_asb_slider_outer_15(X):
+    ye = X["asb"]["y_extents"]
+    for k in ("2x2_Oblong_Slider_front_pin_+y", "2x2_Oblong_Slider_rear_pin_+y"):
+        ye[k]["y"][1], ye[k]["outer_end_y"] = 15.0, 15.0
+
+
+@_x
+def m_asb_one_2x2_moved(X):
+    e = X["asb"]["y_extents"]["2x2_Oblong_Slider_front_pin_+y"]
+    e["y"], e["outer_end_y"] = [11.0, 15.0], 15.0
+
+
+@_x
+def m_asb_carriage_plate_moved(X):
+    X["asb"]["y_extents"]["PlateSliderV3-4"]["y"] = [8.3, 10.2]
+
+
+@_x
+def m_asb_mirror_slider(X):
+    X["asb"]["y_extents"]["mirror_side_from_boxes"]["4.3x0 Oblong Slider-3"] = [-7.5, -3.5]
+
+
+@_x
+def m_asb_midarm_levels(X):
+    X["asb"]["y_extents"]["PlateMidarmV2-2"]["y_levels"] = [0.5, 3.2, 6.0, 6.95]
+
+
+@_x
+def m_asb_seat_moved(X):
+    ch = X["asb"]["string_seat"]["seat_channel_C"]
+    ch["axis_from"][0] += 0.1
+    ch["axis_to"][0] += 0.1
+
+
+@_x
+def m_asb_armspacer_moved(X):
+    X["asb"]["lever_grip"]["armspacer_radius_range_mm"] = [220.0, 235.0]
+
+
+@_x
+def m_asb_nut_6061(X):
+    X["asb"]["materials"]["assigned"]["NutV2"]["material"] = "6061-T6 (SS)"
+
+
+@_x
+def m_asb_sear_7075(X):
+    X["asb"]["materials"]["assigned"]["Sear"]["material"] = "7075-T6 (SN)"
+
+
+@_x
+def m_asb_limb_22(X):
+    X["asb"]["limb"]["width_mm"]["value"] = 22.0
+
+
+@_x
+def m_asb_limb_card_45(X):
+    X["asb"]["limb"]["material_card"]["EX_GPa"] = 45.0
+
+
+@_x
+def m_asb_string_z(X):
+    _asb_string_set(X, z=25.0)
+
+
+@_x
+def m_asb_string_span_longer(X):
+    parts = list(TWIN_STRING["parts"])
+    parts[2] = 116.1877
+    _asb_string_set(X, parts=tuple(parts))
+
+
+@_x
+def m_asb_string_inconsistent(X):
+    _asb_string_set(X, parts=TWIN_STRING["parts"], stated_delta=0.5)
+
+
+@_x
+def m_asb_post_moved(X):
+    X["asb"]["strings"]["anchors"]["secondary"]["cable_posts"]["CableKnob-1"]["axis_B_xy"][1] += 0.5
+
+
+@_x
+def m_asb_nut_pivot(X):
+    X["asb"]["nut_pivot"]["value_B"][1] = 16.5
+
+
+@_x
+def m_asb_blade_short(X):
+    X["asb"]["trigger_finger"]["front_edge"]["radius_from_pivot_range_mm"] = [12.539, 30.0]
+
+
+@_x
+def m_asb_gone(X):
+    X["asb"] = {"version": "x"}
+
+
+@_x
+def m_pack_slider_moved(X):
+    X["tr"]["components"]["A. Slider-1/4.3x0 Oblong Slider-2"]["Load"]["T_mm"][1] += 0.2
+
+
+@_x
+def m_pack_plate_moved(X):
+    X["tr"]["components"]["A. Slider-1/PlateSliderV3-4"]["Load"]["T_mm"][1] += 0.3
+
+
+@_x
+def m_pack_slider_mesh_swapped(X):
+    X["tr"]["components"]["A. Slider-1/4.3x0 Oblong Slider-2"]["mesh"] = "meshes/2x2_Oblong_Slider__Default.stl"
+
+
+@_x
+def m_pack_limb_narrow(X):
+    """The limb mesh scaled to 22 mm along its width axis, as a CAD pass that narrowed the strip would export it."""
+    import numpy as np
+    name = "25mm_Limb__Default.stl"
+    b = bytearray((PACK_SRC / "meshes" / name).read_bytes())
+    n = int.from_bytes(b[80:84], "little")
+    dt = np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
+    tri = np.frombuffer(bytes(b), dtype=dt, count=n, offset=84).copy()
+    tri["v"][:, :, 2] *= 22.0 / 25.0  # part z is the axis mapped onto B z (the width)
+    X["stl"][name] = bytes(b[:84]) + tri.tobytes()
+
+
+@_x
+def m_pack_nut_material(X):
+    X["mass"]["components"]["A. Slider-1/NutV2-1"]["material"] = "6061-T6 (SS)"
+
+
 # (reader exercised, edit, row that must report it, its status, the CAD value it must show or None)
 CASES = [
     ("_read_dims", m_crank_dim, "lever.crank_radius_mm", "drift", 87.0),
@@ -599,6 +881,35 @@ CASES = [
     ("_read_rear_slot", m_rear_slot_4_microns, "plates_sliders.slot_width_mm", "drift", 4.204),
     ("_read_front_slot", m_outer_wall_small, "derived:front_curve_outer_wall_R", "drift", 19.157),
     ("_read_front_slot", m_inner_wall_5_microns, "stow.Rc_mm", "drift", 17.005),
+    # ---- CORE-09: CAD-02 as-built snapshot, every field it gives ----
+    ("_read_asb_y_extents", m_asb_slider_inner_3, "plates_sliders.mid_bore_inner_y_mm", "drift", 3.0),
+    ("_read_asb_y_extents", m_asb_slider_inner_3, "cad_crosscheck:pack:slider_y", "drift", None),
+    ("_read_asb_y_extents", m_asb_slider_outer_15, "plates_sliders.out_bore_outer_y_mm", "drift", 15.0),
+    ("_read_asb_y_extents", m_asb_one_2x2_moved, "plates_sliders.out_bore_outer_y_mm", "unread", None),
+    ("_read_asb_y_extents", m_asb_carriage_plate_moved, "plates_sliders.plate_y_band", "drift", (8.3, 10.2)),
+    ("_read_asb_y_extents", m_asb_mirror_slider, "cad_crosscheck:mirror:slider_y", "drift", None),
+    ("_read_asb_y_extents", m_asb_mirror_slider, "derived:slider_ends_neg_y", "drift", (14.5, 3.5)),
+    ("_read_asb_y_extents", m_asb_midarm_levels, "cad_crosscheck:asb:midarm_levels", "drift", None),
+    ("_read_asb_string_seat", m_asb_seat_moved, "derived:string_seat_on_channel_axis", "drift", None),
+    ("_read_asb_grip", m_asb_armspacer_moved, "derived:grip_radius_on_armspacer", "drift", (220.0, 235.0)),
+    ("_read_asb_materials", m_asb_nut_6061, "latch.nut_material_name", "drift", None),
+    ("_read_asb_materials", m_asb_sear_7075, "latch.sear_material_name", "drift", None),
+    ("_read_asb_limb", m_asb_limb_22, "limbs_strings.limb_width_mm", "drift", 22.0),
+    ("_read_asb_limb", m_asb_limb_card_45, "limbs_strings.E_GPa", "drift", 45.0),
+    ("_read_asb_strings", m_asb_string_z, "derived:string_primary_z", "drift", 25.0),
+    ("_read_asb_strings", m_asb_string_span_longer, "derived:string_primary_half", "drift", 167.4959),
+    ("_read_asb_strings", m_asb_string_inconsistent, "derived:string_primary_half", "unread", None),
+    ("_read_asb_posts", m_asb_post_moved, "cad_crosscheck:asb:post_pos", "drift", None),
+    ("_read_asb_posts", m_asb_post_moved, "cad_crosscheck:asb:post_loop_on_knob", "drift", None),
+    ("_read_asb_nut_pivot", m_asb_nut_pivot, "cad_crosscheck:asb:nut_pivot", "drift", None),
+    ("_read_asb_trigger_blade", m_asb_blade_short, "derived:trigger_finger_on_blade", "drift", (12.539, 30.0)),
+    ("_read_asb_y_extents", m_asb_gone, "plates_sliders.mid_bore_inner_y_mm", "unread", None),
+    # ---- CORE-09: CAD-01 pack ----
+    ("_read_pack_y", m_pack_slider_moved, "cad_crosscheck:pack:slider_y", "drift", None),
+    ("_read_pack_y", m_pack_plate_moved, "cad_crosscheck:pack:carriage_plate_band", "drift", None),
+    ("_read_pack_sections", m_pack_slider_mesh_swapped, "plates_sliders.slider_across_flats_mm", "drift", 6.0),
+    ("_read_pack_sections", m_pack_limb_narrow, "cad_crosscheck:pack:limb_width", "drift", None),
+    ("_read_pack_materials", m_pack_nut_material, "cad_crosscheck:pack:nut_material", "drift", None),
 ]
 
 
@@ -607,11 +918,22 @@ def _fails(rows):
 
 
 def _mutated_rows(tmp_path, *edits):
+    """Edits run on copies of every CAD input (snapshots and pack). With m_symmetric the copy is also made clean in the CAD-02
+    snapshot and the pack (m_clean_asb): known asymmetries removed, the twin's nut/sear materials and string written in, so that
+    only the edit under test is red."""
     env, lf, pos = _load()
+    tr, mass, stl = _load_pack()
+    X = {"env": env, "lf": lf, "pos": pos, "asb": _load_asb(), "tr": tr, "mass": mass, "stl": stl}
+    if m_symmetric in edits:
+        m_clean_asb(X)
     for e in edits:
-        e(env, lf, pos)
-    sdir = _write(tmp_path, env, lf, pos)
-    return sdir, {r.field: r for r in compare(load_preset("asbuilt_2026_11_30"), read_cad(sdir), load_snapshot())}
+        if getattr(e, "ext", False):
+            e(X)
+        else:
+            e(env, lf, pos)
+    sdir = _write(tmp_path / "s" if (tmp_path / "s").mkdir() is None else None, env, lf, pos, X["asb"])
+    edir = _pack_copy(tmp_path / "e", X["tr"], X["mass"], X["stl"])
+    return sdir, {r.field: r for r in compare(load_preset(AS_BUILT), read_cad(sdir, edir), load_snapshot())}
 
 
 def test_every_reader_has_a_mutation_case():
@@ -619,12 +941,14 @@ def test_every_reader_has_a_mutation_case():
 
 
 def test_cli_zero_on_a_clean_symmetric_cad(tmp_path, capsys):
-    """Exit 0 path, through the real readers: the CAD copy with its two known asymmetries removed."""
+    """Exit 0 path, through the real readers: the CAD copy with its two known asymmetries removed and the deliberate red rows
+    (string-holding materials, Load string) set to the twin's values in the copy."""
     sdir, rows = _mutated_rows(tmp_path, m_symmetric)
     assert not _fails(rows), _fails(rows)
-    assert drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30", "--quiet"]) == 0
+    ex = ["--exports-dir", str(sdir.parent / "e")]
+    assert drift_cli(["--snapshot-dir", str(sdir), *ex, "--preset", AS_BUILT, "--quiet"]) == 0
     assert "no unexplained drift" in capsys.readouterr().out
-    assert drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30", "--quiet", "--strict"]) == 1  # pending remain
+    assert drift_cli(["--snapshot-dir", str(sdir), *ex, "--preset", AS_BUILT, "--quiet", "--strict"]) == 1  # pending remain
 
 
 @pytest.mark.parametrize("case", CASES, ids=[f"{c[0]}:{c[1].__name__}->{c[2]}" for c in CASES])
@@ -639,6 +963,8 @@ def test_reader_reports_a_cad_change(tmp_path, case):
             assert all(abs(a - b) < 2e-3 for a, b in zip(r.cad, cad)), r.cad
         else:
             assert abs(r.cad - cad) < 2e-3, r.cad
+    if status == "drift" and getattr(edit, "ext", False):
+        assert ASBUILT_FILE in r.source or PACK_DIR in r.source, r.source  # the row names the source key it read
     if status == "unread":
         assert "reader _read" in r.source and r.cad is None  # says which reader failed and why
 
@@ -647,16 +973,17 @@ def test_cli_fails_and_names_the_field_when_the_cad_moves(tmp_path, capsys):
     """Audit CORE-01.1 finding 1: stow curve R17 -> R18 on an otherwise clean CAD gave exit 0."""
     sdir, _ = _mutated_rows(tmp_path, m_symmetric, m_front_curve_R18)
     out_json = tmp_path / "out" / "drift.json"
-    assert drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30", "--quiet", "--json", str(out_json)]) == 1
+    assert drift_cli(["--snapshot-dir", str(sdir), "--exports-dir", str(sdir.parent / "e"), "--preset", AS_BUILT, "--quiet",
+                      "--json", str(out_json)]) == 1
     out = capsys.readouterr().out
     assert "[DRIFT    ] stow.Rc_mm" in out and "CAD 18" in out
-    assert json.loads(out_json.read_text(encoding="utf-8"))["presets"]["asbuilt_2026_11_30"]["counts"]["drift"] >= 1
+    assert json.loads(out_json.read_text(encoding="utf-8"))["presets"][AS_BUILT]["counts"]["drift"] >= 1
 
 
 def test_cli_reports_unreadable_cad_without_a_traceback(tmp_path, capsys):
     """Audit CORE-01.1 finding 2: a changed snapshot must give rows and exit 1, not an IndexError."""
     sdir, _ = _mutated_rows(tmp_path, m_symmetric, m_rear_slot_gone, m_dowel_missing, m_nut_extra_face, m_liner_missing)
-    assert drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30", "--quiet"]) == 1
+    assert drift_cli(["--snapshot-dir", str(sdir), "--exports-dir", str(sdir.parent / "e"), "--preset", AS_BUILT, "--quiet"]) == 1
     out = capsys.readouterr().out
     for field in ("carriage.zR", "plates_sliders.slot_width_mm", "derived:crank_pin_dowel_d", "latch.bolt_groove_width_mm"):
         assert f"[UNREAD   ] {field}" in out, field
@@ -667,7 +994,7 @@ def test_missing_positions_file_is_a_failure_not_a_skip(tmp_path, capsys):
     env, lf, _pos = _load()
     m_symmetric(env, lf, None)
     sdir = _write(tmp_path, env, lf, None)
-    rows = {r.field: r for r in compare(load_preset("asbuilt_2026_11_30"), read_cad(sdir), load_snapshot())}
+    rows = {r.field: r for r in compare(load_preset(AS_BUILT), read_cad(sdir), load_snapshot())}
     for field in ("carriage.dx", "carriage.zF", "stow.Rc_mm", "stow.arc_deg", "derived:crank_pin_stow_B", "cad_crosscheck:crank_R"):
         assert rows[field].status == "unread", (field, rows[field].status)
     assert drift_cli(["--snapshot-dir", str(sdir), "--preset", "asbuilt_2026_11_30", "--quiet"]) == 1
@@ -697,15 +1024,25 @@ def test_grip_radius_is_not_presented_as_a_cad_value(readings):
     rows = _rows("asbuilt_2026_11_30", readings)
     assert rows["lever.grip_radius_mm"].status == "pending"
     assert rows["derived:grip_radius_within_lever_reach"].status == "match"
+    # CORE-09: CAD-02's ArmSpacer centroid (216.77) is shown beside it, still pending (the choice is an assumption), and bounded
+    new = _rows(AS_BUILT, readings)
+    assert new["lever.grip_radius_mm"].status == "pending" and abs(new["lever.grip_radius_mm"].cad - 216.7747) < 1e-4
+    assert new["derived:grip_radius_on_armspacer"].status == "match"
+    assert _rows("frozen_2026_11_29", readings)["derived:grip_radius_on_armspacer"].status == "drift"  # 228.96 is off the ArmSpacer
     # the 2026-11-29 grip point is beyond the lever as built
     assert _rows("frozen_2026_11_29", readings)["derived:grip_radius_within_lever_reach"].status == "drift"
     assert "Assumed, not read from the CAD: grip radius" in load_preset("asbuilt_2026_11_30").description
 
 
-def test_cad_materials_are_pending(readings):
-    """Audit CORE-01.1 finding 5: the CAD assigns materials; not read yet means pending, which --strict sees."""
-    rows = _rows("asbuilt_2026_11_30", readings)
-    assert rows["latch.nut_material_name"].status == rows["latch.sear_material_name"].status == "pending"
+def test_cad_materials_are_red_not_explained(readings):
+    """Audit CORE-01.1 finding 5, then CORE-09: the CAD's 6061-T6 on NutV2 and Sear is now read; the rows are drift, never
+    explained or diagnosed away, on every preset, until TRIG-09/10 set the material and CAD-05 assigns it."""
+    for preset in ("frozen_2026_11_29", "asbuilt_2026_11_30", AS_BUILT):
+        rows = _rows(preset, readings)
+        for f, twin in (("latch.nut_material_name", "7075-T6"), ("latch.sear_material_name", "4140 steel")):
+            assert (rows[f].status, rows[f].twin, rows[f].cad) == ("drift", twin, "6061-T6"), rows[f]
+            assert "materials.assigned" in rows[f].source
+    assert not [e for e in EXPLAINED if "material" in e.field] and not [g for g in DIAGNOSED if "material" in g.field]
 
 
 def test_only_the_edited_plate_or_pin_is_blamed(tmp_path):
@@ -765,3 +1102,75 @@ def test_quoted_matches_are_tagged_in_the_cli(tmp_path, capsys):
     assert "[MATCH-DOC] plates_sliders.slider_flat_mm" in out and "[MATCH-DOC] carriage.rear_stop_x_B" in out
     assert "[MATCH    ] carriage.closer_rod_C" in out and "[MATCH    ] plates_sliders.dowel_d_mm" in out
     assert "match rows are MATCH-DOC" in out
+
+
+# --------------------------------------------------------------------------------------
+# CORE-09: CAD-02 as-built snapshot and CAD-01 pack
+# --------------------------------------------------------------------------------------
+
+def test_each_cad02_edit_is_blamed_on_its_own_rows_only(tmp_path):
+    """On the clean copy, a CAD-02 or pack edit turns red exactly the rows that read it."""
+    for edit, expect in ((m_asb_slider_outer_15, {"plates_sliders.out_bore_outer_y_mm", "cad_crosscheck:pack:slider_y",
+                                                  "cad_crosscheck:mirror:slider_y"}),
+                         (m_asb_nut_6061, {"latch.nut_material_name", "cad_crosscheck:pack:nut_material"}),
+                         (m_asb_seat_moved, {"derived:string_seat_on_channel_axis"}),
+                         (m_pack_plate_moved, {"cad_crosscheck:pack:carriage_plate_band"})):
+        sub = tmp_path / edit.__name__
+        sub.mkdir()
+        _sdir, rows = _mutated_rows(sub, m_symmetric, edit)
+        assert _fails(rows) == expect, (edit.__name__, _fails(rows))
+
+
+def test_missing_pack_is_unread_not_skipped(tmp_path):
+    rows = {r.field: r for r in compare(load_preset(AS_BUILT), read_cad(SNAPSHOTS_DIR, tmp_path), load_snapshot())}
+    for f in ("plates_sliders.slider_across_flats_mm", "cad_crosscheck:pack:slider_y", "cad_crosscheck:pack:nut_material"):
+        assert rows[f].status == "unread" and "_read_pack" in rows[f].source, rows[f]
+
+
+def test_strings_are_compared_on_the_sketch_not_the_body_figures(readings):
+    """SUP 2026-12-01 02:00 (1): handoff convention, CAD today against the twin's zero, drift and not explained."""
+    rows = _rows(AS_BUILT, readings)
+    half, parts = rows["derived:string_primary_half"], rows["derived:string_primary_parts"]
+    assert half.status == "drift" and abs(half.cad - 164.81) < 1e-3 and abs(half.twin - 166.4959) < 1e-3
+    assert parts.cad == (3.5236, 2.2273, 115.8625, 43.1967)
+    assert abs(parts.twin[0] - 5.352) < 1e-9 and abs(parts.twin[2] - 115.1877) < 1e-3 and abs(parts.twin[3] - 43.7052) < 1e-3
+    assert rows["derived:string_primary_kink_centre"].cad == (-182.1434, 3.5236)
+    assert (rows["derived:string_primary_z"].twin, rows["derived:string_primary_z"].cad) == (25.51, 25.3888)
+    for f in KNOWN_RED:
+        assert rows[f].status == "drift" and "Cause named" not in rows[f].note
+    for r in rows.values():
+        assert not (isinstance(r.cad, float) and (460.0 <= r.cad <= 461.3 or 288.0 <= r.cad <= 289.3)), r  # body figures not used
+
+
+def test_explained_and_diagnosed_entries_quote_cad02(readings):
+    rows = _rows(AS_BUILT, readings)
+    nut = rows["latch.nut_pivot_B"]
+    assert nut.status == "explained" and "TRIG-14" in nut.note and "R 6.750" in nut.note and "R 5.4652" in nut.note
+    assert "coaxial at B(-185.9867, 16.0)" in nut.note and "same outline, wrong pivot" not in nut.note
+    assert "ripped" in rows["limbs_strings.limb_width_mm"].note
+    for f, quote in (("derived:midarm_neg_band_y", "Distance1 = 0.55"), ("derived:secondary_post_neg_B", "HandleMiddle")):
+        assert rows[f].status == "drift" and "Cause named, still red" in rows[f].note and quote in rows[f].note, rows[f]
+    # a diagnosis pins both values: if the CAD side moves, the quote is no longer attached
+    r2 = copy.deepcopy(readings)
+    r2["post_neg"].value = (-188.187, -28.0)
+    assert "Cause named" not in _rows(AS_BUILT, r2)["derived:secondary_post_neg_B"].note
+
+
+def test_pending_fields_carry_cad02_reasons(readings):
+    rows = _rows(AS_BUILT, readings)
+    for f in ("latch.nut_th_min_deg", "latch.nut_th_max_deg"):
+        assert rows[f].status == "pending" and rows[f].note.startswith("not in the CAD: no stop feature"), rows[f]
+    tf = rows["latch.trigger_finger_radius_mm"]
+    assert tf.status == "pending" and tf.note.startswith("partial") and tf.cad == (12.539, 45.916)
+    assert "17.86" not in tf.note and "23.61" not in tf.note  # the upper lobe, not the blade (SUP 2026-12-01 02:00 (2))
+    assert rows["derived:trigger_finger_on_blade"].status == "match"
+    assert {f for f, r in rows.items() if r.status == "pending"} == {
+        "latch.nut_th_min_deg", "latch.nut_th_max_deg", "latch.trigger_finger_radius_mm", "latch.nut_sear_contact_radius_mm",
+        "lever.grip_radius_mm"}
+
+
+def test_no_reason_string_says_no_source_gives_a_value_cad02_gives():
+    """Request CORE-1796084709: reason strings that said 'no source gives' are corrected."""
+    for path, spec in FIELD_MAP.items():
+        text = getattr(spec, "reason", "") + getattr(spec, "note", "")
+        assert "no source gives" not in text and "no snapshot exports" not in text, path
