@@ -1,5 +1,5 @@
 {
- "base": "http://127.0.0.1:49444",
+ "base": "http://127.0.0.1:54263",
  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
  "window": [
   1600,
@@ -7,9 +7,9 @@
  ],
  "steps": [
   {
-   "step": "01 Layers toggle opens the layer view, CAD source, every layer painted on both canvases; side view from -y with -y on top; labels not overprinted (stack and side), every y boundary labelled",
+   "step": "01 Layers toggle opens the layer view, CAD source, every layer painted on both canvases; side view from -y with -y on top; labels not overprinted (stack and side), every y boundary labelled; markers, carrier lines, thickness labels, ruler, table and lists as the JSON states",
    "pass": true,
-   "t_s": 2.7,
+   "t_s": 12.8,
    "layers": 27,
    "pixels": {
     "drawn_bad": [],
@@ -19,6 +19,477 @@
     "page_xf_dev_px": {
      "side": 0.0,
      "stack": 0.0
+    }
+   },
+   "statements": {
+    "side_marks": {
+     "pass": true,
+     "contacts": [
+      {
+       "name": "nut-sear",
+       "point_B": [
+        -190.2056,
+        16.9449
+       ],
+       "px": [
+        456.9,
+        92.3
+       ],
+       "core_marker_frac": 1.0,
+       "ring_marker_px": 0,
+       "side_line1": {
+        "want": "nut\u2013sear: y \u22123.40..+3.40 (6.80 mm), gap 0.000",
+        "n": 1,
+        "dist_px": [
+         10.5
+        ]
+       },
+       "side_line2": {
+        "want": "NutV2-1 y \u22123.40..+3.40  \u00d7  Sear-1 y \u22125.25..+5.25",
+        "n": 1,
+        "dist_px": [
+         13.0
+        ]
+       }
+      },
+      {
+       "name": "sear-trigger",
+       "point_B": [
+        -206.9543,
+        8.1079
+       ],
+       "px": [
+        370.4,
+        137.9
+       ],
+       "core_marker_frac": 1.0,
+       "ring_marker_px": 0,
+       "side_line1": {
+        "want": "sear\u2013trigger: y \u22125.25..+5.25 (10.50 mm), gap 0.042",
+        "n": 1,
+        "dist_px": [
+         10.5
+        ]
+       },
+       "side_line2": {
+        "want": "Sear-1 y \u22125.25..+5.25  \u00d7  TriggerLeft-1 y +0.00..+5.25 + TriggerRight-1 y \u22125.25..+0.00",
+        "n": 1,
+        "dist_px": [
+         9.4
+        ]
+       }
+      }
+     ],
+     "crosses": [
+      {
+       "centre_B": [
+        -185.9867,
+        16.0
+       ],
+       "px": [
+        478.7,
+        97.2
+       ],
+       "arm_px": [
+        4,
+        4,
+        4,
+        4
+       ]
+      },
+      {
+       "centre_B": [
+        -195.0898,
+        14.3135
+       ],
+       "px": [
+        431.7,
+        105.9
+       ],
+       "arm_px": [
+        4,
+        4,
+        4,
+        4
+       ]
+      },
+      {
+       "centre_B": [
+        -215.8867,
+        6.0
+       ],
+       "px": [
+        324.2,
+        148.8
+       ],
+       "arm_px": [
+        4,
+        4,
+        4,
+        4
+       ]
+      },
+      {
+       "centre_B": [
+        -218.6227,
+        -12.12
+       ],
+       "px": [
+        310.1,
+        242.4
+       ],
+       "arm_px": [
+        4,
+        4,
+        6,
+        6
+       ]
+      },
+      {
+       "centre_B": [
+        -218.5814,
+        -34.0865
+       ],
+       "px": [
+        310.3,
+        355.9
+       ],
+       "arm_px": [
+        4,
+        4,
+        4,
+        4
+       ]
+      }
+     ],
+     "restored": true,
+     "contacts_off_drawn": [],
+     "stray_px": 0,
+     "absent": [],
+     "drawn_page": [
+      "nut-sear",
+      "sear-trigger"
+     ]
+    },
+    "scale_bar": {
+     "pass": true,
+     "ink_run_px": 25.0,
+     "expected_px": 25.83,
+     "allowed_run_px": [
+      25,
+      26
+     ],
+     "k_px_per_mm": 5.167
+    },
+    "stack": {
+     "pass": true,
+     "thickness": {
+      "layers": 24,
+      "labelled": 24,
+      "sent_to_table": [],
+      "unlabelled_not_sent": [],
+      "numbers_matching_no_layer": []
+     },
+     "ruler": {
+      "n": 19,
+      "extra_labels": [],
+      "missing_labels": [],
+      "legend": true,
+      "paint_off_ticks_px": [],
+      "ticks_without_paint_px": []
+     },
+     "z_labels": {
+      "n": 8,
+      "misplaced": [],
+      "extra": []
+     },
+     "contacts": [
+      {
+       "name": "nut-sear",
+       "label": "nut\u2013sear 6.80 mm",
+       "n_labels": 1,
+       "z_px": 89.8,
+       "label_box": [
+        171.3,
+        75.8,
+        263.7,
+        83.8
+       ],
+       "label_left_expected": 171.3,
+       "bar_colour_inside": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ],
+       "bar_colour_0_6mm_outside": [
+        false,
+        false
+       ]
+      },
+      {
+       "name": "sear-trigger",
+       "label": "sear\u2013trigger 10.50 mm",
+       "n_labels": 1,
+       "z_px": 129.7,
+       "label_box": [
+        140.0,
+        115.7,
+        261.2,
+        125.7
+       ],
+       "label_left_expected": 140.0,
+       "bar_colour_inside": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ],
+       "bar_colour_0_6mm_outside": [
+        false,
+        false
+       ]
+      }
+     ],
+     "bar_colour_elsewhere_px": 0
+    },
+    "table": {
+     "pass": true,
+     "rows": 27,
+     "mismatch": []
+    },
+    "lists": {
+     "pass": true,
+     "items": 20,
+     "missing": [],
+     "extra": [],
+     "status": "CAD geometry \u00b7 nominal CAD as built (PX2.SLDASM, merged CAD-02 snapshot). Pose: saved Load pose of the CAD. Nut and sear turn freely in the CAD: this is not a s"
+    },
+    "colour": {
+     "pass": true,
+     "checked": [
+      [
+       "side",
+       "NutV2-1#band0",
+       2
+      ],
+      [
+       "side",
+       "Sear-1#band0",
+       3
+      ],
+      [
+       "stack",
+       "NutV2-1#band0",
+       5
+      ],
+      [
+       "stack",
+       "TriggerLeft-1#band0",
+       4
+      ],
+      [
+       "stack",
+       "TriggerLeft-1#band1",
+       3
+      ],
+      [
+       "stack",
+       "TriggerRight-1#band0",
+       4
+      ]
+     ],
+     "no_free_region": [
+      [
+       "side",
+       "TriggerLeft-1#band0"
+      ],
+      [
+       "side",
+       "TriggerLeft-1#band1"
+      ],
+      [
+       "side",
+       "TriggerRight-1#band0"
+      ],
+      [
+       "side",
+       "TriggerRight-1#band1"
+      ],
+      [
+       "side",
+       "M3x35-23-1#s0"
+      ],
+      [
+       "side",
+       "M3x35-23-1#s1"
+      ],
+      [
+       "side",
+       "M3x35-23-1#s2"
+      ],
+      [
+       "side",
+       "M3x35-23-1#s3"
+      ],
+      [
+       "side",
+       "M3x35-23-2#s0"
+      ],
+      [
+       "side",
+       "M3x35-23-2#s1"
+      ],
+      [
+       "side",
+       "M3x35-23-2#s2"
+      ],
+      [
+       "side",
+       "M3x35-23-2#s3"
+      ],
+      [
+       "side",
+       "M3x35-23-3#s0"
+      ],
+      [
+       "side",
+       "M3x35-23-3#s1"
+      ],
+      [
+       "side",
+       "M3x35-23-3#s2"
+      ],
+      [
+       "side",
+       "M3x35-23-3#s3"
+      ],
+      [
+       "side",
+       "M3x6-1#s0"
+      ],
+      [
+       "side",
+       "M3x6-1#s1"
+      ],
+      [
+       "side",
+       "M3x6-1#s2"
+      ],
+      [
+       "side",
+       "M3x4-1#s0"
+      ],
+      [
+       "side",
+       "M3x4-1#s1"
+      ],
+      [
+       "side",
+       "M3x4-1#s2"
+      ],
+      [
+       "stack",
+       "Sear-1#band0"
+      ],
+      [
+       "stack",
+       "M3x35-23-1#s0"
+      ],
+      [
+       "stack",
+       "M3x35-23-1#s1"
+      ],
+      [
+       "stack",
+       "M3x35-23-1#s2"
+      ],
+      [
+       "stack",
+       "M3x35-23-1#s3"
+      ],
+      [
+       "stack",
+       "M3x35-23-2#s0"
+      ],
+      [
+       "stack",
+       "M3x35-23-2#s1"
+      ],
+      [
+       "stack",
+       "M3x35-23-2#s2"
+      ],
+      [
+       "stack",
+       "M3x35-23-2#s3"
+      ],
+      [
+       "stack",
+       "M3x35-23-3#s2"
+      ],
+      [
+       "stack",
+       "M3x6-1#s0"
+      ],
+      [
+       "stack",
+       "M3x6-1#s1"
+      ],
+      [
+       "stack",
+       "M3x6-1#s2"
+      ],
+      [
+       "stack",
+       "M3x4-1#s0"
+      ],
+      [
+       "stack",
+       "M3x4-1#s1"
+      ],
+      [
+       "stack",
+       "M3x4-1#s2"
+      ]
+     ],
+     "bad": [],
+     "n_checked": 10,
+     "max_diff": 5
+    },
+    "voids_toggle": {
+     "pass": true,
+     "voids": [
+      "NutV2-1#band1",
+      "TriggerRight-1#pocket@y-2.25",
+      "TriggerRight-1#pocket@y-0.75"
+     ],
+     "diff": {
+      "restored": true,
+      "changed_px": 930,
+      "stray_px": 0,
+      "changed_fraction_per_void": {
+       "NutV2-1#band1": 0.472,
+       "TriggerRight-1#pocket@y-2.25": 0.393,
+       "TriggerRight-1#pocket@y-0.75": 0.394
+      }
+     },
+     "voids_off_statements": {
+      "side_marks": true,
+      "scale_bar": true,
+      "stack": true,
+      "table": true,
+      "lists": true,
+      "colour": true
+     }
+    },
+    "colour_every_layer": {
+     "pass": true,
+     "layers": 24,
+     "bad": [],
+     "max_diff": 5
     }
    },
    "side_order_near_last": true,
@@ -34,9 +505,9 @@
    "png": "vis07_01_cad_all_layers.png"
   },
   {
-   "step": "02 solo TriggerLeft-1#band1: only it is painted, on both canvases",
+   "step": "02 solo TriggerLeft-1#band1: only it is painted, on both canvases; its thickness and y boundaries, no contact or cross",
    "pass": true,
-   "t_s": 5.5,
+   "t_s": 16.9,
    "y": [
     3.75,
     5.25
@@ -53,12 +524,93 @@
      "stack": 0.0
     }
    },
+   "statements": {
+    "side_marks": {
+     "pass": true,
+     "contacts": [],
+     "crosses": [],
+     "restored": true,
+     "contacts_off_drawn": [],
+     "stray_px": 0,
+     "absent": [
+      "nut-sear",
+      "sear-trigger"
+     ],
+     "drawn_page": []
+    },
+    "scale_bar": {
+     "pass": true,
+     "ink_run_px": 61.0,
+     "expected_px": 61.89,
+     "allowed_run_px": [
+      61,
+      62
+     ],
+     "k_px_per_mm": 12.377
+    },
+    "stack": {
+     "pass": true,
+     "thickness": {
+      "layers": 1,
+      "labelled": 1,
+      "sent_to_table": [],
+      "unlabelled_not_sent": [],
+      "numbers_matching_no_layer": []
+     },
+     "ruler": {
+      "n": 2,
+      "extra_labels": [],
+      "missing_labels": [],
+      "legend": true,
+      "paint_off_ticks_px": [],
+      "ticks_without_paint_px": []
+     },
+     "z_labels": {
+      "n": 4,
+      "misplaced": [],
+      "extra": []
+     },
+     "contacts": [],
+     "bar_colour_elsewhere_px": 0
+    },
+    "table": {
+     "pass": true,
+     "rows": 27,
+     "mismatch": []
+    },
+    "lists": {
+     "pass": true,
+     "items": 20,
+     "missing": [],
+     "extra": [],
+     "status": "CAD geometry \u00b7 nominal CAD as built (PX2.SLDASM, merged CAD-02 snapshot). Pose: saved Load pose of the CAD. Nut and sear turn freely in the CAD: this is not a s"
+    },
+    "colour": {
+     "pass": true,
+     "checked": [
+      [
+       "side",
+       "TriggerLeft-1#band1",
+       3
+      ],
+      [
+       "stack",
+       "TriggerLeft-1#band1",
+       3
+      ]
+     ],
+     "no_free_region": [],
+     "bad": [],
+     "n_checked": 2,
+     "max_diff": 3
+    }
+   },
    "png": "vis07_02_solo_TriggerLeft-1_band1.png"
   },
   {
-   "step": "03 solo TriggerLeft-1#band0: only it is painted, on both canvases",
+   "step": "03 solo TriggerLeft-1#band0: only it is painted, on both canvases; its thickness and y boundaries, no contact or cross",
    "pass": true,
-   "t_s": 7.3,
+   "t_s": 20.2,
    "y": [
     0.0,
     3.75
@@ -75,12 +627,93 @@
      "stack": 0.0
     }
    },
+   "statements": {
+    "side_marks": {
+     "pass": true,
+     "contacts": [],
+     "crosses": [],
+     "restored": true,
+     "contacts_off_drawn": [],
+     "stray_px": 0,
+     "absent": [
+      "nut-sear",
+      "sear-trigger"
+     ],
+     "drawn_page": []
+    },
+    "scale_bar": {
+     "pass": true,
+     "ink_run_px": 34.0,
+     "expected_px": 34.43,
+     "allowed_run_px": [
+      34,
+      35
+     ],
+     "k_px_per_mm": 6.885
+    },
+    "stack": {
+     "pass": true,
+     "thickness": {
+      "layers": 1,
+      "labelled": 1,
+      "sent_to_table": [],
+      "unlabelled_not_sent": [],
+      "numbers_matching_no_layer": []
+     },
+     "ruler": {
+      "n": 2,
+      "extra_labels": [],
+      "missing_labels": [],
+      "legend": true,
+      "paint_off_ticks_px": [],
+      "ticks_without_paint_px": []
+     },
+     "z_labels": {
+      "n": 6,
+      "misplaced": [],
+      "extra": []
+     },
+     "contacts": [],
+     "bar_colour_elsewhere_px": 0
+    },
+    "table": {
+     "pass": true,
+     "rows": 27,
+     "mismatch": []
+    },
+    "lists": {
+     "pass": true,
+     "items": 20,
+     "missing": [],
+     "extra": [],
+     "status": "CAD geometry \u00b7 nominal CAD as built (PX2.SLDASM, merged CAD-02 snapshot). Pose: saved Load pose of the CAD. Nut and sear turn freely in the CAD: this is not a s"
+    },
+    "colour": {
+     "pass": true,
+     "checked": [
+      [
+       "side",
+       "TriggerLeft-1#band0",
+       3
+      ],
+      [
+       "stack",
+       "TriggerLeft-1#band0",
+       4
+      ]
+     ],
+     "no_free_region": [],
+     "bad": [],
+     "n_checked": 2,
+     "max_diff": 4
+    }
+   },
    "png": "vis07_03_solo_TriggerLeft-1_band0.png"
   },
   {
-   "step": "04 solo TriggerRight-1#band1: only it is painted, on both canvases",
+   "step": "04 solo TriggerRight-1#band1: only it is painted, on both canvases; its thickness and y boundaries, no contact or cross",
    "pass": true,
-   "t_s": 10.1,
+   "t_s": 24.3,
    "y": [
     -5.25,
     -3.75
@@ -97,12 +730,93 @@
      "stack": 0.0
     }
    },
+   "statements": {
+    "side_marks": {
+     "pass": true,
+     "contacts": [],
+     "crosses": [],
+     "restored": true,
+     "contacts_off_drawn": [],
+     "stray_px": 0,
+     "absent": [
+      "nut-sear",
+      "sear-trigger"
+     ],
+     "drawn_page": []
+    },
+    "scale_bar": {
+     "pass": true,
+     "ink_run_px": 61.0,
+     "expected_px": 61.89,
+     "allowed_run_px": [
+      61,
+      62
+     ],
+     "k_px_per_mm": 12.378
+    },
+    "stack": {
+     "pass": true,
+     "thickness": {
+      "layers": 1,
+      "labelled": 1,
+      "sent_to_table": [],
+      "unlabelled_not_sent": [],
+      "numbers_matching_no_layer": []
+     },
+     "ruler": {
+      "n": 2,
+      "extra_labels": [],
+      "missing_labels": [],
+      "legend": true,
+      "paint_off_ticks_px": [],
+      "ticks_without_paint_px": []
+     },
+     "z_labels": {
+      "n": 4,
+      "misplaced": [],
+      "extra": []
+     },
+     "contacts": [],
+     "bar_colour_elsewhere_px": 0
+    },
+    "table": {
+     "pass": true,
+     "rows": 27,
+     "mismatch": []
+    },
+    "lists": {
+     "pass": true,
+     "items": 20,
+     "missing": [],
+     "extra": [],
+     "status": "CAD geometry \u00b7 nominal CAD as built (PX2.SLDASM, merged CAD-02 snapshot). Pose: saved Load pose of the CAD. Nut and sear turn freely in the CAD: this is not a s"
+    },
+    "colour": {
+     "pass": true,
+     "checked": [
+      [
+       "side",
+       "TriggerRight-1#band1",
+       2
+      ],
+      [
+       "stack",
+       "TriggerRight-1#band1",
+       5
+      ]
+     ],
+     "no_free_region": [],
+     "bad": [],
+     "n_checked": 2,
+     "max_diff": 5
+    }
+   },
    "png": "vis07_04_solo_TriggerRight-1_band1.png"
   },
   {
-   "step": "05 solo TriggerRight-1#band0: only it is painted, on both canvases",
+   "step": "05 solo TriggerRight-1#band0: only it is painted, on both canvases; its thickness and y boundaries, no contact or cross",
    "pass": true,
-   "t_s": 11.9,
+   "t_s": 27.4,
    "y": [
     -3.75,
     0.0
@@ -119,12 +833,93 @@
      "stack": 0.0
     }
    },
+   "statements": {
+    "side_marks": {
+     "pass": true,
+     "contacts": [],
+     "crosses": [],
+     "restored": true,
+     "contacts_off_drawn": [],
+     "stray_px": 0,
+     "absent": [
+      "nut-sear",
+      "sear-trigger"
+     ],
+     "drawn_page": []
+    },
+    "scale_bar": {
+     "pass": true,
+     "ink_run_px": 34.0,
+     "expected_px": 34.43,
+     "allowed_run_px": [
+      34,
+      35
+     ],
+     "k_px_per_mm": 6.885
+    },
+    "stack": {
+     "pass": true,
+     "thickness": {
+      "layers": 1,
+      "labelled": 1,
+      "sent_to_table": [],
+      "unlabelled_not_sent": [],
+      "numbers_matching_no_layer": []
+     },
+     "ruler": {
+      "n": 2,
+      "extra_labels": [],
+      "missing_labels": [],
+      "legend": true,
+      "paint_off_ticks_px": [],
+      "ticks_without_paint_px": []
+     },
+     "z_labels": {
+      "n": 6,
+      "misplaced": [],
+      "extra": []
+     },
+     "contacts": [],
+     "bar_colour_elsewhere_px": 0
+    },
+    "table": {
+     "pass": true,
+     "rows": 27,
+     "mismatch": []
+    },
+    "lists": {
+     "pass": true,
+     "items": 20,
+     "missing": [],
+     "extra": [],
+     "status": "CAD geometry \u00b7 nominal CAD as built (PX2.SLDASM, merged CAD-02 snapshot). Pose: saved Load pose of the CAD. Nut and sear turn freely in the CAD: this is not a s"
+    },
+    "colour": {
+     "pass": true,
+     "checked": [
+      [
+       "side",
+       "TriggerRight-1#band0",
+       5
+      ],
+      [
+       "stack",
+       "TriggerRight-1#band0",
+       4
+      ]
+     ],
+     "no_free_region": [],
+     "bad": [],
+     "n_checked": 2,
+     "max_diff": 5
+    }
+   },
    "png": "vis07_05_solo_TriggerRight-1_band0.png"
   },
   {
-   "step": "06 hide Sear-1 (checkbox): not painted, its contacts gone",
+   "step": "06 hide Sear-1 (checkbox): not painted, its contacts and its pivot cross gone",
    "pass": true,
-   "t_s": 13.8,
+   "t_s": 31.4,
    "hidden": [
     "Sear-1#band0"
    ],
@@ -139,12 +934,323 @@
      "stack": 0.0
     }
    },
+   "statements": {
+    "side_marks": {
+     "pass": true,
+     "contacts": [],
+     "crosses": [
+      {
+       "centre_B": [
+        -185.9867,
+        16.0
+       ],
+       "px": [
+        478.7,
+        97.2
+       ],
+       "arm_px": [
+        4,
+        4,
+        4,
+        4
+       ]
+      },
+      {
+       "centre_B": [
+        -215.8867,
+        6.0
+       ],
+       "px": [
+        324.2,
+        148.8
+       ],
+       "arm_px": [
+        4,
+        4,
+        4,
+        4
+       ]
+      },
+      {
+       "centre_B": [
+        -218.6227,
+        -12.12
+       ],
+       "px": [
+        310.1,
+        242.4
+       ],
+       "arm_px": [
+        4,
+        4,
+        6,
+        6
+       ]
+      },
+      {
+       "centre_B": [
+        -218.5814,
+        -34.0865
+       ],
+       "px": [
+        310.3,
+        355.9
+       ],
+       "arm_px": [
+        4,
+        4,
+        4,
+        4
+       ]
+      }
+     ],
+     "restored": true,
+     "contacts_off_drawn": [],
+     "stray_px": 0,
+     "absent": [
+      "nut-sear",
+      "sear-trigger"
+     ],
+     "drawn_page": []
+    },
+    "scale_bar": {
+     "pass": true,
+     "ink_run_px": 25.0,
+     "expected_px": 25.83,
+     "allowed_run_px": [
+      25,
+      26
+     ],
+     "k_px_per_mm": 5.167
+    },
+    "stack": {
+     "pass": true,
+     "thickness": {
+      "layers": 23,
+      "labelled": 23,
+      "sent_to_table": [],
+      "unlabelled_not_sent": [],
+      "numbers_matching_no_layer": []
+     },
+     "ruler": {
+      "n": 19,
+      "extra_labels": [],
+      "missing_labels": [],
+      "legend": true,
+      "paint_off_ticks_px": [],
+      "ticks_without_paint_px": []
+     },
+     "z_labels": {
+      "n": 8,
+      "misplaced": [],
+      "extra": []
+     },
+     "contacts": [],
+     "bar_colour_elsewhere_px": 0
+    },
+    "table": {
+     "pass": true,
+     "rows": 27,
+     "mismatch": []
+    },
+    "lists": {
+     "pass": true,
+     "items": 20,
+     "missing": [],
+     "extra": [],
+     "status": "CAD geometry \u00b7 nominal CAD as built (PX2.SLDASM, merged CAD-02 snapshot). Pose: saved Load pose of the CAD. Nut and sear turn freely in the CAD: this is not a s"
+    },
+    "colour": {
+     "pass": true,
+     "checked": [
+      [
+       "side",
+       "NutV2-1#band0",
+       2
+      ],
+      [
+       "stack",
+       "NutV2-1#band0",
+       5
+      ],
+      [
+       "stack",
+       "TriggerLeft-1#band0",
+       4
+      ],
+      [
+       "stack",
+       "TriggerLeft-1#band1",
+       3
+      ],
+      [
+       "stack",
+       "TriggerRight-1#band0",
+       4
+      ],
+      [
+       "stack",
+       "TriggerRight-1#band1",
+       5
+      ]
+     ],
+     "no_free_region": [
+      [
+       "side",
+       "TriggerLeft-1#band0"
+      ],
+      [
+       "side",
+       "TriggerLeft-1#band1"
+      ],
+      [
+       "side",
+       "TriggerRight-1#band0"
+      ],
+      [
+       "side",
+       "TriggerRight-1#band1"
+      ],
+      [
+       "side",
+       "M3x35-23-1#s0"
+      ],
+      [
+       "side",
+       "M3x35-23-1#s1"
+      ],
+      [
+       "side",
+       "M3x35-23-1#s2"
+      ],
+      [
+       "side",
+       "M3x35-23-1#s3"
+      ],
+      [
+       "side",
+       "M3x35-23-2#s0"
+      ],
+      [
+       "side",
+       "M3x35-23-2#s1"
+      ],
+      [
+       "side",
+       "M3x35-23-2#s2"
+      ],
+      [
+       "side",
+       "M3x35-23-2#s3"
+      ],
+      [
+       "side",
+       "M3x35-23-3#s0"
+      ],
+      [
+       "side",
+       "M3x35-23-3#s1"
+      ],
+      [
+       "side",
+       "M3x35-23-3#s2"
+      ],
+      [
+       "side",
+       "M3x35-23-3#s3"
+      ],
+      [
+       "side",
+       "M3x6-1#s0"
+      ],
+      [
+       "side",
+       "M3x6-1#s1"
+      ],
+      [
+       "side",
+       "M3x6-1#s2"
+      ],
+      [
+       "side",
+       "M3x4-1#s0"
+      ],
+      [
+       "side",
+       "M3x4-1#s1"
+      ],
+      [
+       "side",
+       "M3x4-1#s2"
+      ],
+      [
+       "stack",
+       "M3x35-23-1#s0"
+      ],
+      [
+       "stack",
+       "M3x35-23-1#s1"
+      ],
+      [
+       "stack",
+       "M3x35-23-1#s2"
+      ],
+      [
+       "stack",
+       "M3x35-23-1#s3"
+      ],
+      [
+       "stack",
+       "M3x35-23-2#s0"
+      ],
+      [
+       "stack",
+       "M3x35-23-2#s1"
+      ],
+      [
+       "stack",
+       "M3x35-23-2#s2"
+      ],
+      [
+       "stack",
+       "M3x35-23-2#s3"
+      ],
+      [
+       "stack",
+       "M3x6-1#s0"
+      ],
+      [
+       "stack",
+       "M3x6-1#s1"
+      ],
+      [
+       "stack",
+       "M3x6-1#s2"
+      ],
+      [
+       "stack",
+       "M3x4-1#s0"
+      ],
+      [
+       "stack",
+       "M3x4-1#s1"
+      ],
+      [
+       "stack",
+       "M3x4-1#s2"
+      ]
+     ],
+     "bad": [],
+     "n_checked": 10,
+     "max_diff": 5
+    }
+   },
    "png": "vis07_06_cad_sear_hidden.png"
   },
   {
-   "step": "07 trigger halves only, every y face dashed, y0 band selected",
+   "step": "07 trigger halves only, every y face dashed (on the face outlines of the shown parts only), y0 band selected",
    "pass": true,
-   "t_s": 17.4,
+   "t_s": 44.2,
    "drawn": [
     "TriggerLeft-1#band1",
     "TriggerLeft-1#band0",
@@ -164,13 +1270,278 @@
      "stack": 0.0
     }
    },
+   "faces": {
+    "restored": true,
+    "changed_px": 2949,
+    "stray_px": 0,
+    "rings": 20,
+    "min_ring_cover": 1.0,
+    "rings_under_20pct": [],
+    "parts": [
+     "TriggerLeft-1",
+     "TriggerRight-1"
+    ]
+   },
+   "statements": {
+    "side_marks": {
+     "pass": true,
+     "contacts": [],
+     "crosses": [],
+     "restored": true,
+     "contacts_off_drawn": [],
+     "stray_px": 0,
+     "absent": [
+      "nut-sear",
+      "sear-trigger"
+     ],
+     "drawn_page": []
+    },
+    "scale_bar": {
+     "pass": true,
+     "ink_run_px": 34.0,
+     "expected_px": 34.43,
+     "allowed_run_px": [
+      34,
+      35
+     ],
+     "k_px_per_mm": 6.885
+    },
+    "stack": {
+     "pass": true,
+     "thickness": {
+      "layers": 4,
+      "labelled": 4,
+      "sent_to_table": [],
+      "unlabelled_not_sent": [],
+      "numbers_matching_no_layer": []
+     },
+     "ruler": {
+      "n": 7,
+      "extra_labels": [],
+      "missing_labels": [],
+      "legend": true,
+      "paint_off_ticks_px": [],
+      "ticks_without_paint_px": []
+     },
+     "z_labels": {
+      "n": 6,
+      "misplaced": [],
+      "extra": []
+     },
+     "contacts": [],
+     "bar_colour_elsewhere_px": 0
+    },
+    "table": {
+     "pass": true,
+     "rows": 27,
+     "mismatch": []
+    },
+    "lists": {
+     "pass": true,
+     "items": 20,
+     "missing": [],
+     "extra": [],
+     "status": "CAD geometry \u00b7 nominal CAD as built (PX2.SLDASM, merged CAD-02 snapshot). Pose: saved Load pose of the CAD. Nut and sear turn freely in the CAD: this is not a s"
+    },
+    "colour": {
+     "pass": true,
+     "checked": [
+      [
+       "stack",
+       "TriggerLeft-1#band0",
+       4
+      ],
+      [
+       "stack",
+       "TriggerLeft-1#band1",
+       3
+      ],
+      [
+       "stack",
+       "TriggerRight-1#band0",
+       4
+      ],
+      [
+       "stack",
+       "TriggerRight-1#band1",
+       5
+      ]
+     ],
+     "no_free_region": [
+      [
+       "side",
+       "TriggerLeft-1#band0"
+      ],
+      [
+       "side",
+       "TriggerLeft-1#band1"
+      ],
+      [
+       "side",
+       "TriggerRight-1#band0"
+      ],
+      [
+       "side",
+       "TriggerRight-1#band1"
+      ]
+     ],
+     "bad": [],
+     "n_checked": 4,
+     "max_diff": 5
+    }
+   },
    "png": "vis07_07_trigger_halves_faces.png"
   },
   {
-   "step": "08 contact with carriers hidden: label and bar give the visible pair's y width only; labels inside the canvas, not overprinted",
+   "step": "08 contact with carriers hidden: label and bar give the visible pair's y width only, the carrier line names the visible pair only; labels inside the canvas, not overprinted",
    "pass": true,
-   "t_s": 19.9,
+   "t_s": 48.0,
    "overprint": [],
+   "statements": {
+    "side_marks": {
+     "pass": true,
+     "contacts": [
+      {
+       "name": "sear-trigger",
+       "point_B": [
+        -206.9543,
+        8.1079
+       ],
+       "px": [
+        400.9,
+        106.0
+       ],
+       "core_marker_frac": 1.0,
+       "ring_marker_px": 0,
+       "side_line1": {
+        "want": "sear\u2013trigger: y +0.00..+3.75 (3.75 of 10.50 mm; other carriers hidden), gap 0.042",
+        "n": 1,
+        "dist_px": [
+         5.3
+        ]
+       },
+       "side_line2": {
+        "want": "Sear-1 y \u22125.25..+5.25  \u00d7  TriggerLeft-1 y +0.00..+3.75",
+        "n": 1,
+        "dist_px": [
+         9.4
+        ]
+       }
+      }
+     ],
+     "crosses": [],
+     "restored": true,
+     "contacts_off_drawn": [],
+     "stray_px": 0,
+     "absent": [
+      "nut-sear"
+     ],
+     "drawn_page": [
+      "sear-trigger"
+     ]
+    },
+    "scale_bar": {
+     "pass": true,
+     "ink_run_px": 28.0,
+     "expected_px": 28.85,
+     "allowed_run_px": [
+      28,
+      29
+     ],
+     "k_px_per_mm": 5.77
+    },
+    "stack": {
+     "pass": true,
+     "thickness": {
+      "layers": 2,
+      "labelled": 2,
+      "sent_to_table": [],
+      "unlabelled_not_sent": [],
+      "numbers_matching_no_layer": []
+     },
+     "ruler": {
+      "n": 4,
+      "extra_labels": [],
+      "missing_labels": [],
+      "legend": true,
+      "paint_off_ticks_px": [],
+      "ticks_without_paint_px": []
+     },
+     "z_labels": {
+      "n": 7,
+      "misplaced": [],
+      "extra": []
+     },
+     "contacts": [
+      {
+       "name": "sear-trigger",
+       "label": "sear\u2013trigger 3.75 of 10.50 mm",
+       "n_labels": 1,
+       "z_px": 104.7,
+       "label_box": [
+        270.5,
+        90.7,
+        437.9,
+        100.7
+       ],
+       "label_left_expected": 270.5,
+       "bar_colour_inside": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ],
+       "bar_colour_0_6mm_outside": [
+        false,
+        false
+       ]
+      }
+     ],
+     "bar_colour_elsewhere_px": 0
+    },
+    "table": {
+     "pass": true,
+     "rows": 27,
+     "mismatch": []
+    },
+    "lists": {
+     "pass": true,
+     "items": 20,
+     "missing": [],
+     "extra": [],
+     "status": "CAD geometry \u00b7 nominal CAD as built (PX2.SLDASM, merged CAD-02 snapshot). Pose: saved Load pose of the CAD. Nut and sear turn freely in the CAD: this is not a s"
+    },
+    "colour": {
+     "pass": true,
+     "checked": [
+      [
+       "side",
+       "Sear-1#band0",
+       3
+      ],
+      [
+       "side",
+       "TriggerLeft-1#band0",
+       3
+      ],
+      [
+       "stack",
+       "Sear-1#band0",
+       4
+      ],
+      [
+       "stack",
+       "TriggerLeft-1#band0",
+       4
+      ]
+     ],
+     "no_free_region": [],
+     "bad": [],
+     "n_checked": 4,
+     "max_diff": 4
+    }
+   },
    "visible_pair": [
     "Sear-1#band0",
     "TriggerLeft-1#band0",
@@ -214,9 +1585,9 @@
    "png": "vis07_08_cad_partial_carriers.png"
   },
   {
-   "step": "09 v3 spec: every layer painted, nut-sear on the catch insert x nose dowel, sear-trigger on the tail dowel x blade insert; labels not overprinted (stack and side), every y boundary labelled",
+   "step": "09 v3 spec: every layer painted, nut-sear on the catch insert x nose dowel, sear-trigger on the tail dowel x blade insert; labels not overprinted (stack and side), every y boundary labelled; markers, carrier lines, thickness labels, ruler, table, lists and badge as the JSON states",
    "pass": true,
-   "t_s": 21.7,
+   "t_s": 54.2,
    "layers": 16,
    "contacts": {
     "nut-sear": [
@@ -248,6 +1619,363 @@
      "stack": 0.0
     }
    },
+   "statements": {
+    "side_marks": {
+     "pass": true,
+     "contacts": [
+      {
+       "name": "nut-sear",
+       "point_B": [
+        -192.0389,
+        13.6936
+       ],
+       "px": [
+        450.7,
+        104.4
+       ],
+       "core_marker_frac": 1.0,
+       "ring_marker_px": 0,
+       "side_line1": {
+        "want": "nut\u2013sear: y \u22123.30..+3.30 (6.60 mm), gap 0.000",
+        "n": 1,
+        "dist_px": [
+         10.5
+        ]
+       },
+       "side_line2": {
+        "want": "Nut catch insert y \u22123.30..+3.30  \u00d7  Sear nose dowel y \u22125.00..+5.00",
+        "n": 1,
+        "dist_px": [
+         9.4
+        ]
+       }
+      },
+      {
+       "name": "sear-trigger",
+       "point_B": [
+        -198.9687,
+        -0.1355
+       ],
+       "px": [
+        414.3,
+        176.8
+       ],
+       "core_marker_frac": 1.0,
+       "ring_marker_px": 0,
+       "side_line1": {
+        "want": "sear\u2013trigger: y \u22123.00..+3.00 (6.00 mm), gap 0.000",
+        "n": 1,
+        "dist_px": [
+         10.5
+        ]
+       },
+       "side_line2": {
+        "want": "Sear tail dowel y \u22123.00..+3.00  \u00d7  Trigger blade insert y \u22123.25..+3.25",
+        "n": 1,
+        "dist_px": [
+         9.4
+        ]
+       }
+      }
+     ],
+     "crosses": [
+      {
+       "centre_B": [
+        -185.99,
+        16.0
+       ],
+       "px": [
+        482.3,
+        92.3
+       ],
+       "arm_px": [
+        4,
+        4,
+        4,
+        4
+       ]
+      },
+      {
+       "centre_B": [
+        -195.436,
+        9.5901
+       ],
+       "px": [
+        432.9,
+        125.9
+       ],
+       "arm_px": [
+        4,
+        4,
+        4,
+        4
+       ]
+      },
+      {
+       "centre_B": [
+        -215.89,
+        6.0
+       ],
+       "px": [
+        325.7,
+        144.7
+       ],
+       "arm_px": [
+        4,
+        4,
+        4,
+        4
+       ]
+      }
+     ],
+     "restored": true,
+     "contacts_off_drawn": [],
+     "stray_px": 0,
+     "absent": [],
+     "drawn_page": [
+      "nut-sear",
+      "sear-trigger"
+     ]
+    },
+    "scale_bar": {
+     "pass": true,
+     "ink_run_px": 26.0,
+     "expected_px": 26.2,
+     "allowed_run_px": [
+      26,
+      27
+     ],
+     "k_px_per_mm": 5.239
+    },
+    "stack": {
+     "pass": true,
+     "thickness": {
+      "layers": 16,
+      "labelled": 16,
+      "sent_to_table": [],
+      "unlabelled_not_sent": [],
+      "numbers_matching_no_layer": []
+     },
+     "ruler": {
+      "n": 21,
+      "extra_labels": [],
+      "missing_labels": [],
+      "legend": true,
+      "paint_off_ticks_px": [],
+      "ticks_without_paint_px": []
+     },
+     "z_labels": {
+      "n": 8,
+      "misplaced": [],
+      "extra": []
+     },
+     "contacts": [
+      {
+       "name": "nut-sear",
+       "label": "nut\u2013sear 6.60 mm",
+       "n_labels": 1,
+       "z_px": 100.4,
+       "label_box": [
+        173.0,
+        86.4,
+        265.4,
+        94.4
+       ],
+       "label_left_expected": 173.0,
+       "bar_colour_inside": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ],
+       "bar_colour_0_6mm_outside": [
+        false,
+        false
+       ]
+      },
+      {
+       "name": "sear-trigger",
+       "label": "sear\u2013trigger 6.00 mm",
+       "n_labels": 1,
+       "z_px": 163.8,
+       "label_box": [
+        178.1,
+        149.8,
+        293.6,
+        159.8
+       ],
+       "label_left_expected": 178.1,
+       "bar_colour_inside": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ],
+       "bar_colour_0_6mm_outside": [
+        false,
+        false
+       ]
+      }
+     ],
+     "bar_colour_elsewhere_px": 0
+    },
+    "table": {
+     "pass": true,
+     "rows": 16,
+     "mismatch": []
+    },
+    "lists": {
+     "pass": true,
+     "items": 13,
+     "missing": [],
+     "extra": [],
+     "status": "spec \u00b7 NOT BUILT \u00b7 not validated v3 spec, released Gate 4 but not built (trigger_v3_spec_B). Pose: latched, every part at sim angle 0 (the pose the spec is draw"
+    },
+    "colour": {
+     "pass": true,
+     "checked": [
+      [
+       "side",
+       "nut#body",
+       2
+      ],
+      [
+       "stack",
+       "nut#body",
+       5
+      ],
+      [
+       "stack",
+       "trigRight#y0",
+       4
+      ],
+      [
+       "stack",
+       "trigRight#lobe",
+       3
+      ],
+      [
+       "stack",
+       "trigLeft#y0",
+       4
+      ],
+      [
+       "stack",
+       "trigLeft#lobe",
+       5
+      ]
+     ],
+     "no_free_region": [
+      [
+       "side",
+       "nut#insert"
+      ],
+      [
+       "side",
+       "sear#centre"
+      ],
+      [
+       "side",
+       "sear#cheek-"
+      ],
+      [
+       "side",
+       "sear#cheek+"
+      ],
+      [
+       "side",
+       "sear#nose"
+      ],
+      [
+       "side",
+       "sear#tail"
+      ],
+      [
+       "side",
+       "sear#lock"
+      ],
+      [
+       "side",
+       "trigRight#y0"
+      ],
+      [
+       "side",
+       "trigRight#lobe"
+      ],
+      [
+       "side",
+       "trigLeft#y0"
+      ],
+      [
+       "side",
+       "trigLeft#lobe"
+      ],
+      [
+       "side",
+       "trig#insert"
+      ],
+      [
+       "side",
+       "pin#nut"
+      ],
+      [
+       "side",
+       "pin#sear"
+      ],
+      [
+       "side",
+       "pin#trigger"
+      ],
+      [
+       "stack",
+       "nut#insert"
+      ],
+      [
+       "stack",
+       "sear#centre"
+      ],
+      [
+       "stack",
+       "sear#cheek-"
+      ],
+      [
+       "stack",
+       "sear#cheek+"
+      ],
+      [
+       "stack",
+       "sear#nose"
+      ],
+      [
+       "stack",
+       "sear#tail"
+      ],
+      [
+       "stack",
+       "sear#lock"
+      ],
+      [
+       "stack",
+       "trig#insert"
+      ],
+      [
+       "stack",
+       "pin#sear"
+      ]
+     ],
+     "bad": [],
+     "n_checked": 8,
+     "max_diff": 5
+    },
+    "colour_every_layer": {
+     "pass": true,
+     "layers": 16,
+     "bad": [],
+     "max_diff": 5
+    }
+   },
    "stack_overprint": [],
    "ruler_missing": [],
    "ruler_n": 21,
@@ -256,9 +1984,9 @@
    "png": "vis07_09_spec_all_layers.png"
   },
   {
-   "step": "10 spec: trigger and pins hidden; nut, sear centre plate, cheeks and dowels remain",
+   "step": "10 spec: trigger and pins hidden; nut, sear centre plate, cheeks and dowels remain; nut-sear contact only, no pin cross",
    "pass": true,
-   "t_s": 26.3,
+   "t_s": 60.5,
    "drawn": [
     "sear#cheek+",
     "nut#body",
@@ -279,12 +2007,200 @@
      "stack": 0.0
     }
    },
+   "statements": {
+    "side_marks": {
+     "pass": true,
+     "contacts": [
+      {
+       "name": "nut-sear",
+       "point_B": [
+        -192.0389,
+        13.6936
+       ],
+       "px": [
+        353.5,
+        213.2
+       ],
+       "core_marker_frac": 1.0,
+       "ring_marker_px": 0,
+       "side_line1": {
+        "want": "nut\u2013sear: y \u22123.30..+3.30 (6.60 mm), gap 0.000",
+        "n": 1,
+        "dist_px": [
+         10.5
+        ]
+       },
+       "side_line2": {
+        "want": "Nut catch insert y \u22123.30..+3.30  \u00d7  Sear nose dowel y \u22125.00..+5.00",
+        "n": 1,
+        "dist_px": [
+         13.0
+        ]
+       }
+      }
+     ],
+     "crosses": [],
+     "restored": true,
+     "contacts_off_drawn": [],
+     "stray_px": 0,
+     "absent": [
+      "sear-trigger"
+     ],
+     "drawn_page": [
+      "nut-sear"
+     ]
+    },
+    "scale_bar": {
+     "pass": true,
+     "ink_run_px": 59.0,
+     "expected_px": 59.98,
+     "allowed_run_px": [
+      59,
+      60
+     ],
+     "k_px_per_mm": 11.996
+    },
+    "stack": {
+     "pass": true,
+     "thickness": {
+      "layers": 8,
+      "labelled": 8,
+      "sent_to_table": [],
+      "unlabelled_not_sent": [],
+      "numbers_matching_no_layer": []
+     },
+     "ruler": {
+      "n": 12,
+      "extra_labels": [],
+      "missing_labels": [],
+      "legend": true,
+      "paint_off_ticks_px": [],
+      "ticks_without_paint_px": []
+     },
+     "z_labels": {
+      "n": 4,
+      "misplaced": [],
+      "extra": []
+     },
+     "contacts": [
+      {
+       "name": "nut-sear",
+       "label": "nut\u2013sear 6.60 mm",
+       "n_labels": 1,
+       "z_px": 201.6,
+       "label_box": [
+        146.6,
+        187.6,
+        239.0,
+        195.6
+       ],
+       "label_left_expected": 146.6,
+       "bar_colour_inside": [
+        true,
+        true,
+        true,
+        true,
+        true
+       ],
+       "bar_colour_0_6mm_outside": [
+        false,
+        false
+       ]
+      }
+     ],
+     "bar_colour_elsewhere_px": 0
+    },
+    "table": {
+     "pass": true,
+     "rows": 16,
+     "mismatch": []
+    },
+    "lists": {
+     "pass": true,
+     "items": 13,
+     "missing": [],
+     "extra": [],
+     "status": "spec \u00b7 NOT BUILT \u00b7 not validated v3 spec, released Gate 4 but not built (trigger_v3_spec_B). Pose: latched, every part at sim angle 0 (the pose the spec is draw"
+    },
+    "colour": {
+     "pass": true,
+     "checked": [
+      [
+       "side",
+       "nut#body",
+       2
+      ],
+      [
+       "side",
+       "sear#centre",
+       3
+      ],
+      [
+       "side",
+       "sear#lock",
+       0
+      ],
+      [
+       "side",
+       "sear#nose",
+       2
+      ],
+      [
+       "stack",
+       "nut#body",
+       5
+      ],
+      [
+       "stack",
+       "sear#centre",
+       4
+      ]
+     ],
+     "no_free_region": [
+      [
+       "side",
+       "nut#insert"
+      ],
+      [
+       "side",
+       "sear#cheek+"
+      ],
+      [
+       "side",
+       "sear#cheek-"
+      ],
+      [
+       "side",
+       "sear#tail"
+      ],
+      [
+       "stack",
+       "nut#insert"
+      ],
+      [
+       "stack",
+       "sear#lock"
+      ],
+      [
+       "stack",
+       "sear#nose"
+      ],
+      [
+       "stack",
+       "sear#tail"
+      ]
+     ],
+     "bad": [],
+     "n_checked": 8,
+     "max_diff": 5
+    }
+   },
    "png": "vis07_10_spec_sear_and_nut.png"
   },
   {
    "step": "11 Motion toggle restores the 2D latch panel and the other panels",
    "pass": true,
-   "t_s": 27.2,
+   "t_s": 61.5,
    "status": "3 FAIL, 7 WARN",
    "png": "vis07_11_motion_mode_2d_app.png"
   }

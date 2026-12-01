@@ -17,7 +17,12 @@ screen x rises with B y and screen y falls with B z. A drawing that is mirrored,
 puts its paint where the probes do not look (audit VIS-07.2 finding 1). The y boundaries the ruler must label are
 likewise taken from the JSON y_from / y_to of the visible layers (audit VIS-07.2 finding 2).
 
-Needs Edge or Chrome and shapely; the DevTools WebSocket is spoken by ``cdp_ws.py`` (standard library). The browser
+Every statement the view makes (where each contact is, which layers carry it, how wide, how thick, which y and z,
+where each pin bears, the scale, which table row is which shape) is checked against a value computed from the JSON
+alone (``latch_layers_expect.py``) and, for positions, from frame B (audit VIS-07.3): see "statements of the view"
+below. The effect of a toggle (contacts, faces, voids) is tested on the difference of two read-backs of the canvas.
+
+Needs Edge or Chrome, shapely and Pillow; the DevTools WebSocket is spoken by ``cdp_ws.py`` (standard library). The browser
 profile goes under ``scratch/`` (git-ignored).
 """
 
@@ -346,11 +351,13 @@ def ruler_complete(c, st, layers, vis_ids):
 #           where each pin bears         a cross at each pin centre of a visible bearing pair      side_marks_check
 #           scale                        5 mm bar = 5 k px, k from frame B                          scale_bar_check
 #           every y face (step 07)       dashed paint only on the face outlines of shown parts      faces_check
+#           voids (step 01)              hatch paint removed by the toggle only inside void outlines  voids_check
+#   both    which shape is which row     table swatch RGB = drawn RGB, each layer alone too     colour_check, colour_every_layer_check
 #   stack   how thick                    a label y_to - y_from inside / next to each layer box      stack_check
 #           which y                      ruler: every boundary once, nothing else; ticks at X(y)    stack_check
 #           which z                      z grid labels at Z(z)                                       stack_check
 #           which contact, how wide      label text and place; bar colour over the visible y only   stack_check
-#   table   y from/to, t, z, area, kind, provenance, shown/hidden per row                            table_check
+#   table   y from/to, t, z, area, kind, provenance, tooltip, shown/hidden per row                   table_check
 #   lists   carried-by, widths, gaps; bearing lengths; notes; source badge                          lists_check
 
 DEBUG_DIR = None         # set by --debug-dir: images of a toggle that did not restore the canvas
