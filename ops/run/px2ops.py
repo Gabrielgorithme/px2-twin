@@ -403,11 +403,12 @@ def c_submit(a):
             f"nothing pushed: {len(bad)} commit(s) in origin/main..HEAD are not exactly px2-<pc> <px2-<pc>{NOREPLY}> "
             f"(public repository):\n  " + "\n  ".join(bad) + "\nFix, in this clone (identities only; trees, merges and dates kept):\n"
             f"  git config user.name {who}\n  git config user.email {who}{NOREPLY}\n  {identity_fix_cmd(who)}\n"
-            f"  git log origin/main..HEAD --format=%an/%ae/%cn/%ce   (every field must be {who} or {who}{NOREPLY})\n"
-            f"  if the rewrite stops on an error it has changed nothing; to undo a finished rewrite: "
-            f"git reset --hard refs/original/refs/heads/task/{a.task}\n"
-            f"  git push --force-with-lease origin HEAD:refs/heads/task/{a.task}   (only if the branch was pushed before)\n"
-            f"then submit again. Do not write the old address anywhere.")
+            f"Check, every field must read {who} or {who}{NOREPLY}:\n"
+            f"  git log origin/main..HEAD --format=%an/%ae/%cn/%ce\n"
+            f"Only if the branch was pushed before:\n  git push --force-with-lease origin HEAD:refs/heads/task/{a.task}\n"
+            f"If the rewrite stops on an error it has changed nothing. To undo a finished rewrite:\n"
+            f"  git reset --hard refs/original/refs/heads/task/{a.task}\n"
+            f"then submit again. Do not write the old name or address anywhere.")
     git(["push", "origin", f"HEAD:refs/heads/task/{a.task}"], cwd=cwd)
     sha = git(["rev-parse", "HEAD"], cwd=cwd).stdout.strip()
     new = "needs_audit" if task_def(a.task)["needs_audit"] else "audited"

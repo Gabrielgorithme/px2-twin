@@ -225,22 +225,33 @@ def test_printed_fix_as_printed_keeps_a_hand_resolved_merge(ops, repos, monkeypa
     tree_before = run(["rev-parse", "HEAD^{tree}"], repos.lane)
     shape_before = shape(repos.lane)
     assert len(shape_before) == 4 and [c[3] for c in shape_before].count(2) == 1
+    head_before = run(["rev-parse", "HEAD"], repos.lane)
+    run(["push", "-q", "origin", "HEAD:refs/heads/task/T-1"], repos.lane)  # a backup push, as lanes do
     with pytest.raises(ops.OpsError) as e:
         submit(ops, repos.lane, monkeypatch)
-    lines = str(e.value).splitlines()
-    i = next(k for k, x in enumerate(lines) if x.startswith("Fix, in this clone"))
-    fix = [x.strip() for x in lines[i + 1:i + 4]]
-    assert len(fix) == 3 and all(x.startswith("git ") for x in fix), fix
-    for line in fix:
+    cmds = [x.strip() for x in str(e.value).splitlines() if x.startswith("  git ")]  # every command line, as printed
+    assert len(cmds) == 6 and "filter-branch" in cmds[2] and "push" in cmds[4] and "reset" in cmds[5], cmds
+
+    def sh(line):
         r = subprocess.run(SHELLS[shell](line), cwd=repos.lane, capture_output=True, text=True)
         assert r.returncode == 0, (line, r.stdout, r.stderr)
+        return r.stdout
+
+    for line in cmds[:3]:  # git config, git config, the rewrite
+        sh(line)
     assert run(["rev-parse", "HEAD^{tree}"], repos.lane) == tree_before
     assert shape(repos.lane) == shape_before
     assert run(["config", "user.name"], repos.lane) == "px2-test"
     assert ops.foreign_identities(str(repos.lane), "origin/main..HEAD") == []
     assert run(["status", "--porcelain"], repos.lane) == ""
+    check = sh(cmds[3]).split()  # the printed check line
+    assert len(check) == 4 and set(check) == {"px2-test/px2-test@users.noreply.github.com/px2-test/px2-test@users.noreply.github.com"}
+    sh(cmds[4])  # the printed force push replaces the backup
+    assert run(["rev-parse", "refs/heads/task/T-1"], repos.origin) == run(["rev-parse", "HEAD"], repos.lane)
     submit(ops, repos.lane, monkeypatch)
-    assert remote_has(repos.origin, "refs/heads/task/T-1")
+    assert ops._calls["set_state"][-1][:2] == ("T-1", "needs_audit")
+    sh(cmds[5])  # the printed undo goes back to the commits before the rewrite
+    assert run(["rev-parse", "HEAD"], repos.lane) == head_before
 
 
 # ---------------------------------------------------------------- merge-audited
