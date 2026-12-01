@@ -296,6 +296,7 @@ The exact solves hold to 6 significant figures over a factor 8 in every step, ta
 
 - The edge of the hook plates the string bears on, and its break: assumed as the band 8.1 to 10.0 (CAD-11 reads it). The numbers on the hooks are a bracket.
 - The hand-over from hooks to nut during pull-away (two kinks at once, sliding). Only its two end states.
+- The shot itself: after release the string is held by the bolt nock (kink near y 0), neither by the nut nor at y 5.352. The energy at release, U(latched on the nut) − U(brace), does not depend on that; the force along the power stroke does (about 12 N per mm of kink y at E 35 near full draw). Not computed: the nock width is not in the twin. BAL has been told.
 - The CAD string of today, 164.81 per half (STR-11). Every number here is on the handoff string 166.50 + 20.
 - The seat offset (TRIG-13, open), the nut pivot height (TRIG-14) and the string diameter in XZ. Both seats and both latched x are solved.
 - String and cable stretch, the serving's thickness on the R 1.5 arc, friction at the kink, the −y side (audit STR-01.1 O2), 3D effects.
