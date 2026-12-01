@@ -8,7 +8,9 @@ src, dst = sys.argv[1], sys.argv[2]
 J = lambda f: json.load(open(os.path.join(src, f), encoding="utf-8"))
 carriers = J("carriers.json"); a1 = J("anchors_check.json"); a2 = J("anchors2.json"); s165 = J("search165.json")
 limbw = J("limbw.json"); contact = J("contact.json"); passes = J("passes.json"); sims = J("sims.json")
-ks = J("knobslot.json"); pm = J("posemargin.json")
+ks = J("knobslot.json"); pm = J("posemargin.json"); fd = J("fulldraw.json")
+HERE = os.path.dirname(os.path.abspath(__file__))
+AB = json.load(open(os.path.join(HERE, "..", "..", "..", "cad_snapshots", "2026-12-01_asbuilt.json"), encoding="utf-8"))   # CAD-02, merged
 
 PACK = "data/cad_exports/2026-11-30_v1"
 Z_TRACK = {"Load": 21.18, "Preload": 21.30}; R_CAB = 1.5
@@ -25,6 +27,22 @@ def pick_summary(name):
                 brace=dict(axle_B=[round(c, 3) for c in b["axle"]], phi_deg=round(b["phi"], 2), secondary_tangent_B=[round(c, 2) for c in b["st"]]),
                 n_states=len(v["points"]) + 1)
 
+def cad02_cited():
+    cz = AB["cam_and_string_z"]; kn = AB["strings"]["anchors"]["secondary"]["cable_posts"]
+    g1, g2 = kn["CableKnob-1"]["groove"], kn["CableKnob-2"]["groove"]
+    c = dict(source="data/cad_snapshots/2026-12-01_asbuilt.json (CAD-02, done and merged 2026-12-01 03:21)",
+             LeftCam_origin_z=cz["LeftCam_origin_z"], primary_string_z_band=cz["string_z_band"], load_cam_0p12_low=cz["cause"]["reading"],
+             cableknob_groove=dict(centre_B={"+Y": g1["centre_B"], "-Y": g2["centre_B"]}, major_r=g1["major_r"], minor_r=g1["minor_r"], floor_r=g1["floor_r"],
+                                   lips_z_B=kn["CableKnob-1"]["lips_R7.5_cylinders_z_B"], knob_z_B=kn["CableKnob-1"]["z_range_B"]),
+             full_draw_pose=dict(definition=AB["full_draw_pose"]["definition"], provenance=AB["full_draw_pose"]["provenance"], pins_B=AB["full_draw_pose"]["pins_B"]))
+    # the same quantities read here from the pack meshes
+    d = dict(groove_z=abs(g1["centre_B"][2] - zg), knob_axis_x=abs(g1["centre_B"][0] - ks["+Y"]["axis_B"][0]),
+             knob_axis_y_plus=abs(g1["centre_B"][1] - ks["+Y"]["axis_B"][1]), knob_axis_y_minus=abs(g2["centre_B"][1] - ks["-Y"]["axis_B"][1]),
+             primary_string_bottom_Load=abs(cz["string_z_band"]["Load_primary"][0] - Z_PRIM_BOT["Load"]), primary_string_bottom_Preload=abs(cz["string_z_band"]["Preload_primary"][0] - Z_PRIM_BOT["Preload"]),
+             secondary_track_Load=abs(cz["LeftCam_origin_z"]["Load"] - 2.10 - Z_TRACK["Load"]), secondary_track_Preload=abs(cz["LeftCam_origin_z"]["Preload"] - 2.10 - Z_TRACK["Preload"]))
+    c["difference_from_this_file_mm"] = {k: round(v, 4) for k, v in d.items()}
+    assert max(d.values()) < 0.005, d
+    return c
 def gap(cfg, part):
     return passes[cfg]["parts_within_9_mm"][part]["gap_mm"]
 
@@ -43,6 +61,7 @@ snap = {
     "polygons": "GeoJSON-like, B (x, y), simplified to 0.25 mm; the areas quoted beside them are those of the unsimplified regions",
     "measured_values": 0,
     "tools": "data/cad_exports/tools/cad10 (README.md gives the order)",
+    "mechanism_at_full_draw": "derived from CAD geometry by CAD-02 (full_draw_pose.transforms, pin_paths): one pose and the front-pin travel; not a SolidWorks solve, no interference check",
     "solidworks": "not opened by this task; no CAD file written",
   },
   "frame_check": {
@@ -50,7 +69,9 @@ snap = {
     "residuals_mm": {"nut pivot": 0.0033, "trigger pivot": 0.0033, "lever pivot": 0.0033, "sear pivot": 0.0035},
     "max_residual_mm": 0.0035,
   },
-  "cad02_snapshot": "not merged (CAD-02 in audit, 2026-12-01). Full-draw carriage and lever placement: not checked. Load = string at the nut, mechanism stowed.",
+  "cad02_snapshot": "merged (data/cad_snapshots/2026-12-01_asbuilt.json). Its values are cited in cad02_cited. Its full-draw placement of the lever, midarm and carriage (31 components; derived from CAD geometry, not a SolidWorks solve) and its pin paths are in the envelope as keep-outs and reported in full_draw. The Load configuration itself has the string at the nut and the mechanism stowed.",
+  "cad02_cited": cad02_cited(),
+  "full_draw": fd,
   "pose_margin": pm,
   "z_band": {
     "secondary_track_z": {"Load": Z_TRACK["Load"], "Preload": Z_TRACK["Preload"], "source": "LeftCam mesh: groove centre (min radius) by sections, = cam axle z - 2.10 (axle 23.279 Load, 23.400 Preload)", "note": "Load cam sits 0.12 mm lower than Preload (CAD-01 observation)"},

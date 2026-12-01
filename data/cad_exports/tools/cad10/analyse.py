@@ -20,6 +20,9 @@ def static_slices():
             if w[:, 2].min() <= z <= w[:, 2].max():
                 g = section(tri, z).buffer(0)
                 if not g.is_empty: per.setdefault(n, {})[float(z)] = g
+    # the cocking mechanism is stowed in Load: add it at full draw and along the front-pin travel (CAD-02 snapshot), as keep-outs
+    import mech
+    per.update(mech.slices(ZS))
     return per
 if __name__ == '__main__':
     per = static_slices()

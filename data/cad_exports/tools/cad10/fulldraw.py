@@ -1,0 +1,110 @@
+"""The cocking mechanism at full draw against the cable and the candidate posts.
+The envelope already keeps the mechanism out (analyse.py adds it through mech.py). This script reports the numbers.
+The Load configuration has the string at the nut but the lever, midarm and carriage stowed. CAD-02's snapshot
+(data/cad_snapshots/2026-12-01_asbuilt.json, key full_draw_pose) places those 31 components at full draw (crank angle 133.6 deg).
+That placement is derived from CAD geometry; it is not a SolidWorks solve, and only this one pose exists (nothing between stow and full draw).
+Here the pack meshes are put on those transforms and compared with
+  - today's cable (CAD Load pose), in 3D;
+  - a post (R 7.5) at each candidate point, in two z bands: the knob itself (18.0..22.0) and the knob with today's screw stack under it (6.4..22.0).
+Output: fulldraw.json. Run after anchors2.py and search165.py."""
+import json, os, re, numpy as np
+from load import *
+from envelope import Z_GROOVE, Z_TRACK_L, R_CAB
+from anchors import cable
+from passes import closest
+from shapely.geometry import Point
+from shapely.ops import unary_union
+from mech import FD, placed as _placed, outboard_summary
+R_FLANGE = 7.5
+BANDS = {'knob_z18.0_22.0': (18.0, 22.0), 'knob_and_screw_stack_z6.4_22.0': (6.4, 22.0)}
+def placed(name, pose):
+    return _placed(name, 'full_draw' if pose == 'full_draw' else 'stow')
+def footprint(tri, zlo, zhi, step=0.25):
+    a, b = tri[:, :, 2].min(), tri[:, :, 2].max()
+    zs = [z for z in np.arange(max(a, zlo) + 0.01, min(b, zhi), step)]
+    return unary_union([section(tri, z).buffer(0) for z in zs]) if zs else None
+if __name__ == '__main__':
+    names = list(FD['transforms'])
+    out = dict(source='data/cad_snapshots/2026-12-01_asbuilt.json full_draw_pose (CAD-02): ' + FD['provenance'], definition=FD['definition'],
+               limits='one pose only; not a SolidWorks solve; no interference check exists at full draw (CAD-02 report). The closer-bushing orientation at full draw is unresolved there.',
+               components=len(names), groups=sorted({v['group'] for v in FD['transforms'].values()}))
+    M = {p: {n: placed(n, p) for n in names} for p in ('stow_Load', 'full_draw')}
+    # 1. extents
+    ext = {}
+    for p in M:
+        allv = np.vstack([m.reshape(-1, 3) for m in M[p].values()])
+        ext[p] = dict(x=[round(float(allv[:, 0].min()), 2), round(float(allv[:, 0].max()), 2)], y=[round(float(allv[:, 1].min()), 2), round(float(allv[:, 1].max()), 2)],
+                      z=[round(float(allv[:, 2].min()), 2), round(float(allv[:, 2].max()), 2)],
+                      parts_reaching_above_z18=sorted({n.split('/')[-1] + ' (z max %.2f)' % m[:, :, 2].max() for n, m in M[p].items() if m[:, :, 2].max() > 18.0}))
+    out['mechanism_extents_B'] = ext
+    out['pin_hardware_outboard_of_the_body_plates'] = outboard_summary()
+    print(json.dumps(out['pin_hardware_outboard_of_the_body_plates'], indent=1))
+    # 2. today's cable (Load) against the mechanism in both poses
+    ax, phi = (-69.259, 47.317), 79.92116831202642
+    cab = {}
+    for side, sg in (('+Y', 1), ('-Y', -1)):
+        knob = np.array([-188.187, 27.677]); t = np.array(cable(ax, phi, knob)); d = knob - t; Lt = float(np.linalg.norm(d)); Ls = Lt - R_FLANGE
+        p0 = np.array([t[0], sg * t[1], Z_TRACK_L]); e2 = t + d * Ls / Lt; p1 = np.array([e2[0], sg * e2[1], Z_GROOVE])
+        P = p0 + (p1 - p0) * np.linspace(0, 1, int(Ls / 0.25) + 1)[:, None]
+        cab[side] = {}
+        for p in M:
+            best = None
+            for n, tri in M[p].items():
+                D, Q = closest(P, tri); j = int(D.argmin())
+                if best is None or D[j] - R_CAB < best['gap_mm']:
+                    best = dict(gap_mm=round(float(D[j] - R_CAB), 2), part=n.split('/')[-1], cable_axis_point=[round(float(v), 2) for v in P[j]], point_on_part=[round(float(v), 2) for v in Q[j]])
+            cab[side][p] = best
+    out['todays_cable_nearest_mechanism_part'] = dict(note='the -Y cable is the +Y one mirrored (the 0.1 mm knob offset is not in it)', **cab)
+    # 2b. today's knob hardware (knob, screw, washer, nut; both sides) against the mechanism, mesh to mesh
+    def mesh_gap(A, B):
+        lo = np.minimum(A.reshape(-1, 3).min(0), B.reshape(-1, 3).min(0)); best = (np.inf, None)
+        if (A.reshape(-1, 3).min(0) - B.reshape(-1, 3).max(0)).max() > 15 or (B.reshape(-1, 3).min(0) - A.reshape(-1, 3).max(0)).max() > 15: return None
+        for X, Y in ((A, B), (B, A)):
+            pts = np.unique(np.vstack([X.reshape(-1, 3), X.mean(1)]).round(4), axis=0)
+            D, Q = closest(pts, Y); j = int(D.argmin())
+            if D[j] < best[0]: best = (float(D[j]), [round(float(v), 2) for v in Q[j]])
+        return best
+    hw = {}
+    for h in ('CableKnob-1', 'M6x16 Countersunk-1', 'M6 Washer-1', 'M6 Nut-1', 'CableKnob-2', 'M6x16 Countersunk-2', 'M6 Washer-2', 'M6 Nut-2'):
+        H = world('A. Handles-1/' + h, 'Load'); hw[h] = {}
+        for p in M:
+            best = None
+            for n, tri in M[p].items():
+                g = mesh_gap(H, tri)
+                if g and (best is None or g[0] < best['gap_mm']): best = dict(gap_mm=round(g[0], 2), part=n.split('/')[-1], near_B=g[1])
+            hw[h][p] = best or 'nothing within 15 mm'
+    out['todays_knob_hardware_nearest_mechanism_part'] = dict(method='3D distance between the pack meshes (vertices and facet centres of each against the facets of the other)', **hw)
+    for h, v in hw.items(): print('%-22s' % h, v)
+    # 3. posts
+    a2 = json.load(open('anchors2.json')); s165 = json.load(open('search165.json')); ks = json.load(open('knobslot.json'))
+    cands = {"today's knob": ks['+Y']['axis_B'], 'slot rear end': ks['+Y']['slot']['screw_axis_locus_B'][1], 'nearest clean to B(-165,-15)': s165['point']}
+    for e in a2:
+        if e['case'].startswith('maxenergy'): continue
+        cands['B(%g, %g) anchor' % tuple(e['anchor'])] = e['anchor']
+        if e['recommended_nearest']['moved_from_anchor_mm'] > 0:
+            cands['B(%g, %g) recommended, on the %s path' % (e['anchor'][0], e['anchor'][1], e['case'])] = e['recommended_nearest']['point']
+    F = {p: {b: {n: footprint(tri, *zz) for n, tri in M[p].items()} for b, zz in BANDS.items()} for p in M}
+    posts = {}
+    for label, q in cands.items():
+        posts[label] = dict(point=[round(float(q[0]), 2), round(float(q[1]), 2)])
+        for side, sg in (('+Y', 1), ('-Y', -1)):
+            # the -Y knob keeps its own position (0.1 mm further out); other points are mirrored
+            qq = ks['-Y']['axis_B'] if (label == "today's knob" and sg < 0) else ([ks['-Y']['slot']['screw_axis_locus_B'][1][0], ks['-Y']['slot']['screw_axis_locus_B'][1][1]] if (label == 'slot rear end' and sg < 0) else [q[0], sg * q[1]])
+            r = {}
+            for p in M:
+                r[p] = {}
+                for b in BANDS:
+                    best = None
+                    for n, g in F[p][b].items():
+                        if g is None or g.is_empty: continue
+                        dd = g.distance(Point(qq)) - R_FLANGE
+                        if best is None or dd < best['flange_gap_xy_mm']: best = dict(flange_gap_xy_mm=round(float(dd), 2), part=n.split('/')[-1])
+                    r[p][b] = best
+            posts[label][side] = dict(point=[round(float(qq[0]), 2), round(float(qq[1]), 2)], **r)
+    out['posts_against_the_mechanism'] = dict(rule='XY gap from an R 7.5 flange at the point to the nearest of the 31 mechanism parts, over the stated z band (sections every 0.25 mm). Negative: the part is under or over the flange in that band.',
+                                              bands={k: list(v) for k, v in BANDS.items()}, posts=posts)
+    json.dump(out, open('fulldraw.json', 'w'), indent=1)
+    print(json.dumps(ext, indent=1)); print(json.dumps(cab, indent=1))
+    for label, v in posts.items():
+        for side in ('+Y', '-Y'):
+            print('%-55s %s %s' % (label, side, v[side]['point']), ' | '.join('%s %s: %s %s' % (p[:4], b[:9], v[side][p][b]['flange_gap_xy_mm'] if v[side][p][b] else None, v[side][p][b]['part'] if v[side][p][b] else '') for p in M for b in BANDS))

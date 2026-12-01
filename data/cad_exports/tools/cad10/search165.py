@@ -2,11 +2,12 @@
 Output: search165.json."""
 import json, numpy as np
 from envelope import *
-from main import free_post
+from main import free_post, both_sides
 from anchors import check
 from shapely.geometry import Point
 case = 'maxenergy_-165_-15'; P = Point(-165, -15); STEP = 0.5
 free, post = free_post([case], M_POSE)
+post = both_sides(post)        # the pair of posts: the mechanism reaches further out on -Y than on +Y
 cands = []
 for x in np.arange(-200, -120 + 1e-9, STEP):
     for y in np.arange(-60, 60 + 1e-9, STEP):

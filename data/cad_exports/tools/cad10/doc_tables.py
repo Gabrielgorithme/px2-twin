@@ -49,5 +49,14 @@ print('\n### what today\'s cable passes (3D gaps)\n')
 for cfg in ('Load', 'Preload'):
     v = P[cfg]; print(cfg, 'tangent', v['tangent_on_cam'], 'z', v['z_at_cam'], '-> knob', v['enters_knob_at'], 'z', v['z_at_knob'], 'length', v['straight_length_mm'])
     for n, r in v['parts_within_9_mm'].items(): print('   %-30s gap %s %s at axis %s' % (n, m(r['gap_mm']), r['side'], r['cable_axis_point']))
+F = S['full_draw']
+print('\n### mechanism at full draw (CAD-02 placement)\n')
+print(json.dumps(F['mechanism_extents_B']['full_draw'])); print(json.dumps(F['pin_hardware_outboard_of_the_body_plates'], indent=1)); print(json.dumps(F['todays_cable_nearest_mechanism_part'], indent=1))
+print('| Post | side | point | flange gap, knob z 18-22: stow | full draw | flange gap, knob + screw stack z 6.4-22: stow | full draw |'); print('|---|---|---|---|---|---|---|')
+for label, v in F['posts_against_the_mechanism']['posts'].items():
+    for side in ('+Y', '-Y'):
+        w = v[side]; c = lambda p, b: ('%s (%s)' % (m(w[p][b]['flange_gap_xy_mm']), w[p][b]['part'])) if w[p][b] else '-'
+        print('| %s | %s | %s | %s | %s | %s | %s |' % (label, side, pt(w['point']), c('stow_Load', 'knob_z18.0_22.0'), c('full_draw', 'knob_z18.0_22.0'), c('stow_Load', 'knob_and_screw_stack_z6.4_22.0'), c('full_draw', 'knob_and_screw_stack_z6.4_22.0')))
+print('cad02 cited differences:', S['cad02_cited']['difference_from_this_file_mm'])
 print('\nfree band:', json.dumps(Z['free_band_for_cable'], indent=1))
 print('pose margin:', json.dumps({k: v for k, v in S['pose_margin'].items() if k not in ('source', 'preload')}))

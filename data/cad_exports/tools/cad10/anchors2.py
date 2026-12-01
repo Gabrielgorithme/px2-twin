@@ -4,12 +4,13 @@ Two nearest points are given per anchor:
               from the nearest sweep. Not a recommendation.
   recommended the nearest point of the free set after every moving footprint (cam, clamp stack, limbs) is grown by M_POSE,
               which covers the sim-to-CAD pose difference. Whether its cable is clean is given beside it (cable_clean).
+Every test is made for the pair of posts (the point and its mirror in y): the static parts and the cocking mechanism are not symmetric.
 B(-95, 67.5) is not an STR-02 pick: it is run on the cam paths of both neighbouring picks and labelled so.
 Output: anchors2.json."""
 import json, math, pickle, numpy as np, re
 from load import *
 from envelope import *
-from main import free_post, occupied, WIN, SW, rnd, CADMOV
+from main import free_post, both_sides, occupied, WIN, SW, rnd, CADMOV
 from anchors import check, cable, PER
 from shapely.geometry import Point, Polygon, box, LineString
 from shapely.ops import unary_union, nearest_points
@@ -29,6 +30,7 @@ def clean(r):
     return not r['static'] and not r['other_cable']['crosses'] and not r['bolt']['crosses'] and not r['other_side_moving']['crosses'] and not r.get('no_tangent_states')
 def describe(case, q, P):
     occ0 = occupied([case]); sw = SW[case]
+    occ0 = occ0.union(mirror(occ0))                              # the mirror post has to be clear as well
     d_l = limb_keep(SW, [case]).distance(q)
     return dict(point=[round(q.x, 2), round(q.y, 2)], moved_from_anchor_mm=round(P.distance(q), 2),
                 post_centre_to_nearest_occupied_mm=round(occ0.distance(q), 2), flange_gap_mm=round(occ0.distance(q) - 7.5, 2),
@@ -40,11 +42,12 @@ if __name__ == '__main__':
     for case, p, label in PICKS:
         P = Point(p); disc = P.buffer(R_POST)
         free, post = free_post([case]); free_m, post_m = free_post([case], M_POSE)
+        post, post_m = both_sides(post), both_sides(post_m)      # the pair of posts, +Y and -Y
         lkm = limb_keep(SW, [case], 1, M_POSE).buffer(R_POST)
         way = []
         for n, d in PER.items():
             for z, g in d.items():
-                if z >= 18.2 and disc.intersects(g): way.append(n.split('/')[-1]); break
+                if z >= 18.2 and (disc.intersects(g) or mirror(disc).intersects(g)): way.append(n.split('/')[-1]); break
         sw = SW[case]
         if disc.intersects(sw['cam']): way.append('own LeftCam sweep (z 19.08..27.48)')
         if disc.intersects(sw['tipb']): way.append('own tip clamp stack sweep (LimbClamp/ExtLimbClamp/6X25, z 18.2..23)')

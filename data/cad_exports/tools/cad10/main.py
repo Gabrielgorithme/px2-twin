@@ -28,6 +28,9 @@ def occupied(cases, margin=0.0):
 def free_post(cases, margin=0.0):
     free = WIN.difference(occupied(cases, margin))
     return free, free.buffer(-R_POST)
+def both_sides(post):
+    """points whose mirror image in y is free too. An anchor is a pair, one post per side, and the static parts and the mechanism are not symmetric."""
+    return post.intersection(mirror(post))
 def rnd(g, tol=0.25):
     g = g.simplify(tol)
     m = mapping(g)
