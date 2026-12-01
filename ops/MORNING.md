@@ -1,4 +1,4 @@
-# PX2 — 2026-12-01 10:10
+# PX2 — 2026-12-01 10:05
 27 tasks done. TRIG-16 (as-built latch outlines) merged. Two audit-passed tasks, VIS-01 and CORE-19, failed to merge on MSI only because one Python package was missing there. That is fixed, and both go back through the merge. One new question for you: how the latch corner rules are measured. Both PCs are alive but slow.
 
 The full night's history is in `ops/decisions/SUP.md`.
@@ -20,7 +20,7 @@ The full night's history is in `ops/decisions/SUP.md`.
 
 ## In progress
 
-- **CORE:** CORE-03 (one measurement updates everything) was resubmitted at 09:58 and waits for audit. CORE-19 is back in the audit queue with the same commit (see Problems 1). Next are CORE-23 (unblocks CAD-10) and CORE-20 (your limits). New: CORE-24, preset fields for STR-10's limb root and tip grip.
+- **CORE:** CORE-03 (one measurement updates everything) is in audit on AUD-W since 09:59. CORE-19 is in audit again on AUD-W2 since 10:01, same commit (see Problems 1). Next are CORE-23 (unblocks CAD-10) and CORE-20 (your limits). New: CORE-24, preset fields for STR-10's limb root and tip grip.
 - **TRIG:** TRIG-11 (exact latch contacts) is running; it raised the question above. TRIG-03 is in rework after audit #1.
 - **STR:** STR-10 (limb root and tip grip) is running, then STR-11, 12, 13 and STR-03 (the pick).
 - **BAL:** BAL-02 (energy balance) is in audit on AUD-M. BAL-06 is running. New: BAL-09, the mass model on STR-10's limb split (212 free / 20 rigid).
@@ -44,4 +44,4 @@ The full night's history is in `ops/decisions/SUP.md`.
 
 - No session has failed on the limit since 23:00.
 - All loops run on Opus 5.5. No lane is paused.
-- Auditors: AUD-M is on BAL-02 and AUD-W2 on TRIG-03. AUD-W and AUD-M2 are idle. CORE-19 and CORE-03 wait for audit.
+- Auditors: AUD-M on BAL-02, AUD-W on CORE-03, AUD-W2 on CORE-19. AUD-M2 idle; nothing waits for audit.
