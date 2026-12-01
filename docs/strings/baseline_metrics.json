@@ -79,8 +79,7 @@
    "max_Ts_N": 308.677262624116,
    "lever_ratio_brace": 1.3379127001193714,
    "lever_ratio_full": 1.3632396720176123,
-   "slack": false,
-   "runtime_s": 2.114679899998009
+   "slack": false
   },
   "35": {
    "E_GPa": 35.0,
@@ -157,8 +156,7 @@
    "max_Ts_N": 360.1234730614694,
    "lever_ratio_brace": 1.337912700119372,
    "lever_ratio_full": 1.363239672017613,
-   "slack": false,
-   "runtime_s": 2.436598500004038
+   "slack": false
   },
   "40": {
    "E_GPa": 40.0,
@@ -235,8 +233,7 @@
    "max_Ts_N": 411.5696834988194,
    "lever_ratio_brace": 1.337912700119372,
    "lever_ratio_full": 1.3632396720176119,
-   "slack": false,
-   "runtime_s": 4.407438800029922
+   "slack": false
   }
  },
  "convergence": {
