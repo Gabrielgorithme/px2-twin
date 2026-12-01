@@ -27,6 +27,10 @@ DEG = math.pi / 180.0
 # About the CAD bore B(-185.9867, 16.0): 9.0831 mm (CAD, 2026-12-01_asbuilt.json, saved pose; +-0.033 mm per deg of
 # nut rotation). Recomputed from the snapshot in test_trig12.py.
 CAD_STRING_SEAT_ARM_MM = 9.0831
+# The simulated string seat counts as the CAD's when its contact arm is within this of CAD_STRING_SEAT_ARM_MM (and the
+# string is off the floor): 0.05 mm is 0.55 % of the arm, above the +-0.033 mm/deg the CAD arm moves with the nut over
+# the +-0.16 deg the nut turns in the pull, and far below the 2.75 mm gap of today's v3 seat (TRIG-12 rework, F2).
+SEAT_MATCH_TOL_MM = 0.05
 TOL = 0.004
 # Speed only (TRIG-18): none of these enters a result (see _overlap).
 _OV_PAD = 1                 # cells (of 0.25 mm) by which the `near` grid is widened to pick candidate points
@@ -1610,6 +1614,16 @@ class _LatchSim:
         info.update(N_ns=n_ns, N_st=n_st, tau_ret=tau_ret,
                     lin={"ln": ln, "a": cross(rs, (-Fn[0], -Fn[1])), "ls": ls, "b": cross(rt, (-Fs[0], -Fs[1])),
                          "tau_spr": tau_spr, "tau_ret": tau_ret, "tg": tg})
+        # the same balance for each of the four friction senses (TRIG-12 rework, audit TRIG-12.1 F3): in a held state
+        # the friction at both contacts is static and its sense depends on the history (settling onto the sear,
+        # pulling, easing off), so the contact forces of a held pose lie between these four (force_envelope)
+        senses = {}
+        for gn, gs in ((1.0, 1.0), (-1.0, 1.0), (1.0, -1.0), (-1.0, -1.0)):
+            fn_ = (u[0] - mu * gn * t[0], u[1] - mu * gn * t[1])
+            fs_ = (u2[0] - mu * gs * t2[0], u2[1] - mu * gs * t2[1])
+            senses[(gn, gs)] = {"ln": cross(rn, fn_), "a": cross(rs, (-fn_[0], -fn_[1])), "ls": cross(rss, fs_),
+                                "tau_spr": tau_spr}
+        info["lin_senses"] = senses
         if n_st < 0.0:
             return math.inf * tg, info                     # sear held by nut friction and its spring alone
         tau_finger = -(tau_ret + n_st * cross(rt, (-Fs[0], -Fs[1])))
@@ -1645,10 +1659,64 @@ class _LatchSim:
         return out
 
     @staticmethod
-    def governing(models: dict[str, dict]) -> tuple[str, dict]:
-        """R8 is judged on the larger pull until TRIG-12 has passed audit (SUP 2026-11-30 23:57)."""
-        k = max((k for k in models if math.isfinite(models[k]["F"])), key=lambda k: models[k]["F"], default=None)
+    def seat_is_cad(sinfo: dict | None) -> bool:
+        """True when the simulated string seat is the CAD's (TRIG-12 rework, audit TRIG-12.1 F2): the string torque
+        arm from the solved string contact equals CAD_STRING_SEAT_ARM_MM within SEAT_MATCH_TOL_MM and the string is
+        off the (assumed, hard-coded) string floor. Today false on every preset (v3: 6.329 on the floor; as-built:
+        8.475); TRIG-14 (CAD NutV2 outline about the CAD bore) is what can make it true."""
+        if not sinfo or sinfo.get("arm_contact") is None or sinfo.get("floor_on", True):
+            return False
+        return abs(float(sinfo["arm_contact"]) - CAD_STRING_SEAT_ARM_MM) <= SEAT_MATCH_TOL_MM
+
+    @classmethod
+    def governing_keys(cls, models: dict[str, dict], sinfo: dict | None = None) -> list[str]:
+        """The pull models R8 and the reported forces are taken from. While the simulated string seat is not the
+        CAD's: every model (the larger pull; a lower string torque is accepted only when the CAD geometry shows it,
+        SUP 2026-12-01 05:50). When it is: the retained statics and the CAD-arm statics (legacy and the flat 8.5 arm
+        are shown wrong by the work balance, docs/trigger_v3/pull_model.md). The rule is on the geometry, not on an
+        audit verdict."""
+        if cls.seat_is_cad(sinfo):
+            return [k for k in ("statics", "statics_cad_seat") if k in models]
+        return list(models)
+
+    @classmethod
+    def governing(cls, models: dict[str, dict], sinfo: dict | None = None) -> tuple[str, dict]:
+        """(name, model) of the largest pull among governing_keys. sinfo None = seat unknown = every model."""
+        keys = cls.governing_keys(models, sinfo)
+        k = max((k for k in keys if math.isfinite(models[k]["F"])), key=lambda k: models[k]["F"], default=None)
         return (k, models[k]) if k is not None else ("statics", {"F": 0.0, "N_ns": 0.0, "N_st": 0.0})
+
+    @classmethod
+    def force_envelope(cls, info: dict, models: dict[str, dict], sinfo: dict | None = None) -> dict:
+        """Largest N_ns and N_st a held pose can carry (TRIG-12 rework): over the four friction senses at both
+        contacts (static friction in a held state: its sense depends on how the pose was reached) and over the string
+        torques of governing_keys, plus legacy while it is one of them. This is what the stress checks (Hertz, R9)
+        must read; the pull (R8) is the advancing sense only (governing)."""
+        keys = cls.governing_keys(models, sinfo)
+        best = {"N_ns": (-math.inf, ""), "N_st": (-math.inf, "")}
+
+        def take(q: str, v: float, src: str) -> None:
+            if math.isfinite(v) and v > best[q][0]:
+                best[q] = (v, src)
+
+        for k in keys:
+            m = models[k]
+            take("N_ns", float(m["N_ns"]), k)
+            take("N_st", float(m["N_st"]), k)
+            tau = m.get("tau_str")
+            if tau is None:
+                continue
+            for (gn, gs), L in (info.get("lin_senses") or {}).items():
+                if L["ln"] >= 0.0 or abs(L["ls"]) < 1e-9:
+                    continue                               # no hold with that friction state
+                n_ns = -max(0.0, tau) / L["ln"]
+                n_st = -(n_ns * L["a"] + L["tau_spr"]) / L["ls"]
+                src = f"{k} senses ({gn:+.0f},{gs:+.0f})"
+                take("N_ns", n_ns, src)
+                if n_st > 0.0:
+                    take("N_st", n_st, src)
+        return {"N_ns": max(0.0, best["N_ns"][0]), "N_st": max(0.0, best["N_st"][0]),
+                "N_ns_from": best["N_ns"][1], "N_st_from": best["N_st"][1], "seat_is_cad": cls.seat_is_cad(sinfo)}
 
     def _static_hold(self, deg: float, f_string: float, mu: float, lt: LatchSpec) -> bool:
         tau, info = self._finger_torque(deg, f_string, mu, lt)
@@ -1669,7 +1737,7 @@ class _LatchSim:
         brk: float | None = None
         fail_deg = None
 
-        def models_here() -> tuple[dict, dict]:
+        def models_here() -> tuple[dict, dict, dict]:
             # pull models at the current (held) pose, from the hold test's own solve (TRIG-12)
             fi = _eval_trigger_forces(self, f_string, mu, lt)
             tau, info = getattr(self, "_last_hold", (None, {}))
@@ -1678,14 +1746,16 @@ class _LatchSim:
             for k, v in m.items():
                 if math.isfinite(v["F"]):
                     self.peak_models[k] = max(self.peak_models.get(k, 0.0), v["F"])
-            return fi, m
+            return fi, m, info
 
         def record(deg: float) -> None:
             nonlocal peak
             self.holder, self.held, self.latched = "nut", True, True
-            fi, m = models_here()
-            gk, g = self.governing(m)
-            fi = {**fi, "F_trig_legacy": fi["F_trig"], "F_trig": g["F"], "N_ns": g["N_ns"], "N_st": g["N_st"]}
+            fi, m, info = models_here()
+            gk, g = self.governing(m, info.get("string"))
+            env = self.force_envelope(info, m, info.get("string"))
+            # pull: the governing model; forces: the envelope over friction senses and models (never below any)
+            fi = {**fi, "F_trig_legacy": fi["F_trig"], "F_trig": g["F"], "N_ns": env["N_ns"], "N_st": env["N_st"]}
             peak = max(peak, float(g["F"]))
             curve.append(TriggerPullSample(
                 trigger_deg=round(float(self.trigB.deg), 4), sear_deg=round(float(self.searB.deg), 4),
@@ -1711,7 +1781,8 @@ class _LatchSim:
                     # peak pull on the scan lattice too, not only on the output grid: the peak can sit between
                     # two output steps (mc777_102: +2.0 to +3.6 N at quarter step with output-grid sampling)
                     self.holder, self.held, self.latched = "nut", True, True
-                    peak = max(peak, float(self.governing(models_here()[1])[1]["F"]))
+                    _fi, _m, _info = models_here()
+                    peak = max(peak, float(self.governing(_m, _info.get("string"))[1]["F"]))
                 continue
             fail_deg = deg
             break
@@ -1801,9 +1872,11 @@ class _LatchSim:
             tau0, info0 = self._finger_torque(0.0, f_string, mu, lt_spec)
             if "lin" in info0:
                 latched_models = self.pull_models(info0, f_string, lt_spec, latched_fi)
-                gk, g = self.governing(latched_models)
+                gk, g = self.governing(latched_models, info0["string"])
+                env = self.force_envelope(info0, latched_models, info0["string"])
                 latched_fi = {**latched_fi, "F_trig_legacy": latched_fi["F_trig"], "F_trig": g["F"],
-                              "N_ns": g["N_ns"], "N_st": g["N_st"], "model": gk, "string": info0["string"]}
+                              "N_ns": env["N_ns"], "N_st": env["N_st"], "model": gk, "string": info0["string"],
+                              "envelope": env, "governing_keys": self.governing_keys(latched_models, info0["string"])}
                 for k, v in latched_models.items():
                     if math.isfinite(v["F"]):
                         self.peak_models[k] = v["F"]
@@ -2635,7 +2708,11 @@ class LatchContactSim(SimModule):
             peak_trigger_pull_N=round(float(res["peak_trigger_pull"]), 2),
             peak_pull_models_N={k: round(float(v), 3) for k, v in res["peak_models"].items()},
             latched_pull_models={k: {q: round(float(w), 3) for q, w in v.items()} for k, v in res["latched_models"].items()},
-            pull_model_governing=(max(res["peak_models"], key=res["peak_models"].get) if res["peak_models"] else "legacy"),
+            pull_model_governing=(max((k for k in lfi.get("governing_keys", res["peak_models"]) if k in res["peak_models"]),
+                                      key=res["peak_models"].get, default=None) if res["peak_models"] else "legacy"),
+            string_seat_is_cad=(bool(lfi["envelope"]["seat_is_cad"]) if "envelope" in lfi else None),
+            latched_force_envelope=({k: (round(float(v), 1) if isinstance(v, float) else v)
+                                     for k, v in lfi["envelope"].items()} if "envelope" in lfi else {}),
             string_arm_mm=({"flat": round(lfi["string"]["tau_flat"] / max(f_string, 1e-9), 4),
                             "contact": (round(lfi["string"]["arm_contact"], 4) if lfi["string"].get("arm_contact") is not None else None),
                             "cad_seat": CAD_STRING_SEAT_ARM_MM} if "string" in lfi else {}),
@@ -2742,8 +2819,11 @@ class LatchContactSim(SimModule):
                 status=trig_status,
                 validation_level="simulated",
                 fix_id="#31",
-                note=(f"N_st={n_st:.0f} N, mu={design.latch.mu}, r_finger={design.latch.trigger_finger_radius_mm} mm. "
-                      f"Pull model {out.pull_model_governing} (TRIG-12: the larger pull until audited; peaks "
+                note=(f"N_st={n_st:.0f} N (envelope), mu={design.latch.mu}, r_finger={design.latch.trigger_finger_radius_mm} mm. "
+                      f"Pull model {out.pull_model_governing} (TRIG-12: the largest pull of every model while the "
+                      f"simulated string seat is not the CAD's: contact arm {out.string_arm_mm.get('contact')} vs CAD "
+                      f"{CAD_STRING_SEAT_ARM_MM} +- {SEAT_MATCH_TOL_MM} mm and string off the floor, TRIG-14; seat is CAD: "
+                      f"{out.string_seat_is_cad}; peaks "
                       + ", ".join(f"{k} {v:.1f}" for k, v in out.peak_pull_models_N.items()) + " N)."),
             ),
             CheckResult(

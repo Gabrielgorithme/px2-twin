@@ -1,0 +1,457 @@
+{
+ "provenance": "forces simulated (2D latch twin, v3 candidate, latched pose); figures on file are hand calcs with assumed constants; restated = on file x force factor",
+ "forces": {
+  "517_0.05": {
+   "legacy": {
+    "N_ns": 727.618476617439,
+    "N_st": 237.08804307757046
+   },
+   "pull_contact": {
+    "N_ns": 523.8981945080143,
+    "N_st": 190.58128638720507
+   },
+   "pull_cad_arm": {
+    "N_ns": 751.915288292676,
+    "N_st": 274.1631228977758
+   },
+   "rest_cad_arm": {
+    "N_ns": 777.3219004094625,
+    "N_st": 253.6011531921319
+   },
+   "envelope": {
+    "N_ns": 777.3219004094625,
+    "N_st": 274.1631228977758
+   },
+   "envelope_from": {
+    "N_ns": "statics_cad_seat senses (-1,+1)",
+    "N_st": "statics_cad_seat"
+   },
+   "factor": {
+    "N_ns": 1.0683097329016236,
+    "N_st": 1.1563768435512165
+   }
+  },
+  "517_0.15": {
+   "legacy": {
+    "N_ns": 753.1264002498959,
+    "N_st": 218.2114984078354
+   },
+   "pull_contact": {
+    "N_ns": 507.3166504257432,
+    "N_st": 205.6256867465854
+   },
+   "pull_cad_arm": {
+    "N_ns": 728.1169308452581,
+    "N_st": 295.7603787959391
+   },
+   "rest_cad_arm": {
+    "N_ns": 804.5054932022415,
+    "N_st": 233.44555306345342
+   },
+   "envelope": {
+    "N_ns": 804.5054932022415,
+    "N_st": 295.7603787959391
+   },
+   "envelope_from": {
+    "N_ns": "statics_cad_seat senses (-1,+1)",
+    "N_st": "statics_cad_seat"
+   },
+   "factor": {
+    "N_ns": 1.0682210754201384,
+    "N_st": 1.35538402400393
+   }
+  },
+  "517_0.3": {
+   "legacy": {
+    "N_ns": 794.9277501229521,
+    "N_st": 186.40996414967435
+   },
+   "pull_contact": {
+    "N_ns": 484.323177089251,
+    "N_st": 227.0958115404644
+   },
+   "pull_cad_arm": {
+    "N_ns": 695.1159693724009,
+    "N_st": 326.5827187331415
+   },
+   "rest_cad_arm": {
+    "N_ns": 849.0431077186646,
+    "N_st": 199.49673094193008
+   },
+   "envelope": {
+    "N_ns": 849.0431077186646,
+    "N_st": 326.5827187331415
+   },
+   "envelope_from": {
+    "N_ns": "statics_cad_seat senses (-1,+1)",
+    "N_st": "statics_cad_seat"
+   },
+   "factor": {
+    "N_ns": 1.0680758189500146,
+    "N_st": 1.7519595597954094
+   }
+  },
+  "600_0.05": {
+   "legacy": {
+    "N_ns": 844.4315009099872,
+    "N_st": 275.3846970150709
+   },
+   "pull_contact": {
+    "N_ns": 608.0056415953744,
+    "N_st": 221.41167184249983
+   },
+   "pull_cad_arm": {
+    "N_ns": 872.6289612680958,
+    "N_st": 318.4118689534136
+   },
+   "rest_cad_arm": {
+    "N_ns": 902.1143911908655,
+    "N_st": 294.5488480184303
+   },
+   "envelope": {
+    "N_ns": 902.1143911908655,
+    "N_st": 318.4118689534136
+   },
+   "envelope_from": {
+    "N_ns": "statics_cad_seat senses (-1,+1)",
+    "N_st": "statics_cad_seat"
+   },
+   "factor": {
+    "N_ns": 1.0683097329016236,
+    "N_st": 1.1562438741321488
+   }
+  },
+  "600_0.15": {
+   "legacy": {
+    "N_ns": 874.0345070598406,
+    "N_st": 253.47954683988573
+   },
+   "pull_contact": {
+    "N_ns": 588.7620701265879,
+    "N_st": 238.87318901251626
+   },
+   "pull_cad_arm": {
+    "N_ns": 845.0099777701255,
+    "N_st": 343.4782474837198
+   },
+   "rest_cad_arm": {
+    "N_ns": 933.6620810857735,
+    "N_st": 271.159300792247
+   },
+   "envelope": {
+    "N_ns": 933.6620810857735,
+    "N_st": 343.4782474837198
+   },
+   "envelope_from": {
+    "N_ns": "statics_cad_seat senses (-1,+1)",
+    "N_st": "statics_cad_seat"
+   },
+   "factor": {
+    "N_ns": 1.0682210754201384,
+    "N_st": 1.3550531069107645
+   }
+  },
+  "600_0.3": {
+   "legacy": {
+    "N_ns": 922.5467119415306,
+    "N_st": 216.57539757570768
+   },
+   "pull_contact": {
+    "N_ns": 562.0771881113164,
+    "N_st": 263.7930154373596
+   },
+   "pull_cad_arm": {
+    "N_ns": 806.7109896004652,
+    "N_st": 379.25170850429623
+   },
+   "rest_cad_arm": {
+    "N_ns": 985.3498348765933,
+    "N_st": 231.76313466536612
+   },
+   "envelope": {
+    "N_ns": 985.3498348765933,
+    "N_st": 379.25170850429623
+   },
+   "envelope_from": {
+    "N_ns": "statics_cad_seat senses (-1,+1)",
+    "N_st": "statics_cad_seat"
+   },
+   "factor": {
+    "N_ns": 1.0680758189500144,
+    "N_st": 1.751130150282754
+   }
+  }
+ },
+ "worst_over_mu_factor": {
+  "517_N_ns": 1.0680758189500146,
+  "517_N_st": 1.3774744373181662,
+  "600_N_ns": 1.0680758189500144,
+  "600_N_st": 1.3771706003095046
+ },
+ "rows": [
+  {
+   "rule": "R9a",
+   "item": "nose dowel on nut blade, flat land, Hertz",
+   "on_file": 1879.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3 (sqrt)",
+   "factor": 1.0681,
+   "restated": 1941.9,
+   "limit": 3000.0,
+   "verdict": "PASS",
+   "source": "02_profiles.md R9a (designer), review agrees"
+  },
+  {
+   "rule": "R9a",
+   "item": "nose dowel on nut blade, axis tilt 2-5.6 mrad (upper end)",
+   "on_file": 4000.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu worst (sqrt)",
+   "factor": 1.0681,
+   "restated": 4133.91,
+   "limit": 3000.0,
+   "verdict": "FAIL (was FAIL)",
+   "source": "05_review.md R9a (handcalc_review.py misalignment)"
+  },
+  {
+   "rule": "R9a",
+   "item": "tail dowel on trigger blade, flat land, Hertz",
+   "on_file": 1363.0,
+   "unit": "MPa",
+   "basis": "N_st 600 N mu worst (sqrt)",
+   "factor": 1.3772,
+   "restated": 1599.52,
+   "limit": 3000.0,
+   "verdict": "PASS",
+   "source": "D13 (00_constraints.md), review agrees"
+  },
+  {
+   "rule": "R9a",
+   "item": "tail dowel on trigger blade, axis tilt (upper end)",
+   "on_file": 3440.0,
+   "unit": "MPa",
+   "basis": "N_st 600 N mu worst (sqrt)",
+   "factor": 1.3772,
+   "restated": 4036.94,
+   "limit": 3000.0,
+   "verdict": "FAIL (was FAIL)",
+   "source": "05_review.md R9a"
+  },
+  {
+   "rule": "R9a",
+   "item": "tail dowel on the R0.1 blade spine, 517 N",
+   "on_file": 3725.0,
+   "unit": "MPa",
+   "basis": "N_st 517 N mu 0.3 (sqrt)",
+   "factor": 1.752,
+   "restated": 4930.47,
+   "limit": 3000.0,
+   "verdict": "FAIL (was FAIL)",
+   "source": "05_review.md B2 (N_st on the spine at mu 0.30)"
+  },
+  {
+   "rule": "R9a",
+   "item": "tail dowel on the R0.1 blade spine, 600 N",
+   "on_file": 4013.0,
+   "unit": "MPa",
+   "basis": "N_st 600 N mu 0.3 (sqrt)",
+   "factor": 1.7511,
+   "restated": 5310.41,
+   "limit": 3000.0,
+   "verdict": "FAIL (was FAIL)",
+   "source": "05_review.md B2"
+  },
+  {
+   "rule": "R9b",
+   "item": "7075 under the nut blade, latched contact (TRIG-03 A2)",
+   "on_file": 69.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3",
+   "factor": 1.0681,
+   "restated": 73.7,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "source": "TRIG-03 report (branch task/TRIG-03, in audit)"
+  },
+  {
+   "rule": "R9b",
+   "item": "7075 under the nut blade tip, end of the release slide (TRIG-03)",
+   "on_file": 181.3,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3",
+   "factor": 1.0681,
+   "restated": 193.64,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "source": "TRIG-03 report"
+  },
+  {
+   "rule": "R9b",
+   "item": "nut blade shoulder flat, all the drag, h 0.33 (TRIG-03 A2)",
+   "on_file": 188.9,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3",
+   "factor": 1.0681,
+   "restated": 201.76,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "source": "TRIG-03 report"
+  },
+  {
+   "rule": "R9b",
+   "item": "7075 under the trigger blade",
+   "on_file": 37.0,
+   "unit": "MPa",
+   "basis": "N_st 600 N mu worst",
+   "factor": 1.3772,
+   "restated": 50.96,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "source": "02_profiles.md R9b"
+  },
+  {
+   "rule": "R9b",
+   "item": "sear cheek holes (nose dowel)",
+   "on_file": 88.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu worst",
+   "factor": 1.0681,
+   "restated": 93.99,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "source": "02_profiles.md R9b"
+  },
+  {
+   "rule": "R9b",
+   "item": "tail dowel seat",
+   "on_file": 15.0,
+   "unit": "MPa",
+   "basis": "N_st 600 N mu worst",
+   "factor": 1.3772,
+   "restated": 20.66,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "source": "02_profiles.md R9b"
+  },
+  {
+   "rule": "R9c",
+   "item": "nut blade bond alone, 600 N (TRIG-03 A2)",
+   "on_file": 9.35,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3",
+   "factor": 1.0681,
+   "restated": 9.99,
+   "limit": 10.0,
+   "verdict": "PASS",
+   "source": "TRIG-03 report"
+  },
+  {
+   "rule": "R9c",
+   "item": "nut blade bond alone, 517 N (TRIG-03 A2)",
+   "on_file": 8.06,
+   "unit": "MPa",
+   "basis": "N_ns 517 N mu 0.3",
+   "factor": 1.0681,
+   "restated": 8.61,
+   "limit": 10.0,
+   "verdict": "PASS",
+   "source": "TRIG-03 report"
+  },
+  {
+   "rule": "R9c",
+   "item": "nut blade bond with the walls, gaps 0-0.05 (TRIG-03 A2)",
+   "on_file": 8.65,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3",
+   "factor": 1.0681,
+   "restated": 9.24,
+   "limit": 10.0,
+   "verdict": "PASS",
+   "source": "TRIG-03 report"
+  },
+  {
+   "rule": "R9c",
+   "item": "trigger blade bond",
+   "on_file": 4.5,
+   "unit": "MPa",
+   "basis": "N_st 600 N mu worst",
+   "factor": 1.3772,
+   "restated": 6.2,
+   "limit": 10.0,
+   "verdict": "PASS",
+   "source": "05_review.md R9c"
+  },
+  {
+   "rule": "R9d",
+   "item": "sear cheeks, root bending",
+   "on_file": 154.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu worst",
+   "factor": 1.0681,
+   "restated": 164.48,
+   "limit": 251.5,
+   "verdict": "PASS",
+   "source": "02_profiles.md R9d (review: 149)"
+  },
+  {
+   "rule": "R9d",
+   "item": "sear centre-plate tail, root bending",
+   "on_file": 72.0,
+   "unit": "MPa",
+   "basis": "N_st 600 N mu worst",
+   "factor": 1.3772,
+   "restated": 99.16,
+   "limit": 251.5,
+   "verdict": "PASS",
+   "source": "02_profiles.md R9d (review: 65)"
+  },
+  {
+   "rule": "R9d",
+   "item": "trigger hook, root bending",
+   "on_file": 44.0,
+   "unit": "MPa",
+   "basis": "N_st 600 N mu worst",
+   "factor": 1.3772,
+   "restated": 60.6,
+   "limit": 251.5,
+   "verdict": "PASS",
+   "source": "02_profiles.md R9d"
+  },
+  {
+   "rule": "R9d",
+   "item": "nut catch, root bending",
+   "on_file": 84.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu worst",
+   "factor": 1.0681,
+   "restated": 89.72,
+   "limit": 251.5,
+   "verdict": "PASS",
+   "source": "02_profiles.md R9d"
+  },
+  {
+   "rule": "R9d",
+   "item": "sear lock pin (hardened), shear",
+   "on_file": 215.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu worst",
+   "factor": 1.0681,
+   "restated": 229.64,
+   "limit": null,
+   "verdict": "no limit in R9",
+   "source": "05_review.md R9d (no limit in R9d: hardened pin)"
+  },
+  {
+   "rule": "R9d",
+   "item": "nose cross-dowel bending (hardened)",
+   "on_file": 305.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu worst",
+   "factor": 1.0681,
+   "restated": 325.76,
+   "limit": null,
+   "verdict": "no limit in R9",
+   "source": "02_profiles.md R9d (no limit in R9d: hardened)"
+  }
+ ]
+}

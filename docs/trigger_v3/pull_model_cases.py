@@ -1,6 +1,8 @@
 """TRIG-12: true runs (auto_test, latch, pull to the break, release) of the as-built and v3 presets at 517 and 600 N
-and mu 0.05 / 0.15 / 0.30, every pull model kept; R8 over the finger band; springs x0 / x1 / x2 at trigger 0.
-Writes docs/trigger_v3/pull_model_cases.json.
+and mu 0.05 / 0.15 / 0.30, every pull model kept; at the latched pose (trigger 0, where every model peaks): the finger
+force of every model at r 38 with the springs x0 / x1 / x2, and the contact forces for the four friction senses x the
+three string arms (force envelope). Writes docs/trigger_v3/pull_model_cases.json. R8 over the finger band:
+pull_model_r8.py (post-processing, no solve).
 
     python docs/trigger_v3/pull_model_cases.py
 """
@@ -20,15 +22,7 @@ from px2_twin.sims.latch_contact import sim as S  # noqa: E402
 PRESETS = ("trigger_v3_candidate", "asbuilt_2026_12_01")
 LOADS = (517.0, 600.0)
 MUS = (0.05, 0.15, 0.30)
-SNAP = ROOT / "data" / "cad_snapshots" / "2026-12-01_asbuilt.json"
-# finger band on the blade's front edge (R 26 arc), assumed: radius 31 to 45.2 mm from the trigger pivot, i.e. the
-# lower half of the blade, centred on R8's r_finger 38 (table points of the CAD snapshot `trigger_finger`)
-BAND_R = (30.9, 45.2)
-
-
-def band_points() -> list[dict]:
-    t = json.loads(SNAP.read_text())["trigger_finger"]["along_the_front_edge"]
-    return [p for p in t if BAND_R[0] <= p["radius_from_pivot_mm"] <= BAND_R[1]]
+SENSES = ((1.0, 1.0), (-1.0, 1.0), (1.0, -1.0), (-1.0, -1.0))
 
 
 def run(preset: str, f: float, mu: float, mode: str = "contact", trig_step: float = 0.125) -> dict:
@@ -61,16 +55,25 @@ def run(preset: str, f: float, mu: float, mode: str = "contact", trig_step: floa
     sp = {}
     for k in (0.0, 1.0, 2.0):
         tau, info = sim2._finger_torque(0.0, f, mu, d.latch, spring_scale=(k, k))
-        m = sim2.pull_models(info, f, d.latch)
+        lt_k = d.latch.model_copy(update={"trigger_spring_torque_Nmm": k * d.latch.trigger_spring_torque_Nmm,
+                                          "sear_spring_torque_Nmm": k * d.latch.sear_spring_torque_Nmm})
+        sim2.holder = "nut"
+        m = sim2.pull_models(info, f, d.latch, S._eval_trigger_forces(sim2, f, mu, lt_k))
         sp[f"x{k:g}"] = {kk: v["F"] for kk, v in m.items()}
     out["springs_at_0deg_F_N"] = sp
+    # contact forces at the latched pose for each friction sense (static friction in a held state) and string arm
     tau, info = sim2._finger_torque(0.0, f, mu, d.latch)
-    m = sim2.pull_models(info, f, d.latch)
-    r = d.latch.trigger_finger_radius_mm
-    out["band"] = [{"radius": p["radius_from_pivot_mm"], "z_B": p["point_B"][1],
-                    "F_normal": {k: v["F"] * r / p["moment_arm_of_a_force_normal_to_the_edge_mm"] for k, v in m.items()},
-                    "F_along_x": {k: v["F"] * r / p["moment_arm_of_a_force_along_x_mm"] for k, v in m.items()}}
-                   for p in band_points()]
+    m = sim2.pull_models(info, f, d.latch, S._eval_trigger_forces(sim2, f, mu, d.latch))
+    out["slip_senses"] = {"slip_ns": info["slip_ns"], "slip_st": info["slip_st"], "dn": info["dn"], "ds": info["ds"]}
+    sens = {}
+    for g in SENSES:
+        _, j = sim2._finger_torque(0.0, f, mu, d.latch, fric=g)
+        mj = sim2.pull_models(j, f, d.latch)
+        sens[f"({g[0]:+.0f},{g[1]:+.0f})"] = {kk: {"N_ns": v["N_ns"], "N_st": v["N_st"], "F": v["F"]} for kk, v in mj.items()}
+    out["latched_senses"] = sens
+    out["latched_envelope"] = sim2.force_envelope(info, m, info["string"])
+    out["seat_is_cad"] = sim2.seat_is_cad(info["string"])
+    out["governing_keys"] = sim2.governing_keys(m, info["string"])
     return out
 
 
@@ -84,8 +87,8 @@ def main() -> None:
     jobs += [("trigger_v3_candidate", 517.0, mu, m) for mu in MUS for m in ("flat", "cad_seat")]
     with Pool(4) as pool:          # Winder: at most 4 workers (SUP 2026-12-01 01:50)
         res = pool.map(job, jobs)
-    out = {"provenance": "simulated (2D latch twin); springs, finger band and friction assumed; CAD seat arm and "
-           "finger table from CAD (2026-12-01_asbuilt.json)", "band_R_mm": BAND_R, "runs": []}
+    out = {"provenance": "simulated (2D latch twin); springs and friction assumed; CAD seat arm from CAD "
+           "(2026-12-01_asbuilt.json)", "runs": []}
     for a, r in res:
         out["runs"].append({"preset": a[0], "F_string": a[1], "mu": a[2], "string_mode": a[3] if len(a) > 3 else "contact", **r})
         g = r["peak_models_N"]

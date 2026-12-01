@@ -19,8 +19,12 @@ class TriggerPullSample(BaseModel):
     F_trigger_N: float
     sear_held: bool
     neutral_deg: float | None = None  # hold angle at this trigger position (+ = self-opening)
-    # TRIG-12: model that gave F_trigger_N / N_ns_N / N_st_N (the larger pull while TRIG-12 is unaudited) and the
-    # finger force of every model at r_finger: statics (settled), statics_cad_seat, statics_flat, legacy
+    # TRIG-12 (docs/trigger_v3/pull_model.md): pull_model is the model F_trigger_N comes from: the largest pull of every
+    # model while the simulated string seat is not the CAD's (contact arm vs CAD_STRING_SEAT_ARM_MM, string off the
+    # floor; TRIG-14), else the larger of statics and statics_cad_seat. N_ns_N / N_st_N are the force envelope of the
+    # held pose: the largest over the four friction senses and those models (stress checks read these). F_models_N:
+    # finger force of every model at r_finger: statics (retained physics: string torque from the solved string
+    # contact), statics_cad_seat (CAD NutV2 groove arm), statics_flat (string arm 8.5, TRIG-01 as merged), legacy
     pull_model: str | None = None
     F_models_N: dict[str, float] | None = None
 
@@ -79,6 +83,11 @@ class LatchContactOutput(BaseModel):
     latched_pull_models: dict[str, dict[str, float]] = Field(default_factory=dict)
     pull_model_governing: str | None = None
     string_arm_mm: dict[str, float | None] = Field(default_factory=dict)
+    # TRIG-12 rework: whether the simulated string seat is the CAD's (sim.seat_is_cad), and the latched force envelope
+    # (largest N_ns, N_st over friction senses and governing models, with where each comes from) that latched_N_ns_N,
+    # latched_N_st_N and the Hertz row read
+    string_seat_is_cad: bool | None = None
+    latched_force_envelope: dict[str, float | str | bool] = Field(default_factory=dict)
     sear_break_deg: float | None
     # sear-trigger contact used by the pull statics: "exact" (tail dowel circle on the blade's true lines and arcs,
     # every pose), "polygon" (faceted outlines), "mixed" (some poses fell back to polygons: another feature touched

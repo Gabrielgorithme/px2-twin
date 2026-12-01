@@ -116,3 +116,56 @@ def test_cad_string_seat_arm_from_the_snapshot():
     assert len(cz) == 1                                       # one groove centre for the R 2.75 and R 2.25 arcs
     (cx, czz), = cz
     assert czz - nut["pivot_B"][1] == pytest.approx(S.CAD_STRING_SEAT_ARM_MM, abs=1e-3)
+
+
+# --- rework after audit TRIG-12.1 -------------------------------------------------------------------------------
+
+def _latched_models(mu: float):
+    sim, d = _latched_sim(mu)
+    ref = sim._pose_ref()
+    assert sim._pull_pose(0.0, ref)
+    sim.holder = "nut"
+    tau, info = sim._finger_torque(0.0, F, mu, d.latch)
+    m = sim.pull_models(info, F, d.latch, S._eval_trigger_forces(sim, F, mu, d.latch))
+    return sim, d, info, m
+
+
+def test_governing_is_never_below_the_cad_arm_while_the_seat_is_not_the_cads():
+    # F2: on v3 the contact arm (6.33, string on the floor) is below the CAD groove arm; the pull reported must not
+    # take the lower string torque, whatever an audit concluded
+    sim, d, info, m = _latched_models(0.15)
+    s = info["string"]
+    assert s["arm_contact"] < S.CAD_STRING_SEAT_ARM_MM - S.SEAT_MATCH_TOL_MM
+    assert not sim.seat_is_cad(s)
+    k, g = sim.governing(m, s)
+    assert k != "statics"
+    assert g["F"] >= m["statics_cad_seat"]["F"]
+    if "tau_str" in g:
+        assert g["tau_str"] >= F * S.CAD_STRING_SEAT_ARM_MM - 1e-6
+
+
+def test_governing_rule_is_on_the_geometry():
+    m = {"statics": {"F": 20.0, "N_ns": 1.0, "N_st": 1.0}, "statics_cad_seat": {"F": 20.1, "N_ns": 1.0, "N_st": 1.0},
+         "statics_flat": {"F": 19.0, "N_ns": 1.0, "N_st": 1.0}, "legacy": {"F": 25.0, "N_ns": 1.0, "N_st": 1.0}}
+    cad, tol, G = S.CAD_STRING_SEAT_ARM_MM, S.SEAT_MATCH_TOL_MM, S._LatchSim.governing
+    assert G(m)[0] == "legacy"                                                    # seat unknown: largest
+    assert G(m, {"arm_contact": cad - 0.5 * tol, "floor_on": False})[0] == "statics_cad_seat"
+    assert G(m, {"arm_contact": cad + 2.0 * tol, "floor_on": False})[0] == "legacy"
+    assert G(m, {"arm_contact": cad, "floor_on": True})[0] == "legacy"          # wedged on the floor: not the CAD seat
+    assert G(m, {"arm_contact": None, "floor_on": False})[0] == "legacy"
+
+
+@pytest.mark.parametrize("mu", [0.05, 0.30])
+def test_reported_forces_are_the_envelope_of_senses_and_models(mu):
+    # F3: N_ns / N_st reported (and read by the stress checks) are never below any model's, legacy included, and
+    # cover the rest state: the nut settles onto the sear in the opening sense (the legacy sense) with the CAD arm
+    sim, d, info, m = _latched_models(mu)
+    s = info["string"]
+    env = sim.force_envelope(info, m, s)
+    for v in m.values():
+        assert env["N_ns"] >= v["N_ns"] - 1e-9 and env["N_st"] >= v["N_st"] - 1e-9
+    _, j = sim._finger_torque(0.0, F, mu, d.latch, fric=(-1.0, 1.0))
+    n_ns_rest_cad = sim._finger_for_tau_str(j, F * S.CAD_STRING_SEAT_ARM_MM)[1]
+    assert env["N_ns"] == pytest.approx(n_ns_rest_cad, rel=1e-9)
+    assert env["N_ns"] > m["legacy"]["N_ns"] and env["N_ns"] > m["statics_cad_seat"]["N_ns"]
+    assert env["N_st"] >= m["statics_cad_seat"]["N_st"] > m["legacy"]["N_st"]
