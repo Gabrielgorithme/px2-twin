@@ -1,5 +1,6 @@
 # TRIG-16 As-built latch geometry from the CAD-02 snapshot: outlines, layers, pivots (no solver run)
-Branch `task/TRIG-16`, 9 task commits (6 first issue, 3 rework), 2026-12-01. Rework after audit TRIG-16.1.
+Branch `task/TRIG-16`, 10 task commits (6 first issue, 3 rework 1, 1+ rework 2), 2026-12-01. Rework after audits
+TRIG-16.1 and TRIG-16.2.
 Identity: px2-winder@users.noreply.github.com only.
 
 ## Result
@@ -21,6 +22,20 @@ Headline numbers of the rework (all derived from the CAD outlines, saved Load po
 | sear-trigger common y width | 10.50 mm |
 | sear section at y 0 / outside the hole band | 118.661 / 122.661 mm2 (blind hole 1.6 x 2.5 cut) |
 | material behind the blind hole floor | 1.167 mm (snapshot key, reproduced from the outlines) |
+
+## Answers to audit TRIG-16.2
+No change to the geometry the reader computes (outlines, areas, pair numbers, figures byte-identical: the PNGs did
+not change on regeneration). What changed is what the reader and the doc say about it.
+
+| # | Finding | Answer | Shown by |
+|---|---|---|---|
+| 1 | Trigger `section(y)` for 3.75 < \|y\| < 5.25 is the outer-face lobe outline, and the part is not that inside the band; doc called the band usable | Accepted. `Band.exact` / `Section.exact` (new) is False on that band of both halves, with a note: the lobe outline is the section at the face only, the blade blends into the lobe through the `stack.not_prismatic` fillets. `Band.bracket_outer` / `Section.bracket_outer` (new) = the y 0 outline with the notch closed, the outline the true section lies inside (tested: lobe outline inside it to 1.4e-4 mm2; 674.184 against 352.58 mm2). No interpolated section. Doc §1: third limit with the audit's mesh numbers (labelled CAD-01 mesh, STL chords 0.03 mm), band table and §6 corrected (run both outlines, the worse governs). The test comment no longer says the part is the lobe there: it checks the reader's rule. Request to CAD **CAD-1796107146** item 1 (sections at \|y\| 3.8, 4.0, 4.5, 5.0) | `test_sections_the_snapshot_does_not_hold`; doc §1 limit 2, §6 |
+| 2 | Nut `section(y)` for \|y\| < 1.5 has material where the CAD has the slot (floor round across y) | Accepted. The slot band is `exact` False with a note built from the snapshot: the wall face loop (lower edge z 24.0518) is removed at every y, right at \|y\| 1.5 only; `edge_treatments` D1@Fillet5 = 1.5 is half the 3.0 slot width, so the floor is likely a full round, up to 1.5 mm deeper on the mid-plane (assumed). Doc §1 limit 4 with the audit's mesh numbers (4.46 mm2 / 1.50 mm at y 0), the §6 sentence on `s.polygon()` corrected, the report's "slot floor line" sentence below removed. Already asked from CAD (CAD-1796096197 item 5); named again in CAD-1796107146 item 3 so it is read across y. The nut head limit now quotes the mesh's 3.16 mm2 beside the wall face's 1.878 | same test; doc §1 limits 3 and 4 |
+| 3 | List of what the snapshot lacks is short of three items | Added to doc §4, §6 and below: trigger section 3.75..5.25, nut slot floor, and **TriggerSpringSupport-1** (not in `latch_polygons`; its exact y faces are in the CAD-01 envelope `neighbours[10]`). From those: box x -217.702..-211.345, y ±5.5, z 10.180..16.585; outline 0.383 mm from the trigger boss outline and 3.501 mm from the sear outline in the saved pose (box bottom 0.180 above the CAD boss top z 10.000; the audit's 0.20 is from the mesh boss 9.975). Requested in CAD-1796107146 item 2 (outline, pose in the CAD-02 read, mate) | `make_asbuilt_geometry.py`, tables key `neighbour_trigger_spring_support`; doc §4 |
+
+The new test fails on the reader of the previous issue (run with the old `asbuilt_geometry.py` swapped in:
+`test_sections_the_snapshot_does_not_hold` FAILED); it would also fail if any of the four notes or the bracket
+were dropped (each assertion checks `exact`, the note text or `bracket_outer`).
 
 ## Answers to audit TRIG-16.1
 | # | Finding | Answer | Shown by |
@@ -58,22 +73,26 @@ sear to 0.065 mean / 0.204 max, v3 sear pivot 4.7 mm away).
 | 1 | Reads the 4 parts with pivot_B, y_levels, outer_loop, layers, stack, edge_treatments, counterbores; per part every y layer with outline and band, the CAD pivot (nut B(-185.9867, 16.0)), outlines in the pivot frame; nothing typed; doc names each key | PASS | 4 parts, 14 faces, 30 loops all simple, 10 bands; band outline chosen by rule, checked against `stack.bands[k].outline_area_mm2` to 0.01 mm2 | `python -m pytest -q px2_twin/sims/latch_contact/test_asbuilt_geometry.py` (`reads_the_four_parts`, `pivots_are_the_cad_ones`, `pivot_frame`, `band_outline_areas`, `every_returned_loop_is_simple`); doc §1 |
 | 2 | Exact arcs kept; points-only loops flagged per loop with largest bounded chord error; area per layer vs snapshot, diff in doc, test fails above stated tolerance | PASS | largest diff 0.0133 mm2 (TriggerLeft y 5.25, tol 0.1107); chord bound ≤ 0.0092 mm; largest tolerance 0.1386 mm2 (was 3.018); 3 polyline ends trimmed and listed | `test_layer_areas_match_the_cad_exact_areas`, `test_points_only_loops_say_so_with_a_chord_bound`, `test_loops_keep_exact_arcs_where_given`, `test_points_only_edges_are_trimmed_to_the_exact_vertex`; doc §2 |
 | 3 | Check cases as tests from snapshot values | PASS | flank r 5.4652 centre 0.000 mm from bore, sweep 122.009°; lobe z min -17.6706 / -17.6705; blade -42.9349; notch only for \|y\| < 2.1 (area law to 1e-3); blind hole a feature of section(0) only, and cut there (4.000 mm2 at y 0) | `nut_lower_flank`, `trigger_upper_lobe_and_blade_by_y`, `spot_face_notch`, `sear_blind_hole_is_a_feature`, `sear_blind_hole_is_cut` |
-| 4 | One table: nut-sear, sear-trigger, nut-closer y bands, overlap, common width; missing parts listed with a CAD request | PASS | nut-sear 6.80 (CAD-02: 6.8); sear-trigger 10.50; nut-closer missing. Request CAD-1796096197 | doc §4; `test_nut_sear_y_overlap_is_the_cad_contact_width`, `test_pair_gaps_are_the_distances_of_the_returned_outlines` |
+| 4 | One table: nut-sear, sear-trigger, nut-closer y bands, overlap, common width; missing parts listed with a CAD request | PASS | nut-sear 6.80 (CAD-02: 6.8); sear-trigger 10.50; nut-closer missing; TriggerSpringSupport-1 listed with box and distances. Requests CAD-1796096197, CAD-1796107146 | doc §4; `test_nut_sear_y_overlap_is_the_cad_contact_width`, `test_pair_gaps_are_the_distances_of_the_returned_outlines` |
 | 5 | Sim polygons overlaid on CAD outlines, one figure per part, mean and largest distance, pivot named; no contact, no rule | PASS | legacy nut at z 17: 0.249 / 0.600 (CAD-02 audit 0.25 / 0.61); all sets in doc §5, unchanged by the rework (table regenerated, same values). The sear figure now also shows the y 0 section with the hole | `python docs/trigger_v3/make_asbuilt_geometry.py`; `docs/trigger_v3/asbuilt_overlay_{nut,sear,trigger}.png` |
-| 6 | New files only; no edits to sim.py, trigger_v3.py, profile_spec.py, schema.py or tests; not imported; presets bit-identical | PASS | `git diff --name-status $(git merge-base origin/main HEAD) HEAD`: 9 files, all `A`. 5 presets: result identical before and after, and equal to the auditor's hashes of audit #1 | `sh run_presets.sh` below; `test_no_existing_module_imports_the_reader` |
-| 7 | Two lines for TRIG-14, what the snapshot lacks; own tests green; full suite once | PASS | 22 / 22 own tests; full suite 227 tests, all pass, exit 0 (this pytest prints no summary line under -q; 3 x 72 + 11 dots, no F or E), run at the doc commit | `python -m pytest -q` |
+| 6 | New files only; no edits to sim.py, trigger_v3.py, profile_spec.py, schema.py or tests; not imported; presets bit-identical | PASS | `git diff --name-status $(git merge-base origin/main HEAD) HEAD`: 9 files, all `A`. 5 presets: result identical before and after on the current merge-base 4f07fab | `sh run_presets.sh` below; `test_no_existing_module_imports_the_reader` |
+| 7 | Two lines for TRIG-14, what the snapshot lacks; own tests green; full suite once | PASS | 23 / 23 own tests; full suite at b18bc61 + report: 302 tests, all pass (302 dots, no F, E or s), exit 0; one warning (starlette deprecation, not ours) | `python -m pytest -q` |
 
-Bit-identity. Every shipped preset run on a `git archive` of the merge-base with origin/main (7c0d690) and on the
-head, `python -m px2_twin.cli run --preset <p> --out <dir>/<p>.json`, then SHA-256 of the result with only the
-top-level `timings_ms` (wall-clock) removed, first 16 hex, before / after:
+Bit-identity (rerun for rework 2). Every shipped preset run on a `git archive` of the current merge-base with
+origin/main (4f07fab) and on the head (b18bc61), `python -m px2_twin.cli run --preset <p> --out <dir>/<p>.json`,
+then SHA-256 of the result with only the top-level `timings_ms` (wall-clock) removed, first 16 hex, before / after:
 ```
-asbuilt_2026_11_30   d32c177df7ce056b d32c177df7ce056b
-cad_baseline         264dfe107e6abb1c 264dfe107e6abb1c
-frozen_2026_11_29    88186bfc6677b9ed 88186bfc6677b9ed
-frozen_cad_nut_z16   42b46c08ce3ed894 42b46c08ce3ed894
-trigger_v3_candidate f03b7e3058a06274 f03b7e3058a06274
+asbuilt_2026_11_30   3ac87b157a655091 3ac87b157a655091
+cad_baseline         9652955e448ccf07 9652955e448ccf07
+frozen_2026_11_29    00592e67ff419ee3 00592e67ff419ee3
+frozen_cad_nut_z16   fc88e77aabe77d95 fc88e77aabe77d95
+trigger_v3_candidate e342efdef9988a1e e342efdef9988a1e
 ```
-(script and outputs in `C:\PX2work\run\TRIG.scratch\rw\`, not committed.)
+The values differ from those of the first two issues (d32c177d..., base 7c0d690) because origin/main changed the
+shipped code between the two bases (merged into this branch at fa70e8f); on each base, before = after.
+(script and outputs in `C:\PX2work\run\TRIG.scratch\rw2\`, not committed.)
+unTRIG.scratch
+w2`, not committed.)
 
 ## Assumptions
 - Chord-error bound on spline polylines: the edge bends no more sharply between samples than the sharpest circle
@@ -85,6 +104,12 @@ trigger_v3_candidate f03b7e3058a06274 f03b7e3058a06274
 - Spot-face notch at y: length 2√(r²-y²), constant depth 1.0 (the snapshot's law).
 - Coordinate rounding 1e-4 mm in the snapshot, area rounding 1e-3 mm2.
 - `SLIVER_MM2` 0.001 mm2 (numerical: largest sliver seen 3.5e-5 mm2, smallest real piece 101.97 mm2).
+- Nut slot floor: D1@Fillet5 R 1.5 = half the 3.0 slot width is read as a full round of the floor (assumed from the
+  radius; the audit's CAD-01 mesh shows it). Stated in the note; nothing is cut from it.
+- Trigger 3.75..5.25 bracket: the true section lies inside the y 0 outline with the notch closed (CAD:
+  `stack.not_prismatic` "largest section everywhere except at the spot face"; the audit's mesh agrees to 0.46 mm2).
+- Mesh sizes in doc §1 (limits 1, 2, 3, 4): quoted from audit TRIG-16.2, labelled CAD-01 mesh, STL chords 0.03 mm.
+- TriggerSpringSupport-1 in the CAD-02 pose = its 2026-11-30 envelope pose (inferred, not read).
 - Pivot frame = translation to `pivot_B`, B axes, angle 0 at the saved pose (convention of sim.py `_place_b`).
 
 ## Alternatives considered
@@ -98,9 +123,12 @@ lines given to TRIG-14 (`s.outer.points()`) get it without a boolean and without
 - No contact solved, no rule evaluated, no latched pose found (by the task).
 - The nut head section under its edge fillets and the blade section between y 0 and the 3.75 flat are not
   reconstructed: the snapshot does not carry the fillet surfaces.
-- The nut slot is still a boolean in `polygon()` (slivers dropped), not an exact outline: that needs the
-  intersection of the slot floor line with the r 2.75 groove arc of the flat, and the true section there is the
-  one CAD has been asked for.
+- The nut slot is still a boolean in `polygon()` (slivers dropped), not an exact outline, and it is the wall face
+  loop at every y: the round floor between the walls is not reconstructed (§1 limit 4; asked from CAD).
+- The trigger section for 3.75 < |y| < 5.25 is not reconstructed; only bracketed (§1 limit 2). The mesh numbers in
+  the doc are the audit's (CAD-01 mesh), quoted, not recomputed by me: I did not open the meshes.
+- TriggerSpringSupport-1: its pose is the 2026-11-30 read; that the Slider had not moved by the CAD-02 read is
+  inferred. Only its y -5.5 face outline is used; no sweep of the trigger or sear toward it.
 - `closest_approach` gives a closed form for vertex-line, vertex-arc, arc-line, arc-arc and vertex-vertex only;
   on a points-only edge `exact_mm` is None (neither pair is on one).
 - Left-half tapped holes: depth not in the snapshot; the reader puts them through the band of the face they are on.
@@ -113,9 +141,12 @@ lines given to TRIG-14 (`s.outer.points()`) get it without a boolean and without
 - TRIG-14: `P = load_asbuilt(); s = P[name].section(y); rel = P[name].to_pivot(s.outer.points())` with
   `pivot_B = P[name].pivot_B`; one y inside each band (nut |y| < 1.5, 1.5..3.4; sear |y| < 0.8, 0.8..5.25; trigger
   halves |y| < 2.1, 2.1..3.75, 3.75..5.25). `s.polygon()` = one valid solid polygon with holes and nut slot cut.
+  Check `s.exact` (only the sear is exact): in the trigger's 3.75..5.25 band run `s.outer` and `s.bracket_outer`
+  and take the worse; the nut slot band is too full toward y 0 above z 22.5 (head, away from the contacts).
 - The snapshot lacks for that run: the closer bushing outline and y band, the nut stop (none in the CAD; 46 / -15°
-  in the twin are assumed), pins with y extents, springs (seats only by shape), the nut head fillet section, a
-  latched pose, the slider/carriage outlines in this format. Requested: CAD-1796096197.
+  in the twin are assumed), pins with y extents, springs (seats only by shape), the nut head fillet section and slot
+  floor, the trigger section for 3.75 < |y| < 5.25, TriggerSpringSupport-1 in this format and pose, a latched pose,
+  the slider/carriage outlines in this format. Requested: CAD-1796096197, CAD-1796107146.
 - To state in that run: which nut groove radius the string bears on (r 2.25 between the slot walls, r 2.75 on the
   returned outline); that in the saved pose both pairs meet on corners (chamfer vertex on a flat; R 0.25 in R 1.25)
   and whether they still do when latched; the 1.167 mm behind the sear's blind hole.
