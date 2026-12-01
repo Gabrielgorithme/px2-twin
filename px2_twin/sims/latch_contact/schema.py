@@ -81,6 +81,10 @@ class LatchContactOutput(BaseModel):
     ns_contact_model: str = "polygon"
     ns_exact_poses: int = 0
     ns_fallback_poses: int = 0
+    # outline export the run used (TRIG-11): refinement factor of the generator's export (1 = the committed spec
+    # file or the CAD polygons) and where the outlines came from
+    export_facet_k: float = 1
+    export_source: str = "cad snapshot"
     nut_pivot_B: tuple[float, float]
     sear_pivot_B: tuple[float, float]
     trigger_pivot_B: tuple[float, float]

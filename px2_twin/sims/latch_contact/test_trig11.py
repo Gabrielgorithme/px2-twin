@@ -134,19 +134,84 @@ def test_mc777_55_break_independent_of_internal_increments(tmp_path, monkeypatch
     assert a["trigger_neutral_angle_deg"] == b["trigger_neutral_angle_deg"]
 
 
+# Convergence tolerances stated in docs/trigger_v3/convergence.md 8.3 (from the smallest rule margins, not from the
+# results): break 0.001 deg, R1 / R3 / R4 0.001 mm.
+TOL_BREAK_DEG = 0.001
+TOL_CORNER_MM = 0.001
+MC777_102 = {"tol_ns_face_mm": 0.005384757595378001, "tol_st_face_mm": -0.06878684790613011,
+             "tol_nose_dowel_B": [-0.010478478447156938, -0.013633383951194232],
+             "tol_tail_dowel_B": [-0.012628077770337032, -0.01794642899725336],
+             "tol_offset_mm": {"nut": 0.011492591523119568, "sear": 0.009957984146132089, "trigger": 0.01882605149530636},
+             "edge_break_mm": 0.19353783659046325,
+             "_piv": {"nut": [0.006389611108054607, -0.020839684229350664],
+                      "sear": [0.020440035007899607, 0.036052261939203134],
+                      "trigger": [0.0003791048808143519, -0.013872431698705289]}}
+
+
+def _corner_at_latch(lc):
+    from types import SimpleNamespace
+    geom = {"nut_pivot_B": lc["nut_pivot_B"], "nut_poly": lc["nut_poly_rel_B"], "sear_pivot_B": lc["sear_pivot_B"],
+            "sear_poly": lc["sear_poly_rel_B"], "trigger_pivot_B": lc["trigger_pivot_B"],
+            "trigger_poly": lc["trigger_poly_rel_B"], "sear_vs_nut": lc.get("sear_vs_nut_rings_rel_B")}
+    f = [f for f in lc["frames"] if f["phase"] == "pull_away" and f["contact_ns_B"] is not None][-1]
+    d = S.contact_corner_distances(SimpleNamespace(**f), geom)
+    return d["st"]["trigger"], min(d["ns"].values())
+
+
+def _r4(res):
+    return next(c.value for c in res.checks if c.id == "latch_corner_contact")
+
+
 def test_exact_contact_does_not_depend_on_the_facets(tmp_path, monkeypatch):
-    """Nominal at mu 0.30: outlines regenerated with 4x the arc segments and a quarter of the chord tolerance give
-    the same break to within 0.005 deg (it moved by up to 0.29 deg with both contacts faceted)."""
-    d1 = _instance({}, tmp_path, 0.30)
-    a = TwinEngine().run(d1, targets=["latch_contact"]).sims["latch_contact"]
-    monkeypatch.setattr(G, "QS", G.QS * 4)
-    monkeypatch.setattr(G, "SIMPLIFY_MM", G.SIMPLIFY_MM / 4)
-    d4 = _instance({"_k": 4}, tmp_path, 0.30)
-    b = TwinEngine().run(d4, targets=["latch_contact"]).sims["latch_contact"]
+    """Nominal at mu 0.30: the export at k = 1 (the committed spec's resolution) and k = 4 give the same break to
+    the stated 0.001 deg (it moved by up to 0.29 deg with both contacts faceted)."""
+    d = _instance({}, tmp_path, 0.30)
+    monkeypatch.setattr(S, "EXPORT_FACET_K", 1)
+    a = TwinEngine().run(d, targets=["latch_contact"]).sims["latch_contact"]
+    monkeypatch.setattr(S, "EXPORT_FACET_K", 4)
+    b = TwinEngine().run(d, targets=["latch_contact"]).sims["latch_contact"]
+    assert (a["export_facet_k"], b["export_facet_k"]) == (1, 4)
     assert a["ns_contact_model"] == b["ns_contact_model"] == "exact"
     assert a["st_contact_model"] == b["st_contact_model"] == "exact"
-    assert abs(a["sear_break_deg"] - b["sear_break_deg"]) < 0.005
+    assert abs(a["sear_break_deg"] - b["sear_break_deg"]) <= TOL_BREAK_DEG
     assert abs(a["latched_N_ns_N"] - b["latched_N_ns_N"]) <= 0.5
+
+
+def test_delivered_export_is_converged_for_the_corner_measure(tmp_path, monkeypatch):
+    """TRIG-11 rework (audit #1 finding 1): the twin runs on the generator's export at EXPORT_FACET_K = 8, where the
+    check's own corner measure has stopped moving. mc777_102 at mu 0.15 (R4 0.303 / 0.313 / 0.311 / 0.296 mm at
+    k = 1 / 2 / 4 / 8): R1, R3, R4 and the break at the delivered export match k = 16 within the stated tolerances,
+    and R4 is the converged 0.296 (a FAIL of R4 >= 0.3), not the 0.303 PASS that the k = 1 export reports."""
+    d = _instance(MC777_102, tmp_path, 0.15)
+    assert S.EXPORT_FACET_K == 8
+    ra = TwinEngine().run(d, targets=["latch_contact"])
+    monkeypatch.setattr(S, "EXPORT_FACET_K", 16)
+    rb = TwinEngine().run(d, targets=["latch_contact"])
+    a, b = ra.sims["latch_contact"], rb.sims["latch_contact"]
+    assert (a["export_facet_k"], b["export_facet_k"]) == (8, 16)
+    assert a["export_source"].startswith("generator ")
+    assert abs(a["sear_break_deg"] - b["sear_break_deg"]) <= TOL_BREAK_DEG
+    assert abs(_r4(ra) - _r4(rb)) <= TOL_CORNER_MM
+    for xa, xb in zip(_corner_at_latch(a), _corner_at_latch(b)):  # R3, R1
+        assert abs(xa - xb) <= TOL_CORNER_MM
+    assert _r4(ra) == pytest.approx(0.296, abs=0.0005)
+
+
+def test_spec_whose_outlines_are_not_the_generators_is_not_refined(tmp_path):
+    """A generator-backed spec whose committed outlines differ from the generator's k = 1 export is run on its own
+    outlines (no silent substitution)."""
+    d = _instance({}, tmp_path, 0.15)
+    p = S.resolve_profile_spec_path(d.latch.profile_spec_file)
+    raw = json.loads(p.read_text(encoding="utf-8"))
+    raw["profiles_rel_B"]["sear"][0][0] += 0.01
+    q = tmp_path / "edited.json"
+    q.write_text(json.dumps(raw))
+    got, info = S._spec_geometry(str(q))
+    assert info["export_facet_k"] == 1 and got["profiles_rel_B"] == raw["profiles_rel_B"]
+    got, info = S._spec_geometry(str(p))
+    assert info["export_facet_k"] == S.EXPORT_FACET_K
+    assert len(got["profiles_rel_B"]["trigger"]) > len(raw["profiles_rel_B"]["trigger"])
+    assert got["pivots_B"] == raw["pivots_B"]
 
 
 def test_oversize_nut_body_keeps_the_exact_catch_face(tmp_path):

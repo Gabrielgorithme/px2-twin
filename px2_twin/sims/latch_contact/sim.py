@@ -1996,6 +1996,53 @@ def profile_spec_sha256(spec_file: str | None) -> str | None:
     return hashlib.sha256(resolve_profile_spec_path(spec_file).read_bytes()).hexdigest()
 
 
+# TRIG-11: the export resolution the latch twin runs on, as a refinement factor of the generator's export (arcs in
+# trigger_v3.QS * k segments, chord tolerance trigger_v3.SIMPLIFY_MM / k). The pull statics use exact contacts and
+# do not depend on it; the corner measure of R1 / R3 / R4 reads the outline's convex-corner VERTICES, which move with
+# the facets until k = 8 (mc777_102 mu 0.15, R4 0.303 / 0.313 / 0.311 / 0.296 / 0.296 / 0.296 mm at k = 1 / 2 / 4 /
+# 8 / 16 / 32). k = 8 is the coarsest export whose measure stays within 0.001 mm of k = 16 and 32 for nominal and the
+# reviewer's worst 20 at mu 0.05 / 0.15 / 0.30 (docs/trigger_v3/convergence.md section 8.7). It changes the export,
+# not the measure: the check definition (CORNER_TURN_DEG, CORNER_WINDOW_MM, the thresholds) is untouched.
+EXPORT_FACET_K = 8
+_SPEC_GEOM_CACHE: dict[tuple[str, float], tuple[dict[str, Any], dict[str, Any]]] = {}
+
+
+def _spec_geometry(spec_file: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """(spec as used by the twin, export info) for a latch profile spec file.
+
+    A generator-backed spec whose committed outlines are exactly the generator's export of its parameters (k = 1,
+    within profile_spec.GEOM_TOL_MM) is run on the generator's export of the same parameters at EXPORT_FACET_K.
+    Any other spec (no generator, a generator without facet_k, or committed outlines that differ from the
+    generator's) is run on its committed outlines, unchanged."""
+    p = resolve_profile_spec_path(spec_file)
+    data = p.read_bytes()
+    key = (hashlib.sha256(data).hexdigest(), float(EXPORT_FACET_K))
+    if key in _SPEC_GEOM_CACHE:
+        return _SPEC_GEOM_CACHE[key]
+    raw = json.loads(data.decode("utf-8"))
+    info: dict[str, Any] = {"export_facet_k": 1, "export_source": "spec file"}
+    ref = str(raw.get("generator", ""))
+    if EXPORT_FACET_K != 1 and ref.startswith("px2_twin.") and "parameters" in raw:
+        import inspect
+
+        from px2_twin.sims.latch_contact import profile_spec as PS
+
+        fn = PS.load_generator(ref)
+        if "facet_k" in inspect.signature(fn).parameters:
+            # Outlines are compared, pivots are not: an as-built instance moves a part's pivot (gate3_tolerance
+            # run_case) and keeps its outline relative to that pivot; the spec's pivots are kept as they are.
+            if PS.compare(raw, {**fn(raw["parameters"]), "pivots_B": raw["pivots_B"]}):
+                info["export_source"] = "spec file (outlines differ from the generator's k = 1 export; not refined)"
+            else:
+                fine = fn(raw["parameters"], facet_k=EXPORT_FACET_K)
+                raw = {**raw, "profiles_rel_B": fine["profiles_rel_B"]}
+                info = {"export_facet_k": EXPORT_FACET_K, "export_source": f"generator {ref}, facet_k {EXPORT_FACET_K}"}
+    if len(_SPEC_GEOM_CACHE) > 64:
+        _SPEC_GEOM_CACHE.clear()
+    _SPEC_GEOM_CACHE[key] = (raw, info)
+    return raw, info
+
+
 # Corner-contact rules (brief v2 section 5.2, thresholds frozen at Gate 0 = R1 / R4):
 # a contact point closer than this to a convex corner of either body FAILs.
 CORNER_CONTACT_MIN_MM = {"ns": 1.0, "st": 0.3}
@@ -2062,6 +2109,13 @@ def contact_corner_distances(frame: LatchFrame, geom: dict[str, Any]) -> dict[st
     return res
 
 
+def _export_info(design: DesignSpec) -> dict[str, Any]:
+    spec_file = design.latch.profile_spec_file
+    if not spec_file:
+        return {"export_facet_k": 1, "export_source": "cad snapshot"}
+    return dict(_spec_geometry(spec_file)[1])
+
+
 def _resolve_latch_geometry(
     design: DesignSpec,
     cad: CadSnapshot,
@@ -2084,8 +2138,7 @@ def _resolve_latch_geometry(
             lc.trigger_poly_rel,
         )
 
-    p = resolve_profile_spec_path(spec_file)
-    raw = json.loads(p.read_text(encoding="utf-8"))
+    raw, _ = _spec_geometry(spec_file)
     piv = raw["pivots_B"]
     prof = raw["profiles_rel_B"]
     sear_piv = (float(piv["sear"][0]), float(piv["sear"][1]))
@@ -2102,7 +2155,7 @@ def _resolve_sear_vs_nut(design: DesignSpec) -> list[list[list[float]]] | None:
     spec_file = design.latch.profile_spec_file
     if not spec_file:
         return None
-    raw = json.loads(resolve_profile_spec_path(spec_file).read_text(encoding="utf-8"))
+    raw, _ = _spec_geometry(spec_file)
     rings = raw.get("profiles_rel_B", {}).get("sear_vs_nut")
     if not rings:
         return None
@@ -2157,7 +2210,7 @@ def _spec_contact_features(design: DesignSpec) -> tuple[dict[str, Any], dict[str
     spec_file = design.latch.profile_spec_file
     if not spec_file:
         return None
-    raw = json.loads(resolve_profile_spec_path(spec_file).read_text(encoding="utf-8"))
+    raw, _ = _spec_geometry(spec_file)
     mod_name = str(raw.get("generator", "")).partition(":")[0]
     if not mod_name.startswith("px2_twin.") or "parameters" not in raw:
         return None
@@ -2501,6 +2554,7 @@ class LatchContactSim(SimModule):
             "latch": design_dict["latch"],
             # Content hash, not just the file name: editing a spec must invalidate the cache.
             "profile_spec_sha256": profile_spec_sha256(design_dict["latch"].get("profile_spec_file")),
+            "export_facet_k": EXPORT_FACET_K,
             "limits": design_dict["limits"],
             "solver": {
                 "latch_travel_step_mm": sv.get("latch_travel_step_mm", 0.05),
@@ -2603,6 +2657,7 @@ class LatchContactSim(SimModule):
             ns_contact_model=("polygon" if not res["ns_exact_poses"] else ("exact" if not res["ns_fallback_poses"] else "mixed")),
             ns_exact_poses=int(res["ns_exact_poses"]),
             ns_fallback_poses=int(res["ns_fallback_poses"]),
+            **_export_info(design),
             nut_pivot_B=design.latch.nut_pivot_B,
             sear_pivot_B=sear_pivot_b,
             trigger_pivot_B=trig_pivot_b,

@@ -9,7 +9,8 @@ whole latch cycle, nothing else changed.
 
 cases: comma list of case names from audit_out/review_runs (default "nominal"); "worst" = nominal plus the
        instances of the reviewer's worst-20 list (r14.jsonl), as in convergence_study.py.
-levels: comma list of facet refinement factors k (QS * k, SIMPLIFY_MM / k), default "1,2,4,8".
+levels: comma list of facet refinement factors k (QS * k, SIMPLIFY_MM / k), default "1,2,4,8". Since the TRIG-11
+        rework the sim itself runs on the export at sim.EXPORT_FACET_K (8); the study sets that factor to k.
 """
 import json
 import multiprocessing as mp
@@ -22,14 +23,33 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 MUS = (0.05, 0.15, 0.30)
 
 
+def at_latch_from_output(lc):
+    """R1 / R3 inputs at latch (contact-to-convex-corner distances in the latched frame) on the outlines the sim ran
+    on (its output fields), not on the spec file. gate3_tolerance.run_case measures them on the spec file's outlines
+    (k = 1), which since the TRIG-11 rework is not the export the sim uses (sim.EXPORT_FACET_K)."""
+    from types import SimpleNamespace
+
+    from px2_twin.sims.latch_contact.sim import contact_corner_distances
+    geom = {"nut_pivot_B": lc["nut_pivot_B"], "nut_poly": lc["nut_poly_rel_B"],
+            "sear_pivot_B": lc["sear_pivot_B"], "sear_poly": lc["sear_poly_rel_B"],
+            "trigger_pivot_B": lc["trigger_pivot_B"], "trigger_poly": lc["trigger_poly_rel_B"],
+            "sear_vs_nut": lc.get("sear_vs_nut_rings_rel_B")}
+    latched = [f for f in lc["frames"] if f["phase"] == "pull_away" and f["contact_ns_B"] is not None]
+    return contact_corner_distances(SimpleNamespace(**latched[-1]), geom) if latched else {}
+
+
 def _run(job):
     sys.path.insert(0, str(ROOT))
     sys.path.insert(0, str(ROOT / "docs" / "trigger_v2"))
     import gate3_tolerance as G3
     G = G3.G
+    from px2_twin.sims.latch_contact import sim as S
     case, dev, mu, k = job
-    q0, s0 = G.QS, G.SIMPLIFY_MM
-    G.QS, G.SIMPLIFY_MM = int(q0 * k), s0 / k
+    q0, s0, k0 = G.QS, G.SIMPLIFY_MM, S.EXPORT_FACET_K
+    # TRIG-11 rework: the sim runs on the generator's export at sim.EXPORT_FACET_K (the spec file is written at
+    # k = 1); the level is that factor, absolute. Same outlines as the TRIG-01 / TRIG-11 #1 method (QS * k,
+    # SIMPLIFY_MM / k in the generator).
+    S.EXPORT_FACET_K = k
     G3._GEN.clear()
     t = time.time()
     cap = {}
@@ -45,12 +65,13 @@ def _run(job):
         r = G3.run_case(dev, mu, f"facet_{case}_{mu}_{k}".replace("[", "(").replace("]", ")"))
     finally:
         G3.ENG.run = eng_run
-        G.QS, G.SIMPLIFY_MM = q0, s0
+        S.EXPORT_FACET_K = k0
         G3._GEN.clear()
-    at = r.get("at_latch") or {}
     lc = cap.get("lc", {})
+    at = at_latch_from_output(lc) if lc else {}
     return {"case": case, "mu": mu, "facet_k": k, "QS": int(q0 * k), "simplify_mm": s0 / k,
             "captured": r["captured"], "released": r["released"], "break_deg": r["break_deg"],
+            "export_facet_k": lc.get("export_facet_k"), "export_source": lc.get("export_source"),
             "R3_mm": (at.get("st") or {}).get("trigger"),
             "R1_mm": min((at.get("ns") or {"x": None}).values(), default=None),
             "st_contact_model": lc.get("st_contact_model"), "st_fallback_poses": lc.get("st_fallback_poses"),

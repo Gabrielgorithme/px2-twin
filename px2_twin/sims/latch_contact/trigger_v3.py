@@ -451,7 +451,19 @@ def _ccw_list(poly: Polygon, origin) -> list[list[float]]:
     return [[round(float(x), 5), round(float(z), 5)] for x, z in rel]
 
 
-def generate(params: dict[str, Any]) -> dict[str, Any]:
+def generate(params: dict[str, Any], facet_k: float = 1) -> dict[str, Any]:
+    """Outlines of the three parts from the named features. facet_k refines the export (TRIG-11): arcs get
+    QS * facet_k quad segments and the chord tolerance is SIMPLIFY_MM / facet_k. facet_k = 1 is the export written
+    to the committed spec files; the latch sim runs on a finer export of the same features (sim.EXPORT_FACET_K),
+    because the corner measure of R1 / R3 / R4 reads the outline's vertices (docs/trigger_v3/convergence.md 8.4)."""
+    global QS, SIMPLIFY_MM
+    if facet_k != 1:
+        q0, s0 = QS, SIMPLIFY_MM
+        QS, SIMPLIFY_MM = int(round(q0 * facet_k)), s0 / facet_k
+        try:
+            return generate(params)
+        finally:
+            QS, SIMPLIFY_MM = q0, s0
     from px2_twin.core.cad_import import load_snapshot
 
     p = {**DEFAULTS, **(params or {})}

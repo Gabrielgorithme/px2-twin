@@ -84,13 +84,15 @@ def _run(job):
         for k, v in k0.items():
             setattr(_LatchSim, k, v)
     tr0, ts0 = (tr0 / f, ts0 / f) if mode == "step" else (tr0, ts0)
-    at = r.get("at_latch") or {}
+    from facet_study import at_latch_from_output
+    at = at_latch_from_output(cap["lc"]) if cap.get("lc") else {}
     return {"case": case, "mu": mu, "mode": mode, "factor": f, "travel_mm": tr0, "trigger_deg": ts0,
             "hold_scan_deg": LATTICE[f] if mode == "lattice" else k0["HOLD_SCAN_DEG"] / (f if mode == "internal" else 1),
             "st_contact_model": cap.get("lc", {}).get("st_contact_model"),
             "st_fallback_poses": cap.get("lc", {}).get("st_fallback_poses"),
             "ns_contact_model": cap.get("lc", {}).get("ns_contact_model"),
             "ns_fallback_poses": cap.get("lc", {}).get("ns_fallback_poses"),
+            "export_facet_k": cap.get("lc", {}).get("export_facet_k"),
             "checks": r["checks"],
             "break_lattice_deg": k0["BREAK_LATTICE_DEG"] / (f if mode == "internal" else 1),
             "captured": r["captured"], "released": r["released"], "break_deg": r["break_deg"],
