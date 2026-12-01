@@ -1,6 +1,6 @@
 {
  "task": "BAL-01",
- "state": "rework",
+ "state": "doing",
  "audits": 1,
  "attempts": 0,
  "history": [
@@ -87,12 +87,19 @@
    "to": "rework",
    "by": "AUD-M",
    "note": "audit #1: rework, see ops/audits/BAL-01.1.md"
+  },
+  {
+   "t": "2026-12-01T02:11:35+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
   }
  ],
  "branch": "task/BAL-01",
- "by": "AUD-M",
- "time": "2026-12-01T02:07:37+01:00",
- "note": "audit #1: rework, see ops/audits/BAL-01.1.md",
+ "by": "BAL",
+ "time": "2026-12-01T02:11:35+01:00",
+ "note": "",
  "commit": "d5babb4cddb44090e30a2496ae0ae25a9d6074d6",
  "auditor": "AUD-M"
 }
