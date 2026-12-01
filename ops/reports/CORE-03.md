@@ -273,8 +273,11 @@ back into "takes effect" with no CORE change once BAL's change lands.
 - Not halved-step convergence: this task adds no solver.
 - Rework: no mutation run on the 10 new tests (each asserts behaviour the audited commit did not have, so
   they fail on it by construction; not executed against it). Concurrent calibrated requests on the API's
-  one shared engine: not tried. A calibrated run with `shot_energy.*` items on presets other than
-  `frozen_2026_11_29`: not run. The viewer shows nothing of calibration yet (VIS).
+  one shared engine: not tried. The viewer shows nothing of calibration yet (VIS). Rework 5 ran mass
+  items on `asbuilt_2026_12_01` (cam 22 g and `cam_I_axle` 9000 g mm^2, probe values, `simulated`). With
+  `shot_energy` in the run, full DAG or `targets=["shot_energy"]`, it was refused with an empty cache.
+  With `targets=["draw_force"]`, both items were `measured` outside the engine and the bow virtual mass
+  at full draw was 161.87 g (`C:\PX2work\run\CORE.scratch\r5\probe_asbuilt_mass.py`).
 - `summary["calibration"]["outside_engine"]["shot_energy"]["cad_export"]` is the absolute path BAL's loader
   returns (a `C:\PX2work\...` path, no personal data); it is not made relative here.
 - Rework 5:

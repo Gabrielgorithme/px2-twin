@@ -295,7 +295,7 @@ the design is not copied, no summary key is added, and none of the refusals abov
 Evidence on the CORE-03 branch: the sha256 of the full result (timings and cache hits removed) of
 every preset in `data/presets/` (seven on 2026-12-01), `origin/main` against the branch with `None`
 and with an empty `CalibrationData`, are equal. Numbers are in `ops/reports/CORE-03.md`. The script
-for the first five presets is `docs/core/check_presets_bit_identical.py`. Test:
+for every preset is `docs/core/check_presets_bit_identical.py` (argument `empty` for the empty file). Test:
 `test_no_calibration_is_bit_identical`.
 
 ## Other entry points
