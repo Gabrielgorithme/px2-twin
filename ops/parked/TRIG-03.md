@@ -1,5 +1,5 @@
 # TRIG-03
 
-2026-12-01T10:36:07+01:00 by TRIG
+2026-12-01T18:14:18+01:00 by GABRIEL
 
-B3 (nut catch blade, outboard retention) cannot be closed with 0.65 knife-blade inserts in the current nut layout. Audit TRIG-03.1 F1-F4 accepted. (1) Tip step: the shoulder flat needs h >= 0.274 (<= 250 MPa with all 286.8 N of drag at 600 N mu 0.30), and R9b under the thinned tip at the end of the release slide needs h <= 0.22. No h passes both. (2) Bond alone with the longest blade the nut allows (s_in 2.881, R11 = 1.5): 8.66 MPa at 517 N, 10.04 MPa at 600 N, and no outboard wall. (3) A keyed blade needs s_in >= 3.55. QUESTION: which route? A (recommended) = hardened ground insert >= 1.0 thick instead of the 0.65 knife blade, with a tip step h 0.35 (tip stays 0.65, flat 0.25 -> 174 MPa, tip 181 MPa as released) and the blade lengthened to s_in 2.88 (bond-alone bound 10.04, below 10 once the wall takes > 0.4 % of the drag). This departs from brief 2.1 (knife blades). B = nut/sear layout change so that a keyed 0.65 blade fits (all TRIG-01 numbers change). C = nose roller (needs a dowel >= 4 mm, i.e. a layout change; changes the nut-sear friction in the sim). D = coupon test to measure the bond/wall share. Details: docs/trigger_v3/trig03_rework.md, python docs/trigger_v3/trig03_options.py, branch task/TRIG-03 aac5a58.
+Held by Gabriel: the running session started on the superseded heat-treat direction. Unpark to rework once request SUP-1796142134 is applied (insert ground from pre-hardened stock, no heat treatment, uncalibrated microscope).
