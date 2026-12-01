@@ -87,11 +87,18 @@
    "to": "doing",
    "by": "CAD",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T12:14:23+01:00",
+   "from": "doing",
+   "to": "doing",
+   "by": "CAD",
+   "note": ""
   }
  ],
  "branch": "task/CAD-10",
  "by": "CAD",
- "time": "2026-12-01T10:13:44+01:00",
+ "time": "2026-12-01T12:14:23+01:00",
  "note": "",
  "commit": "8b1945f685c6e967b91a4747a530034c16801a73",
  "auditor": "AUD-M"
