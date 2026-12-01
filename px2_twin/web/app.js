@@ -541,10 +541,11 @@ async function runTwin() {
   const badge = document.getElementById("status-badge");
   badge.textContent = "Running…";
   badge.className = "badge";
+  const req = { preset: state.currentPreset, overrides: JSON.parse(JSON.stringify(state.overrides)) };
   const resp = await fetch("/api/run", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ preset: state.currentPreset, overrides: state.overrides }),
+    body: JSON.stringify(req),
   });
   if (!resp.ok) {
     badge.textContent = "Error";
@@ -552,6 +553,9 @@ async function runTwin() {
     return;
   }
   state.result = await resp.json();
+  // What the panels now show, for the 3D view (view_switch.js): same preset, same overrides.
+  window.PX2_APP = { lastRun: req };
+  window.dispatchEvent(new CustomEvent("px2:run", { detail: req }));
   document.getElementById("cad-badge").textContent = `CAD: ${state.result.cad_version}`;
   const fails = state.result.summary.fail_count;
   const warns = state.result.summary.warn_count;

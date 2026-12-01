@@ -1,6 +1,6 @@
 {
  "task": "TRIG-12",
- "state": "rework",
+ "state": "doing",
  "audits": 1,
  "attempts": 0,
  "history": [
@@ -31,12 +31,19 @@
    "to": "rework",
    "by": "AUD-W2",
    "note": "audit #1: rework, see ops/audits/TRIG-12.1.md"
+  },
+  {
+   "t": "2026-12-01T13:48:15+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
   }
  ],
  "branch": "task/TRIG-12",
- "by": "AUD-W2",
- "time": "2026-12-01T12:06:28+01:00",
- "note": "audit #1: rework, see ops/audits/TRIG-12.1.md",
+ "by": "TRIG",
+ "time": "2026-12-01T13:48:15+01:00",
+ "note": "",
  "commit": "0786c79aeb804accfa5f5d3e0aa31e4c90dfe911",
  "auditor": "AUD-W2"
 }
