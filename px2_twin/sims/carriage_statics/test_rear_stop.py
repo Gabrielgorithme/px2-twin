@@ -129,6 +129,18 @@ def test_no_peak_across_holders(frozen):
     assert out.overtravel_points  # the over-travel itself is unaffected
 
 
+def test_partial_hook_draw_is_not_used(frozen):
+    """A hook-held draw that stops short of the brace is not interpolated past its end (that would hold the
+    edge force over the unsolved part): no hook_points, no peak, no row."""
+    d, cad, df, _, _, _ = frozen
+    hs = sorted(df.hook_points, key=lambda p: p.draw_mm)
+    df2 = df.model_copy(update={"hook_points": hs[len(hs) // 2:], "hook_note": "stopped (test)"})
+    out, checks = CAR_SIM.run(d, cad, {"draw_force": df2})
+    assert out.hook_points == [] and "not used" in out.hook_note
+    assert out.hand_peak_whole_travel_N is None
+    assert "carriage_hand_force_hooks" not in {c.id for c in checks}
+
+
 def test_asbuilt_hand_peak_on_the_hooks():
     """As-built lever, ArmSpacer grip 216.77, E 35, mu 0.2: 127.07 N on the hooks against 114.04 N on `points`
     (the value the audit found the first version reported as the whole-travel peak)."""

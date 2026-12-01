@@ -202,6 +202,12 @@ def _hook_held(design: DesignSpec, df: DrawForceOutput, sxs: np.ndarray, xb: flo
         hs = sorted(df.hook_points, key=lambda p: p.string_x_B)
         hxs = np.array([p.string_x_B for p in hs], dtype=float)
         hfs = np.array([p.hook_N for p in hs], dtype=float)
+        px = [p.string_x_B for p in df.points]
+        if float(hxs.min()) > min(px) + 1e-9 or float(hxs.max()) < max(px) - 1e-9:
+            # np.interp would hold the edge force over the part draw_force did not solve: no list at all
+            return dict(hook_points=[], hook_kink_y_B=None, worst_hand_hook_N=None,
+                        hook_note=(f"draw_force hook_points cover string x {hxs.min():.3f}..{hxs.max():.3f}, not "
+                                   f"{min(px):.3f}..{max(px):.3f} as `points` ({df.hook_note}); not used"))
         hp = []
         for sx in sxs:
             F = float(np.interp(sx, hxs, hfs))
