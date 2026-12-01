@@ -94,3 +94,4 @@ Audit STR-05.1 findings 1 to 4 stay as answered in the previous version (auditor
 ## Session note
 - Shell heredocs containing Python f-strings failed twice in the Bash tool ("unexpected EOF"); worked around by writing scripts to files. No other tool trouble.
 - No package installed.
+- `python -m pytest -q` on the rework commit: exit code 0, progress reaches 100 % with one deprecation warning and no failure marks (the log prints no pass-count line, so only the exit code is reported). The run took more than ten minutes on WINDER, which is slow; logged as an event. The branch adds no test; none is needed for a literature study.
