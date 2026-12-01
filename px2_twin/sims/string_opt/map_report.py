@@ -244,7 +244,7 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
         return "cam" if r["cam_clear_mm"] < 0.0 else ("ok" if r["catch_ok"] else "catch")
 
     # 1. fill vs strain, every solved geometry, t = 5
-    fig, ax = plt.subplots(figsize=(7.5, 4.8))
+    fig, ax = plt.subplots(figsize=(10.2, 4.8))
     cols = {"ok": C["blue"], "slack": C["grey"], "cam_rotation": C["orange"], "suspect": C["red"],
             "cam": C["magenta"], "catch": C["yellow"]}
     lab = {"ok": "valid", "slack": "slack at brace (invalid)", "cam_rotation": "cam rotation > 120° (invalid)",
@@ -291,7 +291,7 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
     ax.set_xlabel("peak limb strain at full draw, t = 5 mm (bending + membrane bound), %", fontsize=8)
     ax.set_ylabel("fill factor = mean / peak hook force", fontsize=8)
     ax.set_title("Every solved geometry: fill factor against strain (simulated, E-free)", fontsize=9, loc="left")
-    ax.legend(fontsize=7, loc="lower right", frameon=False)
+    ax.legend(fontsize=7, loc="center left", bbox_to_anchor=(1.01, 0.5), frameon=False)
     _ax_style(ax)
     fig.tight_layout()
     fig.savefig(out / "map_fill_vs_strain.png", dpi=130)
@@ -299,7 +299,7 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
 
     # 2. anchor map in B: best valid energy and best valid fill per anchor (t 5, 1.0 %, <= 30 mm)
     anchors = sorted({(r["post_x"], r["post_y"]) for r in rows})
-    fig, axs = plt.subplots(1, 2, figsize=(12.5, 4.9))
+    fig, axs = plt.subplots(1, 2, figsize=(12.5, 5.6))
     for ax, (key, title, vmin, vmax, fmt) in zip(axs, (
             ("stored517", "best valid stored energy at 517 N, J (E 35)", 16.0, 25.0, "{:.1f}"),
             ("fill", "best valid fill factor", 0.22, 0.36, "{:.2f}"))):
@@ -325,23 +325,26 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
         ax.scatter(kx, ky, marker="s", s=22, color=C["magenta"], lw=0, label="cable post inside the cam")
         ax.scatter(ex, ey, marker="o", s=16, facecolors="none", edgecolors=C["grey"], lw=0.7,
                    label="searched, nothing valid")
-        top = sorted(zip(pv, px, py), reverse=True)[:6]
-        for k, (v, x, y) in enumerate(top):
-            ax.annotate(fmt.format(v), (x, y), fontsize=6.5, color=C["text"], xytext=(5, 4 + 7 * (k % 3)),
-                        textcoords="offset points", arrowprops=dict(arrowstyle="-", lw=0.4, color=C["text2"]))
+        top = sorted(zip(pv, px, py), reverse=True)[:1]  # the best anchor only: its neighbours are within the colour step
+        for v, x, y in top:
+            ax.annotate(f"best {fmt.format(v)} at B({x:.1f}, {y:.1f})", (x, y), fontsize=7, color=C["text"],
+                        xytext=(-120, 118), textcoords="offset points",
+                        arrowprops=dict(arrowstyle="-", lw=0.5, color=C["text2"]))
         ax.scatter([POST0[0]], [POST0[1]], marker="D", s=44, color=C["orange"], zorder=4, label="CAD CableKnob")
         sol = [r for r in rows if r.get("axle_fx") is not None]
         if sol:
             ax.scatter([r["axle_fx"] for r in sol] + [r["axle_bx"] for r in sol],
-                       [r["axle_fy"] for r in sol] + [r["axle_by"] for r in sol], s=2, color=C["red"], alpha=0.25,
-                       lw=0, label="cam axle, brace and full draw (solved rows)")
+                       [r["axle_fy"] for r in sol] + [r["axle_by"] for r in sol], s=3, color=C["red"], alpha=0.25,
+                       lw=0)
+            ax.scatter([], [], s=14, color=C["red"], lw=0, label="cam axle at brace (top) and full draw")
         ax.set_xlim(-255, -55)
         ax.set_ylim(-48, 135)
         ax.set_aspect("equal")
         ax.set_xlabel("cable anchor x in B, mm", fontsize=8)
-        ax.set_ylabel("cable anchor y in B, mm (+Y side; grey band: body, |y| < 15)", fontsize=8)
+        ax.set_ylabel("cable anchor y in B, mm (+Y cam)", fontsize=8)
+        ax.text(-252, -13.5, "body band |y| < 15", fontsize=6, color=C["text2"])
         ax.set_title(f"Per anchor: {title}\nt 5, strain ≤ 1.0 %, width ≤ 30 mm (simulated)", fontsize=8.5, loc="left")
-        ax.legend(fontsize=6, frameon=False, loc="upper left")
+        ax.legend(fontsize=6.5, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3)
         fig.colorbar(sc, ax=ax, shrink=0.75).ax.tick_params(labelsize=7)
         _ax_style(ax)
     fig.tight_layout()
@@ -350,16 +353,21 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
 
     # 3. string-length planes at the CAD anchor and at the max-energy anchor
     posts = [("CAD anchor", (POST0[0], POST0[1]))]
-    be = picks.get("t5_cap1.0_maxenergy")
-    if be and be["anchor_moved"]:
-        posts.append(("max-energy anchor", tuple(be["post_B"])))
+    # second panel: the moved anchor with the densest grid next to the energy optimum (the optimum's own anchor
+    # comes from the refine stage and has no grid around it); the star is the best valid point at that anchor
+    dense = (-165.0, -15.0)
+    cand = [r for r in rows if (r["post_x"], r["post_y"]) == dense and feasible(r, 5.0, 1.0)]
+    be = summarise(max(cand, key=lambda r: derive(r, 5.0)["stored517"]), 5.0) if cand else None
+    if be:
+        posts.append(("moved anchor", dense))
     fig, axs = plt.subplots(1, len(posts), figsize=(5.6 * len(posts), 5.4), squeeze=False)
     mk = {"slack": "x", "cam_rotation": "^", "nosolve": "s", "no_tangent": "s", "suspect": "D"}
     for ax, (name, p) in zip(axs[0], posts):
         rr = [r for r in rows if abs(r["post_x"] - p[0]) < 1e-6 and abs(r["post_y"] - p[1]) < 1e-6]
         grid_rr = [r for r in rr if r["stage"] in ("coarse", "fine", "edge")]
-        cont = sorted([r for r in rr if r["stage"].startswith(("contour", "refine")) and r["status"] == "ok"
-                       and abs(derive(r, 5.0)["eps"] - 1.0) < 0.01], key=lambda r: r["dLs_rel_mm"])
+        cont = sorted([r for r in rr if r["stage"].startswith(("contour", "refine", "polish")) and r["status"] == "ok"
+                       and 0.997 <= derive(r, 5.0)["eps"] <= 1.0], key=lambda r: r["dLs_rel_mm"])
+        cont = list({r["dLs_rel_mm"]: r for r in cont}.values())  # one point per cable length
         ok = [r for r in grid_rr if r["status"] == "ok"]
         fe = [r for r in ok if feasible(r, 5.0, 1.0)]
         nf = [r for r in ok if not feasible(r, 5.0, 1.0)]
@@ -369,8 +377,10 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
         ax.scatter([r["dLs_rel_mm"] for r in nf], [r["dLp_mm"] for r in nf], c=[r["fill"] for r in nf],
                    cmap="Blues", vmin=0.15, vmax=0.4, s=80, edgecolors=C["red"], lw=1.4,
                    label="solved, but strain, width, catch or cam keep-out fails")
-        for r in ok:  # coarse labels below the marker, fine/edge labels above: the two grids interleave
+        for r in ok:  # the grids interleave: label the coarse grid, and the fine grid only above it (primary >= 60)
             up = r["stage"] != "coarse"
+            if up and r["dLp_mm"] < 60:
+                continue
             ax.annotate(f"{r['fill']:.2f} / {derive(r, 5.0)['eps']:.2f}", (r["dLs_rel_mm"], r["dLp_mm"]),
                         fontsize=5, ha="center", va="bottom" if up else "top", xytext=(0, 6 if up else -6),
                         textcoords="offset points", color=C["text2"])
@@ -387,7 +397,7 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
                     label="1.0 % strain line (t 5, root-found)")
         if be and name != "CAD anchor":
             ax.scatter([be["dLs_rel_mm"]], [be["dLp_mm"]], marker="*", s=160, color=C["green"], zorder=6,
-                       label=f"max energy {be['stored_J']['E35']:.1f} J")
+                       label=f"best valid at this anchor: {be['stored_J']['E35']:.1f} J")
         ax.scatter([0.0] if name == "CAD anchor" else [], [20.0] if name == "CAD anchor" else [], marker="D", s=50,
                    color=C["text"], zorder=6, label="today's build" if name == "CAD anchor" else None)
         ax.set_xlabel("cable length from its reference, mm", fontsize=8)
@@ -449,6 +459,23 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
         fig.tight_layout()
         fig.savefig(out / "map_draw_curves.png", dpi=130)
         plt.close(fig)
+
+
+def _valid_stats(rows) -> dict:
+    """Counts and the energy-against-hand-force fit over the rows valid at t 5, 1.0 %, <= 30 mm."""
+    v = [r for r in rows if feasible(r, 5.0, 1.0)]
+    h = [(derive(r, 5.0)["hand517"], derive(r, 5.0)["stored517"]) for r in v if derive(r, 5.0)["hand517"] is not None]
+    slope, icpt = np.polyfit([a for a, _ in h], [b for _, b in h], 1) if len(h) > 2 else (None, None)
+    pri = [r for r in v if r.get("pri_in_mesh_groove") is not None]
+    return dict(n=len(v), n_anchors=len({(r["post_x"], r["post_y"]) for r in v}), n_with_hand=len(h),
+                energy_per_hand_J_per_N=slope, hand_per_energy_N_per_J=(1.0 / slope) if slope else None,
+                n_with_primary_angle=len(pri), n_primary_inside_mesh_groove=sum(1 for r in pri if r["pri_in_mesh_groove"]),
+                n_own_side=sum(1 for r in v if r["post_y"] >= 15.0),
+                n_fits_25mm=sum(1 for r in v if derive(r, 5.0)["width"] <= STACK_WIDTH_MM),
+                brace_x_min=min(r["brace_x"] for r in v), brace_x_max=max(r["brace_x"] for r in v),
+                n_anchors_searched=len({(r["post_x"], r["post_y"]) for r in rows}),
+                n_anchors_no_tangent=len({(r["post_x"], r["post_y"]) for r in rows if r["status"] == "no_tangent"}),
+                stages={st: sum(1 for r in rows if r.get("stage") == st) for st in sorted({r.get("stage") for r in rows})})
 
 
 TABLE_PICKS = [  # (row label, pick key)
@@ -624,6 +651,7 @@ def main(argv=None):
         eta_today=derive(min(ok, key=lambda r: abs(r["post_x"] - POST0[0]) + abs(r["post_y"] - POST0[1])
                                                + abs(r["dLp_mm"] - 20) + abs(r["dLs_rel_mm"])), 5.0)["eta"],
         energy_bound=bound,
+        valid_t5_cap1p0_w30=_valid_stats(rows),
         fill_needed_41J=TARGET_STORED_J * 1000.0 / (PEAK_NOMINAL_N * 145.6),
     )
     details = json.loads(a.details.read_text()) if a.details and a.details.exists() else None
