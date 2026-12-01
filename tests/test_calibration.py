@@ -547,10 +547,13 @@ def test_engine_run_applies_mass_items_and_reports_what_they_changed(chain):
 def test_summary_never_lists_an_item_nothing_consumed(chain):
     eng, cad, design, base, _ = chain
     cal = CalibrationData(items={"shot_energy.cam_mass": _meas(22.0)})
+    # the sims that do not take shot_energy items (BAL-03's shot_dynamics declares the namespace; with it in
+    # the set the item is consumed inside the engine), so the test holds before and after BAL-03 merges
+    sims = {n: s for n, s in eng.sims.items() if s.calibration_namespace != "shot_energy"}
     with pytest.raises(ValueError, match="consumed by nothing"):
-        calib.calibration_summary(base, eng.sims, cal, design, outside={})
+        calib.calibration_summary(base, sims, cal, design, outside={})
     with pytest.raises(ValueError, match="need draw_force"):
-        calib.run_outside_engine(design, cad, {}, eng.sims, cal)
+        calib.run_outside_engine(design, cad, {}, sims, cal)
 
 
 def test_same_item_twice_must_agree_on_provenance_and_source():
