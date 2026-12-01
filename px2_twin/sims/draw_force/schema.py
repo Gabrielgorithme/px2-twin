@@ -27,6 +27,9 @@ class DrawPoint(BaseModel):
     primary_tangent_xy: tuple[float, float]
     secondary_tangent_xy: tuple[float, float]
     limb_xy: list[list[float]]
+    # STR-09 (audit STR-01.1 O1): bending + membrane strain. strain_pct above stays bending only.
+    axial_clamp_N: float | None = None  # compression (+) carried by the limbs of one cam at the clamp
+    strain_total_pct: float | None = None  # max over s of |M| t/2/(EI) + |N|/(EA), E-free
 
 
 class BraceState(BaseModel):
@@ -46,6 +49,8 @@ class BraceState(BaseModel):
     primary_tangent_xy: tuple[float, float]
     secondary_tangent_xy: tuple[float, float]
     limb_xy: list[list[float]]
+    axial_clamp_N: float | None = None
+    strain_total_pct: float | None = None
 
 
 class DrawForceOutput(BaseModel):
@@ -66,3 +71,9 @@ class DrawForceOutput(BaseModel):
     cam_rotation_deg: float
     cam_primary_local_xy: list[list[float]]
     cam_secondary_local_xy: list[list[float]]
+    # STR-09: over-travel past full draw, up to the rear-stop string position. Kept out of `points` so
+    # that every result defined at full draw (peak, stored energy, stroke, checks, downstream sims) is
+    # unchanged. Sorted by draw_mm ascending; the first entry is one step past full draw.
+    overtravel_points: list[DrawPoint] = []
+    overtravel_end_string_x_B: float | None = None  # requested end (most rearward rear-stop string x)
+    overtravel_note: str = ""

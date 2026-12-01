@@ -1,0 +1,1516 @@
+{
+ "preset": "frozen_2026_11_29",
+ "snapshot": "2026-11-29_baseline",
+ "provenance": "simulated",
+ "E_provenance": "assumed",
+ "cam_rotation_limit_provenance": "assumed",
+ "limits": {
+  "hook_nominal_N": 517.0,
+  "hook_overload_N": 600.0,
+  "strain_pct": 1.0,
+  "cam_rotation_deg": 120.0
+ },
+ "latch_contact_positions": {
+  "rear_stop_string_x_B": -185.44,
+  "rear_stop_string_z_B": 24.807,
+  "rear_stop_rear_pin_x_B": -183.52,
+  "latched_string_x_B": -183.126,
+  "latched_string_z_B": 24.928,
+  "latched_holder": "nut",
+  "latch_F_string_N": 517.0,
+  "rear_stop_hx_string_x_B": -186.32000000000002,
+  "carriage_hx": -2.8,
+  "carriage_rear_stop_x_B": -183.52,
+  "latch_seat_dx": -1.9199999999999875
+ },
+ "positions_string_x_B": {
+  "full_draw": -183.643,
+  "latched": -183.126,
+  "rear_stop": -185.44,
+  "rear_stop_hx_seat": -186.32000000000002
+ },
+ "E_sweep": {
+  "30": {
+   "positions": {
+    "full_draw": {
+     "string_x_B": -183.643,
+     "pin_x_B": -182.143,
+     "draw_mm": 145.59571488548434,
+     "hook_N": 443.15327986873837,
+     "U_J": 17.183839162964404,
+     "U_above_brace_J": 16.939202283036064,
+     "strain_bending_pct": 1.0003855702400999,
+     "strain_with_membrane_pct": 1.0095641989881132,
+     "axial_clamp_N": 527.0807178389958,
+     "sigma_bending_MPa": 300.11567107202995,
+     "Tp_N": 226.42919580477636,
+     "Ts_N": 308.67726262411503,
+     "axle_F_N": 530.0645735975522,
+     "axle_direction_deg": -158.91772443723005,
+     "axle_axial_N": 487.57954763970116,
+     "axle_transverse_N": -207.9294036605193,
+     "axle_column_angle_deg": 23.095933746541352,
+     "phi_deg": 104.69520596070652,
+     "cam_rotation_deg": 85.52283677503982,
+     "cam_rotation_margin_deg": 34.47716322496018,
+     "work_from_brace": {
+      "work_hook_J": 16.93881826442779,
+      "dU_J": 16.939202283036064,
+      "diff_J": -0.00038401860827264045,
+      "rel": -2.2670406897331863e-05
+     }
+    },
+    "latched": {
+     "string_x_B": -183.126,
+     "pin_x_B": -181.626,
+     "draw_mm": 145.07871488548435,
+     "hook_N": 438.48826925226336,
+     "U_J": 16.955949244588798,
+     "U_above_brace_J": 16.711312364660458,
+     "strain_bending_pct": 0.9952768516082299,
+     "strain_with_membrane_pct": 1.004371182684312,
+     "axial_clamp_N": 522.2399427457351,
+     "sigma_bending_MPa": 298.583055482469,
+     "Tp_N": 224.2464504404525,
+     "Ts_N": 306.1223633965804,
+     "axle_F_N": 525.4086424700412,
+     "axle_direction_deg": -158.70424128524394,
+     "axle_axial_N": 482.9810753643895,
+     "axle_transverse_N": -206.84178113251085,
+     "axle_column_angle_deg": 23.183544751151178,
+     "phi_deg": 105.32544512287019,
+     "cam_rotation_deg": 84.89259761287614,
+     "cam_rotation_margin_deg": 35.107402387123855,
+     "work_from_brace": {
+      "work_hook_J": 16.7109139272699,
+      "dU_J": 16.711312364660458,
+      "diff_J": -0.0003984373905581151,
+      "rel": -2.384237586275353e-05
+     }
+    },
+    "rear_stop": {
+     "string_x_B": -185.44,
+     "pin_x_B": -183.94,
+     "draw_mm": 147.39271488548434,
+     "hook_N": 459.7009435206294,
+     "U_J": 17.994927945654883,
+     "U_above_brace_J": 17.750291065726543,
+     "strain_bending_pct": 1.0180803264823424,
+     "strain_with_membrane_pct": 1.0275552386588305,
+     "axial_clamp_N": 544.0947279326072,
+     "sigma_bending_MPa": 305.42409794470274,
+     "Tp_N": 234.19528118347145,
+     "Ts_N": 317.59318717547535,
+     "axle_F_N": 546.4647772162774,
+     "axle_direction_deg": -159.66183098868717,
+     "axle_axial_N": 503.7916659971286,
+     "axle_transverse_N": -211.70193671734162,
+     "axle_column_angle_deg": 22.792984791595135,
+     "phi_deg": 102.49067888796698,
+     "cam_rotation_deg": 87.72736384777936,
+     "cam_rotation_margin_deg": 32.27263615222064,
+     "work_from_brace": {
+      "work_hook_J": 17.749959496777116,
+      "dU_J": 17.750291065726543,
+      "diff_J": -0.0003315689494272078,
+      "rel": -1.867963450286308e-05
+     }
+    },
+    "rear_stop_hx_seat": {
+     "string_x_B": -186.32000000000002,
+     "pin_x_B": -184.82000000000002,
+     "draw_mm": 148.27271488548436,
+     "hook_N": 468.0000575748189,
+     "U_J": 18.403081831679383,
+     "U_above_brace_J": 18.158444951751044,
+     "strain_bending_pct": 1.026707053543209,
+     "strain_with_membrane_pct": 1.0363289039632015,
+     "axial_clamp_N": 552.532623939798,
+     "sigma_bending_MPa": 308.0121160629627,
+     "Tp_N": 238.10380494388997,
+     "Ts_N": 321.9762340488708,
+     "axle_F_N": 554.6200305650038,
+     "axle_direction_deg": -160.02744392144763,
+     "axle_axial_N": 511.8614975928428,
+     "axle_transverse_N": -213.54434103000284,
+     "axle_column_angle_deg": 22.64548973042187,
+     "phi_deg": 101.40327470787498,
+     "cam_rotation_deg": 88.81476802787135,
+     "cam_rotation_margin_deg": 31.185231972128648,
+     "work_from_brace": {
+      "work_hook_J": 18.15814147404747,
+      "dU_J": 18.158444951751044,
+      "diff_J": -0.0003034777035750835,
+      "rel": -1.6712758409734792e-05
+     }
+    }
+   },
+   "brace": {
+    "x_B": -38.04728511451565,
+    "U_J": 0.24463687992833996,
+    "phi_deg": 190.21804273574634,
+    "Tp_N": 16.007435812000896,
+    "Ts_N": 21.41655166922164
+   },
+   "overtravel_end_string_x_B": -186.32000000000002,
+   "overtravel_note": "solved to string x -186.320 = rear stop -183.520 + min(carriage.hx -2.800, latch_contact seat dx -1.914)",
+   "n_overtravel": 6,
+   "energy": {
+    "shot_dU_latched_J": 16.711312364660458,
+    "dU_full_J": 16.939202283036064,
+    "hook_work_full_to_rear_stop_J": 0.8110887826904793,
+    "hook_work_latched_to_rear_stop_J": 1.0389787010660854,
+    "hook_work_latched_to_rear_stop_hx_J": 1.4471325870905858,
+    "hook_work_brace_to_rear_stop_J": 17.750291065726543
+   }
+  },
+  "35": {
+   "positions": {
+    "full_draw": {
+     "string_x_B": -183.643,
+     "pin_x_B": -182.143,
+     "draw_mm": 145.59571488548437,
+     "hook_N": 517.0121598468616,
+     "U_J": 20.04781235679182,
+     "U_above_brace_J": 19.762402663542083,
+     "strain_bending_pct": 1.0003855702401,
+     "strain_with_membrane_pct": 1.0095641989881134,
+     "axial_clamp_N": 614.9275041454955,
+     "sigma_bending_MPa": 350.13494958403504,
+     "Tp_N": 264.1673951055725,
+     "Ts_N": 360.1234730614677,
+     "axle_F_N": 618.4086691971446,
+     "axle_direction_deg": -158.91772443723005,
+     "axle_axial_N": 568.8428055796518,
+     "axle_transverse_N": -242.58430427060605,
+     "axle_column_angle_deg": 23.095933746541352,
+     "phi_deg": 104.6952059607065,
+     "cam_rotation_deg": 85.52283677503992,
+     "cam_rotation_margin_deg": 34.47716322496008,
+     "work_from_brace": {
+      "work_hook_J": 19.761954641832496,
+      "dU_J": 19.762402663542083,
+      "diff_J": -0.000448021709587465,
+      "rel": -2.267040689409597e-05
+     }
+    },
+    "latched": {
+     "string_x_B": -183.126,
+     "pin_x_B": -181.626,
+     "draw_mm": 145.07871488548437,
+     "hook_N": 511.56964746097356,
+     "U_J": 19.781940785353616,
+     "U_above_brace_J": 19.49653109210388,
+     "strain_bending_pct": 0.9952768516082298,
+     "strain_with_membrane_pct": 1.0043711826843116,
+     "axial_clamp_N": 609.2799332033568,
+     "sigma_bending_MPa": 348.3468980628804,
+     "Tp_N": 261.62085884719437,
+     "Ts_N": 357.14275729601025,
+     "axle_F_N": 612.9767495483806,
+     "axle_direction_deg": -158.7042412852439,
+     "axle_axial_N": 563.4779212584535,
+     "axle_transverse_N": -241.3154113212626,
+     "axle_column_angle_deg": 23.183544751151206,
+     "phi_deg": 105.32544512287019,
+     "cam_rotation_deg": 84.89259761287623,
+     "cam_rotation_margin_deg": 35.10740238712377,
+     "work_from_brace": {
+      "work_hook_J": 19.49606624848163,
+      "dU_J": 19.49653109210388,
+      "diff_J": -0.0004648436222502994,
+      "rel": -2.384237585929128e-05
+     }
+    },
+    "rear_stop": {
+     "string_x_B": -185.44,
+     "pin_x_B": -183.94,
+     "draw_mm": 147.39271488548437,
+     "hook_N": 536.3177674407331,
+     "U_J": 20.99408260326396,
+     "U_above_brace_J": 20.708672910014222,
+     "strain_bending_pct": 1.018080326482341,
+     "strain_with_membrane_pct": 1.027555238658829,
+     "axial_clamp_N": 634.7771825880405,
+     "sigma_bending_MPa": 356.3281142688194,
+     "Tp_N": 273.22782804738284,
+     "Ts_N": 370.52538503805386,
+     "axle_F_N": 637.542240085656,
+     "axle_direction_deg": -159.66183098868714,
+     "axle_axial_N": 587.7569436633156,
+     "axle_transverse_N": -246.98559283689838,
+     "axle_column_angle_deg": 22.792984791595156,
+     "phi_deg": 102.49067888796702,
+     "cam_rotation_deg": 87.7273638477794,
+     "cam_rotation_margin_deg": 32.2726361522206,
+     "work_from_brace": {
+      "work_hook_J": 20.70828607957339,
+      "dU_J": 20.708672910014222,
+      "diff_J": -0.0003868304408314316,
+      "rel": -1.867963449479998e-05
+     }
+    },
+    "rear_stop_hx_seat": {
+     "string_x_B": -186.32000000000002,
+     "pin_x_B": -184.82000000000002,
+     "draw_mm": 148.2727148854844,
+     "hook_N": 546.000067170622,
+     "U_J": 21.470262136959242,
+     "U_above_brace_J": 21.184852443709506,
+     "strain_bending_pct": 1.0267070535432086,
+     "strain_with_membrane_pct": 1.0363289039632007,
+     "axial_clamp_N": 644.621394596431,
+     "sigma_bending_MPa": 359.34746874012296,
+     "Tp_N": 277.7877724345383,
+     "Ts_N": 375.63893972368237,
+     "axle_F_N": 647.0567023258379,
+     "axle_direction_deg": -160.02744392144763,
+     "axle_axial_N": 597.17174719165,
+     "axle_transverse_N": -249.1350645350033,
+     "axle_column_angle_deg": 22.645489730421865,
+     "phi_deg": 101.40327470787497,
+     "cam_rotation_deg": 88.81476802787145,
+     "cam_rotation_margin_deg": 31.18523197212855,
+     "work_from_brace": {
+      "work_hook_J": 21.18449838638881,
+      "dU_J": 21.184852443709506,
+      "diff_J": -0.0003540573206954889,
+      "rel": -1.67127584030268e-05
+     }
+    }
+   },
+   "brace": {
+    "x_B": -38.047285114515624,
+    "U_J": 0.28540969324973703,
+    "phi_deg": 190.21804273574642,
+    "Tp_N": 18.675341780667477,
+    "Ts_N": 24.985976947424945
+   },
+   "overtravel_end_string_x_B": -186.32000000000002,
+   "overtravel_note": "solved to string x -186.320 = rear stop -183.520 + min(carriage.hx -2.800, latch_contact seat dx -1.914)",
+   "n_overtravel": 6,
+   "energy": {
+    "shot_dU_latched_J": 19.49653109210388,
+    "dU_full_J": 19.762402663542083,
+    "hook_work_full_to_rear_stop_J": 0.9462702464721389,
+    "hook_work_latched_to_rear_stop_J": 1.212141817910343,
+    "hook_work_latched_to_rear_stop_hx_J": 1.6883213516056266,
+    "hook_work_brace_to_rear_stop_J": 20.708672910014222
+   }
+  },
+  "40": {
+   "positions": {
+    "full_draw": {
+     "string_x_B": -183.643,
+     "pin_x_B": -182.143,
+     "draw_mm": 145.5957148854844,
+     "hook_N": 590.8710398249838,
+     "U_J": 22.911785550619186,
+     "U_above_brace_J": 22.585603044048053,
+     "strain_bending_pct": 1.0003855702400994,
+     "strain_with_membrane_pct": 1.0095641989881126,
+     "axial_clamp_N": 702.7742904519936,
+     "sigma_bending_MPa": 400.1542280960398,
+     "Tp_N": 301.9055944063681,
+     "Ts_N": 411.5696834988194,
+     "axle_F_N": 706.7527647967354,
+     "axle_direction_deg": -158.91772443723002,
+     "axle_axial_N": 650.1060635196008,
+     "axle_transverse_N": -277.23920488069234,
+     "axle_column_angle_deg": 23.09593374654137,
+     "phi_deg": 104.69520596070656,
+     "cam_rotation_deg": 85.52283677503989,
+     "cam_rotation_margin_deg": 34.47716322496011,
+     "work_from_brace": {
+      "work_hook_J": 22.585091019237154,
+      "dU_J": 22.585603044048053,
+      "diff_J": -0.0005120248108987369,
+      "rel": -2.2670406891511798e-05
+     }
+    },
+    "latched": {
+     "string_x_B": -183.126,
+     "pin_x_B": -181.626,
+     "draw_mm": 145.0787148854844,
+     "hook_N": 584.651025669684,
+     "U_J": 22.607932326118405,
+     "U_above_brace_J": 22.281749819547272,
+     "strain_bending_pct": 0.9952768516082301,
+     "strain_with_membrane_pct": 1.004371182684312,
+     "axial_clamp_N": 696.3199236609797,
+     "sigma_bending_MPa": 398.11074064329205,
+     "Tp_N": 298.99526725393645,
+     "Ts_N": 408.1631511954405,
+     "axle_F_N": 700.5448566267212,
+     "axle_direction_deg": -158.7042412852439,
+     "axle_axial_N": 643.9747671525188,
+     "axle_transverse_N": -275.78904151001456,
+     "axle_column_angle_deg": 23.183544751151203,
+     "phi_deg": 105.32544512287025,
+     "cam_rotation_deg": 84.8925976128762,
+     "cam_rotation_margin_deg": 35.1074023871238,
+     "work_from_brace": {
+      "work_hook_J": 22.281218569693312,
+      "dU_J": 22.281749819547272,
+      "diff_J": -0.0005312498539602473,
+      "rel": -2.3842375857491848e-05
+     }
+    },
+    "rear_stop": {
+     "string_x_B": -185.44,
+     "pin_x_B": -183.94,
+     "draw_mm": 147.3927148854844,
+     "hook_N": 612.9345913608381,
+     "U_J": 23.99323726087307,
+     "U_above_brace_J": 23.667054754301937,
+     "strain_bending_pct": 1.018080326482341,
+     "strain_with_membrane_pct": 1.027555238658829,
+     "axial_clamp_N": 725.4596372434753,
+     "sigma_bending_MPa": 407.2321305929364,
+     "Tp_N": 312.26037491129483,
+     "Ts_N": 423.4575829006333,
+     "axle_F_N": 728.6197029550357,
+     "axle_direction_deg": -159.66183098868714,
+     "axle_axial_N": 671.722221329504,
+     "axle_transverse_N": -282.26924895645493,
+     "axle_column_angle_deg": 22.792984791595117,
+     "phi_deg": 102.49067888796706,
+     "cam_rotation_deg": 87.72736384777939,
+     "cam_rotation_margin_deg": 32.27263615222061,
+     "work_from_brace": {
+      "work_hook_J": 23.666612662369616,
+      "dU_J": 23.667054754301937,
+      "diff_J": -0.0004420919323209205,
+      "rel": -1.8679634492355322e-05
+     }
+    },
+    "rear_stop_hx_seat": {
+     "string_x_B": -186.32000000000002,
+     "pin_x_B": -184.82000000000002,
+     "draw_mm": 148.27271488548442,
+     "hook_N": 624.000076766425,
+     "U_J": 24.537442442239175,
+     "U_above_brace_J": 24.211259935668043,
+     "strain_bending_pct": 1.026707053543209,
+     "strain_with_membrane_pct": 1.0363289039632013,
+     "axial_clamp_N": 736.710165253064,
+     "sigma_bending_MPa": 410.6828214172836,
+     "Tp_N": 317.47173992518657,
+     "Ts_N": 429.30164539849386,
+     "axle_F_N": 739.493374086672,
+     "axle_direction_deg": -160.02744392144763,
+     "axle_axial_N": 682.4819967904572,
+     "axle_transverse_N": -284.7257880400037,
+     "axle_column_angle_deg": 22.645489730421858,
+     "phi_deg": 101.40327470787496,
+     "cam_rotation_deg": 88.8147680278715,
+     "cam_rotation_margin_deg": 31.185231972128506,
+     "work_from_brace": {
+      "work_hook_J": 24.210855298730113,
+      "dU_J": 24.211259935668043,
+      "diff_J": -0.0004046369379295811,
+      "rel": -1.6712758402691375e-05
+     }
+    }
+   },
+   "brace": {
+    "x_B": -38.047285114515596,
+    "U_J": 0.32618250657113296,
+    "phi_deg": 190.21804273574645,
+    "Tp_N": 21.34324774933407,
+    "Ts_N": 28.555402225628253
+   },
+   "overtravel_end_string_x_B": -186.32000000000002,
+   "overtravel_note": "solved to string x -186.320 = rear stop -183.520 + min(carriage.hx -2.800, latch_contact seat dx -1.914)",
+   "n_overtravel": 6,
+   "energy": {
+    "shot_dU_latched_J": 22.281749819547272,
+    "dU_full_J": 22.585603044048053,
+    "hook_work_full_to_rear_stop_J": 1.0814517102538836,
+    "hook_work_latched_to_rear_stop_J": 1.3853049347546644,
+    "hook_work_latched_to_rear_stop_hx_J": 1.9295101161207704,
+    "hook_work_brace_to_rear_stop_J": 23.667054754301937
+   }
+  }
+ },
+ "limit_table": [
+  {
+   "E_GPa": 30.0,
+   "position": "rear_stop",
+   "quantity": "hook_N",
+   "limit_name": "517 N nominal",
+   "limit": 517.0,
+   "value": 459.7009435206294,
+   "over": false,
+   "excess": -57.29905647937062
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "rear_stop",
+   "quantity": "hook_N",
+   "limit_name": "600 N overload",
+   "limit": 600.0,
+   "value": 459.7009435206294,
+   "over": false,
+   "excess": -140.29905647937062
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "rear_stop",
+   "quantity": "strain_bending_pct",
+   "limit_name": "1.0 % strain (bending)",
+   "limit": 1.0,
+   "value": 1.0180803264823424,
+   "over": true,
+   "excess": 0.018080326482342368
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "rear_stop",
+   "quantity": "strain_with_membrane_pct",
+   "limit_name": "1.0 % strain (bending + membrane)",
+   "limit": 1.0,
+   "value": 1.0275552386588305,
+   "over": true,
+   "excess": 0.027555238658830472
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "rear_stop",
+   "quantity": "cam_rotation_deg",
+   "limit_name": "120 deg cam rotation (assumed)",
+   "limit": 120.0,
+   "value": 87.72736384777936,
+   "over": false,
+   "excess": -32.27263615222064
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "hook_N",
+   "limit_name": "517 N nominal",
+   "limit": 517.0,
+   "value": 468.0000575748189,
+   "over": false,
+   "excess": -48.999942425181075
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "hook_N",
+   "limit_name": "600 N overload",
+   "limit": 600.0,
+   "value": 468.0000575748189,
+   "over": false,
+   "excess": -131.99994242518108
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "strain_bending_pct",
+   "limit_name": "1.0 % strain (bending)",
+   "limit": 1.0,
+   "value": 1.026707053543209,
+   "over": true,
+   "excess": 0.026707053543209014
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "strain_with_membrane_pct",
+   "limit_name": "1.0 % strain (bending + membrane)",
+   "limit": 1.0,
+   "value": 1.0363289039632015,
+   "over": true,
+   "excess": 0.03632890396320154
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "cam_rotation_deg",
+   "limit_name": "120 deg cam rotation (assumed)",
+   "limit": 120.0,
+   "value": 88.81476802787135,
+   "over": false,
+   "excess": -31.185231972128648
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "full_draw",
+   "quantity": "hook_N",
+   "limit_name": "517 N nominal",
+   "limit": 517.0,
+   "value": 443.15327986873837,
+   "over": false,
+   "excess": -73.84672013126163
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "full_draw",
+   "quantity": "hook_N",
+   "limit_name": "600 N overload",
+   "limit": 600.0,
+   "value": 443.15327986873837,
+   "over": false,
+   "excess": -156.84672013126163
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "full_draw",
+   "quantity": "strain_bending_pct",
+   "limit_name": "1.0 % strain (bending)",
+   "limit": 1.0,
+   "value": 1.0003855702400999,
+   "over": true,
+   "excess": 0.00038557024009988616
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "full_draw",
+   "quantity": "strain_with_membrane_pct",
+   "limit_name": "1.0 % strain (bending + membrane)",
+   "limit": 1.0,
+   "value": 1.0095641989881132,
+   "over": true,
+   "excess": 0.009564198988113226
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "full_draw",
+   "quantity": "cam_rotation_deg",
+   "limit_name": "120 deg cam rotation (assumed)",
+   "limit": 120.0,
+   "value": 85.52283677503982,
+   "over": false,
+   "excess": -34.47716322496018
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "latched",
+   "quantity": "hook_N",
+   "limit_name": "517 N nominal",
+   "limit": 517.0,
+   "value": 438.48826925226336,
+   "over": false,
+   "excess": -78.51173074773664
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "latched",
+   "quantity": "hook_N",
+   "limit_name": "600 N overload",
+   "limit": 600.0,
+   "value": 438.48826925226336,
+   "over": false,
+   "excess": -161.51173074773664
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "latched",
+   "quantity": "strain_bending_pct",
+   "limit_name": "1.0 % strain (bending)",
+   "limit": 1.0,
+   "value": 0.9952768516082299,
+   "over": false,
+   "excess": -0.004723148391770127
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "latched",
+   "quantity": "strain_with_membrane_pct",
+   "limit_name": "1.0 % strain (bending + membrane)",
+   "limit": 1.0,
+   "value": 1.004371182684312,
+   "over": true,
+   "excess": 0.004371182684312025
+  },
+  {
+   "E_GPa": 30.0,
+   "position": "latched",
+   "quantity": "cam_rotation_deg",
+   "limit_name": "120 deg cam rotation (assumed)",
+   "limit": 120.0,
+   "value": 84.89259761287614,
+   "over": false,
+   "excess": -35.107402387123855
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "rear_stop",
+   "quantity": "hook_N",
+   "limit_name": "517 N nominal",
+   "limit": 517.0,
+   "value": 536.3177674407331,
+   "over": true,
+   "excess": 19.317767440733064
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "rear_stop",
+   "quantity": "hook_N",
+   "limit_name": "600 N overload",
+   "limit": 600.0,
+   "value": 536.3177674407331,
+   "over": false,
+   "excess": -63.682232559266936
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "rear_stop",
+   "quantity": "strain_bending_pct",
+   "limit_name": "1.0 % strain (bending)",
+   "limit": 1.0,
+   "value": 1.018080326482341,
+   "over": true,
+   "excess": 0.018080326482341036
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "rear_stop",
+   "quantity": "strain_with_membrane_pct",
+   "limit_name": "1.0 % strain (bending + membrane)",
+   "limit": 1.0,
+   "value": 1.027555238658829,
+   "over": true,
+   "excess": 0.027555238658828918
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "rear_stop",
+   "quantity": "cam_rotation_deg",
+   "limit_name": "120 deg cam rotation (assumed)",
+   "limit": 120.0,
+   "value": 87.7273638477794,
+   "over": false,
+   "excess": -32.2726361522206
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "hook_N",
+   "limit_name": "517 N nominal",
+   "limit": 517.0,
+   "value": 546.000067170622,
+   "over": true,
+   "excess": 29.000067170621946
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "hook_N",
+   "limit_name": "600 N overload",
+   "limit": 600.0,
+   "value": 546.000067170622,
+   "over": false,
+   "excess": -53.999932829378054
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "strain_bending_pct",
+   "limit_name": "1.0 % strain (bending)",
+   "limit": 1.0,
+   "value": 1.0267070535432086,
+   "over": true,
+   "excess": 0.02670705354320857
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "strain_with_membrane_pct",
+   "limit_name": "1.0 % strain (bending + membrane)",
+   "limit": 1.0,
+   "value": 1.0363289039632007,
+   "over": true,
+   "excess": 0.036328903963200654
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "cam_rotation_deg",
+   "limit_name": "120 deg cam rotation (assumed)",
+   "limit": 120.0,
+   "value": 88.81476802787145,
+   "over": false,
+   "excess": -31.18523197212855
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "full_draw",
+   "quantity": "hook_N",
+   "limit_name": "517 N nominal",
+   "limit": 517.0,
+   "value": 517.0121598468616,
+   "over": true,
+   "excess": 0.01215984686155025
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "full_draw",
+   "quantity": "hook_N",
+   "limit_name": "600 N overload",
+   "limit": 600.0,
+   "value": 517.0121598468616,
+   "over": false,
+   "excess": -82.98784015313845
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "full_draw",
+   "quantity": "strain_bending_pct",
+   "limit_name": "1.0 % strain (bending)",
+   "limit": 1.0,
+   "value": 1.0003855702401,
+   "over": true,
+   "excess": 0.0003855702401001082
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "full_draw",
+   "quantity": "strain_with_membrane_pct",
+   "limit_name": "1.0 % strain (bending + membrane)",
+   "limit": 1.0,
+   "value": 1.0095641989881134,
+   "over": true,
+   "excess": 0.009564198988113448
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "full_draw",
+   "quantity": "cam_rotation_deg",
+   "limit_name": "120 deg cam rotation (assumed)",
+   "limit": 120.0,
+   "value": 85.52283677503992,
+   "over": false,
+   "excess": -34.47716322496008
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "latched",
+   "quantity": "hook_N",
+   "limit_name": "517 N nominal",
+   "limit": 517.0,
+   "value": 511.56964746097356,
+   "over": false,
+   "excess": -5.430352539026444
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "latched",
+   "quantity": "hook_N",
+   "limit_name": "600 N overload",
+   "limit": 600.0,
+   "value": 511.56964746097356,
+   "over": false,
+   "excess": -88.43035253902644
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "latched",
+   "quantity": "strain_bending_pct",
+   "limit_name": "1.0 % strain (bending)",
+   "limit": 1.0,
+   "value": 0.9952768516082298,
+   "over": false,
+   "excess": -0.004723148391770238
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "latched",
+   "quantity": "strain_with_membrane_pct",
+   "limit_name": "1.0 % strain (bending + membrane)",
+   "limit": 1.0,
+   "value": 1.0043711826843116,
+   "over": true,
+   "excess": 0.004371182684311581
+  },
+  {
+   "E_GPa": 35.0,
+   "position": "latched",
+   "quantity": "cam_rotation_deg",
+   "limit_name": "120 deg cam rotation (assumed)",
+   "limit": 120.0,
+   "value": 84.89259761287623,
+   "over": false,
+   "excess": -35.10740238712377
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "rear_stop",
+   "quantity": "hook_N",
+   "limit_name": "517 N nominal",
+   "limit": 517.0,
+   "value": 612.9345913608381,
+   "over": true,
+   "excess": 95.93459136083811
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "rear_stop",
+   "quantity": "hook_N",
+   "limit_name": "600 N overload",
+   "limit": 600.0,
+   "value": 612.9345913608381,
+   "over": true,
+   "excess": 12.934591360838112
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "rear_stop",
+   "quantity": "strain_bending_pct",
+   "limit_name": "1.0 % strain (bending)",
+   "limit": 1.0,
+   "value": 1.018080326482341,
+   "over": true,
+   "excess": 0.018080326482341036
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "rear_stop",
+   "quantity": "strain_with_membrane_pct",
+   "limit_name": "1.0 % strain (bending + membrane)",
+   "limit": 1.0,
+   "value": 1.027555238658829,
+   "over": true,
+   "excess": 0.027555238658828918
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "rear_stop",
+   "quantity": "cam_rotation_deg",
+   "limit_name": "120 deg cam rotation (assumed)",
+   "limit": 120.0,
+   "value": 87.72736384777939,
+   "over": false,
+   "excess": -32.27263615222061
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "hook_N",
+   "limit_name": "517 N nominal",
+   "limit": 517.0,
+   "value": 624.000076766425,
+   "over": true,
+   "excess": 107.00007676642497
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "hook_N",
+   "limit_name": "600 N overload",
+   "limit": 600.0,
+   "value": 624.000076766425,
+   "over": true,
+   "excess": 24.000076766424968
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "strain_bending_pct",
+   "limit_name": "1.0 % strain (bending)",
+   "limit": 1.0,
+   "value": 1.026707053543209,
+   "over": true,
+   "excess": 0.026707053543209014
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "strain_with_membrane_pct",
+   "limit_name": "1.0 % strain (bending + membrane)",
+   "limit": 1.0,
+   "value": 1.0363289039632013,
+   "over": true,
+   "excess": 0.03632890396320132
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "rear_stop_hx_seat",
+   "quantity": "cam_rotation_deg",
+   "limit_name": "120 deg cam rotation (assumed)",
+   "limit": 120.0,
+   "value": 88.8147680278715,
+   "over": false,
+   "excess": -31.185231972128506
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "full_draw",
+   "quantity": "hook_N",
+   "limit_name": "517 N nominal",
+   "limit": 517.0,
+   "value": 590.8710398249838,
+   "over": true,
+   "excess": 73.87103982498377
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "full_draw",
+   "quantity": "hook_N",
+   "limit_name": "600 N overload",
+   "limit": 600.0,
+   "value": 590.8710398249838,
+   "over": false,
+   "excess": -9.128960175016232
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "full_draw",
+   "quantity": "strain_bending_pct",
+   "limit_name": "1.0 % strain (bending)",
+   "limit": 1.0,
+   "value": 1.0003855702400994,
+   "over": true,
+   "excess": 0.0003855702400994421
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "full_draw",
+   "quantity": "strain_with_membrane_pct",
+   "limit_name": "1.0 % strain (bending + membrane)",
+   "limit": 1.0,
+   "value": 1.0095641989881126,
+   "over": true,
+   "excess": 0.00956419898811256
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "full_draw",
+   "quantity": "cam_rotation_deg",
+   "limit_name": "120 deg cam rotation (assumed)",
+   "limit": 120.0,
+   "value": 85.52283677503989,
+   "over": false,
+   "excess": -34.47716322496011
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "latched",
+   "quantity": "hook_N",
+   "limit_name": "517 N nominal",
+   "limit": 517.0,
+   "value": 584.651025669684,
+   "over": true,
+   "excess": 67.65102566968403
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "latched",
+   "quantity": "hook_N",
+   "limit_name": "600 N overload",
+   "limit": 600.0,
+   "value": 584.651025669684,
+   "over": false,
+   "excess": -15.348974330315968
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "latched",
+   "quantity": "strain_bending_pct",
+   "limit_name": "1.0 % strain (bending)",
+   "limit": 1.0,
+   "value": 0.9952768516082301,
+   "over": false,
+   "excess": -0.004723148391769905
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "latched",
+   "quantity": "strain_with_membrane_pct",
+   "limit_name": "1.0 % strain (bending + membrane)",
+   "limit": 1.0,
+   "value": 1.004371182684312,
+   "over": true,
+   "excess": 0.004371182684312025
+  },
+  {
+   "E_GPa": 40.0,
+   "position": "latched",
+   "quantity": "cam_rotation_deg",
+   "limit_name": "120 deg cam rotation (assumed)",
+   "limit": 120.0,
+   "value": 84.8925976128762,
+   "over": false,
+   "excess": -35.1074023871238
+  }
+ ],
+ "E_scaling_rear_stop": {
+  "30": {
+   "hook_ratio_err": 1.9984014443252818e-15,
+   "strain_diff": 1.5543122344752192e-15
+  },
+  "35": {
+   "hook_ratio_err": 0.0,
+   "strain_diff": 0.0
+  },
+  "40": {
+   "hook_ratio_err": 6.661338147750939e-16,
+   "strain_diff": 0.0
+  }
+ },
+ "convergence": {
+  "nominal": {
+   "full_draw": {
+    "hook_N": 517.0121598468616,
+    "U_above_brace_J": 19.762402663542083,
+    "strain_bending_pct": 1.0003855702401,
+    "strain_with_membrane_pct": 1.0095641989881134,
+    "Tp_N": 264.1673951055725,
+    "Ts_N": 360.1234730614677,
+    "axle_F_N": 618.4086691971446,
+    "cam_rotation_deg": 85.52283677503992,
+    "work_minus_dU_J": -0.000448021709587465,
+    "list_interp": {
+     "hook_N": 517.012159846864,
+     "U_J": 20.047812356791937
+    }
+   },
+   "latched": {
+    "hook_N": 511.56964746097356,
+    "U_above_brace_J": 19.49653109210388,
+    "strain_bending_pct": 0.9952768516082298,
+    "strain_with_membrane_pct": 1.0043711826843116,
+    "Tp_N": 261.62085884719437,
+    "Ts_N": 357.14275729601025,
+    "axle_F_N": 612.9767495483806,
+    "cam_rotation_deg": 84.89259761287623,
+    "work_minus_dU_J": -0.0004648436222502994,
+    "list_interp": {
+     "hook_N": 511.57041012409275,
+     "U_J": 19.781983686699068
+    }
+   },
+   "rear_stop": {
+    "hook_N": 536.3177674407331,
+    "U_above_brace_J": 20.708672910014222,
+    "strain_bending_pct": 1.018080326482341,
+    "strain_with_membrane_pct": 1.027555238658829,
+    "Tp_N": 273.22782804738284,
+    "Ts_N": 370.52538503805386,
+    "axle_F_N": 637.542240085656,
+    "cam_rotation_deg": 87.7273638477794,
+    "work_minus_dU_J": -0.0003868304408314316,
+    "list_interp": {
+     "hook_N": 536.3236448672154,
+     "U_J": 20.994411422571215
+    }
+   },
+   "rear_stop_hx_seat": {
+    "hook_N": 546.000067170622,
+    "U_above_brace_J": 21.184852443709506,
+    "strain_bending_pct": 1.0267070535432086,
+    "strain_with_membrane_pct": 1.0363289039632007,
+    "Tp_N": 277.7877724345383,
+    "Ts_N": 375.63893972368237,
+    "axle_F_N": 647.0567023258379,
+    "cam_rotation_deg": 88.81476802787145,
+    "work_minus_dU_J": -0.0003540573206954889,
+    "list_interp": {
+     "hook_N": 546.0000671845506,
+     "U_J": 21.470262137037732
+    }
+   },
+   "n_points": 288,
+   "n_overtravel": 6,
+   "peak_hook_full_draw_N": 517.012159846864,
+   "stored_energy_full_draw_J": 19.7624026635422
+  },
+  "draw_step_0.25": {
+   "full_draw": {
+    "hook_N": 517.0121598468616,
+    "U_above_brace_J": 19.762402663542083,
+    "strain_bending_pct": 1.0003855702401,
+    "strain_with_membrane_pct": 1.0095641989881134,
+    "Tp_N": 264.1673951055725,
+    "Ts_N": 360.1234730614677,
+    "axle_F_N": 618.4086691971446,
+    "cam_rotation_deg": 85.52283677503992,
+    "work_minus_dU_J": -0.0007800334377634499,
+    "list_interp": {
+     "hook_N": 517.012159846864,
+     "U_J": 20.047812356791937
+    }
+   },
+   "latched": {
+    "hook_N": 511.56964746097276,
+    "U_above_brace_J": 19.49653109210383,
+    "strain_bending_pct": 0.9952768516082291,
+    "strain_with_membrane_pct": 1.004371182684311,
+    "Tp_N": 261.62085884719403,
+    "Ts_N": 357.1427572960098,
+    "axle_F_N": 612.97674954838,
+    "cam_rotation_deg": 84.89259761287616,
+    "work_minus_dU_J": -0.0007952776718127552,
+    "list_interp": {
+     "hook_N": 511.57002917626284,
+     "U_J": 19.781961509305734
+    }
+   },
+   "rear_stop": {
+    "hook_N": 536.3177674407893,
+    "U_above_brace_J": 20.708672910015068,
+    "strain_bending_pct": 1.01808032648236,
+    "strain_with_membrane_pct": 1.0275552386588487,
+    "Tp_N": 273.22782804741087,
+    "Ts_N": 370.52538503809257,
+    "axle_F_N": 637.5422400857128,
+    "cam_rotation_deg": 87.72736384777973,
+    "work_minus_dU_J": -0.0007234341473676409,
+    "list_interp": {
+     "hook_N": 536.3187012562993,
+     "U_J": 20.994134715838666
+    }
+   },
+   "rear_stop_hx_seat": {
+    "hook_N": 546.0000671706213,
+    "U_above_brace_J": 21.1848524437095,
+    "strain_bending_pct": 1.0267070535432081,
+    "strain_with_membrane_pct": 1.0363289039632004,
+    "Tp_N": 277.78777243453794,
+    "Ts_N": 375.638939723682,
+    "axle_F_N": 647.0567023258371,
+    "cam_rotation_deg": 88.81476802787148,
+    "work_minus_dU_J": -0.000693582072724297,
+    "list_interp": {
+     "hook_N": 546.0000671845527,
+     "U_J": 21.47026213703763
+    }
+   },
+   "n_points": 574,
+   "n_overtravel": 11,
+   "peak_hook_full_draw_N": 517.012159846864,
+   "stored_energy_full_draw_J": 19.7624026635422
+  },
+  "draw_step_0.125": {
+   "full_draw": {
+    "hook_N": 517.0121598468616,
+    "U_above_brace_J": 19.762402663542083,
+    "strain_bending_pct": 1.0003855702401,
+    "strain_with_membrane_pct": 1.0095641989881134,
+    "Tp_N": 264.1673951055725,
+    "Ts_N": 360.1234730614677,
+    "axle_F_N": 618.4086691971446,
+    "cam_rotation_deg": 85.52283677503992,
+    "work_minus_dU_J": -0.0008201788253003883,
+    "list_interp": {
+     "hook_N": 517.012159846864,
+     "U_J": 20.047812356791937
+    }
+   },
+   "latched": {
+    "hook_N": 511.56964746097395,
+    "U_above_brace_J": 19.496531092103893,
+    "strain_bending_pct": 0.9952768516082304,
+    "strain_with_membrane_pct": 1.0043711826843125,
+    "Tp_N": 261.6208588471946,
+    "Ts_N": 357.1427572960106,
+    "axle_F_N": 612.9767495483815,
+    "cam_rotation_deg": 84.8925976128762,
+    "work_minus_dU_J": -0.000835042804347097,
+    "list_interp": {
+     "hook_N": 511.5698354437049,
+     "U_J": 19.78195039801959
+    }
+   },
+   "rear_stop": {
+    "hook_N": 536.3177674407892,
+    "U_above_brace_J": 20.708672910015064,
+    "strain_bending_pct": 1.0180803264823597,
+    "strain_with_membrane_pct": 1.0275552386588485,
+    "Tp_N": 273.2278280474108,
+    "Ts_N": 370.5253850380925,
+    "axle_F_N": 637.5422400857127,
+    "cam_rotation_deg": 87.72736384777971,
+    "work_minus_dU_J": -0.0007648895014327195,
+    "list_interp": {
+     "hook_N": 536.3181299960694,
+     "U_J": 20.994102614448405
+    }
+   },
+   "rear_stop_hx_seat": {
+    "hook_N": 546.0000671706235,
+    "U_above_brace_J": 21.184852443709577,
+    "strain_bending_pct": 1.0267070535432095,
+    "strain_with_membrane_pct": 1.0363289039632018,
+    "Tp_N": 277.787772434539,
+    "Ts_N": 375.63893972368345,
+    "axle_F_N": 647.0567023258398,
+    "cam_rotation_deg": 88.81476802787151,
+    "work_minus_dU_J": -0.0007356608247413021,
+    "list_interp": {
+     "hook_N": 546.000067170665,
+     "U_J": 21.470262136960145
+    }
+   },
+   "n_points": 1147,
+   "n_overtravel": 22,
+   "peak_hook_full_draw_N": 517.012159846864,
+   "stored_energy_full_draw_J": 19.7624026635422
+  },
+  "rk4_120": {
+   "full_draw": {
+    "hook_N": 517.0121584108537,
+    "U_above_brace_J": 19.762414600520355,
+    "strain_bending_pct": 1.000385567664138,
+    "strain_with_membrane_pct": 1.0095641963867643,
+    "Tp_N": 264.1673943826785,
+    "Ts_N": 360.123472070438,
+    "axle_F_N": 618.408667499419,
+    "cam_rotation_deg": 85.52283676866645,
+    "work_minus_dU_J": -0.00045998042239858705,
+    "list_interp": {
+     "hook_N": 517.0121584108537,
+     "U_J": 20.047807481332953
+    }
+   },
+   "latched": {
+    "hook_N": 511.5696460684846,
+    "U_above_brace_J": 19.496532011858452,
+    "strain_bending_pct": 0.9952768490893799,
+    "strain_with_membrane_pct": 1.0043711801408104,
+    "Tp_N": 261.6208581454083,
+    "Ts_N": 357.1427563329108,
+    "axle_F_N": 612.9767478991345,
+    "cam_rotation_deg": 84.89259760691873,
+    "work_minus_dU_J": -0.00046578438019651003,
+    "list_interp": {
+     "hook_N": 511.57040873158616,
+     "U_J": 19.781967799186894
+    }
+   },
+   "rear_stop": {
+    "hook_N": 536.3177658438931,
+    "U_above_brace_J": 20.708725866717128,
+    "strain_bending_pct": 1.0180803237000569,
+    "strain_with_membrane_pct": 1.0275552358484503,
+    "Tp_N": 273.22782724641803,
+    "Ts_N": 370.525383944317,
+    "axle_F_N": 637.5422382091872,
+    "cam_rotation_deg": 87.72736383984693,
+    "work_minus_dU_J": -0.000439811601150808,
+    "list_interp": {
+     "hook_N": 536.3236432702163,
+     "U_J": 20.994447608213882
+    }
+   },
+   "rear_stop_hx_seat": {
+    "hook_N": 546.0000654892584,
+    "U_above_brace_J": 21.184927089566703,
+    "strain_bending_pct": 1.0267070506553686,
+    "strain_with_membrane_pct": 1.0363289010458514,
+    "Tp_N": 277.78777159249796,
+    "Ts_N": 375.63893857635287,
+    "axle_F_N": 647.0567003557492,
+    "cam_rotation_deg": 88.8147680191089,
+    "work_minus_dU_J": -0.0004287290775408792,
+    "list_interp": {
+     "hook_N": 546.0000655031934,
+     "U_J": 21.470319970457815
+    }
+   },
+   "n_points": 288,
+   "n_overtravel": 6,
+   "peak_hook_full_draw_N": 517.0121584108537,
+   "stored_energy_full_draw_J": 19.762414600520355
+  },
+  "rk4_240": {
+   "full_draw": {
+    "hook_N": 517.0121583218229,
+    "U_above_brace_J": 19.762417605953623,
+    "strain_bending_pct": 1.0003855675039064,
+    "strain_with_membrane_pct": 1.0095641962249584,
+    "Tp_N": 264.1673943378319,
+    "Ts_N": 360.1234720089715,
+    "axle_F_N": 618.4086673941109,
+    "cam_rotation_deg": 85.52283676828924,
+    "work_minus_dU_J": -0.00046298720248572067,
+    "list_interp": {
+     "hook_N": 517.0121583218291,
+     "U_J": 20.04780628366386
+    }
+   },
+   "latched": {
+    "hook_N": 511.56964598215257,
+    "U_above_brace_J": 19.496532262408103,
+    "strain_bending_pct": 0.9952768489327003,
+    "strain_with_membrane_pct": 1.0043711799826023,
+    "Tp_N": 261.62085810187085,
+    "Ts_N": 357.1427562731756,
+    "axle_F_N": 612.9767477968318,
+    "cam_rotation_deg": 84.89259760656697,
+    "work_minus_dU_J": -0.00046603623133378846,
+    "list_interp": {
+     "hook_N": 511.5704086452555,
+     "U_J": 19.781963847926882
+    }
+   },
+   "rear_stop": {
+    "hook_N": 536.3177657448831,
+    "U_above_brace_J": 20.708739129207615,
+    "strain_bending_pct": 1.0180803235269802,
+    "strain_with_membrane_pct": 1.0275552356736313,
+    "Tp_N": 273.22782719672676,
+    "Ts_N": 370.52538387647957,
+    "axle_F_N": 637.54223809279,
+    "cam_rotation_deg": 87.72736383937442,
+    "work_minus_dU_J": -0.00045307560728247154,
+    "list_interp": {
+     "hook_N": 536.3236431712002,
+     "U_J": 20.994456677948058
+    }
+   },
+   "rear_stop_hx_seat": {
+    "hook_N": 546.0000653850044,
+    "U_above_brace_J": 21.18494577545755,
+    "strain_bending_pct": 1.026707050475719,
+    "strain_with_membrane_pct": 1.0363289008643715,
+    "Tp_N": 277.7877715402581,
+    "Ts_N": 375.63893850519213,
+    "axle_F_N": 647.0567002335445,
+    "cam_rotation_deg": 88.81476801858554,
+    "work_minus_dU_J": -0.0004474165734400515,
+    "list_interp": {
+     "hook_N": 546.000065398937,
+     "U_J": 21.470334453246206
+    }
+   },
+   "n_points": 288,
+   "n_overtravel": 6,
+   "peak_hook_full_draw_N": 517.0121583218291,
+   "stored_energy_full_draw_J": 19.762417605953974
+  },
+  "cam_poly_0.0125": {
+   "full_draw": {
+    "hook_N": 517.0120638257189,
+    "U_above_brace_J": 19.762402814993113,
+    "strain_bending_pct": 1.000385564224061,
+    "strain_with_membrane_pct": 1.009564193352828,
+    "Tp_N": 264.1673372486306,
+    "Ts_N": 360.1235629722983,
+    "axle_F_N": 618.4086935735031,
+    "cam_rotation_deg": 85.52283243997539,
+    "work_minus_dU_J": -0.0004487698492781078,
+    "list_interp": {
+     "hook_N": 517.0120638257189,
+     "U_J": 20.047812366567566
+    }
+   },
+   "latched": {
+    "hook_N": 511.5696081991131,
+    "U_above_brace_J": 19.49653125408706,
+    "strain_bending_pct": 0.9952768490691775,
+    "strain_with_membrane_pct": 1.0043711803322313,
+    "Tp_N": 261.62083246375335,
+    "Ts_N": 357.14280188887705,
+    "axle_F_N": 612.9767615032055,
+    "cam_rotation_deg": 84.89259331625658,
+    "work_minus_dU_J": -0.00046555000463399665,
+    "list_interp": {
+     "hook_N": 511.5703356728289,
+     "U_J": 19.781983709559725
+    }
+   },
+   "rear_stop": {
+    "hook_N": 536.3176665153755,
+    "U_above_brace_J": 20.70867304049854,
+    "strain_bending_pct": 1.0180803199502606,
+    "strain_with_membrane_pct": 1.0275552324938158,
+    "Tp_N": 273.2277679232785,
+    "Ts_N": 370.5254772572493,
+    "axle_F_N": 637.5422637066099,
+    "cam_rotation_deg": 87.72735941590857,
+    "work_minus_dU_J": -0.00038770451923042515,
+    "list_interp": {
+     "hook_N": 536.3235585226884,
+     "U_J": 20.994411409232868
+    }
+   },
+   "rear_stop_hx_seat": {
+    "hook_N": 545.9999626649615,
+    "U_above_brace_J": 21.18485256109444,
+    "strain_bending_pct": 1.026707046691469,
+    "strain_with_membrane_pct": 1.0363288974726892,
+    "Tp_N": 277.78771071845125,
+    "Ts_N": 375.6390334427586,
+    "axle_F_N": 647.0567256305771,
+    "cam_rotation_deg": 88.81476354422985,
+    "work_minus_dU_J": -0.0003549918756462489,
+    "list_interp": {
+     "hook_N": 545.9999626806398,
+     "U_J": 21.470262112744336
+    }
+   },
+   "n_points": 288,
+   "n_overtravel": 6,
+   "peak_hook_full_draw_N": 517.0120638257189,
+   "stored_energy_full_draw_J": 19.762402814993113
+  },
+  "cam_poly_0.00625": {
+   "full_draw": {
+    "hook_N": 517.0120616427021,
+    "U_above_brace_J": 19.762402938520296,
+    "strain_bending_pct": 1.0003855640014654,
+    "strain_with_membrane_pct": 1.0095641931446686,
+    "Tp_N": 264.16733523206733,
+    "Ts_N": 360.1235669516542,
+    "axle_F_N": 618.408694497761,
+    "cam_rotation_deg": 85.5228291248336,
+    "work_minus_dU_J": -0.0004491790031195819,
+    "list_interp": {
+     "hook_N": 517.0120616427012,
+     "U_J": 20.04781236716462
+    }
+   },
+   "latched": {
+    "hook_N": 511.5695794822533,
+    "U_above_brace_J": 19.49653138051159,
+    "strain_bending_pct": 0.9952768473265773,
+    "strain_with_membrane_pct": 1.004371178702202,
+    "Tp_N": 261.6208155267102,
+    "Ts_N": 357.14282777937547,
+    "axle_F_N": 612.9767686995708,
+    "cam_rotation_deg": 84.8925900105803,
+    "work_minus_dU_J": -0.0004659606013603934,
+    "list_interp": {
+     "hook_N": 511.5703201481053,
+     "U_J": 19.781983712638674
+    }
+   },
+   "rear_stop": {
+    "hook_N": 536.3176418045489,
+    "U_above_brace_J": 20.708673158761556,
+    "strain_bending_pct": 1.0180803183198452,
+    "strain_with_membrane_pct": 1.0275552309524256,
+    "Tp_N": 273.22775316855433,
+    "Ts_N": 370.52549986045494,
+    "axle_F_N": 637.5422694352092,
+    "cam_rotation_deg": 87.72735607658535,
+    "work_minus_dU_J": -0.000388141097609207,
+    "list_interp": {
+     "hook_N": 536.3235362673296,
+     "U_J": 20.994411403985858
+    }
+   },
+   "rear_stop_hx_seat": {
+    "hook_N": 545.999939736656,
+    "U_above_brace_J": 21.18485267592216,
+    "strain_bending_pct": 1.0267070451332079,
+    "strain_with_membrane_pct": 1.0363288959931332,
+    "Tp_N": 277.78769709750077,
+    "Ts_N": 375.6390541677909,
+    "axle_F_N": 647.0567307080078,
+    "cam_rotation_deg": 88.8147601915493,
+    "work_minus_dU_J": -0.00035543860814257755,
+    "list_interp": {
+     "hook_N": 545.9999397504415,
+     "U_J": 21.470262104645588
+    }
+   },
+   "n_points": 288,
+   "n_overtravel": 6,
+   "peak_hook_full_draw_N": 517.0120616427012,
+   "stored_energy_full_draw_J": 19.762402938520246
+  }
+ }
+}
