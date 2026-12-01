@@ -52,3 +52,4 @@
 {"t": "2026-12-01T12:39:18+01:00", "pc": "WINDER", "kind": "blocker", "text": "parked TRIG-11-corner-measure: RESTATED 2026-12-01 after audit TRIG-11.1 (replaces the earlier text, which offered two options and claimed a finer expo"}
 {"t": "2026-12-01T12:39:33+01:00", "pc": "WINDER", "kind": "blocker", "text": "parked TRIG-11-corner-measure: RESTATED 2026-12-01 after audit TRIG-11.1 (replaces the earlier text, which offered two options and claimed a finer expo"}
 {"t": "2026-12-01T13:37:14+01:00", "pc": "WINDER", "kind": "info", "text": "TRIG on WINDER, TRIG-03: full python -m pytest -q at 17% after ~25 min (Winder loaded); likely to exceed the 60 min background limit"}
+{"t": "2026-12-01T13:43:13+01:00", "pc": "WINDER", "kind": "info", "text": "CORE-05 on WINDER: full pytest suite exceeded 20 min (killed at tool limit, 1 failure seen near 16%), restarted in background"}
