@@ -1,0 +1,298 @@
+{
+ "base": "http://127.0.0.1:56008",
+ "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+ "window": [
+  1600,
+  1000
+ ],
+ "lite": false,
+ "backend": "swiftshader",
+ "cpu_load_pct_start": 17,
+ "steps": [
+  {
+   "step": "01 part tree loads (realistic look)",
+   "pass": true,
+   "t_s": 65.0,
+   "page": "visible",
+   "tabs": 1,
+   "tree_items": 191,
+   "manifest_parts": 191,
+   "look": "realistic",
+   "png": "01_part_tree_realistic.png"
+  },
+  {
+   "step": "02 orbit by mouse drag",
+   "pass": true,
+   "t_s": 79.2,
+   "page": "visible",
+   "tabs": 1,
+   "camera_before": [
+    236.0,
+    -510.1,
+    270.1
+   ],
+   "camera_after": [
+    -891.6,
+    -191.5,
+    -231.9
+   ],
+   "moved_mm": 1274.8,
+   "orbit_radius_mm": 746.0,
+   "png": "02_orbit_drag.png"
+  },
+  {
+   "step": "03 select part by mouse click in view",
+   "pass": true,
+   "t_s": 83.2,
+   "page": "visible",
+   "tabs": 1,
+   "clicked_px": [
+    956,
+    347
+   ],
+   "selected": "LeftCam#1",
+   "info_panel": "LeftCam#1",
+   "tree_highlight": "LeftCam#1",
+   "png": "03_select_by_click.png"
+  },
+  {
+   "step": "04 look switch realistic -> engineering (button click)",
+   "pass": true,
+   "t_s": 84.4,
+   "page": "visible",
+   "tabs": 1,
+   "realistic_material": "MeshStandardMaterial",
+   "engineering_material": "MeshLambertMaterial",
+   "parts_with_edges": 191,
+   "png": "04_look_engineering.png"
+  },
+  {
+   "step": "04b look switch back to realistic",
+   "pass": true,
+   "t_s": 84.7,
+   "page": "visible",
+   "tabs": 1,
+   "material": "MeshStandardMaterial"
+  },
+  {
+   "step": "05 timeline band click -> trigger pull frame; contact + force overlays",
+   "pass": true,
+   "t_s": 92.3,
+   "page": "visible",
+   "tabs": 1,
+   "frame": {
+    "phase": "trigger_pull",
+    "sim": "latch_contact",
+    "sample": 253,
+    "N_ns": 1938.1,
+    "contacts": 2,
+    "forces": 2
+   },
+   "run_N_ns_N": 1938.1,
+   "overlay_labels": 4,
+   "png": "05_timeline_trigger_pull_contacts_forces.png"
+  },
+  {
+   "step": "06 slider drag scrubs the Draw phase; values are the raw draw_force sample",
+   "pass": true,
+   "t_s": 106.6,
+   "page": "visible",
+   "tabs": 1,
+   "frame": {
+    "phase": "draw",
+    "sim": "draw_force",
+    "sample": 273,
+    "draw_mm": 138.35503701749002,
+    "hook_N": 892.8252908275492,
+    "lines": 6
+   },
+   "run_sample": [
+    138.35503701749002,
+    892.8252908275492
+   ],
+   "png": "06_scrub_draw_simulated_lines.png"
+  },
+  {
+   "step": "07 overlay toggles hide provenance chips and check badges; stress marked n/a",
+   "pass": true,
+   "t_s": 107.8,
+   "page": "visible",
+   "tabs": 1,
+   "toggles": [
+    "frame:on",
+    "contacts:off",
+    "forces:on",
+    "simlines:on",
+    "checks:off",
+    "provenance:off",
+    "stress:off"
+   ],
+   "png": "07_overlays_toggled_off.png"
+  },
+  {
+   "step": "08 a phase with no simulation is shown as such",
+   "pass": true,
+   "t_s": 108.9,
+   "page": "visible",
+   "tabs": 1,
+   "readout": "Launch no simulation no simulation yet (BAL)",
+   "png": "08_empty_phase_launch.png"
+  },
+  {
+   "step": "09 3D view served by the existing app (same origin), 2D panels still work",
+   "pass": true,
+   "t_s": 182.9,
+   "page": "visible",
+   "tabs": 1,
+   "iframe_src": "http://127.0.0.1:56008/web/3d/index.html?embed=1&preset=frozen_2026_11_29",
+   "ready": "1",
+   "status_2d": "2 FAIL, 5 WARN",
+   "canvas_colours": {
+    "cv-top-xy": 25,
+    "cv-latch-xz": 51
+   },
+   "external_urls": [],
+   "png": [
+    "09a_main_app_2d_panels.png",
+    "09b_main_app_3d_view.png"
+   ]
+  },
+  {
+   "step": "10 in-page self-test",
+   "pass": true,
+   "t_s": 190.5,
+   "page": "visible",
+   "tabs": 1,
+   "parts_loaded": 191,
+   "frames_total": 1351,
+   "frames_expected": 1351,
+   "phases": [
+    "return:361",
+    "catch:0",
+    "draw:292",
+    "latch:253",
+    "stow:361",
+    "trigger_pull:33",
+    "release:51",
+    "launch:0",
+    "after_shot:0"
+   ],
+   "overlays": [
+    "frame:ok",
+    "contacts:na",
+    "forces:ok",
+    "simlines:ok",
+    "checks:ok",
+    "provenance:ok",
+    "stress:na"
+   ],
+   "not_audited": 5,
+   "pass_inputs": true,
+   "pass_truth": true,
+   "orbit_moved_mm": 1224.4,
+   "click_selected": "LeftCam#1",
+   "toggle_simlines": [
+    false,
+    true,
+    8,
+    false
+   ],
+   "slider_unreachable": 0,
+   "scale_contrast": {
+    "engineering": 16.26,
+    "realistic": 17.81
+   },
+   "return_chips_simulated": 0,
+   "mirror_labels": 3,
+   "ui_validated_claims": 0
+  },
+  {
+   "step": "11 pose check equals an independent recomputation and is shown (sim full-draw cam axle vs CAD Load axle)",
+   "pass": true,
+   "t_s": 213.4,
+   "page": "visible",
+   "tabs": 1,
+   "d_mm": {
+    "cad_baseline": 2.124,
+    "frozen_2026_11_29": 18.004
+   },
+   "d_mm_recomputed": {
+    "cad_baseline": 2.124,
+    "frozen_2026_11_29": 18.004
+   },
+   "shown": {
+    "cad_baseline": {
+     "in_notes": true,
+     "warn_badge": true,
+     "bar_names_preset": true
+    },
+    "frozen_2026_11_29": {
+     "in_notes": true,
+     "warn_badge": true,
+     "bar_names_preset": true
+    }
+   },
+   "png": "11_pose_check_frozen_preset.png"
+  },
+  {
+   "step": "12 Return shown as assumed (not simulated); mirrored -Y half dashed and labelled assumed",
+   "pass": true,
+   "t_s": 231.6,
+   "page": "visible",
+   "tabs": 1,
+   "return_readout": {
+    "text": "Return \u00b7 stow_kinematics sample 360 (1/361 in phase) not audited \u00b7 not validated ASSUMED \u00b7 not simulated no simulation of the return: stow_kinematics path replayed backwards\nprogress 1.000 - assumed\nr",
+    "simulated": 0,
+    "assumed": 6,
+    "basis": "reversed",
+    "phase": "return"
+   },
+   "mirror": {
+    "lines": 6,
+    "dashed": [
+     "limb_mY_0",
+     "limb_mY_1",
+     "primary_string_mY"
+    ],
+    "derived": [
+     "limb_mY_0",
+     "limb_mY_1",
+     "primary_string_mY"
+    ],
+    "labels": 3,
+    "readout": true
+   },
+   "png": [
+    "12a_return_phase_assumed.png",
+    "12b_mirrored_half_dashed_assumed.png"
+   ]
+  },
+  {
+   "step": "13 embedded: sidebar override reaches the 3D view and is named there",
+   "pass": true,
+   "t_s": 295.3,
+   "page": "visible",
+   "tabs": 1,
+   "limb_width_before": 20,
+   "limb_width_set": 25,
+   "peak_hook_2d": "646 N",
+   "view3d": {
+    "overrides": {
+     "limbs_strings.limb_width_mm": 25
+    },
+    "limb_width": 25,
+    "peak": "646 N",
+    "bar": "Sims: preset frozen_2026_11_29 + 1 override \u00b7 CAD snapshot 2026-11-29_baseline \u00b7 contract 0.1-draft (vis-draft-adapter)",
+    "notes": "overrides This is preset frozen_2026_11_29 with 1 parameter changed: limbs_strings.limb_width_mm = 25.\nGeometry is the CAD export, static in its exported pose (",
+    "preset": "frozen_2026_11_29"
+   },
+   "preset_2d": "frozen_2026_11_29",
+   "png": "13_embed_override_reaches_3d.png"
+  }
+ ],
+ "focus_emulation": true,
+ "profile_removed": true,
+ "pass": true,
+ "cpu_load_pct_end": 17,
+ "elapsed_s": 301.2
+}
