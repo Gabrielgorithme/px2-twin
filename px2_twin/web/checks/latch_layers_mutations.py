@@ -23,6 +23,12 @@ M = {
     "M8_side_label_past_left_edge (seen in rework)": ("const tx = sx + 9 + tw1 <= w - 4 ? sx + 9 : sx - 9 - tw1 >= 4 ? sx - 9 - tw1 : Math.max(4, w - 4 - tw1);",
                                                       "const tx = sx + 9 + tw1 > w ? sx - 9 - tw1 : sx + 9;"),
     "M7_thickness_labels_ignore_others (finding 5)": ("bx[3] > h - padB - 1 || overlaps(bx, boxes)) continue;", "bx[3] > h - padB - 1) continue;"),
+    # audit VIS-07.2: the auditor's A1, A5 and A4, which passed 11/11 against 7fc8a24
+    "M9_side_x_mirrored (audit 2 finding 1, A1)": ("  st.sideXf = { toX: vp.toX, toY: vp.toY, scale: vp.scale };",
+                                                   "  { const t = vp.toX; vp.toX = (x) => w - t(x); }\n  st.sideXf = { toX: vp.toX, toY: vp.toY, scale: vp.scale };"),
+    "M10_side_z_flipped (audit 2 finding 1, A5)": ("  st.sideXf = { toX: vp.toX, toY: vp.toY, scale: vp.scale };",
+                                                   "  { const t = vp.toY; vp.toY = (z) => h - t(z); }\n  st.sideXf = { toX: vp.toX, toY: vp.toY, scale: vp.scale };"),
+    "M11_ruler_drops_a_boundary (audit 2 finding 2, A4)": (".sort((a, b) => a - b);", ".sort((a, b) => a - b).slice(1);"),
 }
 orig = JS.read_text(encoding="utf-8")
 summary = {}

@@ -7,9 +7,15 @@ source select), saves one screenshot per feature under ``docs/show/checks/vis07_
 
     python px2_twin/web/checks/latch_layers_checks.py [--url http://127.0.0.1:8765] [--out DIR]
 
-Each step tests what is on the canvases, read back pixel by pixel through ``window.__latchLayers.probe``: points
+Each step tests what is on the canvases, read back pixel by pixel through ``window.__latchLayers.probePx``: points
 inside a layer that must be drawn are painted, points inside a hidden layer and outside every visible one are blank
 (on both the side and the stack canvas). Labels are read as drawn and tested for overprint.
+
+The pixel position of every probe is computed here, from frame B and the JSON, not taken from the page: the side
+view is seen from -y, so screen x rises with B x and screen y falls with B z; the stack view is seen from +x, so
+screen x rises with B y and screen y falls with B z. A drawing that is mirrored, flipped or framed on other bounds
+puts its paint where the probes do not look (audit VIS-07.2 finding 1). The y boundaries the ruler must label are
+likewise taken from the JSON y_from / y_to of the visible layers (audit VIS-07.2 finding 2).
 
 Needs Edge or Chrome and shapely; the DevTools WebSocket is spoken by ``cdp_ws.py`` (standard library). The browser
 profile goes under ``scratch/`` (git-ignored).
@@ -179,19 +185,72 @@ def _excluded(pr, st, cv):
     return False
 
 
-def probe(c, cv, pts):
-    return c.js(f"window.__latchLayers.probe({json.dumps(cv)}, {json.dumps(pts)})") if pts else []
+# Layout of the two canvases, as panels/latch_layers.js and canvas_util.makeViewport lay them out. These are only
+# margins: the orientation and the framed bounds are fixed here from frame B and the JSON.
+SIDE_PAD_MM, SIDE_PAD_PX = 2.0, 20.0                  # renderSide: bounds +- 2 mm, makeViewport(..., 20)
+STACK_PAD_Y_MM, STACK_PAD_Z_MM = 1.0, 3.0              # renderStack: y0 -= 1, y1 += 1, z0 -= 3, z1 += 3
+STACK_PAD_L, STACK_PAD_R, STACK_PAD_T = 34.0, 10.0, 22.0
+XF_TOL_PX = 1.0                                        # page transform against ours (second line of evidence)
+
+
+def expected_xf(c, layers, vis_ids):
+    """Model -> CSS px for both canvases, computed here. Side: seen from -y, +x right, +z up, one scale fitted to the
+    visible layers' x/z extent. Stack: seen from +x, +y right, +z up. Only the canvas size and the ruler height
+    (text measurement) come from the page."""
+    vis = [l for l in layers if l["id"] in set(vis_ids)]
+    if not vis:
+        return None
+    x0 = min(l["extent"]["x"][0] for l in vis) - SIDE_PAD_MM
+    x1 = max(l["extent"]["x"][1] for l in vis) + SIDE_PAD_MM
+    z0 = min(l["extent"]["z"][0] for l in vis) - SIDE_PAD_MM
+    z1 = max(l["extent"]["z"][1] for l in vis) + SIDE_PAD_MM
+    w, h = c.js("window.__latchLayers.canvasSize('side')")
+    k = min(max(10, w - 2 * SIDE_PAD_PX) / (x1 - x0), max(10, h - 2 * SIDE_PAD_PX) / (z1 - z0))
+    cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+
+    def side(pts):
+        return [[w / 2 + (x - cx) * k, h / 2 - (z - cz) * k] for x, z in pts]
+
+    y0 = min(l["y_from"] for l in vis) - STACK_PAD_Y_MM
+    y1 = max(l["y_to"] for l in vis) + STACK_PAD_Y_MM
+    s0 = min(l["extent"]["z"][0] for l in vis) - STACK_PAD_Z_MM
+    s1 = max(l["extent"]["z"][1] for l in vis) + STACK_PAD_Z_MM
+    w2, h2 = c.js("window.__latchLayers.canvasSize('stack')")
+    pad_b = c.js("window.__latchLayers.stackPadB()")
+    ky = (w2 - STACK_PAD_L - STACK_PAD_R) / (y1 - y0)
+    kz = (h2 - STACK_PAD_T - pad_b) / (s1 - s0)
+
+    def stack(pts):
+        return [[STACK_PAD_L + (y - y0) * ky, h2 - pad_b - (z - s0) * kz] for y, z in pts]
+
+    return {"side": (k, k, side), "stack": (ky, kz, stack), "stack_ruler_top": h2 - pad_b}
+
+
+def probe(c, cv, pts, xf):
+    """Painted fraction at model points, at pixel positions computed here (expected_xf), not by the page."""
+    return c.js(f"window.__latchLayers.probePx({json.dumps(cv)}, {json.dumps(xf[cv][2](pts))})") if pts else []
+
+
+def xf_deviation(c, cv, pts, xf):
+    """Largest |dx| + |dy|, px, between where the page maps the points and where frame B puts them."""
+    if not pts:
+        return 0.0
+    page = c.js(f"window.__latchLayers.probe({json.dumps(cv)}, {json.dumps(pts)})")
+    ours = xf[cv][2](pts)
+    return max((abs(p["sx"] - q[0]) + abs(p["sy"] - q[1])) if p else float("inf") for p, q in zip(page, ours))
 
 
 def pixel_check(c, layers, drawn_ids, hidden_ids):
     """For both canvases: every layer in drawn_ids is painted; every layer in hidden_ids is blank wherever no drawn
-    layer covers it. Returns (ok, summary)."""
+    layer covers it. Probe positions come from expected_xf (frame B and the JSON). Returns (ok, summary)."""
     st = c.js("window.__latchLayers.state")
-    sc = c.js("window.__latchLayers.scales()")
+    xf = expected_xf(c, layers, drawn_ids)
     by_id = {l["id"]: l for l in layers}
-    out = {"drawn_bad": [], "hidden_painted": [], "n_drawn_probes": 0, "n_blank_probes": 0}
-    for cv, shape, (sx, sz), grid in (("side", side_shape, (sc["side"], sc["side"]), (5, 5)),
-                                      ("stack", stack_shape, tuple(sc["stack"]), (None, 10))):
+    out = {"drawn_bad": [], "hidden_painted": [], "n_drawn_probes": 0, "n_blank_probes": 0, "page_xf_dev_px": {}}
+    if xf is None:
+        return False, out
+    for cv, shape, grid in (("side", side_shape, (5, 5)), ("stack", stack_shape, (None, 10))):
+        sx, sz = xf[cv][0], xf[cv][1]
         shp = {i: shape(by_id[i]) for i in by_id}
         # every point of this canvas in one page call: one read-back of the canvas per check
         jobs = []
@@ -208,7 +267,12 @@ def pixel_check(c, layers, drawn_ids, hidden_ids):
         for i in hidden_ids:
             jobs.append(("hidden", i, lattice(shp[i].difference(cover), sx, sz, *grid), None))
         flat = [p for j in jobs for p in j[2]]
-        res = probe(c, cv, flat)
+        res = probe(c, cv, flat, xf)
+        # second line: the page's own transform agrees with frame B
+        dev = xf_deviation(c, cv, [p for j in jobs if j[0] == "drawn" for p in j[2]][:200], xf)
+        out["page_xf_dev_px"][cv] = round(dev, 3)
+        if dev > XF_TOL_PX:
+            out["drawn_bad"].append([cv, "page transform differs from frame B (px)", round(dev, 1)])
         k = 0
         for kind, i, pts, need in jobs:
             prs = [p for p in res[k:k + len(pts)] if p]
@@ -241,10 +305,26 @@ def label_overprint(st, cv):
     return bad
 
 
-def ruler_complete(st):
-    texts = {t["text"] for t in (st.get("text") or {}).get("stack", [])}
-    want = [f"{y:.2f}" for y in st.get("stackRuler") or []]
-    return [w for w in want if w not in texts], len(want)
+def ruler_complete(c, st, layers, vis_ids):
+    """The y boundaries of the visible layers, from the JSON y_from / y_to (not from the page's ruler list), must
+    each be labelled in the ruler zone under the stack, and within each ruler row the labels must rise in y from
+    left to right. Returns (missing, n_wanted, out_of_order)."""
+    vis = [l for l in layers if l["id"] in set(vis_ids)]
+    ys = sorted({round(v, 3) + 0.0 for l in vis for v in (l["y_from"], l["y_to"])})
+    want = [f"{y:.2f}" for y in ys]
+    top = expected_xf(c, layers, vis_ids)["stack_ruler_top"]
+    ruler = [t for t in (st.get("text") or {}).get("stack", []) if t["box"][1] >= top - 0.5 and t["text"] in set(want)]
+    have = {t["text"] for t in ruler}
+    missing = [w for w in want if w not in have]
+    rows: dict = {}
+    for t in ruler:
+        rows.setdefault(round(t["box"][1]), []).append(t)
+    bad = []
+    for r in rows.values():
+        r.sort(key=lambda t: t["box"][0])
+        vals = [float(t["text"]) for t in r]
+        bad += [[a, b] for a, b in zip(vals, vals[1:]) if b <= a]
+    return missing, len(want), bad
 
 
 def main(argv=None) -> int:
@@ -315,13 +395,13 @@ def main(argv=None) -> int:
         order_ok = all(yc[p] >= yc[q] - 1e-9 for p, q in zip(st["drawnSide"], st["drawnSide"][1:]))
         cap_ok = "seen from −y" in st["sideCaption"] and "+x forward to the right" in st["sideCaption"]
         over_cad = label_overprint(st, "stack") + label_overprint(st, "side")
-        miss_cad, nr_cad = ruler_complete(st)
+        miss_cad, nr_cad, ord_cad = ruler_complete(c, st, cad["layers"], ids(cad))
         step("01 Layers toggle opens the layer view, CAD source, every layer painted on both canvases; side view from -y with -y on top; "
              "labels not overprinted (stack and side), every y boundary labelled",
              zoom and st["src"] == "cad" and len(st["drawnSide"]) == n == len(st["drawnStack"]) and px_ok and order_ok and cap_ok
-             and not over_cad and not miss_cad and sorted(st["drawnContacts"]) == ["nut-sear", "sear-trigger"],
+             and not over_cad and not miss_cad and not ord_cad and sorted(st["drawnContacts"]) == ["nut-sear", "sear-trigger"],
              layers=n, pixels=px, side_order_near_last=order_ok, caption=st["sideCaption"], stack_overprint=over_cad,
-             ruler_missing=miss_cad, ruler_n=nr_cad, contacts=st["drawnContacts"], png="vis07_01_cad_all_layers.png")
+             ruler_missing=miss_cad, ruler_n=nr_cad, ruler_out_of_order=ord_cad, contacts=st["drawnContacts"], png="vis07_01_cad_all_layers.png")
 
         # 02-05 SUP check case: isolate the upper lobe band and the y 0 band of TriggerLeft, then TriggerRight
         for k, (lid, zmin) in enumerate([("TriggerLeft-1#band1", -17.67), ("TriggerLeft-1#band0", -42.94),
@@ -381,7 +461,8 @@ def main(argv=None) -> int:
         bad = c.js("(()=>{const k=document.createElement('canvas');k.width=k.height=1;const g=k.getContext('2d');"
                    "g.fillStyle=window.__latchLayers.theme().bad;g.fillRect(0,0,1,1);return Array.from(g.getImageData(0,0,1,1).data);})()")
         zc = summ["point_B"][1]
-        pr_in, pr_out = probe(c, "stack", [[1.9, pair["point_a_B"][1]], [-2.6, pair["point_a_B"][1]]])
+        pr_in, pr_out = probe(c, "stack", [[1.9, pair["point_a_B"][1]], [-2.6, pair["point_a_B"][1]]],
+                              expected_xf(c, cad["layers"], sorted(keep)))
 
         def reddish(p):
             return p["rgba"][3] > 200 and sum(abs(p["rgba"][j] - bad[j]) for j in range(3)) < 90
@@ -403,14 +484,14 @@ def main(argv=None) -> int:
         sm = {"-".join(x["groups"]): x for x in spec["contact_summary"]}
         px_ok, px = pixel_check(c, spec["layers"], ids(spec), [])
         over = label_overprint(st, "stack") + label_overprint(st, "side")
-        miss, nr = ruler_complete(st)
+        miss, nr, ordr = ruler_complete(c, st, spec["layers"], ids(spec))
         step("09 v3 spec: every layer painted, nut-sear on the catch insert x nose dowel, sear-trigger on the tail dowel x blade insert; "
              "labels not overprinted (stack and side), every y boundary labelled",
              st["src"] == "spec" and len(st["drawnSide"]) == len(spec["layers"]) and sorted(st["drawnContacts"]) == ["nut-sear", "sear-trigger"]
              and sm["nut-sear"]["carried_by"] == [["nut#insert", "sear#nose"]] and sm["sear-trigger"]["carried_by"] == [["sear#tail", "trig#insert"]]
-             and px_ok and not over and not miss,
+             and px_ok and not over and not miss and not ordr,
              layers=len(spec["layers"]), contacts={k: [v["carried_by"], v["y_width_mm"]] for k, v in sm.items()}, pixels=px,
-             stack_overprint=over, ruler_missing=miss, ruler_n=nr, thickness_in_table_only=st["stackSkipped"], png="vis07_09_spec_all_layers.png")
+             stack_overprint=over, ruler_missing=miss, ruler_n=nr, ruler_out_of_order=ordr, thickness_in_table_only=st["stackSkipped"], png="vis07_09_spec_all_layers.png")
 
         # 10 spec sear stack alone (+ nut): hide the trigger and the pivot pins with their checkboxes
         for l in spec["layers"]:

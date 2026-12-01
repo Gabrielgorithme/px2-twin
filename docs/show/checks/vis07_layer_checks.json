@@ -1,5 +1,5 @@
 {
- "base": "http://127.0.0.1:50729",
+ "base": "http://127.0.0.1:49444",
  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
  "window": [
   1600,
@@ -9,19 +9,24 @@
   {
    "step": "01 Layers toggle opens the layer view, CAD source, every layer painted on both canvases; side view from -y with -y on top; labels not overprinted (stack and side), every y boundary labelled",
    "pass": true,
-   "t_s": 2.5,
+   "t_s": 2.7,
    "layers": 27,
    "pixels": {
     "drawn_bad": [],
     "hidden_painted": [],
     "n_drawn_probes": 1806,
-    "n_blank_probes": 0
+    "n_blank_probes": 0,
+    "page_xf_dev_px": {
+     "side": 0.0,
+     "stack": 0.0
+    }
    },
    "side_order_near_last": true,
    "caption": "Side view, frame B, seen from \u2212y (RightCam side): +x forward to the right, z up. Near (\u2212y) layers drawn on top.",
    "stack_overprint": [],
    "ruler_missing": [],
    "ruler_n": 19,
+   "ruler_out_of_order": [],
    "contacts": [
     "nut-sear",
     "sear-trigger"
@@ -31,7 +36,7 @@
   {
    "step": "02 solo TriggerLeft-1#band1: only it is painted, on both canvases",
    "pass": true,
-   "t_s": 5.1,
+   "t_s": 5.5,
    "y": [
     3.75,
     5.25
@@ -42,14 +47,18 @@
     "drawn_bad": [],
     "hidden_painted": [],
     "n_drawn_probes": 80,
-    "n_blank_probes": 1655
+    "n_blank_probes": 1655,
+    "page_xf_dev_px": {
+     "side": 0.0,
+     "stack": 0.0
+    }
    },
    "png": "vis07_02_solo_TriggerLeft-1_band1.png"
   },
   {
    "step": "03 solo TriggerLeft-1#band0: only it is painted, on both canvases",
    "pass": true,
-   "t_s": 6.9,
+   "t_s": 7.3,
    "y": [
     0.0,
     3.75
@@ -60,14 +69,18 @@
     "drawn_bad": [],
     "hidden_painted": [],
     "n_drawn_probes": 80,
-    "n_blank_probes": 1179
+    "n_blank_probes": 1179,
+    "page_xf_dev_px": {
+     "side": 0.0,
+     "stack": 0.0
+    }
    },
    "png": "vis07_03_solo_TriggerLeft-1_band0.png"
   },
   {
    "step": "04 solo TriggerRight-1#band1: only it is painted, on both canvases",
    "pass": true,
-   "t_s": 9.6,
+   "t_s": 10.1,
    "y": [
     -5.25,
     -3.75
@@ -78,14 +91,18 @@
     "drawn_bad": [],
     "hidden_painted": [],
     "n_drawn_probes": 80,
-    "n_blank_probes": 1788
+    "n_blank_probes": 1788,
+    "page_xf_dev_px": {
+     "side": 0.0,
+     "stack": 0.0
+    }
    },
    "png": "vis07_04_solo_TriggerRight-1_band1.png"
   },
   {
    "step": "05 solo TriggerRight-1#band0: only it is painted, on both canvases",
    "pass": true,
-   "t_s": 11.3,
+   "t_s": 11.9,
    "y": [
     -3.75,
     0.0
@@ -96,14 +113,18 @@
     "drawn_bad": [],
     "hidden_painted": [],
     "n_drawn_probes": 80,
-    "n_blank_probes": 1039
+    "n_blank_probes": 1039,
+    "page_xf_dev_px": {
+     "side": 0.0,
+     "stack": 0.0
+    }
    },
    "png": "vis07_05_solo_TriggerRight-1_band0.png"
   },
   {
    "step": "06 hide Sear-1 (checkbox): not painted, its contacts gone",
    "pass": true,
-   "t_s": 13.2,
+   "t_s": 13.8,
    "hidden": [
     "Sear-1#band0"
    ],
@@ -112,14 +133,18 @@
     "drawn_bad": [],
     "hidden_painted": [],
     "n_drawn_probes": 1726,
-    "n_blank_probes": 19
+    "n_blank_probes": 19,
+    "page_xf_dev_px": {
+     "side": 0.0,
+     "stack": 0.0
+    }
    },
    "png": "vis07_06_cad_sear_hidden.png"
   },
   {
    "step": "07 trigger halves only, every y face dashed, y0 band selected",
    "pass": true,
-   "t_s": 16.4,
+   "t_s": 17.4,
    "drawn": [
     "TriggerLeft-1#band1",
     "TriggerLeft-1#band0",
@@ -133,14 +158,18 @@
     "drawn_bad": [],
     "hidden_painted": [],
     "n_drawn_probes": 480,
-    "n_blank_probes": 659
+    "n_blank_probes": 659,
+    "page_xf_dev_px": {
+     "side": 0.0,
+     "stack": 0.0
+    }
    },
    "png": "vis07_07_trigger_halves_faces.png"
   },
   {
    "step": "08 contact with carriers hidden: label and bar give the visible pair's y width only; labels inside the canvas, not overprinted",
    "pass": true,
-   "t_s": 18.7,
+   "t_s": 19.9,
    "overprint": [],
    "visible_pair": [
     "Sear-1#band0",
@@ -187,7 +216,7 @@
   {
    "step": "09 v3 spec: every layer painted, nut-sear on the catch insert x nose dowel, sear-trigger on the tail dowel x blade insert; labels not overprinted (stack and side), every y boundary labelled",
    "pass": true,
-   "t_s": 20.6,
+   "t_s": 21.7,
    "layers": 16,
    "contacts": {
     "nut-sear": [
@@ -213,18 +242,23 @@
     "drawn_bad": [],
     "hidden_painted": [],
     "n_drawn_probes": 960,
-    "n_blank_probes": 0
+    "n_blank_probes": 0,
+    "page_xf_dev_px": {
+     "side": 0.0,
+     "stack": 0.0
+    }
    },
    "stack_overprint": [],
    "ruler_missing": [],
    "ruler_n": 21,
+   "ruler_out_of_order": [],
    "thickness_in_table_only": [],
    "png": "vis07_09_spec_all_layers.png"
   },
   {
    "step": "10 spec: trigger and pins hidden; nut, sear centre plate, cheeks and dowels remain",
    "pass": true,
-   "t_s": 25.2,
+   "t_s": 26.3,
    "drawn": [
     "sear#cheek+",
     "nut#body",
@@ -239,15 +273,19 @@
     "drawn_bad": [],
     "hidden_painted": [],
     "n_drawn_probes": 578,
-    "n_blank_probes": 462
+    "n_blank_probes": 462,
+    "page_xf_dev_px": {
+     "side": 0.0,
+     "stack": 0.0
+    }
    },
    "png": "vis07_10_spec_sear_and_nut.png"
   },
   {
    "step": "11 Motion toggle restores the 2D latch panel and the other panels",
    "pass": true,
-   "t_s": 56.5,
-   "status": "2 FAIL, 5 WARN",
+   "t_s": 27.2,
+   "status": "3 FAIL, 7 WARN",
    "png": "vis07_11_motion_mode_2d_app.png"
   }
  ],

@@ -523,7 +523,7 @@ function renderContacts() {
     .map((b) => {
       const ys = b.y_intervals.map(([a, c]) => `${fmt(a)}..${fmt(c)}`).join(", ");
       const cut = b.voids_cut.length ? ` (minus ${b.voids_cut.join(", ")})` : "";
-      return `<li>${b.pin_role}: ${shortName(b.b)} in ${shortName(b.a)}: y ${ys} = ${b.y_width_mm.toFixed(2)} mm${cut}, radial clearance ${b.radial_clearance_mm.toFixed(3)} mm${b.note ? " — " + b.note : ""}</li>`;
+      return `<li>${b.pin_role}: ${shortName(b.b)} in ${shortName(b.a)}: y ${ys} = ${b.y_width_mm.toFixed(2)} mm${cut}, radial clearance ${(Math.abs(b.radial_clearance_mm) < 5e-4 ? 0 : b.radial_clearance_mm).toFixed(3)} mm${b.note ? " — " + b.note : ""}</li>`;
     })
     .join("");
   const cuts = v.local_cuts
@@ -637,16 +637,20 @@ const api = {
   // Pixel probes for the render checks: for each model point ([x, z] on "side", [y, z] on "stack") the CSS-px
   // position, the fraction of a 5 x 5 px patch that is painted (alpha > 8) and its mean RGBA, read back from the
   // canvas itself, so the checks test what was drawn, not the visibility state.
+  // probe() maps the points with the page's own transform; the render checks use probePx(), which takes CSS-px
+  // points that the checks compute themselves from frame B and the JSON, so a mirrored or flipped drawing fails.
   probe(cvName, pts) {
-    const cv = st.els[cvName];
     const xf = cvName === "side" ? st.sideXf : st.stackXf;
     if (!xf) return pts.map(() => null);
     const toS = cvName === "side" ? ([x, z]) => [xf.toX(x), xf.toY(z)]
       : ([y, z]) => [xf.padL + (y - xf.y0) * xf.sy, xf.h - xf.padB - (z - xf.z0) * xf.sz];
+    return api.probePx(cvName, pts.map(toS));
+  },
+  probePx(cvName, pts) {
+    const cv = st.els[cvName];
     const dpr = cv._dpr || window.devicePixelRatio || 1;
     const img = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height);
-    return pts.map((p) => {
-      const [sx, sy] = toS(p);
+    return pts.map(([sx, sy]) => {
       let n = 0, on = 0;
       const sum = [0, 0, 0, 0];
       for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
@@ -661,6 +665,12 @@ const api = {
     });
   },
   scales() { return { side: st.sideXf && st.sideXf.scale, stack: st.stackXf && [st.stackXf.sy, st.stackXf.sz] }; },
+  // canvas size in CSS px, as prepCanvas() uses it; stack ruler height (depends on text measurement)
+  canvasSize(cvName) {
+    const cv = st.els[cvName], r = cv.getBoundingClientRect();
+    return [cv._cssW || Math.max(100, Math.floor(r.width)), cv._cssH || Math.max(100, Math.floor(r.height))];
+  },
+  stackPadB() { return st.stackXf && st.stackXf.padB; },
   theme() { return getTheme(); },
   layers() { return view().layers.map((l) => ({ id: l.id, label: l.label, y_from: l.y_from, y_to: l.y_to, z: l.extent.z, kind: l.kind })); },
 };
