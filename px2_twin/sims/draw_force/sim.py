@@ -10,6 +10,7 @@ from scipy.optimize import fsolve
 
 from px2_twin.core.registry import SimModule
 from px2_twin.core.schema import CadSnapshot, CamGeometry, CheckResult, DesignSpec
+from px2_twin.core.sections import limb_second_moment
 from px2_twin.sims.draw_force.schema import BraceState, DrawForceOutput, DrawPoint
 
 
@@ -174,14 +175,29 @@ def _lever_arm(axle: np.ndarray, t: np.ndarray, u: np.ndarray) -> float:
 
 
 def _compute_I(width: float, thickness: float, mode: str) -> float:
-    i_25 = 20.0 * 5.0**3 / 12.0 + math.pi * 5.0**4 / 64.0
+    """Second moment of one limb, mm^4: px2_twin.core.sections.limb_second_moment (STR-06, CORE-08).
+
+    The core function is the single definition for every mode. Its first three branches are written
+    expression-for-expression like the copy this function held before STR-06, so those modes are
+    bit-identical (tests/test_sections.py and px2_twin.sims.string_opt.bit_identity). ``ripped_one_edge``
+    is a 25 mm stadium stock strip ripped on one edge to ``width``; it raises outside t/2 <= w <= 25 - t/2.
+    """
+    return limb_second_moment(width, thickness, mode)
+
+
+def _compute_A(width: float, thickness: float, mode: str) -> float:
+    """Cross-section area of one limb, same section model as _compute_I (STR-09, membrane strain)."""
+    a_25 = 20.0 * 5.0 + math.pi * 5.0**2 / 4.0
     if mode == "scaled_25mm":
-        return i_25 * (width / 25.0) * (thickness / 5.0) ** 3
+        return a_25 * (width / 25.0) * (thickness / 5.0)
     if mode == "stadium":
         flat = max(0.0, width - thickness)
-        return flat * thickness**3 / 12.0 + math.pi * thickness**4 / 64.0
+        return flat * thickness + math.pi * thickness**2 / 4.0
     if mode == "rectangular":
-        return width * thickness**3 / 12.0
+        return width * thickness
+    if mode == "ripped_one_edge":
+        # flat (w - t/2) x t plus one half-disc of radius t/2 (STR-06; same section as core.sections)
+        return (width - thickness / 2.0) * thickness + math.pi * thickness**2 / 8.0
     raise ValueError(f"Unknown limb section_mode: {mode}")
 
 
@@ -189,9 +205,9 @@ class DrawForceSim(SimModule):
     name = "draw_force"
     label = "Limbs, Cams & Strings (XY)"
     plane = "XY"
-    version = "1.0.0"
+    version = "1.1.1"  # STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
     requires = []
-    design_sections = ("limbs_strings", "limits", "solver")
+    design_sections = ("limbs_strings", "limits", "solver", "carriage", "plates_sliders")
     OutputModel = DrawForceOutput
 
     def design_cache_slice(self, design_dict: dict) -> dict:
@@ -204,6 +220,13 @@ class DrawForceSim(SimModule):
                 "elastica_rk4_steps": sv.get("elastica_rk4_steps", 60),
                 "cam_polyline_step_mm": sv.get("cam_polyline_step_mm", 0.025),
             },
+            # STR-09: the over-travel sweep ends at the rear-stop string position (overtravel_end_string_x)
+            "carriage": {
+                "hx": design_dict.get("carriage", {}).get("hx"),
+                "rear_stop_x_B": design_dict.get("carriage", {}).get("rear_stop_x_B"),
+            },
+            # STR-09 rework: the over-travel is solved with the string bent on the hook plates
+            "plates_sliders": {"plate_y_band": design_dict.get("plates_sliders", {}).get("plate_y_band")},
         }
 
     def run(
@@ -212,6 +235,28 @@ class DrawForceSim(SimModule):
         cad: CadSnapshot,
         upstream: dict,
     ) -> tuple[DrawForceOutput, list[CheckResult]]:
+        out, checks, _ = self._solve(design, cad)
+        return out, checks
+
+    def solve_at_string_x(
+        self, design: DesignSpec, cad: CadSnapshot, string_xs: list[float], kink_y: float | None = None
+    ) -> tuple[DrawForceOutput, list[DrawPoint | None]]:
+        """Run the sim, then solve the whole system exactly at each requested string x (STR-09).
+
+        kink_y is where the primary string bends along y, i.e. what holds it: the centre of the R
+        `hook_pin_r_mm` arc of the string centreline. None = the snapshot's `hook_pin_y_B`, the CAD Load
+        kink that defines the string length (the engine's `points`). With a value, the WHOLE run (sweep,
+        over-travel, probes) is solved with the string bent there; the string lengths stay those of the
+        CAD Load pose at `hook_pin_y_B`, so it is the same string on another holder.
+
+        Each probe is marched from the nearest solved point of the sweep. A probe that does not
+        converge, or lies outside [over-travel end, brace], returns None.
+        """
+        out, _, probes = self._solve(design, cad, probe_string_xs=list(string_xs), kink_y=kink_y)
+        return out, probes
+
+    def _solve(self, design: DesignSpec, cad: CadSnapshot, probe_string_xs: list[float] | None = None,
+               kink_y: float | None = None):
         warnings.filterwarnings("ignore")
         ls = design.limbs_strings
         sv = design.solver
@@ -220,8 +265,10 @@ class DrawForceSim(SimModule):
 
         e_mpa = ls.E_GPa * 1000.0
         i_single = _compute_I(ls.limb_width_mm, ls.limb_thickness_mm, ls.section_mode)
+        a_single = _compute_A(ls.limb_width_mm, ls.limb_thickness_mm, ls.section_mode)
         nl = ls.limbs_per_cam
         ei = nl * e_mpa * i_single
+        ea = nl * e_mpa * a_single
 
         # Reference EI (25x5 E=40 GPa) for scaling initial guesses
         i_ref = _compute_I(25.0, 5.0, "scaled_25mm")
@@ -294,12 +341,16 @@ class DrawForceSim(SimModule):
         lp_tgt = lp0 + ls.delta_Lp_mm
         ls_tgt = ls0 + ls.delta_Ls_mm
 
-        def eqs(x_vec, pin_x: float | None, lp: float, ls_len: float, post: np.ndarray):
+        # STR-09 rework (audit STR-09.1): where the string bends along y depends on what holds it.
+        # pin_y (snapshot hook_pin_y_B) is the CAD Load kink; lp0 is measured there and never changes.
+        ky_sweep = float(pin_y) if kink_y is None else float(kink_y)
+
+        def eqs(x_vec, pin_x: float | None, lp: float, ls_len: float, post: np.ndarray, ky: float = pin_y):
             m0, fx, fy, phi, tp = x_vec
             f_vec = np.array([fx, fy], dtype=float)
             axle, mres, _ = shoot_limb(m0, f_vec)
             try:
-                pr = _primary_wrap(p1, s1, tau1, pin_y, pin_r, axle, phi, pin_x)
+                pr = _primary_wrap(p1, s1, tau1, ky, pin_r, axle, phi, pin_x)
                 sc = _secondary_wrap(p2, s2, tau2, post, axle, phi)
             except Exception:
                 return [1e3] * 5
@@ -311,12 +362,12 @@ class DrawForceSim(SimModule):
             fs = tp * pr["u"] + ts * sc["u"]
             return [mres / 1e3, fx - fs[0], fy - fs[1], pr["L"] - lp, sc["L"] - ls_len]
 
-        def eval_state(x_vec, pin_x: float | None, post: np.ndarray) -> dict:
+        def eval_state(x_vec, pin_x: float | None, post: np.ndarray, ky: float = pin_y) -> dict:
             m0, fx, fy, phi, tp = x_vec
             f_vec = np.array([fx, fy], dtype=float)
             axle, _, traj = shoot_limb(m0, f_vec, record=True)
             s_arr, xs_arr, ys_arr, ths_arr, m_arr = traj
-            pr = _primary_wrap(p1, s1, tau1, pin_y, pin_r, axle, phi, pin_x)
+            pr = _primary_wrap(p1, s1, tau1, ky, pin_r, axle, phi, pin_x)
             sc = _secondary_wrap(p2, s2, tau2, post, axle, phi)
             dp = _lever_arm(axle, pr["t"], pr["u"])
             ds = _lever_arm(axle, sc["t"], sc["u"])
@@ -325,6 +376,11 @@ class DrawForceSim(SimModule):
             sig = float(np.abs(m_arr).max() / nl * (ls.limb_thickness_mm / 2.0) / i_single)
             strain_pct = sig / e_mpa * 100.0
             u_j = float(np.trapezoid(m_arr**2 / (2.0 * ei), s_arr) * 2.0 / 1000.0)
+            # STR-09 / audit STR-01.1 O1: the limbs carry the axle force as a column too. Internal force
+            # is f_vec along the whole free length (no distributed load); compression N(s) = -f.t(s).
+            n_ax = -(fx * np.cos(ths_arr) + fy * np.sin(ths_arr))
+            eps_tot = np.abs(m_arr) * (ls.limb_thickness_mm / 2.0) / ei + np.abs(n_ax) / ea
+            strain_total_pct = float(eps_tot.max() * 100.0)
             idx_samp = np.unique(np.round(np.linspace(0, len(s_arr) - 1, 31)).astype(int))
             limb_xy = [[round(float(xs_arr[k]), 2), round(float(ys_arr[k]), 2)] for k in idx_samp]
             return dict(
@@ -344,6 +400,72 @@ class DrawForceSim(SimModule):
                 primary=pr,
                 secondary=sc,
                 limb_xy=limb_xy,
+                axial_clamp=float(n_ax[0]),
+                strain_total_pct=strain_total_pct,
+                kink_y=float(ky),
+            )
+
+        def converged(info, ier) -> bool:
+            return ier == 1 and float(np.abs(info["fvec"]).max()) < 1e-5
+
+        def to_kink(x_state, pin_x_: float, ky_from: float, ky_to: float):
+            """Same string, same string x: move the bend point along y in steps of at most 0.5 mm."""
+            n = max(1, int(math.ceil(abs(ky_to - ky_from) / 0.5)))
+            for k in range(1, n + 1):
+                ky_k = ky_from + (ky_to - ky_from) * k / n if k < n else ky_to
+                xn, info, ier, _ = fsolve(eqs, x_state, args=(pin_x_, lp_tgt, ls_tgt, post_tgt, ky_k),
+                                          full_output=True)
+                if not converged(info, ier):
+                    return None
+                x_state = xn
+            return x_state
+
+        def march(x_state, s_from: float, s_to: float, ky: float):
+            """Continuation in string x from a solved state, in draw steps (halved on failure)."""
+            h = float(sv.draw_step_mm)
+            h_min = h / 8.0
+            s_cur = float(s_from)
+            while abs(s_to - s_cur) > 1e-12:
+                d = s_to - s_cur
+                s_tgt = s_to if abs(d) <= h else s_cur + math.copysign(h, d)
+                xn, info, ier, _ = fsolve(eqs, x_state, args=(s_tgt + pin_r, lp_tgt, ls_tgt, post_tgt, ky),
+                                          full_output=True)
+                if not converged(info, ier):
+                    if h > h_min * 1.05:
+                        h /= 2.0
+                        continue
+                    return None
+                x_state = xn
+                s_cur = s_tgt
+            return x_state
+
+        def make_point(st: dict, pin_x: float, brace_x: float) -> DrawPoint:
+            string_x = pin_x - pin_r
+            return DrawPoint(
+                pin_x_B=float(pin_x),
+                string_x_B=float(string_x),
+                draw_mm=float(brace_x - string_x),
+                hook_N=st["hook"],
+                Tp_N=st["tp"],
+                Ts_N=st["ts"],
+                Fx_N=st["fx"],
+                Fy_N=st["fy"],
+                axle_xy=(float(st["axle"][0]), float(st["axle"][1])),
+                phi_deg=st["phi"],
+                dp_mm=st["dp"],
+                ds_mm=st["ds"],
+                sigma_MPa=st["sigma"],
+                strain_pct=st["strain_pct"],
+                U_J=st["U"],
+                tip_deg=st["tip"],
+                u_primary=(float(st["primary"]["u"][0]), float(st["primary"]["u"][1])),
+                u_secondary=(float(st["secondary"]["u"][0]), float(st["secondary"]["u"][1])),
+                primary_tangent_xy=(float(st["primary"]["t"][0]), float(st["primary"]["t"][1])),
+                secondary_tangent_xy=(float(st["secondary"]["t"][0]), float(st["secondary"]["t"][1])),
+                limb_xy=st["limb_xy"],
+                axial_clamp_N=st["axial_clamp"],
+                strain_total_pct=st["strain_total_pct"],
+                kink_y_B=st.get("kink_y"),
             )
 
         # 1. Solve Load point + continuation to target (delta_Lp, delta_Ls, secondary_post_B)
@@ -359,6 +481,10 @@ class DrawForceSim(SimModule):
             ls_k = ls0 + ls.delta_Ls_mm * frac
             post_k = post0 + (post_tgt - post0) * frac
             x_cur = fsolve(eqs, x_cur, args=(load_pin_x, lp_k, ls_k, post_k))
+        if kink_y is not None:
+            x_cur = to_kink(x_cur, float(load_pin_x), float(pin_y), ky_sweep)
+            if x_cur is None:
+                raise RuntimeError(f"draw_force: no solution with the string bent at y {ky_sweep:.3f} at full draw")
 
         # 2. Solve brace state (pin_x=None) with continuation from Preload pose
         pre_axle = np.array(cad.preload_pose.axle_B, dtype=float)
@@ -417,6 +543,8 @@ class DrawForceSim(SimModule):
             primary_tangent_xy=(float(b_st["primary"]["t"][0]), float(b_st["primary"]["t"][1])),
             secondary_tangent_xy=(float(b_st["secondary"]["t"][0]), float(b_st["secondary"]["t"][1])),
             limb_xy=b_st["limb_xy"],
+            axial_clamp_N=b_st["axial_clamp"],
+            strain_total_pct=b_st["strain_total_pct"],
         )
 
         # 3. Sweep from full draw (load_pin_x) forward toward brace
@@ -426,8 +554,10 @@ class DrawForceSim(SimModule):
         min_step = step / 8.0
         max_iters = max(400, int(250.0 / min_step) + 50)
         x_solve = x_cur
+        solved_x: list[tuple[float, np.ndarray]] = []  # (string x, solver state) of every solved point
         for _ in range(max_iters):
-            xn, info, ier, _ = fsolve(eqs, x_solve, args=(pin_x, lp_tgt, ls_tgt, post_tgt), full_output=True)
+            xn, info, ier, _ = fsolve(eqs, x_solve, args=(pin_x, lp_tgt, ls_tgt, post_tgt, ky_sweep),
+                                      full_output=True)
             if not (ier == 1 and float(np.abs(info["fvec"]).max()) < 1e-5):
                 if step > min_step * 1.05:
                     step /= 2.0
@@ -435,34 +565,10 @@ class DrawForceSim(SimModule):
                     continue
                 break
             x_solve = xn
-            st = eval_state(x_solve, pin_x, post_tgt)
-            pp = st["primary"]
+            st = eval_state(x_solve, pin_x, post_tgt, ky_sweep)
             string_x = pin_x - pin_r
-            pts_raw.append(
-                DrawPoint(
-                    pin_x_B=float(pin_x),
-                    string_x_B=float(string_x),
-                    draw_mm=float(brace_x - string_x),
-                    hook_N=st["hook"],
-                    Tp_N=st["tp"],
-                    Ts_N=st["ts"],
-                    Fx_N=st["fx"],
-                    Fy_N=st["fy"],
-                    axle_xy=(float(st["axle"][0]), float(st["axle"][1])),
-                    phi_deg=st["phi"],
-                    dp_mm=st["dp"],
-                    ds_mm=st["ds"],
-                    sigma_MPa=st["sigma"],
-                    strain_pct=st["strain_pct"],
-                    U_J=st["U"],
-                    tip_deg=st["tip"],
-                    u_primary=(float(st["primary"]["u"][0]), float(st["primary"]["u"][1])),
-                    u_secondary=(float(st["secondary"]["u"][0]), float(st["secondary"]["u"][1])),
-                    primary_tangent_xy=(float(st["primary"]["t"][0]), float(st["primary"]["t"][1])),
-                    secondary_tangent_xy=(float(st["secondary"]["t"][0]), float(st["secondary"]["t"][1])),
-                    limb_xy=st["limb_xy"],
-                )
-            )
+            pts_raw.append(make_point(st, pin_x, brace_x))
+            solved_x.append((float(string_x), np.array(x_solve, dtype=float)))
             if float(st["primary"]["u"][0]) > -0.02 or string_x >= brace_x:
                 break
             pin_x += step
@@ -489,6 +595,96 @@ class DrawForceSim(SimModule):
         peak_sigma = float(max(r.sigma_MPa for r in pts_sorted))
         stroke = float(pts_sorted[-1].draw_mm)
         cam_rot = float(abs(pts_sorted[-1].phi_deg - brace.phi_deg))
+
+        def unwrap_to(pt: DrawPoint, ref_phi: float) -> DrawPoint:
+            d = ref_phi - pt.phi_deg
+            if abs(d) > 180.0:
+                pt.phi_deg += 360.0 * round(d / 360.0)
+            return pt
+
+        # 4. STR-09: over-travel sweep, from full draw rearward to the rear-stop string position.
+        # The carriage stops at rear_stop_x_B (rear pin). Two seat offsets exist for where the string sits
+        # relative to the rear pin (TRIG-13, open): carriage.hx (carriage_statics, handoff C(-2.8, 19.5)) and
+        # latch_contact's seat (snapshot step_string_B - step_pin_lower_B). The sweep goes to the more
+        # rearward of the two so that the rear stop is covered under either. Results at full draw and
+        # forward (points, peak, stored energy, stroke, checks) do not depend on this block.
+        #
+        # Rework (audit STR-09.1): past full draw the string is on the carriage hooks, which are in the
+        # hook plates (plates_sliders.plate_y_band), not on the CAD Load kink. The engine run (kink_y None)
+        # therefore solves the over-travel with the string bent at the OUTER face of the band: the string
+        # leaves a flat-backed plate at its outer edge, and it is the worse end of the bracket (SUP
+        # 2026-12-01 03:45: worse end until CAD-11 reads the bearing edge). Same string lengths. The first
+        # over-travel entry is then the hook-held state AT full-draw string x, which is not points[-1].
+        # With an explicit kink_y the over-travel continues the sweep on that same holder.
+        cg = design.carriage
+        lat = cad.latch
+        seat_dx = float(lat.step_string_B[0] - lat.step_pin_lower_B[0])
+        ov_end = float(min(cg.rear_stop_x_B + cg.hx, cg.rear_stop_x_B + seat_dx))
+        band = design.plates_sliders.plate_y_band
+        ky_ov = float(max(abs(band[0]), abs(band[1]))) if kink_y is None else ky_sweep
+        full_string_x = float(load_pin_x) - pin_r
+        ov_pts: list[DrawPoint] = []
+        ov_note = ""
+        x_o = solved_x[0][1] if solved_x and abs(solved_x[0][0] - full_string_x) < 1e-9 else None
+        ref_phi = pts_sorted[-1].phi_deg
+        if x_o is None:
+            ov_note = "full draw did not converge; no over-travel solved"
+        elif ov_end >= full_string_x - 1e-9:
+            ov_note = (f"no over-travel: rear stop {cg.rear_stop_x_B:.3f} + seat puts the string at {ov_end:.3f}, "
+                       f"not behind full draw {full_string_x:.3f}")
+            x_o = None
+        elif ky_ov != ky_sweep:
+            x_o = to_kink(x_o, float(load_pin_x), ky_sweep, ky_ov)
+            if x_o is None:
+                ov_note = f"no solution with the string bent at y {ky_ov:.3f} at full draw; no over-travel solved"
+            else:
+                st = eval_state(x_o, float(load_pin_x), post_tgt, ky_ov)
+                pt = unwrap_to(make_point(st, float(load_pin_x), brace_x), ref_phi)
+                ref_phi = pt.phi_deg
+                ov_pts.append(pt)
+        if x_o is not None:
+            s_cur = full_string_x
+            h = float(sv.draw_step_mm)
+            h_min = h / 8.0
+            while s_cur > ov_end + 1e-9:
+                s_tgt = max(ov_end, s_cur - h)
+                xn, info, ier, _ = fsolve(eqs, x_o, args=(s_tgt + pin_r, lp_tgt, ls_tgt, post_tgt, ky_ov),
+                                          full_output=True)
+                if not converged(info, ier):
+                    if h > h_min * 1.05:
+                        h /= 2.0
+                        continue
+                    ov_note = f"over-travel stopped: no converged solution past string x {s_cur:.3f}"
+                    break
+                x_o = xn
+                st = eval_state(x_o, s_tgt + pin_r, post_tgt, ky_ov)
+                pt = unwrap_to(make_point(st, s_tgt + pin_r, brace_x), ref_phi)
+                ref_phi = pt.phi_deg
+                ov_pts.append(pt)
+                if ky_ov == ky_sweep:
+                    solved_x.append((float(s_tgt), np.array(x_o, dtype=float)))
+                s_cur = s_tgt
+            if not ov_note:
+                ov_note = (f"solved to string x {ov_end:.3f} = rear stop {cg.rear_stop_x_B:.3f} + "
+                           f"min(carriage.hx {cg.hx:.3f}, latch_contact seat dx {seat_dx:.3f}), "
+                           f"string bent at y {ky_ov:.3f}")
+
+        # 5. STR-09: exact probes at requested string positions, on the holder of the sweep (ky_sweep)
+        probes: list[DrawPoint | None] = []
+        same_holder = pts_sorted + (ov_pts if ky_ov == ky_sweep else [])
+        for sx in probe_string_xs or []:
+            sx = float(sx)
+            if not solved_x or sx < ov_end - 1e-9 or sx > brace_x:
+                probes.append(None)
+                continue
+            j = int(np.argmin([abs(sx - s0) for s0, _ in solved_x]))
+            xn = march(solved_x[j][1], solved_x[j][0], sx, ky_sweep)
+            if xn is None:
+                probes.append(None)
+                continue
+            st = eval_state(xn, sx + pin_r, post_tgt, ky_sweep)
+            k = int(np.argmin([abs(sx - p.string_x_B) for p in same_holder]))
+            probes.append(unwrap_to(make_point(st, sx + pin_r, brace_x), same_holder[k].phi_deg))
 
         # Downsample cam polylines for UI rendering (~150 points max)
         stride1 = max(1, len(p1) // 120)
@@ -518,6 +714,12 @@ class DrawForceSim(SimModule):
             cam_rotation_deg=cam_rot,
             cam_primary_local_xy=p1_ui,
             cam_secondary_local_xy=p2_ui,
+            overtravel_points=ov_pts,
+            overtravel_end_string_x_B=ov_end,
+            overtravel_note=ov_note,
+            kink_y_B=ky_sweep,
+            overtravel_kink_y_B=ky_ov,
+            string_length_kink_y_B=float(pin_y),
         )
 
         lim = design.limits
@@ -549,7 +751,9 @@ class DrawForceSim(SimModule):
                 unit="N",
                 margin=round(brace.Tp_N, 1),
                 status="PASS" if brace.Tp_N > 0.0 else "FAIL",
-                validation_level=ls.E_provenance,
+                # STR-06: a computed force is a simulation whatever the provenance of E; E's provenance is
+                # reported through core.calibration check_inputs and in the note (SUP 2026-12-01 06:55)
+                validation_level="simulated",
                 fix_id="#29",
                 note=f"Forces use E={ls.E_GPa} GPa ({ls.E_provenance}; hang test #33 pending).",
             ),
@@ -562,7 +766,7 @@ class DrawForceSim(SimModule):
                 unit="N",
                 margin=round(brace.Ts_N, 1),
                 status="PASS" if brace.Ts_N > 0.0 else "FAIL",
-                validation_level=ls.E_provenance,
+                validation_level="simulated",  # STR-06, as draw_brace_tension
                 fix_id="#29",
                 note="Slack rule applies to both strings; Ts = -Tp*dp/ds at brace (STR-01).",
             ),
@@ -578,7 +782,7 @@ class DrawForceSim(SimModule):
                 validation_level="simulated",
             ),
         ]
-        return out, checks
+        return out, checks, probes
 
 
 SIM = DrawForceSim()

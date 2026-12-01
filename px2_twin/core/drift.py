@@ -13,7 +13,7 @@ Three inputs:
   value, so if either side moves the difference is no longer explained.
 
 Statuses: ``match`` (within tolerance), ``drift`` (unexplained difference), ``explained``,
-``pending`` (a CAD counterpart exists but no source gives its value yet; listed, not compared),
+``pending`` (a CAD counterpart is meant but the CAD has no feature for it or no read gives it; the reason says which; listed, not compared),
 ``unread`` (a value this tool is built to read from the snapshots could not be read: the snapshot
 changed shape or a file is missing; counted like a drift, the exit code is 1),
 ``info`` (rules and limits shown beside the CAD value they refer to; never a drift).
@@ -33,12 +33,14 @@ from pathlib import Path
 from typing import Any, Callable
 
 from px2_twin.core.frames import b_to_c
-from px2_twin.core.paths import SNAPSHOTS_DIR
+from px2_twin.core.paths import EXPORTS_DIR, SNAPSHOTS_DIR
 from px2_twin.core.schema import CadSnapshot, DesignSpec
 
 ENVELOPE_FILE = "2026-11-30_trigger_zone_envelope.json"
 LATCH_FACES_FILE = "2026-11-30_latch_parts_side_faces_B.json"
 POSITIONS_FILE = "2026-11-30_CAD-00_positions.json"  # CAD-00 component transforms (saved Load pose); without it its rows are `unread`
+ASBUILT_FILE = "2026-12-01_asbuilt.json"  # CAD-02 as-built snapshot; without it its rows are `unread`
+PACK_DIR = "2026-11-30_v1"  # CAD-01 export pack in data/cad_exports/; without it its rows are `unread`
 
 # Every file in data/cad_snapshots/ this version knows about, with what it does with it.
 # A file not listed here makes the CLI stop with exit 3 (a CAD pass happened that drift has not seen).
@@ -51,6 +53,21 @@ KNOWN_SNAPSHOTS = {
     "trigger_v3_candidate.json": "not a CAD reading: TRIG design candidate (latch profiles), not as-built",
     "trigger_v3_midarm_keepout.json": "not a CAD reading: TRIG keep-out derived from the envelope",
     "trigger_v3_spec_B.json": "not a CAD reading: TRIG profile spec, not as-built",
+    ASBUILT_FILE: "read (CAD-02, as merged): y_extents (sliders, carriage plates, midarm levels), string_seat channel, lever_grip, "
+                  "materials, limb section and card, Load primary string sketch, cable posts, nut pivot, trigger blade front edge, "
+                  "PinPaths rear line (rear stop)",
+    "2026-12-01_asbuilt_2.json": "not read yet: CAD-09 second as-built read; readers come in CORE-13",
+}
+
+# Every entry of data/cad_exports/ this version knows about. An entry not listed here is a CAD export drift has not
+# seen, and the CLI stops with exit 3 exactly as for an unclassified snapshot file.
+KNOWN_EXPORTS = {
+    PACK_DIR: "read (CAD-01 pack): transforms.json + meshes (slider, carriage plate and limb extents), mass_properties.json "
+              "(material assignments, limb density)",
+    "2026-12-01_CAD-02_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-01_asbuilt.json, which is read",
+    "2026-12-01_CAD-09_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-01_asbuilt_2.json, "
+                             "which is not read yet (readers come in CORE-13)",
+    "tools": "not a CAD reading: the CAD lane's builder and extraction scripts",
 }
 
 # Documents quoted for values no snapshot carries yet (OneDrive PX2 folder, read-only).
@@ -255,13 +272,15 @@ def _read_pivots(c, put, R):
         put(key, tuple(float(v) for v in lm[key]["cad_world_xz"]), "mm", f"{E_SRC} frame.landmarks.{key} ({what})")
 
 
-@_reader("rear_stop_x", "stow_x_saved", "alpha_rear_stop", "alpha_stow")
+@_reader("rear_stop_x_doc", "stow_x_saved", "alpha_rear_stop", "alpha_stow")
 def _read_linkage(c, put, R):
     lk = c["env"]["linkage"]
     # Not a CAD read: the export tool was given this number as an input and wrote it back (kind=document).
-    put("rear_stop_x", float(lk["rear_pin_x_rear_stop_B"]), "mm",
+    # The CAD read of the rear stop is `rear_stop_x` (_read_asb_pin_paths); this quoted value is its cross-check.
+    put("rear_stop_x_doc", float(lk["rear_pin_x_rear_stop_B"]), "mm",
         f"an input of the export, echoed in {E_SRC} linkage.rear_pin_x_rear_stop_B ({DOC_TOOLING}); same number as {DOC_CHANGES} sec. 2 "
-        "(PinPaths rear line z 6, x -183.52 -> -19.18). No snapshot re-reads the PinPaths sketch", kind="document")
+        "(PinPaths rear line z 6, x -183.52 -> -19.18). A quoted value: the sketch itself is read from the CAD-02 snapshot "
+        "(reading rear_stop_x)", kind="document")
     put("stow_x_saved", float(lk["validation_vs_saved_assembly"]["cad_slider_pin_B"][0]), "mm",
         f"{E_SRC} linkage.validation_vs_saved_assembly.cad_slider_pin_B (saved Load pose)")
     put("alpha_rear_stop", float(lk["alpha_deg_rear_stop"]), "deg",
@@ -637,18 +656,325 @@ def _read_nut(c, put, R):
         f"{L_SRC} NutV2-1 side faces between the outer two: y {inner[0]} / {inner[1]}")
 
 
-def read_cad(snapshot_dir: Path | None = None) -> Readings:
+# ---- CAD-02 as-built snapshot (2026-12-01_asbuilt.json), read as merged ----
+
+A_SRC = f"data/cad_snapshots/{ASBUILT_FILE}"
+P_SRC = f"data/cad_exports/{PACK_DIR}"
+
+
+def _asb(c) -> dict:
+    if c["asb"] is None:
+        raise FileNotFoundError(f"{ASBUILT_FILE} is not in the snapshot folder")
+    return c["asb"]
+
+
+def _pair(v, what: str) -> tuple[float, float]:
+    if not isinstance(v, (list, tuple)) or len(v) != 2:
+        raise ValueError(f"{what}: expected [low, high], found {v}")
+    lo, hi = float(v[0]), float(v[1])
+    if hi <= lo:
+        raise ValueError(f"{what}: [{lo}, {hi}] is not increasing")
+    return (lo, hi)
+
+
+@_reader("asb_out_bore_outer_y", "asb_mid_bore_inner_y", "asb_slider_y", "asb_slider_y_mirror",
+         "asb_carriage_plate_band", "asb_carriage_plate_t", "asb_carriage_plate_band_mirror", "asb_midarm_levels")
+def _read_asb_y_extents(c, put, R):
+    """y_extents: slider ends, carriage plates and midarm face levels (planar faces normal to y, CAD-02)."""
+    ye = _asb(c)["y_extents"]
+    f2, r2 = _pair(ye["2x2_Oblong_Slider_front_pin_+y"]["y"], "2x2 front"), _pair(ye["2x2_Oblong_Slider_rear_pin_+y"]["y"], "2x2 rear")
+    if not _close(f2, r2, SIZE_TOL):
+        raise ValueError(f"the two +y 2x2 Oblong Sliders disagree in y: front {f2}, rear {r2}")
+    for k, v in (("2x2 front outer_end_y", ye["2x2_Oblong_Slider_front_pin_+y"]["outer_end_y"]),
+                 ("2x2 rear outer_end_y", ye["2x2_Oblong_Slider_rear_pin_+y"]["outer_end_y"])):
+        if abs(float(v) - r2[1]) > SIZE_TOL:
+            raise ValueError(f"{k} {v} is not the slider's outer face y {r2[1]}")
+    put("asb_out_bore_outer_y", r2[1], "mm",
+        f"{A_SRC} y_extents.2x2_Oblong_Slider_rear_pin_+y.outer_end_y (front-pin slider gives the same)")
+    i43 = _pair(ye["4.3x0_Oblong_Slider_rear_pin_+y"]["y"], "4.3x0")
+    if abs(float(ye["4.3x0_Oblong_Slider_rear_pin_+y"]["inner_end_y"]) - i43[0]) > SIZE_TOL:
+        raise ValueError("4.3x0 inner_end_y is not the slider's inner face y")
+    put("asb_mid_bore_inner_y", i43[0], "mm", f"{A_SRC} y_extents.4.3x0_Oblong_Slider_rear_pin_+y.inner_end_y "
+        "(the rear-pin slider in the mid plate since CAD_CHANGES sec. 4)")
+    put("asb_slider_y", (r2[0], r2[1], f2[0], f2[1], i43[0], i43[1]), "mm",
+        f"{A_SRC} y_extents: (2x2 rear-pin y0, y1, 2x2 front-pin y0, y1, 4.3x0 rear-pin y0, y1), +y side")
+    mb = ye["mirror_side_from_boxes"]
+    m3, m4, m43 = (_pair(mb[k], k) for k in ("2x2 Oblong Slider-3", "2x2 Oblong Slider-4", "4.3x0 Oblong Slider-3"))
+    put("asb_slider_y_mirror", (-m4[1], -m4[0], -m3[1], -m3[0], -m43[1], -m43[0]), "mm",
+        f"{A_SRC} y_extents.mirror_side_from_boxes (2x2 Oblong Slider-4 rear, -3 front, 4.3x0 Oblong Slider-3), mirrored about y = 0")
+    band = _pair(ye["PlateSliderV3-4"]["y"], "PlateSliderV3-4")
+    put("asb_carriage_plate_band", band, "mm", f"{A_SRC} y_extents.PlateSliderV3-4.y (both side faces of the +y carriage plate)")
+    put("asb_carriage_plate_t", round(float(ye["PlateSliderV3-4"]["thickness"]), 4), "mm", f"{A_SRC} y_extents.PlateSliderV3-4.thickness")
+    mband = _pair(ye["PlateSliderV3_M-2"]["y"], "PlateSliderV3_M-2")
+    put("asb_carriage_plate_band_mirror", (-mband[1], -mband[0]), "mm", f"{A_SRC} y_extents.PlateSliderV3_M-2.y, mirrored about y = 0")
+    put("asb_midarm_levels", (tuple(float(v) for v in ye["PlateMidarmV2-2"]["y_levels"]),
+                              tuple(float(v) for v in ye["PlateMidarmV2_M-1"]["y_levels"])), "mm",
+        f"{A_SRC} y_extents.PlateMidarmV2-2 / PlateMidarmV2_M-1 .y_levels")
+
+
+@_reader("string_seat_axis", "string_seat_handoff_C")
+def _read_asb_string_seat(c, put, R):
+    ss = _asb(c)["string_seat"]
+    ch = ss["seat_channel_C"]
+    a, b = tuple(float(v) for v in ch["axis_from"]), tuple(float(v) for v in ch["axis_to"])
+    if len(a) != 2 or len(b) != 2 or math.dist(a, b) < LEN_TOL:
+        raise ValueError(f"string seat channel axis {a} -> {b} is not a segment")
+    put("string_seat_axis", (a, b), "mm",
+        f"{A_SRC} string_seat.seat_channel_C axis_from / axis_to (centres of the two R1.5 quarter arcs of the PlateSliderV3-4 hook, "
+        f"channel width {ch.get('width_mm')}): a seated string centre lies on this axis, carriage frame C")
+    put("string_seat_handoff_C", tuple(float(v) for v in ss["handoff_value_C"]), "mm", f"{A_SRC} string_seat.handoff_value_C")
+
+
+@_reader("grip_armspacer_R", "grip_armspacer_range", "asb_lever_reach")
+def _read_asb_grip(c, put, R):
+    g = _asb(c)["lever_grip"]
+    put("grip_armspacer_R", round(float(g["radius_from_lever_pivot_mm"]), 4), "mm",
+        f"{A_SRC} lever_grip.radius_from_lever_pivot_mm (ArmSpacer-1 side-profile centroid at stow). The point is CAD geometry; "
+        "that the hand acts there is an assumption (CAD-02: no grip feature exists in the CAD)", note="assumed grip point")
+    put("grip_armspacer_range", _pair(g["armspacer_radius_range_mm"], "armspacer range"), "mm",
+        f"{A_SRC} lever_grip.armspacer_radius_range_mm (nearest and farthest ArmSpacer-1 point from the lever pivot)")
+    put("asb_lever_reach", round(float(g["plate_arm_farthest_point_mm"]), 3), "mm", f"{A_SRC} lever_grip.plate_arm_farthest_point_mm")
+
+
+@_reader("nut_material", "sear_material")
+def _read_asb_materials(c, put, R):
+    m = _asb(c)["materials"]["assigned"]
+    for key, part in (("nut_material", "NutV2"), ("sear_material", "Sear")):
+        rec = m[part]
+        put(key, str(rec["material"]), "", f"{A_SRC} materials.assigned.{part} ({rec.get('database')}, {rec.get('file')} "
+            f"config {rec.get('configuration')}): the material the CAD assigns, reported as assigned")
+
+
+@_reader("limb_width", "limb_thickness", "limb_E", "limb_density", "asb_limb_material")
+def _read_asb_limb(c, put, R):
+    lb = _asb(c)["limb"]
+    put("limb_width", float(lb["width_mm"]["value"]), "mm", f"{A_SRC} limb.width_mm ({lb['width_mm']['source']})",
+        note="the CAD limb is the 25 mm strip; the target build (HANDOFF 3.1) uses 20 mm ripped strips")
+    put("limb_thickness", float(lb["thickness_mm"]["value"]), "mm", f"{A_SRC} limb.thickness_mm ({lb['thickness_mm']['source']})")
+    card = lb["material_card"]
+    put("limb_E", float(card["EX_GPa"]), "GPa", f"{A_SRC} limb.material_card.EX_GPa ('{lb.get('material')}')",
+        note="a typical-value card typed into the CAD material: assumed, not a measurement of the strip")
+    put("limb_density", round(float(card["DENS_kg_m3"]) / 1000.0, 4), "g/cm3", f"{A_SRC} limb.material_card.DENS_kg_m3 / 1000")
+    put("asb_limb_material", str(_asb(c)["materials"]["assigned"]["25mm Limb"]["material"]), "",
+        f"{A_SRC} materials.assigned['25mm Limb'].material")
+
+
+STRING_ORDER = "(straight, kink arc, span, cam wrap spline)"
+
+
+@_reader("cad_string_parts", "cad_string_half", "cad_string_kink_centre", "cad_string_z", "cad_string_cam_point")
+def _read_asb_strings(c, put, R):
+    """Load primary string, +y half, in the handoff convention: straight + kink arc + span + cam wrap spline (CAD-02 sketch read).
+
+    The four segments are found by their role in path_per_half and checked against the sketch segment list and the stated sum.
+    """
+    p = _asb(c)["strings"]["Load"]["primary"]
+    path = p["path_per_half"]
+    by = {}
+    for seg in path:
+        name = seg["part"]
+        for role, start in (("straight", "straight from the centreline"), ("arc", "kink arc"), ("span", "span to the cam"),
+                            ("wrap", "wrap on the cam")):
+            if name.startswith(start):
+                by[role] = seg
+    miss = [r for r in ("straight", "arc", "span", "wrap") if r not in by]
+    if miss:
+        raise ValueError(f"strings.Load.primary.path_per_half: no segment for {miss}")
+    parts = tuple(round(float(by[r]["length"]), 4) for r in ("straight", "arc", "span", "wrap"))
+    sk = p["sketch"]["Sketch2"]
+    solid_lines = [round(float(l["length"]), 4) for l in sk["lines"] if not l["construction"]]
+    solid_arcs = [a for a in sk["arcs"] if not a["construction"]]
+    solid_splines = [round(float(s["length"]), 4) for s in sk["spline_lengths"] if not s["construction"]]
+    if parts[0] not in solid_lines or parts[2] not in solid_lines or parts[3] not in solid_splines \
+            or round(float(solid_arcs[0]["length"]), 4) != parts[1]:
+        raise ValueError(f"path_per_half {parts} is not made of Sketch2 segments (lines {solid_lines}, splines {solid_splines})")
+    half = round(sum(parts), 4)
+    stated = float(p["length_mm"]["handoff_convention_per_half"]["value"])
+    if abs(half - stated) > 0.005:
+        raise ValueError(f"segments sum to {half}, the snapshot states {stated}")
+    put("cad_string_parts", parts, "mm", f"{A_SRC} strings.Load.primary.path_per_half {STRING_ORDER}, LoadPrimaryString Sketch2")
+    put("cad_string_half", half, "mm", f"{A_SRC} strings.Load.primary: sum of {STRING_ORDER} (stated {stated})")
+    arc = by["arc"]
+    put("cad_string_kink_centre", (round(float(arc["c_B"][0]), 4), round(float(arc["c_B"][1]), 4)), "mm",
+        f"{A_SRC} strings.Load.primary.path_per_half kink arc c_B (x_B, y_B), R {arc['r']}")
+    put("cad_string_z", round(float(arc["c_B"][2]), 4), "mm", f"{A_SRC} strings.Load.primary kink arc c_B z (centreline z)")
+    put("cad_string_cam_point", (round(float(by["span"]["to_B"][0]), 4), round(float(by["span"]["to_B"][1]), 4)), "mm",
+        f"{A_SRC} strings.Load.primary.path_per_half span to_B (where the span meets the cam), (x_B, y_B)")
+
+
+@_reader("asb_post_pos", "asb_post_neg", "asb_post_loop")
+def _read_asb_posts(c, put, R):
+    sec = _asb(c)["strings"]["anchors"]["secondary"]
+    cp = sec["cable_posts"]
+    for key, nm in (("asb_post_pos", "CableKnob-1"), ("asb_post_neg", "CableKnob-2")):
+        put(key, tuple(round(float(v), 4) for v in cp[nm]["axis_B_xy"]), "mm",
+            f"{A_SRC} strings.anchors.secondary.cable_posts.{nm}.axis_B_xy (axis of its R 7.5 cylinders)")
+    put("asb_post_loop", tuple(round(float(v), 4) for v in sec["post_loop"]["c_B"][:2]), "mm",
+        f"{A_SRC} strings.anchors.secondary.post_loop.c_B (x_B, y_B): centre of the cable loop arc, LoadSecondaryString Sketch3")
+
+
+@_reader("asb_nut_pivot")
+def _read_asb_nut_pivot(c, put, R):
+    npv = _asb(c)["nut_pivot"]
+    put("asb_nut_pivot", tuple(round(float(v), 4) for v in npv["value_B"]), "mm", f"{A_SRC} nut_pivot.value_B ({npv['source']})")
+
+
+PIN_PATHS_MASTER = "PinPaths-SliderBody_SlotMaster"
+
+
+def _rear_path_line(sketch: dict, pin, what: str) -> tuple[float, float, float]:
+    """(rear end x, front end x, z) of the sketch line that carries the rear pin of the saved pose.
+
+    Found by where it is: the one line parallel to x, at the pin's z, whose x range holds the pin. Its ends are then
+    reported whatever they are.
+    """
+    hits = []
+    for ln in sketch["lines"]:
+        p0, p1 = [float(v) for v in ln["p0_B"]], [float(v) for v in ln["p1_B"]]
+        if abs(p0[2] - p1[2]) > SIZE_TOL or abs(p0[2] - pin[1]) > LEN_TOL:
+            continue
+        lo, hi = min(p0[0], p1[0]), max(p0[0], p1[0])
+        if lo - LEN_TOL <= pin[0] <= hi + LEN_TOL:
+            hits.append((round(lo, 4), round(hi, 4), round(p0[2], 4) + 0.0))
+    if len(hits) != 1:
+        raise ValueError(f"{what}: expected one line parallel to x holding the rear pin {tuple(pin)}, found {len(hits)}")
+    return hits[0]
+
+
+@_reader("rear_stop_x", "asb_rear_path_z", "asb_rear_stop_x_slot", "asb_rear_stop_x_local")
+def _read_asb_pin_paths(c, put, R):
+    """Rear stop = rear end of the rear-pin path line of the PinPaths sketch (CAD-02 as_drawn: ISketch.GetLines2 mapped to B).
+
+    Audit CORE-09.1 finding 1: until this reader the rear stop was compared with a quoted value only.
+    """
+    pp = _asb(c)["pin_paths"]
+    pin = _rear_pin_saved(c)
+    sk = pp["as_drawn"]["sketches"]
+    where = f"{A_SRC} pin_paths.as_drawn.sketches['{PIN_PATHS_MASTER}'].lines"
+    x_rear, _x_front, z = _rear_path_line(sk[PIN_PATHS_MASTER], pin, PIN_PATHS_MASTER)
+    put("rear_stop_x", x_rear, "mm",
+        f"{where}: rear end of the line that holds the rear pin of the saved pose {tuple(pin)} (sketch of SliderBody_OutPlateV2-1 read "
+        "with ISketch.GetLines2, mapped to B; mate RearPin_TravelLimit counts its 0 from this end)")
+    put("asb_rear_path_z", z, "mm", f"{where}: z of the line that holds the rear pin of the saved pose")
+    put("asb_rear_stop_x_slot", round(float(pp["rear"]["x_from"]), 4), "mm",
+        f"{A_SRC} pin_paths.rear.x_from ({pp['rear']['source']}; {pp.get('provenance')})")
+    put("asb_rear_stop_x_local", _rear_path_line(sk["PinPathsLocal"], pin, "PinPathsLocal")[0], "mm",
+        f"{A_SRC} pin_paths.as_drawn.sketches['PinPathsLocal'].lines: rear end of the line that holds the rear pin of the saved pose")
+
+
+@_reader("trigger_blade_R_range")
+def _read_asb_trigger_blade(c, put, R):
+    fe = _asb(c)["trigger_finger"]["front_edge"]
+    put("trigger_blade_R_range", _pair(fe["radius_from_pivot_range_mm"], "front edge radius range"), "mm",
+        f"{A_SRC} trigger_finger.front_edge.radius_from_pivot_range_mm (the blade's +x edge, arc {fe['source']}, face y 0)")
+
+
+# ---- CAD-01 export pack (data/cad_exports/2026-11-30_v1): transforms + meshes + mass properties ----
+
+_STL_DT = None
+
+
+def _stl_vertices(path: Path):
+    import numpy as np  # local: only this reader needs numpy
+    global _STL_DT
+    if _STL_DT is None:
+        _STL_DT = np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
+    b = path.read_bytes()
+    n = int.from_bytes(b[80:84], "little")
+    if len(b) != 84 + 50 * n:
+        raise ValueError(f"{path.name} is not a binary STL of {n} triangles")
+    return np.frombuffer(b, dtype=_STL_DT, count=n, offset=84)["v"].reshape(-1, 3).astype(float)
+
+
+def _pack(c) -> dict:
+    if c["pack"] is None:
+        raise FileNotFoundError(f"data/cad_exports/{PACK_DIR} is not there")
+    return c["pack"]
+
+
+def _pack_comp(c, name: str) -> dict:
+    comp = _pack(c)["transforms"]["components"].get(name)
+    if comp is None:
+        raise KeyError(f"{name} not in {PACK_DIR}/transforms.json")
+    if comp["Load"].get("suppressed"):
+        raise ValueError(f"{name} is suppressed in Load")
+    return comp
+
+
+def _pack_mesh_B(c, name: str):
+    """Mesh vertices of a pack component in B (Load pose): p_B = p_part @ R + T (pack README)."""
+    import numpy as np
+    comp = _pack_comp(c, name)
+    v = _stl_vertices(c["pack"]["dir"] / comp["mesh"])
+    R_ = np.array(comp["Load"]["R_rowvec"], dtype=float).reshape(3, 3)
+    return v, R_, v @ R_ + np.array(comp["Load"]["T_mm"], dtype=float)
+
+
+def _y_range(c, name: str) -> tuple[float, float]:
+    _v, _R, B = _pack_mesh_B(c, name)
+    return (round(float(B[:, 1].min()), 4), round(float(B[:, 1].max()), 4))
+
+
+@_reader("pack_slider_y", "pack_carriage_plate_band", "pack_carriage_plate_band_mirror")
+def _read_pack_y(c, put, R):
+    src = f"{P_SRC} transforms.json Load pose applied to the component's mesh (meshes/*.stl), y_B extremes"
+    r2, f2, i43 = (_y_range(c, f"A. Slider-1/{n}") for n in ("2x2 Oblong Slider-2", "2x2 Oblong Slider-1", "4.3x0 Oblong Slider-2"))
+    put("pack_slider_y", (*r2, *f2, *i43), "mm", f"{src}: 2x2 Oblong Slider-2 (rear pin, +y), -1 (front pin, +y), 4.3x0 Oblong Slider-2")
+    put("pack_carriage_plate_band", _y_range(c, "A. Slider-1/PlateSliderV3-4"), "mm", f"{src}: PlateSliderV3-4")
+    m = _y_range(c, "A. Slider-1/PlateSliderV3_M-2")
+    put("pack_carriage_plate_band_mirror", (-m[1], -m[0]), "mm", f"{src}: PlateSliderV3_M-2, mirrored about y = 0")
+
+
+@_reader("pack_slider_across_flats", "pack_limb_width")
+def _read_pack_sections(c, put, R):
+    """Across flats of the rear-pin 4.3x0 slider and width of the limb, from the part-frame mesh.
+
+    The slider's across flats is its smaller in-plane extent (the part axes not mapped onto B y); flat faces are exact in
+    a tessellation, the round ends are not, so the flat length itself is not read here. The limb width is the part's
+    extent along the part axis that maps onto B z (the sweep profile's 25 mm side lies along z in the riser).
+    """
+    import numpy as np
+    v, R_, _B = _pack_mesh_B(c, "A. Slider-1/4.3x0 Oblong Slider-2")
+    ext = v.max(0) - v.min(0)
+    ax_y = int(np.argmax(np.abs(R_[:, 1])))
+    inplane = sorted(float(ext[i]) for i in range(3) if i != ax_y)
+    put("pack_slider_across_flats", round(inplane[0], 4), "mm",
+        f"{P_SRC} meshes/{Path(_pack_comp(c, 'A. Slider-1/4.3x0 Oblong Slider-2')['mesh']).name}: smaller part-frame extent "
+        f"normal to the slider axis (in-plane extents {[round(x, 4) for x in inplane]})")
+    v, R_, _B = _pack_mesh_B(c, "A. Riser-1/25mm Limb-1")
+    ax_z = int(np.argmax(np.abs(R_[:, 2])))
+    ext = v.max(0) - v.min(0)
+    put("pack_limb_width", round(float(ext[ax_z]), 4), "mm",
+        f"{P_SRC} meshes/{Path(_pack_comp(c, 'A. Riser-1/25mm Limb-1')['mesh']).name}: part-frame extent along the axis mapped onto B z")
+
+
+@_reader("pack_nut_material", "pack_sear_material", "pack_limb_material", "pack_limb_density")
+def _read_pack_materials(c, put, R):
+    comps = _pack(c)["mass"]["components"]
+    for key, name in (("pack_nut_material", "A. Slider-1/NutV2-1"), ("pack_sear_material", "A. Slider-1/Sear-1"),
+                      ("pack_limb_material", "A. Riser-1/25mm Limb-1")):
+        put(key, str(comps[name]["material"]), "", f"{P_SRC} mass_properties.json components['{name}'].material")
+    put("pack_limb_density", round(float(comps["A. Riser-1/25mm Limb-1"]["density_g_cm3"]), 4), "g/cm3",
+        f"{P_SRC} mass_properties.json components['A. Riser-1/25mm Limb-1'].density_g_cm3")
+
+
+def read_cad(snapshot_dir: Path | None = None, exports_dir: Path | None = None) -> Readings:
     """Read every CAD value the drift check uses. Snapshot values first, then quoted values.
 
     Raises only if the envelope or latch-faces file is missing or a file is not JSON (the CLI reports
     that as exit 2). Anything a reader cannot find inside the files ends in `Readings.failed`.
     """
     sdir = Path(snapshot_dir) if snapshot_dir else SNAPSHOTS_DIR
-    pos_path = sdir / POSITIONS_FILE
+    pdir = (Path(exports_dir) if exports_dir else EXPORTS_DIR) / PACK_DIR
+    pos_path, asb_path = sdir / POSITIONS_FILE, sdir / ASBUILT_FILE
     ctx = {
         "env": json.loads((sdir / ENVELOPE_FILE).read_text(encoding="utf-8")),
         "lf": json.loads((sdir / LATCH_FACES_FILE).read_text(encoding="utf-8")),
         "pos": json.loads(pos_path.read_text(encoding="utf-8")) if pos_path.exists() else None,
+        "asb": json.loads(asb_path.read_text(encoding="utf-8")) if asb_path.exists() else None,
+        "pack": ({"dir": pdir, "transforms": json.loads((pdir / "transforms.json").read_text(encoding="utf-8")),
+                  "mass": json.loads((pdir / "mass_properties.json").read_text(encoding="utf-8"))}
+                 if (pdir / "transforms.json").exists() and (pdir / "mass_properties.json").exists() else None),
     }
     R = Readings()
 
@@ -682,10 +1008,12 @@ def read_cad(snapshot_dir: Path | None = None) -> Readings:
     doc("slot_wall_clearance", 0.05, "mm", f"{DOC_CHANGES} sec. 2 (outer wall at sqrt(r^2+1.5^2) + 2.05 + 0.05, straights 2.1 = 2.05 + 0.05)")
     doc("front_curve_arc_doc", 104.0, "deg", f"{DOC_CHANGES} sec. 2 (PinPaths: arc R17 about c0, clockwise over 104 deg, ending at (1.285, -4.113))", tol=0.05)
     doc("groove_floor_z", 22.5, "mm", f"{DOC_CHANGES} sec. 10 (NutV2 groove floor at z_B 22.5, latched)")
-    doc("limb_width", 25.0, "mm", f"{DOC_TRANSLATION} (25mm Limb-1..4, stadium 25x5); 2026-11-29_baseline.json limb.base_width_mm", note="limb parts not changed in the CAD change log")
-    doc("limb_thickness", 5.0, "mm", f"{DOC_TRANSLATION} (25mm Limb, stadium 25x5)")
-    doc("limb_E", 40.0, "GPa", f"{DOC_TRANSLATION} (material 'GFRP UD glass-epoxy (bow limb)' EX 40 GPa, PX2 Materials.sldmat)", note="a material card, not a measurement")
-    doc("primary_delta", 0.0, "mm", f"{DOC_TRANSLATION} (LoadPrimaryString^PX2 half-length 166.50 = the twin's zero; the CAD change log does not change the strings)")
+    doc("limb_width_doc", 25.0, "mm", f"{DOC_TRANSLATION} (25mm Limb-1..4, stadium 25x5); 2026-11-29_baseline.json limb.base_width_mm", note="limb parts not changed in the CAD change log")
+    doc("limb_thickness_doc", 5.0, "mm", f"{DOC_TRANSLATION} (25mm Limb, stadium 25x5)")
+    doc("limb_E_doc", 40.0, "GPa", f"{DOC_TRANSLATION} (material 'GFRP UD glass-epoxy (bow limb)' EX 40 GPa, PX2 Materials.sldmat)", note="a material card, not a measurement")
+    doc("primary_delta", 0.0, "mm", f"{DOC_TRANSLATION} (LoadPrimaryString^PX2 half-length 166.50 = the twin's zero, i.e. the twin's delta is "
+        "counted from the 2026-11-29 sketch). The CAD sketch itself has changed since (CAD-02: 164.81 per half); that is compared in the "
+        "derived:string_primary_* rows, not here")
     doc("secondary_delta", 0.0, "mm", f"{DOC_TRANSLATION} (LoadSecondaryString^PX2 165.02 = the twin's zero)")
     return R
 
@@ -737,6 +1065,14 @@ def _first(k, i):
     return lambda R: R[k].value[i] if k in R else None
 
 
+def _alloy(name: str) -> str:
+    """Material name without the SolidWorks database suffix: '6061-T6 (SS)' -> '6061-T6'. Nothing else is normalised."""
+    n = str(name).strip()
+    if n.endswith(")") and " (" in n:
+        n = n[: n.rindex(" (")]
+    return n
+
+
 def _legacy_nut_thickness(_v_, d: DesignSpec):
     if d.latch.nut_thickness_mm is not None:
         return d.latch.nut_thickness_mm
@@ -746,11 +1082,13 @@ def _legacy_nut_thickness(_v_, d: DesignSpec):
 
 FIELD_MAP: dict[str, Cad | NotCad] = {
     # ---- limbs and strings ----
-    "limbs_strings.limb_width_mm": Cad(["limb_width"], _v("limb_width")),
-    "limbs_strings.limb_thickness_mm": Cad(["limb_thickness"], _v("limb_thickness")),
+    "limbs_strings.limb_width_mm": Cad(["limb_width"], _v("limb_width"), tol=SIZE_TOL,
+                                       note="CAD: the sweep profile of 25mm Limb (the 25 mm strip). The target build is 20 mm ripped strips"),
+    "limbs_strings.limb_thickness_mm": Cad(["limb_thickness"], _v("limb_thickness"), tol=SIZE_TOL),
     "limbs_strings.limbs_per_cam": Cad(["limbs_pos"], _v("limbs_pos"), tol=0, unit="",
                                        note="counted on the +y side; the -y side is the row derived:limbs_per_cam_neg"),
-    "limbs_strings.E_GPa": Cad(["limb_E"], _v("limb_E"), tol=0.0, unit="GPa"),
+    "limbs_strings.E_GPa": Cad(["limb_E"], _v("limb_E"), tol=0.0, unit="GPa",
+                               note="CAD side is the material card typed into the CAD (assumed, not measured)"),
     "limbs_strings.E_provenance": NotCad("model", "provenance label of E, not a geometric value"),
     "limbs_strings.section_mode": NotCad("model", "choice of section formula; the CAD limb is a 25x5 stadium (TRANSLATION_SHEET)"),
     "limbs_strings.delta_Lp_mm": Cad(["primary_delta"], _v("primary_delta")),
@@ -769,25 +1107,29 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
     "carriage.has_closer_rod": Cad(["closer_rod_present"], _v("closer_rod_present"), tol=0, unit=""),
     "carriage.closer_rod_C": Cad(["closer_rod_C"], _v("closer_rod_C")),
     "carriage.rear_stop_x_B": Cad(["rear_stop_x"], _v("rear_stop_x"),
-                                  note="compared with a quoted value only; the CAD read that bounds it is derived:rear_stop_within_rear_slot"),
+                                  note="read from the PinPaths sketch line (CAD-02 snapshot); the quoted -183.52 is cad_crosscheck:doc:rear_stop_x "
+                                       "and the slot that bounds it is derived:rear_stop_within_rear_slot"),
     # ---- plates and sliders ----
     "plates_sliders.t_mid_mm": Cad(["mid_outer_y", "mid_inner_y"], lambda R: R["mid_outer_y"].value - R["mid_inner_y"].value, tol=SIZE_TOL,
                                    note="4 mm only for x >= -189.5 (Cut-MidRearRelief); the slot zone is inside it"),
     "plates_sliders.t_out_mm": Cad(["out_outer_y", "out_inner_y"], lambda R: R["out_outer_y"].value - R["out_inner_y"].value, tol=SIZE_TOL),
     "plates_sliders.mid_outer_y_mm": Cad(["mid_outer_y"], _v("mid_outer_y")),
     "plates_sliders.out_inner_y_mm": Cad(["out_inner_y"], _v("out_inner_y")),
-    "plates_sliders.out_bore_outer_y_mm": NotCad("pending", "2x2 Oblong Slider outer end; pre-change value 14.5 (TRANSLATION_SHEET), the sliders were changed in CAD_CHANGES sec. 4 and no source gives the new y extent. CAD-02."),
-    "plates_sliders.mid_bore_inner_y_mm": NotCad("pending", "inner end of the rear-pin MidPlate slider; CAD_CHANGES sec. 4 replaced it by a 4.3x0 Oblong Slider (0.3 stand-off) whose y extent no source gives. CAD-02."),
-    "plates_sliders.plate_y_band": Cad(["carriage_plate_t"], lambda R: R["carriage_plate_t"].value,
-                                       twin=lambda v, d: round(v[1] - v[0], 6),
-                                       note="compared: band width = PlateSliderV3 thickness (quoted). Its position is in two derived rows: "
-                                            "plate_y_band_in_liner_gap and carriage_plate_top_y"),
+    "plates_sliders.out_bore_outer_y_mm": Cad(["asb_out_bore_outer_y"], _v("asb_out_bore_outer_y"),
+                                              note="outer end of the +y 2x2 Oblong Sliders (rear and front pin); the CAD-01 pack mesh is a cross-check row"),
+    "plates_sliders.mid_bore_inner_y_mm": Cad(["asb_mid_bore_inner_y"], _v("asb_mid_bore_inner_y"),
+                                              note="inner end of the rear-pin 4.3x0 Oblong Slider in the mid plate (CAD_CHANGES sec. 4). "
+                                                   "slider_beam takes min(this, mid plate inner face 3.5), so 3.2 and 4.5 give different loads"),
+    "plates_sliders.plate_y_band": Cad(["asb_carriage_plate_band"], _v("asb_carriage_plate_band"),
+                                       note="both faces of PlateSliderV3-4. The width against the quoted 1.9 is now the derived row "
+                                            "carriage_plate_t_quoted; the derived rows plate_y_band_in_liner_gap and carriage_plate_top_y stay"),
     "plates_sliders.t_midarm_mm": Cad(["midarm_pos_band"], lambda R: R["midarm_pos_band"].value[1] - R["midarm_pos_band"].value[0], tol=SIZE_TOL,
                                       note="midarm plate thickness where it carries the rear pin"),
     "plates_sliders.midarm_gap_half_mm": Cad(["midarm_pos_band"], lambda R: R["midarm_pos_band"].value[0],
                                              note="+y plate inner face; the -y plate is a separate derived row"),
     "plates_sliders.slider_flat_mm": Cad(["slider_flat"], _v("slider_flat")),
-    "plates_sliders.slider_across_flats_mm": Cad(["slider_across_flats"], _v("slider_across_flats")),
+    "plates_sliders.slider_across_flats_mm": Cad(["pack_slider_across_flats"], _v("pack_slider_across_flats"), tol=SIZE_TOL,
+                                                 note="read on the CAD-01 mesh of the rear-pin 4.3x0 slider; the quoted 4.1 is a cross-check row"),
     "plates_sliders.slider_bore_mm": Cad(["slider_bore"], _v("slider_bore")),
     "plates_sliders.slot_width_mm": Cad(["slot_width"], _v("slot_width"), tol=SIZE_TOL,
                                         note="rear slot of the +y mid plate; front slot and the other three plates are separate rows"),
@@ -805,9 +1147,10 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
     "lever.pivot_B": Cad(["lever_pivot"], _v("lever_pivot")),
     "lever.crank_radius_mm": Cad(["crank_R"], _v("crank_R")),
     "lever.midarm_length_mm": Cad(["midarm_L"], _v("midarm_L")),
-    "lever.grip_radius_mm": NotCad("pending", "where the hand acts on the lever. No CAD source defines a grip point: the 2026-11-29 value 228.96 is "
-                                   "the point B(-1.24, -5.86) (TRANSLATION_SHEET), which the CAD lever no longer reaches. Shown beside the lever's "
-                                   "farthest point, an upper bound only (derived:grip_radius_within_lever_reach). CAD-02.", cad_ref="lever_reach"),
+    "lever.grip_radius_mm": NotCad("pending", "where the hand acts on the lever. The CAD has no grip feature (CAD-02). Shown beside the radius of "
+                                   "the ArmSpacer-1 centroid, 216.77, which CAD-02 proposes and labels an assumption; two bounds are compared: "
+                                   "derived:grip_radius_within_lever_reach (lever's farthest point) and derived:grip_radius_on_armspacer "
+                                   "(ArmSpacer-1 nearest..farthest point from the pivot, 203.21..227.46)", cad_ref="grip_armspacer_R"),
     "lever.usable_angle_deg": NotCad("rule", "lever angle limit used by carriage_statics (handle clearance); a limit, not a CAD dimension", cad_ref="alpha_full_draw"),
     "lever.max_cad_angle_deg": NotCad("rule", "Gabriel's 135 deg maximum (CAD_CHANGES sec. 6); a limit, not a CAD dimension", cad_ref="alpha_rear_stop"),
     # ---- stow ----
@@ -825,14 +1168,21 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
     "latch.mu": NotCad("assumed", "latch friction coefficient"),
     "latch.travel_max_mm": NotCad("solver", "simulated travel window"),
     "latch.rear_curve_enabled": NotCad("model", "switch for the old rear-curve closing (STEP 2)"),
-    "latch.nut_th_min_deg": NotCad("pending", "nut closing stop; 'assumed in STEP 2' (HANDOFF sec. 2); the CAD stop face is not read by any snapshot yet. CAD-02."),
-    "latch.nut_th_max_deg": NotCad("pending", "nut open stop; no snapshot reads the CAD stop yet. CAD-02."),
+    "latch.nut_th_min_deg": NotCad("pending", "not in the CAD: no stop feature. CAD-02 (2026-12-01_asbuilt.json nut_stop_angles): NutV2 has one "
+                                   "concentric and one lateral mate and nothing limits its rotation; an empty d3.0 hole in SliderBody_MidPlate2 at "
+                                   "B(-184.7863, 19.8156), 3.97 mm from the nut pivot, may be a former stop-pin position. The twin's -15 deg is assumed (HANDOFF sec. 2)"),
+    "latch.nut_th_max_deg": NotCad("pending", "not in the CAD: no stop feature (CAD-02 nut_stop_angles, see nut_th_min_deg). The twin's 46 deg is assumed"),
     "latch.closer_offset_B": NotCad("model", "tolerance-study offset of the closer rod, zero = nominal"),
-    "latch.trigger_finger_radius_mm": NotCad("pending", "finger pad radius from the trigger pivot; trigger parts are being redesigned (TRIG lane), not read from the CAD. CAD-02 / CAD-05."),
+    "latch.trigger_finger_radius_mm": NotCad("pending", "partial: no CAD feature marks the finger pad (CAD-02 trigger_finger, status partial). The "
+                                             "snapshot gives the blade's front edge (R 26.0 arc, face y 0), 12.54..45.92 mm from the trigger pivot; "
+                                             "where the finger sits on it is TRIG's assumption. Bound row: derived:trigger_finger_on_blade. "
+                                             "Trigger v3.1 (CAD-05) replaces the part", cad_ref="trigger_blade_R_range"),
     "latch.trigger_spring_torque_Nmm": NotCad("assumed", "spring torque"),
     "latch.sear_spring_torque_Nmm": NotCad("assumed", "spring torque"),
     "latch.nut_material_E_MPa": NotCad("material", "7075 modulus"),
-    "latch.nut_sear_contact_radius_mm": NotCad("pending", "nut/sear contact edge radius; latch polygons come from the STEP study, not re-read. CAD-02."),
+    "latch.nut_sear_contact_radius_mm": NotCad("pending", "edge radius at the nut/sear contact (Hertz input). CAD-02 gives the contact point in the "
+                                               "saved pose (5.4653 mm from the nut pivot, gap 0.0949) and lists the edge breaks (nut R0.5 / R1.5 fillets, "
+                                               "sear 0.2 x 45 deg chamfer) without saying which edge carries the contact: no edge radius is read"),
     "latch.nut_thickness_mm": Cad(["nut_thickness"], _v("nut_thickness"), twin=_legacy_nut_thickness, tol=SIZE_TOL,
                                   note="None in a preset means the latch_contact legacy rule 2*(mid_outer - t_mid) - 0.5"),
     "latch.profile_spec_file": NotCad("model", "selects generated trigger profiles instead of the CAD snapshot polygons"),
@@ -841,12 +1191,23 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
                                             "only bounded by the CAD groove (derived:nock_tang_fits_groove)"),
     "latch.bolt_groove_floor_z_B": Cad(["groove_floor_z"], _v("groove_floor_z")),
     "latch.nut_yield_MPa": NotCad("material", "7075-T6 yield"),
-    "latch.nut_material_name": NotCad("pending", "the CAD assigns a material to NutV2; no snapshot exports part materials yet. CAD-02."),
-    "latch.sear_material_name": NotCad("pending", "the CAD assigns a material to Sear; no snapshot exports part materials yet. CAD-02."),
+    "latch.nut_material_name": Cad(["nut_material"], lambda R: _alloy(R["nut_material"].value), tol=0, unit="",
+                                   twin=lambda v, d: _alloy(v),
+                                   note="compared on the alloy name (SolidWorks database suffix such as ' (SS)' dropped). Not explained and not "
+                                        "copied into a preset: the nut holds the string; its material is set by the trigger spec (TRIG-09, "
+                                        "TRIG-10) and assigned in the CAD by CAD-05. Red until then"),
+    "latch.sear_material_name": Cad(["sear_material"], lambda R: _alloy(R["sear_material"].value), tol=0, unit="",
+                                    twin=lambda v, d: _alloy(v),
+                                    note="compared on the alloy name. Not explained and not copied into a preset: the sear holds the string; "
+                                         "its material is set by the trigger spec (TRIG-09, TRIG-10) and assigned in the CAD by CAD-05. Red until then"),
 }
 for _sec in ("limits", "solver"):
-    for _k in DesignSpec.model_fields[_sec].annotation.model_fields:
-        FIELD_MAP[f"{_sec}.{_k}"] = NotCad("rule" if _sec == "limits" else "solver", f"{_sec} setting, no CAD counterpart")
+    for _k, _f in DesignSpec.model_fields[_sec].annotation.model_fields.items():
+        # A sub-model (CORE-02 DesignTarget: value, unit, provenance, source, note) is a rule leaf per field.
+        _subs = list(_f.annotation.model_fields) if hasattr(_f.annotation, "model_fields") else [None]
+        for _s in _subs:
+            FIELD_MAP[f"{_sec}.{_k}" + (f".{_s}" if _s else "")] = NotCad(
+                "rule" if _sec == "limits" else "solver", f"{_sec} setting, no CAD counterpart")
 for _k in ("name", "description"):
     FIELD_MAP[_k] = NotCad("model", "preset metadata")
 
@@ -879,18 +1240,61 @@ class Explained:
 
 EXPLAINED: list[Explained] = [
     Explained("latch.nut_pivot_B", (-185.99, 17.0), (-185.9867, 16.0),
-              "Known 1 mm nut pivot discrepancy: the latch simulator pivots the nut at N(0,0) = B z 17.0 (Nut_Slider_study.step), "
-              "the CAD NutV2 bore is at z 16.0. Not to be fixed by picking one (CORE lane brief).", "CAD-02"),
+              "Known 1 mm nut pivot discrepancy. CAD-02 (data/cad_snapshots/2026-12-01_asbuilt.json nut_pivot): the NutV2-1 d3.0 bore, "
+              "the M3x35-23-1 screw and the d3.0 holes of the body plates are coaxial at B(-185.9867, 16.0); the latch config "
+              "(latch_config_new_carriage_nut_frame.json) pivots the nut about N(0,0) = B z 17.0, where the bore is N(0,-1). The simulator's "
+              "nut polygon is also a different outline from NutV2: its lower flank is R 6.750 about N(-1.249, -0.028), NutV2's is R 5.4652 "
+              "about the bore, up to 0.61 mm apart (nut_pivot.discrepancy_1mm.shape_comparison). A latch result computed with that polygon is "
+              "not a result for NutV2; outline and pivot must be replaced together. Not to be fixed by picking one (CORE lane brief); "
+              "no latch geometry or pivot is changed by the drift tool.", "TRIG-14"),
     Explained("limbs_strings.limb_width_mm", 20.0, 25.0,
-              "Gabriel's decision 2026-11-29 (HANDOFF sec. 3.1): rip the 25 mm strips to 20 mm. The CAD limb parts are still 25 mm.",
+              "Gabriel's decision 2026-11-29 (HANDOFF sec. 3.1): rip the 25 mm strips to 20 mm. The CAD limb is the 25 mm strip: "
+              "CAD-02 reads the sweep profile D2@Sketch3@25mm Limb 20.0 + 2 x D1@Sketch3 2.5 = 25.0 x 5.0 stadium; the target build is 20 mm ripped.",
               "CAD lane (limb parts not yet updated)"),
     Explained("limbs_strings.E_GPa", 35.0, 40.0,
               "Both assumed. Gabriel's decision (HANDOFF sec. 3.1): assume 35 GPa for the AliExpress pultrusion; the CAD material card says 40. "
               "Fix #33 hang test will measure it.", "CORE-03 (calibration) after fix #33"),
     Explained("limbs_strings.delta_Lp_mm", 20.0, 0.0,
-              "Gabriel's decision (HANDOFF sec. 3.1): primary string +20 mm per half. The CAD Load strings are still the 2026-11-29 lengths.",
-              "CAD-06"),
+              "Gabriel's decision (HANDOFF sec. 3.1): primary string +20 mm per half, counted from the twin's zero (the 2026-11-29 sketch, "
+              "166.50). The CAD has no +20 string. The CAD sketch itself has moved since (164.81 per half, CAD-02): that is not explained "
+              "here, it is red in the derived:string_primary_* rows.", "CAD-06"),
 ]
+
+
+@dataclass
+class Diagnosed:
+    """A drift whose cause the CAD lane has named. The row STAYS red (status drift); the note quotes the cause.
+
+    Like Explained, it pins both values: if either side moves, the quote is no longer attached.
+    """
+    field: str
+    twin: Any
+    cad: Any
+    cause: str
+    owner: str
+
+
+DIAGNOSED: list[Diagnosed] = [
+    Diagnosed("derived:midarm_neg_band_y", (-3.0, -0.5), (-2.0, 0.5),
+              "CAD-02 (2026-12-01_asbuilt.json midarm_and_handles_offsets.midarm_pair): 'A. Arm mate Coincident3 (PlateMidarmV2-2 face at y 0.5 "
+              "on PlateMidarmV2_M-1 face: the plates are face to face, no gap) and A. Arm mate Distance1 = 0.55 mm (PlateMidarmV2-2 outer face "
+              "y 6.95 to PlateArm-1 face y 7.5)... Nothing ties the pair to the centre plane.' CAD-02 reads the +0.5 offset as an error "
+              "(Distance1 = 1.05 would centre the joint at y 0.0); the twin's mirrored pair with a 1 mm gap matches neither side.",
+              "CAD lane (mate Distance1) / slider_beam owner"),
+    Diagnosed("derived:secondary_post_neg_B", (-188.187, -27.677), (-188.187, -27.7769),
+              "CAD-02 (2026-12-01_asbuilt.json midarm_and_handles_offsets.handles and strings.anchors.secondary.notes): 'HandleMiddle "
+              "D1@Boss-Extrude1 = 21.1 mm ... while the body rear plates span 21.0. PX2 mate Coincident5 puts HandleLeft-1's inner face on "
+              "SliderBody_MidPlate2-1 at y +10.5, so A. Handles sits 0.05 mm toward -y'; CableKnob-2 at y -27.7769 is that offset seen twice, "
+              "and the mirrored -y cable is drawn 0.1000 mm off its groove. A modelling choice, not design intent (CAD-02).",
+              "CAD lane (HandleMiddle 21.0 or centred mate)"),
+]
+
+
+def _diagnosed(field: str, twin: Any, cad: Any) -> Diagnosed | None:
+    for g in DIAGNOSED:
+        if g.field == field and _close(g.twin, twin, LEN_TOL) and _close(g.cad, cad, LEN_TOL):
+            return g
+    return None
 
 
 def _explained(field: str, twin: Any, cad: Any, tol: float) -> Explained | None:
@@ -975,6 +1379,7 @@ def compare(design: DesignSpec, readings: dict[str, CadReading], cad_snapshot: C
     rows.extend(_cross_check_rows(readings))
     if cad_snapshot is not None:
         rows.extend(_snapshot_rows(cad_snapshot, readings))
+        rows.extend(_string_rows(cad_snapshot, readings))
     return rows
 
 
@@ -994,6 +1399,9 @@ def _row(field, twin, cad, unit, tol, source, kind, note="", explain_field=None)
     e = _explained(explain_field or field, twin, cad, tol)
     if e:
         return Row(field, twin, cad, unit, "explained", source, kind, _delta(twin, cad), f"{e.reason} Resolves in: {e.resolves_in}.")
+    g = _diagnosed(field, twin, cad)
+    if g:
+        note = f"{note}. Cause named, still red (not an explanation): {g.cause} Owner: {g.owner}."
     return Row(field, twin, cad, unit, "drift", source, kind, _delta(twin, cad), note)
 
 
@@ -1012,7 +1420,7 @@ def _derived_rows(d: DesignSpec, R: dict[str, CadReading]) -> list[Row]:
 
     kin = "alpha = acos((R^2 + d^2 - L^2) / (2 R d)), d = |S - P|, with the twin's R, L, pivot and rear-pin z"
     for key, x_key, x_fixed in (("alpha_stow", "stow_x_saved", None), ("alpha_catch", None, -35.21),
-                                ("alpha_full_draw", None, -180.8), ("alpha_rear_stop", "rear_stop_x", None)):
+                                ("alpha_full_draw", None, -180.8), ("alpha_rear_stop", "rear_stop_x_doc", None)):
         def alpha_row(key=key, x_key=x_key, x_fixed=x_fixed):
             x_s = R[x_key].value if x_key else x_fixed
             a = round(_alpha(lv.crank_radius_mm, lv.midarm_length_mm, P, x_s, cg.zR), 3)
@@ -1117,8 +1525,8 @@ def _derived_rows(d: DesignSpec, R: dict[str, CadReading]) -> list[Row]:
                    f"(diametral clearance {round(rd.value - ps.dowel_d_mm, 4)} mm)")
     add("derived:rear_pin_fits_midarm_bore", ["midarm_rear_bore_d"], "mm", midarm_bore_row)
 
-    # The rear pin axis cannot go further back than the centre of the rear slot's round end. A bound, and the only
-    # CAD read behind the rear stop: carriage.rear_stop_x_B itself is compared with a quoted value.
+    # The rear pin axis cannot go further back than the centre of the rear slot's round end. A bound. The rear stop itself
+    # (carriage.rear_stop_x_B) is compared with the PinPaths sketch line of the CAD-02 snapshot.
     def rear_stop_row():
         rd = R["rear_slot_rear_end_x"]
         ok = cg.rear_stop_x_B >= rd.value - LEN_TOL
@@ -1177,6 +1585,111 @@ def _derived_rows(d: DesignSpec, R: dict[str, CadReading]) -> list[Row]:
                    "grip radius must not exceed the farthest point of the CAD lever from its pivot (upper bound; "
                    "the true grip point is not defined in the CAD, see lever.grip_radius_mm)")
     add("derived:grip_radius_within_lever_reach", ["lever_reach"], "mm", grip_row)
+
+    # Grip radius on the ArmSpacer: the only cross-member at the lever tip (CAD-02). A bound, not a grip point.
+    def armspacer_row():
+        rd = R["grip_armspacer_range"]
+        lo, hi = rd.value
+        ok = lo - LEN_TOL <= lv.grip_radius_mm <= hi + LEN_TOL
+        return Row("derived:grip_radius_on_armspacer", lv.grip_radius_mm, rd.value, "mm", "match" if ok else "drift", rd.source, rd.kind, None,
+                   "bound: the hand closes on ArmSpacer-1, so the grip radius lies between its nearest and farthest point from the lever "
+                   "pivot. Which point inside that range is an assumption (CAD-02 proposes the centroid, R 216.77)")
+    add("derived:grip_radius_on_armspacer", ["grip_armspacer_range"], "mm", armspacer_row)
+
+    # String seat: the twin's point (hx, zs - zR) in C must lie on the CAD hook channel axis (a seated string centre lies there).
+    def seat_row():
+        rd = R["string_seat_axis"]
+        (ax, az), (bx, bz) = rd.value
+        px, pz = cg.hx, cg.zs - cg.zR
+        L2 = (bx - ax) ** 2 + (bz - az) ** 2
+        t = ((px - ax) * (bx - ax) + (pz - az) * (bz - az)) / L2
+        tc = min(1.0, max(0.0, t))
+        dist = round(math.hypot(px - (ax + tc * (bx - ax)), pz - (az + tc * (bz - az))), 4)
+        ok = dist <= LEN_TOL
+        return Row("derived:string_seat_on_channel_axis", (round(px, 4), round(pz, 4)), rd.value, "mm", "match" if ok else "drift",
+                   rd.source, rd.kind, dist,
+                   f"bound: the twin's string seat C(hx, zs - zR) must lie on the CAD channel axis segment; distance {dist} mm "
+                   f"(tolerance {LEN_TOL}), position along the axis t = {round(t, 4)} (0..1 inside the channel). Where along the channel "
+                   "the string bears depends on the string angle; the CAD does not fix it (CAD-02)")
+    add("derived:string_seat_on_channel_axis", ["string_seat_axis"], "mm", seat_row)
+
+    # Trigger finger radius: must be on the blade's front edge as the merged snapshot gives it (no pad feature).
+    def finger_row():
+        rd = R["trigger_blade_R_range"]
+        lo, hi = rd.value
+        f = d.latch.trigger_finger_radius_mm
+        ok = lo - LEN_TOL <= f <= hi + LEN_TOL
+        return Row("derived:trigger_finger_on_blade", f, rd.value, "mm", "match" if ok else "drift", rd.source, rd.kind, None,
+                   "bound: the twin's finger radius must be a point of the blade's front edge (nearest..farthest from the trigger pivot). "
+                   "The pad position itself is not in the CAD")
+    add("derived:trigger_finger_on_blade", ["trigger_blade_R_range"], "mm", finger_row)
+
+    # Carriage plate thickness quoted from the translation sheet, kept against the twin's band width (was the plate_y_band field row).
+    def plate_t_row():
+        rd = R["carriage_plate_t"]
+        b = ps.plate_y_band
+        return _row("derived:carriage_plate_t_quoted", round(b[1] - b[0], 6), rd.value, "mm", LEN_TOL, rd.source, rd.kind,
+                    "the twin's carriage plate band width against the quoted PlateSliderV3 thickness (the field row compares the band "
+                    "with the CAD-02 faces)")
+    add("derived:carriage_plate_t_quoted", ["carriage_plate_t"], "mm", plate_t_row)
+
+    # -y side of the sliders: the twin has one out_bore_outer_y and one mid_bore_inner_y for both sides.
+    def slider_neg_row():
+        rd = R["asb_slider_y_mirror"]
+        twin = (ps.out_bore_outer_y_mm, ps.mid_bore_inner_y_mm)
+        cad = (rd.value[1], rd.value[4])
+        return _row("derived:slider_ends_neg_y", twin, cad, "mm", LEN_TOL, rd.source, rd.kind,
+                    "(2x2 rear-pin slider outer end, 4.3x0 inner end) on the -y side, mirrored; the twin uses the +y values for both sides")
+    add("derived:slider_ends_neg_y", ["asb_slider_y_mirror"], "mm", slider_neg_row)
+    return rows
+
+
+def _string_rows(cad: CadSnapshot, R: dict[str, CadReading]) -> list[Row]:
+    """Load primary string, +y half, in the handoff convention: the twin's zero against the CAD sketch (CAD-02).
+
+    Twin side: draw_force's own geometry at the Load pose (CadSnapshot cam, hook pin, load pose), i.e. the string every
+    draw-force number is built on (simulated). CAD side: the sketch segments. Drift rows, not explained, until STR-11 has
+    run the CAD string.
+    """
+    rows: list[Row] = []
+    try:
+        import numpy as np
+        from px2_twin.sims.draw_force.sim import _build_cam_polylines, _primary_wrap
+        (p1, s1, t1), _ = _build_cam_polylines(cad.cam, step=0.025)
+        pin_x = cad.load_pose.pin_x_B if cad.load_pose.pin_x_B is not None else -182.143
+        w = _primary_wrap(p1, s1, t1, cad.hook_pin_y_B, cad.hook_pin_r_mm, np.array(cad.load_pose.axle_B, dtype=float),
+                          cad.load_pose.phi_deg, pin_x)
+        arc = cad.hook_pin_r_mm * math.acos(max(-1.0, min(1.0, -float(w["u"][1]))))
+        twin_parts = (round(cad.hook_pin_y_B, 4), round(arc, 4), round(float(w["span"]), 4),
+                      round(float(w["L"]) - cad.hook_pin_y_B - arc - float(w["span"]), 4))
+        twin_half = round(float(w["L"]), 4)
+        twin_cam_pt = (round(float(w["t"][0]), 4), round(float(w["t"][1]), 4))
+    except Exception as exc:  # noqa: BLE001 - the twin side failing is reported, not hidden
+        return [Row("derived:string_primary_half", None, None, "mm", "unread", f"twin side not computed: {type(exc).__name__}: {exc}")]
+    tsrc = (f"twin: draw_force _primary_wrap at the Load pose with CadSnapshot {cad.version} (hook pin ({pin_x}, {cad.hook_pin_y_B}) "
+            f"R {cad.hook_pin_r_mm}, track z {cad.cam.primary_track_z_B}), simulated")
+    stay = "Drift, not explained: the twin's zero is the 2026-11-29 string; it stays red until STR-11 has run the CAD string. "
+    why = ("CAD-02 (strings.Load.primary.vs_handoff_2026-11-29.what_changed): the kink arc centre moved from y 5.352 to 3.5236 (x unchanged), "
+           "so the straight is 1.828 shorter, the span 0.688 longer and the cam wrap 0.520 shorter; z dropped 0.121 (the Load cam z error "
+           "of cam_and_string_z)")
+    specs = [
+        ("derived:string_primary_half", ["cad_string_half"], lambda: (twin_half, R["cad_string_half"].value), LEN_TOL),
+        ("derived:string_primary_parts", ["cad_string_parts"], lambda: (twin_parts, R["cad_string_parts"].value), LEN_TOL),
+        ("derived:string_primary_kink_centre", ["cad_string_kink_centre"],
+         lambda: ((round(pin_x, 4), round(cad.hook_pin_y_B, 4)), R["cad_string_kink_centre"].value), LEN_TOL),
+        ("derived:string_primary_z", ["cad_string_z"], lambda: (round(cad.cam.primary_track_z_B, 4), R["cad_string_z"].value), LEN_TOL),
+        ("derived:string_primary_cam_point", ["cad_string_cam_point"], lambda: (twin_cam_pt, R["cad_string_cam_point"].value), 0.05),
+    ]
+    for field, keys, get, tol in specs:
+        un = _unread(field, None, "mm", keys, R)
+        if un:
+            rows.append(un)
+            continue
+        tv, cv = get()
+        rd = R[keys[0]]
+        extra = f" {STRING_ORDER}" if field.endswith("parts") else ""
+        tol_note = (" Tolerance 0.05 mm: the twin's tangent point is found on a 0.025 mm cam polyline." if tol != LEN_TOL else "")
+        rows.append(_row(field, tv, cv, "mm", tol, f"{rd.source} vs {tsrc}", rd.kind, f"{stay}{why}{extra}.{tol_note}"))
     return rows
 
 
@@ -1206,6 +1719,47 @@ CROSS_CHECKS = (
      "+y lever plate PlateArm-1 (left) vs -y plate PlateArm_ M-1 (right): (reach from the pivot, tip x); not a twin value"),
     ("closer_rod_C", "closer_rod_C", "closer_rod_C_doc", None,
      "closer rod from the CAD-00 dowel components (left) vs the translation sheet's C(5.32, 11) (right); not a twin value"),
+    # ---- CAD-02 as-built snapshot against the CAD-01 pack, the envelope and the quoted documents (CORE-09) ----
+    ("pack:slider_y", "asb_slider_y", "pack_slider_y", None,
+     "slider y faces, CAD-02 snapshot (left) vs CAD-01 pack mesh + Load transform (right): (2x2 rear y0, y1, 2x2 front y0, y1, 4.3x0 y0, y1)"),
+    ("pack:carriage_plate_band", "asb_carriage_plate_band", "pack_carriage_plate_band", None,
+     "PlateSliderV3-4 y faces, CAD-02 (left) vs CAD-01 pack mesh (right)"),
+    ("pack:carriage_plate_band_mirror", "asb_carriage_plate_band_mirror", "pack_carriage_plate_band_mirror", None,
+     "PlateSliderV3_M-2 y faces mirrored, CAD-02 (left) vs CAD-01 pack mesh (right)"),
+    ("pack:nut_material", "nut_material", "pack_nut_material", None, "NutV2 material, CAD-02 (left) vs CAD-01 mass_properties (right)"),
+    ("pack:sear_material", "sear_material", "pack_sear_material", None, "Sear material, CAD-02 (left) vs CAD-01 mass_properties (right)"),
+    ("pack:limb_material", "asb_limb_material", "pack_limb_material", None, "limb material, CAD-02 (left) vs CAD-01 mass_properties (right)"),
+    ("pack:limb_density", "limb_density", "pack_limb_density", None, "limb card density, CAD-02 card (left) vs CAD-01 mass_properties (right)"),
+    ("pack:limb_width", "limb_width", "pack_limb_width", None, "limb width, CAD-02 sweep-profile dimensions (left) vs CAD-01 mesh extent (right)"),
+    ("doc:slider_across_flats", "pack_slider_across_flats", "slider_across_flats", None,
+     "slider across flats, CAD-01 mesh (left) vs the quoted 4.1 (right); not a twin value"),
+    ("doc:carriage_plate_t", "asb_carriage_plate_t", "carriage_plate_t", None,
+     "PlateSliderV3 thickness, CAD-02 (left) vs the quoted 1.9 (right); not a twin value"),
+    ("doc:limb_width", "limb_width", "limb_width_doc", None, "limb width, CAD-02 (left) vs the quoted 25 (right); not a twin value"),
+    ("doc:limb_thickness", "limb_thickness", "limb_thickness_doc", None, "limb thickness, CAD-02 (left) vs the quoted 5 (right)"),
+    ("doc:limb_E", "limb_E", "limb_E_doc", None, "limb card E, CAD-02 (left) vs the quoted 40 GPa (right); both a card, assumed"),
+    ("doc:string_seat_C", "string_seat_handoff_C", "string_seat_C", None,
+     "handoff string seat as CAD-02 carries it (left) vs HANDOFF sec. 2 (right); not a twin value"),
+    ("asb:nut_pivot", "nut_pivot", "asb_nut_pivot", None, "nut pivot, envelope landmark (left) vs CAD-02 nut_pivot (right)"),
+    ("asb:post_pos", "post_pos", "asb_post_pos", None, "CableKnob-1, envelope bbox centre (left) vs CAD-02 cylinder axis (right)"),
+    ("asb:post_neg", "post_neg", "asb_post_neg", None, "CableKnob-2, envelope bbox centre (left) vs CAD-02 cylinder axis (right)"),
+    ("asb:post_loop_on_knob", "asb_post_pos", "asb_post_loop", None,
+     "CableKnob-1 axis (left) vs the +y cable loop centre of LoadSecondaryString Sketch3 (right): the cable sits in the knob groove"),
+    ("asb:lever_reach", "lever_reach", "asb_lever_reach", None, "PlateArm-1 farthest point, envelope (left) vs CAD-02 lever_grip (right)"),
+    ("doc:rear_stop_x", "rear_stop_x", "rear_stop_x_doc", None,
+     "rear stop: rear end of the PinPaths rear line, CAD-02 sketch read (left) vs the quoted -183.52 (right: change log sec. 2, "
+     "echoed by the envelope export, which computed alpha at the rear stop with it); not a twin value"),
+    ("asb:rear_stop_x_slot", "rear_stop_x", "asb_rear_stop_x_slot", None,
+     "rear stop: PinPaths sketch line (left) vs CAD-02's pin_paths.rear.x_from, derived from the OutPlateV2 rear slot end cap + 1.45 "
+     "(right); not a twin value"),
+    ("asb:rear_stop_x_local", "rear_stop_x", "asb_rear_stop_x_local", None,
+     "rear stop: master sketch PinPaths-SliderBody_SlotMaster (left) vs the second sketch PinPathsLocal (right); not a twin value"),
+    ("asb:rear_path_z", "rear_slot_z", "asb_rear_path_z", None,
+     "rear-pin path z: centre line of the mid plate's rear slot, envelope (left) vs the PinPaths rear line, CAD-02 (right); not a twin value"),
+    ("mirror:slider_y", "asb_slider_y", "asb_slider_y_mirror", None,
+     "+y sliders (left) vs -y sliders mirrored (right), CAD-02; not a twin value"),
+    ("mirror:carriage_plate_band", "asb_carriage_plate_band", "asb_carriage_plate_band_mirror", None,
+     "+y carriage plate (left) vs -y plate mirrored (right), CAD-02"),
 ) + tuple(
     (f"slots:{_pl}", f"slots:{MID_PLATE}", f"slots:{_pl}", None,
      f"slots of {MID_PLATE} (left, the plate the twin's field rows are read from) vs {_pl} (right), both from the envelope: "
@@ -1235,6 +1789,17 @@ def _cross_check_rows(R: dict[str, CadReading]) -> list[Row]:
         status = "match" if _close(a.value, bv, tol) else "drift"
         rows.append(Row(field, a.value, bv, a.unit, status, f"{a.source} vs {b.source}",
                         "/".join(sorted({a.kind, b.kind})), _delta(a.value, bv), note))
+    field = "cad_crosscheck:asb:midarm_levels"
+    note = ("midarm rear-bore bands from the envelope (left: +y, -y) must be face levels CAD-02 lists for PlateMidarmV2-2 and "
+            "PlateMidarmV2_M-1 (right); the slider_beam input t_midarm / midarm_gap_half rests on them")
+    un = _unread(field, None, "mm", ["midarm_pos_band", "midarm_neg_band", "asb_midarm_levels"], R, note)
+    if un:
+        rows.append(un)
+    else:
+        pos, neg, lv = R["midarm_pos_band"].value, R["midarm_neg_band"].value, R["asb_midarm_levels"].value
+        ok = all(any(abs(y - q) <= SIZE_TOL for q in lv[0]) for y in pos) and all(any(abs(y - q) <= SIZE_TOL for q in lv[1]) for y in neg)
+        rows.append(Row(field, (tuple(pos), tuple(neg)), lv, "mm", "match" if ok else "drift",
+                        f"{R['midarm_pos_band'].source} vs {R['asb_midarm_levels'].source}", "snapshot", None, note))
     return rows
 
 
@@ -1266,6 +1831,14 @@ def newer_unread_snapshots(snapshot_dir: Path | None = None) -> list[str]:
     """Snapshot files this version has not classified in KNOWN_SNAPSHOTS (CAD-02 and later passes)."""
     sdir = Path(snapshot_dir) if snapshot_dir else SNAPSHOTS_DIR
     return sorted(p.name for p in sdir.glob("*.json") if p.name not in KNOWN_SNAPSHOTS)
+
+
+def unclassified_exports(exports_dir: Path | None = None) -> list[str]:
+    """Entries of data/cad_exports/ this version has not classified in KNOWN_EXPORTS (a new CAD export pack, say)."""
+    edir = Path(exports_dir) if exports_dir else EXPORTS_DIR
+    if not edir.exists():
+        return []
+    return sorted(p.name for p in edir.iterdir() if p.name not in KNOWN_EXPORTS and not p.name.startswith("."))
 
 
 def summarize(rows: list[Row]) -> dict[str, int]:

@@ -9,6 +9,7 @@ PROJECT_DIR = PACKAGE_DIR.parent
 PX2_ROOT = PROJECT_DIR.parent
 DATA_DIR = PROJECT_DIR / "data"
 SNAPSHOTS_DIR = DATA_DIR / "cad_snapshots"
+EXPORTS_DIR = DATA_DIR / "cad_exports"
 PRESETS_DIR = DATA_DIR / "presets"
 TEST_DATA_DIR = DATA_DIR / "test_data"
 WEB_DIR = PACKAGE_DIR / "web"

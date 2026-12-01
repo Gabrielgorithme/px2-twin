@@ -1,7 +1,7 @@
 {
  "task": "CORE-03",
- "state": "doing",
- "audits": 0,
+ "state": "rework",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -10,10 +10,96 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T05:54:38+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T06:00:41+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T06:27:56+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-M",
+   "note": "audit #1: rework, see ops/audits/CORE-03.1.md"
+  },
+  {
+   "t": "2026-12-01T06:49:58+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T08:08:59+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T08:12:14+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T08:17:37+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-M",
+   "note": "audit #2: rework, see ops/audits/CORE-03.2.md"
+  },
+  {
+   "t": "2026-12-01T09:12:14+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T09:58:41+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T09:59:32+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T10:41:49+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-W",
+   "note": "failed audit 3 times; see ops/audits/CORE-03.*.md"
+  },
+  {
+   "t": "2026-12-01T11:05:15+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 11:10 (audit CORE-03.3, one mechanical finding; the chain itself passes). Put px2_twin/core/engine.py and targets.py back to LF keeping only the real lines (git diff --stat 3d65bee HEAD must equal the --ignore-cr-at-eol stat: 74 and 9 lines), write core/calibration.py, tests/test_calibration.py,"
   }
  ],
  "branch": "task/CORE-03",
- "by": "CORE",
- "time": "2026-12-01T05:29:56+01:00",
- "note": ""
+ "by": "SUP",
+ "time": "2026-12-01T11:05:15+01:00",
+ "note": "SUP 11:10 (audit CORE-03.3, one mechanical finding; the chain itself passes). Put px2_twin/core/engine.py and targets.py back to LF keeping only the real lines (git diff --stat 3d65bee HEAD must equal the --ignore-cr-at-eol stat: 74 and 9 lines), write core/calibration.py, tests/test_calibration.py, docs/core/calibration.md and the report in LF, and show git ls-files --eol for every file you touch in the report. No other change. Merge origin/main first and rerun the full suite once.",
+ "commit": "b82788b64f784636c3bdd3668f3c0854fc3a19ac",
+ "auditor": "AUD-W"
 }
