@@ -92,5 +92,5 @@ Command for the snapshot lines: `python -c "import json;d=json.load(open('data/c
 - Cause: this branch. Four files in `docs/cad/CAD-03_midarm_reads/` (README.md, fillet7_pre.json, otherfeat_pre.json, sketch1_pre.json) were written with CRLF and committed as is (`.gitattributes` is `* -text`). CORE-29's line-ending test landed on main after audit #3, so the merge step caught it.
 - Fix: CRLF -> LF in those four files, nothing else. `git diff -w --stat` on them is empty (content identical); the three JSON files still parse. `prefs_orig.json` was already LF.
 - `python -m pytest -q tests/test_line_endings.py tests/test_drift.py`: all pass. Full suite: see the commit after this one / below.
-- Not done: `docs/cad/CAD_CHANGES_2026-12-01.md` is still CRLF. It is on the test's LEGACY list (allowed), and converting the whole file here would conflict with the open CAD-10/CAD-11 branches that append to it; convert it in the next CAD task that lands after those.
+- Also converted: `docs/cad/CAD_CHANGES_2026-12-01.md` (CAD's file, on the test's LEGACY list). No open CAD branch touches it (`git diff --name-only origin/main...origin/task/CAD-10..13` on it is empty), so no conflict. Its LEGACY entry in `tests/test_line_endings.py` (CORE's file) can now be dropped; the test passes with it in place.
 - No CAD file was opened or saved.
