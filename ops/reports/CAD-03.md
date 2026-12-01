@@ -87,3 +87,10 @@ Command for the snapshot lines: `python -c "import json;d=json.load(open('data/c
 - Full suite on the branch with origin/main merged (8766868 + report fix): exit 0, no F or E marks, **1764 s** wall time with two other Python processes at 10 and 5 CPU-minutes running alongside (`python -m pytest -q -p no:cacheprovider --durations=15`, log in `CAD.scratch/cad03r3/full_suite.txt`). The merge step's limit is 1800 s, so under this load it times out whatever is merged. Slowest: test_calibration setup 100 s, latch_contact trig11/trig01 87/85 s, golden 68 s. None of them is CAD-03's.
 - Correction from audit CAD-03.2 (out of scope): the Alternatives line for the 4.0° design now gives 0.52 (over 2.27 + 0.2) instead of the withdrawn 0.59/0.30.
 - Nothing else changed. No CAD file was opened or saved.
+
+## Rework 3 (2026-12-02 00:23, SUP: "tests fail on main after merge", `tests/test_line_endings.py::test_no_cr_outside_legacy_list`)
+- Cause: this branch. Four files in `docs/cad/CAD-03_midarm_reads/` (README.md, fillet7_pre.json, otherfeat_pre.json, sketch1_pre.json) were written with CRLF and committed as is (`.gitattributes` is `* -text`). CORE-29's line-ending test landed on main after audit #3, so the merge step caught it.
+- Fix: CRLF -> LF in those four files, nothing else. `git diff -w --stat` on them is empty (content identical); the three JSON files still parse. `prefs_orig.json` was already LF.
+- `python -m pytest -q tests/test_line_endings.py tests/test_drift.py`: all pass. Full suite: see the commit after this one / below.
+- Not done: `docs/cad/CAD_CHANGES_2026-12-01.md` is still CRLF. It is on the test's LEGACY list (allowed), and converting the whole file here would conflict with the open CAD-10/CAD-11 branches that append to it; convert it in the next CAD task that lands after those.
+- No CAD file was opened or saved.
