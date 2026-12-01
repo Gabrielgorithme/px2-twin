@@ -320,7 +320,7 @@ def main() -> dict:
             "closer_branch_radius_independent": closer_radius_independent(inp),
         }
         res["presets"][pn] = R
-    OUT.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
     return res
 
 
