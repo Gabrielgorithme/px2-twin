@@ -3,6 +3,9 @@ Branch `task/CAD-09`, rework 1 after audit CAD-09.1, 2026-12-01. Read-only: no S
 
 **PC.** First session: SolidWorks killed and restarted twice (logged with `event info`). Rework session: SolidWorks answered at the first ping; three part files read in 3 to 7 s each; nothing abnormal.
 
+## Resubmission after CORE-19 (SUP 2026-12-01 08:10)
+No content work. CORE-19 (done) classifies `data/cad_exports/2026-12-01_CAD-09_raw` and `2026-12-01_asbuilt_2.json` in drift.py. `origin/main` (07598fe) is merged into `task/CAD-09` in 8b8ac5e. The merge changes no CAD-09 output: `git diff c1a168a 8b8ac5e -- data/cad_snapshots/2026-12-01_asbuilt_2.json data/cad_exports/2026-12-01_CAD-09_raw docs/cad/CAD-09_second_read.md` is empty. `git diff origin/main 8b8ac5e` is pure additions (50 files, +26698, -0), all CAD-09's. Tests: `tests/test_drift.py` 127 passed (46.5 s). Full suite `python -m pytest -q -p no:cacheprovider -o addopts=""`: 365 passed, 4 warnings, exit 0, 846 s.
+
 ## Answer to audit CAD-09.1
 
 | # | Finding | What was done | Where |
