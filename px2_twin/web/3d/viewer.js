@@ -360,12 +360,12 @@ function buildTimelineUI() {
   bar.innerHTML = "";
   for (const b of S.bands) {
     const d = document.createElement("div");
-    d.className = `band ${b.n ? "" : "empty"}`;
+    d.className = `band ${b.n ? "" : "empty"} ${b.assumed ? "assumed" : ""}`;
     d.style.left = `${b.u0 * 100}%`;
     d.style.width = `${(b.u1 - b.u0) * 100}%`;
     d.dataset.phase = b.key;
     d.title = b.n ? `${b.label}: ${b.n} samples from ${b.sims.join(", ")}${b.note ? ` — ${b.note}` : ""}` : `${b.label}: ${b.note || "no simulation"}`;
-    d.innerHTML = `<span>${b.label}</span><small>${b.n ? b.n : "no sim"}</small>`;
+    d.innerHTML = `<span>${b.label}</span><small>${b.n ? (b.assumed ? `${b.n} assumed` : b.n) : "no sim"}</small>`;
     d.addEventListener("click", () => setU(b.n ? uOfFrame(S.bands, b.key, 0) : (b.u0 + b.u1) / 2));
     bar.appendChild(d);
   }
@@ -589,6 +589,8 @@ function selftest() {
     res.return_chips_simulated = $("tl-readout").querySelectorAll(".prov-simulated").length;
     res.return_chips_assumed = $("tl-readout").querySelectorAll(".prov-assumed").length;
     res.return_flagged = /ASSUMED · not simulated/.test($("tl-readout").innerText);
+    res.return_band_assumed = rb.assumed === true && document.querySelector("#tl-bands .band[data-phase=return]").classList.contains("assumed");
+    res.other_bands_assumed = S.bands.filter((b) => b.assumed && b.key !== "return").length;
     if (positive($("tl-readout").innerText)) res.ui_validated_claims++;
   }
 
@@ -699,7 +701,7 @@ function selftest() {
     res.audit_no_registry === false && res.audit_missing_entry === false && res.audit_truthy_not_true === false && res.audit_true === true &&
     /not audited/.test(res.badge_missing_entry) && res.ui_validated_claims === 0 &&
     res.simulated_in_nonsim_frames === 0 &&
-    (!rb.n || (res.return_basis === "reversed" && res.return_chips_simulated === 0 && res.return_chips_assumed >= 5 && res.return_flagged)) &&
+    (!rb.n || (res.return_basis === "reversed" && res.return_band_assumed && res.other_bands_assumed === 0 && res.return_chips_simulated === 0 && res.return_chips_assumed >= 5 && res.return_flagged)) &&
     res.mirror_derived > 0 && res.mirror_dashed && res.mirror_labels === res.mirror_derived && res.draw_readout_says_mirror;
   res.pass =
     res.pass_inputs &&

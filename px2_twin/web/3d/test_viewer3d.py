@@ -277,6 +277,7 @@ def test_viewer_selftest_in_headless_browser(tmp_path):
     assert res["ui_validated_claims"] == 0
     assert res["simulated_in_nonsim_frames"] == 0
     assert res["return_basis"] == "reversed" and res["return_chips_simulated"] == 0 and res["return_flagged"] is True
+    assert res["return_band_assumed"] is True and res["other_bands_assumed"] == 0
     assert res["mirror_derived"] > 0 and res["mirror_dashed"] is True and res["mirror_labels"] == res["mirror_derived"]
     # overrides given in the URL (as the 2D app passes them) are run and named
     assert res["overrides"] == {"limbs_strings.limb_width_mm": 22}

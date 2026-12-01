@@ -324,7 +324,9 @@ export function buildTimeline(contract) {
   const bands = contract.phases.map((p, k) => {
     const u0 = acc / total;
     acc += w[k];
-    return { key: p.key, label: p.label, u0, u1: acc / total, n: p.frames.length, frames: p.frames, note: p.note, sims: p.sims };
+    // assumed: the phase has frames but none is a sim's own computation (Return in the draft)
+    const assumed = p.frames.length > 0 && p.frames.every((i) => contract.frames[i].basis && contract.frames[i].basis !== "sim");
+    return { key: p.key, label: p.label, u0, u1: acc / total, n: p.frames.length, frames: p.frames, note: p.note, sims: p.sims, assumed };
   });
   return bands;
 }
