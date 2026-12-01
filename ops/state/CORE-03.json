@@ -1,7 +1,7 @@
 {
  "task": "CORE-03",
  "state": "doing",
- "audits": 3,
+ "audits": 4,
  "attempts": 0,
  "history": [
   {
@@ -101,12 +101,47 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T12:01:26+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T12:02:48+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T12:27:42+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W",
+   "note": "audit #4 pass"
+  },
+  {
+   "t": "2026-12-01T13:39:36+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "tests fail on main after merge:\n Use -v to get more diff\n\ntests\\test_calibration.py:159: AssertionError\n============================== warnings summary ===============================\n..\\..\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\gabri\\.venvs\\px2-twin\\Lib\\sit"
+  },
+  {
+   "t": "2026-12-01T14:07:13+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
   }
  ],
  "branch": "task/CORE-03",
  "by": "CORE",
- "time": "2026-12-01T11:24:24+01:00",
+ "time": "2026-12-01T14:07:13+01:00",
  "note": "",
- "commit": "b82788b64f784636c3bdd3668f3c0854fc3a19ac",
+ "commit": "4439671f9d9fe99ce6cdb7c513957d16aa8407a9",
  "auditor": "AUD-W"
 }

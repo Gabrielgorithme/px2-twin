@@ -1,0 +1,35 @@
+{
+ "task": "STR-14",
+ "state": "auditing",
+ "audits": 0,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-12-01T13:00:54+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:52:51+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:54:40+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M2",
+   "note": ""
+  }
+ ],
+ "branch": "task/STR-14",
+ "by": "AUD-M2",
+ "time": "2026-12-01T13:54:40+01:00",
+ "note": "",
+ "commit": "0523798df25ab879f166c9f20f3bff3c62f0cae3",
+ "auditor": "AUD-M2"
+}

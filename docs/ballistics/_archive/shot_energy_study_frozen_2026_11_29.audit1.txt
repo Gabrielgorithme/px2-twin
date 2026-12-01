@@ -1,0 +1,68 @@
+preset frozen_2026_11_29; latched x -183.126 -> draw 145.079 mm; brace U 0.2854 J; m0 (bow at the first solved point, 2.10 mm) 0.485 g
+E above brace: latched 19.4966 J, full draw 19.7624 J (U latched 19.7820, full 20.0478)
+dry-fire nock speed (no bolt, rigid path): 283.4 m/s
+18.956 J check: draw_force at x -182.058 gives 18.9563 J
+
+## Bolt sweep, latched start, EA 300 kN, kappa 1.0
+| bolt gr | g | v m/s | fps | KE bolt J | eff | KE string exit J | KE bow kept J | s_d mm | t ms | Tp_dyn at s_d N | peak Tp_dyn on path N (at mm) | rigid bound eff | rigid v m/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 154 | 9.979 | 60.3 | 198 | 18.15 | 0.931 | 0.88 | 0.47 | 8.1 | 8.03 | 915 | 915 (9.1) | 0.954 | 61.0 |
+| 200 | 12.960 | 53.6 | 176 | 18.62 | 0.955 | 0.70 | 0.18 | 6.0 | 8.27 | 737 | 741 (7.1) | 0.964 | 53.9 |
+| 250 | 16.200 | 48.3 | 159 | 18.93 | 0.971 | 0.57 | 0.00 | 2.1 | 8.55 | 155 | 609 (7.1) | 0.971 | 48.3 |
+| 300 | 19.440 | 44.2 | 145 | 19.02 | 0.976 | 0.47 | 0.00 | 2.1 | 8.76 | 134 | 517 (11.6) | 0.976 | 44.2 |
+| 350 | 22.680 | 41.0 | 135 | 19.09 | 0.979 | 0.41 | 0.00 | 2.1 | 8.95 | 119 | 453 (11.6) | 0.979 | 41.0 |
+| 400 | 25.920 | 38.4 | 126 | 19.14 | 0.982 | 0.36 | 0.00 | 2.1 | 9.14 | 107 | 403 (11.6) | 0.982 | 38.4 |
+
+KE kept by the bow at 154 gr, by term (J): {'limb_free': 0.028, 'limb_tip_rigid': 0.078, 'tip_rest': 0.23, 'cam': 0.133, 'string_primary': -0.002, 'string_secondary': 0.001}
+
+## Limiting cases
+  bolt 0 g: nock/bolt v 283.43 m/s (dry fire 283.43)
+  bolt 1e-4 g: nock/bolt v 283.40 m/s (dry fire 283.43)
+  bolt 0.01 g: nock/bolt v 280.56 m/s (dry fire 283.43)
+  massless bow, 154 gr: efficiency 1.000000, v 62.51 = sqrt(2E/m) 62.51
+  massless bow, 400 gr: efficiency 1.000000, v 38.79 = sqrt(2E/m) 38.79
+
+## Coupling band: efficiency at each bolt for kappa*EA (kN)
+| kappa*EA kN | 154 gr | 200 gr | 250 gr | 300 gr | 350 gr | 400 gr |
+|---|---|---|---|---|---|---|
+| 75 | 0.809 | 0.859 | 0.893 | 0.918 | 0.935 | 0.949 |
+| 150 | 0.881 | 0.916 | 0.939 | 0.958 | 0.968 | 0.974 |
+| 300 | 0.931 | 0.955 | 0.971 | 0.976 | 0.979 | 0.982 |
+| 600 | 0.954 | 0.964 | 0.971 | 0.976 | 0.979 | 0.982 |
+| 1200 | 0.954 | 0.964 | 0.971 | 0.976 | 0.979 | 0.982 |
+| rigid | 0.954 | 0.964 | 0.971 | 0.976 | 0.979 | 0.982 |
+
+## Energy cases (bolt energy J / efficiency, nominal coupling)
+| case | E J | 154 gr | 200 gr | 250 gr | 300 gr | 350 gr | 400 gr |
+|---|---|---|---|---|---|---|---|
+| latched x -183.126, nut bend y 5.352 (draw_force here; = CORE-04 19.78 - 0.285; = STR-09 as first submitted 19.497) | 19.497 | 18.15 / 0.931 | 18.62 / 0.955 | 18.93 / 0.971 | 19.02 / 0.976 | 19.09 / 0.979 | 19.14 / 0.982 |
+| today's CAD nut, face y 3.4 (AUD scratch, STR-09.1) - lowest | 18.766 | 17.50 / 0.932 | 17.94 / 0.956 | 18.22 / 0.971 | 18.31 / 0.976 | 18.37 / 0.979 | 18.42 / 0.982 |
+| nut pivot z 16.0, first geometry, latched x -182.058 (AUD scratch; draw_force here gives 18.956) | 18.956 | 17.67 / 0.932 | 18.12 / 0.956 | 18.40 / 0.971 | 18.49 / 0.976 | 18.56 / 0.979 | 18.61 / 0.982 |
+| full draw (comparison only, not the shot) | 19.762 | 18.38 / 0.930 | 18.87 / 0.955 | 19.19 / 0.971 | 19.28 / 0.976 | 19.35 / 0.979 | 19.40 / 0.982 |
+
+## Tip mass: bolt energy J (efficiency) at nominal coupling; rigid bound efficiency in brackets
+| case | tip g/side | removed g/side | 154 gr | 200 gr | 250 gr | 300 gr | 350 gr | 400 gr |
+|---|---|---|---|---|---|---|---|---|
+| CAD-01 as drawn (63.06 g per side) | 63.06 | 0.00 | 18.15 (0.931) [0.954] | 18.62 (0.955) [0.964] | 18.93 (0.971) [0.971] | 19.02 (0.976) [0.976] | 19.09 (0.979) [0.979] | 19.14 (0.982) [0.982] |
+| steel hardware at the density of aluminium (2.70) | 50.24 | 12.82 | 18.44 (0.946) [0.954] | 18.80 (0.964) [0.964] | 18.93 (0.971) [0.971] | 19.02 (0.976) [0.976] | 19.09 (0.979) [0.979] | 19.14 (0.982) [0.982] |
+| steel hardware at the density of titanium (4.43) | 54.68 | 8.39 | 18.33 (0.940) [0.954] | 18.80 (0.964) [0.964] | 18.93 (0.971) [0.971] | 19.02 (0.976) [0.976] | 19.09 (0.979) [0.979] | 19.14 (0.982) [0.982] |
+| tip mass -10 % | 56.75 | 6.31 | 18.29 (0.938) [0.954] | 18.79 (0.964) [0.964] | 18.93 (0.971) [0.971] | 19.02 (0.976) [0.976] | 19.09 (0.979) [0.979] | 19.14 (0.982) [0.982] |
+| tip mass -20 % | 50.45 | 12.61 | 18.46 (0.947) [0.954] | 18.80 (0.964) [0.964] | 18.93 (0.971) [0.971] | 19.02 (0.976) [0.976] | 19.09 (0.979) [0.979] | 19.14 (0.982) [0.982] |
+| tip mass -30 % | 44.14 | 18.92 | 18.60 (0.954) [0.954] | 18.80 (0.964) [0.964] | 18.93 (0.971) [0.971] | 19.03 (0.976) [0.976] | 19.09 (0.979) [0.979] | 19.14 (0.982) [0.982] |
+
+## Tip mass: J at the bolt per gram removed per side, by coupling kappa*EA (154 gr / 250 gr / 400 gr)
+| case | 75 kN | 150 kN | 300 kN | bow m_eq full draw g |
+|---|---|---|---|---|
+| steel hardware at the density of aluminium (2.70) | 0.045 / 0.030 / 0.016 | 0.032 / 0.024 / 0.012 | 0.023 / 0.000 / 0.000 | 137.95 |
+| steel hardware at the density of titanium (4.43) | 0.047 / 0.032 / 0.016 | 0.032 / 0.027 / 0.010 | 0.022 / 0.000 / 0.000 | 145.78 |
+| tip mass -10 % | 0.051 / 0.036 / 0.018 | 0.034 / 0.032 / 0.012 | 0.023 / 0.000 / 0.000 | 148.67 |
+| tip mass -20 % | 0.050 / 0.033 / 0.018 | 0.035 / 0.027 / 0.012 | 0.025 / 0.000 / 0.000 | 136.77 |
+| tip mass -30 % | 0.049 / 0.037 / 0.017 | 0.035 / 0.023 / 0.008 | 0.024 / 0.000 / 0.000 | 124.87 |
+  bolt energy J at 154 gr by coupling: CAD-01 as drawn (63.06 g per side): 15.78, 17.17, 18.15; steel hardware at the density of aluminium (2.70): 16.36, 17.58, 18.44; steel hardware at the density of titanium (4.43): 16.17, 17.44, 18.33; tip mass -10 %: 16.10, 17.39, 18.29; tip mass -20 %: 16.40, 17.61, 18.46; tip mass -30 %: 16.70, 17.83, 18.60
+
+## Convergence: draw_force step / elastica steps (bolt 154 and 400 gr, nominal coupling)
+  0.5 / 60: E 19.4966 J; 154 gr v 60.307 eff 0.9307 s_d 8.13 t 8.031 ms; 400 gr v 38.428 eff 0.9816; rigid 154 gr v 61.043
+  0.25 / 120: E 19.4966 J; 154 gr v 60.297 eff 0.9304 s_d 8.19 t 8.030 ms; 400 gr v 38.429 eff 0.9817; rigid 154 gr v 61.046
+  0.125 / 240: E 19.4965 J; 154 gr v 60.299 eff 0.9305 s_d 8.19 t 8.030 ms; 400 gr v 38.429 eff 0.9817; rigid 154 gr v 61.048
+
+wrote docs/ballistics/shot_energy_frozen_2026_11_29.csv
