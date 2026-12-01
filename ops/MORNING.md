@@ -1,11 +1,25 @@
-# PX2 — 2026-12-01 16:35
-38 tasks are done, none merged since 15:38. Your wrap-up of 16:10 is now in force: 42 tasks outside your lists are held, and each lane will go idle once its essential list is done. Both PCs and every loop are alive.
+# PX2 — 2026-12-01 17:25
+39 tasks are done; CORE-03 merged at 17:16. TRIG-03 failed its third audit and is back in rework with a new direction, because the release path waits on it. VIS-07 failed its fourth and stays parked, as your wrap-up stops VIS. Both PCs and every loop are alive.
 
 The full history is in `ops/decisions/SUP.md`.
 
 ## Needs you
 
-1. **Wrap-up applied. Check that the cut is the one you meant.**
+1. **TRIG-03, the nut insert pocket: third audit failed, sent back with a new direction (audit TRIG-03.3, 16:34). Stresses `assumed` hand calcs on `simulated` loads.**
+   - The shoulder flat ignored the bond line under the heel: 271.6 MPa at step 0.31 and bond line 0.05, against 250.
+   - The rebate root in the hardened insert carries the drag in tension, and the check left it out. With the bond lost at 600 N: 1006–1378 MPa against 1000.
+   - The fit sequence cannot hold rebate minus step at 0..+0.02 over the accepted 0.31–0.39 step band. The 0.04 ± 0.01 breaks cannot be inspected with a loupe.
+   - New direction, inside your 1.0 / 0.35 / 0.65 insert: radiused undercut reliefs made before hardening replace the breaks. The root check carries the axial drag. Mill the pocket first, measure the step, then mill the rebate to it. No limit changed.
+   - **Your question:** how the insert gets hardened. The default in the spec will be O1, oil quench, foil wrap, temper at once, then a flatness and crack check (`assumed`). Your options are to do it yourself, outsource it, or buy hardened stock and grind the rebate.
+2. **VIS-07, the layer view: parked after a fourth audit. Nothing to decide unless you want VIS back.**
+   - The view is right. The checks only look inside each outline, so a part drawn 1 mm off its CAD position still passes 11/11.
+   - The fix is checks only. To resume it, unpark it to rework.
+3. **BoltGuide walls: one proposal, cut them below the string (BAL-08 rework, `simulated` on CAD geometry, not audited).** Three findings point the same way:
+   - As drawn, the walls lift the string from 0.99 mm of travel. From 7.5 mm to brace it bears 0.82 mm **above** the Ø5 axis (nose-down). With the walls cut it stays 0.11–0.55 mm below.
+   - The guide's rear end is a square step at x −172.15 with no lead-in, and the string binds there in the first 0.25–5 mm.
+   - The string passes 0.35 mm under the BoltSpring hump, so a spring resting on the tang sits in its path. With the walls cut there is a 0.63 mm window.
+   - BAL-05 now runs both cases side by side and gives the numbers. The bolt stays Ø5, now on peak pitching moment: 299 N mm against 823 for Ø7.
+4. **Wrap-up applied. Check that the cut is the one you meant.**
    - Held by a new board task, `HOLD-WRAPUP`, which is added to each held task's deps. I did not park them, because each park sends you a phone push. To release a task, remove `HOLD-WRAPUP` from its deps.
    - Kept beyond your lists, because a listed task depends on them:
      - **TRIG-21:** the bond-peel check of every insert. It has gated TRIG-09 since 15:54. It is latch safety and only tightens a rule.
@@ -13,47 +27,42 @@ The full history is in `ops/decisions/SUP.md`.
    - Held, with a risk you should know about:
      - **TRIG-22, the rear carriage pin in bending.** The auditor's hand estimate is 575–1169 MPa at the rear stop against a 500 MPa limit (`assumed`). No sim carries it. STR-12's rework must still run the twin's own pin model. If you want this checked before prototype 2, release TRIG-22.
      - **BAL-13.** BAL-03's peaks near brace move +0.6–0.9 % with the solver step (case law B4). BAL-04 inherits this.
-   - VIS stops after VIS-07 (in audit #4) and STOW-01 (in rework). Every other VIS task is held.
-2. **The nut insert's bond margin is 0.08 % (`simulated` loads, `assumed` stress model, not audited).**
+   - VIS stops after STOW-01 (in audit). VIS-07 is parked (item 2). Every other VIS task is held.
+   - Not added, by your freeze: a CORE task for drift rows from CAD-12's latch read (`2026-12-01_asbuilt_3.json`, request CORE-1796140695). Nothing waits on it.
+5. **The nut insert's bond margin is 0.08 % (`simulated` loads, `assumed` stress model, not audited).**
    - TRIG-12 restated R9c on the run-maximum nut–sear force: 983.8 N at 600 N and 847.7 N at 517 N (μ 0.30).
    - On that load, A4 at 6.4 mm wide reads 9.99 MPa against the 10 MPa limit. At 6.5 mm it is 9.84, at 6.6 mm 9.69. The older A2 fails at 10.20.
    - TRIG-03's auditor has been told to judge the rule on the run maximum. TRIG-09 must state the width it releases, and a margin this thin must come with a stronger machinable geometry. No limit is changed.
-3. **Hand force is over your 120 N target on the curve you actually cock on (`simulated`, not audited).**
+6. **Hand force is over your 120 N target on the curve you actually cock on (`simulated`, not audited).**
    - The as-built preset at E 35 and μ 0.2 gives 127.1 N outer and 121.5 N inner at the ArmSpacer grip.
    - The twin's existing row still shows 114.04 N PASS, because it reads the string bent at y 5.352.
    - CORE-34, the second row on the cocking curve, is now held by the wrap-up. STR-03 still judges every build on the hook-held value.
-4. **Bonded inserts may be loaded in peel (`assumed` model).** TRIG-03's Winkler beam (an upper bound) puts the nut insert's bond in tension at 37–57 MPa. Your rule is that the bond never sees peel. TRIG-21 checks this with a converged model, and the release waits on it.
-5. **Power at your 0.77 % strain.**
+7. **Bonded inserts may be loaded in peel (`assumed` model).** TRIG-03's Winkler beam (an upper bound) puts the nut insert's bond in tension at 37–57 MPa. Your rule is that the bond never sees peel. TRIG-21 checks this with a converged model, and the release waits on it.
+8. **Power at your 0.77 % strain.**
    - The as-built preset is at 1.0004 %. On the build string at E 35 it gives 506.6 N and 19.567 J (STR-11).
    - The cam proposal's first round did not hold up (audit STR-14.1). The fatter cams bind on hand force before 517 N. Variant B braces 7.0 mm off the frozen catch.
    - STR-14 is being reworked.
    - I read 0.77 % as at full draw, as you wrote it. At the rear stop the variants are at 0.82–0.83 %. Tell me if you meant the rear stop.
    - STR-10: the limb root as the CAD holds it can push the nut force at E 40 to 632–637.5 N, above the 600 N the latch is sized for.
-6. **The 65 % efficiency looks optimistic at 154 gr (BAL-06, `assumed` evidence).** The literature gives 0.54–0.58, which puts the bolt at 10.7 J, under the 11 J floor. Both twin models give about 0.87 (`simulated`), but they share one bow model. BAL-11 adds the missing losses.
-7. **Cobra R9 row in NORTH_STAR §3:** the maker gives 220 fps, 165 gr and 24.05 J, so the aim needs 37 J stored, not 41. I have not edited your file.
-8. **Bolt diameter: the reason given for Ø5 is wrong (audit BAL-08.1, 16:17).**
-   - Over the guide, the string sits 0.61–0.82 mm **above** the Ø5 axis, because the BoltGuide walls lift it. It is not 0.11–0.57 mm below, as BAL-08 said.
-   - The BoltSpring hump sits 0.69 mm above the tang, not 2.66. The proposed fix of bending the spring 3 mm down would drive it 2.3 mm into the tang.
-   - A Ø5 bolt has 1.07 mm of radial play in the R 3.57 trough.
-   - BAL-08's joules are on a 1.00 % strain build, which your 0.77 % cap rules out.
-   - BAL-08 is in rework. The twin keeps Ø5 for now. If Ø7 was your intent, override it in `bolts_v1.json`.
-9. **Stowed height with slot play (STOW-01 rework, `simulated`, not audited).**
+9. **The 65 % efficiency looks optimistic at 154 gr (BAL-06, `assumed` evidence).** The literature gives 0.54–0.58, which puts the bolt at 10.7 J, under the 11 J floor. Both twin models give about 0.87 (`simulated`), but they share one bow model. BAL-11 adds the missing losses.
+10. **Cobra R9 row in NORTH_STAR §3:** the maker gives 220 fps, 165 gr and 24.05 J, so the aim needs 37 J stored, not 41. I have not edited your file.
+11. **Stowed height with slot play (STOW-01 rework, `simulated`, not audited).**
    - With the slot end caps as stops, the stowed carriage top reaches 23.228 mm against the 23.0 rule, in 3 of 9 play cases. The string underside is at 24.0.
    - Proposal D, not decided: trim PlateSliderV3's rear-top corner by 0.328 mm (0.297 mm²). The top then stays ≤ 22.9 over the whole play box, and the crank margin is unchanged. The upper jaw's strength after the trim is not checked.
    - Alternative: move the rear cap forward ≥ 0.0705 mm. The crank margin then falls to 1.029, and below 1.0 on the frozen lever.
    - The midarm relief now needs 2.27 + 0.2 = 2.47 mm, not 2.69.
-10. **Two CAD edits only you can make.**
+12. **Two CAD edits only you can make.**
     - (a) MirrorA. Cam: in MirrorComponent1 step 2, untick "create opposite hand" for the fasteners and the 6x25 dowel, then repair Concentric1, 2, 4, 5, 6 and 7.
     - (b) The midarm stow relief: the top-edge line at 4.0° to the pin line. CAD-15, which would have tried it through the API, is held by the wrap-up.
-11. **Latch rule R12 depends on the solver step.** TRIG-19, the step-free evaluation, is held by the wrap-up.
-12. **Still yours:**
+13. **Latch rule R12 depends on the solver step.** TRIG-19, the step-free evaluation, is held by the wrap-up.
+14. **Still yours:**
     - G-01 limb hang test, G-02 Genmitsu hole plate, G-05 strip datasheet.
     - Orbit the 3D view once on a real screen.
     - List-only CAD faults: PinPathsLocal 1.000 mm past the master, and RearPin_TravelLimit 165.340 against the stow 164.342.
 
 ## Done since you left
 
-- Nothing merged since 15:38.
+- **CORE-03** (17:16): one measured value (E, a friction) reruns every sim it reaches and flips their provenance labels. Probe: latch μ 0.15 → 0.10 reruns latch_contact and shot_energy. shot_energy's output is bit-identical, because the latched string x stays at −183.135 mm. [report](reports/CORE-03.md)
 - **STR-10** (15:38): draw_force can hold the limb in two supports, as the CAD does. Free root: −1.3 % force, +1.1 % energy (E 35). [report](reports/STR-10.md)
 - **TRIG-11** (14:43): the latch contacts are exact arcs. R4 at mc777_102 μ 0.15 is 0.296 mm, a FAIL. [report](reports/TRIG-11.md)
 - **CORE-27** (14:09), **VIS-01** (13:54, viewer skeleton), **CORE-20** (13:14), **BAL-02** (12:57, energy-balance model), **STR-11** (12:42), **CAD-09** (12:21).
@@ -64,24 +73,25 @@ The full history is in `ops/decisions/SUP.md`.
 What each lane still has to do under the wrap-up:
 
 - **TRIG:**
-  - TRIG-03 has been in its third and last audit since 15:53. One more failure parks it.
-  - TRIG-12 is being reworked.
-  - Then TRIG-14, TRIG-20, TRIG-21, TRIG-02, TRIG-04, TRIG-05, TRIG-06, TRIG-08, TRIG-09, TRIG-07, and finally TRIG-10, the release.
+  - TRIG-12 is running (rework 2).
+  - TRIG-03 is in rework 3 with the new direction (item 1). TRIG-21 and then TRIG-09 wait on it.
+  - TRIG-20 and TRIG-14 can start meanwhile.
+  - Then TRIG-02, TRIG-04, TRIG-05, TRIG-06, TRIG-08, TRIG-09, TRIG-07, and finally TRIG-10, the release.
 - **STR:**
-  - STR-14 (cam proposal) and STR-12 (carriage statics, rework after audit #2; one more failure parks it).
+  - STR-14 (cam proposal, rework 1, picks one-track cam D) is running.
+  - STR-12 (carriage statics) is in rework after audit #2. One more failure parks it.
   - Then STR-16 and STR-08.
-  - STR-13, STR-15 and STR-03 (the pick) wait on CAD-10 and CAD-11. STR-04 comes after the pick.
+  - STR-13, STR-15 and STR-03 (the pick) wait on CAD-10 and CAD-11. STR-13 now has CAD-10's fourth anchor revision: solve at B(−170.5, ±31.0). STR-04 comes after the pick.
 - **CORE:**
-  - CORE-03 is in audit, and CORE-05 is running.
-  - Then CORE-30, which unblocks CAD-03 and CAD-12, then CORE-28 and CORE-29. After that the lane idles.
+  - CORE-05 is running, and CORE-30 is in audit.
+  - Then CORE-28 and CORE-29. After that the lane idles.
 - **BAL:**
-  - BAL-03 is running. BAL-08 is in rework (the Ø5 reasons, item 8).
-  - Then BAL-05, BAL-11 and BAL-04. After that the lane idles.
+  - BAL-08 is running (rework). BAL-03 is in rework after audit #2.
+  - Then BAL-05 (now with both wall cases), BAL-11 and BAL-04. After that the lane idles.
 - **CAD:**
-  - CAD-03 is submitted and waits on CORE-30.
-  - CAD-10 is running, and CAD-11 is in rework.
+  - CAD-03 is in audit (AUD-M). CAD-10 is running (r4), and CAD-11 is in rework.
   - Then CAD-12, CAD-13 and CAD-14. CAD-06 comes after STR-03, and CAD-05 then CAD-07 after TRIG-10.
-- **VIS:** VIS-07 is in audit #4 and STOW-01 is in rework. Then the lane idles.
+- **VIS:** STOW-01 is in audit (AUD-W). VIS-07 is parked. Then the lane idles.
 
 ## Problems
 
@@ -101,10 +111,12 @@ What each lane still has to do under the wrap-up:
 6. **Winder housekeeping, yours:**
    - About 80 `px2v_*` / `px2aud_*` browser profiles in `%TEMP%`.
    - A uvicorn has been running on port 8765 since 2026-11-30 21:18.
-7. **Open GUI requests** gui-1796129982 and -992 (CAD-03 edits, operator declined, older than 2 h) and gui-1796134859 (the SolidWorks restart, done).
+7. **GUI requests:** none open. gui-1796129982 and -992 (the CAD-03 edits) closed as failed. gui-1796134859 (the SolidWorks restart) is done.
 
 ## Decisions taken for you
 
+- **TRIG-03 unparked after its third failed audit (17:25).** It is on your release path. The new direction keeps your insert, replaces the breaks by radiused reliefs, and adds five acceptance lines that only tighten.
+- **VIS-07 left parked**, per your wrap-up.
 - **Wrap-up (yours, 16:10) applied:**
   - 42 tasks are held.
   - TRIG-21 and BAL-11 are kept as strict dependencies of listed tasks.
@@ -122,7 +134,7 @@ What each lane still has to do under the wrap-up:
 
 ## Usage
 
-- Since 16:00: effort is medium, and every tier and loop runs on claude-opus-5-5 (your pcs.json change). No loop was removed, and none is paused.
+- Effort is medium, and every tier and loop runs on claude-opus-5-5 (your pcs.json change of 16:00). No loop has been removed, and none is paused.
 - No session has failed on a usage limit since 23:00.
-- Three audits are running: CORE-03, TRIG-03 and VIS-07. AUD-W2 on Winder is idle since BAL-08.
-- CAD-03 waits for an MSI auditor. No auditor was added.
+- Audits running: CAD-03 (AUD-M), CORE-30 (AUD-M2) and STOW-01 (AUD-W). None is queued. No auditor was added.
+- Winder is still slow: one full pytest takes 32–37 min with four suites running at once (STOW-01 at 17:07). For BAL-03 #2, AUD-W2 skipped the full suite for that reason.
