@@ -1,5 +1,7 @@
 # Nut catch blade: retention in both sliding directions (TRIG-03, review B3)
 
+> **Superseded (2026-12-01):** audit TRIG-03.1 showed that the tip step fails R9b at the tip and has no real bearing flat. See `trig03_rework.md`. Kept as history.
+
 2026-12-01, TRIG lane, Winder. Loads are `simulated` (2D latch twin, converged solver of TRIG-01, rigid parts,
 Coulomb friction). Bond and bearing stresses are `assumed` hand calcs: their constants (adhesive moduli, bond line,
 stiffness model) are not measured. Nothing here is validated.
