@@ -61,7 +61,7 @@ Command for the snapshot lines: `python -c "import json;d=json.load(open('data/c
 |---|---|---|
 | IF-3 | `Angle1` 160° (needs about 24° of rotation); lower-left fillet R2.5 (breaks into the d4.2 × 1.0 spring seat); move the locating hole +0.2306 z | hole move: 0.607 mm, no rotation, no other part touched |
 | #10 | suppress HandleStock (the handles go out of context, tried and reverted); `ExcludeFromBOM` | ExcludeFromBOM |
-| Stow clash | `D4` +0.248 per 0.5, `D6` +0.057, `D8` +0.003 (none clears); `D12` turns the whole outline; top-edge angle 3.3° (0.2 nominal, fails with play); 4.0° (0.59 nominal, about 0.30 with play); patch cut (excluded by Gabriel) | 4.0°, for CAD-15, after checking the possible sliver (6.384° face) |
+| Stow clash | `D4` +0.248 per 0.5, `D6` +0.057, `D8` +0.003 (none clears); `D12` turns the whole outline; top-edge angle 3.3° (0.2 nominal, fails with play); 4.0° (0.52 over 2.27 + 0.2, CL C3-5; the 0.59 figure was on the withdrawn 2.49); patch cut (excluded by Gabriel) | 4.0°, for CAD-15, after checking the possible sliver (6.384° face) |
 | Preload float | ground a body part in Preload and save (re-solves the free mechanisms); leave it | leave it |
 
 ## What I did not do or check
