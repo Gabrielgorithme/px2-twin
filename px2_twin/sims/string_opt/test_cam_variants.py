@@ -1,0 +1,86 @@
+"""STR-14 tests: cam proposal geometry and the draw_force cam_polylines argument."""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pytest
+
+from px2_twin.core.cad_import import load_snapshot
+from px2_twin.core.engine import load_preset
+from px2_twin.sims.draw_force.sim import SIM, _build_cam_polylines
+from px2_twin.sims.string_opt import cam_variants as cv
+
+
+@pytest.fixture(scope="module")
+def cad():
+    return load_snapshot()
+
+
+@pytest.fixture(scope="module")
+def base():
+    return load_preset(cv.PRESET)
+
+
+def _h(seg, a_deg):
+    n = (math.cos(math.radians(a_deg)), math.sin(math.radians(a_deg)))
+    return seg["r"] + seg["c"][0] * n[0] + seg["c"][1] * n[1]
+
+
+def test_cable_chain_is_g1_and_follows_its_lever_law():
+    h_s, h_e, a_s, a_e = 33.0, 13.0, -40.0, 15.0
+    segs = cv.cable_chain(h_s, h_e, a_s, a_e)
+    for s0, s1 in zip(segs[:-1], segs[1:]):
+        p0 = cv._arc_end(s0["c"], s0["r"], s0["a1"])
+        p1 = cv._arc_end(s1["c"], s1["r"], s1["a0"])
+        assert math.hypot(p0[0] - p1[0], p0[1] - p1[1]) < 1e-9  # position continuous
+        assert s0["a1"] == s1["a0"]  # same normal angle on both sides: tangent continuous
+    lin = lambda a: h_s + (h_e - h_s) * (a - a_s) / (a_e - a_s)  # noqa: E731
+    for seg in segs:
+        lo, hi = max(seg["a0"], -65.0), min(seg["a1"], 35.0)
+        for a in np.linspace(lo, hi, 7):
+            assert abs(_h(seg, a) - lin(a)) < 0.25  # arcs follow the linear lever law to 0.25 mm
+
+
+def test_cable_chain_matches_today_when_flat(cad):
+    """A constant 25 mm lever law gives today's cable track to within 0.5 % in energy and peak."""
+    base = load_preset(cv.PRESET)
+    r0 = cv.solve(dict(kind="today"), base, cad, 20.0, "scaled_25mm", 20.0, 0.0)
+    r1 = cv.solve(dict(kind="variant", s_p=1.0, h_s=25.0, h_e=24.0), base, cad, 20.0, "scaled_25mm", 20.0, 0.0)
+    assert r0["ok"] and r1["ok"]
+    assert abs(r1["peak_N"] / r0["peak_N"] - 1.0) < 0.005
+    assert abs(r1["dU_J"] / r0["dU_J"] - 1.0) < 0.005
+
+
+def test_cad11_primary_reproduces_today(cad, base):
+    """CAD-11's primary (R6 ends at 132.079 deg, then a straight and the R8 hub) solves today's build: the
+    string never leaves the R6 past 132 deg, so the result equals the twin's track to the polyline step."""
+    d = cv._design(base, 20.0, "scaled_25mm", 20.0, 0.0)
+    _, p2 = _build_cam_polylines(cad.cam, step=cv.STEP)
+    p1_new = cv._chain_to_polyline(cv.primary_segments(1.0))
+    out0, _ = SIM.solve_at_string_x(d, cad, [], length_kink_y=cv.LENGTH_KINK_Y)
+    out1, _ = SIM.solve_at_string_x(d, cad, [], length_kink_y=cv.LENGTH_KINK_Y, cam_polylines=(p1_new, p2))
+    assert abs(out1.peak_hook_N - out0.peak_hook_N) < 0.01
+    assert abs(out1.stored_energy_J - out0.stored_energy_J) < 1e-3
+    assert abs(out1.Lp0_mm - out0.Lp0_mm) < 1e-3
+    assert cv.primary_segments(1.0)[2]["a1"] == pytest.approx(cv.CAD11_PRIMARY_R6_GROOVE_END_DEG)
+
+
+def test_default_cam_is_bit_identical(cad, base):
+    """cam_polylines=None and the snapshot's own polylines passed explicitly give the same output."""
+    d = cv._design(base, 20.0, "scaled_25mm", 20.0, 0.0)
+    polys = _build_cam_polylines(cad.cam, step=d.solver.cam_polyline_step_mm)
+    a, _ = SIM.solve_at_string_x(d, cad, [], length_kink_y=cv.LENGTH_KINK_Y)
+    b, _ = SIM.solve_at_string_x(d, cad, [], length_kink_y=cv.LENGTH_KINK_Y, cam_polylines=polys)
+    assert a.model_dump() == b.model_dump()
+
+
+def test_valid_rejects_slack_and_track_end():
+    r = dict(ok=True, brace_Tp=5.0, brace_Ts=50.0, rot=90.0, W_minus_dU=0.0, dU_J=20.0,
+             prim_s=[10.0, 20.0], prim_track_len=100.0, cab_s=[10.0, 20.0], cab_track_len=100.0)
+    assert not cv.valid(r)[0]
+    r.update(brace_Tp=50.0, cab_s=[10.0, 98.5])
+    assert not cv.valid(r)[0]
+    r.update(cab_s=[10.0, 90.0])
+    assert cv.valid(r)[0]
