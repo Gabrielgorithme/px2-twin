@@ -8,7 +8,16 @@ measured. Exit code 0 only if every step passed.
 
     python px2_twin/web/3d/checks/render_checks.py [--url http://127.0.0.1:8765] [--out DIR]
 
-Needs: websocket-client (pip), Edge or Chrome installed. WebGL runs on SwiftShader (CPU).
+Needs: websocket-client (pip), Edge or Chrome installed. WebGL runs on SwiftShader (CPU) by
+default; ``--backend d3d11`` uses the PC's GPU.
+
+Headless Edge on Windows can mark its page ``hidden`` a few seconds after start (measured on
+Winder, 2026-12-01: ``document.visibilityState`` goes to ``hidden``, no animation frame is
+produced, and every ``Input.dispatchMouseEvent`` of type mouseMoved then returns after exactly
+5.0 s: a 12-move drag takes 65.2 s). The page itself is idle during those waits. The harness
+therefore turns on CDP focus emulation (``Emulation.setFocusEmulationEnabled``), which keeps the
+page visible, and records the page's visibility at every step: a step taken on a hidden page is
+reported as failed, whatever it measured.
 """
 
 from __future__ import annotations
@@ -16,6 +25,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import math
 import os
 import shutil
 import socket
@@ -56,10 +66,38 @@ def wait_http(url: str, timeout: float = 60.0) -> None:
     raise TimeoutError(url)
 
 
+def post_json(url: str, body: dict, timeout: float = 300.0) -> dict:
+    req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
+def cpu_load() -> int | None:
+    """System CPU load in percent (recorded with the result, so a run says under which load it was taken)."""
+    try:
+        out = subprocess.run(["powershell", "-NoProfile", "-Command", "(Get-CimInstance Win32_Processor | Measure-Object LoadPercentage -Average).Average"],
+                             capture_output=True, text=True, timeout=30).stdout.strip()
+        return int(float(out))
+    except Exception:
+        return None
+
+
 class CDP:
     def __init__(self, ws_url: str):
         self.ws = websocket.create_connection(ws_url, timeout=600, suppress_origin=True)  # transport only: software WebGL on a loaded PC
         self.i = 0
+        self.focus_emulation = False
+
+    def keep_visible(self):
+        """Keep the headless page visible and focused (see the module docstring)."""
+        try:
+            self.call("Emulation.setFocusEmulationEnabled", enabled=True)
+            self.focus_emulation = True
+        except Exception:
+            self.focus_emulation = False
+
+    def visibility(self) -> str:
+        return self.js("document.visibilityState")
 
     def call(self, method: str, **params):
         self.i += 1
@@ -125,9 +163,12 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=OUT_DEFAULT)
     ap.add_argument("--lite", action="store_true",
                     help="cheaper rendering for a loaded PC: 1280x800 window and ?aa=0 (no MSAA); pass criteria unchanged")
+    ap.add_argument("--backend", choices=("swiftshader", "d3d11"), default="swiftshader",
+                    help="WebGL backend: swiftshader = CPU rasteriser (default), d3d11 = the PC's GPU")
     a = ap.parse_args(argv)
     W, H = (1280, 800) if a.lite else (WIN_W, WIN_H)
     a.out.mkdir(parents=True, exist_ok=True)
+    t_run = time.time()
 
     server = None
     if a.url:
@@ -146,13 +187,15 @@ def main(argv=None) -> int:
     prof = tempfile.mkdtemp(prefix="px2v_")
     dport = free_port()
     browser = None
-    results: dict = {"base": base, "browser": browser_exe, "window": [W, H], "lite": a.lite, "steps": []}
+    results: dict = {"base": base, "browser": browser_exe, "window": [W, H], "lite": a.lite, "backend": a.backend,
+                     "cpu_load_pct_start": cpu_load(), "steps": []}
     ok_all = True
     try:
         wait_http(f"{base}/web/3d/index.html")
         browser = subprocess.Popen(
             [browser_exe, "--headless=new", f"--remote-debugging-port={dport}", f"--user-data-dir={prof}",
-             "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--hide-scrollbars",
+             *(["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] if a.backend == "swiftshader"
+               else ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"]), "--hide-scrollbars",
              f"--window-size={W},{H}", "--no-first-run", "about:blank"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
@@ -163,13 +206,17 @@ def main(argv=None) -> int:
         c.call("Page.enable")
         c.call("Runtime.enable")
         c.call("Emulation.setDeviceMetricsOverride", width=W, height=H, deviceScaleFactor=1, mobile=False)
+        c.keep_visible()
+        results["focus_emulation"] = c.focus_emulation
 
         t_start = time.time()
 
         def step(name: str, passed: bool, **data):
             nonlocal ok_all
+            vis = c.visibility()
+            passed = bool(passed) and vis == "visible"  # nothing measured on a hidden page counts
             ok_all = ok_all and bool(passed)
-            rec = {"step": name, "pass": bool(passed), "t_s": round(time.time() - t_start, 1), **data}
+            rec = {"step": name, "pass": bool(passed), "t_s": round(time.time() - t_start, 1), "page": vis, **data}
             results["steps"].append(rec)
             print(("PASS " if passed else "FAIL ") + name + " " + json.dumps(data)[:300])
 
@@ -250,7 +297,8 @@ def main(argv=None) -> int:
         readout = c.js("document.getElementById('tl-readout').innerText")
         c.shot(a.out / "05_timeline_trigger_pull_contacts_forces.png")
         step("05 timeline band click -> trigger pull frame; contact + force overlays", fr["phase"] == "trigger_pull"
-             and fr["N_ns"] == run_ns and fr["contacts"] == 2 and n_labels >= 4 and "not validated" in readout,
+             and fr["N_ns"] == run_ns and fr["contacts"] == 2 and n_labels >= 4 and "not validated" in readout
+             and "not audited" in readout,
              frame=fr, run_N_ns_N=run_ns, overlay_labels=n_labels, png="05_timeline_trigger_pull_contacts_forces.png")
 
         # 6. scrub with the slider (real drag) inside the Draw band; simulated limb and string lines
@@ -303,25 +351,94 @@ def main(argv=None) -> int:
         c.click_el("#btn-view-2d")
         time.sleep(0.6)
         grid_vis = c.js("!document.querySelector('.panels-grid').hidden")
+        # the 2D panels are painted: each canvas holds more than a flat fill
+        painted = c.js("""(()=>{const o={};for(const id of ['cv-top-xy','cv-latch-xz']){const cv=document.getElementById(id);
+            const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;const s=new Set();
+            for(let i=0;i<d.length;i+=4*53)s.add((d[i]<<16)|(d[i+1]<<8)|d[i+2]);o[id]=s.size;}return o})()""")
+        run_done = bool(__import__("re").fullmatch(r"\d+ (FAIL|WARN), \d+ (FAIL|WARN)", badge2d.strip()))
         ext = c.js("[...document.querySelectorAll('script[src],link[href],iframe[src]')].map(e=>e.src||e.href).filter(u=>!u.startsWith(location.origin))")
+        # The 2D run finished (the badge shows its counts, whatever they are) and both canvases are drawn.
         step("09 3D view served by the existing app (same origin), 2D panels still work", ready3d == "1" and grid_vis
-             and not ext and ("FAIL" in badge2d or "WARN" in badge2d), iframe_src=src, ready=ready3d, status_2d=badge2d,
-             external_urls=ext, png=["09a_main_app_2d_panels.png", "09b_main_app_3d_view.png"])
+             and not ext and run_done and all(v >= 4 for v in painted.values()), iframe_src=src, ready=ready3d,
+             status_2d=badge2d, canvas_colours=painted, external_urls=ext,
+             png=["09a_main_app_2d_panels.png", "09b_main_app_3d_view.png"])
 
         # 10. in-page self-test
         load("?selftest=1")
         st = json.loads(c.js("document.getElementById('selftest').textContent"))
-        step("10 in-page self-test", st.get("pass") is True, **{k: st[k] for k in ("parts_loaded", "frames_total", "frames_expected", "phases", "overlays", "not_validated")})
+        step("10 in-page self-test", st.get("pass") is True, **{k: st.get(k) for k in (
+            "parts_loaded", "frames_total", "frames_expected", "phases", "overlays", "not_audited", "pass_inputs",
+            "pass_truth", "orbit_moved_mm", "click_selected", "toggle_simlines", "slider_unreachable",
+            "scale_contrast", "return_chips_simulated", "mirror_labels", "ui_validated_claims")})
         # 11. pose check: simulated full-draw cam axle vs the CAD Load axle, for two presets
-        pc = {}
+        # The page's number must equal the one recomputed here from /api/run and the mesh manifest,
+        # the Notes panel must show it, and the warning badge must be on exactly when d > 1.0 mm.
+        pc, ref, shown, ok11 = {}, {}, {}, True
+        man = json.loads(urllib.request.urlopen(f"{base}{c.js('PX2V.S.meshBase')}parts.json").read())
+        ax = next(p for p in man["parts"] if p["product"] == "6X25" and p["bbox_B"][0][1] > 0)["bbox_B"]
+        cad_xy = [(ax[0][0] + ax[1][0]) / 2, (ax[0][1] + ax[1][1]) / 2]
         for pre in ("cad_baseline", "frozen_2026_11_29"):
             load(f"?preset={pre}")
             pc[pre] = c.js("PX2V.S.poseCheck")
+            run = post_json(f"{base}/api/run", {"preset": pre, "overrides": {}})
+            sim_xy = run["sims"]["draw_force"]["points"][-1]["axle_xy"]
+            ref[pre] = math.hypot(sim_xy[0] - cad_xy[0], sim_xy[1] - cad_xy[1])
+            notes = c.js("document.getElementById('notes').innerText")
+            warn = c.js("!!document.querySelector('#notes .badge.warn')")
+            bar = c.js("document.getElementById('run-badge').innerText")
+            shown[pre] = {"in_notes": f"{ref[pre]:.2f} mm" in notes, "warn_badge": warn, "bar_names_preset": f"preset {pre}" in bar}
+            ok11 = ok11 and bool(pc[pre]) and abs(pc[pre]["d_mm"] - ref[pre]) < 1e-6 and shown[pre]["in_notes"] \
+                and warn == (ref[pre] > 1.0) and shown[pre]["bar_names_preset"]
             if pre == "frozen_2026_11_29":
                 c.shot(a.out / "11_pose_check_frozen_preset.png")
-        step("11 pose check computed and shown (sim full-draw cam axle vs CAD Load axle)",
-             all(v and v["d_mm"] >= 0 for v in pc.values()),
-             d_mm={k: round(v["d_mm"], 3) for k, v in pc.items()}, detail=pc, png="11_pose_check_frozen_preset.png")
+        step("11 pose check equals an independent recomputation and is shown (sim full-draw cam axle vs CAD Load axle)",
+             ok11, d_mm={k: round(v["d_mm"], 3) for k, v in pc.items()}, d_mm_recomputed={k: round(v, 3) for k, v in ref.items()},
+             shown=shown, png="11_pose_check_frozen_preset.png")
+
+        # 12. Return is not simulated: every value assumed, flagged; mirrored halves dashed and labelled
+        load("?look=engineering&view=side&phase=return&k=0&ov=frame,simlines,checks,provenance")
+        ret = c.js("""(()=>{const r=document.getElementById('tl-readout');return {text:r.innerText.slice(0,200),
+            simulated:r.querySelectorAll('.prov-simulated').length,assumed:r.querySelectorAll('.prov-assumed').length,
+            basis:PX2V.S.cur.frame.basis,phase:PX2V.S.cur.frame.phase}})()""")
+        c.shot(a.out / "12a_return_phase_assumed.png")
+        load("?look=realistic&view=top&phase=draw&k=200&ov=frame,simlines,provenance")
+        mir = c.js("""(()=>{const g=PX2V.overlays.groups.simlines.children.filter(o=>o.isLine&&o.name.startsWith('simline:'));
+            return {lines:g.length,dashed:g.filter(l=>l.userData.dashed).map(l=>l.name.slice(8)).sort(),
+            derived:Object.keys(PX2V.S.cur.frame.derived.polylines).sort(),
+            labels:[...document.querySelectorAll('.ov-label.derived')].filter(e=>/mirror/.test(e.innerText)&&e.querySelector('.prov-assumed')).length,
+            readout:/mirrored/.test(document.getElementById('tl-readout').innerText)}})()""")
+        c.shot(a.out / "12b_mirrored_half_dashed_assumed.png")
+        step("12 Return shown as assumed (not simulated); mirrored -Y half dashed and labelled assumed",
+             ret["phase"] == "return" and ret["basis"] == "reversed" and ret["simulated"] == 0 and ret["assumed"] >= 5
+             and "ASSUMED" in ret["text"] and mir["dashed"] == mir["derived"] and len(mir["derived"]) >= 3
+             and mir["labels"] == len(mir["derived"]) and mir["readout"], return_readout=ret, mirror=mir,
+             png=["12a_return_phase_assumed.png", "12b_mirrored_half_dashed_assumed.png"])
+
+        # 13. embedded in the main app: a sidebar override reaches the 3D view and is named there
+        c.goto(f"{base}/")
+        idle = "document.getElementById('status-badge') && !/Loading|Running/.test(document.getElementById('status-badge').innerText)"
+        c.wait(idle)
+        time.sleep(0.5)
+        w0 = c.js("Number(document.querySelector('#controls-container .ctrl-row input').value)")
+        w1 = 25 if w0 != 25 else 22
+        c.js(f"(()=>{{const i=document.querySelector('#controls-container .ctrl-row input');i.value='{w1}';i.dispatchEvent(new Event('change',{{bubbles:true}}));}})()")
+        time.sleep(0.5)
+        c.wait(idle, timeout=300)
+        peak2d = c.js("[...document.querySelectorAll('#summary-metrics .k')].find(e=>e.innerText==='Peak hook').nextElementSibling.innerText")
+        c.click_el("#btn-view-3d")
+        c.wait("(()=>{const f=document.getElementById('view3d-frame');return f.contentWindow&&f.contentWindow.PX2V&&f.contentWindow.PX2V.ready&&f.contentDocument.body.dataset.ready})()", timeout=300)
+        time.sleep(1.0)
+        emb = c.js("""(()=>{const w=document.getElementById('view3d-frame').contentWindow;const S=w.PX2V.S;
+            return {overrides:S.overrides,limb_width:S.run.design.limbs_strings.limb_width_mm,
+            peak:S.run.summary.peak_hook_N.toFixed(0)+' N',bar:w.document.getElementById('run-badge').innerText,
+            notes:w.document.getElementById('notes').innerText.slice(0,160),preset:S.run.preset_name}})()""")
+        preset2d = c.js("document.getElementById('preset-select').value")
+        c.shot(a.out / "13_embed_override_reaches_3d.png")
+        step("13 embedded: sidebar override reaches the 3D view and is named there",
+             emb["limb_width"] == w1 and emb["overrides"] == {"limbs_strings.limb_width_mm": w1} and emb["peak"] == peak2d
+             and "+ 1 override" in emb["bar"] and "limbs_strings.limb_width_mm" in emb["notes"] and emb["preset"] == preset2d,
+             limb_width_before=w0, limb_width_set=w1, peak_hook_2d=peak2d, view3d=emb, preset_2d=preset2d,
+             png="13_embed_override_reaches_3d.png")
         c.ws.close()
     except Exception as exc:  # report, never hide
         ok_all = False
@@ -338,6 +455,8 @@ def main(argv=None) -> int:
             server.terminate()
         shutil.rmtree(prof, ignore_errors=True)
     results["pass"] = ok_all
+    results["cpu_load_pct_end"] = cpu_load()
+    results["elapsed_s"] = round(time.time() - t_run, 1)
     (a.out / "render_checks.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
     print("ALL PASS" if ok_all else "SOME FAILED")
     return 0 if ok_all else 1
