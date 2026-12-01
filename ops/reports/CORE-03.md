@@ -3,6 +3,69 @@ Branch `task/CORE-03`, 2026-12-01, Winder. First submission: 3 commits on `7ae94
 `origin/main` `8a74076` merged in, then 2 commits (code, report). Rework after audit 2: `origin/main` `3d65bee`
 merged in (it holds STR-06 and CORE-02; one import conflict in `core/engine.py`), then code, test, docs, report.
 Rework after audit 3: `origin/main` merged in (clean), then one commit that only converts line endings.
+Rework 5 (SUP 13:39, after audit 4 PASS: tests failed on main after the merge): `origin/main` `3494fc9` and
+`0ff4a53` merged in (both clean). Then 3 commits of code, tests and docs, plus this report.
+
+## Answer to SUP 13:39 (rework 5: `tests/test_calibration.py:159` fails on main)
+**Cause.** BAL-02 was merged into main after audit 4. It registers `shot_energy` as an engine sim
+(`requires = ["draw_force", "latch_contact"]`, `px2_twin/sims/shot_energy/sim.py:90`). Two tests of this
+task had pinned the DAG of the day. Reproduced on this branch merged with `origin/main` `3494fc9`:
+`pytest tests/test_calibration.py` gave 2 failed, 36 passed.
+
+| Test | Assertion | On main |
+|---|---|---|
+| `test_reach_map_matches_the_dag` (l.159) | reach of `latch.mu` == {latch_contact} | {latch_contact, shot_energy} |
+| `test_measured_friction_..._flips_their_inputs[latch]` (l.137) | sims rerun == {latch_contact}; every reached sim's output changes | shot_energy reruns too, to a bit-identical output |
+
+**Fix in the tests.** Both are this task's own tests and have never been on main; decision logged. They
+now state the rule instead of the list of the day. An item reaches its reader and every sim downstream of
+it. The test computes that set itself, in one topological pass over each sim's `requires`, independent of
+`calibration.descendants`. The fixed negatives stay: slot mu never reaches draw_force, stow or latch;
+latch mu never reaches draw_force, carriage, stow or slider_beam. Rerun is not change. Probe on the frozen
+preset, latch mu 0.15 -> 0.10: `shot_energy` reruns, but its output is bit-identical because the latched
+string x (-183.135 mm) does not move with friction. So the test asserts: the sims that must move do move
+(carriage_statics and slider_beam for slot, latch_contact for latch), moved ⊆ reached, and everything
+outside the reach is bit-identical. Both tests hold whatever sim a lane adds downstream, so they also hold
+with BAL-03's `shot_dynamics`.
+
+**Found while fixing it, and the larger problem.** BAL-02's `ShotEnergySim.run` calls
+`load_mass_model(design, cad)` with no overrides and declares no `calibration_namespace`. Probe, before
+this rework, on the frozen preset with the full DAG and `shot_energy.cam_mass` 22 g `measured` (probe
+value, outputs `simulated`):
+- no engine sim reran;
+- the energy balance kept the assumed 19.168 g cam (KE 16.488 J at 154 gr, unchanged);
+- in the same run, the model outside the engine applied the cam (bow virtual mass 160.57 -> 161.73 g) and
+  `summary["calibration"]` listed it as `measured`, consumed.
+
+A measurement was silently ignored by one launch model while another showed it applied. Fixed in CORE's
+paths (`core/calibration.py`, `core/engine.py`):
+
+| Change | Why | Test |
+|---|---|---|
+| `refuse_ignoring_sims`: a run that holds `<pkg>.*` items and an engine sim defined in `px2_twin/sims/<pkg>/` without `calibration_namespace = "<pkg>"` is refused before anything runs | Acceptance 4: "takes effect or raises" | `test_a_sim_that_would_ignore_its_package_items_refuses_the_run`, `test_weighed_cam_reaches_the_engine_energy_balance_or_the_run_raises` |
+| `validate_package_items`: the loader validates package items before the run, whether an engine sim or the outside runner consumes them | Once BAL's sim takes the items, the outside runner stands down. Its validation went with it, so a typo would have reached the sim mid-run | `test_package_items_are_validated_before_the_run_when_an_engine_sim_consumes_them` |
+| `item_reach`: a namespace reaches the union of every sim declaring it | The last declarer overwrote the others. BAL-03's `shot_dynamics` declares `shot_energy`, so its reach would have lost `shot_energy` | `test_two_sims_declaring_one_namespace_reach_the_union` |
+| `check_inputs` lists a calibrated package item on the checks of the engine sims that consume it | So a weighed cam flips on the checks it feeds, as E does | `test_engine_hands_namespace_items_to_the_sim_that_declares_it` (added assertion) |
+
+The engine-side fix is BAL's: `calibration_namespace = "shot_energy"`, `run(..., calibration=None)` and
+`load_mass_model(..., overrides=calibration or None)`, three lines. It is requested as
+**BAL-1796130933**, together with the "E assumed" / "masses assumed" text hard-coded in the sim's
+provenance and check note. `test_weighed_cam_reaches_the_engine_energy_balance_or_the_run_raises` holds
+in both states. Today it asserts the refusal, and that a run without `shot_energy` applies the items
+outside the engine. After BAL's change it asserts the rerun, the moved output and the
+`check_inputs` flip.
+
+**Mutations.** Each was made in a scratch copy and run against the fast tests (`C:\PX2work\run\CORE.scratch\r5\mutate.py`, `mutate_m5.py`):
+
+| Mutation | Caught by |
+|---|---|
+| M0 none (control) | 5 of 5 pass |
+| M1 engine skips `refuse_ignoring_sims` | `test_a_sim_that_would_ignore_...` |
+| M2 namespace reach overwritten, not united | `test_two_sims_declaring_one_namespace_...` |
+| M3 `check_inputs` drops package items | `test_engine_hands_namespace_items_...` |
+| M4 design items reach their reader only | `test_reach_map_matches_the_dag` |
+| M5 no validation when a run sim declares the namespace (the old behaviour) | `test_package_items_are_validated_before_the_run_...` |
+| M6 `sim_package` finds no package | `test_a_sim_that_would_ignore_...` |
 
 ## Answer to audit CORE-03.3
 | # | Finding | Fix | Shows it |
@@ -50,23 +113,27 @@ copy of the design (E also sets `E_provenance`), the content-hash cache reruns e
 whose inputs changed plus their descendants, and `summary["calibration"]` records the items applied, the
 preset values they replace, the simulations reached, and per check the provenance of every upstream item.
 Simulation-owned items (`<sim>.<item>`, today the BAL-01 moving masses) reach their consumer through one
-entry point, `calibration_items(cal, "<sim>")`, in the shape BAL's loader already takes.
-`px2-twin calibrate` runs the uncalibrated and the calibrated chain side by side, plus the launch models
-(mass model and virtual mass). No calibration: every result bit-identical.
+entry point, `calibration_items(cal, "<sim>")`, in the shape BAL's loader already takes. An engine sim takes
+them by declaring `calibration_namespace`. A run in which an engine sim of the package would ignore them is
+refused (rework 5). `px2-twin calibrate` runs the uncalibrated and the calibrated chain side by side, plus
+the launch models outside the engine (mass model and virtual mass). No calibration: every result
+bit-identical.
 
-Example values, NOT measurements (`docs/core/calibration_examples/example_E_cam.json`), frozen preset,
-all outputs `simulated`. Rerun after merging `origin/main` `8a74076` (latch_contact changed there: the
-uncalibrated trigger pull is 17.6 N, it was 17.7 N on the first submission's base):
+Probe values, NOT measurements, on the frozen preset, branch merged with `origin/main` `3494fc9` (STR-06,
+CORE-02 and BAL-02 in). All outputs `simulated`. 32 checks. `C:\PX2work\run\CORE.scratch\r5\probe_acc.py`,
+`probe_cam_targets.py`:
 
-| Item (example) | Reruns | Effect (before -> after) |
+| Item (probe) | Reruns | Effect (before -> after) |
 |---|---|---|
-| E 35 assumed -> 33 measured | all 5 sims | peak brace tension 18.7 -> 17.6 N, label assumed -> measured; peak hook 517.012 -> 487.469 N; hand force 100.9 -> 95.2 N; trigger pull 17.6 -> 16.7 N |
-| slot mu 0.20 -> 0.12 measured | carriage_statics, slider_beam (3 others from cache, bit-identical) | hand force 100.9 -> 93.4 N, dowel bending 152.9 -> 140.2 MPa |
-| latch mu 0.15 -> 0.10 measured | latch_contact only | trigger pull 17.6 -> 10.0 N |
-| cam 19.17 assumed -> 22.0 g measured | mass model + virtual mass | bow virtual mass at full draw 160.57 -> 161.73 g (with E 33); cam_I_axle stays assumed (k still estimated) |
+| E 35 assumed -> 33 measured | all 6 sims, all 6 outputs move | peak hook 517.012 -> 487.469 N; trigger pull 17.63 -> 16.67 N; bolt-floor check 12.68 -> 11.95 J; E flips on 31 of 32 checks; 11 values move, all among the 31 |
+| slot mu 0.20 -> 0.12 measured | carriage_statics, slider_beam; the 4 others from cache, bit-identical | 9 checks flip (8 sim rows + `hand_force_target`), 6 values move, all among them. With E 33 too (`example_E_slot.json`): hand force 100.9 -> 88.0 N, dowel bending 152.9 -> 132.2 MPa |
+| latch mu 0.15 -> 0.10 measured | latch_contact, shot_energy (shot_energy's output bit-identical) | trigger pull 17.63 -> 10.03 N; 13 checks flip (12 latch + `shot_energy_bolt_floor`); 1 value moves |
+| cam 19.168 assumed -> 22.0 g measured | full DAG: **refused** before anything runs (BAL-02's energy balance would ignore it; BAL-1796130933). Without shot_energy (`targets`): mass model + virtual mass outside the engine | bow virtual mass at full draw 160.57 -> 161.73 g; `cam_I_axle` 7710.05 -> 8849.21 g mm^2, stays `assumed` (k still estimated) |
+
+In no calibrated run is any check labelled `measured`.
 
 New: `px2_twin/core/calibration.py`, `docs/core/calibration.md`, `docs/core/calibration_examples/`,
-`tests/test_calibration.py` (37 tests, 10 added in the rework). Changed: `core/schema.py` (`CalibrationItem`; `CalibrationData`
+`tests/test_calibration.py` (42 tests, 4 added in rework 5). Changed: `core/schema.py` (`CalibrationItem`; `CalibrationData`
 gains `items`, `sources`, `extra="forbid"`), `core/engine.py` (`calibration=` on `run` and `sweep`),
 `core/registry.py` (`SimModule.calibration_namespace`, default None), `cli.py` (`calibrate`;
 `--calibration` on `run` and `cycle`), `api/server.py` (`calibration` in `POST /api/run`).
@@ -78,20 +145,41 @@ ignored: now refused.
 
 ## Acceptance
 1. **Measured E reruns draw_force and everything downstream and flips provenance assumed -> measured on
-   the affected checks (read per SUP 07:15: the input provenance): PASS.** All 5 sims rerun (`cache_hits` all
-   False after a cached base run); `check_inputs[...]["limbs_strings.E_GPa"]` assumed -> measured on exactly
-   the 30 checks that read E (all but `lever_rear_stop_angle`, linkage geometry); peak hook 517.0 -> 487.5 N
-   at E 35 -> 33; no check is labelled `measured` after the run (draw_force's brace checks read `simulated`
-   before and after, STR-06). `pytest tests/test_calibration.py -k measured_E`;
+   the affected checks (read per SUP 07:15: the input provenance): PASS.** All 6 sims rerun, including
+   BAL-02's shot_energy (`cache_hits` all False after a cached base run).
+   `check_inputs[...]["limbs_strings.E_GPa"]` goes assumed -> measured on exactly the 31 checks that read E:
+   all but `lever_rear_stop_angle`, which is linkage geometry. Peak hook 517.0 -> 487.5 N at E 35 -> 33. No
+   check is labelled `measured` after the run (draw_force's brace checks read `simulated` before and after,
+   STR-06). `pytest tests/test_calibration.py -k measured_E`;
    `python -m px2_twin.cli calibrate --item limbs_strings.E_GPa=33 --provenance measured --source x`.
-2. **Same for slot and latch friction: PASS, with the qualification below.** Slot mu reruns exactly
-   carriage_statics + slider_beam, latch mu exactly latch_contact; every other sim's output is
-   bit-identical (asserted); the item flips assumed -> measured in `check_inputs` of exactly the checks of
-   the reached sims (8 for slot, 12 for latch), plus `hand_force_target` for slot (a core row computed from
-   carriage_statics), and is absent from all others.
+2. **Same for slot and latch friction: PASS, with the qualification below.** Each item reruns its reader
+   and everything downstream of it, and nothing else:
+   - slot mu: carriage_statics and slider_beam;
+   - latch mu: latch_contact and shot_energy, which reruns to a bit-identical output.
+
+   Every other sim's output is bit-identical (asserted). The item flips assumed -> measured in
+   `check_inputs` of exactly the checks of the reached sims, and is absent from all others:
+   - slot: 8 checks, plus `hand_force_target` (a core row computed from carriage_statics);
+   - latch: 12 checks, plus `shot_energy_bolt_floor`.
+
    `pytest tests/test_calibration.py -k friction`. As for E, the flip is in the input-provenance map; a
    simulated check is never relabelled `measured` (SUP 07:15). See "Alternatives".
-3. **No calibration file: bit-identical: PASS.** sha256 of the full result (timings removed), base commit
+3. **No calibration file: bit-identical: PASS.** Rework 5, on all 7 presets in `data/presets/`. The
+   sha256 of the full TwinResult (timings and cache hits removed) was taken three ways: `git archive` of
+   `origin/main` `3494fc9` (BAL-02 in), the branch with `calibration=None`, and the branch with
+   `CalibrationData()`. All 21 agree per preset (`C:\PX2work\run\CORE.scratch\r5\ident.py`,
+   `id_{base,plain,empty}.json`):
+   - asbuilt_2026_11_30 `93980c6e564d6e37`
+   - asbuilt_2026_12_01 `d5005e78cffcf175`
+   - asbuilt_2026_12_01_gabriel_limits `ea6b99280cada4d3`
+   - cad_baseline `3613b3c87a54e1c4`
+   - frozen_2026_11_29 `67814101d0af9d61`
+   - frozen_cad_nut_z16 `192f8ce826b89e15`
+   - trigger_v3_candidate `f500b77dacfae9cc`
+
+   The branch passes ran on the rework-5 code before the merge of `0ff4a53`, which changed only
+   `core/drift.py`; the engine does not import it. Earlier rounds, kept for the record: sha256 of the
+   full result (timings removed), base commit
    `7ae94b4` (`docs/core/check_presets_bit_identical.py` on a `git archive`) vs branch with
    `calibration=None` and `calibration=CalibrationData()`, all equal:
    cad_baseline `264dfe107e6abb1c`, frozen_2026_11_29 `88186bfc6677b9ed`, frozen_cad_nut_z16
@@ -107,9 +195,19 @@ ignored: now refused.
    `d2e9044f08e339fc`, trigger_v3_candidate `09c78b148e2964ec`.
    The uncalibrated cycle timeline is unchanged too (the friction note still reads `(assumed input)`;
    `tests/test_cycle_contract.py` untouched and passing).
-4. **Moving masses reachable from CalibrationData through BAL-01's override path: PASS** (BAL-01 merged,
-   `8b2e402`). `shot_energy.<item>` keys; `calibration.launch_models` reruns `load_mass_model` +
-   `virtual_mass`, the launch models that exist (no shot_energy SimModule yet). Weighed cam + tip assembly
+4. **Moving masses reachable from CalibrationData: OPEN for BAL-02's energy balance, PASS for BAL-01's
+   models.** Since BAL-02 merged, a launch model runs inside the engine (`shot_energy`). It reads the masses
+   without overrides, and CORE cannot change that file (the acceptance line routes it to BAL: request
+   **BAL-1796130933**, three lines). Until BAL makes that change, a run that holds a `shot_energy.*` item
+   and the `shot_energy` sim is refused before anything runs. That includes every full-DAG door: `run`,
+   `cycle`, `calibrate`, the API. The refusal replaces a half-applied measurement, see "Alternatives",
+   rework 5. A run without that sim (`targets`) applies the items to BAL-01's models outside the engine,
+   as below. When BAL's change lands, the engine reruns the energy balance on a weighed cam with no CORE
+   change; `test_weighed_cam_reaches_the_engine_energy_balance_or_the_run_raises` then checks the rerun,
+   the moved output and the `check_inputs` flip. The probe sim shows the engine side working today
+   (`test_engine_hands_namespace_items_...`, `test_two_sims_declaring_one_namespace_...`).
+   BAL-01 path (BAL-01 merged, `8b2e402`): `shot_energy.<item>` keys; `calibration.launch_models`
+   reruns `load_mass_model` + `virtual_mass`. Weighed cam + tip assembly
    -> both `measured`, `tip_rest_mass` measured (44.0 g), `cam_I_axle` stays assumed. No provenance ->
    refused at load (pydantic, no default). Measured `cam_I_axle` 9000 g mm^2 takes effect (virtual mass
    up). Unknown item / wrong unit -> raises (BAL's loader). `pytest tests/test_calibration.py -k "cam or
@@ -153,6 +251,19 @@ Rework, audit finding 2 (a mass item in `run`, `cycle`, API):
 | b. Validate with the loader, list the item, do not run the launch models | raises | listed, not consumed: the audit's objection stands | no |
 | c. Engine validates with the loader before the DAG and reruns the launch models after it (2 loader calls + virtual mass, about 0.3 s against about 60 s for the chain on Winder) | raises, nothing has run | takes effect, result in the summary | **yes** |
 
+Rework 5: a weighed cam in a full run, now that BAL-02's `shot_energy` engine sim reads the masses
+without overrides (numbers: probe above, frozen preset, `simulated`):
+
+| Option | What the run shows | Honest | Pick |
+|---|---|---|---|
+| a. Keep as audited: apply outside the engine, list the item as consumed | Virtual mass 161.73 g with the cam `measured`; the energy balance on the assumed 19.168 g cam (KE 16.488 J at 154 gr) in the same run | no: one launch model silently ignores the measurement | no |
+| b. As a, plus a flag naming the engine sim that ignored it | Same numbers, with a note | labelled, but the line says "takes effect or raises"; two inconsistent launch results stay side by side | no |
+| c. Refuse the run before anything runs; request BAL's three-line change; a run without `shot_energy` (`targets`) still applies the items outside the engine | `calibration refused: ...` exit 2 / ValueError / HTTP 400; nothing has run | yes | **yes** |
+| d. CORE wraps or patches BAL's sim to inject the overrides | Correct numbers | yes, but edits BAL's code path from CORE (the line routes that to BAL) and would be thread-unsafe on the API's shared engine | no |
+
+c costs nothing in practice: no physical measurement is planned yet (North Star section 2). It turns
+back into "takes effect" with no CORE change once BAL's change lands.
+
 ## What I did not do or check
 - No sim code changed (other lanes). The draw_force brace checks that read `measured` with a measured E
   (raised with STR, STR-1796100134) read `simulated` since STR-06, which is on `main` and in this branch.
@@ -166,21 +277,40 @@ Rework, audit finding 2 (a mass item in `run`, `cycle`, API):
   `frozen_2026_11_29`: not run. The viewer shows nothing of calibration yet (VIS).
 - `summary["calibration"]["outside_engine"]["shot_energy"]["cad_export"]` is the absolute path BAL's loader
   returns (a `C:\PX2work\...` path, no personal data); it is not made relative here.
+- Rework 5:
+  - The "takes effect" branch of `test_weighed_cam_reaches_the_engine_energy_balance_or_the_run_raises`
+    cannot run until BAL's change lands. The engine side it relies on is covered with probe sims.
+  - Not merged with `origin/task/BAL-03` (in progress, not submitted). By reading its request: its
+    `shot_dynamics` declares `shot_energy` and requires `shot_energy`. The union reach covers that. With
+    BAL-02's sim unchanged, a full run with mass items is still refused, which the test expects.
+  - `sim_package` finds a sim by the package its class is defined in. A sim of another package that
+    reads `shot_energy`'s file without declaring the namespace cannot be seen by core.
+  - Not done: the CLI `calibrate` line "Launch models (px2_twin/sims/shot_energy, outside the engine
+    ...)" was left as is; it is accurate. `docs/core/check_presets_bit_identical.py` still lists five
+    presets; the rework-5 identity check used a scratch script over all seven.
 
 ## For the next lane
 - A calibrated run with mass items now carries the launch models:
   `res.summary["calibration"]["outside_engine"]["shot_energy"]` = `{overrides, replaces, items{value, unit,
-  provenance, source}, bow_virtual_mass_full_draw_g, full_draw_mm, bolt_g, cad_export}`. BAL: when
-  shot_energy becomes a SimModule with `calibration_namespace = "shot_energy"`, the engine sim takes
-  precedence at once; then ask CORE to drop the package from `OUTSIDE_ENGINE_CONSUMERS`.
+  provenance, source}, bow_virtual_mass_full_draw_g, full_draw_mm, bolt_g, cad_export}`, in a run that does
+  not include an engine sim of the package.
+- **BAL (request BAL-1796130933):** in `ShotEnergySim`, set `calibration_namespace = "shot_energy"`, take
+  `run(design, cad, upstream, calibration=None)` and pass `overrides=calibration or None` to
+  `load_mass_model`. Until then, every full run with a `shot_energy.*` item is refused. State the labels
+  in force in `PROVENANCE` and the bolt-floor note instead of the fixed "E assumed" / "masses assumed":
+  with E measured, the note now says "E assumed" while `check_inputs` says `E:measured`.
+  `shot_energy` stays in `OUTSIDE_ENGINE_CONSUMERS`: its runner is used only when no sim of the run
+  declares the namespace, so nothing needs to be dropped.
+- **Any lane adding an engine sim downstream of an existing one:** the calibration reach grows by
+  itself; the tests state the rule, not the list.
 - VIS: the slot friction force note in the cycle timeline ends `(measured input)` or `(assumed input)`; the
   force's `provenance` stays `simulated`. `POST /api/cycle` accepts `calibration`.
 - Calibrated run: `TwinEngine().run(design, cad, calibration=load_calibration(path))`; read
   `res.summary["calibration"]["check_inputs"][check_id]` for input labels (VIS: badge a check whose
   inputs include `assumed`).
 - A sim with its own items: `calibration_namespace = "<sim>"`, `run(..., calibration=None)`; keys
-  `<sim>.<item>` in the file. BAL: when shot_energy gets a SimModule, tell CORE to drop it from
-  `OUTSIDE_ENGINE_CONSUMERS`.
+  `<sim>.<item>` in the file. A sim defined in package `<pkg>` that holds no namespace makes every run
+  with `<pkg>.*` items raise. Several sims may declare one namespace.
 - A new design item: one line in `calibration.DESIGN_ITEMS` (request to CORE).
 - A new core row (a check not produced by an engine sim, like `hand_force_target`): one line in
   `targets.READS` naming the sims it reads, or every calibrated run raises (`calibration.check_sources`).

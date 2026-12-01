@@ -12,6 +12,11 @@ A simulation reads its calibration items through one call, `calibration_items(ca
 exactly the shape `load_mass_model(..., overrides=...)` already takes, so the loader needs no change.
 Read this file, section "The entry point".
 
+Since BAL-02 the launch models also run inside the engine. A sim of `px2_twin/sims/shot_energy/`
+takes the items by declaring `calibration_namespace = "shot_energy"`; until it does, a run holding
+mass items and that sim is refused (section "A sim that reads a package's items"; request
+BAL-1796130933).
+
 ## The file
 
 JSON, model `CalibrationData` (`px2_twin/core/schema.py`). Real files go in `data/test_data/`
@@ -190,12 +195,10 @@ and inputs all stay the same are omitted; `--all` prints them:
 ```
 PX2 calibration | preset=frozen_2026_11_29 | cad=2026-11-29_baseline
   limbs_strings.E_GPa = 33.0 [measured] (was 35.0 assumed)  source: EXAMPLE: hang test #33, 2 strips, 3-point bend, date
-      reaches: draw_force, carriage_statics, stow_kinematics, slider_beam, latch_contact
+      reaches: draw_force, carriage_statics, stow_kinematics, slider_beam, latch_contact, shot_energy
   plates_sliders.mu = 0.12 [measured] (was 0.2 assumed)  source: EXAMPLE: incline test, slider on 7075 slot, dry, 5 runs
       reaches: carriage_statics, slider_beam
-  shot_energy.cam_mass = 22.0 [measured] (was 19.167941 assumed)  source: EXAMPLE: LeftCam weighed, 0.01 g scale
-      reaches: px2_twin/sims/shot_energy/ outside the engine DAG: applied in this run, results in summary['calibration']['outside_engine']['shot_energy']
-Rerun: draw_force, carriage_statics, stow_kinematics, slider_beam, latch_contact | reused from cache: -
+Rerun: draw_force, carriage_statics, stow_kinematics, slider_beam, latch_contact, shot_energy | reused from cache: -
 Checks: value | status | label | input provenance, before -> after
   draw_force       draw_strain                  1.0 -> 1.0 | PASS -> PASS | simulated -> simulated | {E:assumed} -> {E:measured}
   draw_force       draw_brace_tension           18.7 -> 17.6 | PASS -> PASS | simulated -> simulated | {E:assumed} -> {E:measured}
@@ -225,18 +228,24 @@ Checks: value | status | label | input provenance, before -> after
   latch_contact    latch_hold_angle             1.83 -> 1.83 | FAIL -> FAIL | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
   latch_contact    latch_convergence            converged -> converged | PASS -> PASS | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
   latch_contact    latch_physical_validation    pending -> pending | WARN -> WARN | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  shot_energy      shot_energy_bolt_floor       12.68 -> 11.95 | PASS -> PASS | assumed -> assumed | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
   core_targets     hand_force_target            100.93 -> 88.0492 | WARN -> PASS | simulated -> simulated | {E:assumed,slot_mu:assumed} -> {E:measured,slot_mu:measured}
   core_targets     limb_strain_target           1.0004 -> 1.0004 | WARN -> WARN | simulated -> simulated | {E:assumed} -> {E:measured}
 Launch models (px2_twin/sims/shot_energy, outside the engine; simulated on the masses below):
-  bow virtual mass at full draw 160.57 -> 161.73 g; bolt 9.979 -> 9.979 g
-  cam_mass                       19.167941 [assumed] -> 22.0 [measured] g
-  tip_rest_mass                  43.892867 [assumed] -> 41.060808 [assumed] g
-  cam_I_axle                     7710.0493881976045 [assumed] -> 8849.207462624563 [assumed] g*mm^2
+  bow virtual mass at full draw 160.57 -> 160.57 g; bolt 9.979 -> 9.979 g
 ```
 
-The cam's inertia stays `assumed`: it is mass x k^2 and k is still the estimate. `tip_rest_mass` drops
-because `tip_assembly_total` was not weighed with the cam (BAL-01 rule: weigh and enter both).
-Entering `shot_energy.cam_I_axle` directly (a pendulum test) makes it `measured` and takes effect
+`shot_energy_bolt_floor` (BAL-02) moves with E, 12.68 -> 11.95 J against the 11 J floor. Its note still
+says "E assumed": the text is fixed in BAL's code (request BAL-1796130933, item 2). Its input map
+gives the label in force, `E:measured`.
+
+The cam, through the Python route above (every sim but `shot_energy`, same example file): bow
+virtual mass at full draw 160.57 -> 161.73 g; `cam_mass` 19.167941 `assumed` -> 22.0 `measured`;
+`tip_rest_mass` 43.892867 -> 41.060808 g, `assumed`; `cam_I_axle` 7710.05 -> 8849.21 g mm^2,
+`assumed`. All values `simulated` on example inputs. The cam's inertia stays `assumed`: it is
+mass x k^2 and k is still the estimate. `tip_rest_mass` drops because `tip_assembly_total` was
+not weighed with the cam (BAL-01 rule: weigh and enter both). Entering `shot_energy.cam_I_axle`
+directly (a pendulum test) makes it `measured` and takes effect
 (`test_measured_derived_item_takes_effect`).
 
 ## Provenance of checks: two labels
