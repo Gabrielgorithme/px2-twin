@@ -31,7 +31,7 @@
 - Lever grip: ArmSpacer centroid B(−13.35, −4.19), R 216.77 (ArmSpacer 203.21..227.46). PlateArm farthest point 228.41 from my face loops vs CORE's 227.462: CHECK which (GetBox x max −1.23).
 
 ## Next session (no SolidWorks needed)
-1. Builder fixes: limb `width_mm` = ext[0] (25.0); thickness not readable from the bbox of a bent limb (set None + reason). String seat: the hook has two R1.5 quarter arcs, centres C(−2.656, 18.669) and C(−3.025, 20.727): a 3 mm channel; report the channel axis and the handoff point's distance from it (≈0.07) instead of the nearest arc. Check the PlateArm farthest-point number.
+1. DONE (commit after 6b19b9f): limb width 25.0, string seat channel (handoff point 0.005 mm off the axis), spline-edge closure checks (18/18), PlateArm reach 227.462.
 2. `docs/cad/CAD_CHANGES_2026-12-01.md`: no CAD change; list findings (midarm Distance1, handles 21.1, Parallel2 vs Coincident18, nut pivot sim error, Parallel14 bushing, empty Ø3 hole, nut/sear corner).
 3. Requests: CORE (add `2026-12-01_asbuilt.json` to drift `KNOWN_SNAPSHOTS` + readers for the pending fields; nut pivot resolution), STR (cam z cause: Parallel2 gap 0.1213), TRIG (nut pivot z 16 not 17; nut/sear corner; bushing Parallel14; materials as assigned), SUP/CAD-03 (Distance1 1.05?, Parallel2→Coincident, HandleMiddle 21.0 or centre mate) — decisions, not edits.
 4. Report `ops/reports/CAD-02.md` with acceptance table; self-audit A–H; pytest; submit.

@@ -282,7 +282,8 @@
        3.9
       ]
      }
-    ]
+    ],
+    "unreliable_spline_edges": 0
    },
    {
     "face_y": 3.5,
@@ -780,7 +781,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "unreliable_spline_edges": 1
    },
    {
     "face_y": 7.5,
@@ -857,7 +859,8 @@
       "span_deg": 180.0,
       "dir_err": 0.0
      }
-    ]
+    ],
+    "unreliable_spline_edges": 0
    },
    {
     "face_y": 7.5,
@@ -1367,7 +1370,8 @@
        19.1
       ]
      }
-    ]
+    ],
+    "unreliable_spline_edges": 1
    }
   ]
  },
@@ -3002,13 +3006,25 @@
    }
   ],
   "provenance": "derived: PlateSliderV3-4 outer loop (face y 10.0) mapped into carriage frame C with the stow rear pin and tilt above",
-  "note": "the seat is the hook arc the Ø3 string bears on; its centre in C is the string centre when seated. The arc nearest the handoff value is reported as `value_C`.",
+  "note": "value_C is the point of the channel axis nearest the handoff value; where along the channel the string bears depends on the string angle, not fixed by the CAD",
+  "seat_channel_C": {
+   "axis_from": [
+    -2.6559,
+    18.6693
+   ],
+   "axis_to": [
+    -3.0253,
+    20.7268
+   ],
+   "width_mm": 3.0,
+   "description": "two R1.5 quarter arcs joined by straight walls: a 3 mm channel; a seated Ø3 string centre lies on this axis"
+  },
+  "handoff_point_on_axis_t": 0.4033,
+  "handoff_point_distance_from_axis_mm": 0.005,
   "value_C": [
-   -2.6559,
-   18.6693
-  ],
-  "seat_radius_mm": 1.5,
-  "delta_vs_handoff_mm": 0.8431
+   -2.8049,
+   19.4991
+  ]
  },
  "y_extents": {
   "provenance": "CAD: levels of the planar faces normal to y",
@@ -3114,7 +3130,8 @@
    203.2138,
    227.462
   ],
-  "plate_arm_farthest_point_mm": 228.4108,
+  "plate_arm_farthest_point_mm": 227.462,
+  "plate_arm_farthest_note": "from the line/arc/spline edges of all PlateArm-1 outer loops; 11 spline edges whose API tessellation did not close the loop were left out (the CORE value 227.462 is the farthest vertex)",
   "armspacer_screw_axes_B": [
    [
     -8.7014,
@@ -3184,8 +3201,9 @@
    97.546,
    265.481
   ],
-  "width_mm": 97.546,
-  "thickness_mm": 25.0,
+  "width_mm": 25.0,
+  "thickness_mm": null,
+  "thickness_note": "not readable from the bounding box of a bent limb (the two larger extents are the curved length and its sagitta); TRANSLATION_SHEET gives a 25 x 5 stadium",
   "source": "CAD-01 mesh 25mm_Limb__Default.stl (part frame bounding box; tessellation 0.1 mm class)",
   "material": "GFRP UD glass-epoxy (bow limb), PX2 Materials.sldmat",
   "material_card": {
@@ -4169,6 +4187,36 @@
    "check": "front_arc_R17",
    "pass": true,
    "detail": "17.0"
+  },
+  {
+   "check": "closed_loop_NutV2-1_y3.4",
+   "pass": true,
+   "detail": "spline edges with loose ends"
+  },
+  {
+   "check": "closed_loop_Sear-1_y5.25",
+   "pass": true,
+   "detail": "spline edges with loose ends"
+  },
+  {
+   "check": "closed_loop_TriggerLeft-1_y5.25",
+   "pass": true,
+   "detail": "spline edges with loose ends"
+  },
+  {
+   "check": "closed_loop_TriggerRight-1_y-5.25",
+   "pass": true,
+   "detail": "spline edges with loose ends"
+  },
+  {
+   "check": "closed_loop_PlateSliderV3-4_y10.0",
+   "pass": true,
+   "detail": "spline edges with loose ends"
+  },
+  {
+   "check": "closed_loop_ArmSpacer-1_y4.5",
+   "pass": true,
+   "detail": "spline edges with loose ends"
   },
   {
    "check": "fd_rear_pin_on_rear_path",

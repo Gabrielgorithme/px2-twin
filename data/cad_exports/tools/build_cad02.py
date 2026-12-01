@@ -111,6 +111,24 @@ def loop_pts(segs, n=200):
     return pts
 
 
+def bad_polylines(segs):
+    """Spline edges whose tessellated ends do not meet a neighbouring vertex (the API tessellation went astray)."""
+    ends = []
+    for s in segs:
+        if s["type"] in ("line", "arc"):
+            ends += [s["p0"], s["p1"]]
+        elif s["type"] == "polyline":
+            ends += [s["pts"][0], s["pts"][-1]]
+    bad = []
+    for s in segs:
+        if s["type"] == "polyline":
+            for e in (s["pts"][0], s["pts"][-1]):
+                if sorted(math.dist(e, q) for q in ends)[1] > 1e-3:
+                    bad.append(s)
+                    break
+    return bad
+
+
 def ylevels(comp):
     return sorted({f["y"] for f in faces(comp)})
 
@@ -206,7 +224,8 @@ for f in mid_faces:
         if not lp["outer"]:
             xs = [p[0] for s in lp["segments"] for p in sample(s, 20)]
             if max(xs) - min(xs) > 50:
-                slot_loops.append({"face_y": f["y"], "x_range": r4([min(xs), max(xs)]), "segments": lp["segments"]})
+                slot_loops.append({"face_y": f["y"], "x_range": r4([min(xs), max(xs)]), "segments": lp["segments"],
+                                   "unreliable_spline_edges": len(bad_polylines(lp["segments"]))})
 arcs_front = sorted({(s["r"], tuple(s["c"])) for L in slot_loops for s in L["segments"] if s["type"] == "arc" and s["r"] > 10},
                     key=lambda t: t[0])
 c0 = None
@@ -271,6 +290,8 @@ nut_pivot = {
 }
 
 # ------------------------------------------------------------------ latch polygons
+for _c, _y in [(NUT, 3.4), ("A. Slider-1/Sear-1", 5.25), ("A. Slider-1/TriggerLeft-1", 5.25), ("A. Slider-1/TriggerRight-1", -5.25), ("A. Slider-1/PlateSliderV3-4", 10.0), ("A. Arm-1/ArmSpacer-1", 4.5)]:
+    CHECKS.append(check(f"closed_loop_{_c.split('/')[-1]}_y{_y}", not bad_polylines(outer_loop(_c, _y)), "spline edges with loose ends"))
 latch = {"provenance": "CAD: outer loop of one y-face per part, true lines and arcs in B (x, z); arcs carry c, r, p0, p1, pm, ccw, span_deg",
          "parts": {}}
 for comp, y, role in [(NUT, 3.4, "nut, face at y +3.4 (boss 6.8, MidPlane)"),
@@ -324,11 +345,21 @@ string_seat = {
     "provenance": "derived: PlateSliderV3-4 outer loop (face y 10.0) mapped into carriage frame C with the stow rear pin and tilt above",
     "note": "the seat is the hook arc the Ø3 string bears on; its centre in C is the string centre when seated. The arc nearest the handoff value is reported as `value_C`.",
 }
-if hook_arcs:
-    near = min(hook_arcs, key=lambda a: math.dist(a["c_C"], (-2.8, 19.5)))
-    string_seat["value_C"] = near["c_C"]
-    string_seat["seat_radius_mm"] = near["r"]
-    string_seat["delta_vs_handoff_mm"] = round(math.dist(near["c_C"], (-2.8, 19.5)), 4)
+seat_arcs = [a for a in hook_arcs if abs(a["r"] - 1.5) < 1e-3]
+if len(seat_arcs) == 2:
+    a, b = seat_arcs[0]["c_C"], seat_arcs[1]["c_C"]
+    h = (-2.8, 19.5)
+    ux, uz = b[0] - a[0], b[1] - a[1]
+    t = ((h[0] - a[0]) * ux + (h[1] - a[1]) * uz) / (ux * ux + uz * uz)
+    foot = (a[0] + t * ux, a[1] + t * uz)
+    string_seat["seat_channel_C"] = {"axis_from": a, "axis_to": b, "width_mm": 3.0,
+                                     "description": "two R1.5 quarter arcs joined by straight walls: a 3 mm channel; a seated Ø3 string centre lies on this axis"}
+    string_seat["handoff_point_on_axis_t"] = round(t, 4)
+    string_seat["handoff_point_distance_from_axis_mm"] = round(math.dist(h, foot), 4)
+    string_seat["value_C"] = r4(foot)
+    string_seat["note"] = "value_C is the point of the channel axis nearest the handoff value; where along the channel the string bears depends on the string angle, not fixed by the CAD"
+else:
+    FAILS.append(f"string seat: expected two R1.5 hook arcs, found {seat_arcs}")
 
 # ------------------------------------------------------------------ y extents
 def yr(comp):
@@ -362,16 +393,20 @@ for (x0, z0), (x1, z1) in zip(asp, asp[1:] + asp[:1]):
     A += cr; cx += (x0 + x1) * cr; cz += (z0 + z1) * cr
 A /= 2; cx /= 6 * A; cz /= 6 * A
 arm_pts = []
+arm_bad = 0
 for f in faces("A. Arm-1/PlateArm-1"):
     for lp in f["loops"]:
         if lp["outer"]:
-            arm_pts += loop_pts(lp["segments"], 100)
+            bad = bad_polylines(lp["segments"])
+            arm_bad += len(bad)
+            arm_pts += loop_pts([sg for sg in lp["segments"] if sg not in bad], 100)
 grip = {
     "proposed_grip_point_B": [round(cx, 4), round(cz, 4)],
     "definition": "centroid of the ArmSpacer-1 side profile (face y +4.5): the only cross-member between the two lever plates at the tip, i.e. where a hand pulling the lever closes on it",
     "radius_from_lever_pivot_mm": round(math.dist((cx, cz), P), 4),
     "armspacer_radius_range_mm": [round(min(math.dist(p, P) for p in asp), 4), round(max(math.dist(p, P) for p in asp), 4)],
     "plate_arm_farthest_point_mm": round(max(math.dist(p, P) for p in arm_pts), 4),
+    "plate_arm_farthest_note": f"from the line/arc/spline edges of all PlateArm-1 outer loops; {arm_bad} spline edges whose API tessellation did not close the loop were left out (the CORE value 227.462 is the farthest vertex)",
     "armspacer_screw_axes_B": [one("A. Arm-1/ArmSpacer-1", 3.1, (-8.70, -6.76)), one("A. Arm-1/ArmSpacer-1", 3.1, (-14.90, -6.80))],
     "pose": "stow (saved Load pose)",
     "provenance": "derived from CAD geometry; the choice of ArmSpacer centroid as the hand's line of action is an assumption (no grip feature exists in the CAD)",
@@ -408,7 +443,8 @@ lo, hi = stl_extents(limb_mesh)
 ext = sorted(round(hi[j] - lo[j], 3) for j in range(3))
 limb = {
     "part_frame_extents_mm_sorted": ext,
-    "width_mm": ext[1], "thickness_mm": ext[0],
+    "width_mm": ext[0], "thickness_mm": None,
+    "thickness_note": "not readable from the bounding box of a bent limb (the two larger extents are the curved length and its sagitta); TRANSLATION_SHEET gives a 25 x 5 stadium",
     "source": f"CAD-01 mesh {limb_mesh.name} (part frame bounding box; tessellation 0.1 mm class)",
     "material": "GFRP UD glass-epoxy (bow limb), PX2 Materials.sldmat",
     "material_card": {"EX_GPa": 40.0, "NUXY": 0.28, "DENS_kg_m3": 1900, "SIGXT_MPa": 900,
