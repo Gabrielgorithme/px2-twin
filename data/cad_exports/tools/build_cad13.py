@@ -9,7 +9,7 @@ Reads only committed files:
   data/cad_exports/2026-11-30_v1/{transforms,mass_properties}.json   CAD-01 pack (Preload poses, old masses, landmarks)
 Writes:
   data/cad_snapshots/2026-12-01_CAD-13_limb_root_screw.json
-  data/cad_exports/2026-12-01_CAD-13/{transforms.json, mass_properties.json, checks.json}
+  data/cad_exports/2026-12-01_CAD-13/{transforms.json, mass_properties_delta.json, checks.json}
 Run: python data/cad_exports/tools/build_cad13.py   (prints "N/N checks pass")
 """
 import json
@@ -291,7 +291,7 @@ SNAP_OUT.write_text(json.dumps(snapshot, indent=1, ensure_ascii=False) + "\n", e
 (EX / "transforms.json").write_text(json.dumps({"convention": "p_B = p_part @ R + T (row vectors), mm; same as the CAD-01 pack",
                                                 "provenance": {"Load": "CAD", "Preload": "derived"},
                                                 "components": transforms}, indent=1) + "\n", encoding="utf-8")
-(EX / "mass_properties.json").write_text(json.dumps({"provenance": {"mass_com": "assumed (CAD volume x density)"},
+(EX / "mass_properties_delta.json").write_text(json.dumps({"provenance": {"mass_com": "assumed (CAD volume x density)"},
                                                      "parts": masses}, indent=1) + "\n", encoding="utf-8")
 (EX / "checks.json").write_text(json.dumps(checks, indent=1) + "\n", encoding="utf-8")
 for c in checks:

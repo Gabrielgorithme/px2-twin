@@ -38,7 +38,10 @@ Noticed and fixed within the task: the counterbore had taken 68 % of the cushion
 | 2 | Backup before the first edit; no renamed file or title; no rebuild error, missing or over-defined mate; saved after each step | **PASS** | `_backups/PX2_backup_2026-12-01_CAD-13_SW.zip` 157 files, `testzip` None, made before the first edit. A. Riser What's Wrong empty in Load and Preload. PX2 has 0 mate errors; its What's Wrong shows only the pre-existing `MirrorA. Cam-3` warning (the 6 broken mirrored-hardware mates of CAD-00, files untouched). No file renamed; instances `M3x6-n` became `M3x8-n` because SolidWorks names instances after the part file. Saved after the holder, the cushion, A. Riser and PX2. On reopen, 0 components had moved | `raw/session_cad13.json`; checks `whats_wrong_only_the_known_MirrorA_Cam_warning`, `only_the_screws_moved`, `backup_zip_testzip_clean` |
 | 3 | Change log: before and after, clearances in mm | **PASS** | table above, in the change log and in snapshot `before` / `after` | `docs/cad/CAD_CHANGES_2026-12-01_CAD-13.md` |
 
-Tests: `PY -m pytest -q` (full suite, see the end of this report).
+Tests (full suite `PY -m pytest -q -p no:cacheprovider` on commit 1364b30, MSI, exit 1, **10 failed**):
+- **5 were caused by this task and are fixed.** `shot_energy/test_sim.py` ×3 and `tests/test_calibration.py` ×2 failed because `px2_twin/sims/shot_energy/masses.py` picks the newest `data/cad_exports/<id>` holding a `mass_properties.json` as the full CAD pack. My delta folder had that file name, so it was picked (`FileNotFoundError ... 2026-12-01_CAD-13\groups.json`; speed 147.86 against 147.36 ± 0.3). The file is renamed `mass_properties_delta.json`. Rerun of `px2_twin/sims/shot_energy/` and `tests/test_calibration.py`: **84 passed**, exit 0.
+- **5 remain, the drift stale gate, by design.** `tests/test_drift.py::test_cli_exit_codes`, `::test_cad02_snapshot_and_cad01_pack_are_classified_and_read`, `::test_missing_positions_file_is_a_failure_not_a_skip`, `::test_unparsable_snapshot_is_exit_2` and `::test_quoted_matches_are_tagged_in_the_cli` all exit 3, because the new snapshot and export are not yet classified in drift.py. That is CORE's path. The supervisor folded request CORE-1796145375 into **CORE-28** (priority 1, "lands with CAD-13's entry"). No test, threshold or drift file was touched. These 5 are a **FAIL until CORE-28 merges**.
+- Every other test in the first run passed.
 
 ## Assumptions
 - Limb reference positions are CAD-09's: tension face n 2.50 (straight) and n 2.85 (straight limb seated on the crown apex n −2.15). CAD geometry, derived.
@@ -62,12 +65,13 @@ Within A: M3x4 / M3x6 / M3x8 fit (1.0 / 3.0 / 5.0 mm of thread in TPU); M3x10 to
 - **Under load:** whether the TPU thread holds the torque, and how much the cushion creeps. The squeeze is not quantified.
 - **Mechanism poses:** interference was run in the saved Load pose (stow) and in Preload. Catch, mid-stroke, full draw and rear stop were not run as separate poses. The argument for skipping them: every part of A. Arm, A. Slider and A. Handles lies within |y| ≤ 45.0, the screws lie at |y| 79.8…91.6, and those mechanisms move in x and z only.
 - **Full CAD export pack:** not regenerated (CAD-07). The delta export covers the three changed parts and the four screws.
-- **Drift detector:** the new snapshot and export are not classified yet. Request **CORE-1796145375**. Until CORE classifies them, `tests/test_drift.py::test_cli_exit_codes` and `::test_cad02_snapshot_and_cad01_pack_are_classified_and_read` fail with exit 3, the intended stale gate. No test or drift file was touched.
+- **Drift detector:** the new snapshot and export are not classified yet. Request **CORE-1796145375**, now **CORE-28**. Until CORE classifies them, `tests/test_drift.py::test_cli_exit_codes` and `::test_cad02_snapshot_and_cad01_pack_are_classified_and_read` fail with exit 3, the intended stale gate. No test or drift file was touched.
 - The machined holders: the Ø2.5 hole must be opened to Ø3.1, removing the thread. The cushions must be reprinted. Gabriel's to do, not modelled.
 - The mass total does not include the CAD-03 / CAD-09 deltas.
 
 ## For the next lane
 - **STR** (STR-1796145456): the screw is no longer on the limb side. The cushion flat is 29.66 mm² with an open Ø2.5 hole at (s 11.93, w ±1.1). The squeeze is unchanged at 0.85. CAD-09's `screw_M3x6.can_it_reach_the_limb` is superseded by `2026-12-01_CAD-13_limb_root_screw.json`.
-- **BAL** (BAL-1796145463): +0.847 g; `data/cad_exports/2026-12-01_CAD-13/mass_properties.json`.
+- **BAL** (BAL-1796145463): +0.847 g; `data/cad_exports/2026-12-01_CAD-13/mass_properties_delta.json`.
 - **CORE** (CORE-1796145375): classify `2026-12-01_CAD-13_limb_root_screw.json` and `2026-12-01_CAD-13` in drift.py. The names will not change.
 - **VIS / exports:** use `meshes/M3x8__Default.stl` and `transforms.json` of the delta folder for `A. Riser-1/M3x8-1..4`, replacing the four `M3x6` riser instances. The holder and cushion meshes there replace the CAD-01 ones. `A. Slider-1/M3x6-1` (trigger group) is a different screw and is unchanged.
+- **CAD** (open request CAD-1796146663 from STR, LeftCam Ø6.97 holes): not part of this task; not answered here.
