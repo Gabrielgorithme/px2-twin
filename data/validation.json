@@ -1,0 +1,231 @@
+{
+ "schema": 1,
+ "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its package and the CAD they ran on. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
+ "generated_from": {
+  "ref": "0be01a01ba2738384c3b6828ccf78d755846af74",
+  "states": "ops/state/*.json (state done)",
+  "audits": "ops/audits/<task>.<n>.md (PASS)"
+ },
+ "sims": {
+  "carriage_statics": {
+   "audits": [],
+   "files": {},
+   "note": "no passed audit has changed or reviewed this sim package (seed from ops/state)"
+  },
+  "draw_force": {
+   "audits": [
+    {
+     "task": "STR-11",
+     "audit_report": "ops/audits/STR-11.1.md",
+     "commit": "df1d1bb866fd53612b2b46e19354bfe8d1cb17c4",
+     "merged_as": "2fe13c697a8ecfa1286af16809be756902fda038"
+    },
+    {
+     "task": "BAL-02",
+     "audit_report": "ops/audits/BAL-02.4.md",
+     "commit": "b0ef4d9631a1176d395ca50fcc0dc0fe03fff72f",
+     "merged_as": "7991a502d2ed6bb1110582b26a5bbcedb495a53b"
+    }
+   ],
+   "cad_snapshot": {
+    "id": "2026-11-29_baseline",
+    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
+   },
+   "cad_inputs": {
+    "patterns": [],
+    "files": {}
+   },
+   "files": {
+    "px2_twin/sims/draw_force/__init__.py": {
+     "sha256": "31412ea51fac1c5a227fd4af4353e58b2e892eb443afe7fdccc4e8e5c515da1b",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/draw_force/schema.py": {
+     "sha256": "286a69d3d76742f289e5d8e19d087735a13130fccdec734b60885bf4012335f5",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/draw_force/sim.py": {
+     "sha256": "2c033a1f365c702bfc6d207b1f13ef7f58e810bb73ed469ab5d678c543cca811",
+     "task": "STR-11"
+    },
+    "px2_twin/sims/draw_force/test_sections_ripped.py": {
+     "sha256": "dfff151db046920fac0886be8e1aff120a576bad34d690f545eb1cf4b1028a30",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/draw_force/test_sim.py": {
+     "sha256": "840251047e5d3baa72090b623b79f75e4616c2bbea55f89abe668601bdbeaba5",
+     "task": "BAL-02"
+    }
+   }
+  },
+  "latch_contact": {
+   "audits": [
+    {
+     "task": "TRIG-18",
+     "audit_report": "ops/audits/TRIG-18.1.md",
+     "commit": "aecda166e2418311bfd74bff8cab96c1411d440a",
+     "merged_as": "feefe8c3231bec725e7d6e0e853ee9907d2428dc"
+    },
+    {
+     "task": "TRIG-16",
+     "audit_report": "ops/audits/TRIG-16.3.md",
+     "commit": "75878899145448e6795b1382c89f01d409af0584",
+     "merged_as": "3ae9fbbe3967124f2142374539681121c92ccfab"
+    },
+    {
+     "task": "CORE-19",
+     "audit_report": "ops/audits/CORE-19.2.md",
+     "commit": "4bb9e06b7126254d015655d3f20ab83a43093a51",
+     "merged_as": "7113cf7b1402a8b95a38dce4f4aec29786fea450"
+    }
+   ],
+   "cad_snapshot": {
+    "id": "2026-11-29_baseline",
+    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
+   },
+   "cad_inputs": {
+    "patterns": [
+     "data/cad_snapshots/2026-12-01_asbuilt.json",
+     "data/cad_snapshots/trigger_v3_*.json"
+    ],
+    "files": {
+     "data/cad_snapshots/2026-12-01_asbuilt.json": "716df6dcff676185658f932076775cee3a29a1d7f681c8dd42e632cfa5ea76d9",
+     "data/cad_snapshots/trigger_v3_candidate.json": "2031d4379109294cb9ada64154c1c856d636aae7d996d9cc7b6da9d9d302ec09",
+     "data/cad_snapshots/trigger_v3_midarm_keepout.json": "bf4d18a4d680b71bbb07b9cc37807a56e122d26f34810bed20384498c2557deb",
+     "data/cad_snapshots/trigger_v3_spec_B.json": "188f6f07e7b2cad4d3b4ed16b4bd65df0ab3637d8f690a2a2ecc39a457909368"
+    }
+   },
+   "files": {
+    "px2_twin/sims/latch_contact/__init__.py": {
+     "sha256": "c3ac3ffc656370d4143f1b1d6ce9b11108c6a4cb84b2951ed09c7acda4cb23f7",
+     "task": "CORE-19"
+    },
+    "px2_twin/sims/latch_contact/asbuilt_geometry.py": {
+     "sha256": "9398f13280c921e56c14f10098da2e1556bc6c7d4fb1cc6499c57da39dc1ee7f",
+     "task": "TRIG-16"
+    },
+    "px2_twin/sims/latch_contact/profile_spec.py": {
+     "sha256": "3e20cf6839523fec6e9eeaad05424c35c79fc2752a2dad256dbb4223d8394f06",
+     "task": "CORE-19"
+    },
+    "px2_twin/sims/latch_contact/schema.py": {
+     "sha256": "c2b8606db2816ed3a627fc5c8394f198595deb133cfdb4de79e06a53bade4f3f",
+     "task": "CORE-19"
+    },
+    "px2_twin/sims/latch_contact/sim.py": {
+     "sha256": "0259e23aad4cdda06651892a0101aa632a3b5d4818afe217f658f5d5303cf1d1",
+     "task": "TRIG-18"
+    },
+    "px2_twin/sims/latch_contact/test_asbuilt_geometry.py": {
+     "sha256": "4f223c8c27ede592ddb4d931c6f73ab6fcf9584c1afadcd19eee16f04354311f",
+     "task": "TRIG-16"
+    },
+    "px2_twin/sims/latch_contact/test_sim.py": {
+     "sha256": "14ab743d8352bf420a7023bb45959609eaebc18d94ac7b2f9123fc6dacff0dad",
+     "task": "CORE-19"
+    },
+    "px2_twin/sims/latch_contact/test_trig01.py": {
+     "sha256": "3613efed804a34c81eef194642e9632739042de242fadd473c980e4ed9a45dff",
+     "task": "CORE-19"
+    },
+    "px2_twin/sims/latch_contact/test_trig18.py": {
+     "sha256": "88783bf71a53525f4033164d93f77c185fda94be5a44f37c3046840c2bf5d79e",
+     "task": "TRIG-18"
+    },
+    "px2_twin/sims/latch_contact/test_twin_fixes.py": {
+     "sha256": "869c09c4ed5c7e8b3bd6b1d27f62cce2b9f399572fc5754c5a1c2f2f64a49a2c",
+     "task": "CORE-19"
+    },
+    "px2_twin/sims/latch_contact/trigger_v3.py": {
+     "sha256": "4577872d2f956367af4bf2c529f05fdbef2562b5dead9b3264b03074a2afd079",
+     "task": "CORE-19"
+    }
+   }
+  },
+  "shot_energy": {
+   "audits": [
+    {
+     "task": "BAL-02",
+     "audit_report": "ops/audits/BAL-02.4.md",
+     "commit": "b0ef4d9631a1176d395ca50fcc0dc0fe03fff72f",
+     "merged_as": "7991a502d2ed6bb1110582b26a5bbcedb495a53b"
+    }
+   ],
+   "cad_snapshot": {
+    "id": "2026-11-29_baseline",
+    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
+   },
+   "cad_inputs": {
+    "patterns": [
+     "data/cad_exports/*/mass_properties.json",
+     "data/cad_exports/*/groups.json",
+     "data/cad_exports/*/transforms.json"
+    ],
+    "files": {
+     "data/cad_exports/2026-11-30_v1/groups.json": "a75132c0856fe53d497197919e2b4027d4c74dbae2a3e072ba95bad95de5fb0a",
+     "data/cad_exports/2026-11-30_v1/mass_properties.json": "e9155559a98413686e19535b4568c8e92c5db4f275fb3c86e33719ce30a0d138",
+     "data/cad_exports/2026-11-30_v1/transforms.json": "3afc9bbef14c6b821e41e07818cc89a31b47ff03e560b5dcae88385a1e7b3daf"
+    }
+   },
+   "files": {
+    "px2_twin/sims/shot_energy/__init__.py": {
+     "sha256": "bae8814d33c1f17274566be803da56ed8019fdfcca41dd1819c33f029511366c",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/domain_scan.py": {
+     "sha256": "684cc13f309c7d943b677ec8663cc5f3d99830ba5ec00e4d9b4f3770d7cf7f5d",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/elastic.py": {
+     "sha256": "2c6409d1dadda0ebed751b2aaddf7ce239ae52188323d29413515a64d00396c7",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/energy.py": {
+     "sha256": "3ae50d50ed5b3c6184f80656c4b5da1d62d83c5a40c11a958280eb93a026ead1",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/masses.py": {
+     "sha256": "ee575a6bfe27c36130c1b3ab94c4ce0bbdb84e804a00deebb7f8cdbc878717b6",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/moving_masses_v1.json": {
+     "sha256": "f8d95bd419243aec11d3be1b7cef5a7da55d613729e3e10d5d936c71b561232c",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/schema.py": {
+     "sha256": "53f9cd207d2d7191fb21e386523135db7dc84621e22eae599859c7e9ed65f720",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/sim.py": {
+     "sha256": "1fa8dc503dd2a0ab7654817f7d953c3bc369c65ffed0b40e3f4e112b8da22a22",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/study.py": {
+     "sha256": "333471e6d248a870a4ec5a0f732fa8c74251f4315de1a46f587dc78198b40ab4",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/test_masses.py": {
+     "sha256": "fa1cac8e6ac5557da46787279d8d5bbaf1a021ce67b2c239ce5ea536553e58ec",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/test_sim.py": {
+     "sha256": "b0ecddeb30ed1febd0e584963b4cafbc07388c384ab71e1c77882e5dab9a1bce",
+     "task": "BAL-02"
+    }
+   }
+  },
+  "slider_beam": {
+   "audits": [],
+   "files": {},
+   "note": "no passed audit has changed or reviewed this sim package (seed from ops/state)"
+  },
+  "stow_kinematics": {
+   "audits": [],
+   "files": {},
+   "note": "no passed audit has changed or reviewed this sim package (seed from ops/state)"
+  }
+ }
+}

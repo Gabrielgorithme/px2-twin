@@ -1,4 +1,4 @@
-# PX2 cycle timeline contract, v1.0.0
+# PX2 cycle timeline contract, v1.1.0
 
 Published 2026-12-01 by CORE (task CORE-04). This is the interface between the simulations and the 3D viewer (VIS) and the shot models (BAL). VIS and BAL build against it and file a request to CORE for any field they miss (`px2ops.py request CORE "..."`). Missing fields become later CORE tasks; they are added without breaking v1 (section 9).
 
@@ -183,3 +183,7 @@ A new sim gets an adapter in `cycle_adapters.py` (`adapt_<sim>`, registered in `
 ## 9. Versioning
 
 `CONTRACT_VERSION` is semver. 1.0.0 is the first version on `main`; the draft audited on 2026-12-01 (audit CORE-04 #1) was never merged and differs from it (basis flag, friction forces, `string_primary_left/right`, limb-tip poses, `trigger_breakaway_force_N`), and so does the second draft (audit CORE-04 #2: `evaluated` decided from the frame data, bushing outlines, `line_contacts`). A minor version adds fields, parts, segments or scalars; v1 readers keep working if they ignore unknown keys. A major version renames or removes a field or changes a convention in section 5. The default u spans are not part of the contract.
+
+### 1.1.0 (CORE-05, 2026-12-01)
+
+Added `CycleTimeline.validation` (default `null`): the audit status of every sim and the aggregation gate, the `ValidationReport` of `px2_twin.core.validation` as a dict (`sims.<name>.status` = `audited` / `changed` / `unaudited`, `audit_current`, `chain_current`, `reasons`, `audits`; `gate.open`, `gate.blocking`). `POST /api/cycle` fills it; with `u` the response is `{"contract_version", "sample", "validation"}`. A timeline built in Python with `CycleModel.timeline()` leaves it `null`; call `engine.validation(cad)` for it. The viewer badges a sim whose `chain_current` is false. These are audit flags, not physical validation (NORTH_STAR section 2). See `docs/core/validation.md`.

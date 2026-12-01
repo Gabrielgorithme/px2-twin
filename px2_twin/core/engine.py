@@ -173,6 +173,17 @@ class TwinEngine:
             )
         return rows
 
+    def validation(self, cad: CadSnapshot | None = None, targets: list[str] | None = None):
+        """Audit status of every sim in the run and the aggregation gate (CORE-05, data/validation.json).
+
+        Returns px2_twin.core.validation.ValidationReport. ``cad`` is the CadSnapshot of the run (None:
+        the snapshot file of each audit is checked, not a run). Reads files only; runs no sim.
+        """
+        from px2_twin.core.validation import evaluate
+
+        order = self.execution_order(targets)
+        return evaluate({n: list(self.sims[n].requires) for n in order}, cad=cad)
+
 
 def _build_summary(sims: dict[str, dict[str, Any]], checks: list[CheckResult]) -> dict[str, Any]:
     s: dict[str, Any] = {

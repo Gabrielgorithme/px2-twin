@@ -90,7 +90,9 @@ def run_twin(req: RunRequest):
         design = apply_overrides(base, req.overrides)
         cad = load_snapshot(req.cad_snapshot)
         res = ENGINE.run(design, cad=cad, targets=req.targets, preset_name=req.preset)
-        return res.model_dump()
+        body = res.model_dump()
+        body["validation"] = ENGINE.validation(cad=cad, targets=req.targets).model_dump()  # CORE-05
+        return body
     except (FileNotFoundError, KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -107,9 +109,13 @@ def run_cycle(req: CycleRequest):
         cad = load_snapshot(req.cad_snapshot)
         res = ENGINE.run(design, cad=cad, preset_name=req.preset)
         cm = CycleModel.from_result(res, cad=cad, engine=ENGINE)
+        validation = ENGINE.validation(cad=cad).model_dump()  # CORE-05, contract 1.1.0
         if req.u is not None:
-            return {"contract_version": CONTRACT_VERSION, "sample": cm.sample(req.u).model_dump()}
-        return cm.timeline(n=req.n, include_shapes=req.include_shapes).model_dump()
+            return {"contract_version": CONTRACT_VERSION, "sample": cm.sample(req.u).model_dump(),
+                    "validation": validation}
+        tl = cm.timeline(n=req.n, include_shapes=req.include_shapes)
+        tl.validation = validation
+        return tl.model_dump()
     except (FileNotFoundError, KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -123,6 +129,15 @@ def cycle_schema():
         "timeline": CycleTimeline.model_json_schema(),
         "sample": CycleSample.model_json_schema(),
     }
+
+
+@app.get("/api/validation")
+def get_validation(cad_snapshot: str = "2026-11-29_baseline"):
+    """CORE-05: audit status per sim and the aggregation gate, for the CAD snapshot given."""
+    try:
+        return ENGINE.validation(cad=load_snapshot(cad_snapshot)).model_dump()
+    except (FileNotFoundError, KeyError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/sweep")
