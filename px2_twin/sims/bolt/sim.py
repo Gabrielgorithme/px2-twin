@@ -255,9 +255,9 @@ class BoltSim(SimModule):
         if spring_gap > 0:
             findings.append(
                 f"BoltSpring does not reach the bolt: its nose bottom is at z {spring['nose_bottom_z']:.2f} over x "
-                f"{nose_lo:.1f}..{nose_hi:.1f}, the bolt top there is {max(tops):.2f} (gap {spring_gap:.2f} mm). A Ø7 bolt "
-                f"in the same trough would touch it ({z_axis(nose_hi) + 3.5:.2f}). The spring was drawn for a thicker bolt or "
-                "is meant to be bent down; CAD/Gabriel")
+                f"{nose_lo:.1f}..{nose_hi:.1f}, over the tang; the bolt top there is {max(tops):.2f} (gap {spring_gap:.2f} mm). "
+                f"The top of a Ø7 bolt lying in the same trough would be at {z_axis(nose_hi) - 0.5 * od + 7.0:.2f}: the spring "
+                "matches a Ø7 bolt, or is meant to be bent down on assembly; CAD/Gabriel")
         if g_over[1] > 0:
             findings.append(
                 f"The BoltGuide walls reach {g_over[0]:.2f} to {g_over[1]:.2f} mm above the string's underside (wall top z "
