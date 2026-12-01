@@ -331,25 +331,31 @@ def pattern_search(store: Store, reg, fam: str, seed: tuple, workers: int, steps
 # ----------------------------------------------------------------------------- seeds from the STR-02 map
 
 def seeds_from_map(reg, fam: str, n: int = 1) -> list[tuple]:
-    """Best STR-02 map rows (docs/strings/map_sweep.csv, mesh track, solved with an absolute cable) inside reg."""
+    """Best reachable STR-02 map rows (docs/strings/map_sweep.csv) inside reg. A row is usable if it was solved on the
+    mesh track, or on the twin's track with brace and full draw inside the R6 groove (same curve: map_report.track_ok);
+    its solved cable length Ls_mm is the absolute length used here. For P2 the rows already on the 0.77 % side are
+    ranked by P2 energy; if none, the best P1 row is used with 22 mm more primary (about the 0.23 % strain step)."""
+    from px2_twin.sims.string_opt.map_report import track_ok
+
     rows = read_rows(ROOT / "docs" / "strings" / "map_sweep.csv")
     cand = []
     for r in rows:
-        if r.get("track") != "mesh" or r.get("Ls_abs_req_mm") is None or not in_region(reg, r["post_x"], r["post_y"]):
+        if r.get("status") != "ok" or not track_ok(r) or r.get("Ls_mm") is None or r.get("post_axle_min_mm") is None:
             continue
+        if not in_region(reg, r["post_x"], r["post_y"]) or flat_at_brace(r):
+            continue
+        r = dict(r, track="mesh")  # same curve on both tracks for these rows (track_ok)
         if basic(r):
             continue
-        if flat_at_brace(r):  # a seed must be reachable (CAD-11): the search keeps to unflagged builds
-            continue
-        e = evaluate(r, "P1_w30" if fam.startswith("P2") else fam)
-        if e["ok"] or (fam.startswith("P2") and e["why"] in ("strain", "width")):
-            cand.append((e["E_J"] or 0.0, r))
-    cand.sort(key=lambda t: -t[0])
-    out = []
-    for _, r in cand[:n]:
-        d0 = r["dLp_mm"] + (22.0 if fam.startswith("P2") else 0.0)
-        out.append((r["post_x"], r["post_y"], r["Ls_abs_req_mm"], d0))
-    return out
+        e = evaluate(r, fam if fam != "P2" else "P2")
+        if e["ok"]:
+            cand.append((1, e["E_J"], r, 0.0))
+        elif fam == "P2" and e["why"] == "strain":
+            e1 = evaluate(r, "P1_w30")
+            if e1["ok"]:
+                cand.append((0, e1["E_J"], r, 22.0))
+    cand.sort(key=lambda t: (-t[0], -t[1]))
+    return [(r["post_x"], r["post_y"], r["Ls_mm"], r["dLp_mm"] + dd) for _, _, r, dd in cand[:n]]
 
 
 def main(argv=None):
