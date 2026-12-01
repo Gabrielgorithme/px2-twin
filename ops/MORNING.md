@@ -1,4 +1,4 @@
-# PX2 — 2026-12-01 09:05
+# PX2 — 2026-12-01 09:02
 
 26 tasks done on the board. CORE-02 (limits), TRIG-18 (latch tests twice as fast) and STR-06 (real limb section) merged at 08:57. CAD-10 is blocked by the same kind of drift-detector classification as CAD-09, and a small CORE task now fixes it. Both PCs are still slow under load. No usage-limit failure since 23:00.
 
@@ -36,7 +36,7 @@ Nothing new needs a decision. A genuinely new question will reach your phone as 
 - **CORE:** CORE-19 running (unblocks CAD-09). New CORE-23, priority 1, unblocks CAD-10. CORE-03 (one measurement updates everything) is in rework after its second audit. CORE-20 (your limits) is queued.
 - **TRIG:** TRIG-03 is running. TRIG-16 (as-built latch outlines) is in audit.
 - **STR:** STR-10 is running, then STR-11, STR-12, STR-13 and STR-03. CAD's latest anchor correction is on STR-13/03: a 3 mm pocket at B(-176.5, ±21), beside the nut and sear pivots, so it needs TRIG-10's clearance.
-- **BAL:** BAL-02 (energy balance) is running. BAL-06 (the 65 %) is in audit.
+- **BAL:** BAL-02 (energy balance) is running. BAL-06 (the 65 %) is in audit. Its proposed efficiency at a 154 gr bolt is 0.35 / 0.60 / 0.85 (low / mid / high, `assumed`, taken from the FF78000 class), and 0.55 / 0.68 / 0.86 at 230–260 gr. Your 65 % is not changed. If the audit holds, light bolts land below 65 %.
 - **CAD:**
   - CAD-10 (anchor envelope) is finished, but one drift test fails. It submits once CORE-23 is merged.
   - CAD-09 resubmits once CORE-19 is merged.
