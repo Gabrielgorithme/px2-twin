@@ -1,86 +1,76 @@
 # BAL-03 Time-domain shot model
-Branch `task/BAL-03`, 19 commits ahead of `origin/main`, 2026-12-01, WINDER, lane BAL. Rework after audit BAL-03.1 (four sessions in all).
+Branch `task/BAL-03`, 21 commits ahead of `origin/main`, 2026-12-01, WINDER, lane BAL. Rework 3, after audit BAL-03.2 (BAL-03.1 answered in rework 2, unchanged below where not restated).
 
 ## Result
-Plugin `px2_twin/sims/shot_dynamics/` (model, build, schema, sim, study, 9 tests) and `docs/ballistics/shot_dynamics.md`. A 2-DOF time-domain model: nock with the bolt, and the bow on draw_force's static family solved with the string bent at the nock; exact plan-view string length; elastic string and cable in series; RK4 in physical time. All figures `simulated` on `assumed` inputs; every efficiency is an upper estimate (no limb modes, hysteresis 0, no bore friction in the dynamics).
+Plugin `px2_twin/sims/shot_dynamics/` (model, build, schema, sim, study, 11 tests) and `docs/ballistics/shot_dynamics.md`. A 2-DOF time-domain model: nock with the bolt, and the bow on draw_force's static family solved with the string bent at the nock; exact plan-view string length; elastic string and cable in series; RK4 in physical time; cable tension and pin / clamp loads from Newton–Euler on the cam and tip. All figures `simulated` on `assumed` inputs; every efficiency is an upper estimate (no limb modes, hysteresis 0, no bore friction in the dynamics: BAL-11).
 
-Build case (STR-11 string, E 19.567 J, nock half-width 1.25, EA 300 kN). Loads per side; "stop" = largest value while the bow is at or past brace:
+Build case (STR-11 string, E 19.567 J, nock half-width 1.25, EA 300 kN). Loads per side, run maxima (the larger of the stroke peak and the stop peak; all stop peaks except where marked):
 
-| bolt | v m/s | η (upper est.) | exit ms | Tp stop N/half | Ts N/cable | axle (cam on pin) N | clamp (tip on limb) N | left at exit J |
+| bolt | v m/s | η (upper est.) | exit ms | Tp N/half | Ts N/cable | axle (cam on pin) N | clamp (tip on limb) N | left at exit J |
 |---|---|---|---|---|---|---|---|---|
-| 154 gr | 58.375 | 0.869 | 8.19 | 1120 | 1313 | 1969 | 1430 | 2.35 |
-| 250 gr | 47.446 | 0.932 | 8.62 | 706 | 828 | 1243 | 906 | 1.13 |
-| 400 gr | 38.082 | 0.961 | 9.23 | 440 | 518 | 779 | 570 | 0.54 |
-| dry fire at brace | 149.83 | – | 7.31 | 1605 (1600–1650) | 1880 | 2816 | 2042 | 18.86 |
+| 154 gr | 58.388 | 0.869 | 8.19 | 1114 | 1303 | 1951 | 1411 | 2.34 |
+| 250 gr | 47.451 | 0.932 | 8.62 | 700 | 820 | 1229 | 892 | 1.13 |
+| 400 gr | 38.084 | 0.961 | 9.23 | 436 | 512 | 768 | **591, release snap** at 1.10 ms, nock 145 mm (stop 560) | 0.53 |
+| dry fire at brace | 149.96 | – | 7.31 | 1612 (1600–1650) | 1884 | 2818 | 2036 | 18.85 |
 
-Engine run of the frozen preset (its own handoff string, nut-held 18.712 J, nock 3.0): 57.187 / 46.494 / 37.346 m/s.
+Release snap, where it beats the stop (sweep): 400 gr at 1200 kN: pin **1173 N (2.0× #14's 590 N)**, clamp 1114 N, Ts 689 N, against stop 937 / 682 / 624 N; clamp also at 300 kN 400 gr, 600 kN 350–400 gr, 1200 kN 300–400 gr (doc §4 table). Engine, frozen preset (18.712 J nut-held, nock 3.0): 57.191 / 46.496 / 37.347 m/s, dry fire 145.86; checks PASS (energy 0.16 mJ against 18.7 mJ; −1.98 % against BAL-02).
 
-What the rework changed (audit BAL-03.1):
-- **F1**: the plugin starts from the nut-held energy of the preset's own string. Nut kink = preset nut half-width + the CAD's kink-arc offset (0.1236, `2026-12-01_asbuilt.json`): 3.3736 on the frozen preset → **18.712 J** (STR-11: 18.712), 3.5236 → 18.770 J. It was 19.501 J (+4.2 %, +1.8 % on speed). Comments and schema fields corrected; `E_shot_nut_held`, `nut_kink_source` added.
-- **F2**: cable tension from the cam's moment balance (I_A α + m_c r_c × a_A = Tp dp + Ts ds) and the axle load as the cam's load on its pin (string + cable − m_c a_CoM), the clamp load (− tip rest inertia) and limb-end load as their own quantities, on the slaved kinematics. At 154 gr: Ts 1494 → 1313 N (−12 %), axle 2460 → 1969 N (−20 %; the auditor's 2166 N kept the static cable), clamp 1430 N. Against fix list #14 (590 N): **3.3× / 2.1× / 1.3× at 154 / 250 / 400 gr, 4.8× in a dry fire at brace**, not 4.2× / 2.6× / 1.6× / 5.9×. At the nominal draw step the cable never goes below 1.0 N with a bolt (12 N dry fire): the cam-slaved kinematics hold.
-- **F3**: "upper estimate" on every efficiency; BAL-03 is above BAL-06's ceiling 0.86 at 154 gr (0.869) and at 250 gr (0.932); the chronograph recipe has branches for in-band, below-band (the evidence's 46 m/s at 154 gr: losses outside the model, do not fit EA) and above-band readings; the shared bow model is stated, limb modes go to BAL-04 (decision logged). BAL-06's loss table now says what BAL-03 computes; BAL-02's doc no longer says "BAL-03 is the model to trust". New: a first-order bore-friction estimate on the axle-load history, **0.07 / 0.22 / 0.43 J at μ 0.05 / 0.15 / 0.30 (0.4–2.2 % of E) at 154 gr**.
-- **F4**: draw step and wrap grid halved twice (new `--convergence` study). Bolt speeds hold to 0.01 m/s. Stop peaks converge upward by +0.6 % (Tp), +0.9 % (axle), +1.3 % (clamp): add 1 % for design, 1.5 % on the clamp load. Dry fire at brace sits on a geometric slope kink of the string length and drifts +1.3 % with the grid: quoted as a band, 1600–1650 N. The dry-fire values are now interpolated to the exact brace crossing.
+What rework 3 changed (audit BAL-03.2):
+- **F2, the jolt removed at its source.** The bow mass μ(β) is now Σ m |dx/dβ|² over BAL-01's bodies with β-derivatives of the family's poses (`model.referred_bow_mass_beta`, local quadratic ±1 mm of β; computed in `build.solve_family`), instead of BAL-01's m_bow / (dβ/ds)², a 0/0 at brace that was held below 3.5 mm. μ at brace 62.094 g (held: 63.035 g); within 0.30 % of BAL-01's quotient from 5 mm of draw on (median 0.013 %). Dry-fire clamp run maximum 2036.3 / 2036.0 / 2036.0 N at draw step 0.5 / 0.25 / 0.125 (was 3989 / 8325 / 9375 N). Cable minimum over the whole EA × bolt sweep +3.3 N (was −303 N). The run maxima are loads again and are what the doc and the report quote. Stop peaks −0.5 to −1.3 % against the held mass; speeds +0.02 % (+0.08 % dry fire). The old "+1 % for design" allowance is withdrawn: the stop peaks now hold to 0.1 % over the draw step (154 gr Tp 1114.2 / 1114.7 / 1114.7, pin 1950.6 / 1951.8 / 1951.7); that drift was the held mass.
+- **F1, the snap reported.** `ShotResult` / `ShotRow` carry `stroke_peaks` (bow before its first arrival at brace: release, snap, power stroke) and `stop_peaks` (bow at or past brace), each with `_t_ms` and `_draw_mm`, and `peak_phase`; the run maximum is the larger. Doc §4 has the snap table, the corrected #14 figure at 400 gr, and the caveat that the snap's height rests on instant release and a lumped string mass (BAL-11, TRIG). The "every bolt run peaks at the stop" and "not loads" sentences are gone. The sweep CSV gains `<load>_stroke_N / _t_ms / _draw_mm`.
+- **F3.** BAL-11 named for limb modes, string mass and axle friction in doc §1/§3/§9/§12, `efficiency_evidence.md` §3 table, `shot_energy.md` §9, the plugin's `not_modelled`, and here; decision BAL (rework 3) supersedes 16:02:29.
+- Regenerated: study, sweep CSV, convergence and axle-friction files; frozen and as-built engine runs (scratch).
 
-Found and fixed while doing it (in the model, no test touched):
-- The exit energy partition was taken at the end of the run, not at exit. Left in the bow at exit at 154 gr is 2.35 J, not 2.31 J; dry fire unchanged.
-- The pose's second derivative near brace from finite differences amplified solver noise into kilonewtons of tip inertia: now a local quadratic fit over ±1 mm of β.
-- With no latch_contact upstream, the fallback start was the over-travel end (rear stop), where the nut-held energy exceeds what the nock path holds: now draw_force's full-draw point.
-- Bolt runs ended when the nock turned, whatever the bow did: now also when the bow has turned back (peaks unchanged at 154/250/400 gr).
-
-Found and not fixed (request BAL-1796137735): the bow mass held below 3.5 mm of draw meets BAL-01's steep μ(s) between 3.5 and 5 mm and gives the bow a jolt before brace. It is energy-consistent (speeds, residuals hold) but shows in the pre-brace maxima of the cable, axle and clamp loads and grows as draw_force's step shrinks (dry-fire clamp 3989 → 8325 → 9375 N, cable to −538 N). These maxima are not loads; the stop peaks, which converge, are what the doc quotes.
-
-Requests filed: CORE-1796137333 (timeline field `axle_force_xy_N` replaced by `pin_load_xy_N`, `strings_on_cam_xy_N`, `clamp_load_xy_N`; Ts dynamic; engine +8 s), BAL-1796137735 (smooth referred bow mass near brace). Earlier: CORE-1796129490 (now CORE-31).
+Found and done in passing: the heavy-bolt figures (§6) rerun on the new μ (unchanged: 0.9966 / 0.9989 / 0.9997; damper 0.472 J nock path, 0.077 J nut path). The as-built preset's 400 gr clamp load is also the snap (581 N at 1.11 ms against 534 N at the stop). Request BAL-1796137735 (smooth μ near brace), which I had filed in rework 2, is answered by this change.
 
 ## Acceptance
 | line | verdict | number | command |
 |---|---|---|---|
-| 1. Sear release to bolt departure: speed, time, string and cable tension, axle load | PASS | Result table; cable from the cam's moment balance; axle load = cam on its pin; `timeline` 181 samples of the 250 gr shot | `python -m px2_twin.sims.shot_dynamics.study a.txt b.csv` (§2); engine: `TwinEngine().run(load_preset("frozen_2026_11_29")).sims["shot_dynamics"]` |
-| 2. Energy conserved within a stated tolerance; time step halved twice | PASS | Tolerance 0.1 % of E (19.6 mJ). Residual ≤ 0.12 mJ with a bolt, 0.97 mJ dry fire, 5.1 mJ over the sweep. dt 1 / 0.5 / 0.25 µs: bolt runs identical to 0.001 m/s and 0.1 N; dry fire at brace Tp 1604.5 / 1604.9 / 1604.9 N (now interpolated to s = 0; it was 1586 / 1598 / 1605). Draw step and wrap grid halved twice too (doc §7): speeds hold, stop peaks +0.6 / +0.9 %, dry fire at brace +1.3 % (band stated) | study §4; `python -m px2_twin.sims.shot_dynamics.study --convergence c.txt`; tests `test_energy_conserved_154_and_dry_fire`, `test_time_step_halved_twice` |
-| 3. Bolt speed within 5 % of BAL-02, or explained term by term | PASS | On BAL-02's path +1.18 / +0.24 / +0.03 %; build case +1.56 / +0.37 / −0.05 %; terms k(β) −0.02, geometry −0.13, rail −0.005 m/s, BAL-02's closure −1.4 %. Engine: −0.52 / −1.65 / −1.98 %, of which −2.04 % is the start energy (18.712 against 19.501 J) and +1.56 / +0.40 / +0.07 % the models. The two share the bow model: the agreement checks the code, not the physics (doc §3) | study §1, §0; check `shot_dynamics_vs_energy_balance` |
+| 1. Sear release to bolt departure: speed, time, string and cable tension, axle load | PASS | Result table; cable from the cam's moment balance; axle = cam on its pin; peaks with where (stroke / stop, t, draw); `timeline` 181 samples of the 250 gr shot | `python -m px2_twin.sims.shot_dynamics.study a.txt b.csv`; engine `TwinEngine().run(load_preset("frozen_2026_11_29")).sims["shot_dynamics"]` |
+| 2. Energy conserved within a stated tolerance; time step halved twice | PASS | Tolerance 0.1 % of E (19.6 mJ). Residual ≤ 0.02 mJ nominal with a bolt, 0.01 mJ dry fire, 0.93 mJ over the sweep, 2.98 mJ dry fire at dt 1 µs. dt 1 / 0.5 / 0.25 µs: 154 gr v 58.388 ×3, Tp 1114.2 ×3; dry fire 149.954 / 149.958 / 149.959 m/s. Draw step and wrap grid halved twice too: speeds hold, run maxima within 0.1 %; dry fire at brace +1.3 % with the wrap grid (geometric kink, band 1600–1650 N) | study §4; `python -m px2_twin.sims.shot_dynamics.study --convergence c.txt`; tests `test_energy_conserved_154_and_dry_fire`, `test_time_step_halved_twice` |
+| 3. Bolt speed within 5 % of BAL-02, or explained term by term | PASS | On BAL-02's path +1.19 / +0.25 / +0.04 %; build case +1.58 / +0.38 / −0.04 %; terms k(β) −0.02, geometry −0.13, rail −0.004 m/s, BAL-02's closure −1.4 %. Engine −0.50 / −1.64 / −1.98 %, of which −2.04 % is the start energy. Shared bow model: the agreement checks the code, not the physics (doc §3) | study §1; check `shot_dynamics_vs_energy_balance` |
 | 4. Crossbow mass 1880.79 g, not 1889.32 g | PASS | `CROSSBOW_MASS_G = 1880.79`, assumed, with 1889.32 g and the reason; recoil 0.310 / 0.409 / 0.525 m/s | `grep CROSSBOW_MASS px2_twin/sims/shot_dynamics/sim.py` |
-| 5. Start from the nut-held latched energy; force path at the nock via `solve_at_string_x(kink_y=nock)`; show the nock value, 3.52 and 5.35 | PASS | Study and **plugin** both nut-held (F1): plugin 18.712 J on the frozen preset (STR-11 18.712), test `test_plugin_starts_from_nut_held_energy`. Nock 1.25 / 3.5236 / 5.352 at 154 gr: 58.375 / 58.337 / 59.95 m/s; 5.352 on the build string called non-physical | study §0, §2; doc §2–3 |
-| 6. String as an input; 18.7–19.6 J until STR-11 merged | PASS (superseded by line 11) | Build string 19.567 J; handoff string on the nut 18.712 / 18.770 J (engine) | study §0 |
-| 7. Calibration namespace, `run(..., calibration=items)`, validator | PASS | `calibration_namespace = "shot_energy"`; unknown or negative item raises before the solve | `test_plugin_runs_and_refuses_unknown_calibration_item` |
-| 8. Tip mass: which one each run uses | PASS | BAL-01's 63.06 g per side (25 mm hardware) in every run; +5 g per side: −0.15 J at 154 gr | study §5; doc §8 |
-| 9. BAL-02.1 items: (1) merged BAL-02; (2) peak string tension per half and per cable vs bolt and EA with location; (3) loaded vs unstretched; (4) energy left in the bow per bolt | PASS | (1) doc §3. (2) CSV `Tp_stop_N`, `Ts_stop_N`, `pin_stop_N`, `clamp_stop_N`, `Tp_run_draw_mm`: 889–1184 N at 154 gr, 670–772 N at 250 gr over EA 75–1200 kN. (3) both conventions. (4) doc §5, now at exit | `docs/ballistics/shot_dynamics_sweep_frozen_2026_11_29.csv` |
-| 10. Gabriel: 154 / 250 / ~400 gr side by side; 65 % stays a placeholder | PASS | Doc §6, recommendation at least 250 gr; 65 % not used | – |
+| 5. Nut-held start; force path at the nock via `solve_at_string_x(kink_y=nock)`; nock value, 3.52 and 5.35 shown | PASS | Plugin 18.712 J on the frozen preset (STR-11 18.712); nock 1.25 / 3.5236 / 5.352 at 154 gr: 58.388 / 58.351 / 59.95 m/s; 5.352 on the build string called non-physical | study §0, §2; test `test_plugin_starts_from_nut_held_energy` |
+| 6. String as an input; 18.7–19.6 J until STR-11 merged | PASS (superseded by line 11) | Build string 19.567 J; handoff string on the nut 18.712 / 18.770 J | study §0 |
+| 7. Calibration namespace, `run(..., calibration=items)`, validator | PASS | `calibration_namespace = "shot_energy"`; unknown or negative item raises before the solve; the items also reach the kinematic μ (same mass model) | `test_plugin_runs_and_refuses_unknown_calibration_item` |
+| 8. Tip mass: which one each run uses | PASS | BAL-01's 63.06 g per side (25 mm hardware) in every run; +5 g per side: −0.15 J at 154 gr, stop peaks +4.5 % | study §5; doc §8 |
+| 9. BAL-02.1 items: (1) merged BAL-02; (2) peak tension per half and per cable vs bolt and EA, with where; (3) loaded vs unstretched; (4) energy left per bolt | PASS | (2) CSV `Tp_stop_N`, `Ts_stop_N`, `*_stroke_N` with `_t_ms`, `_draw_mm`: Tp 887–1170 N at 154 gr, 668–762 N at 250 gr over 75–1200 kN, always at the stop (3–4 mm past brace); Ts at the snap only at 1200 kN 400 gr (689 N, nock 145 mm). (3) both conventions. (4) doc §5, at exit | `docs/ballistics/shot_dynamics_sweep_frozen_2026_11_29.csv` |
+| 10. Gabriel: 154 / 250 / ~400 gr side by side; 65 % stays a placeholder | PASS | Doc §6, recommendation at least 250 gr, with 400 gr's snap loads; 65 % not used | – |
 | 11. STR-11 build string: Lp 184.810, 19.567 J rigid; 19.512 / 19.458 / 19.351 / 19.140 J | PASS | `E_RIGID`, `E_UNSTRETCHED` in study.py | study §2–3 |
 
-Full suite: 477 tests, all passed (see Tests).
+Full suite: see Tests.
 
 ## Assumptions
-- **Masses** (assumed): BAL-01 (CAD volume × database density, export 2026-11-30_v1): tip assembly 63.06 g per side, of which cam 19.168 g (I about the axle 7 710 g·mm², CoM (−2.39, 0.43) mm) and tip rest 43.893 g (CoM 5.18 mm from the axle); rigid limb tip 18.18 g.
+- **Masses** (assumed): BAL-01 (CAD volume × database density, export 2026-11-30_v1): tip assembly 63.06 g per side, of which cam 19.168 g (I about the axle 7 710 g·mm², CoM (−2.39, 0.43) mm) and tip rest 43.893 g; rigid limb tip 18.18 g; limb and string densities as BAL-01. Referred to β by the model (simulated kinematics).
 - **Crossbow** (assumed): 1880.79 g.
 - **String EA** (assumed): 300 kN nominal, swept 75–1200 kN. **Damping** ζ 0.05, **rail** μ 0.2 on the bolt's weight, **hysteresis** 0 nominal (assumed).
 - **Bore friction** (assumed): Ø6 pin, μ 0.05 / 0.15 / 0.30, estimate only.
 - **Limb E** (assumed, preset): 35 GPa; 30 and 40 shown.
 - **Nock half-width** (assumed): 1.25 in the study, 3.0 in the engine on the frozen preset.
-- **Nut kink**: CAD offset 0.1236 (kink arc over the NutV2 face, as-built snapshot) on the preset's nut width (frozen: latch_contact legacy rule, 6.5 mm, as given).
-- **Release** instantaneous; **latched x** −183.135 (simulated, latch_contact); **E** 19.567 J and the build string (simulated, STR-11, E assumed).
+- **Release** instantaneous and the string's mass lumped at the nock: the snap height rests on both. **Latched x** −183.135 (simulated, latch_contact); **E** 19.567 J and the build string (simulated, STR-11, E assumed).
 
 ## Alternatives considered
-- **Dry fire past brace** (decision BAL 2026-12-01). Run on to the bow's first stop, the dry fire reaches Tp 3187 N at 12.5 mm of nock past brace (study §6), far outside the β −1.6 mm over which the extrapolated pose was checked. Kept: stop at the brace crossing, values interpolated there; the after-brace peak is BAL-04's. The number is printed as an indication, not a result.
-- **The pre-brace jolt.** (a) Quote run maxima: they include the jolt and do not converge (154 gr clamp 1430 / 1843 / 2064 N with the draw step). (b) Hold μ below 5.0 mm instead of 3.5: removes the steep stretch but moves μ at brace from 63.0 to 62.346 g, which lowers the stop peaks (the unsafe direction) on no better evidence (study §5: Tp −0.4 %, axle −0.7 % at 154 gr, speeds +0.01 %). (c) Quote the stop peaks (bow at or past brace) and report the pre-brace maxima as an artefact: chosen; they converge and are where every bolt run peaks. The real fix is a smooth μ(β) from BAL-01 (request).
-- **Heavy-bolt test** (first submission, unchanged): the 0.98 test runs on the taut-release path; threshold unchanged (decision BAL 2026-12-01, 13:49).
+- **F2, how to remove the jolt.** (a) Flag the run maxima as non-loads and keep the held mass: leaves a non-converging quantity in the output and the cable negative at 75 kN. (b) Hold the quotient further out (5.0 mm): moves the jolt, does not remove it (audit: snap identical, jolt moved). (c) Refer the bow mass to β from the kinematics: no division, smooth through brace, same quantity as BAL-01's away from brace (0.30 %). **Chosen (c)**: the run maxima converge (dry clamp 2036 N at three draw steps), the cable stays taut over the sweep, and the stop peaks no longer drift with the draw step. Cost: the stop peaks fall 0.5–1.3 % against the held mass, which was 1.5 % heavy at brace; this is the better-founded number, not a relaxation.
+- **F1, how to report the snap.** (a) Whole-run maximum only; (b) separate stroke and stop peaks with location, run maximum = the larger. **Chosen (b)**: the part owners see both events and where each happens; the run maximum is still one number per load.
+- **Dry fire past brace** (decision BAL 2026-12-01, unchanged): stop at the brace crossing; Tp 3192 N at 12.5 mm past brace (study §6) is an indication for BAL-04.
+- **Heavy-bolt test** (unchanged): the 0.98 test runs on the taut-release path; threshold unchanged.
 
 ## What I did not do or check
-- **Limb modes**: not modelled; BAL-04. The efficiencies stay upper estimates, above BAL-06's ceiling at 154 and 250 gr.
-- **Bore friction in the dynamics**: estimated after the fact only; not fed back. The string-on-rail normal force is not modelled.
-- **Limb pockets (root) and #14 screws**: loads given, not stress-checked. The root force (clamp load less the free limb's inertia) is not computed.
-- **Cable stretch split**: the series spring keeps the static cam ratio; with the dynamic cable 12 % lower at the stop peak, the cable's share of the stretch energy is slightly overstated. Not quantified.
-- **The μ jolt** before brace: reported, not removed (request BAL-1796137735).
-- **Dry fire after brace**: BAL-04.
+- **Limb modes, string mass, axle friction in the dynamics**: BAL-11. Efficiencies stay upper estimates, above BAL-06's ceiling at 154 and 250 gr.
+- **The snap's true height**: needs string mass (BAL-11) and nut dynamics (TRIG). Reported with that caveat, not discounted.
+- **BAL-08's R1.25 nock (equivalent kink 0.585)**: not merged, not run; more slack means a later, harder snap. Rerun the snap rows when it lands.
+- **Stroke peaks within 1 mm of brace** still move with the draw step (dry-fire pin 1239 / 1100 / 1071 N); they are never the run maximum (≤ 44 % of the stop value).
+- **Limb pockets (root) and #14 screws**: loads given, not stress-checked; which of pin or clamp load reaches the screws is the part owner's call.
+- **Cable stretch split**: static cam ratio kept; not quantified.
 - **20 mm-limb tip mass**: bracketed with +5 g, not computed.
-- **cad_baseline**: not run through the plugin. The as-built preset `asbuilt_2026_12_01` was (engine, 56 s): 18.770 J on its 6.8 mm nut, 57.288 / 46.512 / 37.307 m/s, checks PASS; it still carries the handoff string (no preset string field, CORE-26).
-- **Viewer**: the timeline is not played; CORE-31.
-- **y/z motion**: plan view only.
+- **cad_baseline**: not run through the plugin. **Viewer**: timeline not played (CORE-31). **y/z motion**: plan view only.
 
 ## For the next lane
-- **Outputs**: `ShotDynamicsOutput.rows` (154 / 250 / 400 gr), `dry_fire`, `timeline` (250 gr, 50 µs). Per row: `stop_peaks` / `stop_peaks_t_ms` (keys Tp, Ts, cam, pin, clamp, limb_end) are the after-shot loads to quote; `axle_peak_N` etc. are run maxima including the pre-brace jolt; `at_brace`, `release_loads`, `exit_partition_J` (at exit), `end_partition_J`. `history` of `simulate()` at 10 µs: Tp, Ts (dynamic), Ts_static_ratio, cam/pin/clamp vectors, limb end, β, s.
-- **BAL-04**: energy left at exit per bolt in doc §5; dry fire stops at the nock's brace crossing with 18.86 J in the bow. Limb modes are yours (decision). The pre-brace jolt is a model artefact, not a load.
-- **BAL-08**: bolt recommendation doc §6.
-- **CORE (CORE-31)**: timeline fields changed (request CORE-1796137333).
-- **Engine**: frozen run now ~25 s for shot_dynamics on Winder under load (one more draw_force probe). Checks PASS: energy 2.8 mJ against 18.7 mJ; vs BAL-02 −1.98 %.
+- **Outputs**: `ShotDynamicsOutput.rows` (154 / 250 / 400 gr), `dry_fire`, `timeline` (250 gr, 50 µs; fields unchanged since rework 2). Per row the after-shot loads to quote are the run maxima `Tp_peak_N`, `Ts_peak_N`, `axle_peak_N`, `clamp_peak_N`, `limb_end_peak_N`, `cam_load_peak_N`; `peak_phase` says stroke or stop; `stroke_peaks*` and `stop_peaks*` (keys Tp, Ts, cam, pin, clamp, limb_end) give both events with `_t_ms` and `_draw_mm`. `Fields.mu_source` names the bow-mass basis; `Fields(..., mu_source="held")` reproduces the first two builds.
+- **BAL-04**: energy left at exit per bolt in doc §5 (dry fire 18.85 J at brace, 11.41 J kinetic). The snap is a load on the clamp and pin at 1.1 ms; heavy bolts with stiff strings see it above the stop.
+- **BAL-11**: limb modes, string mass, axle friction (SUP 15:47); the snap's height and the efficiency gap to BAL-06 are its questions.
+- **BAL-08**: bolt recommendation doc §6; rerun the snap at its nock (kink 0.585).
+- **BAL-01**: `virtual_mass` is unchanged; `referred_bow_mass_beta` in shot_dynamics uses the same bodies and items with β-derivatives.
 
 ## Tests
-`python -m pytest -q -p no:cacheprovider` on WINDER, 2026-12-01, at commit 990a4e1 (code final): **477 tests, 477 passed**, no F, E or s in the progress output, no failure summary; warnings only (starlette deprecation, scipy quad roundoff in draw_force section tests). The log has no final count line because pyproject's `addopts = "-q"` plus `-q` is `-qq`, which drops it; the count is the 477 progress marks. Took about 37 min under load (four other lanes' pytest runs; event logged). Package: `python -m pytest -q -p no:cacheprovider -rA px2_twin/sims/shot_dynamics/test_sim.py`: 9 PASSED, exit code 0. Branch merges clean with origin/main (66 commits behind, none in draw_force, shot_energy, latch_contact, the engine or the core schema).
+Package: `python -m pytest -q -p no:cacheprovider px2_twin/sims/shot_dynamics/test_sim.py`: 11 passed on WINDER (two new: `test_bow_mass_referred_to_beta_has_no_jolt`, `test_release_snap_is_a_reported_peak`; no existing test, threshold or tolerance changed). Full suite: FULL_SUITE_RESULT.
