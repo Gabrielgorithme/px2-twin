@@ -7,7 +7,8 @@ What is modelled (frame B, plan view, both sides symmetric; each force below is 
   (``DRAW_SIM.solve_at_string_x(..., kink_y=<nock half width>)``, SUP 2026-12-01 05:50). Every bow
   quantity (cam pose, tangent points, limb shape, Tp, Ts) is the static family's at that beta: the limbs
   and cams move through their static shapes (no limb modes). Kinetic energy 1/2 mu(beta) beta_dot^2,
-  mu = BAL-01 bow mass referred to the nock / (d beta / d s)^2.
+  mu = sum of m |dx/d beta|^2 over BAL-01's bodies on the family's poses (``referred_bow_mass_beta``; audit
+  BAL-03.2 F2: smooth through brace, where BAL-01's m_bow / (d beta / d s)^2 is a 0/0).
 - Nock. Position s (mm, draw, 0 at brace, + rearward), mass = BAL-01's primary-string term + the bolt
   while the string pushes it. Moves along x at y = kink (the nock groove).
 - String. Exact plan-view geometry of the primary half from the nock arc (centre C(s), radius r) to the
@@ -56,8 +57,106 @@ ZETA_NOMINAL = 0.05  # assumed, as BAL-02
 RAIL_MU_NOMINAL = 0.20  # assumed: aluminium/plastic bolt on an aluminium rail, dry
 LIMB_LOSS_NOMINAL = 0.0  # assumed: no hysteresis in the nominal (upper estimate); band shown in the study
 DT_US_NOMINAL = 0.5
-MU_HOLD_BELOW_MM = 3.5  # below this static draw the referred bow mass is a 0/0 of two derivatives: held (as BAL-02)
-POSE_FIT_BETA_MM = 1.0  # half window (mm of beta) of the local quadratic fit giving the pose derivatives (loads only)
+MU_HOLD_BELOW_MM = 3.5  # mu_source "held" only (first two builds, comparison): below this draw m_bow/(dbeta/ds)^2 is 0/0
+POSE_FIT_BETA_MM = 1.0  # half window (mm of beta) of the local quadratic fits giving the pose derivatives and mu(beta)
+
+
+def family_beta(fam: "Family") -> np.ndarray:
+    """String paid out by the cam per primary half (mm) at every family point, brace = 0: the integral of
+    sigma = H / (2 Tp) over the draw (draw_force's lever ratio of the static state)."""
+    s = fam.s
+    sig = np.r_[0.0, fam.H[1:] / (2.0 * fam.Tp[1:])]
+    beta = np.r_[0.0, np.cumsum(0.5 * (sig[1:] + sig[:-1]) * np.diff(s))]
+    if np.any(np.diff(beta) <= 0):
+        raise ValueError("string pulled out is not monotone along the family")
+    return beta
+
+
+def local_quadratic_d1(x: np.ndarray, y: np.ndarray, half: float, n_min: int = 7) -> np.ndarray:
+    """dy/dx at every node of x from a least-squares quadratic over |x - x_j| <= half (at least the n_min nearest
+    nodes). y may be (N,) or (N, ...): every column is fitted at once."""
+    x = np.asarray(x, float)
+    y = np.asarray(y, float)
+    n = len(x)
+    flat = y.reshape(n, -1)
+    out = np.empty_like(flat)
+    for j, xj in enumerate(x):
+        m = np.abs(x - xj) <= half
+        if int(m.sum()) < n_min:
+            m = np.zeros(n, bool)
+            m[np.argsort(np.abs(x - xj))[:n_min]] = True
+        dx = x[m] - xj
+        a = np.c_[np.ones_like(dx), dx, dx * dx]
+        coef, *_ = np.linalg.lstsq(a, flat[m], rcond=None)
+        out[j] = coef[1]
+    return out.reshape(y.shape)
+
+
+def referred_bow_mass_beta(fam: "Family", beta: np.ndarray, mass_model: Any, free_length_mm: float,
+                           half: float = POSE_FIT_BETA_MM, sides: int = 2) -> dict[str, np.ndarray]:
+    """The bow's mass referred to beta (g, both sides) at every family point, term by term: 2 KE / beta_dot^2 of
+    BAL-01's bodies (as ``shot_energy.masses.virtual_mass``: limb_free distributed, limb_tip_rigid, tip_rest, cam,
+    string_secondary), with every velocity taken as d/d beta of the family's poses instead of d/d draw.
+
+    Audit BAL-03.2 F2. The model's mu was BAL-01's m_bow(s) / (dbeta/ds)^2. At brace both vanish (0/0), so it was
+    held below 3.5 mm of draw, and the held value met the steep stretch of the quotient between 3.5 and 5 mm: a
+    -1/2 mu' beta_dot^2 jolt in the bow before brace that grew as draw_force's step was refined. Here nothing is
+    divided: the poses are smooth in beta through brace and the derivative is a local quadratic over +-half mm of
+    beta (at least 7 points; limb_xy is rounded to 0.01 mm by draw_force). Away from brace it is the same quantity
+    as BAL-01's quotient (they differ by the derivative fits only; the study prints the difference).
+    Masses `assumed` (BAL-01), kinematics simulated."""
+    from px2_twin.sims.shot_energy.masses import rigid_ke_coeff, span_ke_coeff
+
+    pts = fam.pts
+    mm = mass_model
+    axle = np.array([p["axle_xy"] for p in pts], float)
+    phi = np.radians([p["phi_deg"] for p in pts])
+    tip = np.radians([p["tip_deg"] for p in pts])
+    limb = np.array([p["limb_xy"] for p in pts], float)
+    ts = np.array([p["secondary_tangent_xy"] for p in pts], float)
+
+    def g(a: np.ndarray) -> np.ndarray:
+        return local_quadratic_d1(beta, a, half)
+
+    t_hat = np.c_[np.cos(tip), np.sin(tip)]
+    n_hat = np.c_[-np.sin(tip), np.cos(tip)]
+    off = np.array([((axle[i] - limb[i, -1]) @ t_hat[i], (axle[i] - limb[i, -1]) @ n_hat[i]) for i in range(len(beta))])
+    a_off, b_off = float(np.median(off[:, 0])), float(np.median(off[:, 1]))
+    tip_pt = axle - a_off * t_hat - b_off * n_hat
+
+    def body_point(loc: Any) -> np.ndarray:
+        return tip_pt + float(loc[0]) * t_hat + float(loc[1]) * n_hat
+
+    w_tip, w_cam = g(tip), g(phi)
+    terms: dict[str, np.ndarray] = {}
+    nl = limb.shape[1]
+    lam = float(mm.v("limb_area")) * float(mm.v("limb_density")) * 1e-3  # g/mm per limb
+    n_limbs = float(mm.v("limb_free_mass_per_side")) / (lam * free_length_mm)
+    w_st = np.full(nl, free_length_mm / (nl - 1))
+    w_st[0] *= 0.5
+    w_st[-1] *= 0.5
+    terms["limb_free"] = sides * n_limbs * lam * ((g(limb) ** 2).sum(-1) * w_st[None, :]).sum(-1)
+    lc = float(mm.v("limb_tip_rigid_length"))
+    m_lc = float(mm.v("limb_tip_rigid_mass_per_side"))
+    terms["limb_tip_rigid"] = sides * rigid_ke_coeff(m_lc, m_lc * lc**2 / 12.0, g(body_point((lc / 2.0, 0.0))), w_tip)
+    m_r = float(mm.v("tip_rest_mass"))
+    k_r = float(mm.v("tip_rest_radius_of_gyration"))
+    terms["tip_rest"] = sides * rigid_ke_coeff(m_r, m_r * k_r**2, g(body_point(mm.v("tip_rest_com_local"))), w_tip)
+    m_c = float(mm.v("cam_mass"))
+    c_c = np.asarray(mm.v("cam_com_local"), float)
+    i_axle = float(mm.v("cam_I_axle"))
+    com = axle + np.c_[np.cos(phi) * c_c[0] - np.sin(phi) * c_c[1], np.sin(phi) * c_c[0] + np.cos(phi) * c_c[1]]
+    terms["cam"] = sides * rigid_ke_coeff(m_c, i_axle - m_c * float(c_c @ c_c), g(com), w_cam)
+    mu_s = float(mm.v("string_secondary_linear_density")) * 1e-3
+    post = np.asarray(fam.secondary_post, float)
+    vs = ts - post
+    span_s = np.hypot(vs[:, 0], vs[:, 1])
+    e_s = vs / span_s[:, None]
+    wrap_s = np.clip(fam.Ls - span_s, 0.0, None)
+    r_s = np.hypot(*(ts - axle).T)
+    terms["string_secondary"] = sides * (span_ke_coeff(mu_s, span_s, np.zeros_like(e_s), g(e_s))
+                                         + mu_s * wrap_s * ((g(axle) ** 2).sum(-1) + (r_s * w_cam) ** 2))
+    return terms
 
 
 def local_quadratic(x: np.ndarray, y: np.ndarray, half: float, n_min: int = 7) -> tuple[np.ndarray, np.ndarray]:
@@ -192,6 +291,9 @@ class Family:
     # cam (mass, inertia about the axle, CoM in the cam frame from the axle), tip rest and the rigid limb tip
     # (mass, CoM in the tip frame from the axle). Empty: the loads are the string forces on the cam only.
     bodies: dict = field(default_factory=dict)
+    # bow mass referred to beta per term (g, both sides) on the family points (referred_bow_mass_beta, audit
+    # BAL-03.2 F2). Empty: Fields falls back to BAL-01's m_bow / (dbeta/ds)^2 held below MU_HOLD_BELOW_MM.
+    mu_beta_terms: dict = field(default_factory=dict)
 
 
 def rigid_bodies(mass_model: Any, axle_offset_local: tuple[float, float]) -> dict:
@@ -325,13 +427,11 @@ class Fields:
     """
 
     def __init__(self, fam: Family, ea_n: float, cam_polyline: tuple | None, wrap_table: dict | None = None,
-                 k_at_brace: bool = False, mu_hold_mm: float = MU_HOLD_BELOW_MM):
+                 k_at_brace: bool = False, mu_hold_mm: float = MU_HOLD_BELOW_MM, mu_source: str = "kinematic"):
         self.fam, self.ea = fam, float(ea_n)
         s = fam.s
         self.sigma_df = np.r_[0.0, fam.H[1:] / (2.0 * fam.Tp[1:])]
-        beta = np.r_[0.0, np.cumsum(0.5 * (self.sigma_df[1:] + self.sigma_df[:-1]) * np.diff(s))]
-        if np.any(np.diff(beta) <= 0):
-            raise ValueError("string pulled out is not monotone along the family")
+        beta = family_beta(fam)
         dbeta_ds = np.gradient(beta, s)
         self.wrap = wrap_table if wrap_table is not None else build_wrap_table(fam, beta, cam_polyline)
         w = self.wrap
@@ -343,11 +443,23 @@ class Fields:
         if k_at_brace:  # BAL-02's choice: one spring length for the whole shot (comparison only)
             k = np.full_like(k, k[0])
         self.k_at_brace = bool(k_at_brace)
+        # Bow mass referred to beta. "kinematic" (nominal, audit BAL-03.2 F2): from the beta-derivatives of the
+        # poses, no 0/0 at brace (referred_bow_mass_beta). "held": BAL-01's m_bow / (dbeta/ds)^2 held below
+        # mu_hold_mm of draw (the first two builds; kept for the comparison in the study).
         ok = s >= mu_hold_mm
         j0 = int(np.argmax(ok))
         with np.errstate(divide="ignore", invalid="ignore"):
-            mu = np.where(ok, fam.m_bow / dbeta_ds**2, np.nan)
-        mu[:j0] = mu[j0]
+            mu_q = np.where(ok, fam.m_bow / dbeta_ds**2, np.nan)
+        mu_q[:j0] = mu_q[j0]
+        self.mu_quotient = mu_q
+        if mu_source == "kinematic" and fam.mu_beta_terms:
+            mu = np.asarray(sum(np.asarray(v, float) for v in fam.mu_beta_terms.values()), float)
+            self.mu_source = "kinematic: sum of m |dx/dbeta|^2 over BAL-01's bodies on the family's poses"
+        elif mu_source in ("kinematic", "held"):
+            mu = mu_q
+            self.mu_source = f"held: BAL-01 m_bow / (dbeta/ds)^2, held below {mu_hold_mm} mm of draw"
+        else:
+            raise ValueError(f"mu_source {mu_source!r}")
         self.massless = bool(np.all(fam.m_bow <= 0))
         if self.massless:
             mu = np.zeros_like(mu)
@@ -523,6 +635,12 @@ class ShotResult:
     stop_peaks: dict[str, float] = field(default_factory=dict)
     stop_peaks_t_ms: dict[str, float] = field(default_factory=dict)
     stop_peaks_s_mm: dict[str, float] = field(default_factory=dict)
+    stop_peaks_beta_mm: dict[str, float] = field(default_factory=dict)
+    # the same over the stroke: the bow before its first arrival at brace (release, release snap, power stroke)
+    stroke_peaks: dict[str, float] = field(default_factory=dict)
+    stroke_peaks_t_ms: dict[str, float] = field(default_factory=dict)
+    stroke_peaks_s_mm: dict[str, float] = field(default_factory=dict)
+    stroke_peaks_beta_mm: dict[str, float] = field(default_factory=dict)
 
 
 def simulate(
@@ -680,21 +798,29 @@ def simulate(
     q0, ld0 = quantities(st0, 0.0, a0[1])
     peak = {k_: (v_, 0.0, s) for k_, v_ in q0.items()}
     peak_on = {k_: (v_, s) for k_, v_ in q0.items()}
-    # Stop peaks: over the time the bow is at or past brace (beta <= 0), where the string stops the limbs and cams.
-    # Before brace, the loads that carry the bow's acceleration (Ts, pin, clamp, limb end) also see the jolt
-    # -1/2 mu'(beta) beta_dot^2 where the held bow mass meets the family's steep mu(beta) at 3.5 to 5 mm of draw,
-    # a 0/0 region of BAL-01's referred mass whose height grows as draw_force's step is refined (convergence study).
-    peak_stop = {k_: (0.0, 0.0, 0.0) for k_ in q0}
+    # The run maximum (peak) split by where the bow is (audit BAL-03.2 F1). Stroke: the bow before its first arrival
+    # at brace (beta > 0): release, the release snap (the string, slack while the nock is narrower than the nut,
+    # snaps taut about 1 ms after release) and the power stroke. Stop: the bow at or past brace (beta <= 0), where
+    # the string stops the limbs and cams. Each with its time, nock draw s and bow beta. The run maximum is the
+    # larger of the two. (The first two builds quoted the stop peak only and called the pre-brace maxima a jolt of
+    # the held bow mass; with mu(beta) from the kinematics that jolt is gone and the snap is a load, F1/F2.)
+    peak_stop = {k_: (0.0, 0.0, 0.0, 0.0) for k_ in q0}
+    peak_stroke = {k_: (v_, 0.0, s, b) for k_, v_ in q0.items()}
+    reached_brace = [False]
     ts_min = (q0["Ts"], 0.0)
 
     def update_peaks(q: dict[str, float], t_: float, s_: float, on: bool, b_: float = 1.0) -> None:
+        if b_ <= 0.0:
+            reached_brace[0] = True
         for k_, v_ in q.items():
             if v_ > peak[k_][0]:
                 peak[k_] = (v_, t_, s_)
             if on and v_ > peak_on[k_][0]:
                 peak_on[k_] = (v_, s_)
             if b_ <= 0.0 and v_ > peak_stop[k_][0]:
-                peak_stop[k_] = (v_, t_, s_)
+                peak_stop[k_] = (v_, t_, s_, b_)
+            if not reached_brace[0] and v_ > peak_stroke[k_][0]:
+                peak_stroke[k_] = (v_, t_, s_, b_)
 
     slack_t = 0.0
     t_taut = None  # first instant the string carries tension after release
@@ -867,6 +993,11 @@ def simulate(
         stop_peaks={k_: float(v_[0]) for k_, v_ in peak_stop.items()},
         stop_peaks_t_ms={k_: float(v_[1]) * 1e3 for k_, v_ in peak_stop.items()},
         stop_peaks_s_mm={k_: float(v_[2]) for k_, v_ in peak_stop.items()},
+        stop_peaks_beta_mm={k_: float(v_[3]) for k_, v_ in peak_stop.items()},
+        stroke_peaks={k_: float(v_[0]) for k_, v_ in peak_stroke.items()},
+        stroke_peaks_t_ms={k_: float(v_[1]) * 1e3 for k_, v_ in peak_stroke.items()},
+        stroke_peaks_s_mm={k_: float(v_[2]) for k_, v_ in peak_stroke.items()},
+        stroke_peaks_beta_mm={k_: float(v_[3]) for k_, v_ in peak_stroke.items()},
         nock_speed_brace_mps=nock_brace_v, recoil=recoil, history=hist,
         params={"ea_N": f.ea, "zeta": zeta, "rail_mu": rail_mu, "limb_loss": limb_loss, "dt_us": dt_us,
                 "kink_y": fam.kink_y, "x_latched_B": x_latched_B},

@@ -185,3 +185,36 @@ def test_plugin_starts_from_nut_held_energy(ctx):
     assert out.latched_string_x_B == X_L and out.E_energy_balance_J == 19.501
     out2, _ = SIM.run(d, cad, up, bolts_gr=(154.0,), nut_kink=3.5236)
     assert abs(out2.E_shot_J - 18.770) < 1e-3, out2.E_shot_J
+
+
+def test_bow_mass_referred_to_beta_has_no_jolt(ctx):
+    """Audit BAL-03.2 F2: the bow mass is referred to beta from the kinematics, so it has no 0/0 at brace. (1) Away from
+    brace it equals BAL-01's m_bow / (dbeta/ds)^2 (same bodies, same poses; only the derivative fits differ). (2) In
+    the dry fire, where the held mass of the first two builds gave a pre-brace jolt (clamp run maximum 3989 N against
+    a stop peak of 2042 N), the run maxima of the loads are the stop peaks again."""
+    f, nock = ctx["f"], ctx["nock"]
+    fam = nock.family
+    kin = np.asarray(sum(np.asarray(v, float) for v in fam.mu_beta_terms.values()), float)
+    q = fam.m_bow[1:] / f.dbeta_ds[1:] ** 2
+    ok = fam.s[1:] >= 5.0
+    assert np.max(np.abs(kin[1:][ok] / q[ok] - 1.0)) < 0.01
+    assert abs(f.bow(0.0)[f.ix["mu"]] - kin[0]) < 1e-6 * kin[0]
+    r = simulate(f, 0.0, 19.567, X_L)
+    for k in ("pin", "clamp", "limb_end"):
+        assert r.stroke_peaks[k] < r.stop_peaks[k], (k, r.stroke_peaks[k], r.stop_peaks[k])
+    assert math.isclose(r.clamp_peak_N, r.stop_peaks["clamp"], rel_tol=1e-9), (r.clamp_peak_N, r.stop_peaks)
+    assert math.isclose(r.limb_end_peak_N, r.stop_peaks["limb_end"], rel_tol=1e-9)
+
+
+def test_release_snap_is_a_reported_peak(ctx):
+    """Audit BAL-03.2 F1: the nock (1.25) is narrower than the nut, so the string is slack at release and snaps taut
+    about 1 ms later, nock about 145 mm behind brace. With a 400 gr bolt and a stiff string that snap is the largest
+    clamp load of the shot: it is in the stroke peaks, with its time and place, and the run maximum is it."""
+    nock = ctx["nock"]
+    r = simulate(nock.fields(1200e3), 400 * GRAIN_G, 19.567, X_L)
+    assert r.stroke_peaks["clamp"] > r.stop_peaks["clamp"], (r.stroke_peaks, r.stop_peaks)
+    assert r.stroke_peaks_t_ms["clamp"] < r.t_first_taut_ms + 1.0 and r.stroke_peaks_s_mm["clamp"] > 100.0
+    assert math.isclose(r.clamp_peak_N, r.stroke_peaks["clamp"], rel_tol=1e-9)
+    for k in ("Tp", "Ts", "pin", "clamp"):
+        assert math.isclose(max(r.stroke_peaks[k], r.stop_peaks[k]), {"Tp": r.Tp_peak_N, "Ts": r.Ts_peak_N, "pin": r.axle_peak_N,
+                                                                     "clamp": r.clamp_peak_N}[k], rel_tol=1e-9), k

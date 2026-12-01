@@ -62,9 +62,30 @@ def shot_line(r) -> str:
     if sp:
         s += ("  | stop (bow past brace): " + " ".join(f"{k} {sp[k]:6.1f}" for k in ("Tp", "Ts", "cam", "pin", "clamp", "limb_end"))
               + f" (pin at {r.stop_peaks_t_ms['pin']:6.3f} ms)")
+    kp = r.stroke_peaks
+    if kp:  # audit BAL-03.2 F1: the bow before brace (release snap included), value @ t ms / nock draw mm
+        s += ("  | stroke (bow before brace): " + " ".join(
+            f"{k} {kp[k]:6.1f}@{r.stroke_peaks_t_ms[k]:5.2f}/{r.stroke_peaks_s_mm[k]:6.1f}" for k in ("Tp", "Ts", "pin", "clamp")))
     if r.bolt_g == 0 and r.at_brace:
         s += "  | at brace: " + " ".join(f"{k} {r.at_brace[k]:6.1f}" for k in DRY_BRACE_KEYS)
     return s
+
+
+def mu_compare(setup, f) -> str:
+    """Audit BAL-03.2 F2: the bow mass referred to beta from the kinematics (the model's) against BAL-01's quotient
+    m_bow / (dbeta/ds)^2 on the same family points."""
+    import numpy as np
+
+    fam = setup.family
+    kin = np.asarray(sum(np.asarray(v, float) for v in fam.mu_beta_terms.values()), float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        q = fam.m_bow / f.dbeta_ds**2
+    ok = fam.s >= 5.0
+    rel = np.abs(kin[ok] / q[ok] - 1.0)
+    j = [int(np.argmin(np.abs(fam.s - v))) for v in (3.5, 4.5, 5.0)]
+    return (f"bow mass referred to beta: kinematic {kin[0]:.3f} g at brace; against BAL-01's m_bow/(dbeta/ds)^2 from 5 mm of "
+            f"draw on: max {100 * rel.max():.2f} %, median {100 * float(np.median(rel)):.3f} %; quotient at draw "
+            + ", ".join(f"{fam.s[i]:.2f}: {q[i]:.2f} g (kinematic {kin[i]:.2f})" for i in j))
 
 
 def run_main(out_txt: str, out_csv: str | None) -> None:
@@ -124,6 +145,7 @@ def run_main(out_txt: str, out_csv: str | None) -> None:
         fk = s.fields(300e3)
         _p(out, f"-- nock kink {ky}: Lp {s.family.Lp:.3f}, family at x {X_LATCHED}: {fk.energy_above_brace_at_x(X_LATCHED):.4f} J "
                 f"(nut-held {E_RIGID}); Uc residual {fk.Uc_residual_J * 1e3:.3f} mJ")
+        _p(out, "   " + mu_compare(s, fk))
         for conv, e in (("rigid / loaded lengths", E_RIGID), ("unstretched lengths at EA 300 kN", E_UNSTRETCHED[300e3])):
             for gr in BOLTS + (0.0,):
                 r = simulate(fk, gr * GRAIN_G, e, X_LATCHED)
@@ -155,6 +177,10 @@ def run_main(out_txt: str, out_csv: str | None) -> None:
                                  Tp_stop_N=round(r.stop_peaks["Tp"], 1), Ts_stop_N=round(r.stop_peaks["Ts"], 1),
                                  pin_stop_N=round(r.stop_peaks["pin"], 1), clamp_stop_N=round(r.stop_peaks["clamp"], 1),
                                  limb_end_stop_N=round(r.stop_peaks["limb_end"], 1),
+                                 **{f"{k}_stroke{suf}": round(src[k], 3 if suf == "_t_ms" else 1)
+                                    for k in ("Tp", "Ts", "pin", "clamp", "limb_end")
+                                    for suf, src in (("_N", r.stroke_peaks), ("_t_ms", r.stroke_peaks_t_ms),
+                                                     ("_draw_mm", r.stroke_peaks_s_mm))},
                                  pin_release_N=round(r.axle_release_N, 1), T_release_N=round(r.T_release_N, 1),
                                  taut_ms=round(r.t_first_taut_ms, 3),
                                  left_at_exit_J=round(left_in_bow(p), 4), bow_KE_J=round(p["bow_KE_J"], 4),
@@ -183,12 +209,15 @@ def run_main(out_txt: str, out_csv: str | None) -> None:
         for gr in BOLTS:
             r = simulate(fk, gr * GRAIN_G, E_RIGID, X_LATCHED, **kw)
             _p(out, f"   {lab:15s} {gr:5.0f} gr  {shot_line(r)}")
-    fm = s.fields(300e3, mu_hold_mm=5.0)
-    _p(out, f"   bow mass held below 5.0 mm instead of 3.5: mu at brace {fm.bow(0.0)[fm.ix['mu']]:.3f} g "
-            f"(nominal {fk.bow(0.0)[fk.ix['mu']]:.3f} g)")
-    for gr in BOLTS + (0.0,):
-        r = simulate(fm, gr * GRAIN_G, E_RIGID, X_LATCHED)
-        _p(out, f"   mu hold 5.0 mm  {gr:5.0f} gr  {shot_line(r)}")
+    # audit BAL-03.2 F2: the bow mass of the first two builds (BAL-01's m_bow / (dbeta/ds)^2 held below 3.5 or 5 mm)
+    # against the nominal, referred to beta from the kinematics
+    for hold in (3.5, 5.0):
+        fm = s.fields(300e3, mu_source="held", mu_hold_mm=hold)
+        _p(out, f"   bow mass held below {hold} mm (first two builds): mu at brace {fm.bow(0.0)[fm.ix['mu']]:.3f} g "
+                f"(nominal, kinematic: {fk.bow(0.0)[fk.ix['mu']]:.3f} g)")
+        for gr in BOLTS + (0.0,):
+            r = simulate(fm, gr * GRAIN_G, E_RIGID, X_LATCHED)
+            _p(out, f"   mu held {hold} mm  {gr:5.0f} gr  {shot_line(r)}")
     # tip mass: +5 g per side on the tip assembly (a 20 mm limb build needs a deeper spacer, SUP 06:55)
     tip0 = s.mass_model.items["tip_assembly_total"].value
     ov = {"tip_assembly_total": {"value": tip0 + 5.0, "provenance": "assumed",
@@ -241,7 +270,7 @@ def run_convergence(out_txt: str) -> None:
                 w = build_wrap_table(s.family, f0.beta, s.cam_polyline, s_step_near=near, s_step_far=far)
                 f = Fields(s.family, 300e3, None, wrap_table=w)
             _p(out, f"-- draw step {step} mm, elastica {rk}, wrap s {near}/{far}: {len(s.family.s)} family points, "
-                    f"mu held {f.bow(0.0)[f.ix['mu']]:.3f} g, Uc residual {f.Uc_residual_J * 1e3:.3f} mJ, "
+                    f"mu at brace {f.bow(0.0)[f.ix['mu']]:.3f} g, Uc residual {f.Uc_residual_J * 1e3:.3f} mJ, "
                     f"delta on family {f.delta_on_family_max_mm:.1e} mm  [{time.time() - t0:.0f} s]")
             for gr in BOLTS + (0.0,):
                 r = simulate(f, gr * GRAIN_G, E_RIGID, X_LATCHED)

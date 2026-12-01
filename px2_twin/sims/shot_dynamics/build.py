@@ -6,7 +6,7 @@ One function per step, so the plugin and the study use the same chain:
   2026-12-01 05:50) through ``DRAW_SIM.solve_at_string_x(design, cad, [], kink_y=..., length_kink_y=...)``,
   points and over-travel merged on that holder, and BAL-01's virtual masses on the same points
   (``load_mass_model`` + ``virtual_mass``; mass items from the CAD export, ``assumed``; calibration items go
-  in as ``overrides``).
+  in as ``overrides``), and the same bodies referred to beta (``model.referred_bow_mass_beta``, the dynamics' mu).
 - ``wrap_table``: the stretch table delta(beta, s) of ``model.build_wrap_table`` (EA-independent, about 5 s).
 - ``fields``: ``model.Fields`` for one string EA.
 
@@ -20,7 +20,8 @@ from dataclasses import dataclass
 from typing import Any
 
 from px2_twin.core.schema import CadSnapshot, DesignSpec
-from px2_twin.sims.shot_dynamics.model import Family, Fields, build_family, rigid_bodies
+from px2_twin.sims.shot_dynamics.model import (Family, Fields, build_family, family_beta, referred_bow_mass_beta,
+                                               rigid_bodies)
 
 
 @dataclass
@@ -83,5 +84,7 @@ def solve_family(design: DesignSpec, cad: CadSnapshot, kink_y: float | None, len
     vm = virtual_mass(od, mm, post, cad.limb.free_length_mm, ky)
     fam = build_family(od, vm, post, ky, cad.hook_pin_r_mm, source=source,
                        bodies=rigid_bodies(mm, cad.limb.axle_offset_local))
+    # the bow mass referred to beta from the kinematics (audit BAL-03.2 F2), on the same points and masses
+    fam.mu_beta_terms = referred_bow_mass_beta(fam, family_beta(fam), mm, cad.limb.free_length_mm)
     return Setup(family=fam, df_out=df_out, mass_model=mm, cam_polyline=cam_polyline(design, cad), kink_y=ky,
                  length_kink_y=length_kink_y)

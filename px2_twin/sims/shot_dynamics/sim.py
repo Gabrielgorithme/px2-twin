@@ -72,14 +72,15 @@ def nut_kink_y(design: DesignSpec) -> tuple[float, str]:
 
 
 NOT_MODELLED = [
-    "limb vibration modes: the limbs keep the static family's shapes",
+    "limb vibration modes: the limbs keep the static family's shapes (BAL-11)",
     "hysteresis in the glass limbs (limb_loss 0 in the nominal; an upper estimate of efficiency)",
     "the cam turning relative to the limb tip (cam inertia is in the bow mass; the cable tension and the pin and "
     "clamp loads are recovered from the cam and tip kinematics, Newton-Euler on rigid bodies; the stretch split "
     "between string and cable stays at the static cam ratio)",
     "friction in the cam bore on its axle pin (the pin load is computed; its friction loss is not)",
-    "nut and sear dynamics: release is instantaneous",
-    "string transverse waves, air, friction of the string on the nock and the cam axle",
+    "nut and sear dynamics: release is instantaneous (the release snap's height rests on it)",
+    "string transverse waves and the string's distributed mass (BAL-11; lumped at the nock here), air, friction of "
+    "the string on the nock and of the cam on its axle (BAL-11; a first-order estimate in the study)",
     "out-of-plane (y-z) motion of the bolt and the string; the third direction",
 ]
 
@@ -99,6 +100,12 @@ def _latched(fam_x_lo: float, fam_x_hi: float, upstream: dict[str, Any], x_full:
     # Fallback: draw_force's full-draw point (the last of `points`, not the over-travel end at the rear stop, where
     # the nut-held energy can exceed what the narrower nock path holds)
     return (x_full if x_full is not None else fam_x_lo), None, "full draw: latch_contact gave no trigger_pull frame"
+
+
+def peak_phase(r: ShotResult) -> dict[str, str]:
+    """Per load: 'stroke' (bow before brace, the release snap included) or 'stop' (bow at or past brace), whichever
+    holds the larger value (audit BAL-03.2 F1)."""
+    return {k: ('stroke' if r.stroke_peaks.get(k, 0.0) > r.stop_peaks.get(k, 0.0) else 'stop') for k in r.stop_peaks}
 
 
 def _row(r: ShotResult, bal02: dict[float, float], e_ratio: float | None) -> ShotRow:
@@ -122,7 +129,9 @@ def _row(r: ShotResult, bal02: dict[float, float], e_ratio: float | None) -> Sho
         cam_load_peak_N=r.cam_load_peak_N, clamp_peak_N=r.clamp_peak_N, clamp_peak_t_ms=r.clamp_peak_t_ms,
         limb_end_peak_N=r.limb_end_peak_N, Ts_min_N=r.Ts_min_N, cam_load_peak_launch_N=r.cam_load_peak_on_N,
         clamp_peak_launch_N=r.clamp_peak_on_N, at_brace=r.at_brace, release_loads=r.release_loads,
-        stop_peaks=r.stop_peaks, stop_peaks_t_ms=r.stop_peaks_t_ms,
+        stop_peaks=r.stop_peaks, stop_peaks_t_ms=r.stop_peaks_t_ms, stop_peaks_draw_mm=r.stop_peaks_s_mm,
+        stroke_peaks=r.stroke_peaks, stroke_peaks_t_ms=r.stroke_peaks_t_ms, stroke_peaks_draw_mm=r.stroke_peaks_s_mm,
+        peak_phase=peak_phase(r),
         end_partition_J=r.end_partition_J,
     )
 

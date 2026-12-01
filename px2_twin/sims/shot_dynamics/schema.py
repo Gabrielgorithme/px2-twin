@@ -22,13 +22,16 @@ class ShotRow(BaseModel):
     Tp_peak_launch_draw_mm: float
     Ts_peak_launch_N: float
     axle_peak_launch_N: float  # load of the cam on its axle pin (see axle_peak_N)
-    # whole run: release to the end of the run (the bolt gone for good, or 3 ms after it left)
+    # whole run: release to the end of the run (the bolt gone for good, or 3 ms after it left). These run maxima are
+    # loads (audit BAL-03.2 F2: since the bow mass is referred to beta from the kinematics, mu(beta) is smooth through
+    # brace and the pre-brace jolt of the first two builds is gone; the run maxima converge with draw_force's step).
+    # Each is the larger of the stroke peak and the stop peak below; peak_phase says which.
     Tp_peak_N: float
     Tp_peak_t_ms: float
     Tp_peak_draw_mm: float
     Ts_peak_N: float  # cable, from the cam's moment balance (I alpha and m r x a included), per cable
     Ts_peak_t_ms: float
-    axle_peak_N: float  # cam on its axle pin: string + cable force on the cam less m_cam a_CoM (audit BAL-03.1 F2)
+    axle_peak_N: float  # cam on its axle pin, run maximum: string + cable force on the cam less m_cam a_CoM (BAL-03.1 F2)
     axle_peak_t_ms: float
     axle_peak_draw_mm: float
     t_end_ms: float
@@ -47,7 +50,7 @@ class ShotRow(BaseModel):
     # audit BAL-03.1 F2, per side: string + cable force on the cam (the first build's "axle load"); the tip assembly
     # on the limb at the clamp (pin load less the tip rest's inertia); at the end of draw_force's free limb (less the
     # rigid limb tip's inertia too); the smallest cable tension of the run (> 0: the cable stays taut, the
-    # cam-slaved kinematics hold)
+    # cam-slaved kinematics hold; the study gives it over the whole EA x bolt sweep)
     cam_load_peak_N: float = 0.0
     cam_load_peak_launch_N: float = 0.0
     clamp_peak_N: float = 0.0
@@ -57,11 +60,21 @@ class ShotRow(BaseModel):
     Ts_min_N: float = 0.0
     at_brace: dict[str, float] = {}  # every load at the nock's brace crossing (s = 0 exactly, interpolated)
     release_loads: dict[str, float] = {}  # the same at t = 0
-    # Stop peaks (keys Tp, Ts, cam, pin, clamp, limb_end): the largest value while the bow is at or past brace, where
-    # the string stops the limbs and cams. These are the after-shot loads to quote. Before brace the loads carrying
-    # the bow's acceleration also see a jolt from the held bow mass near brace (docs/ballistics/shot_dynamics.md 7).
+    # The run maximum split by where the bow is (audit BAL-03.2 F1), keys Tp, Ts, cam, pin, clamp, limb_end, each with
+    # its time after release and the nock draw (mm, + rearward of brace):
+    # - stroke: the bow before its first arrival at brace. Holds the release snap: with the nock narrower than the
+    #   nut the string is slack at release and snaps taut about 1 ms later, nock 145 mm behind brace; with heavy
+    #   bolts and stiff strings the snap is the largest clamp, pin and cable load of the shot. Its height rests on an
+    #   instant release and a string whose mass is lumped at the nock (string waves: BAL-11; nut dynamics: TRIG).
+    # - stop: the bow at or past brace, where the string stops the limbs and cams.
+    # Quote max(stroke, stop) = the run maximum, with peak_phase / the matching t and draw for where it occurs.
     stop_peaks: dict[str, float] = {}
     stop_peaks_t_ms: dict[str, float] = {}
+    stop_peaks_draw_mm: dict[str, float] = {}
+    stroke_peaks: dict[str, float] = {}
+    stroke_peaks_t_ms: dict[str, float] = {}
+    stroke_peaks_draw_mm: dict[str, float] = {}
+    peak_phase: dict[str, str] = {}  # per key: 'stroke' or 'stop', whichever holds the run maximum
     end_partition_J: dict[str, float] = {}  # where E_shot is at the end of the run (exit_partition_J: at exit)
 
 
