@@ -50,11 +50,6 @@
      "role": "auditor",
      "cad": true,
      "model": "opus"
-    },
-    {
-     "name": "AUD-M2",
-     "role": "auditor",
-     "model": "opus"
     }
    ]
   },

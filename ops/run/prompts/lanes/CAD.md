@@ -38,7 +38,7 @@ The assembly is `<onedrive_px2>/Assemblies/PX2.SLDASM`, configurations Load (ful
 You have a shell. Use it before anything else.
 
 1. Ping fails or a call hangs: check whether `SLDWORKS.exe` is running (`tasklist`).
-2. If it is running and not answering after two tries a minute apart, it is hung or showing a modal dialog. Kill it: `taskkill /IM SLDWORKS.exe /F`. Wait 10 s. Start it again (the executable path is in your task file's `paths` if the bootstrap recorded it; otherwise find it under `C:\Program Files\SOLIDWORKS Corp`). Wait for the ping to answer, reopen `PX2.SLDASM`, check `whats_wrong`, and redo the step you lost.
+2. If it is running and not answering after two tries a minute apart, it is hung or showing a modal dialog. Kill it: `taskkill /IM SLDWORKS.exe /F`. Use only `taskkill /IM SLDWORKS.exe /F` or `Stop-Process -Name SLDWORKS -Force`: these match the narrow allow rule on MSI. `Stop-Process -Id <pid>` is denied by the permission system; do not use it, and do not look for another way around a denial. Wait 10 s. Start it again (the executable path is in your task file's `paths` if the bootstrap recorded it; otherwise find it under `C:\Program Files\SOLIDWORKS Corp`). Wait for the ping to answer, reopen `PX2.SLDASM`, check `whats_wrong`, and redo the step you lost.
 3. If it happens twice on the same step, the step itself is the problem. Write what you tried in the wip note, record `<helper> event blocker "..."`, and file a GUI request for the operator: `<helper> gui "what to click, in which window, and what you expect to see" --by CAD`. Then end the session. The next session checks whether the request was done.
 4. An operation the API cannot do at all: same GUI request.
 

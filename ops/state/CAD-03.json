@@ -1,7 +1,7 @@
 {
  "task": "CAD-03",
- "state": "rework",
- "audits": 1,
+ "state": "needs_audit",
+ "audits": 2,
  "attempts": 0,
  "history": [
   {
@@ -45,12 +45,61 @@
    "to": "rework",
    "by": "AUD-M",
    "note": "audit #1: rework, see ops/audits/CAD-03.1.md"
+  },
+  {
+   "t": "2026-12-01T18:47:29+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CAD",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T19:44:10+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CAD",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T20:05:48+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T20:28:34+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #2 pass"
+  },
+  {
+   "t": "2026-12-01T21:17:24+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "tests fail on main after merge:\ntest suite timed out"
+  },
+  {
+   "t": "2026-12-01T21:27:23+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CAD",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T21:57:56+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CAD",
+   "note": ""
   }
  ],
  "branch": "task/CAD-03",
- "by": "AUD-M",
- "time": "2026-12-01T17:32:15+01:00",
- "note": "audit #1: rework, see ops/audits/CAD-03.1.md",
- "commit": "fe510ebf054c72db016997cdc62269d594db9108",
+ "by": "CAD",
+ "time": "2026-12-01T21:57:56+01:00",
+ "note": "",
+ "commit": "8a700a54eb51aa50c793e82b9d3420d18793d807",
  "auditor": "AUD-M"
 }
