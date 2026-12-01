@@ -205,7 +205,7 @@ class DrawForceSim(SimModule):
     name = "draw_force"
     label = "Limbs, Cams & Strings (XY)"
     plane = "XY"
-    version = "1.2.0"  # STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
+    version = "1.3.0"  # STR-14: cam_polylines argument (cam proposals), default unchanged. 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
     requires = []
     design_sections = ("limbs_strings", "limits", "solver", "carriage", "plates_sliders")
     OutputModel = DrawForceOutput
@@ -240,7 +240,7 @@ class DrawForceSim(SimModule):
 
     def solve_at_string_x(
         self, design: DesignSpec, cad: CadSnapshot, string_xs: list[float], kink_y: float | None = None,
-        length_kink_y: float | None = None,
+        length_kink_y: float | None = None, cam_polylines=None,
     ) -> tuple[DrawForceOutput, list[DrawPoint | None]]:
         """Run the sim, then solve the whole system exactly at each requested string x (STR-09).
 
@@ -256,20 +256,28 @@ class DrawForceSim(SimModule):
         bit-identical). 3.5236 = the CAD's Load string of 2026-12-01 (164.81 per half). With length_kink_y
         and no kink_y the whole run is solved with the string bent at length_kink_y.
 
+        cam_polylines (STR-14) replaces the snapshot's cam tracks by other pitch curves, in the cam frame of
+        the snapshot (origin on the axle): ((p1, s1, tau1), (p2, s2, tau2)) as built by _build_cam_polylines,
+        or by px2_twin.sims.string_opt.cam_variants. String lengths are then measured on those tracks at the
+        CAD Load pose. None = the snapshot's cam (default, bit-identical). Used for cam PROPOSALS only.
+
         Each probe is marched from the nearest solved point of the sweep. A probe that does not
         converge, or lies outside [over-travel end, brace], returns None.
         """
         out, _, probes = self._solve(design, cad, probe_string_xs=list(string_xs), kink_y=kink_y,
-                                     length_kink_y=length_kink_y)
+                                     length_kink_y=length_kink_y, cam_polylines=cam_polylines)
         return out, probes
 
     def _solve(self, design: DesignSpec, cad: CadSnapshot, probe_string_xs: list[float] | None = None,
-               kink_y: float | None = None, length_kink_y: float | None = None):
+               kink_y: float | None = None, length_kink_y: float | None = None, cam_polylines=None):
         warnings.filterwarnings("ignore")
         ls = design.limbs_strings
         sv = design.solver
         limb_cad = cad.limb
-        (p1, s1, tau1), (p2, s2, tau2) = _build_cam_polylines(cad.cam, step=sv.cam_polyline_step_mm)
+        if cam_polylines is None:
+            (p1, s1, tau1), (p2, s2, tau2) = _build_cam_polylines(cad.cam, step=sv.cam_polyline_step_mm)
+        else:  # STR-14: a proposed cam (pitch curves in the cam frame); never the baseline
+            (p1, s1, tau1), (p2, s2, tau2) = cam_polylines
 
         e_mpa = ls.E_GPa * 1000.0
         i_single = _compute_I(ls.limb_width_mm, ls.limb_thickness_mm, ls.section_mode)
