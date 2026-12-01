@@ -99,18 +99,22 @@
      "after": {
       "+y": 0.7,
       "-y": 0.7
-     }
-    },
-    "to closer bushings 2x1 Oblong Slider Trimmed-1 / Mirror-2 (|y| >= 2.5)": {
-     "before": {
-      "+y": -0.5,
-      "-y": 0.5
      },
-     "after": {
-      "+y": 0.0,
-      "-y": 0.0
-     }
+     "note": "this is the fix #9 neighbour: its x-z footprint overlaps the midarm rear-eye zone by 18.0 mm2 at every pose from stow to the rear stop, so the y gap is the running clearance; after centring 0.7 per side (derived, data/cad_exports/tools/cad03_pose_interference.py, eye_neighbours_after)"
     }
+   },
+   "closer_bushings_not_a_neighbour": {
+    "parts": "2x1 Oblong Slider Trimmed-1 / Mirror2x1 Oblong Slider Trimmed-2 (|y| 2.5..7.5)",
+    "xz_overlap_with_midarm_mm2": 0.0,
+    "xz_distance_mm": {
+     "stow": 6.017,
+     "x_r -25 .. -183.52": [
+      4.805,
+      4.83
+     ]
+    },
+    "correction": "CAD-03 session 1 recorded the eye and the closer bushings as coplanar at |y| 2.5 with zero axial clearance (0.5 overlap before centring). They share the y plane |y| 2.5 but never overlap in x-z at any pose, so there is no contact and no zero-clearance stack (audit CAD-03.1 finding 3). Withdrawn.",
+    "provenance": "derived (mesh booleans on pack 2026-11-30_v1 with the CAD-03 edits applied)"
    }
   }
  },
@@ -154,7 +158,7 @@
     "line_angle_to_pin_line_deg": 3.3,
     "line_angle_B_at_stow_deg": 1.55,
     "method": "linear interpolation of apex_vs_line_angle_B_at_stow between 2.0 and 1.0",
-    "note": "not enough with pin play: STOW-01 sec. 8 (simulated) puts the clash top at 1.82..2.49 above the MidPlate edge with +-0.05 pin play; the 4.0 deg design removes 2.79 mm and keeps about 0.30 at that worst case"
+    "note": "not enough with pin play. STOW-01 (done, simulated, slot end caps as stops): midarm clash top <= 2.103 (CAD arc) / 2.268 (sim arc) with +-0.05 pin play, so the relief must remove >= 2.27 + 0.2 = 2.47 mm. STOW-01's earlier 2.49 is withdrawn (SUP 2026-12-01 14:55)."
    },
    "check_before_4deg": {
     "face": "Boss-Extrude1 plane next to Fillet7, normal (0.11119, 0.9938, 0) in part coordinates",
@@ -171,7 +175,140 @@
      0.379
     ],
     "reading": "derived from reads, not seen in SolidWorks: if this face bounds material against the top-edge face, the 4.0 deg design leaves a 0..0.4 mm wedge; CAD-15 checks the face's source before tilting"
+   },
+   "relief_for_2p27_plus_0p2": {
+    "removal_needed_mm": 2.47,
+    "apex_needed_outline_z": -0.27,
+    "line_angle_B_at_stow_deg": 1.42,
+    "line_angle_to_pin_line_deg": 3.4,
+    "method": "apex 2.200 - 2.47 = -0.27; linear interpolation of apex_vs_line_angle_B_at_stow between 2.0 (0.038) and 1.0 (-0.495); angle to pin line = 4.826 - angle at stow",
+    "designed_4p0_deg": "removes 2.79 mm (2.200 -> -0.59), keeps 2.79 - 2.27 = 0.52 mm with STOW-01's play (0.32 over the 2.47 needed)",
+    "provenance": "derived from the sketch-outline table above and STOW-01 (simulated)"
    }
   }
+ },
+ "midarm_smallest_section": {
+  "provenance": "derived (manifold3d slices of the 2026-11-30_v1 PlateMidarmV2 mesh normal to the rear-pin/crank-pin line, 0.05 mm steps; eye sizes from PlateMidarmV2 Sketch1, docs/cad/CAD-03_midarm_reads/sketch1_pre.json); nominal; material 7075 per the CAD",
+  "rear_pin_eye": {
+   "sketch": "R4.0 (D2 = 8.0) about the d3.1 bore (D3), thin zone 2.5 thick",
+   "net_section_through_bore_normal_to_pin_line_mm2": 17.87,
+   "ligaments_across_mm": [
+    2.5,
+    4.65
+   ],
+   "end_ligament_along_pin_line_mm": 2.45
+  },
+  "crank_pin_eye": {
+   "sketch": "R3.5 (D4 = 7.0) about the d3.1 bore, full 6.45 thick",
+   "net_section_through_bore_normal_to_pin_line_mm2": 24.93,
+   "ligament_mm": 1.95
+  },
+  "smallest_section_4mm_clear_of_both_pins_mm2": 35.09,
+  "at_mm_from_rear_pin": 4.05,
+  "section_mm": "14.03 across x 2.5 (thin zone)",
+  "pin_line_length_mm": 125.4,
+  "both_plates": "PlateMidarmV2-2 and PlateMidarmV2_M-1 equal within 0.01 mm2",
+  "note": "the 1.95 mm ligament (below the 2.0 mm investigation trigger) is at the crank-pin eye, which is 6.45 thick, not 2.5; the thin (2.5) rear eye has 2.45 mm. Unchanged by CAD-03 (centring is a pure y move). The CAD-15 relief cuts the crank-end top edge, away from both eyes; it must not reduce the crank eye ligament.",
+  "tool": "data/cad_exports/tools/cad03_pose_interference.py (midarm_smallest_section)"
+ },
+ "pose_interference_midarm": {
+  "provenance": "derived (offline): exact mesh booleans (manifold3d) on pack 2026-11-30_v1 with the CAD-03 edits applied (midarm -0.5 y, TriggerSpringSupport +0.2306 z, MidPlateV2 rear band moved to |y| 5.5..7.5); mechanism placed by the asbuilt linkage (2026-12-01_asbuilt.json full_draw_pose.method); trigger, sear and nut in their saved pose; not a SolidWorks solve",
+  "tool": "python data/cad_exports/tools/cad03_pose_interference.py --sweep-step 2.0",
+  "validation_at_stow": {
+   "this_tool_after": {
+    "PlateMidarmV2-2 x SliderBody_MidPlateV2-1": 25.908,
+    "PlateMidarmV2_M-1 x MirrorSliderBody_MidPlateV2-2": 17.199
+   },
+   "SolidWorks_after (session 1)": {
+    "PlateMidarmV2-2 x SliderBody_MidPlateV2-1": 26.391,
+    "PlateMidarmV2_M-1 x MirrorSliderBody_MidPlateV2-2": 17.443
+   },
+   "kinematic_placement_at_stow_vs_saved_transforms": {
+    "PlateMidarmV2-2 x SliderBody_MidPlateV2-1": 25.904,
+    "PlateMidarmV2_M-1 x MirrorSliderBody_MidPlateV2-2": 17.196
+   }
+  },
+  "poses_mm3": {
+   "catch": {
+    "x_rear_pin": -35.21,
+    "before": {},
+    "after": {}
+   },
+   "mid_stroke": {
+    "x_rear_pin": -108.0,
+    "before": {},
+    "after": {}
+   },
+   "full_draw": {
+    "x_rear_pin": -180.7944,
+    "before": {},
+    "after": {}
+   },
+   "rear_stop": {
+    "x_rear_pin": -183.5197,
+    "before": {
+     "PlateMidarmV2-2 x TriggerLeft-1": 236.204,
+     "PlateMidarmV2_M-1 x TriggerLeft-1": 35.482,
+     "PlateMidarmV2_M-1 x TriggerRight-1": 263.218,
+     "PlateMidarmV2_M-1 x M3x4-1": 7.67
+    },
+    "after": {
+     "PlateMidarmV2-2 x TriggerLeft-1": 271.686,
+     "PlateMidarmV2_M-1 x TriggerRight-1": 262.368,
+     "PlateMidarmV2_M-1 x M3x4-1": 7.67
+    }
+   }
+  },
+  "sweep_max_mm3": {
+   "step_mm": 2.0,
+   "x_from": -19.678,
+   "x_to": -183.52,
+   "before": {
+    "PlateMidarmV2_M-1 x TriggerRight-1": {
+     "mm3": 263.218,
+     "at_x_r": -183.52
+    },
+    "PlateMidarmV2-2 x TriggerLeft-1": {
+     "mm3": 236.204,
+     "at_x_r": -183.52
+    },
+    "PlateMidarmV2_M-1 x TriggerLeft-1": {
+     "mm3": 35.482,
+     "at_x_r": -183.52
+    },
+    "PlateMidarmV2_M-1 x M3x4-1": {
+     "mm3": 7.67,
+     "at_x_r": -183.52
+    },
+    "PlateMidarmV2-2 x SliderBody_MidPlateV2-1": {
+     "mm3": 0.939,
+     "at_x_r": -19.678
+    }
+   },
+   "after": {
+    "PlateMidarmV2-2 x TriggerLeft-1": {
+     "mm3": 271.686,
+     "at_x_r": -183.52
+    },
+    "PlateMidarmV2_M-1 x TriggerRight-1": {
+     "mm3": 262.368,
+     "at_x_r": -183.52
+    },
+    "PlateMidarmV2_M-1 x M3x4-1": {
+     "mm3": 7.67,
+     "at_x_r": -183.52
+    },
+    "PlateMidarmV2-2 x SliderBody_MidPlateV2-1": {
+     "mm3": 0.162,
+     "at_x_r": -19.678
+    },
+    "PlateMidarmV2_M-1 x MirrorSliderBody_MidPlateV2-2": {
+     "mm3": 0.135,
+     "at_x_r": -19.678
+    }
+   }
+  },
+  "reading": "the CAD-03 edits add no interference at catch, mid-stroke or full draw (none before or after). At the rear stop the known IF-2 midarm/trigger overlap (trigger redesign item, D15 keep-out) changes layer with the centring: PlateMidarmV2-2 x TriggerLeft 236.2 -> 271.7, PlateMidarmV2_M-1 x TriggerRight 263.2 -> 262.4, PlateMidarmV2_M-1 x TriggerLeft 35.5 -> 0, x M3x4-1 7.67 -> 7.67. The sweep maximum besides the rear stop is the stow clash tail (0.16 + 0.14 at x_r -19.68).",
+  "why_not_SolidWorks": "driving the mechanism needs a temporary lever mate in Load (route (a) of asbuilt full_draw_pose) and a full assembly interference run at each pose; on this PC assembly-context reads around the midarm hung or crashed SolidWorks four times on 2026-12-01 (00:47, 03:49, session-1 sketch edits, 14:46 crash). The offline check is exact for the meshes and repeatable from the repository."
  }
 }
