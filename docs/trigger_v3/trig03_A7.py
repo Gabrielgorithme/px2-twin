@@ -1,6 +1,8 @@
 """TRIG-03 rework 5 (SUP 2026-12-01 22:45): carry A7 through every check of the task.
 
-A7 = insert 1.2 / rebate 0.45 / tip 0.75, rebate root radius 0.10 (band 0.10-0.13), ground from stock bought
+A7 = insert 1.2 / rebate 0.45 / tip 0.75, ground from stock bought hardened. SUP's root radius 0.10 fails the
+bond-lost root on the FE once the chamfer, heel-edge and tip-gap bands are swept (803 MPa vs 763.5 at 517 N); the
+candidate carries root radius 0.12-0.13 (drawn 0.12) and a 7075 chamfer 0.11-0.13 (drawn 0.12). Ground from stock bought
 hardened, nothing milled or heat treated in it; 7075 step-top chamfer and floor reliefs as A6
 (`trig03_optA7_params.json`). Option A (A6, 1.0 / 0.35 / 0.65) is reported beside it from
 `trig03_root_fe_tables.json` / `trig03_rework4_tables.json` (not recomputed here).
@@ -10,9 +12,9 @@ by micrometer reading, thickness 1.20-1.21), then the 7075 step is skimmed to th
 feelers on the dry fit, so rebate - step d = 0..0.02 holds whatever the DTI's error. Bands:
   rebate 0.44 / 0.45 / 0.46 (thickness - tip, two micrometer readings), d 0 / 0.02, h_true = rebate - d;
   heel bond line b 0.02 / 0.05 / 0.08 (D12);
-  7075 chamfer c 0.08 .. 0.13 (filed until the heel seats dry; upper bound seen beside a 0.13 feeler);
+  7075 chamfer c 0.11 .. 0.13 (filed until the heel seats dry; upper bound seen beside a 0.13 feeler);
   insert shoulder-bottom edge e 0 .. 0.02 (as ground, burr stoned off the faces);
-  root radius r 0.10 .. 0.13 (feeler gauge in a sharp block corner, section 4); FE sensitivity at 0.08 / 0.10 / 0.12.
+  root radius r 0.12 .. 0.13 (parallel-and-feeler gauge, section 4); FE at 0.08 / 0.10 / 0.12, chamfer swept 0.08 / 0.13.
 
 Parts (loads `simulated`; every stress `assumed` (hand calc or 2D FE); steel grade `assumed`; nothing validated):
   geometry  R11 bore wall, R5 7075 behind the heel (from the section probe, not the 0.01 ray that reads 0 with the
@@ -49,9 +51,9 @@ LIM = {"R9b": 250.0, "R9c": 10.0, "static_600": 1000.0, "fatigue_517_ground": 76
 REBATE = (0.44, 0.45, 0.46)
 FIT = (0.0, 0.02)
 B_BAND = (0.02, 0.05, 0.08)
-C_CH = (0.08, 0.105, 0.13)
+C_CH = (0.11, 0.12, 0.13)
 E_HEEL = (0.0, 0.01, 0.02)
-R_SPEC = (0.10, 0.115, 0.13)
+R_SPEC = (0.12, 0.125, 0.13)
 W_BEAR = (6.6, 6.5, 6.4)
 
 
@@ -104,8 +106,8 @@ def flat_table():
                             rows.append(row)
     adm = [r for r in rows if not r["fouls"]]
     worst = min(adm, key=lambda r: r["flat"])
-    nominal = [r for r in rows if r["rebate"] == 0.45 and r["d"] == 0.0 and r["b"] == 0.05 and r["c"] == 0.105
-               and r["e"] == 0.01 and r["r"] == 0.115][0]
+    nominal = [r for r in rows if r["rebate"] == 0.45 and r["d"] == 0.0 and r["b"] == 0.05 and r["c"] == 0.12
+               and r["e"] == 0.01 and r["r"] == 0.12][0]
     by_b = {str(b): min([r for r in adm if r["b"] == b], key=lambda r: r["flat"]) for b in B_BAND}
     return {"n_cases": len(rows), "n_rejected_by_dry_fit": len(rows) - len(adm), "worst": worst,
             "worst_by_b": by_b, "nominal": nominal, "all_pass_R9b_295.6_w6.4": bool(
@@ -147,6 +149,7 @@ FE_VARIANTS = {
     "A7 thinnest tip: rebate 0.46 (tip 0.74), r 0.10": {"h_mm": 0.46, "root_r_mm": 0.10},
     "A7 tip 0.74, r 0.08 (sensitivity, below the spec band)": {"h_mm": 0.46, "root_r_mm": 0.08},
     "A7 tip 0.74, r 0.12": {"h_mm": 0.46, "root_r_mm": 0.12},
+    "A7 nominal tip 0.75, r 0.12": {"h_mm": 0.45, "root_r_mm": 0.12},
 }
 FE_LOADS = (-0.015, 0.3, 0.6, 0.94, 1.2, 1.345)
 
@@ -189,8 +192,11 @@ def fe_variant(job):
         best = {"root": 0.0, "tip_away": 0.0, "elsewhere": 0.0, "where_root": None, "shoulder_N_per_kN": None}
         for s_c in FE_LOADS:
             u, shf, it = FE.solve_case(P, tri, K0, g, s_c, 1000.0, mode, case, E_a, ln, 0.0, band, k_sh)
-            if np.abs(u).max() > 0.5:
-                tipping.add((mode, case, s_c))
+            if np.abs(u).max() > 0.5 or it >= 19:
+                # no equilibrium without the bond (the heel lifts, the insert tips): either the solution runs away,
+                # or the compression-only active set does not settle within trig03_root_fe.solve_case's 20
+                # iterations (it = 19: last pass, no break). Neither is a stress result; recorded, not used.
+                tipping.add((mode, case, s_c, "runaway" if np.abs(u).max() > 0.5 else "active set not settled"))
                 continue
             s1e, s1n = FE.stresses(P, tri, B, D, A, u)
             patch = np.abs(P[:, 0] - s_c) <= 0.25
@@ -281,6 +287,36 @@ def fe(procs=4):
     return out
 
 
+def fe_add(names, procs=2, h_root=0.002):
+    """Run the named FE variants only (every combination, at mesh h_root) and merge them into the tables."""
+    jobs = [(n, FE_VARIANTS[n], h_root, None) for n in names]
+    with mp.get_context("spawn").Pool(min(int(procs), 4)) as pool:
+        res = pool.map(fe_variant, jobs)
+    return {r["name"]: (summarise(r), r["rows"]) for r in res}
+
+
+def conv(name, levels=(0.004, 0.002, 0.001, 0.0005), procs=2):
+    """Mesh convergence on one variant: its worst combinations at 0.002 (root and tip, both bond states), at every
+    level."""
+    vr = fe_variant((name, FE_VARIANTS[name], 0.002, None))
+    keys = set()
+    for mode in ("lost", "intact"):
+        for fld in ("root", "tip_away"):
+            w_ = max((r for r in vr["rows"] if r["mode"] == mode), key=lambda r: r[fld])
+            keys.add((w_["mode"], w_["case"], w_["E_a"], w_["line"], w_["g_tip"], w_["k_sh"], w_["c"], w_["e"]))
+    jobs = [(name, FE_VARIANTS[name], h, tuple(keys)) for h in levels]
+    with mp.get_context("spawn").Pool(min(int(procs), 4)) as pool:
+        res = pool.map(fe_variant, jobs)
+    out = []
+    for rr in res:
+        out.append({"h_root": rr["h_root"], "nodes": rr["nodes"],
+                    **{f"{fld}_{m}_per_kN": max(r[fld] for r in rr["rows"] if r["mode"] == m)
+                       for fld in ("root", "tip_away") for m in ("lost", "intact")},
+                    "where_root_lost": max((r for r in rr["rows"] if r["mode"] == "lost"),
+                                           key=lambda r: r["root"])["where_root"]})
+    return {"variant": name, "combos": sorted(keys), "levels": out}
+
+
 def main():
     part = sys.argv[1] if len(sys.argv) > 1 else "fast"
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
@@ -293,6 +329,25 @@ def main():
         print(json.dumps({k: old["fast"][k] for k in ("geometry",)}, indent=1, default=str))
         print("flat worst", old["fast"]["flat"]["worst"])
         print("R9c", {k: v for k, v in old["fast"]["R9c"].items() if "sensitivity" not in k})
+    elif part == "fe_add":
+        for n, (summ, rows) in fe_add(sys.argv[2].split("|"), int(sys.argv[3]) if len(sys.argv) > 3 else 2).items():
+            old["fe"]["variants"][n] = summ
+            old["fe"]["raw_rows"][n] = rows
+            print(n, summ["MPa"]["517_runmax"], summ["MPa"]["600_runmax"], summ["verdict"])
+    elif part == "fe_fine":
+        # the 0.002 mesh is not converged at the root (convergence_by_variant): every combination again at 0.001
+        names = sys.argv[2].split("|")
+        fine = old["fe"].setdefault("variants_h0.001", {})
+        raw = old["fe"].setdefault("raw_rows_h0.001", {})
+        for n, (summ, rows) in fe_add(names, int(sys.argv[3]) if len(sys.argv) > 3 else 2, 0.001).items():
+            fine[n] = summ
+            raw[n] = rows
+            print(n, summ["MPa"]["517_runmax"], summ["MPa"]["600_runmax"], summ["verdict"], flush=True)
+    elif part == "conv":
+        c_ = conv(sys.argv[2], procs=int(sys.argv[3]) if len(sys.argv) > 3 else 2)
+        old["fe"].setdefault("convergence_by_variant", {})[sys.argv[2]] = c_
+        for lv in c_["levels"]:
+            print(lv)
     elif part == "fe":
         old["fe"] = fe(int(sys.argv[2]) if len(sys.argv) > 2 else 4)
         for k, v in old["fe"]["variants"].items():

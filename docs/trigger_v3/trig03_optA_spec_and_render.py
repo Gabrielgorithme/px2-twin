@@ -179,6 +179,9 @@ def render_a6(key="optA6", panels=None, label="TRIG-03 rework 4, variant A6"):
                     continue
                 x, y = q.exterior.xy
                 ax.fill(x, y, color=col, ec="k", lw=0.5, label=lab if k == 0 else None)
+                for hole in q.interiors:                 # voids (chamfer gap, reliefs): drawn empty, not as 7075
+                    hx, hy = hole.xy
+                    ax.fill(hx, hy, color="white", ec="k", lw=0.4)
         ax.add_patch(plt.Circle(N, 1.525, fc="white", ec="k", lw=0.6))
         ax.add_patch(plt.Circle(Pn, 1.5, fc="none", ec="#c0392b", lw=1.2, label="nose dowel Ø3 at latch"))
         ax.add_patch(plt.Circle(K + d * 1.5, 1.5, fc="none", ec="#c0392b", lw=0.8, ls="--", label="dowel at the catch edge"))

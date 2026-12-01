@@ -490,7 +490,7 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
                                   f"reading, anvils overhanging the end so they touch the tip only), rebate {hs:g} "
                                   f"nominal = thickness - tip; root radius = dressed wheel corner, {r_i:g} drawn, "
                                   f"{rb[0]:g}-{rb[1]:g}: insert face down on the surface plate, a ground parallel on the "
-                                  f"tip back pushed against the shoulder, a {rb[0]:g} feeler enters between the parallel "
+                                  f"tip back pushed against the shoulder, a {rb[0]:g} feeler (or stack) enters between the parallel "
                                   f"and the shoulder face (r >= {rb[0]:g} whatever the parallel's edge), a {rb[1]:g} does "
                                   "not; shoulder-bottom edge as ground, burr stoned off the faces")
                     f["seat"] = ("drawn seated: rebate depth = step height. Insert first; step skimmed to it; dry fit "
