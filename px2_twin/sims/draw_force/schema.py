@@ -30,6 +30,8 @@ class DrawPoint(BaseModel):
     # STR-09 (audit STR-01.1 O1): bending + membrane strain. strain_pct above stays bending only.
     axial_clamp_N: float | None = None  # compression (+) carried by the limbs of one cam at the clamp
     strain_total_pct: float | None = None  # max over s of |M| t/2/(EI) + |N|/(EA), E-free
+    # STR-09 rework: y of the centre of the string's kink arc at this point, i.e. what holds the string
+    kink_y_B: float | None = None
 
 
 class BraceState(BaseModel):
@@ -73,7 +75,15 @@ class DrawForceOutput(BaseModel):
     cam_secondary_local_xy: list[list[float]]
     # STR-09: over-travel past full draw, up to the rear-stop string position. Kept out of `points` so
     # that every result defined at full draw (peak, stored energy, stroke, checks, downstream sims) is
-    # unchanged. Sorted by draw_mm ascending; the first entry is one step past full draw.
+    # unchanged. Sorted by draw_mm ascending.
+    # Rework (audit STR-09.1): `points` has the string bent at `kink_y_B` = snapshot hook_pin_y_B, the CAD
+    # Load kink that defines the string length (a string-on-the-nut pose of the 2026-11-29 CAD). In an
+    # engine run the over-travel has the string on the carriage hooks, bent at `overtravel_kink_y_B` =
+    # outer face of plates_sliders.plate_y_band (assumed bearing edge, worse end of the band). Its first
+    # entry is then the hook-held state AT full-draw string x, which differs from points[-1].
     overtravel_points: list[DrawPoint] = []
     overtravel_end_string_x_B: float | None = None  # requested end (most rearward rear-stop string x)
     overtravel_note: str = ""
+    kink_y_B: float | None = None  # where the string bends in `points`
+    overtravel_kink_y_B: float | None = None  # where it bends in `overtravel_points`
+    string_length_kink_y_B: float | None = None  # kink y of the pose that fixes Lp0 (never changes)
