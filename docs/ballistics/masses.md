@@ -122,6 +122,8 @@ With the CAD in, the band on the bow virtual mass is set by, in order: the tip a
 
 ## 5. A finding for BAL-02 (preliminary, scratch, `simulated`)
 
+**Superseded by BAL-02** (`docs/ballistics/shot_energy.md`): the rigid-string figure now has a generator (`energy.py`, `launch(..., ea_n=None)`) and is reported there as an upper bound only (95.4 % at 154 gr from the latched position, 8.13 ms to brace). The text below is kept as written.
+
 A one-degree-of-freedom launch with the handoff masses (164 g, within 2 % of the CAD-01 value), a rigid string and quasi-static limbs (Lagrange: (m_b + m_eq) ẍ + ½ m_eq′ ẋ² + F(x) = 0, bolt free when ẍ changes sign) returns 95 % efficiency at 154 gr (61.5 m/s, 202 fps), 97 % at 250 gr, 98 % at 400 gr. That is not credible: pistol crossbows run around 60–75 %. Because m_eq falls to 0.5 g at brace, the rigid-string model hands all the tip kinetic energy back to the bolt. Losses come from what that model leaves out: string and cable stretch (the cam can't stop the tips through a string with finite stiffness when the geometric ratio goes to zero), limb vibration modes beyond the static shape, and friction. BAL-02 must carry at least string elasticity, or it will report a number above the truth. This run is not a deliverable; it was used only to check that the m_eq magnitudes give a sane trajectory (7.9 ms launch at 154 gr; AUD-M's own integration gives the same efficiencies and speed and 8.2 ms, the difference being how the last 2 mm to brace are extrapolated). It has no generator in the repository; BAL-02 replaces it.
 
 ## 6. The CAD swap and how it was checked

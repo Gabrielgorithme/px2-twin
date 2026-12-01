@@ -215,7 +215,7 @@ def _time_ms(s: np.ndarray, v2: np.ndarray, s_d: float) -> float:
     u = np.sqrt(np.clip(sl - s, 0.0, None))  # decreasing with index
     uu = np.linspace(0.0, math.sqrt(max(sl - s_d, 0.0)), 4001)
     order = np.argsort(u)
-    vv = np.sqrt(np.interp(uu, u[order], v2[order]))
+    vv = np.interp(uu, u[order], np.sqrt(v2[order]))  # v ~ u near the start: interpolate v, not v^2
     # dt = ds / v = 2 u du / v (mm / (m/s) = ms); at u = 0 the ratio u / v is finite: take the next sample's
     with np.errstate(divide="ignore", invalid="ignore"):
         f = np.where(vv > 0, 2.0 * uu / vv, np.nan)
