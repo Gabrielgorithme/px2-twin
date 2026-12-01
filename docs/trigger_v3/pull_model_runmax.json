@@ -1,0 +1,384 @@
+{
+ "provenance": "simulated (2D latch twin, v3 candidate, true runs); friction and springs assumed",
+ "preset": "trigger_v3_candidate",
+ "runs": [
+  {
+   "F_string": 517.0,
+   "mu": 0.05,
+   "captured": true,
+   "released": true,
+   "break_deg": 3.424072265625,
+   "poses": 31,
+   "frames_max_N_ns_N": 776.3,
+   "frames_max_N_st_N": 271.8,
+   "legacy_max_N_ns": 726.4277445444493,
+   "legacy_max_N_ns_at_trigger_deg": 3.0,
+   "envelope_max_N_ns": 776.2606878201985,
+   "envelope_max_N_ns_at_trigger_deg": 3.0,
+   "factor_of_maxima_N_ns": 1.0686,
+   "pose_ratio_N_ns_min_max": [
+    1.0685999999999998,
+    1.0686000000000002
+   ],
+   "N_ns_from": [
+    "statics_cad_seat",
+    "statics_cad_seat senses (-1,+1)"
+   ],
+   "legacy_max_N_st": 235.43140556802803,
+   "legacy_max_N_st_at_trigger_deg": 2.875,
+   "envelope_max_N_st": 271.8173790398307,
+   "envelope_max_N_st_at_trigger_deg": 2.75,
+   "factor_of_maxima_N_st": 1.1545502112770971,
+   "pose_ratio_N_st_min_max": [
+    1.1544876375770738,
+    1.1668151729825187
+   ],
+   "N_st_from": [
+    "statics_cad_seat",
+    "statics_cad_seat senses (+1,-1)"
+   ],
+   "latched": {
+    "trigger_deg": 0.0,
+    "legacy_N_ns": 723.4468255600569,
+    "legacy_N_st": 233.68272585770637,
+    "envelope_N_ns": 773.0752777934769,
+    "envelope_N_st": 270.3858521960233,
+    "N_ns_from": "statics_cad_seat senses (-1,+1)",
+    "N_st_from": "statics_cad_seat"
+   },
+   "creep": {
+    "frames": 88,
+    "legacy_max_N_ns": 749.2619598636419,
+    "flat_arm_at_legacy_max_mm": 8.806601124222922,
+    "flat_arm_range_mm": [
+     8.5,
+     8.806601124222922
+    ],
+    "settling_max_N_ns": 772.7863691837141,
+    "nut_deg_range": [
+     0.05683019495535738,
+     0.05683019495535738
+    ],
+    "models": [
+     "legacy_settling, string arm cad_seat"
+    ]
+   },
+   "reported_max_N_ns_over_run": 776.3
+  },
+  {
+   "F_string": 517.0,
+   "mu": 0.15,
+   "captured": true,
+   "released": true,
+   "break_deg": 3.810546875,
+   "poses": 34,
+   "frames_max_N_ns_N": 803.4,
+   "frames_max_N_st_N": 297.8,
+   "legacy_max_N_ns": 751.7839340192457,
+   "legacy_max_N_ns_at_trigger_deg": 3.0,
+   "envelope_max_N_ns": 803.356311892966,
+   "envelope_max_N_ns_at_trigger_deg": 3.0,
+   "factor_of_maxima_N_ns": 1.0686,
+   "pose_ratio_N_ns_min_max": [
+    1.0685999999999998,
+    1.0686000000000002
+   ],
+   "N_ns_from": [
+    "statics_cad_seat",
+    "statics_cad_seat senses (-1,+1)"
+   ],
+   "legacy_max_N_st": 216.02800006000467,
+   "legacy_max_N_st_at_trigger_deg": 2.375,
+   "envelope_max_N_st": 297.7659153587544,
+   "envelope_max_N_st_at_trigger_deg": 3.796875,
+   "factor_of_maxima_N_st": 1.3783672268226614,
+   "pose_ratio_N_st_min_max": [
+    1.3500701389904797,
+    1.4440203940988798
+   ],
+   "N_st_from": [
+    "statics_cad_seat",
+    "statics_cad_seat senses (+1,-1)"
+   ],
+   "latched": {
+    "trigger_deg": 0.0,
+    "legacy_N_ns": 748.5917405395546,
+    "legacy_N_st": 214.7897978023774,
+    "envelope_N_ns": 799.9451339405681,
+    "envelope_N_st": 291.970168555085,
+    "N_ns_from": "statics_cad_seat senses (-1,+1)",
+    "N_st_from": "statics_cad_seat"
+   },
+   "creep": {
+    "frames": 88,
+    "legacy_max_N_ns": 775.2940636484924,
+    "flat_arm_at_legacy_max_mm": 8.806601124222922,
+    "flat_arm_range_mm": [
+     8.5,
+     8.806601124222922
+    ],
+    "settling_max_N_ns": 799.6357970790917,
+    "nut_deg_range": [
+     0.05683019495535738,
+     0.05683019495535738
+    ],
+    "models": [
+     "legacy_settling, string arm cad_seat"
+    ]
+   },
+   "reported_max_N_ns_over_run": 803.4
+  },
+  {
+   "F_string": 517.0,
+   "mu": 0.3,
+   "captured": true,
+   "released": true,
+   "break_deg": 4.380859375,
+   "poses": 38,
+   "frames_max_N_ns_N": 847.7,
+   "frames_max_N_st_N": 366.4,
+   "legacy_max_N_ns": 793.320592137481,
+   "legacy_max_N_ns_at_trigger_deg": 3.0,
+   "envelope_max_N_ns": 847.7423847581122,
+   "envelope_max_N_ns_at_trigger_deg": 3.0,
+   "factor_of_maxima_N_ns": 1.0686,
+   "pose_ratio_N_ns_min_max": [
+    1.0686,
+    1.0686
+   ],
+   "N_ns_from": [
+    "statics_cad_seat",
+    "statics_cad_seat senses (-1,+1)"
+   ],
+   "legacy_max_N_st": 183.9559252632291,
+   "legacy_max_N_st_at_trigger_deg": 2.0,
+   "envelope_max_N_st": 366.3542434306166,
+   "envelope_max_N_st_at_trigger_deg": 4.375,
+   "factor_of_maxima_N_st": 1.9915327158197662,
+   "pose_ratio_N_st_min_max": [
+    1.737882166350256,
+    2.259159626691683
+   ],
+   "N_st_from": [
+    "statics_cad_seat",
+    "statics_cad_seat senses (+1,-1)"
+   ],
+   "latched": {
+    "trigger_deg": 0.0,
+    "legacy_N_ns": 789.7667453144954,
+    "legacy_N_st": 182.99098247101884,
+    "envelope_N_ns": 843.9447440430698,
+    "envelope_N_st": 322.78251883651456,
+    "N_ns_from": "statics_cad_seat senses (-1,+1)",
+    "N_st_from": "statics_cad_seat"
+   },
+   "creep": {
+    "frames": 88,
+    "legacy_max_N_ns": 817.9203870381037,
+    "flat_arm_at_legacy_max_mm": 8.806601124222922,
+    "flat_arm_range_mm": [
+     8.5,
+     8.806601124222922
+    ],
+    "settling_max_N_ns": 843.6004495617875,
+    "nut_deg_range": [
+     0.05683019495535738,
+     0.05683019495535738
+    ],
+    "models": [
+     "legacy_settling, string arm cad_seat"
+    ]
+   },
+   "reported_max_N_ns_over_run": 847.7
+  },
+  {
+   "F_string": 600.0,
+   "mu": 0.05,
+   "captured": true,
+   "released": true,
+   "break_deg": 3.39892578125,
+   "poses": 31,
+   "frames_max_N_ns_N": 900.9,
+   "frames_max_N_st_N": 315.7,
+   "legacy_max_N_ns": 843.0496068214112,
+   "legacy_max_N_ns_at_trigger_deg": 3.0,
+   "envelope_max_N_ns": 900.88280984936,
+   "envelope_max_N_ns_at_trigger_deg": 3.0,
+   "factor_of_maxima_N_ns": 1.0686,
+   "pose_ratio_N_ns_min_max": [
+    1.0685999999999998,
+    1.0686
+   ],
+   "N_ns_from": [
+    "statics_cad_seat",
+    "statics_cad_seat senses (-1,+1)"
+   ],
+   "legacy_max_N_st": 273.4599529748178,
+   "legacy_max_N_st_at_trigger_deg": 2.875,
+   "envelope_max_N_st": 315.687474652871,
+   "envelope_max_N_st_at_trigger_deg": 2.75,
+   "factor_of_maxima_N_st": 1.1544193993258745,
+   "pose_ratio_N_st_min_max": [
+    1.1543566098616491,
+    1.1655856583742152
+   ],
+   "N_st_from": [
+    "statics_cad_seat",
+    "statics_cad_seat senses (+1,-1)"
+   ],
+   "latched": {
+    "trigger_deg": 0.0,
+    "legacy_N_ns": 839.5901263753079,
+    "legacy_N_st": 271.43268476764644,
+    "envelope_N_ns": 897.1860090446539,
+    "envelope_N_st": 314.0281892221728,
+    "N_ns_from": "statics_cad_seat senses (-1,+1)",
+    "N_st_from": "statics_cad_seat"
+   },
+   "creep": {
+    "frames": 88,
+    "legacy_max_N_ns": 869.5496632846908,
+    "flat_arm_at_legacy_max_mm": 8.806601124222922,
+    "flat_arm_range_mm": [
+     8.5,
+     8.806601124222922
+    ],
+    "settling_max_N_ns": 896.8507185884495,
+    "nut_deg_range": [
+     0.05683019495535738,
+     0.05683019495535738
+    ],
+    "models": [
+     "legacy_settling, string arm cad_seat"
+    ]
+   },
+   "reported_max_N_ns_over_run": 900.9
+  },
+  {
+   "F_string": 600.0,
+   "mu": 0.15,
+   "captured": true,
+   "released": true,
+   "break_deg": 3.782470703125,
+   "poses": 34,
+   "frames_max_N_ns_N": 932.3,
+   "frames_max_N_st_N": 345.5,
+   "legacy_max_N_ns": 872.4765191712717,
+   "legacy_max_N_ns_at_trigger_deg": 3.0,
+   "envelope_max_N_ns": 932.3284083864208,
+   "envelope_max_N_ns_at_trigger_deg": 3.0,
+   "factor_of_maxima_N_ns": 1.0686,
+   "pose_ratio_N_ns_min_max": [
+    1.0685999999999998,
+    1.0686
+   ],
+   "N_ns_from": [
+    "statics_cad_seat",
+    "statics_cad_seat senses (-1,+1)"
+   ],
+   "legacy_max_N_st": 250.94280510130451,
+   "legacy_max_N_st_at_trigger_deg": 2.375,
+   "envelope_max_N_st": 345.4590342024176,
+   "envelope_max_N_st_at_trigger_deg": 3.78125,
+   "factor_of_maxima_N_st": 1.376644506954313,
+   "pose_ratio_N_st_min_max": [
+    1.3497454732292133,
+    1.4414469663833063
+   ],
+   "N_st_from": [
+    "statics_cad_seat",
+    "statics_cad_seat senses (+1,-1)"
+   ],
+   "latched": {
+    "trigger_deg": 0.0,
+    "legacy_N_ns": 868.7718458872974,
+    "legacy_N_st": 249.50852099215885,
+    "envelope_N_ns": 928.369594515166,
+    "envelope_N_st": 339.079550879247,
+    "N_ns_from": "statics_cad_seat senses (-1,+1)",
+    "N_st_from": "statics_cad_seat"
+   },
+   "creep": {
+    "frames": 88,
+    "legacy_max_N_ns": 899.7610022999912,
+    "flat_arm_at_legacy_max_mm": 8.806601124222922,
+    "flat_arm_range_mm": [
+     8.5,
+     8.806601124222922
+    ],
+    "settling_max_N_ns": 928.0105962233173,
+    "nut_deg_range": [
+     0.05683019495535738,
+     0.05683019495535738
+    ],
+    "models": [
+     "legacy_settling, string arm cad_seat"
+    ]
+   },
+   "reported_max_N_ns_over_run": 932.3
+  },
+  {
+   "F_string": 600.0,
+   "mu": 0.3,
+   "captured": true,
+   "released": true,
+   "break_deg": 4.34619140625,
+   "poses": 38,
+   "frames_max_N_ns_N": 983.8,
+   "frames_max_N_st_N": 423.0,
+   "legacy_max_N_ns": 920.6815382640011,
+   "legacy_max_N_ns_at_trigger_deg": 3.0,
+   "envelope_max_N_ns": 983.8402917889115,
+   "envelope_max_N_ns_at_trigger_deg": 3.0,
+   "factor_of_maxima_N_ns": 1.0685999999999998,
+   "pose_ratio_N_ns_min_max": [
+    1.0685999999999998,
+    1.0686
+   ],
+   "N_ns_from": [
+    "statics_cad_seat",
+    "statics_cad_seat senses (-1,+1)"
+   ],
+   "legacy_max_N_st": 213.72392275939166,
+   "legacy_max_N_st_at_trigger_deg": 2.0,
+   "envelope_max_N_st": 423.00340006199906,
+   "envelope_max_N_st_at_trigger_deg": 4.34375,
+   "factor_of_maxima_N_st": 1.9792047357197924,
+   "pose_ratio_N_st_min_max": [
+    1.7370740848026878,
+    2.2409339173010077
+   ],
+   "N_st_from": [
+    "statics_cad_seat",
+    "statics_cad_seat senses (+1,-1)"
+   ],
+   "latched": {
+    "trigger_deg": 0.0,
+    "legacy_N_ns": 916.5571512353912,
+    "legacy_N_st": 212.60752715560454,
+    "envelope_N_ns": 979.432971810139,
+    "envelope_N_st": 374.8414184888684,
+    "N_ns_from": "statics_cad_seat senses (-1,+1)",
+    "N_st_from": "statics_cad_seat"
+   },
+   "creep": {
+    "frames": 88,
+    "legacy_max_N_ns": 949.2306232550528,
+    "flat_arm_at_legacy_max_mm": 8.806601124222922,
+    "flat_arm_range_mm": [
+     8.5,
+     8.806601124222922
+    ],
+    "settling_max_N_ns": 979.0334037467553,
+    "nut_deg_range": [
+     0.05683019495535738,
+     0.05683019495535738
+    ],
+    "models": [
+     "legacy_settling, string arm cad_seat"
+    ]
+   },
+   "reported_max_N_ns_over_run": 983.8
+  }
+ ]
+}

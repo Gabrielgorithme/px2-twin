@@ -165,7 +165,8 @@ def main() -> None:
                 print(f"mu {mu} {w['range_deg']} | legacy | W_finger {w['legacy']['W_finger_Nmm']:.3f} implied friction "
                       f"{w['legacy']['implied_friction_Nmm']:.3f}")
     dst = Path(__file__).with_name("pull_model_tables.json" if preset == "trigger_v3_candidate" else f"pull_model_tables_{preset}.json")
-    dst.write_text(json.dumps(out, indent=1, default=lambda o: list(o) if isinstance(o, tuple) else str(o)))
+    dst.write_text(json.dumps(out, indent=1, default=lambda o: list(o) if isinstance(o, tuple) else str(o)),
+                   encoding="utf-8", newline="\n")  # LF on every PC
     print("wrote", dst)
 
 

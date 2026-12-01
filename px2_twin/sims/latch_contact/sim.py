@@ -1322,7 +1322,9 @@ class _LatchSim:
                 self.metrics["latchT"] = self.t
             if frames is not None and dist_since_frame >= frame_spacing - 1e-9:
                 dist_since_frame = 0.0
-                fi = _eval_trigger_forces(self, f_string, float(c.get("mu", 0.15)), lt_spec) if (lt_spec and self.latched) else None
+                # TRIG-12 rework (audit TRIG-12.2): the latch taking the load is a held state too; its frames carry
+                # the string torque of governing_keys, not the flat 8.5 arm alone (_settling_forces)
+                fi = self._settling_forces(f_string, float(c.get("mu", 0.15)), lt_spec) if (lt_spec and self.latched) else None
                 frames.append(self._snapshot_frame(phase, fi))
 
     def fire(self) -> None:
@@ -1755,6 +1757,21 @@ class _LatchSim:
         return {"N_ns": max(0.0, best["N_ns"][0]), "N_st": max(0.0, best["N_st"][0]),
                 "N_ns_from": best["N_ns"][1], "N_st_from": best["N_st"][1], "seat_is_cad": cls.seat_is_cad(sinfo)}
 
+    def _settling_forces(self, f_string: float, mu: float, lt: LatchSpec) -> dict[str, Any]:
+        """Forces of a held frame that the pull statics do not solve: the latch taking the load and settling while the
+        carriage moves away (TRIG-12 rework, audit TRIG-12.2). The legacy evaluator, whose nut-sear friction is in the
+        settling sense (the nut driven open onto the sear), with the string torque of governing_keys: the largest of
+        the flat formula, the solved string contact and the CAD groove arm while the simulated seat is not the CAD's;
+        the contact and CAD arms once it is. With the flat 8.5 arm alone these frames read 949.2 N at 600 N, mu 0.30
+        on v3, where the CAD arm gives 1014.3 N."""
+        tau_c, s = self._string_torque(f_string, "contact")
+        taus = {"flat": s["tau_flat"], "contact": tau_c if s.get("tau_contact") is not None else None,
+                "cad_seat": s["tau_cad_seat"]}
+        keys = ("contact", "cad_seat") if self.seat_is_cad(s) else ("flat", "contact", "cad_seat")
+        k = max((k for k in keys if taus[k] is not None), key=lambda k: taus[k])
+        fi = _eval_trigger_forces(self, f_string, mu, lt, tau_str=taus[k])
+        return {**fi, "model": f"legacy_settling, string arm {k}"}
+
     def _static_hold(self, deg: float, f_string: float, mu: float, lt: LatchSpec) -> bool:
         tau, info = self._finger_torque(deg, f_string, mu, lt)
         self._last_hold = (tau, info)
@@ -1785,14 +1802,18 @@ class _LatchSim:
                     self.peak_models[k] = max(self.peak_models.get(k, 0.0), v["F"])
             return fi, m, info
 
-        def record(deg: float) -> None:
-            nonlocal peak
-            self.holder, self.held, self.latched = "nut", True, True
+        def held_forces() -> tuple[dict, str, dict, dict]:
+            # pull: the governing model; forces: the envelope over friction senses and models (never below any)
             fi, m, info = models_here()
             gk, g = self.governing(m, info.get("string"))
             env = self.force_envelope(info, m, info.get("string"))
-            # pull: the governing model; forces: the envelope over friction senses and models (never below any)
             fi = {**fi, "F_trig_legacy": fi["F_trig"], "F_trig": g["F"], "N_ns": env["N_ns"], "N_st": env["N_st"]}
+            return fi, gk, g, m
+
+        def record(deg: float) -> None:
+            nonlocal peak
+            self.holder, self.held, self.latched = "nut", True, True
+            fi, gk, g, m = held_forces()
             peak = max(peak, float(g["F"]))
             curve.append(TriggerPullSample(
                 trigger_deg=round(float(self.trigB.deg), 4), sear_deg=round(float(self.searB.deg), 4),
@@ -1858,7 +1879,16 @@ class _LatchSim:
             # it. Frame only: the pull curve stays on the output grid (plus the window-edge sample).
             if self._pull_pose(last_ok, last_ref) and abs(curve[-1].trigger_deg - round(float(self.trigB.deg), 4)) > 1e-9:
                 self.holder, self.held, self.latched = "nut", True, True
-                frames.append(self._snapshot_frame("trigger_pull", _eval_trigger_forces(self, f_string, mu, lt)))
+                # TRIG-12 rework (audit TRIG-12.2): the same pull and forces as every other held pull frame, not the
+                # legacy evaluator. The pose was tested on the scan lattice already: re-solving its statics must not
+                # count it again in the contact-model diagnostics, and its models are already in peak_models.
+                cnt = (self.ns_exact_poses, self.ns_fallback_poses, self.st_exact_poses, self.st_fallback_poses)
+                pm = dict(self.peak_models)
+                fi = (held_forces()[0] if self._static_hold(last_ok, f_string, mu, lt) or "lin" in self._last_hold[1]
+                      else _eval_trigger_forces(self, f_string, mu, lt))
+                self.ns_exact_poses, self.ns_fallback_poses, self.st_exact_poses, self.st_fallback_poses = cnt
+                self.peak_models = pm
+                frames.append(self._snapshot_frame("trigger_pull", fi))
         curve.append(TriggerPullSample(
             trigger_deg=round(float(fail_deg), 4), sear_deg=round(float(self.searB.deg), 4),
             nut_deg=round(float(self.nut.deg), 4), N_ns_N=0.0, N_st_N=0.0, F_trigger_N=0.0, sear_held=False,
@@ -2039,8 +2069,10 @@ def _eval_trigger_forces(
     f_string: float,
     mu: float,
     lt: LatchSpec,
+    tau_str: float | None = None,
 ) -> dict[str, Any]:
-    """Quasi-static nut -> sear -> trigger equilibrium with Coulomb friction in N frame."""
+    """Quasi-static nut -> sear -> trigger equilibrium with Coulomb friction in N frame. tau_str: string torque on the
+    nut (N.mm); None = the old formula f_string x (string height - nut pivot height) (TRIG-12: the legacy model)."""
     zero = {
         "N_ns": 0.0,
         "N_st": 0.0,
@@ -2083,8 +2115,8 @@ def _eval_trigger_forces(
     if (rs[1] * t_ns[0] - rs[0] * t_ns[1]) < 0.0:
         t_ns = (-t_ns[0], -t_ns[1])
 
-    tau_str = max(0.0, (sim.sy - sim.nut.py) * f_string)
-    f_sn = (-n_ns[0] + mu * t_ns[0], -n_ns[1] + mu * t_ns[1])
+    tau_str = max(0.0, (sim.sy - sim.nut.py) * f_string if tau_str is None else float(tau_str))
+    f_sn =(-n_ns[0] + mu * t_ns[0], -n_ns[1] + mu * t_ns[1])
     lever_n = -(rn[0] * f_sn[1] - rn[1] * f_sn[0])
     if lever_n <= 0.1:
         return zero

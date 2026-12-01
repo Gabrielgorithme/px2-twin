@@ -93,7 +93,9 @@ def main() -> None:
         out["runs"].append({"preset": a[0], "F_string": a[1], "mu": a[2], "string_mode": a[3] if len(a) > 3 else "contact", **r})
         g = r["peak_models_N"]
         print(a, "break", r["break_deg"], "rel", r["released"], " ".join(f"{k} {v:.2f}" for k, v in g.items()))
-    Path(__file__).with_name("pull_model_cases.json").write_text(json.dumps(out, indent=1, default=str))
+    # LF on every PC (audit TRIG-12.2 F3: .gitattributes is "* -text", the repository is LF)
+    Path(__file__).with_name("pull_model_cases.json").write_text(json.dumps(out, indent=1, default=str),
+                                                                 encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

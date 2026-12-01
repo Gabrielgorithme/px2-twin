@@ -169,3 +169,57 @@ def test_reported_forces_are_the_envelope_of_senses_and_models(mu):
     assert env["N_ns"] == pytest.approx(n_ns_rest_cad, rel=1e-9)
     assert env["N_ns"] > m["legacy"]["N_ns"] and env["N_ns"] > m["statics_cad_seat"]["N_ns"]
     assert env["N_st"] >= m["statics_cad_seat"]["N_st"] > m["legacy"]["N_st"]
+
+
+# --- rework after audit TRIG-12.2 -------------------------------------------------------------------------------
+
+def test_true_run_reports_the_governing_pull_and_the_force_envelope():
+    # F2: what a true run reports (the scorecard rows latch_trigger_pull and latch_nut_sear_stress, the output
+    # fields, the pull samples and the frames) is the largest pull of every model and the force envelope while the
+    # simulated string seat is not the CAD's. Reverting any of these feeds to the legacy evaluator fails here; v3
+    # at 517 N, mu 0.15: governing 35.9 N against legacy 27.5 N, N_ns 804.5 against 753.1 N (simulated)
+    from px2_twin.core.engine import TwinEngine, load_preset
+    d = load_preset("trigger_v3_candidate")
+    d.latch.mu = 0.15
+    d.solver.latch_convergence_check = False
+    r = TwinEngine().run(d, targets=["latch_contact"])
+    o = r.sims["latch_contact"]
+    assert o["captured"] and o["released"]
+    assert o["string_seat_is_cad"] is False
+    assert o["string_arm_mm"]["contact"] < S.CAD_STRING_SEAT_ARM_MM - S.SEAT_MATCH_TOL_MM
+    pm = o["peak_pull_models_N"]
+    assert set(pm) == {"statics", "statics_cad_seat", "statics_flat", "legacy"}
+    assert o["pull_model_governing"] not in ("legacy", "statics")
+    assert o["peak_trigger_pull_N"] == pytest.approx(max(pm.values()), abs=0.006)
+    assert o["peak_trigger_pull_N"] >= pm["statics_cad_seat"] - 0.006
+    assert o["peak_trigger_pull_N"] > pm["legacy"] + 5.0
+    # latched forces: the envelope, never below any model's, above legacy
+    lm, env = o["latched_pull_models"], o["latched_force_envelope"]
+    assert set(lm) == set(pm)
+    for v in lm.values():
+        assert o["latched_N_ns_N"] >= v["N_ns"] - 0.05 and o["latched_N_st_N"] >= v["N_st"] - 0.05
+    assert o["latched_N_ns_N"] == pytest.approx(env["N_ns"], abs=0.051)
+    assert o["latched_N_st_N"] == pytest.approx(env["N_st"], abs=0.051)
+    assert o["latched_N_ns_N"] > lm["legacy"]["N_ns"] + 20.0 and o["latched_N_st_N"] > lm["legacy"]["N_st"] + 20.0
+    assert o["nut_sear_line_load_Nmm"] == pytest.approx(o["latched_N_ns_N"] / o["nut_width_mm"], abs=0.11)
+    # scorecard rows read the same numbers
+    row = {c.id: c for c in r.checks}
+    assert row["latch_trigger_pull"].value == pytest.approx(o["peak_trigger_pull_N"], abs=0.051)
+    assert row["latch_nut_sear_stress"].value == pytest.approx(o["nut_sear_hertz_MPa"], abs=0.051)
+    # pull samples and frames: governing pull and envelope forces, at every recorded pose
+    curve = [s for s in o["trigger_curve"] if s["sear_held"]]     # the last sample is the break (no forces)
+    assert len(curve) > 10
+    for s in curve:
+        assert s["F_trigger_N"] == pytest.approx(max(s["F_models_N"].values()), abs=0.006)
+        assert s["F_trigger_N"] > s["F_models_N"]["legacy"]
+    assert curve[0]["trigger_deg"] == 0.0
+    assert curve[0]["N_ns_N"] == pytest.approx(o["latched_N_ns_N"], abs=0.5)
+    assert curve[0]["N_st_N"] == pytest.approx(o["latched_N_st_N"], abs=0.5)
+    pa = [f for f in o["frames"] if f["phase"] == "pull_away"][-1]
+    assert pa["N_ns_N"] == pytest.approx(o["latched_N_ns_N"], abs=0.051)
+    assert pa["F_trigger_N"] == pytest.approx(lm[o["pull_model_governing"]]["F"], abs=0.006)
+    # every held frame: the latch taking the load (creep; the flat formula read 748.6-775.3 N here) and every pull
+    # frame up to the last held pose before the break (the legacy evaluator read 0.93 x latched there)
+    held = [f for f in o["frames"] if (f["phase"] == "pull_away" and f["N_ns_N"] > 0.0) or f["phase"] == "trigger_pull"]
+    assert len(held) > 40
+    assert min(f["N_ns_N"] for f in held) >= 0.99 * o["latched_N_ns_N"]

@@ -1,457 +1,956 @@
 {
- "provenance": "forces simulated (2D latch twin, v3 candidate, latched pose); figures on file are hand calcs with assumed constants; restated = on file x force factor",
+ "provenance": "forces simulated (2D latch twin, v3 candidate: latched pose and whole true runs); figures on file are hand calcs with assumed constants; restated = on file x force factor",
  "forces": {
   "517_0.05": {
    "legacy": {
-    "N_ns": 727.618476617439,
-    "N_st": 237.08804307757046
+    "N_ns": 723.4468255600569,
+    "N_st": 233.68272585770637
    },
    "pull_contact": {
-    "N_ns": 523.8981945080143,
-    "N_st": 190.58128638720507
+    "N_ns": 521.1395992047652,
+    "N_st": 187.95053268339217
    },
    "pull_cad_arm": {
-    "N_ns": 751.915288292676,
-    "N_st": 274.1631228977758
+    "N_ns": 747.9518562853824,
+    "N_st": 270.3858521960233
    },
    "rest_cad_arm": {
-    "N_ns": 777.3219004094625,
-    "N_st": 253.6011531921319
+    "N_ns": 773.0752777934769,
+    "N_st": 249.8134197455584
    },
    "envelope": {
-    "N_ns": 777.3219004094625,
-    "N_st": 274.1631228977758
+    "N_ns": 773.0752777934769,
+    "N_st": 270.3858521960233
    },
    "envelope_from": {
     "N_ns": "statics_cad_seat senses (-1,+1)",
     "N_st": "statics_cad_seat"
    },
    "factor": {
-    "N_ns": 1.0683097329016236,
-    "N_st": 1.1563768435512165
+    "N_ns": 1.0686,
+    "N_st": 1.157063925900394
    }
   },
   "517_0.15": {
    "legacy": {
-    "N_ns": 753.1264002498959,
-    "N_st": 218.2114984078354
+    "N_ns": 748.5917405395546,
+    "N_st": 214.7897978023774
    },
    "pull_contact": {
-    "N_ns": 507.3166504257432,
-    "N_st": 205.6256867465854
+    "N_ns": 504.7366536389093,
+    "N_st": 202.98600206537347
    },
    "pull_cad_arm": {
-    "N_ns": 728.1169308452581,
-    "N_st": 295.7603787959391
+    "N_ns": 724.4099615545822,
+    "N_st": 291.970168555085
    },
    "rest_cad_arm": {
-    "N_ns": 804.5054932022415,
-    "N_st": 233.44555306345342
+    "N_ns": 799.9451339405681,
+    "N_st": 229.62523371073195
    },
    "envelope": {
-    "N_ns": 804.5054932022415,
-    "N_st": 295.7603787959391
+    "N_ns": 799.9451339405681,
+    "N_st": 291.970168555085
    },
    "envelope_from": {
     "N_ns": "statics_cad_seat senses (-1,+1)",
     "N_st": "statics_cad_seat"
    },
    "factor": {
-    "N_ns": 1.0682210754201384,
-    "N_st": 1.35538402400393
+    "N_ns": 1.0686,
+    "N_st": 1.3593297798237107
    }
   },
   "517_0.3": {
    "legacy": {
-    "N_ns": 794.9277501229521,
-    "N_st": 186.40996414967435
+    "N_ns": 789.7667453144954,
+    "N_st": 182.99098247101884
    },
    "pull_contact": {
-    "N_ns": 484.323177089251,
-    "N_st": 227.0958115404644
+    "N_ns": 481.9810184277941,
+    "N_st": 224.4492874207352
    },
    "pull_cad_arm": {
-    "N_ns": 695.1159693724009,
-    "N_st": 326.5827187331415
+    "N_ns": 691.7505366652081,
+    "N_st": 322.78251883651456
    },
    "rest_cad_arm": {
-    "N_ns": 849.0431077186646,
-    "N_st": 199.49673094193008
+    "N_ns": 843.9447440430698,
+    "N_st": 195.64623906249417
    },
    "envelope": {
-    "N_ns": 849.0431077186646,
-    "N_st": 326.5827187331415
+    "N_ns": 843.9447440430698,
+    "N_st": 322.78251883651456
    },
    "envelope_from": {
     "N_ns": "statics_cad_seat senses (-1,+1)",
     "N_st": "statics_cad_seat"
    },
    "factor": {
-    "N_ns": 1.0680758189500146,
-    "N_st": 1.7519595597954094
+    "N_ns": 1.0686,
+    "N_st": 1.7639258201569314
    }
   },
   "600_0.05": {
    "legacy": {
-    "N_ns": 844.4315009099872,
-    "N_st": 275.3846970150709
+    "N_ns": 839.5901263753079,
+    "N_st": 271.43268476764644
    },
    "pull_contact": {
-    "N_ns": 608.0056415953744,
-    "N_st": 221.41167184249983
+    "N_ns": 604.8041770268067,
+    "N_st": 218.35857276650802
    },
    "pull_cad_arm": {
-    "N_ns": 872.6289612680958,
-    "N_st": 318.4118689534136
+    "N_ns": 868.029233600057,
+    "N_st": 314.0281892221728
    },
    "rest_cad_arm": {
-    "N_ns": 902.1143911908655,
-    "N_st": 294.5488480184303
+    "N_ns": 897.1860090446539,
+    "N_st": 290.1530258367203
    },
    "envelope": {
-    "N_ns": 902.1143911908655,
-    "N_st": 318.4118689534136
+    "N_ns": 897.1860090446539,
+    "N_st": 314.0281892221728
    },
    "envelope_from": {
     "N_ns": "statics_cad_seat senses (-1,+1)",
     "N_st": "statics_cad_seat"
    },
    "factor": {
-    "N_ns": 1.0683097329016236,
-    "N_st": 1.1562438741321488
+    "N_ns": 1.0685999999999998,
+    "N_st": 1.156928427727815
    }
   },
   "600_0.15": {
    "legacy": {
-    "N_ns": 874.0345070598406,
-    "N_st": 253.47954683988573
+    "N_ns": 868.7718458872974,
+    "N_st": 249.50852099215885
    },
    "pull_contact": {
-    "N_ns": 588.7620701265879,
-    "N_st": 238.87318901251626
+    "N_ns": 585.767876563531,
+    "N_st": 235.80972516584865
    },
    "pull_cad_arm": {
-    "N_ns": 845.0099777701255,
-    "N_st": 343.4782474837198
+    "N_ns": 840.7078857499987,
+    "N_st": 339.079550879247
    },
    "rest_cad_arm": {
-    "N_ns": 933.6620810857735,
-    "N_st": 271.159300792247
+    "N_ns": 928.369594515166,
+    "N_st": 266.7256613113323
    },
    "envelope": {
-    "N_ns": 933.6620810857735,
-    "N_st": 343.4782474837198
+    "N_ns": 928.369594515166,
+    "N_st": 339.079550879247
    },
    "envelope_from": {
     "N_ns": "statics_cad_seat senses (-1,+1)",
     "N_st": "statics_cad_seat"
    },
    "factor": {
-    "N_ns": 1.0682210754201384,
-    "N_st": 1.3550531069107645
+    "N_ns": 1.0686,
+    "N_st": 1.3589898634760575
    }
   },
   "600_0.3": {
    "legacy": {
-    "N_ns": 922.5467119415306,
-    "N_st": 216.57539757570768
+    "N_ns": 916.5571512353912,
+    "N_st": 212.60752715560454
    },
    "pull_contact": {
-    "N_ns": 562.0771881113164,
-    "N_st": 263.7930154373596
+    "N_ns": 559.3590155835134,
+    "N_st": 260.7216141378672
    },
    "pull_cad_arm": {
-    "N_ns": 806.7109896004652,
-    "N_st": 379.25170850429623
+    "N_ns": 802.8052649886359,
+    "N_st": 374.8414184888684
    },
    "rest_cad_arm": {
-    "N_ns": 985.3498348765933,
-    "N_st": 231.76313466536612
+    "N_ns": 979.432971810139,
+    "N_st": 227.2944787124424
    },
    "envelope": {
-    "N_ns": 985.3498348765933,
-    "N_st": 379.25170850429623
+    "N_ns": 979.432971810139,
+    "N_st": 374.8414184888684
    },
    "envelope_from": {
     "N_ns": "statics_cad_seat senses (-1,+1)",
     "N_st": "statics_cad_seat"
    },
    "factor": {
-    "N_ns": 1.0680758189500144,
-    "N_st": 1.751130150282754
+    "N_ns": 1.0686,
+    "N_st": 1.763067486385499
    }
   }
  },
  "worst_over_mu_factor": {
-  "517_N_ns": 1.0680758189500146,
-  "517_N_st": 1.3774744373181662,
-  "600_N_ns": 1.0680758189500144,
-  "600_N_st": 1.3771706003095046
+  "517_N_ns": 1.0686,
+  "517_N_st": 1.3812853203067421,
+  "600_N_ns": 1.0686,
+  "600_N_st": 1.3809737718570723
+ },
+ "run_max": {
+  "517_0.05": {
+   "legacy_max_N_ns": 726.4277445444493,
+   "envelope_max_N_ns": 776.2606878201985,
+   "factor_of_maxima_N_ns": 1.0686,
+   "legacy_max_N_st": 235.43140556802803,
+   "envelope_max_N_st": 271.8173790398307,
+   "factor_of_maxima_N_st": 1.1545502112770971,
+   "reported_max_N_ns_over_run": 776.3,
+   "creep": {
+    "frames": 88,
+    "legacy_max_N_ns": 749.2619598636419,
+    "flat_arm_at_legacy_max_mm": 8.806601124222922,
+    "flat_arm_range_mm": [
+     8.5,
+     8.806601124222922
+    ],
+    "settling_max_N_ns": 772.7863691837141,
+    "nut_deg_range": [
+     0.05683019495535738,
+     0.05683019495535738
+    ],
+    "models": [
+     "legacy_settling, string arm cad_seat"
+    ]
+   }
+  },
+  "517_0.15": {
+   "legacy_max_N_ns": 751.7839340192457,
+   "envelope_max_N_ns": 803.356311892966,
+   "factor_of_maxima_N_ns": 1.0686,
+   "legacy_max_N_st": 216.02800006000467,
+   "envelope_max_N_st": 297.7659153587544,
+   "factor_of_maxima_N_st": 1.3783672268226614,
+   "reported_max_N_ns_over_run": 803.4,
+   "creep": {
+    "frames": 88,
+    "legacy_max_N_ns": 775.2940636484924,
+    "flat_arm_at_legacy_max_mm": 8.806601124222922,
+    "flat_arm_range_mm": [
+     8.5,
+     8.806601124222922
+    ],
+    "settling_max_N_ns": 799.6357970790917,
+    "nut_deg_range": [
+     0.05683019495535738,
+     0.05683019495535738
+    ],
+    "models": [
+     "legacy_settling, string arm cad_seat"
+    ]
+   }
+  },
+  "517_0.3": {
+   "legacy_max_N_ns": 793.320592137481,
+   "envelope_max_N_ns": 847.7423847581122,
+   "factor_of_maxima_N_ns": 1.0686,
+   "legacy_max_N_st": 183.9559252632291,
+   "envelope_max_N_st": 366.3542434306166,
+   "factor_of_maxima_N_st": 1.9915327158197662,
+   "reported_max_N_ns_over_run": 847.7,
+   "creep": {
+    "frames": 88,
+    "legacy_max_N_ns": 817.9203870381037,
+    "flat_arm_at_legacy_max_mm": 8.806601124222922,
+    "flat_arm_range_mm": [
+     8.5,
+     8.806601124222922
+    ],
+    "settling_max_N_ns": 843.6004495617875,
+    "nut_deg_range": [
+     0.05683019495535738,
+     0.05683019495535738
+    ],
+    "models": [
+     "legacy_settling, string arm cad_seat"
+    ]
+   }
+  },
+  "600_0.05": {
+   "legacy_max_N_ns": 843.0496068214112,
+   "envelope_max_N_ns": 900.88280984936,
+   "factor_of_maxima_N_ns": 1.0686,
+   "legacy_max_N_st": 273.4599529748178,
+   "envelope_max_N_st": 315.687474652871,
+   "factor_of_maxima_N_st": 1.1544193993258745,
+   "reported_max_N_ns_over_run": 900.9,
+   "creep": {
+    "frames": 88,
+    "legacy_max_N_ns": 869.5496632846908,
+    "flat_arm_at_legacy_max_mm": 8.806601124222922,
+    "flat_arm_range_mm": [
+     8.5,
+     8.806601124222922
+    ],
+    "settling_max_N_ns": 896.8507185884495,
+    "nut_deg_range": [
+     0.05683019495535738,
+     0.05683019495535738
+    ],
+    "models": [
+     "legacy_settling, string arm cad_seat"
+    ]
+   }
+  },
+  "600_0.15": {
+   "legacy_max_N_ns": 872.4765191712717,
+   "envelope_max_N_ns": 932.3284083864208,
+   "factor_of_maxima_N_ns": 1.0686,
+   "legacy_max_N_st": 250.94280510130451,
+   "envelope_max_N_st": 345.4590342024176,
+   "factor_of_maxima_N_st": 1.376644506954313,
+   "reported_max_N_ns_over_run": 932.3,
+   "creep": {
+    "frames": 88,
+    "legacy_max_N_ns": 899.7610022999912,
+    "flat_arm_at_legacy_max_mm": 8.806601124222922,
+    "flat_arm_range_mm": [
+     8.5,
+     8.806601124222922
+    ],
+    "settling_max_N_ns": 928.0105962233173,
+    "nut_deg_range": [
+     0.05683019495535738,
+     0.05683019495535738
+    ],
+    "models": [
+     "legacy_settling, string arm cad_seat"
+    ]
+   }
+  },
+  "600_0.3": {
+   "legacy_max_N_ns": 920.6815382640011,
+   "envelope_max_N_ns": 983.8402917889115,
+   "factor_of_maxima_N_ns": 1.0685999999999998,
+   "legacy_max_N_st": 213.72392275939166,
+   "envelope_max_N_st": 423.00340006199906,
+   "factor_of_maxima_N_st": 1.9792047357197924,
+   "reported_max_N_ns_over_run": 983.8,
+   "creep": {
+    "frames": 88,
+    "legacy_max_N_ns": 949.2306232550528,
+    "flat_arm_at_legacy_max_mm": 8.806601124222922,
+    "flat_arm_range_mm": [
+     8.5,
+     8.806601124222922
+    ],
+    "settling_max_N_ns": 979.0334037467553,
+    "nut_deg_range": [
+     0.05683019495535738,
+     0.05683019495535738
+    ],
+    "models": [
+     "legacy_settling, string arm cad_seat"
+    ]
+   }
+  }
  },
  "rows": [
   {
+   "design": "v3 merged",
    "rule": "R9a",
    "item": "nose dowel on nut blade, flat land, Hertz",
    "on_file": 1879.0,
    "unit": "MPa",
-   "basis": "N_ns 600 N mu 0.3 (sqrt)",
-   "factor": 1.0681,
-   "restated": 1941.9,
+   "basis": "N_ns 600 N mu 0.3, latched (sqrt)",
+   "factor": 1.0686,
+   "restated": 1942.381,
    "limit": 3000.0,
    "verdict": "PASS",
+   "flip": false,
    "source": "02_profiles.md R9a (designer), review agrees"
   },
   {
+   "design": "v3 merged",
    "rule": "R9a",
    "item": "nose dowel on nut blade, axis tilt 2-5.6 mrad (upper end)",
    "on_file": 4000.0,
    "unit": "MPa",
-   "basis": "N_ns 600 N mu worst (sqrt)",
-   "factor": 1.0681,
-   "restated": 4133.91,
+   "basis": "N_ns 600 N, worst over mu, latched (sqrt)",
+   "factor": 1.0686,
+   "restated": 4134.924,
    "limit": 3000.0,
    "verdict": "FAIL (was FAIL)",
+   "flip": false,
    "source": "05_review.md R9a (handcalc_review.py misalignment)"
   },
   {
+   "design": "v3 merged",
    "rule": "R9a",
    "item": "tail dowel on trigger blade, flat land, Hertz",
    "on_file": 1363.0,
    "unit": "MPa",
-   "basis": "N_st 600 N mu worst (sqrt)",
-   "factor": 1.3772,
-   "restated": 1599.52,
+   "basis": "N_st 600 N, worst over mu, latched (sqrt)",
+   "factor": 1.381,
+   "restated": 1601.727,
    "limit": 3000.0,
    "verdict": "PASS",
+   "flip": false,
    "source": "D13 (00_constraints.md), review agrees"
   },
   {
+   "design": "v3 merged",
    "rule": "R9a",
    "item": "tail dowel on trigger blade, axis tilt (upper end)",
    "on_file": 3440.0,
    "unit": "MPa",
-   "basis": "N_st 600 N mu worst (sqrt)",
-   "factor": 1.3772,
-   "restated": 4036.94,
+   "basis": "N_st 600 N, worst over mu, latched (sqrt)",
+   "factor": 1.381,
+   "restated": 4042.511,
    "limit": 3000.0,
    "verdict": "FAIL (was FAIL)",
+   "flip": false,
    "source": "05_review.md R9a"
   },
   {
+   "design": "v3 merged",
    "rule": "R9a",
    "item": "tail dowel on the R0.1 blade spine, 517 N",
    "on_file": 3725.0,
    "unit": "MPa",
-   "basis": "N_st 517 N mu 0.3 (sqrt)",
-   "factor": 1.752,
-   "restated": 4930.47,
+   "basis": "N_st 517 N mu 0.3, latched (sqrt)",
+   "factor": 1.7639,
+   "restated": 4947.279,
    "limit": 3000.0,
    "verdict": "FAIL (was FAIL)",
+   "flip": false,
    "source": "05_review.md B2 (N_st on the spine at mu 0.30)"
   },
   {
+   "design": "v3 merged",
    "rule": "R9a",
    "item": "tail dowel on the R0.1 blade spine, 600 N",
    "on_file": 4013.0,
    "unit": "MPa",
-   "basis": "N_st 600 N mu 0.3 (sqrt)",
-   "factor": 1.7511,
-   "restated": 5310.41,
+   "basis": "N_st 600 N mu 0.3, latched (sqrt)",
+   "factor": 1.7631,
+   "restated": 5328.484,
    "limit": 3000.0,
    "verdict": "FAIL (was FAIL)",
+   "flip": false,
    "source": "05_review.md B2"
   },
   {
+   "design": "v3 merged",
    "rule": "R9b",
-   "item": "7075 under the nut blade, latched contact (TRIG-03 A2)",
-   "on_file": 69.0,
+   "item": "7075 under the nut blade",
+   "on_file": 103.0,
    "unit": "MPa",
-   "basis": "N_ns 600 N mu 0.3",
-   "factor": 1.0681,
-   "restated": 73.7,
+   "basis": "N_ns 600 N, worst over mu, latched",
+   "factor": 1.0686,
+   "restated": 110.066,
    "limit": 250.0,
    "verdict": "PASS",
-   "source": "TRIG-03 report (branch task/TRIG-03, in audit)"
+   "flip": false,
+   "source": "02_profiles.md R9b; 05_review.md R9b agrees"
   },
   {
+   "design": "v3 merged",
    "rule": "R9b",
-   "item": "7075 under the nut blade tip, end of the release slide (TRIG-03)",
-   "on_file": 181.3,
+   "item": "nut blade pocket, square end wall, all the drag",
+   "on_file": 67.0,
    "unit": "MPa",
-   "basis": "N_ns 600 N mu 0.3",
-   "factor": 1.0681,
-   "restated": 193.64,
+   "basis": "N_ns 600 N mu 0.3, latched",
+   "factor": 1.0686,
+   "restated": 71.596,
    "limit": 250.0,
    "verdict": "PASS",
-   "source": "TRIG-03 report"
+   "flip": false,
+   "source": "02_profiles.md R9c line (277 N at mu 0.30)"
   },
   {
-   "rule": "R9b",
-   "item": "nut blade shoulder flat, all the drag, h 0.33 (TRIG-03 A2)",
-   "on_file": 188.9,
-   "unit": "MPa",
-   "basis": "N_ns 600 N mu 0.3",
-   "factor": 1.0681,
-   "restated": 201.76,
-   "limit": 250.0,
-   "verdict": "PASS",
-   "source": "TRIG-03 report"
-  },
-  {
+   "design": "v3 merged",
    "rule": "R9b",
    "item": "7075 under the trigger blade",
    "on_file": 37.0,
    "unit": "MPa",
-   "basis": "N_st 600 N mu worst",
-   "factor": 1.3772,
-   "restated": 50.96,
+   "basis": "N_st 600 N, worst over mu, latched",
+   "factor": 1.381,
+   "restated": 51.096,
    "limit": 250.0,
    "verdict": "PASS",
+   "flip": false,
    "source": "02_profiles.md R9b"
   },
   {
+   "design": "v3 merged",
    "rule": "R9b",
    "item": "sear cheek holes (nose dowel)",
    "on_file": 88.0,
    "unit": "MPa",
-   "basis": "N_ns 600 N mu worst",
-   "factor": 1.0681,
-   "restated": 93.99,
+   "basis": "N_ns 600 N, worst over mu, latched",
+   "factor": 1.0686,
+   "restated": 94.037,
    "limit": 250.0,
    "verdict": "PASS",
+   "flip": false,
    "source": "02_profiles.md R9b"
   },
   {
+   "design": "v3 merged",
    "rule": "R9b",
    "item": "tail dowel seat",
    "on_file": 15.0,
    "unit": "MPa",
-   "basis": "N_st 600 N mu worst",
-   "factor": 1.3772,
-   "restated": 20.66,
+   "basis": "N_st 600 N, worst over mu, latched",
+   "factor": 1.381,
+   "restated": 20.715,
    "limit": 250.0,
    "verdict": "PASS",
+   "flip": false,
    "source": "02_profiles.md R9b"
   },
   {
+   "design": "v3 merged",
    "rule": "R9c",
-   "item": "nut blade bond alone, 600 N (TRIG-03 A2)",
-   "on_file": 9.35,
+   "item": "nut blade bond alone at release, open outboard end (B3)",
+   "on_file": 13.8,
    "unit": "MPa",
-   "basis": "N_ns 600 N mu 0.3",
-   "factor": 1.0681,
-   "restated": 9.99,
+   "basis": "N_ns 600 N mu 0.3, latched",
+   "factor": 1.0686,
+   "restated": 14.747,
    "limit": 10.0,
-   "verdict": "PASS",
-   "source": "TRIG-03 report"
+   "verdict": "FAIL (was FAIL)",
+   "flip": false,
+   "source": "05_review.md B3 (0.30 x 922.7 / 20.1 mm2)"
   },
   {
-   "rule": "R9c",
-   "item": "nut blade bond alone, 517 N (TRIG-03 A2)",
-   "on_file": 8.06,
-   "unit": "MPa",
-   "basis": "N_ns 517 N mu 0.3",
-   "factor": 1.0681,
-   "restated": 8.61,
-   "limit": 10.0,
-   "verdict": "PASS",
-   "source": "TRIG-03 report"
-  },
-  {
-   "rule": "R9c",
-   "item": "nut blade bond with the walls, gaps 0-0.05 (TRIG-03 A2)",
-   "on_file": 8.65,
-   "unit": "MPa",
-   "basis": "N_ns 600 N mu 0.3",
-   "factor": 1.0681,
-   "restated": 9.24,
-   "limit": 10.0,
-   "verdict": "PASS",
-   "source": "TRIG-03 report"
-  },
-  {
+   "design": "v3 merged",
    "rule": "R9c",
    "item": "trigger blade bond",
    "on_file": 4.5,
    "unit": "MPa",
-   "basis": "N_st 600 N mu worst",
-   "factor": 1.3772,
-   "restated": 6.2,
+   "basis": "N_st 600 N, worst over mu, latched",
+   "factor": 1.381,
+   "restated": 6.214,
    "limit": 10.0,
    "verdict": "PASS",
+   "flip": false,
    "source": "05_review.md R9c"
   },
   {
+   "design": "v3 merged",
    "rule": "R9d",
    "item": "sear cheeks, root bending",
    "on_file": 154.0,
    "unit": "MPa",
-   "basis": "N_ns 600 N mu worst",
-   "factor": 1.0681,
-   "restated": 164.48,
+   "basis": "N_ns 600 N, worst over mu, latched",
+   "factor": 1.0686,
+   "restated": 164.564,
    "limit": 251.5,
    "verdict": "PASS",
+   "flip": false,
    "source": "02_profiles.md R9d (review: 149)"
   },
   {
+   "design": "v3 merged",
    "rule": "R9d",
    "item": "sear centre-plate tail, root bending",
    "on_file": 72.0,
    "unit": "MPa",
-   "basis": "N_st 600 N mu worst",
-   "factor": 1.3772,
-   "restated": 99.16,
+   "basis": "N_st 600 N, worst over mu, latched",
+   "factor": 1.381,
+   "restated": 99.43,
    "limit": 251.5,
    "verdict": "PASS",
+   "flip": false,
    "source": "02_profiles.md R9d (review: 65)"
   },
   {
+   "design": "v3 merged",
    "rule": "R9d",
    "item": "trigger hook, root bending",
    "on_file": 44.0,
    "unit": "MPa",
-   "basis": "N_st 600 N mu worst",
-   "factor": 1.3772,
-   "restated": 60.6,
+   "basis": "N_st 600 N, worst over mu, latched",
+   "factor": 1.381,
+   "restated": 60.763,
    "limit": 251.5,
    "verdict": "PASS",
+   "flip": false,
    "source": "02_profiles.md R9d"
   },
   {
+   "design": "v3 merged",
    "rule": "R9d",
    "item": "nut catch, root bending",
    "on_file": 84.0,
    "unit": "MPa",
-   "basis": "N_ns 600 N mu worst",
-   "factor": 1.0681,
-   "restated": 89.72,
+   "basis": "N_ns 600 N, worst over mu, latched",
+   "factor": 1.0686,
+   "restated": 89.762,
    "limit": 251.5,
    "verdict": "PASS",
+   "flip": false,
    "source": "02_profiles.md R9d"
   },
   {
+   "design": "v3 merged",
    "rule": "R9d",
    "item": "sear lock pin (hardened), shear",
    "on_file": 215.0,
    "unit": "MPa",
-   "basis": "N_ns 600 N mu worst",
-   "factor": 1.0681,
-   "restated": 229.64,
+   "basis": "N_ns 600 N, worst over mu, latched",
+   "factor": 1.0686,
+   "restated": 229.749,
    "limit": null,
    "verdict": "no limit in R9",
+   "flip": false,
    "source": "05_review.md R9d (no limit in R9d: hardened pin)"
   },
   {
+   "design": "v3 merged",
    "rule": "R9d",
    "item": "nose cross-dowel bending (hardened)",
    "on_file": 305.0,
    "unit": "MPa",
-   "basis": "N_ns 600 N mu worst",
-   "factor": 1.0681,
-   "restated": 325.76,
+   "basis": "N_ns 600 N, worst over mu, latched",
+   "factor": 1.0686,
+   "restated": 325.923,
    "limit": null,
    "verdict": "no limit in R9",
+   "flip": false,
    "source": "02_profiles.md R9d (no limit in R9d: hardened)"
+  },
+  {
+   "design": "TRIG-03 A2 (set aside, audit TRIG-03.2)",
+   "rule": "R9b",
+   "item": "7075 under the nut blade, latched contact",
+   "on_file": 69.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 71.006,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "TRIG-03 submission 2 (task/TRIG-03: ops/reports/_archive/TRIG-03.submission2.md)"
+  },
+  {
+   "design": "TRIG-03 A2 (set aside, audit TRIG-03.2)",
+   "rule": "R9b",
+   "item": "7075 under the nut blade tip, end of the release slide",
+   "on_file": 181.3,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 186.572,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "TRIG-03 submission 2"
+  },
+  {
+   "design": "TRIG-03 A2 (set aside, audit TRIG-03.2)",
+   "rule": "R9b",
+   "item": "shoulder flat, all the drag, h 0.33, build-spec breaks <= 0.07",
+   "on_file": 188.9,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 194.393,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "TRIG-03 submission 2"
+  },
+  {
+   "design": "TRIG-03 A2 (set aside, audit TRIG-03.2)",
+   "rule": "R9b",
+   "item": "shoulder flat, all the drag, h 0.35, brief's 0.1 breaks",
+   "on_file": 290.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 298.433,
+   "limit": 250.0,
+   "verdict": "FAIL (was FAIL)",
+   "flip": false,
+   "source": "audit TRIG-03.2 F3"
+  },
+  {
+   "design": "TRIG-03 A2 (set aside, audit TRIG-03.2)",
+   "rule": "R9b",
+   "item": "shoulder flat, all the drag, h 0.33, brief's 0.1 breaks",
+   "on_file": 334.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 343.713,
+   "limit": 250.0,
+   "verdict": "FAIL (was FAIL)",
+   "flip": false,
+   "source": "audit TRIG-03.2 F3"
+  },
+  {
+   "design": "TRIG-03 A2 (set aside, audit TRIG-03.2)",
+   "rule": "R9b",
+   "item": "shoulder flat, all the drag, h 0.30, D12 0.10 breaks",
+   "on_file": 435.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 447.65,
+   "limit": 250.0,
+   "verdict": "FAIL (was FAIL)",
+   "flip": false,
+   "source": "audit TRIG-03.2 F3"
+  },
+  {
+   "design": "TRIG-03 A2 (set aside, audit TRIG-03.2)",
+   "rule": "R9c",
+   "item": "bond alone, nominal footprint 4.645 x 6.6, 600 N",
+   "on_file": 9.35,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 9.622,
+   "limit": 10.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "TRIG-03 submission 2"
+  },
+  {
+   "design": "TRIG-03 A2 (set aside, audit TRIG-03.2)",
+   "rule": "R9c",
+   "item": "bond alone, nominal footprint, 517 N",
+   "on_file": 8.06,
+   "unit": "MPa",
+   "basis": "N_ns 517 N mu 0.3: run max 847.7 / 823.8 used (latched ratio 1.0686, not applied)",
+   "factor": 1.029,
+   "restated": 8.294,
+   "limit": 10.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "TRIG-03 submission 2"
+  },
+  {
+   "design": "TRIG-03 A2 (set aside, audit TRIG-03.2)",
+   "rule": "R9c",
+   "item": "bond alone, generated flat floors 4.385 x 6.6, 600 N",
+   "on_file": 9.91,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 10.198,
+   "limit": 10.0,
+   "verdict": "FAIL (FLIP: was PASS)",
+   "flip": true,
+   "source": "audit TRIG-03.2 F4"
+  },
+  {
+   "design": "TRIG-03 A2 (set aside, audit TRIG-03.2)",
+   "rule": "R9c",
+   "item": "bond alone, nominal length x 6.4 (brief's stoned edges), 600 N",
+   "on_file": 10.22,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 10.517,
+   "limit": 10.0,
+   "verdict": "FAIL (was FAIL)",
+   "flip": false,
+   "source": "audit TRIG-03.2 F4"
+  },
+  {
+   "design": "TRIG-03 A2 (set aside, audit TRIG-03.2)",
+   "rule": "R9c",
+   "item": "bond with the walls, gaps 0-0.05, 600 N",
+   "on_file": 8.65,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 8.902,
+   "limit": 10.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "TRIG-03 submission 2"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "R9c",
+   "item": "bond alone, generated floors 4.615 x 6.6, 600 N",
+   "on_file": 9.42,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 9.694,
+   "limit": 10.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "R9c",
+   "item": "bond alone, generated floors 4.615 x 6.5, 600 N",
+   "on_file": 9.56,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 9.838,
+   "limit": 10.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "R9c",
+   "item": "bond alone, generated floors 4.615 x 6.4, 600 N",
+   "on_file": 9.71,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 9.992,
+   "limit": 10.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "R9c",
+   "item": "bond alone, generated floors 4.615 x 6.4, 517 N",
+   "on_file": 8.37,
+   "unit": "MPa",
+   "basis": "N_ns 517 N mu 0.3: run max 847.7 / 823.8 used (latched ratio 1.0686, not applied)",
+   "factor": 1.029,
+   "restated": 8.613,
+   "limit": 10.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "R9b",
+   "item": "shoulder flat, all the drag, h 0.31 (stacked low)",
+   "on_file": 206.9,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 212.917,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "R9b",
+   "item": "shoulder flat, all the drag, h 0.35",
+   "on_file": 173.8,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 178.854,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "R9b",
+   "item": "inboard end wall, all the drag",
+   "on_file": 57.9,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 59.584,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "R9b",
+   "item": "7075 under the latched contact",
+   "on_file": 103.6,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 106.613,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "R9b",
+   "item": "7075 under the tip, end of the release slide",
+   "on_file": 181.3,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 186.572,
+   "limit": 250.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "insert",
+   "item": "tip-root peak, sharp-notch bound Kt 12.8, 600 N (static, Sut/2)",
+   "on_file": 533.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 548.499,
+   "limit": 1000.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca); allowables are TRIG-03's (assumed)"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "insert",
+   "item": "tip-root peak, sharp-notch bound, 517 N (fatigue, R 0)",
+   "on_file": 459.0,
+   "unit": "MPa",
+   "basis": "N_ns 517 N mu 0.3: run max 847.7 / 823.8 used (latched ratio 1.0686, not applied)",
+   "factor": 1.029,
+   "restated": 472.316,
+   "limit": 764.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "insert",
+   "item": "unnotched bending, largest on the path, 600 N (static)",
+   "on_file": 751.0,
+   "unit": "MPa",
+   "basis": "N_ns 600 N mu 0.3: run max 983.8 / 956 used (latched ratio 1.0686, not applied)",
+   "factor": 1.0291,
+   "restated": 772.839,
+   "limit": 1000.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
+  },
+  {
+   "design": "TRIG-03 A4 (in audit, task/TRIG-03 3d28fca)",
+   "rule": "insert",
+   "item": "unnotched bending, largest on the path, 517 N (fatigue)",
+   "on_file": 647.0,
+   "unit": "MPa",
+   "basis": "N_ns 517 N mu 0.3: run max 847.7 / 823.8 used (latched ratio 1.0686, not applied)",
+   "factor": 1.029,
+   "restated": 665.771,
+   "limit": 764.0,
+   "verdict": "PASS",
+   "flip": false,
+   "source": "ops/reports/TRIG-03.md on task/TRIG-03 (3d28fca)"
   }
+ ],
+ "flips": [
+  "TRIG-03 A2 (set aside, audit TRIG-03.2) | R9c | bond alone, generated flat floors 4.385 x 6.6, 600 N"
  ]
 }

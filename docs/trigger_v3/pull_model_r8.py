@@ -104,7 +104,7 @@ def main() -> None:
            "factor_upper_on_F_r38": round(R_RULE / arm_up, 4), "factor_lower_on_F_r38": round(R_RULE / arm_low, 4),
            "band_width_sensitivity": sens, "whole_edge": whole, "peak_vs_trigger0_max_abs_N": max(check),
            "rows": rows}
-    (HERE / "pull_model_r8.json").write_text(json.dumps(out, indent=1))
+    (HERE / "pull_model_r8.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")  # LF
 
     print(f"edge s {s_lo:.2f} .. {s_hi:.2f} mm; seat {seat}; bottom {bottom}")
     print(f"upper: smallest arm in the band {arm_up:.3f} at {p_up}; factor {R_RULE / arm_up:.4f}")
