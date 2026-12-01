@@ -4,7 +4,8 @@ Branch `task/CORE-03`, 2026-12-01, Winder. First submission: 3 commits on `7ae94
 merged in (it holds STR-06 and CORE-02; one import conflict in `core/engine.py`), then code, test, docs, report.
 Rework after audit 3: `origin/main` merged in (clean), then one commit that only converts line endings.
 Rework 5 (SUP 13:39, after audit 4 PASS: tests failed on main after the merge): `origin/main` `3494fc9` and
-`0ff4a53` merged in (both clean). Then 3 commits of code, tests and docs, plus this report.
+`0ff4a53` merged in (both clean). Then 7 commits (`1fa2aec`..`c953182`: code, tests, docs, report) and the
+final report commit.
 
 ## Answer to SUP 13:39 (rework 5: `tests/test_calibration.py:159` fails on main)
 **Cause.** BAL-02 was merged into main after audit 4. It registers `shot_energy` as an engine sim
@@ -26,7 +27,9 @@ preset, latch mu 0.15 -> 0.10: `shot_energy` reruns, but its output is bit-ident
 string x (-183.135 mm) does not move with friction. So the test asserts: the sims that must move do move
 (carriage_statics and slider_beam for slot, latch_contact for latch), moved ⊆ reached, and everything
 outside the reach is bit-identical. Both tests hold whatever sim a lane adds downstream, so they also hold
-with BAL-03's `shot_dynamics`.
+with BAL-03's `shot_dynamics`. A scratch merge with `origin/task/BAL-03` found a third test of the same
+kind: `test_summary_never_lists_an_item_nothing_consumed` assumed no engine sim declares `shot_energy`.
+It now uses the sims that do not declare it (acceptance 6).
 
 **Found while fixing it, and the larger problem.** BAL-02's `ShotEnergySim.run` calls
 `load_mass_model(design, cad)` with no overrides and declares no `calibration_namespace`. Probe, before
@@ -178,7 +181,11 @@ ignored: now refused.
    - trigger_v3_candidate `f500b77dacfae9cc`
 
    The branch passes ran on the rework-5 code before the merge of `0ff4a53`, which changed only
-   `core/drift.py`; the engine does not import it. Earlier rounds, kept for the record: sha256 of the
+   `core/drift.py`; the engine does not import it. A second check used the committed script, now over every
+   preset: `PYTHONPATH=. python docs/core/check_presets_bit_identical.py <out> [empty]`. It ran on the
+   `git archive` of `3494fc9` (plain) and on the branch at `148b90e` (empty `CalibrationData`). The
+   full-result sha256 is equal on 7 of 7 presets, e.g. frozen_2026_11_29 `bbf0a06c3c838c61...`
+   (`C:\PX2work\run\CORE.scratch\r5\docs_{base,empty}.json`). Earlier rounds, kept for the record: sha256 of the
    full result (timings removed), base commit
    `7ae94b4` (`docs/core/check_presets_bit_identical.py` on a `git archive`) vs branch with
    `calibration=None` and `calibration=CalibrationData()`, all equal:
@@ -222,7 +229,22 @@ ignored: now refused.
    `{item: {value, provenance, source[, unit]}}`, the exact shape `load_mass_model(overrides=...)` takes, so
    the loader needs no change. File to read: `docs/core/calibration.md`.* (Also sent as request
    BAL-1796100137.)
-6. Full suite `python -m pytest -q` on `d721431` (this branch merged with `origin/main` `3d65bee`, which contains
+6. **Rework 5, full suite: 465 of 465 pass, exit 0.** Run as `python -m pytest -q -p no:cacheprovider` on
+   `659db1d`, this branch merged with `origin/main` `0ff4a53`: STR-06, CORE-02, BAL-02 and everything else
+   on main first, CORE-03 last. 14:23:04 -> 14:44:52 on Winder. The count is 465 dots and
+   `--collect-only` collects 465; with `addopts = "-q"` the run is `-qq` and prints no summary line. After
+   `659db1d` only `docs/`, the report and one test of this task changed (`c953182`, below).
+   `tests/test_calibration.py` on `c953182`: 42 passed.
+   **Other order, BAL-03 (`origin/task/BAL-03` `2c23975`, needs_audit, not on main):** scratch merge onto
+   this branch, clean. `tests/test_calibration.py` there first gave 1 failed, 41 passed:
+   `test_summary_never_lists_an_item_nothing_consumed` passed `eng.sims` and expected nothing to consume
+   `shot_energy.*`, but BAL-03's `shot_dynamics` declares that namespace. The test now uses the sims that
+   do not declare it (`c953182`) and passes in both orders. Whole file on the BAL-03 merge after the fix:
+   **42 passed** (`C:\PX2work\run\CORE.scratch\r5\bal03_testcal.txt`; test file identical to `c953182`,
+   `px2_twin/` identical to the branch). BAL-03's own tests call
+   `SIM.run` directly, not the engine, so the refusal does not touch them. A full run with mass items on
+   that merge is still refused, because BAL-02's `shot_energy` is unchanged there.
+   Earlier rounds: full suite `python -m pytest -q` on `d721431` (this branch merged with `origin/main` `3d65bee`, which contains
    STR-06 `211ff31`: merge order STR-06 first, then CORE-03; the only order left now that STR-06 is on main):
    **380 passed**, no F/E/skip (dots counted in the -q output), exit 0, 09:29:58 -> 09:58:02 on Winder.
    `tests/test_calibration.py` alone: 38 passed, exit 0. Only this report changed after `d721431`.
@@ -235,6 +257,9 @@ ignored: now refused.
 - Reach is per simulation through the DAG (reader + descendants): a superset per check. `draw_strain` and
   the stow checks list E though their values do not move with it.
 - All numbers in this report: example inputs (not measurements) through `simulated` models.
+- Rework 5: an engine sim defined in `px2_twin/sims/<pkg>/` reads that package's data (`sim_package`, from
+  the module of the sim's class). True of every sim on main and on BAL-03. A sim that reads another
+  package's file must declare that namespace; core cannot see the read.
 
 ## Alternatives considered
 | Option for "flip provenance" on friction | Bit-identical uncalibrated | Truthful | Pick |
@@ -283,9 +308,8 @@ back into "takes effect" with no CORE change once BAL's change lands.
 - Rework 5:
   - The "takes effect" branch of `test_weighed_cam_reaches_the_engine_energy_balance_or_the_run_raises`
     cannot run until BAL's change lands. The engine side it relies on is covered with probe sims.
-  - Not merged with `origin/task/BAL-03` (in progress, not submitted). By reading its request: its
-    `shot_dynamics` declares `shot_energy` and requires `shot_energy`. The union reach covers that. With
-    BAL-02's sim unchanged, a full run with mass items is still refused, which the test expects.
+  - With `origin/task/BAL-03` only `tests/test_calibration.py` was run on the scratch merge, not the
+    full suite (acceptance 6).
   - `sim_package` finds a sim by the package its class is defined in. A sim of another package that
     reads `shot_energy`'s file without declaring the namespace cannot be seen by core.
   - Not done: the CLI `calibrate` line "Launch models (px2_twin/sims/shot_energy, outside the engine
