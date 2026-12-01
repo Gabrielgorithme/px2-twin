@@ -3,7 +3,7 @@
  "timeline": {
   "$defs": {
    "Contact": {
-    "description": "A contact a sim knows.\n\n``evaluated`` false: the sim does not evaluate this contact at this point (latch_contact\ncomputes the nut/sear/trigger contact forces in its pull_away and trigger_pull frames only);\n``active`` is then false and means nothing. ``evaluated`` true and ``active`` false: the sim\nsays the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions\nof the force on the body named in ``normal_on``. Friction is listed where the sim exports its\ndirection (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and\nexports the normals only.",
+    "description": "A contact a sim knows.\n\n``evaluated`` false: the sim does not evaluate this contact at this point (latch_contact\ncomputes the nut/sear/trigger contact forces in its pull_away and trigger_pull frames only);\n``active`` is then false and ``normal_force_N`` is the sim's placeholder 0.0; neither means anything. ``evaluated`` true and ``active`` false: the sim\nsays the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions\nof the force on the body named in ``normal_on``. Friction is listed where the sim exports its\ndirection (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and\nexports the normals only.",
     "properties": {
      "id": {
       "title": "Id",
@@ -1015,7 +1015,7 @@
  "sample": {
   "$defs": {
    "Contact": {
-    "description": "A contact a sim knows.\n\n``evaluated`` false: the sim does not evaluate this contact at this point (latch_contact\ncomputes the nut/sear/trigger contact forces in its pull_away and trigger_pull frames only);\n``active`` is then false and means nothing. ``evaluated`` true and ``active`` false: the sim\nsays the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions\nof the force on the body named in ``normal_on``. Friction is listed where the sim exports its\ndirection (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and\nexports the normals only.",
+    "description": "A contact a sim knows.\n\n``evaluated`` false: the sim does not evaluate this contact at this point (latch_contact\ncomputes the nut/sear/trigger contact forces in its pull_away and trigger_pull frames only);\n``active`` is then false and ``normal_force_N`` is the sim's placeholder 0.0; neither means anything. ``evaluated`` true and ``active`` false: the sim\nsays the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions\nof the force on the body named in ``normal_on``. Friction is listed where the sim exports its\ndirection (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and\nexports the normals only.",
     "properties": {
      "id": {
       "title": "Id",

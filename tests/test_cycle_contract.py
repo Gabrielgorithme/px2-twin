@@ -11,8 +11,17 @@ from pathlib import Path
 import pytest
 
 from px2_twin.core.cad_import import load_snapshot
-from px2_twin.core.cycle import AXIS_XZ, CONTRACT_VERSION, PHASES, CycleSample, CycleTimeline, RigidPose, place_rigid
-from px2_twin.core.cycle_adapters import SEAM_TOL, CycleModel, lever_joint
+from px2_twin.core.cycle import (
+    AXIS_XZ,
+    CONTRACT_VERSION,
+    PHASES,
+    CycleSample,
+    CycleTimeline,
+    RigidPose,
+    place_rigid,
+    provenance_of,
+)
+from px2_twin.core.cycle_adapters import FORCE_NOTE_TOL, SEAM_TOL, CycleModel, lever_joint
 from px2_twin.core.engine import TwinEngine, load_preset
 from px2_twin.core.frames import c_to_b, cam_to_b
 
@@ -50,7 +59,8 @@ def test_phases_cover_the_cycle_in_order(run):
         if not seen or seen[-1] != m.phase:
             seen.append(m.phase)
     assert tuple(seen) == PHASES
-    assert {m.phase for m in metas if not m.simulated} == {"launch", "after_shot"}
+    assert {m.name for m in metas if not m.simulated} == {"return_cocked", "launch", "after_shot"}
+    assert all(m.sources == [] for m in metas if not m.simulated)
     for u in (0.0, 0.25, 0.5, 0.75, 1.0):
         s = cm.sample(u)
         assert s.contract_version == CONTRACT_VERSION
@@ -191,8 +201,16 @@ def test_seams_are_reported_not_smoothed(run):
         sb = cm.sample_segment(b, b.meta.coord_start, u=b.meta.u0)
         lbl = f"{a.meta.phase}.{a.meta.name} -> {b.meta.phase}.{b.meta.name}"
         for part in set(sa.poses) & set(sb.poses):
-            jump = abs(sb.poses[part].angle_deg - sa.poses[part].angle_deg)
+            pa, pb = sa.poses[part], sb.poses[part]
+            jump = abs(pb.angle_deg - pa.angle_deg)
             assert (jump > SEAM_TOL) == ((lbl, f"{part}.angle") in listed)
+            for i, ax in enumerate("xyz"):
+                jump = abs(pb.origin_B[i] - pa.origin_B[i])
+                assert (jump > SEAM_TOL) == ((lbl, f"{part}.origin_{ax}") in listed), (lbl, part, ax)
+        for k in ("string_x_B", "string_z_B"):
+            if k in sa.scalars and k in sb.scalars:
+                jump = abs(sb.scalars[k].value - sa.scalars[k].value)
+                assert (jump > SEAM_TOL) == ((lbl, k) in listed), (lbl, k)
 
 
 def test_within_segment_motion_is_continuous(run):
@@ -272,3 +290,254 @@ def test_api_cycle(run):
     assert len(tl["samples"]) == 21 and tl["samples"][5]["shapes"] == {}
     assert [s["phase"] for s in tl["segments"]][0] == "return"
     assert client.get("/api/cycle/schema").status_code == 200
+
+
+# ---------------------------------------------------------------------------
+# Audit CORE-04 #1
+# ---------------------------------------------------------------------------
+
+
+def _items(s):
+    """Every labelled value of a sample: (kind, id, object)."""
+    yield from (("pose", k, v) for k, v in s.poses.items())
+    yield from (("shape", k, v) for k, v in s.shapes.items())
+    yield from (("scalar", k, v) for k, v in s.scalars.items())
+    yield from (("force", f.id, f) for f in s.forces)
+    yield from (("contact", c.id, c) for c in s.contacts)
+
+
+@pytest.fixture(scope="module")
+def native(run):
+    _, cm, _, _ = run
+    return [(seg, c, cm.sample_segment(seg, c)) for seg in cm.segs for c in seg.keys]
+
+
+def test_trigger_finger_force_only_while_the_trigger_is_pulled(run, native):
+    """Finding 1: no finger load is listed while nobody touches the trigger."""
+    res, cm, _, _ = run
+    lc = res.sims["latch_contact"]
+    n_force = 0
+    for seg, c, s in native:
+        f = [x for x in s.forces if x.id == "trigger_finger"]
+        if seg.meta.name == "trigger_pull":
+            fr = cm.lc.trigger_pull.rows[int(c)]
+            assert s.scalars["trigger_finger_force_N"].value == fr["F_trigger_N"]
+            assert [x.value_N for x in f] == ([fr["F_trigger_N"]] if fr["F_trigger_N"] > 0 else [])
+            assert "trigger_breakaway_force_N" not in s.scalars
+            n_force += len(f)
+        elif seg.meta.name == "release" and c == 0.0:
+            assert len(f) == 1  # the last trigger_pull frame opens the release segment
+        else:
+            assert f == [], (seg.meta.name, c)
+            assert "trigger_finger_force_N" not in s.scalars
+    assert n_force > 20
+    # Latched and stowing: the sim's value is there as the break-away pull, not as a force.
+    for u in (0.64, 0.75):
+        s = cm.sample(u)
+        b = s.scalars["trigger_breakaway_force_N"]
+        assert b.value == cm.lc.pull_end["F_trigger_N"] and abs(b.value - lc["peak_trigger_pull_N"]) < 0.05
+        assert (b.basis, b.provenance) == ("held", "assumed")
+        assert abs(s.poses["trigger"].angle_deg) < 1e-9 and not any(x.on == "trigger" for x in s.forces)
+    # No finger force anywhere on a uniform scrub outside the pull (interpolated samples too).
+    for s in cm.timeline(n=801).samples:
+        if any(x.id == "trigger_finger" for x in s.forces):
+            assert s.phase in ("trigger_pull", "release") and s.poses["trigger"].basis == "sim"
+            assert s.phase == "trigger_pull" or s.coord_value < 0.5
+
+
+def test_carriage_force_set_is_complete_and_balances(run):
+    """Finding 2: friction and the flank contact points of carriage_statics are in the contract."""
+    res, cm, _, _ = run
+    seg = _seg(cm, "draw")
+    cg, ps = res.design.carriage, res.design.plates_sliders
+    mu, hw = ps.mu, ps.slot_width_mm / 2.0
+    n = 0
+    for r in res.sims["carriage_statics"]["points"]:
+        if not (seg.meta.coord_end <= r["xR_B"] <= seg.meta.coord_start):
+            continue
+        s = cm.sample_segment(seg, r["xR_B"])
+        fs = {f.id: f for f in s.forces if f.on == "carriage"}
+        assert set(fs) == {"string_on_hooks", "midarm_on_carriage", "front_pin_slot_normal",
+                           "front_pin_slot_friction", "rear_pin_slot_normal", "rear_pin_slot_friction"}
+        assert fs["string_on_hooks"].value_N == r["F_N"] == s.scalars["carriage_F_N"].value
+        assert fs["string_on_hooks"].point_B == (r["string_x_B"], 0.0, cg.zs)
+        for cid, nk, pin in (("front_pin_slot", "N1_N", (r["xR_B"] + cg.dx, cg.zF)),
+                             ("rear_pin_slot", "N2_N", (r["xR_B"], cg.zR))):
+            sgn = 1.0 if r[nk] >= 0 else -1.0
+            flank = (pin[0], 0.0, pin[1] - sgn * hw)
+            assert fs[f"{cid}_normal"].value_N == abs(r[nk]) and fs[f"{cid}_normal"].direction_B == (0.0, 0.0, sgn)
+            assert fs[f"{cid}_friction"].value_N == mu * abs(r[nk])
+            assert fs[f"{cid}_friction"].direction_B == (1.0, 0.0, 0.0)
+            assert fs[f"{cid}_normal"].point_B == flank and fs[f"{cid}_friction"].point_B == flank
+            c = next(k for k in s.contacts if k.id == cid)
+            assert c.point_B == flank and c.friction_force_N == mu * abs(r[nk]) and c.normal_on == "carriage"
+        rp = s.poses["carriage"].origin_B
+        fx = sum(f.value_N * f.direction_B[0] for f in fs.values())
+        fz = sum(f.value_N * f.direction_B[2] for f in fs.values())
+        mom = sum((f.point_B[0] - rp[0]) * f.value_N * f.direction_B[2]
+                  - (f.point_B[2] - rp[2]) * f.value_N * f.direction_B[0] for f in fs.values())
+        scale = max(1.0, r["F_N"])
+        assert abs(fx) < 1e-9 * scale and abs(fz) < 1e-9 * scale and abs(mom) < 1e-8 * scale, (r["xR_B"], fx, fz, mom)
+        n += 1
+    assert n > 150
+
+
+def test_provenance_follows_basis_and_nothing_held_is_called_simulated(run, native):
+    """Finding 3: held, mirrored and adapter-written values are flagged and labelled assumed."""
+    _, cm, _, _ = run
+    sim_window = {  # segments in which each group's sim solved the point
+        "carriage": {"rest", "unstow", "draw", "close", "pull_away", "tilt"},
+        "nut": {"close", "pull_away", "trigger_pull", "release"},
+        "sear": {"close", "pull_away", "trigger_pull", "release"},
+        "trigger": {"close", "pull_away", "trigger_pull", "release"},
+    }
+    uniform = [(cm._seg_at(i / 800), None, cm.sample(i / 800)) for i in range(801)]
+    seen = set()
+    for seg, _c, s in [*native, *uniform]:
+        name = seg.meta.name
+        for kind, key, v in _items(s):
+            seen.add(v.basis)
+            if v.basis == "derived":
+                assert v.provenance in ("simulated", "assumed")
+            else:
+                assert v.provenance == provenance_of(v.basis), (name, kind, key)
+            if kind in ("pose", "shape") and ("right" in key):
+                assert v.basis == "mirrored" and v.provenance == "assumed", (name, key)
+            if not seg.meta.simulated:
+                assert v.provenance != "simulated", (name, kind, key)
+        for part, window in sim_window.items():
+            if part in s.poses:
+                assert (s.poses[part].basis == "sim") == (name in window), (name, part, s.poses[part].basis)
+        if name == "return_cocked":
+            assert s.poses["carriage"].basis == "adapter"
+            assert (s.poses["lever"].basis, s.poses["lever"].provenance) == ("derived", "assumed")
+        if s.string_holder == "free":
+            assert s.poses["cam_left"].basis == "held" and s.shapes["limb_left_upper"].provenance == "assumed"
+            assert any("string is free" in n for n in s.notes)
+        if any(v.basis == "held" for _, _, v in _items(s)):
+            assert any("held" in n for n in s.notes), name
+    assert seen == {"sim", "derived", "held", "mirrored", "adapter"}
+    # The audit's three probes.
+    assert cm.sample(0.30).poses["nut"].provenance == "assumed"
+    assert cm.sample(0.64).poses["carriage"].provenance == "assumed"
+    assert all(p.provenance == "assumed" for p in cm.sample(0.92).poses.values())
+
+
+def test_contacts_not_evaluated_by_the_sim_say_so(run, native):
+    """latch_contact evaluates nut/sear/trigger forces in pull_away and trigger_pull frames only."""
+    _, cm, _, _ = run
+    tracks = {"close": cm.lc.close, "pull_away": cm.lc.pull_away, "trigger_pull": cm.lc.trigger_pull,
+              "release": cm.lc.release}
+    for seg, c, s in native:
+        if seg.meta.name not in tracks:
+            continue
+        fr = tracks[seg.meta.name].rows[int(c)]
+        ev = fr["phase"] in ("pull_away", "trigger_pull")
+        for cid in ("nut_sear", "sear_trigger"):
+            k = next(x for x in s.contacts if x.id == cid)
+            assert k.evaluated == ev
+            if not ev:
+                assert not k.active and k.point_B is None
+        assert ev or any("does not evaluate" in m.reason for m in s.missing)
+
+
+def test_latch_close_shows_both_string_forces(run):
+    """Finding 4: draw_force's and carriage_statics' string force are both in the sample, with a note."""
+    res, cm, _, _ = run
+    seg = _seg(cm, "close")
+    cs = cm.cs
+    n = 0
+    for c in seg.keys:
+        s = cm.sample_segment(seg, c)
+        if "carriage_F_N" not in s.scalars:
+            continue
+        x_r = s.poses["carriage"].origin_B[0]
+        assert s.scalars["carriage_F_N"].value == cs.at(-x_r)["F_N"]
+        soh = next(f for f in s.forces if f.id == "string_on_hooks")
+        assert soh.value_N == s.scalars["carriage_F_N"].value and soh.source == "carriage_statics"
+        diff = abs(s.scalars["string_force_N"].value - s.scalars["carriage_F_N"].value)
+        assert (diff > FORCE_NOTE_TOL) == any("two string forces" in t for t in s.notes)
+        n += diff > FORCE_NOTE_TOL
+    assert n > 50
+    s0 = cm.sample_segment(seg, 0.0)
+    assert abs(s0.scalars["carriage_F_N"].value - s0.scalars["string_force_N"].value) > 4.0  # 219.31 vs 214.24 N
+
+
+def test_limb_tip_pose_carries_the_clamp_assembly(run, native):
+    """Finding 5: the parts on the limb tips have their own pose; it reproduces the cam axle."""
+    _, cm, _, _ = run
+    parts = {p.id: p for p in cm.parts()}
+    off = parts["limb_tip_left"].geometry_ref["axle_offset_local"]
+    off_r = parts["limb_tip_right"].geometry_ref["axle_offset_local"]
+    assert parts["limb_tip_left"].cad_components and parts["cam_left"].cad_components == ["A. Cam-1/LeftCam-1"]
+    n = 0
+    for _seg_, _c, s in native:
+        assert ("limb_tip_left" in s.poses) == ("cam_left" in s.poses) == ("limb_tip_right" in s.poses)
+        if "cam_left" not in s.poses:
+            continue
+        tip = s.shapes["limb_left_upper"].points_B[-1]
+        assert s.poses["limb_tip_left"].origin_B[:2] == tip[:2]
+        assert s.poses["limb_tip_left"].angle_deg == s.scalars["limb_tip_deg"].value
+        for side, o in (("left", off), ("right", off_r)):
+            axle = place_rigid(s.poses[f"limb_tip_{side}"], [o], "XY")[0]
+            assert math.dist(axle, s.poses[f"cam_{side}"].origin_B) < 0.02  # limb_xy is rounded to 0.01 mm
+        n += 1
+    assert n > 1000
+
+
+def test_primary_string_wraps_the_hook_pins_as_draw_force_models_it(run):
+    res, cm, _, _ = run
+    cad = cm.cad
+    r, py = cad.hook_pin_r_mm, cad.hook_pin_y_B
+    s = cm.sample(0.3)
+    assert s.string_holder == "carriage"
+    for side, sg in (("left", 1.0), ("right", -1.0)):
+        pts = s.shapes[f"string_primary_{side}"].points_B
+        sx = s.scalars["string_x_B"].value
+        assert pts[0] == (sx, 0.0, s.scalars["string_z_B"].value) and pts[1][:2] == (sx, sg * py)
+        pc = (sx + r, sg * py)
+        arc = pts[1:-1]
+        assert all(abs(math.dist(p[:2], pc) - r) < 1e-9 for p in arc)
+        b, c = arc[-1], pts[-1]
+        leg = math.dist(b[:2], c[:2])
+        assert abs((b[0] - pc[0]) * (c[0] - b[0]) + (b[1] - pc[1]) * (c[1] - b[1])) / (r * leg) < 1e-3  # tangent
+    assert s.shapes["string_primary_left"].provenance == "simulated"
+    assert s.shapes["string_primary_right"].basis == "mirrored"
+    held_by_nut = cm.sample(0.56)
+    assert held_by_nut.string_holder == "nut" and "not modelled" in held_by_nut.shapes["string_primary_left"].note
+
+
+@pytest.fixture(scope="module")
+def run_cad_baseline():
+    eng = TwinEngine()
+    cad = load_snapshot()
+    res = eng.run(load_preset("cad_baseline"), cad=cad)
+    return res, CycleModel.from_result(res, cad=cad, engine=eng)
+
+
+def test_another_preset_builds_and_round_trips(run_cad_baseline):
+    res, cm = run_cad_baseline
+    tl = cm.timeline(n=121)
+    js = tl.model_dump_json()
+    assert CycleTimeline.model_validate_json(js).model_dump_json() == js
+    assert len(cm.timeline().samples) == sum(s.meta.n_native for s in cm.segs)
+    # This preset's latch_contact tilts the carriage in the latch window; the draw segment does not.
+    tilt = [s for s in tl.seams if s.quantity == "carriage.angle" and s.between == "draw.draw -> latch.close"]
+    entry = res.sims["latch_contact"]["frames"][0]["carriage_tilt_deg"]
+    assert len(tilt) == 1 and tilt[0].after == entry and abs(entry) > 1.0
+
+
+def test_latch_that_does_not_capture_still_builds(run):
+    """latch_contact with no trigger_pull or fire frames (captured false): fallbacks, no finger force."""
+    res, _, _, _ = run
+    sims = copy.deepcopy(res.sims)
+    lc = sims["latch_contact"]
+    lc["frames"] = [f for f in lc["frames"] if f["phase"] in ("approach", "rear_stop", "pull_away")]
+    cm = CycleModel(sims, res.design, load_snapshot())
+    tl = cm.timeline(n=201)
+    js = tl.model_dump_json()
+    assert CycleTimeline.model_validate_json(js).model_dump_json() == js
+    for s in tl.samples:
+        assert not any(f.id == "trigger_finger" for f in s.forces)
+        if s.phase in ("trigger_pull", "release"):
+            assert "trigger_finger_force_N" not in s.scalars

@@ -142,7 +142,7 @@ class Contact(BaseModel):
 
     ``evaluated`` false: the sim does not evaluate this contact at this point (latch_contact
     computes the nut/sear/trigger contact forces in its pull_away and trigger_pull frames only);
-    ``active`` is then false and means nothing. ``evaluated`` true and ``active`` false: the sim
+    ``active`` is then false and ``normal_force_N`` is the sim's placeholder 0.0; neither means anything. ``evaluated`` true and ``active`` false: the sim
     says the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions
     of the force on the body named in ``normal_on``. Friction is listed where the sim exports its
     direction (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and

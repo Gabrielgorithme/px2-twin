@@ -704,7 +704,7 @@ class CycleModel:
                     id=cid, bodies=bodies, active=evaluated and pt is not None, evaluated=evaluated,
                     normal_on=bodies[1],
                     point_B=_v3(pt) if pt is not None else None, normal_B=_v3(nv) if nv is not None else None,
-                    normal_force_N=float(fr.get(fk, 0.0)) if evaluated else None, source=lsrc, **lpv,
+                    normal_force_N=float(fr.get(fk, 0.0)), source=lsrc, **lpv,
                 ))
 
         # String (nock point in XZ) and the draw_force state at that string position
