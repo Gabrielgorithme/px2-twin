@@ -1,6 +1,6 @@
 # TRIG-18 Latch test time back down without touching a test, and the report follow-ups of audit TRIG-01.1 (N1, N2, N3, O4)
 
-Branch `task/TRIG-18`, 5 commits ahead of `origin/main` (`7fdbe3a`), 2026-12-01, PC Winder.
+Branch `task/TRIG-18`, 6 commits on top of `7fdbe3a` (`origin/main` when the session started), 2026-12-01, PC Winder.
 Every number of the twin below is `simulated` (2D latch twin, rigid parts, Coulomb friction, quasi-static).
 Run times are wall-clock readings of this PC (pytest `--durations`), not twin results. Nothing here comes from a
 physical test. Frame B, mm, N, deg.
