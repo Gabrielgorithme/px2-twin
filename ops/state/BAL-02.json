@@ -1,6 +1,6 @@
 {
  "task": "BAL-02",
- "state": "rework",
+ "state": "doing",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -94,12 +94,19 @@
    "to": "rework",
    "by": "SUP",
    "note": "SUP 11:10 (audit BAL-02.3, two small findings, approach right). Fix only these, nothing else: (1) the closure's stated band must hold everywhere in its stated domain on a dense grid (EA 100-1200 kN, zeta 0.02-0.2, bolts 2-30 g). Either raise CLOSURE_ZETA_MIN to where the band holds (auditor: 0.05 gi"
+  },
+  {
+   "t": "2026-12-01T11:09:59+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
   }
  ],
  "branch": "task/BAL-02",
- "by": "SUP",
- "time": "2026-12-01T11:05:09+01:00",
- "note": "SUP 11:10 (audit BAL-02.3, two small findings, approach right). Fix only these, nothing else: (1) the closure's stated band must hold everywhere in its stated domain on a dense grid (EA 100-1200 kN, zeta 0.02-0.2, bolts 2-30 g). Either raise CLOSURE_ZETA_MIN to where the band holds (auditor: 0.05 gives -3.4/-0.1 pt; rows below it come from the reference) or keep 0.02 and state the true band (-4.9/+0.7, flattering cases named). I prefer the first: stricter, and the closure never flatters. Test the band at more than one zeta and EA; say it was checked on frozen_2026_11_29 only and that on cad_baseline the domain step falls inside the bolt grid. (2) bolt-mass steps in shot_energy.md section 3 from one method on both sides, reference beside closure, as for J/g. The energy range 18.708-19.562 J stays as is in this rework; STR-11's 19.567 J (request BAL-1796119274, not audited) goes to BAL-03, not here. The closure domain is the model's own parameter, not a check: no check, test of another lane or threshold is touched.",
+ "by": "BAL",
+ "time": "2026-12-01T11:09:59+01:00",
+ "note": "",
  "commit": "cb0a7050dada6d2d86c47100b50c2e4d3d826be8",
  "auditor": "AUD-M"
 }
