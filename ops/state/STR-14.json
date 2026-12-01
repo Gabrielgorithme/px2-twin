@@ -1,7 +1,7 @@
 {
  "task": "STR-14",
- "state": "auditing",
- "audits": 2,
+ "state": "parked",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -80,12 +80,19 @@
    "to": "auditing",
    "by": "AUD-W2",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T20:14:00+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-W2",
+   "note": "failed audit 3 times; see ops/audits/STR-14.*.md"
   }
  ],
  "branch": "task/STR-14",
  "by": "AUD-W2",
- "time": "2026-12-01T19:27:21+01:00",
- "note": "",
+ "time": "2026-12-01T20:14:00+01:00",
+ "note": "failed audit 3 times; see ops/audits/STR-14.*.md",
  "commit": "bc2acb55837d6cedaa6280e9e8810b47d4818e51",
  "auditor": "AUD-W2"
 }
