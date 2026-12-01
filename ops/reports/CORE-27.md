@@ -27,8 +27,8 @@ The wording follows the CORE-19 entries (`2026-12-01_asbuilt_2.json` / `2026-12-
 4. **Small task; either merge order with CORE-23: PASS.** CORE-23 (3227d91) is already an ancestor of origin/main, so the branch already contains it and there is no order left to choose. CAD-11 merges onto this branch with no conflict. No other open branch (CORE-13, CORE-25) exists on origin yet to conflict with.
 
 ### Full suite
-- `python -m pytest -q -rfE` on task/CORE-27 at 1a1be8a (after merging origin/main c70014f), on Winder, finished 13:07:41 (about 20 min): 370 passed (370 progress dots, no F/E/s), exit 0. Log: `C:\PX2workun\CORE.scratchull27b.log` (outside git).
-- Earlier run at 9aad780 (before the main merge): 365 passed, exit 0. Log: `C:\PX2workun\CORE.scratchull27.log`.
+- `python -m pytest -q -rfE` on task/CORE-27 at 1a1be8a (after merging origin/main c70014f), on Winder, finished 13:07:41 (about 20 min): 370 passed (370 progress dots, no F/E/s), exit 0. Log: `C:\PX2work\run\CORE.scratch\full27b.log` (outside git).
+- Earlier run at 9aad780 (before the main merge): 365 passed, exit 0. Log: `C:\PX2work\run\CORE.scratch\full27.log`.
 - Only the existing warnings appear: fastapi/starlette testclient deprecation and scipy IntegrationWarning in `test_sections_ripped.py`. The repo's `addopts = "-q"` together with `-q` suppresses the final count line, so the count is the number of dots.
 - After the main merge (which touches nothing in `px2_twin/core`, `tests`, `tools` or `data/cad_*`), the merge with CAD-11 was redone as a075f20: `tests/test_drift.py` 127 passed, `tools.drift --quiet` exit 1.
 
