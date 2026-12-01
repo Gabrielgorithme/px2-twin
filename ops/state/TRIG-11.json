@@ -1,7 +1,7 @@
 {
  "task": "TRIG-11",
- "state": "doing",
- "audits": 1,
+ "state": "done",
+ "audits": 2,
  "attempts": 0,
  "history": [
   {
@@ -38,12 +38,40 @@
    "to": "doing",
    "by": "TRIG",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T13:09:33+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:09:42+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:44:04+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M2",
+   "note": "audit #2 pass"
+  },
+  {
+   "t": "2026-12-01T14:43:49+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/TRIG-11",
- "by": "TRIG",
- "time": "2026-12-01T11:28:09+01:00",
- "note": "",
- "commit": "e2531d4f48ebec81a223332124a9629dfa0c4a6e",
- "auditor": "AUD-M"
+ "by": "SUP",
+ "time": "2026-12-01T14:43:49+01:00",
+ "note": "merged into main",
+ "commit": "28470bf9c789404c2f8429076f35cd78cf82699c",
+ "auditor": "AUD-M2"
 }
