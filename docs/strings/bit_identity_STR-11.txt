@@ -1,0 +1,42 @@
+STR-11 bit identity, 2026-12-01, WINDER. Old code: git archive of d08a84c (draw_force 1.1.1). New code: draw_force 1.2.0 (length_kink_y).
+1) python -m px2_twin.sims.string_opt.bit_identity dump (old tree) / dump (new tree) / compare:
+asbuilt_2026_11_30|rectangular|20.0: 27150 leaves, 27150 identical, 0 differ
+asbuilt_2026_11_30|rectangular|preset_w: 27150 leaves, 27150 identical, 0 differ
+asbuilt_2026_11_30|scaled_25mm|20.0: 27150 leaves, 27150 identical, 0 differ
+asbuilt_2026_11_30|scaled_25mm|preset_w: 27150 leaves, 27150 identical, 0 differ
+asbuilt_2026_11_30|stadium|20.0: 27150 leaves, 27150 identical, 0 differ
+asbuilt_2026_11_30|stadium|preset_w: 27150 leaves, 27150 identical, 0 differ
+asbuilt_2026_12_01|rectangular|20.0: 27150 leaves, 27150 identical, 0 differ
+asbuilt_2026_12_01|rectangular|preset_w: 27150 leaves, 27150 identical, 0 differ
+asbuilt_2026_12_01|scaled_25mm|20.0: 27150 leaves, 27150 identical, 0 differ
+asbuilt_2026_12_01|scaled_25mm|preset_w: 27150 leaves, 27150 identical, 0 differ
+asbuilt_2026_12_01|stadium|20.0: 27150 leaves, 27150 identical, 0 differ
+asbuilt_2026_12_01|stadium|preset_w: 27150 leaves, 27150 identical, 0 differ
+cad_baseline|rectangular|20.0: 27600 leaves, 27600 identical, 0 differ
+cad_baseline|rectangular|preset_w: 27600 leaves, 27600 identical, 0 differ
+cad_baseline|scaled_25mm|20.0: 27600 leaves, 27600 identical, 0 differ
+cad_baseline|scaled_25mm|preset_w: 27600 leaves, 27600 identical, 0 differ
+cad_baseline|stadium|20.0: 27600 leaves, 27600 identical, 0 differ
+cad_baseline|stadium|preset_w: 27600 leaves, 27600 identical, 0 differ
+frozen_2026_11_29|rectangular|20.0: 27150 leaves, 27150 identical, 0 differ
+frozen_2026_11_29|rectangular|preset_w: 27150 leaves, 27150 identical, 0 differ
+frozen_2026_11_29|scaled_25mm|20.0: 27150 leaves, 27150 identical, 0 differ
+frozen_2026_11_29|scaled_25mm|preset_w: 27150 leaves, 27150 identical, 0 differ
+frozen_2026_11_29|stadium|20.0: 27150 leaves, 27150 identical, 0 differ
+frozen_2026_11_29|stadium|preset_w: 27150 leaves, 27150 identical, 0 differ
+frozen_cad_nut_z16|rectangular|20.0: 27150 leaves, 27150 identical, 0 differ
+frozen_cad_nut_z16|rectangular|preset_w: 27150 leaves, 27150 identical, 0 differ
+frozen_cad_nut_z16|scaled_25mm|20.0: 27150 leaves, 27150 identical, 0 differ
+frozen_cad_nut_z16|scaled_25mm|preset_w: 27150 leaves, 27150 identical, 0 differ
+frozen_cad_nut_z16|stadium|20.0: 27150 leaves, 27150 identical, 0 differ
+frozen_cad_nut_z16|stadium|preset_w: 27150 leaves, 27150 identical, 0 differ
+trigger_v3_candidate|rectangular|20.0: 27150 leaves, 27150 identical, 0 differ
+trigger_v3_candidate|rectangular|preset_w: 27150 leaves, 27150 identical, 0 differ
+trigger_v3_candidate|scaled_25mm|20.0: 27150 leaves, 27150 identical, 0 differ
+trigger_v3_candidate|scaled_25mm|preset_w: 27150 leaves, 27150 identical, 0 differ
+trigger_v3_candidate|stadium|20.0: 27150 leaves, 27150 identical, 0 differ
+trigger_v3_candidate|stadium|preset_w: 27150 leaves, 27150 identical, 0 differ
+total leaves differing: 0
+cmp of the two dump files: byte-identical
+2) STR-09 holder runs: solve_at_string_x(frozen_2026_11_29, x = -183.126, -185.440, -186.320, kink_y = None / 3.5236 / 10.0 / 8.1), whole output + probes dumped on both trees:
+cmp: byte-identical (1680724 bytes)
