@@ -6,14 +6,32 @@ angle at full draw). This module adds rows beside them:
 - `hand_force_target`   carriage_statics worst hand force against limits.hand_force_target (100 N).
 - `limb_strain_target`  draw_force peak strain against limits.limb_strain_target (1.0 %).
 - `lever_rear_stop_angle`  lever (crank) opening angle with the rear pin at carriage.rear_stop_x_B,
-  against lever.max_cad_angle_deg (135 deg). The 135 deg is where the lever plates start to clash
-  with HandleLeft/HandleRight in the CAD (CAD_CHANGES_2026-11-29 sec. 6: clash starts at
-  alpha ~134.5 deg, 39 mm3 per handle at the rear stop, alpha 139.7 deg). The rear stop is the
-  pose of largest opening (the rear pin is nearest the lever pivot there), so the limit applies
-  there; carriage_statics checks it at full draw only.
+  against lever.max_cad_angle_deg (135 deg, not edited). The rear stop is the pose of largest
+  opening (the rear pin is nearest the lever pivot there), so the limit applies there;
+  carriage_statics checks it at full draw only.
 
 A target row is WARN above the target, PASS at or below. It never FAILs: the fail limits keep their
-own rows. The rear-stop row is a physical interference and FAILs above the limit.
+own rows.
+
+The rear-stop row: PASS up to 135, WARN above 135 up to and including limits.lever_rear_stop_cap
+(140 deg), FAIL above the cap (SUP decision 2026-12-01 05:45, after audit CORE-02.1 finding 2).
+What the source says about the 135 deg, in full:
+
+- HANDOFF.md (Handoff_2026-11-29) line 281: "Lever angle: Gabriel measures 112 deg usable, 135 deg
+  max in CAD. The lever has priority; the handles adapt."
+- CAD_CHANGES_2026-11-29.md sec. 6: at the rear stop (alpha 139.7 deg) "Open: HandleLeft and
+  HandleRight 39 mm3 each", near the Line133/Line134 corner of HandleStock Sketch2; "It starts at
+  alpha ~134.5 deg (Gabriel's '135 deg max')"; "This needs Gabriel's decision on the handle corner."
+- Same file, sec. 1: with R 85 / L 126.75 the lever reached 148 deg at the rear stop; "From about
+  141.5 deg it hits the HandleSwivel pivot bolt (M4x30-6 at x -304.7, z -36.9), and at 148 deg it
+  cuts 2.1 cm3 into HandleLeft/Right. Gabriel chose to cap the crank at 140 deg."
+- Same file, sec. 10, last line: "HandleStock 'corner clash': closed, no action. HandleStock is a
+  master part for the handles, not a final part."
+
+So between 135 and 140 the lever plates cut the handles as modelled (39 mm3 each at 139.7, a CAD
+analysis of 2026-11-29, not re-measured), on a linkage Gabriel chose, with the handles the part
+that adapts: WARN, the same treatment the existing full-draw row gives the same limit, with the
+open interference named in the note. Whether it is still in today's CAD is CAD-04's to find.
 """
 
 from __future__ import annotations
@@ -87,6 +105,13 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
         lv = design.lever
         x_stop = design.carriage.rear_stop_x_B
         a = lever_angle_deg(design, x_stop)
+        cap, bolt = lim.lever_rear_stop_cap, lim.lever_pivot_bolt_onset
+        if a > cap.value:
+            status = "FAIL"
+        elif a > lv.max_cad_angle_deg:
+            status = "WARN"
+        else:
+            status = "PASS"
         rows.append(
             CheckResult(
                 id="lever_rear_stop_angle",
@@ -96,13 +121,23 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
                 limit=lv.max_cad_angle_deg,
                 unit="deg",
                 margin=round(lv.max_cad_angle_deg - a, 2),
-                status="FAIL" if a > lv.max_cad_angle_deg else "PASS",
+                status=status,
                 validation_level="simulated",
                 fix_id="#38/#41",
                 note=(
                     f"Rear pin at carriage.rear_stop_x_B {x_stop} (largest opening of the cycle). "
-                    "Limit = Gabriel's 135 deg max: lever plates clash with HandleLeft/HandleRight from "
-                    "alpha ~134.5 deg (CAD_CHANGES_2026-11-29 sec. 6; HANDOFF: lever has priority, handles adapt). "
+                    f"PASS up to lever.max_cad_angle_deg {lv.max_cad_angle_deg}; WARN above it up to and including "
+                    f"the crank cap {cap.value} ({cap.provenance}; CAD_CHANGES_2026-11-29 sec. 1: Gabriel capped "
+                    f"the crank at 140 deg); FAIL above the cap. Margin to the cap {round(cap.value - a, 2)} deg; "
+                    f"margin to the HandleSwivel pivot bolt at about {bolt.value} deg ({bolt.provenance}, sec. 1) "
+                    f"{round(bolt.value - a, 2)} deg. "
+                    "Source of the 135: HANDOFF line 281, '112 deg usable, 135 deg max in CAD. The lever has "
+                    "priority; the handles adapt.' "
+                    "OPEN INTERFERENCE above 135: the lever plates cut HandleLeft and HandleRight from alpha "
+                    "~134.5 deg, 39 mm3 each at 139.7 deg, marked open for Gabriel's decision on the handle "
+                    "corner (CAD_CHANGES sec. 6, CAD analysis of 2026-11-29, not re-measured; CAD-04 checks "
+                    "today's CAD). Sec. 10 of the same file: HandleStock 'corner clash' closed, no action, "
+                    "HandleStock is a master part for the handles, not a final part. "
                     f"Full-draw angle {round(float(cs.full_draw_lever_deg), 2)} deg is checked by lever_full_draw_angle."
                 ),
             )

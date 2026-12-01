@@ -200,6 +200,8 @@ class DesignTarget(BaseModel):
     """A named design target: the value a design aims for, beside (never instead of) a fail limit.
 
     Exceeding a target gives a WARN row (px2_twin/core/targets.py); the fail limit keeps its own row.
+    The same type carries the other named values of LimitsSpec that need a source and a provenance
+    (lever_rear_stop_cap, lever_pivot_bolt_onset); their `note` says how the row uses them.
     To replace a target (e.g. a fatigue-derived strain), change `value`, `source` and `provenance`
     here, in one place, or override `limits.<name>.value` in a new preset.
     """
@@ -235,6 +237,31 @@ def _limb_strain_target() -> DesignTarget:
     )
 
 
+def _lever_rear_stop_cap() -> DesignTarget:
+    return DesignTarget(
+        value=140.0,
+        unit="deg",
+        provenance="assumed",
+        source="CAD_CHANGES_2026-11-29.md sec. 1: 'Gabriel chose to cap the crank at 140 deg' (a document, "
+        "his choice as recorded on 2026-11-29; R 86.4 / L 125.4 were solved for alpha 140 at the rear stop)",
+        note="FAIL bound of the row lever_rear_stop_angle, next to lever.max_cad_angle_deg 135 (unchanged), "
+        "not instead of it: WARN above 135 up to and including this cap, FAIL above it "
+        "(SUP decision 2026-12-01 05:45). Whether 140 replaces 135 is an open question for Gabriel.",
+    )
+
+
+def _lever_pivot_bolt_onset() -> DesignTarget:
+    return DesignTarget(
+        value=141.5,
+        unit="deg",
+        provenance="assumed",
+        source="CAD_CHANGES_2026-11-29.md sec. 1: 'From about 141.5 deg it hits the HandleSwivel pivot bolt "
+        "(M4x30-6 at x -304.7, z -36.9)' (a document; 'about', not a CAD read)",
+        note="Not a status bound. The row lever_rear_stop_angle prints the margin to it. CAD-04 measures the "
+        "clearance in today's CAD.",
+    )
+
+
 class LimitsSpec(BaseModel):
     w300_static_limit_MPa: float = 60.0
     flank_pressure_target_MPa: float = 30.0
@@ -247,6 +274,9 @@ class LimitsSpec(BaseModel):
     # Design targets (CORE-02): beside the fail limits above, which are unchanged.
     hand_force_target: DesignTarget = Field(default_factory=_hand_force_target)
     limb_strain_target: DesignTarget = Field(default_factory=_limb_strain_target)
+    # Lever opening at the rear stop (CORE-02 rework): named values beside lever.max_cad_angle_deg 135.
+    lever_rear_stop_cap: DesignTarget = Field(default_factory=_lever_rear_stop_cap)
+    lever_pivot_bolt_onset: DesignTarget = Field(default_factory=_lever_pivot_bolt_onset)
 
 
 class SolverSpec(BaseModel):

@@ -10,7 +10,7 @@ import pytest
 
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import TwinEngine, apply_overrides, load_preset
-from px2_twin.core.schema import LimitsSpec
+from px2_twin.core.schema import LeverSpec, LimitsSpec
 from px2_twin.core.targets import lever_angle_deg
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,14 +83,58 @@ def test_target_replaced_in_one_place_changes_the_row(runs):
     assert _row(r, "draw_strain").limit == 1.5  # the fail limit does not move with the target
 
 
-def test_rear_stop_angle_matches_cad_and_fails(runs):
+def test_rear_stop_angle_matches_cad_and_status_bands(runs):
     _, _, out = runs
     row = _row(out["asbuilt_2026_11_30"], "lever_rear_stop_angle")
     # CAD alpha at the rear stop: 139.69 deg (CAD_CHANGES_2026-11-29 sec. 6, drift row derived:alpha_rear_stop)
     assert math.isclose(row.value, 139.69, abs_tol=0.01)
-    assert row.limit == 135.0 and row.status == "FAIL"
-    assert _row(out["frozen_2026_11_29"], "lever_rear_stop_angle").status == "FAIL"   # 148.07
+    # The limit stays lever.max_cad_angle_deg 135; above it and up to the 140 cap the row is WARN.
+    assert row.limit == 135.0 and math.isclose(row.margin, 135.0 - row.value, abs_tol=1e-9)
+    assert row.status == "WARN"
+    # The open handle interference and both extra margins are in the note.
+    for text in ("39 mm3", "HandleLeft", "OPEN INTERFERENCE", "sec. 6", "Sec. 10", "sec. 1", "line 281",
+                 "Margin to the cap 0.31", "141.5 deg (assumed, sec. 1) 1.81"):
+        assert text in row.note, text
+    fr = _row(out["frozen_2026_11_29"], "lever_rear_stop_angle")
+    assert math.isclose(fr.value, 148.07, abs_tol=0.01) and fr.status == "FAIL"     # above the 140 cap
     assert _row(out["cad_baseline"], "lever_rear_stop_angle").status == "PASS"        # 119.64
+
+
+def test_rear_stop_cap_is_a_named_value_beside_135():
+    lim = LimitsSpec()
+    cap, bolt = lim.lever_rear_stop_cap, lim.lever_pivot_bolt_onset
+    assert cap.value == 140.0 and cap.unit == "deg" and cap.provenance == "assumed"
+    assert "CAD_CHANGES_2026-11-29" in cap.source and "sec. 1" in cap.source
+    assert bolt.value == 141.5 and bolt.provenance == "assumed" and "sec. 1" in bolt.source
+    assert LeverSpec().max_cad_angle_deg == 135.0  # not edited
+
+
+@pytest.mark.parametrize("x_offset, expected", [(0.0, "WARN"), (-0.2, "FAIL"), (+3.0, "PASS")])
+def test_rear_stop_status_bands_by_moving_the_stop(runs, x_offset, expected):
+    """As-built linkage: 139.69 deg at the stop (WARN); 0.2 mm further back passes 140 (FAIL);
+    3 mm forward is under 135 (PASS). Angles from lever_angle_deg, bounds from the schema."""
+    eng, cad, _ = runs
+    d0 = load_preset("asbuilt_2026_11_30")
+    x = d0.carriage.rear_stop_x_B + x_offset
+    d = apply_overrides(d0, {"carriage.rear_stop_x_B": x})
+    a = lever_angle_deg(d, x)
+    want = "FAIL" if a > 140.0 else "WARN" if a > 135.0 else "PASS"
+    assert want == expected, (a, want)
+    row = _row(eng.run(d, cad=cad, targets=["carriage_statics"]), "lever_rear_stop_angle")
+    assert row.status == expected and math.isclose(row.value, a, abs_tol=0.005)
+
+
+def test_rear_stop_boundaries_are_inclusive_on_the_safe_side(runs):
+    """Exactly 135 is PASS, exactly at the cap is WARN (up to and including), just above is FAIL."""
+    eng, cad, _ = runs
+    d0 = load_preset("asbuilt_2026_11_30")
+    a = lever_angle_deg(d0, d0.carriage.rear_stop_x_B)
+    for over, expected in (({"limits.lever_rear_stop_cap.value": a}, "WARN"),
+                           ({"limits.lever_rear_stop_cap.value": a - 1e-6}, "FAIL"),
+                           ({"lever.max_cad_angle_deg": a}, "PASS")):
+        row = _row(eng.run(apply_overrides(d0, over), cad=cad, targets=["carriage_statics"]),
+                   "lever_rear_stop_angle")
+        assert row.status == expected, (over, row.status)
 
 
 def test_rear_stop_kinematics_same_as_carriage_statics(runs):
