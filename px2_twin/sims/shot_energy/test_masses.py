@@ -14,6 +14,8 @@ from px2_twin.core.engine import load_preset
 from px2_twin.sims.shot_energy.masses import (
     GRAIN_G,
     MASS_DATA_FILE,
+    cad_grip_variant,
+    grip_case,
     load_mass_model,
     local_quadratic_derivative,
     span_ke_coeff,
@@ -46,7 +48,7 @@ def test_handoff_values_are_assumed_without_cad_export():
 def test_required_groups_present():
     mm = _mm()
     for key in (
-        "limb_free_mass_per_side", "limb_clamped_mass_per_side", "cam_mass", "cam_I_axle",
+        "limb_free_mass_per_side", "limb_tip_rigid_mass_per_side", "cam_mass", "cam_I_axle",
         "tip_rest_mass", "string_primary_linear_density", "string_secondary_linear_density", "bolt_mass",
     ):
         assert key in mm.items
@@ -68,6 +70,85 @@ def test_measured_override_changes_label_and_value():
     assert math.isclose(mm.v("limb_free_mass_per_side"), 2 * 182.0 * mm.v("limb_area") * 2.0e-3)
     # derived value keeps the weakest label: the section area is still assumed
     assert mm.items["limb_free_mass_per_side"].provenance == "assumed"
+
+
+def test_override_must_state_provenance_and_source():
+    """Audit BAL-01 #1 finding 2: nothing becomes 'measured' (or anything else) by default."""
+    with pytest.raises(ValueError, match="provenance"):
+        _mm(overrides={"cam_mass": {"value": 22.0}})
+    with pytest.raises(ValueError, match="provenance"):
+        _mm(overrides={"cam_mass": {"value": 22.0, "provenance": "validated", "source": "bench"}})
+    with pytest.raises(ValueError, match="source"):
+        _mm(overrides={"cam_mass": {"value": 22.0, "provenance": "measured"}})
+    with pytest.raises(ValueError, match="source"):
+        _mm(overrides={"cam_mass": {"value": 22.0, "provenance": "measured", "source": "  "}})
+    with pytest.raises(ValueError, match="unknown"):
+        _mm(overrides={"cam_mas": {"value": 22.0, "provenance": "assumed", "source": "typo"}})
+    with pytest.raises(ValueError, match="bolt_mass_candidates_gr"):
+        _mm(overrides={"bolt_mass_candidates_g": {"value": [20.0], "provenance": "assumed", "source": "what-if"}})
+    mm = _mm(overrides={"cam_mass": {"value": 22.0, "provenance": "assumed", "source": "what-if"}})
+    assert mm.items["cam_mass"].provenance == "assumed" and mm.items["cam_mass"].source == "what-if"
+
+
+def test_override_of_derived_item_takes_effect(draw_out):
+    """Audit BAL-01 #1 finding 2: a measured cam inertia must reach the model, not be recomputed away."""
+    meas = {"provenance": "measured", "source": "bifilar pendulum (test value)"}
+    mm = _mm(overrides={"cam_I_axle": {"value": 9999.0, **meas}})
+    assert mm.v("cam_I_axle") == 9999.0
+    assert mm.items["cam_I_axle"].provenance == "measured"
+    # the radius of gyration follows, and keeps the weakest label (cam_mass is still assumed)
+    assert math.isclose(mm.v("cam_radius_of_gyration") ** 2 * mm.v("cam_mass"), 9999.0)
+    assert mm.items["cam_radius_of_gyration"].provenance == "assumed"
+    # it changes the virtual mass by exactly the inertia difference times the cam rate squared
+    post = DESIGN.limbs_strings.secondary_post_B
+    base = _mm()
+    vm0 = virtual_mass(draw_out, base, post, CAD.limb.free_length_mm, CAD.hook_pin_y_B)
+    vm1 = virtual_mass(draw_out, mm, post, CAD.limb.free_length_mm, CAD.hook_pin_y_B)
+    d_i = 9999.0 - base.v("cam_I_axle")
+    phi = np.radians([p.phi_deg for p in draw_out.points])
+    w = local_quadratic_derivative(np.array(vm0.draw_mm), phi, half=vm0.deriv_half_window)[-1]
+    assert math.isclose(vm1.terms_g["cam"][-1] - vm0.terms_g["cam"][-1], 2 * d_i * w * w, rel_tol=1e-6)
+    # a pair that disagrees is refused; a pair that agrees is accepted
+    with pytest.raises(ValueError, match="disagree"):
+        _mm(overrides={"cam_I_axle": {"value": 9999.0, **meas}, "cam_radius_of_gyration": {"value": 10.0, **meas}})
+    k = math.sqrt(9999.0 / base.v("cam_mass"))
+    ok = _mm(overrides={"cam_I_axle": {"value": 9999.0, **meas}, "cam_radius_of_gyration": {"value": k, **meas}})
+    assert ok.items["cam_radius_of_gyration"].provenance == "measured"
+    # an inertia below m |c|^2 is impossible
+    with pytest.raises(ValueError, match="negative"):
+        _mm(overrides={"cam_I_axle": {"value": 100.0, **meas}})
+
+    # tip rest mass: the total follows
+    mm = _mm(overrides={"tip_rest_mass": {"value": 40.0, **meas}})
+    assert mm.v("tip_rest_mass") == 40.0 and mm.items["tip_rest_mass"].provenance == "measured"
+    assert math.isclose(mm.v("tip_assembly_total"), 40.0 + mm.v("cam_mass"))
+    assert mm.items["tip_assembly_total"].provenance == "assumed"
+    with pytest.raises(ValueError, match="disagree"):
+        _mm(overrides={"tip_rest_mass": {"value": 40.0, **meas}, "tip_assembly_total": {"value": 70.0, **meas}})
+
+    # limb section and limb masses
+    mm = _mm(overrides={"limb_area": {"value": 100.0, **meas}})
+    assert mm.v("limb_area") == 100.0
+    assert math.isclose(mm.v("limb_free_mass_per_side"), 2 * 182.0 * 100.0 * 1.90e-3)
+    assert math.isclose(mm.v("limb_tip_rigid_mass_per_side"), 2 * 50.0 * 100.0 * 1.90e-3)
+    assert mm.items["limb_free_mass_per_side"].provenance == "assumed"  # density still assumed
+    mm = _mm(
+        overrides={
+            "limb_free_mass_per_side": {"value": 70.0, **meas},
+            "limb_tip_rigid_mass_per_side": {"value": 19.0, **meas},
+        }
+    )
+    assert mm.v("limb_free_mass_per_side") == 70.0 and mm.items["limb_free_mass_per_side"].provenance == "measured"
+    vm2 = virtual_mass(draw_out, mm, post, CAD.limb.free_length_mm, CAD.hook_pin_y_B)
+    r_free = vm2.terms_g["limb_free"][-1] / vm0.terms_g["limb_free"][-1]
+    r_rigid = vm2.terms_g["limb_tip_rigid"][-1] / vm0.terms_g["limb_tip_rigid"][-1]
+    assert math.isclose(r_free, 70.0 / base.v("limb_free_mass_per_side"), rel_tol=1e-9)
+    assert math.isclose(r_rigid, 19.0 / base.v("limb_tip_rigid_mass_per_side"), rel_tol=1e-9)
+
+
+def test_derivative_window_is_in_mm_of_draw(draw_out):
+    vm = virtual_mass(draw_out, _mm(), DESIGN.limbs_strings.secondary_post_B, CAD.limb.free_length_mm, CAD.hook_pin_y_B)
+    assert vm.deriv_half_window == round(2.0 / DESIGN.solver.draw_step_mm) == 4
 
 
 def test_cad_export_replaces_handoff_values(tmp_path):
@@ -222,3 +303,35 @@ def test_virtual_mass_with_cad01(draw_out):
     vm = virtual_mass(draw_out, mm, DESIGN.limbs_strings.secondary_post_B, CAD.limb.free_length_mm, CAD.hook_pin_y_B)
     # nominal recorded in docs/ballistics/masses.md
     assert math.isclose(vm.bow_total_g[-1], 160.57, abs_tol=0.5)
+
+
+@needs_cad01
+def test_cad01_tip_clamp_grip():
+    """Audit BAL-01 #1 finding 1: the CAD limb runs 50 mm past the free-length end of draw_force and the
+    clamp parts cover 30 to 50 mm of it."""
+    mm = load_mass_model(DESIGN, CAD, cad_export=CAD01)
+    assert math.isclose(mm.v("limb_tip_rigid_length"), 50.0, abs_tol=0.01)
+    grip = mm.v("cad_tip_clamp_grip")
+    assert math.isclose(grip["start_mm"], 30.0, abs_tol=0.01)
+    assert math.isclose(grip["end_mm"], 50.0, abs_tol=0.01)
+    assert math.isclose(grip["limb_end_mm"], 50.0, abs_tol=0.01)
+    # snapshot with the limb free up to the grip: the rigid length read back from the meshes follows
+    cad2, rigid = cad_grip_variant(CAD, mm)
+    assert math.isclose(cad2.limb.free_length_mm, 212.0, abs_tol=0.01) and math.isclose(rigid, 20.0, abs_tol=0.01)
+    mm2 = load_mass_model(DESIGN, cad2, cad_export=CAD01)
+    assert math.isclose(mm2.v("limb_tip_rigid_length"), 20.0, abs_tol=0.01)
+    assert math.isclose(mm2.v("cad_tip_clamp_grip")["start_mm"], 0.0, abs_tol=0.01)
+    # same physical limb: free + rigid mass unchanged
+    tot = lambda m: m.v("limb_free_mass_per_side") + m.v("limb_tip_rigid_mass_per_side")  # noqa: E731
+    assert math.isclose(tot(mm), tot(mm2), rel_tol=1e-4)
+    # the tip rest sits at the same place in B: its CoM moves by the 30 mm shift in the tip frame
+    assert math.isclose(mm.v("tip_rest_com_local")[0] - mm2.v("tip_rest_com_local")[0], 30.0, abs_tol=0.01)
+
+
+@needs_cad01
+def test_grip_case_virtual_mass():
+    """Moving the grip to where the CAD has it (draw_force rerun) barely changes the bow virtual mass.
+    Value recorded in docs/ballistics/masses.md section 4."""
+    gc = grip_case(DESIGN, CAD, (100.0, 145.6), cad_export=CAD01)
+    assert math.isclose(gc["values"][-1], 160.40, abs_tol=0.5)
+    assert math.isclose(gc["rigid_length_from_cad_mm"], gc["rigid_length_mm"], abs_tol=0.01)

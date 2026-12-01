@@ -9,7 +9,9 @@ Two layers:
    When a CAD-01 export exists under ``data/cad_exports/<id>/mass_properties.json``
    the CAD values replace the handoff ones (data change only, no code change). They stay
    ``assumed``: CAD volume x database density, as the export itself labels them.
-   ``overrides`` lets a measurement replace any input (provenance ``measured``).
+   ``overrides`` replaces any item, input or derived. Each override must state its own
+   provenance and source; one without them is refused, so nothing becomes ``measured``
+   by default.
 
 2. ``virtual_mass``: the quasi-static kinematics of ``draw_force`` turn those
    masses into masses referred to the nock. For a draw rate v = d(draw)/dt,
@@ -17,7 +19,8 @@ Two layers:
    with m_eq = m_bolt + sum of the bow terms below (both sides):
 
    - limb_free: the 2 x 2 free limb lengths, distributed, from the elastica shapes;
-   - limb_clamped: the limb length inside the tip clamp, rigid with the tip;
+   - limb_tip_rigid: the straight limb past the free-length end of draw_force, carried
+     rigid with the tip (draw_force's convention; the CAD clamp grips only its last part);
    - tip_rest: the A. Cam subassembly minus the cam, rigid with the tip;
    - cam: translation of its CoM plus rotation (absolute cam angle phi);
    - string_primary, string_secondary: free spans (material fixed at the nock /
@@ -165,12 +168,29 @@ def _pose_xy(transforms: dict, name: str, cfg: str = "Load") -> tuple[np.ndarray
     return t[:2], math.degrees(math.atan2(r[0, 1], r[0, 0])), r[2]
 
 
+def _mesh_xy_load(export_dir: Path, transforms: dict, name: str) -> np.ndarray | None:
+    """Vertices (B, xy) of a component's binary STL mesh placed in the CAD Load pose."""
+    import struct
+
+    c = transforms.get("components", {}).get(name)
+    if not c or not c.get("mesh") or not c.get("Load") or not (export_dir / c["mesh"]).exists():
+        return None
+    b = (export_dir / c["mesh"]).read_bytes()
+    k = struct.unpack("<I", b[80:84])[0]
+    tri = np.frombuffer(b[84 : 84 + k * 50], dtype=np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]))
+    v = tri["v"].reshape(-1, 3).astype(float)
+    p = v @ np.asarray(c["Load"]["R_rowvec"], float).reshape(3, 3) + np.asarray(c["Load"]["T_mm"], float)
+    return p[:, :2]
+
+
 # CAD component names of the +Y side (groups.json of CAD-01). The -Y side is its mirror image.
 CAD_CAM = "A. Cam-1/LeftCam-1"
 CAD_TIP_SUBASSEMBLY = "A. Cam-1"
 # x axis of this part runs along the clamped limb, pointing to the limb root (checked against
 # the Load limb mesh in docs/ballistics/masses.md section 6)
 CAD_TIP_REF_PART = "A. Cam-1/LimbClamp-1"
+# parts that grip the limb at the tip (the screws pass beside the limb, in z)
+CAD_TIP_GRIP_PREFIXES = ("A. Cam-1/LimbClamp-", "A. Cam-1/ExtLimbClamp-", "A. Cam-1/LimbClampSpacer-")
 
 
 def _apply_cad(items: dict[str, Quantity], export_dir: Path, cad: CadSnapshot, tip_load_deg: float) -> None:
@@ -257,6 +277,7 @@ def _apply_cad(items: dict[str, Quantity], export_dir: Path, cad: CadSnapshot, t
         items["tip_rest_radius_of_gyration"] = Quantity(
             value=math.sqrt(rest["Izz_com"] / rest["mass_g"]), unit="mm", provenance="assumed", source=src
         )
+        _apply_cad_tip_limb(items, export_dir, transforms, groups, cad, tip_pt, r[:, 0], r[:, 1], tag)
 
     # CAD cross-checks of inputs that stay hand-set (limb section, string mass): reported, not swapped in
     limbs = _part_rows(comps, groups["limbs_Load"]["members"]) if groups and "limbs_Load" in groups else {}
@@ -298,6 +319,67 @@ def _apply_cad(items: dict[str, Quantity], export_dir: Path, cad: CadSnapshot, t
         )
 
 
+def _apply_cad_tip_limb(
+    items: dict[str, Quantity], export_dir: Path, transforms: dict, groups: dict | None, cad: CadSnapshot,
+    tip_pt: np.ndarray, t_hat: np.ndarray, n_hat: np.ndarray, tag: str,
+) -> None:
+    """Where the CAD limb ends and where the clamp grips it, measured along the limb from the
+    free-length end of draw_force (tip_pt = axle - axle_offset_local in the tip frame).
+
+    ``limb_tip_rigid_length`` becomes the CAD limb end (so it follows the snapshot's free length);
+    ``cad_tip_clamp_grip`` records the span the clamp parts really cover.
+    """
+    half_t = 0.5 * cad.limb.base_thickness_mm
+    ends = []
+    for name in (groups or {}).get("limbs_Load", {}).get("members", []):
+        xy = _mesh_xy_load(export_dir, transforms, name)
+        if xy is None:
+            continue
+        s, q = (xy - tip_pt) @ t_hat, (xy - tip_pt) @ n_hat
+        on_line = (np.abs(q) <= half_t + 0.5) & (s > -1.0)  # the limbs of this side, at the tip
+        if on_line.any():
+            ends.append(float(s[on_line].max()))
+    if not ends:
+        return
+    limb_end = round(float(np.mean(ends)), 3)
+    lo, hi = [], []
+    for name in sorted(transforms.get("components", {})):
+        if name.startswith(CAD_TIP_GRIP_PREFIXES):
+            xy = _mesh_xy_load(export_dir, transforms, name)
+            if xy is not None:
+                s = (xy - tip_pt) @ t_hat
+                lo.append(float(s.min()))
+                hi.append(float(s.max()))
+    lfree = cad.limb.free_length_mm
+    src = (
+        f"{tag}: end of the Load limb meshes ({len(ends)} limbs) along the tip tangent, measured from the "
+        f"free-length end of draw_force ({lfree} mm free, axle offset {tuple(cad.limb.axle_offset_local)}, snapshot). "
+        "draw_force carries this length rigid with the tip; this is its convention, not the clamp grip "
+        "(see cad_tip_clamp_grip)."
+    )
+    items["limb_tip_rigid_length"] = Quantity(value=limb_end, unit="mm", provenance="assumed", source=src)
+    if lo:
+        g0, g1 = round(min(lo), 3), round(max(hi), 3)
+        items["cad_tip_clamp_grip"] = Quantity(
+            value={
+                "start_mm": g0,
+                "end_mm": g1,
+                "grip_mm": round(g1 - g0, 3),
+                "limb_end_mm": limb_end,
+                "limb_not_gripped_mm": round(max(g0, 0.0), 3),
+            },
+            unit="mm along the limb from the free-length end of draw_force",
+            provenance="assumed",
+            source=f"{tag}: extent of the LimbClamp, ExtLimbClamp and LimbClampSpacer meshes ({len(lo)} parts) "
+            "in the Load pose. Cross-check, not used by the mass model.",
+        )
+
+
+# items computed from the others; an override of one of them takes effect (see load_mass_model)
+DERIVED_ITEMS = ("limb_area", "limb_free_mass_per_side", "limb_tip_rigid_mass_per_side", "tip_rest_mass", "cam_I_axle")
+PROVENANCES = ("assumed", "simulated", "measured")
+
+
 def load_mass_model(
     design: DesignSpec,
     cad: CadSnapshot,
@@ -310,7 +392,14 @@ def load_mass_model(
 
     cad_export: "auto" = newest ``data/cad_exports/<id>`` with ``mass_properties.json``;
     a path = that export; None = handoff values only.
-    overrides: {item: {"value": .., "provenance": "measured", "source": ".."}} applied last.
+    overrides: {item: {"value": .., "provenance": "assumed" | "simulated" | "measured", "source": ".."}}.
+    Provenance and source are mandatory (ValueError without them): a what-if value must say it is
+    one. An unknown item is refused. An override of an input is applied before the derived items
+    are computed. An override of a derived item (DERIVED_ITEMS) takes effect as given:
+    ``cam_I_axle`` also resets ``cam_radius_of_gyration`` to sqrt(I / cam_mass), and
+    ``tip_rest_mass`` resets ``tip_assembly_total`` to cam + rest; overriding both members of
+    such a pair with values that disagree is refused. ``bolt_mass_candidates_g`` is a unit
+    conversion and cannot be overridden (override ``bolt_mass_candidates_gr``).
     tip_load_deg: limb tip angle of the CAD Load pose. Fallback only, for an export without
     ``transforms.json``; otherwise the angle is read from the LimbClamp-1 pose (CAD-01: -25.0 deg).
     The default is the draw_force full-draw angle of the frozen preset, which is NOT the CAD
@@ -333,53 +422,112 @@ def load_mass_model(
     if export_dir is not None:
         _apply_cad(items, export_dir, cad, tip_load_deg)
 
-    for k, d in (overrides or {}).items():
-        base = items.get(k)
-        items[k] = Quantity(
-            value=d["value"],
-            unit=d.get("unit", base.unit if base else ""),
-            provenance=d.get("provenance", "measured"),
-            source=d.get("source", "override"),
-        )
+    ov: dict[str, dict] = dict(overrides or {})
+    for k, d in ov.items():
+        if k == "bolt_mass_candidates_g":
+            raise ValueError("override bolt_mass_candidates_gr; bolt_mass_candidates_g is its unit conversion")
+        if k not in items and k not in DERIVED_ITEMS:
+            raise ValueError(f"override of unknown item {k!r}")
+        if not isinstance(d, dict) or "value" not in d:
+            raise ValueError(f"override of {k!r} needs a 'value'")
+        if d.get("provenance") not in PROVENANCES:
+            raise ValueError(
+                f"override of {k!r} must state its provenance, one of {PROVENANCES}; got {d.get('provenance')!r}"
+            )
+        if not str(d.get("source") or "").strip():
+            raise ValueError(f"override of {k!r} must state its source")
 
-    # ---- derived per-side quantities (provenance = weakest input)
-    ls = design.limbs_strings
-    n = ls.limbs_per_cam
-    area = _limb_area_mm2(design, float(items["limb_area_25mm_stadium"].value))
-    rho = float(items["limb_density"].value) * 1e-3  # g/mm^3
-    lam = rho * area  # g/mm per limb
-    lfree = cad.limb.free_length_mm
-    lclamp = float(items["limb_in_clamp_length"].value)
+    def overridden(k: str, unit: str) -> Quantity:
+        d = ov[k]
+        return Quantity(value=d["value"], unit=d.get("unit", unit), provenance=d["provenance"], source=d["source"])
+
+    for k in ov:
+        if k not in DERIVED_ITEMS:
+            items[k] = overridden(k, items[k].unit)
 
     def worst(*keys: str) -> Provenance:
         order = {"assumed": 0, "simulated": 1, "measured": 2}
         return min((items[k].provenance for k in keys), key=lambda p: order[p])
 
-    items["limb_area"] = Quantity(
-        value=area, unit="mm^2", provenance=worst("limb_area_25mm_stadium"),
-        source=f"{ls.limb_width_mm} x {ls.limb_thickness_mm} mm, section_mode {ls.section_mode} (DesignSpec)",
+    def derive(k: str, value: float, unit: str, inputs: tuple[str, ...], source: str) -> float:
+        """Set a derived item, or the override given for it. Returns the value in force."""
+        if k in ov:
+            items[k] = overridden(k, unit)
+        else:
+            items[k] = Quantity(value=value, unit=unit, provenance=worst(*inputs), source=source)
+        return float(items[k].value)
+
+    def agree(x: float, y: float) -> bool:
+        return math.isclose(x, y, rel_tol=1e-6, abs_tol=1e-9)
+
+    # ---- derived per-side quantities (provenance = weakest input)
+    ls = design.limbs_strings
+    n = ls.limbs_per_cam
+    area = derive(
+        "limb_area", _limb_area_mm2(design, float(items["limb_area_25mm_stadium"].value)), "mm^2",
+        ("limb_area_25mm_stadium",),
+        f"{ls.limb_width_mm} x {ls.limb_thickness_mm} mm, section_mode {ls.section_mode} (DesignSpec)",
     )
-    items["limb_free_mass_per_side"] = Quantity(
-        value=n * lam * lfree, unit="g", provenance=worst("limb_density", "limb_area_25mm_stadium"),
-        source=f"{n} limbs x {lfree} mm free length (CAD snapshot) x {area:.1f} mm^2 x density",
+    rho = float(items["limb_density"].value) * 1e-3  # g/mm^3
+    lam = rho * area  # g/mm per limb
+    lfree = cad.limb.free_length_mm
+    lrigid = float(items["limb_tip_rigid_length"].value)
+    derive(
+        "limb_free_mass_per_side", n * lam * lfree, "g", ("limb_density", "limb_area"),
+        f"{n} limbs x {lfree} mm free length (CAD snapshot) x {area:.1f} mm^2 x density",
     )
-    items["limb_clamped_mass_per_side"] = Quantity(
-        value=n * lam * lclamp, unit="g", provenance=worst("limb_density", "limb_in_clamp_length"),
-        source=f"{n} limbs x {lclamp} mm inside the tip clamp x {area:.1f} mm^2 x density",
+    derive(
+        "limb_tip_rigid_mass_per_side", n * lam * lrigid, "g", ("limb_density", "limb_area", "limb_tip_rigid_length"),
+        f"{n} limbs x {lrigid} mm straight past the free-length end x {area:.1f} mm^2 x density",
     )
-    m_tip = float(items["tip_assembly_total"].value)
+
     m_cam = float(items["cam_mass"].value)
+    if "tip_rest_mass" in ov:
+        m_rest = float(ov["tip_rest_mass"]["value"])
+        if "tip_assembly_total" in ov and not agree(float(items["tip_assembly_total"].value), m_cam + m_rest):
+            raise ValueError(
+                f"overrides disagree: tip_assembly_total {items['tip_assembly_total'].value} g against "
+                f"cam_mass + tip_rest_mass = {m_cam + m_rest} g"
+            )
+        items["tip_rest_mass"] = overridden("tip_rest_mass", "g")
+        if "tip_assembly_total" not in ov:
+            items["tip_assembly_total"] = Quantity(
+                value=m_cam + m_rest, unit="g", provenance=worst("cam_mass", "tip_rest_mass"),
+                source="cam_mass + tip_rest_mass (tip_rest_mass given by an override)",
+            )
+    m_tip = float(items["tip_assembly_total"].value)
     if m_cam >= m_tip:
         raise ValueError(f"cam mass {m_cam} g >= tip assembly {m_tip} g")
-    items["tip_rest_mass"] = Quantity(
-        value=m_tip - m_cam, unit="g", provenance=worst("tip_assembly_total", "cam_mass"),
-        source="tip_assembly_total - cam_mass (clamps, spacers, axle pin, fasteners)",
+    derive(
+        "tip_rest_mass", m_tip - m_cam, "g", ("tip_assembly_total", "cam_mass"),
+        "tip_assembly_total - cam_mass (clamps, spacers, axle pin, fasteners)",
     )
+
+    if "cam_I_axle" in ov:
+        i_ax = float(ov["cam_I_axle"]["value"])
+        k_new = math.sqrt(i_ax / m_cam)
+        if "cam_radius_of_gyration" in ov and not agree(float(items["cam_radius_of_gyration"].value), k_new):
+            raise ValueError(
+                f"overrides disagree: cam_radius_of_gyration {items['cam_radius_of_gyration'].value} mm against "
+                f"sqrt(cam_I_axle / cam_mass) = {k_new} mm"
+            )
+        items["cam_I_axle"] = overridden("cam_I_axle", "g*mm^2")
+        if "cam_radius_of_gyration" not in ov:
+            items["cam_radius_of_gyration"] = Quantity(
+                value=k_new, unit="mm", provenance=worst("cam_I_axle", "cam_mass"),
+                source="sqrt(cam_I_axle / cam_mass) (cam_I_axle given by an override)",
+            )
     k_cam = float(items["cam_radius_of_gyration"].value)
-    items["cam_I_axle"] = Quantity(
-        value=m_cam * k_cam**2, unit="g*mm^2", provenance=worst("cam_mass", "cam_radius_of_gyration"),
-        source="cam_mass x cam_radius_of_gyration^2, about the axle (+Z)",
+    i_axle = derive(
+        "cam_I_axle", m_cam * k_cam**2, "g*mm^2", ("cam_mass", "cam_radius_of_gyration"),
+        "cam_mass x cam_radius_of_gyration^2, about the axle (+Z)",
     )
+    c_cam = np.asarray(items["cam_com_local"].value, float)
+    if i_axle < m_cam * float(c_cam @ c_cam):
+        raise ValueError(
+            f"cam inertia about the axle {i_axle} g*mm^2 is below cam_mass x |cam_com_local|^2 = "
+            f"{m_cam * float(c_cam @ c_cam)}: the inertia about the CoM would be negative"
+        )
     items["bolt_mass_candidates_g"] = Quantity(
         value=[round(g * GRAIN_G, 3) for g in items["bolt_mass_candidates_gr"].value], unit="g",
         provenance=items["bolt_mass_candidates_gr"].provenance, source="bolt_mass_candidates_gr x 0.06479891 g/gr",
@@ -427,6 +575,9 @@ def span_ke_coeff(mu: float, length: np.ndarray, v_start: np.ndarray, e_dot: np.
     return mu * (length * v0v0 + length**2 * v0e + length**3 / 3.0 * ee)
 
 
+DERIV_WINDOW_MM = 2.0  # half-width of the derivative window, mm of draw
+
+
 class VirtualMass(BaseModel):
     """Masses referred to the nock along the draw (both sides), g. Provenance: simulated
     kinematics on assumed masses."""
@@ -445,14 +596,20 @@ def virtual_mass(
     secondary_post_B: tuple[float, float],
     free_length_mm: float = 182.0,
     pin_y: float = 5.352,
-    half: int = 4,
+    half: int | None = None,
     sides: int = 2,
+    window_mm: float = DERIV_WINDOW_MM,
 ) -> VirtualMass:
     """Bow masses referred to the nock along the draw, from draw_force kinematics.
 
     draw_out: DrawForceOutput (or its model_dump()). Uses the solved points only
     (first point a few mm behind brace); the brace limit of the limb and cam terms is 0
     because string length changes to second order there.
+
+    The derivative window is ``window_mm`` of draw on each side, whatever the draw step of
+    draw_force (half = window_mm / step samples, at least 2). ``half`` forces a sample count.
+    limb_xy is rounded to 0.01 mm by draw_force; a window much shorter than 2 mm lets that
+    rounding into the limb term (see docs/ballistics/masses.md section 3).
     """
     if hasattr(draw_out, "model_dump"):
         draw_out = draw_out.model_dump()
@@ -467,6 +624,8 @@ def virtual_mass(
     tp = np.array([p["primary_tangent_xy"] for p in pts], float)
     ts = np.array([p["secondary_tangent_xy"] for p in pts], float)
     nlimb = len(pts[0]["limb_xy"])
+    if half is None:
+        half = max(2, int(round(window_mm / float(np.median(np.diff(d))))))
 
     g = lambda arr: local_quadratic_derivative(d, arr, half)  # noqa: E731
 
@@ -493,10 +652,10 @@ def virtual_mass(
     v_limb = g(limb)  # (N, K, 2)
     terms["limb_free"] = sides * n_limbs * lam * ((v_limb**2).sum(-1) * w_st[None, :]).sum(-1)
 
-    # limb_clamped: rigid, CoM at (Lc/2, 0) in the tip frame
-    lc = float(mm.v("limb_in_clamp_length"))
-    m_lc = float(mm.v("limb_clamped_mass_per_side"))
-    terms["limb_clamped"] = sides * rigid_ke_coeff(m_lc, m_lc * lc**2 / 12.0, g(body_point((lc / 2.0, 0.0))), w_tip)
+    # limb_tip_rigid: straight limb past the free-length end, rigid, CoM at (Lc/2, 0) in the tip frame
+    lc = float(mm.v("limb_tip_rigid_length"))
+    m_lc = float(mm.v("limb_tip_rigid_mass_per_side"))
+    terms["limb_tip_rigid"] = sides * rigid_ke_coeff(m_lc, m_lc * lc**2 / 12.0, g(body_point((lc / 2.0, 0.0))), w_tip)
 
     # tip_rest
     m_r = float(mm.v("tip_rest_mass"))
@@ -554,7 +713,7 @@ def physical_mass_summary(mm: MassModel, sides: int = 2) -> dict[str, float]:
     """Physical mass of every moving group, both sides, g."""
     return {
         "limb_free": sides * float(mm.v("limb_free_mass_per_side")),
-        "limb_clamped": sides * float(mm.v("limb_clamped_mass_per_side")),
+        "limb_tip_rigid": sides * float(mm.v("limb_tip_rigid_mass_per_side")),
         "tip_rest": sides * float(mm.v("tip_rest_mass")),
         "cam": sides * float(mm.v("cam_mass")),
         "bolt": float(mm.v("bolt_mass")),
@@ -590,9 +749,29 @@ SENSITIVITY_CASES: list[tuple[str, Any]] = [
     ("tip rest radius of gyration +30 %", lambda m: {"tip_rest_radius_of_gyration": 1.3 * m.v("tip_rest_radius_of_gyration")}),
     ("strings 4.0 g/m", lambda m: {"string_primary_linear_density": 4.0, "string_secondary_linear_density": 4.0}),
     ("strings 6.9 g/m (solid, as in the CAD)", lambda m: {"string_primary_linear_density": 6.9, "string_secondary_linear_density": 6.9}),
-    ("limb in clamp 40 mm", lambda m: {"limb_in_clamp_length": 40.0}),
-    ("limb in clamp 60 mm", lambda m: {"limb_in_clamp_length": 60.0}),
+    ("limb section 94.6 mm2 (stadium, both edges rounded)", lambda m: {"limb_area": 94.63}),
+    ("limb section 100 mm2 (rectangle, ripped on both edges)", lambda m: {"limb_area": 100.0}),
 ]
+
+# Limb length the CAD tip clamp leaves free beyond draw_force's free-length end (30 mm in CAD-01).
+# Fallback for a model without a CAD export; with one, the value comes from cad_tip_clamp_grip.
+CAD_GRIP_START_MM = 30.0
+GRIP_CASE_LABEL = "limb free up to the CAD clamp grip (draw_force rerun)"
+
+
+def cad_grip_variant(cad: CadSnapshot, mm: MassModel) -> tuple[CadSnapshot, float]:
+    """Snapshot with the limb free up to where the CAD clamp really grips it, and the rigid length left.
+
+    draw_force carries the straight limb past its free-length end rigid with the tip. In the CAD
+    the clamp covers only the last part of that length, so the limb is free for longer: the free
+    length grows by the ungripped length and the axle offset shrinks by the same amount.
+    """
+    shift = float(mm.v("cad_tip_clamp_grip")["limb_not_gripped_mm"]) if "cad_tip_clamp_grip" in mm.items else CAD_GRIP_START_MM
+    off = cad.limb.axle_offset_local
+    limb = cad.limb.model_copy(
+        update={"free_length_mm": cad.limb.free_length_mm + shift, "axle_offset_local": (off[0] - shift, off[1])}
+    )
+    return cad.model_copy(update={"limb": limb}), float(mm.v("limb_tip_rigid_length")) - shift
 
 
 def _at(vm: VirtualMass, draw: float) -> float:
@@ -615,8 +794,65 @@ def sensitivity(
     return rows
 
 
-def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, json_out: str | None = None) -> None:
-    """Print the tables used in docs/ballistics/masses.md; optionally write the virtual-mass CSV."""
+def grip_case(
+    design: DesignSpec, cad: CadSnapshot, draws: tuple[float, ...], cad_export: Path | str | None = "auto"
+) -> dict[str, Any]:
+    """Bow virtual mass with the limb free up to the CAD clamp grip: draw_force is rerun on the
+    modified snapshot, because moving the grip changes the kinematics and not only a mass.
+
+    ``draws`` are draw lengths of the nominal model; the last one is replaced by the variant's own
+    full draw (its stroke differs by a fraction of a mm).
+    """
+    from px2_twin.sims.draw_force.sim import SIM as DRAW
+
+    base_mm = load_mass_model(design, cad, cad_export=cad_export)
+    cad2, rigid = cad_grip_variant(cad, base_mm)
+    out2, _ = DRAW.run(design, cad2, {})
+    ov = {"limb_tip_rigid_length": {"value": rigid, "provenance": "assumed", "source": f"sensitivity: {GRIP_CASE_LABEL}"}}
+    mm2 = load_mass_model(design, cad2, cad_export=cad_export, overrides=ov)
+    vm = virtual_mass(out2, mm2, design.limbs_strings.secondary_post_B, cad2.limb.free_length_mm, cad2.hook_pin_y_B)
+    return {
+        "case": GRIP_CASE_LABEL,
+        "values": [_at(vm, x) for x in draws[:-1]] + [vm.bow_total_g[-1]],
+        "free_length_mm": cad2.limb.free_length_mm,
+        "rigid_length_mm": rigid,
+        "rigid_length_from_cad_mm": float(load_mass_model(design, cad2, cad_export=cad_export).v("limb_tip_rigid_length")),
+        "terms_full_draw_g": {k: v[-1] for k, v in vm.terms_g.items()},
+        "peak_hook_N": float(out2.peak_hook_N),
+        "peak_strain_pct": float(out2.peak_strain_pct),
+        "stroke_mm": float(out2.stroke_mm),
+    }
+
+
+def draw_force_convergence(design: DesignSpec, cad: CadSnapshot) -> list[dict[str, Any]]:
+    """Bow virtual mass with the draw_force draw step halved twice and its elastica steps doubled twice."""
+    from px2_twin.sims.draw_force.sim import SIM as DRAW
+
+    rows = []
+    mm = load_mass_model(design, cad)
+    for step, rk in ((0.5, 60), (0.25, 120), (0.125, 240)):
+        d2 = design.model_copy(
+            update={"solver": design.solver.model_copy(update={"draw_step_mm": step, "elastica_rk4_steps": rk})}
+        )
+        out, _ = DRAW.run(d2, cad, {})
+        vm = virtual_mass(out, mm, design.limbs_strings.secondary_post_B, cad.limb.free_length_mm, cad.hook_pin_y_B)
+        rows.append(
+            {"draw_step_mm": step, "elastica_rk4_steps": rk, "half": vm.deriv_half_window,
+             "full": vm.bow_total_g[-1], "at_50": _at(vm, 50.0),
+             "at_100": _at(vm, 100.0), "limb_free_full": vm.terms_g["limb_free"][-1]}
+        )
+    return rows
+
+
+def main(
+    preset: str = "frozen_2026_11_29", csv_out: str | None = None, json_out: str | None = None,
+    draw_convergence: bool = False,
+) -> None:
+    """Print the tables used in docs/ballistics/masses.md; optionally write the virtual-mass CSV.
+
+    draw_convergence (argument ``--draw-convergence``): also rerun draw_force at half and quarter
+    step (about 1 min more).
+    """
     from px2_twin.core.cad_import import load_snapshot
     from px2_twin.core.engine import load_preset
     from px2_twin.sims.draw_force.sim import SIM as DRAW
@@ -651,7 +887,7 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, json_out
     print("| **bow total** | " + " | ".join(f"{_at(vmh0, x):.2f}" for x in draws) + " |")
     print(f"Strings in the model: Lp {out.Lp_mm:.1f} mm, Ls {out.Ls_mm:.1f} mm (draw_force, per half)")
 
-    print("\nConvergence (derivative half-window 2 / 4 / 8 samples), bow total at full draw and at 50 mm:")
+    print("\nConvergence (derivative half-window 2 / 4 / 8 samples = 1 / 2 / 4 mm), bow total at full draw and at 50 mm:")
     for h in (2, 4, 8):
         vmh = virtual_mass(out, mm, design.limbs_strings.secondary_post_B, cad.limb.free_length_mm, cad.hook_pin_y_B, half=h)
         print(f"  half={h}: {_at(vmh, out.stroke_mm):.3f} g, {_at(vmh, 50.0):.3f} g")
@@ -661,8 +897,26 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, json_out
     print("|---" * (len(sd) + 2) + "|")
     rows = sensitivity(design, cad, out, sd)
     nom = rows[0]["values"][-1]
-    for r in rows:
+    gc = grip_case(design, cad, sd)
+    for r in rows + [gc]:
         print(f"| {r['case']} | " + " | ".join(f"{v:.2f}" for v in r["values"]) + f" | {100 * (r['values'][-1] / nom - 1):+.1f} % |")
+    if "cad_tip_clamp_grip" in mm.items:
+        print("\nCAD tip clamp grip along the limb from the free-length end (mm):", mm.v("cad_tip_clamp_grip"))
+    print(
+        f"Grip case: free length {gc['free_length_mm']:.1f} mm, rigid {gc['rigid_length_mm']:.2f} mm "
+        f"(read back from the CAD meshes: {gc['rigid_length_from_cad_mm']:.2f}); draw_force gives "
+        f"{gc['peak_hook_N']:.1f} N, {gc['peak_strain_pct']:.3f} % strain, stroke {gc['stroke_mm']:.2f} mm "
+        f"(nominal {out.peak_hook_N:.1f} N, {out.peak_strain_pct:.3f} %, {out.stroke_mm:.2f} mm)"
+    )
+    print("  terms at full draw (g):", {k: round(v, 2) for k, v in gc["terms_full_draw_g"].items()})
+
+    if draw_convergence:
+        print("\nConvergence of draw_force (draw step mm / elastica steps): bow total at full draw, 100 mm, 50 mm; limb_free at full draw")
+        for r in draw_force_convergence(design, cad):
+            print(
+                f"  {r['draw_step_mm']} / {r['elastica_rk4_steps']} (window +-{r['half']} samples): {r['full']:.3f} g, {r['at_100']:.3f} g, "
+                f"{r['at_50']:.3f} g; limb_free {r['limb_free_full']:.3f} g"
+            )
 
     if json_out:
         payload = {
@@ -671,6 +925,7 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, json_out
             "cad_export": Path(mm.cad_export).name if mm.cad_export else None,
             "frame": "B (mm, g, g*mm^2); per side unless stated; plan-view rotations about +Z",
             "generator": "python -m px2_twin.sims.shot_energy.masses <preset> <csv> <json>",
+            "cad_grip_case": gc,
             "items": {k: q.model_dump() for k, q in mm.items.items()},
             "physical_both_sides_g": physical_mass_summary(mm),
             "virtual_mass_full_draw_g": {k: v[-1] for k, v in vm.terms_g.items()} | {"bow_total": vm.bow_total_g[-1]},
@@ -695,8 +950,10 @@ def main(preset: str = "frozen_2026_11_29", csv_out: str | None = None, json_out
 if __name__ == "__main__":
     import sys
 
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
     main(
-        *(sys.argv[1:2] or ["frozen_2026_11_29"]),
-        csv_out=(sys.argv[2] if len(sys.argv) > 2 else None),
-        json_out=(sys.argv[3] if len(sys.argv) > 3 else None),
+        *(args[0:1] or ["frozen_2026_11_29"]),
+        csv_out=(args[1] if len(args) > 1 else None),
+        json_out=(args[2] if len(args) > 2 else None),
+        draw_convergence="--draw-convergence" in sys.argv,
     )

@@ -4,6 +4,28 @@
  "cad_export": "2026-11-30_v1",
  "frame": "B (mm, g, g*mm^2); per side unless stated; plan-view rotations about +Z",
  "generator": "python -m px2_twin.sims.shot_energy.masses <preset> <csv> <json>",
+ "cad_grip_case": {
+  "case": "limb free up to the CAD clamp grip (draw_force rerun)",
+  "values": [
+   14.425261319839821,
+   74.19207053925189,
+   160.4013769265164
+  ],
+  "free_length_mm": 212.0,
+  "rigid_length_mm": 20.0,
+  "rigid_length_from_cad_mm": 20.0,
+  "terms_full_draw_g": {
+   "limb_free": 25.677292943852855,
+   "limb_tip_rigid": 12.757007135902695,
+   "tip_rest": 77.39747355032397,
+   "cam": 41.65731679204286,
+   "string_primary": 2.200445261811171,
+   "string_secondary": 0.7118412425828347
+  },
+  "peak_hook_N": 514.8191829663721,
+  "peak_strain_pct": 0.9955086268459291,
+  "stroke_mm": 145.60647589714887
+ },
  "items": {
   "limb_density": {
    "value": 1.9,
@@ -22,11 +44,11 @@
    "source": "HANDOFF.md 3.1: 25 x 5 stadium (20 flat + R2.5 ends), A = 119.6 mm^2, from the CAD part 25mm Limb.SLDPRT. Scaled with width the same way draw_force scales I (section_mode scaled_25mm).",
    "range": null
   },
-  "limb_in_clamp_length": {
+  "limb_tip_rigid_length": {
    "value": 50.0,
    "unit": "mm",
    "provenance": "assumed",
-   "source": "HANDOFF.md 3.1: limb sweep = 58 straight in the holders + 182 arc + 50 straight inside the LimbClamp. The 50 mm moves rigidly with the tip (A. Cam subassembly). Taken to run from the free-length end along the tip tangent, centred on the limb line.",
+   "source": "CAD-01 export 2026-11-30_v1/mass_properties.json (CAD volume x database density; assumed per the export): end of the Load limb meshes (2 limbs) along the tip tangent, measured from the free-length end of draw_force (182.0 mm free, axle offset (40.0, 7.76), snapshot). draw_force carries this length rigid with the tip; this is its convention, not the clamp grip (see cad_tip_clamp_grip).",
    "range": null
   },
   "tip_assembly_total": {
@@ -149,6 +171,19 @@
    "source": "tip angle -25.000 deg = x axis of A. Cam-1/LimbClamp-1 (Load, transforms.json) reversed",
    "range": null
   },
+  "cad_tip_clamp_grip": {
+   "value": {
+    "start_mm": 30.0,
+    "end_mm": 50.0,
+    "grip_mm": 20.0,
+    "limb_end_mm": 50.0,
+    "limb_not_gripped_mm": 30.0
+   },
+   "unit": "mm along the limb from the free-length end of draw_force",
+   "provenance": "assumed",
+   "source": "CAD-01 export 2026-11-30_v1/mass_properties.json (CAD volume x database density; assumed per the export): extent of the LimbClamp, ExtLimbClamp and LimbClampSpacer meshes (6 parts) in the Load pose. Cross-check, not used by the mass model.",
+   "range": null
+  },
   "cad_limb_25mm": {
    "value": {
     "mass_g": 65.88232,
@@ -193,11 +228,11 @@
    "source": "2 limbs x 182.0 mm free length (CAD snapshot) x 95.7 mm^2 x density",
    "range": null
   },
-  "limb_clamped_mass_per_side": {
+  "limb_tip_rigid_mass_per_side": {
    "value": 18.1792,
    "unit": "g",
    "provenance": "assumed",
-   "source": "2 limbs x 50.0 mm inside the tip clamp x 95.7 mm^2 x density",
+   "source": "2 limbs x 50.0 mm straight past the free-length end x 95.7 mm^2 x density",
    "range": null
   },
   "tip_rest_mass": {
@@ -231,14 +266,14 @@
  },
  "physical_both_sides_g": {
   "limb_free": 132.34457600000002,
-  "limb_clamped": 36.3584,
+  "limb_tip_rigid": 36.3584,
   "tip_rest": 87.785734,
   "cam": 38.335882,
   "bolt": 9.979
  },
  "virtual_mass_full_draw_g": {
   "limb_free": 12.794015931437942,
-  "limb_clamped": 25.86895814563321,
+  "limb_tip_rigid": 25.86895814563321,
   "tip_rest": 77.37664365052578,
   "cam": 41.621980123580116,
   "string_primary": 2.1991349639140045,
