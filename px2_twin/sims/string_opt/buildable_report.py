@@ -101,7 +101,8 @@ def detail(job: dict) -> dict:
         rear_stop=dict(string_x_B=x_rear, holder="hook_outer", **({k: rear.get(k) for k in ("hook_N", "strain_pct", "Tp_N", "Ts_N")}
                                                                     if "error" not in rear else rear)),
         cable_on_post=dict(peak_Ts_N=pk["Ts_N"], at_draw_mm=pk["draw_mm"], dir_deg_at_peak=pk["dir_deg"],
-                           brace=cab[0], full=cab[-1], curve=cab[:: max(1, len(cab) // 40)] + [cab[-1]]),
+                           brace=cab[0], full=cab[-1], curve=cab[:: max(1, len(cab) // 40)] + [cab[-1]],
+                           curve_full=cab),
         curve=dict(draw=[p.draw_mm for p in out.points], hook=[p.hook_N for p in out.points]),
         pri_leave_brace_deg=None,
     )
@@ -143,27 +144,57 @@ def detail(job: dict) -> dict:
     return r
 
 
-def root_moment(carrier: str, post, F: dict) -> dict:
-    """Moment into the carrier root, N*m, from the cable force at its peak (in-plane, groove z 21.18)."""
+def riser_front_edge() -> list[tuple[float, float]]:
+    """End points of the RiserLeft front edge (+Y), read from CAD-10's riser outline: the outline vertices within
+    0.05 mm of the riser's front x (carriers.Between_limbs_+Y.material.riser.x max)."""
+    c = envelope()["carriers"]["Between_limbs_+Y"]
+    xf = max(c["material"]["riser"]["x"])
+    pts = []
+    for poly in c["riser_outline"]["coordinates"]:
+        for ring in poly:
+            pts += [tuple(map(float, v)) for v in ring if abs(v[0] - xf) < 0.05]
+    ys = sorted(p[1] for p in pts)
+    return [(xf, ys[0]), (xf, ys[-1])]
+
+
+def _moment_over_draw(post, root_pts, curve) -> dict:
+    """Full in-plane moment Mz = rx*Fy - ry*Fx (r from the root point to the post) through the whole draw, for each
+    root point; the worst root point and pose are kept. Also the bound |F|max * |r|max (any force direction)."""
+    x, y = post
+    best = None
+    for rp in root_pts:
+        rx, ry = x - rp[0], y - rp[1]
+        for c in curve:
+            mz = abs(rx * c["Fy"] - ry * c["Fx"])
+            if best is None or mz > best[0]:
+                best = (mz, rp, c)
+    rmax = max(math.hypot(x - p[0], y - p[1]) for p in root_pts)
+    fmax = max(c["Ts_N"] for c in curve)
+    return dict(M_inplane_max_Nm=best[0] / 1000.0, at_root_point=list(best[1]), at_draw_mm=best[2]["draw_mm"],
+                arm_mm=rmax, M_bound_Nm=fmax * rmax / 1000.0)
+
+
+def root_moment(carrier: str, post, curve: list[dict]) -> dict:
+    """Moment into the carrier root, N*m, from the cable force on the post through the whole draw (in-plane, groove
+    z 21.18). Audit STR-13.1 F3: the arm is the distance from the post to the root point (not its x component), and
+    the moment is the full rx*Fy - ry*Fx, at the worst root point and pose."""
     x, y = post
     if carrier in ("body", "point_body"):
-        arm = abs(y) - 12.5  # OutPlateV2 outer face (CAD-10 carriers.Body_plates_+Y.material.face_y)
-        mz = abs(-arm * F["Fx"])  # r = (0, arm): Mz = rx Fy - ry Fx
-        return dict(root="OutPlateV2 outer face y 12.5", arm_mm=arm, M_bend_inplane_Nm=mz / 1000.0,
-                    M_upper_bound_Nm=F["Ts_N"] * arm / 1000.0)
+        # OutPlateV2 outer face y 12.5 (CAD-10 carriers.Body_plates_+Y.material.face_y); root point opposite the post
+        r = _moment_over_draw(post, [(x, 12.5)], curve)
+        return dict(root="OutPlateV2 outer face y 12.5, at x of the post", **r)
     if carrier in ("between", "point_between"):
-        arm = x - (-235.64)  # riser front edge (CAD-10 carriers.Between_limbs_+Y.material.riser.x)
-        my = abs(arm * F["Fy"])
+        r = _moment_over_draw(post, riser_front_edge(), curve)
         # CAD-10 (report, B(-115, 45)): "a bracket from the OutPlateV2 face", reach |y| - 12.5
-        arm2 = abs(y) - 12.5
-        return dict(root="RiserLeft front edge x -235.64", arm_mm=arm, M_bend_inplane_Nm=my / 1000.0,
-                    M_upper_bound_Nm=F["Ts_N"] * arm / 1000.0,
-                    alt=dict(root="OutPlateV2 outer face y 12.5 (CAD-10's root for B(-115, 45))", arm_mm=arm2,
-                             M_upper_bound_Nm=F["Ts_N"] * arm2 / 1000.0))
+        alt = _moment_over_draw(post, [(x, 12.5)], curve)
+        return dict(root="RiserLeft front edge x -235.64 (y %.2f-%.2f, CAD-10 riser outline)" % tuple(
+            p[1] for p in riser_front_edge()), **r,
+                    alt=dict(root="OutPlateV2 outer face y 12.5, at x of the post (CAD-10's root for B(-115, 45))", **alt))
     if carrier == "ear":
         h = post_numbers()["groove_z_slot"] - (12.9 + 18.0) / 2.0
+        fmax = max(c["Ts_N"] for c in curve)
         return dict(root="M6 screw at the ear mid-plane z 15.45 (CAD-10 names no root for a new ear)", arm_mm=h,
-                    M_upper_bound_Nm=F["Ts_N"] * h / 1000.0)
+                    M_bound_Nm=fmax * h / 1000.0, M_inplane_max_Nm=None)
     return dict(root="today's slot, no new carrier")
 
 
@@ -182,11 +213,20 @@ def picks_to_detail() -> list[dict]:
     """One job per (carrier, family) pick at its width; P2 picks at 25 and at 30 mm; today's build first."""
     jobs = [dict(name="today", carrier="slot", fam="today", x=POST0[0], y=POST0[1], dLp=20.0,
                  ls=ref_cable_length(POST0), width=20.0)]
-    for fn in ("search_results.json", "points_results.json"):
-        p = OUT / fn
-        if not p.exists():
-            continue
-        for key, v in json.loads(p.read_text()).items():
+    from px2_twin.sims.string_opt.buildable_global import best_per_family
+
+    src = {}
+    # knob slot and new ear: the local search of buildable.py; body plates and between the limbs: the best of the
+    # seeded searches of the global pass (audit STR-13.1 F1); the CAD-10 points: buildable_points.py
+    for key, v in (json.loads((OUT / "search_results.json").read_text()) if (OUT / "search_results.json").exists()
+                   else {}).items():
+        if key.split("|")[0] in ("slot", "ear"):
+            src[key] = v
+    src.update(best_per_family())
+    if (OUT / "points_results.json").exists():
+        src.update(json.loads((OUT / "points_results.json").read_text()))
+    if True:
+        for key, v in src.items():
             if v.get("E", -1) <= 0:
                 continue
             car, fam = key.split("|")

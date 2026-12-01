@@ -38,7 +38,7 @@ def test_regions_are_symmetric_pairs_and_contain_cad10_points():
 
 def _row(**kw):
     r = dict(status="ok", track="mesh", post_axle_min_mm=60.0, brace_x=-40.0, strain_pct=0.70, axle_full_N=200.0,
-             peak_N=400.0, stored_J=10.0, fill=0.30, stroke_mm=145.0, pri_leave_brace_deg=140.0)
+             peak_N=400.0, stored_J=10.0, fill=0.30, stroke_mm=145.0, pri_leave_brace_deg=140.0, min_Tp_N=20.0)
     r.update(kw)
     return r
 
@@ -65,6 +65,32 @@ def test_family_rules():
     # 600 N cap cuts the width
     big = B.evaluate(_row(peak_N=600.0), "P2")
     assert big["peak_N"] == pytest.approx(600.0) and big["width"] < 30.0
+
+
+def test_brace_floor():
+    # audit STR-13.1 F2: a pick needs FLOOR_N of primary tension at brace at its own width; floor=0 keeps "> 0" only
+    assert B.FLOOR_N == 5.0
+    k30 = B.k_section(30.0)
+    low = _row(peak_N=300.0, min_Tp_N=4.9 / k30)
+    assert B.evaluate(low, "P2")["why"] == "brace_floor"
+    assert B.evaluate(low, "P2", floor=0.0)["ok"]
+    assert B.evaluate(_row(peak_N=300.0, min_Tp_N=5.1 / k30), "P2")["ok"]
+
+
+def test_root_moment_uses_the_distance_and_the_full_moment():
+    # audit STR-13.1 F3: arm = distance to the farthest root point, M = rx*Fy - ry*Fx over the draw
+    from px2_twin.sims.string_opt.buildable_report import riser_front_edge, root_moment
+
+    edge = riser_front_edge()
+    assert edge[0][0] == pytest.approx(-235.64) and edge[0][1] == pytest.approx(0.2, abs=0.05)
+    assert edge[1][1] == pytest.approx(6.07, abs=0.01)  # the outline vertex; then a chamfer to (-236.97, 11.01)
+    curve = [dict(draw_mm=0.0, Ts_N=100.0, Fx=100.0, Fy=0.0), dict(draw_mm=10.0, Ts_N=300.0, Fx=0.0, Fy=300.0)]
+    m = root_moment("between", (-140.0, 60.0), curve)
+    far = max(math.hypot(-140.0 - p[0], 60.0 - p[1]) for p in edge)
+    assert m["arm_mm"] == pytest.approx(far)
+    assert m["M_bound_Nm"] == pytest.approx(300.0 * far / 1000.0)
+    # Fy = 300 at rx = 95.64: Mz = 95.64 * 300; Fx = 100 at ry = 59.8: 5.98 N*m, smaller
+    assert m["M_inplane_max_Nm"] == pytest.approx(95.64 * 300.0 / 1000.0, rel=1e-6)
 
 
 def test_stack_grown_outward():

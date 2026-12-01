@@ -58,6 +58,10 @@ OUT = ROOT / "audit_out" / "str13"
 T = 5.0  # limb thickness, stock
 CAP_P1 = 1.0  # % acceptance line 3 (North Star default)
 CAP_P2 = 0.77  # % Gabriel 2026-12-01
+# Brace floor (audit STR-13.1 F2): lowest primary tension over the draw (at brace), E 35, at the build's own width.
+# Only > 0 is the twin's rule; 5 N is the pick rule of this task so that a pick keeps tension over its string-length
+# tolerance (see buildable_global.py, tolerance stage). evaluate(..., floor=0.0) gives the slack-edge figures.
+FLOOR_N = 5.0
 BAND = 0.003  # a root ends with the strain in [cap - 0.003, cap] (sweep.abs_root_job)
 KEEP_OUT = keep_out_mm()
 # x0, y0, x1, y1 of the latch-zone pocket taken out of the body region (see regions()); y 29.5 is the -Y front-pin
@@ -161,8 +165,8 @@ def flat_at_brace(r: dict) -> bool:
     return bool(r.get("pri_leave_brace_deg") is not None and r["pri_leave_brace_deg"] < R6_END_CAD11)
 
 
-def evaluate(r: dict, fam: str) -> dict:
-    """Energy and validity of a solved geometry for a family. E 35 unless stated."""
+def evaluate(r: dict, fam: str, floor: float = FLOOR_N) -> dict:
+    """Energy and validity of a solved geometry for a family. E 35 unless stated. `floor`: brace tension floor, N."""
     why = basic(r)
     eps = strain_total(r) if r.get("strain_pct") is not None else None
     res = dict(why=why, eps=eps, flat=flat_at_brace(r) if not why else None)
@@ -187,6 +191,10 @@ def evaluate(r: dict, fam: str) -> dict:
             w = width_for_peak(r["peak_N"], T, peak_target=PEAK_OVERLOAD_N)
             pk = PEAK_OVERLOAD_N
         res.update(width=w, peak_N=pk, E_J=r["stored_J"] * k_section(w))
+    res["minTp_N"] = float(r.get("min_Tp_N") or 0.0) * k_section(res["width"])
+    if res["minTp_N"] < floor:
+        res.update(ok=False, why="brace_floor")
+        return res
     res["ok"] = True
     return res
 
