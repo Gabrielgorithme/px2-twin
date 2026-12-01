@@ -134,3 +134,54 @@ def test_plugin_runs_and_refuses_unknown_calibration_item(ctx):
     assert out.rows[0].v_bolt_mps > 40.0 and 0.8 < out.rows[0].efficiency < 1.0
     assert {c.id for c in checks} >= {"shot_dynamics_energy_conserved"}
     assert all(c.status != "FAIL" for c in checks), [(c.id, c.status, c.value) for c in checks]
+
+
+def test_loads_from_cam_kinematics(ctx):
+    """Audit BAL-03.1 F2: the pin load and the cable tension come from the cam's Newton-Euler equations on the
+    kinematics slaved to beta. Checked two ways: (1) the axle acceleration the model uses equals the second time
+    derivative of the recorded axle path (Savitzky-Golay, 1 us records), so the cam inertia term m_cam a is the
+    one the motion implies; (2) with a massless cam the cable tension is the static ratio and the pin load equals
+    the string force on the cam."""
+    from dataclasses import replace
+
+    from scipy.signal import savgol_filter
+
+    f, nock = ctx["f"], ctx["nock"]
+    ix = f.ix
+    r = simulate(f, 154 * GRAIN_G, 19.567, X_L, record_every_us=1.0)
+    h = r.history
+    t = np.asarray(h["t_s"])
+    rows = np.array([f.bow(float(b)) for b in h["beta_mm"]])
+    dt = t[1] - t[0]
+    ax = savgol_filter(rows[:, ix["axx"]] * 1e-3, 21, 3, deriv=2, delta=dt)
+    ay = savgol_filter(rows[:, ix["axy"]] * 1e-3, 21, 3, deriv=2, delta=dt)
+    i = int(np.argmax(h["pin_N"]))
+    m_cam = f.fam.bodies["cam_kg"]
+    inertia_model = math.hypot(h["cam_x_N"][i] - h["pin_x_N"][i], h["cam_y_N"][i] - h["pin_y_N"][i])
+    inertia_path = m_cam * math.hypot(ax[i], ay[i])
+    # the model's term also carries the CoM's alpha x r (cam CoM 2.4 mm off the axle): within 8 %
+    assert abs(inertia_model / inertia_path - 1.0) < 0.08, (inertia_model, inertia_path)
+    assert r.axle_peak_N < r.cam_load_peak_N and r.clamp_peak_N < r.axle_peak_N, (r.cam_load_peak_N, r.axle_peak_N, r.clamp_peak_N)
+    assert r.Ts_min_N > 0.0, r.Ts_min_N  # the cable stays taut: the cam-slaved kinematics hold
+    b0 = dict(f.fam.bodies, cam_kg=0.0, cam_I_axle_kgm2=0.0)
+    f0 = Fields(replace(nock.family, bodies=b0), 300e3, None, wrap_table=nock.wrap)
+    r0 = simulate(f0, 154 * GRAIN_G, 19.567, X_L)
+    h0 = r0.history
+    for j in range(0, len(h0["t_s"]), 37):
+        assert abs(h0["Ts_N"][j] - h0["Ts_static_ratio_N"][j]) <= 1e-3 * max(1.0, h0["Ts_static_ratio_N"][j]) + 0.05
+        assert abs(h0["pin_x_N"][j] - h0["cam_x_N"][j]) < 1e-9 and abs(h0["pin_y_N"][j] - h0["cam_y_N"][j]) < 1e-9
+
+
+def test_plugin_starts_from_nut_held_energy(ctx):
+    """Audit BAL-03.1 F1: the plugin starts from the nut-held latched state of the preset's own string. Frozen preset,
+    handoff string, latched x -183.135: STR-11 (docs/strings/cad_string_path.md section 0, merged) gives 18.712 J on
+    the frozen-design nut (kink 3.3736, the preset's 6.5 mm nut) and 18.770 J on today's nut (3.5236)."""
+    d, cad = ctx["d"], ctx["cad"]
+    up = {"latch_contact": {"frames": [{"phase": "trigger_pull", "string_B": [X_L, 20.0]}]},
+          "shot_energy": {"E_shot_J": 19.501, "rows": []}}
+    out, _ = SIM.run(d, cad, up, bolts_gr=(154.0,))
+    assert out.E_shot_nut_held and abs(out.nut_kink_y_B - 3.3736) < 1e-4, (out.nut_kink_y_B, out.nut_kink_source)
+    assert abs(out.E_shot_J - 18.712) < 1e-3, out.E_shot_J
+    assert out.latched_string_x_B == X_L and out.E_energy_balance_J == 19.501
+    out2, _ = SIM.run(d, cad, up, bolts_gr=(154.0,), nut_kink=3.5236)
+    assert abs(out2.E_shot_J - 18.770) < 1e-3, out2.E_shot_J

@@ -14,8 +14,13 @@ What is modelled (frame B, plan view, both sides symmetric; each force below is 
   cam tangent point T(beta) of the bow state: L(s, beta) = sqrt(d^2 - r^2) + r psi, psi the wrap on the
   nock. Stretch per half delta = L(s, beta) - L(s_st(beta), beta) (zero on the static family). Tension per
   primary half T = Tp(beta) + k(beta) delta + c delta_dot, never negative; k = EA / (Lp + (Ts/Tp)^2 Ls) is
-  the primary half in series with its cable through the cam ratio of the state (not held at brace). The
-  cable carries Ts_dyn = T (Ts/Tp)(beta) (cam inertia is in mu; the cam-relative DOF is not modelled).
+  the primary half in series with its cable through the cam ratio of the state (not held at brace).
+- Internal loads (audit BAL-03.1 F2): the cam and the tip are slaved to beta, so their accelerations are
+  x'(beta) beta_dd + x''(beta) beta_dot^2. Newton-Euler on the cam (BAL-01 mass, inertia about the axle, CoM)
+  gives the cable tension, I_A alpha + m_c r_c x a_A = Tp dp + Ts ds, and the load of the cam on its axle pin,
+  strings on the cam - m_c a_CoM; the tip rest (clamps, spacer, pin, screws) and the rigid limb tip then give
+  the load on the limb at the clamp and at the end of draw_force's free limb. These are outputs: the dynamics
+  carry the cam's inertia in mu, and the stretch split between string and cable stays at the static ratio.
 - Potential V = U_c(beta) + 2 Tp delta + k delta^2 (both halves); U_c' = 2 Tp (L0' - e.T') so that the
   static family is an equilibrium of V exactly; U_c is compared with draw_force's U (work residual).
 - Losses: string damping c = zeta sqrt(2 k mu) (as BAL-02), bolt friction on the rail mu_r m_b g (assumed),
@@ -25,8 +30,9 @@ What is modelled (frame B, plan view, both sides symmetric; each force below is 
   geometry at that instant: delta(0) != 0 (slack when the nock is narrower than the nut), which is the
   physical consequence of the nut letting go and is kept, not smoothed.
 - Departure: the bolt leaves when the contact force would pull it back; re-contact is inelastic
-  (momentum kept). The run ends when the bolt has left for good: the nock is past brace moving rearward,
-  or 3 ms after the last separation.
+  (momentum kept). The run ends when the bolt has left for good, the nock is past brace moving rearward and
+  the bow has turned back (beta rising), or 3 ms after the last separation. A dry fire stops at the nock's
+  brace crossing (every value interpolated to s = 0); past brace is BAL-04's.
 
 Not modelled: limb vibration modes (the limbs keep their static shapes), the cam-relative DOF, nut
 dynamics (release is instant), string transverse waves, y and z motions, air. All results are simulated on
@@ -51,6 +57,24 @@ RAIL_MU_NOMINAL = 0.20  # assumed: aluminium/plastic bolt on an aluminium rail, 
 LIMB_LOSS_NOMINAL = 0.0  # assumed: no hysteresis in the nominal (upper estimate); band shown in the study
 DT_US_NOMINAL = 0.5
 MU_HOLD_BELOW_MM = 3.5  # below this static draw the referred bow mass is a 0/0 of two derivatives: held (as BAL-02)
+POSE_FIT_BETA_MM = 1.0  # half window (mm of beta) of the local quadratic fit giving the pose derivatives (loads only)
+
+
+def local_quadratic(x: np.ndarray, y: np.ndarray, half: float, n_min: int = 7) -> tuple[np.ndarray, np.ndarray]:
+    """First and second derivative of y(x) at every node from a least-squares quadratic over |x - x_j| <= half
+    (widened to the n_min nearest nodes where the window holds fewer)."""
+    x = np.asarray(x, float)
+    y = np.asarray(y, float)
+    d1 = np.empty_like(x)
+    d2 = np.empty_like(x)
+    for j, xj in enumerate(x):
+        m = np.abs(x - xj) <= half
+        if int(m.sum()) < n_min:
+            m = np.zeros_like(m)
+            m[np.argsort(np.abs(x - xj))[:n_min]] = True
+        c2, c1, _ = np.polyfit(x[m] - xj, y[m], 2)
+        d1[j], d2[j] = c1, 2.0 * c2
+    return d1, d2
 
 
 class _Tab:
@@ -164,10 +188,37 @@ class Family:
     terms: dict[str, np.ndarray]  # every virtual-mass term (g), brace row = 0 except the string's (held)
     secondary_post: tuple[float, float]
     source: str = ""
+    # rigid bodies of one side for the internal loads (audit BAL-03.1 F2), SI, from BAL-01's mass model:
+    # cam (mass, inertia about the axle, CoM in the cam frame from the axle), tip rest and the rigid limb tip
+    # (mass, CoM in the tip frame from the axle). Empty: the loads are the string forces on the cam only.
+    bodies: dict = field(default_factory=dict)
+
+
+def rigid_bodies(mass_model: Any, axle_offset_local: tuple[float, float]) -> dict:
+    """One side's rigid bodies, SI, from BAL-01's mass model (all `assumed`: CAD volume x density).
+
+    Cam: mass, inertia about the axle, CoM in the cam frame (origin the axle, x axis at phi).
+    Tip rest (clamps, spacer, axle pin, screws) and the rigid limb tip (the 50 mm straight past draw_force's
+    free length): mass and CoM in the tip frame (x along the limb tangent at tip_deg), given from the axle,
+    which sits at ``axle_offset_local`` in that frame (snapshot ``limb.axle_offset_local``)."""
+    v = mass_model.v
+    ox, oy = (float(axle_offset_local[0]), float(axle_offset_local[1]))
+    c_c = [float(x) for x in v("cam_com_local")]
+    c_r = [float(x) for x in v("tip_rest_com_local")]
+    lc = float(v("limb_tip_rigid_length"))
+    return {
+        "cam_kg": float(v("cam_mass")) * 1e-3,
+        "cam_I_axle_kgm2": float(v("cam_I_axle")) * 1e-9,
+        "cam_com_m": (c_c[0] * 1e-3, c_c[1] * 1e-3),
+        "tip_rest_kg": float(v("tip_rest_mass")) * 1e-3,
+        "tip_rest_com_m": ((c_r[0] - ox) * 1e-3, (c_r[1] - oy) * 1e-3),
+        "limb_tip_rigid_kg": float(v("limb_tip_rigid_mass_per_side")) * 1e-3,
+        "limb_tip_rigid_com_m": ((0.5 * lc - ox) * 1e-3, (0.0 - oy) * 1e-3),
+    }
 
 
 def build_family(df_out: Any, vm: Any, secondary_post: tuple[float, float], kink_y: float, pin_r: float,
-                 include_overtravel: bool = True, source: str = "") -> Family:
+                 include_overtravel: bool = True, source: str = "", bodies: dict | None = None) -> Family:
     """Family from a DrawForceOutput solved on one holder (points + over-travel on the same holder) and its
     VirtualMass (computed on the same point list)."""
     d = df_out.model_dump() if hasattr(df_out, "model_dump") else df_out
@@ -197,6 +248,7 @@ def build_family(df_out: Any, vm: Any, secondary_post: tuple[float, float], kink
         Tp=np.r_[b["Tp_N"], [p["Tp_N"] for p in pts]], Ts=np.r_[b["Ts_N"], [p["Ts_N"] for p in pts]],
         Lp=float(d["Lp_mm"]), Ls=float(d["Ls_mm"]), U_brace=float(b["U_J"]),
         m_str=m_str, m_bow=m_bow, terms=terms, secondary_post=tuple(secondary_post), source=source,
+        bodies=dict(bodies or {}),
     )
 
 
@@ -273,7 +325,7 @@ class Fields:
     """
 
     def __init__(self, fam: Family, ea_n: float, cam_polyline: tuple | None, wrap_table: dict | None = None,
-                 k_at_brace: bool = False):
+                 k_at_brace: bool = False, mu_hold_mm: float = MU_HOLD_BELOW_MM):
         self.fam, self.ea = fam, float(ea_n)
         s = fam.s
         self.sigma_df = np.r_[0.0, fam.H[1:] / (2.0 * fam.Tp[1:])]
@@ -291,7 +343,7 @@ class Fields:
         if k_at_brace:  # BAL-02's choice: one spring length for the whole shot (comparison only)
             k = np.full_like(k, k[0])
         self.k_at_brace = bool(k_at_brace)
-        ok = s >= MU_HOLD_BELOW_MM
+        ok = s >= mu_hold_mm
         j0 = int(np.argmax(ok))
         with np.errstate(divide="ignore", invalid="ignore"):
             mu = np.where(ok, fam.m_bow / dbeta_ds**2, np.nan)
@@ -346,6 +398,27 @@ class Fields:
         for val in ("tp", "k", "mu"):
             self.names.append("d" + val)
             self.tab.cols.append(np.gradient(np.asarray(self.tab.cols[self.names.index(val)]), h).tolist())
+        # Pose derivatives along beta for the internal loads (audit BAL-03.1 F2): the cam and the tip are slaved
+        # to beta, so their accelerations are x'(beta) beta_dd + x''(beta) beta_dot^2. On the family: np.gradient
+        # on the solved points (unrounded axle, phi, tip). Past brace: the slope ext() extrapolates the pose with,
+        # no curvature (the pose there is linear in beta; audit BAL-03.1 checked it against draw_force braces of
+        # longer strings to 0.003 mm). Lever arms dp, ds (signed, draw_force's) are held past brace.
+        # The derivatives are a local quadratic fit over +-POSE_FIT_BETA_MM of beta (at least 7 points), not finite
+        # differences: near brace the family's points are 0.005 mm of beta apart and a difference quotient of the
+        # slope there turned solver noise into x'' of order 1/mm, which beta_dot^2 (19 m/s in a dry fire) made
+        # into kilonewtons of fictitious tip inertia (found while building this).
+        xd = np.r_[b_lo, -1e-9, beta]
+        dpc = np.array([p["dp_mm"] for p in fam.pts], float)
+        dsc = np.array([p["ds_mm"] for p in fam.pts], float)
+        for nm, c in (("axx", axx), ("axy", axy), ("phi", phi), ("tip", tip)):
+            d1, d2 = local_quadratic(beta, c, POSE_FIT_BETA_MM)
+            self.names.append("v" + nm)
+            self.tab.cols.append(np.interp(xu, xd, np.r_[d1[0], d1[0], d1]).tolist())
+            self.names.append("a" + nm)
+            self.tab.cols.append(np.interp(xu, xd, np.r_[0.0, 0.0, d2]).tolist())
+        for nm, c in (("dp", dpc), ("ds", dsc)):
+            self.names.append(nm)
+            self.tab.cols.append(np.interp(xu, xd, np.r_[c[0], c[0], c]).tolist())
         # bow potential: dU_c/dbeta = -2 Tp d delta / d beta at the nock on the family (equilibrium of V there);
         # past brace (beta < 0) the nock is held at brace in that expression
         s_st = np.interp(xu, beta, s)
@@ -430,15 +503,34 @@ class ShotResult:
     t_end_ms: float = 0.0
     axle_release_N: float = 0.0
     t_first_taut_ms: float = 0.0
+    # audit BAL-03.1 F2: "axle" above is the load of the cam on its axle pin (string + cable force on the cam less
+    # the cam's inertia); the string + cable force on the cam alone (the first build's "axle load") is cam_load;
+    # clamp is the tip assembly on the limb (pin load less the tip rest's inertia); Ts is the cable tension from
+    # the cam's moment balance (I alpha included), not the static ratio. Per side.
+    cam_load_peak_N: float = 0.0
+    cam_load_peak_t_ms: float = 0.0
+    clamp_peak_N: float = 0.0
+    clamp_peak_t_ms: float = 0.0
+    limb_end_peak_N: float = 0.0
+    Ts_min_N: float = 0.0
+    Ts_min_t_ms: float = 0.0
+    cam_load_peak_on_N: float = 0.0
+    clamp_peak_on_N: float = 0.0
+    at_brace: dict[str, float] = field(default_factory=dict)  # every load at the nock's brace crossing (s = 0)
+    end_partition_J: dict[str, float] = field(default_factory=dict)  # the same partition at the end of the run
+    release_loads: dict[str, float] = field(default_factory=dict)  # the same at t = 0
 
 
 def simulate(
     f: Fields, m_bolt_g: float, e_shot_j: float, x_latched_B: float, zeta: float = ZETA_NOMINAL,
     rail_mu: float = RAIL_MU_NOMINAL, limb_loss: float = LIMB_LOSS_NOMINAL, dt_us: float = DT_US_NOMINAL,
     record_every_us: float = 10.0, crossbow_mass_g: float = 1880.79, t_max_ms: float = 40.0,
+    dry_fire_past_brace: bool = False,
 ) -> ShotResult:
     """One shot. e_shot_j: energy above brace held by the bow at release (nut-held latched state); the
-    bow starts where U_c - U_brace = e_shot_j. The nock starts at x_latched_B."""
+    bow starts where U_c - U_brace = e_shot_j. The nock starts at x_latched_B. A dry fire (m_bolt_g 0) stops at
+    the nock's brace crossing unless dry_fire_past_brace (then it runs to the bow's first stop, outside the
+    range where the past-brace extrapolation was checked: an indication for BAL-04, not a result)."""
     fam = f.fam
     ix = f.ix
     r, ky = fam.pin_r, fam.kink_y
@@ -451,6 +543,57 @@ def simulate(
     tab, tab_s = f.tab, f.tab_s
     f_fric = rail_mu * mb * G_ACC
     v_eta = 0.05  # m/s, smoothing of the limb-loss sign
+    I_USX, I_USY, I_PHI, I_TIP, I_DP, I_DS = (ix[k] for k in ("usx", "usy", "phi", "tip", "dp", "ds"))
+    I_VAXX, I_VAXY, I_VPHI, I_VTIP = (ix[k] for k in ("vaxx", "vaxy", "vphi", "vtip"))
+    I_AAXX, I_AAXY, I_APHI, I_ATIP = (ix[k] for k in ("aaxx", "aaxy", "aphi", "atip"))
+    bod = fam.bodies
+    has_b = bool(bod)
+    if has_b:
+        m_c, i_c = bod["cam_kg"], bod["cam_I_axle_kgm2"]
+        ccx, ccy = bod["cam_com_m"]
+        m_r, (crx, cry) = bod["tip_rest_kg"], bod["tip_rest_com_m"]
+        m_l, (clx, cly) = bod["limb_tip_rigid_kg"], bod["limb_tip_rigid_com_m"]
+    d2r = math.pi / 180.0
+
+    def loads(st, bd: float, bdd: float) -> tuple[float, ...]:
+        """Internal loads of one side (audit BAL-03.1 F2), from the cam and tip kinematics slaved to beta:
+        a = x'(beta) beta_dd + x''(beta) beta_dot^2. Newton-Euler on the cam gives the cable tension (moment about
+        the axle: I_A alpha + m_c r_c x a_A = Tp dp + Ts ds) and the pin load; the tip rest and the rigid limb tip
+        then give the load on the limb. Returns, in N, plan view:
+        (strings on the cam x, y; Ts; cam on its axle pin x, y; tip assembly on the limb at the clamp x, y;
+        at the end of draw_force's free limb x, y). Without bodies: Ts = T (Ts/Tp)(beta) and every load is the
+        string force on the cam (the first build)."""
+        row = st[10]
+        ten = st[2]
+        upx, upy = -row[I_UPX], -row[I_UPY]  # u_primary: from the cam toward the nock
+        usx, usy = row[I_USX], row[I_USY]
+        if not has_b:
+            ts = ten * row[I_RATIO]
+            fx, fy = ten * upx + ts * usx, ten * upy + ts * usy
+            return fx, fy, ts, fx, fy, fx, fy, fx, fy
+        b2 = bd * bd * 1e3
+        a_ax = row[I_VAXX] * bdd + row[I_AAXX] * b2  # axle acceleration, m/s^2
+        a_ay = row[I_VAXY] * bdd + row[I_AAXY] * b2
+        w_c = row[I_VPHI] * d2r * 1e3 * bd  # cam angular speed, rad/s
+        al_c = (row[I_VPHI] * bdd + row[I_APHI] * b2) * d2r * 1e3  # rad/s^2
+        ph = row[I_PHI] * d2r
+        c, s_ = math.cos(ph), math.sin(ph)
+        rcx, rcy = c * ccx - s_ * ccy, s_ * ccx + c * ccy
+        ts = (i_c * al_c + m_c * (rcx * a_ay - rcy * a_ax) - ten * row[I_DP] * 1e-3) / (row[I_DS] * 1e-3)
+        fx, fy = ten * upx + ts * usx, ten * upy + ts * usy
+        px = fx - m_c * (a_ax - al_c * rcy - w_c * w_c * rcx)
+        py = fy - m_c * (a_ay + al_c * rcx - w_c * w_c * rcy)
+        th = row[I_TIP] * d2r
+        ct, st_ = math.cos(th), math.sin(th)
+        w_t = row[I_VTIP] * d2r * 1e3 * bd
+        al_t = (row[I_VTIP] * bdd + row[I_ATIP] * b2) * d2r * 1e3
+        rrx, rry = ct * crx - st_ * cry, st_ * crx + ct * cry
+        qx = px - m_r * (a_ax - al_t * rry - w_t * w_t * rrx)
+        qy = py - m_r * (a_ay + al_t * rrx - w_t * w_t * rry)
+        rlx, rly = ct * clx - st_ * cly, st_ * clx + ct * cly
+        lx = qx - m_l * (a_ax - al_t * rly - w_t * w_t * rlx)
+        ly = qy - m_l * (a_ay + al_t * rlx - w_t * w_t * rly)
+        return fx, fy, ts, px, py, qx, qy, lx, ly
 
     def nock_mass(s: float) -> tuple[float, float]:
         ms, dms = tab_s.at(abs(s))
@@ -510,7 +653,8 @@ def simulate(
     sd = bd = 0.0
     contact = mb > 0.0
     xbolt, vbolt = s, 0.0  # bolt position along s and speed (m/s along s)
-    st0 = state(s, sd, b, bd)
+    a0 = acc(s, sd, b, bd, contact)
+    st0 = a0[3]
     e0 = st0[7]
     T_release, delta_release = st0[2], st0[4]
     loss = 0.0
@@ -520,26 +664,39 @@ def simulate(
     n_sep = 0
     t_last_sep = None
     exit_rec: dict[str, Any] = {}
-    peak = {"Tp": (st0[2], 0.0, s), "Ts": (st0[3], 0.0, s), "ax": (0.0, 0.0, s)}
-    peak_on = {"Tp": (st0[2], s), "Ts": (st0[3], s), "ax": (0.0, s)}
+
+    # The string force on the cam (as the first build reported it), the cable tension and the loads behind it, per
+    # side. The primary at the cam points toward the nock along the family's direction at this bow state (not
+    # corrected for the nock's offset from the family; under a degree while the bolt is on the string).
+    def quantities(st, bd_: float, bdd: float) -> tuple[dict[str, float], tuple[float, ...]]:
+        ld = loads(st, bd_, bdd)
+        return ({"Tp": st[2], "Ts": ld[2], "cam": math.hypot(ld[0], ld[1]), "pin": math.hypot(ld[3], ld[4]),
+                 "clamp": math.hypot(ld[5], ld[6]), "limb_end": math.hypot(ld[7], ld[8])}, ld)
+
+    q0, ld0 = quantities(st0, 0.0, a0[1])
+    peak = {k_: (v_, 0.0, s) for k_, v_ in q0.items()}
+    peak_on = {k_: (v_, s) for k_, v_ in q0.items()}
+    ts_min = (q0["Ts"], 0.0)
+
+    def update_peaks(q: dict[str, float], t_: float, s_: float, on: bool) -> None:
+        for k_, v_ in q.items():
+            if v_ > peak[k_][0]:
+                peak[k_] = (v_, t_, s_)
+            if on and v_ > peak_on[k_][0]:
+                peak_on[k_] = (v_, s_)
+
     slack_t = 0.0
     t_taut = None  # first instant the string carries tension after release
     hist: dict[str, list[float]] = {k_: [] for k_ in ("t_s", "s_mm", "bolt_s_mm", "v_nock_mps", "v_bolt_mps", "beta_mm",
-                                                       "Tp_N", "Ts_N", "axle_x_N", "axle_y_N", "axle_N", "delta_mm",
-                                                       "contact", "E_residual_J")}
+                                                       "Tp_N", "Ts_N", "Ts_static_ratio_N", "cam_x_N", "cam_y_N",
+                                                       "pin_x_N", "pin_y_N", "pin_N", "clamp_x_N", "clamp_y_N",
+                                                       "clamp_N", "limb_end_N", "delta_mm", "contact", "E_residual_J")}
     rec_n = max(1, int(round(record_every_us / dt_us)))
     resid_max = 0.0
     nock_brace_v = None
+    brace_state: dict[str, float] = {}
     step = 0
     n_max = int(t_max_ms * 1e-3 / dt)
-
-    def axle_load(st) -> tuple[float, float]:
-        row = st[10]
-        ten, ts = st[2], st[3]
-        # primary at the cam points from T toward the nock: -e
-        # primary at the cam toward the nock: the family's direction at this bow state (not corrected for the
-        # nock's offset from the family; the offset turns it by under a degree while the bolt is on the string)
-        return -ten * row[I_UPX] + ts * row[ix["usx"]], -ten * row[I_UPY] + ts * row[ix["usy"]]
 
     def total_energy(s_, sd_, b_, bd_, contact_, st_) -> float:
         ms, _ = nock_mass(s_)
@@ -547,6 +704,27 @@ def simulate(
         e = st_[7] + 0.5 * ms * sd_ * sd_ + 0.5 * mu * bd_ * bd_
         e += 0.5 * mb * (sd_ if contact_ else vbolt) ** 2
         return e
+
+    def partition(s_, sd_, b_, bd_, st_, v_bolt_) -> dict[str, float]:
+        """Where E_shot is at this instant (J). E_shot is the bow's energy above brace with the string at the
+        family's tension (strain included). If the string is slack the instant the nut lets go (nock narrower than
+        the nut), the strain energy the model's start holds above the slack state leaves the model at t = 0
+        (released_at_release_J; it goes into string motion, not modelled); negative if the start is stretched."""
+        ms_, _ = nock_mass(s_)
+        mu_ = st_[10][I_MU] * 1e-3
+        return {
+            "bolt_J": 0.5 * mb * v_bolt_ * v_bolt_,
+            "nock_string_KE_J": 0.5 * ms_ * sd_ * sd_,
+            "bow_KE_J": 0.5 * mu_ * bd_ * bd_,
+            "bow_PE_above_brace_J": st_[10][I_UC] - fam.U_brace,
+            "string_stretch_J": st_[7] - st_[10][I_UC],
+            "damping_and_limb_loss_J": loss,
+            "rail_friction_free_J": fric_free,
+            "recontact_loss_J": chatter,
+            "released_at_release_J": (fam.U_brace + e_shot_j) - e0,
+        }
+
+    exit_part: dict[str, float] = {}
 
     while step < n_max:
         a1 = acc(s, sd, b, bd, contact)
@@ -561,35 +739,28 @@ def simulate(
                 t_last_sep = t
                 xbolt, vbolt = s, sd
                 a1 = acc(s, sd, b, bd, contact)
+                exit_part = partition(s, sd, b, bd, a1[3], sd)
         st = a1[3]
         if st[2] <= 0.0:
             slack_t += dt
         elif t_taut is None:
             t_taut = t
-        ax_x, ax_y = axle_load(st)
-        axm = math.hypot(ax_x, ax_y)
-        if st[2] > peak["Tp"][0]:
-            peak["Tp"] = (st[2], t, s)
-        if st[3] > peak["Ts"][0]:
-            peak["Ts"] = (st[3], t, s)
-        if axm > peak["ax"][0]:
-            peak["ax"] = (axm, t, s)
-        if contact or mb == 0.0:
-            if st[2] > peak_on["Tp"][0]:
-                peak_on["Tp"] = (st[2], s)
-            if st[3] > peak_on["Ts"][0]:
-                peak_on["Ts"] = (st[3], s)
-            if axm > peak_on["ax"][0]:
-                peak_on["ax"] = (axm, s)
+        q, ld = quantities(st, bd, a1[1])
+        update_peaks(q, t, s, contact or mb == 0.0)
+        if q["Ts"] < ts_min[0]:
+            ts_min = (q["Ts"], t)
         if step % rec_n == 0:
             e_now = total_energy(s, sd, b, bd, contact, st) + loss + chatter + fric_free
             resid = e_now - e0
             resid_max = max(resid_max, abs(resid))
             for k_, v_ in (("t_s", t), ("s_mm", s), ("bolt_s_mm", s if contact else xbolt), ("v_nock_mps", -sd),
-                           ("v_bolt_mps", -(sd if contact else vbolt)), ("beta_mm", b), ("Tp_N", st[2]), ("Ts_N", st[3]),
-                           ("axle_x_N", ax_x), ("axle_y_N", ax_y), ("axle_N", axm), ("delta_mm", st[4]),
+                           ("v_bolt_mps", -(sd if contact else vbolt)), ("beta_mm", b), ("Tp_N", st[2]), ("Ts_N", ld[2]),
+                           ("Ts_static_ratio_N", st[3]), ("cam_x_N", ld[0]), ("cam_y_N", ld[1]), ("pin_x_N", ld[3]),
+                           ("pin_y_N", ld[4]), ("pin_N", q["pin"]), ("clamp_x_N", ld[5]), ("clamp_y_N", ld[6]),
+                           ("clamp_N", q["clamp"]), ("limb_end_N", q["limb_end"]), ("delta_mm", st[4]),
                            ("contact", 1.0 if contact else 0.0), ("E_residual_J", resid)):
                 hist[k_].append(float(v_))
+        sd_prev = sd
 
         def deriv(y, cont=contact):
             a = acc(y[0], y[1], y[2], y[3], cont)
@@ -620,17 +791,32 @@ def simulate(
                 s = xbolt
                 contact = True
         if s_prev > 0.0 >= s and nock_brace_v is None:
-            nock_brace_v = -sd
+            # The nock crosses brace inside this step: every quantity at s = 0 exactly, linear between the two ends
+            # of the step (audit BAL-03.1 F4: the dry fire used to report the last step before brace, which moved
+            # with dt and with the stretch-table grid).
+            w = s_prev / (s_prev - s) if s_prev > s else 1.0
+            a_e = acc(s, sd, b, bd, contact)
+            q_e, _ = quantities(a_e[3], bd, a_e[1])
+            q_b = {k_: q[k_] + w * (q_e[k_] - q[k_]) for k_ in q}
+            nock_brace_v = -(sd_prev + w * (sd - sd_prev))
+            t_b = t - dt + w * dt
+            brace_state = dict(q_b, t_ms=t_b * 1e3, v_mps=nock_brace_v)
             if mb == 0.0:
-                exit_rec = {"t": t, "s": s, "v": -sd}
-                break
-        # end: bolt gone for good
-        if mb > 0.0 and not contact and t_last_sep is not None:
-            if (s < 0.0 and sd > 0.0) or (t - t_last_sep) > 3e-3:
+                update_peaks(q_b, t_b, 0.0, True)
+                exit_rec = {"t": t_b, "s": 0.0, "v": nock_brace_v}
+                exit_part = partition(s, sd, b, bd, a_e[3], 0.0)
+                if not dry_fire_past_brace:
+                    # A dry fire stops at the brace crossing: past brace the bow's pose is extrapolated (checked to
+                    # beta -1.6 mm by audit BAL-03.1) and a dry fire goes much deeper; the after-brace peak is BAL-04's.
+                    break
+        # End of the run: the bolt gone for good (dry fire: the nock past brace), the nock past brace moving rearward
+        # and the bow turned back by the string (beta rising): the first stop of the limbs and cams is in the run.
+        # Fallback 3 ms after the last separation. (The first build stopped a dry fire at the brace crossing and a
+        # bolt run when the nock turned, whatever the bow was doing.)
+        if mb == 0.0 or (not contact and t_last_sep is not None):
+            if (s < 0.0 and sd > 0.0 and bd > 0.0) or (mb > 0.0 and (t - t_last_sep) > 3e-3):
                 break
     st = state(s, sd, b, bd)
-    ms, _ = nock_mass(s)
-    mu = st[10][I_MU] * 1e-3
     if mb > 0.0:
         v_exit = -vbolt
         t_exit = t_last_sep if t_last_sep is not None else t
@@ -640,20 +826,8 @@ def simulate(
     e_end = total_energy(s, sd, b, bd, contact, st)
     resid = e_end + loss + chatter + fric_free - e0
     ke_bolt = 0.5 * mb * v_exit * v_exit
-    part = {
-        "bolt_J": ke_bolt,
-        "nock_string_KE_J": 0.5 * ms * sd * sd,
-        "bow_KE_J": 0.5 * mu * bd * bd,
-        "bow_PE_above_brace_J": st[10][I_UC] - fam.U_brace,
-        "string_stretch_J": st[7] - st[10][I_UC],
-        "damping_and_limb_loss_J": loss - 0.0,
-        "rail_friction_free_J": fric_free,
-        "recontact_loss_J": chatter,
-        # E_shot is the bow's energy above brace with the string at the family's tension (strain included). If the
-        # string is slack the instant the nut lets go (nock narrower than the nut), its strain energy at the latch
-        # leaves the model at t = 0 (it goes into string motion, not modelled); negative if the start is stretched.
-        "released_at_release_J": (fam.U_brace + e_shot_j) - e0,
-    }
+    end_part = partition(s, sd, b, bd, st, v_exit)
+    part = exit_part or end_part
     # rail friction while in contact is inside `loss`; split it out for the table
     e_shot = float(e_shot_j)  # the input; e0 - U_brace differs from it by released_at_release_J
     recoil = {
@@ -664,16 +838,21 @@ def simulate(
     }
     return ShotResult(
         bolt_g=m_bolt_g, E_shot_J=e_shot, v_bolt_mps=v_exit, t_exit_ms=t_exit * 1e3,
-        s_exit_mm=float(xbolt if mb > 0 else s), separations=n_sep, KE_bolt_J=ke_bolt,
-        efficiency=ke_bolt / e_shot if mb > 0 else 0.0, exit_partition_J=part, energy_residual_J=resid,
+        s_exit_mm=float(xbolt if mb > 0 else exit_rec.get("s", s)), separations=n_sep, KE_bolt_J=ke_bolt,
+        efficiency=ke_bolt / e_shot if mb > 0 else 0.0, exit_partition_J=part, end_partition_J=end_part,
+        energy_residual_J=resid,
         energy_residual_max_J=max(resid_max, abs(resid)),
         Tp_peak_N=peak["Tp"][0], Tp_peak_t_ms=peak["Tp"][1] * 1e3, Tp_peak_s_mm=peak["Tp"][2],
         Ts_peak_N=peak["Ts"][0], Ts_peak_t_ms=peak["Ts"][1] * 1e3, Ts_peak_s_mm=peak["Ts"][2],
-        axle_peak_N=peak["ax"][0], axle_peak_t_ms=peak["ax"][1] * 1e3, axle_peak_s_mm=peak["ax"][2],
+        axle_peak_N=peak["pin"][0], axle_peak_t_ms=peak["pin"][1] * 1e3, axle_peak_s_mm=peak["pin"][2],
         T_release_N=T_release, delta_release_mm=delta_release, slack_ms=slack_t * 1e3,
         Tp_peak_on_N=peak_on["Tp"][0], Tp_peak_on_s_mm=peak_on["Tp"][1], Ts_peak_on_N=peak_on["Ts"][0],
-        axle_peak_on_N=peak_on["ax"][0], t_end_ms=t * 1e3, axle_release_N=math.hypot(*axle_load(st0)),
+        axle_peak_on_N=peak_on["pin"][0], t_end_ms=t * 1e3, axle_release_N=q0["pin"],
         t_first_taut_ms=(t_taut or 0.0) * 1e3,
+        cam_load_peak_N=peak["cam"][0], cam_load_peak_t_ms=peak["cam"][1] * 1e3, clamp_peak_N=peak["clamp"][0],
+        clamp_peak_t_ms=peak["clamp"][1] * 1e3, limb_end_peak_N=peak["limb_end"][0], Ts_min_N=ts_min[0],
+        Ts_min_t_ms=ts_min[1] * 1e3, cam_load_peak_on_N=peak_on["cam"][0], clamp_peak_on_N=peak_on["clamp"][0],
+        at_brace=brace_state, release_loads={k_: float(v_) for k_, v_ in q0.items()},
         nock_speed_brace_mps=nock_brace_v, recoil=recoil, history=hist,
         params={"ea_N": f.ea, "zeta": zeta, "rail_mu": rail_mu, "limb_loss": limb_loss, "dt_us": dt_us,
                 "kink_y": fam.kink_y, "x_latched_B": x_latched_B},

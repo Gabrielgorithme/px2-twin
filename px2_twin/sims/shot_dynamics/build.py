@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from px2_twin.core.schema import CadSnapshot, DesignSpec
-from px2_twin.sims.shot_dynamics.model import Family, Fields, build_family
+from px2_twin.sims.shot_dynamics.model import Family, Fields, build_family, rigid_bodies
 
 
 @dataclass
@@ -35,9 +35,9 @@ class Setup:
     length_kink_y: float | None
     wrap: dict | None = None
 
-    def fields(self, ea_n: float, k_at_brace: bool = False) -> Fields:
+    def fields(self, ea_n: float, k_at_brace: bool = False, **kw: Any) -> Fields:
         """Fields for one EA; the stretch table is built once per holder and reused."""
-        f = Fields(self.family, ea_n, self.cam_polyline, wrap_table=self.wrap, k_at_brace=k_at_brace)
+        f = Fields(self.family, ea_n, self.cam_polyline, wrap_table=self.wrap, k_at_brace=k_at_brace, **kw)
         self.wrap = f.wrap
         return f
 
@@ -81,6 +81,7 @@ def solve_family(design: DesignSpec, cad: CadSnapshot, kink_y: float | None, len
     od = merged_points(df_out)
     post = design.limbs_strings.secondary_post_B
     vm = virtual_mass(od, mm, post, cad.limb.free_length_mm, ky)
-    fam = build_family(od, vm, post, ky, cad.hook_pin_r_mm, source=source)
+    fam = build_family(od, vm, post, ky, cad.hook_pin_r_mm, source=source,
+                       bodies=rigid_bodies(mm, cad.limb.axle_offset_local))
     return Setup(family=fam, df_out=df_out, mass_model=mm, cam_polyline=cam_polyline(design, cad), kink_y=ky,
                  length_kink_y=length_kink_y)
