@@ -745,4 +745,91 @@ corner search. `::test_exact_contact_does_not_depend_on_the_facets` now uses the
 `::test_spec_whose_outlines_are_not_the_generators_is_not_refined` checks that a spec whose outlines are not the
 generator's is not refined.
 
-SEC88
+### 8.8 Rework: R14 and the rule list on the delivered export
+
+`python docs/trigger_v3/convergence_study.py audit_out/trig11r/conv_step.json 4 step` (72 runs, mechanics on the spec
+file, corner measure on `CORNER_EXPORT_K = 16`; R1 / R3 / R4 from the sim's unrounded corner outputs). Step, half and
+quarter step:
+
+### Solver step: preset (0.05 mm / 0.125 deg), half, quarter
+
+| case | mu | break deg (three levels) | spread deg | R3 mm | spread | R4 mm | spread | hold deg spread | pull N spread |
+|---|---|---|---|---|---|---|---|---|---|
+| nominal | 0.05 | 3.377686 / 3.377686 / 3.377686 | 0.000000 | 0.879 | 0.0e+00 | 0.375 | 0.000 | 0.000 | 0.00 |
+| nominal | 0.15 | 3.759033 / 3.759033 / 3.759033 | 0.000000 | 0.879 | 0.0e+00 | 0.318 | 0.000 | 0.000 | 0.00 |
+| nominal | 0.3 | 4.310547 / 4.310547 / 4.310547 | 0.000000 | 0.879 | 0.0e+00 | 0.235 | 0.000 | 0.000 | 0.00 |
+| pivot_nut[z]-0.048 | 0.05 | 3.378418 / 3.378418 / 3.378418 | 0.000000 | 0.879 | 0.0e+00 | 0.375 | 0.000 | 0.000 | 0.00 |
+| pivot_nut[z]-0.048 | 0.15 | 3.760498 / 3.760498 / 3.760498 | 0.000000 | 0.879 | 0.0e+00 | 0.318 | 0.000 | 0.000 | 0.00 |
+| pivot_nut[z]-0.048 | 0.3 | 4.313232 / 4.313232 / 4.313232 | 0.000000 | 0.879 | 0.0e+00 | 0.235 | 0.000 | 0.000 | 0.00 |
+| mc777_55 | 0.05 | 3.289795 / 3.289795 / 3.289795 | 0.000000 | 0.846 | 0.0e+00 | 0.352 | 0.000 | 0.000 | 0.00 |
+| mc777_55 | 0.15 | 3.700684 / 3.700684 / 3.700684 | 0.000000 | 0.846 | 0.0e+00 | 0.29 | 0.000 | 0.000 | 0.00 |
+| mc777_55 | 0.3 | 4.296387 / 4.296387 / 4.296387 | 0.000000 | 0.846 | 0.0e+00 | 0.202 | 0.000 | 0.000 | 0.00 |
+| mc777_102 | 0.05 | 3.334473 / 3.334473 / 3.334473 | 0.000000 | 0.859 | 0.0e+00 | 0.358 | 0.000 | 0.000 | 0.00 |
+| mc777_102 | 0.15 | 3.745850 / 3.745850 / 3.745850 | 0.000000 | 0.859 | 0.0e+00 | 0.296 | 0.000 | 0.000 | 0.00 |
+| mc777_102 | 0.3 | 4.342041 / 4.342041 / 4.342041 | 0.000000 | 0.859 | 0.0e+00 | 0.207 | 0.000 | 0.000 | 0.00 |
+| mc777_163 | 0.05 | 3.418457 / 3.418457 / 3.418457 | 0.000000 | 0.885 | 0.0e+00 | 0.371 | 0.000 | 0.000 | 0.00 |
+| mc777_163 | 0.15 | 3.828857 / 3.828857 / 3.828857 | 0.000000 | 0.885 | 0.0e+00 | 0.31 | 0.000 | 0.000 | 0.00 |
+| mc777_163 | 0.3 | 4.424072 / 4.424072 / 4.424072 | 0.000000 | 0.885 | 0.0e+00 | 0.222 | 0.000 | 0.000 | 0.00 |
+| mc777_131 | 0.05 | 3.318359 / 3.318359 / 3.318359 | 0.000000 | 0.859 | 0.0e+00 | 0.362 | 0.000 | 0.000 | 0.00 |
+| mc777_131 | 0.15 | 3.709717 / 3.709717 / 3.709717 | 0.000000 | 0.859 | 0.0e+00 | 0.304 | 0.000 | 0.000 | 0.00 |
+| mc777_131 | 0.3 | 4.276123 / 4.276123 / 4.276123 | 0.000000 | 0.859 | 0.0e+00 | 0.22 | 0.000 | 0.000 | 0.00 |
+| mc777_95 | 0.05 | 3.497559 / 3.497559 / 3.497559 | 0.000000 | 0.908 | 0.0e+00 | 0.384 | 0.000 | 0.000 | 0.00 |
+| mc777_95 | 0.15 | 3.904541 / 3.904541 / 3.904541 | 0.000000 | 0.908 | 0.0e+00 | 0.323 | 0.000 | 0.000 | 0.00 |
+| mc777_95 | 0.3 | 4.494873 / 4.494873 / 4.494873 | 0.000000 | 0.908 | 0.0e+00 | 0.235 | 0.000 | 0.000 | 0.00 |
+| mc777_193 | 0.05 | 3.421631 / 3.421631 / 3.421631 | 0.000000 | 0.892 | 0.0e+00 | 0.379 | 0.000 | 0.000 | 0.00 |
+| mc777_193 | 0.15 | 3.810547 / 3.810547 / 3.810547 | 0.000000 | 0.892 | 0.0e+00 | 0.321 | 0.000 | 0.000 | 0.00 |
+| mc777_193 | 0.3 | 4.374023 / 4.374023 / 4.374023 | 0.000000 | 0.892 | 0.0e+00 | 0.237 | 0.000 | 0.000 | 0.00 |
+
+Largest spread over 24 (case, mu): break_deg 0, R3_mm 0, R4_mm 0, hold_deg 0, pull_N 0
+Sear-trigger contact model in these runs: exact; poses that fell back to polygons: 0.
+Nut-sear contact model in these runs: exact; poses that fell back to polygons: 0.
+
+**0 of 24 (case, μ) differ** in break, R3, R1, hold, pull, N_ns and N_st. The largest R4 change is 0.000011 mm
+(unrounded), and R1 in the window moves by up to 0.00011 mm. Both contacts are exact, with 0 fallback poses. R14 holds
+on the delivered geometry.
+
+Rules on the delivered export, at the preset step (`python docs/trigger_v3/convergence_tables.py
+fails=audit_out/trig11r/conv_step.json`, 517 N):
+
+| case | mu | break deg | R3 mm | R4 mm | pull N | failing checks (value) |
+|---|---|---|---|---|---|---|
+| nominal | 0.05 | 3.378 | 0.879 | 0.375 | 18.15 | none |
+| nominal | 0.15 | 3.759 | 0.879 | 0.318 | 27.14 | none |
+| nominal | 0.3 | 4.311 | 0.879 | 0.235 | 36.67 | latch_corner_contact (0.235); R7 break outside 2-4 deg (4.311) |
+| pivot_nut[z]-0.048 | 0.05 | 3.378 | 0.879 | 0.375 | 18.06 | none |
+| pivot_nut[z]-0.048 | 0.15 | 3.760 | 0.879 | 0.318 | 26.93 | none |
+| pivot_nut[z]-0.048 | 0.3 | 4.313 | 0.879 | 0.235 | 36.18 | latch_corner_contact (0.235); R7 break outside 2-4 deg (4.313) |
+| mc777_55 | 0.05 | 3.290 | 0.846 | 0.352 | 17.64 | none |
+| mc777_55 | 0.15 | 3.701 | 0.846 | 0.29 | 26.37 | latch_corner_contact (0.29) |
+| mc777_55 | 0.3 | 4.296 | 0.846 | 0.202 | 35.37 | latch_corner_contact (0.202); R7 break outside 2-4 deg (4.296) |
+| mc777_102 | 0.05 | 3.334 | 0.859 | 0.358 | 17.53 | none |
+| mc777_102 | 0.15 | 3.746 | 0.859 | 0.296 | 26.08 | latch_corner_contact (0.296) |
+| mc777_102 | 0.3 | 4.342 | 0.859 | 0.207 | 34.81 | latch_corner_contact (0.207); R7 break outside 2-4 deg (4.342) |
+| mc777_163 | 0.05 | 3.418 | 0.885 | 0.371 | 17.78 | none |
+| mc777_163 | 0.15 | 3.829 | 0.885 | 0.31 | 26.4 | none |
+| mc777_163 | 0.3 | 4.424 | 0.885 | 0.222 | 35.19 | latch_corner_contact (0.222); R7 break outside 2-4 deg (4.424) |
+| mc777_131 | 0.05 | 3.318 | 0.859 | 0.362 | 17.96 | none |
+| mc777_131 | 0.15 | 3.710 | 0.859 | 0.304 | 26.9 | none |
+| mc777_131 | 0.3 | 4.276 | 0.859 | 0.22 | 36.31 | latch_corner_contact (0.22); R7 break outside 2-4 deg (4.276) |
+| mc777_95 | 0.05 | 3.498 | 0.908 | 0.384 | 17.91 | none |
+| mc777_95 | 0.15 | 3.905 | 0.908 | 0.323 | 26.49 | none |
+| mc777_95 | 0.3 | 4.495 | 0.908 | 0.235 | 35.22 | latch_corner_contact (0.235); R7 break outside 2-4 deg (4.495) |
+| mc777_193 | 0.05 | 3.422 | 0.892 | 0.379 | 17.77 | none |
+| mc777_193 | 0.15 | 3.811 | 0.892 | 0.321 | 26.36 | none |
+| mc777_193 | 0.3 | 4.374 | 0.892 | 0.237 | 35.14 | latch_corner_contact (0.237); R7 break outside 2-4 deg (4.374) |
+
+Changes from 8.6:
+- mc777_102 at μ 0.15 now FAILs R4 in the twin's own check (0.296). Before, the check passed it at 0.303 on the k = 1
+  export.
+- Every other PASS / FAIL is unchanged.
+- R7 (break 4.276–4.495°) and R4 (0.202–0.237 mm) fail at μ 0.30 in all 8 geometries.
+- R4 fails at μ 0.15 on mc777_55 (0.290) and mc777_102 (0.296).
+- At μ 0.05 everything passes.
+- The R8 contact-statics disagreement (8.6, SUP-1796079103) is unchanged.
+
+The dry contact (μ 0.30) fails R4 and R7 everywhere, so the release relies on oil.
+
+Look at the part: `python -m tools.latch_audit --preset trigger_v3_candidate --tool-r 1.0 --out audit_out/trig11r/audit`.
+The render is unchanged from 8.1: the nose dowel is on the catch insert flat about 1.35 mm from the catch edge break,
+and the tail dowel is at the start of the release edge break at pre-break. No geometry was changed in this task.
+
