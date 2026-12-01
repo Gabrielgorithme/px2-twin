@@ -1,0 +1,123 @@
+# Cam grooves, hook bearing edge, right-hand tip clamps (CAD-11, read-only)
+
+2026-12-01, MSI. Source: part documents opened read-only one at a time (LeftCam, MirrorLeftCam, PlateSliderV3, PlateSliderV3_M, NutV2, SliderSpacer, LimbClamp, MirrorLimbClamp, ExtLimbClamp, MirrorExtLimbClamp, LimbClampSpacer, MirrorLimbClampSpacer, 25mm Limb), closed unsaved. PX2.SLDASM not opened. Placement from the CAD-01 SolidWorks transforms (Load). All values are CAD geometry (sketch entities, feature dimensions, analytic faces); derived numbers are computed from them by `data/cad_exports/tools/build_cad11.py` (24/24 self-checks). Nothing is measured; no mesh is used.
+
+Data: `data/cad_snapshots/2026-12-01_cam_grooves_hooks.json`. Raw reads: `data/cad_exports/2026-12-01_CAD-11_raw/`.
+
+## 1. Cam tracks (cam frame = LeftCam part x-y, the frame of the twin's snapshot)
+
+![cam tracks](cam_grooves_hooks_cam.png)
+
+The groove section is the same on both tracks. It is 3.0 wide (D2@Sketch4 / D2@Sketch3) and 1.5 deep (D1), measured from the outline inward. Both bottom corners carry Fillet4 R1.49, so the bottom is almost a semicircle centred 0.007 mm inside the outline. A Ø3 cord therefore sits with its centre on the outline, which is the pitch curve. The lips have no edge break (90°).
+
+### Primary (CompCurve2 → Cut-Sweep2)
+
+The twin's R6 corner from 180° to 61.9° is not what the part has. Going outward from the fixed point (0.439, −32.507):
+
+| # | Entity | Geometry | Length | Groove |
+|---|---|---|---|---|
+| 1 | R33 arc | centre (0.4394, 0.4932), 270° → 180° | 51.836 | yes, bottom R31.5 |
+| 2 | flat | x −32.5606, y 0.4932 → 7.3720 (direction +y from R33 to R6) | 6.879 | yes, bottom plane x −31.064 |
+| 3 | R6 arc | centre (−26.5606, 7.3720), 180° → **132.079°** | 5.018 | yes, bottom R4.503 |
+| 4 | straight, tangent | (−30.5815, 11.8253) → (−13.4761, 27.2698), direction (0.7422, 0.6702) | **23.046** | yes |
+| 5 | R8 hub arc | centre (−8.1149, 21.3320), 132.079° → −21.794° | 21.485 | yes, bottom R6.503 |
+| end | groove cap | (−0.6867, 18.3618) | | flat end cap where the hub meets the flank line |
+
+- **Guided length** from the fixed point to the groove end: **108.264 mm**. The twin's track is 71.083 mm. The CAD agrees with the twin over the first **63.733 mm** (up to 132.079°).
+- **Twin's R6 from 132.079° to 61.9°.** The part has this arc as an outline of Sketch9 only, and it lies inside Boss-Extrude7. No body edge and no groove follow it. The auditor's mesh read is confirmed: 131.82° against 132.079°, a 23.03 mm flat against 23.046, and a "corner R 6.51", which is the R8 hub's groove bottom, 6.503.
+- **The other end.** Past the fixed point the groove continues: R10 → line 9.386 → R4 (Fillet2) → R7.5 axle hub, ending at (0.5638, 7.4788).
+- **The flat that begins at 180°** is grooved over its whole 6.879 mm. So is the R33 arc. At the rear stop on the hooks the string leaves the R6 at 179.94° (STR-09, request SUP-1796099306) and then lies in a groove on the flat and on R33. No groove ends inside that range.
+
+### Cable (CompCurve1 → Cut-Sweep1)
+
+- **R28** (centre (−3.8771, −0.4287)) ends at **56.528°**; the twin has 56.5.
+- **What follows R28.** An **R5 corner**, centre (8.8080, 18.7569). It is internally tangent: the centre is 23.000 from the R28 centre, on the same ray. It runs 56.53° → 166.12° about its own centre, 9.564 mm, and is **grooved** with bottom R3.50. The groove ends at the end of R5, at (3.9540, 19.9565), where the flank line to the axle begins. Fillet4 rounds that end.
+- **Can a cable bear on R5?** Yes. It is a grooved R5 pitch, so the cord centreline radius is 5.0 there.
+- **Guided length** from the cable fixed point (5.534, −14.684) to the groove end: 70.584 mm. The twin's R8 + R28 is 61.003 mm.
+
+### Both sides
+
+MirrorLeftCam is a MirrorStock of LeftCam. All 303 analytic faces match after z → −z, and the volumes are 7099.237 / 7099.230 mm³. The −y cam has the same tracks, with a difference of 0.
+
+Two other full-circle grooves exist and are not string tracks of the twin:
+- Cut-Revolve1, round the R6.45 hub at (16.351, −7.859), primary layer;
+- Cut-Revolve2, round the R8 hub, cable layer.
+
+## 2. Carriage hooks
+
+![hook section](cam_grooves_hooks_hook.png)
+
+### What the string touches
+
+- **The seat notch.** Each plate (PlateSliderV3-4 at y 8.1…10.0; PlateSliderV3_M-2 at y −10.0…−8.1, 1.9 thick) has a rear-facing seat notch drawn in Sketch1.
+  - The notch is two R1.5 quarter arcs (D14) joined by a straight, under an R0.82 upper lip.
+  - The straight leans back 10.18° from z_C.
+  - At the height of the notch bottom the plate exists only for x_C ≥ −1.156.
+- **Where the cord seats.** Pulled toward the cams, the cord slides down the straight into the lower R1.5 arc. The arc's centre is the cord centre: **C(−2.656, 18.669)**.
+- **Where the cord leaves each plate.** At the outer face, **|y| = 10.000**, round the edge between the notch surface and that face.
+- **Edge break: none (sharp, 90°).** All PlateSliderV3 fillets have their axes along the plate normal, so they round profile corners only:
+  - Fillet1 R3.5 ×3, Fillet3 R1, Fillet4 R0.5, Fillet5 R3.
+  - There is no chamfer.
+  - PlateSliderV3_M is a derived Stock of V3. Its only addition is a Ø3 hole with a 1.5 × 45° countersink for M3x20 Countersunk-1.
+- **+y against −y.** No difference in the hook: same profile, and face levels symmetric to 1e-4 mm.
+
+| Point | C | Off the notch axis | Note |
+|---|---|---|---|
+| notch bottom (cord seated) | (−2.656, 18.669) | 0 | CAD |
+| handoff seat | (−2.8, 19.5) | 0.005 | 0.843 up the notch; the cord does not stay there under a forward pull |
+| latch_contact seat | (−1.914, 18.760) | **0.746** | a Ø3 cord drawn there overlaps the plate by 0.746 mm |
+
+**Bearing edge in frame B**, at the height of the seated cord:
+- Load saved pose (stowed): (−4.322, ±10.0, 17.798).
+- Full draw, using the CAD-02 offline placement (not a SolidWorks solve): (−181.974, ±10.0, 24.934).
+- With the carriage upright, the seated cord centre is at z_B 24.67, which is 0.72 below the CAD Load string (25.389).
+
+### Kink construction (audit STR-09.2 O2)
+
+One rule for both holders: a centreline arc of radius 1.5 + edge break, centred on the edge's centre of curvature.
+
+| Holder | Edge | Arc centre \|y\| | Arc R |
+|---|---|---|---|
+| hooks | sharp edge at 10.000 | **10.000** | 1.5 |
+| nut, same rule | concave R2.25 face (centre B(−184.105, 25.083)), edges at ±3.4 broken by Fillet4 R0.5 | **2.900** | 2.0 |
+| nut, CAD string sketch (today's twin) | corner at 3.4 + 1.5, R1.5, 85.08° turn | 3.5236 | 1.5 |
+
+### Between the plates (y −8.1 … 8.1)
+
+| Part | Where (C) | Touches the cord? |
+|---|---|---|
+| SliderSpacer-1 (16.2 long, y ±8.1, gap 0 to both plates; clamped by M3x20 Countersunk-1 into V3's M3 tapped hole) | straight sides at x 2.18…9.28, z 21.56…26.75; R3 corners | no, least gap **5.85** |
+| 3x7.5 Dowel-1/-2 (closer-rod stubs, y ±10 → ±2.5) | (5.32, 11.0) | no, 7.7 below |
+| 3x33 Dowel-2 (rear pin) | (0, 0) | no |
+| anything at \|y\| 5.352 | none | 5.352 was the 2026-11-29 string-sketch kink at a 5.25 nut face (CAD-02) |
+
+### What backs the plates against a load along y toward y 0 (audit STR-09.2 O3)
+
+- **SliderSpacer.** It is a compression strut over the full gap (gap 0). Its nearest straight side is 4.84 forward of, and its lower edge 2.89 above, the notch bottom.
+- **Body MidPlateV2.** Outer faces at y ±7.5 (CAD_CHANGES_2026-11-29 step 1, cited, not re-read), 0.6 inside the plate inner faces. Body top at z_B 23.0, which is z_C 17.0 with the carriage upright.
+- **Free height of each plate above the body top:**
+  - 1.669 to the notch bottom;
+  - 2.500 to the handoff seat;
+  - plate top at z_C 26.91.
+- **Rear pin.** 3x33 dowel through both plates at C(0, 0). The 4.3x0 slider inner end is at y ±3.2.
+- **Both sides are the same.** Which of these parts carries the side load is not computed here.
+
+## 3. Nock
+
+No bolt is modelled. None of the 211 components is a bolt or nock. BoltSpring is hidden, and BoltGuide is a body part. **The nock width where the string bears, and its y position, have to be asked of Gabriel.**
+
+## 4. Right-hand tip clamps (request CAD-1796104425)
+
+- **The parts.** MirrorLimbClamp, MirrorExtLimbClamp and MirrorLimbClampSpacer are MirrorStock copies of the left parts, with identical volumes. The slot is 5.0 wide (LimbClamp Sketch1 D2) and 20 long.
+- **Mirror planes,** derived from the SolidWorks transforms of each original/mirror instance pair: LimbClamp and LeftCam about **y 0.0000**; limbs 1/3 and 2/4 about **y −0.0500**. The mirror features themselves were not opened.
+
+| Clamp | Limb | Slot walls m | Interference | Clearance | Clamp end past limb end |
+|---|---|---|---|---|---|
+| LimbClamp-1 | Limb-1 | −2.5000 / +2.5000 | 0 | 0 | 0 |
+| LimbClamp-2 | Limb-2 | −2.5000 / +2.5000 | 0 | 0 | 0 |
+| MirrorLimbClamp-1 | Limb-3 | −2.5907 / +2.4093 | **0.0907** | 0.0907 | **0.0422** |
+| MirrorLimbClamp-2 | Limb-4 | −2.5907 / +2.4093 | **0.0907** | 0.0907 | **0.0422** |
+
+- The auditor's mesh figures are confirmed to 1e-4: −2.5906 / +2.4094 and 0.0423.
+- Over the 20 × 20 flat the interference is 36.3 mm³ per limb.
+- `limb_tip_clamp` "gap 0, no squeeze" holds for the left limbs only.

@@ -478,7 +478,7 @@ between = {
                            "derived from PlateSliderV3_M stock; CAD-01 Load transform", "screw": "M3x20 Countersunk-1 through its Ø3 hole at C%s" % r(hole_C),
                            "least_gap_to_seated_cord_mm": r(dmin, 3)},
         "3x7.5 Dowel-1/-2 (closer-rod stubs)": {"C": [5.3225, 11.0], "y_B": "10.0 to 2.5 and -10.0 to -2.5 (7.5 long, inward from the outer face)",
-                                                "note": "inner ends free, 5.0 mm apart; 7.8 mm below the channel bottom"},
+                                                "note": "inner ends free, 5.0 mm apart; axis 7.67 mm below the notch bottom (C z 11.0 vs 18.669)"},
         "3x33 Dowel-2 (rear pin)": {"C": [0.0, 0.0], "y_B": "15.5 to -17.5", "note": "19.5 below the seat"},
         "the_5.352_of_the_old_sketch": "no carriage part has a face or axis at |y| 5.352: it was the 2026-11-29 string-sketch kink y "
                                        "at a 5.25 nut face (CAD-02), not a carriage feature",
