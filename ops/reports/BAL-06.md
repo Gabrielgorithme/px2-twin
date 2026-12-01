@@ -100,4 +100,4 @@ High: 0.80 (first submission), 0.85 (second, partly from BAL-02), now **0.86**, 
 - Calibration (doc §7): measured draw curve + chronograph with two bolt masses + a let-down curve.
 - SUP: findings 1–4 above. NORTH_STAR not edited.
 
-pytest: PENDING
+pytest: `python -m pytest -q -p no:cacheprovider` on 9d26442 (full suite, run once, alone, on WINDER, 09:39–10:03; the commit on top changes only this line of ops/reports): exit 0, 365 dots, no F or E, 100 %; warnings only (fastapi testclient deprecation, scipy IntegrationWarning in draw_force test_sections_ripped). Took 24 min.
