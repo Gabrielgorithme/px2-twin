@@ -1,0 +1,130 @@
+{
+  "name": "asbuilt_2026_12_01",
+  "description": "asbuilt_2026_11_30 updated with CAD-02's as-built snapshot data/cad_snapshots/2026-12-01_asbuilt.json (CORE-09). Changed from asbuilt_2026_11_30: mid_bore_inner_y_mm 4.5 -> 3.2, read from the CAD (y_extents.4.3x0_Oblong_Slider_rear_pin_+y.inner_end_y; the CAD-01 pack mesh gives the same 3.2; feeds slider_beam). Assumed, not read from the CAD: grip_radius_mm 227.46 -> 216.77, the radius of the ArmSpacer-1 side-profile centroid (lever_grip; the CAD has no grip feature, the hand-on-ArmSpacer choice is an assumption; ArmSpacer spans 203.21..227.46 from the pivot). Confirmed by the CAD-02 snapshot and kept: out_bore_outer_y_mm 14.5 (2x2 Oblong Slider outer end), plate_y_band 8.1..10.0 (PlateSliderV3-4), t_midarm_mm 2.5 (each midarm plate is 2.5 thick at the rear pin: PlateMidarmV2-2 levels 0.5 / 3.0, PlateMidarmV2_M-1 -2.0 / 0.5), limb thickness 5.0, slider across flats 4.1 (CAD-01 mesh). Kept from asbuilt_2026_11_30 as read there from the 2026-11-30 snapshots: crank 86.4, midarm 125.4, lever pivot, zR 6, zF 17, dx 20, closer rod C(5.32, 11), Rc 17, arc 104, slot width 4.2, plate levels, dowel 3.0, nut thickness 6.8, bolt groove 3.0, CAD lever tip -3.042 / -1.743. Kept from before although the CAD differs or does not give the value: nut pivot z 17.0 (sim) vs CAD 16.0 (explained, TRIG-14; the simulator's nut outline is not NutV2); nut material 7075-T6 and sear material 4140 steel vs CAD 6061-T6 (drift, left red on purpose: set by TRIG-09 / TRIG-10, assigned in the CAD by CAD-05); nut stop angles -15 / 46 deg (assumed, the CAD has no stop); trigger finger radius 38.0 (assumed, on the blade's front edge 12.54..45.92); nut/sear contact radius 1.0 (assumed); bolt nock tang 2.5 (CAD_CHANGES sec. 10 decision, no bolt part); string seat C(-2.8, 19.5) (HANDOFF, 0.005 mm off the CAD channel axis); string geometry of the CadSnapshot 2026-11-29_baseline (half 166.50 against the CAD sketch 164.81, drift until STR-11); 20 mm limbs, E 35 GPa assumed, primary +20 mm (Gabriel's decisions, CAD not updated); secondary post B(-188.187, 27.677) and the mirrored -y side (CAD -y post 0.1 off, A. Handles offset); midarm_gap_half_mm 0.5 and the midarm pair mirrored about y 0 with a 1 mm gap (NOT confirmed by the CAD: the CAD pair is face to face with no gap, +y plate 0.5..3.0 and -y plate -2.0..0.5, so 0.5 is the joint face of a pair that sits 0.5 mm off centre, mate Distance1 = 0.55; the DesignSpec cannot hold an off-centre pair, so slider_beam still loads the rear pin over +-(0.5..3.0); with the CAD band its D2 dowel bending is 214.70 MPa and flank 31.37 MPa against 187.47 / 28.91 here, simulated, audit CORE-09.1, request to TRIG for TRIG-17; row derived:midarm_neg_band_y stays red). Run python -m tools.drift --preset asbuilt_2026_12_01.",
+  "limbs_strings": {
+    "limb_width_mm": 20.0,
+    "limb_thickness_mm": 5.0,
+    "limbs_per_cam": 2,
+    "E_GPa": 35.0,
+    "E_provenance": "assumed",
+    "section_mode": "scaled_25mm",
+    "delta_Lp_mm": 20.0,
+    "delta_Ls_mm": 0.0,
+    "secondary_post_B": [
+      -188.187,
+      27.677
+    ]
+  },
+  "carriage": {
+    "zR": 6.0,
+    "zF": 17.0,
+    "dx": 20.0,
+    "hx": -2.8,
+    "zs": 25.5,
+    "qx": 0.0,
+    "qz": 0.0,
+    "has_closer_rod": true,
+    "closer_rod_C": [
+      5.32,
+      11.0
+    ],
+    "rear_stop_x_B": -183.52
+  },
+  "plates_sliders": {
+    "t_mid_mm": 4.0,
+    "t_out_mm": 2.0,
+    "mid_outer_y_mm": 7.5,
+    "out_inner_y_mm": 10.5,
+    "out_bore_outer_y_mm": 14.5,
+    "mid_bore_inner_y_mm": 3.2,
+    "plate_y_band": [
+      8.1,
+      10.0
+    ],
+    "t_midarm_mm": 2.5,
+    "midarm_gap_half_mm": 0.5,
+    "slider_flat_mm": 3.0,
+    "slider_across_flats_mm": 4.1,
+    "slider_bore_mm": 3.0,
+    "slot_width_mm": 4.2,
+    "slot_wall_clearance_mm": 0.05,
+    "E_slider_MPa": 3500.0,
+    "dowel_d_mm": 3.0,
+    "dowel_E_MPa": 210000.0,
+    "K_uneven": 1.1,
+    "pin_bending_a_mm": 1.8,
+    "mu": 0.2,
+    "use_legacy_y_stations": false
+  },
+  "lever": {
+    "pivot_B": [
+      -229.89,
+      6.0
+    ],
+    "crank_radius_mm": 86.4,
+    "midarm_length_mm": 125.4,
+    "grip_radius_mm": 216.77,
+    "usable_angle_deg": 112.0,
+    "max_cad_angle_deg": 135.0
+  },
+  "stow": {
+    "Rc_mm": 17.0,
+    "arc_deg": 104.0,
+    "overshoot_zone_mm": 400.0,
+    "zmax_mm": 23.0,
+    "lever_tip_x_B": 0.0,
+    "lever_top_z_B": -2.4,
+    "cad_lever_tip_x_B": -3.042,
+    "cad_lever_top_z_B": -1.743
+  },
+  "latch": {
+    "nut_pivot_B": [
+      -185.99,
+      17.0
+    ],
+    "mu": 0.15,
+    "travel_max_mm": 40.0,
+    "rear_curve_enabled": false,
+    "nut_th_min_deg": -15.0,
+    "nut_th_max_deg": 46.0,
+    "closer_offset_B": [
+      0.0,
+      0.0
+    ],
+    "trigger_finger_radius_mm": 38.0,
+    "trigger_spring_torque_Nmm": 30.0,
+    "sear_spring_torque_Nmm": 15.0,
+    "nut_material_E_MPa": 71000.0,
+    "nut_sear_contact_radius_mm": 1.0,
+    "nut_thickness_mm": 6.8,
+    "profile_spec_file": null,
+    "bolt_groove_width_mm": 3.0,
+    "bolt_nock_tang_width_mm": 2.5,
+    "bolt_groove_floor_z_B": 22.5,
+    "nut_yield_MPa": 503.0,
+    "nut_material_name": "7075-T6",
+    "sear_material_name": "4140 steel"
+  },
+  "limits": {
+    "w300_static_limit_MPa": 60.0,
+    "flank_pressure_target_MPa": 30.0,
+    "pin_bending_limit_MPa": 500.0,
+    "hand_force_limit_N": 150.0,
+    "limb_strain_warn_pct": 1.2,
+    "limb_strain_fail_pct": 1.5,
+    "crank_min_reach_margin_mm": 1.0,
+    "latch_max_interf_mm": 0.05
+  },
+  "solver": {
+    "draw_step_mm": 0.5,
+    "elastica_rk4_steps": 60,
+    "cam_polyline_step_mm": 0.025,
+    "carriage_samples": 300,
+    "beam_dy_mm": 0.025,
+    "stow_steps": 360,
+    "latch_travel_step_mm": 0.05,
+    "latch_frame_spacing_mm": 0.5,
+    "latch_trigger_step_deg": 0.25,
+    "latch_convergence_check": true
+  }
+}
