@@ -1,6 +1,6 @@
 {
  "task": "CORE-01",
- "state": "audited",
+ "state": "done",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -150,12 +150,19 @@
    "to": "audited",
    "by": "AUD-M",
    "note": "audit #3 pass"
+  },
+  {
+   "t": "2026-12-01T01:40:12+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/CORE-01",
- "by": "AUD-M",
- "time": "2026-12-01T01:25:00+01:00",
- "note": "audit #3 pass",
+ "by": "SUP",
+ "time": "2026-12-01T01:40:12+01:00",
+ "note": "merged into main",
  "commit": "5e7d6ff82e034776eabb79f0076a3cbba43df824",
  "auditor": "AUD-M"
 }
