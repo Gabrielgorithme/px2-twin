@@ -19,3 +19,9 @@
 {"t": "2026-12-01T04:13:03+01:00", "pc": "MSI", "kind": "info", "text": "CAD-09: second SLDWORKS kill. Read-only PX2 open; script EditRebuild3 + whats_wrong + snapshot_positions/compare_positions + feature error scan ran >11 min at ~1 core CPU (MCP job 21). Killed, restarting. Nothing saved (opened ReadOnly)."}
 {"t": "2026-12-01T04:43:46+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-11 done: Identity guard: name field, exact address, a fix that survives a hand-resolved merge"}
 {"t": "2026-12-01T04:51:06+01:00", "pc": "MSI", "kind": "milestone", "text": "BAL-01 done: Moving-mass model"}
+{"t": "2026-12-01T05:40:42+01:00", "pc": "MSI", "kind": "milestone", "text": "TRIG-01 done: Step-independent break detection (review B4)"}
+{"t": "2026-12-01T05:41:01+01:00", "pc": "MSI", "kind": "info", "text": "MSI CAD-10: first push of task/CAD-10 at submit was rejected by GitHub (remote unpack failed: index-pack failed); the same push succeeded on retry one minute later. No other tool problem this session."}
+{"t": "2026-12-01T06:17:44+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-09 done: Drift detector on CAD-02's as-built snapshot"}
+{"t": "2026-12-01T06:22:35+01:00", "pc": "MSI", "kind": "info", "text": "MSI CAD-09 rework: python -m pytest -q reached 82 % in 25 min and was stopped by the session's background limit (PC loaded by other lanes); rerun started with a 90 min limit"}
+{"t": "2026-12-01T06:28:01+01:00", "pc": "MSI", "kind": "info", "text": "AUD-M on MSI: slow during CORE-03 audit, full pytest and a 10-run engine identity check each took over 10 min when run side by side"}
+{"t": "2026-12-01T06:41:29+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-09 done: Draw curve to the rear stop and at the latched position"}

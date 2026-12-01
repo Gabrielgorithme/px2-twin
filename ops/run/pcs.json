@@ -47,6 +47,11 @@
      "role": "auditor",
      "cad": true,
      "model": "fable"
+    },
+    {
+     "name": "AUD-M2",
+     "role": "auditor",
+     "model": "fable"
     }
    ]
   },
