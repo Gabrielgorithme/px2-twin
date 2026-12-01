@@ -22,10 +22,15 @@ elastica that starts there, and held by one-sided contacts:
 * M3x6 head, optional: a rigid stop at n +3.000 over s 9.18..14.68 (head dia 5.5 at s 11.9345). Off by
   default; the gap to it is always reported.
 
-Contacts are penalty springs at sample points inside the elements (nodes and mid-points), with the
-face-offset term linearised (the contact point of a section sits t/2 sin(w') from the section). Active sets
-are iterated to convergence. Penalty stiffness is proportional to EI, so positions and strains stay exactly
-independent of E when the cushion is off. The axial force of the free limb acts on the whole segment
+Rigid supports (holder, retainer, screw head) are one-sided point contacts placed at the minimum of the
+continuous gap between the limb face and the part's surface, so the contact walks smoothly along the
+surface as the load rises (fixed sample points made the response jump from point to point). The limb face
+is the mid-plane offset by (t/2) sqrt(1 + w'^2) along n, linearised about the current slope (Newton), so
+the contact force also carries its moment about the section. Each contact is a penalty spring
+(k = penalty_per_EI * EI, so positions and strains stay exactly independent of E when the cushion is off);
+contact points and slopes are iterated to convergence. Surfaces stop where their slope reaches 45 deg (the
+limb is never steeper than about 6 deg there). The cushion is a sampled one-sided Winkler foundation.
+Bending moments are taken by statics (end loads plus contact forces), not from element curvature. The axial force of the free limb acts on the whole segment
 (geometric stiffness; axial reaction assumed at the butt, s = -58), and the junction moves back by
 int 1/2 w'^2 ds from the butt (consistent with that geometric stiffness).
 
@@ -476,8 +481,8 @@ class RootModel:
                 new.extend((name, s_m, g_m) for s_m, g_m in sorted(found))
             return new, gs < 0.0
 
-        def same(p1, p2):
-            return len(p1) == len(p2) and all(a[0] == b[0] and abs(a[1] - b[1]) < 1e-4 for a, b in zip(p1, p2))
+        def same(p1, p2, tol):
+            return len(p1) == len(p2) and all(a[0] == b[0] and abs(a[1] - b[1]) < tol for a, b in zip(p1, p2))
 
         def strip(p3):
             return [(a, b) for a, b, _ in p3]
@@ -488,26 +493,33 @@ class RootModel:
             ok = False
             u = None
             u_prev = self._u_last if start == 0 else None
-            for _ in range(40):
+            loose = None  # converged to slopes 1e-8 / contact s 1e-4 mm: accepted if 1e-10 / 1e-6 is not reached
+            for _ in range(60):
                 u = lin(pts, cact, u_prev)
                 if u is None:
                     break
                 new3, gneg = update(pts, u)
                 new_c = gneg & cush
                 new_pts = strip(new3)
-                if (same(new_pts, pts) and np.array_equal(new_c, cact) and u_prev is not None
-                        and float(np.abs(u[1::2] - u_prev[1::2]).max()) < 1e-8):
+                dth = float(np.abs(u[1::2] - u_prev[1::2]).max()) if u_prev is not None else np.inf
+                if same(new_pts, pts, 1e-4) and np.array_equal(new_c, cact) and dth < 1e-8:
                     gmax = max((g_ for _, _, g_ in new3), default=-1.0)
                     if gmax <= 0.0:
-                        ok = True
-                        break
-                    # converged with a contact that pulls: release the most open one
-                    i_open = int(np.argmax([g_ for _, _, g_ in new3]))
-                    new_pts = [q for i, q in enumerate(new_pts) if i != i_open]
+                        loose = (u, pts, cact)
+                        if same(new_pts, pts, 1e-6) and dth < 1e-10:
+                            ok = True
+                            break
+                    else:
+                        # converged with a contact that pulls: release the most open one
+                        i_open = int(np.argmax([g_ for _, _, g_ in new3]))
+                        new_pts = [q for i, q in enumerate(new_pts) if i != i_open]
                 u_prev = u
                 if not new_pts:  # lost every rigid contact: keep the start set
                     new_pts = list(self._pts0)
                 pts, cact = new_pts, new_c
+            if not ok and loose is not None:
+                u, pts, cact = loose
+                ok = True
             if ok:
                 break
         else:
@@ -541,7 +553,11 @@ class RootModel:
         side = np.array([x[2] for x in F], dtype=float)
         force = np.array([x[3] for x in F], dtype=float)
         th_s = np.interp(s_sec, self.s, th) if len(F) else np.zeros(0)
-        s_f = s_sec - side * half * th_s  # where the force acts on the limb face
+        # The gap is taken at the abscissa s of the contact point on the part (face = mid-plane offset by
+        # (t/2) sqrt(1 + w'^2) along n). The frictionless force is normal to the face there, so its line is
+        # the cross-section of the limb whose face point that is: material section s + side (t/2) w'.
+        s_mat = s_sec + side * half * th_s
+        s_f = s_mat
         f_n = np.where(side > 0, -force, force)  # along +n, on the limb
         # bending moment by statics (loads on the tip side of the section)
         s_eval = np.unique(np.r_[self.s, s_f, s_f - 1e-9, s_f + 1e-9])
@@ -552,15 +568,15 @@ class RootModel:
                   + np.sum(np.where(lev > 0, lev, 0.0) * f_n[None, :], 1))
         out = dict(w=w, th=th, s_eval=s_eval, m_stat=m_stat, shorten=shorten, energy=energy_e + energy_c,
                    energy_elastic=energy_e, p_comp=p_comp, contacts=[(n, float(s), float(fo)) for n, s, fo in
-                                                                     zip(names, s_f, force)])
+                                                                     zip(names, s_sec, force)])
         for name in self.GROUPS:
             k = np.array([n == name for n in names], dtype=bool) & (force > 0)
             tot = float(force[k].sum()) if k.any() else 0.0
-            if tot > 0:
-                out[name] = dict(R=tot, s=float((force[k] * s_f[k]).sum() / tot), s_min=float(s_f[k].min()),
-                                 s_max=float(s_f[k].max()))
+            if tot > 0:  # s: on the part's surface; s_section: the limb section that carries it
+                out[name] = dict(R=tot, s=float((force[k] * s_sec[k]).sum() / tot), s_min=float(s_sec[k].min()),
+                                 s_max=float(s_sec[k].max()), s_section=float((force[k] * s_mat[k]).sum() / tot))
             else:
-                out[name] = dict(R=0.0, s=float("nan"), s_min=float("nan"), s_max=float("nan"))
+                out[name] = dict(R=0.0, s=float("nan"), s_min=float("nan"), s_max=float("nan"), s_section=float("nan"))
         return out
 
     def _kmul(self, u: np.ndarray) -> np.ndarray:

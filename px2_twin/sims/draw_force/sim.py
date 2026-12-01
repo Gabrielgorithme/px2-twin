@@ -907,15 +907,17 @@ def _root_diag(root_m: RootModel, rs: dict, s_arr, m_arr, ei: float, ea: float, 
     strain_total_root = (m_root_max * (t / 2.0) / ei + abs(p_comp) / ea) * 100.0
     cr = rs["crown"]
     s_c = cr["s"] if cr["R"] > 0 else float("nan")
-    inside = s_e <= (s_c if np.isfinite(s_c) else g.crown_apex_s)
+    s_c_sec = cr["s_section"] if cr["R"] > 0 else float("nan")
+    inside = s_e <= (s_c_sec if np.isfinite(s_c_sec) else g.crown_apex_s)
     m_hold = float(am[inside].max()) if inside.any() else 0.0
     th = rs["th"]
     w = rs["w"]
-    rot_c = math.degrees(math.atan(float(np.interp(s_c, s_nodes, th)))) if np.isfinite(s_c) else float("nan")
+    rot_c = math.degrees(math.atan(float(np.interp(s_c_sec, s_nodes, th)))) if np.isfinite(s_c) else float("nan")
     lo, hi = g.crown_face_s()
     on_blend = bool(np.isfinite(s_c) and (cr["s_max"] > hi or cr["s_min"] < lo))
     zs = np.linspace(g.screw_head_s[0], g.screw_head_s[1], 23)
-    plus_face = np.interp(zs, s_nodes, w) + t / 2.0
+    th_z = np.interp(zs, s_nodes, th)
+    plus_face = np.interp(zs, s_nodes, w) + (t / 2.0) * np.sqrt(1.0 + th_z**2)  # +n face at abscissa zs
     am_f = np.abs(np.asarray(m_arr))
     kf = int(np.argmax(am_f))
     peak_free = float(am_f[kf]) * (t / 2.0) / ei * 100.0
@@ -949,6 +951,7 @@ def _root_diag(root_m: RootModel, rs: dict, s_arr, m_arr, ei: float, ea: float, 
         crown_R_N_per_limb=cr["R"] * per,
         crown_s=s_c,
         crown_s_range=(cr["s_min"], cr["s_max"]),
+        crown_s_section=s_c_sec,
         crown_on_blend=on_blend,
         cushion_R_N_per_limb=rs["cushion"]["R"] * per,
         screw_R_N_per_limb=rs["screw"]["R"] * per,
