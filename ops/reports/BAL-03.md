@@ -17,9 +17,9 @@ Engine run of the frozen preset (its own handoff string, nut-held 18.712 J, nock
 
 What the rework changed (audit BAL-03.1):
 - **F1**: the plugin starts from the nut-held energy of the preset's own string. Nut kink = preset nut half-width + the CAD's kink-arc offset (0.1236, `2026-12-01_asbuilt.json`): 3.3736 on the frozen preset → **18.712 J** (STR-11: 18.712), 3.5236 → 18.770 J. It was 19.501 J (+4.2 %, +1.8 % on speed). Comments and schema fields corrected; `E_shot_nut_held`, `nut_kink_source` added.
-- **F2**: cable tension from the cam's moment balance (I_A α + m_c r_c × a_A = Tp dp + Ts ds) and the axle load as the cam's load on its pin (string + cable − m_c a_CoM), the clamp load (− tip rest inertia) and limb-end load as their own quantities, on the slaved kinematics. At 154 gr: Ts 1494 → 1313 N (−12 %), axle 2460 → 1969 N (−20 %; the auditor's 2166 N kept the static cable), clamp 1430 N. Against fix list #14 (590 N): **3.3× / 2.1× / 1.3× at 154 / 250 / 400 gr, 4.8× in a dry fire at brace**, not 4.2× / 2.6× / 1.6× / 5.9×. Cable never below 1.0 N: the cam-slaved kinematics hold.
+- **F2**: cable tension from the cam's moment balance (I_A α + m_c r_c × a_A = Tp dp + Ts ds) and the axle load as the cam's load on its pin (string + cable − m_c a_CoM), the clamp load (− tip rest inertia) and limb-end load as their own quantities, on the slaved kinematics. At 154 gr: Ts 1494 → 1313 N (−12 %), axle 2460 → 1969 N (−20 %; the auditor's 2166 N kept the static cable), clamp 1430 N. Against fix list #14 (590 N): **3.3× / 2.1× / 1.3× at 154 / 250 / 400 gr, 4.8× in a dry fire at brace**, not 4.2× / 2.6× / 1.6× / 5.9×. At the nominal draw step the cable never goes below 1.0 N with a bolt (12 N dry fire): the cam-slaved kinematics hold.
 - **F3**: "upper estimate" on every efficiency; BAL-03 is above BAL-06's ceiling 0.86 at 154 gr (0.869) and at 250 gr (0.932); the chronograph recipe has branches for in-band, below-band (the evidence's 46 m/s at 154 gr: losses outside the model, do not fit EA) and above-band readings; the shared bow model is stated, limb modes go to BAL-04 (decision logged). BAL-06's loss table now says what BAL-03 computes; BAL-02's doc no longer says "BAL-03 is the model to trust". New: a first-order bore-friction estimate on the axle-load history, **0.07 / 0.22 / 0.43 J at μ 0.05 / 0.15 / 0.30 (0.4–2.2 % of E) at 154 gr**.
-- **F4**: draw step and wrap grid halved twice (new `--convergence` study). Bolt speeds hold to 0.01 m/s. Stop peaks converge upward by +0.6 % (Tp) and +0.9 % (axle): add 1 % for design. Dry fire at brace sits on a geometric slope kink of the string length and drifts +1.3 % with the grid: quoted as a band, 1600–1650 N. The dry-fire values are now interpolated to the exact brace crossing.
+- **F4**: draw step and wrap grid halved twice (new `--convergence` study). Bolt speeds hold to 0.01 m/s. Stop peaks converge upward by +0.6 % (Tp), +0.9 % (axle), +1.3 % (clamp): add 1 % for design, 1.5 % on the clamp load. Dry fire at brace sits on a geometric slope kink of the string length and drifts +1.3 % with the grid: quoted as a band, 1600–1650 N. The dry-fire values are now interpolated to the exact brace crossing.
 
 Found and fixed while doing it (in the model, no test touched):
 - The exit energy partition was taken at the end of the run, not at exit. Left in the bow at exit at 154 gr is 2.35 J, not 2.31 J; dry fire unchanged.
@@ -71,7 +71,7 @@ Full suite: ⟨SUITE⟩.
 - **The μ jolt** before brace: reported, not removed (request BAL-1796137735).
 - **Dry fire after brace**: BAL-04.
 - **20 mm-limb tip mass**: bracketed with +5 g, not computed.
-- **cad_baseline and the as-built presets**: not run through the plugin.
+- **cad_baseline**: not run through the plugin. The as-built preset `asbuilt_2026_12_01` was (engine, 56 s): 18.770 J on its 6.8 mm nut, 57.288 / 46.512 / 37.307 m/s, checks PASS; it still carries the handoff string (no preset string field, CORE-26).
 - **Viewer**: the timeline is not played; CORE-31.
 - **y/z motion**: plan view only.
 

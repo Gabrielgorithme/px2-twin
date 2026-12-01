@@ -26,7 +26,7 @@ Upper estimates: no limb modes, no hysteresis, no bore friction in the dynamics 
 | 154 gr (9.98 g) | 58.375 (191.5) | 17.003 | 0.869 | 8.189 | 1120 @ −3.87 | 1313 | 1969 | 1430 | 2.348 |
 | 250 gr (16.20 g) | 47.446 (155.7) | 18.233 | 0.932 | 8.618 | 706 @ −3.05 | 828 | 1243 | 906 | 1.129 |
 | 400 gr (25.92 g) | 38.082 (124.9) | 18.795 | 0.961 | 9.225 | 440 @ −3.24 | 518 | 779 | 570 | 0.536 |
-| dry fire, at the nock's brace crossing | 149.83 | – | – | 7.311 | 1605 (1605–1626 with the grid) | 1880 | 2816 | 2042 | 18.857 |
+| dry fire, at the nock's brace crossing | 149.83 | – | – | 7.311 | 1605 (band 1600–1650, section 7) | 1880 | 2816 | 2042 | 18.857 |
 
 Static at the latch on the same string: Tp 259.8 N per half, Ts 353.4 N per cable, axle 607 N (no inertia at rest). Time zero is sear release. "Draw" is the nock's draw s: 0 at brace, negative past brace. The stop peak is the largest value while the bow is at or past brace, where the string stops the limbs and cams (section 4). Every row also loses 0.1075 J at t = 0 (section 1). All `simulated`.
 
@@ -77,6 +77,8 @@ Frozen preset, handoff string (Lp 186.496), latched x −183.135, study §0:
 | frozen-design nut (the engine) | 3.3736 | **18.712** | 489.0 | 57.187 | 46.494 | 37.346 | 145.82 |
 | today's NutV2 | 3.5236 | 18.770 | 490.6 | 57.262 | 46.556 | 37.394 | 145.98 |
 | draw_force's 5.352 kink (BAL-02's path; the first build) | 5.352 | 19.501 | 511.7 | 58.198 | 47.325 | 37.999 | 147.95 |
+
+The as-built preset `asbuilt_2026_12_01` (nut 6.8 mm → kink 3.5236, tang 2.5 → nock 1.25, still the handoff string: no string field in a preset yet, CORE-26) runs through the engine at 18.770 J: 57.288 / 46.512 / 37.307 m/s, dry fire 147.43 m/s at brace, both checks PASS (scratch engine run, 56 s).
 
 STR-11 §0 gives 18.712 / 18.770 / 19.501 J for the same three: the plugin reproduces them (test `test_plugin_starts_from_nut_held_energy`). The first build's engine figures were 1.8 % fast in speed (1.6 % against today's nut) and 0.79 J (4.2 %) high in energy. Nock kink 3.0 is half the frozen preset's 6.0 mm tang (schema default); against a 3.3736 nut the string starts only partly unloaded, not slack.
 
