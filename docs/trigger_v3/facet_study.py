@@ -38,6 +38,20 @@ def at_latch_from_output(lc):
     return contact_corner_distances(SimpleNamespace(**latched[-1]), geom) if latched else {}
 
 
+def r4_unrounded(lc):
+    """The check's own R4 / R1 values (sim._worst_corner_contact over the latched frame and the D10 window, the
+    same call the check makes) before the check rounds them to 0.001 mm, on the sim's own outlines and frames."""
+    from px2_twin.sims.latch_contact import sim as S
+    from px2_twin.sims.latch_contact.schema import LatchFrame
+    geom = {"nut_pivot_B": lc["nut_pivot_B"], "nut_poly": lc["nut_poly_rel_B"],
+            "sear_pivot_B": lc["sear_pivot_B"], "sear_poly": lc["sear_poly_rel_B"],
+            "trigger_pivot_B": lc["trigger_pivot_B"], "trigger_poly": lc["trigger_poly_rel_B"],
+            "sear_vs_nut": lc.get("sear_vs_nut_rings_rel_B")}
+    frames = [LatchFrame(**f) for f in lc["frames"]]
+    w = S._worst_corner_contact(frames, geom, lc["sear_break_deg"], S.R4_HELD_FRACTION)
+    return {k: (w[k] or {}).get("dist_mm") for k in ("st", "ns")}
+
+
 def _run(job):
     sys.path.insert(0, str(ROOT))
     sys.path.insert(0, str(ROOT / "docs" / "trigger_v2"))
@@ -69,6 +83,7 @@ def _run(job):
         G3._GEN.clear()
     lc = cap.get("lc", {})
     at = at_latch_from_output(lc) if lc else {}
+    w = r4_unrounded(lc) if lc else {}
     return {"case": case, "mu": mu, "facet_k": k, "QS": int(q0 * k), "simplify_mm": s0 / k,
             "captured": r["captured"], "released": r["released"], "break_deg": r["break_deg"],
             "export_facet_k": lc.get("export_facet_k"), "export_source": lc.get("export_source"),
@@ -77,6 +92,7 @@ def _run(job):
             "st_contact_model": lc.get("st_contact_model"), "st_fallback_poses": lc.get("st_fallback_poses"),
             "ns_contact_model": lc.get("ns_contact_model"), "ns_fallback_poses": lc.get("ns_fallback_poses"),
             "R4_mm": r["checks"].get("latch_corner_contact", {}).get("value"),
+            "R4_raw_mm": w.get("st"), "R1_window_raw_mm": w.get("ns"),
             "hold_deg": r["neutral_deg"], "pull_N": r["pull_N"], "N_ns": r["N_ns"], "N_st": r["N_st"],
             "checks": r["checks"], "s": round(time.time() - t, 1)}
 

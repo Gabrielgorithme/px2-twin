@@ -62,6 +62,9 @@ def facet_table(rows):
     ks = sorted({r["facet_k"] for r in rows})
     print("\n### Facet resolution of the generated outlines: QS x k, SIMPLIFY_MM / k, k = "
           + " / ".join(f"{k:g}" for k in ks) + "\n")
+    if any(r.get("R4_raw_mm") is not None for r in rows):
+        print("R4: the check's value before it is rounded to 0.001 mm (facet_study.r4_unrounded).
+")
     print("| case | mu | break deg (each k) | spread deg | R3 mm (each k) | spread | R4 mm (each k) | spread | R1 mm spread "
           "| hold deg spread | pull N spread | N_ns N spread |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|")
@@ -69,7 +72,9 @@ def facet_table(rows):
     for r in rows:
         if (r["case"], r["mu"]) not in keys:
             keys.append((r["case"], r["mu"]))
-    worst = {k: 0.0 for k in ("break_deg", "R3_mm", "R4_mm", "R1_mm", "hold_deg", "pull_N", "N_ns")}
+    raw = all(r.get("R4_raw_mm") is not None for r in rows)
+    worst = {k: 0.0 for k in ("break_deg", "R3_mm", "R4_mm", "R1_mm", "hold_deg", "pull_N", "N_ns")
+             + (("R4_raw_mm",) if raw else ())}
     for c, mu in keys:
         g = sorted((r for r in rows if r["case"] == c and r["mu"] == mu), key=lambda r: r["facet_k"])
         sp = {k: spread([r.get(k) for r in g]) or 0.0 for k in worst}
@@ -77,7 +82,8 @@ def facet_table(rows):
             worst[k] = max(worst[k], sp[k])
         print(f"| {c} | {mu} | " + " / ".join(f"{r['break_deg']:.6f}" for r in g) + f" | {sp['break_deg']:.6f} | "
               + " / ".join(f"{r['R3_mm']:.4f}" for r in g) + f" | {sp['R3_mm']:.4f} | "
-              + " / ".join(f"{r['R4_mm']}" for r in g) + f" | {sp['R4_mm']:.3f} | {sp['R1_mm']:.4f} | "
+              + (" / ".join(f"{r['R4_raw_mm']:.4f}" for r in g) + f" | {sp['R4_raw_mm']:.4f} | " if raw else
+                 " / ".join(f"{r['R4_mm']}" for r in g) + f" | {sp['R4_mm']:.3f} | ") + f"{sp['R1_mm']:.4f} | "
               + f"{sp['hold_deg']:.2f} | {sp['pull_N']:.2f} | {sp['N_ns']:.1f} |")
     print(f"\nLargest spread over {len(keys)} (case, mu): " + ", ".join(f"{k} {v:.6g}" for k, v in worst.items()))
     for key, lbl in (("st", "Sear-trigger"), ("ns", "Nut-sear")):

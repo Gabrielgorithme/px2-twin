@@ -7,7 +7,8 @@ tangent point where the edge break starts (the quantity the vertex measure appro
   R3_true : sear-trigger, at the latched pose (trigger 0 deg), to the start of the blade's release edge break
   R4_true : the smallest R3_true-like distance over trigger 0 .. R4_HELD_FRACTION x break (N_WIN + 1 poses)
   R1_true : nut-sear, at the latched pose, to the start of the nut catch edge break
-and repeats it at several facet levels k (QS x k, SIMPLIFY_MM / k) to show it does not depend on them.
+and repeats it at several facet levels k (QS x k, SIMPLIFY_MM / k; since the TRIG-11 rework this is the sim's
+EXPORT_FACET_K) to show it does not depend on them.
 
     python docs/trigger_v3/true_corner_distance.py <out.json> [cases] [ks] [mus]
 
@@ -60,13 +61,11 @@ N_WIN = 16   # poses over the window: 0 .. edge (the minimum has been at the edg
 
 
 def one(G3, case, dev, mu, k):
-    G = G3.G
-    q0, s0 = G.QS, G.SIMPLIFY_MM
-    G.QS, G.SIMPLIFY_MM = int(q0 * k), s0 / k
-    try:
-        d = _design(G3, dev, mu, f"tcd_{case}_{mu}_{k}".replace("[", "(").replace("]", ")"))
-    finally:
-        G.QS, G.SIMPLIFY_MM = q0, s0
+    # TRIG-11 rework: the spec is written at k = 1 and the sim runs on the generator's export at
+    # sim.EXPORT_FACET_K; the level k is that factor (same outlines as QS x k, SIMPLIFY_MM / k). The script is a
+    # one-off process, so the factor is not restored.
+    S.EXPORT_FACET_K = k
+    d = _design(G3, dev, mu, f"tcd_{case}_{mu}_{k}".replace("[", "(").replace("]", ")"))
     G3.ENG.clear_cache()
     r = G3.ENG.run(d, targets=["latch_contact"])
     lc = r.sims["latch_contact"]
