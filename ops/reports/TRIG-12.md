@@ -122,8 +122,9 @@ the audit's 15 mm pad. The whole edge is unusable, because near the top the norm
 
 ## What I did not do or check
 
-- **Full suite.** `python -m pytest -q` was run once on the final code: see the line at the end of this report. The
-  package tests ran inside it.
+- **Full suite.** `python -m pytest -q` was run once on the final code (commit fe954f3; later commits change only docs
+  and this report): 420 tests, no F or E, exit code 0, 22 min 31 s on Winder. The package tests ran inside it. The
+  repository's pytest configuration prints no "N passed" line; the count is from the progress lines.
 - **TRIG-14 not run.** No geometry was changed: the low v3 seat and the floor are for TRIG-14 / TRIG-04. `seat_is_cad`
   has never been true on a real run; it is tested on synthetic inputs only.
 - **R9 figures scaled, not recomputed.** Latched-pose factors are applied to peak-held figures, and the tilted line
