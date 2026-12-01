@@ -22,6 +22,12 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: v
 .badge { display: inline-block; padding: 2px 7px; border-radius: 3px; background: #2a313b; font-size: 11.5px; white-space: nowrap; }
 .badge.ok { background: #1d4d33; } .badge.warn { background: #6b4a0c; } .badge.fail { background: #7a2020; }
 .badge.nv { background: #7a2020; color: #fff; font-weight: 600; }
+.badge.aud { background: #3a4350; color: #dfe6ee; }
+.badge.assumed { background: #5a4a14; color: #ffe08a; font-weight: 600; }
+.drawn-by { font-size: 11px; color: #ffe08a; margin-top: 2px; }
+.ov-label.derived { border-left: 3px dashed #ffe08a; }
+.ov-label small { opacity: .9; }
+body.embed .psel { display: none; } /* embedded: the main app's preset and knobs drive the 3D view */
 
 .main { display: grid; grid-template-columns: 250px 1fr 300px; min-height: 0; }
 .left, .right { background: var(--panel); overflow: auto; padding: 4px 10px 10px; border-right: 1px solid var(--line); }

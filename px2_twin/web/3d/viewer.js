@@ -7,7 +7,7 @@ import { GLTFLoader } from "three/addons/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { LookManager, REALISTIC, ENGINEERING } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip } from "./overlays.js";
-import { loadCycle, buildTimeline, frameAt, uOfFrame } from "./cycle.js";
+import { loadCycle, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims } from "./cycle.js";
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -75,9 +75,18 @@ function resize() {
 }
 new ResizeObserver(resize).observe(host);
 
-function draw() {
+// One render per animation frame at most: an orbit drag fires many pointer moves per frame.
+let drawQueued = false;
+function drawNow() {
+  drawQueued = false;
   renderer.render(scene, camera);
   overlays.positionLabels(camera, host.clientWidth, host.clientHeight);
+  S.rendered = (S.rendered || 0) + 1;
+}
+function draw() {
+  if (drawQueued) return;
+  drawQueued = true;
+  requestAnimationFrame(drawNow);
 }
 controls.addEventListener("change", draw);
 
@@ -293,6 +302,7 @@ renderer.domElement.addEventListener("pointerup", (e) => {
 function pickAt(clientX, clientY) {
   const r = renderer.domElement.getBoundingClientRect();
   const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
+  camera.updateMatrixWorld(); // rendering is deferred to the next frame; the pick must not be
   ray.setFromCamera(ndc, camera);
   const hits = ray.intersectObjects(S.parts.filter((p) => p.mesh.visible).map((p) => p.mesh), false);
   return hits.length ? hits[0].object.userData.partNode : null;
@@ -304,6 +314,10 @@ function setLook(look) {
   looks.apply(S.look, S.parts, S.selected);
   document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", b.dataset.look === S.look));
   document.body.dataset.look = S.look;
+  if (S.contract) {
+    overlays.update(overlayCtx()); // overlay colours follow the look (scale bar)
+    buildOverlayToggles();
+  }
   if (S.selected) select(S.selected); // the info panel's Look row follows the look
   else draw();
 }
@@ -337,7 +351,7 @@ function buildOverlayToggles() {
 }
 
 function overlayCtx() {
-  return { contract: S.contract, frame: S.cur?.frame || null, groundZ: bbox.min.z - 2 };
+  return { contract: S.contract, frame: S.cur?.frame || null, groundZ: bbox.min.z - 2, look: S.look };
 }
 
 // ---------------------------------------------------------------- timeline
@@ -355,7 +369,16 @@ function buildTimelineUI() {
     d.addEventListener("click", () => setU(b.n ? uOfFrame(S.bands, b.key, 0) : (b.u0 + b.u1) / 2));
     bar.appendChild(d);
   }
+  // step "any": every sample of every phase is a reachable slider value (a fixed step of 0.0005
+  // skipped 102 of 361 stow samples). Arrow keys move by exactly one sample.
+  $("tl-slider").step = "any";
   $("tl-slider").addEventListener("input", (e) => setU(Number(e.target.value)));
+  $("tl-slider").addEventListener("keydown", (e) => {
+    const d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    stepFrame(d);
+  });
   $("tl-play").addEventListener("click", () => {
     S.playing = !S.playing;
     $("tl-play").textContent = S.playing ? "Pause" : "Play";
@@ -405,14 +428,21 @@ function setU(u) {
   if (!frame) {
     ro.innerHTML = `<b>${band.label}</b> <span class="badge warn">no simulation</span> <span class="muted">${band.note || ""}</span>`;
   } else {
-    const val = S.contract.validation?.[frame.sim];
-    const nv = val && !val.validated ? `<span class="badge nv" title="${val.reason}">not validated</span>` : `<span class="badge ok">validated</span>`;
+    const nv = auditBadge(S.contract, frame.sim); // fails closed: no audit record = not audited
+    const notSim = frame.basis && frame.basis !== "sim"
+      ? ` <span class="badge assumed">ASSUMED · not simulated</span> <span class="muted">${frame.basis_note || ""}</span>`
+      : "";
+    const dn = [];
+    if (Object.keys(frame.derived?.polylines || {}).length) dn.push("the −Y limb and string half are the +Y solution mirrored");
+    if (Object.keys(frame.derived?.points || {}).length || frame.derived?.contacts) dn.push("XZ results are placed at y = 0");
+    if (frame.z_note) dn.push(frame.z_note);
+    const drawnBy = dn.length ? `<div class="drawn-by">Drawn by assumption: ${dn.join("; ")}. ${provChip("assumed")}</div>` : "";
     const sc = Object.entries(frame.scalars)
       .filter(([, s]) => s.v !== null && s.v !== undefined)
       .map(([k, s]) => `<span class="sc"><i>${k}</i> ${typeof s.v === "number" ? s.v.toFixed(Math.abs(s.v) < 10 ? 3 : 1) : s.v} ${s.unit} ${provChip(s.prov)}</span>`)
       .join("");
     const lb = Object.entries(frame.labels || {}).map(([k, v]) => `<span class="sc"><i>${k}</i> ${v}</span>`).join("");
-    ro.innerHTML = `<b>${band.label}</b> · <span class="mono">${frame.sim}</span> sample ${frame.sample} (${S.cur.k + 1}/${band.n} in phase) ${nv}<div class="scs">${sc}${lb}</div>`;
+    ro.innerHTML = `<b>${band.label}</b> · <span class="mono">${frame.sim}</span> sample ${frame.sample} (${S.cur.k + 1}/${band.n} in phase) ${nv}${notSim}<div class="scs">${sc}${lb}</div>${drawnBy}`;
   }
   overlays.update(overlayCtx());
   buildOverlayToggles();
@@ -424,10 +454,21 @@ async function loadRun() {
   // Default: the preset that matches the CAD export (PX2.STEP is the 25 mm-limb build; see the
   // pose check below). The 2D app passes its own selected preset.
   const preset = params.get("preset") || "cad_baseline";
+  // Parameter overrides (the 2D app's sidebar knobs) arrive as URL-encoded JSON, so both views
+  // show the same design. They are named in the bar and listed in the Notes.
+  let overrides = {};
+  if (params.has("overrides")) {
+    try {
+      overrides = JSON.parse(params.get("overrides")) || {};
+    } catch (_) {
+      throw new Error("the overrides URL parameter is not valid JSON");
+    }
+  }
+  S.overrides = overrides;
   const r = await fetch("/api/run", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ preset, overrides: {} }),
+    body: JSON.stringify({ preset, overrides }),
   });
   if (!r.ok) throw new Error(`/api/run failed: ${r.status}`);
   S.run = await r.json();
@@ -438,6 +479,7 @@ async function loadRun() {
     sel.addEventListener("change", () => {
       const q = new URLSearchParams(location.search);
       q.set("preset", sel.value);
+      q.delete("overrides"); // overrides belong to the preset they were made on
       location.search = q.toString();
     });
   } catch (_) {
@@ -446,12 +488,20 @@ async function loadRun() {
   const cad = cadFromMesh();
   S.contract = await loadCycle(S.run, cad);
   S.bands = buildTimeline(S.contract);
-  $("run-badge").textContent = `Sims: preset ${S.run.preset_name} · CAD snapshot ${S.run.cad_version} · contract ${S.contract.version} (${S.contract.source})`;
-  const nv = Object.values(S.contract.validation || {}).filter((v) => !v.validated).length;
-  $("nv-badge").textContent = nv ? `${nv} sims NOT VALIDATED` : "all sims validated";
-  $("nv-badge").className = `badge ${nv ? "nv" : "ok"}`;
-  $("nv-badge").title = nv ? "No audit registry yet (CORE-05): every simulation is shown as not validated." : "";
+  const ovKeys = Object.keys(overrides);
+  $("run-badge").textContent = `Sims: preset ${S.run.preset_name}${ovKeys.length ? ` + ${ovKeys.length} override${ovKeys.length > 1 ? "s" : ""}` : ""} · CAD snapshot ${S.run.cad_version} · contract ${S.contract.version} (${S.contract.source})`;
+  if (ovKeys.length) $("run-badge").classList.add("warn");
+  const na = notAuditedSims(S.contract);
+  $("nv-badge").textContent = na.length ? `${na.length} sims NOT AUDITED · none validated` : "all sims audited · none validated";
+  $("nv-badge").className = `badge ${na.length ? "nv" : "aud"}`;
+  $("nv-badge").title = na.length
+    ? `No audit record for: ${na.join(", ")}. A simulation is shown as audited only when the contract says so; none is physically validated.`
+    : "Audited means the simulation passed its audit. Nothing here is physically validated.";
   const notes = [];
+  if (ovKeys.length) {
+    notes.push(`<span class="badge warn">overrides</span> This is preset ${S.run.preset_name} with ${ovKeys.length} parameter${ovKeys.length > 1 ? "s" : ""} changed: ` +
+      ovKeys.map((k) => `<span class="mono">${k} = ${JSON.stringify(overrides[k])}</span>`).join(", ") + ".");
+  }
   notes.push(`Geometry is the CAD export, static in its exported pose (Load). The timeline does not move parts yet (VIS-03); overlays are drawn at simulated positions.`);
   const wCad = cad.limb_width_cad_mm;
   const wPre = S.run.design?.limbs_strings?.limb_width_mm;
@@ -514,9 +564,146 @@ function selftest() {
   res.trig0_N_ns = fl.scalars.N_nut_sear_N.v;
   res.overlays = overlays.defs.map((d) => `${d.key}:${overlays.state[d.key].ok ? "ok" : "na"}`);
   res.pose_check = S.poseCheck;
-  res.not_validated = Object.values(S.contract.validation).filter((v) => !v.validated).length;
+  res.not_audited = notAuditedSims(S.contract).length;
   res.external_scripts = [...document.scripts].filter((s) => s.src && !s.src.startsWith(location.origin)).length;
+  res.overrides = S.overrides;
+  res.run_badge = $("run-badge").textContent;
+  res.design_limb_width_mm = S.run.design?.limbs_strings?.limb_width_mm ?? null;
+
+  // --- audit badge fails closed, and never says "validated" of a sim
+  res.audit_no_registry = auditState({}, "x").audited;
+  res.audit_missing_entry = auditState({ audit: { y: { audited: true } } }, "x").audited;
+  res.audit_truthy_not_true = auditState({ audit: { x: { audited: "yes" } } }, "x").audited;
+  res.audit_true = auditState({ audit: { x: { audited: true } } }, "x").audited;
+  res.badge_missing_entry = auditBadge({}, "x").replace(/<[^>]+>/g, "");
+  const positive = (t) => /validated/i.test(t) && !/(not|none) validated/i.test(t);
+  res.ui_validated_claims = 0;
+
+  // --- provenance: nothing outside a sim's own computation is labelled simulated
+  res.simulated_in_nonsim_frames = S.contract.frames.filter((f) => f.basis !== "sim" && Object.values(f.scalars).some((s) => s.prov !== "assumed")).length;
+  const rb = S.bands.find((b) => b.key === "return");
+  if (rb.n) {
+    setU(uOfFrame(S.bands, "return", 0));
+    res.return_basis = S.cur.frame.basis;
+    res.return_readout = $("tl-readout").innerText.slice(0, 160);
+    res.return_chips_simulated = $("tl-readout").querySelectorAll(".prov-simulated").length;
+    res.return_chips_assumed = $("tl-readout").querySelectorAll(".prov-assumed").length;
+    res.return_flagged = /ASSUMED · not simulated/.test($("tl-readout").innerText);
+    if (positive($("tl-readout").innerText)) res.ui_validated_claims++;
+  }
+
+  // --- real UI paths, driven by events through the page's own listeners
+  const el = renderer.domElement;
+  const rect = el.getBoundingClientRect();
+  const pev = (type, x, y, buttons) => new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, pointerId: 1, pointerType: "mouse", isPrimary: true, button: type === "pointermove" ? -1 : 0, buttons });
+  // orbit: pointer drag on the canvas -> OrbitControls
+  setView("iso");
+  const cam0 = camera.position.clone();
+  const r0 = camera.position.distanceTo(controls.target);
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  try {
+    el.dispatchEvent(pev("pointerdown", cx, cy, 1));
+    for (let k = 1; k <= 12; k++) el.dispatchEvent(pev("pointermove", cx + (260 * k) / 12, cy - (90 * k) / 12, 1));
+    el.dispatchEvent(pev("pointerup", cx + 260, cy - 90, 0));
+  } catch (e) {
+    res.orbit_error = String(e);
+  }
+  res.orbit_moved_mm = +camera.position.distanceTo(cam0).toFixed(1);
+  res.orbit_radius_change_mm = +Math.abs(camera.position.distanceTo(controls.target) - r0).toFixed(3);
+  res.orbit_selected_nothing = S.selected === null; // a drag is not a click
+  // click-pick: find a pixel the raycaster maps to the target, then click it
+  setView("iso");
+  const pickTarget = S.byNode["LeftCam#1"] ? "LeftCam#1" : S.parts[0].node;
+  let px = null;
+  for (const st of [24, 6]) {
+    for (let y = rect.top + 10; y < rect.bottom - 10 && !px; y += st) for (let x = rect.left + 10; x < rect.right - 10; x += st) if (pickAt(x, y) === pickTarget) { px = [x, y]; break; }
+    if (px) break;
+  }
+  res.click_px = px;
+  if (px) {
+    el.dispatchEvent(pev("pointerdown", px[0], px[1], 1));
+    el.dispatchEvent(pev("pointerup", px[0], px[1], 0));
+  }
+  res.click_target = pickTarget;
+  res.click_selected = S.selected;
+  res.click_tree = document.querySelector("#tree li.sel")?.dataset.node ?? null;
+  res.click_info = document.querySelector("#part-info .pi-name")?.innerText ?? null;
+  select(null);
+  // look switch through its buttons
+  document.querySelector("[data-look=engineering]").click();
+  res.look_click_engineering = p0.mesh.material.type;
+  // scale bar readable in both looks (WCAG contrast ratio against the background; 3.0 = graphics minimum)
+  const lum = (c) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; // THREE.Color is linear
+  const contrast = () => {
+    const bar = overlays.groups.frame.getObjectByName("scale-bar");
+    if (!bar) return 0;
+    const a = lum(bar.material.color), b = lum(scene.background);
+    return +((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(2);
+  };
+  res.scale_contrast = { engineering: contrast() };
+  document.querySelector("[data-look=realistic]").click();
+  res.look_click_realistic = p0.mesh.material.type;
+  res.scale_contrast.realistic = contrast();
+  // overlay toggles through their checkboxes
+  setU(uOfFrame(S.bands, "draw", S.bands.find((b) => b.key === "draw").n - 1));
+  const tog = (k) => document.querySelector(`#overlay-toggles input[data-overlay=${k}]`);
+  const g = overlays.groups.simlines;
+  if (overlays.state.simlines.enabled) tog("simlines").click();
+  res.toggle_simlines = [g.visible];
+  tog("simlines").click();
+  res.toggle_simlines.push(g.visible, g.children.length);
+  // mirrored (assumed) halves are dashed and labelled; computed ones are solid
+  const lines = g.children.filter((c) => c.isLine && c.name.startsWith("simline:"));
+  const derivedNames = Object.keys(S.cur.frame.derived.polylines);
+  res.mirror_derived = derivedNames.length;
+  res.mirror_dashed = lines.filter((l) => l.userData.dashed).map((l) => l.name.slice(8)).sort().join(",") === derivedNames.slice().sort().join(",");
+  res.mirror_labels = [...document.querySelectorAll(".ov-label.derived")].filter((e) => /mirror/.test(e.innerText) && e.querySelector(".prov-assumed")).length;
+  res.draw_readout_says_mirror = /mirrored/.test($("tl-readout").innerText);
+  if (positive($("tl-readout").innerText) || positive($("checks-panel").innerText) || positive($("nv-badge").innerText)) res.ui_validated_claims++;
+  tog("simlines").click();
+  res.toggle_simlines.push(g.visible);
+  const hp0 = document.body.classList.contains("hide-prov");
+  tog("provenance").click();
+  const hp1 = document.body.classList.contains("hide-prov");
+  tog("provenance").click();
+  res.toggle_provenance = [hp0, hp1, document.body.classList.contains("hide-prov")];
+  // slider: every sample of every phase is a reachable value; input event and arrow keys are wired
+  const sl = $("tl-slider");
+  res.slider_unreachable = 0;
+  for (const b of S.bands) for (let k = 0; k < b.n; k++) {
+    sl.value = String(uOfFrame(S.bands, b.key, k));
+    const got = frameAt(S.contract, S.bands, Number(sl.value));
+    if (got.band.key !== b.key || got.k !== k) {
+      res.slider_unreachable++;
+      (res.slider_unreachable_list ||= []).push([b.key, k, sl.value, got.band.key, got.k ?? null]);
+    }
+  }
+  const kMid = Math.min(123, S.bands.find((b) => b.key === "stow").n - 2);
+  sl.value = String(uOfFrame(S.bands, "stow", kMid));
+  sl.dispatchEvent(new Event("input", { bubbles: true }));
+  res.slider_input = [S.cur.band.key, S.cur.k, kMid];
+  sl.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
+  res.slider_key = [S.cur.band.key, S.cur.k, kMid + 1];
+  setU(uOfFrame(S.bands, "draw", S.bands.find((b) => b.key === "draw").n - 1));
+
+  res.pass_inputs =
+    res.orbit_moved_mm > 50 && res.orbit_radius_change_mm < 0.01 && res.orbit_selected_nothing &&
+    res.click_selected === pickTarget && res.click_tree === pickTarget && res.click_info === pickTarget &&
+    res.look_click_engineering === res.eng_material && res.look_click_realistic === res.real_material &&
+    res.toggle_simlines[0] === false && res.toggle_simlines[1] === true && res.toggle_simlines[2] > 0 && res.toggle_simlines[3] === false &&
+    res.toggle_provenance[1] === !res.toggle_provenance[0] && res.toggle_provenance[2] === res.toggle_provenance[0] &&
+    res.slider_unreachable === 0 && res.slider_input[1] === kMid && res.slider_key[1] === kMid + 1 &&
+    res.scale_contrast.engineering >= 3 && res.scale_contrast.realistic >= 3;
+  res.pass_truth =
+    res.audit_no_registry === false && res.audit_missing_entry === false && res.audit_truthy_not_true === false && res.audit_true === true &&
+    /not audited/.test(res.badge_missing_entry) && res.ui_validated_claims === 0 &&
+    res.simulated_in_nonsim_frames === 0 &&
+    (!rb.n || (res.return_basis === "reversed" && res.return_chips_simulated === 0 && res.return_chips_assumed >= 5 && res.return_flagged)) &&
+    res.mirror_derived > 0 && res.mirror_dashed && res.mirror_labels === res.mirror_derived && res.draw_readout_says_mirror;
   res.pass =
+    res.pass_inputs &&
+    res.pass_truth &&
     res.parts_loaded === res.parts_in_manifest &&
     res.missing === 0 &&
     res.frame_check === "PASS" &&
@@ -564,7 +751,8 @@ async function boot() {
     else select(null);
     if (params.has("zoom")) setView(params.get("view") || "iso", new THREE.Box3().setFromObject(S.byNode[params.get("zoom")].mesh).expandByScalar(Number(params.get("pad") || 20)));
     if (params.has("selftest")) selftest();
-    window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw, uOfFrame };
+    drawNow();
+    window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState };
     document.body.dataset.ready = "1";
   } catch (err) {
     console.error(err);

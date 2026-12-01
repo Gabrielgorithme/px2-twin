@@ -4,6 +4,7 @@
 // Overlays draw only what the contract frame carries (sim output) or what the CAD mesh gives.
 // An overlay with no data source stays in the list, disabled, with the reason as tooltip.
 import * as THREE from "three";
+import { auditBadge } from "./cycle.js";
 
 const PROV_CLASS = { assumed: "prov-assumed", simulated: "prov-simulated", measured: "prov-measured" };
 
@@ -90,10 +91,17 @@ export class OverlayRegistry {
   }
 }
 
-function lineFrom(pts, color, width = 1) {
+function lineFrom(pts, color, width = 1, dashed = false) {
   const g = new THREE.BufferGeometry().setFromPoints(pts.map((p) => new THREE.Vector3(...p)));
-  return new THREE.Line(g, new THREE.LineBasicMaterial({ color, linewidth: width, depthTest: false }));
+  if (!dashed) return new THREE.Line(g, new THREE.LineBasicMaterial({ color, linewidth: width, depthTest: false }));
+  const l = new THREE.Line(g, new THREE.LineDashedMaterial({ color, dashSize: 3, gapSize: 2.5, depthTest: false }));
+  l.computeLineDistances();
+  l.userData.dashed = true;
+  return l;
 }
+
+// The scale bar must be readable on both backgrounds (looks.js: 0x15181c and 0xf4f5f7).
+export const SCALE_BAR_COLOR = { realistic: 0xffffff, engineering: 0x111827 };
 
 function dot(pos, color, r = 1.2) {
   const m = new THREE.Mesh(
@@ -133,7 +141,11 @@ export function registerDefaultOverlays(reg) {
       grid.material.opacity = 0.35;
       api.group.add(grid);
       const z = ctx.groundZ ?? -210;
-      api.group.add(lineFrom([[-350, -110, z], [-300, -110, z]], 0xffffff));
+      const col = SCALE_BAR_COLOR[ctx.look] ?? SCALE_BAR_COLOR.realistic;
+      const bar = lineFrom([[-350, -110, z], [-300, -110, z]], col);
+      bar.name = "scale-bar";
+      api.group.add(bar);
+      for (const x of [-350, -300]) api.group.add(lineFrom([[x, -113, z], [x, -107, z]], col)); // end ticks
       api.addLabel([-325, -110, z], "50 mm", "scale");
     },
   });
@@ -183,7 +195,7 @@ export function registerDefaultOverlays(reg) {
 
   reg.register({
     key: "simlines",
-    label: "Simulated lines and points (limbs, string, pins)",
+    label: "Sim lines and points (solid = computed, dashed = assumed)",
     available: (ctx) =>
       !ctx.frame
         ? { ok: false, reason: "no simulation frame at this time" }
@@ -191,13 +203,21 @@ export function registerDefaultOverlays(reg) {
           ? { ok: true }
           : { ok: false, reason: "frame carries no points" },
     update: (ctx, api) => {
+      const der = ctx.frame.derived || {};
+      const whole = !!ctx.frame.basis && ctx.frame.basis !== "sim"; // e.g. Return: nothing in it is simulated
       for (const [k, pl] of Object.entries(ctx.frame.polylines || {})) {
-        if (pl.length > 1) api.group.add(lineFrom(pl, k.startsWith("limb") ? 0x00d1ff : 0xffa500));
+        if (pl.length < 2) continue;
+        const why = der.polylines?.[k];
+        const l = lineFrom(pl, k.startsWith("limb") ? 0x00d1ff : 0xffa500, 1, !!why || whole);
+        l.name = `simline:${k}`;
+        api.group.add(l);
+        if (why) api.addLabel(pl[Math.floor(pl.length / 2)], `${k}: ${why} ${provChip("assumed")}`, "pt derived");
       }
       for (const [k, p] of Object.entries(ctx.frame.points || {})) {
         if (!p) continue;
-        api.group.add(dot(p, 0x00ffa2, 0.8));
-        api.addLabel(p, k, "pt");
+        const why = der.points?.[k];
+        api.group.add(dot(p, whole ? 0xf5a524 : 0x00ffa2, 0.8));
+        api.addLabel(p, why ? `${k} <small title="${why}">· y = 0 ${provChip("assumed")}</small>` : k, why ? "pt derived" : "pt");
       }
     },
   });
@@ -222,8 +242,7 @@ export function registerDefaultOverlays(reg) {
       const active = ctx.frame?.sim;
       el.innerHTML = Object.entries(bySim)
         .map(([sim, s]) => {
-          const val = ctx.contract.validation?.[sim];
-          const nv = val && !val.validated ? `<span class="badge nv" title="${val.reason}">not validated</span>` : "";
+          const nv = auditBadge(ctx.contract, sim); // fails closed: no record = not audited
           const worst = s.FAIL ? "fail" : s.WARN ? "warn" : "ok";
           const items = s.list
             .map((c) => `<li class="${c.status.toLowerCase()}">${c.status} ${c.name}: ${c.value} ${c.unit} (limit ${c.limit}) ${provChip(c.validation_level)}</li>`)

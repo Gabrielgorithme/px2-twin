@@ -17,7 +17,9 @@
 //              forces:   [{ key, at_B: [x,y,z], dir_B: [x,y,z], N, sim, prov }],
 //              contacts: [{ key, at_B: [x,y,z], normal_B: [x,y,z], N, sim, prov }] }],
 //   checks: [...the run's CheckResult list...],
-//   validation: { sim: { validated: bool, reason } },                         // CORE-05 later
+//   audit: { sim: { audited: bool, reason } },   // CORE-05 later; a sim with no entry is NOT audited
+//   frame.basis: "sim" | "reversed" (a sim path replayed in another order: assumed, not simulated)
+//   frame.derived: { polylines: { name: why }, points: { name: why } }   // drawn by assumption
 //   assumptions: [ "..." ],
 // }
 
@@ -78,6 +80,9 @@ function latchFrame(f, i, n, prov) {
       N_sear_trigger_N: sc(f.N_st_N, "N", sim, p),
     },
     labels: { holder: f.holder, latch_phase: f.phase },
+    basis: "sim",
+    basis_note: "",
+    derived: { polylines: {}, points: { string_B: Y0_NOTE, rear_pin_B: Y0_NOTE }, contacts: Y0_NOTE },
     points: { string_B: xz(f.string_B), rear_pin_B: xz(f.rear_pin_B) },
     polylines: {},
     forces: [],
@@ -98,13 +103,23 @@ function latchFrame(f, i, n, prov) {
   return fr;
 }
 
+const Y0_NOTE = "placed at y = 0 (XZ sim, convention)";
+
 function stowFrame(s, i, n, prov, reversed) {
   const sim = "stow_kinematics";
-  const p = prov[sim] || "assumed";
+  // Reversed = the Return phase. No simulation computes the return: the stow samples are replayed
+  // backwards. Every value shown there is therefore `assumed`, whatever the stow sim's own level.
+  const p = reversed ? "assumed" : prov[sim] || "assumed";
   return {
     sim,
     sample: i,
     n_samples: n,
+    basis: reversed ? "reversed" : "sim",
+    basis_note: reversed ? "no simulation of the return: stow_kinematics path replayed backwards" : "",
+    derived: {
+      polylines: {},
+      points: Object.fromEntries(["rear_pin_B", "front_pin_B", "closer_rod_B", "string_seat_B", "lever_joint_B"].map((k) => [k, Y0_NOTE])),
+    },
     note: `stow_kinematics sample ${i}${reversed ? " (stow path run backwards)" : ""}, progress ${s.progress.toFixed(3)}`,
     scalars: {
       progress: sc(s.progress, "-", sim, p),
@@ -135,20 +150,30 @@ function drawFrame(pt, i, n, prov, ctx) {
   const limbZ = ctx.limb_z_B;
   const limb = (pt.limb_xy || []).map((q) => [q[0], q[1], 0]);
   const polylines = {};
-  // draw_force solves one side (+Y). The -Y side is drawn mirrored: assumed symmetric.
+  const derived = { polylines: {}, points: {} };
+  const MIRROR = "mirror of +Y (symmetry assumed)";
+  // draw_force solves one side (+Y). The -Y side is drawn mirrored: assumed symmetric, and marked
+  // as such in `derived` so the overlay draws it dashed with an `assumed` label.
   limbZ.forEach((z, k) => {
     polylines[`limb_pY_${k}`] = limb.map((q) => [q[0], q[1], z]);
     polylines[`limb_mY_${k}`] = limb.map((q) => [q[0], -q[1], z]);
+    derived.polylines[`limb_mY_${k}`] = MIRROR;
   });
   if (pt.primary_tangent_xy) {
     const t = pt.primary_tangent_xy;
     const zp = ctx.primary_track_z_B;
-    polylines.primary_string = [[t[0], t[1], zp], [pt.string_x_B, 0, zp], [t[0], -t[1], zp]];
+    polylines.primary_string_pY = [[t[0], t[1], zp], [pt.string_x_B, 0, zp]];
+    polylines.primary_string_mY = [[pt.string_x_B, 0, zp], [t[0], -t[1], zp]];
+    derived.polylines.primary_string_mY = MIRROR;
   }
   return {
     sim,
     sample: i,
     n_samples: n,
+    basis: "sim",
+    basis_note: "",
+    derived,
+    z_note: "XY results are drawn at CAD heights (limb, string track and axle z read from the mesh)",
     note: `draw_force point ${i}, draw ${pt.draw_mm.toFixed(2)} mm`,
     scalars: {
       draw_mm: sc(pt.draw_mm, "mm", sim, p),
@@ -190,7 +215,7 @@ export function adaptRunToDraft(run, cad) {
   if (sk && sk.samples) {
     const n = sk.samples.length;
     for (let i = n - 1; i >= 0; i--) push("return", stowFrame(sk.samples[i], i, n, prov, true));
-    byKey.return.note = "stow_kinematics samples in reverse order";
+    byKey.return.note = "ASSUMED, not simulated: stow_kinematics samples replayed in reverse order";
   }
   byKey.catch.note = "no simulation of the catch yet";
 
@@ -223,8 +248,8 @@ export function adaptRunToDraft(run, cad) {
   byKey.after_shot.note = "no simulation yet (BAL)";
 
   const simNames = Object.keys(sims);
-  const validation = Object.fromEntries(
-    simNames.map((s) => [s, { validated: false, reason: "no audit registry yet (CORE-05)" }])
+  const audit = Object.fromEntries(
+    simNames.map((s) => [s, { audited: false, reason: "no audit registry yet (CORE-05)" }])
   );
 
   return {
@@ -236,16 +261,39 @@ export function adaptRunToDraft(run, cad) {
     phases,
     frames,
     checks: run.checks || [],
-    validation,
+    audit,
     provenance_by_sim: prov,
     assumptions: [
       "XZ simulations (latch_contact, stow_kinematics, draw string point) are drawn on the mid-plane y = 0.",
       "draw_force solves the +Y limb; the -Y limb and string half are drawn mirrored (symmetry assumed).",
-      "Return reuses the stow_kinematics path backwards (quasi-static; no time or inertia simulated).",
+      "Return is not simulated: it replays the stow_kinematics path backwards, and every value shown in Return is labelled assumed.",
+      "XY results (limb shape, string, cam axle) are drawn at CAD heights z read from the mesh.",
       "Value provenance = weakest validation_level among the checks of the sim that produced it.",
       "Frame order inside a phase is sample order; the timeline has no physical time yet.",
     ],
   };
+}
+
+// Audit state of a sim. Fails closed: no registry, no entry, or anything but `audited === true`
+// means NOT audited. An audit is not a physical validation: the viewer never shows a sim as
+// "validated" (that word is for physical tests).
+export function auditState(contract, sim) {
+  const e = contract?.audit?.[sim];
+  if (e && e.audited === true) return { audited: true, reason: e.reason || "audit passed" };
+  return { audited: false, reason: (e && e.reason) || "no audit record for this simulation" };
+}
+
+export function auditBadge(contract, sim) {
+  const a = auditState(contract, sim);
+  const esc = String(a.reason).replace(/"/g, "&quot;");
+  return a.audited
+    ? `<span class="badge aud" title="${esc}">audited · not validated</span>`
+    : `<span class="badge nv" title="${esc}">not audited · not validated</span>`;
+}
+
+export function notAuditedSims(contract) {
+  const sims = new Set([...(contract?.frames || []).map((f) => f.sim), ...(contract?.checks || []).map((c) => c.sim)]);
+  return [...sims].filter((s) => s && !auditState(contract, s).audited);
 }
 
 // Load the contract: CORE's endpoint first, the draft adapter otherwise.
@@ -266,8 +314,9 @@ export async function loadCycle(run, cad, fetchFn = fetch) {
 }
 
 // Timeline mapping. Each phase gets a band; phases with frames weigh 1, empty phases 0.35.
-// Inside a band the frames are spread uniformly by sample order. Scrubbing returns the
-// NEAREST frame: no interpolation between samples.
+// Inside a band every frame owns an equal slot, in sample order; uOfFrame() returns the middle of
+// the slot, so a value rounded by the slider (15 digits) still lands on the same sample.
+// Scrubbing returns the frame whose slot contains u: no interpolation between samples.
 export function buildTimeline(contract) {
   const w = contract.phases.map((p) => (p.frames.length ? 1 : 0.35));
   const total = w.reduce((a, b) => a + b, 0);
@@ -285,7 +334,7 @@ export function frameAt(contract, bands, u) {
   let band = bands.find((b) => uu >= b.u0 && uu < b.u1) || bands[bands.length - 1];
   if (!band.n) return { band, frameIndex: null, frame: null };
   const f = (uu - band.u0) / Math.max(1e-12, band.u1 - band.u0);
-  const k = Math.min(band.n - 1, Math.max(0, Math.round(f * (band.n - 1))));
+  const k = Math.min(band.n - 1, Math.max(0, Math.floor(f * band.n)));
   const frameIndex = band.frames[k];
   return { band, frameIndex, frame: contract.frames[frameIndex], k };
 }
@@ -294,5 +343,6 @@ export function uOfFrame(bands, phaseKey, k) {
   const b = bands.find((x) => x.key === phaseKey);
   if (!b) return 0;
   if (b.n <= 1) return (b.u0 + b.u1) / 2;
-  return b.u0 + (k / (b.n - 1)) * (b.u1 - b.u0) * 0.999999;
+  const kk = Math.min(b.n - 1, Math.max(0, k));
+  return b.u0 + ((kk + 0.5) / b.n) * (b.u1 - b.u0);
 }
