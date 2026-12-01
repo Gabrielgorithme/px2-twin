@@ -16,6 +16,7 @@ Run from an empty scratch folder (outputs are written to the current directory),
     python <tools>/cad10/anchors.py      # anchors_check.json: cable checks for each pick at its own anchor
     python <tools>/cad10/anchors2.py     # anchors2.json: in the way, nearest points (edge, and recommended with margin)
     python <tools>/cad10/search165.py    # search165.json: nearest clean anchor to B(-165,-15)
+    python <tools>/cad10/roomy165.py     # roomy165.json: nearest pair to B(-165,-15) with 3.5 mm flange gap to everything and a clean cable
     python <tools>/cad10/fulldraw.py     # fulldraw.json: the cocking mechanism at full draw and at the rear stop (CAD-02 placement) against the cable, today's knob hardware and the posts
     python <tools>/cad10/pocket.py       # pocket.json: flange gaps to the static parts (nut-pivot screw head, Tensioner ear top flat and below the flange) at the pocket points
     python <tools>/cad10/limbw.py        # limbw.json: first part met growing each limb outward/inward in z

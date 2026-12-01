@@ -8,7 +8,7 @@ Here the pack meshes are put in the three poses (stowed, full draw, rear stop) a
   - today's cable (CAD Load pose), in 3D;
   - today's knob hardware, mesh to mesh;
   - a post (R 7.5) at each candidate point, in two z bands: the knob itself (18.0..22.0) and the knob with today's screw stack under it (6.4..22.0).
-Output: fulldraw.json. Run after anchors2.py and search165.py."""
+Output: fulldraw.json. Run after anchors2.py, search165.py and roomy165.py."""
 import json, os, re, numpy as np
 from load import *
 from envelope import Z_GROOVE, Z_TRACK_L, R_CAB, Z_BAND_LO
@@ -84,7 +84,7 @@ if __name__ == '__main__':
     for h, v in hw.items(): print('%-22s' % h, v)
     # 3. posts
     a2 = json.load(open('anchors2.json')); s165 = json.load(open('search165.json')); ks = json.load(open('knobslot.json'))
-    cands = {"today's knob": ks['+Y']['axis_B'], 'slot rear end': ks['+Y']['slot']['screw_axis_locus_B'][1], 'nearest clean to B(-165,-15)': s165['point']}
+    cands = {"today's knob": ks['+Y']['axis_B'], 'slot rear end': ks['+Y']['slot']['screw_axis_locus_B'][1], 'nearest clean to B(-165,-15)': s165['point'], 'roomy pair for B(-165,-15) (roomy165.py)': json.load(open('roomy165.json'))['point']}
     # the same pair moved further rearward: how the gap to the mechanism grows (the search point keeps only the 0.5 mm clearance)
     import pickle
     from shapely import affinity

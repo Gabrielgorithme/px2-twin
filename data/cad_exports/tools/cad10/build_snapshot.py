@@ -8,7 +8,7 @@ src, dst = sys.argv[1], sys.argv[2]
 J = lambda f: json.load(open(os.path.join(src, f), encoding="utf-8"))
 carriers = J("carriers.json"); a1 = J("anchors_check.json"); a2 = J("anchors2.json"); s165 = J("search165.json")
 limbw = J("limbw.json"); contact = J("contact.json"); passes = J("passes.json"); sims = J("sims.json")
-ks = J("knobslot.json"); pm = J("posemargin.json"); fd = J("fulldraw.json"); pocket = J("pocket.json")
+ks = J("knobslot.json"); pm = J("posemargin.json"); fd = J("fulldraw.json"); pocket = J("pocket.json"); roomy = J("roomy165.json")
 HERE = os.path.dirname(os.path.abspath(__file__))
 AB = json.load(open(os.path.join(HERE, "..", "..", "..", "cad_snapshots", "2026-12-01_asbuilt.json"), encoding="utf-8"))   # CAD-02, merged
 
@@ -110,7 +110,7 @@ snap = {
   },
   "carriers": carriers,
   "anchors": {"picks_reproduced": {k: pick_summary(k) for k in sims}, "checks_at_own_anchor": a1, "envelope_and_nearest": a2,
-              "nearest_clean_to_B(-165,-15)": s165, "pocket_static_gaps": pocket},
+              "nearest_clean_to_B(-165,-15)": s165, "pocket_static_gaps": pocket, "roomy_pair_for_B(-165,-15)": roomy},
   "limb_width": {"first_part_met_growing_each_limb": limbw, "holder_contact_bands": contact},
 }
 json.dump(snap, open(dst, "w", encoding="utf-8"), indent=1)
