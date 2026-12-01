@@ -141,7 +141,10 @@ def summarise(cps: list, design: DesignSpec, x_full: float) -> dict:
         full_draw=_pt(cps[j_full]),
         rear_stop=_pt(rs),
         hand_peak=dict(hand_N=hp.hand_N, xR_B=hp.xR_B, string_x_B=hp.string_x_B, draw_mm=hp.draw_mm, F_N=hp.F_N,
-                       lever_angle_deg=hp.lever_angle_deg),
+                       lever_angle_deg=hp.lever_angle_deg,
+                       # the hand curve is flat near its peak: rear-pin x range where it is within 1 % of the peak
+                       within_1pct_xR_B=[min(p.xR_B for p in cps if p.hand_N >= 0.99 * hp.hand_N),
+                                         max(p.xR_B for p in cps if p.hand_N >= 0.99 * hp.hand_N)]),
         max_flank_MPa=max(max(p.p1_MPa, p.p2_MPa) for p in cps),
         max_pin_bend_MPa=max(max(p.sb1_MPa, p.sb2_MPa) for p in cps),
         max_N_abs_N=max(max(abs(p.N1_N), abs(p.N2_N)) for p in cps),

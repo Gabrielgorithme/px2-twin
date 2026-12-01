@@ -509,3 +509,152 @@ STR-02's best points use limbs of 21 to 29.5 mm. A rip from the 25 mm strip can 
 - The checks `draw_brace_tension` and `draw_brace_cable_tension` are labelled `validation_level = "simulated"` whatever `E_provenance` is (SUP 2026-12-01 06:55, request STR-1796100134, audit CORE-03.1 O4): a computed force is not a measurement. The provenance of E stays in the first check's note and in CORE's per-check input map. Values, limits and pass/fail do not move. A new test pins the new label (`test_brace_tension_checks_are_simulated_whatever_E_provenance`). An unmerged test on `task/CORE-03` pins the old one; parked as `STR-06-label`, not edited.
 - **Bit-identity**: `python -m px2_twin.sims.string_opt.bit_identity dump <file>` on the code before and after, then `compare`. 36 cases: the 6 presets in `data/presets` × `scaled_25mm`, `stadium`, `rectangular` × the preset's width and 20 mm. Every output field, every point and over-travel point, every check; floats compared by repr; 27 150 to 27 600 leaves per case. **Exactly two leaves differ in every case, the two labels `assumed` → `simulated`; nothing else.** Log: `docs/strings/bit_identity_STR-06.txt`. `tests/test_sections.py` (CORE) still holds `limb_second_moment == _compute_I` for the three old modes.
 - Which `draw_force` checks read which calibration item (for CORE-18, request CORE-1796104919): only `limbs_strings.E_GPa`. `draw_strain` reads none (E-free); `draw_brace_tension`, `draw_brace_cable_tension` and `draw_work_energy` read E.
+
+## 10. Hand force and carriage loads to the rear stop (STR-12)
+
+2026-12-01, WINDER. `carriage_statics` 1.0.0 → 1.1.0; `draw_force` unchanged (1.1.1). Every number is `simulated` unless marked. E `assumed` 30–40 GPa; μ `assumed` 0.1 / 0.2 / 0.3; grip radius `assumed` (point on the ArmSpacer, Gabriel 2026-12-01); hook kink y: 10.0 = CAD-11 branch read (`hooks.kink_construction`, not merged), 8.1 = inner face, lower bound.
+
+Reproduce:
+
+```
+python -m px2_twin.sims.carriage_statics.rear_stop_study        # ~6 min on WINDER; writes the two files below
+python -m pytest -q px2_twin/sims/carriage_statics
+```
+
+Outputs: `docs/strings/carriage_rear_stop_metrics.json` (every case, convergence, plate), `docs/strings/carriage_rear_stop_hand_E35.csv` (hook-held curve, outer face, μ 0.2, handoff seat, both levers, brace → rear stop).
+
+### 10.1 What changed in `carriage_statics`
+
+- Before: it stopped at rear pin −180.843 (string at full draw −183.643). The carriage travels to the rear stop −183.520, so the last **2.677 mm** were not solved.
+- Now: a second list, `overtravel_points`, from full-draw string x to the rear stop (rear pin `carriage.rear_stop_x_B`, string at rear pin + `hx` = −186.320). Same carriage/lever solve, same sample spacing (0.4876 mm on the frozen preset), last sample exactly at the rear stop. The force is draw_force's `overtravel_points`: string on the hook plates, bent at y 10.0. Its first entry, at the full-draw carriage position, therefore carries 578.8 N, not the 517.0 N of `points[-1]` (E 35). **The two lists are on different holders; do not join them.**
+- New scalars: `rear_stop`, `rear_stop_string_x_B`, `rear_stop_lever_deg`, `worst_*_overtravel_*`, `jam_overtravel`, `overtravel_strain_pct` / `_total_pct`, and `hand_peak_whole_travel_N` with `hand_peak_xR_B` and `hand_peak_list`.
+- New check rows beside the old ones, with the same limits and rules: `carriage_flank_pressure_rear_stop`, `carriage_pin_bending_rear_stop`, `carriage_hand_force_rear_stop`, `carriage_no_jam_rear_stop`, `draw_strain_rear_stop`. No rear-stop row is emitted when there is no over-travel.
+- `draw_strain_rear_stop` is emitted by `carriage_statics`, not `draw_force`. In `draw_force` it would WARN on `cad_baseline` (1.258 % against the 1.2 % warn). The existing test `draw_force/test_sim.py::test_draw_force_cad_baseline` asserts that every draw_force row passes, and I may not edit it. The WARN shows on the scorecard either way. `draw_strain` (row, value, limits) is untouched.
+- `lever_full_draw_angle` (request STR-1796117553): the status was always set by `usable_angle_deg` 112, but the limit and margin columns showed `max_cad_angle_deg`. They now show 112, and the note gives the 135 and its margin. The value, the status rule and both preset values are unchanged. Frozen: 140.5 / 112 / −28.5 / WARN (was 140.5 / 135 / −5.5 / WARN).
+- **Bit identity** (`python -m px2_twin.sims.carriage_statics.bit_identity`, six presets in `data/presets`): 5 508 leaf values per preset, exact equality. Every field over the old range and every field of every existing row is identical, except the three display fields of `lever_full_draw_angle` above. No draw_force row changed or was added. Log: `docs/strings/bit_identity_STR-12.txt`.
+- The 0.65 N at the catch (STR-04 line of 01:00) is explained. draw_force has no point at the brace: its point nearest the brace is at string x −40.143 (0.648 N), 2.1 mm behind the brace at −38.047. `carriage_statics` samples from the brace, and `np.interp` holds the edge value forward of the last point. Its first samples (draw 0 to 2.1 mm) therefore carry 0.648 N where the string force is 0 to 0.65 N. Effect on any result: none above 1 N. Not changed, because the old range must stay bit-identical; a comment in the code says so.
+
+### 10.2 Engine output (what the scorecard shows), E 35, μ 0.2
+
+| Preset (lever R / L, grip) | Hand, brace → full draw (`points`) | Hand peak, whole travel, at rear pin | Hand at the rear stop | String force at the rear stop | Lever at rear stop | Flank / pin bending, full draw → rear stop |
+|---|---|---|---|---|---|---|
+| `frozen_2026_11_29` (85 / 126.75, 228.96) | 100.9 N | 100.9 N at −159.90 (on `points`) | 62.6 N | 611.3 N | 148.07° | 20.24 / 112.4 MPa |
+| `asbuilt_2026_12_01` (86.4 / 125.4, 216.77) | 114.0 N | 114.0 N at −161.85 (on `points`) | 84.8 N | 611.3 N | 139.69° | 20.18 / 112.1 MPa |
+
+**The hand force does not peak at the rear stop.** Over the last 2.677 mm the string force rises from 517 N (`points`), or 579 N on the hooks, to 611 N. Over the same travel the crank nears toggle (lever 140.5° → 148.1° frozen, 133.7° → 139.7° as-built), and the moment it needs falls faster than the string force rises. The hand-force peak is at rear pin −156 to −162 (string draw about 121 to 127 mm of 145.6), on a flat top: on the hook-held curve, within 1 % of the peak from rear pin −166.2 to −155.0 (as-built, μ 0.2) and −164.3 to −156.0 (frozen); 10.5.
+
+### 10.3 Hand force on the hook-held curve (the task's case)
+
+The string is on the hooks for the whole cocking stroke. The hand force is therefore solved on the curve with the string bent at the plate face over the whole draw (`DRAW_SIM.solve_at_string_x(..., kink_y=8.1 | 10.0)`), with E solved directly, not scaled. Seat: handoff C(−2.8, 19.5). Worse face (10.0) first, inner face (8.1) in brackets. Grip: as-built lever at 216.77 (ArmSpacer centroid, Gabriel); frozen lever at its preset 228.96, and at 216.77 in the last column.
+
+| Lever | E | μ 0.1 / 0.2 / 0.3 | Hand peak N, outer (inner) | Peak at rear pin | Hand at full-draw x | Hand at the rear stop | Frozen lever at the ArmSpacer grip, peak |
+|---|---|---|---|---|---|---|---|
+| as-built | 30 | | 99.2 / 108.9 / 122.1 (94.8 / 104.1 / 116.7) | −161.4 / −161.9 / −158.0 | 73.5 / 82.8 / 92.5 | 64.1 / 72.7 / 81.8 | |
+| as-built | **35** | | 115.7 / **127.1** / 142.4 (110.6 / 121.5 / 136.2) | −161.4 / −161.9 / −158.0 | 85.7 / 96.6 / 108.0 | 74.7 / 84.8 / 95.4 | |
+| as-built | 40 | | 132.2 / 145.2 / **162.8** (126.4 / 138.8 / 155.6) | −161.4 / −161.9 / −158.0 | 98.0 / 110.4 / 123.4 | 85.4 / 96.9 / 109.0 | |
+| frozen | 30 | | 87.4 / 96.4 / 105.6 | −159.4 / −160.4 / −160.9 | 57.7 / 65.6 / 74.0 | 46.7 / 53.6 / 61.0 | 92.3 / 101.8 / 111.6 |
+| frozen | 35 | | 101.9 / 112.4 / 123.3 | same | 67.3 / 76.5 / 86.3 | 54.5 / 62.6 / 71.1 | 107.7 / 118.7 / 130.2 |
+| frozen | 40 | | 116.5 / 128.5 / 140.9 | same | 76.9 / 87.4 / 98.6 | 62.3 / 71.5 / 81.3 | 123.0 / 135.7 / 148.8 |
+
+Against the limits (as-built lever, ArmSpacer grip, worse face):
+- **100 N** (North Star default): exceeded at every E for μ ≥ 0.2, and at E ≥ 35 for μ 0.1.
+- **120 N** (Gabriel 2026-12-01): **exceeded at the nominal E 35, μ 0.2: 127.1 N** (121.5 N on the inner face). Also exceeded at E 30 μ 0.3 (122.1) and in every E 40 case.
+- **150 N** (`LimitsSpec` fail): **exceeded at E 40 μ 0.3: 162.8 N** (155.6 N inner). Nothing else crosses it.
+- Every one of these peaks is mid-draw, not at the rear stop; there the hand force is 64 to 109 N.
+
+On the engine's `points` curve (CAD Load kink y 5.352) the same case gives 114.0 N. **The hook-held curve raises the hand-force peak by 11.5 % at E 35 μ 0.2** (127.1 / 114.0), at the same position: the 7 to 12 % that request SUP-1796099306 announced. The engine row `carriage_hand_force` (100.9 / 114.0 N) is low by that much. Moving `points` onto the hooks is a draw_force change that moves every full-draw result. It is not done here; see the report, "For the next lane".
+
+Seat at CAD-11's notch bottom C(−2.656, 18.669) instead of the handoff C(−2.8, 19.5) (CAD-11 branch): the hand peak is 0.5 % lower (126.5 against 127.1 N, as-built, E 35, μ 0.2), and the rear-stop string x is −186.176 (hook 609.6 against 611.3 N). Every seat case is in the JSON under `carriage.<E>.<lever>|cad11_notch_bottom|mu<μ>`.
+
+### 10.4 Carriage, pin and slot loads at the rear stop (hook-held, outer face, handoff seat)
+
+| Lever | E | μ | String F N | Midarm C N | Slot N1 (front) ; N2 (rear) N | Flank max MPa (limit 60, target 30) | Pin bending max MPa (limit 500) | Jam |
+|---|---|---|---|---|---|---|---|---|
+| frozen | 30 / 35 / 40 | 0.2 | 523.9 / 611.3 / 698.6 | 746.6 / 871.0 / 995.5 | 567.7 / 662.4 / 757.0 ; −303.0 / −353.4 / −403.9 | 17.3 / 20.2 / 23.1 | 96.4 / 112.4 / 128.5 | no |
+| frozen | 35 | 0.1 / 0.3 | 611.3 | 759.2 / 990.6 | 627.7 / 700.5 ; −358.4 / −349.2 | 19.2 / 21.4 | 106.6 / 118.9 | no |
+| as-built | 30 / 35 / 40 | 0.2 | 523.9 / 611.3 / 698.6 | 762.3 / 889.3 / 1016.4 | 566.0 / 660.3 / 754.6 ; −226.2 / −263.9 / −301.6 | 17.3 / 20.2 / 23.1 | 96.1 / 112.1 / 128.1 | no |
+| as-built | 40 | 0.3 | 698.6 | 1143.5 | 796.5 ; −286.8 | 24.3 | 135.2 | no |
+
+The flank and pin maxima are over the whole draw on the hooks, and they occur at the rear stop. The worst case (as-built, E 40, μ 0.3) is 24.3 MPa against the 30 MPa target and 135.2 MPa against 500.
+
+**Checks that pass at full draw and fail at the rear stop: none.** This holds on the six presets (engine rows) and in every case of 10.3/10.4 (hook-held study), for flank, pin bending, jam and the 150 N hand limit judged at the rear stop. The only status change at the rear stop is `cad_baseline`: `draw_strain` PASS 1.190 % → `draw_strain_rear_stop` WARN 1.258 %. Frozen: 1.000 % → 1.060 % bending (1.071 % with membrane), PASS. Both are over Gabriel's 0.77 %; that is STR-05/STR-03's question, not a check row here. Hook force above 600 N at the rear stop is STR-09's finding (611.3 N at E 35). Gabriel (2026-12-01) said hooks, pins and sliders are resized above 600 N if needed. The pin bending (112–135 MPa) and flank (20–24 MPa) above say the pins and sliders do not need it at these loads.
+
+### 10.5 Convergence
+
+Frozen lever, handoff seat, μ 0.2, E 35. Draw step 0.5 / 0.25 / 0.125 mm together with carriage samples 300 / 600 / 1200:
+
+| | 0.5 / 300 | 0.25 / 600 | 0.125 / 1200 |
+|---|---|---|---|
+| Rear stop F, hand, N1, N2, C (engine and hook-held, outer) | 611.267857, 62.562503, 662.358406, −353.445085, 871.046102 | identical to 9 digits | identical to 9 digits |
+| Engine hand peak N (rear pin) | 100.9300 (−159.904) | 100.9300 (−159.939) | 100.9299 (−159.957) |
+| Hook-held hand peak N (rear pin) | 112.4193 (−160.391) | 112.4213 (−160.183) | 112.4211 (−160.200) |
+
+The rear-stop values are solved end points, not interpolations, so they do not move. The peak moves by 0.002 N and its position by at most 0.2 mm, within one sample, on a flat top. `hand_peak.within_1pct_xR_B` in the JSON gives the rear-pin range over which the hand force is within 1 % of its peak. Linearity: carriage forces scale exactly with F (test). Frictionless limit: C·|u_x| = F (test).
+
+### 10.6 Side load on the hook plates (audit STR-09.2 O3)
+
+At the kink each 1.9 mm PlateSliderV3 takes Tp (1 − |u_y|) along y towards the centre plane, and hook/2 along x (no friction). Simulated, from the hook-held solves:
+
+| E | Position (string x) | Inner face 8.1: side / along x per plate N | Outer face 10.0: side / along x per plate N |
+|---|---|---|---|
+| 30 | full draw −183.643 | 199.5 / 236.6 | 215.0 / 248.1 |
+| 30 | rear stop −186.320 | 215.5 / 250.0 | 232.3 / 262.0 |
+| 35 | full draw | 232.8 / 276.0 | 250.9 / 289.4 |
+| 35 | rear stop −185.440 (latch seat) | 245.2 / 286.5 | 264.3 / 300.4 |
+| 35 | rear stop −186.176 (CAD-11 seat) | 250.4 / 290.8 | 269.9 / 304.8 |
+| 35 | rear stop −186.320 (handoff seat) | 251.4 / 291.7 | **271.0** / 305.6 |
+| 40 | full draw | 266.0 / 315.5 | 286.7 / 330.7 |
+| 40 | rear stop −186.320 | 287.3 / 333.4 | **309.7** / 349.3 |
+
+These reproduce the auditor's 245–264 N (E 35, −185.440), 271 N (−186.320) and 280–310 N (E 40).
+
+**What backs the plate at seat height.** Source: CAD-11 branch, `between_and_behind_hook_plates.side_load_backing_at_seat_height` (CAD geometry, not merged).
+- The SliderSpacer compression strut (gap 0 to the plate inner faces, clamped by the M3×20) has its nearest edge 4.84 mm forward of the seat and its lower edge 2.89 mm above it.
+- The body MidPlate is 0.6 mm inside the plate inner face, with its top 1.669 mm below the notch bottom.
+- Gabriel: nothing between the plates at string height.
+
+So the load enters the plate as an out-of-plane edge load at the notch, carried to the strut.
+
+**Plate bending, `assumed` hand formula.** Cantilever strip of span L from the support line to the load, width b = k·L (45° spread to one side, k = 1, or both sides, k = 2):
+- σ = 6PL/(b t²) = 6P/(k t²), independent of L;
+- tip deflection δ = 4PL²/(k E t³).
+
+Spans bracketed by CAD-11: 1.669 (body top), 2.5 (handoff seat), 2.89 (spacer lower edge), 5.64 (spacer corner).
+
+| E, position | P per plate N | σ k = 2 / k = 1 MPa, t 1.9 | δ at L 5.64, 6061, k = 1 |
+|---|---|---|---|
+| 35, full draw | 250.9 | 208.5 / 417.0 | 0.068 mm |
+| 35, rear stop −186.320 | 271.0 | 225.2 / 450.5 | 0.073 mm |
+| 40, rear stop −186.320 | 309.7 | 257.4 / 514.8 | 0.083 mm |
+
+Yield, `assumed` (handbook, not tested). Sources: ASM Aerospace Specification Metals / MatWeb data sheets, ASTM B209.
+- 6061-T6: 276 MPa typical; T651 plate minimum 240 MPa.
+- 7075-T6: 503 MPa typical; about 455 MPa minimum for T651 plate 6–12 mm.
+
+**The CAD assigns 6061-T6 to PlateSliderV3** (docs/cad/CAD_CHANGES_2026-12-01.md §10, "as assigned, not corrected").
+
+- **Deflection is not the risk.** It is at most 0.083 mm, against a 3.0 mm notch and the 0.6 mm gap to the MidPlate. The string cannot ride off the seat through plate deflection, and the MidPlate is never reached, so it gives no backing.
+- **Stress is.** On 6061-T6, the upper bound (417–515 MPa) is past yield at every E, even at full draw. The lower bound (209–257 MPa) is under the typical yield but reaches the 240 MPa minimum at E 40. On 7075-T6, the upper bound is 450 MPa at E 35 (minimum 455) and 515 MPa at E 40, past the 503 typical. **On the material the CAD assigns, the notch edge may yield locally at the nominal E.** This is a hand bracket with a factor 2 between its bounds. It needs either a better model (plate FE) or margin that covers the upper bound.
+
+Alternatives at E 40, rear stop:
+
+| Option | σ upper / lower MPa | 6061-T6 (276) | 7075-T6 (503) | Cost |
+|---|---|---|---|---|
+| As is, t 1.9, 6061 | 514.8 / 257.4 | yields (upper), 0.93 (lower) | — | — |
+| 7075-T6, t 1.9 | 514.8 / 257.4 | — | upper 1.02 × typical yield, lower 0.51 | material only, no geometry change |
+| t 2.5 outward (outer face 10.6) | 297.4 / 148.7 | upper 1.08 × yield | 0.59 | kink y +0.6: hook force about +8 N (+14 N per mm kink y, STR-09). Outer face 10.6 against `out_inner_y_mm` 10.5 in the preset: **interferes by 0.1** unless the outer body plate moves |
+| t 2.5 inward (inner face 7.5) | same | same | same | closes the 0.6 mm gap to the MidPlate: impossible with a sliding fit |
+| t 3.0 | 206.5 / 103.2 | 0.75 | 0.41 | same y-stack problem, larger |
+| Spacer between the plates at seat height | — | — | — | rejected: Gabriel, nothing between the plates at string height |
+| Backing face on a neighbouring part (MidPlate) | — | — | — | does not act: gap 0.6 mm, deflection 0.08 mm |
+| Raise the seat | — | — | — | rejected by Gabriel for side loads |
+
+**Pick: PlateSliderV3 in 7075-T6 at t 1.9, plus a plate FE check of the notch.** It is the only option that needs no change to the y stack. On 7075, the lower bound leaves a factor 2 and the upper bound is at yield at E 40. The FE decides whether 7075 at 1.9 is enough, or whether the outer body plate's inner face must move out to make room for a thicker plate. Request filed to CAD. No check row is added: the formula and spans are `assumed`, and a check that cannot be computed properly must not exist (audit standard F).
+
+### 10.7 Not modelled here
+
+- The hand-over of the string from the hooks to the nut during pull-away. The carriage is solved with the string on the hooks, up to the rear stop.
+- Carriage tilt: carriage_statics solves the carriage at tilt 0.
+- Friction at the hook kink: the side load is frictionless.
+- Today's CAD string (164.81 per half, STR-11). It raises every force, and the hand force with it, by about 3 % (audit STR-09.2 O1: 619.8 against 600.8 N at the rear stop).
+- The frozen lever past its CAD reach (148°, beyond the 140° cap). It is solved there because the linkage closes; the core row `lever_rear_stop_angle` FAILs it.
