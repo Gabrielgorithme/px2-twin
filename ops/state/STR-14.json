@@ -1,7 +1,7 @@
 {
  "task": "STR-14",
- "state": "auditing",
- "audits": 2,
+ "state": "parked",
+ "audits": 4,
  "attempts": 0,
  "history": [
   {
@@ -80,12 +80,54 @@
    "to": "auditing",
    "by": "AUD-W2",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T20:14:00+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-W2",
+   "note": "failed audit 3 times; see ops/audits/STR-14.*.md"
+  },
+  {
+   "t": "2026-12-01T20:19:59+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "One unpark after audit STR-14.3. Same approach, narrow fix: H2 (Cut-Revolve1, R6.45) is the post of the PRIMARY string's end eye per CAD-02's string read; keep it and route the cable clear, or move the primary post to a stated, supported point and re-solve the primary path. See the SUP 20:20 line on"
+  },
+  {
+   "t": "2026-12-01T21:16:54+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T22:30:09+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T22:33:48+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T23:15:56+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-W2",
+   "note": "failed audit 4 times; see ops/audits/STR-14.*.md"
   }
  ],
  "branch": "task/STR-14",
  "by": "AUD-W2",
- "time": "2026-12-01T19:27:21+01:00",
- "note": "",
- "commit": "bc2acb55837d6cedaa6280e9e8810b47d4818e51",
+ "time": "2026-12-01T23:15:56+01:00",
+ "note": "failed audit 4 times; see ops/audits/STR-14.*.md",
+ "commit": "e64241d595747959bef37b63428e8519cb2fd5e2",
  "auditor": "AUD-W2"
 }

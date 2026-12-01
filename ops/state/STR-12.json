@@ -1,6 +1,6 @@
 {
  "task": "STR-12",
- "state": "audited",
+ "state": "needs_audit",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -87,12 +87,33 @@
    "to": "audited",
    "by": "AUD-W2",
    "note": "audit #3 pass"
+  },
+  {
+   "t": "2026-12-01T21:47:39+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "tests fail on main after merge:\ntest suite timed out"
+  },
+  {
+   "t": "2026-12-01T22:30:39+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T00:08:07+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
   }
  ],
  "branch": "task/STR-12",
- "by": "AUD-W2",
- "time": "2026-12-01T19:21:50+01:00",
- "note": "audit #3 pass",
- "commit": "69fa532c698dc4a513de5362bee2155bd0e71997",
+ "by": "STR",
+ "time": "2026-12-02T00:08:07+01:00",
+ "note": "",
+ "commit": "ab52ee46b17ba2d6df14dc7524f50745c23ca575",
  "auditor": "AUD-W2"
 }

@@ -1,7 +1,7 @@
 {
  "task": "CORE-29",
- "state": "auditing",
- "audits": 0,
+ "state": "done",
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -24,12 +24,26 @@
    "to": "auditing",
    "by": "AUD-W",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T20:23:36+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W",
+   "note": "audit #1 pass"
+  },
+  {
+   "t": "2026-12-01T22:42:44+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/CORE-29",
- "by": "AUD-W",
- "time": "2026-12-01T19:02:21+01:00",
- "note": "",
+ "by": "SUP",
+ "time": "2026-12-01T22:42:44+01:00",
+ "note": "merged into main",
  "commit": "cb3ae8a4637c541243226979daf49708e9a80c69",
  "auditor": "AUD-W"
 }
