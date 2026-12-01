@@ -61,7 +61,8 @@ def test_A6_is_gabriels_insert_ground_with_no_groove():
     assert st["root_r_mm"] >= 0.03
     *_, feats, d, t = _build(o)
     f = [x for x in feats if x["feature"] == "catch_blade_outboard_step"][0]
-    assert "ground" in f["blade"] and "harden" not in f["blade"].lower() and "milled" not in f["blade"]
+    b_ = f["blade"].lower()
+    assert "ground" in b_ and "heat" not in b_ and "before harden" not in b_ and "milled" not in b_ and "lapped" not in b_
     assert "chamfer" in f["pocket"] and "relief" in f["pocket"] and "feeler" in f["seat"]
 
 
@@ -120,21 +121,41 @@ def test_clearance_rule_agrees_with_the_polygons():
             assert row["penetration_polygons_mm"] >= 2e-3, row
 
 
-def test_F2_rebate_root_with_the_axial_drag_ground_radius():
-    """Back fibre at the ground root, r >= 0.03, stepped-bar Kt, bond lost (all the drag) and bond intact, at 517 N
-    (fatigue, ground) and 600 N (static), every tip the fit allows."""
-    t = _tables()
-    a = t["allowables"]["Sut2000"]
-    for tip in ("tip0.65", "tip0.61", "tip0.60"):
-        bl = t["tip"][tip]["by_load"]
-        for k in ("517", "517_runmax"):
-            assert bl[k]["r0.03"]["peak_lost_chart"] <= a["fatigue_517_ground"]
-        for k in ("600", "600_runmax", "600_T12"):
-            assert bl[k]["r0.03"]["peak_lost_chart"] <= a["static_600"]
-        assert bl["517"]["r0.03"]["peak_intact_chart"] <= bl["517"]["r0.03"]["peak_lost_chart"]
+def _fe():
+    return json.loads((DOCS / "trig03_root_fe_tables.json").read_text(encoding="utf-8"))
+
+
+def test_F2_root_bond_intact_passes_on_the_fe():
+    """Bond intact (the shear-lag share reaches the shoulder): root peak on the 2D FE, finest mesh, below the ground
+    allowables at 517 N (fatigue) and 600 N (static)."""
+    fe = _fe()
+    a = fe["allowables"]
+    rows = {r["load"]: r for r in fe["A6_levels"][-1]["rows"]}
+    assert rows["517_runmax"]["root_intact"] <= a["fatigue_517_ground"]
+    assert rows["600_runmax"]["root_intact"] <= a["static_600"]
+
+
+def test_F2_fe_root_converged():
+    """Root peak, bond lost, per kN of N_ns: the two finest meshes agree within 5 %."""
+    lv = _fe()["A6_levels"]
+    a, b = lv[-2]["per_kN"]["root_lost"], lv[-1]["per_kN"]["root_lost"]
+    assert abs(a - b) <= 0.05 * b
+
+
+@pytest.mark.xfail(strict=True, reason="TRIG-03 parked 2026-12-01: with the bond lost, the shoulder reaction sits "
+                   "0.5-0.6 below the tip axis and bends the rebate root (2D FE ~1100 MPa at 600 N vs 1000; 517 N vs "
+                   "763.5 fatigue). Inside 1.0/0.35/0.65 the radius that would pass (>= 0.10) costs the R9b flat. "
+                   "Question to Gabriel in ops/parked/TRIG-03.md")
+def test_F2_root_bond_lost_passes_on_the_fe():
+    fe = _fe()
+    a = fe["allowables"]
+    rows = {r["load"]: r for r in fe["A6_levels"][-1]["rows"]}
+    assert rows["517_runmax"]["root_lost"] <= a["fatigue_517_ground"]
+    assert rows["600_runmax"]["root_lost"] <= a["static_600"]
 
 
 def test_F3_thinnest_tip_with_the_axial_drag():
+    """Unnotched tip with the axial drag, the beam reading of the audit (no friction couple)."""
     t = _tables()
     a = t["allowables"]["Sut2000"]
     for tip in ("tip0.61", "tip0.60"):

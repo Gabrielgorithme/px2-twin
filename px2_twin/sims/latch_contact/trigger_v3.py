@@ -450,7 +450,7 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
                                "inboard wall filed square down into them. Step top inboard edge: 45 deg filed chamfer "
                                f"{c_ch:g} drawn (0.02-0.05, seen beside a 0.05 feeler)"
                                ).format(*(fr["depth_mm"], fr["step_side_len_mm"], fr["wall_side_len_mm"]) if fr else (0, 0, 0))
-                f["blade"] = (f"surface ground from hardened {tb:g} flat stock; rebate {hs:g} nominal (= measured step "
+                f["blade"] = (f"surface ground from {tb:.2f} flat stock bought hardened; rebate {hs:g} nominal (= measured step "
                               f"+ 0.00..0.02, ground to fit) x {Ls:g} long; root radius = dressed wheel corner, "
                               f"{r_i:g} drawn, >= 0.03 (witness profile beside a 0.10 reference); shoulder-bottom edge "
                               "as ground, burr stoned off the faces; tip >= 0.61 (micrometer)")
