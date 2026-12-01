@@ -22,6 +22,10 @@ class SimModule(ABC):
     version: ClassVar[str] = "1.0.0"
     requires: ClassVar[list[str]] = []
     design_sections: ClassVar[tuple[str, ...] | None] = None
+    # CORE-03: a sim that keeps calibration items of its own (``<namespace>.<item>`` in
+    # CalibrationData) sets this; the engine then calls ``run(..., calibration=items)`` with
+    # ``items = calibration_items(cal, namespace)`` (docs/core/calibration.md). Only when items exist.
+    calibration_namespace: ClassVar[str | None] = None
     OutputModel: ClassVar[type[BaseModel]]
 
     def design_cache_slice(self, design_dict: dict[str, Any]) -> Any:

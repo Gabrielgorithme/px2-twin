@@ -1,6 +1,6 @@
 {
  "task": "TRIG-03",
- "state": "parked",
+ "state": "rework",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -108,12 +108,40 @@
    "to": "parked",
    "by": "AUD-M2",
    "note": "failed audit 3 times; see ops/audits/TRIG-03.*.md"
+  },
+  {
+   "t": "2026-12-01T17:18:47+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 17:25, after audit TRIG-03.3 (third fail). Approach, not size, is wrong: the shoulder flat ignored the heel bond line (271.6 MPa at h 0.31 b 0.05, vs 250), the rebate root check had no axial drag term (bond lost 600 N: 1006-1378 MPa vs 1000), the fit sequence cannot hold rebate-step 0..+0.02 ove"
+  },
+  {
+   "t": "2026-12-01T17:37:48+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T18:14:26+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "GABRIEL",
+   "note": "Held by Gabriel: the running session started on the superseded heat-treat direction. Unpark to rework once request SUP-1796142134 is applied (insert ground from pre-hardened stock, no heat treatment, uncalibrated microscope)."
+  },
+  {
+   "t": "2026-12-01T18:37:27+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 18:40 per Gabriel (request SUP-1796142134): rework with audit TRIG-03.3 'What would close it' as the direction, under Gabriel's means. Insert from already-hardened stock, ground to shape, NO heat treatment, nothing milled in it; every insert feature makeable by grinding, spec names the grinding "
   }
  ],
  "branch": "task/TRIG-03",
- "by": "AUD-M2",
- "time": "2026-12-01T16:34:23+01:00",
- "note": "failed audit 3 times; see ops/audits/TRIG-03.*.md",
+ "by": "SUP",
+ "time": "2026-12-01T18:37:27+01:00",
+ "note": "SUP 18:40 per Gabriel (request SUP-1796142134): rework with audit TRIG-03.3 'What would close it' as the direction, under Gabriel's means. Insert from already-hardened stock, ground to shape, NO heat treatment, nothing milled in it; every insert feature makeable by grinding, spec names the grinding means; root check uses the ground surface and radius; reliefs and radii in the 7075 wherever possible (undercut relief, no 0.04+-0.01 breaks); fit: pocket first, measure the step, grind the rebate to it; axial drag in the root check at 517 and 600 N, bond intact and bond lost. Inspection: uncalibrated wifi microscope to see breaks/radii/seating gaps only; any dimension read with it needs a known-size reference in the same view. Stay in option A (1.0/0.35/0.65). No rule changes. Board acceptance lines rewritten 18:40. A fourth failure splits the task.",
  "commit": "3d28fca987114f196ef0a9943c0c5e243ee19409",
  "auditor": "AUD-M2"
 }
