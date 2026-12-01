@@ -58,7 +58,7 @@ def wait_http(url: str, timeout: float = 60.0) -> None:
 
 class CDP:
     def __init__(self, ws_url: str):
-        self.ws = websocket.create_connection(ws_url, timeout=120, suppress_origin=True)
+        self.ws = websocket.create_connection(ws_url, timeout=600, suppress_origin=True)  # transport only: software WebGL on a loaded PC
         self.i = 0
 
     def call(self, method: str, **params):
@@ -161,10 +161,12 @@ def main(argv=None) -> int:
         c.call("Runtime.enable")
         c.call("Emulation.setDeviceMetricsOverride", width=W, height=H, deviceScaleFactor=1, mobile=False)
 
+        t_start = time.time()
+
         def step(name: str, passed: bool, **data):
             nonlocal ok_all
             ok_all = ok_all and bool(passed)
-            rec = {"step": name, "pass": bool(passed), **data}
+            rec = {"step": name, "pass": bool(passed), "t_s": round(time.time() - t_start, 1), **data}
             results["steps"].append(rec)
             print(("PASS " if passed else "FAIL ") + name + " " + json.dumps(data)[:300])
 
