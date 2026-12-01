@@ -347,24 +347,41 @@ def c_bump(a):
 NOREPLY = "@users.noreply.github.com"
 
 
+def known_pcs() -> set[str]:
+    """PC names allowed in commit identities: the keys of ops/run/pcs.json, plus this PC."""
+    names = {pc_name().lower()}
+    try:
+        with open(os.path.join(OPS, "run", "pcs.json"), encoding="utf-8") as f:
+            names |= {k.lower() for k in json.load(f).get("pcs", {})}
+    except (OSError, ValueError, AttributeError):
+        pass  # unreadable: only this PC is accepted, which is stricter
+    return names
+
+
 def foreign_identities(cwd: str, rng: str) -> list[str]:
-    """Commits in rng whose author or committer e-mail does not end in NOREPLY (the repository is public).
-    Each entry names the commit and the field only, never the address, so it can go into a state note."""
-    out = git(["log", "--format=%H%x00%ae%x00%ce", rng, "--"], cwd=cwd).stdout
+    """Commits in rng whose author or committer is not exactly px2-<pc> <px2-<pc>@users.noreply.github.com>
+    for a PC in pcs.json (the repository is public). Each entry names the commit and the fields only,
+    never the name or the address, so it can go into a state note."""
+    ok = {f"px2-{p}" for p in known_pcs()}
+    mails = {o + NOREPLY for o in ok}
+    out = git(["log", "--format=%H%x00%an%x00%ae%x00%cn%x00%ce", rng, "--"], cwd=cwd).stdout
     bad = []
     for line in out.splitlines():
-        sha, ae, ce = (line.split("\x00") + ["", ""])[:3]
-        fields = [n for n, e in (("author", ae), ("committer", ce)) if not e.strip().lower().endswith(NOREPLY)]
+        sha, an, ae, cn, ce = (line.split("\x00") + [""] * 4)[:5]
+        fields = []
+        for role, n, e in (("author", an, ae), ("committer", cn, ce)):
+            fields += [f"{role} name"] * (n not in ok) + [f"{role} e-mail"] * (e not in mails)
         if fields:
-            bad.append(f"{sha[:10]} ({' and '.join(fields)})")
+            bad.append(f"{sha[:10]} ({', '.join(fields)})")
     return bad
 
 
-def identity_fix_args(base: str) -> list[str]:
-    """The git command that rewrites every commit after base under this PC's noreply identity, keeping content."""
-    who = f"px2-{pc_name().lower()}"
-    return ["git", "-c", f"user.name={who}", "-c", f"user.email={who}{NOREPLY}", "rebase", "-r", "--force-rebase",
-            "--exec", "git commit --amend --no-edit --reset-author", base]
+def identity_fix_cmd(who: str) -> str:
+    """One git command, same text in PowerShell 5.1 and bash, that rewrites origin/main..HEAD under px2-<pc>.
+    It changes identities only: trees, parents' content, messages and dates are kept, merges resolved by hand
+    included (filter-branch replays nothing)."""
+    env = " ".join(f"GIT_{r}_{k}={who}{sfx}" for r in ("AUTHOR", "COMMITTER") for k, sfx in (("NAME", ""), ("EMAIL", NOREPLY)))
+    return f"git filter-branch -f --env-filter 'export {env}' origin/main..HEAD"
 
 
 def c_submit(a):
@@ -382,13 +399,13 @@ def c_submit(a):
     bad = foreign_identities(cwd, "origin/main..HEAD")
     if bad:
         who = f"px2-{pc_name().lower()}"
-        base = git(["merge-base", "origin/main", "HEAD"], cwd=cwd).stdout.strip()
-        fix = " ".join(f'"{x}"' if " " in x else x for x in identity_fix_args(base))
         raise OpsError(
-            f"nothing pushed: {len(bad)} commit(s) in origin/main..HEAD carry an e-mail outside {NOREPLY} "
-            f"(public repository):\n  " + "\n  ".join(bad) + "\nFix, in this clone:\n"
-            f"  git config user.name {who}\n  git config user.email {who}{NOREPLY}\n  {fix}\n"
-            f"  git log origin/main..HEAD --format=\"%ae %ce\"   (every line must end in {NOREPLY})\n"
+            f"nothing pushed: {len(bad)} commit(s) in origin/main..HEAD are not exactly px2-<pc> <px2-<pc>{NOREPLY}> "
+            f"(public repository):\n  " + "\n  ".join(bad) + "\nFix, in this clone (identities only; trees, merges and dates kept):\n"
+            f"  git config user.name {who}\n  git config user.email {who}{NOREPLY}\n  {identity_fix_cmd(who)}\n"
+            f"  git log origin/main..HEAD --format=%an/%ae/%cn/%ce   (every field must be {who} or {who}{NOREPLY})\n"
+            f"  if the rewrite stops on an error it has changed nothing; to undo a finished rewrite: "
+            f"git reset --hard refs/original/refs/heads/task/{a.task}\n"
             f"  git push --force-with-lease origin HEAD:refs/heads/task/{a.task}   (only if the branch was pushed before)\n"
             f"then submit again. Do not write the old address anywhere.")
     git(["push", "origin", f"HEAD:refs/heads/task/{a.task}"], cwd=cwd)
@@ -601,7 +618,7 @@ def c_merge_audited(a):
                     outcome = ("rework", f"commit {sha[:10]} not found on origin: push the branch and resubmit")
                     break
                 if bad:
-                    outcome = ("rework", f"not merged: commit(s) with an e-mail outside {NOREPLY}: {', '.join(bad[:5])}. "
+                    outcome = ("rework", f"not merged: commit(s) whose identity is not exactly px2-<pc> <px2-<pc>{NOREPLY}>: {', '.join(bad[:5])}. "
                                          "Rewrite them under the px2-<pc> identity (submit prints how) and resubmit")
                     break
                 m = git(["merge", "--no-ff", "--no-edit", "-m", f"merge {tid} (audited)", sha], cwd=d, check=False)
