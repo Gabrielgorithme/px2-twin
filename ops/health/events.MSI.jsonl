@@ -34,3 +34,4 @@
 {"t": "2026-12-01T08:44:19+01:00", "pc": "MSI", "kind": "milestone", "text": "TRIG-18 done: Latch test time back down without touching a test, and the report follow-ups of audit TRIG-01.1 (N1, N2, N3, O4)"}
 {"t": "2026-12-01T08:56:51+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-06 done: Real limb section: ripped strip in draw_force, baseline per section"}
 {"t": "2026-12-01T09:06:57+01:00", "pc": "MSI", "kind": "info", "text": "AUD-M2 (MSI): full pytest suite on VIS-01 trial merge took 1214 s (SUP log says 5.5 min on the MSI); several other python processes busy alongside; render run 274.8 s"}
+{"t": "2026-12-01T09:32:04+01:00", "pc": "MSI", "kind": "milestone", "text": "TRIG-16 done: As-built latch geometry from the CAD-02 snapshot: outlines, layers, pivots (no solver run)"}
