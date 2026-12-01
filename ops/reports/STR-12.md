@@ -1,5 +1,5 @@
 # STR-12 Carriage statics to the rear stop: hand force and carriage loads over the last 2.7 mm
-Branch `task/STR-12`. 4 commits on 815393d for the first submission, then a merge of `origin/main` 829606e and 5 rework commits (this report included). 2026-12-01, WINDER.
+Branch `task/STR-12`. 4 commits on 815393d for the first submission, then a merge of `origin/main` 829606e and 8 rework commits (this report included). 2026-12-01, WINDER.
 
 All values are `simulated` unless labelled. E is `assumed` at 30–40 GPa. μ is `assumed`. The grip radius is `assumed`: a point on the ArmSpacer, chosen by Gabriel on 2026-12-01. Hook kink y 10.0 is CAD-11's read, `assumed` until CAD-11 merges (it is in needs_audit); 8.1, the inner face, is the lower bound. Full write-up: `docs/strings/baseline.md` section 10, rework in 10.8.
 
