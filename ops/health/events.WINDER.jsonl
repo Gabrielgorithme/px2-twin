@@ -50,3 +50,4 @@
 {"t": "2026-12-01T12:02:09+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W (Winder): STR-11 study rerun took ~35 min vs 11 min stated; PC shared with other lanes' studies (several python3.13 workers at high CPU). No hang."}
 {"t": "2026-12-01T12:33:43+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W2 on WINDER: full pytest suite at 18% after ~25 min (3 full suites running at once: VIS, CORE, AUD-W2; CPU 77%, 16 python). Stopped my run; VIS-07 audit reports suite count as not checked."}
 {"t": "2026-12-01T12:39:18+01:00", "pc": "WINDER", "kind": "blocker", "text": "parked TRIG-11-corner-measure: RESTATED 2026-12-01 after audit TRIG-11.1 (replaces the earlier text, which offered two options and claimed a finer expo"}
+{"t": "2026-12-01T12:39:33+01:00", "pc": "WINDER", "kind": "blocker", "text": "parked TRIG-11-corner-measure: RESTATED 2026-12-01 after audit TRIG-11.1 (replaces the earlier text, which offered two options and claimed a finer expo"}
