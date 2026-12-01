@@ -189,7 +189,11 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
     b = picks.get("t5_cap1.0")
     if b:
         ax.scatter([b["strain_with_membrane_bound_pct"]], [b["fill"]], s=60, marker="*", color=C["green"], zorder=5,
-                   label=f"best at 1.0 %: fill {b['fill']:.3f}")
+                   label=f"max fill at 1.0 %: {b['fill']:.3f} ({b['stored_J']['E35']:.1f} J)")
+    be = picks.get("t5_cap1.0_maxenergy")
+    if be:
+        ax.scatter([be["strain_with_membrane_bound_pct"]], [be["fill"]], s=60, marker="P", color=C["violet"], zorder=5,
+                   label=f"max energy at 1.0 %: {be['stored_J']['E35']:.1f} J, fill {be['fill']:.3f}")
     ax.scatter([1.0096], [0.2625], s=40, marker="D", color=C["text"], zorder=5, label="today's build 0.2625")
     ax.set_xlim(0.4, 2.2)
     ax.set_ylim(0.1, 0.58)
@@ -218,59 +222,107 @@ def plot_all(rows, out: Path, picks: dict, details: dict | None):
     for i in range(len(ys)):
         for j in range(len(xs)):
             v = grid[i, j]
-            ax.text(j, i, "none" if np.isnan(v) else f"{v:.3f}", ha="center", va="center", fontsize=7,
+            searched = any(r["post_x"] == xs[j] and r["post_y"] == ys[i] for r in rows)
+            ax.text(j, i, ("none" if searched else "·") if np.isnan(v) else f"{v:.3f}", ha="center", va="center",
+                    fontsize=7,
                     color="white" if (not np.isnan(v) and v > 0.33) else C["text"])
     ax.set_xlabel("cable anchor x in B, mm (CAD post -188.2)", fontsize=8)
     ax.set_ylabel("cable anchor y in B, mm (CAD post 27.7)", fontsize=8)
-    ax.set_title("Best valid fill factor per anchor position, t 5 mm, strain ≤ 1.0 %, width ≤ 30 mm",
+    ax.set_title("Best valid fill per anchor, t 5, strain ≤ 1.0 %, width ≤ 30 mm  (none: searched, nothing valid; ·: not searched)",
                  fontsize=9, loc="left")
     fig.colorbar(im, ax=ax, shrink=0.8).ax.tick_params(labelsize=7)
     fig.tight_layout()
     fig.savefig(out / "map_anchor_best_fill.png", dpi=130)
     plt.close(fig)
 
-    # 3. string-length planes at the CAD anchor and at the best anchor
+    # 3. string-length planes at the CAD anchor and at the max-energy anchor
     posts = [("CAD anchor", (POST0[0], POST0[1]))]
-    if b and b["anchor_moved"]:
-        posts.append(("best anchor", tuple(b["post_B"])))
-    fig, axs = plt.subplots(1, len(posts), figsize=(5.2 * len(posts), 4.4), squeeze=False)
-    mk = {"ok": "o", "slack": "x", "cam_rotation": "^", "nosolve": "s", "no_tangent": "s", "suspect": "D"}
+    be = picks.get("t5_cap1.0_maxenergy")
+    if be and be["anchor_moved"]:
+        posts.append(("max-energy anchor", tuple(be["post_B"])))
+    fig, axs = plt.subplots(1, len(posts), figsize=(5.6 * len(posts), 5.4), squeeze=False)
+    mk = {"slack": "x", "cam_rotation": "^", "nosolve": "s", "no_tangent": "s", "suspect": "D"}
     for ax, (name, p) in zip(axs[0], posts):
         rr = [r for r in rows if abs(r["post_x"] - p[0]) < 1e-6 and abs(r["post_y"] - p[1]) < 1e-6]
-        for st in STATUS_ORDER:
-            s = [r for r in rr if r["status"] == st]
-            if not s:
-                continue
-            if st == "ok":
-                fe = [r for r in s if feasible(r, 5.0, 1.0)]
-                nf = [r for r in s if not feasible(r, 5.0, 1.0)]
-                ax.scatter([r["dLs_rel_mm"] for r in fe], [r["dLp_mm"] for r in fe], c=[r["fill"] for r in fe],
-                           cmap="Blues", vmin=0.15, vmax=0.4, s=70, edgecolors=C["text"], lw=0.5,
-                           label="valid, ≤ 1.0 %, ≤ 30 mm")
-                ax.scatter([r["dLs_rel_mm"] for r in nf], [r["dLp_mm"] for r in nf], c=[r["fill"] for r in nf],
-                           cmap="Blues", vmin=0.15, vmax=0.4, s=70, edgecolors=C["red"], lw=1.2,
-                           label="valid curve, but > 1.0 % or > 30 mm")
-                for r in s:
-                    ax.annotate(f"{r['fill']:.2f}\n{derive(r, 5.0)['eps']:.2f}%", (r["dLs_rel_mm"], r["dLp_mm"]),
-                                fontsize=5, ha="center", va="center", xytext=(0, -11), textcoords="offset points",
-                                color=C["text2"])
-            else:
-                ax.scatter([r["dLs_rel_mm"] for r in s], [r["dLp_mm"] for r in s], marker=mk[st], s=30,
-                           color=C["grey"] if st != "cam_rotation" else C["orange"], label=st.replace("_", " "))
-        ax.set_xlabel("cable length from reference, mm", fontsize=8)
-        ax.set_ylabel("primary half from Load string, mm", fontsize=8)
-        ax.set_title(f"{name} B({p[0]:.1f}, {p[1]:.1f}); label: fill / strain t5", fontsize=8, loc="left")
-        ax.legend(fontsize=6, loc="upper left", frameon=False)
+        grid_rr = [r for r in rr if not r["stage"].startswith("contour")]
+        cont = sorted([r for r in rr if r["stage"].startswith("contour") and r["status"] == "ok"
+                       and abs(derive(r, 5.0)["eps"] - 1.0) < 0.01], key=lambda r: r["dLs_rel_mm"])
+        ok = [r for r in grid_rr if r["status"] == "ok"]
+        fe = [r for r in ok if feasible(r, 5.0, 1.0)]
+        nf = [r for r in ok if not feasible(r, 5.0, 1.0)]
+        sc = ax.scatter([r["dLs_rel_mm"] for r in fe], [r["dLp_mm"] for r in fe], c=[r["fill"] for r in fe],
+                        cmap="Blues", vmin=0.15, vmax=0.4, s=80, edgecolors=C["text"], lw=0.6,
+                        label="valid, strain ≤ 1.0 % and width ≤ 30 mm (t 5)")
+        ax.scatter([r["dLs_rel_mm"] for r in nf], [r["dLp_mm"] for r in nf], c=[r["fill"] for r in nf],
+                   cmap="Blues", vmin=0.15, vmax=0.4, s=80, edgecolors=C["red"], lw=1.4,
+                   label="valid curve, but strain > 1.0 % or width > 30 mm")
+        for r in ok:
+            ax.annotate(f"{r['fill']:.2f} / {derive(r, 5.0)['eps']:.2f}", (r["dLs_rel_mm"], r["dLp_mm"]),
+                        fontsize=5.5, ha="center", va="top", xytext=(0, -6), textcoords="offset points",
+                        color=C["text2"])
+        for st in ("slack", "cam_rotation", "nosolve", "no_tangent", "suspect"):
+            q = [r for r in grid_rr if r["status"] == st]
+            if q:
+                ax.scatter([r["dLs_rel_mm"] for r in q], [r["dLp_mm"] for r in q], marker=mk[st], s=32,
+                           color=C["orange"] if st == "cam_rotation" else C["grey"],
+                           label={"slack": "slack at brace", "cam_rotation": "cam rotation > 120°",
+                                  "nosolve": "not solved", "no_tangent": "no cable tangent",
+                                  "suspect": "energy not conserved"}[st])
+        if cont:
+            ax.plot([r["dLs_rel_mm"] for r in cont], [r["dLp_mm"] for r in cont], color=C["text"], lw=1.2,
+                    label="1.0 % strain line (t 5, root-found)")
+        if be and name != "CAD anchor":
+            ax.scatter([be["dLs_rel_mm"]], [be["dLp_mm"]], marker="*", s=160, color=C["green"], zorder=6,
+                       label=f"max energy {be['stored_J']['E35']:.1f} J")
+        ax.scatter([0.0] if name == "CAD anchor" else [], [20.0] if name == "CAD anchor" else [], marker="D", s=50,
+                   color=C["text"], zorder=6, label="today's build" if name == "CAD anchor" else None)
+        ax.set_xlabel("cable length from its reference, mm", fontsize=8)
+        ax.set_ylabel("primary half from the Load string, mm", fontsize=8)
+        ax.set_title(f"{name} B({p[0]:.1f}, {p[1]:.1f}). Label: fill / strain % (t 5)", fontsize=8, loc="left")
+        ax.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, frameon=False)
         _ax_style(ax)
     fig.tight_layout()
     fig.savefig(out / "map_string_plane.png", dpi=130)
     plt.close(fig)
 
+    # 5. stored energy against lever hand force, valid at 1.0 % / 30 mm, t 5
+    fe = [r for r in rows if feasible(r, 5.0, 1.0) and derive(r, 5.0)["hand517"] is not None]
+    if fe:
+        fig, ax = plt.subplots(figsize=(7.0, 4.4))
+        cad = [r for r in fe if ANCHOR_SETS["cadpost"](r)]
+        mv = [r for r in fe if not ANCHOR_SETS["cadpost"](r)]
+        ax.scatter([derive(r, 5.0)["hand517"] for r in mv], [derive(r, 5.0)["stored517"] for r in mv], s=10,
+                   color=C["blue"], alpha=0.7, lw=0, label="anchor moved")
+        ax.scatter([derive(r, 5.0)["hand517"] for r in cad], [derive(r, 5.0)["stored517"] for r in cad], s=16,
+                   color=C["orange"], lw=0, label="CAD anchor, strings only")
+        ax.scatter([HAND_TODAY_N], [19.76], marker="D", s=50, color=C["text"], zorder=5, label="today's build")
+        ax.axvline(HAND_TODAY_N, color=C["text2"], lw=0.8, ls="--")
+        ax.axhline(TARGET_STORED_J, color=C["red"], lw=0.8)
+        ax.text(ax.get_xlim()[0] + 1, TARGET_STORED_J - 1.2, "41 J aim", fontsize=7, color=C["text"])
+        ax.set_xlabel("max lever hand force over the stroke at 517 N peak, N (carriage_statics, E 35)", fontsize=8)
+        ax.set_ylabel("stored energy at 517 N peak, J (E 35)", fontsize=8)
+        ax.set_title("Valid geometries at strain ≤ 1.0 %, width ≤ 30 mm, t 5: energy costs hand force",
+                     fontsize=9, loc="left")
+        ax.legend(fontsize=7, frameon=False, loc="lower right")
+        _ax_style(ax)
+        fig.tight_layout()
+        fig.savefig(out / "map_energy_vs_hand.png", dpi=130)
+        plt.close(fig)
+
     # 4. draw curves of the detail runs
     if details:
         fig, ax = plt.subplots(figsize=(7.0, 4.2))
-        order = [C["text"], C["blue"], C["orange"], C["aqua"], C["violet"]]
-        for (name, d), col in zip(details.items(), order):
+        shown, seen = [], set()
+        for name, d in details.items():
+            if name.startswith("main pick") or "curve" not in d:
+                continue
+            key = json.dumps(d["inputs"], sort_keys=True)
+            if key in seen:
+                continue
+            seen.add(key)
+            shown.append((name, d))
+        order = [C["text"], C["blue"], C["orange"], C["aqua"], C["violet"], C["magenta"], C["yellow"]]
+        for (name, d), col in zip(shown, order):
             cv = d["curve"]
             ax.plot(cv["draw"], cv["hook"], color=col, lw=2, label=f"{name}: fill {d['metrics']['fill_factor']:.3f}, "
                     f"{d['metrics']['stored_energy_J']:.1f} J")

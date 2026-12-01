@@ -250,6 +250,41 @@ if __name__ == "__main__":
     main()
 
 
+def _seg_poly_clearance(a: np.ndarray, b: np.ndarray, poly: np.ndarray) -> float:
+    """Min distance between segment a-b and a polyline; negative (-1) if they cross."""
+    def cross(o, p, q):
+        return (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0])
+
+    def seg_pt(p, q, x):
+        d = q - p
+        t = float(np.clip(np.dot(x - p, d) / max(np.dot(d, d), 1e-12), 0.0, 1.0))
+        return float(np.linalg.norm(p + t * d - x))
+
+    best = float("inf")
+    for i in range(len(poly) - 1):
+        c, d = poly[i], poly[i + 1]
+        if cross(a, b, c) * cross(a, b, d) < 0 and cross(c, d, a) * cross(c, d, b) < 0:
+            return -1.0
+        best = min(best, seg_pt(a, b, c), seg_pt(a, b, d), seg_pt(c, d, a), seg_pt(c, d, b))
+    return best
+
+
+def cable_limb_clearance(out, post) -> dict:
+    """Centreline clearance in the XY plane between the cable span (anchor -> cable tangent on the cam) and the
+    limb centreline, over every solved position and the brace. Limb section half-thickness is not subtracted,
+    and z is ignored: the limbs sit at z 42.5 and 4.3 and the cable between them, so a crossing in XY means
+    the cable passes between or beside the limb pair, which needs a CAD check."""
+    a = np.array(post, float)
+    states = [(0.0, out.brace.secondary_tangent_xy, out.brace.limb_xy)] + [
+        (p.draw_mm, p.secondary_tangent_xy, p.limb_xy) for p in out.points]
+    worst = (float("inf"), None)
+    for draw, tan, limb in states:
+        c = _seg_poly_clearance(a, np.array(tan, float), np.array(limb, float))
+        if c < worst[0]:
+            worst = (c, draw)
+    return dict(min_clearance_mm=worst[0], at_draw_mm=worst[1])
+
+
 def detail_case(dLp: float, dLs_rel: float, post: tuple[float, float], width: float, thick: float, E: float = REF_E,
                 section_mode: str = "scaled_25mm", draw_step_mm: float | None = None) -> dict:
     """One candidate in full: metrics, curve, and the lever hand force from carriage_statics (read-only use)."""
@@ -278,5 +313,6 @@ def detail_case(dLp: float, dLs_rel: float, post: tuple[float, float], width: fl
                    strain=[p.strain_pct for p in out.points], phi=[p.phi_deg for p in out.points],
                    Ts=[p.Ts_N for p in out.points], Tp=[p.Tp_N for p in out.points]),
         brace_limb_xy=out.brace.limb_xy, full_limb_xy=out.points[-1].limb_xy,
+        cable_limb=cable_limb_clearance(out, post),
         axle_brace=list(out.brace.axle_xy), axle_full=list(out.points[-1].axle_xy),
     )

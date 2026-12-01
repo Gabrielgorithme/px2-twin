@@ -27,6 +27,13 @@ GRIDS = {
         post_x=[-200.0, -180.0, -165.0, -150.0, -140.0, -130.0, -120.0],
         post_y=[-40.0, -25.0, -15.0, -5.0, 5.0, 15.0, POST0[1], 37.5],
     ),
+    # the best fill of coarse+fine sat at the forward edge, anchor x -115, y 45: extend forward and outward
+    "edge": dict(
+        dLp=[30, 40, 50, 60],
+        dLs=[-20, -15, -10, -5, 0],
+        post_x=[-115.0, -105.0, -95.0, -85.0],
+        post_y=[37.5, 45.0, 52.5, 60.0, 75.0],
+    ),
 }
 
 
@@ -133,12 +140,14 @@ def run_contour(src: Path, out_csv: Path, cap: float, t: float, workers: int):
 
 
 # ----------------------------------------------------------------------------- detail stage
-DETAIL_PICKS = [  # (label, pick key in map_summary.json)
-    ("best, any anchor, t5, 1.0 %", "t5_cap1.0"),
-    ("best, anchor y >= 15, t5, 1.0 %", "t5_cap1.0_y15"),
-    ("best, CAD anchor (strings only), t5, 1.0 %", "t5_cap1.0_cadpost"),
-    ("best, t6, 1.0 %", "t6_cap1.0"),
-    ("best, t5, 1.2 % (what-if)", "t5_cap1.2"),
+DETAIL_PICKS = [  # (label, pick key in map_summary.json); the first is the main pick (max energy at 517 N)
+    ("max energy, t5, 1.0 %", "t5_cap1.0_maxenergy"),
+    ("max fill, t5, 1.0 %", "t5_cap1.0"),
+    ("max fill, anchor y >= 15, t5, 1.0 %", "t5_cap1.0_y15"),
+    ("max fill, CAD anchor (strings only), t5, 1.0 %", "t5_cap1.0_cadpost"),
+    ("max fill, hand <= today, t5, 1.0 %", "t5_cap1.0_any_hand"),
+    ("max energy, t6, 1.0 %", "t6_cap1.0_maxenergy"),
+    ("max energy, t5, 1.2 % (what-if)", "t5_cap1.2_maxenergy"),
 ]
 
 
