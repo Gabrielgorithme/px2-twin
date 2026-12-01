@@ -1,5 +1,5 @@
 # VIS-07 Show the layers of the 2.5D trigger parts
-Branch `task/VIS-07`, 2026-12-01, lane VIS on WINDER. Rework after audit #1 (`ops/audits/VIS-07.1.md`): two rework commits (8b14ba1, bd3b1a9) on top of the audited bb3a4f3 and a merge of `origin/main`, plus this report.
+Branch `task/VIS-07`, 2026-12-01, lane VIS on WINDER. Rework after audit #1 (`ops/audits/VIS-07.1.md`): two rework commits (8b14ba1, bd3b1a9) on top of the audited bb3a4f3, two merges of `origin/main` (the second clean, 229 commits), plus this report.
 
 ## Result
 
@@ -55,7 +55,7 @@ Mutation runs (each run breaks one line of `panels/latch_layers.js`, runs the 11
 | SUP 02:00: per-face outlines of the merged CAD-02 snapshot; each trigger half shows the upper lobe at y ±5.25 (lowest z −17.67) and the full part at y 0 (tip z −42.94) | **PASS** | TriggerLeft-1: lobe y 3.75..5.25 from face y 5.25, z min −17.6706; full y 0..3.75 from face y 0, z min −42.9348. TriggerRight-1: −17.6705 / −42.9348. Each is now checked painted alone, with every other layer blank. | test `test_trigger_halves_are_drawn_from_two_faces_sup_check_case[...]`; steps 02–05, `vis07_02…05_solo_*.png` |
 | Output 2: the same information in the 3D viewer when VIS-03 exists | **not started** | VIS-03 does not exist yet. The JSON carries rings and a y band per layer, which is what a 3D extrusion needs. | — |
 
-Own file: `python -m pytest -q px2_twin/web/test_latch_layers.py` → 14 passed (headless Edge test included, about 30 s). Full suite: see the last line of this report.
+Own file: `python -m pytest -q px2_twin/web/test_latch_layers.py` → 14 passed (headless Edge test included, about 30 s). Full suite: see the last section of this report.
 
 ## Assumptions
 
@@ -90,3 +90,10 @@ Render-check constants, mine, chosen to separate "painted" from "blank" and not 
 - Page API: `window.__latchLayers` (`setMode`, `setSource`, `solo`, `hide`, `show`, `showAll`, `select`, `state`, `probe(canvas, points)`, `scales()`, `theme()`); `state.text` holds every canvas label as drawn, with its box.
 - Anyone driving headless Edge on these PCs: start it with `--inprivate --disable-sync --disable-extensions` (see `ISOLATE` in `px2_twin/web/checks/latch_layers_checks.py`). Without these flags the page may go hidden about 15 s in. `checks/cdp_ws.py` is a dependency-free DevTools WebSocket client that can be reused.
 - No package installed or required.
+
+## Last checks before submit (after the second merge of `origin/main`)
+
+- `python -m px2_twin.web.latch_layers --check` → up to date.
+- `python -m pytest -q px2_twin/web/test_latch_layers.py` → 14 passed, 32 s.
+- `python px2_twin/web/checks/latch_layers_mutations.py` → every mutation caught (8/8, same failing steps as the table above), 4 min; `latch_layers.js` restored, working tree clean.
+- Full suite `python -m pytest -q -p no:cacheprovider` → **379 passed, 0 failed**, exit 0. The first try was stopped by the session's time limit after about 20 min with the PC loaded (logged as an event); the second ran to the end. Slowest tests: latch_contact at 122 s and 90 s; this task's headless-Edge test at 31 s.
