@@ -28,6 +28,15 @@ class RunRequest(BaseModel):
     targets: list[str] | None = None
 
 
+class CycleRequest(BaseModel):
+    preset: str = "frozen_2026_11_29"
+    overrides: dict[str, Any] = Field(default_factory=dict)
+    cad_snapshot: str = "2026-11-29_baseline"
+    u: float | None = None          # one sample at u; None -> timeline
+    n: int | None = 241             # timeline samples, uniform in u; None -> every native sim sample
+    include_shapes: bool = True
+
+
 class SweepRequest(BaseModel):
     preset: str = "frozen_2026_11_29"
     overrides: dict[str, Any] = Field(default_factory=dict)
@@ -84,6 +93,36 @@ def run_twin(req: RunRequest):
         return res.model_dump()
     except (FileNotFoundError, KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/cycle")
+def run_cycle(req: CycleRequest):
+    """Cycle timeline contract v1 (docs/core/cycle_contract.md)."""
+    from px2_twin.core.cycle import CONTRACT_VERSION
+    from px2_twin.core.cycle_adapters import CycleModel
+
+    try:
+        base = load_preset(req.preset)
+        design = apply_overrides(base, req.overrides)
+        cad = load_snapshot(req.cad_snapshot)
+        res = ENGINE.run(design, cad=cad, preset_name=req.preset)
+        cm = CycleModel.from_result(res, cad=cad, engine=ENGINE)
+        if req.u is not None:
+            return {"contract_version": CONTRACT_VERSION, "sample": cm.sample(req.u).model_dump()}
+        return cm.timeline(n=req.n, include_shapes=req.include_shapes).model_dump()
+    except (FileNotFoundError, KeyError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/cycle/schema")
+def cycle_schema():
+    from px2_twin.core.cycle import CONTRACT_VERSION, CycleSample, CycleTimeline
+
+    return {
+        "contract_version": CONTRACT_VERSION,
+        "timeline": CycleTimeline.model_json_schema(),
+        "sample": CycleSample.model_json_schema(),
+    }
 
 
 @app.post("/api/sweep")

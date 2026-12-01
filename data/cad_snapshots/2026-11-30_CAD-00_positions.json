@@ -1,6 +1,6 @@
 {
  "version": "2026-11-30_CAD-00_positions",
- "provenance": "measured from CAD (read-only SolidWorks API read, no rebuild, no save); not a physical measurement",
+ "provenance": "geometry read from the CAD, nothing measured (CadSnapshot layer; read-only SolidWorks API read, no rebuild, no save)",
  "source": {
   "assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
   "file_mtime": "2026-11-30T07:04:33",

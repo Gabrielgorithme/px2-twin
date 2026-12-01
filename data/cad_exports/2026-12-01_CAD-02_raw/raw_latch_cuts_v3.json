@@ -1,0 +1,419 @@
+{
+"A. Slider-1/TriggerLeft-1": {
+"faces": [
+{
+"kind": "cylinder",
+"area_mm2": 6.5973,
+"feature": "Cut-Extrude3",
+"box_B_lo": [
+-226.3751,
+-0.0,
+5.817
+],
+"box_B_hi": [
+-222.0209,
+2.1,
+7.646
+],
+"r_mm": 2.1,
+"axis_point_B": [
+-224.2716,
+-0.0,
+6.2369
+],
+"axis_B": [
+0.14721,
+0.0,
+0.9891
+],
+"edges": [
+{
+"line": true,
+"circle": false,
+"p0_B": [
+-222.1945,
+-0.0,
+5.9278
+],
+"p1_B": [
+-222.0473,
+-0.0,
+6.9169
+]
+},
+{
+"line": false,
+"circle": true,
+"p0_B": [
+-222.0473,
+-0.0,
+6.9169
+],
+"p1_B": [
+-226.2015,
+-0.0,
+7.5352
+],
+"c_B": [
+-224.1244,
+-0.0,
+7.226
+],
+"r_mm": 2.1
+},
+{
+"line": true,
+"circle": false,
+"p0_B": [
+-226.2015,
+-0.0,
+7.5352
+],
+"p1_B": [
+-226.3488,
+-0.0,
+6.5461
+]
+},
+{
+"line": false,
+"circle": true,
+"p0_B": [
+-222.1945,
+-0.0,
+5.9278
+],
+"p1_B": [
+-226.3488,
+-0.0,
+6.5461
+],
+"c_B": [
+-224.2716,
+-0.0,
+6.2369
+],
+"r_mm": 2.1
+}
+]
+},
+{
+"kind": "plane",
+"area_mm2": 6.9272,
+"feature": "Cut-Extrude3",
+"box_B_lo": [
+-226.3488,
+-0.0,
+5.817
+],
+"box_B_hi": [
+-222.1945,
+2.1,
+6.6569
+],
+"normal_B": [
+0.14721,
+0.0,
+0.9891
+],
+"plane_point_B": [
+-224.2716,
+-0.0,
+6.2369
+],
+"edges": [
+{
+"line": false,
+"circle": true,
+"p0_B": [
+-222.1945,
+-0.0,
+5.9278
+],
+"p1_B": [
+-226.3488,
+-0.0,
+6.5461
+],
+"c_B": [
+-224.2716,
+-0.0,
+6.2369
+],
+"r_mm": 2.1
+},
+{
+"line": true,
+"circle": false,
+"p0_B": [
+-222.1945,
+-0.0,
+5.9278
+],
+"p1_B": [
+-226.3488,
+-0.0,
+6.5461
+]
+}
+]
+}
+],
+"face_count_by_feature": {
+"Boss-Extrude1": 11,
+"Chamfer1": 1,
+"Cut-Extrude2": 3,
+"Fillet4": 1,
+"Tap Drill for M3 Tap1": 4,
+"Fillet1": 1,
+"Boss-Extrude2": 3,
+"Fillet6": 2,
+"Cut-Extrude3": 2,
+"Chamfer3": 2,
+"Cut-Extrude5": 1,
+"Fillet7": 1,
+"Chamfer4": 3,
+"VarFillet1": 3
+},
+"extrude": {
+"both_directions": false,
+"end_cond_fwd": 0,
+"end_cond_rev": 0,
+"depth_fwd_mm": 1.0,
+"depth_rev_mm": 0.0
+},
+"dimensions": [
+[
+"D1@Cut-Extrude3@TriggerLeft.Part",
+1.0
+],
+[
+"D1@Sketch8@TriggerLeft.Part",
+4.2
+]
+]
+},
+"A. Slider-1/TriggerRight-1": {
+"faces": [
+{
+"kind": "cylinder",
+"area_mm2": 6.5973,
+"feature": "Mirror1",
+"box_B_lo": [
+-226.3751,
+-2.1,
+5.817
+],
+"box_B_hi": [
+-222.0209,
+-0.0,
+7.646
+],
+"r_mm": 2.1,
+"axis_point_B": [
+-224.2716,
+-0.0,
+6.2369
+],
+"axis_B": [
+0.14721,
+0.0,
+0.9891
+],
+"edges": [
+{
+"line": true,
+"circle": false,
+"p0_B": [
+-222.1945,
+-0.0,
+5.9278
+],
+"p1_B": [
+-222.0473,
+-0.0,
+6.9169
+]
+},
+{
+"line": false,
+"circle": true,
+"p0_B": [
+-222.1945,
+-0.0,
+5.9278
+],
+"p1_B": [
+-226.3488,
+-0.0,
+6.5461
+],
+"c_B": [
+-224.2716,
+-0.0,
+6.2369
+],
+"r_mm": 2.1
+},
+{
+"line": true,
+"circle": false,
+"p0_B": [
+-226.2015,
+-0.0,
+7.5352
+],
+"p1_B": [
+-226.3488,
+-0.0,
+6.5461
+]
+},
+{
+"line": false,
+"circle": true,
+"p0_B": [
+-222.0473,
+-0.0,
+6.9169
+],
+"p1_B": [
+-226.2015,
+-0.0,
+7.5352
+],
+"c_B": [
+-224.1244,
+-0.0,
+7.226
+],
+"r_mm": 2.1
+}
+]
+}
+],
+"face_count_by_feature": {
+"Mirror1": 40
+}
+},
+"A. Slider-1/Sear-1": {
+"faces": [
+{
+"kind": "cylinder",
+"area_mm2": 12.5664,
+"feature": "Cut-Extrude1",
+"box_B_lo": [
+-207.1237,
+-0.8,
+10.171
+],
+"box_B_hi": [
+-204.1816,
+0.8,
+13.1093
+],
+"r_mm": 0.8,
+"axis_point_B": [
+-204.7788,
+-0.0,
+10.7464
+],
+"axis_B": [
+-0.69909,
+0.0,
+0.71504
+],
+"edges": [
+{
+"line": false,
+"circle": true,
+"c_B": [
+-204.7788,
+-0.0,
+10.7464
+],
+"r_mm": 0.8
+},
+{
+"line": false,
+"circle": true,
+"c_B": [
+-206.5265,
+-0.0,
+12.534
+],
+"r_mm": 0.8
+}
+]
+},
+{
+"kind": "plane",
+"area_mm2": 2.0106,
+"feature": "Cut-Extrude1",
+"box_B_lo": [
+-205.3508,
+-0.8,
+10.171
+],
+"box_B_hi": [
+-204.2067,
+0.8,
+11.3217
+],
+"normal_B": [
+-0.69909,
+0.0,
+0.71504
+],
+"plane_point_B": [
+-204.7788,
+-0.0,
+10.7464
+],
+"edges": [
+{
+"line": false,
+"circle": true,
+"c_B": [
+-204.7788,
+-0.0,
+10.7464
+],
+"r_mm": 0.8
+}
+]
+}
+],
+"face_count_by_feature": {
+"Boss-Extrude1": 16,
+"Chamfer1": 2,
+"Fillet1": 1,
+"Fillet2": 1,
+"Cut-Extrude1": 2
+},
+"extrude": {
+"both_directions": false,
+"end_cond_fwd": 0,
+"end_cond_rev": 0,
+"depth_fwd_mm": 2.5,
+"depth_rev_mm": 0.0
+},
+"dimensions": [
+[
+"D1@Cut-Extrude1@Sear.Part",
+2.5
+],
+[
+"D1@Sketch2@Sear.Part",
+1.6
+],
+[
+"D2@Sketch2@Sear.Part",
+1.0
+]
+]
+},
+"_meta": {
+"read": "faces owned by TriggerLeft Cut-Extrude3 and Sear Cut-Extrude1 (TriggerRight is a mirrored body without feature names: its R 2.1 cylinder faces): kind, area, box in B, plane normal / cylinder axis in B, edge end vertices and circle centres in B; the feature's display dimensions and IExtrudeFeatureData2 end conditions. PX2.SLDASM read-only, Load as saved, 2026-12-01 rework 2"
+}
+}

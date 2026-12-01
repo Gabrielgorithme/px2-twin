@@ -1,0 +1,108 @@
+{
+  "schema": "px2.moving_masses/1",
+  "version": "v1_2026-11-30",
+  "frame": "B (mm, g, g*mm^2; plan-view rotations about +Z)",
+  "note": "Hand-authored inputs of the BAL moving-mass model. Every value carries value, unit, provenance, source. Geometry of the limbs (width, thickness, free length, axle offset) is NOT here: it is read from the DesignSpec preset and the CAD snapshot so the mass model follows the draw_force model. Values listed with cad_components are replaced by the CAD-01 export when it exists (see masses.py, load_mass_model). Ranges are the plausible band used for sensitivity, not tolerances.",
+  "items": {
+    "limb_density": {
+      "value": 1.90,
+      "unit": "g/cm^3",
+      "range": [1.80, 2.05],
+      "provenance": "assumed",
+      "source": "Typical pultruded E-glass/epoxy-or-polyester strip, 55-65 % fibre by volume. Not in the handoff. One weighing of a strip of known length makes it measured."
+    },
+    "limb_area_25mm_stadium": {
+      "value": 119.6,
+      "unit": "mm^2",
+      "provenance": "assumed",
+      "source": "HANDOFF.md 3.1: 25 x 5 stadium (20 flat + R2.5 ends), A = 119.6 mm^2, from the CAD part 25mm Limb.SLDPRT. Scaled with width the same way draw_force scales I (section_mode scaled_25mm)."
+    },
+    "limb_tip_rigid_length": {
+      "value": 50.0,
+      "unit": "mm",
+      "provenance": "assumed",
+      "source": "HANDOFF.md 3.1: limb sweep = 58 straight in the holders + 182 arc + 50 straight at the tip. This is the straight limb past the free-length end of draw_force (182 mm), which draw_force carries rigid with the tip: its convention, not the clamp grip. In the CAD the clamp parts cover only 30 to 50 mm of it (item cad_tip_clamp_grip, from the CAD-01 meshes); the first 30 mm are not held. Runs from the free-length end along the tip tangent, centred on the limb line. With a CAD export the value is re-read from the limb mesh.",
+      "cad_components": ["A. Riser-1/25mm Limb-1", "A. Riser-1/25mm Limb-2"]
+    },
+    "tip_assembly_total": {
+      "value": 63.0,
+      "unit": "g",
+      "range": [55.0, 70.0],
+      "provenance": "assumed",
+      "source": "Fix list #21 (fix_list_2026-11-29.csv): 'Tip assembly mass (63 g per side)'. Read as the A. Cam subassembly per side: LeftCam, 2 ExtLimbClamp, 2 LimbClamp, 2 LimbClampSpacer, 6X25 axle, 4 M4x12 + nuts + washers, 4 M3x8 countersunk (component list from cad_temp/px2_xf_before.json). Excludes the limbs, which belong to A. Riser.",
+      "cad_components": ["A. Cam-1"]
+    },
+    "cam_mass": {
+      "value": 25.0,
+      "unit": "g",
+      "range": [18.0, 32.0],
+      "provenance": "assumed",
+      "source": "Estimate: two layers of 7075 (2.81 g/cm^3), 4.6 mm each (track z 25.51 and 21.29, 3 mm grooves, ~1 mm flanges: overall ~9.2 mm), outline = convex hull of each pitch curve plus an R8 boss: 1375 + 889 mm^2 -> 29.3 g with no holes or groove removal. Taken as 25 g. Upper bound set by the 63 g tip budget minus ~18 g of steel (4 M4x12, nuts, washers, 4 M3x8, 6x25 pin) and the aluminium clamps.",
+      "cad_components": ["A. Cam-1/LeftCam-1"]
+    },
+    "cam_radius_of_gyration": {
+      "value": 19.2,
+      "unit": "mm",
+      "range": [15.0, 22.0],
+      "provenance": "assumed",
+      "source": "Same two-layer hull estimate: polar moment about the axle 10 830 g*mm^2 for 29.3 g -> k = 19.2 mm. I_axle = cam_mass * k^2.",
+      "cad_components": ["A. Cam-1/LeftCam-1"]
+    },
+    "cam_com_local": {
+      "value": [-3.7, -4.5],
+      "unit": "mm (cam frame, origin at axle)",
+      "provenance": "assumed",
+      "source": "Area-weighted CoM of the same two-layer hull estimate (primary layer CoM (-12.4, -7.8), 1375 mm^2; secondary (9.8, 0.5), 889 mm^2). With the CoM on the axle instead, the bow virtual mass at full draw is 7 % lower (masses.md sensitivity table).",
+      "cad_components": ["A. Cam-1/LeftCam-1"]
+    },
+    "tip_rest_com_local": {
+      "value": [30.0, 4.0],
+      "unit": "mm (tip frame: x along the limb tangent at the free-length end, y outboard)",
+      "range_note": "handoff-only estimate; with the CAD in, the sensitivity moves the CAD CoM 3 mm toward the limb root and 3 mm outboard (masses.md section 4)",
+      "provenance": "assumed",
+      "source": "Handoff-only estimate, made before the CAD export: clamps, spacers, screws and axle pin minus the cam, placed between the middle of the 50 mm tip straight (25, 0) and the axle (40, 7.76). The CAD puts the clamp parts at 30 to 50 mm and the CoM at (40.0, 2.6).",
+      "cad_components": ["A. Cam-1"]
+    },
+    "tip_rest_radius_of_gyration": {
+      "value": 15.0,
+      "unit": "mm",
+      "range": [10.0, 20.0],
+      "provenance": "assumed",
+      "source": "Body about 50 mm long along the limb: L/sqrt(12) = 14.4 mm, rounded to 15.",
+      "cad_components": ["A. Cam-1"]
+    },
+    "string_primary_linear_density": {
+      "value": 5.0,
+      "unit": "g/m",
+      "range": [4.0, 6.0],
+      "provenance": "assumed",
+      "source": "Dia 3 Dyneema-class bowstring (material not chosen, HANDOFF 3.1 / BAL brief). Solid UHMWPE 0.97 g/cm^3 gives 6.86 g/m at full packing; strand packing 0.6-0.85 -> 4.1-5.8 g/m. One weighing of 1 m makes it measured."
+    },
+    "string_secondary_linear_density": {
+      "value": 5.0,
+      "unit": "g/m",
+      "range": [4.0, 6.0],
+      "provenance": "assumed",
+      "source": "Same as primary: the cable is the same dia 3 cord in the CAD."
+    },
+    "bolt_mass": {
+      "value": 9.979,
+      "unit": "g",
+      "provenance": "assumed",
+      "source": "Fix list #20: the handoff bolt is 154 gr (154 x 0.0647989 g = 9.979 g), judged too light; Gabriel decided on a heavier one. This is the reference value only; BAL-02/05 sweep bolt_mass_candidates_gr."
+    },
+    "bolt_mass_candidates_gr": {
+      "value": [154, 200, 250, 300, 350, 400],
+      "unit": "gr",
+      "provenance": "assumed",
+      "source": "Sweep grid for BAL-02/05, chosen by BAL: from the handoff bolt up to 2.6x. Design variable, not a measured or decided value."
+    },
+    "crossbow_total": {
+      "value": 1880.0,
+      "unit": "g",
+      "provenance": "assumed",
+      "source": "Fix list #10: 'real mass ~1.88 kg not 2.05' (CAD mass with HandleStock excluded). For recoil only; not a moving mass of the shot.",
+      "cad_components": ["__assembly__"]
+    }
+  }
+}
