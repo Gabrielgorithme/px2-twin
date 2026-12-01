@@ -1,5 +1,5 @@
 # TRIG-14 Nut pivot at the CAD bore (z 16.0): the latch run where the nut really turns
-Branch `task/TRIG-14`, 11 commits, 2026-12-01, PC Winder. Identity px2-winder@users.noreply.github.com only.
+Branch `task/TRIG-14`, 236 commits (non-merge, after this one), 2026-12-01, PC Winder. Identity px2-winder@users.noreply.github.com only.
 Every latch number is `simulated` (2D latch twin, rigid, Coulomb, quasi-static); geometry is CAD or derived from CAD;
 springs, friction, E and Sy are `assumed`. Nothing measured, nothing validated. Doc: `docs/trigger_v3/nut_pivot.md`.
 
@@ -34,6 +34,14 @@ springs, friction, E and Sy are `assumed`. Nothing measured, nothing validated. 
 - Found on the way: the CAD assigns 6061-T6 to all four latch parts; the nut screw has 0.15 mm radial play in NutV2;
   MidPlate2's 1.0 mm wall at the nut screw (request to CAD).
 
+## Answers to audit TRIG-14.1
+| # | Finding | Answer |
+|---|---|---|
+| 1 | Push angle not converged; status counted as fact; no request | Fixed in the reporting. 22 more runs at step /8 and /16 (v3c17 all 8 cases at μ 0.30, asbuilt17 nominal × 3 μ); my /8, /16 on v3c17 nominal μ 0.30 equal the auditor's (16.655 / 16.765). A push status is now counted only where it is the same at every step level computed: v3c17 12 FAIL at every level (max 16.04° over /1–/16), 2 **not established** (nominal μ 0.30, both loads); asbuilt17 μ 0.30 FAIL at every level (14.03–16.55). "(c) fails the dry closing push at nominal as well" withdrawn. Doc §8.1, `nut_pivot_push_steps.py` → `nut_pivot_push_steps.md`. Request SUP-1796158780 filed for the convergence task. Pick unchanged (b ≥ 33.72°, c ≤ 17.13° at every level). |
+| 2 | CORE request recipe raises ValueError | Route (b) spec committed as data: `docs/trigger_v3/nut_pivot_v3b16_spec.json` and the outline `nut_pivot_nutv2_outline_B.json` (`make_v3b16_spec.py`); `test_trig14::test_route_b_spec_file_regenerates_from_its_parameters` checks bit-identical regeneration and that it equals the spec the study ran (`v3_spec("b16")`). Corrected request CORE-1796158719. |
+| 3 | `trigger_v3.py` CRLF | Back to LF: `git diff --stat db67cf9bf740 HEAD -- px2_twin/sims/latch_contact/trigger_v3.py` → 25+ / 3−; `git ls-files --eol` → `i/lf`. No other file of this task changed its line endings against the base. |
+| note | reviewer runs git-ignored | Request CORE-1796158820. |
+
 ## Acceptance
 | # | Line (short) | Verdict | Numbers | Shown by |
 |---|---|---|---|---|
@@ -42,8 +50,8 @@ springs, friction, E and Sy are `assumed`. Nothing measured, nothing validated. 
 | 3 | True runs at both pivots, v3 nominal + worst 20, μ 0.05/0.15/0.30, 517/600 N: capture, break, R3, R4, R7, hold, pull, string arm; side by side; status changes listed; worse of the pivots | PASS (rules themselves FAIL as listed) | 48 runs per route + 18 as-built; flips: R8 (8, z 16 fails), push (12, z 17 fails at every step level; 2 more not established), R4 (1); worse: R4 20, R7 16, R8 8, push 12 + 2 not established of 48 | doc §4, `nut_pivot_tables.md` |
 | 4 | ≥ 3 alternatives with numbers and CAD cost; pick by NS 5.6 | PASS | (a)/(b)/(c) table; pick (b); (c): MidPlate2 wall 1.00 → 0.06, nut wall 2.50 → 2.39, six holes | doc §6; `nut_pivot_bore_walls.py` |
 | 5 | Item 2: latched nut-sear contact vs corners, both pivots, tolerance extremes, next to R3 | PASS (R1 FAILS on the as-built, reported) | as-built: on the sear's vertex (0.000), 1.138 from the nut corner (0.988 with the screw play); v3: patch edge ≥ 1.173 mm, R3 ≥ 0.846 | doc §5, §3.2 |
-| 6 | Nothing relaxed; frozen presets untouched; pivot change via CORE | PASS | `git diff --name-status origin/main...HEAD`: no file under data/, no check or test edited; generator default unchanged (test); CORE-1796148262 | doc §6, §10 |
-| 7 | Step and lattice independence on the runs reported; pytest green | PASS for TRIG-01's quantities; push angle NOT step-independent (reported) | break ≤ 0.00024°, R3/R4 ≤ 0.00016 mm, pull ≤ 0.01 N; push min moves ≤ 2° (v3), 5° (asbuilt17); suite: full suite 504 tests (before the last refactor): 503 passed, 1 failed = `test_asbuilt_geometry::test_no_existing_module_imports_the_reader` (the generator imported the reader); fixed by passing the outline as a parameter, then `test_asbuilt_geometry.py` + `test_trig14.py` 28 / 28 pass on the final head; the full suite was not rerun after that change (only the `cad_nutv2` path of `trigger_v3.py` changed; the default path is tested bit-identical) | doc §8; `python -m pytest -q` |
+| 6 | Nothing relaxed; frozen presets untouched; pivot change via CORE | PASS | `git diff --name-status origin/main...HEAD`: no file under data/, no check or test edited; generator default unchanged (test); CORE-1796148262, corrected for route (b) by CORE-1796158719 (committed spec `docs/trigger_v3/nut_pivot_v3b16_spec.json`) | doc §6, §10 |
+| 7 | Step and lattice independence on the runs reported; pytest green | PASS for TRIG-01's quantities; push angle NOT step-independent (reported, statuses counted only where settled, §8.1) | break ≤ 0.00024°, R3/R4 ≤ 0.00016 mm, pull ≤ 0.01 N; push spread ≤ 2.4° (v3), 5.1° (asbuilt17), v3c17 nominal μ 0.30 not established; full suite on the final head: 529 passed, 0 failed, exit 0 (progress dots; the repo config prints no summary line) | doc §8, §8.1; `python -m pytest -q` (log `audit_out/trig14/full_suite_rw1.txt`) |
 | 8 | SUP 02:25: y bands and common width per pair before any plan-view run; stress on the common width; blade rounding stated; edge treatments with and without | PASS | nut-sear 6.80 / v3 6.6; sear-trigger 10.50 (8.5 with chamfers) / v3 6.0; nut-closer 2 × 0.90 / v3 2 × 0.80 | doc §2, §3 |
 | 9 | SUP 02:40 / 03:00: trigger tab notch; sear blind hole section at 517 and 600 N | PASS | tab: y 1.0 band with notch and y 3.0 without give identical runs; hole section 92.3 MPa max (83.9 without) vs 138 / 251.5 | doc §3, §3.1 |
 | 10 | SUP 04:20: build on TRIG-16's loader | PASS | `asbuilt_geometry.load_asbuilt` only | `nut_pivot_cases.asbuilt_spec` |
@@ -72,8 +80,7 @@ to 0.06 mm, no hole moved, dry closing push 33.7° vs 14.2°); it costs R8 at 60
 The supervisor picks (Gabriel 2026-12-01). All routes rebuild from `nut_pivot_cases.v3_spec("a16"|"b16"|"c17")`.
 
 ## What I did not do or check
-- The full suite ran once, on the commit before the last refactor (503 / 504, the one failure fixed by it); after the
-  refactor only the two affected test files were rerun (28 / 28), not the whole suite (Winder CPU-bound, session end).
+- The full suite ran once, on the final head of this rework (result in Acceptance line 7); while working only `test_trig14.py` (6 / 6).
 - No rule, check, threshold, preset or frozen file changed; no preset written (requested from CORE).
 - The CAD closer bushing is not modelled; nut-closer results are the legacy closer on each nut. No closer stress rule.
 - R9a/b/c, R5, R10, R11, R13 and the B1 midarm eye were not evaluated (other tasks); Hertz numbers are reported only.
@@ -81,13 +88,19 @@ The supervisor picks (Gabriel 2026-12-01). All routes rebuild from `nut_pivot_ca
 - The v3 runs use the reviewer's 7 instances, not a new Monte Carlo at the new pivot.
 - The pull is the twin's reported (legacy) pull; TRIG-12 (parked) found the contact statics higher.
 - The trigger outline of v3 is still not the CAD R 26 blade (15:40 line): stated, not changed here.
-- The latching phase (`relax()`) is not converged in step: the push angle moves by up to 2–5°. Not fixed here (it is
-  the solver, outside this task's acceptance); it needs its own TRIG task like TRIG-01 for the pull statics.
+- The latching phase (`relax()`) is not converged in step: the push angle moves by up to 2.4° (v3) and 5.1° (asbuilt17). Not
+  fixed here (solver, outside this task's acceptance); requested as its own TRIG task (SUP-1796158780). /8 and /16 were run
+  only where the push is near its limit (v3c17 μ 0.30, asbuilt17), not on v3a16 / v3b16 (≥ 25.9° / 33.7°, far from 16.7°).
+- `nut_pivot_tables.md` is generated at the preset step: its "R12 push" counts are values at one step; §8.1 and
+  `nut_pivot_push_steps.md` are the ones to read for push status.
 - Request TRIG-1796147824 (CAD-03 rework: midarm/closer statement withdrawn, IF-2 volumes) belongs to the B1/IF-2 task;
   only the sentence in §7 that repeated the withdrawn statement was corrected.
 
 ## For the next lane
-- CORE: CORE-1796148262 (as-built preset = CAD-outline spec + bore 16 together; v3 route (b) preset if picked).
+- CORE: CORE-1796148262 item (1) (as-built preset = CAD-outline spec + bore 16 together); route (b) preset, if picked, from the
+  committed spec `docs/trigger_v3/nut_pivot_v3b16_spec.json` (CORE-1796158719, which replaces item (2)). CORE-1796158820:
+  commit the reviewer's `review_runs/*.jsonl`.
+- SUP: SUP-1796158780, latching-phase (push angle) convergence task.
 - CAD: CAD-1796148268 (MidPlate2 1.0 mm wall; 6061 assignment).
 - TRIG-10 / CAD-05: build the nut on NutV2 about the bore B(−185.9867, 16.0) (`nut_base: "cad_nutv2"`), not on the
   simulator nut. TRIG-09: sear blind-hole mouth wall 0.201 mm. TRIG-04: R8 at 600 N, μ 0.15 on route (b) 31.05–32.38 N.
