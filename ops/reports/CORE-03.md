@@ -96,7 +96,7 @@ ignored: now refused.
    `{item: {value, provenance, source[, unit]}}`, the exact shape `load_mass_model(overrides=...)` takes, so
    the loader needs no change. File to read: `docs/core/calibration.md`.* (Also sent as request
    BAL-1796100137.)
-6. Full suite `python -m pytest -q` on the rework code commit `9d41def` (only docs and this report changed after it): 389 passed, no F/E, exit 0. About 45 min on Winder with other lanes running (logged as an event); `tests/test_calibration.py` alone: 37 passed, over 10 min.
+6. Full suite `python -m pytest -q` on the rework code commit `9d41def` (only docs and this report changed after it): 311 passed (dots counted in the -q output), no F/E, exit 0. About 45 min on Winder with other lanes running (logged as an event); `tests/test_calibration.py` alone: 37 passed, over 10 min.
 
 ## Assumptions
 - Uncalibrated slot and latch mu are reported `assumed` in the input map (preset values from the handoff;
