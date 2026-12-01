@@ -195,7 +195,8 @@ def build_family(df_out: Any, vm: Any, secondary_post: tuple[float, float], kink
 
 
 def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_near: float = 1.0,
-                     s_step_far: float = 2.0, beta_neg: float = 6.0) -> dict:
+                     s_step_far: float = 2.0, beta_neg: float = 6.0, pose_every: int = 3,
+                     band: tuple[float, float] | None = (40.0, 15.0)) -> dict:
     """delta(beta, s) per primary half on a grid: bow states = the family's points (every one to 12 mm of
     draw, every second beyond) plus poses extrapolated linearly in beta past brace; nock draw s from -25 mm
     to the family's end. Lengths from draw_force's ``_primary_wrap`` with the string bent at the family's
@@ -205,7 +206,7 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
 
     p1, s1, tau1 = cam_polyline
     s = fam.s
-    idx = [i for i in range(len(s)) if s[i] <= 12.0 or i % 2 == 0 or i == len(s) - 1]
+    idx = [i for i in range(len(s)) if s[i] <= 12.0 or i % pose_every == 0 or i == len(s) - 1]
     ax = np.array([fam.pts[i]["axle_xy"] for i in range(len(s))], float)
     ph = np.array([fam.pts[i]["phi_deg"] for i in range(len(s))], float)
     sl_ax = (ax[3] - ax[1]) / (beta[3] - beta[1])
@@ -215,14 +216,19 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
     poses += [(float(beta[i]), ax[i], ph[i]) for i in idx]
     s_grid = np.r_[np.arange(-25.0, 20.0, s_step_near), np.arange(20.0, float(s[-1]), s_step_far), float(s[-1])]
     dl = np.full((len(poses), len(s_grid)), np.nan)
+    n_skip = 0
     for a, (_b, axle, phi) in enumerate(poses):
+        s_pose = float(np.interp(max(_b, 0.0), beta, s))  # static draw of this bow state
         for j, sn in enumerate(s_grid):
+            if band is not None and s_pose > 12.0 and not (s_pose - band[0] <= sn <= s_pose + band[1]):
+                n_skip += 1  # a nock this far from the bow's static draw is never reached: filled below
+                continue
             try:
                 dl[a, j] = _primary_wrap(p1, s1, tau1, fam.kink_y, fam.pin_r, np.asarray(axle, float), float(phi),
                                          fam.x_brace - float(sn) + fam.pin_r)["L"] - fam.Lp
             except Exception:  # noqa: BLE001 - no tangent: filled below
                 pass
-    n_fill = int(np.isnan(dl).sum())
+    n_fill = int(np.isnan(dl).sum()) - n_skip
     for a in range(len(poses)):
         row = dl[a]
         good = ~np.isnan(row)
@@ -236,7 +242,8 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
             sj = s_grid[j]
             row[j] = row[g[0]] + lo_sl * (sj - x0) if sj < x0 else (row[g[-1]] + hi_sl * (sj - x1) if sj > x1
                                                                     else np.interp(sj, s_grid[g], row[g]))
-    return {"beta": np.array([p[0] for p in poses]), "s": s_grid, "delta": dl, "filled": n_fill}
+    return {"beta": np.array([p[0] for p in poses]), "s": s_grid, "delta": dl, "filled": n_fill, "skipped": n_skip,
+            "band_mm": list(band) if band is not None else None, "pose_every": pose_every}
 
 
 def bal02_wrap_table(fam: Family, beta: np.ndarray, like: dict) -> dict:
@@ -406,6 +413,14 @@ class ShotResult:
     recoil: dict[str, float]
     history: dict[str, list[float]] = field(default_factory=dict)
     params: dict[str, float] = field(default_factory=dict)
+    # peaks while the bolt is on the string (launch) - the ones above run to the end of the run (after exit too)
+    Tp_peak_on_N: float = 0.0
+    Tp_peak_on_s_mm: float = 0.0
+    Ts_peak_on_N: float = 0.0
+    axle_peak_on_N: float = 0.0
+    t_end_ms: float = 0.0
+    axle_release_N: float = 0.0
+    t_first_taut_ms: float = 0.0
 
 
 def simulate(
@@ -497,7 +512,9 @@ def simulate(
     t_last_sep = None
     exit_rec: dict[str, Any] = {}
     peak = {"Tp": (st0[2], 0.0, s), "Ts": (st0[3], 0.0, s), "ax": (0.0, 0.0, s)}
+    peak_on = {"Tp": (st0[2], s), "Ts": (st0[3], s), "ax": (0.0, s)}
     slack_t = 0.0
+    t_taut = None  # first instant the string carries tension after release
     hist: dict[str, list[float]] = {k_: [] for k_ in ("t_s", "s_mm", "bolt_s_mm", "v_nock_mps", "v_bolt_mps", "beta_mm",
                                                        "Tp_N", "Ts_N", "axle_x_N", "axle_y_N", "axle_N", "delta_mm",
                                                        "contact", "E_residual_J")}
@@ -538,6 +555,8 @@ def simulate(
         st = a1[3]
         if st[2] <= 0.0:
             slack_t += dt
+        elif t_taut is None:
+            t_taut = t
         ax_x, ax_y = axle_load(st)
         axm = math.hypot(ax_x, ax_y)
         if st[2] > peak["Tp"][0]:
@@ -546,6 +565,13 @@ def simulate(
             peak["Ts"] = (st[3], t, s)
         if axm > peak["ax"][0]:
             peak["ax"] = (axm, t, s)
+        if contact or mb == 0.0:
+            if st[2] > peak_on["Tp"][0]:
+                peak_on["Tp"] = (st[2], s)
+            if st[3] > peak_on["Ts"][0]:
+                peak_on["Ts"] = (st[3], s)
+            if axm > peak_on["ax"][0]:
+                peak_on["ax"] = (axm, s)
         if step % rec_n == 0:
             e_now = total_energy(s, sd, b, bd, contact, st) + loss + chatter + fric_free
             resid = e_now - e0
@@ -632,6 +658,9 @@ def simulate(
         Ts_peak_N=peak["Ts"][0], Ts_peak_t_ms=peak["Ts"][1] * 1e3, Ts_peak_s_mm=peak["Ts"][2],
         axle_peak_N=peak["ax"][0], axle_peak_t_ms=peak["ax"][1] * 1e3, axle_peak_s_mm=peak["ax"][2],
         T_release_N=T_release, delta_release_mm=delta_release, slack_ms=slack_t * 1e3,
+        Tp_peak_on_N=peak_on["Tp"][0], Tp_peak_on_s_mm=peak_on["Tp"][1], Ts_peak_on_N=peak_on["Ts"][0],
+        axle_peak_on_N=peak_on["ax"][0], t_end_ms=t * 1e3, axle_release_N=math.hypot(*axle_load(st0)),
+        t_first_taut_ms=(t_taut or 0.0) * 1e3,
         nock_speed_brace_mps=nock_brace_v, recoil=recoil, history=hist,
         params={"ea_N": f.ea, "zeta": zeta, "rail_mu": rail_mu, "limb_loss": limb_loss, "dt_us": dt_us,
                 "kink_y": fam.kink_y, "x_latched_B": x_latched_B},
