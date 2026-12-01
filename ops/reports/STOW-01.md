@@ -1,5 +1,5 @@
 # STOW-01 Stow kinematics: the simulation nobody owned, checked against the CAD as built
-Branch `task/STOW-01`, 12 commits since the base (first submission 6, this rework 6, merges of origin/main included), 2026-12-01, rework 1 (answers audit STOW-01.1). Full write-up: `docs/stow/stow.md`; numbers: `docs/stow/stow_check.json` (from `python docs/stow/stow_check.py`, ~5 min on Winder). All `simulated` on CAD geometry unless marked `assumed`; nothing measured, nothing validated.
+Branch `task/STOW-01`, 14 commits since the base (first submission 6, this rework 8, merges of origin/main included), 2026-12-01, rework 1 (answers audit STOW-01.1). Full write-up: `docs/stow/stow.md`; numbers: `docs/stow/stow_check.json` (from `python docs/stow/stow_check.py`, ~5 min on Winder). All `simulated` on CAD geometry unless marked `assumed`; nothing measured, nothing validated.
 
 ## Result
 Audit STOW-01.1, answered:
