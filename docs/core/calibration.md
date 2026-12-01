@@ -73,9 +73,9 @@ Simulation items, `<sim>.<item>`: inputs a simulation package keeps in its own d
 that the package exists, that the value is a finite number or list of numbers, and that provenance and
 source are there; the simulation checks the item name and unit. Today: `shot_energy.*`, the moving
 masses of `px2_twin/sims/shot_energy/moving_masses_v1.json` and BAL-01's derived items
-(`cam_I_axle`, `tip_rest_mass`, `limb_area`, ...). An item that nothing reads (a `<sim>.` prefix whose
-simulation declares no `calibration_namespace` and is not a launch model) makes the engine raise; a
-measurement is never silently ignored.
+(`cam_I_axle`, `tip_rest_mass`, `limb_area`, ...). An item that nothing reads (a `<sim>.` prefix that no
+engine sim declares as `calibration_namespace` and that is not in `OUTSIDE_ENGINE_CONSUMERS`) makes the
+engine raise; a measurement is never silently ignored.
 
 That holds at every door that takes a calibration (`TwinEngine.run` and `sweep`, `px2-twin run`,
 `cycle` and `calibrate`, `POST /api/run` and `/api/cycle`), because the rule is in the engine:
@@ -127,7 +127,9 @@ How a simulation gets `cal` depends on where it runs:
 
 Several engine sims may declare one namespace; the items reach all of them and everything downstream
 (`item_reach` takes the union; `test_two_sims_declaring_one_namespace_reach_the_union`). BAL-03's
-`shot_dynamics` declares `"shot_energy"` (request CORE-1796129490) and works as it is.
+`shot_dynamics` declares `"shot_energy"` (request CORE-1796129490) and takes the items as it is. A full
+run with mass items stays refused while BAL-02's `shot_energy`, upstream of it, declares no namespace
+(below).
 
 An engine sim **defined in** `px2_twin/sims/<pkg>/` reads that package's data. If it does not declare
 `calibration_namespace = "<pkg>"`, it runs on the package's file values while the calibration says
