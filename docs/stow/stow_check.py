@@ -25,8 +25,12 @@ from px2_twin.core.cad_import import load_snapshot  # noqa: E402
 from px2_twin.core.engine import load_preset  # noqa: E402
 from px2_twin.sims.draw_force.sim import SIM as DRAW  # noqa: E402
 from px2_twin.sims.stow_kinematics import independent as I  # noqa: E402
+from px2_twin.sims.stow_kinematics import stops as ST  # noqa: E402
 
 PRESETS = ["frozen_2026_11_29", "asbuilt_2026_12_01"]
+ALL_PRESETS = ["asbuilt_2026_11_30", "asbuilt_2026_12_01", "asbuilt_2026_12_01_gabriel_limits", "cad_baseline",
+               "frozen_2026_11_29", "frozen_cad_nut_z16", "trigger_v3_candidate"]
+PLAY = [(dz, dr) for dz in (-0.05, 0.0, 0.05) for dr in (-0.05, 0.0, 0.05)]
 OUT = ROOT / "docs" / "stow" / "stow_check.json"
 CHECK_IDS = ["stow_top_height", "stow_return_clearance", "stow_crank_margin", "stow_lever_floor"]
 
@@ -205,21 +209,170 @@ def strings_study(inp, rings, S) -> dict:
     return out
 
 
-def slot_play(inp, rings, sxz) -> dict:
-    """Pins offset by +-0.05 normal to their paths (4.1 slider across flats in a 4.2 slot): assumed play."""
+def caps_arc_x() -> float:
+    return json.loads(I.SNAP_ASBUILT.read_text(encoding="utf-8"))["pin_paths"]["front"]["arc"]["c"][0]
+
+
+def _caps_for(inp, caps):
+    """CAD caps; the front cap moves with its slot when the arc centre is not the CAD one (sim's brace arc)."""
+    return caps.shifted_front(inp.arc_c[0] - caps_arc_x())
+
+
+def slot_play(inp, rings, sxz, caps) -> dict:
+    """Pins offset by +-0.05 normal to their paths (4.1 slider across flats in a 4.2 slot, assumed play), the
+    carriage stopped by the first slot end cap its sliders meet (stops.py). The free pose of the first submission
+    (front pin held at the arc end whatever the caps) is kept only as rear_past_rear_stop_if_free: positive values
+    are poses the hardware cannot reach (audit STOW-01.1 finding 1)."""
+    c = _caps_for(inp, caps)
     res = []
-    for er in (-0.05, 0.0, 0.05):
-        for ef in (-0.05, 0.0, 0.05):
-            j = replace(inp, rear_offset_z=er, front_offset_r=ef)
-            minc, p_at, _ = I.min_clearance_continuous(j, rings, sxz, n_coarse=801)
-            ps1 = I.pose(j, 1.0)
-            ns = I.non_seat_clearance(j, rings[0], 0.0, sxz)[0]
-            res.append({"rear_dz": er, "front_dr": ef, "check_min": r4(minc), "non_seat_at_catch": r4(ns), "stowed_top": r4(I.stowed_top(j, rings, ps1)),
-                        "crank_margin": r4(I.crank_margin(j, ps1)), "stowed_tilt": r4(ps1.tilt_deg),
-                        "midarm_zone_top_z": r4(_midarm_zone_top(j, ps1, anchor=inp))})
-    keys = ["check_min", "non_seat_at_catch", "stowed_top", "crank_margin", "stowed_tilt", "midarm_zone_top_z"]
+    for er, ef in PLAY:
+        j = replace(inp, rear_offset_z=er, front_offset_r=ef)
+        st = ST.stop_pose(j, c)
+        ps1 = st.pose
+        minc, p_at, _ = I.min_clearance_continuous(j, rings, sxz, n_coarse=801)
+        ns = I.non_seat_clearance(j, rings[0], 0.0, sxz)[0]
+        res.append({"rear_dz": er, "front_dr": ef, "stop": st.stop, "phi_deg": r4(st.phi_deg), "phi_rear_cap_deg": r4(st.phi_rear_deg),
+                    "phi_front_cap_deg": r4(st.phi_front_deg), "rear_pin_x": r4(ps1.rear[0]), "rear_stop_x": r4(st.rear_x_stop),
+                    "rear_past_rear_stop_if_free": r4(I.pose(j, 1.0).rear[0] - st.rear_x_stop),
+                    "closer_cap_clear_bound": r4(st.closer_cap_clear_mm),
+                    "check_min": r4(minc), "non_seat_at_catch": r4(ns), "stowed_top": r4(I.stowed_top(j, rings, ps1)),
+                    "crank_margin": r4(I.crank_margin(j, ps1)), "stowed_tilt": r4(ps1.tilt_deg),
+                    "midarm_zone_top_z": r4(_midarm_zone_top(j, ps1, anchor=inp))})
+    keys = ["check_min", "non_seat_at_catch", "stowed_top", "crank_margin", "stowed_tilt", "midarm_zone_top_z", "rear_past_rear_stop_if_free", "closer_cap_clear_bound"]
     rng = {k: [min(r[k] for r in res), max(r[k] for r in res)] for k in keys}
-    return {"cases": res, "range": rng}
+    rng["n_stowed_top_over_zmax"] = sum(1 for r in res if r["stowed_top"] > inp.zmax)
+    nominal = ST.stop_pose(inp, c)
+    return {"caps": {"rear": [list(c.rear_c), c.rear_r], "front": [list(c.front_c), c.front_r], "closer": [list(c.closer_c), c.closer_r],
+                     "slider_end_r": c.end_r, "slider_half_flat": c.half_flat},
+            "nominal_no_play": {"stop": nominal.stop, "phi_deg": r4(nominal.phi_deg), "rear_pin_x": r4(nominal.pose.rear[0]),
+                                "stowed_top": r4(I.stowed_top(inp, rings, nominal.pose)), "tilt": r4(nominal.pose.tilt_deg),
+                                "crank_margin": r4(I.crank_margin(inp, nominal.pose)),
+                                "midarm_zone_top_z": r4(_midarm_zone_top(inp, nominal.pose))},
+            "cases": res, "range": rng}
+
+
+def play_grid_extremes(inp, rings, caps, n: int = 11) -> dict:
+    """Finer play grid (n x n over +-0.05): are the extremes of the stowed top on the 3x3 corners?"""
+    c = _caps_for(inp, caps)
+    rows = []
+    for er in np.linspace(-0.05, 0.05, n):
+        for ef in np.linspace(-0.05, 0.05, n):
+            j = replace(inp, rear_offset_z=float(er), front_offset_r=float(ef))
+            ps = ST.stop_pose(j, c).pose
+            rows.append((I.stowed_top(j, rings, ps), float(er), float(ef), I.crank_margin(j, ps)))
+    rows.sort()
+    return {"n": n * n, "top_min": [r4(rows[0][0]), r4(rows[0][1]), r4(rows[0][2])], "top_max": [r4(rows[-1][0]), r4(rows[-1][1]), r4(rows[-1][2])],
+            "n_over_zmax": sum(1 for r in rows if r[0] > inp.zmax), "crank_min": r4(min(r[3] for r in rows))}
+
+
+def stowed_height_alternatives(inp, rings, caps, plate_poly) -> dict:
+    """Ways to keep the stowed top <= zmax over the play box, compared on the same quantities. Nothing is re-sized:
+    these are parameter sets for the CAD lane and Gabriel (CAD arc centre, 3x3 play, all caps as stops)."""
+    from shapely.geometry import LineString, Point, Polygon
+    from shapely.ops import unary_union
+
+    def run(c, play=PLAY):
+        rows = []
+        for er, ef in play:
+            j = replace(inp, rear_offset_z=er, front_offset_r=ef)
+            st = ST.stop_pose(j, c)
+            rows.append((I.stowed_top(j, rings, st.pose), I.crank_margin(j, st.pose), st.stop, st.pose.tilt_deg))
+        return {"stowed_top": [r4(min(r[0] for r in rows)), r4(max(r[0] for r in rows))], "n_over_zmax": sum(1 for r in rows if r[0] > inp.zmax),
+                "crank_margin": [r4(min(r[1] for r in rows)), r4(max(r[1] for r in rows))], "stops": sorted({r[2] for r in rows}),
+                "tilt": [r4(min(r[3] for r in rows)), r4(max(r[3] for r in rows))]}
+
+    out = {"as_built": run(caps)}
+    for d in (0.05, 0.10, 0.15):
+        out[f"A_rear_cap_forward_{d:.2f}"] = run(replace(caps, rear_c=(caps.rear_c[0] + d, caps.rear_c[1])))
+    grid = [(float(a), float(b)) for a in np.linspace(-0.05, 0.05, 11) for b in np.linspace(-0.05, 0.05, 11)]
+
+    def grid_top_max(c):
+        return max(I.stowed_top(replace(inp, rear_offset_z=a, front_offset_r=b), rings,
+                                ST.stop_pose(replace(inp, rear_offset_z=a, front_offset_r=b), c).pose) for a, b in grid)
+
+    lo, hi = 0.0, 0.15
+    for _ in range(30):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if grid_top_max(replace(caps, rear_c=(caps.rear_c[0] + mid, caps.rear_c[1]))) > inp.zmax else (lo, mid)
+    out["A_min_rear_cap_shift_for_top_le_zmax_11x11"] = r4(hi)
+
+    def grid_crank_min(c):
+        return min(I.crank_margin(replace(inp, rear_offset_z=a, front_offset_r=b),
+                                  ST.stop_pose(replace(inp, rear_offset_z=a, front_offset_r=b), c).pose) for a, b in grid)
+
+    out["A_crank_min_11x11_at_min_shift"] = r4(grid_crank_min(replace(caps, rear_c=(caps.rear_c[0] + hi, caps.rear_c[1]))))
+    out["A_crank_min_11x11_front_cap_only_(shift_0.30)"] = r4(grid_crank_min(replace(caps, rear_c=(caps.rear_c[0] + 0.30, caps.rear_c[1]))))
+    lo2, hi2 = 0.0, 0.30
+    if grid_crank_min(replace(caps, rear_c=(caps.rear_c[0] + hi2, caps.rear_c[1]))) >= 1.0:
+        out["A_max_rear_cap_shift_for_crank_ge_1.0_11x11"] = "none: the front cap stops the carriage first; crank stays >= the front-cap-only value"
+    else:
+        for _ in range(30):
+            mid = 0.5 * (lo2 + hi2)
+            lo2, hi2 = (mid, hi2) if grid_crank_min(replace(caps, rear_c=(caps.rear_c[0] + mid, caps.rear_c[1]))) >= 1.0 else (lo2, mid)
+        out["A_max_rear_cap_shift_for_crank_ge_1.0_11x11"] = r4(lo2)
+    # B: flat rear end face (stop independent of dz), placed so the dz = 0 stop is unchanged
+    cB = replace(caps, rear_r=caps.end_r, rear_c=(caps.rear_c[0] + (caps.rear_r - caps.end_r), caps.rear_c[1]))
+    out["B_flat_rear_stop"] = run(cB)
+    # C: sliders 4.15 across flats (play +-0.025), rear cap moved forward 0.025 so the dz = 0 stop is unchanged
+    P25 = [(dz, dr) for dz in (-0.025, 0.0, 0.025) for dr in (-0.025, 0.0, 0.025)]
+    cC = replace(caps, end_r=2.075, rear_c=(caps.rear_c[0] + 0.025, caps.rear_c[1]))
+    out["C_sliders_4.15_play_0.025"] = run(cC, P25)
+    # D: trim the plate's rear-top corner: the part of the plate above zmax - m at any stop pose of the 11x11 grid
+    seat_axis = LineString(I.SEAT_AXIS_C)
+    for m in (0.0, 0.1):
+        regs = []
+        for a, b in grid:
+            j = replace(inp, rear_offset_z=a, front_offset_r=b)
+            ps = ST.stop_pose(j, caps).pose
+            hb = np.array([[-60.0, inp.zmax - m], [40.0, inp.zmax - m], [40.0, 60.0], [-60.0, 60.0]])
+            regs.append(Polygon((I.rot(-math.radians(ps.tilt_deg)) @ (hb - ps.rear).T).T))
+        cut = plate_poly.intersection(unary_union(regs))
+        rest = plate_poly.difference(cut)
+        pts = list(cut.exterior.coords) if cut.geom_type == "Polygon" else [q for g in cut.geoms for q in g.exterior.coords]
+        out[f"D_trim_rear_top_corner_margin_{m:.1f}"] = {
+            "removed_area_mm2": r4(cut.area), "depth_mm": r4(max(Point(q).distance(rest) for q in pts)),
+            "cut_bounds_C": r4(list(cut.bounds)), "to_string_surface_at_seat_mm": r4(seat_axis.distance(cut) - 1.5),
+            "to_upper_lip_vertex_mm": r4(Point(I.NAMED_FEATURES_C["hook upper lip"]).distance(cut)),
+            "stowed_top_max": r4(inp.zmax - m), "crank_margin": out["as_built"]["crank_margin"]}
+    return out
+
+
+def _r4d(d: dict) -> dict:
+    return {k: (v if isinstance(v, str) else r4(v)) for k, v in d.items()}
+
+
+def report_only_rows(cad, A) -> dict:
+    """SUP 14:15 line: next to stow_return_clearance (|tilt| > 2 deg window kept), a report-only row with no limit:
+    the geometric minimum plate-to-string clearance over the whole stow motion, where, and the parts involved; and,
+    on every preset, whether the windowed check's minimum is its window-edge value."""
+    rows = {}
+    rings_ab, _ = I.asbuilt_plate_rings_C()
+    S = I.cad_strings()
+    z_load = 0.5 * sum(S["load_z_band"])
+    for pn in ALL_PRESETS:
+        design = load_preset(pn)
+        df, _ = DRAW.run(design, cad, {})
+        out, ch = run_sim(design, cad, df)
+        inp = I.inputs_from(design, df.brace.x_B, string_r=float(cad.hook_pin_r_mm))
+        cg = design.carriage
+        rings_sim = I.sim_plate_rings_C(cg.dx, cg.zF - cg.zR)
+        n = len(out.samples) - 1
+        first = next(i for i, s in enumerate(out.samples) if abs(s.tilt_deg) > 2.0)
+        i_min = int(round(out.min_return_clearance_at * n))
+        exact, p_at, p_excl = I.min_clearance_continuous(inp, rings_sim, (inp.brace_x, inp.zs))
+        row = {"stow_return_clearance": next(c.value for c in ch if c.id == "stow_return_clearance"),
+               "window_first_sample": first, "sim_min_sample": i_min, "min_is_first_sample_past_window": i_min == first,
+               "step_free_windowed_min": r4(exact), "at_progress": r4(p_at), "window_edge_progress": r4(p_excl),
+               "step_free_min_on_window_edge": abs(p_at - p_excl) < 1e-6,
+               "geometric_min_sim_plate_preload_z": _r4d(I.non_seat_min_continuous(inp, rings_sim[0], (inp.brace_x, inp.zs))),
+               "geometric_min_sim_plate_load_z": _r4d(I.non_seat_min_continuous(inp, rings_sim[0], (inp.brace_x, z_load)))}
+        if abs(cg.dx - A["front_pin_C"][0]) < 1e-6:  # the CAD carriage (front pin C(20, 11)): the as-built plate applies
+            row["geometric_min_asbuilt_plate_preload_z"] = _r4d(I.non_seat_min_continuous(inp, rings_ab[0], (inp.brace_x, inp.zs)))
+            row["geometric_min_asbuilt_plate_load_z"] = _r4d(I.non_seat_min_continuous(inp, rings_ab[0], (inp.brace_x, z_load)))
+        else:
+            row["geometric_min_asbuilt_plate"] = "not applicable: this preset's carriage (front pin C x %.2f) is not the as-built plate's" % cg.dx
+        rows[pn] = row
+    return rows
 
 
 def travel_limit_study(inp, rings, A) -> dict:
@@ -289,6 +442,11 @@ def main() -> dict:
     A = asbuilt_inputs()
     S = I.cad_strings()
     rings_ab, meta_ab = I.asbuilt_plate_rings_C()
+    from shapely.geometry import Polygon
+
+    rings_h, _ = I.asbuilt_plate_rings_C(with_holes=True)
+    plate_poly = Polygon(rings_h[0], [r for r in rings_h[1:]])
+    caps = ST.cad_caps()
     res = {"provenance": "simulated on CAD geometry (stow_kinematics + independent route); slot play and midarm zone motion assumed as stated; nothing measured",
            "asbuilt_plate": meta_ab, "cad_strings": S, "presets": {}}
     for pn in PRESETS:
@@ -314,18 +472,27 @@ def main() -> dict:
             "convergence": conv, "convergence_flags": flagged,
             "strings_sim_plate": strings_study(inp, rings_sim, S),
             "strings_asbuilt_plate": strings_study(inp, rings_ab, S),
-            "slot_play_asbuilt_plate": slot_play(inp, rings_ab, (inp.brace_x, inp.zs)),
+            "slot_play_caps_as_stops_cad_arc": slot_play(inp_cad, rings_ab, (inp.brace_x, inp.zs), caps),
+            "slot_play_caps_as_stops_sim_arc": slot_play(inp, rings_ab, (inp.brace_x, inp.zs), caps),
+            "play_grid_11x11_cad_arc": play_grid_extremes(inp_cad, rings_ab, caps),
+            "stowed_height_alternatives_cad_arc": stowed_height_alternatives(inp_cad, rings_ab, caps, plate_poly),
+            "midarm_zone_caps_as_stops": {"cad_arc_max": None, "sim_arc_max": None},
             "travel_limit": travel_limit_study(inp, rings_ab, A),
             "midarm_zone": midarm_study(inp, A),
             "closer_branch_radius_independent": closer_radius_independent(inp),
         }
+        R["midarm_zone_caps_as_stops"] = {"cad_arc_max": R["slot_play_caps_as_stops_cad_arc"]["range"]["midarm_zone_top_z"][1],
+                                          "sim_arc_max": R["slot_play_caps_as_stops_sim_arc"]["range"]["midarm_zone_top_z"][1]}
         res["presets"][pn] = R
+    res["report_only_geometric_min"] = report_only_rows(cad, A)
     OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
     return res
 
 
 if __name__ == "__main__":
     r = main()
+    for pn, row in r["report_only_geometric_min"].items():
+        print("report-only", pn, json.dumps(row))
     for pn, R in r["presets"].items():
         print("==", pn, "brace", R["brace_x"])
         print(" sim checks", {k: (v["value"], v["margin"]) for k, v in R["sim_checks"].items()})
@@ -338,6 +505,9 @@ if __name__ == "__main__":
         for f in R["convergence_flags"]:
             print("  conv", f)
         print(" strings asbuilt", json.dumps(R["strings_asbuilt_plate"], indent=0)[:1500])
-        print(" slot play", R["slot_play_asbuilt_plate"]["range"])
+        print(" slot play, caps as stops, CAD arc", R["slot_play_caps_as_stops_cad_arc"]["nominal_no_play"], R["slot_play_caps_as_stops_cad_arc"]["range"])
+        print(" slot play, caps as stops, sim arc", R["slot_play_caps_as_stops_sim_arc"]["nominal_no_play"], R["slot_play_caps_as_stops_sim_arc"]["range"])
+        print(" grid", R["play_grid_11x11_cad_arc"])
+        print(" alternatives", json.dumps(R["stowed_height_alternatives_cad_arc"], indent=0))
         print(" travel", R["travel_limit"])
         print(" midarm", R["midarm_zone"]["max_depth_mm"], R["midarm_zone"]["at_stow_mm"], R["midarm_zone"]["rows"][0])

@@ -1,7 +1,10 @@
 # Stow kinematics (`stow_kinematics`), checked against the CAD as built
 
-STOW-01, 2026-12-01. Everything below is `simulated` on CAD geometry unless marked `assumed`. Nothing is measured; nothing here is validated.
-Numbers come from `python docs/stow/stow_check.py` (writes `docs/stow/stow_check.json`, about 1 min on Winder). Presets: `frozen_2026_11_29` and `asbuilt_2026_12_01`; they differ in the stow zone only by the lever (crank 85.0 / 86.4 mm, midarm 126.75 / 125.4 mm), so every number below is the same on both unless two values are given (frozen / as-built).
+STOW-01, 2026-12-01, rework after audit STOW-01.1. Everything below is `simulated` on CAD geometry unless marked `assumed`. Nothing is measured; nothing here is validated.
+
+**Correction (audit STOW-01.1 finding 1).** The slot-play figures of the first submission held the front pin at the end of its arc in every play case and so pushed the rear pin up to 0.094 mm (sim arc) / 0.131 mm (CAD arc) through its own slot end cap. They are withdrawn: stowed top 22.782..22.819, crank margin 0.996 (frozen lever) / 1.046 (as-built), midarm clash top 2.49. With the three slot end caps as stops (§6, `stops.py`) the figures are: **stowed top 22.777..23.228, 3 of 9 play cases over the 23.0 rule**; crank margin **≥ 1.0397 frozen / ≥ 1.0897 as-built** (the rear cap protects the toggle); midarm clash top **≤ 2.103** (CAD arc) / 2.267 (sim arc). The height exceedance is a finding with alternatives (§6.3); nothing is re-sized.
+
+Numbers come from `python docs/stow/stow_check.py` (writes `docs/stow/stow_check.json`, about 5 min on Winder). Presets: `frozen_2026_11_29` and `asbuilt_2026_12_01`; they differ in the stow zone only by the lever (crank 85.0 / 86.4 mm, midarm 126.75 / 125.4 mm), so every number below is the same on both unless two values are given (frozen / as-built).
 
 ## 1. What the sim computes
 
@@ -20,12 +23,20 @@ Its four checks:
 |---|---|---|---|
 | `stow_top_height` | highest plate point at stow ≤ zmax 23.0 (the body plates' top), and no plate inside the zone above | 22.80, margin 0.20, PASS | same |
 | `stow_return_clearance` | smallest plate-to-string distance over the samples with \|tilt\| > 2°, > 0 | 3.62, PASS | same |
+| *report-only, no limit* (not a sim check; `stow_check.json` `report_only_geometric_min`) | smallest distance from the string at brace to any plate outline that is not the string seat, over the **whole** stow motion (no tilt window), step-free | **0.864** at the catch (progress 0, tilt 0, rear pin −35.247): the hook's **lower tip** C(−2.515, 17.153) under the string, Preload z 25.5; **0.754** at Load z 25.389 (as-built plate). Sim's plate: 0.882 / 0.771 | same |
 | `stow_crank_margin` | crank R + midarm L − \|lever pivot − rear pin\| at stow ≥ 1.0 (distance from the toggle's dead centre) | 1.08, margin 0.08, PASS | 1.13, margin 0.13, PASS |
 | `stow_lever_floor` | min over samples with front pin x ≤ lever_tip_x 0.0 of (front pin z − slot/2 − 1.5) ≥ lever_top_z −2.4 | 3.97, margin 6.37, PASS | same |
 
 Outputs that are not checks: the exact outer wall radius of the front curve hypot(17, 1.5) + 2.05 + 0.05 = **19.166** (the CAD's R 19.166 wall, exact match), its widening 0.066 against the legacy sagitta 0.371, and the closer-rod branch radius (13.08 mm at 360 steps; see §4).
 
-What it does **not** model: the y direction (one plate outline stands for both plates at y ±8.1..10.0), the midarm and lever outlines (only the joint point), the body plates and their slots as solids (the path is the slot centreline), slot play, the sliders, any force (string tension on the hook, gravity, the hand on the lever, friction), the drawn string during `stow.tilt`, the return stroke as a separate motion, and the stops (the stow ends where the arc ends; nothing limits it).
+What it does **not** model: the y direction (one plate outline stands for both plates at y ±8.1..10.0), the midarm and lever outlines (only the joint point), the body plates and their slots as solids (the path is the slot centreline), slot play, the sliders, any force (string tension on the hook, gravity, the hand on the lever, friction), the drawn string during `stow.tilt`, the return stroke as a separate motion, and the stops (the stow ends where the arc ends; nothing limits it). The stops and the play are evaluated outside the sim, in §6.
+
+**The windowed check's minimum is its window-edge value on every preset.** `stow_return_clearance` keeps its \|tilt\| > 2° window (not redefined; SUP 14:15). On all seven presets in `data/presets/` the sim's minimum sample is the first sample past 2° (sample 58 of 360; 52 on `cad_baseline`), and the step-free minimum of the independent route lies on the window edge (progress 0.1592; 0.1418 on `cad_baseline`). The clearance falls monotonically toward the catch, so the reported 3.62 (1.77 on `cad_baseline`) is set by where the window ends, not by a geometric minimum. The geometric minimum is the report-only row above. Why the row lives here and not in the sim's check list: `CheckStatus` is PASS / WARN / FAIL only, so a row with no limit would have to carry a status that reads as a pass, and the sim's outputs must stay bit-identical (decision VIS, 2026-12-01).
+
+| preset | `stow_return_clearance` | min sample = first past 2° | step-free min on window edge | report-only row, sim plate (Preload z / Load z) | report-only row, as-built plate |
+|---|---|---|---|---|---|
+| asbuilt_2026_11_30, asbuilt_2026_12_01, asbuilt_2026_12_01_gabriel_limits, frozen_2026_11_29, frozen_cad_nut_z16, trigger_v3_candidate | 3.62 | yes (58 = 58) | yes (0.1592) | 0.882 / 0.771, catch, hook lower tip | 0.864 / 0.754, catch, hook lower tip |
+| cad_baseline | 1.77 | yes (52 = 52) | yes (0.1418) | 0.882 / 0.771, catch, hook lower tip | not applicable (old carriage, front pin C(5.32, 11)) |
 
 ## 2. The independent route
 
@@ -133,38 +144,88 @@ Reading:
 - The clearance falls monotonically from the stowed pose (22.1 mm) to the catch. There is no interior minimum anywhere in the motion, for any of the three string positions.
 - So the check's minimum is not a geometric minimum: it is the clearance at the edge of its own 2° exclusion window (progress 0.1592, found to 1e-6). The value reported, 3.56–3.62 mm, is set by where the window ends. That is how the rule is written (`abs(s.tilt_deg) > 2.0`), and I have not changed it; §8.
 - At the catch the hook touches the string by construction (the catch is defined as the seat on the string). That contact is the intended one.
-- The smallest clearance to anything other than the seat is the hook's lower tip passing under the string at the catch: **0.864 mm (Preload z 25.5) / 0.754 mm (Load z 25.389)**, over 0.5 mm in every case run, including slot play (0.806..0.923, §6). Nothing under 0.5 mm except the intended seat contact; no alternatives needed and nothing re-sized.
+- The smallest clearance to anything other than the seat is the hook's lower tip passing under the string at the catch: **0.864 mm (Preload z 25.5) / 0.754 mm (Load z 25.389)**, over 0.5 mm in every case run, including slot play (0.806..0.923 on the sim's arc, 0.812..0.927 on the CAD arc, §6; the catch pose does not depend on the stops). Nothing under 0.5 mm except the intended seat contact; no alternatives needed and nothing re-sized.
 
-## 6. Slot play (`assumed`)
+## 6. Slot play with the slot end caps as stops
 
-The sliders are 4.1 across flats in a 4.2 slot (preset and CAD): each pin centre can sit ±0.05 mm off its path. Nine combinations (rear pin z ±0.05, front pin radius ±0.05), as-built plate:
+### 6.1 What stops the stow
 
-| Quantity | range | nominal |
-|---|---|---|
-| check 2 (step-free) | 3.320 .. 3.801 | 3.564 |
-| non-seat clearance at catch | 0.806 .. 0.923 | 0.864 |
-| stowed top z | 22.782 .. 22.819 (margin to 23.0 ≥ 0.181) | 22.8005 |
-| stowed tilt | −55.283 .. −54.935° | −55.109° |
-| crank margin, frozen | **0.996** .. 1.154 | 1.075 |
-| crank margin, as-built | 1.046 .. 1.204 | 1.125 |
+The sim ends the stow where its arc ends (104.0°) and has no stop. In the hardware the carriage stops where the first slider meets the end cap of its slot. Three caps can do it, read from the CAD (`2026-12-01_asbuilt.json` `slots.end_caps_B`, `2026-12-01_asbuilt_2.json` `slots_all_plates`, identical on all four body plates), with the sliders of `asbuilt_2.sliders.stadium` (flat 3.0, end R 2.05, across flats 4.1):
 
-The crank margin is the tight one. On the frozen lever, play alone takes it 0.004 below the 1.0 limit; on the as-built lever, play plus the CAD arc centre leaves 1.046 − 0.0375 = **1.008**. Reported, not acted on: the 1.0 mm rule is CORE's, and which wall each pin bears on depends on forces the sim does not have (§7).
+| Cap | Centre B | R | Slider | Contact when |
+|---|---|---|---|---|
+| rear slot, front end | (−17.7297, 6.0) | 2.1 | rear stadium, axis along x | end-circle centre (rear pin + 1.5) within 2.1 − 2.05 = 0.05 of the cap centre: rear pin x = −17.7297 + √(0.05² − dz²) − 1.5 = **−19.1797** (dz 0, the CAD path end `pin_paths.rear.x_to`) to **−19.2297** (slider on a wall, dz ±0.05) |
+| front stow curve, end | (0.9062, −5.5136) | 2.133 | front stadium, axis perpendicular to the radius through the pin | end-circle centre (pin + 1.5 along the tangent, at radius hypot(17 + dr, 1.5)) within 0.083 of the cap centre: φ 104.100° (dr 0), 104.103° (dr −0.05), 103.874° (dr +0.05) on the CAD arc |
+| closer branch, end (MidPlates only) | (−6.3507, 6.6837) | 2.1433 | trimmed stadium, flat 1.8 | never: \|rod − cap centre\| − 0.9 − 0.0933 ≥ **0.465 mm** at every stop pose (a bound valid for any slider orientation) |
+
+`px2_twin/sims/stow_kinematics/stops.py` (does not import the sim) advances the closed-form pose of `independent.py` to the first of the rear-cap and front-cap contacts. Play as before (`assumed`): rear pin centre dz ±0.05 normal to its slot, front pin radius dr ±0.05 (4.1 sliders in 4.2 slots).
+
+With no play, on the CAD arc the **rear cap engages first**: φ 103.971°, rear pin −19.1797, tilt −55.086°, stowed top 22.807, crank margin 1.0397 / 1.0897 (frozen / as-built). The CAD saved stow pose (rear pin −19.1777, φ 104.0001°) is 0.002 mm past it. On the sim's brace-derived arc (centre 0.0376 mm rearward, front cap moved with its slot) the front cap engages first: φ 104.100°, rear pin −19.208, top 22.777, crank 1.0682 / 1.1182. The sim's own stowed pose (arc end, φ 104.0°, rear pin −19.2152) is short of both stops, so the sim never reports a pose the hardware cannot reach (`test_sim_stowed_pose_within_cad_stops`).
+
+### 6.2 The nine play cases (as-built plate, CAD arc centre: the hardware)
+
+| rear dz | front dr | stop | φ (deg) | rear pin x | tilt (deg) | stowed top z | crank frozen / as-built | rear pin past its stop in the first submission's pose |
+|---|---|---|---|---|---|---|---|---|
+| −0.05 | −0.05 | front cap | 104.103 | −19.2496 | −55.018 | 22.777 | 1.1096 / 1.1596 | −0.027 |
+| −0.05 | 0 | rear cap | 103.607 | −19.2297 | −54.653 | 22.885 | 1.0897 / 1.1397 | +0.027 |
+| −0.05 | +0.05 | rear cap | 102.837 | −19.2297 | −54.065 | **23.056** | 1.0897 / 1.1397 | +0.082 |
+| 0 | −0.05 | front cap | 104.103 | −19.2249 | −55.158 | 22.786 | 1.0849 / 1.1349 | −0.052 |
+| 0 | 0 | rear cap | 103.971 | −19.1797 | −55.086 | 22.807 | 1.0397 / 1.0897 | +0.002 |
+| 0 | +0.05 | rear cap | 103.205 | −19.1797 | −54.501 | 22.979 | 1.0397 / 1.0897 | +0.057 |
+| +0.05 | −0.05 | rear cap | 103.686 | −19.2297 | −54.963 | 22.894 | 1.0897 / 1.1397 | +0.022 |
+| +0.05 | 0 | rear cap | 102.928 | −19.2297 | −54.386 | **23.063** | 1.0897 / 1.1397 | +0.077 |
+| +0.05 | +0.05 | rear cap | 102.184 | −19.2297 | −53.816 | **23.228** | 1.0897 / 1.1397 | +0.131 |
+
+| Quantity, 9 cases | CAD arc (hardware) | sim's brace arc | first submission (withdrawn) |
+|---|---|---|---|
+| stowed top z | **22.777 .. 23.228, 3 of 9 > 23.0** | 22.768 .. 23.107, 1 of 9 > 23.0 | 22.782 .. 22.819 |
+| stowed tilt | −55.158 .. −53.816° | −55.298 .. −54.233° | −55.283 .. −54.935° |
+| crank margin, frozen lever | **1.0397** .. 1.1096 | 1.0397 .. 1.1472 | 0.996 .. 1.154 |
+| crank margin, as-built lever | **1.0897** .. 1.1596 | 1.0897 .. 1.1972 | 1.046 .. 1.204 |
+| midarm clash top z (§8) | 1.842 .. **2.103** | 1.846 .. **2.268** | 1.82 .. 2.49 |
+| check 2 (step-free, window kept) | 3.349 .. 3.832 (nominal 3.594) | 3.320 .. 3.801 (nominal 3.564) | 3.320 .. 3.801 |
+| non-seat clearance at catch | 0.812 .. 0.927 | 0.806 .. 0.923 | 0.806 .. 0.923 |
+
+An 11 × 11 grid over the same ±0.05 box puts the extremes on its corners: top 22.770 .. 23.228 (max at dz +0.05, dr +0.05), **17 of 121 points over 23.0**, crank margin ≥ 1.0397 / 1.0897 (`play_grid_11x11_cad_arc`).
+
+Reading:
+- **The rear cap protects the toggle.** The rear pin can never pass −19.1797, so the crank margin cannot fall below 1.0397 (frozen) / 1.0897 (as-built), whatever the play. The first submission's 0.996 came from a pose 0.094 mm through the cap.
+- **The caps do not protect the height.** A slider on a wall meets the R 2.1 cap 0.05 mm early (−19.2297), and a front pin on the outer wall reaches a given rear-pin x at a smaller tilt. Both lift the stowed top: 3.3 mm of top per mm of rear-stop position at the stow (audit STOW-01.1). Worst case dz +0.05, dr +0.05: top **23.228**, 0.228 over the rule, 0.77 under the Preload string underside (24.0) and 0.66 under the Load string underside (23.889).
+- **Which walls the pins bear on is a force question the sim does not answer.** Auditor's qualitative reading (not modelled here, `assumed`): the midarm pushes the rear pin up at the stow (the crank pin is 10.5 mm below the slot line, dz → +0.05) and gravity, crossbow upright, pushes the front pin inward (dr → −0.05): top 22.894, inside the rule. The exceedance needs the front slider on its outer wall (dr ≥ 0): crossbow canted or inverted, or the carriage rattling.
+- The rule is the handoff's ("whole stowed carriage ≤ 23.0", 3.3 req. 1). It is not changed here. The plate is the highest carriage part at the stow (dowels ≤ z 10, sliders on the pins).
+
+### 6.3 The stowed-height exceedance: alternatives (nothing re-sized)
+
+Same quantities for each: stowed top over the 3 × 3 play box (11 × 11 where said), crank margin on both levers, CAD arc, all caps as stops (`stowed_height_alternatives_cad_arc` in the JSON).
+
+| Alternative | Stowed top | > 23.0 | Crank margin min, frozen / as-built | Cost |
+|---|---|---|---|---|
+| 0. As built | 22.777 .. 23.228 | 3 / 9 | 1.0397 / 1.0897 | — |
+| A. Rear cap moved forward 0.05 | 22.768 .. 23.067 | 1 / 9 | 0.9921 / 1.0421 | frozen lever fails the 1.0 rule |
+| A. Rear cap moved forward 0.0705 (smallest shift with all 121 grid points ≤ 23.0) | ≤ 23.000 | 0 | 0.979 / 1.029 | no window on the frozen lever (the crank rule allows ≤ 0.0397, the height needs ≥ 0.0705); on the as-built lever any shift ≥ 0.0705 passes, with ≤ 0.03 of margin to 1.0 |
+| A. Rear cap moved forward ≥ 0.15 (front cap the only stop) | 22.768 .. 22.829 | 0 | 0.9674 / **1.0174** | the auditor's alternative: crank 0.017 above its rule on the as-built lever, below it on the frozen lever |
+| B. Flat rear end face (stop independent of dz; the dz 0 stop unchanged) | 22.768 .. 23.067 | 1 / 9 | 1.0397 / 1.0897 | does not clear the rule alone |
+| C. Sliders 4.15 across flats (play ±0.025), rear cap +0.025 | 22.794 .. 23.021 | 1 / 9 | 1.0397 / 1.0897 | does not clear alone; ±0.025 in a 4.2 slot is under the Genmitsu's ±0.04–0.05 |
+| **D. Trim the plate's rear-top corner** (PlateSliderV3, C(−4.25 .. −3.58, 22.91 .. 23.82): the R ≈ 0.85 round above the hook's upper lip): remove what is above z 23.0 at any stop pose of the 11 × 11 box | **≤ 23.000** | 0 | **1.0397 / 1.0897, unchanged** | 0.172 mm² removed, 0.228 mm deep; 0.998 mm from the string surface at the seat, 0.464 mm from the upper-lip vertex C(−4.06, 22.48) |
+| D with 0.1 mm margin (top ≤ 22.9) | ≤ 22.900 | 0 | unchanged | 0.297 mm², 0.328 mm deep, region C(−4.25 .. −3.41, 22.78 .. 23.88); 0.872 from the string surface at the seat, 0.335 from the lip vertex |
+
+**Pick: D with the 0.1 mm margin**, for the CAD lane and Gabriel to decide. It is the only alternative that clears the rule over the whole play box without moving the toggle closer to dead centre and without asking for a precision the mill does not hold. A trades toggle margin for height (the rear cap protects the toggle, the front cap the height) and fails the 1.0 rule on the frozen lever. B and C do not clear the rule alone. What D leaves open: the strength of the hook's upper jaw after the trim (no force model on the hook here). The trimmed region is the outer rear corner, away from the seat that carries the string, but the jaw is 1.6 mm deep at C x −3.6 before the trim; that check is not done here. The cut can be a larger corner radius instead of a flat; the region above is what must go. Not evaluated: a detent or spring holding the pins on known walls at the stow (gravity upright with the midarm push gives 22.894); it needs a force model.
 
 ## 7. The return stroke
 
 Nothing simulates it. `stow_kinematics` is one-degree-of-freedom path geometry: its pose depends only on where the front pin is on the arc, not on the direction of motion, so playing it backwards is exact **under the assumption** that both pins follow the slot centrelines both ways. That is an assumption, and the contract segment `catch.unstow` (stow path reversed) must be labelled `assumed`, never `simulated` (audit VIS-01.1 finding 3). What could make the return differ:
 
-- **Slot play** (above): 0.05 mm per pin moves the stowed tilt by ±0.17° and the check-2 value by −0.24/+0.24 mm. Which wall each pin bears on is set by the direction of the drive and of friction, so it is different going down and coming back.
+- **Slot play** (§6): ±0.05 mm per pin, with the caps as stops, moves the stowed tilt by −0.07 / +1.27° (−55.158 .. −53.816° against −55.086°) and the check-2 value by −0.245 / +0.238 mm (3.349 .. 3.832 against 3.594, CAD arc). Which wall each pin bears on is set by the direction of the drive and of friction, so it is different going down and coming back, and so is the stowed pose the return starts from.
 - **String tension on the plate**: none until the catch, because the plate is clear of the string over the whole return (§5). At the catch the hook meets a string under its brace tension; whether it pushes the carriage off its centreline before the seat takes the string is a force question the sim cannot answer.
 - **Gravity**: the carriage weight puts the pins on their lower walls when nothing else loads them. Not modelled.
-- **The catch**: nothing in the CAD holds the carriage stowed or detents it at the catch; the start and end of the return are where the hand stops the lever. The crank margin of 1.08 / 1.13 mm from dead centre means the start of the return begins from near the toggle's dead centre.
+- **The catch**: nothing in the CAD holds the carriage stowed or detents it at the catch; the start and end of the return are where the hand stops the lever. The return starts from the pose the first cap stopped (§6.1): crank margin 1.0397 .. 1.1096 (frozen) / 1.0897 .. 1.1596 (as-built) from the toggle's dead centre, never less, because the rear cap bounds the rear pin.
 
 ## 8. Known CAD items at stow
 
 | Item | In the sim? | Number |
 |---|---|---|
-| Midarm plates vs body MidPlates, 41.87 + 8.65 mm³ at stow (audit CAD-09.1; `asbuilt_2.midarm_stow_interference`) | **Not modelled** (the sim has no midarm or body-plate outline) | The clash rises 2.11 mm (+y plate) / 1.64 mm (−y) above the MidPlate bottom edge z 0, at x −134.28..−106.62. Carried rigidly with the midarm through the stow (`midarm_zone` in the JSON), the zone is lowest at the catch (top z −19.1) and highest at stow (2.11): **stow is the worst pose**. With slot play it is 1.82..2.49. So the fix needs ≥ 2.49 mm of z relief plus the running clearance wanted. Gabriel's decision (2026-12-01): fix cleanly from the CAD history (CAD lane) |
-| `RearPin_TravelLimit` lets the rear pin go 1.0 mm past stow (to −18.1797) | Evaluated: the arc extended until the rear pin reaches −18.1797 | Front pin **15.58° (4.62 mm) past the end of its arc**, i.e. through the front curve's end cap (0.9062, −5.5136); tilt −67.90° (−12.79°); crank margin **0.090** (rule 1.0; dead centre at rear x −18.09); stowed top 18.66; midarm clash top **9.18 mm**. Unreachable while the slot end caps exist: the front cap and the rear cap (path end −19.1797) both stop the carriage at the stow pose within 0.002 mm. The mate is 0.998 mm looser than the hardware; a CAD solve dragged to the limit would show a pose the part cannot reach |
+| Midarm plates vs body MidPlates, 41.87 + 8.65 mm³ at stow (audit CAD-09.1; `asbuilt_2.midarm_stow_interference`) | **Not modelled** (the sim has no midarm or body-plate outline) | The clash rises 2.11 mm (+y plate) / 1.64 mm (−y) above the MidPlate bottom edge z 0, at x −134.28..−106.62. Carried rigidly with the midarm through the stow (`midarm_zone` in the JSON), the zone is lowest at the catch (top z −19.1) and highest at stow (2.11): **stow is the worst pose**. With slot play and the caps as stops (§6) it is 1.842 .. **2.103** on the CAD arc (the hardware) and up to **2.268** on the sim's brace arc. So the fix needs ≥ 2.27 mm of z relief (covers both arcs) plus the running clearance wanted (Gabriel's 0.2 mm: 2.47). The first submission's 2.49 came from play poses through the rear cap and is withdrawn; a relief already cut for 2.49 + 0.2 clears more Gabriel's decision (2026-12-01): fix cleanly from the CAD history (CAD lane) |
+| `RearPin_TravelLimit` lets the rear pin go 1.0 mm past stow (to −18.1797) | Evaluated: the arc extended until the rear pin reaches −18.1797 | Front pin **15.58° (4.62 mm) past the end of its arc**, i.e. through the front curve's end cap (0.9062, −5.5136); tilt −67.90° (−12.79°); crank margin **0.090** (rule 1.0; dead centre at rear x −18.09); stowed top 18.66; midarm clash top **9.18 mm**. Unreachable while the slot end caps exist: with no play the rear cap stops the rear pin at −19.1797 (φ 103.971°, the CAD saved pose is 0.002 mm past it) and the front cap would stop the front pin at φ 104.100°; the rear cap engages first (§6.1). The mate is 0.998 mm looser than the hardware; a CAD solve dragged to the limit would show a pose the part cannot reach |
 | `PinPathsLocal` rear line 1.000 mm longer than the master path (−18.1797 vs −19.1797) | Same as above (it is the length the travel limit uses) | Number needed: shorten to −19.1797 (1.000 mm) and set the limit to 164.342. CAD lane; requested |
 | Preload cam and string z 0.12 mm from Load (`cam_and_string_z`) | Evaluated through the string z | String centre 25.5 (Preload, the consistent one) vs 25.389 (Load): check 2 3.564 → 3.633; non-seat clearance 0.864 → 0.754; stowed top margin to the string bottom 1.20 → 1.09. Gabriel: list only, he fixes it |
 
@@ -173,6 +234,11 @@ Nothing simulates it. `stow_kinematics` is one-degree-of-freedom path geometry: 
 - CORE (CORE-18): calibration inputs per stow check (which measured value each check would read: slot widths and slider across-flats for the play, the brace x, the string z); a `stow.arc_centre_x_B` field so a dated preset can carry the CAD front-arc centre (−15.2097) instead of the brace-derived one; the 0.936 mm brace disagreement (draw_force −38.047 vs CAD Preload string −38.983) for the drift detector; the 2° exclusion in `stow_return_clearance` makes the check report the clearance at its window edge, not a geometric minimum (a definition question for CORE; not changed here).
 - VIS (VIS-03, own lane): what the timeline may show for stow and return (`catch.unstow` = stow path reversed, `assumed`; `stow.tilt` simulated; string at brace only in `catch.unstow`).
 - CAD: `PinPathsLocal` rear line and `RearPin_TravelLimit`, 1.000 / 0.998 mm.
+
+Rework (audit STOW-01.1), filed after §6 was redone:
+- CORE-1796138806 (for CORE-18, CORE-32): the withdrawn figures replaced: stowed top with play 22.777 .. 23.228 (3 of 9 over 23.0), crank margin ≥ 1.0397 frozen / ≥ 1.0897 as-built; the cap positions, cap radii and slider end radius are inputs of the play study and would be read from measurements.
+- CAD-1796138811 (for CAD-03, CAD-15): midarm relief ≥ 2.27 + 0.2 mm (replaces 2.49 + 0.2); the stowed-height exceedance with alternative D (trim of the PlateSliderV3 rear-top corner) and its alternatives, for Gabriel to decide; jaw strength after the trim to be checked.
+- VIS-1796138816 (for VIS-03): the slot-play figures quoted in its line replaced by §7's.
 
 ## 10. Tests
 

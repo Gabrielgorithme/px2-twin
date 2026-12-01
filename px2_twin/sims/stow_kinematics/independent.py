@@ -374,3 +374,47 @@ def midarm_frame(inp: StowInputs, ps: Pose) -> tuple[np.ndarray, float]:
     q = ps.to_B([[inp.qx, inp.qz]])[0]
     j = lever_joint(inp.lever_pivot, inp.crank_r, inp.midarm_L, q)
     return q, math.atan2(j[1] - q[1], j[0] - q[0])
+
+
+# ---------------- report-only row: geometric minimum over the whole stow motion ----------------
+
+NAMED_FEATURES_C = {
+    "hook lower tip": (-2.515, 17.153),
+    "hook upper lip": (-4.062, 22.481),
+    "plate rear-top corner": (-4.109, 23.479),
+}
+
+
+def feature_name(qC) -> str:
+    """Nearest named plate feature to a point in C (within 0.6 mm), else 'outline'."""
+    q = np.asarray(qC, float)
+    name, d = min(((k, float(np.linalg.norm(q - np.asarray(v)))) for k, v in NAMED_FEATURES_C.items()), key=lambda t: t[1])
+    return name if d < 0.6 else "outline"
+
+
+def non_seat_min_continuous(inp: StowInputs, ring_C: np.ndarray, string_xz, n_coarse: int = 801, r: float | None = None) -> dict:
+    """Smallest distance from the string to any plate outline segment that is not the string seat, over the
+    whole stow motion (progress 0..1, no tilt window): dense scan then golden-section refinement.
+    Report-only: no limit is attached to it."""
+    f = lambda p: non_seat_clearance(inp, ring_C, p, string_xz, r)[0]  # noqa: E731
+    grid = np.linspace(0.0, 1.0, n_coarse)
+    vals = np.array([f(float(p)) for p in grid])
+    i = int(np.argmin(vals))
+    a, b = grid[max(i - 1, 0)], grid[min(i + 1, n_coarse - 1)]
+    g = (math.sqrt(5) - 1) / 2
+    c1, c2 = b - g * (b - a), a + g * (b - a)
+    f1, f2 = f(c1), f(c2)
+    for _ in range(60):
+        if f1 < f2:
+            b, c2, f2 = c2, c1, f1
+            c1 = b - g * (b - a)
+            f1 = f(c1)
+        else:
+            a, c1, f1 = c1, c2, f2
+            c2 = a + g * (b - a)
+            f2 = f(c2)
+    val, p = min([(f1, c1), (f2, c2), (vals[i], grid[i])])
+    _, qC = non_seat_clearance(inp, ring_C, float(p), string_xz, r)
+    ps = pose(inp, float(p))
+    return {"value_mm": float(val), "progress": float(p), "tilt_deg": float(ps.tilt_deg), "rear_pin_x_B": float(ps.rear[0]),
+            "plate_point_C": [float(qC[0]), float(qC[1])], "feature": feature_name(qC)}

@@ -779,97 +779,438 @@
      }
     }
    },
-   "slot_play_asbuilt_plate": {
+   "slot_play_caps_as_stops_cad_arc": {
+    "caps": {
+     "rear": [
+      [
+       -17.7297,
+       6.0
+      ],
+      2.1
+     ],
+     "front": [
+      [
+       0.9062,
+       -5.5136
+      ],
+      2.133
+     ],
+     "closer": [
+      [
+       -6.3507,
+       6.6837
+      ],
+      2.1433
+     ],
+     "slider_end_r": 2.05,
+     "slider_half_flat": 1.5
+    },
+    "nominal_no_play": {
+     "stop": "rear cap",
+     "phi_deg": 103.9711,
+     "rear_pin_x": -19.1797,
+     "stowed_top": 22.8074,
+     "tilt": -55.0857,
+     "crank_margin": 1.0397,
+     "midarm_zone_top_z": 2.103
+    },
     "cases": [
      {
       "rear_dz": -0.05,
       "front_dr": -0.05,
+      "stop": "front cap",
+      "phi_deg": 104.1033,
+      "phi_rear_cap_deg": 104.3915,
+      "phi_front_cap_deg": 104.1033,
+      "rear_pin_x": -19.2496,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": -0.027,
+      "closer_cap_clear_bound": 0.4807,
+      "check_min": 3.5576,
+      "non_seat_at_catch": 0.9183,
+      "stowed_top": 22.7773,
+      "crank_margin": 1.1096,
+      "stowed_tilt": -55.0182,
+      "midarm_zone_top_z": 1.8394
+     },
+     {
+      "rear_dz": -0.05,
+      "front_dr": 0.0,
+      "stop": "rear cap",
+      "phi_deg": 103.607,
+      "phi_rear_cap_deg": 103.607,
+      "phi_front_cap_deg": 104.1003,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0274,
+      "closer_cap_clear_bound": 0.5407,
+      "check_min": 3.696,
+      "non_seat_at_catch": 0.9226,
+      "stowed_top": 22.8846,
+      "crank_margin": 1.0897,
+      "stowed_tilt": -54.6529,
+      "midarm_zone_top_z": 1.9054
+     },
+     {
+      "rear_dz": -0.05,
+      "front_dr": 0.05,
+      "stop": "rear cap",
+      "phi_deg": 102.837,
+      "phi_rear_cap_deg": 102.837,
+      "phi_front_cap_deg": 103.8737,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0819,
+      "closer_cap_clear_bound": 0.657,
+      "check_min": 3.832,
+      "non_seat_at_catch": 0.9271,
+      "stowed_top": 23.0558,
+      "crank_margin": 1.0897,
+      "stowed_tilt": -54.065,
+      "midarm_zone_top_z": 1.9054
+     },
+     {
+      "rear_dz": 0.0,
+      "front_dr": -0.05,
+      "stop": "front cap",
+      "phi_deg": 104.1033,
+      "phi_rear_cap_deg": 104.7509,
+      "phi_front_cap_deg": 104.1033,
+      "rear_pin_x": -19.2249,
+      "rear_stop_x": -19.1797,
+      "rear_past_rear_stop_if_free": -0.0524,
+      "closer_cap_clear_bound": 0.4814,
+      "check_min": 3.4536,
+      "non_seat_at_catch": 0.8647,
+      "stowed_top": 22.786,
+      "crank_margin": 1.0849,
+      "stowed_tilt": -55.1582,
+      "midarm_zone_top_z": 1.9506
+     },
+     {
+      "rear_dz": 0.0,
+      "front_dr": 0.0,
+      "stop": "rear cap",
+      "phi_deg": 103.9711,
+      "phi_rear_cap_deg": 103.9711,
+      "phi_front_cap_deg": 104.1003,
+      "rear_pin_x": -19.1797,
+      "rear_stop_x": -19.1797,
+      "rear_past_rear_stop_if_free": 0.002,
+      "closer_cap_clear_bound": 0.4714,
+      "check_min": 3.5938,
+      "non_seat_at_catch": 0.8688,
+      "stowed_top": 22.8074,
+      "crank_margin": 1.0397,
+      "stowed_tilt": -55.0857,
+      "midarm_zone_top_z": 2.103
+     },
+     {
+      "rear_dz": 0.0,
+      "front_dr": 0.05,
+      "stop": "rear cap",
+      "phi_deg": 103.2054,
+      "phi_rear_cap_deg": 103.2054,
+      "phi_front_cap_deg": 103.8737,
+      "rear_pin_x": -19.1797,
+      "rear_stop_x": -19.1797,
+      "rear_past_rear_stop_if_free": 0.0565,
+      "closer_cap_clear_bound": 0.5877,
+      "check_min": 3.7316,
+      "non_seat_at_catch": 0.873,
+      "stowed_top": 22.979,
+      "crank_margin": 1.0397,
+      "stowed_tilt": -54.501,
+      "midarm_zone_top_z": 2.103
+     },
+     {
+      "rear_dz": 0.05,
+      "front_dr": -0.05,
+      "stop": "rear cap",
+      "phi_deg": 103.6861,
+      "phi_rear_cap_deg": 103.6861,
+      "phi_front_cap_deg": 104.1033,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0223,
+      "closer_cap_clear_bound": 0.5644,
+      "check_min": 3.3485,
+      "non_seat_at_catch": 0.8115,
+      "stowed_top": 22.8936,
+      "crank_margin": 1.0897,
+      "stowed_tilt": -54.9628,
+      "midarm_zone_top_z": 1.9639
+     },
+     {
+      "rear_dz": 0.05,
+      "front_dr": 0.0,
+      "stop": "rear cap",
+      "phi_deg": 102.9284,
+      "phi_rear_cap_deg": 102.9284,
+      "phi_front_cap_deg": 104.1003,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0768,
+      "closer_cap_clear_bound": 0.6791,
+      "check_min": 3.4906,
+      "non_seat_at_catch": 0.8153,
+      "stowed_top": 23.0627,
+      "crank_margin": 1.0897,
+      "stowed_tilt": -54.3855,
+      "midarm_zone_top_z": 1.9639
+     },
+     {
+      "rear_dz": 0.05,
+      "front_dr": 0.05,
+      "stop": "rear cap",
+      "phi_deg": 102.1838,
+      "phi_rear_cap_deg": 102.1838,
+      "phi_front_cap_deg": 103.8737,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.1314,
+      "closer_cap_clear_bound": 0.7937,
+      "check_min": 3.6302,
+      "non_seat_at_catch": 0.8192,
+      "stowed_top": 23.2278,
+      "crank_margin": 1.0897,
+      "stowed_tilt": -53.8161,
+      "midarm_zone_top_z": 1.9639
+     }
+    ],
+    "range": {
+     "check_min": [
+      3.3485,
+      3.832
+     ],
+     "non_seat_at_catch": [
+      0.8115,
+      0.9271
+     ],
+     "stowed_top": [
+      22.7773,
+      23.2278
+     ],
+     "crank_margin": [
+      1.0397,
+      1.1096
+     ],
+     "stowed_tilt": [
+      -55.1582,
+      -53.8161
+     ],
+     "midarm_zone_top_z": [
+      1.8394,
+      2.103
+     ],
+     "rear_past_rear_stop_if_free": [
+      -0.0524,
+      0.1314
+     ],
+     "closer_cap_clear_bound": [
+      0.4714,
+      0.7937
+     ],
+     "n_stowed_top_over_zmax": 3
+    }
+   },
+   "slot_play_caps_as_stops_sim_arc": {
+    "caps": {
+     "rear": [
+      [
+       -17.7297,
+       6.0
+      ],
+      2.1
+     ],
+     "front": [
+      [
+       0.8686148854843728,
+       -5.5136
+      ],
+      2.133
+     ],
+     "closer": [
+      [
+       -6.3507,
+       6.6837
+      ],
+      2.1433
+     ],
+     "slider_end_r": 2.05,
+     "slider_half_flat": 1.5
+    },
+    "nominal_no_play": {
+     "stop": "front cap",
+     "phi_deg": 104.1003,
+     "rear_pin_x": -19.2082,
+     "stowed_top": 22.7767,
+     "tilt": -55.1899,
+     "crank_margin": 1.0682,
+     "midarm_zone_top_z": 2.1412
+    },
+    "cases": [
+     {
+      "rear_dz": -0.05,
+      "front_dr": -0.05,
+      "stop": "front cap",
+      "phi_deg": 104.1033,
+      "phi_rear_cap_deg": 104.9379,
+      "phi_front_cap_deg": 104.1033,
+      "rear_pin_x": -19.2872,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": -0.0646,
+      "closer_cap_clear_bound": 0.5024,
       "check_min": 3.5278,
       "non_seat_at_catch": 0.9136,
-      "stowed_top": 22.8017,
-      "crank_margin": 1.1543,
-      "stowed_tilt": -54.9353,
-      "midarm_zone_top_z": 1.8205
+      "stowed_top": 22.7773,
+      "crank_margin": 1.1472,
+      "stowed_tilt": -55.0182,
+      "midarm_zone_top_z": 1.8436
      },
      {
       "rear_dz": -0.05,
       "front_dr": 0.0,
+      "stop": "front cap",
+      "phi_deg": 104.1003,
+      "phi_rear_cap_deg": 104.1463,
+      "phi_front_cap_deg": 104.1003,
+      "rear_pin_x": -19.2329,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": -0.0102,
+      "closer_cap_clear_bound": 0.4652,
       "check_min": 3.6656,
       "non_seat_at_catch": 0.9181,
-      "stowed_top": 22.7918,
-      "crank_margin": 1.0999,
-      "stowed_tilt": -54.9692,
-      "midarm_zone_top_z": 1.9987
+      "stowed_top": 22.768,
+      "crank_margin": 1.0929,
+      "stowed_tilt": -55.0499,
+      "midarm_zone_top_z": 2.0219
      },
      {
       "rear_dz": -0.05,
       "front_dr": 0.05,
+      "stop": "rear cap",
+      "phi_deg": 103.3695,
+      "phi_rear_cap_deg": 103.3695,
+      "phi_front_cap_deg": 103.8737,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0443,
+      "closer_cap_clear_bound": 0.5719,
       "check_min": 3.8012,
       "non_seat_at_catch": 0.9229,
-      "stowed_top": 22.7818,
-      "crank_margin": 1.0454,
-      "stowed_tilt": -55.003,
-      "midarm_zone_top_z": 2.2198
+      "stowed_top": 22.931,
+      "crank_margin": 1.0897,
+      "stowed_tilt": -54.4941,
+      "midarm_zone_top_z": 2.0325
      },
      {
       "rear_dz": 0.0,
       "front_dr": -0.05,
+      "stop": "front cap",
+      "phi_deg": 104.1033,
+      "phi_rear_cap_deg": 105.2921,
+      "phi_front_cap_deg": 104.1033,
+      "rear_pin_x": -19.2625,
+      "rear_stop_x": -19.1797,
+      "rear_past_rear_stop_if_free": -0.09,
+      "closer_cap_clear_bound": 0.5023,
       "check_min": 3.4244,
       "non_seat_at_catch": 0.8597,
-      "stowed_top": 22.8105,
-      "crank_margin": 1.1297,
-      "stowed_tilt": -55.0752,
-      "midarm_zone_top_z": 1.9297
+      "stowed_top": 22.786,
+      "crank_margin": 1.1225,
+      "stowed_tilt": -55.1582,
+      "midarm_zone_top_z": 1.9534
      },
      {
       "rear_dz": 0.0,
       "front_dr": 0.0,
+      "stop": "front cap",
+      "phi_deg": 104.1003,
+      "phi_rear_cap_deg": 104.5053,
+      "phi_front_cap_deg": 104.1003,
+      "rear_pin_x": -19.2082,
+      "rear_stop_x": -19.1797,
+      "rear_past_rear_stop_if_free": -0.0355,
+      "closer_cap_clear_bound": 0.4661,
       "check_min": 3.5641,
       "non_seat_at_catch": 0.8639,
-      "stowed_top": 22.8005,
-      "crank_margin": 1.0752,
-      "stowed_tilt": -55.1091,
-      "midarm_zone_top_z": 2.11
+      "stowed_top": 22.7767,
+      "crank_margin": 1.0682,
+      "stowed_tilt": -55.1899,
+      "midarm_zone_top_z": 2.1412
      },
      {
       "rear_dz": 0.0,
       "front_dr": 0.05,
+      "stop": "rear cap",
+      "phi_deg": 103.733,
+      "phi_rear_cap_deg": 103.733,
+      "phi_front_cap_deg": 103.8737,
+      "rear_pin_x": -19.1797,
+      "rear_stop_x": -19.1797,
+      "rear_past_rear_stop_if_free": 0.019,
+      "closer_cap_clear_bound": 0.5028,
       "check_min": 3.7014,
       "non_seat_at_catch": 0.8684,
-      "stowed_top": 22.7905,
-      "crank_margin": 1.0207,
-      "stowed_tilt": -55.1429,
-      "midarm_zone_top_z": 2.3535
+      "stowed_top": 22.8541,
+      "crank_margin": 1.0397,
+      "stowed_tilt": -54.9271,
+      "midarm_zone_top_z": 2.2681
      },
      {
       "rear_dz": 0.05,
       "front_dr": -0.05,
+      "stop": "front cap",
+      "phi_deg": 104.1033,
+      "phi_rear_cap_deg": 104.2156,
+      "phi_front_cap_deg": 104.1033,
+      "rear_pin_x": -19.2377,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": -0.0153,
+      "closer_cap_clear_bound": 0.503,
       "check_min": 3.3201,
       "non_seat_at_catch": 0.8061,
-      "stowed_top": 22.8192,
-      "crank_margin": 1.105,
-      "stowed_tilt": -55.2152,
-      "midarm_zone_top_z": 2.0403
+      "stowed_top": 22.7946,
+      "crank_margin": 1.0977,
+      "stowed_tilt": -55.2984,
+      "midarm_zone_top_z": 2.0646
      },
      {
       "rear_dz": 0.05,
       "front_dr": 0.0,
+      "stop": "rear cap",
+      "phi_deg": 103.4514,
+      "phi_rear_cap_deg": 103.4514,
+      "phi_front_cap_deg": 104.1003,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0392,
+      "closer_cap_clear_bound": 0.5953,
       "check_min": 3.4615,
       "non_seat_at_catch": 0.8101,
-      "stowed_top": 22.8091,
-      "crank_margin": 1.0505,
-      "stowed_tilt": -55.2492,
-      "midarm_zone_top_z": 2.2427
+      "stowed_top": 22.9395,
+      "crank_margin": 1.0897,
+      "stowed_tilt": -54.8068,
+      "midarm_zone_top_z": 2.091
      },
      {
       "rear_dz": 0.05,
       "front_dr": 0.05,
+      "stop": "rear cap",
+      "phi_deg": 102.7007,
+      "phi_rear_cap_deg": 102.7007,
+      "phi_front_cap_deg": 103.8737,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0938,
+      "closer_cap_clear_bound": 0.7097,
       "check_min": 3.6006,
       "non_seat_at_catch": 0.8143,
-      "stowed_top": 22.7991,
-      "crank_margin": 0.9959,
-      "stowed_tilt": -55.2831,
-      "midarm_zone_top_z": 2.4893
+      "stowed_top": 23.1071,
+      "crank_margin": 1.0897,
+      "stowed_tilt": -54.2329,
+      "midarm_zone_top_z": 2.091
      }
     ],
     "range": {
@@ -882,22 +1223,203 @@
       0.9229
      ],
      "stowed_top": [
-      22.7818,
-      22.8192
+      22.768,
+      23.1071
      ],
      "crank_margin": [
-      0.9959,
-      1.1543
+      1.0397,
+      1.1472
      ],
      "stowed_tilt": [
-      -55.2831,
-      -54.9353
+      -55.2984,
+      -54.2329
      ],
      "midarm_zone_top_z": [
-      1.8205,
-      2.4893
+      1.8436,
+      2.2681
+     ],
+     "rear_past_rear_stop_if_free": [
+      -0.09,
+      0.0938
+     ],
+     "closer_cap_clear_bound": [
+      0.4652,
+      0.7097
+     ],
+     "n_stowed_top_over_zmax": 1
+    }
+   },
+   "play_grid_11x11_cad_arc": {
+    "n": 121,
+    "top_min": [
+     22.7696,
+     -0.04,
+     -0.01
+    ],
+    "top_max": [
+     23.2278,
+     0.05,
+     0.05
+    ],
+    "n_over_zmax": 17,
+    "crank_min": 1.0397
+   },
+   "stowed_height_alternatives_cad_arc": {
+    "as_built": {
+     "stowed_top": [
+      22.7773,
+      23.2278
+     ],
+     "n_over_zmax": 3,
+     "crank_margin": [
+      1.0397,
+      1.1096
+     ],
+     "stops": [
+      "front cap",
+      "rear cap"
+     ],
+     "tilt": [
+      -55.1582,
+      -53.8161
+     ]
+    },
+    "A_rear_cap_forward_0.05": {
+     "stowed_top": [
+      22.768,
+      23.0669
+     ],
+     "n_over_zmax": 1,
+     "crank_margin": [
+      0.9921,
+      1.1096
+     ],
+     "stops": [
+      "front cap",
+      "rear cap"
+     ],
+     "tilt": [
+      -55.2984,
+      -54.3711
+     ]
+    },
+    "A_rear_cap_forward_0.10": {
+     "stowed_top": [
+      22.768,
+      22.9032
+     ],
+     "n_over_zmax": 0,
+     "crank_margin": [
+      0.9897,
+      1.1096
+     ],
+     "stops": [
+      "front cap",
+      "rear cap"
+     ],
+     "tilt": [
+      -55.3301,
+      -54.901
+     ]
+    },
+    "A_rear_cap_forward_0.15": {
+     "stowed_top": [
+      22.768,
+      22.8293
+     ],
+     "n_over_zmax": 0,
+     "crank_margin": [
+      0.9674,
+      1.1096
+     ],
+     "stops": [
+      "front cap"
+     ],
+     "tilt": [
+      -55.3301,
+      -54.901
+     ]
+    },
+    "A_min_rear_cap_shift_for_top_le_zmax_11x11": 0.0705,
+    "A_crank_min_11x11_at_min_shift": 0.9792,
+    "A_crank_min_11x11_front_cap_only_(shift_0.30)": 0.9674,
+    "A_max_rear_cap_shift_for_crank_ge_1.0_11x11": 0.0397,
+    "B_flat_rear_stop": {
+     "stowed_top": [
+      22.768,
+      23.0669
+     ],
+     "n_over_zmax": 1,
+     "crank_margin": [
+      1.0397,
+      1.1096
+     ],
+     "stops": [
+      "front cap",
+      "rear cap"
+     ],
+     "tilt": [
+      -55.2984,
+      -54.3711
+     ]
+    },
+    "C_sliders_4.15_play_0.025": {
+     "stowed_top": [
+      22.794,
+      23.021
+     ],
+     "n_over_zmax": 1,
+     "crank_margin": [
+      1.0397,
+      1.0751
+     ],
+     "stops": [
+      "front cap",
+      "rear cap"
+     ],
+     "tilt": [
+      -55.1164,
+      -54.4428
+     ]
+    },
+    "D_trim_rear_top_corner_margin_0.0": {
+     "removed_area_mm2": 0.1721,
+     "depth_mm": 0.2278,
+     "cut_bounds_C": [
+      -4.2528,
+      22.9072,
+      -3.578,
+      23.8188
+     ],
+     "to_string_surface_at_seat_mm": 0.9983,
+     "to_upper_lip_vertex_mm": 0.4638,
+     "stowed_top_max": 23.0,
+     "crank_margin": [
+      1.0397,
+      1.1096
+     ]
+    },
+    "D_trim_rear_top_corner_margin_0.1": {
+     "removed_area_mm2": 0.2971,
+     "depth_mm": 0.3278,
+     "cut_bounds_C": [
+      -4.2528,
+      22.7785,
+      -3.4119,
+      23.8765
+     ],
+     "to_string_surface_at_seat_mm": 0.8717,
+     "to_upper_lip_vertex_mm": 0.3345,
+     "stowed_top_max": 22.9,
+     "crank_margin": [
+      1.0397,
+      1.1096
      ]
     }
+   },
+   "midarm_zone_caps_as_stops": {
+    "cad_arc_max": 2.103,
+    "sim_arc_max": 2.2681
    },
    "travel_limit": {
     "rear_pin_x": -18.1797,
@@ -1771,97 +2293,438 @@
      }
     }
    },
-   "slot_play_asbuilt_plate": {
+   "slot_play_caps_as_stops_cad_arc": {
+    "caps": {
+     "rear": [
+      [
+       -17.7297,
+       6.0
+      ],
+      2.1
+     ],
+     "front": [
+      [
+       0.9062,
+       -5.5136
+      ],
+      2.133
+     ],
+     "closer": [
+      [
+       -6.3507,
+       6.6837
+      ],
+      2.1433
+     ],
+     "slider_end_r": 2.05,
+     "slider_half_flat": 1.5
+    },
+    "nominal_no_play": {
+     "stop": "rear cap",
+     "phi_deg": 103.9711,
+     "rear_pin_x": -19.1797,
+     "stowed_top": 22.8074,
+     "tilt": -55.0857,
+     "crank_margin": 1.0897,
+     "midarm_zone_top_z": 2.1031
+    },
     "cases": [
      {
       "rear_dz": -0.05,
       "front_dr": -0.05,
+      "stop": "front cap",
+      "phi_deg": 104.1033,
+      "phi_rear_cap_deg": 104.3915,
+      "phi_front_cap_deg": 104.1033,
+      "rear_pin_x": -19.2496,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": -0.027,
+      "closer_cap_clear_bound": 0.4807,
+      "check_min": 3.5576,
+      "non_seat_at_catch": 0.9183,
+      "stowed_top": 22.7773,
+      "crank_margin": 1.1596,
+      "stowed_tilt": -55.0182,
+      "midarm_zone_top_z": 1.8416
+     },
+     {
+      "rear_dz": -0.05,
+      "front_dr": 0.0,
+      "stop": "rear cap",
+      "phi_deg": 103.607,
+      "phi_rear_cap_deg": 103.607,
+      "phi_front_cap_deg": 104.1003,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0274,
+      "closer_cap_clear_bound": 0.5407,
+      "check_min": 3.696,
+      "non_seat_at_catch": 0.9226,
+      "stowed_top": 22.8846,
+      "crank_margin": 1.1397,
+      "stowed_tilt": -54.6529,
+      "midarm_zone_top_z": 1.907
+     },
+     {
+      "rear_dz": -0.05,
+      "front_dr": 0.05,
+      "stop": "rear cap",
+      "phi_deg": 102.837,
+      "phi_rear_cap_deg": 102.837,
+      "phi_front_cap_deg": 103.8737,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0819,
+      "closer_cap_clear_bound": 0.657,
+      "check_min": 3.832,
+      "non_seat_at_catch": 0.9271,
+      "stowed_top": 23.0558,
+      "crank_margin": 1.1397,
+      "stowed_tilt": -54.065,
+      "midarm_zone_top_z": 1.907
+     },
+     {
+      "rear_dz": 0.0,
+      "front_dr": -0.05,
+      "stop": "front cap",
+      "phi_deg": 104.1033,
+      "phi_rear_cap_deg": 104.7509,
+      "phi_front_cap_deg": 104.1033,
+      "rear_pin_x": -19.2249,
+      "rear_stop_x": -19.1797,
+      "rear_past_rear_stop_if_free": -0.0524,
+      "closer_cap_clear_bound": 0.4814,
+      "check_min": 3.4536,
+      "non_seat_at_catch": 0.8647,
+      "stowed_top": 22.786,
+      "crank_margin": 1.1349,
+      "stowed_tilt": -55.1582,
+      "midarm_zone_top_z": 1.9521
+     },
+     {
+      "rear_dz": 0.0,
+      "front_dr": 0.0,
+      "stop": "rear cap",
+      "phi_deg": 103.9711,
+      "phi_rear_cap_deg": 103.9711,
+      "phi_front_cap_deg": 104.1003,
+      "rear_pin_x": -19.1797,
+      "rear_stop_x": -19.1797,
+      "rear_past_rear_stop_if_free": 0.002,
+      "closer_cap_clear_bound": 0.4714,
+      "check_min": 3.5938,
+      "non_seat_at_catch": 0.8688,
+      "stowed_top": 22.8074,
+      "crank_margin": 1.0897,
+      "stowed_tilt": -55.0857,
+      "midarm_zone_top_z": 2.1031
+     },
+     {
+      "rear_dz": 0.0,
+      "front_dr": 0.05,
+      "stop": "rear cap",
+      "phi_deg": 103.2054,
+      "phi_rear_cap_deg": 103.2054,
+      "phi_front_cap_deg": 103.8737,
+      "rear_pin_x": -19.1797,
+      "rear_stop_x": -19.1797,
+      "rear_past_rear_stop_if_free": 0.0565,
+      "closer_cap_clear_bound": 0.5877,
+      "check_min": 3.7316,
+      "non_seat_at_catch": 0.873,
+      "stowed_top": 22.979,
+      "crank_margin": 1.0897,
+      "stowed_tilt": -54.501,
+      "midarm_zone_top_z": 2.1031
+     },
+     {
+      "rear_dz": 0.05,
+      "front_dr": -0.05,
+      "stop": "rear cap",
+      "phi_deg": 103.6861,
+      "phi_rear_cap_deg": 103.6861,
+      "phi_front_cap_deg": 104.1033,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0223,
+      "closer_cap_clear_bound": 0.5644,
+      "check_min": 3.3485,
+      "non_seat_at_catch": 0.8115,
+      "stowed_top": 22.8936,
+      "crank_margin": 1.1397,
+      "stowed_tilt": -54.9628,
+      "midarm_zone_top_z": 1.9655
+     },
+     {
+      "rear_dz": 0.05,
+      "front_dr": 0.0,
+      "stop": "rear cap",
+      "phi_deg": 102.9284,
+      "phi_rear_cap_deg": 102.9284,
+      "phi_front_cap_deg": 104.1003,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0768,
+      "closer_cap_clear_bound": 0.6791,
+      "check_min": 3.4906,
+      "non_seat_at_catch": 0.8153,
+      "stowed_top": 23.0627,
+      "crank_margin": 1.1397,
+      "stowed_tilt": -54.3855,
+      "midarm_zone_top_z": 1.9655
+     },
+     {
+      "rear_dz": 0.05,
+      "front_dr": 0.05,
+      "stop": "rear cap",
+      "phi_deg": 102.1838,
+      "phi_rear_cap_deg": 102.1838,
+      "phi_front_cap_deg": 103.8737,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.1314,
+      "closer_cap_clear_bound": 0.7937,
+      "check_min": 3.6302,
+      "non_seat_at_catch": 0.8192,
+      "stowed_top": 23.2278,
+      "crank_margin": 1.1397,
+      "stowed_tilt": -53.8161,
+      "midarm_zone_top_z": 1.9655
+     }
+    ],
+    "range": {
+     "check_min": [
+      3.3485,
+      3.832
+     ],
+     "non_seat_at_catch": [
+      0.8115,
+      0.9271
+     ],
+     "stowed_top": [
+      22.7773,
+      23.2278
+     ],
+     "crank_margin": [
+      1.0897,
+      1.1596
+     ],
+     "stowed_tilt": [
+      -55.1582,
+      -53.8161
+     ],
+     "midarm_zone_top_z": [
+      1.8416,
+      2.1031
+     ],
+     "rear_past_rear_stop_if_free": [
+      -0.0524,
+      0.1314
+     ],
+     "closer_cap_clear_bound": [
+      0.4714,
+      0.7937
+     ],
+     "n_stowed_top_over_zmax": 3
+    }
+   },
+   "slot_play_caps_as_stops_sim_arc": {
+    "caps": {
+     "rear": [
+      [
+       -17.7297,
+       6.0
+      ],
+      2.1
+     ],
+     "front": [
+      [
+       0.8686148854843728,
+       -5.5136
+      ],
+      2.133
+     ],
+     "closer": [
+      [
+       -6.3507,
+       6.6837
+      ],
+      2.1433
+     ],
+     "slider_end_r": 2.05,
+     "slider_half_flat": 1.5
+    },
+    "nominal_no_play": {
+     "stop": "front cap",
+     "phi_deg": 104.1003,
+     "rear_pin_x": -19.2082,
+     "stowed_top": 22.7767,
+     "tilt": -55.1899,
+     "crank_margin": 1.1182,
+     "midarm_zone_top_z": 2.1409
+    },
+    "cases": [
+     {
+      "rear_dz": -0.05,
+      "front_dr": -0.05,
+      "stop": "front cap",
+      "phi_deg": 104.1033,
+      "phi_rear_cap_deg": 104.9379,
+      "phi_front_cap_deg": 104.1033,
+      "rear_pin_x": -19.2872,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": -0.0646,
+      "closer_cap_clear_bound": 0.5024,
       "check_min": 3.5278,
       "non_seat_at_catch": 0.9136,
-      "stowed_top": 22.8017,
-      "crank_margin": 1.2043,
-      "stowed_tilt": -54.9353,
-      "midarm_zone_top_z": 1.8227
+      "stowed_top": 22.7773,
+      "crank_margin": 1.1972,
+      "stowed_tilt": -55.0182,
+      "midarm_zone_top_z": 1.8456
      },
      {
       "rear_dz": -0.05,
       "front_dr": 0.0,
+      "stop": "front cap",
+      "phi_deg": 104.1003,
+      "phi_rear_cap_deg": 104.1463,
+      "phi_front_cap_deg": 104.1003,
+      "rear_pin_x": -19.2329,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": -0.0102,
+      "closer_cap_clear_bound": 0.4652,
       "check_min": 3.6656,
       "non_seat_at_catch": 0.9181,
-      "stowed_top": 22.7918,
-      "crank_margin": 1.1499,
-      "stowed_tilt": -54.9692,
-      "midarm_zone_top_z": 1.9994
+      "stowed_top": 22.768,
+      "crank_margin": 1.1429,
+      "stowed_tilt": -55.0499,
+      "midarm_zone_top_z": 2.0224
      },
      {
       "rear_dz": -0.05,
       "front_dr": 0.05,
+      "stop": "rear cap",
+      "phi_deg": 103.3695,
+      "phi_rear_cap_deg": 103.3695,
+      "phi_front_cap_deg": 103.8737,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0443,
+      "closer_cap_clear_bound": 0.5719,
       "check_min": 3.8012,
       "non_seat_at_catch": 0.9229,
-      "stowed_top": 22.7818,
-      "crank_margin": 1.0954,
-      "stowed_tilt": -55.003,
-      "midarm_zone_top_z": 2.2186
+      "stowed_top": 22.931,
+      "crank_margin": 1.1397,
+      "stowed_tilt": -54.4941,
+      "midarm_zone_top_z": 2.0329
      },
      {
       "rear_dz": 0.0,
       "front_dr": -0.05,
+      "stop": "front cap",
+      "phi_deg": 104.1033,
+      "phi_rear_cap_deg": 105.2921,
+      "phi_front_cap_deg": 104.1033,
+      "rear_pin_x": -19.2625,
+      "rear_stop_x": -19.1797,
+      "rear_past_rear_stop_if_free": -0.09,
+      "closer_cap_clear_bound": 0.5023,
       "check_min": 3.4244,
       "non_seat_at_catch": 0.8597,
-      "stowed_top": 22.8105,
-      "crank_margin": 1.1797,
-      "stowed_tilt": -55.0752,
-      "midarm_zone_top_z": 1.9312
+      "stowed_top": 22.786,
+      "crank_margin": 1.1725,
+      "stowed_tilt": -55.1582,
+      "midarm_zone_top_z": 1.9547
      },
      {
       "rear_dz": 0.0,
       "front_dr": 0.0,
+      "stop": "front cap",
+      "phi_deg": 104.1003,
+      "phi_rear_cap_deg": 104.5053,
+      "phi_front_cap_deg": 104.1003,
+      "rear_pin_x": -19.2082,
+      "rear_stop_x": -19.1797,
+      "rear_past_rear_stop_if_free": -0.0355,
+      "closer_cap_clear_bound": 0.4661,
       "check_min": 3.5641,
       "non_seat_at_catch": 0.8639,
-      "stowed_top": 22.8005,
-      "crank_margin": 1.1252,
-      "stowed_tilt": -55.1091,
-      "midarm_zone_top_z": 2.11
+      "stowed_top": 22.7767,
+      "crank_margin": 1.1182,
+      "stowed_tilt": -55.1899,
+      "midarm_zone_top_z": 2.1409
      },
      {
       "rear_dz": 0.0,
       "front_dr": 0.05,
+      "stop": "rear cap",
+      "phi_deg": 103.733,
+      "phi_rear_cap_deg": 103.733,
+      "phi_front_cap_deg": 103.8737,
+      "rear_pin_x": -19.1797,
+      "rear_stop_x": -19.1797,
+      "rear_past_rear_stop_if_free": 0.019,
+      "closer_cap_clear_bound": 0.5028,
       "check_min": 3.7014,
       "non_seat_at_catch": 0.8684,
-      "stowed_top": 22.7905,
-      "crank_margin": 1.0707,
-      "stowed_tilt": -55.1429,
-      "midarm_zone_top_z": 2.3512
+      "stowed_top": 22.8541,
+      "crank_margin": 1.0897,
+      "stowed_tilt": -54.9271,
+      "midarm_zone_top_z": 2.2666
      },
      {
       "rear_dz": 0.05,
       "front_dr": -0.05,
+      "stop": "front cap",
+      "phi_deg": 104.1033,
+      "phi_rear_cap_deg": 104.2156,
+      "phi_front_cap_deg": 104.1033,
+      "rear_pin_x": -19.2377,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": -0.0153,
+      "closer_cap_clear_bound": 0.503,
       "check_min": 3.3201,
       "non_seat_at_catch": 0.8061,
-      "stowed_top": 22.8192,
-      "crank_margin": 1.155,
-      "stowed_tilt": -55.2152,
-      "midarm_zone_top_z": 2.0412
+      "stowed_top": 22.7946,
+      "crank_margin": 1.1477,
+      "stowed_tilt": -55.2984,
+      "midarm_zone_top_z": 2.0652
      },
      {
       "rear_dz": 0.05,
       "front_dr": 0.0,
+      "stop": "rear cap",
+      "phi_deg": 103.4514,
+      "phi_rear_cap_deg": 103.4514,
+      "phi_front_cap_deg": 104.1003,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0392,
+      "closer_cap_clear_bound": 0.5953,
       "check_min": 3.4615,
       "non_seat_at_catch": 0.8101,
-      "stowed_top": 22.8091,
-      "crank_margin": 1.1005,
-      "stowed_tilt": -55.2492,
-      "midarm_zone_top_z": 2.2417
+      "stowed_top": 22.9395,
+      "crank_margin": 1.1397,
+      "stowed_tilt": -54.8068,
+      "midarm_zone_top_z": 2.0914
      },
      {
       "rear_dz": 0.05,
       "front_dr": 0.05,
+      "stop": "rear cap",
+      "phi_deg": 102.7007,
+      "phi_rear_cap_deg": 102.7007,
+      "phi_front_cap_deg": 103.8737,
+      "rear_pin_x": -19.2297,
+      "rear_stop_x": -19.2297,
+      "rear_past_rear_stop_if_free": 0.0938,
+      "closer_cap_clear_bound": 0.7097,
       "check_min": 3.6006,
       "non_seat_at_catch": 0.8143,
-      "stowed_top": 22.7991,
-      "crank_margin": 1.0459,
-      "stowed_tilt": -55.2831,
-      "midarm_zone_top_z": 2.4858
+      "stowed_top": 23.1071,
+      "crank_margin": 1.1397,
+      "stowed_tilt": -54.2329,
+      "midarm_zone_top_z": 2.0914
      }
     ],
     "range": {
@@ -1874,22 +2737,203 @@
       0.9229
      ],
      "stowed_top": [
-      22.7818,
-      22.8192
+      22.768,
+      23.1071
      ],
      "crank_margin": [
-      1.0459,
-      1.2043
+      1.0897,
+      1.1972
      ],
      "stowed_tilt": [
-      -55.2831,
-      -54.9353
+      -55.2984,
+      -54.2329
      ],
      "midarm_zone_top_z": [
-      1.8227,
-      2.4858
+      1.8456,
+      2.2666
+     ],
+     "rear_past_rear_stop_if_free": [
+      -0.09,
+      0.0938
+     ],
+     "closer_cap_clear_bound": [
+      0.4652,
+      0.7097
+     ],
+     "n_stowed_top_over_zmax": 1
+    }
+   },
+   "play_grid_11x11_cad_arc": {
+    "n": 121,
+    "top_min": [
+     22.7696,
+     -0.04,
+     -0.01
+    ],
+    "top_max": [
+     23.2278,
+     0.05,
+     0.05
+    ],
+    "n_over_zmax": 17,
+    "crank_min": 1.0897
+   },
+   "stowed_height_alternatives_cad_arc": {
+    "as_built": {
+     "stowed_top": [
+      22.7773,
+      23.2278
+     ],
+     "n_over_zmax": 3,
+     "crank_margin": [
+      1.0897,
+      1.1596
+     ],
+     "stops": [
+      "front cap",
+      "rear cap"
+     ],
+     "tilt": [
+      -55.1582,
+      -53.8161
+     ]
+    },
+    "A_rear_cap_forward_0.05": {
+     "stowed_top": [
+      22.768,
+      23.0669
+     ],
+     "n_over_zmax": 1,
+     "crank_margin": [
+      1.0421,
+      1.1596
+     ],
+     "stops": [
+      "front cap",
+      "rear cap"
+     ],
+     "tilt": [
+      -55.2984,
+      -54.3711
+     ]
+    },
+    "A_rear_cap_forward_0.10": {
+     "stowed_top": [
+      22.768,
+      22.9032
+     ],
+     "n_over_zmax": 0,
+     "crank_margin": [
+      1.0397,
+      1.1596
+     ],
+     "stops": [
+      "front cap",
+      "rear cap"
+     ],
+     "tilt": [
+      -55.3301,
+      -54.901
+     ]
+    },
+    "A_rear_cap_forward_0.15": {
+     "stowed_top": [
+      22.768,
+      22.8293
+     ],
+     "n_over_zmax": 0,
+     "crank_margin": [
+      1.0174,
+      1.1596
+     ],
+     "stops": [
+      "front cap"
+     ],
+     "tilt": [
+      -55.3301,
+      -54.901
+     ]
+    },
+    "A_min_rear_cap_shift_for_top_le_zmax_11x11": 0.0705,
+    "A_crank_min_11x11_at_min_shift": 1.0292,
+    "A_crank_min_11x11_front_cap_only_(shift_0.30)": 1.0174,
+    "A_max_rear_cap_shift_for_crank_ge_1.0_11x11": "none: the front cap stops the carriage first; crank stays >= the front-cap-only value",
+    "B_flat_rear_stop": {
+     "stowed_top": [
+      22.768,
+      23.0669
+     ],
+     "n_over_zmax": 1,
+     "crank_margin": [
+      1.0897,
+      1.1596
+     ],
+     "stops": [
+      "front cap",
+      "rear cap"
+     ],
+     "tilt": [
+      -55.2984,
+      -54.3711
+     ]
+    },
+    "C_sliders_4.15_play_0.025": {
+     "stowed_top": [
+      22.794,
+      23.021
+     ],
+     "n_over_zmax": 1,
+     "crank_margin": [
+      1.0897,
+      1.1251
+     ],
+     "stops": [
+      "front cap",
+      "rear cap"
+     ],
+     "tilt": [
+      -55.1164,
+      -54.4428
+     ]
+    },
+    "D_trim_rear_top_corner_margin_0.0": {
+     "removed_area_mm2": 0.1721,
+     "depth_mm": 0.2278,
+     "cut_bounds_C": [
+      -4.2528,
+      22.9072,
+      -3.578,
+      23.8188
+     ],
+     "to_string_surface_at_seat_mm": 0.9983,
+     "to_upper_lip_vertex_mm": 0.4638,
+     "stowed_top_max": 23.0,
+     "crank_margin": [
+      1.0897,
+      1.1596
+     ]
+    },
+    "D_trim_rear_top_corner_margin_0.1": {
+     "removed_area_mm2": 0.2971,
+     "depth_mm": 0.3278,
+     "cut_bounds_C": [
+      -4.2528,
+      22.7785,
+      -3.4119,
+      23.8765
+     ],
+     "to_string_surface_at_seat_mm": 0.8717,
+     "to_upper_lip_vertex_mm": 0.3345,
+     "stowed_top_max": 22.9,
+     "crank_margin": [
+      1.0897,
+      1.1596
      ]
     }
+   },
+   "midarm_zone_caps_as_stops": {
+    "cad_arc_max": 2.1031,
+    "sim_arc_max": 2.2666
    },
    "travel_limit": {
     "rear_pin_x": -18.1797,
@@ -2031,6 +3075,365 @@
     "min_radius_mm": 13.0293,
     "at_phi_deg": 103.9896,
     "n": 20001
+   }
+  }
+ },
+ "report_only_geometric_min": {
+  "asbuilt_2026_11_30": {
+   "stow_return_clearance": 3.62,
+   "window_first_sample": 58,
+   "sim_min_sample": 58,
+   "min_is_first_sample_past_window": true,
+   "step_free_windowed_min": 3.567,
+   "at_progress": 0.1592,
+   "window_edge_progress": 0.1592,
+   "step_free_min_on_window_edge": true,
+   "geometric_min_sim_plate_preload_z": {
+    "value_mm": 0.8819,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_sim_plate_load_z": {
+    "value_mm": 0.7714,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate_preload_z": {
+    "value_mm": 0.8639,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5152,
+     17.1533
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate_load_z": {
+    "value_mm": 0.7537,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5152,
+     17.1533
+    ],
+    "feature": "hook lower tip"
+   }
+  },
+  "asbuilt_2026_12_01": {
+   "stow_return_clearance": 3.62,
+   "window_first_sample": 58,
+   "sim_min_sample": 58,
+   "min_is_first_sample_past_window": true,
+   "step_free_windowed_min": 3.567,
+   "at_progress": 0.1592,
+   "window_edge_progress": 0.1592,
+   "step_free_min_on_window_edge": true,
+   "geometric_min_sim_plate_preload_z": {
+    "value_mm": 0.8819,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_sim_plate_load_z": {
+    "value_mm": 0.7714,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate_preload_z": {
+    "value_mm": 0.8639,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5152,
+     17.1533
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate_load_z": {
+    "value_mm": 0.7537,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5152,
+     17.1533
+    ],
+    "feature": "hook lower tip"
+   }
+  },
+  "asbuilt_2026_12_01_gabriel_limits": {
+   "stow_return_clearance": 3.62,
+   "window_first_sample": 58,
+   "sim_min_sample": 58,
+   "min_is_first_sample_past_window": true,
+   "step_free_windowed_min": 3.567,
+   "at_progress": 0.1592,
+   "window_edge_progress": 0.1592,
+   "step_free_min_on_window_edge": true,
+   "geometric_min_sim_plate_preload_z": {
+    "value_mm": 0.8819,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_sim_plate_load_z": {
+    "value_mm": 0.7714,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate_preload_z": {
+    "value_mm": 0.8639,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5152,
+     17.1533
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate_load_z": {
+    "value_mm": 0.7537,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5152,
+     17.1533
+    ],
+    "feature": "hook lower tip"
+   }
+  },
+  "cad_baseline": {
+   "stow_return_clearance": 1.77,
+   "window_first_sample": 52,
+   "sim_min_sample": 52,
+   "min_is_first_sample_past_window": true,
+   "step_free_windowed_min": 1.7375,
+   "at_progress": 0.1418,
+   "window_edge_progress": 0.1418,
+   "step_free_min_on_window_edge": true,
+   "geometric_min_sim_plate_preload_z": {
+    "value_mm": 0.8819,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -33.488,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_sim_plate_load_z": {
+    "value_mm": 0.7714,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -33.488,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate": "not applicable: this preset's carriage (front pin C x 5.32) is not the as-built plate's"
+  },
+  "frozen_2026_11_29": {
+   "stow_return_clearance": 3.62,
+   "window_first_sample": 58,
+   "sim_min_sample": 58,
+   "min_is_first_sample_past_window": true,
+   "step_free_windowed_min": 3.567,
+   "at_progress": 0.1592,
+   "window_edge_progress": 0.1592,
+   "step_free_min_on_window_edge": true,
+   "geometric_min_sim_plate_preload_z": {
+    "value_mm": 0.8819,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_sim_plate_load_z": {
+    "value_mm": 0.7714,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate_preload_z": {
+    "value_mm": 0.8639,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5152,
+     17.1533
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate_load_z": {
+    "value_mm": 0.7537,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5152,
+     17.1533
+    ],
+    "feature": "hook lower tip"
+   }
+  },
+  "frozen_cad_nut_z16": {
+   "stow_return_clearance": 3.62,
+   "window_first_sample": 58,
+   "sim_min_sample": 58,
+   "min_is_first_sample_past_window": true,
+   "step_free_windowed_min": 3.567,
+   "at_progress": 0.1592,
+   "window_edge_progress": 0.1592,
+   "step_free_min_on_window_edge": true,
+   "geometric_min_sim_plate_preload_z": {
+    "value_mm": 0.8819,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_sim_plate_load_z": {
+    "value_mm": 0.7714,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate_preload_z": {
+    "value_mm": 0.8639,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5152,
+     17.1533
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate_load_z": {
+    "value_mm": 0.7537,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5152,
+     17.1533
+    ],
+    "feature": "hook lower tip"
+   }
+  },
+  "trigger_v3_candidate": {
+   "stow_return_clearance": 3.62,
+   "window_first_sample": 58,
+   "sim_min_sample": 58,
+   "min_is_first_sample_past_window": true,
+   "step_free_windowed_min": 3.567,
+   "at_progress": 0.1592,
+   "window_edge_progress": 0.1592,
+   "step_free_min_on_window_edge": true,
+   "geometric_min_sim_plate_preload_z": {
+    "value_mm": 0.8819,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_sim_plate_load_z": {
+    "value_mm": 0.7714,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5669,
+     17.1295
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate_preload_z": {
+    "value_mm": 0.8639,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5152,
+     17.1533
+    ],
+    "feature": "hook lower tip"
+   },
+   "geometric_min_asbuilt_plate_load_z": {
+    "value_mm": 0.7537,
+    "progress": 0.0,
+    "tilt_deg": 0.0,
+    "rear_pin_x_B": -35.2473,
+    "plate_point_C": [
+     -2.5152,
+     17.1533
+    ],
+    "feature": "hook lower tip"
    }
   }
  }
