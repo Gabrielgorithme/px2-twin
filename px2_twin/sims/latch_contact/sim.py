@@ -1538,7 +1538,8 @@ class _LatchSim:
         sg_open = self._sear_open_sign()
         tg = 1.0 if float(self.cfg["parts"]["trigger"]["spring"]) <= 0.0 else -1.0   # pull direction of trigger.deg
         if self._ns_mode == "exact":
-            e = self.ns_exact.eval(sear, nut)              # true point; normal chain (nut) -> dowel = force ON the sear
+            e = self.ns_exact.eval(sear, nut)              # true point; (ux, uy) = chain (nut) -> dowel = force on the sear,
+            # negated: c_ns carries the force ON THE NUT, as _contact_force_dir(nut, sear, ...) does
             c_ns = ((e["x"], e["y"]), (-e["ux"], -e["uy"]))
         else:
             c_ns = self._contact_force_dir(nut, sear, (nut, self.PULL_PROBE_DEG))
