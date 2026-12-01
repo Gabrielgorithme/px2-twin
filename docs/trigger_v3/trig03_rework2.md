@@ -7,7 +7,9 @@
 
 What changes is what the lane chose inside that decision: where the shoulder sits (the rebate length), how far the insert runs inboard, the corner sizes, the seat and the method per feature.
 
-Loads are `simulated` (2D latch twin, TRIG-01 solver, true runs at 517 and 600 N). Every stress is an `assumed` hand calc. Nothing is validated. Chosen parameters: `trig03_optA4_params.json`. Generated spec: `trigger_v31_nut_optA4_spec.json`.
+Loads are `simulated` (2D latch twin, TRIG-01 solver, true runs at 517 and 600 N). Every stress is an `assumed` hand calc. Nothing is validated.
+
+The checks use N_ns max 823.8 / 956.0 N (517 / 600 N, μ 0.30) from runs before main (TRIG-11) was merged. The merged code gives 817.9 / 949.2 N, so the stresses here are 0.7 % conservative. Chosen parameters: `trig03_optA4_params.json`. Generated spec: `trigger_v31_nut_optA4_spec.json`.
 
 Commands (run from the clone root):
 
@@ -52,7 +54,8 @@ A first version clipped the step to the pre-pocket body instead. That body also 
   - `test_F1_the_check_sees_the_tab_when_the_clip_is_off`: with `clip_to_periphery: false` the tab returns, 0.049 mm² and +0.12 in radius.
 
 **Dowel path, whole cycle, released vs A4** (`trig03_dowel_path.py`, μ 0.05 / 0.15 / 0.30):
-- The frame counts are equal (333 / 336 / 341). Capture, release, break (3.376 / 3.757 / 4.307°), pull (18.36 / 27.51 / 37.28 N) and max interference 0 are identical. Min push is 26.1526° against 26.1525°.
+- The frame counts are equal (333 / 336 / 341). Capture, release, break (3.378 / 3.759 / 4.311°), pull (18.15 / 27.14 / 36.67 N) and max interference 0 are identical. Min push is 26.1526° against 26.1525°.
+- These are on the code merged with main, including TRIG-11's exact nut-sear contact. Before the merge they were 3.376 / 3.757 / 4.307° and 18.36 / 27.51 / 37.28 N, with the same differences.
 - Largest differences:
   - pull-away and trigger pull: ≤ 0.001° (output rounding);
   - fire: ≤ 0.012° sear;

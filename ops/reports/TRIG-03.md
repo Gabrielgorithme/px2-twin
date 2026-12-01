@@ -34,7 +34,7 @@ Both drag directions are backed by 7075:
 | R11 nut bore wall | 1.559 | ≥ 1.5 |
 | R5 behind the heel | ≥ 2.90 | ≥ 1.0 |
 | 7075 outside the released outline (outside the insert) | 1e-5 mm² (A2 before the fix: 0.049, out to r 8.176) | 0 |
-| latch, μ 0.05 / 0.15 / 0.30 | captured, released, break 3.376 / 3.757 / 4.307°, pull 18.36 / 27.51 / 37.28 N, min push 26.15°, interference 0: identical to released | |
+| latch, μ 0.05 / 0.15 / 0.30 (merged main, TRIG-11 exact nut-sear contact) | captured, released, break 3.378 / 3.759 / 4.311°, pull 18.15 / 27.14 / 36.67 N, min push 26.15°, interference 0: identical to released (before the merge: 3.376 / 3.757 / 4.307°, 18.36 / 27.51 / 37.28 N) | |
 
 Audit TRIG-03.2, all six findings answered (details and numbers: `trig03_rework2.md`):
 - **F1, tab beyond R8 (fixed).** The step is clipped to the same R_p sector polygon the nut body is built from, so it stops at R8 for every variant and face tolerance. Two tests cover it, one of which shows the tab returns when the clip is off. Dowel path released vs A4, every frame of every phase: approach ≤ 0.034° sear, fire ≤ 0.012°, pull-away and trigger pull ≤ 0.001°. The tab had shifted the sear 1.43–1.54°. The approach and fire maxima sit at the inboard end of the insert and land relief (dowel at r 4.96–4.99 from the nut pivot, s −2.0 to −5.6), as on A2, not at the step or the catch edge.
@@ -48,6 +48,14 @@ Audit TRIG-03.2, all six findings answered (details and numbers: `trig03_rework2
   - If more margin on R9c is wanted, the routes are a wall-share model (to be checked) or a larger nut, which is Gabriel's call.
 - **F5 (fixed).** The contours draw the insert seated; the text gives only the fit band.
 - **F6 (fixed).** All writers use LF. Specs, tables, both reports and the option A note are LF.
+
+Merged `origin/main` (61 commits, clean), which includes TRIG-11.
+- TRIG-11 adds an exact nut-sear contact chain to `contact_features`. Its catch-face line starts at the insert's inboard end (`ns_blade_len_in_mm`).
+- Three tests of this branch compared `contact_features` in full: `test_trig03_optA.py::test_other_parts_and_contacts_unchanged[A, A2]` and `test_trig03_rework2.py::test_A4_contacts_and_other_parts_unchanged`.
+  - They now compare every contact feature except that one point (s −1.5 → −3.3 for A4, against a contact path at s ≥ −0.015).
+  - They also assert the point sits exactly at the insert's inboard end plus the edge break.
+  - Nothing else in them changed; no test from main was touched.
+- The dowel path was rerun on the merged code: identical to released, as above.
 
 Noticed and fixed within the task:
 - The insert's peak unnotched bending is now computed with its sign over the whole contact path; before, there was a single end-of-slide figure. It shows where A2 failed.
@@ -65,7 +73,10 @@ Noticed and fixed within the task:
 
 ## Assumptions
 
-- **Loads (`simulated`).** N_ns max 823.8 N (517 N) and 956.0 N (600 N), μ 0.30, from true runs. The A4 runs reproduce the A2 and released numbers frame by frame (≤ 0.001°, ≤ 0.1 N, output rounding).
+- **Loads (`simulated`).**
+  - The checks use N_ns max 823.8 N (517 N) and 956.0 N (600 N), μ 0.30, from true runs before main was merged. The A4 runs reproduce the A2 and released numbers frame by frame (≤ 0.001°, ≤ 0.1 N, output rounding).
+  - On the merged code (TRIG-11's exact nut-sear contact) the same runs give 817.9 N and 949.2 N, so every stress quoted is 0.7 % conservative. Bond alone at w 6.4 would be 9.64 MPa.
+  - Command: `python docs/trigger_v3/r9c_runs.py audit_out/r9c_optA4_merged.json 4 docs/trigger_v3/trig03_optA4_params.json`.
 - **Adhesive (`assumed`).** E_a 2–3 GPa, ν 0.38. Bond line 0.05 ± 0.03 (D12) plus the fit (0.00 / +0.02) under the tip.
 - **Foundation.** Winkler, 7075 compliance ignored; × 3 softer as a sensitivity case.
 - **Hardened stock (`assumed`).** 1095 / O1 class, ~HRC 58, Sut 2000 MPa (hardness conversion).
@@ -111,7 +122,7 @@ A and A2 stay as parameter files with their numbers.
 - **Tolerance Monte Carlo and latch convergence** on the A4 spec: not redone. The face, contacts and the dowel path are those of the released geometry. The beam model's own convergence was done: grid halved twice and load step halved, A4 root 32.12 / 32.22 / 32.13 MPa (`trig03_tip_root_convergence.py`).
 - **R5 under the tip near the catch edge** (< 1.0 beyond s ≈ 0.94): as released, TRIG-09.
 - **CAD.** Not checked; Winder, not a CAD task.
-- **Full suite.** `python -m pytest -q`: see "For the next lane", last line.
+- **Full suite.** `python -m pytest -q` on the merged branch: FULL_SUITE_RESULT.
 
 ## For the next lane
 
