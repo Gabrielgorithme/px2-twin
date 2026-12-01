@@ -72,14 +72,15 @@ def row_of(d: dict, today: dict | None) -> dict:
     reg = regions()
     w = j["width"]
     pk = d["peak_N"]
-    parts = PARTS.get(car, "no carrier drawn (CAD-10)")
+    parts = PARTS.get(car, "no carrier drawn (CAD-10): 2 new brackets from the OutPlateV2 face, 32.5 mm reach")
     if w > 25.0 + 1e-6:
         parts += "; wider stack: " + PARTS_WIDE
     flange_R = post_numbers()["flange_R"]
     edge = edge_distance(reg[car], j["x"], j["y"]) if car in reg else None
     cop = d["cable_on_post"]
-    rm = root_moment(car, (j["x"], j["y"]), dict(Fx=cop["full"]["Fx"], Fy=cop["full"]["Fy"], Ts_N=cop["peak_Ts_N"])) \
-        if car in ("body", "between", "ear") else None
+    rm = root_moment(car if car != "none" else "body", (j["x"], j["y"]),
+                     dict(Fx=cop["full"]["Fx"], Fy=cop["full"]["Fy"], Ts_N=cop["peak_Ts_N"])) \
+        if car in ("body", "between", "ear", "none") else None
     flags = []
     if d.get("flat_at_brace"):
         flags.append(f"flat at brace: wrap {d['pri_leave_brace_deg']:.1f} < {R6_END_CAD11:.3f} deg (not reachable until STR-15)")
@@ -125,6 +126,8 @@ def bound_by(r: dict) -> str:
     if r["catch_margin"] < 0.5:
         b.append("catch")
     cap = CAP_P1 if r["family"].startswith("P1") else CAP_P2
+    if r["family"] in ("P1_w30", "P1_w25") and r["width"] > (30.0 if r["family"] == "P1_w30" else 25.0) - 0.05:
+        b.append("limb width at the stock")
     if r["strain_total"] > cap - 0.01:
         b.append(f"strain {cap} %")
     return ", ".join(b) or "interior"
@@ -356,12 +359,16 @@ def markdown(s: dict) -> str:
           "| build | carrier | Ts brace N (dir) | Ts full N (dir) | peak Ts N at draw mm (dir) | root | arm mm | M upper bound N·m |",
           "|---|---|---|---|---|---|---|---|"]
     for r in s["rows"]:
-        if r["carrier"] not in ("body", "between", "ear"):
+        if r["carrier"] not in ("body", "between", "ear", "none"):
             continue
         c, m = r["cable_on_post"], r["root_moment"] or {}
         L.append(f"| {r['name']} | {r['carrier']} | {c['brace']['Ts_N']:.0f} ({c['brace']['dir_deg']:.0f}) | "
                  f"{c['full']['Ts_N']:.0f} ({c['full']['dir_deg']:.0f}) | {c['peak_Ts_N']:.0f} at {c['at_draw_mm']:.1f} "
                  f"({c['dir_deg']:.0f}) | {m.get('root', '')} | {_fmt(m.get('arm_mm'))} | {_fmt(m.get('M_upper_bound_Nm'), 2)} |")
+        if m.get("alt"):
+            a = m["alt"]
+            L.append(f"| {r['name']} (alt. root) | {r['carrier']} | | | | {a['root']} | {_fmt(a['arm_mm'])} | "
+                     f"{_fmt(a['M_upper_bound_Nm'], 2)} |")
     L += ["", "## Table 4: P2 (0.77 %) energy against a brace-tension floor", "",
           "Only brace tension > 0 is a rule of the twin. The floor is not a rule; the table shows how much of each "
           "optimum sits on the slack edge. Best among every solve of this task, 30 mm full width, E 35.", "",

@@ -154,8 +154,12 @@ def root_moment(carrier: str, post, F: dict) -> dict:
     if carrier in ("between", "point_between"):
         arm = x - (-235.64)  # riser front edge (CAD-10 carriers.Between_limbs_+Y.material.riser.x)
         my = abs(arm * F["Fy"])
+        # CAD-10 (report, B(-115, 45)): "a bracket from the OutPlateV2 face", reach |y| - 12.5
+        arm2 = abs(y) - 12.5
         return dict(root="RiserLeft front edge x -235.64", arm_mm=arm, M_bend_inplane_Nm=my / 1000.0,
-                    M_upper_bound_Nm=F["Ts_N"] * arm / 1000.0)
+                    M_upper_bound_Nm=F["Ts_N"] * arm / 1000.0,
+                    alt=dict(root="OutPlateV2 outer face y 12.5 (CAD-10's root for B(-115, 45))", arm_mm=arm2,
+                             M_upper_bound_Nm=F["Ts_N"] * arm2 / 1000.0))
     if carrier == "ear":
         h = post_numbers()["groove_z_slot"] - (12.9 + 18.0) / 2.0
         return dict(root="M6 screw at the ear mid-plane z 15.45 (CAD-10 names no root for a new ear)", arm_mm=h,
