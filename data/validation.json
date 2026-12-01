@@ -2,7 +2,7 @@
  "schema": 1,
  "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its package and the CAD they ran on. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
  "generated_from": {
-  "ref": "0be01a01ba2738384c3b6828ccf78d755846af74",
+  "ref": "13d1642256e06ccee412b7300e908cd3c5ecbdc0",
   "states": "ops/state/*.json (state done)",
   "audits": "ops/audits/<task>.<n>.md (PASS)"
  },
