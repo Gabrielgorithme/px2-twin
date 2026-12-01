@@ -132,7 +132,7 @@
     "0.826 (4.0 deg to pin line, proposed)": -0.59,
     "0.0": -1.049
    },
-   "status": "not fixed in CAD-03. Session 3 hung SolidWorks (pid 12584, 14:46) on a read-only face listing of PlateMidarmV2 before the first edit; the kill was denied to the lane. Per SUP 2026-12-01 14:15 (a) CAD-03 is submitted without the fix and the stow clash goes to CAD-15",
+   "status": "not fixed in CAD-03. Session 3 crashed SolidWorks (SLDEXITAPP 'quit unexpectedly' at 14:46, pid 12584 at 100 % of one core behind the dialog) on a read-only face listing of PlateMidarmV2 before the first edit; the operator restarted it at 15:26. Per SUP 2026-12-01 14:15 (a) CAD-03 is submitted without the fix and the stow clash goes to CAD-15",
    "pre_edit_state_checked": {
     "PlateMidarmV2_volume_mm3": 9166.421,
     "read": "2026-12-01 14:45, session 3, part open alone",
@@ -155,6 +155,22 @@
     "line_angle_B_at_stow_deg": 1.55,
     "method": "linear interpolation of apex_vs_line_angle_B_at_stow between 2.0 and 1.0",
     "note": "not enough with pin play: STOW-01 sec. 8 (simulated) puts the clash top at 1.82..2.49 above the MidPlate edge with +-0.05 pin play; the 4.0 deg design removes 2.79 mm and keeps about 0.30 at that worst case"
+   },
+   "check_before_4deg": {
+    "face": "Boss-Extrude1 plane next to Fillet7, normal (0.11119, 0.9938, 0) in part coordinates",
+    "contains_within_mm": 0.0003,
+    "contains": [
+     "Sketch1 S19 ends (8.217, 35.8857) and (5.7492, 13.8283)",
+     "eye tangent point (-3.6777, -70.4313)"
+    ],
+    "angle_from_sketch_vertical_deg": 6.384,
+    "designed_top_edge_line_deg": 5.66,
+    "gap_mm_at_10_20_30_from_tangent": [
+     0.126,
+     0.253,
+     0.379
+    ],
+    "reading": "derived from reads, not seen in SolidWorks: if this face bounds material against the top-edge face, the 4.0 deg design leaves a 0..0.4 mm wedge; CAD-15 checks the face's source before tilting"
    }
   }
  }

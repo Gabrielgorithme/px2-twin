@@ -11,4 +11,4 @@ These were read from `OneDrive PX2/Components/PlateMidarmV2.SLDPRT`, with the pa
 
 Sketch to part frame (from the Chamfer2 edge): part x = −y_sketch, part y = x_sketch, z = extrusion.
 
-Do not loop over every face of this body. That read hung SolidWorks in this session.
+Do not loop over every face of this body. That read crashed SolidWorks in this session (SLDEXITAPP 'quit unexpectedly', 14:46).
