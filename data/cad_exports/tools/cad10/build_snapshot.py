@@ -49,7 +49,7 @@ def gap(cfg, part):
 cable_lo, cable_hi = round(zg - R_CAB, 2), round(Z_TRACK["Load"] + R_CAB, 2)
 snap = {
   "version": "2026-12-01_anchor_envelope",
-  "revision": "r2 (rework after audit CAD-10.1)",
+  "revision": "r3 (rework after audits CAD-10.1 and CAD-10.2)",
   "task": "CAD-10", "request": "CAD-1796089052 (STR-02)",
   "frame": "B (mm). +x forward, z up, +y LeftCam / Limb-1 side. Load world = B (identity); Preload mapped to B by the pack's manifest frames.Preload.",
   "provenance": {
@@ -57,6 +57,7 @@ snap = {
     "poses_through_the_stroke": "simulated: px2_twin draw_force (frozen_2026_11_29 preset, geometry independent of E and width) run with the STR-02 picks (branch task/STR-02 c76c4d3, docs/strings/map.md section 5). STR-02 is not audited and is in rework: its picks may move.",
     "post_size": "assumed: today's CableKnob (CAD: flange R 7.5, groove floor R 6.0, groove centre z %.2f) + 0.5 mm clearance -> post-centre keep-out R 8.0" % zg,
     "pose_margin": "assumed: %.1f mm grown onto every moving footprint (cam, tip clamp stack, limbs; simulated sweeps and CAD poses) before a point is recommended. Sized on the simulated-vs-CAD pose difference, see pose_margin." % pm["M_POSE"],
+    "post_height_band": "z 18.01..23.0: the knob flange (18.00..22.00) and up to the plate top, static parts and the mechanism sectioned every 0.25 mm from 18.01. Until revision r3 the band started at 18.25 (parts wider between 18.0 and 18.25 were under-read by up to 0.24 mm).",
     "new_hole_rule": "assumed: M6 clearance hole R 3.2 + 3.0 mm wall",
     "polygons": "GeoJSON-like, B (x, y), simplified to 0.25 mm; the areas quoted beside them are those of the unsimplified regions",
     "measured_values": 0,

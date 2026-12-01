@@ -1,6 +1,6 @@
 import json, math, pickle, numpy as np, re
 from load import *
-from analyse import S, ZS, A_L, PHI_L
+from analyse import S, ZS, A_L, PHI_L, Z_LO, DZ
 from shapely.geometry import LineString, Point, Polygon, MultiPolygon, box
 from shapely.ops import unary_union, nearest_points
 from shapely import affinity
@@ -17,17 +17,25 @@ M_POSE = 3.0
 def static_union(z, exclude=KNOB):
     return unary_union([d[z] for n, d in per.items() if z in d and not exclude.search(n)])
 STAT = {float(z): static_union(float(z)) for z in ZS}
-STAT_BAND = unary_union([g for z, g in STAT.items() if z >= 18.2])   # post band z 18.25..23.0 (above the ear top face 18.0)
+Z_BAND_LO = Z_LO - 0.005
+# Post band z 18.01..23.0: the whole height of the knob flange (18.00..22.00) and up to the plate top. Until revision 3 the band
+# started at 18.25, which missed parts that are wider between 18.0 and 18.25 (round pin hardware, chamfered plate edges: up to 0.24 mm).
+STAT_BAND = unary_union([g for z, g in STAT.items() if z >= Z_BAND_LO])
 # ---- moving parts: CAD Load footprints, re-posed along the sim path
+def zlevels(a, b, zlo=-1e9, zhi=1e9):
+    """section levels of a part spanning a..b within zlo..zhi: step CAD10_DZ (so the convergence run halves it too), both ends included, 0.01 inside the end faces."""
+    lo, hi = max(a, zlo) + 0.01, min(b, zhi) - 0.01
+    if hi < lo: return []
+    return sorted(set([float(z) for z in np.arange(lo, hi, DZ)] + [float(hi)]))
 def proj(n, cfg='Load', zlo=-1e9, zhi=1e9):
     tri = world(n, cfg); w = tri.reshape(-1, 3)
-    zs = [z for z in np.arange(max(w[:,2].min(), zlo)+0.01, min(w[:,2].max(), zhi), 0.5)]
+    zs = zlevels(w[:, 2].min(), w[:, 2].max(), zlo, zhi)
     g = unary_union([section(tri, z).buffer(0) for z in zs]) if zs else Polygon()
     return g
 CAM_BAND = unary_union([section(world('A. Cam-1/LeftCam-1'), z).buffer(0) for z in ZS if 19.08 < z < 27.48])  # cam at band z
 CAM_ALL = proj('A. Cam-1/LeftCam-1')
 TIP = unary_union([proj(n) for n in parts('Load') if n.startswith('A. Cam-1/') and 'LeftCam' not in n])  # clamp stack, all z (-15.9..62.5)
-TIP_BAND = unary_union([proj(n, zlo=18.2, zhi=23.0) for n in parts('Load') if n.startswith('A. Cam-1/') and 'LeftCam' not in n])
+TIP_BAND = unary_union([proj(n, zlo=18.0, zhi=23.0) for n in parts('Load') if n.startswith('A. Cam-1/') and 'LeftCam' not in n])
 def pose(g, axle, ang_deg, ref_axle=A_L, ref_ang=0.0):
     g2 = affinity.rotate(g, ang_deg - ref_ang, origin=tuple(ref_axle))
     return affinity.translate(g2, axle[0]-ref_axle[0], axle[1]-ref_axle[1])

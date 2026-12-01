@@ -12,7 +12,7 @@ Output: fulldraw.json. Run after anchors2.py and search165.py."""
 import json, os, re, numpy as np
 from load import *
 from envelope import Z_GROOVE, Z_TRACK_L, R_CAB
-from anchors import cable
+from anchors import cable, check
 from passes import closest
 from shapely.geometry import Point
 from shapely.ops import unary_union
@@ -85,6 +85,30 @@ if __name__ == '__main__':
     # 3. posts
     a2 = json.load(open('anchors2.json')); s165 = json.load(open('search165.json')); ks = json.load(open('knobslot.json'))
     cands = {"today's knob": ks['+Y']['axis_B'], 'slot rear end': ks['+Y']['slot']['screw_axis_locus_B'][1], 'nearest clean to B(-165,-15)': s165['point']}
+    # the same pair moved further rearward: how the gap to the mechanism grows (the search point keeps only the 0.5 mm clearance)
+    import pickle
+    from shapely import affinity
+    _post = pickle.load(open('free.pkl', 'rb'))['post_margin']; _pair = _post.intersection(affinity.scale(_post, 1, -1, origin=(0, 0)))
+    _per = pickle.load(open('static_slices.pkl', 'rb'))
+    REAR_STEPS = (1.0, 2.0, 3.0, 4.0)
+    for dxr in REAR_STEPS:
+        q_ = [s165['point'][0] - dxr, s165['point'][1]]
+        fits = bool(_pair.contains(Point(q_)))        # takes a post on both sides (free.pkl: CAD and today's sweeps, pose margin included)
+        rec = dict(point=q_, takes_a_post_both_sides=fits)
+        if fits:
+            r_ = check('maxenergy_-165_-15', tuple(q_), every=4, use_sim_tangent=False)
+            rec['cable_clean_every_4th_state'] = bool(not r_['static'] and not r_['other_cable']['crosses'] and not r_['bolt']['crosses'] and not r_['other_side_moving']['crosses'] and not r_.get('no_tangent_states'))
+            cands['same, %.1f mm further rearward' % dxr] = q_
+        else:
+            way = {}
+            for sg_ in (1, -1):
+                disc = Point(q_[0], sg_ * q_[1]).buffer(8.0)
+                for n_, d_ in _per.items():
+                    if re.search('CableKnob|M6x16 Countersunk', n_): continue
+                    gg = [g_ for z_, g_ in d_.items() if z_ >= 18.005 and disc.intersects(g_)]
+                    if gg: way['%s on %s' % (n_.split('/')[-1], '+Y' if sg_ > 0 else '-Y')] = round(min(g_.distance(Point(q_[0], sg_ * q_[1])) for g_ in gg) - R_FLANGE, 2)
+            rec['in_the_way_flange_gap_mm'] = way
+        out.setdefault('nearest_clean_pair_moved_rearward', {})['%.1f mm' % dxr] = rec
     for e in a2:
         if e['case'].startswith('maxenergy'): continue
         cands['B(%g, %g) anchor' % tuple(e['anchor'])] = e['anchor']

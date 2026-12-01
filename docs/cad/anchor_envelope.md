@@ -1,6 +1,8 @@
 # Cable-anchor envelope and limb width room (CAD-10, read-only)
 
-2026-12-01, MSI, revision 2 (after audit CAD-10.1; CAD-02's full-draw placement added). Answers request CAD-1796089052 (STR-02). Frame B, mm. Data: `data/cad_snapshots/2026-12-01_anchor_envelope.json`. Tools: `data/cad_exports/tools/cad10/` (README gives the run order). The number tables of §1 to §3 are printed from the snapshot by `doc_tables.py`.
+2026-12-01, MSI, revision 3 (after audits CAD-10.1 and CAD-10.2; CAD-02's full-draw placement added in revision 2, the rear stop in revision 3). Answers request CAD-1796089052 (STR-02). Frame B, mm. Data: `data/cad_snapshots/2026-12-01_anchor_envelope.json`. Tools: `data/cad_exports/tools/cad10/` (README gives the run order). The number tables of §1 to §3 are printed from the snapshot by `doc_tables.py`.
+
+**Changed in revision 3** (audit CAD-10.2): the cocking mechanism is kept out at the **rear stop** too, 2.73 mm behind full draw, where the carriage goes on every cocking stroke. The pair of points offered in place of B(−165, −15) moves from B(−171.5, ±21.0), which collides there, to **B(−174.5, ±21.0)**. The post band now starts at the flange bottom (z 18.01, was 18.25). Nothing else in §1 moves by more than 0.13 mm.
 
 **Provenance.**
 - Geometry is read from the CAD: meshes and Load/Preload poses of the export pack `data/cad_exports/2026-11-30_v1`. Nothing is measured. SolidWorks was not opened.
@@ -8,27 +10,42 @@
 - Post size, clearance, pose margin and hole-wall rule are `assumed` (§3).
 - **CAD-02's snapshot is merged** (`data/cad_snapshots/2026-12-01_asbuilt.json`) and is used:
   - its cam, string and CableKnob values are cited and agree with the pack meshes read here to 0.0012 mm (json `cad02_cited`);
-  - its full-draw placement of the lever, midarm and carriage, and its pin paths, are in the envelope as keep-outs (§2b). That placement is derived from CAD geometry. It is not a SolidWorks solve, and it is one pose: nothing between stow and full draw except the front pin's travel along its slot.
+  - its full-draw placement of the lever, midarm and carriage, and its pin paths, are in the envelope as keep-outs (§2b). That placement is derived from CAD geometry. It is not a SolidWorks solve.
+  - **the rear stop** (rear pin x −183.52, the rear end of its slot) is placed here from that full-draw placement: carriage, pin sliders and closer bushings moved 2.7253 mm rearward on their straight slots, lever turned to crank angle 139.7°, midarm on its two pins. Also derived from CAD geometry, not a solve.
+  - Between stow and the rear stop only the front pin's travel along its slot is swept.
 
 ![top view](anchor_envelope_top.png)
 
 ## 1. Answer
 
 **B(−165, −15), max energy: not feasible.**
-- It is 8.42 mm outside the envelope. The body plates of both sides stand on it and on its mirror point (OutPlateV2, MidPlateV2, liner), and so does the carriage at full draw with its front-pin hardware.
-- Its cable crosses both body plate stacks and the BoltGuide at z 19.25–21.75, the bolt strip (|y| ≤ 3.4) and the other side's cable at the same z, in 288 of 288 states. It also crosses the carriage plate and the front-pin hardware at full draw. It passes 2.02 mm under the primary string.
-- The nearest point that takes a post is B(−171.4, −20.5). Its cable still crosses the body.
-- The nearest pair of points with a clean cable is **B(−171.5, ±21.0)** (0.5 mm grid), 36.6 mm away, with each post on its own cam's side. That is a different anchor and needs a new STR solve.
-  - It is tight against the mechanism at full draw: the flange is 2.72 mm (+Y) and 0.64 mm (−Y) from the front-pin hardware.
-  - Held like today's knob (screw, washer and nut down to z 6.4), an R 7.5 column there overlaps the rear-pin dowel end by 0.82 mm on −Y. So nothing may hang below z 9 on that side.
-  - The first revision gave B(−165, +22.5). At full draw the front-pin dowel is inside that post's flange.
+- It is 10.71 mm outside the envelope. The body plates of both sides stand on it and on its mirror point (OutPlateV2, MidPlateV2, liner), and so does the carriage at full draw and at the rear stop, with its front-pin hardware.
+- Its cable crosses both body plate stacks and the BoltGuide at z 19.25–21.75, the bolt strip (|y| ≤ 3.4) and the other side's cable at the same z, in 288 of 288 states. It also crosses the carriage plate and the front-pin hardware. It passes 2.02 mm under the primary string.
+- The nearest point that takes a post is B(−174.2, −20.5). Its cable still crosses the body.
+- The nearest pair of points with a clean cable is **B(−174.5, ±21.0)** (0.5 mm grid), 37.2 mm away, with each post on its own cam's side. That is a different anchor and needs a new STR solve.
+  - Revision 2 gave B(−171.5, ±21.0). **That point collides at the rear stop:** the −Y flange is 1.95 mm inside the front-pin dowel there (audit CAD-10.2; it is 0.64 mm clear at full draw only).
+  - Revision 1 gave B(−165, +22.5). The front-pin dowel is inside that post's flange.
+- **The room there is a pocket 3 mm long.** At \|y\| 21.0 a post fits from x −174.5 back to x −177.5. Forward of it stands the front-pin dowel at the rear stop; rearward, the head of the nut-pivot screw (M3x35-23, +Y face, x −187.9 … −184.1).
+
+| Pair, R 7.5 flange, knob z 18–22 | Flange to the mechanism at full draw (+Y / −Y) | At the rear stop (+Y / −Y) | Cable |
+|---|---|---|---|
+| B(−174.5, ±21.0), nearest | 3.50 / 3.50 | 2.93 / **0.90** (front-pin dowel) | clean, all states |
+| B(−175.5, ±21.0) | 3.50 / 3.50 | 3.50 / 1.88 | clean (every 4th state) |
+| **B(−176.5, ±21.0), middle of the pocket** | 3.50 / 3.50 | 3.50 / 2.86 | clean (every 4th state) |
+| B(−177.5, ±21.0) | 3.50 / 3.50 | 3.50 / 3.50 | clean (every 4th state) |
+| B(−178.5, ±21.0) | – | – | **does not fit:** +Y flange 0.43 mm from the nut-pivot screw head (0.5 needed) |
+
+  - 3.50 is the carriage plate face at \|y\| 10.0, abeam of the post.
+  - If STR wants this direction, B(−176.5, ±21.0) is the point to solve at, not the nearest one: the nearest keeps only the 0.5 mm clearance to a moving part.
+  - **Nothing may hang below z 9 there.** Held like today's knob (screw, washer and nut down to z 6.4), an R 7.5 column overlaps the rear-pin dowel (z 3.0–9.0) on both sides at one pose or the other: by up to 3.58 mm on −Y and 0.60 mm on +Y at B(−174.5, ±21.0), more further rearward. The post has to be held from z 9 upward.
+  - The pocket is beside the nut pivot (−185.99, z 16.0) and the sear pivot. A bracket there is in the latch zone and waits for TRIG-10.
 
 **B(−115, 45), max fill: in free space, no carrier.**
 - It is 7.41 mm inside the envelope, 4.41 mm inside with the pose margin. The flange is 7.90 mm from the nearest cam or clamp footprint and 3.67 mm from the limb footprint in XY.
-- Its cable is clean in all 246 states: no static part, no bolt strip, no other cable, no primary string. It passes 2.28 mm above the lower limb, 7.32 mm below the upper one, and 6.96 mm (XY) from its own tip clamps.
-- At full draw the mechanism is 45.2 mm (+Y) and 42.7 mm (−Y) from the flange.
+- Its cable is clean in all 246 states: no static part, no bolt strip, no other cable, no primary string. It passes 2.28 mm above the lower limb, 7.32 mm below the upper one, and @@TIP@@ mm (XY) from its own tip clamps.
+- The mechanism is never closer to the flange than 45.2 mm (+Y) and 42.7 mm (−Y), at full draw; at the rear stop it is 47.4 and 45.1 mm.
 - Nothing is there to hold it. It needs a new bracket from the OutPlateV2 outer face, 32.5 mm away.
-- The bracket's seat on that face is narrow: the front-pin hardware runs along the front slot at z 14.0–20.0 and stands 3.0 mm (+Y) and 9.0 mm (−Y) proud of the face. Above the slot, 3.0 mm of rail is left (z 20.0–23.0). Between the slots, z 9.0–14.0 (§3).
+- The bracket's seat on that face is narrow: the front-pin hardware runs along the front slot at z 14.0–20.0, from x −167.1 (rear stop) forward, and stands 3.0 mm (+Y) and 9.0 mm (−Y) proud of the face. Above the slot, 3.0 mm of rail is left (z 20.0–23.0). Between the slots, z 9.0–14.0 (§3).
 - **Do not treat it as buildable yet.** 355–429 N of cable force (STR-02, `simulated`, not audited) at 32.5 mm is 11.5–13.9 N·m into a 2.0 mm plate that offers a 3.9 mm rail at cable height. No bracket is drawn or sized.
 
 **B(−95, 60) and B(−95, 75): inside their own cam's sweep.**
@@ -44,7 +61,7 @@
 - **STR-02 has no solve at B(−95, 67.5).** The two rows are that point on its two neighbours' cam paths. They bracket it; neither is its own path.
 - **Every recommended point sits between the limbs.** The post centre is inside the limb pair's footprint in XY, or 0.66 mm from it. The post and its bracket must live in z 16.80–30.00.
 - **No nearby point has the whole flange clear of the limbs.** The nearest one is B(−110.7, 43.2) for all three: 23.0, 28.9 and 35.5 mm away. That is 4.7 mm from B(−115, 45), so it is the max-fill anchor again, not a variant of these.
-- **The mechanism at full draw is far from all of them:** 61 mm or more from the flange, both sides (§2b).
+- **The mechanism is far from all of them:** 61 mm or more from the flange at full draw, more at the rear stop, both sides (§2b).
 - **A moved post changes the solve.** The cable was checked from each recommended point on the pick's cam path with a recomputed tangent. Only STR can re-solve the path.
 - **STR-02's rework rule is stricter.** It keeps anchors 42.57 mm from the axle path (largest pitch radius 33.57 + 9.0). The B(−95, …) anchors are 29.1–29.9 mm from their path and the recommended points 35.4–36.6 mm: STR's rule excludes both. This file uses the cam outline at post height, which is why it finds room closer in. B(−115, 45) is 55.2 mm away and passes both.
 
@@ -52,7 +69,7 @@
 - **Only the Tensioner ears carry a post as drawn, and only along the knob slot:** a 5.0 mm line per side (§3). Today's knob is at its forward end. No STR-02 anchor is near it.
 - Every moved anchor needs a new part: a bracket on the body plates, a bracket between the limbs, or a new Tensioner.
 
-**"Feasible" means only this:** a post of today's CableKnob size fits with the stated margin, on both sides, and the cable path is clear in both CAD poses, through the simulated stroke and against the mechanism at full draw. Bracket strength and stiffness are not checked. No bracket is drawn, so no bracket is checked against the lever's swing.
+**"Feasible" means only this:** a post of today's CableKnob size fits with the stated margin, on both sides, and the cable path is clear in both CAD poses, through the simulated stroke and against the mechanism at full draw and at the rear stop. Bracket strength and stiffness are not checked. No bracket is drawn, so no bracket is checked against the lever's swing.
 
 **Every test is made for the pair of posts,** the point and its mirror in y. The static parts and the cocking mechanism are not symmetric: the pin hardware reaches y +15.5 on one side and −21.5 on the other.
 
@@ -105,44 +122,72 @@ Two kinds of clearance, kept apart:
 - At the B(−95, …) points the cable is 14.5–19.1 mm long at full draw, and the same drop is 3.6–4.7° (audit CAD-10.1).
 - With the groove at 21.18 the z bound to the lower limb becomes 2.88 mm. The bound to the primary string stays 1.21 mm.
 
-## 2b. The cocking mechanism at full draw
+## 2b. The cocking mechanism at full draw and at the rear stop
 
-The Load configuration has the string at the nut but the lever, midarm and carriage stowed. CAD-02's snapshot places those 31 components at full draw (crank angle 133.6°), and gives the pin paths. The pack meshes were put on those transforms (`mech.py`, `fulldraw.py`, json `full_draw`).
+The Load configuration has the string at the nut but the lever, midarm and carriage stowed. Two rear poses matter, and they are not the same:
 
-- **What reaches cable height.** At full draw the mechanism spans x −378.5 … −156.8, y −21.5 … +17.9, z −170.7 … +32.9. Above z 18: the carriage plates (PlateSliderV3, to z 32.9, inside \|y\| ≤ 10), and the front-pin hardware (z 14.0–20.0).
+| Pose | Rear pin x | Front pin x | Crank angle | Source |
+|---|---|---|---|---|
+| Full draw | −180.79 | −160.79 | 133.6° | CAD-02 snapshot `full_draw_pose`, 31 transforms |
+| **Rear stop** (HANDOFF cocking cycle step 4: the nut closes behind the string here, on every stroke) | **−183.52** | −163.52 | 139.7° (HANDOFF: "about 140°") | `pin_paths.rear.x_from`, the rear end of the slot; placed in `mech.py` |
+
+- **How the rear stop is placed.** Both pins are on their straight slots, so the carriage, its pin sliders and the closer bushings are the full-draw meshes moved 2.7253 mm in −x. The lever is turned about its pivot (−229.89, 6.0) and the midarm set on its two pins, by closure with the crank and midarm lengths of the full-draw placement (86.40 and 125.40, the CAD dimensions). Crank pin at (−295.78, z −49.89).
+- **Revision 2 stopped at full draw.** Its keep-out and its tables missed the last 2.73 mm (audit CAD-10.2, finding 1). Now every carriage-borne part is swept from full draw to the rear stop, and the front-pin hardware from the rear stop forward.
+- **What reaches cable height.** The mechanism spans x −378.5 … −156.8 at full draw and −396.0 … −159.5 at the rear stop, y −21.5 … +17.9. Above z 18: the carriage plates (PlateSliderV3, to z 32.9, inside \|y\| ≤ 10), and the front-pin hardware (z 14.0–20.0).
 - **What stands outboard of the body plates.**
 
-| Hardware | Parts | y reach | Proud of the plate face (y ±12.5) | z | x at full draw | x at stow |
-|---|---|---|---|---|---|---|
-| Front pin | 3x33 Dowel-1, M3 4mm Thick Spacer-1, 2x2 Oblong Slider-1/-3 | −21.5 … +15.5 | 3.0 (+Y), **9.0 (−Y)** | 14.0–20.0 on the straight slot (pin at z 17.0) | −164.3 … −157.3 | −1.7 … +4.3 (z −7.6 … −0.6) |
-| Rear pin | 3x33 Dowel-2, M3 4mm Thick Spacer-2, 2x2 Oblong Slider-2/-4 | −21.5 … +15.5 | 3.0 (+Y), 9.0 (−Y) | 3.0–9.0 | −184.3 … −177.3 | −22.7 … −15.6 |
+| Hardware | Parts | y reach | Proud of the plate face (y ±12.5) | z | x at the rear stop | x at full draw | x at stow |
+|---|---|---|---|---|---|---|---|
+| Front pin | 3x33 Dowel-1, M3 4mm Thick Spacer-1, 2x2 Oblong Slider-1/-3 | −21.5 … +15.5 | 3.0 (+Y), **9.0 (−Y)** | 14.0–20.0 on the straight slot (pin at z 17.0) | **−167.1 … −160.0** | −164.3 … −157.3 | −1.7 … +4.3 (z −7.6 … −0.6) |
+| Rear pin | 3x33 Dowel-2, M3 4mm Thick Spacer-2, 2x2 Oblong Slider-2/-4 | −21.5 … +15.5 | 3.0 (+Y), 9.0 (−Y) | 3.0–9.0 | **−187.1 … −180.0** | −184.3 … −177.3 | −22.7 … −15.6 |
 
-- **The front-pin hardware is at post and cable height (z 18–20) along its whole straight travel,** x −163.5 … −15.2, and over the top of the arc after it. It is swept along that path and kept out of the envelope. The lever (y 4.5–16.9) stays below z 13.2 in both poses.
-- **Today's cable** is 26.7 mm from the nearest mechanism part stowed (PlateArm), and at full draw 17.5 mm on +Y (rear-pin dowel) and 13.8 mm on −Y (front-pin dowel end). 3D.
-- **Today's knob hardware at full draw,** mesh to mesh: the −Y M6 nut is **3.29 mm** from the rear-pin dowel end, the −Y washer 5.18 mm, the −Y screw 5.63 mm. On +Y the nearest is the nut at 7.64 mm. Stowed, nothing is within 12.8 mm.
+- **The front-pin hardware is at post and cable height (z 18–20) along its whole straight travel,** pin x −163.52 (rear stop) … −15.21, and over the top of the arc after it. It is swept along that path from the rear stop and kept out of the envelope.
+- **The lever and midarm do not reach post height.** Lever plates (y ±4.5 … ±16.9): top at z 13.1 at full draw and z 15.1 at the rear stop, both at x −248; above z 6.4 they stay rear of x −225. Midarm (\|y\| ≤ 7): top at z 10.0 in both poses. They are in the keep-out in both poses; between the two poses they turn 6.1° and are not swept.
+- **Today's cable,** nearest mechanism part, 3D: 26.7 mm stowed (PlateArm). On +Y 17.5 mm at full draw and 17.6 at the rear stop (rear-pin dowel). On −Y 13.8 mm at full draw and **12.9 at the rear stop** (front-pin dowel end).
+- **Today's knob hardware,** mesh to mesh. Nothing touches in any pose; the −Y nut is the close one.
 
-| Post (R 7.5 flange) | Side | Flange gap in XY, knob z 18–22: stowed | at full draw | Flange gap in XY, knob and screw stack z 6.4–22: stowed | at full draw |
-|---|---|---|---|---|---|
-| Today's knob | +Y | 177.4 | 11.66 (PlateSliderV3) | 30.5 | 5.79 (rear-pin dowel) |
-| Today's knob | −Y | 177.4 | 11.75 | 30.6 | **1.15** (rear-pin dowel) |
-| Slot rear end | +Y | 182.1 | 12.78 | 25.5 | 7.18 |
-| Slot rear end | −Y | 182.1 | 12.86 | 25.6 | 4.27 |
-| B(−171.5, ±21.0), nearest clean to B(−165, −15) | +Y | 160.3 | 2.72 (2x2 Oblong Slider-1) | 45.6 | 1.48 (rear-pin dowel) |
-| same | −Y | 160.3 | **0.64** (front-pin dowel) | 45.6 | **−0.82** (rear-pin dowel) |
-| B(−115, 45) | +Y | 108.8 | 45.20 | 86.3 | 45.06 |
-| B(−115, 45) | −Y | 108.8 | 42.73 | 86.7 | 42.58 |
-| B(−102.5, 60.2), recommended for B(−95, 60) | +Y / −Y | 102.9 | 64.38 / 61.57 | 83.9 / 82.8 | 64.21 / 61.25 |
-| B(−100.5, 75.4), recommended for B(−95, 75) | +Y / −Y | 109.0 | 76.11 / 72.56 | 91.8 / 88.9 | 75.95 / 72.27 |
+| Today's part | Stowed | Full draw | **Rear stop** | Nearest part there |
+|---|---|---|---|---|
+| CableKnob-1 (+Y) | 21.60 | 10.78 | 10.30 | carriage plate |
+| M6x16 Countersunk-1 | 14.30 | 10.29 | 9.46 | rear-pin dowel |
+| M6 Washer-1 | 16.16 | 8.46 | 7.58 | rear-pin dowel |
+| M6 Nut-1 | 12.81 | 7.64 | 7.18 | rear-pin dowel |
+| CableKnob-2 (−Y) | 21.63 | 9.76 | 9.31 | rear-pin dowel |
+| M6x16 Countersunk-2 | 14.37 | 5.63 | 4.06 | rear-pin dowel |
+| M6 Washer-2 | 16.21 | 5.18 | 4.27 | rear-pin dowel |
+| **M6 Nut-2** | 12.88 | 3.29 | **1.40** | rear-pin dowel end |
 
-- The z 6.4–22 column is an R 7.5 cylinder standing in for today's screw stack. The real nut is smaller, which is why today's −Y knob shows 1.15 mm here and 3.29 mm mesh to mesh.
-- **Limits.** One pose. No SolidWorks solve and no interference check exist at full draw (CAD-02 report). The closer-bushing orientation at full draw is unresolved there. Between stow and full draw only the front pin's path is swept; the carriage plates in between stay inside the body (\|y\| ≤ 10).
+- **Posts against the mechanism.** XY gap from an R 7.5 flange to the nearest of the 31 parts, over a z band. Both ends of the band are sectioned (revision 2 stopped 0.24 mm short of the top, where the leaning carriage plate is nearest: audit CAD-10.2, finding 2).
+
+| Post (R 7.5 flange) | Side | Knob z 18–22: stowed | full draw | **rear stop** | Knob and screw stack z 6.4–22: stowed | full draw | **rear stop** |
+|---|---|---|---|---|---|---|---|
+| Today's knob | +Y | 177.4 | 11.47 (carriage plate) | 10.66 | 30.5 | 5.79 (rear-pin dowel) | 4.96 |
+| Today's knob | −Y | 177.4 | 11.56 | 10.75 | 30.6 | 1.15 (rear-pin dowel) | **−0.44** |
+| Slot rear end | +Y | 182.1 | 12.48 | 11.03 | 25.5 | 7.18 | 5.50 |
+| Slot rear end | −Y | 182.1 | 12.56 | 11.11 | 25.6 | 4.27 | 1.85 |
+| B(−174.5, ±21.0), nearest clean to B(−165, −15) | +Y | 163.2 | 3.50 (carriage plate face) | 2.93 (2x2 Oblong Slider-1) | 42.6 | **−0.60** (rear-pin dowel) | 1.26 |
+| same | −Y | 163.2 | 3.50 | **0.90** (front-pin dowel) | 42.6 | **−3.58** (rear-pin dowel) | **−1.09** |
+| B(−176.5, ±21.0), middle of the pocket | +Y | 165.2 | 3.50 | 3.50 | 40.6 | **−1.56** | **−0.15** |
+| same | −Y | 165.2 | 3.50 | 2.86 (front-pin dowel) | 40.6 | **−5.08** | **−2.94** |
+| B(−115, 45) | +Y | 108.8 | 45.19 | 47.44 | 86.3 | 45.06 | 47.30 |
+| B(−115, 45) | −Y | 108.8 | 42.73 | 45.08 | 86.7 | 42.58 | 44.93 |
+| B(−102.5, 60.2), recommended for B(−95, 60) | +Y / −Y | 102.9 | 64.38 / 61.57 | 66.51 / 63.82 | 83.9 / 82.8 | 64.21 / 61.24 | 66.35 / 63.51 |
+| B(−100.5, 75.4), recommended for B(−95, 75) | +Y / −Y | 109.0 | 76.10 / 72.55 | 78.02 / 74.59 | 91.8 / 88.9 | 75.95 / 72.26 | 77.86 / 74.29 |
+
+- The z 6.4–22 column is an R 7.5 cylinder standing in for today's screw stack. The real nut is smaller, which is why today's −Y knob shows −0.44 mm here and +1.40 mm mesh to mesh.
+- The rows for B(−175.5, ±21.0) and B(−177.5, ±21.0) are in the json (`full_draw.posts_against_the_mechanism`).
+- **Limits.**
+  - Two poses and one swept path. No SolidWorks solve and no interference check exist at full draw or at the rear stop (CAD-02 report: the linkage could not be driven read-only).
+  - The closer-bushing orientation at full draw is unresolved in CAD-02; it is carried over, translated, to the rear stop.
+  - The rear stop is the slot end. The pin cannot go further, so no margin is added beyond the 0.5 mm clearance; the 3.0 mm pose margin is for the simulated cam and limb poses only.
+  - Between stow and the rear stop only the front pin's path is swept; the carriage plates in between stay inside the body (\|y\| ≤ 10).
 
 ## 3. Where a post can sit, per carrier
 
 Rule (`assumed`):
 - a post of today's CableKnob size: flange R 7.5 (CAD) + 0.5 clearance, so a keep-out of R 8.0 around the post centre;
-- clear of every static part at post height (z 18.25–23.0, sectioned every 0.25 mm);
-- clear of the cocking mechanism at full draw and of the front-pin hardware along its travel (§2b);
+- clear of every static part at post height (z 18.01–23.0: the flange bottom to the plate top, sectioned at 18.01 and every 0.25 mm from 18.25);
+- clear of the cocking mechanism from full draw to the rear stop and of the front-pin hardware along its travel (§2b);
 - clear of both cams and tip clamp stacks over the whole stroke: the CAD Load and Preload poses, plus the simulated sweep of the CAD strings and of the frozen build;
 - **pose margin 3.0 mm**, grown onto every moving footprint before a point is recommended.
 
@@ -154,10 +199,10 @@ In the figure, the dotted blue outline is the free region with the 0.5 mm cleara
 |---|---|---|---|
 | **Tensioner ear +Y, as drawn** | **The axis of the knob slot: a line from B(−188.19, 27.68) to B(−192.97, 26.23), 5.0 mm long**, ±0.05 mm of play across it. All of it is free for a post, with the margin too. Today's knob is at its forward end (0.00 mm left forward) | Ear z 12.90–18.00, 5.10 thick, with 1.0 × 45° chamfers on the top and bottom edges. Knob held by an M6x16 countersunk screw, washer and nut under the ear. Knob axis to the ear outline: 7.45 mm (full outline), 6.46 mm (top flat), so the R 7.5 flange overhangs the top flat by 1.04 mm | The knob slot itself: 11.1 × 6.1 mm, straight, 16.9° to x, centre (−190.58, 26.95) |
 | **Tensioner ear −Y, as drawn** | Line from B(−188.19, −27.78) to B(−192.97, −26.33), 5.0 mm | same | Slot centre (−190.58, −27.05), −16.9° |
-| **Tensioner ear, anywhere else: needs a new Tensioner** | x −201.6 … −186.9, y 24.4 … 28.9 (+Y) and −29.0 … −24.5 (−Y): 27.7 and 27.8 mm². New M6 hole R 3.2 with a 3.0 mm wall to the ear outline. In 26.8 of those mm² the hole breaks into today's slot; nowhere does it keep a 3.0 mm wall to it (0.0 mm²). So the slot has to go or move: a remade part. The whole Ø15 flange is on the ear in 0.5 mm² only | same ear | same slot |
+| **Tensioner ear, anywhere else: needs a new Tensioner** | x −197.5 … −186.9, y 25.3 … 28.9 (+Y) and x −197.1 … −186.9, y −29.0 … −25.5 (−Y): 18.1 and 17.0 mm². New M6 hole R 3.2 with a 3.0 mm wall to the ear outline. Everywhere in it the hole breaks into today's slot (18.1 of 18.1 and 17.0 of 17.0 mm²); nowhere does it keep a 3.0 mm wall to it. So the slot has to go or move: a remade part. Nowhere is the whole Ø15 flange on the ear. (Revision 2 gave 27.7 mm²: its band started at z 18.25 and missed what is wider between z 18.0 and 18.25) | same ear | same slot |
 | **Handles** (top face, z 23.0) | **None.** RiserLeft/Right (z 16.80–30.06, x ≤ −235.64), RiserClamp, M4 screw heads and TopHandle cover the top face. A post here would put the groove at z ≥ 25.0, inside the primary-string z band | Handle plates 13 mm thick (y 10.5–23.5), top 23.0 | – |
-| **Body plates +Y / −Y** (new bracket on the OutPlateV2 outer face y ±12.5) | x −265.7 … +12.0, with the **whole flange clear of the limb pair in XY** (limb footprint grown by R 8.0 and subtracted). Inner edge: \|y\| 20.5 rear of x −172; along the front pin's travel (x −164 … −5) it is **y +23.5 on +Y and y −29.5 on −Y**. 14 782 mm² (+Y) and 13 925 mm² (−Y); 13 323 and 12 601 mm² with the pose margin. Most of it is out of reach of a bracket | OutPlateV2 is 2.0 mm thick. At the cable's z only the rail above the front slot is there: z 19.1–23.0, 3.9 mm high, from x −164.97 forward. Rear of that, the plate is solid z 8.1–23.0. **Bracket seat:** the pin hardware needs z 14.0–20.0 (front) and 3.0–9.0 (rear) free, out to 3.0 mm (+Y) or 9.0 mm (−Y) from the face. That leaves z 20.0–23.0 on the rail (3.0 mm) and z 9.0–14.0 between the slots | Openings in the face above z 15: Ø3.0 at the nut pivot (−185.99, z 16.0) and the sear pivot (−195.09, z 14.31) on +Y (**Ø2.5** on −Y). Front bolt Ø3.2 at (10.3, z 18.0). Front slot z 14.9–19.1 |
-| **Between the limbs +Y / −Y** (gap z 16.80–30.00) | Wherever some of the flange is over a limb in XY: x −254.5 … −69.4, \|y\| 26.0 … 125.2. 7 479 / 7 474 mm² per side; 8 090 / 8 085 mm² with the pose margin. No carrier forward of the riser | Nothing is there. At the root, RiserLeft/Right fill the gap (z 16.80–30.06, 13.26 thick, x ≤ −235.64). A bracket here must stay within z 16.80–30.00: below the knob (z 16.80–18.00, only 1.2 mm with today's knob) or above it. Above it, it would cross the primary-string sweep (z 23.89+) wherever that sweep passes | Riser holes are in the json (`riser_holes`) |
+| **Body plates +Y / −Y** (new bracket on the OutPlateV2 outer face y ±12.5) | x −265.7 … +12.0, with the **whole flange clear of the limb pair in XY** (limb footprint grown by R 8.0 and subtracted). Inner edge: \|y\| 20.5 from x −178 to x −172 (+Y) or −175 (−Y); along the front pin's travel (x −164 … −5) it is **y +23.5 on +Y and y −29.5 on −Y**, and it runs out to those values between x −175 and −164, around the front-pin hardware at the rear stop. 14 720 mm² (+Y) and 13 837 mm² (−Y); 13 265 and 12 514 mm² with the pose margin. Most of it is out of reach of a bracket | OutPlateV2 is 2.0 mm thick. At the cable's z only the rail above the front slot is there: z 19.1–23.0, 3.9 mm high, from x −164.97 forward (the pin hardware reaches back to x −167.1 at the rear stop). Rear of that, the plate is solid z 8.1–23.0. **Bracket seat:** the pin hardware needs z 14.0–20.0 (front) and 3.0–9.0 (rear) free, out to 3.0 mm (+Y) or 9.0 mm (−Y) from the face. That leaves z 20.0–23.0 on the rail (3.0 mm) and z 9.0–14.0 between the slots | Openings in the face above z 15: Ø3.0 at the nut pivot (−185.99, z 16.0) and the sear pivot (−195.09, z 14.31) on +Y (**Ø2.5** on −Y). Front bolt Ø3.2 at (10.3, z 18.0). Front slot z 14.9–19.1 |
+| **Between the limbs +Y / −Y** (gap z 16.80–30.00) | Wherever some of the flange is over a limb in XY: x −254.5 … −69.4, \|y\| 26.0 … 125.2. 7 475 / 7 473 mm² per side; 8 088 / 8 085 mm² with the pose margin. No carrier forward of the riser | Nothing is there. At the root, RiserLeft/Right fill the gap (z 16.80–30.06, 13.26 thick, x ≤ −235.64). A bracket here must stay within z 16.80–30.00: below the knob (z 16.80–18.00, only 1.2 mm with today's knob) or above it. Above it, it would cross the primary-string sweep (z 23.89+) wherever that sweep passes | Riser holes are in the json (`riser_holes`) |
 
 - Polygons are in the json, `carriers`, simplified to 0.25 mm. The areas above are those of the unsimplified regions.
 - The body-plate and between-the-limbs regions now split on the flange, not on the post centre. In the first revision a post "outside the limb sweep" could have up to 7.5 mm of flange over the limbs.
@@ -195,6 +240,7 @@ The target build's 20 mm strip in the 25 mm holders would leave 5 mm of free slo
   - Not edited (read-only task). For a CAD-edit task.
 - **Pivot holes differ by side.** The OutPlateV2 face holes at the nut and sear pivots are Ø3.0 on +Y and Ø2.5 on −Y.
   - Latch zone: not touched (TRIG-10 rule). Reported only.
+- **Today's −Y knob nut passes 1.40 mm from the rear-pin dowel at the rear stop** (3.29 mm at full draw; mesh to mesh, knob at the forward end of its slot). On +Y the nut has 7.18 mm: the dowel stands 9.0 mm proud on −Y and 3.0 mm on +Y. Nothing touches. Sliding the knob rearward in its slot opens the gap (R 7.5 column of §2b: −0.44 mm at today's position, +1.85 mm at the slot's rear end). Worth a look when the Tensioner or the carriage is next edited, and a case for the interference check that CAD-02 could not run.
 - **Today's knob has no forward travel.** The knob axis is on the centre of the slot's forward end radius (R 3.05, half the 6.1 mm width), so the M6 shank is against the end wall to within 0.05 mm. The slot only lets the knob move rearward, up to 5.0 mm.
 - **Today's knob overhangs its ear.** The R 7.5 flange passes the ear's top flat by 1.04 mm and its full outline by 0.05 mm. As drawn; worth a look when the Tensioner is next edited.
 - **The sim does not match the CAD Load pose.** The twin's `draw_force` with the CAD strings (ΔLp 0, ΔLs 0) puts the full-draw axle at (−68.77, 45.25), φ 79.29°. The CAD Load has (−69.26, 47.32), φ 79.92°: 2.12 mm and 0.63° apart. The limbs differ by 5.37 mm at mid-span.

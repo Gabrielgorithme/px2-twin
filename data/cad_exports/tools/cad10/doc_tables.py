@@ -67,3 +67,14 @@ for label, v in F['posts_against_the_mechanism']['posts'].items():
 print('cad02 cited differences:', S['cad02_cited']['difference_from_this_file_mm'])
 print('\nfree band:', json.dumps(Z['free_band_for_cable'], indent=1))
 print('pose margin:', json.dumps({k: v for k, v in S['pose_margin'].items() if k not in ('source', 'preload')}))
+# inner edge (smallest |y|) of the body-plate regions at a few x, from the snapshot polygons
+from shapely.geometry import shape, LineString
+print('\n### body-plate regions: inner edge |y| at x\n')
+for k in ('Body_plates_+Y', 'Body_plates_-Y'):
+    g = shape(C[k]['post_centre_region']); row = []
+    for x in (-260, -240, -220, -200, -190, -180, -178, -177, -176, -175, -174, -172, -170, -168, -166, -164, -150, -100, -50, -10, -5, 0, 5):
+        i = g.intersection(LineString([(x, -140), (x, 140)]))
+        row.append('%g: %s' % (x, '-' if i.is_empty else '%.1f' % min(abs(i.bounds[1]), abs(i.bounds[3]))))
+    print(k, ' | '.join(row))
+R = F.get('nearest_clean_pair_moved_rearward')
+if R: print('\nnearest clean pair moved rearward:', json.dumps(R))

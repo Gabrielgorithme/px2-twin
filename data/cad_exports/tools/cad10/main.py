@@ -11,10 +11,10 @@ def cfgfoot(cfg, pat, zlo, zhi):
     for n in parts(cfg):
         if re.search(pat, n):
             tri = world(n, cfg); w = tri.reshape(-1, 3)
-            zz = [z for z in np.arange(max(zlo, w[:,2].min()) + 0.01, min(zhi, w[:,2].max()), 0.5)]
+            zz = zlevels(w[:, 2].min(), w[:, 2].max(), zlo, zhi)
             gs += [section(tri, z).buffer(0) for z in zz]
     return unary_union(gs)
-CADMOV = unary_union([cfgfoot(c, r'^(A\. Cam-1|MirrorA\. Cam-3)/', 18.2, 23.0) for c in ('Load', 'Preload')])
+CADMOV = unary_union([cfgfoot(c, r'^(A\. Cam-1|MirrorA\. Cam-3)/', 18.0, 23.0) for c in ('Load', 'Preload')])
 def moving_band(cases, margin=0.0):
     """cams and tip clamp stacks at post height: CAD Load and Preload footprints, plus the simulated sweeps, all grown by margin."""
     g = [CADMOV]

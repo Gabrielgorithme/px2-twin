@@ -7,8 +7,8 @@ Cam, limb and string poses through the stroke come from the twin's `draw_force` 
 Run from an empty scratch folder (outputs are written to the current directory), with the venv python, in this order:
 
     python <tools>/cad10/runsims.py      # sims.json: draw_force for the CAD strings, today's build and the STR-02 picks
-    python <tools>/cad10/analyse.py      # static_slices.pkl: static parts sectioned at z 18.0..23.0 (step CAD10_DZ, default 0.25), plus the mechanism from full draw to the rear stop and the front-pin travel (mech.py, from CAD-02's snapshot)
-    python <tools>/cad10/envelope.py     # sweeps.pkl: cam / tip clamp / limb / primary-string sweeps
+    python <tools>/cad10/analyse.py      # static_slices.pkl: static parts sectioned at z 18.0, 18.01 and on to 23.0 (step CAD10_DZ, default 0.25; the post band is z 18.01..23.0), plus the mechanism from full draw to the rear stop and the front-pin travel (mech.py, from CAD-02's snapshot)
+    python <tools>/cad10/envelope.py     # sweeps.pkl: cam / tip clamp / limb / primary-string sweeps (moving parts sectioned at the same step CAD10_DZ)
     python <tools>/cad10/posemargin.py   # posemargin.json: simulated full draw against the CAD Load pose; checks M_POSE covers it
     python <tools>/cad10/main.py         # free.pkl: free post-centre region (R 8.0), without and with the pose margin
     python <tools>/cad10/knobslot.py     # knobslot.json: CableKnob groove and Tensioner knob-slot numbers

@@ -31,7 +31,6 @@ def check(case, post, zpost=Z_GROOVE, every=1, use_sim_tangent=True):
         zt = Z_TRACK_L
         # static, per slice
         for z, g in STAT.items():
-            if z < 18.2: pass
             # sub-segment whose cable cross-section reaches slice z: |zc - z| <= R_CAB
             a = (z - R_CAB - zt) / (zpost - zt); b = (z + R_CAB - zt) / (zpost - zt)
             lo, hi = max(0, min(a, b)), min(1, max(a, b))
@@ -73,7 +72,7 @@ def check(case, post, zpost=Z_GROOVE, every=1, use_sim_tangent=True):
             lo = round(min(zz) - R_CAB - Z_LIMB_LO_TOP, 2); up = round(Z_LIMB_HI_BOT - max(zz) - R_CAB, 2)
             if worst_limb is None: worst_limb = dict(z_gap_lower_mm=lo, z_gap_upper_mm=up, n_states=0)
             worst_limb['z_gap_lower_mm'] = min(worst_limb['z_gap_lower_mm'], lo); worst_limb['z_gap_upper_mm'] = min(worst_limb['z_gap_upper_mm'], up); worst_limb['n_states'] += 1
-        # own tip clamp stack at cable height (LimbClamp / ExtLimbClamp / 6X25 at z 18.2..23), posed at this state
+        # own tip clamp stack at cable height (LimbClamp / ExtLimbClamp / 6X25 at z 18.0..23), posed at this state
         dc = L.distance(pose(TIP_BAND, s['axle'], s['tip'], ref_ang=TIP_REF)) - R_CAB
         if own_clamp is None or dc < own_clamp['min_gap_xy_mm']: own_clamp = dict(min_gap_xy_mm=round(dc, 2), at_pin_x=round(pin, 2))
         if L.buffer(R_CAB).intersects(BOLT_STRIP): bolt.append(round(pin, 2))

@@ -47,10 +47,10 @@ if __name__ == '__main__':
         way = []
         for n, d in PER.items():
             for z, g in d.items():
-                if z >= 18.2 and (disc.intersects(g) or mirror(disc).intersects(g)): way.append(n.split('/')[-1]); break
+                if z >= Z_BAND_LO and (disc.intersects(g) or mirror(disc).intersects(g)): way.append(n.split('/')[-1]); break
         sw = SW[case]
         if disc.intersects(sw['cam']): way.append('own LeftCam sweep (z 19.08..27.48)')
-        if disc.intersects(sw['tipb']): way.append('own tip clamp stack sweep (LimbClamp/ExtLimbClamp/6X25, z 18.2..23)')
+        if disc.intersects(sw['tipb']): way.append('own tip clamp stack sweep (LimbClamp/ExtLimbClamp/6X25, z 18.0..23)')
         if disc.intersects(sw['tip']): way.append('own tip clamp stack sweep, all z (-15.9..62.5): a bracket cannot pass')
         if disc.intersects(limb_keep(SW, [case])): way.append('own limb pair footprint (limbs at z <=16.80 and >=30.00): post must sit between the limbs')
         if disc.intersects(sw['prim']): way.append('own primary string sweep (z 23.89..26.89): nothing above z 23.4 at the post')
