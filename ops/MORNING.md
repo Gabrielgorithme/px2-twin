@@ -1,5 +1,5 @@
-# PX2 — 2026-12-01 14:55
-37 tasks are done. TRIG-11 merged at 14:43. Three first audits came back as rework: the cam proposal (STR-14), stow (STOW-01) and the validation registry (CORE-05). Every lane has work and both PCs are alive. There have been no new SolidWorks crashes since 13:55.
+# PX2 — 2026-12-01 15:00
+37 tasks are done. Nothing new since 14:52. TRIG-11 merged at 14:43. Three first audits came back as rework: the cam proposal (STR-14), stow (STOW-01) and the validation registry (CORE-05). Every lane has work and both PCs are alive. There have been no new SolidWorks crashes since 13:55.
 
 The full history is in `ops/decisions/SUP.md`.
 
@@ -70,7 +70,7 @@ The full history is in `ops/decisions/SUP.md`.
 3. **Figures withdrawn this tick (audit STOW-01.1):** the 2.49 mm midarm clearance (CAD), and the 0.996 crank margin and 22.78–22.82 stowed top (CORE). The board lines that quoted them (CAD-03, CAD-15, CORE-18, CORE-32) now say so.
 4. **The PlateSliderV3 notch edge is over 6061 yield** (225–450 MPa at E 35 against 240). The plate changes to 7075-T6 (CAD-14), and STR-16's FE checks it.
 5. **The pivot screws are not retained in the CAD** (CAD-12: 0.0 mm of thread engaged). CAD-05 and TRIG-10 name the retention.
-6. **Both PCs are slow.** A full suite takes 18–38 min. Health at 14:35 (MSI) and 14:34 (Winder) shows every loop alive. Disk is 218 / 351 GB free.
+6. **Both PCs are slow.** A full suite takes 18–38 min. Health at 14:50 (MSI) and 14:49 (Winder) shows every loop alive. Disk is 207 / 351 GB free.
 7. **Winder housekeeping (VIS-01).** About 80 `px2v_*` / `px2aud_*` browser profiles are left in `%TEMP%`; some may hold synced account data. A uvicorn on port 8765 has been running since 2026-11-30 21:18. Both are outside `C:\PX2work`, so they are yours to clear.
 8. The right tip clamps overlap the limbs by 0.09 mm. Listed, not fixed.
 
@@ -85,5 +85,5 @@ The full history is in `ops/decisions/SUP.md`.
 
 ## Usage
 
-- No session has failed on a usage limit since 23:00. The MSI logs through 14:49 show is_error false. The last tick cost 3.61 USD (10 min) and audit STR-14 #1 cost 7.94.
+- No session has failed on a usage limit since 23:00. The MSI logs through 14:49 show is_error false. The 14:44 tick cost 3.82 USD (11 min) and audit STR-14 #1 cost 7.94.
 - All loops run on Opus 5.5. No lane is paused and no auditor was added. Four audits are running (TRIG-12, CAD-11, STR-10, BAL-03), and none is waiting.
