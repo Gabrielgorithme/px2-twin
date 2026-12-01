@@ -65,3 +65,4 @@
 {"t": "2026-12-01T17:07:35+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W2 audit BAL-03 #2: full pytest suite not run, 4 pytest runs from other sessions active on Winder (15 python processes, ~37 min per suite); package tests run instead"}
 {"t": "2026-12-01T18:04:17+01:00", "pc": "WINDER", "kind": "info", "text": "WINDER: STR-12 full pytest at ~16% after ~25 min; 34 python processes running on the PC"}
 {"t": "2026-12-01T18:06:27+01:00", "pc": "WINDER", "kind": "blocker", "text": "TRIG-12 parked after 3 failed audits"}
+{"t": "2026-12-01T18:09:58+01:00", "pc": "WINDER", "kind": "info", "text": "CORE-29 on WINDER: full pytest suite reached only ~16% after 20 min (brief says ~3 min total); rerunning with 2 h limit"}
