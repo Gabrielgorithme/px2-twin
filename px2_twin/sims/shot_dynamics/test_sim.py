@@ -22,7 +22,8 @@ def ctx():
     cad = load_snapshot()
     nock = solve_family(d, cad, 1.25, 3.5236)  # nock kink, build string (STR-11)
     hand = solve_family(d, cad, None)  # draw_force's points: BAL-02's path
-    return {"d": d, "cad": cad, "nock": nock, "f": nock.fields(300e3), "hand": hand, "fh": hand.fields(300e3)}
+    nut = solve_family(d, cad, 3.5236, 3.5236)  # nock as wide as the nut: string taut at release
+    return {"d": d, "cad": cad, "nock": nock, "nut": nut, "f": nock.fields(300e3), "hand": hand, "fh": hand.fields(300e3)}
 
 
 def test_energy_conserved_154_and_dry_fire(ctx):
@@ -68,9 +69,19 @@ def test_reproduces_bal02_reference_system(ctx):
 
 
 def test_limits_heavy_bolt_and_stiff_string(ctx):
+    """Heavy-bolt limit (decision BAL 2026-12-01, ops/decisions): eff -> 1 as the bolt mass grows holds when the
+    string is taut at release, i.e. on the nut-kink path. On the nock 1.25 path the string is slack for 0.91 ms
+    and snaps taut, so 1 - eff is the itemized loss terms, checked as such."""
     f, nock = ctx["f"], ctx["nock"]
-    heavy = simulate(f, 3000 * GRAIN_G, 19.567, X_L)
+    fn = ctx["nut"].fields(300e3)
+    heavy = simulate(fn, 3000 * GRAIN_G, 19.567, X_L)
     assert heavy.efficiency > 0.98, heavy.efficiency
+    lossless = simulate(fn, 10000 * GRAIN_G, 19.567, X_L, zeta=0.0, rail_mu=0.0, t_max_ms=200.0)
+    assert lossless.efficiency > 0.998, lossless.efficiency
+    slack = simulate(f, 3000 * GRAIN_G, 19.567, X_L)
+    p = slack.exit_partition_J
+    assert math.isclose(19.567 - p["bolt_J"], sum(v for k, v in p.items() if k != "bolt_J"), abs_tol=1e-3), p
+    assert slack.slack_ms > 0.5 and p["released_at_release_J"] > 0.05, (slack.slack_ms, p)
     soft = simulate(nock.fields(150e3), 154 * GRAIN_G, 19.567, X_L).efficiency
     nom = simulate(f, 154 * GRAIN_G, 19.567, X_L).efficiency
     stiff = simulate(nock.fields(3000e3), 154 * GRAIN_G, 19.567, X_L).efficiency

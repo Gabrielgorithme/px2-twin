@@ -56,11 +56,17 @@ MU_HOLD_BELOW_MM = 3.5  # below this static draw the referred bow mass is a 0/0 
 class _Tab:
     """Uniform-grid linear interpolation of several columns; constant-slope extrapolation outside."""
 
-    def __init__(self, x: np.ndarray, cols: list[np.ndarray], n: int):
+    def __init__(self, x: np.ndarray, cols: list[np.ndarray], n: int, node_at: float | None = None):
         self.x0, self.x1 = float(x[0]), float(x[-1])
         self.n = n
         self.h = (self.x1 - self.x0) / n
-        xu = np.linspace(self.x0, self.x1, n + 1)
+        if node_at is not None and self.x0 < node_at < self.x1:
+            # grid with a node exactly at node_at (the brace: the columns have a kink there), same step or finer
+            m = max(1, int(math.ceil((node_at - self.x0) / self.h)))
+            self.h = (node_at - self.x0) / m
+            self.n = int(math.ceil((self.x1 - self.x0) / self.h - 1e-9))
+            self.x1 = self.x0 + self.n * self.h
+        xu = self.x0 + self.h * np.arange(self.n + 1)
         self.xu = xu
         self.cols = [np.interp(xu, x, c).tolist() for c in cols]
 
@@ -319,7 +325,7 @@ class Fields:
                 "axx": ext(axx), "axy": ext(axy), "phi": ext(phi), "tip": ext(tip)}
         self.names = list(cols)
         n = max(4000, int(round((bx[-1] - bx[0]) / 5e-3)))
-        self.tab = _Tab(bx, [cols[k_] for k_ in self.names], n)
+        self.tab = _Tab(bx, [cols[k_] for k_ in self.names], n, node_at=0.0)  # brace on a node
         xu, h = self.tab.xu, self.tab.h
         # Smooth columns: shape-preserving cubic (PCHIP) on the family (beta >= 0) only. Past brace (beta < 0)
         # there is no static family: Tp continues linearly with the family's slope over its first 3 mm of draw,
@@ -357,9 +363,12 @@ class Fields:
         uc_pts = np.interp(beta, xu, ucol)
         self.Uc_residual_J = float(np.max(np.abs((uc_pts - fam.U_brace) - (fam.U - fam.U_brace))))
         smax = float(s[-1])
-        dms = np.gradient(fam.m_str, s)
-        dms[:2] = 0.0
-        self.tab_s = _Tab(s, [fam.m_str, dms], max(2000, int(round(smax / 0.02))))
+        # nock string mass and its slope: the slope is taken on the tabulated (linearly interpolated) mass itself,
+        # so that the -1/2 m'(s) sd^2 force is the derivative of the 1/2 m(s) sd^2 kinetic energy the energy
+        # check uses. (Session 2 set the slope to zero over the first family interval, 0 to 2.28 mm, while the
+        # table still varied the mass from 2.28 mm on: 0.11 mg x 1/2 x (150 m/s)^2 = 1.2 mJ of residual in dry fire.)
+        self.tab_s = _Tab(s, [fam.m_str], max(2000, int(round(smax / 0.02))))
+        self.tab_s.cols.append(np.gradient(np.asarray(self.tab_s.cols[0]), self.tab_s.h).tolist())
         self.beta, self.s = beta, s
         self.beta_max = float(beta[-1])
         self.dbeta_ds = dbeta_ds
