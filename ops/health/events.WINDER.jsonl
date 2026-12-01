@@ -66,3 +66,13 @@
 {"t": "2026-12-01T18:04:17+01:00", "pc": "WINDER", "kind": "info", "text": "WINDER: STR-12 full pytest at ~16% after ~25 min; 34 python processes running on the PC"}
 {"t": "2026-12-01T18:06:27+01:00", "pc": "WINDER", "kind": "blocker", "text": "TRIG-12 parked after 3 failed audits"}
 {"t": "2026-12-01T18:09:58+01:00", "pc": "WINDER", "kind": "info", "text": "CORE-29 on WINDER: full pytest suite reached only ~16% after 20 min (brief says ~3 min total); rerunning with 2 h limit"}
+{"t": "2026-12-01T18:27:35+01:00", "pc": "WINDER", "kind": "info", "text": "BAL (BAL-03 rework 3): full pytest suite on WINDER at about 231 of ~480 tests after ~35 min; about 18 python processes running. Waiting for it before submitting."}
+{"t": "2026-12-01T19:36:05+01:00", "pc": "WINDER", "kind": "info", "text": "STR-13 on WINDER: draw_force solves at ~4.5/min with 4 workers (40 python processes on the PC); STR-02 saw ~60/min. The STR-13 search is cut to Gabriel's 0.77 % family first."}
+{"t": "2026-12-01T19:49:19+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W: full pytest suite on CORE-29 branch exceeded 40 min on WINDER (builder reported CPU contention); rerunning with 2 h limit"}
+{"t": "2026-12-01T19:53:49+01:00", "pc": "WINDER", "kind": "info", "text": "STR-13 (WINDER 19:55): draw_force roots at ~2/min with 4 workers while four full pytest suites (AUD-W, TRIG, CORE, AUD-W2) run on the same PC; search scope ordered 0.77 % first"}
+{"t": "2026-12-01T20:14:03+01:00", "pc": "WINDER", "kind": "blocker", "text": "STR-14 parked after 3 failed audits"}
+{"t": "2026-12-01T20:35:47+01:00", "pc": "WINDER", "kind": "info", "text": "BAL-11 on WINDER: full pytest suite at 28 % after about 25 min (several lanes active); expected 80-90 min"}
+{"t": "2026-12-01T20:59:52+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W2 (WINDER): full pytest suite reached ~50% in 30 min under load (other lanes + 3 audit repro workers), killed by the auditor's own timeout and restarted with 2 h"}
+{"t": "2026-12-01T21:07:49+01:00", "pc": "WINDER", "kind": "blocker", "text": "parked TRIG-03: Gabriel: option A (insert 1.0 / rebate 0.35 / tip 0.65) cannot pass the bond-lost rebate-root check, and every fix leave"}
+{"t": "2026-12-01T21:08:17+01:00", "pc": "WINDER", "kind": "blocker", "text": "BAL-08 parked after 3 failed audits"}
+{"t": "2026-12-01T21:54:56+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W (CORE-05 audit #5, WINDER): full pytest suite reached 70 of ~560 tests after 12 min, with 3 pytest runs (BAL, TRIG, AUD-W) and string_opt cam_variants --procs 4 running concurrently. AUD-W stopped its own suite and ran tests/test_validation.py only."}

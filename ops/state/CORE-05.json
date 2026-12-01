@@ -1,7 +1,7 @@
 {
  "task": "CORE-05",
- "state": "auditing",
- "audits": 2,
+ "state": "audited",
+ "audits": 5,
  "attempts": 0,
  "history": [
   {
@@ -80,12 +80,89 @@
    "to": "auditing",
    "by": "AUD-M",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T18:32:53+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #3 pass"
+  },
+  {
+   "t": "2026-12-01T18:39:17+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "merge conflict with main: merge origin/main into your branch, resolve, resubmit"
+  },
+  {
+   "t": "2026-12-01T18:43:54+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T19:32:33+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T19:38:01+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T20:05:17+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #4 pass"
+  },
+  {
+   "t": "2026-12-01T20:47:14+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "tests fail on main after merge:\n/2026-12-01_asbuilt.json', 'dat...asbuilt.json', 'data/cad_snapshots/trigger_v3_*.json'], 'shot_energy': ['data/cad_exports/*{mass_properties.json}/**']} = V.CAD_INPUTS\n\ntests\\test_validation.py:557: AssertionError\n============================== warnings summary ====="
+  },
+  {
+   "t": "2026-12-01T20:51:13+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T21:37:17+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T21:39:10+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T21:55:20+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W",
+   "note": "audit #5 pass"
   }
  ],
  "branch": "task/CORE-05",
- "by": "AUD-M",
- "time": "2026-12-01T18:00:24+01:00",
- "note": "",
- "commit": "119f8a36a277b7cc34c96bc16130be854296a8fe",
- "auditor": "AUD-M"
+ "by": "AUD-W",
+ "time": "2026-12-01T21:55:20+01:00",
+ "note": "audit #5 pass",
+ "commit": "335c20a4ffb82bd1fdfb77132de6020fea8a5547",
+ "auditor": "AUD-W"
 }
