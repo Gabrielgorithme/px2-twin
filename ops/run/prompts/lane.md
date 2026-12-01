@@ -25,6 +25,14 @@ It gives you: the task (title, acceptance checks, outputs, notes), its state, yo
 6. Before you call it finished, audit yourself with sections A to H of the audit standard. It is cheaper than a failed audit.
 7. Write the report (below), commit everything, and submit: `<helper> submit <ID> --by <your name>`. Submit pushes your branch and hands the task to the auditor. Then stop.
 
+## CPU: tests and workers (Gabriel, 2026-12-01, request SUP-1796142270)
+
+Winder runs several lanes at once and has been CPU-bound all day (full suite 30-37 min with four suites in parallel).
+
+- While you work, run only your own simulation's tests and the golden tests. Run the full `python -m pytest -q` suite **once**, just before `submit`. The merge step runs the full suite on MSI anyway.
+- Every long run (studies, sweeps, `gate3_tolerance.py`, which defaults to `os.cpu_count()`) takes an explicit worker count: at most 4 workers per lane on Winder while more than two lanes are active, at most 2 on MSI. Never rely on a default worker count.
+- Stop any run you no longer wait for.
+
 ## Notice things
 
 Gabriel expects you to see what is missing without being told (North Star section 6). While you work, if something in your lane's area is absent, wrong or misleading in a way he would obviously want fixed, fix it within this task if it is small, and list it in the report under "Result". If it is large or belongs to another lane, file a request. Do not finish a task knowing about a gap you did not mention.
