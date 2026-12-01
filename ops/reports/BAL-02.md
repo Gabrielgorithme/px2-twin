@@ -50,7 +50,7 @@ Noticed and dealt with: string damping had to be introduced. With none, the ring
 | SUP 03:50: energy takes latched x and nut-face bend as inputs; lowest and highest of the range | PASS, with one limit | latched x from latch_contact in the plugin; bend only as an energy (18.766 J, auditor's figure, input): draw_force cannot move the bend at the latch alone | doc §2; `-k latched_position`, `-k given_energy` |
 | conservation (lane brief) | PASS | reference solution: energy drift 0.2–11 mJ of 19.5 J (5 mJ at nominal), stated; the closure's balance is an identity and is not a check | study §"Closure against…"; `-k closure_follows` |
 | convergence: step halved twice (lane brief) | PASS | draw step 0.5/0.25/0.125 mm with closure dt 2/1/0.5 µs: v 57.479 / 57.483 / 57.484 m/s, eff 0.8455 / 0.8456 / 0.8457; reference dt 2/1/0.5 µs: v 58.316 ×3 | `... study frozen_2026_11_29 out.csv --convergence` |
-| tests | see below | own file 14 passed; full suite result at the end of this report | `python -m pytest -q` |
+| tests | PASS | own file 14 passed; full suite 276 tests, all dots to 100 %, no F or E, exit 0 (the run printed no `N passed` summary line; the count is the dots) | `python -m pytest -q` |
 
 ## Assumptions
 
@@ -94,6 +94,7 @@ Noticed and dealt with: string damping had to be introduced. With none, the ring
 - 200, 300 and 350 gr were not run through the reference solution.
 - The plugin was run with real `latch_contact` output for three presets in a scratch script (x values above), not in a test (latch_contact takes 60–90 s on Winder); the tests use a stub frame list.
 - The viewer was not opened; whether it badges this sim as not audited was not checked.
+- Winder: the first full-suite run was stopped by the session's background time limit at 83 % with no failure (about 9 min); the second ran to the end. Logged with the helper.
 - `ops/reports/BAL-02.wip.md` named in the task file did not exist; the rework started from the audit report.
 
 ## For the next lane
