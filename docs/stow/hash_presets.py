@@ -6,7 +6,7 @@ from px2_twin.sims.draw_force.sim import SIM as DRAW_SIM
 from px2_twin.sims.stow_kinematics.sim import SIM as STOW_SIM
 cad=load_snapshot()
 res={}
-for p in ['asbuilt_2026_11_30','asbuilt_2026_12_01','cad_baseline','frozen_2026_11_29','frozen_cad_nut_z16','trigger_v3_candidate']:
+for p in ['asbuilt_2026_11_30','asbuilt_2026_12_01','asbuilt_2026_12_01_gabriel_limits','cad_baseline','frozen_2026_11_29','frozen_cad_nut_z16','trigger_v3_candidate']:
     d=load_preset(p); t=time.time()
     df,_=DRAW_SIM.run(d,cad,{})
     t1=time.time()

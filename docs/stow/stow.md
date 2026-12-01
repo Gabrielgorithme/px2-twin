@@ -2,7 +2,7 @@
 
 STOW-01, 2026-12-01, rework after audit STOW-01.1. Everything below is `simulated` on CAD geometry unless marked `assumed`. Nothing is measured; nothing here is validated.
 
-**Correction (audit STOW-01.1 finding 1).** The slot-play figures of the first submission held the front pin at the end of its arc in every play case and so pushed the rear pin up to 0.094 mm (sim arc) / 0.131 mm (CAD arc) through its own slot end cap. They are withdrawn: stowed top 22.782..22.819, crank margin 0.996 (frozen lever) / 1.046 (as-built), midarm clash top 2.49. With the three slot end caps as stops (§6, `stops.py`) the figures are: **stowed top 22.777..23.228, 3 of 9 play cases over the 23.0 rule**; crank margin **≥ 1.0397 frozen / ≥ 1.0897 as-built** (the rear cap protects the toggle); midarm clash top **≤ 2.103** (CAD arc) / 2.267 (sim arc). The height exceedance is a finding with alternatives (§6.3); nothing is re-sized.
+**Correction (audit STOW-01.1 finding 1).** The slot-play figures of the first submission held the front pin at the end of its arc in every play case and so pushed the rear pin up to 0.094 mm (sim arc) / 0.131 mm (CAD arc) through its own slot end cap. They are withdrawn: stowed top 22.782..22.819, crank margin 0.996 (frozen lever) / 1.046 (as-built), midarm clash top 2.49. With the three slot end caps as stops (§6, `stops.py`) the figures are: **stowed top 22.777..23.228, 3 of 9 play cases over the 23.0 rule**; crank margin **≥ 1.0397 frozen / ≥ 1.0897 as-built** (the rear cap protects the toggle); midarm clash top **≤ 2.103** (CAD arc) / ≤ 2.27 (sim arc: 2.267 as-built, 2.268 frozen lever). The height exceedance is a finding with alternatives (§6.3); nothing is re-sized.
 
 Numbers come from `python docs/stow/stow_check.py` (writes `docs/stow/stow_check.json`, about 5 min on Winder). Presets: `frozen_2026_11_29` and `asbuilt_2026_12_01`; they differ in the stow zone only by the lever (crank 85.0 / 86.4 mm, midarm 126.75 / 125.4 mm), so every number below is the same on both unless two values are given (frozen / as-built).
 
@@ -61,6 +61,8 @@ Checks re-derived (independent, step-free):
 | `stow_return_clearance` | 3.624 | **3.5670** | 3.5641 | 3.5938 |
 | `stow_crank_margin` | 1.0752 / 1.1252 | 1.0752 / 1.1252 | same | **1.0377 / 1.0877** |
 | `stow_lever_floor` | 3.9706 | **3.9180** (φ 63.75°) | 3.9180 | 3.9937 |
+
+The last column is the CAD arc-end pose (φ 104.0001°, the CAD saved pose), 0.002 mm past the rear-cap stop; with the caps as stops the crank margin is 1.0397 / 1.0897 (§6.1).
 
 ## 3. Inputs against the as-built snapshot (`data/cad_snapshots/2026-12-01_asbuilt.json`, CAD-02; plate from CAD-09)
 
@@ -182,7 +184,7 @@ With no play, on the CAD arc the **rear cap engages first**: φ 103.971°, rear 
 | stowed tilt | −55.158 .. −53.816° | −55.298 .. −54.233° | −55.283 .. −54.935° |
 | crank margin, frozen lever | **1.0397** .. 1.1096 | 1.0397 .. 1.1472 | 0.996 .. 1.154 |
 | crank margin, as-built lever | **1.0897** .. 1.1596 | 1.0897 .. 1.1972 | 1.046 .. 1.204 |
-| midarm clash top z (§8) | 1.842 .. **2.103** | 1.846 .. **2.268** | 1.82 .. 2.49 |
+| midarm clash top z (§8) | 1.842 .. **2.103** | 1.846 .. **2.268** (frozen lever; 2.267 as-built) | 1.82 .. 2.49 |
 | check 2 (step-free, window kept) | 3.349 .. 3.832 (nominal 3.594) | 3.320 .. 3.801 (nominal 3.564) | 3.320 .. 3.801 |
 | non-seat clearance at catch | 0.812 .. 0.927 | 0.806 .. 0.923 | 0.806 .. 0.923 |
 
