@@ -10,6 +10,8 @@ import math
 import sys
 from pathlib import Path
 
+import numpy as np
+
 NOM = 517.0
 OVER = 600.0
 STRAIN = 1.0
@@ -25,11 +27,44 @@ def _row(cells):
     return "| " + " | ".join(str(c) for c in cells) + " |"
 
 
+def _valid(c) -> bool:
+    """A case is a result only if its sweep reached the brace and W = dU closes within STR-01's 10 mJ
+    (root_study sets 'valid'; results written before the field existed count as valid)."""
+    return bool(c.get("valid", True))
+
+
+def _why_invalid(c) -> str:
+    why = []
+    if not c.get("starts_at_brace", True):
+        why.append(f"sweep stopped on a solver failure at draw {c['draw_first_mm']:.1f} mm, not at the brace")
+    if not c.get("closes_W_dU_10mJ", True):
+        why.append(f"W - dU = {1000 * c['work_minus_dU_J']:+.1f} mJ, outside STR-01's 10 mJ")
+    return "; ".join(why)
+
+
+def _pointwise(ref: dict, c: dict) -> tuple[float, float, float, int]:
+    """Max |difference| of force, root rotation and lift of c against ref over c's computed sweep points
+    (ref interpolated in draw), and the number of points compared."""
+    tr = ref["track"][: ref["n_points"]]
+    tc = c["track"][: c["n_points"]]
+    d0 = np.array([p["draw_mm"] for p in tr])
+    o = np.argsort(d0)
+    d1 = np.array([p["draw_mm"] for p in tc])
+    k = (d1 >= d0.min()) & (d1 <= d0.max())
+    res = []
+    for key in ("hook_N", "root_rotation_deg", "lift_off_screw_zone_mm"):
+        v0 = np.array([p[key] for p in tr])[o]
+        v1 = np.array([p[key] for p in tc])
+        res.append(float(np.abs(v1[k] - np.interp(d1[k], d0[o], v0)).max()) if k.any() else float("nan"))
+    return res[0], res[1], res[2], int(k.sum())
+
+
 def tables(doc: dict) -> str:
     R = doc["results"]
     out = []
     ok = {k: v for k, v in R.items() if "error" not in v}
     bad = {k: v["error"] for k, v in R.items() if "error" in v}
+    invalid = {k: _why_invalid(v) for k, v in ok.items() if not _valid(v)}
 
     def g(cid):
         return ok.get(cid)
@@ -126,18 +161,24 @@ def tables(doc: dict) -> str:
 
     # 5. cushion, screw
     out.append("### 5. Cushion with a stiffness (squeeze 0.50 mm as preload) and the M3 head as a stop (root+tip)\n")
-    out.append(_row(["case", "peak N", "U J", "fill", "strain %", "cushion N/limb full", "retainer contact s", "root rot deg",
-                     "lift under head mm", "M3 head N/limb", "rear-stop N", "rear-stop strain %", "W−ΔU mJ"]))
-    out.append(_row(["---"] * 13))
+    out.append(_row(["case", "peak N", "U J", "fill", "strain %", "strain + membrane %", "cushion N/limb full",
+                     "retainer contact s", "root rot deg", "lift under head mm", "M3 head N/limb", "rear N/limb at brace",
+                     "brace x", "draw range, mm", "rear-stop N", "rear-stop strain %", "rear-stop strain + membrane %",
+                     "W−ΔU mJ", "valid"]))
+    out.append(_row(["---"] * 19))
     for cid, c in ok.items():
-        if c["case"]["group"] in ("tpu", "screw") or cid in ("root+tip_E35", "root+tip_E40"):
+        if c["case"]["group"] in ("tpu", "screw") or cid in ("root+tip_E30", "root+tip_E35", "root+tip_E40"):
             f_ = c["full"]
             rs = c.get("rear_stop") or {}
             out.append(_row([cid, _f(c["peak_hook_N"]), _f(c["stored_energy_J"], 2), _f(c["fill_factor"], 4),
-                             _f(c["peak_strain_bending_pct"], 3), _f(f_.get("cushion_R_N_per_limb")), _f(f_.get("crown_s"), 2),
+                             _f(c["peak_strain_bending_pct"], 3), _f(c["peak_strain_total_pct"], 3),
+                             _f(f_.get("cushion_R_N_per_limb")), _f(f_.get("crown_s"), 2),
                              _f(f_.get("root_rotation_deg"), 2), _f(f_.get("lift_off_screw_zone_mm"), 3),
-                             _f(f_.get("screw_R_N_per_limb")), _f(rs.get("hook_N")), _f(rs.get("strain_bending_pct"), 3),
-                             _f(1000 * c["work_minus_dU_J"], 2)]))
+                             _f(f_.get("screw_R_N_per_limb")), _f(c["brace"].get("rear_R_N_per_limb")),
+                             _f(c["brace"]["x_B"], 2),
+                             f"{c.get('draw_first_mm', float('nan')):.1f}–{c.get('draw_last_mm', float('nan')):.2f}",
+                             _f(rs.get("hook_N")), _f(rs.get("strain_bending_pct"), 3), _f(rs.get("strain_total_pct"), 3),
+                             _f(1000 * c["work_minus_dU_J"], 2), "yes" if _valid(c) else "**NO**"]))
     out.append("")
 
     # 6. geometry sensitivity
@@ -160,16 +201,39 @@ def tables(doc: dict) -> str:
 
     # 7. convergence
     out.append("### 7. Convergence (root+tip, E 35 unless named)\n")
-    out.append(_row(["case", "root elements", "peak N", "U J", "strain %", "retainer s full", "root rot deg", "lift mm",
-                     "rear-stop N", "W−ΔU mJ"]))
-    out.append(_row(["---"] * 10))
+    out.append("Rows marked NO are not results: the sweep stopped on a solver failure before reaching the brace, so "
+               "peak, energy and W − ΔU over the stroke are not defined; 'W − ΔU on the computed interval' is the "
+               "closure between the first and last computed points.\n")
+    out.append(_row(["case", "root elements", "points", "draw range, mm", "smallest draw step, mm", "peak N", "U J",
+                     "strain %", "retainer s full", "root rot deg", "lift mm", "rear-stop N", "W−ΔU mJ",
+                     "W−ΔU on the computed interval, mJ", "valid"]))
+    out.append(_row(["---"] * 15))
     for cid, c in ok.items():
         if c["case"]["group"] == "convergence" or cid in ("root+tip_E35", "root_E35"):
             f_ = c["full"]
             rs = c.get("rear_stop") or {}
-            out.append(_row([cid, c.get("n_root_elements", "–"), _f(c["peak_hook_N"], 2), _f(c["stored_energy_J"], 3),
+            v = _valid(c)
+            out.append(_row([cid, c.get("n_root_elements", "–"), c["n_points"],
+                             f"{c.get('draw_first_mm', float('nan')):.2f}–{c.get('draw_last_mm', float('nan')):.2f}",
+                             _f(c.get("min_draw_step_mm"), 3),
+                             _f(c["peak_hook_N"], 2) if v else "–", _f(c["stored_energy_J"], 3) if v else "–",
                              _f(c["peak_strain_bending_pct"], 4), _f(f_.get("crown_s"), 3), _f(f_.get("root_rotation_deg"), 3),
-                             _f(f_.get("lift_off_screw_zone_mm"), 4), _f(rs.get("hook_N"), 2), _f(1000 * c["work_minus_dU_J"], 2)]))
+                             _f(f_.get("lift_off_screw_zone_mm"), 4), _f(rs.get("hook_N"), 2),
+                             _f(1000 * c["work_minus_dU_J"], 2) if v else "–", _f(c.get("interval_closure_mJ"), 2),
+                             "yes" if v else "**NO**"]))
+    out.append("")
+    out.append("Pointwise against the default mesh, over each run's computed sweep points (default interpolated in draw):\n")
+    out.append(_row(["case", "points compared", "max abs Δ force at nut, N", "max abs Δ root rotation, deg", "max abs Δ lift, mm"]))
+    out.append(_row(["---"] * 5))
+    for ref_id, cids in (("root+tip_E35", ("root+tip_refine2_E35", "root+tip_refine4_E35", "root+tip_refine8_E35")),
+                         ("root_E35", ("root_refine4_E35",))):
+        ref = g(ref_id)
+        for cid in cids:
+            c = g(cid)
+            if not (ref and c and "track" in c and "track" in ref):
+                continue
+            dh, dr, dl, n = _pointwise(ref, c)
+            out.append(_row([f"{cid} vs {ref_id}", n, f"{dh:.2e}", f"{dr:.2e}", f"{dl:.2e}"]))
     out.append("")
 
     # 8. tip asymmetry
@@ -185,9 +249,13 @@ def tables(doc: dict) -> str:
 
     # 9. limits
     out.append("### 9. Every value above a limit (517 N nominal, 600 N overload at the nut, 1.0 % strain)\n")
+    out.append("Nominal-geometry cases (groups E, side, tpu, screw); valid results only. Geometry, convergence and "
+               "tip-asymmetry variants are in tables 6 to 8.\n")
     out.append(_row(["case", "where", "value", "limit"]))
     out.append(_row(["---"] * 4))
     for cid, c in ok.items():
+        if c["case"]["group"] not in ("E", "side", "tpu", "screw") or not _valid(c):
+            continue
         items = [("full draw, peak force", c["peak_hook_N"], "N"), ("full draw, strain bending", c["peak_strain_bending_pct"], "%"),
                  ("full draw, strain + membrane", c["peak_strain_total_pct"], "%")]
         rs = c.get("rear_stop")
@@ -200,6 +268,11 @@ def tables(doc: dict) -> str:
             if u == "%" and v > STRAIN:
                 out.append(_row([cid, where, _f(v, 3), "1.0 %: exceeded"]))
     out.append("")
+    if invalid:
+        out.append("### Not results (run, but invalid)\n")
+        for k, v in invalid.items():
+            out.append(f"- {k}: {v}")
+        out.append("")
     if bad:
         out.append("### Failed cases\n")
         for k, v in bad.items():

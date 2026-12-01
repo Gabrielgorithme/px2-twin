@@ -50,7 +50,8 @@ import numpy as np
 from scipy.linalg import LinAlgError, solveh_banded
 
 # RearLimbHolder-1, slice z 4.3 of export 2026-11-30_v1, lower envelope facing the limb's +n face
-# (docs/strings/root_geometry.py prints it). n shifted by -0.002 so that the flat is the CAD's n +2.500.
+# (docs/strings/root_geometry.py prints it and checks this tuple). n as read: the flat reads +2.502; the
+# model puts the flat at the CAD's n +2.500 (RootGeometry.rear_flat_n) and uses the rise above 2.502.
 REAR_HOLDER_MESH_SN = (
     (-57.095, 2.305), (-56.9, 2.386), (-56.743, 2.441), (-56.534, 2.468), (-56.502, 2.479), (-56.304, 2.502),
     (-49.969, 2.502), (-43.004, 2.502), (-42.292, 2.511), (-41.644, 2.519), (-41.547, 2.521), (-40.895, 2.554),

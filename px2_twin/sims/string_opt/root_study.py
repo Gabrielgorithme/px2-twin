@@ -36,7 +36,12 @@ def _cases() -> list[dict]:
         for e in (35.0, 40.0):
             c.append(dict(id=f"root+tip_tpu{etpu:.0f}w{wid:.0f}_E{e:.0f}", group="tpu", model="root+tip", E=e,
                           root=dict(tpu_E_MPa=etpu, tpu_width_mm=wid), tip=True))
-    c.append(dict(id="root+tip_screwstop_E35", group="screw", model="root+tip", E=35.0, root=dict(screw_contact=True), tip=True))
+    # M3 head as a rigid stop (the CAD as drawn), at every E (audit STR-10.1 finding 2), and with a cushion
+    for e in (30.0, 35.0, 40.0):
+        c.append(dict(id=f"root+tip_screwstop_E{e:.0f}", group="screw", model="root+tip", E=e, root=dict(screw_contact=True), tip=True))
+    for e in (35.0, 40.0):
+        c.append(dict(id=f"root+tip_screwstop_tpu50w5_E{e:.0f}", group="screw", model="root+tip", E=e,
+                      root=dict(screw_contact=True, tpu_E_MPa=50.0, tpu_width_mm=5.0), tip=True))
     # geometry sensitivity (E 35; positions and strains are E-free without the cushion, forces scale with E)
     geo = [("rear_s-1", dict(rear_shift_s=-1.0)), ("rear_s+1", dict(rear_shift_s=1.0)),
            ("crown_s-1", dict(crown_shift_s=-1.0)), ("crown_s+1", dict(crown_shift_s=1.0)),
@@ -109,6 +114,16 @@ def _run_case(case: dict) -> dict:
     exp = ex["points"] if ex else [None] * len(pts)
     exo = ex["overtravel"] if ex else [None] * len(out.overtravel_points)
     i_pk = int(hooks.argmax())
+    draws = np.array([p.draw_mm for p in pts])
+    w_int = float(np.trapezoid(hooks, draws) / 1000.0)
+    du_int = float(pts[-1].U_J - pts[0].U_J)
+    # validity (audit STR-10.1 findings 1 and 3): the sweep must start at the brace (draw 0) and close
+    # W = dU within STR-01's 10 mJ; a sweep that starts late or does not close is reported, not used
+    # draw_force's own end-of-sweep test (sim.py): the primary string leaves the cam, or the brace is reached;
+    # a sweep that stopped on a solver failure ends before that
+    starts_at_brace = bool(pts[0].u_primary[0] > -0.02 or pts[0].string_x_B >= out.brace.x_B)
+    closes = bool(abs(out.work_hook_J - out.stored_energy_J) <= 0.010)
+    valid = starts_at_brace and closes
     res = dict(
         case=case,
         peak_hook_N=out.peak_hook_N,
@@ -128,6 +143,16 @@ def _run_case(case: dict) -> dict:
         overtravel_note=out.overtravel_note,
         checks={c.id: c.status for c in checks},
         n_points=len(pts),
+        draw_first_mm=float(draws[0]),
+        draw_last_mm=float(draws[-1]),
+        max_draw_gap_mm=float(np.diff(draws).max()) if len(draws) > 1 else None,
+        min_draw_step_mm=float(np.diff(draws).min()) if len(draws) > 1 else None,
+        work_interval_J=w_int,
+        dU_interval_J=du_int,
+        interval_closure_mJ=(w_int - du_int) * 1000.0,
+        starts_at_brace=starts_at_brace,
+        closes_W_dU_10mJ=closes,
+        valid=valid,
         runtime_s=time.time() - t0,
     )
     if ex:
@@ -166,7 +191,9 @@ def main(argv=None):
             print(f"{r['case']['id']:38s} FAILED {r['error']}")
             continue
         print(f"{r['case']['id']:38s} peak {r['peak_hook_N']:7.1f} U {r['stored_energy_J']:6.2f} fill {r['fill_factor']:.4f} "
-              f"eps {r['peak_strain_bending_pct']:.3f} W-dU {r['work_minus_dU_J']*1000:+7.2f} mJ  t {r['runtime_s']:.0f}s")
+              f"eps {r['peak_strain_bending_pct']:.3f} W-dU {r['work_minus_dU_J']*1000:+7.2f} mJ  "
+              f"draw {r['draw_first_mm']:.1f}..{r['draw_last_mm']:.2f} ({r['n_points']} pts) "
+              f"{'valid' if r['valid'] else 'INVALID'}  t {r['runtime_s']:.0f}s")
     print("wrote", a.out)
 
 
