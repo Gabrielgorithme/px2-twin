@@ -129,10 +129,14 @@ An engine sim **defined in** `px2_twin/sims/<pkg>/` reads that package's data. I
 otherwise, so the engine refuses the run before anything runs:
 
 ```
-calibration refused, not ignored: shot_energy.* items and engine sim(s) ['shot_energy'] of
-px2_twin/sims/shot_energy/, which read that package's data and declare no calibration_namespace
-'shot_energy'. Those sims would keep the assumed values while the calibration says otherwise. ...
+calibration refused: shot_energy.* items and engine sim(s) ['shot_energy'] of px2_twin/sims/shot_energy/,
+which read that package's data and declare no calibration_namespace 'shot_energy': those sims would keep
+the assumed values while the calibration says otherwise (refused, not ignored). The sim must take the
+items (SimModule.calibration_namespace, docs/core/calibration.md section 'A sim that reads a package's
+items'); a run that leaves it out (targets) applies them to the models outside the engine
 ```
+(`px2-twin calibrate --file docs/core/calibration_examples/example_E_cam.json`, exit 2; line breaks
+added here.)
 
 That is the state of main on 2026-12-01. BAL-02's `ShotEnergySim` calls `load_mass_model(design, cad)`
 without overrides. Before this rule, on a probe (frozen preset, full DAG, `shot_energy.cam_mass` 22 g

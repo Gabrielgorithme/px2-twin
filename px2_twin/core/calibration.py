@@ -296,8 +296,8 @@ def refuse_ignoring_sims(sims: dict[str, Any], cal: CalibrationData | None) -> N
         txt = "; ".join(f"{ns}.* items and engine sim(s) {names} of px2_twin/sims/{ns}/, which read that "
                         f"package's data and declare no calibration_namespace {ns!r}" for ns, names in bad.items())
         raise ValueError(
-            f"calibration refused, not ignored: {txt}. Those sims would keep the assumed values while the "
-            "calibration says otherwise. The sim must take the items (SimModule.calibration_namespace, "
+            f"{txt}: those sims would keep the assumed values while the calibration says otherwise (refused, "
+            "not ignored). The sim must take the items (SimModule.calibration_namespace, "
             "docs/core/calibration.md section 'A sim that reads a package's items'); a run that leaves it "
             "out (targets) applies them to the models outside the engine"
         )

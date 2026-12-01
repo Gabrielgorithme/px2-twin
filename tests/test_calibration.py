@@ -334,7 +334,7 @@ def test_a_sim_that_would_ignore_its_package_items_refuses_the_run():
     eng.sims = {"pkg_probe": _PkgProbe()}
     assert calib.sim_package(eng.sims["pkg_probe"]) == "shot_energy"
     cal = CalibrationData(items={"shot_energy.cam_mass": _meas(22.0)})
-    with pytest.raises(ValueError, match=r"refused, not ignored.*\['pkg_probe'\].*calibration_namespace 'shot_energy'"):
+    with pytest.raises(ValueError, match=r"\['pkg_probe'\].*calibration_namespace 'shot_energy'.*\(refused, not ignored\)"):
         eng.run(load_preset(PRESET), calibration=cal)
     assert not eng._cache  # refused before any simulation ran
     # an item of another kind does not involve the package's sims
@@ -379,7 +379,7 @@ def test_weighed_cam_reaches_the_engine_energy_balance_or_the_run_raises(chain):
     cal = CalibrationData(items={"shot_energy.cam_mass": _meas(22.0)})
     if se.calibration_namespace != "shot_energy":
         fresh = TwinEngine()
-        with pytest.raises(ValueError, match=r"refused, not ignored.*'shot_energy'"):
+        with pytest.raises(ValueError, match=r"\['shot_energy'\].*\(refused, not ignored\)"):
             fresh.run(design, cad=cad, calibration=cal)
         assert not fresh._cache
         # without the energy balance in the run, the item goes to BAL-01's models outside the engine
