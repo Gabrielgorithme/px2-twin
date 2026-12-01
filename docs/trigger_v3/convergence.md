@@ -1,107 +1,142 @@
 # Trigger v3: solver convergence (TRIG-01, rule R14, review B4)
 
-> **DRAFT (2026-12-01).** Not final: the hold test still reads one-point force spikes at facet transitions as a break (see `ops/reports/TRIG-01.wip.md`). Sections 2, 3 and 5 will change.
-
-2026-11-30, TRIG lane, PC Winder. Every number here is `simulated` (2D latch twin, rigid parts, Coulomb friction,
-quasi-static). Frame B, mm, N, deg. Loads 517 N at the nut. Preset `trigger_v3_candidate`; the as-built instances are
+2026-12-01, TRIG lane, PC Winder. Every number here is `simulated` (2D latch twin, rigid parts, Coulomb friction,
+quasi-static). Frame B, mm, N, deg. Load 517 N at the nut. Preset `trigger_v3_candidate`; the as-built instances are
 the reviewer's (`<onedrive_px2>/DigitalTwin/audit_out/review_runs/{r14,mc,corners}.jsonl`, copied to
-`audit_out/review_runs/`).
+`audit_out/review_runs/`). No check, threshold, window or tolerance band was changed.
 
 ## 1. What changed in the solver
 
-The old trigger pull moved the trigger in steps and let `relax()` push the sear out whenever the sear–trigger overlap
-exceeded 0.004 mm, with no friction at that contact. The sear advanced in jerks and broke wherever the jitter let it
-slip, even with the contact still on the flat (review B4: nominal μ 0.15 3.375° → 2.656° as the step shrank).
-
-Now (`px2_twin/sims/latch_contact/sim.py`, `_LatchSim._static_pull` and helpers):
+**Pull statics (first sessions).** The old trigger pull moved the trigger in steps and let `relax()` push the sear out
+whenever the sear–trigger overlap exceeded 0.004 mm, with no friction at that contact. The sear advanced in jerks and
+broke wherever the jitter let it slip (review B4: nominal μ 0.15 3.375° → 2.656° as the step shrank). Now
+(`px2_twin/sims/latch_contact/sim.py`, `_LatchSim._static_pull` and helpers):
 - Each trigger angle gets its own pose: sear rotated until it touches the trigger, nut until it touches the sear,
   string until it touches the nut. No overlap, no path dependence.
 - Hold test (`_finger_torque`): the release is a 1-DOF motion (trigger forward; sear and nut follow the contact
-  constraints, derivatives by finite difference). The moment balances, with Coulomb friction opposing the actual
-  slip at both contacts, give N_ns, N_st and the finger torque. A finger torque below zero = the trigger runs away =
-  break. Loss of contact = break.
-- The hold is tested on a fixed lattice of 2^-8° (0.0039°), nested in the output grid. The break is bisected on a
-  fixed 2^-12° lattice. Step, half and quarter step therefore test the same angles.
-- The latched pose comes from the same contact solve (the old `relax()` left up to 0.004 mm of step-dependent
-  overlap).
-- The peak pull (R8) is sampled on the hold lattice, not only on the output grid.
-- Unchanged: every check, threshold and window, the generator and the spec, and the legacy pull-force evaluator
-  `_eval_trigger_forces`, which still produces the reported pull and N values.
+  constraints). The moment balances, with Coulomb friction opposing the actual slip at both contacts, give N_ns, N_st
+  and the finger torque. Finger torque below zero = the trigger runs away = break. Loss of contact = break.
+- The hold is tested on a fixed lattice of 2^-6° (0.0156°) nested in the output grid; the break is bisected on a
+  fixed 2^-12° lattice (0.00024°). Step, half and quarter step test the same angles. (The lattice was 2^-8° for
+  one session, to catch the facet spikes below; with the exact contact 2^-6, 2^-8 and 2^-10 agree, section 3, and
+  2^-6 keeps the frozen-baseline tests, which have no exact features, at a workable run time.)
+- The latched pose comes from the same contact solve. The peak pull (R8) is sampled on the hold lattice.
 
-Tests (`px2_twin/sims/latch_contact/test_trig01.py`): step independence at μ 0.05 / 0.30 (preset vs quarter step);
-μ = 0 finger torque equals the virtual work of string + springs (within 3 % / 2 N·mm); energy balance with friction
-at μ 0.15 / 0.30 (finger work = load work + μ·N·|slip| at both contacts, within 0.5 %; normal approach rate < 0.01);
-break monotone in μ; the B4 pose (2.656° at μ 0.15) is held.
+**Exact sear–trigger contact (this session, supervisor direction of 2026-12-01 00:30).** The exported outlines turn
+arcs into facets (24 segments per quarter, then simplified to 0.003 mm). The tail dowel is then a polygon with a
+vertex every 3.75–7.5°, the blade's R0.1 release-edge break has four facets, and the contact normal read from them
+jumped by 5–7° from facet to facet, with one-point spikes at vertex-on-vertex transitions (nominal, μ 0.30:
+finger force 15.17 / −13.82 / +26.11 / 14.52 N at 3.51074 … 3.51367°). The hold test read the spike as a run-away, so
+the break depended on whether the lattice hit it (3.51° at 2^-8, 4.12° at 2^-6).
+
+For that one contact the solver now uses the true features, taken from the generator
+(`trigger_v3.contact_features(parameters)`, the same expressions the outlines are built from):
+- sear tail dowel: a circle (centre and radius, as-built seat deviation included);
+- trigger blade: ground face (line), release-edge break (arc, `edge_break_mm`), spine (line), with the as-built
+  face deviation.
+
+`sim._ExactST` gives the gap, the contact point and the normal in closed form. The touching pose is solved on that gap
+to machine precision; the hold test and the force evaluator read point and normal from it. Safeguards:
+- Features are used only if they lie on the spec's own outlines within 0.005 mm (`_resolve_st_exact`), feature by
+  feature. With the trigger body milled oversize the 7075 stands up to 0.02 mm proud of the spine; the spine is then
+  dropped and the chain ends at the end of the edge break.
+- At every pose, if the faceted outlines (which are inscribed in the true features) overlap by more than 0.003 mm at
+  the exact touching pose, another feature touches first: that pose uses the polygon contact and is counted
+  (`st_fallback_poses`; output field `st_contact_model` = exact / mixed / polygon). Same if the dowel leaves the
+  modelled chain. **In every run of this document the count is 0.**
+- Specs without generator features (e.g. `cad_baseline`) keep the polygon contact.
+
+Not changed: every check and threshold, the generator's outlines and the spec file, the nut–sear contact (still
+faceted, task TRIG-11), the latching and firing phases (`relax()`), and the structure of the legacy force evaluator
+`_eval_trigger_forces` that produces the reported pull and N values (it now reads the sear–trigger point and normal
+from the exact contact).
+
+Effect on the geometry read by the checks (nominal): the exact touching pose differs from the faceted one by up to
+0.019° of sear angle (0.002 mm, the chord sag of the simplified dowel); the contact point at latch moves 0.058 mm
+(the faceted contact sat on a dowel vertex 3.3° off the true tangent point), so R3 reads 0.881 mm instead of 0.940
+and the hold angle −4.50° instead of −4.68°. On the edge break the exact normal differs from the faceted one by up
+to ±3.5°.
+
+Tests (`px2_twin/sims/latch_contact/test_trig01.py`): closed-form answers of `_ExactST` (line, arc, tangent point,
+rotated frame); features on the outlines and exact pose within the chord sag of the faceted pose; no force step above
+0.2 N across 3.50–3.52° at μ 0.30 (the old spike); break equal at hold lattice 2^-6 and 2^-8; oversize trigger body;
+spec without features; and from the first sessions: step independence, μ = 0 virtual work, energy balance with
+friction, break monotone in μ, the B4 pose held.
 
 ## 2. R14: solver step (the acceptance)
 
-`python docs/trigger_v3/convergence_study.py audit_out/trig01/s3/conv_step.json 6 step`. Cases: nominal plus the 7
-as-built instances of the reviewer's worst 20 (`r14.jsonl`), each at μ 0.05, 0.15, 0.30, so the worst 20 (case, μ)
-are covered and 4 more. Steps: 0.05 mm / 0.125° (preset), 0.025 / 0.0625, 0.0125 / 0.03125.
+`python docs/trigger_v3/convergence_study.py audit_out/trig01/s5/conv_step.json 5 step`. Cases: nominal plus the 7
+as-built instances of the reviewer's worst 20 (`r14.jsonl`), each at μ 0.05, 0.15, 0.30: the worst 20 (case, μ) and 4
+more. Steps: 0.05 mm / 0.125° (preset), 0.025 / 0.0625, 0.0125 / 0.03125. This run used the 2^-8° hold lattice.
+STEP6_NOTE
 
 STEP_TABLE
 
-## 3. Audit section D: every internal increment halved twice
+## 3. Hold-test lattice 2^-6, 2^-8, 2^-10°
 
-`python docs/trigger_v3/convergence_study.py audit_out/trig01/s3/conv_internal.json 6 internal`. Preset steps;
-HOLD_SCAN, PULL_SCAN, PULL_DIFF, PULL_PROBE, PULL_ANGLE_TOL and BREAK_LATTICE divided together by 1, 2, 4.
+`python docs/trigger_v3/convergence_study.py audit_out/trig01/s5/conv_lattice.json 5 lattice`. Preset steps. A
+run-away that exists at one lattice and not at another would be a spike or a window narrower than the lattice.
+
+LATTICE_TABLE
+
+## 4. Audit section D: every internal increment halved twice
+
+`python docs/trigger_v3/convergence_study.py audit_out/trig01/s5/conv_internal.json 4 internal` (the last four
+instances in a second pool: same command with `conv_internal_b.json 6 internal mc777_193,mc777_95,mc777_131,mc777_163`).
+Preset steps; HOLD_SCAN, PULL_SCAN, PULL_DIFF, PULL_PROBE, PULL_ANGLE_TOL and BREAK_LATTICE divided together by 1, 2,
+4. The break lattice itself is refined here (2^-12, 2^-13, 2^-14°), so the break may move by up to one coarse lattice
+step, 0.000244°; anything more would be a real dependence.
 
 INTERNAL_TABLE
 
-History: with the first hold lattice (2^-6°) this study found mc777_193 at μ 0.30 breaking at 4.546° at ×1 and at
-4.159° at ×1/2 and ×1/4 (R4 0.229 → 0.290). The 2^-6 scan stepped over a run-away window narrower than 0.0156°;
-the first angle that is not held is the physical break, so the lattice is now 2^-8°. The same run showed the peak
-pull of mc777_102 rising by 2.0–3.6 N at quarter step (sampled on the output grid only); fixed as above. Both
-results are in `audit_out/trig01/s2/` (git-ignored).
+INTERNAL_NOTE
 
-## 4. Geometry discretisation: NOT converged (open, filed as SUP-1796078470)
+## 5. What is still discretised
 
-At pre-break the sear's Ø2 tail dowel rolls over the trigger blade spine's R0.1 edge break (contact render
-`python -m tools.latch_audit --preset trigger_v3_candidate --tool-r 1.0`, frame `pre_break`; same zone as review B2).
-The generator exports arcs as facets (QS = 24 quad segments, then simplify to 0.003 mm), so the contact normal turns
-in jumps of 5–7° (nominal trace: 18.4° → 22.8° at 3.0°, 29.7° at 3.44°, 35.7° at 3.94°, 41.3° at 4.125°), and the
-break lands on a jump at every μ. Refining the export (QS × k, simplify / k, everything else unchanged):
-`python docs/trigger_v3/facet_study.py audit_out/trig01/s2/facet_nominal.json 4 nominal 1,2,4,8` (and `16`).
+**Facet resolution of the export** (`python docs/trigger_v3/facet_study.py audit_out/trig01/s5/facet_nominal.json 2
+nominal 1,2,4`: arcs regenerated with QS × k segments and simplify / k, everything else unchanged):
 
 FACET_TABLE
 
-Reading: the released spec (k = 1) is off by about +0.2° (μ 0.15) and −0.17° (μ 0.30) in break, +0.05 mm in R3 and
-up to +0.05 mm in R4 against k = 8–16, which agree within 0.04° and 0.006 mm. R4 at μ 0.30 is below 0.3 at every
-k. Since R3/R4 use a windowed-turning corner measure on the vertices (CORNER_TURN_DEG 30° over 0.25 mm), their value
-depends on where facet vertices fall. This is a property of the geometry export and of a check definition, not of
-the solver step, and it is now the largest numerical uncertainty in the trigger numbers: about ±0.2° on the break and
-±0.05 mm on R3/R4. Fix options for the follow-up task:
-(a) export the spec at k ≥ 8 (new spec file; the released spec stays frozen), simplest, about +60 % run time;
-(b) analytic contact for the round features (dowels and edge breaks as true circles), exact, more code;
-(c) a corner measure from the generator's feature list instead of vertex turning: changes a check definition, so it
-needs a park and Gabriel's or the supervisor's decision.
+With the faceted sear–trigger contact the same study moved the break by up to 0.29° (μ 0.30: 4.124 / 4.413 / 4.368 /
+4.321° at k = 1, 2, 4, 8), R3 by 0.065 mm and R4 by 0.08 mm. Now: break within 0.005°, R3 and R4 within 0.001 mm,
+hold angle unchanged. What is left comes from the nut–sear contact, which is still polygon on polygon: the nose
+dowel bears on the catch face through whichever of its vertices is deepest, so the contact point sits up to
+±0.05 mm (r 1.5 mm × 3.75°/2) from the true tangent point, N_st at latch changes by 3 % with k (237 / 232 / 234 N)
+and the pull by 0.3–1.0 N. When the deepest vertex changes during the pull the finger force steps (nominal μ 0.30:
+N_ns 793 → 778 N at 4.75°, +0.8 N on the finger). If such a step fell within one hold-lattice step of the break,
+the break could depend on the lattice by up to about 0.035° (0.8 N at 23 N/°). It did not happen in any of the 24
+(case, μ) here. Making that contact exact is TRIG-11 (supervisor's direction: this task is limited to the
+sear–trigger contact). Request SUP-1796078470 covers it.
 
-## 5. What the converged solver says about the rules (nominal, preset spec, k = 1)
+**R3 / R4 measure to facet vertices.** The checks take the distance from the contact point to the nearest convex
+corner vertex of the faceted outline (windowed turning, 30° in 0.25 mm). The contact point is now exact; the corner
+is still wherever the export put a vertex on the R0.1 break (first vertex at the tangent point at k = 1, which is
+why R3 reads the 0.881 mm flat land). This is a check definition and was not touched.
 
-| μ | break (R7: 2–4°, ≥ 1.5) | R3 (0.8–1.0) | R4 (≥ 0.3) | hold (R6) | pull, legacy (R8) |
-|---|---|---|---|---|---|
-| 0.05 | 3.406 | 0.940 | 0.405 | −4.68 | 18.6 |
-| 0.15 | 3.923 | 0.940 | 0.322 | −4.68 | 27.7 |
-| 0.30 | **4.124 FAIL** | 0.940 | **0.292 FAIL** | −4.68 | 37.4 |
+**Two breaks on round numbers.** mc777_95 at μ 0.30 breaks at 4.500000° and mc777_102 at μ 0.15 at 3.750000°. Both
+were traced: the finger force crosses zero smoothly just before (−0.003 N at 4.5°, slope −19.5 N/°; −0.004 N at
+3.75°, slope −23 N/°), so the first lattice point not held is the round one. Coincidence, not a grid effect
+(scratch script `trace_case.py` in the lane scratch folder, not in git).
 
-Against the old solver at the preset step (review: 2.375 / 3.375 / 3.875°) the break is 0.25–1.0° later: friction at
-the sear–trigger contact now resists the run-away. Dry (μ 0.30), R7 and R4 fail at nominal; worst instance
-mc777_193 breaks at 4.159° at μ 0.30. At μ ≤ 0.15 R7 and R4 pass at nominal and in all 7 instances except
-mc777_95 at μ 0.15 (4.078°, R7 FAIL) and mc777_163 at μ 0.15 (4.019°, R7 FAIL). These are design results for TRIG-06
-and TRIG-07, not convergence results.
+## 6. What the converged solver says about the rules
 
-## 6. Pull models disagree (for TRIG-04, filed as SUP-1796079103)
+Values, not fixes: these are design results for TRIG-04, TRIG-06 and TRIG-07.
 
-`python docs/trigger_v3/pull_models.py 0,1,2,3`: finger force at r 38 mm, nominal, 517 N.
+FAILS_TABLE
 
-| μ | 0° statics / legacy | 1° | 2° | 3° |
-|---|---|---|---|---|
-| 0.05 | 19.83 / 18.63 | 17.75 / 16.72 | 15.66 / 14.79 | 4.43 / 4.50 |
-| 0.15 | 34.07 / 27.71 | 31.80 / 25.97 | 29.52 / 24.21 | 14.56 / 14.63 |
-| 0.30 | 58.72 / 37.36 | 56.06 / 35.91 | 53.39 / 34.40 | 25.75 / 25.80 |
+Against the faceted contact (nominal 3.406 / 3.923 / 4.124° at the 2^-6 lattice) the break is now 3.376 / 3.757 /
+4.307°: the facets were worth −0.03 / −0.17 / +0.18°. Against the old stepping solver at the preset step (review:
+2.375 / 3.375 / 3.875°) it is 0.4–1.0° later, because friction at the sear–trigger contact resists the run-away.
 
-Up to 2.9° the sear is driven deeper into the nut (dsear/dtrig +0.14 … +0.05) and the string is lifted
-(dnut/dtrig −0.083 … −0.031): the self-closing hold at work. The legacy evaluator fixes the friction directions as if
-the sear were already releasing, so friction helps the finger. From 3° on, the sear opens and the two models agree
-within 0.07 N. If the statics are right (they pass the virtual-work and energy tests), R8 fails at 517 N:
-58.7 N > 45 N dry, 34.1 N > 30 N at μ 0.15. TRIG-01 did not switch the reported pull to the new model.
+## 7. Pull models disagree (for TRIG-04, filed as SUP-1796079103)
+
+`python docs/trigger_v3/pull_models.py 0,1,2,3,3.5`: finger force at r 38 mm, nominal, 517 N.
+
+PULL_TABLE
+
+Up to about 3.05° the sear is driven deeper into the nut (dsear/dtrig +0.14 … 0) and the string is lifted: the
+self-closing hold at work. The legacy evaluator fixes the friction directions as if the sear were already releasing,
+so friction helps the finger. Once the sear opens the two models agree (3.5°; at μ 0.05 the sear has already broken there, 3.376°). If the statics are right (they pass the
+virtual-work and energy tests), R8 fails at 517 N at μ 0.15 and 0.30. TRIG-01 did not switch the reported pull to
+the new model.

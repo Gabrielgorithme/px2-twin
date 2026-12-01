@@ -1185,9 +1185,10 @@ class _LatchSim:
     PULL_ANGLE_TOL_DEG = 1e-6   # touching angle resolution
     PULL_PROBE_DEG = 0.01       # overlap used to read the contact point and normal of a touching pair
     BREAK_LATTICE_DEG = 2.0 ** -12  # break resolution (0.000244 deg); grid steps 0.25 / 2^n sit on it exactly
-    HOLD_SCAN_DEG = 2.0 ** -8   # hold-test lattice (0.0039 deg); the trigger output step is a multiple of it.
-    # 2^-6 missed a run-away window narrower than 0.0156 deg (mc777_193, mu 0.30: 4.546 deg at 2^-6, 4.159 at 2^-7
-    # and 2^-8; docs/trigger_v3/convergence.md)
+    HOLD_SCAN_DEG = 2.0 ** -6   # hold-test lattice (0.0156 deg); the trigger output step is a multiple of it.
+    # With the exact sear-trigger contact the break is the same at 2^-6, 2^-8 and 2^-10 in all 24 (case, mu) of
+    # docs/trigger_v3/convergence.md section 3. (With faceted outlines 2^-6 stepped over one-point force spikes at
+    # facet transitions that 2^-8 hit: neither was right. Specs without exact features still have them.)
     PULL_DIFF_DEG = 2.0 ** -9   # trigger increment for the release-motion derivatives (0.002 deg)
     # Exact sear-trigger contact (_ExactST): at the exact touching pose the faceted outlines, which are inscribed in
     # the true features, must not overlap. More overlap than the export's chord tolerance (trigger_v3.SIMPLIFY_MM)

@@ -181,9 +181,10 @@ def test_no_one_point_force_spike_on_the_edge_break():
 
 @pytest.mark.parametrize("mu", [0.15, 0.30])
 def test_break_is_independent_of_the_hold_lattice(mu, monkeypatch):
-    """The break found on a 2^-6 deg hold lattice equals the one found on 2^-8 (default)."""
+    """The break found on the default 2^-6 deg hold lattice equals the one found on 2^-8."""
     a = _run(mu, 0.05, 0.125)
-    monkeypatch.setattr(S._LatchSim, "HOLD_SCAN_DEG", 2.0 ** -6)
+    assert S._LatchSim.HOLD_SCAN_DEG == 2.0 ** -6
+    monkeypatch.setattr(S._LatchSim, "HOLD_SCAN_DEG", 2.0 ** -8)
     b = _run(mu, 0.05, 0.125)
     assert a["st_contact_model"] == "exact" and a["st_fallback_poses"] == 0
     assert a["sear_break_deg"] == b["sear_break_deg"]
