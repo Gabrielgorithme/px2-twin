@@ -226,12 +226,18 @@ The deep bond line hardly matters (0.7 %). The tip gap and the chamfer matter th
 
 **Mesh convergence and why the candidate is r 0.12.** The root peak is not monotone in the mesh, because the generator's arc is a polygon and the peak moves between facets. Bond-lost root, MPa per kN, worst combinations, at h_root 0.004 / 0.002 / 0.001 / 0.0005:
 
-@@CONV@@
+| Variant | 0.004 | 0.002 | 0.001 | 0.0005 | tip face intact (same levels) | root intact |
+|---|---|---|---|---|---|---|
+| `A7 nominal tip 0.75, r 0.12` | 734.0 | 904.3 | 804.2 | 806.8 | 874.5 / 878.4 / 877.2 / 877.5 | 308.0 / 323.6 / 309.4 / 308.5 |
+| `A7 tip 0.74, r 0.12` | 785.7 | 865.2 | 817.2 | 820.1 | 890.8 / 890.5 / 889.7 / 889.4 | 323.9 / 350.9 / 315.6 / 349.1 |
+| `A7 nominal: rebate 0.45 (tip 0.75), r 0.10` | 840.7 | 947.5 | 855.9 | 891.6 | 876.8 / 877.9 / 876.9 / 873.6 | 325.9 / 370.8 / 356.1 / 401.8 |
+
+×0.8477 for 517 N run max, ×0.9838 for 600 N. `fe.convergence_by_variant`. The 0.002 mesh is the one that overshoots: for r 0.12 at tip 0.75 it reads 766.6 MPa at 517 N, 0.4 % over the allowable. That mesh is not the basis; the two finest are, and they agree within 0.4 %.
 
 - **r 0.12:** the two finest meshes agree within 0.4 % on the bond-lost root and 0.2 % on the tip face. The 0.002 mesh overshoots by 12 %. At 517 N the largest finest-mesh value gives 9 % margin on the root.
 - **r 0.10:** the finest meshes give 856 and 892 MPa per kN, 4 % apart. That is 726–756 MPa at 517 N against 763.5, so 1–5 % margin inside a 4 % numerical scatter (and 803 on the 0.002 mesh). Not a pass to build on.
 
-That is why the candidate's root band starts at 0.12. The bond-intact root scatters about 10 % between meshes (316–401 MPa per kN) but stays under 45 % of the allowable at every level.
+That is why the candidate's root band starts at 0.12. The bond-intact root scatters about 10 % between meshes (308–402 MPa per kN) but stays under 45 % of the allowable at every level.
 
 **The tip face governs** at 1.2 % (tip 0.74) and 2.6 % (tip 0.75) under the fatigue allowable at 517 N. It is mesh-stable.
 

@@ -27,7 +27,7 @@ A7 values are at the thinnest tip the fit sequence allows (0.74). The latch runs
 
 Found and fixed on the way:
 1. **End-back chamfer.** A tip thicker than 0.65 puts the insert's outboard back corner 0.033 outside the released outline (8.088 vs 8.055 from the nut pivot). A ground 0.20–0.25 chamfer brings it back inside (8.050).
-2. **FE root peaks are mesh-sensitive.** The 0.002 mesh overshoots the root by 12 %. A7 is judged on the 0.001 mesh with a four-level check.
+2. **FE root peaks are mesh-sensitive.** The 0.002 mesh overshoots the root by 12 %; for r 0.12 at tip 0.75 it reads 766.6, 0.4 % over. A7 is judged on the 0.001 mesh, with a four-level check whose two finest levels agree within 0.4 %.
 3. **Tipping cases in the FE.** Bond-lost load positions with no equilibrium could be counted as stress results when the contact iteration did not settle. They are now excluded and listed as tipping.
 4. **Renders.** The A6 / A7 renders drew the chamfer-to-root void as 7075. Holes are now drawn.
 5. **The rework-2 R9c "segment rule"** is a midpoint test and not a consistent bonded length (section 3 of the note).
@@ -44,7 +44,7 @@ Found and fixed on the way:
 | Fit sequence gives rebate − step 0.00..+0.02 over the whole step band with a ground insert; tip study at the thinnest tip; corner strips as reliefs | PASS | Insert first (tip 0.75–0.76 by micrometer); step skimmed to R − 0.01 and accepted by 0.02 feelers. FE at tip 0.74. Floor reliefs 0.02–0.05 over 0.8 / 1.05 | note §4 |
 | Steel bought hardened, grade `assumed`, no heat treatment; inspection means for every toleranced feature; microscope only to see, with a reference; end-mill corner requirement | PASS | M2 HSS preferred (HRC 62–65 `assumed`). Every feature checked by micrometer, feelers or microscope with a blade in view. Any Ø2 end-mill corner works (the corner never forms a surface) | note §4 |
 | SUP 22:45: carry A7 through R9b, R9c run max, R5, R11, latch runs, fit, spec; A's numbers beside; root margin with sensitivity to root radius and bond line; (b) if A7 fails | PASS, with r 0.12–0.13 | Table above. Sensitivity at 517 N, tip 0.74: r 0.08 / 0.10 / 0.12 → 798.7 (fails) / 737.0 / 692.7. Deep bond line 0.02 / 0.08: ±0.7 %. Tip gap 0.02 / 0.10: 657.1 / 692.7. (b) not makeable in ground hardened steel and does not unload the root (note §7). No band widened | `python docs/trigger_v3/trig03_A7.py fe_fine ...` |
-| Tests | PASS | `test_trig03_A7.py` 13 passed. Full suite: @@SUITE@@ | `python -m pytest -q` |
+| Tests | PASS | `test_trig03_A7.py` 12 passed (with `test_trig03_rework4.py`: 22 passed, 1 strict xfail = option A's bond-lost root). Full suite: @@SUITE@@ | `python -m pytest -q` |
 
 ## Assumptions
 

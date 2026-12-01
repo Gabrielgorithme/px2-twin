@@ -138,11 +138,11 @@ A6_PANELS = [("A6: insert 1.0 ground from hardened stock, rebate 0.35 x 2.4, s_i
              ("A6 inboard end: wall relief 1.05 x 0.04, filed land", 0.0, "in", 1.0),
              ("A6 catch edge: outline as released (step clipped to R8)", 0.0, "out", 1.0)]
 A7_PANELS = [("A7: insert 1.2 ground from hardened stock, rebate 0.45 x 2.4 (tip 0.75), s_in 3.4", 0.0, None, 1.0),
-             ("A7 shoulder, drawn seated: root R 0.10 (wheel corner), 7075 chamfer 0.10, floor relief 0.04", 0.0, "sh", 0.5),
+             ("A7 shoulder, drawn seated: root R 0.12 (wheel corner), 7075 chamfer 0.12, floor relief 0.04", 0.0, "sh", 0.5),
              ("A7 shoulder, heel bond line b 0.08 (insert lifted): bearing flat h - b - c - e", 0.08, "sh", 0.5),
              ("A7 shoulder, b 0.02 (thinnest line): root radius clears the chamfer", 0.02, "sh", 0.5),
              ("A7 inboard end: wall relief 1.05 x 0.04, pocket 0.2 deeper than A6", 0.0, "in", 1.0),
-             ("A7 catch edge: outline as released (step clipped to R8); 7075 under the tip", 0.0, "out", 1.0)]
+             ("A7 catch edge: end-back chamfer 0.20 keeps the insert inside the released outline", 0.0, "out", 1.0)]
 
 
 def render_a6(key="optA6", panels=None, label="TRIG-03 rework 4, variant A6"):
