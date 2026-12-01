@@ -114,6 +114,32 @@ def detail(job: dict) -> dict:
     # membrane bound (map_report convention): the full axle load as axial force on 2 limbs of area w*t
     r["strain_membrane_pct"] = 100.0 * m.axle_full.F_N / (2.0 * REF_E * 1000.0 * job["width"] * T)
     r["strain_total_pct"] = r["strain_bend_pct"] + r["strain_membrane_pct"]
+    # STR-09's own bending + membrane field (max over s, E-free), where the solver gives it
+    st9 = [p.strain_total_pct for p in out.points if p.strain_total_pct is not None]
+    r["strain_total_str09_pct"] = max(st9) if st9 else None
+    r["Lp_mm"], r["Ls_mm"] = float(out.Lp_mm), float(out.Ls_mm)
+    r["min_Tp_N"] = min([out.brace.Tp_N] + [p.Tp_N for p in out.points])
+    r["min_Ts_N"] = min([out.brace.Ts_N] + [p.Ts_N for p in out.points])
+    # plan-view distance from the post centre to the primary string (cam tangent -> string at the nut), every pose:
+    # the post screw head at groove z 21.18 stands about 23.68 against the primary at 23.89 (CAD-10 r4, 0.21 mm),
+    # so a head under the primary is flagged (head radius taken as the flange R 7.5, an upper bound: assumed)
+    dmin = 1e9
+    for p in out.points:
+        a = np.array(p.primary_tangent_xy, float)
+        b = np.array((p.string_x_B, p.kink_y_B if p.kink_y_B is not None else 0.0), float)
+        ab = b - a
+        tpar = float(np.clip(np.dot(np.array(post) - a, ab) / max(np.dot(ab, ab), 1e-12), 0.0, 1.0))
+        dmin = min(dmin, float(np.linalg.norm(np.array(post) - (a + tpar * ab))))
+    r["post_to_primary_min_mm"] = dmin
+    r["head_under_primary"] = bool(dmin < post_numbers()["flange_R"])
+    r["geometry"] = dict(axle=[list(out.brace.axle_xy)] + [list(p.axle_xy) for p in out.points],
+                         limb_brace=out.brace.limb_xy, limb_full=out.points[-1].limb_xy,
+                         sec_tan_brace=list(out.brace.secondary_tangent_xy),
+                         sec_tan_full=list(out.points[-1].secondary_tangent_xy),
+                         pri_tan_brace=list(out.brace.primary_tangent_xy), brace_x=out.brace.x_B,
+                         pri_tan_full=list(out.points[-1].primary_tangent_xy), full_x=out.points[-1].string_x_B)
+    if job["width"] > 25.0 + 1e-9:
+        r["stack"] = stack_z(job["width"])
     return r
 
 

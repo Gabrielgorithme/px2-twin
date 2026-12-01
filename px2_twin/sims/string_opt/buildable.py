@@ -369,7 +369,7 @@ def main(argv=None):
     if a.stage == "points":
         from px2_twin.sims.string_opt.buildable_points import run_points
 
-        run_points(store, a.workers)
+        run_points(store, a.workers, families=tuple(a.families.split(",")))
         return
     reg = regions()
     res_path = OUT / "search_results.json"
