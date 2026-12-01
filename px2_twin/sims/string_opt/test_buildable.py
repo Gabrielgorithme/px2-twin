@@ -1,0 +1,74 @@
+"""STR-13 tests: the feasible set is read from the merged CAD-10 file, and the family rules do what they say.
+No draw_force solve here (cheap)."""
+
+from __future__ import annotations
+
+import math
+
+import pytest
+
+from px2_twin.sims.string_opt import buildable as B
+from px2_twin.sims.string_opt.buildable_report import stack_z
+
+
+def test_numbers_come_from_the_cad_files():
+    p = B.post_numbers()
+    assert p["flange_R"] == 7.5 and p["post_keepout_R"] == 8.0 and p["pose_margin"] == 3.0
+    assert p["groove_z_new"] == 21.18 and p["groove_z_slot"] == 20.0
+    assert B.R6_END_CAD11 == pytest.approx(132.079)
+    assert B.KEEP_OUT == pytest.approx(42.565, abs=1e-3)
+
+
+def test_regions_are_symmetric_pairs_and_contain_cad10_points():
+    reg = B.regions()
+    env = B.envelope()
+    roomy = env["anchors"]["roomy_pair_for_B(-165,-15)"]["point"]
+    assert B.in_region(reg["body"], *roomy)
+    # the slot as drawn: today's knob is on it, 5.0 mm long
+    assert reg["slot"].length == pytest.approx(5.0, abs=0.02)
+    assert B.in_region(reg["slot"], -188.19, 27.68)
+    # the symmetric body region is the smaller one: the -Y front-pin hardware stands 9.0 mm proud
+    assert reg["body"].area < reg["body_plus_y_only"].area
+    # along the front-pin travel the -Y rule (|y| >= 29.5) binds the pair: y 25 at x -120 is out
+    assert not B.in_region(reg["body"], -120.0, 25.0)
+    # B(-165, -15) and the withdrawn pocket points are not in any region
+    for x, y in ((-165.0, 15.0), (-171.5, 21.0), (-174.0, 21.0), (-176.5, 21.0)):
+        assert not any(B.in_region(reg[k], x, y) for k in ("body", "between", "ear", "slot"))
+
+
+def _row(**kw):
+    r = dict(status="ok", track="mesh", post_axle_min_mm=60.0, brace_x=-40.0, strain_pct=0.70, axle_full_N=200.0,
+             peak_N=400.0, stored_J=10.0, fill=0.30, stroke_mm=145.0, pri_leave_brace_deg=140.0)
+    r.update(kw)
+    return r
+
+
+def test_family_rules():
+    r = _row()
+    e1 = B.evaluate(r, "P1_w30")
+    assert e1["ok"] and e1["E_J"] == pytest.approx(517.0 * 0.30 * 0.145)
+    assert e1["width"] == pytest.approx(B.width_for_peak(400.0, 5.0))
+    assert B.evaluate(r, "P1_w25")["why"] == "width"  # 25.85 mm needed
+    e2 = B.evaluate(_row(peak_N=300.0), "P2")
+    assert e2["ok"] and e2["width"] == 30.0 and e2["E_J"] == pytest.approx(10.0 * B.k_section(30.0))
+    e2 = B.evaluate(_row(peak_N=300.0), "P2")
+    e25 = B.evaluate(_row(peak_N=300.0), "P2_w25")
+    assert e25["width"] == 25.0 and e25["E_J"] < e2["E_J"]
+    # strain over the cap
+    assert B.evaluate(_row(strain_pct=0.9), "P2")["why"] == "strain"
+    # keep-out, catch, track
+    assert B.evaluate(_row(post_axle_min_mm=40.0), "P2")["why"] == "cam_keep_out_STR02"
+    assert B.evaluate(_row(brace_x=-30.0), "P2")["why"] == "brace_forward_of_catch"
+    assert B.evaluate(_row(track="twin"), "P2")["why"] == "track"
+    # CAD-11 flag
+    assert B.evaluate(_row(pri_leave_brace_deg=100.0), "P2")["flat"] is True
+    # 600 N cap cuts the width
+    big = B.evaluate(_row(peak_N=600.0), "P2")
+    assert big["peak_N"] == pytest.approx(600.0) and big["width"] < 30.0
+
+
+def test_stack_grown_outward():
+    s = stack_z(30.0)
+    assert s["z_centres"] == pytest.approx([4.3 - 2.5, 42.5 + 2.5])
+    assert s["lower_limb_z"][1] == pytest.approx(16.8) and s["upper_limb_z"][0] == pytest.approx(30.0)
+    assert stack_z(25.0)["grown_per_side_mm"] == 0.0

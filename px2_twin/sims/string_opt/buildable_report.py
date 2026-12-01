@@ -1,0 +1,177 @@
+"""STR-13: details of each pick (one full solve at its own width) and the tables of docs/strings/buildable.md.
+
+For every pick (search_results.json and points_results.json in audit_out/str13, plus today's build):
+- draw_force at the pick's width, E 35 (forces at E 30 and 40 by the exact E scaling, tested in test_sweep.py);
+- hand force at the grip with carriage_statics on the as-built lever (preset asbuilt_2026_12_01: lever,
+  plates_sliders, carriage sections), the draw design otherwise the frozen one;
+- force at the rear stop, STR-09's way (positions.solve_positions at positions_string_x_B.rear_stop, on the hooks'
+  outer face) - the merged STR-09 method;
+- cable force on the post through the whole draw (magnitude, direction in B), its peak and where; the moment into
+  the carrier at the root CAD-10 names (OutPlateV2 face y 12.5 for a body-plate bracket; the riser front edge
+  x -235.64 for a between-limbs bracket; the M6 screw in the ear for a new Tensioner);
+- the limb stack for widths over 25 mm (CAD-10 section 4: inner faces z 16.80 / 30.00 kept, centres moved out).
+
+Usage: python -m px2_twin.sims.string_opt.buildable_report --workers 4
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+from px2_twin.core.cad_import import load_snapshot
+from px2_twin.core.engine import load_preset
+from px2_twin.sims.string_opt.buildable import (
+    CAP_P1, CAP_P2, OUT, R6_END_CAD11, ROOT, T, envelope, k_section, post_numbers, regions, in_region, edge_distance,
+    strain_total,
+)
+from px2_twin.sims.string_opt.mesh_track import primary_track
+from px2_twin.sims.string_opt.metrics import run_metrics, with_overrides
+from px2_twin.sims.string_opt.sweep import (
+    CATCH_SEAT_X, KNOB_WITH_CABLE_R, POST0, PRESET, REF_E, cam_swept_radius, membrane_strain_pct, ref_cable_length,
+)
+
+ASBUILT = "asbuilt_2026_12_01"
+BOLT_EFF = 0.65  # assumed (North Star 3)
+TARGET_STORED_J = 41.0
+PARTS_WIDE = "LimbClamp x4, LimbClampSpacer x4, M4x12 x8 (stack grown ~(w-25) per pair, CAD-10 section 4)"
+
+
+def stack_z(width: float) -> dict:
+    """Limb z centres and faces with the stack grown outward (inner faces kept at 16.80 / 30.00)."""
+    env = envelope()
+    lo_c, hi_c = env["z_band"]["limb_faces_z"]["centres"]
+    g = max(0.0, width - 25.0) / 2.0
+    zc = (lo_c - g, hi_c + g)
+    return dict(z_centres=[zc[0], zc[1]], lower_limb_z=[zc[0] - width / 2, zc[0] + width / 2],
+                upper_limb_z=[zc[1] - width / 2, zc[1] + width / 2], grown_per_side_mm=g)
+
+
+def _design(dlp, ls_abs, post, width, E=REF_E, section_mode="scaled_25mm"):
+    cad = load_snapshot()
+    base = load_preset(PRESET)
+    ls0 = ref_cable_length(POST0, cad)
+    d = with_overrides(base, delta_Lp_mm=float(dlp), delta_Ls_mm=float(ls_abs) - ls0, secondary_post_B=tuple(post),
+                       limb_width_mm=float(width), limb_thickness_mm=T, E_GPa=float(E), section_mode=section_mode)
+    return d, cad
+
+
+def detail(job: dict) -> dict:
+    """Full solve of one pick at its own width, E 35."""
+    from px2_twin.sims.carriage_statics.sim import SIM as CS
+    from px2_twin.sims.string_opt.positions import holders, solve_positions
+
+    post = (float(job["x"]), float(job["y"]))
+    d, cad = _design(job["dLp"], job["ls"], post, job["width"])
+    with primary_track("mesh"):
+        out, m = run_metrics(d, cad)
+        ab = load_preset(ASBUILT)
+        dab = d.model_copy(update={k: getattr(ab, k) for k in ("lever", "plates_sliders", "carriage")})
+        cs, _ = CS.run(dab, cad, {"draw_force": out})
+        csf, _ = CS.run(d, cad, {"draw_force": out})
+        pos = json.loads((ROOT / "docs" / "strings" / "positions_metrics.json").read_text(encoding="utf-8"))
+        x_rear = float(pos["positions_string_x_B"]["rear_stop"])
+        try:
+            _, res = solve_positions(d, cad, {"rear_stop": x_rear}, kink_y=holders(d, cad)["hook_outer"]["kink_y"])
+            rear = res["rear_stop"]
+        except Exception as e:  # reported, not hidden
+            rear = dict(error=str(e)[:120])
+    hand = max(cs.points, key=lambda p: p.hand_N)
+    handf = max(csf.points, key=lambda p: p.hand_N)
+    # cable force on the post through the draw: Ts along post -> secondary tangent
+    states = [("brace", 0.0, out.brace)] + [("draw", p.draw_mm, p) for p in out.points]
+    cab = []
+    for name, dr, st in states:
+        tvec = np.array(st.secondary_tangent_xy, float) - np.array(post)
+        u = tvec / np.linalg.norm(tvec)
+        cab.append(dict(draw_mm=dr, Ts_N=float(st.Ts_N), Fx=float(st.Ts_N * u[0]), Fy=float(st.Ts_N * u[1]),
+                        dir_deg=float(math.degrees(math.atan2(u[1], u[0])))))
+    pk = max(cab, key=lambda c: c["Ts_N"])
+    r = dict(
+        job=job, status="ok", peak_N=m.peak_hook_N, stored_J=m.stored_energy_J, fill=m.fill_factor, stroke_mm=m.stroke_mm,
+        brace_x=m.brace_x_B, catch_margin_mm=CATCH_SEAT_X - m.brace_x_B, strain_bend_pct=m.peak_strain_pct,
+        cam_rot_deg=m.cam_rotation_deg, brace_Tp_N=m.brace_Tp_N, brace_Ts_N=m.brace_Ts_N,
+        axle_full_N=m.axle_full.F_N, hand_asbuilt_N=float(hand.hand_N), hand_asbuilt_at_draw_mm=float(hand.draw_mm),
+        hand_frozen_lever_N=float(handf.hand_N), work_err_mJ=m.work_energy_diff_J * 1000.0,
+        rear_stop=dict(string_x_B=x_rear, holder="hook_outer", **({k: rear.get(k) for k in ("hook_N", "strain_pct", "Tp_N", "Ts_N")}
+                                                                    if "error" not in rear else rear)),
+        cable_on_post=dict(peak_Ts_N=pk["Ts_N"], at_draw_mm=pk["draw_mm"], dir_deg_at_peak=pk["dir_deg"],
+                           brace=cab[0], full=cab[-1], curve=cab[:: max(1, len(cab) // 40)] + [cab[-1]]),
+        curve=dict(draw=[p.draw_mm for p in out.points], hook=[p.hook_N for p in out.points]),
+        pri_leave_brace_deg=None,
+    )
+    from px2_twin.sims.string_opt.sweep import post_axle_fields
+    pa = post_axle_fields(out, post)
+    r.update(pri_leave_brace_deg=pa["pri_leave_brace_deg"], pri_leave_full_deg=pa["pri_leave_full_deg"],
+             post_axle_min_mm=pa["post_axle_min_mm"], sec_leave_max_deg=pa["sec_leave_max_deg"],
+             flat_at_brace=bool(pa["pri_leave_brace_deg"] < R6_END_CAD11),
+             flange_to_cam_pitch_mm=pa["post_axle_min_mm"] - cam_swept_radius() - post_numbers()["flange_R"])
+    # membrane bound (map_report convention): the full axle load as axial force on 2 limbs of area w*t
+    r["strain_membrane_pct"] = 100.0 * m.axle_full.F_N / (2.0 * REF_E * 1000.0 * job["width"] * T)
+    r["strain_total_pct"] = r["strain_bend_pct"] + r["strain_membrane_pct"]
+    return r
+
+
+def root_moment(carrier: str, post, F: dict) -> dict:
+    """Moment into the carrier root, N*m, from the cable force at its peak (in-plane, groove z 21.18)."""
+    x, y = post
+    if carrier in ("body", "point_body"):
+        arm = abs(y) - 12.5  # OutPlateV2 outer face (CAD-10 carriers.Body_plates_+Y.material.face_y)
+        mz = abs(-arm * F["Fx"])  # r = (0, arm): Mz = rx Fy - ry Fx
+        return dict(root="OutPlateV2 outer face y 12.5", arm_mm=arm, M_bend_inplane_Nm=mz / 1000.0,
+                    M_upper_bound_Nm=F["Ts_N"] * arm / 1000.0)
+    if carrier in ("between", "point_between"):
+        arm = x - (-235.64)  # riser front edge (CAD-10 carriers.Between_limbs_+Y.material.riser.x)
+        my = abs(arm * F["Fy"])
+        return dict(root="RiserLeft front edge x -235.64", arm_mm=arm, M_bend_inplane_Nm=my / 1000.0,
+                    M_upper_bound_Nm=F["Ts_N"] * arm / 1000.0)
+    if carrier == "ear":
+        h = post_numbers()["groove_z_slot"] - (12.9 + 18.0) / 2.0
+        return dict(root="M6 screw at the ear mid-plane z 15.45 (CAD-10 names no root for a new ear)", arm_mm=h,
+                    M_upper_bound_Nm=F["Ts_N"] * h / 1000.0)
+    return dict(root="today's slot, no new carrier")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--workers", type=int, required=True)
+    a = ap.parse_args(argv)
+    jobs = picks_to_detail()
+    with ProcessPoolExecutor(max_workers=a.workers) as ex:
+        res = list(ex.map(detail, jobs))
+    (OUT / "details.json").write_text(json.dumps(res, indent=1))
+    print(len(res), "details")
+
+
+def picks_to_detail() -> list[dict]:
+    """One job per (carrier, family) pick at its width; P2 picks at 25 and at 30 mm; today's build first."""
+    jobs = [dict(name="today", carrier="slot", fam="today", x=POST0[0], y=POST0[1], dLp=20.0,
+                 ls=ref_cable_length(POST0), width=20.0)]
+    for fn in ("search_results.json", "points_results.json"):
+        p = OUT / fn
+        if not p.exists():
+            continue
+        for key, v in json.loads(p.read_text()).items():
+            if v.get("E", -1) <= 0:
+                continue
+            car, fam = key.split("|")
+            from px2_twin.sims.string_opt.sweep import width_for_peak
+            from px2_twin.sims.string_opt.buildable import Store, _key, evaluate
+            st = Store()
+            cap = CAP_P1 if fam.startswith("P1") else CAP_P2
+            row = st.cache[_key(v["x"], v["y"], v["ls"], cap)]
+            fams = ["P2_w25", "P2"] if fam == "P2" else [fam]
+            for f in fams:
+                ev = evaluate(row, f)
+                jobs.append(dict(name=key + ("" if f == fam else "_w25"), carrier=car, fam=f, x=v["x"], y=v["y"],
+                                 dLp=row["dLp_mm"], ls=v["ls"], width=round(ev["width"], 3)))
+    return jobs
+
+
+if __name__ == "__main__":
+    main()
