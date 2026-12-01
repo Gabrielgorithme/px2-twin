@@ -60,9 +60,11 @@ Both presets keep the same 2 latch FAILs (corner distance, hold angle); the latc
 | 1 | reports the known drift 85.0 / 126.75 vs 86.4 / 125.4 | PASS | `python -m tools.drift --preset frozen_2026_11_29 --quiet` prints `[DRIFT] lever.crank_radius_mm twin 85 \| CAD 86.4` (source `D6@Sketch1@PlateArm`) and `lever.midarm_length_mm twin 126.75 \| CAD 125.4` (`D14@Sketch1@PlateMidarmV2`). Test `test_known_drift_crank_and_midarm`. |
 | 2 | every DesignSpec value with a CAD counterpart is compared, CAD source named | PASS for the 41 values a source gives (27 from snapshots, 14 from a quoted value, tagged `MATCH-DOC` when they match); 9 have a counterpart that no source gives and are listed as `pending`, not compared | 41/41 `Cad` fields reach match / drift / explained on both presets, each with a non-empty source (`test_cad_fields_are_all_compared`, `test_every_compared_row_names_its_cad_source`). `--strict` fails on the 9 `pending`: slider y extents (2), nut stop angles (2), trigger finger radius, nut/sear contact radius, nut and sear material, grip radius. |
 | 3 | frozen presets untouched; corrected values in a new preset | PASS | `data/presets/asbuilt_2026_11_30.json` is new on this branch. `test_frozen_files_untouched` pins the SHA-256 of `cad_baseline`, `frozen_2026_11_29`, `frozen_cad_nut_z16` and `2026-11-29_baseline.json`. `git diff origin/main --stat -- data/presets` shows only the new file. |
-| 4 | runs from the CLI, non-zero on unexplained drift | PASS | `python -m tools.drift` and `python -m px2_twin.cli drift`: exit 1 on frozen and on asbuilt; exit 0 on a CAD copy without the two asymmetries (`test_cli_zero_on_a_clean_symmetric_cad`, real readers); exit 1 for each of the 56 CAD edits of `CASES`; exit 1 with `unread` rows when a feature or the CAD-00 file is missing; exit 2 for an unknown preset or an unparsable file; exit 3 for a snapshot file not listed in `KNOWN_SNAPSHOTS`. |
+| 4 | runs from the CLI, non-zero on unexplained drift | PASS | `python -m tools.drift` and `python -m px2_twin.cli drift`: exit 1 on frozen and on asbuilt; exit 0 on a CAD copy without the two asymmetries (`test_cli_zero_on_a_clean_symmetric_cad`, real readers); exit 1 for each of the 55 CAD edits of `CASES` (27 before this rework, 28 new); exit 1 with `unread` rows when a feature or the CAD-00 file is missing; exit 2 for an unknown preset or an unparsable file; exit 3 for a snapshot file not listed in `KNOWN_SNAPSHOTS`. |
 
-Tests: see the last section of "What I did not do or check" for the exact runs.
+Tests: see the last lines of "What I did not do or check" for the exact runs.
+
+Existing test lines changed in this rework (`git diff 8c737c1 HEAD -- tests/test_drift.py | grep "^-"`; logged in `ops/decisions/CORE.md`): the two crank-dowel cases and one CLI assertion expect the row `derived:crank_pin_dowel_d` instead of `plates_sliders.dowel_d_mm` (finding 3 asked for exactly that; a new test asserts the field stays `match`); the expected set of cross-check rows grew by 9; the set of fields where `asbuilt` differs from `frozen` gained the nock tang; the `_slot` helper finds a slot on any of the four plates. Nothing was removed or loosened. The only tolerance change is the tightening of finding 5.
 
 ## Assumptions
 
@@ -109,7 +111,7 @@ I kept b. The Winkler dowel bending goes as 1/d³ (187.5 MPa at Ø3.0, `simulate
 - I did not rerun the simulation chain for `asbuilt_2026_11_30` after changing the nock tang; the evidence that it is unchanged is that no simulation reads the field (grep above) and that the full test suite passes.
 - Test runs: `python -m pytest -q tests/test_drift.py` → 84 passed on the final code. Full suite `python -m pytest -q`: result and commit in the line below.
 
-FULL_SUITE_LINE
+Full suite, `python -m pytest -q` on commit `9c6a277` (final code merged with `origin/main`; the commits after it touch only this report): 130 tests, 0 failed, exit 0, one third-party StarletteDeprecationWarning. Output in `C:\PX2workun\CORE.scratch\pytest_rework2_final.txt` (the project's `-q -q` setting prints dots and no count; 130 is the number of dots, 84 of them in `tests/test_drift.py`). The run takes about 10 minutes on WINDER.
 
 ## For the next lane
 
