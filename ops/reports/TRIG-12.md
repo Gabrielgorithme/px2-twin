@@ -159,6 +159,10 @@ the audit's 15 mm pad. The whole edge is unusable, because near the top the norm
   - the spring specs (§5);
   - that a finger feature is required.
 - **TRIG-02.** The spine Hertz on the envelope forces is 4930 / 5310 MPa (517 / 600 N).
+- **Viewer (VIS).** `px2_twin/web/3d/cycle.js` draws the frames' `N_ns_N` / `N_st_N` as contact forces. After this
+  merges they are the force envelope (the largest any held state can carry), not the advancing-pull forces. Those
+  are in `latched_pull_models` and per model in the output. A label "envelope" next to the arrows would say so.
+  After merging main into this branch (e770aec), the viewer, drift and cycle-contract tests pass: 168, exit 0.
 - **API.**
   - `_LatchSim.seat_is_cad(sinfo)`, `governing_keys(models, sinfo)`, `governing(models, sinfo)`,
     `force_envelope(info, models, sinfo)`; `info["lin_senses"]` from `_finger_torque`.
