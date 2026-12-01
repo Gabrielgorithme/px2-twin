@@ -7,7 +7,7 @@ Cam, limb and string poses through the stroke come from the twin's `draw_force` 
 Run from an empty scratch folder (outputs are written to the current directory), with the venv python, in this order:
 
     python <tools>/cad10/runsims.py      # sims.json: draw_force for the CAD strings, today's build and the STR-02 picks
-    python <tools>/cad10/analyse.py      # static_slices.pkl: static parts sectioned at z 18.0..23.0 (step CAD10_DZ, default 0.25), plus the mechanism at full draw and the front-pin travel (mech.py, from CAD-02's snapshot)
+    python <tools>/cad10/analyse.py      # static_slices.pkl: static parts sectioned at z 18.0..23.0 (step CAD10_DZ, default 0.25), plus the mechanism from full draw to the rear stop and the front-pin travel (mech.py, from CAD-02's snapshot)
     python <tools>/cad10/envelope.py     # sweeps.pkl: cam / tip clamp / limb / primary-string sweeps
     python <tools>/cad10/posemargin.py   # posemargin.json: simulated full draw against the CAD Load pose; checks M_POSE covers it
     python <tools>/cad10/main.py         # free.pkl: free post-centre region (R 8.0), without and with the pose margin
@@ -16,7 +16,7 @@ Run from an empty scratch folder (outputs are written to the current directory),
     python <tools>/cad10/anchors.py      # anchors_check.json: cable checks for each pick at its own anchor
     python <tools>/cad10/anchors2.py     # anchors2.json: in the way, nearest points (edge, and recommended with margin)
     python <tools>/cad10/search165.py    # search165.json: nearest clean anchor to B(-165,-15)
-    python <tools>/cad10/fulldraw.py     # fulldraw.json: the cocking mechanism at full draw (CAD-02 placement) against the cable and the posts
+    python <tools>/cad10/fulldraw.py     # fulldraw.json: the cocking mechanism at full draw and at the rear stop (CAD-02 placement) against the cable, today's knob hardware and the posts
     python <tools>/cad10/limbw.py        # limbw.json: first part met growing each limb outward/inward in z
     python <tools>/cad10/contact.py      # contact.json: z band over which each holder bears on each limb
     python <tools>/cad10/passes.py       # passes.json: what today's cable passes, Load and Preload (3D distances)

@@ -1,10 +1,12 @@
-"""The cocking mechanism at full draw against the cable and the candidate posts.
+"""The cocking mechanism at full draw and at the rear stop against the cable and the candidate posts.
 The envelope already keeps the mechanism out (analyse.py adds it through mech.py). This script reports the numbers.
 The Load configuration has the string at the nut but the lever, midarm and carriage stowed. CAD-02's snapshot
 (data/cad_snapshots/2026-12-01_asbuilt.json, key full_draw_pose) places those 31 components at full draw (crank angle 133.6 deg).
-That placement is derived from CAD geometry; it is not a SolidWorks solve, and only this one pose exists (nothing between stow and full draw).
-Here the pack meshes are put on those transforms and compared with
+That placement is derived from CAD geometry; it is not a SolidWorks solve.
+The rear stop (rear pin x -183.52, 2.73 mm behind full draw, reached on every cocking stroke) is placed from it in mech.py.
+Here the pack meshes are put in the three poses (stowed, full draw, rear stop) and compared with
   - today's cable (CAD Load pose), in 3D;
+  - today's knob hardware, mesh to mesh;
   - a post (R 7.5) at each candidate point, in two z bands: the knob itself (18.0..22.0) and the knob with today's screw stack under it (6.4..22.0).
 Output: fulldraw.json. Run after anchors2.py and search165.py."""
 import json, os, re, numpy as np
@@ -14,21 +16,26 @@ from anchors import cable
 from passes import closest
 from shapely.geometry import Point
 from shapely.ops import unary_union
-from mech import FD, placed as _placed, outboard_summary
+from mech import FD, placed as _placed, outboard_summary, rear_stop_summary
 R_FLANGE = 7.5
 BANDS = {'knob_z18.0_22.0': (18.0, 22.0), 'knob_and_screw_stack_z6.4_22.0': (6.4, 22.0)}
 def placed(name, pose):
-    return _placed(name, 'full_draw' if pose == 'full_draw' else 'stow')
+    return _placed(name, {'stow_Load': 'stow', 'full_draw': 'full_draw', 'rear_stop': 'rear_stop'}[pose])
 def footprint(tri, zlo, zhi, step=0.25):
+    """XY footprint of the part within the z band, both ends of the band included (audit CAD-10.2 finding 2: a leaning part is
+    nearest at the top of the band). A level on one of the part's own end faces is taken 1e-4 inside it."""
     a, b = tri[:, :, 2].min(), tri[:, :, 2].max()
-    zs = [z for z in np.arange(max(a, zlo) + 0.01, min(b, zhi), step)]
-    return unary_union([section(tri, z).buffer(0) for z in zs]) if zs else None
+    lo, hi = max(a + 1e-4, zlo), min(b - 1e-4, zhi)
+    if hi < lo: return None
+    zs = sorted(set([float(z) for z in np.arange(lo, hi, step)] + [float(hi)]))
+    return unary_union([section(tri, z).buffer(0) for z in zs])
 if __name__ == '__main__':
     names = list(FD['transforms'])
     out = dict(source='data/cad_snapshots/2026-12-01_asbuilt.json full_draw_pose (CAD-02): ' + FD['provenance'], definition=FD['definition'],
-               limits='one pose only; not a SolidWorks solve; no interference check exists at full draw (CAD-02 report). The closer-bushing orientation at full draw is unresolved there.',
+               limits='two poses (full draw, rear stop) and the front-pin travel; not a SolidWorks solve; no interference check exists at full draw or at the rear stop (CAD-02 report). The closer-bushing orientation at full draw is unresolved there.',
+               rear_stop=rear_stop_summary(),
                components=len(names), groups=sorted({v['group'] for v in FD['transforms'].values()}))
-    M = {p: {n: placed(n, p) for n in names} for p in ('stow_Load', 'full_draw')}
+    M = {p: {n: placed(n, p) for n in names} for p in ('stow_Load', 'full_draw', 'rear_stop')}
     # 1. extents
     ext = {}
     for p in M:
@@ -101,7 +108,7 @@ if __name__ == '__main__':
                         if best is None or dd < best['flange_gap_xy_mm']: best = dict(flange_gap_xy_mm=round(float(dd), 2), part=n.split('/')[-1])
                     r[p][b] = best
             posts[label][side] = dict(point=[round(float(qq[0]), 2), round(float(qq[1]), 2)], **r)
-    out['posts_against_the_mechanism'] = dict(rule='XY gap from an R 7.5 flange at the point to the nearest of the 31 mechanism parts, over the stated z band (sections every 0.25 mm). Negative: the part is under or over the flange in that band.',
+    out['posts_against_the_mechanism'] = dict(rule='XY gap from an R 7.5 flange at the point to the nearest of the 31 mechanism parts, over the stated z band (sections every 0.25 mm, both ends of the band included). Negative: the part is under or over the flange in that band.',
                                               bands={k: list(v) for k, v in BANDS.items()}, posts=posts)
     json.dump(out, open('fulldraw.json', 'w'), indent=1)
     print(json.dumps(ext, indent=1)); print(json.dumps(cab, indent=1))

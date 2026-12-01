@@ -61,7 +61,7 @@ snap = {
     "polygons": "GeoJSON-like, B (x, y), simplified to 0.25 mm; the areas quoted beside them are those of the unsimplified regions",
     "measured_values": 0,
     "tools": "data/cad_exports/tools/cad10 (README.md gives the order)",
-    "mechanism_at_full_draw": "derived from CAD geometry by CAD-02 (full_draw_pose.transforms, pin_paths): one pose and the front-pin travel; not a SolidWorks solve, no interference check",
+    "mechanism_at_full_draw_and_rear_stop": "derived from CAD geometry: CAD-02's full-draw placement (full_draw_pose.transforms, pin_paths), the rear stop placed from it (mech.py: rear pin x -183.52, 2.73 mm behind full draw), and the front-pin travel from the rear stop forward; not a SolidWorks solve, no interference check",
     "solidworks": "not opened by this task; no CAD file written",
   },
   "frame_check": {
@@ -69,7 +69,7 @@ snap = {
     "residuals_mm": {"nut pivot": 0.0033, "trigger pivot": 0.0033, "lever pivot": 0.0033, "sear pivot": 0.0035},
     "max_residual_mm": 0.0035,
   },
-  "cad02_snapshot": "merged (data/cad_snapshots/2026-12-01_asbuilt.json). Its values are cited in cad02_cited. Its full-draw placement of the lever, midarm and carriage (31 components; derived from CAD geometry, not a SolidWorks solve) and its pin paths are in the envelope as keep-outs and reported in full_draw. The Load configuration itself has the string at the nut and the mechanism stowed.",
+  "cad02_snapshot": "merged (data/cad_snapshots/2026-12-01_asbuilt.json). Its values are cited in cad02_cited. Its full-draw placement of the lever, midarm and carriage (31 components; derived from CAD geometry, not a SolidWorks solve) and its pin paths are in the envelope as keep-outs, from full draw back to the rear stop (rear pin x -183.52, the rearmost pose of every cocking stroke; audit CAD-10.2), and reported in full_draw. The Load configuration itself has the string at the nut and the mechanism stowed.",
   "cad02_cited": cad02_cited(),
   "full_draw": fd,
   "pose_margin": pm,

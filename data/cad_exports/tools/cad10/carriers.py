@@ -15,7 +15,7 @@ def holes_near(region, n, z, axis=2, within=5.0):
                 out.append(dict(part=n.split('/')[-1], centre=[round(hp.centroid.x, 2), round(hp.centroid.y, 2)], size=[round(b[2]-b[0], 2), round(b[3]-b[1], 2)]))
     return out
 import mech
-PINS_OUT = mech.outboard_summary()      # CAD-02 full-draw placement and pin paths
+PINS_OUT = mech.outboard_summary()      # CAD-02 full-draw placement and pin paths, and the rear stop
 C = {}
 # 1. Tensioner ears. As drawn, the post stands where its M6 screw can stand: on the axis of the knob slot, nowhere else.
 #    Anywhere else on the ear is a remade Tensioner (the slot moved or left out).
@@ -90,7 +90,7 @@ for side, sg in (('+Y', 1), ('-Y', -1)):
         post_centre_region_with_pose_margin=rnd(regm), area_with_pose_margin_mm2=round(regm.area, 1),
         openings_in_face_above_z15=holes,
         pin_hardware_outboard_of_this_face=PINS_OUT,
-        bracket_seat_on_the_face='the front-pin hardware runs along the front slot at z 14.0..20.0 and stands %.1f mm (+Y) / %.1f mm (-Y) proud of the face, from x %.1f forward; the rear-pin hardware the same at z 3.0..9.0. A bracket bolted to this face must leave those two bands free out to that reach: what is left of the rail above the front slot is z 20.0..23.0 (3.0 mm), and the web between the slots z 9.0..14.0' % (PINS_OUT['front_pin']['beyond_the_plate_face_mm']['plus_y'], PINS_OUT['front_pin']['beyond_the_plate_face_mm']['minus_y'], PINS_OUT['front_pin']['x_at_full_draw'][0]))
+        bracket_seat_on_the_face='the front-pin hardware runs along the front slot at z 14.0..20.0 and stands %.1f mm (+Y) / %.1f mm (-Y) proud of the face, from x %.1f forward; the rear-pin hardware the same at z 3.0..9.0. A bracket bolted to this face must leave those two bands free out to that reach: what is left of the rail above the front slot is z 20.0..23.0 (3.0 mm), and the web between the slots z 9.0..14.0' % (PINS_OUT['front_pin']['beyond_the_plate_face_mm']['plus_y'], PINS_OUT['front_pin']['beyond_the_plate_face_mm']['minus_y'], PINS_OUT['front_pin']['x_at_rear_stop'][0]))
 # 4. Between the limbs of a pair (z 16.80..30.00): forward of the riser no carrier; the riser plates fill the gap at the root
 for side, sg in (('+Y', 1), ('-Y', -1)):
     strip = box(-265.67, 12.5, 14.0, 140) if sg > 0 else box(-265.67, -140, 14.0, -12.5)
