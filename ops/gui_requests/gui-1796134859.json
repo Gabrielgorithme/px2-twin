@@ -1,0 +1,7 @@
+{
+ "id": "gui-1796134859",
+ "time": "2026-12-01T15:21:00+01:00",
+ "by": "CAD",
+ "text": "Restart SolidWorks on the MSI. SLDWORKS.exe pid 12584 is hung (Not Responding since 14:46, about 100 % of one core, window title shows [PlateMidarmV2]). Nothing in it needs saving: PlateMidarmV2 was opened read-only-in-practice and never edited. Please end pid 12584 (Task Manager > End task, or taskkill /PID 12584 /F), wait 10 s, start SolidWorks again and leave it with no document open. If a 'save changes?' prompt appears, answer Don't Save. The two old 'SOLIDWORKS Error Report' (SLDEXITAPP) windows can be closed. Expected: sw_ping answers with no active document. The CAD lane's kill was denied by its permission system.",
+ "status": "open"
+}
