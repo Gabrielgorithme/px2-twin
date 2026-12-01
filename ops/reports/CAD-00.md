@@ -7,7 +7,7 @@ Branch `task/CAD-00`, 1 commit, 2026-11-30. Read-only task: no SolidWorks file w
 - **Frame check.** Load world = B within 0.0035 mm at the nut, sear, trigger and lever pivots.
 - **Position snapshot.** `data/cad_snapshots/2026-11-30_CAD-00_positions.json`: 211 components, Load (saved) and Preload (as solved). Baseline written up in `docs/cad/CAD-00_baseline_2026-11-30.md`.
 
-Things found (all `measured from CAD`):
+Things found (all geometry read from the CAD, nothing measured):
 
 | Finding | Numbers |
 |---|---|
