@@ -799,6 +799,8 @@ class _LatchSim:
 
         ex = parts.get("st_exact")
         self.st_exact = _ExactST(ex["dowel_c"], ex["r"], ex["chain"]) if (ex and self.searB and self.trigB) else None
+        ex = parts.get("ns_exact")
+        self.ns_exact = _ExactST(ex["dowel_c"], ex["r"], ex["chain"]) if (ex and self.searB) else None
 
         self.kin = _Kin(c)
         self.tMax = min(float(c["travelMax"]), self.kin.tAvail)
@@ -826,6 +828,9 @@ class _LatchSim:
         self.peak_models: dict[str, float] = {}
         self.st_exact_poses = 0
         self.st_fallback_poses = 0
+        self._ns_mode: str | None = None    # nut-sear contact of the current pull pose: "exact" / "poly" (TRIG-11)
+        self.ns_exact_poses = 0
+        self.ns_fallback_poses = 0
         self.set_pose()
         s = _to_world(self.pose, c["string"]["seat"])
         self.sx, self.sy = s[0], s[1]
@@ -1370,10 +1375,15 @@ class _LatchSim:
         rotating from the closed side of `ref` in direction d. Same search as _first_contact, on the exact gap,
         bisected to machine precision so the pose does not depend on `ref`."""
         sear, trig, ex = self.searB, self.trigB, self.st_exact
+        return self._first_contact_gap(sear, lambda: ex.eval(sear, trig)["gap"], d, ref)
+
+    def _first_contact_gap(self, B: _Body, gap_now, d: float, ref: float) -> float | None:
+        """Rotate B from the closed side of `ref` in direction d until the exact gap gap_now() (evaluated at B's
+        current angle) closes; bisected to machine precision. None when B is free over PULL_FREE_DEG."""
 
         def gap(a: float) -> float:
-            sear.set(a)
-            return ex.eval(sear, trig)["gap"]
+            B.set(a)
+            return gap_now()
 
         back = self.PULL_BACKOFF_DEG
         while gap(ref - d * back) <= 0.0:
@@ -1399,8 +1409,30 @@ class _LatchSim:
                 hit = mid
             else:
                 free = mid
-        sear.set(free)
+        B.set(free)
         return free
+
+    def _nut_on_sear(self, ref_nut: float) -> float | None:
+        """Touching angle of the nut on the sear (TRIG-11): the nose cross dowel (true circle) on the nut's catch
+        blade (true face line, catch edge break, insert end) when the features are known and nothing else touches
+        first, the polygon contact otherwise. Sets self._ns_mode. The nut turns in +1 (closing on the sear), as in
+        the polygon search."""
+        nut, sear = self.nut, self.searB
+        self._ns_mode = "poly"
+        if self.ns_exact is not None:
+            ex = self.ns_exact
+            n = self._first_contact_gap(nut, lambda: ex.eval(sear, nut)["gap"], 1.0, ref_nut)
+            if n is not None:
+                e = ex.eval(sear, nut)
+                ct = _deepest(nut, sear)
+                if not e["on_end"] and not (ct and ct["depth"] > self.ST_GUARD_MM):
+                    self._ns_mode = "exact"
+                    self.ns_exact_poses += 1
+                    return n
+        n = self._first_contact(nut, sear, True, 1.0, ref_nut)
+        if n is not None and self.ns_exact is not None:
+            self.ns_fallback_poses += 1
+        return n
 
     def _sear_on_trigger(self, ref_sear: float) -> float | None:
         """Touching angle of the sear on the trigger: exact dowel-on-blade contact when the features are known and
@@ -1473,7 +1505,7 @@ class _LatchSim:
         s = self._sear_on_trigger(ref["sear"])
         if s is None:
             return False
-        n = self._first_contact(nut, sear, True, 1.0, ref["nut"])
+        n = self._nut_on_sear(ref["nut"])
         if n is None:
             return False
         # string: pulled forward (-x in N) onto the nut at its latched height
@@ -1556,7 +1588,12 @@ class _LatchSim:
         nut, sear, trig = self.nut, self.searB, self.trigB
         sg_open = self._sear_open_sign()
         tg = 1.0 if float(self.cfg["parts"]["trigger"]["spring"]) <= 0.0 else -1.0   # pull direction of trigger.deg
-        c_ns = self._contact_force_dir(nut, sear, (nut, self.PULL_PROBE_DEG))
+        if self._ns_mode == "exact":
+            e = self.ns_exact.eval(sear, nut)              # true point; (ux, uy) = chain (nut) -> dowel = force on the sear,
+            # negated: c_ns carries the force ON THE NUT, as _contact_force_dir(nut, sear, ...) does
+            c_ns = ((e["x"], e["y"]), (-e["ux"], -e["uy"]))
+        else:
+            c_ns = self._contact_force_dir(nut, sear, (nut, self.PULL_PROBE_DEG))
         if self._st_mode == "exact":
             e = self.st_exact.eval(sear, trig)             # true contact point and normal, no probe overlap
             c_st = ((e["x"], e["y"]), (e["ux"], e["uy"]))
@@ -1565,15 +1602,15 @@ class _LatchSim:
         if c_ns is None or c_st is None:
             return None, {}
         n0, s0, t0 = nut.deg, sear.deg, trig.deg
-        sx0, sy0, mode0 = self.sx, self.sy, self._st_mode
+        sx0, sy0, mode0, nmode0 = self.sx, self.sy, self._st_mode, self._ns_mode
         h = self.PULL_DIFF_DEG
         if not self._pull_pose(deg + h, self._pose_ref()):
             self.nut.set(n0); self.searB.set(s0); self.trigB.set(t0); self.sx, self.sy = sx0, sy0
-            self._st_mode = mode0
+            self._st_mode, self._ns_mode = mode0, nmode0
             return None, {}
         dn, ds, dt = (nut.deg - n0) / h, (sear.deg - s0) / h, (trig.deg - t0) / h
         nut.set(n0); sear.set(s0); trig.set(t0); self.sx, self.sy = sx0, sy0
-        self._st_mode = mode0
+        self._st_mode, self._ns_mode = mode0, nmode0
 
         cross = lambda r, v: r[0] * v[1] - r[1] * v[0]
         vel = lambda w, r: (-w * r[1], w * r[0])          # omega x r, per unit trigger rotation
@@ -1787,7 +1824,7 @@ class _LatchSim:
             fail_deg = deg
             break
         if fail_deg is None:
-            self._st_mode = None
+            self._st_mode = self._ns_mode = None
             return None, peak
         if last_ok is None:
             brk = 0.0
@@ -1828,7 +1865,7 @@ class _LatchSim:
             neutral_deg=None))
         self.trig_pull_override_deg = fail_deg
         self.pull = 0.0
-        self._st_mode = None
+        self._st_mode = self._ns_mode = None
         for _ in range(6):
             self.relax(2)
             frames.append(self._snapshot_frame("fire"))
@@ -1987,6 +2024,8 @@ class _LatchSim:
             "sear_break_deg": sear_break_deg,
             "st_exact_poses": self.st_exact_poses,
             "st_fallback_poses": self.st_fallback_poses,
+            "ns_exact_poses": self.ns_exact_poses,
+            "ns_fallback_poses": self.ns_fallback_poses,
             "ok": bool(cap and released and m["maxInterf"] < 0.05),
         }
         return res, frames, trigger_curve
@@ -2016,16 +2055,27 @@ def _eval_trigger_forces(
     if sim.searB is None or sim.trigB is None or sim.holder != "nut":
         return zero
 
-    old_n = sim.nut.deg
-    sim.nut.set(old_n + 0.05)
-    ct_ns = _deepest(sim.nut, sim.searB)
-    sim.nut.set(old_n)
-    if ct_ns is None:
-        return zero
+    # Nut-sear contact (TRIG-11): the exact nose-dowel-on-catch-blade contact when its features are known and the
+    # dowel is on them (within ST_EXACT_REACH_MM), unless the pull statics found that another feature touches first
+    # at this pose (_ns_mode "poly"); the polygon probe otherwise.
+    exn = getattr(sim, "ns_exact", None)
+    e_ns = exn.eval(sim.searB, sim.nut) if (exn is not None and getattr(sim, "_ns_mode", None) != "poly") else None
+    if e_ns is not None and (e_ns["on_end"] or e_ns["gap"] > ST_EXACT_REACH_MM):
+        e_ns = None
+    if e_ns is not None:
+        n_ns = (e_ns["ux"], e_ns["uy"])                 # nut -> sear: force on the sear from the nut
+        c_ns = (e_ns["x"], e_ns["y"])
+    else:
+        old_n = sim.nut.deg
+        sim.nut.set(old_n + 0.05)
+        ct_ns = _deepest(sim.nut, sim.searB)
+        sim.nut.set(old_n)
+        if ct_ns is None:
+            return zero
 
-    sgn_ns = -1.0 if ct_ns["inB"] else 1.0
-    n_ns = (sgn_ns * ct_ns["nx"], sgn_ns * ct_ns["ny"])
-    c_ns = (ct_ns["x"], ct_ns["y"])
+        sgn_ns = -1.0 if ct_ns["inB"] else 1.0
+        n_ns = (sgn_ns * ct_ns["nx"], sgn_ns * ct_ns["ny"])
+        c_ns = (ct_ns["x"], ct_ns["y"])
     rn = (c_ns[0] - sim.nut.px, c_ns[1] - sim.nut.py)
     rs = (c_ns[0] - sim.searB.px, c_ns[1] - sim.searB.py)
 
@@ -2138,6 +2188,81 @@ def profile_spec_sha256(spec_file: str | None) -> str | None:
     return hashlib.sha256(resolve_profile_spec_path(spec_file).read_bytes()).hexdigest()
 
 
+# TRIG-11: export resolutions, as refinement factors of the generator's export (arcs in trigger_v3.QS * k segments,
+# chord tolerance trigger_v3.SIMPLIFY_MM / simplify_div).
+#
+# EXPORT_FACET_K: the outlines the mechanics run on (contact searches, relax, interference). 1 = the committed spec
+# file. Break, hold, pull, N_ns and N_st are identical at k = 1, 2, 4, 8, 16, 32 in all 24 (case, mu) of nominal and
+# the reviewer's worst 20 (both contacts of the pull statics are exact): docs/trigger_v3/convergence.md 8.2 / 8.7.
+#
+# CORNER_EXPORT_K: the outlines the corner measure of R1 / R3 / R4 is read on. The measure (distance to the nearest
+# vertex on a convex corner, CORNER_TURN_DEG within CORNER_WINDOW_MM) is unchanged; it reads VERTICES, so it is only
+# as good as the export. With the chord tolerance refined as 1/k (the TRIG-01 levels) the simplification still drops
+# the vertex at an edge break's tangent point at some k and the value jumps by up to 0.0086 mm between k = 8, 16
+# and 32 (mc777_55, mc777_163, mc777_95). Refined as 1/k^2 (simplify_div = k^2) the arc vertices are kept and the
+# measure converges (convergence.md 8.7): its limit is the distance to the tangent point, because for an edge break
+# of radius <= 0.5 * CORNER_WINDOW_MM / radians(CORNER_TURN_DEG) = 0.239 mm the tangent-point vertex already sees
+# >= 30 deg of turn in its half window. This changes the export, not the measure, the thresholds or the window.
+EXPORT_FACET_K: float = 1
+CORNER_EXPORT_K: float = 16
+_SPEC_GEOM_CACHE: dict[tuple[str, float, float], tuple[dict[str, Any], dict[str, Any]]] = {}
+
+
+def _spec_geometry(spec_file: str, facet_k: float | None = None,
+                   simplify_div: float | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """(spec with the outlines to use, export info) for a latch profile spec file, at refinement facet_k (default
+    EXPORT_FACET_K) and chord-tolerance divisor simplify_div (default facet_k).
+
+    A generator-backed spec whose committed outlines are exactly the generator's export of its parameters (k = 1,
+    within profile_spec.GEOM_TOL_MM; pivots are not compared, as-built instances move them) gets the generator's
+    export of the same parameters at that resolution, with the spec's own pivots. Any other spec (no generator, a
+    generator without simplify_div, committed outlines that differ from the generator's) keeps its committed
+    outlines."""
+    k = float(EXPORT_FACET_K if facet_k is None else facet_k)
+    sdiv = float(k if simplify_div is None else simplify_div)
+    p = resolve_profile_spec_path(spec_file)
+    data = p.read_bytes()
+    key = (hashlib.sha256(data).hexdigest(), k, sdiv)
+    if key in _SPEC_GEOM_CACHE:
+        return _SPEC_GEOM_CACHE[key]
+    raw = json.loads(data.decode("utf-8"))
+    info: dict[str, Any] = {"facet_k": 1.0, "simplify_div": 1.0, "source": "spec file"}
+    ref = str(raw.get("generator", ""))
+    if (k != 1 or sdiv != 1) and ref.startswith("px2_twin.") and "parameters" in raw:
+        import inspect
+
+        from px2_twin.sims.latch_contact import profile_spec as PS
+
+        fn = PS.load_generator(ref)
+        if "simplify_div" in inspect.signature(fn).parameters:
+            if PS.compare(raw, {**fn(raw["parameters"]), "pivots_B": raw["pivots_B"]}):
+                info["source"] = "spec file (outlines differ from the generator's k = 1 export; not refined)"
+            else:
+                fine = fn(raw["parameters"], facet_k=k, simplify_div=sdiv)
+                raw = {**raw, "profiles_rel_B": fine["profiles_rel_B"]}
+                info = {"facet_k": k, "simplify_div": sdiv, "source": f"generator {ref}"}
+    if len(_SPEC_GEOM_CACHE) > 32:
+        _SPEC_GEOM_CACHE.clear()
+    _SPEC_GEOM_CACHE[key] = (raw, info)
+    return raw, info
+
+
+def _corner_geometry(design: DesignSpec, geom: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Outlines for the corner measure: the spec's export at CORNER_EXPORT_K (chord tolerance / k^2), same pivots as
+    the mechanics; or the mechanics' own outlines when the spec cannot be refined (CAD polygons, frozen presets)."""
+    spec_file = design.latch.profile_spec_file
+    if not spec_file:
+        return geom, {"facet_k": 1.0, "simplify_div": 1.0, "source": "cad snapshot"}
+    if CORNER_EXPORT_K == 1:
+        return geom, _spec_geometry(spec_file)[1]
+    raw, info = _spec_geometry(spec_file, CORNER_EXPORT_K, CORNER_EXPORT_K ** 2)
+    if info["source"].startswith("spec file"):
+        return geom, _spec_geometry(spec_file)[1]
+    prof = raw["profiles_rel_B"]
+    return ({**geom, "nut_poly": prof["nut"], "sear_poly": prof["sear"], "trigger_poly": prof["trigger"],
+             "sear_vs_nut": prof.get("sear_vs_nut") or geom.get("sear_vs_nut")}, info)
+
+
 # Corner-contact rules (brief v2 section 5.2, thresholds frozen at Gate 0 = R1 / R4):
 # a contact point closer than this to a convex corner of either body FAILs.
 CORNER_CONTACT_MIN_MM = {"ns": 1.0, "st": 0.3}
@@ -2157,7 +2282,47 @@ def _place_b(piv: tuple[float, float], poly_rel: list[list[float]], deg_n: float
 
 
 def convex_corner_points(poly: np.ndarray) -> np.ndarray:
-    """Vertices lying on a convex corner (windowed turning, see CORNER_TURN_DEG / CORNER_WINDOW_MM)."""
+    """Vertices lying on a convex corner (windowed turning, see CORNER_TURN_DEG / CORNER_WINDOW_MM).
+
+    TRIG-11: each vertex's window is located with searchsorted on the arc-length coordinate (with a margin), then
+    tested with the same expressions as before (|s_j - s_i|, perim - |s_j - s_i|, against half the window) and the
+    turns summed in the same index order, so the result is bit-identical to the all-pairs version
+    (_convex_corner_points_all_pairs, compared in test_trig11) at O(n log n) instead of O(n^2)."""
+    pts = _ensure_ccw(poly)
+    n = len(pts)
+    prev = np.roll(pts, 1, axis=0)
+    nxt = np.roll(pts, -1, axis=0)
+    v1 = pts - prev
+    v2 = nxt - pts
+    turn = np.degrees(np.arctan2(v1[:, 0] * v2[:, 1] - v1[:, 1] * v2[:, 0], np.sum(v1 * v2, axis=1)))
+    seg = np.hypot(v2[:, 0], v2[:, 1])
+    s_arc = np.concatenate([[0.0], np.cumsum(seg)[:-1]])
+    perim = float(np.sum(seg))
+    out = []
+    lim = 0.5 * CORNER_WINDOW_MM + 1e-12
+    pad = 1e-9 * max(1.0, perim)
+    for i in np.nonzero(turn > 0.0)[0]:
+        si = float(s_arc[i])
+        lo = int(np.searchsorted(s_arc, si - lim - pad, side="left"))
+        hi = int(np.searchsorted(s_arc, si + lim + pad, side="right"))
+        if perim <= 2.0 * (lim + pad):
+            idx = np.arange(n)
+        elif si - lim - pad <= 0.0 or si + lim + pad >= perim:              # the window wraps past the start
+            a = int(np.searchsorted(s_arc, si + lim + pad - perim, side="right"))
+            b = int(np.searchsorted(s_arc, si - lim - pad + perim, side="left"))
+            idx = np.unique(np.concatenate([np.arange(0, a), np.arange(lo, hi), np.arange(b, n)]))
+        else:
+            idx = np.arange(lo, hi)
+        d = np.abs(s_arc[idx] - si)
+        d = np.minimum(d, perim - d)
+        w = float(np.sum(turn[idx[d <= lim]]))
+        if w >= CORNER_TURN_DEG:
+            out.append(pts[i])
+    return np.asarray(out).reshape(-1, 2)
+
+
+def _convex_corner_points_all_pairs(poly: np.ndarray) -> np.ndarray:
+    """The O(n^2) version of convex_corner_points as it was before TRIG-11, kept as the reference for its test."""
     pts = _ensure_ccw(poly)
     n = len(pts)
     prev = np.roll(pts, 1, axis=0)
@@ -2204,6 +2369,14 @@ def contact_corner_distances(frame: LatchFrame, geom: dict[str, Any]) -> dict[st
     return res
 
 
+def _export_info(design: DesignSpec) -> dict[str, Any]:
+    spec_file = design.latch.profile_spec_file
+    if not spec_file:
+        return {"export_facet_k": 1.0, "export_source": "cad snapshot"}
+    info = _spec_geometry(spec_file)[1]
+    return {"export_facet_k": info["facet_k"], "export_source": info["source"]}
+
+
 def _resolve_latch_geometry(
     design: DesignSpec,
     cad: CadSnapshot,
@@ -2226,8 +2399,7 @@ def _resolve_latch_geometry(
             lc.trigger_poly_rel,
         )
 
-    p = resolve_profile_spec_path(spec_file)
-    raw = json.loads(p.read_text(encoding="utf-8"))
+    raw, _ = _spec_geometry(spec_file)
     piv = raw["pivots_B"]
     prof = raw["profiles_rel_B"]
     sear_piv = (float(piv["sear"][0]), float(piv["sear"][1]))
@@ -2244,7 +2416,7 @@ def _resolve_sear_vs_nut(design: DesignSpec) -> list[list[list[float]]] | None:
     spec_file = design.latch.profile_spec_file
     if not spec_file:
         return None
-    raw = json.loads(resolve_profile_spec_path(spec_file).read_text(encoding="utf-8"))
+    raw, _ = _spec_geometry(spec_file)
     rings = raw.get("profiles_rel_B", {}).get("sear_vs_nut")
     if not rings:
         return None
@@ -2254,32 +2426,19 @@ def _resolve_sear_vs_nut(design: DesignSpec) -> list[list[list[float]]] | None:
 ST_FEATURE_FIT_MM = 0.005
 
 
-def _resolve_st_exact(design: DesignSpec) -> dict[str, Any] | None:
-    """Exact sear-trigger contact features (N axes, relative to each pivot) from the spec's generator, or None.
-    Used only when the generator module offers contact_features(parameters) AND the features lie on the spec's
-    own outlines within ST_FEATURE_FIT_MM (so a spec whose outlines do not come from these parameters keeps the
-    polygon contact)."""
-    spec_file = design.latch.profile_spec_file
-    if not spec_file:
-        return None
-    raw = json.loads(resolve_profile_spec_path(spec_file).read_text(encoding="utf-8"))
-    mod_name = str(raw.get("generator", "")).partition(":")[0]
-    if not mod_name.startswith("px2_twin.") or "parameters" not in raw:
-        return None
-    fn = getattr(importlib.import_module(mod_name), "contact_features", None)
-    if fn is None:
-        return None
-    f = (fn(raw["parameters"]) or {}).get("sear_trigger")
+def _exact_from_features(f: dict[str, Any] | None, chain_key: str, chain_outline: Any,
+                         dowel_rings: list[Any]) -> dict[str, Any] | None:
+    """Exact circle-on-chain contact features in N axes (relative to each pivot), kept only where they lie on the
+    spec's own outlines within ST_FEATURE_FIT_MM. The chain is kept up to the first feature that is not on the
+    outline (with a 7075 body milled oversize, the body can stand proud of an insert feature, which is then not
+    the surface); the dowel reaching the end of the kept chain is reported by _ExactST (on_end) and that pose uses
+    polygons. At least the flat and the edge break next to it must fit, and the dowel circle must lie on one of the
+    rings it belongs to."""
     if not f:
         return None
-    prof = raw["profiles_rel_B"]
-    # fit check, in rel-B axes: blade chain on the trigger outline, dowel circle on the sear outline
-    # The chain is kept up to the first feature that is not on the outline: with the trigger's 7075 outline milled
-    # oversize, the body stands up to 0.02 mm proud of the blade spine, and the spine is then not the surface.
-    # The dowel reaching the end of the kept chain is reported by _ExactST (on_end) and that pose uses polygons.
-    trig_prep = _PolyPrep(_ensure_ccw(prof["trigger"]))
+    prep = _PolyPrep(_ensure_ccw(chain_outline))
     chain = []
-    for prim in f["blade"]["chain_rel_trigger_B"]:
+    for prim in f["blade"][chain_key]:
         p0, p1 = np.asarray(prim["p0"], float), np.asarray(prim["p1"], float)
         if prim["type"] == "arc":
             c = np.asarray(prim["c"], float)
@@ -2289,19 +2448,63 @@ def _resolve_st_exact(design: DesignSpec) -> dict[str, Any] | None:
         else:
             pts = [p0 + (p1 - p0) * k / 8 for k in range(9)]
         pts = np.asarray(pts)
-        sd_t, _, _ = trig_prep.sd_batch(pts[:, 0].copy(), pts[:, 1].copy())
+        sd_t, _, _ = prep.sd_batch(pts[:, 0].copy(), pts[:, 1].copy())
         if float(np.max(np.abs(sd_t))) > ST_FEATURE_FIT_MM:
             break
         chain.append(prim)
     dc, r = np.asarray(f["dowel"]["c_rel_sear_B"], float), float(f["dowel"]["r"])
     ang = np.radians(np.arange(0.0, 360.0, 5.0))
-    sd_s, _, _ = _PolyPrep(_ensure_ccw(prof["sear"])).sd_batch(dc[0] + r * np.cos(ang), dc[1] + r * np.sin(ang))
-    if len(chain) < 2 or float(np.mean(np.abs(sd_s) <= ST_FEATURE_FIT_MM)) < 0.2:   # face + release-edge break at least
+    on_ring = 0.0
+    for ring in dowel_rings:
+        sd_s, _, _ = _PolyPrep(_ensure_ccw(ring)).sd_batch(dc[0] + r * np.cos(ang), dc[1] + r * np.sin(ang))
+        on_ring = max(on_ring, float(np.mean(np.abs(sd_s) <= ST_FEATURE_FIT_MM)))
+    if len(chain) < 2 or on_ring < 0.2:   # flat + the edge break next to it at least
         return None
     mir = lambda q: [-float(q[0]), float(q[1])]
     return {"dowel_c": mir(dc), "r": r,
             "chain": [{**{k: v for k, v in prim.items() if k not in ("p0", "p1", "c")},
                        **{k: mir(prim[k]) for k in ("p0", "p1", "c") if k in prim}} for prim in chain]}
+
+
+def _spec_contact_features(design: DesignSpec) -> tuple[dict[str, Any], dict[str, Any]] | None:
+    """(spec, contact_features(parameters)) when the spec comes from a px2_twin generator that offers them."""
+    spec_file = design.latch.profile_spec_file
+    if not spec_file:
+        return None
+    raw, _ = _spec_geometry(spec_file)
+    mod_name = str(raw.get("generator", "")).partition(":")[0]
+    if not mod_name.startswith("px2_twin.") or "parameters" not in raw:
+        return None
+    fn = getattr(importlib.import_module(mod_name), "contact_features", None)
+    if fn is None:
+        return None
+    return raw, (fn(raw["parameters"]) or {})
+
+
+def _resolve_st_exact(design: DesignSpec) -> dict[str, Any] | None:
+    """Exact sear-trigger contact features (TRIG-01): the sear tail dowel (circle) on the trigger blade chain.
+    Used only when the generator module offers contact_features(parameters) AND the features lie on the spec's
+    own outlines within ST_FEATURE_FIT_MM (so a spec whose outlines do not come from these parameters keeps the
+    polygon contact)."""
+    got = _spec_contact_features(design)
+    if got is None:
+        return None
+    raw, f = got
+    prof = raw["profiles_rel_B"]
+    return _exact_from_features(f.get("sear_trigger"), "chain_rel_trigger_B", prof["trigger"], [prof["sear"]])
+
+
+def _resolve_ns_exact(design: DesignSpec) -> dict[str, Any] | None:
+    """Exact nut-sear contact features (TRIG-11): the sear nose cross dowel (circle) on the nut catch blade chain
+    (ground face, catch edge break, insert outer end). Same conditions as _resolve_st_exact; the dowel circle must
+    lie on the sear outline the nut meets (sear_vs_nut rings when the spec has them)."""
+    got = _spec_contact_features(design)
+    if got is None:
+        return None
+    raw, f = got
+    prof = raw["profiles_rel_B"]
+    rings = prof.get("sear_vs_nut") or [prof["sear"]]
+    return _exact_from_features(f.get("nut_sear"), "chain_rel_nut_B", prof["nut"], rings)
 
 
 def _build_latch_cfg(design: DesignSpec, cad: CadSnapshot) -> dict[str, Any]:
@@ -2378,6 +2581,7 @@ def _build_latch_cfg(design: DesignSpec, cad: CadSnapshot) -> dict[str, Any]:
             "sear": {"pivot": sear_pivot_n, "poly": sear_poly_n, "poly_vs_nut": sear_vs_nut_n, "min": -45.0, "max": 2.0, "spring": 1.0},
             "trigger": {"pivot": trig_pivot_n, "poly": trig_poly_n, "min": 0.0, "max": 45.0, "spring": -1.0, "pullTo": 12.0},
             "st_exact": _resolve_st_exact(design),
+            "ns_exact": _resolve_ns_exact(design),
         },
         "slider": {"poly": slider_poly_n, "pins": pins},
         "framePins": [],
@@ -2611,6 +2815,8 @@ class LatchContactSim(SimModule):
             "latch": design_dict["latch"],
             # Content hash, not just the file name: editing a spec must invalidate the cache.
             "profile_spec_sha256": profile_spec_sha256(design_dict["latch"].get("profile_spec_file")),
+            "export_facet_k": EXPORT_FACET_K,
+            "corner_export_k": CORNER_EXPORT_K,
             "limits": design_dict["limits"],
             "solver": {
                 "latch_travel_step_mm": sv.get("latch_travel_step_mm", 0.05),
@@ -2664,8 +2870,12 @@ class LatchContactSim(SimModule):
             "trigger_pivot_B": trig_pivot_b, "trigger_poly": trig_poly_rel_b,
             "sear_vs_nut": _resolve_sear_vs_nut(design),
         }
+        # TRIG-11: the corner measure reads vertices, so it is read on the converged export (CORNER_EXPORT_K).
+        geom, corner_export = _corner_geometry(design, geom)
         corner_all = _worst_corner_contact(frames, geom)
         corner = _worst_corner_contact(frames, geom, res["sear_break_deg"], R4_HELD_FRACTION)
+        latched_fr = [f for f in frames if f.phase == "pull_away" and f.contact_ns_B is not None]
+        corner_latch = contact_corner_distances(latched_fr[-1], geom) if latched_fr else {}
 
         conv = None
         if design.solver.latch_convergence_check:
@@ -2720,6 +2930,16 @@ class LatchContactSim(SimModule):
             st_contact_model=("polygon" if not res["st_exact_poses"] else ("exact" if not res["st_fallback_poses"] else "mixed")),
             st_exact_poses=int(res["st_exact_poses"]),
             st_fallback_poses=int(res["st_fallback_poses"]),
+            ns_contact_model=("polygon" if not res["ns_exact_poses"] else ("exact" if not res["ns_fallback_poses"] else "mixed")),
+            ns_exact_poses=int(res["ns_exact_poses"]),
+            ns_fallback_poses=int(res["ns_fallback_poses"]),
+            **_export_info(design),
+            corner_export_facet_k=float(corner_export["facet_k"]),
+            corner_export_source=str(corner_export["source"]),
+            corner_R1_latch_mm=(min(corner_latch["ns"].values()) if corner_latch.get("ns") else None),
+            corner_R3_latch_mm=((corner_latch.get("st") or {}).get("trigger")),
+            corner_R4_mm=(corner["st"]["dist_mm"] if corner.get("st") else None),
+            corner_R1_window_mm=(corner["ns"]["dist_mm"] if corner.get("ns") else None),
             nut_pivot_B=design.latch.nut_pivot_B,
             sear_pivot_B=sear_pivot_b,
             trigger_pivot_B=trig_pivot_b,
