@@ -1,6 +1,6 @@
 {
  "task": "CORE-03",
- "state": "audited",
+ "state": "needs_audit",
  "audits": 4,
  "attempts": 0,
  "history": [
@@ -122,12 +122,33 @@
    "to": "audited",
    "by": "AUD-W",
    "note": "audit #4 pass"
+  },
+  {
+   "t": "2026-12-01T13:39:36+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "tests fail on main after merge:\n Use -v to get more diff\n\ntests\\test_calibration.py:159: AssertionError\n============================== warnings summary ===============================\n..\\..\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\gabri\\.venvs\\px2-twin\\Lib\\sit"
+  },
+  {
+   "t": "2026-12-01T14:07:13+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T15:34:42+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
   }
  ],
  "branch": "task/CORE-03",
- "by": "AUD-W",
- "time": "2026-12-01T12:27:42+01:00",
- "note": "audit #4 pass",
- "commit": "4439671f9d9fe99ce6cdb7c513957d16aa8407a9",
+ "by": "CORE",
+ "time": "2026-12-01T15:34:42+01:00",
+ "note": "",
+ "commit": "180017ad0151837202bdafad605378b120a33889",
  "auditor": "AUD-W"
 }
