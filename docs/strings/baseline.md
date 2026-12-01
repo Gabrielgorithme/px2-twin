@@ -3,14 +3,14 @@
 2026-11-30. Twin preset `frozen_2026_11_29`, snapshot `2026-11-29_baseline`, solver `draw_force` 1.0.0.
 Every number here is `simulated` unless marked otherwise. E is `assumed` (35 GPa, range 30–40, fix #33 hang test pending); every force scales exactly with E·I, every position and strain does not.
 
-Reproduce (repo root, ~40 s):
+Reproduce (repo root; 116 s alone on the PC in audit STR-01.1, longer when Winder is shared):
 
 ```
 python -m px2_twin.sims.string_opt.baseline --handoff "<OneDrive PX2>/Handoff_2026-11-29"
 python -m pytest -q px2_twin/sims/string_opt
 ```
 
-Outputs: `docs/strings/baseline_metrics.json` (all metrics, E sweep, convergence, cross-checks), `docs/strings/baseline_curve_E35.csv` (the curve, 288 solved points plus brace).
+Outputs: `docs/strings/baseline_metrics.json` (all metrics, E sweep, convergence, cross-checks), `docs/strings/baseline_curve_E35.csv` (the curve, 288 solved points plus brace). Since STR-06 the runner prints its run time instead of writing `runtime_s` into the JSON (audit STR-01.1 O8), so a rerun regenerates both files byte-identical.
 
 ## 1. Inputs
 
@@ -39,7 +39,7 @@ Implemented in `px2_twin/sims/string_opt/metrics.py` (`curve_metrics`). Each is 
 | Stored energy ΔU | U(full) − U(brace); U = Σ sides ∫ M²/(2EI) ds |
 | Work on hook W | ∫ F_hook d(draw), trapezoid over the solved points |
 | **Fill factor** | ΔU / (F_peak × stroke) = mean hook force / peak. Linear spring 0.5, constant force 1.0 (both tested) |
-| Peak strain | max over stroke of (t/2)·\|M\|max/(EI_single) |
+| Peak strain | max over stroke of (t/2)·\|M\|max/(EI_single). **Bending only**: it leaves out the membrane strain of the column force along the limb, which adds **+0.0092 %** on the compression face at full draw (1.0004 → 1.0096 %; 614.9 N at the clamp on 2 × 95.7 mm²). Audit STR-01.1 O1; since STR-09 `draw_force` gives both (`strain_pct` bending, `strain_total_pct` with the membrane term, section 8) |
 | Axle load | F = Tp·u_p + Ts·u_s on one cam axle (its 2 limbs). Magnitude, direction in B, split along the clamp→axle chord into axial (+ = compression) and transverse. *Column angle* = angle between F and the chord toward the clamp: 0° pure column, 90° pure bending |
 | Cam rotation | \|φ(full) − φ(brace)\| against the ~120° track/bearing limit (assumed, lane brief) |
 | Brace tension | Tp and Ts at brace; either ≤ 0 = slack = invalid |
@@ -63,7 +63,7 @@ Implemented in `px2_twin/sims/string_opt/metrics.py` (`curve_metrics`). Each is 
 | Full draw Tp / Ts (= max over stroke) | 226.4 / 308.7 N | **264.2 / 360.1 N** | 301.9 / 411.6 N | no |
 | Lever ratio Ts/Tp brace → full | 1.338 → 1.363 | | | yes |
 | Axle load, full draw | 530 N | **618 N** | 707 N | no |
-| — direction in B | −158.9° | −158.9° | −158.9° | yes |
+| — direction in B, **+Y cam** (LeftCam); the −Y cam is the mirror, **+158.9°** | −158.9° | −158.9° | −158.9° | yes |
 | — axial (compression) / transverse | 488 / 208 N | **569 / 243 N** | 650 / 277 N | no |
 | — column angle | 23.1° | 23.1° | 23.1° | yes |
 | Axle load, brace (column angle) | 35 N (52.5°) | 41 N | 47 N | |
@@ -72,7 +72,7 @@ Implemented in `px2_twin/sims/string_opt/metrics.py` (`curve_metrics`). Each is 
 Forces scale with E to 1 × 10⁻⁶ (tested). The curve is monotonic: no let-off, the peak is at the nut.
 
 Reading the table:
-- **Fill factor 0.2625.** The mean draw force is 26 % of the peak. A linear spring would be 0.50. At the same peak and stroke, 41 J stored needs a fill factor of 41/(0.517 × 145.6) = 0.545, i.e. better than linear. Through the fill factor alone, with the 145.6 mm stroke and 517 N, the bow cannot reach 41 J (assumed target). This is the question for STR-02.
+- **Fill factor 0.2625.** The mean draw force is 26 % of the peak. A linear spring would be 0.50. At the same peak and stroke, 41 J stored needs a fill factor of 41/(0.517 × 145.6) = 0.545, i.e. better than linear. Whether the fill factor alone, with the 145.6 mm stroke and 517 N, can reach 41 J (assumed target) is the open question for STR-02: 0.545 is above a linear spring's 0.50, which makes it unlikely with frozen cams, but that is an inference, not a simulated result (audit STR-01.1 O6). STR-02 (submitted, not audited at the time of STR-06) reports a best fill factor of 0.351.
 - **The limb is a column.** At full draw 92 % of the axle load is axial (569 of 618 N), 23° off the chord; the transverse (bending) component is 243 N, pointing inward. The cable alone (360 N, post at B(−188, ±27.7)) pulls almost straight back. This is fix #36 in numbers.
 - The axial/Euler ratio (0.57) is an indicator, not a check: the Euler formula is for a straight linear column and the limb is curved and large-deflection.
 - **E 40 puts the nut at 591 N**, 9 N under the 600 N overload the trigger and carriage are sized for. With E unmeasured, the nominal 517 N has 16 % margin to the overload on E alone (see 6.1 for the section).
@@ -101,7 +101,7 @@ Every metric holds to the 5th significant figure. The only change is W − ΔU g
 |---|---|---|---|
 | Handoff solver target curve (`data/draw_curve_TARGET_20mm_E35_primary+20.json`, 72 rows) | | | max \|Δhook\| 0.0004 N, \|ΔTp\| 0.0002 N, \|ΔTs\| 0.0004 N, \|Δstrain\| 6 × 10⁻⁸ % |
 | — brace x / Tp | −38.0473 / 18.6753 N | −38.0474 / 18.6754 N | < 0.001 |
-| — ΔU | 19.762 J | 19.758 J | 4 mJ (brace U 0.2854 vs 0.2875 J while brace x and Tp agree to 10⁻⁴; cause not traced, 0.02 % of ΔU) |
+| — ΔU | 19.762 J | 19.758 J | 4 mJ: **the handoff file's energy quadrature**, not the twin (traced by audit STR-01.1 O4). An independent DOP853 elastica at rtol 10⁻¹² gives U_full 20.047806 / U_brace 0.285387 J, ΔU **19.76242 J**; twin 20.047812 / 0.285410, ΔU 19.76240 J (19.76242 at quarter steps); handoff file 20.04546 / 0.28746, ΔU **19.75800 J** |
 | CAD Load strings, 25 mm, E 40 (`cad_baseline`) | 1053.5 N, 44.41 J, 1.190 %, 147.4 mm, 95.7°, brace Tp 62.1 N | handoff 3.1: 1054 N, 44.4 J, 1.19 %, 147.4 mm, 95.7°, 62 N | match |
 | Fill factor of that case | 0.286 | handoff "≈ 0.29" | match |
 
@@ -110,10 +110,10 @@ The handoff code and the twin share the physics and were ported from one another
 ## 6. Things found while doing this
 
 1. **Section of a ripped strip.** `scaled_25mm` takes 0.8 × I of the 25 mm stadium = 191.2 mm⁴. A 25 mm stadium ripped to 20 mm is not that section:
-   - one edge ripped (17.5 flat + one R2.5 end): 197.6 mm⁴, **+3.4 %** force;
+   - one edge ripped (17.5 flat + one R2.5 end): 197.6 mm⁴, **+3.4 %** force. Closed form I = (w − t/2)·t³/12 + π·t⁴/128 (overall width w; corrected by STR-06: the form first written here, (w − 2.5)·t³/12 + π·t⁴/128, is the same at t 5 but describes a strip of width w − 2.5 + t/2 at other t, e.g. 346.81 instead of 337.81 mm⁴ at 20 × 6). The code is `px2_twin.core.sections` (CORE-08, merged; `docs/core/sections.md`), which `draw_force` now uses for every mode (section 9);
    - both rounded ends ripped off (centre 20 mm, rectangular): 208.3 mm⁴, **+9.0 %** force.
    At E 40 those give 611 N and 644 N at the nut, past the 600 N overload. Which rip Gabriel makes matters as much as the E uncertainty. Positions and strain are unchanged (strain uses t/2 and I consistently). The frozen preset is not touched. `section_mode` lives in `core/schema.py` (CORE lane); a request has been filed for a one-edge-ripped mode, and STR-02 carries the section as a variable.
-2. **Fix #34 scaling is low for the cable.** "Scale the 1054 N case by 0.49" gives Ts 343 N; the solved value is 360 N (+5 %) because the lever ratio differs (1.363 vs 1.328 at full draw). Size the cable on **412 N** (E 40) and the primary on **302 N** per half, before any safety factor.
+2. **Fix #34 scaling is low for the cable.** "Scale the 1054 N case by 0.49" gives Ts 343 N (0.49 × 700.2); the solved value is 360.1 N (+5 %). Two causes (audit STR-01.1 O5): **2.7 %** is the lever ratio (1.3632 here against 1.3275, Ts/Tp at full draw), **2.2 %** is the string angle at the hook, which makes Tp scale by 264.17/527.48 = 0.5008, not 0.4907. Size the cable on **412 N** (E 40) and the primary on **302 N** per half, before any safety factor.
 3. **The brace-slack check only looked at the primary.** The rule is "brace tension goes negative = slack" for either string. Added check `draw_brace_cable_tension` (Ts > 0) to `draw_force`; it passes on both presets (25.0 N and 80.4 N). Tightening only.
 4. **Peak = full draw.** The curve has no maximum before the nut; all force sizing happens at the latch.
 
@@ -303,3 +303,209 @@ The exact solves hold to 6 significant figures over a factor 8 in every step, ta
 - Hand force at the lever beyond rear pin −180.843, and with the hook-held force (carriage_statics, unchanged).
 - Interference of limbs, cams and strings at the over-travel pose (cams 5 to 8° past the CAD Load pose on the hooks): nobody has that pose in the CAD (SUP put a line on CAD-04).
 - Whether the cam's primary groove exists where the string lies at the rear stop (on the flat and the R33 arc on the hooks): CAD-11.
+
+## 9. Baseline per section mode (STR-06)
+
+2026-12-01. Same preset (`frozen_2026_11_29`: 4 limbs 20 × 5 mm, Load strings, `delta_Lp` +20), same snapshot, `draw_force` 1.1.1. Only `section_mode` changes. Every number is `simulated`; E is `assumed` (30–40 GPa); which rip Gabriel makes is `assumed` (that is the point of the table); the hook bearing y is `assumed` (section 8.1.2). Each (mode, E) is solved, not scaled; the latched and rear-stop string x come from a live latch_contact run for each.
+
+Reproduce (repo root, about 5 min on Winder with 3 worker processes):
+
+```
+python -m px2_twin.sims.string_opt.sections_baseline --workers 3
+python -m px2_twin.sims.string_opt.sections_baseline --tables
+python -m pytest -q px2_twin/sims/draw_force
+```
+
+Output: `docs/strings/sections_metrics.json` (every value below, the E sweep, the work–energy check per holder, the 288-row limit table).
+
+### 9.1 Sections
+
+| Mode | What Gabriel cuts | I one limb (mm⁴) | A one limb (mm²) | vs `scaled_25mm` |
+|---|---|---|---|---|
+| `scaled_25mm` (preset) | nothing real: 0.8 × the 25 mm stadium | 191.21 | 95.71 | — |
+| `ripped_one_edge` | 25 mm stadium strip, one edge sawn off at 20 mm: 17.5 flat + one R 2.5 end | **197.63** | 97.32 | +3.36 % |
+| `rectangular` | both round edges sawn off, 20 mm from the middle | 208.33 | 100.00 | +8.95 % |
+
+I = (w − t/2)·t³/12 + π·t⁴/128 for the one-edge rip, from `px2_twin.core.sections.limb_second_moment` (CORE-08, merged; `docs/core/sections.md`). `draw_force` now takes I from that function for every mode (`_compute_I` is a call to it). The area for the membrane strain is (w − t/2)·t + π·t²/8 (`_compute_A`). Tested in `px2_twin/sims/draw_force/test_sections_ripped.py`: the closed form, the mean of stadium and rectangular, and a strip integration of the section over the thickness (scipy quad on the width at each height; independent of the closed form and of CORE's Green's-theorem test) for six (w, t) pairs, I and A to 10⁻⁹; out-of-range widths raise.
+
+### 9.2 Values
+
+Positions and bending strain depend on neither E nor I (forces scale with E·I): stroke 145.596 mm and cam rotation 85.52° in every mode. The membrane term differs slightly because A grows less than I.
+
+| Quantity | E | `scaled_25mm` (I 191.21) | `ripped_one_edge` (I 197.63) | `rectangular` (I 208.33) |
+|---|---|---|---|---|
+| Peak hook, full draw, CAD Load kink (N) = STR-01 "at the nut" | 30 | 443.2 | 458.0 | 482.8 |
+| Peak hook, full draw, CAD Load kink (N) = STR-01 "at the nut" | 35 | 517.0 | 534.4 | 563.3 |
+| Peak hook, full draw, CAD Load kink (N) = STR-01 "at the nut" | 40 | 590.9 | 610.7 | 643.8 |
+| Stored energy above brace, full draw (J) | 30 | 16.939 | 17.508 | 18.456 |
+| Stored energy above brace, full draw (J) | 35 | 19.762 | 20.426 | 21.532 |
+| Stored energy above brace, full draw (J) | 40 | 22.586 | 23.344 | 24.608 |
+| Peak strain, full draw, bending / + membrane (%) | 30 | 1.0004 / 1.0096 | 1.0004 / 1.0097 | 1.0004 / 1.0100 |
+| Peak strain, full draw, bending / + membrane (%) | 35 | 1.0004 / 1.0096 | 1.0004 / 1.0097 | 1.0004 / 1.0100 |
+| Peak strain, full draw, bending / + membrane (%) | 40 | 1.0004 / 1.0096 | 1.0004 / 1.0097 | 1.0004 / 1.0100 |
+| Latched, on the nut as built: nut force (N) | 30 | 420.5 | 434.7 | 458.2 |
+| Latched, on the nut as built: nut force (N) | 35 | 490.6 | 507.1 | 534.6 |
+| Latched, on the nut as built: nut force (N) | 40 | 560.7 | 579.5 | 610.9 |
+| Latched, on the nut: energy for the shot (J) | 30 | 16.089 | 16.629 | 17.529 |
+| Latched, on the nut: energy for the shot (J) | 35 | 18.770 | 19.400 | 20.451 |
+| Latched, on the nut: energy for the shot (J) | 40 | 21.451 | 22.172 | 23.372 |
+| Latched, on the nut: strain bending / + membrane (%) | 30 | 0.9824 / 0.9912 | 0.9824 / 0.9913 | 0.9824 / 0.9916 |
+| Latched, on the nut: strain bending / + membrane (%) | 35 | 0.9824 / 0.9912 | 0.9824 / 0.9913 | 0.9824 / 0.9916 |
+| Latched, on the nut: strain bending / + membrane (%) | 40 | 0.9824 / 0.9912 | 0.9824 / 0.9913 | 0.9824 / 0.9916 |
+| Hooks passing full-draw x, inner — outer face (N) | 30 | 473.2 — 496.1 | 489.1 — 512.8 | 515.6 — 540.5 |
+| Hooks passing full-draw x, inner — outer face (N) | 35 | 552.1 — 578.8 | 570.6 — 598.2 | 601.5 — 630.6 |
+| Hooks passing full-draw x, inner — outer face (N) | 40 | 631.0 — 661.5 | 652.1 — 683.7 | 687.5 — 720.7 |
+| Rear stop (latch seat), hooks inner — outer (N) | 30 | 491.1 — 515.0 | 507.6 — 532.3 | 535.0 — 561.1 |
+| Rear stop (latch seat), hooks inner — outer (N) | 35 | 572.9 — 600.8 | 592.1 — 621.0 | 624.2 — 654.6 |
+| Rear stop (latch seat), hooks inner — outer (N) | 40 | 654.8 — 686.6 | 676.7 — 709.7 | 713.4 — 748.1 |
+| Rear stop (latch seat), hooks inner — outer (J) | 30 | 18.846 — 19.675 | 19.479 — 20.336 | 20.534 — 21.437 |
+| Rear stop (latch seat), hooks inner — outer (J) | 35 | 21.987 — 22.955 | 22.726 — 23.726 | 23.956 — 25.010 |
+| Rear stop (latch seat), hooks inner — outer (J) | 40 | 25.129 — 26.234 | 25.972 — 27.115 | 27.379 — 28.583 |
+| Rear stop (latch seat), strain bending / + membrane, outer (%) | 30 | 1.0515 / 1.0619 | 1.0515 / 1.0621 | 1.0515 / 1.0624 |
+| Rear stop (latch seat), strain bending / + membrane, outer (%) | 35 | 1.0515 / 1.0619 | 1.0515 / 1.0621 | 1.0515 / 1.0624 |
+| Rear stop (latch seat), strain bending / + membrane, outer (%) | 40 | 1.0515 / 1.0619 | 1.0515 / 1.0621 | 1.0515 / 1.0624 |
+| Rear stop (hx seat), hooks inner — outer (N) | 30 | 500.0 — 523.9 | 516.8 — 541.5 | 544.8 — 570.9 |
+| Rear stop (hx seat), hooks inner — outer (N) | 35 | 583.4 — 611.3 | 603.0 — 631.8 | 635.6 — 666.0 |
+| Rear stop (hx seat), hooks inner — outer (N) | 40 | 666.7 — 698.6 | 689.1 — 722.1 | 726.4 — 761.2 |
+| Rear stop (hx seat), strain bending / + membrane, outer (%) | 30 | 1.0600 / 1.0706 | 1.0600 / 1.0708 | 1.0600 / 1.0710 |
+| Rear stop (hx seat), strain bending / + membrane, outer (%) | 35 | 1.0600 / 1.0706 | 1.0600 / 1.0708 | 1.0600 / 1.0710 |
+| Rear stop (hx seat), strain bending / + membrane, outer (%) | 40 | 1.0600 / 1.0706 | 1.0600 / 1.0708 | 1.0600 / 1.0710 |
+
+E at which a force limit is reached (forces scale exactly with E; from the E 35 solution):
+
+| Holder, position | `scaled_25mm`: 517 / 600 N | `ripped_one_edge`: 517 / 600 N | `rectangular`: 517 / 600 N |
+|---|---|---|---|
+| CAD Load kink, full draw (STR-01 "at the nut") | 35.00 / 40.62 | 33.86 / 39.30 | 32.12 / 37.28 |
+| nut as built, latched | 36.88 / 42.80 | 35.68 / 41.41 | 33.85 / 39.28 |
+| hooks inner, passing full-draw x | 32.78 / 38.04 | 31.71 / 36.80 | 30.08 / 34.91 |
+| hooks outer, passing full-draw x | 31.26 / 36.28 | 30.25 / 35.10 | 28.69 / 33.30 |
+| hooks inner, rear stop (latch seat) | 31.58 / 36.65 | 30.56 / 35.46 | 28.99 / 33.64 |
+| **hooks outer, rear stop (latch seat)** | 30.12 / **34.95** | 29.14 / **33.82** | 27.64 / **32.08** |
+| hooks inner, rear stop (hx seat) | 31.02 / 36.00 | 30.01 / 34.83 | 28.47 / 33.04 |
+| hooks outer, rear stop (hx seat) | 29.60 / 34.35 | 28.64 / 33.24 | 27.17 / 31.53 |
+
+### 9.3 Every case over 517 N nominal or 600 N overload
+
+No limit, check or threshold is changed. 86 of the 144 force rows are over a limit (24 for `scaled_25mm`, 27 for `ripped_one_edge`, 35 for `rectangular`). The `scaled_25mm` E 35 row at the CAD Load kink is 517.012 N, over 517 by 0.012 N: the inherited target, reported as it is. Strain rows (1.0 % default) are in the JSON: every row of the hooks and of the CAD Load kink is over 1.0 %, the nut rows are under (0.9824 % bending, 0.9912 to 0.9916 % with the membrane term).
+
+| Over a force limit | mode | E | holder | position | value N | excess N |
+|---|---|---|---|---|---|---|
+| 517 N nominal | scaled_25mm | 30 | hook_outer | rear_stop_hx_seat | 523.9 | +6.9 |
+| 517 N nominal | scaled_25mm | 35 | cad_load_kink | full_draw | 517.0 | +0.0 |
+| 517 N nominal | scaled_25mm | 35 | hook_inner | full_draw | 552.1 | +35.1 |
+| 517 N nominal | scaled_25mm | 35 | hook_inner | rear_stop | 572.9 | +55.9 |
+| 517 N nominal | scaled_25mm | 35 | hook_inner | rear_stop_hx_seat | 583.4 | +66.4 |
+| 517 N nominal | scaled_25mm | 35 | hook_outer | full_draw | 578.8 | +61.8 |
+| 517 N nominal | scaled_25mm | 35 | hook_outer | rear_stop | 600.8 | +83.8 |
+| 600 N overload | scaled_25mm | 35 | hook_outer | rear_stop | 600.8 | +0.8 |
+| 517 N nominal | scaled_25mm | 35 | hook_outer | rear_stop_hx_seat | 611.3 | +94.3 |
+| 600 N overload | scaled_25mm | 35 | hook_outer | rear_stop_hx_seat | 611.3 | +11.3 |
+| 517 N nominal | scaled_25mm | 40 | cad_load_kink | full_draw | 590.9 | +73.9 |
+| 517 N nominal | scaled_25mm | 40 | nut_asbuilt | latched | 560.7 | +43.7 |
+| 517 N nominal | scaled_25mm | 40 | hook_inner | full_draw | 631.0 | +114.0 |
+| 600 N overload | scaled_25mm | 40 | hook_inner | full_draw | 631.0 | +31.0 |
+| 517 N nominal | scaled_25mm | 40 | hook_inner | rear_stop | 654.8 | +137.8 |
+| 600 N overload | scaled_25mm | 40 | hook_inner | rear_stop | 654.8 | +54.8 |
+| 517 N nominal | scaled_25mm | 40 | hook_inner | rear_stop_hx_seat | 666.7 | +149.7 |
+| 600 N overload | scaled_25mm | 40 | hook_inner | rear_stop_hx_seat | 666.7 | +66.7 |
+| 517 N nominal | scaled_25mm | 40 | hook_outer | full_draw | 661.5 | +144.5 |
+| 600 N overload | scaled_25mm | 40 | hook_outer | full_draw | 661.5 | +61.5 |
+| 517 N nominal | scaled_25mm | 40 | hook_outer | rear_stop | 686.6 | +169.6 |
+| 600 N overload | scaled_25mm | 40 | hook_outer | rear_stop | 686.6 | +86.6 |
+| 517 N nominal | scaled_25mm | 40 | hook_outer | rear_stop_hx_seat | 698.6 | +181.6 |
+| 600 N overload | scaled_25mm | 40 | hook_outer | rear_stop_hx_seat | 698.6 | +98.6 |
+| 517 N nominal | ripped_one_edge | 30 | hook_outer | rear_stop | 532.3 | +15.3 |
+| 517 N nominal | ripped_one_edge | 30 | hook_outer | rear_stop_hx_seat | 541.5 | +24.5 |
+| 517 N nominal | ripped_one_edge | 35 | cad_load_kink | full_draw | 534.4 | +17.4 |
+| 517 N nominal | ripped_one_edge | 35 | hook_inner | full_draw | 570.6 | +53.6 |
+| 517 N nominal | ripped_one_edge | 35 | hook_inner | rear_stop | 592.1 | +75.1 |
+| 517 N nominal | ripped_one_edge | 35 | hook_inner | rear_stop_hx_seat | 603.0 | +86.0 |
+| 600 N overload | ripped_one_edge | 35 | hook_inner | rear_stop_hx_seat | 603.0 | +3.0 |
+| 517 N nominal | ripped_one_edge | 35 | hook_outer | full_draw | 598.2 | +81.2 |
+| 517 N nominal | ripped_one_edge | 35 | hook_outer | rear_stop | 621.0 | +104.0 |
+| 600 N overload | ripped_one_edge | 35 | hook_outer | rear_stop | 621.0 | +21.0 |
+| 517 N nominal | ripped_one_edge | 35 | hook_outer | rear_stop_hx_seat | 631.8 | +114.8 |
+| 600 N overload | ripped_one_edge | 35 | hook_outer | rear_stop_hx_seat | 631.8 | +31.8 |
+| 517 N nominal | ripped_one_edge | 40 | cad_load_kink | full_draw | 610.7 | +93.7 |
+| 600 N overload | ripped_one_edge | 40 | cad_load_kink | full_draw | 610.7 | +10.7 |
+| 517 N nominal | ripped_one_edge | 40 | nut_asbuilt | latched | 579.5 | +62.5 |
+| 517 N nominal | ripped_one_edge | 40 | hook_inner | full_draw | 652.1 | +135.1 |
+| 600 N overload | ripped_one_edge | 40 | hook_inner | full_draw | 652.1 | +52.1 |
+| 517 N nominal | ripped_one_edge | 40 | hook_inner | rear_stop | 676.7 | +159.7 |
+| 600 N overload | ripped_one_edge | 40 | hook_inner | rear_stop | 676.7 | +76.7 |
+| 517 N nominal | ripped_one_edge | 40 | hook_inner | rear_stop_hx_seat | 689.1 | +172.1 |
+| 600 N overload | ripped_one_edge | 40 | hook_inner | rear_stop_hx_seat | 689.1 | +89.1 |
+| 517 N nominal | ripped_one_edge | 40 | hook_outer | full_draw | 683.7 | +166.7 |
+| 600 N overload | ripped_one_edge | 40 | hook_outer | full_draw | 683.7 | +83.7 |
+| 517 N nominal | ripped_one_edge | 40 | hook_outer | rear_stop | 709.7 | +192.7 |
+| 600 N overload | ripped_one_edge | 40 | hook_outer | rear_stop | 709.7 | +109.7 |
+| 517 N nominal | ripped_one_edge | 40 | hook_outer | rear_stop_hx_seat | 722.1 | +205.1 |
+| 600 N overload | ripped_one_edge | 40 | hook_outer | rear_stop_hx_seat | 722.1 | +122.1 |
+| 517 N nominal | rectangular | 30 | hook_inner | rear_stop | 535.0 | +18.0 |
+| 517 N nominal | rectangular | 30 | hook_inner | rear_stop_hx_seat | 544.8 | +27.8 |
+| 517 N nominal | rectangular | 30 | hook_outer | full_draw | 540.5 | +23.5 |
+| 517 N nominal | rectangular | 30 | hook_outer | rear_stop | 561.1 | +44.1 |
+| 517 N nominal | rectangular | 30 | hook_outer | rear_stop_hx_seat | 570.9 | +53.9 |
+| 517 N nominal | rectangular | 35 | cad_load_kink | full_draw | 563.3 | +46.3 |
+| 517 N nominal | rectangular | 35 | nut_asbuilt | latched | 534.6 | +17.6 |
+| 517 N nominal | rectangular | 35 | hook_inner | full_draw | 601.5 | +84.5 |
+| 600 N overload | rectangular | 35 | hook_inner | full_draw | 601.5 | +1.5 |
+| 517 N nominal | rectangular | 35 | hook_inner | rear_stop | 624.2 | +107.2 |
+| 600 N overload | rectangular | 35 | hook_inner | rear_stop | 624.2 | +24.2 |
+| 517 N nominal | rectangular | 35 | hook_inner | rear_stop_hx_seat | 635.6 | +118.6 |
+| 600 N overload | rectangular | 35 | hook_inner | rear_stop_hx_seat | 635.6 | +35.6 |
+| 517 N nominal | rectangular | 35 | hook_outer | full_draw | 630.6 | +113.6 |
+| 600 N overload | rectangular | 35 | hook_outer | full_draw | 630.6 | +30.6 |
+| 517 N nominal | rectangular | 35 | hook_outer | rear_stop | 654.6 | +137.6 |
+| 600 N overload | rectangular | 35 | hook_outer | rear_stop | 654.6 | +54.6 |
+| 517 N nominal | rectangular | 35 | hook_outer | rear_stop_hx_seat | 666.0 | +149.0 |
+| 600 N overload | rectangular | 35 | hook_outer | rear_stop_hx_seat | 666.0 | +66.0 |
+| 517 N nominal | rectangular | 40 | cad_load_kink | full_draw | 643.8 | +126.8 |
+| 600 N overload | rectangular | 40 | cad_load_kink | full_draw | 643.8 | +43.8 |
+| 517 N nominal | rectangular | 40 | nut_asbuilt | latched | 610.9 | +93.9 |
+| 600 N overload | rectangular | 40 | nut_asbuilt | latched | 610.9 | +10.9 |
+| 517 N nominal | rectangular | 40 | hook_inner | full_draw | 687.5 | +170.5 |
+| 600 N overload | rectangular | 40 | hook_inner | full_draw | 687.5 | +87.5 |
+| 517 N nominal | rectangular | 40 | hook_inner | rear_stop | 713.4 | +196.4 |
+| 600 N overload | rectangular | 40 | hook_inner | rear_stop | 713.4 | +113.4 |
+| 517 N nominal | rectangular | 40 | hook_inner | rear_stop_hx_seat | 726.4 | +209.4 |
+| 600 N overload | rectangular | 40 | hook_inner | rear_stop_hx_seat | 726.4 | +126.4 |
+| 517 N nominal | rectangular | 40 | hook_outer | full_draw | 720.7 | +203.7 |
+| 600 N overload | rectangular | 40 | hook_outer | full_draw | 720.7 | +120.7 |
+| 517 N nominal | rectangular | 40 | hook_outer | rear_stop | 748.1 | +231.1 |
+| 600 N overload | rectangular | 40 | hook_outer | rear_stop | 748.1 | +148.1 |
+| 517 N nominal | rectangular | 40 | hook_outer | rear_stop_hx_seat | 761.2 | +244.2 |
+| 600 N overload | rectangular | 40 | hook_outer | rear_stop_hx_seat | 761.2 | +161.2 |
+
+What it says:
+- **A real 20 mm limb is stiffer than the preset assumes.** One edge ripped adds 3.4 % to every force and every energy, a rectangular rip 9.0 %. At E 35 on the outer hook face the rear stop sees 600.8 N (`scaled_25mm`), **621.0 N** (one edge) or **654.6 N** (rectangular); the 600 N overload is crossed at E 34.95, 33.82 and 32.08.
+- **On the nut (latched, the shot)**: 507.1 N (one edge) and 534.6 N (rectangular) at E 35, against 490.6 N. Under 600 N across E 30–40 except rectangular at E 40 (610.9 N, +10.9). Over 517 N from E 35.68 (one edge) and E 33.85 (rectangular).
+- **Energy for the shot** (latched on the nut, above brace, E 35): 18.770 / 19.400 / 20.451 J. The rip that gives more energy is the one that overloads first; it is the same trade as a higher E.
+- Bending strain does not move with the section (1.0004 % at full draw, 1.0515 % at the rear stop on the outer face); the membrane term moves the 4th decimal.
+- STR-03 must hold 600 N at E 40 with the stiffest section (SUP 2026-11-30 21:31): on the frozen build with the rectangular rip the worst row is 761.2 N (outer face, hx seat, E 40).
+
+Change since section 8: latch_contact's latched string x is now −183.135 (TRIG-01, merged after STR-09), not −183.126. The nut-held values above are at −183.135; on `scaled_25mm` they read 490.63 N and 18.770 J at E 35 against 490.54 N and 18.766 J in section 8 (0.49 N/mm × 0.009 mm). Section 8 and `positions_metrics.json` are not regenerated here.
+
+### 9.4 Limbs from the 30 mm strip
+
+STR-02's best points use limbs of 21 to 29.5 mm. A rip from the 25 mm strip can only give w ≤ 22.5 (t 5) with one round edge kept; anything wider comes from the 30 mm strip. How each is sectioned (t 5, I in mm⁴):
+
+| w | one edge ripped, from the 30 mm strip | rectangular (both edges off; w ≤ 25 from the 25 mm strip, ≤ 30 from the 30 mm) | `scaled_25mm` (what the preset would use) |
+|---|---|---|---|
+| 21 | 208.05 | 218.75 | 200.77 |
+| 22.5 | 223.67 | 234.38 | 215.11 |
+| 25 | 249.72 | 260.42 | 239.01 |
+| 27.5 | 275.76 (last width with a full-thickness flat) | 286.46 | 262.91 |
+| 28 / 29 / 29.5 | the rip cuts into the far round end: 280.86 / 288.73 / 290.63 (strip integration) | 291.67 / 302.08 / 307.29 | 267.70 / 277.26 / 282.04 |
+| 30 | the uncut strip, 291.10 (`stadium` mode) | 312.50 | 286.82 |
+
+- A one-edge rip from the 30 mm strip has the same closed form as from the 25 mm strip; only the valid range changes, to t/2 ≤ w ≤ 30 − t/2 = 27.5. `core.sections.ripped_one_edge_I(w, t, stock_width=30.0)` computes it.
+- The schema has no stock-width field, so `section_mode = "ripped_one_edge"` in a preset always uses the 25 mm stock and **raises for w > 22.5**: `draw_force` cannot be run today with a one-edge-ripped limb of 22.5 to 27.5 mm. Request **CORE-1796104925** asks for `limbs_strings.stock_width_mm` (default 25, every preset bit-identical) and a rule for 27.5 < w < 30. Until then a wide limb from the 30 mm strip can be bracketed with `rectangular` (above) and `scaled_25mm` (below, 3.4 to 4.9 % under the one-edge rip).
+- At every width `scaled_25mm` is under the real one-edge rip, by 3.4 % (w 20) to 4.9 % (w 27.5): STR-02's forces at its best points are low by that much if the limbs are ripped on one edge.
+
+### 9.5 Code changes and bit-identity
+
+- `draw_force/sim.py`: `_compute_I` calls `core.sections.limb_second_moment`; `_compute_A` gains `ripped_one_edge`; version 1.1.0 → 1.1.1.
+- The checks `draw_brace_tension` and `draw_brace_cable_tension` are labelled `validation_level = "simulated"` whatever `E_provenance` is (SUP 2026-12-01 06:55, request STR-1796100134, audit CORE-03.1 O4): a computed force is not a measurement. The provenance of E stays in the first check's note and in CORE's per-check input map. Values, limits and pass/fail do not move. A new test pins the new label (`test_brace_tension_checks_are_simulated_whatever_E_provenance`). An unmerged test on `task/CORE-03` pins the old one; parked as `STR-06-label`, not edited.
+- **Bit-identity**: `python -m px2_twin.sims.string_opt.bit_identity dump <file>` on the code before and after, then `compare`. 36 cases: the 6 presets in `data/presets` × `scaled_25mm`, `stadium`, `rectangular` × the preset's width and 20 mm. Every output field, every point and over-travel point, every check; floats compared by repr; 27 150 to 27 600 leaves per case. **Exactly two leaves differ in every case, the two labels `assumed` → `simulated`; nothing else.** Log: `docs/strings/bit_identity_STR-06.txt`. `tests/test_sections.py` (CORE) still holds `limb_second_moment == _compute_I` for the three old modes.
+- Which `draw_force` checks read which calibration item (for CORE-18, request CORE-1796104919): only `limbs_strings.E_GPa`. `draw_strain` reads none (E-free); `draw_brace_tension`, `draw_brace_cable_tension` and `draw_work_energy` read E.

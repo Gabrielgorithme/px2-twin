@@ -75,7 +75,10 @@ def main(argv: list[str] | None = None) -> dict:
     for e in E_RANGE:
         t0 = time.perf_counter()
         out, m = run_metrics(with_overrides(base, E_GPa=e), cad)
-        res["E_sweep"][f"{e:.0f}"] = dict(m.model_dump(), runtime_s=time.perf_counter() - t0)
+        # STR-06 (audit STR-01.1 O8): the run time goes to stdout, not to the committed JSON, so a rerun is
+        # byte-identical
+        res["E_sweep"][f"{e:.0f}"] = m.model_dump()
+        print(f"E {e:.0f}: {time.perf_counter() - t0:.1f} s", flush=True)
         if e == 35.0:
             out35 = out
 
