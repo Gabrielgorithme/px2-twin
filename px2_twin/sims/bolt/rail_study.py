@@ -260,6 +260,32 @@ def main(argv: list[str]) -> None:
           f"{pr.spring_peak_N:5.1f}  {runs}")
     L.extend(detail)
 
+    # ---------------------------------------------------------------- the string's rise at release
+    p("\n## 3c. What lifts the bolt: the string's own z at the nock (no spring, mu floor 0.2; nock = string-tang friction)")
+    p("rise: how the string goes from its latch z (latch_contact) to its free plane after release. 'plugin' = as the bolt "
+      "plugin's stations (over the first 0.1 mm of travel); '2 mm' = spread over 2 mm; 'none' = the nut holds the string at "
+      "its free plane (no rise).")
+    for b in C.bolts:
+        m = b.mass_g(); body = bolt_body(b)
+        sh0 = history_from_bal03(C.shot(m, rail_mu=0.0), m)
+        z_l, z_p = float(C.zs_cut[0]), STRING_Z_CAD_SKETCH
+        for case in ("cut", "drawn"):
+            base = C.zs(case)
+            variants = {
+                "plugin": base,
+                "2 mm": (lambda x, base=base: min(base(x), z_l + (z_p - z_l) * max(x, 0.0) / 2.0)
+                         if (x < 2.0 and base(x) <= z_p + 1e-6) else base(x)),  # walls drawn: the wall lift wins
+                "none": (lambda x, base=base: max(base(x), z_p)),
+            }
+            for vn, zf in variants.items():
+                for mun in (0.0, 0.2):
+                    pr = pitch_run(body, sh0, zf, C.x_r0, C.trough, None, 0.2, mun, k_c=K_CONTACT, dt_us=dt_pitch)
+                    p(f"  {b.id} {case:5s} rise {vn:6s} nock mu {mun:.1f}: lift front {pr.max_gap_front_mm:6.3f} rear "
+                      f"{pr.max_gap_rear_mm:6.3f}, pitch at exit {pr.theta_exit_deg:+6.3f} deg ({pr.theta_dot_exit_dps:+5.0f}/s), "
+                      f"guide exit {pr.theta_guide_deg:+6.3f}, rear z there {pr.z_rear_guide_mm:+6.3f}, floor friction "
+                      f"{pr.W_floor_J * 1e3:5.1f} mJ")
+        print("rise", b.id, flush=True)
+
     # ---------------------------------------------------------------- convergence of the pitch model
     p("\n## 3b. Convergence: pitch step halved twice, floor contact stiffness halved and doubled (walls as drawn, mu 0.2, "
       "spring as drawn, BAL-03 frictionless force)")
