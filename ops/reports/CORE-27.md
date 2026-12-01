@@ -27,7 +27,7 @@ The wording follows the CORE-19 entries (`2026-12-01_asbuilt_2.json` / `2026-12-
 4. **Small task; either merge order with CORE-23: PASS.** CORE-23 (3227d91) is already an ancestor of origin/main, so the branch already contains it and there is no order left to choose. CAD-11 merges onto this branch with no conflict. No other open branch (CORE-13, CORE-25) exists on origin yet to conflict with.
 
 ### Full suite
-`python -m pytest -q` on task/CORE-27 at 9aad780, on Winder, finished 12:47:46 (about 20 min): 365 passed (365 progress dots, no F/E/s), exit 0. The only warnings are the existing ones (fastapi/starlette testclient deprecation, scipy IntegrationWarning in `test_sections_ripped.py`). The repo's `addopts = "-q"` together with `-q` suppresses the final count line. Log: `C:\PX2workun\CORE.scratchull27.log` (outside git).
+`python -m pytest -q` on task/CORE-27 at 9aad780, on Winder, finished 12:47:46 (about 20 min): 365 passed (365 progress dots, no F/E/s), exit 0. The only warnings are the existing ones (fastapi/starlette testclient deprecation, scipy IntegrationWarning in `test_sections_ripped.py`). The repo's `addopts = "-q"` together with `-q` suppresses the final count line. Log: `C:\PX2work\run\CORE.scratch\full27.log` (outside git).
 
 ## Assumptions
 None. No number is produced or changed.
