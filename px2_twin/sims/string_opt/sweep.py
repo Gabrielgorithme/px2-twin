@@ -46,6 +46,7 @@ import numpy as np
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import load_preset
 from px2_twin.sims.draw_force.sim import _build_cam_polylines, _compute_I, _secondary_wrap
+from px2_twin.sims.string_opt.mesh_track import load_track, primary_track
 from px2_twin.sims.string_opt.metrics import CAM_ROTATION_LIMIT_DEG, run_metrics, with_overrides
 
 PRESET = "frozen_2026_11_29"
@@ -80,10 +81,19 @@ def z_gaps(width: float) -> dict:
     return dict(limb_to_cam_lower_mm=CAM_Z[0] - lo, limb_to_cam_upper_mm=hi - CAM_Z[1],
                 limb_to_clamp_face_lower_mm=CLAMP_Z[0] - lo, limb_to_clamp_face_upper_mm=hi - CLAMP_Z[1])
 # Primary track: the twin runs the R6 corner from 180 to 61.9 deg about its centre (cam frame). In the CAD export
-# mesh 2026-11-30_v1 (LeftCam, display tessellation) the R6 groove is present from 180 to 131.8 deg only. Where
-# the primary string leaves the cam past that angle, the result rests on track geometry the mesh does not
-# confirm (request CAD-1796092216). A flag, not an exclusion.
-PRI_R6_MESH_END_DEG = 131.8
+# mesh 2026-11-30_v1 (LeftCam, display tessellation) the R6 groove is present from 180 to 131.8 deg only; a flat
+# follows (mesh_track.py). A solution on the twin's track whose brace or full-draw pose leaves the cam past that
+# angle rests on an arc the part does not have: it is not valid (audit STR-02.2 F1). Such geometries are solved on
+# track="mesh" instead.
+PRI_R6_MESH_END_DEG = float(load_track()["r6_end_deg"])
+# Body plate next to the anchor (audit STR-02.2 F3): SliderBody_OutPlateV2 outer face y 12.50, z up to 23.0,
+# x -265.7 to +14.0 (CAD export 2026-11-30_v1). The CableKnob (z 18..22) with its cable reaches R 9.0, so a post
+# on its own side of the body needs its centre at y >= 21.5.
+PLATE_OUTER_FACE_Y = 12.50
+OWN_SIDE_Y_MIN = PLATE_OUTER_FACE_Y + KNOB_WITH_CABLE_R
+# Cable track: R8 corner then the R28 arc, which ends at 56.5 deg about its centre (snapshot; the mesh agrees,
+# 56.5-56.6). Each solve records where the cable leaves the R28 arc (`sec_leave_*_deg`).
+SEC_R28_END_DEG = 56.5
 
 
 def cam_swept_radius(cad=None) -> float:
@@ -107,6 +117,8 @@ FIELDS = [
     # added in the rework (audit STR-02.1 F2): empty in rows solved before it
     "post_axle_min_mm", "post_axle_at_draw_mm", "cable_span_min_mm", "axle_bx", "axle_by", "axle_fx", "axle_fy",
     "pri_leave_brace_deg", "pri_leave_full_deg", "pri_leave_min_deg",
+    # added in the second rework (audit STR-02.2): empty in rows solved before it (those are track "twin")
+    "track", "Ls_abs_req_mm", "sec_leave_brace_deg", "sec_leave_full_deg", "sec_leave_max_deg", "min_Tp_N", "min_Ts_N",
 ]
 
 
@@ -126,27 +138,39 @@ def classify(m) -> str:
     return "ok"
 
 
-def solve_case(dLp: float, dLs_rel: float, post: tuple[float, float], width=REF_W, thick=REF_T, E=REF_E,
-               section_mode="scaled_25mm", keep_curve=False) -> dict:
+def solve_case(dLp: float, dLs_rel: float | None, post: tuple[float, float], width=REF_W, thick=REF_T, E=REF_E,
+               section_mode="scaled_25mm", keep_curve=False, ls_abs: float | None = None, track: str = "twin") -> dict:
+    """One full draw_force solution. The cable length is given either relative to the Load-pose reference of this
+    anchor (dLs_rel) or as an absolute length (ls_abs, mm). The reference does not exist for every anchor: it needs
+    a cable tangent at the CAD Load pose, which the lengthened-string builds never visit (audit STR-02.2 F2). With
+    ls_abs no reference is needed. track: "twin" (frozen snapshot) or "mesh" (mesh_track.py)."""
     cad = load_snapshot()
     base = load_preset(PRESET)
-    row = dict(dLp_mm=dLp, dLs_rel_mm=dLs_rel, post_x=post[0], post_y=post[1])
+    row = dict(dLp_mm=dLp, dLs_rel_mm=dLs_rel, post_x=post[0], post_y=post[1], track=track, Ls_abs_req_mm=ls_abs)
     t0 = time.perf_counter()
     try:
         lref = ref_cable_length(post, cad)
     except ValueError:
-        # no tangent from the anchor to the cable track at the CAD Load pose: the cable would leave
-        # the R28/R8 track; geometrically impossible with the frozen cam
-        row.update(status="no_tangent", error="cable tangent off the cam track at the Load pose", runtime_s=0.0)
+        lref = None
+    if lref is None and ls_abs is None:
+        # no reference length for this anchor (no cable tangent at the CAD Load pose). Not a property of the cam:
+        # the anchor is solved with an absolute length instead.
+        row.update(status="no_reference", error="no cable tangent at the CAD Load pose: give ls_abs", runtime_s=0.0)
         return row
     row["Ls_ref_mm"] = lref
     try:
         # draw_force measures delta_Ls from the cable length at the CAD post (Ls0).
         ls0 = ref_cable_length(POST0, cad)
-        d = with_overrides(base, delta_Lp_mm=float(dLp), delta_Ls_mm=float(lref - ls0 + dLs_rel),
+        if ls_abs is not None:
+            delta_ls = float(ls_abs) - ls0
+            row["dLs_rel_mm"] = None if lref is None else float(ls_abs) - lref
+        else:
+            delta_ls = lref - ls0 + dLs_rel
+        d = with_overrides(base, delta_Lp_mm=float(dLp), delta_Ls_mm=float(delta_ls),
                            secondary_post_B=(float(post[0]), float(post[1])), limb_width_mm=float(width),
                            limb_thickness_mm=float(thick), E_GPa=float(E), section_mode=section_mode)
-        out, m = run_metrics(d, cad)
+        with primary_track(track):
+            out, m = run_metrics(d, cad)
     except Exception as e:  # solver did not converge for this combination
         row.update(status="nosolve", error=str(e)[:80], runtime_s=time.perf_counter() - t0)
         return row
@@ -170,6 +194,8 @@ def solve_case(dLp: float, dLs_rel: float, post: tuple[float, float], width=REF_
         pw_err_N=m.pointwise_dUdx_err_max_N, monotonic=m.monotonic, n_points=m.n_points,
         first_draw_mm=m.first_draw_mm, draw_at_peak_mm=m.draw_at_peak_mm, F_mid_over_peak=f_mid / m.peak_hook_N,
         hand_N=hand[0], hand_at_draw_mm=hand[1],
+        min_Tp_N=min([out.brace.Tp_N] + [p.Tp_N for p in out.points]),
+        min_Ts_N=min([out.brace.Ts_N] + [p.Ts_N for p in out.points]),
         runtime_s=time.perf_counter() - t0,
         **post_axle_fields(out, post),
     )
@@ -196,8 +222,18 @@ def post_axle_fields(out, post) -> dict:
         q = np.array([v[0] * math.cos(ph) + v[1] * math.sin(ph), -v[0] * math.sin(ph) + v[1] * math.cos(ph)]) - c6
         return math.degrees(math.atan2(q[1], q[0])) % 360.0
 
+    c28 = np.array(cam.secondary_arcs[1].center, float)
+
+    def sec_leave(st):  # where the cable leaves the R28 arc: angle about its centre, cam frame (arc ends at 56.5)
+        ph = math.radians(st.phi_deg)
+        v = np.array(st.secondary_tangent_xy, float) - np.array(st.axle_xy, float)
+        q = np.array([v[0] * math.cos(ph) + v[1] * math.sin(ph), -v[0] * math.sin(ph) + v[1] * math.cos(ph)]) - c28
+        return (math.degrees(math.atan2(q[1], q[0])) + 180.0) % 360.0 - 180.0
+
     lv = [leave(out.brace)] + [leave(p) for p in out.points]
+    sv = [sec_leave(out.brace)] + [sec_leave(p) for p in out.points]
     return dict(pri_leave_brace_deg=lv[0], pri_leave_full_deg=lv[-1], pri_leave_min_deg=min(lv),
+                sec_leave_brace_deg=sv[0], sec_leave_full_deg=sv[-1], sec_leave_max_deg=max(sv),
                 post_axle_min_mm=dmin, post_axle_at_draw_mm=at, cable_span_min_mm=span,
                 axle_bx=float(out.brace.axle_xy[0]), axle_by=float(out.brace.axle_xy[1]),
                 axle_fx=float(out.points[-1].axle_xy[0]), axle_fy=float(out.points[-1].axle_xy[1]))
@@ -220,6 +256,68 @@ def _hand(design, cad, out) -> tuple[float, float]:
 
 def _job(args):
     return solve_case(*args)
+
+
+def abs_root_job(args):
+    """Root search on the primary length for strain(t) in [cap - 0.003, cap], at one anchor and one absolute cable
+    length, on the given primary track. Starts at dLp0; every solve is returned as a row."""
+    from px2_twin.sims.string_opt.map_report import derive
+
+    post, ls_abs, dlp0, cap, t, track = args
+    half = 0.0015
+    slope0 = -0.0096 * t / REF_T  # % strain per mm of primary half, seen over the first sweeps
+
+    def one(x):
+        r = solve_case(round(float(np.clip(x, -10.0, 80.0)), 3), None, tuple(post), ls_abs=float(ls_abs), track=track)
+        ok = r.get("status") in ("ok", "cam_rotation") and r.get("strain_pct") is not None
+        return r, (derive(r, t)["eps"] if ok else None)
+
+    rows = []
+    r, y0 = one(dlp0)
+    rows.append(r)
+    x0 = float(r["dLp_mm"])
+    if y0 is None:
+        for dx in (5.0, -5.0):
+            r, y0 = one(dlp0 + dx)
+            rows.append(r)
+            x0 = float(r["dLp_mm"])
+            if y0 is not None:
+                break
+        if y0 is None:
+            return rows
+    if cap - 2 * half <= y0 <= cap:
+        return rows
+    target = cap - half
+    x1 = x0 + (target - y0) / slope0
+    for _ in range(6):
+        r, y1 = one(x1)
+        rows.append(r)
+        x1 = float(r["dLp_mm"])
+        if y1 is None or cap - 2 * half <= y1 <= cap or abs(x1 - x0) < 1e-6:
+            break
+        sl = (y1 - y0) / (x1 - x0)
+        if not (5.0 * slope0 < sl < 0.1 * slope0):
+            sl = slope0
+        x0, y0 = x1, y1
+        x1 = x1 + (target - y1) / sl
+    return rows
+
+
+def run_root_jobs(jobs: list[tuple], out_csv: Path, workers: int) -> None:
+    """jobs: (post, ls_abs, dLp0, cap, t, track). Appends every solve to out_csv."""
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
+    new = not out_csv.exists()
+    t0 = time.perf_counter()
+    with open(out_csv, "a", newline="", encoding="utf-8") as fh, ProcessPoolExecutor(max_workers=workers) as ex:
+        w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
+        if new:
+            w.writeheader()
+        for k, f in enumerate(as_completed([ex.submit(abs_root_job, j) for j in jobs]), 1):
+            for r in f.result():
+                w.writerow(r)
+            fh.flush()
+            if k % 20 == 0:
+                print(f"{k}/{len(jobs)}  {time.perf_counter() - t0:.0f}s", flush=True)
 
 
 def run_grid(cases: list[tuple], out_csv: Path, workers: int) -> list[dict]:
@@ -360,7 +458,8 @@ def cable_limb_clearance(out, post) -> dict:
 
 def detail_case(dLp: float, dLs_rel: float, post: tuple[float, float], width: float, thick: float, E: float = REF_E,
                 section_mode: str = "scaled_25mm", draw_step_mm: float | None = None,
-                steps_div: float | None = None) -> dict:
+                steps_div: float | None = None, ls_abs: float | None = None, track: str = "twin",
+                flat_radius: float | None = None) -> dict:
     """One candidate in full: metrics, curve, and the lever hand force from carriage_statics (read-only use).
 
     steps_div divides all three draw_force solver steps together (draw step, cam polyline step, and RK4 step
@@ -370,9 +469,13 @@ def detail_case(dLp: float, dLs_rel: float, post: tuple[float, float], width: fl
 
     cad = load_snapshot()
     base = load_preset(PRESET)
-    lref = ref_cable_length(post, cad)
     ls0 = ref_cable_length(POST0, cad)
-    d = with_overrides(base, delta_Lp_mm=float(dLp), delta_Ls_mm=float(lref - ls0 + dLs_rel),
+    if ls_abs is not None:
+        lref, delta_ls = None, float(ls_abs) - ls0
+    else:
+        lref = ref_cable_length(post, cad)
+        delta_ls = lref - ls0 + dLs_rel
+    d = with_overrides(base, delta_Lp_mm=float(dLp), delta_Ls_mm=float(delta_ls),
                        secondary_post_B=(float(post[0]), float(post[1])), limb_width_mm=float(width),
                        limb_thickness_mm=float(thick), E_GPa=float(E), section_mode=section_mode)
     if draw_step_mm is not None:
@@ -382,14 +485,16 @@ def detail_case(dLp: float, dLs_rel: float, post: tuple[float, float], width: fl
         d = with_solver(d, draw_step_mm=sv.draw_step_mm / steps_div,
                         elastica_rk4_steps=int(round(sv.elastica_rk4_steps * steps_div)),
                         cam_polyline_step_mm=sv.cam_polyline_step_mm / steps_div)
-    out, m = run_metrics(d, cad)
+    with primary_track(track, flat_radius):
+        out, m = run_metrics(d, cad)
     cs, _ = CARRIAGE_SIM.run(d, cad, {"draw_force": out})
     hand_pk = max(cs.points, key=lambda p: p.hand_N)
     return dict(
         inputs=dict(dLp_mm=dLp, dLs_rel_mm=dLs_rel, post_B=list(post), width_mm=width, thickness_mm=thick, E_GPa=E,
                     section_mode=section_mode, draw_step_mm=d.solver.draw_step_mm,
                     elastica_rk4_steps=d.solver.elastica_rk4_steps,
-                    cam_polyline_step_mm=d.solver.cam_polyline_step_mm, Ls_ref_mm=lref),
+                    cam_polyline_step_mm=d.solver.cam_polyline_step_mm, Ls_ref_mm=lref, ls_abs=ls_abs, track=track,
+                    flat_radius=flat_radius),
         metrics=m.model_dump(),
         status=classify(m),
         hand_max_N=float(hand_pk.hand_N), hand_max_at_draw_mm=float(hand_pk.draw_mm),
