@@ -38,6 +38,14 @@ def _parse_overrides(items: list[str] | None) -> dict[str, Any]:
     return out
 
 
+def _load_cal(name: str | None):
+    if not name:
+        return None
+    from px2_twin.core.calibration import load_calibration
+
+    return load_calibration(name)
+
+
 def _short(key: str) -> str:
     return {"limbs_strings.E_GPa": "E", "plates_sliders.mu": "slot_mu", "latch.mu": "latch_mu"}.get(key, key)
 
@@ -125,6 +133,7 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--set", action="append", dest="sets", help="Override field, e.g. plates_sliders.mu=0.15")
     p_run.add_argument("--out", help="Write full JSON TwinResult to path")
     p_run.add_argument("--json", action="store_true", help="Print JSON summary instead of table")
+    p_run.add_argument("--calibration", help="CalibrationData JSON (path or name in data/test_data/), docs/core/calibration.md")
 
     p_sw = sub.add_parser("sweep", help="Sweep a parameter across values")
     p_sw.add_argument("--preset", default="frozen_2026_11_29")
@@ -141,6 +150,7 @@ def main(argv: list[str] | None = None) -> int:
     p_cy.add_argument("--n", type=int, default=241, help="Timeline samples uniform in u; 0 = every native sample")
     p_cy.add_argument("--no-shapes", action="store_true", help="Leave limb and string polylines out")
     p_cy.add_argument("--out", help="Write the timeline JSON to this path")
+    p_cy.add_argument("--calibration", help="CalibrationData JSON (path or name in data/test_data/)")
 
     p_cal = sub.add_parser(
         "calibrate",
@@ -191,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
         eng = TwinEngine()
         design = apply_overrides(load_preset(args.preset), _parse_overrides(args.sets))
         cad = load_snapshot(args.cad)
-        res = eng.run(design, cad=cad, preset_name=args.preset)
+        res = eng.run(design, cad=cad, preset_name=args.preset, calibration=_load_cal(args.calibration))
         if args.out:
             Path(args.out).write_text(res.model_dump_json(indent=2), encoding="utf-8")
         if args.json:
@@ -230,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
         eng = TwinEngine()
         design = apply_overrides(load_preset(args.preset), _parse_overrides(args.sets))
         cad = load_snapshot(args.cad)
-        res = eng.run(design, cad=cad, preset_name=args.preset)
+        res = eng.run(design, cad=cad, preset_name=args.preset, calibration=_load_cal(args.calibration))
         cm = CycleModel.from_result(res, cad=cad, engine=eng)
         if args.u is not None:
             print(cm.sample(args.u).model_dump_json(indent=2))
