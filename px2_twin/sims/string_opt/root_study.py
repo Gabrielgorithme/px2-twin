@@ -46,7 +46,7 @@ def _cases() -> list[dict]:
     for lab, g in geo:
         c.append(dict(id=f"root+tip_{lab}_E35", group="geometry", model="root+tip", E=35.0, root=dict(geometry=g), tip=True))
     # convergence (root+tip, E 35)
-    for lab, r, sv in (("refine2", dict(refine=2), {}), ("refine4", dict(refine=4), {}),
+    for lab, r, sv in (("refine2", dict(refine=2), {}), ("refine4", dict(refine=4), {}), ("refine8", dict(refine=8), {}),
                        ("rk120", {}, dict(elastica_rk4_steps=120)), ("rk240", {}, dict(elastica_rk4_steps=240)),
                        ("step0.25", {}, dict(draw_step_mm=0.25)), ("penalty10", dict(penalty_per_EI=10.0), {}),
                        ("no_geometric_stiffness", dict(geometric_stiffness=False), {})):

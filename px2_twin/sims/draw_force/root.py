@@ -205,8 +205,8 @@ class RootOption:
 
     geometry: RootGeometry = field(default_factory=RootGeometry)
     s_junction: float = 22.0  # start of the free elastica (nothing touches the limb beyond 20.9126)
-    h_fine: float = 0.2  # element length in the contact zones
-    h_coarse: float = 1.0  # elsewhere
+    h_fine: float = 0.4  # element length in the contact zones (convergence: refine 2, 4 = 0.2, 0.1 hold)
+    h_coarse: float = 2.0  # elsewhere
     refine: int = 1  # divide both element lengths (convergence: 1, 2, 4)
     penalty_per_EI: float = 1.0  # contact stiffness per sample, k = penalty_per_EI * EI(2 limbs) [N/mm]
     tpu_E_MPa: float | None = None  # None: the cushion carries nothing (base case)
@@ -453,7 +453,13 @@ class RootModel:
                 ab += self._band((k_pen * a[:, :, None] * a[:, None, :]), e)
                 np.add.at(rhs, self.dof[e], -(k_pen * b)[:, None] * a)
             try:
-                return solveh_banded(ab, rhs, lower=False, check_finite=False)
+                # symmetric diagonal scaling (w and w' dofs differ by 1/h^2 in stiffness at fine meshes)
+                dsc = 1.0 / np.sqrt(ab[3])
+                abs_ = ab.copy()
+                for kk_ in range(1, 4):
+                    abs_[3 - kk_, kk_:] *= dsc[:-kk_] * dsc[kk_:]
+                abs_[3] *= dsc * dsc
+                return dsc * solveh_banded(abs_, rhs * dsc, lower=False, check_finite=False)
             except (LinAlgError, ValueError):
                 return None
 
@@ -494,6 +500,7 @@ class RootModel:
             u = None
             u_prev = self._u_last if start == 0 else None
             loose = None  # converged to slopes 1e-8 / contact s 1e-4 mm: accepted if 1e-10 / 1e-6 is not reached
+            prev_pts: list = []
             for _ in range(60):
                 u = lin(pts, cact, u_prev)
                 if u is None:
@@ -501,6 +508,16 @@ class RootModel:
                 new3, gneg = update(pts, u)
                 new_c = gneg & cush
                 new_pts = strip(new3)
+                # a contact on a flat minimum (rear blend) can flip between two positions: damp a step that
+                # reverses the previous one (mid-point)
+                if len(new_pts) == len(pts) == len(prev_pts):
+                    damped = []
+                    for (nm, s_n), (nm1, s_c), (nm2, s_p) in zip(new_pts, pts, prev_pts):
+                        if nm == nm1 == nm2 and (s_n - s_c) * (s_c - s_p) < 0.0:
+                            s_n = 0.5 * (s_n + s_c)
+                        damped.append((nm, s_n))
+                    new_pts = damped
+                prev_pts = pts
                 dth = float(np.abs(u[1::2] - u_prev[1::2]).max()) if u_prev is not None else np.inf
                 if same(new_pts, pts, 1e-4) and np.array_equal(new_c, cact) and dth < 1e-8:
                     gmax = max((g_ for _, _, g_ in new3), default=-1.0)
