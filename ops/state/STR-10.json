@@ -1,7 +1,7 @@
 {
  "task": "STR-10",
- "state": "doing",
- "audits": 1,
+ "state": "done",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -38,12 +38,75 @@
    "to": "doing",
    "by": "STR",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T12:20:13+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T12:22:50+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T12:53:46+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M2",
+   "note": "audit #2 pass"
+  },
+  {
+   "t": "2026-12-01T13:39:43+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "merge conflict with main: merge origin/main into your branch, resolve, resubmit"
+  },
+  {
+   "t": "2026-12-01T13:53:23+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T14:33:56+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T14:38:15+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T15:02:21+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M2",
+   "note": "audit #3 pass"
+  },
+  {
+   "t": "2026-12-01T15:38:45+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/STR-10",
- "by": "STR",
- "time": "2026-12-01T11:36:06+01:00",
- "note": "",
- "commit": "92c40d41929596b18f925c7ad30540b729f5eaee",
+ "by": "SUP",
+ "time": "2026-12-01T15:38:45+01:00",
+ "note": "merged into main",
+ "commit": "d5379f56ce1cb7eaefd4f42890a87226e5e6dca0",
  "auditor": "AUD-M2"
 }

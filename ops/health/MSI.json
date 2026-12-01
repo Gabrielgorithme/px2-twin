@@ -1,32 +1,32 @@
 {
  "pc": "MSI",
- "time": "2026-12-01T12:05:00+01:00",
- "epoch": 1796123100.353782,
- "disk_free_gb": 219.4,
+ "time": "2026-12-01T16:21:37+01:00",
+ "epoch": 1796138497.0919302,
+ "disk_free_gb": 206.8,
  "loops": {
   "AUD-M": {
    "alive": true,
-   "phase": "idle",
-   "task": "",
-   "heartbeat_age_s": 6
+   "phase": "running",
+   "task": "VIS-07",
+   "heartbeat_age_s": 11
   },
   "CAD": {
    "alive": true,
    "phase": "running",
-   "task": "CAD-12",
-   "heartbeat_age_s": 4
+   "task": "CAD-03",
+   "heartbeat_age_s": 11
   },
   "SUP": {
    "alive": true,
    "phase": "waiting for next tick",
    "task": "",
-   "heartbeat_age_s": 6
+   "heartbeat_age_s": 9
   },
   "AUD-M2": {
    "alive": true,
    "phase": "running",
-   "task": "BAL-02",
-   "heartbeat_age_s": 4
+   "task": "TRIG-03",
+   "heartbeat_age_s": 1
   }
  },
  "note": ""

@@ -1,7 +1,7 @@
 {
  "task": "TRIG-03",
- "state": "rework",
- "audits": 1,
+ "state": "auditing",
+ "audits": 2,
  "attempts": 0,
  "history": [
   {
@@ -52,12 +52,61 @@
    "to": "rework",
    "by": "SUP",
    "note": "Gabriel decided 11:24 (request SUP-1796120682): option A. Hardened ground steel insert >= 1.0 mm thick replaces the 0.65 knife blade; tip step h = 0.35 (0.65 tip); blade lengthened to s_in = 2.88. Departure from brief 2.1 is his, logged by SUP. Close B3 with this geometry; report flat and tip stress"
+  },
+  {
+   "t": "2026-12-01T13:10:11+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:47:41+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T13:48:48+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T14:18:28+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W",
+   "note": "audit #2: rework, see ops/audits/TRIG-03.2.md"
+  },
+  {
+   "t": "2026-12-01T14:38:59+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T15:50:13+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T15:53:27+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M2",
+   "note": ""
   }
  ],
  "branch": "task/TRIG-03",
- "by": "SUP",
- "time": "2026-12-01T11:29:13+01:00",
- "note": "Gabriel decided 11:24 (request SUP-1796120682): option A. Hardened ground steel insert >= 1.0 mm thick replaces the 0.65 knife blade; tip step h = 0.35 (0.65 tip); blade lengthened to s_in = 2.88. Departure from brief 2.1 is his, logged by SUP. Close B3 with this geometry; report flat and tip stresses at 517 and 600 N, mu 0.30 dry; pocket must be closed both ends (bond not the only retention). No rule on nut/sear relaxed.",
- "commit": "b6af38c0e28606183b22361bfbd4f089dd49a131",
- "auditor": "AUD-W2"
+ "by": "AUD-M2",
+ "time": "2026-12-01T15:53:27+01:00",
+ "note": "",
+ "commit": "3d28fca987114f196ef0a9943c0c5e243ee19409",
+ "auditor": "AUD-M2"
 }

@@ -14,7 +14,9 @@
    "mcp__claude_ai_Microsoft_365",
    "mcp__claude_ai_Superhuman_Mail",
    "mcp__claude_ai_Claude_Docs",
-   "mcp__claude-in-chrome"
+   "mcp__claude-in-chrome",
+   "--effort",
+   "medium"
   ],
   "task_timeout_s": 10800,
   "audit_timeout_s": 7200,
