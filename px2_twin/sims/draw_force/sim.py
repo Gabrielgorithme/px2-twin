@@ -205,7 +205,7 @@ class DrawForceSim(SimModule):
     name = "draw_force"
     label = "Limbs, Cams & Strings (XY)"
     plane = "XY"
-    version = "1.2.0"  # STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
+    version = "1.3.0"  # STR-12 rework: hook_points (whole draw on the hooks, additive; all other outputs unchanged). 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
     requires = []
     design_sections = ("limbs_strings", "limits", "solver", "carriage", "plates_sliders")
     OutputModel = DrawForceOutput
@@ -679,6 +679,45 @@ class DrawForceSim(SimModule):
                            f"min(carriage.hx {cg.hx:.3f}, latch_contact seat dx {seat_dx:.3f}), "
                            f"string bent at y {ky_ov:.3f}")
 
+        # 4b. STR-12 rework (audit STR-12.1 finding 1): the whole draw with the string on the hook plates.
+        # During cocking the carriage hooks hold the string from the brace to the rear stop, so the hand force
+        # over the draw follows this curve, not `points` (string bent at the CAD Load kink). Same string
+        # lengths, same holder as the over-travel (outer face of plate_y_band), solved exactly at the string x
+        # of every entry of `points`, marched forward from the hook-held full-draw state; its full-draw entry is
+        # the same state as overtravel_points[0]. Added after everything above, which does not depend on it.
+        # With an explicit kink_y, `points` are already on that holder and the list stays empty.
+        hook_pts: list[DrawPoint] = []
+        if kink_y is not None:
+            hook_note = f"not solved: kink_y {ky_sweep:.3f} given, `points` are on that holder"
+        elif not solved_x or abs(solved_x[0][0] - full_string_x) > 1e-9:
+            hook_note = "not solved: full draw did not converge"
+        else:
+            x_h = to_kink(np.array(solved_x[0][1], dtype=float), float(load_pin_x), ky_sweep, ky_ov)
+            hook_note = ""
+            if x_h is None:
+                hook_note = f"not solved: no solution with the string bent at y {ky_ov:.3f} at full draw"
+            s_prev = full_string_x
+            for p in (reversed(pts_sorted) if x_h is not None else []):  # full draw -> brace
+                sx = float(p.string_x_B)
+                if abs(sx - s_prev) > 1e-12:
+                    xn, info, ier, _ = fsolve(eqs, x_h, args=(p.pin_x_B, lp_tgt, ls_tgt, post_tgt, ky_ov),
+                                              full_output=True)
+                    if not converged(info, ier):
+                        xn = march(x_h, s_prev, sx, ky_ov)
+                    if xn is None:
+                        hook_note = f"stopped: no converged solution forward of string x {s_prev:.3f}"
+                        break
+                    x_h = xn
+                st = eval_state(x_h, p.pin_x_B, post_tgt, ky_ov)
+                hook_pts.append(make_point(st, p.pin_x_B, brace_x))
+                s_prev = sx
+            hook_pts = sorted(hook_pts, key=lambda r: r.draw_mm)
+            ref = {round(p.string_x_B, 9): p.phi_deg for p in pts_sorted}
+            hook_pts = [unwrap_to(p, ref.get(round(p.string_x_B, 9), p.phi_deg)) for p in hook_pts]
+            if hook_pts and not hook_note:
+                hook_note = (f"brace -> full draw at the {len(hook_pts)} string x of `points`, string bent at y "
+                             f"{ky_ov:.3f} (outer face of plates_sliders.plate_y_band, as the over-travel)")
+
         # 5. STR-09: exact probes at requested string positions, on the holder of the sweep (ky_sweep)
         probes: list[DrawPoint | None] = []
         same_holder = pts_sorted + (ov_pts if ky_ov == ky_sweep else [])
@@ -730,6 +769,9 @@ class DrawForceSim(SimModule):
             kink_y_B=ky_sweep,
             overtravel_kink_y_B=ky_ov,
             string_length_kink_y_B=ky_len,
+            hook_points=hook_pts,
+            hook_note=hook_note,
+            hook_kink_y_B=ky_ov if hook_pts else None,
         )
 
         lim = design.limits

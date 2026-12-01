@@ -83,14 +83,62 @@ def test_rear_stop_rows_same_limits_as_existing(frozen):
         assert by[base + "_rear_stop"].status == "PASS"
 
 
-def test_hand_peak_is_mid_draw_not_rear_stop(frozen):
-    _, _, _, _, out, _ = frozen
+def test_hand_peak_is_mid_draw_on_the_hooks(frozen):
+    """Audit STR-12.1 finding 1: the whole-travel peak is taken on ONE holder, the hooks (the cocking curve),
+    never across `points` (CAD Load kink) and the over-travel (hooks)."""
+    _, _, df, _, out, _ = frozen
+    assert out.hand_peak_list == "hook_points"
+    assert out.hand_peak_kink_y_B == pytest.approx(10.0) == out.hook_kink_y_B == out.overtravel_kink_y_B
+    assert out.hand_peak_whole_travel_N == pytest.approx(
+        max(p.hand_N for p in out.hook_points + out.overtravel_points), rel=1e-12)
+    # on the hooks the string force is higher than on `points`, so is the hand force: never the low value
+    assert out.hand_peak_whole_travel_N > out.worst_hand_N * 1.08
+    assert out.hand_peak_whole_travel_N == pytest.approx(112.42, abs=0.01)  # frozen, E 35, mu 0.2, grip 228.96
     # the lever nears toggle at the rear stop: hand force falls while the string force rises
-    assert out.rear_stop.hand_N < out.worst_hand_N
-    assert out.hand_peak_list == "points"
-    assert out.hand_peak_whole_travel_N == pytest.approx(out.worst_hand_N, rel=1e-12)
+    assert out.rear_stop.hand_N < out.hand_peak_whole_travel_N
     assert -165.0 < out.hand_peak_xR_B < -155.0
     assert out.rear_stop_lever_deg > out.full_draw_lever_deg
+
+
+def test_hook_points_are_the_cocking_curve(frozen):
+    d, _, df, _, out, by = frozen
+    hp = out.hook_points
+    assert len(hp) == len(out.points)
+    assert [p.string_x_B for p in hp] == [p.string_x_B for p in out.points]  # same samples
+    assert [p.xR_B for p in hp] == [p.xR_B for p in out.points]
+    # continuous with the over-travel: same full-draw state on the same holder
+    assert hp[-1].model_dump() == out.overtravel_points[0].model_dump()
+    assert hp[-1].F_N == pytest.approx(max(p.hook_N for p in df.hook_points), rel=1e-12)
+    # hook-held force above the `points` force over the loaded part of the draw
+    assert all(h.F_N > p.F_N for h, p in zip(hp, out.points) if p.F_N > 50.0)
+    assert out.worst_hand_hook_N == pytest.approx(max(p.hand_N for p in hp), rel=1e-12)
+    row = by["carriage_hand_force_hooks"]
+    assert (row.limit, row.unit, row.validation_level) == (by["carriage_hand_force"].limit, "N", "simulated")
+    assert row.value == round(out.hand_peak_whole_travel_N, 1)
+    assert row.status == ("PASS" if out.hand_peak_whole_travel_N <= row.limit else "FAIL")
+
+
+def test_no_peak_across_holders(frozen):
+    """Without the hook-held draw, the whole-travel peak is not computed and its row does not exist."""
+    d, cad, df, _, _, _ = frozen
+    df2 = df.model_copy(update={"hook_points": [], "hook_note": "test"})
+    out, checks = CAR_SIM.run(d, cad, {"draw_force": df2})
+    assert out.hook_points == [] and out.hand_peak_whole_travel_N is None and out.hand_peak_list is None
+    assert out.hand_peak_note.startswith("not computed")
+    assert "carriage_hand_force_hooks" not in {c.id for c in checks}
+    assert out.overtravel_points  # the over-travel itself is unaffected
+
+
+def test_asbuilt_hand_peak_on_the_hooks():
+    """As-built lever, ArmSpacer grip 216.77, E 35, mu 0.2: 127.07 N on the hooks against 114.04 N on `points`
+    (the value the audit found the first version reported as the whole-travel peak)."""
+    cad = load_snapshot()
+    d = load_preset("asbuilt_2026_12_01")
+    df, _ = DRAW_SIM.run(d, cad, {})
+    out, _ = CAR_SIM.run(d, cad, {"draw_force": df})
+    assert out.worst_hand_N == pytest.approx(114.04, abs=0.01)  # `points`, unchanged
+    assert out.hand_peak_whole_travel_N == pytest.approx(127.07, abs=0.01)
+    assert out.hand_peak_list == "hook_points"
 
 
 def test_lever_row_shows_the_bound_that_sets_its_status(frozen):

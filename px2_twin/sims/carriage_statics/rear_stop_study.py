@@ -15,8 +15,9 @@ What it solves (all `simulated` unless labelled):
   Gabriel 2026-12-01) and at 216.77 for both levers; against 100 N (North Star), 120 N (Gabriel 2026-12-01)
   and 150 N (LimitsSpec fail limit). Position of the peak over the whole travel.
 - Side load on each hook plate, Tp (1 - |u_y|), and its bending in the plate (hand formula, `assumed`).
-- The engine path (points to full draw at the CAD Load kink, then overtravel_points on the outer face) next
-  to it, from carriage_statics as merged.
+- The engine next to it (carriage_statics on the engine draw_force): `points` to full draw at the CAD Load kink
+  (the old rows, unchanged), and since the STR-12 rework `hook_points` + `overtravel_points` on the outer face,
+  whose whole-travel hand peak must equal this study's hook_outer peak (it is the same solve).
 - Convergence: draw step and carriage spacing halved twice.
 """
 
@@ -245,7 +246,8 @@ def run(quick: bool = False) -> dict:
                         worst_hand_old_range_N=cout.worst_hand_N,
                         rear_stop=None if cout.rear_stop is None else _pt(cout.rear_stop),
                         hand_peak_whole_travel_N=cout.hand_peak_whole_travel_N, hand_peak_xR_B=cout.hand_peak_xR_B,
-                        hand_peak_list=cout.hand_peak_list, overtravel_note=cout.overtravel_note,
+                        hand_peak_list=cout.hand_peak_list, hand_peak_kink_y_B=cout.hand_peak_kink_y_B,
+                        worst_hand_hook_N=cout.worst_hand_hook_N, overtravel_note=cout.overtravel_note,
                         checks={c.id: dict(value=c.value, limit=c.limit, status=c.status) for c in cchk},
                     )
                     for face in HOOK_FACES:

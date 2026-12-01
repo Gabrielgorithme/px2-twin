@@ -3,8 +3,9 @@
     python -m px2_twin.sims.carriage_statics.bit_identity dump <out.json>
     python -m px2_twin.sims.carriage_statics.bit_identity compare <ref.json> <new.json>
 
-`dump` runs draw_force then carriage_statics on every shipped preset and writes the full output, the
-carriage_statics checks and the draw_force checks. `compare` walks every field of the reference recursively
+`dump` runs draw_force then carriage_statics on every shipped preset and writes the full output of both, the
+carriage_statics checks and the draw_force checks (draw_force's full output added in the STR-12 rework, which
+adds draw_force `hook_points`). `compare` walks every field of the reference recursively
 and reports each one that differs (exact equality, floats included), each field added by the new dump, and
 each check row added. Fields STR-12 added are listed as "added", never compared against nothing.
 """
@@ -15,7 +16,7 @@ import json
 import sys
 
 PRESETS = ("frozen_2026_11_29", "cad_baseline", "asbuilt_2026_11_30", "asbuilt_2026_12_01",
-           "frozen_cad_nut_z16", "trigger_v3_candidate")
+           "frozen_cad_nut_z16", "trigger_v3_candidate", "asbuilt_2026_12_01_gabriel_limits")
 
 
 def dump(path: str) -> None:
@@ -31,7 +32,7 @@ def dump(path: str) -> None:
         o, dch = DRAW.run(d, cad, {})
         c, cch = CAR.run(d, cad, {"draw_force": o})
         res[p] = dict(cs=c.model_dump(mode="json"), cs_checks=[k.model_dump(mode="json") for k in cch],
-                      df_checks=[k.model_dump(mode="json") for k in dch])
+                      df_checks=[k.model_dump(mode="json") for k in dch], df=o.model_dump(mode="json"))
     with open(path, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=0, sort_keys=True)
 
@@ -64,6 +65,10 @@ def compare(ref: dict, new: dict) -> dict:
         cnt = [0]
         _walk(r["cs"], n["cs"], "cs", diffs, cnt)
         added = sorted(set(n["cs"]) - set(r["cs"]))
+        df_added: list[str] = []
+        if "df" in r and "df" in n:
+            _walk(r["df"], n["df"], "df", diffs, cnt)
+            df_added = sorted(set(n["df"]) - set(r["df"]))
         rows = {}
         for key in ("cs_checks", "df_checks"):
             rr = {c["id"]: c for c in r[key]}
@@ -77,7 +82,7 @@ def compare(ref: dict, new: dict) -> dict:
                     if c[fld] != nn[cid][fld]:
                         diffs.append(f"{key}.{cid}.{fld}: {c[fld]!r} -> {nn[cid][fld]!r}")
             rows[key + "_added"] = [cid for cid in nn if cid not in rr]
-        out[p] = dict(leaves_compared=cnt[0], differing=diffs, cs_fields_added=added, **rows)
+        out[p] = dict(leaves_compared=cnt[0], differing=diffs, cs_fields_added=added, df_fields_added=df_added, **rows)
     return out
 
 
@@ -96,6 +101,7 @@ def main(argv: list[str] | None = None) -> int:
         for d in r["differing"]:
             print("   DIFF", d[:300])
         print("   cs fields added:", ", ".join(r["cs_fields_added"]))
+        print("   df fields added:", ", ".join(r["df_fields_added"]))
         print("   carriage_statics rows added:", r["cs_checks_added"], " draw_force rows added:", r["df_checks_added"])
     return 0
 

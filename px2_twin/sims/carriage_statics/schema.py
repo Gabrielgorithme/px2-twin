@@ -56,8 +56,19 @@ class CarriageStaticsOutput(BaseModel):
     overtravel_strain_pct: float | None = None  # bending, max
     overtravel_strain_at_string_x_B: float | None = None
     overtravel_strain_total_pct: float | None = None  # bending + membrane, max
-    # Hand-force peak over the whole travel: `points` (CAD Load kink curve) then `overtravel_points` (hooks)
+    # STR-12 rework (audit STR-12.1 finding 1): brace -> full draw with the string on the carriage hooks, the
+    # curve the hand drives while cocking (draw_force `hook_points`, bent at `hook_kink_y_B`), on the same
+    # samples as `points`. Its last entry is the full-draw state on the hooks, the same as overtravel_points[0].
+    # `points` stays on draw_force's `points` (string bent at the CAD Load kink, y 5.352), unchanged.
+    hook_points: list[CarriagePoint] = []
+    hook_kink_y_B: float | None = None
+    hook_note: str = ""
+    worst_hand_hook_N: float | None = None  # max over hook_points
+    # Hand-force peak over the whole travel, brace -> rear stop, on ONE holder (the hooks): hook_points then
+    # overtravel_points. None when either list is missing or they are not on the same holder (see the note).
     hand_peak_whole_travel_N: float | None = None
     hand_peak_xR_B: float | None = None
     hand_peak_draw_mm: float | None = None
-    hand_peak_list: str | None = None  # "points" or "overtravel_points"
+    hand_peak_list: str | None = None  # "hook_points" or "overtravel_points"
+    hand_peak_kink_y_B: float | None = None
+    hand_peak_note: str = ""
