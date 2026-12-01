@@ -46,17 +46,23 @@ does not make a file non-empty.
 Design items, applied by the engine to a copy of the DesignSpec before the run (no simulation code
 involved):
 
-| Key | Unit | Short form | Read by | Reaches (DAG, today) | Accepted |
+| Key | Unit | Short form | Read by | Reaches (DAG of main, 2026-12-01) | Accepted |
 |---|---|---|---|---|---|
-| `limbs_strings.E_GPa` | GPa | `measured_E_GPa` | draw_force | all five sims | 0 < E < 1000 |
+| `limbs_strings.E_GPa` | GPa | `measured_E_GPa` | draw_force | all six sims | 0 < E < 1000 |
 | `plates_sliders.mu` | - | `measured_slot_mu` | carriage_statics | carriage_statics, slider_beam | 0 <= mu < 1 |
-| `latch.mu` | - | `measured_latch_mu` | latch_contact | latch_contact | 0 <= mu < 1 |
+| `latch.mu` | - | `measured_latch_mu` | latch_contact | latch_contact, shot_energy | 0 <= mu < 1 |
 
 `limbs_strings.E_GPa` also sets `limbs_strings.E_provenance` to the item's provenance. "Reaches" is the
-item's reader plus every simulation downstream of it in the DAG (`item_reach`). The test
-`test_measured_friction_reruns_exactly_its_sims_and_flips_their_inputs` checks it against the engine:
-a friction item reruns exactly its reach, and every other simulation's output stays bit-identical.
-Other design fields are not calibration items (refused); one is added by a line in `DESIGN_ITEMS`.
+item's reader plus every simulation downstream of it in the DAG (`item_reach`), so it grows when a lane
+adds a simulation downstream: BAL-02's `shot_energy` (requires draw_force and latch_contact) joined the
+reach of E and latch mu on 2026-12-01. The tests state the rule, not the list of the day:
+`test_reach_map_matches_the_dag` computes the downstream set independently from each sim's `requires`,
+and `test_measured_friction_reruns_exactly_its_sims_and_flips_their_inputs` checks against the engine
+that a friction item reruns exactly its reach and that every other simulation's output stays
+bit-identical. Rerun is not change: on latch mu 0.15 -> 0.10 (probe), `shot_energy` reruns to a
+bit-identical output, because it reads latch_contact's latched string x (-183.135 mm), which friction
+does not move. Other design fields are not calibration items (refused); one is added by a line in
+`DESIGN_ITEMS`.
 
 Simulation items, `<sim>.<item>`: inputs a simulation package keeps in its own data file. Core checks
 that the package exists, that the value is a finite number or list of numbers, and that provenance and
@@ -69,13 +75,19 @@ measurement is never silently ignored.
 That holds at every door that takes a calibration (`TwinEngine.run` and `sweep`, `px2-twin run`,
 `cycle` and `calibrate`, `POST /api/run` and `/api/cycle`), because the rule is in the engine:
 
-- before any simulation runs, the items of a package outside the DAG go through that package's own
-  validator (for `shot_energy`: `load_mass_model`), so an unknown name (`cam_masss`), a wrong unit
-  (`kg`), a non-positive mass or a derived pair that disagrees raises `ValueError` (CLI: message and
-  exit 2; API: 400);
-- after the DAG, the package's models are rerun with the items on this run's outputs and the result
-  goes in `summary["calibration"]["outside_engine"]["shot_energy"]` (mass items with value, unit,
-  provenance and source; bow virtual mass at full draw; the items overridden and what they replace);
+- before any simulation runs, the items of a package go through that package's own validator (for
+  `shot_energy`: `load_mass_model`), whether an engine sim or a model outside the engine will consume
+  them, so an unknown name (`cam_masss`), a wrong unit (`kg`), a non-positive mass or a derived pair
+  that disagrees raises `ValueError` (CLI: message and exit 2; API: 400);
+- before any simulation runs, a run that holds `<pkg>.*` items and an engine sim defined in
+  `px2_twin/sims/<pkg>/` that does not declare `calibration_namespace = "<pkg>"` is refused
+  (`refuse_ignoring_sims`; see "A sim that reads a package's items" below). **Today this refuses every
+  run of the full DAG that holds a `shot_energy.*` item**: BAL-02's `shot_energy` engine sim reads the
+  moving masses without them (request BAL-1796130933);
+- after the DAG, when no sim of the run declares the namespace, the package's models outside the
+  engine are rerun with the items on this run's outputs and the result goes in
+  `summary["calibration"]["outside_engine"]["shot_energy"]` (mass items with value, unit, provenance
+  and source; bow virtual mass at full draw; the items overridden and what they replace);
 - `summary["calibration"]["items"]` lists a `<sim>.<item>` item only if an engine simulation of the
   run or one of those models consumed it. Anything else raises.
 
@@ -99,14 +111,48 @@ How a simulation gets `cal` depends on where it runs:
    and puts the items in the node's cache key, so a new measurement reruns it and its descendants.
    Without items the engine calls `run(design, cad, upstream)` as before, so existing simulations need
    no change. Test: `test_engine_hands_namespace_items_to_the_sim_that_declares_it`.
-3. **A model outside the engine** (BAL-01's mass model today) is called with
-   `calibration_items(cal, "<sim>")`. The package is named in `OUTSIDE_ENGINE_CONSUMERS` with a
-   validator and a runner (`_OUTSIDE_VALIDATORS`, `_OUTSIDE_RUNNERS` in `calibration.py`; for
-   `shot_energy` the runner is `calibration.launch_models`), and the engine calls both in every
-   calibrated run that holds items for it. `px2-twin calibrate` adds the before/after comparison.
-   When BAL adds a `SimModule` for the launch models, it sets `calibration_namespace = "shot_energy"`
-   and passes `calibration` on to `load_mass_model`; then `shot_energy` leaves
-   `OUTSIDE_ENGINE_CONSUMERS` (an engine sim that declares the namespace already takes precedence).
+3. **A model outside the engine** (BAL-01's mass model and the virtual mass at the nock) is called
+   with `calibration_items(cal, "<sim>")`. The package is named in `OUTSIDE_ENGINE_CONSUMERS` with a
+   validator and a runner (`_PACKAGE_VALIDATORS`, `_OUTSIDE_RUNNERS` in `calibration.py`; for
+   `shot_energy` the runner is `calibration.launch_models`). The engine calls the validator in every
+   calibrated run that holds items for the package, and the runner only when no sim of the run
+   declares the namespace. `px2-twin calibrate` adds the before/after comparison.
+
+### A sim that reads a package's items
+
+Several engine sims may declare one namespace; the items reach all of them and everything downstream
+(`item_reach` takes the union; `test_two_sims_declaring_one_namespace_reach_the_union`). BAL-03's
+`shot_dynamics` declares `"shot_energy"` (request CORE-1796129490) and works as it is.
+
+An engine sim **defined in** `px2_twin/sims/<pkg>/` reads that package's data. If it does not declare
+`calibration_namespace = "<pkg>"`, it runs on the package's file values while the calibration says
+otherwise, so the engine refuses the run before anything runs:
+
+```
+calibration refused, not ignored: shot_energy.* items and engine sim(s) ['shot_energy'] of
+px2_twin/sims/shot_energy/, which read that package's data and declare no calibration_namespace
+'shot_energy'. Those sims would keep the assumed values while the calibration says otherwise. ...
+```
+
+That is the state of main on 2026-12-01. BAL-02's `ShotEnergySim` calls `load_mass_model(design, cad)`
+without overrides. Before this rule, on a probe (frozen preset, full DAG, `shot_energy.cam_mass` 22 g
+`measured`, probe value), no engine sim reran: the energy balance kept the assumed 19.168 g cam
+(KE 16.488 J at 154 gr, unchanged). In the same run, BAL-01's mass model outside the engine applied
+the cam (bow virtual mass 160.57 -> 161.73 g). All values `simulated`. Refusing is the acceptance's
+"takes effect or raises". The fix is BAL's, three lines, requested as BAL-1796130933: set
+`calibration_namespace = "shot_energy"`, take `run(..., calibration=None)`, and pass
+`overrides=calibration or None` to `load_mass_model`. Then the engine reruns the energy balance on a
+weighed cam. Its checks list the item in `check_inputs`, and the runner outside the engine stands
+down. `test_weighed_cam_reaches_the_engine_energy_balance_or_the_run_raises` tests both states: today
+the refusal, after BAL's change the rerun.
+
+Until then a `shot_energy.*` item works in a run that leaves `shot_energy` out, through the models
+outside the engine:
+`TwinEngine().run(design, calibration=cal, targets=["slider_beam", "latch_contact"])`. The
+`targets` list covers every sim except `shot_energy`.
+
+The rule finds a sim by the package its class is defined in (`sim_package`). A sim of another
+package that reads `shot_energy`'s file must declare the namespace itself; core cannot see that read.
 
 ### Worked example: a weighed cam
 
@@ -118,7 +164,9 @@ from px2_twin.sims.shot_energy.masses import load_mass_model, virtual_mass
 
 cal = load_calibration("docs/core/calibration_examples/example_E_cam.json")
 design, cad = load_preset("frozen_2026_11_29"), load_snapshot()
-res = TwinEngine().run(design, cad=cad, calibration=cal)      # E and slot mu applied, chain rerun
+eng = TwinEngine()
+eng.run(design, cad=cad, calibration=cal)  # ValueError today: BAL-02's shot_energy ignores the cam (above)
+res = eng.run(design, cad=cad, calibration=cal, targets=["slider_beam", "latch_contact"])  # all but shot_energy
 res.summary["calibration"]["outside_engine"]["shot_energy"]   # mass model + virtual mass with the weighed cam
 
 # what the engine did for the cam, spelled out (this is all a simulation of BAL's has to write):
@@ -127,11 +175,13 @@ vm = virtual_mass(res.sims["draw_force"], mm, res.design.limbs_strings.secondary
                   cad.limb.free_length_mm, cad.hook_pin_y_B)
 ```
 
-The same thing from the command line, with the before/after comparison
-(`python -m px2_twin.cli calibrate --file docs/core/calibration_examples/example_E_cam.json`;
-example values, frozen preset, all outputs `simulated`; rerun 2026-12-01 on the branch merged with
-`origin/main` `3d65bee`, which holds STR-06 and CORE-02; rows whose value, status, label and inputs
-all stay the same are omitted, `--all` prints them):
+`px2-twin calibrate` runs the full DAG, so `--file docs/core/calibration_examples/example_E_cam.json`
+ends today with `calibration refused: ...` and exit 2, until BAL-1796130933 is done. The command line
+with the before/after comparison, on E and slot friction
+(`python -m px2_twin.cli calibrate --file docs/core/calibration_examples/example_E_slot.json`;
+example values, frozen preset, all outputs `simulated`). It was rerun 2026-12-01 on the branch merged
+with `origin/main` `3494fc9`, which holds STR-06, CORE-02 and BAL-02. Rows whose value, status, label
+and inputs all stay the same are omitted; `--all` prints them:
 
 ```
 PX2 calibration | preset=frozen_2026_11_29 | cad=2026-11-29_baseline
@@ -197,6 +247,11 @@ Entering `shot_energy.cam_I_axle` directly (a pendulum test) makes it `measured`
   provenance field), the item's own label when calibrated. **This is the flip of acceptance 1**: it goes
   from `assumed` to `measured` on exactly the checks that read the item.
   `calibration.check_inputs(result, engine.sims, None)` gives the same map for an uncalibrated run.
+  A calibrated `<sim>.<item>` item that an engine sim consumes (one that declares the namespace) is
+  listed too, with the label the file states, on the checks of that sim and of everything downstream:
+  e.g. `{"shot_energy.cam_mass": "measured"}` once BAL's `shot_energy` takes the masses. An
+  uncalibrated package item keeps the package's own label, which core does not know, so it is not
+  listed.
 - The core rows added after the sims (CORE-02, `core/targets.py`: `hand_force_target`,
   `limb_strain_target`, `lever_rear_stop_angle`) take the inputs of the sims they are computed from, as
   declared in `targets.READS` (`hand_force_target` = carriage_statics, `limb_strain_target` = draw_force,
@@ -223,10 +278,12 @@ measured value and `(assumed input)` for the preset value or a what-if. The forc
 ## No calibration changes nothing
 
 `TwinEngine.run(..., calibration=None)` and `calibration=CalibrationData()` take the old code path:
-the design is not copied, no summary key is added. Evidence on the CORE-03 branch: the sha256 of the
-full result (timings removed) of all five presets, base commit against branch with `None` and with an
-empty `CalibrationData`, are equal (`docs/core/check_presets_bit_identical.py`; numbers in
-`ops/reports/CORE-03.md`). Test: `test_no_calibration_is_bit_identical`.
+the design is not copied, no summary key is added, and none of the refusals above is evaluated.
+Evidence on the CORE-03 branch: the sha256 of the full result (timings and cache hits removed) of
+every preset in `data/presets/` (seven on 2026-12-01), `origin/main` against the branch with `None`
+and with an empty `CalibrationData`, are equal. Numbers are in `ops/reports/CORE-03.md`. The script
+for the first five presets is `docs/core/check_presets_bit_identical.py`. Test:
+`test_no_calibration_is_bit_identical`.
 
 ## Other entry points
 

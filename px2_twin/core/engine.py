@@ -110,9 +110,10 @@ class TwinEngine:
                 raise ValueError(f"calibration items nothing reads (refused, not ignored): {unread}")
             design_in = design
             design = calib.apply_calibration(design, calibration)
-            # items read outside the DAG (moving masses): refused now if their consumer refuses them
-            calib.validate_outside_engine(design, cad, {n: self.sims[n] for n in self.execution_order(targets)},
-                                          calibration)
+            # package items (moving masses): refused now if their package's loader refuses them, or if a
+            # sim of this run reads that package without them
+            calib.validate_package_items(design, cad, calibration)
+            calib.refuse_ignoring_sims({n: self.sims[n] for n in self.execution_order(targets)}, calibration)
 
         cad_hash = _sha256_obj(cad.model_dump())
         design_dict = design.model_dump()

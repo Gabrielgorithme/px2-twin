@@ -123,21 +123,34 @@ def test_core_rows_take_the_inputs_of_the_sims_they_read(chain):
 
 # ---------------------------------------------------------------- friction
 
+def _downstream(eng, *roots) -> set[str]:
+    """The roots and every sim with a requires-path to one of them: one pass in topological order
+    (independent of calibration.descendants)."""
+    out: set[str] = set()
+    for n in eng.execution_order():
+        if n in roots or set(eng.sims[n].requires) & out:
+            out.add(n)
+    return out
+
+
 @pytest.mark.parametrize(
-    "fld,key,reached",
+    "fld,key,reader,changes",
     [
-        ("measured_slot_mu", SLOT_KEY, {"carriage_statics", "slider_beam"}),
-        ("measured_latch_mu", LATCH_KEY, {"latch_contact"}),
+        ("measured_slot_mu", SLOT_KEY, "carriage_statics", {"carriage_statics", "slider_beam"}),
+        ("measured_latch_mu", LATCH_KEY, "latch_contact", {"latch_contact"}),
     ],
 )
-def test_measured_friction_reruns_exactly_its_sims_and_flips_their_inputs(chain, fld, key, reached):
+def test_measured_friction_reruns_exactly_its_sims_and_flips_their_inputs(chain, fld, key, reader, changes):
+    """The reader and every sim downstream of it rerun; nothing else does, and nothing else moves. A sim
+    downstream may rerun to the same output (shot_energy, BAL-02, reads latch_contact's latched x, which
+    latch mu does not move): rerun is not change."""
     eng, _, design, base, runs = chain
     cal, res = runs[fld]
     order = eng.execution_order()
+    reached = _downstream(eng, reader)
     assert {n for n, hit in res.cache_hits.items() if not hit} == reached
-    for n in order:
-        same = res.sims[n] == base.sims[n]
-        assert same is (n not in reached), n  # reached sims change, the others are bit-identical
+    moved = {n for n in order if res.sims[n] != base.sims[n]}
+    assert changes <= moved <= reached  # outside the reach every output is bit-identical
     assert res.summary["calibration"]["sims_reached"] == [n for n in order if n in reached]
     before = calib.check_inputs(base, eng.sims, None)
     after = res.summary["calibration"]["check_inputs"]
@@ -152,11 +165,20 @@ def test_measured_friction_reruns_exactly_its_sims_and_flips_their_inputs(chain,
 
 
 def test_reach_map_matches_the_dag():
+    """An item reaches its reader and every sim downstream of it, whatever sims a later lane adds
+    (BAL-02 put shot_energy downstream of latch_contact on main, 2026-12-01); never a sim upstream of
+    the reader or beside it."""
     eng = TwinEngine()
     reach = calib.item_reach(eng.sims)
-    assert reach[E_KEY] == set(eng.sims)
-    assert reach[SLOT_KEY] == {"carriage_statics", "slider_beam"}
-    assert reach[LATCH_KEY] == {"latch_contact"}
+    assert reach[E_KEY] == _downstream(eng, "draw_force") == set(eng.sims)
+    assert reach[SLOT_KEY] == _downstream(eng, "carriage_statics")
+    assert reach[LATCH_KEY] == _downstream(eng, "latch_contact")
+    assert {"carriage_statics", "slider_beam"} <= reach[SLOT_KEY]
+    assert "latch_contact" in reach[LATCH_KEY]
+    assert not reach[SLOT_KEY] & {"draw_force", "stow_kinematics", "latch_contact"}
+    assert not reach[LATCH_KEY] & {"draw_force", "carriage_statics", "stow_kinematics", "slider_beam"}
+    if "shot_energy" in eng.sims:  # BAL-02: requires draw_force and latch_contact
+        assert "shot_energy" in reach[LATCH_KEY] and "shot_energy" not in reach[SLOT_KEY]
 
 
 # ---------------------------------------------------------------- refusals
@@ -277,8 +299,90 @@ def test_engine_hands_namespace_items_to_the_sim_that_declares_it():
     assert r1.cache_hits["calib_probe"] is False  # new items -> new cache key -> rerun
     assert r1.sims["calib_probe"]["seen"] == {"cam_mass": _meas(22.0)}
     assert r1.summary["calibration"]["items"]["shot_energy.cam_mass"]["reaches"] == ["calib_probe"]
+    # the check of the sim that consumed the item lists it, with the label the file states
+    assert r1.summary["calibration"]["check_inputs"]["probe"] == {"shot_energy.cam_mass": "measured"}
+    assert r1.summary["calibration"]["outside_engine"] == {}  # consumed inside: the outside runner did not run
     r2 = eng.run(d, cad=cad, calibration=cal)
     assert r2.cache_hits["calib_probe"] is True
+
+
+# ---------------------------------------------------------------- rework 5: package sims inside the engine
+
+class _PkgProbe(_ProbeSim):
+    """A sim defined in package shot_energy that declares no namespace: it would read the package's data
+    without the items (BAL-02's shot_energy sim on main, 2026-12-01)."""
+    name = "pkg_probe"
+    calibration_namespace = None
+
+    def run(self, design, cad, upstream):
+        return _ProbeOut(seen={}), [CheckResult(id="pkg_probe", sim=self.name, name="p", value=0.0, status="PASS")]
+
+
+_PkgProbe.__module__ = "px2_twin.sims.shot_energy.test_probe"
+
+
+class _PkgProbeTaking(_ProbeSim):
+    name = "pkg_probe_taking"
+    requires: ClassVar[list[str]] = ["calib_probe"]
+
+
+_PkgProbeTaking.__module__ = "px2_twin.sims.shot_energy.test_probe"
+
+
+def test_a_sim_that_would_ignore_its_package_items_refuses_the_run():
+    eng = TwinEngine()
+    eng.sims = {"pkg_probe": _PkgProbe()}
+    assert calib.sim_package(eng.sims["pkg_probe"]) == "shot_energy"
+    cal = CalibrationData(items={"shot_energy.cam_mass": _meas(22.0)})
+    with pytest.raises(ValueError, match=r"refused, not ignored.*\['pkg_probe'\].*calibration_namespace 'shot_energy'"):
+        eng.run(load_preset(PRESET), calibration=cal)
+    assert not eng._cache  # refused before any simulation ran
+    # an item of another kind does not involve the package's sims
+    eng.run(load_preset(PRESET), calibration=CalibrationData(items={LATCH_KEY: _meas(0.1)}))
+    # a typo is still the loader's refusal, reported first
+    with pytest.raises(ValueError, match="unknown item"):
+        eng.run(load_preset(PRESET), calibration=CalibrationData(items={"shot_energy.cam_masss": _meas(22.0)}))
+
+
+def test_two_sims_declaring_one_namespace_reach_the_union():
+    """BAL-03's shot_dynamics declares 'shot_energy' and requires shot_energy: the reach is the union of
+    both sims and their descendants, whatever the order the sims are listed in."""
+    a, b = _ProbeSim(), _PkgProbeTaking()
+    for sims in ({"calib_probe": a, "pkg_probe_taking": b}, {"pkg_probe_taking": b, "calib_probe": a}):
+        assert calib.item_reach(sims)["shot_energy.*"] == {"calib_probe", "pkg_probe_taking"}
+    eng = TwinEngine()
+    eng.sims = {"calib_probe": a, "pkg_probe_taking": b}
+    res = eng.run(load_preset(PRESET), calibration=CalibrationData(items={"shot_energy.cam_mass": _meas(22.0)}))
+    assert res.sims["pkg_probe_taking"]["seen"] == {"cam_mass": _meas(22.0)}
+    assert res.summary["calibration"]["items"]["shot_energy.cam_mass"]["reaches"] == ["calib_probe", "pkg_probe_taking"]
+
+
+def test_weighed_cam_reaches_the_engine_energy_balance_or_the_run_raises(chain):
+    """BAL-02's shot_energy is an engine sim (main 2026-12-01) and reads the moving masses. A weighed cam
+    takes effect in it, or the full run is refused before anything runs; it is never applied to the mass
+    model outside the engine while the energy balance keeps the assumed cam. Holds before and after BAL's
+    sim declares calibration_namespace 'shot_energy' (request from CORE-03 rework 5)."""
+    eng, cad, design, base, _ = chain
+    assert "shot_energy" in eng.sims
+    se = eng.sims["shot_energy"]
+    cal = CalibrationData(items={"shot_energy.cam_mass": _meas(22.0)})
+    if se.calibration_namespace != "shot_energy":
+        fresh = TwinEngine()
+        with pytest.raises(ValueError, match=r"refused, not ignored.*'shot_energy'"):
+            fresh.run(design, cad=cad, calibration=cal)
+        assert not fresh._cache
+        # without the energy balance in the run, the item goes to BAL-01's models outside the engine
+        res = eng.run(design, cad=cad, calibration=cal, targets=["latch_contact"])
+        assert res.summary["calibration"]["outside_engine"]["shot_energy"]["items"]["cam_mass"]["value"] == 22.0
+    else:
+        res = eng.run(design, cad=cad, calibration=cal)
+        assert res.cache_hits["shot_energy"] is False
+        assert res.sims["shot_energy"] != base.sims["shot_energy"]
+        assert "shot_energy" in res.summary["calibration"]["items"]["shot_energy.cam_mass"]["reaches"]
+        assert "shot_energy" not in res.summary["calibration"]["outside_engine"]
+        ci = res.summary["calibration"]["check_inputs"]
+        assert all(ci[c.id]["shot_energy.cam_mass"] == "measured" for c in res.checks if c.sim == "shot_energy")
+        assert not [c.id for c in res.checks if c.validation_level == "measured"]
 
 
 # ---------------------------------------------------------------- moving masses (BAL-01 loader)

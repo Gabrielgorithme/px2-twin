@@ -18,7 +18,11 @@ Two kinds of item, one entry point:
   ``{item: {"value", "provenance", "source"[, "unit"]}}``, the shape
   ``px2_twin.sims.shot_energy.masses.load_mass_model(..., overrides=...)`` takes. The
   consumer checks item names and units; core checks that the value is finite and that
-  provenance and source are stated.
+  provenance and source are stated. An engine sim takes them by declaring
+  ``calibration_namespace = "<sim>"``. An engine sim defined in package ``<sim>`` that does not
+  declare it reads the package's data without the items, so a run that holds such items and
+  that sim is refused before anything runs (``refuse_ignoring_sims``): the item takes effect
+  in every model of the run that reads it, or the run raises.
 
 Provenance of checks. ``validation_level`` is each simulation's own label and is not
 rewritten here; a simulation that ties a label to a design provenance field (draw_force:
@@ -92,8 +96,8 @@ DESIGN_ITEMS: dict[str, DesignItem] = {
 LEGACY_FIELDS = {d.legacy_field: k for k, d in DESIGN_ITEMS.items() if d.legacy_field}
 SIMS_DIR = PACKAGE_DIR / "sims"
 # Simulation packages whose items are read outside the engine's DAG. Each has a validator and a
-# runner (``_OUTSIDE_VALIDATORS``, ``_OUTSIDE_RUNNERS`` below) that the engine calls in every
-# calibrated run, so an item takes effect or the run raises.
+# runner (``_PACKAGE_VALIDATORS``, ``_OUTSIDE_RUNNERS`` below). The validator runs in every calibrated
+# run that holds items for the package; the runner only when no sim of the run declares the namespace.
 OUTSIDE_ENGINE_CONSUMERS = ("shot_energy",)
 
 
@@ -256,11 +260,47 @@ def outside_engine_items(sims: dict[str, Any], cal: CalibrationData | None) -> d
     return out
 
 
-def validate_outside_engine(design: DesignSpec, cad: Any, sims: dict[str, Any], cal: CalibrationData | None) -> None:
-    """Refuse, before anything runs, an item its outside-engine consumer would refuse (unknown
-    name, wrong unit, sign or shape, a derived pair that disagrees). Raises ValueError."""
-    for ns in outside_engine_items(sims, cal):
-        _OUTSIDE_VALIDATORS[ns](design, cad, cal)
+def validate_package_items(design: DesignSpec, cad: Any, cal: CalibrationData | None) -> None:
+    """Refuse, before anything runs, an item its package's loader would refuse (unknown name, wrong
+    unit, sign or shape, a derived pair that disagrees), whether an engine sim or a model outside the
+    engine consumes it. Raises ValueError."""
+    for ns, validator in _PACKAGE_VALIDATORS.items():
+        if calibration_items(cal, ns):
+            validator(design, cad, cal)
+
+
+def sim_package(sim: Any) -> str | None:
+    """The ``px2_twin/sims/<package>`` a sim's class is defined in, or None."""
+    parts = type(sim).__module__.split(".")
+    return parts[2] if len(parts) > 2 and parts[:2] == ["px2_twin", "sims"] else None
+
+
+def ignoring_sims(sims: dict[str, Any], cal: CalibrationData | None) -> dict[str, list[str]]:
+    """package -> sims of ``sims`` defined in that package that do not declare its
+    ``calibration_namespace``, for every package ``cal`` holds ``<package>.<item>`` items for. Such a
+    sim reads the package's data without the items: its results would keep the assumed values."""
+    packages = sorted({k.partition(".")[0] for k in resolved_items(cal) if k not in DESIGN_ITEMS})
+    out: dict[str, list[str]] = {}
+    for ns in packages:
+        bad = [n for n, s in sims.items()
+               if sim_package(s) == ns and getattr(s, "calibration_namespace", None) != ns]
+        if bad:
+            out[ns] = bad
+    return out
+
+
+def refuse_ignoring_sims(sims: dict[str, Any], cal: CalibrationData | None) -> None:
+    """Raise, before anything runs, if a sim of the run would ignore its own package's items."""
+    bad = ignoring_sims(sims, cal)
+    if bad:
+        txt = "; ".join(f"{ns}.* items and engine sim(s) {names} of px2_twin/sims/{ns}/, which read that "
+                        f"package's data and declare no calibration_namespace {ns!r}" for ns, names in bad.items())
+        raise ValueError(
+            f"calibration refused, not ignored: {txt}. Those sims would keep the assumed values while the "
+            "calibration says otherwise. The sim must take the items (SimModule.calibration_namespace, "
+            "docs/core/calibration.md section 'A sim that reads a package's items'); a run that leaves it "
+            "out (targets) applies them to the models outside the engine"
+        )
 
 
 def run_outside_engine(design: DesignSpec, cad: Any, outputs: dict[str, Any], sims: dict[str, Any],
@@ -304,15 +344,16 @@ def descendants(sims: dict[str, Any], roots: tuple[str, ...] | list[str]) -> set
 def item_reach(sims: dict[str, Any]) -> dict[str, set[str]]:
     """Calibration-relevant item -> engine sims whose results depend on it.
 
-    Design items: ``read_by`` plus descendants. A simulation package ``ns`` that is an engine
-    node (``<sim>.*`` items): that sim and its descendants. Packages with no engine node
-    (shot_energy today) reach no engine sim; ``launch_models`` handles them.
+    Design items: ``read_by`` plus descendants. Items ``<ns>.*``: every sim that declares
+    ``calibration_namespace`` ns and its descendants (several sims may declare one namespace:
+    BAL's launch models share ``shot_energy``). A namespace no engine sim declares reaches no
+    engine sim; its outside-engine runner (``launch_models``) handles it.
     """
     reach = {k: descendants(sims, d.read_by) for k, d in DESIGN_ITEMS.items()}
     for name, s in sims.items():
         ns = getattr(s, "calibration_namespace", None)
         if ns:
-            reach[f"{ns}.*"] = descendants(sims, (name,))
+            reach.setdefault(f"{ns}.*", set()).update(descendants(sims, (name,)))
     return reach
 
 
@@ -339,16 +380,24 @@ def input_provenance(design: DesignSpec, cal: CalibrationData | None) -> dict[st
 
 def check_inputs(result: Any, sims: dict[str, Any], cal: CalibrationData | None,
                  design: DesignSpec | None = None) -> dict[str, dict[str, Provenance]]:
-    """check id -> {design item: provenance in force} for the items upstream of the check.
+    """check id -> {item: provenance in force} for the calibration items upstream of the check.
 
-    ``design``: the design as given (before calibration); default ``result.design``.
+    Every design item upstream of the check, and every calibrated ``<sim>.<item>`` item that an
+    engine sim upstream of the check consumes (an uncalibrated package item keeps the package's own
+    label, which core does not know, so it is not listed). ``design``: the design as given (before
+    calibration); default ``result.design``.
     """
     reach = item_reach(sims)
     prov = input_provenance(design if design is not None else result.design, cal)
+    pkg = {k: it.provenance for k, it in resolved_items(cal).items() if k not in DESIGN_ITEMS}
     out: dict[str, dict[str, Provenance]] = {}
     for c in result.checks:
         src = check_sources(c, sims)
-        out[c.id] = {k: prov[k]["provenance"] for k in DESIGN_ITEMS if reach[k] & src}
+        row = {k: prov[k]["provenance"] for k in DESIGN_ITEMS if reach[k] & src}
+        for k, p in pkg.items():
+            if reach.get(f"{k.partition('.')[0]}.*", set()) & src:
+                row[k] = p
+        out[c.id] = row
     return out
 
 
@@ -418,13 +467,14 @@ def calibration_summary(result: Any, sims: dict[str, Any], cal: CalibrationData,
     }
 
 
-# ------------------------------------------------------------------ launch models (no engine node yet)
+# ------------------------------------------------------------------ launch models outside the engine
 
 def launch_models(design: DesignSpec, cad: Any, draw_out: Any, cal: CalibrationData | None) -> dict[str, Any] | None:
     """Rerun the launch models that exist outside the engine with the calibration's items.
 
-    Today: BAL-01's moving-mass model (``load_mass_model``) and the virtual mass at the nock
-    (``virtual_mass``) on the given draw_force output. Returns None when the shot_energy
+    BAL-01's moving-mass model (``load_mass_model``) and the virtual mass at the nock
+    (``virtual_mass``) on the given draw_force output; the engine sims of the package (BAL-02's
+    ``shot_energy`` energy balance) are not these. Returns None when the shot_energy
     package is absent. Raises whatever the loader raises for a bad item (unknown name, wrong
     unit, missing provenance or source, two members of a derived pair that disagree).
     """
@@ -467,7 +517,7 @@ def _run_shot_energy(design: DesignSpec, cad: Any, outputs: dict[str, Any], cal:
     return got
 
 
-_OUTSIDE_VALIDATORS: dict[str, Callable[..., None]] = {"shot_energy": _validate_shot_energy}
+_PACKAGE_VALIDATORS: dict[str, Callable[..., None]] = {"shot_energy": _validate_shot_energy}
 _OUTSIDE_RUNNERS: dict[str, Callable[..., dict[str, Any]]] = {"shot_energy": _run_shot_energy}
 
 
