@@ -8,6 +8,7 @@
   "measured_values": 0
  },
  "source": {
+  "rework_1": "audit CAD-09.1 answered from the committed raw reads, plus three part files read in the rework session (LimbClamp, ExtLimbClamp, LimbClampSpacer; each opened alone with OpenDoc6 options 3 and closed, file times unchanged, mtime_before / mtime_after in part3_*.json). No assembly was opened in the rework session",
   "read": "read-only. Part files opened with OpenDoc6 options 3 (Silent|ReadOnly) and closed; A. Riser.SLDASM read-only for mates and pattern features; PX2.SLDASM read-only in Load for body booleans and the string-sketch attachment, once switched to Preload in memory for the Preload string sketches and closed unsaved, once rebuilt in memory (EditRebuild3) and closed unsaved. Nothing saved: PX2.SLDASM file time 1796018673.264 before and after; newest SolidWorks file under PX2 unchanged",
   "raw": "data/cad_exports/2026-12-01_CAD-09_raw/",
   "builder": "data/cad_exports/tools/build_cad09.py",
@@ -370,6 +371,7 @@
   },
   "interference_note": "body booleans on copies (IBody2.Operations2 intersect), Load pose. Limb vs RearLimbHolder 1.42 mm3: the holder's R 2.5 channel edge is centred at w -9.95 while the limb's edge radius is centred at w -10.0 (0.05 mm)",
   "twenty_mm_limb": "the CAD defines no 20 mm limb. The 22.5 mm is the retainer post length (D4@Sketch2), not a diameter. The crown spans w -10.0..+9.9 (lower left), the flange face is at w -12.6, the 25 mm limb at w -12.5..+12.5 (flat -10..+10). A 20 mm limb (flat 15 + 2 x R 2.5) pushed against the flange would span w -12.6..+7.4 and bear on the crown over w -10.0..+5.0 of its flat; centred on the 25 mm limb's centre it spans w -10..+10 and its edge radii start at w -7.5 / +7.5. Neither placement is in the CAD",
+  "limb_clamp": "LimbClamp, named in the acceptance line, is the tip clamp (A. Cam), not a root part: see the key limb_tip_clamp",
   "left_right": {
    "clamp_point_y_B": {
     "upper_left": 72.7404,
@@ -1030,6 +1032,261 @@
     "squeeze_vs_5mm_straight_limb_mm": 0.85
    }
   }
+ },
+ "limb_tip_clamp": {
+  "limbs": {
+   "upper_left": {
+    "components": {
+     "limb": "25mm Limb-1",
+     "clamp": "LimbClamp-1",
+     "spacer": "LimbClampSpacer-1",
+     "ext_clamp": "ExtLimbClamp-1"
+    },
+    "bearing_faces_on_the_limb": [
+     {
+      "part": "LimbClamp-1",
+      "limb_face": "compression (-m)",
+      "face_m": -2.5,
+      "gap_to_limb_face_mm": 0.0,
+      "a": [
+       -20.0,
+       0.0
+      ],
+      "length_along_limb_mm": 20.0,
+      "face_w": [
+       -20.0,
+       10.1213
+      ],
+      "on_limb_flat_w": [
+       -10.0,
+       10.0
+      ],
+      "area_on_limb_flat_mm2": 400.0
+     },
+     {
+      "part": "LimbClamp-1",
+      "limb_face": "tension (+m, convex side)",
+      "face_m": 2.5,
+      "gap_to_limb_face_mm": 0.0,
+      "a": [
+       -20.0,
+       0.0
+      ],
+      "length_along_limb_mm": 20.0,
+      "face_w": [
+       -20.0,
+       10.1213
+      ],
+      "on_limb_flat_w": [
+       -10.0,
+       10.0
+      ],
+      "area_on_limb_flat_mm2": 400.0
+     }
+    ],
+    "edge_seats": [
+     {
+      "part": "LimbClamp-1",
+      "radius_mm": 2.5,
+      "axis_m_w": [
+       0.0,
+       10.1213
+      ],
+      "limb_edge_radius_axis_w": 10.0,
+      "clearance_to_limb_edge_mm": 0.1213,
+      "clearance_sign": "+ = seat clear of the limb's edge radius, - = seat overlaps it (nominal interference)",
+      "a": [
+       -20.0,
+       0.0
+      ]
+     },
+     {
+      "part": "LimbClampSpacer-1",
+      "radius_mm": 2.5,
+      "axis_m_w": [
+       0.0,
+       -10.0
+      ],
+      "limb_edge_radius_axis_w": -10.0,
+      "clearance_to_limb_edge_mm": 0.0,
+      "clearance_sign": "+ = seat clear of the limb's edge radius, - = seat overlaps it (nominal interference)",
+      "a": [
+       -20.0,
+       0.0
+      ]
+     }
+    ],
+    "clamp_ends_a": [
+     -20.0,
+     0.0
+    ],
+    "cam_axle_bore": {
+     "diameter_mm": 6.05,
+     "axis_a_m": [
+      -10.0,
+      7.75
+     ],
+     "axis_along": "w (z_B)",
+     "bore_surface_to_limb_tension_face_mm": 2.225
+    }
+   },
+   "lower_left": {
+    "components": {
+     "limb": "25mm Limb-2",
+     "clamp": "LimbClamp-2",
+     "spacer": "LimbClampSpacer-2",
+     "ext_clamp": "ExtLimbClamp-2"
+    },
+    "bearing_faces_on_the_limb": [
+     {
+      "part": "LimbClamp-2",
+      "limb_face": "compression (-m)",
+      "face_m": -2.5,
+      "gap_to_limb_face_mm": 0.0,
+      "a": [
+       -20.0,
+       0.0
+      ],
+      "length_along_limb_mm": 20.0,
+      "face_w": [
+       -9.8787,
+       20.2426
+      ],
+      "on_limb_flat_w": [
+       -9.8787,
+       10.0
+      ],
+      "area_on_limb_flat_mm2": 397.57
+     },
+     {
+      "part": "LimbClamp-2",
+      "limb_face": "tension (+m, convex side)",
+      "face_m": 2.5,
+      "gap_to_limb_face_mm": 0.0,
+      "a": [
+       -20.0,
+       0.0
+      ],
+      "length_along_limb_mm": 20.0,
+      "face_w": [
+       -9.8787,
+       20.2426
+      ],
+      "on_limb_flat_w": [
+       -9.8787,
+       10.0
+      ],
+      "area_on_limb_flat_mm2": 397.57
+     }
+    ],
+    "edge_seats": [
+     {
+      "part": "LimbClamp-2",
+      "radius_mm": 2.5,
+      "axis_m_w": [
+       0.0,
+       -9.8787
+      ],
+      "limb_edge_radius_axis_w": -10.0,
+      "clearance_to_limb_edge_mm": -0.1213,
+      "clearance_sign": "+ = seat clear of the limb's edge radius, - = seat overlaps it (nominal interference)",
+      "a": [
+       -20.0,
+       0.0
+      ]
+     },
+     {
+      "part": "LimbClampSpacer-2",
+      "radius_mm": 2.5,
+      "axis_m_w": [
+       0.0,
+       10.2426
+      ],
+      "limb_edge_radius_axis_w": 10.0,
+      "clearance_to_limb_edge_mm": 0.2426,
+      "clearance_sign": "+ = seat clear of the limb's edge radius, - = seat overlaps it (nominal interference)",
+      "a": [
+       -20.0,
+       0.0
+      ]
+     }
+    ],
+    "clamp_ends_a": [
+     -20.0,
+     0.0
+    ],
+    "cam_axle_bore": {
+     "diameter_mm": 6.05,
+     "axis_a_m": [
+      -10.0,
+      7.75
+     ],
+     "axis_along": "w (z_B)",
+     "bore_surface_to_limb_tension_face_mm": 2.225
+    }
+   }
+  },
+  "provenance": "geometry read from the CAD: LimbClamp.SLDPRT, ExtLimbClamp.SLDPRT, LimbClampSpacer.SLDPRT opened alone and read-only on 2026-12-01 (rework session), features, dimensions, sketches and faces; placed with the CAD-01 Load transforms. Distances derived. Nothing measured. The right-hand parts (MirrorLimbClamp, MirrorExtLimbClamp, MirrorLimbClampSpacer in MirrorA. Cam-3) were not read",
+  "frame": "per limb tip: a along the limb's straight tip (50.0 mm, D5@Sketch1@25mm Limb), 0 at the limb's end face, negative toward the root; m across the thickness (+m = tension / convex face); w across the width",
+  "what_it_is": "LimbClamp is the tip clamp in A. Cam, not a root part: a U-shaped block whose slot takes the last 20 mm of the limb; with ExtLimbClamp screwed on its tension side it also forms the split dia 6.05 bore of the cam axle. Material 6061-T6 (SS) on all three parts",
+  "which_faces_bear": "both slot walls, flat on flat: one on the limb's tension face, one on its compression face, each over a = -20.0..0 (flush with the limb's end) and over the limb's 20 mm flat (400.0 mm2 per face upper left, 397.6 lower left), nominal gap 0 (slot D2@Sketch1 5.0 = limb thickness 5.0: no clearance, no squeeze). Across the width the limb sits between two R 2.5 seats, the closed end of the clamp's slot and LimbClampSpacer; clearance of each seat to the limb's edge radius, per limb (+ clear, - overlap): {\"upper_left\": {\"LimbClamp-1\": 0.1213, \"LimbClampSpacer-1\": 0.0}, \"lower_left\": {\"LimbClamp-2\": -0.1213, \"LimbClampSpacer-2\": 0.2426}}. Upper left: the limb touches its spacer and is 0.1213 clear of the slot end. Lower left: the slot end of LimbClamp-2 overlaps the limb's edge radius by 0.1213 (limb edge top z_B 16.8002, seat top 16.6790) and the spacer is 0.2426 clear. Both follow from A. Cam sitting 0.1213 low in z against the limb pair (the same 0.1213 as PX2 mate Parallel2 in the CAD-02 change log, which reports the two flat faces as apart with no contact; the overlap is on the R 2.5 edge, derived here from the face axes, not from a body boolean)",
+  "edges_next_to_the_limb": "where the limb leaves the clamp (a = -20.0) both slot walls end on the clamp's plain end face: no fillet or chamfer face exists between a slot wall and an end face (the part's fillets are Fillet1 R 3.0 along the limb axis at the axle boss and Fillet2 R 4.0 at the legs' free corners beyond the limb's width; Chamfer1/2 0.5 are on the outer edges). So the limb exits over two sharp 6061 edges, one on each face",
+  "walls": "slot walls 2.0 mm thick (D3@Sketch1), 6061: at the 2.0 mm line of the audit standard's part-sanity table. Clamp screws: two dia 4.1 holes through both walls and the spacer (D3@Sketch3), 12.0 apart (D2@Sketch3), beyond the limb's edge (not through the limb)",
+  "dimensions": {
+   "LimbClamp": {
+    "D1@Sketch1": 25.0,
+    "D2@Sketch1": 5.0,
+    "D3@Sketch1": 2.0,
+    "D4@Sketch1": 8.0,
+    "D5@Sketch1": 8.0,
+    "D6@Sketch1": 3.0,
+    "D1@Boss-Extrude1": 20.0,
+    "D1@Fillet1": 3.0,
+    "D1@Sketch2": 6.05,
+    "D2@Sketch2": 0.25,
+    "D1@Cut-Extrude1": 10.0,
+    "D1@Sketch3": 4.0,
+    "D2@Sketch3": 12.0,
+    "D3@Sketch3": 4.1,
+    "D1@Fillet2": 4.0,
+    "D1@Sketch4": 2.5,
+    "D2@Sketch4": 2.5,
+    "D1@Cut-Extrude3": 4.0,
+    "D1@Chamfer1": 0.5,
+    "D2@Chamfer1": 45.0,
+    "D1@Chamfer2": 0.5,
+    "D2@Chamfer2": 45.0
+   },
+   "ExtLimbClamp": {
+    "D1@Sketch1": 8.0,
+    "D2@Sketch1": 6.0,
+    "D1@Boss-Extrude1": 20.0,
+    "D1@Sketch2": 6.05,
+    "D2@Sketch2": 0.25,
+    "D1@Cut-Extrude1": 15.0,
+    "D1@Sketch3": 3.1,
+    "D1@Cut-Extrude2": 15.0,
+    "D1@Chamfer1": 0.5,
+    "D2@Chamfer1": 45.0,
+    "D1@Chamfer2": 0.5,
+    "D2@Chamfer2": 45.0,
+    "D1@Chamfer3": 1.65,
+    "D2@Chamfer3": 45.0
+   },
+   "LimbClampSpacer": {
+    "D1@Sketch1": 10.0,
+    "D2@Sketch1": 5.0,
+    "D4@Sketch1": 5.0,
+    "D3@Sketch1": 0.5,
+    "D1@Boss-Extrude1": 20.0,
+    "D1@Fillet1": 4.0,
+    "D2@Sketch2": 4.0,
+    "D1@Sketch2": 12.0,
+    "D3@Sketch2": 4.1,
+    "D1@Cut-Extrude1": 20.0
+   }
+  },
+  "width_question_CAD-1796091403": "the slot is open on one side and closed by the spacer, so the clamp is not tied to a 25 mm limb by a closed pocket: distance between the two R 2.5 seat axes {\"upper_left\": 20.1213, \"lower_left\": 20.1213} (the 20.0 flat of a 25 mm limb plus the clearances above). A 20 mm limb would need a spacer 5 mm deeper. Reported for BAL; not decided here"
  },
  "carriage_pins": {
   "provenance": "geometry read from the CAD (part sketches and dimensions; positions from the Load transforms, saved stowed pose). Nothing measured",
@@ -6916,6 +7173,21 @@
    "name": "preload_primary_handoff_convention_vs_194.02",
    "pass": true,
    "detail": "194.0180"
+  },
+  {
+   "name": "limb_tip_is_straight_50_and_5_thick",
+   "pass": true,
+   "detail": "two flats 50.0 x 20.0, 5.0000 apart"
+  },
+  {
+   "name": "limb_tip_clamp_slot_equals_limb_thickness",
+   "pass": true,
+   "detail": "{\"upper_left\": [[\"compression\", 0.0, [-20.0, 0.0], [-10.0, 10.0]], [\"tension (+m\", 0.0, [-20.0, 0.0], [-10.0, 10.0]]], \"lower_left\": [[\"compression\", 0.0, [-20.0, 0.0], [-9.8787, 10.0]], [\"tension (+m\", 0.0, [-20.0, 0.0], [-9.8787, 10.0]]]}"
+  },
+  {
+   "name": "tip_clamp_exit_edges_carry_no_fillet_or_chamfer",
+   "pass": true,
+   "detail": "faces of LimbClamp other than slot walls and end faces within 0.3 mm of the exit edges (a = -20, m = +-2.5, |w| < 9.5): []"
   },
   {
    "name": "figures_written",

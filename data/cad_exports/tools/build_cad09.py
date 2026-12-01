@@ -400,6 +400,7 @@ limb_root_common = {
     "interference_volumes_mm3": {k: round(v["vol_mm3"], 4) for k, v in INTERF.items()},
     "interference_note": "body booleans on copies (IBody2.Operations2 intersect), Load pose. Limb vs RearLimbHolder 1.42 mm3: the holder's R 2.5 channel edge is centred at w -9.95 while the limb's edge radius is centred at w -10.0 (0.05 mm)",
     "twenty_mm_limb": "the CAD defines no 20 mm limb. The 22.5 mm is the retainer post length (D4@Sketch2), not a diameter. The crown spans w -10.0..+9.9 (lower left), the flange face is at w -12.6, the 25 mm limb at w -12.5..+12.5 (flat -10..+10). A 20 mm limb (flat 15 + 2 x R 2.5) pushed against the flange would span w -12.6..+7.4 and bear on the crown over w -10.0..+5.0 of its flat; centred on the 25 mm limb's centre it spans w -10..+10 and its edge radii start at w -7.5 / +7.5. Neither placement is in the CAD",
+    "limb_clamp": "LimbClamp, named in the acceptance line, is the tip clamp (A. Cam), not a root part: see the key limb_tip_clamp",
     "left_right": {"clamp_point_y_B": {k: v["limb_frame"]["clamp_point_B"][1] for k, v in limb_root.items()},
                    "note": "the left and right clamp points are not mirror images about y = 0: |y| differs by %.4f mm, their midpoint is at y = %.4f (which plane A. Riser's MirrorComponent2 uses in PX2 coordinates was not read). The s, n, w numbers are the same on all four limbs" % (
                        abs(abs(limb_root["lower_left"]["limb_frame"]["clamp_point_B"][1]) - abs(limb_root["lower_right"]["limb_frame"]["clamp_point_B"][1])),
@@ -1009,6 +1010,117 @@ drift_fields = {
     "limbs_per_side": {"value": len(LIMBS) // 2, "source": "four 25mm Limb components (Limb-1..4), two per side, upper and lower"},
 }
 
+# ================================================================ LIMB TIP CLAMP (LimbClamp, named in the limb-root acceptance line)
+# Read in the rework session (audit CAD-09.1 finding 6): part3_LimbClamp / ExtLimbClamp / LimbClampSpacer.json, each part
+# file opened alone and read-only. Placed with the CAD-01 Load transforms.
+LC = {q: raw(f"part3_{q}.json") for q in ["LimbClamp", "ExtLimbClamp", "LimbClampSpacer"]}
+TIPS = {"upper_left": ("A. Riser-1/25mm Limb-1", "A. Cam-1/LimbClamp-1", "A. Cam-1/LimbClampSpacer-1", "A. Cam-1/ExtLimbClamp-1"),
+        "lower_left": ("A. Riser-1/25mm Limb-2", "A. Cam-1/LimbClamp-2", "A. Cam-1/LimbClampSpacer-2", "A. Cam-1/ExtLimbClamp-2")}
+TIP_LEN = dim(LIMB_PART, "D5@Sketch1")        # 50.0 straight tip of the sweep path
+_lp = [f for f in LIMB_PART["faces"] if f["type"] == "plane"]
+_tipflats = [f for f in _lp if abs(f["area"] - TIP_LEN * LIMB_FLAT) < 1e-3]
+_tipend = [f for f in _lp if f["box"][3] < -100 and f not in _tipflats][0]
+_arc_c = np.array([-LIMB_STRAIGHT, -R_PATH, 0.0])          # part frame: centre of the sweep path arc
+_tens = max(_tipflats, key=lambda f: np.linalg.norm(np.array(f["p"]) - _arc_c))      # outer (convex, tension) flat
+_comp = min(_tipflats, key=lambda f: np.linalg.norm(np.array(f["p"]) - _arc_c))
+_mp = np.array(_tens["n"]) * np.sign((np.array(_tens["p"]) - np.array(_comp["p"])) @ np.array(_tens["n"]))     # compression -> tension
+_mid = (np.array(_tens["p"]) + ((np.array(_comp["p"]) - np.array(_tens["p"])) @ _mp) * _mp / 2)
+_tp = np.array(_tipend["n"]) * np.sign((np.array(_tipend["p"]) - np.array(_tens["p"])) @ np.array(_tipend["n"]))   # toward the tip end
+check("limb_tip_is_straight_50_and_5_thick", len(_tipflats) == 2 and abs(abs((np.array(_comp["p"]) - np.array(_tens["p"])) @ _mp) - LIMB_T) < 1e-6 and abs(_mp @ _tp) < 1e-9,
+      f"two flats {TIP_LEN} x {LIMB_FLAT}, {abs((np.array(_comp['p']) - np.array(_tens['p'])) @ _mp):.4f} apart")
+
+
+def tip_amw(Ln, P):
+    """B points -> (a along the tip axis, 0 at the limb's tip end, negative toward the root; m across the thickness, + = tension face; w across the width)."""
+    R, T = RT(Ln)
+    e = np.array(_tipend["p"]) - ((np.array(_tipend["p"]) - _mid) @ _mp) * _mp
+    e[2] = 0.0
+    O = e @ R + T
+    d = np.asarray(P, float) - O
+    return np.stack([d @ (_tp @ R), d @ (_mp @ R), d @ (np.array([0, 0, 1.0]) @ R)], axis=1)
+
+
+def _corners(comp, f):
+    import itertools
+    return toB(comp, list(itertools.product(*[(f["box"][i], f["box"][i + 3]) for i in range(3)])))
+
+
+limb_tip_clamp = {"limbs": {}}
+for key, (Ln, cl, sp, ex) in TIPS.items():
+    R_l, _ = RT(Ln)
+    mB, tB = _mp @ R_l, _tp @ R_l
+    bear, seats, ends = [], [], []
+    for comp, part in ((cl, "LimbClamp"), (sp, "LimbClampSpacer")):
+        Rc, Tc = RT(comp)
+        for f in LC[part]["faces"]:
+            q = tip_amw(Ln, _corners(comp, f))
+            if f["type"] == "plane":
+                n = np.array(f["n"]) @ Rc
+                pm = tip_amw(Ln, [np.array(f["p"]) @ Rc + Tc])[0][1]
+                if abs(abs(n @ mB) - 1) < 1e-6 and abs(abs(pm) - LIMB_T / 2) < 0.02 and part == "LimbClamp":
+                    wlo, whi = max(q[:, 2].min(), -LIMB_FLAT / 2), min(q[:, 2].max(), LIMB_FLAT / 2)
+                    bear.append({"part": comp.split("/")[1], "limb_face": "tension (+m, convex side)" if pm > 0 else "compression (-m)", "face_m": r4(pm),
+                                 "gap_to_limb_face_mm": abs(r4(abs(pm) - LIMB_T / 2)), "a": r4([q[:, 0].min(), q[:, 0].max()]), "length_along_limb_mm": r4(q[:, 0].max() - q[:, 0].min()),
+                                 "face_w": r4([q[:, 2].min(), q[:, 2].max()]), "on_limb_flat_w": r4([wlo, whi]), "area_on_limb_flat_mm2": r4((whi - wlo) * (q[:, 0].max() - q[:, 0].min()), 2)})
+                if abs(abs(n @ tB) - 1) < 1e-6 and part == "LimbClamp" and q[:, 1].min() < 0 < q[:, 1].max() + LIMB_T:
+                    ends.append(round(float(q[:, 0].mean()), 4))
+            elif f["type"] == "cyl" and abs(abs((np.array(f["ax"]) @ Rc) @ tB) - 1) < 1e-6 and abs(f["r"] - LIMB_T / 2) < 1e-6:
+                c = tip_amw(Ln, [np.array(f["o"]) @ Rc + Tc])[0]
+                edge_w = math.copysign(LIMB_FLAT / 2, c[2])
+                seats.append({"part": comp.split("/")[1], "radius_mm": round(f["r"], 4), "axis_m_w": r4(c[1:]), "limb_edge_radius_axis_w": edge_w,
+                              "clearance_to_limb_edge_mm": r4(abs(c[2]) - abs(edge_w)) + 0.0, "clearance_sign": "+ = seat clear of the limb's edge radius, - = seat overlaps it (nominal interference)", "a": r4([q[:, 0].min(), q[:, 0].max()])})
+    Rx, Tx = RT(ex)
+    bore = [f for f in LC["ExtLimbClamp"]["faces"] if f["type"] == "cyl" and abs(f["r"] - dim(LC["ExtLimbClamp"], "D1@Sketch2") / 2) < 1e-6][0]
+    bc = tip_amw(Ln, [np.array(bore["o"]) @ Rx + Tx])[0]
+    limb_tip_clamp["limbs"][key] = {
+        "components": {"limb": Ln.split("/")[1], "clamp": cl.split("/")[1], "spacer": sp.split("/")[1], "ext_clamp": ex.split("/")[1]},
+        "bearing_faces_on_the_limb": sorted(bear, key=lambda b: b["face_m"]),
+        "edge_seats": seats,
+        "clamp_ends_a": sorted(set(ends)),
+        "cam_axle_bore": {"diameter_mm": round(2 * bore["r"], 4), "axis_a_m": r4(bc[:2]), "axis_along": "w (z_B)",
+                          "bore_surface_to_limb_tension_face_mm": r4(bc[1] - LIMB_T / 2 - bore["r"])},
+    }
+_ul = limb_tip_clamp["limbs"]["upper_left"]
+_LCd = LC["LimbClamp"]
+check("limb_tip_clamp_slot_equals_limb_thickness", dim(_LCd, "D2@Sketch1") == LIMB_T and dim(_LCd, "D1@Boss-Extrude1") == 20.0 and dim(_LCd, "D3@Sketch1") == 2.0
+      and all(len(v["bearing_faces_on_the_limb"]) == 2 and all(abs(b["gap_to_limb_face_mm"]) < 1e-3 and abs(b["length_along_limb_mm"] - 20.0) < 1e-3 and abs(b["a"][1]) < 1e-3
+                                                              for b in v["bearing_faces_on_the_limb"]) for v in limb_tip_clamp["limbs"].values()),
+      json.dumps({k: [(b["limb_face"][:11], b["gap_to_limb_face_mm"], b["a"], b["on_limb_flat_w"]) for b in v["bearing_faces_on_the_limb"]] for k, v in limb_tip_clamp["limbs"].items()}))
+# exit edges: is any face other than the two slot walls and the end face within 0.3 mm of the line where the limb leaves the clamp?
+_near_exit = []
+for key, (Ln, cl, sp, ex) in TIPS.items():
+    Rc, _ = RT(cl)
+    R_l, _ = RT(Ln)
+    for i, f in enumerate(LC["LimbClamp"]["faces"]):
+        if f["type"] == "plane":
+            n = np.array(f["n"]) @ Rc
+            if abs(abs(n @ (_mp @ R_l)) - 1) < 1e-6 or abs(abs(n @ (_tp @ R_l)) - 1) < 1e-6:
+                continue                      # a slot wall, an outer wall or an end face
+        q = tip_amw(Ln, _corners(cl, f))
+        da = max(q[:, 0].min() + 20.0, 0, -20.0 - q[:, 0].max())
+        dm = min(max(q[:, 1].min() - sg * LIMB_T / 2, 0, sg * LIMB_T / 2 - q[:, 1].max()) for sg in (1, -1))
+        dw = max(q[:, 2].min() - 9.5, 0, -9.5 - q[:, 2].max())
+        if math.sqrt(da ** 2 + dm ** 2 + dw ** 2) < 0.3:
+            _near_exit.append((key, i, f["type"]))
+check("tip_clamp_exit_edges_carry_no_fillet_or_chamfer", not _near_exit,
+      f"faces of LimbClamp other than slot walls and end faces within 0.3 mm of the exit edges (a = -20, m = +-2.5, |w| < 9.5): {_near_exit}")
+_seat_txt = {k: {s_["part"]: s_["clearance_to_limb_edge_mm"] for s_ in v["edge_seats"]} for k, v in limb_tip_clamp["limbs"].items()}
+_depth = {k: round(abs(v["edge_seats"][0]["axis_m_w"][1] - v["edge_seats"][1]["axis_m_w"][1]), 4) for k, v in limb_tip_clamp["limbs"].items()}
+limb_tip_clamp.update({
+    "provenance": "geometry read from the CAD: LimbClamp.SLDPRT, ExtLimbClamp.SLDPRT, LimbClampSpacer.SLDPRT opened alone and read-only on 2026-12-01 (rework session), features, dimensions, sketches and faces; placed with the CAD-01 Load transforms. Distances derived. Nothing measured. The right-hand parts (MirrorLimbClamp, MirrorExtLimbClamp, MirrorLimbClampSpacer in MirrorA. Cam-3) were not read",
+    "frame": "per limb tip: a along the limb's straight tip (%.1f mm, D5@Sketch1@25mm Limb), 0 at the limb's end face, negative toward the root; m across the thickness (+m = tension / convex face); w across the width" % TIP_LEN,
+    "what_it_is": "LimbClamp is the tip clamp in A. Cam, not a root part: a U-shaped block whose slot takes the last 20 mm of the limb; with ExtLimbClamp screwed on its tension side it also forms the split dia %.2f bore of the cam axle. Material 6061-T6 (SS) on all three parts" % dim(_LCd, "D1@Sketch2"),
+    "which_faces_bear": "both slot walls, flat on flat: one on the limb's tension face, one on its compression face, each over a = -20.0..0 (flush with the limb's end) and over the limb's 20 mm flat (%.1f mm2 per face upper left, %.1f lower left), nominal gap 0 (slot D2@Sketch1 %.1f = limb thickness %.1f: no clearance, no squeeze). Across the width the limb sits between two R 2.5 seats, the closed end of the clamp's slot and LimbClampSpacer; clearance of each seat to the limb's edge radius, per limb (+ clear, - overlap): %s. Upper left: the limb touches its spacer and is 0.1213 clear of the slot end. Lower left: the slot end of LimbClamp-2 overlaps the limb's edge radius by 0.1213 (limb edge top z_B 16.8002, seat top 16.6790) and the spacer is 0.2426 clear. Both follow from A. Cam sitting 0.1213 low in z against the limb pair (the same 0.1213 as PX2 mate Parallel2 in the CAD-02 change log, which reports the two flat faces as apart with no contact; the overlap is on the R 2.5 edge, derived here from the face axes, not from a body boolean)" % (
+        _ul["bearing_faces_on_the_limb"][0]["area_on_limb_flat_mm2"], limb_tip_clamp["limbs"]["lower_left"]["bearing_faces_on_the_limb"][0]["area_on_limb_flat_mm2"],
+        dim(_LCd, "D2@Sketch1"), LIMB_T, json.dumps(_seat_txt)),
+    "edges_next_to_the_limb": "where the limb leaves the clamp (a = -20.0) both slot walls end on the clamp's plain end face: no fillet or chamfer face exists between a slot wall and an end face (the part's fillets are Fillet1 R %.1f along the limb axis at the axle boss and Fillet2 R %.1f at the legs' free corners beyond the limb's width; Chamfer1/2 %.1f are on the outer edges). So the limb exits over two sharp 6061 edges, one on each face" % (
+        dim(_LCd, "D1@Fillet1"), dim(_LCd, "D1@Fillet2"), dim(_LCd, "D1@Chamfer1")),
+    "walls": "slot walls %.1f mm thick (D3@Sketch1), 6061: at the 2.0 mm line of the audit standard's part-sanity table. Clamp screws: two dia %.1f holes through both walls and the spacer (D3@Sketch3), %.1f apart (D2@Sketch3), beyond the limb's edge (not through the limb)" % (
+        dim(_LCd, "D3@Sketch1"), dim(_LCd, "D3@Sketch3"), dim(_LCd, "D2@Sketch3")),
+    "dimensions": {q: {k.split("@" + q)[0]: (round(v["v"] * 1000, 4) if not k.startswith("D2@Chamfer") else round(math.degrees(v["v"]), 3)) for k, v in LC[q]["dims"].items()} for q in LC},
+    "width_question_CAD-1796091403": "the slot is open on one side and closed by the spacer, so the clamp is not tied to a 25 mm limb by a closed pocket: distance between the two R 2.5 seat axes %s (the 20.0 flat of a 25 mm limb plus the clearances above). A 20 mm limb would need a spacer 5 mm deeper. Reported for BAL; not decided here" % json.dumps(_depth),
+})
+
 # ================================================================ SECTIONS
 def slice_tris(tris, axis, level):
     segs = []
@@ -1089,6 +1201,7 @@ snap = {
     "provenance": {"text": "geometry read from the CAD (nominal design geometry), nothing measured; values marked derived are computed from that geometry; masses assumed (CAD volume x database density)",
                    "geometry": "CAD", "derived": "computed from CAD geometry, method stated next to the value", "measured_values": 0},
     "source": {
+        "rework_1": "audit CAD-09.1 answered from the committed raw reads, plus three part files read in the rework session (LimbClamp, ExtLimbClamp, LimbClampSpacer; each opened alone with OpenDoc6 options 3 and closed, file times unchanged, mtime_before / mtime_after in part3_*.json). No assembly was opened in the rework session",
         "read": "read-only. Part files opened with OpenDoc6 options 3 (Silent|ReadOnly) and closed; A. Riser.SLDASM read-only for mates and pattern features; PX2.SLDASM read-only in Load for body booleans and the string-sketch attachment, once switched to Preload in memory for the Preload string sketches and closed unsaved, once rebuilt in memory (EditRebuild3) and closed unsaved. Nothing saved: PX2.SLDASM file time 1796018673.264 before and after; newest SolidWorks file under PX2 unchanged",
         "raw": "data/cad_exports/2026-12-01_CAD-09_raw/", "builder": "data/cad_exports/tools/build_cad09.py",
         "cites": "data/cad_snapshots/2026-12-01_asbuilt.json (CAD-02, not edited)",
@@ -1097,6 +1210,7 @@ snap = {
     },
     "units": "mm, deg, g",
     "limb_root": limb_root_common,
+    "limb_tip_clamp": limb_tip_clamp,
     "carriage_pins": carriage_pins,
     "sliders": sliders,
     "carriage_plate": carriage_plate,
