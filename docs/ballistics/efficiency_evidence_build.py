@@ -328,6 +328,49 @@ def summary(label, sel, col="eta"):
           f"  p10 {pct(xs, 0.1):.3f}  p90 {pct(xs, 0.9):.3f}  below 0.65: {sum(x < 0.65 for x in xs)}")
 
 
+# Kooi 1983, Table 3.10 (eta against m_a, inextensible string, no tip mass) and Table 3.11
+# (eta against tip mass m_t at m_a = 0.0769). Masses scaled by one limb's mass; m_a is half the arrow.
+KOOI_T310 = [(0.0192, 0.48), (0.0384, 0.69), (0.0769, 0.89), (0.1538, 0.98), (0.3077, 0.98)]
+KOOI_T311 = [(0.0, 0.89), (0.077, 0.87), (0.154, 0.84), (0.231, 0.82)]
+KOOI_T311_MA = 0.0769
+KOOI_ELASTIC = 0.836 - 0.807          # Table 4.2: inextensible -> elastic string, with string mass
+# PX2 per side, BAL-01 docs/ballistics/masses.md on main (`simulated` on `assumed` CAD-01 masses)
+PX2_LIMB_G = (132.3 + 36.4) / 2       # limb per side
+PX2_TIP_G = (87.8 + 38.3) / 2         # tip assembly, cam and pulley per side
+
+
+def interp(x, table):
+    for (x0, y0), (x1, y1) in zip(table, table[1:]):
+        if x0 <= x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    raise ValueError(f"{x} outside the table")
+
+
+def kooi_placement(bolt_gr):
+    """PX2 on Kooi Tables 3.10/3.11. Returns (distributed, tip linear-in-eta, tip virtual-mass),
+    each with the elastic-string correction applied. Rough, `assumed`: extrapolated beyond Table 3.11."""
+    m = bolt_gr * GR
+    ma_dist = (m / 2) / (PX2_LIMB_G + PX2_TIP_G)
+    dist = interp(ma_dist, KOOI_T310) - KOOI_ELASTIC
+    ma = (m / 2) / PX2_LIMB_G
+    mt = PX2_TIP_G / PX2_LIMB_G
+    e0 = interp(ma, KOOI_T310)
+    (t0, e_t0), (t1, e_t1) = KOOI_T311[0], KOOI_T311[-1]
+    lin = e0 + (e_t1 - e_t0) / (t1 - t0) * mt - KOOI_ELASTIC
+    k = lambda e: KOOI_T311_MA * (1 - e) / e      # Kooi's virtual mass, eq. 3.90
+    dk = (k(e_t1) - k(e_t0)) / (t1 - t0)
+    kv = ma * (1 - e0) / e0 + dk * mt
+    vm = ma / (ma + kv) - KOOI_ELASTIC
+    return ma_dist, dist, ma, mt, lin, vm
+
+
+def hysteresis_share(f_hz):
+    """Jamaludin 1992 eq. 5 loss factor, and the loss of a 0 -> max -> 0 cycle as a fraction of the
+    energy at max: (pi/2)*eta_l (quadratic damping, amplitude max/2)."""
+    el = 4.86e-3 + 4.92e-5 * f_hz
+    return el, math.pi / 2 * el
+
+
 def main():
     cols = list(rows[0].keys())
     with open(OUT, "w", newline="", encoding="utf-8") as fh:
@@ -360,6 +403,17 @@ def main():
         summary(f"SCA {style} prods, eta_alt", sel, col="eta_alt")
     print(f"PX2: {PX2_BOLT_GR / (PX2_F / LBF):.2f} gr/lbf, {m_px / PX2_E:.3f} g/J, "
           f"fill {PX2_E / (PX2_F * PX2_L / 1000.0):.3f}")
+    print("Kooi placement of PX2 (elastic string applied): distributed | limb + tip, linear in eta / virtual mass")
+    for gr in (154, 232, 260):
+        ma_d, d, ma, mt, lin, vm = kooi_placement(gr)
+        print(f"  {gr} gr: m_a {ma_d:.4f} -> {d:.3f} | m_a {ma:.4f}, m_t {mt:.3f} -> {lin:.3f} / {vm:.3f}")
+    print("Hysteresis, Jamaludin eq. 5, loss of a 0 -> max -> 0 cycle = (pi/2) eta_l:")
+    for f in (0, 50, 70, 100, 320):
+        el, share = hysteresis_share(f)
+        print(f"  {f:>3} Hz: eta_l {el:.5f}, loss {100 * share:.2f} % of stored")
+    print(f"PX2 floor 11 J needs eta {11.0 / PX2_E:.3f}; bounds 154 gr 0.35/0.54/0.86 -> "
+          f"{0.35 * PX2_E:.1f}/{0.54 * PX2_E:.1f}/{0.86 * PX2_E:.1f} J; 230-260 gr 0.55/0.70/0.86 -> "
+          f"{0.55 * PX2_E:.1f}/{0.70 * PX2_E:.1f}/{0.86 * PX2_E:.1f} J")
     print(f"wrote {OUT} ({len(rows)} rows)")
 
 
