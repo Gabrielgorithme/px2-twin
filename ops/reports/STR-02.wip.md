@@ -22,6 +22,7 @@ Written 2026-12-01 by the first rework session on WINDER. If you read this, the 
 
 ## What is next, in order
 
+0. Root searches of the first submission accepted cap ± 0.003 %, so some ended just above the cap and gave no valid point. Stages `polish_1.0_5`, `polish_1.0_6`, `polish_0.77_5` redo those aiming just inside the cap (band [cap − 0.003, cap]). A chain `refine_fill → polish ×3 → axle` was started in the background on WINDER (log `C:\PX2workun\STR.scratch\s02r\chain.log`; it prints POLISH_DONE and AXLE_DONE). If `audit_out/str02/polish_*.csv` or `axle.csv` are missing or short, rerun the stage: polish skips what is already in band, axle is resumable.
 1. `python -m px2_twin.sims.string_opt.sweep --stage axle --workers 4` (about 2 300 re-solves, 40 min): adds `post_axle_min_mm` and `pri_leave_*` to the rows of the first sweep. Resumable.
 2. `python -m px2_twin.sims.string_opt.map_report`, look at the picks, then `--stage details`, then `map_report --details audit_out/str02/details.json`. `map_report.py` was patched heavily and **has not been run yet**: expect small errors.
 3. Rewrite `docs/strings/map.md` and `ops/reports/STR-02.md` from the new `map_summary.json`. Answer F1 to F7 and O1 to O8 one by one in the report.

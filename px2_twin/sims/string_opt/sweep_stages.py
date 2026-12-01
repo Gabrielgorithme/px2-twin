@@ -97,10 +97,11 @@ def refine_job(args):
     if len(pts) < 2:
         return rows
     (a, ea), (b, eb) = pts
-    for _ in range(4):
-        if abs(eb - cap) < 0.003 or abs(eb - ea) < 1e-9:
+    target = cap - ROOT_HALF_BAND
+    for _ in range(5):
+        if abs(eb - target) <= ROOT_HALF_BAND or abs(eb - ea) < 1e-9:
             break
-        x = float(np.clip(b + (cap - eb) * (b - a) / (eb - ea), -10.0, 75.0))
+        x = float(np.clip(b + (target - eb) * (b - a) / (eb - ea), -10.0, 75.0))
         if abs(x - b) < 1e-3:
             break
         r = solve_case(round(x, 3), dLs, post)
@@ -159,8 +160,11 @@ def run_stage(stage: str, out: Path, workers: int):
         return run_refine(stage, out, workers)
     if stage == "details":
         return run_details(Path("docs/strings/map_summary.json"), out / "details.json", workers)
-    if stage.startswith("contour"):  # contour_<src>_<cap>_<t>, e.g. contour_coarse_1.0_5
-        _, src, cap, t = stage.split("_")
+    if stage.startswith("polish_"):  # polish_<cap>_<t>: put a point just inside the cap wherever one is missing
+        _, cap, t = stage.split("_")
+        return run_polish(out, out / f"{stage}.csv", float(cap), float(t), workers)
+    if stage.startswith("contour_"):  # contour_<src>_<cap>_<t>, e.g. contour_coarse_1.0_5
+        src, cap, t = stage[len("contour_"):].rsplit("_", 2)
         return run_contour(out / f"{src}.csv", out / f"{stage}.csv", float(cap), float(t), workers)
     cases = cases_for(stage)
     print(f"{stage}: {len(cases)} cases, {workers} workers", flush=True)
@@ -184,25 +188,29 @@ def _strain_t(r: dict, t: float) -> float | None:
     return derive(r, t)["eps"]
 
 
+ROOT_HALF_BAND = 0.0015  # % strain. A root search stops with the strain in [cap - 0.003, cap], never above it.
+
+
 def contour_job(args):
     from px2_twin.sims.string_opt.sweep import solve_case
 
     dLs, post, (a, ea), (b, eb), cap, t = args
     rows = []
+    target = cap - ROOT_HALF_BAND  # aim just inside the cap: the accepted band is [cap - 2*half, cap]
     for _ in range(4):
         if eb is None or ea is None or abs(eb - ea) < 1e-9:
             break
-        x = a + (cap - ea) * (b - a) / (eb - ea)
+        x = a + (target - ea) * (b - a) / (eb - ea)
         x = float(np.clip(x, min(a, b) - 25.0, max(a, b) + 25.0))
         r = solve_case(round(x, 3), dLs, post)
         rows.append(r)
         e = _strain_t(r, t)
         if e is None:
             break
-        if abs(e - cap) < 0.003:
+        if abs(e - target) <= ROOT_HALF_BAND:
             break
         # keep the bracket if there is one, else move the secant
-        if (ea - cap) * (e - cap) < 0:
+        if (ea - target) * (e - target) < 0:
             b, eb = x, e
         else:
             a, ea = x, e
@@ -218,6 +226,8 @@ def contour_cases(src_rows: list[dict], cap: float, t: float) -> list[tuple]:
         pts = sorted([(r["dLp_mm"], _strain_t(r, t)) for r in rr if _strain_t(r, t) is not None])
         if len(pts) < 2:
             continue
+        if any(cap - 2.0 * ROOT_HALF_BAND <= e <= cap for _, e in pts):
+            continue  # this (anchor, cable) already has a point on the valid side of the line
         pair = None
         for (x0, e0), (x1, e1) in zip(pts[:-1], pts[1:]):
             if (e0 - cap) * (e1 - cap) <= 0:
@@ -237,6 +247,34 @@ def run_contour(src: Path, out_csv: Path, cap: float, t: float, workers: int):
 
     jobs = contour_cases(read_rows(src), cap, t)
     print(f"contour cap {cap} t {t}: {len(jobs)} root searches", flush=True)
+    new = not out_csv.exists()
+    with open(out_csv, "a", newline="", encoding="utf-8") as fh, ProcessPoolExecutor(max_workers=workers) as ex:
+        w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
+        if new:
+            w.writeheader()
+        for k, f in enumerate(as_completed([ex.submit(contour_job, j) for j in jobs]), 1):
+            for r in f.result():
+                w.writerow(r)
+            fh.flush()
+            if k % 25 == 0:
+                print(f"{k}/{len(jobs)}", flush=True)
+
+
+def run_polish(out: Path, out_csv: Path, cap: float, t: float, workers: int, near: float = 0.03):
+    """Over all stages together: for every (anchor, cable) that has a solved point within `near` % of the cap
+    but none in the accepted band [cap - 0.003, cap], run the root search again from its two nearest points.
+    The first root searches accepted cap +/- 0.003, so some ended just above the cap and gave no valid point."""
+    import csv
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+
+    from px2_twin.sims.string_opt.map_report import load
+    from px2_twin.sims.string_opt.sweep import FIELDS
+
+    rows = load(out)
+    close = {(r["post_x"], r["post_y"], r["dLs_rel_mm"]) for r in rows
+             if _strain_t(r, t) is not None and abs(_strain_t(r, t) - cap) <= near}
+    jobs = [j for j in contour_cases(rows, cap, t) if (j[1][0], j[1][1], j[0]) in close]
+    print(f"polish cap {cap} t {t}: {len(jobs)} root searches", flush=True)
     new = not out_csv.exists()
     with open(out_csv, "a", newline="", encoding="utf-8") as fh, ProcessPoolExecutor(max_workers=workers) as ex:
         w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
