@@ -120,7 +120,7 @@ The default is about 100 N and the twin's fail limit is 150 N. All three grip ra
 - The D2 figures with the CAD band are a scratch run of the solver function, not a chain result: no preset or check carries them.
 - Test runs: `python -m pytest -q tests/test_drift.py` → 127 passed (121 at the first submission, 84 before the task). Full suite: see the line below.
 
-Full suite, `python -m pytest -q`, on commit `40d746a` (the rework's code commit, on top of the merge of `origin/main` c1e36dc): 248 tests, 0 failed, exit 0, one third-party StarletteDeprecationWarning. Output in `C:\PX2workun\CORE.scratchework\pytest_full.txt`; the count is read from the progress lines (3 x 72 + 32), because the project's `-q -q` prints no total. The commit after `40d746a` changes only this report. `origin/main` has moved since by ops files only (state, decisions, requests, health).
+Full suite, `python -m pytest -q`, on commit `40d746a` (the rework's code commit, on top of the merge of `origin/main` c1e36dc): 248 tests, 0 failed, exit 0, one third-party StarletteDeprecationWarning. Output in `C:\PX2work\run\CORE.scratch\rework\pytest_full.txt`; the count is read from the progress lines (3 x 72 + 32), because the project's `-q -q` prints no total. The commit after `40d746a` changes only this report. `origin/main` has moved since by ops files only (state, decisions, requests, health).
 
 ## For the next lane
 
