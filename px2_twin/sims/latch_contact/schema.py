@@ -70,6 +70,12 @@ class LatchContactOutput(BaseModel):
     mu_min_self_hold: float
     peak_trigger_pull_N: float
     sear_break_deg: float | None
+    # sear-trigger contact used by the pull statics: "exact" (tail dowel circle on the blade's true lines and arcs,
+    # every pose), "polygon" (faceted outlines), "mixed" (some poses fell back to polygons: another feature touched
+    # first); with the pose counts
+    st_contact_model: str = "polygon"
+    st_exact_poses: int = 0
+    st_fallback_poses: int = 0
     nut_pivot_B: tuple[float, float]
     sear_pivot_B: tuple[float, float]
     trigger_pivot_B: tuple[float, float]
