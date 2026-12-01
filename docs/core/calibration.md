@@ -202,6 +202,8 @@ Entering `shot_energy.cam_I_axle` directly (a pendulum test) makes it `measured`
   declared in `targets.READS` (`hand_force_target` = carriage_statics, `limb_strain_target` = draw_force,
   `lever_rear_stop_angle` = none: linkage geometry only). A check with no engine sim and no declaration
   raises (`calibration.check_sources`) rather than getting an empty input map.
+  **A lane that adds a core row** (a check computed outside an engine sim) must add one line to
+  `targets.READS` naming the sims it reads, or every calibrated run raises.
 
 Limits of the second label. "Upstream" is per simulation, not per check: `draw_strain` lists E though
 its note says it is geometry-only, and the stow checks list E though their values do not move with it.

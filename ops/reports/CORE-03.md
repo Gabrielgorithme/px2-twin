@@ -2,6 +2,14 @@
 Branch `task/CORE-03`, 2026-12-01, Winder. First submission: 3 commits on `7ae94b4`. Rework after audit 1:
 `origin/main` `8a74076` merged in, then 2 commits (code, report). Rework after audit 2: `origin/main` `3d65bee`
 merged in (it holds STR-06 and CORE-02; one import conflict in `core/engine.py`), then code, test, docs, report.
+Rework after audit 3: `origin/main` merged in (clean), then one commit that only converts line endings.
+
+## Answer to audit CORE-03.3
+| # | Finding | Fix | Shows it |
+|---|---|---|---|
+| 1 | engine.py and targets.py rewritten LF -> CRLF; the 4 new files CRLF | All six files converted to LF (`sed -i 's/\r$//'`), no other byte changed. | `git -c core.autocrlf=false diff --stat 3d65bee HEAD -- px2_twin/core/engine.py px2_twin/core/targets.py` = 74 and 9 lines, equal to the `--ignore-cr-at-eol` stat. `git diff --name-only origin/main HEAD \| xargs git ls-files --eol`: 13 of 13 files `i/lf`. |
+| O2 | A lane adding a core row must add a `targets.READS` line | One line in `docs/core/calibration.md`, section on check provenance, and in "For the next lane" below. | - |
+
 
 ## Answer to audit CORE-03.2
 Both findings held and are fixed.
@@ -173,3 +181,5 @@ Rework, audit finding 2 (a mass item in `run`, `cycle`, API):
   `<sim>.<item>` in the file. BAL: when shot_energy gets a SimModule, tell CORE to drop it from
   `OUTSIDE_ENGINE_CONSUMERS`.
 - A new design item: one line in `calibration.DESIGN_ITEMS` (request to CORE).
+- A new core row (a check not produced by an engine sim, like `hand_force_target`): one line in
+  `targets.READS` naming the sims it reads, or every calibrated run raises (`calibration.check_sources`).
