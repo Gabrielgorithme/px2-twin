@@ -10,10 +10,11 @@ import pytest
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import load_preset
 from px2_twin.sims.draw_force.sim import SIM as DRAW
+from px2_twin.sims.shot_energy.elastic import ElasticFields, reference_2dof
 from px2_twin.sims.shot_energy.energy import LATCHED_X_CORE04, ShotPath, dry_fire_speed, launch
 from px2_twin.sims.shot_energy.masses import GRAIN_G, load_mass_model, virtual_mass
 from px2_twin.sims.shot_energy.sim import SIM
-from px2_twin.sims.shot_energy.study import steel_swap_overrides, tip_mass_cases
+from px2_twin.sims.shot_energy.study import _setup, _string_overrides, steel_swap_overrides, tip_mass_cases
 
 
 @pytest.fixture(scope="module")
@@ -40,15 +41,74 @@ def test_energy_for_the_shot_is_latched_minus_brace(frozen):
 def test_balance_closes_and_efficiency_rises_with_bolt_mass(frozen):
     *_, mm, path = frozen
     s_l = path.s_at_x(LATCHED_X_CORE04)
-    rows = [launch(path, b, s_l) for b in mm.v("bolt_mass_candidates_g")]
+    fld = ElasticFields(path)
+    rows = [launch(path, b, s_l, fields=fld) for b in mm.v("bolt_mass_candidates_g")]
     for r in rows:
         assert abs(r["balance_residual_J"]) < 1e-9
         assert 0 < r["efficiency"] < 1
     eff = [r["efficiency"] for r in rows]
-    assert all(b >= a - 1e-9 for a, b in zip(eff, eff[1:]))
-    # nominal coupling at 154 gr: pinned so a change in the model shows (simulated, assumed EA and kappa)
-    assert rows[0]["v_mps"] == pytest.approx(60.3, abs=0.2)
-    assert rows[0]["efficiency"] == pytest.approx(0.931, abs=0.003)
+    assert all(b > a for a, b in zip(eff, eff[1:]))
+    # nominal string at 154 gr: pinned so a change in the model shows (simulated, assumed EA and damping).
+    # New pins: the closure of the balance was replaced after audit BAL-02.1 (was 60.3 m/s, 0.931 with the kappa rule).
+    assert rows[0]["v_mps"] == pytest.approx(57.5, abs=0.2)
+    assert rows[0]["efficiency"] == pytest.approx(0.846, abs=0.003)
+    assert rows[2]["efficiency"] == pytest.approx(0.928, abs=0.003)
+
+
+def test_nominal_result_is_not_the_rigid_bound(frozen):
+    """Audit BAL-02.1 finding 1: the result must not sit on the rigid-string bound at any bolt."""
+    *_, mm, path = frozen
+    s_l = path.s_at_x(LATCHED_X_CORE04)
+    fld = ElasticFields(path)
+    for b in mm.v("bolt_mass_candidates_g"):
+        r = launch(path, b, s_l, fields=fld)
+        rigid = launch(path, b, s_l, None)
+        assert r["efficiency"] < rigid["efficiency"] - 0.01
+        assert r["E_string_stretch_J"] > 0.1
+
+
+def test_closure_follows_the_reference_solution(frozen):
+    """The closure against a direct solution of the same elastic system (EA 300 kN, zeta 0.05)."""
+    *_, path = frozen
+    s_l = path.s_at_x(LATCHED_X_CORE04)
+    fld = ElasticFields(path)
+    for gr, tol in ((154, 0.03), (250, 0.01), (400, 0.005)):
+        b = gr * GRAIN_G
+        r = launch(path, b, s_l, fields=fld)
+        q = reference_2dof(fld, b, s_l, 300e3, 0.05, dt_us=2.0)
+        assert abs(q["energy_drift_J"]) < 0.02  # of 19.5 J
+        assert q["separations"] == 1
+        assert abs(r["efficiency"] - q["efficiency"]) < tol
+        assert r["efficiency"] <= q["efficiency"] + 0.002  # first order: it never flatters the system
+    # both reach the rigid bound with a stiff string
+    b = 154 * GRAIN_G
+    rigid = launch(path, b, s_l, None)["efficiency"]
+    assert launch(path, b, s_l, 3e8, fields=fld)["efficiency"] == pytest.approx(rigid, abs=5e-4)
+    assert reference_2dof(fld, b, s_l, 5e6, 0.05, dt_us=2.0)["efficiency"] == pytest.approx(rigid, abs=3e-3)
+
+
+def test_elastic_fields_are_consistent_with_draw_force(frozen):
+    *_, path = frozen
+    f = ElasticFields(path)
+    # virtual work on the static family: dU/dbeta = 2 Tp (N), beta = string paid out per half
+    lhs = np.gradient(f.U[5:] * 1e3, f.G[5:])
+    assert np.max(np.abs(lhs / (2 * f.Tp[5:]) - 1)) < 0.01
+    # sigma is the sine of the string angle at the nock: 0 at brace, below 1, rising with draw
+    assert f.sig[0] == 0.0 and np.all(np.diff(f.sig) > 0) and f.sig[-1] < 1.0
+    # bow mass referred to the string: finite at brace although both m and sigma vanish there
+    assert 40.0 < f.mu[0] < 90.0 and np.all(np.isfinite(f.mu))
+
+
+def test_heavier_string_never_helps(frozen):
+    """Audit BAL-02.1 finding 1 (d): bolt energy must fall as the string gets heavier."""
+    design, cad, out, _, path = frozen
+    s_l = path.s_at_x(LATCHED_X_CORE04)
+    for gr in (154, 200):
+        ke = []
+        for mu in (4.0, 5.0, 6.0, 6.9):
+            p = _setup("x", overrides=_string_overrides(mu), design=design, cad=cad, draw_out=out)[4]
+            ke.append(launch(p, gr * GRAIN_G, s_l)["KE_bolt_J"])
+        assert all(y < x for x, y in zip(ke, ke[1:]))
 
 
 def test_rigid_string_is_the_upper_bound(frozen):
@@ -59,8 +119,8 @@ def test_rigid_string_is_the_upper_bound(frozen):
         rigid = launch(path, b, s_l, None)
         assert rigid["efficiency"] == pytest.approx(b / (b + path.m[0]), rel=1e-9)
         assert rigid["KE_bolt_J"] == pytest.approx(e * b / (b + path.m[0]), rel=1e-9)
-        for ea in (75e3, 150e3, 300e3, 600e3):
-            assert launch(path, b, s_l, ea)["efficiency"] <= rigid["efficiency"] + 1e-12
+        for ea in (75e3, 300e3, 1200e3):
+            assert launch(path, b, s_l, ea)["efficiency"] < rigid["efficiency"]
     # the rigid nock speed rises all the way to brace (the bolt leaves at brace on that path)
     s = path.s[path.s <= s_l]
     v2 = 2 * (path.energy_above_brace(s_l) + path.U_brace - path.U[: len(s)]) / ((mm.v("bolt_mass") + path.m[: len(s)]) * 1e-3)
@@ -86,20 +146,18 @@ def test_limit_zero_bolt_gives_dry_fire_speed(frozen):
     vd = dry_fire_speed(path, s_l)
     assert vd == pytest.approx(math.sqrt(2 * path.energy_above_brace(s_l) / (path.m[0] * 1e-3)))
     assert launch(path, 0.0, s_l)["v_mps"] == pytest.approx(vd, rel=1e-12)
-    # continuous as the bolt mass goes to zero
-    assert launch(path, 1e-6, s_l)["v_mps"] == pytest.approx(vd, rel=1e-4)
+    assert launch(path, 0.0, s_l, None)["v_mps"] == pytest.approx(vd, rel=1e-12)
+    # continuous on the rigid path as the bolt mass goes to zero
+    assert launch(path, 1e-6, s_l, None)["v_mps"] == pytest.approx(vd, rel=1e-4)
 
 
-def test_coupling_enters_as_kappa_times_ea(frozen):
+def test_stiffer_string_never_loses_more(frozen):
     *_, path = frozen
     s_l = path.s_at_x(LATCHED_X_CORE04)
-    b = 154 * GRAIN_G
-    a = launch(path, b, s_l, 300e3, 0.5)
-    c = launch(path, b, s_l, 150e3, 1.0)
-    assert a["v_mps"] == pytest.approx(c["v_mps"], rel=1e-12)
-    # stiffer coupling never loses more
-    effs = [launch(path, b, s_l, ea)["efficiency"] for ea in (50e3, 100e3, 200e3, 400e3, 800e3)]
-    assert all(y >= x - 1e-12 for x, y in zip(effs, effs[1:]))
+    fld = ElasticFields(path)
+    for gr in (154, 250, 400):
+        effs = [launch(path, gr * GRAIN_G, s_l, ea, fields=fld)["efficiency"] for ea in (75e3, 150e3, 300e3, 600e3, 1200e3)]
+        assert all(y > x for x, y in zip(effs, effs[1:]))
 
 
 def test_given_energy_moves_the_start(frozen):
@@ -127,12 +185,36 @@ def test_tip_cases_remove_what_they_say(frozen):
             assert d["provenance"] == "assumed"
 
 
-def test_sim_plugin_frozen(frozen):
+def _latch(x: float) -> dict:
+    return {"frames": [{"phase": "stowed", "string_B": [x - 1.0, 24.5]}, {"phase": "trigger_pull", "string_B": [x, 24.5]}]}
+
+
+def test_sim_plugin_takes_the_latched_position_as_an_input(frozen):
+    """Audit BAL-02.1 finding 3: the latched string x comes from latch_contact of the preset in hand."""
     design, cad, out, *_ = frozen
-    res, checks = SIM.run(design, cad, {"draw_force": out})
-    assert res.latched_string_x_B == LATCHED_X_CORE04
+    assert SIM.requires == ["draw_force", "latch_contact"]
+    res, checks = SIM.run(design, cad, {"draw_force": out, "latch_contact": _latch(-183.126)})
+    assert res.latched_string_x_B == -183.126 and "latch_contact of this preset" in res.latched_source
     assert res.E_shot_J == pytest.approx(19.497, abs=0.002)
     assert len(res.rows) == len(res.rigid_upper_bound) == 6
-    assert {c.id for c in checks} == {"shot_energy_balance_closed", "shot_energy_bolt_floor"}
-    assert all(c.status != "FAIL" for c in checks)
     assert "simulated" in res.provenance and "assumed" in res.provenance
+    # another latch (nut pivot z 16.0: x -182.058) gives that preset's energy, not the frozen constant's
+    res2, _ = SIM.run(design, cad, {"draw_force": out, "latch_contact": _latch(-182.058)})
+    assert res2.E_shot_J == pytest.approx(18.956, abs=0.002)
+    assert res2.rows[0].KE_bolt_J < res.rows[0].KE_bolt_J
+    # without latch_contact (direct callers only) the source says it is a fallback
+    res3, _ = SIM.run(design, cad, {"draw_force": out})
+    assert res3.latched_string_x_B == LATCHED_X_CORE04 and "fallback" in res3.latched_source
+
+
+def test_sim_plugin_floor_check_can_fail(frozen):
+    """Audit BAL-02.1 finding 2: one check, on the energy for the shot at the North Star's assumed 65 %."""
+    design, cad, out, *_ = frozen
+    _, checks = SIM.run(design, cad, {"draw_force": out, "latch_contact": _latch(-183.126)})
+    assert [c.id for c in checks] == ["shot_energy_bolt_floor"]
+    c = checks[0]
+    assert c.status == "PASS" and c.validation_level == "assumed"
+    assert c.value == pytest.approx(0.65 * 19.497, abs=0.01)
+    # a bow that stores too little for the floor at 65 % is flagged (latched 12 mm short: about 14 J)
+    _, weak = SIM.run(design, cad, {"draw_force": out, "latch_contact": _latch(-171.0)})
+    assert weak[0].value < 11.0 and weak[0].status == "WARN"

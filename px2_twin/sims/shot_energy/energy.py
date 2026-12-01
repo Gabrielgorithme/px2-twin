@@ -1,33 +1,31 @@
 """BAL-02 energy-balance launch model.
 
 From sear release (string on the nut at the latched position) to bolt departure, as an
-energy balance on the quasi-static draw_force path. No time integration: BAL-03 does that.
+energy balance on the quasi-static draw_force path.
 
 Notation: s = draw (mm, 0 at brace, positive rearward), U(s) = limb energy (draw_force U_J),
 m(s) = bow mass referred to the nock (BAL-01 ``virtual_mass``, both sides), m_b = bolt.
 
 1. Energy for the shot: E = U(s_L) - U(brace), s_L the latched string position.
-2. Rigid-string path (both string and cable inextensible): energy conservation gives the
-   nock speed at every draw, v(s)^2 = 2 [U(s_L) - U(s)] / (m_b + m(s)).
-   On this path the bow hands all its kinetic energy back to the nock, because m(s) goes to
-   the string's share only at brace (cam ratio -> 0, masses.md section 3). That is the
-   upper bound: efficiency = m_b / (m_b + m_0), m_0 = m at brace.
-3. String compliance. The force the string must put on the nock to drive the bolt along that
-   path is H_dyn = m_b * a(s), a = -1/2 d(v^2)/ds. The string and cable tensions that carry it
-   are H_dyn times the static ratios Tp/H and Ts/H of draw_force, and they store
-   E_s = 1/2 C(s) H_dyn^2, with C(s) = [2 (Tp/H)^2 Lp + 2 (Ts/H)^2 Ls] / EA (force method: limbs held,
-   cam free, both halves). Near brace Tp/H grows without bound (H -> 0, Tp -> preload), so the string
-   cannot keep enforcing the rigid path: it would have to store more energy than the bow has to give.
-   Decoupling point s_d: the first point on the path, in the return phase (H_dyn > H static,
-   i.e. the bow is giving its kinetic energy back), where E_s >= kappa * KE_bow(s).
-   From s_d on, the bow keeps the kinetic energy it has above its brace share,
-   L = 1/2 [m(s_d) - m_0] v(s_d)^2, and the rest reaches the nock:
-   1/2 (m_b + m_0) v_f^2 = E - L.
-   Limits: EA -> infinity gives the rigid bound; m -> 0 (massless bow) gives L = 0 and
-   100 %; m_b -> 0 gives H_dyn -> 0, s_d -> brace, v_f -> sqrt(2 E / m_0), the dry-fire nock speed.
+2. Rigid-string path (string and cable inextensible): energy conservation gives the nock speed
+   at every draw, v(s)^2 = 2 [U(s_L) - U(s)] / (m_b + m(s)). On this path the bow hands all its
+   kinetic energy back to the nock, because m(s) falls to the string's share m_0 at brace (cam
+   ratio -> 0, masses.md section 3). That is the upper bound: efficiency = m_b / (m_b + m_0).
+3. What the bow keeps (the closure; ``elastic.bow_response``). Stopping the bow in the last 20 mm
+   asks the string for several times its static tension. An elastic string gives it only by
+   stretching, and the stretch is a mass on a spring (bow against bolt, through the string): it
+   lags the demand and is still loaded when the nock reaches brace. At that point the bow holds
+   L = kinetic energy of the bow + string stretch energy, and the string damping has taken D.
+   Balance: 1/2 (m_b + m_0) v_f^2 = E - L - D.
+   The closure is first order in the string compliance (the nock path is the rigid one). It is
+   compared with a direct solution of the same elastic system, ``elastic.reference_2dof``
+   (docs/ballistics/shot_energy.md section 3).
+   Limits: EA -> infinity gives the rigid bound; a massless bow gives L = D = 0 and 100 %;
+   on the rigid path m_b -> 0 gives v_f -> sqrt(2 E / m_0), the dry-fire nock speed.
 
-kappa (order one) and EA are assumed. Limb hysteresis, rail friction, air and limb modes beyond
-the static shape are not in this model. Frame B; mm, N, J; masses in g, speeds in m/s.
+EA and the string damping ratio zeta are assumed. Limb hysteresis, rail friction, air and limb
+modes beyond the static shape are not in this model: BAL-03 (time domain) carries the limb modes.
+Frame B; mm, N, J; masses in g, speeds in m/s.
 """
 
 from __future__ import annotations
@@ -37,15 +35,17 @@ from typing import Any
 
 import numpy as np
 
+from px2_twin.sims.shot_energy.elastic import ElasticFields, bow_response
 from px2_twin.sims.shot_energy.masses import GRAIN_G
 
 # String axial stiffness EA (N), Dyneema-class cord, assumed. 5 g/m at 0.975 g/cm^3 = 5.13 mm^2 of
 # fibre; SK75 fibre modulus about 110 GPa; cord construction keeps 30-100 % of it.
 EA_NOMINAL_N = 300e3
 EA_BAND_N = (150e3, 600e3)
-# Decoupling criterion: string stretch energy against bow kinetic energy, order one, assumed.
-KAPPA_NOMINAL = 1.0
-KAPPA_BAND = (0.5, 2.0)
+# String damping ratio (of critical, for the bow on its string at brace), assumed. A Dyneema cord under
+# cyclic load loses a few per cent per cycle; 0 (none) and 0.2 are the band shown.
+ZETA_NOMINAL = 0.05
+ZETA_BAND = (0.0, 0.2)
 
 # Latched string x (B, mm): latch_contact via CORE-04 (docs/core/cycle_contract.md section 7),
 # frozen preset, simulated. The string rests on the nut there; the shot starts from it.
@@ -71,6 +71,8 @@ class ShotPath:
         self.Ts = np.array([p["Ts_N"] for p in pts], float)
         self.U_brace = float(draw_out["brace"]["U_J"])
         self.x_brace = float(draw_out["brace"]["x_B"])
+        self.Tp_brace = float(draw_out["brace"]["Tp_N"])
+        self.Ts_brace = float(draw_out["brace"]["Ts_N"])
         self.Lp = float(draw_out["Lp_mm"])
         self.Ls = float(draw_out["Ls_mm"])
         if not np.allclose(vm["draw_mm"], self.s):
@@ -117,21 +119,23 @@ def launch(
     m_bolt_g: float,
     s_l: float,
     ea_n: float | None = EA_NOMINAL_N,
-    kappa: float = KAPPA_NOMINAL,
+    zeta: float = ZETA_NOMINAL,
     e_shot_j: float | None = None,
+    fields: ElasticFields | None = None,
+    dt_us: float = 2.0,
 ) -> dict[str, Any]:
     """Bolt speed and energy partition for one bolt mass.
 
     s_l: draw at release (mm). e_shot_j: energy for the shot; None = U(s_l) - U(brace).
     If e_shot_j is given, the start is moved along the curve to the draw where U - U_brace equals it
     (a lower energy at the latch is read as a shorter effective draw, dU/ds about 0.51 J/mm there).
-    ea_n None = rigid string (upper bound).
+    ea_n None = rigid string (upper bound). fields: ElasticFields(path) if the caller already has it.
     """
     if m_bolt_g < 0:
         raise ValueError("bolt mass must be >= 0")
     if e_shot_j is not None:
         s_l = path.s_at_energy(e_shot_j)
-    s, U, terms, idx = _path_to(path, s_l)
+    s, U, terms, _idx = _path_to(path, s_l)
     E = float(U[-1] - path.U_brace)
     m = sum(terms.values())
     mb = m_bolt_g * 1e-3
@@ -139,47 +143,24 @@ def launch(
     W = U[-1] - U  # J released at each draw
     v2 = np.where(M > 0, 2.0 * W / np.where(M > 0, M, 1.0), np.inf)
     m0 = float(m[0])  # bow mass at the first solved point (2.1 mm behind brace): string share
-    # nock acceleration (forward +) and the force the string puts on the bolt
-    a = -0.5 * np.gradient(v2, s * 1e-3) if mb > 0 else np.zeros_like(s)
-    h_dyn = mb * a
-    H = np.r_[path.H[idx[:-1]], np.interp(s_l, path.s, path.H)]
-    Tp = np.r_[path.Tp[idx[:-1]], np.interp(s_l, path.s, path.Tp)]
-    Ts = np.r_[path.Ts[idx[:-1]], np.interp(s_l, path.s, path.Ts)]
-    ke_bow = 0.5 * (m * 1e-3) * v2
-    i_d = 0
-    frac = 0.0  # decoupling point between i_d and i_d + 1 (linear in the ratio E_s / KE_bow)
-    e_s = np.zeros_like(s)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        tp_dyn = np.where(H > 0, h_dyn * Tp / H, np.nan)
-    if ea_n is not None and mb > 0:
-        with np.errstate(divide="ignore", invalid="ignore"):
-            c = (2 * (Tp / H) ** 2 * path.Lp + 2 * (Ts / H) ** 2 * path.Ls) / ea_n  # mm/N
-            e_s = 0.5 * c * h_dyn**2 * 1e-3  # J
-            ret = (h_dyn > H) & (ke_bow > 0)
-            ratio = np.where(ke_bow > 0, e_s / ke_bow, np.inf)
-            hit = np.where(ret & (ratio >= kappa))[0]
-        hit = hit[hit < len(s) - 1]
-        if len(hit):
-            i_d = int(hit.max())
-            r0, r1 = float(ratio[i_d]), float(ratio[i_d + 1])
-            if ret[i_d + 1] and np.isfinite(r0) and r0 > r1:
-                frac = (r0 - kappa) / (r0 - r1)
-    def at_d(arr: np.ndarray) -> float:
-        if frac == 0.0:
-            return float(arr[i_d])
-        return float(arr[i_d] + frac * (arr[i_d + 1] - arr[i_d]))
-    v2d = at_d(v2) if np.isfinite(v2[i_d]) else 0.0
-    lost_terms = {n: 0.5 * (at_d(v) - float(v[0])) * 1e-3 * v2d for n, v in terms.items()}
-    lost = sum(lost_terms.values())
     if mb + m0 * 1e-3 <= 0:
         raise ValueError("no mass at the nock")
-    vf = math.sqrt(max(2.0 * (E - lost) / (mb + m0 * 1e-3), 0.0))
+    resp: dict[str, float] = {}
+    ke_bow = e_str = damp = 0.0
+    shares: dict[str, float] = {n: 0.0 for n in terms}
+    if ea_n is not None and mb > 0:
+        f = fields if fields is not None else ElasticFields(path)
+        resp = bow_response(f, m_bolt_g, s_l, ea_n, zeta, dt_us)
+        ke_bow, e_str, damp = resp["KE_bow_J"], resp["E_stretch_J"], resp["D_damp_J"]
+        shares.update({n: float(v[0]) for n, v in f.share.items()})
+    kept = ke_bow + e_str + damp
+    if kept > E:  # the first-order closure has run out of energy: nothing is left for the nock
+        ke_bow, e_str, damp = (x * E / kept for x in (ke_bow, e_str, damp))
+        kept = E
+    vf = math.sqrt(max(2.0 * (E - kept) / (mb + m0 * 1e-3), 0.0))
     ke_bolt = 0.5 * mb * vf**2
     ke_str_exit = 0.5 * m0 * 1e-3 * vf**2
-    # rigid-path launch time from s_l to s_d (integrand 1/v, sqrt singularity at the start removed by u = sqrt(s_l - s))
-    s_d = at_d(s)
-    t_ms = _time_ms(s, v2, s_d)
-    on_path = s >= s_d - 1e-12
+    nan = float("nan")
     return {
         "bolt_g": m_bolt_g,
         "bolt_gr": m_bolt_g / GRAIN_G,
@@ -188,24 +169,22 @@ def launch(
         "v_mps": vf,
         "v_fps": vf / GW_PER_FPS,
         "KE_bolt_J": ke_bolt,
-        "efficiency": ke_bolt / E if E > 0 else float("nan"),
-        "s_decouple_mm": s_d,
-        "v_decouple_mps": math.sqrt(v2d),
+        "efficiency": ke_bolt / E if E > 0 else nan,
         "KE_string_exit_J": ke_str_exit,
-        "KE_bow_retained_J": lost,
-        "KE_bow_retained_by_term_J": lost_terms,
-        "balance_residual_J": E - ke_bolt - ke_str_exit - lost,
+        "KE_bow_retained_J": ke_bow,
+        "KE_bow_retained_by_term_J": {n: ke_bow * sh for n, sh in shares.items()},
+        "E_string_stretch_J": e_str,
+        "E_string_damping_J": damp,
+        "E_left_in_bow_J": ke_bow + e_str + ke_str_exit,
+        "balance_residual_J": E - ke_bolt - ke_str_exit - ke_bow - e_str - damp,
         "m0_g": m0,
-        "m_bow_at_decouple_g": at_d(m),
-        "H_dyn_at_decouple_N": at_d(h_dyn),
-        "Tp_dyn_at_decouple_N": at_d(tp_dyn),
-        "string_energy_at_decouple_J": at_d(e_s),
-        "peak_H_dyn_N": float(np.max(h_dyn[on_path])) if mb > 0 else 0.0,
-        "peak_Tp_dyn_on_path_N": max(float(np.nanmax(tp_dyn[on_path])), at_d(tp_dyn)) if mb > 0 else 0.0,
-        "peak_Tp_dyn_at_mm": float(s[on_path][np.nanargmax(tp_dyn[on_path])]) if mb > 0 else float("nan"),
-        "time_to_decouple_ms": t_ms,
+        "T_peak_N": resp.get("T_peak_N"),
+        "T_peak_at_mm": resp.get("T_peak_at_mm"),
+        "T_rigid_peak_N": resp.get("T_rigid_peak_N"),
+        "T_exit_N": resp.get("T_exit_N"),
+        "time_to_brace_ms": _time_ms(s, v2, float(s[0])) if mb > 0 else nan,
         "ea_N": ea_n,
-        "kappa": kappa,
+        "zeta": zeta,
     }
 
 
@@ -226,13 +205,14 @@ def _time_ms(s: np.ndarray, v2: np.ndarray, s_d: float) -> float:
 
 def sweep(
     path: ShotPath, bolts_g: list[float], s_l: float, ea_n: float | None = EA_NOMINAL_N,
-    kappa: float = KAPPA_NOMINAL, e_shot_j: float | None = None,
+    zeta: float = ZETA_NOMINAL, e_shot_j: float | None = None,
 ) -> list[dict[str, Any]]:
-    return [launch(path, b, s_l, ea_n, kappa, e_shot_j) for b in bolts_g]
+    f = ElasticFields(path)
+    return [launch(path, b, s_l, ea_n, zeta, e_shot_j, fields=f) for b in bolts_g]
 
 
 def dry_fire_speed(path: ShotPath, s_l: float, e_shot_j: float | None = None) -> float:
-    """Nock speed at brace with no bolt: sqrt(2 E / m_0) (m/s)."""
+    """Nock speed at brace with no bolt on the rigid path: sqrt(2 E / m_0) (m/s)."""
     if e_shot_j is not None:
         s_l = path.s_at_energy(e_shot_j)
     e = path.energy_above_brace(s_l)
