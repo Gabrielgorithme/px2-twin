@@ -81,3 +81,9 @@ Command for the snapshot lines: `python -c "import json;d=json.load(open('data/c
 - **CORE**: one new snapshot, `data/cad_snapshots/2026-12-01_CAD-03_edits.json`, and no new export folder. `docs/cad/CAD-03_midarm_reads/` is under docs, not data. Twin values: MidPlate gap 11.0 behind x −189.5 (7.0 ahead), TriggerSpringSupport T z 13.05, midarm centred (2 × 2.5 thin zone on y 0), mass 1897.745 g.
 - **TRIG**: the support moved +0.2306 z. Trigger boss gap 0.607, sear to support 3.597. The midarm eye has no contact with the closer bushings (earlier zero-clearance statement withdrawn); its neighbour is the 4.3x0 slider at 0.7 per side. IF-2 at the rear stop changed layer with the centring (PlateMidarmV2-2 × TriggerLeft 271.7 mm³, _M × TriggerRight 262.4, _M × TriggerLeft 0): request TRIG-1796147824.
 - **STOW-01**: PinPathsLocal / RearPin_TravelLimit is listed for Gabriel, with no edit.
+
+## Rework 2 (2026-12-01 21:27, SUP: "tests fail on main after merge: test suite timed out")
+- Cause: load on the PC, not this branch. The diff against origin/main adds no test file (`git diff --name-only origin/main...HEAD | grep -i test` is empty), and the branch merges cleanly into origin/main (`git merge-tree`).
+- Full suite on the branch with origin/main merged (8766868 + report fix): exit 0, no F or E marks, **1764 s** wall time with two other Python processes at 10 and 5 CPU-minutes running alongside (`python -m pytest -q -p no:cacheprovider --durations=15`, log in `CAD.scratch/cad03r3/full_suite.txt`). The merge step's limit is 1800 s, so under this load it times out whatever is merged. Slowest: test_calibration setup 100 s, latch_contact trig11/trig01 87/85 s, golden 68 s. None of them is CAD-03's.
+- Correction from audit CAD-03.2 (out of scope): the Alternatives line for the 4.0° design now gives 0.52 (over 2.27 + 0.2) instead of the withdrawn 0.59/0.30.
+- Nothing else changed. No CAD file was opened or saved.
