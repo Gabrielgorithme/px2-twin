@@ -813,6 +813,7 @@ def grip_case(
     vm = virtual_mass(out2, mm2, design.limbs_strings.secondary_post_B, cad2.limb.free_length_mm, cad2.hook_pin_y_B)
     return {
         "case": GRIP_CASE_LABEL,
+        "provenance": "simulated (draw_force rerun on a snapshot modified for this case) on assumed masses",
         "values": [_at(vm, x) for x in draws[:-1]] + [vm.bow_total_g[-1]],
         "free_length_mm": cad2.limb.free_length_mm,
         "rigid_length_mm": rigid,

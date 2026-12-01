@@ -6,6 +6,7 @@
  "generator": "python -m px2_twin.sims.shot_energy.masses <preset> <csv> <json>",
  "cad_grip_case": {
   "case": "limb free up to the CAD clamp grip (draw_force rerun)",
+  "provenance": "simulated (draw_force rerun on a snapshot modified for this case) on assumed masses",
   "values": [
    14.425261319839821,
    74.19207053925189,

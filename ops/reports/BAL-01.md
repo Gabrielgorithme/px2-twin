@@ -1,64 +1,92 @@
 # BAL-01 Moving-mass model
-Branch `task/BAL-01`, 3 commits on top of origin/main (fast-forwarded 2026-12-01), 2026-12-01.
+Branch `task/BAL-01`, 3 commits of the first submission, 1 merge of origin/main, 3 of rework, 2026-12-01. Second submission, answering audit `ops/audits/BAL-01.1.md`.
 
 ## Result
 
-A mass model of everything that moves in the shot. Each item carries value, unit, provenance and source. It is wired to the CAD-01 export (`data/cad_exports/2026-11-30_v1`), which has now landed, so the CAD numbers replace the handoff ones through a data change only. All masses are `assumed`, including the CAD ones: the export itself labels its masses CAD volume × database density. Virtual masses are `simulated`: draw_force kinematics applied to those masses.
+A mass model of everything that moves in the shot. Each item carries value, unit, provenance and source. It is wired to the CAD-01 export (`data/cad_exports/2026-11-30_v1`), so CAD numbers replace handoff ones through a data change only. All masses are `assumed`, the CAD ones included (CAD volume × database density, as the export labels them). Virtual masses are `simulated`: draw_force kinematics applied to those masses. Nothing is `measured`.
 
 | per side, CAD-01 | value | handoff-only estimate |
 |---|---|---|
 | tip assembly (cam + clamps + pin + fasteners) | 63.061 g | 63 g (fix list #21) |
 | cam (6061 in the CAD) | 19.168 g, I_axle 7 710 g·mm², CoM (−2.39, 0.43) mm from the axle | 25 g, 9 216 g·mm², (−3.7, −4.5) |
 | tip rest (24.15 g Al + 19.75 g steel) | 43.893 g, CoM (40.00, 2.58) in the tip frame, k 7.86 mm | 38 g, (30, 4), 15 mm |
-| limbs, 2 per side, 20 × 5 mm | free 66.17 g, in the clamp 18.18 g | same |
+| limbs, 2 per side, 20 × 5 mm | free 66.17 g (182 mm), tip straight 18.18 g (50 mm) | same |
 | strings | 5 g/m (CAD solid: 6.89 g/m) | same |
 | bolt | 9.979 g (154 gr); sweep to 400 gr | same |
 
-Bow mass referred to the nock (both sides, `simulated`): 14.41 g at 50 mm, 74.13 g at 100 mm, **160.57 g at full draw**, i.e. 16.1 × the 154 gr bolt. 90 % of it is the tip: tip rest 48 %, cam 26 %, clamped limb 16 %. Handoff-only estimate: 164.00 g (−2.1 % with the CAD). Sensitivity band with the CAD in: about ±5 %, down from ±10 %.
+Bow mass referred to the nock (both sides, `simulated`): 14.41 g at 50 mm, 74.13 g at 100 mm, **160.57 g at full draw**, 16.1 × the 154 gr bolt. 90 % of it is the tip: tip rest 48 %, cam 26 %, the 50 mm limb tip straight 16 %. Sensitivity band with the CAD in: about ±5 %, set by the tip assembly mass (±4.8 % for ±10 %), then the 7075 case (+2.1 %), the limb density (−1.3 / +1.9 %) and the limb section (−0.3 / +1.1 %).
 
-Files: `px2_twin/sims/shot_energy/masses.py`, `moving_masses_v1.json` (inputs), `test_masses.py` (12 tests); `docs/ballistics/masses.md`, `moving_masses_resolved_frozen_2026_11_29.json` (resolved data file of masses and inertias), `virtual_mass_frozen_2026_11_29.csv`.
+**No nominal number changed in the rework.** The committed CSV is identical apart from one column name.
 
-Noticed and fixed within the task:
-- The earlier code placed CAD CoMs in the tip frame using the draw_force full-draw tip angle (−13.12°). The CAD Load pose is the pre-derating design, with the axle 18 mm away from the preset's full draw. The tip angle now comes from the CAD: LimbClamp-1 gives −25.00°, and the Load limb mesh confirms it (see the test).
-- The earlier code labelled CAD masses `simulated`. They are `assumed`, per the export's own provenance block.
-- Its CAD reader expected a format other than the one CAD-01 published (`groups.json`, suppressed parts with `mass_g: null`, `__assembly__` at the top level). It now handles both formats.
+### Answer to audit #1
 
-Noticed, not fixed (another lane's area): the CAD string bodies are 461 mm (primary) and 579 mm (both cables) long; draw_force carries 373 and 330 mm. This is probably loops and post wraps. Its mass effect is ≤ 0.7 %. See masses.md §7.
+| # | Finding | What was done | Evidence |
+|---|---|---|---|
+| 1 | The "limb in the tip clamp" 50 mm contradicts the CAD (the clamp grips 30 to 50 mm); the 40 / 60 mm case varied the limb length, not the grip | Accepted in full. Item renamed `limb_tip_rigid_length` and sourced as the straight limb past draw_force's free-length end, carried rigid by draw_force's convention. With a CAD export it is read from the limb meshes (50.00 mm), and the clamp extent is read from the six clamp-part meshes into a new item `cad_tip_clamp_grip` (start 30.00, end 50.00, grip 20.00 mm). The 40 / 60 row is withdrawn. New case, draw_force rerun with the limb free to the grip (212 mm free, 20 mm rigid, axle offset (10, 7.76)): **160.40 g at full draw, −0.1 %**; 74.19 g at 100 mm. Same as the auditor's 160.40 / 74.19. §4 conclusion corrected. | `masses.md` §2 (note "The 50 mm is not the clamp"), §4. `python -m pytest -q px2_twin/sims/shot_energy -k "tip_clamp_grip or grip_case"` |
+| 2 | An override without provenance came out `measured`; an override of a derived item was dropped silently | Accepted in full. An override without a valid provenance or without a source raises `ValueError`. An unknown item name raises. Overrides of derived items take effect: `cam_I_axle` (k reset to √(I/m)), `tip_rest_mass` (tip total reset to cam + rest), `limb_area`, `limb_free_mass_per_side`, `limb_tip_rigid_mass_per_side`. A pair overridden with values that disagree raises; so does a cam inertia below m·|c|². `bolt_mass_candidates_g` (a unit conversion) cannot be overridden. | The auditor's command now gives `9999.0 measured` for `cam_I_axle`, and `{'cam_mass': {'value': 22.0}}` raises "must state its provenance". `python -m pytest -q px2_twin/sims/shot_energy -k override` (2 new tests: 9 refusals checked, 17 value and label assertions) |
+
+Also taken from the audit's remarks:
+- Limb section band (out of scope 3) is now run: 94.6 / 100 mm² → −0.3 / +1.1 %.
+- draw_force step halving (the first report said it was not done): done, see Acceptance.
+- §5 launch time: 7.9 ms (mine) against 8.2 ms (auditor) noted with its cause.
+- Out of scope 2 (inputs not in the `CalibrationData` layer): request `CORE-1796088856` filed.
+- Out of scope 1 (draw_force's 50 mm rigid tip): already filed to STR by AUD-M; nothing more from BAL. The mass model follows whatever free length the snapshot carries.
+
+Noticed and fixed in the rework, not asked for:
+- **The result depended on the draw step through the derivative window.** The window was ±4 samples. `limb_xy` is rounded to 0.01 mm by draw_force, so at a 0.125 mm step the window (±0.5 mm) let the rounding into the free-limb term: 13.22 g against 12.79 g at full draw (+0.27 % on the total); ±2 samples at 0.25 mm gave 13.68 g. The window is now ±2 mm of draw whatever the step. The nominal (0.5 mm step, ±4 samples) is the same computation as before.
+- The sensitivity label "tip rest CoM 3 mm toward the clamp middle" was wrong for the same reason as finding 1: the CoM is already at the middle of the real clamp (40.0 mm). The case moves it toward the limb root; relabelled. Numbers unchanged.
+
+Files: `px2_twin/sims/shot_energy/masses.py`, `moving_masses_v1.json` (inputs), `test_masses.py` (17 tests); `docs/ballistics/masses.md`, `moving_masses_resolved_frozen_2026_11_29.json` (resolved data file of masses and inertias, now with the grip case), `virtual_mass_frozen_2026_11_29.csv`.
 
 ## Acceptance
 
+All commands from the repository root with the task interpreter.
+
 | Line | Verdict | Evidence |
 |---|---|---|
-| limb effective mass, cam inertia, axle assemblies, strings, bolt: each with source and provenance | PASS | masses.md §2 (inputs) and §3 (limb effective mass 12.79 g free + 25.87 g clamped at full draw). Every item in `moving_masses_resolved_frozen_2026_11_29.json` has value/unit/provenance/source. `python -m pytest -q px2_twin/sims/shot_energy` → `test_every_input_has_provenance_and_source`, `test_required_groups_present`, `test_cad01_export_values` |
-| values from the handoff are 'assumed' until CAD-01's export replaces them | PASS | `test_handoff_values_are_assumed_without_cad_export` (all `assumed` with `cad_export=None`). With CAD-01, `test_cad01_export_values` checks that its values replace the handoff ones (63.0608 / 19.1679 / 43.8929 g) and stay `assumed` |
-| conservation / convergence (lane rule) | PASS | Derivative stencil halved twice: 160.60 / 160.57 / 160.69 g at full draw, ≤ 0.07 %. Rayleigh cantilever limit 33/140 within 0.2 %. String-span limits exact. `test_virtual_mass_frozen_build`, `test_rayleigh_cantilever_limit`, `test_span_limits` |
+| limb effective mass, cam inertia, axle assemblies, strings, bolt: each with source and provenance | PASS | `masses.md` §2 (inputs) and §3 (limb effective mass at full draw: 12.79 g free + 25.87 g tip straight). Every item in `moving_masses_resolved_frozen_2026_11_29.json` has value / unit / provenance / source. `python -m pytest -q px2_twin/sims/shot_energy` → 17 passed: `test_every_input_has_provenance_and_source`, `test_required_groups_present`, `test_cad01_export_values` |
+| values from the handoff are 'assumed' until CAD-01's export replaces them | PASS | `test_handoff_values_are_assumed_without_cad_export`; with CAD-01, `test_cad01_export_values` (63.0608 / 19.1679 / 43.8929 g, still `assumed`). An override cannot change a label without saying so: `test_override_must_state_provenance_and_source` |
+| conservation / convergence (lane rule) | PASS | draw_force draw step halved twice and elastica steps doubled twice (0.5 / 60, 0.25 / 120, 0.125 / 240): bow total at full draw **160.572 / 160.590 / 160.604 g** (+0.02 %), at 100 mm 74.126 / 74.119 / 74.125 g, at 50 mm 14.411 / 14.412 / 14.415 g. Command: `python -m px2_twin.sims.shot_energy.masses frozen_2026_11_29 <csv> <json> --draw-convergence`. Derivative window ±1 / ±2 / ±4 mm at the nominal step: 160.60 / 160.57 / 160.69 g (≤ 0.07 %). Rayleigh cantilever 33/140 within 0.2 %; string-span limits exact. The full-draw value moves the same way at both halvings (+0.018, +0.014 g); the rounding of `limb_xy` gives a scatter of the same size (free-limb term 12.79–12.91 g over all windows ≥ ±2 mm and all steps), so I do not read a trend into it. |
 
-Whole suite: `python -m pytest -q` → 58 passed, exit 0 (2026-12-01, WINDER; about 25 min because the PC was saturated by other lanes' 10-worker jobs, event logged).
+Whole suite: `python -m pytest -q` → exit 0, 147 tests collected, no failure (2026-12-01, WINDER, one pytest at a time). The quiet output prints no pass count here; 147 is from `--collect-only`. That run was on commit `c631c11`; the only change after it is one provenance label added to the grip-case entry of the resolved JSON, after which the package tests were rerun: `python -m pytest -q px2_twin/sims/shot_energy` → 17 collected, exit 0.
 
 ## Assumptions
 
 All `assumed`:
-- CAD-01 masses, CoMs and inertias: CAD volume × SolidWorks database density, with materials as the CAD assigns them (cam and clamps 6061-T6, hardware alloy steel 7.7). A 7075 case is in the sensitivity table: +2.1 %.
-- Limb density 1.90 g/cm³ (band 1.80–2.05). Limb section 119.6 mm² × 20/25; CAD volume / 290 mm confirms the 25 mm section to 0.03 %.
-- Limb length riding rigidly with the tip: 50 mm. The CAD mesh straight segment is 50.00 mm; the band is 40–60.
+- CAD-01 masses, CoMs and inertias: CAD volume × SolidWorks database density, materials as the CAD assigns them (cam and clamps 6061-T6, hardware alloy steel 7.7). 7075 case: +2.1 %.
+- Limb density 1.90 g/cm³ (band 1.80–2.05). Limb section 95.7 mm² = 119.6 × 20/25 (band 94.6–100, how the strip is ripped, G-03 open).
+- Limb free length 182 mm and 50 mm rigid past it: draw_force's convention, taken as is. The CAD clamps only 30 to 50 mm; the case with 212 mm free changes m_eq by −0.1 %.
 - String linear density 5 g/m (band 4.0–6.9).
 - Bolt 154 gr (fix list #20); sweep grid 154–400 gr chosen by BAL.
-- No cam bearing or bushing, thread-locker or real screw lengths (none of these are in the CAD).
+- No cam bearing or bushing, thread-locker or real screw lengths (none in the CAD).
 
 ## Alternatives considered
 
-Provenance of the CAD values: `simulated` (the earlier session's choice) or `assumed`. I chose `assumed`, because the export states it and no material assignment is confirmed. Tip angle for the CAD CoM: draw_force full draw (−13.12°) or the CAD pose (−25.00°). I chose the CAD pose, verified on the mesh. The other choice rotates the tip-rest CoM by 12°.
+| Question | Options | Pick, reason |
+|---|---|---|
+| Nominal treatment of the limb tip | (a) follow draw_force: 182 free + 50 rigid; (b) follow the CAD grip: 212 free + 20 rigid, which needs a snapshot other than the one draw_force and every other sim use | (a). m_eq differs by 0.1 % (160.57 / 160.40 g), and the mass model must sit on the same kinematics as the draw curve it is used with. (b) is run as a case and becomes the nominal by itself if STR changes the snapshot's free length. |
+| Override of a derived item | take effect, or raise | Take effect, with the paired input kept consistent. A measured cam inertia is the obvious bench measurement and must be enterable. |
+| Override without a label | default to `assumed`, or raise | Raise. A default label is how the first version ended up saying `measured`. |
+| Derivative window | fixed sample count, or fixed mm of draw | Fixed mm (±2). A sample count makes the result depend on the draw step through the 0.01 mm rounding. |
 
 ## What I did not do or check
 
 - Nothing weighed; no measured value exists.
-- The draw_force step was not halved; only the derivative stencil over its output was. The virtual mass inherits draw_force's 0.5 mm draw sampling.
-- Out-of-plane (z) motion and limb modes are not modelled; plan view, quasi-static shapes.
-- The right-hand side is taken as the mirror image of the left (masses agree to 0.0001 g). Its own pose was not checked.
-- Test change: `test_cad_export_replaces_handoff_values` (written by the earlier session, never committed) asserted `simulated` for CAD values. It now asserts `assumed` plus a CAD-01 source, which is stricter and true. No threshold was moved.
+- Out-of-plane (z) motion and limb modes are not modelled: plan view, quasi-static limb shapes. The cable track is 4.2 mm below the string track, so the cam sees a small tilting moment nobody models yet.
+- The right-hand side is taken as the mirror of the left (masses agree to 0.0001 g); its own pose was not checked.
+- The limb between the free-length end and the clamp (30 mm) is rigid in the nominal model. Its bending during the shot is BAL-03's, with the rest of the limb dynamics.
+- The grip case changes the snapshot for draw_force inside a function; the draw-curve numbers it prints (514.8 N, 0.996 % strain) are a by-product, not audited STR results.
+- The §5 one-degree-of-freedom launch (95 % efficiency, not credible) still has no generator in the repository. It is labelled preliminary and BAL-02 replaces it.
+- The link to `CalibrationData` is not made (request to CORE).
+- Renaming: `limb_in_clamp_length` → `limb_tip_rigid_length`, `limb_clamped_mass_per_side` → `limb_tip_rigid_mass_per_side`, term and CSV column `limb_clamped` → `limb_tip_rigid`. No other code used the old names (searched the repository). One test line was edited for the rename only (`test_required_groups_present`); no threshold or tolerance was touched, and five tests were added.
+- Windows line endings: my first rework commit flipped `masses.py` to CRLF; the next commit restores LF. The net diff against the first submission is clean.
 
 ## For the next lane
 
-- BAL-02/03: `load_mass_model(design, cad)` (auto-picks the newest CAD export) and `virtual_mass(draw_out, mm, secondary_post_B, free_length, pin_y)` give m_eq(draw) per term. KE = ½ m_eq v². The rigid-string 1-DOF launch gives 95 % efficiency, which is not credible (masses.md §5). BAL-02 must carry string elasticity.
-- Mass levers: the steel in the tip is 19.7 g per side (6X25 pin 5.4 g, M4 screws, nuts and washers 12.4 g). Lightening the tip is the largest efficiency lever (fix list #21).
-- STR / CORE: the CAD vs draw_force string length gap (461/579 against 373/330 mm).
+- BAL-02/03: `load_mass_model(design, cad)` (auto-picks the newest CAD export) and `virtual_mass(draw_out, mm, secondary_post_B, free_length, pin_y)` give m_eq(draw) per term. KE = ½ m_eq v². Term names: `limb_free`, `limb_tip_rigid`, `tip_rest`, `cam`, `string_primary`, `string_secondary`. If you run draw_force at another draw step, leave `half` unset: the window follows the step.
+- The rigid-string 1-DOF launch gives 95 % efficiency, which is not credible (`masses.md` §5). BAL-02 must carry string elasticity.
+- What-ifs and measurements: `overrides={item: {"value", "provenance", "source"}}`; all three keys are required.
+- Mass lever: the steel in the tip is 19.7 g per side (6X25 pin 5.4 g; M4 screws, nuts and washers 12.4 g). The tip rest is 48 % of the bow's virtual mass.
+- STR: if the snapshot's limb free length changes (STR-10), the rigid tip length follows from the CAD meshes with no change here; the pinned 160.57 g in `test_virtual_mass_with_cad01` will then move by about −0.1 % and stay inside its 0.5 g tolerance.
+- BAL-03 owes STR the peak reversed limb surface strain per shot (request `BAL-1796077288`, for limb fatigue STR-05).
+- CORE: request `CORE-1796088856` (masses into `CalibrationData`).
