@@ -1,6 +1,6 @@
 {
  "task": "CORE-05",
- "state": "rework",
+ "state": "doing",
  "audits": 4,
  "attempts": 0,
  "history": [
@@ -129,12 +129,19 @@
    "to": "rework",
    "by": "SUP",
    "note": "tests fail on main after merge:\n/2026-12-01_asbuilt.json', 'dat...asbuilt.json', 'data/cad_snapshots/trigger_v3_*.json'], 'shot_energy': ['data/cad_exports/*{mass_properties.json}/**']} = V.CAD_INPUTS\n\ntests\\test_validation.py:557: AssertionError\n============================== warnings summary ====="
+  },
+  {
+   "t": "2026-12-01T20:51:13+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
   }
  ],
  "branch": "task/CORE-05",
- "by": "SUP",
- "time": "2026-12-01T20:47:14+01:00",
- "note": "tests fail on main after merge:\n/2026-12-01_asbuilt.json', 'dat...asbuilt.json', 'data/cad_snapshots/trigger_v3_*.json'], 'shot_energy': ['data/cad_exports/*{mass_properties.json}/**']} = V.CAD_INPUTS\n\ntests\\test_validation.py:557: AssertionError\n============================== warnings summary ===============================\n..\\..\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\gabri\\.venvs\\px2-twin\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\npx2_twin/sims/draw_force/test_sections_ripped.py::test_ripped_I_and_A_against_integration[20.0-5.0]\npx2_twin/sims/draw_force/test_sections_ripped.py::test_ripped_I_and_A_against_integration[22.5-5.0]\npx2_twin/sims/draw_force/test_sections_ripped.py::test_ripped_I_and_A_against_integration[20.0-6.0]\n  C:\\PX2work\\merge\\px2_twin\\sims\\draw_force\\test_sections_ripped.py:30: IntegrationWarning: The occurrence of roundoff error is detected, which prevents \n    the requested tolerance from being achieved.  The error may be \n    underestimated.\n    q = quad(lambda z: z * _width_at(z, w, t), -r, r, epsabs=1e-12, epsrel=1e-12, limit=200)[0]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/test_validation.py::test_cad_inputs_cover_the_cad_files_sims_name\n",
+ "by": "CORE",
+ "time": "2026-12-01T20:51:13+01:00",
+ "note": "",
  "commit": "33f5a760559fc29fdfe8e0756e51c277cbaafba9",
  "auditor": "AUD-M"
 }
