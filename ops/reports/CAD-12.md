@@ -38,7 +38,7 @@ All numbers are geometry read from the CAD (nominal), in frame B, Load configura
 | 8 | SUP 08:10 (CAD-1796107146): sections at \|y\| 3.8, 4.0, 4.5, 5.0; TriggerSpringSupport faces, seat, pose, mate; slot floor | **PASS** | As line 7. The floor is the Cut-Extrude1 R 1.5, not Fillet5 (corrected in the file) |
 | 9 | SUP 11:10 (CAD-1796118163): name or model length; thread engagement per part | **PASS** | The model 23.0 is right as the CAD; the name is that of the parent M3x35. Nut 0.90, sear 2.75, TriggerRight 2.75 on r 1.35 (`pivot_pins`). No rename |
 
-Tests: `PY -m pytest -q -x -p no:cacheprovider` on this tree. Result: PYTEST_RESULT.
+Tests: `PY -m pytest -q -x -p no:cacheprovider` on this tree. Result: PYTEST_RESULT. (Session 1: 224 passed, then `tests/test_drift.py` failed with exit 3 because the new files are not yet in KNOWN_SNAPSHOTS/KNOWN_EXPORTS; CORE-1796123591.)
 
 No test, threshold, preset or check definition was touched. `git diff origin/main HEAD --name-status` shows only added files under `data/cad_exports/`, `data/cad_snapshots/2026-12-01_asbuilt_3.json`, `docs/cad/CAD-12*` and this report.
 
