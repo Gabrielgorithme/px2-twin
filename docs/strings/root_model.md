@@ -162,7 +162,8 @@ the task says. Today:
 - Root mesh 0.4 / 2.0 mm (default), halved to 0.2 / 1.0 and to 0.1 / 0.5. Brace, full draw and rear stop are
   identical to all printed digits (510.54 N, 19.976 J, 0.9715 %, contact s 19.989, rotation 4.410°, lift
   0.8623 mm, rear stop 599.58 N).
-- At 0.1 / 0.5 the full sweep does not complete: fsolve stops at its 1e-5 residual test on some mid-stroke
+- At 0.1 / 0.5 the full sweep does not complete (281 of 288 points with the contact damping, last run; the
+  table above was run before the damping): fsolve stops at its 1e-5 residual test on some mid-stroke
   points (residual 1.1–1.4e-5 N in the force balance). The root response has a convergence noise of about
   4e-9 rad at that mesh, against 5e-11 at 0.4. So W − ΔU is checked at 0.4 and 0.2 only: −1.34 mJ at both.
   The solver's 1e-5 was not changed. At 0.05 mm even full draw fails.
