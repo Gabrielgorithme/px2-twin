@@ -114,14 +114,14 @@ def _prep(pts: np.ndarray):
     return pts, np.r_[0.0, np.cumsum(lens)], -d / lens[:, None]
 
 
-def _seg_points(seg):
+def _seg_points(seg, step=STEP):
     if seg["type"] == "arc":
-        return _arc_pts(seg["c"], seg["r"], seg["a0"], seg["a1"])
-    return _line_pts(seg["p0"], seg["p1"])
+        return _arc_pts(seg["c"], seg["r"], seg["a0"], seg["a1"], step)
+    return _line_pts(seg["p0"], seg["p1"], step)
 
 
-def _chain_to_polyline(segs):
-    parts = [_seg_points(s) for s in segs]
+def _chain_to_polyline(segs, step=STEP):
+    parts = [_seg_points(s, step) for s in segs]
     pts = np.vstack([parts[0]] + [p[1:] for p in parts[1:]])
     return _prep(pts)
 
@@ -195,8 +195,8 @@ def today_cable_segments(cad: CadSnapshot) -> list[dict]:
     return [dict(type="arc", c=tuple(a.center), r=a.radius, a0=a.a0_deg, a1=a.a1_deg) for a in s]
 
 
-def polylines(prim_segs, cab_segs):
-    return _chain_to_polyline(prim_segs), _chain_to_polyline(cab_segs)
+def polylines(prim_segs, cab_segs, step=STEP):
+    return _chain_to_polyline(prim_segs, step), _chain_to_polyline(cab_segs, step)
 
 
 # ---------------------------------------------------------------------------------------------- solving
@@ -222,14 +222,16 @@ def _s_on_track(poly, q):
 
 def solve(spec: dict, base: DesignSpec, cad: CadSnapshot, width: float, mode: str, dLp: float, dLs: float,
           hand: bool = False) -> dict:
-    """One full solve of a cam/string/limb combination at E 35; forces at E 30/40 scale with E."""
+    """One full solve of a cam/string/limb combination at E 35; forces at E 30/40 scale with E. The cam polylines
+    take their step from the design's solver.cam_polyline_step_mm (0.025 = STEP in the preset)."""
+    step = base.solver.cam_polyline_step_mm
     if spec["kind"] == "today":
-        polys = _build_cam_polylines(cad.cam, step=STEP)
+        polys = _build_cam_polylines(cad.cam, step=step)
         prim_segs, cab_segs = None, today_cable_segments(cad)
     else:
         prim_segs = primary_segments(spec["s_p"])
         cab_segs = spec_cable(spec)
-        polys = polylines(prim_segs, cab_segs)
+        polys = polylines(prim_segs, cab_segs, step)
     d = _design(base, width, mode, dLp, dLs)
     try:
         out, pr = DRAW_SIM.solve_at_string_x(d, cad, [LATCHED_X], length_kink_y=LENGTH_KINK_Y,
@@ -476,7 +478,7 @@ def search(procs: int) -> list[dict]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=("search", "search2", "search3", "report"))
+    ap.add_argument("mode", choices=("search", "search2", "search3", "report", "convergence"))
     ap.add_argument("--procs", type=int, default=4)
     a = ap.parse_args()
     t = time.time()
@@ -498,6 +500,10 @@ def main():
             note="STR-14 third pass, constant cable lever h, primary scale s_p beyond pass 2.", rows=rows), indent=1),
             encoding="utf-8")
         print(f"{len(rows)} rows, {time.time() - t:.0f} s")
+    elif a.mode == "convergence":
+        from px2_twin.sims.string_opt import cam_report
+
+        cam_report.convergence(a.procs)
     else:
         from px2_twin.sims.string_opt import cam_report
 

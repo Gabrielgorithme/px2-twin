@@ -340,7 +340,7 @@ def run(procs: int):
                 rear_stop_N=(r["ov_peak_N"] or float("nan")) * e / 35, Ts_full_N=r["Ts_full_N"] * e / 35)
                 for e in cv.E_RANGE}
             r["stack"] = stack_label(r["width"])
-        r.pop("curve", None)
+        # the draw curve [draw mm, hook N, Tp, Ts, phi, strain %] at E 35 stays in the row
         cs = r.pop("cable_states", None)
         if r.get("case") in PROPOSED and r.get("width") == 30.0 and r.get("ok"):
             r["_states"] = cs
@@ -355,6 +355,7 @@ def run(procs: int):
     res["catch_plate_sweep"] = plate_sweep({r["case"]: r["brace_x"] for r in res["rows"]
                                             if r.get("ok") and r.get("width") == 30.0 and "brace_x" in r})
     (cv.OUT_DIR / "cam_proposal_metrics.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    figure(res)
     print(f"report: {len(rows)} rows, {time.time() - t:.0f} s")
     for r in res["rows"]:
         if r.get("ok"):
@@ -368,3 +369,92 @@ def run(procs: int):
     for k, g in res["geometry"].items():
         print("anchor", k, g["cable"]["lead"]["length"], g["cable"]["checks"])
     print(res["catch_plate_sweep"])
+
+
+# reference categorical palette, slots 1-4 in order (dataviz skill references/palette.md; documented to pass the
+# adjacent-pair CVD and normal-vision gates in light mode). Text stays in text inks; slots 2-4 sit under 3:1 on
+# white, so every line also carries a direct label and the doc has the tables.
+FIG_SERIES = (("D", 30.0, "D, cable R11, 30 mm, 0.77 %", "#257de0", 0),
+              ("A", 30.0, "A, cable R17, 30 mm, 0.77 %", "#f47230", 0),
+              ("today", 30.0, "today's cam, 30 mm, 0.77 % (slack at brace)", "#00b894", -9),
+              ("today_build_1pct", 20.0, "today's build, 20 mm, 1.0 % (reference)", "#f2a600", 9))
+
+
+def figure(res: dict, path: Path | None = None) -> Path:
+    """Hook force against draw (E 35, simulated) and the same curves divided by their peak and stroke."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    path = path or (cv.OUT_DIR / "cam_proposal_curves.png")
+    ink, ink2, grid = "#191919", "#666666", "#e6e6e6"
+    fig, axs = plt.subplots(1, 2, figsize=(12.5, 5.0), dpi=130)
+    for ax in axs:
+        ax.grid(True, color=grid, linewidth=0.8, linestyle="-")
+        ax.set_axisbelow(True)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        for sp in ("left", "bottom"):
+            ax.spines[sp].set_color(ink2)
+        ax.tick_params(colors=ink2, labelsize=9)
+    for case, width, label, col, dy in FIG_SERIES:
+        r = next(x for x in res["rows"] if x.get("case") == case and x.get("width") == width and x.get("ok"))
+        c = np.array(r["curve"], float)
+        x, f = c[:, 0], c[:, 1]
+        axs[0].plot(x, f, color=col, linewidth=2.0, solid_capstyle="round", label=label)
+        axs[0].plot(x[-1], f[-1], "o", ms=7, color=col, mec="white", mew=2.0)
+        axs[0].annotate(f"{case if case != 'today_build_1pct' else 'build'}  {f[-1]:.0f} N, {r['dU_J']:.1f} J",
+                        (x[-1], f[-1]), xytext=(6, dy), textcoords="offset points", va="center", fontsize=8.5,
+                        color=ink)
+        axs[1].plot(x / x[-1], f / f.max(), color=col, linewidth=2.0, solid_capstyle="round",
+                    label=f"{label}: fill {r['fill']:.3f}")
+    axs[0].set_xlabel("draw from brace, mm", color=ink2)
+    axs[0].set_ylabel("hook force at E 35, N (simulated)", color=ink2)
+    axs[0].set_title("Hook force over the draw", color=ink, fontsize=11, loc="left")
+    axs[0].set_xlim(0, 175)
+    axs[1].set_xlabel("draw / stroke", color=ink2)
+    axs[1].set_ylabel("hook force / peak", color=ink2)
+    axs[1].set_title("Same curves, normalised (fill = mean / peak)", color=ink, fontsize=11, loc="left")
+    axs[1].legend(loc="upper left", fontsize=8.5, frameon=False, labelcolor=ink)
+    fig.suptitle("STR-14 cam proposal: strings sized to 0.77 % at full draw (CAD Load kink); simulated, E 35 assumed",
+                 color=ink, fontsize=10, x=0.01, ha="left")
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+    return path
+
+
+def _conv_job(args):
+    """One variant at 30 mm, at its sized strings, with every solver step divided by k (audit standard D)."""
+    name, k = args
+    m = json.loads((cv.OUT_DIR / "cam_proposal_metrics.json").read_text(encoding="utf-8"))
+    r0 = next(r for r in m["rows"] if r.get("case") == name and r.get("width") == 30.0)
+    base = load_preset(cv.PRESET)
+    sv = base.solver
+    sv.draw_step_mm, sv.elastica_rk4_steps = sv.draw_step_mm / k, sv.elastica_rk4_steps * k
+    sv.cam_polyline_step_mm, sv.carriage_samples = sv.cam_polyline_step_mm / k, sv.carriage_samples * k
+    t = time.time()
+    r = cv.solve(r0["spec"], base, load_snapshot(), 30.0, "stadium", r0["dLp"], r0["dLs"], hand=True)
+    inner = r[f"hooks_{cv.HOOK_KINK_Y[1]:g}"]
+    return dict(case=name, k=k, draw_step_mm=sv.draw_step_mm, rk4=sv.elastica_rk4_steps,
+                polyline_step_mm=sv.cam_polyline_step_mm, carriage_samples=sv.carriage_samples,
+                peak_N=r["peak_N"], dU_J=r["dU_J"], strain_total_full=r["strain_total_full"], brace_Tp=r["brace_Tp"],
+                brace_Ts=r["brace_Ts"], brace_x=r["brace_x"], hand_N=r["hand_N"], hand_inner_N=inner["hand_peak_N"],
+                rear_stop_N=r["ov_peak_N"], strain_rear_stop=r["ov_strain_total"], W_minus_dU=r["W_minus_dU"],
+                runtime_s=time.time() - t)
+
+
+def convergence(procs: int):
+    """Writes docs/strings/cam_proposal_convergence.json: the proposed variants at 30 mm, steps / 1, 2, 4."""
+    jobs = [(n, k) for k in (1, 2, 4) for n in PROPOSED]
+    with ProcessPoolExecutor(max_workers=procs) as ex:
+        rows = list(ex.map(_conv_job, jobs))
+    (cv.OUT_DIR / "cam_proposal_convergence.json").write_text(json.dumps(dict(
+        note="STR-14 rework 1, audit standard D: every solver step divided by k = 1, 2, 4 (draw step, RK4 steps, "
+             "cam polyline step, carriage samples) at the sized strings of cam_proposal_metrics.json. simulated, "
+             "E 35 assumed.", rows=rows), indent=1), encoding="utf-8")
+    for r in rows:
+        print(r["case"], r["k"], " ".join(f"{k}={r[k]:.5f}" for k in ("peak_N", "dU_J", "brace_Tp", "brace_x",
+                                                                         "hand_N", "hand_inner_N", "rear_stop_N")))
+
