@@ -122,7 +122,7 @@
    },
    "box_B": "x -132.72..-106.99, |y| 3.5..5.5, z 0..1.931",
    "cause": "PlateMidarmV2 Sketch1: the top-edge line is tangent to the crank eye R3.5 and set VERTICAL in the sketch (1.660 deg off the pin-to-pin line, on the outer side); with D6 = 28.0 and the R17 fillet (D8) into the R81.72 arc it humps to z 2.200 at x -114.79 at stow",
-   "designed_fix_not_saved": "top-edge line at 4.000 deg to the pin-to-pin line on the material side (D6 replaced by an angle dimension, construction line through the eye centre removed, R81.72 held by a new radius dimension): sketch-only change, banana unchanged, volume 9166.421 -> 8878.002 mm3, stow apex z -0.59 (outline). Blocked: Fillet7 (R1.5, 2 edges + tangent propagation) loses its edges and its edge list is not reachable by the API; filed as a GUI request",
+   "designed_fix_not_saved": "top-edge line at 4.000 deg to the pin-to-pin line on the material side (D6 replaced by an angle dimension, construction line through the eye centre removed, R81.72 held by a new radius dimension): sketch-only change, banana unchanged, volume 9166.421 -> 8878.002 mm3, stow apex z -0.59 (outline). Built in memory in session 1, never saved. Blocker then: Fillet7 (R1.5, 2 edges, tangent propagation) and Chamfer2 (2x45, 1 edge = the z 0 edge of the top-edge line's face) lose their edges. Correction (session 3): both edge lists are readable and settable through the API (AccessSelections, then Edges); see docs/cad/CAD-03_midarm_reads/",
    "apex_vs_line_angle_B_at_stow": {
     "6.486 (today)": 2.2,
     "4.826 (parallel to pin line)": 1.439,
@@ -131,6 +131,30 @@
     "1.0": -0.495,
     "0.826 (4.0 deg to pin line, proposed)": -0.59,
     "0.0": -1.049
+   },
+   "status": "not fixed in CAD-03. Session 3 hung SolidWorks (pid 12584, 14:46) on a read-only face listing of PlateMidarmV2 before the first edit; the kill was denied to the lane. Per SUP 2026-12-01 14:15 (a) CAD-03 is submitted without the fix and the stow clash goes to CAD-15",
+   "pre_edit_state_checked": {
+    "PlateMidarmV2_volume_mm3": 9166.421,
+    "read": "2026-12-01 14:45, session 3, part open alone",
+    "file_mtime": {
+     "PlateMidarmV2.SLDPRT": "2026-11-29 22:46:56",
+     "PlateMidarmV2_M.SLDPRT": "2026-11-29 22:46:56"
+    },
+    "same_as_backup_zips": [
+     "PX2_backup_2026-12-01_CAD-03_SW.zip",
+     "PX2_backup_2026-12-01_CAD-03-midarm_SW.zip"
+    ]
+   },
+   "depth_at_stow_mm": {
+    "outline_apex": 2.2,
+    "interference_box_z": 1.931,
+    "faces": "midarm crank-end top-edge flat and R17 fillet face vs MidPlateV2 bottom face z 0, |y| 3.5..5.5"
+   },
+   "smallest_relief_clearing_0p2_nominal": {
+    "line_angle_to_pin_line_deg": 3.3,
+    "line_angle_B_at_stow_deg": 1.55,
+    "method": "linear interpolation of apex_vs_line_angle_B_at_stow between 2.0 and 1.0",
+    "note": "not enough with pin play: STOW-01 sec. 8 (simulated) puts the clash top at 1.82..2.49 above the MidPlate edge with +-0.05 pin play; the 4.0 deg design removes 2.79 mm and keeps about 0.30 at that worst case"
    }
   }
  }
