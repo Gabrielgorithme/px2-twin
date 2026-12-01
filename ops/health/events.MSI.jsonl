@@ -19,3 +19,4 @@
 {"t": "2026-12-01T04:13:03+01:00", "pc": "MSI", "kind": "info", "text": "CAD-09: second SLDWORKS kill. Read-only PX2 open; script EditRebuild3 + whats_wrong + snapshot_positions/compare_positions + feature error scan ran >11 min at ~1 core CPU (MCP job 21). Killed, restarting. Nothing saved (opened ReadOnly)."}
 {"t": "2026-12-01T04:43:46+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-11 done: Identity guard: name field, exact address, a fix that survives a hand-resolved merge"}
 {"t": "2026-12-01T04:51:06+01:00", "pc": "MSI", "kind": "milestone", "text": "BAL-01 done: Moving-mass model"}
+{"t": "2026-12-01T05:40:42+01:00", "pc": "MSI", "kind": "milestone", "text": "TRIG-01 done: Step-independent break detection (review B4)"}
