@@ -77,15 +77,21 @@ CORE_INTERFACE: dict[str, str] = {
 
 # CAD files a sim reads directly, outside the engine's CadSnapshot (found by grep of each package,
 # 2026-12-01). A new export or snapshot matching a pattern changes the sim's CAD fingerprint.
+# Pattern forms (:func:`match_cad_inputs`):
+#   "a/b/*.json"           fnmatch on the path, same depth (a "*" never crosses a "/");
+#   "a/*/**"               every file at any depth below each directory matching "a/*";
+#   "a/*{marker}/**"       the same, only for directories that hold the file ``marker`` directly.
 CAD_INPUTS: dict[str, list[str]] = {
     "latch_contact": [
         "data/cad_snapshots/2026-12-01_asbuilt.json",   # read by latch_contact (as-built latch polygons)
         "data/cad_snapshots/trigger_v3_*.json",          # profile specs and midarm keep-out
     ],
-    "shot_energy": [  # masses.py cad_export="auto": newest data/cad_exports/<id>/ with mass_properties.json
-        "data/cad_exports/*/mass_properties.json",
-        "data/cad_exports/*/groups.json",
-        "data/cad_exports/*/transforms.json",
+    # masses.py cad_export="auto" reads the newest data/cad_exports/<id>/ that holds mass_properties.json:
+    # the JSON files and the STL meshes named inside transforms.json (paths built from data, so the whole
+    # folder is fingerprinted, not a list of names; audit CORE-05.2 finding 1). Every candidate folder is
+    # covered, so a new export that would become "newest" also counts.
+    "shot_energy": [
+        "data/cad_exports/*{mass_properties.json}/**",
     ],
 }
 
@@ -255,14 +261,53 @@ def transitive_upstream(sim_requires: dict[str, Iterable[str]]) -> dict[str, set
     return out
 
 
+_DIR_PAT = re.compile(r"^(?P<dir>.+?)(?:\{(?P<marker>[^{}/]+)\})?/\*\*$")
+
+
+def match_cad_inputs(names: Iterable[str], patterns: Iterable[str]) -> list[str]:
+    """The paths in ``names`` (posix, relative to the repo root) that a ``CAD_INPUTS`` pattern selects."""
+    names = sorted(set(names))
+    present = set(names)
+    out: set[str] = set()
+    for pat in patterns:
+        m = _DIR_PAT.match(pat)
+        if m is None:
+            out.update(n for n in names if fnmatch.fnmatchcase(n, pat) and n.count("/") == pat.count("/"))
+            continue
+        dglob, marker = m.group("dir"), m.group("marker")
+        depth = dglob.count("/") + 1
+        for n in names:
+            parts = n.split("/")
+            if len(parts) <= depth:
+                continue
+            d = "/".join(parts[:depth])
+            if fnmatch.fnmatchcase(d, dglob) and (marker is None or f"{d}/{marker}" in present):
+                out.add(n)
+    return sorted(out)
+
+
+def _pattern_top(pat: str) -> str:
+    """The fixed leading folders of a pattern (where to start listing files)."""
+    fixed = []
+    for part in pat.split("/"):
+        if any(c in part for c in "*?[{"):
+            break
+        fixed.append(part)
+    return "/".join(fixed[:-1] if len(fixed) == len(pat.split("/")) else fixed)
+
+
 def cad_input_files(sim: str, root: Path = PROJECT_DIR, patterns: list[str] | None = None) -> dict[str, str]:
     pats = CAD_INPUTS.get(sim, []) if patterns is None else patterns
-    out: dict[str, str] = {}
-    for pat in pats:
-        for p in sorted(root.glob(pat)):
-            if p.is_file():
-                out[p.relative_to(root).as_posix()] = sha256_bytes(p.read_bytes())
-    return out
+    names: set[str] = set()
+    for top in {_pattern_top(p) for p in pats}:
+        base = root / top if top else root
+        if base.is_dir():
+            names.update(
+                q.relative_to(root).as_posix()
+                for q in base.rglob("*")
+                if q.is_file() and not _skip(q.relative_to(root).parts)
+            )
+    return {n: sha256_bytes((root / n).read_bytes()) for n in match_cad_inputs(names, pats)}
 
 
 def cad_model_hash(cad: Any) -> str:
@@ -442,6 +487,25 @@ def _git_bytes(root: Path, *args: str) -> bytes:
     return subprocess.run(["git", *args], cwd=root, capture_output=True, check=True).stdout
 
 
+def _git_blobs(root: Path, commit: str, names: list[str]) -> dict[str, bytes]:
+    """Bytes of many files at one commit in one ``git cat-file --batch`` call (one ``git show`` each is slow)."""
+    if not names:
+        return {}
+    req = "".join(f"{commit}:{n}\n" for n in names).encode("utf-8")
+    raw = subprocess.run(["git", "cat-file", "--batch"], cwd=root, input=req, capture_output=True, check=True).stdout
+    out: dict[str, bytes] = {}
+    pos = 0
+    for n in names:
+        eol = raw.index(b"\n", pos)
+        head = raw[pos:eol].split()
+        if len(head) != 3 or head[1] != b"blob":
+            raise ValueError(f"git cat-file: {commit}:{n} -> {raw[pos:eol]!r}")
+        size = int(head[2])
+        out[n] = raw[eol + 1 : eol + 1 + size]
+        pos = eol + 1 + size + 1
+    return out
+
+
 class _Tree:
     """Read-only view of the repository at one commit (listing and bytes), cached."""
 
@@ -501,9 +565,8 @@ def _cad_inputs_at(root: Path, commit: str, sim: str) -> dict[str, Any]:
     files: dict[str, str] = {}
     if pats:
         allnames = _git(root, "ls-tree", "-r", "--name-only", commit, "--", "data").splitlines()
-        for n in allnames:
-            if any(fnmatch.fnmatchcase(n, p) and n.count("/") == p.count("/") for p in pats):
-                files[n] = sha256_bytes(_git_bytes(root, "show", f"{commit}:{n}"))
+        sel = match_cad_inputs((a for a in allnames if not _skip(tuple(a.split("/")))), pats)
+        files = {n: sha256_bytes(b) for n, b in _git_blobs(root, commit, sel).items()}
     return {"patterns": pats, "files": dict(sorted(files.items()))}
 
 

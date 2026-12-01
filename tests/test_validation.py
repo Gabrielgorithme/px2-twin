@@ -207,6 +207,96 @@ def test_new_cad_export_read_directly_by_a_sim(repo):
     assert rep.sims["sim_b"].audit_current and not rep.sims["sim_b"].chain_current
 
 
+def test_match_cad_inputs_pattern_forms():
+    names = [
+        "data/cad_exports/v1/mass_properties.json",
+        "data/cad_exports/v1/meshes/limb.stl",
+        "data/cad_exports/v1/raw/deep/x.json",
+        "data/cad_exports/raw_dump/a.json",            # no marker: not an export the sim can read
+        "data/cad_exports/tools/build.py",
+        "data/cad_exports/top.json",
+        "data/cad_snapshots/trigger_v3_a.json",
+        "data/cad_snapshots/sub/trigger_v3_b.json",    # a plain "*" never crosses a "/"
+    ]
+    assert V.match_cad_inputs(names, ["data/cad_exports/*{mass_properties.json}/**"]) == [
+        "data/cad_exports/v1/mass_properties.json", "data/cad_exports/v1/meshes/limb.stl", "data/cad_exports/v1/raw/deep/x.json"]
+    assert V.match_cad_inputs(names, ["data/cad_exports/*/**"]) == sorted(n for n in names if n.startswith("data/cad_exports/") and n.count("/") > 2)
+    assert V.match_cad_inputs(names, ["data/cad_snapshots/trigger_v3_*.json"]) == ["data/cad_snapshots/trigger_v3_a.json"]
+
+
+@pytest.mark.parametrize("change", ["edit_mesh", "remove_mesh", "new_export", "raw_dump"])
+def test_files_below_a_read_export_folder(repo, change):
+    """Audit CORE-05.2 finding 1: a sim reads files whose names come from data (meshes named in transforms.json)."""
+    root, reg = repo
+    exp = root / "data" / "cad_exports" / "2026-11-30_v1"
+    (exp / "meshes").mkdir()
+    (exp / "meshes" / "limb.stl").write_bytes(b"\x00" * 84)
+    pats = ["data/cad_exports/*{mass_properties.json}/**"]
+    reg["sims"]["sim_a"]["cad_inputs"] = {"patterns": pats, "files": V.cad_input_files("sim_a", root, pats)}
+    assert sorted(reg["sims"]["sim_a"]["cad_inputs"]["files"]) == [
+        "data/cad_exports/2026-11-30_v1/mass_properties.json", "data/cad_exports/2026-11-30_v1/meshes/limb.stl"]
+    assert _ev(root, reg).sims["sim_a"].status == "audited"
+    mesh = "data/cad_exports/2026-11-30_v1/meshes/limb.stl"
+    if change == "edit_mesh":
+        (root / mesh).write_bytes(b"\x00" * 83 + b"\x01")
+        want = [f"CAD input {mesh} changed since the audit"]
+    elif change == "remove_mesh":
+        (root / mesh).unlink()
+        want = [f"CAD input {mesh} removed since the audit"]
+    elif change == "new_export":
+        new = root / "data" / "cad_exports" / "2026-12-02_v2" / "meshes"
+        new.mkdir(parents=True)
+        (new.parent / "mass_properties.json").write_text("{}\n", encoding="utf-8")
+        (new / "limb.stl").write_bytes(b"\x00" * 84)
+        want = ["CAD input data/cad_exports/2026-12-02_v2/mass_properties.json added since the audit",
+                "CAD input data/cad_exports/2026-12-02_v2/meshes/limb.stl added since the audit"]
+    else:  # a raw dump without mass_properties.json is never picked by cad_export="auto"
+        raw = root / "data" / "cad_exports" / "2026-12-02_raw"
+        raw.mkdir()
+        (raw / "x.json").write_text("{}\n", encoding="utf-8")
+        want = []
+    sv = _ev(root, reg).sims["sim_a"]
+    assert sv.reasons == want
+    assert sv.status == ("changed" if want else "audited")
+
+
+def test_real_shot_energy_mesh_edit_drops_the_flag(tmp_path):
+    """Audit CORE-05.2 finding 1, the auditor's probe on real files: one limb STL edited in a copy of the tree."""
+    reg = V.load_registry()
+    if not reg["sims"].get("shot_energy", {}).get("audits"):
+        pytest.skip("shot_energy has no audit recorded")
+    for top in ("px2_twin", "data/cad_exports"):
+        for p in (PROJECT_DIR / top).rglob("*"):
+            rel = p.relative_to(PROJECT_DIR)
+            if p.is_file() and not V._skip(rel.parts):
+                (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(p, tmp_path / rel)
+    (tmp_path / "data" / "cad_snapshots").mkdir(parents=True)
+    shutil.copyfile(REAL_SNAP, tmp_path / "data" / "cad_snapshots" / REAL_SNAP.name)
+    ups = V._sim_upstreams()
+    dag = {n: sorted(ups[n]) for n in sorted(ups, key=lambda n: len(ups[n]))}
+    assert V.evaluate(dag, registry=reg, root=tmp_path).sims["shot_energy"].status == "audited"
+    mesh = "data/cad_exports/2026-11-30_v1/meshes/25mm_Limb__Default.stl"
+    b = bytearray((tmp_path / mesh).read_bytes())
+    b[96] ^= 0x01  # one bit of the first vertex of the first triangle
+    (tmp_path / mesh).write_bytes(bytes(b))
+    sv = V.evaluate(dag, registry=reg, root=tmp_path).sims["shot_energy"]
+    assert sv.status == "changed" and sv.reasons == [f"CAD input {mesh} changed since the audit"]
+
+
+def test_real_registry_covers_every_mesh_shot_energy_names():
+    """The meshes shot_energy reads are named in transforms.json (data), so the code scan cannot see them."""
+    from px2_twin.sims.shot_energy.masses import latest_cad_export
+
+    exp = latest_cad_export()
+    if exp is None:
+        pytest.skip("no CAD export")
+    files = V.load_registry()["sims"]["shot_energy"]["cad_inputs"]["files"]
+    tr = json.loads((exp / "transforms.json").read_text(encoding="utf-8"))
+    named = {(exp / c["mesh"]).relative_to(PROJECT_DIR).as_posix() for c in tr.get("components", {}).values() if c.get("mesh")}
+    assert named and named <= set(files), sorted(named - set(files))
+
+
 def test_unaudited_and_uncovered(repo):
     root, reg = repo
     rep = _ev(root, {"schema": V.REGISTRY_SCHEMA, "sims": {}})
