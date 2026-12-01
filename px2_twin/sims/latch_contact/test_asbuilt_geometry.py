@@ -133,7 +133,8 @@ def test_trigger_upper_lobe_and_blade_by_y(snap, parts):
         blade = st[min(st)]                     # the band from the mid-plane
         P = parts[n]
         y_face = max(abs(y) for y in P.y_levels)
-        # at the outer face the part is the upper lobe only
+        # at the outer face the part is the upper lobe only (true at the face; inside 3.75..5.25 the reader
+        # returns the same lobe outline, which is not the part there: see test_sections_the_snapshot_does_not_hold)
         z_lobe = P.section(sgn * (y_face - 0.01)).outer.zmin()
         assert abs(z_lobe - lobe["lowest_z_B"]) < 1e-3
         # on the y 0 face it is the whole part with the finger blade
@@ -142,7 +143,8 @@ def test_trigger_upper_lobe_and_blade_by_y(snap, parts):
         assert abs(z_blade - tf["lowest_point_B"][1]) < 1e-3
         # a reader drawing the part from one face cannot give both
         assert z_blade < z_lobe - 20.0
-        # the blade band ends at the lowered face (snapshot band limit), the lobe band starts there
+        # the reader's band rule: the blade band ends at the lowered face (snapshot band limit) and the lobe-outline
+        # band starts there. This checks the rule, not the part (the CAD blends the blade into the lobe there)
         y_cut = max(abs(blade["y_from"]), abs(blade["y_to"]))
         assert abs(P.section(sgn * (y_cut - 0.01)).outer.zmin() - blade["lowest_z_B"]) < 1e-3
         assert abs(P.section(sgn * (y_cut + 0.01)).outer.zmin() - lobe["lowest_z_B"]) < 1e-3
@@ -426,3 +428,36 @@ def test_no_existing_module_imports_the_reader():
             continue
         txt = p.read_text(encoding="utf-8", errors="ignore")
         assert not re.search(r"asbuilt_geometry", txt), p
+
+
+def test_sections_the_snapshot_does_not_hold(snap, parts):
+    """Audit TRIG-16.2 findings 1 and 2: where section(y) is not the part, the section says so."""
+    # trigger 3.75 < |y| < 5.25: lobe outline, not exact, bracketed from outside by the y 0 outline (notch closed)
+    from shapely.geometry import Polygon
+    for n, sgn in (("TriggerLeft-1", 1.0), ("TriggerRight-1", -1.0)):
+        st = snap["latch_polygons"]["parts"][n]["stack"]
+        y_cut = max(abs(st["bands"][0]["y_from"]), abs(st["bands"][0]["y_to"]))
+        y_face = max(abs(st["bands"][1]["y_from"]), abs(st["bands"][1]["y_to"]))
+        for y in (y_cut + 0.01, 0.5 * (y_cut + y_face), y_face - 0.01):
+            s = parts[n].section(sgn * y)
+            assert not s.exact and s.bracket_outer is not None
+            assert "only at the face" in s.note and "bracket_outer" in s.note
+            inner, outer = Polygon(s.outer.points(1e-4)), Polygon(s.bracket_outer.points(1e-4))
+            assert outer.is_valid and outer.area > inner.area + 100.0
+            assert inner.difference(outer).area < 1e-3           # the lobe outline lies inside the bracket
+            assert s.bracket_outer.zmin() < s.outer.zmin() - 20.0  # the bracket carries the blade
+        # the blade bands are the mid-plane section: not exact, no bracket
+        assert not parts[n].section(sgn * 1.0).exact and parts[n].section(sgn * 1.0).bracket_outer is None
+    # nut |y| < 1.5: slot cut as the wall face loop at every y, floor not in the snapshot, said with the fillet
+    N = parts["NutV2-1"]
+    hw = 0.5 * abs(snap["latch_polygons"]["parts"]["NutV2-1"]["stack"]["bands"][1]["y_to"]
+                   - snap["latch_polygons"]["parts"]["NutV2-1"]["stack"]["bands"][1]["y_from"])
+    fil = [t for t in N.edge_treatments if abs(t["value"] - hw) < 1e-9 and "Fillet" in t["dimension"]]
+    assert fil
+    for y in (0.0, 0.75, 1.49):
+        s = N.section(y)
+        assert s.removed and not s.exact
+        assert "slot floor between the walls is not in the snapshot" in s.note and fil[0]["dimension"] in s.note
+    # the nut head flats (1.5 < |y| < 3.4) are not exact either; the sear is
+    assert not N.section(2.5).exact and not N.section(-2.5).exact
+    assert all(parts["Sear-1"].section(y).exact for y in (0.0, 0.5, 3.0, -5.0))

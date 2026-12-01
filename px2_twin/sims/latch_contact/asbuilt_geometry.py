@@ -8,7 +8,8 @@ NutV2-1, Sear-1, TriggerLeft-1 and TriggerRight-1:
   regions (nut string slot), the local features (sear blind hole, trigger spot face, counterbores);
 * ``Part.section(y)``: the section at any y from the bands and the local cuts: the spot-face notch and
   the sear blind hole are cut into the outline with their width at that y, counterbores widen their hole;
-  what it does not hold is said in the band notes (trigger blade fillets, nut head fillets);
+  what it does not hold is said in the band notes and ``Band.exact`` / ``Section.exact`` is False there
+  (trigger blade fillets; trigger 3.75..5.25 blend, with ``bracket_outer``; nut head fillets; nut slot floor);
 * the pivot the CAD gives (``Part.pivot_B``) and the same outlines in the part's pivot frame
   (``Part.to_pivot``): B axes, origin at the pivot, i.e. the simulator's ``*_poly_rel_B`` convention
   with angle 0 = the pose saved in the CAD (Load configuration).
@@ -420,6 +421,11 @@ class Band:
     features: list[Feature]
     key: str
     note: str = ""
+    # False where the snapshot does not hold the true section of the band (the reason is in `note`)
+    exact: bool = True
+    # where known from the snapshot: a second outline that contains the true section, while `outer` lies
+    # inside it (trigger 3.75..5.25: outer = lobe face, bracket_outer = y 0 outline with the notch closed)
+    bracket_outer: Loop | None = None
 
     @property
     def width(self) -> float:
@@ -436,6 +442,9 @@ class Section:
     features: list[Feature]
     band_key: str
     slivers_dropped_mm2: float = 0.0
+    exact: bool = True                 # copied from the band: False where the band note states a limit
+    note: str = ""                     # the band note
+    bracket_outer: Loop | None = None  # copied from the band (see Band.bracket_outer)
 
     def polygon(self):
         """shapely polygon of the solid section: `outer` (local cuts already in it) with the holes and the
@@ -490,8 +499,10 @@ class Part:
         notch 2*sqrt(r^2 - y^2) wide and `depth_mm` deep along the hole axis, cut into the outline.
         Counterbore: hole radius replaced by the counterbore radius inside its y span.
         Exactly on a limit shared by two bands, the band nearer the mid-plane is returned.
-        Not in the section (not in the snapshot, said in Band.note): the fillet surfaces of the trigger
-        blade between y 0 and the 3.75 flat, and of the nut head."""
+        Not in the section (not in the snapshot, said in Band.note, Section.exact False): the fillet surfaces
+        of the trigger blade between y 0 and the 3.75 flat; the blend of the blade into the lobe for
+        3.75 < |y| < 5.25 (section = lobe outline, true only at the face; Section.bracket_outer bounds it
+        from outside); the nut head fillets; the round floor of the nut slot (|y| < 1.5)."""
         inside = [b for b in self.bands if b.y_lo < y < b.y_hi] or self.bands_at(y)
         if not inside:
             return None
@@ -508,7 +519,8 @@ class Part:
                 c, r = f.data["c"], f.data["r"]
                 holes = [h for h in holes if not (h.circle is not None and np.hypot(*(h.circle[0] - c)) < 1e-3)]
                 holes.append(Loop(_circle_segs(c, r), False, f.key, [0.0, 0.0], (np.array(c), r)))
-        return Section(y, outer, holes, list(b.removed), feats, b.key)
+        return Section(y, outer, holes, list(b.removed), feats, b.key, exact=b.exact, note=b.note,
+                       bracket_outer=b.bracket_outer)
 
     def to_pivot(self, pts: np.ndarray) -> np.ndarray:
         """Frame B (x, z) -> the part's pivot frame: B axes, origin at the CAD pivot, pose as saved."""
@@ -668,6 +680,21 @@ def _part(name: str, p: dict) -> Part:
                 new.append(Band(y0, y1, b.outer, list(b.holes), list(b.removed) + ([f.outer] if inside else []),
                                 list(b.features), b.key + (f"; removed {bkey} <- {f.key}" if inside else "")))
         bands = new
+        # the removed region is the wall face loop at its y limit; the floor between the walls is not a y face,
+        # so the snapshot does not say whether it is flat across y. An edge treatment whose radius is half the
+        # slot width would round it fully (deepest on the mid-plane): say so, cut nothing.
+        hw = 0.5 * (hi - lo)
+        full_round = [t for t in (p.get("edge_treatments") or [])
+                      if t.get("unit") == "mm" and abs(float(t["value"]) - hw) < 1e-6 and "Fillet" in t["dimension"]]
+        for b in bands:
+            if b.removed:
+                b.exact = False
+                b.note = (f"the slot is removed as the wall face loop ({f.key}, lower edge z {f.outer.zmin():.4f}) at every y "
+                          f"of the band: right at |y| {hw} only. The slot floor between the walls is not in the snapshot"
+                          + (f"; {full_round[0]['dimension']} = {full_round[0]['value']} mm is half the {2 * hw} mm slot "
+                             f"width, so the floor is likely a full round, up to {hw} mm deeper on the mid-plane "
+                             f"(assumed; size from the CAD-01 mesh in docs/trigger_v3/asbuilt_geometry.md §1)" if full_round else "")
+                          + ". section(y) is too full toward y 0 above the lower edge minus that depth; requested from CAD")
         # a removed region is a face of the part at the slot wall: whatever of it lies outside the outer-face
         # outline is material the outer flat does not show (edge fillets between the flat and the side wall)
         from shapely.geometry import Polygon
@@ -678,6 +705,7 @@ def _part(name: str, p: dict) -> Part:
         if outside.area > 1e-3:
             for b in bands:
                 if not b.removed:
+                    b.exact = False
                     b.note = (f"outline is the flat of the outer face; the section below it is larger where edge fillets "
                               f"run: the slot wall face ({f.key}) reaches {outside.area:.3f} mm2 outside it, "
                               f"x {outside.bounds[0]:.3f}..{outside.bounds[2]:.3f}, z {outside.bounds[1]:.3f}..{outside.bounds[3]:.3f}. "
@@ -705,9 +733,29 @@ def _part(name: str, p: dict) -> Part:
         bands = new
         features.append(sf_feat)
     y0_keys = [f.key for f in faces if abs(f.y) < 1e-9]
+    if "not_prismatic" in stack and y0_keys:
+        # bands whose outline is an outer face, next to a band drawn from the y 0 outline: the blade blends into
+        # the outer face through the fillets of stack.not_prismatic, so the face outline is the section at the face
+        # only; inside the band the true section lies between it and the neighbour's y 0 outline
+        for b in bands:
+            if any(b.outer.key.startswith(k) for k in y0_keys):
+                continue
+            nb = [c for c in bands if any(c.outer.key.startswith(k) for k in y0_keys)
+                  and (abs(c.y_hi - b.y_lo) < 1e-9 or abs(c.y_lo - b.y_hi) < 1e-9)]
+            if not nb:
+                continue
+            b.exact = False
+            b.bracket_outer = nb[0].outer
+            y_face = b.y_hi if abs(b.y_hi) > abs(b.y_lo) else b.y_lo
+            b.note = (b.note + "; " if b.note else "") + (
+                f"outline is the outer face y {y_face:+g}: the section is that only at the face. Toward the lower limit the "
+                "blade runs on and blends into the lobe through the fillets of stack.not_prismatic, so the true section is "
+                "larger, most at the lower limit (size from the CAD-01 mesh in docs/trigger_v3/asbuilt_geometry.md §1). It lies "
+                "between this outline and bracket_outer (the y 0 outline, notch closed). Not in the snapshot; requested from CAD")
     for b in bands:
         b.features = [f for f in features if f.y_band[0] < b.y_hi - 1e-9 and f.y_band[1] > b.y_lo + 1e-9]
         if "not_prismatic" in stack and any(b.outer.key.startswith(k) for k in y0_keys):
+            b.exact = False
             b.note = (b.note + "; " if b.note else "") + (
                 "mid-plane section of a non-prismatic blade: the blade narrows toward |y| 3.75 (stack.not_prismatic)")
         for f in b.features:

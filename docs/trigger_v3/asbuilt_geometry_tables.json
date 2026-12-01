@@ -199,6 +199,9 @@
     "holes": 1,
     "removed": [],
     "features": [],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
     "note": "outline is the flat of the outer face; the section below it is larger where edge fillets run: the slot wall face (latch_polygons.parts.NutV2-1.layers[1]) reaches 1.878 mm2 outside it, x -183.055..-179.290, z 24.052..28.227. The fillet surfaces are not in the snapshot"
    },
    {
@@ -215,7 +218,10 @@
      "latch_polygons.parts.NutV2-1.layers[1].loops[0]"
     ],
     "features": [],
-    "note": ""
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
+    "note": "the slot is removed as the wall face loop (latch_polygons.parts.NutV2-1.layers[1], lower edge z 24.0518) at every y of the band: right at |y| 1.5 only. The slot floor between the walls is not in the snapshot; D1@Fillet5@NutV2.Part = 1.5 mm is half the 3.0 mm slot width, so the floor is likely a full round, up to 1.5 mm deeper on the mid-plane (assumed; size from the CAD-01 mesh in docs/trigger_v3/asbuilt_geometry.md \u00a71). section(y) is too full toward y 0 above the lower edge minus that depth; requested from CAD"
    },
    {
     "y": [
@@ -229,6 +235,9 @@
     "holes": 1,
     "removed": [],
     "features": [],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
     "note": "outline is the flat of the outer face; the section below it is larger where edge fillets run: the slot wall face (latch_polygons.parts.NutV2-1.layers[1]) reaches 1.878 mm2 outside it, x -183.055..-179.290, z 24.052..28.227. The fillet surfaces are not in the snapshot"
    }
   ],
@@ -247,6 +256,9 @@
     "features": [
      "blind_hole"
     ],
+    "exact": true,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
     "note": "band outline is the outer face; for y -0.8..0.8 the blind hole (d 1.6, 2.5 deep, latch_polygons.parts.Sear-1.stack.blind_hole) is a void: Part.section(y) cuts it into the outline, 2*sqrt(r^2 - y^2) wide"
    }
   ],
@@ -265,6 +277,9 @@
     "features": [
      "spot_face"
     ],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
     "note": "y 0 outline with the spot-face notch at its y 0 length; it narrows to 0 at the band end (Part.section); mid-plane section of a non-prismatic blade: the blade narrows toward |y| 3.75 (stack.not_prismatic)"
    },
    {
@@ -279,6 +294,9 @@
     "holes": 3,
     "removed": [],
     "features": [],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
     "note": "y 0 outline, notch closed by the tab top edge; mid-plane section of a non-prismatic blade: the blade narrows toward |y| 3.75 (stack.not_prismatic)"
    },
    {
@@ -293,7 +311,10 @@
     "holes": 2,
     "removed": [],
     "features": [],
-    "note": ""
+    "exact": false,
+    "bracket_outer_area_mm2": 674.1832,
+    "bracket_outer_lowest_z_B": -42.9349,
+    "note": "outline is the outer face y +5.25: the section is that only at the face. Toward the lower limit the blade runs on and blends into the lobe through the fillets of stack.not_prismatic, so the true section is larger, most at the lower limit (size from the CAD-01 mesh in docs/trigger_v3/asbuilt_geometry.md \u00a71). It lies between this outline and bracket_outer (the y 0 outline, notch closed). Not in the snapshot; requested from CAD"
    }
   ],
   "TriggerRight-1": [
@@ -311,7 +332,10 @@
     "features": [
      "counterbore"
     ],
-    "note": ""
+    "exact": false,
+    "bracket_outer_area_mm2": 674.1832,
+    "bracket_outer_lowest_z_B": -42.9349,
+    "note": "outline is the outer face y -5.25: the section is that only at the face. Toward the lower limit the blade runs on and blends into the lobe through the fillets of stack.not_prismatic, so the true section is larger, most at the lower limit (size from the CAD-01 mesh in docs/trigger_v3/asbuilt_geometry.md \u00a71). It lies between this outline and bracket_outer (the y 0 outline, notch closed). Not in the snapshot; requested from CAD"
    },
    {
     "y": [
@@ -328,6 +352,9 @@
      "counterbore",
      "counterbore"
     ],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
     "note": "y 0 outline, notch closed by the tab top edge; mid-plane section of a non-prismatic blade: the blade narrows toward |y| 3.75 (stack.not_prismatic)"
    },
    {
@@ -345,6 +372,9 @@
      "counterbore",
      "spot_face"
     ],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
     "note": "y 0 outline with the spot-face notch at its y 0 length; it narrows to 0 at the band end (Part.section); mid-plane section of a non-prismatic blade: the blade narrows toward |y| 3.75 (stack.not_prismatic)"
    }
   ]
@@ -981,6 +1011,31 @@
    "along_the_hole_axis_mm": 1.849,
    "least_distance_floor_to_sear_outline_mm": 1.167,
    "provenance": "derived: floor centre and floor edge (CAD) against the sear outline of the y +-5.25 faces; a section under 2 mm in a loaded part, for TRIG to judge"
+  }
+ },
+ "neighbour_trigger_spring_support": {
+  "key": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json neighbours[10] (A. Slider-1/TriggerSpringSupport-1)",
+  "y_range_B": [
+   -5.5,
+   5.5
+  ],
+  "bbox_B": {
+   "x": [
+    -217.702,
+    -211.345
+   ],
+   "z": [
+    10.18,
+    16.585
+   ]
+  },
+  "face_used": "side_faces_B[0] (y -5.5)",
+  "pose": "saved Load pose of the 2026-11-30 read; that the Slider had not moved by the CAD-02 read is inferred, not read",
+  "in_latch_polygons": false,
+  "distance_mm_saved_pose": {
+   "trigger y 0 outline (|y| < 3.75)": 0.3831,
+   "trigger lobe outline (|y| 5.25 face)": 0.3831,
+   "sear outline (+-5.25 face)": 3.5011
   }
  },
  "sim_vs_cad": [

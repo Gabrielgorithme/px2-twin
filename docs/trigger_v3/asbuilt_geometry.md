@@ -2,7 +2,7 @@
 
 Geometry only. No contact is solved, no rule is evaluated, no pass or fail is written here.
 Source: `data/cad_snapshots/2026-12-01_asbuilt.json` (CAD-02, merged), key `latch_polygons.parts`.
-Reader: `px2_twin/sims/latch_contact/asbuilt_geometry.py`. Tests: `test_asbuilt_geometry.py` (22).
+Reader: `px2_twin/sims/latch_contact/asbuilt_geometry.py`. Tests: `test_asbuilt_geometry.py` (23).
 Figures and `asbuilt_geometry_tables.json` regenerate with `python docs/trigger_v3/make_asbuilt_geometry.py`.
 
 Provenance: every coordinate is **CAD** (the snapshot's label: read from the model, nothing measured).
@@ -14,6 +14,12 @@ interfere by 0.0140 mm in the saved pose; the snapshot's 0.0949 is superseded), 
 `section(y)`, the points-only edges of the blade flats are trimmed to the exact vertices, every returned loop and
 section is a valid polygon (tested), and the gaps are given at a chord of 1e-5 mm with their closed form.
 
+Revised after audit TRIG-16.2 (2026-12-01): two bands where `section(y)` is not the part are now said in the
+reader (`Band.exact` / `Section.exact` False, band note) and in §1 below: the trigger for 3.75 < |y| < 5.25 (lobe
+outline, true only at the face; bracketed from outside by `bracket_outer`) and the nut slot band |y| < 1.5 (slot
+floor round across y, not in the snapshot). TriggerSpringSupport-1, a neighbour not in `latch_polygons`, is added to
+§4. The geometry the reader computes is unchanged.
+
 ## 1. What the reader returns
 
 `load_asbuilt()` returns `{"NutV2-1", "Sear-1", "TriggerLeft-1", "TriggerRight-1"}`, each a `Part` with
@@ -24,7 +30,7 @@ section is a valid polygon (tested), and the gaps are given at a chord of 1e-5 m
 | `faces` | every planar y face: y, outward normal, outer loop, hole loops, CAD exact area | `.layers[i]` (`.y`, `.outward_normal_y`, `.loops`, `.face_area_mm2_net_of_holes_all_faces_at_this_y`) |
 | `bands` | solid y bands, each with the outline valid in it, holes, removed regions, features | `.stack.bands[k]` (limits); outline = the bounding face named per band below |
 | `features` | sear blind hole, trigger spot face, right-half counterbores | `.stack.blind_hole`, `.stack.spot_face`, annular faces `.layers[2..3]` of TriggerRight + `.counterbores` |
-| `section(y)` | section at any y: band outline with the local cuts at that y (spot-face notch and sear blind hole, both 2√(r²-y²) wide; counterbores). `s.outer` carries the cuts; `s.polygon()` also cuts the holes and the nut slot. Not in it: the fillet surfaces of the trigger blade and of the nut head (below) | as above |
+| `section(y)` | section at any y: band outline with the local cuts at that y (spot-face notch and sear blind hole, both 2√(r²-y²) wide; counterbores). `s.outer` carries the cuts; `s.polygon()` also cuts the holes and the nut slot. `s.exact` is False where the snapshot does not hold the true section, with the reason in `s.note`; `s.bracket_outer` is an outline known to contain it where there is one. Not exact: every trigger band and the nut head and slot bands (four limits, below); the sear is exact | as above |
 | `to_pivot(pts)`, `loop_in_pivot_frame(loop)` | same outlines in the part's pivot frame | B axes, origin at `pivot_B`, angle 0 = the saved Load pose. This is the simulator's `*_poly_rel_B` convention |
 
 Loops are chained and oriented ccw from the snapshot's unordered edges. Lines and arcs are kept exact
@@ -59,13 +65,13 @@ filed with CAD (request CAD-1796098357, from the auditor).
 | Part | y band (mm) | width | Outline (key) | Outline area mm2 | Lowest z B | Holes / removed / features |
 |---|---|---|---|---|---|---|
 | NutV2-1 | -3.40..-1.50 | 1.90 | face y -3.4 (`layers[0]`) | 118.373 | 10.5348 | bore d3.0 |
-| NutV2-1 | -1.50..+1.50 | 3.00 | same, minus the slot wall face y ±1.5 (`layers[1]`, `stack.bands[1]` REMOVED) | 118.373 - slot | 10.5348 | bore; string slot removed |
+| NutV2-1 | -1.50..+1.50 | 3.00 | same, minus the slot wall face y ±1.5 (`layers[1]`, `stack.bands[1]` REMOVED). **Right at \|y\| 1.5 only**: the slot floor is round across y (limit 4 below) | 118.373 - slot | 10.5348 | bore; string slot removed |
 | NutV2-1 | +1.50..+3.40 | 1.90 | face y +3.4 (`layers[3]`) | 118.373 | 10.5348 | bore d3.0 |
 | Sear-1 | -5.25..+5.25 | 10.50 | face y ±5.25 (`layers[0]`); for \|y\| < 0.8 `section(y)` cuts the blind hole into it | 129.732 (125.732 at y 0) | 6.3085 | bore d3.0; blind hole d1.6 x 2.5 in y -0.8..0.8 (`stack.blind_hole`) |
 | TriggerLeft-1 | 0..2.10 | 2.10 | face y 0 (`layers[0]`), with the spot-face notch | 669.983 | -42.9349 | pivot, 2 x tap-drill d2.55; spot face (notch 4.2 long at y 0, 0 at y 2.1) |
 | TriggerLeft-1 | 2.10..3.75 | 1.65 | face y 0, notch closed by `spot_face.tab_top_edge_without_the_notch_B_xz` | 674.183 | -42.9349 | pivot, 2 x d2.55 |
-| TriggerLeft-1 | 3.75..5.25 | 1.50 | face y 5.25 (`layers[2]`), upper lobe only | 352.582 | -17.6706 | pivot, d2.5 |
-| TriggerRight-1 | -5.25..-3.75 | 1.50 | face y -5.25 (`layers[0]`), upper lobe only | 352.570 | -17.6705 | pivot; counterbore d5.8 y -5.25..-2.25 |
+| TriggerLeft-1 | 3.75..5.25 | 1.50 | face y 5.25 (`layers[2]`), upper lobe. **Right at \|y\| 5.25 only**: inside the band the true section lies between this and `bracket_outer` = the y 0 outline, notch closed (674.184 mm2, lowest z -42.9349) (limit 2 below) | 352.582 | -17.6706 | pivot, d2.5 |
+| TriggerRight-1 | -5.25..-3.75 | 1.50 | face y -5.25 (`layers[0]`), upper lobe; same limit and bracket | 352.570 | -17.6705 | pivot; counterbore d5.8 y -5.25..-2.25 |
 | TriggerRight-1 | -3.75..-2.10 | 1.65 | face y 0 (`layers[4]`), notch closed | 674.183 | -42.9349 | pivot, 2 x d3.1; both counterbores d5.8 (lower one y -3.75..-0.75) |
 | TriggerRight-1 | -2.10..0 | 2.10 | face y 0 with notch | 669.983 | -42.9349 | pivot, 2 x d3.1; lower counterbore to y -0.75; spot face |
 
@@ -95,16 +101,42 @@ reader's outlines give 1.167, tested). The hole wall is 2.62 mm from the point o
 the sear's 10.5 mm of width. Whether it is acceptable is for the as-built run and the part-sanity look of
 TRIG-14; nothing is judged here.
 
-**Two limits of a 2.5D description, both stated in the bands' notes:**
-- *Trigger blade.* The y 0 outline is the mid-plane section. The blade's edges carry VarFillet1 (0 to 5 mm),
-  Fillet7 R20 and 0.5 chamfers, so toward |y| 3.75 the section narrows to the flat (119.1 / 106.4 mm2
-  against 317.4 mm2 of outline). The band uses the mid-plane section (`stack.not_prismatic`).
-- *Nut head (found here).* The ±3.4 faces are flats, not the section. The slot wall face at |y| 1.5 reaches
-  **1.878 mm2 outside the ±3.4 outline**, at x -183.055..-179.290, z 24.052..28.227: the string groove is
-  r 2.25 at |y| 1.5 and r 2.75 at the flat (R0.5 edge fillets, `edge_treatments` Fillet1/Fillet4). The
-  section of the head for 1.5 < |y| < 3.4 is therefore larger than the band outline there; the fillet surfaces
-  are not in the snapshot. This is in the head above z 24.05, 7 mm above the nut-sear contact at z 16.93.
-  Requested from CAD (request CAD-1796096197).
+**Four limits of a 2.5D description, each stated in the band's note (`exact` False).** Sizes below that are not in
+the snapshot are quoted from audit TRIG-16.2, which sliced the CAD-01 STL meshes placed with `transforms.json`
+(labelled *CAD-01 mesh, STL chords 0.03 mm*). Everywhere the latch parts touch, the reader agrees with that mesh to
+0.03 mm at every y (nut below z 19.6, sear, trigger boss, rear tab, notch and sear corner); the limits are away
+from those places.
+1. *Trigger blade, |y| < 3.75.* The y 0 outline is the mid-plane section. The blade's edges carry VarFillet1 (0 to
+   5 mm), Fillet7 R20 and 0.5 chamfers, so toward |y| 3.75 the section narrows to the flat (119.1 / 106.4 mm2
+   against 317.4 mm2 of outline). The band uses the mid-plane section, the largest one (`stack.not_prismatic`).
+   CAD-01 mesh: the blade below z -8 is 0.5 mm narrower at y 1, 2.2 at y 3, 3.5 at y 3.7.
+2. *Trigger, 3.75 < |y| < 5.25 (found by audit TRIG-16.2).* The snapshot's `stack.bands[1]` gives the lobe face
+   outline for the whole band, and so does `section(y)`; but the CAD has no step at 3.75: outside the small blade
+   flat the blade runs on above 3.75 and blends into the lobe face through the fillets. The lobe outline is the
+   section **at |y| 5.25 only**. The true section lies between the lobe outline (inside it) and the y 0 outline
+   with the notch closed (outside it; `bracket_outer`, tested to contain the lobe outline). CAD-01 mesh minus
+   reader, left half: |y| 3.76 +101 mm2, lowest z -24.39 against -17.67; 3.8 +88.5 mm2, largest outline distance
+   6.29 mm at B(-222.70, -23.27); 4.0 +64.5; 4.5 +32.8 / 2.23 mm, lowest z -19.63; 5.0 +10.1; 5.2 +2.0 / 0.14 mm.
+   Right half the same (+88.8 mm2 / 6.41 mm at -3.8). Above z -8 the neck behind the pivot is off by 1.24 mm at
+   B(-219.70, -3.86) at |y| 3.8, 0.69 at 4.5, 0.24 at 5.0. The sear corner B(-206.92, 8.09), the boss and the rear
+   tab are right at every y (0.03 mm), so §4 stands. No interpolated section is offered; requested from CAD
+   (CAD-1796107146, §4).
+3. *Nut head, 1.5 < |y| < 3.4 (found here).* The ±3.4 faces are flats, not the section. The slot wall face at
+   |y| 1.5 reaches **1.878 mm2 outside the ±3.4 outline**, at x -183.055..-179.290, z 24.052..28.227: the string
+   groove is r 2.25 at |y| 1.5 and r 2.75 at the flat (R0.5 edge fillets, `edge_treatments` Fillet1/Fillet4). The
+   section of the head there is therefore larger than the band outline; CAD-01 mesh: by 3.16 mm2 and 0.51 mm from
+   |y| 1.6 to 3.0 (the 1.878 mm2 of the wall face is not the whole excess). The fillet surfaces are not in the
+   snapshot. In the head above z 24.05, 7 mm above the nut-sear contact at z 16.93. Requested from CAD
+   (CAD-1796096197 item 5, carried by CAD-12).
+4. *Nut slot floor, |y| < 1.5 (found by audit TRIG-16.2).* `section(y)` removes the slot wall face loop (y ±1.5,
+   lower edge z 24.0518) at every y of the band, so it is right at |y| 1.5 only. The floor between the walls is
+   not a y face and is not in the snapshot; `edge_treatments` D1@Fillet5 = 1.5 mm, half the 3.0 slot width, which
+   rounds it fully (assumed from the radius; the mesh shows it). The returned section is **too full toward y 0**:
+   CAD-01 mesh, material returned where the CAD has the slot, mm2 (its deepest z): y 0 4.46 (22.54); 0.5 4.13
+   (22.63); 1.0 3.12 (22.93); 1.3 2.04 (23.31); 1.45 1.09 (23.67); largest outline distance 1.50 mm at y 0;
+   section area reader 101.97 at every y, mesh 97.79 at y 0. In the head, x -183.06..-179.23, z 22.54..24.09,
+   5.6 mm above the nut-sear place; below z 19.6 this band is right to 0.013 mm. Asked from CAD in
+   CAD-1796096197 item 5 (carried by CAD-12: "the mid-plane section and the slot").
 
 ## 2. Areas: returned outline against the CAD exact area
 
@@ -181,7 +213,25 @@ Missing parts, not drawn from the handoff, requested from CAD (CAD-1796096197): 
 rod axis `full_draw_pose.pins_B.closer_rod` B(-175.4719, 17.0) and the text `full_draw_pose.closer_bushing_warning`
 exist), the nut stop (`nut_stop_angles.status` "not read": none in the CAD, empty d3.0 hole B(-184.7863, 19.8156)),
 the pivot pins with their y extents, the sear and trigger springs (the blind hole and spot face are seats by shape
-only), the nut head section under its fillets.
+only), the nut head section under its fillets and the nut slot floor (§1 limits 3 and 4; item 5 of that request).
+Requested in CAD-1796107146 (audit TRIG-16.2): the trigger section for 3.75 < |y| < 5.25 (§1 limit 2), and the
+neighbour below.
+
+**TriggerSpringSupport-1, a neighbour in the latch zone, not in `latch_polygons`.** A part of the Slider
+subassembly (`A. Slider-1/TriggerSpringSupport-1`) that holds the trigger spring. It is in the CAD-01 trigger-zone
+envelope, not in the CAD-02 snapshot: `data/cad_snapshots/2026-11-30_trigger_zone_envelope.json` `neighbours[10]`,
+box x -217.702..-211.345, y ±5.5, z 10.180..16.585 (Load pose of 2026-11-30; that the Slider had not moved by the
+CAD-02 read is inferred, not read). Its y -5.5 face outline (exact lines and arcs, a d4.0 hole) against the
+reader's outlines in the saved pose (`make_asbuilt_geometry.py`, tables key `neighbour_trigger_spring_support`):
+
+| Against | Distance mm |
+|---|---|
+| trigger y 0 outline (the boss, every band of both halves: the boss top is z 10.000 at every y) | 0.383 |
+| sear ±5.25 outline (tail, x min -208.759) | 3.501 |
+
+The support's box bottom is 0.180 mm above the boss top (10.180 against 10.000; audit TRIG-16.2 gives 0.20 from
+the mesh boss top 9.975); the outlines are closest elsewhere, 0.383 mm. An as-built run that turns the trigger and
+the sear has it as a neighbour; whether either reaches it over its travel is for that run (no sweep here).
 
 ## 5. Simulator outlines against the CAD outlines (drawings only)
 
@@ -228,8 +278,12 @@ P = load_asbuilt(); s = P[name].section(y); poly_rel_B = P[name].to_pivot(s.oute
 ```
 
 Take one y inside each band of §1 (nut: |y| < 1.5 and 1.5..3.4; sear: |y| < 0.8 and 0.8..5.25; each trigger half:
-|y| < 2.1, 2.1..3.75, 3.75..5.25), not on a limit. `s.outer` is the outline with the spot-face notch and the sear
-blind hole cut at that y; `s.polygon()` also cuts the holes and the nut slot and is one valid polygon at every y
+|y| < 2.1, 2.1..3.75, 3.75..5.25), not on a limit. Check `s.exact`: only the sear is exact. Where it is False the
+section is not the part (§1, four limits): the contact places are right to 0.03 mm at every y, but a result that
+depends on the trigger's 3.75..5.25 band is run on both `s.outer` (lobe) and `s.bracket_outer` (y 0 outline) and
+the worse governs; a result that depends on the nut head above z 22.5 states that the slot floor is too full by up
+to 4.46 mm2 toward y 0. `s.outer` is the outline with the spot-face notch and the sear
+blind hole cut at that y; `s.polygon()` also cuts the holes and the nut slot (as its wall face loop: §1 limit 4) and is one valid polygon at every y
 (tested at the limits, 1e-6 and 0.005 beside them, and mid-band). In the nut slot band the cut leaves slivers of
 about 1e-5 mm2 each along arcs the slot wall face shares with the flat; `polygon()` drops pieces under 0.001 mm2
 and keeps their total (0.00018 mm2) in `s.slivers_dropped_mm2`.
@@ -241,6 +295,7 @@ To state in that run:
 - the saved pose is not latched and the outlines interfere by 0.0140 mm there (§4): the run finds its own pose;
 - the sear tail has 1.167 mm behind the blind hole floor (§1).
 
-What the snapshot lacks for that run: §4 list (closer bushing, nut stop, pins, springs, nut head fillet section),
+What the snapshot lacks for that run: §4 list (closer bushing, nut stop, pins, springs, nut head fillet section, nut
+slot floor, trigger section for 3.75 < |y| < 5.25, TriggerSpringSupport-1 in this format and in the CAD-02 pose),
 plus a latched pose, the slider/carriage outlines in this format, and a sear-trigger contact (only the closest
 approach derived here).

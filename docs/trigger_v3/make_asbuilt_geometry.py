@@ -52,6 +52,24 @@ def sim_polygons() -> dict:
     return out
 
 
+def _envelope_loop_points(loop: dict, n_arc: int = 2000) -> list:
+    """Points of a CAD-01 envelope loop (lines; arcs through p0, pm, p1 about c; the envelope has no span_deg,
+    so the sweep is the one that passes through pm). Used for a neighbour only, not for a latch part."""
+    pts = []
+    for sg in loop["segments"]:
+        if sg["type"] == "line":
+            pts += [sg["p0"], sg["p1"]]
+        elif sg["type"] == "arc":
+            c = np.array(sg["c"]); a0, am, a1 = (np.arctan2(*(np.array(sg[k]) - c)[::-1]) for k in ("p0", "pm", "p1"))
+            d1, dm = (a1 - a0) % (2 * np.pi), (am - a0) % (2 * np.pi)
+            sweep = d1 if dm < d1 else d1 - 2 * np.pi
+            t = a0 + np.linspace(0.0, sweep, n_arc)
+            pts += list(np.c_[c[0] + sg["r"] * np.cos(t), c[1] + sg["r"] * np.sin(t)])
+        else:
+            raise ValueError(sg["type"])
+    return [tuple(map(float, q)) for q in pts]
+
+
 def main() -> None:
     snap = g.load_snapshot_json()
     parts = g.load_asbuilt()
@@ -64,7 +82,10 @@ def main() -> None:
     tables["bands"] = {n: [{"y": [b.y_lo, b.y_hi], "width": round(b.width, 4), "outline_key": b.key,
                             "outline_area_mm2": round(b.outer.area(), 4), "lowest_z_B": round(b.outer.zmin(), 4),
                             "holes": len(b.holes), "removed": [r.key for r in b.removed],
-                            "features": [f.kind for f in b.features], "note": b.note} for b in P.bands]
+                            "features": [f.kind for f in b.features], "exact": b.exact,
+                            "bracket_outer_area_mm2": round(b.bracket_outer.area(), 4) if b.bracket_outer else None,
+                            "bracket_outer_lowest_z_B": round(b.bracket_outer.zmin(), 4) if b.bracket_outer else None,
+                            "note": b.note} for b in P.bands]
                        for n, P in parts.items()}
 
     # ---- pair closest approach and y overlaps (geometry in the saved pose; reader's pair_table)
@@ -94,6 +115,28 @@ def main() -> None:
         "section_area_outside_the_band_mm2": round(full, 4),
         "section_area_by_y_mm2": [[round(y, 3), round(S.section(y).polygon().area, 4)] for y in (0.0, 0.2, 0.4, 0.6, 0.79)],
         "material_behind_the_floor": bh.data["material_behind_the_floor"]}
+
+    # ---- neighbour not in latch_polygons: TriggerSpringSupport-1 (audit TRIG-16.2 finding 3), from the
+    # 2026-11-30 trigger-zone envelope (CAD-01, Load configuration). Its y faces are exact loops in the same format.
+    from shapely.geometry import Polygon
+    env_path = g.REPO / "data" / "cad_snapshots" / "2026-11-30_trigger_zone_envelope.json"
+    env = json.loads(env_path.read_text(encoding="utf-8"))
+    k = next(i for i, nb in enumerate(env["neighbours"]) if nb["name"] == "TriggerSpringSupport-1")
+    nb = env["neighbours"][k]
+    sf = nb["side_faces_B"][0]
+    lo = next(lo for lo in sf["loops"] if lo["outer"])
+    sup = Polygon(_envelope_loop_points(lo))
+    T, S = parts["TriggerLeft-1"], parts["Sear-1"]
+    sec_mid, sec_lobe = T.section(1.0), T.section(5.0)
+    cands = {"trigger y 0 outline (|y| < 3.75)": Polygon(sec_mid.outer.points(1e-5)),
+             "trigger lobe outline (|y| 5.25 face)": Polygon(sec_lobe.outer.points(1e-5)),
+             "sear outline (+-5.25 face)": Polygon(S.section(3.0).outer.points(1e-5))}
+    tables["neighbour_trigger_spring_support"] = {
+        "key": f"{env_path.relative_to(g.REPO).as_posix()} neighbours[{k}] ({nb['instance']})",
+        "y_range_B": nb["y_range_B"], "bbox_B": nb["bbox_B"], "face_used": f"side_faces_B[0] (y {sf['level_mm']})",
+        "pose": "saved Load pose of the 2026-11-30 read; that the Slider had not moved by the CAD-02 read is inferred, not read",
+        "in_latch_polygons": False,
+        "distance_mm_saved_pose": {kk: round(float(sup.distance(v)), 4) for kk, v in cands.items()}}
 
     # ---- simulator outlines against the CAD outlines
     sims = sim_polygons()
