@@ -56,6 +56,8 @@ KNOWN_SNAPSHOTS = {
     ASBUILT_FILE: "read (CAD-02, as merged): y_extents (sliders, carriage plates, midarm levels), string_seat channel, lever_grip, "
                   "materials, limb section and card, Load primary string sketch, cable posts, nut pivot, trigger blade front edge, "
                   "PinPaths rear line (rear stop)",
+    "2026-12-01_anchor_envelope.json": "not a CAD reading of twin parameters: CAD-10 cable-anchor envelope, derived from the "
+                                       "CAD-01 pack and the CAD-02 snapshot; read by STR, no twin parameter read from it",
 }
 
 # Every entry of data/cad_exports/ this version knows about. An entry not listed here is a CAD export drift has not
