@@ -10,7 +10,7 @@
  },
  "source": {
   "assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM (file time 2026-11-30 07:04, unchanged since CAD-00)",
-  "opened": "read-only (OpenDoc6 options Silent|ReadOnly), configuration Load as saved; Preload shown once in the first session for the mate states and cam/string z, then CloseAllDocuments(True) and reopened; rework session: three read-only opens, each closed with CloseAllDocuments(True); nothing saved. PX2.SLDASM file time 1796018673.264 (2026-11-30 07:04:33) before and after",
+  "opened": "read-only (OpenDoc6 options Silent|ReadOnly), configuration Load as saved; Preload shown once in the first session for the mate states and cam/string z, then CloseAllDocuments(True) and reopened; rework session: three read-only opens, each closed with CloseAllDocuments(True); second rework session (after audit CAD-02.2): one read-only open, whats_wrong empty, save flag False at close, closed with CloseAllDocuments(True); nothing saved. PX2.SLDASM file time 1796018673.264 (2026-11-30 07:04:33) before and after",
   "load_pose_vs_CAD00": {
    "resolved_components_compared": 202,
    "max_abs_dR": 4.9e-11,
@@ -1588,7 +1588,7 @@
  },
  "latch_polygons": {
   "provenance": "CAD: every planar face normal to y of each latch part, with its y level, outward normal, exact area and loops as true lines and arcs in B (x, z); arcs carry c, r, p0, p1, pm, ccw, span_deg. Spline edges (fillet run-outs) are polylines from the API tessellation and are counted per loop",
-  "how_to_use": "these parts are 2.5D stacks, not single outlines. Use `stack` for the y band each outline is valid in. `outer_loop` (kept from the first issue) is now the outline of the largest section: for the trigger halves it is the mid-plane face y 0, NOT the outer face.",
+  "how_to_use": "these parts are 2.5D stacks, not single outlines. Use `stack` for the y band each outline is valid in. `outer_loop` (kept from the first issue) is the outline of the mid-plane face y 0 for the trigger halves, NOT the outer face. It is the largest section except at the spot face on the rear tab: its notch there is valid for |y| < 2.1 only (`stack.spot_face`, audit CAD-02.2 finding 3). Local cuts that make no y face are listed with their part: trigger `stack.spot_face`, sear `stack.blind_hole`.",
   "correction": "the first issue (commit 6c13c72) gave the trigger halves by their outer face y +-5.25 only. That face is the upper lobe and stops at z -17.67; the finger blade reaches z -42.94 (audit CAD-02.1 finding 1).",
   "parts": {
    "NutV2-1": {
@@ -3542,7 +3542,51 @@
       }
      ],
      "source": "D1@Boss-Extrude1@Sear = 10.5 (mid-plane)",
-     "not_read": "Cut-Extrude1 (D1 = 2.5, Sketch2 1.6 x 1.0) makes no face normal to y; where it cuts was not read",
+     "blind_hole": {
+      "feature": "Cut-Extrude1 of Sear",
+      "what": "a d1.6 blind hole 2.5 deep on the mid-plane, drilled into the sloped top face of the sear tail. It makes no face normal to y and changes no y-face outline",
+      "dimensions": {
+       "D1@Sketch2@Sear": 1.6,
+       "D2@Sketch2@Sear": 1.0,
+       "D1@Cut-Extrude1@Sear": 2.5,
+       "end_condition": "blind, one direction"
+      },
+      "r": 0.8,
+      "y_band": [
+       -0.8,
+       0.8
+      ],
+      "mouth_centre_B_xz": [
+       -206.5265,
+       12.534
+      ],
+      "floor_centre_B_xz": [
+       -204.7788,
+       10.7464
+      ],
+      "axis_into_material_B_xz": [
+       0.69908,
+       -0.71504
+      ],
+      "floor_area_mm2": 2.0106,
+      "box_B": {
+       "x": [
+        -207.1237,
+        -204.1816
+       ],
+       "z": [
+        10.171,
+        13.1093
+       ]
+      },
+      "material_behind_the_floor": {
+       "along_the_hole_axis_mm": 1.849,
+       "least_distance_floor_to_sear_outline_mm": 1.167,
+       "provenance": "derived: floor centre and floor edge (CAD) against the sear outline of the y +-5.25 faces; a section under 2 mm in a loaded part, for TRIG to judge"
+      },
+      "what_goes_in_it": "not established (a spring seat by its shape: assumed)",
+      "provenance": "CAD (raw_latch_cuts_v3.json)"
+     },
      "provenance": "CAD"
     },
     "edge_treatments": [
@@ -5351,7 +5395,8 @@
        "outline": "outer loop of the face at y 0 (the whole part, finger blade included)",
        "lowest_z_B": -42.9349,
        "max_radius_from_pivot_mm": 49.0344,
-       "outline_area_mm2": 669.989
+       "outline_area_mm2": 669.989,
+       "exception": "the rectangular notch of the y 0 outline on the rear tab, corners B(x, z) [[-226.3488, 6.5461], [-226.2015, 7.5352], [-222.1945, 5.9278], [-222.0473, 6.9169]], is the spot face Cut-Extrude3 and exists for |y| < 2.1 only, narrowing to nothing at |y| 2.1. From |y| 2.1 to 3.75 use the y 0 outline with the notch closed by the straight tab edge [-222.0473, 6.9169] -> [-226.2015, 7.5352]. See `spot_face`."
       },
       {
        "y_from": 3.75,
@@ -5362,8 +5407,94 @@
        "outline_area_mm2": 352.58
       }
      ],
-     "source": "TriggerLeft: D1@Boss-Extrude1 = 5.25 (mid-plane y 0 to the outer face), D1@Cut-Extrude5 = 1.50 (blade lowered to |y| 3.75). TriggerRight is the mirrored TriggerLeft body (features Stock 'TriggerLeft1', Mirror1) with two counterbores D1@Sketch7 = 5.8 / D2@Sketch7 = 3.1",
-     "not_prismatic": "the blade is not a plain 3.75 mm slab. Its edges carry VarFillet1 (radii 0 to 5 mm), Fillet7 R20 and 0.5 mm chamfers, so the flat at |y| 3.75 is much smaller than the blade outline: flat 119.1 mm2 (exact face area), against outline at y 0 minus lobe outline = 317.4 mm2. The band outline above is the mid-plane (largest) section; the section narrows toward |y| 3.75. The rounded surfaces themselves are not in this file (the CAD-01 mesh has them).",
+     "spot_face": {
+      "feature": "Cut-Extrude3 of TriggerLeft (TriggerRight carries it through Mirror1)",
+      "what": "a d4.2 spot face 1.0 deep on top of the rear tab, 8 to 10 mm behind the trigger pivot, axis in the mid-plane and normal to the tab top face. Each half holds half of it",
+      "dimensions": {
+       "D1@Sketch8@TriggerLeft": 4.2,
+       "D1@Cut-Extrude3@TriggerLeft": 1.0,
+       "end_condition": "blind, one direction"
+      },
+      "cylinder": {
+       "r": 2.1,
+       "axis_point_B": [
+        -224.2716,
+        -0.0,
+        6.2369
+       ],
+       "axis_B": [
+        0.14721,
+        0.0,
+        0.9891
+       ],
+       "area_mm2": 6.5973
+      },
+      "floor_centre_B_xz": [
+       -224.2716,
+       6.2369
+      ],
+      "mouth_centre_B_xz": [
+       -224.1244,
+       7.226
+      ],
+      "floor_plane": {
+       "normal_B": [
+        0.14721,
+        0.0,
+        0.9891
+       ],
+       "area_mm2_per_half": 6.9272
+      },
+      "y_band_this_half": [
+       0.0,
+       2.1
+      ],
+      "y_band_both_halves": [
+       -2.1,
+       2.1
+      ],
+      "notch_on_y0_outline_B_xz": [
+       [
+        -226.3488,
+        6.5461
+       ],
+       [
+        -226.2015,
+        7.5352
+       ],
+       [
+        -222.1945,
+        5.9278
+       ],
+       [
+        -222.0473,
+        6.9169
+       ]
+      ],
+      "notch_length_along_tab_at_y": "2 * sqrt(2.1^2 - y^2): 4.2 at y 0, 0 at |y| 2.1 (derived from the cylinder)",
+      "tab_top_edge_without_the_notch_B_xz": [
+       [
+        -222.0473,
+        6.9169
+       ],
+       [
+        -226.2015,
+        7.5352
+       ]
+      ],
+      "tab_top_edge_note": "from |y| 2.1 to 5.25 the tab top is this straight line (it lies on a line of the y +5.25 face outline to 0.0000 mm)",
+      "what_bears_there": "not established (a spring seat by its shape: assumed)",
+      "provenance": "CAD (raw_latch_cuts_v3.json: faces and edges of the feature, feature dimensions); the notch length law is derived"
+     },
+     "y0_outline_vs_other_faces": {
+      "sampled_points_of_the_y_3.75_and_y_5.25_outlines_outside_the_y0_outline": 51,
+      "of_which_in_the_spot_face_notch": 51,
+      "deepest_mm": 1.0,
+      "meaning": "apart from the spot-face notch, the y 0 outline contains the outlines of the other planar y faces (sampled, tolerance 0.01 mm)",
+      "provenance": "derived"
+     },
+     "source": "TriggerLeft: D1@Boss-Extrude1 = 5.25 (mid-plane y 0 to the outer face), D1@Cut-Extrude5 = 1.50 (blade lowered to |y| 3.75), Cut-Extrude3 (spot face, D1@Sketch8 = 4.2, D1 = 1.0). TriggerRight is the mirrored TriggerLeft body (features Stock 'TriggerLeft1', Mirror1) with two counterbores D1@Sketch7 = 5.8 / D2@Sketch7 = 3.1",
+     "not_prismatic": "the blade is not a plain 3.75 mm slab. Its edges carry VarFillet1 (radii 0 to 5 mm), Fillet7 R20 and 0.5 mm chamfers, so the flat at |y| 3.75 is much smaller than the blade outline: flat 119.1 mm2 (exact face area), against outline at y 0 minus lobe outline = 317.4 mm2. The band outline above is the mid-plane section. It is the largest section everywhere except at the spot face on the rear tab (`spot_face`: the notch belongs to |y| < 2.1 only); the blade section narrows toward |y| 3.75. The rounded surfaces themselves are not in this file (the CAD-01 mesh has them).",
      "provenance": "CAD (faces, feature dimensions); band limits derived from the two extrusion depths"
     },
     "edge_treatments": [
@@ -7302,7 +7433,8 @@
        "outline": "outer loop of the face at y 0 (the whole part, finger blade included)",
        "lowest_z_B": -42.9349,
        "max_radius_from_pivot_mm": 49.0344,
-       "outline_area_mm2": 669.989
+       "outline_area_mm2": 669.989,
+       "exception": "the rectangular notch of the y 0 outline on the rear tab, corners B(x, z) [[-226.3488, 6.5461], [-226.2015, 7.5352], [-222.1945, 5.9278], [-222.0473, 6.9169]], is the spot face Cut-Extrude3 and exists for |y| < 2.1 only, narrowing to nothing at |y| 2.1. From |y| 2.1 to 3.75 use the y 0 outline with the notch closed by the straight tab edge [-222.0473, 6.9169] -> [-226.2015, 7.5352]. See `spot_face`."
       },
       {
        "y_from": -3.75,
@@ -7313,8 +7445,94 @@
        "outline_area_mm2": 352.568
       }
      ],
-     "source": "TriggerLeft: D1@Boss-Extrude1 = 5.25 (mid-plane y 0 to the outer face), D1@Cut-Extrude5 = 1.50 (blade lowered to |y| 3.75). TriggerRight is the mirrored TriggerLeft body (features Stock 'TriggerLeft1', Mirror1) with two counterbores D1@Sketch7 = 5.8 / D2@Sketch7 = 3.1",
-     "not_prismatic": "the blade is not a plain 3.75 mm slab. Its edges carry VarFillet1 (radii 0 to 5 mm), Fillet7 R20 and 0.5 mm chamfers, so the flat at |y| 3.75 is much smaller than the blade outline: flat 106.4 mm2 (exact face area), against outline at y 0 minus lobe outline = 317.4 mm2. The band outline above is the mid-plane (largest) section; the section narrows toward |y| 3.75. The rounded surfaces themselves are not in this file (the CAD-01 mesh has them).",
+     "spot_face": {
+      "feature": "Cut-Extrude3 of TriggerLeft (TriggerRight carries it through Mirror1)",
+      "what": "a d4.2 spot face 1.0 deep on top of the rear tab, 8 to 10 mm behind the trigger pivot, axis in the mid-plane and normal to the tab top face. Each half holds half of it",
+      "dimensions": {
+       "D1@Sketch8@TriggerLeft": 4.2,
+       "D1@Cut-Extrude3@TriggerLeft": 1.0,
+       "end_condition": "blind, one direction"
+      },
+      "cylinder": {
+       "r": 2.1,
+       "axis_point_B": [
+        -224.2716,
+        -0.0,
+        6.2369
+       ],
+       "axis_B": [
+        0.14721,
+        0.0,
+        0.9891
+       ],
+       "area_mm2": 6.5973
+      },
+      "floor_centre_B_xz": [
+       -224.2716,
+       6.2369
+      ],
+      "mouth_centre_B_xz": [
+       -224.1244,
+       7.226
+      ],
+      "floor_plane": {
+       "normal_B": [
+        0.14721,
+        0.0,
+        0.9891
+       ],
+       "area_mm2_per_half": 6.9272
+      },
+      "y_band_this_half": [
+       -2.1,
+       0.0
+      ],
+      "y_band_both_halves": [
+       -2.1,
+       2.1
+      ],
+      "notch_on_y0_outline_B_xz": [
+       [
+        -226.3488,
+        6.5461
+       ],
+       [
+        -226.2015,
+        7.5352
+       ],
+       [
+        -222.1945,
+        5.9278
+       ],
+       [
+        -222.0473,
+        6.9169
+       ]
+      ],
+      "notch_length_along_tab_at_y": "2 * sqrt(2.1^2 - y^2): 4.2 at y 0, 0 at |y| 2.1 (derived from the cylinder)",
+      "tab_top_edge_without_the_notch_B_xz": [
+       [
+        -222.0473,
+        6.9169
+       ],
+       [
+        -226.2015,
+        7.5352
+       ]
+      ],
+      "tab_top_edge_note": "from |y| 2.1 to 5.25 the tab top is this straight line (it lies on a line of the y -5.25 face outline to 0.0000 mm)",
+      "what_bears_there": "not established (a spring seat by its shape: assumed)",
+      "provenance": "CAD (raw_latch_cuts_v3.json: faces and edges of the feature, feature dimensions); the notch length law is derived"
+     },
+     "y0_outline_vs_other_faces": {
+      "sampled_points_of_the_y_3.75_and_y_5.25_outlines_outside_the_y0_outline": 51,
+      "of_which_in_the_spot_face_notch": 51,
+      "deepest_mm": 1.0,
+      "meaning": "apart from the spot-face notch, the y 0 outline contains the outlines of the other planar y faces (sampled, tolerance 0.01 mm)",
+      "provenance": "derived"
+     },
+     "source": "TriggerLeft: D1@Boss-Extrude1 = 5.25 (mid-plane y 0 to the outer face), D1@Cut-Extrude5 = 1.50 (blade lowered to |y| 3.75), Cut-Extrude3 (spot face, D1@Sketch8 = 4.2, D1 = 1.0). TriggerRight is the mirrored TriggerLeft body (features Stock 'TriggerLeft1', Mirror1) with two counterbores D1@Sketch7 = 5.8 / D2@Sketch7 = 3.1",
+     "not_prismatic": "the blade is not a plain 3.75 mm slab. Its edges carry VarFillet1 (radii 0 to 5 mm), Fillet7 R20 and 0.5 mm chamfers, so the flat at |y| 3.75 is much smaller than the blade outline: flat 106.4 mm2 (exact face area), against outline at y 0 minus lobe outline = 317.4 mm2. The band outline above is the mid-plane section. It is the largest section everywhere except at the spot face on the rear tab (`spot_face`: the notch belongs to |y| < 2.1 only); the blade section narrows toward |y| 3.75. The rounded surfaces themselves are not in this file (the CAD-01 mesh has them).",
      "provenance": "CAD (faces, feature dimensions); band limits derived from the two extrusion depths"
     },
     "edge_treatments": "as TriggerLeft (mirrored body); own features: counterbores only",
@@ -7338,7 +7556,7 @@
    "nut": "y -3.4 .. 3.4 (the 3 mm slot of the nut head does not reach this point)",
    "sear": "y -5.25 .. 5.25",
    "contact_width_mm": 6.8,
-   "edge_breaks_not_in_this_width": "nut Fillet1/Fillet4 R0.5, Fillet5 R1.5; sear Chamfer1 0.2 x 45 deg: which edges carry them was not read"
+   "edge_breaks_not_in_this_width": "nut Fillet1/Fillet4 R0.5, Fillet5 R1.5; sear Chamfer1 0.2 x 45 deg: which edges carry them was not read by the CAD lane. The auditor located them (ops/audits/CAD-02.2.md, AUD-M read, not repeated here): the nut fillets are on the head around the string slot (z 19.6 and above) and the sear chamfer is at the nose and the tail across the full width, already in the outline; none shortens the contact in y"
   },
   "provenance": "derived from CAD outlines in the saved Load pose. Nut and sear are rotationally free in the CAD (CAD-01): this is the contact in the pose as saved, not a solved latched pose"
  },
@@ -8202,7 +8420,17 @@
      },
      "difference_per_half_mm": -1.685,
      "what_changed": "the kink arc centre moved from y 5.352 to y 3.5236 (x unchanged at -182.143), so the straight is 1.828 shorter, the span 0.688 longer and the cam wrap 0.520 shorter. The cam-end tail and loop are unchanged. z dropped 0.121 (the Load cam z error, see cam_and_string_z).",
-     "why": "not established. Sketch2 has three driving dimensions (D1 12.0, D3 1.5, D4 1.5) and none of them is 3.5236 or 5.352. Its external references are in-context: LeftCam edges (plane and splines), the PX2 Right Plane (line) and a vertex of A. Slider/NutV2 (point). The kink is therefore positioned by relations, one of them to the nut, and the nut is free to turn in the CAD. No NutV2 vertex coincides in (x, y) with a sketch point within 0.01 mm (raw_nut_vertices_v2.json), so which relation carries the 3.5236 was not found.",
+     "why": {
+      "today": "read from the sketch relations (raw_primary_relations_v3.json). The straight and the span meet at a sketch corner point B(-183.6433, 4.9000) (relation AtIntersect). D3@Sketch2 = 1.5 is a distance between that corner and an entity outside the sketch; the only point reference of the sketch is a NutV2 vertex, and NutV2's side faces are at y +-3.4: 3.4 + 1.5 = 4.9. So the string centreline turns one string radius outboard of the nut's side face. D4@Sketch2 = 1.5 is the radius of the kink arc, tangent to both lines. The arc centre y follows: corner y - R tan(sweep / 2) = 4.9000 - 1.5 tan(85.079 / 2) = 3.5236 (read 3.5236). The straight also carries Horizontal and Fixed relations (3 Fixed relations in the sketch).",
+      "corner_point_B": [
+       -183.6433,
+       4.9
+      ],
+      "which_nut_vertex": "not identified: the relation's outside entity does not give its coordinates through the API. The nearest NutV2 vertex in (x, y) is [-183.9204, 3.4, 10.9404], 1.5254 mm from the corner, so D3 is not a point-to-point distance to it; it reads as a distance along y from the y 3.4 face.",
+      "2026-11-29": "the same construction on the 2026-11-29 read puts the corner at y 6.750, that is 5.250 + 1.5. The sear and the trigger are 5.25 wide per side; the sketch relations of that day were not kept, so what the reference was then is not established (derived from the handoff read, not read).",
+      "reading": "the kink moved because its reference changed from about y 5.25 to the NutV2 side face at y 3.4. The CAD string of today is drawn for the 6.8 mm wide NutV2. Whether the draw-force model should follow is STR's decision (derived reading; request filed).",
+      "provenance": "CAD (relations, dimensions); the 2026-11-29 corner and the reading are derived"
+     },
      "consequence": "the Load primary string in the CAD is 1.69 mm shorter per half than the 166.50 every draw-force number was built on (draw_force geom.py PIN_Y = CROSS = 5.352). No force was recomputed here. Until STR decides, 166.50 is the draw-force input (simulated chain) and 164.810 is what the CAD holds today."
     },
     "positioned_by": {
@@ -8756,8 +8984,95 @@
       "contains": "every non-construction segment of Sketch2, Sketch3 and 3DSketch1"
      },
      "handoff_convention_per_side": {
-      "value": null,
-      "reason": "HANDOFF 3.1 gives 165.02 'in the model's own convention (constant parts dropped)' without listing the segments, and several different subsets of today's segments sum to 165.0 +- 0.03, so the convention cannot be recovered from the number. What can be said: every line, arc and spline length of the secondary read on 2026-11-29 is unchanged today (largest plan deviation 0.0006 mm), so 165.02 still stands for this CAD in whatever convention it was taken."
+      "value": 165.0165,
+      "contains": "construction line from the post centre to the cam end point + two solid splines on the cam + one construction spline to the fixed end. Two of the four segments are construction geometry: this is the model's string line (through the post centre, HANDOFF 3.1 and TRANSLATION_SHEET), not the drawn cable, which goes round the post",
+      "segments": [
+       {
+        "part": "straight from the post centre to the cam end point",
+        "from_B": [
+         -188.1868,
+         27.6769,
+         21.1687
+        ],
+        "to_B": [
+         -79.589,
+         69.5503,
+         21.1689
+        ],
+        "length": 116.3911,
+        "construction": true,
+        "kind": "line"
+       },
+       {
+        "part": "wrap on the cam, first spline",
+        "from_B": [
+         -79.589,
+         69.5503,
+         21.1689
+        ],
+        "to_B": [
+         -50.278,
+         63.7701,
+         21.169
+        ],
+        "length": 31.5124,
+        "construction": false,
+        "kind": "spline"
+       },
+       {
+        "part": "wrap on the cam, second spline",
+        "from_B": [
+         -50.278,
+         63.7701,
+         21.169
+        ],
+        "to_B": [
+         -51.0039,
+         51.5352,
+         21.169
+        ],
+        "length": 13.9621,
+        "construction": false,
+        "kind": "spline"
+       },
+       {
+        "part": "last piece of the wrap to the fixed end",
+        "from_B": [
+         -51.0039,
+         51.5352,
+         21.169
+        ],
+        "to_B": [
+         -53.8337,
+         50.1962,
+         21.169
+        ],
+        "length": 3.1509,
+        "construction": true,
+        "kind": "spline"
+       }
+      ],
+      "convention_source": "Handoff_2026-11-29/code/draw_force/strings.py, secondary(): L = span + s, the span from POST to the tangent point on the secondary pitch curve and s along that curve to its fixed end",
+      "handoff_model": {
+       "L": 165.0199,
+       "span": 116.4167,
+       "wrap": 48.6032,
+       "tangent_point": [
+        -79.565,
+        69.559
+       ],
+       "fixed_point": [
+        -53.8358,
+        50.1946
+       ],
+       "HANDOFF_3.1_value": 165.02,
+       "provenance": "handoff model run 2026-12-01 (tools/read_handoff_secondary_cad02.py), not a CAD read; it uses arcs with rounded centres",
+       "span_vs_CAD_line": 0.0256,
+       "wrap_vs_CAD_splines": -0.0222
+      },
+      "difference_CAD_minus_handoff_model_mm": -0.0034,
+      "unchanged_since_2026-11-29": "every line, arc and spline length of the secondary read on 2026-11-29 is unchanged today (largest plan deviation 0.0006 mm)",
+      "correction": "the second issue (commit ea5f7ac) left this value empty, saying the convention could not be recovered from the number. It is written in the handoff code (audit CAD-02.2 finding 1)."
      },
      "provenance": "derived: sums of CAD sketch segment lengths"
     },
@@ -8936,7 +9251,51 @@
        18.0001,
        22.0001
       ],
-      "source": "cylindrical face R 7.5 of the component (axis along z)"
+      "shape": "revolved part (Revolve1 of Sketch1), NOT a plain R 7.5 post: an R 1.5 cable groove on the R 7.5 circle at mid-height, between two lips",
+      "groove": {
+       "surface": "torus about the knob axis",
+       "centre_B": [
+        -188.1868,
+        27.6769,
+        20.0001
+       ],
+       "axis_B": [
+        0.0,
+        -0.0,
+        -1.0
+       ],
+       "major_r": 7.5,
+       "minor_r": 1.5,
+       "floor_r": 6.0,
+       "face_z_range_B": [
+        18.5256,
+        21.4746
+       ],
+       "face_area_mm2": 168.1573,
+       "dimensions": {
+        "D1@Sketch1@CableKnob": 1.5,
+        "D2@Sketch1@CableKnob": 7.5,
+        "D3@Sketch1@CableKnob": 0.5,
+        "D4@Sketch1@CableKnob": 0.5
+       }
+      },
+      "lips_R7.5_cylinders_z_B": [
+       [
+        18.0001,
+        18.2501
+       ],
+       [
+        21.7501,
+        22.0001
+       ]
+      ],
+      "lip_height_mm": 0.25,
+      "groove_edge_chamfer": {
+       "D1@Chamfer1@CableKnob": 0.25,
+       "angle_deg": 45.0
+      },
+      "screw_hole": "countersunk hole for M6: through d6.4, countersink d12.6",
+      "source": "raw_cableknob_v3.json: every face of the component (torus, two R 7.5 cylinders, chamfer cones, end planes, screw hole) and the part dimensions; axis from the R 7.5 cylinders (raw_misc_v2.json)"
      },
      "CableKnob-2": {
       "axis_B_xy": [
@@ -8948,7 +9307,51 @@
        18.0001,
        22.0001
       ],
-      "source": "cylindrical face R 7.5 of the component (axis along z)"
+      "shape": "revolved part (Revolve1 of Sketch1), NOT a plain R 7.5 post: an R 1.5 cable groove on the R 7.5 circle at mid-height, between two lips",
+      "groove": {
+       "surface": "torus about the knob axis",
+       "centre_B": [
+        -188.1868,
+        -27.7769,
+        20.0001
+       ],
+       "axis_B": [
+        0.0,
+        -0.0,
+        -1.0
+       ],
+       "major_r": 7.5,
+       "minor_r": 1.5,
+       "floor_r": 6.0,
+       "face_z_range_B": [
+        18.5256,
+        21.4746
+       ],
+       "face_area_mm2": 168.1573,
+       "dimensions": {
+        "D1@Sketch1@CableKnob": 1.5,
+        "D2@Sketch1@CableKnob": 7.5,
+        "D3@Sketch1@CableKnob": 0.5,
+        "D4@Sketch1@CableKnob": 0.5
+       }
+      },
+      "lips_R7.5_cylinders_z_B": [
+       [
+        18.0001,
+        18.2501
+       ],
+       [
+        21.7501,
+        22.0001
+       ]
+      ],
+      "lip_height_mm": 0.25,
+      "groove_edge_chamfer": {
+       "D1@Chamfer1@CableKnob": 0.25,
+       "angle_deg": 45.0
+      },
+      "screw_hole": "countersunk hole for M6: through d6.4, countersink d12.6",
+      "source": "raw_cableknob_v3.json: every face of the component (torus, two R 7.5 cylinders, chamfer cones, end planes, screw hole) and the part dimensions; axis from the R 7.5 cylinders (raw_misc_v2.json)"
      }
     },
     "junction_B": [
@@ -8964,8 +9367,10 @@
     "notes": [
      "the loop centre is on the CableKnob-1 axis to 0.0000 mm in (x, y)",
      "the -y cable is a mirror of the +y one about y 0, so its loop centre is at y -27.6769 while CableKnob-2 is at y -27.7769: 0.1000 mm apart. This is the A. Handles 0.05 mm offset (midarm_and_handles_offsets) seen twice.",
-     "the cable centreline radius (7.5) equals the knob cylinder radius (7.5) and the cable z (20.0) lies inside the knob (z 18.0..22.0): as drawn, half the O3 cable section is inside the R 7.5 cylinder. Whether the knob has a groove there was not read (only its cylinders were)."
-    ]
+     "the cable sits in the knob groove: the cable centreline (R 7.5 about the knob axis, z 20.0000, section R 1.5) is the centre circle of the groove torus (major R 7.5, minor R 1.5, centre z 20.0001). Centre circles 0.0001 mm apart on CableKnob-1. This is as designed, not an error.",
+     "on the -y side the mirrored cable is therefore drawn 0.1000 mm off its groove in y (first note)."
+    ],
+    "correction": "the second issue (commit ea5f7ac) said that half the cable section is inside the R 7.5 knob cylinder and listed it as a CAD error. Only the knob's cylinders had been read. The knob has a groove made for this cable (audit CAD-02.2 finding 2); the statement is withdrawn."
    },
    "string_at_nut_Load_B_x": -183.643,
    "secondary_string_rear_end_Load_B_x": -195.687
@@ -9917,6 +10322,41 @@
    "detail": "[(-5.25, 1), (-3.75, 1), (-2.25, 1), (-0.75, 1), (0.0, 1)]"
   },
   {
+   "check": "sear_hole_depth_matches_dimension",
+   "pass": true,
+   "detail": "2.5000 vs 2.5"
+  },
+  {
+   "check": "spot_face_mouth_on_tab_edge_of_lobe_face_TriggerLeft-1",
+   "pass": true,
+   "detail": "0.00004 mm"
+  },
+  {
+   "check": "spot_face_floor_is_half_disc_TriggerLeft-1",
+   "pass": true,
+   "detail": "6.9272 vs 6.9272"
+  },
+  {
+   "check": "y0_outline_contains_other_faces_except_spot_face_TriggerLeft-1",
+   "pass": true,
+   "detail": "51 sampled points outside the y 0 outline, 51 of them in the spot-face notch, deepest 1.0000 mm"
+  },
+  {
+   "check": "spot_face_mouth_on_tab_edge_of_lobe_face_TriggerRight-1",
+   "pass": true,
+   "detail": "0.00004 mm"
+  },
+  {
+   "check": "spot_face_floor_is_half_disc_TriggerRight-1",
+   "pass": true,
+   "detail": "6.9272 vs 6.9272"
+  },
+  {
+   "check": "y0_outline_contains_other_faces_except_spot_face_TriggerRight-1",
+   "pass": true,
+   "detail": "51 sampled points outside the y 0 outline, 51 of them in the spot-face notch, deepest 1.0000 mm"
+  },
+  {
    "check": "trigger_blade_below_lobe",
    "pass": true,
    "detail": "-42.9349 / -17.6706"
@@ -9964,12 +10404,42 @@
   {
    "check": "secondary_loop_on_CableKnob1_axis",
    "pass": true,
-   "detail": "[-188.1868, 27.6769, 20.0] {'axis_B_xy': [-188.1868, 27.6769], 'r': 7.5, 'z_range_B': [18.0001, 22.0001], 'source': 'cylindrical face R 7.5 of the component (axis along z)'}"
+   "detail": "[-188.1868, 27.6769, 20.0] [-188.1868, 27.6769]"
   },
   {
    "check": "secondary_unchanged_in_plan_vs_handoff_read",
    "pass": true,
    "detail": "0.00064"
+  },
+  {
+   "check": "secondary_cable_centreline_is_knob_groove_centre_circle",
+   "pass": true,
+   "detail": "cable [-188.1868, 27.6769, 20.0] r 7.5 vs groove centre [-188.1868, 27.6769, 20.0001] major 7.5 minor 1.5"
+  },
+  {
+   "check": "knob_R7.5_cylinders_are_two_lips_only",
+   "pass": true,
+   "detail": "[[18.0001, 18.2501], [21.7501, 22.0001]]"
+  },
+  {
+   "check": "secondary_handoff_convention_sum_vs_handoff_model",
+   "pass": true,
+   "detail": "165.0165 vs 165.0199"
+  },
+  {
+   "check": "secondary_handoff_convention_chain_is_continuous",
+   "pass": true,
+   "detail": "0.00000"
+  },
+  {
+   "check": "secondary_chain_ends_at_handoff_fixed_point",
+   "pass": true,
+   "detail": "[-53.8337, 50.1962, 21.169] vs [-53.8358, 50.1946]"
+  },
+  {
+   "check": "primary_kink_centre_from_corner_and_fillet",
+   "pass": true,
+   "detail": "3.5236 vs 3.5236, corner [-183.6433, 4.9]"
   },
   {
    "check": "secondary_run_joins_loop_legs",

@@ -13,6 +13,12 @@ Rework after audit CAD-02.1 (2026-12-01): raw_*_v2.json are second reads of the 
 all component transforms, latch part features and faces). handoff_*.json are copies of two
 files of Handoff_2026-11-29/data used only for comparisons.
 
+Rework after audit CAD-02.2 (2026-12-01): raw_*_v3.json are third reads of the same saved CAD
+(CableKnob faces with the cable groove, the faces of TriggerLeft Cut-Extrude3 and Sear
+Cut-Extrude1, the secondary Sketch2 splines with their end points, the relations of the primary
+Sketch2). handoff_secondary_model.json is the output of the handoff draw-force model
+(tools/read_handoff_secondary_cad02.py), used only for a comparison.
+
 Provenance vocabulary (same as the CAD-01 pack): geometry "CAD" (nominal design geometry read
 from the model, nothing measured); "derived" (computed here from CAD geometry, method stated);
 "assumed" (a value in the CAD that is itself an assumption, e.g. a material card).
@@ -67,6 +73,11 @@ CARD = load("raw_limb_material_card.json")
 NUTV = load("raw_nut_vertices_v2.json")
 HO_LATCH = load("handoff_latch_config_new_carriage_nut_frame.json")
 HO_STR = load("handoff_px2_strings_load.json")
+KNOB = load("raw_cableknob_v3.json")
+CUTS = load("raw_latch_cuts_v3.json")
+SECSEG = load("raw_secondary_segments_v3.json")
+PRIREL = load("raw_primary_relations_v3.json")
+HO_SEC = load("handoff_secondary_model.json")
 CAD00 = json.load(open(ROOT / "data/cad_snapshots/2026-11-30_CAD-00_positions.json", encoding="utf-8"))
 
 
@@ -488,20 +499,139 @@ def _fd(comp, name):
     return [v for n, v, _ in LATF[comp]["dimensions"] if n.startswith(name + "@")][0]
 
 
+def pt_seg(q, a, b):
+    """Distance from point q to the segment a-b (2D)."""
+    vx, vz = b[0] - a[0], b[1] - a[1]
+    L2 = vx * vx + vz * vz
+    t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((q[0] - a[0]) * vx + (q[1] - a[1]) * vz) / L2))
+    return math.dist(q, (a[0] + t * vx, a[1] + t * vz))
+
+
+def pt_poly(q, pts):
+    return min(pt_seg(q, a, b) for a, b in zip(pts, pts[1:] + pts[:1]))
+
+
+def outside_of(inner_segs, outer_segs, tol=0.01):
+    """Sampled points of one outline that lie outside another outline by more than tol: [(depth, point)]."""
+    outer, _ = chain(outer_segs)
+    rows = []
+    probe = []
+    for sg in inner_segs:   # straight edges are sampled along their length too (sample() gives their two ends only)
+        if sg["type"] == "line":
+            probe += [(sg["p0"][0] + (sg["p1"][0] - sg["p0"][0]) * i / 60, sg["p0"][1] + (sg["p1"][1] - sg["p0"][1]) * i / 60) for i in range(61)]
+        else:
+            probe += sample(sg, 60)
+    for q in probe:
+        if not inside(q, outer):
+            d = pt_poly(q, outer)
+            if d > tol:
+                rows.append((d, q))
+    return rows
+
+
+def _xz(q):
+    return [q[0], q[2]]
+
+
+def spot_face(comp, sgn):
+    """Cut-Extrude3 of TriggerLeft (mirrored in TriggerRight): a d4.2 spot face on the rear tab, centred on the mid-plane."""
+    key = "A. Slider-1/TriggerLeft-1" if sgn > 0 else "A. Slider-1/TriggerRight-1"
+    cyl = [f for f in CUTS[key]["faces"] if f["kind"] == "cylinder" and abs(f["r_mm"] - 2.1) < 1e-3][0]
+    L = CUTS["A. Slider-1/TriggerLeft-1"]
+    floor = [f for f in L["faces"] if f["kind"] == "plane"][0]
+    dd = {d[0].split("@")[0] + "@" + d[0].split("@")[1]: d[1] for d in L["dimensions"]}
+    circ = [e for e in cyl["edges"] if e["circle"]]
+    mouth = max(circ, key=lambda e: e["c_B"][2]); bottom = min(circ, key=lambda e: e["c_B"][2])
+    ylo, yhi = sorted([cyl["box_B_lo"][1] + 0.0, cyl["box_B_hi"][1] + 0.0])
+    corners = sorted({tuple(_xz(e[k])) for e in cyl["edges"] for k in ("p0_B", "p1_B")})
+    tab_a, tab_b = _xz(mouth["p0_B"]), _xz(mouth["p1_B"])
+    lobe = outer_loop(comp, sgn * 5.25)
+    on_lobe = max(min(pt_seg(q, sg["p0"], sg["p1"]) for sg in lobe if sg["type"] == "line") for q in (tab_a, tab_b))
+    CHECKS.append(check(f"spot_face_mouth_on_tab_edge_of_lobe_face_{comp.split('/')[-1]}", on_lobe < 2e-3, f"{on_lobe:.5f} mm"))
+    CHECKS.append(check(f"spot_face_floor_is_half_disc_{comp.split('/')[-1]}", abs(floor["area_mm2"] - math.pi * 2.1 ** 2 / 2) < 2e-3 and abs(dd["D1@Sketch8"] - 4.2) < 1e-6,
+                        f'{floor["area_mm2"]} vs {math.pi * 2.1 ** 2 / 2:.4f}'))
+    return {
+        "feature": "Cut-Extrude3 of TriggerLeft (TriggerRight carries it through Mirror1)",
+        "what": "a d%.1f spot face %.1f deep on top of the rear tab, 8 to 10 mm behind the trigger pivot, axis in the mid-plane and normal to the tab top face. Each half holds half of it" % (dd["D1@Sketch8"], dd["D1@Cut-Extrude3"]),
+        "dimensions": {"D1@Sketch8@TriggerLeft": dd["D1@Sketch8"], "D1@Cut-Extrude3@TriggerLeft": dd["D1@Cut-Extrude3"], "end_condition": "blind, one direction"},
+        "cylinder": {"r": cyl["r_mm"], "axis_point_B": cyl["axis_point_B"], "axis_B": cyl["axis_B"], "area_mm2": cyl["area_mm2"]},
+        "floor_centre_B_xz": _xz(bottom["c_B"]), "mouth_centre_B_xz": _xz(mouth["c_B"]),
+        "floor_plane": {"normal_B": floor["normal_B"], "area_mm2_per_half": floor["area_mm2"]},
+        "y_band_this_half": [ylo, yhi],
+        "y_band_both_halves": [-2.1, 2.1],
+        "notch_on_y0_outline_B_xz": [list(c) for c in corners],
+        "notch_length_along_tab_at_y": "2 * sqrt(2.1^2 - y^2): 4.2 at y 0, 0 at |y| 2.1 (derived from the cylinder)",
+        "tab_top_edge_without_the_notch_B_xz": [tab_a, tab_b],
+        "tab_top_edge_note": "from |y| 2.1 to 5.25 the tab top is this straight line (it lies on a line of the y %+.2f face outline to %.4f mm)" % (sgn * 5.25, on_lobe),
+        "what_bears_there": "not established (a spring seat by its shape: assumed)",
+        "provenance": "CAD (raw_latch_cuts_v3.json: faces and edges of the feature, feature dimensions); the notch length law is derived",
+    }
+
+
+def sear_hole():
+    S_ = CUTS["A. Slider-1/Sear-1"]
+    cyl = [f for f in S_["faces"] if f["kind"] == "cylinder"][0]
+    floor = [f for f in S_["faces"] if f["kind"] == "plane"][0]
+    dd = {d[0].split("@")[0] + "@" + d[0].split("@")[1]: d[1] for d in S_["dimensions"]}
+    cs = sorted((e["c_B"] for e in cyl["edges"]), key=lambda c: c[2])
+    fl, mo = _xz(cs[0]), _xz(cs[1])
+    ax = [(fl[0] - mo[0]) / math.dist(fl, mo), (fl[1] - mo[1]) / math.dist(fl, mo)]   # into the material
+    outl, _ = chain(outer_loop(SEAR, 5.25))
+    # material left behind the floor: march from the floor centre along the hole axis until the sear outline is left
+    t = 0.0
+    while inside((fl[0] + ax[0] * t, fl[1] + ax[1] * t), outl) and t < 20:
+        t += 1e-3
+    perp = (-ax[1], ax[0])
+    wall = min(pt_poly((fl[0] + perp[0] * u, fl[1] + perp[1] * u), outl) for u in [-0.8 + 0.01 * i for i in range(161)])
+    CHECKS.append(check("sear_hole_depth_matches_dimension", abs(math.dist(fl, mo) - dd["D1@Cut-Extrude1"]) < 2e-3 and abs(cyl["r_mm"] * 2 - dd["D1@Sketch2"]) < 1e-6,
+                        f'{math.dist(fl, mo):.4f} vs {dd["D1@Cut-Extrude1"]}'))
+    return {
+        "feature": "Cut-Extrude1 of Sear",
+        "what": "a d%.1f blind hole %.1f deep on the mid-plane, drilled into the sloped top face of the sear tail. It makes no face normal to y and changes no y-face outline" % (dd["D1@Sketch2"], dd["D1@Cut-Extrude1"]),
+        "dimensions": {"D1@Sketch2@Sear": dd["D1@Sketch2"], "D2@Sketch2@Sear": dd["D2@Sketch2"], "D1@Cut-Extrude1@Sear": dd["D1@Cut-Extrude1"], "end_condition": "blind, one direction"},
+        "r": cyl["r_mm"], "y_band": [-cyl["r_mm"], cyl["r_mm"]],
+        "mouth_centre_B_xz": mo, "floor_centre_B_xz": fl, "axis_into_material_B_xz": [round(ax[0], 5), round(ax[1], 5)],
+        "floor_area_mm2": floor["area_mm2"],
+        "box_B": {"x": [cyl["box_B_lo"][0], cyl["box_B_hi"][0]], "z": [cyl["box_B_lo"][2], cyl["box_B_hi"][2]]},
+        "material_behind_the_floor": {"along_the_hole_axis_mm": round(t, 3), "least_distance_floor_to_sear_outline_mm": round(wall, 3),
+                                      "provenance": "derived: floor centre and floor edge (CAD) against the sear outline of the y +-5.25 faces; a section under 2 mm in a loaded part, for TRIG to judge"},
+        "what_goes_in_it": "not established (a spring seat by its shape: assumed)",
+        "provenance": "CAD (raw_latch_cuts_v3.json)",
+    }
+
+
 def trigger_stack(comp, sgn):
     a0, a375, a525 = _lv(comp, 0.0), _lv(comp, sgn * 3.75), _lv(comp, sgn * 5.25)
+    sf = spot_face(comp, sgn)
+    # where is the y 0 outline NOT the largest section? every point of the other y-face outlines that lies outside it
+    exc = []
+    for yy in (sgn * 5.25, sgn * 3.75):
+        for f in faces(comp):
+            if abs(f["y"] - yy) < 1e-3:
+                for lp in f["loops"]:
+                    if lp["outer"]:
+                        exc += [(d, q, yy) for d, q in outside_of(lp["segments"], outer_loop(comp, 0.0))]
+    in_notch = [e for e in exc if -226.45 < e[1][0] < -221.95 and 5.75 < e[1][1] < 7.70]
+    CHECKS.append(check(f"y0_outline_contains_other_faces_except_spot_face_{comp.split('/')[-1]}", len(exc) > 0 and len(in_notch) == len(exc),
+                        f"{len(exc)} sampled points outside the y 0 outline, {len(in_notch)} of them in the spot-face notch, deepest {max([e[0] for e in exc], default=0):.4f} mm"))
     g0 = [l for l in a0["loops"] if l["outer"]][0]["polygon_area_mm2"]
     g525 = [l for l in a525["loops"] if l["outer"]][0]["polygon_area_mm2"]
     return {
         "bands": [
             {"y_from": 0.0, "y_to": sgn * 3.75, "outline": "outer loop of the face at y 0 (the whole part, finger blade included)",
-             "lowest_z_B": a0["lowest_z_B"], "max_radius_from_pivot_mm": a0["max_radius_from_pivot_mm"], "outline_area_mm2": g0},
+             "lowest_z_B": a0["lowest_z_B"], "max_radius_from_pivot_mm": a0["max_radius_from_pivot_mm"], "outline_area_mm2": g0,
+             "exception": "the rectangular notch of the y 0 outline on the rear tab, corners B(x, z) %s, is the spot face Cut-Extrude3 and exists for |y| < 2.1 only, narrowing to nothing at |y| 2.1. From |y| 2.1 to 3.75 use the y 0 outline with the notch closed by the straight tab edge %s -> %s. See `spot_face`."
+                          % (sf["notch_on_y0_outline_B_xz"], sf["tab_top_edge_without_the_notch_B_xz"][0], sf["tab_top_edge_without_the_notch_B_xz"][1])},
             {"y_from": sgn * 3.75, "y_to": sgn * 5.25, "outline": f"outer loop of the face at y {sgn * 5.25:+.2f} (upper lobe only)",
              "lowest_z_B": a525["lowest_z_B"], "max_radius_from_pivot_mm": a525["max_radius_from_pivot_mm"], "outline_area_mm2": g525},
         ],
-        "source": "TriggerLeft: D1@Boss-Extrude1 = %.2f (mid-plane y 0 to the outer face), D1@Cut-Extrude5 = %.2f (blade lowered to |y| 3.75). TriggerRight is the mirrored TriggerLeft body (features Stock 'TriggerLeft1', Mirror1) with two counterbores D1@Sketch7 = 5.8 / D2@Sketch7 = 3.1"
+        "spot_face": sf,
+        "y0_outline_vs_other_faces": {"sampled_points_of_the_y_3.75_and_y_5.25_outlines_outside_the_y0_outline": len(exc), "of_which_in_the_spot_face_notch": len(in_notch),
+                                      "deepest_mm": round(max([e[0] for e in exc], default=0.0), 4),
+                                      "meaning": "apart from the spot-face notch, the y 0 outline contains the outlines of the other planar y faces (sampled, tolerance 0.01 mm)", "provenance": "derived"},
+        "source": "TriggerLeft: D1@Boss-Extrude1 = %.2f (mid-plane y 0 to the outer face), D1@Cut-Extrude5 = %.2f (blade lowered to |y| 3.75), Cut-Extrude3 (spot face, D1@Sketch8 = 4.2, D1 = 1.0). TriggerRight is the mirrored TriggerLeft body (features Stock 'TriggerLeft1', Mirror1) with two counterbores D1@Sketch7 = 5.8 / D2@Sketch7 = 3.1"
                   % (_fd(TRL, "D1@Boss-Extrude1"), _fd(TRL, "D1@Cut-Extrude5")),
-        "not_prismatic": "the blade is not a plain 3.75 mm slab. Its edges carry VarFillet1 (radii 0 to 5 mm), Fillet7 R20 and 0.5 mm chamfers, so the flat at |y| 3.75 is much smaller than the blade outline: flat %.1f mm2 (exact face area), against outline at y 0 minus lobe outline = %.1f mm2. The band outline above is the mid-plane (largest) section; the section narrows toward |y| 3.75. The rounded surfaces themselves are not in this file (the CAD-01 mesh has them)."
+        "not_prismatic": "the blade is not a plain 3.75 mm slab. Its edges carry VarFillet1 (radii 0 to 5 mm), Fillet7 R20 and 0.5 mm chamfers, so the flat at |y| 3.75 is much smaller than the blade outline: flat %.1f mm2 (exact face area), against outline at y 0 minus lobe outline = %.1f mm2. The band outline above is the mid-plane section. It is the largest section everywhere except at the spot face on the rear tab (`spot_face`: the notch belongs to |y| < 2.1 only); the blade section narrows toward |y| 3.75. The rounded surfaces themselves are not in this file (the CAD-01 mesh has them)."
                          % (a375["face_area_mm2_net_of_holes_all_faces_at_this_y"], g0 - g525),
         "provenance": "CAD (faces, feature dimensions); band limits derived from the two extrusion depths",
     }
@@ -509,7 +639,7 @@ def trigger_stack(comp, sgn):
 
 latch = {
     "provenance": "CAD: every planar face normal to y of each latch part, with its y level, outward normal, exact area and loops as true lines and arcs in B (x, z); arcs carry c, r, p0, p1, pm, ccw, span_deg. Spline edges (fillet run-outs) are polylines from the API tessellation and are counted per loop",
-    "how_to_use": "these parts are 2.5D stacks, not single outlines. Use `stack` for the y band each outline is valid in. `outer_loop` (kept from the first issue) is now the outline of the largest section: for the trigger halves it is the mid-plane face y 0, NOT the outer face.",
+    "how_to_use": "these parts are 2.5D stacks, not single outlines. Use `stack` for the y band each outline is valid in. `outer_loop` (kept from the first issue) is the outline of the mid-plane face y 0 for the trigger halves, NOT the outer face. It is the largest section except at the spot face on the rear tab: its notch there is valid for |y| < 2.1 only (`stack.spot_face`, audit CAD-02.2 finding 3). Local cuts that make no y face are listed with their part: trigger `stack.spot_face`, sear `stack.blind_hole`.",
     "correction": "the first issue (commit 6c13c72) gave the trigger halves by their outer face y +-5.25 only. That face is the upper lobe and stops at z -17.67; the finger blade reaches z -42.94 (audit CAD-02.1 finding 1).",
     "parts": {},
 }
@@ -527,7 +657,7 @@ latch["parts"]["Sear-1"] = {
     "layers": _layers[SEAR],
     "stack": {"bands": [{"y_from": -5.25, "y_to": 5.25, "outline": "outer loop of the faces at y +-5.25"}],
               "source": "D1@Boss-Extrude1@Sear = %.1f (mid-plane)" % _fd(SEAR, "D1@Boss-Extrude1"),
-              "not_read": "Cut-Extrude1 (D1 = %.1f, Sketch2 %.1f x %.1f) makes no face normal to y; where it cuts was not read" % (_fd(SEAR, "D1@Cut-Extrude1"), _fd(SEAR, "D1@Sketch2"), _fd(SEAR, "D2@Sketch2")),
+              "blind_hole": sear_hole(),
               "provenance": "CAD"},
     "edge_treatments": edge_treatments(SEAR),
 }
@@ -561,7 +691,7 @@ nut_sear = {
     "radius_from_sear_pivot_mm": round(math.dist(best[2], spv), 4),
     "y_overlap": {"nut": "y -3.4 .. 3.4" + (" less the slot -1.5 .. 1.5" if _in_slot else " (the 3 mm slot of the nut head does not reach this point)"),
                   "sear": "y -5.25 .. 5.25", "contact_width_mm": round(6.8 - (3.0 if _in_slot else 0.0), 3),
-                  "edge_breaks_not_in_this_width": "nut Fillet1/Fillet4 R0.5, Fillet5 R1.5; sear Chamfer1 0.2 x 45 deg: which edges carry them was not read"},
+                  "edge_breaks_not_in_this_width": "nut Fillet1/Fillet4 R0.5, Fillet5 R1.5; sear Chamfer1 0.2 x 45 deg: which edges carry them was not read by the CAD lane. The auditor located them (ops/audits/CAD-02.2.md, AUD-M read, not repeated here): the nut fillets are on the head around the string slot (z 19.6 and above) and the sear chamfer is at the nose and the tail across the full width, already in the outline; none shortens the contact in y"},
     "provenance": "derived from CAD outlines in the saved Load pose. Nut and sear are rotationally free in the CAD (CAD-01): this is the contact in the pose as saved, not a solved latched pose",
 }
 # trigger finger: the blade is on the mid-plane face (y 0); the outer face y +-5.25 is the upper lobe only
@@ -823,11 +953,27 @@ _half_ho = round(sum(_ho_parts.values()), 3)
 _to_fork = round(_half_now + min(_solid_spl) + _tail["length"], 3)
 _loop = round(2 * _legs[0]["length"] + max(x for x in _solid_spl if x != _wrap_len), 3)
 _knobs = {}
+_kd = {d[0].split("@CableKnob")[0]: d[1] for d in KNOB["CableKnob_part"]["dimensions"]}
 for _k, _v in MISC["cable_knobs"].items():
     _c = [c for c in _v["cylinders"] if abs(c["rayon"] - 0.0075) < 1e-6][0]
-    _knobs[_k.split("/")[-1]] = {"axis_B_xy": [round(_c["origine"][0], 4), round(_c["origine"][1], 4)], "r": round(_c["rayon"] * 1000, 4),
-                                 "z_range_B": [round(_v["box_world_mm"][2], 4), round(_v["box_world_mm"][5], 4)],
-                                 "source": "cylindrical face R 7.5 of the component (axis along z)"}
+    _kf = KNOB[_k]["faces"]
+    _tor = [f for f in _kf if f["kind"] == "torus"]
+    if len(_tor) != 1:
+        FAILS.append(f"{_k}: {len(_tor)} torus faces")
+    _tor = _tor[0]
+    _lips = sorted(([f["box_B_lo"][2], f["box_B_hi"][2]] for f in _kf if f["kind"] == "cylinder" and abs(f["r_mm"] - 7.5) < 1e-6), key=lambda z: z[0])
+    _knobs[_k.split("/")[-1]] = {
+        "axis_B_xy": [round(_c["origine"][0], 4), round(_c["origine"][1], 4)], "r": round(_c["rayon"] * 1000, 4),
+        "z_range_B": [round(_v["box_world_mm"][2], 4), round(_v["box_world_mm"][5], 4)],
+        "shape": "revolved part (Revolve1 of Sketch1), NOT a plain R 7.5 post: an R %.1f cable groove on the R %.1f circle at mid-height, between two lips" % (_tor["minor_r_mm"], _tor["major_r_mm"]),
+        "groove": {"surface": "torus about the knob axis", "centre_B": _tor["centre_B"], "axis_B": _tor["axis_B"], "major_r": _tor["major_r_mm"], "minor_r": _tor["minor_r_mm"],
+                   "floor_r": round(_tor["major_r_mm"] - _tor["minor_r_mm"], 4), "face_z_range_B": [_tor["box_B_lo"][2], _tor["box_B_hi"][2]], "face_area_mm2": _tor["area_mm2"],
+                   "dimensions": {"D1@Sketch1@CableKnob": _kd["D1@Sketch1"], "D2@Sketch1@CableKnob": _kd["D2@Sketch1"], "D3@Sketch1@CableKnob": _kd["D3@Sketch1"], "D4@Sketch1@CableKnob": _kd["D4@Sketch1"]}},
+        "lips_R7.5_cylinders_z_B": _lips,
+        "lip_height_mm": round(_lips[0][1] - _lips[0][0], 4),
+        "groove_edge_chamfer": {"D1@Chamfer1@CableKnob": _kd["D1@Chamfer1"], "angle_deg": round(math.degrees(_kd["D2@Chamfer1"] / 1000), 3)},
+        "screw_hole": "countersunk hole for M6: through d%.1f, countersink d%.1f" % (_kd["Thru Hole Dia.@Sketch3"], _kd["Near C'Sink Dia.@Sketch3"]),
+        "source": "raw_cableknob_v3.json: every face of the component (torus, two R 7.5 cylinders, chamfer cones, end planes, screw hole) and the part dimensions; axis from the R 7.5 cylinders (raw_misc_v2.json)"}
 _post = [a for a in sec3["arcs"] if not a["construction"]][0]
 _J = sec3d["lines"][0]["p0_B"] if sec3d["lines"][0]["p0_B"][0] < sec3d["lines"][0]["p1_B"][0] else sec3d["lines"][0]["p1_B"]
 _camend = sec3d["lines"][0]["p1_B"] if _J == sec3d["lines"][0]["p0_B"] else sec3d["lines"][0]["p0_B"]
@@ -837,6 +983,46 @@ _now_sec_pts = [q[:2] for row in (sec2, sec3) for l in row["lines"] for q in (l[
                [q[:2] for a in sec3["arcs"] for q in (a["p0_B"], a["p1_B"], a["c_B"])]
 _sec_dev = max(min(math.dist(q, w) for w in _now_sec_pts) for q in _ho_sec_pts)
 _k1 = _knobs["CableKnob-1"]; _k2 = _knobs["CableKnob-2"]
+
+# secondary length in the handoff convention (strings.py secondary(): span from the post centre + wrap to the fixed point)
+_ssk = SECSEG["sketches"]["Sketch2"]
+_sA, _sT = _ssk["sketch_to_model"], SECSEG["T"]
+
+
+def _sk_to_B(q):
+    m = [(q[0] * _sA[0 + j] + q[1] * _sA[3 + j] + q[2] * _sA[6 + j] + _sA[9 + j]) * 1000 for j in range(3)]
+    return part_to_B(m, _sT)
+
+
+_sspl = [{"p0_B": _sk_to_B(g["p0_sketch_m"]), "p1_B": _sk_to_B(g["p1_sketch_m"]), "length": round(g["length_mm"], 4), "construction": g["construction"]}
+         for g in _ssk["segments"] if g["type"] == 3]
+_cline = [l for l in sec2["lines"] if l["construction"] and l["length"] > 100][0]
+_c_post, _c_cam = sorted((_cline["p0_B"], _cline["p1_B"]), key=lambda q: q[0])
+_sec_chain = [{"part": "straight from the post centre to the cam end point", "from_B": _c_post, "to_B": _c_cam, "length": _cline["length"], "construction": True, "kind": "line"}]
+_sec_chain_gap = math.dist(_c_post[:2], _post["c_B"][:2])
+_at = _c_cam
+for _want_constr, _label in [(False, "wrap on the cam, first spline"), (False, "wrap on the cam, second spline"), (True, "last piece of the wrap to the fixed end")]:
+    _cand = [g for g in _sspl if g["construction"] == _want_constr and min(math.dist(g["p0_B"], _at), math.dist(g["p1_B"], _at)) < 2e-3
+             and not any(abs(g["length"] - c["length"]) < 1e-6 for c in _sec_chain)]
+    if len(_cand) != 1:
+        FAILS.append(f"secondary handoff chain: {len(_cand)} candidates for '{_label}' at {_at}")
+    _g = _cand[0]
+    _nxt = _g["p1_B"] if math.dist(_g["p0_B"], _at) < 2e-3 else _g["p0_B"]
+    _sec_chain_gap = max(_sec_chain_gap, min(math.dist(_g["p0_B"], _at), math.dist(_g["p1_B"], _at)))
+    _sec_chain.append({"part": _label, "from_B": _at, "to_B": _nxt, "length": _g["length"], "construction": _g["construction"], "kind": "spline"})
+    _at = _nxt
+_sec_ho_sum = round(sum(c["length"] for c in _sec_chain), 4)
+
+# what places the primary kink: relations of Sketch2 (raw_primary_relations_v3.json)
+_rels = PRIREL["relations"]
+_d3 = [r for r in _rels if r.get("dimension") and r["dimension"][0].startswith("D3@Sketch2")][0]
+_corner_sk = [e["point_sketch_mm"] for e in _d3["entities"] if "point_sketch_mm" in e][0]
+_corner_B = [round(-_corner_sk[1], 4), round(_corner_sk[0], 4)]          # B = (-y, x) of the part
+_kink_y_pred = _corner_B[1] - _kink["r"] * math.tan(math.radians(_kink["sweep_deg"]) / 2)
+_fixed_rel = [r for r in _rels if r["type_name"].endswith("FIXED")]
+# the same corner in the 2026-11-29 read: the span line produced to the straight (x of the string at the nut)
+_hs0, _hs1 = _ho_span[1][:2], _ho_span[2][:2]
+_ho_corner_y = _hs0[1] + (_ho_straight[1][0] - _hs0[0]) * (_hs1[1] - _hs0[1]) / (_hs1[0] - _hs0[0])
 
 strings = {
     "provenance": "CAD: sketch lines, arcs and spline lengths of the in-context Load string parts (ISketch.GetLines2 / GetArcs2 / GetSketchSegments, raw_string_sketches_v2.json), mapped to B with the component transform (B = (-y, x, z) of the part). Cable posts from the CableKnob cylinders. Sums are derived and say which segments they contain",
@@ -869,7 +1055,15 @@ strings = {
                 "what_changed": "the kink arc centre moved from y %.3f to y %.4f (x unchanged at %.3f), so the straight is %.3f shorter, the span %.3f longer and the cam wrap %.3f shorter. The cam-end tail and loop are unchanged. z dropped %.3f (the Load cam z error, see cam_and_string_z)."
                                 % (_ho_arc[3][1], _kink["c_B"][1], _kink["c_B"][0], _ho_parts["straight"] - _now_parts["straight"],
                                    _now_parts["span"] - _ho_parts["span"], _ho_parts["cam_spline"] - _now_parts["cam_spline"], _ho_arc[3][2] - _kink["c_B"][2]),
-                "why": "not established. Sketch2 has three driving dimensions (D1 12.0, D3 1.5, D4 1.5) and none of them is 3.5236 or 5.352. Its external references are in-context: LeftCam edges (plane and splines), the PX2 Right Plane (line) and a vertex of A. Slider/NutV2 (point). The kink is therefore positioned by relations, one of them to the nut, and the nut is free to turn in the CAD. No NutV2 vertex coincides in (x, y) with a sketch point within 0.01 mm (raw_nut_vertices_v2.json), so which relation carries the 3.5236 was not found.",
+                "why": {
+                    "today": "read from the sketch relations (raw_primary_relations_v3.json). The straight and the span meet at a sketch corner point B(%.4f, %.4f) (relation AtIntersect). D3@Sketch2 = 1.5 is a distance between that corner and an entity outside the sketch; the only point reference of the sketch is a NutV2 vertex, and NutV2's side faces are at y +-3.4: 3.4 + 1.5 = %.1f. So the string centreline turns one string radius outboard of the nut's side face. D4@Sketch2 = 1.5 is the radius of the kink arc, tangent to both lines. The arc centre y follows: corner y - R tan(sweep / 2) = %.4f - 1.5 tan(%.3f / 2) = %.4f (read %.4f). The straight also carries Horizontal and Fixed relations (%d Fixed relations in the sketch)."
+                             % (_corner_B[0], _corner_B[1], _corner_B[1], _corner_B[1], _kink["sweep_deg"], _kink_y_pred, _kink["c_B"][1], len(_fixed_rel)),
+                    "corner_point_B": _corner_B,
+                    "which_nut_vertex": "not identified: the relation's outside entity does not give its coordinates through the API. The nearest NutV2 vertex in (x, y) is %s, %.4f mm from the corner, so D3 is not a point-to-point distance to it; it reads as a distance along y from the y 3.4 face." % (PRIREL["nut_vertices_within_1.6mm_xy_of_corner_B(-183.6433,4.9)"][0]["vertex_B"], PRIREL["nut_vertices_within_1.6mm_xy_of_corner_B(-183.6433,4.9)"][0]["dist_xy_to_corner_mm"]),
+                    "2026-11-29": "the same construction on the 2026-11-29 read puts the corner at y %.3f, that is %.3f + 1.5. The sear and the trigger are 5.25 wide per side; the sketch relations of that day were not kept, so what the reference was then is not established (derived from the handoff read, not read)." % (_ho_corner_y, _ho_corner_y - 1.5),
+                    "reading": "the kink moved because its reference changed from about y 5.25 to the NutV2 side face at y 3.4. The CAD string of today is drawn for the 6.8 mm wide NutV2. Whether the draw-force model should follow is STR's decision (derived reading; request filed).",
+                    "provenance": "CAD (relations, dimensions); the 2026-11-29 corner and the reading are derived",
+                },
                 "consequence": "the Load primary string in the CAD is %.2f mm shorter per half than the 166.50 every draw-force number was built on (draw_force geom.py PIN_Y = CROSS = 5.352). No force was recomputed here. Until STR decides, 166.50 is the draw-force input (simulated chain) and %.3f is what the CAD holds today." % (_half_ho - _half_now, _half_now),
             },
             "positioned_by": {"dimensions": [d[:2] for d in SDIM[PRI]["dimensions"] if d[2] == "ProfileFeature"],
@@ -894,7 +1088,18 @@ strings = {
                                                 "contains": "construction line of Sketch2 from the cam end point to the post centre (the handoff's 'string line through the post centre')"},
                 "all_solid_segments_per_side": {"value": round(sec2["solid_total_mm"] + sec3["solid_total_mm"] + sec3d["solid_total_mm"], 4),
                                                 "contains": "every non-construction segment of Sketch2, Sketch3 and 3DSketch1"},
-                "handoff_convention_per_side": {"value": None, "reason": "HANDOFF 3.1 gives 165.02 'in the model's own convention (constant parts dropped)' without listing the segments, and several different subsets of today's segments sum to 165.0 +- 0.03, so the convention cannot be recovered from the number. What can be said: every line, arc and spline length of the secondary read on 2026-11-29 is unchanged today (largest plan deviation %.4f mm), so 165.02 still stands for this CAD in whatever convention it was taken." % _sec_dev},
+                "handoff_convention_per_side": {
+                    "value": _sec_ho_sum,
+                    "contains": "construction line from the post centre to the cam end point + two solid splines on the cam + one construction spline to the fixed end. Two of the four segments are construction geometry: this is the model's string line (through the post centre, HANDOFF 3.1 and TRANSLATION_SHEET), not the drawn cable, which goes round the post",
+                    "segments": _sec_chain,
+                    "convention_source": "Handoff_2026-11-29/code/draw_force/strings.py, secondary(): L = span + s, the span from POST to the tangent point on the secondary pitch curve and s along that curve to its fixed end",
+                    "handoff_model": {"L": HO_SEC["L"], "span": HO_SEC["span"], "wrap": HO_SEC["wrap"], "tangent_point": HO_SEC["tangent_point"], "fixed_point": HO_SEC["fixed_point"],
+                                      "HANDOFF_3.1_value": 165.02, "provenance": "handoff model run 2026-12-01 (tools/read_handoff_secondary_cad02.py), not a CAD read; it uses arcs with rounded centres",
+                                      "span_vs_CAD_line": round(HO_SEC["span"] - _cline["length"], 4), "wrap_vs_CAD_splines": round(HO_SEC["wrap"] - (_sec_ho_sum - _cline["length"]), 4)},
+                    "difference_CAD_minus_handoff_model_mm": round(_sec_ho_sum - HO_SEC["L"], 4),
+                    "unchanged_since_2026-11-29": "every line, arc and spline length of the secondary read on 2026-11-29 is unchanged today (largest plan deviation %.4f mm)" % _sec_dev,
+                    "correction": "the second issue (commit ea5f7ac) left this value empty, saying the convention could not be recovered from the number. It is written in the handoff code (audit CAD-02.2 finding 1).",
+                },
                 "provenance": "derived: sums of CAD sketch segment lengths",
             },
             "positioned_by": {"dimensions": [d[:2] for d in SDIM[SEC]["dimensions"] if d[2] == "ProfileFeature"],
@@ -931,9 +1136,12 @@ strings = {
                 "the loop centre is on the CableKnob-1 axis to %.4f mm in (x, y)" % math.dist(_post["c_B"][:2], _k1["axis_B_xy"]),
                 "the -y cable is a mirror of the +y one about y 0, so its loop centre is at y %.4f while CableKnob-2 is at y %.4f: %.4f mm apart. This is the A. Handles 0.05 mm offset (midarm_and_handles_offsets) seen twice."
                 % (-_post["c_B"][1], _k2["axis_B_xy"][1], abs(-_post["c_B"][1] - _k2["axis_B_xy"][1])),
-                "the cable centreline radius (%.1f) equals the knob cylinder radius (%.1f) and the cable z (%.1f) lies inside the knob (z %.1f..%.1f): as drawn, half the O3 cable section is inside the R 7.5 cylinder. Whether the knob has a groove there was not read (only its cylinders were)."
-                % (_post["r"], _k1["r"], _post["c_B"][2], _k1["z_range_B"][0], _k1["z_range_B"][1]),
+                "the cable sits in the knob groove: the cable centreline (R %.1f about the knob axis, z %.4f, section R 1.5) is the centre circle of the groove torus (major R %.1f, minor R %.1f, centre z %.4f). Centre circles %.4f mm apart on CableKnob-1. This is as designed, not an error."
+                % (_post["r"], _post["c_B"][2], _k1["groove"]["major_r"], _k1["groove"]["minor_r"], _k1["groove"]["centre_B"][2],
+                   math.hypot(math.dist(_post["c_B"][:2], _k1["groove"]["centre_B"][:2]), _post["c_B"][2] - _k1["groove"]["centre_B"][2])),
+                "on the -y side the mirrored cable is therefore drawn %.4f mm off its groove in y (first note)." % abs(-_post["c_B"][1] - _k2["groove"]["centre_B"][1]),
             ],
+            "correction": "the second issue (commit ea5f7ac) said that half the cable section is inside the R 7.5 knob cylinder and listed it as a CAD error. Only the knob's cylinders had been read. The knob has a groove made for this cable (audit CAD-02.2 finding 2); the statement is withdrawn.",
         },
         "string_at_nut_Load_B_x": round(-STRB[PRI]["bodies"][0]["box_part_mm"][4] + 1.5, 3),
         "secondary_string_rear_end_Load_B_x": round(-STRB[SEC]["bodies"][0]["box_part_mm"][4] + 1.5, 3),
@@ -944,8 +1152,16 @@ CHECKS += [
           f'{strings["anchors"]["primary"]["on_centreline_at_nut_B"]} vs {strings["anchors"]["string_at_nut_Load_B_x"]}'),
     check("primary_half_handoff_file_reproduces_166.50", abs(_half_ho - 166.50) < 0.01, str(_half_ho)),
     check("primary_solid_total_is_path_plus_loop", abs(pri["solid_total_mm"] - (_to_fork + _loop)) < 5e-3, f'{pri["solid_total_mm"]} vs {_to_fork} + {_loop}'),
-    check("secondary_loop_on_CableKnob1_axis", math.dist(_post["c_B"][:2], _k1["axis_B_xy"]) < 1e-3 and abs(_post["r"] - 7.5) < 1e-3, f'{_post["c_B"]} {_k1}'),
+    check("secondary_loop_on_CableKnob1_axis", math.dist(_post["c_B"][:2], _k1["axis_B_xy"]) < 1e-3 and abs(_post["r"] - 7.5) < 1e-3, f'{_post["c_B"]} {_k1["axis_B_xy"]}'),
     check("secondary_unchanged_in_plan_vs_handoff_read", _sec_dev < 2e-3, f"{_sec_dev:.5f}"),
+    check("secondary_cable_centreline_is_knob_groove_centre_circle",
+          abs(_post["r"] - _k1["groove"]["major_r"]) < 1e-3 and abs(_post["c_B"][2] - _k1["groove"]["centre_B"][2]) < 1e-3 and abs(_k1["groove"]["minor_r"] - 1.5) < 1e-6
+          and math.dist(_post["c_B"][:2], _k1["groove"]["centre_B"][:2]) < 1e-3, f'cable {_post["c_B"]} r {_post["r"]} vs groove centre {_k1["groove"]["centre_B"]} major {_k1["groove"]["major_r"]} minor {_k1["groove"]["minor_r"]}'),
+    check("knob_R7.5_cylinders_are_two_lips_only", all(len(k["lips_R7.5_cylinders_z_B"]) == 2 and k["lip_height_mm"] < 0.3 for k in _knobs.values()), str(_k1["lips_R7.5_cylinders_z_B"])),
+    check("secondary_handoff_convention_sum_vs_handoff_model", abs(_sec_ho_sum - HO_SEC["L"]) < 0.01 and abs(HO_SEC["L"] - 165.02) < 0.005, f'{_sec_ho_sum} vs {HO_SEC["L"]}'),
+    check("secondary_handoff_convention_chain_is_continuous", _sec_chain_gap < 2e-3, f"{_sec_chain_gap:.5f}"),
+    check("secondary_chain_ends_at_handoff_fixed_point", math.dist(_sec_chain[-1]["to_B"][:2], HO_SEC["fixed_point"]) < 0.01, f'{_sec_chain[-1]["to_B"]} vs {HO_SEC["fixed_point"]}'),
+    check("primary_kink_centre_from_corner_and_fillet", abs(_kink_y_pred - _kink["c_B"][1]) < 2e-3 and abs(_corner_B[1] - (3.4 + 1.5)) < 2e-3, f'{_kink_y_pred:.4f} vs {_kink["c_B"][1]}, corner {_corner_B}'),
     check("secondary_run_joins_loop_legs", all(min(math.dist(_J, l["p0_B"]), math.dist(_J, l["p1_B"])) < 1e-3 for l in sec3["lines"]), str(_J)),
 ]
 cam_load_T = TR["components"]["A. Cam-1/LeftCam-1"]["Load"]["T_mm"]
@@ -1096,7 +1312,7 @@ snap = {
     },
     "source": {
         "assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM (file time 2026-11-30 07:04, unchanged since CAD-00)",
-        "opened": "read-only (OpenDoc6 options Silent|ReadOnly), configuration Load as saved; Preload shown once in the first session for the mate states and cam/string z, then CloseAllDocuments(True) and reopened; rework session: three read-only opens, each closed with CloseAllDocuments(True); nothing saved. PX2.SLDASM file time 1796018673.264 (2026-11-30 07:04:33) before and after",
+        "opened": "read-only (OpenDoc6 options Silent|ReadOnly), configuration Load as saved; Preload shown once in the first session for the mate states and cam/string z, then CloseAllDocuments(True) and reopened; rework session: three read-only opens, each closed with CloseAllDocuments(True); second rework session (after audit CAD-02.2): one read-only open, whats_wrong empty, save flag False at close, closed with CloseAllDocuments(True); nothing saved. PX2.SLDASM file time 1796018673.264 (2026-11-30 07:04:33) before and after",
         "load_pose_vs_CAD00": load_pose_check,
         "backup_zip": "OneDrive\\PX2\\_backups\\PX2_backup_2026-12-01_CAD-02_SW.zip (157 files, testzip None, sha256 0c6b1d17ae6df78a904ef1d8fa003780ee10b492fc0d9ba4b3b919f8baa5543e)",
         "raw": "data/cad_exports/2026-12-01_CAD-02_raw/",
