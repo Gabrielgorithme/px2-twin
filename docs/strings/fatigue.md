@@ -112,7 +112,7 @@ Requests filed: CAD (the contact that governs is the retainer flat on the compre
 ## Strain-life data, axial coupons
 
 ### [S97] EE series: pultruded blade skins, not unidirectional strip
-Mandell & Samborsky, SAND97-3002. The EE materials were cut from pultruded wind-turbine blades; "EE was from an early run", EEA, EEB and EEC from later positions on the blade. The source gives the layup: **[M/±45/0]ₛ**, mat on the outside, and the shares by fabric weight (pdf p.143). These five are the only pultruded materials in that database. None is a match for a unidirectional strip: 29 to 43 % of the reinforcement is mat and ±45°.
+Mandell & Samborsky, SAND97-3002. The EE materials were cut from pultruded wind-turbine blades; "EE was from an early run", EEA, EEB and EEC from the blade positions shown in its Fig. 44. The source gives the layup: **[M/±45/0]ₛ**, mat on the outside, and the shares by fabric weight (pdf p.143). These five are the only pultruded materials in that database. None is a match for a unidirectional strip: 29 to 43 % of the reinforcement is mat and ±45°.
 
 | Material | Resin | V_f % | 0° / ±45° / mat, % | E, GPa | static ε_t, % | static ε_c, % | Coupon |
 |---|---|---|---|---|---|---|---|
