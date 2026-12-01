@@ -19,16 +19,18 @@ springs, friction, E and Sy are `assumed`. Nothing measured, nothing validated. 
 |---|---|---|---|---|---|---|
 | (a) as committed, z 16 | 8.500 | 20 | 16 | 5 (600 N μ .15, 30.03–30.89 N) | 0 | pass |
 | **(b) NutV2, z 16 (recommended)** | 8.971 | 19 | 16 | 8 (600 N μ .15, 31.05–32.38 N) | 0 (min 33.7°) | pass |
-| (c) NutV2, bore to z 17 | 7.970 | 20 | 16 | 0 | 12 (μ .30, 14.2–16.0° < 16.7°) | pass |
+| (c) NutV2, bore to z 17 | 7.970 | 20 | 16 | 0 | 12 at every step level /1–/16 (μ .30, 14.93–16.04° < 16.70°); 2 not established (nominal μ .30: 16.655–16.765°) | pass |
 
   R4/R7 fail at μ 0.30 on every route (dry; release relies on oil), R4 also at μ 0.15 on mc777_55 / _102 (0.289–0.297).
-  Worse of the two pivots (b, c): R4 20, R7 16, R8 8, push 12 of 48.
+  Worse of the two pivots (b, c): R4 20, R7 16, R8 8, push 12 of 48 (+ 2 not established).
 - (c) also moves six holes and leaves SliderBody_MidPlate2 0.06 mm of wall (1.00 as built).
 - Sear tail with the blind hole: 92.3 MPa at the mouth (600 N, μ 0.30), 83.9 without the hole, against 138 (6061, CAD)
   / 251.5 (7075) MPa: R9(d) passes. The 0.201 mm wall at the hole mouth is listed for TRIG-09.
-- **The closing push angle (latching phase) is not step-independent**: its minimum moves ≤ 2° on v3 and 5° on the
-  as-built at z 17 between step, half and quarter step; v3c17 nominal μ 0.30 16.73 → 16.66° (< 16.70). Break, R3, R4,
-  hold and pull hold to ≤ 0.00024°, 0.00016 mm, 0.01 N.
+- **The closing push angle (latching phase, `relax()`) is not step-independent**: spread over step levels up to 2.4°
+  on v3, 5.1° on asbuilt17, non-monotone. A push status is counted only where it is the same at every level computed
+  (/1, /2, /4 everywhere; /8, /16 on v3c17 μ 0.30 and asbuilt17: 22 runs added). v3c17 nominal μ 0.30 is **not
+  established** (16.734 / 16.675 / 16.659 / 16.655 / 16.765°, limit 16.70°). Doc §8.1, `nut_pivot_push_steps.md`.
+  Convergence task requested: SUP-1796158780. Break, R3, R4, hold and pull hold to ≤ 0.00024°, 0.00016 mm, 0.01 N.
 - Found on the way: the CAD assigns 6061-T6 to all four latch parts; the nut screw has 0.15 mm radial play in NutV2;
   MidPlate2's 1.0 mm wall at the nut screw (request to CAD).
 
@@ -37,7 +39,7 @@ springs, friction, E and Sy are `assumed`. Nothing measured, nothing validated. 
 |---|---|---|---|---|
 | 1 | Bore, screw, plate holes coaxial at B(−185.9867, 16.0); where the simulator polygon and 17.0 come from; outline and pivot of the as-built parts and of v3 | PASS | simulator nut = `Handoff_2026-11-29/data/latch_geom_nut_frame.json` "nut", frame N origin = nut axis of `Nut_Slider_study.step` = B z 17.0; as-built drawn and run about the bore; v3 candidate = that nut placed at z 16 (1.0 mm below) + v3 features about z 16 | doc §1, `nut_pivot_nut_bases.png`; CAD-02 `nut_pivot` (merged) |
 | 2 | As-built on CAD outlines (NutV2, Sear, both trigger halves by y layer) about the bore; old polygon only as labelled comparison | PASS | asbuilt16/17 from the merged CAD-02 snapshot via TRIG-16's loader (no second reader); trigger bands y 1.0 / 3.0 / 4.5 / bracket identical; legacy17 labelled comparison | doc §3; `python docs/trigger_v3/nut_pivot_study.py audit_out/trig14/runs.jsonl 4 main,tband` then `nut_pivot_tables.py` |
-| 3 | True runs at both pivots, v3 nominal + worst 20, μ 0.05/0.15/0.30, 517/600 N: capture, break, R3, R4, R7, hold, pull, string arm; side by side; status changes listed; worse of the pivots | PASS (rules themselves FAIL as listed) | 48 runs per route + 18 as-built; flips: R8 (8, z 16 fails), push (12, z 17 fails), R4 (1); worse: R4 20, R7 16, R8 8, push 12 of 48 | doc §4, `nut_pivot_tables.md` |
+| 3 | True runs at both pivots, v3 nominal + worst 20, μ 0.05/0.15/0.30, 517/600 N: capture, break, R3, R4, R7, hold, pull, string arm; side by side; status changes listed; worse of the pivots | PASS (rules themselves FAIL as listed) | 48 runs per route + 18 as-built; flips: R8 (8, z 16 fails), push (12, z 17 fails at every step level; 2 more not established), R4 (1); worse: R4 20, R7 16, R8 8, push 12 + 2 not established of 48 | doc §4, `nut_pivot_tables.md` |
 | 4 | ≥ 3 alternatives with numbers and CAD cost; pick by NS 5.6 | PASS | (a)/(b)/(c) table; pick (b); (c): MidPlate2 wall 1.00 → 0.06, nut wall 2.50 → 2.39, six holes | doc §6; `nut_pivot_bore_walls.py` |
 | 5 | Item 2: latched nut-sear contact vs corners, both pivots, tolerance extremes, next to R3 | PASS (R1 FAILS on the as-built, reported) | as-built: on the sear's vertex (0.000), 1.138 from the nut corner (0.988 with the screw play); v3: patch edge ≥ 1.173 mm, R3 ≥ 0.846 | doc §5, §3.2 |
 | 6 | Nothing relaxed; frozen presets untouched; pivot change via CORE | PASS | `git diff --name-status origin/main...HEAD`: no file under data/, no check or test edited; generator default unchanged (test); CORE-1796148262 | doc §6, §10 |

@@ -17,16 +17,19 @@ preset was changed.
   every string-driven force rises 5.5 %.
 - **v3, worse of the two pivots (routes b and c, nominal + 7 worst instances, μ 0.05/0.15/0.30, 517/600 N, 48 runs
   each):** R4 fails 20 of 48 (all μ 0.30, and 4 at μ 0.15: min 0.289 mm), R7 fails 16 of 48 (all μ 0.30: 4.24–4.52°),
-  R8 fails 8 of 48 (z 16, 600 N, μ 0.15: 31.05–32.38 N > 30), the twin's closing-push check fails 12 of 48 (z 17, μ 0.30:
-  14.2–16.0° < 16.7°). R1, R3, R6, capture and interference pass everywhere.
+  R8 fails 8 of 48 (z 16, 600 N, μ 0.15: 31.05–32.38 N > 30), the twin's closing-push check fails 12 of 48 at every step
+  level computed (z 17, μ 0.30, six instances: 14.2–16.0° at the preset step, never above 16.04° from step /1 to /16,
+  limit 16.70°) and is **not established** on 2 of 48 (z 17 nominal μ 0.30, both loads: 16.655–16.765° across the
+  levels, on both sides of the limit; §8.1). R1, R3, R6, capture and interference pass everywhere.
 - **The dry contact (μ 0.30) fails R4 and R7 on every route: the release relies on oil** (unchanged from TRIG-11).
 - Break, R3, R4, hold and pull are step- and lattice-independent on every run (≤ 0.00024°, ≤ 0.00016 mm, ≤ 0.01 N).
-  **The closing push angle is not** (latching phase): its minimum moves by up to 2° on v3 and 5° on the as-built at z 17
-  between step, half and quarter step (§8).
+  **The closing push angle is not** (latching phase, `relax()`): its value moves by up to 2.4° on v3 and 5.1° on the
+  as-built at z 17 between step levels, non-monotone (§8.1). A push status is counted here only where it is the same at
+  every step level computed; a latching-phase convergence task is requested (SUP-1796158780).
 - **Recommended route: (b)**, v3 re-derived on NutV2 about the bore as built. The supervisor picks (Gabriel 2026-12-01).
   Its one new failure against (c) is R8 at 600 N, μ 0.15, by 1.0–2.4 N: the pull budget TRIG-04 owns. (c) moves six
   holes, leaves 0.06 mm of SliderBody_MidPlate2 wall unless that plate's end arc is re-centred, and fails the dry
-  closing push.
+  closing push on six of the seven worst instances at every step level (at nominal: not established).
 
 ## 1. Where the simulator nut and its z 17.0 come from, and what each design is drawn with
 
@@ -136,7 +139,7 @@ position), pull 0 N (twin `latch_trigger_pull` FAIL at 0 N), at both pivots, eve
 N_ns, N_st are the latched forces of the legacy force evaluator (what the twin reports); with no held trigger position
 they are the forces at the latched pose, not a holding state. Rules failing on the as-built parts at **both** pivots:
 R1, R3, R4, R6, R7, R8 and the twin's interference check (legacy closer into NutV2 at μ 0.05 / 0.15; string squeezed
-between nut and slider at μ 0.30); at z 17 also the closing push at μ 0.30. Between the pivots only the push changes
+between nut and slider at μ 0.30); at z 17 also the closing push at μ 0.30 (FAIL at every step level /1 to /16: 14.03–16.55°, §8.1). Between the pivots only the push changes
 status (27.4° at z 16, 14.0° at z 17). The legacy polygons differ from the CAD exactly where it matters: the legacy
 trigger meets the sear with a flat under a flat (hold +1.83°, the value D11 recorded for "today's design"); the CAD
 trigger's Fillet1 sits in the sear's R 1.25 notch.
@@ -307,14 +310,16 @@ table, grouped):
 | rule | where | z 16 (b) | z 17 (c) |
 |---|---|---|---|
 | R8 (D5: ≤ 30 N at μ 0.15, both loads) | 600 N, μ 0.15, all 8 cases | FAIL 31.05–32.38 N | PASS 27.11–28.28 N |
-| twin closing push (wedging limit atan μ = 16.7° at μ 0.30) | μ 0.30, both loads: pivot_nut[z]−0.048, mc777_55, _102, _163, _131, _193 (and nominal at half / quarter step, §8) | PASS 33.7–36.1° | FAIL 14.2–16.0° |
+| twin closing push (wedging limit atan μ = 16.7° at μ 0.30) | μ 0.30, both loads: pivot_nut[z]−0.048, mc777_55, _102, _163, _131, _193 | PASS 33.7–36.1° (every level) | FAIL 14.2–16.0° at the preset step, 14.93–16.04° over steps /1 to /16 (FAIL at every level, §8.1) |
+| twin closing push | μ 0.30, both loads: nominal | PASS 35.8° (every level) | not established: 16.734 / 16.675 / 16.659 / 16.655 / 16.765° at step /1, /2, /4, /8, /16 |
 | R4 (≥ 0.3 mm) | mc777_102, 600 N, μ 0.15 | PASS 0.301 | FAIL 0.297 |
 
-Nominal at z 17, μ 0.30: push 16.73° against 16.70°, 0.03° of margin. R12 as the brief writes it (≥ 12°) passes on all
+Nominal at z 17, μ 0.30: push 16.73° against 16.70° at the preset step, but below the limit at /2, /4 and /8 and above
+it at /16: its status is not established until the latching phase converges (SUP-1796158780). R12 as the brief writes it (≥ 12°) passes on all
 three routes (min 14.2°); the twin's wedging check is stricter at μ 0.30 and is the one reported.
 
 **Worse of the two pivots** (b and c, 48 (case, μ, load) each): R4 fails 20 (z 16: 19, z 17: 20), R7 16 (16 / 16),
-R8 8 (8 / 0), closing push 12 (0 / 12); capture, R1, R3, R6 and interference 0. Rules are judged on the worse until this
+R8 8 (8 / 0), closing push 12 FAIL at every step level + 2 not established (0 / 12 + 2); capture, R1, R3, R6 and interference 0. Rules are judged on the worse until this
 task has passed audit.
 
 **Torque arm of the string** about the pivot (string centre height minus pivot height, latched): v3a16 8.500 mm,
@@ -351,7 +356,7 @@ waived. All three v3 routes keep the patch edge ≥ 1.17 mm from any corner (R1 
 | plates and screw | none | none | five plate holes and the M3x35-23-1 screw move. OutPlateV2 wall 5.5 → 4.5; MidPlateV2 (both) to the slot 2.82 → 2.74, to the x −189.5 step 2.01 (unchanged); **MidPlate2 (both) 1.00 → 0.06 mm** to their front end arc R 2.5, centred on today's bore: the arc must be re-centred too |
 | v3 sear pivot (a new hole anyway) | z 9.590 | z 9.590 | z 10.590 (derive() follows the nut) |
 | string arm | 8.50 (not the CAD's) | 8.97 (CAD 9.08) | 7.97 |
-| fails, worse of the 48 runs | R4 20, R7 16, R8 5 | R4 19, R7 16, **R8 8** | R4 20, R7 16, **closing push 12** |
+| fails, worse of the 48 runs | R4 20, R7 16, R8 5 | R4 19, R7 16, **R8 8** | R4 20, R7 16, **closing push 12** (FAIL at every step level; 2 more not established) |
 | allowed by the task? | no: new pivot with the old polygon | yes | yes |
 
 Pick **(b)** by North Star 5.6: CAD numbers over assumptions (the NutV2 outline and the bore as built; Gabriel: the
@@ -362,8 +367,10 @@ only because its string arm is 1.0 mm shorter; it is the weaker mechanism on clo
 2026-12-01). The other routes stay on this branch as generator parameters: `nut_pivot_cases.v3_spec("a16" | "b16" |
 "c17")` rebuilds each, so no separate alt branch is needed.
 
-No preset was written. If (b) is picked, the dated preset is a new spec (`trigger_v3.generate` with `nut_base:
-"cad_nutv2"`, `nut_base_outline_B` from `nut_pivot_cases.nutv2_outline_B()`, `nut_pivot_B: [-185.9867, 16.0]`) and a preset pointing to it, both CORE's. The as-built preset with the
+No preset was written. If (b) is picked, the dated preset points to the committed spec
+`docs/trigger_v3/nut_pivot_v3b16_spec.json` (`trigger_v3.generate` with `nut_base: "cad_nutv2"`, `nut_base_outline_B`
+= the CAD NutV2 outline in `nut_pivot_nutv2_outline_B.json`, `nut_pivot_B: [-185.9867, 16.0]`), copied by CORE
+(CORE-1796158719). The as-built preset with the
 CAD outlines and the bore at 16.0 together is requested the same way (§10).
 
 ## 7. TriggerSpringSupport-1 and the CAD-03 zones
@@ -392,7 +399,8 @@ preset's steps (0.05 mm / 0.125°), hold lattice 2^-6°, outlines as in §3–§
 
 | design | variant | runs | largest change: break ° / R3 mm / R4 mm / pull N | rule status changed |
 |---|---|---|---|---|
-| v3a16, v3b16, v3c17 | step /2 and /4 (nominal + 7 instances × 3 μ, 517 N) | 3 × 48 | 0.00024 / 0 / 0.00012 / 0.01 | only the closing push of v3c17 nominal μ 0.30 (below) |
+| v3a16, v3b16, v3c17 | step /2 and /4 (nominal + 7 instances × 3 μ, 517 N) | 3 × 48 | 0.00024 / 0 / 0.00012 / 0.01 | only the closing push of v3c17 nominal μ 0.30 (§8.1) |
+| v3c17 (8 cases, μ 0.30), asbuilt17 (nominal, 3 μ) | step /8 and /16, closing push only (517 N) | 22 | — | none beyond the line above (§8.1) |
 | every design | hold lattice 2^-8 and 2^-10° (nominal × 3 μ, 517 N) | 36 | 0 / 0 / 0 / 0 | none |
 | asbuilt16, asbuilt17 | outline chord 0.0005 mm (default 0.002) | 12 | 0 / 6e-5 / 6e-5 / 0 | none |
 | asbuilt16, asbuilt17 | trigger band y 1.0, y 4.5 lobe, y 4.5 bracket | 36 | 0 / 0 / 0 / 0 | none |
@@ -401,13 +409,34 @@ preset's steps (0.05 mm / 0.125°), hold lattice 2^-6°, outlines as in §3–§
 The break moves by at most one break-lattice step (2^-12° = 0.00024°), R3/R4 by ≤ 0.00016 mm, the pull by ≤ 0.01 N,
 the hold angle not at all: TRIG-01's step and lattice independence holds on every run reported.
 
-**Not step-independent: the closing push angle** (latching phase, `relax()`, which TRIG-01 did not touch). Minimum over
-the 8 cases and 3 μ, at step / half / quarter: v3a16 26.12 / 25.91 / 25.91°; v3b16 33.72 / 35.80 / 35.80°; v3c17
-14.22 / 15.16 / 14.08°; asbuilt16 27.43 / 27.46 / 27.43°; asbuilt17 13.87 / **8.75** / 13.88°. v3c17 nominal μ 0.30:
-16.73 / 16.68 / 16.66° against 16.70: it passes at the preset step and fails when refined, so route (c) fails the dry
-closing push at nominal as well. The route comparison does not depend on it (b ≥ 33.7° at every step, c ≤ 17.1°). The
-push numbers in this doc are at the preset step and carry an uncertainty of about 2° (5° on asbuilt17); a latching-phase
-convergence task is listed in the report.
+**Not step-independent: the closing push angle** (latching phase, `relax()`, which TRIG-01 did not touch).
+
+### 8.1 Closing push across step levels (audit TRIG-14.1 finding 1)
+
+`nut_pivot_push_steps.py audit_out/trig14/runs.jsonl` → `nut_pivot_push_steps.md` (every (design, case, μ) with its
+value at each step level). Steps /1, /2, /4 on every design; /8 and /16 added (22 runs, set `pushfine` of
+`nut_pivot_study.py`) where the push sits near the limit: v3c17 at μ 0.30, all 8 cases, and asbuilt17 nominal. The push
+does not depend on the string force (517 and 600 N equal on every pair at the preset step), so each 517 N value stands
+for both loads. The limit is the twin's, atan μ (16.70° at μ 0.30), unchanged.
+
+| design | runs (both loads) | PASS at every level | FAIL at every level | not established | largest spread over the levels |
+|---|---|---|---|---|---|
+| v3a16 | 48 | 48 | 0 | 0 | 0.50° (min 25.91°) |
+| v3b16 | 48 | 48 | 0 | 0 | 2.40° (min 33.72°) |
+| v3c17 | 48 | 34 | 12 | 2 | 1.19° |
+| asbuilt16 | 6 | 6 | 0 | 0 | 0.03° |
+| asbuilt17 | 6 | 4 | 2 | 0 | 5.14° (μ 0.05: 8.75° at /2, limit 2.86°) |
+
+- v3c17, μ 0.30, the six failing instances: 14.93–16.04° over all five levels, never above 16.04°, 0.66° under the
+  limit at the closest. Their FAIL holds at every level computed; it is still a value of an unconverged phase.
+- v3c17 nominal, μ 0.30: 16.734 / 16.675 / 16.659 / 16.655 / 16.765° (/1 … /16), on both sides of 16.70°, non-monotone.
+  **Not established**: it is neither counted as a pass nor as a fail. The earlier text ("route (c) fails the dry
+  closing push at nominal as well") is withdrawn.
+- asbuilt17 μ 0.30: 14.03 / 16.55 / 16.53 / 16.53 / 16.53°: FAIL at every level.
+
+The route ranking does not depend on it: (b) is at or above 33.72° at every level, (c) at or below 17.13° at every level.
+A latching-phase convergence task is requested (SUP-1796158780); until it is done, a push within the spread above of its
+limit is not a settled status.
 
 ## 9. What the CAD-12 values change (`2026-12-01_asbuilt_3.json`, read from `origin/task/CAD-12`, not merged)
 
@@ -426,6 +455,13 @@ convergence task is listed in the report.
 - CORE-1796148262: dated presets, outline and pivot together: (1) as-built = asbuilt_2026_12_01 with the CAD-outline
   spec `nut_pivot_asbuilt_spec.json` and the bore B(−185.9867, 16.0); (2) v3 route (b), only if picked. No frozen
   preset, `trigger_v3_candidate` or `frozen_cad_nut_z16` touched.
+- CORE-1796158719 (audit TRIG-14.1 finding 2): corrects item (2) of CORE-1796148262. The route (b) spec is committed as
+  data, `docs/trigger_v3/nut_pivot_v3b16_spec.json` (its parameters carry the CAD NutV2 outline, also in
+  `nut_pivot_nutv2_outline_B.json`; written by `make_v3b16_spec.py`; `test_trig14` checks it regenerates
+  bit-identically). The old recipe without `nut_base_outline_B` raises ValueError by design.
+- SUP-1796158780 (audit finding 1): a TRIG task for latching-phase (`relax()`) convergence of the closing push angle.
+- CORE-1796158820: commit the reviewer's `review_runs/*.jsonl` (git-ignored now) so TRIG-01 / TRIG-14 reproduce from a
+  clean clone.
 - CAD-1796148268: SliderBody_MidPlate2 (both) leave 1.00 mm of wall to their R 2.5 front end arc around the nut screw
   (0.06 mm if the bore moved to z 17); latch parts are 6061-T6 in the CAD against the 7075-T6 basis.
 

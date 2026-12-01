@@ -42,6 +42,9 @@ def jobs(sets):
     if "step" in sets:
         out += [(dsg, c, devs[c], mu, 517.0, k, None) for k in (2.0, 4.0) for dsg in V3 for c in cases for mu in MUS]
         out += [(dsg, "nominal", None, mu, 517.0, k, None) for k in (2.0, 4.0) for dsg in AB + ("legacy17",) for mu in MUS]
+    if "pushfine" in sets:  # audit TRIG-14.1 finding 1: closing push at step /8 and /16 where it sits near atan(mu)
+        out += [("v3c17", c, devs[c], 0.30, 517.0, k, None) for k in (8.0, 16.0) for c in cases]
+        out += [("asbuilt17", "nominal", None, mu, 517.0, k, None) for k in (8.0, 16.0) for mu in MUS]
     if "lattice" in sets:
         out += [(dsg, "nominal", None, mu, 517.0, 1.0, {"_lattice": L}) for L in (8, 10)
                 for dsg in V3 + AB + ("legacy17",) for mu in MUS]
