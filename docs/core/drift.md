@@ -13,8 +13,8 @@ python -m px2_twin.cli drift --preset asbuilt_2026_11_30   # same, through the t
 |---|---|
 | 0 | no unexplained drift |
 | 1 | unexplained drift, or a CAD value the tool is built to read could not be read (`unread`); with `--strict`: also any CAD value still `pending` |
-| 2 | usage error (unknown preset, missing or unparsable snapshot file) |
-| 3 | a file in `data/cad_snapshots/` is not listed in `KNOWN_SNAPSHOTS`, or an entry of `data/cad_exports/` is not listed in `KNOWN_EXPORTS` (a CAD pass drift has not seen); add a reader or classify the entry, or pass `--allow-stale` |
+| 2 | usage error (unknown preset, missing or unparsable snapshot file), or `data/cad_snapshots/classification.json` missing or malformed (also with `--allow-stale`) |
+| 3 | a file in `data/cad_snapshots/` is not listed under `snapshots` in `data/cad_snapshots/classification.json` (`KNOWN_SNAPSHOTS`), or an entry of `data/cad_exports/` is not listed under its `exports` (`KNOWN_EXPORTS`): a CAD pass drift has not seen; classify the entry, or pass `--allow-stale` |
 
 A match printed as `MATCH-DOC` has a value quoted from a document on its CAD side, not a snapshot read. It cannot turn red after a CAD pass until a snapshot exports that value. The count is printed under each preset and listed in the JSON (`match_on_document_only`).
 
@@ -96,7 +96,17 @@ The 9 compared rows that still rest on a quoted value (`MATCH-DOC`): `carriage.h
 
 ## When the next CAD pass lands
 
-Any new file in `data/cad_snapshots/` or new entry in `data/cad_exports/` makes the tool exit 3 until it is listed in `KNOWN_SNAPSHOTS` / `KNOWN_EXPORTS` with what drift does with it (a reader in `read_cad`, or "not a CAD reading"). A snapshot with a new file name also needs its name in `ENVELOPE_FILE` / `LATCH_FACES_FILE` / `POSITIONS_FILE` / `ASBUILT_FILE` / `PACK_DIR`. `tests/test_drift.py` accepts either state for the committed folders (exit 3 with unknown entries, otherwise 1), so a new CAD file does not break other lanes' test suites.
+Any new file in `data/cad_snapshots/` or new entry in `data/cad_exports/` makes the tool exit 3 until it is classified in `data/cad_snapshots/classification.json` with what drift does with it. Since CORE-28 that file is the only source of `KNOWN_SNAPSHOTS` / `KNOWN_EXPORTS` (`px2_twin/core/drift.py` loads it on every access) and it belongs to the CAD lane, whose folder it sits in.
+
+**A CAD task adds its own classification entry on its own branch.** A new CAD snapshot or export pack no longer needs a CORE task to get past the guard. The entry goes under `snapshots` (file name) or `exports` (folder name) and starts with one of:
+
+- `read: ...` (or `read (...)`) only if `px2_twin/core/drift.py` really reads it: today the four files `ENVELOPE_FILE`, `LATCH_FACES_FILE`, `POSITIONS_FILE`, `ASBUILT_FILE` and the pack `PACK_DIR`. These five must stay classified with an entry starting `read`; anything else is a malformed file.
+- `not read yet: ...` for a CAD reading whose values the twin will compare once a reader exists. Write what it holds. The reader (a function in `read_cad`, `FIELD_MAP` / `EXPLAINED` entries, a snapshot name constant) is still a CORE task: file a request to CORE.
+- `not a CAD reading: ...` for design candidates, keep-outs, tools and the classification file itself.
+
+The guard is the same as before: no entry, exit 3. A missing file, invalid JSON, a duplicate key, a top-level key other than `about`, `version` (1), `snapshots`, `exports`, an empty table, a blank or non-string description, or one of the five read files missing or not labelled `read` raises `ClassificationError` and the CLI exits 2, with or without `--allow-stale`. Nothing falls back to an empty table. `--classification PATH` points the CLI at another file (tests use it).
+
+`tests/test_drift.py` accepts either state for the committed folders (exit 3 with unknown entries, otherwise 1), so a new CAD file does not break other lanes' test suites. `tests/test_drift_classification.py` covers the file: an entry read from it, an unclassified snapshot or export still giving 3, a removed entry giving 3, and 15 malformed variants plus a missing file each giving 2.
 
 ## Tests
 
