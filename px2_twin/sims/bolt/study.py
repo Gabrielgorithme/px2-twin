@@ -52,6 +52,7 @@ def main(preset: str = "frozen_2026_11_29") -> str:
     se, _ = SHOT.run(design, cad, {"draw_force": df, "latch_contact": lc})
     res, checks = SIM.run(design, cad, {"draw_force": df, "latch_contact": lc, "shot_energy": se})
     doc = load_designs()
+    tang = doc["tang"]
     nut = read_nut()
     exp = latest_cad_export()
     guide = read_guide(exp)
@@ -119,7 +120,7 @@ def main(preset: str = "frozen_2026_11_29") -> str:
               f"{r.yield_MPa:.0f} ({r.yield_MPa / r.tang_stress_MPa:.1f} x); tang buckling (fixed-free) {r.tang_buckling_N:.0f} N")
     print()
 
-    print("## 5. Nock alternatives (tang 12 long, 4 tall, on the Ø5 shaft; same latched state)")
+    print("## 5. Nock alternatives (tang 18 long, 4 tall, on the Ø5 shaft; same latched state)")
     print("  width  end           bend R  clr nom  clr min  clr min+pos  kink eq  slack/half  string-shaft  floor clr  "
           "tang buckling N (7075)")
     g = nut["groove_width"]
@@ -131,9 +132,9 @@ def main(preset: str = "frozen_2026_11_29") -> str:
             cmin = 0.5 * ((g + tb["groove_width_band_mm"][0]) - (w + tb["tang_thickness_band_mm"][1]))
             ke = equivalent_kink_y(x_r, a, T, rc)
             sl = slack_at_release(x_r, a, T, nut_k, rc)
-            cl = string_shaft_clearance(x_r, a, 12.0, 5.0, T, rc)
+            cl = string_shaft_clearance(x_r, a, tang["length_mm"], 5.0, T, rc)
             fl = n.z_band_B[0] - floor_z_at(nut, a)
-            pb = math.pi ** 2 * 71.7e3 * (4.0 * w ** 3 / 12.0) / (24.0 ** 2)
+            pb = math.pi ** 2 * 71.7e3 * (4.0 * w ** 3 / 12.0) / (2.0 * tang["length_mm"]) ** 2
             mark = "  <- chosen" if (w == 2.5 and rc == a) else ""
             print(f"  {w:4.1f}   {lab:17s} {rc:5.2f}  {0.5 * (g - w):6.2f}  {cmin:7.2f}  {cmin - pos:10.2f}  {ke:7.3f}  "
                   f"{sl:9.3f}  {cl:11.2f}  {fl:9.2f}  {pb:8.0f}{mark}")
@@ -141,22 +142,23 @@ def main(preset: str = "frozen_2026_11_29") -> str:
           f"(square 2.5): slack {slack_at_release(x_r, 1.25, T, nut_k, 0.0):.3f}/half, 0.91 ms slack, 0.1075 J at release")
     print()
 
-    print("## 6. Shaft diameter (tang 2.5 x 4 x 12 centred on the axis, full-round end)")
+    lt = doc["tang"]["length_mm"]
+    print(f"## 6. Shaft diameter (tang 2.5 x 4 x {lt:g} centred on the axis, full-round end)")
     print("  OD   axis z@nock  string below axis  spring gap  string-shaft build  CAD pose  floor clr  7075/Ti/steel g per 100 mm  "
           "Euler 7075 L 180")
     for od in (4.0, 5.0, 6.0, 7.0):
         za = guide["bottom_z0"] + guide["bottom_slope"] * x_r + 0.5 * od
         lo, hi = za - n.string_z_band_B[1], za - n.string_z_band_B[0]
-        top = max(guide["bottom_z0"] + guide["bottom_slope"] * xn + 0.5 * od + (2.0 if xn < x_r + 12.0 else 0.5 * od)
+        top = max(guide["bottom_z0"] + guide["bottom_slope"] * xn + 0.5 * od + (2.0 if xn < x_r + lt else 0.5 * od)
                   for xn in spring["nose_x"])
-        cb = string_shaft_clearance(x_r, 1.25, 12.0, od, T)
-        cc = string_shaft_clearance(x_r, 1.25, 12.0, od, T_cad)
+        cb = string_shaft_clearance(x_r, 1.25, lt, od, T)
+        cc = string_shaft_clearance(x_r, 1.25, lt, od, T_cad)
         fl = (za - 2.0) - floor_z_at(nut, 1.25)
         per = [0.25 * math.pi * od ** 2 * 100 * rho * 1e-3 for rho in (2.81, 4.43, 7.85)]
         print(f"  {od:3.0f}  {za:9.2f}    {lo:5.2f} .. {hi:5.2f}     {spring['nose_bottom_z'] - top:6.2f}"
               f"      {cb:6.2f}          {cc:6.2f}   {fl:6.2f}     {per[0]:5.2f} / {per[1]:5.2f} / {per[2]:5.2f}"
               f"        {euler_pinned(71.7, od, 180.0):6.0f}")
-    print("  (spring gap: BoltSpring nose bottom minus the bolt top under the nose; with a 12 mm tang the nose is over the "
+    print("  (spring gap: BoltSpring nose bottom minus the bolt top under the nose; with this tang the nose is over the "
           "tang, whose top is the axis + 2.0)")
     print()
 
@@ -179,23 +181,24 @@ def main(preset: str = "frozen_2026_11_29") -> str:
             b.length = L
             print(f"  {lab:80s} L {L:6.1f}  FOC {b.foc_pct():5.1f} %  Euler {euler_pinned(E, 5.0, L - b.lt):5.0f} N")
         elif rest == "carbon":
-            L = 193.6
-            shaft = 0.25 * math.pi * (25.0 - 9.0) * (L - 22.0) * 1.55e-3
-            nock = (117.3 + 0.25 * math.pi * 9.0 * 10.0) * 2.81e-3
+            L = doc["designs"][0]["length_mm"]
+            b0 = Bolt("x", lab, 2.81, 71.7, 0.0, 5.0, L, tang["thickness_mm"], tang["height_mm"], lt, 10.0)
+            shaft = 0.25 * math.pi * (25.0 - 9.0) * (L - lt - 10.0) * 1.55e-3
+            nock = (b0.volumes()["tang"] + 0.25 * math.pi * 9.0 * 10.0) * 2.81e-3
             point = target - shaft - nock
             lp = (point / 7.85e-3 - 65.4 - 0.25 * math.pi * 9.0 * 10.0) / (0.25 * math.pi * 25.0)
             I = math.pi * (5.0 ** 4 - 3.0 ** 4) / 64.0
-            cm = (shaft * (12 + (L - 22) / 2) + nock * 6 + point * (L - 6)) / target
+            cm = (shaft * (lt + (L - lt - 10) / 2) + nock * lt / 2 + point * (L - 6)) / target
             print(f"  {lab:80s} L {L:6.1f}  shaft {shaft:.2f} g, nock {nock:.2f} g, steel point {point:.2f} g = Ø5 x "
-                  f"{lp + 10:.0f} mm; FOC {100 * (cm - L / 2) / L:5.1f} %; Euler {math.pi ** 2 * 120e3 * I / (L - 12) ** 2:5.0f} N; "
+                  f"{lp + 10:.0f} mm; FOC {100 * (cm - L / 2) / L:5.1f} %; Euler {math.pi ** 2 * 120e3 * I / (L - lt) ** 2:5.0f} N; "
                   "bonded nock and point")
         else:
-            L = 193.6
+            L = doc["designs"][0]["length_mm"]
             b = Bolt("x", lab, 2.81, 71.7, 0.0, 5.0, L, tang["thickness_mm"], tang["height_mm"], tang["length_mm"], 10.0)
             dm = target - b.mass_g()
             l_steel = dm / ((7.85 - 2.81) * 1e-3 * 0.25 * math.pi * 25.0)
             print(f"  {lab:80s} L {L:6.1f}  needs {dm:.2f} g more: a steel nose {l_steel:.0f} mm long in place of "
-                  f"aluminium (FOC rises), or a 7.85 g/cm3 insert; Euler {euler_pinned(71.7, 5.0, L - 12):5.0f} N")
+                  f"aluminium (FOC rises), or a 7.85 g/cm3 insert; Euler {euler_pinned(71.7, 5.0, L - lt):5.0f} N")
     print()
     print("## 8. Findings")
     for fnd in res.findings:

@@ -9,11 +9,11 @@
   "tang": {
     "thickness_mm": 2.5,
     "height_mm": 4.0,
-    "length_mm": 12.0,
+    "length_mm": 18.0,
     "plan_end_radius_mm": 1.25,
     "edge_break_mm": 0.2,
     "provenance": "assumed",
-    "source": "Thickness 2.5 and length 12.0: the flat-tang nock named in CAD_CHANGES_2026-11-29 section 10 (not modelled in the CAD), kept after the checks of bolt.md section 2. Height 4.0: four flats on the shaft stock, centred on the axis, bottom clear of the groove floor. Rear end full round in plan (R = half the thickness) so the string bends over R 1.25, not over two corners."
+    "source": "Thickness 2.5: the flat-tang nock named in CAD_CHANGES_2026-11-29 section 10 (2.5 x 12.0, not modelled in the CAD), kept after the checks of bolt.md section 2. Length 18.0, not 12.0: the string leaving the nock clears the Ø5 shaft end on every preset, by 0.32 on cad_baseline (CAD Load strings; -0.24 at 12) and 0.55 on the CAD drawn Load pose (-0.09 at 12). Height 4.0: four flats on the shaft stock, centred on the axis, bottom clear of the groove floor. Rear end full round in plan (R = half the thickness) so the string bends over R 1.25, not over two corners."
   },
   "tolerance": {
     "groove_width_band_mm": [-0.05, 0.05],
@@ -34,11 +34,11 @@
     "carbon steel": {"density_g_cm3": 7.85, "E_GPa": 205.0, "yield_MPa": 350.0, "provenance": "assumed", "source": "handbook, C45 / silver-steel class, yield taken low (normalised); the twin's steel is 7.7-7.85 g/cm3"}
   },
   "designs": [
-    {"id": "B154", "target_gr": 154.0, "material": "7075-T6", "length_mm": 193.6,
+    {"id": "B154", "target_gr": 154.0, "material": "7075-T6", "length_mm": 196.5,
      "source": "the handoff's 154 gr (fix list #20) as a solid 7075 rod: length set to the target mass"},
-    {"id": "B250", "target_gr": 250.0, "material": "Ti-6Al-4V", "length_mm": 198.9,
+    {"id": "B250", "target_gr": 250.0, "material": "Ti-6Al-4V", "length_mm": 201.9,
      "source": "same drawing in titanium: length set to the target mass"},
-    {"id": "B400", "target_gr": 400.0, "material": "carbon steel", "length_mm": 180.9,
+    {"id": "B400", "target_gr": 400.0, "material": "carbon steel", "length_mm": 183.8,
      "source": "same drawing in steel: length set to the target mass (Gabriel: ~400 gr)"}
   ]
 }

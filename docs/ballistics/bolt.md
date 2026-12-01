@@ -11,10 +11,10 @@ Energy for the shot: **19.567 J** above brace. This is STR-11's build string on 
 | | **B154** | **B250** | **B400** |
 |---|---|---|---|
 | material (all Ø5 solid, one drawing) | 7075-T6 | Ti-6Al-4V | carbon steel (C45 / silver steel) |
-| length, nock face to tip | 193.6 mm | 198.9 mm | 180.9 mm |
-| mass (assumed: volume × handbook density) | 9.981 g, 154.0 gr | 16.197 g, 250.0 gr | 25.927 g, 400.1 gr |
-| tip at rest, x_B (body front +14.0) | +12.0 | +17.3 | −0.7 |
-| **bolt speed** (simulated) | **57.56 m/s** (188.9 fps) | **47.35 m/s** (155.4 fps) | **38.16 m/s** (125.2 fps) |
+| length, nock face to tip | 196.5 mm | 201.9 mm | 183.8 mm |
+| mass (assumed: volume × handbook density) | 9.979 g, 154.0 gr | 16.202 g, 250.0 gr | 25.920 g, 400.0 gr |
+| tip at rest, x_B (body front +14.0) | +14.9 | +20.3 | +2.2 |
+| **bolt speed** (simulated) | **57.57 m/s** (188.9 fps) | **47.35 m/s** (155.3 fps) | **38.16 m/s** (125.2 fps) |
 | **energy at the bolt** (simulated) | **16.54 J** | **18.16 J** | **18.88 J** |
 | **efficiency** (simulated) | **0.845** | **0.928** | **0.965** |
 | efficiency at EA 150 / 600 kN | 0.808 / 0.902 | 0.876 / 0.952 | 0.944 / 0.974 |
@@ -22,13 +22,13 @@ Energy for the shot: **19.567 J** above brace. This is STR-11's build string on 
 | string peak per primary half (closure) | 1151 N | 707 N | 425 N |
 | North Star's 65 % placeholder (`assumed`): J, m/s | 12.72, 50.5 | 12.72, 39.6 | 12.72, 31.3 |
 | BAL-03 as submitted (not merged, not audited), its nominal nock (kink 1.25): m/s, J, eff | 58.38, 17.00, 0.869 | 47.45, 18.23, 0.932 | 38.08, 18.80, 0.961 |
-| BAL-03's model at this nock (kink 0.585), designed masses (scratch run, not merged) | 58.38, 17.01, 0.869 | 47.43, 18.22, 0.931 | 38.04, 18.76, 0.959 |
+| BAL-03's model at this nock (kink 0.585), masses within 7 mg of these (scratch run, not merged) | 58.38, 17.01, 0.869 | 47.43, 18.22, 0.931 | 38.04, 18.76, 0.959 |
 | peak force on the bolt, BAL-03's model at this nock | 298 N at 1.18 ms | 400 N at 1.21 ms | 524 N at 1.26 ms |
 
 - Every row comes from BAL-02's closure (`method` = closure); none needed the reference solution at EA 300 kN. At EA 150 kN the 154 gr row comes from the reference.
 - **The 65 % placeholder is now beaten by the model at every mass.** BAL-02 gives 0.845 to 0.965, an upper estimate with no limb modes, hysteresis or friction. BAL-03 (submitted, not merged) agrees within 2.6 % on efficiency, and within 1.4 % on speed at this nock. Per Gabriel, the 65 % stays the North Star's assumed figure until BAL-03 is merged. It is not edited here.
-- From 154 to 250 gr the bolt gains 1.62 J and the string peak drops by 444 N per half. From 250 to 400 gr it gains 0.72 J and drops another 282 N. The North Star floor is 11 J at the bolt; all three clear it at E 35.
-- **Reading (advice, not a decision): B250.** It recovers about 70 % of what is left to gain over B154 (1.62 of 2.34 J). It cuts the after-shot string peak by 39 %. It still leaves at 47 m/s. B400 adds 0.72 J and leaves at 38 m/s with a 14.7 mm shorter reach past the nut (its tip is inside the body). B154 is the benchmark's weight. Its shaft has the least buckling margin (§5), and its string peak is 2.7 × the B400's. BAL-04 has the after-shot loads.
+- From 154 to 250 gr the bolt gains 1.62 J and the string peak drops by 445 N per half. From 250 to 400 gr it gains 0.72 J and drops another 282 N. The North Star floor is 11 J at the bolt; all three clear it at E 35.
+- **Reading (advice, not a decision): B250.** It recovers about 70 % of what is left to gain over B154 (1.62 of 2.34 J). It cuts the after-shot string peak by 39 %. It still leaves at 47 m/s. B400 adds 0.72 J and leaves at 38 m/s; its tip sits 11.8 mm inside the body front. B154 is the benchmark's weight. Its shaft has the least buckling margin (§5), and its string peak is 2.7 × the B400's. BAL-04 has the after-shot loads.
 
 ## 1. What the bolt has to fit (read from the CAD)
 
@@ -46,7 +46,7 @@ Energy for the shot: **19.567 J** above brace. This is STR-11's build string on 
 
 ## 2. The nock
 
-**Design.** The nock is a flat tang, **2.5 thick (y) × 4.0 tall (z) × 12.0 long (x)**. It is milled on the shaft stock as four flats centred on the axis, and its rear end is a **full round R 1.25 in plan**. It sits centred on y 0.000. At the latch its rear apex is at x −181.635, on the front of the string, which is the line where the claws hold it. Its z band at the rear end is 23.50 to 27.50. Thickness 2.5 and length 12.0 are the flat-tang nock named in CAD_CHANGES §10, checked below and kept. All of it is `assumed`.
+**Design.** The nock is a flat tang, **2.5 thick (y) × 4.0 tall (z) × 18.0 long (x)**. It is milled on the shaft stock as four flats centred on the axis, and its rear end is a **full round R 1.25 in plan**. It sits centred on y 0.000. At the latch its rear apex is at x −181.635, on the front of the string, which is the line where the claws hold it. Its z band at the rear end is 23.50 to 27.50. The thickness, 2.5, is the flat-tang nock named in CAD_CHANGES §10 (2.5 × 12.0), checked below and kept. The length goes from 12 to 18 (see "Tang length" below). All of it is `assumed`.
 
 **Fit.** It is a **clearance (sliding) fit**: the 2.50 tang in the 3.00 groove leaves **0.25 per side nominal**. That is 0.20 at the machining bands (groove 3.00 ± 0.05, tang 2.50 ± 0.05, what the Genmitsu holds on a feature) and **0.10 with the bolt axis 0.10 off the groove centre** (assumed assembly band). The groove does not guide the bolt; the BoltGuide trough does. The tang only has to pass between the claws without touching them, including as the nut rotates away at release (top forward; the walls slide past the tang in y and the floor drops away).
 
@@ -55,7 +55,7 @@ Energy for the shot: **19.567 J** above brace. This is STR-11's build string on 
 | `bolt_nock_fits_groove`: worst case per side | 0.10 mm | PASS |
 | `bolt_tang_clears_groove_floor`: tang bottom corner 23.50 over the floor 23.22 at \|y\| 1.25 | 0.28 mm | PASS |
 | `bolt_string_on_tang`: string centre z 24.93 to 25.39 inside 23.50 to 27.50, less a 0.2 edge break | 1.23 mm | PASS |
-| `bolt_string_clears_shaft`: the string leaving the nock clears the shaft's rear end, latch to brace | 1.45 mm (at the latch; it opens up towards brace) | PASS |
+| `bolt_string_clears_shaft`: the string leaving the nock clears the shaft's rear end, latch to brace | 2.92 mm (at the latch; it opens up towards brace) | PASS |
 
 **The string's y at the nock, for the string models.** draw_force bends the string about a sharp corner (`kink_y`).
 
@@ -70,55 +70,63 @@ Energy for the shot: **19.567 J** above brace. This is STR-11's build string on 
 - **Why.** The nock is where the string turns about 76° per side at release and carries the launch. The radius protects the string, which is the part that breaks.
 - **The price in joules is small.** BAL-03's model as submitted (scratch run, not merged, not audited; `docs/ballistics/bolt_bal03_crosscheck.py` and `.txt`) gives, against a square end with a 0.2 break, **+0.007 / −0.008 / −0.039 J** at 154 / 250 / 400 gr. Its slack at release, 2.251 mm per half, matches this geometry's 2.245. The threshold for falling back to R 0.5 corners (slack 1.944, kink 0.985, bend R 0.5 like the claws) was 0.2 J, so the full round stays.
 
-**Alternatives** (study §5; tang 12 long and 4 tall on the Ø5 shaft, same latched state):
+**Alternatives** (study §5; tang 18 long and 4 tall on the Ø5 shaft, same latched state):
 
 | width | end | bend R | clearance per side: nom / bands / +position | kink eq | slack per half | string–shaft | floor clearance |
 |---|---|---|---|---|---|---|---|
-| 2.0 | full round | 1.00 | 0.50 / 0.45 / 0.35 | 0.468 | 2.333 | 1.28 | 0.57 |
-| 2.5 | square, 0.2 break | 0.20 | 0.25 / 0.20 / 0.10 | 1.144 | 1.823 | 1.66 | 0.28 |
-| 2.5 | R 0.5 corners | 0.50 | 0.25 / 0.20 / 0.10 | 0.985 | 1.944 | 1.60 | 0.28 |
-| **2.5** | **full round** | **1.25** | **0.25 / 0.20 / 0.10** | **0.585** | **2.245** | **1.45** | **0.28** |
-| 2.8 | full round | 1.40 | 0.10 / 0.05 / **−0.05** | 0.656 | 2.192 | 1.56 | **−0.01** |
+| 2.0 | full round | 1.00 | 0.50 / 0.45 / 0.35 | 0.468 | 2.333 | 2.76 | 0.57 |
+| 2.5 | square, 0.2 break | 0.20 | 0.25 / 0.20 / 0.10 | 1.144 | 1.823 | 3.11 | 0.28 |
+| 2.5 | R 0.5 corners | 0.50 | 0.25 / 0.20 / 0.10 | 0.985 | 1.944 | 3.06 | 0.28 |
+| **2.5** | **full round** | **1.25** | **0.25 / 0.20 / 0.10** | **0.585** | **2.245** | **2.92** | **0.28** |
+| 2.8 | full round | 1.40 | 0.10 / 0.05 / **−0.05** | 0.656 | 2.192 | 3.02 | **−0.01** |
 
 - **2.8 does not fit.** It can touch a wall at the stated bands, and its corners sit in the groove floor.
-- **2.0 is looser.** It gives the string a smaller radius (1.00), carries more slack, and has half the tang's buckling load (3.3 against 6.4 kN, both far above the load).
+- **2.0 is looser.** It gives the string a smaller radius (1.00), carries more slack, and has half the tang's buckling load (1.5 against 2.8 kN, both well above the 524 N peak).
 - **2.5 is kept.**
 
-**Tang length.**
+**Tang length: 18, not 12.** Past the nock the string runs forward and outward. The tang has to be long enough that the string clears the corner of the Ø5 shaft's rear end. Clearance at the latch, the smallest over the stroke, by tang length (`string_shaft_clearance`, draw_force's cam tangent points per preset):
 
-- **Build string: 12 is plenty.** The string leaves the nock at about 14° to x (cam tangent point y 32.0, draw_force), and clears the Ø5 shaft's rear end by 1.45 mm at the latch.
-- **The CAD's drawn Load pose is tighter: −0.09.** The cam tangent point there is at y 14.96, because the CAD string is 20 mm shorter than the build's (STR-11 §7). That pose is not the build, so it is shown as a bound only.
-- **A longer tang buys margin if Gabriel wants it on both.** 14 mm gives +0.20 on the CAD pose.
+| tang | 12 | 14 | 15 | 16 | 17 | **18** | 20 |
+|---|---|---|---|---|---|---|---|
+| frozen (build string, tangent point y 32.0) | 1.45 | 1.94 | 2.19 | 2.43 | 2.68 | **2.92** | 3.41 |
+| frozen_cad_nut_z16 | 1.55 | 2.06 | 2.31 | 2.56 | 2.81 | **3.07** | 3.57 |
+| cad_baseline (CAD Load strings, tangent point y 13.3) | **−0.24** | −0.05 | 0.04 | 0.13 | 0.23 | **0.32** | 0.50 |
+| CAD drawn Load pose (tangent point y 14.96) | −0.09 | 0.13 | 0.23 | 0.34 | 0.45 | **0.55** | 0.77 |
+
+- **12 fails one preset.** It is enough on the build string. But on `cad_baseline`, and on the CAD's drawn pose (whose string is 20 mm shorter than the build's, STR-11 §7), the string crosses the shaft end. The plugin run over every preset showed this as a FAIL on `cad_baseline`.
+- **18 clears every preset by at least 0.32.** It costs nothing at the nut. The extra tang is behind the nut front, over the empty end of the trough, and the BoltSpring nose is still over the tang.
+- **Price.** Fixed-free buckling of the tang falls from 6.4 to 2.8 kN, still 5.4 × the 524 N peak, and the rods get 2.9 to 3.0 mm longer for the same masses.
 
 ## 3. Shaft diameter and the three bolts
 
-**Why Ø5.** The trough (R 3.57) holds any shaft up to about Ø7. The diameter sets where the string meets the nock against the bolt axis. The axis is at trough bottom + OD/2; the string is at z 24.93 to 25.39. Study §6:
+**Why Ø5.** The trough (R 3.57) holds any shaft up to about Ø7. The diameter sets where the string meets the nock against the bolt axis. The axis is at trough bottom + OD/2; the string is at z 24.93 to 25.39. Study §6, with the 18 mm tang:
 
 | OD | axis z at the nock | string below the axis | spring gap | string–shaft, build / CAD pose | floor clearance (4 mm tang) | g per 100 mm, 7075 / Ti / steel |
 |---|---|---|---|---|---|---|
-| 4 | 25.00 | −0.39 to 0.07 | 3.16 | 1.94 / 0.41 | −0.22 | 3.5 / 5.6 / 9.9 |
-| **5** | **25.50** | **0.11 to 0.57** | **2.66** | **1.45 / −0.09** | **0.28** | **5.5 / 8.7 / 15.4** |
-| 6 | 26.00 | 0.61 to 1.07 | 2.16 | 0.97 / −0.59 | 0.78 | 8.0 / 12.5 / 22.2 |
-| 7 | 26.50 | 1.11 to 1.57 | 1.66 | 0.48 / −1.08 | 1.28 | 10.8 / 17.1 / 30.2 |
+| 4 | 25.00 | −0.39 to 0.07 | 3.16 | 3.40 / 1.05 | −0.22 | 3.5 / 5.6 / 9.9 |
+| **5** | **25.50** | **0.11 to 0.57** | **2.66** | **2.92 / 0.55** | **0.28** | **5.5 / 8.7 / 15.4** |
+| 6 | 26.00 | 0.61 to 1.07 | 2.16 | 2.43 / 0.06 | 0.78 | 8.0 / 12.5 / 22.2 |
+| 7 | 26.50 | 1.11 to 1.57 | 1.66 | 1.95 / −0.44 | 1.28 | 10.8 / 17.1 / 30.2 |
 
 - **Ø5 is chosen.** It is the smallest stock size whose axis is not below the string (the string meets the nock 0.11 to 0.57 under the axis).
 - **Ø4 is out.** Its 4 mm tang would sit in the groove floor, and a 7075 Ø4 rod buckles at 274 N, under the 507 N at the latch.
-- **Ø7 puts the string 1.1 to 1.6 mm under the axis.** That is three times the nose-up moment of Ø5, and it needs a longer tang on the CAD pose.
+- **Ø7 puts the string 1.1 to 1.6 mm under the axis.** That is three times the nose-up moment of Ø5, and it fails the CAD pose even with the 18 mm tang.
 
 **One drawing, three materials.** The geometry is the same for all three: Ø5 rod, the tang above, a 10 mm solid cone point. Only the length changes, set so each bolt hits its mass (`length_for_mass`). Solid rods carry no bonded joint: the nock is the rod. Study §7 compares other ways to the same masses:
 
 | mass | chosen | alternative | why not |
 |---|---|---|---|
-| 154 gr | 7075-T6, 193.6 mm | carbon tube 5×3 + 7075 nock + steel point (Ø5 × 43 mm, 6.1 g) | FOC 26 %; bonded nock and point; Euler 959 N against 659 N, better. Kept as the option if B154 is picked and BAL-05 finds the 7075 rod too soft |
-| 250 gr | Ti-6Al-4V, 198.9 mm | 7075 rod + 6.2 g of steel at the nose (63 mm) | FOC rises; Euler 658 N |
-| 400 gr | carbon steel, 180.9 mm | brass CW614N, 168.5 mm | Euler 1199 against 2177 N |
+| 154 gr | 7075-T6, 196.5 mm | carbon tube 5×3 + 7075 nock + steel point (Ø5 × 42 mm, 6.0 g) | FOC 26 %; bonded nock and point; Euler 993 N against 681 N, better. Kept as the option if B154 is picked and BAL-05 finds the 7075 rod too soft |
+| 250 gr | Ti-6Al-4V, 201.9 mm | 7075 rod + 6.2 g of steel at the nose (63 mm) | FOC rises; Euler 681 N against 1019 N |
+| 400 gr | carbon steel, 183.8 mm | brass CW614N, 171.5 mm | Euler 1247 against 2258 N |
 
 **Making them, with his tools.**
 
 - **Flats.** The four flats of the tang are outside cuts on the rod held in a V-block. 7075 goes on the Genmitsu; Ti and steel go on the school mill at low speed (the Genmitsu takes no sustained steel).
 - **Ends.** The R 1.25 plan round and the 0.2 edge breaks are filed. The cone point is filed or milled with the rod turning in a hand drill.
 - **Feasibility.** Every step is possible, and the titanium is the slowest.
-- **Balance.** All three balance at the middle (FOC −0.2 %) because the rods are uniform. Flight is out of scope, but a flying bolt needs FOC and vanes; see §8.
+- **Tang root.** Where the flats stop, the tang meets the full Ø5 at the end mill corner, R 1.0 at least with the Ø2 cutter. Under 600 N the nominal 112 MPa rises to about 170 to 225 MPa with Kt 1.5 to 2 (assumed). That is 2.2 / 3.9 / 1.6 × under yield for 7075 / Ti / steel, and higher still against the 524 N peak.
+- **Balance.** All three balance at the middle (FOC +0.5 %) because the rods are uniform. Flight is out of scope, but a flying bolt needs FOC and vanes; see §8.
 
 ## 4. The launch, per mass
 
@@ -134,14 +142,14 @@ The design load is 600 N, the nut overload (North Star §4). The force on the ho
 
 | | B154 7075 | B250 Ti | B400 steel |
 |---|---|---|---|
-| Euler, pinned, constant load over the free shaft | 658 N (1.10 × 600) | 986 N (1.64 ×) | 2176 N (3.63 ×) |
-| same, load falling to 0 along the rod (18.6 EI/L²) | 1241 N (2.07 ×) | 1859 N (3.10 ×) | 4101 N (6.83 ×) |
+| Euler, pinned, constant load over the free shaft | 681 N (1.14 × 600) | 1019 N (1.70 ×) | 2258 N (3.76 ×) |
+| same, load falling to 0 along the rod (18.6 EI/L²) | 1284 N (2.14 ×) | 1920 N (3.20 ×) | 4255 N (7.09 ×) |
 | tang at 600 N: compression + bending from the string offset (≤ 0.57 mm) | 112 MPa against 503 (4.5 ×) | 112 against 880 (7.9 ×) | 112 against 350 (3.1 ×) |
-| tang buckling, fixed-free | 6.4 kN | 10.2 kN | 18.3 kN |
+| tang buckling, fixed-free (18 mm) | 2.8 kN | 4.5 kN | 8.1 kN |
 
-- **Against 600 N, B154 has the thin margin.** Its 7075 rod reaches Euler at 1.10 × 600 N under a constant load. A uniform rod pushed at one end carries a load that falls along it, which gives about 2 ×.
+- **Against 600 N, B154 has the thin margin.** Its 7075 rod reaches Euler at 1.14 × 600 N under a constant load. A uniform rod pushed at one end carries a load that falls along it, which gives about 2 ×.
 - **The bolt never sees 600 N.** BAL-03's model as submitted (scratch run at this nock, not merged; `bolt_bal03_crosscheck.txt`) puts the peak force on the bolt at **298 / 400 / 524 N** (154 / 250 / 400 gr). It comes 0.11 to 0.19 ms after the string comes taut, about 0.1 mm into the stroke, and reads the same at 10 µs and 2 µs recording. The mean force over the stroke is 117 to 129 N.
-- **Margins against those peaks.** Constant-load Euler gives **2.2 / 2.5 / 4.2 ×**; the falling-load figure gives 4.2 / 4.6 / 7.8 ×. The tang carries less than 112 MPa.
+- **Margins against those peaks.** Constant-load Euler gives **2.3 / 2.5 / 4.3 ×**; the falling-load figure gives 4.3 / 4.8 / 8.1 ×. The tang carries less than 112 MPa.
 - **Still open.** The peak follows the snap after the slack, so it moves with string EA and damping. BAL-05 owns bolt flex and the dynamic check.
 
 ## 6. Findings for other lanes
@@ -156,7 +164,7 @@ The design load is 600 N, the nut overload (North Star §4). The force on the ho
    - **Effect.** Crossbows often run the string on the rail, but it is a friction and wear interface. No model here carries it: BAL-03's rail friction acts on the bolt only.
    - **Status.** WARN `bolt_string_clears_guide`. Request filed to CAD; for BAL-05 and BAL-03.
 3. **The string pushes the nock 0.11 to 0.57 mm below the bolt axis.** That gives a small nose-up moment through the stroke, because the trough rises 0.174° forward and the string stays in its own plane. For BAL-05.
-4. **The CAD's drawn Load pose is not the build's.** On the drawn pose the string would graze the Ø5 shaft end (−0.09); on the build it clears by 1.45. This is noted for anyone who checks the bolt against the CAD pose.
+4. **The CAD's drawn Load pose is not the build's.** Its string is 20 mm shorter than the build string, so it leaves the nock at a shallower angle (cam tangent point y 14.96 against 32.0). That is why the tang is 18 and not 12 (§2). It is noted for anyone who checks the bolt against the CAD pose.
 
 ## 7. What one chronograph reading would calibrate
 
@@ -176,8 +184,8 @@ The design load is 600 N, the nut overload (North Star §4). The force on the ho
 
 ## 9. Checked, besides the plugin's checks
 
-- **Neighbours in the CAD.** Every visible part of export 2026-11-30_v1 in the Load pose was searched for mesh vertices inside the bolt's envelope (tang box, Ø5 shaft to x +20, and the tang swept forward to brace). Only the BoltGuide's front end has any: 7 vertices at x −16.0, z 23.56. Over its last ~10 mm the trough bottom rises 0.055 above the straight line fitted from x −165 to −25 (residuals there ≤ 0.006), and the bolt rests on that rise. This moves the nock's z by under 0.01 mm. No other part enters the envelope. (Scratch script; the method is the plugin's mesh reader with a 0.02 inset.)
-- **Time step of the launch rows.** BAL-02's closure at dt 2 / 1 / 0.5 µs gives 57.5647 ×3, 47.3528 / 47.3526 / 47.3526 and 38.1581 / 38.1580 / 38.1576 m/s at the designed masses. The reference solution at 1 / 0.5 µs gives 58.4073 ×2, 47.5263 ×2 and 38.1962 ×2. The closure lies 1.4 / 0.4 / 0.1 % under the reference, inside its stated band.
+- **Neighbours in the CAD.** Every visible part of export 2026-11-30_v1 in the Load pose was searched for mesh vertices inside the bolt's envelope (18 mm tang box, Ø5 shaft to x +21, and the tang swept forward to brace). Only the BoltGuide's front end has any: 7 vertices at x −16.0, z 23.56. Over its last ~10 mm the trough bottom rises 0.055 above the straight line fitted from x −165 to −25 (residuals there ≤ 0.006), and the bolt rests on that rise. This moves the nock's z by under 0.01 mm. No other part enters the envelope. (Scratch script; the method is the plugin's mesh reader with a 0.02 inset.)
+- **Time step of the launch rows.** BAL-02's closure at dt 2 / 1 / 0.5 µs gives 57.5647 ×3, 47.3528 / 47.3526 / 47.3526 and 38.1581 / 38.1580 / 38.1576 m/s at the 12 mm tang's masses (9.981 / 16.197 / 25.927 g, within 7 mg of the final ones). The reference solution at 1 / 0.5 µs gives 58.4073 ×2, 47.5263 ×2 and 38.1962 ×2. The closure lies 1.4 / 0.4 / 0.1 % under the reference, inside its stated band.
 - **Mutations.** A 2.85 tang fails `bolt_nock_fits_groove`, a 5.0 tall tang fails `bolt_tang_clears_groove_floor`, and a 2 mm tang fails `bolt_string_clears_shaft` (`test_checks_can_fail`).
 
 ## 10. Reproduce
