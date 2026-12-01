@@ -1,0 +1,33 @@
+{
+  "what": "SolidWorks reads of the CAD-09 session that were printed by the MCP call instead of written to a file; copied verbatim from the call output",
+  "A_Riser_pattern_features": {
+    "source": "A. Riser.SLDASM opened read-only (OpenDoc6 options 3), IMirrorComponentFeatureData.ComponentsToInstanceAlignToComponentOrigin and .MirrorPlane",
+    "MirrorComponent1": {"plane": "Top Plane", "seeds": ["TopCylLimbRetainer-1", "25mm Limb-1", "LimbCushion-1", "M3x6-1", "25mm Limb Preload-1"]},
+    "MirrorComponent2": {"plane": "Right Plane", "seeds": ["25mm Limb-1", "25mm Limb-2", "TopCylLimbRetainer-1", "M5x50-1", "M3x16-2", "M3x16-3", "M3x16-1", "LimbCushion-1", "FrontLimbHolder-1", "M4x8-3", "M4x8-2", "M4x8-5", "M4x8-1", "M4x8-4", "LimbCushion-2", "M3x6-2", "M3x6-1", "M4x12 Countersunk-1", "RearLimbHolder-1", "25mm Limb Preload-1", "25mm Limb Preload-3", "BottomCylLimbRetainer-1"]},
+    "pattern_instances": {"TopCylLimbRetainer-2": true, "BottomCylLimbRetainer-1": false, "BottomCylLimbRetainer-2": true, "TopCylLimbRetainer-1": false, "TopCylLimbRetainer-3": true, "25mm Limb-2": true, "LimbCushion-2": true, "M3x6-2": true},
+    "note": "IComponent2.IsPatternInstance() from A. Riser. BottomCylLimbRetainer-1 is mated (Concentric26, Concentric27, Coincident35 to RiserLeft-1; Coincident39 to M3 Washer-1, see riser_mates.json); TopCylLimbRetainer-2 has no mate"
+  },
+  "primary_string_kink_dimension": {
+    "source": "PX2.SLDASM read-only, Load. Component LoadPrimaryString^PX2-1, feature Sketch2, display dimension D3: IAnnotation.GetAttachedEntities3() and GetAttachedEntityTypes()",
+    "attached_entity_types": [3, 11],
+    "entity_0": {"type": "vertex (swSelVERTICES = 3)", "IVertex.GetPoint_mm_part_frame": [3.273, 12.5554, -3.4], "IEntity.GetComponent": "A. Slider-1/NutV2-1"},
+    "entity_1": {"type": "sketch point (11)", "note": "the string corner of Sketch2; does not cast to IEntity"}
+  },
+  "MirrorA_Cam_3_rebuild_check": {
+    "source": "PX2.SLDASM reopened read-only in Load after the Preload read was discarded; IModelDoc2.EditRebuild3() in memory (True, 0.4 s); IAssemblyDoc.FeatureByName(...).GetErrorCode2(); IModelDocExtension.GetWhatsWrong()",
+    "MirrorA. Cam-3": {"type": "ReferencePattern", "error_code": 0, "is_warning": false},
+    "A. Cam-1": {"type": "Reference", "error_code": 0, "is_warning": false},
+    "MirrorComponent1": {"type": "MirrorCompFeat", "error_code": 0, "is_warning": false},
+    "whats_wrong": "(True, None, None, None): empty",
+    "closed": "CloseAllDocuments(True), save flag False, nothing saved"
+  },
+  "preload_read": {
+    "source": "PX2.SLDASM read-only; ShowConfiguration2('Preload') returned True in 3.8 s; sketches of the Preload string virtual parts read (preload_string_sketches.json); then CloseAllDocuments(True) with save flag True (switch only), nothing saved; PX2.SLDASM file time 1796018673.264 before and after"
+  },
+  "session_log": [
+    "SolidWorks 33.5.0 (2025). PX2.SLDASM file time 1796018673.264 (2026-11-30 07:04:33) at start and at end; newest of 159 SolidWorks files under PX2 (backups and ~$ lock files excluded) is PX2.SLDASM at that time",
+    "Kill 1: face and tessellation dump of 9 A. Riser components through the assembly (comp.GetBodies3 + GetTessTriangles) did not return in 14 min; SLDWORKS killed and restarted; read redone on the part files instead (seconds each)",
+    "Kill 2: EditRebuild3 + whats_wrong + snapshot_positions/compare_positions + feature-error scan did not return in 11 min; killed and restarted; redone as EditRebuild3 alone (0.4 s) + GetErrorCode2 on three features (instant)",
+    "The two kills left ~$ lock files in Components and Assemblies; they were not deleted (no file deletion); SolidWorks reopened the files without prompting"
+  ]
+}

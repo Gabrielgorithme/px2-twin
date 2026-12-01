@@ -205,7 +205,7 @@ class DrawForceSim(SimModule):
     name = "draw_force"
     label = "Limbs, Cams & Strings (XY)"
     plane = "XY"
-    version = "1.1.1"  # STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
+    version = "1.2.0"  # STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
     requires = []
     design_sections = ("limbs_strings", "limits", "solver", "carriage", "plates_sliders")
     OutputModel = DrawForceOutput
@@ -239,7 +239,8 @@ class DrawForceSim(SimModule):
         return out, checks
 
     def solve_at_string_x(
-        self, design: DesignSpec, cad: CadSnapshot, string_xs: list[float], kink_y: float | None = None
+        self, design: DesignSpec, cad: CadSnapshot, string_xs: list[float], kink_y: float | None = None,
+        length_kink_y: float | None = None,
     ) -> tuple[DrawForceOutput, list[DrawPoint | None]]:
         """Run the sim, then solve the whole system exactly at each requested string x (STR-09).
 
@@ -249,14 +250,21 @@ class DrawForceSim(SimModule):
         over-travel, probes) is solved with the string bent there; the string lengths stay those of the
         CAD Load pose at `hook_pin_y_B`, so it is the same string on another holder.
 
+        length_kink_y (STR-11) is the kink y of the string PATH that defines the string length: the half
+        length is measured at the CAD Load pose (axle, cam angle, kink arc x) with the string bent at
+        length_kink_y, then delta_Lp is added. None = `hook_pin_y_B` (5.352, the 2026-11-29 read; default,
+        bit-identical). 3.5236 = the CAD's Load string of 2026-12-01 (164.81 per half). With length_kink_y
+        and no kink_y the whole run is solved with the string bent at length_kink_y.
+
         Each probe is marched from the nearest solved point of the sweep. A probe that does not
         converge, or lies outside [over-travel end, brace], returns None.
         """
-        out, _, probes = self._solve(design, cad, probe_string_xs=list(string_xs), kink_y=kink_y)
+        out, _, probes = self._solve(design, cad, probe_string_xs=list(string_xs), kink_y=kink_y,
+                                     length_kink_y=length_kink_y)
         return out, probes
 
     def _solve(self, design: DesignSpec, cad: CadSnapshot, probe_string_xs: list[float] | None = None,
-               kink_y: float | None = None):
+               kink_y: float | None = None, length_kink_y: float | None = None):
         warnings.filterwarnings("ignore")
         ls = design.limbs_strings
         sv = design.solver
@@ -336,14 +344,16 @@ class DrawForceSim(SimModule):
         post0 = np.array(cad.secondary_post_B, dtype=float)
         post_tgt = np.array(ls.secondary_post_B, dtype=float)
 
-        lp0 = _primary_wrap(p1, s1, tau1, pin_y, pin_r, load_axle, load_phi, load_pin_x)["L"]
+        # STR-11: the kink y of the path on which the string length is measured (None = the snapshot's)
+        ky_len = float(pin_y) if length_kink_y is None else float(length_kink_y)
+        lp0 = _primary_wrap(p1, s1, tau1, ky_len, pin_r, load_axle, load_phi, load_pin_x)["L"]
         ls0 = _secondary_wrap(p2, s2, tau2, post0, load_axle, load_phi)["L"]
         lp_tgt = lp0 + ls.delta_Lp_mm
         ls_tgt = ls0 + ls.delta_Ls_mm
 
         # STR-09 rework (audit STR-09.1): where the string bends along y depends on what holds it.
-        # pin_y (snapshot hook_pin_y_B) is the CAD Load kink; lp0 is measured there and never changes.
-        ky_sweep = float(pin_y) if kink_y is None else float(kink_y)
+        # pin_y (snapshot hook_pin_y_B) is the CAD Load kink; lp0 is measured there (STR-11: at ky_len).
+        ky_sweep = ky_len if kink_y is None else float(kink_y)
 
         def eqs(x_vec, pin_x: float | None, lp: float, ls_len: float, post: np.ndarray, ky: float = pin_y):
             m0, fx, fy, phi, tp = x_vec
@@ -473,16 +483,16 @@ class DrawForceSim(SimModule):
         f0 = tp0 * (np.array([-0.9975, -0.0701]) + 1.325 * np.array([-0.933, -0.3598]))
         r0 = load_axle - clamp
         x_cur = np.array([r0[0] * f0[1] - r0[1] * f0[0], f0[0], f0[1], load_phi, tp0], dtype=float)
-        x_cur = fsolve(eqs, x_cur, args=(load_pin_x, lp0, ls0, post0))
+        x_cur = fsolve(eqs, x_cur, args=(load_pin_x, lp0, ls0, post0, ky_len))
         n_cont = 1 if (abs(ls.delta_Lp_mm) < 1e-6 and abs(ls.delta_Ls_mm) < 1e-6 and np.allclose(post0, post_tgt)) else 6
         for k in range(1, n_cont + 1):
             frac = k / n_cont
             lp_k = lp0 + ls.delta_Lp_mm * frac
             ls_k = ls0 + ls.delta_Ls_mm * frac
             post_k = post0 + (post_tgt - post0) * frac
-            x_cur = fsolve(eqs, x_cur, args=(load_pin_x, lp_k, ls_k, post_k))
+            x_cur = fsolve(eqs, x_cur, args=(load_pin_x, lp_k, ls_k, post_k, ky_len))
         if kink_y is not None:
-            x_cur = to_kink(x_cur, float(load_pin_x), float(pin_y), ky_sweep)
+            x_cur = to_kink(x_cur, float(load_pin_x), ky_len, ky_sweep)
             if x_cur is None:
                 raise RuntimeError(f"draw_force: no solution with the string bent at y {ky_sweep:.3f} at full draw")
 
@@ -719,7 +729,7 @@ class DrawForceSim(SimModule):
             overtravel_note=ov_note,
             kink_y_B=ky_sweep,
             overtravel_kink_y_B=ky_ov,
-            string_length_kink_y_B=float(pin_y),
+            string_length_kink_y_B=ky_len,
         )
 
         lim = design.limits
