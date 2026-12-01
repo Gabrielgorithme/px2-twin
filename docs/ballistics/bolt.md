@@ -84,7 +84,7 @@ Energy for the shot: **19.567 J** above brace. This is STR-11's build string on 
 - **2.0 is looser.** It gives the string a smaller radius (1.00), carries more slack, and has half the tang's buckling load (1.5 against 2.8 kN, both well above the 524 N peak).
 - **2.5 is kept.**
 
-**Tang length: 18, not 12.** Past the nock the string runs forward and outward. The tang has to be long enough that the string clears the corner of the Ø5 shaft's rear end. Clearance at the latch, the smallest over the stroke, by tang length (`string_shaft_clearance`, draw_force's cam tangent points per preset):
+**Tang length: 18, not 12.** Past the nock the string runs forward and outward. The tang has to be long enough that the string clears the corner of the Ø5 shaft's rear end. Clearance at the latch, the smallest over the stroke, by tang length (`string_shaft_clearance`, draw_force's cam tangent points per preset; `bolt_checks.py` §2):
 
 | tang | 12 | 14 | 15 | 16 | 17 | **18** | 20 |
 |---|---|---|---|---|---|---|---|
@@ -184,8 +184,8 @@ The design load is 600 N, the nut overload (North Star §4). The force on the ho
 
 ## 9. Checked, besides the plugin's checks
 
-- **Neighbours in the CAD.** Every visible part of export 2026-11-30_v1 in the Load pose was searched for mesh vertices inside the bolt's envelope (18 mm tang box, Ø5 shaft to x +21, and the tang swept forward to brace). Only the BoltGuide's front end has any: 7 vertices at x −16.0, z 23.56. Over its last ~10 mm the trough bottom rises 0.055 above the straight line fitted from x −165 to −25 (residuals there ≤ 0.006), and the bolt rests on that rise. This moves the nock's z by under 0.01 mm. No other part enters the envelope. (Scratch script; the method is the plugin's mesh reader with a 0.02 inset.)
-- **Time step of the launch rows.** BAL-02's closure at dt 2 / 1 / 0.5 µs gives 57.5647 ×3, 47.3528 / 47.3526 / 47.3526 and 38.1581 / 38.1580 / 38.1576 m/s at the 12 mm tang's masses (9.981 / 16.197 / 25.927 g, within 7 mg of the final ones). The reference solution at 1 / 0.5 µs gives 58.4073 ×2, 47.5263 ×2 and 38.1962 ×2. The closure lies 1.4 / 0.4 / 0.1 % under the reference, inside its stated band.
+- **Neighbours in the CAD.** Every visible part of export 2026-11-30_v1 in the Load pose was searched for mesh vertices inside the bolt's envelope (18 mm tang box, Ø5 shaft to x +21, and the tang swept forward to brace). Only the BoltGuide's front end has any: 7 vertices at x −16.0, z 23.56. Over its last ~10 mm the trough bottom rises 0.055 above the straight line fitted from x −165 to −25 (residuals there ≤ 0.006), and the bolt rests on that rise. This moves the nock's z by under 0.01 mm. No other part enters the envelope. (`docs/ballistics/bolt_checks.py` §1, output in `bolt_checks.txt`.)
+- **Time step of the launch rows.** BAL-02's closure at dt 2 / 1 / 0.5 µs gives 57.5688 ×3, 47.3467 / 47.3465 / 47.3465 and 38.1631 / 38.1630 / 38.1626 m/s. The reference solution at 1 / 0.5 µs gives 58.4120 ×2, 47.5201 ×2 and 38.2012 ×2. The closure lies 1.44 / 0.36 / 0.10 % under the reference, inside its stated band (`bolt_checks.py` §3).
 - **Mutations.** A 2.85 tang fails `bolt_nock_fits_groove`, a 5.0 tall tang fails `bolt_tang_clears_groove_floor`, and a 2 mm tang fails `bolt_string_clears_shaft` (`test_checks_can_fail`).
 
 ## 10. Reproduce
@@ -193,5 +193,7 @@ The design load is 600 N, the nut overload (North Star §4). The force on the ho
 ```
 python -m pytest -q px2_twin/sims/bolt/test_sim.py
 python -m px2_twin.sims.bolt.study frozen_2026_11_29 out.txt
+python docs/ballistics/bolt_checks.py
 ```
+The BAL-03 cross-check (`bolt_bal03_crosscheck.py`) runs only from a checkout of `task/BAL-03`; its header says how.
 In the engine: `TwinEngine().run(load_preset("frozen_2026_11_29"), targets=["bolt"])`. That adds about 0.5 s to its upstream (draw_force, latch_contact, shot_energy).

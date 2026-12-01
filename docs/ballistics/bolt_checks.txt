@@ -1,0 +1,13 @@
+## 1. CAD parts with mesh vertices inside the bolt envelope
+  A. Slider-1/BoltGuide-1: tang 0, shaft 7, swept 0; e.g. [[-16.002, 0.0, 23.563], [-16.002, 0.0, 23.563]]
+  1 part(s) with vertices inside
+## 2. String to shaft end against tang length (Ø5, R 1.25 end)
+  case                    12     14     15     16     17     18     20
+  frozen_2026_11_29     1.45   1.94   2.19   2.43   2.68   2.92   3.41   (cam tangent point at the latch [-64.56  32.03])
+  frozen_cad_nut_z16    1.55   2.06   2.31   2.56   2.81   3.07   3.57   (cam tangent point at the latch [-63.8   33.03])
+  cad_baseline         -0.24  -0.05   0.04   0.13   0.23   0.32   0.50   (cam tangent point at the latch [-67.19  13.33])
+  CAD drawn Load pose  -0.09   0.13   0.23   0.34   0.45   0.55   0.77
+## 3. Launch rows against the time step (frozen preset, E 19.567 J, EA 300 kN)
+  B154 9.979 g: closure dt 2/1/0.5 us 57.5688 / 57.5688 / 57.5688; reference dt 1/0.5 us 58.4120 / 58.4120 m/s
+  B250 16.202 g: closure dt 2/1/0.5 us 47.3467 / 47.3465 / 47.3465; reference dt 1/0.5 us 47.5201 / 47.5201 m/s
+  B400 25.920 g: closure dt 2/1/0.5 us 38.1631 / 38.1630 / 38.1626; reference dt 1/0.5 us 38.2012 / 38.2012 m/s
