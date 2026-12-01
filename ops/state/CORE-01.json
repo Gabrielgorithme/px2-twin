@@ -1,7 +1,7 @@
 {
  "task": "CORE-01",
- "state": "doing",
- "audits": 2,
+ "state": "done",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -129,12 +129,40 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T01:13:19+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T01:15:52+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T01:25:00+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #3 pass"
+  },
+  {
+   "t": "2026-12-01T01:40:12+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/CORE-01",
- "by": "CORE",
- "time": "2026-12-01T00:44:51+01:00",
- "note": "",
- "commit": "8c737c1bb6008787dfcb5aeaf2bd1b42529a90cf",
+ "by": "SUP",
+ "time": "2026-12-01T01:40:12+01:00",
+ "note": "merged into main",
+ "commit": "5e7d6ff82e034776eabb79f0076a3cbba43df824",
  "auditor": "AUD-M"
 }

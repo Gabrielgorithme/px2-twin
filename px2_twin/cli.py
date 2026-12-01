@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -61,9 +62,17 @@ def main(argv: list[str] | None = None) -> int:
     p_df.add_argument("snap_a")
     p_df.add_argument("snap_b")
 
+    sub.add_parser("drift", help="Drift detector: CAD as built vs a preset, exit 1 on unexplained drift (options: drift -h)")
+
     p_srv = sub.add_parser("serve", help="Start FastAPI server and interactive web cockpit")
     p_srv.add_argument("--host", default="127.0.0.1")
     p_srv.add_argument("--port", type=int, default=8765)
+
+    raw = list(sys.argv[1:] if argv is None else argv)
+    if raw[:1] == ["drift"]:
+        from tools.drift import run as drift_run  # needs the repository root on sys.path (run from the repo root)
+
+        return drift_run(raw[1:])
 
     args = ap.parse_args(argv)
 
