@@ -22,3 +22,4 @@
 {"t": "2026-12-01T05:40:42+01:00", "pc": "MSI", "kind": "milestone", "text": "TRIG-01 done: Step-independent break detection (review B4)"}
 {"t": "2026-12-01T05:41:01+01:00", "pc": "MSI", "kind": "info", "text": "MSI CAD-10: first push of task/CAD-10 at submit was rejected by GitHub (remote unpack failed: index-pack failed); the same push succeeded on retry one minute later. No other tool problem this session."}
 {"t": "2026-12-01T06:17:44+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-09 done: Drift detector on CAD-02's as-built snapshot"}
+{"t": "2026-12-01T06:22:35+01:00", "pc": "MSI", "kind": "info", "text": "MSI CAD-09 rework: python -m pytest -q reached 82 % in 25 min and was stopped by the session's background limit (PC loaded by other lanes); rerun started with a 90 min limit"}
