@@ -21,7 +21,7 @@ Provenance:
 | R9c bond alone, run max | 9.71 | 9.88 | 9.88 | 10 |
 | R11 / R5 behind the heel | 1.5586 / ≥ 2.98 | 1.5586 / 2.824 | 1.5586 / 2.824 | 1.5 / 1.0 |
 
-A7 values are at the thinnest tip the fit sequence allows (0.74). The latch runs (break, hold, pull, closing push, 3 μ × 517 / 600 N) are bit-identical to A4 on current main.
+A7 values are at the thinnest tip the fit sequence allows (0.74). The latch runs (break, hold, pull, closing push, 3 μ × 517 / 600 N) are bit-identical to A4 on this branch's code. That code predates TRIG-12's latch `sim.py` changes, now on main; the merge is clean (`git merge-tree`) and the merge step reruns the runs.
 
 **The tip face governs, at 1.2 % margin** (754.2 vs 763.5 at 517 N). It is the released blade's mechanism too (about 838 there): no 7075 under the last 0.3 of the tip, friction plus hogging. Passed to TRIG-09 / TRIG-21.
 
@@ -72,11 +72,18 @@ Found and fixed on the way:
 
 **Why r 0.12–0.13 and not more.** The 7075 chamfer must clear the root, c ≥ r − 0.02. The R9b worst stack allows c ≤ 0.135. So r ≤ 0.13 keeps a filing window of c 0.11–0.13.
 
+**Margins sized by construction (audit F).**
+- The chamfer's upper bound 0.13 is set from R9b. The worst stack (h 0.42, b 0.08, c 0.13, e 0.02, all at once) therefore sits 2.8 % under 250 by design; with b at its nominal 0.05 the margin is 16 %.
+- The tip-face margin (1.2 %) is not tuned: no parameter was chosen against it. The tip is the supervisor's 0.75, read at its thinnest (0.74).
+- The root band's lower bound 0.12 was chosen for margin (9 %) over the marginal 0.10, not as the smallest value that passes.
+
+This is a reversible design decision, logged with the helper.
+
 ## What I did not do or check
 
 - **Margins are thin.** The tip face sits 1.2 % under the allowable at tip 0.74, with Sut `assumed`. Spring-steel stock (Sut 1700) would fail it (746.7). Oil (μ 0.15) roughly halves the drag; not computed.
 - **R9c rests on the reliefs.** The pass assumes the filed relief zones bond at lines up to 0.13. No lap-shear test exists.
-- **Mesh scatter.** The bond-intact root scatters about 10 % between meshes (316–401 MPa per kN). It stays under 45 % of the allowable at every level, but it is not converged in the strict sense.
+- **Mesh scatter.** The bond-intact root scatters about 10 % between meshes (308–402 MPa per kN). It stays under 45 % of the allowable at every level, but it is not converged in the strict sense.
 - **No 3D.** The y direction (width edges, tilt between plates) is not modelled. The FE is 2D at W 6.6.
 - **The grinding sequence is not tried.** The 0.12–0.13 wheel-corner window may take several dress-and-check cycles. That is not proven makeable on the school grinder; it is a plausible procedure.
 - **Inboard-wall R9b** is a hand calc only.
