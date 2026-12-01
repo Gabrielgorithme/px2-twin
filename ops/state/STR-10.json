@@ -1,6 +1,6 @@
 {
  "task": "STR-10",
- "state": "rework",
+ "state": "doing",
  "audits": 2,
  "attempts": 0,
  "history": [
@@ -66,12 +66,19 @@
    "to": "rework",
    "by": "SUP",
    "note": "merge conflict with main: merge origin/main into your branch, resolve, resubmit"
+  },
+  {
+   "t": "2026-12-01T13:53:23+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
   }
  ],
  "branch": "task/STR-10",
- "by": "SUP",
- "time": "2026-12-01T13:39:43+01:00",
- "note": "merge conflict with main: merge origin/main into your branch, resolve, resubmit",
+ "by": "STR",
+ "time": "2026-12-01T13:53:23+01:00",
+ "note": "",
  "commit": "7b21c31c7dbc4d9034139eac7987bf72f1248114",
  "auditor": "AUD-M2"
 }
