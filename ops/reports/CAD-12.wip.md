@@ -17,3 +17,12 @@ Before this run, the first 224 tests passed. I did not change the test or drift.
 3. Run `PY data/cad_exports/tools/build_cad12.py` again; it must print 150/150 and leave the file unchanged.
 4. Commit and run `submit CAD-12 --by CAD`.
 5. If CORE has not acted, do not edit drift.py and do not move the outputs to dodge the gate. Leave this note and end the session, or park the task if it is the fourth session.
+
+## Session 3 (2026-12-01 12:41, MSI)
+- `origin/main` (fa788dc) still does not classify either name; CORE-27 covers CAD-11 only. Merged main at 4bf59d1 (up to date).
+- Builder rerun: 150/150, snapshot sha256 0dce708d… unchanged.
+- Scratch copy (`git archive HEAD`, outside git) with only the two drift entries added: `tests/test_drift.py` all pass. So those entries are the only blocker. drift.py was not edited in git.
+- Rest of the suite (`--ignore=tests/test_drift.py`) on the branch: see `C:\PX2work\run\CAD.scratch\cad12_pytest_nodrift.txt` (result added below when known).
+- Filed SUP-1796125552: asks SUP for a CORE task like CORE-27 for the two entries (fourth instance of the deadlock).
+- Not for this task: request CAD-1796125316 (STR-12, PlateSliderV3 material 7075-T6 suggestion) is for CAD-05 / a later CAD task; not touched here.
+- Next session: same steps 1-5 above. This is session 3; if a fourth starts and CORE still has not acted, park CAD-12 with the question rather than stall.
