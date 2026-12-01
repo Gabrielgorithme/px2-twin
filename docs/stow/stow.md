@@ -176,7 +176,7 @@ Nothing simulates it. `stow_kinematics` is one-degree-of-freedom path geometry: 
 
 ## 10. Tests
 
-`px2_twin/sims/stow_kinematics/test_stow_independent.py`, 17 tests (10 functions, 7 of them run on both presets). Each was run against a named mutation of `sim.py` (`C:\PX2work\run\VIS.scratch\stow\mutate.py`, results in the STOW-01 report). The existing `test_sim.py` is untouched.
+`px2_twin/sims/stow_kinematics/test_stow_independent.py`, 17 tests (10 functions, 7 of them run on both presets). Each was run against a named mutation of `sim.py` (`python docs/stow/mutate_sim.py out.json`, then `git checkout -- px2_twin/sims/stow_kinematics/sim.py`; results in `ops/reports/STOW-01.md`). Bit-identity: `PYTHONPATH=. python docs/stow/hash_presets.py out.json`. The existing `test_sim.py` is untouched.
 
 ## 11. Bit-identity
 
