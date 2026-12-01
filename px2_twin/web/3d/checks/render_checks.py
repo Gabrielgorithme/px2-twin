@@ -230,7 +230,7 @@ def main(argv=None) -> int:
         step("04b look switch back to realistic", back == mat_r, material=back)
 
         # 5. timeline: click the Trigger pull band, then contacts + forces overlays on, zoom on the latch
-        load("?look=engineering&view=side&zoom=NutV2%231&pad=18&hide=A.%20Arm,SliderBody_MidPlateV2,SliderBody_OutPlateV2,MirrorSliderBody_MidPlateV2,MirrorSliderBody_OutPlateV2,SliderBody_MidPlate2,IgliCoating,HandleLeft,TriggerLeft,PlateSliderV3,2x2%20Oblong%20Slider,2x1%20Oblong%20Slider,2x1%20Oblong%20Slider%20Trimmed,3x27%20Dowel,M3x35-23")
+        load("?look=engineering&view=side&zoom=NutV2%231&pad=35&hide=A.%20Arm,SliderBody_MidPlateV2,SliderBody_OutPlateV2,MirrorSliderBody_MidPlateV2,MirrorSliderBody_OutPlateV2,SliderBody_MidPlate2,IgliCoating,HandleLeft,TriggerLeft,PlateSliderV3,2x2%20Oblong%20Slider,2x1%20Oblong%20Slider,2x1%20Oblong%20Slider%20Trimmed,3x27%20Dowel,M3x35-23")
         c.click_el("#tl-bands .band[data-phase=trigger_pull]")
         time.sleep(0.3)
         for k in ("contacts", "forces", "simlines"):
@@ -305,6 +305,16 @@ def main(argv=None) -> int:
         load("?selftest=1")
         st = json.loads(c.js("document.getElementById('selftest').textContent"))
         step("10 in-page self-test", st.get("pass") is True, **{k: st[k] for k in ("parts_loaded", "frames_total", "frames_expected", "phases", "overlays", "not_validated")})
+        # 11. pose check: simulated full-draw cam axle vs the CAD Load axle, for two presets
+        pc = {}
+        for pre in ("cad_baseline", "frozen_2026_11_29"):
+            load(f"?preset={pre}")
+            pc[pre] = c.js("PX2V.S.poseCheck")
+            if pre == "frozen_2026_11_29":
+                c.shot(a.out / "11_pose_check_frozen_preset.png")
+        step("11 pose check computed and shown (sim full-draw cam axle vs CAD Load axle)",
+             all(v and v["d_mm"] >= 0 for v in pc.values()),
+             d_mm={k: round(v["d_mm"], 3) for k, v in pc.items()}, detail=pc, png="11_pose_check_frozen_preset.png")
         c.ws.close()
     except Exception as exc:  # report, never hide
         ok_all = False

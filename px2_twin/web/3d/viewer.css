@@ -89,3 +89,4 @@ body[data-look="engineering"] .ov-label.pt { color: #005a3c; background: rgba(25
 body.embed .left { display: none; }
 body.embed .main { grid-template-columns: 1fr 260px; }
 body.embed .bar h1, body.embed .bar .link { display: none; }
+.psel select { background: #0f1216; color: var(--fg); border: 1px solid var(--line); font: inherit; }

@@ -1,5 +1,5 @@
 {
- "base": "http://127.0.0.1:59259",
+ "base": "http://127.0.0.1:50610",
  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
  "window": [
   1600,
@@ -111,7 +111,7 @@
   {
    "step": "09 3D view served by the existing app (same origin), 2D panels still work",
    "pass": true,
-   "iframe_src": "http://127.0.0.1:59259/web/3d/index.html?embed=1&preset=frozen_2026_11_29",
+   "iframe_src": "http://127.0.0.1:50610/web/3d/index.html?embed=1&preset=frozen_2026_11_29",
    "ready": "1",
    "status_2d": "2 FAIL, 5 WARN",
    "external_urls": [],

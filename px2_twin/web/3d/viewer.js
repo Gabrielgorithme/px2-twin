@@ -418,7 +418,9 @@ function setU(u) {
 
 // ---------------------------------------------------------------- run + contract
 async function loadRun() {
-  const preset = params.get("preset") || "frozen_2026_11_29";
+  // Default: the preset that matches the CAD export (PX2.STEP is the 25 mm-limb build; see the
+  // pose check below). The 2D app passes its own selected preset.
+  const preset = params.get("preset") || "cad_baseline";
   const r = await fetch("/api/run", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -426,6 +428,18 @@ async function loadRun() {
   });
   if (!r.ok) throw new Error(`/api/run failed: ${r.status}`);
   S.run = await r.json();
+  try {
+    const sel = $("preset-3d");
+    const names = (await (await fetch("/api/presets")).json()).names;
+    sel.innerHTML = names.map((n) => `<option ${n === preset ? "selected" : ""}>${n}</option>`).join("");
+    sel.addEventListener("change", () => {
+      const q = new URLSearchParams(location.search);
+      q.set("preset", sel.value);
+      location.search = q.toString();
+    });
+  } catch (_) {
+    /* preset list is a convenience */
+  }
   const cad = cadFromMesh();
   S.contract = await loadCycle(S.run, cad);
   S.bands = buildTimeline(S.contract);
@@ -440,6 +454,19 @@ async function loadRun() {
   const wPre = S.run.design?.limbs_strings?.limb_width_mm;
   if (wCad && wPre && Math.abs(wCad - wPre) > 0.1) {
     notes.push(`CAD limb width ${wCad.toFixed(1)} mm ≠ preset ${wPre.toFixed(1)} mm: this STEP is older than the preset.`);
+  }
+  // Pose check: simulated full-draw cam axle (last draw_force sample) vs the CAD axle dowel.
+  const draw = S.contract.phases.find((p) => p.key === "draw");
+  const axle = S.parts.find((p) => p.product === "6X25" && p.info.bbox_B[0][1] > 0);
+  if (draw && draw.frames.length && axle) {
+    const fr = S.contract.frames[draw.frames[draw.frames.length - 1]];
+    const a = fr.points.cam_axle_pY_B;
+    const b = axle.info.bbox_B;
+    const c = [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2];
+    const d = Math.hypot(a[0] - c[0], a[1] - c[1]);
+    S.poseCheck = { sim_axle_B: [a[0], a[1]], cad_axle_B: c, d_mm: d, preset: S.run.preset_name };
+    const cls = d > 1.0 ? "warn" : "ok";
+    notes.push(`<span class="badge ${cls}">pose</span> Sim full-draw cam axle (${a[0].toFixed(2)}, ${a[1].toFixed(2)}) vs CAD Load axle (${c[0].toFixed(2)}, ${c[1].toFixed(2)}): <b>${d.toFixed(2)} mm</b> ${provChip(fr.scalars.hook_N.prov)}${d > 1.0 ? " — the simulated design and this CAD export differ; overlays will not sit on the CAD parts." : ""}`);
   }
   $("notes").innerHTML = notes.map((n) => `<div>${n}</div>`).join("") +
     `<details><summary>Contract assumptions (${S.contract.assumptions?.length || 0})</summary><ul>${(S.contract.assumptions || []).map((a) => `<li>${a} ${provChip("assumed")}</li>`).join("")}</ul></details>`;
@@ -483,6 +510,7 @@ function selftest() {
   res.trig0_N_ns_run = S.run.sims.latch_contact.frames[fl.sample].N_ns_N;
   res.trig0_N_ns = fl.scalars.N_nut_sear_N.v;
   res.overlays = overlays.defs.map((d) => `${d.key}:${overlays.state[d.key].ok ? "ok" : "na"}`);
+  res.pose_check = S.poseCheck;
   res.not_validated = Object.values(S.contract.validation).filter((v) => !v.validated).length;
   res.external_scripts = [...document.scripts].filter((s) => s.src && !s.src.startsWith(location.origin)).length;
   res.pass =
