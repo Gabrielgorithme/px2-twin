@@ -65,6 +65,20 @@ CATCH_SEAT_X = -38.01
 # inside the cam's z 19.08..27.48 (CAD export 2026-11-30_v1), so cam and post share a plane.
 KNOB_WITH_CABLE_R = 9.0
 STACK_WIDTH_MM = 25.0  # the CAD limb stack (holders, clamps, cam between the pair) is built for 25 mm limbs
+# z stack, CAD export 2026-11-30_v1 meshes in B (geometry read from the CAD, display tessellation): the limb's
+# width runs along z. Limb pair centres z 4.3 and 42.5 (snapshot), LeftCam z 19.08..27.48 between them,
+# limb clamps (LimbClamp / ExtLimbClamp) reach z 18.68 from below and 27.88 from above.
+LIMB_Z_CENTRES = (4.3, 42.5)
+CAM_Z = (19.08, 27.48)
+CLAMP_Z = (18.68, 27.88)
+
+
+def z_gaps(width: float) -> dict:
+    """Axial gaps (mm) between a limb of this width on the CAD centres and the cam faces / clamp faces.
+    Negative = overlap. Hand calculation from CAD z values: `assumed`."""
+    lo, hi = LIMB_Z_CENTRES[0] + width / 2.0, LIMB_Z_CENTRES[1] - width / 2.0
+    return dict(limb_to_cam_lower_mm=CAM_Z[0] - lo, limb_to_cam_upper_mm=hi - CAM_Z[1],
+                limb_to_clamp_face_lower_mm=CLAMP_Z[0] - lo, limb_to_clamp_face_upper_mm=hi - CLAMP_Z[1])
 # Primary track: the twin runs the R6 corner from 180 to 61.9 deg about its centre (cam frame). In the CAD export
 # mesh 2026-11-30_v1 (LeftCam, display tessellation) the R6 groove is present from 180 to 131.8 deg only. Where
 # the primary string leaves the cam past that angle, the result rests on track geometry the mesh does not
