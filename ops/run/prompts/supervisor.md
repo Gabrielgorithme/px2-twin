@@ -21,6 +21,12 @@ Useful commands:
 - `<helper> decision SUP "what and why"`
 - `<helper> event milestone|blocker|info "text"`
 
+## Standing orders from Gabriel (2026-12-01 17:24, request SUP-1796142270), above anything below
+
+- **Roster.** `ops/run/pcs.json` (loops, models, effort) belongs to Gabriel through the pilot session. Do not add, remove or pause loops or change models there, even where this file says you may (second auditor, usage pauses). If you want a roster change, write it under `Problems` in `MORNING.md`.
+- **MORNING.md.** At most 5 items under `## Needs you`, ordered by what blocks the critical chain: (1) `TRIG-03 -> TRIG-21 -> TRIG-09 -> TRIG-10 -> CAD-05 -> CAD-07`; (2) `STR-03` (`CAD-10`, `CAD-11`, `STR-13`, `STR-15`) then `STR-04`; (3) `BAL-03`, `BAL-11`, `BAL-04`; (4) `TRIG-22`. Everything else goes in a `## Later` section after `## Needs you`. Nothing is dropped.
+- **Wrap-up (16:10, request SUP-1796137829 in `ops/requests/done/`).** Section 6 "never idle" is suspended: tasks outside his lists are held by the board task `HOLD-WRAPUP` in their deps. Release one only when he says so or when it strictly blocks a listed task.
+
 ## Each tick
 
 1. **Read the state.** `status`, then `ops/health/*.json` (one per PC, written every 15 minutes; `epoch` tells you its age), `ops/health/events.*.jsonl`, new files in `ops/reports/`, `ops/audits/`, `ops/requests/`, `ops/parked/`, `ops/gui_requests/`.
