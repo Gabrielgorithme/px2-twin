@@ -1,5 +1,5 @@
 # CORE-20 Gabriel's limits of 2026-12-01: strain 0.77 %, hand force 120 N at the ArmSpacer, crank 140 deg
-Branch `task/CORE-20`, 3 commits on top of main 8e79898, 2026-12-01.
+Branch `task/CORE-20`, 3 commits on top of 8e79898, 2026-12-01.
 
 ## Result
 New preset `asbuilt_2026_12_01_gabriel_limits` = `asbuilt_2026_12_01` (grip R 216.77, ArmSpacer-1 centroid) plus
@@ -33,7 +33,7 @@ DesignTarget docstring names the preset override as the other "one place". Decis
 | 0.77 %, 120 N at R 216.77, 140 replaces 135, each in the named place, source = the file, provenance assumed | PASS | `python -m pytest -q tests/test_gabriel_limits.py` (5 passed): values, `SRC in source`, `provenance == "assumed"`, only those fields differ from the base, preset equals `docs/core/make_gabriel_limits_preset.py` output |
 | fail limits (150 N, 1.5 %) and every check definition unchanged | PASS | `git diff 8e79898 -- px2_twin/sims` empty; `targets.py` status logic unchanged (only the note); `carriage_hand_force` 150, `draw_strain` 1.5 in the new preset, test above |
 | report: per preset, which rows change status | PASS | table below; `PYTHONPATH=. python docs/core/limits_before_after.py out.json` |
-| frozen presets untouched; no test edited; full suite green | PASS | `git diff 8e79898 --stat -- data/presets tests` shows only the two new files; all six shipped presets bit-identical (sha256 of the full result, `timings_ms` removed) base vs branch; full suite: see last line |
+| frozen presets untouched; no test edited; full suite green | PASS | `git diff 8e79898 --stat -- data/presets tests` shows only the two new files; all six shipped presets bit-identical (sha256 of the full result, `timings_ms` removed) base vs branch; full suite `python -m pytest -q`: 370 tests, all pass, exit 0, 14 min 52 s on WINDER (slow, logged as event) |
 
 Before/after, per shipped preset (before = preset as shipped, after = same preset with the overrides;
 31 rows each, only these four differ anywhere, no value moves; values simulated):
