@@ -106,4 +106,4 @@ Everything below is `simulated` on `assumed` inputs (μ, spring stiffness and co
 ## Tests
 
 - Own package: `python -m pytest -q px2_twin/sims/bolt/test_rail.py`: 6 passed.
-- Full suite: see the last line.
+- Full suite: `python -m pytest -q -p no:cacheprovider` on 1297176b (alone, WINDER): exit 0, no F or E; warnings only (starlette/httpx deprecation, scipy quad roundoff). Log: C:/PX2work/run/BAL.scratch/BAL-05/full_suite.txt.
