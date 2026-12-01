@@ -3,7 +3,7 @@
  "timeline": {
   "$defs": {
    "Contact": {
-    "description": "A contact a sim knows. ``active`` false means the sim says the contact is open.",
+    "description": "A contact a sim knows.\n\n``evaluated`` false: the sim does not evaluate this contact at this point (latch_contact\ncomputes the nut/sear/trigger contact forces in its pull_away and trigger_pull frames only);\n``active`` is then false and means nothing. ``evaluated`` true and ``active`` false: the sim\nsays the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions\nof the force on the body named in ``normal_on``. Friction is listed where the sim exports its\ndirection (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and\nexports the normals only.",
     "properties": {
      "id": {
       "title": "Id",
@@ -25,6 +25,11 @@
      },
      "active": {
       "title": "Active",
+      "type": "boolean"
+     },
+     "evaluated": {
+      "default": true,
+      "title": "Evaluated",
       "type": "boolean"
      },
      "point_B": {
@@ -77,6 +82,11 @@
       "default": null,
       "title": "Normal B"
      },
+     "normal_on": {
+      "default": "",
+      "title": "Normal On",
+      "type": "string"
+     },
      "normal_force_N": {
       "anyOf": [
        {
@@ -88,6 +98,43 @@
       ],
       "default": null,
       "title": "Normal Force N"
+     },
+     "friction_force_N": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Friction Force N"
+     },
+     "friction_direction_B": {
+      "anyOf": [
+       {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Friction Direction B"
      },
      "source": {
       "title": "Source",
@@ -101,6 +148,18 @@
        "measured"
       ],
       "title": "Provenance",
+      "type": "string"
+     },
+     "basis": {
+      "default": "sim",
+      "enum": [
+       "sim",
+       "derived",
+       "held",
+       "mirrored",
+       "adapter"
+      ],
+      "title": "Basis",
       "type": "string"
      }
     },
@@ -285,7 +344,7 @@
     "type": "object"
    },
    "Force": {
-    "description": "A force a sim computes. ``on`` names the part it acts on.",
+    "description": "A force acting on part ``on`` at this point of the cycle.\n\nOnly forces that act are listed. A force a sim computes as a requirement and that nobody\napplies at this point (the trigger break-away pull while the hand is on the lever) is a\nscalar, not a Force.",
     "properties": {
      "id": {
       "title": "Id",
@@ -363,6 +422,18 @@
       "title": "Provenance",
       "type": "string"
      },
+     "basis": {
+      "default": "sim",
+      "enum": [
+       "sim",
+       "derived",
+       "held",
+       "mirrored",
+       "adapter"
+      ],
+      "title": "Basis",
+      "type": "string"
+     },
      "note": {
       "default": "",
       "title": "Note",
@@ -430,6 +501,13 @@
       "additionalProperties": true,
       "title": "Geometry Ref",
       "type": "object"
+     },
+     "cad_components": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Cad Components",
+      "type": "array"
      },
      "source": {
       "title": "Source",
@@ -562,6 +640,18 @@
       ],
       "title": "Provenance",
       "type": "string"
+     },
+     "basis": {
+      "default": "sim",
+      "enum": [
+       "sim",
+       "derived",
+       "held",
+       "mirrored",
+       "adapter"
+      ],
+      "title": "Basis",
+      "type": "string"
      }
     },
     "required": [
@@ -610,6 +700,18 @@
        "measured"
       ],
       "title": "Provenance",
+      "type": "string"
+     },
+     "basis": {
+      "default": "sim",
+      "enum": [
+       "sim",
+       "derived",
+       "held",
+       "mirrored",
+       "adapter"
+      ],
+      "title": "Basis",
       "type": "string"
      }
     },
@@ -788,6 +890,23 @@
       ],
       "title": "Provenance",
       "type": "string"
+     },
+     "basis": {
+      "default": "sim",
+      "enum": [
+       "sim",
+       "derived",
+       "held",
+       "mirrored",
+       "adapter"
+      ],
+      "title": "Basis",
+      "type": "string"
+     },
+     "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
      }
     },
     "required": [
@@ -896,7 +1015,7 @@
  "sample": {
   "$defs": {
    "Contact": {
-    "description": "A contact a sim knows. ``active`` false means the sim says the contact is open.",
+    "description": "A contact a sim knows.\n\n``evaluated`` false: the sim does not evaluate this contact at this point (latch_contact\ncomputes the nut/sear/trigger contact forces in its pull_away and trigger_pull frames only);\n``active`` is then false and means nothing. ``evaluated`` true and ``active`` false: the sim\nsays the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions\nof the force on the body named in ``normal_on``. Friction is listed where the sim exports its\ndirection (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and\nexports the normals only.",
     "properties": {
      "id": {
       "title": "Id",
@@ -918,6 +1037,11 @@
      },
      "active": {
       "title": "Active",
+      "type": "boolean"
+     },
+     "evaluated": {
+      "default": true,
+      "title": "Evaluated",
       "type": "boolean"
      },
      "point_B": {
@@ -970,6 +1094,11 @@
       "default": null,
       "title": "Normal B"
      },
+     "normal_on": {
+      "default": "",
+      "title": "Normal On",
+      "type": "string"
+     },
      "normal_force_N": {
       "anyOf": [
        {
@@ -981,6 +1110,43 @@
       ],
       "default": null,
       "title": "Normal Force N"
+     },
+     "friction_force_N": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Friction Force N"
+     },
+     "friction_direction_B": {
+      "anyOf": [
+       {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Friction Direction B"
      },
      "source": {
       "title": "Source",
@@ -995,6 +1161,18 @@
       ],
       "title": "Provenance",
       "type": "string"
+     },
+     "basis": {
+      "default": "sim",
+      "enum": [
+       "sim",
+       "derived",
+       "held",
+       "mirrored",
+       "adapter"
+      ],
+      "title": "Basis",
+      "type": "string"
      }
     },
     "required": [
@@ -1007,7 +1185,7 @@
     "type": "object"
    },
    "Force": {
-    "description": "A force a sim computes. ``on`` names the part it acts on.",
+    "description": "A force acting on part ``on`` at this point of the cycle.\n\nOnly forces that act are listed. A force a sim computes as a requirement and that nobody\napplies at this point (the trigger break-away pull while the hand is on the lever) is a\nscalar, not a Force.",
     "properties": {
      "id": {
       "title": "Id",
@@ -1083,6 +1261,18 @@
        "measured"
       ],
       "title": "Provenance",
+      "type": "string"
+     },
+     "basis": {
+      "default": "sim",
+      "enum": [
+       "sim",
+       "derived",
+       "held",
+       "mirrored",
+       "adapter"
+      ],
+      "title": "Basis",
       "type": "string"
      },
      "note": {
@@ -1178,6 +1368,18 @@
       ],
       "title": "Provenance",
       "type": "string"
+     },
+     "basis": {
+      "default": "sim",
+      "enum": [
+       "sim",
+       "derived",
+       "held",
+       "mirrored",
+       "adapter"
+      ],
+      "title": "Basis",
+      "type": "string"
      }
     },
     "required": [
@@ -1227,6 +1429,18 @@
       ],
       "title": "Provenance",
       "type": "string"
+     },
+     "basis": {
+      "default": "sim",
+      "enum": [
+       "sim",
+       "derived",
+       "held",
+       "mirrored",
+       "adapter"
+      ],
+      "title": "Basis",
+      "type": "string"
      }
     },
     "required": [
@@ -1271,6 +1485,23 @@
        "measured"
       ],
       "title": "Provenance",
+      "type": "string"
+     },
+     "basis": {
+      "default": "sim",
+      "enum": [
+       "sim",
+       "derived",
+       "held",
+       "mirrored",
+       "adapter"
+      ],
+      "title": "Basis",
+      "type": "string"
+     },
+     "note": {
+      "default": "",
+      "title": "Note",
       "type": "string"
      }
     },

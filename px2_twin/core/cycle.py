@@ -62,6 +62,25 @@ AXIS_XY: Vec3 = (0.0, 0.0, 1.0)
 StringHolder = Literal["carriage", "nut", "free", "brace"]
 PartKind = Literal["rigid_xz", "rigid_xy", "flexible", "not_simulated"]
 
+# How a value got to this point of the cycle. Machine-readable: filter on it.
+#   sim      the named sim's own output at this point (exact at its samples, linear between them)
+#   derived  computed here from values at this same point by rigid geometry only (crank/midarm
+#            closure, limb-tip frame, pin wrap); provenance follows its inputs
+#   held     a sim output shown where that sim did not solve: outside its window, or a static
+#            state shown while the string is free. Always provenance "assumed"
+#   mirrored the left-side sim result mirrored y -> -y. Always provenance "assumed"
+#   adapter  a motion written by the cycle adapter that no sim computes. Always provenance "assumed"
+Basis = Literal["sim", "derived", "held", "mirrored", "adapter"]
+
+
+def provenance_of(basis: str, inputs: str = "simulated") -> str:
+    """Provenance label that goes with a basis. Only sim, or derived from sim, is "simulated"."""
+    if basis == "sim":
+        return "simulated"
+    if basis == "derived":
+        return inputs
+    return "assumed"
+
 
 class Scalar(BaseModel):
     """One number with its unit, the sim it comes from and its provenance."""
@@ -70,6 +89,7 @@ class Scalar(BaseModel):
     unit: str = ""
     source: str
     provenance: Provenance = "simulated"
+    basis: Basis = "sim"
 
 
 class RigidPose(BaseModel):
@@ -85,6 +105,7 @@ class RigidPose(BaseModel):
     angle_deg: float
     source: str
     provenance: Provenance = "simulated"
+    basis: Basis = "sim"
 
 
 class Shape(BaseModel):
@@ -93,10 +114,17 @@ class Shape(BaseModel):
     points_B: list[Vec3]
     source: str
     provenance: Provenance = "simulated"
+    basis: Basis = "sim"
+    note: str = ""
 
 
 class Force(BaseModel):
-    """A force a sim computes. ``on`` names the part it acts on."""
+    """A force acting on part ``on`` at this point of the cycle.
+
+    Only forces that act are listed. A force a sim computes as a requirement and that nobody
+    applies at this point (the trigger break-away pull while the hand is on the lever) is a
+    scalar, not a Force.
+    """
 
     id: str
     on: str
@@ -105,20 +133,35 @@ class Force(BaseModel):
     direction_B: Vec3 | None = None
     source: str
     provenance: Provenance = "simulated"
+    basis: Basis = "sim"
     note: str = ""
 
 
 class Contact(BaseModel):
-    """A contact a sim knows. ``active`` false means the sim says the contact is open."""
+    """A contact a sim knows.
+
+    ``evaluated`` false: the sim does not evaluate this contact at this point (latch_contact
+    computes the nut/sear/trigger contact forces in its pull_away and trigger_pull frames only);
+    ``active`` is then false and means nothing. ``evaluated`` true and ``active`` false: the sim
+    says the contact carries no force. ``normal_B`` and ``friction_direction_B`` are the directions
+    of the force on the body named in ``normal_on``. Friction is listed where the sim exports its
+    direction (the slot contacts); latch_contact uses friction at nut/sear and sear/trigger and
+    exports the normals only.
+    """
 
     id: str
     bodies: tuple[str, str]
     active: bool
+    evaluated: bool = True
     point_B: Vec3 | None = None
     normal_B: Vec3 | None = None
+    normal_on: str = ""
     normal_force_N: float | None = None
+    friction_force_N: float | None = None
+    friction_direction_B: Vec3 | None = None
     source: str
     provenance: Provenance = "simulated"
+    basis: Basis = "sim"
 
 
 class Missing(BaseModel):
@@ -174,6 +217,7 @@ class PartInfo(BaseModel):
     kind: PartKind
     reference: str
     geometry_ref: dict[str, Any] = Field(default_factory=dict)
+    cad_components: list[str] = Field(default_factory=list)
     source: str
 
 

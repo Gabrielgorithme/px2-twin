@@ -33,6 +33,7 @@ from px2_twin.core.cycle import (
     Seam,
     Segment,
     Shape,
+    provenance_of,
 )
 from px2_twin.core.schema import CadSnapshot, DesignSpec
 
@@ -124,6 +125,7 @@ def adapt_draw_force(df: dict[str, Any]) -> DrawForceTracks:
         "string_x_B": b["x_B"],
         "draw_mm": 0.0,
         "hook_N": 0.0,
+        "u_primary": None,  # no hook pin at brace
         **{k: b[k] for k in (
             "Tp_N", "Ts_N", "Fx_N", "Fy_N", "axle_xy", "phi_deg", "sigma_MPa", "strain_pct", "U_J",
             "tip_deg", "primary_tangent_xy", "secondary_tangent_xy", "limb_xy",
@@ -131,7 +133,7 @@ def adapt_draw_force(df: dict[str, Any]) -> DrawForceTracks:
     }
     rows = [brace_row]
     for p in df["points"]:
-        rows.append({k: p[k] for k in brace_row})
+        rows.append({k: p.get(k) for k in brace_row})
     rows.sort(key=lambda r: -r["string_x_B"])
     keys = [-r["string_x_B"] for r in rows]
     return DrawForceTracks(
@@ -263,6 +265,14 @@ SEAM_TOL = 1e-3
 
 HOLDER_MAP = {"slider": "carriage", "nut": "nut", "free": "free", "brace": "brace"}
 
+# latch_contact frame phases in which it evaluates the nut -> sear -> trigger force equilibrium
+# (sim.py: _snapshot_frame is given force_info for these only).
+LATCH_FORCE_PHASES = ("pull_away", "trigger_pull")
+
+# A per-sample note is written when draw_force's string force at the contract nock and the string
+# force carriage_statics solved with differ by more than this (N).
+FORCE_NOTE_TOL = 0.05
+
 # Default u spans. Presentation only: the contract is defined by the native coordinate of each
 # segment; u is a convenience scale for a scrubber. Values chosen 2026-12-01 (CORE-04).
 DEFAULT_SPANS: list[tuple[str, str, float]] = [
@@ -294,6 +304,12 @@ class _State:
     holder: str | None
     latch: dict[str, Any] | None
     cs_row: dict[str, Any] | None = None
+    # Basis of each group of values (cycle.Basis): the carriage pose, the lever joint, the string
+    # nock point and holder, the trigger group. "sim" only where that group's sim solved this point.
+    carriage_basis: str = "sim"
+    joint_basis: str = "sim"
+    string_basis: str = "sim"
+    latch_basis: str = "sim"
     extra: dict[str, Scalar] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
     missing: list[Missing] = field(default_factory=list)
@@ -308,6 +324,14 @@ class _Seg:
 
 def _v3(xz: tuple[float, float] | list[float], y: float = 0.0) -> tuple[float, float, float]:
     return (float(xz[0]), float(y), float(xz[1]))
+
+
+def _pv(basis: str, inputs: str = "simulated") -> dict[str, str]:
+    """basis and the provenance that goes with it, as keyword arguments."""
+    return {"basis": basis, "provenance": provenance_of(basis, inputs)}
+
+
+HELD_NOTE = "shown outside the window its sim solved: basis held, provenance assumed"
 
 
 class CycleModel:
@@ -376,31 +400,42 @@ class CycleModel:
                     owner="carriage_statics",
                 ))
 
-        def st_stow(row: dict[str, Any], string, string_src, holder, latch) -> _State:
+        def st_stow(row: dict[str, Any], string, string_src, holder, latch, *, basis: str = "sim",
+                    string_basis: str = "sim", latch_basis: str = "sim") -> _State:
+            pv = _pv(basis)
+            src = "stow_kinematics" if basis == "sim" else "stow_kinematics (stowed pose, held)"
             extra = {
                 "carriage_to_string_clearance_mm": Scalar(
                     value=row["plate_to_string_clr_mm"], unit="mm",
                     source="stow_kinematics (plate vs string at brace, raw per sample; its catch check "
-                    "min_return_clearance_mm only counts |tilt| > 2 deg, where the hooks have not seated)"),
-                "front_pin_x_B": Scalar(value=row["front_pin_x_B"], unit="mm", source="stow_kinematics"),
-                "front_pin_z_B": Scalar(value=row["front_pin_z_B"], unit="mm", source="stow_kinematics"),
-                "closer_rod_x_B": Scalar(value=row["closer_rod_x_B"], unit="mm", source="stow_kinematics"),
-                "closer_rod_z_B": Scalar(value=row["closer_rod_z_B"], unit="mm", source="stow_kinematics"),
+                    "min_return_clearance_mm only counts |tilt| > 2 deg, where the hooks have not seated)", **pv),
+                "front_pin_x_B": Scalar(value=row["front_pin_x_B"], unit="mm", source=src, **pv),
+                "front_pin_z_B": Scalar(value=row["front_pin_z_B"], unit="mm", source=src, **pv),
+                "closer_rod_x_B": Scalar(value=row["closer_rod_x_B"], unit="mm", source=src, **pv),
+                "closer_rod_z_B": Scalar(value=row["closer_rod_z_B"], unit="mm", source=src, **pv),
             }
             return _State(extra=extra,
                 rear_pin=(row["rear_pin_x_B"], row["rear_pin_z_B"]), tilt_deg=row["tilt_deg"],
-                carriage_src="stow_kinematics", joint=tuple(row["lever_joint_B"]), joint_src="stow_kinematics",
+                carriage_src=src, joint=tuple(row["lever_joint_B"]), joint_src=src,
                 string=string, string_src=string_src, holder=holder, latch=latch,
+                carriage_basis=basis, joint_basis=basis, string_basis=string_basis, latch_basis=latch_basis,
             )
 
+        entry_note = ("nut, sear, trigger: latch_contact's first frame (its start state, nut open at its "
+                      f"upper limit), {HELD_NOTE}")
+        latched_note = ("nut, sear, trigger, string and the draw_force state at that string x: last "
+                        f"latch_contact pull_away frame, {HELD_NOTE}")
+        stowed_note = "carriage, lever, midarm: stow_kinematics' stowed pose, " + HELD_NOTE
+
         def s_rest(_c: float) -> _State:
-            st = st_stow(stowed, brace, "draw_force (brace)", "brace", lc.entry)
-            st.notes.append("rest state: carriage stowed, lever forward, string at brace; "
-                            "trigger group as latch_contact starts its approach")
+            st = st_stow(stowed, brace, "draw_force (brace)", "brace", lc.entry, latch_basis="held")
+            st.notes.append("rest state: carriage stowed, lever forward, string at brace")
+            st.notes.append(entry_note)
             return st
 
         def s_unstow(c: float) -> _State:
-            st = st_stow(sk.by_progress.at(c), brace, "draw_force (brace)", "brace", lc.entry)
+            st = st_stow(sk.by_progress.at(c), brace, "draw_force (brace)", "brace", lc.entry, latch_basis="held")
+            st.notes.append(entry_note)
             return st
 
         def s_draw(x_r: float) -> _State:
@@ -409,11 +444,14 @@ class CycleModel:
                 rear_pin=rp, tilt_deg=0.0, carriage_src="carriage_statics (slot translation, tilt 0)",
                 joint=closure(rp), joint_src="carriage_statics", string=(x_r + cg.hx, cg.zs),
                 string_src="carriage_statics (seat = rear pin + carriage.hx, z = carriage.zs)",
-                holder="carriage", latch=lc.entry,
+                holder="carriage", latch=lc.entry, latch_basis="held", joint_basis="derived",
             )
+            st.joint_src = "cycle closure (crank/midarm, same branch as carriage_statics)"
+            st.notes.append(entry_note)
             cs_at(x_r, st)
             if st.cs_row is not None:
                 st.joint = tuple(st.cs_row["lever_joint_B"])
+                st.joint_src, st.joint_basis = "carriage_statics", "sim"
             return st
 
         def s_latch(track) -> Callable[[float], _State]:
@@ -424,7 +462,7 @@ class CycleModel:
                     rear_pin=rp, tilt_deg=fr["carriage_tilt_deg"], carriage_src="latch_contact",
                     joint=closure(rp), joint_src="cycle closure (crank/midarm, same branch as carriage_statics)",
                     string=tuple(fr["string_B"]), string_src="latch_contact",
-                    holder=HOLDER_MAP.get(fr["holder"], None), latch=fr,
+                    holder=HOLDER_MAP.get(fr["holder"], None), latch=fr, joint_basis="derived",
                 )
                 if st.holder == "carriage":
                     cs_at(rp[0], st)
@@ -439,31 +477,45 @@ class CycleModel:
             st = _State(
                 rear_pin=rp, tilt_deg=0.0, carriage_src="cycle (straight rear slot z = carriage.zR, tilt 0)",
                 joint=closure(rp), joint_src="cycle closure (crank/midarm, same branch as carriage_statics)",
-                string=tuple(lc.pull_end["string_B"]), string_src="latch_contact (last pull_away frame)",
+                string=tuple(lc.pull_end["string_B"]), string_src="latch_contact (last pull_away frame, held)",
                 holder=HOLDER_MAP.get(lc.pull_end["holder"]), latch=lc.pull_end,
+                carriage_basis="adapter", joint_basis="derived", string_basis="held", latch_basis="held",
             )
-            st.missing.append(Missing(item="hand force on the return stroke", reason="no sim computes it",
-                                      owner="carriage_statics"))
+            st.notes.append("carriage path written by the cycle adapter (straight rear slot, tilt 0): no sim "
+                            "computes the unloaded return stroke; basis adapter, provenance assumed. Lever and "
+                            "midarm follow it by closure")
+            st.notes.append(latched_note)
+            st.missing.append(Missing(item="carriage motion and hand force on the return stroke",
+                                      reason="no sim computes it; the pose shown is the adapter's straight-slot path",
+                                      owner="carriage_statics / stow_kinematics"))
             return st
 
         def s_tilt(c: float) -> _State:
             st = st_stow(sk.by_progress.at(c), tuple(lc.pull_end["string_B"]),
-                         "latch_contact (last pull_away frame)", HOLDER_MAP.get(lc.pull_end["holder"]), lc.pull_end)
+                         "latch_contact (last pull_away frame, held)", HOLDER_MAP.get(lc.pull_end["holder"]),
+                         lc.pull_end, string_basis="held", latch_basis="held")
+            st.notes.append(latched_note)
             return st
 
         def s_trig(track) -> Callable[[float], _State]:
             def f(c: float) -> _State:
                 fr = track.at(c)
-                st = st_stow(stowed, tuple(fr["string_B"]), "latch_contact", HOLDER_MAP.get(fr["holder"]), fr)
-                st.notes.append("carriage from stow_kinematics (stowed); latch_contact parks its own "
-                                f"carriage at rear pin x {fr['rear_pin_B'][0]:.2f}, not used")
+                st = st_stow(stowed, tuple(fr["string_B"]), "latch_contact", HOLDER_MAP.get(fr["holder"]), fr,
+                             basis="held")
+                st.notes.append(stowed_note + "; latch_contact parks its own carriage at rear pin x "
+                                f"{fr['rear_pin_B'][0]:.2f}, not used")
+                if fr.get("phase") == "fire":
+                    st.notes.append("release is latch_contact's quasi-static frame sequence: no time, no "
+                                    "inertia; the order of events is the sim's, the speeds are not")
                 return st
             return f
 
         def s_unsim(phase: str, owner: str) -> Callable[[float], _State]:
             def f(_c: float) -> _State:
-                st = st_stow(stowed, None, "", None, lc.fire_end)
-                st.notes.append("trigger group held at the last latch_contact fire frame")
+                st = st_stow(stowed, None, "", None, lc.fire_end, basis="held", string_basis="held",
+                             latch_basis="held")
+                st.notes.append(stowed_note)
+                st.notes.append(f"nut, sear, trigger: last latch_contact fire frame, {HELD_NOTE}")
                 st.missing.append(Missing(item="string, cams, limbs",
                                           reason=f"{phase} is not simulated yet", owner=owner))
                 return st
@@ -501,9 +553,10 @@ class CycleModel:
                                      idx(lc.pull_away), s_latch(lc.pull_away),
                                      "Carriage moves forward off the stop; the string transfers to the nut."),
             ("stow", "return_cocked"): ("rear_pin_x_B", "mm", x_pull_end, x_catch,
-                                        ["latch_contact", "stow_kinematics"], True, [x_pull_end, x_catch],
+                                        [], False, [x_pull_end, x_catch],
                                         s_return_cocked, "Carriage returns forward along the straight slots "
-                                        "to the catch position; the nut holds the string."),
+                                        "to the catch position; the nut holds the string. Not simulated: the "
+                                        "carriage path is written by the adapter, the latched state is held."),
             ("stow", "tilt"): ("stow_progress", "-", 0.0, 1.0, ["stow_kinematics", "latch_contact"], True,
                                stow_keys, s_tilt, "Carriage slides on and tilts nose-down below the string path."),
             ("trigger_pull", "trigger_pull"): ("latch_frame", "frame", 0.0, lc_n(lc.trigger_pull),
@@ -591,147 +644,249 @@ class CycleModel:
         # Lever, midarm, carriage (XZ plane)
         j = st.joint
         q = (st.rear_pin[0] + dsg.carriage.qx, st.rear_pin[1] + dsg.carriage.qz)
+        car_pv = _pv(st.carriage_basis)
+        jnt_pv = _pv(st.joint_basis, inputs=car_pv["provenance"])
         P["lever"] = RigidPose(origin_B=_v3(piv), axis_B=AXIS_XZ,
-                               angle_deg=math.degrees(math.atan2(j[1] - piv[1], j[0] - piv[0])), source=st.joint_src)
+                               angle_deg=math.degrees(math.atan2(j[1] - piv[1], j[0] - piv[0])),
+                               source=st.joint_src, **jnt_pv)
         P["midarm"] = RigidPose(origin_B=_v3(j), axis_B=AXIS_XZ,
-                                angle_deg=math.degrees(math.atan2(q[1] - j[1], q[0] - j[0])), source=st.joint_src)
+                                angle_deg=math.degrees(math.atan2(q[1] - j[1], q[0] - j[0])),
+                                source=st.joint_src, **jnt_pv)
         P["carriage"] = RigidPose(origin_B=_v3(st.rear_pin), axis_B=AXIS_XZ, angle_deg=float(st.tilt_deg),
-                                  source=st.carriage_src)
-        S["lever_joint_x_B"] = Scalar(value=j[0], unit="mm", source=st.joint_src)
-        S["lever_joint_z_B"] = Scalar(value=j[1], unit="mm", source=st.joint_src)
+                                  source=st.carriage_src, **car_pv)
+        S["lever_joint_x_B"] = Scalar(value=j[0], unit="mm", source=st.joint_src, **jnt_pv)
+        S["lever_joint_z_B"] = Scalar(value=j[1], unit="mm", source=st.joint_src, **jnt_pv)
 
         # Trigger group (XZ plane). latch_contact angles are in its N frame (x rearward): B angle = -N angle.
         g = self.lc.geometry
         fr = st.latch
         if fr is not None:
+            lpv = _pv(st.latch_basis)
+            lsrc = "latch_contact" if st.latch_basis == "sim" else f"latch_contact ({fr.get('phase')} frame, held)"
             for part, key, pkey in (("nut", "nut_deg", "nut_pivot_B"), ("sear", "sear_deg", "sear_pivot_B"),
                                     ("trigger", "trigger_deg", "trigger_pivot_B")):
                 if fr.get(key) is None:
                     s.missing.append(Missing(item=part, reason="latch_contact frame has no angle", owner="TRIG"))
                     continue
                 P[part] = RigidPose(origin_B=_v3(g[pkey]), axis_B=AXIS_XZ, angle_deg=-float(fr[key]),
-                                    source="latch_contact")
-            S["latch_t_mm"] = Scalar(value=fr["t_mm"], unit="mm", source="latch_contact")
-            S["trigger_finger_force_N"] = Scalar(value=fr.get("F_trigger_N", 0.0), unit="N", source="latch_contact")
+                                    source=lsrc, **lpv)
+            S["latch_t_mm"] = Scalar(value=fr["t_mm"], unit="mm", source=lsrc, **lpv)
+            # latch_contact evaluates the nut -> sear -> trigger equilibrium (contact forces and the
+            # finger force that balances the trigger) in its pull_away and trigger_pull frames only.
+            lphase = fr.get("phase")
+            evaluated = lphase in LATCH_FORCE_PHASES
+            f_trig = float(fr.get("F_trigger_N", 0.0) or 0.0)
+            pulling = lphase == "trigger_pull" and st.latch_basis == "sim"
+            if pulling:
+                # The finger is on the trigger: the force acts.
+                S["trigger_finger_force_N"] = Scalar(value=f_trig, unit="N", source=lsrc, **lpv)
+                if f_trig > 0:
+                    s.forces.append(Force(
+                        id="trigger_finger", on="trigger", value_N=f_trig, source=lsrc, **lpv,
+                        note=f"at the finger radius {dsg.latch.trigger_finger_radius_mm} mm from the trigger "
+                        "pivot, normal to that radius; point and direction not exported by the sim"))
+            elif evaluated:
+                # Nobody touches the trigger: this is the pull that would start to move it, not a load.
+                S["trigger_breakaway_force_N"] = Scalar(
+                    value=f_trig, unit="N",
+                    source=f"{lsrc}: finger force that would balance the trigger at this state; not applied", **lpv)
+            elif st.latch_basis == "sim":
+                s.missing.append(Missing(
+                    item="trigger finger force; nut_sear and sear_trigger contact forces",
+                    reason=f"latch_contact does not evaluate the trigger-group equilibrium in its {lphase} frames",
+                    owner="latch_contact (TRIG)"))
+            # latch_contact's fn_ns_B is the normal force of the nut on the sear, fn_st_B of the sear on
+            # the trigger (sim.py _eval_trigger_forces): both act on the second body.
             for cid, bodies, pk, nk, fk in (("nut_sear", ("nut", "sear"), "contact_ns_B", "fn_ns_B", "N_ns_N"),
                                             ("sear_trigger", ("sear", "trigger"), "contact_st_B", "fn_st_B", "N_st_N")):
                 pt, nv = fr.get(pk), fr.get(nk)
                 s.contacts.append(Contact(
-                    id=cid, bodies=bodies, active=pt is not None,
+                    id=cid, bodies=bodies, active=evaluated and pt is not None, evaluated=evaluated,
+                    normal_on=bodies[1],
                     point_B=_v3(pt) if pt is not None else None, normal_B=_v3(nv) if nv is not None else None,
-                    normal_force_N=float(fr.get(fk, 0.0)), source="latch_contact",
+                    normal_force_N=float(fr.get(fk, 0.0)) if evaluated else None, source=lsrc, **lpv,
                 ))
-            if fr.get("F_trigger_N"):
-                s.forces.append(Force(id="trigger_finger", on="trigger", value_N=float(fr["F_trigger_N"]),
-                                      source="latch_contact",
-                                      note=f"at the finger radius {dsg.latch.trigger_finger_radius_mm} mm "
-                                      "from the trigger pivot; direction not exported by the sim"))
 
         # String (nock point in XZ) and the draw_force state at that string position
-        S["bolt"] = Scalar(value=None, source="none", provenance="assumed")
+        S["bolt"] = Scalar(value=None, source="none", provenance="assumed", basis="adapter")
         s.missing.append(Missing(item="bolt", reason="no bolt model yet", owner="BAL-03/BAL-05"))
+        spv = _pv(st.string_basis)
+        row = st.cs_row
         if st.string is not None:
             sx, sz = float(st.string[0]), float(st.string[1])
-            S["string_x_B"] = Scalar(value=sx, unit="mm", source=st.string_src)
-            S["string_z_B"] = Scalar(value=sz, unit="mm", source=st.string_src)
+            S["string_x_B"] = Scalar(value=sx, unit="mm", source=st.string_src, **spv)
+            S["string_z_B"] = Scalar(value=sz, unit="mm", source=st.string_src, **spv)
             holder = st.holder
             hook = Contact(id="hook_string", bodies=("carriage", "string"), active=holder == "carriage",
-                           point_B=_v3((sx, sz)) if holder == "carriage" else None, source=st.string_src)
+                           normal_on="carriage",
+                           point_B=_v3((sx, sz)) if holder == "carriage" else None, source=st.string_src, **spv)
             s.contacts.append(hook)
             s.contacts.append(Contact(id="nut_string", bodies=("nut", "string"), active=holder == "nut",
                                       point_B=_v3((sx, sz)) if holder == "nut" else None,
                                       normal_force_N=self.lc.F_string_N if holder == "nut" else None,
-                                      source="latch_contact"))
-            dr = self._draw_state(s, sx, sz, holder)
+                                      source="latch_contact (its constant F_string_N)", **spv))
+            # The draw_force state is a function of the nock x while something holds the string there.
+            draw_basis = "sim" if (st.string_basis == "sim" and holder in ("carriage", "nut", "brace")) else "held"
+            if holder == "free":
+                s.notes.append("string is free: cams, limbs, string legs and axle forces are draw_force's static "
+                               "state at latch_contact's quasi-static string x, not a simulation of the moving "
+                               "string (basis held, provenance assumed); nothing holds the nock. BAL-03 replaces this")
+            dr = self._draw_state(s, sx, sz, holder, draw_basis, hooks_from_draw_force=row is None)
             if dr is not None and holder == "carriage":
                 hook.normal_force_N = float(dr["hook_N"])
-                hook.normal_B = (-1.0, 0.0, 0.0)  # on the string, from the hooks (string pulled rearward)
-        S["string_holder"] = Scalar(value=st.holder, source=st.string_src or "none")
+                hook.normal_B = (1.0, 0.0, 0.0)  # force on the carriage (bodies[0]): the string pulls it forward
+        S["string_holder"] = Scalar(value=st.holder, source=st.string_src or "none", **spv)
 
-        # Carriage forces (slot normals, midarm, hand) from carriage_statics
-        row = st.cs_row
+        # Carriage forces from carriage_statics: the complete set it solves, so the listed forces on the
+        # carriage balance (sum Fx, sum Fz and moment about the rear pin are zero at its samples).
         if row is not None:
+            ps = dsg.plates_sliders
+            mu, hw = float(ps.mu), float(ps.slot_width_mm) / 2.0
             rp = st.rear_pin
             fp = (rp[0] + dsg.carriage.dx, dsg.carriage.zF)
             uc = row["u_coupler"]
-            for k, unit in (("hand_N", "N"), ("C_N", "N"), ("N1_N", "N"), ("N2_N", "N"), ("p1_MPa", "MPa"),
-                            ("p2_MPa", "MPa"), ("sb1_MPa", "MPa"), ("sb2_MPa", "MPa"), ("lever_angle_deg", "deg"),
-                            ("jam", "")):
-                S[f"carriage_{k}"] = Scalar(value=row[k], unit=unit, source="carriage_statics")
+            cs = "carriage_statics"
+            for k, unit in (("F_N", "N"), ("hand_N", "N"), ("C_N", "N"), ("N1_N", "N"), ("N2_N", "N"),
+                            ("p1_MPa", "MPa"), ("p2_MPa", "MPa"), ("sb1_MPa", "MPa"), ("sb2_MPa", "MPa"),
+                            ("lever_angle_deg", "deg"), ("jam", "")):
+                S[f"carriage_{k}"] = Scalar(value=row[k], unit=unit, source=cs)
+            S["carriage_string_x_B"] = Scalar(value=row["string_x_B"], unit="mm",
+                                              source="carriage_statics (its string seat: rear pin + carriage.hx)")
+            seat = (float(row["string_x_B"]), float(dsg.carriage.zs))
+            f_cs = float(row["F_N"])
+            note = "the string force carriage_statics solved with (its F_N, at its seat)"
+            f_df = S["string_force_N"].value if "string_force_N" in S else None
+            if f_df is not None and abs(float(f_df) - f_cs) > FORCE_NOTE_TOL:
+                msg = (f"two string forces in this sample: string_force_N {float(f_df):.2f} N is draw_force at the "
+                       f"contract nock x {S['string_x_B'].value:.3f}; carriage_F_N {f_cs:.2f} N is what "
+                       f"carriage_statics solved the carriage forces with, at its own seat x {seat[0]:.3f}. "
+                       "Forces on the carriage and the hand force go with carriage_F_N")
+                s.notes.append(msg)
+                note += f"; draw_force gives {float(f_df):.2f} N at the contract nock x"
+            s.forces.append(Force(id="string_on_hooks", on="carriage", value_N=f_cs, point_B=_v3(seat),
+                                  direction_B=(1.0, 0.0, 0.0), source=cs, note=note))
             s.forces.append(Force(id="midarm_on_carriage", on="carriage", value_N=float(row["C_N"]),
-                                  point_B=_v3(q), direction_B=(-uc[0], 0.0, -uc[1]), source="carriage_statics",
+                                  point_B=_v3(q), direction_B=(-uc[0], 0.0, -uc[1]), source=cs,
                                   note="midarm tension pulls the rear pin toward the lever joint"))
-            s.forces.append(Force(id="hand_on_lever", on="lever", value_N=float(row["hand_N"]),
-                                  source="carriage_statics",
-                                  note=f"at grip radius {lv.grip_radius_mm} mm, normal to the lever; point not exported"))
+            s.forces.append(Force(id="hand_on_lever", on="lever", value_N=float(row["hand_N"]), source=cs,
+                                  note=f"at grip radius {lv.grip_radius_mm} mm, normal to the lever; point and "
+                                  "direction not exported by the sim"))
             for cid, pin, nk in (("front_pin_slot", fp, "N1_N"), ("rear_pin_slot", rp, "N2_N")):
                 n = float(row[nk])
-                s.contacts.append(Contact(id=cid, bodies=("carriage", "plates"), active=True, point_B=_v3(pin),
-                                          normal_B=(0.0, 0.0, 1.0 if n >= 0 else -1.0), normal_force_N=abs(n),
-                                          source="carriage_statics"))
-                s.forces.append(Force(id=f"{cid}_normal", on="carriage", value_N=abs(n), point_B=_v3(pin),
-                                      direction_B=(0.0, 0.0, 1.0 if n >= 0 else -1.0), source="carriage_statics",
-                                      note=f"friction mu {dsg.plates_sliders.mu} acts along x, not listed"))
+                sgn = 1.0 if n >= 0 else -1.0
+                # carriage_statics: the slider bears on the slot flank at z = pin z - sign(N) * half slot
+                # width; the wall pushes the carriage with N along z and friction mu*|N| along +X (against
+                # the rearward draw motion).
+                pt = (pin[0], pin[1] - sgn * hw)
+                wall = "lower" if sgn > 0 else "upper"
+                s.contacts.append(Contact(id=cid, bodies=("carriage", "plates"), active=True, point_B=_v3(pt),
+                                          normal_B=(0.0, 0.0, sgn), normal_on="carriage", normal_force_N=abs(n),
+                                          friction_force_N=mu * abs(n), friction_direction_B=(1.0, 0.0, 0.0),
+                                          source=cs))
+                s.forces.append(Force(id=f"{cid}_normal", on="carriage", value_N=abs(n), point_B=_v3(pt),
+                                      direction_B=(0.0, 0.0, sgn), source=cs, note=f"{wall} slot wall"))
+                s.forces.append(Force(id=f"{cid}_friction", on="carriage", value_N=mu * abs(n), point_B=_v3(pt),
+                                      direction_B=(1.0, 0.0, 0.0), source=cs,
+                                      note=f"Coulomb friction mu {mu} (assumed input) on the {wall} slot wall, "
+                                      "opposing the rearward draw motion"))
         return s
 
-    def _draw_state(self, s: CycleSample, sx: float, sz: float, holder: str | None) -> dict[str, Any] | None:
-        """Cams, limbs, string legs and draw forces from draw_force at string position sx."""
+    def _draw_state(self, s: CycleSample, sx: float, sz: float, holder: str | None, basis: str = "sim",
+                    hooks_from_draw_force: bool = True) -> dict[str, Any] | None:
+        """Cams, limb tips, limbs, string legs and draw forces from draw_force at string position sx."""
         df, cad, dsg = self.df, self.cad, self.design
         tr = df.by_string
         S, P, Sh = s.scalars, s.poses, s.shapes
         if not tr.in_range(-sx, tol=1e-6):
             s.missing.append(Missing(
-                item="cams, limbs, string legs, string force",
+                item="cams, limb tips, limbs, string legs, string force",
                 reason=f"string x {sx:.3f} outside draw_force range [{df.full_draw_string_x_B:.3f}, "
                 f"{df.brace_x_B:.3f}]",
                 owner="draw_force (STR)",
             ))
             return None
         r = tr.at(-sx)
-        src = "draw_force"
+        held = basis != "sim"
+        src = "draw_force" if not held else "draw_force (static state at this string x, held)"
         mir = "draw_force (mirrored: left/right symmetry assumed)"
+        pv = _pv(basis)                      # left side and scalars
+        dpv = _pv("derived", pv["provenance"]) if not held else pv   # polyline built here from sim points
+        mpv = _pv("mirrored")                # right side
         for k, unit, name in (("draw_mm", "mm", "draw_mm"), ("hook_N", "N", "string_force_N"), ("Tp_N", "N", "Tp_N"),
                               ("Ts_N", "N", "Ts_N"), ("sigma_MPa", "MPa", "limb_sigma_MPa"),
                               ("strain_pct", "%", "limb_strain_pct"), ("U_J", "J", "limb_energy_J"),
                               ("tip_deg", "deg", "limb_tip_deg"), ("phi_deg", "deg", "cam_phi_deg")):
-            S[name] = Scalar(value=r[k], unit=unit, source=src)
-        if holder == "carriage" and r["hook_N"] > 0:
+            S[name] = Scalar(value=r[k], unit=unit, source=src, **pv)
+        if holder == "carriage" and r["hook_N"] > 0 and hooks_from_draw_force:
             s.forces.append(Force(id="string_on_hooks", on="carriage", value_N=float(r["hook_N"]),
-                                  point_B=(sx, 0.0, sz), direction_B=(1.0, 0.0, 0.0), source=src))
+                                  point_B=(sx, 0.0, sz), direction_B=(1.0, 0.0, 0.0), source=src, **pv,
+                                  note="draw_force at the contract nock x (no carriage_statics row here)"))
         elif holder == "nut":
             s.forces.append(Force(id="string_on_nut", on="nut", value_N=float(r["hook_N"]), point_B=(sx, 0.0, sz),
-                                  direction_B=(1.0, 0.0, 0.0), source=src,
+                                  direction_B=(1.0, 0.0, 0.0), source=src, **pv,
                                   note=f"draw_force at this string x; latch_contact itself applies "
                                   f"{self.lc.F_string_N} N"))
         ax, ay = r["axle_xy"]
         z_ax = cad.cam.axle_z_B
-        P["cam_left"] = RigidPose(origin_B=(ax, ay, z_ax), axis_B=AXIS_XY, angle_deg=float(r["phi_deg"]), source=src)
+        P["cam_left"] = RigidPose(origin_B=(ax, ay, z_ax), axis_B=AXIS_XY, angle_deg=float(r["phi_deg"]),
+                                  source=src, **pv)
         P["cam_right"] = RigidPose(origin_B=(ax, -ay, z_ax), axis_B=AXIS_XY, angle_deg=-float(r["phi_deg"]),
-                                   source=mir)
+                                   source=mir, **mpv)
+        # Limb-tip frame: the clamp assembly on the limb tips (clamps, spacers, axle) moves with the
+        # last limb point and the tip angle, not with the cam angle.
+        tx, ty = r["limb_xy"][-1]
+        P["limb_tip_left"] = RigidPose(origin_B=(tx, ty, z_ax), axis_B=AXIS_XY, angle_deg=float(r["tip_deg"]),
+                                       source=src, **pv)
+        P["limb_tip_right"] = RigidPose(origin_B=(tx, -ty, z_ax), axis_B=AXIS_XY, angle_deg=-float(r["tip_deg"]),
+                                        source=mir, **mpv)
         fx, fy = float(r["Fx_N"]), float(r["Fy_N"])
         fm = math.hypot(fx, fy)
         if fm > 0:
             s.forces.append(Force(id="strings_on_axle_left", on="cam_left", value_N=fm, point_B=(ax, ay, z_ax),
-                                  direction_B=(fx / fm, fy / fm, 0.0), source=src,
+                                  direction_B=(fx / fm, fy / fm, 0.0), source=src, **pv,
                                   note="resultant of primary and secondary string on the left axle (= load on the limb tips)"))
             s.forces.append(Force(id="strings_on_axle_right", on="cam_right", value_N=fm, point_B=(ax, -ay, z_ax),
-                                  direction_B=(fx / fm, -fy / fm, 0.0), source=mir))
+                                  direction_B=(fx / fm, -fy / fm, 0.0), source=mir, **mpv))
         zc = list(cad.limb.z_centres_B)
         names = ["upper", "lower"] if len(zc) == 2 else [f"z{i}" for i in range(len(zc))]
         for nm, z in zip(names, zc):
-            Sh[f"limb_left_{nm}"] = Shape(points_B=[(p[0], p[1], z) for p in r["limb_xy"]], source=src)
-            Sh[f"limb_right_{nm}"] = Shape(points_B=[(p[0], -p[1], z) for p in r["limb_xy"]], source=mir)
+            Sh[f"limb_left_{nm}"] = Shape(points_B=[(p[0], p[1], z) for p in r["limb_xy"]], source=src, **pv)
+            Sh[f"limb_right_{nm}"] = Shape(points_B=[(p[0], -p[1], z) for p in r["limb_xy"]], source=mir, **mpv)
         zp, zs2 = cad.cam.primary_track_z_B, cad.cam.secondary_track_z_B
         ptx, pty = r["primary_tangent_xy"]
-        pin_y = cad.hook_pin_y_B
-        Sh["string_primary"] = Shape(
-            points_B=[(ptx, -pty, zp), (sx, -pin_y, sz), (sx, pin_y, sz), (ptx, pty, zp)],
-            source=src, provenance="simulated",
-        )
+        pin_y, pin_r = float(cad.hook_pin_y_B), float(cad.hook_pin_r_mm)
+        # Primary string in two halves from the nock centre (y = 0) to each cam tangent point. The left
+        # half is draw_force's; the right half is its mirror. Polylines built here from sim points.
+        up = r.get("u_primary")
+        if holder == "carriage" and up is not None:
+            # draw_force's model: centre run at x = string x between the two hook pins, then an arc on
+            # each pin (centre (string x + r, +-pin_y), radius r) up to the tangent point of the leg.
+            un = math.hypot(up[0], up[1]) or 1.0
+            a_end = math.atan2(-up[0] / un, up[1] / un)  # direction pin centre -> tangent point (u[1], -u[0])
+            arc = []
+            n_arc = 6
+            for i in range(n_arc + 1):
+                a = math.pi + (a_end - math.pi) * i / n_arc
+                arc.append((sx + pin_r + pin_r * math.cos(a), pin_y + pin_r * math.sin(a)))
+            half = [*arc, (ptx, pty)]
+            snote = (f"centre run between the hook pins, {n_arc}-step arc on each pin (r {pin_r} mm, draw_force's "
+                     "model), straight legs to the cam tangent points; cam wrap not drawn")
+        elif holder == "brace":
+            half = [(ptx, pty)]
+            snote = "straight between the cam tangent points (brace); cam wrap not drawn"
+        else:
+            half = [(sx, pin_y), (ptx, pty)]
+            snote = (f"legs kinked at y +-{pin_y}: draw_force models the string on the carriage hook pins at every "
+                     f"draw; while the string is held by '{holder}' the shape near the nock is not modelled")
+        x_mid = ptx if holder == "brace" else sx
+        last = len(half) - 1
+        for side, sg, spv_, ssrc in (("left", 1.0, dpv, src), ("right", -1.0, mpv, mir)):
+            pts = [(x_mid, 0.0, sz)] + [(x, sg * y, zp if k == last else sz) for k, (x, y) in enumerate(half)]
+            Sh[f"string_primary_{side}"] = Shape(points_B=pts, source=ssrc, note=snote, **spv_)
         post = dsg.limbs_strings.secondary_post_B
         stx, sty = r["secondary_tangent_xy"]
-        Sh["cable_secondary_left"] = Shape(points_B=[(post[0], post[1], zs2), (stx, sty, zs2)], source=src)
-        Sh["cable_secondary_right"] = Shape(points_B=[(post[0], -post[1], zs2), (stx, -sty, zs2)], source=mir)
+        Sh["cable_secondary_left"] = Shape(points_B=[(post[0], post[1], zs2), (stx, sty, zs2)], source=src, **pv)
+        Sh["cable_secondary_right"] = Shape(points_B=[(post[0], -post[1], zs2), (stx, -sty, zs2)], source=mir, **mpv)
         return r
 
     # ---- timeline -------------------------------------------------------
@@ -773,16 +928,35 @@ class CycleModel:
                                    "secondary_local_xy": self.df.cam_secondary_local_xy,
                                    "primary_track_z_B": self.cad.cam.primary_track_z_B,
                                    "secondary_track_z_B": self.cad.cam.secondary_track_z_B},
-                     source="draw_force"),
+                     cad_components=["A. Cam-1/LeftCam-1"], source="draw_force"),
             PartInfo(id="cam_right", label="RightCam (-Y)", kind="rigid_xy",
                      reference="mirror (y -> -y) of the LeftCam local profile; angle = -phi",
-                     geometry_ref={}, source="draw_force (mirrored)"),
+                     geometry_ref={}, cad_components=["MirrorA. Cam-3/MirrorLeftCam-1"],
+                     source="draw_force (mirrored)"),
+            PartInfo(id="limb_tip_left", label="Limb-tip clamp assembly, left (+Y)", kind="rigid_xy",
+                     reference="origin = last point of the limb centreline (x, y) at the cam axle z; angle = "
+                     "draw_force tip_deg (direction of the limb tip in the XY plane, 0 = along +X). Everything "
+                     "clamped on the limb tips rides this pose, not the cam pose: limb clamps, clamp spacers, "
+                     "the 6X25 cam axle and their screws. The cam axle is at axle_offset_local in this frame",
+                     geometry_ref={"axle_offset_local": self.cad.limb.axle_offset_local},
+                     cad_components=["A. Cam-1 (every component except LeftCam-1): LimbClamp-1/2, "
+                                     "ExtLimbClamp-1/2, LimbClampSpacer-1/2, 6X25-1, screws, nuts, washers"],
+                     source="draw_force"),
+            PartInfo(id="limb_tip_right", label="Limb-tip clamp assembly, right (-Y)", kind="rigid_xy",
+                     reference="mirror (y -> -y) of limb_tip_left; angle = -tip_deg",
+                     geometry_ref={"axle_offset_local": [self.cad.limb.axle_offset_local[0],
+                                                         -self.cad.limb.axle_offset_local[1]]},
+                     cad_components=["MirrorA. Cam-3 (every component except MirrorLeftCam-1)"],
+                     source="draw_force (mirrored)"),
             PartInfo(id="limbs", label="Limbs (4)", kind="flexible",
                      reference="shapes limb_<left|right>_<upper|lower>: elastica centreline, 31 points",
                      geometry_ref={"z_centres_B": self.cad.limb.z_centres_B}, source="draw_force"),
             PartInfo(id="string", label="Primary string and secondary cables", kind="flexible",
-                     reference="shapes string_primary, cable_secondary_<left|right>: straight legs, no cam wrap",
-                     geometry_ref={"hook_pin_y_B": self.cad.hook_pin_y_B}, source="draw_force"),
+                     reference="shapes string_primary_<left|right> (nock centre y = 0 -> hook pin wrap -> cam "
+                     "tangent point), cable_secondary_<left|right> (post -> tangent point): straight legs, "
+                     "no cam wrap",
+                     geometry_ref={"hook_pin_y_B": self.cad.hook_pin_y_B, "hook_pin_r_mm": self.cad.hook_pin_r_mm},
+                     source="draw_force"),
             PartInfo(id="bolt", label="Bolt", kind="not_simulated", reference="none", source="none (BAL-03/BAL-05)"),
         ]
 
