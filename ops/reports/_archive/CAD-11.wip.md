@@ -15,3 +15,6 @@ Still blocked. origin/main (bbeaf75) has no KNOWN_SNAPSHOTS / KNOWN_EXPORTS entr
 
 ## Session 3 (2026-12-01 ~11:15, MSI)
 Still blocked, nothing else to do. SUP decided at 11:07 (ops/decisions/SUP.md, "Tick 11:03, part 3") to create CORE-25 "CAD-11 drift rows", but at origin/main 804faf4 CORE-25 is not in ops/BOARD.json and has no state file, so nothing classifies the two names yet. CORE-23 (CAD-10's equivalent) has been `doing` since 10:59. Branch merged with origin/main (up to date); tests/test_drift.py: same 5 failures (exit 3 on the two CAD-11 names only). SolidWorks not opened, lock not taken. This is the third session without submit; one more and the task is parked as stalled. Next session: if CORE-25 is merged, do steps 2-3 above and submit; if not, end immediately with a one-line note (do not edit drift.py or any test).
+
+## Session 4 (2026-12-01 ~14:15, MSI)
+CORE-27 merged (classifies both names). Branch up to date with origin/main. tests/test_drift.py passes. CAD-09 had merged after the reads: added cross_check_CAD_09 (5 checks, 29/29) and adopted its friction-dependent hook seats. Report finalised, this note archived, submitted.
