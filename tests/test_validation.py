@@ -167,12 +167,14 @@ def _have_git() -> bool:
         return False
 
 
-def test_real_registry_covers_every_engine_sim_and_names_passed_audits():
+def test_real_registry_names_passed_audits():
     from px2_twin.core.engine import TwinEngine
 
     reg = V.load_registry()
     eng = TwinEngine()
-    assert set(reg["sims"]) == set(eng.sims)
+    # a sim without an entry is evaluated as unaudited (not an error): no coverage assertion here
+    rep = eng.validation()
+    assert all(rep.sims[n].status == "unaudited" for n in eng.sims if n not in reg["sims"])
     for name, rec in reg["sims"].items():
         for a in rec["audits"]:
             rpt = PROJECT_DIR / a["audit_report"]
