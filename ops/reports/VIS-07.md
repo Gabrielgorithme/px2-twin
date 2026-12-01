@@ -10,7 +10,7 @@ Branch `task/VIS-07`, 2026-12-01, lane VIS on WINDER. Third rework, after audit 
 | 3 | Thickness labels: neither value nor presence tested (C3 doubled: 11/11 pass; C8 removed: caught only by accident) | `stack_check()`. Every visible non-void layer must have its own label reading `y_to − y_from` from the JSON, inside its box or within 8 px of it (the box from frame B: the outside slots are at 2 to 7 px). Labels are assigned to layers by bipartite matching, so two 6.60 layers need two labels. A layer without a label is allowed only if the page lists it as sent to the table *and* its table row shows the value (`table_check`). Any number above the ruler that matches no layer fails. | C3, C8: FAIL |
 | out of scope 2 | `ruler_complete()` ignored labels outside the expected set (C10) | A new check, alongside `ruler_complete()` (which is unchanged): the ruler zone holds exactly the JSON boundaries, once each, plus the axis legend. Ticks are checked in pixels: on the rows 2 to 5 px under the stack, paint only within 1.5 px of an expected X(y), and paint at every expected X(y). | C10, N13: FAIL |
 
-**The auditor's closing note, done: every statement the view makes, with the assertion that checks it.** Each assertion is computed from `latch_layers.json` (`px2_twin/web/checks/latch_layers_expect.py`, which never reads the page) and, for positions, from frame B (`expected_xf`). From the page the checks take only pixels, label texts with their boxes as drawn, and DOM text. Each line has at least one mutation that breaks only that statement and is caught.
+**The auditor's closing note, done: every statement the view makes, with the assertion that checks it.** Each assertion is computed from `latch_layers.json` (`px2_twin/web/checks/latch_layers_expect.py`, which never reads the page) and, for positions, from frame B (`expected_xf`). From the page the checks take only pixels, label texts with their boxes as drawn, and DOM text. Each line names at least one mutation that breaks that statement, and each of those mutations is caught.
 
 | Where | Statement | Assertion | Mutations caught |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Branch `task/VIS-07`, 2026-12-01, lane VIS on WINDER. Third rework, after audit 
 | side | every y face (step 07) | the faces toggle changes pixels only within 2.2 px of face outlines of shown parts, and along ≥ 20 % of every ring (measured: 100 %) | N12 |
 | side | voids (step 01) | the voids toggle changes pixels only inside void outlines, ≥ 10 % of each void's area (measured 39–47 %); with voids off, every other statement holds for the remaining layers | N18 |
 | side, stack | which shape is which table row | the table swatch RGB = the RGB drawn for that layer where it is alone; every non-void layer solo'd in turn (24 CAD, 16 spec) | N15, N16 |
-| stack | each layer's y band × z extent | `pixel_check` | M5, M9/M10 (side) |
+| stack | each layer's y band × z extent | `pixel_check` at frame-B points | M5; the audit #3 auditor's C7 (boxes 5 mm low) was caught by the same check |
 | stack | how thick | one label `y_to − y_from` per layer, in or ≤ 8 px from its box; no other number | C3, C8 |
 | stack | which y | ruler: the JSON boundaries once each, nothing else, rows in y order; ticks at X(y) only | M6, M11, C10, N13 |
 | stack | which z | grid labels `z{z}` at Z(z), no others | N7 |
