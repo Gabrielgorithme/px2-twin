@@ -299,8 +299,8 @@ def main(argv: list[str]) -> None:
       "massless string, 2T/U up, 2T/u down onto the wall tops, capped at mu_nock F, arm at the contact point (the model of "
       "record). arm@rest: compliant, but F's arm at the string's rest z (the audit's variant, reproduced). sat: largest "
       "trial |k dz| / (mu_nock F) (> 1: the face slipped). Tang root: F/A + |F e + f_z l_t| c / I, static, at the worst "
-      "instant; x2: the bending part doubled (step factor).")
-    p("bolt  walls  mu_nock  model      front    rear   theta exit  f_z max N (travel, F)    sat    tang root MPa static / x2  "
+      "instant; x2: the bending part doubled / the whole stress doubled (step factor).")
+    p("bolt  walls  mu_nock  model      front    rear   theta exit  f_z max N (travel, F)    sat    tang root MPa static / x2 bend / x2 whole  "
       "yield")
     for b in C.bolts:
         m = b.mass_g(); body = bolt_body(b)
@@ -321,7 +321,7 @@ def main(argv: list[str]) -> None:
                     sb = pr.tang_root_stress_MPa - pr.tang_root_F_N / At
                     p(f"{b.id}  {case:5s}  {mun:5.2f}   {lab:9s}  {pr.max_gap_front_mm:6.3f}  {pr.max_gap_rear_mm:6.3f}  "
                       f"{pr.theta_exit_deg:+7.3f}    {pr.fz_face_max_N:6.2f} ({pr.fz_face_travel_mm:6.2f}, {pr.fz_face_F_N:4.0f})  "
-                      f"{pr.sat_ratio_max:6.2f}  {pr.tang_root_stress_MPa:6.0f} / {pr.tang_root_stress_MPa + sb:4.0f}  "
+                      f"{pr.sat_ratio_max:6.2f}  {pr.tang_root_stress_MPa:6.0f} / {pr.tang_root_stress_MPa + sb:4.0f} / {2 * pr.tang_root_stress_MPa:4.0f}  "
                       f"{b.yield_MPa:4.0f}")
         print("coupling", b.id, flush=True)
 
@@ -415,8 +415,9 @@ def main(argv: list[str]) -> None:
       "span (a short-bolt version of the ASTM F2031 load; convention of this study).")
 
     p("\n## 4b. The three BAL-08 bolts across the string EA band (assumed 150 / 300 / 600 kN; audit BAL-05.1 F4). e = the "
-      "largest offset, walls as drawn. Tang: static / x2 step factor on the bending part.")
-    p("bolt  EA kN  F peak N  lam pitch  lam yaw  tang static  tang x2  yield   x2 / yield")
+      "largest offset, walls as drawn. Tang: static; x2 on the bending part only; x2 on the whole stress (the convention of "
+      "the first submission, kept as the headline).")
+    p("bolt  EA kN  F peak N  lam pitch  lam yaw  tang static  x2 bending  x2 whole  yield   x2 whole / yield")
     for b in C.bolts:
         body = bolt_body(b)
         for ea in EA_BAND:
@@ -425,7 +426,7 @@ def main(argv: list[str]) -> None:
             f = flex(body, Fp, off_d)
             s2 = f["tang_axial_MPa"] + 2.0 * f["tang_bending_MPa"]
             p(f"{b.id}  {ea / 1e3:5.0f}  {Fp:7.0f}  {f['lambda_pitch']:8.2f}  {f['lambda_yaw']:7.2f}  {f['tang_stress_MPa']:10.0f}  "
-              f"{s2:7.0f}  {b.yield_MPa:5.0f}   {s2 / b.yield_MPa:5.2f}")
+              f"{s2:10.0f}  {2 * f['tang_stress_MPa']:8.0f}  {b.yield_MPa:5.0f}   {2 * f['tang_stress_MPa'] / b.yield_MPa:5.2f}")
         print("EA", b.id, flush=True)
 
     # ---------------------------------------------------------------- 5. walls kept: lead-in ramp at the rear step

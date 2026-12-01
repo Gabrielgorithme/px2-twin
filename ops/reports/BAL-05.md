@@ -1,109 +1,129 @@
 # BAL-05 Bolt behaviour on the rail
-Branch `task/BAL-05`. BAL-08's branch is merged in (its plugin and string geometry; BAL-08 is in audit; decision logged), plus 4 BAL-05 commits. 2026-12-01, WINDER, lane BAL, first session.
+Branch `task/BAL-05`, rework after audit BAL-05.1. It carries BAL-08's branch (merge `07b6ce58`; BAL-08 is **parked**, see "For the next lane"). 2026-12-01/02, WINDER, lane BAL, second session.
 
 ## Result
 
-New: `px2_twin/sims/bolt/rail.py` (string on the wall tops, bolt beam flex/buckling, rigid pitch on the trough), `rail_study.py`, `test_rail.py` (6 tests), `docs/ballistics/bolt_rail.md`, and the study output `docs/ballistics/bolt_rail_frozen_2026_11_29.txt`. `shot_dynamics.model.simulate` takes an optional `drag(s, contact)`. Its default `None` leaves BAL-03 unchanged, which a test checks.
-
-Everything below is `simulated` on `assumed` inputs (μ, spring stiffness and contact stiffness are assumed).
+- **Changed files:**
+  - `rail.pitch_run` takes the string-tang coupling in z as a massless transverse spring at the nock: 2T/U up, 2T/u down onto the wall tops, capped at μ_nock F, with stick/slip and slip memory. The force acts at the contact point.
+  - The first submission's rigid-string model stays available as the upper bound (no `k_up`). The audit's variant is kept as `arm_at_rest`.
+  - `pitch_run` records the face force, the slip ratio and the tang root moment F e + f_z l_t.
+  - `rail_study` adds §3a (coupling × μ_nock 0–0.3) and §4b (EA 150 / 300 / 600 kN), and reruns §2, §3, §3b, §3c and the preload tables on the compliant model.
+  - 3 new tests (9 in `test_rail.py`).
+  - Doc rewritten. The audited doc and output are in `docs/ballistics/_archive/`.
+- Everything is `simulated` on `assumed` inputs.
 
 | | B154 7075 | B250 Ti | B400 steel |
 |---|---|---|---|
 | speed, frictionless (BAL-03, 19.567 J) | 58.40 m/s | 47.44 | 38.06 |
 | string-on-wall friction, walls as drawn, μ 0.1 / 0.2 / 0.3 | 0.074 / 0.148 / 0.222 J | 0.064 / 0.129 / 0.193 J | 0.054 / 0.108 / 0.162 J |
-| speed cost of that friction | −0.11 / −0.22 / −0.33 m/s | −0.08 / −0.16 / −0.23 | −0.05 / −0.11 / −0.16 |
-| walls cut: friction / speed cost | 0 J / < 0.01 m/s | 0 / < 0.01 (μ 0.1 outlier −0.14) | 0 / ≤ 0.02 |
-| lift, μ_nock 0, walls cut (front) | 0.07 mm, +0.17° at exit | 0.05 mm, +0.12° | 0.06 mm, +0.14° |
-| lift, μ_nock 0, walls as drawn (tail) | 0.99 mm, −0.77° | 0.90 mm, −0.67° | 0.87 mm, −0.70° |
-| lift, μ_nock = μ 0.2, cut / drawn (front) | 2.02 / 1.87 mm | 1.66 / 1.72 | 2.04 / 2.24 |
-| buckling factor pitch / yaw at peak F (at 600 N) | 3.67 / 3.43 (1.82 / 1.71) | 4.10 / 3.86 (2.74 / 2.58) | 6.81 / 6.28 (5.95 / 5.49) |
-| tang stress, walls drawn, static / × 2 step factor; yield | 81 / 162 MPa; 503 | 106 / 212; 880 | 129 / 258; 350 |
+| speed cost, walls as drawn | −0.11 / −0.22 / −0.33 m/s | −0.08 / −0.15 / −0.23 | −0.05 / −0.11 / −0.16 |
+| walls cut: speed cost (floor friction only) | −0.012 / −0.023 / −0.035 | −0.011 / −0.023 / −0.034 | −0.012 / −0.024 / −0.036 |
+| **walls cut, no spring**: front / rear lift, θ exit (compliant, μ_nock 0.02–0.3) | 0.267 / 0.017 mm, +0.50° | 0.239 / 0.009, +0.44° | 0.305 / 0.006, +0.55° |
+| **walls drawn, no spring**: front / rear lift, θ exit | 1.04–1.26 / 1.30–1.32, −0.36 to −0.46° | 1.11–1.21 / 1.21–1.32, −0.36 to −0.46° | 1.24–1.43 / 1.33–1.43, −0.41 to −0.51° |
+| same, rigid-string upper bound, μ_nock 0.2, cut / drawn front | 2.02 / 1.87 | 1.66 / 1.72 | 2.04 / 2.26 |
+| buckling λ pitch at EA 150 / 300 / 600 kN | 5.06 / 3.67 / 2.52 | 6.24 / 4.10 / 2.83 | 10.2 / 6.81 / 4.74 |
+| tang ×2 (whole) at EA 150 / 300 / 600 kN, vs yield | 110 / 161 / 266 of 503 | 130 / 212 / 339 of 880 | 166 / 258 / **388 of 350** |
+| tang root with the face load, compliant (static, max over μ_nock) | 85 MPa | 86 | 92 |
 
 **Findings**
 
-1. **The bolt does not stay on the trough unless the string slides on the tang face.** Friction between the string and the tang's rear face (μ_nock) at 300–520 N is a 30–150 N vertical grip on a 0.1–0.25 N bolt, so the tail follows the string. A bolt pushed from behind is unstable in pitch.
-   - With any μ_nock from 0.1 to 0.3, the nose lifts 0.66–3.5 mm and the bolt leaves at up to +3.5°. Beyond 1.84 mm the nose is out of the trough.
-   - With μ_nock 0 and the walls cut, the bolt stays down (≤ 0.07 mm).
-   - With μ_nock 0 and the walls as drawn, the 0.83 mm offset above the axis tips the bolt nose-down and lifts the tail 0.87–0.99 mm.
-2. **A preload on the BoltSpring does not fix it.** Lowered onto the tang at 0.5–10 N (k 5 N/mm, assumed), the front lift stays 0.35–2.2 mm. The hump is over the bolt only for the first 7.5 mm. **No preload is proposed.** What would work: a low-friction nock face in z, and/or a hold-down acting over the whole stroke. Neither is sized here.
-3. **Walls cut below the string** (proposal for Gabriel, with numbers):
-   - Removes 0.05–0.22 J of friction and the 0.9–1.0 mm tail lift, and opens the spring-to-string window from 0.35 to 1.31 mm.
-   - The latched string clears a cut at 23.4 by only 0.028 mm, so cut at 23.3 or lower.
-   - A flat cut at 23.4 holds the shaft 0.37 deep at the rear and not at all at the front (the floor rises 0.47 mm over the trough), so the cut must follow the floor slope.
-4. **If the walls stay: a 20° × 4.2 mm lead-in ramp** on the rear end of each wall top, rising 1.52 mm (30° × 2.6 mm also works). Climbing drag is 1.7–2.7 N at μ 0.2. The square step is where the string binds, at x −171.96 to −171.85 over 1–5 mm of travel.
-5. **Rail friction from the real normal force:**
-   - Floor normal peaks at 16–90 N against a weight of 0.10–0.25 N.
-   - Floor friction work, walls cut, μ_nock 0, μ 0.2: 26–30 mJ, against 2.8–7.3 mJ from BAL-03's μ m g, which is 4–10× low.
-   - Rail friction stays under 0.2 % of the bolt energy. The walls are the friction that matters.
-6. **Bolt recommendation: B250 (Ti-6Al-4V, Ø5, 201.9 mm), with the reasoning in doc §5.**
-   - Efficiency 0.93 against 0.85–0.87 for B154.
-   - Buckling factor 2.7 at 600 N against 1.8 for B154.
-   - Tang at 24 % of yield with the step factor; B400 steel is at 74 %.
-   - Ruled out: 250 gr in 7075 Ø5 (λ 1.09), and 400 gr in 7075 (λ 0.34) or Ti Ø5 (λ 1.29).
-   - Gabriel picks.
-7. **Noticed:** the BoltGuide is 6061-T6 in the CAD. A bare 7075 bolt on it, dry, is μ of order 1 (assumed). It is shown as a sensitivity row; the effect is under 0.01 J, because the bolt is mostly lifted.
+1. **Walls cut: the bolt stays on the trough without the spring.**
+   - The rear stays down (≤ 0.017 mm). The nose lifts 0.24–0.31 mm at the guide front and leaves at +0.44 to +0.55°.
+   - The string sticks on the face 0.57 mm below the axis, where it touched at the latch. It cannot pull the tail up: the vertical face force is ≤ 2.8 N.
+   - The result is the same for μ_nock 0.02–0.3. At μ_nock 0 the lift is 0.05–0.07 mm.
+2. **Walls as drawn: the bolt is lifted bodily 1.3–1.4 mm**, nose-down at −0.36 to −0.51°. It stays between the walls, which stand 1.84 mm high.
+   - Late in the stroke 2T/U is 6–15 N/mm, and the walls hold the string 1.4 mm up. The stuck string carries the tail with 10–19 N.
+   - With a frictionless face the tail still lifts 0.87–0.99 mm.
+3. **The moment is nose-up over the whole stroke** once the string sticks, in both cases (≤ 261 / 354 / 450 N·mm). BAL-08's nose-down from 1.49 mm holds only for a frictionless face.
+4. **A BoltSpring preload makes the lift worse.** The hump bears behind the centre of mass. Walls cut, B154: 0.27 → 0.31 / 0.51 / 1.72 mm at P0 0.5 / 2 / 10 N. No preload is proposed. No hold-down is needed with the walls cut.
+5. **Withdrawn from the first submission:**
+   - "the nose leaves the trough";
+   - "walls cut does not cure the lift";
+   - "a low-friction nock face or a hold-down over the whole stroke is needed".
+   - These came from the rigid string, which asks the string for 60–157 N of vertical force it can give at 1–3 N. That model would also yield the B400 tang (354–500 MPa static at μ_nock 0.2–0.3).
+6. **B400 tang exceeds yield at the top of the EA band**: 388 MPa ×2 against 350, which is 111 %. The first submission said 74 %; that was at EA 300 kN only.
+7. **Rail friction from the real normal force.**
+   - Floor peak normal force 2.3–3.7 N against a weight of 0.10–0.25 N.
+   - Floor friction work, walls cut, μ 0.2: 18 / 20 / 25 mJ, which is 3.4–6.4× μ m g.
+   - That is ≤ 0.2 % of the bolt energy. The walls are the friction that matters.
+8. **Bolt recommendation unchanged: B250 (Ti-6Al-4V, Ø5, 201.9 mm)**, doc §5. Gabriel picks.
+9. **Walls cut, proposal for Gabriel.** Recover 0.05–0.22 J. The bolt stays down. The spring window opens from 0.35 to 1.31 mm.
+   - Cut at 23.3 or lower: the latched string clears 23.4 by only 0.028 mm.
+   - Make the cut follow the floor slope. A flat cut leaves −0.11 mm of depth at the front.
+   - The nose lift (0.24–0.31 mm) is close to a 0.37 mm slope-following depth.
+10. **If the walls stay:** a 20° × 4.2 mm lead-in ramp on the rear end of each wall top.
+11. **Noticed and fixed here:** the first version's floor-friction outlier (B250 walls cut, μ 0.1, 0.12 J) is gone in the compliant model (0.010 J). It came from the rigid-string chatter.
+
+## Audit BAL-05.1, answered
+
+| # | answer | where |
+|---|---|---|
+| F1 | **Fixed.** The string's vertical stiffness 2T/U (and 2T/u onto the wall tops) is in `pitch_run`, capped at μ_nock F, with slip memory. The rigid model is kept as the upper bound beside it. My implementation reproduces the auditor's variant to the third decimal (walls cut 0.029 / 0.016 / 0.015 mm front, sat 1.41 / 0.74 / 1.10). I differ on one point, with numbers: the string's force acts where it bears on the face. While stuck, that point stays 0.57 below the axis instead of following the string's rest z, so the walls-cut nose lift is 0.24–0.31 mm, not 0.015–0.029. Both are shown (§3a). Both say the bolt stays in the trough with the walls cut and is lifted bodily, nose-down, with the walls drawn. Doc §0.2–§0.4, §0.6, §0.9 and report findings 1–5 are rewritten. SUP-1796157576 is amended by a new request (below). | study §3, §3a, §3c; doc §0.3, §1, §3 |
+| F2 | **Fixed.** μ_nock 0 / 0.02 / 0.05 / 0.1 / 0.2 / 0.3 in both models. Compliant: flat from 0.02 to 0.3 (the face sticks at the snap; slip only late in the stroke). Only μ_nock = 0 differs (0.05–0.07 mm). The "low-friction nock face" cure is withdrawn: it is not needed with the walls cut, and it would need μ_nock < 0.02 to matter. | study §3a; doc §0.3 table |
+| F3 | **Fixed.** The tang root moment is F e + f_z l_t at every step. Compliant: 51–92 MPa static, ≤ 184 ×2. Rigid: B400 354 MPa at μ_nock 0.2 and 500 at 0.3, which is above yield, as the audit said. That is said in doc §0.7. | study §3a column "tang root"; test `test_tang_root_includes_the_face_load` |
+| F4 | **Fixed.** Flex row at EA 150 / 300 / 600 kN. B400 ×2 = 388 MPa = 111 % of yield at 600 kN; the sentence is corrected. The recommendation survives (B250 at 0.38 of yield, λ 2.83). | study §4b; doc §0.7, §5 |
+| O1 | BAL-08 is parked (BAL-08.3 F6 open). BAL-05 uses BAL-08's plugin (`string_at_nock`, `GuideClearance`, `bolts_v1.json`), so it cannot be rebased off it. For SUP: merge BAL-05 only with or after BAL-08's resolution. | below |
+| O2 | Labelled. The as-drawn rows say the string climbs the square step freely, by geometric clearance. | study §3 header; doc §0.1, §0.8 |
+| O3 | Wording: "walls and floor". | doc §0.1 |
 
 ## Acceptance
 
 | # | line | verdict | number | command |
 |---|---|---|---|---|
-| 1 | flex and stability under launch acceleration, candidate masses and spines | PASS | Study §4: 18 candidates (154/250/400 gr × 7075/Ti/steel × Ø5/Ø6). For each: EI, spine (8.63 N on a 150 mm span), f1, buckling factor in pitch and yaw at the BAL-03 peak and at 600 N, and tang and shaft stress. The three BAL-08 bolts are stable (λ ≥ 3.4 at peak, ≥ 1.7 at 600 N). The force rises in 66–124 µs, 0.04–0.10 of the bending period, so a step factor of up to 2 is stated. Pitch stability is in study §3. | `python -m px2_twin.sims.bolt.rail_study frozen_2026_11_29 out.txt` §4 |
+| 1 | flex and stability under launch acceleration, candidate masses and spines | PASS | 18-candidate grid (§4). The three BAL-08 bolts across EA 150–600 kN (§4b): λ ≥ 2.36 at peak (yaw, B154 at EA 600 kN), ≥ 1.71 at 600 N. Tang ×2 ≤ 0.53 of yield for B154 / B250; **B400 1.11 at EA 600 kN** (stated, not hidden). Pitch stability §3, §3a. | `python -m px2_twin.sims.bolt.rail_study frozen_2026_11_29 out.txt` §4, §4b |
 | 2 | bolt recommendation with reasoning | PASS | B250 Ti Ø5, doc §5 | doc |
-| 3 | string on the wall tops, as drawn: normal force from tension and deflection, friction J and speed at μ 0.1/0.2/0.3 (assumed, source), 154/250/~400 gr; walls cut below z 23.4 as a proposal | PASS | Table above; 2 sin θ 0.0004–0.022 × T. Walls-cut figures with the 0.028 clearance and the slope caveat. μ source in doc §2: handbook class, not looked up for this cord; stated as such. | study §1, §2, §6 |
-| 4 | (15:40, BoltSpring) stays on the trough from release to departure without the spring; if not, the spring preload | PASS, answer "no" | Lift as above. A preload at the existing hump does not prevent it (study per-bolt preload tables), so no preload is proposed, and that is said plainly. Figures replaced by the 17:25 line (string above the axis from 1.49 mm, hump 0.68). | study §3, §3c, per-bolt lines |
-| 5 | rail friction takes the normal force from the nock and string geometry, not m g | PASS | Floor N from the pitch model; 26–30 mJ against 2.8–7.3 mJ for m g μ. It is applied to the bolt in the BAL-03 rerun (two passes, agreeing to 1 mJ). | study §2 W_floor, §3 N_floor peak |
-| 6 | (17:25) BAL-08 corrected figures used | PASS | Offsets from the plugin's `string_at_nock` (lift-off 0.99, axis crossed at 1.49, +0.82/0.83); hump 28.20 at x −174.13, 0.68; string 0.35 / 1.31 under the hump. | study header, §1, §6 |
-| 7 | (17:25) both cases side by side: friction J, moment sign through the stroke, stays on the trough without the spring, spring-to-string window; ramp if the walls stay; walls-cut proposal | PASS | Study §2 and §3 (sign runs per case), §3c, §5 ramp, §6 window; doc §0. No CAD change. | study |
-| – | energy closed within a stated tolerance; step halved twice | PASS | BAL-03 runs with the drag: residual ≤ 1.5e-4 J (study §2). Pitch dt 1 / 0.5 / 0.25 µs: lift and θ change by ≤ 0.8 % (study §3b). BAL-03 dt 0.5 / 0.25 / 0.125: v unchanged to 0.1 mm/s. Contact stiffness ×½ / ×2: ≤ 6 %. | study §3b |
+| 3 | string on the wall tops as drawn: normal force from tension and deflection, friction J and speed at μ 0.1/0.2/0.3 (assumed, source), 154/250/~400 gr; walls cut as a proposal | PASS | Table above; 2 sin θ 0.0004–0.022 × T. Walls-cut figures with the 0.028 clearance and the slope caveat. μ source doc §2. | study §1, §2, §6 |
+| 4 | (15:40, BoltSpring) stays on the trough without the spring; if not, the preload | PASS | Walls cut: yes (rear ≤ 0.017, nose ≤ 0.31 mm). Walls drawn: no (body lift 1.3–1.4 mm, nose-down); a preload at the existing hump makes it worse (per-bolt tables), so none is proposed. | study §3, §3a, per-bolt lines |
+| 5 | rail friction from the nock and string geometry, not m g | PASS | Floor N from the pitch model (compliant): peak 2.3–3.7 N; 18–25 mJ against 2.8–7.3 mJ for μ m g (walls cut, μ 0.2). Applied to the bolt in the BAL-03 rerun (two passes). | study §2, §3 |
+| 6 | (17:25) BAL-08 corrected figures used | PASS | lift-off 0.99, axis crossed at 1.49, +0.82/0.83; hump 28.20 at x −174.13, 0.68; string 0.35 / 1.31 under the hump | study header, §1, §6 |
+| 7 | (17:25) both cases side by side: friction J, moment sign, stays on the trough without the spring, spring-to-string window; ramp if the walls stay; walls-cut proposal | PASS | Study §2, §3 (sign runs), §3a, §3c, §5 ramp, §6 window; doc §0. No CAD change. | study |
+| – | energy closed within a stated tolerance; step halved twice | PASS | BAL-03 with drag: residual ≤ 1.8e-4 J (§2). Pitch dt 1 / 0.5 / 0.25 µs, both cases: lift within 1e-4 mm, θ within 1e-4°. Contact k ×½ / ×2: lift within 2e-4 mm. BAL-03 dt 0.5 / 0.25 / 0.125: v unchanged to 0.1 mm/s. | study §3b |
 
 ## Assumptions
 
-- μ string–wall and string–tang 0.1 / 0.2 / 0.3. Basis: UHMWPE on metal dry, handbook class. Not measured; not looked up for this session's cord.
-- μ bolt–trough 0.1–0.3, plus 1.0 (Al on Al dry) as a sensitivity. All `assumed`.
-- BoltSpring k 5 N/mm (`assumed`; the sheet thickness is not read).
-- Floor contact 10⁴ N/mm, ζ 0.3 (numerical; varied ×½ and ×2).
-- The string's z at the nock is prescribed from BAL-08's static geometry; the rise at release is varied (0.1 mm, 2 mm, none).
-- String slip over the wall tops is taken as the nock's travel.
-- The string force on the bolt is m dv/dt from BAL-03 (simulated, merged, at BAL-08's nock), plus the bolt's own drag.
+- μ string–wall and string–tang (μ_nock): 0.1 / 0.2 / 0.3, plus μ_nock 0, 0.02 and 0.05. Basis: UHMWPE on metal dry, handbook class. `assumed`; not looked up for this cord.
+- μ bolt–trough: 0.1–0.3, plus 1.0 (Al on Al dry) as a sensitivity. `assumed`.
+- String at the nock: a massless transverse spring, 2T/U and 2T/u, from BAL-03's T and the plan geometry (`simulated`). Mass and sag are not modelled. The impulse bound uses 4–6.9 g/m (`assumed`, the shot_energy band).
+- String EA: 150 / 300 / 600 kN. `assumed`, band from BAL-02.
+- BoltSpring k 5 N/mm (`assumed`). Floor contact 10⁴ N/mm, ζ 0.3 (numerical; varied ×½ and ×2).
+- String slip over the wall tops: the nock's travel.
+- Step factor 2 on the tang: rigid-step bound, `assumed`. Headline on the whole stress; the bending-only figure is also printed.
 - Bolts: BAL-08 `bolts_v1.json` (`assumed`). Trough: CAD mesh.
-- Step factor 2 on bending: rigid-step bound, `assumed`.
 
 ## Alternatives considered
 
 | question | options (numbers) | pick |
 |---|---|---|
-| keep the bolt down | BoltSpring preload at the hump, 0.5–10 N: front lift still 0.35–2.2 mm · walls cut: removes the tail lift and the wall friction, not the μ_nock lift · low-friction nock face in z: μ_nock 0, walls cut, lift ≤ 0.07 mm · hold-down over the stroke: not sized | walls cut + low-friction nock face, as proposals; hold-down to size next |
+| string-tang coupling in z | rigid string (first submission): front lift 1.66–2.04 mm walls cut at μ_nock 0.2, but it asks the string for 60–157 N and yields the B400 tang · compliant, arm at the contact point: 0.24–0.31 · compliant, arm at the rest z (audit): 0.015–0.029 | compliant, arm at the contact point; the other two shown as bounds (§3a) |
+| keep the bolt down | walls cut: rear ≤ 0.017, nose ≤ 0.31, no spring needed · spring preload at the hump: worse (0.31–1.72 mm) · low-friction nock face: no effect unless μ_nock < 0.02 · hold-down ahead of the CoM: not needed with the walls cut, not sized | walls cut (proposal) |
 | walls kept | square step (binds) · 30° × 2.6 mm ramp (2.4–3.8 N) · 20° × 4.2 mm (1.7–2.7 N) · 15° × 5.7 mm (1.4–2.2 N) | 20° × 4.2 mm |
 | bolt | B154 / B250 / B400 and the 18-candidate grid | B250 Ti Ø5 |
 
 ## What I did not do or check
 
-- **No yaw dynamics** (plan view). Yaw buckling is in the flex table only.
-- **The string is not a dynamic body in z.** With μ_nock > 0 the tail follows the prescribed string z exactly, so the lift figures are an upper estimate for that case. The μ_nock = 0 figures are the lower bound. Which is true needs a test (high-speed video without the BoltSpring, or ink witness marks on the trough and wall tops).
-- **The NutV2 under the tang after release** is not a contact.
-- **The hold-down that would work** is not sized.
+- **No string transverse dynamics.** I estimated the impulse from string inertia at the snap: ≤ 0.9 mN s against 3–5 in the rigid model. It is not simulated. The true lift lies between the compliant figure and the rigid bound, near the compliant one. A high-speed video or witness marks would settle it (doc §3).
+- **No yaw dynamics.** With the walls drawn the bolt rides 1.3–1.4 mm up between the walls, and its lateral guidance there is not checked.
+- **The NutV2 under the tang after release** is not a contact in the model.
+- **The square step as a contact** is not modelled. The string climbs it by geometric clearance (O2).
+- **The pitch runs are at EA 300 kN only.** EA is varied for the flex.
+- **Not rerun** on other presets, or at limb E 30/40 GPa.
+- **Rail results are not in the bolt plugin's engine run.** They live in the study and its committed output (about 12 min).
 - **Ti machinability** is noted, not planned.
-- **Floor-friction outliers** (B250 cut μ 0.1, 0.12 J; some preload rows): the penalty contact chattering on the guide's front edge. Not used for a conclusion; not chased.
-- **Rail results are not in the bolt plugin's engine run** (each needs BAL-03 shots, about 9 min in all). They live in the study and its committed output.
-- **Not rerun** on presets other than `frozen_2026_11_29`, or at E 30/40.
-- If BAL-08's audit changes its plugin or offsets, `rail_study` must be rerun.
 
 ## For the next lane
 
-- **SUP / Gabriel.** Three items, filed as request SUP-1796157576:
-  - (1) walls cut, with the numbers above and the slope caveat;
-  - (2) the bolt lifts unless the nock slides on the string; the existing spring cannot prevent it; a hold-down over the stroke or a low-friction nock face is needed;
-  - (3) the measurement that settles μ_nock.
-- **BAL-04 / BAL-11.** Wall friction is 0.05–0.22 J of the loss budget (walls as drawn). Use `simulate(..., drag=...)`.
-- **BAL-03.** `rail_mu × m g` underestimates floor friction 4–10× but stays negligible.
+- **SUP.**
+  - Request SUP-1796157576 items 2 and 3 are superseded by request SUP-1796165791. It replaces "the bolt lifts unless the nock slides; a hold-down over the stroke is needed" with "walls cut: it stays down without the spring; walls drawn: it is lifted bodily 1.3–1.4 mm; a spring preload makes it worse".
+  - O1: BAL-08 is parked and this branch contains it. BAL-05 depends on BAL-08's plugin, so merge BAL-05 only with or after BAL-08's resolution.
+- **BAL-04 / BAL-11.** Wall friction is 0.05–0.22 J of the loss budget with the walls as drawn. Use `simulate(..., drag=...)`.
+- **BAL-03.** `rail_mu × m g` underestimates floor friction 3–6× but stays negligible.
 - **API.**
-  - `rail.wall_support(gc, x_r, a, tgt, r_c, z_plane)`
-  - `rail.bolt_body(Bolt)`
-  - `rail.flex(body, F, e)`
-  - `rail.pitch_run(body, ShotHistory, zs, x_r0, Trough, Spring|None, mu_floor, mu_nock, ...)`
-  - `rail.history_from_bal03(result, m)`
+  - `rail.pitch_run(body, ShotHistory, zs, x_r0, Trough, Spring|None, mu_floor, mu_nock, ..., k_up=None, k_down=None, arm_at_rest=False)`
+  - `Chain.coupling(trT, T, case)` gives `k_up` / `k_down`.
+  - `PitchResult` has `fz_face_max_N`, `sat_ratio_max` and `tang_root_stress_MPa`.
+- If BAL-08's audit changes its plugin or offsets, `rail_study` must be rerun.
 
 ## Tests
 
-- Own package: `python -m pytest -q px2_twin/sims/bolt/test_rail.py`: 6 passed.
-- Full suite: `python -m pytest -q -p no:cacheprovider` on 1297176b (alone, WINDER): exit 0, no F or E; warnings only (starlette/httpx deprecation, scipy quad roundoff). Log: C:/PX2work/run/BAL.scratch/BAL-05/full_suite.txt.
+- Own package: `python -m pytest -q px2_twin/sims/bolt/test_rail.py`: 9 passed.
+- Full suite: see the last line of this section (run once before submit).
