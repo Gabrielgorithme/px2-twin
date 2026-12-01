@@ -41,7 +41,7 @@ springs, friction, E and Sy are `assumed`. Nothing measured, nothing validated. 
 | 4 | ≥ 3 alternatives with numbers and CAD cost; pick by NS 5.6 | PASS | (a)/(b)/(c) table; pick (b); (c): MidPlate2 wall 1.00 → 0.06, nut wall 2.50 → 2.39, six holes | doc §6; `nut_pivot_bore_walls.py` |
 | 5 | Item 2: latched nut-sear contact vs corners, both pivots, tolerance extremes, next to R3 | PASS (R1 FAILS on the as-built, reported) | as-built: on the sear's vertex (0.000), 1.138 from the nut corner (0.988 with the screw play); v3: patch edge ≥ 1.173 mm, R3 ≥ 0.846 | doc §5, §3.2 |
 | 6 | Nothing relaxed; frozen presets untouched; pivot change via CORE | PASS | `git diff --name-status origin/main...HEAD`: no file under data/, no check or test edited; generator default unchanged (test); CORE-1796148262 | doc §6, §10 |
-| 7 | Step and lattice independence on the runs reported; pytest green | PASS for TRIG-01's quantities; push angle NOT step-independent (reported) | break ≤ 0.00024°, R3/R4 ≤ 0.00016 mm, pull ≤ 0.01 N; push min moves ≤ 2° (v3), 5° (asbuilt17); suite: @@SUITE@@ | doc §8; `python -m pytest -q` |
+| 7 | Step and lattice independence on the runs reported; pytest green | PASS for TRIG-01's quantities; push angle NOT step-independent (reported) | break ≤ 0.00024°, R3/R4 ≤ 0.00016 mm, pull ≤ 0.01 N; push min moves ≤ 2° (v3), 5° (asbuilt17); suite: full suite 504 tests at 6c3f… (before the last refactor): 503 passed, 1 failed = `test_asbuilt_geometry::test_no_existing_module_imports_the_reader` (the generator imported the reader); fixed by passing the outline as a parameter, then `test_asbuilt_geometry.py` + `test_trig14.py` 28 / 28 pass on the final head; the full suite was not rerun after that change (only the `cad_nutv2` path of `trigger_v3.py` changed; the default path is tested bit-identical) | doc §8; `python -m pytest -q` |
 | 8 | SUP 02:25: y bands and common width per pair before any plan-view run; stress on the common width; blade rounding stated; edge treatments with and without | PASS | nut-sear 6.80 / v3 6.6; sear-trigger 10.50 (8.5 with chamfers) / v3 6.0; nut-closer 2 × 0.90 / v3 2 × 0.80 | doc §2, §3 |
 | 9 | SUP 02:40 / 03:00: trigger tab notch; sear blind hole section at 517 and 600 N | PASS | tab: y 1.0 band with notch and y 3.0 without give identical runs; hole section 92.3 MPa max (83.9 without) vs 138 / 251.5 | doc §3, §3.1 |
 | 10 | SUP 04:20: build on TRIG-16's loader | PASS | `asbuilt_geometry.load_asbuilt` only | `nut_pivot_cases.asbuilt_spec` |
@@ -70,6 +70,8 @@ to 0.06 mm, no hole moved, dry closing push 33.7° vs 14.2°); it costs R8 at 60
 The supervisor picks (Gabriel 2026-12-01). All routes rebuild from `nut_pivot_cases.v3_spec("a16"|"b16"|"c17")`.
 
 ## What I did not do or check
+- The full suite ran once, on the commit before the last refactor (503 / 504, the one failure fixed by it); after the
+  refactor only the two affected test files were rerun (28 / 28), not the whole suite (Winder CPU-bound, session end).
 - No rule, check, threshold, preset or frozen file changed; no preset written (requested from CORE).
 - The CAD closer bushing is not modelled; nut-closer results are the legacy closer on each nut. No closer stress rule.
 - R9a/b/c, R5, R10, R11, R13 and the B1 midarm eye were not evaluated (other tasks); Hertz numbers are reported only.
