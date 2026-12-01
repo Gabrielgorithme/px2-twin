@@ -1,0 +1,19 @@
+{
+ "task": "BAL-08",
+ "state": "doing",
+ "audits": 0,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-12-01T14:23:13+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
+  }
+ ],
+ "branch": "task/BAL-08",
+ "by": "BAL",
+ "time": "2026-12-01T14:23:13+01:00",
+ "note": ""
+}
