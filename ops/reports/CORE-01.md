@@ -111,7 +111,7 @@ I kept b. The Winkler dowel bending goes as 1/d³ (187.5 MPa at Ø3.0, `simulate
 - I did not rerun the simulation chain for `asbuilt_2026_11_30` after changing the nock tang; the evidence that it is unchanged is that no simulation reads the field (grep above) and that the full test suite passes.
 - Test runs: `python -m pytest -q tests/test_drift.py` → 84 passed on the final code. Full suite `python -m pytest -q`: result and commit in the line below.
 
-Full suite, `python -m pytest -q` on commit `9c6a277` (final code merged with `origin/main`; the commits after it touch only this report): 130 tests, 0 failed, exit 0, one third-party StarletteDeprecationWarning. Output in `C:\PX2workun\CORE.scratch\pytest_rework2_final.txt` (the project's `-q -q` setting prints dots and no count; 130 is the number of dots, 84 of them in `tests/test_drift.py`). The run takes about 10 minutes on WINDER.
+Full suite, `python -m pytest -q` on commit `9c6a277` (final code merged with `origin/main`; the commits after it touch only this report): 130 tests, 0 failed, exit 0, one third-party StarletteDeprecationWarning. Output in `C:\PX2work\run\CORE.scratch\pytest_rework2_final.txt` (the project's `-q -q` setting prints dots and no count; 130 is the number of dots, 84 of them in `tests/test_drift.py`). The run takes about 10 minutes on WINDER.
 
 ## For the next lane
 
