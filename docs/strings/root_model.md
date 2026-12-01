@@ -5,11 +5,18 @@ Numbers are `simulated` (E `assumed` 30 / 35 / 40 GPa) on preset
 (CAD-09 in rework, quoted as "geometry read from the CAD"). The rear-holder blend comes from export 2026-11-30_v1.
 Nothing here is measured or validated.
 
-Reproduce:
+Reproduce (every table in section 3 is the verbatim output of the second command on the committed JSON,
+which the first command wrote with the committed code; run log `docs/strings/root_model_study.log`, 55 cases,
+about 20 min with 4 workers on Winder):
 ```
 python -m px2_twin.sims.string_opt.root_study --out docs/strings/root_model_results.json --workers 4
 python -m px2_twin.sims.string_opt.root_tables docs/strings/root_model_results.json
+python docs/strings/root_geometry.py     # rear-holder profile from the export, checked against root.py
 ```
+
+A case counts as a result only if its sweep reaches the brace (draw_force's own end test: the string leaves
+the cam) and W on the hook = ΔU within STR-01's 10 mJ. Five runs fail that and are listed at the end of
+section 3 as "not results"; none of them is used in a finding.
 
 ## 1. What changed in draw_force
 
@@ -35,7 +42,7 @@ python -m px2_twin.sims.string_opt.root_tables docs/strings/root_model_results.j
 
   | Support | Face | Geometry | Source |
   |---|---|---|---|
-  | RearLimbHolder | tension (+n) | flat at n +2.500 over s −56.30…−43.00, R 1.7 at the rear end, then the blend that lifts off (quartic fit through 23 mesh points, z 4.3 slice) | CAD-09 `rear_holder_flat`; blend from the export mesh |
+  | RearLimbHolder | tension (+n) | flat at n +2.500 over s −56.30…−43.00, R 1.7 at the rear end, then the blend that lifts off (quartic fit through 23 mesh points, z 4.3 slice) | CAD-09 `rear_holder_flat`; blend from the export mesh, printed and checked by `docs/strings/root_geometry.py` |
   | CylLimbRetainer | compression (−n) | crown R 100.0 with apex at s 15.3429, n −2.150; end blends R 1.0 out to s 9.7733 and 20.9126 | CAD-09 `retainer.crown` |
   | LimbCushion (TPU) | tension | flat at n +2.000 over s 8.4345…15.4345 with R 5 fillets; Winkler foundation, E_TPU × width ÷ 7.5 mm. **Off in the base case** | CAD-09 `cushion` |
   | M3x6 head | tension | rigid stop at n +3.000 over s 9.18…14.68. Off in the base case; the gap to it is always reported | CAD-09 `screw` |
@@ -100,11 +107,23 @@ positions and strains are E-free and forces scale with E (tables 1–2).
    straight-limb face, so the gap closes at about 85 mm of draw: −0.36 mm at full draw, −0.41 at the rear
    stop. In the base case the limb would have to pass through the head. The two physical outcomes are
    bounded in table 5:
-   - With the head as a rigid stop: 557.8 N, 1.067 % and 21.23 J at E 35; at the rear stop 653.5 N and
-     1.140 %. The head carries 1887 N per limb, which an M3 thread in 2.5 mm of 6061 under a TPU-seated
-     head will not hold.
+   - With the head as a rigid stop: 478.1 / 557.8 / **637.5 N** at E 30 / 35 / 40, 1.067 % (bending;
+     1.077 % with membrane) at every E, 18.20 / 21.23 / 24.26 J. At the rear stop 560.1 / 653.5 / **746.8 N**
+     and 1.140 / 1.151 %. The head carries 1617 / 1887 / 2156 N per limb, which an M3 thread in 2.5 mm of
+     6061 under a TPU-seated head will not hold. Adding the cushion (50 × 5) to the stop changes the force
+     by 0.1 N (557.9 / 637.6 N), so the stop alone is the bound.
    - With the cushion stiff (the 0.50 mm squeeze as preload, E_TPU 25–100 MPa, 5–15 mm effective
-     width): 515.9 to 538.2 N and 0.982 to 1.026 % at E 35. The lift under the head is still 0.66–0.82 mm.
+     width): at E 35, 515.9 to 538.2 N and 0.982 to 1.026 % (25 × 5 to 50 × 15); at E 40, 588.9 to
+     **632.0 N** and 0.981 to 1.056 % (25 × 5 to 100 × 15). The lift under the head is still 0.55–0.82 mm.
+   - The stiffest cushion, 100 MPa × 15 mm, solves at E 40: 632.0 N at full draw, 1.056 / 1.066 %, rear
+     stop 737.1 N and 1.123 / 1.134 %, W − ΔU −1.73 mJ. At E 35 it is **not a result**: the brace lands on
+     another equilibrium (brace x −37.42 against −38.01 at E 40), the sweep stops on a solver failure at
+     23.5 mm of draw, and W − ΔU is +103.8 mJ. The reason is physical: the stiffer the cushion, the less
+     the rear holder carries at brace. Rear reaction at brace per limb, E 35: 65.7 N without cushion,
+     57.5 (25 × 5), 49.8 (50 × 5), 36.1 (100 × 5), 24.0 (50 × 15), 2.2 (100 × 15; 1.5 at E 40). At 100 × 15
+     the butt is barely held and the brace pose is set by the cushion-to-crown pinch alone, next to a
+     contact change, so two brace states are close. Which one is physical was not established; the E 40
+     value is used; scaled by E alone the E 35 value would be about 553 N (632.0 × 35 / 40; an estimate, not simulated: with a cushion the force is not exactly ∝ E, 50 × 15 gives 538.2 against 535.2 scaled).
 
    Gabriel (2026-12-01): the head is meant to seat on metal and the CAD lane is to fix the screw length.
    The gap reported here is against the head as currently drawn. Nothing is fixed here (STR-08).
@@ -130,9 +149,11 @@ positions and strains are E-free and forces scale with E (tables 1–2).
    - The rear stop is above 600 N in every model at E 35 and E 40 (STR-09's finding): rigid 611.3 / 698.6 N;
      root + tip 599.6 / 685.2 N.
    - With the cushion stiff or the head as a stop, the full-draw force is above 517 N already at E 35, and
-     at E 40 above 600 N (TPU 100 × 5: 603.3 N; TPU 50 × 15: 611.7 N). Strain above 1.0 % appears at full
-     draw with the stiffer cushions (1.010, 1.026 %) and the screw stop (1.067 %), and at the rear stop in
-     every model (1.025 to 1.140 %).
+     at E 40 above 600 N: TPU 100 × 5 603.3 N, TPU 50 × 15 611.7 N, TPU 100 × 15 632.0 N, screw stop
+     **637.5 N** (the largest full-draw force in the study). Strain above 1.0 % appears at full draw with
+     the stiffer cushions (1.006 to 1.056 %) and the screw stop (1.067 %, 1.077 % with membrane, at every
+     E), and at the rear stop in every model (1.039 to 1.151 %). The largest rear-stop force is the screw
+     stop at E 40: 746.8 N.
 
 **Which model the string pick should be judged on.** Both, and the larger force and strain govern, as
 the task says. Today:
@@ -142,11 +163,14 @@ the task says. Today:
   0.86 mm into a 0.50 mm gap.
 - Until CAD fixes the screw and STR-08 sizes the cushion, STR-03 should take the larger of:
   - the rigid clamp;
-  - root + tip with the cushion stiff: TPU 50 MPa × 5 mm as the nominal assumption, 100 × 5 and 50 × 15 as
-    the upper bound;
-  - for the head as drawn, the screw-stop bound.
-- On the frozen build that is the root model: +4 to +21 N with the cushion, +41 N with the head as a stop
-  at E 35. The rigid clamp would understate the force at the nut.
+  - root + tip with the cushion stiff: TPU 50 MPa × 5 mm as the nominal assumption, and the top of the
+    assumed range, 100 × 15, as the upper bound (valid at E 40; at E 35 use 100 × 5 / 50 × 15 or scale
+    from E 40, see finding 5);
+  - for the head as drawn, the screw-stop bound, at every E.
+- On the frozen build that is the root model. At E 35: +4 to +21 N with the cushion, +41 N with the head
+  as a stop. At E 40 (the overload case): rigid 590.9 N, cushion 594.0 (50 × 5) to 632.0 N (100 × 15),
+  head as a stop **637.5 N**, i.e. +46.6 N over the rigid clamp and 37.5 N over the 600 N overload; at the
+  rear stop 746.8 N. The rigid clamp would understate the force at the nut.
 
 ### STR-05's hand estimates against the simulation (E 35, full draw)
 
@@ -159,19 +183,31 @@ the task says. Today:
 | Stiffness | about unchanged | peak force −1.3 %, energy +1.1 % | agrees |
 
 ### Convergence and energy (table 7)
-- Root mesh 0.4 / 2.0 mm (default), halved to 0.2 / 1.0 and to 0.1 / 0.5. Brace, full draw and rear stop are
-  identical to all printed digits (510.54 N, 19.976 J, 0.9715 %, contact s 19.989, rotation 4.410°, lift
-  0.8623 mm, rear stop 599.58 N).
-- At 0.1 / 0.5 the full sweep does not complete (281 of 288 points with the contact damping, last run; the
-  table above was run before the damping): fsolve stops at its 1e-5 residual test on some mid-stroke
-  points (residual 1.1–1.4e-5 N in the force balance). The root response has a convergence noise of about
-  4e-9 rad at that mesh, against 5e-11 at 0.4. So W − ΔU is checked at 0.4 and 0.2 only: −1.34 mJ at both.
-  The solver's 1e-5 was not changed. At 0.05 mm even full draw fails.
+- **Root mesh 0.4 / 2.0 mm (default) → 0.2 / 1.0 (refine 2): converged.** The whole sweep (288 points,
+  draw 2.1–145.61 mm) is computed at both. Pointwise over all 287 shared points the force at the nut differs
+  by ≤ 2.5e-5 N, the root rotation by ≤ 2.2e-5° and the lift by ≤ 5.4e-5 mm. W − ΔU is −1.34 mJ at both.
+- **0.1 / 0.5 (refine 4): values agree where computed, but the sweep is incomplete.** The sweep runs from
+  full draw toward the brace. With the root at 0.1 mm it stalls: the draw step is halved down to its
+  minimum (0.062 mm) and fsolve still fails its 1e-5 residual test, so the sweep stops at **51.5 mm of
+  draw** (281 points over 51.5–145.61 mm); with the root alone (`root_refine4`) it stops at **95.0 mm**
+  (147 points). The first 49 / 93 mm of draw are not computed, so peak-over-stroke, stored energy and
+  W − ΔU over the stroke are not defined for these runs (the −680 / −4320 mJ the code prints are the
+  missing interval, not an energy error). On the interval that is computed: W − ΔU closes to −0.54 mJ
+  (refine 4, against −0.55 mJ for the default mesh over the full stroke) and +0.06 mJ (root_refine4); the
+  force differs from the default mesh by ≤ 2.5e-3 N (≤ 3.2e-3 N for root_refine4), the root rotation by
+  ≤ 3.7e-5° and the lift by ≤ 5.7e-5 mm. Full draw and rear stop are identical to every printed digit.
+  The stall is numerical conditioning of the finer beam inside fsolve (root response noise about 4e-9 rad
+  at 0.1 mm against 5e-11 at 0.4); the solver's 1e-5 was not changed.
+- **0.05 / 0.25 (refine 8): failed.** Only 3 points, at 145.86–145.99 mm of draw, none of them at the Load
+  pose string position (145.61). It is not a result; table 7 prints it with "–" for the stroke quantities.
+- So the discretisation was halved once with a complete, identical result and twice with pointwise
+  agreement on 51.5–145.61 mm of draw; a full twice-halved sweep was not obtained.
 - Elastica steps 60 → 120 → 240: unchanged to 0.01 N, W − ΔU −1.34 → −0.77 → −0.63 mJ. Draw step 0.5 →
   0.25: unchanged. Penalty ×10: unchanged.
-- **W on the hook = ΔU** within −0.6 to −1.7 mJ in every converged case, against STR-01's 10 mJ (the rigid
-  clamp gives −0.38 to −0.55 mJ). Without the geometric stiffness in the root segment it is +37.8 mJ: the
-  axial force through the rotating root is needed for the energy to close.
+- **W on the hook = ΔU** within −0.6 to −1.7 mJ in every valid case, against STR-01's 10 mJ (the rigid
+  clamp gives −0.38 to −0.55 mJ). The diagnostic run without the geometric stiffness in the root segment
+  gives +37.8 mJ (listed as not a result): the axial force through the rotating root is needed for the
+  energy to close.
 
 ### What would move if CAD-09 corrects a value
 - **Crown overlap (0.35 mm)**, i.e. the retainer axis at n −7.00 + 4.85. ±0.35 mm moves the force by ∓4.3 N
@@ -195,8 +231,8 @@ the task says. Today:
   20 mm limb's position across the 25 mm holder is not in the CAD.
 - The TPU modelled as a Winkler foundation on the flat and R5 profile, while the 6 mm counterbore takes most
   of the flat.
-- Case TPU 100 MPa × 15 mm does not converge (no full-draw solution); TPU 50 × 15 is the largest cushion
-  stiffness reported.
+- TPU 100 MPa × 15 mm at E 35: run, not a result (other brace equilibrium, sweep incomplete, W − ΔU
+  +103.8 mJ; finding 5). At E 40 it is a valid result and is reported.
 
 ## 3. Tables
 
@@ -283,19 +319,26 @@ the task says. Today:
 
 ### 5. Cushion with a stiffness (squeeze 0.50 mm as preload) and the M3 head as a stop (root+tip)
 
-| case | peak N | U J | fill | strain % | cushion N/limb full | retainer contact s | root rot deg | lift under head mm | M3 head N/limb | rear-stop N | rear-stop strain % | W−ΔU mJ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| root+tip_E35 | 510.5 | 19.98 | 0.2687 | 0.972 | 0.0 | 19.99 | -4.41 | 0.862 | 0.0 | 599.6 | 1.039 | -1.34 |
-| root+tip_E40 | 583.5 | 22.83 | 0.2687 | 0.972 | 0.0 | 19.99 | -4.41 | 0.862 | 0.0 | 685.2 | 1.039 | -1.53 |
-| root+tip_tpu25w5_E35 | 515.9 | 20.26 | 0.2697 | 0.982 | 228.3 | 19.99 | -4.19 | 0.824 | 0.0 | 605.3 | 1.049 | -1.36 |
-| root+tip_tpu25w5_E40 | 588.9 | 23.11 | 0.2695 | 0.981 | 229.1 | 19.99 | -4.22 | 0.828 | 0.0 | 691.0 | 1.048 | -1.56 |
-| root+tip_tpu50w5_E35 | 520.9 | 20.52 | 0.2705 | 0.992 | 443.9 | 19.98 | -3.98 | 0.788 | 0.0 | 610.7 | 1.059 | -1.39 |
-| root+tip_tpu50w5_E40 | 594.0 | 23.38 | 0.2703 | 0.990 | 447.0 | 19.98 | -4.03 | 0.796 | 0.0 | 696.4 | 1.057 | -1.58 |
-| root+tip_tpu100w5_E35 | 530.1 | 20.97 | 0.2716 | 1.010 | 842.6 | 19.98 | -3.60 | 0.721 | 0.0 | 620.3 | 1.077 | -1.42 |
-| root+tip_tpu100w5_E40 | 603.3 | 23.84 | 0.2714 | 1.006 | 853.4 | 19.98 | -3.69 | 0.737 | 0.0 | 706.3 | 1.073 | -1.62 |
-| root+tip_tpu50w15_E35 | 538.2 | 21.34 | 0.2722 | 1.026 | 1203.4 | 19.97 | -3.26 | 0.662 | 0.0 | 628.9 | 1.093 | -1.46 |
-| root+tip_tpu50w15_E40 | 611.7 | 24.23 | 0.2720 | 1.021 | 1225.3 | 19.97 | -3.39 | 0.683 | 0.0 | 715.2 | 1.087 | -1.66 |
-| root+tip_screwstop_E35 | 557.8 | 21.23 | 0.2614 | 1.067 | 0.0 | 19.26 | -2.24 | 0.502 | 1886.7 | 653.5 | 1.140 | -1.33 |
+| case | peak N | U J | fill | strain % | strain + membrane % | cushion N/limb full | retainer contact s | root rot deg | lift under head mm | M3 head N/limb | rear N/limb at brace | brace x | draw range, mm | rear-stop N | rear-stop strain % | rear-stop strain + membrane % | W−ΔU mJ | valid |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| root+tip_E30 | 437.6 | 17.12 | 0.2687 | 0.972 | 0.981 | 0.0 | 19.99 | -4.41 | 0.862 | 0.0 | 56.3 | -38.03 | 2.1–145.61 | 513.9 | 1.039 | 1.049 | -1.15 | yes |
+| root+tip_E35 | 510.5 | 19.98 | 0.2687 | 0.972 | 0.981 | 0.0 | 19.99 | -4.41 | 0.862 | 0.0 | 65.7 | -38.03 | 2.1–145.61 | 599.6 | 1.039 | 1.049 | -1.34 | yes |
+| root+tip_E40 | 583.5 | 22.83 | 0.2687 | 0.972 | 0.981 | 0.0 | 19.99 | -4.41 | 0.862 | 0.0 | 75.1 | -38.03 | 2.1–145.61 | 685.2 | 1.039 | 1.049 | -1.53 | yes |
+| root+tip_tpu25w5_E35 | 515.9 | 20.26 | 0.2697 | 0.982 | 0.991 | 228.3 | 19.99 | -4.19 | 0.824 | 0.0 | 57.5 | -38.03 | 2.1–145.62 | 605.3 | 1.049 | 1.060 | -1.36 | yes |
+| root+tip_tpu25w5_E40 | 588.9 | 23.11 | 0.2695 | 0.981 | 0.990 | 229.1 | 19.99 | -4.22 | 0.828 | 0.0 | 66.8 | -38.03 | 2.1–145.62 | 691.0 | 1.048 | 1.058 | -1.56 | yes |
+| root+tip_tpu50w5_E35 | 520.9 | 20.52 | 0.2705 | 0.992 | 1.001 | 443.9 | 19.98 | -3.98 | 0.788 | 0.0 | 49.8 | -38.02 | 2.1–145.62 | 610.7 | 1.059 | 1.070 | -1.39 | yes |
+| root+tip_tpu50w5_E40 | 594.0 | 23.38 | 0.2703 | 0.990 | 0.999 | 447.0 | 19.98 | -4.03 | 0.796 | 0.0 | 59.1 | -38.02 | 2.1–145.62 | 696.4 | 1.057 | 1.067 | -1.58 | yes |
+| root+tip_tpu100w5_E35 | 530.1 | 20.97 | 0.2716 | 1.010 | 1.020 | 842.6 | 19.98 | -3.60 | 0.721 | 0.0 | 36.1 | -38.02 | 2.1–145.63 | 620.3 | 1.077 | 1.088 | -1.42 | yes |
+| root+tip_tpu100w5_E40 | 603.3 | 23.84 | 0.2714 | 1.006 | 1.015 | 853.4 | 19.98 | -3.69 | 0.737 | 0.0 | 45.0 | -38.02 | 2.1–145.62 | 706.3 | 1.073 | 1.083 | -1.62 | yes |
+| root+tip_tpu50w15_E35 | 538.2 | 21.34 | 0.2722 | 1.026 | 1.036 | 1203.4 | 19.97 | -3.26 | 0.662 | 0.0 | 24.0 | -38.01 | 2.1–145.63 | 628.9 | 1.093 | 1.104 | -1.46 | yes |
+| root+tip_tpu50w15_E40 | 611.7 | 24.23 | 0.2720 | 1.021 | 1.030 | 1225.3 | 19.97 | -3.39 | 0.683 | 0.0 | 32.4 | -38.02 | 2.1–145.63 | 715.2 | 1.087 | 1.098 | -1.66 | yes |
+| root+tip_tpu100w15_E35 | 555.5 | 21.86 | 0.2692 | 1.062 | 1.072 | 2143.6 | 19.56 | -2.42 | 0.529 | 0.0 | 2.2 | -37.42 | 23.5–146.22 | 649.5 | 1.131 | 1.143 | 103.78 | **NO** |
+| root+tip_tpu100w15_E40 | 632.0 | 25.07 | 0.2724 | 1.056 | 1.066 | 2184.5 | 19.89 | -2.60 | 0.550 | 0.0 | 1.5 | -38.01 | 2.1–145.64 | 737.1 | 1.123 | 1.134 | -1.73 | yes |
+| root+tip_screwstop_E30 | 478.1 | 18.20 | 0.2614 | 1.067 | 1.077 | 0.0 | 19.26 | -2.24 | 0.502 | 1617.2 | 56.3 | -38.03 | 2.1–145.61 | 560.1 | 1.140 | 1.151 | -1.14 | yes |
+| root+tip_screwstop_E35 | 557.8 | 21.23 | 0.2614 | 1.067 | 1.077 | 0.0 | 19.26 | -2.24 | 0.502 | 1886.7 | 65.7 | -38.03 | 2.1–145.61 | 653.5 | 1.140 | 1.151 | -1.33 | yes |
+| root+tip_screwstop_E40 | 637.5 | 24.26 | 0.2614 | 1.067 | 1.077 | 0.0 | 19.26 | -2.24 | 0.502 | 2156.2 | 75.1 | -38.03 | 2.1–145.61 | 746.8 | 1.140 | 1.151 | -1.52 | yes |
+| root+tip_screwstop_tpu50w5_E35 | 557.9 | 21.36 | 0.2629 | 1.067 | 1.077 | 348.9 | 19.24 | -2.23 | 0.502 | 1621.6 | 49.8 | -38.02 | 2.1–145.62 | 653.6 | 1.140 | 1.151 | -1.37 | yes |
+| root+tip_screwstop_tpu50w5_E40 | 637.6 | 24.39 | 0.2627 | 1.067 | 1.077 | 348.9 | 19.24 | -2.23 | 0.502 | 1891.2 | 59.1 | -38.02 | 2.1–145.62 | 747.0 | 1.140 | 1.151 | -1.56 | yes |
 
 ### 6. Geometry sensitivity (root+tip, E 35; change from the nominal)
 
@@ -316,19 +359,30 @@ the task says. Today:
 
 ### 7. Convergence (root+tip, E 35 unless named)
 
-| case | root elements | peak N | U J | strain % | retainer s full | root rot deg | lift mm | rear-stop N | W−ΔU mJ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| root_E35 | 112 | 512.72 | 20.047 | 0.9762 | 19.990 | -4.432 | 0.8654 | 602.29 | -0.80 |
-| root+tip_E35 | 112 | 510.54 | 19.976 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -1.34 |
-| root+tip_refine2_E35 | 220 | 510.54 | 19.976 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -1.34 |
-| root+tip_refine4_E35 | 440 | 510.54 | 19.976 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -3996.82 |
-| root+tip_refine8_E35 | 880 | 514.33 | 20.168 | 0.9755 | 19.990 | -4.429 | 0.8650 | – | -20071.42 |
-| root+tip_rk120_E35 | 112 | 510.54 | 19.975 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -0.77 |
-| root+tip_rk240_E35 | 112 | 510.54 | 19.975 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -0.63 |
-| root+tip_step0.25_E35 | 112 | 510.54 | 19.976 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -1.69 |
-| root+tip_penalty10_E35 | 112 | 510.54 | 19.976 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -1.34 |
-| root+tip_no_geometric_stiffness_E35 | 112 | 512.11 | 19.977 | 0.9746 | 19.988 | -4.348 | 0.8507 | 601.56 | 37.81 |
-| root_refine4_E35 | 440 | 512.72 | 20.047 | 0.9762 | 19.990 | -4.432 | 0.8655 | – | -4027.80 |
+Rows marked NO are not results: the sweep stopped on a solver failure before reaching the brace, so peak, energy and W − ΔU over the stroke are not defined; 'W − ΔU on the computed interval' is the closure between the first and last computed points.
+
+| case | root elements | points | draw range, mm | smallest draw step, mm | peak N | U J | strain % | retainer s full | root rot deg | lift mm | rear-stop N | W−ΔU mJ | W−ΔU on the computed interval, mJ | valid |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| root_E35 | 112 | 288 | 2.10–145.60 | 0.500 | 512.72 | 20.047 | 0.9762 | 19.990 | -4.432 | 0.8654 | 602.29 | -0.80 | -0.02 | yes |
+| root+tip_E35 | 112 | 288 | 2.11–145.61 | 0.500 | 510.54 | 19.976 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -1.34 | -0.55 | yes |
+| root+tip_refine2_E35 | 220 | 288 | 2.11–145.61 | 0.500 | 510.54 | 19.976 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -1.34 | -0.55 | yes |
+| root+tip_refine4_E35 | 440 | 281 | 51.49–145.61 | 0.062 | – | – | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | – | -0.54 | **NO** |
+| root+tip_refine8_E35 | 880 | 3 | 145.86–145.99 | 0.062 | – | – | 0.9755 | 19.990 | -4.429 | 0.8650 | – | – | 0.00 | **NO** |
+| root+tip_rk120_E35 | 112 | 288 | 2.11–145.61 | 0.500 | 510.54 | 19.975 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -0.77 | 0.01 | yes |
+| root+tip_rk240_E35 | 112 | 288 | 2.11–145.61 | 0.500 | 510.54 | 19.975 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -0.63 | 0.15 | yes |
+| root+tip_step0.25_E35 | 112 | 574 | 2.36–145.61 | 0.250 | 510.54 | 19.976 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -1.69 | -0.70 | yes |
+| root+tip_penalty10_E35 | 112 | 288 | 2.11–145.61 | 0.500 | 510.54 | 19.976 | 0.9715 | 19.989 | -4.410 | 0.8623 | 599.58 | -1.34 | -0.55 | yes |
+| root+tip_no_geometric_stiffness_E35 | 112 | 288 | 2.11–145.61 | 0.500 | – | – | 0.9746 | 19.988 | -4.348 | 0.8507 | 601.56 | – | 38.59 | **NO** |
+| root_refine4_E35 | 440 | 147 | 95.04–145.60 | 0.062 | – | – | 0.9762 | 19.990 | -4.432 | 0.8655 | 602.29 | – | 0.06 | **NO** |
+
+Pointwise against the default mesh, over each run's computed sweep points (default interpolated in draw):
+
+| case | points compared | max abs Δ force at nut, N | max abs Δ root rotation, deg | max abs Δ lift, mm |
+| --- | --- | --- | --- | --- |
+| root+tip_refine2_E35 vs root+tip_E35 | 287 | 2.52e-05 | 2.16e-05 | 5.43e-05 |
+| root+tip_refine4_E35 vs root+tip_E35 | 280 | 2.48e-03 | 3.21e-05 | 5.64e-05 |
+| root+tip_refine8_E35 vs root+tip_E35 | 0 | nan | nan | nan |
+| root_refine4_E35 vs root_E35 | 146 | 3.18e-03 | 3.67e-05 | 5.64e-05 |
 
 ### 8. Tip grip: bound for a 0.09 mm one-sided gap (tip rotated ±0.26° in the slot), root+tip E 35
 
@@ -340,7 +394,7 @@ the task says. Today:
 
 ### 9. Every value above a limit (517 N nominal, 600 N overload at the nut, 1.0 % strain)
 
-(full list: `python -m px2_twin.sims.string_opt.root_tables`; here the nominal-geometry cases)
+Nominal-geometry cases (groups E, side, tpu, screw); valid results only. Geometry, convergence and tip-asymmetry variants are in tables 6 to 8.
 
 | case | where | value | limit |
 | --- | --- | --- | --- |
@@ -349,26 +403,60 @@ the task says. Today:
 | rigid_E30 | rear stop, force | 523.9 | 517 N nominal: exceeded |
 | rigid_E30 | rear stop, strain bending | 1.060 | 1.0 %: exceeded |
 | rigid_E30 | rear stop, strain + membrane | 1.071 | 1.0 %: exceeded |
+| root_E30 | rear stop, strain bending | 1.044 | 1.0 %: exceeded |
+| root_E30 | rear stop, strain + membrane | 1.055 | 1.0 %: exceeded |
+| tip_E30 | full draw, strain + membrane | 1.005 | 1.0 %: exceeded |
+| tip_E30 | rear stop, force | 521.6 | 517 N nominal: exceeded |
+| tip_E30 | rear stop, strain bending | 1.054 | 1.0 %: exceeded |
+| tip_E30 | rear stop, strain + membrane | 1.065 | 1.0 %: exceeded |
 | root+tip_E30 | rear stop, strain bending | 1.039 | 1.0 %: exceeded |
 | root+tip_E30 | rear stop, strain + membrane | 1.049 | 1.0 %: exceeded |
+| root+tip_right_E30 | rear stop, strain bending | 1.040 | 1.0 %: exceeded |
+| root+tip_right_E30 | rear stop, strain + membrane | 1.050 | 1.0 %: exceeded |
+| rigid_right_E30 | full draw, strain bending | 1.001 | 1.0 %: exceeded |
+| rigid_right_E30 | full draw, strain + membrane | 1.011 | 1.0 %: exceeded |
+| rigid_right_E30 | rear stop, force | 523.7 | 517 N nominal: exceeded |
+| rigid_right_E30 | rear stop, strain bending | 1.061 | 1.0 %: exceeded |
+| rigid_right_E30 | rear stop, strain + membrane | 1.072 | 1.0 %: exceeded |
 | rigid_E35 | full draw, peak force | 517.0 | 517 N nominal: exceeded |
 | rigid_E35 | full draw, strain bending | 1.000 | 1.0 %: exceeded |
 | rigid_E35 | full draw, strain + membrane | 1.010 | 1.0 %: exceeded |
 | rigid_E35 | rear stop, force | 611.3 | 600 N overload: EXCEEDED |
 | rigid_E35 | rear stop, strain bending | 1.060 | 1.0 %: exceeded |
 | rigid_E35 | rear stop, strain + membrane | 1.071 | 1.0 %: exceeded |
+| root_E35 | rear stop, force | 602.3 | 600 N overload: EXCEEDED |
+| root_E35 | rear stop, strain bending | 1.044 | 1.0 %: exceeded |
+| root_E35 | rear stop, strain + membrane | 1.055 | 1.0 %: exceeded |
+| tip_E35 | full draw, strain + membrane | 1.005 | 1.0 %: exceeded |
+| tip_E35 | rear stop, force | 608.5 | 600 N overload: EXCEEDED |
+| tip_E35 | rear stop, strain bending | 1.054 | 1.0 %: exceeded |
+| tip_E35 | rear stop, strain + membrane | 1.065 | 1.0 %: exceeded |
 | root+tip_E35 | rear stop, force | 599.6 | 517 N nominal: exceeded |
 | root+tip_E35 | rear stop, strain bending | 1.039 | 1.0 %: exceeded |
 | root+tip_E35 | rear stop, strain + membrane | 1.049 | 1.0 %: exceeded |
 | root+tip_right_E35 | rear stop, force | 599.3 | 517 N nominal: exceeded |
 | root+tip_right_E35 | rear stop, strain bending | 1.040 | 1.0 %: exceeded |
 | root+tip_right_E35 | rear stop, strain + membrane | 1.050 | 1.0 %: exceeded |
+| rigid_right_E35 | full draw, strain bending | 1.001 | 1.0 %: exceeded |
+| rigid_right_E35 | full draw, strain + membrane | 1.011 | 1.0 %: exceeded |
+| rigid_right_E35 | rear stop, force | 611.0 | 600 N overload: EXCEEDED |
+| rigid_right_E35 | rear stop, strain bending | 1.061 | 1.0 %: exceeded |
+| rigid_right_E35 | rear stop, strain + membrane | 1.072 | 1.0 %: exceeded |
 | rigid_E40 | full draw, peak force | 590.9 | 517 N nominal: exceeded |
 | rigid_E40 | full draw, strain bending | 1.000 | 1.0 %: exceeded |
 | rigid_E40 | full draw, strain + membrane | 1.010 | 1.0 %: exceeded |
 | rigid_E40 | rear stop, force | 698.6 | 600 N overload: EXCEEDED |
 | rigid_E40 | rear stop, strain bending | 1.060 | 1.0 %: exceeded |
 | rigid_E40 | rear stop, strain + membrane | 1.071 | 1.0 %: exceeded |
+| root_E40 | full draw, peak force | 586.0 | 517 N nominal: exceeded |
+| root_E40 | rear stop, force | 688.3 | 600 N overload: EXCEEDED |
+| root_E40 | rear stop, strain bending | 1.044 | 1.0 %: exceeded |
+| root_E40 | rear stop, strain + membrane | 1.055 | 1.0 %: exceeded |
+| tip_E40 | full draw, peak force | 588.4 | 517 N nominal: exceeded |
+| tip_E40 | full draw, strain + membrane | 1.005 | 1.0 %: exceeded |
+| tip_E40 | rear stop, force | 695.4 | 600 N overload: EXCEEDED |
+| tip_E40 | rear stop, strain bending | 1.054 | 1.0 %: exceeded |
+| tip_E40 | rear stop, strain + membrane | 1.065 | 1.0 %: exceeded |
 | root+tip_E40 | full draw, peak force | 583.5 | 517 N nominal: exceeded |
 | root+tip_E40 | rear stop, force | 685.2 | 600 N overload: EXCEEDED |
 | root+tip_E40 | rear stop, strain bending | 1.039 | 1.0 %: exceeded |
@@ -377,6 +465,19 @@ the task says. Today:
 | root+tip_right_E40 | rear stop, force | 684.9 | 600 N overload: EXCEEDED |
 | root+tip_right_E40 | rear stop, strain bending | 1.040 | 1.0 %: exceeded |
 | root+tip_right_E40 | rear stop, strain + membrane | 1.050 | 1.0 %: exceeded |
+| rigid_right_E40 | full draw, peak force | 590.8 | 517 N nominal: exceeded |
+| rigid_right_E40 | full draw, strain bending | 1.001 | 1.0 %: exceeded |
+| rigid_right_E40 | full draw, strain + membrane | 1.011 | 1.0 %: exceeded |
+| rigid_right_E40 | rear stop, force | 698.2 | 600 N overload: EXCEEDED |
+| rigid_right_E40 | rear stop, strain bending | 1.061 | 1.0 %: exceeded |
+| rigid_right_E40 | rear stop, strain + membrane | 1.072 | 1.0 %: exceeded |
+| root+tip_tpu25w5_E35 | rear stop, force | 605.3 | 600 N overload: EXCEEDED |
+| root+tip_tpu25w5_E35 | rear stop, strain bending | 1.049 | 1.0 %: exceeded |
+| root+tip_tpu25w5_E35 | rear stop, strain + membrane | 1.060 | 1.0 %: exceeded |
+| root+tip_tpu25w5_E40 | full draw, peak force | 588.9 | 517 N nominal: exceeded |
+| root+tip_tpu25w5_E40 | rear stop, force | 691.0 | 600 N overload: EXCEEDED |
+| root+tip_tpu25w5_E40 | rear stop, strain bending | 1.048 | 1.0 %: exceeded |
+| root+tip_tpu25w5_E40 | rear stop, strain + membrane | 1.058 | 1.0 %: exceeded |
 | root+tip_tpu50w5_E35 | full draw, peak force | 520.9 | 517 N nominal: exceeded |
 | root+tip_tpu50w5_E35 | full draw, strain + membrane | 1.001 | 1.0 %: exceeded |
 | root+tip_tpu50w5_E35 | rear stop, force | 610.7 | 600 N overload: EXCEEDED |
@@ -386,18 +487,70 @@ the task says. Today:
 | root+tip_tpu50w5_E40 | rear stop, force | 696.4 | 600 N overload: EXCEEDED |
 | root+tip_tpu50w5_E40 | rear stop, strain bending | 1.057 | 1.0 %: exceeded |
 | root+tip_tpu50w5_E40 | rear stop, strain + membrane | 1.067 | 1.0 %: exceeded |
+| root+tip_tpu100w5_E35 | full draw, peak force | 530.1 | 517 N nominal: exceeded |
+| root+tip_tpu100w5_E35 | full draw, strain bending | 1.010 | 1.0 %: exceeded |
+| root+tip_tpu100w5_E35 | full draw, strain + membrane | 1.020 | 1.0 %: exceeded |
+| root+tip_tpu100w5_E35 | rear stop, force | 620.3 | 600 N overload: EXCEEDED |
+| root+tip_tpu100w5_E35 | rear stop, strain bending | 1.077 | 1.0 %: exceeded |
+| root+tip_tpu100w5_E35 | rear stop, strain + membrane | 1.088 | 1.0 %: exceeded |
+| root+tip_tpu100w5_E40 | full draw, peak force | 603.3 | 600 N overload: EXCEEDED |
+| root+tip_tpu100w5_E40 | full draw, strain bending | 1.006 | 1.0 %: exceeded |
+| root+tip_tpu100w5_E40 | full draw, strain + membrane | 1.015 | 1.0 %: exceeded |
+| root+tip_tpu100w5_E40 | rear stop, force | 706.3 | 600 N overload: EXCEEDED |
+| root+tip_tpu100w5_E40 | rear stop, strain bending | 1.073 | 1.0 %: exceeded |
+| root+tip_tpu100w5_E40 | rear stop, strain + membrane | 1.083 | 1.0 %: exceeded |
 | root+tip_tpu50w15_E35 | full draw, peak force | 538.2 | 517 N nominal: exceeded |
 | root+tip_tpu50w15_E35 | full draw, strain bending | 1.026 | 1.0 %: exceeded |
 | root+tip_tpu50w15_E35 | full draw, strain + membrane | 1.036 | 1.0 %: exceeded |
 | root+tip_tpu50w15_E35 | rear stop, force | 628.9 | 600 N overload: EXCEEDED |
 | root+tip_tpu50w15_E35 | rear stop, strain bending | 1.093 | 1.0 %: exceeded |
 | root+tip_tpu50w15_E35 | rear stop, strain + membrane | 1.104 | 1.0 %: exceeded |
+| root+tip_tpu50w15_E40 | full draw, peak force | 611.7 | 600 N overload: EXCEEDED |
+| root+tip_tpu50w15_E40 | full draw, strain bending | 1.021 | 1.0 %: exceeded |
+| root+tip_tpu50w15_E40 | full draw, strain + membrane | 1.030 | 1.0 %: exceeded |
+| root+tip_tpu50w15_E40 | rear stop, force | 715.2 | 600 N overload: EXCEEDED |
+| root+tip_tpu50w15_E40 | rear stop, strain bending | 1.087 | 1.0 %: exceeded |
+| root+tip_tpu50w15_E40 | rear stop, strain + membrane | 1.098 | 1.0 %: exceeded |
+| root+tip_tpu100w15_E40 | full draw, peak force | 632.0 | 600 N overload: EXCEEDED |
+| root+tip_tpu100w15_E40 | full draw, strain bending | 1.056 | 1.0 %: exceeded |
+| root+tip_tpu100w15_E40 | full draw, strain + membrane | 1.066 | 1.0 %: exceeded |
+| root+tip_tpu100w15_E40 | rear stop, force | 737.1 | 600 N overload: EXCEEDED |
+| root+tip_tpu100w15_E40 | rear stop, strain bending | 1.123 | 1.0 %: exceeded |
+| root+tip_tpu100w15_E40 | rear stop, strain + membrane | 1.134 | 1.0 %: exceeded |
+| root+tip_screwstop_E30 | full draw, strain bending | 1.067 | 1.0 %: exceeded |
+| root+tip_screwstop_E30 | full draw, strain + membrane | 1.077 | 1.0 %: exceeded |
+| root+tip_screwstop_E30 | rear stop, force | 560.1 | 517 N nominal: exceeded |
+| root+tip_screwstop_E30 | rear stop, strain bending | 1.140 | 1.0 %: exceeded |
+| root+tip_screwstop_E30 | rear stop, strain + membrane | 1.151 | 1.0 %: exceeded |
 | root+tip_screwstop_E35 | full draw, peak force | 557.8 | 517 N nominal: exceeded |
 | root+tip_screwstop_E35 | full draw, strain bending | 1.067 | 1.0 %: exceeded |
 | root+tip_screwstop_E35 | full draw, strain + membrane | 1.077 | 1.0 %: exceeded |
 | root+tip_screwstop_E35 | rear stop, force | 653.5 | 600 N overload: EXCEEDED |
 | root+tip_screwstop_E35 | rear stop, strain bending | 1.140 | 1.0 %: exceeded |
 | root+tip_screwstop_E35 | rear stop, strain + membrane | 1.151 | 1.0 %: exceeded |
-### Failed cases
-- root+tip_tpu100w15_E35: RuntimeError: draw_force: sweep produced 0 converged points
-- root+tip_tpu100w15_E40: RuntimeError: draw_force: sweep produced 0 converged points
+| root+tip_screwstop_E40 | full draw, peak force | 637.5 | 600 N overload: EXCEEDED |
+| root+tip_screwstop_E40 | full draw, strain bending | 1.067 | 1.0 %: exceeded |
+| root+tip_screwstop_E40 | full draw, strain + membrane | 1.077 | 1.0 %: exceeded |
+| root+tip_screwstop_E40 | rear stop, force | 746.8 | 600 N overload: EXCEEDED |
+| root+tip_screwstop_E40 | rear stop, strain bending | 1.140 | 1.0 %: exceeded |
+| root+tip_screwstop_E40 | rear stop, strain + membrane | 1.151 | 1.0 %: exceeded |
+| root+tip_screwstop_tpu50w5_E35 | full draw, peak force | 557.9 | 517 N nominal: exceeded |
+| root+tip_screwstop_tpu50w5_E35 | full draw, strain bending | 1.067 | 1.0 %: exceeded |
+| root+tip_screwstop_tpu50w5_E35 | full draw, strain + membrane | 1.077 | 1.0 %: exceeded |
+| root+tip_screwstop_tpu50w5_E35 | rear stop, force | 653.6 | 600 N overload: EXCEEDED |
+| root+tip_screwstop_tpu50w5_E35 | rear stop, strain bending | 1.140 | 1.0 %: exceeded |
+| root+tip_screwstop_tpu50w5_E35 | rear stop, strain + membrane | 1.151 | 1.0 %: exceeded |
+| root+tip_screwstop_tpu50w5_E40 | full draw, peak force | 637.6 | 600 N overload: EXCEEDED |
+| root+tip_screwstop_tpu50w5_E40 | full draw, strain bending | 1.067 | 1.0 %: exceeded |
+| root+tip_screwstop_tpu50w5_E40 | full draw, strain + membrane | 1.077 | 1.0 %: exceeded |
+| root+tip_screwstop_tpu50w5_E40 | rear stop, force | 747.0 | 600 N overload: EXCEEDED |
+| root+tip_screwstop_tpu50w5_E40 | rear stop, strain bending | 1.140 | 1.0 %: exceeded |
+| root+tip_screwstop_tpu50w5_E40 | rear stop, strain + membrane | 1.151 | 1.0 %: exceeded |
+
+### Not results (run, but invalid)
+
+- root+tip_tpu100w15_E35: sweep stopped on a solver failure at draw 23.5 mm, not at the brace; W - dU = +103.8 mJ, outside STR-01's 10 mJ
+- root+tip_refine4_E35: sweep stopped on a solver failure at draw 51.5 mm, not at the brace; W - dU = -679.6 mJ, outside STR-01's 10 mJ
+- root+tip_refine8_E35: sweep stopped on a solver failure at draw 145.9 mm, not at the brace; W - dU = -20103.5 mJ, outside STR-01's 10 mJ
+- root+tip_no_geometric_stiffness_E35: W - dU = +37.8 mJ, outside STR-01's 10 mJ
+- root_refine4_E35: sweep stopped on a solver failure at draw 95.0 mm, not at the brace; W - dU = -4319.5 mJ, outside STR-01's 10 mJ
