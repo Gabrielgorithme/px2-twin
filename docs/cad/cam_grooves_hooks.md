@@ -25,15 +25,15 @@ The twin's R6 corner from 180° to 61.9° is not what the part has. Going outwar
 
 - **Guided length** from the fixed point to the groove end: **108.264 mm**. The twin's track is 71.083 mm. The CAD agrees with the twin over the first **63.733 mm** (up to 132.079°).
 - **Twin's R6 from 132.079° to 61.9°.** The part has this arc as an outline of Sketch9 only, and it lies inside Boss-Extrude7. No body edge and no groove follow it. The auditor's mesh read is confirmed: 131.82° against 132.079°, a 23.03 mm flat against 23.046, and a "corner R 6.51", which is the R8 hub's groove bottom, 6.503.
-- **The other end.** Past the fixed point the groove continues: R10 → line 9.386 → R4 (Fillet2) → R7.5 axle hub, ending at (0.5638, 7.4788).
+- **The other end.** Past the fixed point the groove continues: R10 → line 9.386 → R4 (Fillet2) → R7.5 axle hub, sweep ending at (0.5638, 7.4788), 85.689°. Fillet4 rounds that end (z-axis cylinder r 1.49, axis on the R7.5 pitch at 74.20°), so a seated cord reaches 74.20° only; the depth falls to 0 at the cap. This is the anchor side, beyond the fixed point: no consequence for the wrapped track (audit CAD-11.1 F1). The R8 hub end (−21.794°) has no such round: the cap meets the full-depth floor.
 - **The flat that begins at 180°** is grooved over its whole 6.879 mm. So is the R33 arc. At the rear stop on the hooks the string leaves the R6 at 179.94° (STR-09, request SUP-1796099306) and then lies in a groove on the flat and on R33. No groove ends inside that range.
 
 ### Cable (CompCurve1 → Cut-Sweep1)
 
 - **R28** (centre (−3.8771, −0.4287)) ends at **56.528°**; the twin has 56.5.
-- **What follows R28.** An **R5 corner**, centre (8.8080, 18.7569). It is internally tangent: the centre is 23.000 from the R28 centre, on the same ray. It runs 56.53° → 166.12° about its own centre, 9.564 mm, and is **grooved** with bottom R3.50. The groove ends at the end of R5, at (3.9540, 19.9565), where the flank line to the axle begins. Fillet4 rounds that end.
-- **Can a cable bear on R5?** Yes. It is a grooved R5 pitch, so the cord centreline radius is 5.0 there.
-- **Guided length** from the cable fixed point (5.534, −14.684) to the groove end: 70.584 mm. The twin's R8 + R28 is 61.003 mm.
+- **What follows R28.** An **R5 corner**, centre (8.8080, 18.7569). It is internally tangent: the centre is 23.000 from the R28 centre, on the same ray. Cut-Sweep1 runs on it 56.53° → 166.12° about its own centre (9.564 mm) and ends at (3.9540, 19.9565), where the flank line to the axle begins. The groove has **full depth (1.5, bottom R3.50) only from 56.53° to 148.80°** (8.052 mm). Fillet4 rounds the floor/end-cap corner with a z-axis cylinder r 1.49 whose axis lies on the R5 pitch at 148.80° (= 166.12° − 17.32°; asin(1.49/4.9935) = 17.36°). From there the floor rises along the round: depth below the outline 1.41 at 155.7°, 1.18 at 160.9°, 0.84 at 164.4°, 0.33 at the cap at 166.12°, solid beyond (key `cam.cable_track.end_rounds`).
+- **Can a cable bear on R5?** Yes, seated, from 56.53° to **148.80°**, with the cord centreline on R5.0. Between 148.80° and 166.12° a Ø3 cord centred on the pitch is partly in solid: it is not seated there and would ride up the end round. Key `cam.cable_track.R5_corner.a_to_deg` is now 148.798 (the sweep end is `sweep_end_deg` 166.119). The first version of this document said "grooved to the same depth" to 166.12°; that was wrong (audit CAD-11.1 F1).
+- **Guided length** from the cable fixed point (5.534, −14.684) to the last seated cord position (148.80° on R5): **69.073 mm** (`length_fixed_point_to_last_seated_cord_mm`); to the sweep end 70.584 mm. The twin's R8 + R28 is 61.003 mm. In every STR-02.2 solve the cable leaves R28 at −6.8° to 48.7°, so it never reaches R5 today. The other cable end, on the R7.5 axle hub past the fixed point, has the same kind of round (seated to 126.34°, sweep end 114.85°).
 
 ### Both sides
 
@@ -90,14 +90,14 @@ One rule for both holders: a centreline arc of radius 1.5 + edge break, centred 
 
 | Part | Where (C) | Touches the cord? |
 |---|---|---|
-| SliderSpacer-1 (16.2 long, y ±8.1, gap 0 to both plates; clamped by M3x20 Countersunk-1 into V3's M3 tapped hole) | straight sides at x 2.18…9.28, z 21.56…26.75; R3 corners | no, least gap **5.85** (notch-bottom seat), **5.49** (no-sliding seat) |
+| SliderSpacer-1 (16.2 long, y ±8.1, gap 0 to both plates; clamped by M3x20 Countersunk-1 into V3's M3 tapped hole) | full outline (straight sides and R3 arcs) x 2.18…9.28, z 21.40…26.91 (top flush with the plate top 26.91) | no, least gap **5.605** (notch-bottom seat, to the R3 corner at C(3.198, 22.696)), **5.327** (no-sliding seat) |
 | 3x7.5 Dowel-1/-2 (closer-rod stubs, y ±10 → ±2.5) | (5.32, 11.0) | no, 7.7 below |
 | 3x33 Dowel-2 (rear pin) | (0, 0) | no |
 | anything at \|y\| 5.352 | none | 5.352 was the 2026-11-29 string-sketch kink at a 5.25 nut face (CAD-02) |
 
 ### What backs the plates against a load along y toward y 0 (audit STR-09.2 O3)
 
-- **SliderSpacer.** It is a compression strut over the full gap (gap 0). Its nearest straight side is 4.84 forward of, and its lower edge 2.89 above, the notch bottom.
+- **SliderSpacer.** It is a compression strut over the full gap (gap 0). Its nearest point is 4.84 forward of, and its lower edge (R3 arc) **2.73** above, the notch bottom. The first version said 2.89 and gaps 5.85 / 5.49: it took the straight-side ends only and did not subtract the cord radius at the R3 corners (audit CAD-11.1 F2). STR-12 quoted the 2.89; the correction went to STR by request.
 - **Body MidPlateV2.** Outer faces at y ±7.5 (CAD_CHANGES_2026-11-29 step 1, cited, not re-read), 0.6 inside the plate inner faces. Body top at z_B 23.0, which is z_C 17.0 with the carriage upright.
 - **Free height of each plate above the body top:**
   - 1.669 to the notch bottom;

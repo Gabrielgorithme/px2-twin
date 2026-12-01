@@ -173,6 +173,64 @@ check("secondary_fixed_point_is_R8_end", any(np.allclose(p, sec_fixed, atol=2e-3
 sec_from_fixed_to_end = sum(s["len_mm"] for s in sec[: i8 + 1])
 twin_sec_len = 8 * math.radians(326.7 - 204.1) + 28 * math.radians(56.5 + 33.3)
 
+# audit CAD-11.1 F1: where a seated cord can bear at each groove end. Fillet4 also rounds the floor/end-cap corner of three
+# sweep ends with a z-axis cylinder r 1.49 whose axis lies on the pitch arc (r = R - 0.0065). Past that axis the floor rises
+# along the round, so a Ø3 cord centred on the pitch (needs depth 1.5) is seated only up to the axis angle. Depth below the
+# outline along the pitch ray at angle a = R - (inner intersection of the ray with the round's circle).
+def end_rounds(path, layer_sign):
+    out = []
+    for f in raw["cad11_leftcam_faces"]["Fillet4"]:
+        if f["k"] != "cyl" or abs(abs(f["ax"][2]) - 1) > 1e-6:
+            continue
+        zc = 0.5 * (f["box"][2] + f["box"][5])
+        if zc * layer_sign <= 0:
+            continue
+        a_ = np.array(f["o"][:2])
+        for i, sg in enumerate(path):
+            if sg["kind"] != "arc":
+                continue
+            c = np.array(sg["centre"]); d = float(np.linalg.norm(a_ - c))
+            if abs(d - (sg["R"] - 0.0065)) > 0.01:
+                continue
+            a_ax = math.degrees(math.atan2(*(a_ - c)[::-1]))
+            # the sweep end this round belongs to: the segment end nearer to the axis
+            ends = {"start": sg["a_start_deg"], "end": sg["a_end_deg"]}
+            which = min(ends, key=lambda k: float(np.linalg.norm(np.array(sg[k]) - a_)))
+            a_end = ends[which]
+            off = ((a_end - a_ax + 180) % 360) - 180  # signed deg from axis to sweep end
+            depth = []
+            for k in range(0, 101):
+                a_k = a_ax + off * k / 100.0
+                u = np.array([math.cos(math.radians(a_k)), math.sin(math.radians(a_k))])
+                w = a_ - c; tproj = float(w @ u); h2 = float(w @ w) - tproj ** 2
+                if h2 >= 1.49 ** 2:
+                    depth.append((a_k, 0.0)); continue
+                depth.append((a_k, sg["R"] - (tproj - math.sqrt(1.49 ** 2 - h2))))
+            samples = [(r(((a_k + 180) % 360) - 180, 2), r(dp, 3)) for a_k, dp in depth[::10]]
+            out.append({"segment_index": i, "segment_R": sg["R"], "segment_centre": sg["centre"],
+                        "round_axis": r(a_.tolist()), "round_axis_r_from_centre": r(d, 4), "round_r": 1.49,
+                        "sweep_end_deg": r(a_end, 3), "sweep_end_at": which,
+                        "cord_seated_end_deg": r(a_ax, 3),
+                        "asin_rule_deg": r(math.degrees(math.asin(1.49 / d)), 3),
+                        "unseated_length_on_pitch_mm": r(abs(math.radians(off)) * sg["R"], 4),
+                        "depth_below_outline_from_seated_end_to_sweep_end": [{"deg": s_[0], "depth_mm": s_[1]} for s_ in samples],
+                        "source": "Fillet4 z-axis cylinder r 1.49 (cad11_leftcam_faces.json) on the %s of path segment %d (R%g)"
+                                  % (which, i, sg["R"])})
+    return out
+
+
+cable_rounds = end_rounds(sec, -1)
+prim_rounds = end_rounds(prim, +1)
+check("F1_three_end_rounds_found", len(cable_rounds) == 2 and len(prim_rounds) == 1,
+      cable=[(x["segment_R"], x["cord_seated_end_deg"]) for x in cable_rounds],
+      primary=[(x["segment_R"], x["cord_seated_end_deg"]) for x in prim_rounds])
+r5_round = next(x for x in cable_rounds if x["segment_R"] == 5.0)
+r5_seated_len = R5["len_mm"] - r5_round["unseated_length_on_pitch_mm"]
+sec_from_fixed_to_seated_end = sec_from_fixed_to_end - r5_round["unseated_length_on_pitch_mm"]
+check("F1_R5_seated_end_is_asin_rule", abs((r5_round["sweep_end_deg"] - r5_round["cord_seated_end_deg"])
+                                          - math.degrees(math.asin(1.49 / r5_round["round_axis_r_from_centre"]))) < 0.1,
+      seated=r5_round["cord_seated_end_deg"], sweep_end=r5_round["sweep_end_deg"])
+
 # groove section from features (raw sketches + Fillet4 faces)
 sk = raw["cad11_leftcam_sketches"]
 faces = raw["cad11_leftcam_faces"]
@@ -206,7 +264,16 @@ cam = {
         "open_end_1": {"point": r(P_END), "on": "R8 hub, %.3f deg about its centre" % R8h["a_start_deg"],
                        "how": "Cut-Sweep2 ends with a flat cap normal (-0.359, -0.933): the groove stops where the hub meets "
                               "the flank line to the axle (Sketch9 line 15.97 mm)"},
-        "open_end_2": {"point": prim[-1]["end"], "on": "R7.5 axle hub", "how": "flat cap normal (0.998, -0.062)"},
+        "open_end_2": {"point": prim[-1]["end"], "on": "R7.5 axle hub", "how": "flat cap normal (0.998, -0.062)",
+                       "cord_seated_end_deg": prim_rounds[0]["cord_seated_end_deg"],
+                       "note": "Fillet4 rounds this end (z-axis cylinder r 1.49, axis on the R7.5 pitch at %.2f deg, sweep "
+                               "end %.2f deg): a seated cord reaches %.2f deg only. This end is beyond the twin's fixed point "
+                               "(anchor side), so it has no consequence for the wrapped track (audit CAD-11.1 F1)"
+                               % (prim_rounds[0]["cord_seated_end_deg"], prim_rounds[0]["sweep_end_deg"],
+                                  prim_rounds[0]["cord_seated_end_deg"])},
+        "end_rounds": prim_rounds,
+        "open_end_1_round": "none: no Fillet4 z-axis cylinder at the R8 hub end; the cap there meets the full-depth floor, "
+                            "so a seated cord reaches the sweep end -21.794 deg",
         "pitch_curve_for_twin": {
             "fixed_point": base_cam["primary_fixed_cam"],
             "segments_from_fixed_point": [
@@ -239,14 +306,36 @@ cam = {
         "source": "CompCurve1 (edges of Boss-Extrude2, Fillet8) swept by Cut-Sweep1 with profile Sketch3; outline Sketch2",
         "answer": "R28 ends at %.3f deg; it is followed by an R5 corner (Sketch2, D3@Sketch2 5.0) internally tangent to R28 "
                   "(centre on the same ray, 23.000 from the R28 centre) from 56.53 to 166.12 deg about its own centre, "
-                  "grooved (bottom R3.50, same 3 x 1.5 section, Fillet4 tori R4.9935). The groove ends at the end of the R5 "
-                  "corner, where the flank line to the axle starts; Fillet4 rounds that end (cylinder R1.49 axis z)" % r28_end,
+                  "grooved at full depth (bottom R3.50, same 3 x 1.5 section, Fillet4 tori R4.9935) from 56.53 to %.2f deg. "
+                  "Cut-Sweep1 runs on to %.2f deg, but Fillet4 rounds the floor/end-cap corner with a z-axis cylinder r 1.49 "
+                  "whose axis is on the R5 pitch at %.2f deg: past it the floor rises along the round and the depth falls to %.2f at the end cap (solid beyond), so "
+                  "a seated Ø3 cord (centre on the pitch, needs depth 1.5) bears on R5 only from 56.53 to %.2f deg "
+                  "(audit CAD-11.1 F1)" % (r28_end, r5_round["cord_seated_end_deg"], r5_round["sweep_end_deg"],
+                                           r5_round["cord_seated_end_deg"],
+                                           r5_round["depth_below_outline_from_seated_end_to_sweep_end"][-1]["depth_mm"],
+                                           r5_round["cord_seated_end_deg"]),
         "path_from_open_end": sec,
+        "path_note": "path_from_open_end is the Cut-Sweep1 path (CompCurve1); its first segment (R5) starts at the sweep end "
+                     "%.3f deg, which is not a seated-cord position: see end_rounds and R5_corner" % r5_round["sweep_end_deg"],
+        "end_rounds": cable_rounds,
         "R28_end_deg": r28_end, "R5_corner": {"centre": R5["centre"], "R": 5.0, "groove_bottom_R": 3.5,
                                              "a_from_deg": r(ang(R5["centre"], R28["end"] if R28["a_end_deg"] > 50 else R28["start"]), 3),
-                                             "a_to_deg": r(ang(R5["centre"], [3.95403, 19.95649]), 3), "len_mm": R5["len_mm"],
-                                             "cable_may_bear": "yes: grooved to the same depth, pitch R5 (cord centreline radius 5.0)"},
+                                             "a_to_deg": r5_round["cord_seated_end_deg"], "len_mm": r(r5_seated_len, 4),
+                                             "a_to_deg_meaning": "last angle at which a Ø3 cord centred on the R5 pitch is fully "
+                                                                 "seated (axis of the Fillet4 end round)",
+                                             "sweep_end_deg": r5_round["sweep_end_deg"], "sweep_len_mm": R5["len_mm"],
+                                             "cable_may_bear": "yes, seated, from 56.53 to %.2f deg (full depth 1.5). From %.2f to "
+                                                               "%.2f deg the floor is the Fillet4 end round: depth falls from 1.5 "
+                                                               "to %.2f at the end cap, solid beyond (end_rounds); a cord there "
+                                                               "is not seated and would ride up the round" % (r5_round["cord_seated_end_deg"],
+                                                                                 r5_round["cord_seated_end_deg"],
+                                                                                 r5_round["sweep_end_deg"],
+                                                                                 r5_round["depth_below_outline_from_seated_end_to_sweep_end"][-1]["depth_mm"])},
         "length_fixed_point_to_groove_end_mm": r(sec_from_fixed_to_end, 3),
+        "length_fixed_point_to_groove_end_meaning": "to the Cut-Sweep1 end (166.12 deg on R5), not a seated-cord length",
+        "length_fixed_point_to_last_seated_cord_mm": r(sec_from_fixed_to_seated_end, 3),
+        "anchor_end_note": "the other cable end, on the R7.5 axle hub beyond the fixed point, has the same kind of end round "
+                           "(end_rounds, segment R7.5); it lies past the twin's fixed point and has no consequence there",
         "length_twin_track_mm": r(twin_sec_len, 3),
     },
     "groove_section": groove_section,
@@ -428,6 +517,11 @@ hooks = {
                                                       "-y": r(C2B(edge_pt_C_ns, 0.935, Rfm, Tfm, shift_M))},
         "seat_note": "point_C_at_seated_string and the B values above are for the low-friction seat (channel bottom); the edge y "
                      "(+-10.000) and its sharpness are the same for both seats",
+        "line_of_action_note": "point_C_at_seated_string is the junction of the lower R1.5 arc and the leaning wall (10.18 deg "
+                               "on the arc), a point on the plate outline, not the line of action. Below mu 0.1795 the cord "
+                               "sits concentric in the lower arc and a pull along C +x bears at 0 deg on that arc, "
+                               "C(%.3f, %.3f), %.2f lower. Only the edge y and its sharpness matter to STR; TRIG-13 must "
+                               "say which it takes (audit CAD-11.1 O1)" % (ax0[0] + 1.5, ax0[1], edge_pt_C[1] - ax0[1]),
     },
     "kink_construction": {
         "rule": "Ø3 cord round a convex edge: centreline arc of radius 1.5 + edge-break radius, centred on the edge's centre "
@@ -491,16 +585,54 @@ cyl3 = [B2C(np.array(f["o"]) @ Rs + ts)[0] for f in ns["SliderSpacer"]["all_face
 # least distance from the seated cord (circle r1.5 at channel bottom) to the spacer outline (straight sides + R3 ends), plan C
 def seg_dist(p, a, b):
     a, b = np.asarray(a), np.asarray(b); t = np.clip((p - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1); return float(np.linalg.norm(p - a - t * (b - a)))
+# audit CAD-11.1 F2: the R3 corners as arcs over their own spans (between the tangent points of the straight sides,
+# bulging away from the outline's centroid), and the cord radius taken off every element the same way.
+_ends = [np.asarray(q) for seg in outline for q in seg]
+_cent = np.mean(_ends, axis=0)
+arcs3 = []
+for c in cyl3:
+    tp_ = [q for q in _ends if abs(float(np.linalg.norm(q - c)) - 3.0) < 0.01]
+    a1_, a2_ = [math.atan2(*(q - c)[::-1]) for q in tp_[:2]]
+    sw_ = (a2_ - a1_) % (2 * math.pi)
+    mid_ = a1_ + sw_ / 2
+    if float((c + 3 * np.array([math.cos(mid_), math.sin(mid_)]) - _cent) @ np.array([math.cos(mid_), math.sin(mid_)])) < 0:
+        a1_, sw_ = a2_, 2 * math.pi - sw_
+    arcs3.append((np.asarray(c), a1_, sw_, len(tp_)))
+check("F2_spacer_R3_arcs_have_two_tangent_points", all(a[3] == 2 for a in arcs3), n=[a[3] for a in arcs3])
+
+
+def arc_pts(n=3600):
+    return np.array([c + 3.0 * np.array([math.cos(a1_ + sw_ * k / n), math.sin(a1_ + sw_ * k / n)])
+                     for c, a1_, sw_, _ in arcs3 for k in range(n + 1)])
+
+
+def arc_dist(p, c, a1_, sw_):
+    a = (math.atan2(*(p - c)[::-1]) - a1_) % (2 * math.pi)
+    if a <= sw_:
+        return abs(float(np.linalg.norm(p - c)) - 3.0)
+    return min(float(np.linalg.norm(p - (c + 3.0 * np.array([math.cos(a1_ + t), math.sin(a1_ + t)])))) for t in (0.0, sw_))
+
+
 def cord_gap(pc_):
-    d_ = min(float(np.linalg.norm(pc_ - c)) - 3.0 for c in cyl3)
-    return min([d_ + 1.5] + [seg_dist(pc_, a_, b_) for a_, b_ in outline]) - 1.5
+    pc_ = np.asarray(pc_)
+    d_ = [arc_dist(pc_, c, a1_, sw_) for c, a1_, sw_, _ in arcs3] + [seg_dist(pc_, a_, b_) for a_, b_ in outline]
+    return min(d_) - 1.5
+
+
+def cord_gap_nearest(pc_):
+    P = arc_pts(); k = int(np.argmin(np.linalg.norm(P - np.asarray(pc_), axis=1)))
+    return P[k]
+
+
+_AP = arc_pts()
+spC_full = np.vstack([np.array(_ends), _AP])
 
 
 dmin = cord_gap(ax0)
 dmin_ns = cord_gap(np.array(seats["no_sliding_seat_CAD09_C"]))
 between = {
     "parts_between_plates": {
-        "SliderSpacer-1": {"y_B": [spy[0], spy[-1]], "C_x_range": r([spC[:, 0].min(), spC[:, 0].max()]), "C_z_range": r([spC[:, 1].min(), spC[:, 1].max()]), "range_note": "ends of the straight sides; the R3 corners (Fillet1, Sketch4) are tangent between them", "outline_segments_C": r([[list(a_), list(b_)] for a_, b_ in outline]), "R3_corner_centres_C": r(cyl3),
+        "SliderSpacer-1": {"y_B": [spy[0], spy[-1]], "C_x_range": r([spC_full[:, 0].min(), spC_full[:, 0].max()]), "C_z_range": r([spC_full[:, 1].min(), spC_full[:, 1].max()]), "range_note": "full outline: straight sides and the R3 corner arcs (Fillet1, Sketch4) over their spans (audit CAD-11.1 F2: the first version took the straight-side ends only)", "nearest_point_to_seated_cord_C": r(cord_gap_nearest(ax0)), "outline_segments_C": r([[list(a_), list(b_)] for a_, b_ in outline]), "R3_corner_centres_C": r(cyl3),
                            "length_y": 16.2, "source": "SliderSpacer.SLDPRT Boss-Extrude1 D1 16.2 (Sketch4 5.5 x 6.0, Fillet1 R3), "
                            "derived from PlateSliderV3_M stock; CAD-01 Load transform", "screw": "M3x20 Countersunk-1 through its Ø3 hole at C%s" % r(hole_C),
                            "least_gap_to_seated_cord_mm": r(dmin, 3),
@@ -517,7 +649,7 @@ between = {
         "load": "towards y 0 on each hook plate (audit STR-09.2 O3)",
         "SliderSpacer": "compression strut between the two plate inner faces (y +-8.1, gap 0), clamped by M3x20 Countersunk-1 "
                         "(head in _M countersink, thread in V3's M3 tapped hole, D1@Hole Thread2 6.0 deep). Its nearest edge to the "
-                        "seat is %.2f mm forward and its lower edge %.2f mm above the channel bottom" % (spC[:, 0].min() - ax0[0], spC[:, 1].min() - ax0[1]),
+                        "seat is %.2f mm forward and its lower edge %.2f mm above the channel bottom" % (spC_full[:, 0].min() - ax0[0], spC_full[:, 1].min() - ax0[1]),
         "body_MidPlateV2": "outer faces y +-7.5 (cited: CAD_CHANGES_2026-11-29 step 1, outer face stays at 7.5), 0.6 mm inside the "
                            "carriage plate inner faces; body plates top z_B 23.0 (HANDOFF section 2) = z_C 17.0 with the carriage "
                            "upright (rear pin z 6.0); not re-read here",
@@ -705,7 +837,9 @@ draw_path(ax, prim, color="#1f5fa8", lw=2.2, label="primary groove pitch curve (
 draw_path(ax, sec, color="#b5651d", lw=2.2, label="cable groove pitch curve (CompCurve1)")
 c6 = R6["centre"]; tt = np.radians(np.linspace(61.9, r6_end, 50))
 ax.plot(c6[0] + 6 * np.cos(tt), c6[1] + 6 * np.sin(tt), "k--", lw=1.4, label="twin R6 from 132.08 to 61.9 deg (no groove in the part)")
-for p, t in [(P_END, "primary groove end"), (prim[-1]["end"], "primary end (axle hub)"), ([3.95403, 19.95649], "cable groove end"),
+_c5 = np.array(R5["centre"]); _a5 = math.radians(r5_round["cord_seated_end_deg"])
+for p, t in [(P_END, "primary groove end"), (prim[-1]["end"], "primary end (axle hub)"), ([3.95403, 19.95649], "cable sweep end (depth 0.33)"),
+             (list(_c5 + 5.0 * np.array([math.cos(_a5), math.sin(_a5)])), "cable seated end %.2f deg" % r5_round["cord_seated_end_deg"]),
              (base_cam["primary_fixed_cam"], "primary fixed pt"), (base_cam["secondary_fixed_cam"], "cable fixed pt"),
              ([-30.5815, 11.8253], "R6 ends %.3f deg" % r6_end), (R28["end"] if R28["a_end_deg"] > 50 else R28["start"], "R28 ends %.2f deg" % r28_end)]:
     ax.plot(*p, "o", ms=4, color="k"); ax.annotate(t, p, fontsize=7, xytext=(4, 4), textcoords="offset points")
@@ -743,7 +877,7 @@ for k, col, ls in [("channel_bottom_C", "#1f5fa8", "-"), ("handoff_C", "#2a9d2a"
                    ("latch_contact_C", "#c0392b", "-")]:
     p = np.array(seats[k]); tt = np.linspace(0, 2 * math.pi, 80)
     a1.plot(p[0] + 1.5 * np.cos(tt), p[1] + 1.5 * np.sin(tt), color=col, lw=1.2, ls=ls, label="Ø3 cord at %s %s" % (k, r(p, 3)))
-a1.plot(spC[:, 0], spC[:, 1], ".", color="#888", ms=3, label="SliderSpacer outline points (between plates)")
+a1.plot(spC_full[:, 0], spC_full[:, 1], ".", color="#888", ms=1, label="SliderSpacer outline points (between plates)")
 a1.set_xlim(-14, 12); a1.set_ylim(8, 30); a1.set_aspect("equal"); a1.grid(alpha=0.3); a1.legend(fontsize=7, loc="lower right")
 a1.set_title("Hook profile, PlateSliderV3 Sketch1 in carriage frame C (x fwd, z up)", fontsize=9)
 # plan section at the channel bottom height: x_C vs y_B
@@ -753,7 +887,7 @@ for s_ in (1, -1):
     for xa, xb in ivals:
         a2.fill([xa, xb, xb, xa], [s_ * 8.1, s_ * 8.1, s_ * 10.0, s_ * 10.0], color="#9aa", alpha=0.8)
 for s in (1, -1):
-    a2.fill([spC[:, 0].min(), spC[:, 0].max(), spC[:, 0].max(), spC[:, 0].min()], [-8.1, -8.1, 8.1, 8.1], color="#ddd", alpha=0.6)
+    a2.fill([spC_full[:, 0].min(), spC_full[:, 0].max(), spC_full[:, 0].max(), spC_full[:, 0].min()], [-8.1, -8.1, 8.1, 8.1], color="#ddd", alpha=0.6)
 xs = ax0[0]
 a2.plot([xs, xs], [-10, 10], color="#1f5fa8", lw=3, solid_capstyle="butt", alpha=0.4)
 for s in (1, -1):
@@ -763,8 +897,8 @@ for s in (1, -1):
     e = c + 1.5 * np.array([math.cos(tt[-1]), math.sin(tt[-1])]); dvec = np.array([math.sin(turn), s * math.cos(turn)])
     a2.plot([e[0], e[0] + 8 * dvec[0]], [e[1], e[1] + 8 * dvec[1]], color="#1f5fa8", lw=1.5)
     a2.plot(*c, "x", color="k"); a2.annotate("sharp edge y %+.1f, cord arc R1.5" % (s * 10), c, fontsize=7, xytext=(5, -12 * s), textcoords="offset points")
-a2.annotate("SliderSpacer y +-8.1 (C x %.2f..%.2f, z %.2f..%.2f)" % (spC[:, 0].min(), spC[:, 0].max(), spC[:, 1].min(), spC[:, 1].max()),
-            (spC[:, 0].min(), 0), fontsize=7)
+a2.annotate("SliderSpacer y +-8.1 (C x %.2f..%.2f, z %.2f..%.2f)" % (spC_full[:, 0].min(), spC_full[:, 0].max(), spC_full[:, 1].min(), spC_full[:, 1].max()),
+            (spC_full[:, 0].min(), 0), fontsize=7)
 a2.set_xlim(-6, 14); a2.set_ylim(-14, 14); a2.set_aspect("equal"); a2.grid(alpha=0.3)
 a2.set_xlabel("x_C (mm)"); a2.set_ylabel("y_B (mm)")
 a2.set_title("Plan section at the channel bottom: plates, Ø3 cord, bend at the outer faces (turn 83 deg drawn, illustrative)", fontsize=9)
