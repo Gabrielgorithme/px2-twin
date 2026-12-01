@@ -1,6 +1,6 @@
 {
  "task": "CORE-04",
- "state": "doing",
+ "state": "needs_audit",
  "audits": 1,
  "attempts": 0,
  "history": [
@@ -38,12 +38,19 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T02:29:10+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
   }
  ],
  "branch": "task/CORE-04",
  "by": "CORE",
- "time": "2026-12-01T01:14:53+01:00",
+ "time": "2026-12-01T02:29:10+01:00",
  "note": "",
- "commit": "fc2f370a1fcaa4041dace7f3c105823e33def514",
+ "commit": "667084661a4921f040ffe96abdaa09b664b0882d",
  "auditor": "AUD-M"
 }
