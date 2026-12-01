@@ -37,3 +37,4 @@ table.ll-table button { font-size: 10.5px; padding: 0 5px; }
 .ll-sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; border: 1px solid rgba(0, 0, 0, 0.35); }
 .ll-badge { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--warn); color: var(--warn); }
 .ll-badge.cad { border-color: var(--good); color: var(--good); }
+.card.ll-zoom #latch-info { display: none; }

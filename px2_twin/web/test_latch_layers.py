@@ -167,6 +167,10 @@ def test_layer_view_in_headless_browser(tmp_path):
     script = Path(ll.__file__).parent / "checks" / "latch_layers_checks.py"
     r = subprocess.run([sys.executable, str(script), "--out", str(tmp_path), "--quick"], cwd=str(ll.REPO),
                        capture_output=True, text=True, timeout=900, env={**os.environ})
-    res = json.loads((tmp_path / "vis07_layer_checks.json").read_text(encoding="utf-8"))
-    assert r.returncode == 0 and res["all_pass"], r.stdout[-3000:] + r.stderr[-2000:]
-    assert len(res["steps"]) == 10
+    out = tmp_path / "vis07_layer_checks.json"
+    # the return code and the script's own output first: an import error or a crash must show as itself
+    assert r.returncode == 0 and out.exists(), f"exit {r.returncode}
+" + r.stdout[-3000:] + r.stderr[-3000:]
+    res = json.loads(out.read_text(encoding="utf-8"))
+    assert res["all_pass"], r.stdout[-3000:]
+    assert len(res["steps"]) == 11

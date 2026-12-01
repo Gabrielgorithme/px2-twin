@@ -18,6 +18,7 @@ const st = {
   showFaces: false,
   showContacts: true,
   showVoids: true,
+  drawnText: {},
   els: {},
 };
 
@@ -80,6 +81,44 @@ function compactLayers(ids) {
     .join(" + ");
 }
 
+function mergeIntervals(iv) {
+  const m = [];
+  for (const [a, b] of [...iv].sort((p, q) => p[0] - q[0])) {
+    if (m.length && a <= m[m.length - 1][1] + 1e-6) m[m.length - 1][1] = Math.max(m[m.length - 1][1], b);
+    else m.push([a, b]);
+  }
+  return m;
+}
+
+// The part of a contact that the visible layers carry: the visible carrier pairs, the union of their own y
+// intervals (from contacts[], per pair) and their least gap. full = every carrier pair is visible.
+function visibleContact(c, visIds) {
+  const v = view();
+  const carried = c.carried_by.filter(([a, b]) => visIds.has(a) && visIds.has(b));
+  const pairs = v.contacts.filter((p) => p.kind === "part contact" && carried.some(([a, b]) => p.a === a && p.b === b));
+  const iv = pairs.length ? mergeIntervals(pairs.flatMap((p) => p.y_intervals)) : [];
+  const width = iv.reduce((s, [a, b]) => s + (b - a), 0);
+  const best = pairs.reduce((m, p) => (m && m.gap_mm <= p.gap_mm ? m : p), null);
+  return {
+    carried, iv, width,
+    gap: best ? best.gap_mm : c.least_gap_mm,
+    point: best ? best.point_a_B : c.point_B,
+    full: carried.length === c.carried_by.length,
+  };
+}
+
+// fillText that records what was written and where (CSS px of the canvas), so the checks can read the labels
+// as drawn and test them for overlap
+function label(ctx, cvName, text, x, y) {
+  ctx.fillText(text, x, y);
+  const m = ctx.measureText(text);
+  const wd = m.width;
+  const al = ctx.textAlign;
+  const x0 = al === "center" ? x - wd / 2 : al === "right" || al === "end" ? x - wd : x;
+  const asc = m.actualBoundingBoxAscent, des = m.actualBoundingBoxDescent;
+  (st.drawnText[cvName] ||= []).push({ text, box: [x0, y - asc, x0 + wd, y + des] });
+}
+
 // ------------------------------------------------------------------ side view (x, z)
 function tracePath(ctx, vp, ring) {
   ctx.moveTo(vp.toX(ring[0][0]), vp.toY(ring[0][1]));
@@ -119,16 +158,23 @@ function renderSide() {
   const { ctx, w, h } = prepCanvas(cv);
   const v = view();
   const vis = v.layers.filter(isVisible);
-  st.drawnSide = vis.map((l) => l.id);
+  st.drawnSide = [];
+  st.drawnText.side = [];
+  st.sideMarks = [];
+  st.sideXf = null;
   if (!vis.length) return;
   let [x0, x1, z0, z1] = bounds(vis, "x");
   const pad = 2;
   x0 -= pad; x1 += pad; z0 -= pad; z1 += pad;
   const vp = makeViewport(w, h, x0, x1, z0, z1, 20);
+  st.sideXf = { toX: vp.toX, toY: vp.toY, scale: vp.scale };
   drawGrid(ctx, vp, w, h, x0, x1, z0, z1, 5, th.line);
-  // +y layers drawn last, so they sit on top (view from +y toward -y, x forward to the right, z up)
-  const order = [...vis].sort((a, b) => a.y_from + a.y_to - (b.y_from + b.y_to) || b.area_mm2 - a.area_mm2);
+  // The canvas has +x (forward) to the right and +z up. Frame B is right-handed with +y on the LeftCam side, so
+  // this is the view from -y (RightCam side) toward +y: screen right = (+y) x (+z) = +x. The -y layers are the
+  // near ones and are drawn last, on top.
+  const order = [...vis].sort((a, b) => b.y_from + b.y_to - (a.y_from + a.y_to) || b.area_mm2 - a.area_mm2);
   for (const l of order) {
+    st.drawnSide.push(l.id);
     ctx.save();
     ctx.beginPath();
     for (const r of l.rings) {
@@ -185,11 +231,13 @@ function renderSide() {
     ctx.save();
     ctx.font = "11px ui-monospace, monospace";
     for (const c of v.contact_summary) {
-      const carried = c.carried_by.filter(([a, b]) => visIds.has(a) && visIds.has(b));
+      const vc = visibleContact(c, visIds);
+      const carried = vc.carried;
       if (!carried.length) continue;
       st.drawnContacts.push(c.groups.join("-"));
-      const [px, pz] = c.point_B;
+      const [px, pz] = vc.point;
       const sx = vp.toX(px), sy = vp.toY(pz);
+      st.sideMarks.push([sx, sy]);
       ctx.strokeStyle = th.ink;
       ctx.fillStyle = c.contact ? th.bad : th.muted;
       ctx.lineWidth = 1.5;
@@ -197,12 +245,13 @@ function renderSide() {
       ctx.arc(sx, sy, 5, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      const ys = c.y_intervals.map(([a, b]) => `${fmt(a)}..${fmt(b)}`).join(", ");
-      const txt = `${c.groups.join("–")}: y ${ys} (${c.y_width_mm.toFixed(2)} mm), gap ${c.least_gap_mm.toFixed(3)}`;
+      const ys = vc.iv.map(([a, b]) => `${fmt(a)}..${fmt(b)}`).join(", ");
+      const wtxt = vc.full ? `${vc.width.toFixed(2)} mm` : `${vc.width.toFixed(2)} of ${c.y_width_mm.toFixed(2)} mm; other carriers hidden`;
+      const txt = `${c.groups.join("–")}: y ${ys} (${wtxt}), gap ${vc.gap.toFixed(3)}`;
       ctx.fillStyle = th.ink;
       ctx.textBaseline = "middle";
       const tx = sx + 9 + ctx.measureText(txt).width > w ? sx - 9 - ctx.measureText(txt).width : sx + 9;
-      ctx.fillText(txt, tx, sy - 10);
+      label(ctx, "side", txt, tx, sy - 10);
       const sideA = compactLayers(carried.map(([a]) => a));
       const sideB = compactLayers(carried.map(([, b]) => b));
       ctx.save();
@@ -216,13 +265,14 @@ function renderSide() {
       ctx.fillRect(tx2 - 2, sy + 6, ctx.measureText(txt2).width + 4, 13);
       ctx.globalAlpha = 1;
       ctx.fillStyle = th.ink;
-      ctx.fillText(txt2, tx2, sy + 4 + 10);
+      label(ctx, "side", txt2, tx2, sy + 4 + 10);
       ctx.restore();
     }
     // pivot bearings: a cross at each pin centre that bears in a visible layer
     for (const b of v.contacts.filter((c) => c.kind === "pivot bearing")) {
       if (!visIds.has(b.a) || !visIds.has(b.b)) continue;
       const sx = vp.toX(b.centre_B[0]), sy = vp.toY(b.centre_B[1]);
+      st.sideMarks.push([sx, sy]);
       ctx.strokeStyle = th.ink;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -242,39 +292,96 @@ function renderSide() {
   ctx.stroke();
   ctx.fillStyle = th.ink;
   ctx.font = "10.5px ui-monospace, monospace";
-  ctx.fillText("5 mm", 18 + 5 * vp.scale, h - 8);
+  label(ctx, "side", "5 mm", 18 + 5 * vp.scale, h - 8);
+  st.drawnText.side.push({ text: "(scale bar)", box: [12, h - 15, 16 + 5 * vp.scale, h - 9] });
   ctx.restore();
 }
 
 // ------------------------------------------------------------------ stack view (y, z)
+function overlaps(b, boxes, pad = 1) {
+  return boxes.some((o) => b[0] < o[2] + pad && o[0] < b[2] + pad && b[1] < o[3] + pad && o[1] < b[3] + pad);
+}
+
+// y ruler layout: one label per layer boundary, never overprinted. Labels are dealt round-robin into rows (in y
+// order) and pushed apart inside each row; a leader joins each label to its tick. Rows are added until every row
+// fits the width.
+function layoutRuler(ctx, ys, X, xmin, xmax) {
+  const tw = ys.map((y) => ctx.measureText(y.toFixed(2)).width);
+  for (let rows = 1; rows <= Math.max(1, ys.length); rows++) {
+    const pos = new Array(ys.length);
+    let fits = true;
+    for (let r = 0; r < rows && fits; r++) {
+      const idx = ys.map((_, i) => i).filter((i) => i % rows === r);
+      const half = idx.map((i) => tw[i] / 2 + 3);
+      const p = idx.map((i) => X(ys[i]));
+      for (let k = 0; k < p.length; k++) p[k] = Math.max(p[k], xmin + half[k], k ? p[k - 1] + half[k - 1] + half[k] : -Infinity);
+      for (let k = p.length - 1; k >= 0; k--) p[k] = Math.min(p[k], xmax - half[k], k < p.length - 1 ? p[k + 1] - half[k + 1] - half[k] : Infinity);
+      for (let k = 0; k < p.length; k++) {
+        if (p[k] - half[k] < xmin - 0.5 || (k && p[k] - half[k] < p[k - 1] + half[k - 1] - 0.5)) fits = false;
+        pos[idx[k]] = [p[k], r];
+      }
+    }
+    if (fits) return { rows, pos };
+  }
+  return { rows: ys.length, pos: ys.map((y, i) => [X(y), i]) };
+}
+
 function renderStack() {
   const cv = st.els.stack;
   const th = getTheme();
   const { ctx, w, h } = prepCanvas(cv);
   const v = view();
   const vis = v.layers.filter(isVisible);
-  st.drawnStack = vis.map((l) => l.id);
+  st.drawnStack = [];
+  st.drawnText.stack = [];
+  st.stackXf = null;
+  st.stackSkipped = [];
+  st.stackRuler = [];
   if (!vis.length) return;
   let [y0, y1, z0, z1] = bounds(vis, "y");
   y0 -= 1; y1 += 1; z0 -= 3; z1 += 3;
+  const ys = [...new Set(vis.flatMap((l) => [l.y_from, l.y_to]).map((y) => Math.round(y * 1000) / 1000))].sort((a, b) => a - b);
+  ctx.font = "10px ui-monospace, monospace";
   // y is stretched: the stack is 10-26 mm wide and 50-70 mm tall, so y gets its own scale
-  const padL = 34, padR = 10, padT = 22, padB = 64;
+  const padL = 34, padR = 10, padT = 22;
   const sy = (w - padL - padR) / (y1 - y0);
-  const sz = (h - padT - padB) / (z1 - z0);
   const X = (y) => padL + (y - y0) * sy;
+  const rl = layoutRuler(ctx, ys, X, 2, w - 2);
+  const rowH = 12, rulerTop = 18;
+  const padB = rulerTop + rl.rows * rowH + 16;
+  const sz = (h - padT - padB) / (z1 - z0);
   const Z = (z) => h - padB - (z - z0) * sz;
+  st.stackXf = { sy, sz, y0, z0, padL, padB, h };
   ctx.save();
   ctx.strokeStyle = th.line;
   ctx.lineWidth = 0.6;
-  ctx.font = "10px ui-monospace, monospace";
   ctx.fillStyle = th.muted;
   for (let z = Math.ceil(z0 / 10) * 10; z <= z1; z += 10) {
     ctx.beginPath(); ctx.moveTo(padL, Z(z)); ctx.lineTo(w - padR, Z(z)); ctx.stroke();
-    ctx.fillText(`z${z}`, 2, Z(z) + 3);
+    label(ctx, "stack", `z${z}`, 2, Z(z) + 3);
   }
   ctx.restore();
+  // contact labels are laid out first (and drawn last, on top), so the thickness labels keep clear of them
+  const visIds = new Set(vis.map((l) => l.id));
+  const contacts = [];
+  const boxes = [];
+  if (st.showContacts) {
+    ctx.font = "10.5px ui-monospace, monospace";
+    for (const c of v.contact_summary) {
+      const vc = visibleContact(c, visIds);
+      if (!vc.carried.length) continue;
+      const zc = Z(vc.point[1]);
+      const lab = vc.full ? `${c.groups.join("–")} ${vc.width.toFixed(2)} mm` : `${c.groups.join("–")} ${vc.width.toFixed(2)} of ${c.y_width_mm.toFixed(2)} mm`;
+      const lw = ctx.measureText(lab).width;
+      const lx = Math.max(2, Math.min(X(vc.iv[0][0]), w - 4 - lw));
+      contacts.push({ c, vc, zc, lab, lx, lw });
+      boxes.push([lx - 2, zc - 17, lx + lw + 2, zc - 4]);
+      for (const [a, b] of vc.iv) boxes.push([X(a), zc - 2, X(b), zc + 2]);   // the bar itself
+    }
+  }
   const order = [...vis].sort((a, b) => (b.extent.z[1] - b.extent.z[0]) * b.thickness - (a.extent.z[1] - a.extent.z[0]) * a.thickness);
   for (const l of order) {
+    st.drawnStack.push(l.id);
     const rx = X(l.y_from), rw = Math.max(1, (l.y_to - l.y_from) * sy);
     const ry = Z(l.extent.z[1]), rh = (l.extent.z[1] - l.extent.z[0]) * sz;
     ctx.save();
@@ -284,54 +391,89 @@ function renderStack() {
     ctx.strokeStyle = l.id === st.sel ? th.ink : colour(l, 1, -8);
     ctx.lineWidth = l.id === st.sel ? 2.4 : 1;
     ctx.strokeRect(rx, ry, rw, rh);
-    if (rw > 26 && l.kind !== "void") {
-      ctx.fillStyle = th.ink;
-      ctx.font = "10px ui-monospace, monospace";
-      ctx.textAlign = "center";
-      ctx.fillText(l.thickness.toFixed(2), rx + rw / 2, Math.min(ry + rh - 3, ry + 11));
-    }
     ctx.restore();
   }
-  // y ruler: every layer boundary, labels staggered on two rows
-  const ys = [...new Set(vis.flatMap((l) => [l.y_from, l.y_to]))].sort((a, b) => a - b);
+  // thickness labels: inside each layer's box, the first free slot from its top; never over another label
+  ctx.save();
+  ctx.font = "10px ui-monospace, monospace";
+  ctx.textAlign = "center";
+  for (const l of [...order].reverse()) {
+    if (l.kind === "void") continue;
+    const t = l.thickness.toFixed(2);
+    const tw = ctx.measureText(t).width;
+    const rx = X(l.y_from), rw = (l.y_to - l.y_from) * sy;
+    const ry = Z(l.extent.z[1]), rh = (l.extent.z[1] - l.extent.z[0]) * sz;
+    // candidate baselines (centre x, baseline y): inside the box from its top down, then centred on it, then just
+    // outside it (above, below, left, right). An outside label carries a tab in the layer's colour.
+    const cx = rx + rw / 2, cy = ry + rh / 2 + 4;
+    const cand = [];
+    if (rw > tw + 4) for (let yy = ry + 11; yy <= ry + rh - 2; yy += 6) cand.push([cx, yy, true]);
+    if (rw > tw + 4) cand.push([cx, cy, true]);
+    cand.push([cx, ry - 3, false], [cx, ry + rh + 10, false], [rx - tw / 2 - 7, cy, false], [rx + rw + tw / 2 + 7, cy, false]);
+    let done = false;
+    for (const [xx, yy, inside] of cand) {
+      const bx = [xx - tw / 2 - (inside ? 0 : 5), yy - 8, xx + tw / 2, yy + 1];
+      if (bx[0] < padL || bx[2] > w - 2 || bx[1] < padT - 6 || bx[3] > h - padB - 1 || overlaps(bx, boxes)) continue;
+      ctx.fillStyle = th.bg;
+      ctx.globalAlpha = 0.85;
+      ctx.fillRect(bx[0] - 1, bx[1], bx[2] - bx[0] + 2, bx[3] - bx[1]);
+      ctx.globalAlpha = 1;
+      if (!inside) {
+        ctx.fillStyle = colour(l, 1, 10);
+        ctx.fillRect(bx[0], bx[1] + 1, 3, bx[3] - bx[1] - 2);
+      }
+      ctx.fillStyle = th.ink;
+      label(ctx, "stack", t, xx, yy);
+      boxes.push(bx);
+      done = true;
+      break;
+    }
+    if (!done) st.stackSkipped.push(l.id);
+  }
+  ctx.restore();
+  // y ruler: every layer boundary, laid out without overprint, leaders to the ticks
   ctx.save();
   ctx.strokeStyle = th.muted;
+  ctx.lineWidth = 0.8;
   ctx.fillStyle = th.ink;
   ctx.font = "10px ui-monospace, monospace";
   ctx.textAlign = "center";
-  const rowEnd = [-1e9, -1e9, -1e9, -1e9];
-  for (const y of ys) {
-    const t = y.toFixed(2), tw = ctx.measureText(t).width, x = X(y);
-    let row = rowEnd.findIndex((e) => e < x - tw / 2 - 3);
-    if (row < 0) row = rowEnd.indexOf(Math.min(...rowEnd));
-    rowEnd[row] = x + tw / 2;
-    ctx.beginPath(); ctx.moveTo(x, h - padB + 2); ctx.lineTo(x, h - padB + 6 + row * 11); ctx.stroke();
-    ctx.fillText(t, x, h - padB + 15 + row * 11);
-  }
+  const base = h - padB;
+  ys.forEach((y, i) => {
+    const [lxp, row] = rl.pos[i];
+    const ty = base + rulerTop + row * rowH;
+    ctx.beginPath();
+    ctx.moveTo(X(y), base + 1); ctx.lineTo(X(y), base + 6);
+    ctx.lineTo(lxp, ty - 9);
+    ctx.stroke();
+    label(ctx, "stack", y.toFixed(2), lxp, ty);
+  });
   ctx.fillStyle = th.muted;
   ctx.textAlign = "right";
-  ctx.fillText("y (mm) →  +y = LeftCam side", w - padR, h - 4);
+  label(ctx, "stack", "y (mm) →  +y = LeftCam side", w - padR, h - 3);
   ctx.restore();
-  // contacts: bracket over the y width that carries each one, at the contact's z
-  if (st.showContacts) {
-    const visIds = new Set(vis.map((l) => l.id));
-    ctx.save();
-    for (const c of v.contact_summary) {
-      if (!c.carried_by.some(([a, b]) => visIds.has(a) && visIds.has(b))) continue;
-      const zc = Z(c.point_B[1]);
-      ctx.strokeStyle = c.contact ? th.bad : th.muted;
-      ctx.lineWidth = 3;
-      for (const [a, b] of c.y_intervals) {
-        ctx.beginPath(); ctx.moveTo(X(a), zc); ctx.lineTo(X(b), zc); ctx.stroke();
-      }
-      ctx.font = "10.5px ui-monospace, monospace";
-      const lab = `${c.groups.join("–")} ${c.y_width_mm.toFixed(2)} mm`;
-      const lx = X(c.y_intervals[0][0]);
-      ctx.fillStyle = th.bg;
-      ctx.fillRect(lx - 2, zc - 17, ctx.measureText(lab).width + 4, 13);
-      ctx.fillStyle = th.ink;
-      ctx.fillText(lab, lx, zc - 6);
+  st.stackRuler = ys;
+  // contacts: bar over the y width that the visible layers carry, at the contact's z
+  ctx.save();
+  for (const { c, vc, zc, lab, lx, lw } of contacts) {
+    ctx.strokeStyle = c.contact ? th.bad : th.muted;
+    ctx.lineWidth = 3;
+    for (const [a, b] of vc.iv) {
+      ctx.beginPath(); ctx.moveTo(X(a), zc); ctx.lineTo(X(b), zc); ctx.stroke();
     }
+    ctx.font = "10.5px ui-monospace, monospace";
+    ctx.fillStyle = th.bg;
+    ctx.fillRect(lx - 2, zc - 17, lw + 4, 13);
+    ctx.fillStyle = th.ink;
+    label(ctx, "stack", lab, lx, zc - 6);
+  }
+  ctx.restore();
+  if (st.stackSkipped.length) {
+    ctx.save();
+    ctx.font = "10px ui-monospace, monospace";
+    ctx.fillStyle = th.muted;
+    ctx.textAlign = "right";
+    label(ctx, "stack", `thickness of ${st.stackSkipped.length} narrow layer(s): see the table`, w - padR, 12);
     ctx.restore();
   }
 }
@@ -404,6 +546,8 @@ function renderAllLayers() {
   window.__latchLayers.state = {
     src: st.src, solo: st.solo, hidden: [...st.hidden], sel: st.sel,
     drawnSide: st.drawnSide, drawnStack: st.drawnStack, drawnContacts: st.drawnContacts,
+    text: st.drawnText, sideMarks: st.sideMarks, stackRuler: st.stackRuler, stackSkipped: st.stackSkipped,
+    sideCaption: st.els.root.querySelector('[data-cap="side"]').textContent,
   };
 }
 
@@ -435,8 +579,8 @@ function build(card) {
       <button type="button" data-ctl="all">show all</button>
       <span data-ctl="status"></span>
     </div>
-    <div class="ll-view"><canvas data-cv="side"></canvas><span class="ll-cap">Side view (x, z), frame B, from +y. Visible layers, +y on top.</span></div>
-    <div class="ll-view"><canvas data-cv="stack"></canvas><span class="ll-cap">Stack along y (y, z extent of each layer; y scale stretched)</span></div>
+    <div class="ll-view"><canvas data-cv="side"></canvas><span class="ll-cap" data-cap="side">Side view, frame B, seen from −y (RightCam side): +x forward to the right, z up. Near (−y) layers drawn on top.</span></div>
+    <div class="ll-view"><canvas data-cv="stack"></canvas><span class="ll-cap">Stack along y, seen from the front (+x): y to the right, z up; each layer is its y band × z extent; y stretched</span></div>
     <div class="ll-tablewrap" data-ctl="table"></div>
     <div class="ll-contacts" data-ctl="contacts-list"></div>`;
   card.appendChild(root);
@@ -483,6 +627,34 @@ const api = {
   show(id) { st.hidden.delete(id); renderAllLayers(); },
   showAll() { st.hidden.clear(); st.solo = null; renderAllLayers(); },
   select(id) { st.sel = id; renderAllLayers(); },
+  // Pixel probes for the render checks: for each model point ([x, z] on "side", [y, z] on "stack") the CSS-px
+  // position, the fraction of a 5 x 5 px patch that is painted (alpha > 8) and its mean RGBA, read back from the
+  // canvas itself, so the checks test what was drawn, not the visibility state.
+  probe(cvName, pts) {
+    const cv = st.els[cvName];
+    const xf = cvName === "side" ? st.sideXf : st.stackXf;
+    if (!xf) return pts.map(() => null);
+    const toS = cvName === "side" ? ([x, z]) => [xf.toX(x), xf.toY(z)]
+      : ([y, z]) => [xf.padL + (y - xf.y0) * xf.sy, xf.h - xf.padB - (z - xf.z0) * xf.sz];
+    const dpr = cv._dpr || window.devicePixelRatio || 1;
+    const img = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height);
+    return pts.map((p) => {
+      const [sx, sy] = toS(p);
+      let n = 0, on = 0;
+      const sum = [0, 0, 0, 0];
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        const px = Math.round(sx * dpr) + dx, py = Math.round(sy * dpr) + dy;
+        if (px < 0 || py < 0 || px >= cv.width || py >= cv.height) continue;
+        const k = (py * cv.width + px) * 4;
+        n++;
+        if (img.data[k + 3] > 8) on++;
+        for (let j = 0; j < 4; j++) sum[j] += img.data[k + j];
+      }
+      return { sx, sy, fill: n ? on / n : 0, rgba: sum.map((t) => (n ? t / n : 0)) };
+    });
+  },
+  scales() { return { side: st.sideXf && st.sideXf.scale, stack: st.stackXf && [st.stackXf.sy, st.stackXf.sz] }; },
+  theme() { return getTheme(); },
   layers() { return view().layers.map((l) => ({ id: l.id, label: l.label, y_from: l.y_from, y_to: l.y_to, z: l.extent.z, kind: l.kind })); },
 };
 

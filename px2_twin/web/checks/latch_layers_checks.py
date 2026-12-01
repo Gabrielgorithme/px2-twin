@@ -7,7 +7,12 @@ source select), saves one screenshot per feature under ``docs/show/checks/vis07_
 
     python px2_twin/web/checks/latch_layers_checks.py [--url http://127.0.0.1:8765] [--out DIR]
 
-Needs websocket-client and Edge or Chrome. The browser profile goes under ``scratch/`` (git-ignored).
+Each step tests what is on the canvases, read back pixel by pixel through ``window.__latchLayers.probe``: points
+inside a layer that must be drawn are painted, points inside a hidden layer and outside every visible one are blank
+(on both the side and the stack canvas). Labels are read as drawn and tested for overprint.
+
+Needs Edge or Chrome and shapely; the DevTools WebSocket is spoken by ``cdp_ws.py`` (standard library). The browser
+profile goes under ``scratch/`` (git-ignored).
 """
 
 from __future__ import annotations
@@ -23,7 +28,13 @@ import time
 import urllib.request
 from pathlib import Path
 
-import websocket  # websocket-client
+import numpy as np
+from shapely.affinity import scale as shp_scale
+from shapely.geometry import Point, Polygon, box
+from shapely.ops import unary_union
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cdp_ws  # noqa: E402  (standard-library WebSocket client)
 
 REPO = Path(__file__).resolve().parents[3]
 OUT_DEFAULT = REPO / "docs" / "show" / "checks"
@@ -34,6 +45,12 @@ BROWSERS = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
 ]
 W, H = 1600, 1000
+# A fresh Edge profile on a PC whose Windows account is signed in to Edge signs in by itself, syncs that account's
+# extensions, and one of them opened a sign-in tab about 15 s into the run on WINDER: our tab became hidden
+# (document.visibilityState "hidden", no frames), clicks timed out and screenshots waited minutes. InPrivate, no
+# sync, no extensions keeps the run isolated from the user's browser data.
+ISOLATE = ["--inprivate", "--disable-sync", "--disable-extensions", "--disable-component-extensions-with-background-pages",
+           "--no-default-browser-check", "--no-first-run"]
 
 
 def free_port() -> int:
@@ -56,7 +73,7 @@ def wait_http(url: str, timeout: float = 90.0) -> None:
 
 class CDP:
     def __init__(self, ws_url: str):
-        self.ws = websocket.create_connection(ws_url, timeout=300, suppress_origin=True)
+        self.ws = cdp_ws.create_connection(ws_url, timeout=300)
         self.i = 0
 
     def call(self, method: str, **params):
@@ -98,8 +115,135 @@ class CDP:
         time.sleep(0.3)
 
     def shot(self, path: Path):
+        vis = self.js("document.visibilityState")
+        if vis != "visible":   # a hidden tab renders no frames: fail now rather than wait minutes for a screenshot
+            raise RuntimeError(f"page is {vis!r}, not visible; another tab or window took over the headless browser")
         time.sleep(0.5)
         path.write_bytes(base64.b64decode(self.call("Page.captureScreenshot", format="png")["data"]))
+
+
+# ------------------------------------------------------------------ pixel checks
+# The side canvas draws each layer's rings in (x, z); the stack canvas draws its y band x z extent. The checks build
+# the same shapes from the JSON, in canvas pixels (the page reports its scales), and ask the page for the painted
+# fraction of a 5 x 5 px patch at points chosen away from grid lines, labels and markers.
+
+ERODE_PX = 4.0          # stay this far inside a region, clear of anti-aliasing and 1-2 px outlines
+BLANK_MAX = 0.08        # a hidden layer's patch: at most 2 of 25 pixels painted
+DRAWN_MIN = 0.9         # a drawn plate/pin/insert/dowel: median patch at least 90 % painted
+DRAWN_MIN_VOID = 0.1    # a drawn void is hatched, not filled
+MAX_PROBES = 40
+
+
+def side_shape(layer):
+    return unary_union([Polygon(r["outer"], r["holes"]) for r in layer["rings"]]).buffer(0)
+
+
+def stack_shape(layer):
+    return box(layer["y_from"], layer["extent"]["z"][0], layer["y_to"], layer["extent"]["z"][1])
+
+
+def lattice(region, sx: float, sz: float, grid_x, grid_z, erode: float = ERODE_PX, step: float = 6.0):
+    """Model points inside ``region`` (in model units), at least ``erode`` px inside it and 4 px off the grid lines.
+    sx, sz: canvas px per model unit along each axis. grid_x / grid_z: grid spacing in model units or None."""
+    if region.is_empty:
+        return []
+    px = shp_scale(region, xfact=sx, yfact=sz, origin=(0, 0)).buffer(-erode)
+    if px.is_empty:
+        return []
+    x0, z0, x1, z1 = px.bounds
+    pts = []
+    for X in np.arange(x0 + step / 2, x1, step):
+        for Z in np.arange(z0 + step / 2, z1, step):
+            mx, mz = X / sx, Z / sz
+            if grid_x and abs(mx / grid_x - round(mx / grid_x)) * grid_x * sx < 4:
+                continue
+            if grid_z and abs(mz / grid_z - round(mz / grid_z)) * grid_z * sz < 4:
+                continue
+            if px.contains(Point(X, Z)):
+                pts.append([float(mx), float(mz)])
+    if len(pts) > MAX_PROBES:
+        idx = np.linspace(0, len(pts) - 1, MAX_PROBES).round().astype(int)
+        pts = [pts[i] for i in idx]
+    return pts
+
+
+def _excluded(pr, st, cv):
+    for t in (st.get("text") or {}).get(cv, []):
+        b = t["box"]
+        if b[0] - 4 <= pr["sx"] <= b[2] + 4 and b[1] - 4 <= pr["sy"] <= b[3] + 4:
+            return True
+    if cv == "side":
+        for mx, my in st.get("sideMarks") or []:
+            if abs(pr["sx"] - mx) < 10 and abs(pr["sy"] - my) < 10:
+                return True
+    return False
+
+
+def probe(c, cv, pts):
+    return c.js(f"window.__latchLayers.probe({json.dumps(cv)}, {json.dumps(pts)})") if pts else []
+
+
+def pixel_check(c, layers, drawn_ids, hidden_ids):
+    """For both canvases: every layer in drawn_ids is painted; every layer in hidden_ids is blank wherever no drawn
+    layer covers it. Returns (ok, summary)."""
+    st = c.js("window.__latchLayers.state")
+    sc = c.js("window.__latchLayers.scales()")
+    by_id = {l["id"]: l for l in layers}
+    out = {"drawn_bad": [], "hidden_painted": [], "n_drawn_probes": 0, "n_blank_probes": 0}
+    for cv, shape, (sx, sz), grid in (("side", side_shape, (sc["side"], sc["side"]), (5, 5)),
+                                      ("stack", stack_shape, tuple(sc["stack"]), (None, 10))):
+        shp = {i: shape(by_id[i]) for i in by_id}
+        # every point of this canvas in one page call: one read-back of the canvas per check
+        jobs = []
+        for i in drawn_ids:
+            # a drawn layer is painted wherever it is: grid lines, labels and markers only add paint, so no exclusions,
+            # and a finer lattice reaches the small sections (pins, inserts)
+            pts = lattice(shp[i], sx, sz, None, None, erode=2.5, step=3.0)
+            need = DRAWN_MIN_VOID if by_id[i]["kind"] == "void" else DRAWN_MIN
+            if not pts:   # thinner than 5 px on this canvas (the 0.65 mm inserts): its inner point, half the patch
+                rp = shp[i].representative_point()
+                pts, need = [[rp.x, rp.y]], min(need, 0.4)
+            jobs.append(("drawn", i, pts, need))
+        cover = unary_union([shp[i] for i in drawn_ids]) if drawn_ids else Polygon()
+        for i in hidden_ids:
+            jobs.append(("hidden", i, lattice(shp[i].difference(cover), sx, sz, *grid), None))
+        flat = [p for j in jobs for p in j[2]]
+        res = probe(c, cv, flat)
+        k = 0
+        for kind, i, pts, need in jobs:
+            prs = [p for p in res[k:k + len(pts)] if p]
+            k += len(pts)
+            if kind == "drawn":
+                out["n_drawn_probes"] += len(prs)
+                med = float(np.median([p["fill"] for p in prs])) if prs else 0.0
+                if not prs or med < need:
+                    out["drawn_bad"].append([cv, i, round(med, 2), len(prs)])
+            else:
+                prs = [p for p in prs if not _excluded(p, st, cv)]
+                out["n_blank_probes"] += len(prs)
+                bad = [p for p in prs if p["fill"] > BLANK_MAX]
+                if bad:
+                    out["hidden_painted"].append([cv, i, len(bad), len(prs), round(max(p["fill"] for p in bad), 2)])
+    ok = not out["drawn_bad"] and not out["hidden_painted"] and out["n_drawn_probes"] > 0 and (not hidden_ids or out["n_blank_probes"] > 0)
+    return ok, out
+
+
+def label_overprint(st, cv):
+    """Pairs of labels on a canvas whose boxes overlap by more than 1 px."""
+    t = (st.get("text") or {}).get(cv, [])
+    bad = []
+    for i in range(len(t)):
+        for j in range(i + 1, len(t)):
+            a, b = t[i]["box"], t[j]["box"]
+            if min(a[2], b[2]) - max(a[0], b[0]) > 1 and min(a[3], b[3]) - max(a[1], b[1]) > 1:
+                bad.append([t[i]["text"], t[j]["text"]])
+    return bad
+
+
+def ruler_complete(st):
+    texts = {t["text"] for t in (st.get("text") or {}).get("stack", [])}
+    want = [f"{y:.2f}" for y in st.get("stackRuler") or []]
+    return [w for w in want if w not in texts], len(want)
 
 
 def main(argv=None) -> int:
@@ -134,7 +278,7 @@ def main(argv=None) -> int:
     try:
         wait_http(f"{base}/web/data/latch_layers.json")
         browser = subprocess.Popen([exe, "--headless=new", f"--remote-debugging-port={dport}", f"--user-data-dir={prof}",
-                                    "--hide-scrollbars", f"--window-size={W},{H}", "--no-first-run", "about:blank"],
+                                    "--hide-scrollbars", *ISOLATE, f"--window-size={W},{H}", "about:blank"],
                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         wait_http(f"http://127.0.0.1:{dport}/json/version")
         page = next(t for t in json.loads(urllib.request.urlopen(f"http://127.0.0.1:{dport}/json").read()) if t["type"] == "page")
@@ -148,24 +292,37 @@ def main(argv=None) -> int:
             nonlocal ok_all
             ok_all = ok_all and bool(passed)
             res["steps"].append({"step": name, "pass": bool(passed), "t_s": round(time.time() - t0, 1), **kw})
-            print(("PASS " if passed else "FAIL ") + name + " " + json.dumps(kw)[:400])
+            print(("PASS " if passed else "FAIL ") + name + " " + json.dumps(kw)[:600])
 
         S = "window.__latchLayers.state"
+
+        def ids(view):
+            return [l["id"] for l in view["layers"]]
 
         # 01 open the app, click the Layers toggle of the latch card (real click), CAD source, every layer
         c.call("Page.navigate", url=f"{base}/")
         c.wait("window.__latchLayers && window.__latchLayers.ready")
         c.click_el('.ll-toggle button[data-m="layers"]')
-        c.wait(f"{S} && {S}.drawnSide")
+        c.wait(f"{S} && {S}.drawnSide && {S}.drawnSide.length")
         st = c.js(S)
         zoom = c.js("document.getElementById('cv-latch-xz').closest('.card').classList.contains('ll-zoom')")
         c.shot(a.out / "vis07_01_cad_all_layers.png")
         n = len(cad["layers"])
-        step("01 Layers toggle opens the layer view, CAD source, every layer drawn", zoom and st["src"] == "cad" and len(st["drawnSide"]) == n == len(st["drawnStack"])
-             and sorted(st["drawnContacts"]) == ["nut-sear", "sear-trigger"], layers=n, drawn=len(st["drawnSide"]), contacts=st["drawnContacts"],
-             png="vis07_01_cad_all_layers.png")
+        px_ok, px = pixel_check(c, cad["layers"], ids(cad), [])
+        # side view seen from -y: the near (-y) layers are drawn last. Draw order as recorded by the draw loop.
+        yc = {l["id"]: l["y_from"] + l["y_to"] for l in cad["layers"]}
+        order_ok = all(yc[p] >= yc[q] - 1e-9 for p, q in zip(st["drawnSide"], st["drawnSide"][1:]))
+        cap_ok = "seen from −y" in st["sideCaption"] and "+x forward to the right" in st["sideCaption"]
+        over_cad = label_overprint(st, "stack") + label_overprint(st, "side")
+        miss_cad, nr_cad = ruler_complete(st)
+        step("01 Layers toggle opens the layer view, CAD source, every layer painted on both canvases; side view from -y with -y on top; "
+             "labels not overprinted (stack and side), every y boundary labelled",
+             zoom and st["src"] == "cad" and len(st["drawnSide"]) == n == len(st["drawnStack"]) and px_ok and order_ok and cap_ok
+             and not over_cad and not miss_cad and sorted(st["drawnContacts"]) == ["nut-sear", "sear-trigger"],
+             layers=n, pixels=px, side_order_near_last=order_ok, caption=st["sideCaption"], stack_overprint=over_cad,
+             ruler_missing=miss_cad, ruler_n=nr_cad, contacts=st["drawnContacts"], png="vis07_01_cad_all_layers.png")
 
-        # 02/03 SUP check case: isolate the upper lobe band and the y 0 band of TriggerLeft, then TriggerRight
+        # 02-05 SUP check case: isolate the upper lobe band and the y 0 band of TriggerLeft, then TriggerRight
         for k, (lid, zmin) in enumerate([("TriggerLeft-1#band1", -17.67), ("TriggerLeft-1#band0", -42.94),
                                          ("TriggerRight-1#band1", -17.67), ("TriggerRight-1#band0", -42.94)]):
             c.click_el(f'tr[data-id="{lid}"] button[data-act="solo"]')
@@ -173,16 +330,20 @@ def main(argv=None) -> int:
             lay = next(l for l in cad["layers"] if l["id"] == lid)
             png = f"vis07_{2 + k:02d}_solo_{lid.replace('#', '_')}.png"
             c.shot(a.out / png)
-            step(f"{2 + k:02d} solo {lid}", st["solo"] == lid and st["drawnSide"] == [lid] and st["drawnStack"] == [lid] and abs(lay["extent"]["z"][0] - zmin) < 0.01,
-                 y=[lay["y_from"], lay["y_to"]], z_min=lay["extent"]["z"][0], expected_z_min=zmin, png=png)
-        c.click_el(f'tr[data-id="TriggerRight-1#band0"] button[data-act="solo"]')   # back to all
+            px_ok, px = pixel_check(c, cad["layers"], [lid], [i for i in ids(cad) if i != lid])
+            step(f"{2 + k:02d} solo {lid}: only it is painted, on both canvases",
+                 st["solo"] == lid and px_ok and abs(lay["extent"]["z"][0] - zmin) < 0.01,
+                 y=[lay["y_from"], lay["y_to"]], z_min=lay["extent"]["z"][0], expected_z_min=zmin, pixels=px, png=png)
+        c.click_el('tr[data-id="TriggerRight-1#band0"] button[data-act="solo"]')   # back to all
 
-        # 06 hide the sear with its checkbox: the sear is not drawn and neither are its two contacts
+        # 06 hide the sear with its checkbox: the sear is not painted and neither are its two contacts
         c.click_el('tr[data-id="Sear-1#band0"] input[data-act="vis"]')
         st = c.js(S)
         c.shot(a.out / "vis07_06_cad_sear_hidden.png")
-        step("06 hide Sear-1 (checkbox): not drawn, its contacts gone", "Sear-1#band0" not in st["drawnSide"] and st["drawnContacts"] == [] and len(st["drawnSide"]) == n - 1,
-             hidden=st["hidden"], contacts=st["drawnContacts"], png="vis07_06_cad_sear_hidden.png")
+        rest = [i for i in ids(cad) if i != "Sear-1#band0"]
+        px_ok, px = pixel_check(c, cad["layers"], rest, ["Sear-1#band0"])
+        step("06 hide Sear-1 (checkbox): not painted, its contacts gone", px_ok and st["drawnContacts"] == [] and "Sear-1#band0" not in st["drawnSide"],
+             hidden=st["hidden"], contacts=st["drawnContacts"], pixels=px, png="vis07_06_cad_sear_hidden.png")
         c.click_el('tr[data-id="Sear-1#band0"] input[data-act="vis"]')
 
         # 07 every y face (dashed) on the trigger halves only: hide everything else
@@ -194,39 +355,81 @@ def main(argv=None) -> int:
         st = c.js(S)
         c.shot(a.out / "vis07_07_trigger_halves_faces.png")
         trig_ids = sorted(l["id"] for l in cad["layers"] if l["part"].startswith("Trigger"))
-        step("07 trigger halves only, every y face dashed, y0 band selected", sorted(st["drawnSide"]) == trig_ids and st["sel"] == "TriggerLeft-1#band0",
-             drawn=st["drawnSide"], faces_of_trigger=sum(1 for f in cad["faces"] if f["part"].startswith("Trigger")), png="vis07_07_trigger_halves_faces.png")
+        px_ok, px = pixel_check(c, cad["layers"], trig_ids, [i for i in ids(cad) if i not in trig_ids])
+        step("07 trigger halves only, every y face dashed, y0 band selected", sorted(st["drawnSide"]) == trig_ids and st["sel"] == "TriggerLeft-1#band0" and px_ok,
+             drawn=st["drawnSide"], faces_of_trigger=sum(1 for f in cad["faces"] if f["part"].startswith("Trigger")), pixels=px,
+             png="vis07_07_trigger_halves_faces.png")
         c.click_el('[data-ctl="faces"]')
+        c.click_el('tr[data-id="TriggerLeft-1#band0"]')   # deselect
 
-        # 08 v3 spec source through the select: sear centre plate, two cheeks, dowels, inserts
+        # 08 contact with some carriers hidden: sear + TriggerLeft y 0 band only. The marker must state the y width
+        #    the visible pair carries (from contacts[], per pair), and the stack bar must cover only that width.
+        c.click_el('[data-ctl="all"]')
+        keep = {"Sear-1#band0", "TriggerLeft-1#band0"}
+        for l in cad["layers"]:
+            if l["id"] not in keep:
+                c.js(f"window.__latchLayers.hide({json.dumps(l['id'])})")
+        st = c.js(S)
+        c.shot(a.out / "vis07_08_cad_partial_carriers.png")
+        pair = next(p for p in cad["contacts"] if p["a"] == "Sear-1#band0" and p["b"] == "TriggerLeft-1#band0")
+        summ = next(x for x in cad["contact_summary"] if x["groups"] == ["sear", "trigger"])
+        side_txt = [t["text"] for t in st["text"].get("side", [])]
+        stack_txt = [t["text"] for t in st["text"].get("stack", [])]
+        want_side = f"y +0.00..+3.75 ({pair['y_width_mm']:.2f} of {summ['y_width_mm']:.2f} mm"
+        want_stack = f"sear–trigger {pair['y_width_mm']:.2f} of {summ['y_width_mm']:.2f} mm"
+        bad = c.js("(()=>{const k=document.createElement('canvas');k.width=k.height=1;const g=k.getContext('2d');"
+                   "g.fillStyle=window.__latchLayers.theme().bad;g.fillRect(0,0,1,1);return Array.from(g.getImageData(0,0,1,1).data);})()")
+        zc = summ["point_B"][1]
+        pr_in, pr_out = probe(c, "stack", [[1.9, pair["point_a_B"][1]], [-2.6, pair["point_a_B"][1]]])
+
+        def reddish(p):
+            return p["rgba"][3] > 200 and sum(abs(p["rgba"][j] - bad[j]) for j in range(3)) < 90
+
+        step("08 contact with carriers hidden: label and bar give the visible pair's y width only",
+             any(want_side in t for t in side_txt) and want_stack in stack_txt and reddish(pr_in) and not reddish(pr_out),
+             visible_pair=[pair["a"], pair["b"], pair["y_intervals"], pair["y_width_mm"]], full_width=summ["y_width_mm"],
+             side_labels=side_txt, stack_contact_label=[t for t in stack_txt if "sear" in t], bar_at_y_plus_1_9=pr_in["rgba"],
+             bar_at_y_minus_2_6=pr_out["rgba"], bad_colour=bad, z_contact=zc, png="vis07_08_cad_partial_carriers.png")
+        c.click_el('[data-ctl="all"]')
+
+        # 09 v3 spec source through the select: sear centre plate, two cheeks, dowels, inserts; every layer painted,
+        #    no label printed over another, every y boundary on the ruler
         c.js("(()=>{const s=document.querySelector('[data-ctl=\"src\"]');s.value='spec';s.dispatchEvent(new Event('change'));})()")
         st = c.js(S)
-        c.shot(a.out / "vis07_08_spec_all_layers.png")
+        c.shot(a.out / "vis07_09_spec_all_layers.png")
         sm = {"-".join(x["groups"]): x for x in spec["contact_summary"]}
-        step("08 v3 spec: every layer, nut-sear on the catch insert x nose dowel, sear-trigger on the tail dowel x blade insert",
+        px_ok, px = pixel_check(c, spec["layers"], ids(spec), [])
+        over = label_overprint(st, "stack") + label_overprint(st, "side")
+        miss, nr = ruler_complete(st)
+        step("09 v3 spec: every layer painted, nut-sear on the catch insert x nose dowel, sear-trigger on the tail dowel x blade insert; "
+             "labels not overprinted (stack and side), every y boundary labelled",
              st["src"] == "spec" and len(st["drawnSide"]) == len(spec["layers"]) and sorted(st["drawnContacts"]) == ["nut-sear", "sear-trigger"]
-             and sm["nut-sear"]["carried_by"] == [["nut#insert", "sear#nose"]] and sm["sear-trigger"]["carried_by"] == [["sear#tail", "trig#insert"]],
-             layers=len(spec["layers"]), contacts={k: [v["carried_by"], v["y_width_mm"]] for k, v in sm.items()}, png="vis07_08_spec_all_layers.png")
+             and sm["nut-sear"]["carried_by"] == [["nut#insert", "sear#nose"]] and sm["sear-trigger"]["carried_by"] == [["sear#tail", "trig#insert"]]
+             and px_ok and not over and not miss,
+             layers=len(spec["layers"]), contacts={k: [v["carried_by"], v["y_width_mm"]] for k, v in sm.items()}, pixels=px,
+             stack_overprint=over, ruler_missing=miss, ruler_n=nr, thickness_in_table_only=st["stackSkipped"], png="vis07_09_spec_all_layers.png")
 
-        # 09 spec sear stack alone (+ nut): hide the trigger and the pivot pins
+        # 10 spec sear stack alone (+ nut): hide the trigger and the pivot pins with their checkboxes
         for l in spec["layers"]:
             if l["group"] == "trigger" or l["kind"] == "pin":
                 c.click_el(f'tr[data-id="{l["id"]}"] input[data-act="vis"]')
         st = c.js(S)
-        c.shot(a.out / "vis07_09_spec_sear_and_nut.png")
+        c.shot(a.out / "vis07_10_spec_sear_and_nut.png")
         want = sorted(l["id"] for l in spec["layers"] if l["group"] in ("nut", "sear"))
-        step("09 spec: trigger and pins hidden; nut, sear centre plate, cheeks and dowels remain", sorted(st["drawnSide"]) == want, drawn=st["drawnSide"],
-             png="vis07_09_spec_sear_and_nut.png")
+        px_ok, px = pixel_check(c, spec["layers"], want, [i for i in ids(spec) if i not in want])
+        step("10 spec: trigger and pins hidden; nut, sear centre plate, cheeks and dowels remain", sorted(st["drawnSide"]) == want and px_ok,
+             drawn=st["drawnSide"], pixels=px, png="vis07_10_spec_sear_and_nut.png")
 
-        # 10 back to Motion: the card leaves the zoom, the latch simulation canvas is shown again
+        # 11 back to Motion: the card leaves the zoom, the latch simulation canvas is shown again
         c.click_el('.ll-toggle button[data-m="motion"]')
         zoom = c.js("document.getElementById('cv-latch-xz').closest('.card').classList.contains('ll-zoom')")
         vis_cv = c.js("getComputedStyle(document.getElementById('cv-latch-xz')).display")
+        info = c.js("getComputedStyle(document.getElementById('latch-info')).display")
         if not a.quick:
             c.wait("!/Running|Loading/.test(document.getElementById('status-badge').textContent)", timeout=600)
-        c.shot(a.out / "vis07_10_motion_mode_2d_app.png")
-        step("10 Motion toggle restores the 2D latch panel and the other panels", (not zoom) and vis_cv == "block",
-             status=c.js("document.getElementById('status-badge').textContent"), png="vis07_10_motion_mode_2d_app.png")
+        c.shot(a.out / "vis07_11_motion_mode_2d_app.png")
+        step("11 Motion toggle restores the 2D latch panel and the other panels", (not zoom) and vis_cv == "block" and info != "none",
+             status=c.js("document.getElementById('status-badge').textContent"), png="vis07_11_motion_mode_2d_app.png")
     except Exception as e:  # noqa: BLE001
         ok_all = False
         res["error"] = repr(e)
@@ -236,6 +439,12 @@ def main(argv=None) -> int:
             browser.kill()
         if server:
             server.kill()
+        if browser:
+            try:
+                browser.wait(timeout=20)
+            except subprocess.TimeoutExpired:
+                pass
+        shutil.rmtree(prof, ignore_errors=True)   # throw-away browser profile, never kept
     res["all_pass"] = ok_all
     (a.out / "vis07_layer_checks.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     return 0 if ok_all else 1
