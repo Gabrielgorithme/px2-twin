@@ -50,3 +50,4 @@
 {"t": "2026-12-01T12:42:14+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-11 done: Primary string as the CAD has it today: the draw curve on the CAD's string path"}
 {"t": "2026-12-01T12:57:45+01:00", "pc": "MSI", "kind": "milestone", "text": "BAL-02 done: Energy-balance launch model"}
 {"t": "2026-12-01T13:07:16+01:00", "pc": "MSI", "kind": "blocker", "text": "parked CAD-12: CAD-12 is complete on origin/task/CAD-12 (snapshot data/cad_snapshots/2026-12-01_asbuilt_3.json, builder 150/150 self-ch"}
+{"t": "2026-12-01T13:14:41+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-20 done: Gabriel's limits of 2026-12-01: strain 0.77 %, hand force 120 N at the ArmSpacer, crank 140 deg"}

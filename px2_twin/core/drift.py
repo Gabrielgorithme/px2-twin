@@ -1154,7 +1154,9 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
                                    "derived:grip_radius_within_lever_reach (lever's farthest point) and derived:grip_radius_on_armspacer "
                                    "(ArmSpacer-1 nearest..farthest point from the pivot, 203.21..227.46)", cad_ref="grip_armspacer_R"),
     "lever.usable_angle_deg": NotCad("rule", "lever angle limit used by carriage_statics (handle clearance); a limit, not a CAD dimension", cad_ref="alpha_full_draw"),
-    "lever.max_cad_angle_deg": NotCad("rule", "Gabriel's 135 deg maximum (CAD_CHANGES sec. 6); a limit, not a CAD dimension", cad_ref="alpha_rear_stop"),
+    "lever.max_cad_angle_deg": NotCad("rule", "Gabriel's lever maximum: 135 deg (CAD_CHANGES sec. 6, handles as modelled), replaced by 140 deg on "
+                                      "2026-12-01 (ops/requests/done/gabriel-answers-2026-12-01.md; preset asbuilt_2026_12_01_gabriel_limits, "
+                                      "CORE-20); a limit, not a CAD dimension", cad_ref="alpha_rear_stop"),
     # ---- stow ----
     "stow.Rc_mm": Cad(["front_curve_R"], _v("front_curve_R"), tol=SIZE_TOL),
     "stow.arc_deg": Cad(["front_curve_arc"], _v("front_curve_arc"), tol=ANG_TOL, unit="deg",
