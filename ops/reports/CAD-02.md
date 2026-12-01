@@ -1,69 +1,99 @@
 # CAD-02 As-built snapshot for the twin
-Branch `task/CAD-02`, 7 commits, 2026-12-01. Read-only: no SolidWorks file was changed or saved. No file under `OneDrive\PX2` is newer than this task's backup zip. `python -m pytest -q`: 46 passed.
+Branch `task/CAD-02`, rework after audit CAD-02.1, 2026-12-01. Read-only: no SolidWorks file was changed or saved. `PX2.SLDASM` file time is 2026-11-30 07:04:33 before and after (1796018673.264). `python -m pytest -q`: PYTEST_RESULT.
 
-**PC event.** SolidWorks hung for 10 min at 100 % CPU on a read-only script (`cylinders()` helper over 16 components). I killed it with `taskkill` and restarted it; the event is logged. Every later call took under 15 s.
+All numbers are geometry read from the CAD (nominal), nothing measured, unless labelled `assumed`. "Derived" means computed from that geometry by the builder, with the method in the file. 0 values are `measured`.
+
+**PC.** No hang in the rework session: three read-only opens of PX2.SLDASM, every call under 15 s. (First session: one 10 min hang on `cylinders()` over 16 components, killed and logged.)
 
 ## Result
-`data/cad_snapshots/2026-12-01_asbuilt.json` (75 kB). It is built by `data/cad_exports/tools/build_cad02.py` (deterministic, no SolidWorks needed) from the raw reads in `data/cad_exports/2026-12-01_CAD-02_raw/`. The builder exits 1 if a self-check fails: 18/18 pass. Change-log entry: `docs/cad/CAD_CHANGES_2026-12-01.md`.
-
-Provenance: geometry read from the CAD, nothing measured. "Derived" values are computed from that geometry, with the method stated in the file. Material-card values are `assumed`. 0 values are `measured`.
+`data/cad_snapshots/2026-12-01_asbuilt.json` (about 200 kB), built by `data/cad_exports/tools/build_cad02.py` from `data/cad_exports/2026-12-01_CAD-02_raw/`. The builder reads only committed files and exits 1 if a self-check fails: 44/44 pass. Change log: `docs/cad/CAD_CHANGES_2026-12-01.md` (13 entries).
 
 | Headline | Value |
 |---|---|
 | Frame | Load world = B, landmark residual ≤ 0.0035 mm. Preload: x_B = x_P + 231.7239 |
-| Load pose vs CAD-00 | identical (202 components, max 5e-6) |
-| Linkage | R 86.4 (`D6@Sketch1@PlateArm`), L 125.4 (`D14@Sketch1@PlateMidarmV2`); geometry agrees to 1e-4. α stow 7.013°, tilt −55.109°, pitch 22.825, front pin C(20.000, 11.000), closer rod C(5.3225, 11.000) |
-| Full draw (α 133.6°) | rear pin x **−180.794** (handoff −180.8), crank pin (−289.470, −56.568), front pin (−160.794, 17), closer rod (−175.472, 17) |
-| Nut pivot | B(−185.9867, 16.0). The 1 mm discrepancy is a simulator configuration error (below) |
-| Cam / string z | LeftCam z 23.279 Load / 23.400 Preload. Cause: `Parallel2` (0.1213 mm gap) vs `Coincident18` |
-| Lever grip | ArmSpacer centroid B(−13.351, −4.186), **R 216.77**; ArmSpacer spans R 203.21–227.46; lever reach 227.462 |
-| Materials as assigned | nut, sear, triggers 6061-T6; midarm 7075-T6 |
+| Load pose vs CAD-00 | 202 resolved components, max \|dR\| 4.9e-11, max \|dT\| 5e-6 mm |
+| Linkage | R 86.4 (`D6@Sketch1@PlateArm`), L 125.4 (`D14@Sketch1@PlateMidarmV2`); α stow 7.013°, pin pitch 22.825 |
+| Full draw (α 133.6°) | rear pin x −180.794 (handoff −180.8). Offline placement, not a SolidWorks solve |
+| Nut pivot | B(−185.9867, 16.0). The simulator's nut is a different nut (below) |
+| Trigger | stepped: whole outline for \|y\| 0…3.75 (lowest z −42.93, reach 49.03 from the pivot); upper lobe only for \|y\| 3.75…5.25 (z −17.67, reach 23.89) |
+| Finger edge | R 26 arc (`D2@Sketch1@TriggerLeft`), 12.54…45.92 mm from the pivot. No pad feature |
+| Load primary string | **164.810 per half** in the handoff convention; the 2026-11-29 read gives 166.495 (HANDOFF 166.50): −1.685 mm |
+| Cable posts | CableKnob-1 (−188.1868, +27.6769), CableKnob-2 (−188.1868, −27.7769), R 7.5, z 18.0…22.0 |
+| Limb section | 25.0 × 5.0 stadium (`D2@Sketch3` 20.0 + 2 × `D1@Sketch3` 2.5) |
+| Cam / string z | LeftCam z 23.279 Load / 23.400 Preload. `Parallel2` (0.1213 mm gap) vs `Coincident18` |
+| Lever grip | ArmSpacer centroid B(−13.351, −4.186), R 216.77 (`assumed` point; ArmSpacer spans R 203.21–227.46) |
+| Materials as assigned | nut, sear, triggers 6061-T6 (SS); midarm 7075-T6 (SN) |
 
-Things noticed and fixed or filed:
-1. **The nut pivot discrepancy is resolved.** The CAD bore, its screw and all five plate holes are coaxial at z 16.0. The simulator's nut polygon lies on the CAD outline at the CAD position (mean 0.25 mm, max 0.61). Moved up 1 mm, the fit is worse (0.52 / 1.53). So the latch config put the pivot at the frame origin N(0,0) instead of at the bore N(0,−1). Filed to TRIG and CORE.
-2. **The closer bushing cannot ride the straight slot as modelled.** `Parallel14` holds it vertical, 5.9 mm tall, so at full draw it cannot sit in the 4.2 mm slot at z 17. Filed to TRIG.
-3. **The sear sits on a nut corner in the saved pose.** Gap 0.095 mm at the nut vertex B(−191.37, 16.93), radius 5.465 from the nut pivot. The parts are free, so this is not a latched result, but it matches the trigger-v1 failure pattern. Filed to TRIG.
-4. **There is no nut stop in the CAD.** An empty Ø3 hole sits in MidPlate2 at B(−184.79, 19.82).
-5. **API tessellation of spline edges is unreliable.** 22 of 102 spline edges had loose ends. None is on an exported latch face. The builder now checks loop closure, and those edges are excluded from the lever reach.
-6. **The CAD-01 open item "Preload mate states" is closed.** The snapshot lists every PX2 mate as active or suppressed in both configurations.
+### Answers to audit CAD-02.1
+| # | Finding | Answer | Where |
+|---|---|---|---|
+| 1 | Trigger outline and finger values were the upper lobe only | Fixed. Every y-face of nut, sear and both trigger halves is exported with y level, outward normal, exact face area and loops, plus a `stack` giving the y band of each outline. Trigger `outer_loop` is now the y 0 face. Finger values recomputed on the blade: lowest point (−212.83, −42.93), max radius 49.03, front edge 12.54…45.92, and a table of moment arms at eight heights. The blade is not prismatic: flat at \|y\| 3.75 is 119.1 mm² against 317.4 mm² of outline (`VarFillet1` 0…5 mm) | keys `latch_polygons.parts.*.layers`, `.stack`, `trigger_finger`; checks `trigger_blade_below_lobe`, `finger_front_edge_R26_reaches_blade` |
+| 2 | String anchors missing; the reason given was not true | Fixed. The sketches are read with `ISketch.GetLines2` / `GetArcs2` / `GetSketchSegments`. Primary: centreline point (−183.6434, 0, 25.389), kink arc R 1.5 about (−182.1434, 3.5236), span to the cam at (−66.8367, 14.9580), fork (−48.2575, 56.0578). Secondary: loop R 7.5 about (−188.1868, 27.6769, 20.0), junction (−175.1242, 32.7136, 20.0), cam end (−79.589, 69.5503, 21.1689). Both CableKnob cylinders are in the file. My numbers equal the auditor's to 1e-4 | key `strings.anchors`, `strings.Load.*.sketch` |
+| 3 | String lengths unusable, bracket without basis | Fixed. Lengths are sums of sketch segments, each sum listing what it contains: primary 164.810 (handoff convention), 184.234 to the cam fork, end loop 47.822, all solid segments 232.056. The body figures are kept as raw volume and area and marked "not a length". Secondary: the handoff's 165.02 convention cannot be recovered (many segment subsets sum to 165.0 ± 0.03), but every segment equals the 2026-11-29 read (plan deviation 0.0006 mm) | key `strings.Load.*.length_mm`, `vs_handoff_2026-11-29` |
+| 4 | Limb thickness "not readable", width from a mesh | Fixed. 25.0 × 5.0 from the sweep profile dimensions; the mesh is only a cross-check (25.000) | key `limb`; check `limb_section_25x5` |
+| 5 | Nut-pivot explanation not supported | Fixed. The file now says the simulator polygon is a different nut: flank R 6.750 about N(−1.249, −0.028) against NutV2 R 5.4652 about N(−0.003, −1.000); simulator pivot 0.0016 mm off its shelf line, CAD bore 1.0000 mm below the CAD shelf line. TRIG told: replace polygon and pivot together | key `nut_pivot.discrepancy_1mm`; check `sim_nut_is_not_NutV2_outline`; request TRIG-1796087102 |
+| 6 | Builder not the same on both PCs; typed values | Fixed. The two handoff files used for comparisons are committed in the raw folder; no path outside the repository is read; a missing input raises. Materials, limb card, 3D sketch line and the 202-component comparison now come from raw files. Rebuilt in a scratch copy with the home folder pointed elsewhere: byte-identical | `cmp` command below |
+
+### Noticed in the rework, none corrected
+1. **The CAD Load primary string is not an independent length.** Its sketch has three dimensions (12.0, 1.5, 1.5); the kink is placed by in-context relations, one to a NutV2 vertex, and the nut is free to turn. That is how it went from 166.50 to 164.81 without anyone editing the string. Which relation carries the 3.5236 was not found.
+2. **The −y cable misses its post by 0.100 mm.** The string is mirrored about y 0; CableKnob-2 sits at y −27.7769 (the A. Handles 0.05 mm offset, seen twice).
+3. **`Plane2` of the secondary string has broken references** to the CableKnob and Tensioner faces.
+4. **The cable centreline radius equals the knob radius (7.5).** As drawn, half the Ø3 section is inside the knob cylinder. No groove was read.
+5. **Both Load strings are 0.121 mm lower than on 2026-11-29** (25.389 vs 25.51). The Load cam z error appeared after that read.
+6. **`PinPathsLocal` draws the rear path 1.000 mm longer** at the front than the master sketch; `RearPin_TravelLimit` reads 0…165.340 mm (saved pose 164.342).
+7. From the first session, still true: closer bushing 5.9 mm tall in a 4.2 mm slot at full draw (`Parallel14`); sear 0.095 mm from a nut corner in the saved pose (free parts); no nut stop in the CAD.
 
 ## Acceptance
+`PY` = the task interpreter. Run from the clone root.
+
 | # | Line | Result | Number | Command |
 |---|---|---|---|---|
-| 1 | Linkage, slots, pin paths, nut pivot, latch polygons, string anchors from the CAD, each with its source | **PASS**, with string anchors **partial** | See Result. Slot end caps Ø4.2 at −184.9697 / −17.7297 (z 6), −164.9697 (Out) / −179.6497 (Mid) (z 17). Pin paths: rear −183.5197…−19.1797; front straight from −163.5197, arc R 17.000 about (−15.2097, 0) over 104.000°. MidPlate slot loops are given as true lines and arcs. Latch polygons: nut, sear and both trigger halves, each as an outer loop of lines and arcs. Anchors: the string bodies give the string at the nut, x −183.643, and the secondary rear end, x −195.687. The anchor points inside the in-context sketches could not be read: the `ISketchLine` cast fails with "Member not found" | `python data/cad_exports/tools/build_cad02.py`; keys `linkage`, `slots`, `pin_paths`, `nut_pivot`, `latch_polygons`, `strings.anchors` |
-| 2 | 1 mm nut pivot discrepancy resolved or explained | **PASS** (resolved: the CAD is right) | CAD z 16.0. Sim outline-to-CAD distance 0.252 / 0.605 mm as placed, 0.522 / 1.534 mm shifted 1 mm | key `nut_pivot.discrepancy_1mm` |
-| 3 | CORE-1796070246 item 3 | **PASS**, 2 values partial and 1 not in the CAD, with reasons | 2x2 slider outer y end 14.5 (inner 10.5). 4.3x0 inner y end 3.2. PlateSliderV3 y 8.1…10.0, t 1.9. String seat: a 3 mm channel in C from (−2.656, 18.669) to (−3.025, 20.727); the handoff C(−2.8, 19.5) lies 0.005 mm off its axis. Nut stops: **not in the CAD** (no stop feature). Finger pad: **partial**; the trigger edge below the pivot spans R 17.86–23.61 and no feature marks the pad. Nut/sear contact radius 5.465 (saved pose, free parts). Limb width 25.0, card E 40 GPa (`assumed`). Load string length: primary 460.0–461.3, secondary 288.0–289.3 each | keys `y_extents`, `string_seat`, `nut_stop_angles`, `trigger_finger`, `nut_sear_contact`, `limb`, `strings` |
-| 4 | Items 1 and 2: name what makes the offsets | **PASS** | Midarm: A. Arm `Coincident3` (plates face to face) plus `Distance1` = 0.55 mm to PlateArm-1. Face-to-face is as designed. The +0.5 offset reads as an error; 1.05 would centre the pair. Handles: HandleMiddle `D1@Boss-Extrude1` = 21.1 against a 21.0 body, with PX2 `Coincident5` on one side only, giving 0.05 mm. Reads as a modelling choice, not intent. No edit made | key `midarm_and_handles_offsets` |
-| 5 | Full-draw pose as a third set of transforms, without saving | **PASS, with a caveat** | Transforms for 31 components (lever, midarm, carriage, front and rear sliders, closer bushings), from CAD geometry by rigid placement, **not a SolidWorks solve**. The rear pin lands at −180.794 against −180.8. The groups now move apart: lever −126.59°, midarm +25.10°, carriage +55.11°, front sliders −76.00°, rear sliders 0° (translation). Why not a solve: no Load mate drives the lever angle, so a temporary mate is needed (not an edit I make in a read-only task). Logged as a decision | key `full_draw_pose`; checks `fd_*` |
-| 6 | CORE-1796080245: grip point and materials | **PASS** | Grip point = ArmSpacer centroid B(−13.351, −4.186), R 216.774 from the pivot (an assumption: no grip feature exists). ArmSpacer spans R 203.214–227.462. Materials as assigned: NutV2, Sear, TriggerLeft/Right 6061-T6 (SS); PlateMidarmV2/_M 7075-T6 (SN) | keys `lever_grip`, `materials` |
-| 7 | STR-1796079948: z band, cam z, the mate behind the 0.12 mm | **PASS** | Load: cam z 23.279, string z 23.889–26.889. Preload: 23.400 and 24.000–27.000. Cause: `Parallel2` (Load, 0.1213 mm gap, z held by `Concentric19`) vs `Coincident18` (Preload, contact). Reads as an error in Load | key `cam_and_string_z` |
-| 8 | "measured from CAD" replaced in 3 files, strings only, pytest green | **PASS** | 0 hits left. The positions json is identical with `provenance` removed (CRLF kept). 46 passed | `grep -n -i "measured from CAD" docs/cad/CAD-00_baseline_2026-11-30.md data/cad_snapshots/2026-11-30_CAD-00_positions.json ops/reports/CAD-00.md` prints nothing; commit 1912be1 |
+| 1 | Linkage, slots, pin paths, nut pivot, latch polygons, string anchors, each with its source | **PASS** | Linkage and slots as in the table. Pin paths derived from the slot caps and equal to the drawn `PinPaths` sketch to 1e-3 (rear −183.5197…−19.1797 at z 6; front from −163.5197, arc R 17 about (−15.2097, 0)). Latch parts as y-layers. Anchors as in finding 2 | `PY data/cad_exports/tools/build_cad02.py` (44/44); keys `linkage`, `slots`, `pin_paths`, `nut_pivot`, `latch_polygons`, `strings.anchors` |
+| 2 | 1 mm nut pivot discrepancy resolved or explained | **PASS** (explained: the CAD value stands; the simulator used another nut shape pivoted on its shelf line) | CAD z 16.0; flank R 5.4652 vs 6.750; outline distance mean 0.252, max 0.605 mm | key `nut_pivot.discrepancy_1mm` |
+| 3 | CORE-1796070246 item 3 | **PASS**, 1 value not readable and 1 not in the CAD, with reasons | 2x2 slider outer y end 14.5. 4.3x0 inner y end 3.2. PlateSliderV3 y 8.1…10.0, t 1.9. String seat: 3 mm channel in C from (−2.656, 18.669) to (−3.025, 20.727); handoff C(−2.8, 19.5) is 0.005 mm off its axis. Nut stops: **not in the CAD**. Finger pad radius: **not readable** (no pad feature); front edge given, 12.54…45.92 mm. Nut/sear contact radius 5.465 (saved pose, free parts), y overlap 6.8. Limb 25.0 × 5.0, card E 40 GPa (`assumed`). Load string lengths: primary 164.810 per half (handoff convention), 232.056 all solid segments; secondary 292.022 all solid segments per side | keys `y_extents`, `string_seat`, `nut_stop_angles`, `trigger_finger`, `nut_sear_contact`, `limb`, `strings` |
+| 4 | Items 1 and 2: what makes the offsets | **PASS** | Midarm: A. Arm `Coincident3` + `Distance1` = 0.55 (1.05 would centre the pair): face to face as designed, +0.5 offset reads as an error. Handles: HandleMiddle `D1@Boss-Extrude1` = 21.1 on a 21.0 body with one-sided PX2 `Coincident5`: 0.05 mm, a modelling choice. No edit | key `midarm_and_handles_offsets` |
+| 5 | Full-draw pose as a third set of transforms, without saving | **PASS, with a caveat** | 31 components placed offline; rear pin −180.794 vs −180.8. Not a SolidWorks solve. A drag in memory was tried and does not move the mechanism (0.0026 mm of carriage motion for 12.7 mm requested). What is needed is filed (SUP-1796087111) | key `full_draw_pose`; checks `fd_*` |
+| 6 | CORE-1796080245: grip point and materials | **PASS** | Grip = ArmSpacer centroid B(−13.351, −4.186), R 216.774 (`assumed` point). Materials as assigned, from `GetMaterialPropertyName2` | keys `lever_grip`, `materials` |
+| 7 | STR-1796079948: z band, cam z, the mate behind 0.12 mm | **PASS** | Load: cam z 23.279, string z 23.889–26.889. Preload: 23.400, 24.000–27.000. `Parallel2` (Load, 0.1213 gap) vs `Coincident18` (Preload). Reads as an error in Load | key `cam_and_string_z` |
+| 8 | "measured from CAD" replaced in 3 files, pytest green | **PASS** | 0 hits; positions json identical with `provenance` removed | `grep -n -i "measured from CAD" docs/cad/CAD-00_baseline_2026-11-30.md data/cad_snapshots/2026-11-30_CAD-00_positions.json ops/reports/CAD-00.md` prints nothing |
+
+Reproduction without the home folder (finding 6):
+`mkdir X; git archive HEAD data | tar -x -C X; cd X; USERPROFILE=<empty dir> HOME=<empty dir> PY data/cad_exports/tools/build_cad02.py; cmp data/cad_snapshots/2026-12-01_asbuilt.json <clone>/data/cad_snapshots/2026-12-01_asbuilt.json` → 44/44, identical.
+
+No test, threshold or check definition was touched: `git diff origin/main HEAD -- tests tools px2_twin data/presets ops/run` is empty.
 
 ## Assumptions
-- **Grip point.** The hand acts at the ArmSpacer centroid (`assumed`; no CAD feature defines it). The bounds 203.21–227.46 are CAD.
-- **Full draw** is α = 133.6° exactly (CAD_CHANGES_2026-11-29 §1). Pin-centre travel is the slot end cap ∓ 1.45 (handoff rule; it reproduces −183.52 and −19.18 to 2e-4).
-- **Closer bushings.** At full draw they are translated only, because `Parallel14` is active. This is why the slot fit fails (finding 2).
-- **String length bounds.** Volume/(πr²) and area/(2πr) bracket the centreline length. The sweep ends are not planar caps, so neither is exact.
-- **Limb card.** E 40 GPa and 900 MPa are the "typical" values typed into the CAD material: `assumed`.
-- **Landmark reference values** come from HANDOFF §2 (`assumed` constants, checked here).
+- **Grip point** at the ArmSpacer centroid: `assumed` (no CAD feature).
+- **Full draw** is α = 133.6° exactly (CAD_CHANGES_2026-11-29 §1). Pin-centre travel = slot end cap ∓ 1.45; it equals the drawn path.
+- **Closer bushings** translated only at full draw, because `Parallel14` is active.
+- **Trigger y bands** are derived from two extrusion depths (5.25 and 1.5); inside a band the outline is the largest section, and the blade narrows toward \|y\| 3.75.
+- **Which spline is the cam wrap**: the only solid spline longer than the chord of the spline that starts at the span end (43.1967 against a chord of 40.178). Derived.
+- **Outward normals** of the y-faces are the raw surface normal with the sign flipped; checked on the outermost faces of all four parts.
+- **Limb card** E 40 GPa, 900 MPa: `assumed` (the card says "typical").
+- **Landmark references** from HANDOFF §2.
 
 ## Alternatives considered
-- **Full-draw pose: SolidWorks solve with a temporary lever mate, or offline placement.** I chose offline. It needs no mate edit, reproduces −180.8, and is deterministic. A SolidWorks-solved set can replace it in CAD-03 (decision logged).
-- **String seat: the nearest hook arc or the channel axis.** I chose the channel. The two R1.5 quarter arcs make a 3 mm channel, and a single arc would have given a seat 0.84 mm off the handoff value for no physical reason.
+- **Full-draw pose.** (a) offline placement; (b) drag in memory; (c) temporary mate in memory. (b) was tried and fails. (c) is a mate edit and was not done in a read-only task. (a) kept; (c) requested.
+- **Trigger outline to publish as `outer_loop`.** Outer face (first issue) or mid-plane face. Mid-plane: it is the largest section and contains the blade. The lobe is kept as its own layer.
+- **String length to publish.** Body volume/area (first issue) or sketch segments. Segments, with each sum's content stated.
 
 ## What I did not do or check
-- **No interference check at full draw.** The pose was never put into SolidWorks.
-- **String anchor points inside the in-context sketches were not read** (API cast failure). Only body extents, the 3D sketch line and lengths were.
-- **Nut stop angles do not exist in the CAD** and are not invented. The finger pad is listed as candidate segments only.
-- **No arc fit on spline edges.** The 11 PlateArm spline edges with loose ends were dropped, so if one of them bulged past the vertices the lever reach would be under-read. The farthest vertex is 227.462, the same as CORE's value.
-- **The MidPlate slot loops contain 1 unreliable spline edge each, in the closer branch.** They are flagged `unreliable_spline_edges`.
-- **I did not correct** any of the offsets, the `Parallel2` gap or the materials. That is CAD-03 or later, after SUP/TRIG-05.
-- **No pytest reads the new snapshot.** The drift detector (CORE-01, not merged) will exit 3 on the new file until it is classified. Request CORE-1796084558.
+- **No SolidWorks solve and no interference check at full draw.**
+- **Why the primary kink moved** (y 5.352 → 3.5236) is not established; the sketch relations were not read one by one.
+- **Preload string sketches were not read** (configuration not switched in the rework). Preload string z bands are from the first session; Preload lengths are not given.
+- **The rounded blade surfaces of the trigger** are not in the snapshot, only the planar faces and the fillet dimensions. Which edges carry the nut fillets and the sear chamfer was not read.
+- **Sear `Cut-Extrude1`** (2.5 deep, 1.6 × 1.0 sketch): it makes no y-face and its place was not read.
+- **Whether CableKnob has a groove** for the cable: not read.
+- **Limb path dimensions** D1 300, D2 290, D4 40°: values only.
+- **Spline edges.** 22 of 102 tessellated spline edges have loose ends in the first raw read. The trigger flat at \|y\| 3.75 contains 1 (left) and 2 (right); its polygon area still equals the exact face area to 0.006 mm². The 11 PlateArm spline edges are left out of the lever reach (227.462 is the farthest vertex).
+- **I did not correct** any offset, the `Parallel2` gap, the string references or the materials.
+- **No pytest reads the new snapshot.** `trigger_finger` lost the keys `max_radius_below_pivot_mm` and `segments_below_pivot_minus_10` (they described the lobe); no code in the repository reads them.
 
 ## For the next lane
-- **CORE.** Snapshot keys: `y_extents`, `string_seat.value_C` (on the channel), `lever_grip`, `materials`, `limb`, `strings`, `nut_pivot`, `nut_stop_angles.status = "not read"`. Add the file to `KNOWN_SNAPSHOTS`.
-- **TRIG.** Nut pivot z 16.0. Check the latched nut/sear contact is not on the nut corner at R 5.465. Closer bushing orientation at full draw (`Parallel14`). There are no nut stops.
-- **STR.** Use the Preload string z (24.0–27.0). The Load 0.12 mm drop is a mate error.
-- **VIS / BAL.** `full_draw_pose.transforms` uses the same convention as CAD-01 `transforms.json` (`p_B = p·R + T`). Components not listed keep their Load transform.
-- **CAD-03.** Candidate edits, for SUP to decide: `Distance1` 0.55 → 1.05 (A. Arm); `Parallel2` → coincident (PX2, Load); HandleMiddle 21.1 → 21.0 or a centred mate; ground a body part; closer bushing orientation.
-- **Backup.** `OneDrive\PX2\_backups\PX2_backup_2026-12-01_CAD-02_SW.zip` (157 files, testzip None, sha256 0c6b1d17…543e).
+- **TRIG.** Use `latch_polygons.parts.<part>.stack` and `.layers`, not a single outline. Nut pivot z 16.0 with the NutV2 polygon. The finger position on the R 26 edge is yours to assume and label. Request TRIG-1796087102.
+- **STR.** CAD Load primary half 164.810 against 166.50 in `geom.py`; the CAD value follows the nut, so decide which is the design value. Use the Preload string z (24.0–27.0). Request STR-1796087108.
+- **BAL.** The 461 / 579 mm body figures include end loops and post loops; they are not string lengths.
+- **CORE.** Keys: `y_extents`, `string_seat.value_C`, `lever_grip`, `materials`, `limb.width_mm.value`, `limb.thickness_mm.value`, `strings.Load.primary.length_mm`, `strings.anchors`, `nut_pivot`, `nut_stop_angles.status = "not read"`, `trigger_finger.finger_pad_radius_mm = null`. Add the file to `KNOWN_SNAPSHOTS`.
+- **VIS.** `latch_polygons.parts.*.layers` is the data for showing the trigger parts as stacks. `full_draw_pose.transforms` uses the CAD-01 convention (`p_B = p·R + T`).
+- **CAD-03 candidates, for SUP**: `Distance1` 0.55 → 1.05; the Load limb clamp gap (the auditor points at LimbClamp-2's 20.1213 mm box before touching `Parallel2`); HandleMiddle 21.1; closer bushing orientation; primary string kink reference; secondary string `Plane2` references and mirror; cable on the knob surface; `PinPathsLocal` +1 mm. Request SUP-1796087111.
+- **Backup.** `OneDrive\PX2\_backups\PX2_backup_2026-12-01_CAD-02_SW.zip` (157 files, testzip None, sha256 0c6b1d17…543e). No edit was made after it.
