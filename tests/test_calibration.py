@@ -80,24 +80,45 @@ def test_measured_E_reruns_draw_force_and_everything_downstream(chain):
 
 
 def test_measured_E_flips_provenance_on_affected_checks(chain):
+    """Acceptance 1 as read by SUP 2026-12-01 07:15: the flip is in the INPUT provenance of the checks
+    that read E (summary['calibration']['check_inputs']); the values rerun; no computed result is
+    labelled 'measured'. The validation_level of draw_force's own checks is STR's (STR-06) and is not
+    pinned here, so this holds in either merge order."""
     eng, _, design, base, runs = chain
     cal, res = runs["measured_E_GPa"]
-    lv0 = {c.id: c.validation_level for c in base.checks}
-    lv1 = {c.id: c.validation_level for c in res.checks}
-    # the checks draw_force labels with E's provenance
-    for cid in ("draw_brace_tension", "draw_brace_cable_tension"):
-        assert (lv0[cid], lv1[cid]) == ("assumed", "measured")
-    # no other label moves: a simulation stays 'simulated', an assumed hand formula stays 'assumed'
-    assert {k for k in lv0 if lv0[k] != lv1[k]} == {"draw_brace_tension", "draw_brace_cable_tension"}
-    assert lv1["latch_nut_sear_stress"] == "assumed"
-    # input provenance: every check downstream of draw_force flips E assumed -> measured
     before = calib.check_inputs(base, eng.sims, None)
     after = res.summary["calibration"]["check_inputs"]
-    assert set(after) == {c.id for c in res.checks}
-    for cid in after:
-        assert before[cid][E_KEY] == "assumed" and after[cid][E_KEY] == "measured"
+    assert set(after) == set(before) == {c.id for c in res.checks}
+    # exactly the checks that read E: every sim row (E reaches all 5 sims) and the core rows computed
+    # from a sim; the lever rear-stop row is linkage geometry only and reads no calibration item
+    reads_e = {cid for cid in after if E_KEY in after[cid]}
+    assert reads_e == {c.id for c in res.checks} - {"lever_rear_stop_angle"}
+    assert {"hand_force_target", "limb_strain_target", "draw_brace_tension"} <= reads_e
+    assert after["lever_rear_stop_angle"] == before["lever_rear_stop_angle"] == {}
+    for cid in reads_e:
+        assert (before[cid][E_KEY], after[cid][E_KEY]) == ("assumed", "measured"), cid
         assert after[cid].get(SLOT_KEY, "assumed") == "assumed"
         assert after[cid].get(LATCH_KEY, "assumed") == "assumed"
+    # the values rerun: peak hook 517.0 -> 487.5 N at E 35 -> 33 (frozen preset, simulated)
+    assert round(base.summary["peak_hook_N"], 1) == 517.0
+    assert round(res.summary["peak_hook_N"], 1) == 487.5
+    v0 = {c.id: c.value for c in base.checks}
+    assert {c.id for c in res.checks if c.value != v0[c.id]} <= reads_e
+    # a measured input never makes a computed result 'measured' (NORTH_STAR section 8)
+    assert not [c.id for c in res.checks if c.validation_level == "measured"]
+
+
+def test_core_rows_take_the_inputs_of_the_sims_they_read(chain):
+    eng, _, design, base, runs = chain
+    _, res = runs["measured_slot_mu"]
+    ci = res.summary["calibration"]["check_inputs"]
+    assert ci["hand_force_target"] == ci["carriage_hand_force"]
+    assert ci["hand_force_target"][SLOT_KEY] == "measured"
+    assert ci["limb_strain_target"] == ci["draw_strain"] and SLOT_KEY not in ci["limb_strain_target"]
+    bad = CheckResult(id="row_of_nowhere", sim="core_nowhere", name="x", value=0.0, status="PASS",
+                      validation_level="simulated")
+    with pytest.raises(ValueError, match="row_of_nowhere"):
+        calib.check_sources(bad, eng.sims)
 
 
 # ---------------------------------------------------------------- friction
@@ -121,13 +142,13 @@ def test_measured_friction_reruns_exactly_its_sims_and_flips_their_inputs(chain,
     before = calib.check_inputs(base, eng.sims, None)
     after = res.summary["calibration"]["check_inputs"]
     for c in res.checks:
-        if c.sim in reached:
+        if calib.check_sources(c, eng.sims) & reached:
             assert (before[c.id][key], after[c.id][key]) == ("assumed", "measured"), c.id
             assert after[c.id][E_KEY] == "assumed"
         else:
             assert key not in after[c.id] and after[c.id] == before[c.id], c.id
     changed = {c.id for c, c0 in zip(res.checks, base.checks) if c.value != c0.value}
-    assert changed and all(c.sim in reached for c in res.checks if c.id in changed)
+    assert changed and all(calib.check_sources(c, eng.sims) & reached for c in res.checks if c.id in changed)
 
 
 def test_reach_map_matches_the_dag():

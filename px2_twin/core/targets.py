@@ -45,6 +45,15 @@ from px2_twin.core.schema import CheckResult, DesignSpec, DesignTarget
 
 SIM_NAME = "core_targets"
 
+# Engine sims whose outputs each row's value is computed from (CORE-03: a calibrated run gives each row
+# the input provenance of these sims). lever_rear_stop_angle is linkage geometry of the design only
+# (carriage_statics' output is quoted in its note, not used in its value), so it reads no sim.
+READS: dict[str, tuple[str, ...]] = {
+    "hand_force_target": ("carriage_statics",),
+    "lever_rear_stop_angle": (),
+    "limb_strain_target": ("draw_force",),
+}
+
 
 def lever_angle_deg(design: DesignSpec, x_rear_pin_B: float) -> float:
     """Lever (crank) opening angle, deg, from +X at the pivot, rear pin at x (z = carriage.zR).

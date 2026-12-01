@@ -129,26 +129,55 @@ vm = virtual_mass(res.sims["draw_force"], mm, res.design.limbs_strings.secondary
 
 The same thing from the command line, with the before/after comparison
 (`python -m px2_twin.cli calibrate --file docs/core/calibration_examples/example_E_cam.json`;
-example values, frozen preset, CAD export 2026-11-30_v1, all outputs `simulated`):
+example values, frozen preset, all outputs `simulated`; rerun 2026-12-01 on the branch merged with
+`origin/main` `3d65bee`, which holds STR-06 and CORE-02; rows whose value, status, label and inputs
+all stay the same are omitted, `--all` prints them):
 
 ```
-  limbs_strings.E_GPa = 33.0 [measured] (was 35.0 assumed)
+PX2 calibration | preset=frozen_2026_11_29 | cad=2026-11-29_baseline
+  limbs_strings.E_GPa = 33.0 [measured] (was 35.0 assumed)  source: EXAMPLE: hang test #33, 2 strips, 3-point bend, date
       reaches: draw_force, carriage_statics, stow_kinematics, slider_beam, latch_contact
-  plates_sliders.mu = 0.12 [measured] (was 0.2 assumed)
+  plates_sliders.mu = 0.12 [measured] (was 0.2 assumed)  source: EXAMPLE: incline test, slider on 7075 slot, dry, 5 runs
       reaches: carriage_statics, slider_beam
-  shot_energy.cam_mass = 22.0 [measured] (was 19.167941 assumed)
-      reaches: px2_twin/sims/shot_energy/ outside the engine DAG: applied in this run, ...
-Rerun: draw_force, carriage_statics, stow_kinematics, slider_beam, latch_contact
+  shot_energy.cam_mass = 22.0 [measured] (was 19.167941 assumed)  source: EXAMPLE: LeftCam weighed, 0.01 g scale
+      reaches: px2_twin/sims/shot_energy/ outside the engine DAG: applied in this run, results in summary['calibration']['outside_engine']['shot_energy']
+Rerun: draw_force, carriage_statics, stow_kinematics, slider_beam, latch_contact | reused from cache: -
 Checks: value | status | label | input provenance, before -> after
-  draw_force       draw_brace_tension       18.7 -> 17.6 | PASS -> PASS | assumed -> measured | {E:assumed} -> {E:measured}
-  carriage_statics carriage_hand_force      100.9 -> 88.0 | PASS -> PASS | simulated -> simulated | {E:assumed,slot_mu:assumed} -> {E:measured,slot_mu:measured}
-  slider_beam      beam_dowel_bending       152.9 -> 132.2 | ...
-  latch_contact    latch_trigger_pull       17.6 -> 16.7 | ... | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
-Launch models (px2_twin/sims/shot_energy, outside the engine):
-  bow virtual mass at full draw 160.57 -> 161.73 g
-  cam_mass       19.167941 [assumed] -> 22.0 [measured] g
-  tip_rest_mass  43.892867 [assumed] -> 41.060808 [assumed] g
-  cam_I_axle     7710.05 [assumed] -> 8849.21 [assumed] g*mm^2
+  draw_force       draw_strain                  1.0 -> 1.0 | PASS -> PASS | simulated -> simulated | {E:assumed} -> {E:measured}
+  draw_force       draw_brace_tension           18.7 -> 17.6 | PASS -> PASS | simulated -> simulated | {E:assumed} -> {E:measured}
+  draw_force       draw_brace_cable_tension     25.0 -> 23.6 | PASS -> PASS | simulated -> simulated | {E:assumed} -> {E:measured}
+  draw_force       draw_work_energy             0.0 -> 0.0 | PASS -> PASS | simulated -> simulated | {E:assumed} -> {E:measured}
+  carriage_statics carriage_flank_pressure      17.08 -> 15.44 | PASS -> PASS | simulated -> simulated | {E:assumed,slot_mu:assumed} -> {E:measured,slot_mu:measured}
+  carriage_statics carriage_pin_bending         94.9 -> 85.8 | PASS -> PASS | simulated -> simulated | {E:assumed,slot_mu:assumed} -> {E:measured,slot_mu:measured}
+  carriage_statics carriage_hand_force          100.9 -> 88.0 | PASS -> PASS | simulated -> simulated | {E:assumed,slot_mu:assumed} -> {E:measured,slot_mu:measured}
+  carriage_statics carriage_no_jam              True -> True | PASS -> PASS | simulated -> simulated | {E:assumed,slot_mu:assumed} -> {E:measured,slot_mu:measured}
+  carriage_statics lever_full_draw_angle        140.5 -> 140.5 | WARN -> WARN | simulated -> simulated | {E:assumed,slot_mu:assumed} -> {E:measured,slot_mu:measured}
+  stow_kinematics  stow_top_height              22.8 -> 22.8 | PASS -> PASS | simulated -> simulated | {E:assumed} -> {E:measured}
+  stow_kinematics  stow_return_clearance        3.62 -> 3.62 | PASS -> PASS | simulated -> simulated | {E:assumed} -> {E:measured}
+  stow_kinematics  stow_crank_margin            1.08 -> 1.08 | PASS -> PASS | simulated -> simulated | {E:assumed} -> {E:measured}
+  stow_kinematics  stow_lever_floor             3.97 -> 3.97 | PASS -> PASS | simulated -> simulated | {E:assumed} -> {E:measured}
+  slider_beam      beam_flank_peak              27.44 -> 24.48 | PASS -> PASS | simulated -> simulated | {E:assumed,slot_mu:assumed} -> {E:measured,slot_mu:measured}
+  slider_beam      beam_dowel_bending           152.9 -> 132.2 | PASS -> PASS | simulated -> simulated | {E:assumed,slot_mu:assumed} -> {E:measured,slot_mu:measured}
+  slider_beam      beam_midarm_clash            0.0 -> 0.0 | PASS -> PASS | simulated -> simulated | {E:assumed,slot_mu:assumed} -> {E:measured,slot_mu:measured}
+  latch_contact    latch_capture                True -> True | PASS -> PASS | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  latch_contact    latch_release                True -> True | PASS -> PASS | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  latch_contact    latch_interference           0.0 -> 0.0 | PASS -> PASS | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  latch_contact    latch_push_angle             18.3 -> 18.3 | PASS -> PASS | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  latch_contact    latch_nut_sear_stress        1661.0 -> 1612.9 | WARN -> WARN | assumed -> assumed | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  latch_contact    latch_trigger_pull           17.6 -> 16.7 | PASS -> PASS | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  latch_contact    latch_self_hold              0.032 -> 0.032 | WARN -> WARN | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  latch_contact    latch_nut_pivot_discrepancy  17.0 -> 17.0 | WARN -> WARN | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  latch_contact    latch_corner_contact         0.0 -> 0.0 | FAIL -> FAIL | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  latch_contact    latch_hold_angle             1.83 -> 1.83 | FAIL -> FAIL | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  latch_contact    latch_convergence            converged -> converged | PASS -> PASS | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  latch_contact    latch_physical_validation    pending -> pending | WARN -> WARN | simulated -> simulated | {E:assumed,latch_mu:assumed} -> {E:measured,latch_mu:assumed}
+  core_targets     hand_force_target            100.93 -> 88.0492 | WARN -> PASS | simulated -> simulated | {E:assumed,slot_mu:assumed} -> {E:measured,slot_mu:measured}
+  core_targets     limb_strain_target           1.0004 -> 1.0004 | WARN -> WARN | simulated -> simulated | {E:assumed} -> {E:measured}
+Launch models (px2_twin/sims/shot_energy, outside the engine; simulated on the masses below):
+  bow virtual mass at full draw 160.57 -> 161.73 g; bolt 9.979 -> 9.979 g
+  cam_mass                       19.167941 [assumed] -> 22.0 [measured] g
+  tip_rest_mass                  43.892867 [assumed] -> 41.060808 [assumed] g
+  cam_I_axle                     7710.0493881976045 [assumed] -> 8849.207462624563 [assumed] g*mm^2
 ```
 
 The cam's inertia stays `assumed`: it is mass x k^2 and k is still the estimate. `tip_rest_mass` drops
@@ -158,15 +187,21 @@ Entering `shot_energy.cam_I_axle` directly (a pendulum test) makes it `measured`
 
 ## Provenance of checks: two labels
 
-- `CheckResult.validation_level` is each simulation's own label. Core does not rewrite it. A
-  simulation that ties it to a design provenance field changes it by itself: draw_force labels
-  `draw_brace_tension` and `draw_brace_cable_tension` with `E_provenance`, so a measured E turns those
-  two from `assumed` to `measured`. No other check's label moves with E or friction today.
+- `CheckResult.validation_level` is each simulation's own label for its computed result. Core does
+  not rewrite it, and a measured input never makes it `measured` (NORTH_STAR section 8; SUP decision
+  2026-12-01 06:55 and 07:15). Since STR-06 (draw_force 1.1.1) the two brace-tension checks that used to
+  follow `E_provenance` read `simulated` whatever E's label. A calibrated run has no check labelled
+  `measured`; `test_measured_E_flips_provenance_on_affected_checks` asserts it.
 - `summary["calibration"]["check_inputs"]`, added to a calibrated run, gives every check the
   provenance in force of each design item upstream of it: `assumed` from the preset (or the design's
-  provenance field), the item's own label when calibrated. This is what flips from `assumed` to
-  `measured` on exactly the affected checks. `calibration.check_inputs(result, engine.sims, None)` gives
-  the same map for an uncalibrated run.
+  provenance field), the item's own label when calibrated. **This is the flip of acceptance 1**: it goes
+  from `assumed` to `measured` on exactly the checks that read the item.
+  `calibration.check_inputs(result, engine.sims, None)` gives the same map for an uncalibrated run.
+- The core rows added after the sims (CORE-02, `core/targets.py`: `hand_force_target`,
+  `limb_strain_target`, `lever_rear_stop_angle`) take the inputs of the sims they are computed from, as
+  declared in `targets.READS` (`hand_force_target` = carriage_statics, `limb_strain_target` = draw_force,
+  `lever_rear_stop_angle` = none: linkage geometry only). A check with no engine sim and no declaration
+  raises (`calibration.check_sources`) rather than getting an empty input map.
 
 Limits of the second label. "Upstream" is per simulation, not per check: `draw_strain` lists E though
 its note says it is geometry-only, and the stow checks list E though their values do not move with it.

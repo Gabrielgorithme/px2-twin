@@ -347,8 +347,22 @@ def check_inputs(result: Any, sims: dict[str, Any], cal: CalibrationData | None,
     prov = input_provenance(design if design is not None else result.design, cal)
     out: dict[str, dict[str, Provenance]] = {}
     for c in result.checks:
-        out[c.id] = {k: prov[k]["provenance"] for k in DESIGN_ITEMS if c.sim in reach[k]}
+        src = check_sources(c, sims)
+        out[c.id] = {k: prov[k]["provenance"] for k in DESIGN_ITEMS if reach[k] & src}
     return out
+
+
+def check_sources(check: Any, sims: dict[str, Any]) -> set[str]:
+    """Engine sims a check's value is computed from: its own sim, or for a core row added after the
+    sims (``core.targets``) the sims that row declares in ``targets.READS``. A row of unknown origin
+    raises: its input provenance would otherwise be silently empty."""
+    if check.sim in sims:
+        return {check.sim}
+    from px2_twin.core import targets
+    if check.sim == targets.SIM_NAME and check.id in targets.READS:
+        return set(targets.READS[check.id])
+    raise ValueError(f"check {check.id!r} of {check.sim!r}: no engine sim and no declared inputs "
+                     "(core.targets.READS); its input provenance cannot be stated")
 
 
 def weakest(labels: list[Provenance] | tuple[Provenance, ...]) -> Provenance | None:

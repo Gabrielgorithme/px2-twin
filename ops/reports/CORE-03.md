@@ -1,6 +1,23 @@
 # CORE-03 Calibration chain: one measurement updates everything
 Branch `task/CORE-03`, 2026-12-01, Winder. First submission: 3 commits on `7ae94b4`. Rework after audit 1:
-`origin/main` `8a74076` merged in, then 2 commits (code, report).
+`origin/main` `8a74076` merged in, then 2 commits (code, report). Rework after audit 2: `origin/main` `3d65bee`
+merged in (it holds STR-06 and CORE-02; one import conflict in `core/engine.py`), then code, test, docs, report.
+
+## Answer to audit CORE-03.2
+Both findings held and are fixed.
+
+| # | Finding | Fix | Shows it |
+|---|---|---|---|
+| 1 | The E test pinned draw_force's `validation_level` to assumed -> measured and failed in the STR-06 merge order | `test_measured_E_flips_provenance_on_affected_checks` now asserts only what CORE owns: `check_inputs` E assumed -> measured on exactly the checks that read E (every check except `lever_rear_stop_angle`, 30 of 31), no slot or latch label moved, peak hook 517.0 -> 487.5 N, every check whose value moves is among them, and **no check reads `measured`** after the calibrated run. No `validation_level` of another lane is pinned. Report acceptance 1 and `docs/core/calibration.md` section "Provenance of checks" rewritten to match | `pytest tests/test_calibration.py -k measured_E` on the branch, which now contains STR-06 (see 2) |
+| 2 | No merge order, no suite result on the merge | STR-06 was merged into `main` (`211ff31`) before this rework, so merging `origin/main` `3d65bee` puts this branch on top of STR-06: that is the merge order tested (STR-06 first, CORE-03 second). The other order no longer exists on `main`. Full suite on that merge: see acceptance 6 | `git log --oneline 211ff31 -1`; `git merge-base --is-ancestor 63f8eb9 HEAD` |
+
+Found while merging (CORE-02 came in with `origin/main`): CORE-02 appends core rows (`hand_force_target`,
+`limb_strain_target`, `lever_rear_stop_angle`) with `sim="core_targets"`, which is not an engine sim, so their
+input map was silently empty in a calibrated run although `hand_force_target` moves with slot mu (100.93 ->
+88.05 N with the example file, WARN -> PASS). Fixed in CORE's paths: `core/targets.py` declares `READS` (the
+sims each row is computed from) and `calibration.check_sources` uses it; a row of unknown origin raises instead
+of getting an empty map. Test: `test_core_rows_take_the_inputs_of_the_sims_they_read`; the friction test now
+also requires every check whose value moves to read the item.
 
 ## Answer to audit CORE-03.1
 All three findings held and are fixed. Probe values are not measurements; outputs are `simulated`.
@@ -52,21 +69,19 @@ ignored: now refused.
 
 ## Acceptance
 1. **Measured E reruns draw_force and everything downstream and flips provenance assumed -> measured on
-   the affected checks: PASS.** All 5 sims rerun (`cache_hits` all False after a cached base run);
-   `draw_brace_tension`, `draw_brace_cable_tension` `validation_level` assumed -> measured (the two checks
-   draw_force ties to `E_provenance`; no other label moves); `check_inputs[...]["limbs_strings.E_GPa"]`
-   assumed -> measured on all 28 checks. `pytest tests/test_calibration.py -k measured_E`;
+   the affected checks (read per SUP 07:15: the input provenance): PASS.** All 5 sims rerun (`cache_hits` all
+   False after a cached base run); `check_inputs[...]["limbs_strings.E_GPa"]` assumed -> measured on exactly
+   the 30 checks that read E (all but `lever_rear_stop_angle`, linkage geometry); peak hook 517.0 -> 487.5 N
+   at E 35 -> 33; no check is labelled `measured` after the run (draw_force's brace checks read `simulated`
+   before and after, STR-06). `pytest tests/test_calibration.py -k measured_E`;
    `python -m px2_twin.cli calibrate --item limbs_strings.E_GPa=33 --provenance measured --source x`.
 2. **Same for slot and latch friction: PASS, with the qualification below.** Slot mu reruns exactly
    carriage_statics + slider_beam, latch mu exactly latch_contact; every other sim's output is
    bit-identical (asserted); the item flips assumed -> measured in `check_inputs` of exactly the checks of
-   the reached sims (8 for slot, 12 for latch) and is absent from all others.
-   `pytest tests/test_calibration.py -k friction`. Qualification: no simulation ties a check's
-   `validation_level` to friction (there is no `mu_provenance` in the DesignSpec, and those checks are
-   labelled `simulated`), so for friction the flip is in the input-provenance map, not in
-   `validation_level`. Making `validation_level` move would have meant either adding a field to the
-   DesignSpec (changes the uncalibrated result dump, against acceptance 3) or relabelling simulated checks
-   `measured` (false). See "Alternatives".
+   the reached sims (8 for slot, 12 for latch), plus `hand_force_target` for slot (a core row computed from
+   carriage_statics), and is absent from all others.
+   `pytest tests/test_calibration.py -k friction`. As for E, the flip is in the input-provenance map; a
+   simulated check is never relabelled `measured` (SUP 07:15). See "Alternatives".
 3. **No calibration file: bit-identical: PASS.** sha256 of the full result (timings removed), base commit
    `7ae94b4` (`docs/core/check_presets_bit_identical.py` on a `git archive`) vs branch with
    `calibration=None` and `calibration=CalibrationData()`, all equal:
@@ -122,8 +137,8 @@ Rework, audit finding 2 (a mass item in `run`, `cycle`, API):
 | c. Engine validates with the loader before the DAG and reruns the launch models after it (2 loader calls + virtual mass, about 0.3 s against about 60 s for the chain on Winder) | raises, nothing has run | takes effect, result in the summary | **yes** |
 
 ## What I did not do or check
-- No sim code changed (other lanes). draw_force's two E-labelled checks read `measured` on a simulated
-  force when E is measured: pre-existing convention, raised with STR (STR-1796100134).
+- No sim code changed (other lanes). The draw_force brace checks that read `measured` with a measured E
+  (raised with STR, STR-1796100134) read `simulated` since STR-06, which is on `main` and in this branch.
 - Per-check input declarations (to drop E from `draw_strain`): needs the sims; offered to STR.
 - `latch_physical_tested` is carried, not applied.
 - No real calibration file exists; `data/test_data/` has no owner (SUP-1796100129).
