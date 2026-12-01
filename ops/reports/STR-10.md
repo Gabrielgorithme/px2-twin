@@ -1,5 +1,14 @@
 # STR-10 Two-support limb root in draw_force: the CAD's root next to the rigid clamp
-Branch `task/STR-10`, WINDER, 2026-12-01; commit count in the submit line of the helper. Rework 1 (audit STR-10.1) answered in the section below; origin/main merged (one import-line conflict in sim.py, both kept).
+Branch `task/STR-10`, WINDER, 2026-12-01; commit count in the submit line of the helper. Rework 1 (audit STR-10.1) answered in the section below; audit STR-10.2 passed; rework 2 is the merge conflict with main that SUP sent back at 13:39 (section below).
+
+## Rework 2: merge of origin/main, and audit STR-10.2's out-of-scope notes
+| Item | Done | Evidence |
+|---|---|---|
+| Conflict in `draw_force/sim.py`: STR-11 added `length_kink_y` to `solve_at_string_x` / `_solve`; STR-10 added `root` / `tip` and a 4-tuple return | Both kept: `_solve(..., kink_y, length_kink_y, root, tip)`; `solve_at_string_x` passes `length_kink_y`; `run_with` also takes and passes it, so the root / tip options combine with the STR-11 string path. STR-11's other hunks merged as they are. | merge commit `STR-10: merge origin/main (sim.py ...)` |
+| Default still byte-identical | `run()`, `run_with()` without options, `solve_at_string_x` at string x −60 / −120 / −183 / −185.5 (over-travel), and `length_kink_y=3.5236`: SHA-256 of the JSON dumps identical between `git archive origin/main` and the merged branch, on `frozen_2026_11_29` (517.012 N, 19.762 J, 1.0004 %) and `cad_baseline` (1053.53 N, 44.41 J, 1.190 %). Also identical to the goldens taken before STR-10 started. | `C:/PX2work/run/STR.scratch/merge2/dump_default.py`, `dump_main.txt` / `dump_head.txt`; `C:/PX2work/run/STR.scratch/s10/bitid.py` |
+| Study results unchanged by the merge | Study rerun on the merged code (55 cases, 4 workers, about 22 min on Winder): every leaf of every case equals the committed `root_model_results.json` exactly; the only differences are `runtime_s` and the `geometry_provenance` string changed on purpose (next row). JSON and run log replaced by the rerun; `root_tables` regenerated: all 295 non-blank generator lines are verbatim in root_model.md §3, no table edited. | `C:/PX2work/run/STR.scratch/merge2/study/` |
+| Citation (audit STR-10.2, out of scope 2): CAD-09 merged | The text in root_model.md, root.py, root_study.py (and so the JSON's `geometry_provenance`) cites `data/cad_snapshots/2026-12-01_asbuilt_2.json` key `limb_root`, not "CAD-09 in rework". New test `test_root.py::test_geometry_is_the_merged_cad09_snapshot` checks every `RootGeometry` default against that key for all four limbs: crown R, apex, blends, rear flat, cushion, screw head, opening 4.15 / squeeze 0.85, and clamp y +72.7404 / −72.8404. No number moves. | `python -m pytest -q px2_twin/sims/draw_force/test_root.py` |
+| E 35 upper cushion bound (audit STR-10.2, out of scope 1) | The recommendation and "For the next lane" now say: at E 35 take the E-scaled 100 × 15 estimate (about 553 N, an estimate) or obtain a valid 100 × 15 run, not 50 × 15 (538.2 N, about 15 N lower). Today the screw stop at E 35 (557.8 N) governs either way. | root_model.md §2 "Which model the string pick should be judged on" |
 
 ## Answer to audit STR-10.1
 | # | Finding | Done | Evidence |
@@ -9,7 +18,7 @@ Branch `task/STR-10`, WINDER, 2026-12-01; commit count in the submit line of the
 | 3 | Convergence text describes the wrong failure; refine 8 printed as a result | Text rewritten: refine 4 stalls at 51.5 mm of draw (root alone 95.0 mm), min step 0.062 mm; pointwise vs default ≤ 2.5e-3 N, ≤ 3.7e-5°, ≤ 5.7e-5 mm; W − ΔU on the computed interval −0.54 mJ. Refine 8 marked failed. The study now records draw range, smallest step, interval closure and a `valid` flag per case (sweep reaches the brace by draw_force's own end test, and W − ΔU within 10 mJ); tables print "–" and **NO** for invalid runs and table 9 excludes them. No tolerance changed. | root_model.md "Convergence and energy", table 7 and its pointwise sub-table |
 | 4 | `root_geometry.py` cited but absent | Committed: `docs/strings/root_geometry.py` slices RearLimbHolder-1 from export 2026-11-30_v1 (z 4.3) and reproduces root.py's 40 points within 0.001 mm; test `px2_twin/sims/string_opt/test_root_tables.py::test_rear_holder_points_come_from_the_export`. The root.py comment about the 0.002 shift was wrong (the tuple is as read, flat at 2.502; the model puts the flat at 2.500 and fits the rise above 2.502); corrected, numbers unchanged. | `python docs/strings/root_geometry.py` |
 
-All results are `simulated`. E is `assumed` (30 / 35 / 40 GPa). TPU modulus and effective width are `assumed`, and so is the axial reaction at the butt. The root geometry is nominal CAD geometry: CAD-09 values, "geometry read from the CAD, CAD-09 in rework". The rear-holder blend is read from export 2026-11-30_v1. Nothing is measured or validated.
+All results are `simulated`. E is `assumed` (30 / 35 / 40 GPa). TPU modulus and effective width are `assumed`, and so is the axial reaction at the butt. The root geometry is nominal CAD geometry: CAD-09, `data/cad_snapshots/2026-12-01_asbuilt_2.json` key `limb_root` (merged; the tip grip is key `limb_tip_clamp`). The rear-holder blend is read from export 2026-11-30_v1. Nothing is measured or validated.
 
 ## Result
 - **draw_force gains two options; the default is unchanged.**
@@ -85,7 +94,7 @@ Findings:
 - **Provenance and tests: PASS.**
   - Labels as above.
   - Rework: `python -m pytest -q -p no:cacheprovider`, full suite once on the final code after merging origin/main: exit code 0, no failure or error mark (log C:/PX2work/run/STR.scratch/rw1/pytest_full.log). First submission: exit code 0, 307 pass marks, no failure mark, about 30 min on Winder (log: C:/PX2work/run/STR.scratch/s10/pytest_full.log).
-  - 7 new tests: default unchanged, geometry against CAD-09, statics and E-scaling, a known two-support beam answer, whole-mechanism energy (`test_root.py`); rear-holder profile re-read from the export, invalid runs kept out of the limits table (`test_root_tables.py`).
+  - 9 new tests: default unchanged, geometry against CAD-09, geometry equal to the merged snapshot key `limb_root` (rework 2), `run_with` passes STR-11's `length_kink_y` (rework 2), statics and E-scaling, a known two-support beam answer, whole-mechanism energy (`test_root.py`); rear-holder profile re-read from the export, invalid runs kept out of the limits table (`test_root_tables.py`).
 - **SUP 02:25 tip grip: PASS.**
   - BAL-01.1 script A reproduced: clamp parts at 30.00–50.00 mm.
   - The `TipGrip` option gives 514.8 N, 0.996 %, 19.69 J, as the auditor's scratch run did.
@@ -127,11 +136,12 @@ Numerical method, not design:
 - **TPU 100 MPa × 15 mm at E 35 is not a result** (other brace equilibrium, W − ΔU +103.8 mJ). I did not establish which brace state is physical when the rear holder carries ~2 N at brace; the E 40 run is valid and is the reported upper bound.
 - No friction at the retainer or holder, no contact stress (Hertz on the R1 blend: STR-08), no fatigue knock-down (STR-05), no 3D effects across the width.
 - The latched (on-the-nut) position of STR-09 was not rerun with the root.
-- Not checked against CAD-09's merged snapshot (still in rework). The values are quoted from `origin/task/CAD-09` `data/cad_snapshots/2026-12-01_asbuilt_2.json` and the SUP lines.
+- CAD-09's merged snapshot is now checked by a test (values equal). The holder-blend profile behind the rear contact is still read from the 2026-11-30 export mesh; CAD-09 does not give it.
+- The merged main code outside draw_force (STR-11's string path and the other lanes' changes) is only exercised through the full test suite and the study rerun, not reviewed.
 - The upper limbs were not modelled separately (CAD-09: all four have the same s / n).
 
 ## For the next lane
-- **STR-03:** call `SIM.run_with(design, cad, root=RootOption(tpu_E_MPa=50.0, tpu_width_mm=5.0), tip=TipGrip())` and the rigid `SIM.run`. Take the larger force and strain. Run 100 × 15 (`tpu_E_MPa=100.0, tpu_width_mm=15.0`) as the upper bound and check each run's sweep reaches the brace and closes W = ΔU (at E 35 on the frozen build it does not: use 100 × 5 / 50 × 15 there), and `RootOption(screw_contact=True)` at every E while the head is as drawn.
+- **STR-03:** call `SIM.run_with(design, cad, root=RootOption(tpu_E_MPa=50.0, tpu_width_mm=5.0), tip=TipGrip())` and the rigid `SIM.run`. Take the larger force and strain. Run 100 × 15 (`tpu_E_MPa=100.0, tpu_width_mm=15.0`) as the upper bound and check each run's sweep reaches the brace and closes W = ΔU (at E 35 on the frozen build it does not: take the E-scaled estimate, about 553 N, or get a valid 100 × 15 run; not 50 × 15, which is about 15 N lower), and `RootOption(screw_contact=True)` at every E while the head is as drawn. With STR-11's string path, pass `length_kink_y` to `run_with` as to `solve_at_string_x`.
 - **Per-point diagnostics:** `extras["points"][i]` (and `["overtravel"]`, `["brace"]`). Keys: `crown_s` (on the part), `crown_s_section`, `crown_R_N_per_limb`, `rear_*`, `root_rotation_deg`, `strain_holder_pct`, `lift_off_screw_zone_mm`, `gap_to_screw_head_mm`.
 - **STR-08:**
   - The limb bears on the R 1.0 front blend from about 110 mm of draw, at 23 N/mm (E 35) to 27 N/mm (E 40, rear stop).

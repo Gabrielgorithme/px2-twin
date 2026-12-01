@@ -4,8 +4,8 @@
 
 Every case is a full draw_force run (whole mechanism solved at every draw position) on the frozen preset
 frozen_2026_11_29 and snapshot 2026-11-29_baseline; only the root / tip options and E change. Results
-are simulated; E is assumed (30 / 35 / 40 GPa); the root geometry is nominal CAD geometry (CAD-09 values,
-CAD-09 in rework; rear-holder blend read from export 2026-11-30_v1). Values 'per limb' are for one of
+are simulated; E is assumed (30 / 35 / 40 GPa); the root geometry is nominal CAD geometry (CAD-09,
+data/cad_snapshots/2026-12-01_asbuilt_2.json key limb_root; rear-holder blend read from export 2026-11-30_v1). Values 'per limb' are for one of
 the two limbs of a cam.
 """
 
@@ -180,7 +180,7 @@ def main(argv=None):
         res = list(ex.map(run_case, cases))
     doc = dict(
         task="STR-10", preset=PRESET, snapshot="2026-11-29_baseline", provenance="simulated",
-        E_provenance="assumed", geometry_provenance="nominal CAD geometry: CAD-09 limb_root (CAD-09 in rework), "
+        E_provenance="assumed", geometry_provenance="nominal CAD geometry: CAD-09 2026-12-01_asbuilt_2.json key limb_root, "
         "rear-holder blend read from export 2026-11-30_v1",
         results={r["case"]["id"]: r for r in res},
     )

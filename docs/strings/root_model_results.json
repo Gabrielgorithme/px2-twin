@@ -4,7 +4,7 @@
  "snapshot": "2026-11-29_baseline",
  "provenance": "simulated",
  "E_provenance": "assumed",
- "geometry_provenance": "nominal CAD geometry: CAD-09 limb_root (CAD-09 in rework), rear-holder blend read from export 2026-11-30_v1",
+ "geometry_provenance": "nominal CAD geometry: CAD-09 2026-12-01_asbuilt_2.json key limb_root, rear-holder blend read from export 2026-11-30_v1",
  "results": {
   "rigid_E30": {
    "case": {
@@ -77,7 +77,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 12.161044359207153
+   "runtime_s": 5.664416074752808
   },
   "root_E30": {
    "case": {
@@ -250,7 +250,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 59.40202260017395,
+   "runtime_s": 37.28843569755554,
    "track": [
     {
      "draw_mm": 2.101887839543899,
@@ -5341,7 +5341,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 8.259580850601196
+   "runtime_s": 5.573362827301025
   },
   "root+tip_E30": {
    "case": {
@@ -5514,7 +5514,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 60.73030710220337,
+   "runtime_s": 37.66381335258484,
    "track": [
     {
      "draw_mm": 2.1141784210013697,
@@ -10706,7 +10706,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 54.188690423965454,
+   "runtime_s": 37.61733555793762,
    "track": [
     {
      "draw_mm": 2.1455913520841747,
@@ -15798,7 +15798,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 8.131089448928833
+   "runtime_s": 5.510023355484009
   },
   "rigid_E35": {
    "case": {
@@ -15871,7 +15871,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 7.844300031661987
+   "runtime_s": 5.434826612472534
   },
   "root_E35": {
    "case": {
@@ -16044,7 +16044,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 56.358572244644165,
+   "runtime_s": 35.16888427734375,
    "track": [
     {
      "draw_mm": 2.1018878395847693,
@@ -21135,7 +21135,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 9.893311500549316
+   "runtime_s": 4.96882963180542
   },
   "root+tip_E35": {
    "case": {
@@ -21308,7 +21308,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 55.51293706893921,
+   "runtime_s": 36.65370750427246,
    "track": [
     {
      "draw_mm": 2.114178421114687,
@@ -26500,7 +26500,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 58.324482440948486,
+   "runtime_s": 37.69139790534973,
    "track": [
     {
      "draw_mm": 2.145591352078725,
@@ -31592,7 +31592,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 6.826227426528931
+   "runtime_s": 4.190473794937134
   },
   "rigid_E40": {
    "case": {
@@ -31665,7 +31665,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 7.465560674667358
+   "runtime_s": 4.893834590911865
   },
   "root_E40": {
    "case": {
@@ -31838,7 +31838,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 52.808632135391235,
+   "runtime_s": 42.36063885688782,
    "track": [
     {
      "draw_mm": 2.101887839963581,
@@ -36929,7 +36929,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 8.166226148605347
+   "runtime_s": 4.810115575790405
   },
   "root+tip_E40": {
    "case": {
@@ -37102,7 +37102,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 53.086570739746094,
+   "runtime_s": 46.39059114456177,
    "track": [
     {
      "draw_mm": 2.1141784209944277,
@@ -42294,7 +42294,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 52.092695236206055,
+   "runtime_s": 51.68364715576172,
    "track": [
     {
      "draw_mm": 2.145591352393012,
@@ -47386,7 +47386,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 6.880396842956543
+   "runtime_s": 7.109458684921265
   },
   "root+tip_tpu25w5_E35": {
    "case": {
@@ -47562,7 +47562,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 62.814465284347534,
+   "runtime_s": 55.75076746940613,
    "track": [
     {
      "draw_mm": 2.117365877398761,
@@ -52756,7 +52756,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 70.50484681129456,
+   "runtime_s": 56.314191818237305,
    "track": [
     {
      "draw_mm": 2.1169870711691345,
@@ -57950,7 +57950,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 70.38015484809875,
+   "runtime_s": 57.07293915748596,
    "track": [
     {
      "draw_mm": 2.1202151924345785,
@@ -63144,7 +63144,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 70.97854423522949,
+   "runtime_s": 56.61571741104126,
    "track": [
     {
      "draw_mm": 2.1195316789453784,
@@ -68338,7 +68338,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 74.59400296211243,
+   "runtime_s": 64.02847862243652,
    "track": [
     {
      "draw_mm": 2.1250880568684423,
@@ -73532,7 +73532,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 79.50085115432739,
+   "runtime_s": 62.64303278923035,
    "track": [
     {
      "draw_mm": 2.1239607923567547,
@@ -78726,7 +78726,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 81.0610077381134,
+   "runtime_s": 63.52676010131836,
    "track": [
     {
      "draw_mm": 2.12909311076708,
@@ -83920,7 +83920,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 79.23354148864746,
+   "runtime_s": 59.79444432258606,
    "track": [
     {
      "draw_mm": 2.127678520733575,
@@ -89114,7 +89114,7 @@
    "starts_at_brace": false,
    "closes_W_dU_10mJ": false,
    "valid": false,
-   "runtime_s": 167.48149943351746,
+   "runtime_s": 130.70890998840332,
    "track": [
     {
      "draw_mm": 23.53648174728903,
@@ -93628,7 +93628,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 97.94887232780457,
+   "runtime_s": 76.39826703071594,
    "track": [
     {
      "draw_mm": 2.1358894312855554,
@@ -98821,7 +98821,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 63.49274158477783,
+   "runtime_s": 50.20893669128418,
    "track": [
     {
      "draw_mm": 2.11417842079193,
@@ -104014,7 +104014,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 64.0767149925232,
+   "runtime_s": 53.92614793777466,
    "track": [
     {
      "draw_mm": 2.114178421514083,
@@ -109207,7 +109207,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 71.23984169960022,
+   "runtime_s": 53.58272361755371,
    "track": [
     {
      "draw_mm": 2.114178421063528,
@@ -114402,7 +114402,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 77.47129893302917,
+   "runtime_s": 57.28838610649109,
    "track": [
     {
      "draw_mm": 2.120215191658673,
@@ -119597,7 +119597,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 76.15671896934509,
+   "runtime_s": 57.82270288467407,
    "track": [
     {
      "draw_mm": 2.119531676363003,
@@ -124792,7 +124792,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 52.79010772705078,
+   "runtime_s": 39.35321831703186,
    "track": [
     {
      "draw_mm": 2.113673862099901,
@@ -129987,7 +129987,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 51.33162474632263,
+   "runtime_s": 39.34566521644592,
    "track": [
     {
      "draw_mm": 2.1146886461414667,
@@ -135182,7 +135182,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 51.789974212646484,
+   "runtime_s": 38.631309270858765,
    "track": [
     {
      "draw_mm": 2.113489575229778,
@@ -140377,7 +140377,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 52.73266267776489,
+   "runtime_s": 38.24729633331299,
    "track": [
     {
      "draw_mm": 2.114878311022906,
@@ -145572,7 +145572,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 47.95936036109924,
+   "runtime_s": 40.369216442108154,
    "track": [
     {
      "draw_mm": 2.1029217027001366,
@@ -150767,7 +150767,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 53.30607056617737,
+   "runtime_s": 51.76330518722534,
    "track": [
     {
      "draw_mm": 2.1195959617193836,
@@ -155962,7 +155962,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 51.12355828285217,
+   "runtime_s": 48.12337589263916,
    "track": [
     {
      "draw_mm": 2.114128946153542,
@@ -161157,7 +161157,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 50.67408514022827,
+   "runtime_s": 48.40240502357483,
    "track": [
     {
      "draw_mm": 2.1141950393267237,
@@ -166352,7 +166352,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 45.36834406852722,
+   "runtime_s": 37.09683299064636,
    "track": [
     {
      "draw_mm": 2.1170330397294066,
@@ -171547,7 +171547,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 51.00163698196411,
+   "runtime_s": 40.46307134628296,
    "track": [
     {
      "draw_mm": 2.114178421303862,
@@ -176742,7 +176742,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 49.13683295249939,
+   "runtime_s": 42.124775886535645,
    "track": [
     {
      "draw_mm": 2.1141784210281216,
@@ -181936,7 +181936,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 77.8123242855072,
+   "runtime_s": 72.03098893165588,
    "track": [
     {
      "draw_mm": 2.1141784120855505,
@@ -187130,7 +187130,7 @@
    "starts_at_brace": false,
    "closes_W_dU_10mJ": false,
    "valid": false,
-   "runtime_s": 495.3391237258911,
+   "runtime_s": 383.1530432701111,
    "track": [
     {
      "draw_mm": 51.48917842753104,
@@ -192159,7 +192159,7 @@
    "starts_at_brace": false,
    "closes_W_dU_10mJ": false,
    "valid": false,
-   "runtime_s": 344.0999119281769,
+   "runtime_s": 262.68794536590576,
    "track": [
     {
      "draw_mm": 145.864177518218,
@@ -192389,7 +192389,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 52.17558431625366,
+   "runtime_s": 45.52960515022278,
    "track": [
     {
      "draw_mm": 2.1141784221021425,
@@ -197583,7 +197583,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 58.27867841720581,
+   "runtime_s": 38.717201471328735,
    "track": [
     {
      "draw_mm": 2.1141784223494184,
@@ -202777,7 +202777,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 106.89269614219666,
+   "runtime_s": 71.24860572814941,
    "track": [
     {
      "draw_mm": 2.364178421114687,
@@ -212918,7 +212918,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 54.3399293422699,
+   "runtime_s": 40.6961772441864,
    "track": [
     {
      "draw_mm": 2.114178891052738,
@@ -218112,7 +218112,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": false,
    "valid": false,
-   "runtime_s": 49.097851276397705,
+   "runtime_s": 35.5052535533905,
    "track": [
     {
      "draw_mm": 2.1142057964924703,
@@ -223305,7 +223305,7 @@
    "starts_at_brace": false,
    "closes_W_dU_10mJ": false,
    "valid": false,
-   "runtime_s": 335.03516721725464,
+   "runtime_s": 253.48828721046448,
    "track": [
     {
      "draw_mm": 95.03938785484111,
@@ -226100,7 +226100,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 55.09640598297119,
+   "runtime_s": 45.26690483093262,
    "track": [
     {
      "draw_mm": 2.152948149891074,
@@ -231292,7 +231292,7 @@
    "starts_at_brace": true,
    "closes_W_dU_10mJ": true,
    "valid": true,
-   "runtime_s": 49.83644437789917,
+   "runtime_s": 48.58578276634216,
    "track": [
     {
      "draw_mm": 2.075159316022031,

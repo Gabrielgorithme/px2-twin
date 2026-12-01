@@ -45,6 +45,41 @@ def test_geometry_matches_cad09():
     assert abs(rf[0] - 2.835) < 0.03
 
 
+def test_geometry_is_the_merged_cad09_snapshot():
+    """RootGeometry's defaults are the values of data/cad_snapshots/2026-12-01_asbuilt_2.json key limb_root
+    (CAD-09, merged), for all four limbs. Fails if the snapshot or the defaults change without the other."""
+    snap = json.loads((ROOT / "data/cad_snapshots/2026-12-01_asbuilt_2.json").read_text(encoding="utf-8"))
+    lr = snap["limb_root"]
+    g = RootGeometry()
+    assert set(lr["limbs"]) == {"upper_left", "lower_left", "upper_right", "lower_right"}
+    for name, limb in lr["limbs"].items():
+        cr = limb["retainer"]["crown"]
+        assert cr["radius_mm"] == g.crown_R, name
+        assert cr["apex_s"] == g.crown_apex_s and cr["apex_n"] == g.crown_apex_n, name
+        assert tuple(cr["with_blends_s"]) == g.crown_edge_s, name
+        assert cr["end_blend_radius_mm"] == g.blend_R, name
+        rh = limb["rear_holder_flat"]
+        assert rh["n"] == g.rear_flat_n and tuple(rh["s"]) == g.rear_flat_s, name
+        cu = limb["cushion"]
+        assert cu["flat_n"] == g.cushion_flat_n and tuple(cu["flat_s"]) == g.cushion_flat_s, name
+        assert tuple(cu["body_s"]) == g.cushion_body_s, name
+        sc = limb["screw"]
+        assert sc["head_top_n"] == g.screw_head_n, name
+        assert abs(sc["axis_s_w"][0] - 0.5 * sum(g.screw_head_s)) < 1e-9, name
+        assert abs(limb["limb_frame"]["axis_angle_deg_in_B_xy"]) == 15.0, name
+        assert abs(limb["limb_frame"]["clamp_point_B"][0] - (-286.43)) < 0.01, name
+    lo, hi = g.crown_face_s()
+    cr = lr["limbs"]["lower_left"]["retainer"]["crown"]
+    assert abs(lo - cr["face_s"][0]) < 2e-3 and abs(hi - cr["face_s"][1]) < 2e-3
+    # opening 4.15 and squeeze 0.85 = crown 0.35 (apex n -2.15 on the -2.5 face) + cushion 0.50 (n 2.0 on +2.5)
+    sq = lr["opening_and_squeeze"]
+    assert abs((g.cushion_flat_n - g.crown_apex_n) - sq["opening_mm"]) < 1e-9
+    t_half = 0.5 * lr["limb_as_drawn"]["thickness_mm"]
+    assert abs((t_half + g.crown_apex_n) + (t_half - g.cushion_flat_n) - sq["squeeze_vs_5.0_straight_limb_mm"]) < 1e-9
+    ys = lr["left_right"]["clamp_point_y_B"]
+    assert ys["lower_left"] == 72.7404 and ys["lower_right"] == -72.8404
+
+
 def test_root_statics_and_E_scaling():
     """Rigid supports: the reactions balance the end loads; positions do not depend on E (loads x E)."""
     m_j, v_j, p = -55000.0, 30.0, 640.0
@@ -90,3 +125,17 @@ def test_root_option_energy_and_numbers():
     full = ex["points"][-1]
     assert full["crown_R_N_per_limb"] > 0 and full["rear_R_N_per_limb"] > 0
     assert len(ex["points"]) == len(out.points) and len(ex["overtravel"]) == len(out.overtravel_points)
+
+
+def test_run_with_passes_the_string_path():
+    """Merge of STR-11: run_with(length_kink_y=...) without options is solve_at_string_x's run on that
+    string path, bit for bit, and differs from the default string path."""
+    cad = load_snapshot()
+    design = load_preset("frozen_2026_11_29")
+    out_a, _, _, ex = SIM.run_with(design, cad, length_kink_y=3.5236)
+    out_b, _ = SIM.solve_at_string_x(design, cad, [], length_kink_y=3.5236)
+    assert ex is None
+    assert json.dumps(out_a.model_dump(), sort_keys=True) == json.dumps(out_b.model_dump(), sort_keys=True)
+    assert out_a.string_length_kink_y_B == 3.5236
+    out_d, _ = SIM.run(design, cad, {})
+    assert out_d.string_length_kink_y_B != 3.5236 and out_d.Lp0_mm != out_a.Lp0_mm

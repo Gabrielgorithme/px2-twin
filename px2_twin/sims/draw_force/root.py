@@ -37,7 +37,8 @@ int 1/2 w'^2 ds from the butt (consistent with that geometric stiffness).
 The CAD limb is drawn curved from s = 0 and passes through the crown; that drawn shape is not used: the
 limb here is straight and unstressed when unloaded, as in the rigid-clamp model.
 
-Provenance: geometry 'nominal CAD geometry read from the export / CAD-09 (in rework)'; results simulated;
+Provenance: geometry 'nominal CAD geometry', CAD-09 data/cad_snapshots/2026-12-01_asbuilt_2.json key limb_root
+(rear-holder blend from export 2026-11-30_v1); results simulated;
 E, TPU modulus and the axial reaction point assumed.
 """
 
@@ -80,8 +81,8 @@ SLOPE_CUT = math.sqrt(0.5)  # surfaces are cut where their slope reaches 45 deg
 
 @dataclass(frozen=True)
 class RootGeometry:
-    """Nominal root geometry, s/n per limb. Sources in the module docstring; CAD-09 (in rework) for all
-    values except the rear-holder blend (export mesh)."""
+    """Nominal root geometry, s/n per limb. Sources in the module docstring; CAD-09 snapshot 2026-12-01_asbuilt_2.json
+    key limb_root for all values except the rear-holder blend (export mesh); test_root.py checks they are equal."""
 
     # CylLimbRetainer crown (compression face). crown_R None = a true flat at apex_n.
     crown_R: float | None = 100.0  # D1@Sketch4@CylLimbRetainerStock

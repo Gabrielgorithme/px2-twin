@@ -1,8 +1,9 @@
 # Limb root and tip grip in draw_force (STR-10)
 
 Numbers are `simulated` (E `assumed` 30 / 35 / 40 GPa) on preset
-`frozen_2026_11_29`, snapshot `2026-11-29_baseline`. Root geometry is nominal CAD geometry, CAD-09 values
-(CAD-09 in rework, quoted as "geometry read from the CAD"). The rear-holder blend comes from export 2026-11-30_v1.
+`frozen_2026_11_29`, snapshot `2026-11-29_baseline`. Root geometry is nominal CAD geometry: CAD-09, merged,
+`data/cad_snapshots/2026-12-01_asbuilt_2.json` key `limb_root` (tip grip: key `limb_tip_clamp`); every value
+equals `RootGeometry` (`test_root.py::test_geometry_is_the_merged_cad09_snapshot`). The rear-holder blend comes from export 2026-11-30_v1.
 Nothing here is measured or validated.
 
 Reproduce (every table in section 3 is the verbatim output of the second command on the committed JSON,
@@ -164,8 +165,10 @@ the task says. Today:
 - Until CAD fixes the screw and STR-08 sizes the cushion, STR-03 should take the larger of:
   - the rigid clamp;
   - root + tip with the cushion stiff: TPU 50 MPa × 5 mm as the nominal assumption, and the top of the
-    assumed range, 100 × 15, as the upper bound (valid at E 40; at E 35 use 100 × 5 / 50 × 15 or scale
-    from E 40, see finding 5);
+    assumed range, 100 × 15, as the upper bound (valid at E 40; at E 35 there is no valid 100 × 15 run:
+    take the E-scaled estimate, about 553 N (finding 5), or obtain a valid 100 × 15 run at E 35; not
+    50 × 15, which gives 538.2 N, about 15 N under it (audit STR-10.2). Today the screw stop at E 35,
+    557.8 N, is larger and governs either way);
   - for the head as drawn, the screw-stop bound, at every E.
 - On the frozen build that is the root model. At E 35: +4 to +21 N with the cushion, +41 N with the head
   as a stop. At E 40 (the overload case): rigid 590.9 N, cushion 594.0 (50 × 5) to 632.0 N (100 × 15),
@@ -210,6 +213,9 @@ the task says. Today:
   energy to close.
 
 ### What would move if CAD-09 corrects a value
+CAD-09 has since merged (`2026-12-01_asbuilt_2.json`, key `limb_root`) with every value used here, so
+nothing moves today. The list below says what would move if a later CAD read or a CAD change (screw
+length, cushion, STR-08) changes a value.
 - **Crown overlap (0.35 mm)**, i.e. the retainer axis at n −7.00 + 4.85. ±0.35 mm moves the force by ∓4.3 N
   and the strain by ∓0.015 % at E 35, and the lift under the head by about 0.3 mm. It moves the most of any
   input here.
