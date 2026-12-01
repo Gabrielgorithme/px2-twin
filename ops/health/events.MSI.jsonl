@@ -13,3 +13,4 @@
 {"t": "2026-12-01T01:40:14+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-01 done: Drift detector: CAD vs twin parameters"}
 {"t": "2026-12-01T03:21:51+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-02 done: As-built snapshot for the twin"}
 {"t": "2026-12-01T03:27:01+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-05 done: Limb fatigue: how far past 1.0 % is defensible"}
+{"t": "2026-12-01T03:42:13+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-08 done: Limb section mode for a strip ripped on one edge"}
