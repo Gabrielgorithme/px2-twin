@@ -92,6 +92,10 @@ ignored: now refused.
    of `origin/main` `8a74076` against the branch after the rework commit, same script, all equal:
    cad_baseline `9652955e448ccf07`, frozen_2026_11_29 `00592e67ff419ee3`, frozen_cad_nut_z16
    `fc88e77aabe77d95`, asbuilt_2026_11_30 `3ac87b157a655091`, trigger_v3_candidate `e342efdef9988a1e`.
+   Rework 2: redone against `git archive` of `origin/main` `3d65bee` (STR-06 and CORE-02 in), branch at
+   `d721431`, same script, all five full-result sha256 equal: cad_baseline `dbe32f7ef3bcca8e`,
+   frozen_2026_11_29 `20c5bcdde6efa244`, frozen_cad_nut_z16 `a27b2429934a428e`, asbuilt_2026_11_30
+   `d2e9044f08e339fc`, trigger_v3_candidate `09c78b148e2964ec`.
    The uncalibrated cycle timeline is unchanged too (the friction note still reads `(assumed input)`;
    `tests/test_cycle_contract.py` untouched and passing).
 4. **Moving masses reachable from CalibrationData through BAL-01's override path: PASS** (BAL-01 merged,
@@ -111,7 +115,11 @@ ignored: now refused.
    `{item: {value, provenance, source[, unit]}}`, the exact shape `load_mass_model(overrides=...)` takes, so
    the loader needs no change. File to read: `docs/core/calibration.md`.* (Also sent as request
    BAL-1796100137.)
-6. Full suite `python -m pytest -q` on the rework code commit `9d41def` (only docs and this report changed after it): 311 passed (dots counted in the -q output), no F/E, exit 0. About 45 min on Winder with other lanes running (logged as an event); `tests/test_calibration.py` alone: 37 passed, over 10 min.
+6. Full suite `python -m pytest -q` on `d721431` (this branch merged with `origin/main` `3d65bee`, which contains
+   STR-06 `211ff31`: merge order STR-06 first, then CORE-03; the only order left now that STR-06 is on main):
+   **380 passed**, no F/E/skip (dots counted in the -q output), exit 0, 09:29:58 -> 09:58:02 on Winder.
+   `tests/test_calibration.py` alone: 38 passed, exit 0. Only this report changed after `d721431`.
+   (Audit-2 round: 311 passed on `9d41def`, before the merge.)
 
 ## Assumptions
 - Uncalibrated slot and latch mu are reported `assumed` in the input map (preset values from the handoff;
