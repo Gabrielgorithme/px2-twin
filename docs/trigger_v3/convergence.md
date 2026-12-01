@@ -730,10 +730,10 @@ What the residual does not change:
 
 | export / measure | R4 / R3 converged? | mc777_102 μ 0.15 R4 | cost per run (Winder, loaded) | changes a measure? |
 |---|---|---|---|---|
-| a. spec export k = 1 (before this rework) | no: 0.017 mm over k = 1–8 | 0.303 PASS (wrong) | 20–30 s | no |
-| b. QS × 8, SIMPLIFY / 8 (audit's suggestion) | no: 0.0086 mm over k = 8–32 on mc777_55 / 163 / 95 | 0.296 FAIL | 30–40 s | no |
-| **c. corner export QS × 16, SIMPLIFY / 256 (delivered)** | to 0.0012 (R3 / R4), 0.0016 (R1); 18 of 24 within 0.001 | **0.2963 FAIL** | 30–45 s | **no** |
-| d. true-feature distance (parked, `true_corner_distance.py`) | exact: identical at every k | 0.2975 FAIL | +5 s | yes: needs Gabriel |
+| a. spec export k = 1 (before this rework) | no: 0.017 mm over k = 1–8 | 0.303 PASS (wrong) | mean 25.5 s | no |
+| b. QS × 8, SIMPLIFY / 8 (audit's suggestion) | no: 0.0086 mm over k = 8–32 on mc777_55 / 163 / 95 | 0.296 FAIL | mean 42.3 s | no |
+| **c. corner export QS × 16, SIMPLIFY / 256 (delivered)** | to 0.0012 (R3 / R4), 0.0016 (R1); 18 of 24 within 0.001 | **0.2963 FAIL** | mean 34.2 s | **no** |
+| d. true-feature distance (parked, `true_corner_distance.py`) | exact: identical at every k | 0.2975 FAIL | not timed in the twin (a separate script) | yes: needs Gabriel |
 
 Pick: c. It is the only option that converges the check's own measure without changing it. Its residual is below
 every margin and on the conservative side. Option d is the measure's limit computed exactly; whether to adopt it
