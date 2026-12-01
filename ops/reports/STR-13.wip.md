@@ -14,6 +14,7 @@ Not submitted. Code committed; the search is the long pole. Read this, then `ops
 - **PC slow**: draw_force solves at ~4.5/min with 4 workers (40 python processes on WINDER), against ~60/min in STR-02. Event logged. A compass iteration (≤ 6 roots) takes ~3 min.
 - At 0.77 %, the STR-02 map already says (rows inside the new regions, 30 mm full width, peak ≤ 600 N): reachable (in-groove) best **between-limbs B(−140, 60): 15.65 J, 498 N**; body-plate B(−150, 37.5): 15.34 J, 436 N. Flagged (on the flat) bests: body 15.49 J, between 15.43 J. 11 J at the bolt at 0.65 needs 16.9 J stored: **not reached by any map row**. Gabriel's rule: report, do not relax.
 - At 1.0 % / 517 N, map rows inside the regions: best body 24.57 J at B(−117.5, 40) and between 24.64 J at B(−115, 45), but both brace on the flat (flagged). The first session's 21 roots around B(−117.5, 40) are all flagged (brace 52–59°).
+- Session 1 search, `between|P2`: from seed B(−140, 60), Ls 114.75, steps 5 and 2.5 mm found nothing better; at step 1.25 the best is **15.661 J (30 mm, E 35) at B(−140.00, 60.00), Ls 113.75**, reachable (in the groove). Search was still refining when the session ended (cache has 53 roots).
 - B(−174.0/−174.5, ±21) are inside CAD-10's r4 body polygon; they are excluded only by the pocket cut (test `test_regions_are_symmetric_pairs_and_contain_cad10_points`).
 
 ## Next
