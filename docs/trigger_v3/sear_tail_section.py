@@ -1,0 +1,117 @@
+"""TRIG-14: net-section stress in the as-built sear tail, with the d1.6 blind hole (spring seat) and without it.
+
+The sear tail is a cantilever from the pivot to the sear-trigger contact. A plane cut square to the plan view, along
+a line t in the (x, z) plane, crosses the solid at every y; the cut face is integrated over y from
+asbuilt_geometry sections (section(y).polygon(): the outer face outline, the blind hole cut as 2 sqrt(0.8^2 - y^2)
+x 2.5 for |y| < 0.8, the d3 bore). Area A, centroid c, second moment I about the cut face's neutral axis (in-plane
+bending: the axis is along y). The free body beyond the cut (toward the contact) carries the contact force F only
+(the sear spring and the nut-sear force act on the other side of the pivot or are ignored: stated). Then
+    sigma_max = |N| / A + |M| * e_max / I        (N = F . n_cut, M = (C - c) x F, e_max = farthest fibre)
+evaluated on a sweep of cuts square to the pivot-contact line, from the pivot boss to the contact, and on cuts
+through the hole (mouth, mid, floor). With the hole and, as a comparison, without it (section(y) at |y| >= 0.8
+used for every y).
+
+    python docs/trigger_v3/sear_tail_section.py <runs.jsonl> <out.json>
+
+Contact point and force: from the as-built runs (design asbuilt16 / asbuilt17), latched frame: contact_st_B and
+fn_st_B (unit normal on the sear from the trigger, B), N_st; friction mu * N_st along the tangent added in the sense
+that increases |M| (worse case; stated). Rule compared: R9(d) of the brief (7075 tooth/lever root bending
+SF >= 2 on 503 MPa at 600 N, i.e. 251.5 MPa): the rule the sear body already carries. Nothing is changed.
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from shapely.geometry import LineString
+
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists())
+sys.path.insert(0, str(ROOT))
+
+SY_7075 = 503.0           # MPa, 7075-T6 yield (brief R9(d) basis), assumed handbook value
+SF_R9D = 2.0
+NY = 421                  # y samples over -5.25..5.25 (dy 0.025 mm)
+
+
+def cut_props(P, p0, n_cut, with_hole=True):
+    """Cut face of the sear through point p0 (B x,z) with in-plane unit normal n_cut (along the arm).
+    Returns A, centroid (x,z), I about the y axis through it, e_max, and chord intervals at y 0."""
+    t = np.array([-n_cut[1], n_cut[0]])
+    line = LineString([tuple(p0 - 8 * t), tuple(p0 + 8 * t)])
+    ys = np.linspace(-5.25 + 1e-4, 5.25 - 1e-4, NY)
+    dy = ys[1] - ys[0]
+    strips = []                                     # (y, s0, s1) along t from p0
+    for y in ys:
+        yy = y if with_hole else (0.9 if abs(y) < 0.8 else y)
+        poly = P.section(yy).polygon()
+        g = poly.intersection(line)
+        parts = [g] if g.geom_type == "LineString" else list(getattr(g, "geoms", []))
+        for seg in parts:
+            if seg.is_empty or seg.length < 1e-9:
+                continue
+            (ax, az), (bx, bz) = seg.coords[0], seg.coords[-1]
+            s0, s1 = sorted(((np.array([ax, az]) - p0) @ t, (np.array([bx, bz]) - p0) @ t))
+            strips.append((y, s0, s1))
+    # keep the connected piece that contains p0's chord at the nearest y to 0 (the tail, not a far part of the sear)
+    A = sum((s1 - s0) * dy for _, s0, s1 in strips)
+    if A <= 0:
+        return None
+    sc = sum((s1 * s1 - s0 * s0) / 2 * dy for _, s0, s1 in strips) / A
+    I = sum(((s1 - sc) ** 3 - (s0 - sc) ** 3) / 3 * dy for _, s0, s1 in strips)
+    e = max(max(abs(s0 - sc), abs(s1 - sc)) for _, s0, s1 in strips)
+    c = p0 + sc * t
+    return {"A": A, "c": c, "I": I, "e": e, "t": t, "strips_at_0": [(round(s0, 4), round(s1, 4)) for y, s0, s1 in strips if abs(y) < dy / 2]}
+
+
+def stress(props, C, F):
+    n = np.cross(np.append(props["t"], 0), [0, 0, 1])[:2]   # in-plane normal of the cut (unused sign)
+    N = abs(float(F @ (np.array([props["t"][1], -props["t"][0]]))))
+    r = C - props["c"]
+    M = abs(float(r[0] * F[1] - r[1] * F[0]))
+    return {"N": N, "M": M, "sigma_axial": N / props["A"], "sigma_bend": M * props["e"] / props["I"],
+            "sigma": N / props["A"] + M * props["e"] / props["I"]}
+
+
+def main(runs, out):
+    from px2_twin.sims.latch_contact.asbuilt_geometry import load_asbuilt
+    P = load_asbuilt()["Sear-1"]
+    S = np.array(P.pivot_B, float)
+    hole = next(f for b in P.bands for f in b.features if "blind" in f.key) if any(
+        "blind" in f.key for b in P.bands for f in b.features) else None
+    mouth, floor = np.array([-206.527, 12.534]), np.array([-204.779, 10.746])   # stack.blind_hole (CAD-02), B
+    rows = [json.loads(l) for l in open(runs)]
+    rows = [r for r in rows if r.get("design") in ("asbuilt16", "asbuilt17") and r.get("step_div") == 1.0
+            and not (r.get("kw") or {}) and r.get("latched_frame") and r["latched_frame"].get("contact_st_B")]
+    res = []
+    for r in rows:
+        lf = r["latched_frame"]
+        C = np.array(lf["contact_st_B"], float)
+        nvec = np.array(lf["fn_st_B"], float)
+        nvec = nvec / np.linalg.norm(nvec)
+        u = (C - S) / np.linalg.norm(C - S)
+        best = {}
+        for fr_sign in (+1, -1):
+            F = r["N_st"] * (nvec + fr_sign * r["mu"] * np.array([-nvec[1], nvec[0]]))
+            for hole_on in (True, False):
+                cuts = [("sweep", S + u * s) for s in np.arange(2.5, np.linalg.norm(C - S) - 0.3, 0.1)]
+                cuts += [("hole mouth", mouth), ("hole mid", (mouth + floor) / 2), ("hole floor", floor)]
+                for name, p0 in cuts:
+                    pr = cut_props(P, p0, u, hole_on)
+                    if pr is None:
+                        continue
+                    s = stress(pr, C, F)
+                    k = ("hole" if hole_on else "no hole", name if name != "sweep" else "sweep max")
+                    if k not in best or s["sigma"] > best[k]["sigma"]:
+                        best[k] = {**s, "A": pr["A"], "I": pr["I"], "e": pr["e"],
+                                   "at_B": [round(float(v), 3) for v in p0], "friction_sign": fr_sign}
+        res.append({"design": r["design"], "mu": r["mu"], "F_N": r["F_N"], "N_st": r["N_st"], "contact_st_B": lf["contact_st_B"],
+                    "cuts": {f"{a} / {b}": {kk: (round(vv, 4) if isinstance(vv, float) else vv) for kk, vv in v.items()}
+                             for (a, b), v in sorted(best.items())}})
+        print(r["design"], r["mu"], r["F_N"], r["N_st"], {f"{a}/{b}": round(v["sigma"], 1) for (a, b), v in sorted(best.items())}, flush=True)
+    allow = SY_7075 / SF_R9D
+    Path(out).write_text(json.dumps({"allowable_MPa_R9d": allow, "Sy_MPa": SY_7075, "rows": res}, indent=1))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])
