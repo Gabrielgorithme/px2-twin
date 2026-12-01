@@ -1,8 +1,8 @@
 {
  "task": "CAD-03",
- "state": "doing",
+ "state": "needs_audit",
  "audits": 0,
- "attempts": 1,
+ "attempts": 0,
  "history": [
   {
    "t": "2026-12-01T13:07:43+01:00",
@@ -24,10 +24,18 @@
    "to": "doing",
    "by": "CAD",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T16:23:26+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CAD",
+   "note": "P2, IF-3 (0.607), #9, #10 done and saved; list-only items listed; midarm stow fix not saved (SolidWorks crash, SUP 14:15 (a) fallback, part in pre-edit state) -> CAD-15; export pack stale until CAD-15; 1 test fails: drift stale gate on 2026-12-01_CAD-03_edits.json (CORE-1796135232)"
   }
  ],
  "branch": "task/CAD-03",
  "by": "CAD",
- "time": "2026-12-01T14:40:39+01:00",
- "note": ""
+ "time": "2026-12-01T16:23:26+01:00",
+ "note": "P2, IF-3 (0.607), #9, #10 done and saved; list-only items listed; midarm stow fix not saved (SolidWorks crash, SUP 14:15 (a) fallback, part in pre-edit state) -> CAD-15; export pack stale until CAD-15; 1 test fails: drift stale gate on 2026-12-01_CAD-03_edits.json (CORE-1796135232)",
+ "commit": "fe510ebf054c72db016997cdc62269d594db9108"
 }
