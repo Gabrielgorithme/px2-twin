@@ -1,0 +1,49 @@
+{
+ "task": "CORE-30",
+ "state": "done",
+ "audits": 1,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-12-01T16:39:21+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T17:14:07+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T17:16:55+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T17:42:14+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M2",
+   "note": "audit #1 pass"
+  },
+  {
+   "t": "2026-12-01T18:33:52+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
+  }
+ ],
+ "branch": "task/CORE-30",
+ "by": "SUP",
+ "time": "2026-12-01T18:33:52+01:00",
+ "note": "merged into main",
+ "commit": "4f7965fba469e51486ebbe0b4d3c880e1fbbda10",
+ "auditor": "AUD-M2"
+}
