@@ -1,7 +1,7 @@
 {
  "task": "CAD-03",
- "state": "needs_audit",
- "audits": 2,
+ "state": "doing",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -94,11 +94,39 @@
    "to": "needs_audit",
    "by": "CAD",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T22:20:34+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T22:50:48+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #3 pass"
+  },
+  {
+   "t": "2026-12-02T00:23:52+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "tests fail on main after merge:\nads/README.md', 'docs/cad/CAD-03_midarm_reads/fillet7_pre.json', 'docs/cad/CAD-03_midarm_reads/otherfeat_pre.json', 'docs/cad/CAD-03_midarm_reads/sketch1_pre.json']\n\ntests\\test_line_endings.py:125: AssertionError\n============================== warnings summary ======="
+  },
+  {
+   "t": "2026-12-02T00:26:21+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CAD",
+   "note": ""
   }
  ],
  "branch": "task/CAD-03",
  "by": "CAD",
- "time": "2026-12-01T21:57:56+01:00",
+ "time": "2026-12-02T00:26:21+01:00",
  "note": "",
  "commit": "8a700a54eb51aa50c793e82b9d3420d18793d807",
  "auditor": "AUD-M"

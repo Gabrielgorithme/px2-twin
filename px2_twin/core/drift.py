@@ -42,46 +42,82 @@ POSITIONS_FILE = "2026-11-30_CAD-00_positions.json"  # CAD-00 component transfor
 ASBUILT_FILE = "2026-12-01_asbuilt.json"  # CAD-02 as-built snapshot; without it its rows are `unread`
 PACK_DIR = "2026-11-30_v1"  # CAD-01 export pack in data/cad_exports/; without it its rows are `unread`
 
-# Every file in data/cad_snapshots/ this version knows about, with what it does with it.
-# A file not listed here makes the CLI stop with exit 3 (a CAD pass happened that drift has not seen).
-KNOWN_SNAPSHOTS = {
-    "2026-11-29_baseline.json": "the twin's CadSnapshot layer (frozen); checked beside the preset as cad_snapshot: rows",
-    ENVELOPE_FILE: "read: SolidWorks dimensions, pivots, plates, slots, midarm, lever, cable posts",
-    LATCH_FACES_FILE: "read: NutV2 side faces",
-    POSITIONS_FILE: "read: saved Load pose (rear, front and crank pin, lever pivot, R, L, alpha): front pin for the carriage and stow curve; "
-                    "components (closer-rod dowels, limbs, carriage pins, carriage plate): presence, suppression and position (CAD-00)",
-    "trigger_v3_candidate.json": "not a CAD reading: TRIG design candidate (latch profiles), not as-built",
-    "trigger_v3_midarm_keepout.json": "not a CAD reading: TRIG keep-out derived from the envelope",
-    "trigger_v3_spec_B.json": "not a CAD reading: TRIG profile spec, not as-built",
-    "2026-12-01_anchor_envelope.json": "not a CAD reading of twin parameters: CAD-10 cable-anchor envelope, derived from the "
-                                       "CAD-01 pack and the CAD-02 snapshot; read by STR, no twin parameter read from it",
-    ASBUILT_FILE: "read (CAD-02, as merged): y_extents (sliders, carriage plates, midarm levels), string_seat channel, lever_grip, "
-                  "materials, limb section and card, Load primary string sketch, cable posts, nut pivot, trigger blade front edge, "
-                  "PinPaths rear line (rear stop)",
-    "2026-12-01_asbuilt_2.json": "not read yet: CAD-09 second as-built read; readers come in CORE-13",
-    "2026-12-01_cam_grooves_hooks.json": "not read yet: CAD-11 cam groove tracks, hook bearing edge, right tip clamps; "
-                                         "readers come in CORE-25",
-    "2026-12-01_asbuilt_3.json": "not read yet: CAD-12 third latch read (nut-sear least distance, pivot pins, nut head "
-                                 "sections, trigger blend, TriggerSpringSupport, closer bushing, nut stop); no reader task yet",
-    "2026-12-01_CAD-03_edits.json": "not read yet: CAD-03 record of edits, partial, not a full as-built read (MidPlateV2 rear "
-                                    "relief and Sketch10 hole, A. Slider alignment, A. Arm Distance1 1.05, HandleStock excluded "
-                                    "from BOM); rows come in CORE-33",
-}
+# Classification of the CAD lane's folders (CORE-28). Every *.json in data/cad_snapshots/ and every entry of
+# data/cad_exports/ must have an entry in data/cad_snapshots/classification.json saying what drift does with it
+# ("read: ...", "not read yet: ...", "not a CAD reading: ..."). A file or entry with no classification makes the CLI
+# stop with exit 3 (a CAD pass drift has not seen). A missing or malformed classification file is an error
+# (ClassificationError, CLI exit 2), never an empty classification.
+#
+# Ownership: data/cad_snapshots/ is the CAD lane's path, so a CAD task that adds a snapshot or an export adds its own
+# entry to classification.json on its own branch; it does not need a CORE task. Reading a value from the new file
+# (a reader in read_cad and a FIELD_MAP / EXPLAINED change) is still a CORE task; until then the entry says
+# "not read yet". The files read by code below (READ_BY_CODE) must stay classified with an entry starting "read".
+CLASSIFICATION_FILE = SNAPSHOTS_DIR / "classification.json"
+CLASSIFICATION_KEYS = {"about", "version", "snapshots", "exports"}
+READ_BY_CODE = {"snapshots": (ENVELOPE_FILE, LATCH_FACES_FILE, POSITIONS_FILE, ASBUILT_FILE), "exports": (PACK_DIR,)}
 
-# Every entry of data/cad_exports/ this version knows about. An entry not listed here is a CAD export drift has not
-# seen, and the CLI stops with exit 3 exactly as for an unclassified snapshot file.
-KNOWN_EXPORTS = {
-    PACK_DIR: "read (CAD-01 pack): transforms.json + meshes (slider, carriage plate and limb extents), mass_properties.json "
-              "(material assignments, limb density)",
-    "2026-12-01_CAD-02_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-01_asbuilt.json, which is read",
-    "2026-12-01_CAD-09_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-01_asbuilt_2.json, "
-                             "which is not read yet (readers come in CORE-13)",
-    "2026-12-01_CAD-11_raw": "not read directly: the raw SolidWorks part reads behind "
-                             "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json, which is not read yet (readers come in CORE-25)",
-    "2026-12-01_CAD-12_raw": "not read directly: the raw SolidWorks part reads behind "
-                             "data/cad_snapshots/2026-12-01_asbuilt_3.json, which is not read yet (no reader task yet)",
-    "tools": "not a CAD reading: the CAD lane's builder and extraction scripts",
-}
+
+class ClassificationError(ValueError):
+    """data/cad_snapshots/classification.json is missing, not JSON, or not of the required shape."""
+
+
+def _no_duplicates(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise ClassificationError(f"duplicate key {k!r}")
+        out[k] = v
+    return out
+
+
+def load_classification(path: Path | None = None) -> tuple[dict[str, str], dict[str, str]]:
+    """(KNOWN_SNAPSHOTS, KNOWN_EXPORTS) from the classification file; raises ClassificationError on any defect.
+
+    Required shape: {"about": str, "version": 1, "snapshots": {name: description}, "exports": {name: description}},
+    names and descriptions non-empty strings, no duplicate keys, no other top-level key, and every file read by code
+    (READ_BY_CODE) classified with a description starting "read".
+    """
+    f = Path(path) if path is not None else CLASSIFICATION_FILE
+    try:
+        text = f.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise ClassificationError(f"{f}: cannot read the drift classification file ({type(exc).__name__}: {exc})") from exc
+    try:
+        raw = json.loads(text, object_pairs_hook=_no_duplicates)
+    except ClassificationError as exc:
+        raise ClassificationError(f"{f}: {exc}") from exc
+    except ValueError as exc:
+        raise ClassificationError(f"{f}: not valid JSON ({exc})") from exc
+    if not isinstance(raw, dict):
+        raise ClassificationError(f"{f}: top level must be an object")
+    if set(raw) != CLASSIFICATION_KEYS:
+        raise ClassificationError(f"{f}: top-level keys must be exactly {sorted(CLASSIFICATION_KEYS)}, got {sorted(raw)}")
+    if raw["version"] != 1:
+        raise ClassificationError(f"{f}: version {raw['version']!r} is not 1")
+    out = []
+    for key in ("snapshots", "exports"):
+        table = raw[key]
+        if not isinstance(table, dict) or not table:
+            raise ClassificationError(f"{f}: {key!r} must be a non-empty object of name: description")
+        for name, what in table.items():
+            if not name.strip() or not isinstance(what, str) or not what.strip():
+                raise ClassificationError(f"{f}: {key}[{name!r}] must be a non-empty description string")
+        for name in READ_BY_CODE[key]:
+            if not table.get(name, "").startswith("read"):
+                raise ClassificationError(f"{f}: {key}[{name!r}] is read by px2_twin/core/drift.py; its entry must exist and "
+                                          f"start with 'read', got {table.get(name)!r}")
+        out.append(dict(table))
+    return out[0], out[1]
+
+
+def __getattr__(name: str):
+    """KNOWN_SNAPSHOTS / KNOWN_EXPORTS: read from the classification file on every access (never cached, never empty)."""
+    if name == "KNOWN_SNAPSHOTS":
+        return load_classification()[0]
+    if name == "KNOWN_EXPORTS":
+        return load_classification()[1]
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 # Documents quoted for values no snapshot carries yet (OneDrive PX2 folder, read-only).
 DOC_CHANGES = "OneDrive PX2/Handoff_2026-11-29/CAD_CHANGES_2026-11-29.md (2026-11-30 06:44 copy, sections 1-10)"
@@ -1842,18 +1878,24 @@ def _snapshot_rows(cad: CadSnapshot, R: dict[str, CadReading]) -> list[Row]:
 # Snapshot freshness
 # --------------------------------------------------------------------------------------
 
-def newer_unread_snapshots(snapshot_dir: Path | None = None) -> list[str]:
-    """Snapshot files this version has not classified in KNOWN_SNAPSHOTS (CAD-02 and later passes)."""
+def newer_unread_snapshots(snapshot_dir: Path | None = None, classification: Path | None = None) -> list[str]:
+    """Snapshot files not classified in classification.json "snapshots" (CAD-02 and later passes).
+
+    Raises ClassificationError if the classification file is missing or malformed."""
+    known = load_classification(classification)[0]
     sdir = Path(snapshot_dir) if snapshot_dir else SNAPSHOTS_DIR
-    return sorted(p.name for p in sdir.glob("*.json") if p.name not in KNOWN_SNAPSHOTS)
+    return sorted(p.name for p in sdir.glob("*.json") if p.name not in known)
 
 
-def unclassified_exports(exports_dir: Path | None = None) -> list[str]:
-    """Entries of data/cad_exports/ this version has not classified in KNOWN_EXPORTS (a new CAD export pack, say)."""
+def unclassified_exports(exports_dir: Path | None = None, classification: Path | None = None) -> list[str]:
+    """Entries of data/cad_exports/ not classified in classification.json "exports" (a new CAD export pack, say).
+
+    Raises ClassificationError if the classification file is missing or malformed, even when the folder is absent."""
+    known = load_classification(classification)[1]
     edir = Path(exports_dir) if exports_dir else EXPORTS_DIR
     if not edir.exists():
         return []
-    return sorted(p.name for p in edir.iterdir() if p.name not in KNOWN_EXPORTS and not p.name.startswith("."))
+    return sorted(p.name for p in edir.iterdir() if p.name not in known and not p.name.startswith("."))
 
 
 def summarize(rows: list[Row]) -> dict[str, int]:

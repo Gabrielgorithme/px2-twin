@@ -6,9 +6,11 @@
     px2-twin drift --preset asbuilt_2026_11_30          # same thing through the twin CLI
 
 Exit codes: 0 no unexplained drift; 1 unexplained drift, or a CAD value the tool is built to read could
-not be read (status `unread`); 2 usage error, missing or unparsable snapshot file;
-3 a file in data/cad_snapshots/ is not classified in KNOWN_SNAPSHOTS, or an entry of data/cad_exports/ is not
-classified in KNOWN_EXPORTS, i.e. a CAD pass this version has not seen (use --allow-stale to run anyway).
+not be read (status `unread`); 2 usage error, missing or unparsable snapshot file, or a missing or malformed
+data/cad_snapshots/classification.json (also with --allow-stale);
+3 a file in data/cad_snapshots/ is not classified in classification.json "snapshots" (KNOWN_SNAPSHOTS), or an entry of
+data/cad_exports/ is not classified in its "exports" (KNOWN_EXPORTS), i.e. a CAD pass this version has not seen
+(use --allow-stale to run anyway). The CAD lane owns classification.json and adds its own entries (CORE-28).
 With --strict, rows whose CAD value is still pending also give exit 1.
 A match printed as MATCH-DOC rests on a value quoted from a document, not on a snapshot read.
 Logic and the field map live in px2_twin/core/drift.py.
@@ -22,7 +24,14 @@ import sys
 from pathlib import Path
 
 from px2_twin.core.cad_import import load_snapshot
-from px2_twin.core.drift import compare, newer_unread_snapshots, read_cad, summarize, unclassified_exports
+from px2_twin.core.drift import (
+    ClassificationError,
+    compare,
+    newer_unread_snapshots,
+    read_cad,
+    summarize,
+    unclassified_exports,
+)
 from px2_twin.core.engine import load_preset
 from px2_twin.core.paths import PRESETS_DIR
 
@@ -52,19 +61,29 @@ def run(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", dest="json_out", help="write all rows to this JSON file")
     ap.add_argument("--strict", action="store_true", help="pending CAD values also fail")
     ap.add_argument("--allow-stale", action="store_true", help="run even if a newer as-built snapshot is unread")
+    ap.add_argument("--classification", help="drift classification file (default data/cad_snapshots/classification.json)")
     ap.add_argument("--quiet", action="store_true", help="print only drift and explained rows")
     args = ap.parse_args(argv)
 
     sdir = Path(args.snapshot_dir) if args.snapshot_dir else None
     edir = Path(args.exports_dir) if args.exports_dir else None
-    unread = newer_unread_snapshots(sdir)
-    unread_exp = unclassified_exports(edir)
+    cls = Path(args.classification) if args.classification else None
+    try:
+        unread = newer_unread_snapshots(sdir, cls)
+        unread_exp = unclassified_exports(edir, cls)
+    except ClassificationError as exc:  # never skipped, --allow-stale included
+        print(f"error: ClassificationError: {exc}")
+        return 2
+    where = args.classification or "data/cad_snapshots/classification.json"
     if (unread or unread_exp) and not args.allow_stale:
         if unread:
-            print(f"STALE: snapshot file(s) {unread} are not classified in px2_twin/core/drift.py KNOWN_SNAPSHOTS.")
+            print(f"STALE: snapshot file(s) {unread} are not classified in {where} "
+                  "\"snapshots\" (KNOWN_SNAPSHOTS).")
         if unread_exp:
-            print(f"STALE: CAD export(s) {unread_exp} in data/cad_exports are not classified in px2_twin/core/drift.py KNOWN_EXPORTS.")
-        print("Add a reader (or classify the entry as not a CAD reading), or rerun with --allow-stale.")
+            print(f"STALE: CAD export(s) {unread_exp} in data/cad_exports are not classified in "
+                  f"{where} \"exports\" (KNOWN_EXPORTS).")
+        print("Classify each entry in data/cad_snapshots/classification.json (the CAD lane adds its own entries; "
+              "a reader for a new value is a CORE task), or rerun with --allow-stale.")
         return 3
 
     if args.all_presets:
