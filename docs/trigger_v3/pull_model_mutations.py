@@ -4,7 +4,7 @@ Each mutation puts one feed of what a run reports back on the legacy evaluator, 
 under <workdir>, and runs the TRIG-12 tests there (test_true_run_*, the governing and envelope tests). Every mutation
 must make them fail. About 1.5 min per mutation on Winder, one pytest at a time.
 
-    python docs/trigger_v3/pull_model_mutations.py . <workdir outside the repository>
+    python docs/trigger_v3/pull_model_mutations.py . <workdir outside the repository> [mutation names]
 
 M4p: latched forces, pull samples and scan-lattice peak all legacy (audit TRIG-12.2 M4'); M5: latched forces only
 (audit M5); M6: frames of the latch taking the load on the legacy evaluator; M7: the last held frame before the break
@@ -37,7 +37,10 @@ M = {
     'fi = {**fi, "F_trig_legacy": fi["F_trig"], "N_ns": env["N_ns"], "N_st": env["N_st"]}')],
 }
 data = subprocess.run(["git", "-C", str(clone), "archive", "HEAD"], capture_output=True, check=True).stdout
+only = sys.argv[3:]                 # optional: names of the mutations to run
 for name, reps in M.items():
+    if only and name not in only:
+        continue
     d = work / name
     if d.exists():
         shutil.rmtree(d)
@@ -50,7 +53,7 @@ for name, reps in M.items():
         t = t.replace(a, b)
     p.write_text(t, encoding="utf-8", newline="\n")
     r = subprocess.run([PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "px2_twin/sims/latch_contact/test_trig12.py",
-                        "-k", "true_run or reported or governing or envelope"], cwd=d, capture_output=True, text=True)
+                        "-k", "true_run or reported or governing or envelope or last_held"], cwd=d, capture_output=True, text=True)
     lines = [l for l in r.stdout.splitlines() if l.startswith(("FAILED", "E   ")) or "passed" in l or "failed" in l]
     print(name, "exit", r.returncode, "CAUGHT" if r.returncode else "NOT CAUGHT", flush=True)
     for l in lines[:6]:

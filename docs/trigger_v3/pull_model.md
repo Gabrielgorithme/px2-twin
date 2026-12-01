@@ -11,7 +11,8 @@ repository root:
 - `python docs/trigger_v3/pull_model_cases.py`: true runs (latch, pull to the break, release), v3 and as-built,
   517 and 600 N, mu 0.05 / 0.15 / 0.30. At the latched pose it also gives every model at r 38 with the springs
   x0 / x1 / x2, and the contact forces for the four friction senses x three string arms. Output
-  `pull_model_cases.json` (4 workers, 2 min 24 s on Winder).
+  `pull_model_cases.json` (4 workers, 2 min 12 s on Winder). Runs `hold_flat` / `hold_contact` / `hold_cad_seat`
+  force the hold test (the break) onto one string arm, for comparison.
 - `python docs/trigger_v3/pull_model_runmax.py`: N_ns and N_st over whole true runs (the latch taking the load, the
   latched pose, every pull pose), legacy against what the run reports. Output `pull_model_runmax.json` (3 workers,
   35 s).
@@ -30,7 +31,8 @@ repository root:
 | F1: R9 restatement incomplete; "no verdict flips" wrong | The table now has every figure on file for three designs: the merged v3 (02_profiles, 05_review, now with the nut blade rows 103 MPa and B3's 13.8 MPa), TRIG-03 A2 (its second submission and audit TRIG-03.2's F3 and F4 figures) and TRIG-03 A4 (its third submission, in audit). Figures computed from a run's largest N_ns (all TRIG-03's) are restated against the largest N_ns the run now reports, not with the latched ratio (section 4.2). One flip: A2's bond alone on its generated floors, 9.91 → **10.20 MPa > 10**. A4's bond alone at width 6.4 comes to **9.99 MPa against 10** (0.08 % margin). My first rework told TRIG-03 "9.987" for A2's nominal footprint; that applied the latched ratio 1.068 to a creep transient and is corrected to 9.62 (section 4.2). | section 4.2; `pull_model_r9.py`, `pull_model_runmax.py` |
 | F2: no test on what a run reports | `test_true_run_reports_the_governing_pull_and_the_force_envelope`: a true run (TwinEngine, v3, 517 N, mu 0.15) must report the largest pull of every model (35.48 N, not legacy 27.14) in the output, the scorecard row and every pull sample, the force envelope in `latched_N_ns_N` / `latched_N_st_N`, the Hertz row and the frames, and every held frame at ≥ 0.99 × the latched N_ns. Mutation check (section 8): the audit's M4′ and M5 and four more are each caught. | `test_trig12.py` |
 | F3: CRLF outputs | The four writers pass `newline="\n"`; the JSON are LF and regenerated. | the scripts |
-| Found while doing F1 | Two kinds of frame still read the legacy evaluator. (1) The frames of the latch taking the load (pull_away, before the last): flat 8.5 arm, whose value moves to 8.807 mm while the simulated string slides on the v3 slope. That transient is TRIG-03's 949.2 / 956.0 N. (2) The last held pose before the break: 915.0 N where the envelope is 977.8 N. Both now carry the governing string torque: `_settling_forces` for (1), the same envelope as every pull sample for (2). No run result changes: `pull_model_cases.json` is bit-identical before and after this change. | `sim.py`: `_settling_forces`, `_static_pull`; `_eval_trigger_forces(tau_str=)` |
+| Found while doing F1 | Two kinds of frame still read the legacy evaluator. (1) The frames of the latch taking the load (pull_away, before the last): flat formula, whose arm is 8.807 mm when the latch first takes the load and 8.500 once the simulated string has slid down the v3 slope. That transient is TRIG-03's 949.2 / 956.0 N. (2) The last held pose before the break: 915.0 N where the envelope is 977.8 N (600 N, mu 0.30, at the contact-arm break). Both now carry the governing string torque: `_settling_forces` for (1), the same envelope as every pull sample for (2). No run result changes: `pull_model_cases.json` is bit-identical before and after this change. | `sim.py`: `_settling_forces`, `_static_pull`; `_eval_trigger_forces(tau_str=)` |
+| The hold test (the break) on the contact arm is facet-dependent | The contact arm of the simulated seat is 6.329 mm at the export's k 1 and 6.073 converged. With it the break moved by 0.0012° (mu 0.30) to 0.0076° (mu 0.05) between k 1 and k 4, against TRIG-11's 0.001°. TRIG-11's test failed on the merged code (full suite, commit 60c023f). The hold test now uses the flat formula, as main does, until `seat_is_cad` (TRIG-14). The break is main's (517 N: 3.378 / 3.759 / 4.311°). Peaks, forces, R8 and R9 are unchanged. Decision logged (TRIG, reversible). | section 6; `sim.py`: `_hold_string_mode`, `hold_string_mode` |
 | Merged main (TRIG-11, exact nut-sear contact) | Every JSON regenerated. The v3 legacy pull is now the flat-arm statics with the nut-sear friction reversed **exactly** (27.1443 N both, at mu 0.15): the 0.05° probe that made the 0.1 % difference is gone. | sections 2-7 |
 
 ## 0. What the first rework changed (audit TRIG-12.1)
@@ -48,7 +50,7 @@ Numbers in this table are that submission's, on the code before TRIG-11.
 
 | | |
 |---|---|
-| Retained model (physics) | The contact-constrained statics (`_LatchSim._finger_torque`). Friction acts against the slip of the solved release motion; the string torque comes from the solved string contact (`_string_torque`, mode `contact`). It is the only model whose finger work equals string work (from the string travel) + spring work + friction work, to 0.01 % (section 3). |
+| Retained model (physics) | The contact-constrained statics (`_LatchSim._finger_torque`). Friction acts against the slip of the solved release motion; the string torque comes from the solved string contact (`_string_torque`, mode `contact`). It is the only model whose finger work equals string work (from the string travel) + spring work + friction work, to 0.002 % (section 3). The break (hold test) uses the flat formula, as on main, until the seat is the CAD's: today's contact arm depends on the export's facet resolution (section 6). |
 | Kept as labelled comparison | `legacy` (the old evaluator, with the nut-sear friction reversed); `statics_flat` (string arm 8.5, TRIG-01 as merged); `statics_cad_seat` (string arm of the CAD NutV2 groove, 9.0831 mm). Every pull sample carries all four (`F_models_N`), and the output carries `peak_pull_models_N` and `latched_pull_models`. |
 | What R8 is judged on | `governing`: **the largest pull of every model while the simulated string seat is not the CAD's**. `seat_is_cad` tests that the contact arm is within `SEAT_MATCH_TOL_MM` (0.05) of `CAD_STRING_SEAT_ARM_MM` (9.0831) and that the string is off the floor. Once it holds, R8 uses the larger of `statics` and `statics_cad_seat`. Today `seat_is_cad` is false on both presets (v3: 6.329 mm, string wedged on the floor; as-built: 8.475 mm), so R8 reads the CAD-arm model, which is the largest everywhere. The rule depends on the geometry, not on an audit verdict. It changes only when TRIG-14 puts the CAD NutV2 outline about the CAD bore and the contact arm comes out at the CAD value. |
 | Forces reported (`latched_N_ns_N`, `latched_N_st_N`, the Hertz row, and `N_ns_N` / `N_st_N` of every sample) | `force_envelope`: the largest N_ns and N_st over the four friction senses at both contacts and over the governing models (legacy included while it governs). A held pose is static, so its friction sense depends on how it was reached: settling onto the sear, pulling, or easing off. Any of the four senses can be present. v3, 517 N, mu 0.15: N_ns 799.9 N (rest sense, CAD arm) and N_st 292.0 N (pull sense, CAD arm), against 748.6 / 214.8 N from the legacy evaluator. `latched_force_envelope` records where each comes from. The frames of the latch taking the load carry the legacy evaluator with the string torque of the governing models (`_settling_forces`, section 0b). |
@@ -155,7 +157,7 @@ top at 23.0: no floor contact, no wedge.
 |---|---|---|
 | CAD bore B(-185.9867, 16.0) | **9.0831 mm** (±0.033 mm per degree of nut rotation from the saved pose) | CAD; `CAD_STRING_SEAT_ARM_MM`, recomputed in `test_cad_string_seat_arm_from_the_snapshot` |
 | z 17.0 (the simulator's old pivot, TRIG-14 open) | 8.0831 mm | CAD outline about the wrong pivot |
-| simulated v3 nut (baseline polygon placed about z 16) | 6.329 mm, string wedged on the assumed floor | simulated |
+| simulated v3 nut (baseline polygon placed about z 16) | 6.329 mm, string wedged on the assumed floor (export k 1, the mechanics' resolution; 6.073 mm converged, k ≥ 8) | simulated |
 | simulated as-built nut (baseline polygon about z 17) | 8.475 mm, string in the groove | simulated |
 
 So the CAD does **not** show the lower torque. On the CAD part the arm is 9.083 mm: 7 % above the old 8.5 and 44 %
@@ -164,7 +166,8 @@ polygon (`CadSnapshot.latch.nut_poly_rel`, drawn about z 17, not the CAD NutV2 o
 which drops its string seat by 1 mm onto a sloping face.
 
 Hence:
-- The hold test uses the contact torque. That is what the simulated geometry does, and the work test holds.
+- The hold test (the break) uses the flat formula, as on main, until the seat is the CAD's (section 6, rework 2).
+  The contact torque is the retained model for the pull comparison and the work balance.
 - R8 reads the largest model, and the forces read the envelope (section 1), until the simulated seat is the CAD's
   (`seat_is_cad`).
 
@@ -218,8 +221,9 @@ Three designs are listed, because their figures are all on file:
   that pose, same code (section 4.1): N_ns 1.0686 = 9.0831 / 8.5 at every mu; N_st 1.157-1.764.
 - TRIG-03's figures were computed from the largest N_ns of a whole run: 956.0 N at 600 N and 823.8 N at 517 N, mu
   0.30, read from the frames before TRIG-11 was merged. Those maxima are not at the latched pose. They are a transient
-  of the flat formula while the latch takes the load: the formula's arm, the string height above the nut pivot, rises
-  from 8.500 to 8.807 mm while the simulated string slides on the v3 nut's sloped face (table below, column 3; 949.2 /
+  of the flat formula while the latch takes the load: the formula's arm, the string height above the nut pivot, is
+  8.807 mm when the latch first takes the load and 8.500 mm once the simulated string has slid down the v3 nut's
+  sloped face (table below, column 3; 949.2 /
   817.9 N on today's code, the values TRIG-03 quotes for the merged code). The CAD groove's arcs are concentric, so its
   arm is 9.0831 mm wherever the string sits. With the governing string torque those frames read 979.0 N, and the
   largest N_ns of the run is a pull pose near 3°: **983.8 N** at 600 N, **847.7 N** at 517 N. TRIG-03's figures are
@@ -430,17 +434,45 @@ All forces in N, from `pull_model_r8.json` (`rows`).
 **Dry and oil.** Dry (mu 0.30) is reported in every case, as asked. On v3 at 517 N the sear-trigger contact needs oil
 even before R8 (TRIG-01: R4 and R7). R8 adds that v3 fails at mu 0.15 too, so oil alone does not make v3 pass R8.
 
-**Break angle and the string torque.** The hold test uses the retained model, and the break moves with the string
-arm. v3, 517 N, arm 6.329 / 8.5 / 9.083 mm (`pull_model_cases.json`, string modes contact / flat / cad_seat):
-- mu 0.05: 3.424 / 3.378 / 3.369°;
-- mu 0.15: 3.811 / 3.759 / 3.750°;
-- mu 0.30: 4.381 / 4.311 / 4.299°.
+**Break angle and the string torque (rework 2).** The break is where the hold test, the sign of the finger torque,
+first fails. Its string torque is `_hold_string_mode`: the flat formula (8.5 mm) while the simulated seat is not the
+CAD's, as on main, and the solved string contact once it is (TRIG-14). v3, 517 N, breaks with the hold test on each
+arm (`pull_model_cases.json`, runs `hold_flat` / `hold_contact` / `hold_cad_seat`; the base runs are `hold_flat`):
 
-The flat column is TRIG-01's model on the code after TRIG-11 (TRIG-03 reports the same 3.378 / 3.759 / 4.311°). The
-retained model moves it by +0.046 / +0.052 / +0.070°; the CAD arm would move it by -0.009 / -0.010 / -0.011°.
-Step-independence (TRIG-01) is unaffected, because the arm is a property of the pose. Audit TRIG-12.1 reproduced the
-break to 0.0002° at the quarter step, and audit TRIG-12.2 the forces and pulls at a quarter step (both on the code
-before TRIG-11).
+| mu | flat 8.5 (used; main, TRIG-01 / TRIG-11 as audited) | contact 6.329 (the first two submissions) | CAD 9.083 |
+|---|---|---|---|
+| 0.05 | **3.378** | 3.424 | 3.369 |
+| 0.15 | **3.759** | 3.811 | 3.750 |
+| 0.30 | **4.311** | 4.381 | 4.299 |
+
+Facet resolution of the exported outlines (TRIG-11's test `test_exact_contact_does_not_depend_on_the_facets`, nominal
+instance; my runs, k = export facets per arc; the mechanics run at k 1):
+
+| hold-test arm | contact arm k 1 / 2 / 4 / 16 | break mu 0.30, k 1 → k ≥ 4 | break mu 0.05, k 1 → k ≥ 4 |
+|---|---|---|---|
+| contact | 6.3287 / 6.0826 / 6.0744 / 6.0734 mm | 4.38086 → 4.38208° (+0.00122) | 3.42407 → 3.43164° (+0.00757) |
+| flat 8.5 | - | 4.31055° at every k | 3.37769° at every k |
+| CAD 9.0831 | - | 4.29907° at every k | 3.36890° at every k |
+
+Why the flat arm, until TRIG-14:
+- The contact arm of today's seat is a discretization result. The string sits on a faceted arc of the baseline nut
+  polygon: 6.329 mm at k 1, converged 6.073 mm, 4.2 % apart. The break moves with it beyond TRIG-11's stated 0.001°.
+  On the merged code with the contact-arm hold test, TRIG-11's test fails (+0.00122° at mu 0.30); the full suite on
+  commit 60c023f showed it.
+- The CAD arm is facet-free, but on the simulated kinematics it breaks 0.009-0.011° earlier than main. That shrinks
+  the R4 / R6 windows (50 % of the break) against what is merged, a relaxation on the trigger that is not mine to
+  decide.
+- The flat arm is facet-free and leaves the break exactly where main and TRIG-01's audit have it. Nothing in force
+  moves. Its string torque is not the CAD's, but only the break uses it: R8 and every reported force read the
+  governing models.
+- Against my first two submissions the break is 0.046-0.070° earlier. Those submissions were never merged, and their
+  later break rested on the facet-dependent arm.
+- When TRIG-14 puts the CAD NutV2 outline about the CAD bore and `seat_is_cad` holds, the hold test switches to the
+  contact arm by itself. TRIG-11's facet test must then pass on that outline.
+
+Step-independence (TRIG-01) is unaffected, because the arm is a property of the pose. The peaks, the latched forces
+and the run maxima do not depend on the hold-test arm. R8 and R9 come out identical with the contact-arm and flat-arm
+hold tests: `pull_model_r8.py` and `pull_model_r9.py` print the same tables.
 
 ## 7. Levers (for TRIG-04)
 
@@ -504,8 +536,10 @@ The design change itself is TRIG-04, the blade shape CAD-05.
   torque, not the envelope over four friction senses: nobody is pulling the trigger while the latch takes the load.
   Their N_ns (979.0 N at 600 N, mu 0.30) is below the latched envelope (979.4 N) and the run's largest (983.8 N), so
   no maximum depends on that choice.
-- After the frame change (section 0b) the 18 true runs were rerun and `pull_model_cases.json` came out bit-identical;
-  the convergence of the frames themselves (a quarter step) was not rerun.
+- After the frame change (section 0b) the 18 true runs were rerun and `pull_model_cases.json` came out bit-identical.
+  On the final code (flat-arm hold test), v3 at 600 N, mu 0.15 / 0.30, with the travel and trigger steps halved twice:
+  the break, every model's peak, the latched forces and the creep frames are identical, and the frames' largest N_ns
+  moves 983.8 → 983.9 N (finer trigger grid near the maximum). Not repeated for the as-built preset.
 - The finger band, the pad width, the force directions, both spring torques and the friction values are `assumed`.
   The arms are taken on the trigger at its CAD saved pose (trigger 0). During the pull the trigger turns up to the break (1.4–10.5°) and the
   arm at the seat grows by about 0.43 mm per degree, so trigger 0 is the worst case for the upper limits.

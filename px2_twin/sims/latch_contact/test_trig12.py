@@ -223,3 +223,21 @@ def test_true_run_reports_the_governing_pull_and_the_force_envelope():
     held = [f for f in o["frames"] if (f["phase"] == "pull_away" and f["N_ns_N"] > 0.0) or f["phase"] == "trigger_pull"]
     assert len(held) > 40
     assert min(f["N_ns_N"] for f in held) >= 0.99 * o["latched_N_ns_N"]
+
+
+def test_last_held_frame_before_the_break_carries_the_envelope():
+    # F2 (mutation M7): the frame of the last held pose before the break carries the envelope, not the legacy
+    # evaluator (0.93 x the latched N_ns there). At mu 0.30 that pose is off the output grid (break 4.311 deg, last
+    # held scan point 4.297 deg, grid 0.125 deg), so the run writes it as an extra frame
+    from px2_twin.core.cad_import import load_snapshot
+    from px2_twin.core.engine import load_preset
+    d = load_preset("trigger_v3_candidate")
+    d.latch.mu = 0.30
+    sim = S._LatchSim(S._build_latch_cfg(d, load_snapshot()))
+    res, frames, curve = sim.auto_test(travel_step=float(d.solver.latch_travel_step_mm), f_string=F, lt_spec=d.latch,
+                                       trigger_step_deg=float(d.solver.latch_trigger_step_deg))
+    last = [f for f in frames if f.phase == "trigger_pull"][-1]
+    held = [s for s in curve if s.sear_held]
+    assert held[-1].trigger_deg + 1e-6 < last.trigger_deg < res["sear_break_deg"]      # the extra pre-break frame
+    assert last.N_ns_N >= 0.99 * res["latched_fi"]["N_ns"]
+    assert last.N_st_N >= held[-1].N_st_N - 1.0                                       # N_st grows toward the break
