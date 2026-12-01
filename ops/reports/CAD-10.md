@@ -1,5 +1,5 @@
 # CAD-10 Cable-anchor envelope and limb width room (read-only)
-Branch `task/CAD-10`, 2026-12-01, MSI. Revision 3: answers audit `ops/audits/CAD-10.2.md` (REWORK, two findings). Three rework commits on top of revision 2. Earlier reports: `ops/reports/_archive/CAD-10_v1_2026-12-01.md`, `CAD-10_v2_2026-12-01.md` (v2 holds the answers to audit CAD-10.1, all confirmed fixed by audit 2).
+Branch `task/CAD-10`, 2026-12-01, MSI. Revision 3: answers audit `ops/audits/CAD-10.2.md` (REWORK, two findings). Three rework commits on top of revision 2; resubmitted after CORE-23 merged (no content change). Earlier reports: `ops/reports/_archive/CAD-10_v1_2026-12-01.md`, `CAD-10_v2_2026-12-01.md` (v2 holds the answers to audit CAD-10.1, all confirmed fixed by audit 2).
 
 SolidWorks was not opened and the lock was not taken: everything comes from the export pack and from CAD-02's merged snapshot.
 
@@ -77,12 +77,11 @@ SolidWorks was not opened and the lock was not taken: everything comes from the 
 - **Free z band: PASS for Load, Preload, the simulated stroke, CAD-02's full-draw placement and the rear stop.** `passes.py`, `fulldraw.py`; doc §2, §2b. Limit: two placed poses, not a SolidWorks solve.
 - **Three moved anchors: PASS.** Inside or outside, in the way, nearest point with margin, what the cable crosses, for the pair of posts. B(−165, −15) is reported not feasible. `anchors.py`, `anchors2.py`, `search165.py`; doc §1.
 - **Limb width room: PASS.** Unchanged. `limbw.py`, `contact.py`; doc §4.
-- **Provenance; sources; pytest green: FAIL on pytest, not on this task's content. Not submitted until it is green.**
+- **Provenance; sources; pytest green: PASS.**
   - Provenance and sources: PASS (every value in the json carries its source; labels as in the header).
-  - `python -m pytest -q` on the final tree: **278 passed, 1 failed**, exit 1 (log `CAD.scratch/pytest_cad10_r3.txt`).
-  - The failure is `tests/test_drift.py::test_cad02_snapshot_and_cad01_pack_are_classified_and_read`: `tools/drift.py` exits 3 because `2026-12-01_anchor_envelope.json` is not listed in `KNOWN_SNAPSHOTS` of `px2_twin/core/drift.py`. That gate came in with CORE-09, after audit 2 (which had 173 tests green). The file is this task's required output; `drift.py` and the test are CORE's.
-  - Nothing was edited to get round it. Request **CORE-1796110814** asks for one entry in `KNOWN_SNAPSHOTS` ("not a CAD reading"). Blocker event recorded.
-  - Shown without editing: `python -m tools.drift --preset asbuilt_2026_12_01 --quiet --allow-stale` exits 1, which is what the test expects; and with the key added in memory only, all 127 tests of `tests/test_drift.py` pass.
+  - `python -m pytest -q` on the final tree, after merging origin/main with CORE-23: **365 passed, 0 failed**, exit 0 (log `CAD.scratch/pytest_cad10_r3b.txt`; pytest prints no count line with `-q` twice, the count is the 365 progress dots, none F or E).
+  - Request **CORE-1796110814** was done by CORE-23 (state `done`, merged into main): `px2_twin/core/drift.py` now lists `2026-12-01_anchor_envelope.json` in `KNOWN_SNAPSHOTS` as "not a CAD reading". The earlier failure (`tests/test_drift.py::test_cad02_snapshot_and_cad01_pack_are_classified_and_read`, 278 passed / 1 failed, log `CAD.scratch/pytest_cad10_r3.txt`) is gone. Nothing in this lane's content was edited to get there.
+  - The merges of origin/main since revision 3 (`c7e4c1a..HEAD`) touched none of `px2_twin/sims/draw_force`, `data/cad_exports`, `data/cad_snapshots`, `docs/cad` (`git diff --stat c7e4c1a HEAD -- <those>` prints nothing). The chain rerun after the 10:02 merge (`CAD.scratch/cad10_r11`) gave a byte-identical snapshot and figure.
   - The tools of this task are not imported by any test.
   - Reproduction and convergence: last section.
 
