@@ -1,6 +1,6 @@
 {
  "task": "BAL-08",
- "state": "doing",
+ "state": "needs_audit",
  "audits": 0,
  "attempts": 0,
  "history": [
@@ -10,10 +10,18 @@
    "to": "doing",
    "by": "BAL",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T15:38:35+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "BAL",
+   "note": ""
   }
  ],
  "branch": "task/BAL-08",
  "by": "BAL",
- "time": "2026-12-01T14:23:13+01:00",
- "note": ""
+ "time": "2026-12-01T15:38:35+01:00",
+ "note": "",
+ "commit": "b6944690f2306b53a60ae4be91bb406397375dd6"
 }
