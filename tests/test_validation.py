@@ -489,8 +489,9 @@ def test_record_attributes_files_to_the_audited_commit(tmp_path):
     reg = V.record("STR-11", state["commit"], sims=["draw_force"], path=p)
     rec = reg["sims"]["draw_force"]
     now, deps = V.code_files("draw_force")
+    at = V._Tree(PROJECT_DIR, state["commit"])  # sha None for a file added after STR-11 (e.g. STR-10's root.py)
     for path, f in rec["files"].items():
-        assert (f["task"] == "STR-11") == (V.sha256_bytes(_git("show", f"{state['commit']}:{path}")) == now[path]), path
+        assert (f["task"] == "STR-11") == (at.sha(path) == now[path]), path
         assert (f.get("via") == "import") == (path in deps), path
     assert rec["audits"][0]["audit_report"] == "ops/audits/STR-11.1.md"
     with pytest.raises(ValueError):
