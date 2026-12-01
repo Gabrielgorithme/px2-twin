@@ -10,6 +10,7 @@ from scipy.optimize import fsolve
 
 from px2_twin.core.registry import SimModule
 from px2_twin.core.schema import CadSnapshot, CamGeometry, CheckResult, DesignSpec
+from px2_twin.core.sections import limb_second_moment
 from px2_twin.sims.draw_force.root import RootModel, RootOption, TipGrip
 from px2_twin.sims.draw_force.schema import BraceState, DrawForceOutput, DrawPoint
 
@@ -175,15 +176,14 @@ def _lever_arm(axle: np.ndarray, t: np.ndarray, u: np.ndarray) -> float:
 
 
 def _compute_I(width: float, thickness: float, mode: str) -> float:
-    i_25 = 20.0 * 5.0**3 / 12.0 + math.pi * 5.0**4 / 64.0
-    if mode == "scaled_25mm":
-        return i_25 * (width / 25.0) * (thickness / 5.0) ** 3
-    if mode == "stadium":
-        flat = max(0.0, width - thickness)
-        return flat * thickness**3 / 12.0 + math.pi * thickness**4 / 64.0
-    if mode == "rectangular":
-        return width * thickness**3 / 12.0
-    raise ValueError(f"Unknown limb section_mode: {mode}")
+    """Second moment of one limb, mm^4: px2_twin.core.sections.limb_second_moment (STR-06, CORE-08).
+
+    The core function is the single definition for every mode. Its first three branches are written
+    expression-for-expression like the copy this function held before STR-06, so those modes are
+    bit-identical (tests/test_sections.py and px2_twin.sims.string_opt.bit_identity). ``ripped_one_edge``
+    is a 25 mm stadium stock strip ripped on one edge to ``width``; it raises outside t/2 <= w <= 25 - t/2.
+    """
+    return limb_second_moment(width, thickness, mode)
 
 
 def _compute_A(width: float, thickness: float, mode: str) -> float:
@@ -196,6 +196,9 @@ def _compute_A(width: float, thickness: float, mode: str) -> float:
         return flat * thickness + math.pi * thickness**2 / 4.0
     if mode == "rectangular":
         return width * thickness
+    if mode == "ripped_one_edge":
+        # flat (w - t/2) x t plus one half-disc of radius t/2 (STR-06; same section as core.sections)
+        return (width - thickness / 2.0) * thickness + math.pi * thickness**2 / 8.0
     raise ValueError(f"Unknown limb section_mode: {mode}")
 
 
@@ -203,7 +206,7 @@ class DrawForceSim(SimModule):
     name = "draw_force"
     label = "Limbs, Cams & Strings (XY)"
     plane = "XY"
-    version = "1.1.0"  # STR-09: outputs added (over-travel on the hooks, membrane strain, kink y); points unchanged
+    version = "1.1.1"  # STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
     requires = []
     design_sections = ("limbs_strings", "limits", "solver", "carriage", "plates_sliders")
     OutputModel = DrawForceOutput
@@ -849,7 +852,9 @@ class DrawForceSim(SimModule):
                 unit="N",
                 margin=round(brace.Tp_N, 1),
                 status="PASS" if brace.Tp_N > 0.0 else "FAIL",
-                validation_level=ls.E_provenance,
+                # STR-06: a computed force is a simulation whatever the provenance of E; E's provenance is
+                # reported through core.calibration check_inputs and in the note (SUP 2026-12-01 06:55)
+                validation_level="simulated",
                 fix_id="#29",
                 note=f"Forces use E={ls.E_GPa} GPa ({ls.E_provenance}; hang test #33 pending).",
             ),
@@ -862,7 +867,7 @@ class DrawForceSim(SimModule):
                 unit="N",
                 margin=round(brace.Ts_N, 1),
                 status="PASS" if brace.Ts_N > 0.0 else "FAIL",
-                validation_level=ls.E_provenance,
+                validation_level="simulated",  # STR-06, as draw_brace_tension
                 fix_id="#29",
                 note="Slack rule applies to both strings; Ts = -Tp*dp/ds at brace (STR-01).",
             ),

@@ -1,6 +1,6 @@
 {
  "task": "TRIG-18",
- "state": "audited",
+ "state": "done",
  "audits": 1,
  "attempts": 0,
  "history": [
@@ -31,12 +31,19 @@
    "to": "audited",
    "by": "AUD-M2",
    "note": "audit #1 pass"
+  },
+  {
+   "t": "2026-12-01T08:44:16+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/TRIG-18",
- "by": "AUD-M2",
- "time": "2026-12-01T08:01:58+01:00",
- "note": "audit #1 pass",
+ "by": "SUP",
+ "time": "2026-12-01T08:44:16+01:00",
+ "note": "merged into main",
  "commit": "aecda166e2418311bfd74bff8cab96c1411d440a",
  "auditor": "AUD-M2"
 }

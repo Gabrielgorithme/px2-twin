@@ -1,7 +1,7 @@
 {
  "task": "TRIG-03",
- "state": "doing",
- "audits": 0,
+ "state": "rework",
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -10,10 +10,54 @@
    "to": "doing",
    "by": "TRIG",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T09:21:05+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T09:23:16+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T09:50:15+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W2",
+   "note": "audit #1: rework, see ops/audits/TRIG-03.1.md"
+  },
+  {
+   "t": "2026-12-01T10:23:43+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T10:36:12+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "TRIG",
+   "note": "B3 (nut catch blade, outboard retention) cannot be closed with 0.65 knife-blade inserts in the current nut layout. Audit TRIG-03.1 F1-F4 accepted. (1) Tip step: the shoulder flat needs h >= 0.274 (<= 250 MPa with all 286.8 N of drag at 600 N mu 0.30), and R9b under the thinned tip at the end of the "
+  },
+  {
+   "t": "2026-12-01T11:29:13+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "Gabriel decided 11:24 (request SUP-1796120682): option A. Hardened ground steel insert >= 1.0 mm thick replaces the 0.65 knife blade; tip step h = 0.35 (0.65 tip); blade lengthened to s_in = 2.88. Departure from brief 2.1 is his, logged by SUP. Close B3 with this geometry; report flat and tip stress"
   }
  ],
  "branch": "task/TRIG-03",
- "by": "TRIG",
- "time": "2026-12-01T08:24:44+01:00",
- "note": ""
+ "by": "SUP",
+ "time": "2026-12-01T11:29:13+01:00",
+ "note": "Gabriel decided 11:24 (request SUP-1796120682): option A. Hardened ground steel insert >= 1.0 mm thick replaces the 0.65 knife blade; tip step h = 0.35 (0.65 tip); blade lengthened to s_in = 2.88. Departure from brief 2.1 is his, logged by SUP. Close B3 with this geometry; report flat and tip stresses at 517 and 600 N, mu 0.30 dry; pocket must be closed both ends (bond not the only retention). No rule on nut/sear relaxed.",
+ "commit": "b6af38c0e28606183b22361bfbd4f089dd49a131",
+ "auditor": "AUD-W2"
 }

@@ -1,7 +1,7 @@
 {
  "task": "BAL-02",
- "state": "auditing",
- "audits": 1,
+ "state": "doing",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -52,12 +52,61 @@
    "to": "auditing",
    "by": "AUD-W2",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T08:38:30+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W2",
+   "note": "audit #2: rework, see ops/audits/BAL-02.2.md"
+  },
+  {
+   "t": "2026-12-01T08:41:29+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T09:34:20+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T09:34:33+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T10:03:09+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-M",
+   "note": "failed audit 3 times; see ops/audits/BAL-02.*.md"
+  },
+  {
+   "t": "2026-12-01T11:05:09+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 11:10 (audit BAL-02.3, two small findings, approach right). Fix only these, nothing else: (1) the closure's stated band must hold everywhere in its stated domain on a dense grid (EA 100-1200 kN, zeta 0.02-0.2, bolts 2-30 g). Either raise CLOSURE_ZETA_MIN to where the band holds (auditor: 0.05 gi"
+  },
+  {
+   "t": "2026-12-01T11:09:59+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
   }
  ],
  "branch": "task/BAL-02",
- "by": "AUD-W2",
- "time": "2026-12-01T08:05:01+01:00",
+ "by": "BAL",
+ "time": "2026-12-01T11:09:59+01:00",
  "note": "",
- "commit": "3ce7c6611f9bd71a59cc6bb16586eac0c56e4d9e",
- "auditor": "AUD-W2"
+ "commit": "cb0a7050dada6d2d86c47100b50c2e4d3d826be8",
+ "auditor": "AUD-M"
 }

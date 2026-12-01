@@ -1,0 +1,1342 @@
+{
+ "snapshot": "data\\cad_snapshots\\2026-12-01_asbuilt.json",
+ "provenance": "derived from CAD geometry; simulator outlines as the presets give them",
+ "areas": [
+  {
+   "part": "NutV2-1",
+   "y": -3.4,
+   "key": "latch_polygons.parts.NutV2-1.layers[0]",
+   "area_reader": 111.3042,
+   "area_snapshot": 111.304,
+   "diff": 0.0002,
+   "exact": true,
+   "polyline_edges": 0,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0,
+   "tolerance": 0.0049
+  },
+  {
+   "part": "NutV2-1",
+   "y": -1.5,
+   "key": "latch_polygons.parts.NutV2-1.layers[1]",
+   "area_reader": 11.1999,
+   "area_snapshot": 11.2,
+   "diff": -0.0001,
+   "exact": true,
+   "polyline_edges": 0,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0,
+   "tolerance": 0.0015
+  },
+  {
+   "part": "NutV2-1",
+   "y": 1.5,
+   "key": "latch_polygons.parts.NutV2-1.layers[2]",
+   "area_reader": 11.1999,
+   "area_snapshot": 11.2,
+   "diff": -0.0001,
+   "exact": true,
+   "polyline_edges": 0,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0,
+   "tolerance": 0.0015
+  },
+  {
+   "part": "NutV2-1",
+   "y": 3.4,
+   "key": "latch_polygons.parts.NutV2-1.layers[3]",
+   "area_reader": 111.3042,
+   "area_snapshot": 111.304,
+   "diff": 0.0002,
+   "exact": true,
+   "polyline_edges": 0,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0,
+   "tolerance": 0.0049
+  },
+  {
+   "part": "Sear-1",
+   "y": -5.25,
+   "key": "latch_polygons.parts.Sear-1.layers[0]",
+   "area_reader": 122.6634,
+   "area_snapshot": 122.663,
+   "diff": 0.0004,
+   "exact": true,
+   "polyline_edges": 0,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0,
+   "tolerance": 0.005
+  },
+  {
+   "part": "Sear-1",
+   "y": 5.25,
+   "key": "latch_polygons.parts.Sear-1.layers[1]",
+   "area_reader": 122.6634,
+   "area_snapshot": 122.663,
+   "diff": 0.0004,
+   "exact": true,
+   "polyline_edges": 0,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0,
+   "tolerance": 0.005
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[0]",
+   "area_reader": 652.7005,
+   "area_snapshot": 652.702,
+   "diff": -0.0015,
+   "exact": true,
+   "polyline_edges": 0,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0,
+   "tolerance": 0.0134
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 3.75,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[1]",
+   "area_reader": 119.1507,
+   "area_snapshot": 119.145,
+   "diff": 0.0057,
+   "exact": false,
+   "polyline_edges": 4,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0084,
+   "tolerance": 0.1386
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 5.25,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[2]",
+   "area_reader": 340.6047,
+   "area_snapshot": 340.618,
+   "diff": -0.0133,
+   "exact": false,
+   "polyline_edges": 3,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0092,
+   "tolerance": 0.1107
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -5.25,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[0]",
+   "area_reader": 319.0808,
+   "area_snapshot": 319.084,
+   "diff": -0.0032,
+   "exact": false,
+   "polyline_edges": 3,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0076,
+   "tolerance": 0.0939
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -3.75,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[1]",
+   "area_reader": 106.3803,
+   "area_snapshot": 106.369,
+   "diff": 0.0113,
+   "exact": false,
+   "polyline_edges": 4,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0072,
+   "tolerance": 0.1045
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -2.25,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[2]",
+   "area_reader": 18.8731,
+   "area_snapshot": 18.873,
+   "diff": 0.0001,
+   "exact": true,
+   "polyline_edges": 0,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0,
+   "tolerance": 0.0025
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -0.75,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[3]",
+   "area_reader": 18.8731,
+   "area_snapshot": 18.873,
+   "diff": 0.0001,
+   "exact": true,
+   "polyline_edges": 0,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0,
+   "tolerance": 0.0025
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[4]",
+   "area_reader": 647.8193,
+   "area_snapshot": 647.821,
+   "diff": -0.0017,
+   "exact": true,
+   "polyline_edges": 0,
+   "max_gap": 0.0,
+   "chord_error_bound": 0.0,
+   "tolerance": 0.0136
+  }
+ ],
+ "bands": {
+  "NutV2-1": [
+   {
+    "y": [
+     -3.4,
+     -1.5
+    ],
+    "width": 1.9,
+    "outline_key": "latch_polygons.parts.NutV2-1.stack.bands[0] <- latch_polygons.parts.NutV2-1.layers[0]",
+    "outline_area_mm2": 118.3728,
+    "lowest_z_B": 10.5348,
+    "holes": 1,
+    "removed": [],
+    "features": [],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
+    "note": "outline is the flat of the outer face; the section below it is larger where edge fillets run: the slot wall face (latch_polygons.parts.NutV2-1.layers[1]) reaches 1.878 mm2 outside it, x -183.055..-179.290, z 24.052..28.227. The fillet surfaces are not in the snapshot"
+   },
+   {
+    "y": [
+     -1.5,
+     1.5
+    ],
+    "width": 3.0,
+    "outline_key": "latch_polygons.parts.NutV2-1.stack.bands[0] <- latch_polygons.parts.NutV2-1.layers[0]; removed latch_polygons.parts.NutV2-1.stack.bands[1] <- latch_polygons.parts.NutV2-1.layers[1]",
+    "outline_area_mm2": 118.3728,
+    "lowest_z_B": 10.5348,
+    "holes": 1,
+    "removed": [
+     "latch_polygons.parts.NutV2-1.layers[1].loops[0]"
+    ],
+    "features": [],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
+    "note": "the slot is removed as the wall face loop (latch_polygons.parts.NutV2-1.layers[1], lower edge z 24.0518) at every y of the band: right at |y| 1.5 only. The slot floor between the walls is not in the snapshot; D1@Fillet5@NutV2.Part = 1.5 mm is half the 3.0 mm slot width, so the floor is likely a full round, up to 1.5 mm deeper on the mid-plane (assumed; size from the CAD-01 mesh in docs/trigger_v3/asbuilt_geometry.md \u00a71). section(y) is too full toward y 0 above the lower edge minus that depth; requested from CAD"
+   },
+   {
+    "y": [
+     1.5,
+     3.4
+    ],
+    "width": 1.9,
+    "outline_key": "latch_polygons.parts.NutV2-1.stack.bands[0] <- latch_polygons.parts.NutV2-1.layers[0]",
+    "outline_area_mm2": 118.3728,
+    "lowest_z_B": 10.5348,
+    "holes": 1,
+    "removed": [],
+    "features": [],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
+    "note": "outline is the flat of the outer face; the section below it is larger where edge fillets run: the slot wall face (latch_polygons.parts.NutV2-1.layers[1]) reaches 1.878 mm2 outside it, x -183.055..-179.290, z 24.052..28.227. The fillet surfaces are not in the snapshot"
+   }
+  ],
+  "Sear-1": [
+   {
+    "y": [
+     -5.25,
+     5.25
+    ],
+    "width": 10.5,
+    "outline_key": "latch_polygons.parts.Sear-1.stack.bands[0] <- latch_polygons.parts.Sear-1.layers[0]",
+    "outline_area_mm2": 129.732,
+    "lowest_z_B": 6.3085,
+    "holes": 1,
+    "removed": [],
+    "features": [
+     "blind_hole"
+    ],
+    "exact": true,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
+    "note": "band outline is the outer face; for y -0.8..0.8 the blind hole (d 1.6, 2.5 deep, latch_polygons.parts.Sear-1.stack.blind_hole) is a void: Part.section(y) cuts it into the outline, 2*sqrt(r^2 - y^2) wide"
+   }
+  ],
+  "TriggerLeft-1": [
+   {
+    "y": [
+     0.0,
+     2.1
+    ],
+    "width": 2.1,
+    "outline_key": "latch_polygons.parts.TriggerLeft-1.stack.bands[0] <- latch_polygons.parts.TriggerLeft-1.layers[0]",
+    "outline_area_mm2": 669.9832,
+    "lowest_z_B": -42.9349,
+    "holes": 3,
+    "removed": [],
+    "features": [
+     "spot_face"
+    ],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
+    "note": "y 0 outline with the spot-face notch at its y 0 length; it narrows to 0 at the band end (Part.section); mid-plane section of a non-prismatic blade: the blade narrows toward |y| 3.75 (stack.not_prismatic)"
+   },
+   {
+    "y": [
+     2.1,
+     3.75
+    ],
+    "width": 1.65,
+    "outline_key": "latch_polygons.parts.TriggerLeft-1.stack.bands[0] <- latch_polygons.parts.TriggerLeft-1.layers[0]; latch_polygons.parts.TriggerLeft-1.stack.spot_face closed",
+    "outline_area_mm2": 674.1832,
+    "lowest_z_B": -42.9349,
+    "holes": 3,
+    "removed": [],
+    "features": [],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
+    "note": "y 0 outline, notch closed by the tab top edge; mid-plane section of a non-prismatic blade: the blade narrows toward |y| 3.75 (stack.not_prismatic)"
+   },
+   {
+    "y": [
+     3.75,
+     5.25
+    ],
+    "width": 1.5,
+    "outline_key": "latch_polygons.parts.TriggerLeft-1.stack.bands[1] <- latch_polygons.parts.TriggerLeft-1.layers[2]",
+    "outline_area_mm2": 352.582,
+    "lowest_z_B": -17.6706,
+    "holes": 2,
+    "removed": [],
+    "features": [],
+    "exact": false,
+    "bracket_outer_area_mm2": 674.1832,
+    "bracket_outer_lowest_z_B": -42.9349,
+    "note": "outline is the outer face y +5.25: the section is that only at the face. Toward the lower limit the blade runs on and blends into the lobe through the fillets of stack.not_prismatic, so the true section is larger, most at the lower limit (size from the CAD-01 mesh in docs/trigger_v3/asbuilt_geometry.md \u00a71). It lies between this outline and bracket_outer (the y 0 outline, notch closed). Not in the snapshot; requested from CAD"
+   }
+  ],
+  "TriggerRight-1": [
+   {
+    "y": [
+     -5.25,
+     -3.75
+    ],
+    "width": 1.5,
+    "outline_key": "latch_polygons.parts.TriggerRight-1.stack.bands[1] <- latch_polygons.parts.TriggerRight-1.layers[0]",
+    "outline_area_mm2": 352.5702,
+    "lowest_z_B": -17.6705,
+    "holes": 2,
+    "removed": [],
+    "features": [
+     "counterbore"
+    ],
+    "exact": false,
+    "bracket_outer_area_mm2": 674.1832,
+    "bracket_outer_lowest_z_B": -42.9349,
+    "note": "outline is the outer face y -5.25: the section is that only at the face. Toward the lower limit the blade runs on and blends into the lobe through the fillets of stack.not_prismatic, so the true section is larger, most at the lower limit (size from the CAD-01 mesh in docs/trigger_v3/asbuilt_geometry.md \u00a71). It lies between this outline and bracket_outer (the y 0 outline, notch closed). Not in the snapshot; requested from CAD"
+   },
+   {
+    "y": [
+     -3.75,
+     -2.1
+    ],
+    "width": 1.65,
+    "outline_key": "latch_polygons.parts.TriggerRight-1.stack.bands[0] <- latch_polygons.parts.TriggerRight-1.layers[4]; latch_polygons.parts.TriggerRight-1.stack.spot_face closed",
+    "outline_area_mm2": 674.1832,
+    "lowest_z_B": -42.9349,
+    "holes": 3,
+    "removed": [],
+    "features": [
+     "counterbore",
+     "counterbore"
+    ],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
+    "note": "y 0 outline, notch closed by the tab top edge; mid-plane section of a non-prismatic blade: the blade narrows toward |y| 3.75 (stack.not_prismatic)"
+   },
+   {
+    "y": [
+     -2.1,
+     0.0
+    ],
+    "width": 2.1,
+    "outline_key": "latch_polygons.parts.TriggerRight-1.stack.bands[0] <- latch_polygons.parts.TriggerRight-1.layers[4]",
+    "outline_area_mm2": 669.9832,
+    "lowest_z_B": -42.9349,
+    "holes": 3,
+    "removed": [],
+    "features": [
+     "counterbore",
+     "spot_face"
+    ],
+    "exact": false,
+    "bracket_outer_area_mm2": null,
+    "bracket_outer_lowest_z_B": null,
+    "note": "y 0 outline with the spot-face notch at its y 0 length; it narrows to 0 at the band end (Part.section); mid-plane section of a non-prismatic blade: the blade narrows toward |y| 3.75 (stack.not_prismatic)"
+   }
+  ]
+ },
+ "pairs": [
+  {
+   "pair": "nut-sear",
+   "chord_mm": 1e-05,
+   "interfere": true,
+   "gap_mm": 0.0,
+   "overlap_mm2": 0.000978,
+   "depth_mm": 0.014017,
+   "overlap_bounds_B": [
+    -190.345091,
+    16.9307,
+    -190.205619,
+    16.944947
+   ],
+   "point_a_B": [
+    -190.223283,
+    16.944716
+   ],
+   "point_b_B": [
+    -190.2231,
+    16.9307
+   ],
+   "feature_a": {
+    "kind": "line",
+    "p0_B": [
+     -189.8725,
+     16.9493
+    ],
+    "p1_B": [
+     -191.3723,
+     16.9297
+    ]
+   },
+   "feature_b": {
+    "kind": "vertex",
+    "at_B": [
+     -190.2231,
+     16.9307
+    ],
+    "between": [
+     {
+      "kind": "line",
+      "p0_B": [
+       -191.1343,
+       17.0235
+      ],
+      "p1_B": [
+       -190.2231,
+       16.9307
+      ]
+     },
+     {
+      "kind": "line",
+      "p0_B": [
+       -190.2231,
+       16.9307
+      ],
+      "p1_B": [
+       -190.0215,
+       17.095
+      ]
+     }
+    ]
+   },
+   "on_a": "line B(-189.8725, 16.9493)-(-191.3723, 16.9297)",
+   "on_b": "vertex B(-190.2231, 16.9307) between line B(-191.1343, 17.0235)-(-190.2231, 16.9307) and line B(-190.2231, 16.9307)-(-190.0215, 17.0950)",
+   "exact_mm": 0.014017,
+   "section_a": [
+    "NutV2-1",
+    -2.45
+   ],
+   "section_b": [
+    "Sear-1",
+    0.0
+   ],
+   "bands_a": [
+    [
+     -3.4,
+     3.4
+    ]
+   ],
+   "bands_b": [
+    [
+     -5.25,
+     5.25
+    ]
+   ],
+   "overlap": [
+    [
+     -3.4,
+     3.4
+    ]
+   ],
+   "snapshot_summary_superseded": {
+    "key": "nut_sear_contact",
+    "min_gap_mm_in_saved_pose": 0.0949,
+    "nut_point_B": [
+     -191.3723,
+     16.9297
+    ],
+    "sear_point_B": [
+     -191.3823,
+     17.0241
+    ],
+    "distance_between_the_two_places_mm": 1.149115,
+    "common_width_there_mm": 6.8
+   },
+   "common_width_mm": 6.8
+  },
+  {
+   "pair": "sear-trigger",
+   "chord_mm": 1e-05,
+   "interfere": false,
+   "gap_mm": 0.042261,
+   "overlap_mm2": 0.0,
+   "depth_mm": 0.0,
+   "point_a_B": [
+    -206.953665,
+    8.109438
+   ],
+   "point_b_B": [
+    -206.91506,
+    8.092244
+   ],
+   "feature_a": {
+    "kind": "arc",
+    "r": 1.25,
+    "c_B": [
+     -205.8134,
+     7.5973
+    ],
+    "shape": "concave"
+   },
+   "feature_b": {
+    "kind": "arc",
+    "r": 0.25,
+    "c_B": [
+     -206.6867,
+     7.9905
+    ],
+    "shape": "convex"
+   },
+   "on_a": "concave arc R 1.25 about B(-205.8134, 7.5973)",
+   "on_b": "convex arc R 0.25 about B(-206.6867, 7.9905)",
+   "exact_mm": 0.042264,
+   "section_a": [
+    "Sear-1",
+    0.0
+   ],
+   "section_b": [
+    "TriggerLeft-1",
+    1.05
+   ],
+   "bands_a": [
+    [
+     -5.25,
+     5.25
+    ]
+   ],
+   "bands_b": [
+    [
+     -5.25,
+     5.25
+    ]
+   ],
+   "overlap": [
+    [
+     -5.25,
+     5.25
+    ]
+   ],
+   "common_width_mm": 10.5
+  },
+  {
+   "pair": "nut-closer",
+   "missing": "the closer bushing is not in latch_polygons; the snapshot has the closer rod axis only (full_draw_pose.pins_B.closer_rod) and a text on the bushing (full_draw_pose.closer_bushing_warning)",
+   "bands_a": [
+    [
+     -3.4,
+     3.4
+    ]
+   ],
+   "bands_b": null,
+   "overlap": null,
+   "closer_rod_full_draw_B": [
+    -175.4719,
+    17.0
+   ],
+   "common_width_mm": null
+  }
+ ],
+ "loops": [
+  {
+   "part": "NutV2-1",
+   "y": -3.4,
+   "key": "latch_polygons.parts.NutV2-1.layers[0].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "NutV2-1",
+   "y": -3.4,
+   "key": "latch_polygons.parts.NutV2-1.layers[0].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "NutV2-1",
+   "y": -1.5,
+   "key": "latch_polygons.parts.NutV2-1.layers[1].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "NutV2-1",
+   "y": 1.5,
+   "key": "latch_polygons.parts.NutV2-1.layers[2].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "NutV2-1",
+   "y": 3.4,
+   "key": "latch_polygons.parts.NutV2-1.layers[3].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "NutV2-1",
+   "y": 3.4,
+   "key": "latch_polygons.parts.NutV2-1.layers[3].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "Sear-1",
+   "y": -5.25,
+   "key": "latch_polygons.parts.Sear-1.layers[0].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "Sear-1",
+   "y": -5.25,
+   "key": "latch_polygons.parts.Sear-1.layers[0].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "Sear-1",
+   "y": 5.25,
+   "key": "latch_polygons.parts.Sear-1.layers[1].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "Sear-1",
+   "y": 5.25,
+   "key": "latch_polygons.parts.Sear-1.layers[1].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[0].loops[0]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[0].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[0].loops[2]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[0].loops[3]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 3.75,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[1].loops[0]",
+   "outer": true,
+   "exact": false,
+   "simple": true,
+   "polyline_edges": 4,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.728274,
+   "trims": [
+    {
+     "vertex_B": [
+      -231.0886,
+      -23.2901
+     ],
+     "joint_gap_mm": 0.728274,
+     "removed_length_mm": 0.728274,
+     "vertex_to_polyline_mm": 0.000294,
+     "points_dropped": 1,
+     "dropped_end_B": [
+      -231.2984,
+      -23.9875
+     ]
+    }
+   ]
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 5.25,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[2].loops[2]",
+   "outer": true,
+   "exact": false,
+   "simple": true,
+   "polyline_edges": 3,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 5.25,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[2].loops[0]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerLeft-1",
+   "y": 5.25,
+   "key": "latch_polygons.parts.TriggerLeft-1.layers[2].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -5.25,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[0].loops[2]",
+   "outer": true,
+   "exact": false,
+   "simple": true,
+   "polyline_edges": 3,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -5.25,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[0].loops[0]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -5.25,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[0].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -3.75,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[1].loops[0]",
+   "outer": true,
+   "exact": false,
+   "simple": true,
+   "polyline_edges": 4,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 1.705206,
+   "trims": [
+    {
+     "vertex_B": [
+      -219.8353,
+      -31.4716
+     ],
+     "joint_gap_mm": 1.698536,
+     "removed_length_mm": 1.698927,
+     "vertex_to_polyline_mm": 0.001001,
+     "points_dropped": 2,
+     "dropped_end_B": [
+      -218.8725,
+      -32.8709
+     ]
+    },
+    {
+     "vertex_B": [
+      -216.2804,
+      -35.8516
+     ],
+     "joint_gap_mm": 1.705206,
+     "removed_length_mm": 1.705255,
+     "vertex_to_polyline_mm": 0.002523,
+     "points_dropped": 2,
+     "dropped_end_B": [
+      -217.444,
+      -34.6051
+     ]
+    }
+   ]
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -2.25,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[2].loops[1]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -2.25,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[2].loops[0]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -0.75,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[3].loops[1]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": -0.75,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[3].loops[0]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[4].loops[2]",
+   "outer": true,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[4].loops[0]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[4].loops[1]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  },
+  {
+   "part": "TriggerRight-1",
+   "y": 0.0,
+   "key": "latch_polygons.parts.TriggerRight-1.layers[4].loops[3]",
+   "outer": false,
+   "exact": true,
+   "simple": true,
+   "polyline_edges": 0,
+   "joints_closed_by_a_line_mm": [],
+   "snapshot_max_joint_gap_mm": 0.0,
+   "trims": []
+  }
+ ],
+ "sear_blind_hole": {
+  "key": "latch_polygons.parts.Sear-1.stack.blind_hole",
+  "y_band": [
+   -0.8,
+   0.8
+  ],
+  "d": 1.6,
+  "depth_mm": 2.5,
+  "section_area_outside_the_band_mm2": 122.6612,
+  "section_area_by_y_mm2": [
+   [
+    0.0,
+    118.6612
+   ],
+   [
+    0.2,
+    118.7882
+   ],
+   [
+    0.4,
+    119.1971
+   ],
+   [
+    0.6,
+    120.0154
+   ],
+   [
+    0.79,
+    122.0307
+   ]
+  ],
+  "material_behind_the_floor": {
+   "along_the_hole_axis_mm": 1.849,
+   "least_distance_floor_to_sear_outline_mm": 1.167,
+   "provenance": "derived: floor centre and floor edge (CAD) against the sear outline of the y +-5.25 faces; a section under 2 mm in a loaded part, for TRIG to judge"
+  }
+ },
+ "neighbour_trigger_spring_support": {
+  "key": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json neighbours[10] (A. Slider-1/TriggerSpringSupport-1)",
+  "y_range_B": [
+   -5.5,
+   5.5
+  ],
+  "bbox_B": {
+   "x": [
+    -217.702,
+    -211.345
+   ],
+   "z": [
+    10.18,
+    16.585
+   ]
+  },
+  "face_used": "side_faces_B[0] (y -5.5)",
+  "pose": "saved Load pose of the 2026-11-30 read; that the Slider had not moved by the CAD-02 read is inferred, not read",
+  "in_latch_polygons": false,
+  "distance_mm_saved_pose": {
+   "trigger y 0 outline (|y| < 3.75)": 0.3831,
+   "trigger lobe outline (|y| 5.25 face)": 0.3831,
+   "sear outline (+-5.25 face)": 3.5011
+  }
+ },
+ "sim_vs_cad": [
+  {
+   "part": "nut",
+   "sim_set": "legacy",
+   "presets": [
+    "frozen_2026_11_29",
+    "cad_baseline",
+    "asbuilt_2026_11_30"
+   ],
+   "sim_pivot_B": [
+    -185.99,
+    17.0
+   ],
+   "cad": "NutV2-1 +-3.4 face (flat)",
+   "cad_pivot_B": [
+    -185.9867,
+    16.0
+   ],
+   "as_sim_places_it": {
+    "sim_vertices_to_cad_mean": 0.249,
+    "sim_vertices_to_cad_max": 0.6,
+    "sim_to_cad_mean": 0.213,
+    "sim_to_cad_max": 0.6,
+    "cad_to_sim_mean": 0.209,
+    "cad_to_sim_max": 0.599
+   },
+   "moved_to_cad_pivot": {
+    "sim_vertices_to_cad_mean": 0.501,
+    "sim_vertices_to_cad_max": 1.539,
+    "sim_to_cad_mean": 0.48,
+    "sim_to_cad_max": 1.539,
+    "cad_to_sim_mean": 0.472,
+    "cad_to_sim_max": 1.379
+   }
+  },
+  {
+   "part": "nut",
+   "sim_set": "legacy",
+   "presets": [
+    "frozen_cad_nut_z16"
+   ],
+   "sim_pivot_B": [
+    -185.99,
+    16.0
+   ],
+   "cad": "NutV2-1 +-3.4 face (flat)",
+   "cad_pivot_B": [
+    -185.9867,
+    16.0
+   ],
+   "as_sim_places_it": {
+    "sim_vertices_to_cad_mean": 0.501,
+    "sim_vertices_to_cad_max": 1.538,
+    "sim_to_cad_mean": 0.479,
+    "sim_to_cad_max": 1.538,
+    "cad_to_sim_mean": 0.471,
+    "cad_to_sim_max": 1.379
+   },
+   "moved_to_cad_pivot": {
+    "sim_vertices_to_cad_mean": 0.501,
+    "sim_vertices_to_cad_max": 1.539,
+    "sim_to_cad_mean": 0.48,
+    "sim_to_cad_max": 1.539,
+    "cad_to_sim_mean": 0.472,
+    "cad_to_sim_max": 1.379
+   }
+  },
+  {
+   "part": "nut",
+   "sim_set": "v3",
+   "presets": [
+    "trigger_v3_candidate"
+   ],
+   "sim_pivot_B": [
+    -185.99,
+    16.0
+   ],
+   "cad": "NutV2-1 +-3.4 face (flat)",
+   "cad_pivot_B": [
+    -185.9867,
+    16.0
+   ],
+   "as_sim_places_it": {
+    "sim_vertices_to_cad_mean": 0.998,
+    "sim_vertices_to_cad_max": 2.598,
+    "sim_to_cad_mean": 0.899,
+    "sim_to_cad_max": 2.598,
+    "cad_to_sim_mean": 0.654,
+    "cad_to_sim_max": 2.386
+   },
+   "moved_to_cad_pivot": {
+    "sim_vertices_to_cad_mean": 0.998,
+    "sim_vertices_to_cad_max": 2.595,
+    "sim_to_cad_mean": 0.899,
+    "sim_to_cad_max": 2.595,
+    "cad_to_sim_mean": 0.654,
+    "cad_to_sim_max": 2.385
+   }
+  },
+  {
+   "part": "sear",
+   "sim_set": "legacy",
+   "presets": [
+    "frozen_2026_11_29",
+    "cad_baseline",
+    "asbuilt_2026_11_30",
+    "frozen_cad_nut_z16"
+   ],
+   "sim_pivot_B": [
+    -195.09300000000002,
+    14.313
+   ],
+   "cad": "Sear-1 +-5.25 face",
+   "cad_pivot_B": [
+    -195.0898,
+    14.3135
+   ],
+   "as_sim_places_it": {
+    "sim_vertices_to_cad_mean": 0.063,
+    "sim_vertices_to_cad_max": 0.204,
+    "sim_to_cad_mean": 0.065,
+    "sim_to_cad_max": 0.204,
+    "cad_to_sim_mean": 0.064,
+    "cad_to_sim_max": 0.19
+   },
+   "moved_to_cad_pivot": {
+    "sim_vertices_to_cad_mean": 0.064,
+    "sim_vertices_to_cad_max": 0.205,
+    "sim_to_cad_mean": 0.065,
+    "sim_to_cad_max": 0.205,
+    "cad_to_sim_mean": 0.065,
+    "cad_to_sim_max": 0.193
+   }
+  },
+  {
+   "part": "sear",
+   "sim_set": "v3",
+   "presets": [
+    "trigger_v3_candidate"
+   ],
+   "sim_pivot_B": [
+    -195.43596,
+    9.59015
+   ],
+   "cad": "Sear-1 +-5.25 face",
+   "cad_pivot_B": [
+    -195.0898,
+    14.3135
+   ],
+   "as_sim_places_it": {
+    "sim_vertices_to_cad_mean": 4.506,
+    "sim_vertices_to_cad_max": 10.522,
+    "sim_to_cad_mean": 4.143,
+    "sim_to_cad_max": 10.522,
+    "cad_to_sim_mean": 3.6,
+    "cad_to_sim_max": 7.742
+   },
+   "moved_to_cad_pivot": {
+    "sim_vertices_to_cad_mean": 2.865,
+    "sim_vertices_to_cad_max": 6.345,
+    "sim_to_cad_mean": 2.144,
+    "sim_to_cad_max": 6.345,
+    "cad_to_sim_mean": 2.768,
+    "cad_to_sim_max": 8.063
+   }
+  },
+  {
+   "part": "trigger",
+   "sim_set": "legacy",
+   "presets": [
+    "frozen_2026_11_29",
+    "cad_baseline",
+    "asbuilt_2026_11_30",
+    "frozen_cad_nut_z16"
+   ],
+   "sim_pivot_B": [
+    -215.89000000000001,
+    6.0
+   ],
+   "cad": "TriggerLeft-1 y 0 face (whole part, notch)",
+   "cad_pivot_B": [
+    -215.8867,
+    6.0
+   ],
+   "as_sim_places_it": {
+    "sim_vertices_to_cad_mean": 0.714,
+    "sim_vertices_to_cad_max": 2.088,
+    "sim_to_cad_mean": 0.911,
+    "sim_to_cad_max": 2.123,
+    "cad_to_sim_mean": 0.932,
+    "cad_to_sim_max": 2.448
+   },
+   "moved_to_cad_pivot": {
+    "sim_vertices_to_cad_mean": 0.713,
+    "sim_vertices_to_cad_max": 2.09,
+    "sim_to_cad_mean": 0.909,
+    "sim_to_cad_max": 2.12,
+    "cad_to_sim_mean": 0.93,
+    "cad_to_sim_max": 2.445
+   }
+  },
+  {
+   "part": "trigger",
+   "sim_set": "legacy",
+   "presets": [
+    "frozen_2026_11_29",
+    "cad_baseline",
+    "asbuilt_2026_11_30",
+    "frozen_cad_nut_z16"
+   ],
+   "sim_pivot_B": [
+    -215.89000000000001,
+    6.0
+   ],
+   "cad": "TriggerLeft-1 |y| 5.25 face (upper lobe)",
+   "cad_pivot_B": [
+    -215.8867,
+    6.0
+   ],
+   "as_sim_places_it": {
+    "sim_vertices_to_cad_mean": 6.232,
+    "sim_vertices_to_cad_max": 25.569,
+    "sim_to_cad_mean": 6.796,
+    "sim_to_cad_max": 25.569,
+    "cad_to_sim_mean": 0.88,
+    "cad_to_sim_max": 5.905
+   },
+   "moved_to_cad_pivot": {
+    "sim_vertices_to_cad_mean": 6.231,
+    "sim_vertices_to_cad_max": 25.569,
+    "sim_to_cad_mean": 6.796,
+    "sim_to_cad_max": 25.569,
+    "cad_to_sim_mean": 0.879,
+    "cad_to_sim_max": 5.902
+   }
+  },
+  {
+   "part": "trigger",
+   "sim_set": "v3",
+   "presets": [
+    "trigger_v3_candidate"
+   ],
+   "sim_pivot_B": [
+    -215.89,
+    6.0
+   ],
+   "cad": "TriggerLeft-1 y 0 face (whole part, notch)",
+   "cad_pivot_B": [
+    -215.8867,
+    6.0
+   ],
+   "as_sim_places_it": {
+    "sim_vertices_to_cad_mean": 1.378,
+    "sim_vertices_to_cad_max": 8.487,
+    "sim_to_cad_mean": 1.739,
+    "sim_to_cad_max": 8.487,
+    "cad_to_sim_mean": 1.188,
+    "cad_to_sim_max": 6.171
+   },
+   "moved_to_cad_pivot": {
+    "sim_vertices_to_cad_mean": 1.378,
+    "sim_vertices_to_cad_max": 8.49,
+    "sim_to_cad_mean": 1.738,
+    "sim_to_cad_max": 8.49,
+    "cad_to_sim_mean": 1.186,
+    "cad_to_sim_max": 6.173
+   }
+  },
+  {
+   "part": "trigger",
+   "sim_set": "v3",
+   "presets": [
+    "trigger_v3_candidate"
+   ],
+   "sim_pivot_B": [
+    -215.89,
+    6.0
+   ],
+   "cad": "TriggerLeft-1 |y| 5.25 face (upper lobe)",
+   "cad_pivot_B": [
+    -215.8867,
+    6.0
+   ],
+   "as_sim_places_it": {
+    "sim_vertices_to_cad_mean": 4.228,
+    "sim_vertices_to_cad_max": 25.568,
+    "sim_to_cad_mean": 6.919,
+    "sim_to_cad_max": 25.568,
+    "cad_to_sim_mean": 1.3,
+    "cad_to_sim_max": 6.173
+   },
+   "moved_to_cad_pivot": {
+    "sim_vertices_to_cad_mean": 4.228,
+    "sim_vertices_to_cad_max": 25.568,
+    "sim_to_cad_mean": 6.919,
+    "sim_to_cad_max": 25.568,
+    "cad_to_sim_mean": 1.3,
+    "cad_to_sim_max": 6.176
+   }
+  }
+ ]
+}
