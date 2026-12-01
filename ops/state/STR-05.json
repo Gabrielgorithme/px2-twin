@@ -1,7 +1,7 @@
 {
  "task": "STR-05",
- "state": "doing",
- "audits": 1,
+ "state": "auditing",
+ "audits": 2,
  "attempts": 0,
  "history": [
   {
@@ -101,12 +101,54 @@
    "to": "doing",
    "by": "STR",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T00:26:03+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T00:31:24+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T00:41:53+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W",
+   "note": "audit #2: rework, see ops/audits/STR-05.2.md"
+  },
+  {
+   "t": "2026-12-01T00:46:39+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T01:11:43+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T01:12:43+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
   }
  ],
  "branch": "task/STR-05",
- "by": "STR",
- "time": "2026-12-01T00:06:47+01:00",
+ "by": "AUD-W",
+ "time": "2026-12-01T01:12:43+01:00",
  "note": "",
- "commit": "5dc3c92d21c01332df09d64b72eeec94523cd231",
- "auditor": "AUD-M"
+ "commit": "6b46e93fa4260fb3bc2c964cb8ddceec7fe9009d",
+ "auditor": "AUD-W"
 }
