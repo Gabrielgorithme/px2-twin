@@ -1,6 +1,6 @@
 {
  "task": "CORE-03",
- "state": "parked",
+ "state": "rework",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -87,12 +87,19 @@
    "to": "parked",
    "by": "AUD-W",
    "note": "failed audit 3 times; see ops/audits/CORE-03.*.md"
+  },
+  {
+   "t": "2026-12-01T11:05:15+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 11:10 (audit CORE-03.3, one mechanical finding; the chain itself passes). Put px2_twin/core/engine.py and targets.py back to LF keeping only the real lines (git diff --stat 3d65bee HEAD must equal the --ignore-cr-at-eol stat: 74 and 9 lines), write core/calibration.py, tests/test_calibration.py,"
   }
  ],
  "branch": "task/CORE-03",
- "by": "AUD-W",
- "time": "2026-12-01T10:41:49+01:00",
- "note": "failed audit 3 times; see ops/audits/CORE-03.*.md",
+ "by": "SUP",
+ "time": "2026-12-01T11:05:15+01:00",
+ "note": "SUP 11:10 (audit CORE-03.3, one mechanical finding; the chain itself passes). Put px2_twin/core/engine.py and targets.py back to LF keeping only the real lines (git diff --stat 3d65bee HEAD must equal the --ignore-cr-at-eol stat: 74 and 9 lines), write core/calibration.py, tests/test_calibration.py, docs/core/calibration.md and the report in LF, and show git ls-files --eol for every file you touch in the report. No other change. Merge origin/main first and rerun the full suite once.",
  "commit": "b82788b64f784636c3bdd3668f3c0854fc3a19ac",
  "auditor": "AUD-W"
 }
