@@ -2,9 +2,20 @@
 
 Read-only. Twelve part documents were each opened alone in SolidWorks (`OpenDoc6` options 3 = Silent|ReadOnly), read, and closed with `CloseDoc`. None was rebuilt or saved, and every file time was the same before and after. Two assembly files were queried closed, through `GetDocumentDependencies2`. PX2.SLDASM was not opened. Frame B, Load configuration, saved pose. Part frames are mapped with the CAD-01 Load transforms.
 
-Data: `data/cad_snapshots/2026-12-01_asbuilt_3.json`, built by `data/cad_exports/tools/build_cad12.py` from `data/cad_exports/2026-12-01_CAD-12_raw/` (150/150 self-checks). Figures are made by `data/cad_exports/tools/figs_cad12.py`. CAD-02's snapshot `2026-12-01_asbuilt.json` is not edited.
+Data: `data/cad_snapshots/2026-12-01_asbuilt_3.json`, built by `data/cad_exports/tools/build_cad12.py` from `data/cad_exports/2026-12-01_CAD-12_raw/` (155/155 self-checks). Figures are made by `data/cad_exports/tools/figs_cad12.py`. CAD-02's snapshot `2026-12-01_asbuilt.json` is not edited.
 
 Provenance: every number is geometry read from the CAD (nominal) unless it says "derived" (computed here from that geometry) or `assumed`. Nothing is measured. Nut, sear and trigger are rotationally free in the CAD, so **no contact below is a latched result**.
+
+**State of the CAD: before CAD-03.** The part documents were read on 2026-12-01 before 13:07. CAD-03 then edited the CAD: from 13:27 it saved SliderBody_MidPlateV2 and its mirror, then the A. Slider mates. Its audit #2 passed at 20:28. This file describes the CAD **before** those edits. Two CAD-03 edits touch what is read here (cited from `2026-12-01_CAD-03_edits.json` on `task/CAD-03`; not read here):
+- `P2_mid_rear_relief`: for x ≤ −189.5 the MidPlateV2 material moves from |y| 3.5…5.5 to |y| 5.5…7.5. Coincident35, Distance3 and Distance4 were re-aligned; the trigger and sear did not move.
+- `IF3_trigger_spring_support`: the d1.6 hole that places TriggerSpringSupport-1 moves z 12.8194 → 13.0500. Support T becomes (−213.9848, 5.5, 13.0500).
+
+The keys these edits supersede are listed in `cad_state.superseded_by_CAD03`:
+- the MidPlateV2 rows on the sear and trigger axes;
+- the TriggerSpringSupport pose, seat, plate holes and mates;
+- the seat-to-seat line.
+
+The nut axis is not superseded (x −185.99 is in the unchanged zone), and neither is anything in §§1, 2, 5, 6 and 7. Derived, not read: `cad_state.seat_line_after_CAD03_derived` gives the seat line with the support shifted by +0.2306 z. It is 11.4740 mm along (0.7215, 0, 0.6924), 37.7° off the trigger seat axis and 23.8° off the support seat axis. A read after CAD-03 replaces it.
 
 **Outward normals.** The rule is outward = −n_raw if `FaceInSurfaceSense()` is true, else +n_raw. It was checked on every planar face of the eight parts against the CAD-01 STL normals, with 0 disagreements (`outward_normals`). The raw field `n_out` that my reader wrote uses the opposite rule and is wrong. The builder does not use it.
 
@@ -33,6 +44,12 @@ Provenance: every number is geometry read from the CAD (nominal) unless it says 
 
 This confirms VIS-07's envelope (r 1.35 below y −2.5; nut 0.90, sear 2.75, TriggerRight 2.75) from the fastener document. Plates on each axis, all with d3.0 holes: OutPlateV2 (10.5…12.5), MidPlate2 (7.5…10.5), MidPlateV2 (3.5…7.5 at the nut, 3.5…5.5 at the sear and trigger), and the mirror parts.
 
+- **Bearing table (`pivot_pins.<pivot>.bores_along_the_axis`).** It holds only full 360° concave bores, checked by `pivot_bearing_rows_are_full_concave_bores`. Concavity comes from the CAD-01 mesh normals. Coaxial faces that are not bores go to `coaxial_faces_not_bores`, with their nature and no bearing length or clearance:
+  - Sear-1 Boss-Extrude1 r 2.85: convex, 97.8°. This is the outside of the sear around its pivot.
+  - SliderBody_MidPlate2-1/-2 Cut-Extrude2 r 2.5: convex, 102.5°. This is the plate edge around the nut pivot that the R 1.5 Fillet2 of §2 blends into.
+  - Audit CAD-12.1 finding 1: the first submission listed these with bearing lengths. That is corrected here.
+- **P2 overlap, not a bearing.** In this pre-CAD-03 read, MidPlateV2 and its mirror have material and a d3.0 bore at |y| 3.5…5.5 on the sear and trigger axes. That overlaps the sear (±5.25) by 1.75 mm per side, and TriggerLeft (0…5.25) and TriggerRight (−5.25…0) by 1.75 mm each (`y_overlap_plate_and_moving_part`, hatched in the figure). A plate and a moving part cannot share that y. This is the known P2 interference: trigger_v2 04_handoff P2, and CAD-03.1 gives 1061 mm³. TriggerSpringSupport-1 (±5.5) overlaps the same material by 2.0 mm per side. CAD-03 moved the plate's inner face there to |y| 5.5, so these rows and the shank lengths in the MidPlateV2 rows on these two axes are superseded. The bores of the moving parts are not affected.
+
 - **New: the screws reach no thread.** The only d2.5 holes on these axes (tap-drill size; that they are tapped is `assumed`) are in **MirrorSliderBody_OutPlateV2-2, y −12.5 to −10.5**. Every screw tip stops at y −10.5, flush with that plate's inner face, so 0.0 mm of screw is in the tapped plate. Nothing else on the axes is threaded and there is no nut. A screw 25.0 under the head would end flush with the plate's outer face at −12.5 (derived). As modelled, nothing retains the three pivot screws. This is filed to SUP and TRIG as a CAD-03 candidate. It is not corrected here.
 - Other pins at the latch parts: M3x6-1 (TriggerRight, `Concentric28`/`Coincident33`, counterbore r 2.9) and M3x4-1 (`Concentric29`/`Coincident34`, into TriggerLeft's d2.5 tap drill at B(−218.58, −34.09)). Both hold the two trigger halves together. They are named here but their y extents were not read.
 
@@ -41,7 +58,7 @@ This confirms VIS-07's envelope (r 1.35 below y −2.5; nut 0.90, sear 2.75, Tri
 - Trigger spring seats (derived, saved pose):
   - Trigger side: the spot face, floor centre B(−224.2716, 6.2369), axis (0.147, 0, 0.989) (CAD-02, cited).
   - TriggerSpringSupport side: `Cut-Extrude3`, d4.2 × 1.0, floor centre B(−215.9928, 0, 13.9508), floor outward normal (−0.940, 0, −0.342).
-  - Seat to seat: **11.3156 mm** along (0.732, 0, 0.682). The line is 38.6° off the trigger seat axis and 23.0° off the support seat axis. A spring between them is `assumed`.
+  - Seat to seat: **11.3156 mm** along (0.732, 0, 0.682). The line is 38.6° off the trigger seat axis and 23.0° off the support seat axis. A spring between them is `assumed`. **This is pre-CAD-03 and superseded.** The support moved +0.2306 z. Derived: 11.4740 mm, 37.7° and 23.8° (`cad_state.seat_line_after_CAD03_derived`).
 - Sear spring: the blind hole d1.6 × 2.5 (CAD-02). There is no opposite seat in the CAD. A ray out of the hole along its axis (derived, meshes at y 0) first meets Tensioner-1 at 7.5 mm.
 
 ## 5. NutV2 head (section through the head: `CAD-12_figures/nut_head_sections.png`)
@@ -75,11 +92,12 @@ TRIG-16's 1.878 mm² is not reproduced at any single y. The read gives 3.31 mm²
   - `Fillet4` R 3.0.
 - Exact sections (area, lowest z):
 
-| \|y\| | 3.75 | 3.76 | 3.8 | 4.0 | 4.25 | 4.5 | 4.76 | 5.0 | 5.2 |
-|---|---|---|---|---|---|---|---|---|---|
-| Left mm² | 444.84 | 437.81 | 428.13 | 404.82 | 386.78 | 372.82 | 360.48 | 350.26 | 342.47 |
-| lowest z | −24.88 | −24.24 | −23.46 | −21.75 | −20.52 | −19.60 | −18.83 | −18.23 | −17.78 |
-| Right mm² | – | 416.30 | 406.62 | 383.30 | 365.27 | 351.31 | 338.97 | 328.74 | 320.96 |
+| \|y\| | 3.75 | 3.76 | 3.8 | 4.0 | 4.25 | 4.5 | 4.76 | 4.8 | 5.0 | 5.2 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Left mm² | 444.84 | 437.81 | 428.13 | 404.82 | 386.78 | 372.82 | 360.48 | 358.71 | 350.26 | 342.47 |
+| Left lowest z | −24.88 | −24.24 | −23.46 | −21.75 | −20.52 | −19.60 | −18.83 | −18.73 | −18.23 | −17.78 |
+| Right mm² | – | 416.30 | 406.62 | 383.30 | 365.27 | 351.31 | 338.97 | 337.19 | 328.74 | 320.96 |
+| Right lowest z | – | −24.24 | −23.46 | −21.75 | −20.52 | −19.60 | −18.83 | −18.73 | −18.23 | −17.78 |
 
 The sections at 4.7/4.74/4.75 failed in the modeler (error 1058) and are not given. CAD-02's band 3.75…5.25 ("outer face outline") understates the section: at |y| 3.76 it is 437.8 mm² against 340.6, and the lowest z is −24.24 against −17.67.
 
@@ -87,8 +105,8 @@ The sections at 4.7/4.74/4.75 failed in the modeler (error 1058) and are not giv
 - Y band ±5.5. End faces at ±5.5 (16.285 mm²) and counterbore floors at ±3.1 (9.103 mm²) are exported as loops.
 - Bore d2.1 for |y| < 3.1, with d4.0 counterbores 2.4 deep at each end (`Cut-Extrude1/2`).
 - The seat is `Cut-Extrude3`, d4.2 × 1.0 (above).
-- Placement: `Concentric30` (the MidPlateV2 d1.6 hole, `Cut-Extrude5`, with the d2.1 bore), `Coincident35` (end face on MidPlateV2 at y 5.5) and `Angle1` 160.0°. It is fixed to the slider body. **No pin is modelled on its axis**; the d1.6 plate holes are empty.
-- Pose: CAD-01 Load transform, T (−213.9848, 5.5, 12.8194).
+- Placement: `Concentric30` (the MidPlateV2 d1.6 hole, `Cut-Extrude5`, with the d2.1 bore), `Coincident35` (end face on MidPlateV2 at y 5.5) and `Angle1` 160.0°. It is fixed to the slider body. **No pin is modelled on its axis**; the d1.6 plate holes are empty. They are MidPlateV2 `Cut-Extrude5` r 0.8 and its mirror, at |y| 3.5…5.5 on the bore axis B(−213.9848, 12.8194) (`plate_holes_on_its_axis`). The first submission searched the seat axis and listed none.
+- Pose: CAD-01 Load transform, T (−213.9848, 5.5, 12.8194). **Pre-CAD-03.** CAD-03 moved it to z 13.0500. Before CAD-03, the support (±5.5) sat 2.0 mm per side inside the MidPlateV2 material at |y| 3.5…5.5 (P2, §3).
 
 ## Not read
 - Anything that needs PX2.SLDASM open: interference in the assembly, a solve at full draw, and the Preload configuration.

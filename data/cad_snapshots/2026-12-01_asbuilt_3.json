@@ -4,6 +4,7 @@
  "provenance": "CAD: read from the SolidWorks part documents on 2026-12-01 (opened alone, read-only, closed unsaved, file times unchanged). Nothing measured. Values that are computed from the read geometry say \"derived\"; anything beyond the geometry says \"assumed\"",
  "frame": "B (PX2 Load world = B, mm, deg). Part frames mapped with the CAD-01 Load transforms (data/cad_exports/2026-11-30_v1/transforms.json, p_B = p @ R + T); CAD-02 showed the Load pose unchanged to 5e-6 mm",
  "configuration": "Load, saved pose. Nut, sear and trigger are rotationally free in the CAD: no contact here is a latched result",
+ "cad_version": "pre-CAD-03 (see `cad_state`: the keys it lists are superseded by CAD-03)",
  "does_not_edit": [
   "2026-12-01_asbuilt.json (CAD-02)",
   "2026-12-01_asbuilt_2.json (CAD-09, not merged at the time of this read)"
@@ -3132,6 +3133,40 @@
  },
  "pivot_pins": {
   "nut": {
+   "y_overlap_plate_and_moving_part": {
+    "rows": [],
+    "reading": "none: no plate bore overlaps a moving part in y on this axis"
+   },
+   "coaxial_faces_not_bores": [
+    {
+     "part": "SliderBody_MidPlate2-1",
+     "feature": "Cut-Extrude2",
+     "r": 2.5,
+     "y": [
+      7.5,
+      10.5
+     ],
+     "full_circle": false,
+     "concave": false,
+     "swept_deg": 102.54,
+     "axis_offset_mm": 0.0,
+     "nature": "convex cylinder (outward normal away from the axis, CAD-01 mesh): an outside surface of the part around the pivot, 102.5 deg, not a hole"
+    },
+    {
+     "part": "SliderBody_MidPlate2-2",
+     "feature": "Cut-Extrude2",
+     "r": 2.5,
+     "y": [
+      -10.5,
+      -7.5
+     ],
+     "full_circle": false,
+     "concave": false,
+     "swept_deg": 102.54,
+     "axis_offset_mm": 0.0,
+     "nature": "convex cylinder (outward normal away from the axis, CAD-01 mesh): an outside surface of the part around the pivot, 102.5 deg, not a hole"
+    }
+   ],
    "screw": "M3x35-23-1",
    "axis_B_xz": [
     -185.9867,
@@ -3163,6 +3198,8 @@
       12.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 2.0,
      "length_on_reduced_r1.35_mm": 0.0,
@@ -3179,26 +3216,12 @@
       10.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 3.0,
      "length_on_reduced_r1.35_mm": 0.0,
      "radial_clearance_on_shank_mm": 0.05,
-     "radial_clearance_on_reduced_mm": null,
-     "beyond_the_screw_tip": false
-    },
-    {
-     "part": "SliderBody_MidPlate2-1",
-     "feature": "Cut-Extrude2",
-     "r": 2.5,
-     "y": [
-      7.5,
-      10.5
-     ],
-     "full_circle": false,
-     "axis_offset_mm": 0.0,
-     "length_on_shank_r1.45_mm": 3.0,
-     "length_on_reduced_r1.35_mm": 0.0,
-     "radial_clearance_on_shank_mm": 1.05,
      "radial_clearance_on_reduced_mm": null,
      "beyond_the_screw_tip": false
     },
@@ -3211,6 +3234,8 @@
       7.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 4.0,
      "length_on_reduced_r1.35_mm": 0.0,
@@ -3227,6 +3252,8 @@
       3.4
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 5.9,
      "length_on_reduced_r1.35_mm": 0.9,
@@ -3243,6 +3270,8 @@
       -3.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 0.0,
      "length_on_reduced_r1.35_mm": 4.0,
@@ -3259,27 +3288,13 @@
       -7.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 0.0,
      "length_on_reduced_r1.35_mm": 3.0,
      "radial_clearance_on_shank_mm": null,
      "radial_clearance_on_reduced_mm": 0.15,
-     "beyond_the_screw_tip": false
-    },
-    {
-     "part": "SliderBody_MidPlate2-2",
-     "feature": "Cut-Extrude2",
-     "r": 2.5,
-     "y": [
-      -10.5,
-      -7.5
-     ],
-     "full_circle": false,
-     "axis_offset_mm": 0.0,
-     "length_on_shank_r1.45_mm": 0.0,
-     "length_on_reduced_r1.35_mm": 3.0,
-     "radial_clearance_on_shank_mm": null,
-     "radial_clearance_on_reduced_mm": 1.15,
      "beyond_the_screw_tip": false
     },
     {
@@ -3291,6 +3306,8 @@
       -10.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 0.0,
      "length_on_reduced_r1.35_mm": 0.0,
@@ -3301,6 +3318,53 @@
    ]
   },
   "sear": {
+   "y_overlap_plate_and_moving_part": {
+    "rows": [
+     {
+      "plate": "SliderBody_MidPlateV2-1",
+      "plate_bore_y": [
+       3.5,
+       5.5
+      ],
+      "moving_part": "Sear-1",
+      "moving_bore_y": [
+       -5.25,
+       5.25
+      ],
+      "y_overlap_mm": 1.75
+     },
+     {
+      "plate": "MirrorSliderBody_MidPlateV2-2",
+      "plate_bore_y": [
+       -5.5,
+       -3.5
+      ],
+      "moving_part": "Sear-1",
+      "moving_bore_y": [
+       -5.25,
+       5.25
+      ],
+      "y_overlap_mm": 1.75
+     }
+    ],
+    "reading": "NOT a shared bearing. A plate and a moving part cannot occupy the same y on one axis: this is the known P2 interference (trigger_v2 04_handoff P2; CAD-03.1: 1061 mm3) of the pre-CAD-03 MidPlateV2 (material at |y| 3.5..5.5 for x <= -189.5) with the sear and trigger. CAD-03 (audited, on origin/task/CAD-03 at the time of writing) moved that inner face to |y| 5.5; these rows are superseded, see `cad_state`"
+   },
+   "coaxial_faces_not_bores": [
+    {
+     "part": "Sear-1",
+     "feature": "Boss-Extrude1",
+     "r": 2.85,
+     "y": [
+      -5.25,
+      5.25
+     ],
+     "full_circle": false,
+     "concave": false,
+     "swept_deg": 97.81,
+     "axis_offset_mm": 0.0,
+     "nature": "convex cylinder (outward normal away from the axis, CAD-01 mesh): an outside surface of the part around the pivot, 97.8 deg, not a hole"
+    }
+   ],
    "screw": "M3x35-23-2",
    "axis_B_xz": [
     -195.0898,
@@ -3332,6 +3396,8 @@
       12.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 2.0,
      "length_on_reduced_r1.35_mm": 0.0,
@@ -3348,6 +3414,8 @@
       10.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 3.0,
      "length_on_reduced_r1.35_mm": 0.0,
@@ -3364,27 +3432,13 @@
       5.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 2.0,
      "length_on_reduced_r1.35_mm": 0.0,
      "radial_clearance_on_shank_mm": 0.05,
      "radial_clearance_on_reduced_mm": null,
-     "beyond_the_screw_tip": false
-    },
-    {
-     "part": "Sear-1",
-     "feature": "Boss-Extrude1",
-     "r": 2.85,
-     "y": [
-      -5.25,
-      5.25
-     ],
-     "full_circle": false,
-     "axis_offset_mm": 0.0,
-     "length_on_shank_r1.45_mm": 7.75,
-     "length_on_reduced_r1.35_mm": 2.75,
-     "radial_clearance_on_shank_mm": 1.4,
-     "radial_clearance_on_reduced_mm": 1.5,
      "beyond_the_screw_tip": false
     },
     {
@@ -3396,6 +3450,8 @@
       5.25
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 7.75,
      "length_on_reduced_r1.35_mm": 2.75,
@@ -3412,6 +3468,8 @@
       -3.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 0.0,
      "length_on_reduced_r1.35_mm": 2.0,
@@ -3428,6 +3486,8 @@
       -7.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 0.0,
      "length_on_reduced_r1.35_mm": 3.0,
@@ -3444,6 +3504,8 @@
       -10.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 0.0,
      "length_on_reduced_r1.35_mm": 0.0,
@@ -3454,6 +3516,38 @@
    ]
   },
   "trigger": {
+   "y_overlap_plate_and_moving_part": {
+    "rows": [
+     {
+      "plate": "SliderBody_MidPlateV2-1",
+      "plate_bore_y": [
+       3.5,
+       5.5
+      ],
+      "moving_part": "TriggerLeft-1",
+      "moving_bore_y": [
+       0.0,
+       5.25
+      ],
+      "y_overlap_mm": 1.75
+     },
+     {
+      "plate": "MirrorSliderBody_MidPlateV2-2",
+      "plate_bore_y": [
+       -5.5,
+       -3.5
+      ],
+      "moving_part": "TriggerRight-1",
+      "moving_bore_y": [
+       -5.25,
+       0.0
+      ],
+      "y_overlap_mm": 1.75
+     }
+    ],
+    "reading": "NOT a shared bearing. A plate and a moving part cannot occupy the same y on one axis: this is the known P2 interference (trigger_v2 04_handoff P2; CAD-03.1: 1061 mm3) of the pre-CAD-03 MidPlateV2 (material at |y| 3.5..5.5 for x <= -189.5) with the sear and trigger. CAD-03 (audited, on origin/task/CAD-03 at the time of writing) moved that inner face to |y| 5.5; these rows are superseded, see `cad_state`"
+   },
+   "coaxial_faces_not_bores": [],
    "screw": "M3x35-23-3",
    "axis_B_xz": [
     -215.8867,
@@ -3485,6 +3579,8 @@
       12.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 2.0,
      "length_on_reduced_r1.35_mm": 0.0,
@@ -3501,6 +3597,8 @@
       10.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 3.0,
      "length_on_reduced_r1.35_mm": 0.0,
@@ -3517,6 +3615,8 @@
       5.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 2.0,
      "length_on_reduced_r1.35_mm": 0.0,
@@ -3533,6 +3633,8 @@
       5.25
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 5.25,
      "length_on_reduced_r1.35_mm": 0.0,
@@ -3549,6 +3651,8 @@
       0.0
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 2.5,
      "length_on_reduced_r1.35_mm": 2.75,
@@ -3565,6 +3669,8 @@
       -3.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 0.0,
      "length_on_reduced_r1.35_mm": 2.0,
@@ -3581,6 +3687,8 @@
       -7.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 0.0,
      "length_on_reduced_r1.35_mm": 3.0,
@@ -3597,6 +3705,8 @@
       -10.5
      ],
      "full_circle": true,
+     "concave": true,
+     "swept_deg": 360.0,
      "axis_offset_mm": 0.0,
      "length_on_shank_r1.45_mm": 0.0,
      "length_on_reduced_r1.35_mm": 0.0,
@@ -68694,7 +68804,41 @@
     ]
    }
   ],
-  "plate_holes_on_its_axis": [],
+  "bore_axis_B_xz": [
+   -213.9848,
+   12.8194
+  ],
+  "plate_holes_on_its_axis": [
+   {
+    "part": "SliderBody_MidPlateV2-1",
+    "feature": "Cut-Extrude5",
+    "r": 0.8,
+    "y": [
+     3.5,
+     5.5
+    ],
+    "full_circle": true,
+    "concave": true,
+    "swept_deg": 360.0,
+    "axis_offset_mm": 0.0,
+    "is_full_concave_bore": true
+   },
+   {
+    "part": "MirrorSliderBody_MidPlateV2-2",
+    "feature": "SliderBody_MidPlateV2_Mirrored",
+    "r": 0.8,
+    "y": [
+     -5.5,
+     -3.5
+    ],
+    "full_circle": true,
+    "concave": true,
+    "swept_deg": 360.0,
+    "axis_offset_mm": 0.0,
+    "is_full_concave_bore": true
+   }
+  ],
+  "plate_holes_note": "CAD-12 #1 searched the seat axis by mistake and listed none; these are the holes on the d2.1 bore axis. Pre-CAD-03: CAD-03 moved this hole +0.2306 in z (see `cad_state`)",
   "pin_in_it": "none modelled: no component on this axis (CAD-01 component list). The mate Concentric30 aligns the d1.6 plate hole with the d2.1 bore",
   "seat": {
    "what": "TriggerSpringSupport Cut-Extrude3: d4.2 (D1@Sketch2) x 1.0 deep (D1@Cut-Extrude3)",
@@ -68838,6 +68982,41 @@
   ],
   "placement": "Concentric30 (plate hole d1.6 with the support bore d2.1), Coincident35 (support end face on the MidPlateV2 face at y 5.5), Angle1 = 160.0 deg (support face against the MidPlateV2 top plane): fully placed, does not move with the trigger",
   "provenance": "CAD: part document read 2026-12-01, CAD-01 Load transform, CAD-02 mate read"
+ },
+ "cad_state": {
+  "this_file_describes": "the CAD BEFORE CAD-03. The part documents were read on 2026-12-01 before 13:07 (CAD-12 parked at 13:07); CAD-03 saved SliderBody_MidPlateV2 and its mirror at 13:27 and later and the A. Slider mates after that. Raw file times of the two MidPlateV2 reads: {'SliderBody_MidPlateV2': 1795989489.0, 'MirrorSliderBody_MidPlateV2': 1795990568.4} (POSIX s, both 2026-11-29), older than the CAD-03 edits",
+  "cad03_edits_cited_not_read": {
+   "P2_mid_rear_relief": "SliderBody_MidPlateV2 Cut-MidRearRelief reversed: for x <= -189.5 the plate material moves from |y| 3.5..5.5 to |y| 5.5..7.5 (inner face |y| 5.5). Mirror follows. Mates Coincident35, Distance3, Distance4 re-aligned; trigger and sear did not move",
+   "IF3_trigger_spring_support": "MidPlateV2 Sketch10 point (the d1.6 hole that places TriggerSpringSupport-1) moved z_B 12.8194 -> 13.0500; support T (-213.9848, 5.5, 12.8194) -> (-213.9848, 5.5, 13.0500), rotation unchanged",
+   "source": "data/cad_snapshots/2026-12-01_CAD-03_edits.json on branch task/CAD-03 (audit CAD-03.2 PASS), cited; nothing of it was read in the CAD by this task"
+  },
+  "superseded_by_CAD03": [
+   "pivot_pins.sear.bores_along_the_axis rows of SliderBody_MidPlateV2-1 / MirrorSliderBody_MidPlateV2-2 (y +-3.5..5.5) and pivot_pins.sear.y_overlap_plate_and_moving_part",
+   "pivot_pins.trigger.bores_along_the_axis rows of SliderBody_MidPlateV2-1 / MirrorSliderBody_MidPlateV2-2 (y +-3.5..5.5) and pivot_pins.trigger.y_overlap_plate_and_moving_part",
+   "trigger_spring_support.pose_saved_Load (T z 12.8194 -> 13.0500)",
+   "trigger_spring_support.seat and springs.trigger_spring_seats.support_side (floor centre z + 0.2306)",
+   "springs.trigger_spring_seats.seat_to_seat_mm, line_B and both angles",
+   "trigger_spring_support.plate_holes_on_its_axis (the plate hole moved with the point)",
+   "trigger_spring_support.mates_A_Slider (Coincident35 alignment 0 -> 1 in CAD-03) and every mesh-derived study that uses the CAD-01 MidPlateV2 or TriggerSpringSupport meshes"
+  ],
+  "not_affected": "closer_bushing, nut_stop (MidPlate2 Fillet2; sweep obstacles near the nut are at x > -189.5), the screw part and its y extents, nut_head, nut_sear_least_distance, sear_sketch3, sear_trigger_contact, trigger_faces_reread, trigger_blend: parts CAD-03 did not edit. The nut-axis MidPlateV2 bore (x -185.99, inside the unchanged x >= -189.5 zone) is not superseded",
+  "seat_line_after_CAD03_derived": {
+   "support_floor_centre_B": [
+    -215.9928,
+    0.0,
+    14.1814
+   ],
+   "seat_to_seat_mm": 11.474,
+   "line_B": [
+    0.7215,
+    0.0,
+    0.6924
+   ],
+   "angle_line_to_trigger_seat_axis_deg": 37.715,
+   "angle_line_to_support_seat_axis_deg": 23.82,
+   "provenance": "derived: the support seat of this read translated by the cited CAD-03 dz 0.2306 (rotation unchanged per CAD-03), trigger seat unchanged (CAD-02, cited). Not read in the CAD after CAD-03; a post-CAD-03 read supersedes it"
+  },
+  "P2_overlap_in_this_read": "pivot_pins.sear / .trigger `y_overlap_plate_and_moving_part`: the pre-CAD-03 MidPlateV2 bores at |y| 3.5..5.5 overlap the sear (+-5.25) and TriggerLeft/Right (0..+-5.25) by 1.75 mm per side. This is the P2 interference, not a bearing. TriggerSpringSupport-1 (y +-5.5) overlaps the same plate material over 2.0 mm per side (its plate holes d1.6 at |y| 3.5..5.5, `trigger_spring_support.plate_holes_on_its_axis`): the end face sits on the plate face at |y| 5.5 that faced outward before CAD-03 (Coincident35 re-aligned by CAD-03)"
  },
  "loop_join_gaps": {
   "what": "gap between the end of one edge and the start of the next in each loop. Analytic joins (line/arc to line/arc) close to the 4-decimal rounding; joins with a spline or intersection-curve edge keep the gap SolidWorks stores for its tolerant edges",
@@ -69614,6 +69793,69 @@
    "name": "screw_D3_equals_shank_plus_reduced_length",
    "pass": true,
    "detail": "shank 15.0000 + reduced 8.0000 vs D3 23.0000"
+  },
+  {
+   "name": "pivot_bearing_rows_are_full_concave_bores",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "pivot_non_bores_carry_no_bearing_length",
+   "pass": true,
+   "detail": [
+    [
+     "SliderBody_MidPlate2-1",
+     "Cut-Extrude2",
+     2.5,
+     false,
+     false
+    ],
+    [
+     "SliderBody_MidPlate2-2",
+     "Cut-Extrude2",
+     2.5,
+     false,
+     false
+    ],
+    [
+     "Sear-1",
+     "Boss-Extrude1",
+     2.85,
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "p2_overlap_reported_sear_and_trigger_1.75",
+   "pass": true,
+   "detail": {
+    "nut": [],
+    "sear": [
+     [
+      "SliderBody_MidPlateV2-1",
+      "Sear-1",
+      1.75
+     ],
+     [
+      "MirrorSliderBody_MidPlateV2-2",
+      "Sear-1",
+      1.75
+     ]
+    ],
+    "trigger": [
+     [
+      "SliderBody_MidPlateV2-1",
+      "TriggerLeft-1",
+      1.75
+     ],
+     [
+      "MirrorSliderBody_MidPlateV2-2",
+      "TriggerRight-1",
+      1.75
+     ]
+    ]
+   }
   },
   {
    "name": "screw_tips_at_y_-10.5",
@@ -70710,6 +70952,37 @@
    "detail": "Cut-Extrude1"
   },
   {
+   "name": "tss_plate_holes_found_on_the_bore_axis_r0.8",
+   "pass": true,
+   "detail": {
+    "bore_r": 1.05,
+    "axis_B_xz": [
+     -213.9848,
+     12.8194
+    ],
+    "holes": [
+     [
+      "SliderBody_MidPlateV2-1",
+      "Cut-Extrude5",
+      0.8,
+      [
+       3.5,
+       5.5
+      ]
+     ],
+     [
+      "MirrorSliderBody_MidPlateV2-2",
+      "SliderBody_MidPlateV2_Mirrored",
+      0.8,
+      [
+       -5.5,
+       -3.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
    "name": "sear_trigger_least_is_not_in_the_blend",
    "pass": true,
    "detail": 0.0423
@@ -70721,6 +70994,15 @@
     -5.5,
     5.5
    ]
+  },
+  {
+   "name": "cad03_seat_shift_is_a_pure_z_translation",
+   "pass": true,
+   "detail": {
+    "L_before": 11.3156,
+    "L_after": 11.474,
+    "T_z_read": 12.819389
+   }
   }
  ]
 }

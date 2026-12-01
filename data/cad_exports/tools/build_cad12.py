@@ -231,9 +231,25 @@ def bores_on_axis(tag, comp, x, z, rmax=3.0):
             continue
         b = np.array(f['box']).reshape(2, 3); y0 = P(comp, b[0])[1]; y1 = P(comp, b[1])[1]
         full = abs(f['area'] - 2 * math.pi * f['r'] * abs(y1 - y0)) < 1e-3
+        cvx = convex_cyl(comp, f)
         res.append({'part': comp, 'feature': f['feature'], 'r': round(f['r'], 4), 'y': [round(min(y0, y1), 4), round(max(y0, y1), 4)],
-                    'full_circle': bool(full), 'axis_offset_mm': round(math.hypot(c[0] - x, c[2] - z), 5)})
+                    'full_circle': bool(full), 'concave': None if cvx is None else (not cvx),
+                    'swept_deg': round(math.degrees(f['area'] / (f['r'] * abs(y1 - y0))), 2) if abs(y1 - y0) > 0 else None,
+                    'axis_offset_mm': round(math.hypot(c[0] - x, c[2] - z), 5)})
     return res
+
+
+def is_bore(b):
+    """A bore the screw can bear in: a full 360 deg concave cylinder (concavity from the CAD-01 mesh normals)."""
+    return b['full_circle'] and b['concave'] is True
+
+
+def not_bore_nature(b):
+    if b['concave'] is False:
+        return 'convex cylinder (outward normal away from the axis, CAD-01 mesh): an outside surface of the part around the pivot, %.1f deg, not a hole' % b['swept_deg']
+    if not b['full_circle']:
+        return 'concave partial arc of %.1f deg (relief or corner around the axis), not a full bore' % b['swept_deg']
+    return 'concavity not resolved from the mesh'
 
 
 pins = {}
@@ -242,9 +258,13 @@ for k, (sc, movers) in pivots.items():
     ax = Vd(sc, [0, 0, 1]); top = P(sc, [0, 0, 0]); under = P(sc, [0, 0, -head_t])
     y_head_under = float(under[1]); y_shank_end = float(P(sc, [0, 0, -head_t - shank_L])[1]); y_tip = float(P(sc, [0, 0, -head_t - L_under])[1])
     x, z = float(top[0]), float(top[2])
-    seq = []
+    seq = []; others = []
     for tag, comp in PLATES + movers:
         for b in bores_on_axis(tag, comp, x, z):
+            if not is_bore(b):
+                b['nature'] = not_bore_nature(b)
+                others.append(b)
+                continue
             ylo, yhi = b['y']
             on_shank = max(0.0, min(yhi, y_head_under) - max(ylo, y_shank_end))
             on_red = max(0.0, min(yhi, y_shank_end) - max(ylo, y_tip))
@@ -253,10 +273,36 @@ for k, (sc, movers) in pivots.items():
             b['radial_clearance_on_reduced_mm'] = round(b['r'] - r_thread, 4) if on_red > 0 else None
             b['beyond_the_screw_tip'] = bool(ylo >= y_tip - 1e-6 and yhi <= y_tip + 1e-6) or bool(yhi <= y_tip + 1e-6)
             seq.append(b)
-    seq.sort(key=lambda b: -b['y'][1])
-    pins[k] = {'screw': sc, 'axis_B_xz': r4([x, z]), 'axis_dir_B': r4(ax), 'head_top_y': round(float(top[1]), 4),
+    seq.sort(key=lambda b: -b['y'][1]); others.sort(key=lambda b: -b['y'][1])
+    mover_names = [c for _, c in movers]
+    p2 = []
+    for pb in [b for b in seq if b['part'] not in mover_names]:
+        for mb in [b for b in seq if b['part'] in mover_names]:
+            ov = min(pb['y'][1], mb['y'][1]) - max(pb['y'][0], mb['y'][0])
+            if ov > 1e-6:
+                p2.append({'plate': pb['part'], 'plate_bore_y': pb['y'], 'moving_part': mb['part'], 'moving_bore_y': mb['y'], 'y_overlap_mm': round(ov, 4)})
+    pins[k] = {'y_overlap_plate_and_moving_part': {
+                   'rows': p2,
+                   'reading': ('NOT a shared bearing. A plate and a moving part cannot occupy the same y on one axis: this is the known P2 interference '
+                               '(trigger_v2 04_handoff P2; CAD-03.1: 1061 mm3) of the pre-CAD-03 MidPlateV2 (material at |y| 3.5..5.5 for x <= -189.5) '
+                               'with the sear and trigger. CAD-03 (audited, on origin/task/CAD-03 at the time of writing) moved that inner face to |y| 5.5; '
+                               'these rows are superseded, see `cad_state`') if p2 else 'none: no plate bore overlaps a moving part in y on this axis'},
+               'coaxial_faces_not_bores': others,
+               'screw': sc, 'axis_B_xz': r4([x, z]), 'axis_dir_B': r4(ax), 'head_top_y': round(float(top[1]), 4),
                'head_underside_y': round(y_head_under, 4), 'shank_r1.45_y': [round(y_shank_end, 4), round(y_head_under, 4)],
                'reduced_r1.35_y': [round(y_tip, 4), round(y_shank_end, 4)], 'tip_y': round(y_tip, 4), 'bores_along_the_axis': seq}
+allrows = [b for p in pins.values() for b in p['bores_along_the_axis']]
+check('pivot_bearing_rows_are_full_concave_bores', len(allrows) > 0 and all(b['full_circle'] and b['concave'] is True for b in allrows),
+      [(b['part'], b['feature'], b['r'], b['full_circle'], b['concave']) for b in allrows if not (b['full_circle'] and b['concave'] is True)])
+notb = [b for p in pins.values() for b in p['coaxial_faces_not_bores']]
+check('pivot_non_bores_carry_no_bearing_length', all(not any(key.startswith('length_on') or key.startswith('radial_clearance') for key in b) for b in notb)
+      and any(b['part'] == 'Sear-1' and abs(b['r'] - 2.85) < 1e-4 and b['concave'] is False for b in notb),
+      [(b['part'], b['feature'], b['r'], b['concave'], b['full_circle']) for b in notb])
+p2rows = {k: p['y_overlap_plate_and_moving_part']['rows'] for k, p in pins.items()}
+check('p2_overlap_reported_sear_and_trigger_1.75', len(p2rows['nut']) == 0
+      and any(r['moving_part'] == 'Sear-1' and abs(r['y_overlap_mm'] - 1.75) < 1e-4 for r in p2rows['sear'])
+      and any(r['moving_part'] == 'TriggerLeft-1' and abs(r['y_overlap_mm'] - 1.75) < 1e-4 for r in p2rows['trigger']),
+      {k: [(r['plate'], r['moving_part'], r['y_overlap_mm']) for r in v] for k, v in p2rows.items()})
 check('screw_tips_at_y_-10.5', all(abs(p['tip_y'] + 10.5) < 1e-4 for p in pins.values()), {k: p['tip_y'] for k, p in pins.items()})
 check('screw_head_underside_on_outplate_face_12.5', all(abs(p['head_underside_y'] - 12.5) < 1e-4 for p in pins.values()), {k: p['head_underside_y'] for k, p in pins.items()})
 pins['screw_part'] = {
@@ -527,15 +573,22 @@ springs = {
     'sear_hole_axis_ray': None}
 tss_mates = [m for m in MATES['A. Slider-1']['mates'] if any(e['comp'] == 'TriggerSpringSupport-1' for e in m['ents'])]
 mp_v2 = part('SliderBody_MidPlateV2')
-tss_pin_holes = bores_on_axis('SliderBody_MidPlateV2', 'SliderBody_MidPlateV2-1', float(tss_c[0]), float(tss_c[2]), 3) + \
-    bores_on_axis('MirrorSliderBody_MidPlateV2', 'MirrorSliderBody_MidPlateV2-2', float(tss_c[0]), float(tss_c[2]), 3)
+# axis of the d2.1 bore (smallest support cylinder along y), not the seat axis: the plate holes are on this axis
+tss_bore_face = min([f for f in tss['bodies'][0]['faces'] if f['type'] == 'cyl' and abs(f['ax'][0]) > 0.99], key=lambda f: f['r'])
+tss_ax = P('TriggerSpringSupport-1', tss_bore_face['o'])
+tss_pin_holes = bores_on_axis('SliderBody_MidPlateV2', 'SliderBody_MidPlateV2-1', float(tss_ax[0]), float(tss_ax[2]), 3) + \
+    bores_on_axis('MirrorSliderBody_MidPlateV2', 'MirrorSliderBody_MidPlateV2-2', float(tss_ax[0]), float(tss_ax[2]), 3)
+check('tss_plate_holes_found_on_the_bore_axis_r0.8', sorted(b['part'] for b in tss_pin_holes if abs(b['r'] - 0.8) < 1e-4) == ['MirrorSliderBody_MidPlateV2-2', 'SliderBody_MidPlateV2-1']
+      and abs(tss_bore_face['r'] - 1.05) < 1e-4, {'bore_r': tss_bore_face['r'], 'axis_B_xz': r4(tss_ax[[0, 2]]), 'holes': [(b['part'], b['feature'], b['r'], b['y']) for b in tss_pin_holes]})
 tss_bore = [f for f in tss['bodies'][0]['faces'] if f['type'] == 'cyl' and f['feature'] in ('Boss-Extrude1', 'Cut-Extrude1', 'Cut-Extrude2') and abs(f['ax'][0]) > 0.99]
 tss_out = {
     'part': 'Components/TriggerSpringSupport.SLDPRT, instance A. Slider-1/TriggerSpringSupport-1',
     'dims': {k.split('@')[0] + '@' + k.split('@')[1]: round(v['v_si'] * 1000, 4) for k, v in tss['dims'].items()},
     'y_faces': tss_lay, 'y_band': [min(l['y'] for l in tss_lay), max(l['y'] for l in tss_lay)],
     'bore_along_y': [{'feature': f['feature'], 'r': round(f['r'], 4), 'y': sorted(r4([P('TriggerSpringSupport-1', np.array(f['box'][:3]))[1], P('TriggerSpringSupport-1', np.array(f['box'][3:]))[1]])), 'axis_B_xz': r4(P('TriggerSpringSupport-1', f['o'])[[0, 2]])} for f in tss_bore],
-    'plate_holes_on_its_axis': tss_pin_holes,
+    'bore_axis_B_xz': r4(tss_ax[[0, 2]]),
+    'plate_holes_on_its_axis': [dict(b, is_full_concave_bore=is_bore(b)) for b in tss_pin_holes],
+    'plate_holes_note': 'CAD-12 #1 searched the seat axis by mistake and listed none; these are the holes on the d2.1 bore axis. Pre-CAD-03: CAD-03 moved this hole +0.2306 in z (see `cad_state`)',
     'pin_in_it': 'none modelled: no component on this axis (CAD-01 component list). The mate Concentric30 aligns the d1.6 plate hole with the d2.1 bore',
     'seat': springs['trigger_spring_seats']['support_side'],
     'pose_saved_Load': {'R_rowvec': list(RT('TriggerSpringSupport-1')[0].ravel()), 'T_mm': list(RT('TriggerSpringSupport-1')[1])},
@@ -645,6 +698,7 @@ snap = {
     'provenance': 'CAD: read from the SolidWorks part documents on 2026-12-01 (opened alone, read-only, closed unsaved, file times unchanged). Nothing measured. Values that are computed from the read geometry say "derived"; anything beyond the geometry says "assumed"',
     'frame': 'B (PX2 Load world = B, mm, deg). Part frames mapped with the CAD-01 Load transforms (data/cad_exports/2026-11-30_v1/transforms.json, p_B = p @ R + T); CAD-02 showed the Load pose unchanged to 5e-6 mm',
     'configuration': 'Load, saved pose. Nut, sear and trigger are rotationally free in the CAD: no contact here is a latched result',
+    'cad_version': 'pre-CAD-03 (see `cad_state`: the keys it lists are superseded by CAD-03)',
     'does_not_edit': ['2026-12-01_asbuilt.json (CAD-02)', '2026-12-01_asbuilt_2.json (CAD-09, not merged at the time of this read)'],
     'outward_normals': {'rule': 'outward = -n_raw if IFace2.FaceInSurfaceSense() else +n_raw', 'checked_against_CAD01_mesh': nstat,
                         'warning': 'the raw field n_out in part_*.json was written with the opposite rule and is wrong; it is not used'},
@@ -662,6 +716,33 @@ snap = {
     'trigger_blend': blend,
     'trigger_spring_support': tss_out,
 }
+# ---------------------------------------------------------------- state of the CAD this read describes (audit CAD-12.1 finding 2)
+CAD03_DZ = 13.0500 - 12.8194   # cited: CAD-03 edits file, IF3_trigger_spring_support.support_transform_T_mm (not read here)
+mp_mt = {t: json.load(open(os.path.join(RAW, 'part_%s.json' % t)))['mtime_before'] for t in ('SliderBody_MidPlateV2', 'MirrorSliderBody_MidPlateV2')}
+tss_floor_03 = tss_floor + np.array([0.0, 0.0, CAD03_DZ]); line03 = tss_floor_03 - trig_floor; L03 = float(np.linalg.norm(line03)); u03 = line03 / L03
+snap['cad_state'] = {
+    'this_file_describes': 'the CAD BEFORE CAD-03. The part documents were read on 2026-12-01 before 13:07 (CAD-12 parked at 13:07); CAD-03 saved SliderBody_MidPlateV2 and its mirror at 13:27 and later and the A. Slider mates after that. Raw file times of the two MidPlateV2 reads: %s (POSIX s, both 2026-11-29), older than the CAD-03 edits' % {k: round(v, 1) for k, v in mp_mt.items()},
+    'cad03_edits_cited_not_read': {
+        'P2_mid_rear_relief': 'SliderBody_MidPlateV2 Cut-MidRearRelief reversed: for x <= -189.5 the plate material moves from |y| 3.5..5.5 to |y| 5.5..7.5 (inner face |y| 5.5). Mirror follows. Mates Coincident35, Distance3, Distance4 re-aligned; trigger and sear did not move',
+        'IF3_trigger_spring_support': 'MidPlateV2 Sketch10 point (the d1.6 hole that places TriggerSpringSupport-1) moved z_B 12.8194 -> 13.0500; support T (-213.9848, 5.5, 12.8194) -> (-213.9848, 5.5, 13.0500), rotation unchanged',
+        'source': 'data/cad_snapshots/2026-12-01_CAD-03_edits.json on branch task/CAD-03 (audit CAD-03.2 PASS), cited; nothing of it was read in the CAD by this task'},
+    'superseded_by_CAD03': [
+        'pivot_pins.sear.bores_along_the_axis rows of SliderBody_MidPlateV2-1 / MirrorSliderBody_MidPlateV2-2 (y +-3.5..5.5) and pivot_pins.sear.y_overlap_plate_and_moving_part',
+        'pivot_pins.trigger.bores_along_the_axis rows of SliderBody_MidPlateV2-1 / MirrorSliderBody_MidPlateV2-2 (y +-3.5..5.5) and pivot_pins.trigger.y_overlap_plate_and_moving_part',
+        'trigger_spring_support.pose_saved_Load (T z 12.8194 -> 13.0500)',
+        'trigger_spring_support.seat and springs.trigger_spring_seats.support_side (floor centre z + %.4f)' % CAD03_DZ,
+        'springs.trigger_spring_seats.seat_to_seat_mm, line_B and both angles',
+        'trigger_spring_support.plate_holes_on_its_axis (the plate hole moved with the point)',
+        'trigger_spring_support.mates_A_Slider (Coincident35 alignment 0 -> 1 in CAD-03) and every mesh-derived study that uses the CAD-01 MidPlateV2 or TriggerSpringSupport meshes'],
+    'not_affected': 'closer_bushing, nut_stop (MidPlate2 Fillet2; sweep obstacles near the nut are at x > -189.5), the screw part and its y extents, nut_head, nut_sear_least_distance, sear_sketch3, sear_trigger_contact, trigger_faces_reread, trigger_blend: parts CAD-03 did not edit. The nut-axis MidPlateV2 bore (x -185.99, inside the unchanged x >= -189.5 zone) is not superseded',
+    'seat_line_after_CAD03_derived': {
+        'support_floor_centre_B': r4(tss_floor_03), 'seat_to_seat_mm': round(L03, 4), 'line_B': r4(u03),
+        'angle_line_to_trigger_seat_axis_deg': round(math.degrees(math.acos(abs(np.dot(u03, trig_axis)))), 3),
+        'angle_line_to_support_seat_axis_deg': round(math.degrees(math.acos(abs(np.dot(u03, tss_axis)))), 3),
+        'provenance': 'derived: the support seat of this read translated by the cited CAD-03 dz %.4f (rotation unchanged per CAD-03), trigger seat unchanged (CAD-02, cited). Not read in the CAD after CAD-03; a post-CAD-03 read supersedes it' % CAD03_DZ},
+    'P2_overlap_in_this_read': 'pivot_pins.sear / .trigger `y_overlap_plate_and_moving_part`: the pre-CAD-03 MidPlateV2 bores at |y| 3.5..5.5 overlap the sear (+-5.25) and TriggerLeft/Right (0..+-5.25) by 1.75 mm per side. This is the P2 interference, not a bearing. TriggerSpringSupport-1 (y +-5.5) overlaps the same plate material over %.1f mm per side (its plate holes d1.6 at |y| 3.5..5.5, `trigger_spring_support.plate_holes_on_its_axis`): the end face sits on the plate face at |y| 5.5 that faced outward before CAD-03 (Coincident35 re-aligned by CAD-03)' % (tss_out['y_band'][1] - min(b['y'][0] for b in tss_pin_holes if b['y'][0] > 0))}
+check('cad03_seat_shift_is_a_pure_z_translation', abs(L03 - L_ss) > 1e-3 and abs(tss_floor_03[2] - tss_floor[2] - 0.2306) < 1e-9 and abs(RT('TriggerSpringSupport-1')[1][2] - 12.8194) < 1e-3,
+      {'L_before': round(L_ss, 4), 'L_after': round(L03, 4), 'T_z_read': RT('TriggerSpringSupport-1')[1][2]})
 snap['loop_join_gaps'] = {'what': 'gap between the end of one edge and the start of the next in each loop. Analytic joins (line/arc to line/arc) close to the 4-decimal rounding; joins with a spline or intersection-curve edge keep the gap SolidWorks stores for its tolerant edges', 'rows': TOL_GAPS,
                          'spline_join_max_mm': max(r['spline_join_max_gap_mm'] for r in TOL_GAPS)}
 snap['loop_area_vs_face_area'] = AREA_ROWS

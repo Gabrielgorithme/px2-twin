@@ -34,16 +34,19 @@ for a, k in zip(axs, ['nut', 'sear', 'trigger']):
     a.fill_between([rd[0], rd[1]], -1.35, 1.35, color='0.3', label='reduced r 1.35 (thread, assumed)')
     a.fill_between([p['head_underside_y'], p['head_top_y']], -2.75, 2.75, color='0.55')
     for i, b in enumerate(p['bores_along_the_axis']):
-        if not b['full_circle']:
-            continue
         c = 'tab:red' if any(t in b['part'] for t in ('NutV2', 'Sear', 'Trigger')) else ('tab:green' if b['r'] < 1.4 else 'tab:blue')
         for sgn in (1, -1):
             a.fill_between([b['y'][0], b['y'][1]], sgn * b['r'], sgn * (b['r'] + 1.2), color=c, alpha=.6)
         a.text(np.mean(b['y']), b['r'] + 1.4 + 0.5 * (i % 2), b['part'].replace('SliderBody_', 'SB_').replace('MirrorSB', 'M'), rotation=90, fontsize=7, ha='center', va='bottom')
+    for r in p['y_overlap_plate_and_moving_part']['rows']:
+        y0 = max(r['plate_bore_y'][0], r['moving_bore_y'][0]); y1 = min(r['plate_bore_y'][1], r['moving_bore_y'][1])
+        a.axvspan(y0, y1, color='k', alpha=.12, hatch='xx', fill=False)
+        a.text((y0 + y1) / 2, -4.6, 'P2 overlap\n%.2f mm\n(pre-CAD-03)' % r['y_overlap_mm'], fontsize=7, ha='center', va='top')
     a.axvline(p['tip_y'], color='k', ls=':', lw=1)
     a.set_title('%s pivot, %s, axis B%s' % (k, p['screw'], p['axis_B_xz']), fontsize=9)
     a.set_xlabel('y_B (mm)'); a.grid(alpha=.3); a.set_xlim(-13.5, 16)
 axs[0].set_ylabel('radius from the screw axis (mm)'); axs[0].legend(fontsize=8, loc='lower left')
-fig.suptitle('Section through the pivot screws: red = moving part, blue = d3.0 plate hole, green = d2.5 hole (MirrorSliderBody_OutPlateV2); the tip (dotted) stops at y -10.5', fontsize=10)
+fig.suptitle('Section through the pivot screws, CAD as read BEFORE CAD-03: red = moving part, blue = d3.0 plate hole, green = d2.5 hole (MirrorSliderBody_OutPlateV2); the tip (dotted) stops at y -10.5.\n'
+             'Hatched = MidPlateV2 (|y| 3.5..5.5) and sear / trigger occupying the same y: the P2 interference, not a bearing. CAD-03 moved that plate face to |y| 5.5', fontsize=9)
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'pivot_screws_section.png'), dpi=130); plt.close(fig)
 print('ok')
