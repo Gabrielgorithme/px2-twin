@@ -26,3 +26,9 @@ Before this run, the first 224 tests passed. I did not change the test or drift.
 - Filed SUP-1796125552: asks SUP for a CORE task like CORE-27 for the two entries (fourth instance of the deadlock).
 - Not for this task: request CAD-1796125316 (STR-12, PlateSliderV3 material 7075-T6 suggestion) is for CAD-05 / a later CAD task; not touched here.
 - Next session: same steps 1-5 above. This is session 3; if a fourth starts and CORE still has not acted, park CAD-12 with the question rather than stall.
+
+## Session 4 (2026-12-01, MSI)
+- `origin/main` still does not list `2026-12-01_asbuilt_3.json` or `2026-12-01_CAD-12_raw` in `px2_twin/core/drift.py`; no CORE task on the board names them (SUP-1796125552 and CORE-1796123591 unanswered).
+- Builder rerun: 150/150, snapshot sha256 0dce708d… unchanged. `tests/test_drift.py`: 5 failed, 122 passed, the same five tests, drift CLI exit 3.
+- Parked CAD-12 with the question (fourth session; protocol says park rather than stall). No SolidWorks work this session; lock not taken.
+- To unpark: once CORE adds the two entries on main, merge `origin/main`, run `PY -m pytest -q`, fill PYTEST_RESULT in `ops/reports/CAD-12.md`, submit.
