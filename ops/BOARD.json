@@ -863,7 +863,8 @@
    "deps": [
     "TRIG-02",
     "TRIG-03",
-    "TRIG-05"
+    "TRIG-05",
+    "TRIG-21"
    ],
    "needs_audit": true,
    "outputs": [
@@ -875,7 +876,8 @@
     "no loaded section under the defaults without a written reason",
     "requests TRIG-1796079951 / TRIG-1796080834 (CAD): the sanity pass uses the material the trigger spec gives each part, and says so per part; the CAD assigns 6061-T6 to NutV2, Sear and both triggers today (as assigned, not confirmed), so no strength, mass or wear number is taken from the CAD material or from the export pack's latch-part masses",
     "SUP 2026-12-01 06:55 (audit TRIG-16.2, out of scope; as-built parts, CAD snapshot loops): the sanity pass looks at the sear tail, where the wall between the Ø1.6 blind hole and the tail radius is 0.201 mm at the mouth, in the part that holds the nut, 2.6 mm from the sear-trigger place; and at the trigger rear tab, where the Ø4.2 spot face takes the whole 4.2 mm tab top. v3.1 carries neither forward without a stated wall and a reason",
-    "SUP 2026-12-01 14:55 (request SUP-1796130560): R9c on TRIG-03's merged insert at TRIG-12's envelope N_ns. On TRIG-12's branch the bond alone at 600 N reads 9.35 x 1.068 = 9.987 MPa against 10 (0.13 % margin; 9.24 with the walls), simulated. The report states the margin; if the geometry can give the bond or the 7075 wall clearly more margin at no cost elsewhere (blade length, bond area, wall share), that stronger variant is proposed (North Star section 7, trigger v2/v3: a part left fragile when it could easily be stronger). The 10 MPa rule is not changed"
+    "SUP 2026-12-01 14:55 (request SUP-1796130560): R9c on TRIG-03's merged insert at TRIG-12's envelope N_ns. On TRIG-12's branch the bond alone at 600 N reads 9.35 x 1.068 = 9.987 MPa against 10 (0.13 % margin; 9.24 with the walls), simulated. The report states the margin; if the geometry can give the bond or the 7075 wall clearly more margin at no cost elsewhere (blade length, bond area, wall share), that stronger variant is proposed (North Star section 7, trigger v2/v3: a part left fragile when it could easily be stronger). The 10 MPa rule is not changed",
+    "SUP 2026-12-01 15:55: the section E row 'Load into the joint' (bonded inserts in compression and shear, never peel) is taken per insert from TRIG-21; TRIG-03's Winkler peel and epoxy-compression figures are not used as the verdict. Where TRIG-21 proposes a geometry that keeps a bond in compression, the sanity pass carries it or states why not"
    ],
    "notes": "SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   },
@@ -2225,9 +2227,13 @@
     "existing outputs of stow_kinematics stay bit-identical on the five shipped presets unless a wrong input is found: then the corrected value goes in a new dated preset through a request to CORE, frozen presets untouched; no check, threshold or existing test is edited",
     "tests are added where the sim has one 1.2 kB test file today: each new test fails under a named mutation of the sim; python -m pytest -q green",
     "provenance: simulated on CAD geometry; nothing measured, nothing called validated; requests filed to CORE (per-check calibration inputs for the stow checks, CORE-18) and to VIS's own VIS-03 (what the timeline may show for stow and return)",
-    "SUP 2026-12-01 14:15 (its own request CORE-1796127966 item 4, definition question): stow_return_clearance is not redefined, and its |tilt| <= 2 deg window stays. Add a separate report-only row, with no limit, next to it: the geometric minimum clearance over the whole stow motion, the pose where it occurs and the parts involved (as found: 0.864 mm, hook lower tip under the string at the catch; 0.754 at Load z 25.389). The report says plainly that the windowed check's minimum is its window-edge value on every preset. If STOW-01 is already submitted when this is read, this line moves to its rework or to the next stow task."
+    "SUP 2026-12-01 14:15 (its own request CORE-1796127966 item 4, definition question): stow_return_clearance is not redefined, and its |tilt| <= 2 deg window stays. Add a separate report-only row, with no limit, next to it: the geometric minimum clearance over the whole stow motion, the pose where it occurs and the parts involved (as found: 0.864 mm, hook lower tip under the string at the catch; 0.754 at Load z 25.389). The report says plainly that the windowed check's minimum is its window-edge value on every preset. If STOW-01 is already submitted when this is read, this line moves to its rework or to the next stow task.",
+    "SUP 2026-12-01 16:15 (request SUP-1796137036 item 3 from CORE): stow_kinematics has never been covered by a passed audit and the aggregation gate stays closed until it is. This task carries audits_sims ['stow_kinematics']: its audit is of the whole sim as merged (inputs, checks, convergence, tests), not only of the diff. Nothing else changes in scope"
    ],
-   "notes": "SUP 2026-12-01 06:55. Why: stow is one of the five subsystems of North Star section 2 and px2_twin/sims/stow_kinematics/ was in no lane's paths and on no task (found through audit CORE-09.1 at 05:00). It goes to the VIS lane because that lane is the one that waits longest behind audits (VIS-02 opens only when VIS-01 is merged) and because the viewer draws this simulation. Order: the reworks of VIS-01 and VIS-07 first; this task is taken when both are in audit. If VIS-01 is merged while this runs, stop at the next clean point only if a rework arrives; VIS-02 can wait for the end of this session. Winder load (04:36 to 06:38: full suite 10 to 34 minutes, 46 python processes at 06:38): at most 2 worker processes, one pytest at a time, the package's own tests while working and the full suite once before submitting. Commit identity: before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. The simulation is XZ and reads draw_force and the pin paths; read AGENT_GUIDE.md on frames first (P and B differ by 5.24 mm)."
+   "notes": "SUP 2026-12-01 06:55. Why: stow is one of the five subsystems of North Star section 2 and px2_twin/sims/stow_kinematics/ was in no lane's paths and on no task (found through audit CORE-09.1 at 05:00). It goes to the VIS lane because that lane is the one that waits longest behind audits (VIS-02 opens only when VIS-01 is merged) and because the viewer draws this simulation. Order: the reworks of VIS-01 and VIS-07 first; this task is taken when both are in audit. If VIS-01 is merged while this runs, stop at the next clean point only if a rework arrives; VIS-02 can wait for the end of this session. Winder load (04:36 to 06:38: full suite 10 to 34 minutes, 46 python processes at 06:38): at most 2 worker processes, one pytest at a time, the package's own tests while working and the full suite once before submitting. Commit identity: before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. The simulation is XZ and reads draw_force and the pin paths; read AGENT_GUIDE.md on frames first (P and B differ by 5.24 mm).",
+   "audits_sims": [
+    "stow_kinematics"
+   ]
   },
   {
    "id": "CORE-19",
@@ -2450,6 +2456,32 @@
    "notes": "SUP 2026-12-01 11:10. Gabriel answered the parked question himself; the parked note stays as history (helper-written). Merge origin/main once TRIG-11 is merged. Winder is slow: run latch_contact tests alone, at most 4 workers. SUP 2026-12-01 14:55: the parked note was restated at 12:39, after Gabriel's 10:29 answer, and its letters changed. Gabriel's choice is the true-feature distance (the restated note's B, docs/trigger_v3/true_corner_distance.py; mc777_102 mu 0.15 R4 0.2975). The converged vertex measure TRIG-11 merged (sim.CORNER_EXPORT_K 16) stays only for specs without features. Read R1/R3/R4 from TRIG-11's unrounded output fields, not from gate3_tolerance's at_latch."
   },
   {
+   "id": "TRIG-21",
+   "lane": "TRIG",
+   "title": "Bonded inserts never peel: the bond line checked in the normal direction for every latch insert (AUDIT_STANDARD E, brief 2.1, B3)",
+   "priority": 1,
+   "deps": [
+    "TRIG-03"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/sims/latch_contact/ (bond-line model)",
+    "docs/trigger_v3/bond_normal.md",
+    "ops/reports/TRIG-21.md"
+   ],
+   "acceptance": [
+    "SUP 2026-12-01 15:55 (TRIG-03 report, rework 2, and audit TRIG-03.2, out of scope): nobody has checked the bond line of any latch insert in the normal direction. TRIG-03's Winkler beam (assumed constants, an upper bound by its own account) puts the bond in tension at 37.1 MPa drawn and 56.7 MPa in the worst support case on A4 (released blade 37.9 / 58.1), and epoxy compression peaks at 550-700 MPa against roughly 70-100 MPa bulk compressive strength for toughened epoxy (assumed). The rule is AUDIT_STANDARD E, row 'Load into the joint', and brief 2.1: compression and shear on the bond, never peel, in every phase of the motion, both directions of sliding. The rule is not changed",
+    "every bonded insert of the current spec, listed from the spec with part, face and bonded area: the nut catch insert (A4 as merged by TRIG-03), the sear inserts at the nut-sear and sear-trigger faces, the trigger insert at the sear-trigger face, and any other bonded part the spec carries",
+    "loads from the latch sim on merged main (TRIG-11 exact contacts), every phase: latched, creep in both directions, release slide, pull-away; at 517 and 600 N, mu 0.05 / 0.15 / 0.30, nominal and the worst tolerance cases the lane already uses; N_ns and N_st take TRIG-12's envelope maximum where it is larger (SUP 14:55 line on TRIG-04)",
+    "a continuum model, not the Winkler beam alone: 2D plane strain (FE or equivalent) of insert, bond layer (0.05 +- 0.03 thick, E_a 2-3 GPa, nu 0.38, assumed) and the 7075 pocket with its floor and backing wall, the contact load applied as a pressure patch at the exact contact point; mesh convergence shown on the peak bond normal and shear stress (three refinements, change stated); the Winkler beam reproduced as a limiting case or the difference explained. Per insert and phase: peak bond tension, peak bond compression, peak bond shear and the length in tension, each against an allowable with its source (assumed)",
+    "any bond tension in any phase is a FAIL of the AUDIT_STANDARD E row and is reported as one. For each insert that fails, a geometry that keeps its bond in compression is proposed with numbers (for example a 7075 lip or wall that captures the insert against lift-off, the contact moved over the pocket floor, a pin or a screw), with its cost in R5, R9b, R11 and machinability (Ø2 end mill, inside corners >= R1.05). Proposals go to TRIG-09 and TRIG-10; a change to Gabriel's insert concept (brief 2.1) is parked for him, not made",
+    "epoxy compression above the allowable: where, by how much, and whether seating the insert metal to metal on the pocket floor (bond on the walls only) removes it, with numbers",
+    "third direction as a sensitivity: dowel tilt 2-5.6 mrad loading one y end of each insert",
+    "labels: contact loads simulated; stresses simulated on assumed constants; nothing validated"
+   ],
+   "notes": "SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
    "id": "CORE-25",
    "lane": "CORE",
    "title": "Drift detector: classify CAD-11's snapshot and export, and add its rows (cam grooves, cable corner, hook edge, tip clamps)",
@@ -2573,7 +2605,8 @@
    "acceptance": [
     "new test only; no existing test, threshold or check edited; .gitattributes (* -text) left as it is",
     "covers git-tracked *.py under px2_twin/ and tests/, and *.md / *.json under docs/ and data/presets/; files that are CRLF on main today are listed in the report and either converted to LF in this task (byte content otherwise unchanged, shown by git diff --ignore-cr-at-eol being empty) or, if they come from an external tool (SolidWorks exports), excluded by an explicit named list with the reason",
-    "full suite green"
+    "full suite green",
+    "SUP 2026-12-01 15:55 (TRIG-03 report): at 15:50 the 27 in-scope files that are CRLF on main all lie outside CORE's paths (STR 20: docs/strings/ and px2_twin/sims/string_opt/, draw_force/root.py; TRIG 3: latch_contact/asbuilt_geometry*.py, docs/trigger_v3/asbuilt_geometry_tables.json; BAL 2; CAD 1: docs/cad/; VIS 1: docs/show/). CORE does not write outside its paths, and a whole-file conversion would conflict with any open branch that touches the file. These files go in a named legacy list inside the test, each with its owning lane; the test fails on any in-scope CRLF file not on the list; a listed file that has become LF passes, so an owner converts its own file without a CORE change. The report lists them by lane. CRLF files in CORE's own paths, if any, are converted. This replaces the 'converted to LF in this task' option for files outside CORE's paths only; the test stays strict on every other file"
    ],
    "notes": "SUP 2026-12-01 11:30. CRLF rewrites failed CORE-02 #1, CORE-03 #3 and CORE-20 #1, each a full audit cycle (20-40 min on these PCs) for line endings only. A test catches it before submit. Adding a check is tightening, not relaxing."
   },
@@ -2661,7 +2694,8 @@
     "the slack phase is carried as the model gives it: kink y 1.25 at the nock against 3.5236 at the nut, string slack for the first 0.91 ms, Tp 0 there. It is not interpolated and not flagged as missing",
     "calibration: if CORE-03 is merged, 'shot_energy' leaves calibration.OUTSIDE_ENGINE_CONSUMERS, because shot_dynamics accepts run(..., calibration=items) under namespace 'shot_energy'. A test shows that a measured mass item reruns the launch segment and flips its label. If CORE-03 is not merged, this line is left open and the report says so",
     "the engine cost is stated: BAL measures +14 s per frozen-preset run on Winder (wrap table 4.8 s plus 4 shots). If the launch segment runs on every /api/cycle call, say so, and offer a cached or on-demand path without changing any result",
-    "every existing contract segment is bit-identical on the shipped presets; no existing test edited; provenance: simulated; full suite green"
+    "every existing contract segment is bit-identical on the shipped presets; no existing test edited; provenance: simulated; full suite green",
+    "SUP 2026-12-01 16:15 (request CORE-1796137333 from BAL, BAL-03 rework, audit BAL-03.1 F2; branch task/BAL-03, px2_twin/sims/shot_dynamics/schema.py TimelineSample): the sample field axle_force_xy_N no longer exists. It is replaced by three, all carried into the launch segment with their own names and units: pin_load_xy_N (left cam on its axle pin: string + cable force on the cam less the cam's inertia, the axle load), strings_on_cam_xy_N (strings only, the first build's 'axle force') and clamp_load_xy_N (tip assembly on the limb at the clamp). Ts_N is the cable tension from the cam's moment balance with I alpha, not the static ratio. No field is renamed back or merged. Engine cost: one more draw_force probe (nut-held start energy), about +8 s per frozen run on Winder on top of the earlier +14 s; measure it on the merged code and state it"
    ],
    "notes": ""
   },
@@ -2752,7 +2786,8 @@
     "SUP 2026-12-01 14:15 request VIS-1796128420 from CORE (docs/core/validation.md): every sim panel shows a badge read from validation.sims[<name>].chain_current of POST /api/run and /api/cycle, with a tooltip giving the reasons and upstream_not_current. The 3D showcase shows gate.open",
     "the word is 'audited' or 'not audited', never 'validated' (NORTH_STAR section 2). On 2026-12-01 carriage_statics, slider_beam and stow_kinematics are unaudited, and the badge says so",
     "a check fails when a sim that is not current is shown as audited (mutation shown failing), and when gate.open is shown wrong",
-    "full suite green; headless Edge started as the 10:27 Winder event says (--inprivate --disable-sync --disable-extensions)"
+    "full suite green; headless Edge started as the 10:27 Winder event says (--inprivate --disable-sync --disable-extensions)",
+    "SUP 2026-12-01 16:15 (request SUP-1796137036 item 5 from CORE, CORE-05 rework, audit CORE-05.1 O2): the badge and its tooltip say what it means: the sim's code and CAD snapshot are those a passed audit covered. It says nothing about the numbers at the preset or overrides on screen, and the tooltip says so in words; never 'validated'. A sim that imports a changed core module (core/sections.py, core/cad_import.py, core/frames.py) shows 'not audited' as the registry gives it, and a check covers that case"
    ],
    "notes": ""
   },
@@ -2890,6 +2925,86 @@
     "no existing check or test edited; full suite green"
    ],
    "notes": "SUP 2026-12-01 15:40. Small task. The 34-mutation run takes about 45 min on Winder: run it once at the end. SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
+   "id": "BAL-13",
+   "lane": "BAL",
+   "title": "Bow mass referred to beta near brace from the kinematics, smooth and step-independent (drop the hold in BAL-02/BAL-03)",
+   "priority": 1,
+   "deps": [
+    "BAL-03"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/sims/shot_energy/masses.py (virtual_mass near brace)",
+    "px2_twin/sims/shot_dynamics/ (hold removed)",
+    "docs/ballistics/masses.md",
+    "ops/reports/BAL-13.md"
+   ],
+   "acceptance": [
+    "request BAL-1796137735 from BAL (BAL-03 rework, audit BAL-03.1 F4; cite docs/ballistics/shot_dynamics.md section 7 as merged): mu = m_bow / (dbeta/ds)^2 is a 0/0 near brace and BAL-01's +-2 mm derivative window is one-sided below about 4.5 mm of draw: 94.1 g at 2.41 mm, 63.97 at 3.53, 62.3 at 5.0, 63.4 at 11.8 (nock-1.25 family, step 0.125, simulated, masses assumed). mu(beta) is computed from the kinematics in beta: sum over rigid bodies of m |dx_CoM/dbeta|^2 + I (dtheta/dbeta)^2, smooth through beta = 0, with the derivatives taken on beta from the solved pose, not on s",
+    "the new mu at brace is compared with audit BAL-03.1's estimate (about 64 g from the braces of longer strings) and with the old held values 63.035 / 63.726 / 63.974 g (draw_force step 0.5 / 0.25 / 0.125 mm); away from brace (s > 10 mm) it agrees with the old mu within a stated tolerance, on the frozen and as-built presets",
+    "convergence: mu at brace and over 0-10 mm of draw, and BAL-03's stop peaks, clamp and cable loads, at draw_force step 0.5 / 0.25 / 0.125 mm: the jolt before brace (-1/2 mu' beta_dot^2) is gone and no peak moves with the step by more than 0.1 %. Before and after for each peak",
+    "the hold below 3.5 mm is removed from BAL-02 and BAL-03; their headline numbers before and after are given; energy conservation over the shot with losses off closes as well as before or better",
+    "if BAL-09 (STR-10's limb split) is merged first, mu is given on both splits; if not, BAL-09 inherits the method",
+    "no threshold, check or existing test edited; a new test fails if mu is taken back from s-differences near brace; provenance: simulated on assumed masses; full suite green"
+   ],
+   "notes": "SUP 2026-12-01 16:15. A result that moves with the solver step (case law B4), so priority 1 in the BAL lane, after BAL-03 merges. SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
+   "id": "STR-18",
+   "lane": "STR",
+   "title": "carriage_statics: first passed audit of the whole sim (aggregation gate)",
+   "priority": 2,
+   "deps": [
+    "CORE-05",
+    "STR-12"
+   ],
+   "needs_audit": true,
+   "audits_sims": [
+    "carriage_statics"
+   ],
+   "outputs": [
+    "docs/strings/carriage_statics.md",
+    "tests (in STR's package)",
+    "ops/reports/STR-18.md"
+   ],
+   "acceptance": [
+    "request SUP-1796137036 item 3 from CORE (CORE-05 rework, docs/core/validation.md 'Which audit covers a sim'): carriage_statics has never been covered by a passed audit and the aggregation gate stays closed until it is. First step: after CORE-05 and STR-12 are merged, read data/validation.json. If carriage_statics already shows a passed audit at its current code and CAD snapshot (STR-12's audit counted), submit a short report quoting the registry entry and stop",
+    "otherwise: docs/strings/carriage_statics.md states what the sim computes (flank, pin, jam and hand rows, STR-12's rear-stop rows), every input with its source, and what it does not model (including the rear pin's bending from the midarm pull, audit STR-12.2 O1, which is TRIG-22). Each check value is re-derived by an independent route at three poses at least (virtual work at mu 0 as in audit STR-12.2, and a free-body of the carriage at mu 0.2)",
+    "convergence: every step of the sim halved twice, results both ways",
+    "tests: each new test fails under a named mutation of the sim, shown run",
+    "no threshold, check or existing test edited; provenance: simulated; full suite green"
+   ],
+   "notes": "SUP 2026-12-01 16:15. The audit of this task is of the whole sim, not only the diff (audits_sims). SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
+   "id": "TRIG-22",
+   "lane": "TRIG",
+   "title": "Rear carriage pin: bending from the midarm pull, and slider_beam over the cocking path to the rear stop (first passed audit of slider_beam)",
+   "priority": 1,
+   "deps": [
+    "STR-12",
+    "CORE-05"
+   ],
+   "needs_audit": true,
+   "audits_sims": [
+    "slider_beam"
+   ],
+   "outputs": [
+    "px2_twin/sims/slider_beam/ (rear-pin bending, rear-stop and hook-path rows)",
+    "docs/carriage/",
+    "ops/reports/TRIG-22.md"
+   ],
+   "acceptance": [
+    "audit STR-12.2 O1 (auditor's hand estimate, assumed): nothing in the twin carries the rear pin's bending from the midarm pull along x. Midarm pair at |y| <= 3.0 (CAD-02 y_extents -2.0..0.5 / 0.5..3.0), the 4.3 slider at 3.2..7.5 in the MidPlate slot, PlateSliderV3 at 8.1..10.0, the 2x2 slider at 10.5..14.5 in the OutPlate slot: only sliding sliders lie between the pull and the plates. The estimate is 575-1169 MPa as-built at the rear stop, nominal case, against the 500 MPa limit. Model it: the pin as a beam under the midarm load, plates and sliders as supports with their fits and clearances from the CAD (cite the snapshot), at full draw and at the rear stop, 517 and 600 N, frozen and as-built levers, E 30/35/40, mu 0.1/0.2/0.3",
+    "bounds: results for the stiffest and the loosest support the CAD allows. If the upper bound exceeds the pin's limit, the report gives stronger alternatives with numbers (larger pin, harder pin, a support closer to the midarm, a bushed midarm eye), each machinable with the stock and tools of NORTH_STAR section 4. No CAD edit here; the chosen fix goes to the CAD lane by request",
+    "audit STR-12.2 finding 1: slider_beam evaluated on carriage_statics' hook-held cocking path and its over-travel points to the rear stop (STR-12 merged), as a new row beside the existing ones. The existing beam_flank_peak row is not redefined; audit STR-12.2 saw it go PASS -> WARN at the rear stop on both shipped presets at the nominal case, and the report confirms or corrects that",
+    "independent check: the pin bending at one case by a closed-form beam or a second script that does not import the sim, within a stated tolerance; convergence with every step halved twice",
+    "slider_beam has never been covered by a passed audit (request SUP-1796137036 item 3). This task carries audits_sims ['slider_beam']: docs/carriage/ states what the whole sim computes, its inputs with sources and what it does not model, and the audit is of the whole sim",
+    "existing outputs bit-identical on the shipped presets; no threshold, check or existing test edited; new tests fail under named mutations; provenance: simulated, nothing validated; full suite green"
+   ],
+   "notes": "SUP 2026-12-01 16:15. The rear pin carries the carriage that holds the string during cocking: a prototype-2 risk, so priority 1. SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
   }
  ],
  "parked_for_gabriel": [
