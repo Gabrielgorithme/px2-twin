@@ -77,10 +77,71 @@ def test_default_cam_is_bit_identical(cad, base):
 
 
 def test_valid_rejects_slack_and_track_end():
+    # rework 1: valid() now also needs the brace x (catch); the row carries one 4 mm behind the seat
     r = dict(ok=True, brace_Tp=5.0, brace_Ts=50.0, rot=90.0, W_minus_dU=0.0, dU_J=20.0,
-             prim_s=[10.0, 20.0], prim_track_len=100.0, cab_s=[10.0, 20.0], cab_track_len=100.0)
+             prim_s=[10.0, 20.0], prim_track_len=100.0, cab_s=[10.0, 20.0], cab_track_len=100.0,
+             brace_x=cv.CATCH_SEAT_X_B - 4.0, catch_margin_mm=4.0)
     assert not cv.valid(r)[0]
     r.update(brace_Tp=50.0, cab_s=[10.0, 98.5])
     assert not cv.valid(r)[0]
     r.update(cab_s=[10.0, 90.0])
     assert cv.valid(r)[0]
+
+
+def test_valid_rejects_a_brace_the_frozen_carriage_cannot_catch():
+    """Audit STR-14.1 F1: B braced at x -31.0, 7 mm forward of the hook seat -38.01."""
+    r = dict(ok=True, brace_Tp=50.0, brace_Ts=50.0, rot=90.0, W_minus_dU=0.0, dU_J=20.0,
+             prim_s=[10.0, 20.0], prim_track_len=100.0, cab_s=[10.0, 20.0], cab_track_len=100.0)
+    assert not cv.valid(r)[0]  # no brace x: not checked, so not valid
+    for bx, ok in ((-31.0, False), (cv.CATCH_SEAT_X_B, False), (cv.CATCH_SEAT_X_B - cv.CATCH_MARGIN_MM + 0.01, False),
+                   (cv.CATCH_SEAT_X_B - cv.CATCH_MARGIN_MM - 0.01, True), (-42.74, True)):
+        r.update(brace_x=bx, catch_margin_mm=cv.CATCH_SEAT_X_B - bx)
+        assert cv.valid(r)[0] is ok, bx
+
+
+def test_cam_polylines_is_used(cad, base):
+    """Audit STR-14.1 F4: fails if draw_force ignores cam_polylines. With a cable circle R17 on the axle the
+    cable lever is 17.000 mm at every point of the draw (today's track gives 24-25 mm); variant A, 30 mm, dLp 51."""
+    spec = dict(kind="variant", s_p=1.0, h_s=17.0, h_e=17.0)
+    polys = cv.polylines(cv.primary_segments(1.0), cv.spec_cable(spec))
+    d = cv._design(base, 30.0, "stadium", 51.0, 0.0)
+    out, _ = SIM.solve_at_string_x(d, cad, [], length_kink_y=cv.LENGTH_KINK_Y, cam_polylines=polys)
+    ds = np.array([abs(p.ds_mm) for p in out.points])
+    assert np.abs(ds - 17.0).max() < 1e-3
+    assert out.peak_hook_N == pytest.approx(428.11, abs=0.05)  # audit STR-14.1 F4, solved
+    assert out.stored_energy_J == pytest.approx(15.970, abs=0.002)
+    assert abs(out.work_energy_diff_J) < 0.01
+
+
+def test_hand_on_hooks_reproduces_str12(cad, base):
+    """The hook-held hand force (whole travel, string on the hook plates) equals STR-12's as-built value on the
+    handoff string: 127.07 N outer face, 121.5 N inner, 84.8 N at the rear stop (E 35, mu 0.2), and is above the
+    `points` value (114.0 N) it replaces."""
+    polys = _build_cam_polylines(cad.cam, step=base.solver.cam_polyline_step_mm)
+    h10 = cv.hand_on_hooks(base, cad, polys, 10.0, length_kink_y=None)
+    h81 = cv.hand_on_hooks(base, cad, polys, 8.1, length_kink_y=None)
+    assert h10["hand_peak_N"] == pytest.approx(127.07, abs=0.05)
+    assert h81["hand_peak_N"] == pytest.approx(121.46, abs=0.05)
+    assert h10["hand_rear_stop_N"] == pytest.approx(84.80, abs=0.05)
+    assert h10["F_rear_stop_N"] == pytest.approx(611.27, abs=0.05)
+    assert h10["hand_peak_in"] == "draw"
+
+
+def test_cable_anchor_is_tangent_and_clear_of_the_bore():
+    """F3: the lead is tangent to the circle at the fixed point and to the hub; the hub's eye keeps the wall."""
+    from px2_twin.sims.string_opt import cam_report as cr
+
+    R, a_fix = 11.0, -197.0
+    states = [(np.array([0.0, -11.0]), np.array([1.0, 0.0]))]
+    anc = cr.cable_anchor(R, a_fix, -15.0, states)
+    p0, p1 = np.array(anc["lead"]["p0"]), np.array(anc["lead"]["p1"])
+    c = np.array(anc["hub"]["centre"])
+    u = (p1 - p0) / np.linalg.norm(p1 - p0)
+    assert abs(p0 @ u) < 1e-3 and np.linalg.norm(p0) == pytest.approx(R, abs=1e-3)  # tangent to the circle
+    assert np.linalg.norm(c - p1) == pytest.approx(cr.ANCHOR_HUB_R, abs=1e-3)  # hub tangent point
+    assert abs((c - p1) @ u) < 1e-3  # lead tangent to the hub
+    # hub on the same side of the lead as the axle: the cord turns one way only
+    nrm = np.array([-u[1], u[0]])
+    assert np.sign((c - p0) @ nrm) == np.sign((np.zeros(2) - p0) @ nrm)
+    assert anc["checks"]["wall_bore_to_hub_eye_mm"] >= cv.ANCHOR_WALL_MIN_MM
+    assert anc["lead"]["length"] >= cr.ANCHOR_LEAD_MIN

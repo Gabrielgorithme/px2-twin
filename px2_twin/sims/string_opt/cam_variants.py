@@ -58,6 +58,25 @@ E_RANGE = (30.0, 35.0, 40.0)
 BRACE_T_MIN_N = 10.0  # chosen here (assumed): brace Tp and Ts at E 30 >= 10 N, about half today's build at E 35
 STEP = 0.025  # polyline step, as the solver's cam_polyline_step_mm
 
+# Rework 1 (audit STR-14.1)
+# F1: HANDOFF 3.3, frozen stow: the carriage catches with the rear pin at -35.21 and its hooks seat the string at
+# x -38.01. A brace forward of that seat is not picked up (the plate sweeps through the string). The catch is a
+# body / stow-slide geometry, not a cam one, so a cam proposal must brace behind it.
+CATCH_SEAT_X_B = -38.01
+CATCH_MARGIN_MM = 1.0  # chosen here (assumed): the brace sits >= 1.0 mm behind the seat at E-free nominal
+# F2 / SUP 14:55 (b): the hand force is the cocking value, string on the hook plates (STR-12). CAD-11 (branch,
+# unaudited): the string leaves each PlateSliderV3 at |y| 10.000 (outer face, the worse); 8.1 is the inner face.
+HOOK_KINK_Y = (10.0, 8.1)
+# F3: LeftCam mesh (export 2026-11-30_v1), minimum radius in the cable layer's z band 20.5-23.0 (audit STR-14.1
+# appendix 2; 5.000 in 19.0-20.5, the bearing shoulder). The cable groove bottom and any anchor groove keep a
+# wall >= ANCHOR_WALL_MIN_MM to it (AUDIT_STANDARD E: loaded walls under 2.0 mm are investigated).
+CABLE_LAYER_BORE_R = 5.983
+ANCHOR_WALL_MIN_MM = 2.0
+GROOVE_DEPTH = 1.5  # CAD-11: groove 3.0 x 1.5, cord centre on the outline
+CORD_R = 1.5  # Ø3 cord (the groove section)
+STACK_ALLOWANCE_MM = 4.5  # Gabriel 2026-12-01: widening the limb stack ~4.5 mm is allowed
+STOCK_WIDTH_MM = 25.0  # today's limb width in the stack; CAD-10 section 4: a wider strip grows outward only
+
 # CAD-11 (branch task/CAD-11, data/cad_snapshots/2026-12-01_cam_grooves_hooks.json, unaudited): LeftCam primary
 CAD11_PRIMARY = dict(
     fixed=(0.439, -32.507),
@@ -164,6 +183,13 @@ def cable_chain(h_s: float, h_e: float, a_s: float = -40.0, a_e: float = 15.0,
     return segs
 
 
+def spec_cable(spec: dict) -> list[dict]:
+    """Cable chain of a variant spec. `lead_from` (deg, default -150) is where the solver's polyline starts: on a
+    circle it only shifts the arc-length origin (the tangent point and the lengths are the same), so the small
+    circles of rework 1 use -240 to keep the brace leaving point away from the polyline start."""
+    return cable_chain(spec["h_s"], spec["h_e"], lead_from=spec.get("lead_from", -150.0))
+
+
 def today_cable_segments(cad: CadSnapshot) -> list[dict]:
     s = cad.cam.secondary_arcs
     return [dict(type="arc", c=tuple(a.center), r=a.radius, a0=a.a0_deg, a1=a.a1_deg) for a in s]
@@ -202,7 +228,7 @@ def solve(spec: dict, base: DesignSpec, cad: CadSnapshot, width: float, mode: st
         prim_segs, cab_segs = None, today_cable_segments(cad)
     else:
         prim_segs = primary_segments(spec["s_p"])
-        cab_segs = cable_chain(spec["h_s"], spec["h_e"])
+        cab_segs = spec_cable(spec)
         polys = polylines(prim_segs, cab_segs)
     d = _design(base, width, mode, dLp, dLs)
     try:
@@ -246,16 +272,84 @@ def solve(spec: dict, base: DesignSpec, cad: CadSnapshot, width: float, mode: st
         curve=[[round(p.draw_mm, 3), round(p.hook_N, 3), round(p.Tp_N, 3), round(p.Ts_N, 3), round(p.phi_deg, 3),
                 round(p.strain_total_pct or 0.0, 5)] for p in out.points],
     )
+    # rework 1: brace against the frozen catch, cable tension (cable, anchor and CableKnob load)
+    res.update(
+        brace_x=float(b.x_B), catch_margin_mm=float(CATCH_SEAT_X_B - b.x_B),
+        Ts_full_N=float(f.Ts_N), Tp_full_N=float(f.Tp_N),
+        Ts_ov_max_N=max([p.Ts_N for p in out.overtravel_points], default=None),
+        ov_kink_y=out.overtravel_kink_y_B,
+        cable_states=[[list(_to_cam(st.secondary_tangent_xy, st.axle_xy, st.phi_deg)),
+                       list(_dir_to_cam(st.u_secondary if hasattr(st, "u_secondary") else _u_sec(st, d), st.phi_deg))]
+                      for st in allpts],
+    )
     if hand:
         from px2_twin.sims.carriage_statics.sim import SIM as CARRIAGE_SIM
 
-        try:
+        try:  # the old `points` value (string at the CAD Load kink), kept for comparison only
             cs, _ = CARRIAGE_SIM.run(d, cad, {"draw_force": out})
             pk = max(cs.points, key=lambda p: p.hand_N)
-            res["hand_N"], res["hand_at_draw_mm"] = float(pk.hand_N), float(pk.draw_mm)
+            res["hand_points_N"], res["hand_points_at_draw_mm"] = float(pk.hand_N), float(pk.draw_mm)
         except Exception as exc:
-            res["hand_N"], res["hand_error"] = float("nan"), str(exc)[:200]
+            res["hand_points_N"], res["hand_points_error"] = float("nan"), str(exc)[:200]
+        for ky in HOOK_KINK_Y:
+            res[f"hooks_{ky:g}"] = hand_on_hooks(d, cad, polys, ky)
+        h = res[f"hooks_{HOOK_KINK_Y[0]:g}"]
+        res["hand_N"] = h.get("hand_peak_N", float("nan"))  # governing: outer face, whole travel
+        res["hand_at_draw_mm"] = h.get("hand_peak_draw_mm")
     return res
+
+
+def _dir_to_cam(u, phi):
+    r = math.radians(phi)
+    c, s = math.cos(r), math.sin(r)
+    return np.array([u[0] * c + u[1] * s, -u[0] * s + u[1] * c])
+
+
+def _u_sec(st, d):  # BraceState has no u_secondary: direction from the leaving point to the post centre
+    p = np.array(d.limbs_strings.secondary_post_B, float) - np.array(st.secondary_tangent_xy, float)
+    return p / np.linalg.norm(p)
+
+
+def hand_on_hooks(d: DesignSpec, cad: CadSnapshot, polys, ky: float, length_kink_y: float | None = LENGTH_KINK_Y) -> dict:
+    """Hand force at the grip over the whole cocking travel with the string on the hook plates, bent at y `ky`.
+
+    The same string (length measured on the CAD path, LENGTH_KINK_Y) solved with the whole draw and the
+    over-travel on the hooks (draw_force solve_at_string_x with kink_y), then carriage_statics: its own run over
+    brace -> full draw, and its point solver (`_solve_point`) from full draw to the rear stop (rear pin
+    carriage.rear_stop_x_B, seat carriage.hx) on draw_force's over-travel. This is STR-12's hook-held hand force
+    (branch task/STR-12, not merged) computed with main's carriage_statics; both lists are on one holder."""
+    from px2_twin.sims.carriage_statics.sim import SIM as CARRIAGE_SIM
+    from px2_twin.sims.carriage_statics.sim import _solve_point
+
+    try:
+        out, _ = DRAW_SIM.solve_at_string_x(d, cad, [], kink_y=ky, length_kink_y=length_kink_y, cam_polylines=polys)
+        cs, _ = CARRIAGE_SIM.run(d, cad, {"draw_force": out})
+    except Exception as exc:
+        return dict(ok=False, error=str(exc)[:200])
+    cg = d.carriage
+    xb = out.brace.x_B
+    x_full = min(p.string_x_B for p in out.points)
+    x_end = float(cg.rear_stop_x_B + cg.hx)
+    ovp = sorted(out.overtravel_points, key=lambda p: p.string_x_B)
+    cands = [(p.hand_N, p.draw_mm, "draw") for p in cs.points]
+    rs_hand = rs_F = None
+    if ovp and float(ovp[0].string_x_B) <= x_end + 1e-9:
+        oxs = np.array([p.string_x_B for p in ovp], float)
+        ofs = np.array([p.hook_N for p in ovp], float)
+        n = max(20, int(d.solver.carriage_samples))
+        h = (xb - x_full) / (n - 1)
+        sxs = [x_full - k * h for k in range(1, int((x_full - x_end) / h) + 1)] + [x_end]
+        for sx in sxs:
+            F = float(np.interp(sx, oxs, ofs))
+            r = _solve_point(d, sx - cg.hx, F)
+            cands.append((float(r["hand"]), float(xb - sx), "overtravel"))
+        rs_hand, rs_F = cands[-1][0], float(np.interp(x_end, oxs, ofs))
+    best = max(cands, key=lambda t: t[0])
+    return dict(ok=True, kink_y=ky, hand_peak_N=best[0], hand_peak_draw_mm=best[1], hand_peak_in=best[2],
+                hand_rear_stop_N=rs_hand, F_rear_stop_N=rs_F, rear_stop_string_x=x_end,
+                F_full_N=float(out.points[-1].hook_N), strain_total_full=out.points[-1].strain_total_pct,
+                ov_strain_total=max([p.strain_total_pct for p in ovp], default=None),
+                dU_J=out.stored_energy_J, brace_x=float(xb))
 
 
 def _cab_normal_deg(poly, q) -> float:
@@ -323,6 +417,12 @@ def valid(r: dict) -> tuple[bool, str]:
         return False, f"primary leaves near a track end ({r['prim_s'][0]:.1f}..{r['prim_s'][1]:.1f} of {r['prim_track_len']:.1f})"
     if r["cab_s"][0] < 3.0 or r["cab_s"][1] > r["cab_track_len"] - 3.0:
         return False, f"cable leaves near a track end ({r['cab_s'][0]:.1f}..{r['cab_s'][1]:.1f} of {r['cab_track_len']:.1f})"
+    # rework 1 (audit STR-14.1 F1): the frozen carriage must catch the brace (positions are E-free)
+    if "brace_x" not in r:
+        return False, "brace x not solved: catch not checked"
+    if r["brace_x"] > CATCH_SEAT_X_B - CATCH_MARGIN_MM:
+        return False, (f"brace x {r['brace_x']:.2f} is not {CATCH_MARGIN_MM} mm behind the catch seat "
+                       f"{CATCH_SEAT_X_B} (margin {r['catch_margin_mm']:.2f} mm)")
     return True, ""
 
 
