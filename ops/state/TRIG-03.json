@@ -1,6 +1,6 @@
 {
  "task": "TRIG-03",
- "state": "parked",
+ "state": "rework",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -150,12 +150,19 @@
    "to": "parked",
    "by": "TRIG",
    "note": "Gabriel: option A (insert 1.0 / rebate 0.35 / tip 0.65) cannot pass the bond-lost rebate-root check, and every fix leaves option A. A6 (ground from bought-hardened stock, root radius = wheel corner, 7075 chamfer + floor reliefs) passes R9b on the shoulder flat with the heel bond line (worst 242.7 MP"
+  },
+  {
+   "t": "2026-12-01T22:45:50+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 22:45: option A fails the bond-lost root check (968/1124 MPa vs 763.5/1000, simulated); the check stays. Option (c) changes brief 2.1, only Gabriel can, not taken. Carry A7 (1.2/0.45/0.75, root r 0.10, ground hardened stock) through every check of this task (R9b heel bond line, R9c run-max, R5, "
   }
  ],
  "branch": "task/TRIG-03",
- "by": "TRIG",
- "time": "2026-12-01T21:07:46+01:00",
- "note": "Gabriel: option A (insert 1.0 / rebate 0.35 / tip 0.65) cannot pass the bond-lost rebate-root check, and every fix leaves option A. A6 (ground from bought-hardened stock, root radius = wheel corner, 7075 chamfer + floor reliefs) passes R9b on the shoulder flat with the heel bond line (worst 242.7 MP",
+ "by": "SUP",
+ "time": "2026-12-01T22:45:50+01:00",
+ "note": "SUP 22:45: option A fails the bond-lost root check (968/1124 MPa vs 763.5/1000, simulated); the check stays. Option (c) changes brief 2.1, only Gabriel can, not taken. Carry A7 (1.2/0.45/0.75, root r 0.10, ground hardened stock) through every check of this task (R9b heel bond line, R9c run-max, R5, R11, latch runs on the A7 tip, fit, build/inspection spec) and report option A's failing numbers beside it so Gabriel can still choose. Root margin sensitivity to r 0.08/0.10/0.12 and bond line. If A7 fails a line, try (b) pin through the heel. No band widened. See BOARD TRIG-03 line SUP 22:45.",
  "commit": "3d28fca987114f196ef0a9943c0c5e243ee19409",
  "auditor": "AUD-M2"
 }
