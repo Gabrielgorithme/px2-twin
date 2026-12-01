@@ -1,0 +1,44 @@
+{
+  "task": "BAL-08",
+  "note": "Bolt designs for the NutV2 3.0 mm groove (CAD_CHANGES_2026-11-29 section 10). Every value here is a design choice of BAL-08, provenance assumed; Gabriel can override any of them (edit this file: a data change, no code). Frame B, mm, g. The bolt lies in the BoltGuide trough with its nock tang between the NutV2 claws, its rear face on the string at the latch.",
+  "shaft": {
+    "od_mm": 5.0,
+    "provenance": "assumed",
+    "source": "BAL-08. Puts the bolt axis 0.13 to 0.59 mm above the string at the nock (string z 24.93 latch_contact .. 25.39 CAD sketch; trough bottom 23.06): the smallest stock diameter whose axis is not below the string. Docs/ballistics/bolt.md section 3 compares 5, 6 and 7 mm."
+  },
+  "tang": {
+    "thickness_mm": 2.5,
+    "height_mm": 4.0,
+    "length_mm": 12.0,
+    "plan_end_radius_mm": 1.25,
+    "edge_break_mm": 0.2,
+    "provenance": "assumed",
+    "source": "Thickness 2.5 and length 12.0: the flat-tang nock named in CAD_CHANGES_2026-11-29 section 10 (not modelled in the CAD), kept after the checks of bolt.md section 2. Height 4.0: four flats on the shaft stock, centred on the axis, bottom clear of the groove floor. Rear end full round in plan (R = half the thickness) so the string bends over R 1.25, not over two corners."
+  },
+  "tolerance": {
+    "groove_width_band_mm": [-0.05, 0.05],
+    "tang_thickness_band_mm": [-0.05, 0.05],
+    "bolt_axis_to_groove_y_band_mm": [-0.10, 0.10],
+    "provenance": "assumed",
+    "source": "Machining bands, BAL-08, set to what the Genmitsu holds on a feature (AUDIT_STANDARD E: +-0.04 to 0.05), not its repeatability: groove 3.0 +-0.05, tang 2.5 +-0.05. The bolt axis against the groove centre in y (BoltGuide in the MidPlates, nut on its pivot screw): +-0.10. Not measured."
+  },
+  "point": {
+    "type": "cone",
+    "length_mm": 10.0,
+    "provenance": "assumed",
+    "source": "Solid cone on the shaft stock, same material (filed or milled). Flight is out of scope; it only sets the mass ahead of the shaft."
+  },
+  "materials": {
+    "7075-T6": {"density_g_cm3": 2.81, "E_GPa": 71.7, "yield_MPa": 503.0, "provenance": "assumed", "source": "handbook (MMPDS class values); the density the twin uses for 7075 (BAL-01)"},
+    "Ti-6Al-4V": {"density_g_cm3": 4.43, "E_GPa": 113.8, "yield_MPa": 880.0, "provenance": "assumed", "source": "handbook, annealed grade 5; the density BAL-02 uses for titanium"},
+    "carbon steel": {"density_g_cm3": 7.85, "E_GPa": 205.0, "yield_MPa": 350.0, "provenance": "assumed", "source": "handbook, C45 / silver-steel class, yield taken low (normalised); the twin's steel is 7.7-7.85 g/cm3"}
+  },
+  "designs": [
+    {"id": "B154", "target_gr": 154.0, "material": "7075-T6", "length_mm": 193.6,
+     "source": "the handoff's 154 gr (fix list #20) as a solid 7075 rod: length set to the target mass"},
+    {"id": "B250", "target_gr": 250.0, "material": "Ti-6Al-4V", "length_mm": 198.9,
+     "source": "same drawing in titanium: length set to the target mass"},
+    {"id": "B400", "target_gr": 400.0, "material": "carbon steel", "length_mm": 180.9,
+     "source": "same drawing in steel: length set to the target mass (Gabriel: ~400 gr)"}
+  ]
+}
