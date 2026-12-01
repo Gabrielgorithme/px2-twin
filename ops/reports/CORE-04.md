@@ -69,7 +69,7 @@ Findings surfaced by composing the sims (requests filed: `STR-1796081892`, `TRIG
 | Existing sims map onto it without changing their results | PASS: adapters only read outputs; `res.sims` hash and deep copy identical after building the native timeline; every native sample of draw_force (draw segment), carriage_statics, stow_kinematics and every latch_contact frame reproduced bit for bit; nothing under `px2_twin/sims/`, `data/` changed by this task | `test_building_the_timeline_leaves_sim_results_unchanged`, exactness tests; `git diff origin/main...HEAD --stat -- px2_twin/sims data` is empty |
 | v1 contract published on main; VIS and BAL can file requests for any missing fields | PASS on merge: doc §1 and §9 say how; JSON Schema committed and tested for staleness | doc |
 
-@@SUITE@@
+**Full suite.** `python -m pytest -q` on Winder, 2026-12-01, clean worktree (`git status --short` empty before and after) at commit `622bebf` (code commits `8e8e623`, `94018a6` plus the merge of `origin/main`): 157 collected (`python -m pytest --collect-only -q -o addopts=""`), 157 passed (72 + 72 + 13 dots, no failure or error line), exit 0, 351 s. The commits after `622bebf` change only this report (and, if `origin/main` moved again, merge files under `ops/`); the collected count stays 157 unless main adds tests. `tests/test_cycle_contract.py` alone: 27 passed, 97 s. One pytest at a time, no sweep run.
 
 ## Assumptions
 - Left/right symmetry of cams, limb tips, limbs, cables and string halves: `assumed`; flagged `mirrored` in the data.
