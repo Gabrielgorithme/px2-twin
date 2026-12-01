@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/OrbitControls.js";
 import { GLTFLoader } from "three/addons/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
-import { LookManager, REALISTIC } from "./looks.js";
+import { LookManager, REALISTIC, ENGINEERING } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip } from "./overlays.js";
 import { loadCycle, buildTimeline, frameAt, uOfFrame } from "./cycle.js";
 
@@ -268,7 +268,9 @@ function select(node) {
         <tr><th>bbox max B</th><td class="mono">${b[1].map((v) => v.toFixed(2)).join(", ")} mm</td></tr>
         <tr><th>size x y z</th><td class="mono">${sz.join(" × ")} mm</td></tr>
         <tr><th>Material</th><td>${p.material_class}${p.sldmat_material ? ` (${p.sldmat_material})` : ""} ${provChip(p.material_provenance)}</td></tr>
-        <tr><th>Look</th><td class="muted">${r.source}</td></tr>
+        <tr><th>Look</th><td class="muted">${S.look === "engineering"
+          ? `engineering: flat #${(ENGINEERING[p.material_class] ?? ENGINEERING.unassigned).toString(16).padStart(6, "0")} by material class (display choice)`
+          : r.source}</td></tr>
         <tr><th>Faces</th><td>${p.faces}</td></tr>
       </table>`;
   }
@@ -302,7 +304,8 @@ function setLook(look) {
   looks.apply(S.look, S.parts, S.selected);
   document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", b.dataset.look === S.look));
   document.body.dataset.look = S.look;
-  draw();
+  if (S.selected) select(S.selected); // the info panel's Look row follows the look
+  else draw();
 }
 
 // ---------------------------------------------------------------- overlays UI
