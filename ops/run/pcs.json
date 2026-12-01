@@ -73,6 +73,11 @@
      "lane": "BAL"
     },
     {
+     "name": "VIS",
+     "role": "lane",
+     "lane": "VIS"
+    },
+    {
      "name": "AUD-W",
      "role": "auditor",
      "model": "fable"
