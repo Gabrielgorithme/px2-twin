@@ -1,6 +1,6 @@
 # CORE-09 Drift detector on CAD-02's as-built snapshot
 
-Branch `task/CORE-09`, 4 commits on `origin/main` (5ff00a4), 2026-12-01, PC WINDER.
+Branch `task/CORE-09`, 5 commits plus a merge of `origin/main` (aa74963), 2026-12-01, PC WINDER.
 
 ## Result
 
@@ -94,7 +94,7 @@ The default is about 100 N and the twin's fail limit is 150 N. All three grip ra
 - I did not rerun the chain on `frozen_2026_11_29` (no input of it changed).
 - Test runs: `python -m pytest -q tests/test_drift.py` → 121 passed (84 before). Full suite: see the line below.
 
-FULL_SUITE_LINE
+Full suite, `python -m pytest -q`, on merge commit `7a12d9b` (this branch + `origin/main` aa74963, which brought in CORE-04): 218 tests, 0 failed, exit 0, one third-party StarletteDeprecationWarning. Output in `C:\PX2workun\CORE.scratch\pytest_core09_merged.txt`; the count is the number of dots, because the project's `-q -q` prints no total. The run took over 10 minutes on WINDER. Before the merge: 199 tests, exit 0 (`pytest_core09_full.txt`). The commits after `7a12d9b` change only this report.
 
 ## For the next lane
 
