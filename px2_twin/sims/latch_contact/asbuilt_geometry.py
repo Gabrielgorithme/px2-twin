@@ -669,5 +669,7 @@ def outline_distance(sim_pts: np.ndarray, cad_pts: np.ndarray, step: float = 0.0
     ra, rb = LinearRing(cad_pts), LinearRing(sim_pts)
     d_s = np.array([ra.distance(Point(*p)) for p in dens(sim_pts)])
     d_c = np.array([rb.distance(Point(*p)) for p in dens(cad_pts)])
-    return {"sim_to_cad_mean": float(d_s.mean()), "sim_to_cad_max": float(d_s.max()),
+    d_v = np.array([ra.distance(Point(*p)) for p in sim_pts])   # at the sim's own vertices (CAD-02 audit method)
+    return {"sim_vertices_to_cad_mean": float(d_v.mean()), "sim_vertices_to_cad_max": float(d_v.max()),
+            "sim_to_cad_mean": float(d_s.mean()), "sim_to_cad_max": float(d_s.max()),
             "cad_to_sim_mean": float(d_c.mean()), "cad_to_sim_max": float(d_c.max())}
