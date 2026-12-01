@@ -42,7 +42,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
-from scipy.interpolate import CubicSpline, RectBivariateSpline
+from scipy.interpolate import PchipInterpolator, RectBivariateSpline
 
 G_ACC = 9.80665
 EA_NOMINAL_N = 300e3  # assumed, as BAL-02 (Dyneema-class cord, material not chosen)
@@ -239,6 +239,16 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
     return {"beta": np.array([p[0] for p in poses]), "s": s_grid, "delta": dl, "filled": n_fill}
 
 
+def bal02_wrap_table(fam: Family, beta: np.ndarray, like: dict) -> dict:
+    """BAL-02's string geometry on the grid of ``like`` (a table from build_wrap_table): delta = G(|s|) - beta,
+    G(s) = integral of sigma ds = the family's beta at draw s. The demand depends on the nock's draw only, not
+    on where the cam is (BAL-02 elastic.py). Used only to explain the difference between the two models."""
+    s_g = np.asarray(like["s"], float)
+    b_g = np.asarray(like["beta"], float)
+    g = np.interp(np.abs(s_g), fam.s, beta)
+    return {"beta": b_g, "s": s_g, "delta": g[None, :] - b_g[:, None], "filled": 0, "geometry": "bal02"}
+
+
 class Fields:
     """Tables of the model built from a Family for one string EA.
 
@@ -249,7 +259,8 @@ class Fields:
     delta = 0 to draw_force's tolerance (``delta_on_family_max_mm``).
     """
 
-    def __init__(self, fam: Family, ea_n: float, cam_polyline: tuple, wrap_table: dict | None = None):
+    def __init__(self, fam: Family, ea_n: float, cam_polyline: tuple | None, wrap_table: dict | None = None,
+                 k_at_brace: bool = False):
         self.fam, self.ea = fam, float(ea_n)
         s = fam.s
         self.sigma_df = np.r_[0.0, fam.H[1:] / (2.0 * fam.Tp[1:])]
@@ -264,6 +275,9 @@ class Fields:
         self.delta_on_family_max_mm = float(np.max(np.abs(self.spl.ev(beta[1:], s[1:]))))
         ratio = fam.Ts / fam.Tp
         k = ea_n / (fam.Lp + ratio**2 * fam.Ls)  # N/mm per half
+        if k_at_brace:  # BAL-02's choice: one spring length for the whole shot (comparison only)
+            k = np.full_like(k, k[0])
+        self.k_at_brace = bool(k_at_brace)
         ok = s >= MU_HOLD_BELOW_MM
         j0 = int(np.argmax(ok))
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -300,8 +314,22 @@ class Fields:
         n = max(4000, int(round((bx[-1] - bx[0]) / 5e-3)))
         self.tab = _Tab(bx, [cols[k_] for k_ in self.names], n)
         xu, h = self.tab.xu, self.tab.h
+        # Smooth columns: shape-preserving cubic (PCHIP) on the family (beta >= 0) only. Past brace (beta < 0)
+        # there is no static family: Tp continues linearly with the family's slope over its first 3 mm of draw,
+        # k and mu are held at their brace values. (A cubic spline through the one 6 mm interval past brace next
+        # to 0.02 mm intervals at brace overshoots by an order of magnitude: k 7400 N/mm, Tp -244 N at beta -4;
+        # that was the first build of this model and voided its numbers.)
+        j3 = int(np.searchsorted(s, 3.0))
+        self.tp_slope_past_brace = float((fam.Tp[j3] - fam.Tp[0]) / (beta[j3] - beta[0]))
+        past = xu < 0.0
         for val in ("tp", "k", "mu"):
-            self.tab.cols[self.names.index(val)] = CubicSpline(bx, cols[val])(xu).tolist()
+            c = np.asarray(cols[val][1:], float)  # on the family, brace first
+            col = PchipInterpolator(beta, c)(np.clip(xu, 0.0, None))
+            if val == "tp":
+                col[past] = c[0] + self.tp_slope_past_brace * xu[past]
+            else:
+                col[past] = c[0]
+            self.tab.cols[self.names.index(val)] = col.tolist()
         for val in ("tp", "k", "mu"):
             self.names.append("d" + val)
             self.tab.cols.append(np.gradient(np.asarray(self.tab.cols[self.names.index(val)]), h).tolist())
