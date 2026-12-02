@@ -1,0 +1,2087 @@
+{
+ "A. Slider-1/PlateSliderV3-4": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateSliderV3.SLDPRT",
+  "cfg": "Default",
+  "feats": [
+   [
+    "Sketch1",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Boss-Extrude1",
+    "Extrusion",
+    null
+   ],
+   [
+    "Fillet1",
+    "Fillet",
+    null
+   ],
+   [
+    "Fillet4",
+    "Fillet",
+    null
+   ],
+   [
+    "Sketch3",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude1",
+    "Cut",
+    null
+   ],
+   [
+    "Fillet3",
+    "Fillet",
+    null
+   ],
+   [
+    "Sketch_FrontPinBar",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch_FrontPinArm",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Boss-FrontPinArm",
+    "ICE",
+    null
+   ],
+   [
+    "Cut-Extrude3",
+    "ICE",
+    null
+   ],
+   [
+    "Fillet5",
+    "Fillet",
+    null
+   ],
+   [
+    "Sketch7",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "M3 Tapped Hole1",
+    "HoleWzd",
+    null
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D2@Sketch1@PlateSliderV3.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch1@PlateSliderV3.Part",
+    "v": 7.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch1@PlateSliderV3.Part",
+    "v": 12.22,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D5@Sketch1@PlateSliderV3.Part",
+    "v": 3.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D10@Sketch1@PlateSliderV3.Part",
+    "v": 0.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D13@Sketch1@PlateSliderV3.Part",
+    "v": 0.8,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D14@Sketch1@PlateSliderV3.Part",
+    "v": 1.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D15@Sketch1@PlateSliderV3.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D6@Sketch1@PlateSliderV3.Part",
+    "v": 13.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-Extrude1@PlateSliderV3.Part",
+    "v": 1.9,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet1@PlateSliderV3.Part",
+    "v": 3.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet4@PlateSliderV3.Part",
+    "v": 0.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch3@PlateSliderV3.Part",
+    "v": 1.75,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet3@PlateSliderV3.Part",
+    "v": 1.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-FrontPinArm@PlateSliderV3.Part",
+    "v": 1.9,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Cut-Extrude3@PlateSliderV3.Part",
+    "v": 10.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Plane2@PlateSliderV3.Part",
+    "v": 8.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet5@PlateSliderV3.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch7@PlateSliderV3.Part",
+    "v": 6.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch7@PlateSliderV3.Part",
+    "v": 3.25,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch7@PlateSliderV3.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Hole Thread2@PlateSliderV3.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Hole Thread2@PlateSliderV3.Part",
+    "v": 6.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "Tap Drill Dia.@Sketch9@PlateSliderV3.Part",
+    "v": 2.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "Tap Drill Depth@Sketch9@PlateSliderV3.Part",
+    "v": 7.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "Drill Angle@Sketch9@PlateSliderV3.Part",
+    "v": 2059.4885,
+    "tt": 0,
+    "diam": null
+   }
+  ],
+  "holewzd": [
+   {
+    "name": "M3 Tapped Hole1",
+    "type": 46,
+    "std": "ISO",
+    "ftype": "Bottoming Tapped Hole",
+    "size": "M3",
+    "dia_mm": 0.0,
+    "fit": null
+   }
+  ],
+  "material": [
+   "7075-T6, Plate (SS)",
+   "SOLIDWORKS Materials"
+  ]
+ },
+ "A. Slider-1/PlateSliderV3_M-2": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateSliderV3_M.SLDPRT",
+  "cfg": "Default",
+  "feats": [
+   [
+    "Sketch1-PlateSliderV3_M",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch3-PlateSliderV3_M",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch7-PlateSliderV3_M",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch_FrontPinBar-PlateSliderV3_M",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch_FrontPinArm-PlateSliderV3_M",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "PlateSliderV3_M",
+    "Stock",
+    null
+   ],
+   [
+    "Sketch4",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude1",
+    "ICE",
+    null
+   ],
+   [
+    "Chamfer1",
+    "Chamfer",
+    null
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D2@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+    "v": 7.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+    "v": 12.22,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D5@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+    "v": 3.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D10@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+    "v": 0.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D13@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+    "v": 0.8,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D14@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+    "v": 1.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D15@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D6@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part",
+    "v": 13.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch3-PlateSliderV3_M@PlateSliderV3_M.Part",
+    "v": 1.75,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch7-PlateSliderV3_M@PlateSliderV3_M.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch4@PlateSliderV3_M.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Cut-Extrude1@PlateSliderV3_M.Part",
+    "v": 7.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Chamfer1@PlateSliderV3_M.Part",
+    "v": 1.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Chamfer1@PlateSliderV3_M.Part",
+    "v": 785.3982,
+    "tt": 0,
+    "diam": null
+   }
+  ],
+  "holewzd": [],
+  "material": [
+   "7075-T6, Plate (SS)",
+   "SOLIDWORKS Materials"
+  ]
+ },
+ "A. Arm-1/PlateMidarmV2-2": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateMidarmV2.SLDPRT",
+  "cfg": "Default",
+  "feats": [
+   [
+    "Sketch1",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Boss-Extrude1",
+    "Extrusion",
+    null
+   ],
+   [
+    "Sketch2",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Boss-Extrude2",
+    "ICE",
+    null
+   ],
+   [
+    "Sketch6",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Fillet2",
+    "Fillet",
+    null
+   ],
+   [
+    "Boss-Extrude3",
+    "ICE",
+    null
+   ],
+   [
+    "Sketch3",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch10",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude6",
+    "Cut",
+    null
+   ],
+   [
+    "Chamfer2",
+    "Chamfer",
+    null
+   ],
+   [
+    "Fillet5",
+    "Fillet",
+    null
+   ],
+   [
+    "Fillet7",
+    "Fillet",
+    null
+   ],
+   [
+    "Sketch13",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "VarFillet1",
+    "VarFillet",
+    null
+   ],
+   [
+    "Sketch11",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Chamfer3",
+    "Chamfer",
+    null
+   ],
+   [
+    "Fillet9",
+    "Fillet",
+    null
+   ],
+   [
+    "Fillet10",
+    "Fillet",
+    null
+   ],
+   [
+    "Sketch15",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude8",
+    "ICE",
+    null
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D3@Sketch1@PlateMidarmV2.Part",
+    "v": 3.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch1@PlateMidarmV2.Part",
+    "v": 8.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch1@PlateMidarmV2.Part",
+    "v": 7.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D7@Sketch1@PlateMidarmV2.Part",
+    "v": 1396.2634,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D11@Sketch1@PlateMidarmV2.Part",
+    "v": 17.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D8@Sketch1@PlateMidarmV2.Part",
+    "v": 17.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D13@Sketch1@PlateMidarmV2.Part",
+    "v": 44.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D9@Sketch1@PlateMidarmV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D6@Sketch1@PlateMidarmV2.Part",
+    "v": 28.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D10@Sketch1@PlateMidarmV2.Part",
+    "v": 8.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D5@Sketch1@PlateMidarmV2.Part",
+    "v": 40.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D12@Sketch1@PlateMidarmV2.Part",
+    "v": 412.4842,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D14@Sketch1@PlateMidarmV2.Part",
+    "v": 125.4,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-Extrude1@PlateMidarmV2.Part",
+    "v": 5.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch2@PlateMidarmV2.Part",
+    "v": 0.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch2@PlateMidarmV2.Part",
+    "v": 1675.5161,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-Extrude2@PlateMidarmV2.Part",
+    "v": 0.95,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch6@PlateMidarmV2.Part",
+    "v": 8.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch6@PlateMidarmV2.Part",
+    "v": 4.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet2@PlateMidarmV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch3@PlateMidarmV2.Part",
+    "v": 0.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch3@PlateMidarmV2.Part",
+    "v": 1.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch3@PlateMidarmV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch3@PlateMidarmV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D5@Sketch3@PlateMidarmV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch10@PlateMidarmV2.Part",
+    "v": 2.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch10@PlateMidarmV2.Part",
+    "v": 2.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch10@PlateMidarmV2.Part",
+    "v": 22.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch10@PlateMidarmV2.Part",
+    "v": 12.95,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Chamfer2@PlateMidarmV2.Part",
+    "v": 2.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Chamfer2@PlateMidarmV2.Part",
+    "v": 785.3982,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet5@PlateMidarmV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet7@PlateMidarmV2.Part",
+    "v": 1.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch13@PlateMidarmV2.Part",
+    "v": 21.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D08@VarFillet1@PlateMidarmV2.Part",
+    "v": 0.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D07@VarFillet1@PlateMidarmV2.Part",
+    "v": 1.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D06@VarFillet1@PlateMidarmV2.Part",
+    "v": 0.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D05@VarFillet1@PlateMidarmV2.Part",
+    "v": 5.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D04@VarFillet1@PlateMidarmV2.Part",
+    "v": 5.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D03@VarFillet1@PlateMidarmV2.Part",
+    "v": 5.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D02@VarFillet1@PlateMidarmV2.Part",
+    "v": 0.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D01@VarFillet1@PlateMidarmV2.Part",
+    "v": 0.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D0@VarFillet1@PlateMidarmV2.Part",
+    "v": 0.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch11@PlateMidarmV2.Part",
+    "v": 0.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Chamfer3@PlateMidarmV2.Part",
+    "v": 0.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Chamfer3@PlateMidarmV2.Part",
+    "v": 785.3982,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet9@PlateMidarmV2.Part",
+    "v": 0.6,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet10@PlateMidarmV2.Part",
+    "v": 0.6,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch15@PlateMidarmV2.Part",
+    "v": 0.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Cut-Extrude8@PlateMidarmV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   }
+  ],
+  "holewzd": [],
+  "material": [
+   "7075-T6 (SN)",
+   "SOLIDWORKS Materials"
+  ]
+ },
+ "A. Arm-1/PlateMidarmV2_M-1": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateMidarmV2_M.SLDPRT",
+  "cfg": "Default",
+  "feats": [
+   [
+    "PlateMidarmV21",
+    "Stock",
+    null
+   ],
+   [
+    "Mirror1",
+    "MirrorSolid",
+    null
+   ],
+   [
+    "Sketch1",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude1",
+    "ICE",
+    null
+   ],
+   [
+    "Body-Delete/Keep 1",
+    "DeleteBody",
+    null
+   ],
+   [
+    "Sketch2",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude2",
+    "ICE",
+    null
+   ],
+   [
+    "Chamfer1",
+    "Chamfer",
+    null
+   ],
+   [
+    "Fillet1",
+    "Fillet",
+    null
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D1@Sketch1@PlateMidarmV2_M.Part",
+    "v": 6.2,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Cut-Extrude1@PlateMidarmV2_M.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch2@PlateMidarmV2_M.Part",
+    "v": 3.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch2@PlateMidarmV2_M.Part",
+    "v": 3.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Cut-Extrude2@PlateMidarmV2_M.Part",
+    "v": 10.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Chamfer1@PlateMidarmV2_M.Part",
+    "v": 0.2,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Chamfer1@PlateMidarmV2_M.Part",
+    "v": 785.3982,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet1@PlateMidarmV2_M.Part",
+    "v": 0.75,
+    "tt": 0,
+    "diam": null
+   }
+  ],
+  "holewzd": [],
+  "material": [
+   "7075-T6 (SN)",
+   "SOLIDWORKS Materials"
+  ]
+ },
+ "A. Slider-1/SliderBody_OutPlateV2-1": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SliderBody_OutPlateV2.SLDPRT",
+  "cfg": "Default",
+  "feats": [
+   [
+    "Sketch1",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Boss-Extrude1",
+    "Extrusion",
+    null
+   ],
+   [
+    "Sketch2",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude1",
+    "Cut",
+    null
+   ],
+   [
+    "Sketch3",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch4",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude3",
+    "Cut",
+    null
+   ],
+   [
+    "Sketch5",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Boss-Extrude2",
+    "ICE",
+    null
+   ],
+   [
+    "Fillet3",
+    "Fillet",
+    null
+   ],
+   [
+    "Fillet4",
+    "Fillet",
+    null
+   ],
+   [
+    "Sketch6",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Fillet5",
+    "Fillet",
+    null
+   ],
+   [
+    "Chamfer1",
+    "Chamfer",
+    null
+   ],
+   [
+    "Sketch7",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude4",
+    "Cut",
+    null
+   ],
+   [
+    "Fillet6",
+    "Fillet",
+    null
+   ],
+   [
+    "Sketch9",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "MidPocket-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Slots-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "SlotsMidOnly-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "FrontOutline-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "PinPaths-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "FrontBolts-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "FrontBlock-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "MidRearRelief-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "SliderBody_SlotMaster",
+    "Stock",
+    null
+   ],
+   [
+    "Boss-FrontOutline",
+    "ICE",
+    null
+   ],
+   [
+    "Cut-Slots",
+    "ICE",
+    null
+   ],
+   [
+    "Cut-FrontBolts",
+    "ICE",
+    null
+   ],
+   [
+    "PinPathsLocal",
+    "ProfileFeature",
+    null
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D4@Sketch1@SliderBody_OutPlateV2.Part",
+    "v": 6.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D9@Sketch1@SliderBody_OutPlateV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D13@Sketch1@SliderBody_OutPlateV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D14@Sketch1@SliderBody_OutPlateV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D15@Sketch1@SliderBody_OutPlateV2.Part",
+    "v": 20.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D16@Sketch1@SliderBody_OutPlateV2.Part",
+    "v": 6.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D19@Sketch1@SliderBody_OutPlateV2.Part",
+    "v": 43.9,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D10@Sketch1@SliderBody_OutPlateV2.Part",
+    "v": 236.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D24@Sketch1@SliderBody_OutPlateV2.Part",
+    "v": 16.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-Extrude1@SliderBody_OutPlateV2.Part",
+    "v": 2.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch2@SliderBody_OutPlateV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Cut-Extrude1@SliderBody_OutPlateV2.Part",
+    "v": 10.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch3@SliderBody_OutPlateV2.Part",
+    "v": 5.75,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch3@SliderBody_OutPlateV2.Part",
+    "v": 10.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch3@SliderBody_OutPlateV2.Part",
+    "v": 3.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch3@SliderBody_OutPlateV2.Part",
+    "v": 4.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D5@Sketch3@SliderBody_OutPlateV2.Part",
+    "v": 3.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch4@SliderBody_OutPlateV2.Part",
+    "v": 10.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Cut-Extrude3@SliderBody_OutPlateV2.Part",
+    "v": 10.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch5@SliderBody_OutPlateV2.Part",
+    "v": 1689.063,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch5@SliderBody_OutPlateV2.Part",
+    "v": 12.8459,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch5@SliderBody_OutPlateV2.Part",
+    "v": 663.2251,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet3@SliderBody_OutPlateV2.Part",
+    "v": 4.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet4@SliderBody_OutPlateV2.Part",
+    "v": 3.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch6@SliderBody_OutPlateV2.Part",
+    "v": 5.2,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch6@SliderBody_OutPlateV2.Part",
+    "v": 33.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet5@SliderBody_OutPlateV2.Part",
+    "v": 5.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Chamfer1@SliderBody_OutPlateV2.Part",
+    "v": 10.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Chamfer1@SliderBody_OutPlateV2.Part",
+    "v": 785.3982,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch7@SliderBody_OutPlateV2.Part",
+    "v": 3.05,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet6@SliderBody_OutPlateV2.Part",
+    "v": 6.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch9@SliderBody_OutPlateV2.Part",
+    "v": 1.8,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-FrontOutline@SliderBody_OutPlateV2.Part",
+    "v": 2.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@PinPathsLocal@SliderBody_OutPlateV2.Part",
+    "v": 1.0,
+    "tt": 0,
+    "diam": null
+   }
+  ],
+  "holewzd": [],
+  "material": [
+   "6061-T6 (SS)",
+   "SOLIDWORKS Materials"
+  ]
+ },
+ "A. Slider-1/MirrorSliderBody_OutPlateV2-2": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorSliderBody_OutPlateV2.SLDPRT",
+  "cfg": "Default",
+  "feats": [
+   [
+    "SliderBody_OutPlateV2_Mirrored",
+    "MirrorStock",
+    null
+   ],
+   [
+    "Sketch1",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Boss-Extrude1",
+    "ICE",
+    null
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D1@Sketch1@MirrorSliderBody_OutPlateV2.Part",
+    "v": 2.5,
+    "tt": 0,
+    "diam": null
+   }
+  ],
+  "holewzd": [],
+  "material": [
+   "6061-T6 (SS)",
+   "SOLIDWORKS Materials"
+  ]
+ },
+ "A. Slider-1/SliderBody_MidPlateV2-1": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SliderBody_MidPlateV2.SLDPRT",
+  "cfg": "Default",
+  "feats": [
+   [
+    "Sketch1",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Boss-Extrude1",
+    "Extrusion",
+    null
+   ],
+   [
+    "Sketch2",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude1",
+    "Cut",
+    null
+   ],
+   [
+    "Sketch3",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Point1",
+    "RefPoint",
+    null
+   ],
+   [
+    "Sketch6",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch7",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch10",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude5",
+    "Cut",
+    null
+   ],
+   [
+    "Sketch11",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Boss-Extrude3",
+    "ICE",
+    null
+   ],
+   [
+    "Sketch13",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude8",
+    "Cut",
+    null
+   ],
+   [
+    "Fillet5",
+    "Fillet",
+    null
+   ],
+   [
+    "Fillet6",
+    "Fillet",
+    null
+   ],
+   [
+    "Fillet7",
+    "Fillet",
+    null
+   ],
+   [
+    "Sketch14",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch15",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch16",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch18",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Sketch19",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Cut-Extrude11",
+    "Cut",
+    null
+   ],
+   [
+    "Cut-Extrude12",
+    "ICE",
+    null
+   ],
+   [
+    "Fillet8",
+    "Fillet",
+    null
+   ],
+   [
+    "MidPocket-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Slots-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "SlotsMidOnly-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "FrontOutline-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "PinPaths-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "FrontBolts-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "FrontBlock-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "MidRearRelief-SliderBody_SlotMaster",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "SliderBody_SlotMaster",
+    "Stock",
+    null
+   ],
+   [
+    "Boss-FrontOutline",
+    "ICE",
+    null
+   ],
+   [
+    "Cut-Slots",
+    "ICE",
+    null
+   ],
+   [
+    "Cut-SlotsMidOnly",
+    "ICE",
+    null
+   ],
+   [
+    "Cut-MidPocket",
+    "ICE",
+    null
+   ],
+   [
+    "Cut-FrontBolts",
+    "ICE",
+    null
+   ],
+   [
+    "Cut-MidRearRelief",
+    "ICE",
+    null
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D2@Sketch1@SliderBody_MidPlateV2.Part",
+    "v": 6.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D5@Sketch1@SliderBody_MidPlateV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D8@Sketch1@SliderBody_MidPlateV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D9@Sketch1@SliderBody_MidPlateV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D10@Sketch1@SliderBody_MidPlateV2.Part",
+    "v": 20.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D11@Sketch1@SliderBody_MidPlateV2.Part",
+    "v": 6.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D12@Sketch1@SliderBody_MidPlateV2.Part",
+    "v": 43.9,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D7@Sketch1@SliderBody_MidPlateV2.Part",
+    "v": 236.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D23@Sketch1@SliderBody_MidPlateV2.Part",
+    "v": 16.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-Extrude1@SliderBody_MidPlateV2.Part",
+    "v": 4.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch2@SliderBody_MidPlateV2.Part",
+    "v": 5.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch2@SliderBody_MidPlateV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch3@SliderBody_MidPlateV2.Part",
+    "v": 3.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch3@SliderBody_MidPlateV2.Part",
+    "v": 12.3,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Plane1@SliderBody_MidPlateV2.Part",
+    "v": 5.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch6@SliderBody_MidPlateV2.Part",
+    "v": 5.75,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch6@SliderBody_MidPlateV2.Part",
+    "v": 10.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch6@SliderBody_MidPlateV2.Part",
+    "v": 3.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch7@SliderBody_MidPlateV2.Part",
+    "v": 16.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch7@SliderBody_MidPlateV2.Part",
+    "v": 3.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch7@SliderBody_MidPlateV2.Part",
+    "v": 3.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D5@Sketch7@SliderBody_MidPlateV2.Part",
+    "v": 4.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D6@Sketch7@SliderBody_MidPlateV2.Part",
+    "v": 20.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch10@SliderBody_MidPlateV2.Part",
+    "v": 4.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch10@SliderBody_MidPlateV2.Part",
+    "v": 2.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch10@SliderBody_MidPlateV2.Part",
+    "v": 2.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch10@SliderBody_MidPlateV2.Part",
+    "v": 5.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D5@Sketch10@SliderBody_MidPlateV2.Part",
+    "v": 4.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D7@Sketch10@SliderBody_MidPlateV2.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D8@Sketch10@SliderBody_MidPlateV2.Part",
+    "v": 1.6,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D6@Sketch10@SliderBody_MidPlateV2.Part",
+    "v": 174.5329,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch11@SliderBody_MidPlateV2.Part",
+    "v": 12.85,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch11@SliderBody_MidPlateV2.Part",
+    "v": 1689.063,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch11@SliderBody_MidPlateV2.Part",
+    "v": 663.2251,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch11@SliderBody_MidPlateV2.Part",
+    "v": 3.5393,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-Extrude3@SliderBody_MidPlateV2.Part",
+    "v": 4.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch13@SliderBody_MidPlateV2.Part",
+    "v": 50.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch13@SliderBody_MidPlateV2.Part",
+    "v": 13.25,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch13@SliderBody_MidPlateV2.Part",
+    "v": 5.2,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D7@Sketch13@SliderBody_MidPlateV2.Part",
+    "v": 32.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D8@Sketch13@SliderBody_MidPlateV2.Part",
+    "v": 12.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D10@Sketch13@SliderBody_MidPlateV2.Part",
+    "v": 0.2,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D12@Sketch13@SliderBody_MidPlateV2.Part",
+    "v": 10.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch13@SliderBody_MidPlateV2.Part",
+    "v": 16.7,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet5@SliderBody_MidPlateV2.Part",
+    "v": 3.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet6@SliderBody_MidPlateV2.Part",
+    "v": 5.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet7@SliderBody_MidPlateV2.Part",
+    "v": 3.5,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch14@SliderBody_MidPlateV2.Part",
+    "v": 3.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch15@SliderBody_MidPlateV2.Part",
+    "v": 4.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch15@SliderBody_MidPlateV2.Part",
+    "v": 3.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch16@SliderBody_MidPlateV2.Part",
+    "v": 4.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch16@SliderBody_MidPlateV2.Part",
+    "v": 12.75,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch16@SliderBody_MidPlateV2.Part",
+    "v": 2.6,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch16@SliderBody_MidPlateV2.Part",
+    "v": 65.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch18@SliderBody_MidPlateV2.Part",
+    "v": 3.05,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch18@SliderBody_MidPlateV2.Part",
+    "v": 0.7,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch18@SliderBody_MidPlateV2.Part",
+    "v": 0.05,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Sketch19@SliderBody_MidPlateV2.Part",
+    "v": 3.05,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch19@SliderBody_MidPlateV2.Part",
+    "v": 34.75,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch19@SliderBody_MidPlateV2.Part",
+    "v": 8.25,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Cut-Extrude11@SliderBody_MidPlateV2.Part",
+    "v": 10.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Cut-Extrude12@SliderBody_MidPlateV2.Part",
+    "v": 0.6,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Fillet8@SliderBody_MidPlateV2.Part",
+    "v": 0.1,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-FrontOutline@SliderBody_MidPlateV2.Part",
+    "v": 4.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D19@Cut-MidRearRelief@SliderBody_MidPlateV2.Part",
+    "v": 2.0,
+    "tt": 0,
+    "diam": null
+   }
+  ],
+  "holewzd": [],
+  "material": [
+   "6061-T6 (SS)",
+   "SOLIDWORKS Materials"
+  ]
+ },
+ "A. Slider-1/MirrorSliderBody_MidPlateV2-2": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorSliderBody_MidPlateV2.SLDPRT",
+  "cfg": "Default",
+  "feats": [
+   [
+    "SliderBody_MidPlateV2_Mirrored",
+    "MirrorStock",
+    null
+   ]
+  ],
+  "dims": [],
+  "holewzd": [],
+  "material": [
+   "6061-T6 (SS)",
+   "SOLIDWORKS Materials"
+  ]
+ },
+ "A. Slider-1/2x2 Oblong Slider-2": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\2x2 Oblong Slider.SLDPRT",
+  "cfg": "Default",
+  "feats": [
+   [
+    "Sketch1",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Boss-Extrude1",
+    "Extrusion",
+    null
+   ],
+   [
+    "Boss-Extrude2",
+    "ICE",
+    null
+   ],
+   [
+    "Point1",
+    "RefPoint",
+    null
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D1@Sketch1@2x2 Oblong Slider.Part",
+    "v": 2.05,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch1@2x2 Oblong Slider.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch1@2x2 Oblong Slider.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch1@2x2 Oblong Slider.Part",
+    "v": 6.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-Extrude1@2x2 Oblong Slider.Part",
+    "v": 2.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-Extrude2@2x2 Oblong Slider.Part",
+    "v": 2.0,
+    "tt": 0,
+    "diam": null
+   }
+  ],
+  "holewzd": [],
+  "material": [
+   "iglidur W300",
+   "PX2 Materials"
+  ]
+ },
+ "A. Slider-1/4.3x0 Oblong Slider-2": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\4.3x0 Oblong Slider.SLDPRT",
+  "cfg": "Default",
+  "feats": [
+   [
+    "Sketch1",
+    "ProfileFeature",
+    null
+   ],
+   [
+    "Boss-Extrude1",
+    "Extrusion",
+    null
+   ],
+   [
+    "Boss-Extrude2",
+    "ICE",
+    null
+   ],
+   [
+    "Point1",
+    "RefPoint",
+    null
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D1@Sketch1@4.3x0 Oblong Slider.Part",
+    "v": 2.05,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D2@Sketch1@4.3x0 Oblong Slider.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D3@Sketch1@4.3x0 Oblong Slider.Part",
+    "v": 3.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D4@Sketch1@4.3x0 Oblong Slider.Part",
+    "v": 6.0,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-Extrude1@4.3x0 Oblong Slider.Part",
+    "v": 0.3,
+    "tt": 0,
+    "diam": null
+   },
+   {
+    "name": "D1@Boss-Extrude2@4.3x0 Oblong Slider.Part",
+    "v": 4.0,
+    "tt": 0,
+    "diam": null
+   }
+  ],
+  "holewzd": [],
+  "material": [
+   "iglidur W300",
+   "PX2 Materials"
+  ]
+ }
+}

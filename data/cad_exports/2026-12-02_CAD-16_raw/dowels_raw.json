@@ -1,0 +1,786 @@
+{
+ "3x33 Dowel": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+  "open_err": 0,
+  "open_warn": 128,
+  "configs": [
+   "Default"
+  ],
+  "material": {
+   "Default": [
+    "Alloy Steel",
+    "SOLIDWORKS Materials"
+   ]
+  },
+  "custom_props": {
+   "_file": {},
+   "Default": {}
+  },
+  "summary": {
+   "title": "",
+   "subject": "",
+   "author": "",
+   "keywords": "",
+   "comment": "",
+   "savedby": "gabri",
+   "created": "8/9/2026 11:28:50 AM",
+   "saved": "11/29/2026 4:05:29 PM",
+   "created2": "Sunday, August 9, 2026 11:28:50 AM",
+   "saved2": "Sunday, November 29, 2026 4:05:29 PM"
+  },
+  "mass_g": 2.1570048306908376,
+  "density_kg_m3": 7700.000000000001,
+  "volume_mm3": 280.1304974923165,
+  "features": [
+   [
+    "Comments",
+    "CommentsFolder"
+   ],
+   [
+    "Favorites",
+    "FavoriteFolder"
+   ],
+   [
+    "History",
+    "HistoryFolder"
+   ],
+   [
+    "Selection Sets",
+    "SelectionSetFolder"
+   ],
+   [
+    "Sensors",
+    "SensorFolder"
+   ],
+   [
+    "Design Binder",
+    "DocsFolder"
+   ],
+   [
+    "Annotations",
+    "DetailCabinet"
+   ],
+   [
+    "Surface Bodies",
+    "SurfaceBodyFolder"
+   ],
+   [
+    "Solid Bodies",
+    "SolidBodyFolder"
+   ],
+   [
+    "Lights and Cameras",
+    "EnvFolder"
+   ],
+   [
+    "Markups",
+    "InkMarkupFolder"
+   ],
+   [
+    "Equations",
+    "EqnFolder"
+   ],
+   [
+    "Alloy Steel",
+    "MaterialFolder"
+   ],
+   [
+    "Front Plane",
+    "RefPlane"
+   ],
+   [
+    "Top Plane",
+    "RefPlane"
+   ],
+   [
+    "Right Plane",
+    "RefPlane"
+   ],
+   [
+    "Origin",
+    "OriginProfileFeature"
+   ],
+   [
+    "Sketch1",
+    "ProfileFeature"
+   ],
+   [
+    "Revolve1",
+    "Revolution"
+   ],
+   [
+    "Sketch2",
+    "ProfileFeature"
+   ],
+   [
+    "Cut-Extrude1",
+    "ICE"
+   ],
+   [
+    "Fillet1",
+    "Fillet"
+   ],
+   [
+    "Fillet2",
+    "Fillet"
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D1@Sketch1@3x33 Dowel.Part",
+    "value": 2.5,
+    "tol_type": 0
+   },
+   {
+    "name": "D3@Sketch1@3x33 Dowel.Part",
+    "value": 1.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D4@Sketch1@3x33 Dowel.Part",
+    "value": 1.5,
+    "tol_type": 0
+   },
+   {
+    "name": "D6@Sketch1@3x33 Dowel.Part",
+    "value": 0.5,
+    "tol_type": 0
+   },
+   {
+    "name": "D7@Sketch1@3x33 Dowel.Part",
+    "value": 33.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D5@Sketch1@3x33 Dowel.Part",
+    "value": 3.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D2@Sketch1@3x33 Dowel.Part",
+    "value": 2.5,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Revolve1@3x33 Dowel.Part",
+    "value": 6283.1853,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Sketch2@3x33 Dowel.Part",
+    "value": 436.3323,
+    "tol_type": 0
+   },
+   {
+    "name": "D2@Sketch2@3x33 Dowel.Part",
+    "value": 0.7,
+    "tol_type": 0
+   },
+   {
+    "name": "D3@Sketch2@3x33 Dowel.Part",
+    "value": 1.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D4@Sketch2@3x33 Dowel.Part",
+    "value": 1570.7963,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Cut-Extrude1@3x33 Dowel.Part",
+    "value": 10.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Fillet1@3x33 Dowel.Part",
+    "value": 0.25,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Fillet2@3x33 Dowel.Part",
+    "value": 0.5,
+    "tol_type": 0
+   }
+  ],
+  "dirty": false,
+  "body_box_mm": [
+   -3.0,
+   -2.5,
+   -37.0,
+   3.0,
+   3.0,
+   0.0
+  ],
+  "cyl_diams_mm": [
+   0.5,
+   3.0,
+   6.0
+  ]
+ },
+ "3x27 Dowel": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x27 Dowel.SLDPRT",
+  "open_err": 0,
+  "open_warn": 0,
+  "configs": [
+   "Default"
+  ],
+  "material": {
+   "Default": [
+    "Alloy Steel",
+    "SOLIDWORKS Materials"
+   ]
+  },
+  "custom_props": {
+   "_file": {},
+   "Default": {}
+  },
+  "summary": {
+   "title": "",
+   "subject": "",
+   "author": "",
+   "keywords": "",
+   "comment": "",
+   "savedby": "gabri",
+   "created": "8/9/2026 11:28:50 AM",
+   "saved": "11/29/2026 4:05:29 PM",
+   "created2": "Sunday, August 9, 2026 11:28:50 AM",
+   "saved2": "Sunday, November 29, 2026 4:05:29 PM"
+  },
+  "mass_g": 1.8304362743500362,
+  "density_kg_m3": 7700.0,
+  "volume_mm3": 237.71899666883584,
+  "features": [
+   [
+    "Comments",
+    "CommentsFolder"
+   ],
+   [
+    "Favorites",
+    "FavoriteFolder"
+   ],
+   [
+    "History",
+    "HistoryFolder"
+   ],
+   [
+    "Selection Sets",
+    "SelectionSetFolder"
+   ],
+   [
+    "Sensors",
+    "SensorFolder"
+   ],
+   [
+    "Design Binder",
+    "DocsFolder"
+   ],
+   [
+    "Annotations",
+    "DetailCabinet"
+   ],
+   [
+    "Surface Bodies",
+    "SurfaceBodyFolder"
+   ],
+   [
+    "Solid Bodies",
+    "SolidBodyFolder"
+   ],
+   [
+    "Lights and Cameras",
+    "EnvFolder"
+   ],
+   [
+    "Markups",
+    "InkMarkupFolder"
+   ],
+   [
+    "Equations",
+    "EqnFolder"
+   ],
+   [
+    "Alloy Steel",
+    "MaterialFolder"
+   ],
+   [
+    "Front Plane",
+    "RefPlane"
+   ],
+   [
+    "Top Plane",
+    "RefPlane"
+   ],
+   [
+    "Right Plane",
+    "RefPlane"
+   ],
+   [
+    "Origin",
+    "OriginProfileFeature"
+   ],
+   [
+    "Sketch1",
+    "ProfileFeature"
+   ],
+   [
+    "Revolve1",
+    "Revolution"
+   ],
+   [
+    "Sketch2",
+    "ProfileFeature"
+   ],
+   [
+    "Cut-Extrude1",
+    "ICE"
+   ],
+   [
+    "Fillet1",
+    "Fillet"
+   ],
+   [
+    "Fillet2",
+    "Fillet"
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D1@Sketch1@3x27 Dowel.Part",
+    "value": 2.5,
+    "tol_type": 0
+   },
+   {
+    "name": "D3@Sketch1@3x27 Dowel.Part",
+    "value": 1.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D4@Sketch1@3x27 Dowel.Part",
+    "value": 1.5,
+    "tol_type": 0
+   },
+   {
+    "name": "D6@Sketch1@3x27 Dowel.Part",
+    "value": 0.5,
+    "tol_type": 0
+   },
+   {
+    "name": "D7@Sketch1@3x27 Dowel.Part",
+    "value": 27.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D5@Sketch1@3x27 Dowel.Part",
+    "value": 3.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D2@Sketch1@3x27 Dowel.Part",
+    "value": 2.5,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Revolve1@3x27 Dowel.Part",
+    "value": 6283.1853,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Sketch2@3x27 Dowel.Part",
+    "value": 436.3323,
+    "tol_type": 0
+   },
+   {
+    "name": "D2@Sketch2@3x27 Dowel.Part",
+    "value": 0.7,
+    "tol_type": 0
+   },
+   {
+    "name": "D3@Sketch2@3x27 Dowel.Part",
+    "value": 1.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D4@Sketch2@3x27 Dowel.Part",
+    "value": 1570.7963,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Cut-Extrude1@3x27 Dowel.Part",
+    "value": 10.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Fillet1@3x27 Dowel.Part",
+    "value": 0.25,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Fillet2@3x27 Dowel.Part",
+    "value": 0.5,
+    "tol_type": 0
+   }
+  ],
+  "dirty": false,
+  "body_box_mm": [
+   -3.0,
+   -2.5,
+   -31.0,
+   3.0,
+   3.0,
+   0.0
+  ],
+  "cyl_diams_mm": [
+   0.5,
+   3.0,
+   6.0
+  ]
+ },
+ "3x22 Dowel": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x22 Dowel.SLDPRT",
+  "open_err": 0,
+  "open_warn": 0,
+  "configs": [
+   "Default"
+  ],
+  "material": {
+   "Default": [
+    "",
+    ""
+   ]
+  },
+  "custom_props": {
+   "_file": {},
+   "Default": {}
+  },
+  "summary": {
+   "title": "",
+   "subject": "",
+   "author": "",
+   "keywords": "",
+   "comment": "",
+   "savedby": "gabri",
+   "created": "8/9/2026 11:28:50 AM",
+   "saved": "8/9/2026 2:11:07 PM",
+   "created2": "Sunday, August 9, 2026 11:28:50 AM",
+   "saved2": "Sunday, August 9, 2026 2:11:07 PM"
+  },
+  "mass_g": 0.23771899666883503,
+  "density_kg_m3": 1000.0,
+  "volume_mm3": 237.71899666883505,
+  "features": [
+   [
+    "Comments",
+    "CommentsFolder"
+   ],
+   [
+    "Favorites",
+    "FavoriteFolder"
+   ],
+   [
+    "History",
+    "HistoryFolder"
+   ],
+   [
+    "Selection Sets",
+    "SelectionSetFolder"
+   ],
+   [
+    "Sensors",
+    "SensorFolder"
+   ],
+   [
+    "Design Binder",
+    "DocsFolder"
+   ],
+   [
+    "Annotations",
+    "DetailCabinet"
+   ],
+   [
+    "Surface Bodies",
+    "SurfaceBodyFolder"
+   ],
+   [
+    "Solid Bodies",
+    "SolidBodyFolder"
+   ],
+   [
+    "Lights and Cameras",
+    "EnvFolder"
+   ],
+   [
+    "Markups",
+    "InkMarkupFolder"
+   ],
+   [
+    "Equations",
+    "EqnFolder"
+   ],
+   [
+    "Material <not specified>",
+    "MaterialFolder"
+   ],
+   [
+    "Front Plane",
+    "RefPlane"
+   ],
+   [
+    "Top Plane",
+    "RefPlane"
+   ],
+   [
+    "Right Plane",
+    "RefPlane"
+   ],
+   [
+    "Origin",
+    "OriginProfileFeature"
+   ],
+   [
+    "Sketch1",
+    "ProfileFeature"
+   ],
+   [
+    "Revolve1",
+    "Revolution"
+   ],
+   [
+    "Sketch2",
+    "ProfileFeature"
+   ],
+   [
+    "Cut-Extrude1",
+    "ICE"
+   ],
+   [
+    "Fillet1",
+    "Fillet"
+   ],
+   [
+    "Fillet2",
+    "Fillet"
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D1@Sketch1@3x22 Dowel.Part",
+    "value": 2.5,
+    "tol_type": 0
+   },
+   {
+    "name": "D2@Sketch1@3x22 Dowel.Part",
+    "value": 31.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D3@Sketch1@3x22 Dowel.Part",
+    "value": 1.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D4@Sketch1@3x22 Dowel.Part",
+    "value": 1.5,
+    "tol_type": 0
+   },
+   {
+    "name": "D6@Sketch1@3x22 Dowel.Part",
+    "value": 0.5,
+    "tol_type": 0
+   },
+   {
+    "name": "D7@Sketch1@3x22 Dowel.Part",
+    "value": 27.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D5@Sketch1@3x22 Dowel.Part",
+    "value": 3.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Revolve1@3x22 Dowel.Part",
+    "value": 6283.1853,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Sketch2@3x22 Dowel.Part",
+    "value": 436.3323,
+    "tol_type": 0
+   },
+   {
+    "name": "D2@Sketch2@3x22 Dowel.Part",
+    "value": 0.7,
+    "tol_type": 0
+   },
+   {
+    "name": "D3@Sketch2@3x22 Dowel.Part",
+    "value": 1.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D4@Sketch2@3x22 Dowel.Part",
+    "value": 1570.7963,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Cut-Extrude1@3x22 Dowel.Part",
+    "value": 10.0,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Fillet1@3x22 Dowel.Part",
+    "value": 0.25,
+    "tol_type": 0
+   },
+   {
+    "name": "D1@Fillet2@3x22 Dowel.Part",
+    "value": 0.5,
+    "tol_type": 0
+   }
+  ],
+  "dirty": false,
+  "body_box_mm": [
+   -3.0,
+   -2.5,
+   -31.0,
+   3.0,
+   3.0,
+   0.0
+  ],
+  "cyl_diams_mm": [
+   0.5,
+   3.0,
+   6.0
+  ]
+ },
+ "3x7.5 Dowel": {
+  "file": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x7.5 Dowel.SLDPRT",
+  "open_err": 0,
+  "open_warn": 0,
+  "configs": [
+   "Default"
+  ],
+  "material": {
+   "Default": [
+    "Alloy Steel",
+    "SOLIDWORKS Materials"
+   ]
+  },
+  "custom_props": {
+   "_file": {},
+   "Default": {}
+  },
+  "summary": {
+   "title": "",
+   "subject": "",
+   "author": "",
+   "keywords": "",
+   "comment": "",
+   "savedby": "gabri",
+   "created": "11/29/2026 9:12:34 PM",
+   "saved": "11/29/2026 9:12:36 PM",
+   "created2": "Sunday, November 29, 2026 9:12:34 PM",
+   "saved2": "Sunday, November 29, 2026 9:12:36 PM"
+  },
+  "mass_g": 0.4082106954258237,
+  "density_kg_m3": 7700.000000000001,
+  "volume_mm3": 53.01437602932776,
+  "features": [
+   [
+    "Comments",
+    "CommentsFolder"
+   ],
+   [
+    "Favorites",
+    "FavoriteFolder"
+   ],
+   [
+    "History",
+    "HistoryFolder"
+   ],
+   [
+    "Selection Sets",
+    "SelectionSetFolder"
+   ],
+   [
+    "Sensors",
+    "SensorFolder"
+   ],
+   [
+    "Design Binder",
+    "DocsFolder"
+   ],
+   [
+    "Annotations",
+    "DetailCabinet"
+   ],
+   [
+    "Surface Bodies",
+    "SurfaceBodyFolder"
+   ],
+   [
+    "Solid Bodies",
+    "SolidBodyFolder"
+   ],
+   [
+    "Lights and Cameras",
+    "EnvFolder"
+   ],
+   [
+    "Markups",
+    "InkMarkupFolder"
+   ],
+   [
+    "Equations",
+    "EqnFolder"
+   ],
+   [
+    "Alloy Steel",
+    "MaterialFolder"
+   ],
+   [
+    "Front Plane",
+    "RefPlane"
+   ],
+   [
+    "Top Plane",
+    "RefPlane"
+   ],
+   [
+    "Right Plane",
+    "RefPlane"
+   ],
+   [
+    "Origin",
+    "OriginProfileFeature"
+   ],
+   [
+    "Sketch1",
+    "ProfileFeature"
+   ],
+   [
+    "Boss-Extrude1",
+    "Extrusion"
+   ]
+  ],
+  "dims": [
+   {
+    "name": "D1@Boss-Extrude1@3x7.5 Dowel.Part",
+    "value": 7.5,
+    "tol_type": 0
+   }
+  ],
+  "dirty": false,
+  "body_box_mm": [
+   -1.5,
+   -1.5,
+   0.0,
+   1.5,
+   1.5,
+   7.5
+  ],
+  "cyl_diams_mm": [
+   3.0
+  ]
+ }
+}
