@@ -109,9 +109,12 @@ class LossOptions:
     # past BAL-03's end, stop when the nock or the bow leaves the wrap table (s < -25 mm, beta < -6 mm); the time is
     # flagged either way
     stop_outside_tables: bool = True
-    # BAL-11 audit 2: the string grid's derivative columns as the exact cell slopes of their columns (energy-
-    # consistent). False restores the second submission's centred differences (comparison only).
-    seg_cell_slopes: bool = True
+    # BAL-11 audit 2 (F1): the string grid's B and mu_add as cubic Hermites through their node values with the
+    # centred-difference slopes, and those cubics' derivatives as dB/dbeta, dmu_add/dbeta: force and potential from
+    # one C1 function. Default off: the runs to BAL-03's end keep the second submission's grid (linear values,
+    # centred slopes; residual <= 4.4 mJ there), so their numbers are unchanged. The ring-down runs use it: with the
+    # default grid their residual crept to 0.1 % of E by 80-90 ms, the string segments being the only source.
+    seg_hermite: bool = False
 
     def label(self) -> str:
         return (f"modes {self.n_modes} (el {self.n_elem}), string seg {self.string_segments}"
@@ -332,8 +335,10 @@ class _Grid:
     def __init__(self, xu: np.ndarray, cols: list[np.ndarray], slopes: dict[int, int] | None = None):
         self.x0, self.h, self.n = float(xu[0]), float(xu[1] - xu[0]), len(xu) - 1
         self.cols = [np.asarray(c, float).tolist() for c in cols]
-        # slopes {k: j}: column k is returned as the cell slope of column j, the exact derivative of j's linear
-        # interpolant, so that a force taken from k is the gradient of a potential (or kinetic term) taken from j
+        # slopes {k: j}: column j is interpolated by the cubic Hermite through its node values with the node
+        # slopes of column k, and column k is returned as that cubic's derivative. Value and derivative then come
+        # from one C1 function, so that a force taken from k is the exact gradient of a potential (or kinetic
+        # term) taken from j, and continuous across the nodes
         self.slopes = dict(slopes or {})
 
     def at(self, x: float) -> list[float]:
@@ -345,9 +350,17 @@ class _Grid:
             i = self.n - 1
         f_ = u - i
         out = [c[i] + f_ * (c[i + 1] - c[i]) for c in self.cols]
-        for k_, j_ in self.slopes.items():
-            c = self.cols[j_]
-            out[k_] = (c[i + 1] - c[i]) / self.h
+        if self.slopes:
+            t2 = f_ * f_
+            t3 = t2 * f_
+            h = self.h
+            for k_, j_ in self.slopes.items():
+                p0, p1 = self.cols[j_][i], self.cols[j_][i + 1]
+                m0, m1 = self.cols[k_][i], self.cols[k_][i + 1]
+                out[j_] = ((2 * t3 - 3 * t2 + 1) * p0 + (t3 - 2 * t2 + f_) * h * m0 + (-2 * t3 + 3 * t2) * p1
+                           + (t3 - t2) * h * m1)
+                out[k_] = ((6 * t2 - 6 * f_) * (p0 - p1) / h + (3 * t2 - 4 * f_ + 1) * m0
+                           + (3 * t2 - 2 * f_) * m1)
         return out
 
 
@@ -420,10 +433,10 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
                       + [np.array([_interp_rows(stt.beta, stt.mu_add_g, x) for x in xu])])
         mu_add = np.asarray(sgrid.cols[4])
         sgrid.cols.append(np.gradient(mu_add, tab.h).tolist())
-        if opts.seg_cell_slopes:
-            # audit BAL-11.2 F1: dB/dbeta and dmu_add/dbeta as the cell slopes of B and mu_add (np.gradient's
-            # centred values are not the derivative of the linear interpolant; the mismatch made the residual of
-            # the long ring-down runs creep to 0.1 % of E, string segments being its only source)
+        if opts.seg_hermite:
+            # audit BAL-11.2 F1 (LossOptions.seg_hermite). Tried first: plain cell slopes of the linear columns
+            # (exact but discontinuous at the nodes: dry-fire residual 14.7 / 25.2 / 3.6 mJ at dt 0.5 / 0.25 /
+            # 0.125 us) and a PCHIP B(beta) (dry fire 1.3 / 21.4 mJ at dt 0.5 / 0.25). Neither kept.
             sgrid.slopes = {2: 0, 3: 1, 5: 4}
         m_p = stt.m_particle_kg
         m_nock_str = stt.m_nock_kg

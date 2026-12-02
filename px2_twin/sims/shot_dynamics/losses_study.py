@@ -48,8 +48,11 @@ NOMINAL = CONFIGS["all, nominal"]
 
 _SETUP = None
 EA_SWEEP_KN = (75.0, 150.0, 300.0, 600.0, 1200.0)  # BAL-03's EA band (assumed)
-S_MIN_RING = -400.0  # wrap table forward of brace for the ring-down runs (the nock swings far forward once free)
-RING = dict(ringdown=True, t_after_ms=150.0)  # per-shot strain: run until rung down, capped at 150 ms
+S_MIN_RING = -150.0  # wrap table forward of brace for the ring-down runs (the nock swings forward once free)
+# audit BAL-11.2 F1: the ring-down table is computed at every grid point (no band around the static draw), and
+# carries the mask of computed cells; a run that enters a cell the wrap routine did not compute stops, flagged
+RING = dict(ringdown=True, t_after_ms=150.0, seg_hermite=True)  # per-shot strain: until rung down, cap 150 ms;
+# energy-consistent string grid (audit BAL-11.2 F1)
 _FIELDS: dict = {}
 
 
@@ -76,7 +79,7 @@ def _fields(ea_kn: float, ext: bool):
         if ext:
             if "wrap_ext" not in _FIELDS:
                 _FIELDS["wrap_ext"] = build_wrap_table(s.family, family_beta(s.family), s.cam_polyline,
-                                                       s_min=S_MIN_RING)
+                                                       s_min=S_MIN_RING, band=None, keep_mask=True)
             _FIELDS[key] = Fields(s.family, ea_kn * 1e3, s.cam_polyline, wrap_table=_FIELDS["wrap_ext"])
         else:
             _FIELDS[key] = s.fields(ea_kn * 1e3)
@@ -147,6 +150,10 @@ def jobs() -> list[dict]:
         for ns in (4, 16):
             out.append({"tag": "nopush", "gr": gr, "opts": dict(NOMINAL, string_segments=ns, seg_no_push=True), "k": ns})
     out.append({"tag": "nopush_strain", "gr": 154.0, "opts": dict(NOMINAL, seg_no_push=True, **RING), "ext": True})
+    # audit BAL-11.2 F1: the second submission's string grid (linear values, centred slopes), same table, for comparison
+    for gr in (154.0, 250.0):
+        out.append({"tag": "strain_oldslopes", "gr": gr, "opts": dict(NOMINAL, **dict(RING, seg_hermite=False)),
+                    "ext": True})
     # 400 gr run maxima with limb modes, string lumped (audit BAL-11.1 observation 4): modes and dt refined
     for nmd, dt in ((2, 0.5), (4, 0.5), (8, 0.5), (4, 0.25), (4, 0.125)):
         out.append({"tag": "pk400", "gr": 400.0, "opts": dict(n_modes=nmd), "dt": dt, "k": [nmd, dt]})
@@ -235,9 +242,9 @@ def write_report(res: list[dict], out_txt: str, secs: float) -> None:
                 f"Tp {r['peaks']['Tp']:.1f} pin {r['peaks']['pin']:.1f} clamp {r['peaks']['clamp']:.1f}" for r in rows))
     p("\n## 5. Limb surface strain per shot: from departure (bolt) / the brace crossing (dry fire, past brace: "
       "indication) until no node has reversed by more than 1/4 of the running peak for 15 ms (rung down), capped at "
-      f"150 ms; wrap table extended to s = {S_MIN_RING:.0f} mm; + = tension surface of the drawn bending; reversed = "
-      "the opposite sign. Stops (flagged) if the energy residual leaves 0.1 % of E or the state leaves the tables")
-    for tag in ("strain", "strain_static", "strain_conv", "strain_20ms", "nopush_strain"):
+      f"150 ms; wrap table extended to s = {S_MIN_RING:.0f} mm, computed everywhere (no band); + = tension surface of the drawn bending; reversed = "
+      "the opposite sign. Stops (flagged) if the energy residual leaves 0.1 % of E, the state leaves the tables or enters a cell the wrap routine did not compute")
+    for tag in ("strain", "strain_static", "strain_conv", "strain_20ms", "nopush_strain", "strain_oldslopes"):
         for r in by.get(tag, []):
             st = r["strain"]
             fl = r.get("flags") or {}
@@ -248,6 +255,9 @@ def write_report(res: list[dict], out_txt: str, secs: float) -> None:
               f"root min {st.get('min_root_pct', 0):.4f} %, range at that node {st.get('range_at_peak_node_pct', 0):.4f} %, "
               f"window {st.get('window_ms', 0):.1f} ms, rung down {st.get('rung_down')}, run end {st.get('run_end_ms', 0):.1f} ms, "
               f"residual exceeded at {fl.get('residual_exceeded_t_ms')}, left tables at {fl.get('left_tables_t_ms')}, "
+              f"extrapolated cell at {fl.get('extrapolated_t_ms')} {fl.get('extrapolated_at')}, "
+              f"last reversal above half {st.get('last_above_half_ms')} ms after departure, "
+              f"largest reversal in the last 10 ms {st.get('tail10ms_reversed_pct', 0):.4f} %, "
               f"nock s min {fl.get('s_min_mm', 0):.1f} mm, beta min {fl.get('beta_min_mm', 0):.2f} mm, "
               f"res to end {r['res'] * 1e3:.2f} / after {r.get('res_after', 0) * 1e3:.2f} mJ")
     p("\n## 6. String EA band, every loss at nominal (EA assumed; BAL-03's band 75-1200 kN). E band applied as v scaled "

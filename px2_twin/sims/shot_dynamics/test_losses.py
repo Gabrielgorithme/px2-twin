@@ -95,7 +95,7 @@ def test_ringdown_on_the_extended_table(ctx):
     fx = Fields(s.family, 300e3, s.cam_polyline, wrap_table=w)
     o = dict(n_modes=2, string_segments=4)
     a = simulate_losses(ctx["f"], s, LossOptions(**o), 250 * GRAIN_G, E, X_L)
-    b = simulate_losses(fx, s, LossOptions(**o, ringdown=True, t_after_ms=150.0), 250 * GRAIN_G, E, X_L)
+    b = simulate_losses(fx, s, LossOptions(**o, ringdown=True, t_after_ms=150.0, seg_hermite=True), 250 * GRAIN_G, E, X_L)
     assert b.flags["table_mask"]
     assert b.flags["extrapolated_t_ms"] is None, b.flags
     assert b.strain["rung_down"], b.flags
@@ -114,7 +114,7 @@ def test_ringdown_stops_on_extrapolated_geometry(ctx):
     assert w["skipped"] > 0
     fx = Fields(s.family, 300e3, s.cam_polyline, wrap_table=w)
     o = dict(n_modes=2, string_segments=4)
-    b = simulate_losses(fx, s, LossOptions(**o, ringdown=True, t_after_ms=150.0), 250 * GRAIN_G, E, X_L)
+    b = simulate_losses(fx, s, LossOptions(**o, ringdown=True, t_after_ms=150.0, seg_hermite=True), 250 * GRAIN_G, E, X_L)
     assert b.flags["extrapolated_t_ms"] is not None, b.flags
     assert not b.strain["rung_down"]
     assert b.t_end_ms <= b.flags["extrapolated_t_ms"] + 0.02
