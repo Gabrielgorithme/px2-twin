@@ -194,7 +194,8 @@ def main() -> None:
         fig.savefig(OUT / f"asbuilt_overlay_{part}.png", dpi=150, bbox_inches="tight")
         plt.close(fig)
     tables["sim_vs_cad"] = dist
-    (OUT / "asbuilt_geometry_tables.json").write_text(json.dumps(tables, indent=1, default=lambda o: list(o)), encoding="utf-8")
+    (OUT / "asbuilt_geometry_tables.json").write_text(json.dumps(tables, indent=1, default=lambda o: list(o)),
+                                                      encoding="utf-8", newline="\n")  # LF on every PC
 
 
 if __name__ == "__main__":

@@ -1,0 +1,40 @@
+# STR-12 bit identity: carriage_statics and draw_force check rows, reference = commit 815393d (before STR-12), new = branch task/STR-12
+# python -m px2_twin.sims.carriage_statics.bit_identity dump <ref|new>.json ; ... compare ref.json new.json
+# Exact equality of every leaf value of CarriageStaticsOutput over the old range and of every field of every existing check row (carriage_statics and draw_force).
+# draw_force/sim.py and schema.py: no change on this branch (git diff 815393d -- px2_twin/sims/draw_force is empty).
+== asbuilt_2026_11_30: 5508 values compared, 3 differ
+   DIFF cs_checks.lever_full_draw_angle.limit: 135.0 -> 112.0
+   DIFF cs_checks.lever_full_draw_angle.margin: 1.3 -> -21.7
+   DIFF cs_checks.lever_full_draw_angle.note: 'Usable CAD 112.0 deg, max 135.0 deg; lever gets priority, handles adapt.' -> 'Limit and margin are the usable CAD angle 112.0 deg, which sets the status (PASS at or below, WARN above; this row never FAILs). Max CAD angle 135.0 deg (margin 1.3); the rear stop is
+   cs fields added: hand_peak_draw_mm, hand_peak_list, hand_peak_whole_travel_N, hand_peak_xR_B, jam_overtravel, overtravel_kink_y_B, overtravel_note, overtravel_points, overtravel_strain_at_string_x_B, overtravel_strain_pct, overtravel_strain_total_pct, rear_stop, rear_stop_lever_deg, rear_stop_string_x_B, worst_C_overtravel_N, worst_N_abs_overtravel_N, worst_bend_overtravel_MPa, worst_flank_overtravel_MPa, worst_hand_overtravel_N
+   carriage_statics rows added: ['carriage_flank_pressure_rear_stop', 'carriage_pin_bending_rear_stop', 'carriage_hand_force_rear_stop', 'carriage_no_jam_rear_stop', 'draw_strain_rear_stop']  draw_force rows added: []
+== asbuilt_2026_12_01: 5508 values compared, 3 differ
+   DIFF cs_checks.lever_full_draw_angle.limit: 135.0 -> 112.0
+   DIFF cs_checks.lever_full_draw_angle.margin: 1.3 -> -21.7
+   DIFF cs_checks.lever_full_draw_angle.note: 'Usable CAD 112.0 deg, max 135.0 deg; lever gets priority, handles adapt.' -> 'Limit and margin are the usable CAD angle 112.0 deg, which sets the status (PASS at or below, WARN above; this row never FAILs). Max CAD angle 135.0 deg (margin 1.3); the rear stop is
+   cs fields added: hand_peak_draw_mm, hand_peak_list, hand_peak_whole_travel_N, hand_peak_xR_B, jam_overtravel, overtravel_kink_y_B, overtravel_note, overtravel_points, overtravel_strain_at_string_x_B, overtravel_strain_pct, overtravel_strain_total_pct, rear_stop, rear_stop_lever_deg, rear_stop_string_x_B, worst_C_overtravel_N, worst_N_abs_overtravel_N, worst_bend_overtravel_MPa, worst_flank_overtravel_MPa, worst_hand_overtravel_N
+   carriage_statics rows added: ['carriage_flank_pressure_rear_stop', 'carriage_pin_bending_rear_stop', 'carriage_hand_force_rear_stop', 'carriage_no_jam_rear_stop', 'draw_strain_rear_stop']  draw_force rows added: []
+== cad_baseline: 5508 values compared, 3 differ
+   DIFF cs_checks.lever_full_draw_angle.limit: 135.0 -> 112.0
+   DIFF cs_checks.lever_full_draw_angle.margin: 19.9 -> -3.1
+   DIFF cs_checks.lever_full_draw_angle.note: 'Usable CAD 112.0 deg, max 135.0 deg; lever gets priority, handles adapt.' -> 'Limit and margin are the usable CAD angle 112.0 deg, which sets the status (PASS at or below, WARN above; this row never FAILs). Max CAD angle 135.0 deg (margin 19.9); the rear stop i
+   cs fields added: hand_peak_draw_mm, hand_peak_list, hand_peak_whole_travel_N, hand_peak_xR_B, jam_overtravel, overtravel_kink_y_B, overtravel_note, overtravel_points, overtravel_strain_at_string_x_B, overtravel_strain_pct, overtravel_strain_total_pct, rear_stop, rear_stop_lever_deg, rear_stop_string_x_B, worst_C_overtravel_N, worst_N_abs_overtravel_N, worst_bend_overtravel_MPa, worst_flank_overtravel_MPa, worst_hand_overtravel_N
+   carriage_statics rows added: ['carriage_flank_pressure_rear_stop', 'carriage_pin_bending_rear_stop', 'carriage_hand_force_rear_stop', 'carriage_no_jam_rear_stop', 'draw_strain_rear_stop']  draw_force rows added: []
+== frozen_2026_11_29: 5508 values compared, 3 differ
+   DIFF cs_checks.lever_full_draw_angle.limit: 135.0 -> 112.0
+   DIFF cs_checks.lever_full_draw_angle.margin: -5.5 -> -28.5
+   DIFF cs_checks.lever_full_draw_angle.note: 'Usable CAD 112.0 deg, max 135.0 deg; lever gets priority, handles adapt.' -> 'Limit and margin are the usable CAD angle 112.0 deg, which sets the status (PASS at or below, WARN above; this row never FAILs). Max CAD angle 135.0 deg (margin -5.5); the rear stop i
+   cs fields added: hand_peak_draw_mm, hand_peak_list, hand_peak_whole_travel_N, hand_peak_xR_B, jam_overtravel, overtravel_kink_y_B, overtravel_note, overtravel_points, overtravel_strain_at_string_x_B, overtravel_strain_pct, overtravel_strain_total_pct, rear_stop, rear_stop_lever_deg, rear_stop_string_x_B, worst_C_overtravel_N, worst_N_abs_overtravel_N, worst_bend_overtravel_MPa, worst_flank_overtravel_MPa, worst_hand_overtravel_N
+   carriage_statics rows added: ['carriage_flank_pressure_rear_stop', 'carriage_pin_bending_rear_stop', 'carriage_hand_force_rear_stop', 'carriage_no_jam_rear_stop', 'draw_strain_rear_stop']  draw_force rows added: []
+== frozen_cad_nut_z16: 5508 values compared, 3 differ
+   DIFF cs_checks.lever_full_draw_angle.limit: 135.0 -> 112.0
+   DIFF cs_checks.lever_full_draw_angle.margin: -5.5 -> -28.5
+   DIFF cs_checks.lever_full_draw_angle.note: 'Usable CAD 112.0 deg, max 135.0 deg; lever gets priority, handles adapt.' -> 'Limit and margin are the usable CAD angle 112.0 deg, which sets the status (PASS at or below, WARN above; this row never FAILs). Max CAD angle 135.0 deg (margin -5.5); the rear stop i
+   cs fields added: hand_peak_draw_mm, hand_peak_list, hand_peak_whole_travel_N, hand_peak_xR_B, jam_overtravel, overtravel_kink_y_B, overtravel_note, overtravel_points, overtravel_strain_at_string_x_B, overtravel_strain_pct, overtravel_strain_total_pct, rear_stop, rear_stop_lever_deg, rear_stop_string_x_B, worst_C_overtravel_N, worst_N_abs_overtravel_N, worst_bend_overtravel_MPa, worst_flank_overtravel_MPa, worst_hand_overtravel_N
+   carriage_statics rows added: ['carriage_flank_pressure_rear_stop', 'carriage_pin_bending_rear_stop', 'carriage_hand_force_rear_stop', 'carriage_no_jam_rear_stop', 'draw_strain_rear_stop']  draw_force rows added: []
+== trigger_v3_candidate: 5508 values compared, 3 differ
+   DIFF cs_checks.lever_full_draw_angle.limit: 135.0 -> 112.0
+   DIFF cs_checks.lever_full_draw_angle.margin: -5.5 -> -28.5
+   DIFF cs_checks.lever_full_draw_angle.note: 'Usable CAD 112.0 deg, max 135.0 deg; lever gets priority, handles adapt.' -> 'Limit and margin are the usable CAD angle 112.0 deg, which sets the status (PASS at or below, WARN above; this row never FAILs). Max CAD angle 135.0 deg (margin -5.5); the rear stop i
+   cs fields added: hand_peak_draw_mm, hand_peak_list, hand_peak_whole_travel_N, hand_peak_xR_B, jam_overtravel, overtravel_kink_y_B, overtravel_note, overtravel_points, overtravel_strain_at_string_x_B, overtravel_strain_pct, overtravel_strain_total_pct, rear_stop, rear_stop_lever_deg, rear_stop_string_x_B, worst_C_overtravel_N, worst_N_abs_overtravel_N, worst_bend_overtravel_MPa, worst_flank_overtravel_MPa, worst_hand_overtravel_N
+   carriage_statics rows added: ['carriage_flank_pressure_rear_stop', 'carriage_pin_bending_rear_stop', 'carriage_hand_force_rear_stop', 'carriage_no_jam_rear_stop', 'draw_strain_rear_stop']  draw_force rows added: []

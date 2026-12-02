@@ -1,7 +1,7 @@
 {
  "task": "BAL-08",
  "state": "doing",
- "audits": 2,
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -66,12 +66,47 @@
    "to": "doing",
    "by": "BAL",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T19:42:29+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T20:24:21+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T21:08:15+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-W",
+   "note": "failed audit 3 times; see ops/audits/BAL-08.*.md"
+  },
+  {
+   "t": "2026-12-02T01:19:14+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "Gabriel's one authorised unpark (request SUP-1796167662). Direction = audit BAL-08.3 'What would close F6': snap and guide-phase forces, Ø5 moments and hold-downs at string EA 150 / 300 / 600 kN per mass (154, 250, ~400 gr), EA stated beside every figure; replace 'the bolt never sees 600 N' with the"
+  },
+  {
+   "t": "2026-12-02T01:54:39+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
   }
  ],
  "branch": "task/BAL-08",
  "by": "BAL",
- "time": "2026-12-01T18:47:01+01:00",
+ "time": "2026-12-02T01:54:39+01:00",
  "note": "",
- "commit": "668114dca75f6a9dc86c5f3ab8676deaa1b777fd",
- "auditor": "AUD-M2"
+ "commit": "b8d3d6379f02685fee7e4111c832e16fac8a6b73",
+ "auditor": "AUD-W"
 }
