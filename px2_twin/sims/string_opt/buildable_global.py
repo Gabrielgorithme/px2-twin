@@ -44,7 +44,7 @@ from px2_twin.sims.string_opt.sweep import ref_cable_length
 STEP = 15.0
 DLS = (-4.0, 2.0, 8.0, 14.0, 20.0)
 CARRIERS = ("body", "between")
-FAMILIES = ("P1_w30", "P1_w25", "P2")  # P2 at 25 mm: the P2 pick re-solved at 25 mm (buildable_report)
+FAMILIES = ("P1_w30", "P1_w25", "P2", "P2_w25")  # P2_w25: its own search (the 30 mm pick at 25 mm misses the floor)
 RES = OUT / "global_results.json"
 TOL = OUT / "tolerance_results.json"
 

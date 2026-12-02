@@ -338,7 +338,7 @@ def markdown(s: dict) -> str:
          "`assumed` unless a column says E 30 / E 40 (exact E·I scaling). Regions from CAD-10 r4 (post size and pose margin `assumed` there, poses `simulated`). "
          "Bolt efficiency 0.65 `assumed`.", ""]
     L += ["## Table 1: best build per carrier and family (today's build first)", "",
-          "| build | carrier | family | anchor B (x, y) | Lp half / Ls (mm) | width (mm), stock and section | stored J E35 [E30-E40] | fill | peak at nut N E35 / E40 | strain bend / bend+membrane % (STR-09) | brace x (catch margin mm) | min brace Tp / Ts N | wrap at brace deg | hand as-built N (target 100) | flange to cam pitch mm; keep-out margin mm | region edge mm | post to primary (plan) mm | rear stop hook N | cable window mm (tensioned, strain <= cap + 0.003) | bound by | flags | parts new or changed |",
+          "| build | carrier | family | anchor B (x, y) | Lp half / Ls (mm) | width (mm), stock and section | stored J E35 [E30-E40] | fill | peak at nut N E35 / E40 | strain bend / bend+membrane % (STR-09) | brace x (catch margin mm) | min brace Tp / Ts N | wrap at brace deg | hand as-built N (task target 100; Gabriel 2026-12-01 cap 120) | flange to cam pitch mm; keep-out margin mm | region edge mm | post to primary (plan) mm | rear stop hook N | cable window mm (tensioned, strain <= cap + 0.003) | bound by | flags | parts new or changed |",
           "|" + "---|" * 22]
     for r in [t] + s["rows"]:
         rs = r["rear_stop"]

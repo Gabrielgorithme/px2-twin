@@ -235,7 +235,8 @@ def picks_to_detail() -> list[dict]:
             st = Store()
             cap = CAP_P1 if fam.startswith("P1") else CAP_P2
             row = st.cache[_key(v["x"], v["y"], v["ls"], cap)]
-            fams = ["P2_w25", "P2"] if fam == "P2" else [fam]
+            # P2 at 25 mm: the global pass has its own P2_w25 search; a CAD-10 point (fixed anchor) is re-solved at 25 mm
+            fams = ["P2_w25", "P2"] if (fam == "P2" and f"{car}|P2_w25" not in src) else [fam]
             for f in fams:
                 ev = evaluate(row, f)
                 jobs.append(dict(name=key + ("" if f == fam else "_w25"), carrier=car, fam=f, x=v["x"], y=v["y"],
