@@ -1,0 +1,110 @@
+"""STR-16 tests: the TET10 plate FE against closed form, its convergence, and the notch model's bookkeeping."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+from shapely.geometry import box
+
+from px2_twin.sims.carriage_statics import fe_tet10 as fe
+
+L_, B_, T_, P_, E_, NU_ = 20.0, 5.0, 1.9, 10.0, 70000.0, 0.33
+
+
+def _strip(h: float, n_layers: int):
+    P2, T2 = fe.mesh2d(box(0, 0, L_, B_), lambda x: np.full(len(x), h))
+    m = fe.extrude(P2, T2, T_, n_layers)
+    K = fe.assemble_K(m, E_, NU_)
+    clamp = np.where(m.nodes[:, 0] < 1e-9)[0]
+    fixed = np.concatenate([3 * clamp + k for k in range(3)])
+    faces = fe.boundary_faces(m)
+    end = faces[np.all(m.nodes[faces][:, :, 0] > L_ - 1e-9, axis=1)]
+    f = fe.face_load(m, end, lambda x: np.ones(len(x)), np.array([0.0, 0.0, -P_]))
+    u, _, _ = fe.solve_identity(K, f, fixed, m.nodes, direct_max_dofs=10**9)
+    tip = -u[2::3][m.nodes[:, 0] > L_ - 1e-9].mean()
+    avg, _ = fe.nodal_stress(m, u, E_, NU_)
+    xm = m.nodes[np.argmin(np.abs(m.nodes[:, 0] - L_ / 2)), 0]
+    top = (np.abs(m.nodes[:, 0] - xm) < 1e-9) & (m.nodes[:, 2] > T_ - 1e-9)
+    s_mid = float(np.median(avg[top, 0]))
+    I = B_ * T_**3 / 12
+    return dict(tip=tip, tip_th=P_ * L_**3 / (3 * E_ * I), s=s_mid, s_th=6 * P_ * (L_ - xm) / (B_ * T_**2),
+                f=f, K=K, u=u, fixed=fixed, m=m)
+
+
+def test_strip_closed_form():
+    """Plain strip cantilever, end load: bending stress at mid-span on the face = 6 P x / (b t^2) within 1 %;
+    tip deflection within 3 % of P L^3 / (3 E I) (the FE adds shear and the clamp's Poisson restraint)."""
+    r = _strip(1.0, 2)
+    assert r["s"] == pytest.approx(r["s_th"], rel=0.01)
+    assert r["tip"] == pytest.approx(r["tip_th"], rel=0.03)
+    # equilibrium: reactions balance the load
+    R = r["K"] @ r["u"] - r["f"]
+    assert R[2::3].sum() == pytest.approx(P_, rel=1e-8)
+
+
+def test_strip_convergence():
+    """Halving the element size (in plane and through the thickness) brings the stress closer to closed form."""
+    a = _strip(1.0, 2)
+    b = _strip(0.5, 4)
+    ea = abs(a["s"] / a["s_th"] - 1)
+    eb = abs(b["s"] / b["s_th"] - 1)
+    assert eb < ea
+    assert eb < 0.002
+    # tip deflection moves by less than 0.5 % between the two meshes
+    assert b["tip"] == pytest.approx(a["tip"], rel=0.005)
+
+
+def test_tet10_patch_uniform_tension():
+    """Patch test: uniform tension on a bar gives uniform sigma_x = F/A at every node (quadratic elements)."""
+    P2, T2 = fe.mesh2d(box(0, 0, 6, 3), lambda x: np.full(len(x), 0.9))
+    m = fe.extrude(P2, T2, 1.5, 2)
+    K = fe.assemble_K(m, E_, NU_)
+    n = m.nodes
+    x0 = np.where(n[:, 0] < 1e-9)[0]
+    fixed = [3 * x0]
+    o = np.argmin(np.linalg.norm(n - [0, 0, 0], axis=1))
+    fixed += [np.array([3 * o + 1, 3 * o + 2])]
+    o2 = np.argmin(np.linalg.norm(n - [0, 3, 0], axis=1))
+    fixed += [np.array([3 * o2 + 2])]
+    o3 = np.argmin(np.linalg.norm(n - [0, 0, 1.5], axis=1))
+    fixed += [np.array([3 * o3 + 1])]
+    faces = fe.boundary_faces(m)
+    end = faces[np.all(n[faces][:, :, 0] > 6 - 1e-9, axis=1)]
+    f = fe.face_load(m, end, lambda x: np.ones(len(x)), np.array([45.0, 0, 0]))
+    u, _, _ = fe.solve_identity(K, f, np.concatenate(fixed), n, direct_max_dofs=10**9)
+    avg, _ = fe.nodal_stress(m, u, E_, NU_)
+    assert np.allclose(avg[:, 0], 45.0 / (3 * 1.5), rtol=1e-6)
+    assert np.abs(avg[:, 1:]).max() < 1e-6
+
+
+def test_geometry_is_the_cad_part():
+    from px2_twin.sims.carriage_statics.plate_notch_geom import hole_near, plate_geometry
+
+    g = plate_geometry()
+    assert g["part_to_C"]["residual_mm"] < 1e-3
+    assert g["area"] == pytest.approx(g["area_cad"], abs=0.05)
+    assert hole_near(g, (0, 0))["r"] == pytest.approx(1.5, abs=1e-3)
+    assert hole_near(g, (5.3225, 11.0))["r"] == pytest.approx(1.5, abs=1e-3)
+    assert hole_near(g, (20.0, 11.0))["r"] == pytest.approx(1.5, abs=1e-3)
+    assert hole_near(g, (5.636, 23.5916))["r"] == pytest.approx(1.25, abs=1e-3)  # M3 tap drill
+    # the notch is open to the rear at the channel bottom height from x_C -1.156 (CAD-11)
+    from shapely.geometry import LineString
+
+    cut = g["poly"].intersection(LineString([(-10, 18.6693), (30, 18.6693)]))
+    assert min(c[0] for c in cut.coords) == pytest.approx(-1.156, abs=2e-3)
+
+
+def test_notch_model_bookkeeping():
+    """Level 0: the applied load equals the STR-12 side and x loads; stress does not depend on the aluminium's E;
+    stress is linear in the load (the compression-only set depends on the load direction only)."""
+    from px2_twin.sims.carriage_statics import plate_notch_fe as pf
+
+    L = pf._str12_loads()["E35_rear_stop"]
+    a = pf.solve_case(0, L["side_N"], L["x_N"], material="7075-T6")
+    assert a["load_resultant_N"][0] == pytest.approx(L["x_N"], rel=1e-9)
+    assert a["load_resultant_N"][1] == pytest.approx(-L["side_N"], rel=1e-9)
+    b = pf.solve_case(0, L["side_N"], L["x_N"], material="6061-T6")
+    assert b["vm_notch_peak_MPa"] == pytest.approx(a["vm_notch_peak_MPa"], rel=1e-6)
+    c = pf.solve_case(0, 2 * L["side_N"], 2 * L["x_N"], material="7075-T6")
+    assert c["vm_notch_peak_MPa"] == pytest.approx(2 * a["vm_notch_peak_MPa"], rel=1e-6)
+    assert a["contact_faces_active"] < a["contact_faces_total"]  # the strut is not bonded: part of it lifts
