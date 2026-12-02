@@ -20,7 +20,7 @@ def _strip(h: float, n_layers: int):
     faces = fe.boundary_faces(m)
     end = faces[np.all(m.nodes[faces][:, :, 0] > L_ - 1e-9, axis=1)]
     f = fe.face_load(m, end, lambda x: np.ones(len(x)), np.array([0.0, 0.0, -P_]))
-    u, _, _ = fe.solve_identity(K, f, fixed, m.nodes, direct_max_dofs=10**9)
+    u, _, _ = fe.solve_identity(K, f, fixed, m.nodes)  # SuperLU below 60k dof, AMG-CG above (SuperLU: 16 min)
     tip = -u[2::3][m.nodes[:, 0] > L_ - 1e-9].mean()
     avg, _ = fe.nodal_stress(m, u, E_, NU_)
     xm = m.nodes[np.argmin(np.abs(m.nodes[:, 0] - L_ / 2)), 0]
