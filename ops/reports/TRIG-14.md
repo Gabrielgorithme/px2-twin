@@ -1,5 +1,5 @@
 # TRIG-14 Nut pivot at the CAD bore (z 16.0): the latch run where the nut really turns
-Branch `task/TRIG-14`, COMMITS TRIG-14 commits (including this one), rework 3 on 2026-12-02, PC Winder. Identity px2-winder@users.noreply.github.com only.
+Branch `task/TRIG-14`, 28 TRIG-14 commits (including this one), rework 3 on 2026-12-02, PC Winder. Identity px2-winder@users.noreply.github.com only.
 Every latch number is `simulated` (2D latch twin, rigid, Coulomb, quasi-static) on the merged simulator (branch head
 28bad5f6 + this rework, TRIG-12 included); geometry is CAD or derived from CAD; springs, friction, E and Sy are
 `assumed`. Nothing measured, nothing validated. Doc: `docs/trigger_v3/nut_pivot.md` (§0 lists what rework 3 changed).
