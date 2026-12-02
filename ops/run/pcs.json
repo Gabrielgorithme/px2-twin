@@ -44,12 +44,6 @@
      "role": "auditor",
      "cad": true,
      "model": "opus"
-    },
-    {
-     "name": "TRIG",
-     "role": "lane",
-     "lane": "TRIG",
-     "model": "opus"
     }
    ]
   },
