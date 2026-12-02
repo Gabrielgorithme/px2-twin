@@ -1,6 +1,6 @@
 {
  "task": "TRIG-22",
- "state": "doing",
+ "state": "parked",
  "audits": 0,
  "attempts": 0,
  "history": [
@@ -31,10 +31,17 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-02T03:40:45+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "CORE",
+   "note": "Re-park with the choice ready (SUP 03:05). Done without editing any test: rear pin x+z model, stiff/loose bounds, 517/600 N, full draw and rear stop, both levers, E 30/35/40, mu 0.1/0.2/0.3, closed-form check, convergence, docs/carriage, alternatives (CAD-1796179167). Simulated, E/mu/fixity/material"
   }
  ],
  "branch": "task/TRIG-22",
  "by": "CORE",
- "time": "2026-12-02T03:06:54+01:00",
- "note": ""
+ "time": "2026-12-02T03:40:45+01:00",
+ "note": "Re-park with the choice ready (SUP 03:05). Done without editing any test: rear pin x+z model, stiff/loose bounds, 517/600 N, full draw and rear stop, both levers, E 30/35/40, mu 0.1/0.2/0.3, closed-form check, convergence, docs/carriage, alternatives (CAD-1796179167). Simulated, E/mu/fixity/material"
 }
