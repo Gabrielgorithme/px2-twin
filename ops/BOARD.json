@@ -1711,7 +1711,8 @@
     "STR-05",
     "CAD-09",
     "STR-10",
-    "CAD-13"
+    "CAD-13",
+    "STR-03"
    ],
    "needs_audit": true,
    "outputs": [
@@ -1734,7 +1735,7 @@
     "Gabriel 2026-12-01 (ops/requests/done/gabriel-answers-2026-12-01.md): the 0.85 mm root squeeze (0.35 crown + 0.50 TPU) is intended preload; model it as such. Tip clamp: STR-08 sizes a fit clearance for the 5.0 mm slot and the radius of both exit edges (CAD-08 applies them)",
     "SUP 2026-12-01 18:40 (request STR-1796145456 from CAD-13; cite data/cad_snapshots/2026-12-01_CAD-13_limb_root_screw.json and docs/cad/CAD_CHANGES_2026-12-01_CAD-13.md as merged, not this text): the limb root changed on all four limbs. The M3 screw is now M3x8 from the FrontLimbHolder outer face (head on 6061 at n 12.5), 5.0 mm of thread in a dia 2.5 pilot through the TPU cushion, tip at n 4.5, 1.65 mm from a straight limb on the crown (2.205 / 2.052 drawn Load / Preload). The cushion counterbore is gone: limb-side flat 29.66 mm2 (was 9.39) with an open dia 2.5 hole at (s 11.93, w +-1.1). Cushion 7.5 thick, pocket floor n 9.5, squeeze 0.85 unchanged. CAD-09's screw_M3x6.can_it_reach_the_limb is superseded. The as-is case uses this root"
    ],
-   "notes": "SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. SUP 2026-12-01 00:30. Why: audit STR-05.1 finding 1. Fix list #16 (limb clamp fretting) was Medium; the limb's life is governed there, so it is treated as High. Fretting on load-carrying fibres is reported to cut life by up to three orders of magnitude on carbon/epoxy (STR-05, assumed, literature). The change to the CAD is CAD-08, not this task. Commit identity: since CORE-07 the helper refuses at submit any commit whose author or committer e-mail is not the px2-<pc> noreply address, and prints the fix. Never write a personal address in a file."
+   "notes": "SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. SUP 2026-12-01 00:30. Why: audit STR-05.1 finding 1. Fix list #16 (limb clamp fretting) was Medium; the limb's life is governed there, so it is treated as High. Fretting on load-carrying fibres is reported to cut life by up to three orders of magnitude on carbon/epoxy (STR-05, assumed, literature). The change to the CAD is CAD-08, not this task. Commit identity: since CORE-07 the helper refuses at submit any commit whose author or committer e-mail is not the px2-<pc> noreply address, and prints the fix. Never write a personal address in a file. SUP 2026-12-02 04:30: STR-03 (Gabriel's list 2, ready since STR-15 merged 04:27) goes first; the loop ranks rework above todo, so STR-08 waits on STR-03 by dependency. Reversible: drop the dep."
   },
   {
    "id": "STR-09",
