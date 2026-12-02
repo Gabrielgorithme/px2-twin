@@ -1,6 +1,6 @@
 # Cam redesign proposal: geometry in the twin (STR-14, close-out of audit STR-14.4)
 
-2026-12-01, WINDER. **This is a proposal.** The frozen cam stays the baseline until Gabriel accepts it (North Star §3). No preset, snapshot or baseline is edited. Step 2, the CAD attempt, belongs to a later CAD task. Earlier versions: `_archive/cam_proposal_submission1_0523798.md`, `_archive/cam_proposal_rework1_2851367.md`, `_archive/cam_proposal_rework2_bc2acb5.md`. Audits STR-14.1, STR-14.2 and STR-14.3 are answered in `ops/reports/STR-14.md`.
+2026-12-01, WINDER. **This is a proposal.** The frozen cam stays the baseline until Gabriel accepts it (North Star §3). No preset, snapshot or baseline is edited. Step 2, the CAD attempt, belongs to a later CAD task. Earlier versions: `_archive/cam_proposal_submission1_0523798.md`, `_archive/cam_proposal_rework1_2851367.md`, `_archive/cam_proposal_rework2_bc2acb5.md`. Audits STR-14.1, STR-14.2 and STR-14.3 are answered in the "What changed" lists of each version and below; STR-14.4 is answered in the list that follows.
 
 **What changed in the close-out (audit STR-14.4; Gabriel 12-02 08:30 unfroze the cam and kept 0.77 %).** Only the primary end-eye post. Every force, energy, strain and position row is unchanged. The rework-3 text is in `_archive/cam_proposal_rework3_e64241d.md`.
 - **F1. The post now holds over a stated band of string lengths** (§3, "The post over a string-length and creep band").
