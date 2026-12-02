@@ -103,3 +103,4 @@
 {"t": "2026-12-02T06:50:48+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-14 done: PlateSliderV3 material to 7075-T6 (rear-stop side load on the notch)"}
 {"t": "2026-12-02T07:33:01+01:00", "pc": "MSI", "kind": "blocker", "text": "WINDER silent since 06:43 (health file 49 min old at 07:32). Its last file showed all seven loops stopped on the requested stop, so the watchdog or the PC itself has now stopped writing (asleep, off or watchdog ended). BAL-04, STR-03, TRIG-14, TRIG-23, STR-16 have no loop."}
 {"t": "2026-12-02T08:17:54+01:00", "pc": "MSI", "kind": "info", "text": "TRIG-14: Winder retired 08:17 with the rework-4 study output (audit_out/trig14r4, 478 runs) on its disk; regeneration restarted on MSI with 2 workers (audit_out/trig14r5)"}
+{"t": "2026-12-02T09:41:47+01:00", "pc": "MSI", "kind": "info", "text": "TRIG-14 study on MSI: 14 of 478 latch runs ended in MemoryError (77 MB arrays; MSI 15.8 GB with 4 loops); rerun with 1 worker"}
