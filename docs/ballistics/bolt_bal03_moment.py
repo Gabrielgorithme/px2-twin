@@ -1,14 +1,15 @@
 """BAL-08 rework (audit BAL-08.2 F5): pitching moment on the bolt over the whole stroke, force x string offset.
 
-Force: BAL-03's time-domain model as submitted (task/BAL-03, commit 63c71c9; NOT merged, NOT audited), on the BAL-08
-nock (equivalent kink 0.585), build string (length kink 3.5236, STR-11), E 19.567 J rigid, EA 300 kN, frozen preset,
+Force: BAL-03's time-domain model (task/BAL-03, commit 63c71c9; merged on main after audit
+BAL-03.3 passed; written before the merge), on the BAL-08
+nock (equivalent kink 0.585), build string (length kink 3.5236, STR-11), E 19.567 J rigid, EA 300 kN only (the EA 150-600 kN and zeta band is in bolt_bal03_ea_sweep.py), frozen preset,
 latched x -183.135, bolt masses as designed. Force on the bolt = m_bolt x dv_bolt/dt while the string is on the nock
 (rail friction, 0.03 to 0.08 N, neglected).
 Offset: the bolt plugin's string z at the nock minus the Ø5 axis z, latch to brace (bolt_string_offset_dump.py, CSV),
 guide as drawn and walls cut; Ø6 / Ø7 = Ø5 offset - 0.5 / - 1.0 (the axis rises by half the OD, the string does not).
 Positive moment: string above the axis, nose-down. Everything simulated on assumed inputs.
 
-Run from a checkout of task/BAL-03 (px2_twin.sims.shot_dynamics exists only there):
+Written to run from a checkout of task/BAL-03; since the merge it also runs from main with PYTHONPATH=. :
 
     git worktree add --detach <dir> origin/task/BAL-03
     cd <dir>; PYTHONPATH=. python <this file> <bolt_string_offset_frozen_2026_11_29.csv>     (about 40 s on Winder)

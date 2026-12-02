@@ -1,5 +1,14 @@
 # BAL-08 Bolt design at 154, 250 and ~400 gr, nock for the 3 mm groove
-Branch `task/BAL-08`, second rework, after audit BAL-08.2 (base e99c1ba; first submission 8 commits, rework 1 818e317 / b87d07b / 668114d, merges of origin/main, rework 2 commits on top), 2026-12-01, WINDER, lane BAL. Third session.
+Branch `task/BAL-08`, third rework, after audit BAL-08.3 and Gabriel's one authorised unpark (SUP-1796167662) (base e99c1ba; first submission 8 commits, rework 1 818e317 / b87d07b / 668114d, rework 2 up to b8d3d63, merge of origin/main 122f959, rework 3 on top), 2026-12-02, WINDER, lane BAL. Fourth session.
+
+## Answers to audit BAL-08.3
+
+| # | finding | answer | where |
+|---|---|---|---|
+| F6 | Forces, moments and hold-downs at string EA 300 kN only; "the bolt never sees 600 N" false at the top of the doc's own EA band (B400 754 N at 600 kN) | **Fixed, in the direction Gabriel gave.** New `docs/ballistics/bolt_bal03_ea_sweep.py` / `.txt`: BAL-03 (merged) at this nock, EA **150 / 300 / 600 kN × ζ 0.02 / 0.05 / 0.2 × 3 masses** (27 runs; ζ was the auditor's "not checked" item). It reproduces the auditor's figures exactly (ζ 0.05: snap 193/298/434, 263/400/580, 349/524/754 N; Ø5 largest 178/199/247, 176/228/330, 199/299/430 N·mm; hold 2.5/3.3/4.7 N at 600 kN). **Converged** at 600 kN, dt 0.5 / 0.25 / 0.125 µs: snap force within 0.1 N, Ø5 moment within 0.1 N·mm (ζ 0.02 and 0.05). Doc §3 now gives every force, Ø5/6/7 moment and hold-down with EA beside it; §5 is rewritten: "never sees 600 N" is withdrawn and replaced by "under 600 N at EA 300 kN (largest 571 N over ζ); B400 754 N at 600 kN, ζ 0.05; **819 N** at the band's worst point (600 kN, ζ 0.02)". **600 N is kept as a reference column and said plainly not to envelope the bolt; margins are restated against the band's largest force per mass (713 / 766 / 819 N).** New in the band corners: **B154 constant-load Euler 0.95 ×** (713 N at 600 kN, ζ 0.2, the model's dashpot step at take-up; falling-load case 1.80 ×); **B400 steel tang 1.14 ×** at Kt 2 (154 MPa nominal). **Ø5 stays**: smallest largest moment at all 27 points, smallest lead B154 150 kN ζ 0.05, 178 against 207 N·mm. A new test checks the file's 600 kN B400 row against BAL-03 and Ø5 < Ø6 < Ø7 on every row. | doc §0, §3, §5, §6.3, §7, §8; `bolts_v1.json` shaft.source |
+| O7 | BAL-03 labelled "not merged, not audited" after it merged | Relabelled everywhere (doc, study header and its output line, the two `bolt_bal03_*` docstrings, `bolts_v1.json`, this report). BAL-03 is the second model on the §0 / Result table (already there, now labelled merged). The 65 % placeholder: both models now give numbers and are merged; replacing it in the North Star is not this lane's file and is left to SUP / Gabriel. | doc §0 |
+| O8 | Ø6 guide phase gave only the nose-down value | The nose-up −16 / −76 / −158 N·mm at the 0.99 mm boundary is in the §3 table. | doc §3 |
+| O9 | B154 guide-phase peak converged in draw step | Noted; nothing to change. | |
 
 ## Answers to audit BAL-08.2
 
@@ -25,7 +34,7 @@ Branch `task/BAL-08`, second rework, after audit BAL-08.2 (base e99c1ba; first s
 
 ## Result
 
-The plugin `bolt` (`px2_twin/sims/bolt/`) and `docs/ballistics/bolt.md` are as in the first submission, plus the above. The three bolts, their launch rows and the nock geometry are unchanged. Launch is from BAL-02's energy balance as merged, on STR-11's build-string energy **19.567 J at 1.00 % strain** (E 35, EA 300 kN, ζ 0.05):
+The plugin `bolt` (`px2_twin/sims/bolt/`) and `docs/ballistics/bolt.md` are as in the first submission, plus the above. Rework 3 changes no geometry, no launch row and no check: it adds the force, moment and margin figures over the string EA and ζ band. The three bolts, their launch rows and the nock geometry are unchanged. Launch is from BAL-02's energy balance as merged, on STR-11's build-string energy **19.567 J at 1.00 % strain** (E 35, EA 300 kN, ζ 0.05):
 
 | | B154 7075-T6 | B250 Ti-6Al-4V | B400 carbon steel |
 |---|---|---|---|
@@ -36,11 +45,18 @@ The plugin `bolt` (`px2_twin/sims/bolt/`) and `docs/ballistics/bolt.md` are as i
 | at 0.77 %, this limb scaled by ε² (11.60 J stored, assumed) | 9.81 J | 10.77 J | 11.19 J |
 | left in bow at exit / string peak per half | 2.86 J / 1151 N | 1.30 J / 707 N | 0.61 J / 425 N |
 | 65 % placeholder (assumed) | 12.72 J, 50.5 m/s | 12.72 J, 39.6 m/s | 12.72 J, 31.3 m/s |
-| BAL-03 at this nock (not merged; scratch run of its submitted code, 63c71c9) | 58.40 m/s, 17.02 J, 0.870 | 47.44, 18.23, 0.931 | 38.04, 18.76, 0.959 |
-| peak force on the bolt (same run): at the snap / over the guide | 298 / 241 N | 400 / 254 N | 524 / 354 N |
-| largest pitching moment, Ø5, walls as drawn (same run × plugin offset) | 199 N·mm (guide) | 228 N·mm (snap) | 299 N·mm (snap; guide 291) |
+| BAL-03 at this nock, second model (simulated; merged 63c71c9, audit BAL-03.3 pass), EA 300 kN | 58.40 m/s, 17.02 J, 0.870 | 47.44, 18.23, 0.931 | 38.04, 18.76, 0.959 |
+| BAL-03 bolt speed at EA 150 / 600 kN (ζ 0.05) | 56.17 / 59.79 m/s | 46.44 / 47.94 m/s | 37.67 / 38.20 m/s |
+| peak force on the bolt, BAL-03, ζ 0.05, at the snap: EA 150 / **300** / 600 kN | 193 / **298** / 434 N | 263 / **400** / 580 N | 349 / **524** / 754 N |
+| same, over the guide: EA 150 / **300** / 600 kN | 216 / **241** / 259 N | 213 / **254** / 370 N | 268 / **354** / 512 N |
+| largest force over EA 150–600 kN × ζ 0.02–0.2 | 713 N | 766 N | 819 N |
+| largest pitching moment, Ø5, walls as drawn, ζ 0.05: EA 150 / **300** / 600 kN | 178 / **199** / 247 N·mm | 176 / **228** / 330 N·mm | 199 / **299** / 430 N·mm |
+| same, worst over the band | 406 N·mm | 436 N·mm | 568 N·mm |
+| hold-down at mid-length, ζ 0.05: EA 150 / **300** / 600 kN; band worst | 1.8 / **2.0** / 2.5; 4.1 N | 1.7 / **2.3** / 3.3; 4.3 N | 2.2 / **3.3** / 4.7; 6.2 N |
+| constant-load Euler (681 / 1019 / 2258 N) against EA 300 kN / band worst | 2.29 / **0.95 ×** (falling load 1.80 ×) | 2.55 / 1.33 × | 4.31 / 2.76 × |
+| tang root at Kt 2 against yield: EA 300 kN / band worst | 4.6 / 1.9 × | 5.9 / 3.1 × | 1.80 / **1.14 ×** |
 
-Reading, as advice: **B250**. Gabriel picks.
+Reading, as advice: **B250**. Gabriel picks. B250 also keeps margin at every point of the string band; B154's shaft and B400's steel tang root are thin at the stiff end (table).
 
 **Nock.** A flat tang, 2.5 × 4.0 × 18, with a full-round R 1.25 end, on y 0.000. Rear apex at x −181.635 at the latch.
 - **Fit.** Clearance 0.25 / 0.20 / 0.10 per side for a level bolt. The bolt has 1.068 radial play in the trough; the groove takes the tang past 13.5° / 10.8° / 5.4° of roll.
@@ -65,8 +81,8 @@ Reading, as advice: **B250**. Gabriel picks.
 |---|---|---|---|---|
 | 1 | Gabriel: 154, 250, ~400 gr side by side; he picks; 65 % stays an assumed placeholder | PASS | Table above and doc §0. The 65 % appears only as a labelled `assumed` row. The strain of the energy case is now stated. | `python -m px2_twin.sims.bolt.study frozen_2026_11_29 out.txt` §3 |
 | 2 | nock width designed as part of the bolt for the NutV2 3 mm groove, fit stated | PASS | 2.5 in 3.0: clearance 0.25 / 0.20 / 0.10 per side, level bolt. Lateral play 1.068; groove contact at 13.5 / 10.8 / 5.4° of roll. Floor 0.28. | `pytest px2_twin/sims/bolt/test_sim.py -k plugin_frozen`; study §2 |
-| 3 | per mass: speed, energy at the bolt and efficiency from the energy balance (and BAL-03 when merged), labelled; one table | PASS | Table above, unchanged rows (`-k launch_rows_are_shot_energy_unchanged`). BAL-03 is not merged; its figures are labelled. | `docs/ballistics/bolt_bal03_crosscheck.txt` |
-| 4 | no threshold or test edited; full suite green | PASS | No threshold or check limit changed. In my own package's tests (new on this branch, unmerged), the assertions on the wrong spring read (`nose_bottom_z > 30`, gap > 2.0, 3 findings) are replaced by the corrected values (hump 28.21 ± 0.05, gap 0.6 to 0.8, 4 findings). New assertions were added for F1, F3 and F4, and one new mutation (a 2 mm tall tang fails `bolt_string_on_tang` only over the stroke). `bolt_string_on_tang` was widened from the latch to the whole stroke, which makes it stricter. | `git diff b694469 -- px2_twin/sims/bolt/test_sim.py` |
+| 3 | per mass: speed, energy at the bolt and efficiency from the energy balance (and BAL-03 when merged), labelled; one table | PASS | Table above, unchanged rows (`-k launch_rows_are_shot_energy_unchanged`). BAL-03 is merged (63c71c9, audit BAL-03.3 pass) and is on the same table as the second model, labelled simulated, with its speeds at EA 150 / 300 / 600 kN. | `docs/ballistics/bolt_bal03_crosscheck.txt`, `bolt_bal03_ea_sweep.txt` |
+| 4 | no threshold or test edited; full suite green | PASS on "no threshold or test edited". Full suite: **one known failure on this branch, `test_cad_inputs_cover_the_cad_files_sims_name`, waiting on CORE-37** (the `bolt` entry in core's `CAD_INPUTS`, not a BAL path; SUP: blocks this merge). Line-ending test fixed here. See Tests. | Rework 3 adds one test (`test_ea_sweep_file_and_the_diameter_pick`) and edits no existing test or check. Earlier rounds: No threshold or check limit changed. In my own package's tests (new on this branch, unmerged), the assertions on the wrong spring read (`nose_bottom_z > 30`, gap > 2.0, 3 findings) are replaced by the corrected values (hump 28.21 ± 0.05, gap 0.6 to 0.8, 4 findings). New assertions were added for F1, F3 and F4, and one new mutation (a 2 mm tall tang fails `bolt_string_on_tang` only over the stroke). `bolt_string_on_tang` was widened from the latch to the whole stroke, which makes it stricter. | `git diff b694469 -- px2_twin/sims/bolt/test_sim.py` |
 | 5 | SUP 11:10: nock width and its y designed, labelled assumed, with the 3 mm groove and the string seat (STR-15) as constraints | PASS, with a note | As in the first submission: width 2.5, y 0.000, kink 0.585 equivalent, all `assumed`, in `bolts_v1.json`. STR-15 is not started; the nock's rear face follows the preset's latched x at run time. | study §1, §2 |
 
 ## Assumptions
@@ -82,26 +98,31 @@ Reading, as advice: **B250**. Gabriel picks.
 | energy for the shot | 19.567 J above brace at 1.000 % strain, E 35 | simulated, E assumed | STR-11 metrics |
 | energies at 0.77 % | ε² scaling of this limb; interview figures 15–18 / 18–21 J | assumed, not simulated | doc §0 |
 | masses of the bow, EA 300 kN (150–600), ζ 0.05 | as BAL-02 | assumed | BAL-01, BAL-02 |
-| design load on the bolt | 600 N (nut overload) | assumed | North Star §4 |
-| moment forces | BAL-03's force history at this nock: 298 / 400 / 524 N at the snap, 241 / 254 / 354 N over the guide | simulated, not merged, not audited | BAL-03 63c71c9 scratch run, `bolt_bal03_moment.txt` |
+| design load on the bolt | 600 N (nut overload), now a reference column only; the bolt's case is the band's largest force per mass, 713 / 766 / 819 N | assumed (600 N); simulated (band) | North Star §4; `bolt_bal03_ea_sweep.txt` |
+| string EA / ζ for the bolt forces | 300 kN (band 150–600) / 0.05 (swept 0.02, 0.05, 0.2) | assumed | BAL-02 `shot_energy.md` §1 item 4 |
+| moment forces | BAL-03's force history at this nock, m·dv/dt in contact: 298 / 400 / 524 N at the snap, 241 / 254 / 354 N over the guide at EA 300 kN, ζ 0.05; all 27 band points in the sweep file | simulated (BAL-03 merged, audited) | `bolt_bal03_moment.txt`, `bolt_bal03_ea_sweep.txt` |
 | hand formulas | Euler, tang stress with Kt 1.5–2 | assumed | handbook; numbers, not checks |
 
 ## Alternatives considered
 
 | question | options (key numbers) | pick |
 |---|---|---|
-| shaft OD (re-argued, F1, F5) | largest pitching moment, B154 / B250 / B400, the larger of the snap envelope and BAL-03's guide-phase history: 4: tang in the floor, Euler 274 N · **5: 199 / 228 / 299 N·mm** (guide phase 199 / 208 / 291) · 6: 319 / 428 / 561 · 7: 468 / 628 / 823, and 1.82 mm into the spring, −0.44 on the CAD pose | 5 |
+| shaft OD (re-argued, F1, F5, F6) | largest pitching moment, B154 / B250 / B400, the larger of the snap envelope and BAL-03's guide-phase history, EA 300 kN, ζ 0.05: 4: tang in the floor, Euler 274 N · **5: 199 / 228 / 299 N·mm** (guide phase 199 / 208 / 291) · 6: 319 / 428 / 561 · 7: 468 / 628 / 823, and 1.82 mm into the spring, −0.44 on the CAD pose. EA 150 kN: 5: 178 / 176 / 199 · 6: 207 / 281 / 374 · 7: 304 / 413 / 549. EA 600 kN: 5: 247 / 330 / 430 · 6: 465 / 620 / 806 · 7: 682 / 910 / 1183. Ø5 smallest at all 27 EA × ζ points | 5 |
+| bolt design load (F6) | (a) keep 600 N as the envelope: false for all three at the band's stiff end · (b) margins against the band's largest force per mass, 600 N as a reference column | b |
 | BoltSpring vs string (O2) | walls drawn: no window for the Ø5 tang (27.52 < string top 27.85); Ø6 or a full Ø5 section gives 0.17, Ø7 0.67 · **walls cut: 0.63 for the Ø5 tang** | walls cut (proposal via SUP; not this lane's part) |
 | tang width / end / length | unchanged from the first submission (doc §2) | 2.5, full round, 18 |
 | material per mass | unchanged (doc §3) | 7075 / Ti / steel rods |
 
 ## What I did not do or check
 
-- **No dynamic bolt model.** Pitch under the two-phase moment, whether the bolt lifts, and how fast the string climbs onto the walls are BAL-05's.
+- **No dynamic bolt model.** Pitch under the two-phase moment, whether the bolt lifts, buckling under a short impulse (B154 at 0.95 × constant-load Euler at one band corner), and how fast the string climbs onto the walls are BAL-05's.
+- **ζ 0.2 snap.** At ζ 0.2 the snap peak sits at 0.00 mm of travel: the model's viscous term c·δ̇ steps up the instant the string comes taut. Whether a real cord's damping does this (viscous) or not (hysteretic) is unknown; I reported it, did not filter it, and did not extract its duration.
+- **Walls-cut guide phase** was not swept over EA (only EA 300 kN; the snap governs there).
+- **Euler for B154 at the corner** is a hand formula on assumed E; the carbon-tube variant (Euler 993 N) was not re-checked over the band beyond 993 / 713 = 1.39 ×.
 - **The string's z** is static geometry. The cord is taken straight across the nock between its wall contacts. Its z under the spring is taken as its z at the nock. The slack phase is not modelled.
 - **Wall-top edge breaks** not in the CAD would lower the string by up to their size. The mesh is a display tessellation.
 - **`bolt_checks.py` / `bolt_checks.txt` were not rerun.** Their code and inputs are unchanged (they do not use `read_spring`). `bolt_bal03_crosscheck` was rerun on BAL-03 63c71c9 in this rework.
-- **BAL-03's guide-phase re-strike** (O5) is used as BAL-03 gives it. I did not audit BAL-03's contact model. The rigid energy balance and quasi-static figures bracket it (doc §3).
+- **BAL-03's guide-phase force** (O5) is used as BAL-03 gives it. I did not audit BAL-03's contact model. The rigid energy balance and quasi-static figures bracket it (doc §3).
 - **Hold-down lever.** It is half the bolt length, a stated convention, not a contact analysis of the bolt in the trough.
 - **The 0.77 % energies are not simulated.** They are labelled `assumed`; STR-13 / STR-03 own them.
 - **E 30 / 40, other strings, and the viewer** are not done, as before.
@@ -111,9 +132,13 @@ Reading, as advice: **B250**. Gabriel picks.
 
 - **BAL-05.**
   - The string's z at the nock per station is in `bolt.string_at_nock[*]` (stroke, axis z, z guide, band walls drawn / walls cut, binding point).
-  - The two-phase offsets and the moments are in doc §3. Snap: 298 / 400 / 524 N × 0.11–0.57, nose-up, up to 170 / 228 / 299 N·mm. Over the guide: BAL-03's re-strike, 241 / 254 / 354 N × 0.82, nose-down, **199 / 208 / 291 N·mm** at 114 / 10.5 / 11.7 mm of travel. The first rework's 107 N·mm and 1.2 N are withdrawn.
-  - Hold-down at mid-length: nose-down 2.0 / 2.1 / 3.2 N; nose-up 1.7 / 2.3 / 3.3 N; weight 0.10 / 0.16 / 0.25 N. The guide-phase peaks all fall after the nock passes the spring (7.5 mm).
-  - Per-station offsets: `docs/ballistics/bolt_string_offset_frozen_2026_11_29.csv`. Moments per OD and per mass: `bolt_bal03_moment.txt`.
+  - **Every figure depends on the assumed string EA; it is stated beside each.** The two-phase offsets and the moments are in doc §3. Ø5, B154 / B250 / B400, ζ 0.05:
+    - Snap, nose-up, × 0.11–0.57: EA 150 kN 193 / 263 / 349 N, up to 110 / 150 / 199 N·mm; **EA 300 kN 298 / 400 / 524 N, up to 170 / 228 / 299 N·mm**; EA 600 kN 434 / 580 / 754 N, up to 247 / 330 / 430 N·mm.
+    - Guide, nose-down, × up to 0.83: EA 150 kN 216 / 213 / 268 N, +178 / +176 / +192 N·mm; **EA 300 kN 241 / 254 / 354 N, +199 / +208 / +291 N·mm** at 114 / 10.5 / 11.7 mm; EA 600 kN 259 / 370 / 512 N, +214 / +303 / +420 N·mm.
+    - Hold-down at mid-length, largest of the two phases: EA 150 kN 1.8 / 1.7 / 2.2 N; **EA 300 kN 2.0 / 2.3 / 3.3 N**; EA 600 kN 2.5 / 3.3 / 4.7 N. Worst over EA 150–600 × ζ 0.02–0.2: 4.1 / 4.3 / 6.2 N. Weight 0.10 / 0.16 / 0.25 N.
+    - Bolt design force: the band's largest, 713 / 766 / 819 N, not 600 N (doc §5). Thin points at that force: B154 constant-load Euler 0.95 × (falling load 1.80 ×); B400 steel tang root 1.14 × at Kt 2.
+    - The first rework's 107 N·mm and 1.2 N are withdrawn. At EA 300 and 600 kN the guide-phase peaks fall after the nock passes the spring (7.5 mm).
+  - Per-station offsets: `docs/ballistics/bolt_string_offset_frozen_2026_11_29.csv`. Moments per OD and per mass: `bolt_bal03_moment.txt` (EA 300 kN), `bolt_bal03_ea_sweep.txt` (EA 150 / 300 / 600 kN × ζ 0.02 / 0.05 / 0.2).
   - The spring is over the bolt only for the first 7.5 mm.
   - Spring gap 0.68 at x −174.13; the string passes 0.35 under it.
   - Lateral play 1.068.
@@ -123,8 +148,13 @@ Reading, as advice: **B250**. Gabriel picks.
   - Pick B154, B250 or B400.
 - **BAL-12.** Unchanged: the nock width comes from DesignSpec.
 - **BAL-03 / draw_force.** Nock kink 0.585, slack 2.245 mm per half, unchanged.
+- **BAL-11 (string mass, limb modes).** The guide-phase force and the stiff-end snap (B400 754 to 819 N at 600 kN) are from a massless-string model; whether they survive string mass is yours.
+- **CORE-37** (in flight) registers this package's CAD inputs in `CAD_INPUTS`; BAL-08's merge waits on it (SUP 01:20).
 
 ## Tests
 
-- **Own package.** `python -m pytest -q px2_twin/sims/bolt`: 10 passed. One new test, `test_offset_csv_is_the_plugins`: the CSV behind the moment table equals the plugin's `string_at_nock` within 1e-3 mm, and the offset over the guide is above 0.8.
-- **Full suite.** `python -m pytest -q -p no:cacheprovider` on commit db6aacc (the later commit 9a6a72d changes only two sentences of bolt.md): **all passed**: dots only, no F or E, exit 0. It ran from 18:57 to 19:42 on WINDER, with other lanes sharing the CPU. Warnings only: the starlette/httpx deprecation, and scipy quad roundoff in `test_sections_ripped`. Log: `C:/PX2work/run/BAL.scratch/BAL-08/full_suite_rw2.txt`.
+- **Rework 3, run on WINDER, 2026-12-02** (per lane.md CPU rule: own package + drift + line endings, no full suite): `python -m pytest -q -p no:cacheprovider px2_twin/sims/bolt tests/test_drift.py tests/test_line_endings.py tests/test_validation.py::test_cad_inputs_cover_the_cad_files_sims_name`. Bolt package **11 passed** (one new: `test_ea_sweep_file_and_the_diameter_pick`); `test_drift.py` and `test_line_endings.py` pass after the fix below. Log `C:/PX2work/run/BAL.scratch/tests_rw3.txt`.
+- **Line endings (found here, fixed).** `test_no_cr_outside_legacy_list` failed on this branch after the merge of origin/main: `design.py`, `schema.py`, `sim.py` were committed with CRLF and `test_sim.py` was mixed. Converted to LF (byte change only; `git diff --ignore-cr-at-eol` on them is empty apart from the new test). The report was converted too. The test was not touched.
+- **`tests/test_validation.py::test_cad_inputs_cover_the_cad_files_sims_name` FAILS on this branch**: `bolt` reads CAD snapshots and exports but has no `CAD_INPUTS` entry in `px2_twin/core/validation.py` (not a BAL path). This is the known blocker SUP filed as **CORE-37** (request CORE-1796168982, from BAL); SUP's note says it strictly blocks BAL-08's merge. I did not edit the test or the core file. Once CORE-37 merges, the test passes with no change here.
+- **Full suite** not rerun (lane.md: left to `merge-audited` on MSI). Last full run: audit #3 on b8d3d63, green (before origin/main brought the CAD_INPUTS and CR tests to this branch).
+- **Reproduction.** `bolt_bal03_moment.py` rerun on merged BAL-03: byte-identical to `bolt_bal03_moment.txt`. Study rerun: identical except the relabelled BAL-03 header (`bolt_study_frozen_2026_11_29.txt`). `bolt_bal03_ea_sweep.py`: 167 s, one process.
