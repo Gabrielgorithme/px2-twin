@@ -1,6 +1,6 @@
 # STR-13 Best build on the anchors and the limb stack the CAD accepts: the map re-run inside CAD-10's envelope
 
-Branch `task/STR-13`, 19 commits on top of main, 2026-12-02, WINDER. This is the rework of audit STR-13.1. The first report is archived in `ops/reports/_archive/STR-13.audit1.md`.
+Branch `task/STR-13`, 19 commits on top of main (this one included), 2026-12-02, WINDER. This is the rework of audit STR-13.1. The first report is archived in `ops/reports/_archive/STR-13.audit1.md`.
 
 ## Result
 
