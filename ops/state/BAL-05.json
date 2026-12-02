@@ -1,7 +1,7 @@
 {
  "task": "BAL-05",
- "state": "auditing",
- "audits": 2,
+ "state": "parked",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -80,12 +80,19 @@
    "to": "auditing",
    "by": "AUD-M",
    "note": ""
+  },
+  {
+   "t": "2026-12-02T03:48:37+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-M",
+   "note": "failed audit 3 times; see ops/audits/BAL-05.*.md"
   }
  ],
  "branch": "task/BAL-05",
  "by": "AUD-M",
- "time": "2026-12-02T03:27:49+01:00",
- "note": "",
+ "time": "2026-12-02T03:48:37+01:00",
+ "note": "failed audit 3 times; see ops/audits/BAL-05.*.md",
  "commit": "4b5d4acb3a23cdc436aeeb082632b2d5d24a4d9e",
  "auditor": "AUD-M"
 }
