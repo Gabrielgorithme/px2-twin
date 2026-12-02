@@ -2405,7 +2405,7 @@
    "spec": {
     "kind": "today"
    },
-   "runtime_s": 36.461796045303345,
+   "runtime_s": 97.0295844078064,
    "valid": false,
    "reject": "brace tension low (Tp -6.9 / Ts -9.5 N at E 30)",
    "case": "today",
@@ -4787,7 +4787,7 @@
    "spec": {
     "kind": "today"
    },
-   "runtime_s": 37.34459376335144,
+   "runtime_s": 96.95809507369995,
    "valid": false,
    "reject": "brace tension low (Tp -8.4 / Ts -11.6 N at E 30)",
    "case": "today",
@@ -7165,7 +7165,7 @@
     "h_e": 17.0,
     "lead_from": -240.0
    },
-   "runtime_s": 30.335641622543335,
+   "runtime_s": 77.49443697929382,
    "valid": false,
    "reject": "brace tension low (Tp 8.3 / Ts 14.6 N at E 30)",
    "case": "A",
@@ -9545,7 +9545,7 @@
     "h_e": 17.0,
     "lead_from": -240.0
    },
-   "runtime_s": 29.576034784317017,
+   "runtime_s": 75.7449140548706,
    "valid": true,
    "reject": "",
    "case": "A",
@@ -11957,7 +11957,7 @@
     "h_e": 13.0,
     "lead_from": -240.0
    },
-   "runtime_s": 43.686030864715576,
+   "runtime_s": 122.25289106369019,
    "valid": true,
    "reject": "",
    "case": "C",
@@ -14369,7 +14369,7 @@
     "h_e": 13.0,
     "lead_from": -240.0
    },
-   "runtime_s": 44.85650277137756,
+   "runtime_s": 121.85767579078674,
    "valid": true,
    "reject": "",
    "case": "C",
@@ -16749,7 +16749,7 @@
     "h_e": 11.0,
     "lead_from": -240.0
    },
-   "runtime_s": 38.082406759262085,
+   "runtime_s": 103.77644777297974,
    "valid": true,
    "reject": "",
    "case": "D",
@@ -19129,7 +19129,7 @@
     "h_e": 11.0,
     "lead_from": -240.0
    },
-   "runtime_s": 39.03205347061157,
+   "runtime_s": 103.8014965057373,
    "valid": true,
    "reject": "",
    "case": "D",
@@ -21533,7 +21533,7 @@
     "h_e": 12.0,
     "lead_from": -240.0
    },
-   "runtime_s": 37.709545850753784,
+   "runtime_s": 101.00677394866943,
    "valid": true,
    "reject": "",
    "case": "E",
@@ -23937,7 +23937,7 @@
     "h_e": 12.0,
     "lead_from": -240.0
    },
-   "runtime_s": 38.1301851272583,
+   "runtime_s": 101.16668725013733,
    "valid": true,
    "reject": "",
    "case": "E",
@@ -26508,7 +26508,7 @@
     "h_s": 13.0,
     "h_e": 13.0
    },
-   "runtime_s": 46.956583976745605,
+   "runtime_s": 116.4288957118988,
    "valid": false,
    "reject": "brace x -31.00 is not 1.0 mm behind the catch seat -38.01 (margin -7.01 mm)",
    "case": "B_rejected",
@@ -29077,7 +29077,7 @@
     "h_s": 13.0,
     "h_e": 13.0
    },
-   "runtime_s": 47.295143127441406,
+   "runtime_s": 116.09856104850769,
    "valid": false,
    "reject": "brace x -31.00 is not 1.0 mm behind the catch seat -38.01 (margin -7.01 mm)",
    "case": "B_rejected",
@@ -31383,7 +31383,7 @@
     "h_e": 9.5,
     "lead_from": -240.0
    },
-   "runtime_s": 38.624523401260376,
+   "runtime_s": 82.17698812484741,
    "valid": true,
    "reject": "",
    "case": "family_h9.5",
@@ -33745,7 +33745,7 @@
     "h_e": 10.5,
     "lead_from": -240.0
    },
-   "runtime_s": 34.849093437194824,
+   "runtime_s": 73.57763814926147,
    "valid": true,
    "reject": "",
    "case": "family_h10.5",
@@ -36147,7 +36147,7 @@
     "h_e": 15.0,
     "lead_from": -240.0
    },
-   "runtime_s": 33.85983657836914,
+   "runtime_s": 67.092453956604,
    "valid": true,
    "reject": "",
    "case": "family_h15",
@@ -39176,6 +39176,10 @@
        "lug_neck_from_hole_mm": -1.38,
        "lug_arm_mm": 1.96,
        "lug_neck_stress_MPa": 12.3,
+       "lug_out_of_plane_arm_mm": 3.95,
+       "lug_out_of_plane_bending_MPa": 34.4,
+       "lug_combined_MPa": 46.7,
+       "lug_combined_of_yield_pct": 16.9,
        "yield_6061_T6_MPa_assumed": 276.0,
        "label": "assumed: hand formulas, not FE"
       }
@@ -39504,6 +39508,10 @@
        "lug_neck_from_hole_mm": -1.18,
        "lug_arm_mm": 1.93,
        "lug_neck_stress_MPa": 9.8,
+       "lug_out_of_plane_arm_mm": 3.95,
+       "lug_out_of_plane_bending_MPa": 29.8,
+       "lug_combined_MPa": 39.6,
+       "lug_combined_of_yield_pct": 14.3,
        "yield_6061_T6_MPa_assumed": 276.0,
        "label": "assumed: hand formulas, not FE"
       }
@@ -39832,6 +39840,10 @@
        "lug_neck_from_hole_mm": 1.7,
        "lug_arm_mm": 4.62,
        "lug_neck_stress_MPa": 17.4,
+       "lug_out_of_plane_arm_mm": 3.95,
+       "lug_out_of_plane_bending_MPa": 30.3,
+       "lug_combined_MPa": 47.7,
+       "lug_combined_of_yield_pct": 17.3,
        "yield_6061_T6_MPa_assumed": 276.0,
        "label": "assumed: hand formulas, not FE"
       }
@@ -40160,6 +40172,10 @@
        "lug_neck_from_hole_mm": 0.43,
        "lug_arm_mm": 3.39,
        "lug_neck_stress_MPa": 13.8,
+       "lug_out_of_plane_arm_mm": 3.95,
+       "lug_out_of_plane_bending_MPa": 30.3,
+       "lug_combined_MPa": 44.2,
+       "lug_combined_of_yield_pct": 16.0,
        "yield_6061_T6_MPa_assumed": 276.0,
        "label": "assumed: hand formulas, not FE"
       }

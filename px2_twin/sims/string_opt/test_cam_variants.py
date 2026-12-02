@@ -297,3 +297,92 @@ def test_post_load_hand_formula():
     assert out["boss_groove_bottom_bending_MPa"] == pytest.approx(
         round(300.0 * 1.8 * ro / (math.pi / 4 * (ro**4 - ri**4)), 1))
     assert out["boss_groove_bottom_shear_MPa"] == pytest.approx(round(600.0 / (math.pi * (ro**2 - ri**2)), 1))
+
+
+def _lobe_checks(cr, eye_r=None):
+    """D's rework-3 post (leaves R10 at -5.15 deg, tail 22.12) against the primary lobe only (free spans far off)."""
+    far_p, far_u = np.array([[-200.0, 200.0]]), np.array([[-1.0, 0.0]])
+    lay = cr._post_layout(11.0, -5.15, 22.12 + cr.PRIMARY_EYE["throat"], 0.0, eye_r)
+    return cr._post_checks(lay, far_p, far_u, far_p, far_u, [])
+
+
+LOBE_KEYS = ("eye_to_primary_lobe", "legs_to_primary_lobe", "tail_to_primary_lobe")
+
+
+def test_primary_lobe_clearances_are_the_known_values():
+    """Audit STR-14.4 F2: the lobe check measures the export mesh's primary lobe, not nothing. Known values of D's
+    rework-3 post (doc section 3: 1.68 / 1.38 / 3.46); a lobe moved out of the way (the surviving mutation of the
+    audit: one point 1000 mm off) changes them and fails this test."""
+    from px2_twin.sims.string_opt import cam_report as cr
+
+    ch = _lobe_checks(cr)
+    assert [ch[k] for k in LOBE_KEYS] == pytest.approx([1.679, 1.381, 3.455], abs=0.002)
+
+
+def test_primary_lobe_check_fails_when_the_lobe_is_reversed(monkeypatch):
+    """Audit STR-14.4 F2 (mutation test): reverse today's primary lobe (mirror y -> -y, as the other-hand cam; and
+    turned 180 deg about the axle). The same post then fails the lobe check, and primary_post's margin is negative."""
+    from px2_twin.sims.string_opt import cam_report as cr
+
+    pts, pts_no_r10 = cr._primary_lobe_points()
+    assert all(_lobe_checks(cr)[k] >= cr.POST_MINS[k] for k in LOBE_KEYS)  # the real lobe passes
+    for flip in (np.array([1.0, -1.0]), np.array([-1.0, -1.0])):
+        monkeypatch.setattr(cr, "_PRIM_SECTION", (pts * flip, pts_no_r10 * flip))
+        ch = _lobe_checks(cr)
+        assert min(ch[k] - cr.POST_MINS[k] for k in LOBE_KEYS) < -0.5, flip
+        assert cr._post_margin(ch) < 0, flip
+    # a lobe point placed on the eye's cord is caught too
+    monkeypatch.setattr(cr, "_PRIM_SECTION", (np.vstack([pts, [[13.4618 + 6.45, 10.5778]]]), pts_no_r10))
+    assert _lobe_checks(cr)["eye_to_primary_lobe"] < 0
+
+
+def test_post_band_holds_every_clearance_over_the_band():
+    """Audit STR-14.4 F1: the committed band study (docs/strings/cam_post_band.json, post_band.py). The R4.0
+    solid-core post of D and E passes every POST_MINS clearance at every grid point of the stated band, on every
+    solved state; rework 3's R6.45 post does not (the reason for the tweak)."""
+    import json
+
+    from px2_twin.sims.string_opt import cam_report as cr
+    from px2_twin.sims.string_opt import post_band as pb
+
+    res = json.loads(pb.OUT.read_text(encoding="utf-8"))
+    assert res["band"]["primary"] == list(pb.BAND["primary"]) and res["band"]["cable"] == list(pb.BAND["cable"])
+    assert pb.BAND["primary"][0] <= -2.0 and pb.BAND["primary"][1] >= 2.0 + 2.0 and pb.BAND["cable"] == (-2.0, 2.0)
+    for case in pb.CASES:
+        o = res["cases"][case]
+        assert not o["failed_or_invalid"], case
+        cells = [c for c in o["band_post_cells"] if pb.in_band(c["dp"], c["ds"])]
+        assert len(cells) == sum(pb.in_band(p, s) for p in pb.DP_GRID for s in pb.DS_GRID)
+        for c in cells:
+            for k, v in cr.POST_MINS.items():
+                assert c["checks"][k] >= v - 1e-9, (case, c["dp"], c["ds"], k)
+        assert o["band_post"]["eye"]["pitch_r"] == pb.EYE_R_BAND
+        assert o["rework3_post_R6_45"]["worst"]["smallest_margin_mm"] < 0
+
+
+def test_largest_band_and_in_band():
+    from px2_twin.sims.string_opt import post_band as pb
+
+    cells = [dict(dp=p, ds=s, smallest_margin_mm=(0.1 if abs(s) <= 1 and -1 <= p <= 2 else -0.1))
+             for p in pb.DP_GRID for s in pb.DS_GRID]
+    assert pb.largest_band(cells) == dict(primary=[-1.0, 2.0], cable=[-1.0, 1.0])
+    assert pb.in_band(6.0, -2.0) and not pb.in_band(-3.0, 0.0) and not pb.in_band(0.0, 2.5)
+
+
+def test_post_load_includes_the_out_of_plane_term():
+    """Audit STR-14.4 O1: the lug's combined figure carries the out-of-plane bending of the pull at the cord centre,
+    3.95 mm off the lug's mid-plane; on rework 3's D neck (12.78 x 4.3, 301.9 N) that is 30.3 MPa, combined ~48."""
+    from px2_twin.sims.string_opt import cam_report as cr
+
+    assert cr.LUG_OUT_OF_PLANE_ARM_MM == pytest.approx(2.1 - (-4.0 + 0.3) / 2)
+    lay = {"lug": {"lower_edge": {"p0": [11.0, 0.0], "p1": [11.0, 4.0]}, "upper_edge": {"p0": [11.0, 16.0], "p1": [-4.0, 10.0]}},
+           "post": {"centre": [13.5, 10.5]}, "tail": {"leaving_point": [10.4, -23.4], "throat": [12.5, -1.4]}}
+    out = cr.post_load(300.0, lay)
+    w, t = out["lug_neck_width_mm"], cr.CABLE_LAYER_T_MM
+    assert out["lug_out_of_plane_bending_MPa"] == pytest.approx(6 * 300.0 * 3.95 / (w * t * t), abs=0.3)
+    assert out["lug_combined_MPa"] == pytest.approx(out["lug_neck_stress_MPa"] + out["lug_out_of_plane_bending_MPa"], abs=0.11)
+    assert 6 * 301.9 * 3.95 / (12.78 * 4.3**2) == pytest.approx(30.3, abs=0.05)
+    import json
+
+    g = json.loads((cr.cv.OUT_DIR / "cam_proposal_metrics.json").read_text(encoding="utf-8"))["geometry"]["D"]
+    assert g["primary"]["end_eye_post"]["load"]["at_that_load"]["lug_combined_MPa"] == pytest.approx(47.7, abs=0.1)

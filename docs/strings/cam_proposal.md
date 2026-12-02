@@ -1,6 +1,20 @@
-# Cam redesign proposal: geometry in the twin (STR-14, rework 3)
+# Cam redesign proposal: geometry in the twin (STR-14, close-out of audit STR-14.4)
 
 2026-12-01, WINDER. **This is a proposal.** The frozen cam stays the baseline until Gabriel accepts it (North Star §3). No preset, snapshot or baseline is edited. Step 2, the CAD attempt, belongs to a later CAD task. Earlier versions: `_archive/cam_proposal_submission1_0523798.md`, `_archive/cam_proposal_rework1_2851367.md`, `_archive/cam_proposal_rework2_bc2acb5.md`. Audits STR-14.1, STR-14.2 and STR-14.3 are answered in `ops/reports/STR-14.md`.
+
+**What changed in the close-out (audit STR-14.4; Gabriel 12-02 08:30 unfroze the cam and kept 0.77 %).** Only the primary end-eye post. Every force, energy, strain and position row is unchanged. The rework-3 text is in `_archive/cam_proposal_rework3_e64241d.md`.
+- **F1. The post now holds over a stated band of string lengths** (§3, "The post over a string-length and creep band").
+  - Band (`assumed`): each half string built within ±2 mm of nominal, plus up to 4 mm of primary creep. That is primary −2…+6 mm and cable −2…+2 mm, solved independently on a 7 × 5 grid.
+  - Rework 3's post (today's R6.45 eye) holds only primary −1…0 and cable 0 mm. Its worst corner is −4.0 mm under the 1.0 mm minimum (`simulated`). No R6.45 placement holds ±2 mm: the best is 0.95 mm short.
+  - **Geometry tweak:** the eye's post shrinks from R6.45 to an **R4.0 pitch, solid core** (no Ø6.97 hole), and is placed again on the whole band. D clears every minimum at every grid point, on every solved state. Its worst margin is **0.42 mm**: eye to free primary at primary +6 / cable −2. E's worst margin is **0.50 mm** (`simulated`).
+  - Sensitivity on D, same band: an R5.0 eye fails by 0.41 mm, R4.5 passes by 0.014 mm and R4.0 passes by 0.42 mm, about 0.85 mm of margin per 0.5 mm of eye radius.
+- **F2.** Two tests close the gap the audit found:
+  - one asserts the lobe clearances against known values, so a lobe moved out of the way now fails;
+  - a mutation test reverses the primary lobe (mirrored y → −y, and turned 180°), and the lobe check fails.
+- **O1.** The lug figure now includes the out-of-plane term: the pull acts at the cord centre, 3.95 mm off the lug's mid-plane.
+  - Rework 3's post at 301.9 N: 17.4 in-plane + 30.3 out-of-plane = **47.7 MPa**, 17 % of the assumed 276 MPa. The earlier "under 7 %" was wrong.
+  - The R4.0 post at 330.5 N: **65.4 MPa** (24 %, `assumed`).
+- **O2.** The solid-core boss is in the CAD list (§3, step 3). The R4.0 post has no hole, which also removes the 1.465 mm wall.
 
 **What changed in rework 3 (audit STR-14.3, SUP 20:20):**
 - **H2 is the post of the primary string's end eye.** CAD-02's string read shows it (`strings.Load.primary.sketch.Sketch2`): the eye's 6.450 construction line ends 0.0004 mm from H2, and its two 10.119 legs are tangent to the R6.45 pitch of Cut-Revolve1. Rework 2 had called H2's purpose unknown and assumed it removed. That was wrong, and it left D and E with no primary termination.
@@ -30,6 +44,10 @@ Provenance:
 Data: `cam_proposal_metrics.json` holds every row, the widened rows, the geometry and anchor checks for A, C, D and E (with the primary post: `geometry.<case>.primary.end_eye_post`), and the catch sweep. Generator, about 4.5 min on 4 processes:
 ```
 python -m px2_twin.sims.string_opt.cam_variants report --procs 4
+```
+Close-out: `cam_post_band.json` holds the string-length band study of the primary end-eye post. It reads the metrics above, so run it second; it takes about 5 min on 10 processes:
+```
+python -m px2_twin.sims.string_opt.post_band --procs 10
 ```
 
 **Conventions of every table.**
@@ -158,6 +176,7 @@ The anchor row is `cable_anchor_on_boss` run on each row's solved leaving range.
 - Against R10.5, D keeps a thicker wall (3.5 against 3.0 mm), more wrap at brace (8.3 against 6.5 mm) and less rotation (104° against 106°), for 0.07 J less.
 - Against E, D gives +0.23 J widened, 22 N less at the nut, 3.4 N more brace Tp and 1.3 mm more catch margin. It also allows a less splayed eye (83° against 97°, §3). E has 1 mm more wall.
 - D's primary can creep **32 mm before the string goes slack** (audit O2). For today's build that figure is about 17 mm. Creep moves the brace rearward, 0.35 mm per mm of primary, so the catch margin grows.
+  - **The end-eye post sets the tighter limit (close-out):** clearances are proven up to 4 mm of primary creep on top of a ±2 mm build (§3). Re-twist the primary back to length before it has grown 4 mm.
 
 ## 2. Why the curve stacks, and what limits a fatter one
 
@@ -293,7 +312,7 @@ The minimum is 1.0 mm of cord surface clearance, the doc's existing margin. The 
 | Primary pitch length, fixed point → throat (today's eye: 19.43) | **36.93 (+17.50)**; → post centre 48.93 | 37.48 (+18.05); 49.48 |
 | Primary half, nut → throat / → post centre (30 mm row, Lp 230.554 / 227.075) | **267.48 / 279.48** | 264.55 / 276.55 |
 
-E's margins are thin (0.14 mm on its tightest clearance), which is one more reason D is the pick. Both meet every minimum.
+E's margins are thin (0.14 mm on its tightest clearance), which is one more reason D is the pick. Both meet every minimum, **at the nominal string lengths only** (audit STR-14.4 F1). For the CAD, this post is superseded by the R4.0 post in the next subsection.
 
 **Load on the post** (hand formulas, `assumed`, not FE). The tail does not move on the cam, so the pull on the post keeps one direction in the cam frame, along the tail toward R10. Its size is at most the primary tension; wrap friction on R10 is not counted.
 
@@ -302,12 +321,79 @@ E's margins are thin (0.14 mm on its tightest clearance), which is one more reas
 | Primary tension, 30 mm E 35: full draw / rear stop (`simulated`) | 179.8 / 203.3 N | 192.2 / 220.2 N |
 | Largest: widened to the hand cap, E 40, rear stop (`simulated`) | **301.9 N** | 319.0 N |
 | Boss, groove-bottom annulus R4.95 / r3.487 as a cantilever, arm 1.8 mm: bending / shear | 7.6 / 15.6 MPa | 8.0 / 16.5 MPa |
-| Lug, narrowest section between its edges (4.3 thick, clear of the hole by 1.70 / 0.43 mm): width, arm, stress | 12.78 mm, 4.62 mm, 17.4 MPa | 13.48 mm, 3.39 mm, 13.8 MPa |
-| Against 6061-T6 yield 276 MPa (`assumed`) | under 7 % | under 7 % |
+| Lug, narrowest section between its edges (4.3 thick, clear of the hole by 1.70 / 0.43 mm): width, arm, in-plane stress | 12.78 mm, 4.62 mm, 17.4 MPa | 13.48 mm, 3.39 mm, 13.8 MPa |
+| Lug, out-of-plane bending: the pull at the cord centre (z_part 2.1), 3.95 mm off the lug's mid-plane (z_part −1.85), 6·F·3.95 / (w·4.3²) | 30.3 MPa | 30.3 MPa |
+| **Lug combined** (in-plane + out-of-plane + direct, summed at one fibre) | **47.7 MPa** | 44.2 MPa |
+| Against 6061-T6 yield 276 MPa (`assumed`) | 17 % | 16 % |
 
 Today's H2 carries the same boss on today's lobe. At today's build, on the hooks at E 35 (STR-11, `simulated`), it takes a primary tension of 301.8 N at full draw and 311.9 N at the rear stop. That is about what the moved post takes at its worst (301.9 N for D).
 
-**For STR-03 (strings).** Gabriel's primary half becomes 17.50 mm longer to the eye's throat than today's tail would make it (D), because the tail is longer. The eye itself is today's. The twin's Lp, to the fixed point, is unchanged by the move.
+### The post over a string-length and creep band (close-out, audit STR-14.4 F1)
+
+**Why.** Rework 3 placed the post on one solve at the sized lengths. Gabriel's strings are hand-made Dyneema with served eyes, tuned by twisting, and they creep. Each clearance moves by about 0.4–0.9 mm per mm of string length.
+
+**Band (`assumed`).** Each half string is built within ±2 mm of nominal, and the primary may creep 4 mm more before it is re-twisted to length. That is about 1.5 % of D's primary half. So the band is primary −2…+6 mm and cable −2…+2 mm.
+
+**Method.** `px2_twin/sims/string_opt/post_band.py` writes `cam_post_band.json`; run time is about 5 min on 10 processes.
+- D and E (30 mm row) are re-solved on a grid: primary offsets −2, −1, 0, 1, 2, 4, 6 mm; cable offsets −2, −1, 0, 1, 2 mm. That is 35 solves per variant. All are valid, and the lowest brace tension is 19.8 N (D) and 15.7 N (E) at E 35.
+- The post is placed by the same search (`primary_post`) on the union of the band's free spans, with the same minimums (`POST_MINS`, unchanged).
+- The placed post is then checked at every grid point on every solved state.
+- The clearances shift because the cam turns to a different angle for the same hook position, so each free span sweeps a wider fan.
+
+**Rework 3's R6.45 post over the band** (smallest margin over the minimums, mm, `simulated`). Columns are cable offsets, rows are primary offsets:
+
+| D, primary \ cable | −2 | −1 | 0 | +1 | +2 |
+|---|---|---|---|---|---|
+| −2 | −0.62 | 0.10 | −0.38 | −0.87 | −1.35 |
+| 0 | −1.50 | −0.56 | **0.37** | −0.10 | −0.58 |
+| +2 | −2.40 | −1.44 | −0.50 | 0.38 | 0.20 |
+| +6 | −4.00 | −3.25 | −2.29 | −1.35 | −0.41 |
+
+It holds only primary −1…0 mm and cable 0 mm. That reproduces audit STR-14.4 F1. E's post holds primary 0…+4 and cable −2…0, and its worst point is −1.53.
+
+**What buys the room.** D's post sits in a channel. The free cable bounds it on the cable layer (pillar and lug), and the free primary and the primary lobe bound it on the primary layer (eye and legs). With R6.45, the best placement on the ±2 / ±2 band is about 0.95 mm short on all three sides at once (placement on every 4th state). Shrinking the post shrinks all three:
+
+| D, eye pitch radius (post and pillar) | R6.45 (today) | R5.0 | R4.5 | **R4.0** |
+|---|---|---|---|---|
+| Best smallest margin over the band, mm (`simulated`) | −0.95 (±2 / ±2 only) | −0.41 | 0.014 | **0.42** |
+
+**The R4.0 post (the proposal for the CAD).** Everything is in the cam frame (LeftCam part x-y, origin on the axle) and `simulated`; full geometry is in `cam_post_band.json`, `cases.<case>.band_post`.
+
+| | **D (R11)** | E (R12) |
+|---|---|---|
+| Post centre | **(12.5805, 8.5594)**, 15.22 from the axle | (13.4518, 11.4885), 17.69 |
+| Boss | **R4.0 outline, full-circle groove 3.0 × 1.5 (bottom R2.5), solid core (no hole)**, primary layer z_part 0.6–3.6, open on the primary face | same |
+| Pillar | solid cylinder R4.0 through the cable layer, z_part −4.0 to +0.3 | same |
+| Cord leaves R10 at | **−3.90°, at (10.4162, −23.1870)** | −5.00°, at (10.4013, −23.3784) |
+| Tail to the throat | **19.82, throat (11.7643, −3.4129)** | 23.00, throat (12.4059, −0.4659) |
+| Eye | throat 12.0 from the post centre (as today); legs 11.314, tangent to R4.0 at (16.2523, 6.9726) and (8.7273, 7.4856) | tangent at (17.0925, 9.8315), (9.5787, 10.4889) |
+| Lug lower edge (line) | (10.9843, 0.5868) → (10.8563, 2.9840), tangent to the disc at 3.06° (18.2° past the cable groove end) | (11.8894, 1.6255) → (11.3154, 5.8238), at 7.79° (18.7° past) |
+| Fillet R1.5 | centre (12.3541, 3.0640), −176.94° → −272.36° | centre (12.8016, 6.0270), −172.21° → −276.79° |
+| Pillar arc R4.0 (outer, CCW) | −92.36° → 96.84° about the post centre | −96.79° → 103.61° |
+| Lug upper edge (line) | (12.1041, 12.5309) → (−1.3102, 10.9217), meets the disc at 96.84° | (12.5104, 15.3761) → (−2.8241, 11.6630), at 103.61° |
+| **Worst over the band**, mm (min 1.0; gaps min 2.1) | | |
+| eye / legs / tail to the primary lobe | 2.22 / 1.43 / 3.22 | 4.71 / 2.91 / 3.40 |
+| eye / legs + tail to the free primary | **1.42** / 4.91 | 2.60 / 6.87 |
+| pillar / lug to the free cable | 1.46 / 1.46 | 1.67 / **1.50** |
+| lug to H1's cable eye and lead | 2.84 | 1.52 |
+| pillar / lug to the H1 boss (gap) | 12.32 / 4.44 | 11.71 / 3.02 |
+| **Smallest margin, worst grid point** | **0.42** (eye to free primary, primary +6 / cable −2) | 0.50 (lug to free cable, primary −2 / cable +2) |
+| Primary pitch, fixed point → throat (today 19.43) | **34.85 (+15.42)**; → post centre 46.85 | 37.84 (+18.41); 49.84 |
+| Primary half, nut → throat (30 mm row, Lp 230.554 / 227.075) | **265.40** | 264.91 |
+
+On the cable side, over the band the cable leaves its circle between 16.02 and 38.32 mm from the fixed point (D; nominal 18.25–37.17). That is still 4.85 mm inside the groove end, and the anchor's checks on H1 all pass on the band's states.
+
+**Load on the R4.0 post** (hand formulas, `assumed`, not FE). Primary tension is rework 3's widened worst at E 40, ×1.095 for the band's worst rear-stop tension (D: 301.9 → **330.5 N**; E: 319.0 → 348.6 N).
+
+| | D | E |
+|---|---|---|
+| Boss, solid groove-bottom Ø5.0 as a cantilever, arm 1.8 mm: bending / shear (2F/A) | 48.5 / 33.7 MPa | 51.1 / 35.5 MPa |
+| Lug neck width, arm; in-plane / out-of-plane (arm 3.95) | 9.33 mm, 2.22 mm; 20.0 / 45.4 MPa | 9.00 mm, 3.06 mm; 27.4 / 49.6 MPa |
+| **Lug combined** | **65.4 MPa** (24 % of 276) | 77.0 MPa (28 %) |
+
+The cord bends round R4.0 pitch instead of R6.45, about 2.7 cord diameters instead of 4.3. That is assumed acceptable for a served Dyneema eye at about 330 N. Gabriel makes the eye (§6).
+
+**For STR-03 (strings).** With the R4.0 post (close-out), Gabriel's primary half becomes 15.42 mm longer to the eye's throat than today's tail would make it (D; rework 3's R6.45 post: 17.50), because the tail is longer. The eye keeps today's throat distance (12.0) on a smaller pitch (R4.0, legs 11.314), so it is a new eye. Build each half within ±2 mm, and re-twist the primary before it has crept 4 mm (the band above). The twin's Lp, to the fixed point, is unchanged by the move.
 
 **What CAD-11's groove read constrains** (branch `task/CAD-11`, unaudited):
 - **Section**: 3.0 × 1.5 with a Fillet R1.49, so the pitch curve is the outline. Kept for the circle.
@@ -318,8 +404,9 @@ Today's H2 carries the same boss on today's lobe. At today's build, on the hooks
 **For the CAD attempt:**
 1. Re-cut the cable layer to the R11 disc, with the pillar and lug of the primary post (lines and arcs above). Keep the H1 boss as it is.
 2. Groove the arc from the fixed point to the groove end.
-3. Move Cut-Revolve1 (boss, groove and Ø6.97 hole) from H2 (16.351, −7.859) to (13.4618, 10.5778). Remove the old boss with the cable lobe under it.
-4. Re-draw the primary string's end in the Load sketch: leave R10 at −5.15°, tail 22.12 to the throat, today's eye.
+3. Remove Cut-Revolve1 (boss, groove and Ø6.97 hole) at H2 (16.351, −7.859) with the cable lobe under it. Cut a **new eye post at (12.5805, 8.5594)**: an R4.0 boss with a full-circle groove 3.0 × 1.5 (bottom R2.5) at z_part 0.6–3.6, on a solid R4.0 pillar through the cable layer.
+   - **Solid core, no hole** (audit STR-14.4 O2). CAD-02 shows nothing through today's Ø6.97 hole. This replaces rework 3's copy of today's R6.45 boss at (13.4618, 10.5778).
+4. Re-draw the primary string's end in the Load sketch: leave R10 at −3.90°, tail 19.82 to the throat; the eye has its throat 12.0 from the post centre, with legs tangent to R4.0.
 
 The primary track and its dead-end groove are not touched.
 
@@ -378,7 +465,8 @@ The primary track and its dead-end groove are not touched.
 - **Cam stress, beyond the boss-root hand formula above.** Not checked: the primary lobe round H1 under the new cable load, the disc's flange under the groove, and the M3 clamp screws. Cam mass and inertia were not computed.
 - **The eye itself.** A served or spliced eye with legs 83° apart at the throat is assumed possible. The bury or serving must fit in the ≥ 7.95 mm of lead (D). Gabriel makes the strings.
 - **The Preload strings** were not looked at. H1 and H2 are read from the Load strings only (CAD-02's sketch read, not the live model).
-- **The post in FE, and the eye's fit.** The post is today's boss, and only hand formulas were run on it and its lug. The lug's thickness takes the cable layer's z band (4.3 mm) from the mesh.
+- **The post in FE, and the eye's fit.** The post is an R4.0 solid boss (close-out), and only hand formulas were run on it and its lug. Whether a served Dyneema eye sits well on R4.0 pitch (2.7 cord diameters) is for Gabriel's string test. The lug's thickness takes the cable layer's z band (4.3 mm) from the mesh.
 - **The cable from the cam to the post through the draw**: its wrap on the post and its clearance to the Tensioner and riser. Only the cam's own parts are checked against the free span.
 - **The return path** for a brace 3.4–4.6 mm behind the seat (STR-03 line (b)). The stow plate was not checked against today's PlateSliderV3 in SolidWorks.
+- **String lengths between grid points, and outside the band.** The band is checked on a 7 × 5 grid. Clearances move smoothly, by 0.4–0.9 mm per mm of string, and the R4.0 post's worst points are at the band's corners. Beyond primary +6 mm, D's eye nears the free primary first.
 - **Other cases**: the −y side, the two-support limb root (STR-10), the nut kink on CAD-11's hook read, 6 mm limbs, and rising or eccentric cable laws.

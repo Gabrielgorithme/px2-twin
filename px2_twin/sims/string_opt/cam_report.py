@@ -370,6 +370,7 @@ TODAY_PRIMARY_TAIL = dict(a_deg=-19.8, tail=7.1764)  # CAD-02: leaves R10 at -19
 PRIMARY_FLANGE_Z_PART = 3.8  # primary layer section above its groove (z_part 0.6..3.6, part to 4.0): the lobe outline
 CABLE_LAYER_T_MM = 4.3  # cable layer z_part -4.0..+0.3 (mesh, audit STR-14.2): the lug's thickness
 POST_ROOT_ARM_MM = 1.8  # cord centre z_part 2.1 to the top of the cable layer +0.3
+LUG_OUT_OF_PLANE_ARM_MM = 3.95  # audit STR-14.4 O1: cord centre z_part 2.1 to the lug's mid-plane z_part -1.85
 POST_FILLET_R = 1.5  # concave corner of the lug's lower edge into the pillar (>= R1.05, Ø2 end mill)
 CAM_OUTER_R_TODAY = 33.56  # today's LeftCam overall radius from the axle (mesh)
 YIELD_6061_T6_MPA = 276.0  # CAD material of LeftCam (6061-T6 (SS), assigned in the CAD, not confirmed): assumed
@@ -420,11 +421,11 @@ def _primary_lobe_points():
     return _PRIM_SECTION
 
 
-def _post_layout(R: float, ang: float, L: float, theta_last: float) -> dict:
+def _post_layout(R: float, ang: float, L: float, theta_last: float, eye_r: float | None = None) -> dict:
     """Post centre, tail, eye legs and the cable-layer lug for a tail leaving R10 at `ang` (deg about its centre),
     the post centre L from the leaving point along the tail."""
     c10, r10 = np.array(PRIMARY_R10["c"]), PRIMARY_R10["r"]
-    rp, q = PRIMARY_EYE["r"], PRIMARY_EYE["throat"]
+    rp, q = PRIMARY_EYE["r"] if eye_r is None else eye_r, PRIMARY_EYE["throat"]
     a = math.radians(ang)
     T = c10 + r10 * np.array([math.cos(a), math.sin(a)])
     u = np.array([-math.sin(a), math.cos(a)])  # CCW on R10, away from the fixed point
@@ -472,13 +473,13 @@ def _post_layout(R: float, ang: float, L: float, theta_last: float) -> dict:
             a_p1 += 360
         lug = dict(theta_L=th_l, PL=PL, t_line=t_line, fillet_c=f, fillet_a=(a_f0, a_f1), t_pil=t_pil,
                    pillar_a=(a_p0, a_p1), QU=QU, PU=PU, theta_U=math.degrees(ph + be), s_f=s_f)
-    return dict(T=T, u=u, c=c, thr=thr, legs=legs, lug=lug, ang=ang, L=L)
+    return dict(T=T, u=u, c=c, thr=thr, legs=legs, lug=lug, ang=ang, L=L, eye_r=rp)
 
 
 def _post_checks(lay: dict, P0c, Uc, P0p, Up, h1_leg_segs) -> dict:
     """Clearances of one layout, mm (each against POST_MINS)."""
     pts, pts_no_r10 = _primary_lobe_points()
-    rp, cord = PRIMARY_EYE["r"], cv.CORD_R
+    rp, cord = lay.get("eye_r", PRIMARY_EYE["r"]), cv.CORD_R
     c, T, thr, legs, lug = lay["c"], lay["T"], lay["thr"], lay["legs"], lay["lug"]
     h1 = np.array(H1_BOSS["centre"])
     eye_c = _arc_samples(c, rp, 0, 360, 120)
@@ -523,14 +524,17 @@ def _post_margin(ch: dict) -> float:
     return min(ch[k] - v for k, v in POST_MINS.items())
 
 
-def primary_post(R: float, cable_states, primary_states, h1_leg_segs, a_end_cable: float) -> dict:
+def primary_post(R: float, cable_states, primary_states, h1_leg_segs, a_end_cable: float,
+                 eye_r: float | None = None) -> dict:
     """Place the primary's end-eye post (today's Cut-Revolve1 boss and eye, moved) for the cable circle R.
 
     The tail leaves the dead end's R10 groove (CAD-11: -90 -> 27.492 deg about (0.4394, -22.5068)) at `ang` and runs
     straight to the eye's throat; the eye is today's (throat 12.0 from the post centre, legs tangent to R6.45), so the
     post centre is on the tail line, L from the leaving point. A grid over (ang, L), refined twice, maximises the
     smallest margin over POST_MINS. The pillar under the post is a cylinder R6.45 through the cable layer, joined to
-    the disc by a lug whose lower edge is tangent to the disc past the last free-cable leaving point."""
+    the disc by a lug whose lower edge is tangent to the disc past the last free-cable leaving point.
+    `eye_r` (STR-14 close-out, audit STR-14.4 F1): the eye's pitch radius = the boss and pillar radius; default today's
+    R6.45. The states may be the union of several solves (a string-length band)."""
     P0c = np.array([p for p, _ in cable_states], float)
     Uc = np.array([v for _, v in cable_states], float)
     P0p = np.array([p for p, _ in primary_states], float)
@@ -538,7 +542,7 @@ def primary_post(R: float, cable_states, primary_states, h1_leg_segs, a_end_cabl
     theta_last = max(math.degrees(math.atan2(p[1], p[0])) for p in P0c)
 
     def score(ang, L):
-        lay = _post_layout(R, ang, L, theta_last)
+        lay = _post_layout(R, ang, L, theta_last, eye_r)
         return _post_margin(_post_checks(lay, P0c, Uc, P0p, Up, h1_leg_segs)), lay
 
     best = None
@@ -564,7 +568,7 @@ def primary_post(R: float, cable_states, primary_states, h1_leg_segs, a_end_cabl
                     checks={k: round(float(v), 3) for k, v in ch.items()})
     past_groove = lug["theta_L"] - a_end_cable
     ok = m >= -1e-9 and past_groove > 0
-    r10, rp, q = PRIMARY_R10["r"], PRIMARY_EYE["r"], PRIMARY_EYE["throat"]
+    r10, rp, q = PRIMARY_R10["r"], lay["eye_r"], PRIMARY_EYE["throat"]
     wrap = math.radians(lay["ang"] - PRIMARY_R10["a0"]) * r10
     wrap_today = math.radians(TODAY_PRIMARY_TAIL["a_deg"] - PRIMARY_R10["a0"]) * r10
     tail = lay["L"] - q
@@ -588,7 +592,7 @@ def primary_post(R: float, cable_states, primary_states, h1_leg_segs, a_end_cabl
                                  note=f"tangent to the disc at {lug['theta_L']:.2f} deg"),
                  fillet=dict(type="arc", centre=rd(lug["fillet_c"]), r=POST_FILLET_R,
                              a0_deg=round(lug["fillet_a"][0], 2), a1_deg=round(lug["fillet_a"][1], 2)),
-                 pillar_arc=dict(type="arc", centre=rd(lay["c"]), r=rp, a0_deg=round(lug["pillar_a"][0], 2),
+                 pillar_arc=dict(type="arc", centre=rd(lay["c"]), r=round(rp, 4), a0_deg=round(lug["pillar_a"][0], 2),
                                  a1_deg=round(lug["pillar_a"][1], 2), direction="CCW"),
                  upper_edge=dict(type="line", p0=rd(lug["QU"]), p1=rd(lug["PU"]),
                                  note=f"common tangent of pillar and disc, meets the disc at {lug['theta_U']:.2f} deg"),
@@ -606,12 +610,16 @@ def primary_post(R: float, cable_states, primary_states, h1_leg_segs, a_end_cabl
     )
 
 
-def post_load(F: float, post: dict) -> dict:
+def post_load(F: float, post: dict, groove_bottom_r: float | None = None, hole_r: float | None = None) -> dict:
     """Hand formulas (assumed, not an FE run) for the moved post at the largest primary tension F (N).
     Boss: the groove-bottom annulus R4.95 / r3.487 as a cantilever from the top of the cable layer, arm 1.8 mm.
     Lug: in-plane bending of its narrowest section between the two edges, thickness 4.3, F along the tail through
-    the post centre (the section is checked clear of the Ø6.97 hole)."""
-    ro, ri = H2_BOSS["groove_bottom_r"], H2_BOSS["hole_r"]
+    the post centre (the section is checked clear of the Ø6.97 hole). Audit STR-14.4 O1: the pull acts at the cord
+    centre, 3.95 mm out of the lug's mid-plane, so the neck also bends out of plane (6 F e / (w t^2)); the combined
+    figure is in-plane + out-of-plane + direct, at the same edge fibre (conservative sum of the two bending peaks).
+    groove_bottom_r / hole_r: another boss (STR-14 close-out: the R4.0 solid-core post, hole_r 0); default H2's."""
+    ro = H2_BOSS["groove_bottom_r"] if groove_bottom_r is None else groove_bottom_r
+    ri = H2_BOSS["hole_r"] if hole_r is None else hole_r
     A = math.pi * (ro**2 - ri**2)
     In = math.pi / 4 * (ro**4 - ri**4)
     sb = F * POST_ROOT_ARM_MM * ro / In
@@ -630,9 +638,14 @@ def post_load(F: float, post: dict) -> dict:
     hole_clear = float(_segs_pts_dist(lo[i], up[j], c[None])[0] - ri)
     t = CABLE_LAYER_T_MM
     s_lug = 6 * F * arm / (t * w * w) + F / (t * w)
+    s_oop = 6 * F * LUG_OUT_OF_PLANE_ARM_MM / (w * t * t)
     return dict(F_N=round(F, 1), boss_groove_bottom_bending_MPa=round(sb, 1), boss_groove_bottom_shear_MPa=round(tau, 1),
                 lug_neck_width_mm=round(w, 2), lug_neck_from_hole_mm=round(hole_clear, 2), lug_arm_mm=round(arm, 2),
-                lug_neck_stress_MPa=round(s_lug, 1), yield_6061_T6_MPa_assumed=YIELD_6061_T6_MPA,
+                lug_neck_stress_MPa=round(s_lug, 1),
+                lug_out_of_plane_arm_mm=LUG_OUT_OF_PLANE_ARM_MM, lug_out_of_plane_bending_MPa=round(s_oop, 1),
+                lug_combined_MPa=round(s_lug + s_oop, 1),
+                lug_combined_of_yield_pct=round(100.0 * (s_lug + s_oop) / YIELD_6061_T6_MPA, 1),
+                yield_6061_T6_MPa_assumed=YIELD_6061_T6_MPA,
                 label="assumed: hand formulas, not FE")
 
 
