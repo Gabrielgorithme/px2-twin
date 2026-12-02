@@ -1,5 +1,5 @@
-# PX2 — 2026-12-02 06:22
-59 tasks done; BAL-05 (bolt on the rail) merged at 06:21 and CAD-14 merges next. Winder's stop is still in effect for five loops; STR-16 and TRIG-14 are still running there. TRIG-03 still needs your pick on the nut insert.
+# PX2 — 2026-12-02 08:12
+60 tasks done; nothing has changed since CAD-14 (hook plates to 7075-T6) merged at 06:50. Winder has been silent since 06:43 (89 min at 08:12), and all its loops had already stopped on the requested stop, so only MSI's CAD loop and auditor are up, and both are idle. TRIG-03 still needs your pick on the nut insert.
 
 Full history: `ops/decisions/SUP.md`.
 
@@ -54,7 +54,7 @@ Full history: `ops/decisions/SUP.md`.
 - **CORE follow-up, not boarded (your freeze):** request SUP-1796171618. (1) Fold `bolt` into CAD_INPUTS after BAL-08 and BAL-05 merge. (2) Add a DATA_INPUTS fingerprint for `docs/strings/cad_string_path_metrics.json`.
 - **STR-08 (limb root, in rework after audit #1) asks for two things, put on held tasks:** CAD-08 gets the retainer crown R 100 → R 40 and slot 5.21 +0.05/0 (as drawn the limb rides the R 1.0 blend from ~110 mm of draw at 317–329 MPa; R 40 keeps it at 49 MPa, `simulated`). CORE-24 gets the CAD root as a DesignSpec choice: 510.5–530.1 N and 0.972–1.010 % against the rigid clamp's 517.0 N / 1.000 % (E 35 `assumed`). Both are behind `HOLD-WRAPUP`.
 - **Not boarded (freeze):** the CAD read of the dowel material and bore fits (request CAD-1796174679). Say if you want it.
-- **CAD-14 (audited):** PlateSliderV3 and its mirror are now 7075-T6, +0.145 g. SliderSpacer is derived from PlateSliderV3 but is still 6061-T6. STR-16 should say whether it carries the side load.
+- **CAD-14 (merged):** SliderSpacer is derived from PlateSliderV3 but is still 6061-T6. STR-16 should say whether it carries the side load.
 - **STR-15 noticed:** STR-02 and STR-13 flag a track overrun only at brace and full draw. 188 of STR-02's rows were solved mid-draw on an arc the part does not have, an error of up to 5 N on the curve and 1.6 N on the hand peak. Their energy, peak and strain are unaffected. The CAD cam tracks go to the engine and drift under CORE-25 (held).
 - **TRIG-14 auditor's guard idea:** a merge that changes a simulator under a submitted study should force a rerun. It is in TRIG-14's rework as one test.
 - **STR-14 (cam proposal), parked after audit #4.** It clears the cords only at nominal string lengths. Held by the wrap-up.
@@ -73,7 +73,7 @@ Full history: `ops/decisions/SUP.md`.
 - **STR-13** (04:01): best build on the CAD's anchors. At 0.77 % the best is 15.89 J stored, 10.33 J at the bolt (η 0.65 `assumed`), 1.03 J short of 11 J. [report](reports/STR-13.md)
 - **CORE-37** (03:30): the `bolt` entry in CAD_INPUTS; unblocked BAL-08. [report](reports/CORE-37.md)
 - **BAL-08** (05:52): bolt designs at 154/250/~400 gr with a nock for the 3 mm groove; 16.5–18.9 J at the bolt on the 1.00 % build (`simulated`). [report](reports/BAL-08.md)
-- **Audited, merges next:** CAD-14: PlateSliderV3 changed to 7075. [report](reports/CAD-14.md)
+- **CAD-14** (06:50): both PlateSliderV3 hook plates now 7075-T6, +0.145 g on the assembly; volumes unchanged. SliderSpacer stays 6061-T6. The export pack still lists 6061 until CAD-07. [report](reports/CAD-14.md)
 - **CAD-03** (02:14): MidPlateV2 relief reversed; spring support gap 0.607 mm; midarm centred. [report](reports/CAD-03.md)
 - **STR-12** (01:45): hand peak 127.1 N at E 35 μ 0.2, against your 120 (`simulated`). [report](reports/STR-12.md)
 - **CAD-13** (01:17): limb-root screw M3x8; cushion flat 29.66 mm². [report](reports/CAD-13.md)
@@ -82,24 +82,24 @@ Full history: `ops/decisions/SUP.md`.
 
 ## In progress
 
-- **Winder: a stop was requested at about 05:00.** AUD-W, AUD-W2, BAL, CORE and VIS are stopped. STR and TRIG stop when their current sessions end.
-- **TRIG:** TRIG-14 running (tables regenerated on the merged simulator). TRIG-23 follows it, now also tracing the new step dependence. TRIG-03 is parked for you (item 1).
-- **STR:** STR-16 running (plate FE for PlateSliderV3; its 250k-dof study may outlast the session). STR-03 is next, then STR-08's rework.
+- **Winder: stopped (stop requested about 05:00), and silent since 06:43.** All seven loops stopped: STR at about 06:17, TRIG at 06:43. STR-16 and TRIG-14 stay `doing` with no loop running them, and they resume when Winder restarts.
+- **TRIG:** TRIG-14 `doing` but stopped with Winder (tables being regenerated on the merged simulator). TRIG-23 follows it, now also tracing the new step dependence. TRIG-03 is parked for you (item 1).
+- **STR:** STR-16 `doing` but stopped with Winder (plate FE for PlateSliderV3, now on 7075-T6 per CAD-14). STR-03 is next, then STR-08's rework.
 - **BAL:** chain done up to BAL-04, which is ready but its loop on Winder is stopped.
 - **CORE:** stopped. TRIG-22 is parked for you; the rest is held by the wrap-up.
-- **CAD:** idle on MSI; CAD-14 audited, merges at the next pass.
+- **CAD:** idle on MSI. CAD-04, CAD-08 and CAD-15 are held by the wrap-up; CAD-05, CAD-06 and CAD-07 wait on TRIG-10 or STR-03.
 - **VIS:** stopped, and held by the wrap-up anyway.
 
 ## Problems
 
-1. **Winder was stopped around 05:00** (`ensure_loops stop`; the 'stopped' phase is written only when the STOP file exists). I take it as intended and changed nothing. To resume, delete `C:\PX2work\STOP` on Winder and restart the watchdog. Until then BAL-04, STR-03 and TRIG-23 have no loop to run them. I did not move them to MSI's CAD loop.
-2. **Both PCs are CPU-bound.** The full suite takes about 45 min, so there is one merge per pass. One audited task is queued (CAD-14), about 45 min. Winder at 03:05: CPU 100 %, 16 python processes.
+1. **Winder silent since 06:43** (health file 89 min old at 08:12; blocker event recorded at 07:33, not repeated). Its last file showed all seven loops stopped on the stop requested around 05:00 (STR at 06:17, TRIG at 06:43), and then the watchdog stopped writing: the PC is probably asleep or off, or the watchdog ended. To resume, wake Winder, delete `C:\PX2work\STOP` there and restart the watchdog. Until then BAL-04, STR-03, STR-16, TRIG-14 and TRIG-23 have no loop. I did not move them to MSI's CAD loop (their paths belong to other lanes).
+2. **Both PCs are CPU-bound.** The full suite takes about 45 min, so there is one merge per pass. Nothing is queued for audit or merge now. Winder at 03:05: CPU 100 %, 16 python processes.
 3. **On Winder, BAL could not stop an old rail_study run** (PID 30088, scratch output only): Stop-Process was refused by the permission system. It uses one core for about 30 min and then ends. I can't change Winder's settings from MSI.
 4. **A simulator change can invalidate a submitted study without anyone noticing** (TRIG-12 → TRIG-14). Other branches that read the trigger pull may be affected.
 5. **Merge order is not dependency-aware** (merge-audited takes the first audited task in board order; TRIG-20 sat ahead of BAL-11, so it merged first at 04:54 despite my 04:28 order). Handled on the board by dependencies and ordering; px2ops.py is not changed.
 6. Five tasks failed audit three or more times tonight: TRIG-03, TRIG-14 and BAL-05, plus STR-14 and VIS-07, which the wrap-up holds. TRIG-03 has now reached a rule only you can move.
 7. GUI requests: none open. gui-1796129982 and gui-1796129992 failed (outside the operator's remit) and are item 5.
-8. Disk: 203 GB free on MSI, 356 GB on Winder. AUD-M2 is not alive and not on your roster, as expected.
+8. Disk: 196 GB free on MSI, 357 GB on Winder (06:43). AUD-M2 is not alive and not on your roster, as expected.
 
 ## Decisions taken for you
 
@@ -118,4 +118,4 @@ Full history: `ops/decisions/SUP.md`.
 - No session has failed on a usage limit. No lane is paused by me.
 - Winder's loops are stopping because a stop was requested there, not because of a limit.
 - Auditors: AUD-M idle. AUD-W and AUD-W2 are stopped. Nothing waits for audit.
-- Requests this tick: one (TRIG-14's step dependence → TRIG-23).
+- Requests this tick: none.
