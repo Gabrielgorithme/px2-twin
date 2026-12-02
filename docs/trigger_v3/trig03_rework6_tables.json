@@ -1,0 +1,479 @@
+{
+ "provenance": "drag = 0.30 x N_ns simulated (TRIG-12 run max 983.8 / 847.7, envelope 985.3, legacy 956.0); bands: rebate by micrometer, b D12, e as ground, r gauge band, filed +-0.05 brief Gate 3, milled +-0.02 D12; stresses assumed; nothing validated",
+ "flat_options": {
+  "a_filed_chamfer_0.12_pm0.05": {
+   "n_cases": 486,
+   "n_foul": 72,
+   "worst": {
+    "rebate": 0.44,
+    "b": 0.08,
+    "c_plus_d": 0.19,
+    "e": 0.02,
+    "r": 0.12,
+    "case": "c 0.17 d 0.02",
+    "fouls": false,
+    "flat": 0.15,
+    "MPa_286.8": 298.8,
+    "MPa_295.1": 307.4,
+    "MPa_295.6": 307.9,
+    "MPa_517_254.3": 264.9
+   },
+   "fouls_possible": true,
+   "pass_295.6": false
+  },
+  "a1_filed_to_dry_fit": {
+   "n_cases": 162,
+   "n_foul": 0,
+   "worst": {
+    "rebate": 0.44,
+    "b": 0.08,
+    "c_plus_d": 0.1735,
+    "e": 0.02,
+    "r": 0.13,
+    "case": "dry-fit stop",
+    "fouls": false,
+    "flat": 0.1665,
+    "MPa_286.8": 269.1,
+    "MPa_295.1": 277.0,
+    "MPa_295.6": 277.4,
+    "MPa_517_254.3": 238.7
+   },
+   "fouls_possible": false,
+   "pass_295.6": false
+  },
+  "b_milled_chamfer_on_filed_face": {
+   "n_cases": 486,
+   "n_foul": 99,
+   "worst": {
+    "rebate": 0.44,
+    "b": 0.08,
+    "c_plus_d": 0.2283,
+    "e": 0.02,
+    "r": 0.12,
+    "case": "c 0.208 d 0.02",
+    "fouls": false,
+    "flat": 0.1117,
+    "MPa_286.8": 401.1,
+    "MPa_295.1": 412.8,
+    "MPa_295.6": 413.4,
+    "MPa_517_254.3": 355.7
+   },
+   "fouls_possible": true,
+   "pass_295.6": false
+  },
+  "c_d_milled_land_DTI": {
+   "n_cases": 243,
+   "n_foul": 0,
+   "worst": {
+    "rebate": 0.44,
+    "b": 0.08,
+    "c_plus_d": 0.13,
+    "e": 0.02,
+    "r": 0.12,
+    "case": "land",
+    "fouls": false,
+    "flat": 0.21,
+    "MPa_286.8": 213.4,
+    "MPa_295.1": 219.6,
+    "MPa_295.6": 219.9,
+    "MPa_517_254.3": 189.2
+   },
+   "fouls_possible": false,
+   "pass_295.6": true
+  }
+ },
+ "r9c_station": {
+  "drawn_chamfer": {
+   "bonded_len_mm": 4.666,
+   "R9c_station_MPa_w6.4": {
+    "983.8": 9.88,
+    "985.3": 9.9,
+    "847.7": 8.52
+   }
+  },
+  "d_L0.14": {
+   "bonded_len_mm": 4.523,
+   "R9c_station_MPa_w6.4": {
+    "983.8": 10.19,
+    "985.3": 10.21,
+    "847.7": 8.78
+   }
+  },
+  "d_L0.06": {
+   "bonded_len_mm": 4.606,
+   "R9c_station_MPa_w6.4": {
+    "983.8": 10.01,
+    "985.3": 10.03,
+    "847.7": 8.63
+   }
+  },
+  "c_L0.12": {
+   "bonded_len_mm": 4.152,
+   "R9c_station_MPa_w6.4": {
+    "983.8": 11.11,
+    "985.3": 11.12,
+    "847.7": 9.57
+   }
+  }
+ },
+ "fe": {
+  "d_L0.14": {
+   "nodes": 8904,
+   "h_root": 0.001,
+   "root_lost_per_kN": 817.19,
+   "root_lost_worst_combo": {
+    "case": "drawn",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.1,
+    "k_sh": 60000.0,
+    "c": 0.13,
+    "e": 0.0,
+    "band": [
+     0.97,
+     1.2
+    ],
+    "where_root": {
+     "s": -0.8717,
+     "z": 0.7459,
+     "on_root_radius": true,
+     "s_c": -0.015
+    },
+    "shoulder_N_per_kN": 300.0
+   },
+   "tip_away_lost_per_kN": 535.81,
+   "tip_away_lost_worst_combo": {
+    "case": "no_wedge",
+    "E_a": 3.0,
+    "line": 0.02,
+    "g_tip": 0.1,
+    "c": 0.13,
+    "e": 0.0
+   },
+   "elsewhere_lost_per_kN": 535.81,
+   "root_lost_by_deep_line": {
+    "0.02": 810.66,
+    "0.08": 817.19
+   },
+   "root_lost_by_g_tip": {
+    "0.02": 775.17,
+    "0.1": 817.19
+   },
+   "root_lost_by_c": {
+    "0.08": 790.69,
+    "0.13": 817.19
+   },
+   "root_intact_per_kN": 318.0,
+   "root_intact_worst_combo": {
+    "case": "no_wedge",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.02,
+    "k_sh": 10000000.0,
+    "c": 0.13,
+    "e": 0.0,
+    "band": [
+     0.89,
+     1.2
+    ],
+    "where_root": {
+     "s": -0.9378,
+     "z": 0.7986,
+     "on_root_radius": true,
+     "s_c": 1.345
+    },
+    "shoulder_N_per_kN": 366.4
+   },
+   "tip_away_intact_per_kN": 889.68,
+   "tip_away_intact_worst_combo": {
+    "case": "no_wedge",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.1,
+    "c": 0.13,
+    "e": 0.02
+   },
+   "elsewhere_intact_per_kN": 889.68,
+   "root_intact_by_deep_line": {
+    "0.02": 253.63,
+    "0.08": 318.0
+   },
+   "root_intact_by_g_tip": {
+    "0.02": 318.0,
+    "0.1": 310.34
+   },
+   "root_intact_by_c": {
+    "0.08": 310.34,
+    "0.13": 318.0
+   },
+   "MPa": {
+    "517": {
+     "root_lost": 673.2,
+     "root_intact": 262.0,
+     "tip_away_lost": 441.4,
+     "tip_away_intact": 732.9,
+     "elsewhere_lost": 441.4,
+     "elsewhere_intact": 732.9
+    },
+    "517_runmax": {
+     "root_lost": 692.7,
+     "root_intact": 269.6,
+     "tip_away_lost": 454.2,
+     "tip_away_intact": 754.2,
+     "elsewhere_lost": 454.2,
+     "elsewhere_intact": 754.2
+    },
+    "600": {
+     "root_lost": 781.2,
+     "root_intact": 304.0,
+     "tip_away_lost": 512.2,
+     "tip_away_intact": 850.5,
+     "elsewhere_lost": 512.2,
+     "elsewhere_intact": 850.5
+    },
+    "600_runmax": {
+     "root_lost": 804.0,
+     "root_intact": 312.8,
+     "tip_away_lost": 527.1,
+     "tip_away_intact": 875.3,
+     "elsewhere_lost": 527.1,
+     "elsewhere_intact": 875.3
+    },
+    "600_T12": {
+     "root_lost": 805.2,
+     "root_intact": 313.3,
+     "tip_away_lost": 527.9,
+     "tip_away_intact": 876.6,
+     "elsewhere_lost": 527.9,
+     "elsewhere_intact": 876.6
+    }
+   },
+   "verdict": {
+    "worst_517_runmax": 754.2,
+    "limit_517": 763.5,
+    "margin_517_pct": 1.2,
+    "worst_600_runmax": 875.3,
+    "limit_600": 1000.0,
+    "margin_600_pct": 12.5,
+    "pass": true
+   },
+   "tipping_no_bond": [
+    [
+     "lost",
+     "drawn",
+     0.94,
+     "runaway"
+    ],
+    [
+     "lost",
+     "drawn",
+     1.2,
+     "runaway"
+    ],
+    [
+     "lost",
+     "drawn",
+     1.345,
+     "runaway"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     0.94,
+     "runaway"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.2,
+     "runaway"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.345,
+     "runaway"
+    ]
+   ]
+  },
+  "c_L0.12": {
+   "nodes": 8904,
+   "h_root": 0.001,
+   "root_lost_per_kN": 816.53,
+   "root_lost_worst_combo": {
+    "case": "drawn",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.1,
+    "k_sh": 60000.0,
+    "c": 0.13,
+    "e": 0.0,
+    "band": [
+     0.97,
+     1.2
+    ],
+    "where_root": {
+     "s": -0.8717,
+     "z": 0.7459,
+     "on_root_radius": true,
+     "s_c": -0.015
+    },
+    "shoulder_N_per_kN": 300.0
+   },
+   "tip_away_lost_per_kN": 535.81,
+   "tip_away_lost_worst_combo": {
+    "case": "no_wedge",
+    "E_a": 3.0,
+    "line": 0.02,
+    "g_tip": 0.1,
+    "c": 0.13,
+    "e": 0.0
+   },
+   "elsewhere_lost_per_kN": 535.81,
+   "root_lost_by_deep_line": {
+    "0.02": 810.66,
+    "0.08": 816.53
+   },
+   "root_lost_by_g_tip": {
+    "0.02": 774.98,
+    "0.1": 816.53
+   },
+   "root_lost_by_c": {
+    "0.08": 790.26,
+    "0.13": 816.53
+   },
+   "root_intact_per_kN": 330.79,
+   "root_intact_worst_combo": {
+    "case": "no_wedge",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.02,
+    "k_sh": 10000000.0,
+    "c": 0.13,
+    "e": 0.0,
+    "band": [
+     0.89,
+     1.2
+    ],
+    "where_root": {
+     "s": -0.9378,
+     "z": 0.7986,
+     "on_root_radius": true,
+     "s_c": 1.345
+    },
+    "shoulder_N_per_kN": 373.0
+   },
+   "tip_away_intact_per_kN": 889.49,
+   "tip_away_intact_worst_combo": {
+    "case": "no_wedge",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.1,
+    "c": 0.13,
+    "e": 0.02
+   },
+   "elsewhere_intact_per_kN": 889.49,
+   "root_intact_by_deep_line": {
+    "0.02": 305.79,
+    "0.08": 330.79
+   },
+   "root_intact_by_g_tip": {
+    "0.02": 330.79,
+    "0.1": 323.55
+   },
+   "root_intact_by_c": {
+    "0.08": 323.55,
+    "0.13": 330.79
+   },
+   "MPa": {
+    "517": {
+     "root_lost": 672.7,
+     "root_intact": 272.5,
+     "tip_away_lost": 441.4,
+     "tip_away_intact": 732.8,
+     "elsewhere_lost": 441.4,
+     "elsewhere_intact": 732.8
+    },
+    "517_runmax": {
+     "root_lost": 692.2,
+     "root_intact": 280.4,
+     "tip_away_lost": 454.2,
+     "tip_away_intact": 754.0,
+     "elsewhere_lost": 454.2,
+     "elsewhere_intact": 754.0
+    },
+    "600": {
+     "root_lost": 780.6,
+     "root_intact": 316.2,
+     "tip_away_lost": 512.2,
+     "tip_away_intact": 850.4,
+     "elsewhere_lost": 512.2,
+     "elsewhere_intact": 850.4
+    },
+    "600_runmax": {
+     "root_lost": 803.3,
+     "root_intact": 325.4,
+     "tip_away_lost": 527.1,
+     "tip_away_intact": 875.1,
+     "elsewhere_lost": 527.1,
+     "elsewhere_intact": 875.1
+    },
+    "600_T12": {
+     "root_lost": 804.5,
+     "root_intact": 325.9,
+     "tip_away_lost": 527.9,
+     "tip_away_intact": 876.4,
+     "elsewhere_lost": 527.9,
+     "elsewhere_intact": 876.4
+    }
+   },
+   "verdict": {
+    "worst_517_runmax": 754.0,
+    "limit_517": 763.5,
+    "margin_517_pct": 1.2,
+    "worst_600_runmax": 875.1,
+    "limit_600": 1000.0,
+    "margin_600_pct": 12.5,
+    "pass": true
+   },
+   "tipping_no_bond": [
+    [
+     "lost",
+     "drawn",
+     0.94,
+     "runaway"
+    ],
+    [
+     "lost",
+     "drawn",
+     1.2,
+     "runaway"
+    ],
+    [
+     "lost",
+     "drawn",
+     1.345,
+     "runaway"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     0.94,
+     "runaway"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.2,
+     "runaway"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.345,
+     "runaway"
+    ]
+   ]
+  }
+ }
+}

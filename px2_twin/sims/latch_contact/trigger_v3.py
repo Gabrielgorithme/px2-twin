@@ -67,6 +67,26 @@ DEFAULTS: dict[str, Any] = {
     "ns_recess_span_deg": 45.0,     # notch angular width CW of the catch face
     "ns_recess_floor_r_mm": 3.3,
     "ns_blade_len_in_mm": 1.6,      # blade length from the contact toward the nut pivot
+    # Outboard retention of the nut catch blade (TRIG-03, review B3). At release the nose dowel slides outward over
+    # the catch edge and friction drags the blade outward; the pocket is open at that end (the dowel must roll round
+    # the blade's outboard corner onto the periphery, so no 7075 may stand beyond it). With this set, the pocket
+    # floor steps up by h_mm over the last len_mm of the blade and the blade has the matching rebate on its back:
+    # the 7075 step lies entirely under the blade tip (never in the dowel's path) and backs the blade's rebate
+    # shoulder in the outboard direction. None = open outboard end (geometry up to TRIG-03).
+    "ns_blade_end_step": None,      # {"len_mm": L, "h_mm": h}
+    # Thickness of the nut catch insert alone (TRIG-03 option A, Gabriel 2026-12-01: hardened ground insert >= 1.0
+    # thick, tip step 0.35 so the tip stays 0.65). The face position, the 0.15 proud land and the recess stay as set
+    # by blade_t_mm / blade_pocket_depth_mm; only the pocket floor goes deeper. None = blade_t_mm (shared with the
+    # trigger insert, geometry up to TRIG-03).
+    "ns_blade_t_mm": None,
+    # Land relief over the inboard end of a long nut blade (TRIG-03 option A). When the blade runs inboard past the
+    # old land, its proud part would be buried under the notch fillet: a closed slot nothing can cut, or a 7075 lip
+    # over the blade face. True = the land (blade_t - pocket depth below the face) is FILED flat inboard to
+    # ns_land_relief_clear_mm past the blade end, ending in a square shoulder up to the notch fillet (ENGRAVE + FILE).
+    # Not a Ø2 pass: a cutter whose arc clears the blade face up to s_in 2.88 leaves the pivot bore wall at
+    # 1.38-1.43 (< R11 1.5), docs/trigger_v3/trig03_optA.py.
+    "ns_land_relief": False,
+    "ns_land_relief_clear_mm": 0.05,
     # sear-trigger
     "st_r_trig_mm": 16.0,
     "st_hold_deg": -3.5,
@@ -282,6 +302,18 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
             body = body.difference(mask.difference(shifted))
         feats.append({"feature": "closer_face_setback", "mm": p["ns_closer_face_trim_mm"], "at_rel_pivot": p["ns_closer_face_pt_rel"]})
     body = _largest(_break(_close(body, p["tool_r_mm"]), p["edge_break_mm"]))
+    if p.get("ns_land_relief"):
+        # filed after milling, so the tool-radius fill above must not round its square shoulder
+        tin = -t_face
+        proud = p["blade_t_mm"] - p["blade_pocket_depth_mm"]
+        s_end = p["ns_blade_len_in_mm"] + p["ns_land_relief_clear_mm"]
+        q0, q1 = C - d * proud - tin * 0.2, C - d * proud + tin * s_end
+        relief = Polygon([q0, q1, q1 + d * (proud + 0.6), q0 + d * (proud + 0.6)])   # up into the notch fillet only
+        body = _largest(_break(body.difference(relief), p["edge_break_mm"]))
+        L["_nut_land_relief"] = {"land_end": q1, "s_end": s_end, "land_below_face_mm": proud}
+        feats.append({"feature": "catch_land_relief", "method": "ENGRAVE + FILE: land filed flat, square shoulder",
+                      "land_below_face_mm": proud, "land_to_s_mm": round(s_end, 3),
+                      "why": "opens the proud inboard end of the long catch blade (no closed slot, no 7075 lip)"})
     # blade: from the contact inward (toward the pivot) by blade_len_in, outward to the periphery edge
     r_c = float(np.linalg.norm(C - N))
     out_len = p["ns_R_periphery_mm"] - r_c - 0.05
@@ -289,17 +321,245 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
     t_in = -t_face
     a = C + t_in * p["ns_blade_len_in_mm"]
     b = C - t_in * out_len
-    blade = Polygon([a, b, b - d * p["blade_t_mm"], a - d * p["blade_t_mm"]])
-    blade = _break(blade, p["edge_break_mm"])
-    blade = affinity.translate(blade, *(d * p["tol_ns_face_mm"]))      # as-built: + = face proud (toward the dowel)
+    tb = float(p.get("ns_blade_t_mm") or p["blade_t_mm"])             # nut insert thickness (face at C, back at C - d tb)
+    blade = Polygon([a, b, b - d * tb, a - d * tb])
+    step = p.get("ns_blade_end_step")
+    shift = d * p["tol_ns_face_mm"]                                     # as-built: + = face proud (toward the dowel)
+    full = affinity.translate(_break(blade, p["edge_break_mm"]), *shift)   # blade footprint = pocket
+    step_body = None
+    if step:
+        # rebate on the blade's back at its outboard end; the 7075 left in the pocket footprint there is the step
+        # wall. It is clipped to the R_p periphery sector (audit TRIG-03.2 F1), so the nut's outline outside the
+        # pocket does not grow.
+        # Optional (both default 0 = geometry of audit TRIG-03.2): root_r_mm = radius of the rebate's inside corner on
+        # the insert (bending root of the tip); top_break_mm = round on the step's top inboard edge, >= root_r_mm so
+        # the two clear. Drawn seated: rebate depth = step height = h_mm (the fit band is in the feature text).
+        Ls, hs = float(step["len_mm"]), float(step["h_mm"])
+        r_i, c_top = float(step.get("root_r_mm", 0.0)), float(step.get("top_break_mm", 0.0))
+        s0 = b + t_in * Ls                                              # shoulder line on the face, Ls inboard of b
+        m = 0.2                                                         # overshoot so the cut leaves no sliver
+        rebate = Polygon([s0 - d * (tb - hs), b - t_in * m - d * (tb - hs),
+                          b - t_in * m - d * (tb + m), s0 - d * (tb + m)])
+        rebate = affinity.translate(rebate, *shift)
+        cut = blade.difference(affinity.translate(rebate, *(-shift)))
+        if r_i > 0:
+            cut = _close(cut, r_i)                                      # fillet in the rebate's inside corner only
+        broken = _break(cut, p["edge_break_mm"])
+        sb = step.get("shoulder_break_mm")                              # insert's shoulder-bottom edge, if specified
+        if sb is not None:
+            Q = s0 - d * tb                                             # shoulder-bottom corner of the insert
+            zone = _circle(Q, 0.15)
+            broken = _largest(unary_union([broken.difference(zone), _break(cut, float(sb)).intersection(zone)])
+                              .buffer(1e-7).buffer(-1e-7))
+        k_e = float(step.get("end_back_chamfer_mm", 0.0))
+        if k_e > 0:
+            # TRIG-03 rework 5 (A7): 45 deg ground chamfer on the insert's outboard end, back corner. A tip thicker
+            # than the released 0.65 would put that corner outside the released outline (R from the nut pivot 8.088
+            # vs 8.055 at tip 0.75); a leg >= tip - 0.65 brings it back inside. Beyond the contact path, on the back.
+            E = b - d * (tb - hs)
+            t_out = -t_in
+            broken = _largest(broken.difference(Polygon([E + (t_out - d) * 0.01, E + d * k_e, E - t_out * k_e]))
+                              .buffer(1e-7).buffer(-1e-7))
+            L["_nut_end_chamfer"] = {"corner": E + shift, "k": k_e}
+        g_r = float(step.get("groove_r_mm", 0.0))
+        if g_r > 0:
+            # TRIG-03 rework 3 (audit TRIG-03.3 F1/F2): radiused relief groove in the insert's tip back at the rebate
+            # root, cut before hardening: centre on the tip back plane, g_r outboard of the shoulder line, so the
+            # groove is tangent to the shoulder face and replaces the sharp inside corner. The 7075 step's top
+            # inboard corner sits under it and needs no break to clear a root fillet.
+            gc = s0 - t_in * g_r - d * (tb - hs)
+            blade_g = broken.difference(_circle(gc, g_r))
+            broken = _largest(blade_g.buffer(1e-7).buffer(-1e-7))
+            L["_nut_groove"] = {"centre": gc + shift, "r": g_r}
+        blade = affinity.translate(broken, *shift)
+        if step.get("clip_to_periphery", True):
+            # the same R_p sector polygon the body was built from: the step cannot stand outside the periphery
+            step_body = full.intersection(rebate).intersection(_sector(N, p["ns_R_periphery_mm"], a0 - 2.0, a1))
+        else:
+            step_body = full.intersection(rebate)
+        if c_top > 0:
+            P = s0 - d * (tb - hs) + shift                              # step top inboard corner (7075, convex)
+            q = Polygon([P, P - t_in * c_top, P - t_in * c_top - d * c_top, P - d * c_top])
+            step_body = _largest(step_body.difference(q.difference(_circle(P - t_in * c_top - d * c_top, c_top))))
+        c_ch = float(step.get("top_chamfer_mm", 0.0))
+        if c_ch > 0:
+            # TRIG-03 rework 4: 45 deg filed chamfer (leg c_ch) on the step's top inboard edge instead of a round; it
+            # clears the insert's ground root radius (clearance with the tip bond line g: c >= (2 - sqrt2) r - g)
+            P = s0 - d * (tb - hs) + shift
+            step_body = _largest(step_body.difference(Polygon([P + t_in * 0.01 + d * 0.01, P - t_in * c_ch,
+                                                                 P - d * c_ch])))
+            L["_nut_step_chamfer"] = {"corner": P, "c": c_ch}
+        nt = step.get("root_notch")
+        if nt:
+            # TRIG-03 rework 6 (audit TRIG-03.4 F1): the root clearance is a milled notch on the step's top inboard
+            # corner, not a filed chamfer: land depth_mm below the step top (its height read by the DTI against the
+            # deep floor), square riser len_mm outboard of the step face. Cut in a second setup with the Ø2 axis
+            # normal to the deep floor (docs/trigger_v3/trig03_rework6.md).
+            P = s0 - d * (tb - hs) + shift
+            cn, ln = float(nt["depth_mm"]), float(nt["len_mm"])
+            step_body = _largest(step_body.difference(Polygon([P + t_in * 0.01 + d * 0.01, P - t_in * ln + d * 0.01,
+                                                                 P - t_in * ln - d * cn, P + t_in * 0.01 - d * cn])))
+            L["_nut_step_notch"] = {"corner": P, "depth": cn, "len": ln}
+        L["_nut_step"] = {"shoulder_face_pt": s0 + shift, "len_mm": Ls, "h_mm": hs, "poly": step_body,
+                          "root_r_mm": r_i, "top_break_mm": c_top}
+    else:
+        blade = full
     body = body.buffer(p["tol_offset_mm"]["nut"], join_style=2) if p["tol_offset_mm"]["nut"] else body
-    pocket = blade.buffer(0.0)
+    pocket = full.buffer(0.0)
     L["_nut_blade"] = blade
     body = body.difference(pocket)
+    if step_body is not None:
+        body = _largest(unary_union([body, step_body]).buffer(1e-6).buffer(-1e-6))
+    fr = (step or {}).get("floor_relief")
+    if fr:
+        # TRIG-03 rework 3 (audit TRIG-03.3 F3c): the strips of the deep floor that the Ø2 profile pass cannot reach
+        # (its R1.0 corner next to the step face and the inboard wall) are filed as reliefs below the milled floor,
+        # not as seating faces. The step face and the inboard wall are filed square down into them.
+        depth = float(fr["depth_mm"])
+        s0f = b + t_in * float(step["len_mm"])
+        a_ = C + t_in * p["ns_blade_len_in_mm"]
+        floor = -d * tb
+        strips = [(s0f, s0f + t_in * float(fr["step_side_len_mm"])), (a_ - t_in * float(fr["wall_side_len_mm"]), a_)]
+        for q0, q1 in strips:
+            rel = Polygon([q0 + floor + d * 1e-4, q1 + floor + d * 1e-4, q1 + floor - d * depth, q0 + floor - d * depth])
+            body = _largest(body.difference(affinity.translate(rel, *shift)))
+        L["_nut_floor_relief"] = {"depth_mm": depth, "strips": [(q0 + floor + shift, q1 + floor + shift)
+                                                                  for q0, q1 in strips]}
     feats.append({"feature": "catch_blade_insert", "material": "SK5/1095 ~Rc60, ground face = contact",
-                  "len_mm": p["ns_blade_len_in_mm"] + out_len, "thick_mm": p["blade_t_mm"],
-                  "pocket": "0.50 deep, square ends: ENGRAVE + FILE (±0.05)", "contact_to_outer_edge_mm": out_len,
+                  "len_mm": p["ns_blade_len_in_mm"] + out_len, "thick_mm": tb,
+                  "pocket": f"{tb - (p['blade_t_mm'] - p['blade_pocket_depth_mm']):.2f} deep, square ends: ENGRAVE + FILE (±0.05)", "contact_to_outer_edge_mm": out_len,
                   "contact_to_inner_edge_mm": p["ns_blade_len_in_mm"]})
+    if step:
+        Ls, hs = float(step["len_mm"]), float(step["h_mm"])
+        r_i, c_top = float(step.get("root_r_mm", 0.0)), float(step.get("top_break_mm", 0.0))
+        sb = step.get("shoulder_break_mm")
+        sb = float(p["edge_break_mm"] if sb is None else sb)
+        land = p["blade_t_mm"] - p["blade_pocket_depth_mm"]
+        feats.append({"feature": "catch_blade_outboard_step",
+                      "len_mm": Ls, "h_mm": hs, "root_r_mm": r_i, "top_break_mm": c_top, "shoulder_break_mm": sb,
+                      "shoulder_from_latched_contact_mm": round(out_len - Ls, 3),
+                      "pocket": (f"deep floor {tb - land:.2f} below the land, step top {hs:g} above the deep floor over the "
+                                 f"last {Ls:g} mm, clipped to the R{p['ns_R_periphery_mm']:g} periphery (nothing outside the "
+                                 "released outline). Deep floor and step top: Ø2 profile finishing pass (D12 milled outline "
+                                 f"+-0.02 each; step measured after milling). Step face, its root (<= 0.03) and the inboard "
+                                 f"wall root: ENGRAVE + FILE. Step top inboard edge broken {c_top:g} (filed)"),
+                      "blade": (f"rebate {hs:g} deep x {Ls:g} long on the back of the outboard end, tip {tb - hs:.2f} thick; "
+                                f"rebate root radius {r_i:g} (as milled before hardening); shoulder-bottom edge broken "
+                                f"{sb:g} (stoned); back long edges deburred <= 0.05"),
+                      "seat": ("drawn seated: rebate depth = step height. Fitted at assembly: the tip back is lapped after "
+                               "hardening until rebate - measured step = 0.00 to +0.02 (the insert does not rock when "
+                               "pressed on the tip; a 0.02 shim does not enter under the tip). The deep floor sets the face "
+                               "position; the tip bond line is 0.00-0.02 thicker than the deep one"),
+                      "assembly": ("pocket walls and floors buttered; insert seated and pushed outboard against the step "
+                                   "face while the bond cures; squeeze-out at both ends"),
+                      "why": "7075 wall backs the blade in the outboard drag direction at release (R9c, review B3)"})
+        g_r, fr = float(step.get("groove_r_mm", 0.0)), step.get("floor_relief")
+        if g_r > 0 or fr or step.get("root_notch"):
+            # rework 3 (audit TRIG-03.3): reliefs instead of toleranced breaks; fit sequence step first, rebate to it.
+            # Build spec in full: docs/trigger_v3/trig03_rework3.md
+            f = feats[-1]
+            f.update({"groove_r_mm": g_r, "floor_relief": fr})
+            f["pocket"] = (f"deep floor {tb - land:.2f} below the land, step top {hs:g} above the deep floor over the last "
+                           f"{Ls:g} mm, clipped to the R{p['ns_R_periphery_mm']:g} periphery. Deep floor: Ø2 profile "
+                           "finishing pass. Floor reliefs filed {:g} below the milled floor over {:g} in front of the step "
+                           "face and {:g} in front of the inboard wall (not seating faces); step face and inboard wall "
+                           "filed square down into them. Step top: left high, measured, skimmed until the step reads "
+                           "0.35-0.37 (DTI). Step top inboard edge sharp, deburred only (no visible facet at 10x)"
+                           ).format(*(fr["depth_mm"], fr["step_side_len_mm"], fr["wall_side_len_mm"]) if fr else (0, 0, 0))
+            f["blade"] = (f"rebate {hs:g} nominal (= measured step + 0.00..0.02 after lapping) x {Ls:g} long; R {g_r:g} "
+                          "groove in the tip back tangent to the shoulder face, cut before hardening; shoulder-bottom "
+                          "edge sharp, deburred only (no visible facet at 10x); tip >= 0.61 (micrometer); back long "
+                          "edges deburred <= 0.05")
+            f["seat"] = ("drawn seated: rebate depth = step height. Rebate milled 0.02 shallow of the measured step before "
+                         "hardening, tip back lapped after hardening until the insert seats without rocking and a 0.02 "
+                         "feeler does not enter under the tip (rebate - step 0.00..+0.02)")
+            if step.get("process") == "ground_prehardened":
+                # rework 4 (SUP 18:40, Gabriel SUP-1796142134): insert cut from stock bought hardened and ground to
+                # shape; nothing milled or heat treated in it; radii and reliefs in the 7075 where possible.
+                # Full build and inspection spec: docs/trigger_v3/trig03_rework4.md
+                c_ch = float(step.get("top_chamfer_mm", 0.0))
+                f["material"] = ("bought already hardened (grade and hardness assumed, see the build spec); "
+                                 "no heat treatment")
+                for fi in feats:
+                    if fi["feature"] == "catch_blade_insert":
+                        fi["material"] = ("bought hardened flat stock (HSS / tool steel, HRC 56-64 assumed), surface "
+                                          "ground to shape, no heat treatment; ground face = contact")
+                f["pocket"] = (f"deep floor {tb - land:.2f} below the land, step top above the deep floor over the "
+                               f"last {Ls:g} mm, clipped to the R{p['ns_R_periphery_mm']:g} periphery; profile cut "
+                               "through the full plate width. Step top milled high, measured with a DTI against the "
+                               "deep floor and skimmed until it reads 0.35-0.37. Floor reliefs filed {:g} (0.02-0.05: a "
+                               "0.02 feeler enters under the dry-fitted heel, a 0.05 does not) below the milled floor "
+                               "over {:g} in front of the step face and {:g} in front of the inboard wall; step face and "
+                               "inboard wall filed square down into them. Step top inboard edge: 45 deg filed chamfer "
+                               f"{c_ch:g} drawn (0.02-0.05, seen beside a 0.05 feeler)"
+                               ).format(*(fr["depth_mm"], fr["step_side_len_mm"], fr["wall_side_len_mm"]) if fr else (0, 0, 0))
+                f["blade"] = (f"surface ground from {tb:.2f} flat stock bought hardened; rebate {hs:g} nominal (= measured step "
+                              f"+ 0.00..0.02, ground to fit) x {Ls:g} long; root radius = dressed wheel corner, "
+                              f"{r_i:g} drawn, >= 0.03 (witness profile beside a 0.10 reference); shoulder-bottom edge "
+                              "as ground, burr stoned off the faces; tip >= 0.61 (micrometer)")
+                f["seat"] = ("drawn seated: rebate depth = step height. Pocket first; rebate ground in 0.01 passes and "
+                             "dry-fitted until the insert does not rock and a 0.02 feeler enters neither under the heel "
+                             "nor under the tip (rebate - step 0.00..+0.02; the root radius clears the chamfer)")
+                if step.get("fit") == "insert_first":
+                    # TRIG-03 rework 5 (SUP 22:45, variant A7): the insert is ground first to a measured tip, the 7075
+                    # step is skimmed to its rebate. Full spec: docs/trigger_v3/trig03_rework5_A7.md section 4.
+                    tr = step.get("tip_read_mm", [tb - hs, tb - hs + 0.01])
+                    rb = step.get("root_r_band_mm", [r_i, r_i])
+                    cb = step.get("chamfer_band_mm", [c_ch, c_ch])
+                    f["fit"] = "insert_first"
+                    f["pocket"] = (f"deep floor {tb - land:.2f} below the land (to the measured insert thickness), step "
+                                   f"top above the deep floor over the last {Ls:g} mm, clipped to the "
+                                   f"R{p['ns_R_periphery_mm']:g} periphery; profile cut through the full plate width. "
+                                   "Step top milled high, then skimmed in 0.01 passes until it reads (DTI against the deep "
+                                   "floor) the insert's measured rebate - 0.01, and accepted on the dry fit (feelers). "
+                                   "Floor reliefs filed {:g} (0.02-0.05) below the milled floor over {:g} in front of the "
+                                   "step face and {:g} in front of the inboard wall; step face and inboard wall filed "
+                                   f"square down into them. Step top inboard edge: 45 deg filed chamfer, {c_ch:g} drawn, "
+                                   f"{cb[0]:g}-{cb[1]:g}: filed until the dry-fitted heel seats (lower bound), not wider "
+                                   f"than a {cb[1]:g} feeler held edge-on beside it under the microscope (upper bound)"
+                                   ).format(*(fr["depth_mm"], fr["step_side_len_mm"], fr["wall_side_len_mm"]) if fr else (0, 0, 0))
+                    f["blade"] = (f"surface ground from flat stock bought hardened: faces to {tb:.2f}-{tb + 0.01:.2f} "
+                                  f"(micrometer); rebate x {Ls:g} long ground first, tip {tr[0]:g}-{tr[1]:g} (micrometer "
+                                  f"reading, anvils overhanging the end so they touch the tip only), rebate {hs:g} "
+                                  f"nominal = thickness - tip; root radius = dressed wheel corner, {r_i:g} drawn, "
+                                  f"{rb[0]:g}-{rb[1]:g}: insert face down on the surface plate, a ground parallel on the "
+                                  f"tip back pushed against the shoulder, a {rb[0]:g} feeler (or stack) enters between the parallel "
+                                  f"and the shoulder face (r >= {rb[0]:g} whatever the parallel's edge), a {rb[1]:g} does "
+                                  "not; shoulder-bottom edge as ground, burr stoned off the faces")
+                    f["seat"] = ("drawn seated: rebate depth = step height. Insert first; step skimmed to it; dry fit "
+                                 "accepted when the insert does not rock and a 0.02 feeler enters neither under the heel "
+                                 "nor under the tip (rebate - step 0.00..+0.02; the root radius clears the chamfer)")
+                    nt = step.get("root_notch")
+                    if nt:
+                        # TRIG-03 rework 6 (audit TRIG-03.4 F1, F2). Full spec: docs/trigger_v3/trig03_rework6.md.
+                        cdb = nt.get("c_plus_d_band_mm", [nt["depth_mm"], nt["depth_mm"]])
+                        lb = nt.get("len_band_mm", [nt["len_mm"], nt["len_mm"]])
+                        f["root_clearance"] = "milled_notch"
+                        f["pocket"] = (f"deep floor {tb - land:.2f} below the land (to the measured insert thickness), "
+                                       f"step top above the deep floor over the last {Ls:g} mm, clipped to the "
+                                       f"R{p['ns_R_periphery_mm']:g} periphery. Setup 1 (Ø2 axis normal to the plate): "
+                                       "profile roughed through the full plate width. Setup 2 (plate on edge, Ø2 axis "
+                                       "normal to the deep floor, sharp end mill, corner break <= 0.02 seen beside a 0.02 "
+                                       "blade): deep floor and step top by the tool end, the R1.0 floor strips cleaned "
+                                       "by the tool end (no filed reliefs), step face and inboard wall by the tool side; "
+                                       "step top skimmed in 0.01 passes until the DTI (step top against the deep floor) "
+                                       "reads the insert's rebate R - 0.01. Root notch on the step's top inboard corner, "
+                                       f"same setup: land {nt['depth_mm']:g} drawn below the step top, skimmed until the "
+                                       f"DTI (land against the deep floor) reads R - {cdb[1]:g} .. R - {cdb[0]:g}; square "
+                                       f"riser {nt['len_mm']:g} from the step face ({lb[0]:g}-{lb[1]:g}). Nothing in "
+                                       "the pocket is filed")
+                        f["blade"] = f["blade"].split("; root radius")[0] + (
+                            f"; root radius = dressed wheel corner, {r_i:g} drawn, {rb[0]:g}-{rb[1]:g}: smallest "
+                            f"radius by a ground gauge key 1.0 wide with a square end laid on the tip back at three "
+                            f"stations (0.5 / middle / 0.5 from each side face), pushed to the shoulder: a {rb[0]:g} "
+                            f"feeler stack enters between the key and the shoulder face at each; largest radius by a "
+                            f"ground parallel across the full width: a {rb[1]:g} blade does not enter; wheel corner "
+                            "seen as a smooth arc on an offcut beside the two blades; shoulder-bottom edge as ground, "
+                            "burr stoned off the faces, break seen smaller than a 0.02 blade at both side faces")
+                        f["seat"] = ("drawn seated: rebate depth = step height. Insert first; pocket milled to it; dry "
+                                     "fit accepted when the insert does not rock and a 0.02 feeler enters neither under "
+                                     "the heel nor under the tip (rebate - step 0.00..+0.02; the root clears the notch "
+                                     "land; the end mill's corner does not lift the heel)")
     # final edge break on the assembled outline: the blade/body junctions (catch edge!) get the same break
     nut = _largest(_break(unary_union([body, blade]).buffer(1e-4).buffer(-1e-4), p["edge_break_mm"]))
     return nut, feats

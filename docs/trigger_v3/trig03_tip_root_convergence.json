@@ -1,0 +1,270 @@
+{
+ "trig03_optA4_params.json": [
+  {
+   "n": 1461,
+   "load_step": 0.01,
+   "case": "drawn",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 20.25,
+   "unnotched_max_MPa": 332.8,
+   "peel_max_MPa": 37.1
+  },
+  {
+   "n": 1461,
+   "load_step": 0.01,
+   "case": "no_wedge",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 32.12,
+   "unnotched_max_MPa": 516.3,
+   "peel_max_MPa": 56.71
+  },
+  {
+   "n": 1461,
+   "load_step": 0.01,
+   "case": "soft3",
+   "E_a": 2.0,
+   "line": 0.08,
+   "fit": 0.02,
+   "root_sag_nom_MPa": -15.81,
+   "unnotched_max_MPa": 750.6,
+   "peel_max_MPa": 23.4
+  },
+  {
+   "n": 2921,
+   "load_step": 0.01,
+   "case": "drawn",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 20.18,
+   "unnotched_max_MPa": 331.7,
+   "peel_max_MPa": 37.22
+  },
+  {
+   "n": 2921,
+   "load_step": 0.01,
+   "case": "no_wedge",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 32.22,
+   "unnotched_max_MPa": 517.6,
+   "peel_max_MPa": 56.85
+  },
+  {
+   "n": 2921,
+   "load_step": 0.01,
+   "case": "soft3",
+   "E_a": 2.0,
+   "line": 0.08,
+   "fit": 0.02,
+   "root_sag_nom_MPa": -16.9,
+   "unnotched_max_MPa": 749.5,
+   "peel_max_MPa": 23.39
+  },
+  {
+   "n": 5841,
+   "load_step": 0.01,
+   "case": "drawn",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 20.04,
+   "unnotched_max_MPa": 330.1,
+   "peel_max_MPa": 37.28
+  },
+  {
+   "n": 5841,
+   "load_step": 0.01,
+   "case": "no_wedge",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 32.13,
+   "unnotched_max_MPa": 517.0,
+   "peel_max_MPa": 56.78
+  },
+  {
+   "n": 5841,
+   "load_step": 0.01,
+   "case": "soft3",
+   "E_a": 2.0,
+   "line": 0.08,
+   "fit": 0.02,
+   "root_sag_nom_MPa": -16.7,
+   "unnotched_max_MPa": 747.5,
+   "peel_max_MPa": 23.39
+  },
+  {
+   "n": 1461,
+   "load_step": 0.005,
+   "case": "drawn",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 20.25,
+   "unnotched_max_MPa": 332.8,
+   "peel_max_MPa": 37.1
+  },
+  {
+   "n": 1461,
+   "load_step": 0.005,
+   "case": "no_wedge",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 32.12,
+   "unnotched_max_MPa": 516.3,
+   "peel_max_MPa": 56.71
+  },
+  {
+   "n": 1461,
+   "load_step": 0.005,
+   "case": "soft3",
+   "E_a": 2.0,
+   "line": 0.08,
+   "fit": 0.02,
+   "root_sag_nom_MPa": -15.81,
+   "unnotched_max_MPa": 750.6,
+   "peel_max_MPa": 23.4
+  }
+ ],
+ "trig03_optA2_params.json": [
+  {
+   "n": 1461,
+   "load_step": 0.01,
+   "case": "drawn",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 297.51,
+   "unnotched_max_MPa": 341.1,
+   "peel_max_MPa": 22.97
+  },
+  {
+   "n": 1461,
+   "load_step": 0.01,
+   "case": "no_wedge",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 296.31,
+   "unnotched_max_MPa": 529.7,
+   "peel_max_MPa": 33.86
+  },
+  {
+   "n": 1461,
+   "load_step": 0.01,
+   "case": "soft3",
+   "E_a": 2.0,
+   "line": 0.08,
+   "fit": 0.02,
+   "root_sag_nom_MPa": 432.48,
+   "unnotched_max_MPa": 928.3,
+   "peel_max_MPa": 20.23
+  },
+  {
+   "n": 2921,
+   "load_step": 0.01,
+   "case": "drawn",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 296.63,
+   "unnotched_max_MPa": 342.1,
+   "peel_max_MPa": 23.05
+  },
+  {
+   "n": 2921,
+   "load_step": 0.01,
+   "case": "no_wedge",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 295.43,
+   "unnotched_max_MPa": 533.5,
+   "peel_max_MPa": 34.1
+  },
+  {
+   "n": 2921,
+   "load_step": 0.01,
+   "case": "soft3",
+   "E_a": 2.0,
+   "line": 0.08,
+   "fit": 0.02,
+   "root_sag_nom_MPa": 432.26,
+   "unnotched_max_MPa": 929.7,
+   "peel_max_MPa": 20.22
+  },
+  {
+   "n": 5841,
+   "load_step": 0.01,
+   "case": "drawn",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 297.27,
+   "unnotched_max_MPa": 341.5,
+   "peel_max_MPa": 23.11
+  },
+  {
+   "n": 5841,
+   "load_step": 0.01,
+   "case": "no_wedge",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 296.07,
+   "unnotched_max_MPa": 534.1,
+   "peel_max_MPa": 34.14
+  },
+  {
+   "n": 5841,
+   "load_step": 0.01,
+   "case": "soft3",
+   "E_a": 2.0,
+   "line": 0.08,
+   "fit": 0.02,
+   "root_sag_nom_MPa": 432.6,
+   "unnotched_max_MPa": 929.9,
+   "peel_max_MPa": 20.12
+  },
+  {
+   "n": 1461,
+   "load_step": 0.005,
+   "case": "drawn",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 297.51,
+   "unnotched_max_MPa": 341.1,
+   "peel_max_MPa": 22.97
+  },
+  {
+   "n": 1461,
+   "load_step": 0.005,
+   "case": "no_wedge",
+   "E_a": 3.0,
+   "line": 0.02,
+   "fit": 0.0,
+   "root_sag_nom_MPa": 296.31,
+   "unnotched_max_MPa": 529.7,
+   "peel_max_MPa": 33.86
+  },
+  {
+   "n": 1461,
+   "load_step": 0.005,
+   "case": "soft3",
+   "E_a": 2.0,
+   "line": 0.08,
+   "fit": 0.02,
+   "root_sag_nom_MPa": 432.48,
+   "unnotched_max_MPa": 928.3,
+   "peel_max_MPa": 20.23
+  }
+ ]
+}
