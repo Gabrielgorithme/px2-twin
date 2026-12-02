@@ -24,4 +24,4 @@ You run on Opus 5.5 (or Sonnet 5.5 on first-pass Tier 2 tasks) because the engin
 - Python is always called as `python -m ...` with the interpreter above: Windows blocks pip's `.exe` shims on this PC. A missing package: `python -m pip install --no-warn-script-location <pkg>`, and name it in your result block.
 - Heavy computation: at most 4 worker processes. Large outputs go in `scratch/` or `audit_out/` (ignored by git).
 - Text files are written with LF line endings (`newline="\n"` in Python).
-- If you are blocked by a choice only Gabriel can make, stop early with `needs_human` and 2–3 options with numbers.
+- Make choices yourself under `run2/DESIGN_LOCK.md` section 0: the option that works and disturbs the least of what is done; rethink a rule your evidence disproves; record the choice. Stop early with `needs_human` only for what section 0 reserves for Gabriel, with a plain-language card.

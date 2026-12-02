@@ -35,7 +35,7 @@ Decisions and merges since this queue was written may have made the task pointle
 5. **Tests.** Run `{TESTS}` and the tests of the package you changed with `{PYTHON} -m pytest ...`. Never run the whole suite: the orchestrator does that at merge.
 6. **Never** lower a threshold, redefine a check or edit a test to make it pass, unless the acceptance lines above authorise that exact edit.
 7. **Commit your work** on this branch, LF line endings. Do not touch `run2/`, `CLAUDE.md`, `.gitattributes` or anything under `ops/` (strictly enforced read-only history). Write `docs/handoffs/{TASK_ID}.md` if named in acceptance, and no extra report or status files.
-8. **Stop early when you need Gabriel.** If the task cannot be closed without a choice only he can make (topology, material, a rule), stop now with `"status": "needs_human"` and 2–3 concrete options with numbers. Do not burn the session exploring all of them.
+8. **Make the choices yourself (`run2/DESIGN_LOCK.md` section 0).** When a choice comes up, pick the option that works with the set margins and disturbs the least of what is already done. Rethink a decision or rule your own evidence disproves. Write each choice in a `## Decisions` section of `docs/handoffs/{TASK_ID}.md` (create the file if needed): what you chose, the alternatives, why. Start your `summary` with "Decided: ..." when you made one. Stop with `"status": "needs_human"` only for what section 0 reserves for Gabriel (lowering a safety margin or hard limit, money or physical manufacturing, his goals, truly equal options), and stop early: do not burn the session exploring every option.
 9. **Closing JSON required.** Ending without the exact ```run2_result``` JSON block triggers an automatic rework attempt.
 
 ## End your answer with exactly this block
@@ -53,4 +53,4 @@ Decisions and merges since this queue was written may have made the task pointle
 ```
 `"established"`: at most three facts this task settles for the tasks after it, one line each: the fact, its value and unit, its label (simulated / measured / assumed) and the file that holds it. `"superseded"`: at most three earlier numbers or hypotheses this task replaces, with what replaces them. The auditor checks these lines; leave both empty rather than pad them.
 
-`status` is `"ready"`, `"needs_human"` or `"not_needed"` (with `"reason"`). For `"status": "needs_human"`, set `"decision_card"` to `{"question": "...", "options": ["(a) ...", "(b) ..."], "recommendation": "..."}`.
+`status` is `"ready"`, `"needs_human"` or `"not_needed"` (with `"reason"`). For `"status": "needs_human"`, set `"decision_card"` to `{"plain": "...", "question": "...", "options": ["(a) ...", "(b) ..."], "recommendation": "..."}`. `"plain"` is for Gabriel, a smart non-specialist: the problem in two sentences without jargon, symbols or rule codes, each option as what physically changes on the crossbow, and your recommendation in one sentence. The numbers go in the other fields.
