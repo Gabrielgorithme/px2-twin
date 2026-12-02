@@ -38,7 +38,8 @@
   "facts_dir": "docs/established",
   "handoff_dir": "docs/handoffs",
   "cad_dir": "C:\\Users\\gabri\\OneDrive\\PX2",
-  "cad_backup_dir": "C:\\Users\\gabri\\OneDrive\\PX2\\_backups"
+  "cad_backup_dir": "C:\\Users\\gabri\\OneDrive\\PX2\\_backups",
+  "cad_backup_folders": ["Assemblies", "Bearings", "Components", "Fasteners", "SDSliderTest"]
  },
  "tasks": [
   {
