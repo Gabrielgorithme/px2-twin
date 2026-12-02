@@ -1,6 +1,6 @@
 {
  "task": "TRIG-03",
- "state": "doing",
+ "state": "parked",
  "audits": 4,
  "attempts": 0,
  "history": [
@@ -199,12 +199,19 @@
    "to": "doing",
    "by": "TRIG",
    "note": ""
+  },
+  {
+   "t": "2026-12-02T04:21:13+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "TRIG",
+   "note": "R9c (bond alone <= 10 MPa) fails for the A7 nut at 600 N mu 0.30 on both bonded-length readings, and no geometry inside the A7 nut closes it. At N_ns 983.8 N (TRIG-12 run max), w 6.4: segment rule (judged per SUP 02:14) A7 10.65, A7n 10.32; station rule A7 9.88, A7n 10.07; envelope 985.3: A7n 10.33 "
   }
  ],
  "branch": "task/TRIG-03",
  "by": "TRIG",
- "time": "2026-12-02T03:51:56+01:00",
- "note": "",
+ "time": "2026-12-02T04:21:13+01:00",
+ "note": "R9c (bond alone <= 10 MPa) fails for the A7 nut at 600 N mu 0.30 on both bonded-length readings, and no geometry inside the A7 nut closes it. At N_ns 983.8 N (TRIG-12 run max), w 6.4: segment rule (judged per SUP 02:14) A7 10.65, A7n 10.32; station rule A7 9.88, A7n 10.07; envelope 985.3: A7n 10.33 ",
  "commit": "c7e910e0ec61cc1fc2b13b9c6f60d73ca7c1c2c2",
  "auditor": "AUD-W2"
 }
