@@ -156,3 +156,23 @@ def test_round_wrap_load_bookkeeping():
     sag = (pr.H0 * 2.0) ** 2 / (8.0 * pr.R_SLOT)  # level -1: h = 2 H0
     assert n.min() > -sag - 1e-3 and n.max() < 1.0 + 1e-3
     assert m.nodes[loaded, 2].min() > 1.9 - 1.0 - 1e-3
+
+
+def test_round_mesh_leaves_the_process_environment_alone():
+    """gmsh.initialize rewrites the OS-level PATH (and adds PYTHONPATH) on Windows behind os.environ's back, which
+    broke every later subprocess.run(['git', ...]) in the same pytest process (WinError 2). build_round_mesh must
+    hand the process back with a child process seeing the same PATH and PYTHONPATH as os.environ."""
+    pytest.importorskip("gmsh")
+    import os
+    import subprocess
+    import sys
+
+    from px2_twin.sims.carriage_statics import plate_notch_round as pr
+
+    pr.build_round_mesh(1.0, -1)
+    probe = "import os; print(os.environ.get('PATH', '')); print(os.environ.get('PYTHONPATH', '<unset>'))"
+    out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, check=True).stdout
+    path, pypath = out.splitlines()[:2]
+    assert path == os.environ.get("PATH", "")
+    assert pypath == os.environ.get("PYTHONPATH", "<unset>")
+    subprocess.run(["git", "--version"], capture_output=True, check=True)

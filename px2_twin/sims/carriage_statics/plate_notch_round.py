@@ -253,6 +253,32 @@ def _cutter(gmsh, st, r, theta_lo=THETA_LO):
     return fused
 
 
+def _restore_process_env(saved: dict) -> None:
+    """Put the OS-level process environment back to `saved` (a copy of os.environ taken before gmsh.initialize).
+
+    On Windows gmsh.initialize rewrites the process PATH and adds PYTHONPATH through the C runtime, behind
+    os.environ's back; CreateProcess then searches the rewritten PATH and later subprocess.run(['git', ...]) fails
+    with WinError 2. os.environ itself is untouched, so it is the reference to restore from. On Windows the Win32
+    block is written directly: the C runtime's putenv/unsetenv skip a key its own copy never held (PYTHONPATH).
+    """
+    if os.name == "nt":
+        import ctypes
+
+        setenv = ctypes.windll.kernel32.SetEnvironmentVariableW
+        for k, v in saved.items():
+            setenv(k, v)
+            os.putenv(k, v)
+        for k in ("PYTHONPATH", "PYTHONHOME"):
+            if k not in saved:
+                setenv(k, None)
+        return
+    for k, v in saved.items():
+        os.putenv(k, v)
+    for k in ("PYTHONPATH", "PYTHONHOME"):
+        if k not in saved:
+            os.unsetenv(k)
+
+
 def build_round_mesh(r: float, level: int, verbose: bool = False, theta_lo: float = THETA_LO):
     """(g, fe.Mesh, info) for the plate with an outer-edge round of radius r (mm) at mesh level `level`."""
     import gmsh
@@ -260,6 +286,7 @@ def build_round_mesh(r: float, level: int, verbose: bool = False, theta_lo: floa
     g = plate_geometry()
     st = stadium(g)
     hz = H0 / 2**level
+    env0 = dict(os.environ)
     gmsh.initialize(["-nt", "1"])
     try:
         gmsh.option.setNumber("General.Terminal", 1 if verbose else 0)
@@ -325,6 +352,7 @@ def build_round_mesh(r: float, level: int, verbose: bool = False, theta_lo: floa
         conn = np.asarray(enodes[k], dtype=np.int64).reshape(-1, 10)
     finally:
         gmsh.finalize()
+        _restore_process_env(env0)
     tag2i = np.full(int(tags.max()) + 1, -1, np.int64)
     tag2i[tags] = np.arange(len(tags))
     C = tag2i[conn]
