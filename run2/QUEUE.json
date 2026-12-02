@@ -32,7 +32,7 @@
   "infra_retries": 6,
   "infra_retry_wait_s": 120,
   "rate_limit_max_wait_s": 18000,
-  "max_cost_usd": 400.0,
+  "max_cost_usd": 700.0,
   "push": true,
   "audit_dir": "ops/audits",
   "facts_dir": "docs/established",
