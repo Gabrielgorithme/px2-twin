@@ -1,5 +1,5 @@
 # CAD-16 Read-only CAD read: dowel material and carriage pin bore fits (for TRIG-22's pin fix)
-Branch `task/CAD-16`, 3 commits, 2026-12-02. MSI, SolidWorks 33.5.0. Read-only: no SolidWorks file saved, no configuration switched.
+Branch `task/CAD-16`, 3 commits (this one included), 2026-12-02. MSI, SolidWorks 33.5.0. Read-only: no SolidWorks file saved, no configuration switched.
 
 ## Result
 New snapshot `data/cad_snapshots/2026-12-02_dowels_fits.json`, built by `data/cad_exports/tools/build_cad16.py` from the raw reads in `data/cad_exports/2026-12-02_CAD-16_raw/`. The build is deterministic: `--check` gives `identical`. Every value is **from CAD**: nominal model geometry and file data. Nothing is measured. The strength figures are SolidWorks library entries for the assigned material name, so they are `assumed`.
@@ -80,5 +80,6 @@ None needed: this is a read. The rear-stop cap position (keep the 2.43 mm end wa
   - A3 is geometrically possible in the slotted plates, with a 2.9 mm bottom wall and a 1.43 mm MidPlate rear-stop wall over half the plate thickness.
   - A3 is **not** possible in the carriage plates or the midarm without growing the boss (1.00 mm left) and the eye (1.50 mm left).
   - Keys: `dowels`, `fits`, `A3_slot_6_2`, `A3_rear_bores_d5`, `notes`.
+- Request filed: CORE-1796197871 (the answer to CAD-1796174679, for TRIG-22).
 - **CAD:** the R1.5 / R1.25 nut-pivot hole difference between SliderBody_OutPlateV2 and its mirror, and the iglidur G / W300 wording in the handoff skill, are left for a CAD pass. Neither was edited (read-only task).
 - Drift: both new entries are classified `not read yet` / `not read directly`. No drift reader is needed today.
