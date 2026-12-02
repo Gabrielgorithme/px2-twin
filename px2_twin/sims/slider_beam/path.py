@@ -21,6 +21,7 @@ import numpy as np
 from scipy.linalg import solveh_banded
 
 from px2_twin.core.schema import CadSnapshot, DesignSpec
+from px2_twin.sims.slider_beam.pathmax import Basis, path_max
 from px2_twin.sims.slider_beam.sim import _build_y_stations
 
 
@@ -92,6 +93,11 @@ class ExistingBeamPath:
                                     (s2["midarm"][0], s2["midarm"][1], 0.5)], design, dy)
         self.d2p = _unit_solve(s2, [(s2["plate_M"][0], s2["plate_M"][1], 0.5),
                                     (s2["plate"][0], s2["plate"][1], 0.5)], design, dy)
+        self._basis = {}
+        for key in ("q", "M"):
+            for tag, units in (("D1", (self.d1,)), ("D2", (self.d2m, self.d2p))):
+                cols = np.nonzero(np.any(units[0]["masks"], axis=0))[0] if key == "q" else None
+                self._basis[key, tag] = Basis(np.stack([u[key] for u in units]), cols)
 
     @staticmethod
     def _peaks(q: np.ndarray, m: np.ndarray, u: dict) -> tuple[float, float]:
@@ -105,3 +111,19 @@ class ExistingBeamPath:
         f2, b2 = self._peaks(fm * self.d2m["q"] + fp * self.d2p["q"], fm * self.d2m["M"] + fp * self.d2p["M"],
                              self.d2m)
         return dict(worst_flank_peak_MPa=max(f1, f2), worst_bend_MPa=max(b1, b2), D1_bend_MPa=b1, D2_bend_MPa=b2)
+
+    def path(self, C: np.ndarray, uz: np.ndarray, N1: np.ndarray, N2: np.ndarray) -> dict:
+        """Maximum of `point()`'s worst_flank_peak_MPa and worst_bend_MPa over a path (arrays), exact by
+        pathmax.path_max. Returns {quantity: (value, index of the point)}."""
+        C, uz, N1, N2 = (np.atleast_1d(np.asarray(v, dtype=float)) for v in (C, uz, N1, N2))
+        fm = -C * uz
+        a1 = N1[:, None]
+        a2 = np.column_stack([fm, -N2 - fm])
+        res = {}
+        for q, key, scale in (("worst_flank_peak_MPa", "q", None), ("worst_bend_MPa", "M", "c")):
+            cands = []
+            for A, tag, u0 in ((a1, "D1", self.d1), (a2, "D2", self.d2m)):
+                v, i, _ = path_max([(A, self._basis[key, tag])])
+                cands.append((v / u0["flat"] if scale is None else v * u0["c"], i))
+            res[q] = max(cands, key=lambda t: t[0])
+        return res

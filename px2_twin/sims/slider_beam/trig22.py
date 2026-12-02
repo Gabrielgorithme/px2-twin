@@ -1,11 +1,14 @@
 """TRIG-22 additions to slider_beam: path maxima at every point and the rear pin in both planes.
 
-Called at the end of SliderBeamSim.run. It adds output fields and check rows; it changes nothing that existed
-(D1, D2, worst_*, beam_flank_peak, beam_dowel_bending, beam_midarm_clash are computed before it and not read here
-except for nothing). See docs/carriage/slider_beam.md.
+Called at the end of SliderBeamSim.run. It adds output fields; it changes nothing that existed (D1, D2, worst_*,
+beam_flank_peak, beam_dowel_bending, beam_midarm_clash are computed before it and not read here). The rows these
+fields support are returned too; run() stores them in `proposed_rows` until the row question is decided (parked).
+Every maximum over a path is exact over every point (pathmax.path_max). See docs/carriage/slider_beam.md.
 """
 
 from __future__ import annotations
+
+import numpy as np
 
 from px2_twin.core.schema import CadSnapshot, CheckResult, DesignSpec
 from px2_twin.sims.carriage_statics.schema import CarriageStaticsOutput
@@ -15,8 +18,8 @@ from px2_twin.sims.slider_beam.schema import BeamPathMax, PathPoint, RearPinBoun
 
 REAR_PIN_NOTE = (
     "Rear pin (3x33 Dowel-2, d = plates_sliders.dowel_d_mm) as an Euler-Bernoulli beam along y, both planes. x: "
-    "midarm -C*u_x uniform over the CAD midarm bands (2026-12-01_asbuilt.json y_extents), slot friction mu*|N2| on "
-    "the slider flanks (shape of the z flank load), reacted only by the carriage plates (the sliders slide in x); "
+    "midarm -C*u_x uniform over the CAD midarm bands (2026-12-01_asbuilt.json y_extents), slot friction mu*|N2| "
+    "split between the four sliders by their net z load and spread over each slider's flank, reacted only by the carriage plates (the sliders slide in x); "
     "stiff = clamped at the plate inner faces, loose = pinned at the plate outer faces. z: slider_beam's Winkler "
     "model with the CAD midarm bands. sigma = sqrt(Mx^2+Mz^2) c/I. Simulated; E, mu, the fixity bounds and the "
     "pin material are assumed (no dowel material in the CAD). The slider end caps carry x only when the hand "
@@ -39,49 +42,55 @@ def path_lists(cs: CarriageStaticsOutput) -> dict[str, list[tuple[str, object]]]
     return {k: v for k, v in out.items() if v}
 
 
-def beam_path_max(design: DesignSpec, cad: CadSnapshot, lists: dict) -> list[BeamPathMax]:
+class PathArrays:
+    """The carriage_statics points of one path as arrays (C, u_x, u_z, N1, N2)."""
+
+    def __init__(self, pts: list):
+        self.pts = pts
+        pts = [p for _, p in pts]  # (list name, CarriagePoint)
+        self.C = np.array([p.C_N for p in pts])
+        self.ux = np.array([p.u_coupler[0] for p in pts])
+        self.uz = np.array([p.u_coupler[1] for p in pts])
+        self.N1 = np.array([p.N1_N for p in pts])
+        self.N2 = np.array([p.N2_N for p in pts])
+
+
+def beam_path_max(design: DesignSpec, cad: CadSnapshot, lists: dict,
+                  arrays: dict | None = None) -> list[BeamPathMax]:
     ev = ExistingBeamPath(design, cad)
     res = []
     for name, pts in lists.items():
-        best: dict = {}
-        for lst, p in pts:
-            r = ev.point(p.C_N, p.u_coupler, p.N1_N, p.N2_N)
-            for q in ("worst_flank_peak_MPa", "worst_bend_MPa"):
-                if q not in best or r[q] > best[q].value:
-                    best[q] = _pp(r[q], lst, p)
-        res.append(BeamPathMax(path=name, n_points=len(pts), flank=best["worst_flank_peak_MPa"],
-                               bend=best["worst_bend_MPa"]))
+        a = arrays[name] if arrays else PathArrays(pts)
+        r = ev.path(a.C, a.uz, a.N1, a.N2)
+        pp = {q: _pp(v, *pts[i]) for q, (v, i) in r.items()}
+        res.append(BeamPathMax(path=name, n_points=len(pts), flank=pp["worst_flank_peak_MPa"],
+                               bend=pp["worst_bend_MPa"]))
     return res
 
 
 def rear_pin_on_path(design: DesignSpec, model: RearPinModel, pts: list, path: str,
-                     cs: CarriageStaticsOutput | None = None) -> RearPinResult:
-    """Rear pin D2, both planes, both support bounds, at every point of `pts` [(list name, CarriagePoint)]."""
+                     cs: CarriageStaticsOutput | None = None, arr: PathArrays | None = None) -> RearPinResult:
+    """Rear pin D2, both planes, both support bounds, max over every point of `pts` [(list name, CarriagePoint)]."""
     mu = design.plates_sliders.mu
-    best: dict = {}
-    sz = 0.0
-    per_pt = []
-    for lst, p in pts:
-        r = model.point(p.C_N, p.u_coupler, p.N2_N, mu)
-        per_pt.append(r)
-        sz = max(sz, r["sigma_z_MPa"])
-        for b in BOUNDS:
-            if b not in best or r[b]["sigma_MPa"] > best[b][0][b]["sigma_MPa"]:
-                best[b] = (r, lst, p)
+    a = arr or PathArrays(pts)
+    r = model.path(a.C, a.ux, a.uz, a.N2, mu)
     fd = rs = None
     if path == "hooks_to_rear_stop" and cs is not None and cs.overtravel_points:
-        i_fd = next(i for i, (lst, _) in enumerate(pts) if lst == "overtravel_points")
-        fd, rs = per_pt[i_fd], per_pt[-1]
+        p = cs.overtravel_points[0]
+        fd = model.point(p.C_N, p.u_coupler, p.N2_N, mu)
+        p = cs.overtravel_points[-1]
+        rs = model.point(p.C_N, p.u_coupler, p.N2_N, mu)
     elif path == "points":
-        fd = per_pt[-1]
+        p = pts[-1][1]
+        fd = model.point(p.C_N, p.u_coupler, p.N2_N, mu)
     bounds = []
     for b in BOUNDS:
-        r, lst, p = best[b]
+        lst, p = pts[r[b]["i"]]
         bounds.append(RearPinBound(support=b, sigma_MPa=r[b]["sigma_MPa"], y_mm=r[b]["y"],
                                    at=_pp(r[b]["sigma_MPa"], lst, p), sigma_x_MPa=r[b]["sigma_x_MPa"],
                                    sigma_full_draw_MPa=None if fd is None else fd[b]["sigma_MPa"],
                                    sigma_rear_stop_MPa=None if rs is None else rs[b]["sigma_MPa"]))
-    res = RearPinResult(path=path, n_points=len(pts), bounds=bounds, sigma_z_max_MPa=sz,
+    res = RearPinResult(path=path, n_points=len(pts), bounds=bounds, sigma_z_max_MPa=r["sigma_z_MPa"],
                         midarm_bands_y=list(model.midarm_bands),
                         plate_band_y=tuple(design.plates_sliders.plate_y_band), note=REAR_PIN_NOTE)
     if rs is not None:
@@ -92,9 +101,9 @@ def rear_pin_on_path(design: DesignSpec, model: RearPinModel, pts: list, path: s
             R = (hand_lim - p.hand_N) * p.C_N / p.hand_N * p.u_coupler[0]
             sm, so = {}, {}
             for where, dst in (("mid", sm), ("out", so)):
-                r = model.point(p.C_N, p.u_coupler, p.N2_N, mu, extra_x=model.cap_load(R, where))
+                rr = model.point(p.C_N, p.u_coupler, p.N2_N, mu, extra_x=model.cap_load(R, where))
                 for b in BOUNDS:
-                    dst[b] = r[b]["sigma_MPa"]
+                    dst[b] = rr[b]["sigma_MPa"]
             res = res.model_copy(update=dict(rear_stop_hand_N=p.hand_N, cap_reaction_at_hand_limit_N=R,
                                              sigma_cap_mid_MPa=sm, sigma_cap_out_MPa=so))
     return res
@@ -110,14 +119,20 @@ def _r(v: float | None, n: int = 1):
 
 
 def extend(sim: str, design: DesignSpec, cad: CadSnapshot, cs: CarriageStaticsOutput) -> tuple[dict, list]:
-    """Added output fields and rows (beam_*_path, beam_*_hooks, rear_pin_bending_stiff / _loose)."""
+    """Added output fields and the rows they support (beam_*_path, beam_*_hooks, rear_pin_bending_stiff / _loose).
+
+    SliderBeamSim.run puts the rows in the output field `proposed_rows`, not in the scorecard: where they belong
+    (slider_beam's checks, rows built in core, or fields only) is parked for Gabriel (ops/parked/TRIG-22.md),
+    because each choice edits an existing test."""
     lim = design.limits
     lists = path_lists(cs)
-    pm = beam_path_max(design, cad, lists)
-    model = RearPinModel(design)
-    rp = (rear_pin_on_path(design, model, lists["hooks_to_rear_stop"], "hooks_to_rear_stop", cs)
-          if "hooks_to_rear_stop" in lists else None)
-    rpp = rear_pin_on_path(design, model, lists["points"], "points", cs) if "points" in lists else None
+    arrays = {k: PathArrays(v) for k, v in lists.items()}
+    pm = beam_path_max(design, cad, lists, arrays)
+    model = RearPinModel(design, supports=BOUNDS)
+    rp = (rear_pin_on_path(design, model, lists["hooks_to_rear_stop"], "hooks_to_rear_stop", cs,
+                           arrays["hooks_to_rear_stop"]) if "hooks_to_rear_stop" in lists else None)
+    rpp = (rear_pin_on_path(design, model, lists["points"], "points", cs, arrays["points"])
+           if "points" in lists else None)
     rows: list[CheckResult] = []
     by = {m.path: m for m in pm}
     for path, tag, label in (("points", "path", "every point of carriage_statics `points` (CAD Load kink curve)"),

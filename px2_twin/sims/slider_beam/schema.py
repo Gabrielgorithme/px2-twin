@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel
 
+from px2_twin.core.schema import CheckResult
+
 
 class FlankResult(BaseModel):
     name: str
@@ -44,6 +46,8 @@ class SliderBeamOutput(BaseModel):
     path_max: list["BeamPathMax"] = []
     rear_pin: "RearPinResult | None" = None
     rear_pin_points: "RearPinResult | None" = None  # the same on carriage_statics `points` (CAD Load kink curve)
+    # rows built from the fields above, NOT in the scorecard: where they belong is parked (ops/parked/TRIG-22.md)
+    proposed_rows: list[CheckResult] = []
 
 
 # ---- TRIG-22: path maxima and the rear pin in both planes. Added fields only; every field above is unchanged. ----

@@ -27,14 +27,16 @@ def asbuilt():
     df, _ = DRAW_SIM.run(d, cad, {})
     cs, _ = CAR_SIM.run(d, cad, {"draw_force": df})
     out, chk = BEAM_SIM.run(d, cad, {"carriage_statics": cs})
-    return cad, d, cs, out, {c.id: c for c in chk}
+    return cad, d, cs, out, {c.id: c for c in chk + out.proposed_rows}
 
 
 def test_old_rows_and_fields_are_first_and_unchanged(asbuilt):
-    """The three original rows keep their place, ids and values (STR-12.2 / CORE-09 figures)."""
+    """The scorecard keeps exactly the three original rows with their values (STR-12.2 / CORE-09 figures); the new
+    rows are only proposed (output field), not checks, until the parked row question is decided."""
     cad, d, cs, out, rows = asbuilt
+    _, chk = BEAM_SIM.run(d, cad, {"carriage_statics": cs})
+    assert [c.id for c in chk] == ["beam_flank_peak", "beam_dowel_bending", "beam_midarm_clash"]
     ids = list(rows)
-    assert ids[:3] == ["beam_flank_peak", "beam_dowel_bending", "beam_midarm_clash"]
     assert rows["beam_flank_peak"].value == 28.91 and rows["beam_flank_peak"].status == "PASS"
     assert rows["beam_dowel_bending"].value == 187.5
     assert set(ids[3:]) == {"beam_flank_peak_path", "beam_dowel_bending_path", "beam_flank_peak_hooks",
@@ -71,8 +73,8 @@ def test_rear_pin_rows_values_and_bounds(asbuilt):
     bands, support moved, path limited to `points`, x plane dropped."""
     _, _, cs, out, rows = asbuilt
     st, lo = rows["rear_pin_bending_stiff"], rows["rear_pin_bending_loose"]
-    assert st.value == pytest.approx(625.5, abs=0.15) and st.status == "FAIL"
-    assert lo.value == pytest.approx(1317.7, abs=0.15) and lo.status == "FAIL"
+    assert st.value == pytest.approx(629.7, abs=0.15) and st.status == "FAIL"
+    assert lo.value == pytest.approx(1329.9, abs=0.15) and lo.status == "FAIL"
     rp = out.rear_pin
     assert rp.path == "hooks_to_rear_stop" and rp.n_points == len(cs.hook_points) + len(cs.overtravel_points)
     b = {x.support: x for x in rp.bounds}
@@ -151,9 +153,9 @@ def test_rear_pin_converges_with_the_grid():
 def test_rows_absent_without_a_hook_path(asbuilt):
     """A check that cannot be computed does not exist: no hook path -> no _hooks or rear_pin rows."""
     cad, d, cs, _, _ = asbuilt
-    _, chk = BEAM_SIM.run(d, cad, {"carriage_statics": cs.model_copy(update={"hook_points": [],
+    out, _ = BEAM_SIM.run(d, cad, {"carriage_statics": cs.model_copy(update={"hook_points": [],
                                                                                "overtravel_points": []})})
-    ids = {c.id for c in chk}
+    ids = {c.id for c in out.proposed_rows}
     assert "beam_flank_peak_path" in ids and not ids & {"beam_flank_peak_hooks", "rear_pin_bending_stiff"}
 
 
@@ -162,8 +164,50 @@ def test_frozen_lever_rows():
     d = apply_overrides(load_preset("frozen_2026_11_29"), {})
     df, _ = DRAW_SIM.run(d, cad, {})
     cs, _ = CAR_SIM.run(d, cad, {"draw_force": df})
-    _, chk = BEAM_SIM.run(d, cad, {"carriage_statics": cs})
-    rows = {c.id: c for c in chk}
+    out, chk = BEAM_SIM.run(d, cad, {"carriage_statics": cs})
+    assert all(c.status == "PASS" for c in chk)  # the scorecard is unchanged on frozen
+    rows = {c.id: c for c in chk + out.proposed_rows}
     assert rows["beam_flank_peak"].value == 27.44 and rows["beam_flank_peak_hooks"].value == 31.36
-    assert rows["rear_pin_bending_stiff"].value == pytest.approx(636.1, abs=0.15)
-    assert rows["rear_pin_bending_loose"].value == pytest.approx(1341.5, abs=0.15)
+    assert rows["rear_pin_bending_stiff"].value == pytest.approx(644.2, abs=0.15)
+    assert rows["rear_pin_bending_loose"].value == pytest.approx(1367.4, abs=0.15)
+
+
+def test_path_max_equals_the_dense_maximum(asbuilt):
+    """pathmax.path_max (bounded search) returns the same maximum and point as evaluating every point densely."""
+    from px2_twin.sims.slider_beam.trig22 import PathArrays, path_lists
+
+    cad, d, cs, _, _ = asbuilt
+    mu = d.plates_sliders.mu
+    lists = path_lists(cs)
+    m = RP.RearPinModel(d, supports=RP.BOUNDS)
+    ev = ExistingBeamPath(d, cad)
+    for name in ("points", "hooks_to_rear_stop"):
+        pts = lists[name]
+        a = PathArrays(pts)
+        fast = m.path(a.C, a.ux, a.uz, a.N2, mu)
+        dense = [m.point(p.C_N, p.u_coupler, p.N2_N, mu) for _, p in pts]
+        for b in RP.BOUNDS:
+            i = int(np.argmax([r[b]["sigma_MPa"] for r in dense]))
+            assert fast[b]["i"] == i and fast[b]["sigma_MPa"] == pytest.approx(dense[i][b]["sigma_MPa"], rel=1e-12)
+            assert fast[b]["y"] == pytest.approx(dense[i][b]["y"], abs=1e-9)
+            assert fast[b]["sigma_x_MPa"] == pytest.approx(dense[i][b]["sigma_x_MPa"], rel=1e-12)
+        assert fast["sigma_z_MPa"] == pytest.approx(max(r["sigma_z_MPa"] for r in dense), rel=1e-12)
+        fe = ev.path(a.C, a.uz, a.N1, a.N2)
+        de = [ev.point(p.C_N, p.u_coupler, p.N1_N, p.N2_N) for _, p in pts]
+        for q in ("worst_flank_peak_MPa", "worst_bend_MPa"):
+            i = int(np.argmax([r[q] for r in de]))
+            assert fe[q][1] == i and fe[q][0] == pytest.approx(de[i][q], rel=1e-12)
+
+
+def test_friction_split_per_slider(asbuilt):
+    """Slot friction on the rear pin: total mu*|N2| (carriage_statics), each slider's share by its net z load."""
+    _, d, cs, _, _ = asbuilt
+    m = RP.RearPinModel(d, supports=RP.BOUNDS)
+    p = cs.overtravel_points[-1]
+    r = m.point(p.C_N, p.u_coupler, p.N2_N, 0.2)
+    f = r["friction_per_slider_N"]
+    assert sum(f.values()) == pytest.approx(0.2 * abs(p.N2_N), rel=1e-12)
+    assert len(f) == 4 and all(v >= 0 for v in f.values())
+    zq = m.z_solve(-p.C_N * p.u_coupler[1], -p.N2_N + p.C_N * p.u_coupler[1])["q"]
+    net = [abs(zq[mk].sum()) for mk in m.flank_masks]
+    assert [v / sum(f.values()) for v in f.values()] == pytest.approx([n / sum(net) for n in net], rel=1e-9)

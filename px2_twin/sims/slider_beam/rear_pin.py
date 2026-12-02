@@ -32,6 +32,7 @@ import numpy as np
 from scipy.linalg import cho_solve_banded, cholesky_banded
 
 from px2_twin.core.schema import DesignSpec
+from px2_twin.sims.slider_beam.pathmax import Basis, path_max, row_max
 
 # CAD, data/cad_snapshots/2026-12-01_asbuilt.json (CAD-02) y_extents: PlateMidarmV2_M-1 face y -2.0 (rear-pin end cut
 # to 2.5, midarm_and_handles_offsets.midarm_pair.per_plate) and PlateMidarmV2-2 0.5..3.0; face to face at y 0.5.
@@ -171,7 +172,8 @@ class RearPinModel:
     """Factorised once per design and grid step; `point()` evaluates one carriage pose."""
 
     def __init__(self, design: DesignSpec, dy: float | None = None,
-                 midarm_bands: tuple[tuple[float, float], ...] = CAD_MIDARM_BANDS):
+                 midarm_bands: tuple[tuple[float, float], ...] = CAD_MIDARM_BANDS,
+                 supports: tuple[str, ...] = tuple(SUPPORTS)):
         self.design = design
         ps = design.plates_sliders
         self.dy = float(design.solver.beam_dy_mm if dy is None else dy)
@@ -196,11 +198,44 @@ class RearPinModel:
         zm = self.z_sys.solve(self.mid_unit)
         zp = self.z_sys.solve(self.plate_unit)
         self._z_unit = (zm, zp)
+        # slot friction: one slider per flank band; its friction is mu * |net z load the slider passes|, spread
+        # uniformly over the flank where it bears on the pin
+        self.flank_masks = [_mask(g.y, a, b) for a, b in self.flanks.values()]
+        self.flank_unit = [band_load(g.y, [(a, b, 1.0)]) for a, b in self.flanks.values()]
+        self._Rm = np.array([zm["q"][m].sum() for m in self.flank_masks])
+        self._Rp = np.array([zp["q"][m].sum() for m in self.flank_masks])
         self.x_sys = {}
-        for name, (kind, clamp) in SUPPORTS.items():
+        self._x_mid = {}
+        self._x_fl = {}
+        for name in supports:
+            kind, clamp = SUPPORTS[name]
             nodes = _support_nodes(g, design, kind)
-            self.x_sys[name] = BeamSystem(g, np.zeros(len(g.y)), nodes, nodes if clamp else [])
-        self._x_mid = {k: s.solve(self.mid_unit)["M"] for k, s in self.x_sys.items()}
+            sys_ = self.x_sys[name] = BeamSystem(g, np.zeros(len(g.y)), nodes, nodes if clamp else [])
+            self._x_mid[name] = sys_.solve(self.mid_unit)["M"]
+            self._x_fl[name] = [sys_.solve(f)["M"] for f in self.flank_unit]
+        self._Bz = np.stack([zm["M"], zp["M"]])
+        self._basis_z = Basis(self._Bz)
+        self._basis_x = {name: Basis(self.x_basis(name)) for name in supports}
+
+    def friction(self, C, uz, N2, mu):
+        """Per-slider friction (N, +x while cocking), total mu*|N2| as carriage_statics, split in proportion to
+        |net z load| on each slider. Works on scalars or arrays (last axis = slider)."""
+        fm = -np.asarray(C) * np.asarray(uz)
+        fp = -np.asarray(N2) - fm
+        r = np.abs(np.multiply.outer(fm, self._Rm) + np.multiply.outer(fp, self._Rp))
+        tot = r.sum(axis=-1, keepdims=True)
+        return mu * np.abs(np.asarray(N2))[..., None] * r / np.where(tot > 0, tot, 1.0)
+
+    def coefficients(self, C, ux, uz, N2, mu) -> tuple[np.ndarray, np.ndarray]:
+        """Per point: Ax = (px_midarm, friction per slider) on the x bases, Az = (fm, fp) on the z bases."""
+        C, ux, uz, N2 = (np.atleast_1d(np.asarray(v, dtype=float)) for v in (C, ux, uz, N2))
+        fm = -C * uz
+        Ax = np.column_stack([-C * ux, self.friction(C, uz, N2, mu)])
+        Az = np.column_stack([fm, -N2 - fm])
+        return Ax, Az
+
+    def x_basis(self, support: str) -> np.ndarray:
+        return np.stack([self._x_mid[support], *self._x_fl[support]])
 
     def z_solve(self, fm: float, fp: float) -> dict:
         zm, zp = self._z_unit
@@ -216,26 +251,35 @@ class RearPinModel:
               supports: tuple[str, ...] = BOUNDS, extra_x: np.ndarray | None = None) -> dict:
         """One pose. Returns, per support case, the x-only and the resultant bending stress maxima and where."""
         g = self.g
-        fm = -C * u[1]
-        fp = -N2 - fm
-        z = self.z_solve(fm, fp)
-        px_mid = -C * u[0]
-        # slot friction on this pin, +x while cocking, total mu*|N2| as carriage_statics, shape = local |z load|
-        shape = np.abs(z["q"]) * self.flank_mask
-        fric = mu * abs(N2) * shape / shape.sum() if shape.sum() > 0 else np.zeros(len(g.y))
+        Ax, Az = self.coefficients(C, u[0], u[1], N2, mu)
+        ax, az = Ax[0], Az[0]
+        Mz = az @ self._Bz
         c = g.d / 2.0 / g.i_pin
-        out: dict = dict(px_midarm_N=float(px_mid), friction_N=float(fric.sum()), fz_midarm_N=float(fm),
-                         sigma_z_MPa=float(np.max(np.abs(z["M"])) * c))
+        out: dict = dict(px_midarm_N=float(ax[0]), friction_N=float(ax[1:].sum()), fz_midarm_N=float(az[0]),
+                         friction_per_slider_N=dict(zip(self.flanks, map(float, ax[1:]))),
+                         sigma_z_MPa=float(np.max(np.abs(Mz)) * c))
         for s in supports:
-            mx = px_mid * self._x_mid[s]
-            fx = fric if extra_x is None else fric + extra_x
-            if np.any(fx):
-                mx = mx + self.x_sys[s].solve(fx)["M"]
+            mx = ax @ self.x_basis(s)
+            if extra_x is not None and np.any(extra_x):
+                mx = mx + self.x_sys[s].solve(extra_x)["M"]
             sig_x = np.abs(mx) * c
-            sig_r = np.hypot(mx, z["M"]) * c
+            sig_r = np.hypot(mx, Mz) * c
             ix, ir = int(np.argmax(sig_x)), int(np.argmax(sig_r))
             out[s] = dict(sigma_x_MPa=float(sig_x[ix]), y_x=float(self.y_ends[ix]),
                           sigma_MPa=float(sig_r[ir]), y=float(self.y_ends[ir]))
+        return out
+
+    def path(self, C, ux, uz, N2, mu: float, supports: tuple[str, ...] = BOUNDS) -> dict:
+        """Maximum over a whole path (arrays of points), exact (pathmax.path_max), per support, and z alone."""
+        Ax, Az = self.coefficients(C, ux, uz, N2, mu)
+        c = self.g.d / 2.0 / self.g.i_pin
+        vz, pz, _ = path_max([(Az, self._basis_z)])
+        out: dict = dict(sigma_z_MPa=vz * c, i_z=pz)
+        for s in supports:
+            bx = self._basis_x[s]
+            v, p, col = path_max([(Ax, bx), (Az, self._basis_z)])
+            vx, _ = row_max([(Ax[p], bx.B)])
+            out[s] = dict(sigma_MPa=v * c, i=p, y=float(self.y_ends[col]), sigma_x_MPa=vx * c)
         return out
 
 

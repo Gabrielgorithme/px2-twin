@@ -168,7 +168,7 @@ class SliderBeamSim(SimModule):
     name = "slider_beam"
     label = "Dowel & Flank Beam-on-Springs (Y)"
     plane = "Y"
-    version = "1.1.0"  # TRIG-22: path maxima and the rear pin in both planes (fields and rows added only)
+    version = "1.1.0"  # TRIG-22: path maxima and the rear pin in both planes (fields added only)
     requires = ["carriage_statics"]
     design_sections = ("carriage", "plates_sliders", "lever", "limits", "solver")
     OutputModel = SliderBeamOutput
@@ -288,12 +288,13 @@ class SliderBeamSim(SimModule):
                 fix_id="#9",
             ),
         ]
-        # TRIG-22: added fields and rows only; everything above is computed as before and not changed.
+        # TRIG-22: added fields only; everything above is computed as before and not changed. The rows the new
+        # fields support go to `proposed_rows`, not to the scorecard, until Gabriel decides where they belong
+        # (ops/parked/TRIG-22.md: each option edits an existing test).
         from px2_twin.sims.slider_beam.trig22 import extend
 
         extra, rows = extend(self.name, design, cad, cs)
-        out = out.model_copy(update=extra)
-        checks += rows
+        out = out.model_copy(update=dict(extra, proposed_rows=rows))
         return out, checks
 
 
