@@ -26,7 +26,7 @@ preset was changed.
 - **The dry contact (μ 0.30) fails R4, R7 and R8 on every route: the release relies on oil** (R4, R7 unchanged from
   TRIG-11; R8 at μ 0.30 fails since TRIG-12's pull model, 58–73 N against 45).
 - **R8 fails at μ 0.15 on every route, nominal, 517 N** (34.32 / 35.48 / 36.20 N on c / a / b). Before the TRIG-12 merge
-  the twin reported the legacy pull (24.89 / 27.14 / 28.42 N) and only the 600 N overload failed. R8 no longer separates
+  the twin reported the legacy pull (24.89 / 27.14 / 28.42 N) and only the 600 N overload failed, on (a) and (b). R8 no longer separates
   the routes; the pull budget is TRIG-04's (`pull_model.md`). On v3a16 and v3c17 the governing model is
   `statics_cad_seat`, whose arm is the CAD groove's 9.0831 about the z 16 bore whatever the design (request
   SUP-1796183840; v3c17 with its own contact arm: 31.96 N, still a FAIL).
@@ -509,11 +509,14 @@ by ≤ 0.00016 mm, the pull by ≤ 0.01 N, the hold angle not at all: TRIG-01's 
 (16 lattice steps; mc777_193 517 N at step /4) and R4 by 0.0006 mm between levels, in both directions (mc777_102:
 4.3286 / 4.3286 / 4.3318° at /1, /2, /4; before the TRIG-12 merge 4.3318° at every level). Twelve v3b16 μ 0.30 runs
 moved; nothing else did. No status depends on it (those runs fail R7 at 4.24–4.48° and R4 at 0.20–0.24 mm with
-margins over 60 × the spread). Request SUP-1796188280; not fixed here.
+margins over 60 × the spread). Against TRIG-01's stated tolerance (`convergence.md` §8.3: break 0.001°, R4 0.001 mm,
+pull 0.05 N) the break **exceeds it by 3.9 ×**; R4 and pull are within. Request SUP-1796188280; not fixed here (it is
+the merged pull statics, not this task's geometry).
 
 **The as-built hold angle depends on the outline chord**: 36.58° at chord 0.002 mm, 38.18° at 0.0005 (hand check from the
 true arcs 37.4°, §3). It is the facet normal of the R 0.25 fillet; it was so before the merge as well and the earlier
-version of this table did not list the hold. Status unchanged (R6 needs ≤ −2°). The envelope N_st is 4–5 % lower at
+version of this table did not list the hold. TRIG-01's hold tolerance is 0.01° (set on the v3 feature contacts, before polygon contacts existed): the as-built
+polygon contact **exceeds it by 160 ×**. Status unchanged (R6 needs ≤ −2°, margin 38°). The envelope N_st is 4–5 % lower at
 the finer chord, so the default chord gives the larger force for the sear tail (§3.1).
 
 **Not step-independent: the closing push angle** (latching phase, `relax()`, which TRIG-01 did not touch).
