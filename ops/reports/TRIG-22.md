@@ -1,6 +1,6 @@
 # TRIG-22 Rear carriage pin: bending from the midarm pull, and slider_beam over the cocking path to the rear stop
 
-Branch `task/TRIG-22`, 8 commits ahead of origin/main, 2026-12-02. State: **re-parked** on the row/test question,
+Branch `task/TRIG-22`, 8 commits ahead of origin/main (7 before this fix-up), 2026-12-02. State: **re-parked** on the row/test question,
 which is for Gabriel (SUP 03:05). Everything that edits no existing test is done.
 
 ## Result
