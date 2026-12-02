@@ -1030,7 +1030,12 @@ def _root_diag(root_m: RootModel, rs: dict, s_arr, m_arr, ei: float, ea: float, 
         p = clamp + t0 * sq + n0 * float(np.interp(sq, s_nodes, w))
         limb_xy_root.append([round(float(p[0]), 2), round(float(p[1]), 2)])
     per = 1.0 / nl
-    return dict(
+    prof = None
+    if root_m.opt.record_profile:  # STR-08: raw root state for the contact study (both limbs of a cam)
+        prof = dict(s=[float(x) for x in s_nodes], w=[float(x) for x in w], th=[float(x) for x in th],
+                    s_eval=[float(x) for x in s_e], m_stat=[float(x) for x in rs['m_stat']], p_comp=p_comp,
+                    contacts=[list(c_) for c_ in rs['contacts']], ei=float(ei), ea=float(ea), nl=int(nl))
+    out_d = dict(
         U_root_J=float(rs["energy"]) * 2.0 / 1000.0,
         strain_root_pct=strain_root,
         strain_total_root_pct=strain_total_root,
@@ -1061,6 +1066,9 @@ def _root_diag(root_m: RootModel, rs: dict, s_arr, m_arr, ei: float, ea: float, 
         gap_to_screw_head_mm=float(g.screw_head_n - plus_face.max()),
         limb_xy_root=limb_xy_root,
     )
+    if prof is not None:
+        out_d['profile'] = prof
+    return out_d
 
 
 SIM = DrawForceSim()
