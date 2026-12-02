@@ -72,3 +72,34 @@ the kink inward (lower hook force, STR-09 +14 N per mm kink y), approximated by 
 3. Write `docs/strings/plate_slider_notch.md` and `ops/reports/STR-16.md`; run only
    `pytest px2_twin/sims/carriage_statics tests/test_drift.py tests/test_line_endings.py`; submit.
 4. Decisions to log: load model (compatible pressures), far field not halved, 600 N read two ways, d nominal 0.5.
+
+## Level-2 study FINISHED (session 1, 06:16) — `docs/strings/plate_slider_notch_metrics.json` committed
+Rebuild summary: `python -m px2_twin.sims.carriage_statics.plate_notch_fe --summarise-only`. Wall 6592 s, 4 workers.
+
+Convergence, E 35 rear stop, VM notch peak L0/L1/L2 (MPa): channel bottom 277.9 / 394.5 / 384.9 (last halving −2.4 %);
+no sliding 377.4 / 473.6 / 446.6 (−5.7 %). Outside-footprint VM still +11–12 % on the last halving; max principal
+−21 % / +18 %: state as not fully converged. dof 42 945 / 83 754 / 246 279. u_s min −0.163 mm (< 0.6 MidPlate gap).
+
+L2, scaled from E 40 by |F| (scaling checked: E 35 direct 0.01 %, full draw ≤ 1.5 %), VM notch peak MPa:
+| case | channel bottom | no sliding |
+|---|---|---|
+| E30 rear stop | 329.9 | 382.8 |
+| E35 rear stop | 384.9 | 446.6 |
+| E40 rear stop | 439.9 | 510.4 |
+| E35 full draw | 360.9 | 418.7 |
+| 600 N on hooks | 377.8 | 438.4 |
+| E35 × 600/517 | 446.7 | 518.3 |
+- 6061-T6 (240): fails every case, both seats.
+- 7075-T6 (503, task value): passes the channel-bottom seat everywhere (worst SF 1.13); fails the no-sliding seat at
+  E 40 (SF 0.985) and at 600/517 (0.97). Against B209 plate min 455: fails no-sliding from E 35 (0.98) up.
+- Fatigue 7075, 1e5, R 0, on max principal 236.9 MPa: SF 1.49–1.53 smooth, 1.28–1.32 with ka 0.838.
+- Footprint sensitivity, E 40, L1 (d = w): no sliding 1016.6 (0.25) / 541.3 (0.5) / 283.8 (1.0) / 269.6 (1.9);
+  channel bottom 723.0 / 450.8 / 237.3 / 258.3. The peak is the cord's bearing at the sharp edge.
+- Split at L1 no sliding E40: x only 810.2, side only 621.0, both 541.3 (the components partly cancel; peak is the
+  in-plane bearing on the 1.0 × 0.5 mm wall footprint). Bonded spacer: 540.2 (vs 541.3 contact): support model
+  does not matter at the notch.
+- So: neither material passes everywhere with the sharp edge → the two alternatives are the edge rounds
+  (R0.5 ≈ d 0.5 now; R1.0 ≈ d 1.0: 284 MPa worst at E40 → 7075 SF 1.77, 6061 still fails). Write them up with the
+  kink-y effect (round r moves the kink inward by r; STR-09 ~14 N/mm lower hook force). File a CAD request for the
+  round on PlateSliderV3 / _M outer notch edge (CAD-14 already sets 7075).
+Remaining: doc §6/§7 with these numbers, report STR-16.md, rerun the test file once, submit.
