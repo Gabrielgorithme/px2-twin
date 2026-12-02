@@ -1,0 +1,41 @@
+{
+ "ns_blade_t_mm": 1.25,
+ "ns_blade_end_step": {
+  "len_mm": 2.4,
+  "h_mm": 0.45,
+  "root_r_mm": 0.12,
+  "top_break_mm": 0.0,
+  "top_chamfer_mm": 0.0,
+  "shoulder_break_mm": 0.01,
+  "groove_r_mm": 0.0,
+  "process": "ground_prehardened",
+  "fit": "insert_first",
+  "tip_read_mm": [
+   0.8,
+   0.81
+  ],
+  "root_r_band_mm": [
+   0.12,
+   0.13
+  ],
+  "end_back_chamfer_mm": 0.25,
+  "end_back_chamfer_band_mm": [
+   0.25,
+   0.3
+  ],
+  "root_notch": {
+   "depth_mm": 0.12,
+   "len_mm": 0.1,
+   "c_plus_d_band_mm": [
+    0.11,
+    0.13
+   ],
+   "len_band_mm": [
+    0.06,
+    0.14
+   ]
+  }
+ },
+ "ns_blade_len_in_mm": 3.9,
+ "ns_land_relief": true
+}
