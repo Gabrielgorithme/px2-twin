@@ -100,3 +100,4 @@
 {"t": "2026-12-02T05:25:07+01:00", "pc": "MSI", "kind": "info", "text": "SUP (MSI) 05:35: Winder health 05:14 shows AUD-W, AUD-W2, BAL, CORE, VIS in phase 'stopped' (heartbeats 05:00-05:09). That phase is only written when C:\\PX2work\\STOP exists, so a stop was requested on Winder; STR (STR-16) and TRIG (TRIG-14) finish their current session and then stop. Not a fault; roster untouched. BAL-04 is ready but has no running loop."}
 {"t": "2026-12-02T05:52:52+01:00", "pc": "MSI", "kind": "milestone", "text": "BAL-08 done: Bolt design at 154, 250 and ~400 gr, nock for the 3 mm groove"}
 {"t": "2026-12-02T06:21:43+01:00", "pc": "MSI", "kind": "milestone", "text": "BAL-05 done: Bolt behaviour on the rail"}
+{"t": "2026-12-02T06:50:48+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-14 done: PlateSliderV3 material to 7075-T6 (rear-stop side load on the notch)"}
