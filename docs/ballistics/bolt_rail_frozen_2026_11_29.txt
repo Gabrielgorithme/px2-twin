@@ -28,48 +28,48 @@ first station with wall contact: travel 0.99 mm; 2 sin(theta) over the stroke 0.
 
 ## 2. Bolt speed with the friction (BAL-03 rerun with the drag on the nock; second pass of the coupling)
 bolt  walls  mu   v_frictionless  v      dv     KE0     KE     dKE    W_wall  W_floor(1st/2nd pass)  residual   (m g mu over the stroke)
-B154  drawn 0.1   58.404        58.294 -0.109  17.019  16.956 -0.064   0.074   0.000 /  0.000         +3.2e-05   (0.0014)
-B154  drawn 0.2   58.404        58.185 -0.219  17.019  16.892 -0.127   0.148   0.000 /  0.000         +2.1e-05   (0.0028)
-B154  drawn 0.3   58.404        58.075 -0.328  17.019  16.828 -0.191   0.222   0.000 /  0.000         +1.9e-05   (0.0042)
-B154  drawn 1.0   58.404        58.075 -0.329  17.019  16.828 -0.191   0.222   0.001 /  0.001         +2.8e-05   (0.0140)
+B154  drawn 0.1   58.404        58.269 -0.135  17.019  16.941 -0.078   0.074   0.018 /  0.019         +1.8e-04   (0.0014)
+B154  drawn 0.2   58.404        57.972 -0.431  17.019  16.769 -0.250   0.148   0.134 /  0.192         +3.2e-05   (0.0028)
+B154  drawn 0.3   58.404        57.644 -0.760  17.019  16.579 -0.440   0.222   0.389 /  0.012         +2.0e-04   (0.0042)
+B154  drawn 1.0   58.404        57.797 -0.607  17.019  16.667 -0.352   0.222   1.300 /  0.037         +8.8e-04   (0.0140)
 B154  cut   0.1   58.404        58.392 -0.012  17.019  17.012 -0.007   0.000   0.009 /  0.009         +1.8e-04   (0.0014)
 B154  cut   0.2   58.404        58.380 -0.023  17.019  17.006 -0.014   0.000   0.018 /  0.018         +1.6e-05   (0.0028)
 B154  cut   0.3   58.404        58.369 -0.035  17.019  16.999 -0.020   0.000   0.026 /  0.026         +4.6e-05   (0.0042)
-B250  drawn 0.1   47.438        47.361 -0.077  18.230  18.171 -0.059   0.064   0.000 /  0.000         +6.3e-05   (0.0023)
-B250  drawn 0.2   47.438        47.284 -0.154  18.230  18.112 -0.118   0.129   0.000 /  0.000         +1.4e-05   (0.0045)
-B250  drawn 0.3   47.438        47.206 -0.232  18.230  18.052 -0.178   0.193   0.000 /  0.000         +4.4e-05   (0.0068)
-B250  drawn 1.0   47.438        47.206 -0.232  18.230  18.052 -0.178   0.193   0.002 /  0.002         +5.9e-05   (0.0227)
+B250  drawn 0.1   47.438        47.250 -0.188  18.230  18.086 -0.144   0.064   0.090 /  0.090         +1.8e-05   (0.0023)
+B250  drawn 0.2   47.438        47.170 -0.268  18.230  18.025 -0.205   0.129   0.414 /  0.009         +2.0e-04   (0.0045)
+B250  drawn 0.3   47.438        47.124 -0.314  18.230  17.989 -0.241   0.193   0.800 /  0.015         +1.9e-04   (0.0068)
+B250  drawn 1.0   47.438        47.128 -0.310  18.230  17.993 -0.237   0.193   2.647 /  0.047         +2.6e-04   (0.0227)
 B250  cut   0.1   47.438        47.427 -0.011  18.230  18.221 -0.009   0.000   0.010 /  0.010         +4.1e-05   (0.0023)
 B250  cut   0.2   47.438        47.415 -0.023  18.230  18.212 -0.017   0.000   0.020 /  0.020         +3.9e-05   (0.0045)
 B250  cut   0.3   47.438        47.404 -0.034  18.230  18.204 -0.026   0.000   0.029 /  0.029         +3.4e-05   (0.0068)
-B400  drawn 0.1   38.056        38.003 -0.053  18.769  18.717 -0.052   0.054   0.000 /  0.000         +3.5e-05   (0.0036)
-B400  drawn 0.2   38.056        37.950 -0.106  18.769  18.665 -0.104   0.108   0.001 /  0.001         +3.5e-05   (0.0073)
-B400  drawn 0.3   38.056        37.897 -0.159  18.769  18.613 -0.156   0.162   0.001 /  0.001         +2.9e-05   (0.0109)
-B400  drawn 1.0   38.056        37.896 -0.160  18.769  18.612 -0.157   0.162   0.003 /  0.003         +2.0e-05   (0.0363)
+B400  drawn 0.1   38.056        37.908 -0.147  18.769  18.624 -0.145   0.054   0.094 /  0.004         +3.8e-05   (0.0036)
+B400  drawn 0.2   38.056        37.933 -0.123  18.769  18.648 -0.121   0.108   0.401 /  0.015         +2.2e-05   (0.0073)
+B400  drawn 0.3   38.056        37.873 -0.183  18.769  18.589 -0.180   0.162   0.023 /  0.006         +1.9e-05   (0.0109)
+B400  drawn 1.0   38.056        37.814 -0.242  18.769  18.531 -0.238   0.162   0.078 /  0.013         +2.2e-05   (0.0363)
 B400  cut   0.1   38.056        38.044 -0.012  18.769  18.757 -0.012   0.000   0.013 /  0.013         +3.5e-05   (0.0036)
 B400  cut   0.2   38.056        38.032 -0.024  18.769  18.745 -0.024   0.000   0.025 /  0.025         +3.6e-05   (0.0073)
 B400  cut   0.3   38.056        38.020 -0.036  18.769  18.734 -0.035   0.000   0.037 /  0.037         +2.9e-05   (0.0109)
 
-## 3. Bolt on the trough (pitch model, second pass, compliant string at the nock: 2T/U up, 2T/u down onto the wall tops, capped at mu_nock F, contact point with slip memory); BoltSpring as drawn (k assumed); string-tang friction mu_nock = mu (1.0 row: string 0.3). Walls as drawn: the string is taken to climb the square rear step freely (geometric clearance, no step load; see section 5).
+## 3. Bolt on the trough (pitch model, second pass, taut string at the nock (rail.TautString: 2T/U where nothing carries it; walls as drawn: 2T/u held below the wall tops, the leg toward the free z above them), capped at mu_nock F, contact point with slip memory); BoltSpring as drawn (k assumed); string-tang friction mu_nock = mu (1.0 row: string 0.3). Walls as drawn: the string is taken to climb the square rear step freely (geometric clearance, no step load; see section 5).
 bolt  walls  mu   lift front  lift rear  first lift at  theta exit (rate)     theta guide exit  rear z at guide exit  N_floor peak  M up / down max   face margin  spring  f_z face max (at travel)  moment sign (travel ranges)
-B154  drawn 0.1      1.044      1.296          1.19   -0.357 (  +174/s)   -0.348    +1.153        2.3    261 /     0     1.226    0.0  14.83 (115.21)  0.0-144.5 up
-B154  drawn 0.2      1.044      1.296          1.19   -0.357 (  +166/s)   -0.349    +1.153        2.3    261 /     0     1.226    0.0  14.82 (115.13)  0.0-144.6 up
-B154  drawn 0.3      1.043      1.296          1.19   -0.357 (  +162/s)   -0.349    +1.153        2.3    261 /     0     1.226    0.0  14.82 (115.05)  0.0-144.6 up
-B154  drawn 1.0      1.041      1.296          1.22   -0.359 (  +160/s)   -0.351    +1.151        2.2    261 /     0     1.226    0.0  14.82 (115.04)  0.0-144.6 up
+B154  drawn 0.1      1.055      2.243          1.35   +0.099 (   -10/s)   +0.098    +0.009      153.9    261 /   170     0.978    0.0  24.03 (113.92)  0.0-8.3 up; 8.3-144.7 down
+B154  drawn 0.2      2.416      4.789          1.36   +0.234 (  -158/s)   +0.226    +0.284      680.6    261 /   390     0.888    0.0  47.03 (118.33)  0.0-10.8 up; 16.7-114.2 down; 114.3-130.5 up; 130.9-136.9 down; 137.1-144.6 up
+B154  drawn 0.3      4.378      7.871          1.36   +0.934 ( +1020/s)   +0.986    +0.001      102.3    441 /   377     0.052    0.0  68.76 (120.38)  0.0-19.3 up; 19.5-107.3 down; 107.5-144.7 up
+B154  drawn 1.0      4.111      7.356          1.40   +0.862 (  +840/s)   +0.905    +0.142       99.3    430 /   336     0.143    0.0  69.27 (119.62)  0.0-19.6 up; 19.8-106.1 down; 106.2-144.7 up
 B154  cut   0.1      0.268      0.017          1.19   +0.500 (  +218/s)   +0.511    -0.144        2.3    365 /     0     1.226    0.0   2.76 (140.26)  0.0-144.7 up
 B154  cut   0.2      0.267      0.017          1.19   +0.499 (  +214/s)   +0.509    -0.143        2.3    365 /     0     1.226    0.0   2.75 (140.24)  0.0-144.7 up
 B154  cut   0.3      0.267      0.017          1.19   +0.497 (  +212/s)   +0.508    -0.142        2.3    364 /     0     1.226    0.0   2.74 (140.22)  0.0-144.7 up
-B250  drawn 0.1      1.110      1.312          1.28   -0.355 (  +243/s)   -0.341    +1.169        2.8    354 /     0     1.226    0.0  18.57 (121.36)  0.0-144.6 up
-B250  drawn 0.2      1.109      1.312          1.29   -0.355 (  +240/s)   -0.341    +1.169        2.8    354 /     0     1.226    0.0  18.56 (121.23)  0.0-144.6 up
-B250  drawn 0.3      1.108      1.312          1.29   -0.355 (  +239/s)   -0.341    +1.167        2.8    354 /     0     1.226    0.0  18.55 (121.14)  0.0-144.7 up
-B250  drawn 1.0      1.104      1.311          1.31   -0.357 (  +237/s)   -0.343    +1.165        2.7    355 /     0     1.226    0.0  18.56 (121.00)  0.0-144.7 up
+B250  drawn 0.1      1.558      3.309          1.53   -0.102 (  -409/s)   -0.127    +0.334      741.5    354 /   359     0.956    0.0  21.54 ( 10.23)  0.0-10.3 up; 10.4-144.8 down
+B250  drawn 0.2      4.037      7.272          1.53   +0.472 ( +2519/s)   +0.612    -0.233     1766.3    354 /   479    -0.149    0.0  43.83 ( 10.24)  0.0-12.8 up; 19.2-20.0 down; 20.0-22.8 up; 22.9-117.1 down; 117.3-144.8 up
+B250  drawn 0.3      5.512      9.528          1.53   +0.186 ( +3154/s)   +0.375    +0.975       96.6    354 /   498    -1.699    0.0  55.86 ( 10.25)  0.0-13.0 up; 18.5-20.0 down; 20.1-23.5 up; 23.6-114.9 down; 115.0-144.8 up
+B250  drawn 1.0      5.233      8.523          1.53   -0.250 ( +1986/s)   -0.131    +2.709       87.4    423 /   205    -2.598    0.0  50.20 (125.34)  0.0-13.0 up; 18.8-20.0 down; 20.5-23.9 up; 24.0-29.7 down; 30.0-41.1 up; 41.7-102.1 down ...
 B250  cut   0.1      0.240      0.009          1.28   +0.438 (  +163/s)   +0.448    -0.132        2.8    354 /     0     1.226    0.0   1.74 (  0.18)  0.0-144.8 up
 B250  cut   0.2      0.239      0.009          1.29   +0.437 (  +161/s)   +0.446    -0.131        2.8    354 /     0     1.226    0.0   1.74 (  0.18)  0.0-144.8 up
 B250  cut   0.3      0.239      0.009          1.29   +0.436 (  +161/s)   +0.445    -0.131        2.8    354 /     0     1.226    0.0   1.74 (  0.18)  0.0-144.8 up
-B400  drawn 0.1      1.362      1.362          1.03   -0.472 (   +39/s)   -0.469    +1.510        3.7    450 /     0     1.113    0.0  10.64 (128.70)  0.0-144.6 up
-B400  drawn 0.2      1.268      1.333          1.03   -0.430 (  +189/s)   -0.417    +1.399        3.7    450 /     0     1.193    0.0  17.58 (131.54)  0.0-144.6 up
-B400  drawn 0.3      1.241      1.332          1.04   -0.411 (  +275/s)   -0.391    +1.343        3.7    450 /     0     1.220    0.0  19.34 (134.03)  0.0-144.6 up
-B400  drawn 1.0      1.237      1.331          1.05   -0.412 (  +280/s)   -0.392    +1.337        3.6    450 /     0     1.222    0.0  19.41 (133.52)  0.0-144.6 up
+B400  drawn 0.1      2.509      4.051          1.40   -0.086 (  +740/s)   -0.032    +1.646       49.2    450 /    40    -0.387    0.0  30.45 ( 11.34)  0.0-12.1 up; 12.2-14.7 down; 23.1-25.2 up; 25.3-35.4 down; 35.4-49.3 up; 50.6-88.0 down ...
+B400  drawn 0.2      5.433      8.315          1.40   -0.197 ( +2514/s)   +0.175    +2.948       70.6    450 /   151    -2.522    0.0  63.48 ( 11.39)  0.0-14.6 up; 20.7-23.1 down; 23.1-28.5 up; 28.6-35.4 down; 35.4-46.2 up; 46.6-99.5 down ...
+B400  drawn 0.3      0.260      0.368          1.40   -0.431 (  -195/s)   -0.448    +0.401       17.6    450 /   162     1.203    0.0  15.86 (  0.75)  0.0-1.6 up; 10.2-144.5 down
+B400  drawn 1.0      0.273      0.388          1.40   -0.471 (  -195/s)   -0.487    +0.427       16.9    450 /   168     1.171    0.0  15.86 (  0.75)  0.0-1.6 up; 10.2-144.4 down
 B400  cut   0.1      0.306      0.006          1.03   +0.550 (  +166/s)   +0.562    -0.170        3.7    450 /     0     1.226    0.0   2.18 (  0.23)  0.0-144.9 up
 B400  cut   0.2      0.305      0.006          1.03   +0.548 (  +164/s)   +0.560    -0.169        3.7    450 /     0     1.226    0.0   2.18 (  0.23)  0.0-144.9 up
 B400  cut   0.3      0.304      0.006          1.04   +0.546 (  +163/s)   +0.558    -0.169        3.7    450 /     0     1.226    0.0   2.18 (  0.23)  0.0-144.8 up
@@ -77,14 +77,14 @@ B400  cut   0.3      0.304      0.006          1.04   +0.546 (  +163/s)   +0.558
 ### B154 (7075-T6, 196.5 mm, 9.979 g = 154.0 gr; CoM 99.2 from the rear face, I_g 27635 g mm^2)
 BAL-03 frictionless: v 58.404 m/s, KE 17.019 J, exit 8.193 ms; as merged (rail mu 0.2 x m g): v 58.399, KE 17.017; residual -1.00e-05 J; peak F on the bolt 298 N
 drawn rigid-string bound, mu 0.2, no spring: front lift 1.867, rear 0.896, pitch at exit +1.409 deg
-drawn compliant string, mu 0.2, no spring: front lift 1.045, rear lift 1.296, pitch at exit -0.357 deg (+167 deg/s), at guide exit -0.349; string-tang friction 0: front 0.986, rear 0.987, exit -0.772 deg
+drawn compliant string, mu 0.2, no spring: front lift 2.473, rear lift 4.780, pitch at exit +0.378 deg (-166 deg/s), at guide exit +0.369; string-tang friction 0: front 0.986, rear 0.987, exit -0.772 deg
 drawn spring lowered onto the tang (hump x -174.13, tang top at rest 27.524; drawn 28.200), k 5.0 N/mm, mu 0.2, compliant string:
-    P0  0.0 N: gap max front 1.045 rear 1.296, first lift at 1.19 mm, spring peak 0.0 N, floor friction 0.2 mJ
-    P0  0.5 N: gap max front 1.097 rear 1.305, first lift at 1.14 mm, spring peak 0.5 N, floor friction 1.7 mJ
-    P0  1.0 N: gap max front 1.176 rear 1.318, first lift at 0.72 mm, spring peak 1.0 N, floor friction 3.3 mJ
-    P0  2.0 N: gap max front 1.362 rear 1.371, first lift at 0.00 mm, spring peak 2.0 N, floor friction 6.5 mJ
-    P0  5.0 N: gap max front 1.371 rear 1.371, first lift at 0.00 mm, spring peak 5.0 N, floor friction 15.9 mJ
-    P0 10.0 N: gap max front 1.728 rear 1.266, first lift at 0.00 mm, spring peak 10.0 N, floor friction 31.6 mJ
+    P0  0.0 N: gap max front 2.473 rear 4.780, first lift at 1.36 mm, spring peak 0.0 N, floor friction 134.1 mJ
+    P0  0.5 N: gap max front 2.468 rear 4.680, first lift at 1.24 mm, spring peak 0.5 N, floor friction 136.1 mJ
+    P0  1.0 N: gap max front 2.444 rear 4.738, first lift at 0.72 mm, spring peak 1.0 N, floor friction 149.2 mJ
+    P0  2.0 N: gap max front 2.337 rear 4.925, first lift at 0.00 mm, spring peak 2.0 N, floor friction 191.0 mJ
+    P0  5.0 N: gap max front 1.993 rear 5.335, first lift at 0.00 mm, spring peak 5.0 N, floor friction 358.3 mJ
+    P0 10.0 N: gap max front 2.541 rear 5.152, first lift at 0.00 mm, spring peak 10.0 N, floor friction 231.1 mJ
 cut   rigid-string bound, mu 0.2, no spring: front lift 2.019, rear 0.412, pitch at exit +2.288 deg
 cut   compliant string, mu 0.2, no spring: front lift 0.267, rear lift 0.017, pitch at exit +0.498 deg (+214 deg/s), at guide exit +0.508; string-tang friction 0: front 0.067, rear 0.000, exit +0.168 deg
 cut   spring lowered onto the tang (hump x -174.13, tang top at rest 27.524; drawn 28.200), k 5.0 N/mm, mu 0.2, compliant string:
@@ -98,14 +98,14 @@ cut   spring lowered onto the tang (hump x -174.13, tang top at rest 27.524; dra
 ### B250 (Ti-6Al-4V, 201.9 mm, 16.202 g = 250.0 gr; CoM 101.9 from the rear face, I_g 47544 g mm^2)
 BAL-03 frictionless: v 47.438 m/s, KE 18.230 J, exit 8.625 ms; as merged (rail mu 0.2 x m g): v 47.432, KE 18.225; residual -1.00e-06 J; peak F on the bolt 400 N
 drawn rigid-string bound, mu 0.2, no spring: front lift 1.718, rear 1.228, pitch at exit +0.917 deg
-drawn compliant string, mu 0.2, no spring: front lift 1.110, rear lift 1.312, pitch at exit -0.356 deg (+240 deg/s), at guide exit -0.342; string-tang friction 0: front 0.895, rear 0.895, exit -0.674 deg
+drawn compliant string, mu 0.2, no spring: front lift 3.453, rear lift 6.933, pitch at exit -0.082 deg (-1024 deg/s), at guide exit -0.143; string-tang friction 0: front 0.895, rear 0.895, exit -0.674 deg
 drawn spring lowered onto the tang (hump x -174.13, tang top at rest 27.524; drawn 28.200), k 5.0 N/mm, mu 0.2, compliant string:
-    P0  0.0 N: gap max front 1.110 rear 1.312, first lift at 1.29 mm, spring peak 0.0 N, floor friction 0.3 mJ
-    P0  0.5 N: gap max front 1.144 rear 1.318, first lift at 1.25 mm, spring peak 0.5 N, floor friction 1.8 mJ
-    P0  1.0 N: gap max front 1.174 rear 1.324, first lift at 1.21 mm, spring peak 1.0 N, floor friction 3.4 mJ
-    P0  2.0 N: gap max front 1.268 rear 1.347, first lift at 0.47 mm, spring peak 2.0 N, floor friction 6.6 mJ
-    P0  5.0 N: gap max front 1.405 rear 1.405, first lift at 0.00 mm, spring peak 5.0 N, floor friction 16.1 mJ
-    P0 10.0 N: gap max front 1.257 rear 1.256, first lift at 0.00 mm, spring peak 10.0 N, floor friction 31.9 mJ
+    P0  0.0 N: gap max front 3.453 rear 6.933, first lift at 1.53 mm, spring peak 0.0 N, floor friction 414.1 mJ
+    P0  0.5 N: gap max front 3.414 rear 6.527, first lift at 1.60 mm, spring peak 0.7 N, floor friction 394.8 mJ
+    P0  1.0 N: gap max front 3.456 rear 6.616, first lift at 1.53 mm, spring peak 1.1 N, floor friction 405.4 mJ
+    P0  2.0 N: gap max front 3.419 rear 6.692, first lift at 0.47 mm, spring peak 2.0 N, floor friction 418.0 mJ
+    P0  5.0 N: gap max front 2.867 rear 7.277, first lift at 0.00 mm, spring peak 5.0 N, floor friction 534.3 mJ
+    P0 10.0 N: gap max front 3.129 rear 7.151, first lift at 0.00 mm, spring peak 10.0 N, floor friction 546.5 mJ
 cut   rigid-string bound, mu 0.2, no spring: front lift 1.655, rear 0.284, pitch at exit +1.890 deg
 cut   compliant string, mu 0.2, no spring: front lift 0.239, rear lift 0.009, pitch at exit +0.436 deg (+161 deg/s), at guide exit +0.446; string-tang friction 0: front 0.048, rear 0.000, exit +0.123 deg
 cut   spring lowered onto the tang (hump x -174.13, tang top at rest 27.524; drawn 28.200), k 5.0 N/mm, mu 0.2, compliant string:
@@ -119,14 +119,14 @@ cut   spring lowered onto the tang (hump x -174.13, tang top at rest 27.524; dra
 ### B400 (carbon steel, 183.8 mm, 25.920 g = 400.0 gr; CoM 92.8 from the rear face, I_g 62205 g mm^2)
 BAL-03 frictionless: v 38.056 m/s, KE 18.769 J, exit 9.235 ms; as merged (rail mu 0.2 x m g): v 38.043, KE 18.756; residual 4.17e-07 J; peak F on the bolt 524 N
 drawn rigid-string bound, mu 0.2, no spring: front lift 2.262, rear 1.869, pitch at exit +1.033 deg
-drawn compliant string, mu 0.2, no spring: front lift 1.268, rear lift 1.333, pitch at exit -0.431 deg (+193 deg/s), at guide exit -0.417; string-tang friction 0: front 0.865, rear 0.865, exit -0.696 deg
+drawn compliant string, mu 0.2, no spring: front lift 3.176, rear lift 6.107, pitch at exit +0.319 deg (-924 deg/s), at guide exit +0.252; string-tang friction 0: front 0.865, rear 0.865, exit -0.696 deg
 drawn spring lowered onto the tang (hump x -174.13, tang top at rest 27.524; drawn 28.200), k 5.0 N/mm, mu 0.2, compliant string:
-    P0  0.0 N: gap max front 1.268 rear 1.333, first lift at 1.03 mm, spring peak 0.0 N, floor friction 0.6 mJ
-    P0  0.5 N: gap max front 1.310 rear 1.342, first lift at 1.01 mm, spring peak 0.5 N, floor friction 2.1 mJ
-    P0  1.0 N: gap max front 1.353 rear 1.357, first lift at 0.98 mm, spring peak 1.0 N, floor friction 3.7 mJ
-    P0  2.0 N: gap max front 1.403 rear 1.403, first lift at 0.80 mm, spring peak 2.0 N, floor friction 6.9 mJ
-    P0  5.0 N: gap max front 1.349 rear 1.349, first lift at 0.00 mm, spring peak 5.0 N, floor friction 16.5 mJ
-    P0 10.0 N: gap max front 1.154 rear 1.154, first lift at 0.00 mm, spring peak 10.0 N, floor friction 32.5 mJ
+    P0  0.0 N: gap max front 3.176 rear 6.107, first lift at 1.40 mm, spring peak 0.0 N, floor friction 401.2 mJ
+    P0  0.5 N: gap max front 3.104 rear 5.735, first lift at 1.42 mm, spring peak 1.1 N, floor friction 389.0 mJ
+    P0  1.0 N: gap max front 3.150 rear 5.409, first lift at 1.44 mm, spring peak 1.4 N, floor friction 365.4 mJ
+    P0  2.0 N: gap max front 3.225 rear 5.392, first lift at 0.80 mm, spring peak 2.2 N, floor friction 365.2 mJ
+    P0  5.0 N: gap max front 3.178 rear 5.509, first lift at 0.00 mm, spring peak 5.0 N, floor friction 392.1 mJ
+    P0 10.0 N: gap max front 2.916 rear 6.210, first lift at 0.00 mm, spring peak 10.0 N, floor friction 465.0 mJ
 cut   rigid-string bound, mu 0.2, no spring: front lift 2.038, rear 0.410, pitch at exit +2.354 deg
 cut   compliant string, mu 0.2, no spring: front lift 0.305, rear lift 0.006, pitch at exit +0.547 deg (+164 deg/s), at guide exit +0.558; string-tang friction 0: front 0.057, rear 0.000, exit +0.136 deg
 cut   spring lowered onto the tang (hump x -174.13, tang top at rest 27.524; drawn 28.200), k 5.0 N/mm, mu 0.2, compliant string:
@@ -137,8 +137,8 @@ cut   spring lowered onto the tang (hump x -174.13, tang top at rest 27.524; dra
     P0  5.0 N: gap max front 0.616 rear 0.014, first lift at 0.00 mm, spring peak 5.0 N, floor friction 47.1 mJ
     P0 10.0 N: gap max front 0.990 rear 0.024, first lift at 0.00 mm, spring peak 10.0 N, floor friction 70.8 mJ
 
-## 3a. The string-tang coupling in z decides the pitch answer (audit BAL-05.1 F1, F2, F3). No spring, floor mu 0.2, BAL-03 frictionless force.
-rigid: the string's z prescribed, infinitely stiff; face friction mu_nock F drags the tang (upper bound). compliant: massless string, 2T/U up, 2T/u down onto the wall tops, capped at mu_nock F, arm at the contact point (the model of record). arm@rest: compliant, but F's arm at the string's rest z (the audit's variant, reproduced). sat: largest trial |k dz| / (mu_nock F) (> 1: the face slipped). Tang root: F/A + |F e + f_z l_t| c / I, static, at the worst instant; x2: the bending part doubled / the whole stress doubled (step factor).
+## 3a. The string-tang coupling in z decides the pitch answer (audits BAL-05.1 F1-F3, BAL-05.2 F1). No spring, floor mu 0.2, BAL-03 frictionless force.
+rigid: the string's z prescribed, infinitely stiff; face friction mu_nock F drags the tang (upper bound). compliant: massless taut string (rail.TautString: 2T/U where nothing carries it; walls as drawn: 2T/u held below the wall tops, 2T (z_free - z_n)/U lifted off them), capped at mu_nock F, arm at the contact point (the model of record). swapped#2: walls as drawn with submission 2's linear law (2T/U below the rest z, 2T/u above it; wrong, audit BAL-05.2 F1), shown only to trace the change. arm@rest: compliant, but F's arm at the string's rest z (the audit's variant, reproduced). sat: largest trial |f| / (mu_nock F) (> 1: the face slipped). Tang root: F/A + |F e + f_z l_t| c / I, static, at the worst instant; x2: the bending part doubled / the whole stress doubled (step factor).
 bolt  walls  mu_nock  model      front    rear   theta exit  f_z max N (travel, F)    sat    tang root MPa static / x2 bend / x2 whole  yield
 B154  cut     0.00   rigid       0.067   0.000   +0.168      0.00 (  0.00,    0)    0.00      41 /   58 /   82   503
 B154  cut     0.02   rigid       0.245   0.008   +0.506      5.96 (  0.13,  298)    0.00      50 /   76 /  100   503
@@ -154,16 +154,17 @@ B154  cut     0.30   rigid       3.075   0.817   +3.338     89.38 (  0.13,  298)
 B154  cut     0.30   compliant   0.267   0.017   +0.498      2.75 (140.22,   72)    1.81      51 /   73 /  102   503
 B154  drawn   0.00   rigid       0.986   0.987   -0.772      0.00 (  0.00,    0)    0.00      39 /   60 /   78   503
 B154  drawn   0.02   rigid       0.052   0.012   -0.047      5.96 (  0.13,  298)    0.00      62 /  102 /  124   503
-B154  drawn   0.02   compliant   1.257   1.320   -0.464      4.83 (113.91,  241)    1.81      60 /   95 /  119   503
+B154  drawn   0.02   compliant   0.082   0.339   -0.083      4.69 (119.69,  235)   13.73      62 /  100 /  124   503
 B154  drawn   0.05   rigid       0.244   0.102   -0.121     14.90 (  0.13,  298)    0.00      81 /  139 /  163   503
-B154  drawn   0.05   compliant   1.091   1.297   -0.381     12.06 (113.91,  241)    1.83      78 /  131 /  156   503
+B154  drawn   0.05   compliant   0.355   1.041   -0.128     11.95 (117.29,  239)    6.75      77 /  132 /  154   503
 B154  drawn   0.10   rigid       0.750   0.333   +0.394     29.79 (  0.13,  298)    0.00     117 /  205 /  235   503
-B154  drawn   0.10   compliant   1.044   1.296   -0.357     14.84 (115.19,  241)    1.82      85 /  146 /  170   503
+B154  drawn   0.10   compliant   1.049   2.232   +0.097     24.13 (113.91,  241)    3.44     118 /  212 /  236   503
 B154  drawn   0.20   rigid       1.867   0.896   +1.409     59.59 (  0.13,  298)    0.00     200 /  371 /  400   503
-B154  drawn   0.20   compliant   1.045   1.296   -0.357     14.84 (115.19,  241)    1.82      85 /  146 /  170   503
-B154  drawn   0.20   arm@rest    1.146   1.365   -0.677      6.54 ( 65.49,   97)    1.77      38 /   67 /   77   503
+B154  drawn   0.20   compliant   2.473   4.780   +0.378     47.70 (117.69,  238)    2.21     165 /  308 /  330   503
+B154  drawn   0.20   arm@rest    2.108   4.233   +1.098     47.63 (109.52,  238)    3.09     182 /  341 /  365   503
+B154  drawn   0.20   swapped#2   1.045   1.296   -0.357     14.84 (115.19,  241)    1.82      85 /  146 /  170   503
 B154  drawn   0.30   rigid       2.977   1.451   +2.403     89.38 (  0.13,  298)    0.00     283 /  536 /  566   503
-B154  drawn   0.30   compliant   1.045   1.296   -0.357     14.84 (115.19,  241)    1.82      85 /  146 /  170   503
+B154  drawn   0.30   compliant   3.848   7.460   +0.450     68.19 (122.19,  227)    2.97     202 /  384 /  405   503
 B250  cut     0.00   rigid       0.048   0.000   +0.123      0.00 (  0.00,    0)    0.00      51 /   73 /  102   880
 B250  cut     0.02   rigid       0.201   0.008   +0.414      8.01 (  0.18,  400)    0.00      69 /   98 /  138   880
 B250  cut     0.02   compliant   0.239   0.005   +0.437      1.74 (  0.18,  400)    1.49      70 /  100 /  140   880
@@ -178,16 +179,17 @@ B250  cut     0.30   rigid       2.541   0.633   +2.758    120.12 (  0.18,  400)
 B250  cut     0.30   compliant   0.239   0.009   +0.436      1.74 (  0.18,  400)    1.51      70 /  100 /  140   880
 B250  drawn   0.00   rigid       0.895   0.895   -0.674      0.00 (  0.00,    0)    0.00      57 /   88 /  113   880
 B250  drawn   0.02   rigid       0.035   0.042   -0.104      8.01 (  0.18,  400)    0.00      62 /  101 /  124   880
-B250  drawn   0.02   compliant   1.179   1.210   -0.458      4.51 (109.79,  225)    1.50      70 /  100 /  140   880
+B250  drawn   0.02   compliant   0.162   0.545   -0.147      4.53 (108.67,  226)    9.70      62 /   99 /  124   880
 B250  drawn   0.05   rigid       0.188   0.193   -0.205     20.02 (  0.18,  400)    0.00     103 /  165 /  205   880
-B250  drawn   0.05   compliant   1.210   1.320   -0.424     10.55 (116.60,  211)    1.52      68 /  114 /  135   880
+B250  drawn   0.05   compliant   0.616   1.599   -0.117     11.37 (106.65,  227)    4.73      76 /  130 /  151   880
 B250  drawn   0.10   rigid       0.661   0.506   +0.173     40.04 (  0.18,  400)    0.00     158 /  277 /  317   880
-B250  drawn   0.10   compliant   1.110   1.312   -0.356     18.57 (121.36,  192)    1.53      86 /  153 /  172   880
+B250  drawn   0.10   compliant   1.559   3.308   -0.099     21.53 ( 10.23,  248)    2.74      90 /  155 /  180   880
 B250  drawn   0.20   rigid       1.718   1.228   +0.917     80.08 (  0.18,  400)    0.00     270 /  501 /  541   880
-B250  drawn   0.20   compliant   1.110   1.312   -0.356     18.57 (121.36,  192)    1.52      86 /  153 /  172   880
-B250  drawn   0.20   arm@rest    0.893   1.370   -0.546     10.49 ( 68.50,  144)    1.50      59 /  104 /  118   880
+B250  drawn   0.20   compliant   3.453   6.933   -0.082     43.80 ( 10.24,  249)    3.12     132 /  238 /  263   880
+B250  drawn   0.20   arm@rest    2.828   5.870   +1.318     45.53 (105.44,  228)    1.50     173 /  325 /  346   880
+B250  drawn   0.20   swapped#2   1.110   1.312   -0.356     18.57 (121.36,  192)    1.52      86 /  153 /  172   880
 B250  drawn   0.30   rigid       2.753   1.911   +1.662    120.12 (  0.18,  400)    0.00     382 /  724 /  764   880
-B250  drawn   0.30   compliant   1.110   1.312   -0.356     18.57 (121.36,  192)    1.52      86 /  153 /  172   880
+B250  drawn   0.30   compliant   4.477   8.942   -0.133     55.87 ( 10.25,  249)    2.90     154 /  284 /  309   880
 B400  cut     0.00   rigid       0.057   0.000   +0.136      0.00 (  0.00,    0)    0.00      62 /   88 /  125   350
 B400  cut     0.02   rigid       0.255   0.007   +0.506     10.39 (  0.18,  520)    0.00      90 /  127 /  179   350
 B400  cut     0.02   compliant   0.305   0.003   +0.548      2.18 (  0.23,  524)    1.73      92 /  131 /  183   350
@@ -202,16 +204,57 @@ B400  cut     0.30   rigid       3.109   0.822   +3.448    157.33 (  0.23,  524)
 B400  cut     0.30   compliant   0.305   0.006   +0.547      2.18 (  0.23,  524)    1.75      92 /  131 /  183   350
 B400  drawn   0.00   rigid       0.865   0.865   -0.696      0.00 (  0.00,    0)    0.00      79 /  123 /  158   350
 B400  drawn   0.02   rigid       0.053   0.086   -0.170     10.39 (  0.18,  520)    0.00      73 /  112 /  146   350
-B400  drawn   0.02   compliant   1.355   1.355   -0.513      4.60 ( 11.69,  354)    6.12      92 /  131 /  183   350
+B400  drawn   0.02   compliant   0.129   0.489   -0.187      7.41 (  0.75,  371)    9.63      81 /  127 /  162   350
 B400  drawn   0.05   rigid       0.268   0.326   -0.261     26.22 (  0.23,  524)    0.00     134 /  216 /  268   350
-B400  drawn   0.05   compliant   1.433   1.433   -0.505      5.82 (127.12,  116)    3.26      92 /  131 /  183   350
+B400  drawn   0.05   compliant   0.551   1.509   -0.173     15.85 (  0.75,  371)    4.55      82 /  130 /  164   350
 B400  drawn   0.10   rigid       0.880   0.812   +0.166     52.44 (  0.23,  524)    0.00     207 /  362 /  415   350
-B400  drawn   0.10   compliant   1.361   1.361   -0.472     10.71 (128.75,  107)    2.00      92 /  131 /  183   350
+B400  drawn   0.10   compliant   1.391   3.011   -0.046     23.66 ( 11.30,  339)    3.76     105 /  176 /  210   350
 B400  drawn   0.20   rigid       2.262   1.869   +1.033    104.88 (  0.23,  524)    0.00     354 /  655 /  708   350
-B400  drawn   0.20   compliant   1.268   1.333   -0.431     17.69 (131.81,   88)    1.01      64 /  120 /  128   350
-B400  drawn   0.20   arm@rest    0.665   1.347   -0.499     11.00 ( 72.00,  143)    1.74      90 /  145 /  180   350
+B400  drawn   0.20   compliant   3.176   6.107   +0.319     49.48 ( 11.37,  344)    3.85     153 /  272 /  306   350
+B400  drawn   0.20   arm@rest    2.916   4.837   +2.057     49.11 ( 11.33,  342)    2.15     191 /  348 /  382   350
+B400  drawn   0.20   swapped#2   1.268   1.333   -0.431     17.69 (131.81,   88)    1.01      64 /  120 /  128   350
 B400  drawn   0.30   rigid       3.501   2.707   +1.954    157.33 (  0.23,  524)    0.00     500 /  948 / 1000   350
-B400  drawn   0.30   compliant   1.245   1.332   -0.412     19.29 (134.52,   71)    1.01      66 /  124 /  132   350
+B400  drawn   0.30   compliant   4.436   8.243   +0.477     67.32 ( 11.39,  345)    7.41     186 /  339 /  373   350
+
+## 3d. Walls as drawn: the tail thrown by the string and the BoltSpring as drawn (audit BAL-05.2 F1). Taut string, floor mu 0.2, BAL-03 frictionless force. Spring: the hump as drawn (0.68 mm over the tang at rest), stiffness k assumed (5 N/mm the study's value; 50 N/mm a stiffer sensitivity), linear and with no travel stop (the real spring's travel is not read). Tail at max: the shaft's rear-end lift above the floor line at its largest, and the travel there; hump over: what the hump bears on at that instant.
+bolt  mu_nock  spring       lift front  lift rear (at travel)  theta exit  spring peak N (deflection mm)  f_z max N  tang root MPa static
+B154   0.02   none       0.082      0.339 ( 35.08)   -0.083       0.0 ( 0.00)      4.7      62
+B154   0.02   k 5        0.082      0.339 ( 35.08)   -0.083       0.0 ( 0.00)      4.7      62
+B154   0.02   k 50       0.082      0.339 ( 35.08)   -0.083       0.0 ( 0.00)      4.7      62
+B154   0.10   none       1.049      2.232 ( 56.03)   +0.097       0.0 ( 0.00)     24.1     118
+B154   0.10   k 5        1.049      2.232 ( 56.03)   +0.097       0.0 ( 0.00)     24.1     118
+B154   0.10   k 50       1.049      2.232 ( 56.03)   +0.097       0.0 ( 0.00)     24.1     118
+B154   0.20   none       2.473      4.780 ( 61.77)   +0.378       0.0 ( 0.00)     47.7     165
+B154   0.20   k 5        2.473      4.780 ( 61.77)   +0.378       0.0 ( 0.00)     47.7     165
+B154   0.20   k 50       2.473      4.780 ( 61.77)   +0.378       0.0 ( 0.00)     47.7     165
+B154   0.30   none       3.848      7.460 ( 64.20)   +0.450       0.0 ( 0.00)     68.2     202
+B154   0.30   k 5        3.848      7.460 ( 64.20)   +0.450       0.0 ( 0.00)     68.2     202
+B154   0.30   k 50       3.848      7.460 ( 64.20)   +0.450       0.0 ( 0.00)     68.2     202
+B250   0.02   none       0.162      0.545 ( 44.04)   -0.147       0.0 ( 0.00)      4.5      62
+B250   0.02   k 5        0.162      0.545 ( 44.04)   -0.147       0.0 ( 0.00)      4.5      62
+B250   0.02   k 50       0.162      0.545 ( 44.04)   -0.147       0.0 ( 0.00)      4.5      62
+B250   0.10   none       1.559      3.308 ( 63.35)   -0.099       0.0 ( 0.00)     21.5      90
+B250   0.10   k 5        1.559      3.308 ( 63.35)   -0.099       0.0 ( 0.00)     21.5      90
+B250   0.10   k 50       1.559      3.308 ( 63.35)   -0.099       0.0 ( 0.00)     21.5      90
+B250   0.20   none       3.453      6.933 ( 68.14)   -0.082       0.0 ( 0.00)     43.8     132
+B250   0.20   k 5        3.453      6.933 ( 68.14)   -0.082       0.0 ( 0.00)     43.8     132
+B250   0.20   k 50       3.453      6.933 ( 68.14)   -0.082       0.0 ( 0.00)     43.8     132
+B250   0.30   none       4.477      8.942 ( 69.29)   -0.133       0.0 ( 0.00)     55.9     154
+B250   0.30   k 5        4.477      8.942 ( 69.29)   -0.133       0.0 ( 0.00)     55.9     154
+B250   0.30   k 50       4.477      8.942 ( 69.29)   -0.133       0.0 ( 0.00)     55.9     154
+B400   0.02   none       0.129      0.489 ( 42.00)   -0.187       0.0 ( 0.00)      7.4      81
+B400   0.02   k 5        0.129      0.489 ( 42.00)   -0.187       0.0 ( 0.00)      7.4      81
+B400   0.02   k 50       0.129      0.489 ( 42.00)   -0.187       0.0 ( 0.00)      7.4      81
+B400   0.10   none       1.391      3.011 ( 65.61)   -0.046       0.0 ( 0.00)     23.7     105
+B400   0.10   k 5        1.391      3.011 ( 65.61)   -0.046       0.0 ( 0.00)     23.7     105
+B400   0.10   k 50       1.391      3.011 ( 65.61)   -0.046       0.0 ( 0.00)     23.7     105
+B400   0.20   none       3.176      6.107 ( 71.81)   +0.319       0.0 ( 0.00)     49.5     153
+B400   0.20   k 5        3.176      6.107 ( 71.81)   +0.319       0.0 ( 0.00)     49.5     153
+B400   0.20   k 50       3.176      6.107 ( 71.81)   +0.319       0.0 ( 0.00)     49.5     153
+B400   0.30   none       4.436      8.243 ( 73.65)   +0.477       0.0 ( 0.00)     67.3     186
+B400   0.30   k 5        4.436      8.243 ( 73.65)   +0.477       0.0 ( 0.00)     67.3     186
+B400   0.30   k 50       4.436      8.243 ( 73.65)   +0.477       0.0 ( 0.00)     67.3     186
+  hump x -174.13, tang rear face at rest x -181.63: the hump is over the tang for the first 7.50 mm of travel only; after that the bolt's rear face has passed it and nothing of the spring is over the bolt.
 
 ## 3c. What lifts the bolt: the string's own z at the nock (no spring, mu floor 0.2; nock = string-tang friction)
 rise: how the string goes from its latch z (latch_contact) to its free plane after release. 'plugin' = as the bolt plugin's stations (over the first 0.1 mm of travel); '2 mm' = spread over 2 mm; 'none' = the nut holds the string at its free plane (no rise).
@@ -226,13 +269,13 @@ rise: how the string goes from its latch z (latch_contact) to its free plane aft
   B154 cut   rise none   nock mu 0.2 compl: lift front  0.014 rear  0.001, pitch at exit +0.057 deg (  +66/s), guide exit +0.060, rear z there -0.018, floor friction  62.4 mJ
   B154 drawn rise plugin nock mu 0.0      : lift front  0.986 rear  0.987, pitch at exit -0.772 deg ( -517/s), guide exit -0.798, rear z there +1.238, floor friction   1.9 mJ
   B154 drawn rise plugin nock mu 0.2 rigid: lift front  1.867 rear  0.896, pitch at exit +1.409 deg ( +467/s), guide exit +1.433, rear z there +0.446, floor friction   0.7 mJ
-  B154 drawn rise plugin nock mu 0.2 compl: lift front  1.045 rear  1.296, pitch at exit -0.357 deg ( +167/s), guide exit -0.349, rear z there +1.154, floor friction   0.2 mJ
+  B154 drawn rise plugin nock mu 0.2 compl: lift front  2.473 rear  4.780, pitch at exit +0.378 deg ( -166/s), guide exit +0.369, rear z there +0.131, floor friction 134.1 mJ
   B154 drawn rise 2 mm   nock mu 0.0      : lift front  0.988 rear  0.988, pitch at exit -0.743 deg ( -488/s), guide exit -0.767, rear z there +1.229, floor friction   2.1 mJ
   B154 drawn rise 2 mm   nock mu 0.2 rigid: lift front  1.763 rear  1.696, pitch at exit +0.335 deg ( +311/s), guide exit +0.350, rear z there +1.586, floor friction   1.0 mJ
-  B154 drawn rise 2 mm   nock mu 0.2 compl: lift front  1.063 rear  1.299, pitch at exit -0.344 deg ( +186/s), guide exit -0.335, rear z there +1.166, floor friction   0.3 mJ
+  B154 drawn rise 2 mm   nock mu 0.2 compl: lift front  2.491 rear  4.774, pitch at exit +0.412 deg ( -149/s), guide exit +0.404, rear z there +0.117, floor friction 131.2 mJ
   B154 drawn rise none   nock mu 0.0      : lift front  0.955 rear  0.956, pitch at exit -0.754 deg ( -516/s), guide exit -0.779, rear z there +1.201, floor friction   1.9 mJ
   B154 drawn rise none   nock mu 0.2 rigid: lift front  0.196 rear  0.284, pitch at exit -0.372 deg ( -167/s), guide exit -0.381, rear z there +0.316, floor friction   1.7 mJ
-  B154 drawn rise none   nock mu 0.2 compl: lift front  0.606 rear  0.859, pitch at exit -0.445 deg ( -251/s), guide exit -0.458, rear z there +0.750, floor friction   0.5 mJ
+  B154 drawn rise none   nock mu 0.2 compl: lift front  2.198 rear  4.907, pitch at exit -0.183 deg ( -395/s), guide exit -0.203, rear z there +0.377, floor friction 200.3 mJ
   B250 cut   rise plugin nock mu 0.0      : lift front  0.048 rear  0.000, pitch at exit +0.123 deg (  +76/s), guide exit +0.128, rear z there -0.040, floor friction  27.7 mJ
   B250 cut   rise plugin nock mu 0.2 rigid: lift front  1.655 rear  0.284, pitch at exit +1.890 deg ( +561/s), guide exit +1.923, rear z there -0.322, floor friction   0.9 mJ
   B250 cut   rise plugin nock mu 0.2 compl: lift front  0.239 rear  0.009, pitch at exit +0.436 deg ( +161/s), guide exit +0.446, rear z there -0.131, floor friction  19.7 mJ
@@ -244,13 +287,13 @@ rise: how the string goes from its latch z (latch_contact) to its free plane aft
   B250 cut   rise none   nock mu 0.2 compl: lift front  0.013 rear  0.000, pitch at exit +0.046 deg (  +39/s), guide exit +0.048, rear z there -0.015, floor friction  56.4 mJ
   B250 drawn rise plugin nock mu 0.0      : lift front  0.895 rear  0.895, pitch at exit -0.674 deg ( -358/s), guide exit -0.695, rear z there +1.114, floor friction   3.4 mJ
   B250 drawn rise plugin nock mu 0.2 rigid: lift front  1.718 rear  1.228, pitch at exit +0.917 deg ( +304/s), guide exit +0.935, rear z there +0.934, floor friction   0.9 mJ
-  B250 drawn rise plugin nock mu 0.2 compl: lift front  1.110 rear  1.312, pitch at exit -0.356 deg ( +240/s), guide exit -0.342, rear z there +1.170, floor friction   0.3 mJ
+  B250 drawn rise plugin nock mu 0.2 compl: lift front  3.453 rear  6.933, pitch at exit -0.082 deg (-1024/s), guide exit -0.143, rear z there +0.438, floor friction 414.1 mJ
   B250 drawn rise 2 mm   nock mu 0.0      : lift front  0.916 rear  0.917, pitch at exit -0.680 deg ( -354/s), guide exit -0.701, rear z there +1.137, floor friction   3.1 mJ
   B250 drawn rise 2 mm   nock mu 0.2 rigid: lift front  1.762 rear  1.751, pitch at exit +0.144 deg ( +203/s), guide exit +0.156, rear z there +1.702, floor friction   1.4 mJ
-  B250 drawn rise 2 mm   nock mu 0.2 compl: lift front  1.129 rear  1.315, pitch at exit -0.346 deg ( +248/s), guide exit -0.331, rear z there +1.185, floor friction   0.5 mJ
+  B250 drawn rise 2 mm   nock mu 0.2 compl: lift front  3.486 rear  6.902, pitch at exit -0.008 deg (-1078/s), guide exit -0.073, rear z there +0.442, floor friction 411.6 mJ
   B250 drawn rise none   nock mu 0.0      : lift front  0.892 rear  0.892, pitch at exit -0.697 deg ( -374/s), guide exit -0.719, rear z there +1.118, floor friction   2.9 mJ
   B250 drawn rise none   nock mu 0.2 rigid: lift front  0.667 rear  0.676, pitch at exit -0.125 deg (  -10/s), guide exit -0.125, rear z there +0.706, floor friction   3.0 mJ
-  B250 drawn rise none   nock mu 0.2 compl: lift front  0.522 rear  0.863, pitch at exit -0.386 deg (  -51/s), guide exit -0.389, rear z there +0.645, floor friction   0.9 mJ
+  B250 drawn rise none   nock mu 0.2 compl: lift front  3.051 rear  6.516, pitch at exit -0.453 deg (-1092/s), guide exit -0.518, rear z there +0.664, floor friction 445.3 mJ
   B400 cut   rise plugin nock mu 0.0      : lift front  0.057 rear  0.000, pitch at exit +0.136 deg (  +62/s), guide exit +0.141, rear z there -0.044, floor friction  30.0 mJ
   B400 cut   rise plugin nock mu 0.2 rigid: lift front  2.038 rear  0.410, pitch at exit +2.354 deg ( +563/s), guide exit +2.394, rear z there -0.343, floor friction   1.3 mJ
   B400 cut   rise plugin nock mu 0.2 compl: lift front  0.305 rear  0.006, pitch at exit +0.547 deg ( +164/s), guide exit +0.558, rear z there -0.169, floor friction  25.0 mJ
@@ -262,20 +305,20 @@ rise: how the string goes from its latch z (latch_contact) to its free plane aft
   B400 cut   rise none   nock mu 0.2 compl: lift front  0.012 rear  0.000, pitch at exit +0.040 deg (  +26/s), guide exit +0.042, rear z there -0.013, floor friction  50.9 mJ
   B400 drawn rise plugin nock mu 0.0      : lift front  0.865 rear  0.865, pitch at exit -0.696 deg ( -306/s), guide exit -0.718, rear z there +1.090, floor friction   6.3 mJ
   B400 drawn rise plugin nock mu 0.2 rigid: lift front  2.262 rear  1.869, pitch at exit +1.033 deg ( +356/s), guide exit +1.059, rear z there +1.537, floor friction   1.3 mJ
-  B400 drawn rise plugin nock mu 0.2 compl: lift front  1.268 rear  1.333, pitch at exit -0.431 deg ( +193/s), guide exit -0.417, rear z there +1.399, floor friction   0.6 mJ
+  B400 drawn rise plugin nock mu 0.2 compl: lift front  3.176 rear  6.107, pitch at exit +0.319 deg ( -924/s), guide exit +0.252, rear z there -0.003, floor friction 401.2 mJ
   B400 drawn rise 2 mm   nock mu 0.0      : lift front  0.885 rear  0.885, pitch at exit -0.698 deg ( -298/s), guide exit -0.720, rear z there +1.111, floor friction   5.5 mJ
   B400 drawn rise 2 mm   nock mu 0.2 rigid: lift front  2.260 rear  2.163, pitch at exit +0.518 deg ( +299/s), guide exit +0.540, rear z there +1.993, floor friction   2.5 mJ
-  B400 drawn rise 2 mm   nock mu 0.2 compl: lift front  1.303 rear  1.340, pitch at exit -0.424 deg ( +156/s), guide exit -0.413, rear z there +1.433, floor friction   0.8 mJ
+  B400 drawn rise 2 mm   nock mu 0.2 compl: lift front  3.187 rear  6.125, pitch at exit +0.324 deg ( -922/s), guide exit +0.257, rear z there -0.007, floor friction 401.6 mJ
   B400 drawn rise none   nock mu 0.0      : lift front  0.849 rear  0.849, pitch at exit -0.692 deg ( -308/s), guide exit -0.714, rear z there +1.073, floor friction   6.2 mJ
   B400 drawn rise none   nock mu 0.2 rigid: lift front  1.281 rear  1.192, pitch at exit +0.312 deg ( +139/s), guide exit +0.322, rear z there +1.091, floor friction   5.7 mJ
-  B400 drawn rise none   nock mu 0.2 compl: lift front  0.523 rear  0.860, pitch at exit -0.387 deg (  +81/s), guide exit -0.381, rear z there +0.618, floor friction   1.5 mJ
+  B400 drawn rise none   nock mu 0.2 compl: lift front  3.026 rear  5.782, pitch at exit +0.292 deg ( -937/s), guide exit +0.225, rear z there +0.054, floor friction 401.6 mJ
 
 ## 3b. Convergence: pitch step halved twice, floor contact stiffness halved and doubled (compliant string, mu 0.2, spring as drawn, BAL-03 frictionless force; walls as drawn and cut)
-  B154 drawn dt 1.0  : lift front 1.0447 rear 1.2963, theta exit -0.3574 deg (+167.4/s), guide exit -0.3491, floor friction 0.18 mJ, N peak 2.3
-  B154 drawn dt 0.5  : lift front 1.0447 rear 1.2963, theta exit -0.3574 deg (+167.4/s), guide exit -0.3491, floor friction 0.18 mJ, N peak 2.3
-  B154 drawn dt 0.25 : lift front 1.0448 rear 1.2963, theta exit -0.3574 deg (+167.4/s), guide exit -0.3492, floor friction 0.18 mJ, N peak 2.3
-  B154 drawn k/2     : lift front 1.0448 rear 1.2963, theta exit -0.3574 deg (+167.5/s), guide exit -0.3490, floor friction 0.18 mJ, N peak 2.3
-  B154 drawn k*2     : lift front 1.0447 rear 1.2963, theta exit -0.3574 deg (+167.4/s), guide exit -0.3492, floor friction 0.18 mJ, N peak 2.1
+  B154 drawn dt 1.0  : lift front 2.4735 rear 4.7799, theta exit +0.3776 deg (-165.7/s), guide exit +0.3694, floor friction 134.12 mJ, N peak 473.4
+  B154 drawn dt 0.5  : lift front 2.4731 rear 4.7816, theta exit +0.3754 deg (-168.2/s), guide exit +0.3671, floor friction 134.48 mJ, N peak 476.4
+  B154 drawn dt 0.25 : lift front 2.4739 rear 4.7802, theta exit +0.3783 deg (-165.3/s), guide exit +0.3702, floor friction 134.01 mJ, N peak 472.8
+  B154 drawn k/2     : lift front 2.4880 rear 4.7706, theta exit +0.4207 deg (-170.1/s), guide exit +0.4122, floor friction 124.52 mJ, N peak 322.2
+  B154 drawn k*2     : lift front 2.4556 rear 4.7948, theta exit +0.3272 deg (-172.9/s), guide exit +0.3187, floor friction 143.06 mJ, N peak 694.1
   B154 cut   dt 1.0  : lift front 0.2670 rear 0.0170, theta exit +0.4978 deg (+213.5/s), guide exit +0.5084, floor friction 17.63 mJ, N peak 2.3
   B154 cut   dt 0.5  : lift front 0.2670 rear 0.0171, theta exit +0.4978 deg (+213.5/s), guide exit +0.5083, floor friction 17.63 mJ, N peak 2.3
   B154 cut   dt 0.25 : lift front 0.2670 rear 0.0171, theta exit +0.4978 deg (+213.5/s), guide exit +0.5083, floor friction 17.63 mJ, N peak 2.3
@@ -284,11 +327,11 @@ rise: how the string goes from its latch z (latch_contact) to its free plane aft
   B154 BAL-03 dt 0.5 us: v 58.4036 m/s
   B154 BAL-03 dt 0.25 us: v 58.4036 m/s
   B154 BAL-03 dt 0.125 us: v 58.4036 m/s
-  B250 drawn dt 1.0  : lift front 1.1098 rear 1.3120, theta exit -0.3560 deg (+240.4/s), guide exit -0.3416, floor friction 0.31 mJ, N peak 2.8
-  B250 drawn dt 0.5  : lift front 1.1098 rear 1.3120, theta exit -0.3560 deg (+240.4/s), guide exit -0.3417, floor friction 0.31 mJ, N peak 2.8
-  B250 drawn dt 0.25 : lift front 1.1098 rear 1.3120, theta exit -0.3560 deg (+240.4/s), guide exit -0.3417, floor friction 0.31 mJ, N peak 2.8
-  B250 drawn k/2     : lift front 1.1099 rear 1.3120, theta exit -0.3559 deg (+240.4/s), guide exit -0.3415, floor friction 0.31 mJ, N peak 2.9
-  B250 drawn k*2     : lift front 1.1098 rear 1.3120, theta exit -0.3560 deg (+240.4/s), guide exit -0.3417, floor friction 0.31 mJ, N peak 2.6
+  B250 drawn dt 1.0  : lift front 3.4533 rear 6.9331, theta exit -0.0816 deg (-1024.0/s), guide exit -0.1430, floor friction 414.08 mJ, N peak 2117.4
+  B250 drawn dt 0.5  : lift front 3.4538 rear 6.9304, theta exit -0.0794 deg (-1029.3/s), guide exit -0.1406, floor friction 414.41 mJ, N peak 2136.8
+  B250 drawn dt 0.25 : lift front 3.4529 rear 6.9323, theta exit -0.0829 deg (-1032.5/s), guide exit -0.1443, floor friction 415.29 mJ, N peak 2163.3
+  B250 drawn k/2     : lift front 3.4916 rear 6.8924, theta exit +0.0398 deg (-1035.5/s), guide exit -0.0224, floor friction 406.69 mJ, N peak 1442.9
+  B250 drawn k*2     : lift front 3.4172 rear 6.9658, theta exit -0.1835 deg (-999.4/s), guide exit -0.2430, floor friction 423.79 mJ, N peak 3171.7
   B250 cut   dt 1.0  : lift front 0.2390 rear 0.0087, theta exit +0.4359 deg (+161.1/s), guide exit +0.4455, floor friction 19.67 mJ, N peak 2.8
   B250 cut   dt 0.5  : lift front 0.2390 rear 0.0087, theta exit +0.4359 deg (+161.0/s), guide exit +0.4454, floor friction 19.67 mJ, N peak 2.8
   B250 cut   dt 0.25 : lift front 0.2390 rear 0.0087, theta exit +0.4359 deg (+161.1/s), guide exit +0.4454, floor friction 19.67 mJ, N peak 2.8
@@ -297,11 +340,11 @@ rise: how the string goes from its latch z (latch_contact) to its free plane aft
   B250 BAL-03 dt 0.5 us: v 47.4379 m/s
   B250 BAL-03 dt 0.25 us: v 47.4379 m/s
   B250 BAL-03 dt 0.125 us: v 47.4379 m/s
-  B400 drawn dt 1.0  : lift front 1.2679 rear 1.3333, theta exit -0.4306 deg (+192.5/s), guide exit -0.4167, floor friction 0.57 mJ, N peak 3.7
-  B400 drawn dt 0.5  : lift front 1.2680 rear 1.3333, theta exit -0.4306 deg (+192.5/s), guide exit -0.4167, floor friction 0.57 mJ, N peak 3.7
-  B400 drawn dt 0.25 : lift front 1.2680 rear 1.3333, theta exit -0.4306 deg (+192.5/s), guide exit -0.4167, floor friction 0.57 mJ, N peak 3.7
-  B400 drawn k/2     : lift front 1.2681 rear 1.3333, theta exit -0.4305 deg (+192.4/s), guide exit -0.4166, floor friction 0.58 mJ, N peak 3.8
-  B400 drawn k*2     : lift front 1.2679 rear 1.3333, theta exit -0.4306 deg (+192.5/s), guide exit -0.4167, floor friction 0.57 mJ, N peak 3.4
+  B400 drawn dt 1.0  : lift front 3.1764 rear 6.1072, theta exit +0.3188 deg (-924.2/s), guide exit +0.2522, floor friction 401.18 mJ, N peak 2024.0
+  B400 drawn dt 0.5  : lift front 3.1766 rear 6.1060, theta exit +0.3203 deg (-929.3/s), guide exit +0.2534, floor friction 401.69 mJ, N peak 2033.9
+  B400 drawn dt 0.25 : lift front 3.1765 rear 6.1064, theta exit +0.3199 deg (-928.0/s), guide exit +0.2530, floor friction 401.60 mJ, N peak 2031.8
+  B400 drawn k/2     : lift front 3.1785 rear 6.0911, theta exit +0.3604 deg (-787.9/s), guide exit +0.2954, floor friction 385.69 mJ, N peak 1454.7
+  B400 drawn k*2     : lift front 3.1794 rear 6.1052, theta exit +0.3100 deg (-953.9/s), guide exit +0.2413, floor friction 403.46 mJ, N peak 2738.1
   B400 cut   dt 1.0  : lift front 0.3047 rear 0.0063, theta exit +0.5465 deg (+163.9/s), guide exit +0.5583, floor friction 25.00 mJ, N peak 3.7
   B400 cut   dt 0.5  : lift front 0.3047 rear 0.0063, theta exit +0.5465 deg (+163.9/s), guide exit +0.5583, floor friction 25.00 mJ, N peak 3.7
   B400 cut   dt 0.25 : lift front 0.3047 rear 0.0063, theta exit +0.5465 deg (+163.9/s), guide exit +0.5583, floor friction 25.00 mJ, N peak 3.7
@@ -386,4 +429,4 @@ B400    600      754      4.74     4.37         194         313       388    350
   spring hump to the bolt top (Ø5 tang) at the latch: 0.676 mm. Spring underside to the cord top as the string passes: walls as drawn 0.351, walls cut 1.312.
   walls cut below z 23.4 (proposal, |y| >= 1.9): string underside at the latch 23.428 (clear 0.028), after release 23.889 (clear 0.489); Ø5 shaft bottom at the rear of the trough 23.030, so the trough holds it 0.370 to -0.106 deep (rear / front, the floor rises forward).
 
-run time 603 s (setup 26, family 7)
+run time 1870 s (setup 57, family 14)
