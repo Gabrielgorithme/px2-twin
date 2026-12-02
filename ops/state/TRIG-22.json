@@ -1,6 +1,6 @@
 {
  "task": "TRIG-22",
- "state": "doing",
+ "state": "parked",
  "audits": 0,
  "attempts": 0,
  "history": [
@@ -10,10 +10,17 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-02T02:25:17+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "CORE",
+   "note": "Two acceptance lines contradict. The task wants new slider_beam rows beside the old ones (hook-path flank/dowel maxima, rear-pin bending) and 'no existing test edited'. The rows are real and not all PASS on frozen_2026_11_29 (simulated, E 35 mu 0.2): beam_flank_peak_hooks 31.36 WARN (target 30), rea"
   }
  ],
  "branch": "task/TRIG-22",
  "by": "CORE",
- "time": "2026-12-02T02:03:40+01:00",
- "note": ""
+ "time": "2026-12-02T02:25:17+01:00",
+ "note": "Two acceptance lines contradict. The task wants new slider_beam rows beside the old ones (hook-path flank/dowel maxima, rear-pin bending) and 'no existing test edited'. The rows are real and not all PASS on frozen_2026_11_29 (simulated, E 35 mu 0.2): beam_flank_peak_hooks 31.36 WARN (target 30), rea"
 }
