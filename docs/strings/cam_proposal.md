@@ -7,7 +7,7 @@
   - Band (`assumed`): each half string built within ±2 mm of nominal, plus up to 4 mm of primary creep. That is primary −2…+6 mm and cable −2…+2 mm, solved independently on a 7 × 5 grid.
   - Rework 3's post (today's R6.45 eye) holds only primary −1…0 and cable 0 mm. Its worst corner is −4.0 mm under the 1.0 mm minimum (`simulated`). No R6.45 placement holds ±2 mm: the best is 0.95 mm short.
   - **Geometry tweak:** the eye's post shrinks from R6.45 to an **R4.0 pitch, solid core** (no Ø6.97 hole), and is placed again on the whole band. D clears every minimum at every grid point, on every solved state. Its worst margin is **0.42 mm**: eye to free primary at primary +6 / cable −2. E's worst margin is **0.50 mm** (`simulated`).
-  - Sensitivity on D, same band: an R5.0 eye fails by 0.41 mm, R4.5 passes by 0.014 mm and R4.0 passes by 0.42 mm, about 0.85 mm of margin per 0.5 mm of eye radius.
+  - Sensitivity on D, same band: an R5.0 eye fails by 0.41 mm, R4.5 passes by 0.014 mm and R4.0 passes by 0.42 mm, about 0.42 mm of margin per 0.5 mm of eye radius (0.85 mm per mm).
 - **F2.** Two tests close the gap the audit found:
   - one asserts the lobe clearances against known values, so a lobe moved out of the way now fails;
   - a mutation test reverses the primary lobe (mirrored y → −y, and turned 180°), and the lobe check fails.
