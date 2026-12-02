@@ -42,3 +42,40 @@ def test_r9c_tables_state_the_fail_on_both_readings():
     r6 = json.loads((DOCS / "trig03_rework6_tables.json").read_text(encoding="utf-8"))["r9c_station"]
     for k in ("d_L0.06", "d_L0.14", "c_L0.12"):
         assert r6[k]["R9c_station_MPa_w6.4"]["983.8"] > 10.0, k
+
+
+def _a7n():
+    from px2_twin.core.cad_import import load_snapshot
+    from px2_twin.sims.latch_contact import trigger_v3 as G
+    from px2_twin.sims.latch_contact.sim import SNAPSHOTS_DIR
+    cand = json.loads((SNAPSHOTS_DIR / "trigger_v3_candidate.json").read_text(encoding="utf-8"))["parameters"]
+    over = json.loads((DOCS / "trig03_optA7n_params.json").read_text(encoding="utf-8"))
+    p = {**G.DEFAULTS, **cand, **over}
+    L = G.derive(p)
+    nut, feats = G._nut(p, L, load_snapshot().latch.nut_poly_rel)
+    return G, p, L, nut, feats
+
+
+def test_a7n_notch_is_milled_and_nothing_in_the_pocket_is_filed():
+    G, p, L, nut, feats = _a7n()
+    f = [x for x in feats if x.get("root_clearance") == "milled_notch"]
+    assert len(f) == 1
+    assert "Nothing in the pocket is filed" in f[0]["pocket"] and "R - 0.13 .. R - 0.11" in f[0]["pocket"]
+    assert "gauge key" in f[0]["blade"] and "three" in f[0]["blade"]
+    assert "_nut_floor_relief" not in L and "_nut_step_chamfer" not in L
+    assert L["_nut_step_notch"]["depth"] == 0.12 and L["_nut_step_notch"]["len"] == 0.10
+
+
+def test_a7n_root_clears_the_land_at_the_thinnest_bond_line():
+    from shapely import affinity
+    G, p, L, nut, feats = _a7n()
+    body = nut.difference(L["_nut_blade"])
+    lifted = affinity.translate(L["_nut_blade"], *(L["d_ns"] * 0.02))
+    assert body.intersection(lifted).area < 1e-6
+
+
+def test_fe_on_the_notch_foundation_keeps_a7s_numbers():
+    fe = json.loads((DOCS / "trig03_rework6_tables.json").read_text(encoding="utf-8"))["fe"]["d_L0.14"]
+    assert fe["MPa"]["517_runmax"]["root_lost"] <= 763.5 and fe["MPa"]["600_runmax"]["root_lost"] <= 1000.0
+    assert fe["MPa"]["517_runmax"]["tip_away_intact"] <= 763.5
+    assert fe["verdict"]["pass"]

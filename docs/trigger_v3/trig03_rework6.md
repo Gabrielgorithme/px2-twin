@@ -62,13 +62,15 @@ Only a land whose height is measured gives a two-sided band. On a filed face, a 
 | | Station-rule bonded length | R9c station, 983.8 N, w 6.4 | Root bond lost 517 / 600 (FE) | Tip face intact 517 / 600 (FE) |
 |---|---|---|---|---|
 | rework 5, filed chamfer (drawn) | 4.666 | 9.88 | 692.7 / 804.0 | 754.2 / 875.3 |
-| c, land + R1 ramp, L 0.12 | 4.152 | **11.11** | FE_C_ROOT | FE_C_TIP |
+| c, land + R1 ramp, L 0.12 | 4.152 | **11.11** | 692.2 / 803.3 | 754.0 / 875.1 |
 | d, notch L 0.06 | 4.606 | **10.01** | | |
-| d, notch L 0.14 | 4.523 | **10.19** | FE_D_ROOT | FE_D_TIP |
+| d, notch L 0.14 | 4.523 | **10.19** | 692.7 / 804.0 | 754.2 / 875.3 |
 
-**Pick: d.** It is the only option that passes R9b with every 7075 feature at its brief band, and it loses the least bond length. FE: FE_VERDICT.
+**Pick: d.** It is the only option that passes R9b with every 7075 feature at its brief band, and it loses the least bond length. FE on its foundation (land 0.13 over 0.14, mesh 0.001, every combination, drawn reliefs kept, which is softer than the milled floor): bond-lost root 692.7 / 804.0, the same as A7; bond-intact root 269.6 / 312.8; tip face 754.2 / 875.3, unchanged and still governing at 1.2 %. The land is too short to reach the bending at the root or at the tip.
 
-**Its cost is R9c.** On the station rule, the milled notch costs 0.06–0.14 of bonded length, and R9c goes from 9.88 to 10.01–10.19 (section 3).
+Generated as variant **A7n**: `trig03_optA7n_params.json`, `trigger_v31_nut_optA7n_spec.json`, render `trig03_optA7n_nut.png` (opened: the notch clears the root at b 0.02, and the flat is visible at b 0.08). Latch audit on the A7n spec, μ 0.15, on this branch's merged code: captured, released, break 3.759°, pull 35.48 N, identical to A7 on the same code. The pull differs from rework 5's 27.14 because the branch now carries TRIG-12's `sim.py` from main, not because of the notch.
+
+**Its effect on R9c.** The notch costs station-rule length under the tip (patched estimate, reliefs kept: 10.01–10.19). Milling the floors to the walls gives most of it back. Generated A7n reads 10.07 on the station rule and 10.32 on the segment rule, against A7's 9.88 / 10.65 (section 3).
 
 ## 2. F2: the root-radius gauge reads the smallest radius
 
@@ -90,21 +92,23 @@ Root sensitivity behind this (rework 5, 0.001 mesh, bond lost, 517 N run max): r
 
 ## 3. R9c on the segment rule (SUP 02:14): FAIL, no geometry inside the A7 nut closes it
 
-| N_ns (μ 0.30), w 6.4 | Segment rule (judged) | Station rule, drawn chamfer | Station rule, notch d |
-|---|---|---|---|
-| 983.8 run max, 600 N | **10.65** | 9.88 | **10.01–10.19** |
-| 985.3 envelope | **10.67** | 9.90 | 10.03–10.21 |
-| 956.0 legacy | **10.35** | 9.60 | |
-| 847.7 run max, 517 N | 9.18 | 8.52 | 8.63–8.78 |
+| N_ns (μ 0.30), w 6.4 | A7 segment rule (judged) | A7 station rule | **A7n segment rule** | **A7n station rule** |
+|---|---|---|---|---|
+| 983.8 run max, 600 N | **10.65** | 9.88 | **10.32** (w 6.6: 10.00) | **10.07** |
+| 985.3 envelope | **10.67** | 9.90 | **10.33** (w 6.6: 10.02) | **10.08** |
+| 956.0 legacy | **10.35** | 9.60 | **10.02** | 9.78 |
+| 847.7 run max, 517 N | 9.18 | 8.52 | 8.89 | 8.68 |
+
+A7n is the generated notch variant. Its floors are milled to the step face and the inboard wall, with no reliefs, so the segment rule credits 4.471 mm (A7: 4.328) and the station rule 4.580. The patched-foundation estimate in section 1 (10.01–10.19) kept the reliefs. Commands: `trig03_bond_asbuilt.rows` and `trig03_rework4.sections` on `trig03_optA7n_params.json`.
 
 Limit 10 MPa, bond alone, no wall credited.
 
-- The segment rule's bonded length is 4.328 mm. A pass at 983.8 N and w 6.4 needs 4.611, which is 0.28 more.
+- A pass at 983.8 N and w 6.4 needs a bonded length of 4.611. A7n has 4.471 on the segment rule (0.14 short) and 4.580 on the station rule (0.03 short).
 - **Inboard:** s_in is capped at 3.4 by R11 (bore wall 1.5586; at 3.5 it is 1.47).
 - **Outboard:** the end is set by the released outline, and the end-back chamfer is needed there for the outline.
-- **Width:** at most the plate's 6.6, and w 6.6 still reads 10.33.
+- **Width:** at most the plate's 6.6. The 6.4 basis is brief 2.1's stoned edges. At w 6.6, A7n's segment rule reads 10.00 at 983.8 N and 10.02 at the envelope, a pass only by rounding, and only if the edges are left as ground.
 
-So neither reading passes at 600 N once the root clearance is milled. The question goes to Gabriel (park), with the options in the report.
+So neither reading passes at 600 N μ 0.30 on the A7 nut, with or without the milled notch. The question goes to Gabriel (park), with the options in the report.
 
 ## 4. Scope of the bond-lost root check (audit O1)
 

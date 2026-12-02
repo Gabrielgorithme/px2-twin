@@ -367,6 +367,17 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
             step_body = _largest(step_body.difference(Polygon([P + t_in * 0.01 + d * 0.01, P - t_in * c_ch,
                                                                  P - d * c_ch])))
             L["_nut_step_chamfer"] = {"corner": P, "c": c_ch}
+        nt = step.get("root_notch")
+        if nt:
+            # TRIG-03 rework 6 (audit TRIG-03.4 F1): the root clearance is a milled notch on the step's top inboard
+            # corner, not a filed chamfer: land depth_mm below the step top (its height read by the DTI against the
+            # deep floor), square riser len_mm outboard of the step face. Cut in a second setup with the Ø2 axis
+            # normal to the deep floor (docs/trigger_v3/trig03_rework6.md).
+            P = s0 - d * (tb - hs) + shift
+            cn, ln = float(nt["depth_mm"]), float(nt["len_mm"])
+            step_body = _largest(step_body.difference(Polygon([P + t_in * 0.01 + d * 0.01, P - t_in * ln + d * 0.01,
+                                                                 P - t_in * ln - d * cn, P + t_in * 0.01 - d * cn])))
+            L["_nut_step_notch"] = {"corner": P, "depth": cn, "len": ln}
         L["_nut_step"] = {"shoulder_face_pt": s0 + shift, "len_mm": Ls, "h_mm": hs, "poly": step_body,
                           "root_r_mm": r_i, "top_break_mm": c_top}
     else:
@@ -421,7 +432,7 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
                                    "face while the bond cures; squeeze-out at both ends"),
                       "why": "7075 wall backs the blade in the outboard drag direction at release (R9c, review B3)"})
         g_r, fr = float(step.get("groove_r_mm", 0.0)), step.get("floor_relief")
-        if g_r > 0 or fr:
+        if g_r > 0 or fr or step.get("root_notch"):
             # rework 3 (audit TRIG-03.3): reliefs instead of toleranced breaks; fit sequence step first, rebate to it.
             # Build spec in full: docs/trigger_v3/trig03_rework3.md
             f = feats[-1]
@@ -496,6 +507,37 @@ def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
                     f["seat"] = ("drawn seated: rebate depth = step height. Insert first; step skimmed to it; dry fit "
                                  "accepted when the insert does not rock and a 0.02 feeler enters neither under the heel "
                                  "nor under the tip (rebate - step 0.00..+0.02; the root radius clears the chamfer)")
+                    nt = step.get("root_notch")
+                    if nt:
+                        # TRIG-03 rework 6 (audit TRIG-03.4 F1, F2). Full spec: docs/trigger_v3/trig03_rework6.md.
+                        cdb = nt.get("c_plus_d_band_mm", [nt["depth_mm"], nt["depth_mm"]])
+                        lb = nt.get("len_band_mm", [nt["len_mm"], nt["len_mm"]])
+                        f["root_clearance"] = "milled_notch"
+                        f["pocket"] = (f"deep floor {tb - land:.2f} below the land (to the measured insert thickness), "
+                                       f"step top above the deep floor over the last {Ls:g} mm, clipped to the "
+                                       f"R{p['ns_R_periphery_mm']:g} periphery. Setup 1 (Ø2 axis normal to the plate): "
+                                       "profile roughed through the full plate width. Setup 2 (plate on edge, Ø2 axis "
+                                       "normal to the deep floor, sharp end mill, corner break <= 0.02 seen beside a 0.02 "
+                                       "blade): deep floor and step top by the tool end, the R1.0 floor strips cleaned "
+                                       "by the tool end (no filed reliefs), step face and inboard wall by the tool side; "
+                                       "step top skimmed in 0.01 passes until the DTI (step top against the deep floor) "
+                                       "reads the insert's rebate R - 0.01. Root notch on the step's top inboard corner, "
+                                       f"same setup: land {nt['depth_mm']:g} drawn below the step top, skimmed until the "
+                                       f"DTI (land against the deep floor) reads R - {cdb[1]:g} .. R - {cdb[0]:g}; square "
+                                       f"riser {nt['len_mm']:g} from the step face ({lb[0]:g}-{lb[1]:g}). Nothing in "
+                                       "the pocket is filed")
+                        f["blade"] = f["blade"].split("; root radius")[0] + (
+                            f"; root radius = dressed wheel corner, {r_i:g} drawn, {rb[0]:g}-{rb[1]:g}: smallest "
+                            f"radius by a ground gauge key 1.0 wide with a square end laid on the tip back at three "
+                            f"stations (0.5 / middle / 0.5 from each side face), pushed to the shoulder: a {rb[0]:g} "
+                            f"feeler stack enters between the key and the shoulder face at each; largest radius by a "
+                            f"ground parallel across the full width: a {rb[1]:g} blade does not enter; wheel corner "
+                            "seen as a smooth arc on an offcut beside the two blades; shoulder-bottom edge as ground, "
+                            "burr stoned off the faces, break seen smaller than a 0.02 blade at both side faces")
+                        f["seat"] = ("drawn seated: rebate depth = step height. Insert first; pocket milled to it; dry "
+                                     "fit accepted when the insert does not rock and a 0.02 feeler enters neither under "
+                                     "the heel nor under the tip (rebate - step 0.00..+0.02; the root clears the notch "
+                                     "land; the end mill's corner does not lift the heel)")
     # final edge break on the assembled outline: the blade/body junctions (catch edge!) get the same break
     nut = _largest(_break(unary_union([body, blade]).buffer(1e-4).buffer(-1e-4), p["edge_break_mm"]))
     return nut, feats

@@ -7,7 +7,7 @@ Writes (generated, do not edit by hand):
       the catch edge, inboard of the contact path). Usable as latch.profile_spec_file. Not released; TRIG-10 releases.
   docs/trigger_v3/trig03_optA_nut.png : nut catch zone, as released vs A4, plus the inboard end, the shoulder and the
       catch edge close up.
-  docs/trigger_v3/trig03_optA6_nut.png, trig03_optA7_nut.png : A6 / A7 (rework 5) (rework 4: ground insert, 7075 reliefs): overview, the shoulder drawn
+  docs/trigger_v3/trig03_optA6_nut.png, trig03_optA7_nut.png, trig03_optA7n_nut.png : A6 / A7 (rework 5) / A7n (rework 6) (rework 4: ground insert, 7075 reliefs): overview, the shoulder drawn
       seated and with the insert lifted by the heel bond line 0.02 and 0.08, the inboard end and the catch edge.
       (trigger_v31_nut_optA6_spec.json is written with the others.)
   audit_out/trig03_optA*/ : tools.latch_audit report and contact render on each spec (--tool-r 1.0, edge break 0.1).
@@ -25,7 +25,8 @@ ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml"
 sys.path.insert(0, str(ROOT))
 HERE = Path(__file__).resolve().parent
 VARIANTS = {"optA": "trig03_optA_params.json", "optA2": "trig03_optA2_params.json", "optA4": "trig03_optA4_params.json",
-            "optA6": "trig03_optA6_params.json", "optA7": "trig03_optA7_params.json"}
+            "optA6": "trig03_optA6_params.json", "optA7": "trig03_optA7_params.json",
+            "optA7n": "trig03_optA7n_params.json"}
 
 
 def specs():
@@ -145,6 +146,14 @@ A7_PANELS = [("A7: insert 1.2 ground from hardened stock, rebate 0.45 x 2.4 (tip
              ("A7 catch edge: end-back chamfer 0.20 keeps the insert inside the released outline", 0.0, "out", 1.0)]
 
 
+A7N_PANELS = [("A7n (rework 6): A7 with the filed chamfer and reliefs replaced by a milled root notch", 0.0, None, 1.0),
+              ("A7n shoulder, drawn seated: root R 0.12, notch land 0.12 x riser 0.10 (milled, DTI)", 0.0, "sh", 0.5),
+              ("A7n shoulder, heel bond line b 0.08 (insert lifted): bearing flat R - b - (c+d) - e", 0.08, "sh", 0.5),
+              ("A7n shoulder, b 0.02 (thinnest line): root radius clears the land", 0.02, "sh", 0.5),
+              ("A7n inboard end: floor milled to the wall (setup 2), no relief", 0.0, "in", 1.0),
+              ("A7n catch edge: end-back chamfer 0.20 as A7", 0.0, "out", 1.0)]
+
+
 def render_a6(key="optA6", panels=None, label="TRIG-03 rework 4, variant A6"):
     """A6 / A7 close-ups. The insert is drawn seated by the generator; panels 3-4 lift it by the heel bond line b (the
     real assembly: the heel floats b above the deep floor, the tip b + 0.00..0.02 above the step top)."""
@@ -217,6 +226,7 @@ def main():
     render()
     render_a6()
     render_a6("optA7", A7_PANELS, "TRIG-03 rework 5, variant A7")
+    render_a6("optA7n", A7N_PANELS, "TRIG-03 rework 6, variant A7n (milled root notch)")
     only = sys.argv[1:]
     for k, pth in paths.items():
         if only and k not in only:

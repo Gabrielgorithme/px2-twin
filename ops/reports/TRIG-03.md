@@ -1,4 +1,24 @@
-# TRIG-03 Nut insert pocket closed at the outboard end (B3): rework 5, variant A7
+# TRIG-03 Nut insert pocket closed at the outboard end (B3): rework 6 (parked on R9c), variant A7
+
+## Rework 6 (SUP 02:14, audit TRIG-03.4): status
+
+Parked for Gabriel on R9c. Note: `docs/trigger_v3/trig03_rework6.md`. Tables: `trig03_rework6_tables.json`. Work in progress: `ops/reports/TRIG-03.wip.md`.
+
+| Item | Result | Command |
+|---|---|---|
+| F1: hand-filed chamfer under R9b | Every chamfer that follows filing fails R9b at its brief band (295.6 N, w 6.4): filed ±0.05 **307.9**; filed and stopped by the dry fit **277.4**; milled 45° on the filed face **413.4**. **Pick: a notch milled in a second setup**, its land read by the DTI against the deep floor (c + d 0.11–0.13). Worst flat 0.21, so **219.9 MPa** (12 % margin); never fouls. Step face, inboard wall and floor strips milled in the same setup, so no pocket feature is filed | `python docs/trigger_v3/trig03_rework6.py flat` |
+| F1: e | R9b reaches 250 only at e 0.045; e ≤ 0.02 as ground, seen against a 0.02 blade | same |
+| A7n geometry rows | R5 behind the heel 2.864 (≥ 1.0); R11 1.5586; outline r_max 8.0419, added 1.2e-5 mm², as A7 | `trig03_rework4.sections`, `trig03_bond_asbuilt.rows` on `trig03_optA7n_params.json` |
+| F1: FE on the notch foundation | A7 tip 0.74, r 0.12, mesh 0.001, every combination. Bond-lost root 692.7 / 804.0 MPa at 517 / 600 N (A7 692.7 / 804.0). Tip face 754.2 / 875.3, unchanged; it governs at 1.2 %. Bond-intact root 269.6 / 312.8. Variant A7n generated, render opened, latch audit identical to A7 on the same code | `python docs/trigger_v3/trig03_rework6.py fe 2` |
+| F2: root gauge reads the largest radius | Narrow ground gauge key (1.0 wide) at three stations across the width: a 0.12 stack must enter at each. Full-width parallel as the upper bound (0.13 must not enter); the dry fit confirms clearance | note §2 |
+| R9c, segment rule (as judged) | **FAIL** at 600 N μ 0.30, w 6.4. A7: segment 10.65, station 9.88. **A7n (notch, floors milled to the walls): segment 10.32, station 10.07** at 983.8 N (envelope 10.33 / 10.08; legacy 956.0: 10.02 / 9.78). 517 N passes (8.89 / 8.68). Bonded length needed 4.611; A7n has 4.471 (segment) / 4.580 (station). s_in is capped by R11, the outboard end by the outline, the width by the plate (w 6.6: segment 10.00). Parked for Gabriel | `python docs/trigger_v3/trig03_A7.py fast`; `trig03_rework6.py flat` |
+| O1 | The bond-lost root check covers s ≤ 0.6 only. Past s 0.90–1.23 the insert tips (bond lost). A brief 2.1 question for Gabriel | note §4 |
+
+Tests: `test_trig03_rework6.py` passed (3), with `tests/test_line_endings.py`.
+
+Everything below is rework 5. Its R9b row rests on the filed chamfer, which F1 replaces. Its R9c row is the station rule, which SUP 02:14 does not accept as the judged reading.
+
+---
 
 Branch `task/TRIG-03`. Rework 5, after SUP 22:45. Winder, 2026-12-01/02. Design note: `docs/trigger_v3/trig03_rework5_A7.md`. Tables: `docs/trigger_v3/trig03_A7_tables.json`.
 
