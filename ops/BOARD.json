@@ -1036,7 +1036,8 @@
    "priority": 1,
    "deps": [
     "TRIG-01",
-    "CAD-02"
+    "CAD-02",
+    "HOLD-WRAPUP"
    ],
    "needs_audit": true,
    "outputs": [
@@ -2347,7 +2348,8 @@
    "title": "Cam redesign proposal: a fatter draw curve under the same peak force (geometry in the twin first)",
    "priority": 2,
    "deps": [
-    "STR-11"
+    "STR-11",
+    "HOLD-WRAPUP"
    ],
    "needs_audit": true,
    "outputs": [
@@ -3132,7 +3134,8 @@
    "priority": 1,
    "deps": [
     "STR-12",
-    "CORE-05"
+    "CORE-05",
+    "HOLD-WRAPUP"
    ],
    "needs_audit": true,
    "audits_sims": [
