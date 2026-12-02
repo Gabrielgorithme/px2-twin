@@ -1,0 +1,47 @@
+BAL-08 pitching moment on the bolt, force (BAL-03 63c71c9) x string offset (bolt plugin). N, mm, N mm. + nose-down, - nose-up. simulated on assumed inputs.
+
+## history every 1.0 us (dt 0.5 us)
+154 gr (9.981 g, 196.5 mm): v 58.395 m/s; peak force before lift-off 298 N at 0.13 mm, 1.178 ms; peak after lift-off 241 N at 113.95 mm, 7.630 ms; KE / travel 119 N
+   guide drawn Ø5: before lift-off: down   -0 (F   0 N at   0.00 mm), up  116 (F 236 N at   0.02 mm); after lift-off: down  199 (F 241 N at 113.95 mm), up    2 (F  27 N at   0.99 mm); largest |M|  199; hold at mid-length 2.0 N, at the far end 1.0 N
+   guide drawn Ø6: before lift-off: down   -0 (F   0 N at   0.00 mm), up  240 (F 258 N at   0.03 mm); after lift-off: down   79 (F 241 N at 114.44 mm), up   16 (F  27 N at   0.99 mm); largest |M|  240
+   guide drawn Ø7: before lift-off: down   -0 (F   0 N at   0.00 mm), up  373 (F 270 N at   0.04 mm); after lift-off: down    0 (F   0 N at   6.97 mm), up   42 (F 240 N at 111.44 mm); largest |M|  373
+   guide cut   Ø5: before lift-off: down   -0 (F   0 N at   0.00 mm), up  116 (F 236 N at   0.02 mm); after lift-off: down    0 (F   0 N at   1.09 mm), up  112 (F 238 N at 117.93 mm); largest |M|  116; hold at mid-length 1.2 N, at the far end 0.6 N
+   guide cut   Ø6: before lift-off: down   -0 (F   0 N at   0.00 mm), up  240 (F 258 N at   0.03 mm); after lift-off: down    0 (F   0 N at   1.09 mm), up  232 (F 240 N at 115.92 mm); largest |M|  240
+   guide cut   Ø7: before lift-off: down   -0 (F   0 N at   0.00 mm), up  373 (F 270 N at   0.04 mm); after lift-off: down    0 (F   0 N at   1.09 mm), up  353 (F 241 N at 115.42 mm); largest |M|  373
+250 gr (16.197 g, 201.9 mm): v 47.438 m/s; peak force before lift-off 400 N at 0.18 mm, 1.214 ms; peak after lift-off 254 N at 10.45 mm, 2.876 ms; KE / travel 127 N
+   guide drawn Ø5: before lift-off: down   -0 (F   0 N at   0.00 mm), up  143 (F 297 N at   0.02 mm); after lift-off: down  208 (F 254 N at  10.45 mm), up   12 (F 129 N at   0.99 mm); largest |M|  208; hold at mid-length 2.1 N, at the far end 1.0 N
+   guide drawn Ø6: before lift-off: down   -0 (F   0 N at   0.00 mm), up  301 (F 332 N at   0.04 mm); after lift-off: down   81 (F 254 N at  10.45 mm), up   76 (F 129 N at   0.99 mm); largest |M|  301
+   guide drawn Ø7: before lift-off: down   -0 (F   0 N at   0.00 mm), up  472 (F 351 N at   0.05 mm); after lift-off: down    0 (F   0 N at   6.97 mm), up  140 (F 129 N at   0.99 mm); largest |M|  472
+   guide cut   Ø5: before lift-off: down   -0 (F   0 N at   0.00 mm), up  143 (F 297 N at   0.02 mm); after lift-off: down    0 (F   0 N at   1.35 mm), up  101 (F 223 N at 111.41 mm); largest |M|  143; hold at mid-length 1.4 N, at the far end 0.7 N
+   guide cut   Ø6: before lift-off: down   -0 (F   0 N at   0.00 mm), up  301 (F 332 N at   0.04 mm); after lift-off: down    0 (F   0 N at   1.35 mm), up  214 (F 227 N at 108.42 mm); largest |M|  301
+   guide cut   Ø7: before lift-off: down   -0 (F   0 N at   0.00 mm), up  472 (F 351 N at   0.05 mm); after lift-off: down    0 (F   0 N at   1.35 mm), up  327 (F 227 N at 107.43 mm); largest |M|  472
+400 gr (25.927 g, 183.8 mm): v 38.038 m/s; peak force before lift-off 524 N at 0.23 mm, 1.258 ms; peak after lift-off 354 N at 11.69 mm, 3.104 ms; KE / travel 131 N
+   guide drawn Ø5: before lift-off: down   -0 (F   0 N at   0.00 mm), up  172 (F 367 N at   0.02 mm); after lift-off: down  291 (F 354 N at  11.69 mm), up   24 (F 264 N at   1.00 mm); largest |M|  291; hold at mid-length 3.2 N, at the far end 1.6 N
+   guide drawn Ø6: before lift-off: down   -0 (F   0 N at   0.00 mm), up  369 (F 415 N at   0.04 mm); after lift-off: down  114 (F 354 N at  11.68 mm), up  158 (F 267 N at   0.99 mm); largest |M|  369
+   guide drawn Ø7: before lift-off: down   -0 (F   0 N at   0.00 mm), up  584 (F 524 N at   0.23 mm); after lift-off: down    0 (F   0 N at   6.97 mm), up  291 (F 267 N at   0.99 mm); largest |M|  584
+   guide cut   Ø5: before lift-off: down   -0 (F   0 N at   0.00 mm), up  172 (F 367 N at   0.02 mm); after lift-off: down    0 (F   0 N at   1.64 mm), up   85 (F 214 N at  93.96 mm); largest |M|  172; hold at mid-length 1.9 N, at the far end 0.9 N
+   guide cut   Ø6: before lift-off: down   -0 (F   0 N at   0.00 mm), up  369 (F 415 N at   0.04 mm); after lift-off: down    0 (F   0 N at   1.64 mm), up  230 (F 354 N at  11.70 mm); largest |M|  369
+   guide cut   Ø7: before lift-off: down   -0 (F   0 N at   0.00 mm), up  584 (F 524 N at   0.23 mm); after lift-off: down    0 (F   0 N at   1.64 mm), up  407 (F 354 N at  11.69 mm); largest |M|  584
+
+## history every 0.5 us (dt 0.5 us)
+154 gr (9.981 g, 196.5 mm): v 58.395 m/s; peak force before lift-off 298 N at 0.13 mm, 1.178 ms; peak after lift-off 241 N at 113.95 mm, 7.630 ms; KE / travel 119 N
+   guide drawn Ø5: before lift-off: down   -0 (F   0 N at   0.00 mm), up  116 (F 236 N at   0.02 mm); after lift-off: down  199 (F 241 N at 113.95 mm), up    2 (F  27 N at   0.99 mm); largest |M|  199; hold at mid-length 2.0 N, at the far end 1.0 N
+   guide drawn Ø6: before lift-off: down   -0 (F   0 N at   0.00 mm), up  241 (F 259 N at   0.03 mm); after lift-off: down   79 (F 241 N at 114.44 mm), up   16 (F  27 N at   0.99 mm); largest |M|  241
+   guide drawn Ø7: before lift-off: down   -0 (F   0 N at   0.00 mm), up  373 (F 270 N at   0.04 mm); after lift-off: down    0 (F   0 N at   6.97 mm), up   42 (F 240 N at 111.46 mm); largest |M|  373
+   guide cut   Ø5: before lift-off: down   -0 (F   0 N at   0.00 mm), up  116 (F 236 N at   0.02 mm); after lift-off: down    0 (F   0 N at   1.08 mm), up  112 (F 238 N at 117.93 mm); largest |M|  116; hold at mid-length 1.2 N, at the far end 0.6 N
+   guide cut   Ø6: before lift-off: down   -0 (F   0 N at   0.00 mm), up  241 (F 259 N at   0.03 mm); after lift-off: down    0 (F   0 N at   1.08 mm), up  232 (F 240 N at 115.94 mm); largest |M|  241
+   guide cut   Ø7: before lift-off: down   -0 (F   0 N at   0.00 mm), up  373 (F 270 N at   0.04 mm); after lift-off: down    0 (F   0 N at   1.08 mm), up  353 (F 241 N at 115.45 mm); largest |M|  373
+250 gr (16.197 g, 201.9 mm): v 47.438 m/s; peak force before lift-off 400 N at 0.18 mm, 1.214 ms; peak after lift-off 254 N at 10.45 mm, 2.877 ms; KE / travel 127 N
+   guide drawn Ø5: before lift-off: down   -0 (F   0 N at   0.00 mm), up  143 (F 298 N at   0.02 mm); after lift-off: down  208 (F 254 N at  10.45 mm), up   12 (F 129 N at   0.99 mm); largest |M|  208; hold at mid-length 2.1 N, at the far end 1.0 N
+   guide drawn Ø6: before lift-off: down   -0 (F   0 N at   0.00 mm), up  301 (F 332 N at   0.04 mm); after lift-off: down   81 (F 254 N at  10.45 mm), up   76 (F 129 N at   0.99 mm); largest |M|  301
+   guide drawn Ø7: before lift-off: down   -0 (F   0 N at   0.00 mm), up  472 (F 350 N at   0.05 mm); after lift-off: down    0 (F   0 N at   6.97 mm), up  140 (F 129 N at   0.99 mm); largest |M|  472
+   guide cut   Ø5: before lift-off: down   -0 (F   0 N at   0.00 mm), up  143 (F 298 N at   0.02 mm); after lift-off: down    0 (F   0 N at   1.34 mm), up  101 (F 223 N at 111.46 mm); largest |M|  143; hold at mid-length 1.4 N, at the far end 0.7 N
+   guide cut   Ø6: before lift-off: down   -0 (F   0 N at   0.00 mm), up  301 (F 332 N at   0.04 mm); after lift-off: down    0 (F   0 N at   1.34 mm), up  214 (F 227 N at 108.44 mm); largest |M|  301
+   guide cut   Ø7: before lift-off: down   -0 (F   0 N at   0.00 mm), up  472 (F 350 N at   0.05 mm); after lift-off: down    0 (F   0 N at   1.34 mm), up  327 (F 227 N at 107.45 mm); largest |M|  472
+400 gr (25.927 g, 183.8 mm): v 38.038 m/s; peak force before lift-off 524 N at 0.23 mm, 1.258 ms; peak after lift-off 354 N at 11.68 mm, 3.104 ms; KE / travel 131 N
+   guide drawn Ø5: before lift-off: down   -0 (F   0 N at   0.00 mm), up  172 (F 366 N at   0.02 mm); after lift-off: down  291 (F 354 N at  11.68 mm), up   24 (F 268 N at   0.99 mm); largest |M|  291; hold at mid-length 3.2 N, at the far end 1.6 N
+   guide drawn Ø6: before lift-off: down   -0 (F   0 N at   0.00 mm), up  369 (F 414 N at   0.04 mm); after lift-off: down  114 (F 354 N at  11.68 mm), up  158 (F 268 N at   0.99 mm); largest |M|  369
+   guide drawn Ø7: before lift-off: down   -0 (F   0 N at   0.00 mm), up  584 (F 524 N at   0.23 mm); after lift-off: down    0 (F   0 N at   6.97 mm), up  292 (F 268 N at   0.99 mm); largest |M|  584
+   guide cut   Ø5: before lift-off: down   -0 (F   0 N at   0.00 mm), up  172 (F 366 N at   0.02 mm); after lift-off: down    0 (F   0 N at   1.64 mm), up   85 (F 214 N at  93.96 mm); largest |M|  172; hold at mid-length 1.9 N, at the far end 0.9 N
+   guide cut   Ø6: before lift-off: down   -0 (F   0 N at   0.00 mm), up  369 (F 414 N at   0.04 mm); after lift-off: down    0 (F   0 N at   1.64 mm), up  230 (F 354 N at  11.69 mm); largest |M|  369
+   guide cut   Ø7: before lift-off: down   -0 (F   0 N at   0.00 mm), up  584 (F 524 N at   0.23 mm); after lift-off: down    0 (F   0 N at   1.64 mm), up  407 (F 354 N at  11.69 mm); largest |M|  584

@@ -920,7 +920,8 @@
     "TRIG-06",
     "TRIG-07",
     "TRIG-08",
-    "TRIG-09"
+    "TRIG-09",
+    "TRIG-23"
    ],
    "needs_audit": true,
    "outputs": [
@@ -1711,7 +1712,8 @@
     "STR-05",
     "CAD-09",
     "STR-10",
-    "CAD-13"
+    "CAD-13",
+    "STR-03"
    ],
    "needs_audit": true,
    "outputs": [
@@ -1734,7 +1736,7 @@
     "Gabriel 2026-12-01 (ops/requests/done/gabriel-answers-2026-12-01.md): the 0.85 mm root squeeze (0.35 crown + 0.50 TPU) is intended preload; model it as such. Tip clamp: STR-08 sizes a fit clearance for the 5.0 mm slot and the radius of both exit edges (CAD-08 applies them)",
     "SUP 2026-12-01 18:40 (request STR-1796145456 from CAD-13; cite data/cad_snapshots/2026-12-01_CAD-13_limb_root_screw.json and docs/cad/CAD_CHANGES_2026-12-01_CAD-13.md as merged, not this text): the limb root changed on all four limbs. The M3 screw is now M3x8 from the FrontLimbHolder outer face (head on 6061 at n 12.5), 5.0 mm of thread in a dia 2.5 pilot through the TPU cushion, tip at n 4.5, 1.65 mm from a straight limb on the crown (2.205 / 2.052 drawn Load / Preload). The cushion counterbore is gone: limb-side flat 29.66 mm2 (was 9.39) with an open dia 2.5 hole at (s 11.93, w +-1.1). Cushion 7.5 thick, pocket floor n 9.5, squeeze 0.85 unchanged. CAD-09's screw_M3x6.can_it_reach_the_limb is superseded. The as-is case uses this root"
    ],
-   "notes": "SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. SUP 2026-12-01 00:30. Why: audit STR-05.1 finding 1. Fix list #16 (limb clamp fretting) was Medium; the limb's life is governed there, so it is treated as High. Fretting on load-carrying fibres is reported to cut life by up to three orders of magnitude on carbon/epoxy (STR-05, assumed, literature). The change to the CAD is CAD-08, not this task. Commit identity: since CORE-07 the helper refuses at submit any commit whose author or committer e-mail is not the px2-<pc> noreply address, and prints the fix. Never write a personal address in a file."
+   "notes": "SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. SUP 2026-12-01 00:30. Why: audit STR-05.1 finding 1. Fix list #16 (limb clamp fretting) was Medium; the limb's life is governed there, so it is treated as High. Fretting on load-carrying fibres is reported to cut life by up to three orders of magnitude on carbon/epoxy (STR-05, assumed, literature). The change to the CAD is CAD-08, not this task. Commit identity: since CORE-07 the helper refuses at submit any commit whose author or committer e-mail is not the px2-<pc> noreply address, and prints the fix. Never write a personal address in a file. SUP 2026-12-02 04:30: STR-03 (Gabriel's list 2, ready since STR-15 merged 04:27) goes first; the loop ranks rework above todo, so STR-08 waits on STR-03 by dependency. Reversible: drop the dep."
   },
   {
    "id": "STR-09",
@@ -3144,6 +3146,31 @@
     "SUP 2026-12-01 18:40 (request SUP-1796142351 from STR-12's rework): the support conditions are read, not guessed: the dowel spec (material, hardness) from the CAD or the BOM, the plate fixity, and whether the slider end caps share load at the rear stop. What the CAD does not give is labelled assumed with the range carried as bounds. Gabriel allows resizing pins above 600 N (2026-12-01); the report says whether the pin already needs it at 517 N"
    ],
    "notes": "SUP 2026-12-02 03:05 (request CAD-1796174679): the CAD read of the 3x33/3x27/3x22/3x7.5 dowel material and the bore fits is not boarded under Gabriel's 01:42 freeze. Carry the pin material as assumed bounds (e.g. unhardened stainless 1.4305 / 4301 vs hardened 1.3505-class dowel, yield ranges cited) and the bore fits from CAD-02 nominal diameters with the clearance range as bounds. SUP 2026-12-01 18:40 (Gabriel, pilot order in request SUP-1796142270): released from HOLD-WRAPUP and moved from TRIG (the bottleneck) to CORE, which goes idle after CORE-29 and CORE-28 while BAL still has BAL-03, BAL-08, BAL-05, BAL-11 and BAL-04. px2_twin/sims/slider_beam/ and docs/carriage/ now belong to CORE in the board's lanes. The id keeps its TRIG prefix so its history stays in one place. SUP 2026-12-01 16:35: deferred by Gabriel's wrap-up of 16:10 (request SUP-1796137829, in ops/requests/done/). Held by the dependency HOLD-WRAPUP; the supervisor removes it when Gabriel lifts the wrap-up. SUP 2026-12-01 16:15. The rear pin carries the carriage that holds the string during cocking: a prototype-2 risk, so priority 1. SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
+   "id": "TRIG-23",
+   "lane": "TRIG",
+   "title": "Pull model cad_seat: string seat arm taken from the nut's own pivot, not the constant 9.0831",
+   "priority": 1,
+   "deps": [
+    "TRIG-12",
+    "TRIG-14"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "the latch_contact pull model (wherever statics_cad_seat lives): seat arm computed from the groove centre and the nut's pivot of each design",
+    "tests",
+    "ops/reports/TRIG-23.md"
+   ],
+   "acceptance": [
+    "request SUP-1796183840 (TRIG, from TRIG-14 rework 3): CAD_STRING_SEAT_ARM_MM = 9.0831 (NutV2 groove about the z 16.0 bore) is used for every design. Either the arm is computed from the nut's own groove centre and pivot, or cad_seat is refused (raises or is not reported) for any nut that is not NutV2 about the bore. The report says which and why",
+    "a test: on NutV2 about the z 16.0 bore the arm is 9.0831 ± 0.001 mm and statics_cad_seat is unchanged from TRIG-12's merged numbers; on v3c17 (bore at z 17) the arm is the geometric 8.083 ± 0.01 mm (or cad_seat is refused there)",
+    "rerun at 517 and 600 N, μ 0.05 / 0.15 / 0.30, trigger 0°, on v3a16, v3c17 and asbuilt17: pull and N_st for every model, side by side with TRIG-14's tables (v3c17 517 N μ 0.15: cad_seat 34.32 N, statics 31.96 N; v3a16 35.48 / 25.87 / statics_flat 33.45). simulated",
+    "R8 (15-30 N, never over 45 N) is not edited; if R8 still fails at μ 0.15 on every route, the report says so with the numbers",
+    "if this changes numbers in a submitted or done study (TRIG-14, TRIG-03, TRIG-21), the report lists them; it does not edit those studies",
+    "request SUP-1796188280 (TRIG, from TRIG-14 rework 3): on the merged simulator the v3b16 break angle at mu 0.30 is no longer step-independent to one lattice step (moves up to 0.0039 deg = 16 x 2^-12, R4 0.0006 mm, between step /1, /2, /4, both directions; mc777_102 517 N 4.3286 / 4.3286 / 4.3318, pre-merge 4.3318 at every level; 12 v3b16 mu 0.30 runs moved, nothing else). Trace which merged TRIG-12 change reaches _static_pull's break, and either restore step independence to one lattice step or state the bound with its cause. A test pins the break angle of mc777_102 517 N mu 0.30 at step /1, /2, /4 to within one lattice step. Data: audit_out/trig14r3/runs.jsonl on Winder, docs/trigger_v3/nut_pivot_compact.md section Independence on task/TRIG-14. No tolerance is widened to pass (North Star 7, review B4)"
+   ],
+   "notes": "SUP 2026-12-02 05:35. Not held by the wrap-up: TRIG-10 (Gabriel list 1) must give the pull at the pivot TRIG-14 settles, and on route (c) / as-built z17 the constant arm overstates pull and N_st by up to 9.083/8.083 = 1.12. After TRIG-14 so two branches do not edit the simulator at once. SUP 06:25: request SUP-1796188280 (step dependence of the v3b16 break after TRIG-12's merge) added as a line; same simulator, same branch order."
   },
   {
    "id": "HOLD-WRAPUP",
