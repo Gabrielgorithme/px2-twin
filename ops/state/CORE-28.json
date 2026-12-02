@@ -1,6 +1,6 @@
 {
  "task": "CORE-28",
- "state": "audited",
+ "state": "done",
  "audits": 1,
  "attempts": 0,
  "history": [
@@ -31,12 +31,19 @@
    "to": "audited",
    "by": "AUD-M",
    "note": "audit #1 pass"
+  },
+  {
+   "t": "2026-12-01T22:14:26+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/CORE-28",
- "by": "AUD-M",
- "time": "2026-12-01T21:06:43+01:00",
- "note": "audit #1 pass",
+ "by": "SUP",
+ "time": "2026-12-01T22:14:26+01:00",
+ "note": "merged into main",
  "commit": "2101a2ef11b2bfe7fa21fab300bba31d374bb8f5",
  "auditor": "AUD-M"
 }

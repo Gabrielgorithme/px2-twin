@@ -1,7 +1,7 @@
 {
  "task": "TRIG-14",
  "state": "doing",
- "audits": 1,
+ "audits": 2,
  "attempts": 0,
  "history": [
   {
@@ -38,12 +38,47 @@
    "to": "doing",
    "by": "TRIG",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T22:48:37+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T22:49:08+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T23:16:24+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W",
+   "note": "audit #2 pass"
+  },
+  {
+   "t": "2026-12-02T00:00:31+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "tests fail on main after merge:\n, 'docs/trigger_v3/nut_pivot_neighbours.js...gger_v3/nut_pivot_sear_tail.json', 'docs/trigger_v3/nut_pivot_tables.json', 'docs/trigger_v3/nut_pivot_tables.md', ...]\n\ntests\\test_line_endings.py:125: AssertionError\n============================== warnings summary ======="
+  },
+  {
+   "t": "2026-12-02T01:08:59+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
   }
  ],
  "branch": "task/TRIG-14",
  "by": "TRIG",
- "time": "2026-12-01T21:56:42+01:00",
+ "time": "2026-12-02T01:08:59+01:00",
  "note": "",
- "commit": "40cf2e9f4f18e40e821164f2b6b8b5e966f76689",
- "auditor": "AUD-W2"
+ "commit": "475a8a5e469f6b5a86158879b6e8670a50b3b310",
+ "auditor": "AUD-W"
 }
