@@ -1,0 +1,47 @@
+{
+ "task": "TRIG-22",
+ "state": "parked",
+ "audits": 0,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-12-02T02:03:40+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T02:25:17+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "CORE",
+   "note": "Two acceptance lines contradict. The task wants new slider_beam rows beside the old ones (hook-path flank/dowel maxima, rear-pin bending) and 'no existing test edited'. The rows are real and not all PASS on frozen_2026_11_29 (simulated, E 35 mu 0.2): beam_flank_peak_hooks 31.36 WARN (target 30), rea"
+  },
+  {
+   "t": "2026-12-02T03:04:59+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 03:05. The row/test question (options a/b/c) needs a test edit and is Gabriel's, not the supervisor's; it stays open for him. Meanwhile do everything that does not touch an existing test: rear-pin beam model with stiff/loose bounds, 517/600 N, full draw and rear stop, frozen and as-built, E 30/3"
+  },
+  {
+   "t": "2026-12-02T03:06:54+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T03:40:45+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "CORE",
+   "note": "Re-park with the choice ready (SUP 03:05). Done without editing any test: rear pin x+z model, stiff/loose bounds, 517/600 N, full draw and rear stop, both levers, E 30/35/40, mu 0.1/0.2/0.3, closed-form check, convergence, docs/carriage, alternatives (CAD-1796179167). Simulated, E/mu/fixity/material"
+  }
+ ],
+ "branch": "task/TRIG-22",
+ "by": "CORE",
+ "time": "2026-12-02T03:40:45+01:00",
+ "note": "Re-park with the choice ready (SUP 03:05). Done without editing any test: rear pin x+z model, stiff/loose bounds, 517/600 N, full draw and rear stop, both levers, E 30/35/40, mu 0.1/0.2/0.3, closed-form check, convergence, docs/carriage, alternatives (CAD-1796179167). Simulated, E/mu/fixity/material"
+}

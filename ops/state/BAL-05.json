@@ -1,7 +1,7 @@
 {
  "task": "BAL-05",
- "state": "auditing",
- "audits": 1,
+ "state": "doing",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -52,12 +52,61 @@
    "to": "auditing",
    "by": "AUD-W",
    "note": ""
+  },
+  {
+   "t": "2026-12-02T01:18:18+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W",
+   "note": "audit #2: rework, see ops/audits/BAL-05.2.md"
+  },
+  {
+   "t": "2026-12-02T02:19:13+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T03:25:33+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T03:27:49+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T03:48:37+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-M",
+   "note": "failed audit 3 times; see ops/audits/BAL-05.*.md"
+  },
+  {
+   "t": "2026-12-02T04:02:48+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 04:05, after audit BAL-05.3. Narrow fix only (F1), no new content. Walls-cut rows and the B250 pick stand. In pitch_run make the slack phase explicit: where BAL-03's power-string tension is 0 (or below a stated value) the taut-string law does not apply; state the string z then and at re-tension."
+  },
+  {
+   "t": "2026-12-02T04:04:20+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
   }
  ],
  "branch": "task/BAL-05",
- "by": "AUD-W",
- "time": "2026-12-02T00:52:57+01:00",
+ "by": "BAL",
+ "time": "2026-12-02T04:04:20+01:00",
  "note": "",
- "commit": "77ca633f276df05dc32b30e29a4bf7adcd7a82e2",
- "auditor": "AUD-W"
+ "commit": "4b5d4acb3a23cdc436aeeb082632b2d5d24a4d9e",
+ "auditor": "AUD-M"
 }

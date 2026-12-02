@@ -87,3 +87,10 @@
 {"t": "2026-12-01T23:13:07+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-05 done: Validation registry and aggregation gate"}
 {"t": "2026-12-01T23:37:06+01:00", "pc": "MSI", "kind": "milestone", "text": "TRIG-12 done: Trigger pull: settle the two models (legacy vs contact-constrained statics)"}
 {"t": "2026-12-02T00:50:28+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-12 done: Third read: what the latch run still lacks (closer bushing, nut stop, pivot pins, springs, nut head section, contacts in the saved pose)"}
+{"t": "2026-12-02T01:17:41+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-13 done: Limb root M3 screw: head seats on metal, TPU squeezed, tip clear of the limb"}
+{"t": "2026-12-02T01:45:45+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-12 done: Carriage statics to the rear stop: hand force and carriage loads over the last 2.7 mm"}
+{"t": "2026-12-02T02:11:41+01:00", "pc": "MSI", "kind": "blocker", "text": "TRIG-14 parked after 3 failed audits"}
+{"t": "2026-12-02T02:14:22+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-03 done: Known fixes that don't depend on the new trigger"}
+{"t": "2026-12-02T03:30:57+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-37 done: Register the bolt sim's CAD inputs in core/validation.py CAD_INPUTS"}
+{"t": "2026-12-02T03:48:40+01:00", "pc": "MSI", "kind": "blocker", "text": "BAL-05 parked after 3 failed audits"}
+{"t": "2026-12-02T04:01:18+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-13 done: Best build on the anchors and the limb stack the CAD accepts: the map re-run inside CAD-10's envelope"}
