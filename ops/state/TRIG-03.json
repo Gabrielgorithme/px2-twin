@@ -1,6 +1,6 @@
 {
  "task": "TRIG-03",
- "state": "parked",
+ "state": "rework",
  "audits": 4,
  "attempts": 0,
  "history": [
@@ -185,12 +185,19 @@
    "to": "parked",
    "by": "AUD-W2",
    "note": "failed audit 4 times; see ops/audits/TRIG-03.*.md"
+  },
+  {
+   "t": "2026-12-02T02:16:16+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 02:14, audit TRIG-03.4. Keep A7 geometry and FE as audited; do not reopen them. Fix only: (F1) R9b must pass at the worst stack with every hand-filed 7075 feature at +-0.05 (brief Gate 3), or replace the filed chamfer with a feature whose size is set by milling or by the ground insert; show e <="
   }
  ],
  "branch": "task/TRIG-03",
- "by": "AUD-W2",
- "time": "2026-12-02T02:06:14+01:00",
- "note": "failed audit 4 times; see ops/audits/TRIG-03.*.md",
+ "by": "SUP",
+ "time": "2026-12-02T02:16:16+01:00",
+ "note": "SUP 02:14, audit TRIG-03.4. Keep A7 geometry and FE as audited; do not reopen them. Fix only: (F1) R9b must pass at the worst stack with every hand-filed 7075 feature at +-0.05 (brief Gate 3), or replace the filed chamfer with a feature whose size is set by milling or by the ground insert; show e <= 0.02 is held or carry a stoned e in the band. (F2) a root-radius inspection that bounds the SMALLEST radius across the 6.6 width (gauge at both side faces and the middle, or a microscope profile at both ends against a 0.12 reference blade in view, plus a circular-corner check); the root check uses that guaranteed minimum. (R9c) judge on the audited rework-2 segment rule (10.65 vs 10 now: FAIL); report the station rule beside it; fix by geometry, or park the definition question for Gabriel; never switch definitions to pass. (O1) say the bond-lost root check covers s <= 0.6; list the tipping past s 0.90-1.23 for Gabriel; do not fix it here. (O4) de-duplicate the outline's zero-length segments in local_insert and drop the stale r 0.10 rows. Nothing relaxed; option A kept beside A7.",
  "commit": "c7e910e0ec61cc1fc2b13b9c6f60d73ca7c1c2c2",
  "auditor": "AUD-W2"
 }
