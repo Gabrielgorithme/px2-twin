@@ -87,3 +87,4 @@
 {"t": "2026-12-02T02:25:21+01:00", "pc": "WINDER", "kind": "blocker", "text": "parked TRIG-22: Two acceptance lines contradict. The task wants new slider_beam rows beside the old ones (hook-path flank/dowel maxima, "}
 {"t": "2026-12-02T03:05:26+01:00", "pc": "WINDER", "kind": "info", "text": "STR-08 on WINDER: CPU at 100 %, 16 python processes; a 960x960 dense solve takes 1.8 s; STR-08 post-processing of 16 cached cases ran over 10 min"}
 {"t": "2026-12-02T03:40:48+01:00", "pc": "WINDER", "kind": "blocker", "text": "parked TRIG-22: Re-park with the choice ready (SUP 03:05). Done without editing any test: rear pin x+z model, stiff/loose bounds, 517/60"}
+{"t": "2026-12-02T04:21:16+01:00", "pc": "WINDER", "kind": "blocker", "text": "parked TRIG-03: R9c (bond alone <= 10 MPa) fails for the A7 nut at 600 N mu 0.30 on both bonded-length readings, and no geometry inside "}
