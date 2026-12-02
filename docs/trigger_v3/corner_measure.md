@@ -120,3 +120,57 @@ reproduce to the digit: mc777_102 μ 0.15 R4 0.2975 FAIL, mc777_55 μ 0.15 0.291
 Rows that FAIL on the new measure (reported, not fixed here): R4 at μ 0.30 in 8 of 8 geometries (0.2024–0.2372 mm),
 R4 at μ 0.15 on mc777_55 (0.2913) and mc777_102 (0.2975). R1 and R3 pass in all 24 (R1 ≥ 1.2253, R3 0.8460–0.9088).
 
+## 3. Tolerance band and the oil decision (acceptance 5)
+
+`python docs/trigger_v3/band_corner.py run audit_out/trig20/band_true.jsonl 4 0.05,0.15,0.30 "" 0`: the reviewer's 300
+as-built instances (`mc.jsonl`, seed 777, D12 bands, as drawn by `gate3_tolerance.sample`), each built and run by
+`gate3_tolerance.run_case` unchanged, at μ 0.05 / 0.15 / 0.30 = 900 runs on the merged twin plus this change. R1 / R3 /
+R4 read from the sim's unrounded outputs (`corner_R1_latch_mm`, `corner_R3_latch_mm`, `corner_R4_mm`,
+`corner_R1_window_mm`), not from `gate3_tolerance`'s `at_latch`. The driver keeps the engine cache between runs
+(upstream sims are the same bow in every instance; the cache is keyed on content) and, in this pass, skips the vertex
+diagnostic. The 14 instances whose true R1 / R3 / R4 lie within 0.002 mm of a limit
+(`band_corner.py near ...`: mc777_11, 16, 39, 56, 76, 85, 101, 127, 136, 164, 175, 203, 224, 239) were rerun at all
+three μ with the vertex measure on (`band_vertex.jsonl`, 42 runs); for the other 858 runs the vertex status equals the
+true one, since they sit more than 0.002 mm from every limit and the two measures differ by at most **0.0018 mm**
+(mc777_56 μ 0.05: R4 true 0.3605, vertex 0.3623, the vertex reading higher). Summary:
+`python docs/trigger_v3/band_corner.py summary audit_out/trig20/band_true.jsonl audit_out/trig20/band_summary.md audit_out/trig20/band_vertex.jsonl`.
+Rules other than R1 / R3 / R4 are `gate3_summary.rules` as the reviewer wrote them (R8 there is pull ≤ 45 N at every μ).
+
+| rule | μ 0.05 vertex / true | μ 0.15 vertex / true | μ 0.30 (dry) vertex / true |
+|---|---|---|---|
+| R1 ≥ 1.0 | 300 / 300 | 300 / 300 | 300 / 300 |
+| R3 0.8–1.0 | 299 / 299 | 299 / 299 | 299 / 299 |
+| **R4 ≥ 0.3 (D10)** | 300 / 300 | **258 / 259** | **0 / 0** |
+| R6 (D11) | 300 / 300 | 300 / 300 | 300 / 300 |
+| R7 ≤ 4° | 300 / 300 | 297 / 297 | 0 / 0 |
+| R8 ≤ 45 N (gate3) | 300 / 300 | 300 / 300 | 0 / 0 |
+| R12 interference = 0 | 223 / 223 | 223 / 223 | 223 / 223 |
+| capture, release, R7 ≥ 1.5, R12 push | 300 / 300 | 300 / 300 | 300 / 300 |
+| **all rules** | **222 / 222** | **189 / 190** | **0 / 0** |
+
+True-feature ranges over the band: R1 1.178–1.445 mm, R3 0.787–0.963 mm (the one R3 FAIL is mc777_250, 0.7868, at every
+μ), R4 0.324–0.419 (μ 0.05), 0.263–0.364 (μ 0.15), 0.174–0.285 mm (μ 0.30). Measure used: `true_feature` for R1 and
+R3/R4 in all 900; no pose fell back to polygons.
+
+**One status change in 900: mc777_101 at μ 0.15, R4 FAIL → PASS, true 0.30010 mm against vertex 0.29953.** It passes
+by 0.0001 mm: it sits on the limit, not inside it, and should be read that way.
+
+**What this does to the oil decision (SUP's, delegated): nothing.** Dry (μ 0.30) fails R4 in 300 of 300 on either
+measure (and R7 and R8 in 300 of 300), so the release relies on oil whatever the measure. Oiled at μ 0.15, 41 of 300
+instances still fail R4 on the new measure (42 on the old), so oil alone does not make v3 pass over the band; at μ 0.05
+R4 passes in 300 of 300. Separate from this task and not changed by it: R8 at its μ 0.15 limit of 30 N (brief) is
+exceeded in 300 of 300 (max 37.1 N; gate3's rule uses 45 N), and the string squeezed between nut and slider
+(0.031–0.038 mm, already in `docs/trigger_v2/03_tolerances.md`) fails R12's "= 0" in 77 of 300 at every μ.
+
+## 4. Tests
+
+- New `px2_twin/sims/latch_contact/test_trig20.py`: limits and window unchanged; `flat_distance` on a known chain
+  (both ends, off the flat, rigid motion); the D10 window and edge interpolation on the true measure; nominal μ 0.15
+  R4 0.31815 PASS and mc777_102 μ 0.15 0.29751 FAIL read by the check with measure `true_feature`, vertex beside it
+  within 0.002 mm; the frozen preset keeps the vertex measure and its FAIL.
+- `test_trig11.py::test_corner_measure_converged_on_the_delivered_export`: the one test that pinned figures from the
+  corner measure. Its assertions are unchanged; the fields it reads (`corner_R*`) now carry the true-feature figure of
+  the same rules and limits (Gabriel's decision A is the reason). It passes: the true figure does not move with
+  `CORNER_EXPORT_K` 16 / 32 / 64, mc777_55 μ 0.15 R4 0.2913 < 0.3 still FAILs. One comment line added saying so.
+- No other test, check, limit, window or tolerance band touched. `test_twin_fixes::test_baseline_corner_contact_fails`
+  and `tests/test_golden.py` run on the frozen preset, which keeps the vertex measure; both pass unchanged.
