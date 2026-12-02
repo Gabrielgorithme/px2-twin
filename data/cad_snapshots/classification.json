@@ -17,7 +17,8 @@
   "classification.json": "not a CAD reading: this file, the classification drift loads into KNOWN_SNAPSHOTS / KNOWN_EXPORTS (owned by the CAD lane; each CAD task adds its own entries on its branch)",
   "trigger_v3_candidate.json": "not a CAD reading: TRIG design candidate (latch profiles), not as-built",
   "trigger_v3_midarm_keepout.json": "not a CAD reading: TRIG keep-out derived from the envelope",
-  "trigger_v3_spec_B.json": "not a CAD reading: TRIG profile spec, not as-built"
+  "trigger_v3_spec_B.json": "not a CAD reading: TRIG profile spec, not as-built",
+  "2026-12-02_dowels_fits.json": "not read yet: CAD-16 dowel material and file properties, carriage rear-pin bore fits, room for a 6.2 slot and d5 rear-pin bores (TRIG-22 option A3); no twin parameter drift reads today comes from it"
  },
  "exports": {
   "2026-11-30_v1": "read (CAD-01 pack): transforms.json + meshes (slider, carriage plate and limb extents), mass_properties.json (material assignments, limb density)",
@@ -27,6 +28,7 @@
   "2026-12-01_CAD-12_raw": "not read directly: the raw SolidWorks part reads behind data/cad_snapshots/2026-12-01_asbuilt_3.json, which is not read yet (no reader task yet)",
   "2026-12-01_CAD-13": "not read yet: CAD-13 delta export (transforms, meshes and raw part reads of FrontLimbHolder, LimbCushion, M3x8); not a full pack, no twin parameter drift reads today comes from it",
   "2026-12-02_CAD-14_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-02_CAD-14_carriage_plate_material.json, which is not read yet",
-  "tools": "not a CAD reading: the CAD lane's builder and extraction scripts"
+  "tools": "not a CAD reading: the CAD lane's builder and extraction scripts",
+  "2026-12-02_CAD-16_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-02_dowels_fits.json, which is not read yet"
  }
 }
