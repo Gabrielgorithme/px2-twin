@@ -1,0 +1,258 @@
+"""BAL-08 bolt plugin tests: masses, CAD reads, string-path geometry limits, fit checks that can fail,
+and the launch rows against shot_energy (BAL-02) called directly."""
+
+from __future__ import annotations
+
+import json
+
+import numpy as np
+import pytest
+
+from px2_twin.core.cad_import import load_snapshot
+from px2_twin.core.engine import load_preset
+from px2_twin.sims.bolt.design import (
+    DESIGN_FILE,
+    GRAIN_G,
+    bolts_from,
+    equivalent_kink_y,
+    length_for_mass,
+    load_designs,
+    read_guide,
+    read_nut,
+    read_spring,
+    GuideClearance,
+    slack_at_release,
+    string_path_round,
+    string_path_sharp,
+    string_shaft_clearance,
+    string_z_at_nock,
+)
+from px2_twin.sims.bolt.sim import SIM, BoltSim
+from px2_twin.sims.draw_force.sim import SIM as DRAW
+from px2_twin.sims.shot_energy.elastic import ElasticFields
+from px2_twin.sims.shot_energy.energy import ShotPath, launch
+from px2_twin.sims.shot_energy.masses import latest_cad_export, load_mass_model, virtual_mass
+
+X_LATCH = -183.135  # latch_contact, frozen preset (STR-11 positions_string_x_B.latched)
+CAM_T_LATCH = np.array([-64.62, 31.95])  # draw_force primary tangent point near the latch, frozen preset (simulated)
+
+
+def test_masses_hit_154_250_400_gr():
+    doc = load_designs()
+    for b, d in zip(bolts_from(doc), doc["designs"]):
+        gr = b.mass_g() / GRAIN_G
+        assert gr == pytest.approx(d["target_gr"], rel=0.005), b.id
+        assert length_for_mass(b, d["target_gr"] * GRAIN_G) == pytest.approx(b.length, abs=0.1)
+    # one drawing, three materials: same tang and point, mass in the ratio of the densities at equal length
+    b154, b250, b400 = bolts_from(doc)
+    assert b154.volumes()["tang"] == b250.volumes()["tang"] == b400.volumes()["tang"]
+
+
+def test_cad_reads():
+    nut = read_nut()
+    assert nut["groove_width"] == pytest.approx(3.0, abs=1e-6)  # CAD_CHANGES section 10: slot R 1.5
+    assert nut["groove_centre_y"] == pytest.approx(0.0, abs=1e-6)
+    assert nut["claw_face_y"] == pytest.approx(3.4, abs=1e-6)  # NutV2 6.8 mid-plane
+    assert nut["groove_floor_z"] == pytest.approx(22.5, abs=0.06)  # CAD_CHANGES section 10: floor z_B 22.5 latched
+    exp = latest_cad_export()
+    g = read_guide(exp)
+    assert g["rear_x"] == pytest.approx(-172.15, abs=0.05)
+    assert 3.5 < g["trough_R"] < 3.65
+    assert all(s["fit_rms"] < 0.02 for s in g["sections"])
+    assert g["bottom_slope"] > 0  # the trough rises forward (BoltGuide pose 0.183 deg)
+    sp = read_spring(exp, x_from=X_LATCH + 1.5)
+    assert sp["front_x"] == pytest.approx(-169.90, abs=0.05)
+    # audit #1 F2: the contact is the underside hump over the tang, not the upturned lead-in lip at the front
+    assert sp["lip_bottom_z"] > 30.0
+    assert sp["hump_z"] == pytest.approx(28.21, abs=0.05)
+    assert sp["hump_x"] == pytest.approx(-174.2, abs=0.3)
+
+
+def test_string_z_over_the_guide():
+    """Audit #1 F1: where the string bears on the nock is set by the BoltGuide wall tops once it is over them."""
+    exp = latest_cad_export()
+    gc = GuideClearance(exp)
+    # mid-guide, centred on a wall top: the cord centre sits 1.5 above the section's highest point
+    top = [r["wall_top"] for r in read_guide(exp)["sections"] if r["x"] == -110.0][0]
+    assert gc.z_needed(-110.0, 3.3) == pytest.approx(top + 1.5, abs=0.03)
+    # off the guide (beyond its sides, behind its rear end): nothing to clear
+    assert gc.z_needed(-110.0, 6.0) == -np.inf
+    assert gc.z_needed(-175.0, 0.0) == -np.inf
+    # at the latch the string runs behind the guide's rear end: not lifted above its free z (24.93..25.39)
+    z0, _ = string_z_at_nock(gc, X_LATCH + 1.5, 1.25, CAM_T_LATCH)
+    assert z0 < 25.0
+    # 20 mm into the stroke it rides on the walls, above the Ø5 axis (25.56 there)
+    z20, at = string_z_at_nock(gc, X_LATCH + 21.5, 1.25, CAM_T_LATCH)
+    assert 26.2 < z20 < 26.6 and abs(at[1]) == pytest.approx(3.4, abs=0.1)
+
+
+def test_string_path_limits():
+    xr = X_LATCH + 1.5
+    for a in (0.8, 1.25, 1.4):
+        # corner radius 0 is draw_force's construction exactly; its equivalent kink is the half width
+        assert string_path_round(xr, a, CAM_T_LATCH, 0.0)["half_length"] == pytest.approx(
+            string_path_sharp(xr, a, CAM_T_LATCH)["half_length"], abs=1e-9)
+        assert equivalent_kink_y(xr, a, CAM_T_LATCH, 0.0) == pytest.approx(a, abs=1e-6)
+        # rounding the end shortens the path: the equivalent kink falls, the slack at release grows
+        assert equivalent_kink_y(xr, a, CAM_T_LATCH, a) < equivalent_kink_y(xr, a, CAM_T_LATCH, 0.5 * a) < a
+        assert slack_at_release(xr, a, CAM_T_LATCH, 3.5236, a) > slack_at_release(xr, a, CAM_T_LATCH, 3.5236, 0.0) > 0
+    # a square nock as wide as the nut's kink leaves no slack
+    assert slack_at_release(xr, 3.5236, CAM_T_LATCH, 3.5236, 0.0) == pytest.approx(0.0, abs=1e-9)
+
+
+def test_string_shaft_clearance_sign():
+    xr = X_LATCH + 1.5
+    ok = string_shaft_clearance(xr, 1.25, 12.0, 5.0, CAM_T_LATCH)
+    assert ok > 1.0
+    # a fat shaft or a short tang puts the shaft in the string
+    assert string_shaft_clearance(xr, 1.25, 12.0, 12.0, CAM_T_LATCH) < 0
+    assert string_shaft_clearance(xr, 1.25, 2.0, 5.0, CAM_T_LATCH) < 0
+    # a longer tang only helps (the string leaves the nock outward)
+    assert string_shaft_clearance(xr, 1.25, 20.0, 5.0, CAM_T_LATCH) > ok
+
+
+@pytest.fixture(scope="module")
+def frozen():
+    design = load_preset("frozen_2026_11_29")
+    cad = load_snapshot()
+    out, _ = DRAW.run(design, cad, {})
+    return design, cad, out
+
+
+def _up(out):
+    return {"draw_force": out, "shot_energy": {"latched_string_x_B": X_LATCH}}
+
+
+def test_plugin_frozen(frozen):
+    design, cad, out = frozen
+    res, checks = SIM.run(design, cad, _up(out))
+    st = {c.id: c.status for c in checks}
+    for cid in ("bolt_nock_fits_groove", "bolt_tang_clears_groove_floor", "bolt_string_on_tang",
+                "bolt_string_clears_shaft", "bolt_mass_on_target"):
+        assert st[cid] == "PASS", cid
+    # interface findings, reported as WARN with their numbers
+    assert st["bolt_spring_reaches_bolt"] == "WARN" and 0.6 < res.spring_gap_mm < 0.8
+    assert res.rows[0].spring_gap_mm == pytest.approx(res.spring_gap_mm, abs=1e-12)
+    assert st["bolt_string_clears_guide"] == "WARN" and res.guide_over_string_mm[1] > 1.0
+    assert len(res.findings) == 4
+    n = res.nock
+    # the string's z at the nock over the whole stroke (audit #1 F1): below the axis at the latch, above it over the guide
+    assert 0.0 < n.string_offset_below_axis_mm[0] < n.string_offset_below_axis_mm[1] < 0.6
+    assert 0.5 < n.string_lift_off_stroke_mm < 2.0 and n.string_crosses_axis_stroke_mm < 2.0
+    assert 0.75 < n.string_above_axis_over_guide_mm[1] < 0.9
+    assert n.string_above_axis_walls_cut_mm[1] < 0.0
+    assert 0.9 < n.string_z_margin_mm < n.string_z_margin_latch_mm
+    assert res.string_at_nock[0].stroke_mm == 0.0 and res.string_at_nock[-1].stroke_mm > 140.0
+    # lateral play in the trough (audit #1 F3)
+    assert n.lateral_play_mm == pytest.approx(1.068, abs=0.01)
+    assert n.cant_groove_contact_deg[0] > n.cant_groove_contact_deg[1] > n.cant_groove_contact_deg[2] > 5.0
+    # the energy case's strain is stated (audit #1 F4)
+    assert res.E_shot_strain_pct is not None and res.E_shot_strain_pct[0] > 0.77
+    assert "0.77" in res.E_shot_basis
+    assert n.clearance_per_side_nominal_mm == pytest.approx(0.25, abs=1e-9)
+    assert n.rear_face_x_B == pytest.approx(X_LATCH + 1.5, abs=1e-9)
+    assert n.centre_y_B == 0.0
+    assert 0.0 < n.kink_y_equivalent_B < n.kink_y_sharp_B == 1.25
+    assert n.slack_at_release_mm > n.slack_at_release_square_end_mm > 0
+    # the frozen preset runs on STR-11's build-string energy; efficiency rises with bolt mass
+    assert all(r.E_shot_J == pytest.approx(19.567, abs=1e-3) for r in res.rows)
+    effs = [r.efficiency for r in res.rows]
+    assert effs == sorted(effs) and all(0.8 < e < 1.0 for e in effs)
+    assert [r.target_gr for r in res.rows] == [154.0, 250.0, 400.0]
+    # every energy figure is labelled
+    assert "assumed" in res.provenance and "simulated" in res.provenance
+
+
+def test_offset_csv_is_the_plugins(frozen):
+    """docs/ballistics/bolt_string_offset_frozen_2026_11_29.csv feeds the pitching-moment table of bolt.md section 3
+    (audit BAL-08.2 F5): it must be the plugin's own string-at-nock output, not a stale copy."""
+    from pathlib import Path
+
+    design, cad, out = frozen
+    res, _ = SIM.run(design, cad, _up(out))
+    csv = Path(__file__).resolve().parents[3] / "docs" / "ballistics" / "bolt_string_offset_frozen_2026_11_29.csv"
+    rows = np.genfromtxt(csv, delimiter=",", names=True, skip_header=1)
+    assert len(rows) == len(res.string_at_nock)
+    got = np.array([[q.stroke_mm, q.axis_z_B, *q.z_band_B, *q.z_band_walls_cut_B] for q in res.string_at_nock])
+    want = np.c_[rows["travel_mm"], rows["axis_z_B"], rows["z_lo_drawn"], rows["z_hi_drawn"], rows["z_lo_cut"],
+                 rows["z_hi_cut"]]
+    assert np.allclose(got, want, atol=1e-3)
+    off = rows["z_lo_drawn"] - rows["axis_z_B"]
+    assert off[rows["travel_mm"] >= 7.5].min() > 0.8  # nose-down over the guide, the offset the moment table uses
+
+
+def test_launch_rows_are_shot_energy_unchanged(frozen):
+    design, cad, out = frozen
+    res, _ = SIM.run(design, cad, _up(out))
+    mm = load_mass_model(design, cad)
+    vm = virtual_mass(out, mm, design.limbs_strings.secondary_post_B, cad.limb.free_length_mm, cad.hook_pin_y_B)
+    path = ShotPath(out, vm)
+    s_l = path.s_at_x(X_LATCH)
+    f = ElasticFields(path)
+    for r in res.rows:
+        d = launch(path, r.mass_g, s_l, e_shot_j=19.5667, fields=f)
+        assert r.v_mps == pytest.approx(d["v_mps"], abs=2e-3)
+        assert r.method == d["method"]
+        assert r.KE_bolt_J == pytest.approx(0.5 * r.mass_g * 1e-3 * r.v_mps ** 2, rel=1e-9)
+
+
+def _variant(tmp_path, **tang):
+    doc = json.loads(DESIGN_FILE.read_text(encoding="utf-8"))
+    doc["tang"].update(tang)
+    p = tmp_path / "bolts_variant.json"
+    p.write_text(json.dumps(doc), encoding="utf-8")
+    s = BoltSim()
+    s.design_file = p
+    return s
+
+
+def test_checks_can_fail(frozen, tmp_path):
+    design, cad, out = frozen
+    # a tang as wide as the groove less the bands: no clearance left
+    _, ch = _variant(tmp_path, thickness_mm=2.85, plan_end_radius_mm=1.425).run(design, cad, _up(out))
+    assert {c.id: c.status for c in ch}["bolt_nock_fits_groove"] == "FAIL"
+    # a tang the full height of the shaft: its bottom corners sit in the groove floor
+    _, ch = _variant(tmp_path, height_mm=5.0).run(design, cad, _up(out))
+    assert {c.id: c.status for c in ch}["bolt_tang_clears_groove_floor"] == "FAIL"
+    # a 2 mm tang: the shaft end meets the string
+    _, ch = _variant(tmp_path, length_mm=2.0).run(design, cad, _up(out))
+    assert {c.id: c.status for c in ch}["bolt_string_clears_shaft"] == "FAIL"
+    # a 2 mm tall tang holds the string at the latch but not once the guide walls lift it (audit #1 F1)
+    r, ch = _variant(tmp_path, height_mm=2.0).run(design, cad, _up(out))
+    assert r.nock.string_z_margin_latch_mm > 0
+    assert {c.id: c.status for c in ch}["bolt_string_on_tang"] == "FAIL"
+
+
+def test_editing_the_bolt_file_changes_the_cache_key(tmp_path):
+    design = load_preset("frozen_2026_11_29").model_dump()
+    k0 = SIM.design_cache_slice(design)
+    s = _variant(tmp_path, length_mm=13.0)
+    assert s.design_cache_slice(design) != k0
+    assert SIM.design_cache_slice(design) == k0
+
+
+def test_ea_sweep_file_and_the_diameter_pick():
+    """docs/ballistics/bolt_bal03_ea_sweep.txt feeds bolt.md sections 3 and 5 (audit BAL-08.3 F6): forces, moments and
+    hold-downs across string EA 150-600 kN and zeta 0.02-0.2. Check one stiff-end row against BAL-03's model, and that
+    the Ø5 pick (smallest largest moment) holds on every row of the file."""
+    from pathlib import Path
+
+    from px2_twin.sims.shot_dynamics.build import solve_family
+    from px2_twin.sims.shot_dynamics.model import simulate
+
+    txt = (Path(__file__).resolve().parents[3] / "docs" / "ballistics" / "bolt_bal03_ea_sweep.txt").read_text("utf-8")
+    rows = [[c.strip() for c in ln.split("|")] for ln in txt.splitlines() if ln.count("|") == 14 and " B" in ln]
+    assert len(rows) == 27  # 3 EA x 3 zeta x 3 masses
+    for r in rows:
+        d5, d6, d7 = float(r[8]), float(r[10]), float(r[11])
+        assert d5 < d6 < d7, r
+    row = next(r for r in rows if r[0] == "600" and r[1] == "0.05" and r[2] == "B400")
+    fam = solve_family(load_preset("frozen_2026_11_29"), load_snapshot(), 0.585, 3.5236)
+    res = simulate(fam.fields(600e3), 25.927, 19.567, X_LATCH, zeta=0.05, dt_us=0.5, record_every_us=0.5)
+    h = res.history
+    v, t, c = np.array(h["v_bolt_mps"]), np.array(h["t_s"]), np.array(h["contact"], bool)
+    F = 25.927e-3 * np.gradient(v, t)
+    tr = h["bolt_s_mm"][0] - np.array(h["bolt_s_mm"])
+    f_snap = F[c & (tr < 0.99)].max()
+    assert abs(f_snap - float(row[4].split("@")[0])) < 1.0
+    assert f_snap > 600.0  # the stiff end of the band exceeds the 600 N nut-overload case (bolt.md section 5)

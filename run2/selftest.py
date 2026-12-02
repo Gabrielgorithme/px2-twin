@@ -1,0 +1,566 @@
+#!/usr/bin/env python3
+"""selftest.py: end-to-end checks of run2.py on a throwaway repository, with a stand-in for `claude`.
+
+    python selftest.py            # all tests
+    python selftest.py T03 T09    # some tests
+
+Needs git and pytest for the Python that runs it. Touches nothing outside a new folder under the temp directory
+(printed at the end, left in place). No network, no real `claude`, no SolidWorks.
+Each test is one defect found by the audit of the first kit (RUN2_KIT_AUDIT.md). All must pass before a real run.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+KIT = os.path.dirname(os.path.abspath(__file__))
+PY = sys.executable
+BASE = tempfile.mkdtemp(prefix="run2_selftest_")
+
+FAKE = r'''
+import json, os, re, subprocess, sys, time
+a = sys.argv[1:]
+prompt = a[a.index("-p") + 1]
+first = prompt.splitlines()[0]
+role = "auditor" if "Auditor" in first else "builder"
+tid = re.search(r"— (\S+) \(Tier", first).group(1)
+plan = json.load(open(os.environ["FAKE_PLAN"]))
+log = os.environ["FAKE_LOG"]
+def g(*x):
+    return subprocess.run(["git", "-c", "user.name=fake", "-c", "user.email=fake@example.invalid", *x],
+                          capture_output=True, text=True).stdout.strip()
+lockf = open(log + ".lock", "a+")
+if os.name == "nt":
+    import msvcrt
+    while True:
+        try:
+            lockf.seek(0)
+            msvcrt.locking(lockf.fileno(), msvcrt.LK_NBLCK, 1)
+            break
+        except OSError:
+            time.sleep(0.02)
+else:
+    import fcntl
+    fcntl.flock(lockf.fileno(), fcntl.LOCK_EX)
+try:
+    calls = [json.loads(l) for l in open(log) if l.strip()] if os.path.exists(log) else []
+    n = sum(1 for c in calls if c["task"] == tid and c["role"] == role)
+    steps = plan.get(tid + "." + role, [{}])
+    step = steps[min(n, len(steps) - 1)]
+    rec = {"task": tid, "role": role, "n": n, "branch": g("rev-parse", "--abbrev-ref", "HEAD"), "model": a[a.index("--model") + 1],
+           "facts_shown": "- established: " in prompt, "main_diff_prompt": "git diff main...HEAD" in prompt,
+           "sees": sorted(f for f in os.listdir(".") if f.endswith(".txt")), "multiline": prompt.count("\n") > 5}
+    with open(log, "a") as lf:
+        lf.write(json.dumps(rec) + "\n")
+finally:
+    if os.name == "nt":
+        lockf.seek(0)
+        msvcrt.locking(lockf.fileno(), msvcrt.LK_UNLCK, 1)
+    else:
+        fcntl.flock(lockf.fileno(), fcntl.LOCK_UN)
+    lockf.close()
+if step.get("merge_main"):
+    g("merge", "-X", "ours", "-m", "merge main", "main")
+for name in step.get("write", []):
+    os.makedirs(os.path.dirname(name) or ".", exist_ok=True)
+    open(name, "w", newline="\n").write(tid + " work\n")
+if step.get("write") and (role == "builder" or step.get("commit")) and not step.get("nocommit"):
+    g("add", "-A"); g("commit", "-qm", tid + " work")
+if step.get("spawn_child"):
+    c = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%d)" % step["spawn_child"]])
+    open(os.environ["FAKE_PIDS"], "a").write(str(c.pid) + "\n")
+time.sleep(step.get("sleep", 0))
+if step.get("rc"):
+    print(step.get("stderr", "usage limit reached"), file=sys.stderr); sys.exit(step["rc"])
+if role == "builder":
+    if step.get("noblock"):
+        text = "working without closing block"
+    else:
+        blk = {"status": step.get("status", "ready"), "summary": "x", "reason": step.get("reason"), "decision_card": step.get("card"), "ideas": [],
+               "established": step.get("established", []), "superseded": step.get("superseded", [])}
+        text = "done\n```run2_result\n" + json.dumps(blk) + "\n```"
+else:
+    v = step.get("verdict", "PASS")
+    blk = {"verdict": v, "c1_blockers": ["planted C1"] if v == "REWORK" else [], "notes": [], "summary": "x"}
+    text = "audit\n```run2_audit\n" + json.dumps(blk) + "\n```"
+print(json.dumps({"type": "result", "is_error": False, "result": text, "total_cost_usd": 2.0, "num_turns": 5, "usage": {}}))
+'''
+
+
+def sh(cmd: list[str], cwd: str, **kw) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", **kw)
+
+
+def git(cwd: str, *a: str) -> str:
+    return sh(["git", *a], cwd).stdout.strip()
+
+
+def task(tid: str, tier: int = 2, mode: str = "auto", deps: tuple = (), tests: str = "tests/test_ok.py", **extra) -> dict:
+    return dict({"id": tid, "tier": tier, "mode": mode, "needs_sw": False, "deps": list(deps), "tests": tests,
+                 "title": f"task {tid}", "acceptance": ["line one", "line two"]}, **extra)
+
+
+class Ctx:
+    def __init__(self, name: str, tasks: list[dict], plan: dict, **settings):
+        self.root = os.path.join(BASE, name)
+        self.main = os.path.join(self.root, "main")
+        os.makedirs(os.path.join(self.main, "tests"))
+        os.makedirs(os.path.join(self.main, "run2", "prompts"))
+        fake = os.path.join(self.root, "fake_claude.py")
+        open(fake, "w", encoding="utf-8").write(FAKE)
+        self.plan = os.path.join(self.root, "plan.json")
+        json.dump(plan, open(self.plan, "w"))
+        self.log = os.path.join(self.root, "calls.jsonl")
+        self.pids = os.path.join(self.root, "pids.txt")
+        w = lambda rel, text: open(os.path.join(self.main, *rel.split("/")), "w", newline="\n").write(text)
+        w("tests/test_ok.py", "def test_ok():\n    assert True\n")
+        w("tests/test_full_only.py", "import os\ndef test_no_bad():\n    assert not os.path.exists('bad.txt')\n")
+        w("never_passes.py", "def test_never():\n    assert False\n")
+        w("notes.txt", "scratch\n")
+        w(".gitignore", "__pycache__/\n.pytest_cache/\n")
+        shutil.copy(os.path.join(KIT, "run2.py"), os.path.join(self.main, "run2", "run2.py"))
+        for p in ("builder.md", "auditor.md"):
+            shutil.copy(os.path.join(KIT, "prompts", p), os.path.join(self.main, "run2", "prompts", p))
+        s = dict({"claude_exe": [PY, fake], "model": "m", "claude_args": ["--output-format", "json"], "python": PY,
+                  "max_workers": 2, "omp_threads": 1, "task_timeout_s": 60, "audit_timeout_s": 60,
+                  "infra_retry_wait_s": 1, "rate_limit_max_wait_s": 30, "merge_retry_wait_s": 1,
+                  "full_suite_every": 1, "max_cost_usd": 0.0, "cad_dir": "", "push": False}, **settings)
+        json.dump({"settings": s, "tasks": tasks}, open(os.path.join(self.main, "run2", "QUEUE.json"), "w"))
+        git(self.main, "init", "-q", "-b", "main", ".")
+        git(self.main, "config", "user.name", "selftest")
+        git(self.main, "config", "user.email", "selftest@example.invalid")
+        git(self.main, "add", "-A")
+        git(self.main, "commit", "-qm", "init")
+
+    def env(self) -> dict:
+        return dict(os.environ, PX2_ROOT=self.root, FAKE_PLAN=self.plan, FAKE_LOG=self.log, FAKE_PIDS=self.pids,
+                    PYTHONDONTWRITEBYTECODE="1")
+
+    def run(self, *args: str, timeout: int = 180) -> tuple[int, str]:
+        try:
+            p = sh([PY, "-B", os.path.join(self.main, "run2", "run2.py"), *args], self.main, env=self.env(), timeout=timeout)
+            return p.returncode, p.stdout + p.stderr
+        except subprocess.TimeoutExpired:
+            return 999, "selftest: run2.py did not return in %d s" % timeout
+
+    def bg(self, *args: str) -> subprocess.Popen:
+        return subprocess.Popen([PY, "-B", os.path.join(self.main, "run2", "run2.py"), *args], cwd=self.main, env=self.env(),
+                                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def st(self) -> dict:
+        for d in os.listdir(self.root):
+            p = os.path.join(self.root, d, "state.json")
+            if os.path.exists(p):
+                return {k: v["status"] for k, v in json.load(open(p))["tasks"].items()}
+        return {}
+
+    def calls(self, tid: str = "", role: str = "") -> list[dict]:
+        rows = [json.loads(l) for l in open(self.log)] if os.path.exists(self.log) else []
+        return [r for r in rows if (not tid or r["task"] == tid) and (not role or r["role"] == role)]
+
+    def on_main(self) -> set[str]:
+        return set(git(self.main, "ls-files").splitlines())
+
+
+def alive(pid: int) -> bool:
+    if os.name == "nt":
+        return str(pid) in sh(["tasklist", "/FI", f"PID eq {pid}", "/NH"], BASE).stdout
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+W = lambda *names: {"write": list(names)}
+TESTS = []
+
+
+def test(fn):
+    TESTS.append(fn)
+    return fn
+
+
+@test
+def T01_a_task_merges():
+    c = Ctx("t01", [task("A")], {"A.builder": [W("a.txt")]})
+    rc, out = c.run("run", "--workers", "1")
+    assert c.st() == {"A": "done"}, (c.st(), out[-600:])
+    assert "a.txt" in c.on_main()
+    assert c.calls("A", "builder")[0]["multiline"], "the builder did not receive the whole prompt"
+
+
+@test
+def T02_rejected_work_never_reaches_main():
+    c = Ctx("t02", [task("A", 3), task("B")], {"A.builder": [W("a_rejected.txt")], "A.auditor": [{"verdict": "REWORK"}],
+                                               "B.builder": [W("b.txt")]})
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "needs_human", "B": "done"}, c.st()
+    assert "b.txt" in c.on_main() and "a_rejected.txt" not in c.on_main(), c.on_main()
+    assert "a_rejected.txt" not in c.calls("B", "builder")[0]["sees"], "B was built on top of A's rejected branch"
+    assert len(c.calls("A", "auditor")) == 2, "audit rounds are not capped at 2"
+
+
+@test
+def T03_a_task_starts_from_its_merged_deps():
+    c = Ctx("t03", [task("A"), task("B"), task("C", deps=("A", "B"))],
+            {"A.builder": [W("a.txt")], "B.builder": [dict(W("b.txt"), sleep=3)], "C.builder": [W("c.txt")]})
+    c.run("run", "--workers", "2")
+    assert set(c.st().values()) == {"done"}, c.st()
+    assert {"a.txt", "b.txt"} <= set(c.calls("C", "builder")[0]["sees"]), c.calls("C", "builder")[0]
+
+
+@test
+def T04_uncommitted_work_is_not_lost():
+    c = Ctx("t04", [task("A", 3)], {"A.builder": [dict(W("a.txt"), nocommit=True)]})
+    c.run("run", "--workers", "1")
+    assert c.st()["A"] != "done" or "a.txt" in c.on_main(), "A is done but its file is not on main"
+
+
+@test
+def T05_no_work_is_not_done_and_attempts_are_capped():
+    c = Ctx("t05", [task("A")], {"A.builder": [{}]})
+    rc, out = c.run("run", "--workers", "1")
+    assert rc != 999, out
+    assert c.st() == {"A": "needs_human"}, c.st()
+    assert len(c.calls("A", "builder")) <= 3, len(c.calls("A", "builder"))
+
+
+@test
+def T06_failing_targeted_tests_are_capped():
+    c = Ctx("t06", [task("A", tests="never_passes.py")], {"A.builder": [W("a.txt")]})
+    rc, out = c.run("run", "--workers", "1")
+    assert rc != 999, out
+    assert c.st() == {"A": "needs_human"} and len(c.calls("A", "builder")) <= 3, (c.st(), len(c.calls()))
+
+
+@test
+def T07_parked_then_unblocked_task_runs_again():
+    c = Ctx("t07", [task("A"), task("B")], {"A.builder": [W("a.txt")], "B.builder": [
+        {"status": "needs_human", "card": {"question": "pick", "options": ["a", "b"]}}, W("b.txt")]})
+    c.run("run", "--workers", "2")
+    assert c.st() == {"A": "done", "B": "needs_human"}, c.st()
+    c.run("unblock", "B", "--note", "option a")
+    c.run("run", "--workers", "2")
+    assert c.st()["B"] == "done" and "b.txt" in c.on_main(), c.st()
+
+
+@test
+def T08_restart_after_a_kill_audits_the_right_branch():
+    c = Ctx("t08", [task("A", 3), task("B", 3)], {"A.builder": [W("a.txt")], "A.auditor": [{"verdict": "REWORK"}],
+                                                  "B.builder": [dict(W("b.txt"), sleep=2)], "B.auditor": [{"sleep": 40}, {}]})
+    p = c.bg("run", "--workers", "2")
+    for _ in range(60):
+        time.sleep(1)
+        if c.calls("B", "auditor"):
+            break
+    c.run("stop", "--now")
+    p.wait(timeout=60)
+    assert c.st().get("B") == "needs_audit", c.st()
+    c.run("run", "--workers", "2")
+    last = c.calls("B", "auditor")[-1]
+    assert "b.txt" in last["sees"] and "a.txt" not in last["sees"], last
+    assert c.st()["B"] == "done", c.st()
+
+
+@test
+def T09_commands_typed_while_the_run_is_alive():
+    c = Ctx("t09", [task("A"), task("T", 3, "interactive"), task("U"), task("C", deps=("T",))],
+            {"A.builder": [dict(W("a.txt"), sleep=10)], "C.builder": [W("c.txt")],
+             "U.builder": [{"status": "needs_human", "card": {"question": "q", "options": ["a", "b"]}}, W("u.txt")]})
+    p = c.bg("run", "--workers", "2")
+    time.sleep(5)
+    rc2, out2 = c.run("run", "--workers", "2")
+    c.run("status")
+    c.run("done", "T")
+    c.run("unblock", "U", "--note", "go with a")
+    p.wait(timeout=120)
+    assert rc2 not in (0, 999), "a second `run` was allowed to start"
+    assert c.st() == {"A": "done", "T": "done", "U": "done", "C": "done"}, c.st()
+    assert len(c.calls("A", "builder")) == 1, "A was built twice"
+
+
+@test
+def T10_main_is_never_reset_and_gabriels_edits_survive():
+    c = Ctx("t10", [task("A", 3)], {"A.builder": [W("bad.txt")]})
+    open(os.path.join(c.main, "notes.txt"), "a").write("Gabriel's uncommitted edit\n")
+    open(os.path.join(c.main, "draft.txt"), "w").write("untracked draft\n")
+    head = git(c.main, "rev-parse", "HEAD")
+    rc, out = c.run("run", "--workers", "1")
+    assert rc != 999, out
+    assert "Gabriel's uncommitted edit" in open(os.path.join(c.main, "notes.txt")).read(), "the edit in main was wiped"
+    assert os.path.exists(os.path.join(c.main, "draft.txt"))
+    assert git(c.main, "rev-parse", "HEAD") == head and c.st() == {"A": "needs_human"}, c.st()
+    assert len(c.calls("A", "builder")) <= 3
+
+
+@test
+def T11_a_timeout_kills_the_whole_process_tree():
+    c = Ctx("t11", [task("A")], {"A.builder": [dict(W("wip.txt"), nocommit=True, spawn_child=600, sleep=120), W("a.txt")]},
+            task_timeout_s=5)
+    t0 = time.time()
+    rc, out = c.run("run", "--workers", "1")
+    assert rc != 999 and time.time() - t0 < 90, "the timeout did not end the session"
+    time.sleep(1)
+    pids = [int(x) for x in open(c.pids).read().split()]
+    assert pids and not any(alive(p) for p in pids), "a child of the timed-out session is still running"
+    assert c.st() == {"A": "done"} and {"wip.txt", "a.txt"} <= c.on_main(), (c.st(), c.on_main())
+
+
+@test
+def T12_an_auditor_outage_is_not_a_failed_audit():
+    c = Ctx("t12", [task("A", 3)], {"A.builder": [W("a.txt")], "A.auditor": [{"rc": 1}, {"rc": 1}, {}]})
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "done"}, c.st()
+    assert len(c.calls("A", "builder")) == 1, "the builder was sent back because the auditor crashed"
+
+
+@test
+def T13_a_usage_limit_does_not_park_the_queue():
+    c = Ctx("t13", [task("A"), task("B")], {"A.builder": [{"rc": 1}, W("a.txt")], "B.builder": [{"rc": 1}, {"rc": 1}, W("b.txt")]})
+    c.run("run", "--workers", "2")
+    assert c.st() == {"A": "done", "B": "done"}, c.st()
+
+
+@test
+def T14_a_seeded_task_continues_run_1_work():
+    c = Ctx("t14", [task("A", 3, seed="task/A")], {"A.builder": [dict(W("a.txt"), merge_main=True)]})
+    git(c.main, "checkout", "-q", "-b", "task/A")
+    open(os.path.join(c.main, "seed.txt"), "w").write("run 1 work\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "run 1 work")
+    git(c.main, "checkout", "-q", "main")
+    open(os.path.join(c.main, "m.txt"), "w").write("main moved on\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "main moved on")
+    c.run("run", "--workers", "1")
+    assert "seed.txt" in c.calls("A", "builder")[0]["sees"], "the builder did not start from the seed"
+    assert c.st() == {"A": "done"} and {"seed.txt", "a.txt", "m.txt"} <= c.on_main(), (c.st(), c.on_main())
+
+
+@test
+def T15_protected_files_cannot_be_changed_by_a_task():
+    c = Ctx("t15", [task("A", 3)], {"A.builder": [W("a.txt", "run2/hack.txt")]})
+    rc, out = c.run("run", "--workers", "1")
+    assert rc != 999, out
+    assert c.st() == {"A": "needs_human"} and "run2/hack.txt" not in c.on_main(), (c.st(), c.on_main())
+
+
+@test
+def T16_a_red_main_stops_the_run_before_it_starts():
+    c = Ctx("t16", [task("A")], {"A.builder": [W("a.txt")]})
+    open(os.path.join(c.main, "bad.txt"), "w").write("x\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "main is red")
+    rc, out = c.run("run", "--workers", "1")
+    assert rc not in (0, 999) and not c.calls(), (rc, out[-300:])
+
+
+@test
+def T17_a_broken_queue_is_refused_with_a_message():
+    c = Ctx("t17", [task("A", deps=("TYPO",))], {})
+    rc, out = c.run("run", "--dry-run")
+    assert rc != 0 and "Traceback" not in out and "TYPO" in out, out[-400:]
+
+
+@test
+def T18_a_merge_conflict_goes_back_to_the_builder():
+    c = Ctx("t18", [task("A"), task("B")], {"A.builder": [W("shared.txt")],
+                                           "B.builder": [dict(W("shared.txt"), sleep=4), {"merge_main": True}]})
+    c.run("run", "--workers", "2")
+    assert c.st() == {"A": "done", "B": "done"}, c.st()
+    assert len(c.calls("B", "builder")) == 2
+
+
+@test
+def T19_sw_tasks_wait_for_the_cad_flag_and_run_one_at_a_time():
+    c = Ctx("t19", [task("A", needs_sw=True), task("B", needs_sw=True)],
+            {"A.builder": [dict(W("a.txt"), sleep=3)], "B.builder": [dict(W("b.txt"), sleep=3)]})
+    c.run("run", "--workers", "2")
+    assert c.st() == {"A": "todo", "B": "todo"} and not c.calls(), c.st()
+    t0 = time.time()
+    c.run("run", "--workers", "2", "--cad")
+    assert c.st() == {"A": "done", "B": "done"}, c.st()
+    assert time.time() - t0 >= 6, "two SolidWorks tasks ran at the same time"
+
+
+@test
+def T20_gabriels_own_task_is_audited_and_merged_like_the_others():
+    c = Ctx("t20", [task("T", 3, "interactive"), task("C", deps=("T",))], {"C.builder": [W("c.txt")]})
+    rc, out = c.run("hand", "T")
+    wt = os.path.join(c.root, "wt2", "hand_T")
+    assert rc == 0 and os.path.isdir(wt), out
+    open(os.path.join(wt, "t.txt"), "w").write("by hand\n")
+    rc, out = c.run("submit", "T")
+    assert rc != 0, "submit accepted uncommitted work"
+    git(wt, "add", "-A"); git(wt, "-c", "user.name=g", "-c", "user.email=g@example.invalid", "commit", "-qm", "by hand")
+    rc, out = c.run("submit", "T")
+    assert rc == 0, out
+    c.run("run", "--workers", "2")
+    assert c.st() == {"T": "done", "C": "done"} and "t.txt" in c.on_main(), (c.st(), c.on_main())
+    assert not c.calls("T", "builder") and len(c.calls("T", "auditor")) == 1, c.calls("T")
+    assert "t.txt" in c.calls("C", "builder")[0]["sees"]
+
+
+@test
+def T21_a_builder_can_say_a_task_is_not_needed_but_only_gabriel_drops_it():
+    c = Ctx("t21", [task("A", 3), task("B", 3), task("C", deps=("A", "B"))],
+            {"A.builder": [{"status": "not_needed", "reason": "STR-03 kept the limb root as it is"}],
+             "B.builder": [{"status": "not_needed", "reason": "already on main"}, W("b.txt")], "C.builder": [W("c.txt")]})
+    c.run("run", "--workers", "2")
+    assert c.st() == {"A": "needs_human", "B": "needs_human", "C": "todo"}, c.st()
+    needs = open(os.path.join(c.root, "run2_state", "NEEDS_GABRIEL.md"), encoding="utf-8").read()
+    assert "no longer needed" in needs and "kept the limb root" in needs and "run2.py done A" in needs, needs[:400]
+    assert not c.calls("A", "auditor"), "a task reported as not needed went to audit"
+    c.run("done", "A")
+    c.run("unblock", "B", "--note", "still needed: do it")
+    c.run("run", "--workers", "2")
+    assert c.st() == {"A": "done", "B": "done", "C": "done"}, c.st()
+    assert len(c.calls("A", "builder")) == 1 and "b.txt" in c.on_main()
+
+
+@test
+def T22_a_cheaper_model_is_used_once_then_the_default_takes_over():
+    c = Ctx("t22", [task("A", 3, model="cheap", audit_model="cheap"), task("B", 3)],
+            {"A.builder": [W("a.txt"), W("a2.txt")], "A.auditor": [{"verdict": "REWORK"}, {}], "B.builder": [W("b.txt")]})
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "done", "B": "done"}, c.st()
+    assert [r["model"] for r in c.calls("A", "builder")] == ["cheap", "m"], c.calls("A", "builder")
+    assert [r["model"] for r in c.calls("A", "auditor")] == ["cheap", "m"], c.calls("A", "auditor")
+    assert {r["model"] for r in c.calls("B")} == {"m"}
+
+
+@test
+def T23_established_facts_are_shown_to_the_auditor_and_filed_after_a_pass():
+    c = Ctx("t23", [task("A", 3), task("B", 3)], {
+        "A.builder": [dict(W("a.txt"), established=["peak force at the nut 587 N at E 40 (simulated), docs/x.md"], superseded=["591 N of STR-01"])],
+        "B.builder": [dict(W("b.txt"), established=["a claim the auditor rejects"])], "B.auditor": [{"verdict": "REWORK"}]},
+        facts_dir="docs/established")
+    c.run("run", "--workers", "2")
+    assert c.st() == {"A": "done", "B": "needs_human"}, c.st()
+    assert c.calls("A", "auditor")[0]["facts_shown"], "the auditor did not see the facts"
+    assert "docs/established/A.md" in c.on_main() and "docs/established/B.md" not in c.on_main(), c.on_main()
+    text = git(c.main, "show", "main:docs/established/A.md")
+    assert "587 N" in text and "Superseded" in text and "591 N" in text, text
+
+
+@test
+def T24_what_is_merged_is_exactly_what_was_audited():
+    c = Ctx("t24", [task("A", 3)], {"A.builder": [W("a.txt")], "A.auditor": [dict(W("sneaked_in.txt"), commit=True)]})
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "done"} and "a.txt" in c.on_main(), c.st()
+    assert "sneaked_in.txt" not in c.on_main(), "a commit made by the auditor was merged"
+    assert git(c.main, "for-each-ref", "refs/run2-kept"), "the auditor's commit was dropped instead of kept aside"
+
+
+@test
+def T25_unblock_after_audit_infra_retries_audit_not_builder():
+    c = Ctx("t25", [task("A", 3)], {"A.builder": [W("a.txt")],
+                                    "A.auditor": [{"rc": 1, "stderr": "internal crash"},
+                                                  {"rc": 1, "stderr": "internal crash"}, {}]},
+            infra_retries=1)
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "needs_human"}, c.st()
+    assert len(c.calls("A", "builder")) == 1
+    c.run("unblock", "A", "--note", "retry audit")
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "done"} and "a.txt" in c.on_main(), c.st()
+    assert len(c.calls("A", "builder")) == 1, "builder was re-run after an audit outage"
+
+
+@test
+def T26_seeded_branch_diffs_against_main_and_catches_noop():
+    c = Ctx("t26", [task("A", 3, seed="task/A")], {"A.builder": [{}, dict(W("a.txt"), merge_main=True)]})
+    git(c.main, "checkout", "-q", "-b", "task/A")
+    open(os.path.join(c.main, "seed.txt"), "w").write("run 1 work\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "run 1 work")
+    git(c.main, "checkout", "-q", "main")
+    open(os.path.join(c.main, "m.txt"), "w").write("main moved on\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "main moved on")
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "done"}, c.st()
+    assert len(c.calls("A", "builder")) == 2, "seeded no-op was not caught"
+    assert c.calls("A", "auditor")[0]["main_diff_prompt"], "auditor was not shown git diff main...HEAD"
+    assert {"seed.txt", "a.txt", "m.txt"} <= c.on_main(), c.on_main()
+
+
+@test
+def T27_ops_protected_and_audit_committed_only_on_merge():
+    c = Ctx("t27", [task("A", 2), task("B", 3), task("C", 3)],
+            {"A.builder": [W("ops/BOARD.json")], "B.builder": [W("bad.txt")], "C.builder": [W("c.txt")]},
+            audit_dir="ops/audits")
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "needs_human", "B": "needs_human", "C": "done"}, c.st()
+    assert "ops/BOARD.json" not in c.on_main()
+    assert "bad.txt" not in c.on_main()
+    b_files = git(c.main, "ls-tree", "-r", "--name-only", "run2/B").splitlines()
+    assert "ops/audits/B.1.md" not in b_files, f"stale PASS audit committed on failed branch: {b_files}"
+    assert "ops/audits/C.1.md" in c.on_main() and "c.txt" in c.on_main(), c.on_main()
+
+
+@test
+def T28_missing_result_block_triggers_rework_not_ready():
+    c = Ctx("t28", [task("A", 3)], {"A.builder": [dict(W("a.txt"), noblock=True), W("a2.txt")]})
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "done"}, c.st()
+    assert len(c.calls("A", "builder")) == 2, "missing run2_result block did not trigger rework"
+    assert len(c.calls("A", "auditor")) == 1 and {"a.txt", "a2.txt"} <= c.on_main()
+
+
+@test
+def T29_parked_sw_task_halts_subsequent_sw_tasks_not_twin_tasks():
+    c = Ctx("t29", [task("SW1", 3, needs_sw=True), task("SW2", 3, needs_sw=True), task("TWIN1", 2, needs_sw=False)],
+            {"SW1.builder": [{"status": "needs_human", "card": {"question": "sw stuck", "options": ["a"]}}],
+             "SW2.builder": [W("sw2.txt")], "TWIN1.builder": [W("twin.txt")]})
+    c.run("run", "--workers", "2", "--cad")
+    assert c.st() == {"SW1": "needs_human", "SW2": "todo", "TWIN1": "done"}, c.st()
+    assert not c.calls("SW2"), "SW2 ran after SW1 parked"
+    assert "twin.txt" in c.on_main()
+
+
+@test
+def T30_reopen_command_reruns_done_task():
+    c = Ctx("t30", [task("A", 3)], {"A.builder": [W("a.txt"), W("a2.txt")]})
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "done"} and "a.txt" in c.on_main(), c.st()
+    rc, out = c.run("reopen", "A", "--note", "upstream changed")
+    assert rc == 0, out
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "done"} and "a2.txt" in c.on_main(), c.st()
+    assert len(c.calls("A", "builder")) == 2
+
+
+@test
+def T31_critical_path_priority_and_full_suite_on_tier2():
+    c = Ctx("t31", [task("LEAF", 2), task("ROOT", 2), task("D1", 2, deps=("ROOT",)),
+                    task("D2", 2, deps=("ROOT",)), task("BAD", 2)],
+            {"LEAF.builder": [W("leaf.txt")], "ROOT.builder": [W("root.txt")],
+             "D1.builder": [W("d1.txt")], "D2.builder": [W("d2.txt")], "BAD.builder": [W("bad.txt")]})
+    c.run("run", "--workers", "1")
+    bcalls = c.calls(role="builder")
+    assert bcalls[0]["task"] == "ROOT", f"expected ROOT first by downstream fan-out, got {[r['task'] for r in bcalls]}"
+    assert c.st() == {"LEAF": "done", "ROOT": "done", "D1": "done", "D2": "done", "BAD": "needs_human"}, c.st()
+    assert "bad.txt" not in c.on_main()
+
+
+def main() -> int:
+    want = [a.upper() for a in sys.argv[1:]]
+    failed = []
+    for fn in TESTS:
+        if want and fn.__name__[:3] not in want:
+            continue
+        t0 = time.time()
+        try:
+            fn()
+            print(f"PASS  {fn.__name__}  ({time.time() - t0:.0f} s)", flush=True)
+        except Exception as exc:
+            failed.append(fn.__name__)
+            print(f"FAIL  {fn.__name__}  ({time.time() - t0:.0f} s)\n      {type(exc).__name__}: {str(exc)[:700]}", flush=True)
+    print(f"\n{len(TESTS) - len(failed) if not want else '-'} / {len(TESTS)} passed. Scratch folder: {BASE}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

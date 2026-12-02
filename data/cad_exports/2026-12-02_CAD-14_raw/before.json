@@ -1,0 +1,354 @@
+{
+ "config": "Load",
+ "asm_mass_kg": 2.0698812210564967,
+ "asm_com_m": [
+  -0.23395800631705002,
+  0.0018377955769379617,
+  -0.001625583416955685
+ ],
+ "inst": [
+  {
+   "name": "A. Slider-1/PlateSliderV3-4",
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateSliderV3.SLDPRT",
+   "supp": 2,
+   "refcfg": "Default",
+   "T": [
+    -0.9874961460892704,
+    -3.35623372205481e-16,
+    -0.1576431459304165,
+    0.1576431459304165,
+    -7.44051294609495e-16,
+    -0.9874961460892704,
+    2.1413219977426204e-16,
+    -1.0,
+    7.876565101628453e-16,
+    -0.013144093284430615,
+    0.010000000000000028,
+    0.006963199621381361
+   ]
+  },
+  {
+   "name": "A. Slider-1/PlateSliderV3_M-2",
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateSliderV3_M.SLDPRT",
+   "supp": 2,
+   "refcfg": "Default",
+   "T": [
+    -0.9874961460892704,
+    2.693913925066595e-17,
+    -0.15764314593041673,
+    0.15764314593041673,
+    -6.542980141282334e-16,
+    -0.9874961460892704,
+    -1.2974789351219383e-16,
+    -1.0,
+    6.41869996685361e-16,
+    0.011770462523656289,
+    -0.009064983651214052,
+    -0.02526587709827746
+   ]
+  }
+ ],
+ "parts": {
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateSliderV3.SLDPRT": {
+   "cfgs": [
+    "Default"
+   ],
+   "materials": {
+    "Default": [
+     "6061-T6 (SS)",
+     "SOLIDWORKS Materials"
+    ]
+   },
+   "mass_kg": 0.0018075421647398243,
+   "vol_m3": 6.694600610147498e-07,
+   "density": 2700.0,
+   "com_m": [
+    -0.009208516656998697,
+    0.0008637108980837567,
+    0.0009500000000000001
+   ],
+   "feats": [
+    [
+     "Comments",
+     "CommentsFolder"
+    ],
+    [
+     "Favorites",
+     "FavoriteFolder"
+    ],
+    [
+     "History",
+     "HistoryFolder"
+    ],
+    [
+     "Selection Sets",
+     "SelectionSetFolder"
+    ],
+    [
+     "Sensors",
+     "SensorFolder"
+    ],
+    [
+     "Design Binder",
+     "DocsFolder"
+    ],
+    [
+     "Annotations",
+     "DetailCabinet"
+    ],
+    [
+     "Surface Bodies",
+     "SurfaceBodyFolder"
+    ],
+    [
+     "Solid Bodies",
+     "SolidBodyFolder"
+    ],
+    [
+     "Lights and Cameras",
+     "EnvFolder"
+    ],
+    [
+     "Markups",
+     "InkMarkupFolder"
+    ],
+    [
+     "Equations",
+     "EqnFolder"
+    ],
+    [
+     "6061-T6 (SS)",
+     "MaterialFolder"
+    ],
+    [
+     "Front Plane",
+     "RefPlane"
+    ],
+    [
+     "Top Plane",
+     "RefPlane"
+    ],
+    [
+     "Right Plane",
+     "RefPlane"
+    ],
+    [
+     "Origin",
+     "OriginProfileFeature"
+    ],
+    [
+     "Sketch1",
+     "ProfileFeature"
+    ],
+    [
+     "Boss-Extrude1",
+     "Extrusion"
+    ],
+    [
+     "Fillet1",
+     "Fillet"
+    ],
+    [
+     "Fillet4",
+     "Fillet"
+    ],
+    [
+     "Plane1",
+     "RefPlane"
+    ],
+    [
+     "Sketch3",
+     "ProfileFeature"
+    ],
+    [
+     "Cut-Extrude1",
+     "Cut"
+    ],
+    [
+     "Fillet3",
+     "Fillet"
+    ],
+    [
+     "Sketch_FrontPinBar",
+     "ProfileFeature"
+    ],
+    [
+     "Sketch_FrontPinArm",
+     "ProfileFeature"
+    ],
+    [
+     "Boss-FrontPinArm",
+     "ICE"
+    ],
+    [
+     "Cut-Extrude3",
+     "ICE"
+    ],
+    [
+     "Plane2",
+     "RefPlane"
+    ],
+    [
+     "Fillet5",
+     "Fillet"
+    ],
+    [
+     "Sketch7",
+     "ProfileFeature"
+    ],
+    [
+     "M3 Tapped Hole1",
+     "HoleWzd"
+    ]
+   ],
+   "ext_refs": "[]"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateSliderV3_M.SLDPRT": {
+   "cfgs": [
+    "Default"
+   ],
+   "materials": {
+    "Default": [
+     "6061-T6 (SS)",
+     "SOLIDWORKS Materials"
+    ]
+   },
+   "mass_kg": 0.001758291809408578,
+   "vol_m3": 6.512191886698438e-07,
+   "density": 2700.0,
+   "com_m": [
+    0.010548334063637923,
+    -0.034720080569527384,
+    -2.5430996299040628e-05
+   ],
+   "feats": [
+    [
+     "Comments",
+     "CommentsFolder"
+    ],
+    [
+     "Favorites",
+     "FavoriteFolder"
+    ],
+    [
+     "History",
+     "HistoryFolder"
+    ],
+    [
+     "Selection Sets",
+     "SelectionSetFolder"
+    ],
+    [
+     "Sensors",
+     "SensorFolder"
+    ],
+    [
+     "Design Binder",
+     "DocsFolder"
+    ],
+    [
+     "Annotations",
+     "DetailCabinet"
+    ],
+    [
+     "Surface Bodies",
+     "SurfaceBodyFolder"
+    ],
+    [
+     "Solid Bodies",
+     "SolidBodyFolder"
+    ],
+    [
+     "Lights and Cameras",
+     "EnvFolder"
+    ],
+    [
+     "Markups",
+     "InkMarkupFolder"
+    ],
+    [
+     "Equations",
+     "EqnFolder"
+    ],
+    [
+     "6061-T6 (SS)",
+     "MaterialFolder"
+    ],
+    [
+     "Front Plane",
+     "RefPlane"
+    ],
+    [
+     "Top Plane",
+     "RefPlane"
+    ],
+    [
+     "Right Plane",
+     "RefPlane"
+    ],
+    [
+     "Origin",
+     "OriginProfileFeature"
+    ],
+    [
+     "Front Plane-PlateSliderV3_M",
+     "RefPlane"
+    ],
+    [
+     "Top Plane-PlateSliderV3_M",
+     "RefPlane"
+    ],
+    [
+     "Right Plane-PlateSliderV3_M",
+     "RefPlane"
+    ],
+    [
+     "Sketch1-PlateSliderV3_M",
+     "ProfileFeature"
+    ],
+    [
+     "Plane1-PlateSliderV3_M",
+     "RefPlane"
+    ],
+    [
+     "Sketch3-PlateSliderV3_M",
+     "ProfileFeature"
+    ],
+    [
+     "Plane2-PlateSliderV3_M",
+     "RefPlane"
+    ],
+    [
+     "Sketch7-PlateSliderV3_M",
+     "ProfileFeature"
+    ],
+    [
+     "Sketch_FrontPinBar-PlateSliderV3_M",
+     "ProfileFeature"
+    ],
+    [
+     "Sketch_FrontPinArm-PlateSliderV3_M",
+     "ProfileFeature"
+    ],
+    [
+     "PlateSliderV3_M",
+     "Stock"
+    ],
+    [
+     "Sketch4",
+     "ProfileFeature"
+    ],
+    [
+     "Cut-Extrude1",
+     "ICE"
+    ],
+    [
+     "Chamfer1",
+     "Chamfer"
+    ]
+   ],
+   "ext_refs": "[{'modele': 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'composant': 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'fonction': 'PlateSliderV3_M', 'type': 'Body', 'statut': 3, 'entite': 'Body of PlateSliderV3', 'fonction_composant': ''}, {'modele': 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'composant': 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'fonction': 'PlateSliderV3_M', 'type': 'Feature', 'statut': 3, 'entite': 'Front Plane of PlateSliderV3', 'fonction_composant': ''}, {'modele': 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'composant': 'C:\\\\Users\\\\gabri\\\\OneDrive\\\\PX2\\\\Components\\\\PlateSliderV3.SLDPRT', 'fonction': 'PlateSliderV3_M', 'type': 'Feature', 'statut':"
+  }
+ },
+ "whats_wrong": "[]"
+}

@@ -17,6 +17,10 @@ dependencies = [
     "uvicorn",
 ]
 
+[project.optional-dependencies]
+# STR-16 plate FE (px2_twin/sims/carriage_statics): meshing and large sparse solves
+fe = ["triangle", "gmsh", "pypardiso", "pyamg"]
+
 [project.scripts]
 px2-twin = "px2_twin.cli:main"
 

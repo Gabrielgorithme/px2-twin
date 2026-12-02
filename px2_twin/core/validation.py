@@ -106,6 +106,11 @@ CAD_INPUTS: dict[str, list[str]] = {
     "shot_dynamics": [
         "data/cad_snapshots/2026-12-01_asbuilt.json",
     ],
+    # carriage_statics (STR-16): plate_notch_geom.CAD09_PART (PlateSliderV3 faces) and CAD11_SNAP (C frame).
+    "carriage_statics": [
+        "data/cad_exports/2026-12-01_CAD-09_raw/part2_PlateSliderV3.json",
+        "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json",
+    ],
 }
 
 # bolt (BAL-08, extended by BAL-05; CORE-37, request CORE-1796168982): design.NUT_SNAPSHOT (NutV2

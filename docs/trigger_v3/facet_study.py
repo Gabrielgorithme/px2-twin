@@ -9,8 +9,11 @@ reruns the whole latch cycle, nothing else changed. Two exports can be refined (
           The corner measure is read on the same outlines (sim.CORNER_EXPORT_K = 1), as before TRIG-11's rework.
   corner  the outlines the corner measure of R1 / R3 / R4 is read on, sim.CORNER_EXPORT_K = k: QS * k,
           SIMPLIFY_MM / k^2. The mechanics stay on the spec file (EXPORT_FACET_K = 1).
+  true    TRIG-20: the mechanics export at k (EXPORT_FACET_K = k, as mech) with the corner export left at the
+          delivered sim.CORNER_EXPORT_K, so each run carries both the true-feature R1 / R3 / R4 the check now reads
+          and the vertex measure as TRIG-11 merged it (corner_vertex_*).
 
-    python docs/trigger_v3/facet_study.py <out.json> [procs] [cases] [levels] [mech|corner]
+    python docs/trigger_v3/facet_study.py <out.json> [procs] [cases] [levels] [mech|corner|true]
 
 cases: comma list of case names from audit_out/review_runs (default "nominal"); "worst" = nominal plus the
        instances of the reviewer's worst-20 list (r14.jsonl), as in convergence_study.py.
@@ -33,7 +36,12 @@ def corner_values(lc):
     """R1 / R3 at latch and the worst R4 / R1 in the D10 window, unrounded, as the sim measured them (on its corner
     export). gate3_tolerance.run_case's own at_latch is read on the spec file's k = 1 outlines and is not used."""
     return {"R3_mm": lc.get("corner_R3_latch_mm"), "R1_mm": lc.get("corner_R1_latch_mm"),
-            "R4_raw_mm": lc.get("corner_R4_mm"), "R1_window_raw_mm": lc.get("corner_R1_window_mm")}
+            "R4_raw_mm": lc.get("corner_R4_mm"), "R1_window_raw_mm": lc.get("corner_R1_window_mm"),
+            # TRIG-20: which measure those are, and the vertex measure beside them
+            "measure_R1": lc.get("corner_measure_R1"), "measure_R3_R4": lc.get("corner_measure_R3_R4"),
+            "R3_vertex_mm": lc.get("corner_vertex_R3_latch_mm"), "R1_vertex_mm": lc.get("corner_vertex_R1_latch_mm"),
+            "R4_vertex_mm": lc.get("corner_vertex_R4_mm"), "R1_window_vertex_mm": lc.get("corner_vertex_R1_window_mm"),
+            "R1_vertex_body": lc.get("corner_vertex_R1_body"), "R4_vertex_body": lc.get("corner_vertex_R4_body")}
 
 
 def _run(job):
@@ -46,6 +54,8 @@ def _run(job):
     k0, c0 = S.EXPORT_FACET_K, S.CORNER_EXPORT_K
     if what == "mech":
         S.EXPORT_FACET_K, S.CORNER_EXPORT_K = k, 1
+    elif what == "true":
+        S.EXPORT_FACET_K = k
     else:
         S.EXPORT_FACET_K, S.CORNER_EXPORT_K = 1, k
     G3._GEN.clear()
@@ -66,7 +76,7 @@ def _run(job):
         S.EXPORT_FACET_K, S.CORNER_EXPORT_K = k0, c0
         G3._GEN.clear()
     lc = cap.get("lc", {})
-    sd = k if what == "mech" else k * k
+    sd = k if what in ("mech", "true") else k * k
     return {"case": case, "mu": mu, "what": what, "facet_k": k, "QS": int(G.QS * k), "simplify_mm": G.SIMPLIFY_MM / sd,
             "export_facet_k": lc.get("export_facet_k"), "corner_export_facet_k": lc.get("corner_export_facet_k"),
             "corner_export_source": lc.get("corner_export_source"),
@@ -81,7 +91,7 @@ def _run(job):
 
 def main(out, procs="4", cases="nominal", levels="1,2,4,8", what="mech"):
     from convergence_study import _devs
-    assert what in ("mech", "corner")
+    assert what in ("mech", "corner", "true")
     devs, worst = _devs()
     if cases == "worst":
         cases = ",".join(["nominal"] + worst)

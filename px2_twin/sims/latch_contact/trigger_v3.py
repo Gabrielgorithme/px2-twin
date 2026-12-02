@@ -34,6 +34,14 @@ QS = 24  # quad segments for arcs (~3.75 deg per segment)
 
 DEFAULTS: dict[str, Any] = {
     "nut_pivot_B": [-185.99, 16.0],
+    # Base outline of the nut (claws, groove, front), placed at nut_pivot_B (TRIG-14):
+    #   "sim"        CadSnapshot.latch.nut_poly_rel, the simulator's STEP-derived nut drawn about B z 17.0. Placed at
+    #                nut_pivot_B z 16.0 it sits 1.0 mm below where it was drawn (the committed v3 candidate).
+    #   "cad_nutv2"  the CAD NutV2-1 outline given in `nut_base_outline_B` (frame B points, as the CAD has it: TRIG-14
+    #                passes the face y +3.4 of data/cad_snapshots/2026-12-01_asbuilt.json), kept where it is in frame B
+    #                whatever nut_pivot_B is: the pivot moves, the outline does not.
+    "nut_base": "sim",
+    "nut_base_outline_B": None,
     "trigger_pivot_B": [-215.89, 6.0],
     "tool_r_mm": 1.05,
     "edge_break_mm": 0.1,
@@ -245,12 +253,26 @@ def derive(p: dict[str, Any]) -> dict[str, Any]:
             "Rd": Rd}
 
 
+def _nut_base_rel(p, N, sim_rel):
+    """Nut base outline relative to the pivot N (see DEFAULTS["nut_base"])."""
+    if p.get("nut_base", "sim") == "sim":
+        return sim_rel
+    if p["nut_base"] != "cad_nutv2":
+        raise ValueError(f"nut_base {p['nut_base']!r}: 'sim' or 'cad_nutv2'")
+    if not p.get("nut_base_outline_B"):
+        raise ValueError("nut_base 'cad_nutv2' needs nut_base_outline_B (frame B points of the CAD NutV2 outline)")
+    return (np.asarray(p["nut_base_outline_B"], float) - np.asarray(N, float)).tolist()
+
+
 # ---------------- parts ----------------
 def _nut(p, L, cad_nut_rel) -> tuple[Polygon, list[dict]]:
     N, C, d = L["N"], L["C_ns"], L["d_ns"]
     feats = []
     base = Polygon([tuple(N + np.asarray(q)) for q in cad_nut_rel]).buffer(0)
-    feats.append({"feature": "cad_nutv2_outline", "source": "CadSnapshot.latch.nut_poly_rel", "note": "claws, groove, front unchanged"})
+    feats.append({"feature": "nut_base_outline", "nut_base": p.get("nut_base", "sim"),
+                  "source": ("CadSnapshot.latch.nut_poly_rel (simulator nut drawn about B z 17.0)" if p.get("nut_base", "sim") == "sim"
+                             else "CAD NutV2-1 face y +3.4, 2026-12-01_asbuilt.json"),
+                  "note": "claws, groove, front unchanged"})
     # periphery sector: from the catch face CCW
     phi_face = math.degrees(math.atan2(C[1] - N[1], C[0] - N[0]))
     a0, a1 = phi_face, phi_face + p["ns_periphery_span_deg"]
@@ -731,7 +753,7 @@ def generate(params: dict[str, Any], facet_k: float = 1, simplify_div: float | N
     p = {**DEFAULTS, **(params or {})}
     lc = load_snapshot().latch
     L = derive(p)
-    nut, f_n = _nut(p, L, lc.nut_poly_rel)
+    nut, f_n = _nut(p, L, _nut_base_rel(p, L["N"], lc.nut_poly_rel))
     sear, sear_vs_nut, f_s = _sear(p, L)
     trig, f_t = _trigger(p, L, lc.trigger_poly_rel, L["_sear_no_tail_dowel"])
     rel = lambda ring: [[round(float(x - L["S"][0]), 5), round(float(z - L["S"][1]), 5)] for x, z in ring]
@@ -810,7 +832,7 @@ def describe(params: dict[str, Any]) -> dict[str, Any]:
     p = {**DEFAULTS, **(params or {})}
     lc = load_snapshot().latch
     L = derive(p)
-    _, f_n = _nut(p, L, lc.nut_poly_rel)
+    _, f_n = _nut(p, L, _nut_base_rel(p, L["N"], lc.nut_poly_rel))
     _, _, f_s = _sear(p, L)
     _, f_t = _trigger(p, L, lc.trigger_poly_rel, L["_sear_no_tail_dowel"])
     return {"layout": {k: (v.tolist() if isinstance(v, np.ndarray) else v) for k, v in L.items() if not k.startswith("_")},
