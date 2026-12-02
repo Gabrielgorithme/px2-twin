@@ -51,7 +51,8 @@ def main(argv=None):
     out = {}
     for name, var, m in res:
         out.setdefault(name, {})[var] = m
-    (ROOT / "docs" / "strings" / "buildable_convergence.json").write_text(json.dumps(out, indent=1))
+    (ROOT / "docs" / "strings" / "buildable_convergence.json").write_text(json.dumps(out, indent=1), encoding="utf-8",
+                                                                     newline="\n")
     for name, v in out.items():
         e = [v[k]["stored_energy_J"] for k in VARIANTS]
         print(name, "stored J", " / ".join(f"{x:.4f}" for x in e), "brace Ts", " / ".join(

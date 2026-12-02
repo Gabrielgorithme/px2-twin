@@ -463,8 +463,9 @@ def main():
                 target_stored_J=TARGET_STORED_J, bolt_eff_assumed=BOLT_EFF,
                 provenance="simulated (draw_force, carriage_statics, positions); E 35 GPa assumed (30-40); bolt "
                            "efficiency 0.65 assumed; regions from CAD-10 r4 (post size and pose margin assumed, poses simulated, per CAD-10's own provenance); STR-02 keep-out simulated")
-    (DOCS / "buildable_summary.json").write_text(json.dumps(summ, indent=1, default=float), encoding="utf-8")
-    (DOCS / "buildable_tables.md").write_text(markdown(summ), encoding="utf-8")
+    (DOCS / "buildable_summary.json").write_text(json.dumps(summ, indent=1, default=float), encoding="utf-8",
+                                                 newline="\n")
+    (DOCS / "buildable_tables.md").write_text(markdown(summ), encoding="utf-8", newline="\n")
     top_views(rows, details)
     print(len(rows), "rows; summary written")
 
