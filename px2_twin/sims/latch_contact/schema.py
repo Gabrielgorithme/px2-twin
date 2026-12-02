@@ -20,7 +20,7 @@ class TriggerPullSample(BaseModel):
     sear_held: bool
     neutral_deg: float | None = None  # hold angle at this trigger position (+ = self-opening)
     # TRIG-12 (docs/trigger_v3/pull_model.md): pull_model is the model F_trigger_N comes from: the largest pull of every
-    # model while the simulated string seat is not the CAD's (contact arm vs CAD_STRING_SEAT_ARM_MM, string off the
+    # model while the simulated string seat is not the CAD's (contact arm vs the design's cad_seat arm, 25.0831 - nut pivot z, TRIG-23; string off the
     # floor; TRIG-14), else the larger of statics and statics_cad_seat. N_ns_N / N_st_N are the force envelope of the
     # held pose: the largest over the four friction senses and those models (stress checks read these). F_models_N:
     # finger force of every model at r_finger: statics (retained physics: string torque from the solved string

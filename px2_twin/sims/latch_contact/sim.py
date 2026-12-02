@@ -27,6 +27,24 @@ DEG = math.pi / 180.0
 # About the CAD bore B(-185.9867, 16.0): 9.0831 mm (CAD, 2026-12-01_asbuilt.json, saved pose; +-0.033 mm per deg of
 # nut rotation). Recomputed from the snapshot in test_trig12.py.
 CAD_STRING_SEAT_ARM_MM = 9.0831
+# TRIG-23 (Gabriel, option b): the force line is the CAD groove's z, fixed in B whatever the nut's pivot (TRIG-14: with
+# nut_base cad_nutv2 the groove stays where the CAD has it for a bore at z 16 or z 17). The cad_seat arm of a design is
+# CAD_STRING_GROOVE_Z_B - the z of the pivot its nut outline is drawn about: 9.0831 about the z 16.0 bore, 8.0831 about
+# z 17 (v3c17, as-built z 17). Pivot play on top of that (tolerance samples) moves the groove with the nut and leaves the
+# arm alone. Never refused: on a simulator-base nut (whose own seat moves with the pivot) it is still the CAD groove
+# reference.
+CAD_STRING_GROOVE_Z_B = 25.0831
+CAD_BORE_Z_B = 16.0
+assert abs(CAD_STRING_GROOVE_Z_B - CAD_BORE_Z_B - CAD_STRING_SEAT_ARM_MM) < 1e-9
+
+
+def cad_seat_arm_mm(nut_pivot_z_b: float) -> float:
+    """Arm (mm) of the string force about a nut pivot at B z nut_pivot_z_b, the force horizontal at the CAD NutV2
+    groove's deepest point z 25.0831 (TRIG-12, TRIG-23). Written from the bore so that z 16.0 gives the TRIG-12 constant
+    bit for bit."""
+    return CAD_STRING_SEAT_ARM_MM - (float(nut_pivot_z_b) - CAD_BORE_Z_B)
+
+
 # The simulated string seat counts as the CAD's when its contact arm is within this of CAD_STRING_SEAT_ARM_MM (and the
 # string is off the floor): 0.05 mm is 0.55 % of the arm, above the +-0.033 mm/deg the CAD arm moves with the nut over
 # the +-0.16 deg the nut turns in the pull, and far below the 2.75 mm gap of today's v3 seat (TRIG-12 rework, F2).
@@ -1583,6 +1601,14 @@ class _LatchSim:
         sg = 1.0 if ct["inB"] else -1.0     # inB: A's vertex inside B, normal is B's outward normal (B -> A)
         return (ct["x"], ct["y"]), (sg * ct["nx"], sg * ct["ny"])
 
+    def cad_seat_arm(self) -> float:
+        """cad_seat arm of this design (TRIG-23): CAD groove z minus the z of the pivot the nut outline is drawn about
+        (_nut_outline_pivot_z_b); a hand-built cfg without it falls back to the placed pivot."""
+        arm = self.cfg["nut"].get("cad_seat_arm_mm")
+        if arm is not None:
+            return float(arm)
+        return cad_seat_arm_mm(float(self.cfg["nut"]["pivot"][1]) + DEFAULT_NUT_ORIGIN_B[1])
+
     def _string_torque(self, f_string: float, mode: str | None = None) -> tuple[float, dict]:
         """Torque of the string on the nut (TRIG-12), N.mm, positive in the sense the old formula used.
 
@@ -1592,7 +1618,8 @@ class _LatchSim:
           string travel per radian of nut rotation that the pose solve produces (virtual work).
         mode "flat": f_string x (string height - nut pivot height), the old evaluator's formula; right only where
           the nut face under the string is vertical (horizontal normal).
-        mode "cad_seat": f_string x CAD_STRING_SEAT_ARM_MM, the arm of the CAD NutV2 string groove (TRIG-12)."""
+        mode "cad_seat": f_string x the arm of the CAD NutV2 string groove about this nut's pivot (TRIG-12, TRIG-23:
+          25.0831 - pivot z, 9.0831 about the z 16.0 bore)."""
         mode = mode or self.string_torque_mode
         nut = self.nut
         flat = max(0.0, (self.sy - nut.py) * f_string)
@@ -1609,7 +1636,8 @@ class _LatchSim:
         else:
             tau_c = flat
             info.update(tau_contact=None)
-        info["tau_cad_seat"] = f_string * CAD_STRING_SEAT_ARM_MM
+        info["arm_cad_seat"] = self.cad_seat_arm()
+        info["tau_cad_seat"] = f_string * info["arm_cad_seat"]
         tau = {"contact": tau_c, "flat": flat, "cad_seat": info["tau_cad_seat"]}[mode]
         info["string_mode"] = mode
         return max(0.0, tau), info
@@ -1741,12 +1769,13 @@ class _LatchSim:
     @staticmethod
     def seat_is_cad(sinfo: dict | None) -> bool:
         """True when the simulated string seat is the CAD's (TRIG-12 rework, audit TRIG-12.1 F2): the string torque
-        arm from the solved string contact equals CAD_STRING_SEAT_ARM_MM within SEAT_MATCH_TOL_MM and the string is
+        arm from the solved string contact equals the design's cad_seat arm (arm_cad_seat, 25.0831 - pivot z, TRIG-23;
+        CAD_STRING_SEAT_ARM_MM when absent) within SEAT_MATCH_TOL_MM and the string is
         off the (assumed, hard-coded) string floor. Today false on every preset (v3: 6.329 on the floor; as-built:
         8.475); TRIG-14 (CAD NutV2 outline about the CAD bore) is what can make it true."""
         if not sinfo or sinfo.get("arm_contact") is None or sinfo.get("floor_on", True):
             return False
-        return abs(float(sinfo["arm_contact"]) - CAD_STRING_SEAT_ARM_MM) <= SEAT_MATCH_TOL_MM
+        return abs(float(sinfo["arm_contact"]) - float(sinfo.get("arm_cad_seat", CAD_STRING_SEAT_ARM_MM))) <= SEAT_MATCH_TOL_MM
 
     @classmethod
     def governing_keys(cls, models: dict[str, dict], sinfo: dict | None = None) -> list[str]:
@@ -1822,7 +1851,18 @@ class _LatchSim:
         0.001 deg), and the CAD arm on the simulated kinematics would move the break 0.01 deg earlier than main,
         shrinking the R4 / R6 windows: neither is decided here (docs/trigger_v3/pull_model.md section 0b). Only the
         break uses this; R8 and the reported forces read every model (governing, force_envelope). hold_string_mode
-        set on an instance forces a mode (comparison studies)."""
+        set on an instance forces a mode (comparison studies).
+
+        Step bound (TRIG-23, traced with docs/trigger_v3/break_step_trace.py, simulated): on v3b16 at mu 0.30 the
+        break moves by up to 0.0039 deg (16 x 2^-12) between solver step /1, /2, /4. The pull statics are not the
+        cause (nut and sear angles are bit-identical across steps); the latching phase is: it leaves the string height
+        sy at 7.89996 / 7.90186 / 7.90430 mm (/1, /2, /4) on mc777_193 (travel-step dependent, ~TOL). The string contact
+        on the faceted NutV2 groove switches facet at a trigger angle that moves with sy, its arm jumps 9.34 -> 9.12 mm,
+        i.e. into CAD arm +- SEAT_MATCH_TOL_MM, and this rule switches the hold torque flat -> contact pose by pose:
+        break 4.36548 (/1, /2) vs 4.36157 deg (/4). With the hold forced flat (as before this rule) the break is the
+        same at /1 and /4: 4.36548 (mc777_193), 4.33179 deg (mc777_102, its pre-merge value). Effect: R7 (break
+        2..4) those runs fail at 4.24-4.48 deg, margin >= 0.24 deg = 60 x the spread; R4 (>= 0.3 mm at 50 % of break) moves <= 0.0006 mm, fails at 0.20-0.24;
+        R8 pull <= 0.02 N; R6 not moved. No status depends on it."""
         if self.hold_string_mode is not None:
             return self.hold_string_mode
         _, s = self._string_torque(f_string, "contact")
@@ -2595,6 +2635,20 @@ def _resolve_ns_exact(design: DesignSpec) -> dict[str, Any] | None:
     return _exact_from_features(f.get("nut_sear"), "chain_rel_nut_B", prof["nut"], rings)
 
 
+def _nut_outline_pivot_z_b(design: DesignSpec) -> float:
+    """B z of the pivot the nut outline is drawn about (TRIG-23): the spec's pivots_B["nut"] when the latch runs on a
+    profile spec (outline relative to it), else the design's nut_pivot_B. A design pivot offset on top of it (the
+    tolerance samples' pivot play, gate3 `_piv`) moves the outline, groove included, rigidly with the pivot, so it
+    leaves the groove arm unchanged."""
+    spec_file = design.latch.profile_spec_file
+    if spec_file:
+        raw, _ = _spec_geometry(spec_file)
+        p = (raw.get("pivots_B") or {}).get("nut")
+        if p is not None:
+            return float(p[1])
+    return float(design.latch.nut_pivot_B[1])
+
+
 def _build_latch_cfg(design: DesignSpec, cad: CadSnapshot) -> dict[str, Any]:
     lt = design.latch
     cg = design.carriage
@@ -2657,6 +2711,7 @@ def _build_latch_cfg(design: DesignSpec, cad: CadSnapshot) -> dict[str, Any]:
         "mu": lt.mu,
         "nut": {
             "pivot": nut_pivot_n,
+            "cad_seat_arm_mm": cad_seat_arm_mm(_nut_outline_pivot_z_b(design)),
             "poly": nut_poly_n,
             "thMin": lt.nut_th_min_deg,
             "thMax": lt.nut_th_max_deg,
@@ -3107,7 +3162,8 @@ class LatchContactSim(SimModule):
                                      for k, v in lfi["envelope"].items()} if "envelope" in lfi else {}),
             string_arm_mm=({"flat": round(lfi["string"]["tau_flat"] / max(f_string, 1e-9), 4),
                             "contact": (round(lfi["string"]["arm_contact"], 4) if lfi["string"].get("arm_contact") is not None else None),
-                            "cad_seat": CAD_STRING_SEAT_ARM_MM} if "string" in lfi else {}),
+                            "cad_seat": round(lfi["string"].get("arm_cad_seat", CAD_STRING_SEAT_ARM_MM), 4)}
+                           if "string" in lfi else {}),
             sear_break_deg=res["sear_break_deg"],
             st_contact_model=("polygon" if not res["st_exact_poses"] else ("exact" if not res["st_fallback_poses"] else "mixed")),
             st_exact_poses=int(res["st_exact_poses"]),
@@ -3232,7 +3288,7 @@ class LatchContactSim(SimModule):
                 note=(f"N_st={n_st:.0f} N (envelope), mu={design.latch.mu}, r_finger={design.latch.trigger_finger_radius_mm} mm. "
                       f"Pull model {out.pull_model_governing} (TRIG-12: the largest pull of every model while the "
                       f"simulated string seat is not the CAD's: contact arm {out.string_arm_mm.get('contact')} vs CAD "
-                      f"{CAD_STRING_SEAT_ARM_MM} +- {SEAT_MATCH_TOL_MM} mm and string off the floor, TRIG-14; seat is CAD: "
+                      f"{out.string_arm_mm.get('cad_seat')} +- {SEAT_MATCH_TOL_MM} mm and string off the floor, TRIG-14; seat is CAD: "
                       f"{out.string_seat_is_cad}; peaks "
                       + ", ".join(f"{k} {v:.1f}" for k, v in out.peak_pull_models_N.items()) + " N)."),
             ),
