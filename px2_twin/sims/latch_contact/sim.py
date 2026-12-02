@@ -1698,7 +1698,8 @@ class _LatchSim:
         sgn = lambda x: (x > 0.0) - (x < 0.0)
         g_ns, g_st = (sgn(slip_ns), sgn(slip_st)) if fric is None else fric
         Fn = (u[0] - mu * g_ns * t[0], u[1] - mu * g_ns * t[1])    # per unit N_ns, on the nut
-        Fs = (u2[0] - mu * g_st * t2[0], u2[1] - mu * g_st * t2[1])  # per unit N_st, on the sear
+        mu_s = _mu_st(mu, lt)                              # TRIG-CHK1: sear-trigger friction (None -> mu)
+        Fs = (u2[0] - mu_s * g_st * t2[0], u2[1] - mu_s * g_st * t2[1])  # per unit N_st, on the sear
         tau_str, sinfo = self._string_torque(f_string, string_mode)
         ln = cross(rn, Fn)
         info = {"dn": dn, "ds": ds, "dt": dt, "tau_str": tau_str, "tg": tg, "slip_ns": slip_ns, "slip_st": slip_st,
@@ -1728,7 +1729,7 @@ class _LatchSim:
         senses = {}
         for gn, gs in ((1.0, 1.0), (-1.0, 1.0), (1.0, -1.0), (-1.0, -1.0)):
             fn_ = (u[0] - mu * gn * t[0], u[1] - mu * gn * t[1])
-            fs_ = (u2[0] - mu * gs * t2[0], u2[1] - mu * gs * t2[1])
+            fs_ = (u2[0] - mu_s * gs * t2[0], u2[1] - mu_s * gs * t2[1])
             senses[(gn, gs)] = {"ln": cross(rn, fn_), "a": cross(rs, (-fn_[0], -fn_[1])), "ls": cross(rss, fs_),
                                 "tau_spr": tau_spr}
         info["lin_senses"] = senses
@@ -2160,6 +2161,12 @@ class _LatchSim:
 ST_EXACT_REACH_MM = 0.01
 
 
+def _mu_st(mu: float, lt: LatchSpec | None) -> float:
+    """Sear-trigger friction: LatchSpec.mu_st when set (TRIG-CHK1: nut-sear dry, sear-trigger oiled), else mu."""
+    v = getattr(lt, "mu_st", None) if lt is not None else None
+    return float(mu) if v is None else float(v)
+
+
 def _eval_trigger_forces(
     sim: _LatchSim,
     f_string: float,
@@ -2257,7 +2264,8 @@ def _eval_trigger_forces(
     if (-rt[1] * t_st[0] + rt[0] * t_st[1]) < 0.0:
         t_st = (-t_st[0], -t_st[1])
 
-    f_ts = (-n_st[0] + mu * t_st[0], -n_st[1] + mu * t_st[1])
+    mu_s = _mu_st(mu, lt)                                  # TRIG-CHK1: sear-trigger friction (None -> mu)
+    f_ts = (-n_st[0] + mu_s * t_st[0], -n_st[1] + mu_s * t_st[1])
     lever_s = r_st_s[0] * f_ts[1] - r_st_s[1] * f_ts[0]
     if lever_s <= 0.1:
         return zero
@@ -2268,7 +2276,7 @@ def _eval_trigger_forces(
     neutral_deg = math.degrees(math.atan2(rt_cross_n, max(1e-6, rt_dot_n)))
     mu_min = max(0.0, rt_cross_n / max(1e-6, rt_dot_n))
 
-    tau_sear_on_trig = n_st_val * (rt[0] * (n_st[1] - mu * t_st[1]) - rt[1] * (n_st[0] - mu * t_st[0]))
+    tau_sear_on_trig = n_st_val * (rt[0] * (n_st[1] - mu_s * t_st[1]) - rt[1] * (n_st[0] - mu_s * t_st[0]))
     tau_finger = max(0.0, lt.trigger_spring_torque_Nmm - tau_sear_on_trig)
     f_trig = tau_finger / max(1.0, lt.trigger_finger_radius_mm)
 
@@ -3207,7 +3215,7 @@ class LatchContactSim(SimModule):
         stress_status = "PASS" if hertz_mpa <= 450.0 else "WARN"
         self_hold_status = (
             "FAIL"
-            if out.mu_min_self_hold >= design.latch.mu
+            if out.mu_min_self_hold >= _mu_st(design.latch.mu, design.latch)
             else ("WARN" if out.trigger_neutral_angle_deg > 0.0 else "PASS")
         )
         checks = [
@@ -3297,8 +3305,8 @@ class LatchContactSim(SimModule):
                 sim=self.name,
                 name="Min friction to hold trigger without spring",
                 value=round(out.mu_min_self_hold, 3),
-                limit=design.latch.mu,
-                margin=round(design.latch.mu - out.mu_min_self_hold, 3),
+                limit=_mu_st(design.latch.mu, design.latch),
+                margin=round(_mu_st(design.latch.mu, design.latch) - out.mu_min_self_hold, 3),
                 status=self_hold_status,
                 validation_level="simulated",
                 fix_id="#31",

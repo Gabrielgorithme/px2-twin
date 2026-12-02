@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Any, Literal
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_serializer
 
 Provenance = Literal["assumed", "simulated", "measured"]
 CheckStatus = Literal["PASS", "WARN", "FAIL"]
@@ -176,6 +176,9 @@ class StowSpec(BaseModel):
 class LatchSpec(BaseModel):
     nut_pivot_B: tuple[float, float] = (-185.99, 17.0)
     mu: float = 0.15
+    # TRIG-CHK1: sear-trigger friction when it differs from the nut-sear one (DESIGN_LOCK 3: oil allowed on the
+    # sear-trigger contact, rejected on the nut-sear contact). None = mu at both contacts (every result before).
+    mu_st: float | None = None
     travel_max_mm: float = 40.0
     rear_curve_enabled: bool = False
     nut_th_min_deg: float = -15.0
@@ -194,6 +197,14 @@ class LatchSpec(BaseModel):
     nut_yield_MPa: float = 503.0
     nut_material_name: str = "7075-T6"
     sear_material_name: str = "4140 steel"
+
+    @model_serializer(mode="wrap")
+    def _drop_unset_mu_st(self, handler):
+        """mu_st is written only when set, so presets and design hashes made before TRIG-CHK1 are unchanged."""
+        d = handler(self)
+        if isinstance(d, dict) and d.get("mu_st", 0.0) is None:
+            d.pop("mu_st")
+        return d
 
 
 class DesignTarget(BaseModel):
