@@ -42,6 +42,17 @@ springs, friction, E and Sy are `assumed`. Nothing measured, nothing validated. 
 | 3 | `trigger_v3.py` CRLF | Back to LF: `git diff --stat db67cf9bf740 HEAD -- px2_twin/sims/latch_contact/trigger_v3.py` → 25+ / 3−; `git ls-files --eol` → `i/lf`. No other file of this task changed its line endings against the base. |
 | note | reviewer runs git-ignored | Request CORE-1796158820. |
 
+## Answer to the rework of 2026-12-02 (SUP: tests fail on main after merge)
+`tests/test_line_endings.py::test_no_cr_outside_legacy_list` (CORE-29, merged after audit #2) failed on seven files of
+this task written with CRLF: `nut_pivot.md`, `nut_pivot_tables.md`, `nut_pivot_tables.json`, `nut_pivot_bore_walls.json`,
+`nut_pivot_neighbours.json`, `nut_pivot_sear_tail.json` (all `docs/trigger_v3/`) and `px2_twin/sims/latch_contact/test_trig14.py`.
+Converted to LF, bytes otherwise unchanged (`git diff --ignore-cr-at-eol --stat` on them is empty; 15 047 CRLF → LF, no lone CR).
+Cause fixed at the source: the four writers (`nut_pivot_tables.py`, `nut_pivot_bore_walls.py`, `nut_pivot_neighbours.py`,
+`sear_tail_section.py`) now pass `encoding="utf-8", newline="\n"`. No number, rule or test changed; the test is not edited.
+`python -m pytest -q tests/test_line_endings.py px2_twin/sims/latch_contact/test_trig14.py` → 10 passed.
+Not converted: the three TRIG files on the test's LEGACY list (TRIG-16's `asbuilt_geometry.py`, its test and
+`asbuilt_geometry_tables.json`); they pass as listed and belong to TRIG-16.
+
 ## Acceptance
 | # | Line (short) | Verdict | Numbers | Shown by |
 |---|---|---|---|---|

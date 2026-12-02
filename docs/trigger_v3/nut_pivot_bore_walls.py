@@ -122,7 +122,7 @@ def main(out):
             r = res["plates"][key]
             print(key, "outline", r["z16"]["to_outline_mm"], r["z17"]["to_outline_mm"], "least", r["z16"]["least_wall_mm"],
                   r["z17"]["least_wall_mm"], [o["wall_mm"] for o in r["z17"]["other_loops_within_3mm"]], flush=True)
-    Path(out).write_text(json.dumps(res, indent=1))
+    Path(out).write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

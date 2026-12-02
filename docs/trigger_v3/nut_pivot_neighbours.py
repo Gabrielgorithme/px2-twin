@@ -54,7 +54,7 @@ def main(out):
                 res["rows"].append({"design": dsg, "part": part, "support": lbl, "least_mm": round(dm, 4), "at_deg": am,
                                     "at_0_mm": round(d0, 4), "range_deg": [float(rng[0]), float(rng[-1])]})
                 print(dsg, part, lbl, f"least {dm:.4f} at {am:+.2f} deg; at 0 deg {d0:.4f}", flush=True)
-    Path(out).write_text(json.dumps(res, indent=1))
+    Path(out).write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

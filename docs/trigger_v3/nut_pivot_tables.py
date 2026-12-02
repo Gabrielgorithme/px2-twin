@@ -195,7 +195,7 @@ def main(path, out):
         print(f"| {r['design']} | {r['case']} | {r['mu']} | {r['F_req']:.0f} | {var} | {fmt(r['break_deg'])} | {fmt(r['R3_mm'])} | "
               f"{fmt(r['R4_mm'])} | {fmt(r['R1_window_mm'])} | {fmt(r['hold_deg'], 2)} | {fmt(r['pull_N'], 2)} | "
               f"{fmt(d('break_deg'), 4)} | {fmt(d('R3_mm'), 4)} | {fmt(d('R4_mm'), 4)} | {fmt(d('pull_N'), 2)} | {fmt(same)} |")
-    Path(out).write_text(json.dumps(summary, indent=1, default=str))
+    Path(out).write_text(json.dumps(summary, indent=1, default=str), encoding="utf-8", newline="\n")
     if errs:
         print(f"\n{len(errs)} runs raised: " + "; ".join(sorted({e.get('error', '')[:120] for e in errs})))
 

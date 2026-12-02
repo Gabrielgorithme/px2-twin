@@ -121,7 +121,7 @@ def main(runs, out):
         print(r["design"], r["mu"], r["F_N"], r["N_st"], {f"{a}/{b}": round(v["sigma"], 1) for (a, b), v in sorted(best.items())}, flush=True)
     allow = {"7075-T6 (design basis)": SY_7075 / SF_R9D, "6061-T6 (CAD assignment)": SY_6061 / SF_R9D}
     Path(out).write_text(json.dumps({"rule": "R9(d): 7075 tooth/lever root bending SF >= 2 on Sy at 600 N (brief section 3)",
-                                     "allowable_MPa_by_material": allow, "governs": min(allow.values()), "rows": res}, indent=1))
+                                     "allowable_MPa_by_material": allow, "governs": min(allow.values()), "rows": res}, indent=1), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
