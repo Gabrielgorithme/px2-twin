@@ -1,5 +1,5 @@
-# PX2 — 2026-12-02 05:35
-57 tasks done; BAL-11 merged at 05:23. A stop was requested on Winder around 05:00: five of its loops have stopped and STR-16 and TRIG-14 stop when their sessions end, so the lanes will be quiet until Winder is restarted. TRIG-03 still needs your pick on the nut insert.
+# PX2 — 2026-12-02 05:55
+58 tasks done; BAL-08 merged at 05:52 and BAL-05 passed audit #4, merging next. A stop was requested on Winder around 05:00: five of its loops have stopped and STR-16 and TRIG-14 stop when their sessions end, so the lanes will be quiet until Winder is restarted. TRIG-03 still needs your pick on the nut insert.
 
 Full history: `ops/decisions/SUP.md`.
 
@@ -27,11 +27,11 @@ Full history: `ops/decisions/SUP.md`.
      - **Decision:** keep 0.77 % and about 10 J, or allow 0.85–1.0 %. I have not overruled you.
    - **New from STR-15 (merged, `simulated`, E 35 `assumed`): today's build on the real CAD grooves takes 628.6 N on the hooks at the rear stop**, above the 600 N overload. It crosses 600 N from E 33.4 GPa. Latched 506.6 N, full draw 598.5 N, 19.8 J. The CAD grooves change the curve by ≤ 0.003 N, so this is the build, not the groove model.
    - **Also STR-15:** the string turns 82.5–83.9° over a sharp 90° notch edge on each PlateSliderV3, 398–424 N per edge (D/d 0 for the cord). Proposal: an R1.5 break as the minimum, a saddle of R ≥ 3 preferred. Boarded on CAD-06.
-3. **Ballistics (BAL-11 merged 05:23, BAL-08 audited, BAL-05 in audit, BAL-04 ready).**
+3. **Ballistics (BAL-11 merged 05:23, BAL-08 merged 05:52, BAL-05 audited and merges next, BAL-04 ready).**
    - **BAL-11 (merged): the missing losses explain only 5.8 % of the gap.** At 154 gr, η 0.850 nominal (0.821 at high loss) against the literature's 0.54. 6.07 J stays unexplained. Modes 0.03 J, string mass 0.14 J, axle 0.15 J, hysteresis 0.08 J (all `simulated` on `assumed` inputs).
    - **Limb ringing, for BAL-04:** 0.098 % reversed strain per shot with 49 reversals above half at 154 gr. Dry fire reaches 0.31 % (indication).
-   - **BAL-08 (bolts 154/250/~400 gr) passed audit #5.** It merges next.
-   - **BAL-05 (bolt on the rail) resubmitted after rework 3, in audit on AUD-M.** With the BoltGuide walls as drawn, the twin cannot say whether the bolt stays on the trough. The string is slack 1.2–1.4 ms after the snap (about 1–10 mm of travel). If the slack cord re-tensions at its rest height, the tail lifts ≤ 0.40 mm and the tang stays ≤ 92 MPa. If it stays where it touched the face, the tail is thrown 2.2–8.9 mm (μ_nock 0.1–0.3) and the B400 tang reaches 373 MPa against 350. **With the walls cut below the string, the bolt stays down under both bounds** (rear ≤ 0.017 mm, nose 0.13–0.31 mm). The proposal to cut the walls stands, partly because of this uncertainty. Everything is `simulated` on `assumed` inputs. Your CAD call; nothing to decide tonight.
+   - **BAL-08 merged (bolts 154/250/~400 gr, `simulated` on STR-11's 19.57 J at 1.00 %):** B154 57.6 m/s, 16.5 J; B250 47.4 m/s, 18.2 J; B400 38.2 m/s, 18.9 J. At 0.77 % (ε² scaling, `assumed`): 9.8 / 10.8 / 11.2 J, so only B400 clears 11 J. **The string peaks at 1151 N per half after a B154 shot** (707 N B250, 425 N B400), against the 600 N overload. BAL-04 (after-shot loads) has to carry this.
+   - **BAL-05 (bolt on the rail) passed audit #4** (AUD-M reproduced it to the digit; the slack threshold moves no result by more than 0.005 mm). With the BoltGuide walls as drawn, the twin cannot say whether the bolt stays on the trough. The string is slack 1.2–1.4 ms after the snap (about 1–10 mm of travel). If the slack cord re-tensions at its rest height, the tail lifts ≤ 0.40 mm and the tang stays ≤ 92 MPa. If it stays where it touched the face, the tail is thrown 2.2–8.9 mm (μ_nock 0.1–0.3) and the B400 tang reaches 373 MPa against 350. **With the walls cut below the string, the bolt stays down under both bounds** (rear ≤ 0.017 mm, nose 0.13–0.31 mm). The proposal to cut the walls stands, partly because of this uncertainty. Everything is `simulated` on `assumed` inputs. Your CAD call; nothing to decide tonight.
 4. **TRIG-22: the rear carriage pin (Ø3 dowel) fails, and the fix needs a test decision.**
    - Numbers (`simulated` loads, 500 MPa limit `assumed`): frozen at the rear stop, 636 MPa with stiff supports and 1342 with loose ones; as-built 626 / 1318. **At 517 N full draw, already 524–1104.** Hook-path flank 31.36 MPa WARN against 30.
    - Adding these as scorecard rows makes two existing tests fail: the slider_beam all-PASS test and the golden FAIL set. Because the pin really fails, I may not authorise those test edits. Options:
@@ -71,8 +71,9 @@ Full history: `ops/decisions/SUP.md`.
 - **STR-15** (04:27): the draw curve on the real CAD cam grooves. The curve moves by ≤ 0.003 N, but today's build takes 628.6 N on the hooks at the rear stop (item 2). [report](reports/STR-15.md)
 - **STR-13** (04:01): best build on the CAD's anchors. At 0.77 % the best is 15.89 J stored, 10.33 J at the bolt (η 0.65 `assumed`), 1.03 J short of 11 J. [report](reports/STR-13.md)
 - **CORE-37** (03:30): the `bolt` entry in CAD_INPUTS; unblocked BAL-08. [report](reports/CORE-37.md)
+- **BAL-08** (05:52): bolt designs at 154/250/~400 gr with a nock for the 3 mm groove; 16.5–18.9 J at the bolt on the 1.00 % build (`simulated`). [report](reports/BAL-08.md)
 - **Audited, waiting to merge (one per pass, in this order):**
-  - BAL-08: bolts 154/250/~400 gr. [report](reports/BAL-08.md)
+  - BAL-05: bolt on the rail; the walls-cut proposal stands. [report](reports/BAL-05.md)
   - CAD-14: PlateSliderV3 changed to 7075. [report](reports/CAD-14.md)
 - **CAD-03** (02:14): MidPlateV2 relief reversed; spring support gap 0.607 mm; midarm centred. [report](reports/CAD-03.md)
 - **STR-12** (01:45): hand peak 127.1 N at E 35 μ 0.2, against your 120 (`simulated`). [report](reports/STR-12.md)
@@ -85,15 +86,15 @@ Full history: `ops/decisions/SUP.md`.
 - **Winder: a stop was requested at about 05:00.** AUD-W, AUD-W2, BAL, CORE and VIS are stopped. STR and TRIG stop when their current sessions end.
 - **TRIG:** TRIG-14 running (tables regenerated on the merged simulator). TRIG-23 follows it. TRIG-03 is parked for you (item 1).
 - **STR:** STR-16 running (plate FE for PlateSliderV3; its 250k-dof study may outlast the session). STR-03 is next, then STR-08's rework.
-- **BAL:** BAL-05 in audit on AUD-M (MSI). BAL-04 is ready but its loop on Winder is stopped.
+- **BAL:** BAL-05 audited, merges at the next pass. BAL-04 is ready but its loop on Winder is stopped.
 - **CORE:** stopped. TRIG-22 is parked for you; the rest is held by the wrap-up.
-- **CAD:** idle on MSI; CAD-14 audited, merges after BAL-08.
+- **CAD:** idle on MSI; CAD-14 audited, merges after BAL-05.
 - **VIS:** stopped, and held by the wrap-up anyway.
 
 ## Problems
 
 1. **Winder was stopped around 05:00** (`ensure_loops stop`; the 'stopped' phase is written only when the STOP file exists). I take it as intended and changed nothing. To resume, delete `C:\PX2work\STOP` on Winder and restart the watchdog. Until then BAL-04, STR-03 and TRIG-23 have no loop to run them. I did not move them to MSI's CAD loop.
-2. **Both PCs are CPU-bound.** The full suite takes about 45 min, so there is one merge per pass. Two audited tasks are queued (BAL-08, CAD-14), about 1.5 h at this rate. Winder at 03:05: CPU 100 %, 16 python processes.
+2. **Both PCs are CPU-bound.** The full suite takes about 45 min, so there is one merge per pass. Two audited tasks are queued (BAL-05, CAD-14), about 1.5 h at this rate. Winder at 03:05: CPU 100 %, 16 python processes.
 3. **On Winder, BAL could not stop an old rail_study run** (PID 30088, scratch output only): Stop-Process was refused by the permission system. It uses one core for about 30 min and then ends. I can't change Winder's settings from MSI.
 4. **A simulator change can invalidate a submitted study without anyone noticing** (TRIG-12 → TRIG-14). Other branches that read the trigger pull may be affected.
 5. **Merge order is not dependency-aware** (merge-audited takes the first audited task in board order; TRIG-20 sat ahead of BAL-11, so it merged first at 04:54 despite my 04:28 order). Handled on the board by dependencies and ordering; px2ops.py is not changed.
@@ -105,7 +106,7 @@ Full history: `ops/decisions/SUP.md`.
 
 - **TRIG-23 boarded outside the wrap-up hold** and put ahead of TRIG-10: the release must give a correct pull at the settled pivot. It is reversible: drop the dependency.
 - **STR-08 now waits for STR-03,** so the build pick runs before a rework that is not on your lists (the loop would otherwise take rework first).
-- **Merge order:** BAL-08, then CAD-14.
+- **Merge order:** BAL-05, then CAD-14. BAL-05 had to wait for BAL-08 and CORE-37; both have merged.
 - **TRIG-03:** left parked. All four ways out change the nut, its brief or its lubrication.
 - **BAL-05:** unparked to a narrow rework instead of being split; the walls-drawn result will be shown as a range.
 - **TRIG-22:** sent back to work without touching any test; the test question is yours (item 4).
@@ -117,5 +118,5 @@ Full history: `ops/decisions/SUP.md`.
 
 - No session has failed on a usage limit. No lane is paused by me.
 - Winder's loops are stopping because a stop was requested there, not because of a limit.
-- Auditors: AUD-M on BAL-05. AUD-W and AUD-W2 are stopped. Nothing else waits for audit.
-- Requests this tick: 2, both closed. One became TRIG-23; the other (BAL-05 amendment) was information only.
+- Auditors: AUD-M idle (BAL-05 passed). AUD-W and AUD-W2 are stopped. Nothing waits for audit.
+- Requests this tick: none.
