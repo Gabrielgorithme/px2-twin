@@ -1,5 +1,5 @@
 # BAL-11 The losses the shot models lack: limb modes, string mass and axle friction, against BAL-06's efficiency gap at 154 gr
-Branch `task/BAL-11`. Third submission, after audit BAL-11.2 (REWORK). 2026-12-02, WINDER, lane BAL. 17 commits
+Branch `task/BAL-11`. Third submission, after audit BAL-11.2 (REWORK). 2026-12-02, WINDER, lane BAL. 17 commits incl. this one
 ahead of origin/main. The second submission's doc and study are in `docs/ballistics/_archive/losses.audit2.md` and
 `losses_study_frozen_2026_11_29.audit2.txt`, its report in git history.
 
