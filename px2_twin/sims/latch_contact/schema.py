@@ -49,6 +49,13 @@ class LatchFrame(BaseModel):
     contact_st_B: tuple[float, float] | None = None
     fn_ns_B: tuple[float, float] | None = None
     fn_st_B: tuple[float, float] | None = None
+    # TRIG-20 (Gabriel's decision A): distance along the true flat from the exact contact point to the nearer
+    # tangent point where an edge break starts, on the generator's features (held trigger-pull frames on the exact
+    # contact only), and where it was read ("<feature>:<end>", end p1 / p0 of the flat, off_flat = 0 on the break)
+    corner_true_ns_mm: float | None = None
+    corner_true_ns_at: str | None = None
+    corner_true_st_mm: float | None = None
+    corner_true_st_at: str | None = None
 
 
 class LatchContactOutput(BaseModel):
@@ -113,6 +120,19 @@ class LatchContactOutput(BaseModel):
     corner_R3_latch_mm: float | None = None
     corner_R4_mm: float | None = None
     corner_R1_window_mm: float | None = None
+    # TRIG-20 (Gabriel's decision A, 2026-12-01): the measure the corner_R* values and latch_corner_contact use, per
+    # contact: "true_feature" (distance along the true flat to the edge-break tangent point; R1 / R3 at the
+    # trigger-pull frame at 0 deg) or "vertex" (nearest convex-corner vertex of the CORNER_EXPORT_K export, specs
+    # without features). The vertex measure is reported beside it in every run (corner_vertex_*), with the body whose
+    # vertex governed.
+    corner_measure_R1: str | None = None
+    corner_measure_R3_R4: str | None = None
+    corner_vertex_R1_latch_mm: float | None = None
+    corner_vertex_R3_latch_mm: float | None = None
+    corner_vertex_R4_mm: float | None = None
+    corner_vertex_R1_window_mm: float | None = None
+    corner_vertex_R1_body: str | None = None
+    corner_vertex_R4_body: str | None = None
     nut_pivot_B: tuple[float, float]
     sear_pivot_B: tuple[float, float]
     trigger_pivot_B: tuple[float, float]
