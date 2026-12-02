@@ -1,4 +1,4 @@
-# PX2 — 2026-12-02 09:35
+# PX2 — 2026-12-02 10:05
 Run 1 is draining on your 08:51 order. CAD-16 is in audit with AUD-M, and TRIG-14 is still running on TRIG. Once both are audited (and merged if they pass), nothing else can start in Run 1. Your 08:30 answers are recorded for Run 2.
 
 Full history: `ops/decisions/SUP.md`.
@@ -53,18 +53,19 @@ Full history: `ops/decisions/SUP.md`.
 
 ## In progress
 
-- **AUD-M:** auditing CAD-16 (since 08:55, still running at 09:33).
-- **TRIG:** TRIG-14 running (regeneration on MSI, `audit_out/trig14r5`, heartbeat 09:33). After it submits, TRIG has nothing it can start.
+- **AUD-M:** auditing CAD-16 (since 08:55, still running at 09:58, heartbeat fresh).
+- **TRIG:** TRIG-14 running (regeneration on MSI, `audit_out/trig14r5`, heartbeat 09:58). 14 of 478 latch runs hit MemoryError at 2 workers; TRIG is rerunning them on 1 worker, so it will be slower. After it submits, TRIG has nothing it can start.
 - **CAD:** loop removed after CAD-16 (drain).
 - **STR, BAL, CORE, VIS:** no loop. STR-16 `doing`, STR-08 rework, BAL-04 ready; all of them wait for Run 2.
 
 ## Problems
 
-1. **TRIG-14 was regenerated from scratch.** Winder's 478-run output from rework 4 stayed on Winder's disk.
-2. **A simulator change can invalidate a submitted study without anyone noticing** (TRIG-12 → TRIG-14).
-3. **Merge order is not dependency-aware.** I handle it through board dependencies.
-4. **GUI requests:** none open.
-5. **Disk:** 196 GB free on MSI. Winder is retired.
+1. **MSI memory:** 15.8 GB RAM is too small for 2 TRIG-14 workers beside 3 other loops (77 MB arrays, 14 MemoryErrors at 09:41). Run 2 on MSI alone should cap heavy studies at 1 worker or run fewer loops.
+2. **TRIG-14 was regenerated from scratch.** Winder's 478-run output from rework 4 stayed on Winder's disk.
+3. **A simulator change can invalidate a submitted study without anyone noticing** (TRIG-12 → TRIG-14).
+4. **Merge order is not dependency-aware.** I handle it through board dependencies.
+5. **GUI requests:** none open.
+6. **Disk:** 214 GB free on MSI. Winder is retired.
 
 ## Decisions taken for you
 
