@@ -1,0 +1,5776 @@
+{
+ "alternatives": {
+  "asbuilt_2026_12_01": {
+   "A0_baseline_d3.0": {
+    "design": {},
+    "loose": {
+     "full_draw_at_517N_MPa": 1242.9323793608894,
+     "max_MPa": 1329.9406493353474,
+     "max_at_517N_MPa": 1329.9093698493118,
+     "max_at_600N_MPa": 1543.4151294189305,
+     "rear_stop_MPa": 1329.9406493353474,
+     "y_mm": 0.375
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 589.6205215115939,
+     "max_MPa": 629.7384331401971,
+     "max_at_517N_MPa": 629.7236220322463,
+     "max_at_600N_MPa": 730.820451101253,
+     "rear_stop_MPa": 629.7384331401971,
+     "y_mm": 8.100000000000001
+    }
+   },
+   "A1_pin_d3.5": {
+    "design": {
+     "plates_sliders.dowel_d_mm": 3.5
+    },
+    "loose": {
+     "full_draw_at_517N_MPa": 788.2870009724446,
+     "max_MPa": 842.6917914764756,
+     "max_at_517N_MPa": 842.6719718205104,
+     "max_at_600N_MPa": 977.9558667162597,
+     "rear_stop_MPa": 842.6917914764756,
+     "y_mm": 0.375
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 369.8096993933992,
+     "max_MPa": 395.36426200317294,
+     "max_at_517N_MPa": 395.3549632491883,
+     "max_at_600N_MPa": 458.82587611124364,
+     "rear_stop_MPa": 395.36426200317294,
+     "y_mm": 8.100000000000001
+    }
+   },
+   "A2_pin_d4.0": {
+    "design": {
+     "plates_sliders.dowel_d_mm": 4.0
+    },
+    "loose": {
+     "full_draw_at_517N_MPa": 533.2161262937166,
+     "max_MPa": 569.4643907663738,
+     "max_at_517N_MPa": 569.4509972713576,
+     "max_at_600N_MPa": 660.8715635644381,
+     "rear_stop_MPa": 569.4643907663738,
+     "y_mm": 0.375
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 246.20059961871453,
+     "max_MPa": 263.61933457411607,
+     "max_at_517N_MPa": 263.6131343896953,
+     "max_at_600N_MPa": 305.934005094424,
+     "rear_stop_MPa": 263.61933457411607,
+     "y_mm": 8.100000000000001
+    }
+   },
+   "A3_pin_d5.0": {
+    "design": {
+     "plates_sliders.dowel_d_mm": 5.0
+    },
+    "loose": {
+     "full_draw_at_517N_MPa": 280.18082963657093,
+     "max_MPa": 298.83128072188407,
+     "max_at_517N_MPa": 298.82425237150085,
+     "max_at_600N_MPa": 346.7979718044498,
+     "rear_stop_MPa": 298.83128072188407,
+     "y_mm": 0.375
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 127.34232541945445,
+     "max_MPa": 134.15910341481296,
+     "max_at_517N_MPa": 134.15594806513332,
+     "max_at_600N_MPa": 155.69355674870403,
+     "rear_stop_MPa": 134.15910341481296,
+     "y_mm": 8.100000000000001
+    }
+   },
+   "A4_support_at_y3.2": {
+    "design": {
+     "support_y": 3.2
+    },
+    "loose": {
+     "full_draw_at_517N_MPa": 394.81697805901626,
+     "max_MPa": 420.3836564387137,
+     "max_at_517N_MPa": 420.3737692420799,
+     "max_at_600N_MPa": 487.8612408998993,
+     "rear_stop_MPa": 420.3836564387137,
+     "y_mm": 0.15000000000000036
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 257.47467030860855,
+     "max_MPa": 260.2155430166578,
+     "max_at_517N_MPa": 260.20942288757675,
+     "max_at_600N_MPa": 301.9838563492187,
+     "rear_stop_MPa": 249.24318620585353,
+     "y_mm": 0.20000000000000107
+    }
+   },
+   "A5_bushed_midarm_eye_y3.2": {
+    "design": {
+     "midarm_bands": [
+      [
+       -3.2,
+       3.2
+      ]
+     ]
+    },
+    "loose": {
+     "full_draw_at_517N_MPa": 1193.481226672706,
+     "max_MPa": 1277.7844703683297,
+     "max_at_517N_MPa": 1277.7544175674643,
+     "max_at_600N_MPa": 1482.8871383761673,
+     "rear_stop_MPa": 1277.7844703683297,
+     "y_mm": 0.0
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 549.8415154803372,
+     "max_MPa": 587.3115995191754,
+     "max_at_517N_MPa": 587.297786267445,
+     "max_at_600N_MPa": 681.5835043722766,
+     "rear_stop_MPa": 587.3115995191754,
+     "y_mm": 8.100000000000001
+    }
+   },
+   "A6_support_y3.2_and_bushed_eye": {
+    "design": {
+     "midarm_bands": [
+      [
+       -3.2,
+       3.2
+      ]
+     ],
+     "support_y": 3.2
+    },
+    "loose": {
+     "full_draw_at_517N_MPa": 349.00876256949783,
+     "max_MPa": 372.0991143443421,
+     "max_at_517N_MPa": 372.09036277406955,
+     "max_at_600N_MPa": 431.82633977648305,
+     "rear_stop_MPa": 372.0991143443421,
+     "y_mm": 0.0
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 232.84249237932957,
+     "max_MPa": 235.57288665322105,
+     "max_at_517N_MPa": 235.56734610611306,
+     "max_at_600N_MPa": 273.38570147711386,
+     "rear_stop_MPa": 225.0230175175083,
+     "y_mm": 0.0
+    }
+   }
+  },
+  "frozen_2026_11_29": {
+   "A0_baseline_d3.0": {
+    "design": {},
+    "loose": {
+     "full_draw_at_517N_MPa": 1265.9219843834092,
+     "max_MPa": 1367.3773058209283,
+     "max_at_517N_MPa": 1367.3451458449442,
+     "max_at_600N_MPa": 1586.860904268794,
+     "rear_stop_MPa": 1367.3773058209283,
+     "y_mm": 0.375
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 598.9102562768619,
+     "max_MPa": 644.191842122915,
+     "max_at_517N_MPa": 644.1766910785882,
+     "max_at_600N_MPa": 747.5938387759245,
+     "rear_stop_MPa": 644.191842122915,
+     "y_mm": 8.100000000000001
+    }
+   },
+   "A1_pin_d3.5": {
+    "design": {
+     "plates_sliders.dowel_d_mm": 3.5
+    },
+    "loose": {
+     "full_draw_at_517N_MPa": 801.9321059595474,
+     "max_MPa": 865.0583794341765,
+     "max_at_517N_MPa": 865.0380337281383,
+     "max_at_600N_MPa": 1003.9126116767562,
+     "rear_stop_MPa": 865.0583794341765,
+     "y_mm": 0.375
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 376.14984530149803,
+     "max_MPa": 405.1170362501667,
+     "max_at_517N_MPa": 405.10750811619727,
+     "max_at_600N_MPa": 470.1441099994553,
+     "rear_stop_MPa": 405.1170362501667,
+     "y_mm": 8.100000000000001
+    }
+   },
+   "A2_pin_d4.0": {
+    "design": {
+     "plates_sliders.dowel_d_mm": 4.0
+    },
+    "loose": {
+     "full_draw_at_517N_MPa": 541.8112257903415,
+     "max_MPa": 582.6324541536577,
+     "max_at_517N_MPa": 582.6187509529001,
+     "max_at_600N_MPa": 676.1532893070406,
+     "rear_stop_MPa": 582.6324541536577,
+     "y_mm": 0.375
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 250.95843372203015,
+     "max_MPa": 270.7333376461873,
+     "max_at_517N_MPa": 270.7269701442551,
+     "max_at_600N_MPa": 314.1899073240872,
+     "rear_stop_MPa": 270.7333376461873,
+     "y_mm": 8.100000000000001
+    }
+   },
+   "A3_pin_d5.0": {
+    "design": {
+     "plates_sliders.dowel_d_mm": 5.0
+    },
+    "loose": {
+     "full_draw_at_517N_MPa": 283.6292478815874,
+     "max_MPa": 299.89766064645875,
+     "max_at_517N_MPa": 299.8906072153955,
+     "max_at_600N_MPa": 348.0355209463003,
+     "rear_stop_MPa": 299.89766064645875,
+     "y_mm": 0.375
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 127.84010558687815,
+     "max_MPa": 136.71831363775905,
+     "max_at_517N_MPa": 136.7150980968367,
+     "max_at_600N_MPa": 158.66355678549712,
+     "rear_stop_MPa": 136.71831363775905,
+     "y_mm": 8.100000000000001
+    }
+   },
+   "A4_support_at_y3.2": {
+    "design": {
+     "support_y": 3.2
+    },
+    "loose": {
+     "full_draw_at_517N_MPa": 400.41676522872456,
+     "max_MPa": 438.90289494582476,
+     "max_at_517N_MPa": 438.8925721866999,
+     "max_at_600N_MPa": 509.35308184143116,
+     "rear_stop_MPa": 438.90289494582476,
+     "y_mm": 0.15000000000000036
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 228.5464106001343,
+     "max_MPa": 237.69085340157832,
+     "max_at_517N_MPa": 237.68526304103594,
+     "max_at_600N_MPa": 275.84363215594107,
+     "rear_stop_MPa": 221.82446669250547,
+     "y_mm": 0.1750000000000007
+    }
+   },
+   "A5_bushed_midarm_eye_y3.2": {
+    "design": {
+     "midarm_bands": [
+      [
+       -3.2,
+       3.2
+      ]
+     ]
+    },
+    "loose": {
+     "full_draw_at_517N_MPa": 1216.5504665914332,
+     "max_MPa": 1315.2678283154123,
+     "max_at_517N_MPa": 1315.236893926205,
+     "max_at_600N_MPa": 1526.387110939503,
+     "rear_stop_MPa": 1315.2678283154123,
+     "y_mm": 0.0
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 558.6013351952582,
+     "max_MPa": 601.1287337590657,
+     "max_at_517N_MPa": 601.1145955357979,
+     "max_at_600N_MPa": 697.6184861150459,
+     "rear_stop_MPa": 601.1287337590657,
+     "y_mm": 8.100000000000001
+    }
+   },
+   "A6_support_y3.2_and_bushed_eye": {
+    "design": {
+     "midarm_bands": [
+      [
+       -3.2,
+       3.2
+      ]
+     ],
+     "support_y": 3.2
+    },
+    "loose": {
+     "full_draw_at_517N_MPa": 354.7116853408697,
+     "max_MPa": 390.66231148018784,
+     "max_at_517N_MPa": 390.6531233135409,
+     "max_at_600N_MPa": 453.3691953348637,
+     "rear_stop_MPa": 390.66231148018784,
+     "y_mm": 0.0
+    },
+    "stiff": {
+     "full_draw_at_517N_MPa": 206.179457957836,
+     "max_MPa": 215.08323861579336,
+     "max_at_517N_MPa": 215.07817997414486,
+     "max_at_600N_MPa": 249.60717211699594,
+     "rear_stop_MPa": 192.28449762292823,
+     "y_mm": 0.0
+    }
+   }
+  }
+ },
+ "convergence": {
+  "max_rel_change_1_to_4": {
+   "dowel_hooks_MPa": 0.002643903793348085,
+   "dowel_points_MPa": 0.0026280026066891004,
+   "flank_hooks_MPa": 0.004749355109909974,
+   "flank_points_MPa": 0.004770773009405628,
+   "rear_pin_loose_MPa": 0.00022758276910179548,
+   "rear_pin_stiff_MPa": 0.00014964360475803982
+  },
+  "steps": [
+   {
+    "beam_dy_mm": 0.025,
+    "carriage_samples": 300,
+    "dowel_hooks_MPa": 214.37724897261435,
+    "dowel_points_MPa": 191.74841112770952,
+    "draw_step_mm": 0.5,
+    "flank_hooks_MPa": 34.93853744916452,
+    "flank_points_MPa": 31.278261001494087,
+    "n_hook_path": 307,
+    "rear_pin_loose_MPa": 1329.9406493353474,
+    "rear_pin_stiff_MPa": 629.7384331401971,
+    "refine": 1
+   },
+   {
+    "beam_dy_mm": 0.0125,
+    "carriage_samples": 600,
+    "dowel_hooks_MPa": 214.75202276137975,
+    "dowel_points_MPa": 192.08329483542454,
+    "draw_step_mm": 0.25,
+    "flank_hooks_MPa": 35.048814914263644,
+    "flank_points_MPa": 31.377538711165126,
+    "n_hook_path": 613,
+    "rear_pin_loose_MPa": 1330.017011446303,
+    "rear_pin_stiff_MPa": 629.7984180389775,
+    "refine": 2
+   },
+   {
+    "beam_dy_mm": 0.00625,
+    "carriage_samples": 1200,
+    "dowel_hooks_MPa": 214.94554431258567,
+    "dowel_points_MPa": 192.25365423217718,
+    "draw_step_mm": 0.125,
+    "flank_hooks_MPa": 35.10526481801269,
+    "flank_points_MPa": 31.428197799289197,
+    "n_hook_path": 1224,
+    "rear_pin_loose_MPa": 1330.2433898095796,
+    "rear_pin_stiff_MPa": 629.8326835733615,
+    "refine": 4
+   }
+  ]
+ },
+ "existing": {
+  "asbuilt_2026_12_01": {
+   "E30.0|mu0.1": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 166.45305372418346,
+      "bend_at": {
+       "F_N": 448.0381528257267,
+       "draw_mm": 140.7262929829598,
+       "list": "hook_points",
+       "string_x_B": -178.77357809747545,
+       "value": 166.45305372418346,
+       "xR_B": -175.97357809747544
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 26.78915391239143,
+      "flank_at": {
+       "F_N": 412.37486211021667,
+       "draw_mm": 136.83075546094014,
+       "list": "hook_points",
+       "string_x_B": -174.8780405754558,
+       "value": 26.78915391239143,
+       "xR_B": -172.0780405754558
+      },
+      "flank_status": "PASS"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 166.45305372418346,
+      "bend_at": {
+       "F_N": 448.0381528257267,
+       "draw_mm": 140.7262929829598,
+       "list": "hook_points",
+       "string_x_B": -178.77357809747545,
+       "value": 166.45305372418346,
+       "xR_B": -175.97357809747544
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 26.78915391239143,
+      "flank_at": {
+       "F_N": 412.37486211021667,
+       "draw_mm": 136.83075546094014,
+       "list": "hook_points",
+       "string_x_B": -174.8780405754558,
+       "value": 26.78915391239143,
+       "xR_B": -172.0780405754558
+      },
+      "flank_status": "PASS"
+     },
+     "overtravel_points": {
+      "bend_MPa": 161.97261001157753,
+      "bend_at": {
+       "F_N": 496.12001532571765,
+       "draw_mm": 145.59571488548434,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 161.97261001157753,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 26.462441443397925,
+      "flank_at": {
+       "F_N": 523.9438776339158,
+       "draw_mm": 148.27271488548436,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 26.462441443397925,
+       "xR_B": -183.52
+      },
+      "flank_status": "PASS"
+     },
+     "points": {
+      "bend_MPa": 148.9028615187458,
+      "bend_at": {
+       "F_N": 400.79867285505463,
+       "draw_mm": 140.7262929829598,
+       "list": "points",
+       "string_x_B": -178.77357809747545,
+       "value": 148.9028615187458,
+       "xR_B": -175.97357809747544
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 23.98824474382961,
+      "flank_at": {
+       "F_N": 369.2594828061073,
+       "draw_mm": 136.83075546094014,
+       "list": "points",
+       "string_x_B": -174.8780405754558,
+       "value": 23.98824474382961,
+       "xR_B": -172.0780405754558
+      },
+      "flank_status": "PASS"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 144.7
+     },
+     "beam_flank_peak": {
+      "status": "PASS",
+      "value": 23.13
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": []
+   },
+   "E30.0|mu0.2": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 183.7519276908185,
+      "bend_at": {
+       "F_N": 452.66276217895347,
+       "draw_mm": 141.21323517321224,
+       "list": "hook_points",
+       "string_x_B": -179.2605202877279,
+       "value": 183.7519276908185,
+       "xR_B": -176.4605202877279
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 29.94731781357029,
+      "flank_at": {
+       "F_N": 421.07601591871696,
+       "draw_mm": 137.80463984144504,
+       "list": "hook_points",
+       "string_x_B": -175.8519249559607,
+       "value": 29.94731781357029,
+       "xR_B": -173.0519249559607
+      },
+      "flank_status": "PASS"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 183.7519276908185,
+      "bend_at": {
+       "F_N": 452.66276217895347,
+       "draw_mm": 141.21323517321224,
+       "list": "hook_points",
+       "string_x_B": -179.2605202877279,
+       "value": 183.7519276908185,
+       "xR_B": -176.4605202877279
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 29.94731781357029,
+      "flank_at": {
+       "F_N": 421.07601591871696,
+       "draw_mm": 137.80463984144504,
+       "list": "hook_points",
+       "string_x_B": -175.8519249559607,
+       "value": 29.94731781357029,
+       "xR_B": -173.0519249559607
+      },
+      "flank_status": "PASS"
+     },
+     "overtravel_points": {
+      "bend_MPa": 179.894290387061,
+      "bend_at": {
+       "F_N": 496.12001532571765,
+       "draw_mm": 145.59571488548434,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 179.894290387061,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 28.377837418392094,
+      "flank_at": {
+       "F_N": 523.9438776339158,
+       "draw_mm": 148.27271488548436,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 28.377837418392094,
+       "xR_B": -183.52
+      },
+      "flank_status": "PASS"
+     },
+     "points": {
+      "bend_MPa": 164.35578096661177,
+      "bend_at": {
+       "F_N": 404.8814220746975,
+       "draw_mm": 141.21323517321224,
+       "list": "points",
+       "string_x_B": -179.2605202877279,
+       "value": 164.35578096661177,
+       "xR_B": -176.4605202877279
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 26.80993800128103,
+      "flank_at": {
+       "F_N": 376.96270333404397,
+       "draw_mm": 137.80463984144504,
+       "list": "points",
+       "string_x_B": -175.8519249559607,
+       "value": 26.80993800128103,
+       "xR_B": -173.0519249559607
+      },
+      "flank_status": "PASS"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 160.7
+     },
+     "beam_flank_peak": {
+      "status": "PASS",
+      "value": 24.78
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": []
+   },
+   "E30.0|mu0.3": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 201.90511385864696,
+      "bend_at": {
+       "F_N": 462.02963627639946,
+       "draw_mm": 142.18711955371714,
+       "list": "hook_points",
+       "string_x_B": -180.2344046682328,
+       "value": 201.90511385864696,
+       "xR_B": -177.4344046682328
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 33.23772541509718,
+      "flank_at": {
+       "F_N": 429.9174941316888,
+       "draw_mm": 138.77852422194997,
+       "list": "hook_points",
+       "string_x_B": -176.82580933646562,
+       "value": 33.23772541509718,
+       "xR_B": -174.0258093364656
+      },
+      "flank_status": "WARN"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 201.90511385864696,
+      "bend_at": {
+       "F_N": 462.02963627639946,
+       "draw_mm": 142.18711955371714,
+       "list": "hook_points",
+       "string_x_B": -180.2344046682328,
+       "value": 201.90511385864696,
+       "xR_B": -177.4344046682328
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 33.23772541509718,
+      "flank_at": {
+       "F_N": 429.9174941316888,
+       "draw_mm": 138.77852422194997,
+       "list": "hook_points",
+       "string_x_B": -176.82580933646562,
+       "value": 33.23772541509718,
+       "xR_B": -174.0258093364656
+      },
+      "flank_status": "WARN"
+     },
+     "overtravel_points": {
+      "bend_MPa": 198.72009227069935,
+      "bend_at": {
+       "F_N": 496.12001532571765,
+       "draw_mm": 145.59571488548434,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 198.72009227069935,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 31.101589021273394,
+      "flank_at": {
+       "F_N": 496.12001532571765,
+       "draw_mm": 145.59571488548434,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 31.101589021273394,
+       "xR_B": -180.843
+      },
+      "flank_status": "WARN"
+     },
+     "points": {
+      "bend_MPa": 180.5676687252645,
+      "bend_at": {
+       "F_N": 408.99681892702586,
+       "draw_mm": 141.7001773634647,
+       "list": "points",
+       "string_x_B": -179.74746247798035,
+       "value": 180.5676687252645,
+       "xR_B": -176.94746247798034
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 29.750451963931265,
+      "flank_at": {
+       "F_N": 380.8587798791323,
+       "draw_mm": 138.29158203169752,
+       "list": "points",
+       "string_x_B": -176.33886714621318,
+       "value": 29.750451963931265,
+       "xR_B": -173.53886714621316
+      },
+      "flank_status": "PASS"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 177.5
+     },
+     "beam_flank_peak": {
+      "status": "PASS",
+      "value": 27.78
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": [
+     {
+      "path": "hook_points",
+      "path_max": 33.24,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 27.78
+     },
+     {
+      "path": "overtravel_points",
+      "path_max": 31.1,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 27.78
+     },
+     {
+      "path": "hooks_to_rear_stop",
+      "path_max": 33.24,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 27.78
+     }
+    ]
+   },
+   "E35.0|mu0.1": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 194.19522934487378,
+      "bend_at": {
+       "F_N": 522.7111782966624,
+       "draw_mm": 140.72629298295982,
+       "list": "hook_points",
+       "string_x_B": -178.77357809747545,
+       "value": 194.19522934487378,
+       "xR_B": -175.97357809747544
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 31.254012897789213,
+      "flank_at": {
+       "F_N": 481.10400579524065,
+       "draw_mm": 136.83075546094017,
+       "list": "hook_points",
+       "string_x_B": -174.8780405754558,
+       "value": 31.254012897789213,
+       "xR_B": -172.0780405754558
+      },
+      "flank_status": "WARN"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 194.19522934487378,
+      "bend_at": {
+       "F_N": 522.7111782966624,
+       "draw_mm": 140.72629298295982,
+       "list": "hook_points",
+       "string_x_B": -178.77357809747545,
+       "value": 194.19522934487378,
+       "xR_B": -175.97357809747544
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 31.254012897789213,
+      "flank_at": {
+       "F_N": 481.10400579524065,
+       "draw_mm": 136.83075546094017,
+       "list": "hook_points",
+       "string_x_B": -174.8780405754558,
+       "value": 31.254012897789213,
+       "xR_B": -172.0780405754558
+      },
+      "flank_status": "WARN"
+     },
+     "overtravel_points": {
+      "bend_MPa": 188.96804501350888,
+      "bend_at": {
+       "F_N": 578.8066845466759,
+       "draw_mm": 145.59571488548437,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 188.96804501350888,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 30.87284835063068,
+      "flank_at": {
+       "F_N": 611.2678572395639,
+       "draw_mm": 148.2727148854844,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 30.87284835063068,
+       "xR_B": -183.52
+      },
+      "flank_status": "WARN"
+     },
+     "points": {
+      "bend_MPa": 173.72000510520004,
+      "bend_at": {
+       "F_N": 467.5984516642212,
+       "draw_mm": 140.72629298295982,
+       "list": "points",
+       "string_x_B": -178.77357809747545,
+       "value": 173.72000510520004,
+       "xR_B": -175.97357809747544
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 27.986285534467527,
+      "flank_at": {
+       "F_N": 430.802729940453,
+       "draw_mm": 136.83075546094017,
+       "list": "points",
+       "string_x_B": -174.8780405754558,
+       "value": 27.986285534467527,
+       "xR_B": -172.0780405754558
+      },
+      "flank_status": "PASS"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 168.8
+     },
+     "beam_flank_peak": {
+      "status": "PASS",
+      "value": 26.98
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": [
+     {
+      "path": "hook_points",
+      "path_max": 31.25,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 26.98
+     },
+     {
+      "path": "overtravel_points",
+      "path_max": 30.87,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 26.98
+     },
+     {
+      "path": "hooks_to_rear_stop",
+      "path_max": 31.25,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 26.98
+     }
+    ]
+   },
+   "E35.0|mu0.2": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 214.37724897261435,
+      "bend_at": {
+       "F_N": 528.106555875428,
+       "draw_mm": 141.21323517321227,
+       "list": "hook_points",
+       "string_x_B": -179.2605202877279,
+       "value": 214.37724897261435,
+       "xR_B": -176.4605202877279
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 34.93853744916452,
+      "flank_at": {
+       "F_N": 491.25535190515836,
+       "draw_mm": 137.80463984144507,
+       "list": "hook_points",
+       "string_x_B": -175.8519249559607,
+       "value": 34.93853744916452,
+       "xR_B": -173.0519249559607
+      },
+      "flank_status": "WARN"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 214.37724897261435,
+      "bend_at": {
+       "F_N": 528.106555875428,
+       "draw_mm": 141.21323517321227,
+       "list": "hook_points",
+       "string_x_B": -179.2605202877279,
+       "value": 214.37724897261435,
+       "xR_B": -176.4605202877279
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 34.93853744916452,
+      "flank_at": {
+       "F_N": 491.25535190515836,
+       "draw_mm": 137.80463984144507,
+       "list": "hook_points",
+       "string_x_B": -175.8519249559607,
+       "value": 34.93853744916452,
+       "xR_B": -173.0519249559607
+      },
+      "flank_status": "WARN"
+     },
+     "overtravel_points": {
+      "bend_MPa": 209.8766721182398,
+      "bend_at": {
+       "F_N": 578.8066845466759,
+       "draw_mm": 145.59571488548437,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 209.8766721182398,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 33.107476988123864,
+      "flank_at": {
+       "F_N": 611.2678572395639,
+       "draw_mm": 148.2727148854844,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 33.107476988123864,
+       "xR_B": -183.52
+      },
+      "flank_status": "WARN"
+     },
+     "points": {
+      "bend_MPa": 191.74841112770952,
+      "bend_at": {
+       "F_N": 472.3616590871367,
+       "draw_mm": 141.21323517321227,
+       "list": "points",
+       "string_x_B": -179.2605202877279,
+       "value": 191.74841112770952,
+       "xR_B": -176.4605202877279
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 31.278261001494087,
+      "flank_at": {
+       "F_N": 439.7898205563783,
+       "draw_mm": 137.80463984144507,
+       "list": "points",
+       "string_x_B": -175.8519249559607,
+       "value": 31.278261001494087,
+       "xR_B": -173.0519249559607
+      },
+      "flank_status": "WARN"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 187.5
+     },
+     "beam_flank_peak": {
+      "status": "PASS",
+      "value": 28.91
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": [
+     {
+      "path": "points",
+      "path_max": 31.28,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 28.91
+     },
+     {
+      "path": "hook_points",
+      "path_max": 34.94,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 28.91
+     },
+     {
+      "path": "overtravel_points",
+      "path_max": 33.11,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 28.91
+     },
+     {
+      "path": "hooks_to_rear_stop",
+      "path_max": 34.94,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 28.91
+     }
+    ]
+   },
+   "E35.0|mu0.3": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 235.5559661684136,
+      "bend_at": {
+       "F_N": 539.0345756557817,
+       "draw_mm": 142.1871195537172,
+       "list": "hook_points",
+       "string_x_B": -180.23440466823283,
+       "value": 235.5559661684136,
+       "xR_B": -177.43440466823282
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 38.777346317612334,
+      "flank_at": {
+       "F_N": 501.57040982028997,
+       "draw_mm": 138.77852422195,
+       "list": "hook_points",
+       "string_x_B": -176.82580933646562,
+       "value": 38.777346317612334,
+       "xR_B": -174.0258093364656
+      },
+      "flank_status": "WARN"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 235.5559661684136,
+      "bend_at": {
+       "F_N": 539.0345756557817,
+       "draw_mm": 142.1871195537172,
+       "list": "hook_points",
+       "string_x_B": -180.23440466823283,
+       "value": 235.5559661684136,
+       "xR_B": -177.43440466823282
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 38.777346317612334,
+      "flank_at": {
+       "F_N": 501.57040982028997,
+       "draw_mm": 138.77852422195,
+       "list": "hook_points",
+       "string_x_B": -176.82580933646562,
+       "value": 38.777346317612334,
+       "xR_B": -174.0258093364656
+      },
+      "flank_status": "WARN"
+     },
+     "overtravel_points": {
+      "bend_MPa": 231.84010764915138,
+      "bend_at": {
+       "F_N": 578.8066845466759,
+       "draw_mm": 145.59571488548437,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 231.84010764915138,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 36.28518719148595,
+      "flank_at": {
+       "F_N": 578.8066845466759,
+       "draw_mm": 145.59571488548437,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 36.28518719148595,
+       "xR_B": -180.843
+      },
+      "flank_status": "WARN"
+     },
+     "points": {
+      "bend_MPa": 210.66228017947063,
+      "bend_at": {
+       "F_N": 477.16295541485306,
+       "draw_mm": 141.70017736346472,
+       "list": "points",
+       "string_x_B": -179.74746247798035,
+       "value": 210.66228017947063,
+       "xR_B": -176.94746247798034
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 34.708860624585945,
+      "flank_at": {
+       "F_N": 444.3352431923143,
+       "draw_mm": 138.29158203169754,
+       "list": "points",
+       "string_x_B": -176.33886714621318,
+       "value": 34.708860624585945,
+       "xR_B": -173.53886714621316
+      },
+      "flank_status": "WARN"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 207.1
+     },
+     "beam_flank_peak": {
+      "status": "WARN",
+      "value": 32.41
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": []
+   },
+   "E40.0|mu0.1": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 221.93740496556697,
+      "bend_at": {
+       "F_N": 597.3842037676056,
+       "draw_mm": 140.72629298295982,
+       "list": "hook_points",
+       "string_x_B": -178.77357809747542,
+       "value": 221.93740496556697,
+       "xR_B": -175.9735780974754
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 35.71887188318732,
+      "flank_at": {
+       "F_N": 549.8331494802695,
+       "draw_mm": 136.8307554609402,
+       "list": "hook_points",
+       "string_x_B": -174.8780405754558,
+       "value": 35.71887188318732,
+       "xR_B": -172.0780405754558
+      },
+      "flank_status": "WARN"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 221.93740496556697,
+      "bend_at": {
+       "F_N": 597.3842037676056,
+       "draw_mm": 140.72629298295982,
+       "list": "hook_points",
+       "string_x_B": -178.77357809747542,
+       "value": 221.93740496556697,
+       "xR_B": -175.9735780974754
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 35.71887188318732,
+      "flank_at": {
+       "F_N": 549.8331494802695,
+       "draw_mm": 136.8307554609402,
+       "list": "hook_points",
+       "string_x_B": -174.8780405754558,
+       "value": 35.71887188318732,
+       "xR_B": -172.0780405754558
+      },
+      "flank_status": "WARN"
+     },
+     "overtravel_points": {
+      "bend_MPa": 215.96348001544146,
+      "bend_at": {
+       "F_N": 661.4933537676379,
+       "draw_mm": 145.5957148854844,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 215.96348001544146,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 35.28325525786388,
+      "flank_at": {
+       "F_N": 698.5918368452205,
+       "draw_mm": 148.27271488548442,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 35.28325525786388,
+       "xR_B": -183.52
+      },
+      "flank_status": "WARN"
+     },
+     "points": {
+      "bend_MPa": 198.537148691655,
+      "bend_at": {
+       "F_N": 534.3982304733896,
+       "draw_mm": 140.72629298295982,
+       "list": "points",
+       "string_x_B": -178.77357809747542,
+       "value": 198.537148691655,
+       "xR_B": -175.9735780974754
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 31.98432632510548,
+      "flank_at": {
+       "F_N": 492.3459770747995,
+       "draw_mm": 136.8307554609402,
+       "list": "points",
+       "string_x_B": -174.8780405754558,
+       "value": 31.98432632510548,
+       "xR_B": -172.0780405754558
+      },
+      "flank_status": "WARN"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 192.9
+     },
+     "beam_flank_peak": {
+      "status": "WARN",
+      "value": 30.83
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": []
+   },
+   "E40.0|mu0.2": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 245.00257025441277,
+      "bend_at": {
+       "F_N": 603.5503495719089,
+       "draw_mm": 141.2132351732123,
+       "list": "hook_points",
+       "string_x_B": -179.2605202877279,
+       "value": 245.00257025441277,
+       "xR_B": -176.4605202877279
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 39.929757084758684,
+      "flank_at": {
+       "F_N": 561.4346878915987,
+       "draw_mm": 137.8046398414451,
+       "list": "hook_points",
+       "string_x_B": -175.8519249559607,
+       "value": 39.929757084758684,
+       "xR_B": -173.0519249559607
+      },
+      "flank_status": "WARN"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 245.00257025441277,
+      "bend_at": {
+       "F_N": 603.5503495719089,
+       "draw_mm": 141.2132351732123,
+       "list": "hook_points",
+       "string_x_B": -179.2605202877279,
+       "value": 245.00257025441277,
+       "xR_B": -176.4605202877279
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 39.929757084758684,
+      "flank_at": {
+       "F_N": 561.4346878915987,
+       "draw_mm": 137.8046398414451,
+       "list": "hook_points",
+       "string_x_B": -175.8519249559607,
+       "value": 39.929757084758684,
+       "xR_B": -173.0519249559607
+      },
+      "flank_status": "WARN"
+     },
+     "overtravel_points": {
+      "bend_MPa": 239.8590538494199,
+      "bend_at": {
+       "F_N": 661.4933537676379,
+       "draw_mm": 145.5957148854844,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 239.8590538494199,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 37.8371165578561,
+      "flank_at": {
+       "F_N": 698.5918368452205,
+       "draw_mm": 148.27271488548442,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 37.8371165578561,
+       "xR_B": -183.52
+      },
+      "flank_status": "WARN"
+     },
+     "points": {
+      "bend_MPa": 219.1410412888089,
+      "bend_at": {
+       "F_N": 539.8418960995798,
+       "draw_mm": 141.2132351732123,
+       "list": "points",
+       "string_x_B": -179.2605202877279,
+       "value": 219.1410412888089,
+       "xR_B": -176.4605202877279
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 35.746584001707255,
+      "flank_at": {
+       "F_N": 502.6169377787143,
+       "draw_mm": 137.8046398414451,
+       "list": "points",
+       "string_x_B": -175.8519249559607,
+       "value": 35.746584001707255,
+       "xR_B": -173.0519249559607
+      },
+      "flank_status": "WARN"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 214.3
+     },
+     "beam_flank_peak": {
+      "status": "WARN",
+      "value": 33.04
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": []
+   },
+   "E40.0|mu0.3": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 269.2068184781819,
+      "bend_at": {
+       "F_N": 616.039515035167,
+       "draw_mm": 142.1871195537172,
+       "list": "hook_points",
+       "string_x_B": -180.2344046682328,
+       "value": 269.2068184781819,
+       "xR_B": -177.4344046682328
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 44.316967220127545,
+      "flank_at": {
+       "F_N": 573.2233255088918,
+       "draw_mm": 138.77852422195,
+       "list": "hook_points",
+       "string_x_B": -176.8258093364656,
+       "value": 44.316967220127545,
+       "xR_B": -174.02580933646558
+      },
+      "flank_status": "WARN"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 269.2068184781819,
+      "bend_at": {
+       "F_N": 616.039515035167,
+       "draw_mm": 142.1871195537172,
+       "list": "hook_points",
+       "string_x_B": -180.2344046682328,
+       "value": 269.2068184781819,
+       "xR_B": -177.4344046682328
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 44.316967220127545,
+      "flank_at": {
+       "F_N": 573.2233255088918,
+       "draw_mm": 138.77852422195,
+       "list": "hook_points",
+       "string_x_B": -176.8258093364656,
+       "value": 44.316967220127545,
+       "xR_B": -174.02580933646558
+      },
+      "flank_status": "WARN"
+     },
+     "overtravel_points": {
+      "bend_MPa": 264.96012302760494,
+      "bend_at": {
+       "F_N": 661.4933537676379,
+       "draw_mm": 145.5957148854844,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 264.96012302760494,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 41.46878536169876,
+      "flank_at": {
+       "F_N": 661.4933537676379,
+       "draw_mm": 145.5957148854844,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 41.46878536169876,
+       "xR_B": -180.843
+      },
+      "flank_status": "WARN"
+     },
+     "points": {
+      "bend_MPa": 240.75689163367838,
+      "bend_at": {
+       "F_N": 545.3290919026838,
+       "draw_mm": 141.70017736346475,
+       "list": "points",
+       "string_x_B": -179.74746247798035,
+       "value": 240.75689163367838,
+       "xR_B": -176.94746247798034
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 39.66726928524064,
+      "flank_at": {
+       "F_N": 507.8117065054964,
+       "draw_mm": 138.29158203169754,
+       "list": "points",
+       "string_x_B": -176.33886714621315,
+       "value": 39.66726928524064,
+       "xR_B": -173.53886714621314
+      },
+      "flank_status": "WARN"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 236.7
+     },
+     "beam_flank_peak": {
+      "status": "WARN",
+      "value": 37.04
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": []
+   }
+  },
+  "frozen_2026_11_29": {
+   "E30.0|mu0.1": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 141.04456831632643,
+      "bend_at": {
+       "F_N": 425.47896981869206,
+       "draw_mm": 138.29158203169752,
+       "list": "hook_points",
+       "string_x_B": -176.33886714621318,
+       "value": 141.04456831632643,
+       "xR_B": -173.53886714621316
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 24.566327985587918,
+      "flank_at": {
+       "F_N": 496.12001532571765,
+       "draw_mm": 145.59571488548434,
+       "list": "hook_points",
+       "string_x_B": -183.643,
+       "value": 24.566327985587918,
+       "xR_B": -180.843
+      },
+      "flank_status": "PASS"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 141.04456831632643,
+      "bend_at": {
+       "F_N": 425.47896981869206,
+       "draw_mm": 138.29158203169752,
+       "list": "hook_points",
+       "string_x_B": -176.33886714621318,
+       "value": 141.04456831632643,
+       "xR_B": -173.53886714621316
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 25.230609758003727,
+      "flank_at": {
+       "F_N": 523.9438776339158,
+       "draw_mm": 148.27271488548436,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 25.230609758003727,
+       "xR_B": -183.52
+      },
+      "flank_status": "PASS"
+     },
+     "overtravel_points": {
+      "bend_MPa": 131.55762700635788,
+      "bend_at": {
+       "F_N": 496.12001532571765,
+       "draw_mm": 145.59571488548434,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 131.55762700635788,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 25.230609758003727,
+      "flank_at": {
+       "F_N": 523.9438776339158,
+       "draw_mm": 148.27271488548436,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 25.230609758003727,
+       "xR_B": -183.52
+      },
+      "flank_status": "PASS"
+     },
+     "points": {
+      "bend_MPa": 126.25315469863456,
+      "bend_at": {
+       "F_N": 380.8587798791323,
+       "draw_mm": 138.29158203169752,
+       "list": "points",
+       "string_x_B": -176.33886714621318,
+       "value": 126.25315469863456,
+       "xR_B": -173.53886714621316
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 21.943579143843028,
+      "flank_at": {
+       "F_N": 443.15327986873984,
+       "draw_mm": 145.59571488548434,
+       "list": "points",
+       "string_x_B": -183.643,
+       "value": 21.943579143843028,
+       "xR_B": -180.843
+      },
+      "flank_status": "PASS"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 117.5
+     },
+     "beam_flank_peak": {
+      "status": "PASS",
+      "value": 21.94
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": []
+   },
+   "E30.0|mu0.2": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 155.95844113946933,
+      "bend_at": {
+       "F_N": 429.9174941316888,
+       "draw_mm": 138.77852422194997,
+       "list": "hook_points",
+       "string_x_B": -176.82580933646562,
+       "value": 155.95844113946933,
+       "xR_B": -174.0258093364656
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 26.335913021088476,
+      "flank_at": {
+       "F_N": 496.12001532571765,
+       "draw_mm": 145.59571488548434,
+       "list": "hook_points",
+       "string_x_B": -183.643,
+       "value": 26.335913021088476,
+       "xR_B": -180.843
+      },
+      "flank_status": "PASS"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 155.95844113946933,
+      "bend_at": {
+       "F_N": 429.9174941316888,
+       "draw_mm": 138.77852422194997,
+       "list": "hook_points",
+       "string_x_B": -176.82580933646562,
+       "value": 155.95844113946933,
+       "xR_B": -174.0258093364656
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 26.87667726347615,
+      "flank_at": {
+       "F_N": 523.9438776339158,
+       "draw_mm": 148.27271488548436,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 26.87667726347615,
+       "xR_B": -183.52
+      },
+      "flank_status": "PASS"
+     },
+     "overtravel_points": {
+      "bend_MPa": 146.7111661377753,
+      "bend_at": {
+       "F_N": 496.12001532571765,
+       "draw_mm": 145.59571488548434,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 146.7111661377753,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 26.87667726347615,
+      "flank_at": {
+       "F_N": 523.9438776339158,
+       "draw_mm": 148.27271488548436,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 26.87667726347615,
+       "xR_B": -183.52
+      },
+      "flank_status": "PASS"
+     },
+     "points": {
+      "bend_MPa": 139.58599527528403,
+      "bend_at": {
+       "F_N": 384.78495210760775,
+       "draw_mm": 138.77852422194997,
+       "list": "points",
+       "string_x_B": -176.82580933646562,
+       "value": 139.58599527528403,
+       "xR_B": -174.0258093364656
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 23.524239847430778,
+      "flank_at": {
+       "F_N": 443.15327986873984,
+       "draw_mm": 145.59571488548434,
+       "list": "points",
+       "string_x_B": -183.643,
+       "value": 23.524239847430778,
+       "xR_B": -180.843
+      },
+      "flank_status": "PASS"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 131.0
+     },
+     "beam_flank_peak": {
+      "status": "PASS",
+      "value": 23.52
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": []
+   },
+   "E30.0|mu0.3": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 171.65085507433596,
+      "bend_at": {
+       "F_N": 438.90339733981745,
+       "draw_mm": 139.75240860245486,
+       "list": "hook_points",
+       "string_x_B": -177.79969371697052,
+       "value": 171.65085507433596,
+       "xR_B": -174.9996937169705
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 29.10879067006807,
+      "flank_at": {
+       "F_N": 403.8101877732777,
+       "draw_mm": 135.8568710804352,
+       "list": "hook_points",
+       "string_x_B": -173.90415619495087,
+       "value": 29.10879067006807,
+       "xR_B": -171.10415619495086
+      },
+      "flank_status": "PASS"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 171.65085507433596,
+      "bend_at": {
+       "F_N": 438.90339733981745,
+       "draw_mm": 139.75240860245486,
+       "list": "hook_points",
+       "string_x_B": -177.79969371697052,
+       "value": 171.65085507433596,
+       "xR_B": -174.9996937169705
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 29.10879067006807,
+      "flank_at": {
+       "F_N": 403.8101877732777,
+       "draw_mm": 135.8568710804352,
+       "list": "hook_points",
+       "string_x_B": -173.90415619495087,
+       "value": 29.10879067006807,
+       "xR_B": -171.10415619495086
+      },
+      "flank_status": "PASS"
+     },
+     "overtravel_points": {
+      "bend_MPa": 162.80303792888577,
+      "bend_at": {
+       "F_N": 496.12001532571765,
+       "draw_mm": 145.59571488548434,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 162.80303792888577,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 28.709706625407463,
+      "flank_at": {
+       "F_N": 523.9438776339158,
+       "draw_mm": 148.27271488548436,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 28.709706625407463,
+       "xR_B": -183.52
+      },
+      "flank_status": "PASS"
+     },
+     "points": {
+      "bend_MPa": 153.60938887563847,
+      "bend_at": {
+       "F_N": 388.741644425177,
+       "draw_mm": 139.26546641220241,
+       "list": "points",
+       "string_x_B": -177.31275152671807,
+       "value": 153.60938887563847,
+       "xR_B": -174.51275152671806
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 26.071274979123984,
+      "flank_at": {
+       "F_N": 361.67240900304273,
+       "draw_mm": 135.8568710804352,
+       "list": "points",
+       "string_x_B": -173.90415619495087,
+       "value": 26.071274979123984,
+       "xR_B": -171.10415619495086
+      },
+      "flank_status": "PASS"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 145.4
+     },
+     "beam_flank_peak": {
+      "status": "PASS",
+      "value": 25.23
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": []
+   },
+   "E35.0|mu0.1": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 164.55199636904362,
+      "bend_at": {
+       "F_N": 496.3921314551291,
+       "draw_mm": 138.29158203169754,
+       "list": "hook_points",
+       "string_x_B": -176.33886714621318,
+       "value": 164.55199636904362,
+       "xR_B": -173.53886714621316
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 28.660715983186165,
+      "flank_at": {
+       "F_N": 578.8066845466759,
+       "draw_mm": 145.59571488548437,
+       "list": "hook_points",
+       "string_x_B": -183.643,
+       "value": 28.660715983186165,
+       "xR_B": -180.843
+      },
+      "flank_status": "PASS"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 164.55199636904362,
+      "bend_at": {
+       "F_N": 496.3921314551291,
+       "draw_mm": 138.29158203169754,
+       "list": "hook_points",
+       "string_x_B": -176.33886714621318,
+       "value": 164.55199636904362,
+       "xR_B": -173.53886714621316
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 29.43571138433747,
+      "flank_at": {
+       "F_N": 611.2678572395639,
+       "draw_mm": 148.2727148854844,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 29.43571138433747,
+       "xR_B": -183.52
+      },
+      "flank_status": "PASS"
+     },
+     "overtravel_points": {
+      "bend_MPa": 153.4838981740856,
+      "bend_at": {
+       "F_N": 578.8066845466759,
+       "draw_mm": 145.59571488548437,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 153.4838981740856,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 29.43571138433747,
+      "flank_at": {
+       "F_N": 611.2678572395639,
+       "draw_mm": 148.2727148854844,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 29.43571138433747,
+       "xR_B": -183.52
+      },
+      "flank_status": "PASS"
+     },
+     "points": {
+      "bend_MPa": 147.29534714840477,
+      "bend_at": {
+       "F_N": 444.3352431923143,
+       "draw_mm": 138.29158203169754,
+       "list": "points",
+       "string_x_B": -176.33886714621318,
+       "value": 147.29534714840477,
+       "xR_B": -173.53886714621316
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 25.600842334483573,
+      "flank_at": {
+       "F_N": 517.012159846864,
+       "draw_mm": 145.59571488548437,
+       "list": "points",
+       "string_x_B": -183.643,
+       "value": 25.600842334483573,
+       "xR_B": -180.843
+      },
+      "flank_status": "PASS"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 137.1
+     },
+     "beam_flank_peak": {
+      "status": "PASS",
+      "value": 25.6
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": []
+   },
+   "E35.0|mu0.2": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 181.95151466270923,
+      "bend_at": {
+       "F_N": 501.57040982028997,
+       "draw_mm": 138.77852422195,
+       "list": "hook_points",
+       "string_x_B": -176.82580933646562,
+       "value": 181.95151466270923,
+       "xR_B": -174.0258093364656
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 30.725231857936837,
+      "flank_at": {
+       "F_N": 578.8066845466759,
+       "draw_mm": 145.59571488548437,
+       "list": "hook_points",
+       "string_x_B": -183.643,
+       "value": 30.725231857936837,
+       "xR_B": -180.843
+      },
+      "flank_status": "WARN"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 181.95151466270923,
+      "bend_at": {
+       "F_N": 501.57040982028997,
+       "draw_mm": 138.77852422195,
+       "list": "hook_points",
+       "string_x_B": -176.82580933646562,
+       "value": 181.95151466270923,
+       "xR_B": -174.0258093364656
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 31.35612347405527,
+      "flank_at": {
+       "F_N": 611.2678572395639,
+       "draw_mm": 148.2727148854844,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 31.35612347405527,
+       "xR_B": -183.52
+      },
+      "flank_status": "WARN"
+     },
+     "overtravel_points": {
+      "bend_MPa": 171.16302716073943,
+      "bend_at": {
+       "F_N": 578.8066845466759,
+       "draw_mm": 145.59571488548437,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 171.16302716073943,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 31.35612347405527,
+      "flank_at": {
+       "F_N": 611.2678572395639,
+       "draw_mm": 148.2727148854844,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 31.35612347405527,
+       "xR_B": -183.52
+      },
+      "flank_status": "WARN"
+     },
+     "points": {
+      "bend_MPa": 162.85032782116122,
+      "bend_at": {
+       "F_N": 448.9157774588662,
+       "draw_mm": 138.77852422195,
+       "list": "points",
+       "string_x_B": -176.82580933646562,
+       "value": 162.85032782116122,
+       "xR_B": -174.0258093364656
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 27.444946488669284,
+      "flank_at": {
+       "F_N": 517.012159846864,
+       "draw_mm": 145.59571488548437,
+       "list": "points",
+       "string_x_B": -183.643,
+       "value": 27.444946488669284,
+       "xR_B": -180.843
+      },
+      "flank_status": "PASS"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 152.9
+     },
+     "beam_flank_peak": {
+      "status": "PASS",
+      "value": 27.44
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": [
+     {
+      "path": "hook_points",
+      "path_max": 30.73,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 27.44
+     },
+     {
+      "path": "overtravel_points",
+      "path_max": 31.36,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 27.44
+     },
+     {
+      "path": "hooks_to_rear_stop",
+      "path_max": 31.36,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 27.44
+     }
+    ]
+   },
+   "E35.0|mu0.3": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 200.2593309200529,
+      "bend_at": {
+       "F_N": 512.0539635631058,
+       "draw_mm": 139.7524086024549,
+       "list": "hook_points",
+       "string_x_B": -177.79969371697052,
+       "value": 200.2593309200529,
+       "xR_B": -174.9996937169705
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 33.960255781745275,
+      "flank_at": {
+       "F_N": 471.11188573547946,
+       "draw_mm": 135.85687108043524,
+       "list": "hook_points",
+       "string_x_B": -173.90415619495087,
+       "value": 33.960255781745275,
+       "xR_B": -171.10415619495086
+      },
+      "flank_status": "WARN"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 200.2593309200529,
+      "bend_at": {
+       "F_N": 512.0539635631058,
+       "draw_mm": 139.7524086024549,
+       "list": "hook_points",
+       "string_x_B": -177.79969371697052,
+       "value": 200.2593309200529,
+       "xR_B": -174.9996937169705
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 33.960255781745275,
+      "flank_at": {
+       "F_N": 471.11188573547946,
+       "draw_mm": 135.85687108043524,
+       "list": "hook_points",
+       "string_x_B": -173.90415619495087,
+       "value": 33.960255781745275,
+       "xR_B": -171.10415619495086
+      },
+      "flank_status": "WARN"
+     },
+     "overtravel_points": {
+      "bend_MPa": 189.93687758370186,
+      "bend_at": {
+       "F_N": 578.8066845466759,
+       "draw_mm": 145.59571488548437,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 189.93687758370186,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 33.494657729641794,
+      "flank_at": {
+       "F_N": 611.2678572395639,
+       "draw_mm": 148.2727148854844,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 33.494657729641794,
+       "xR_B": -183.52
+      },
+      "flank_status": "WARN"
+     },
+     "points": {
+      "bend_MPa": 179.2109536882409,
+      "bend_at": {
+       "F_N": 453.5319184960299,
+       "draw_mm": 139.26546641220244,
+       "list": "points",
+       "string_x_B": -177.31275152671807,
+       "value": 179.2109536882409,
+       "xR_B": -174.51275152671806
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 30.416487475644427,
+      "flank_at": {
+       "F_N": 421.95114383688014,
+       "draw_mm": 135.85687108043524,
+       "list": "points",
+       "string_x_B": -173.90415619495087,
+       "value": 30.416487475644427,
+       "xR_B": -171.10415619495086
+      },
+      "flank_status": "WARN"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 169.7
+     },
+     "beam_flank_peak": {
+      "status": "PASS",
+      "value": 29.44
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": [
+     {
+      "path": "points",
+      "path_max": 30.42,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 29.44
+     },
+     {
+      "path": "hook_points",
+      "path_max": 33.96,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 29.44
+     },
+     {
+      "path": "overtravel_points",
+      "path_max": 33.49,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 29.44
+     },
+     {
+      "path": "hooks_to_rear_stop",
+      "path_max": 33.96,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 29.44
+     }
+    ]
+   },
+   "E40.0|mu0.1": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 188.05942442176064,
+      "bend_at": {
+       "F_N": 567.3052930915652,
+       "draw_mm": 138.29158203169754,
+       "list": "hook_points",
+       "string_x_B": -176.33886714621315,
+       "value": 188.05942442176064,
+       "xR_B": -173.53886714621314
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 32.755103980784604,
+      "flank_at": {
+       "F_N": 661.4933537676379,
+       "draw_mm": 145.5957148854844,
+       "list": "hook_points",
+       "string_x_B": -183.643,
+       "value": 32.755103980784604,
+       "xR_B": -180.843
+      },
+      "flank_status": "WARN"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 188.05942442176064,
+      "bend_at": {
+       "F_N": 567.3052930915652,
+       "draw_mm": 138.29158203169754,
+       "list": "hook_points",
+       "string_x_B": -176.33886714621315,
+       "value": 188.05942442176064,
+       "xR_B": -173.53886714621314
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 33.64081301067162,
+      "flank_at": {
+       "F_N": 698.5918368452205,
+       "draw_mm": 148.27271488548442,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 33.64081301067162,
+       "xR_B": -183.52
+      },
+      "flank_status": "WARN"
+     },
+     "overtravel_points": {
+      "bend_MPa": 175.41016934181434,
+      "bend_at": {
+       "F_N": 661.4933537676379,
+       "draw_mm": 145.5957148854844,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 175.41016934181434,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 33.64081301067162,
+      "flank_at": {
+       "F_N": 698.5918368452205,
+       "draw_mm": 148.27271488548442,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 33.64081301067162,
+       "xR_B": -183.52
+      },
+      "flank_status": "WARN"
+     },
+     "points": {
+      "bend_MPa": 168.33753959817514,
+      "bend_at": {
+       "F_N": 507.8117065054964,
+       "draw_mm": 138.29158203169754,
+       "list": "points",
+       "string_x_B": -176.33886714621315,
+       "value": 168.33753959817514,
+       "xR_B": -173.53886714621314
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 29.2581055251239,
+      "flank_at": {
+       "F_N": 590.8710398249838,
+       "draw_mm": 145.5957148854844,
+       "list": "points",
+       "string_x_B": -183.643,
+       "value": 29.2581055251239,
+       "xR_B": -180.843
+      },
+      "flank_status": "PASS"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 156.7
+     },
+     "beam_flank_peak": {
+      "status": "PASS",
+      "value": 29.26
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": [
+     {
+      "path": "hook_points",
+      "path_max": 32.76,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 29.26
+     },
+     {
+      "path": "overtravel_points",
+      "path_max": 33.64,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 29.26
+     },
+     {
+      "path": "hooks_to_rear_stop",
+      "path_max": 33.64,
+      "path_status": "WARN",
+      "row": "beam_flank_peak",
+      "row_status": "PASS",
+      "row_value": 29.26
+     }
+    ]
+   },
+   "E40.0|mu0.2": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 207.94458818594953,
+      "bend_at": {
+       "F_N": 573.2233255088918,
+       "draw_mm": 138.77852422195,
+       "list": "hook_points",
+       "string_x_B": -176.8258093364656,
+       "value": 207.94458818594953,
+       "xR_B": -174.02580933646558
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 35.114550694785414,
+      "flank_at": {
+       "F_N": 661.4933537676379,
+       "draw_mm": 145.5957148854844,
+       "list": "hook_points",
+       "string_x_B": -183.643,
+       "value": 35.114550694785414,
+       "xR_B": -180.843
+      },
+      "flank_status": "WARN"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 207.94458818594953,
+      "bend_at": {
+       "F_N": 573.2233255088918,
+       "draw_mm": 138.77852422195,
+       "list": "hook_points",
+       "string_x_B": -176.8258093364656,
+       "value": 207.94458818594953,
+       "xR_B": -174.02580933646558
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 35.835569684634834,
+      "flank_at": {
+       "F_N": 698.5918368452205,
+       "draw_mm": 148.27271488548442,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 35.835569684634834,
+       "xR_B": -183.52
+      },
+      "flank_status": "WARN"
+     },
+     "overtravel_points": {
+      "bend_MPa": 195.61488818370472,
+      "bend_at": {
+       "F_N": 661.4933537676379,
+       "draw_mm": 145.5957148854844,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 195.61488818370472,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 35.835569684634834,
+      "flank_at": {
+       "F_N": 698.5918368452205,
+       "draw_mm": 148.27271488548442,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 35.835569684634834,
+       "xR_B": -183.52
+      },
+      "flank_status": "WARN"
+     },
+     "points": {
+      "bend_MPa": 186.11466036703965,
+      "bend_at": {
+       "F_N": 513.0466028101275,
+       "draw_mm": 138.77852422195,
+       "list": "points",
+       "string_x_B": -176.8258093364656,
+       "value": 186.11466036703965,
+       "xR_B": -174.02580933646558
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 31.365653129907557,
+      "flank_at": {
+       "F_N": 590.8710398249838,
+       "draw_mm": 145.5957148854844,
+       "list": "points",
+       "string_x_B": -183.643,
+       "value": 31.365653129907557,
+       "xR_B": -180.843
+      },
+      "flank_status": "WARN"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 174.7
+     },
+     "beam_flank_peak": {
+      "status": "WARN",
+      "value": 31.37
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": []
+   },
+   "E40.0|mu0.3": {
+    "paths": {
+     "hook_points": {
+      "bend_MPa": 228.86780676577058,
+      "bend_at": {
+       "F_N": 585.2045297863958,
+       "draw_mm": 139.75240860245492,
+       "list": "hook_points",
+       "string_x_B": -177.79969371697052,
+       "value": 228.86780676577058,
+       "xR_B": -174.9996937169705
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 38.811720893422695,
+      "flank_at": {
+       "F_N": 538.4135836976842,
+       "draw_mm": 135.85687108043527,
+       "list": "hook_points",
+       "string_x_B": -173.90415619495087,
+       "value": 38.811720893422695,
+       "xR_B": -171.10415619495086
+      },
+      "flank_status": "WARN"
+     },
+     "hooks_to_rear_stop": {
+      "bend_MPa": 228.86780676577058,
+      "bend_at": {
+       "F_N": 585.2045297863958,
+       "draw_mm": 139.75240860245492,
+       "list": "hook_points",
+       "string_x_B": -177.79969371697052,
+       "value": 228.86780676577058,
+       "xR_B": -174.9996937169705
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 38.811720893422695,
+      "flank_at": {
+       "F_N": 538.4135836976842,
+       "draw_mm": 135.85687108043527,
+       "list": "hook_points",
+       "string_x_B": -173.90415619495087,
+       "value": 38.811720893422695,
+       "xR_B": -171.10415619495086
+      },
+      "flank_status": "WARN"
+     },
+     "overtravel_points": {
+      "bend_MPa": 217.07071723851914,
+      "bend_at": {
+       "F_N": 661.4933537676379,
+       "draw_mm": 145.5957148854844,
+       "list": "overtravel_points",
+       "string_x_B": -183.643,
+       "value": 217.07071723851914,
+       "xR_B": -180.843
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 38.279608833876594,
+      "flank_at": {
+       "F_N": 698.5918368452205,
+       "draw_mm": 148.27271488548442,
+       "list": "overtravel_points",
+       "string_x_B": -186.32000000000002,
+       "value": 38.279608833876594,
+       "xR_B": -183.52
+      },
+      "flank_status": "WARN"
+     },
+     "points": {
+      "bend_MPa": 204.81251850084467,
+      "bend_at": {
+       "F_N": 518.322192566886,
+       "draw_mm": 139.26546641220247,
+       "list": "points",
+       "string_x_B": -177.31275152671807,
+       "value": 204.81251850084467,
+       "xR_B": -174.51275152671806
+      },
+      "bend_status": "PASS",
+      "flank_MPa": 34.76169997216476,
+      "flank_at": {
+       "F_N": 482.2298786707161,
+       "draw_mm": 135.85687108043527,
+       "list": "points",
+       "string_x_B": -173.90415619495087,
+       "value": 34.76169997216476,
+       "xR_B": -171.10415619495086
+      },
+      "flank_status": "WARN"
+     }
+    },
+    "rows": {
+     "beam_dowel_bending": {
+      "status": "PASS",
+      "value": 193.9
+     },
+     "beam_flank_peak": {
+      "status": "WARN",
+      "value": 33.64
+     },
+     "beam_midarm_clash": {
+      "status": "PASS",
+      "value": 0.0
+     }
+    },
+    "status_changes": []
+   }
+  }
+ },
+ "grid": {
+  "asbuilt_2026_12_01": {
+   "E30.0|mu0.1": {
+    "F_full_draw_points_N": 443.15327986873984,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 496.12,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 523.94,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 191.11484654894116,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 947.928247850412,
+       "full_draw_at_517N_MPa": 1105.8902786047806,
+       "full_draw_at_600N_MPa": 1283.4316579552578,
+       "max_MPa": 1006.5977016347027,
+       "max_at_517N_MPa": 1174.3363648335962,
+       "max_at_600N_MPa": 1362.8661874277716,
+       "rear_stop_MPa": 1006.5977016347027,
+       "x_plane_at_max_MPa": 991.2103445294343,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 851.821479459612,
+       "full_draw_at_517N_MPa": 993.7683525913687,
+       "full_draw_at_600N_MPa": 1153.3095001060374,
+       "max_MPa": 904.6323881471684,
+       "max_at_517N_MPa": 1055.3796302954484,
+       "max_at_600N_MPa": 1224.811950052745,
+       "rear_stop_MPa": 904.6323881471684,
+       "x_plane_at_max_MPa": 887.4777412472971,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 756.2237171255172,
+       "full_draw_at_517N_MPa": 882.2402530106408,
+       "full_draw_at_600N_MPa": 1023.8765025268559,
+       "max_MPa": 803.0872746922494,
+       "max_at_517N_MPa": 936.913117598661,
+       "max_at_600N_MPa": 1087.3266355110184,
+       "rear_stop_MPa": 803.0872746922494,
+       "x_plane_at_max_MPa": 783.7031766696185,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 451.62582219795684,
+       "full_draw_at_517N_MPa": 526.884400236195,
+       "full_draw_at_600N_MPa": 611.4712575274991,
+       "max_MPa": 479.23353256217825,
+       "max_at_517N_MPa": 559.0926381229374,
+       "max_at_600N_MPa": 648.8502570092116,
+       "rear_stop_MPa": 479.23353256217825,
+       "x_plane_at_max_MPa": 466.22653861533786,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 443.15,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 170.98685422134264,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 846.7255888463689,
+       "full_draw_at_517N_MPa": 987.8232867039471,
+       "full_draw_at_600N_MPa": 1146.4100039117375,
+       "max_MPa": 846.7255888463689,
+       "max_at_517N_MPa": 987.8232867039471,
+       "max_at_600N_MPa": 1146.4100039117375,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 830.4357613692312,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 760.8793655247666,
+       "full_draw_at_517N_MPa": 887.6717150617056,
+       "full_draw_at_600N_MPa": 1030.1799401102967,
+       "max_MPa": 760.8793655247666,
+       "max_at_517N_MPa": 887.6717150617056,
+       "max_at_600N_MPa": 1030.1799401102967,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 742.7060745830456,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 675.4878057856321,
+       "full_draw_at_517N_MPa": 788.0505717899943,
+       "full_draw_at_600N_MPa": 914.5654604912892,
+       "max_MPa": 675.4878057856321,
+       "max_at_517N_MPa": 788.0505717899943,
+       "max_at_600N_MPa": 914.5654604912892,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 654.9405395242808,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 403.40937313130445,
+       "full_draw_at_517N_MPa": 470.6331993540921,
+       "full_draw_at_600N_MPa": 546.1893996372442,
+       "max_MPa": 403.40937313130445,
+       "max_at_517N_MPa": 470.6331993540921,
+       "max_at_600N_MPa": 546.1893996372442,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 391.22614514470655,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E30.0|mu0.2": {
+    "F_full_draw_points_N": 443.15327986873984,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 496.12,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 523.94,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 211.19396134053034,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1065.395668411665,
+       "full_draw_at_517N_MPa": 1242.93237936088,
+       "full_draw_at_600N_MPa": 1442.4747149255859,
+       "max_MPa": 1139.9491280017348,
+       "max_at_517N_MPa": 1329.909369849324,
+       "max_at_600N_MPa": 1543.4151294189446,
+       "rear_stop_MPa": 1139.9491280017348,
+       "x_plane_at_max_MPa": 1122.9844428434758,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 959.3716889440507,
+       "full_draw_at_517N_MPa": 1119.2406458798769,
+       "full_draw_at_600N_MPa": 1298.9253143673618,
+       "max_MPa": 1027.4304052820942,
+       "max_at_517N_MPa": 1198.6406141192872,
+       "max_at_600N_MPa": 1391.0722794421129,
+       "rear_stop_MPa": 1027.4304052820942,
+       "x_plane_at_max_MPa": 1008.5714160652531,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 853.8803418576942,
+       "full_draw_at_517N_MPa": 996.1703022285774,
+       "full_draw_at_600N_MPa": 1156.097062547672,
+       "max_MPa": 915.3424866489905,
+       "max_at_517N_MPa": 1067.8744513358843,
+       "max_at_600N_MPa": 1239.3127094807166,
+       "rear_stop_MPa": 915.3424866489905,
+       "x_plane_at_max_MPa": 894.113921379687,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 505.4009051949278,
+       "full_draw_at_517N_MPa": 589.6205215115892,
+       "full_draw_at_600N_MPa": 684.2791352165448,
+       "max_MPa": 539.7757998344587,
+       "max_at_517N_MPa": 629.723622032252,
+       "max_at_600N_MPa": 730.8204511012596,
+       "rear_stop_MPa": 539.7757998344587,
+       "x_plane_at_max_MPa": 526.2924087839282,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 443.15,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 188.91836938867073,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 951.6519596666707,
+       "full_draw_at_517N_MPa": 1110.2345068807756,
+       "full_draw_at_600N_MPa": 1288.4733155289466,
+       "max_MPa": 951.6519596666707,
+       "max_at_517N_MPa": 1110.2345068807756,
+       "max_at_600N_MPa": 1288.4733155289466,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 933.7126474926957,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 856.947305965162,
+       "full_draw_at_517N_MPa": 999.7483428650598,
+       "full_draw_at_600N_MPa": 1160.2495275029707,
+       "max_MPa": 856.947305965162,
+       "max_at_517N_MPa": 999.7483428650598,
+       "max_at_600N_MPa": 1160.2495275029707,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 836.9759005375088,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 762.7184197784227,
+       "full_draw_at_517N_MPa": 889.8172278951473,
+       "full_draw_at_600N_MPa": 1032.6698969769602,
+       "max_MPa": 762.7184197784227,
+       "max_at_517N_MPa": 889.8172278951473,
+       "max_at_600N_MPa": 1032.6698969769602,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 740.2007777329447,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 451.4433239278187,
+       "full_draw_at_517N_MPa": 526.6714905953381,
+       "full_draw_at_600N_MPa": 611.2241670352088,
+       "max_MPa": 451.4433239278187,
+       "max_at_517N_MPa": 526.6714905953381,
+       "max_at_600N_MPa": 611.2241670352088,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 438.7573963176862,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E30.0|mu0.3": {
+    "F_full_draw_points_N": 443.15327986873984,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 496.12,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 523.94,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 232.2700086655583,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1187.8335875090645,
+       "full_draw_at_517N_MPa": 1385.773258688468,
+       "full_draw_at_600N_MPa": 1608.2474955765588,
+       "max_MPa": 1279.1622871111567,
+       "max_at_517N_MPa": 1492.3209022222522,
+       "max_at_600N_MPa": 1731.9004667956506,
+       "rear_stop_MPa": 1279.1622871111567,
+       "x_plane_at_max_MPa": 1260.4958855881696,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1070.8351716312206,
+       "full_draw_at_517N_MPa": 1249.2783171938195,
+       "full_draw_at_600N_MPa": 1449.8394396833496,
+       "max_MPa": 1154.9409436927779,
+       "max_at_517N_MPa": 1347.3994101228948,
+       "max_at_600N_MPa": 1563.713048498524,
+       "rear_stop_MPa": 1154.9409436927779,
+       "x_plane_at_max_MPa": 1134.226535497958,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 954.4046178844371,
+       "full_draw_at_517N_MPa": 1113.4458659369623,
+       "full_draw_at_600N_MPa": 1292.2002312614648,
+       "max_MPa": 1031.17195466773,
+       "max_at_517N_MPa": 1203.0056524034374,
+       "max_at_600N_MPa": 1396.138087895672,
+       "rear_stop_MPa": 1031.17195466773,
+       "x_plane_at_max_MPa": 1007.9094984683609,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 561.9511985353697,
+       "full_draw_at_517N_MPa": 655.5943120376759,
+       "full_draw_at_600N_MPa": 760.84446271297,
+       "max_MPa": 603.5698888467613,
+       "max_at_517N_MPa": 704.1483087436524,
+       "max_at_600N_MPa": 817.1933950603316,
+       "rear_stop_MPa": 603.5698888467613,
+       "x_plane_at_max_MPa": 589.5066769996166,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 443.15,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 207.72405179185148,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1061.0181689551496,
+       "full_draw_at_517N_MPa": 1237.8254167774398,
+       "full_draw_at_600N_MPa": 1436.5478724689824,
+       "max_MPa": 1061.0181689551496,
+       "max_at_517N_MPa": 1237.8254167774398,
+       "max_at_600N_MPa": 1436.5478724689824,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1041.329007588097,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 956.5107309682473,
+       "full_draw_at_517N_MPa": 1115.9029400776578,
+       "full_draw_at_600N_MPa": 1295.0517679818079,
+       "max_MPa": 956.5107309682473,
+       "max_at_517N_MPa": 1115.9029400776578,
+       "max_at_600N_MPa": 1295.0517679818079,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 934.6164212167222,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 852.5105290494721,
+       "full_draw_at_517N_MPa": 994.5722248724522,
+       "full_draw_at_600N_MPa": 1154.2424273181264,
+       "max_MPa": 852.5105290494721,
+       "max_at_517N_MPa": 994.5722248724522,
+       "max_at_600N_MPa": 1154.2424273181264,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 827.8622818880589,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 501.9561982267989,
+       "full_draw_at_517N_MPa": 585.6017912360284,
+       "full_draw_at_600N_MPa": 679.6152316085436,
+       "max_MPa": 501.9561982267989,
+       "max_at_517N_MPa": 585.6017912360284,
+       "max_at_600N_MPa": 679.6152316085436,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 488.6877146640702,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E35.0|mu0.1": {
+    "F_full_draw_points_N": 517.012159846864,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 578.81,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 611.27,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 222.96732097375795,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1105.9162891588237,
+       "full_draw_at_517N_MPa": 1105.8902786047884,
+       "full_draw_at_600N_MPa": 1283.431657955267,
+       "max_MPa": 1174.3639852404779,
+       "max_at_517N_MPa": 1174.3363648335858,
+       "max_at_600N_MPa": 1362.866187427759,
+       "rear_stop_MPa": 1174.3639852404779,
+       "x_plane_at_max_MPa": 1156.4120686176645,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 993.791726036223,
+       "full_draw_at_517N_MPa": 993.7683525913761,
+       "full_draw_at_600N_MPa": 1153.3095001060458,
+       "max_MPa": 1055.404452838355,
+       "max_at_517N_MPa": 1055.3796302954383,
+       "max_at_600N_MPa": 1224.8119500527332,
+       "rear_stop_MPa": 1055.404452838355,
+       "x_plane_at_max_MPa": 1035.390698121839,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 882.2610033131112,
+       "full_draw_at_517N_MPa": 882.2402530106472,
+       "full_draw_at_600N_MPa": 1023.8765025268634,
+       "max_MPa": 936.9351538076174,
+       "max_at_517N_MPa": 936.9131175986524,
+       "max_at_600N_MPa": 1087.3266355110086,
+       "rear_stop_MPa": 936.9351538076174,
+       "x_plane_at_max_MPa": 914.3203727812148,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 526.8967925642878,
+       "full_draw_at_517N_MPa": 526.884400236199,
+       "full_draw_at_600N_MPa": 611.4712575275037,
+       "max_MPa": 559.1057879892038,
+       "max_at_517N_MPa": 559.0926381229323,
+       "max_at_600N_MPa": 648.8502570092057,
+       "rear_stop_MPa": 559.1057879892038,
+       "x_plane_at_max_MPa": 543.9309617178901,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 517.01,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 199.48466325822943,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 987.8465203207654,
+       "full_draw_at_517N_MPa": 987.8232867039471,
+       "full_draw_at_600N_MPa": 1146.4100039117375,
+       "max_MPa": 987.8465203207654,
+       "max_at_517N_MPa": 987.8232867039471,
+       "max_at_600N_MPa": 1146.4100039117375,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 968.841721597438,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 887.6925931122292,
+       "full_draw_at_517N_MPa": 887.6717150617056,
+       "full_draw_at_600N_MPa": 1030.1799401102967,
+       "max_MPa": 887.6925931122292,
+       "max_at_517N_MPa": 887.6717150617056,
+       "max_at_600N_MPa": 1030.1799401102967,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 866.4904203468878,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 788.0691067499055,
+       "full_draw_at_517N_MPa": 788.0505717899944,
+       "full_draw_at_600N_MPa": 914.5654604912893,
+       "max_MPa": 788.0691067499055,
+       "max_at_517N_MPa": 788.0505717899944,
+       "max_at_600N_MPa": 914.5654604912893,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 764.0972961116621,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 470.64426865318933,
+       "full_draw_at_517N_MPa": 470.633199354092,
+       "full_draw_at_600N_MPa": 546.1893996372443,
+       "max_MPa": 470.64426865318933,
+       "max_at_517N_MPa": 470.633199354092,
+       "max_at_600N_MPa": 546.1893996372443,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 456.43050266882506,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E35.0|mu0.2": {
+    "F_full_draw_points_N": 517.012159846864,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 578.81,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 611.27,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 246.39295489727715,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1242.961613146954,
+       "full_draw_at_517N_MPa": 1242.9323793608894,
+       "full_draw_at_600N_MPa": 1442.474714925597,
+       "max_MPa": 1329.9406493353474,
+       "max_at_517N_MPa": 1329.9093698493118,
+       "max_at_600N_MPa": 1543.4151294189305,
+       "rear_stop_MPa": 1329.9406493353474,
+       "x_plane_at_max_MPa": 1310.148516650712,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1119.266970434736,
+       "full_draw_at_517N_MPa": 1119.2406458798853,
+       "full_draw_at_600N_MPa": 1298.9253143673716,
+       "max_MPa": 1198.6688061624343,
+       "max_at_517N_MPa": 1198.6406141192763,
+       "max_at_600N_MPa": 1391.0722794421,
+       "rear_stop_MPa": 1198.6688061624343,
+       "x_plane_at_max_MPa": 1176.6666520761198,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 996.1937321673196,
+       "full_draw_at_517N_MPa": 996.1703022285852,
+       "full_draw_at_600N_MPa": 1156.0970625476812,
+       "max_MPa": 1067.8995677571477,
+       "max_at_517N_MPa": 1067.8744513358745,
+       "max_at_600N_MPa": 1239.3127094807053,
+       "rear_stop_MPa": 1067.8995677571477,
+       "x_plane_at_max_MPa": 1043.1329082762938,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 589.634389394088,
+       "full_draw_at_517N_MPa": 589.6205215115939,
+       "full_draw_at_600N_MPa": 684.2791352165499,
+       "max_MPa": 629.7384331401971,
+       "max_at_517N_MPa": 629.7236220322463,
+       "max_at_600N_MPa": 730.820451101253,
+       "rear_stop_MPa": 629.7384331401971,
+       "x_plane_at_max_MPa": 614.0078102479117,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 517.01,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 220.4047642867782,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1110.2606196111174,
+       "full_draw_at_517N_MPa": 1110.2345068807751,
+       "full_draw_at_600N_MPa": 1288.4733155289462,
+       "max_MPa": 1110.2606196111174,
+       "max_at_517N_MPa": 1110.2345068807751,
+       "max_at_600N_MPa": 1288.4733155289462,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1089.3314220748134,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 999.771856959357,
+       "full_draw_at_517N_MPa": 999.7483428650595,
+       "full_draw_at_600N_MPa": 1160.2495275029703,
+       "max_MPa": 999.771856959357,
+       "max_at_517N_MPa": 999.7483428650595,
+       "max_at_600N_MPa": 1160.2495275029703,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 976.4718839604283,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 889.8381564081611,
+       "full_draw_at_517N_MPa": 889.8172278951472,
+       "full_draw_at_600N_MPa": 1032.66989697696,
+       "max_MPa": 889.8381564081611,
+       "max_at_517N_MPa": 889.8172278951472,
+       "max_at_600N_MPa": 1032.66989697696,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 863.5675740217703,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 526.6838779157894,
+       "full_draw_at_517N_MPa": 526.671490595338,
+       "full_draw_at_600N_MPa": 611.2241670352087,
+       "max_MPa": 526.6838779157894,
+       "max_at_517N_MPa": 526.671490595338,
+       "max_at_600N_MPa": 611.2241670352087,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 511.88362903730143,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E35.0|mu0.3": {
+    "F_full_draw_points_N": 517.012159846864,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 578.81,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 611.27,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 270.9816767764762,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1385.8058520939212,
+       "full_draw_at_517N_MPa": 1385.7732586884783,
+       "full_draw_at_600N_MPa": 1608.2474955765708,
+       "max_MPa": 1492.356001629672,
+       "max_at_517N_MPa": 1492.3209022222386,
+       "max_at_600N_MPa": 1731.9004667956347,
+       "rear_stop_MPa": 1492.356001629672,
+       "x_plane_at_max_MPa": 1470.5785331861869,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1249.307700236435,
+       "full_draw_at_517N_MPa": 1249.2783171938283,
+       "full_draw_at_600N_MPa": 1449.8394396833598,
+       "max_MPa": 1347.4311009748976,
+       "max_at_517N_MPa": 1347.3994101228825,
+       "max_at_600N_MPa": 1563.7130484985098,
+       "rear_stop_MPa": 1347.4311009748976,
+       "x_plane_at_max_MPa": 1323.2642914142743,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1113.4720541985203,
+       "full_draw_at_517N_MPa": 1113.4458659369707,
+       "full_draw_at_600N_MPa": 1292.2002312614745,
+       "max_MPa": 1203.0339471123427,
+       "max_at_517N_MPa": 1203.0056524034262,
+       "max_at_600N_MPa": 1396.138087895659,
+       "rear_stop_MPa": 1203.0339471123427,
+       "x_plane_at_max_MPa": 1175.894414879746,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 655.6097316246039,
+       "full_draw_at_517N_MPa": 655.5943120376807,
+       "full_draw_at_600N_MPa": 760.8444627129757,
+       "max_MPa": 704.1648703212163,
+       "max_at_517N_MPa": 704.1483087436459,
+       "max_at_600N_MPa": 817.1933950603241,
+       "rear_stop_MPa": 704.1648703212163,
+       "x_plane_at_max_MPa": 687.7577898328809,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 517.01,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 242.34472709048808,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1237.8545304476766,
+       "full_draw_at_517N_MPa": 1237.8254167774396,
+       "full_draw_at_600N_MPa": 1436.5478724689822,
+       "max_MPa": 1237.8545304476766,
+       "max_at_517N_MPa": 1237.8254167774396,
+       "max_at_600N_MPa": 1436.5478724689822,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1214.8838421861153,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1115.929186129624,
+       "full_draw_at_517N_MPa": 1115.9029400776578,
+       "full_draw_at_600N_MPa": 1295.0517679818079,
+       "max_MPa": 1115.929186129624,
+       "max_at_517N_MPa": 1115.9029400776578,
+       "max_at_600N_MPa": 1295.0517679818079,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1090.3858247528447,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 994.5956172243858,
+       "full_draw_at_517N_MPa": 994.5722248724521,
+       "full_draw_at_600N_MPa": 1154.2424273181264,
+       "max_MPa": 994.5956172243858,
+       "max_at_517N_MPa": 994.5722248724521,
+       "max_at_600N_MPa": 1154.2424273181264,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 965.8393288694036,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 585.6155645979331,
+       "full_draw_at_517N_MPa": 585.6017912360285,
+       "full_draw_at_600N_MPa": 679.6152316085437,
+       "max_MPa": 585.6155645979331,
+       "max_at_517N_MPa": 585.6017912360285,
+       "max_at_600N_MPa": 679.6152316085437,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 570.135667108083,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E40.0|mu0.1": {
+    "F_full_draw_points_N": 590.8710398249838,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 661.49,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 698.59,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 254.81979539857625,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1263.9043304672434,
+       "full_draw_at_517N_MPa": 1105.8902786048097,
+       "full_draw_at_600N_MPa": 1283.4316579552915,
+       "max_MPa": 1342.1302688462692,
+       "max_at_517N_MPa": 1174.3363648336008,
+       "max_at_600N_MPa": 1362.8661874277766,
+       "rear_stop_MPa": 1342.1302688462692,
+       "x_plane_at_max_MPa": 1321.6137927059112,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1135.7619726128405,
+       "full_draw_at_517N_MPa": 993.7683525913948,
+       "full_draw_at_600N_MPa": 1153.3095001060674,
+       "max_MPa": 1206.1765175295568,
+       "max_at_517N_MPa": 1055.3796302954522,
+       "max_at_600N_MPa": 1224.8119500527494,
+       "rear_stop_MPa": 1206.1765175295568,
+       "x_plane_at_max_MPa": 1183.3036549963952,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1008.2982895007116,
+       "full_draw_at_517N_MPa": 882.2402530106641,
+       "full_draw_at_600N_MPa": 1023.876502526883,
+       "max_MPa": 1070.7830329229985,
+       "max_at_517N_MPa": 936.9131175986646,
+       "max_at_600N_MPa": 1087.3266355110227,
+       "rear_stop_MPa": 1070.7830329229985,
+       "x_plane_at_max_MPa": 1044.937568892824,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 602.1677629306222,
+       "full_draw_at_517N_MPa": 526.8844002362089,
+       "full_draw_at_600N_MPa": 611.4712575275151,
+       "max_MPa": 638.9780434162373,
+       "max_at_517N_MPa": 559.0926381229395,
+       "max_at_600N_MPa": 648.8502570092141,
+       "rear_stop_MPa": 638.9780434162373,
+       "x_plane_at_max_MPa": 621.6353848204501,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 590.87,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 227.98247229511682,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1128.9674517951532,
+       "full_draw_at_517N_MPa": 987.8232867039469,
+       "full_draw_at_600N_MPa": 1146.4100039117375,
+       "max_MPa": 1128.9674517951532,
+       "max_at_517N_MPa": 987.8232867039469,
+       "max_at_600N_MPa": 1146.4100039117375,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1107.2476818256364,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1014.5058206996843,
+       "full_draw_at_517N_MPa": 887.6717150617056,
+       "full_draw_at_600N_MPa": 1030.1799401102967,
+       "max_MPa": 1014.5058206996843,
+       "max_at_517N_MPa": 887.6717150617056,
+       "max_at_600N_MPa": 1030.1799401102967,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 990.2747661107229,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 900.6504077141719,
+       "full_draw_at_517N_MPa": 788.0505717899943,
+       "full_draw_at_600N_MPa": 914.5654604912891,
+       "max_MPa": 900.6504077141719,
+       "max_at_517N_MPa": 788.0505717899943,
+       "max_at_600N_MPa": 914.5654604912891,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 873.254052699037,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 537.8791641750703,
+       "full_draw_at_517N_MPa": 470.6331993540922,
+       "full_draw_at_600N_MPa": 546.1893996372444,
+       "max_MPa": 537.8791641750703,
+       "max_at_517N_MPa": 470.6331993540922,
+       "max_at_600N_MPa": 546.1893996372444,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 521.6348601929398,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E40.0|mu0.2": {
+    "F_full_draw_points_N": 590.8710398249838,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 661.49,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 698.59,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 281.59194845402686,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1420.527557882251,
+       "full_draw_at_517N_MPa": 1242.9323793609128,
+       "full_draw_at_600N_MPa": 1442.474714925624,
+       "max_MPa": 1519.9321706689784,
+       "max_at_517N_MPa": 1329.9093698493289,
+       "max_at_600N_MPa": 1543.4151294189503,
+       "rear_stop_MPa": 1519.9321706689784,
+       "x_plane_at_max_MPa": 1497.3125904579667,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1279.1622519254288,
+       "full_draw_at_517N_MPa": 1119.2406458799062,
+       "full_draw_at_600N_MPa": 1298.9253143673961,
+       "max_MPa": 1369.907207042791,
+       "max_at_517N_MPa": 1198.6406141192917,
+       "max_at_600N_MPa": 1391.0722794421179,
+       "rear_stop_MPa": 1369.907207042791,
+       "x_plane_at_max_MPa": 1344.7618880870032,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1138.5071224769508,
+       "full_draw_at_517N_MPa": 996.170302228604,
+       "full_draw_at_600N_MPa": 1156.0970625477028,
+       "max_MPa": 1220.45664886532,
+       "max_at_517N_MPa": 1067.8744513358884,
+       "max_at_600N_MPa": 1239.3127094807217,
+       "rear_stop_MPa": 1220.45664886532,
+       "x_plane_at_max_MPa": 1192.1518951729154,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 673.8678735932519,
+       "full_draw_at_517N_MPa": 589.620521511605,
+       "full_draw_at_600N_MPa": 684.2791352165628,
+       "max_MPa": 719.7010664459442,
+       "max_at_517N_MPa": 629.7236220322543,
+       "max_at_600N_MPa": 730.8204511012623,
+       "rear_stop_MPa": 719.7010664459442,
+       "x_plane_at_max_MPa": 701.7232117119037,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 590.87,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 251.89115918488667,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1268.8692795555546,
+       "full_draw_at_517N_MPa": 1110.2345068807751,
+       "full_draw_at_600N_MPa": 1288.473315528946,
+       "max_MPa": 1268.8692795555546,
+       "max_at_517N_MPa": 1110.2345068807751,
+       "max_at_600N_MPa": 1288.473315528946,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1244.9501966569217,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1142.5964079535438,
+       "full_draw_at_517N_MPa": 999.7483428650595,
+       "full_draw_at_600N_MPa": 1160.2495275029705,
+       "max_MPa": 1142.5964079535438,
+       "max_at_517N_MPa": 999.7483428650595,
+       "max_at_600N_MPa": 1160.2495275029705,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1115.9678673833396,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1016.9578930378923,
+       "full_draw_at_517N_MPa": 889.8172278951474,
+       "full_draw_at_600N_MPa": 1032.6698969769602,
+       "max_MPa": 1016.9578930378923,
+       "max_at_517N_MPa": 889.8172278951474,
+       "max_at_600N_MPa": 1032.6698969769602,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 986.9343703105885,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 601.9244319037556,
+       "full_draw_at_517N_MPa": 526.6714905953381,
+       "full_draw_at_600N_MPa": 611.2241670352087,
+       "max_MPa": 601.9244319037556,
+       "max_at_517N_MPa": 526.6714905953381,
+       "max_at_600N_MPa": 611.2241670352087,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 585.0098617569123,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E40.0|mu0.3": {
+    "F_full_draw_points_N": 590.8710398249838,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 661.49,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 698.59,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 309.6933448873957,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1583.7781166787875,
+       "full_draw_at_517N_MPa": 1385.773258688505,
+       "full_draw_at_600N_MPa": 1608.2474955766015,
+       "max_MPa": 1705.5497161482076,
+       "max_at_517N_MPa": 1492.3209022222577,
+       "max_at_600N_MPa": 1731.900466795657,
+       "rear_stop_MPa": 1705.5497161482076,
+       "x_plane_at_max_MPa": 1680.6611807842244,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1427.7802288416583,
+       "full_draw_at_517N_MPa": 1249.2783171938522,
+       "full_draw_at_600N_MPa": 1449.8394396833874,
+       "max_MPa": 1539.9212582570362,
+       "max_at_517N_MPa": 1347.3994101229,
+       "max_at_600N_MPa": 1563.71304849853,
+       "rear_stop_MPa": 1539.9212582570362,
+       "x_plane_at_max_MPa": 1512.3020473306096,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1272.5394905126107,
+       "full_draw_at_517N_MPa": 1113.4458659369916,
+       "full_draw_at_600N_MPa": 1292.2002312614989,
+       "max_MPa": 1374.8959395569725,
+       "max_at_517N_MPa": 1203.0056524034421,
+       "max_at_600N_MPa": 1396.1380878956775,
+       "rear_stop_MPa": 1374.8959395569725,
+       "x_plane_at_max_MPa": 1343.8793312911473,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 749.2682647138427,
+       "full_draw_at_517N_MPa": 655.5943120376932,
+       "full_draw_at_600N_MPa": 760.8444627129902,
+       "max_MPa": 804.7598517956811,
+       "max_at_517N_MPa": 704.148308743655,
+       "max_at_600N_MPa": 817.1933950603346,
+       "rear_stop_MPa": 804.7598517956811,
+       "x_plane_at_max_MPa": 786.0089026661548,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 590.87,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 276.9654023891265,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1414.690891940193,
+       "full_draw_at_517N_MPa": 1237.8254167774398,
+       "full_draw_at_600N_MPa": 1436.5478724689824,
+       "max_MPa": 1414.690891940193,
+       "max_at_517N_MPa": 1237.8254167774398,
+       "max_at_600N_MPa": 1436.5478724689824,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1388.4386767841233,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1275.3476412909909,
+       "full_draw_at_517N_MPa": 1115.9029400776578,
+       "full_draw_at_600N_MPa": 1295.051767981808,
+       "max_MPa": 1275.3476412909909,
+       "max_at_517N_MPa": 1115.9029400776578,
+       "max_at_600N_MPa": 1295.051767981808,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1246.1552282889575,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1136.6807053992911,
+       "full_draw_at_517N_MPa": 994.5722248724525,
+       "full_draw_at_600N_MPa": 1154.2424273181266,
+       "max_MPa": 1136.6807053992911,
+       "max_at_517N_MPa": 994.5722248724525,
+       "max_at_600N_MPa": 1154.2424273181266,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1103.81637585074,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 669.2749309690622,
+       "full_draw_at_517N_MPa": 585.6017912360285,
+       "full_draw_at_600N_MPa": 679.6152316085436,
+       "max_MPa": 669.2749309690622,
+       "max_at_517N_MPa": 585.6017912360285,
+       "max_at_600N_MPa": 679.6152316085436,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 651.5836195520907,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   }
+  },
+  "frozen_2026_11_29": {
+   "E30.0|mu0.1": {
+    "F_full_draw_points_N": 443.15327986873984,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 496.12,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 523.94,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 173.1973657687554,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 955.415141654663,
+       "full_draw_at_517N_MPa": 1114.6247826074234,
+       "full_draw_at_600N_MPa": 1293.5684130840502,
+       "max_MPa": 1018.264400716809,
+       "max_at_517N_MPa": 1187.9471936358461,
+       "max_at_600N_MPa": 1378.6621202737092,
+       "rear_stop_MPa": 1018.264400716809,
+       "x_plane_at_max_MPa": 1008.0848870145337,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 858.7213404687061,
+       "full_draw_at_517N_MPa": 1001.8180011074719,
+       "full_draw_at_600N_MPa": 1162.65145196225,
+       "max_MPa": 915.6639237620711,
+       "max_at_517N_MPa": 1068.249452481113,
+       "max_at_600N_MPa": 1239.7479139045797,
+       "rear_stop_MPa": 915.6639237620711,
+       "x_plane_at_max_MPa": 904.3302333431371,
+       "y_mm": 0.375
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 762.3894211883827,
+       "full_draw_at_517N_MPa": 889.4334052342815,
+       "full_draw_at_600N_MPa": 1032.224454817348,
+       "max_MPa": 813.3178481510171,
+       "max_at_517N_MPa": 948.8485059133982,
+       "max_at_600N_MPa": 1101.178149996207,
+       "rear_stop_MPa": 813.3178481510171,
+       "x_plane_at_max_MPa": 800.5295840150598,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 454.67588502339856,
+       "full_draw_at_517N_MPa": 530.4427231740743,
+       "full_draw_at_600N_MPa": 615.6008392735872,
+       "max_MPa": 484.1382755469777,
+       "max_at_517N_MPa": 564.814703688812,
+       "max_at_600N_MPa": 655.4909520566484,
+       "rear_stop_MPa": 484.1382755469777,
+       "x_plane_at_max_MPa": 473.20355040226553,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 443.15,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 155.05263834150176,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 853.4131673412709,
+       "full_draw_at_517N_MPa": 995.6252781117247,
+       "full_draw_at_600N_MPa": 1155.4645393946514,
+       "max_MPa": 853.4131673412709,
+       "max_at_517N_MPa": 995.6252781117247,
+       "max_at_600N_MPa": 1155.4645393946514,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 841.4549232535169,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 767.0425839847412,
+       "full_draw_at_517N_MPa": 894.8619674835103,
+       "full_draw_at_600N_MPa": 1038.5245270601665,
+       "max_MPa": 767.0425839847412,
+       "max_at_517N_MPa": 894.8619674835103,
+       "max_at_600N_MPa": 1038.5245270601665,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 753.7149107696164,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 680.995247319441,
+       "full_draw_at_517N_MPa": 794.4757691253781,
+       "full_draw_at_600N_MPa": 922.0221691977308,
+       "max_MPa": 680.995247319441,
+       "max_at_517N_MPa": 794.4757691253781,
+       "max_at_600N_MPa": 922.0221691977308,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 665.93953283662,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 406.13380533147034,
+       "full_draw_at_517N_MPa": 473.8116288309155,
+       "full_draw_at_600N_MPa": 549.8780992234996,
+       "max_MPa": 406.13380533147034,
+       "max_at_517N_MPa": 473.8116288309155,
+       "max_at_600N_MPa": 549.8780992234996,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 395.53212175644063,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E30.0|mu0.2": {
+    "F_full_draw_points_N": 443.15327986873984,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 496.12,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 523.94,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 191.86356500265506,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1085.1015076159517,
+       "full_draw_at_517N_MPa": 1265.9219843833991,
+       "full_draw_at_600N_MPa": 1469.155107601624,
+       "max_MPa": 1172.0376907036616,
+       "max_at_517N_MPa": 1367.345145844957,
+       "max_at_600N_MPa": 1586.8609042688088,
+       "rear_stop_MPa": 1172.0376907036616,
+       "x_plane_at_max_MPa": 1160.8745479825247,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 978.3892678578563,
+       "full_draw_at_517N_MPa": 1141.4272994489304,
+       "full_draw_at_600N_MPa": 1324.6738484900543,
+       "max_MPa": 1058.7684938574023,
+       "max_at_517N_MPa": 1235.2008575597356,
+       "max_at_600N_MPa": 1433.5019623517242,
+       "rear_stop_MPa": 1058.7684938574023,
+       "x_plane_at_max_MPa": 1046.3967130199817,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 872.0447942550045,
+       "full_draw_at_517N_MPa": 1017.3616649376405,
+       "full_draw_at_600N_MPa": 1180.690520237107,
+       "max_MPa": 945.7534279354073,
+       "max_at_517N_MPa": 1103.3530483796303,
+       "max_at_600N_MPa": 1280.4870967655286,
+       "rear_stop_MPa": 945.7534279354073,
+       "x_plane_at_max_MPa": 931.875882588815,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 513.3637222748877,
+       "full_draw_at_517N_MPa": 598.9102562768575,
+       "full_draw_at_600N_MPa": 695.0602587352311,
+       "max_MPa": 552.1644361053598,
+       "max_at_517N_MPa": 644.1766910785941,
+       "max_at_600N_MPa": 747.5938387759313,
+       "rear_stop_MPa": 552.1644361053598,
+       "x_plane_at_max_MPa": 540.9636565392485,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 443.15,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 171.74273807542147,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 969.2539652423022,
+       "full_draw_at_517N_MPa": 1130.7696970644001,
+       "full_draw_at_600N_MPa": 1312.3052577149713,
+       "max_MPa": 969.2539652423022,
+       "max_at_517N_MPa": 1130.7696970644001,
+       "max_at_600N_MPa": 1312.3052577149713,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 956.0713587272384,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 873.9345312543539,
+       "full_draw_at_517N_MPa": 1019.5663062503553,
+       "full_draw_at_600N_MPa": 1183.249098162888,
+       "max_MPa": 873.9345312543539,
+       "max_at_517N_MPa": 1019.5663062503553,
+       "max_at_600N_MPa": 1183.249098162888,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 859.2884612382021,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 778.9435999933403,
+       "full_draw_at_517N_MPa": 908.7461596038262,
+       "full_draw_at_600N_MPa": 1054.6377094048273,
+       "max_MPa": 778.9435999933403,
+       "max_at_517N_MPa": 908.7461596038262,
+       "max_at_600N_MPa": 1054.6377094048273,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 762.4682236233114,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 458.55601520608184,
+       "full_draw_at_517N_MPa": 534.96943525221,
+       "full_draw_at_600N_MPa": 620.8542768884448,
+       "max_MPa": 458.55601520608184,
+       "max_at_517N_MPa": 534.96943525221,
+       "max_at_600N_MPa": 620.8542768884448,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 447.58811268564494,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E30.0|mu0.3": {
+    "F_full_draw_points_N": 443.15327986873984,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 496.12,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 523.94,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 211.4792960547219,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1220.553562923501,
+       "full_draw_at_517N_MPa": 1423.9456655231286,
+       "full_draw_at_600N_MPa": 1652.5481611486985,
+       "max_MPa": 1330.7990479896375,
+       "max_at_517N_MPa": 1552.5623730336197,
+       "max_at_600N_MPa": 1801.8131988784755,
+       "rear_stop_MPa": 1330.7990479896375,
+       "x_plane_at_max_MPa": 1318.51244252115,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1102.7235048414893,
+       "full_draw_at_517N_MPa": 1286.4804976100224,
+       "full_draw_at_600N_MPa": 1493.0141171489622,
+       "max_MPa": 1205.6554720533354,
+       "max_at_517N_MPa": 1406.5649683021647,
+       "max_at_600N_MPa": 1632.377139228818,
+       "rear_stop_MPa": 1205.6554720533354,
+       "x_plane_at_max_MPa": 1192.0760894524453,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 985.2770628210417,
+       "full_draw_at_517N_MPa": 1149.4628712425579,
+       "full_draw_at_600N_MPa": 1333.9994637244386,
+       "max_MPa": 1080.7685523714983,
+       "max_at_517N_MPa": 1260.8669888250995,
+       "max_at_600N_MPa": 1463.2885750388002,
+       "rear_stop_MPa": 1080.7685523714983,
+       "x_plane_at_max_MPa": 1065.5944334713079,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 523.94,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 575.2452940542929,
+       "full_draw_at_517N_MPa": 671.1037253614791,
+       "full_draw_at_600N_MPa": 778.8437818508461,
+       "max_MPa": 623.7924872306198,
+       "max_at_517N_MPa": 727.7407852961255,
+       "max_at_600N_MPa": 844.5734452179406,
+       "rear_stop_MPa": 623.7924872306198,
+       "x_plane_at_max_MPa": 612.2021323979379,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 443.15,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 189.27475694769458,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1090.2448963078298,
+       "full_draw_at_517N_MPa": 1271.9224633925776,
+       "full_draw_at_600N_MPa": 1476.1189130281366,
+       "max_MPa": 1090.2448963078298,
+       "max_at_517N_MPa": 1271.9224633925776,
+       "max_at_600N_MPa": 1476.1189130281366,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1075.732306359843,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 984.9946038521105,
+       "full_draw_at_517N_MPa": 1149.133343529301,
+       "full_draw_at_600N_MPa": 1333.6170331094402,
+       "max_MPa": 984.9946038521105,
+       "max_at_517N_MPa": 1149.133343529301,
+       "max_at_600N_MPa": 1333.6170331094402,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 968.9026042171015,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 880.0869718628935,
+       "full_draw_at_517N_MPa": 1026.7439848078898,
+       "full_draw_at_600N_MPa": 1191.579092620375,
+       "max_MPa": 880.0869718628935,
+       "max_at_517N_MPa": 1026.7439848078898,
+       "max_at_600N_MPa": 1191.579092620375,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 862.0330038393093,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 443.15,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 513.8309903136117,
+       "full_draw_at_517N_MPa": 599.4553895004948,
+       "full_draw_at_600N_MPa": 695.6929085112126,
+       "max_MPa": 513.8309903136117,
+       "max_at_517N_MPa": 599.4553895004948,
+       "max_at_600N_MPa": 695.6929085112126,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 502.4067109391676,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E35.0|mu0.1": {
+    "F_full_draw_points_N": 517.012159846864,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 578.81,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 611.27,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 202.06359339687657,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1114.6509985971168,
+       "full_draw_at_517N_MPa": 1114.6247826074314,
+       "full_draw_at_600N_MPa": 1293.5684130840596,
+       "max_MPa": 1187.975134169602,
+       "max_at_517N_MPa": 1187.9471936358357,
+       "max_at_600N_MPa": 1378.6621202736972,
+       "rear_stop_MPa": 1187.975134169602,
+       "x_plane_at_max_MPa": 1176.0990348502808,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1001.8415638801661,
+       "full_draw_at_517N_MPa": 1001.8180011074792,
+       "full_draw_at_600N_MPa": 1162.6514519622583,
+       "max_MPa": 1068.2745777224084,
+       "max_at_517N_MPa": 1068.2494524811034,
+       "max_at_600N_MPa": 1239.7479139045686,
+       "rear_stop_MPa": 1068.2745777224084,
+       "x_plane_at_max_MPa": 1055.0519389003186,
+       "y_mm": 0.375
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 889.4543247197879,
+       "full_draw_at_517N_MPa": 889.4334052342881,
+       "full_draw_at_600N_MPa": 1032.2244548173555,
+       "max_MPa": 948.8708228428463,
+       "max_at_517N_MPa": 948.8485059133898,
+       "max_at_600N_MPa": 1101.178149996197,
+       "rear_stop_MPa": 948.8708228428463,
+       "x_plane_at_max_MPa": 933.9511813508963,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 530.45519919397,
+       "full_draw_at_517N_MPa": 530.4427231740783,
+       "full_draw_at_600N_MPa": 615.600839273592,
+       "max_MPa": 564.8279881381367,
+       "max_at_517N_MPa": 564.814703688807,
+       "max_at_600N_MPa": 655.4909520566426,
+       "rear_stop_MPa": 564.8279881381367,
+       "x_plane_at_max_MPa": 552.070808802639,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 517.01,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 180.8947447317494,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 995.6486952314843,
+       "full_draw_at_517N_MPa": 995.6252781117246,
+       "full_draw_at_600N_MPa": 1155.4645393946514,
+       "max_MPa": 995.6486952314843,
+       "max_at_517N_MPa": 995.6252781117246,
+       "max_at_600N_MPa": 1155.4645393946514,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 981.697410462438,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 894.8830146488662,
+       "full_draw_at_517N_MPa": 894.86196748351,
+       "full_draw_at_600N_MPa": 1038.5245270601665,
+       "max_MPa": 894.8830146488662,
+       "max_at_517N_MPa": 894.86196748351,
+       "max_at_600N_MPa": 1038.5245270601665,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 879.334062564554,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 794.4944552060157,
+       "full_draw_at_517N_MPa": 794.4757691253778,
+       "full_draw_at_600N_MPa": 922.0221691977306,
+       "max_MPa": 794.4944552060157,
+       "max_at_517N_MPa": 794.4757691253778,
+       "max_at_600N_MPa": 922.0221691977306,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 776.9294549760581,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 473.8227728867164,
+       "full_draw_at_517N_MPa": 473.8116288309156,
+       "full_draw_at_600N_MPa": 549.8780992234998,
+       "max_MPa": 473.8227728867164,
+       "max_at_517N_MPa": 473.8116288309156,
+       "max_at_600N_MPa": 549.8780992234998,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 461.4541420491816,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E35.0|mu0.2": {
+    "F_full_draw_points_N": 517.012159846864,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 578.81,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 611.27,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 223.84082583642564,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1265.951758885289,
+       "full_draw_at_517N_MPa": 1265.9219843834092,
+       "full_draw_at_600N_MPa": 1469.1551076016353,
+       "max_MPa": 1367.3773058209283,
+       "max_at_517N_MPa": 1367.3451458449442,
+       "max_at_600N_MPa": 1586.860904268794,
+       "rear_stop_MPa": 1367.3773058209283,
+       "x_plane_at_max_MPa": 1354.3536393129352,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1141.454145834176,
+       "full_draw_at_517N_MPa": 1141.4272994489386,
+       "full_draw_at_600N_MPa": 1324.673848490064,
+       "max_MPa": 1235.2299095002934,
+       "max_at_517N_MPa": 1235.2008575597242,
+       "max_at_600N_MPa": 1433.501962351711,
+       "rear_stop_MPa": 1235.2299095002934,
+       "x_plane_at_max_MPa": 1220.7961651899693,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1017.3855932975146,
+       "full_draw_at_517N_MPa": 1017.361664937648,
+       "full_draw_at_600N_MPa": 1180.6905202371156,
+       "max_MPa": 1103.3789992579675,
+       "max_at_517N_MPa": 1103.3530483796208,
+       "max_at_600N_MPa": 1280.4870967655172,
+       "rear_stop_MPa": 1103.3789992579675,
+       "x_plane_at_max_MPa": 1087.1885296869432,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 598.9243426540411,
+       "full_draw_at_517N_MPa": 598.9102562768619,
+       "full_draw_at_600N_MPa": 695.0602587352362,
+       "max_MPa": 644.191842122915,
+       "max_at_517N_MPa": 644.1766910785882,
+       "max_at_600N_MPa": 747.5938387759245,
+       "rear_stop_MPa": 644.191842122915,
+       "x_plane_at_max_MPa": 631.1242659624519,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 517.01,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 200.36652775465538,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1130.7962927826877,
+       "full_draw_at_517N_MPa": 1130.7696970644,
+       "full_draw_at_600N_MPa": 1312.3052577149708,
+       "max_MPa": 1130.7962927826877,
+       "max_at_517N_MPa": 1130.7696970644,
+       "max_at_600N_MPa": 1312.3052577149708,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1115.4165851817797,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1019.5902864634147,
+       "full_draw_at_517N_MPa": 1019.5663062503552,
+       "full_draw_at_600N_MPa": 1183.249098162888,
+       "max_MPa": 1019.5902864634147,
+       "max_at_517N_MPa": 1019.5663062503552,
+       "max_at_600N_MPa": 1183.249098162888,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1002.5032047779042,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 908.7675333255653,
+       "full_draw_at_517N_MPa": 908.7461596038263,
+       "full_draw_at_600N_MPa": 1054.6377094048275,
+       "max_MPa": 908.7675333255653,
+       "max_at_517N_MPa": 908.7461596038263,
+       "max_at_600N_MPa": 1054.6377094048275,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 889.5462608938647,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 534.9820177404297,
+       "full_draw_at_517N_MPa": 534.9694352522099,
+       "full_draw_at_600N_MPa": 620.8542768884448,
+       "max_MPa": 534.9820177404297,
+       "max_at_517N_MPa": 534.9694352522099,
+       "max_at_600N_MPa": 620.8542768884448,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 522.1861314665866,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E35.0|mu0.3": {
+    "F_full_draw_points_N": 517.012159846864,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 578.81,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 611.27,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 246.72584539716823,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1423.9791567440977,
+       "full_draw_at_517N_MPa": 1423.9456655231395,
+       "full_draw_at_600N_MPa": 1652.548161148711,
+       "max_MPa": 1552.5988893212327,
+       "max_at_517N_MPa": 1552.562373033606,
+       "max_at_600N_MPa": 1801.8131988784596,
+       "rear_stop_MPa": 1552.5988893212327,
+       "x_plane_at_max_MPa": 1538.2645162746637,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1286.5107556484163,
+       "full_draw_at_517N_MPa": 1286.4804976100322,
+       "full_draw_at_600N_MPa": 1493.0141171489736,
+       "max_MPa": 1406.5980507288812,
+       "max_at_517N_MPa": 1406.5649683021522,
+       "max_at_600N_MPa": 1632.3771392288031,
+       "rear_stop_MPa": 1406.5980507288812,
+       "x_plane_at_max_MPa": 1390.7554376945093,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1149.4899066245591,
+       "full_draw_at_517N_MPa": 1149.4628712425665,
+       "full_draw_at_600N_MPa": 1333.9994637244483,
+       "max_MPa": 1260.8966444334055,
+       "max_at_517N_MPa": 1260.8669888250881,
+       "max_at_600N_MPa": 1463.2885750387873,
+       "rear_stop_MPa": 1260.8966444334055,
+       "x_plane_at_max_MPa": 1243.1935057165167,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 611.27,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 671.1195097300147,
+       "full_draw_at_517N_MPa": 671.1037253614841,
+       "full_draw_at_600N_MPa": 778.843781850852,
+       "max_MPa": 727.7579017690512,
+       "max_at_517N_MPa": 727.740785296119,
+       "max_at_600N_MPa": 844.5734452179331,
+       "rear_stop_MPa": 727.7579017690512,
+       "x_plane_at_max_MPa": 714.2358211309223,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 517.01,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 220.82054977230572,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1271.9523790258036,
+       "full_draw_at_517N_MPa": 1271.9224633925776,
+       "full_draw_at_600N_MPa": 1476.1189130281366,
+       "max_MPa": 1271.9523790258036,
+       "max_at_517N_MPa": 1271.9224633925776,
+       "max_at_600N_MPa": 1476.1189130281366,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1255.0210240864856,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1149.160371160798,
+       "full_draw_at_517N_MPa": 1149.1333435293013,
+       "full_draw_at_600N_MPa": 1333.6170331094406,
+       "max_MPa": 1149.160371160798,
+       "max_at_517N_MPa": 1149.1333435293013,
+       "max_at_600N_MPa": 1333.6170331094406,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1130.3863715866203,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1026.7681338400441,
+       "full_draw_at_517N_MPa": 1026.7439848078895,
+       "full_draw_at_600N_MPa": 1191.579092620375,
+       "max_MPa": 1026.7681338400441,
+       "max_at_517N_MPa": 1026.7439848078895,
+       "max_at_600N_MPa": 1191.579092620375,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1005.7051711458626,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 517.01,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 599.4694886992146,
+       "full_draw_at_517N_MPa": 599.4553895004947,
+       "full_draw_at_600N_MPa": 695.6929085112125,
+       "max_MPa": 599.4694886992146,
+       "max_at_517N_MPa": 599.4553895004947,
+       "max_at_600N_MPa": 695.6929085112125,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 586.1411627623633,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E40.0|mu0.1": {
+    "F_full_draw_points_N": 590.8710398249838,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 661.49,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 698.59,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 230.92982102499738,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1273.8868555395784,
+       "full_draw_at_517N_MPa": 1114.6247826074527,
+       "full_draw_at_600N_MPa": 1293.5684130840843,
+       "max_MPa": 1357.685867622411,
+       "max_at_517N_MPa": 1187.9471936358507,
+       "max_at_600N_MPa": 1378.6621202737147,
+       "rear_stop_MPa": 1357.685867622411,
+       "x_plane_at_max_MPa": 1344.113182686044,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1144.9617872916328,
+       "full_draw_at_517N_MPa": 1001.8180011074983,
+       "full_draw_at_600N_MPa": 1162.6514519622804,
+       "max_MPa": 1220.8852316827608,
+       "max_at_517N_MPa": 1068.2494524811173,
+       "max_at_600N_MPa": 1239.747913904585,
+       "rear_stop_MPa": 1220.8852316827608,
+       "x_plane_at_max_MPa": 1205.7736444575155,
+       "y_mm": 0.375
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1016.519228251199,
+       "full_draw_at_517N_MPa": 889.4334052343049,
+       "full_draw_at_600N_MPa": 1032.224454817375,
+       "max_MPa": 1084.4237975346891,
+       "max_at_517N_MPa": 948.8485059134023,
+       "max_at_600N_MPa": 1101.1781499962115,
+       "rear_stop_MPa": 1084.4237975346891,
+       "x_plane_at_max_MPa": 1067.372778686746,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 606.2345133645447,
+       "full_draw_at_517N_MPa": 530.4427231740883,
+       "full_draw_at_600N_MPa": 615.6008392736035,
+       "max_MPa": 645.5177007293033,
+       "max_at_517N_MPa": 564.8147036888142,
+       "max_at_600N_MPa": 655.490952056651,
+       "rear_stop_MPa": 645.5177007293033,
+       "x_plane_at_max_MPa": 630.9380672030204,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 590.87,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 206.73685112199777,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1137.8842231216895,
+       "full_draw_at_517N_MPa": 995.6252781117247,
+       "full_draw_at_600N_MPa": 1155.4645393946516,
+       "max_MPa": 1137.8842231216895,
+       "max_at_517N_MPa": 995.6252781117247,
+       "max_at_600N_MPa": 1155.4645393946516,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1121.9398976713508,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1022.7234453129837,
+       "full_draw_at_517N_MPa": 894.8619674835104,
+       "full_draw_at_600N_MPa": 1038.5245270601667,
+       "max_MPa": 1022.7234453129837,
+       "max_at_517N_MPa": 894.8619674835104,
+       "max_at_600N_MPa": 1038.5245270601667,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1004.953214359484,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 907.9936630925837,
+       "full_draw_at_517N_MPa": 794.475769125378,
+       "full_draw_at_600N_MPa": 922.0221691977306,
+       "max_MPa": 907.9936630925837,
+       "max_at_517N_MPa": 794.475769125378,
+       "max_at_600N_MPa": 922.0221691977306,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 887.9193771154892,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 541.5117404419582,
+       "full_draw_at_517N_MPa": 473.81162883091565,
+       "full_draw_at_600N_MPa": 549.8780992234997,
+       "max_MPa": 541.5117404419582,
+       "max_at_517N_MPa": 473.81162883091565,
+       "max_at_600N_MPa": 549.8780992234997,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 527.3761623419186,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E40.0|mu0.2": {
+    "F_full_draw_points_N": 590.8710398249838,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 661.49,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 698.59,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 255.81808667019595,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1446.8020101546342,
+       "full_draw_at_517N_MPa": 1265.921984383433,
+       "full_draw_at_600N_MPa": 1469.155107601663,
+       "max_MPa": 1562.7169209382141,
+       "max_at_517N_MPa": 1367.3451458449617,
+       "max_at_600N_MPa": 1586.8609042688147,
+       "rear_stop_MPa": 1562.7169209382141,
+       "x_plane_at_max_MPa": 1547.8327306433648,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1304.5190238105035,
+       "full_draw_at_517N_MPa": 1141.4272994489604,
+       "full_draw_at_600N_MPa": 1324.6738484900895,
+       "max_MPa": 1411.6913251432018,
+       "max_at_517N_MPa": 1235.2008575597401,
+       "max_at_600N_MPa": 1433.5019623517294,
+       "rear_stop_MPa": 1411.6913251432018,
+       "x_plane_at_max_MPa": 1395.1956173599744,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1162.7263923400315,
+       "full_draw_at_517N_MPa": 1017.3616649376673,
+       "full_draw_at_600N_MPa": 1180.6905202371381,
+       "max_MPa": 1261.0045705805423,
+       "max_at_517N_MPa": 1103.3530483796349,
+       "max_at_600N_MPa": 1280.4870967655336,
+       "rear_stop_MPa": 1261.0045705805423,
+       "x_plane_at_max_MPa": 1242.501176785086,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 684.4849630331985,
+       "full_draw_at_517N_MPa": 598.9102562768733,
+       "full_draw_at_600N_MPa": 695.0602587352494,
+       "max_MPa": 736.2192481404793,
+       "max_at_517N_MPa": 644.1766910785967,
+       "max_at_600N_MPa": 747.5938387759344,
+       "rear_stop_MPa": 736.2192481404793,
+       "x_plane_at_max_MPa": 721.2848753856642,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 590.87,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 228.9903174338894,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1292.3386203230637,
+       "full_draw_at_517N_MPa": 1130.7696970644,
+       "full_draw_at_600N_MPa": 1312.3052577149708,
+       "max_MPa": 1292.3386203230637,
+       "max_at_517N_MPa": 1130.7696970644,
+       "max_at_600N_MPa": 1312.3052577149708,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1274.761811636312,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1165.2460416724668,
+       "full_draw_at_517N_MPa": 1019.5663062503554,
+       "full_draw_at_600N_MPa": 1183.2490981628882,
+       "max_MPa": 1165.2460416724668,
+       "max_at_517N_MPa": 1019.5663062503554,
+       "max_at_600N_MPa": 1183.2490981628882,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1145.7179483175978,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1038.5914666577823,
+       "full_draw_at_517N_MPa": 908.7461596038262,
+       "full_draw_at_600N_MPa": 1054.6377094048275,
+       "max_MPa": 1038.5914666577823,
+       "max_at_517N_MPa": 908.7461596038262,
+       "max_at_600N_MPa": 1054.6377094048275,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1016.6242981644106,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 611.4080202747731,
+       "full_draw_at_517N_MPa": 534.96943525221,
+       "full_draw_at_600N_MPa": 620.8542768884449,
+       "max_MPa": 611.4080202747731,
+       "max_at_517N_MPa": 534.96943525221,
+       "max_at_600N_MPa": 620.8542768884449,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 596.7841502475239,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   },
+   "E40.0|mu0.3": {
+    "F_full_draw_points_N": 590.8710398249838,
+    "hooks_to_rear_stop": {
+     "full_draw": {
+      "F_N": 661.49,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 307,
+     "rear_stop": {
+      "F_N": 698.59,
+      "draw_mm": 148.273,
+      "list": "overtravel_points",
+      "string_x_B": -186.32,
+      "xR_B": -183.52
+     },
+     "sigma_z_max_MPa": 281.97239473961616,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1627.4047505647038,
+       "full_draw_at_517N_MPa": 1423.9456655231663,
+       "full_draw_at_600N_MPa": 1652.5481611487426,
+       "max_MPa": 1774.3987306528493,
+       "max_at_517N_MPa": 1552.5623730336263,
+       "max_at_600N_MPa": 1801.813198878483,
+       "rear_stop_MPa": 1774.3987306528493,
+       "x_plane_at_max_MPa": 1758.0165900281993,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1470.298006455351,
+       "full_draw_at_517N_MPa": 1286.480497610056,
+       "full_draw_at_600N_MPa": 1493.0141171490013,
+       "max_MPa": 1607.5406294044465,
+       "max_at_517N_MPa": 1406.5649683021707,
+       "max_at_600N_MPa": 1632.3771392288245,
+       "rear_stop_MPa": 1607.5406294044465,
+       "x_plane_at_max_MPa": 1589.4347859365928,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 1313.702750428084,
+       "full_draw_at_517N_MPa": 1149.462871242588,
+       "full_draw_at_600N_MPa": 1333.9994637244736,
+       "max_MPa": 1441.0247364953307,
+       "max_at_517N_MPa": 1260.866988825105,
+       "max_at_600N_MPa": 1463.2885750388064,
+       "rear_stop_MPa": 1441.0247364953307,
+       "x_plane_at_max_MPa": 1420.792577961743,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 698.59,
+        "draw_mm": 148.273,
+        "list": "overtravel_points",
+        "string_x_B": -186.32,
+        "xR_B": -183.52
+       },
+       "full_draw_MPa": 766.9937254057406,
+       "full_draw_at_517N_MPa": 671.1037253614967,
+       "full_draw_at_600N_MPa": 778.8437818508667,
+       "max_MPa": 831.7233163074926,
+       "max_at_517N_MPa": 727.7407852961285,
+       "max_at_600N_MPa": 844.573445217944,
+       "rear_stop_MPa": 831.7233163074926,
+       "x_plane_at_max_MPa": 816.2695098639167,
+       "y_mm": 8.100000000000001
+      }
+     }
+    },
+    "points": {
+     "full_draw": {
+      "F_N": 590.87,
+      "draw_mm": 145.596,
+      "list": "",
+      "string_x_B": -183.643,
+      "xR_B": -180.843
+     },
+     "n_points": 300,
+     "rear_stop": null,
+     "sigma_z_max_MPa": 252.36634259691834,
+     "supports": {
+      "loose": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1453.6598617437664,
+       "full_draw_at_517N_MPa": 1271.9224633925778,
+       "full_draw_at_600N_MPa": 1476.1189130281366,
+       "max_MPa": 1453.6598617437664,
+       "max_at_517N_MPa": 1271.9224633925778,
+       "max_at_600N_MPa": 1476.1189130281366,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1434.3097418131174,
+       "y_mm": 0.375
+      },
+      "pin_centre": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1313.3261384694747,
+       "full_draw_at_517N_MPa": 1149.133343529301,
+       "full_draw_at_600N_MPa": 1333.6170331094404,
+       "max_MPa": 1313.3261384694747,
+       "max_at_517N_MPa": 1149.133343529301,
+       "max_at_600N_MPa": 1333.6170331094404,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1291.8701389561293,
+       "y_mm": 0.3500000000000014
+      },
+      "pin_inner": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 1173.4492958171857,
+       "full_draw_at_517N_MPa": 1026.7439848078893,
+       "full_draw_at_600N_MPa": 1191.5790926203745,
+       "max_MPa": 1173.4492958171857,
+       "max_at_517N_MPa": 1026.7439848078893,
+       "max_at_600N_MPa": 1191.5790926203745,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 1149.377338452407,
+       "y_mm": 0.3500000000000014
+      },
+      "stiff": {
+       "at": {
+        "F_N": 590.87,
+        "draw_mm": 145.596,
+        "list": "points",
+        "string_x_B": -183.643,
+        "xR_B": -180.843
+       },
+       "full_draw_MPa": 685.1079870848123,
+       "full_draw_at_517N_MPa": 599.4553895004947,
+       "full_draw_at_600N_MPa": 695.6929085112124,
+       "max_MPa": 685.1079870848123,
+       "max_at_517N_MPa": 599.4553895004947,
+       "max_at_600N_MPa": 695.6929085112124,
+       "rear_stop_MPa": null,
+       "x_plane_at_max_MPa": 669.8756145855538,
+       "y_mm": 8.100000000000001
+      }
+     }
+    }
+   }
+  }
+ },
+ "materials": {
+  "hardened_dowel_ISO8734_A": {
+   "Rp02_MPa": 1500.0,
+   "source": "ISO 8734 type A (1.3505-class, 550-650 HV); bending yield taken as 1500 MPa, a conservative fraction of Rm about 1900-2100 MPa from the hardness (EN ISO 18265)"
+  },
+  "stainless_1.4305_annealed": {
+   "Rp02_MPa": 190.0,
+   "source": "EN 10088-3, 1.4305 +AT, Rp0.2 >= 190 MPa (minimum)"
+  },
+  "stainless_1.4305_cold_drawn": {
+   "Rp02_MPa": 350.0,
+   "source": "EN 10088-3, 1.4305 +C bright bar, Rp0.2 about 350 MPa (typical)"
+  }
+ },
+ "midarm_bands_y": [
+  [
+   -2.0,
+   0.5
+  ],
+  [
+   0.5,
+   3.0
+  ]
+ ],
+ "provenance": "simulated (Euler-Bernoulli pin, carriage_statics loads); E, mu, plate fixity bounds, pin material assumed; nothing validated",
+ "supports": {
+  "loose": {
+   "at": "outer",
+   "clamped": false
+  },
+  "pin_centre": {
+   "at": "centre",
+   "clamped": false
+  },
+  "pin_inner": {
+   "at": "inner",
+   "clamped": false
+  },
+  "stiff": {
+   "at": "inner",
+   "clamped": true
+  }
+ }
+}

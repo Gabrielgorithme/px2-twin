@@ -220,11 +220,11 @@
    ],
    "seed": "origin/task/TRIG-03",
    "tests": "tests/test_line_endings.py tests/test_golden.py tests/test_gabriel_limits.py",
-   "title": "With Gabriel: one nut layout change (longer bonded insert + geometric hold-down), route fixed",
+   "title": "With Gabriel: one nut layout change (longer bonded insert, epoxy-only retention), route fixed",
    "spec": "run2/specs/TRIG-03.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: DESIGN_LOCK section 3; ops/audits/TRIG-03.4.md.",
    "acceptance": [
     "One nut layout change: bonded insert length >= 4.611 mm plus a stated margin, so that R9c (bond alone <= 10 MPa) passes at 600 N, mu 0.30, on the segment rule and on the envelope, and at 517 N.",
-    "A geometric hold-down: with the bond lost the insert is in equilibrium over the whole dowel travel (s up to 1.345 mm). The bond-lost root check stays as written.",
+    "Epoxy-only retention at end of release (Gabriel 2026-12-02: no geometric hold-down; TRIG-CHK2 owns peel verification past s > 0.90 mm). The bond-lost rebate-root 2D FE check stays as written for s <= 0.6 mm.",
     "The pivot bore stays at z 16.0. R11's old and new value, what it protected, and everything it fed rerun.",
     "The route is fixed from TRIG-14's tables. Insert ground from pre-hardened stock, no heat treatment. A7n's audited F1/F2 fixes are kept and R9b re-checked.",
     "Handoff committed to docs/handoffs/TRIG-03.md: nut, sear, trigger halves and insert as lines and arcs in frame B, with materials (nut 7075-T6, sear 4140)."
