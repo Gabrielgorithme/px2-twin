@@ -90,3 +90,4 @@
 {"t": "2026-12-02T01:17:41+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-13 done: Limb root M3 screw: head seats on metal, TPU squeezed, tip clear of the limb"}
 {"t": "2026-12-02T01:45:45+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-12 done: Carriage statics to the rear stop: hand force and carriage loads over the last 2.7 mm"}
 {"t": "2026-12-02T02:11:41+01:00", "pc": "MSI", "kind": "blocker", "text": "TRIG-14 parked after 3 failed audits"}
+{"t": "2026-12-02T02:14:22+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-03 done: Known fixes that don't depend on the new trigger"}
