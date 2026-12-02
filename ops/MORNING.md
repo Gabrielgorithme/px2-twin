@@ -1,5 +1,5 @@
-# PX2 — 2026-12-02 07:15
-60 tasks done; nothing has changed since CAD-14 (hook plates to 7075-T6) merged at 06:50. Every loop on Winder is stopped (last, TRIG, at 06:43), so only MSI's CAD loop and auditor are up, and both are idle. TRIG-03 still needs your pick on the nut insert.
+# PX2 — 2026-12-02 07:33
+60 tasks done; nothing has changed since CAD-14 (hook plates to 7075-T6) merged at 06:50. Winder has gone silent since 06:43 (all its loops had already stopped on the requested stop), so only MSI's CAD loop and auditor are up, and both are idle. TRIG-03 still needs your pick on the nut insert.
 
 Full history: `ops/decisions/SUP.md`.
 
@@ -82,7 +82,7 @@ Full history: `ops/decisions/SUP.md`.
 
 ## In progress
 
-- **Winder: stopped (stop requested about 05:00).** All seven loops are now stopped: STR at about 06:17, TRIG at 06:43. STR-16 and TRIG-14 stay `doing` with no loop running them, and they resume when Winder restarts.
+- **Winder: stopped (stop requested about 05:00), and silent since 06:43.** All seven loops stopped: STR at about 06:17, TRIG at 06:43. STR-16 and TRIG-14 stay `doing` with no loop running them, and they resume when Winder restarts.
 - **TRIG:** TRIG-14 `doing` but stopped with Winder (tables being regenerated on the merged simulator). TRIG-23 follows it, now also tracing the new step dependence. TRIG-03 is parked for you (item 1).
 - **STR:** STR-16 `doing` but stopped with Winder (plate FE for PlateSliderV3, now on 7075-T6 per CAD-14). STR-03 is next, then STR-08's rework.
 - **BAL:** chain done up to BAL-04, which is ready but its loop on Winder is stopped.
@@ -92,14 +92,14 @@ Full history: `ops/decisions/SUP.md`.
 
 ## Problems
 
-1. **Winder is fully stopped** (stop requested around 05:00; STR and TRIG finished their sessions and stopped by 06:43). Its health file is still current (06:43), so the PC is up. I take the stop as intended and changed nothing. To resume, delete `C:\PX2work\STOP` on Winder and restart the watchdog. Until then BAL-04, STR-03 and TRIG-23 have no loop to run them. I did not move them to MSI's CAD loop.
+1. **Winder silent since 06:43** (health file 49 min old at 07:32; blocker event recorded). Its last file showed all seven loops stopped on the stop requested around 05:00 (STR at 06:17, TRIG at 06:43), and then the watchdog stopped writing: the PC is probably asleep or off, or the watchdog ended. To resume, wake Winder, delete `C:\PX2work\STOP` there and restart the watchdog. Until then BAL-04, STR-03, STR-16, TRIG-14 and TRIG-23 have no loop. I did not move them to MSI's CAD loop (their paths belong to other lanes).
 2. **Both PCs are CPU-bound.** The full suite takes about 45 min, so there is one merge per pass. Nothing is queued for audit or merge now. Winder at 03:05: CPU 100 %, 16 python processes.
 3. **On Winder, BAL could not stop an old rail_study run** (PID 30088, scratch output only): Stop-Process was refused by the permission system. It uses one core for about 30 min and then ends. I can't change Winder's settings from MSI.
 4. **A simulator change can invalidate a submitted study without anyone noticing** (TRIG-12 → TRIG-14). Other branches that read the trigger pull may be affected.
 5. **Merge order is not dependency-aware** (merge-audited takes the first audited task in board order; TRIG-20 sat ahead of BAL-11, so it merged first at 04:54 despite my 04:28 order). Handled on the board by dependencies and ordering; px2ops.py is not changed.
 6. Five tasks failed audit three or more times tonight: TRIG-03, TRIG-14 and BAL-05, plus STR-14 and VIS-07, which the wrap-up holds. TRIG-03 has now reached a rule only you can move.
 7. GUI requests: none open. gui-1796129982 and gui-1796129992 failed (outside the operator's remit) and are item 5.
-8. Disk: 203 GB free on MSI, 356 GB on Winder. AUD-M2 is not alive and not on your roster, as expected.
+8. Disk: 196 GB free on MSI, 357 GB on Winder (06:43). AUD-M2 is not alive and not on your roster, as expected.
 
 ## Decisions taken for you
 
