@@ -1,5 +1,5 @@
-# PX2 — 2026-12-02 11:20
-Run 1 is nearly drained. CAD-16 is merged, and TRIG-14 passed audit #4 and goes into main on the next merge pass (about 11:47). After that, nothing can start in Run 1. Your 08:30 answers are recorded for Run 2.
+# PX2 — 2026-12-02 11:45
+Run 1 is nearly drained. CAD-16 is merged. TRIG-14 passed audit #4 and is in its merge test run now (pytest since 11:27). After that, nothing can start in Run 1. Your 08:30 answers are recorded for Run 2.
 
 Full history: `ops/decisions/SUP.md`.
 
@@ -49,13 +49,13 @@ Full history: `ops/decisions/SUP.md`.
 ## Done since you left
 
 - **CAD-16** merged 11:13: dowel material and the carriage pin bore fits, read from the CAD (data above, item 4). [report](reports/CAD-16.md)
-- **TRIG-14** passed audit 11:11 and merges on the next pass. [audit](audits/TRIG-14.4.md)
+- **TRIG-14** passed audit 11:11. Merged locally at 11:27, test suite still running, not pushed yet. [audit](audits/TRIG-14.4.md)
 - Tonight's merges: CAD-16, CAD-14, BAL-05, BAL-08, BAL-11, TRIG-20, STR-15, STR-13, CORE-37, CAD-03, STR-12, CAD-13, CAD-12. The reports are in `ops/reports/`.
 
 ## In progress
 
 - **AUD-M:** idle. Both drain audits are done (CAD-16 pass, TRIG-14 pass).
-- **SUP:** the next merge pass merges TRIG-14. After that I create STOP. I did not create it this tick because STOP would also stop that merge.
+- **SUP:** a merge pass started at 11:27 outside the SUP loop is testing TRIG-14. It was most likely started by your pilot session, from the same parent as the Run 2 kit selftest at 11:40. I left it alone. I create STOP only after TRIG-14 is done, because STOP would also stop that merge.
 - **TRIG:** no loop (removed 10:15, drain).
 - **CAD:** loop removed after CAD-16 (drain).
 - **STR, BAL, CORE, VIS:** no loop. STR-16 `doing`, STR-08 rework, BAL-04 ready; all of them wait for Run 2.
@@ -63,7 +63,7 @@ Full history: `ops/decisions/SUP.md`.
 ## Problems
 
 1. **SolidWorks on MSI stopped answering at about 10:35** during AUD-M's read-only CAD-16 script (RPC server unavailable). No file was modified (159 mtimes are unchanged). Stale `~$` lock files are left in Assemblies/ and Bearings/ (not deleted). Restart SolidWorks before any CAD task in Run 2.
-2. **The 11:17 merge pass exited rc=1 with no output**, after CAD-16 had fully landed (merge, state and event are all present). Most likely the process was killed after its work was done. Nothing was lost. Watch whether the TRIG-14 pass ends cleanly.
+2. **The SUP loop's merge pass exited rc=1 with no output twice (11:17 and 11:43).** CAD-16 had fully landed before the first one. The second overlapped the separate 11:27 pass, which still holds the TRIG-14 merge (local commit ddd4e368, pytest running). Nothing was lost. If TRIG-14 is still `audited` at the next tick and no pytest is running, the next loop pass redoes the merge from origin/main.
 3. **MSI memory:** 15.8 GB RAM is too small for 2 TRIG-14 workers beside 3 other loops (77 MB arrays, 14 MemoryErrors at 09:41). Run 2 on MSI alone should cap heavy studies at 1 worker or run fewer loops.
 4. **TRIG-14 was regenerated from scratch.** Winder's 478-run output from rework 4 stayed on Winder's disk.
 5. **A simulator change can invalidate a submitted study without anyone noticing** (TRIG-12 → TRIG-14).
