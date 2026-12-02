@@ -1,6 +1,6 @@
 {
  "task": "BAL-05",
- "state": "audited",
+ "state": "done",
  "audits": 4,
  "attempts": 0,
  "history": [
@@ -122,12 +122,19 @@
    "to": "audited",
    "by": "AUD-M",
    "note": "audit #4 pass"
+  },
+  {
+   "t": "2026-12-02T06:21:41+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/BAL-05",
- "by": "AUD-M",
- "time": "2026-12-02T05:33:28+01:00",
- "note": "audit #4 pass",
+ "by": "SUP",
+ "time": "2026-12-02T06:21:41+01:00",
+ "note": "merged into main",
  "commit": "a4eb67e2a3a9821e3c64b0c4012277f24ac8ea72",
  "auditor": "AUD-M"
 }
