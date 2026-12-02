@@ -733,7 +733,8 @@
    "title": "Nut insert pocket closed at the outboard end (B3)",
    "priority": 1,
    "deps": [
-    "TRIG-01"
+    "TRIG-01",
+    "HOLD-WRAPUP"
    ],
    "needs_audit": true,
    "outputs": [
@@ -824,7 +825,8 @@
    "priority": 2,
    "deps": [
     "TRIG-01",
-    "TRIG-11"
+    "TRIG-11",
+    "HOLD-WRAPUP"
    ],
    "needs_audit": true,
    "outputs": [
@@ -868,7 +870,8 @@
    "title": "Buildability: sketchable outlines, plain offsets, machining notes",
    "priority": 2,
    "deps": [
-    "TRIG-01"
+    "TRIG-01",
+    "HOLD-WRAPUP"
    ],
    "needs_audit": true,
    "outputs": [
@@ -3160,7 +3163,8 @@
    "priority": 1,
    "deps": [
     "TRIG-12",
-    "TRIG-14"
+    "TRIG-14",
+    "HOLD-WRAPUP"
    ],
    "needs_audit": true,
    "outputs": [
