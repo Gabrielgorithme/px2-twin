@@ -1,6 +1,6 @@
 {
  "task": "BAL-08",
- "state": "rework",
+ "state": "doing",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -94,12 +94,19 @@
    "to": "rework",
    "by": "SUP",
    "note": "Gabriel's one authorised unpark (request SUP-1796167662). Direction = audit BAL-08.3 'What would close F6': snap and guide-phase forces, Ø5 moments and hold-downs at string EA 150 / 300 / 600 kN per mass (154, 250, ~400 gr), EA stated beside every figure; replace 'the bolt never sees 600 N' with the"
+  },
+  {
+   "t": "2026-12-02T01:54:39+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
   }
  ],
  "branch": "task/BAL-08",
- "by": "SUP",
- "time": "2026-12-02T01:19:14+01:00",
- "note": "Gabriel's one authorised unpark (request SUP-1796167662). Direction = audit BAL-08.3 'What would close F6': snap and guide-phase forces, Ø5 moments and hold-downs at string EA 150 / 300 / 600 kN per mass (154, 250, ~400 gr), EA stated beside every figure; replace 'the bolt never sees 600 N' with the true statement (B400 reaches 754 N at EA 600 kN); restate tang/Euler margins against the largest in-band force, or say plainly that 600 N does not envelope B400 at 600 kN; apply O7 (BAL-03 is merged/audited). Keep Ø5. No rule, threshold or test change. tests/test_validation.py::test_cad_inputs_cover_the_cad_files_sims_name needs the 'bolt' CAD_INPUTS entry: new CORE-37 adds it; merge main after CORE-37 lands, before you submit.",
+ "by": "BAL",
+ "time": "2026-12-02T01:54:39+01:00",
+ "note": "",
  "commit": "b8d3d6379f02685fee7e4111c832e16fac8a6b73",
  "auditor": "AUD-W"
 }
