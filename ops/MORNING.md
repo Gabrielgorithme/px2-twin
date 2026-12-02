@@ -1,5 +1,5 @@
-# PX2 — 2026-12-02 04:30
-55 tasks done; STR-15 merged at 04:27, so STR-03 (the build pick) is ready and goes next on STR. TRIG-03 is parked again on one nut rule that no geometry inside the A7 nut can pass, and it needs your pick. Both PCs and every loop on your roster are alive.
+# PX2 — 2026-12-02 04:55
+56 tasks done; TRIG-20 merged at 04:54. STR-03 (the build pick) is ready and goes next on STR after STR-16. TRIG-03 is parked again on one nut rule that no geometry inside the A7 nut can pass, and it needs your pick. Both PCs and every loop on your roster are alive.
 
 Full history: `ops/decisions/SUP.md`.
 
@@ -18,7 +18,7 @@ Full history: `ops/decisions/SUP.md`.
      - **I would do (a), as one nut layout change that also gives the insert a geometric hold-down (your O1 question below).** (c) is the cheapest pass, but it would make a string-holding part depend on oil.
    - **Your question (O1, brief 2.1), unchanged:** with the bond lost, the insert has no equilibrium past dowel s 0.90–1.23 (the dowel goes to 1.345). The bond-lost root check covers s ≤ 0.6 only.
    - **TRIG-14 (nut pivot)** is running again, being regenerated on the merged pull model. On the current simulator, route (b) fails R8 (36.20 N against 30 at 517 N μ 0.15) and route (c) fails R8 (39.23). The sear tail on 6061-T6 fails at 153.9 MPa against 138, and passes on 7075. My route (b) pick is suspended until the new tables exist.
-   - **TRIG-20 passed audit** (R1/R3/R4 measured on the true features, your 10:29 decision). It waits to merge.
+   - **TRIG-20 merged at 04:54** (R1/R3/R4 measured on the true features, your 10:29 decision; R1 1.3453 mm against 1.0, `simulated`).
 2. **Build pick (STR-03: every dependency is done since STR-15 merged at 04:27. It runs on STR after STR-16, then STR-04).**
    - **STR-13: at 0.77 % strain no frozen-cam build reaches the 11 J floor**, which needs 16.92 J stored at η 0.65 (`assumed`).
      - Best: 15.89 J stored (10.33 J at the bolt), 30 mm strip, bracket B(−120, ±78.1), 532 N at E 35 and 607 N at E 40.
@@ -65,6 +65,7 @@ Full history: `ops/decisions/SUP.md`.
 
 ## Done since you left
 
+- **TRIG-20** (04:54): latch corner rules R1/R3/R4 measured on the true features; R1 1.3453 mm against 1.0 (`simulated`). [report](reports/TRIG-20.md)
 - **STR-15** (04:27): the draw curve on the real CAD cam grooves. The curve moves by ≤ 0.003 N, but today's build takes 628.6 N on the hooks at the rear stop (item 2). [report](reports/STR-15.md)
 - **STR-13** (04:01): best build on the CAD's anchors. At 0.77 % the best is 15.89 J stored, 10.33 J at the bolt (η 0.65 `assumed`), 1.03 J short of 11 J. [report](reports/STR-13.md)
 - **CORE-37** (03:30): the `bolt` entry in CAD_INPUTS; unblocked BAL-08. [report](reports/CORE-37.md)
@@ -72,7 +73,6 @@ Full history: `ops/decisions/SUP.md`.
   - BAL-11: losses, η 0.850. [report](reports/BAL-11.md)
   - BAL-08: bolts 154/250/~400 gr. [report](reports/BAL-08.md)
   - CAD-14: PlateSliderV3 changed to 7075. [report](reports/CAD-14.md)
-  - TRIG-20: latch corner rules R1/R3/R4 on the true features; R1 1.3453 mm against 1.0 (`simulated`).
 - **CAD-03** (02:14): MidPlateV2 relief reversed; spring support gap 0.607 mm; midarm centred. [report](reports/CAD-03.md)
 - **STR-12** (01:45): hand peak 127.1 N at E 35 μ 0.2, against your 120 (`simulated`). [report](reports/STR-12.md)
 - **CAD-13** (01:17): limb-root screw M3x8; cushion flat 29.66 mm². [report](reports/CAD-13.md)
@@ -81,7 +81,7 @@ Full history: `ops/decisions/SUP.md`.
 
 ## In progress
 
-- **TRIG:** TRIG-14 running (regenerating its tables on the merged simulator). TRIG-03 parked for you (item 1). TRIG-20 audited.
+- **TRIG:** TRIG-14 running (regenerating its tables on the merged simulator). TRIG-03 parked for you (item 1). TRIG-20 merged.
 - **STR:** STR-16 running (plate FE for PlateSliderV3). STR-03 is next. STR-08 is in rework after failing audit #1 on the limb tip grip: the 499–578 N axial load per cam rides on slot friction only, which is not modelled. It now waits for STR-03.
 - **BAL:** BAL-05 in rework (slack-string bounds). BAL-04 starts when BAL-11 merges.
 - **CORE:** idle. TRIG-22 is parked for you; the rest is held by the wrap-up.
@@ -90,10 +90,10 @@ Full history: `ops/decisions/SUP.md`.
 
 ## Problems
 
-1. **Both PCs are CPU-bound.** The full suite takes about 45 min, so there is one merge per pass. Four audited tasks are queued (BAL-11, BAL-08, CAD-14, TRIG-20), about 3 h at this rate. Winder at 03:05: CPU 100 %, 16 python processes.
+1. **Both PCs are CPU-bound.** The full suite takes about 45 min, so there is one merge per pass. Three audited tasks are queued (BAL-11, BAL-08, CAD-14), about 2 h at this rate. Winder at 03:05: CPU 100 %, 16 python processes.
 2. **On Winder, BAL could not stop an old rail_study run** (PID 30088, scratch output only): Stop-Process was refused by the permission system. It uses one core for about 30 min and then ends. I can't change Winder's settings from MSI.
 3. **A simulator change can invalidate a submitted study without anyone noticing** (TRIG-12 → TRIG-14). Other branches that read the trigger pull may be affected.
-4. **Merge order is not dependency-aware** (merge-audited goes in board order). Handled on the board by dependencies and ordering; px2ops.py is not changed.
+4. **Merge order is not dependency-aware** (merge-audited takes the first audited task in board order; TRIG-20 sat ahead of BAL-11, so it merged first at 04:54 despite my 04:28 order). Handled on the board by dependencies and ordering; px2ops.py is not changed.
 5. Five tasks failed audit three or more times tonight: TRIG-03, TRIG-14 and BAL-05, plus STR-14 and VIS-07, which the wrap-up holds. TRIG-03 has now reached a rule only you can move.
 6. GUI requests: none open. gui-1796129982 and gui-1796129992 failed (outside the operator's remit) and are item 5.
 7. Disk: 203 GB free on MSI, 358 GB on Winder. AUD-M2 is not alive and not on your roster, as expected.
@@ -101,7 +101,7 @@ Full history: `ops/decisions/SUP.md`.
 ## Decisions taken for you
 
 - **STR-08 now waits for STR-03,** so the build pick runs before a rework that is not on your lists (the loop would otherwise take rework first).
-- **Merge order:** BAL-11, BAL-08, CAD-14, TRIG-20.
+- **Merge order:** BAL-11, BAL-08, CAD-14 (TRIG-20 already merged).
 - **TRIG-03:** left parked. All four ways out change the nut, its brief or its lubrication.
 - **BAL-05:** unparked to a narrow rework instead of being split; the walls-drawn result will be shown as a range.
 - **TRIG-22:** sent back to work without touching any test; the test question is yours (item 4).
