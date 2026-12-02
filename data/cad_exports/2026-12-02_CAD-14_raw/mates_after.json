@@ -1,0 +1,74 @@
+{
+ "mates": {
+  "PX2": {
+   "n": 26,
+   "err": []
+  },
+  "A. Arm": {
+   "n": 26,
+   "err": []
+  },
+  "A. Slider": {
+   "n": 97,
+   "err": []
+  },
+  "A. Handles": {
+   "n": 43,
+   "err": []
+  },
+  "A. Riser": {
+   "n": 46,
+   "err": []
+  },
+  "A. Cam": {
+   "n": 19,
+   "err": []
+  },
+  "MirrorA. Cam": {
+   "n": 15,
+   "err": [
+    [
+     "MirrorA. Cam",
+     "Concentric1",
+     "MateConcentric",
+     48
+    ],
+    [
+     "MirrorA. Cam",
+     "Concentric2",
+     "MateConcentric",
+     48
+    ],
+    [
+     "MirrorA. Cam",
+     "Concentric4",
+     "MateConcentric",
+     48
+    ],
+    [
+     "MirrorA. Cam",
+     "Concentric5",
+     "MateConcentric",
+     48
+    ],
+    [
+     "MirrorA. Cam",
+     "Concentric6",
+     "MateConcentric",
+     48
+    ],
+    [
+     "MirrorA. Cam",
+     "Concentric7",
+     "MateConcentric",
+     48
+    ]
+   ]
+  }
+ },
+ "feature_errors": {
+  "A. Slider-1/PlateSliderV3_M-2": [],
+  "A. Slider-1/SliderSpacer-1": [],
+  "A. Slider-1/PlateSliderV3-4": []
+ }
+}

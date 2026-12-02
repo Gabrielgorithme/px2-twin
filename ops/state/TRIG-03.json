@@ -192,12 +192,33 @@
    "to": "rework",
    "by": "SUP",
    "note": "SUP 02:14, audit TRIG-03.4. Keep A7 geometry and FE as audited; do not reopen them. Fix only: (F1) R9b must pass at the worst stack with every hand-filed 7075 feature at +-0.05 (brief Gate 3), or replace the filed chamfer with a feature whose size is set by milling or by the ground insert; show e <="
+  },
+  {
+   "t": "2026-12-02T03:51:56+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T04:21:13+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "TRIG",
+   "note": "R9c (bond alone <= 10 MPa) fails for the A7 nut at 600 N mu 0.30 on both bonded-length readings, and no geometry inside the A7 nut closes it. At N_ns 983.8 N (TRIG-12 run max), w 6.4: segment rule (judged per SUP 02:14) A7 10.65, A7n 10.32; station rule A7 9.88, A7n 10.07; envelope 985.3: A7n 10.33 "
+  },
+  {
+   "t": "2026-12-02T08:34:25+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "Gabriel 08:30 (request SUP-1796196717) picks option (a), rejects (c) oil on nut-sear. One nut layout change: bonded length >= 4.611 mm + stated margin (R9c passes at 600 N mu 0.30, segment rule and envelope, and at 517 N) AND a geometric hold-down giving equilibrium over the whole dowel travel to s "
   }
  ],
  "branch": "task/TRIG-03",
  "by": "SUP",
- "time": "2026-12-02T02:16:16+01:00",
- "note": "SUP 02:14, audit TRIG-03.4. Keep A7 geometry and FE as audited; do not reopen them. Fix only: (F1) R9b must pass at the worst stack with every hand-filed 7075 feature at +-0.05 (brief Gate 3), or replace the filed chamfer with a feature whose size is set by milling or by the ground insert; show e <= 0.02 is held or carry a stoned e in the band. (F2) a root-radius inspection that bounds the SMALLEST radius across the 6.6 width (gauge at both side faces and the middle, or a microscope profile at both ends against a 0.12 reference blade in view, plus a circular-corner check); the root check uses that guaranteed minimum. (R9c) judge on the audited rework-2 segment rule (10.65 vs 10 now: FAIL); report the station rule beside it; fix by geometry, or park the definition question for Gabriel; never switch definitions to pass. (O1) say the bond-lost root check covers s <= 0.6; list the tipping past s 0.90-1.23 for Gabriel; do not fix it here. (O4) de-duplicate the outline's zero-length segments in local_insert and drop the stale r 0.10 rows. Nothing relaxed; option A kept beside A7.",
+ "time": "2026-12-02T08:34:25+01:00",
+ "note": "Gabriel 08:30 (request SUP-1796196717) picks option (a), rejects (c) oil on nut-sear. One nut layout change: bonded length >= 4.611 mm + stated margin (R9c passes at 600 N mu 0.30, segment rule and envelope, and at 517 N) AND a geometric hold-down giving equilibrium over the whole dowel travel to s 1.345 with the bond lost (O1). Do NOT move the pivot bore (TRIG-14). Levers: relax R11 and/or extend the nut outline; state R11 old/new value, what it protected, rerun everything it fed. Keep pre-hardened ground steel insert (no heat treatment, no microscope measurements) and the audited A7n F1/F2 fixes (R9b re-checked). Nothing else relaxed. See the new acceptance line on the board.",
  "commit": "c7e910e0ec61cc1fc2b13b9c6f60d73ca7c1c2c2",
  "auditor": "AUD-W2"
 }

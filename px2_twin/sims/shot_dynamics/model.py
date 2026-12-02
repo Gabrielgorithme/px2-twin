@@ -46,7 +46,7 @@ from __future__ import annotations
 import math
 from bisect import bisect_right
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Callable
 
 import numpy as np
 from scipy.interpolate import PchipInterpolator, RectBivariateSpline
@@ -356,12 +356,16 @@ def build_family(df_out: Any, vm: Any, secondary_post: tuple[float, float], kink
 
 def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_near: float = 1.0,
                      s_step_far: float = 2.0, beta_neg: float = 6.0, pose_every: int = 3,
-                     band: tuple[float, float] | None = (40.0, 15.0)) -> dict:
+                     band: tuple[float, float] | None = (40.0, 15.0), s_min: float = -25.0,
+                     keep_mask: bool = False) -> dict:
     """delta(beta, s) per primary half on a grid: bow states = the family's points (every one to 12 mm of
     draw, every second beyond) plus poses extrapolated linearly in beta past brace; nock draw s from -25 mm
     to the family's end. Lengths from draw_force's ``_primary_wrap`` with the string bent at the family's
     kink. Grid points where the wrap routine finds no tangent (far from any state the shot visits) are filled
-    by linear extrapolation along s."""
+    by linear extrapolation along s. ``s_min`` (default -25 mm, BAL-03's table) extends the nock range forward of
+    brace for runs that go on after the bolt has left (BAL-11's ring-down). ``keep_mask`` (BAL-11 audit 2, F1) adds
+    ``computed``: True where the wrap routine gave the length, False where the cell was skipped (``band``) or filled,
+    so that a run can stop when it enters extrapolated geometry. Default off: the default table is unchanged."""
     from px2_twin.sims.draw_force.sim import _primary_wrap
 
     p1, s1, tau1 = cam_polyline
@@ -374,7 +378,7 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
     b_neg = np.linspace(-beta_neg, 0.0, 13)[:-1]
     poses = [(float(b), ax[0] + sl_ax * b, ph[0] + sl_ph * b) for b in b_neg]
     poses += [(float(beta[i]), ax[i], ph[i]) for i in idx]
-    s_grid = np.r_[np.arange(-25.0, 20.0, s_step_near), np.arange(20.0, float(s[-1]), s_step_far), float(s[-1])]
+    s_grid = np.r_[np.arange(float(s_min), 20.0, s_step_near), np.arange(20.0, float(s[-1]), s_step_far), float(s[-1])]
     dl = np.full((len(poses), len(s_grid)), np.nan)
     n_skip = 0
     for a, (_b, axle, phi) in enumerate(poses):
@@ -389,6 +393,7 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
             except Exception:  # noqa: BLE001 - no tangent: filled below
                 pass
     n_fill = int(np.isnan(dl).sum()) - n_skip
+    computed = ~np.isnan(dl)
     for a in range(len(poses)):
         row = dl[a]
         good = ~np.isnan(row)
@@ -402,8 +407,11 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
             sj = s_grid[j]
             row[j] = row[g[0]] + lo_sl * (sj - x0) if sj < x0 else (row[g[-1]] + hi_sl * (sj - x1) if sj > x1
                                                                     else np.interp(sj, s_grid[g], row[g]))
-    return {"beta": np.array([p[0] for p in poses]), "s": s_grid, "delta": dl, "filled": n_fill, "skipped": n_skip,
-            "band_mm": list(band) if band is not None else None, "pose_every": pose_every}
+    out = {"beta": np.array([p[0] for p in poses]), "s": s_grid, "delta": dl, "filled": n_fill, "skipped": n_skip,
+           "band_mm": list(band) if band is not None else None, "pose_every": pose_every}
+    if keep_mask:
+        out["computed"] = computed
+    return out
 
 
 def bal02_wrap_table(fam: Family, beta: np.ndarray, like: dict) -> dict:
@@ -647,12 +655,15 @@ def simulate(
     f: Fields, m_bolt_g: float, e_shot_j: float, x_latched_B: float, zeta: float = ZETA_NOMINAL,
     rail_mu: float = RAIL_MU_NOMINAL, limb_loss: float = LIMB_LOSS_NOMINAL, dt_us: float = DT_US_NOMINAL,
     record_every_us: float = 10.0, crossbow_mass_g: float = 1880.79, t_max_ms: float = 40.0,
-    dry_fire_past_brace: bool = False,
+    dry_fire_past_brace: bool = False, drag: Callable[[float, bool], float] | None = None,
 ) -> ShotResult:
     """One shot. e_shot_j: energy above brace held by the bow at release (nut-held latched state); the
     bow starts where U_c - U_brace = e_shot_j. The nock starts at x_latched_B. A dry fire (m_bolt_g 0) stops at
     the nock's brace crossing unless dry_fire_past_brace (then it runs to the bow's first stop, outside the
-    range where the past-brace extrapolation was checked: an indication for BAL-04, not a result)."""
+    range where the past-brace extrapolation was checked: an indication for BAL-04, not a result).
+    drag (BAL-05): optional extra friction on the nock, drag(s_mm, contact) >= 0 in N, opposing the nock's motion
+    (string on the BoltGuide walls, bolt on the trough floor under its real normal force); its work is a loss.
+    None (default) leaves the model exactly as before."""
     fam = f.fam
     ix = f.ix
     r, ky = fam.pin_r, fam.kink_y
@@ -760,10 +771,13 @@ def simulate(
         fr = 0.0
         if contact and mb > 0.0:
             fr = f_fric if sd < 0.0 else (-f_fric if sd > 0.0 else 0.0)
+        if drag is not None:
+            dg = drag(s, contact)
+            fr += dg if sd < 0.0 else (-dg if sd > 0.0 else 0.0)
         m_n = ms + (mb if contact else 0.0)
         s_dd = (f_s + fr - 0.5 * dms * sd * sd) / m_n
         b_dd = (f_b - 0.5 * row[I_DMU] * bd * bd) / mu if mu > 0 else 0.0
-        p_loss = st[6] + (abs(fr * sd) if contact else 0.0)
+        p_loss = st[6] + abs(fr * sd)
         if limb_loss > 0.0:
             p_loss += limb_loss * abs(row[I_DUC]) * math.tanh(bd / v_eta) * bd
         return s_dd, b_dd, p_loss, st

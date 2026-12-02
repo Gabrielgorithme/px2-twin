@@ -1,0 +1,64 @@
+# PX2 Prototype 2 — design lock for Run 2
+
+**Goal of the run:** a machinable Prototype 2 in SolidWorks and numbers that can be trusted. Real over pretty, strong over minimal, numbers first. Progress is measured in closed engineering questions and edited parts, not in documents.
+
+This file is the only place where Gabriel's decisions live for Run 2. A decision written here stays decided: do not reopen it, do not re-derive it. If a result makes the build unsafe or impossible, stop with `needs_human`.
+
+## 1. Rules that never bend
+- **Frame B everywhere** (mm, N, MPa, deg). Convert only through `px2_twin/core/frames.py`.
+- **Every number is labelled** `assumed`, `simulated` or `measured`. "Validated" is reserved for a physical test.
+- **Never lower a threshold, redefine a check or edit a test to pass.** The single authorised test edit is in section 5.
+- **Never delete.** Superseded files move to an `_archive/` folder next to them. Committed files stay under 50 MB.
+- **Frozen files stay frozen:** `frozen_*`, `cad_baseline`, `2026-11-29_baseline.json`, `OneDrive\PX2\Handoff_2026-11-29`. New values go in new presets.
+- **`ops/` is Run 1's record: read it, never write it.** It holds what was learned (reports, audits, the board's acceptance lines). Use it; do not redo it.
+- **The repository is public.** Nothing private, no credentials.
+
+## 2. Build: limbs, cams, strings (STR-14 → STR-03)
+- **Limb strain 0.77 % at full draw** (10⁵ cycles, factor 10 on life). Never relaxed. If no build reaches the energy floor at 0.77 %, stop with the best numbers; Gabriel decides.
+- **The cam is no longer frozen for the build pick** (Gabriel, 12-02 08:30). The build is picked on STR-14's optimised cam; the frozen cam stays as the comparison row. Frozen-cam reference at 0.77 %: 15.89 J stored, 10.33 J at the bolt (η 0.65 `assumed`).
+- **Energy:** more than 11 J at the bolt is the floor. Efficiency first.
+- **Hard limit at the nut: peak string force ≤ 600 N at E 40 GPa**, 517 N nominal, judged at full draw and at the rear stop. The latch is sized for 517 / 600 N and that is never relaxed.
+- **600 N is not a wall for the carriage.** If the chosen build loads hooks, pins or sliders above 600 N, those parts are resized: list each one with its load. Today's build puts 628.6 N on the hooks at the rear stop (E 35, `simulated`).
+- **Hand force ≤ 120 N** at the ArmSpacer grip, hook-held value. Crank 140°. Rear-stop over-travel 1.8 mm.
+- **Limb width:** the widest limb that holds 0.77 % and 600 N; show 25 mm and 30 mm full-width builds side by side. Prefer no rip. Widening the limb stack is allowed if needed.
+- **Bolts:** 154, 250 and about 400 gr, always side by side.
+- **Nut:** NutV2, 6.8 mm wide, 3 mm string groove. Today's CAD string (164.81 mm per half) is the build's.
+- **Limb root:** the 0.85 mm squeeze (0.35 crown + 0.50 TPU) is intended preload. Tip clamp: fit clearance on the 5.0 mm slot and both exit edges radiused.
+
+## 3. Trigger (TRIG-14, TRIG-23 → TRIG-03 → TRIG-CHK1, TRIG-CHK2 → CAD)
+- **Gabriel, 12-02 10:05: the trigger parts go to CAD only after a final check.** After TRIG-03 fixes the nut layout, two bounded verification tasks run on it: TRIG-CHK1 (every latch rule at 517 and 600 N, contact stress on the sear edge, tolerances) and TRIG-CHK2 (nut closing on the real midarm eye, insert peel, thin sections). They verify; they do not redesign and they edit no rule. A failure goes to Gabriel as a decision card. **Only the trigger's CAD task waits for them**: cams, limbs, carriage and bolt guide go to CAD as soon as their own tasks are done.
+- Known before the check: the trigger pull is 36–39 N at μ 0.15 on every route, against a 15–30 N target and a 45 N cap (`simulated`).
+- **TRIG-03 is one nut layout change**, done by Gabriel with one agent:
+  - bonded insert length ≥ 4.611 mm plus a stated margin (A7n has 4.471), so that the bond alone stays ≤ 10 MPa (R9c) at 600 N, μ 0.30, and at 517 N;
+  - **epoxy-only retention at the end of release (Gabriel, 12-02 20:40: no geometric hold-down)** — the adhesive bond carries peel past s > 0.90 mm (`TRIG-CHK2` owns bond peel verification); the bond-lost root check stays as written for s <= 0.6 mm;
+  - **the pivot bore does not move** (z 16.0, as built). The length comes from R11 and/or the nut outline: state R11's old and new value and what it protected, and rerun what it fed;
+  - insert ground from pre-hardened stock, no heat treatment; the audited A7n F1/F2 fixes are kept;
+  - the route (which nut outline) is fixed in the same sitting, from TRIG-14's tables.
+- **Oil:** allowed on the sear–trigger contact. **Rejected on the nut–sear contact.**
+- **Materials:** nut 7075-T6, sear 4140 steel, triggers as the twin advises. The CAD still assigns 6061-T6 to all of them; the CAD task corrects that.
+
+## 4. Carriage pin (CAD-16 → TRIG-22)
+- The Ø3 rear pin is overstressed: 524–1104 MPa at 517 N and 626–1318 MPa at the rear stop, against 500 (`simulated` loads, limit `assumed`).
+- CAD-16's read (12-02 08:51): a 6.2 mm slot fits all four slotted plates (least wall 2.9 mm; 1.43 mm at the MidPlateV2 rear-stop end over half its thickness). A Ø5 bore leaves 1.00 mm in the PlateSliderV3 boss (R 3.5) and 1.50 mm in the midarm eye (R 4.0): **Ø5 needs both grown.**
+- Gabriel, 12-02 08:37: going to Ø4 or Ø5 needs a slight redesign of the slotted plates and a new iglidur cushion for the new slot.
+- TRIG-22 therefore compares Ø4, Ø5 and the fallback A6 with every part change each one forces, and recommends one. Any loaded wall under 2.0 mm is flagged with its number.
+
+## 5. The one authorised test edit (Gabriel, 12-02 08:30)
+In TRIG-22 only: scope the `slider_beam` all-PASS test to its 3 original rows and add the 2 rear-pin FAIL rows to golden. Nothing else in tests or checks changes. Quote this paragraph in the commit message.
+
+## 6. SolidWorks (tasks marked `needs_sw`)
+- **Backup first:** a zip of the CAD folder before the first edit; its path goes in the result block.
+- Edit the originating feature or dimension, never a patch cut. Save after each feature (the PC is short on memory). Never rename a file or change a file title. Never delete a file.
+- **End with zero rebuild errors and no missing mates.** If you cannot get there, restore from the backup and stop with `needs_human`, giving Gabriel the geometry as a dimension table in frame B so he can apply it himself. He said so for the cams: try the CAD; if it is too hard, hand him the geometry.
+- If SolidWorks or its MCP connection stops answering, stop at once with `needs_human` and say so. Do not retry silently.
+- Commit a change log under `docs/cad/` and a new snapshot under `data/cad_snapshots/`.
+- **Gabriel's own edits**, done by him before the final export: `MirrorA.Cam` (in MirrorComponent1 step 2, untick "create opposite hand" for the fasteners and the 6x25 dowel, then repair Concentric1, 2, 4, 5, 6, 7); `PlateMidarmV2` top-edge stow relief 4.0°, ≥ 2.47 mm.
+- **BoltGuide walls** cut below the string line (BAL-05): allowed, low stakes, done last. It never blocks another task.
+
+## 7. Order of work
+1. Close what Run 1 left open on its branches: CAD-16, TRIG-14, STR-14, STR-16, TRIG-22.
+2. Decide: STR-03 (build pick), TRIG-03 (nut layout, with Gabriel).
+3. Size and verify on what was decided: STR-08, BAL-04, TRIG-CHK1, TRIG-CHK2.
+4. Cut the CAD, one area at a time, then verify and export.
+
+Not in this run: the 3D showcase, refactors, efficiency tweaks under 5 %, anything not in `run2/QUEUE.json`. Ideas go in the `ideas` field of your result block, one line each.

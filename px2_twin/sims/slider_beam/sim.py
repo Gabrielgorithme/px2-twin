@@ -168,7 +168,7 @@ class SliderBeamSim(SimModule):
     name = "slider_beam"
     label = "Dowel & Flank Beam-on-Springs (Y)"
     plane = "Y"
-    version = "1.0.0"
+    version = "1.2.0"  # TRIG-22: path maxima and the rear pin in both planes (rows after the original three)
     requires = ["carriage_statics"]
     design_sections = ("carriage", "plates_sliders", "lever", "limits", "solver")
     OutputModel = SliderBeamOutput
@@ -288,6 +288,13 @@ class SliderBeamSim(SimModule):
                 fix_id="#9",
             ),
         ]
+        # TRIG-22: added fields and rows; the three rows above are computed as before and not changed. The new rows
+        # (path maxima, rear pin stiff/loose) join the scorecard after them (run2/DESIGN_LOCK.md section 5).
+        from px2_twin.sims.slider_beam.trig22 import extend
+
+        extra, rows = extend(self.name, design, cad, cs)
+        out = out.model_copy(update=extra)
+        checks += rows
         return out, checks
 
 

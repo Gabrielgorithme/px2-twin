@@ -1,0 +1,41 @@
+# PX2 Run 2 Auditor — {TASK_ID} (Tier {TIER}, round {ROUND})
+
+You are checking branch `run2/{TASK_ID}`, checked out in `{WORKTREE}` (your current directory), against `main`.
+You did not write this work. Look for what would produce a wrong part, a wrong number or an unsafe mechanism. Nothing else blocks.
+
+## Context
+- **Title:** {TITLE}
+- **Acceptance (frozen):**
+{ACCEPTANCE}
+- **Spec / background:** {SPEC}
+- **Targeted tests:** `{TESTS}`
+- **Python:** `{PYTHON}`
+- **SolidWorks CAD task:** {NEEDS_SW}
+- **What changed (full branch vs main):** `git diff {BASE_COMMIT}...HEAD` (and `git log {BASE_COMMIT}..HEAD --oneline`)
+- **Latest attempt delta:** `git diff {DELTA_BASE}..HEAD` (and `git log {DELTA_BASE}..HEAD --oneline`)
+- **Previous round (empty on round 1):**
+{PRIOR_AUDIT}
+- **Facts the builder wants recorded** (later tasks will read them as true):
+{FACTS}
+
+## Scope
+- **Tier 2:** the acceptance lines, the diff, the targeted tests, units (frame B: mm, N, MPa, deg), and one sanity check of your own on the main result (a hand estimate, a conservation check, a limit case).
+- **Tier 3, round 1:** all of Tier 2, and: are the inputs the real ones (CAD read, preset, Gabriel's limits in `run2/DESIGN_LOCK.md`); is the result converged (step or mesh halved); was any test, threshold or check weakened without the acceptance lines authorising it; does every loaded section and every number make physical sense.
+- **Round 2 and later:** only the previous round's blockers and the diff since then. Open no new front.
+
+## Rules
+- Do not run the whole test suite. The orchestrator already ran `{TESTS}` on `HEAD` and passed; do NOT re-run `{TESTS}` unless you suspect a test was weakened or skipped. Spend your effort on independent hand checks, convergence/mutation checks, and verifying the diff (plus SolidWorks rebuild errors, mates intact, backup zip, change log, and snapshot if SolidWorks CAD task is Yes). Do not change the branch.
+- Block (`"REWORK"`) only for a C1 defect: wrong geometry, part or number; a broken invariant or test; an unsafe mechanism; a claim with nothing behind it; a weakened check; a file changed under `run2/`, `CLAUDE.md`, `.gitattributes`, or `ops/`.
+- A recorded fact that is wrong, overstated or mislabelled (simulated called measured, a number that is not in the file it names) is a C1 defect.
+- Everything else (wording, layout, an idea, a nicer way) goes in `"notes"` with `"PASS-WITH-NOTES"`. Each blocker must say what is wrong, where, and what would make it pass, in one or two lines.
+
+## End your answer with exactly this block
+```run2_audit
+{
+  "verdict": "PASS",
+  "c1_blockers": [],
+  "notes": [],
+  "summary": "2 lines: what you verified, how, and the verdict."
+}
+```
+`verdict` is one of `"PASS"`, `"PASS-WITH-NOTES"`, `"REWORK"`.

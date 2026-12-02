@@ -12,8 +12,12 @@ key keeps its meaning):
   * Layers: when latch_contact outputs `sear_vs_nut_rings_rel_B` (a forked sear whose cheeks sit outside the nut's y
     band), the nut-sear contact metrics, the as-machined neighbour overlap between nut and sear, and the nut-sear
     zoom render use those rings instead of the full sear outline. Single-layer designs are unchanged.
-  * `*_nearest_convex_corner_windowed_mm`: corner = convex turn >= 30 deg within 0.25 mm of boundary (same rule as
-    the twin's latch_corner_contact). The original vertex test misses discretised edge breaks and small radii.
+  * `*_nearest_convex_corner_windowed_mm`: corner = convex turn >= 30 deg within 0.25 mm of boundary (the twin's
+    vertex measure, on the k = 1 outlines). The original vertex test misses discretised edge breaks and small radii.
+    TRIG-20: since Gabriel's decision A (2026-12-01) the twin's latch_corner_contact measures R1 / R3 / R4 along the
+    true flat to the edge-break tangent point wherever the spec carries the generator's features; that figure is
+    reported as `corner_measure` (the sim's unrounded outputs) and, per key frame, `corner_true_*` (the frame's own
+    values, present on held trigger-pull frames). The windowed vertex figures stay as they were.
   * `*_tooth_dia_near_contact_mm`: largest inscribed circle whose edge passes within 0.5 mm of the contact. The
     original `*_inscribed_dia_r0.5_mm` caps at 1.0 mm by construction (centres within 0.5 mm of a boundary point).
   * Tolerance sweep: `converged_refined` re-runs at half travel step AND half trigger step and accepts a break
@@ -333,8 +337,14 @@ def main():
     report = {"preset": a.preset, "captured": lc["captured"], "released": lc["released"],
               "break_deg": lc["sear_break_deg"], "neutral_deg": lc["trigger_neutral_angle_deg"],
               "pull_N": lc["peak_trigger_pull_N"], "frames": {}}
+    report["corner_measure"] = {k: lc.get(k) for k in (
+        "corner_measure_R1", "corner_measure_R3_R4", "corner_R1_latch_mm", "corner_R3_latch_mm", "corner_R4_mm",
+        "corner_R1_window_mm", "corner_vertex_R1_latch_mm", "corner_vertex_R3_latch_mm", "corner_vertex_R4_mm",
+        "corner_vertex_R1_window_mm", "corner_export_facet_k")}
     for nm, f in key_frames(lc).items():
         report["frames"][nm] = {"contacts": contact_metrics(lc, f),
+                                "corner_true": {k: f.get(k) for k in ("corner_true_ns_mm", "corner_true_ns_at",
+                                                                      "corner_true_st_mm", "corner_true_st_at")},
                                 "as_machined": as_machined_delta(lc, f, a.tool_r, a.edge_break)}
     report["render"] = str(render(lc, out, a.preset))
     if a.tol:

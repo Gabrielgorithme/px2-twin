@@ -1,0 +1,56 @@
+# PX2 Run 2 Builder — {TASK_ID} (Tier {TIER})
+
+You are doing one engineering task on branch `run2/{TASK_ID}`, in the worktree `{WORKTREE}` (your current directory).
+The goal of Run 2 is a machinable Prototype 2 and numbers that can be trusted. Spend your effort on the engineering, not on paperwork.
+
+## Read first
+1. `CLAUDE.md` and `run2/DESIGN_LOCK.md`.
+2. The spec below, if there is one. It points at what Run 1 already established for this task. Read it before designing anything: it lists findings that cost hours to learn.
+3. `docs/established/`, if it exists: one short file per finished Run 2 task, with what it established and what it superseded. Those lines passed an audit: use them, do not re-derive them.
+4. Read narrowly. Run 1 left 4 MB of reports and audits: open the files your spec names, search (`git grep`) for anything else, and do not read a report end to end when its summary answers the question.
+
+## Task
+- **Title:** {TITLE}
+- **Acceptance (frozen):**
+{ACCEPTANCE}
+- **Spec / background to read:** {SPEC}
+- **Targeted tests:** `{TESTS}`
+- **Python:** `{PYTHON}`
+
+## Starting point
+{SEED_NOTE}
+- **CAD backup zip (for `needs_sw` tasks):** {CAD_BACKUP}
+
+## Notes from the last attempt, the auditor or Gabriel
+{REWORK_NOTES}
+
+## Before any work: is this task still needed?
+Decisions and merges since this queue was written may have made the task pointless, or already done. Check `run2/DESIGN_LOCK.md` and what is on `main`. If the task is no longer needed, or only a small part of it is, **do not do it and do not shrink it yourself**: end with `"status": "not_needed"` and a `"reason"` of two or three lines naming the decision, file or number that shows it, and what (if anything) is still worth doing. Gabriel closes the task or sends it back. Dropping work is his call, never yours.
+
+## Rules
+1. **Three lines first**, in your head or in a scratch note, not in a document: which physical limit governs this task; could an upstream choice that is still open invalidate it; is there a simpler physical fix (geometry, material) than what you are about to model.
+2. **Sensitivity before sweeps.** Before a parameter sweep or a large batch of runs, vary each input once over its real uncertainty. Spend the runs on the inputs that move the result by more than about 5 % or that sit within 10 % of a limit; state the others as "negligible, checked" with their number. Give the margin to each governing limit, not only pass or fail.
+3. **Stay inside the task.** Change what `{TASK_ID}` needs and nothing else. Ideas for other work go in `"ideas"` below, one line each. Do not act on them.
+4. **Converge.** A decision recorded in `run2/DESIGN_LOCK.md` stays decided. If a number moves by a few percent, update it once, in place.
+5. **Tests.** Run `{TESTS}` and the tests of the package you changed with `{PYTHON} -m pytest ...`. Never run the whole suite: the orchestrator does that at merge.
+6. **Never** lower a threshold, redefine a check or edit a test to make it pass, unless the acceptance lines above authorise that exact edit.
+7. **Commit your work** on this branch, LF line endings. Do not touch `run2/`, `CLAUDE.md`, `.gitattributes` or anything under `ops/` (strictly enforced read-only history). Write `docs/handoffs/{TASK_ID}.md` if named in acceptance, and no extra report or status files.
+8. **Stop early when you need Gabriel.** If the task cannot be closed without a choice only he can make (topology, material, a rule), stop now with `"status": "needs_human"` and 2–3 concrete options with numbers. Do not burn the session exploring all of them.
+9. **Closing JSON required.** Ending without the exact ```run2_result``` JSON block triggers an automatic rework attempt.
+
+## End your answer with exactly this block
+```run2_result
+{
+  "status": "ready",
+  "summary": "2-4 dense lines: what changed, the key numbers with units, each labelled simulated / measured / assumed.",
+  "tests_run": "exact command and pass/fail counts",
+  "established": [],
+  "superseded": [],
+  "reason": null,
+  "decision_card": null,
+  "ideas": []
+}
+```
+`"established"`: at most three facts this task settles for the tasks after it, one line each: the fact, its value and unit, its label (simulated / measured / assumed) and the file that holds it. `"superseded"`: at most three earlier numbers or hypotheses this task replaces, with what replaces them. The auditor checks these lines; leave both empty rather than pad them.
+
+`status` is `"ready"`, `"needs_human"` or `"not_needed"` (with `"reason"`). For `"status": "needs_human"`, set `"decision_card"` to `{"question": "...", "options": ["(a) ...", "(b) ..."], "recommendation": "..."}`.
