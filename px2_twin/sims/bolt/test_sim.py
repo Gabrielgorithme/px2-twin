@@ -229,3 +229,30 @@ def test_editing_the_bolt_file_changes_the_cache_key(tmp_path):
     s = _variant(tmp_path, length_mm=13.0)
     assert s.design_cache_slice(design) != k0
     assert SIM.design_cache_slice(design) == k0
+
+
+def test_ea_sweep_file_and_the_diameter_pick():
+    """docs/ballistics/bolt_bal03_ea_sweep.txt feeds bolt.md sections 3 and 5 (audit BAL-08.3 F6): forces, moments and
+    hold-downs across string EA 150-600 kN and zeta 0.02-0.2. Check one stiff-end row against BAL-03's model, and that
+    the Ø5 pick (smallest largest moment) holds on every row of the file."""
+    from pathlib import Path
+
+    from px2_twin.sims.shot_dynamics.build import solve_family
+    from px2_twin.sims.shot_dynamics.model import simulate
+
+    txt = (Path(__file__).resolve().parents[3] / "docs" / "ballistics" / "bolt_bal03_ea_sweep.txt").read_text("utf-8")
+    rows = [[c.strip() for c in ln.split("|")] for ln in txt.splitlines() if ln.count("|") == 14 and " B" in ln]
+    assert len(rows) == 27  # 3 EA x 3 zeta x 3 masses
+    for r in rows:
+        d5, d6, d7 = float(r[8]), float(r[10]), float(r[11])
+        assert d5 < d6 < d7, r
+    row = next(r for r in rows if r[0] == "600" and r[1] == "0.05" and r[2] == "B400")
+    fam = solve_family(load_preset("frozen_2026_11_29"), load_snapshot(), 0.585, 3.5236)
+    res = simulate(fam.fields(600e3), 25.927, 19.567, X_LATCH, zeta=0.05, dt_us=0.5, record_every_us=0.5)
+    h = res.history
+    v, t, c = np.array(h["v_bolt_mps"]), np.array(h["t_s"]), np.array(h["contact"], bool)
+    F = 25.927e-3 * np.gradient(v, t)
+    tr = h["bolt_s_mm"][0] - np.array(h["bolt_s_mm"])
+    f_snap = F[c & (tr < 0.99)].max()
+    assert abs(f_snap - float(row[4].split("@")[0])) < 1.0
+    assert f_snap > 600.0  # the stiff end of the band exceeds the 600 N nut-overload case (bolt.md section 5)

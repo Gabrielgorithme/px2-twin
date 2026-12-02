@@ -39,8 +39,8 @@ from px2_twin.sims.shot_energy.energy import ShotPath, launch
 from px2_twin.sims.shot_energy.masses import latest_cad_export, load_mass_model, virtual_mass
 from px2_twin.sims.shot_energy.sim import SIM as SHOT
 
-# BAL-03 as submitted (task/BAL-03 63c71c9, rework 3, ops/reports/BAL-03.md, build case: STR-11 string,
-# E 19.567 J, nock half width 1.25 sharp, EA 300 kN). NOT merged, NOT audited: quoted for comparison, not computed here.
+# BAL-03 (63c71c9, merged on main after audit BAL-03.3 passed; ops/reports/BAL-03.md, build case: STR-11 string,
+# E 19.567 J, nock half width 1.25 sharp, EA 300 kN). Quoted for comparison, not computed here.
 BAL03_SUBMITTED = {154: (58.388, 17.010, 0.869), 250: (47.451, 18.237, 0.932), 400: (38.084, 18.797, 0.961)}
 
 
@@ -83,7 +83,7 @@ def main(preset: str = "frozen_2026_11_29") -> str:
     print()
     print("## 3. The three bolts side by side (EA 300 kN, zeta 0.05)")
     print("  id    material      L mm   mass g   gr     CoM mm  FOC %   tip x_B | v m/s (fps)    KE J    eff    method   "
-          "left in bow J  T peak N/half | 65 % placeholder: KE J, v m/s | BAL-03 submitted (not merged): v, KE, eff")
+          "left in bow J  T peak N/half | 65 % placeholder: KE J, v m/s | BAL-03 (merged, 63c71c9): v, KE, eff")
     for r in res.rows:
         b3 = BAL03_SUBMITTED.get(int(r.target_gr))
         print(f"  {r.id} {r.material:13s} {r.length_mm:6.1f} {r.mass_g:7.3f} {r.mass_gr:6.1f} {r.com_from_nock_mm:7.1f} "
