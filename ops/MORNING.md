@@ -1,12 +1,12 @@
-# PX2 — 2026-12-02 10:05
-Run 1 is draining on your 08:51 order. CAD-16 is in audit with AUD-M, and TRIG-14 is still running on TRIG. Once both are audited (and merged if they pass), nothing else can start in Run 1. Your 08:30 answers are recorded for Run 2.
+# PX2 — 2026-12-02 10:35
+Run 1 is draining on your 08:51 order. TRIG-14 was submitted at 10:11 and waits for AUD-M, which is still auditing CAD-16. Once both are audited (and merged if they pass), nothing else can start in Run 1. Your 08:30 answers are recorded for Run 2.
 
 Full history: `ops/decisions/SUP.md`.
 
 ## Needs you
 
 1. **Trigger chain (TRIG-03 → TRIG-21 → TRIG-09 → TRIG-10 → CAD-05 → CAD-07): held for Run 2.**
-   - TRIG-14 is running on MSI and will be audited by AUD-M. It is now behind HOLD-WRAPUP. If it fails audit, it stays in rework with its branch and audit note, and TRIG does not pick it up again.
+   - TRIG-14 was submitted at 10:11. All 478 runs were redone on the merged simulator. The as-built latch does not hold. The sear tail fails on 6061 (163.8 MPa against 138; it passes on 7075 or with the tail 0.15 mm wider). Route (b) is still the pick. It waits for AUD-M and is behind HOLD-WRAPUP. If it fails audit, it stays in rework with its branch and audit note, and TRIG does not pick it up again.
    - TRIG-03 is held. Its rework note carries your option (a): bonded length ≥ 4.611 mm plus margin (A7n has 4.471), a geometric hold-down to s 1.345, the bore fixed, no oil. TRIG-23 (pull arm 9.0831 → 8.083 mm, step drift up to 0.0039°) is held too.
    - R8 fails at μ 0.15 on every route (route b 36.20 N, route c 39.23 N, against 30 N at 517 N, `simulated`). The route pick waits for TRIG-14.
 2. **Build (STR-14 → STR-03 → CAD-06, then STR-04): held for Run 2.**
@@ -53,8 +53,8 @@ Full history: `ops/decisions/SUP.md`.
 
 ## In progress
 
-- **AUD-M:** auditing CAD-16 (since 08:55, still running at 09:58, heartbeat fresh).
-- **TRIG:** TRIG-14 running (regeneration on MSI, `audit_out/trig14r5`, heartbeat 09:58). 14 of 478 latch runs hit MemoryError at 2 workers; TRIG is rerunning them on 1 worker, so it will be slower. After it submits, TRIG has nothing it can start.
+- **AUD-M:** auditing CAD-16 (since 08:55, heartbeat 10:33). The auditor's own SolidWorks edge-sampling script ran for more than 66 min; SolidWorks is still answering. TRIG-14 is next in the queue.
+- **TRIG:** TRIG-14 submitted at 10:11 (`audit_out/trig14r5`; the 14 MemoryError runs were redone on 1 worker, 0 errors). The TRIG loop was removed from the roster at 10:15 (drain).
 - **CAD:** loop removed after CAD-16 (drain).
 - **STR, BAL, CORE, VIS:** no loop. STR-16 `doing`, STR-08 rework, BAL-04 ready; all of them wait for Run 2.
 
@@ -75,4 +75,4 @@ Full history: `ops/decisions/SUP.md`.
 ## Usage
 
 - No session has failed on a usage limit, and I have paused no lane.
-- MSI runs SUP, AUD-M and TRIG. CAD was removed by the drain.
+- MSI runs SUP and AUD-M only. CAD and TRIG were removed by the drain.
