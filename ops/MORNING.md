@@ -1,4 +1,4 @@
-# PX2 — 2026-12-02 09:05
+# PX2 — 2026-12-02 09:35
 Run 1 is draining on your 08:51 order. CAD-16 is in audit with AUD-M, and TRIG-14 is still running on TRIG. Once both are audited (and merged if they pass), nothing else can start in Run 1. Your 08:30 answers are recorded for Run 2.
 
 Full history: `ops/decisions/SUP.md`.
@@ -53,8 +53,8 @@ Full history: `ops/decisions/SUP.md`.
 
 ## In progress
 
-- **AUD-M:** auditing CAD-16 (since 08:55).
-- **TRIG:** TRIG-14 running (regeneration on MSI, `audit_out/trig14r5`). After it submits, TRIG has nothing it can start.
+- **AUD-M:** auditing CAD-16 (since 08:55, still running at 09:33).
+- **TRIG:** TRIG-14 running (regeneration on MSI, `audit_out/trig14r5`, heartbeat 09:33). After it submits, TRIG has nothing it can start.
 - **CAD:** loop removed after CAD-16 (drain).
 - **STR, BAL, CORE, VIS:** no loop. STR-16 `doing`, STR-08 rework, BAL-04 ready; all of them wait for Run 2.
 
