@@ -7,6 +7,11 @@ default and its outputs are unchanged), study `losses_study.py`, tests `test_los
 after audit BAL-11.1: §6 (EA band), §7 (strain per shot), §8 (convergence; BAL-03's peaks neither confirmed nor
 bounded), §9 (segments that push) are rewritten; §2 notes the departure from BAL-06's hysteresis. The first
 submission is in `_archive/losses.audit1.md` and `_archive/losses_study_frozen_2026_11_29.audit1.txt`.
+Third submission, after audit BAL-11.2: §7 and the strain part of §8 are rewritten. The ring-down now runs on a
+stretch table computed everywhere it goes, with a guard on extrapolated cells, and on an energy-consistent string
+grid. §1–6 and the study's sections 1–4 and 6–8 are unchanged. The second submission is in
+`_archive/losses.audit2.md` and `_archive/losses_study_frozen_2026_11_29.audit2.txt`. The study now takes about
+860 s on Winder.
 
 **Everything here is an estimate. It is `simulated` on `assumed` inputs (masses BAL-01, EA, ζ, μ, loss factor,
 E 35 GPa), and none of it is validated.** Build case is BAL-03's: frozen preset, STR-11 build string, nock kink
@@ -181,42 +186,110 @@ of `limb_xy`, plus the modal curvature. The curvature gives 0.953 % at full draw
 (audit observation 2: −6 %, it under-reads the positive strain; the reversed strain comes from the modes and is
 barely affected).
 
-**Per shot (audit BAL-11.1 F1).** The first submission counted reversals in a 20 ms window. The run now goes on
-from departure (or the brace crossing in dry fire) until no limb node has reversed by more than a quarter of the
-running peak for 15 ms ("rung down"), capped at 150 ms. Once free, the nock swings forward of brace, as far as
-58 mm at 154 gr and 316 mm at 250 gr in this plan-view model. BAL-03's stretch table stops at 25 mm forward of
-brace, and its polynomial extension beyond that is meaningless (δ = −26 000 mm at β 1, s −300). So these runs use
-the same table built to 400 mm forward (`build_wrap_table(s_min=-400)`, about 7 s). Every bolt departure is
-unchanged by that table to 1e-9. A run stops, flagged, if its energy residual leaves 0.1 % of E (19.6 mJ) or the
-state leaves the tables. **The long windows of the first submission and of the audit (20 ms and more) partly ran
-on the meaningless extension:** at 250 and 400 gr and in dry fire the nock left the 25 mm table about 13 ms after
-release.
+**Per shot (audits BAL-11.1 F1 and BAL-11.2 F1; third submission).** The run goes on from departure (or the
+brace crossing in dry fire) until no limb node has reversed by more than a quarter of the running peak for 15 ms
+("rung down"), capped at 150 ms. It stops, flagged, if:
+- the energy residual leaves 0.1 % of E (19.6 mJ);
+- the state leaves the stretch table;
+- the state enters a grid cell where the wrap routine did not compute the length.
+
+Two things in the second submission were wrong, and both are fixed.
+
+**1. The stretch table it rang down on was extrapolated where the runs went (audit BAL-11.2 F1).**
+- BAL-03's table computes the wrap only within a band of −40 / +15 mm of draw around each bow state's static
+  draw. It fills the rest by linear extrapolation along s.
+- After departure the string re-draws the bow by up to several mm of β while the nock sits forward of brace.
+  That is outside the band. There the table showed a slack string where the true one is stretched by up to
+  200 mm, and the nock "coasted" 58–316 mm forward.
+- With the exact wrap the nock goes no further forward of brace than **18 mm at 154 gr, 38 mm at 250 and
+  400 gr, 51 mm in dry fire**.
+- The ring-down runs now use a table computed at every grid point to 150 mm forward:
+  `build_wrap_table(s_min=-150, band=None, keep_mask=True)`, about 25 s to build.
+- The table carries a mask of the cells the wrap routine computed. A run stops on any state in a cell it did
+  not compute (no tangent).
+- On the old banded table to 400 mm that guard trips (`test_ringdown_stops_on_extrapolated_geometry`).
+
+**2. The residual of the long runs crept up to the tolerance.**
+- On the exact table, the nominal 154 and 250 gr runs reached 19.6 mJ at 82 and 88 ms, before they rang down
+  (study §5, `strain_oldslopes`).
+- A run without string segments closes to 0.015 mJ, so the string grid was the source. Its anchor B(β) and
+  added mass were linear in β, but their derivatives came from centred differences. The derivative was not the
+  derivative of the interpolant, so the force was not the gradient of the potential counted.
+- The ring-down runs now use `seg_hermite`: B and the added mass are cubic Hermites, and their derivatives come
+  from the same cubic. Every bolt ring-down then closes within **0.9 mJ** and rings down.
+- The runs that stop at BAL-03's end keep the original grid (residual ≤ 4.4 mJ there). Study §1–4 are
+  unchanged byte for byte.
+- Tried and dropped:
+  - plain cell slopes: exact, but they jump at the nodes; dry-fire residual 14.7 / 25.2 / 3.6 mJ at dt 0.5 /
+    0.25 / 0.125 µs;
+  - a PCHIP B(β): dry fire 1.3 / 21.4 mJ at dt 0.5 / 0.25 µs.
 
 | all nominal | peak reversed strain | as fraction of full-draw strain (0.953 %) | reversals above half of it, per shot | run | max + strain after departure | strain range at that node |
 |---|---|---|---|---|---|---|
-| 154 gr | **0.096 %** (0.095–0.108) | 0.10 | **69** (51–83) | rung down at 122 ms | 0.361 % (root) | 0.226 % |
-| 250 gr | 0.071 % | 0.075 | 13 | rung down at 38 ms | 0.263 % | 0.172 % |
-| 400 gr | 0.054 % | 0.056 | 25 | rung down at 120 ms | 0.225 % | 0.131 % |
-| dry fire (indication) | **0.31 %** (0.30–0.33) | 0.32 | **≥ 26** (24–40, not rung down) | stopped 13–17 ms after brace | 0.942 % | 0.67–0.69 %; the root also reverses to −0.215 % |
-| static shapes only, 154 gr / dry | 0.014 % / 0.011 % | – | – | – | 0.33 % / 0.79 % | – |
+| 154 gr | **0.098 %** (0.098–0.107) | 0.10 | **49** (40–75) | rung down at 104 ms | 0.361 % (root) | 0.229 % |
+| 250 gr | **0.084 %** | 0.088 | **34** | rung down at 105 ms | 0.263 % | 0.190 % |
+| 400 gr | **0.033 %** | 0.035 | **36** | rung down at 90 ms | 0.213 % | 0.105 % |
+| dry fire (indication) | **0.31 %** (0.28–0.31) | 0.32 | **≥ 26** (lower bound) | stopped 7 ms after brace (extrapolated cell) | 0.907 % | 0.67 %; the root also reverses to −0.215 % |
+| static shapes only, 154 gr / dry | 0.014 % / 0.011 % | – | – | – | 0.33 % / 0.60 % | – |
 
-Brackets: the spread over every refinement and over the no-push string (§8, §9). All at the tip clamp node, 182 mm
-from the root clamp.
+Brackets: the spread over every refinement (§8). Every figure is at the tip clamp node, 182 mm from the root clamp.
+The 250 and 400 gr rows were not refined.
 
-- **Against STR-05's allowable** (fully reversed, R = −1, 1e5 cycles, 0.78 %, `assumed`, literature): the
-  ringing's own amplitude at the node is half the range, 0.11 % at 154 gr and 0.34 % in dry fire. Each shot also
-  carries the 0 → 1.0 % draw cycle. Turning this into a life in shots is STR-07's job.
-- **The count is the weak number.** At 154 gr it is 69 at the nominal and 67–83 over modes, elements and dt.
-  With segments that cannot push it drops to 51. It depends on the modal damping (ζ about 0.01, from Jamaludin's
-  η held above 320 Hz) and on the clamp being rigid. A softer real clamp lowers the peak at that node, so the peak
-  is an upper estimate there.
-- **Dry fire is not per shot.** Past brace the bow runs on BAL-03's extrapolated poses (to β −3.8 mm, checked only
-  to −1.6 mm by audit BAL-03.1), and the free nock swings 220–400 mm forward of brace. A real string would hit
-  whatever is in front of it first. Every dry-fire run either left the 400 mm table (24 ms) or let its residual
-  exceed 0.1 % of E (20–21 ms) before ringing down. The count is a lower bound over the first 13–17 ms after brace.
-  The peak (0.30–0.33 %) comes in the first few ms and is the usable figure. It moves +6 % at dt 0.125 µs.
-- The static-shape runs (no modes) reverse by only 0.01 %. Their counts (53–135) are above half of a negligible
-  peak and mean nothing.
+**What changed from the second submission:**
+
+| bolt | second submission: peak / count | now: peak / count |
+|---|---|---|
+| 154 gr | 0.096 % / 69 | 0.098 % / 49 |
+| 250 gr | 0.071 % / 13 | 0.084 % / 34 |
+| 400 gr | 0.054 % / 25 | **0.033 % / 36** |
+
+The second submission's 400 gr peak came after the nock had entered the extrapolated region. The audit's
+band-free reruns, without the string-grid fix, gave 0.0967 / 0.0863 / 0.0332 % at 154 / 250 / 400 gr: the same
+peaks within 3 %.
+
+**How the count closes.** Every bolt run rang down: for 15 ms no node reversed by more than a quarter of the peak.
+- In the last 10 ms of each run the largest reversal is 0.016 % at 154 and 250 gr and 0.000 % at 400 gr, under a
+  fifth of the peak.
+- The last reversal above half came 75 / 55 / 59 ms after departure (154 / 250 / 400 gr), at least 15 ms before
+  the run's end.
+- Nothing feeds the ringing once the bolt has left, so no further reversal above half is coming within this model.
+
+**Against STR-05's allowable** (fully reversed, R = −1, 1e5 cycles, 0.78 %, `assumed`, literature):
+- The ringing's own amplitude at the node is half the range: 0.11 % at 154 gr, 0.34 % in dry fire.
+- Each shot also carries the 0 → 1.0 % draw cycle.
+- Turning this into a life in shots is STR-07's job.
+
+**The count is the weak number.**
+- At 154 gr it is 49 at the nominal and spreads over 40–75 across modes, elements, segments and dt.
+- It drifts upward as dt shrinks: 49 / 55 / 66 at 0.5 / 0.25 / 0.125 µs, while the peak holds at 0.0980 /
+  0.0976 / 0.0976 %.
+- The count asks how many slowly decaying cycles stay above a fixed threshold, half the peak. Near that
+  threshold a small change in the decay moves many cycles across it.
+- It also depends on the modal damping (ζ about 0.01, from Jamaludin's η held above 320 Hz) and on the clamp
+  being rigid.
+- **For a fatigue count, use the top of the band (75 at 154 gr)**, or let STR-07 take the amplitude history.
+- The peak is the robust figure. A softer real clamp would lower the peak at that node, so the peak is an upper
+  estimate there.
+
+**Dry fire is not per shot.**
+- Past brace the bow runs on BAL-03's extrapolated poses, to β −3.8 mm. Audit BAL-03.1 checked them only to
+  −1.6 mm.
+- After the brace crossing the string re-draws the bow to **β 69 mm, near full draw**, with the nock 51 mm
+  forward of brace.
+- At 14.4 ms after release the state reaches cells where the wrap routine finds no tangent, and the run stops.
+- Whether a real string gets that far is open. In the plan-view model nothing in front of the string stops it;
+  in the CAD the rail front or the cams may be in its way (not checked).
+- So the count, 26 in the first 7 ms after brace, is a lower bound. With 4 segments the run stays on computed
+  geometry and rings down with 59 reversals.
+- **The peak, 0.31 %, comes in the first few ms and is the usable figure.** Over every refinement it lies within
+  −8 % / +0.4 % of the nominal.
+- The dry-fire residual is step error: 16.5 mJ at dt 0.5 µs (under the 19.6 mJ guard), 1.1 / 1.8 mJ at 0.25 /
+  0.125 µs, with the peak unchanged (0.308 / 0.307 / 0.307 %).
+- At 16 segments the dry fire trips the residual guard 0.5 ms after brace (22.9 mJ). It gives a peak (0.28 %) and
+  no count.
+
+The static-shape runs (no modes) reverse by only 0.01 %. Their counts (6–133) are reversals above half of a
+negligible peak and mean nothing.
 
 ## 8. Convergence (acceptance line 5)
 
@@ -229,25 +302,27 @@ All nominal. Study §4 (to BAL-03's end) and §5 (strain per shot).
 | string segments 4 / 8 / 16 | 57.687 / 57.738 / 57.763 | strKE 0.814 / 0.781 / 0.793 | 6.81 / 6.56 / 6.44 |
 | dt 0.5 / 0.25 / 0.125 µs | 57.7375 / 57.7376 / 57.7376 | bolt 16.6335 / 16.6336 / 16.6336 | 0.333 / 0.332 / 0.332 |
 
-| strain per shot, refined | 154 gr peak reversed % | 154 gr count | dry fire peak reversed % | dry fire count (lower bound) |
+| strain per shot, refined (ring-down runs, `seg_hermite`) | 154 gr peak reversed % | 154 gr count | dry fire peak reversed % | dry fire count (lower bound) |
 |---|---|---|---|---|
-| modes 2 / 4 / 8 | 0.101 / 0.096 / 0.099 | 69* / 69 / 67* | 0.301 / 0.307 / 0.308 | 31 / 26 / 28 |
-| elements 20 / 40 / 80 | 0.095 / 0.096 / 0.097 | 83* / 69 / 67 | 0.308 / 0.307 / 0.306 | 26 / 26 / 26 |
-| string segments 4 / 8 / 16 | 0.108 / 0.096 / 0.102 | 68 / 69 / 40* | 0.298 / 0.307 / 0.310 | 34 / 26 / 24 |
-| dt 0.5 / 0.25 / 0.125 µs | 0.0962 / 0.0962 / 0.0962 | 69 / 76 / 71 | 0.307 / 0.320 / 0.326 | 26 / 40 / 36 |
+| modes 2 / 4 / 8 | 0.101 / 0.098 / 0.103 | 52 / 49 / 47 | 0.301 / 0.308 / 0.309 | 30 / 26 / 30 |
+| elements 20 / 40 / 80 | 0.098 / 0.098 / 0.098 | 49 / 49 / 52 | 0.309 / 0.308 / 0.308 | 27 / 26 / 26 |
+| string segments 4 / 8 / 16 | 0.107 / 0.098 / 0.103 | 75 / 49 / 40 | 0.298 / 0.308 / 0.283 | 59 (rung down) / 26 / 1* |
+| dt 0.5 / 0.25 / 0.125 µs | 0.0980 / 0.0976 / 0.0976 | 49 / 55 / 66 | 0.308 / 0.307 / 0.307 | 26 / 26 / 26 |
 
-\* stopped when the residual reached 0.1 % of E (77–88 ms; 32 ms at 16 segments) before ringing down: a lower
-bound. The rung-down 154 gr runs give 67–76.
+Every 154 gr run rang down, with residual ≤ 0.9 mJ. The dry-fire runs stopped at the first extrapolated cell,
+14.3–14.4 ms after release, except the 4-segment run (rang down) and the 16-segment run (\* residual guard,
+0.5 ms after brace).
 
 - **Speeds and energies converge.** The 154 gr speed drifts 0.13 % over the segment count and less than 0.01 %
   over the rest. The dry-fire string KE at brace drifts −5 % over the segment count, in one direction.
 - **Energy closure.** To BAL-03's end the residual (energy plus every loss counted, against the start) is at most
   **4.4 mJ (0.022 % of E)** over every run, under BAL-03's 0.1 % of E. Partitions sum to E within 2.4 mJ. Test:
-  `test_energy_closes_with_every_loss_on`. In the long ring-down runs the residual creeps up to 12–20 mJ by
-  80–120 ms. It does not shrink with dt (17.7 / 17.3 mJ at 0.25 / 0.125 µs), so it comes from the tabulated
-  fields, not from the step. The guard stops a run at 19.6 mJ (flagged, above).
-- **Peak reversed strain converges** within about ±6 % at 154 gr (0.095–0.108 %) and in dry fire (0.30–0.33 %,
-  drifting upward with dt). The count does not converge as well (above).
+  `test_energy_closes_with_every_loss_on`. In the ring-down runs with the Hermite string grid (§7) the bolt runs
+  close within 0.9 mJ to their end, 75–123 ms. The dry fire closes within 16.5 mJ at dt 0.5 µs and 1.1–1.8 mJ at
+  the finer steps. With the original grid the bolt runs crept to the 19.6 mJ guard by 82–88 ms, and that creep
+  did not shrink with dt (second submission).
+- **Peak reversed strain converges**: 0.098–0.107 % at 154 gr, within ±0.4 % over dt; 0.28–0.31 % in dry fire.
+  The count does not converge (above); use its band.
 - **Run-maximum loads with the string distributed do not converge (audit BAL-11.1 F4).** Clamp at 154 gr: 4096 /
   7002 / 8863 N at 4 / 8 / 16 segments; dry-fire pin 3066 / 3254 / 5802 N; segments that cannot push (§9) leave
   this unchanged (154 gr clamp 4057 / 6978 / 8858 N). A plausible cause: the tip assembly and cam are slaved to β,
@@ -286,7 +361,7 @@ and counted in the energy balance. The residual stays within 0.1 % of E (≤ 5.5
 | 250 gr, 8 seg | 47.177 / 0.9213 | 47.160 / 0.9207 | −0.0006 |
 | 400 gr, 8 seg | 37.736 / 0.9432 | 37.756 / 0.9441 | +0.0009 |
 | dry fire nock at brace, 8 seg | 95.76 | 95.72 | −0.04 m/s |
-| 154 gr strain per shot | 0.096 %, 69 reversals | 0.100 %, 51 reversals | +4 %, −26 % |
+| 154 gr strain per shot (ring-down, third submission) | 0.098 %, 49 reversals | 0.101 %, 62 reversals | +3 %, +27 % |
 
 **Bounded effect:** the push moves η by at most 0.002 at every bolt and the speeds by at most 0.09 %. It does not
 change §5's gap. It moves the strain count by a quarter, which is folded into §7's bracket. The headline numbers

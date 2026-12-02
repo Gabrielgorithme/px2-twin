@@ -94,7 +94,8 @@ def test_ringdown_on_the_extended_table(ctx):
     w = build_wrap_table(s.family, family_beta(s.family), s.cam_polyline, s_min=-150.0, band=None, keep_mask=True)
     fx = Fields(s.family, 300e3, s.cam_polyline, wrap_table=w)
     o = dict(n_modes=2, string_segments=4)
-    a = simulate_losses(ctx["f"], s, LossOptions(**o), 250 * GRAIN_G, E, X_L)
+    # reference: same string grid on BAL-03's default table, so that only the extension differs
+    a = simulate_losses(ctx["f"], s, LossOptions(**o, seg_hermite=True), 250 * GRAIN_G, E, X_L)
     b = simulate_losses(fx, s, LossOptions(**o, ringdown=True, t_after_ms=150.0, seg_hermite=True), 250 * GRAIN_G, E, X_L)
     assert b.flags["table_mask"]
     assert b.flags["extrapolated_t_ms"] is None, b.flags
