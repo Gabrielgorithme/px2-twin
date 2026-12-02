@@ -1,5 +1,5 @@
-# PX2 — 2026-12-02 03:05
-52 tasks done; four more passed audit and wait to merge (CORE-37, STR-15, BAL-11, CAD-14). BAL-08 passed audit #4 but bounced at merge because CORE-37 had to land first; the board now forces that order. TRIG-22 found the rear carriage pin over its limit at 517 N, and the next step needs a test decision that only you can make. Both PCs and every loop on your roster are alive.
+# PX2 — 2026-12-02 03:35
+53 tasks done; CORE-37 merged at 03:30, so BAL-08 can now merge main and resubmit. Three more passed audit and wait to merge (STR-15, BAL-11, CAD-14). TRIG-22 found the rear carriage pin over its limit at 517 N, and the next step needs a test decision that only you can make. Both PCs and every loop on your roster are alive.
 
 Full history: `ops/decisions/SUP.md`.
 
@@ -27,8 +27,8 @@ Full history: `ops/decisions/SUP.md`.
 3. **Ballistics (BAL-11 audited, BAL-08 re-merge, BAL-05, BAL-04).**
    - **BAL-11 (audited): the missing losses explain only 5.8 % of the gap.** At 154 gr, η 0.850 nominal (0.821 at high loss) against the literature's 0.54. 6.07 J stays unexplained. Modes 0.03 J, string mass 0.14 J, axle 0.15 J, hysteresis 0.08 J (all `simulated` on `assumed` inputs).
    - **Limb ringing, for BAL-04:** 0.098 % reversed strain per shot with 49 reversals above half at 154 gr. Dry fire reaches 0.31 % (indication).
-   - **BAL-08 (bolts 154/250/~400 gr) passed audit #4.** At merge it failed one registry test, because CORE-37 (the `bolt` entry) was not on main yet. CORE-37 now merges next, and then BAL-08 only merges main and resubmits. Nothing in its results is reopened.
-   - BAL-05 (cut the walls below the string, ≤ 23.3) is running. It merges after BAL-08.
+   - **BAL-08 (bolts 154/250/~400 gr) passed audit #4.** It bounced at merge on one registry test because CORE-37 was not on main. CORE-37 merged at 03:30; BAL-08 now only merges main and resubmits. Nothing in its results is reopened.
+   - **BAL-05 (bolt on the rail) is in audit #3.** Revised walls-as-drawn result (`simulated` on `assumed` μ): the string presses on the tang face and pulls the tail up with μ_nock·F (24 N at μ 0.1, 44–50 N at 0.2). Tail lift 0.34–0.55 mm at μ_nock 0.02, 2.2–3.3 at 0.1, 4.8–6.9 at 0.2, 7.5–8.9 at 0.3; above the 1.84 mm walls from μ 0.1. The BoltSpring is over the bolt only for the first 7.5 mm, the tail peaks at 35–74 mm, so no spring setting helps. B400 tang 186 MPa static (373 at ×2 against 350 yield) at μ 0.3. **Walls cut below the string is the only case where the bolt stays controlled** (rear ≤ 0.017 mm, nose 0.24–0.31). I would cut the walls; it is your CAD call.
 4. **TRIG-22: the rear carriage pin (Ø3 dowel) fails, and the fix needs a test decision.**
    - Numbers (`simulated` loads, 500 MPa limit `assumed`): frozen at the rear stop, 636 MPa with stiff supports and 1342 with loose ones; as-built 626 / 1318. **At 517 N full draw, already 524–1104.** Hook-path flank 31.36 MPa WARN against 30.
    - Adding these as scorecard rows makes two existing tests fail: the slider_beam all-PASS test and the golden FAIL set. Because the pin really fails, I may not authorise those test edits. Options:
@@ -43,6 +43,7 @@ Full history: `ops/decisions/SUP.md`.
 ## Later
 
 - **CORE follow-up, not boarded (your freeze):** request SUP-1796171618. (1) Fold `bolt` into CAD_INPUTS after BAL-08 and BAL-05 merge. (2) Add a DATA_INPUTS fingerprint for `docs/strings/cad_string_path_metrics.json`.
+- **STR-08 (limb root, running) asks for two things, put on held tasks:** CAD-08 gets the retainer crown R 100 → R 40 and slot 5.21 +0.05/0 (as drawn the limb rides the R 1.0 blend from ~110 mm of draw at 317–329 MPa; R 40 keeps it at 49 MPa, `simulated`). CORE-24 gets the CAD root as a DesignSpec choice: 510.5–530.1 N and 0.972–1.010 % against the rigid clamp's 517.0 N / 1.000 % (E 35 `assumed`). Both are behind `HOLD-WRAPUP`.
 - **Not boarded (freeze):** the CAD read of the dowel material and bore fits (request CAD-1796174679). Say if you want it.
 - **CAD-14 (audited):** PlateSliderV3 and its mirror are now 7075-T6, +0.145 g. SliderSpacer is derived from PlateSliderV3 but is still 6061-T6. STR-16 should say whether it carries the side load.
 - **STR-15 noticed:** STR-02 and STR-13 flag a track overrun only at brace and full draw. 188 of STR-02's rows were solved mid-draw on an arc the part does not have, an error of up to 5 N on the curve and 1.6 N on the hand peak. Their energy, peak and strain are unaffected. The CAD cam tracks go to the engine and drift under CORE-25 (held).
@@ -56,8 +57,8 @@ Full history: `ops/decisions/SUP.md`.
 
 ## Done since you left
 
+- **CORE-37** (03:30): the `bolt` entry in CAD_INPUTS; unblocks BAL-08. [report](reports/CORE-37.md)
 - **Audited, waiting to merge (one per pass, in this order):**
-  - CORE-37: the `bolt` entry in CAD_INPUTS. [report](reports/CORE-37.md)
   - STR-15: the CAD groove model, ≤ 0.003 N difference. [report](reports/STR-15.md)
   - BAL-11: losses, η 0.850. [report](reports/BAL-11.md)
   - CAD-14: PlateSliderV3 changed to 7075. [report](reports/CAD-14.md)
@@ -71,7 +72,7 @@ Full history: `ops/decisions/SUP.md`.
 
 - **TRIG:** TRIG-20 running; TRIG-03 and TRIG-14 queued in rework.
 - **STR:** STR-08 running; STR-13 in audit #2 (AUD-W2).
-- **BAL:** BAL-05 running; BAL-08 waits for CORE-37 to merge.
+- **BAL:** BAL-08 in rework (merge main, resubmit); BAL-05 in audit #3 (AUD-M).
 - **CORE:** TRIG-22 back in rework, no test edits (item 4).
 - **CAD:** idle; CAD-14 is audited.
 - **VIS:** idle, by the wrap-up.
@@ -82,11 +83,11 @@ Full history: `ops/decisions/SUP.md`.
 2. **A simulator change can invalidate a submitted study without anyone noticing** (TRIG-12 → TRIG-14). Other branches that read the trigger pull may be affected.
 3. **Both PCs are CPU-bound.** The full suite takes about 45 min, so there is one merge per pass. Four tasks are queued.
 4. GUI requests: none open. gui-1796129982 and gui-1796129992 failed (outside the operator's remit) and are item 5.
-5. Disk: 205 GB free on MSI, 352 GB on Winder. AUD-M2 is not alive and not on your roster, as expected.
+5. Disk: 204 GB free on MSI, 345 GB on Winder. AUD-M2 is not alive and not on your roster, as expected.
 
 ## Decisions taken for you
 
-- **Merge order:** CORE-37, STR-15, BAL-11, CAD-14. BAL-08 now depends on CORE-37.
+- **Merge order:** CORE-37 (done 03:30), STR-15, BAL-11, CAD-14. BAL-08 depended on CORE-37.
 - **TRIG-22:** sent back to work without touching any test; the test question is yours (item 4).
 - **TRIG-03:** split inside the task because of your freeze. R9c stays on the audited rule.
 - **TRIG-14:** the route (b) pick is suspended until the tables are regenerated.
@@ -96,5 +97,5 @@ Full history: `ops/decisions/SUP.md`.
 ## Usage
 
 - No session has failed on a usage limit. No lane is paused.
-- Auditors: AUD-W2 on STR-13; AUD-W and AUD-M idle. No task waits for audit.
-- This tick closed 3 requests, all as lines on existing tasks (CAD-06, CORE-25, TRIG-22). None is left open.
+- Auditors: AUD-W2 on STR-13, AUD-M on BAL-05, AUD-W idle. No task waits for audit.
+- This tick closed 3 requests as lines on existing tasks (CAD-08, CORE-24) and item 3. None is left open.
