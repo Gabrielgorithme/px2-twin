@@ -1,0 +1,677 @@
+{
+ "schema": 1,
+ "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its code (package and imported px2_twin modules) and the CAD they ran on; audits newest merge first. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
+ "generated_from": {
+  "ref": "df75bfc6ebc02a6b19078b0c30493167cbd184b3",
+  "states": "ops/state/*.json (state done)",
+  "audits": "ops/audits/<task>.<n>.md (PASS)",
+  "board": "ops/BOARD.json (lanes.<lane>.owns, tasks[].audits_sims)"
+ },
+ "sims": {
+  "carriage_statics": {
+   "audits": [
+    {
+     "task": "STR-12",
+     "audit_report": "ops/audits/STR-12.4.md",
+     "commit": "ab52ee46b17ba2d6df14dc7524f50745c23ca575",
+     "merged_as": "f18698e29f57b29fb79e86702e03bbf3b3048012",
+     "credited_by": "lane STR owns the package"
+    }
+   ],
+   "owner": "STR",
+   "cad_snapshot": {
+    "id": "2026-11-29_baseline",
+    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
+   },
+   "cad_inputs": {
+    "patterns": [],
+    "files": {}
+   },
+   "files": {
+    "px2_twin/sims/carriage_statics/__init__.py": {
+     "sha256": "0dfdbbbc690e0d9c62a244bf29f368689aa86b88b53a1b1ee3c874e94da46581",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/carriage_statics/bit_identity.py": {
+     "sha256": "27ee12640c9232ad63cf746fe4ec23c7e886859002c3c236a690980c36fc3b5b",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/carriage_statics/rear_stop_study.py": {
+     "sha256": "c68e5d5c812a5305294d26ed6e9f6437a687e074f6121c6729a89a3bd37f42d7",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/carriage_statics/schema.py": {
+     "sha256": "6cb1d84b08bb2b2cd66dcb5de87a8bc58fbd49be839e7783cf74e249ce25ddc7",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/carriage_statics/sim.py": {
+     "sha256": "000f09b5f0c2854a83da3409101e0e1337a46606ae7412a45bedb91b5cf134a6",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/carriage_statics/test_rear_stop.py": {
+     "sha256": "45238b7dd9456553318788a1b65e7913b749fa9acd86621b7984549a4f87e645",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/carriage_statics/test_sim.py": {
+     "sha256": "0f210c4c02683d2c42c9ac3750900a9e09865fa9396eaea29ef8863f37260a9b",
+     "task": "STR-12"
+    },
+    "px2_twin/__init__.py": {
+     "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
+     "task": "STR-12",
+     "via": "import"
+    },
+    "px2_twin/core/__init__.py": {
+     "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
+     "task": "STR-12",
+     "via": "import"
+    },
+    "px2_twin/core/cad_import.py": {
+     "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
+     "task": "STR-12",
+     "via": "import"
+    },
+    "px2_twin/core/frames.py": {
+     "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
+     "task": "STR-12",
+     "via": "import"
+    },
+    "px2_twin/sims/__init__.py": {
+     "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
+     "task": "STR-12",
+     "via": "import"
+    },
+    "px2_twin/sims/slider_beam/__init__.py": {
+     "sha256": "fda18cc441c9878c9608a01e5c4aa1b3c3828779e851b90d8358a1ce19d06caf",
+     "task": "STR-12",
+     "via": "import"
+    },
+    "px2_twin/sims/slider_beam/schema.py": {
+     "sha256": "47fb42fbdc109dd2993c747fa65858ff8588bf2cb601f8beb45d837720eee538",
+     "task": "STR-12",
+     "via": "import"
+    },
+    "px2_twin/sims/slider_beam/sim.py": {
+     "sha256": "9e5a3bb2e78f869e28715fbe3024a6489c7e8f5e812b7e30be6f0af2b6b5ca70",
+     "task": "STR-12",
+     "via": "import"
+    }
+   }
+  },
+  "draw_force": {
+   "audits": [
+    {
+     "task": "STR-12",
+     "audit_report": "ops/audits/STR-12.4.md",
+     "commit": "ab52ee46b17ba2d6df14dc7524f50745c23ca575",
+     "merged_as": "f18698e29f57b29fb79e86702e03bbf3b3048012",
+     "credited_by": "lane STR owns the package"
+    }
+   ],
+   "owner": "STR",
+   "cad_snapshot": {
+    "id": "2026-11-29_baseline",
+    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
+   },
+   "cad_inputs": {
+    "patterns": [],
+    "files": {}
+   },
+   "files": {
+    "px2_twin/sims/draw_force/__init__.py": {
+     "sha256": "31412ea51fac1c5a227fd4af4353e58b2e892eb443afe7fdccc4e8e5c515da1b",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/draw_force/root.py": {
+     "sha256": "977e941e20013ea5e4ab6ea889dd3af3cc096167ceafcaea99c250f019edc2c0",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/draw_force/schema.py": {
+     "sha256": "ed3fdf3681939caf8f8ed5a9f1b518ecfb57bea4b6a16b6a338bd78862fa12db",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/draw_force/sim.py": {
+     "sha256": "1141a96da2f22e64f66d3bcd0c20d2e0968c210951c97b9be8aaa5f3e743d8d2",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/draw_force/test_hook_points.py": {
+     "sha256": "ae9967704caf8ba89d96583e709faec116cbaf4b9a871e9bbe156dfaa05efcda",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/draw_force/test_memo.py": {
+     "sha256": "232392f309487fc7c17431f563e1b074d5d9a82068029651b24249fb28868d67",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/draw_force/test_root.py": {
+     "sha256": "513810a562d848d20e7dc03b330b96b8f0301111ac1df0001fb3417784310149",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/draw_force/test_sections_ripped.py": {
+     "sha256": "dfff151db046920fac0886be8e1aff120a576bad34d690f545eb1cf4b1028a30",
+     "task": "STR-12"
+    },
+    "px2_twin/sims/draw_force/test_sim.py": {
+     "sha256": "840251047e5d3baa72090b623b79f75e4616c2bbea55f89abe668601bdbeaba5",
+     "task": "STR-12"
+    },
+    "px2_twin/__init__.py": {
+     "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
+     "task": "STR-12",
+     "via": "import"
+    },
+    "px2_twin/core/__init__.py": {
+     "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
+     "task": "STR-12",
+     "via": "import"
+    },
+    "px2_twin/core/cad_import.py": {
+     "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
+     "task": "STR-12",
+     "via": "import"
+    },
+    "px2_twin/core/frames.py": {
+     "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
+     "task": "STR-12",
+     "via": "import"
+    },
+    "px2_twin/core/sections.py": {
+     "sha256": "b289c8d733250af1fe9bfe9ba9fc29e50b8a654133b7514cf157ff850ab167f3",
+     "task": "STR-12",
+     "via": "import"
+    },
+    "px2_twin/sims/__init__.py": {
+     "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
+     "task": "STR-12",
+     "via": "import"
+    }
+   }
+  },
+  "latch_contact": {
+   "audits": [
+    {
+     "task": "TRIG-12",
+     "audit_report": "ops/audits/TRIG-12.4.md",
+     "commit": "a0c789f1039c0b0dbaa00aa4a1e34078d907898f",
+     "merged_as": "88e5753ec37849a13fdc615678e9175a943bfdf8",
+     "credited_by": "lane TRIG owns the package"
+    }
+   ],
+   "owner": "TRIG",
+   "cad_snapshot": {
+    "id": "2026-11-29_baseline",
+    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
+   },
+   "cad_inputs": {
+    "patterns": [
+     "data/cad_snapshots/2026-12-01_asbuilt.json",
+     "data/cad_snapshots/trigger_v3_*.json"
+    ],
+    "files": {
+     "data/cad_snapshots/2026-12-01_asbuilt.json": "716df6dcff676185658f932076775cee3a29a1d7f681c8dd42e632cfa5ea76d9",
+     "data/cad_snapshots/trigger_v3_candidate.json": "2031d4379109294cb9ada64154c1c856d636aae7d996d9cc7b6da9d9d302ec09",
+     "data/cad_snapshots/trigger_v3_midarm_keepout.json": "bf4d18a4d680b71bbb07b9cc37807a56e122d26f34810bed20384498c2557deb",
+     "data/cad_snapshots/trigger_v3_spec_B.json": "188f6f07e7b2cad4d3b4ed16b4bd65df0ab3637d8f690a2a2ecc39a457909368"
+    }
+   },
+   "files": {
+    "px2_twin/sims/latch_contact/__init__.py": {
+     "sha256": "c3ac3ffc656370d4143f1b1d6ce9b11108c6a4cb84b2951ed09c7acda4cb23f7",
+     "task": "TRIG-12"
+    },
+    "px2_twin/sims/latch_contact/asbuilt_geometry.py": {
+     "sha256": "9398f13280c921e56c14f10098da2e1556bc6c7d4fb1cc6499c57da39dc1ee7f",
+     "task": "TRIG-12"
+    },
+    "px2_twin/sims/latch_contact/profile_spec.py": {
+     "sha256": "3e20cf6839523fec6e9eeaad05424c35c79fc2752a2dad256dbb4223d8394f06",
+     "task": "TRIG-12"
+    },
+    "px2_twin/sims/latch_contact/schema.py": {
+     "sha256": "4f76e05b67424c7ce2675aefb3f26b37124b090c6290c0d2480de0363ab42768",
+     "task": "TRIG-12"
+    },
+    "px2_twin/sims/latch_contact/sim.py": {
+     "sha256": "f5353f4fa064742f37e86b18a53bbc687c6e72c12a0e8336aa3770d9419660f4",
+     "task": "TRIG-12"
+    },
+    "px2_twin/sims/latch_contact/test_asbuilt_geometry.py": {
+     "sha256": "4f223c8c27ede592ddb4d931c6f73ab6fcf9584c1afadcd19eee16f04354311f",
+     "task": "TRIG-12"
+    },
+    "px2_twin/sims/latch_contact/test_sim.py": {
+     "sha256": "14ab743d8352bf420a7023bb45959609eaebc18d94ac7b2f9123fc6dacff0dad",
+     "task": "TRIG-12"
+    },
+    "px2_twin/sims/latch_contact/test_trig01.py": {
+     "sha256": "3613efed804a34c81eef194642e9632739042de242fadd473c980e4ed9a45dff",
+     "task": "TRIG-12"
+    },
+    "px2_twin/sims/latch_contact/test_trig11.py": {
+     "sha256": "61d592693efa1f93a18ee5ca26503e48bac29e17a308dc7d62bdc5261fd3ed90",
+     "task": "TRIG-12"
+    },
+    "px2_twin/sims/latch_contact/test_trig12.py": {
+     "sha256": "377e8054783ec6d61f55aa52dd6b9cc05abf2985f3035afa222e4309503d847f",
+     "task": "TRIG-12"
+    },
+    "px2_twin/sims/latch_contact/test_trig18.py": {
+     "sha256": "88783bf71a53525f4033164d93f77c185fda94be5a44f37c3046840c2bf5d79e",
+     "task": "TRIG-12"
+    },
+    "px2_twin/sims/latch_contact/test_twin_fixes.py": {
+     "sha256": "869c09c4ed5c7e8b3bd6b1d27f62cce2b9f399572fc5754c5a1c2f2f64a49a2c",
+     "task": "TRIG-12"
+    },
+    "px2_twin/sims/latch_contact/trigger_v3.py": {
+     "sha256": "d5441734cf7db95d513d6aedbaf3f8515e78a7f1c7a97b0ffcfa0c6ee782a92c",
+     "task": "TRIG-12"
+    },
+    "px2_twin/__init__.py": {
+     "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
+     "task": "TRIG-12",
+     "via": "import"
+    },
+    "px2_twin/core/__init__.py": {
+     "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
+     "task": "TRIG-12",
+     "via": "import"
+    },
+    "px2_twin/core/cad_import.py": {
+     "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
+     "task": "TRIG-12",
+     "via": "import"
+    },
+    "px2_twin/core/frames.py": {
+     "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
+     "task": "TRIG-12",
+     "via": "import"
+    },
+    "px2_twin/sims/__init__.py": {
+     "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
+     "task": "TRIG-12",
+     "via": "import"
+    }
+   }
+  },
+  "shot_dynamics": {
+   "audits": [
+    {
+     "task": "BAL-03",
+     "audit_report": "ops/audits/BAL-03.3.md",
+     "commit": "63c71c90875199ef2f4795097ab392acdd9527b5",
+     "merged_as": "ce423a23db5d052d07d892dc4fe5db117a64816e",
+     "credited_by": "lane BAL owns the package"
+    }
+   ],
+   "owner": "BAL",
+   "cad_snapshot": {
+    "id": "2026-11-29_baseline",
+    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
+   },
+   "cad_inputs": {
+    "patterns": [
+     "data/cad_snapshots/2026-12-01_asbuilt.json"
+    ],
+    "files": {
+     "data/cad_snapshots/2026-12-01_asbuilt.json": "716df6dcff676185658f932076775cee3a29a1d7f681c8dd42e632cfa5ea76d9"
+    }
+   },
+   "files": {
+    "px2_twin/sims/shot_dynamics/__init__.py": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "task": "BAL-03"
+    },
+    "px2_twin/sims/shot_dynamics/build.py": {
+     "sha256": "c341ed6e882bfa8ee20904fdb915d9b0e7c6aac3b686b4bfd742179b8713122a",
+     "task": "BAL-03"
+    },
+    "px2_twin/sims/shot_dynamics/model.py": {
+     "sha256": "d8679dc6431917fa777f406999890ac0625c3c59f73ec46b2ebbb9c7acf3342b",
+     "task": "BAL-03"
+    },
+    "px2_twin/sims/shot_dynamics/schema.py": {
+     "sha256": "e77cc99674f6f1b3ae6843a0cbbd0bd441be84f1a2413dbb15f418b7a46f7fcb",
+     "task": "BAL-03"
+    },
+    "px2_twin/sims/shot_dynamics/sim.py": {
+     "sha256": "4f004c94d793e6a9303a499b2add9ca3b36511ae1a1800bfe338d40379aef61c",
+     "task": "BAL-03"
+    },
+    "px2_twin/sims/shot_dynamics/study.py": {
+     "sha256": "703adb05e07e5c0586f3b4dd2cd7ab2cdadc58042a819206ae1453b624ebe2e7",
+     "task": "BAL-03"
+    },
+    "px2_twin/sims/shot_dynamics/test_sim.py": {
+     "sha256": "9b4baa9ffa09d384c3b1475b361fc664a949482c914f8b30733e89d1b9312fcf",
+     "task": "BAL-03"
+    },
+    "px2_twin/__init__.py": {
+     "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
+     "task": "BAL-03",
+     "via": "import"
+    },
+    "px2_twin/core/__init__.py": {
+     "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
+     "task": "BAL-03",
+     "via": "import"
+    },
+    "px2_twin/core/cad_import.py": {
+     "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
+     "task": "BAL-03",
+     "via": "import"
+    },
+    "px2_twin/core/frames.py": {
+     "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
+     "task": "BAL-03",
+     "via": "import"
+    },
+    "px2_twin/sims/__init__.py": {
+     "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
+     "task": "BAL-03",
+     "via": "import"
+    }
+   }
+  },
+  "shot_energy": {
+   "audits": [
+    {
+     "task": "BAL-02",
+     "audit_report": "ops/audits/BAL-02.4.md",
+     "commit": "b0ef4d9631a1176d395ca50fcc0dc0fe03fff72f",
+     "merged_as": "7991a502d2ed6bb1110582b26a5bbcedb495a53b",
+     "credited_by": "lane BAL owns the package"
+    }
+   ],
+   "owner": "BAL",
+   "cad_snapshot": {
+    "id": "2026-11-29_baseline",
+    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
+   },
+   "cad_inputs": {
+    "patterns": [
+     "data/cad_exports/*{mass_properties.json}/**"
+    ],
+    "files": {
+     "data/cad_exports/2026-11-30_v1/README.md": "33d7a8cfd5b2b27b2da6f140906357219dd38428ae039ffd859f4ac1ac7c1775",
+     "data/cad_exports/2026-11-30_v1/checks.json": "1879b13b6ca273cb48c5a7af592de5d5040ef9d3a08d3624403180da087a09be",
+     "data/cad_exports/2026-11-30_v1/groups.json": "a75132c0856fe53d497197919e2b4027d4c74dbae2a3e072ba95bad95de5fb0a",
+     "data/cad_exports/2026-11-30_v1/manifest.json": "db486ac5fd2779f816d0bde42c9f97cdb5ff8ef67e21301f5960f1e4b2ebaddf",
+     "data/cad_exports/2026-11-30_v1/mass_properties.json": "e9155559a98413686e19535b4568c8e92c5db4f275fb3c86e33719ce30a0d138",
+     "data/cad_exports/2026-11-30_v1/mass_properties_preload.json": "277c42b346381399129fc5043a747596e1ae76d2a235b414ed1bc5a9f10595b3",
+     "data/cad_exports/2026-11-30_v1/meshes/25mm_Limb_Preload__Default.stl": "545277445019a8bfa03aa18731c7ebed7e414e0efd011e047884e918320ad8cd",
+     "data/cad_exports/2026-11-30_v1/meshes/25mm_Limb__Default.stl": "a5cd0530b1ee1a68716b4e27a57ba1f542c20fd192b0648b4afeed6f187667be",
+     "data/cad_exports/2026-11-30_v1/meshes/2x1_Oblong_Slider_Trimmed__Default.stl": "9834d9a8846f8abefc7e543514fdb0324efb706f82375ed313de68b68340e8d7",
+     "data/cad_exports/2026-11-30_v1/meshes/2x1_Oblong_Slider__Default.stl": "1dcb4665997b35d226f6fd4a206b725700e3662a2f53b615f5b918fed348d242",
+     "data/cad_exports/2026-11-30_v1/meshes/2x2_Oblong_Slider__Default.stl": "ca7f6b0892d61cc71a750d30afa486823ac05ffea3d262aad180df31c1d5b98c",
+     "data/cad_exports/2026-11-30_v1/meshes/3x27_Dowel__Default.stl": "80ea0883743195b347dca8cf4870dd4d0345097f87ee57d4c0bea6991fa3e514",
+     "data/cad_exports/2026-11-30_v1/meshes/3x33_Dowel__Default.stl": "a6f2c60d17ce1b889085b32513346ed1d6f8bd97c82cecd279ed69297b594997",
+     "data/cad_exports/2026-11-30_v1/meshes/3x7.5_Dowel__Default.stl": "6c9d3a3d931daf7eb54c0f396a870295511a19bb14c2087553aa57dc4c6e8cc6",
+     "data/cad_exports/2026-11-30_v1/meshes/4.3x0_Oblong_Slider__Default.stl": "11da0b87f01c941b620eefa5bf099247a086661360f58c2860427c26ffa2c401",
+     "data/cad_exports/2026-11-30_v1/meshes/6X25__Default.stl": "cb1bc93635c235bf3f7d3c543c214b2ce5008f550f74274d5553a4dbeb635b80",
+     "data/cad_exports/2026-11-30_v1/meshes/ArmSpacer__Default.stl": "e0c400a41530359ed50f3930dd2419fd6b63425a5d759b5f3d18ce8c8058db36",
+     "data/cad_exports/2026-11-30_v1/meshes/BoltGuide__Default.stl": "84fdbfa2dcc000e8a0d2af1077161533519f6cc4398a393e2f62981c6335e0a8",
+     "data/cad_exports/2026-11-30_v1/meshes/BoltSpring__Default.stl": "6bf16bc3e5072c7324b6a432672fc4ac21fa0d7a2dd51fd5abe5be67f9e8c159",
+     "data/cad_exports/2026-11-30_v1/meshes/BottomCylLimbRetainer__Default.stl": "1b834b61f2130b827159805a29eacfa5a34a365d0a3384fb1e1882d3118329a6",
+     "data/cad_exports/2026-11-30_v1/meshes/CableKnob__Default.stl": "9c350d839856a0f1026d0b3910d843c267730e9f5f5ee286391e78c78158098f",
+     "data/cad_exports/2026-11-30_v1/meshes/ExtLimbClamp__Default.stl": "6128f838ff875b0811146baaf68d82477c55cb35cbe205f32f1a3bf97134dfb1",
+     "data/cad_exports/2026-11-30_v1/meshes/FrontLimbHolder__Default.stl": "360281c1f62662f67644f9229663c5254d6ef377df01a5feef284d022533645c",
+     "data/cad_exports/2026-11-30_v1/meshes/FrontLock__Default.stl": "e2f5d60a3ae0358d9a035db76fb280087a5f1d9a23d2628477fa947127b7ef2c",
+     "data/cad_exports/2026-11-30_v1/meshes/FrontSpacer__Default.stl": "9327093cadbb6de97cf87cdb4dcda60d3709071175096bedd2fa64593b408a35",
+     "data/cad_exports/2026-11-30_v1/meshes/HandleLeft__Default.stl": "5c18863a1a7ef17d52d92df1e39ab5aaaba1d23449567c5b4fcef8d0a4373cd3",
+     "data/cad_exports/2026-11-30_v1/meshes/HandleMiddle__Default.stl": "62cfa0d179bf7e901477d4c5daf2ead31244570c5dca267b66a9439285572728",
+     "data/cad_exports/2026-11-30_v1/meshes/HandleRight__Default.stl": "b62fddc927a7501678ee70308255c7d23876dd02efae22a26ef961ae27bc5f9c",
+     "data/cad_exports/2026-11-30_v1/meshes/HandleStock__Default.stl": "35a801056ec4bfb8d23969954216bb873ed7b35d4195046b2af437fb9a4c7e72",
+     "data/cad_exports/2026-11-30_v1/meshes/HandleSwivel__Default.stl": "824e6b0347f2756cef5a70a1524a214249b73af87237fdd0926b8102aca71996",
+     "data/cad_exports/2026-11-30_v1/meshes/IgliCoating__Default.stl": "c9e3680dfaa43e38e40453e8be5068e233a1806204bb82ab8d53a2890da27dbb",
+     "data/cad_exports/2026-11-30_v1/meshes/LeftCam__Default.stl": "3257be23bf06a697404eb76f2c035b985f34e5a6febaa314fb39953debd4a38b",
+     "data/cad_exports/2026-11-30_v1/meshes/LimbClampSpacer__Default.stl": "f59a6560b554a06081c2ab8ab0a0673ee5fcf449bddd1b50f30fc036ea770fcf",
+     "data/cad_exports/2026-11-30_v1/meshes/LimbClamp__Default.stl": "70344b296bb074e31cc57909e653536f81955a70beb8506f1501bd5ff67997ba",
+     "data/cad_exports/2026-11-30_v1/meshes/LimbCushion__Default.stl": "24217ffc45a9e6f35b3a01c21448d62eff0ae93b64461798e4aeb805c04c9aed",
+     "data/cad_exports/2026-11-30_v1/meshes/LoadPrimaryString_PX2__Default.stl": "cfe23c3ffead827d3f11a415f65297e09257aaebfa85ec1664991a6433f51a6f",
+     "data/cad_exports/2026-11-30_v1/meshes/LoadSecondaryString_PX2__Default.stl": "4088e57b66db978ac8c20b0fd847285b7455c0cf34ab3b7580123be1e49d4a59",
+     "data/cad_exports/2026-11-30_v1/meshes/M3_4mm_Thick_Spacer__Default.stl": "73fbc97f301cda1e1ac8102f28889f9b96a9fedb088d93a21a86531ccf085e2e",
+     "data/cad_exports/2026-11-30_v1/meshes/M3_Nut__Default.stl": "7253e0c1b52d84e2910038d40547962af647e50aad5bfdf99979614789bfe5ec",
+     "data/cad_exports/2026-11-30_v1/meshes/M3_Washer__Default.stl": "6160f840b83143b68c26b30a48575cc0769dc3ad5b28fe900f8274da4b89baaf",
+     "data/cad_exports/2026-11-30_v1/meshes/M3x16__Default.stl": "d5dc7618ee78c0dab879107d0e53adb0dfaf71659541880c53da71688a203b51",
+     "data/cad_exports/2026-11-30_v1/meshes/M3x20_Countersunk__Default.stl": "e6330a34fd390969f3de4dcf9988387bc0c9e9e659ec1927c591b7565f3dd5f7",
+     "data/cad_exports/2026-11-30_v1/meshes/M3x25__Default.stl": "66411df2067581ea619ee189621efcf0f96bbb6440d65dfecf32d2b292ef8095",
+     "data/cad_exports/2026-11-30_v1/meshes/M3x35-23__Default.stl": "c4c7126d1d08f79679e59bcb61aaa402dd2cb399ca1ff897b01525bc7af33fb9",
+     "data/cad_exports/2026-11-30_v1/meshes/M3x4__Default.stl": "1ab56dea45b8f6adc6d347596001e21be9baf9ea96674029d1096f70ba257917",
+     "data/cad_exports/2026-11-30_v1/meshes/M3x6__Default.stl": "72bb196fef9f8e9e435c92d50c78f4ffe929d34d2959804d278d46c1cbbdcaa0",
+     "data/cad_exports/2026-11-30_v1/meshes/M3x8_Countersunk__Default.stl": "d85fb76b666ca51e6cd497dd5a388e7ae1655d2a3e208563f22c9738e7099cae",
+     "data/cad_exports/2026-11-30_v1/meshes/M3x8__Default.stl": "30f616a66eecf3dbd233c22a5c309fbe3c66aa9986e61b7f5263c5852799cfd1",
+     "data/cad_exports/2026-11-30_v1/meshes/M4_Nut__Default.stl": "80408f8d2526d5bfd0b34b24af0de81658c2c34fcaa681c4694d4f328171c790",
+     "data/cad_exports/2026-11-30_v1/meshes/M4_Washer__Default.stl": "10d354cebbf111ff39b10597e012fb308929bcbf6edc802bb6f653c68248fffc",
+     "data/cad_exports/2026-11-30_v1/meshes/M4x12_Countersunk__Default.stl": "0f00d7f4596c7d3a4fea4db1e5ad8a31c7aead391f470ece21933d809129eed9",
+     "data/cad_exports/2026-11-30_v1/meshes/M4x12__Default.stl": "11882a65a34f274904a9afc92119fbd0cd124233d4e29a1e9ec5402fc8578395",
+     "data/cad_exports/2026-11-30_v1/meshes/M4x18__Default.stl": "ed5599b76046cea31dd9fecb67d71650df4a7937302c9504f130555e0f9b0a68",
+     "data/cad_exports/2026-11-30_v1/meshes/M4x30__Default.stl": "c8a427b0c36466888ade912c183337a55ce1e66fe81b43af8225e17c638b7c22",
+     "data/cad_exports/2026-11-30_v1/meshes/M4x8__Default.stl": "336fbe7b83e29f16ea85b15bbe8b2594887131111f1347c403b5ca9640438773",
+     "data/cad_exports/2026-11-30_v1/meshes/M5x50__Default.stl": "b8c2a4afaa2ae42c5fd744ffbb0f6f7f7a6ba5e9b538502055973c8c11e05392",
+     "data/cad_exports/2026-11-30_v1/meshes/M6_Nut__Default.stl": "9d2051485d63137b0cc45390eb9a9bdf0ce56168e5cf602a0e32acf73713bdc4",
+     "data/cad_exports/2026-11-30_v1/meshes/M6_Washer__Default.stl": "1707f2a1fc86b721b1f2d48bcba417ac6784117e467fa2c6c7304db1221a4943",
+     "data/cad_exports/2026-11-30_v1/meshes/M6x16_Countersunk__Default.stl": "fdf5e4f3e07ae91619c9c066fb8cbb0ecb5ef2fdfe1c485a66a9bccf817da4f5",
+     "data/cad_exports/2026-11-30_v1/meshes/M6x16__Default.stl": "14b4a5c3d2673721c5238fba242b5d546f39f3112992a807dbe2dc44c0a8af8d",
+     "data/cad_exports/2026-11-30_v1/meshes/Mirror2x1_Oblong_Slider_Trimmed__Default.stl": "71de03436fb80c4bcff7ba6e6615604ad13dc3e00bec0d32561be947d7b5d3dc",
+     "data/cad_exports/2026-11-30_v1/meshes/Mirror6X25__Default.stl": "a8b2c929107cc2117bd29920b0968665058bbdf7f9a6c99ab047fe5ee1226cb8",
+     "data/cad_exports/2026-11-30_v1/meshes/MirrorExtLimbClamp__Default.stl": "6836177606e70e770f37d2599916f2e179385ec37c7c951016b61a76e897ece2",
+     "data/cad_exports/2026-11-30_v1/meshes/MirrorLeftCam__Default.stl": "ec5d56700e4d599d2810d7064b43b460462212299a9f5fa297a4137db873c7b1",
+     "data/cad_exports/2026-11-30_v1/meshes/MirrorLimbClampSpacer__Default.stl": "f14d991d4fc710ee7635a671473f7608f689acef022745bd1c45ff43e569aff0",
+     "data/cad_exports/2026-11-30_v1/meshes/MirrorLimbClamp__Default.stl": "410c5d77fb2eb3edceedc8bc2ee0c6f7d93708f2fc736f5f8beb1f58e11453a4",
+     "data/cad_exports/2026-11-30_v1/meshes/MirrorM3x8_Countersunk__Default.stl": "63f187e36d19b39236e5f62360053acd47e15d627b4be04ace1301b26b4466c3",
+     "data/cad_exports/2026-11-30_v1/meshes/MirrorM4_Nut__Default.stl": "ff91a923b938a720bc8eb2d6113dfa785e6bf4f512d1e69471c28fc7f08d7da9",
+     "data/cad_exports/2026-11-30_v1/meshes/MirrorM4_Washer__Default.stl": "eae1dd299f52cc31927ffd056ad3e9a9acc7c8e4f85d04a524443d69b759eaf6",
+     "data/cad_exports/2026-11-30_v1/meshes/MirrorM4x12__Default.stl": "a66e2ab196e300c9c1939b6dc5f0752442e9cf20af58be4f54a1a9bf665d9d36",
+     "data/cad_exports/2026-11-30_v1/meshes/MirrorSliderBody_MidPlateV2__Default.stl": "ea2fd5dc5859df069941c9e73fb7a397601e151e7deeaa7a8b06dc957f311ca6",
+     "data/cad_exports/2026-11-30_v1/meshes/MirrorSliderBody_OutPlateV2__Default.stl": "061046bfabc22e605d4282d7fd632b3bd3e37c76dc01815bb6d18b1fcca5540f",
+     "data/cad_exports/2026-11-30_v1/meshes/NutV2__Default.stl": "bbaffe6ca9d276c94e2545cfa66869c439c615cf827ca1034e9e4df4b8250937",
+     "data/cad_exports/2026-11-30_v1/meshes/PlateArm__Default.stl": "7df41ba8eb51142fb317eef4997b1f5a8ecaa9d85ed3150d1a61c425e728ed71",
+     "data/cad_exports/2026-11-30_v1/meshes/PlateArm__M__Default.stl": "4d3ec0bc24818a2d85bcab9f82bb8b6a7050a35f13b79658d0386f5f072aaf13",
+     "data/cad_exports/2026-11-30_v1/meshes/PlateMidarmV2_M__Default.stl": "24eb62fc7cbcb7322f3898aa78c18f014e3201a86d6e755d96829e8e3563fe91",
+     "data/cad_exports/2026-11-30_v1/meshes/PlateMidarmV2__Default.stl": "f2dc11935e1697b416009f0103ffbfc711716c11e50ad42c0df5f24771f87f6a",
+     "data/cad_exports/2026-11-30_v1/meshes/PlateSliderV3_M__Default.stl": "9741afe760f7978c5817460b42955d172ce26d9a32b89c684acf3799a09da087",
+     "data/cad_exports/2026-11-30_v1/meshes/PlateSliderV3__Default.stl": "6ebb63e970d8762f737a0ba827d9523305f51866b90b03cec64f8f8fecb8970c",
+     "data/cad_exports/2026-11-30_v1/meshes/PreloadPrimaryString_PX2__Default.stl": "4b129146cfd1af613bfd433c78b563acc57b18aacabd579896a13c909e211f48",
+     "data/cad_exports/2026-11-30_v1/meshes/PreloadSecondaryString_PX2__Default.stl": "dbf7575861c4239fad9f536d8145003c4aba7c3232101127a9cc55df4c081944",
+     "data/cad_exports/2026-11-30_v1/meshes/RearLimbHolder__Default.stl": "a2559c1a4624303f7e80230814944554cb8829585de899417294dd656fbf20ae",
+     "data/cad_exports/2026-11-30_v1/meshes/RiserClamp__Default.stl": "0f3e0cfe39ab72dc218a35818770672d4c3eaee17baffe39c97097221c50ebd1",
+     "data/cad_exports/2026-11-30_v1/meshes/RiserLeft__Default.stl": "a45270fce516aa8f83d5393ceb5b40420e163c99fd9c027329c975283997982d",
+     "data/cad_exports/2026-11-30_v1/meshes/RiserRight__Default.stl": "f954602603800465d895e56a1950257545e3879ba400457289cb304554976a4b",
+     "data/cad_exports/2026-11-30_v1/meshes/Sear__Default.stl": "f31a39d1f375089a5d35433c638949a3bbd9b4a0fbfc7be84b0070258c8b8361",
+     "data/cad_exports/2026-11-30_v1/meshes/SliderBody_MidPlate2__Default.stl": "6abe5948c1df241ad238fabb70f8a152884dd20151547b834fed133f2eca0ebe",
+     "data/cad_exports/2026-11-30_v1/meshes/SliderBody_MidPlateV2__Default.stl": "c6aa3123ccf2f11e4e574d7779d3e1d2e197fa186d66ae9da9ed5f4c91490eb4",
+     "data/cad_exports/2026-11-30_v1/meshes/SliderBody_OutPlateV2__Default.stl": "91f512a7907e89de074d74babd73b4953d230c0aab0ec7ffd921e03094d30a86",
+     "data/cad_exports/2026-11-30_v1/meshes/SliderSpacer__Default.stl": "5990b885ec678351add4183082b236869bf0487df0361681040ccac250fb2d01",
+     "data/cad_exports/2026-11-30_v1/meshes/Tensioner__Default.stl": "2920360d2b57dd3087d2455f223b863c0abb86b4efb53ef1826ce05723933f1d",
+     "data/cad_exports/2026-11-30_v1/meshes/TopCylLimbRetainer__Default.stl": "6fbdbb2454d4d3ab5c1d97c043a2ef2c6886d6866179493f501bf0dce88d7132",
+     "data/cad_exports/2026-11-30_v1/meshes/TopHandle__Default.stl": "e144dbf7451d889cb3c42dfb7ae428aeb297b5fb5d9dbb8835dfe2dc6b07b131",
+     "data/cad_exports/2026-11-30_v1/meshes/TriggerLeft__Default.stl": "d4829e946d604c596fe00b121345d98ef42d6212e7bad41e0d487a204a56c3a0",
+     "data/cad_exports/2026-11-30_v1/meshes/TriggerRight__Default.stl": "2b7b87ad1edc5113f8c3c3196a6a08193a826ba01ffe47c9f3ce3816f0822115",
+     "data/cad_exports/2026-11-30_v1/meshes/TriggerSpringSupport__Default.stl": "5fff4cf5c83cc0c6efbeec4985f0e37c6780af0b320d87b1b3ceb21aadefc788",
+     "data/cad_exports/2026-11-30_v1/raw/cad01_load_raw.json": "a98974041954cf89dd9356b769223c5f3c425ede487498b89570cbead7c2391d",
+     "data/cad_exports/2026-11-30_v1/raw/cad01_mategraph.json": "37d02b1f353c626af2ed7b26b2440607d7b3a62a73735abe82578562f34653fe",
+     "data/cad_exports/2026-11-30_v1/raw/cad01_preload_raw.json": "d8c9f624b431a66c8c8bcfe8c2ecb90246250a80173f2975233ee1fc6df451fe",
+     "data/cad_exports/2026-11-30_v1/raw/landmark_cylinders_Load.json": "8234ceda58bfdc8b5199c634aea18f2348d13e9cf9d4d38a7ff53eaa2eb0b6e5",
+     "data/cad_exports/2026-11-30_v1/raw/mesh_index_raw.json": "992e2d045be1ccc170c039c4cfff45693927b82355b390e8ba30e4dbe262bb22",
+     "data/cad_exports/2026-11-30_v1/transforms.json": "3afc9bbef14c6b821e41e07818cc89a31b47ff03e560b5dcae88385a1e7b3daf"
+    }
+   },
+   "files": {
+    "px2_twin/sims/shot_energy/__init__.py": {
+     "sha256": "bae8814d33c1f17274566be803da56ed8019fdfcca41dd1819c33f029511366c",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/domain_scan.py": {
+     "sha256": "684cc13f309c7d943b677ec8663cc5f3d99830ba5ec00e4d9b4f3770d7cf7f5d",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/elastic.py": {
+     "sha256": "2c6409d1dadda0ebed751b2aaddf7ce239ae52188323d29413515a64d00396c7",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/energy.py": {
+     "sha256": "3ae50d50ed5b3c6184f80656c4b5da1d62d83c5a40c11a958280eb93a026ead1",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/masses.py": {
+     "sha256": "ee575a6bfe27c36130c1b3ab94c4ce0bbdb84e804a00deebb7f8cdbc878717b6",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/moving_masses_v1.json": {
+     "sha256": "f8d95bd419243aec11d3be1b7cef5a7da55d613729e3e10d5d936c71b561232c",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/schema.py": {
+     "sha256": "53f9cd207d2d7191fb21e386523135db7dc84621e22eae599859c7e9ed65f720",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/sim.py": {
+     "sha256": "1fa8dc503dd2a0ab7654817f7d953c3bc369c65ffed0b40e3f4e112b8da22a22",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/study.py": {
+     "sha256": "333471e6d248a870a4ec5a0f732fa8c74251f4315de1a46f587dc78198b40ab4",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/test_masses.py": {
+     "sha256": "fa1cac8e6ac5557da46787279d8d5bbaf1a021ce67b2c239ce5ea536553e58ec",
+     "task": "BAL-02"
+    },
+    "px2_twin/sims/shot_energy/test_sim.py": {
+     "sha256": "b0ecddeb30ed1febd0e584963b4cafbc07388c384ab71e1c77882e5dab9a1bce",
+     "task": "BAL-02"
+    },
+    "px2_twin/__init__.py": {
+     "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
+     "task": "BAL-02",
+     "via": "import"
+    },
+    "px2_twin/core/__init__.py": {
+     "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
+     "task": "BAL-02",
+     "via": "import"
+    },
+    "px2_twin/core/cad_import.py": {
+     "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
+     "task": "BAL-02",
+     "via": "import"
+    },
+    "px2_twin/core/frames.py": {
+     "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
+     "task": "BAL-02",
+     "via": "import"
+    },
+    "px2_twin/sims/__init__.py": {
+     "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
+     "task": "BAL-02",
+     "via": "import"
+    }
+   }
+  },
+  "slider_beam": {
+   "audits": [],
+   "files": {},
+   "owner": "CORE",
+   "note": "no passed audit covers this sim (owner lane CORE; seed from ops/state and the board)"
+  },
+  "stow_kinematics": {
+   "audits": [
+    {
+     "task": "STOW-01",
+     "audit_report": "ops/audits/STOW-01.2.md",
+     "commit": "6d8e86d89992530fb300e422ba367ce51f743f19",
+     "merged_as": "01e84b7c8d6cac8a56dd49fd2a5dc08e70a01000",
+     "credited_by": "board audits_sims"
+    }
+   ],
+   "owner": "VIS",
+   "cad_snapshot": {
+    "id": "2026-11-29_baseline",
+    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
+   },
+   "cad_inputs": {
+    "patterns": [
+     "data/cad_snapshots/2026-11-29_baseline.json",
+     "data/cad_snapshots/2026-12-01_asbuilt.json",
+     "data/cad_snapshots/2026-12-01_asbuilt_2.json",
+     "data/cad_exports/2026-12-01_CAD-09_raw/part2_PlateSliderV3.json"
+    ],
+    "files": {
+     "data/cad_exports/2026-12-01_CAD-09_raw/part2_PlateSliderV3.json": "0afee339cee1fd6940a48b41c14f0681c3712178ccfcc17e1fb0a752b2016492",
+     "data/cad_snapshots/2026-11-29_baseline.json": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+     "data/cad_snapshots/2026-12-01_asbuilt.json": "716df6dcff676185658f932076775cee3a29a1d7f681c8dd42e632cfa5ea76d9",
+     "data/cad_snapshots/2026-12-01_asbuilt_2.json": "b6234c84a1d0593589479cc5bcdd0bd997a318c6e8a27f0a52f1a29f29f6cbcc"
+    }
+   },
+   "files": {
+    "px2_twin/sims/stow_kinematics/__init__.py": {
+     "sha256": "79822ccc1d9dc10f2c1217894fe2854036e96b94115182e06b7a5ec490130e41",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/asbuilt_plate.py": {
+     "sha256": "410e3f305fe593b917f7172027f58ecf0188b4aab1fcf6996d8f86eaa454c46f",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/independent.py": {
+     "sha256": "e11d8957318d5c202086c5e478b3d8935f8bbf2065d0a55439166f235aee1cbf",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/schema.py": {
+     "sha256": "3a3448c5edd0896fbdf26d14e0fee01be828662bc67796cdc8b58286f7bfff8a",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/sim.py": {
+     "sha256": "d3b398582ba43abffa746837456ef8d5864ef09dd4a7c0d7f8da90847a1d2831",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/stops.py": {
+     "sha256": "9f666c1ceaf928cef385393c432caa176bdd68693691c98e5adbc24192aad350",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/test_sim.py": {
+     "sha256": "ae6a8bf22fd365bf5c957e4b2378d2a4c8f28694d85ed1c17cbd288c518c4c23",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/test_stow_checks_fail.py": {
+     "sha256": "46355750f0e65d8bd9ceb4b29ee393eabb7e76286ba719401d5c9d362ac33402",
+     "task": "STOW-01"
+    },
+    "px2_twin/sims/stow_kinematics/test_stow_independent.py": {
+     "sha256": "f190931a43bfbcc31f5e3c1b9ab9059b193283aaa475f6cd746e262b68e4bb55",
+     "task": "STOW-01"
+    },
+    "px2_twin/__init__.py": {
+     "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
+     "task": "STOW-01",
+     "via": "import"
+    },
+    "px2_twin/core/__init__.py": {
+     "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
+     "task": "STOW-01",
+     "via": "import"
+    },
+    "px2_twin/core/cad_import.py": {
+     "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
+     "task": "STOW-01",
+     "via": "import"
+    },
+    "px2_twin/core/frames.py": {
+     "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
+     "task": "STOW-01",
+     "via": "import"
+    },
+    "px2_twin/sims/__init__.py": {
+     "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
+     "task": "STOW-01",
+     "via": "import"
+    }
+   }
+  }
+ }
+}

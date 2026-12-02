@@ -1,7 +1,7 @@
 {
  "task": "TRIG-03",
  "state": "doing",
- "audits": 3,
+ "audits": 4,
  "attempts": 0,
  "history": [
   {
@@ -164,12 +164,47 @@
    "to": "doing",
    "by": "TRIG",
    "note": ""
+  },
+  {
+   "t": "2026-12-02T01:08:26+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T01:10:50+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T02:06:14+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-W2",
+   "note": "failed audit 4 times; see ops/audits/TRIG-03.*.md"
+  },
+  {
+   "t": "2026-12-02T02:16:16+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 02:14, audit TRIG-03.4. Keep A7 geometry and FE as audited; do not reopen them. Fix only: (F1) R9b must pass at the worst stack with every hand-filed 7075 feature at +-0.05 (brief Gate 3), or replace the filed chamfer with a feature whose size is set by milling or by the ground insert; show e <="
+  },
+  {
+   "t": "2026-12-02T03:51:56+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
   }
  ],
  "branch": "task/TRIG-03",
  "by": "TRIG",
- "time": "2026-12-01T22:49:13+01:00",
+ "time": "2026-12-02T03:51:56+01:00",
  "note": "",
- "commit": "3d28fca987114f196ef0a9943c0c5e243ee19409",
- "auditor": "AUD-M2"
+ "commit": "c7e910e0ec61cc1fc2b13b9c6f60d73ca7c1c2c2",
+ "auditor": "AUD-W2"
 }

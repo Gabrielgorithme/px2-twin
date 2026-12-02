@@ -1,0 +1,35 @@
+{
+ "task": "TRIG-20",
+ "state": "auditing",
+ "audits": 0,
+ "attempts": 0,
+ "history": [
+  {
+   "t": "2026-12-02T01:56:14+01:00",
+   "from": "todo",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T03:51:15+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T03:51:51+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  }
+ ],
+ "branch": "task/TRIG-20",
+ "by": "AUD-W",
+ "time": "2026-12-02T03:51:51+01:00",
+ "note": "",
+ "commit": "216b3db1327b09c1845988a21d75f7d186038ef4",
+ "auditor": "AUD-W"
+}

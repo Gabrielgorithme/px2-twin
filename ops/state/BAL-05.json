@@ -1,7 +1,7 @@
 {
  "task": "BAL-05",
- "state": "rework",
- "audits": 1,
+ "state": "parked",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -31,12 +31,68 @@
    "to": "rework",
    "by": "AUD-W",
    "note": "audit #1: rework, see ops/audits/BAL-05.1.md"
+  },
+  {
+   "t": "2026-12-01T23:23:38+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T00:52:35+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T00:52:57+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T01:18:18+01:00",
+   "from": "auditing",
+   "to": "rework",
+   "by": "AUD-W",
+   "note": "audit #2: rework, see ops/audits/BAL-05.2.md"
+  },
+  {
+   "t": "2026-12-02T02:19:13+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T03:25:33+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T03:27:49+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T03:48:37+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-M",
+   "note": "failed audit 3 times; see ops/audits/BAL-05.*.md"
   }
  ],
  "branch": "task/BAL-05",
- "by": "AUD-W",
- "time": "2026-12-01T22:33:38+01:00",
- "note": "audit #1: rework, see ops/audits/BAL-05.1.md",
- "commit": "4b4f2b1e513753eae67326a8278c0b8935bbb333",
- "auditor": "AUD-W"
+ "by": "AUD-M",
+ "time": "2026-12-02T03:48:37+01:00",
+ "note": "failed audit 3 times; see ops/audits/BAL-05.*.md",
+ "commit": "4b5d4acb3a23cdc436aeeb082632b2d5d24a4d9e",
+ "auditor": "AUD-M"
 }

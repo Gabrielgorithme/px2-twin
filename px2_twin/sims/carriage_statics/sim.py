@@ -105,11 +105,286 @@ def _solve_point(design: DesignSpec, xR: float, F: float) -> dict:
     )
 
 
+def _carriage_point(design: DesignSpec, sx: float, F: float, xb: float) -> CarriagePoint:
+    """Carriage and lever solved with string force F at string x sx (seat = rear pin + carriage.hx)."""
+    xR = float(sx - design.carriage.hx)
+    r = _solve_point(design, xR, F)
+    return CarriagePoint(
+        draw_mm=float(xb - sx),
+        string_x_B=float(sx),
+        xR_B=xR,
+        F_N=F,
+        C_N=r["C"],
+        N1_N=r["N1"],
+        N2_N=r["N2"],
+        hand_N=r["hand"],
+        p1_MPa=r["p1"],
+        p2_MPa=r["p2"],
+        sb1_MPa=r["sb1"],
+        sb2_MPa=r["sb2"],
+        lever_joint_B=r["J"],
+        lever_angle_deg=r["lever_deg"],
+        u_coupler=r["u"],
+        jam=r["jam"],
+    )
+
+
+def overtravel_string_xs(x_full: float, x_end: float, h: float) -> list[float]:
+    """String x samples from full draw x_full rearward to x_end, spacing h, x_end always included."""
+    out = [float(x_full)]
+    k = 1
+    while x_full - k * h > x_end + 1e-9:
+        out.append(float(x_full - k * h))
+        k += 1
+    if x_end < x_full - 1e-9:
+        out.append(float(x_end))
+    return out
+
+
+def _overtravel(design: DesignSpec, df: DrawForceOutput, x_full: float, xb: float, n_samples: int) -> dict:
+    """STR-12: carriage statics from the full-draw string x to the rear stop on draw_force's over-travel."""
+    cg = design.carriage
+    x_end = float(cg.rear_stop_x_B + cg.hx)
+    fields: dict = dict(overtravel_kink_y_B=df.overtravel_kink_y_B, rear_stop_string_x_B=x_end)
+    ovp = sorted(df.overtravel_points, key=lambda p: p.string_x_B)
+    if x_end >= x_full - 1e-9:
+        fields["overtravel_note"] = (f"no over-travel: rear stop {cg.rear_stop_x_B:.3f} + hx {cg.hx:.3f} = "
+                                     f"{x_end:.3f} is not behind full draw {x_full:.3f}")
+        return dict(fields=fields, pts=[], needed=False)
+    if not ovp:
+        fields["overtravel_note"] = f"no over-travel in draw_force ({df.overtravel_note or 'empty list'})"
+        return dict(fields=fields, pts=[], needed=True)
+    oxs = np.array([p.string_x_B for p in ovp], dtype=float)
+    ofs = np.array([p.hook_N for p in ovp], dtype=float)
+    if x_end < float(oxs.min()) - 1e-9 or float(oxs.max()) < x_full - 1e-9:
+        fields["overtravel_note"] = (f"draw_force over-travel covers string x {oxs.min():.3f}..{oxs.max():.3f}, "
+                                     f"not {x_end:.3f}..{x_full:.3f}; no carriage over-travel solved")
+        return dict(fields=fields, pts=[], needed=True)
+    h = (xb - x_full) / (n_samples - 1)
+    pts = [_carriage_point(design, sx, float(np.interp(sx, oxs, ofs)), xb)
+           for sx in overtravel_string_xs(x_full, x_end, h)]
+    rs = pts[-1]
+    hp = max(pts, key=lambda p: p.hand_N)
+    fields.update(
+        overtravel_points=pts,
+        overtravel_note=(f"full draw string x {x_full:.3f} to the rear stop {x_end:.3f} (rear pin "
+                         f"{cg.rear_stop_x_B:.3f} + hx {cg.hx:.3f}), {len(pts)} samples at {h:.4f} mm, on "
+                         f"draw_force overtravel_points: string on the hooks, bent at y "
+                         f"{df.overtravel_kink_y_B}; not the `points` curve"),
+        rear_stop=rs,
+        rear_stop_lever_deg=rs.lever_angle_deg,
+        worst_flank_overtravel_MPa=max(max(p.p1_MPa, p.p2_MPa) for p in pts),
+        worst_bend_overtravel_MPa=max(max(p.sb1_MPa, p.sb2_MPa) for p in pts),
+        worst_hand_overtravel_N=hp.hand_N,
+        worst_N_abs_overtravel_N=max(max(abs(p.N1_N), abs(p.N2_N)) for p in pts),
+        worst_C_overtravel_N=max(p.C_N for p in pts),
+        jam_overtravel=any(p.jam for p in pts if p.F_N > 5.0),
+    )
+    # limb strain over the same range, from draw_force's over-travel (geometry only, E-free)
+    dsel = [p for p in ovp if p.string_x_B >= x_end - 1e-9]
+    sb = max(dsel, key=lambda p: p.strain_pct)
+    st = [p.strain_total_pct for p in dsel if p.strain_total_pct is not None]
+    fields.update(
+        overtravel_strain_pct=float(sb.strain_pct),
+        overtravel_strain_at_string_x_B=float(sb.string_x_B),
+        overtravel_strain_total_pct=float(max(st)) if st else None,
+    )
+    return dict(fields=fields, pts=pts, needed=True)
+
+
+def _hook_held(design: DesignSpec, df: DrawForceOutput, sxs: np.ndarray, xb: float,
+               pts: list[CarriagePoint]) -> dict:
+    """STR-12 rework (audit STR-12.1 finding 1): brace -> full draw with the string on the carriage hooks, at the
+    string x samples of `points` (sxs), same solve and same F < 0.5 N rule. From draw_force `hook_points`; when
+    draw_force was solved with `points` already on the over-travel's holder (solve_at_string_x with kink_y),
+    those are the hook-held curve and `pts` is reused."""
+    if df.hook_points:
+        hs = sorted(df.hook_points, key=lambda p: p.string_x_B)
+        hxs = np.array([p.string_x_B for p in hs], dtype=float)
+        hfs = np.array([p.hook_N for p in hs], dtype=float)
+        px = [p.string_x_B for p in df.points]
+        if float(hxs.min()) > min(px) + 1e-9 or float(hxs.max()) < max(px) - 1e-9:
+            # np.interp would hold the edge force over the part draw_force did not solve: no list at all
+            return dict(hook_points=[], hook_kink_y_B=None, worst_hand_hook_N=None,
+                        hook_note=(f"draw_force hook_points cover string x {hxs.min():.3f}..{hxs.max():.3f}, not "
+                                   f"{min(px):.3f}..{max(px):.3f} as `points` ({df.hook_note}); not used"))
+        hp = []
+        for sx in sxs:
+            F = float(np.interp(sx, hxs, hfs))
+            if F < 0.5:
+                continue
+            hp.append(_carriage_point(design, float(sx), F, xb))
+        ky = df.hook_kink_y_B
+        note = (f"draw_force hook_points (string bent at y {ky}), at the {len(hp)} samples of `points`; "
+                f"not the `points` curve (bent at y {df.kink_y_B})")
+    elif df.kink_y_B is not None and df.overtravel_kink_y_B is not None and df.kink_y_B == df.overtravel_kink_y_B:
+        hp, ky = list(pts), df.kink_y_B
+        note = f"draw_force `points` are on the over-travel's holder (y {ky}): hook_points = points"
+    else:
+        return dict(hook_points=[], hook_kink_y_B=None, worst_hand_hook_N=None,
+                    hook_note=f"no hook-held draw from draw_force ({df.hook_note or 'hook_points empty'})")
+    return dict(hook_points=hp, hook_kink_y_B=ky, hook_note=note,
+                worst_hand_hook_N=max(p.hand_N for p in hp) if hp else None)
+
+
+def _hand_peak(hk: dict, ov: dict) -> dict:
+    """Hand-force peak over the whole travel on ONE holder: hook_points (brace -> full draw) then
+    overtravel_points (full draw -> rear stop). Not computed when a part of the travel is missing or the two
+    lists are not on the same holder: a max across holders is not a hand force anybody applies."""
+    hp, op = hk["hook_points"], ov["pts"]
+    ky_h, ky_o = hk["hook_kink_y_B"], ov["fields"].get("overtravel_kink_y_B")
+    why = ""
+    if not hp:
+        why = f"no hook-held draw ({hk['hook_note']})"
+    elif ov["needed"] and not op:
+        why = f"over-travel not solved ({ov['fields'].get('overtravel_note', '')})"
+    elif op and ky_h != ky_o:
+        why = f"hook_points bent at y {ky_h}, overtravel_points at y {ky_o}: not one holder"
+    if why:
+        return dict(hand_peak_whole_travel_N=None, hand_peak_xR_B=None, hand_peak_draw_mm=None, hand_peak_list=None,
+                    hand_peak_kink_y_B=None, hand_peak_note="not computed: " + why)
+    best = max([(p.hand_N, "hook_points", p) for p in hp] + [(p.hand_N, "overtravel_points", p) for p in op],
+               key=lambda t: t[0])
+    return dict(hand_peak_whole_travel_N=best[0], hand_peak_xR_B=best[2].xR_B, hand_peak_draw_mm=best[2].draw_mm,
+                hand_peak_list=best[1], hand_peak_kink_y_B=ky_h,
+                hand_peak_note=(f"brace -> " + ("rear stop" if op else "full draw (no over-travel)")
+                                + f", string on the hooks (bent at y {ky_h}); max of hook_points"
+                                + (" and overtravel_points" if op else "")))
+
+
+def _hook_hand_check(sim: str, design: DesignSpec, f: dict) -> list[CheckResult]:
+    """STR-12 rework (audit STR-12.1 finding 1): the hand force over the whole cocking travel, string on the
+    hooks, next to carriage_hand_force (unchanged, on `points`) with the same limit and rule. No row when the
+    whole-travel peak could not be computed on one holder."""
+    wh = f.get("hand_peak_whole_travel_N")
+    if wh is None:
+        return []
+    lim = design.limits
+    return [
+        CheckResult(
+            id="carriage_hand_force_hooks",
+            sim=sim,
+            name="Max lever hand force, brace to rear stop, string on the hooks",
+            value=round(wh, 1),
+            limit=lim.hand_force_limit_N,
+            unit="N",
+            margin=round(lim.hand_force_limit_N - wh, 1),
+            status="PASS" if wh <= lim.hand_force_limit_N else "FAIL",
+            validation_level="simulated",
+            fix_id="#30",
+            note=(f"Grip radius {design.lever.grip_radius_mm} mm, mu {design.plates_sliders.mu} (both assumed). "
+                  f"The cocking curve: string on the carriage hooks bent at y {f['hand_peak_kink_y_B']} (outer face "
+                  f"of plates_sliders.plate_y_band, assumed bearing edge) from the brace to the rear stop; peak at "
+                  f"rear pin {f['hand_peak_xR_B']:.3f} (draw {f['hand_peak_draw_mm']:.2f} mm, {f['hand_peak_list']})."
+                  f" carriage_hand_force reads draw_force `points` (string bent at the CAD Load kink) and is "
+                  f"unchanged; this row is the hand force the user applies. Same limit and rule."),
+        )
+    ]
+
+
+def _rear_stop_checks(sim: str, design: DesignSpec, ov: dict) -> list[CheckResult]:
+    """STR-12: rows next to the existing ones, same limits and status rules, over full draw -> rear stop on the
+    hooks. No row when the over-travel could not be solved (a check that cannot be computed must not exist)."""
+    f = ov["fields"]
+    if not ov["pts"]:
+        return []
+    lim = design.limits
+    rs = f["rear_stop"]
+    where = (f"Max over full draw -> rear stop (rear pin {design.carriage.rear_stop_x_B:.3f}, string x "
+             f"{f['rear_stop_string_x_B']:.3f}) with the string on the hooks (draw_force overtravel_points, bent at "
+             f"y {f['overtravel_kink_y_B']}); at the rear stop F {rs.F_N:.1f} N. Same limit and rule as the row "
+             f"without _rear_stop, which covers brace -> full draw on the 'points' curve.")
+    wf = f["worst_flank_overtravel_MPa"]
+    wb = f["worst_bend_overtravel_MPa"]
+    wh = f["worst_hand_overtravel_N"]
+    jam = bool(f["jam_overtravel"])
+    ss = f["overtravel_strain_pct"]
+    return [
+        CheckResult(
+            id="carriage_flank_pressure_rear_stop",
+            sim=sim,
+            name="Max iglidur flank pressure, full draw to rear stop (concept)",
+            value=round(wf, 2),
+            limit=lim.w300_static_limit_MPa,
+            unit="MPa",
+            margin=round(lim.w300_static_limit_MPa - wf, 2),
+            status=("FAIL" if wf > lim.w300_static_limit_MPa
+                    else ("WARN" if wf > lim.flank_pressure_target_MPa else "PASS")),
+            validation_level="simulated",
+            fix_id="#1",
+            note=f"Target <= {lim.flank_pressure_target_MPa} MPa at mu={design.plates_sliders.mu}. " + where,
+        ),
+        CheckResult(
+            id="carriage_pin_bending_rear_stop",
+            sim=sim,
+            name="Max dowel bending stress, full draw to rear stop (concept)",
+            value=round(wb, 1),
+            limit=lim.pin_bending_limit_MPa,
+            unit="MPa",
+            margin=round(lim.pin_bending_limit_MPa - wb, 1),
+            status="PASS" if wb <= lim.pin_bending_limit_MPa else "FAIL",
+            validation_level="simulated",
+            fix_id="#12",
+            note=where,
+        ),
+        CheckResult(
+            id="carriage_hand_force_rear_stop",
+            sim=sim,
+            name="Max lever hand force, full draw to rear stop",
+            value=round(wh, 1),
+            limit=lim.hand_force_limit_N,
+            unit="N",
+            margin=round(lim.hand_force_limit_N - wh, 1),
+            status="PASS" if wh <= lim.hand_force_limit_N else "FAIL",
+            validation_level="simulated",
+            fix_id="#30",
+            note=(f"Grip radius {design.lever.grip_radius_mm} mm, mu {design.plates_sliders.mu} (both assumed). "
+                  f"Lever angle at the rear stop {rs.lever_angle_deg:.2f} deg. " + where),
+        ),
+        CheckResult(
+            id="carriage_no_jam_rear_stop",
+            sim=sim,
+            name="Self-locking / jam check, full draw to rear stop",
+            value=not jam,
+            limit=True,
+            status="PASS" if not jam else "FAIL",
+            validation_level="simulated",
+            fix_id="#1",
+            note=where,
+        ),
+        # SUP 2026-12-01 03:50 (audit STR-09.1 O4): peak limb strain past full draw, same limits and rule as
+        # draw_force's draw_strain, whose row is untouched. Emitted here, with the other rear-stop rows, so that
+        # draw_force's outputs and checks stay exactly as merged (see docs/strings/baseline.md section 10).
+        CheckResult(
+            id="draw_strain_rear_stop",
+            sim=sim,
+            name="Peak limb surface strain, full draw to rear stop",
+            value=round(ss, 3),
+            limit=lim.limb_strain_fail_pct,
+            unit="%",
+            margin=round(lim.limb_strain_fail_pct - ss, 3),
+            status=("FAIL" if ss > lim.limb_strain_fail_pct
+                    else ("WARN" if ss > lim.limb_strain_warn_pct else "PASS")),
+            validation_level="simulated",
+            fix_id="#32",
+            note=(f"Bending strain, max over draw_force overtravel_points up to the rear stop string x "
+                  f"{f['rear_stop_string_x_B']:.3f}, at string x {f['overtravel_strain_at_string_x_B']:.3f}; with "
+                  f"the membrane term "
+                  + (f"{f['overtravel_strain_total_pct']:.3f} %" if f['overtravel_strain_total_pct'] is not None
+                     else "n/a")
+                  + f". Solved with the string bent at y {f['overtravel_kink_y_B']} (hook plates, outer face of "
+                  f"plates_sliders.plate_y_band) on the string lengths of the CAD Load pose. Geometry only, "
+                  f"independent of E. Same limits (warn {lim.limb_strain_warn_pct} / fail "
+                  f"{lim.limb_strain_fail_pct} %) and rule as draw_strain (draw_force, full draw, unchanged)."),
+        ),
+    ]
+
+
 class CarriageStaticsSim(SimModule):
     name = "carriage_statics"
     label = "Carriage Friction Statics & Lever (XZ)"
     plane = "XZ"
-    version = "1.0.0"
+    version = "1.2.0"  # STR-12 rework: hook_points (cocking curve), whole-travel hand peak on one holder, row carriage_hand_force_hooks. 1.1.0 STR-12: over-travel to the rear stop on the hooks, rear-stop rows; lever row display
     requires = ["draw_force"]
     design_sections = ("carriage", "plates_sliders", "lever", "limits", "solver")
     OutputModel = CarriageStaticsOutput
@@ -139,33 +414,26 @@ class CarriageStaticsSim(SimModule):
         xb = df.brace.x_B
 
         n_samples = max(20, int(design.solver.carriage_samples))
+        # NB (STR-12, STR-04 line of 01:00): draw_force has no point at the brace; its point nearest the brace
+        # is ~2 mm behind it (frozen: string x -40.143, 0.648 N). np.interp holds that edge value forward of
+        # it, so the first samples here carry ~0.65 N where the true string force at the brace is 0. Kept
+        # as is: the outputs over this range are bit-identical by requirement.
         pts: list[CarriagePoint] = []
-        for sx in np.linspace(xb, float(xs.min()), n_samples):
+        sxs = np.linspace(xb, float(xs.min()), n_samples)
+        for sx in sxs:
             F = float(np.interp(sx, xs, fs))
             if F < 0.5:
                 continue
-            xR = float(sx - design.carriage.hx)
-            r = _solve_point(design, xR, F)
-            pts.append(
-                CarriagePoint(
-                    draw_mm=float(xb - sx),
-                    string_x_B=float(sx),
-                    xR_B=xR,
-                    F_N=F,
-                    C_N=r["C"],
-                    N1_N=r["N1"],
-                    N2_N=r["N2"],
-                    hand_N=r["hand"],
-                    p1_MPa=r["p1"],
-                    p2_MPa=r["p2"],
-                    sb1_MPa=r["sb1"],
-                    sb2_MPa=r["sb2"],
-                    lever_joint_B=r["J"],
-                    lever_angle_deg=r["lever_deg"],
-                    u_coupler=r["u"],
-                    jam=r["jam"],
-                )
-            )
+            pts.append(_carriage_point(design, float(sx), F, xb))
+
+        # STR-12: full draw -> rear stop, on draw_force's over-travel (string on the hook plates). Same carriage
+        # solve, same sample spacing as above, the last sample exactly at the rear stop.
+        ov = _overtravel(design, df, float(xs.min()), xb, n_samples)
+        # STR-12 rework: brace -> full draw on the hooks (the cocking curve), then the whole-travel hand peak on
+        # that one holder. Nothing above reads it.
+        hk = _hook_held(design, df, sxs, xb, pts)
+        ov["fields"].update(hk)
+        ov["fields"].update(_hand_peak(hk, ov))
 
         area = 2.0 * design.plates_sliders.slider_flat_mm * (
             design.plates_sliders.t_out_mm + design.plates_sliders.t_mid_mm
@@ -190,6 +458,7 @@ class CarriageStaticsSim(SimModule):
             worst_C_N=float(worst_c),
             full_draw_lever_deg=float(full_draw_lever_deg),
             jam_detected=bool(jam_any),
+            **ov["fields"],
         )
 
         lim = design.limits
@@ -251,20 +520,29 @@ class CarriageStaticsSim(SimModule):
                 validation_level="simulated",
                 fix_id="#1",
             ),
+            # STR-12 (request STR-1796117553, display only): the status is set by usable_angle_deg (PASS at or
+            # below, else WARN), so limit and margin now show that bound; max_cad_angle_deg is named in the note.
+            # The status rule and both preset values are unchanged.
             CheckResult(
                 id="lever_full_draw_angle",
                 sim=self.name,
                 name="Lever opening angle at full draw",
                 value=round(full_draw_lever_deg, 1),
-                limit=design.lever.max_cad_angle_deg,
+                limit=design.lever.usable_angle_deg,
                 unit="deg",
-                margin=round(design.lever.max_cad_angle_deg - full_draw_lever_deg, 1),
+                margin=round(design.lever.usable_angle_deg - full_draw_lever_deg, 1),
                 status=lever_status,
                 validation_level="simulated",
                 fix_id="#38/#41",
-                note=f"Usable CAD {design.lever.usable_angle_deg} deg, max {design.lever.max_cad_angle_deg} deg; lever gets priority, handles adapt.",
+                note=(f"Limit and margin are the usable CAD angle {design.lever.usable_angle_deg} deg, which sets "
+                      f"the status (PASS at or below, WARN above; this row never FAILs). Max CAD angle "
+                      f"{design.lever.max_cad_angle_deg} deg (margin "
+                      f"{round(design.lever.max_cad_angle_deg - full_draw_lever_deg, 1)}); the rear stop is "
+                      f"judged by the core row lever_rear_stop_angle. Lever gets priority, handles adapt."),
             ),
         ]
+        checks += _rear_stop_checks(self.name, design, ov)
+        checks += _hook_hand_check(self.name, design, ov["fields"])
         return out, checks
 
 

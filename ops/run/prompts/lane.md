@@ -29,7 +29,7 @@ It gives you: the task (title, acceptance checks, outputs, notes), its state, yo
 
 Winder runs several lanes at once and has been CPU-bound all day (full suite 30-37 min with four suites in parallel).
 
-- While you work, run only your own simulation's tests and the golden tests. Run the full `python -m pytest -q` suite **once**, just before `submit`. The merge step runs the full suite on MSI anyway.
+- While you work and before `submit`, do **not** run the full `python -m pytest -q` suite. Run only your task's package tests plus `tests/test_drift.py` and `tests/test_line_endings.py` (and golden tests if relevant). Leave the single full-suite run to `merge-audited` on MSI.
 - Every long run (studies, sweeps, `gate3_tolerance.py`, which defaults to `os.cpu_count()`) takes an explicit worker count: at most 4 workers per lane on Winder while more than two lanes are active, at most 2 on MSI. Never rely on a default worker count.
 - Stop any run you no longer wait for.
 

@@ -593,6 +593,30 @@ def _merge_clone() -> str:
     return d
 
 
+def _record_validation(d: str, tid: str, sha: str) -> None:
+    """CORE-05: fold the passed audit into data/validation.json inside the merge commit, so the registry
+    follows main. Best effort: on any failure the file is left as it was (the sims the task changed then
+    show as changed since their audit, the safe side) and an info event says so. The suite runs after."""
+    if not os.path.exists(os.path.join(d, "px2_twin", "core", "validation.py")):
+        return
+    try:
+        # seed: every task already done (self-healing); record: the task being merged (its state is still 'audited')
+        for args in (["seed"], ["record", "--task", tid, "--commit", sha, "--at-merge"]):
+            r = subprocess.run([sys.executable, "-m", "px2_twin.core.validation", *args], cwd=d, capture_output=True,
+                               text=True, encoding="utf-8", errors="replace", timeout=600)
+            if r.returncode != 0:
+                raise OpsError((r.stdout + r.stderr)[-400:])
+        if git(["status", "--porcelain", "--", "data/validation.json"], cwd=d).stdout.strip():
+            git(["add", "--", "data/validation.json"], cwd=d)
+            git(["commit", "--amend", "--no-edit"], cwd=d)
+    except Exception as exc:  # never block a merge on the registry
+        git(["checkout", "--", "data/validation.json"], cwd=d, check=False)
+        try:
+            event("info", f"validation registry not updated for {tid}: {exc}")
+        except Exception:
+            pass
+
+
 def c_merge_audited(a):
     """Supervisor only. Merge every audited task into main, test, push. A red suite or a conflict sends it back."""
     merged = []
@@ -608,6 +632,7 @@ def c_merge_audited(a):
         with Lock("merge", wait_s=7200, stale_s=7200):
             d = _merge_clone()
             outcome = ("rework", "could not push the merge; resubmit")
+            timed_out = False
             tested = a.skip_tests
             for _ in range(4):
                 git(["fetch", "origin"], cwd=d)
@@ -627,6 +652,7 @@ def c_merge_audited(a):
                     git(["merge", "--abort"], cwd=d, check=False)
                     outcome = ("rework", "merge conflict with main: merge origin/main into your branch, resolve, resubmit")
                     break
+                _record_validation(d, tid, sha)
                 if not tested:
                     extra = os.path.join(d, "ops", "run", "requirements.extra.txt")
                     if os.path.exists(extra):
@@ -642,7 +668,8 @@ def c_merge_audited(a):
                                            timeout=local_cfg().get("test_timeout_s", 1800))
                         ok, out = r.returncode == 0, (r.stdout + r.stderr)[-1500:]
                     except subprocess.TimeoutExpired:
-                        ok, out = False, "test suite timed out"
+                        timed_out = True
+                        break
                     if not ok:
                         outcome = ("rework", "tests fail on main after merge:\n" + out)
                         break
@@ -651,10 +678,14 @@ def c_merge_audited(a):
                     outcome = ("done", "merged into main")
                     break
                 time.sleep(3)  # main moved (ops files from the other PC): redo the merge on top of it, no need to retest
+        if timed_out:
+            event("info", f"merge {tid}: test suite timed out; leaving in audited for next merge pass")
+            break
         set_state(tid, outcome[0], "SUP", outcome[1])
         if outcome[0] == "done":
             merged.append(tid)
             event("milestone", f"{tid} done: {t['title']}")
+        break
     print(json.dumps({"merged": merged}))
 
 
