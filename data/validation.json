@@ -235,8 +235,14 @@
     "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
    },
    "cad_inputs": {
-    "patterns": [],
-    "files": {}
+    "patterns": [
+     "data/cad_exports/2026-12-01_CAD-09_raw/part2_PlateSliderV3.json",
+     "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json"
+    ],
+    "files": {
+     "data/cad_exports/2026-12-01_CAD-09_raw/part2_PlateSliderV3.json": "0afee339cee1fd6940a48b41c14f0681c3712178ccfcc17e1fb0a752b2016492",
+     "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json": "9440fda35faadae4a878ff1c2a0ec81f674dde9285644d931aa75e9c5b156102"
+    }
    },
    "files": {
     "px2_twin/sims/carriage_statics/__init__.py": {
