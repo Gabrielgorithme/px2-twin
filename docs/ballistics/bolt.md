@@ -30,7 +30,7 @@ Energy for the shot: **19.567 J** above brace. This is STR-11's build string on 
 | same, **EA 150 / 600 kN**, ζ 0.05 | 193 / 434 N | 263 / 580 N | 349 / **754 N** |
 | largest over the assumed band, EA 150–600 kN × ζ 0.02–0.2 (§5) | 713 N (600 kN, ζ 0.2) | 766 N (600 kN, ζ 0.2) | **819 N** (600 kN, ζ 0.02) |
 
-- Every row comes from BAL-02's closure (`method` = closure); none needed the reference solution at EA 300 kN. At EA 150 kN the 154 gr row comes from the reference.
+- Every BAL-02 row (speed, energy, efficiency, left in the bow, string peak) comes from BAL-02's closure (`method` = closure); none needed the reference solution at EA 300 kN. At EA 150 kN the 154 gr row comes from the reference.
 - **Two models, one table.** BAL-02 (energy balance) gives 0.845 to 0.965, an upper estimate with no limb modes, hysteresis or friction. BAL-03 (time domain, merged at 63c71c9 after audit BAL-03.3 passed) is the second model on the table: at this nock it agrees within 2.9 % on efficiency (0.870 against 0.845 at 154 gr) and within 1.5 % on speed. Both are `simulated` on assumed inputs; both beat the 65 % placeholder at every mass.
 - **The 65 % placeholder.** Gabriel asked that it stay an assumed placeholder until BAL-02 / BAL-03 give numbers. Both now have, and both are merged. Replacing the figure in the North Star is not this lane's file; it is left to SUP / Gabriel and not edited here.
 - From 154 to 250 gr the bolt gains 1.62 J and the string peak drops by 445 N per half. From 250 to 400 gr it gains 0.72 J and drops another 282 N.
