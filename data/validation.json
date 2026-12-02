@@ -2,7 +2,7 @@
  "schema": 1,
  "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its code (package and imported px2_twin modules) and the CAD they ran on; audits newest merge first. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
  "generated_from": {
-  "ref": "0bd3ff52de2a3413e34ed12de3823612c794448f",
+  "ref": "275f2c5fcbd71e1403e85afb6904ac29c6a0c978",
   "states": "ops/state/*.json (state done)",
   "audits": "ops/audits/<task>.<n>.md (PASS)",
   "board": "ops/BOARD.json (lanes.<lane>.owns, tasks[].audits_sims)"
@@ -14,7 +14,7 @@
      "task": "BAL-05",
      "audit_report": "ops/audits/BAL-05.4.md",
      "commit": "a4eb67e2a3a9821e3c64b0c4012277f24ac8ea72",
-     "merged_as": null,
+     "merged_as": "d86ca705caeafbd2f6e6893c2bf122b14f6b6e1c",
      "credited_by": "lane BAL owns the package"
     }
    ],
@@ -516,7 +516,7 @@
      "task": "BAL-05",
      "audit_report": "ops/audits/BAL-05.4.md",
      "commit": "a4eb67e2a3a9821e3c64b0c4012277f24ac8ea72",
-     "merged_as": null,
+     "merged_as": "d86ca705caeafbd2f6e6893c2bf122b14f6b6e1c",
      "credited_by": "lane BAL owns the package"
     },
     {
