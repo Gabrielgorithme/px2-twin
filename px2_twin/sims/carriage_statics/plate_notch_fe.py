@@ -174,7 +174,9 @@ def _load_sets(m, faces, g, seat, d, w_face):
 
 def solve_case(level: int, side_N: float, x_N: float, seat: str = "channel_bottom", d: float = D_NOMINAL,
                support: str = "contact", material: str = "7075-T6", mesh=None, K=None,
-               w_face: float | None = None) -> dict:
+               w_face: float | None = None, load_sets_fn=None, notch_fn=None) -> dict:
+    """One solve. `load_sets_fn(m, faces)` and `notch_fn(nodes) -> bool mask` replace the sharp-edge load patch and
+    the notch zone (used by plate_notch_round for the rounded edge)."""
     t0 = time.time()
     w_face = d if w_face is None else w_face
     g, m = mesh if mesh is not None else build(level, seat)
@@ -182,7 +184,10 @@ def solve_case(level: int, side_N: float, x_N: float, seat: str = "channel_botto
     if K is None:
         K = fe.assemble_K(m, E, NU)
     faces = fe.boundary_faces(m)
-    (lf_w, w_w), (lf_f, w_f) = _load_sets(m, faces, g, seat, d, w_face)
+    if load_sets_fn is None:
+        (lf_w, w_w), (lf_f, w_f) = _load_sets(m, faces, g, seat, d, w_face)
+    else:
+        (lf_w, w_w), (lf_f, w_f) = load_sets_fn(m, faces)
     f = np.zeros(3 * len(m.nodes))
     if x_N:
         f += fe.face_load(m, lf_w, w_w, np.array([x_N, 0.0, 0.0]))
@@ -231,7 +236,7 @@ def solve_case(level: int, side_N: float, x_N: float, seat: str = "channel_botto
     p1 = fe.principal(avg)[:, 2]
     c0 = np.array(g["channel"]["axis_from_bottom"])
     rn = np.hypot(m.nodes[:, 0] - c0[0], m.nodes[:, 1] - c0[1])
-    notch = rn <= NOTCH_R
+    notch = rn <= NOTCH_R if notch_fn is None else notch_fn(m.nodes)
     in_patch = np.zeros(len(m.nodes), bool)
     in_patch[np.unique(lf.ravel())] = True
     # unaveraged peak in the notch: over elements with any node in the notch zone
@@ -241,6 +246,22 @@ def solve_case(level: int, side_N: float, x_N: float, seat: str = "channel_botto
     i_np = np.where(notch & ~in_patch)[0][np.argmax(vm[notch & ~in_patch])]
     i_p1 = np.where(notch)[0][np.argmax(p1[notch])]
     fp_nodes = contains_xy(fp, m.nodes[:, 0], m.nodes[:, 1])
+    # what carries the side load (reactions on the plate along s, N) and the strut's bearing pressure
+    Rfin = K @ u - f
+    Rs_fin = Rfin[2::3]
+    act = cand[active]
+    act_nodes = np.unique(act.ravel())
+    Xa = m.nodes[act]
+    a_area = 0.5 * np.linalg.norm(np.cross(Xa[:, 1] - Xa[:, 0], Xa[:, 2] - Xa[:, 0]), axis=1)
+    share_f = np.zeros(len(m.nodes))
+    np.add.at(share_f, act.ravel(), 1.0)
+    p_face = np.array([(Rs_fin[fc] / np.maximum(share_f[fc], 1)).sum() for fc in act]) / np.maximum(a_area, 1e-12)
+    spacer = dict(reaction_s_spacer_N=float(Rs_fin[act_nodes].sum()),
+                  reaction_s_screw_N=float(Rs_fin[screw].sum()),
+                  contact_area_mm2=float(a_area.sum()),
+                  footprint_area_mm2=float(fp.area),
+                  mean_pressure_MPa=float(Rs_fin[act_nodes].sum() / max(a_area.sum(), 1e-12)),
+                  peak_face_pressure_MPa=float(p_face.max()) if len(p_face) else 0.0)
     res = dict(
         level=level, seat=seat, d_mm=d, support=support, material=material, side_N=side_N, x_N=x_N,
         n_nodes=int(len(m.nodes)), n_tets=int(len(m.tets)), dofs=int(3 * len(m.nodes)), mesh=m.info,
@@ -253,7 +274,7 @@ def solve_case(level: int, side_N: float, x_N: float, seat: str = "channel_botto
         p1_notch_peak_MPa=float(p1[i_p1]), p1_notch_peak_at=m.nodes[i_p1].round(4).tolist(),
         vm_global_peak_MPa=float(vm[i_g]), vm_global_peak_at=m.nodes[i_g].round(4).tolist(),
         vm_at_spacer_footprint_max_MPa=float(vm[fp_nodes].max()),
-        u_s_min_mm=float(u[2::3].min()), u_s_at_patch_mm=float(u[2::3][in_patch].min()),
+        spacer=spacer, u_s_min_mm=float(u[2::3].min()), u_s_at_patch_mm=float(u[2::3][in_patch].min()),
         load_resultant_N=[float(f[0::3].sum()), float(f[2::3].sum())],
         solver=info, seconds=round(time.time() - t0, 1),
     )

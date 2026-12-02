@@ -193,7 +193,7 @@ _NODE_L = np.vstack([np.eye(4)] + [0.5 * (np.eye(4)[a] + np.eye(4)[b]) for a, b 
 def assemble_K(mesh: Mesh, E: float, nu: float, chunk: int = 20000) -> sp.csr_matrix:
     D = _iso_D(E, nu)
     ndof = 3 * len(mesh.nodes)
-    rows, cols, vals = [], [], []
+    K = None  # summed chunk by chunk: the full COO triplets of a 500k-dof mesh would take about 4 GB
     for c0 in range(0, len(mesh.tets), chunk):
         T = mesh.tets[c0:c0 + chunk]
         gL, vol = _grad_bary(mesh.nodes[T[:, :4]])
@@ -202,11 +202,10 @@ def assemble_K(mesh: Mesh, E: float, nu: float, chunk: int = 20000) -> sp.csr_ma
             B = _B_at(gL, L)
             Ke += np.matmul(np.transpose(B, (0, 2, 1)), np.matmul(D, B)) * (vol / 4.0)[:, None, None]
         dofs = (3 * T[:, :, None] + np.arange(3)[None, None, :]).reshape(len(T), 30)
-        rows.append(np.repeat(dofs, 30, axis=1).ravel().astype(np.int32))
-        cols.append(np.tile(dofs, (1, 30)).ravel().astype(np.int32))
-        vals.append(Ke.ravel())
-    K = sp.coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))),
-                      shape=(ndof, ndof)).tocsr()
+        Kc = sp.coo_matrix((Ke.ravel(), (np.repeat(dofs, 30, axis=1).ravel().astype(np.int32),
+                                          np.tile(dofs, (1, 30)).ravel().astype(np.int32))),
+                           shape=(ndof, ndof)).tocsr()
+        K = Kc if K is None else K + Kc
     K.sum_duplicates()
     return K
 
@@ -337,6 +336,28 @@ def solve_fixed(K: sp.csr_matrix, f: np.ndarray, fixed: np.ndarray, nodes: np.nd
     return u, info
 
 
+def _pyamg_ok() -> bool:
+    """pyamg's compiled core can be refused by Windows Application Control (MSI, 2026-12-02); then the large solves
+    use MKL PARDISO (Intel-signed DLLs) through pypardiso. Both are exact to the CG tolerance or better."""
+    try:
+        import pyamg  # noqa: F401
+
+        return True
+    except ImportError:
+        return False
+
+
+def _pardiso_spd(A: sp.csr_matrix, b: np.ndarray) -> np.ndarray:
+    import pypardiso
+
+    solver = pypardiso.PyPardisoSolver(mtype=2)  # real symmetric positive definite: upper triangle only
+    U = sp.triu(A, format="csr")
+    U.sort_indices()
+    x = solver.solve(U, b)
+    solver.free_memory(everything=True)
+    return x
+
+
 def solve_identity(K: sp.csr_matrix, f: np.ndarray, fixed: np.ndarray, nodes: np.ndarray, M=None,
                    direct_max_dofs: int = 60000, rtol: float = 1e-10):
     """Solve K u = f with u[fixed] = 0, keeping the full size (fixed rows and columns replaced by identity), so that
@@ -352,6 +373,10 @@ def solve_identity(K: sp.csr_matrix, f: np.ndarray, fixed: np.ndarray, nodes: np
     if ndof <= direct_max_dofs:
         u = spla.spsolve(A.tocsc(), b, permc_spec="MMD_AT_PLUS_A")
         info["solver"] = "superlu"
+    elif M == "pardiso" or not _pyamg_ok():
+        u = _pardiso_spd(A, b)
+        info["solver"] = "mkl-pardiso (SPD)"
+        M = "pardiso"
     else:
         import pyamg
 

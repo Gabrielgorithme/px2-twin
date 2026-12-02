@@ -108,3 +108,44 @@ def test_notch_model_bookkeeping():
     c = pf.solve_case(-1, 2 * L["side_N"], 2 * L["x_N"], material="7075-T6")
     assert c["vm_notch_peak_MPa"] == pytest.approx(2 * a["vm_notch_peak_MPa"], rel=1e-6)
     assert a["contact_faces_active"] < a["contact_faces_total"]  # the strut is not bonded: part of it lifts
+
+
+# --- the rounded notch edge (plate_notch_round, gmsh) ---------------------------------------------------------
+
+
+def test_round_geometry_removes_the_closed_form_volume():
+    """The round cut along the notch removes (1 - pi/4) r^2 times the swept length (Pappus) plus the two run-out
+    caps, within 2 % (the caps' closed form ignores the slot's curvature); the plate's volume is the CAD section's
+    area times 1.9 within 0.05 %."""
+    pytest.importorskip("gmsh")
+    from px2_twin.sims.carriage_statics import plate_notch_round as pr
+
+    for r in (0.5, 1.5):
+        g, m, st = pr.build_round_mesh(r, -1)
+        assert m.info["removed_mm3"] == pytest.approx(pr.removed_volume_closed_form(r, st), rel=0.02)
+        assert m.info["volume_sharp_mm3"] == pytest.approx(g["area_cad"] * 1.9, rel=5e-4)
+        assert fe.element_volume(m) == pytest.approx(m.info["volume_mm3"], rel=2e-3)  # chorded round
+
+
+def test_round_wrap_load_bookkeeping():
+    """The wrap pressure's x and side parts add up to the STR-12 components; the wrap angle is 2 atan(side / x)."""
+    pytest.importorskip("gmsh")
+    import math
+
+    from px2_twin.sims.carriage_statics import plate_notch_fe as pf
+    from px2_twin.sims.carriage_statics import plate_notch_round as pr
+
+    L = pf._str12_loads()["E40_rear_stop"]
+    g, m, st = pr.build_round_mesh(1.0, -1)
+    fn, phi_w = pr.round_load_sets(1.0, "channel_bottom", L["side_N"], L["x_N"], g, st)
+    assert phi_w == pytest.approx(2 * math.degrees(math.atan2(L["side_N"], L["x_N"])), rel=1e-12)
+    (fa, wa), (fb, wb) = fn(m, fe.boundary_faces(m))
+    fx = fe.face_load(m, fa, wa, np.array([L["x_N"], 0.0, 0.0]))
+    fs = fe.face_load(m, fb, wb, np.array([0.0, 0.0, -L["side_N"]]))
+    assert fx[0::3].sum() == pytest.approx(L["x_N"], rel=1e-12)
+    assert fs[2::3].sum() == pytest.approx(-L["side_N"], rel=1e-12)
+    # every loaded node lies on the round (depth in [0, r], s in [t - r, t])
+    loaded = np.unique(np.concatenate([np.nonzero(fx[0::3])[0], np.nonzero(fs[2::3])[0]]))
+    n = pr.depth_from_contour(m.nodes[loaded, :2], st)
+    assert n.min() > -1e-3 and n.max() < 1.0 + 1e-3
+    assert m.nodes[loaded, 2].min() > 1.9 - 1.0 - 1e-3
