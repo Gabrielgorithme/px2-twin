@@ -1,7 +1,7 @@
 {
  "task": "STR-15",
- "state": "auditing",
- "audits": 0,
+ "state": "audited",
+ "audits": 1,
  "attempts": 0,
  "history": [
   {
@@ -24,12 +24,19 @@
    "to": "auditing",
    "by": "AUD-M",
    "note": ""
+  },
+  {
+   "t": "2026-12-02T02:41:50+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #1 pass"
   }
  ],
  "branch": "task/STR-15",
  "by": "AUD-M",
- "time": "2026-12-02T02:33:47+01:00",
- "note": "",
+ "time": "2026-12-02T02:41:50+01:00",
+ "note": "audit #1 pass",
  "commit": "c83cfb002353fd346bc4a724f5965ef518ad4c53",
  "auditor": "AUD-M"
 }
