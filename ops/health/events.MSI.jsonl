@@ -94,3 +94,4 @@
 {"t": "2026-12-02T03:30:57+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-37 done: Register the bolt sim's CAD inputs in core/validation.py CAD_INPUTS"}
 {"t": "2026-12-02T03:48:40+01:00", "pc": "MSI", "kind": "blocker", "text": "BAL-05 parked after 3 failed audits"}
 {"t": "2026-12-02T04:01:18+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-13 done: Best build on the anchors and the limb stack the CAD accepts: the map re-run inside CAD-10's envelope"}
+{"t": "2026-12-02T04:28:22+01:00", "pc": "MSI", "kind": "milestone", "text": "STR-15 done: Draw curve on the cam grooves the part really has (CAD-11), and the hook edge the string bears on"}
