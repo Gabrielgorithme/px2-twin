@@ -20,6 +20,19 @@ It also replaces the SUP 2026-12-02 03:35 line in `run2/specs/CAD-B.md`, where t
 - the tip slot is not widened for tape;
 - the tip gets a positive axial stop.
 
+## Decisions
+
+- **Crown R 40** (alternatives R 80, R 60, R 50; clamp_edge.md table P2). R 80 still bears on the R 1 blend (124 / 176 MPa);
+  R 60 and R 50 stay on the crown with 0.62 / 1.34 mm to spare at the rear stop. R 40 leaves 2.04 mm (3.43°) at 43.5 MPa,
+  covers the frozen build's larger 4.60° rotation too, and costs 4.5 N / 0.20 J against as drawn. Chosen for the margin.
+- **Tip axial path: positive end stop (blind slot, limb 3.0 shorter)** (alternatives: friction by interference, a PSA tape on
+  the grip). A clearance fit grips with 0 N; friction alone needs 0.20 to 0.23 mm interference that bends the 2.0 mm walls to
+  210 to 244 MPa (yield 276, `assumed`); a PSA creeps (audit F1). The stop carries 367 N worst at 3.7 MPa and moves nothing else.
+- **Exit edges R 1.5** (alternatives sharp, R 1.0): 159 / 195 / 865 MPa upper bound, worst case; R 1.5 fits the 2.0 mm wall.
+- **No root tape, apex not lowered** (alternative: Run 1's 0.08 mm polyimide, −14 % pressure). Its PSA under a sliding line
+  contact is unproven; it moves to the coupon test (section 6) as an option.
+- **M3x8 (CAD-13) unchanged**: the head seats on 6061 and the tip stays ≥ 1.305 mm from the tension face in every case.
+
 ## 1. Why, in four lines
 
 1. **As drawn, the limb bears on the retainer's R 1.0 front blend at full draw and at the rear stop.** Contact
@@ -126,6 +139,14 @@ from today's end face, which is 17.0 from the new one.
 | Rear holder pressure (on its blend), MPa | 36.3 / 37.3 | – | – |
 | Tip axial force per limb, full / rear stop, N | 281 / 315 | 321 / 361 | 327 / 367 |
 | Tip exit-edge force per limb (R 1.5), rear stop, N | 228 | – | 265 |
+
+Brace and both faces (R 40, E 35, bare / cushion 100 MPa; clamp_edge.md tables P2, P5):
+
+| State | Tension face max, % | Compression face min, % | Peak-strain section s | Crown pressure (bare), MPa |
+|---|---|---|---|---|
+| brace | 0.1970 / 0.2097 | −0.1987 / −0.2115 | 15.74 / 15.62, on the crown | 24.7 |
+| full draw | 0.7210 / 0.7376 | −0.7340 / −0.7509 | 17.60 / 17.35, on the crown | 42.7 |
+| rear stop | 0.7688 / 0.7857 | −0.7834 / −0.8006 | 17.78 / 17.51, on the crown | 43.5 |
 
 ## 6. Not settled here, and what settles it
 
