@@ -1,12 +1,16 @@
 # TRIG-14 Nut pivot at the CAD bore (z 16.0): the latch run where the nut really turns
-Branch `task/TRIG-14`, 28 TRIG-14 commits (including this one), rework 3 on 2026-12-02, PC Winder. Identity px2-winder@users.noreply.github.com only.
+Branch `task/TRIG-14`, 33 TRIG-14 commits (including this one), rework 3 on 2026-12-02 on Winder, its last step (TRIG-20 merged, every run again) on MSI the same day. Identities px2-winder@ and px2-msi@users.noreply.github.com only.
 Every latch number is `simulated` (2D latch twin, rigid, Coulomb, quasi-static) on the merged simulator (branch head
-28bad5f6 + this rework, TRIG-12 included); geometry is CAD or derived from CAD; springs, friction, E and Sy are
+28654b54 + this rework, TRIG-12 and TRIG-20 included); geometry is CAD or derived from CAD; springs, friction, E and Sy are
 `assumed`. Nothing measured, nothing validated. Doc: `docs/trigger_v3/nut_pivot.md` (§0 lists what rework 3 changed).
 
 ## Result
-- **All 478 runs regenerated on the merged simulator** (`audit_out/trig14r3/runs.jsonl`, sets main, tband, pushfine,
-  step, lattice, play, chord; 4 workers; 0 errors). Since TRIG-12 the twin's pull is the governing model and N_ns /
+- **All 478 runs regenerated on the merged simulator, twice**: after TRIG-12 (Winder, `audit_out/trig14r3`) and again
+  after TRIG-20 was merged during the rework (MSI, `audit_out/trig14r5/runs.jsonl`, sets main, tband, pushfine, step,
+  lattice, play, chord; 2 workers, 14 MemoryError runs re-run with 1; 0 errors). Every table and figure is from the
+  second set. TRIG-20 (R1/R3/R4 to the true features on the v3 specs) moves v3 R1 ≤ 0.0005, R3 ≤ 0.0011, R4 ≤ 0.0013 mm
+  and nothing else (break, hold, pull, forces, push, sear tail, figures identical); one status changes: v3a16
+  mc777_102 600 N μ 0.15 R4 0.29996 FAIL → 0.30088 PASS, route (a) R4 20 → 19 (doc §0.1). Since TRIG-12 the twin's pull is the governing model and N_ns /
   N_st the force envelope. Break, R3, R4, hold and push are identical to the pre-merge runs on 157 of 162 step-1 runs
   (5 v3b16 μ 0.30 runs: break ≤ 0.0032°, R4 ≤ 0.0005 mm, no status change). Pull × 1.07–1.85, N_ns × 1.04–1.21,
   N_st × 1.12–1.95.
@@ -18,7 +22,7 @@ Every latch number is `simulated` (2D latch twin, rigid, Coulomb, quasi-static) 
 
 | route | string arm mm | R4 fails | R7 fails | R8 fails (limit 30 N at μ .15, 45 N at μ .30) | closing-push fails | R1, R3, R6, capture, interference |
 |---|---|---|---|---|---|---|
-| (a) as committed, z 16 | 8.500 | 20 | 16 | 32 (μ .15: 34.42–40.57; μ .30: 60.09–70.98) | 0 | pass |
+| (a) as committed, z 16 | 8.500 | 19 | 16 | 32 (μ .15: 34.42–40.57; μ .30: 60.09–70.98) | 0 | pass |
 | **(b) NutV2, z 16 (recommended)** | 8.971 | 19 | 16 | 32 (μ .15: 35.31–41.41; μ .30: 61.72–72.52) | 0 (min 33.7°) | pass |
 | (c) NutV2, bore to z 17 | 7.970 | 20 | 16 | 32 (μ .15: 33.34–39.23; μ .30: 58.08–68.52) | 12 at every step level /1–/16 (μ .30, 14.93–16.04° < 16.70°); 2 not established | pass |
 
@@ -68,8 +72,8 @@ Not converted: the three TRIG files on the test's LEGACY list (TRIG-16's `asbuil
 | # | Line (short) | Verdict | Numbers | Shown by |
 |---|---|---|---|---|
 | 1 | Bore, screw, plate holes coaxial at B(−185.9867, 16.0); where the simulator polygon and 17.0 come from; outline and pivot of the as-built parts and of v3 | PASS | simulator nut = `Handoff_2026-11-29/data/latch_geom_nut_frame.json` "nut", frame N origin = nut axis of `Nut_Slider_study.step` = B z 17.0; as-built drawn and run about the bore; v3 candidate = that nut placed at z 16 (1.0 mm below) + v3 features about z 16 | doc §1, `nut_pivot_nut_bases.png` |
-| 2 | As-built on CAD outlines about the bore; old polygon only as labelled comparison | PASS | asbuilt16/17 via TRIG-16's loader; trigger bands y 1.0 / 3.0 / 4.5 / bracket identical; legacy17 labelled comparison | doc §3; `python docs/trigger_v3/nut_pivot_study.py audit_out/trig14r3/runs.jsonl 4 main` (then `tband`), `nut_pivot_tables.py` |
-| 3 | True runs at both pivots, v3 nominal + worst, μ 0.05/0.15/0.30, 517/600 N; side by side; status changes; worse of the pivots | PASS (rules themselves FAIL as listed) | 48 runs per route + 18 as-built; flips between pivots: push 12 (z 17 fails), R4 1; R8 fails on both (32 / 32); worse: R4 20, R7 16, R8 32, push 12 + 2 not established of 48 | doc §4, `nut_pivot_tables.md`, `nut_pivot_compact.md` |
+| 2 | As-built on CAD outlines about the bore; old polygon only as labelled comparison | PASS | asbuilt16/17 via TRIG-16's loader; trigger bands y 1.0 / 3.0 / 4.5 / bracket identical; legacy17 labelled comparison | doc §3; `python docs/trigger_v3/nut_pivot_study.py audit_out/trig14r5/runs.jsonl 2 main` (then `tband`), `nut_pivot_tables.py` |
+| 3 | True runs at both pivots, v3 nominal + worst, μ 0.05/0.15/0.30, 517/600 N; side by side; status changes; worse of the pivots | PASS (rules themselves FAIL as listed) | 48 runs per route + 18 as-built; flips between pivots: push 12 (z 17 fails), R4 1 (0.302 / 0.298); R8 fails on both (32 / 32); worse: R4 20, R7 16, R8 32, push 12 + 2 not established of 48 | doc §4, `nut_pivot_tables.md`, `nut_pivot_compact.md` |
 | 4 | ≥ 3 alternatives with numbers and CAD cost; pick by NS 5.6 | PASS | (a)/(b)/(c); pick (b); (c): MidPlate2 wall 1.00 → 0.06, nut wall 2.50 → 2.39, six holes | doc §6 |
 | 5 | Item 2: latched nut-sear contact vs corners, both pivots, tolerance extremes, next to R3 | PASS (R1 FAILS on the as-built, reported) | as-built: on the sear's vertex (0.000), 1.138 from the nut corner (0.988 with the screw play); v3: patch edge ≥ 1.172 mm, R3 ≥ 0.846 | doc §5, §3.2 |
 | 6 | Nothing relaxed; frozen presets untouched; pivot change via CORE | PASS | no file under `data/`, no check, threshold or test of the latch changed by this task (`git diff --stat 28bad5f6 HEAD -- data px2_twin tests`: only `test_trig14.py`, one test added); CORE-1796148262 / CORE-1796158719 | doc §6, §10 |
@@ -115,6 +119,11 @@ no generator features for an exact contact) → reported with the hand check, st
 
 ## What I did not do or check
 - The full suite was not run (CPU rule of 2026-12-01: left to `merge-audited`); run instead: latch_contact package + `tests/test_drift.py` + `tests/test_line_endings.py`, 223 passed, exit 0; the doc and report edits after that run are text only (line-endings test re-run on the final head below).
+- Winder's run files (`audit_out/trig14`, `trig14r3`, `trig14r4`) went with Winder's retirement (2026-12-02 08:17);
+  everything committed is regenerated from MSI's `audit_out/trig14r5`. The pre-TRIG-12 "before" column of the
+  compact table is read back from the committed `nut_pivot_tables.json` at fab21ec8, not re-run.
+- 14 of the 478 runs on MSI ended in MemoryError (2 workers, four loops on a 15.8 GB PC); moved aside to
+  `audit_out/trig14r5/errors_memory.jsonl` and re-run with 1 worker, all completed (event filed).
 - I did not change TRIG-12's pull model (fixed CAD-seat arm on z 17 designs): requested (SUP-1796183840).
 - The break shift on twelve v3b16 μ 0.30 runs after the merge (≤ 0.0039°, step-level spread on the merged simulator):
   cause not traced (SUP-1796188280).
@@ -139,5 +148,5 @@ no generator features for an exact contact) → reported with the hand check, st
 - TRIG-10 / CAD-05: build the nut on NutV2 about the bore B(−185.9867, 16.0) (`nut_base: "cad_nutv2"`).
 - Tools: `nut_pivot_cases.py`, `nut_pivot_study.py` (resumable, `procs` arg), `nut_pivot_tables.py`,
   `nut_pivot_compact.py` (new), `nut_pivot_push_steps.py`, `nut_pivot_figures.py`, `sear_tail_section.py`,
-  `nut_pivot_neighbours.py`, `nut_pivot_bore_walls.py`; runs in `audit_out/trig14r3/runs.jsonl` (git-ignored).
+  `nut_pivot_neighbours.py`, `nut_pivot_bore_walls.py`; runs in `audit_out/trig14r5/runs.jsonl` (git-ignored; MSI), `nut_pivot_old_rows.py` (pre-TRIG-12 rows from git).
   `test_trig14::test_committed_tables_match_the_simulator_on_this_branch` fails if latch_contact changes under the tables.

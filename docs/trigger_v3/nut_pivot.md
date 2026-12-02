@@ -1,6 +1,6 @@
 # Nut pivot at the CAD bore (B z 16.0): the latch run where the nut really turns (TRIG-14)
 
-2026-12-01, TRIG lane, PC Winder; rework 3 on 2026-12-02 (§0). Frame B, mm, N, deg. Every latch number here is `simulated` (2D latch twin, rigid
+2026-12-01, TRIG lane, PC Winder; rework 3 on 2026-12-02 (§0), its last step (TRIG-20 merged, every run again) on MSI (§0.1). Frame B, mm, N, deg. Every latch number here is `simulated` (2D latch twin, rigid
 parts, Coulomb friction, quasi-static); geometry numbers are CAD or derived from CAD; springs, friction and material
 constants are `assumed`. Nothing here is measured or validated. No check, threshold, window, tolerance band, test or
 preset was changed.
@@ -65,6 +65,27 @@ those runs; `nut_pivot_compact.md` prints the doc's compact tables and the befor
 What did not move: break, R3, R4, hold angle and closing push are identical to the pre-merge runs on 157 of the 162
 step-1 runs; on five v3b16 runs at μ 0.30 (mc777_95 at 517 N, _102 and _131 at both loads) the break moved by
 ≤ 0.0032° and R4 by ≤ 0.0005 mm (cause not traced; the break is still within 0.0032° of the pre-merge value, 13 break-lattice steps); no status changed. The as-built "does not hold, +36.58°" result stands.
+
+### 0.1 TRIG-20 merged during rework 3: every run again (2026-12-02, MSI)
+
+`origin/main` merged into the branch at 96425dd2 and 28654b54 brings TRIG-20: the twin measures R1, R3 and R4 to the
+true features (arcs, flats) on specs that carry features, which the three v3 routes do; the as-built and legacy designs
+have none. Nothing else under `px2_twin/sims/latch_contact` or `px2_twin/core` changed since
+(`git diff --stat 96425dd2 HEAD -- px2_twin/sims/latch_contact px2_twin/core` is empty). Winder, where the first rerun
+of the merged head ran, was retired at 08:17 with its run files on its disk; all 478 runs were made again on MSI
+(`audit_out/trig14r5/runs.jsonl`, 2 workers; 14 runs ended in MemoryError with four loops on the 15.8 GB PC and were
+re-run with 1 worker; 0 errors in the file). Every table, the compact tables, the push steps, the figures and the sear
+tail are regenerated from it. The before/after-TRIG-12 table reads its "before" rows from `nut_pivot_tables.json` at
+fab21ec8 (`nut_pivot_old_rows.py`), the same runs the earlier version printed.
+
+Against the runs of §0 (step 1, 162 runs): break, hold, pull, N_ns, N_st and closing push identical on every run;
+v3 R1 moves by ≤ 0.0005 mm, R3 by ≤ 0.0011, R4 by ≤ 0.0013 (nominal R3 0.879 → 0.880). The push steps, the figures and
+the sear tail section are byte-identical. One status changes: **v3a16 mc777_102, 600 N, μ 0.15, R4 0.29996 FAIL →
+0.30088 PASS**: route (a) R4 fails 20 → 19 of 48. Routes (b) and (c) and the worse of the pivots keep their counts
+(R4 20, R7 16, R8 32, push 12 + 2 not established). R4 failing ranges: (a) 0.202–0.298, (b) 0.204–0.299, (c)
+0.200–0.298 mm; least R3 0.846 (a, b) / 0.847 (c). The flip of R4 between the pivots stays (mc777_102 600 N μ 0.15:
+0.302 at z 16, 0.298 at z 17). Independence (§8) is unchanged in kind: R4 moves ≤ 0.00011 mm over step levels on v3a16 /
+v3c17, ≤ 0.0006 on v3b16. The pick (§6) does not depend on any of these.
 
 ## 1. Where the simulator nut and its z 17.0 come from, and what each design is drawn with
 
@@ -272,18 +293,18 @@ before/after-TRIG-12 table are printed by `nut_pivot_compact.py` (`nut_pivot_com
 | break deg (R7) | 0.15 | 600 | 3.738 | 3.732 | 3.752 |
 | break deg (R7) | 0.3 | 517 | 4.311 | 4.301 | 4.329 |
 | break deg (R7) | 0.3 | 600 | 4.286 | 4.278 | 4.302 |
-| R3 mm | 0.05 | 517 | 0.879 | 0.879 | 0.879 |
-| R3 mm | 0.05 | 600 | 0.879 | 0.879 | 0.879 |
-| R3 mm | 0.15 | 517 | 0.879 | 0.879 | 0.879 |
-| R3 mm | 0.15 | 600 | 0.879 | 0.879 | 0.879 |
-| R3 mm | 0.3 | 517 | 0.879 | 0.879 | 0.879 |
-| R3 mm | 0.3 | 600 | 0.879 | 0.879 | 0.879 |
-| R4 mm | 0.05 | 517 | 0.375 | 0.376 | 0.372 |
+| R3 mm | 0.05 | 517 | 0.880 | 0.880 | 0.880 |
+| R3 mm | 0.05 | 600 | 0.880 | 0.880 | 0.880 |
+| R3 mm | 0.15 | 517 | 0.880 | 0.880 | 0.880 |
+| R3 mm | 0.15 | 600 | 0.880 | 0.880 | 0.880 |
+| R3 mm | 0.3 | 517 | 0.880 | 0.880 | 0.880 |
+| R3 mm | 0.3 | 600 | 0.880 | 0.880 | 0.880 |
+| R4 mm | 0.05 | 517 | 0.375 | 0.376 | 0.373 |
 | R4 mm | 0.05 | 600 | 0.378 | 0.379 | 0.376 |
-| R4 mm | 0.15 | 517 | 0.318 | 0.319 | 0.315 |
-| R4 mm | 0.15 | 600 | 0.320 | 0.321 | 0.319 |
-| R4 mm | 0.3 | 517 | 0.235 | 0.237 | 0.233 |
-| R4 mm | 0.3 | 600 | 0.239 | 0.240 | 0.237 |
+| R4 mm | 0.15 | 517 | 0.318 | 0.319 | 0.316 |
+| R4 mm | 0.15 | 600 | 0.321 | 0.322 | 0.319 |
+| R4 mm | 0.3 | 517 | 0.236 | 0.237 | 0.233 |
+| R4 mm | 0.3 | 600 | 0.240 | 0.241 | 0.237 |
 | hold deg (R6) | 0.05 | 517 | -4.50 | -4.50 | -4.50 |
 | hold deg (R6) | 0.05 | 600 | -4.50 | -4.50 | -4.50 |
 | hold deg (R6) | 0.15 | 517 | -4.50 | -4.50 | -4.50 |
@@ -320,12 +341,12 @@ before/after-TRIG-12 table are printed by `nut_pivot_compact.py` (`nut_pivot_com
 | push deg (R12, preset step) | 0.15 | 600 | 26.2 | 35.8 | 16.7 |
 | push deg (R12, preset step) | 0.3 | 517 | 26.2 | 35.8 | 16.7 |
 | push deg (R12, preset step) | 0.3 | 600 | 26.2 | 35.8 | 16.7 |
-| R1 mm | 0.05 | 517 | 1.345 | 1.346 | 1.346 |
-| R1 mm | 0.05 | 600 | 1.345 | 1.346 | 1.346 |
-| R1 mm | 0.15 | 517 | 1.345 | 1.346 | 1.346 |
-| R1 mm | 0.15 | 600 | 1.345 | 1.346 | 1.346 |
-| R1 mm | 0.3 | 517 | 1.345 | 1.346 | 1.346 |
-| R1 mm | 0.3 | 600 | 1.345 | 1.346 | 1.346 |
+| R1 mm | 0.05 | 517 | 1.345 | 1.345 | 1.345 |
+| R1 mm | 0.05 | 600 | 1.345 | 1.345 | 1.345 |
+| R1 mm | 0.15 | 517 | 1.345 | 1.345 | 1.345 |
+| R1 mm | 0.15 | 600 | 1.345 | 1.345 | 1.345 |
+| R1 mm | 0.3 | 517 | 1.345 | 1.345 | 1.345 |
+| R1 mm | 0.3 | 600 | 1.345 | 1.345 | 1.345 |
 
 **Worst over nominal and the 7 instances**
 
@@ -343,18 +364,18 @@ before/after-TRIG-12 table are printed by `nut_pivot_compact.py` (`nut_pivot_com
 | break min deg | 0.15 | 600 | 3.678 | 3.672 | 3.697 |
 | break min deg | 0.3 | 517 | 4.276 | 4.264 | 4.300 |
 | break min deg | 0.3 | 600 | 4.250 | 4.240 | 4.271 |
-| R4 min mm | 0.05 | 517 | 0.352 | 0.353 | 0.350 |
-| R4 min mm | 0.05 | 600 | 0.355 | 0.356 | 0.353 |
-| R4 min mm | 0.15 | 517 | 0.290 | 0.292 | 0.289 |
-| R4 min mm | 0.15 | 600 | 0.294 | 0.295 | 0.292 |
-| R4 min mm | 0.3 | 517 | 0.202 | 0.203 | 0.199 |
-| R4 min mm | 0.3 | 600 | 0.206 | 0.207 | 0.204 |
-| R3 min mm | 0.05 | 517 | 0.846 | 0.846 | 0.846 |
-| R3 min mm | 0.05 | 600 | 0.846 | 0.846 | 0.846 |
-| R3 min mm | 0.15 | 517 | 0.846 | 0.846 | 0.846 |
-| R3 min mm | 0.15 | 600 | 0.846 | 0.846 | 0.846 |
-| R3 min mm | 0.3 | 517 | 0.846 | 0.846 | 0.846 |
-| R3 min mm | 0.3 | 600 | 0.846 | 0.846 | 0.846 |
+| R4 min mm | 0.05 | 517 | 0.353 | 0.354 | 0.351 |
+| R4 min mm | 0.05 | 600 | 0.356 | 0.357 | 0.354 |
+| R4 min mm | 0.15 | 517 | 0.291 | 0.292 | 0.289 |
+| R4 min mm | 0.15 | 600 | 0.295 | 0.296 | 0.293 |
+| R4 min mm | 0.3 | 517 | 0.202 | 0.204 | 0.200 |
+| R4 min mm | 0.3 | 600 | 0.206 | 0.208 | 0.204 |
+| R3 min mm | 0.05 | 517 | 0.846 | 0.846 | 0.847 |
+| R3 min mm | 0.05 | 600 | 0.846 | 0.846 | 0.847 |
+| R3 min mm | 0.15 | 517 | 0.846 | 0.846 | 0.847 |
+| R3 min mm | 0.15 | 600 | 0.846 | 0.846 | 0.847 |
+| R3 min mm | 0.3 | 517 | 0.846 | 0.846 | 0.847 |
+| R3 min mm | 0.3 | 600 | 0.846 | 0.846 | 0.847 |
 | pull max N | 0.05 | 517 | 20.38 | 20.76 | 19.78 |
 | pull max N | 0.05 | 600 | 23.03 | 23.47 | 22.33 |
 | pull max N | 0.15 | 517 | 35.48 | 36.20 | 34.32 |
@@ -400,7 +421,7 @@ flipped at 600 N, μ 0.15).
 |---|---|---|---|
 | twin closing push (wedging limit atan μ = 16.7° at μ 0.30) | μ 0.30, both loads: pivot_nut[z]−0.048, mc777_55, _102, _163, _131, _193 | PASS 33.7–36.1° (every level) | FAIL 14.2–16.0° at the preset step, 14.93–16.04° over steps /1 to /16 (FAIL at every level, §8.1) |
 | twin closing push | μ 0.30, both loads: nominal | PASS 35.8° (every level) | not established: 16.734 / 16.675 / 16.659 / 16.655 / 16.765° at step /1, /2, /4, /8, /16 |
-| R4 (≥ 0.3 mm) | mc777_102, 600 N, μ 0.15 | PASS 0.301 | FAIL 0.297 |
+| R4 (≥ 0.3 mm) | mc777_102, 600 N, μ 0.15 | PASS 0.302 | FAIL 0.298 |
 
 Nominal at z 17, μ 0.30: push 16.73° against 16.70° at the preset step, but below the limit at /2, /4 and /8 and above
 it at /16: its status is not established until the latching phase converges (SUP-1796158780). R12 as the brief writes it (≥ 12°) passes on all
@@ -432,7 +453,7 @@ half-width b of the line contact (v3: Ø3 nose dowel on the flat blade, steel on
 | asbuilt17 | (−190.233, 16.950) | 1.139 | 0.000 | – | **0.000** | 0.000 |
 | v3a16 | (−192.114, 13.736), mc777_102 μ 0.30 600 N | 1.222 | 6.478 | 0.049 | 1.173 | 0.846 |
 | v3b16 | (−192.111, 13.736), same | 1.222 | 6.476 | 0.050 | 1.172 | 0.846 |
-| v3c17 | (−192.109, 14.735), same | 1.224 | 13.529 | 0.049 | 1.174 | 0.846 |
+| v3c17 | (−192.109, 14.735), same | 1.224 | 13.529 | 0.049 | 1.174 | 0.847 |
 
 The saved-pose numbers this line quoted (sear 0.095 mm from the nut corner vertex B(−191.37, 16.93), R 5.465 from the
 pivot) are superseded by CAD-12 (0.0140 mm interference at the sear chamfer vertex). Latched, the as-built contact is
@@ -449,7 +470,7 @@ waived. All three v3 routes keep the patch edge ≥ 1.17 mm from any corner (R1 
 | plates and screw | none | none | five plate holes and the M3x35-23-1 screw move. OutPlateV2 wall 5.5 → 4.5; MidPlateV2 (both) to the slot 2.82 → 2.74, to the x −189.5 step 2.01 (unchanged); **MidPlate2 (both) 1.00 → 0.06 mm** to their front end arc R 2.5, centred on today's bore: the arc must be re-centred too |
 | v3 sear pivot (a new hole anyway) | z 9.590 | z 9.590 | z 10.590 (derive() follows the nut) |
 | string arm | 8.50 (not the CAD's) | 8.97 (CAD 9.08) | 7.97 |
-| fails of the 48 runs | R4 20, R7 16, R8 32 | R4 19, R7 16, R8 32 | R4 20, R7 16, R8 32, **closing push 12** (FAIL at every step level; 2 more not established) |
+| fails of the 48 runs | R4 19 (20 before TRIG-20, §0.1), R7 16, R8 32 | R4 19, R7 16, R8 32 | R4 20, R7 16, R8 32, **closing push 12** (FAIL at every step level; 2 more not established) |
 | R8, nominal 517 N μ 0.15 (limit 30) | 35.48 N | 36.20 N | 34.32 N (31.96 on its own arm, SUP-1796183840) |
 | allowed by the task? | no: new pivot with the old polygon | yes | yes |
 
@@ -495,9 +516,9 @@ Reference: the preset's steps (0.05 mm / 0.125°), hold lattice 2^-6°, outlines
 
 | design | variant | runs | largest change: break ° / R3 mm / R4 mm / pull N / N_ns, N_st N | rule status changed |
 |---|---|---|---|---|
-| v3a16, v3c17 | step /2 and /4 (nominal + 7 instances × 3 μ, 517 N) | 2 × 48 | 0.00024 / 0 / 0.00012 / 0.00 / 0.0 | only the closing push of v3c17 nominal μ 0.30 (§8.1) |
+| v3a16, v3c17 | step /2 and /4 (nominal + 7 instances × 3 μ, 517 N) | 2 × 48 | 0.00024 / 0 / 0.00011 / 0.00 / 0.0 | only the closing push of v3c17 nominal μ 0.30 (§8.1) |
 | v3b16 | step /2 and /4 | 48 | **0.0039** / 0 / 0.0006 / 0.02 / 0.4 | none |
-| v3c17 (8 cases, μ 0.30), asbuilt17 (nominal, 3 μ) | step /8 and /16 (517 N) | 22 | 0 / 0 / 0.00001 / 0.00 / 0.0 | none beyond the line above (§8.1) |
+| v3c17 (8 cases, μ 0.30), asbuilt17 (nominal, 3 μ) | step /8 and /16 (517 N) | 22 | 0 / 0 / 0.00011 / 0.00 / 0.0 | none beyond the line above (§8.1) |
 | every design | hold lattice 2^-8 and 2^-10° (nominal × 3 μ, 517 N) | 36 | 0 / 0 / 0 / 0 / 0 | none |
 | asbuilt16, asbuilt17 | outline chord 0.0005 mm (default 0.002) | 12 | 0 / 6e-5 / 6e-5 / 0 / N_ns ≤ 21.7, N_st ≤ 52.6; **hold 36.58 → 38.18°** | none |
 | asbuilt16, asbuilt17 | trigger band y 1.0, y 4.5 lobe, y 4.5 bracket | 36 | 0 / 0 / 0 / 0 / 0 | none |
@@ -523,7 +544,7 @@ the finer chord, so the default chord gives the larger force for the sear tail (
 
 ### 8.1 Closing push across step levels (audit TRIG-14.1 finding 1)
 
-`nut_pivot_push_steps.py audit_out/trig14r3/runs.jsonl` → `nut_pivot_push_steps.md` (identical, value for value, to the
+`nut_pivot_push_steps.py audit_out/trig14r5/runs.jsonl` → `nut_pivot_push_steps.md` (identical, value for value, to the
 pre-merge version: the push does not read the pull models) (every (design, case, μ) with its
 value at each step level). Steps /1, /2, /4 on every design; /8 and /16 added (22 runs, set `pushfine` of
 `nut_pivot_study.py`) where the push sits near the limit: v3c17 at μ 0.30, all 8 cases, and asbuilt17 nominal. The push
