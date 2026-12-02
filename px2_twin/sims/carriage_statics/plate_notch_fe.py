@@ -42,6 +42,7 @@ from px2_twin.sims.carriage_statics.plate_notch_geom import T_PLATE, channel_con
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "docs" / "strings" / "plate_slider_notch_metrics.json"
+PARTIAL = ROOT / "audit_out" / "STR-16_plate_notch_partial.jsonl"  # git-ignored; one line per finished job
 STR12_JSON = ROOT / "docs" / "strings" / "carriage_rear_stop_metrics.json"
 
 NU = 0.33
@@ -277,25 +278,37 @@ def run(quick: bool = False, workers: int = 4) -> dict:
                 L = loads[case]
                 jobs[f"conv|{case}|{seat}|L{lvl}"] = (lvl, L["side_N"], L["x_N"], seat, D_NOMINAL, "contact",
                                                       "7075-T6")
-    for case, L in loads.items():
-        for seat in ("channel_bottom", "no_sliding"):
-            jobs[f"case|{case}|{seat}"] = (finest, L["side_N"], L["x_N"], seat, D_NOMINAL, "contact", "7075-T6")
+    # the other load cases: one direction check (full draw has the most different side / x ratio)
+    for seat in ("channel_bottom", "no_sliding"):
+        L = loads["E35_full_draw"]
+        jobs[f"case|E35_full_draw|{seat}"] = (finest, L["side_N"], L["x_N"], seat, D_NOMINAL, "contact", "7075-T6")
+    # sensitivities at level 1 (compared with the level-1 convergence row of the same case)
     L = loads["E40_rear_stop"]
+    sl = 1 if finest >= 1 else 0
     for d in D_SENS:
-        jobs[f"d|{d}"] = (finest, L["side_N"], L["x_N"], "channel_bottom", d, "contact", "7075-T6")
-    jobs["support|bonded"] = (finest, L["side_N"], L["x_N"], "channel_bottom", D_NOMINAL, "bonded", "7075-T6")
-    jobs["material|6061"] = (finest, L["side_N"], L["x_N"], "channel_bottom", D_NOMINAL, "contact", "6061-T6")
-    jobs["split|side_only"] = (finest, L["side_N"], 0.0, "channel_bottom", D_NOMINAL, "contact", "7075-T6")
-    jobs["split|x_only"] = (finest, 0.0, L["x_N"], "channel_bottom", D_NOMINAL, "contact", "7075-T6")
+        for seat in ("channel_bottom", "no_sliding"):
+            jobs[f"d|{d}|{seat}"] = (sl, L["side_N"], L["x_N"], seat, d, "contact", "7075-T6")
+    jobs["support|bonded"] = (sl, L["side_N"], L["x_N"], "no_sliding", D_NOMINAL, "bonded", "7075-T6")
+    jobs["split|side_only"] = (sl, L["side_N"], 0.0, "no_sliding", D_NOMINAL, "contact", "7075-T6")
+    jobs["split|x_only"] = (sl, 0.0, L["x_N"], "no_sliding", D_NOMINAL, "contact", "7075-T6")
     # identical jobs are solved once
     uniq = {}
     for k, a in jobs.items():
         uniq.setdefault(a, []).append(k)
     out = {}
-    with ProcessPoolExecutor(max_workers=workers) as ex:
-        for a, r in zip(uniq, ex.map(_job, list(uniq))):
+    order = sorted(uniq, key=lambda a: -a[0])  # finest first: they take longest
+    PARTIAL.parent.mkdir(parents=True, exist_ok=True)
+    with ProcessPoolExecutor(max_workers=workers) as ex, PARTIAL.open("a", encoding="utf-8") as fp:
+        futs = {ex.submit(_job, a): a for a in order}
+        from concurrent.futures import as_completed
+
+        for fu in as_completed(futs):
+            a = futs[fu]
+            r = fu.result()
             for k in uniq[a]:
                 out[k] = r
+                fp.write(json.dumps({"key": k, "result": r}, default=float) + chr(10))
+                fp.flush()
     return dict(loads=loads, results=out)
 
 
@@ -338,6 +351,8 @@ def main(argv=None):
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args(argv)
+    for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ[k] = "1"  # one thread per worker process; at most `workers` processes (CPU rule, 2026-12-01)
     t0 = time.time()
     raw = run(a.quick, a.workers)
     res = dict(task="STR-16", provenance=dict(
@@ -348,10 +363,12 @@ def main(argv=None):
         materials="assumed (handbook)", load_patch="assumed (d, contact arc)",
         supports="CAD geometry (CAD-11 backing read); compression-only strut is a modelling choice"),
         model=__doc__, **raw)
-    res["summary"] = summarise(raw)
-    worst = max((v for k, v in raw["results"].items() if k.startswith("case|")), key=lambda v: v["p1_notch_peak_MPa"])
-    res["fatigue_7075_worst_case"] = fatigue_7075(worst["p1_notch_peak_MPa"])
     res["wall_s"] = round(time.time() - t0, 1)
+    OUT.write_text(json.dumps(res, indent=1, default=float), encoding="utf-8", newline=chr(10))
+    try:
+        res["summary"] = summarise(raw)
+    except Exception as e:  # the raw results are already on disk
+        res["summary_error"] = repr(e)
     OUT.write_text(json.dumps(res, indent=1, default=float), encoding="utf-8", newline="\n")
     print(f"wrote {OUT} in {res['wall_s']} s")
 
