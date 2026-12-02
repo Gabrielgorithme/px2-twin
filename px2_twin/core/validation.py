@@ -106,6 +106,13 @@ CAD_INPUTS: dict[str, list[str]] = {
     "shot_dynamics": [
         "data/cad_snapshots/2026-12-01_asbuilt.json",
     ],
+    # bolt (BAL-08, extended by BAL-05; request CORE-1796168982): design.NUT_SNAPSHOT (NutV2 latch_polygons),
+    # and the BoltGuide, BoltSpring and Bolt transforms and meshes of the newest export through
+    # shot_energy.masses.latest_cad_export() (same folder rule as shot_energy).
+    "bolt": [
+        "data/cad_snapshots/2026-12-01_asbuilt.json",
+        "data/cad_exports/*{mass_properties.json}/**",
+    ],
 }
 
 Status = Literal["audited", "changed", "unaudited"]
