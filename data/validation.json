@@ -2,7 +2,7 @@
  "schema": 1,
  "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its code (package and imported px2_twin modules) and the CAD they ran on; audits newest merge first. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
  "generated_from": {
-  "ref": "24aa403d4642525270d8930642659a73f63a46a9",
+  "ref": "df75bfc6ebc02a6b19078b0c30493167cbd184b3",
   "states": "ops/state/*.json (state done)",
   "audits": "ops/audits/<task>.<n>.md (PASS)",
   "board": "ops/BOARD.json (lanes.<lane>.owns, tasks[].audits_sims)"
@@ -14,10 +14,20 @@
      "task": "STR-12",
      "audit_report": "ops/audits/STR-12.4.md",
      "commit": "ab52ee46b17ba2d6df14dc7524f50745c23ca575",
-     "merged_as": null,
+     "merged_as": "f18698e29f57b29fb79e86702e03bbf3b3048012",
      "credited_by": "lane STR owns the package"
     }
    ],
+   "owner": "STR",
+   "cad_snapshot": {
+    "id": "2026-11-29_baseline",
+    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
+   },
+   "cad_inputs": {
+    "patterns": [],
+    "files": {}
+   },
    "files": {
     "px2_twin/sims/carriage_statics/__init__.py": {
      "sha256": "0dfdbbbc690e0d9c62a244bf29f368689aa86b88b53a1b1ee3c874e94da46581",
@@ -87,16 +97,6 @@
      "task": "STR-12",
      "via": "import"
     }
-   },
-   "owner": "STR",
-   "cad_snapshot": {
-    "id": "2026-11-29_baseline",
-    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
-    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
-   },
-   "cad_inputs": {
-    "patterns": [],
-    "files": {}
    }
   },
   "draw_force": {
@@ -105,7 +105,7 @@
      "task": "STR-12",
      "audit_report": "ops/audits/STR-12.4.md",
      "commit": "ab52ee46b17ba2d6df14dc7524f50745c23ca575",
-     "merged_as": null,
+     "merged_as": "f18698e29f57b29fb79e86702e03bbf3b3048012",
      "credited_by": "lane STR owns the package"
     }
    ],

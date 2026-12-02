@@ -1,7 +1,7 @@
 {
  "task": "BAL-08",
  "state": "doing",
- "audits": 3,
+ "audits": 4,
  "attempts": 0,
  "history": [
   {
@@ -101,12 +101,47 @@
    "to": "doing",
    "by": "BAL",
    "note": ""
+  },
+  {
+   "t": "2026-12-02T02:18:30+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "BAL",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T02:23:08+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-M",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T02:29:43+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-M",
+   "note": "audit #4 pass"
+  },
+  {
+   "t": "2026-12-02T03:02:27+01:00",
+   "from": "audited",
+   "to": "rework",
+   "by": "SUP",
+   "note": "tests fail on main after merge:\n/2026-12-01_asbuilt.json', 'dat...rgy': ['data/cad_exports/*{mass_properties.json}/**'], 'shot_dynamics': ['data/cad_snapshots/2026-12-01_asbuilt.json']} = V.CAD_INPUTS\n\ntests\\test_validation.py:557: AssertionError\n============================== warnings summary ====="
+  },
+  {
+   "t": "2026-12-02T03:31:16+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
   }
  ],
  "branch": "task/BAL-08",
  "by": "BAL",
- "time": "2026-12-02T01:54:39+01:00",
+ "time": "2026-12-02T03:31:16+01:00",
  "note": "",
- "commit": "b8d3d6379f02685fee7e4111c832e16fac8a6b73",
- "auditor": "AUD-W"
+ "commit": "9d9614492930cb5732c91ac17915921afeb86c7e",
+ "auditor": "AUD-M"
 }

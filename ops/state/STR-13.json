@@ -1,7 +1,7 @@
 {
  "task": "STR-13",
- "state": "doing",
- "audits": 1,
+ "state": "audited",
+ "audits": 2,
  "attempts": 0,
  "history": [
   {
@@ -52,12 +52,33 @@
    "to": "doing",
    "by": "STR",
    "note": ""
+  },
+  {
+   "t": "2026-12-02T01:55:57+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T02:06:53+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T03:31:10+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W2",
+   "note": "audit #2 pass"
   }
  ],
  "branch": "task/STR-13",
- "by": "STR",
- "time": "2026-12-02T00:08:40+01:00",
- "note": "",
- "commit": "d197a34bda9f08f3062733807a9e3858a86c417f",
- "auditor": "AUD-W"
+ "by": "AUD-W2",
+ "time": "2026-12-02T03:31:10+01:00",
+ "note": "audit #2 pass",
+ "commit": "33e0213c170f2a7b76e88ee3ddb9d4d2c0544330",
+ "auditor": "AUD-W2"
 }
