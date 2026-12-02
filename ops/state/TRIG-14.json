@@ -1,7 +1,7 @@
 {
  "task": "TRIG-14",
- "state": "auditing",
- "audits": 2,
+ "state": "parked",
+ "audits": 3,
  "attempts": 0,
  "history": [
   {
@@ -87,12 +87,19 @@
    "to": "auditing",
    "by": "AUD-M",
    "note": ""
+  },
+  {
+   "t": "2026-12-02T02:11:38+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-M",
+   "note": "failed audit 3 times; see ops/audits/TRIG-14.*.md"
   }
  ],
  "branch": "task/TRIG-14",
  "by": "AUD-M",
- "time": "2026-12-02T01:57:14+01:00",
- "note": "",
+ "time": "2026-12-02T02:11:38+01:00",
+ "note": "failed audit 3 times; see ops/audits/TRIG-14.*.md",
  "commit": "fab21ec86fcd6723c02de9842e2ddae7197334a3",
  "auditor": "AUD-M"
 }
