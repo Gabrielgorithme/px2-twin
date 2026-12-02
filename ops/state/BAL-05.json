@@ -1,6 +1,6 @@
 {
  "task": "BAL-05",
- "state": "rework",
+ "state": "doing",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -94,12 +94,19 @@
    "to": "rework",
    "by": "SUP",
    "note": "SUP 04:05, after audit BAL-05.3. Narrow fix only (F1), no new content. Walls-cut rows and the B250 pick stand. In pitch_run make the slack phase explicit: where BAL-03's power-string tension is 0 (or below a stated value) the taut-string law does not apply; state the string z then and at re-tension."
+  },
+  {
+   "t": "2026-12-02T04:04:20+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "BAL",
+   "note": ""
   }
  ],
  "branch": "task/BAL-05",
- "by": "SUP",
- "time": "2026-12-02T04:02:48+01:00",
- "note": "SUP 04:05, after audit BAL-05.3. Narrow fix only (F1), no new content. Walls-cut rows and the B250 pick stand. In pitch_run make the slack phase explicit: where BAL-03's power-string tension is 0 (or below a stated value) the taut-string law does not apply; state the string z then and at re-tension. Report both bounds side by side: (a) cord stays where it last touched the face (today's numbers, rear lift 2.2-8.9 mm at mu_nock 0.1-0.3); (b) cord at its rest z when tension returns (auditor's slack0: rear 0.09-0.40 mm, tang <= 92 MPa). Present the walls-drawn answer as the range of the two bounds unless you argue one with numbers (cord inertia, re-tension time vs the 0.94 mm rise). Rerun walls-cut rows under (b) and quote the range (nose 0.13-0.31). Rewrite doc 0.3, 0.4, 0.9, section 1, report Findings 2-5 and 10, Result walls-drawn rows, the B400 section-3 anomaly explanation; amend request SUP-1796177030's walls-drawn line in your report. Add one test with a slack window (F small > 0, T = 0, rest z moving) asserting the stated behaviour. Start from C:/PX2work/run/AUD-M.scratch/aud05r3/slackreset.py (MSI) as described in the audit. Not split: the fix is one assumption and one column. No threshold, check or test edited.",
+ "by": "BAL",
+ "time": "2026-12-02T04:04:20+01:00",
+ "note": "",
  "commit": "4b5d4acb3a23cdc436aeeb082632b2d5d24a4d9e",
  "auditor": "AUD-M"
 }
