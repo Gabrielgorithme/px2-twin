@@ -1,6 +1,6 @@
 # Nut pivot at the CAD bore (B z 16.0): the latch run where the nut really turns (TRIG-14)
 
-2026-12-01, TRIG lane, PC Winder. Frame B, mm, N, deg. Every latch number here is `simulated` (2D latch twin, rigid
+2026-12-01, TRIG lane, PC Winder; rework 3 on 2026-12-02 (§0). Frame B, mm, N, deg. Every latch number here is `simulated` (2D latch twin, rigid
 parts, Coulomb friction, quasi-static); geometry numbers are CAD or derived from CAD; springs, friction and material
 constants are `assumed`. Nothing here is measured or validated. No check, threshold, window, tolerance band, test or
 preset was changed.
@@ -13,23 +13,34 @@ preset was changed.
   sear corner), the trigger v1 pattern. This is the pre-v3 mechanism; it is reported, and it fails R1, R3, R4, R6, R7, R8.
 - **The committed v3 candidate is the forbidden mix.** Its nut turns about the CAD bore (z 16.0), but its claws, groove and
   closer face are the STEP-study simulator nut moved down 1.0 mm (`trigger_v3.py` places `nut_poly_rel` at
-  `nut_pivot_B`). Re-derived on the CAD NutV2 outline about the bore (route b), the string arm goes 8.50 → 8.97 mm and
-  every string-driven force rises 5.5 %.
+  `nut_pivot_B`). Re-derived on the CAD NutV2 outline about the bore (route b), the string arm goes 8.50 → 8.97 mm
+  (the reported pull at 517 N, μ 0.15 goes 35.48 → 36.20 N).
 - **v3, worse of the two pivots (routes b and c, nominal + 7 worst instances, μ 0.05/0.15/0.30, 517/600 N, 48 runs
-  each):** R4 fails 20 of 48 (all μ 0.30, and 4 at μ 0.15: min 0.289 mm), R7 fails 16 of 48 (all μ 0.30: 4.24–4.52°),
-  R8 fails 8 of 48 (z 16, 600 N, μ 0.15: 31.05–32.38 N > 30), the twin's closing-push check fails 12 of 48 at every step
-  level computed (z 17, μ 0.30, six instances: 14.2–16.0° at the preset step, never above 16.04° from step /1 to /16,
-  limit 16.70°) and is **not established** on 2 of 48 (z 17 nominal μ 0.30, both loads: 16.655–16.765° across the
-  levels, on both sides of the limit; §8.1). R1, R3, R6, capture and interference pass everywhere.
-- **The dry contact (μ 0.30) fails R4 and R7 on every route: the release relies on oil** (unchanged from TRIG-11).
+  each), on the merged simulator (TRIG-12's governing pull and force envelope):** R8 fails 32 of 48 on both pivots: every
+  run at μ 0.15 (z 16: 35.31–41.41 N, z 17: 33.34–39.23 N, limit 30) and at μ 0.30 (z 16: 61.72–72.52 N, z 17:
+  58.08–68.52 N, limit 45), at 517 N already. R4 fails 20 of 48 (all μ 0.30, and 4 at μ 0.15: min 0.289 mm), R7 16 of 48
+  (all μ 0.30: 4.24–4.52°). The twin's closing-push check fails 12 of 48 at every step level computed (z 17, μ 0.30, six
+  instances: 14.2–16.0° at the preset step, never above 16.04° from step /1 to /16, limit 16.70°) and is **not
+  established** on 2 of 48 (z 17 nominal μ 0.30, both loads: 16.655–16.765° across the levels, on both sides of the
+  limit; §8.1). R1, R3, R6, capture and interference pass everywhere.
+- **The dry contact (μ 0.30) fails R4, R7 and R8 on every route: the release relies on oil** (R4, R7 unchanged from
+  TRIG-11; R8 at μ 0.30 fails since TRIG-12's pull model, 58–73 N against 45).
+- **R8 fails at μ 0.15 on every route, nominal, 517 N** (34.32 / 35.48 / 36.20 N on c / a / b). Before the TRIG-12 merge
+  the twin reported the legacy pull (24.89 / 27.14 / 28.42 N) and only the 600 N overload failed. R8 no longer separates
+  the routes; the pull budget is TRIG-04's (`pull_model.md`). On v3a16 and v3c17 the governing model is
+  `statics_cad_seat`, whose arm is the CAD groove's 9.0831 about the z 16 bore whatever the design (request
+  SUP-1796183840; v3c17 with its own contact arm: 31.96 N, still a FAIL).
+- **Sear tail, R9(d), as built: FAIL on the CAD material** (6061-T6, allowable 138 MPa at SF 2) at 600 N, μ 0.30:
+  163.8 MPa at the tail tip, 0.9 mm from the sear-trigger contact, and 153.9 MPa through the blind-hole mouth; 141.1 MPa
+  at 517 N, μ 0.30. Passes on the 7075-T6 basis (251.5 MPa, SF 3.07). Listed for TRIG-09 with options (§3.1).
 - Break, R3, R4, hold and pull are step- and lattice-independent on every run (≤ 0.00024°, ≤ 0.00016 mm, ≤ 0.01 N).
   **The closing push angle is not** (latching phase, `relax()`): its value moves by up to 2.4° on v3 and 5.1° on the
   as-built at z 17 between step levels, non-monotone (§8.1). A push status is counted here only where it is the same at
   every step level computed; a latching-phase convergence task is requested (SUP-1796158780).
 - **Recommended route: (b)**, v3 re-derived on NutV2 about the bore as built. The supervisor picks (Gabriel 2026-12-01).
-  Its one new failure against (c) is R8 at 600 N, μ 0.15, by 1.0–2.4 N: the pull budget TRIG-04 owns. (c) moves six
-  holes, leaves 0.06 mm of SliderBody_MidPlate2 wall unless that plate's end arc is re-centred, and fails the dry
-  closing push on six of the seven worst instances at every step level (at nominal: not established).
+  R8 fails on all three routes alike (32 of 48 each), so the trade is the closing push and the CAD: (c) moves six holes,
+  leaves 0.06 mm of SliderBody_MidPlate2 wall unless that plate's end arc is re-centred, and fails the dry closing push
+  on six of the seven worst instances at every step level (at nominal: not established); (b) keeps 33.7–36.1°.
 
 ## 1. Where the simulator nut and its z 17.0 come from, and what each design is drawn with
 
@@ -128,15 +139,18 @@ position), pull 0 N (twin `latch_trigger_pull` FAIL at 0 N), at both pivots, eve
 
 | design | μ | F N | captured | break ° | hold ° | contact-corner mm, nut / sear | R3 / R4 mm | N_ns N (517 / 600) | N_st N (517 / 600) | string arm mm | interference | push ° |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| asbuilt16 | 0.05 | both | yes | 0 | +36.58 | 1.138 / 0.000 | 0.000 / 0.000 | 1080 / 1253 | 513 / 595 | 8.949 | legacy closer 0.199 mm into NutV2 | 27.4 |
-| asbuilt16 | 0.15 | both | yes | 0 | +36.58 | 1.138 / 0.000 | 0.000 / 0.000 | 1055 / 1224 | 517 / 600 | 8.949 | 0.199 (closer) | 27.4 |
-| asbuilt16 | 0.30 | both | yes | 0 | +36.58 | 1.138 / 0.000 | 0.000 / 0.000 | 1020 / 1184 | 529 / 615 | 8.949 | string squeezed nut/slider 2.268 | 27.4 |
-| asbuilt17 | 0.05 | both | yes | 0 | +36.58 | 1.139 / 0.000 | 0.000 / 0.000 | 968 / 1123 | 459 / 533 | 7.949 | 0.214 (closer) | 13.9 |
-| asbuilt17 | 0.15 | both | yes | 0 | +36.58 | 1.139 / 0.000 | 0.000 / 0.000 | 968 / 1123 | 474 / 551 | 7.949 | 0.214 (closer) | 13.9 |
-| asbuilt17 | 0.30 | both | yes | 0 | +36.58 | 1.139 / 0.000 | 0.000 / 0.000 | 968 / 1123 | 502 / 583 | 7.949 | string squeezed 2.325 | 14.0 (FAIL < 16.7) |
-| legacy17 (comparison only: simulator polygons, not the CAD parts) | 0.05 / 0.15 / 0.30 | 517 | yes | 1.426 / 7.998 / 10.502 | +1.83 | 1.191 / 0.000 | 1.665 / 0.012 | 951 | 548 / 602 / 729 | 7.928 | none | 18.3 |
+| asbuilt16 | 0.05 | both | yes | 0 | +36.58 | 1.138 / 0.000 | 0.000 / 0.000 | 1161 / 1347 | 581 / 675 | 8.949 | legacy closer 0.199 mm into NutV2 | 27.4 |
+| asbuilt16 | 0.15 | both | yes | 0 | +36.58 | 1.138 / 0.000 | 0.000 / 0.000 | 1189 / 1380 | 683 / 793 | 8.949 | 0.199 (closer) | 27.4 |
+| asbuilt16 | 0.30 | both | yes | 0 | +36.58 | 1.138 / 0.000 | 0.000 / 0.000 | 1234 / 1432 | 882 / 1024 | 8.949 | string squeezed nut/slider 2.268 | 27.4 |
+| asbuilt17 | 0.05 | both | yes | 0 | +36.58 | 1.139 / 0.000 | 0.000 / 0.000 | 1106 / 1283 | 554 / 643 | 7.949 | 0.214 (closer) | 13.9 |
+| asbuilt17 | 0.15 | both | yes | 0 | +36.58 | 1.139 / 0.000 | 0.000 / 0.000 | 1106 / 1283 | 635 / 738 | 7.949 | 0.214 (closer) | 13.9 |
+| asbuilt17 | 0.30 | both | yes | 0 | +36.58 | 1.139 / 0.000 | 0.000 / 0.000 | 1106 / 1283 | 790 / 917 | 7.949 | string squeezed 2.325 | 14.0 (FAIL < 16.7) |
+| legacy17 (comparison only: simulator polygons, not the CAD parts) | 0.05 / 0.15 / 0.30 | 517 | yes | 1.426 / 7.998 / 10.502 | +1.83 | 1.191 / 0.000 | 1.665 / 0.012 | 1090 | 668 / 827 / 1201 | 7.928 | none | 18.3 |
 
-N_ns, N_st are the latched forces of the legacy force evaluator (what the twin reports); with no held trigger position
+N_ns, N_st are what the twin reports on this branch since TRIG-12 was merged (5bf7c10): the latched force envelope, the
+largest over the four friction senses and the governing pull models (`latched_force_envelope`; `pull_model.md`). The
+present values are 1.075–1.21 × the legacy force evaluator's N_ns and 1.13–1.67 × its N_st on these rows (asbuilt16 517 N μ 0.15: 1055 / 517 N
+before, 1189 / 683 after; table "Before and after" in `nut_pivot_compact.md`). With no held trigger position
 they are the forces at the latched pose, not a holding state. Rules failing on the as-built parts at **both** pivots:
 R1, R3, R4, R6, R7, R8 and the twin's interference check (legacy closer into NutV2 at μ 0.05 / 0.15; string squeezed
 between nut and slider at μ 0.30); at z 17 also the closing push at μ 0.30 (FAIL at every step level /1 to /16: 14.03–16.55°, §8.1). Between the pivots only the push changes
@@ -144,13 +158,14 @@ status (27.4° at z 16, 14.0° at z 17). The legacy polygons differ from the CAD
 trigger meets the sear with a flat under a flat (hold +1.83°, the value D11 recorded for "today's design"); the CAD
 trigger's Fillet1 sits in the sear's R 1.25 notch.
 
-Contact stress on the common width (§2). As-built nut-sear is a vertex on a flat: no Hertz value exists, it is a corner
-load (1055 N on 6.80 mm = 155 N/mm; 182 N/mm on 5.80 mm if the nut's R 0.5 fillets were on the shelf's y edges, which
-CAD-09 says they are not). Sear-trigger, R 0.25 in R 1.25 (R* 0.3125 mm), 6061-T6 on both (CAD assignment; E* 38 660
-MPa, assumed handbook E 68.9 GPa, ν 0.33): 517 N on 10.5 mm = 49.2 N/mm → p0 = √(w E* / (π R*)) = 1392 MPa; on 8.5 mm
-(the trigger's 0.5 chamfers on all four y-face edges at the corner, which edges carry them is not read) 1547 MPa; at
-600 N 1500 / 1667 MPa. Far above any 6061 or 7075 contact allowable. Reported for TRIG-02 / TRIG-09; no rule of this
-task is evaluated on it.
+Contact stress on the common width (§2), on the envelope forces above. As-built nut-sear is a vertex on a flat: no
+Hertz value exists, it is a corner load (1189 N on 6.80 mm = 175 N/mm at 517 N, μ 0.15; 205 N/mm on 5.80 mm if the
+nut's R 0.5 fillets were on the shelf's y edges, which CAD-09 says they are not; 1432 N, 211 / 247 N/mm at 600 N, μ 0.30).
+Sear-trigger, R 0.25 in R 1.25 (R* 0.3125 mm), 6061-T6 on both (CAD assignment; E* 38 660 MPa, assumed handbook E
+68.9 GPa, ν 0.33): 683 N (517 N, μ 0.15) on 10.5 mm = 65.1 N/mm → p0 = √(w E* / (π R*)) = 1601 MPa; on 8.5 mm (the
+trigger's 0.5 chamfers on all four y-face edges at the corner, which edges carry them is not read) 1779 MPa; at 600 N
+1725 / 1917 MPa; at 600 N, μ 0.30 (1024 N) 1960 / 2178 MPa. Far above any 6061 or 7075 contact allowable. Reported for
+TRIG-02 / TRIG-09; no rule of this task is evaluated on it.
 
 ### 3.1 Sear tail with the blind hole (R9(d) at 517 and 600 N)
 
@@ -160,19 +175,44 @@ floor B(−204.779, 10.746)). The load path from the sear-trigger contact (13.36
 the hole: the hole spans 10.2–11.0 mm along that line. Free body beyond the cut: N_st along the latched normal plus
 μ N_st along the tangent in the sense that raises the moment. Net-section σ = N/A + M e/I.
 
+N_st is the envelope the twin now reports (§3). Values `simulated` (forces) on CAD geometry; Sy `assumed` (handbook).
+
 | case | σ through the hole, as built: floor / mid / mouth MPa | same cuts without the hole | largest anywhere on the tail | allowable SF 2: 6061-T6 (CAD) / 7075-T6 (basis) |
 |---|---|---|---|---|
-| 517 N, μ 0.15 (z 16) | 70.6 / 74.6 / 76.5 | 65.9 / 67.6 / 69.4 | 76.6 | 138 / 251.5 |
-| 600 N, μ 0.15 | 82.0 / 86.7 / 88.8 | 76.5 / 78.5 / 80.5 | 89.0 | 138 / 251.5 |
-| 600 N, μ 0.30 (worst) | 84.0 / 89.3 / **92.3** | 78.4 / 81.1 / 83.9 | 98.3 | 138 / 251.5 |
+| asbuilt16, 517 N, μ 0.15 (N_st 683) | 93.3 / 98.6 / 101.1 | 87.1 / 89.4 / 91.7 | 101.3 | 138 / 251.5 |
+| asbuilt16, 600 N, μ 0.15 (793) | 108.3 / 114.5 / 117.4 | 101.1 / 103.7 / 106.4 | 117.6 | 138 / 251.5 |
+| asbuilt16, 517 N, μ 0.30 (882) | 120.6 / 128.2 / 132.6 | 112.6 / 116.4 / 120.5 | **141.1** | 138 / 251.5 |
+| asbuilt16, 600 N, μ 0.30 (1024, worst) | 140.0 / 148.8 / **153.9** | 130.7 / 135.1 / **139.9** | **163.8** | 138 / 251.5 |
+| asbuilt17, 600 N, μ 0.30 (917) | 125.4 / 133.3 / 137.8 | 117.0 / 121.0 / 125.3 | **146.7** | 138 / 251.5 |
 
-R9(d) passes on either material (SF 3.0 on 6061 Sy 276 at the mouth). The hole raises the section stress by up to 10 %.
+**R9(d) fails on the CAD material (6061-T6) at 600 N, μ 0.30**: 163.8 MPa against 138 (SF 1.68 on Sy 276), and at
+517 N, μ 0.30 (141.1). At μ 0.15 it passes (117.6 at 600 N, SF 2.35). On the 7075-T6 design basis it passes everywhere
+(SF 3.07 at 163.8). The earlier sentence "R9(d) passes on either material" (computed on the legacy N_st, 614.7 N at
+600 N, μ 0.30) is withdrawn. The largest stress is not at the hole: it is the cut 12.5 mm from the pivot, 0.9 mm before
+the contact, where the tail is 3.0 mm deep (the beam formula is an approximation that close to the load; the contact
+stress there is §3's). The hole adds 10 % on the cuts it crosses (153.9 against 139.9 at the mouth). As in §3, these are
+the forces the sear would carry if the as-built trigger held it; it does not hold (+36.6°).
+
+Options for TRIG-09 (`nut_pivot_sear_tail.json` key `alternatives_for_TRIG09`; governing row asbuilt16, 600 N, μ 0.30,
+both friction senses, the same cuts; option geometry derived, not CAD):
+
+| option | largest σ on the tail MPa | largest σ on the hole cuts MPa | SF 6061 / 7075 | R9(d) on 6061 |
+|---|---|---|---|---|
+| as built (d 1.6 hole, 2.50 deep) | 163.8 | 153.9 | 1.68 / 3.07 | FAIL |
+| hole 1.5 deep | 163.8 | 153.0 | 1.68 / 3.07 | FAIL |
+| hole 1.0 deep | 163.8 | 151.2 | 1.68 / 3.07 | FAIL |
+| no hole on the tail (spring seat moved off the load path) | 163.8 | 139.9 | 1.68 / 3.07 | FAIL |
+| tail outline offset outward 0.15 mm, hole as built | 136.6 | 133.2 | 2.02 / 3.68 | PASS |
+| tail outline offset outward 0.15 mm, no hole | 136.6 | 121.2 | 2.02 / 3.68 | PASS |
+| 7075-T6, the design basis, geometry as built | 163.8 | 153.9 | – / 3.07 | (7075: PASS) |
+
+The hole options cannot fix it alone: the governing cut is beyond the hole. A 0.15 mm outward offset of the tail (3.0 →
+3.3 mm at the governing cut) or the basis material does. Nothing is fixed here and no rule is changed.
+
 Not covered by a section check: the **0.201 mm wall** between the hole and the tail radius at the mouth (CAD-12; the
 hole edge is 0.20 mm from the start of the R 5 tail radius). A wall under 0.25 mm beside a drilled d 1.6 hole will
 break out in drilling or yield under the spring. Listed for TRIG-09, with the arithmetic options: mouth moved 0.8 mm
-away from the radius along the tail face (wall 1.0 mm), a d 1.2 hole (0.4 mm), or the seat on the tail flat. The
-section numbers use N_st of the latched pose; the as-built trigger does not hold (§3), so they are the forces the
-sear would carry if it were held there.
+away from the radius along the tail face (wall 1.0 mm), a d 1.2 hole (0.4 mm), or the seat on the tail flat.
 
 ### 3.2 As-built with the nut screw's play
 
@@ -190,7 +230,9 @@ the reviewer's worst-20 list (`audit_out/review_runs/r14.jsonl`, the instances T
 regenerated with the same deviations for every route. μ 0.05 / 0.15 / 0.30, 517 / 600 N: 48 runs per route. Exact
 sear-trigger and nut-sear contacts in every run (0 polygon fallbacks). Trigger outline: the v3 trigger (legacy
 simulator trigger below z −3 plus the v3 arm and blade), **not the CAD R 26 blade** (SUP 15:40 line); finger radius the
-preset's 38 mm. Full tables: `nut_pivot_tables.md`.
+preset's 38 mm. Pull (R8) is the twin's reported `peak_trigger_pull_N` (since the TRIG-12 merge: the largest of the
+governing pull models), N_ns and N_st the force envelope (§3). Full tables: `nut_pivot_tables.md`; the two below and a
+before/after-TRIG-12 table are printed by `nut_pivot_compact.py` (`nut_pivot_compact.md`).
 
 **Nominal, side by side**
 
@@ -220,36 +262,36 @@ preset's 38 mm. Full tables: `nut_pivot_tables.md`.
 | hold deg (R6) | 0.15 | 600 | -4.50 | -4.50 | -4.50 |
 | hold deg (R6) | 0.3 | 517 | -4.50 | -4.50 | -4.50 |
 | hold deg (R6) | 0.3 | 600 | -4.50 | -4.50 | -4.50 |
-| pull N (R8) | 0.05 | 517 | 18.15 | 18.93 | 16.77 |
-| pull N (R8) | 0.05 | 600 | 20.44 | 21.35 | 18.84 |
-| pull N (R8) | 0.15 | 517 | 27.14 | 28.42 | 24.89 |
-| pull N (R8) | 0.15 | 600 | 30.89 | 32.38 | 28.28 |
-| pull N (R8) | 0.3 | 517 | 36.67 | 38.48 | 33.49 |
-| pull N (R8) | 0.3 | 600 | 41.97 | 44.06 | 38.27 |
+| pull N (R8) | 0.05 | 517 | 20.38 | 20.76 | 19.78 |
+| pull N (R8) | 0.05 | 600 | 23.03 | 23.47 | 22.33 |
+| pull N (R8) | 0.15 | 517 | 35.48 | 36.20 | 34.32 |
+| pull N (R8) | 0.15 | 600 | 40.57 | 41.41 | 39.23 |
+| pull N (R8) | 0.3 | 517 | 61.67 | 63.00 | 59.56 |
+| pull N (R8) | 0.3 | 600 | 70.98 | 72.52 | 68.52 |
 | string arm mm | 0.05 | 517 | 8.500 | 8.971 | 7.970 |
 | string arm mm | 0.05 | 600 | 8.500 | 8.971 | 7.970 |
 | string arm mm | 0.15 | 517 | 8.500 | 8.971 | 7.970 |
 | string arm mm | 0.15 | 600 | 8.500 | 8.971 | 7.970 |
 | string arm mm | 0.3 | 517 | 8.500 | 8.971 | 7.970 |
 | string arm mm | 0.3 | 600 | 8.500 | 8.971 | 7.970 |
-| N_ns N | 0.05 | 517 | 723 | 764 | 678 |
-| N_ns N | 0.05 | 600 | 840 | 886 | 787 |
-| N_ns N | 0.15 | 517 | 749 | 790 | 702 |
-| N_ns N | 0.15 | 600 | 869 | 917 | 815 |
-| N_ns N | 0.3 | 517 | 790 | 834 | 740 |
-| N_ns N | 0.3 | 600 | 917 | 967 | 859 |
-| N_st N | 0.05 | 517 | 234 | 246 | 211 |
-| N_st N | 0.05 | 600 | 271 | 286 | 245 |
-| N_st N | 0.15 | 517 | 215 | 227 | 194 |
-| N_st N | 0.15 | 600 | 250 | 263 | 225 |
-| N_st N | 0.3 | 517 | 183 | 193 | 165 |
-| N_st N | 0.3 | 600 | 213 | 224 | 192 |
-| push deg (R12) | 0.05 | 517 | 26.2 | 35.8 | 16.7 |
-| push deg (R12) | 0.05 | 600 | 26.2 | 35.8 | 16.7 |
-| push deg (R12) | 0.15 | 517 | 26.2 | 35.8 | 16.7 |
-| push deg (R12) | 0.15 | 600 | 26.2 | 35.8 | 16.7 |
-| push deg (R12) | 0.3 | 517 | 26.2 | 35.8 | 16.7 |
-| push deg (R12) | 0.3 | 600 | 26.2 | 35.8 | 16.7 |
+| N_ns N | 0.05 | 517 | 773.1 | 791.2 | 773.1 |
+| N_ns N | 0.05 | 600 | 897.2 | 918.3 | 897.2 |
+| N_ns N | 0.15 | 517 | 799.9 | 818.7 | 799.9 |
+| N_ns N | 0.15 | 600 | 928.4 | 950.2 | 928.4 |
+| N_ns N | 0.3 | 517 | 843.9 | 863.8 | 843.9 |
+| N_ns N | 0.3 | 600 | 979.4 | 1002.5 | 979.4 |
+| N_st N | 0.05 | 517 | 270.4 | 276.6 | 260.5 |
+| N_st N | 0.05 | 600 | 314.0 | 321.2 | 302.5 |
+| N_st N | 0.15 | 517 | 292.0 | 298.7 | 281.3 |
+| N_st N | 0.15 | 600 | 339.1 | 346.9 | 326.7 |
+| N_st N | 0.3 | 517 | 322.8 | 330.2 | 311.0 |
+| N_st N | 0.3 | 600 | 374.8 | 383.4 | 361.1 |
+| push deg (R12, preset step) | 0.05 | 517 | 26.2 | 35.8 | 16.7 |
+| push deg (R12, preset step) | 0.05 | 600 | 26.2 | 35.8 | 16.7 |
+| push deg (R12, preset step) | 0.15 | 517 | 26.2 | 35.8 | 16.7 |
+| push deg (R12, preset step) | 0.15 | 600 | 26.2 | 35.8 | 16.7 |
+| push deg (R12, preset step) | 0.3 | 517 | 26.2 | 35.8 | 16.7 |
+| push deg (R12, preset step) | 0.3 | 600 | 26.2 | 35.8 | 16.7 |
 | R1 mm | 0.05 | 517 | 1.345 | 1.346 | 1.346 |
 | R1 mm | 0.05 | 600 | 1.345 | 1.346 | 1.346 |
 | R1 mm | 0.15 | 517 | 1.345 | 1.346 | 1.346 |
@@ -259,20 +301,20 @@ preset's 38 mm. Full tables: `nut_pivot_tables.md`.
 
 **Worst over nominal and the 7 instances**
 
-| worst over nominal + 7 instances | mu | F | v3a16 | v3b16 | v3c17 |
+| quantity | mu | F | v3a16 | v3b16 | v3c17 |
 |---|---|---|---|---|---|
 | break max deg | 0.05 | 517 | 3.498 | 3.490 | 3.513 |
 | break max deg | 0.05 | 600 | 3.477 | 3.471 | 3.490 |
 | break max deg | 0.15 | 517 | 3.905 | 3.897 | 3.922 |
 | break max deg | 0.15 | 600 | 3.882 | 3.875 | 3.896 |
-| break max deg | 0.3 | 517 | 4.495 | 4.485 | 4.515 |
+| break max deg | 0.3 | 517 | 4.495 | 4.482 | 4.515 |
 | break max deg | 0.3 | 600 | 4.467 | 4.459 | 4.484 |
 | break min deg | 0.05 | 517 | 3.290 | 3.283 | 3.310 |
 | break min deg | 0.05 | 600 | 3.269 | 3.264 | 3.287 |
 | break min deg | 0.15 | 517 | 3.701 | 3.694 | 3.722 |
 | break min deg | 0.15 | 600 | 3.678 | 3.672 | 3.697 |
-| break min deg | 0.3 | 517 | 4.276 | 4.267 | 4.300 |
-| break min deg | 0.3 | 600 | 4.250 | 4.243 | 4.271 |
+| break min deg | 0.3 | 517 | 4.276 | 4.264 | 4.300 |
+| break min deg | 0.3 | 600 | 4.250 | 4.240 | 4.271 |
 | R4 min mm | 0.05 | 517 | 0.352 | 0.353 | 0.350 |
 | R4 min mm | 0.05 | 600 | 0.355 | 0.356 | 0.353 |
 | R4 min mm | 0.15 | 517 | 0.290 | 0.292 | 0.289 |
@@ -285,12 +327,30 @@ preset's 38 mm. Full tables: `nut_pivot_tables.md`.
 | R3 min mm | 0.15 | 600 | 0.846 | 0.846 | 0.846 |
 | R3 min mm | 0.3 | 517 | 0.846 | 0.846 | 0.846 |
 | R3 min mm | 0.3 | 600 | 0.846 | 0.846 | 0.846 |
-| pull max N | 0.05 | 517 | 18.15 | 18.93 | 16.77 |
-| pull max N | 0.05 | 600 | 20.44 | 21.35 | 18.84 |
-| pull max N | 0.15 | 517 | 27.14 | 28.42 | 24.89 |
-| pull max N | 0.15 | 600 | 30.89 | 32.38 | 28.28 |
-| pull max N | 0.3 | 517 | 36.67 | 38.48 | 33.49 |
-| pull max N | 0.3 | 600 | 41.97 | 44.06 | 38.27 |
+| pull max N | 0.05 | 517 | 20.38 | 20.76 | 19.78 |
+| pull max N | 0.05 | 600 | 23.03 | 23.47 | 22.33 |
+| pull max N | 0.15 | 517 | 35.48 | 36.20 | 34.32 |
+| pull max N | 0.15 | 600 | 40.57 | 41.41 | 39.23 |
+| pull max N | 0.3 | 517 | 61.67 | 63.00 | 59.56 |
+| pull max N | 0.3 | 600 | 70.98 | 72.52 | 68.52 |
+| pull min N | 0.05 | 517 | 19.70 | 20.15 | 19.14 |
+| pull min N | 0.05 | 600 | 22.24 | 22.77 | 21.59 |
+| pull min N | 0.15 | 517 | 34.42 | 35.31 | 33.34 |
+| pull min N | 0.15 | 600 | 39.34 | 40.37 | 38.08 |
+| pull min N | 0.3 | 517 | 60.09 | 61.72 | 58.08 |
+| pull min N | 0.3 | 600 | 69.14 | 71.03 | 66.82 |
+| N_ns max N | 0.05 | 517 | 775.6 | 796.6 | 775.6 |
+| N_ns max N | 0.05 | 600 | 900.1 | 924.5 | 900.1 |
+| N_ns max N | 0.15 | 517 | 803.3 | 825.0 | 803.3 |
+| N_ns max N | 0.15 | 600 | 932.3 | 957.4 | 932.3 |
+| N_ns max N | 0.3 | 517 | 848.9 | 871.6 | 848.8 |
+| N_ns max N | 0.3 | 600 | 985.1 | 1011.5 | 985.1 |
+| N_st max N | 0.05 | 517 | 270.4 | 276.6 | 260.5 |
+| N_st max N | 0.05 | 600 | 314.0 | 321.2 | 302.5 |
+| N_st max N | 0.15 | 517 | 292.0 | 298.7 | 281.3 |
+| N_st max N | 0.15 | 600 | 339.1 | 346.9 | 326.7 |
+| N_st max N | 0.3 | 517 | 322.8 | 330.2 | 311.0 |
+| N_st max N | 0.3 | 600 | 374.8 | 383.4 | 361.1 |
 | push min deg | 0.05 | 517 | 26.1 | 33.7 | 14.2 |
 | push min deg | 0.05 | 600 | 26.1 | 33.7 | 14.2 |
 | push min deg | 0.15 | 517 | 26.1 | 33.7 | 14.2 |
@@ -305,11 +365,11 @@ preset's 38 mm. Full tables: `nut_pivot_tables.md`.
 | hold max deg | 0.3 | 600 | -4.38 | -4.38 | -4.38 |
 
 **Rules that change status between the pivots** (same NutV2 outline in B: routes b and c; every row of the generated
-table, grouped):
+table, grouped). R8 is not among them any more: it fails on both pivots in the same 32 runs (before the TRIG-12 merge it
+flipped at 600 N, μ 0.15).
 
 | rule | where | z 16 (b) | z 17 (c) |
 |---|---|---|---|
-| R8 (D5: ≤ 30 N at μ 0.15, both loads) | 600 N, μ 0.15, all 8 cases | FAIL 31.05–32.38 N | PASS 27.11–28.28 N |
 | twin closing push (wedging limit atan μ = 16.7° at μ 0.30) | μ 0.30, both loads: pivot_nut[z]−0.048, mc777_55, _102, _163, _131, _193 | PASS 33.7–36.1° (every level) | FAIL 14.2–16.0° at the preset step, 14.93–16.04° over steps /1 to /16 (FAIL at every level, §8.1) |
 | twin closing push | μ 0.30, both loads: nominal | PASS 35.8° (every level) | not established: 16.734 / 16.675 / 16.659 / 16.655 / 16.765° at step /1, /2, /4, /8, /16 |
 | R4 (≥ 0.3 mm) | mc777_102, 600 N, μ 0.15 | PASS 0.301 | FAIL 0.297 |
@@ -319,33 +379,38 @@ it at /16: its status is not established until the latching phase converges (SUP
 three routes (min 14.2°); the twin's wedging check is stricter at μ 0.30 and is the one reported.
 
 **Worse of the two pivots** (b and c, 48 (case, μ, load) each): R4 fails 20 (z 16: 19, z 17: 20), R7 16 (16 / 16),
-R8 8 (8 / 0), closing push 12 FAIL at every step level + 2 not established (0 / 12 + 2); capture, R1, R3, R6 and interference 0. Rules are judged on the worse until this
-task has passed audit.
+R8 32 (32 / 32), closing push 12 FAIL at every step level + 2 not established (0 / 12 + 2); capture, R1, R3, R6 and
+interference 0. Rules are judged on the worse until this task has passed audit.
 
 **Torque arm of the string** about the pivot (string centre height minus pivot height, latched): v3a16 8.500 mm,
 v3b16 8.971, v3c17 7.970; as-built 8.949 (z 16) / 7.949 (z 17); legacy 7.928. The CAD groove (CAD-12
 `nut_head.string_groove`, r 2.25 about B(−184.1053, 25.0831)) gives 9.083 about z 16 for a horizontal string force;
-the twin's string sits at the carriage hook seat, 0.112 mm (v3b) and 0.134 mm (as-built) lower. N_ns and the pull scale
-with the arm: 9.083 instead of 8.971 is +1.25 % on N_ns, about +0.4 N on route b's 600 N, μ 0.15 pull (32.38 → ~32.8 N).
+the twin's string sits at the carriage hook seat, 0.112 mm (v3b) and 0.134 mm (as-built) lower. The merged simulator
+already carries the CAD arm as a model (`statics_cad_seat`, 9.0831 mm): on v3b16 at 517 N, μ 0.15 it gives 35.46 N
+against the governing `statics` 36.20 N (contact arm 8.971), so the reported route-(b) pull covers the CAD seat. On
+v3a16 and v3c17 that model governs (35.48 / 34.32 N) with the 9.0831 arm, which is not their arm (v3c17: the same groove
+is 8.083 from the z 17 pivot; own-arm `statics` 25.87 / 31.96 N). Request SUP-1796183840; the route ranking does not
+depend on it (R8 fails on every route with either model).
 
 ## 5. Item 2: the latched nut-sear contact against the corners
 
 Contact-to-corner distance (twin measure: convex turn ≥ 30° within 0.25 mm) in the latched frame, minus the Hertz
 half-width b of the line contact (v3: Ø3 nose dowel on the flat blade, steel on steel E* 115 385 MPa assumed, on
-6.6 mm). Worst over every case, μ and load (full table `nut_pivot_tables.md`).
+6.6 mm), on the envelope N_ns (§3). Worst over every case, μ and load (full table `nut_pivot_tables.md`).
 
 | design | contact B (worst case) | nut corner mm | sear corner mm | b mm | patch edge to nearest corner mm | R3 mm (min) |
 |---|---|---|---|---|---|---|
 | asbuilt16 | (−190.233, 16.950) | 1.138 | 0.000 | – (vertex) | **0.000** | 0.000 |
 | asbuilt17 | (−190.233, 16.950) | 1.139 | 0.000 | – | **0.000** | 0.000 |
-| v3a16 | (−192.114, 13.736), mc777_102 μ 0.30 600 N | 1.222 | 6.478 | 0.048 | 1.175 | 0.846 |
-| v3b16 | (−192.111, 13.736), same | 1.222 | 6.476 | 0.049 | 1.173 | 0.846 |
-| v3c17 | (−192.109, 14.735), same | 1.224 | 13.529 | 0.046 | 1.177 | 0.846 |
+| v3a16 | (−192.114, 13.736), mc777_102 μ 0.30 600 N | 1.222 | 6.478 | 0.049 | 1.173 | 0.846 |
+| v3b16 | (−192.111, 13.736), same | 1.222 | 6.476 | 0.050 | 1.172 | 0.846 |
+| v3c17 | (−192.109, 14.735), same | 1.224 | 13.529 | 0.049 | 1.174 | 0.846 |
 
 The saved-pose numbers this line quoted (sear 0.095 mm from the nut corner vertex B(−191.37, 16.93), R 5.465 from the
 pivot) are superseded by CAD-12 (0.0140 mm interference at the sear chamfer vertex). Latched, the as-built contact is
 1.138 mm from that nut corner and on the sear's own corner: R1 fails on the sear side by the full 1.0 mm. Reported, not
-waived. All three v3 routes keep the patch edge ≥ 1.17 mm from any corner (R1 passes) at every tolerance extreme run.
+waived. All three v3 routes keep the patch edge ≥ 1.17 mm from any corner (R1 passes) at every tolerance extreme run
+(b ≤ 0.050 mm on the envelope N_ns, 0.046–0.049 on the legacy N_ns before the TRIG-12 merge).
 
 ## 6. Alternatives: what each route costs in the CAD
 
@@ -356,16 +421,18 @@ waived. All three v3 routes keep the patch edge ≥ 1.17 mm from any corner (R1 
 | plates and screw | none | none | five plate holes and the M3x35-23-1 screw move. OutPlateV2 wall 5.5 → 4.5; MidPlateV2 (both) to the slot 2.82 → 2.74, to the x −189.5 step 2.01 (unchanged); **MidPlate2 (both) 1.00 → 0.06 mm** to their front end arc R 2.5, centred on today's bore: the arc must be re-centred too |
 | v3 sear pivot (a new hole anyway) | z 9.590 | z 9.590 | z 10.590 (derive() follows the nut) |
 | string arm | 8.50 (not the CAD's) | 8.97 (CAD 9.08) | 7.97 |
-| fails, worse of the 48 runs | R4 20, R7 16, R8 5 | R4 19, R7 16, **R8 8** | R4 20, R7 16, **closing push 12** (FAIL at every step level; 2 more not established) |
+| fails of the 48 runs | R4 20, R7 16, R8 32 | R4 19, R7 16, R8 32 | R4 20, R7 16, R8 32, **closing push 12** (FAIL at every step level; 2 more not established) |
+| R8, nominal 517 N μ 0.15 (limit 30) | 35.48 N | 36.20 N | 34.32 N (31.96 on its own arm, SUP-1796183840) |
 | allowed by the task? | no: new pivot with the old polygon | yes | yes |
 
 Pick **(b)** by North Star 5.6: CAD numbers over assumptions (the NutV2 outline and the bore as built; Gabriel: the
 bore stands), strong over minimal (no plate wall goes to 0.06 mm, no hole moves, the dry closing push keeps 33.7–36.1°
-instead of 14.2–16.0°). It costs R8 at the 600 N overload with μ 0.15, 31.05–32.38 N against 30. The pull budget is
-TRIG-04's, and the B5 finding was already there on the committed candidate (30.03–30.89 N, 5 fails). (c) passes R8
-only because its string arm is 1.0 mm shorter; it is the weaker mechanism on closing. The supervisor picks (Gabriel
-2026-12-01). The other routes stay on this branch as generator parameters: `nut_pivot_cases.v3_spec("a16" | "b16" |
-"c17")` rebuilds each, so no separate alt branch is needed.
+instead of 14.2–16.0°). On the merged simulator R8 fails on all three routes in the same 32 of 48 runs (every μ 0.15 and
+μ 0.30 run, at 517 N already); (b) pulls 0.7–2.0 N more than (a) and 1.8–4.4 N more than (c) in those runs (its arm is the longest), which
+does not change any status. The pull budget is TRIG-04's (`pull_model.md`). Before the TRIG-12 merge this paragraph
+said "(b) costs R8 only at 600 N μ 0.15 by 1.0–2.4 N; (c) passes R8": withdrawn (legacy pull). The supervisor picks
+(Gabriel 2026-12-01). The other routes stay on this branch as generator parameters: `nut_pivot_cases.v3_spec("a16" |
+"b16" | "c17")` rebuilds each, so no separate alt branch is needed.
 
 No preset was written. If (b) is picked, the dated preset points to the committed spec
 `docs/trigger_v3/nut_pivot_v3b16_spec.json` (`trigger_v3.generate` with `nut_base: "cad_nutv2"`, `nut_base_outline_B`
@@ -465,3 +532,7 @@ limit is not a settled status.
 - CAD-1796148268: SliderBody_MidPlate2 (both) leave 1.00 mm of wall to their R 2.5 front end arc around the nut screw
   (0.06 mm if the bore moved to z 17); latch parts are 6061-T6 in the CAD against the 7075-T6 basis.
 
+- SUP-1796183840 (rework 3): the merged pull model `statics_cad_seat` uses the CAD groove arm 9.0831 (about the z 16
+  bore) on every design; on v3c17, v3a16 and asbuilt17 it governs the reported pull and force envelope with an arm that
+  is not theirs (v3c17: 34.32 N against 31.96 N on its own arm, 517 N, μ 0.15). Asks for a TRIG-12 follow-up; not
+  changed here.
