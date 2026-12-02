@@ -177,7 +177,7 @@ def str02_rows(path: Path = ROOT / "docs" / "strings" / "map_sweep.csv", r6_end:
     solved = [r for r in rows if num(r.get("pri_leave_min_deg")) is not None]
     past = [r for r in solved if num(r["pri_leave_min_deg"]) < r6_end]
     ok = [r for r in solved if r["status"] == "ok"]
-    valid = [r for r in solved if r.get("reject_1.0_w30") == "valid"]
+    valid = [r for r in solved if r.get("valid_1.0_w30") == "True"]
 
     def cnt(rs):
         return dict(
