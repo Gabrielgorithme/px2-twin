@@ -356,12 +356,16 @@ def build_family(df_out: Any, vm: Any, secondary_post: tuple[float, float], kink
 
 def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_near: float = 1.0,
                      s_step_far: float = 2.0, beta_neg: float = 6.0, pose_every: int = 3,
-                     band: tuple[float, float] | None = (40.0, 15.0)) -> dict:
+                     band: tuple[float, float] | None = (40.0, 15.0), s_min: float = -25.0,
+                     keep_mask: bool = False) -> dict:
     """delta(beta, s) per primary half on a grid: bow states = the family's points (every one to 12 mm of
     draw, every second beyond) plus poses extrapolated linearly in beta past brace; nock draw s from -25 mm
     to the family's end. Lengths from draw_force's ``_primary_wrap`` with the string bent at the family's
     kink. Grid points where the wrap routine finds no tangent (far from any state the shot visits) are filled
-    by linear extrapolation along s."""
+    by linear extrapolation along s. ``s_min`` (default -25 mm, BAL-03's table) extends the nock range forward of
+    brace for runs that go on after the bolt has left (BAL-11's ring-down). ``keep_mask`` (BAL-11 audit 2, F1) adds
+    ``computed``: True where the wrap routine gave the length, False where the cell was skipped (``band``) or filled,
+    so that a run can stop when it enters extrapolated geometry. Default off: the default table is unchanged."""
     from px2_twin.sims.draw_force.sim import _primary_wrap
 
     p1, s1, tau1 = cam_polyline
@@ -374,7 +378,7 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
     b_neg = np.linspace(-beta_neg, 0.0, 13)[:-1]
     poses = [(float(b), ax[0] + sl_ax * b, ph[0] + sl_ph * b) for b in b_neg]
     poses += [(float(beta[i]), ax[i], ph[i]) for i in idx]
-    s_grid = np.r_[np.arange(-25.0, 20.0, s_step_near), np.arange(20.0, float(s[-1]), s_step_far), float(s[-1])]
+    s_grid = np.r_[np.arange(float(s_min), 20.0, s_step_near), np.arange(20.0, float(s[-1]), s_step_far), float(s[-1])]
     dl = np.full((len(poses), len(s_grid)), np.nan)
     n_skip = 0
     for a, (_b, axle, phi) in enumerate(poses):
@@ -389,6 +393,7 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
             except Exception:  # noqa: BLE001 - no tangent: filled below
                 pass
     n_fill = int(np.isnan(dl).sum()) - n_skip
+    computed = ~np.isnan(dl)
     for a in range(len(poses)):
         row = dl[a]
         good = ~np.isnan(row)
@@ -402,8 +407,11 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
             sj = s_grid[j]
             row[j] = row[g[0]] + lo_sl * (sj - x0) if sj < x0 else (row[g[-1]] + hi_sl * (sj - x1) if sj > x1
                                                                     else np.interp(sj, s_grid[g], row[g]))
-    return {"beta": np.array([p[0] for p in poses]), "s": s_grid, "delta": dl, "filled": n_fill, "skipped": n_skip,
-            "band_mm": list(band) if band is not None else None, "pose_every": pose_every}
+    out = {"beta": np.array([p[0] for p in poses]), "s": s_grid, "delta": dl, "filled": n_fill, "skipped": n_skip,
+           "band_mm": list(band) if band is not None else None, "pose_every": pose_every}
+    if keep_mask:
+        out["computed"] = computed
+    return out
 
 
 def bal02_wrap_table(fam: Family, beta: np.ndarray, like: dict) -> dict:

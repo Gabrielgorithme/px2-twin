@@ -2,7 +2,7 @@
  "schema": 1,
  "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its code (package and imported px2_twin modules) and the CAD they ran on; audits newest merge first. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
  "generated_from": {
-  "ref": "59b226e4f97ac26c20b5b0d7dbab5219fefd1a4c",
+  "ref": "5b72240b6c1db088d37ee8a7d1969e624e9bbef2",
   "states": "ops/state/*.json (state done)",
   "audits": "ops/audits/<task>.<n>.md (PASS)",
   "board": "ops/BOARD.json (lanes.<lane>.owns, tasks[].audits_sims)"
@@ -194,7 +194,7 @@
      "task": "TRIG-20",
      "audit_report": "ops/audits/TRIG-20.1.md",
      "commit": "216b3db1327b09c1845988a21d75f7d186038ef4",
-     "merged_as": null,
+     "merged_as": "898e2d56a006a879c47557187525aea79d762d6e",
      "credited_by": "lane TRIG owns the package"
     }
    ],
@@ -303,10 +303,10 @@
   "shot_dynamics": {
    "audits": [
     {
-     "task": "BAL-03",
-     "audit_report": "ops/audits/BAL-03.3.md",
-     "commit": "63c71c90875199ef2f4795097ab392acdd9527b5",
-     "merged_as": "ce423a23db5d052d07d892dc4fe5db117a64816e",
+     "task": "BAL-11",
+     "audit_report": "ops/audits/BAL-11.3.md",
+     "commit": "d6f61bd45c1eecc0881122e33fef818d1b0e711c",
+     "merged_as": null,
      "credited_by": "lane BAL owns the package"
     }
    ],
@@ -327,55 +327,67 @@
    "files": {
     "px2_twin/sims/shot_dynamics/__init__.py": {
      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-     "task": "BAL-03"
+     "task": "BAL-11"
     },
     "px2_twin/sims/shot_dynamics/build.py": {
      "sha256": "c341ed6e882bfa8ee20904fdb915d9b0e7c6aac3b686b4bfd742179b8713122a",
-     "task": "BAL-03"
+     "task": "BAL-11"
+    },
+    "px2_twin/sims/shot_dynamics/losses.py": {
+     "sha256": "00a1afbf87b67f468027c24f85ca6f6dd086dfec3b5ff1fe048beca13eccda59",
+     "task": "BAL-11"
+    },
+    "px2_twin/sims/shot_dynamics/losses_study.py": {
+     "sha256": "98bf210b4fdaad9d6abe9038400668d48d76a38a71c1910b6dfc119c16cfa9a3",
+     "task": "BAL-11"
     },
     "px2_twin/sims/shot_dynamics/model.py": {
-     "sha256": "d8679dc6431917fa777f406999890ac0625c3c59f73ec46b2ebbb9c7acf3342b",
-     "task": "BAL-03"
+     "sha256": "bca5e915684f8298b9b02b55f6041de812984382ccc0d28aa58cd3f237ff4d3e",
+     "task": "BAL-11"
     },
     "px2_twin/sims/shot_dynamics/schema.py": {
      "sha256": "e77cc99674f6f1b3ae6843a0cbbd0bd441be84f1a2413dbb15f418b7a46f7fcb",
-     "task": "BAL-03"
+     "task": "BAL-11"
     },
     "px2_twin/sims/shot_dynamics/sim.py": {
      "sha256": "4f004c94d793e6a9303a499b2add9ca3b36511ae1a1800bfe338d40379aef61c",
-     "task": "BAL-03"
+     "task": "BAL-11"
     },
     "px2_twin/sims/shot_dynamics/study.py": {
      "sha256": "703adb05e07e5c0586f3b4dd2cd7ab2cdadc58042a819206ae1453b624ebe2e7",
-     "task": "BAL-03"
+     "task": "BAL-11"
+    },
+    "px2_twin/sims/shot_dynamics/test_losses.py": {
+     "sha256": "55e9c0741932f8d8bbc3057c04c97790846d3f69e0e0d818b48df7b4cfd5ec33",
+     "task": "BAL-11"
     },
     "px2_twin/sims/shot_dynamics/test_sim.py": {
      "sha256": "9b4baa9ffa09d384c3b1475b361fc664a949482c914f8b30733e89d1b9312fcf",
-     "task": "BAL-03"
+     "task": "BAL-11"
     },
     "px2_twin/__init__.py": {
      "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
-     "task": "BAL-03",
+     "task": "BAL-11",
      "via": "import"
     },
     "px2_twin/core/__init__.py": {
      "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
-     "task": "BAL-03",
+     "task": "BAL-11",
      "via": "import"
     },
     "px2_twin/core/cad_import.py": {
      "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
-     "task": "BAL-03",
+     "task": "BAL-11",
      "via": "import"
     },
     "px2_twin/core/frames.py": {
      "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
-     "task": "BAL-03",
+     "task": "BAL-11",
      "via": "import"
     },
     "px2_twin/sims/__init__.py": {
      "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
-     "task": "BAL-03",
+     "task": "BAL-11",
      "via": "import"
     }
    }
