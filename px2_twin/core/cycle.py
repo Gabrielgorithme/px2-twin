@@ -25,7 +25,7 @@ from pydantic import BaseModel, Field
 
 from px2_twin.core.schema import Provenance
 
-CONTRACT_VERSION = "1.0.0"
+CONTRACT_VERSION = "1.1.0"  # 1.1.0 (CORE-05): CycleTimeline.validation
 
 PhaseName = Literal[
     "return",
@@ -288,6 +288,9 @@ class CycleTimeline(BaseModel):
     events: list[CycleEvent]
     point_results: list[PointResult]
     samples: list[CycleSample]
+    # CORE-05: audit status per sim and the aggregation gate (px2_twin.core.validation.ValidationReport
+    # as a dict). Filled by POST /api/cycle; None when the timeline is built without it.
+    validation: dict[str, Any] | None = None
 
 
 def place_rigid(pose: RigidPose, pts_ref: list[list[float]] | list[tuple[float, ...]], plane: str) -> list[Vec3]:

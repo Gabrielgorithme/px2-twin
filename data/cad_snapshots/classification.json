@@ -1,0 +1,34 @@
+{
+ "about": "Drift detector classification (px2_twin/core/drift.py loads it as KNOWN_SNAPSHOTS and KNOWN_EXPORTS). Every *.json in data/cad_snapshots/ and every entry of data/cad_exports/ must have an entry here saying what drift does with it; an entry missing here makes tools/drift.py exit 3, a missing or malformed file exits 2. Owned by the CAD lane: a CAD task that adds a snapshot or an export adds its entry here on its own branch. A value that should be read needs a reader in px2_twin/core/drift.py (a CORE task); until then say 'not read yet'.",
+ "version": 1,
+ "snapshots": {
+  "2026-11-29_baseline.json": "the twin's CadSnapshot layer (frozen); checked beside the preset as cad_snapshot: rows",
+  "2026-11-30_CAD-00_positions.json": "read: saved Load pose (rear, front and crank pin, lever pivot, R, L, alpha): front pin for the carriage and stow curve; components (closer-rod dowels, limbs, carriage pins, carriage plate): presence, suppression and position (CAD-00)",
+  "2026-11-30_latch_parts_side_faces_B.json": "read: NutV2 side faces",
+  "2026-11-30_trigger_zone_envelope.json": "read: SolidWorks dimensions, pivots, plates, slots, midarm, lever, cable posts",
+  "2026-12-01_CAD-03_edits.json": "not read yet: CAD-03 record of edits, partial, not a full as-built read (MidPlateV2 rear relief and Sketch10 hole, A. Slider alignment, A. Arm Distance1 1.05, HandleStock excluded from BOM); rows come in CORE-33",
+  "2026-12-01_CAD-13_limb_root_screw.json": "not read yet: CAD-13 limb-root M3 screw (FrontLimbHolder, LimbCushion, M3x8 seat); no twin parameter drift reads today comes from it",
+  "2026-12-01_anchor_envelope.json": "not a CAD reading of twin parameters: CAD-10 cable-anchor envelope, derived from the CAD-01 pack and the CAD-02 snapshot; read by STR, no twin parameter read from it",
+  "2026-12-01_asbuilt.json": "read (CAD-02, as merged): y_extents (sliders, carriage plates, midarm levels), string_seat channel, lever_grip, materials, limb section and card, Load primary string sketch, cable posts, nut pivot, trigger blade front edge, PinPaths rear line (rear stop)",
+  "2026-12-01_asbuilt_2.json": "not read yet: CAD-09 second as-built read; readers come in CORE-13",
+  "2026-12-01_asbuilt_3.json": "not read yet: CAD-12 third latch read (nut-sear least distance, pivot pins, nut head sections, trigger blend, TriggerSpringSupport, closer bushing, nut stop); no reader task yet",
+  "2026-12-01_cam_grooves_hooks.json": "not read yet: CAD-11 cam groove tracks, hook bearing edge, right tip clamps; readers come in CORE-25",
+  "2026-12-02_CAD-14_carriage_plate_material.json": "not read yet: CAD-14 carriage hook plate material (PlateSliderV3 and PlateSliderV3_M 6061-T6 -> 7075-T6), masses before and after, no geometry; no twin parameter drift reads today comes from it",
+  "classification.json": "not a CAD reading: this file, the classification drift loads into KNOWN_SNAPSHOTS / KNOWN_EXPORTS (owned by the CAD lane; each CAD task adds its own entries on its branch)",
+  "trigger_v3_candidate.json": "not a CAD reading: TRIG design candidate (latch profiles), not as-built",
+  "trigger_v3_midarm_keepout.json": "not a CAD reading: TRIG keep-out derived from the envelope",
+  "trigger_v3_spec_B.json": "not a CAD reading: TRIG profile spec, not as-built",
+  "2026-12-02_dowels_fits.json": "not read yet: CAD-16 dowel material and file properties, carriage rear-pin bore fits, room for a 6.2 slot and d5 rear-pin bores (TRIG-22 option A3); no twin parameter drift reads today comes from it"
+ },
+ "exports": {
+  "2026-11-30_v1": "read (CAD-01 pack): transforms.json + meshes (slider, carriage plate and limb extents), mass_properties.json (material assignments, limb density)",
+  "2026-12-01_CAD-02_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-01_asbuilt.json, which is read",
+  "2026-12-01_CAD-09_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-01_asbuilt_2.json, which is not read yet (readers come in CORE-13)",
+  "2026-12-01_CAD-11_raw": "not read directly: the raw SolidWorks part reads behind data/cad_snapshots/2026-12-01_cam_grooves_hooks.json, which is not read yet (readers come in CORE-25)",
+  "2026-12-01_CAD-12_raw": "not read directly: the raw SolidWorks part reads behind data/cad_snapshots/2026-12-01_asbuilt_3.json, which is not read yet (no reader task yet)",
+  "2026-12-01_CAD-13": "not read yet: CAD-13 delta export (transforms, meshes and raw part reads of FrontLimbHolder, LimbCushion, M3x8); not a full pack, no twin parameter drift reads today comes from it",
+  "2026-12-02_CAD-14_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-02_CAD-14_carriage_plate_material.json, which is not read yet",
+  "tools": "not a CAD reading: the CAD lane's builder and extraction scripts",
+  "2026-12-02_CAD-16_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-02_dowels_fits.json, which is not read yet"
+ }
+}

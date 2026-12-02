@@ -87,3 +87,11 @@ class DrawForceOutput(BaseModel):
     kink_y_B: float | None = None  # where the string bends in `points`
     overtravel_kink_y_B: float | None = None  # where it bends in `overtravel_points`
     string_length_kink_y_B: float | None = None  # kink y of the pose that fixes Lp0 (never changes)
+    # STR-12 rework (audit STR-12.1 finding 1): the draw with the string on the carriage hooks, brace to full
+    # draw, at the string x of every entry of `points` (same string lengths), bent at `hook_kink_y_B` (the
+    # over-travel's holder). This is the curve the hand drives while cocking; `points` is the string bent at
+    # the CAD Load kink. Its last entry is the same state as overtravel_points[0]. Sorted by draw_mm
+    # ascending. Empty when solve_at_string_x is given a kink_y (then `points` are on that holder).
+    hook_points: list[DrawPoint] = []
+    hook_note: str = ""
+    hook_kink_y_B: float | None = None

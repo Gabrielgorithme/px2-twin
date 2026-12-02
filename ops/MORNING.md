@@ -1,111 +1,82 @@
-# PX2 — 2026-12-01 20:20
-44 tasks are done; CAD-10, CAD-11 and BAL-03 merged this tick, and CAD-13 bounced at merge on the known drift deadlock, which CORE-28 fixes. I picked trigger v3 route (b) for the nut pivot. Both PCs and every loop on your roster are alive.
+# PX2 — 2026-12-02 11:45
+Run 1 is nearly drained. CAD-16 is merged. TRIG-14 passed audit #4 and is in its merge test run now (pytest since 11:27). After that, nothing can start in Run 1. Your 08:30 answers are recorded for Run 2.
 
 Full history: `ops/decisions/SUP.md`.
 
 ## Needs you
 
-1. **Trigger chain (TRIG-03 → TRIG-21 → TRIG-09 → TRIG-10 → CAD-05 → CAD-07).**
-   - TRIG-03 is running rework 4 on your 17:22 answers: ground, pre-hardened insert, no heat treatment, option A 1.0 / 0.35 / 0.65. If it fails again, it gets split.
-   - **Your input when you have the stock:** its grade and hardness. Until then they are `assumed`.
-   - **Nut pivot (TRIG-14, in audit).** As built, the latch does not hold: hold angle +36.6° (self-opening), break 0°. The sear's chamfer vertex sits on the nut shelf, the trigger v1 pattern (`simulated`).
-     - **I picked route (b):** v3 re-derived on the CAD NutV2 outline about the as-built bore at z 16.0.
-     - Route (a) was the committed candidate. It is the forbidden mix: a new pivot with the simulator's nut.
-     - Route (c) moves the bore to z 17. That leaves MidPlate2 a 0.06 mm wall and drops the dry closing push to 14–16°, against 34–36° for (b).
-     - Cost of (b): R8 fails at 600 N with μ 0.15, at 31.05–32.38 N against 30 (`simulated`). TRIG-04 has to fix this by design; the 30 N line stays.
-     - New CORE-35 writes the as-built and route (b) presets. TRIG-02, -04 and -05 now run on them.
-   - Open risks (`simulated`):
-     - The nut insert bond is at 9.99 MPa against 10 (A4, 6.4 mm wide); 6.6 mm gives 9.69.
-     - MidPlate2 has only 1.00 mm of wall around the nut-pivot screw hole (R2.5 end arc). CAD-05 must grow it (e.g. R3.5 gives 2.0 mm) or say why it cannot.
-     - The CAD gives NutV2, the sear and the triggers 6061-T6. Your spec is 7075 for the nut and 4140 for the sear.
-   - TRIG-12 is in rework 4, its one unpark.
-2. **Two CAD edits only you can make.** CAD-05 waits on CAD-03, which is in audit #2.
-   - (a) MirrorA. Cam: in MirrorComponent1 step 2, untick "create opposite hand" for the fasteners and the 6x25 dowel. Then repair Concentric1, 2, 4, 5, 6 and 7.
-   - (b) Midarm stow relief: top edge at 4.0° to the pin line, relief ≥ 2.47 mm (STOW-01). CAD-15 is held by the wrap-up.
-3. **Build pick (STR-03: CAD-10 ✓, CAD-11 ✓, STR-13, STR-15, then STR-04).**
-   - CAD-10 and CAD-11 are merged.
-   - STR-13 (best build inside CAD-10's envelope) is running. It searches your 0.77 % family first, slowly: about 2 solves/min on a loaded Winder.
-   - STR-15 (draw curve on the real grooves) is ready. CAD-11 found that the twin's R6 runs to 61.9°, but the part's primary groove leaves R6 at 132.079° onto a 23.046 mm straight. The cable's R5 is seated only to 148.80°.
-   - **Hand force:** 127.1 N outer and 121.5 N inner, string on the hooks, against your 120 N (`simulated`). STR-12 holds this result. It passed audit #3 and was not merged this tick; the next merge pass retries it.
-   - **Cam proposal (STR-14):** failed audit #3 on one point. Both variants removed the H2 boss, which is the post for the **primary** string's end eye (CAD-02's own string read). I unparked it once, with that fix only; it runs after STR-13 and STR-15. Variant E reaches > 600 N at the rear stop at E 40.
-   - Open question: is your 0.77 % at full draw (as I read it) or at the rear stop (0.82–0.83 % there)?
-4. **Ballistics (BAL-03 ✓, BAL-11, BAL-04).**
-   - BAL-03 (time-domain model) is merged. All values below are `simulated` upper estimates, with no limb modes, hysteresis or bore friction.
-     - **154 gr:** 58.4 m/s, η 0.869, Tp 1114 N per half, pin 1951 N.
-     - **Dry fire at brace:** Tp 1612 N, pin 2818 N, clamp 2036 N.
-     - **400 gr at high cord stiffness:** a release snap loads the pin to 1173 N, twice fix-list #14's 590 N.
-   - BAL-11 (the missing losses) is running. The literature puts η at 0.54–0.58, which gives 10.7 J, under your 11 J floor (`assumed`).
-   - BAL-08 (BoltGuide walls) is in audit. My proposal stands: cut the walls below the string.
-5. **TRIG-22 (rear carriage pin), now in CORE.** It waits on STR-12 and CORE-05, which have both passed audit and are not merged yet. CORE-35 runs before it because it sits on chain (1). The hand estimate is 575–1169 MPa against 500 (`assumed`). Add to that BAL-03's dry-fire pin load of 2818 N (`simulated`).
+1. **Trigger chain (TRIG-03 → TRIG-21 → TRIG-09 → TRIG-10 → CAD-05 → CAD-07): held for Run 2.**
+   - TRIG-14 **passed audit #4** (11:11; AUD-M reran 162 runs with 0 differences). The as-built latch does not hold. The sear tail fails on 6061 (163.8 MPa against 138). Widening the tail 0.15 mm gives 136.6, or use 7075. Route (b) is the pick. The break-angle step drift is 0.0039° against TRIG-01's 0.001° tolerance, and no status depends on it (request SUP-1796188280). All `simulated`.
+   - TRIG-03 is held. Its rework note carries your option (a): bonded length ≥ 4.611 mm plus margin (A7n has 4.471), a geometric hold-down to s 1.345, the bore fixed, no oil. TRIG-23 (pull arm 9.0831 → 8.083 mm, step drift up to 0.0039°) is held too.
+   - R8 (pull ≤ 30 N) fails at μ 0.15 on every route: route b 36.20 N at 517 N, 72.52 N at 600 N μ 0.30 (`simulated`). TRIG-09 must solve it; R8 counts are 32 of 48 on every route.
+2. **Build (STR-14 → STR-03 → CAD-06, then STR-04): held for Run 2.**
+   - STR-14 keeps your close-out note: F1 clearance band, F2 mutation test, O1 lug about 48 MPa, O2 solid boss. The cam is unfrozen for STR-03 at 0.77 %.
+   - Frozen-cam reference at 0.77 %: 15.89 J stored, 10.33 J at the bolt (η 0.65 `assumed`). That is 1.03 J under the 11 J floor.
+   - STR-15: 628.6 N on the hooks at the rear stop, against the 600 N overload (`simulated`). STR-03 must carry this.
+3. **BAL-04 (after-shot loads) is ready, but Run 1 has no loop for it.** It must carry the 1151 N per half string peak after a B154 shot, against 600 N (`simulated`).
+4. **TRIG-22 (rear pin): held for Run 2 on your option (a)**, with the test edit you authorised.
+   - CAD-16 data (request CORE-1796197871, left open for Run 2):
+     - The dowels are generic SW "Alloy Steel" (yield 620 MPa `assumed`), with no grade or hardness.
+     - The rear pin is a line-to-line Ø3.0 in the carriage and Ø3.1 in the midarm, with no tolerances anywhere.
+     - A 6.2 slot fits all four slotted plates, with a 1.43 mm wall minimum at the MidPlateV2 rear-stop end.
+     - A Ø5 bore leaves 1.00 mm in the PlateSliderV3 boss and 1.50 mm in the midarm eye, so A3 needs both grown.
+   - Ø3 as-built: 524–1104 MPa at 517 N against 500 (`simulated` loads, limit `assumed`).
+5. **Your CAD edits, at the very end:**
+   - MirrorA.Cam: in MirrorComponent1 step 2, untick "create opposite hand" for the fasteners and the 6x25 dowel, then repair Concentric1, 2, 4, 5, 6 and 7.
+   - Midarm stow relief: 4.0°, ≥ 2.47 mm (CAD-15).
 
 ## Later
 
-- **Stowed height with slot play (STOW-01):** 23.228 mm against 23.0 in 3 of 9 cases. Proposal D (trim 0.328 mm off PlateSliderV3) is not decided; its jaw strength is not checked.
-- **VIS-07** (layer view): parked after audit #4. The view is right; the checks miss a part drawn 1 mm off. To resume, unpark it to rework (checks only).
-- **Wrap-up:** about 40 tasks are held by `HOLD-WRAPUP`. Two carry a named risk:
-  - BAL-13: BAL-03's peaks move with the solver step near brace.
-  - TRIG-19: latch rule R12 depends on the solver step.
-- **Cobra R9:** the maker gives 220 fps, 165 gr and 24.05 J, so the aim needs 37 J stored, not 41. NORTH_STAR is not edited.
-- **STR-10:** the CAD limb root can push the nut force at E 40 to 632–637.5 N, above 600 (`simulated`).
+- **Your note (08:37), recorded only:** a Ø4 or Ø5 rear pin means a slight redesign of the slotted plates and a new iglidur cushion for the new slot. I created no task and made no CAD edit.
+- **Run 2 release:** remove HOLD-WRAPUP from the deps of TRIG-03, TRIG-14 (if it is in rework), TRIG-23, STR-14 and TRIG-22, then board CORE-1796197871.
+- **CORE-38** (bolt CAD_INPUTS, string-path fingerprint) is boarded after TRIG-22.
+- **STR-08** (limb root, rework #1) waits for STR-03. CAD-08 and CORE-24 are held.
+- **STR-16** is `doing` with no loop. Its level-2 notch FE was not finished on Winder.
+- **CAD-14 (merged):** SliderSpacer is still 6061-T6. STR-16 should say whether it carries the side load.
+- **STR-15:** the string runs over a sharp 90° notch edge on PlateSliderV3 at 398–424 N. R1.5 is the minimum and a saddle of R ≥ 3 is preferred (CAD-06).
+- **STR-15:** 188 of STR-02's rows were solved on an arc the part does not have, an error of up to 5 N on the curve. CORE-25 is held.
+- **BAL-05:** cutting the BoltGuide walls below the string keeps the bolt down. That is your CAD call.
+- **BAL-11:** η 0.850 at 154 gr against the literature's 0.54. The missing losses explain 5.8 % of the gap (`simulated`).
+- **VIS-07 (layer view):** parked after 4 failed audits and held.
+- **Stowed height:** 23.228 mm against 23.0 in 3 of 9 cases. Proposal D (trim 0.328 mm) is undecided.
+- **Cobra R9:** the maker gives 24.05 J, so the aim is about 37 J stored, not 41.
 - **Still yours:**
-  - G-01 limb hang test, G-02 Genmitsu hole plate, G-05 strip datasheet.
-  - Orbit the 3D view once.
-  - PinPathsLocal is 1.000 mm past the master.
+  - G-01 limb hang test, G-02 Genmitsu hole plate, G-05 strip datasheet;
+  - orbit the 3D view once;
+  - PinPathsLocal is 1.000 mm past the master;
   - RearPin_TravelLimit is 165.340 against 164.342.
 
 ## Done since you left
 
-- **BAL-03** (19:49): time-domain shot model; 154 gr at 58.4 m/s, η 0.869 upper estimate (`simulated`). [report](reports/BAL-03.md)
-- **CAD-11** (19:20): read of the groove ends and the hook edge.
-  - Primary guided length 108.264 mm against the twin's 71.083.
-  - Seated cord centre C(−2.656, 18.669).
-  - [report](reports/CAD-11.md)
-- **CAD-10** (18:59): cable-anchor envelope; new post point at B(−170.5, ±31.0). [report](reports/CAD-10.md)
-- **Earlier today:** CORE-30, STOW-01, CORE-03, STR-10, TRIG-11, CORE-27, VIS-01, CORE-20, BAL-02, STR-11, CAD-09 and the others in the decisions log.
+- **CAD-16** merged 11:13: dowel material and the carriage pin bore fits, read from the CAD (data above, item 4). [report](reports/CAD-16.md)
+- **TRIG-14** passed audit 11:11. Merged locally at 11:27, test suite still running, not pushed yet. [audit](audits/TRIG-14.4.md)
+- Tonight's merges: CAD-16, CAD-14, BAL-05, BAL-08, BAL-11, TRIG-20, STR-15, STR-13, CORE-37, CAD-03, STR-12, CAD-13, CAD-12. The reports are in `ops/reports/`.
 
 ## In progress
 
-- **TRIG:**
-  - TRIG-03 is running (rework 4).
-  - TRIG-14 is waiting for audit.
-  - TRIG-12 is in rework.
-  - TRIG-20 is ready.
-- **STR:**
-  - STR-13 is running.
-  - STR-12 has passed audit and is waiting to merge.
-  - STR-15 is ready; STR-14 is in rework.
-- **CORE:**
-  - CORE-28 (drift classification moved to a CAD-owned file) is running.
-  - CORE-29 is in audit. CORE-05 has passed audit and is waiting to merge.
-  - Then CORE-35, then TRIG-22.
-- **CAD:**
-  - CAD-12 is waiting for audit, and CAD-03 is in audit #2.
-  - CAD-13 passed audit, then bounced at merge on the drift test. It now waits on CORE-28 and only has to merge main and resubmit.
-- **BAL:** BAL-11 is running, and BAL-08 is waiting for audit.
-- **VIS:** idle, by the wrap-up.
+- **AUD-M:** idle. Both drain audits are done (CAD-16 pass, TRIG-14 pass).
+- **SUP:** a merge pass started at 11:27 outside the SUP loop is testing TRIG-14. It was most likely started by your pilot session, from the same parent as the Run 2 kit selftest at 11:40. I left it alone. I create STOP only after TRIG-14 is done, because STOP would also stop that merge.
+- **TRIG:** no loop (removed 10:15, drain).
+- **CAD:** loop removed after CAD-16 (drain).
+- **STR, BAL, CORE, VIS:** no loop. STR-16 `doing`, STR-08 rework, BAL-04 ready; all of them wait for Run 2.
 
 ## Problems
 
-1. **Drift-classification deadlock, sixth time (CAD-13).** It passed audit and failed at merge because its snapshot is not classified in CORE's file. CORE-28, which is running, ends this kind of failure.
-2. **Winder is CPU-bound.** About 40 python processes run at once. STR-13's solves are at about 2/min against 60/min this morning, and full suites take 35–40+ min.
-3. **STR-12 and CORE-05 passed audit but were not merged this tick.** Their merge log does not say why; the next pass retries them.
-4. **SolidWorks on MSI:** no crash since 15:26.
-5. AUD-M2 is not on your roster, and its last heartbeat was 93 min ago, as expected.
-6. Disk: 216 GB free on MSI, 361 GB on Winder.
-7. GUI requests: none open.
+1. **SolidWorks on MSI stopped answering at about 10:35** during AUD-M's read-only CAD-16 script (RPC server unavailable). No file was modified (159 mtimes are unchanged). Stale `~$` lock files are left in Assemblies/ and Bearings/ (not deleted). Restart SolidWorks before any CAD task in Run 2.
+2. **The SUP loop's merge pass exited rc=1 with no output twice (11:17 and 11:43).** CAD-16 had fully landed before the first one. The second overlapped the separate 11:27 pass, which still holds the TRIG-14 merge (local commit ddd4e368, pytest running). Nothing was lost. If TRIG-14 is still `audited` at the next tick and no pytest is running, the next loop pass redoes the merge from origin/main.
+3. **MSI memory:** 15.8 GB RAM is too small for 2 TRIG-14 workers beside 3 other loops (77 MB arrays, 14 MemoryErrors at 09:41). Run 2 on MSI alone should cap heavy studies at 1 worker or run fewer loops.
+4. **TRIG-14 was regenerated from scratch.** Winder's 478-run output from rework 4 stayed on Winder's disk.
+5. **A simulator change can invalidate a submitted study without anyone noticing** (TRIG-12 → TRIG-14).
+6. **Merge order is not dependency-aware.** I handle it through board dependencies.
+7. **GUI requests:** none open.
+8. **Disk:** 218 GB free on MSI. Winder is retired.
 
 ## Decisions taken for you
 
-- **TRIG-14: route (b)** (you delegated this). It is reversible: routes (a) and (c) stay as generator parameters on the branch. R8 at 600 N with μ 0.15 is left failing for TRIG-04 to fix by design.
-- **CORE-35 added** (priority 1, ahead of TRIG-22). It writes the presets that TRIG-02, -04 and -05 need on chain (1).
-- **STR-14 unparked once** after audit #3, with a narrow fix. The answer was already in CAD-02's snapshot.
-- **CAD-13 now waits on CORE-28** instead of failing the merge again.
-- No threshold, check or test was changed, and no lane was told to change one. The roster is untouched.
+- **Drain:** HOLD-WRAPUP added to TRIG-14, STR-14 and TRIG-22. Holds stop lane picks only; audit and merge still run. STOP is created only after TRIG-14 has merged.
+- **No threshold, check or test changed by me.** Roster untouched.
 
 ## Usage
 
-- No session failure on a usage limit has been seen. No lane is paused, and the roster is untouched (it is yours).
-- Auditors:
-  - AUD-M is on CAD-03, AUD-W on CORE-29, and AUD-W2 is free after STR-14.
-  - Three tasks wait for audit: TRIG-14, CAD-12 and BAL-08.
-- This tick closed 5 requests. One is left open: SUP-1796150718, the CAD.md classification line, which waits for CORE-28's merge.
+- No session has failed on a usage limit, and I have paused no lane.
+- MSI runs SUP and AUD-M only. CAD and TRIG were removed by the drain. AUD-M is idle.

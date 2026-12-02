@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import math
 import warnings
+from collections import OrderedDict
 
 import numpy as np
 from scipy.optimize import fsolve
@@ -13,6 +15,10 @@ from px2_twin.core.schema import CadSnapshot, CamGeometry, CheckResult, DesignSp
 from px2_twin.core.sections import limb_second_moment
 from px2_twin.sims.draw_force.root import RootModel, RootOption, TipGrip
 from px2_twin.sims.draw_force.schema import BraceState, DrawForceOutput, DrawPoint
+
+# STR-12 rework 3: process-wide memo of DrawForceSim._solve without root / tip (deterministic solve; deep copies out)
+_SOLVE_MEMO: OrderedDict = OrderedDict()
+_SOLVE_MEMO_MAX = 32
 
 
 def _arc(c: tuple[float, float], r: float, a0_deg: float, a1_deg: float, step: float = 0.05) -> np.ndarray:
@@ -206,7 +212,7 @@ class DrawForceSim(SimModule):
     name = "draw_force"
     label = "Limbs, Cams & Strings (XY)"
     plane = "XY"
-    version = "1.3.0"  # STR-14: cam_polylines argument (cam proposals), default unchanged. 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
+    version = "1.4.0"  # STR-14 (merge): cam_polylines argument (cam proposals), default unchanged; bypasses the memo. 1.3.0 STR-12 rework: hook_points (whole draw on the hooks, additive; all other outputs unchanged). 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
     requires = []
     design_sections = ("limbs_strings", "limits", "solver", "carriage", "plates_sliders")
     OutputModel = DrawForceOutput
@@ -291,6 +297,36 @@ class DrawForceSim(SimModule):
     def _solve(self, design: DesignSpec, cad: CadSnapshot, probe_string_xs: list[float] | None = None,
                kink_y: float | None = None, length_kink_y: float | None = None,
                root: RootOption | None = None, tip: TipGrip | None = None, cam_polylines=None):
+        """Memoised front of _solve_raw (STR-12 rework 3: the merge's full suite timed out after hook_points
+        doubled the cost of a run). The solve is deterministic in (design, cad, arguments), so a repeat within
+        the process returns deep copies of the first result: bit-identical, and nothing a caller mutates leaks
+        back. Only without the root / tip options, whose extras are keyed by object id, and without cam_polylines
+        (STR-14: caller-built tracks, not in the key), and only while every
+        module-level name of this module and every attribute of DrawForceSim is the object it was at import:
+        string_opt.mesh_track swaps _build_cam_polylines, which no content key sees, so then no memo at all."""
+        if root is not None or tip is not None or cam_polylines is not None or not _module_pristine():
+            return self._solve_raw(design, cad, probe_string_xs, kink_y, length_kink_y, root, tip, cam_polylines)
+        key = hashlib.sha256("".join((
+            design.model_dump_json(), cad.model_dump_json(),
+            repr(None if probe_string_xs is None else [float(v) for v in probe_string_xs]),
+            repr(None if kink_y is None else float(kink_y)),
+            repr(None if length_kink_y is None else float(length_kink_y)),
+        )).encode("utf-8")).hexdigest()
+        hit = _SOLVE_MEMO.get(key)
+        if hit is None:
+            hit = self._solve_raw(design, cad, probe_string_xs, kink_y, length_kink_y, None, None)
+            _SOLVE_MEMO[key] = hit
+            while len(_SOLVE_MEMO) > _SOLVE_MEMO_MAX:
+                _SOLVE_MEMO.popitem(last=False)
+        else:
+            _SOLVE_MEMO.move_to_end(key)
+        out, checks, probes, extras = hit
+        return (out.model_copy(deep=True), [c.model_copy(deep=True) for c in checks],
+                [None if p is None else p.model_copy(deep=True) for p in probes], extras)
+
+    def _solve_raw(self, design: DesignSpec, cad: CadSnapshot, probe_string_xs: list[float] | None = None,
+                   kink_y: float | None = None, length_kink_y: float | None = None,
+                   root: RootOption | None = None, tip: TipGrip | None = None, cam_polylines=None):
         warnings.filterwarnings("ignore")
         ls = design.limbs_strings
         sv = design.solver
@@ -792,6 +828,45 @@ class DrawForceSim(SimModule):
                            f"min(carriage.hx {cg.hx:.3f}, latch_contact seat dx {seat_dx:.3f}), "
                            f"string bent at y {ky_ov:.3f}")
 
+        # 4b. STR-12 rework (audit STR-12.1 finding 1): the whole draw with the string on the hook plates.
+        # During cocking the carriage hooks hold the string from the brace to the rear stop, so the hand force
+        # over the draw follows this curve, not `points` (string bent at the CAD Load kink). Same string
+        # lengths, same holder as the over-travel (outer face of plate_y_band), solved exactly at the string x
+        # of every entry of `points`, marched forward from the hook-held full-draw state; its full-draw entry is
+        # the same state as overtravel_points[0]. Added after everything above, which does not depend on it.
+        # With an explicit kink_y, `points` are already on that holder and the list stays empty.
+        hook_pts: list[DrawPoint] = []
+        if kink_y is not None:
+            hook_note = f"not solved: kink_y {ky_sweep:.3f} given, `points` are on that holder"
+        elif not solved_x or abs(solved_x[0][0] - full_string_x) > 1e-9:
+            hook_note = "not solved: full draw did not converge"
+        else:
+            x_h = to_kink(np.array(solved_x[0][1], dtype=float), float(load_pin_x), ky_sweep, ky_ov)
+            hook_note = ""
+            if x_h is None:
+                hook_note = f"not solved: no solution with the string bent at y {ky_ov:.3f} at full draw"
+            s_prev = full_string_x
+            for p in (reversed(pts_sorted) if x_h is not None else []):  # full draw -> brace
+                sx = float(p.string_x_B)
+                if abs(sx - s_prev) > 1e-12:
+                    xn, info, ier, _ = fsolve(eqs, x_h, args=(p.pin_x_B, lp_tgt, ls_tgt, post_tgt, ky_ov),
+                                              full_output=True)
+                    if not converged(info, ier):
+                        xn = march(x_h, s_prev, sx, ky_ov)
+                    if xn is None:
+                        hook_note = f"stopped: no converged solution forward of string x {s_prev:.3f}"
+                        break
+                    x_h = xn
+                st = eval_state(x_h, p.pin_x_B, post_tgt, ky_ov)
+                hook_pts.append(make_point(st, p.pin_x_B, brace_x))
+                s_prev = sx
+            hook_pts = sorted(hook_pts, key=lambda r: r.draw_mm)
+            ref = {round(p.string_x_B, 9): p.phi_deg for p in pts_sorted}
+            hook_pts = [unwrap_to(p, ref.get(round(p.string_x_B, 9), p.phi_deg)) for p in hook_pts]
+            if hook_pts and not hook_note:
+                hook_note = (f"brace -> full draw at the {len(hook_pts)} string x of `points`, string bent at y "
+                             f"{ky_ov:.3f} (outer face of plates_sliders.plate_y_band, as the over-travel)")
+
         # 5. STR-09: exact probes at requested string positions, on the holder of the sweep (ky_sweep)
         probes: list[DrawPoint | None] = []
         same_holder = pts_sorted + (ov_pts if ky_ov == ky_sweep else [])
@@ -843,6 +918,9 @@ class DrawForceSim(SimModule):
             kink_y_B=ky_sweep,
             overtravel_kink_y_B=ky_ov,
             string_length_kink_y_B=ky_len,
+            hook_points=hook_pts,
+            hook_note=hook_note,
+            hook_kink_y_B=ky_ov if hook_pts else None,
         )
 
         lim = design.limits
@@ -995,3 +1073,18 @@ def _root_diag(root_m: RootModel, rs: dict, s_arr, m_arr, ei: float, ea: float, 
 
 
 SIM = DrawForceSim()
+
+# STR-12 rework 3: what the memo of DrawForceSim._solve assumes unchanged (see _module_pristine)
+_PRISTINE_GLOBALS = {k: v for k, v in globals().items()
+                     if not k.startswith("__") and k not in ("_SOLVE_MEMO", "_SOLVE_MEMO_MAX")}
+_PRISTINE_CLASS = dict(vars(DrawForceSim))
+
+
+def _module_pristine() -> bool:
+    """True when no module-level name of draw_force.sim and no DrawForceSim attribute was replaced since import
+    (a swap, e.g. string_opt.mesh_track.primary_track('mesh'), changes the solve without changing its inputs)."""
+    g = globals()
+    if any(g.get(k) is not v for k, v in _PRISTINE_GLOBALS.items()):
+        return False
+    c = vars(DrawForceSim)
+    return len(c) == len(_PRISTINE_CLASS) and all(c.get(k) is v for k, v in _PRISTINE_CLASS.items())

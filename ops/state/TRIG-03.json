@@ -1,7 +1,7 @@
 {
  "task": "TRIG-03",
- "state": "parked",
- "audits": 3,
+ "state": "rework",
+ "audits": 4,
  "attempts": 0,
  "history": [
   {
@@ -150,12 +150,75 @@
    "to": "parked",
    "by": "TRIG",
    "note": "Gabriel: option A (insert 1.0 / rebate 0.35 / tip 0.65) cannot pass the bond-lost rebate-root check, and every fix leaves option A. A6 (ground from bought-hardened stock, root radius = wheel corner, 7075 chamfer + floor reliefs) passes R9b on the shoulder flat with the heel bond line (worst 242.7 MP"
+  },
+  {
+   "t": "2026-12-01T22:45:50+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 22:45: option A fails the bond-lost root check (968/1124 MPa vs 763.5/1000, simulated); the check stays. Option (c) changes brief 2.1, only Gabriel can, not taken. Carry A7 (1.2/0.45/0.75, root r 0.10, ground hardened stock) through every check of this task (R9b heel bond line, R9c run-max, R5, "
+  },
+  {
+   "t": "2026-12-01T22:49:13+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T01:08:26+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T01:10:50+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T02:06:14+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-W2",
+   "note": "failed audit 4 times; see ops/audits/TRIG-03.*.md"
+  },
+  {
+   "t": "2026-12-02T02:16:16+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "SUP 02:14, audit TRIG-03.4. Keep A7 geometry and FE as audited; do not reopen them. Fix only: (F1) R9b must pass at the worst stack with every hand-filed 7075 feature at +-0.05 (brief Gate 3), or replace the filed chamfer with a feature whose size is set by milling or by the ground insert; show e <="
+  },
+  {
+   "t": "2026-12-02T03:51:56+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
+  },
+  {
+   "t": "2026-12-02T04:21:13+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "TRIG",
+   "note": "R9c (bond alone <= 10 MPa) fails for the A7 nut at 600 N mu 0.30 on both bonded-length readings, and no geometry inside the A7 nut closes it. At N_ns 983.8 N (TRIG-12 run max), w 6.4: segment rule (judged per SUP 02:14) A7 10.65, A7n 10.32; station rule A7 9.88, A7n 10.07; envelope 985.3: A7n 10.33 "
+  },
+  {
+   "t": "2026-12-02T08:34:25+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "Gabriel 08:30 (request SUP-1796196717) picks option (a), rejects (c) oil on nut-sear. One nut layout change: bonded length >= 4.611 mm + stated margin (R9c passes at 600 N mu 0.30, segment rule and envelope, and at 517 N) AND a geometric hold-down giving equilibrium over the whole dowel travel to s "
   }
  ],
  "branch": "task/TRIG-03",
- "by": "TRIG",
- "time": "2026-12-01T21:07:46+01:00",
- "note": "Gabriel: option A (insert 1.0 / rebate 0.35 / tip 0.65) cannot pass the bond-lost rebate-root check, and every fix leaves option A. A6 (ground from bought-hardened stock, root radius = wheel corner, 7075 chamfer + floor reliefs) passes R9b on the shoulder flat with the heel bond line (worst 242.7 MP",
- "commit": "3d28fca987114f196ef0a9943c0c5e243ee19409",
- "auditor": "AUD-M2"
+ "by": "SUP",
+ "time": "2026-12-02T08:34:25+01:00",
+ "note": "Gabriel 08:30 (request SUP-1796196717) picks option (a), rejects (c) oil on nut-sear. One nut layout change: bonded length >= 4.611 mm + stated margin (R9c passes at 600 N mu 0.30, segment rule and envelope, and at 517 N) AND a geometric hold-down giving equilibrium over the whole dowel travel to s 1.345 with the bond lost (O1). Do NOT move the pivot bore (TRIG-14). Levers: relax R11 and/or extend the nut outline; state R11 old/new value, what it protected, rerun everything it fed. Keep pre-hardened ground steel insert (no heat treatment, no microscope measurements) and the audited A7n F1/F2 fixes (R9b re-checked). Nothing else relaxed. See the new acceptance line on the board.",
+ "commit": "c7e910e0ec61cc1fc2b13b9c6f60d73ca7c1c2c2",
+ "auditor": "AUD-W2"
 }

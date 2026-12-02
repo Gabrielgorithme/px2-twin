@@ -1,7 +1,7 @@
 {
  "task": "STR-14",
- "state": "doing",
- "audits": 3,
+ "state": "rework",
+ "audits": 4,
  "attempts": 0,
  "history": [
   {
@@ -101,12 +101,40 @@
    "to": "doing",
    "by": "STR",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T22:30:09+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "STR",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T22:33:48+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W2",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T23:15:56+01:00",
+   "from": "auditing",
+   "to": "parked",
+   "by": "AUD-W2",
+   "note": "failed audit 4 times; see ops/audits/STR-14.*.md"
+  },
+  {
+   "t": "2026-12-02T08:34:31+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "Gabriel 08:30 (request SUP-1796196717) authorises this unpark: cam design unfrozen for the build, 0.77 % strain kept. Narrow close-out of audit STR-14.4 only: F1 robust primary-eye post clearance over a stated string-length/creep band (or largest achievable band + clean geometry tweak); F2 lobe-chec"
   }
  ],
  "branch": "task/STR-14",
- "by": "STR",
- "time": "2026-12-01T21:16:54+01:00",
- "note": "",
- "commit": "bc2acb55837d6cedaa6280e9e8810b47d4818e51",
+ "by": "SUP",
+ "time": "2026-12-02T08:34:31+01:00",
+ "note": "Gabriel 08:30 (request SUP-1796196717) authorises this unpark: cam design unfrozen for the build, 0.77 % strain kept. Narrow close-out of audit STR-14.4 only: F1 robust primary-eye post clearance over a stated string-length/creep band (or largest achievable band + clean geometry tweak); F2 lobe-check mutation test; O1 combined lug bending ~48 MPa incl. out-of-plane term; O2 solid-core boss in the CAD list. STR-03 now waits for this task.",
+ "commit": "e64241d595747959bef37b63428e8519cb2fd5e2",
  "auditor": "AUD-W2"
 }

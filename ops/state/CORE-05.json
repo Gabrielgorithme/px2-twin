@@ -1,7 +1,7 @@
 {
  "task": "CORE-05",
- "state": "doing",
- "audits": 4,
+ "state": "done",
+ "audits": 5,
  "attempts": 0,
  "history": [
   {
@@ -136,12 +136,40 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-01T21:37:17+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CORE",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T21:39:10+01:00",
+   "from": "needs_audit",
+   "to": "auditing",
+   "by": "AUD-W",
+   "note": ""
+  },
+  {
+   "t": "2026-12-01T21:55:20+01:00",
+   "from": "auditing",
+   "to": "audited",
+   "by": "AUD-W",
+   "note": "audit #5 pass"
+  },
+  {
+   "t": "2026-12-01T23:13:04+01:00",
+   "from": "audited",
+   "to": "done",
+   "by": "SUP",
+   "note": "merged into main"
   }
  ],
  "branch": "task/CORE-05",
- "by": "CORE",
- "time": "2026-12-01T20:51:13+01:00",
- "note": "",
- "commit": "33f5a760559fc29fdfe8e0756e51c277cbaafba9",
- "auditor": "AUD-M"
+ "by": "SUP",
+ "time": "2026-12-01T23:13:04+01:00",
+ "note": "merged into main",
+ "commit": "335c20a4ffb82bd1fdfb77132de6020fea8a5547",
+ "auditor": "AUD-W"
 }

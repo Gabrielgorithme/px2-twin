@@ -175,6 +175,8 @@ def test_corner_measure_converged_on_the_delivered_export(tmp_path, monkeypatch)
     break within 0.001 deg. At k = 32 this instance is one of the six (case, mu) that miss the 0.001 mm tolerance
     (R3 / R4 +0.0012 mm, a residual that reverses at k = 64; convergence.md 8.7 point 3): that observed value is
     pinned here so that a regression past it fails, it is not a tolerance."""
+    # TRIG-20 (Gabriel's decision A, 2026-12-01): corner_R* now carry the true-feature figure of the same rules and
+    # limits (R4 0.2913 here), which does not depend on CORNER_EXPORT_K; the vertex figures are corner_vertex_*.
     d = _instance(MC777_55, tmp_path, 0.15)
     assert S.CORNER_EXPORT_K == 16 and S.EXPORT_FACET_K == 1
     ra = TwinEngine().run(d, targets=["latch_contact"])

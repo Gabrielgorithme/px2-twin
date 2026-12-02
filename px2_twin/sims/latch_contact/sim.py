@@ -21,6 +21,16 @@ from px2_twin.sims.latch_contact.schema import LatchContactOutput, LatchEvent, L
 from px2_twin.sims.stow_kinematics.schema import StowKinematicsOutput
 
 DEG = math.pi / 180.0
+# TRIG-12: arm of the string force about the nut pivot for the CAD NutV2 string groove. The groove is a concave arc
+# (R 2.75 at the y +-3.4 faces, R 2.25 at the slot walls) about B(-184.1053, 25.0831); the Load string (d 3, centre
+# z 25.389, CAD) pulled forward settles at the groove's deepest point, so the force is horizontal at z 25.0831.
+# About the CAD bore B(-185.9867, 16.0): 9.0831 mm (CAD, 2026-12-01_asbuilt.json, saved pose; +-0.033 mm per deg of
+# nut rotation). Recomputed from the snapshot in test_trig12.py.
+CAD_STRING_SEAT_ARM_MM = 9.0831
+# The simulated string seat counts as the CAD's when its contact arm is within this of CAD_STRING_SEAT_ARM_MM (and the
+# string is off the floor): 0.05 mm is 0.55 % of the arm, above the +-0.033 mm/deg the CAD arm moves with the nut over
+# the +-0.16 deg the nut turns in the pull, and far below the 2.75 mm gap of today's v3 seat (TRIG-12 rework, F2).
+SEAT_MATCH_TOL_MM = 0.05
 TOL = 0.004
 # Speed only (TRIG-18): none of these enters a result (see _overlap).
 _OV_PAD = 1                 # cells (of 0.25 mm) by which the `near` grid is widened to pick candidate points
@@ -535,10 +545,8 @@ class _ExactST:
         t = _clamp(((q[0] - p0[0]) * ex + (q[1] - p0[1]) * ey) / l2, 0.0, 1.0) if l2 > 0.0 else 0.0
         return (p0[0] + t * ex, p0[1] + t * ey)
 
-    def eval(self, sear: _Body, trig: _Body) -> dict[str, Any]:
-        """gap (mm, > 0 = clear), contact point on the blade (world N), unit normal from the blade to the dowel
-        centre (world N), the feature in contact, and on_end = the closest point is a free end of the chain (the
-        dowel has left the modelled features)."""
+    def _local(self, sear: _Body, trig: _Body) -> tuple[tuple[float, float], float, tuple[float, float], int]:
+        """(dowel centre, distance, closest point, chain index), all in the chain body's local axes."""
         wx = sear.px + self.c[0] * sear.c - self.c[1] * sear.s - trig.px
         wy = sear.py + self.c[0] * sear.s + self.c[1] * sear.c - trig.py
         q = (wx * trig.c + wy * trig.s, -wx * trig.s + wy * trig.c)     # dowel centre in trigger local axes
@@ -549,6 +557,29 @@ class _ExactST:
             if best is None or dist < best[0]:
                 best = (dist, cp, i)
         dist, cp, i = best
+        return q, dist, cp, i
+
+    def flat_distance(self, sear: _Body, trig: _Body) -> dict[str, Any]:
+        """TRIG-20 (Gabriel's decision A, 2026-12-01): the distance along the flat (chain[0], the ground face) from
+        the exact contact point to the nearer tangent point where an edge break starts (p1: the release / catch edge
+        break in the chain; p0: the break at the other end of the face, which the generator also builds), on the
+        true features. 0 when the contact is not on the flat (it is on the edge break or beyond). With the feature in
+        contact, which end governs, and the gap of the exact contact at this pose."""
+        q, dist, cp, i = self._local(sear, trig)
+        flat = self.chain[0]
+        if i == 0:
+            d1 = math.hypot(cp[0] - flat["p1"][0], cp[1] - flat["p1"][1])
+            d0 = math.hypot(cp[0] - flat["p0"][0], cp[1] - flat["p0"][1])
+            d, end = (d1, "p1") if d1 <= d0 else (d0, "p0")
+        else:
+            d, end = 0.0, "off_flat"
+        return {"dist_mm": d, "end": end, "feature": self.chain[i].get("name", str(i)), "gap": dist - self.r}
+
+    def eval(self, sear: _Body, trig: _Body) -> dict[str, Any]:
+        """gap (mm, > 0 = clear), contact point on the blade (world N), unit normal from the blade to the dowel
+        centre (world N), the feature in contact, and on_end = the closest point is a free end of the chain (the
+        dowel has left the modelled features)."""
+        q, dist, cp, i = self._local(sear, trig)
         first, last = self.chain[0]["p0"], self.chain[-1]["p1"]
         on_end = (math.hypot(cp[0] - first[0], cp[1] - first[1]) < 1e-12
                   or math.hypot(cp[0] - last[0], cp[1] - last[1]) < 1e-12)
@@ -815,6 +846,7 @@ class _LatchSim:
         self.held = False
         self.latched = False
         self._st_mode: str | None = None    # sear-trigger contact of the current pull pose: "exact" / "poly"
+        self.peak_models: dict[str, float] = {}
         self.st_exact_poses = 0
         self.st_fallback_poses = 0
         self._ns_mode: str | None = None    # nut-sear contact of the current pull pose: "exact" / "poly" (TRIG-11)
@@ -1276,7 +1308,25 @@ class _LatchSim:
             contact_st_B=fi.get("c_st_B"),
             fn_ns_B=fi.get("fn_ns_B"),
             fn_st_B=fi.get("fn_st_B"),
+            **self._true_corner(fi, phase),
         )
+
+    def _true_corner(self, fi: dict[str, Any], phase: str) -> dict[str, Any]:
+        """TRIG-20: true-feature corner distances (R1 nut-sear on the nut catch blade, R3 / R4 sear-trigger on the
+        trigger blade) at this pose, for held trigger-pull frames whose contact is the exact one (the statics pose:
+        |gap| <= ST_GUARD_MM). Other frames carry None and the corner measure does not read them."""
+        out: dict[str, Any] = {}
+        if phase != "trigger_pull":
+            return out
+        for key, ex, chain_body in (("ns", self.ns_exact, self.nut), ("st", self.st_exact, self.trigB)):
+            if ex is None or chain_body is None or fi.get(f"c_{key}_B") is None:
+                continue
+            r = ex.flat_distance(self.searB, chain_body)
+            if abs(r["gap"]) > self.ST_GUARD_MM:
+                continue
+            out[f"corner_true_{key}_mm"] = float(r["dist_mm"])
+            out[f"corner_true_{key}_at"] = f"{r['feature']}:{r['end']}"
+        return out
 
     def move_to(
         self,
@@ -1311,7 +1361,9 @@ class _LatchSim:
                 self.metrics["latchT"] = self.t
             if frames is not None and dist_since_frame >= frame_spacing - 1e-9:
                 dist_since_frame = 0.0
-                fi = _eval_trigger_forces(self, f_string, float(c.get("mu", 0.15)), lt_spec) if (lt_spec and self.latched) else None
+                # TRIG-12 rework (audit TRIG-12.2): the latch taking the load is a held state too; its frames carry
+                # the string torque of governing_keys, not the flat 8.5 arm alone (_settling_forces)
+                fi = self._settling_forces(f_string, float(c.get("mu", 0.15)), lt_spec) if (lt_spec and self.latched) else None
                 frames.append(self._snapshot_frame(phase, fi))
 
     def fire(self) -> None:
@@ -1350,6 +1402,11 @@ class _LatchSim:
     # docs/trigger_v3/convergence.md section 3. (With faceted outlines 2^-6 stepped over one-point force spikes at
     # facet transitions that 2^-8 hit: neither was right. Specs without exact features still have them.)
     PULL_DIFF_DEG = 2.0 ** -9   # trigger increment for the release-motion derivatives (0.002 deg)
+    # String torque on the nut in the pull statics (TRIG-12, docs/trigger_v3/pull_model.md): "contact" takes it
+    # from the solved string contact, consistent with the string travel of the pose solve (work balance).
+    string_torque_mode = "contact"
+    # String torque of the hold test (the break): None = the rule of _hold_string_mode (TRIG-12 rework 2)
+    hold_string_mode: str | None = None
     # Exact sear-trigger contact (_ExactST): at the exact touching pose the faceted outlines, which are inscribed in
     # the true features, must not overlap. More overlap than the export's chord tolerance (trigger_v3.SIMPLIFY_MM)
     # means another feature of the two parts touches first; that pose then falls back to the polygon contact and is
@@ -1526,14 +1583,51 @@ class _LatchSim:
         sg = 1.0 if ct["inB"] else -1.0     # inB: A's vertex inside B, normal is B's outward normal (B -> A)
         return (ct["x"], ct["y"]), (sg * ct["nx"], sg * ct["ny"])
 
-    def _finger_torque(self, deg: float, f_string: float, mu: float, lt: LatchSpec) -> tuple[float | None, dict]:
+    def _string_torque(self, f_string: float, mode: str | None = None) -> tuple[float, dict]:
+        """Torque of the string on the nut (TRIG-12), N.mm, positive in the sense the old formula used.
+
+        mode "contact" (default): the string (circle r) is pulled forward (-x in N) with f_string and bears on the
+          nut along the solved contact normal n; when n points down the string floor carries the vertical part.
+          Frictionless at the string. Torque = cross(r_cp, -(f/n_x) n): the same number as f_string times the
+          string travel per radian of nut rotation that the pose solve produces (virtual work).
+        mode "flat": f_string x (string height - nut pivot height), the old evaluator's formula; right only where
+          the nut face under the string is vertical (horizontal normal).
+        mode "cad_seat": f_string x CAD_STRING_SEAT_ARM_MM, the arm of the CAD NutV2 string groove (TRIG-12)."""
+        mode = mode or self.string_torque_mode
+        nut = self.nut
+        flat = max(0.0, (self.sy - nut.py) * f_string)
+        rs = float(self.cfg["string"]["r"])
+        c = self.nut_contact(self.sx, self.sy, rs)
+        nx, ny = float(c["nx"]), float(c["ny"])
+        info = {"tau_flat": flat, "n_str": (nx, ny), "floor_on": abs(self.sy - float(self.cfg["string"]["floor"])) < 1e-9}
+        if nx > 1e-6:
+            cpx, cpy = self.sx - rs * nx, self.sy - rs * ny
+            rx, ry = cpx - nut.px, cpy - nut.py
+            n_s = f_string / nx
+            tau_c = -n_s * (rx * ny - ry * nx)
+            info.update(tau_contact=tau_c, N_string_nut=n_s, R_floor=-n_s * ny, arm_contact=tau_c / max(f_string, 1e-12))
+        else:
+            tau_c = flat
+            info.update(tau_contact=None)
+        info["tau_cad_seat"] = f_string * CAD_STRING_SEAT_ARM_MM
+        tau = {"contact": tau_c, "flat": flat, "cad_seat": info["tau_cad_seat"]}[mode]
+        info["string_mode"] = mode
+        return max(0.0, tau), info
+
+    def _finger_torque(self, deg: float, f_string: float, mu: float, lt: LatchSpec,
+                       string_mode: str | None = None, fric: tuple[float, float] | None = None,
+                       spring_scale: tuple[float, float] = (1.0, 1.0)) -> tuple[float | None, dict]:
         """Can the trigger run away ahead of the finger at this pose?  The bodies are at _pull_pose(deg).
         Release is a 1-DOF motion: trigger forward (pull direction), with the sear and the nut following the
         contact-constrained path (the same path the pull follows), so n' = dnut/dtrig and s' = dsear/dtrig come from
         the pose at deg + PULL_DIFF_DEG. With Coulomb friction (mu) at both contacts acting against the sliding of
         that motion, the moment balances give N_ns (nut), N_st (sear) and the finger torque (trigger). The finger
         can only push in the pull direction: a negative finger torque means the trigger is driven forward by the
-        sear against its return spring and friction, i.e. the sear has broken."""
+        sear against its return spring and friction, i.e. the sear has broken.
+
+        TRIG-12 comparison handles (defaults = the settled model): string_mode (see _string_torque); fric = signs
+        imposed on the friction at (nut-sear, sear-trigger) instead of the slip signs; spring_scale = factors on the
+        (sear, trigger) spring torques."""
         nut, sear, trig = self.nut, self.searB, self.trigB
         sg_open = self._sear_open_sign()
         tg = 1.0 if float(self.cfg["parts"]["trigger"]["spring"]) <= 0.0 else -1.0   # pull direction of trigger.deg
@@ -1574,33 +1668,169 @@ class _LatchSim:
         slip_ns = (vn[0] - vs1[0]) * t[0] + (vn[1] - vs1[1]) * t[1]       # nut relative to sear, along t
         slip_st = (vs2[0] - vt[0]) * t2[0] + (vs2[1] - vt[1]) * t2[1]     # sear relative to trigger, along t2
         sgn = lambda x: (x > 0.0) - (x < 0.0)
-        Fn = (u[0] - mu * sgn(slip_ns) * t[0], u[1] - mu * sgn(slip_ns) * t[1])    # per unit N_ns, on the nut
-        Fs = (u2[0] - mu * sgn(slip_st) * t2[0], u2[1] - mu * sgn(slip_st) * t2[1])  # per unit N_st, on the sear
-        tau_str = max(0.0, (self.sy - nut.py) * f_string)
+        g_ns, g_st = (sgn(slip_ns), sgn(slip_st)) if fric is None else fric
+        Fn = (u[0] - mu * g_ns * t[0], u[1] - mu * g_ns * t[1])    # per unit N_ns, on the nut
+        Fs = (u2[0] - mu * g_st * t2[0], u2[1] - mu * g_st * t2[1])  # per unit N_st, on the sear
+        tau_str, sinfo = self._string_torque(f_string, string_mode)
         ln = cross(rn, Fn)
         info = {"dn": dn, "ds": ds, "dt": dt, "tau_str": tau_str, "tg": tg, "slip_ns": slip_ns, "slip_st": slip_st,
+                "string": sinfo, "c_ns": c_ns, "c_st": c_st,
                 # normal approach rates per unit trigger rotation: ~0 when the pose derivatives respect both contacts
                 "appr_ns": (vn[0] - vs1[0]) * u[0] + (vn[1] - vs1[1]) * u[1],
                 "appr_st": (vs2[0] - vt[0]) * u2[0] + (vs2[1] - vt[1]) * u2[1]}
         if ln >= 0.0:
             return None, info                              # the sear cannot hold the nut against the string
         n_ns = -tau_str / ln
-        tau_spr = lt.sear_spring_torque_Nmm * (-sg_open)
+        tau_spr = spring_scale[0] * lt.sear_spring_torque_Nmm * (-sg_open)
         info["tau_spr"] = tau_spr
         ls = cross(rss, Fs)
         rest = n_ns * cross(rs, (-Fn[0], -Fn[1])) + tau_spr
         if abs(ls) < 1e-9:
             return None, info
         n_st = -rest / ls
-        tau_ret = -tg * lt.trigger_spring_torque_Nmm
-        info.update(N_ns=n_ns, N_st=n_st, tau_ret=tau_ret)
+        tau_ret = -tg * spring_scale[1] * lt.trigger_spring_torque_Nmm
+        # the balance is affine in the string torque at a fixed pose: kept so that other string torques can be
+        # evaluated on the same solve (_finger_for_tau_str)
+        info.update(N_ns=n_ns, N_st=n_st, tau_ret=tau_ret,
+                    lin={"ln": ln, "a": cross(rs, (-Fn[0], -Fn[1])), "ls": ls, "b": cross(rt, (-Fs[0], -Fs[1])),
+                         "tau_spr": tau_spr, "tau_ret": tau_ret, "tg": tg})
+        # the same balance for each of the four friction senses (TRIG-12 rework, audit TRIG-12.1 F3): in a held state
+        # the friction at both contacts is static and its sense depends on the history (settling onto the sear,
+        # pulling, easing off), so the contact forces of a held pose lie between these four (force_envelope)
+        senses = {}
+        for gn, gs in ((1.0, 1.0), (-1.0, 1.0), (1.0, -1.0), (-1.0, -1.0)):
+            fn_ = (u[0] - mu * gn * t[0], u[1] - mu * gn * t[1])
+            fs_ = (u2[0] - mu * gs * t2[0], u2[1] - mu * gs * t2[1])
+            senses[(gn, gs)] = {"ln": cross(rn, fn_), "a": cross(rs, (-fn_[0], -fn_[1])), "ls": cross(rss, fs_),
+                                "tau_spr": tau_spr}
+        info["lin_senses"] = senses
         if n_st < 0.0:
             return math.inf * tg, info                     # sear held by nut friction and its spring alone
         tau_finger = -(tau_ret + n_st * cross(rt, (-Fs[0], -Fs[1])))
         return tau_finger, info
 
+    @staticmethod
+    def _finger_for_tau_str(info: dict, tau_str: float) -> tuple[float, float, float] | None:
+        """(finger torque in the pull sense, N_ns, N_st) of the same solve with another string torque."""
+        L = info.get("lin")
+        if L is None:
+            return None
+        n_ns = -tau_str / L["ln"]
+        n_st = -(n_ns * L["a"] + L["tau_spr"]) / L["ls"]
+        if n_st < 0.0:
+            return math.inf, n_ns, n_st
+        return -(L["tau_ret"] + n_st * L["b"]) * L["tg"], n_ns, n_st
+
+    def pull_models(self, info: dict, f_string: float, lt: LatchSpec, legacy: dict | None = None) -> dict[str, dict]:
+        """TRIG-12: finger force at r_finger, N_ns, N_st of each pull model at the current pose, from one solve.
+        statics (settled, string torque from the solved string contact), statics_cad_seat (string torque from the
+        CAD NutV2 groove arm), statics_flat (TRIG-01 as merged: F x string height above the pivot) and legacy."""
+        r = max(1.0, lt.trigger_finger_radius_mm)
+        si = info["string"]
+        taus = {"statics": si["tau_contact"] if si.get("tau_contact") is not None else si["tau_flat"],
+                "statics_cad_seat": si["tau_cad_seat"], "statics_flat": si["tau_flat"]}
+        out = {}
+        for k, t in taus.items():
+            v = self._finger_for_tau_str(info, max(0.0, t))
+            if v is not None:
+                out[k] = {"F": v[0] / r, "N_ns": v[1], "N_st": v[2], "tau_str": t}
+        if legacy is not None:
+            out["legacy"] = {"F": float(legacy["F_trig"]), "N_ns": float(legacy["N_ns"]), "N_st": float(legacy["N_st"])}
+        return out
+
+    @staticmethod
+    def seat_is_cad(sinfo: dict | None) -> bool:
+        """True when the simulated string seat is the CAD's (TRIG-12 rework, audit TRIG-12.1 F2): the string torque
+        arm from the solved string contact equals CAD_STRING_SEAT_ARM_MM within SEAT_MATCH_TOL_MM and the string is
+        off the (assumed, hard-coded) string floor. Today false on every preset (v3: 6.329 on the floor; as-built:
+        8.475); TRIG-14 (CAD NutV2 outline about the CAD bore) is what can make it true."""
+        if not sinfo or sinfo.get("arm_contact") is None or sinfo.get("floor_on", True):
+            return False
+        return abs(float(sinfo["arm_contact"]) - CAD_STRING_SEAT_ARM_MM) <= SEAT_MATCH_TOL_MM
+
+    @classmethod
+    def governing_keys(cls, models: dict[str, dict], sinfo: dict | None = None) -> list[str]:
+        """The pull models R8 and the reported forces are taken from. While the simulated string seat is not the
+        CAD's: every model (the larger pull; a lower string torque is accepted only when the CAD geometry shows it,
+        SUP 2026-12-01 05:50). When it is: the retained statics and the CAD-arm statics (legacy and the flat 8.5 arm
+        are shown wrong by the work balance, docs/trigger_v3/pull_model.md). The rule is on the geometry, not on an
+        audit verdict."""
+        if cls.seat_is_cad(sinfo):
+            return [k for k in ("statics", "statics_cad_seat") if k in models]
+        return list(models)
+
+    @classmethod
+    def governing(cls, models: dict[str, dict], sinfo: dict | None = None) -> tuple[str, dict]:
+        """(name, model) of the largest pull among governing_keys. sinfo None = seat unknown = every model."""
+        keys = cls.governing_keys(models, sinfo)
+        k = max((k for k in keys if math.isfinite(models[k]["F"])), key=lambda k: models[k]["F"], default=None)
+        return (k, models[k]) if k is not None else ("statics", {"F": 0.0, "N_ns": 0.0, "N_st": 0.0})
+
+    @classmethod
+    def force_envelope(cls, info: dict, models: dict[str, dict], sinfo: dict | None = None) -> dict:
+        """Largest N_ns and N_st a held pose can carry (TRIG-12 rework): over the four friction senses at both
+        contacts (static friction in a held state: its sense depends on how the pose was reached) and over the string
+        torques of governing_keys, plus legacy while it is one of them. This is what the stress checks (Hertz, R9)
+        must read; the pull (R8) is the advancing sense only (governing)."""
+        keys = cls.governing_keys(models, sinfo)
+        best = {"N_ns": (-math.inf, ""), "N_st": (-math.inf, "")}
+
+        def take(q: str, v: float, src: str) -> None:
+            if math.isfinite(v) and v > best[q][0]:
+                best[q] = (v, src)
+
+        for k in keys:
+            m = models[k]
+            take("N_ns", float(m["N_ns"]), k)
+            take("N_st", float(m["N_st"]), k)
+            tau = m.get("tau_str")
+            if tau is None:
+                continue
+            for (gn, gs), L in (info.get("lin_senses") or {}).items():
+                if L["ln"] >= 0.0 or abs(L["ls"]) < 1e-9:
+                    continue                               # no hold with that friction state
+                n_ns = -max(0.0, tau) / L["ln"]
+                n_st = -(n_ns * L["a"] + L["tau_spr"]) / L["ls"]
+                src = f"{k} senses ({gn:+.0f},{gs:+.0f})"
+                take("N_ns", n_ns, src)
+                if n_st > 0.0:
+                    take("N_st", n_st, src)
+        return {"N_ns": max(0.0, best["N_ns"][0]), "N_st": max(0.0, best["N_st"][0]),
+                "N_ns_from": best["N_ns"][1], "N_st_from": best["N_st"][1], "seat_is_cad": cls.seat_is_cad(sinfo)}
+
+    def _settling_forces(self, f_string: float, mu: float, lt: LatchSpec) -> dict[str, Any]:
+        """Forces of a held frame that the pull statics do not solve: the latch taking the load and settling while the
+        carriage moves away (TRIG-12 rework, audit TRIG-12.2). The legacy evaluator, whose nut-sear friction is in the
+        settling sense (the nut driven open onto the sear), with the string torque of governing_keys: the largest of
+        the flat formula, the solved string contact and the CAD groove arm while the simulated seat is not the CAD's;
+        the contact and CAD arms once it is. With the flat formula alone these frames read up to 949.2 N at 600 N,
+        mu 0.30 on v3 (its arm is 8.807 mm when the latch first takes the load, 8.500 once settled), where the CAD arm
+        gives 979.0 N."""
+        tau_c, s = self._string_torque(f_string, "contact")
+        taus = {"flat": s["tau_flat"], "contact": tau_c if s.get("tau_contact") is not None else None,
+                "cad_seat": s["tau_cad_seat"]}
+        keys = ("contact", "cad_seat") if self.seat_is_cad(s) else ("flat", "contact", "cad_seat")
+        k = max((k for k in keys if taus[k] is not None), key=lambda k: taus[k])
+        fi = _eval_trigger_forces(self, f_string, mu, lt, tau_str=taus[k])
+        return {**fi, "model": f"legacy_settling, string arm {k}"}
+
+    def _hold_string_mode(self, f_string: float) -> str:
+        """String torque of the hold test, i.e. of the break (TRIG-12 rework 2). The solved string contact once the
+        simulated seat is the CAD's (seat_is_cad, TRIG-14); until then the flat formula, as on main (TRIG-01 / TRIG-11
+        as audited). The contact arm of today's simulated seat depends on the facet resolution of the exported nut
+        outline (v3: 6.329 mm at k 1, 6.073 converged, so the break moves by up to 0.0076 deg against TRIG-11's
+        0.001 deg), and the CAD arm on the simulated kinematics would move the break 0.01 deg earlier than main,
+        shrinking the R4 / R6 windows: neither is decided here (docs/trigger_v3/pull_model.md section 0b). Only the
+        break uses this; R8 and the reported forces read every model (governing, force_envelope). hold_string_mode
+        set on an instance forces a mode (comparison studies)."""
+        if self.hold_string_mode is not None:
+            return self.hold_string_mode
+        _, s = self._string_torque(f_string, "contact")
+        return "contact" if self.seat_is_cad(s) else "flat"
+
     def _static_hold(self, deg: float, f_string: float, mu: float, lt: LatchSpec) -> bool:
-        tau, info = self._finger_torque(deg, f_string, mu, lt)
+        tau, info = self._finger_torque(deg, f_string, mu, lt, string_mode=self._hold_string_mode(f_string))
+        self._last_hold = (tau, info)
         return tau is not None and info["tg"] * tau >= 0.0
 
     def _held_at(self, deg: float, ref: dict[str, float], f_string: float, mu: float, lt: LatchSpec) -> bool:
@@ -1617,16 +1847,36 @@ class _LatchSim:
         brk: float | None = None
         fail_deg = None
 
+        def models_here() -> tuple[dict, dict, dict]:
+            # pull models at the current (held) pose, from the hold test's own solve (TRIG-12)
+            fi = _eval_trigger_forces(self, f_string, mu, lt)
+            tau, info = getattr(self, "_last_hold", (None, {}))
+            m = self.pull_models(info, f_string, lt, fi) if "lin" in info else {
+                "legacy": {"F": float(fi["F_trig"]), "N_ns": float(fi["N_ns"]), "N_st": float(fi["N_st"])}}
+            for k, v in m.items():
+                if math.isfinite(v["F"]):
+                    self.peak_models[k] = max(self.peak_models.get(k, 0.0), v["F"])
+            return fi, m, info
+
+        def held_forces() -> tuple[dict, str, dict, dict]:
+            # pull: the governing model; forces: the envelope over friction senses and models (never below any)
+            fi, m, info = models_here()
+            gk, g = self.governing(m, info.get("string"))
+            env = self.force_envelope(info, m, info.get("string"))
+            fi = {**fi, "F_trig_legacy": fi["F_trig"], "F_trig": g["F"], "N_ns": env["N_ns"], "N_st": env["N_st"]}
+            return fi, gk, g, m
+
         def record(deg: float) -> None:
             nonlocal peak
             self.holder, self.held, self.latched = "nut", True, True
-            fi = _eval_trigger_forces(self, f_string, mu, lt)
-            peak = max(peak, float(fi["F_trig"]))
+            fi, gk, g, m = held_forces()
+            peak = max(peak, float(g["F"]))
             curve.append(TriggerPullSample(
                 trigger_deg=round(float(self.trigB.deg), 4), sear_deg=round(float(self.searB.deg), 4),
                 nut_deg=round(float(self.nut.deg), 4), N_ns_N=round(float(fi["N_ns"]), 1),
                 N_st_N=round(float(fi["N_st"]), 1), F_trigger_N=round(float(fi["F_trig"]), 2), sear_held=True,
-                neutral_deg=round(float(fi["neutral_deg"]), 3) if fi["N_st"] > 0 else None))
+                neutral_deg=round(float(fi["neutral_deg"]), 3) if fi["N_st"] > 0 else None,
+                pull_model=gk, F_models_N={k: round(float(v["F"]), 3) for k, v in m.items() if math.isfinite(v["F"])}))
             frames.append(self._snapshot_frame("trigger_pull", fi))
 
         # hold is tested on a fixed scan lattice nested in the output grid (<= HOLD_SCAN_DEG), so that a short
@@ -1645,7 +1895,8 @@ class _LatchSim:
                     # peak pull on the scan lattice too, not only on the output grid: the peak can sit between
                     # two output steps (mc777_102: +2.0 to +3.6 N at quarter step with output-grid sampling)
                     self.holder, self.held, self.latched = "nut", True, True
-                    peak = max(peak, float(_eval_trigger_forces(self, f_string, mu, lt)["F_trig"]))
+                    _fi, _m, _info = models_here()
+                    peak = max(peak, float(self.governing(_m, _info.get("string"))[1]["F"]))
                 continue
             fail_deg = deg
             break
@@ -1684,7 +1935,16 @@ class _LatchSim:
             # it. Frame only: the pull curve stays on the output grid (plus the window-edge sample).
             if self._pull_pose(last_ok, last_ref) and abs(curve[-1].trigger_deg - round(float(self.trigB.deg), 4)) > 1e-9:
                 self.holder, self.held, self.latched = "nut", True, True
-                frames.append(self._snapshot_frame("trigger_pull", _eval_trigger_forces(self, f_string, mu, lt)))
+                # TRIG-12 rework (audit TRIG-12.2): the same pull and forces as every other held pull frame, not the
+                # legacy evaluator. The pose was tested on the scan lattice already: re-solving its statics must not
+                # count it again in the contact-model diagnostics, and its models are already in peak_models.
+                cnt = (self.ns_exact_poses, self.ns_fallback_poses, self.st_exact_poses, self.st_fallback_poses)
+                pm = dict(self.peak_models)
+                fi = (held_forces()[0] if self._static_hold(last_ok, f_string, mu, lt) or "lin" in self._last_hold[1]
+                      else _eval_trigger_forces(self, f_string, mu, lt))
+                self.ns_exact_poses, self.ns_fallback_poses, self.st_exact_poses, self.st_fallback_poses = cnt
+                self.peak_models = pm
+                frames.append(self._snapshot_frame("trigger_pull", fi))
         curve.append(TriggerPullSample(
             trigger_deg=round(float(fail_deg), 4), sear_deg=round(float(self.searB.deg), 4),
             nut_deg=round(float(self.nut.deg), 4), N_ns_N=0.0, N_st_N=0.0, F_trigger_N=0.0, sear_held=False,
@@ -1728,6 +1988,21 @@ class _LatchSim:
         cap_x = self.sx
         th_latched = self.th
         latched_fi = _eval_trigger_forces(self, f_string, mu, lt_spec) if cap else _eval_trigger_forces(self, 0.0, mu, lt_spec)
+        self.peak_models = {}
+        latched_models: dict[str, dict] = {}
+        if cap and self.searB is not None and self.trigB is not None:
+            # TRIG-12: latched forces from the pull statics (same pose, trigger at 0), every model kept
+            tau0, info0 = self._finger_torque(0.0, f_string, mu, lt_spec)
+            if "lin" in info0:
+                latched_models = self.pull_models(info0, f_string, lt_spec, latched_fi)
+                gk, g = self.governing(latched_models, info0["string"])
+                env = self.force_envelope(info0, latched_models, info0["string"])
+                latched_fi = {**latched_fi, "F_trig_legacy": latched_fi["F_trig"], "F_trig": g["F"],
+                              "N_ns": env["N_ns"], "N_st": env["N_st"], "model": gk, "string": info0["string"],
+                              "envelope": env, "governing_keys": self.governing_keys(latched_models, info0["string"])}
+                for k, v in latched_models.items():
+                    if math.isfinite(v["F"]):
+                        self.peak_models[k] = v["F"]
         frames.append(self._snapshot_frame("pull_away", latched_fi))
 
         trigger_curve: list[TriggerPullSample] = []
@@ -1829,6 +2104,8 @@ class _LatchSim:
             "overtravel": (overtravel - cap_x) if cap else None,
             "latchT": m["latchT"],
             "latched_fi": latched_fi,
+            "latched_models": latched_models,
+            "peak_models": dict(self.peak_models),
             "peak_trigger_pull": peak_trigger_pull,
             "sear_break_deg": sear_break_deg,
             "st_exact_poses": self.st_exact_poses,
@@ -1848,8 +2125,10 @@ def _eval_trigger_forces(
     f_string: float,
     mu: float,
     lt: LatchSpec,
+    tau_str: float | None = None,
 ) -> dict[str, Any]:
-    """Quasi-static nut -> sear -> trigger equilibrium with Coulomb friction in N frame."""
+    """Quasi-static nut -> sear -> trigger equilibrium with Coulomb friction in N frame. tau_str: string torque on the
+    nut (N.mm); None = the old formula f_string x (string height - nut pivot height) (TRIG-12: the legacy model)."""
     zero = {
         "N_ns": 0.0,
         "N_st": 0.0,
@@ -1892,8 +2171,8 @@ def _eval_trigger_forces(
     if (rs[1] * t_ns[0] - rs[0] * t_ns[1]) < 0.0:
         t_ns = (-t_ns[0], -t_ns[1])
 
-    tau_str = max(0.0, (sim.sy - sim.nut.py) * f_string)
-    f_sn = (-n_ns[0] + mu * t_ns[0], -n_ns[1] + mu * t_ns[1])
+    tau_str = max(0.0, (sim.sy - sim.nut.py) * f_string if tau_str is None else float(tau_str))
+    f_sn =(-n_ns[0] + mu * t_ns[0], -n_ns[1] + mu * t_ns[1])
     lever_n = -(rn[0] * f_sn[1] - rn[1] * f_sn[0])
     if lever_n <= 0.1:
         return zero
@@ -2452,6 +2731,87 @@ def _worst_corner_contact(frames: list[LatchFrame], geom: dict[str, Any], break_
     return worst
 
 
+# TRIG-20, Gabriel 2026-12-01 10:29 (request SUP-1796117341, decision A on ops/parked/TRIG-11-corner-measure.md):
+# wherever the spec carries the generator's true contact features, R1 / R3 / R4 are measured as the distance along
+# the flat from the exact contact point to the tangent point where the edge break starts (_ExactST.flat_distance).
+# The nearest-convex-corner-vertex measure (contact_corner_distances, on the CORNER_EXPORT_K export) is used only for
+# specs without features (cad_baseline, the frozen presets, any spec whose features are not on its outlines), and
+# is still reported beside it (corner_vertex_* outputs). The limits (CORNER_CONTACT_MIN_MM), the D10 window and the
+# window-edge interpolation are unchanged: only how the distance is measured.
+CORNER_TRUE_BODY = {"ns": "nut", "st": "trigger"}
+
+
+def _worst_true_corner(frames: list[LatchFrame], break_deg: float | None = None,
+                       held_fraction: float | None = None) -> dict[str, Any]:
+    """_worst_corner_contact on the true-feature distance: held trigger-pull frames whose contact is exact (they
+    carry corner_true_*), the latched pose being the trigger-pull frame at 0 deg (the statics pose; the pull_away
+    frame is posed on the faceted outlines). Same window and same window-edge interpolation as the vertex measure;
+    a frame at the window edge itself (the sim samples it exactly; frame angles are rounded to 0.001 deg) counts as
+    inside. A key whose frames carry no true distance is None (the caller falls back to the vertex measure)."""
+    held = [f for f in frames if f.phase == "trigger_pull"]
+    worst: dict[str, Any] = {"ns": None, "st": None}
+    if not held:
+        return worst
+    edge = held_fraction * break_deg if (held_fraction is not None and break_deg) else None
+    edge_r = round(edge, 3) if edge is not None else None
+
+    def inside(f: LatchFrame) -> bool:
+        t = f.trigger_deg or 0.0
+        return edge is None or t <= edge + 1e-9 or abs(t - edge_r) < 1e-9
+
+    def entry(key: str, d: float, f: LatchFrame, trig: float | None) -> dict[str, Any]:
+        return {"dist_mm": d, "body": CORNER_TRUE_BODY[key], "phase": f.phase, "trigger_deg": trig,
+                "contact_B": f.contact_ns_B if key == "ns" else f.contact_st_B,
+                "at": getattr(f, f"corner_true_{key}_at"), "measure": "true_feature"}
+
+    for key in ("ns", "st"):
+        fld = f"corner_true_{key}_mm"
+        cand = [f for f in held if getattr(f, fld) is not None]
+        ins = [f for f in cand if inside(f)]
+        for f in ins:
+            d = getattr(f, fld)
+            if worst[key] is None or d < worst[key]["dist_mm"]:
+                worst[key] = entry(key, d, f, f.trigger_deg)
+        beyond = sorted((f for f in cand if not inside(f)), key=lambda f: f.trigger_deg or 0.0)
+        if edge is not None and ins and beyond:
+            f0, f1 = max(ins, key=lambda f: f.trigger_deg or 0.0), beyond[0]
+            t0, t1 = f0.trigger_deg or 0.0, f1.trigger_deg or 0.0
+            if t0 < edge - 1e-9 and t1 > t0:
+                w = (edge - t0) / (t1 - t0)
+                v = getattr(f0, fld) + w * (getattr(f1, fld) - getattr(f0, fld))
+                if v < worst[key]["dist_mm"]:
+                    worst[key] = entry(key, v, f0, round(edge, 4))
+    return worst
+
+
+def _true_corner_latch(frames: list[LatchFrame]) -> dict[str, float]:
+    """R1 / R3 at the latched pose on the true features: the trigger-pull frame at 0 deg."""
+    f0 = next((f for f in frames if f.phase == "trigger_pull" and abs(f.trigger_deg or 0.0) < 1e-9), None)
+    if f0 is None:
+        return {}
+    return {k: getattr(f0, f"corner_true_{k}_mm") for k in ("ns", "st") if getattr(f0, f"corner_true_{k}_mm") is not None}
+
+
+def _corner_measure(frames: list[LatchFrame], geom: dict[str, Any], break_deg: float | None,
+                    held_fraction: float | None, vert: dict[str, Any] | None = None) -> dict[str, Any]:
+    """The corner measure latch_corner_contact reads: per contact, the true-feature distance where the frames carry
+    it, else the vertex measure (each entry says which, 'measure'). The vertex measure (the expensive part: corner
+    search on the CORNER_EXPORT_K outlines at every frame) is computed only if a contact lacks the true distance,
+    or taken from `vert` when the caller has it for the same frames, break and window."""
+    true = _worst_true_corner(frames, break_deg, held_fraction)
+    if vert is None and any(true[k] is None for k in ("ns", "st")):
+        vert = _worst_corner_contact(frames, geom, break_deg, held_fraction)
+    out: dict[str, Any] = {}
+    for key in ("ns", "st"):
+        if true[key] is not None:
+            out[key] = true[key]
+        elif vert is not None and vert[key] is not None:
+            out[key] = {**vert[key], "measure": "vertex"}
+        else:
+            out[key] = None
+    return out
+
+
 # R6 (rule decision D11, delegated by Gabriel 2026-11-30): hold angle in this band at latch, and never
 # self-opening (> 0) at any held trigger position.
 R6_BAND_DEG = (-5.0, -2.0)
@@ -2498,10 +2858,12 @@ def _corner_check(sim_name: str, corner: dict[str, Any], corner_all: dict[str, A
     parts = []
     for k, v in items:
         lbl = "nut-sear" if k == "ns" else "sear-trigger"
+        how = (f"along the {v['body']} flat to the edge-break tangent point (true features, {v.get('at')})"
+               if v.get("measure") == "true_feature" else f"to {v['body']} corner vertex")
         parts.append(
-            f"{lbl}: {v['dist_mm']:.3f} mm (min {CORNER_CONTACT_MIN_MM[k]}) to {v['body']} corner at {v['phase']}"
+            f"{lbl}: {v['dist_mm']:.3f} mm (min {CORNER_CONTACT_MIN_MM[k]}) {how} at {v['phase']}"
             + (f" trig {v['trigger_deg']:.2f} deg" if v["trigger_deg"] is not None else "")
-            + f", contact B {tuple(v['contact_B'])}"
+            + (f", contact B {tuple(v['contact_B'])}" if v.get("contact_B") is not None else "")
         )
     missing = [("nut-sear" if k == "ns" else "sear-trigger") for k, v in corner.items() if v is None]
     if missing:
@@ -2520,7 +2882,9 @@ def _corner_check(sim_name: str, corner: dict[str, Any], corner_all: dict[str, A
         fix_id="#31",
         note=(
             "; ".join(parts)
-            + f". Corner = convex turn >= {CORNER_TURN_DEG:.0f} deg within {CORNER_WINDOW_MM} mm of boundary."
+            + ". Measure (TRIG-20, Gabriel's decision A): distance along the true flat to the tangent point where the"
+            " edge break starts, where the spec carries the generator's features; else the nearest corner vertex,"
+            f" corner = convex turn >= {CORNER_TURN_DEG:.0f} deg within {CORNER_WINDOW_MM} mm of boundary."
             f" Checked at latch and held trigger positions <= {R4_HELD_FRACTION:.0%} of the break"
             + (f" ({break_deg:.2f} deg)" if break_deg else "")
             + (f"; over the whole creep the minimum is ns {corner_all['ns']['dist_mm']:.3f} / st {corner_all['st']['dist_mm']:.3f} mm"
@@ -2681,10 +3045,19 @@ class LatchContactSim(SimModule):
         }
         # TRIG-11: the corner measure reads vertices, so it is read on the converged export (CORNER_EXPORT_K).
         geom, corner_export = _corner_geometry(design, geom)
-        corner_all = _worst_corner_contact(frames, geom)
-        corner = _worst_corner_contact(frames, geom, res["sear_break_deg"], R4_HELD_FRACTION)
+        # TRIG-20: the check reads _corner_measure (true features where the spec has them, else vertices); the
+        # vertex measure is still computed and reported (corner_vertex_*).
+        corner_v = _worst_corner_contact(frames, geom, res["sear_break_deg"], R4_HELD_FRACTION)
+        corner = _corner_measure(frames, geom, res["sear_break_deg"], R4_HELD_FRACTION, vert=corner_v)
+        corner_all = _corner_measure(frames, geom, None, None)
         latched_fr = [f for f in frames if f.phase == "pull_away" and f.contact_ns_B is not None]
-        corner_latch = contact_corner_distances(latched_fr[-1], geom) if latched_fr else {}
+        corner_latch_v = contact_corner_distances(latched_fr[-1], geom) if latched_fr else {}
+        corner_latch_t = _true_corner_latch(frames)
+        v_r1 = min(corner_latch_v["ns"].values()) if corner_latch_v.get("ns") else None
+        v_r3 = (corner_latch_v.get("st") or {}).get("trigger")
+        is_true = lambda key: (corner.get(key) or {}).get("measure") == "true_feature"
+        corner_latch = {"R1": corner_latch_t.get("ns") if is_true("ns") else v_r1,
+                        "R3": corner_latch_t.get("st") if is_true("st") else v_r3}
 
         conv = None
         if design.solver.latch_convergence_check:
@@ -2696,7 +3069,7 @@ class LatchContactSim(SimModule):
                 trigger_step_deg=trig_step / 2.0,
             )
             conv = _convergence_report(res, res_h, corner,
-                                       _worst_corner_contact(frames_h, geom, res_h["sear_break_deg"], R4_HELD_FRACTION),
+                                       _corner_measure(frames_h, geom, res_h["sear_break_deg"], R4_HELD_FRACTION),
                                        travel_step, trig_step)
 
         out = LatchContactOutput(
@@ -2725,6 +3098,16 @@ class LatchContactSim(SimModule):
             trigger_neutral_angle_deg=round(float(lfi["neutral_deg"]), 2),
             mu_min_self_hold=round(float(lfi["mu_min"]), 4),
             peak_trigger_pull_N=round(float(res["peak_trigger_pull"]), 2),
+            peak_pull_models_N={k: round(float(v), 3) for k, v in res["peak_models"].items()},
+            latched_pull_models={k: {q: round(float(w), 3) for q, w in v.items()} for k, v in res["latched_models"].items()},
+            pull_model_governing=(max((k for k in lfi.get("governing_keys", res["peak_models"]) if k in res["peak_models"]),
+                                      key=res["peak_models"].get, default=None) if res["peak_models"] else "legacy"),
+            string_seat_is_cad=(bool(lfi["envelope"]["seat_is_cad"]) if "envelope" in lfi else None),
+            latched_force_envelope=({k: (round(float(v), 1) if isinstance(v, float) else v)
+                                     for k, v in lfi["envelope"].items()} if "envelope" in lfi else {}),
+            string_arm_mm=({"flat": round(lfi["string"]["tau_flat"] / max(f_string, 1e-9), 4),
+                            "contact": (round(lfi["string"]["arm_contact"], 4) if lfi["string"].get("arm_contact") is not None else None),
+                            "cad_seat": CAD_STRING_SEAT_ARM_MM} if "string" in lfi else {}),
             sear_break_deg=res["sear_break_deg"],
             st_contact_model=("polygon" if not res["st_exact_poses"] else ("exact" if not res["st_fallback_poses"] else "mixed")),
             st_exact_poses=int(res["st_exact_poses"]),
@@ -2735,10 +3118,18 @@ class LatchContactSim(SimModule):
             **_export_info(design),
             corner_export_facet_k=float(corner_export["facet_k"]),
             corner_export_source=str(corner_export["source"]),
-            corner_R1_latch_mm=(min(corner_latch["ns"].values()) if corner_latch.get("ns") else None),
-            corner_R3_latch_mm=((corner_latch.get("st") or {}).get("trigger")),
+            corner_R1_latch_mm=corner_latch["R1"],
+            corner_R3_latch_mm=corner_latch["R3"],
             corner_R4_mm=(corner["st"]["dist_mm"] if corner.get("st") else None),
             corner_R1_window_mm=(corner["ns"]["dist_mm"] if corner.get("ns") else None),
+            corner_measure_R1=((corner.get("ns") or {}).get("measure")),
+            corner_measure_R3_R4=((corner.get("st") or {}).get("measure")),
+            corner_vertex_R1_latch_mm=v_r1,
+            corner_vertex_R3_latch_mm=v_r3,
+            corner_vertex_R4_mm=(corner_v["st"]["dist_mm"] if corner_v.get("st") else None),
+            corner_vertex_R1_window_mm=(corner_v["ns"]["dist_mm"] if corner_v.get("ns") else None),
+            corner_vertex_R1_body=(corner_v["ns"]["body"] if corner_v.get("ns") else None),
+            corner_vertex_R4_body=(corner_v["st"]["body"] if corner_v.get("st") else None),
             nut_pivot_B=design.latch.nut_pivot_B,
             sear_pivot_B=sear_pivot_b,
             trigger_pivot_B=trig_pivot_b,
@@ -2838,7 +3229,12 @@ class LatchContactSim(SimModule):
                 status=trig_status,
                 validation_level="simulated",
                 fix_id="#31",
-                note=f"N_st={n_st:.0f} N, mu={design.latch.mu}, r_finger={design.latch.trigger_finger_radius_mm} mm.",
+                note=(f"N_st={n_st:.0f} N (envelope), mu={design.latch.mu}, r_finger={design.latch.trigger_finger_radius_mm} mm. "
+                      f"Pull model {out.pull_model_governing} (TRIG-12: the largest pull of every model while the "
+                      f"simulated string seat is not the CAD's: contact arm {out.string_arm_mm.get('contact')} vs CAD "
+                      f"{CAD_STRING_SEAT_ARM_MM} +- {SEAT_MATCH_TOL_MM} mm and string off the floor, TRIG-14; seat is CAD: "
+                      f"{out.string_seat_is_cad}; peaks "
+                      + ", ".join(f"{k} {v:.1f}" for k, v in out.peak_pull_models_N.items()) + " N)."),
             ),
             CheckResult(
                 id="latch_self_hold",

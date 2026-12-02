@@ -1,0 +1,4373 @@
+{
+ "today": {
+  "name": "today",
+  "carrier": "slot",
+  "family": "today",
+  "x": -188.187,
+  "y": 27.677,
+  "Lp_half_mm": 186.49588169540291,
+  "Ls_mm": 165.01990278252504,
+  "width": 20.0,
+  "section": "25 mm strip ripped to 20.00",
+  "stored_J": 19.7624026635422,
+  "stored_J_E30": 16.93920228303617,
+  "stored_J_E40": 22.58560304404823,
+  "fill": 0.26253692435101295,
+  "stroke_mm": 145.59571488548437,
+  "peak_E35": 517.012159846864,
+  "peak_E30": 443.15327986874064,
+  "peak_E40": 590.8710398249875,
+  "strain_bend": 1.0003855702401028,
+  "strain_total": 1.009219979800062,
+  "strain_str09": 1.0095641989881161,
+  "brace_x": -38.047285114515624,
+  "catch_margin": 0.037285114515626105,
+  "min_Tp": 18.675341780667477,
+  "min_Ts": 24.985976947424945,
+  "cam_rot": 85.52283677503995,
+  "wrap_brace": 169.901734140518,
+  "wrap_full": 177.30782441687535,
+  "flat": false,
+  "hand_asbuilt": 114.0419346474592,
+  "hand_frozen": 100.93001196285464,
+  "post_axle_min": 127.96633998226118,
+  "keep_out_margin": 85.40128635044698,
+  "flange_to_cam_pitch": 86.90128635044698,
+  "region_edge_mm": 0.0,
+  "post_to_primary": 22.779681865265346,
+  "rear_stop": {
+   "string_x_B": -185.44,
+   "holder": "hook_outer",
+   "hook_N": 600.8053179008501,
+   "strain_pct": null,
+   "Tp_N": 302.86414012438695,
+   "Ts_N": 408.07192128575105
+  },
+  "cable_on_post": {
+   "peak_Ts_N": 360.1234730614694,
+   "at_draw_mm": 145.59571488548437,
+   "dir_deg": 27.81673058382353,
+   "brace": {
+    "draw_mm": 0.0,
+    "Ts_N": 24.985976947424945,
+    "Fx": 15.947540759033773,
+    "Fy": 19.23473388836475,
+    "dir_deg": 50.3378323639812
+   },
+   "full": {
+    "draw_mm": 145.59571488548437,
+    "Ts_N": 360.1234730614694,
+    "Fx": 318.50931540553904,
+    "Fy": 168.04978979382787,
+    "dir_deg": 27.81673058382353
+   }
+  },
+  "root_moment": null,
+  "parts": "strings only (Load and Preload strings re-cut; knob moved along its slot)",
+  "flags": [],
+  "work_err_mJ": -0.44802170970470456,
+  "flange_R": 7.5,
+  "tol_window": null,
+  "tol_rows": null,
+  "bound_by": "today's build"
+ },
+ "rows": [
+  {
+   "name": "slot|P1_w30",
+   "carrier": "slot",
+   "family": "P1_w30",
+   "x": -188.19,
+   "y": 27.68,
+   "Lp_half_mm": 192.90688169540292,
+   "Ls_mm": 161.02,
+   "width": 20.494,
+   "section": "25 mm strip ripped to 20.49",
+   "stored_J": 19.814355387934782,
+   "stored_J_E30": 16.983733189658384,
+   "stored_J_E40": 22.64497758621118,
+   "fill": 0.26346233686396897,
+   "stroke_mm": 145.47093925476617,
+   "peak_E35": 516.9935985101979,
+   "peak_E30": 443.1373701515982,
+   "peak_E40": 590.8498268687975,
+   "strain_bend": 0.9910516896666561,
+   "strain_total": 0.9997760919858473,
+   "strain_str09": 1.000111001474361,
+   "brace_x": -38.17206074523385,
+   "catch_margin": 0.16206074523385183,
+   "min_Tp": 17.7446030535646,
+   "min_Ts": 24.438198294913793,
+   "cam_rot": 84.94422088650933,
+   "wrap_brace": 159.87377336388064,
+   "wrap_full": 166.77096340446343,
+   "flat": false,
+   "hand_asbuilt": 115.57963040342291,
+   "hand_frozen": 102.31589793406499,
+   "post_axle_min": 128.2881767859158,
+   "keep_out_margin": 85.72312315410161,
+   "flange_to_cam_pitch": 87.22312315410161,
+   "region_edge_mm": 0.0,
+   "post_to_primary": 22.78295626146249,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 597.2149177757024,
+    "strain_pct": null,
+    "Tp_N": 301.05763734078323,
+    "Ts_N": 418.1535826779414
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 367.68252292051307,
+    "at_draw_mm": 145.47093925476617,
+    "dir_deg": 28.128218233012596,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 24.438198294913793,
+     "Fx": 15.627416241031256,
+     "Fy": 18.788544316446657,
+     "dir_deg": 50.247929071538515
+    },
+    "full": {
+     "draw_mm": 145.47093925476617,
+     "Ts_N": 367.68252292051307,
+     "Fx": 324.2572995676222,
+     "Fy": 173.34255489725223,
+     "dir_deg": 28.128218233012596
+    }
+   },
+   "root_moment": null,
+   "parts": "strings only (Load and Preload strings re-cut; knob moved along its slot)",
+   "flags": [],
+   "work_err_mJ": -0.6659602214256211,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": 0.0,
+    "hi_mm": 1.0,
+    "width_mm": 1.0,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "slot|P1_w30",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.9997760919858489,
+     "minTp_N": 17.74460305356457,
+     "E_J": 19.814355387934853,
+     "wrap_brace_deg": 159.8737733638805,
+     "brace_x": -38.17206074523386
+    },
+    {
+     "name": "slot|P1_w30",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 1.0069754041870296,
+     "minTp_N": 18.571311874013862,
+     "E_J": 20.159078073650832,
+     "wrap_brace_deg": 159.22406529237884,
+     "brace_x": -38.09576640437263
+    },
+    {
+     "name": "slot|P1_w30",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.003380153741213,
+     "minTp_N": 18.158049304197856,
+     "E_J": 19.98634184198415,
+     "wrap_brace_deg": 159.54913874724238,
+     "brace_x": -38.13338631980673
+    },
+    {
+     "name": "slot|P1_w30",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9961633593419947,
+     "minTp_N": 17.33097818967318,
+     "E_J": 19.643117504959008,
+     "wrap_brace_deg": 160.1979816867342,
+     "brace_x": -38.21182185408288
+    },
+    {
+     "name": "slot|P1_w30",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.9925421017067574,
+     "minTp_N": 16.917159343456177,
+     "E_J": 19.47262698074291,
+     "wrap_brace_deg": 160.52177628290403,
+     "brace_x": -38.25263247073135
+    },
+    {
+     "name": "slot|P1_w30",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.9852745432080251,
+     "minTp_N": 16.088946344368868,
+     "E_J": 19.13388311258439,
+     "wrap_brace_deg": 161.1681732341933,
+     "brace_x": -38.337425915967046
+    },
+    {
+     "name": "slot|P1_w30",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0023688661931336,
+     "minTp_N": 18.051450799962364,
+     "E_J": 19.937782128916016,
+     "wrap_brace_deg": 160.0661161277003,
+     "brace_x": -38.12680797410242
+    },
+    {
+     "name": "slot|P1_w30",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9971788398484155,
+     "minTp_N": 17.43778953138945,
+     "E_J": 19.69131487714181,
+     "wrap_brace_deg": 159.68133973766305,
+     "brace_x": -38.217747619798125
+    }
+   ],
+   "gain_J": 0.05195272439258147,
+   "gain_bolt_J": 0.03376927085517796,
+   "bound_by": "CAD-10 region edge, catch, strain 1.0 %"
+  },
+  {
+   "name": "slot|P1_w25",
+   "carrier": "slot",
+   "family": "P1_w25",
+   "x": -188.19,
+   "y": 27.68,
+   "Lp_half_mm": 192.90688169540292,
+   "Ls_mm": 161.02,
+   "width": 20.494,
+   "section": "25 mm strip ripped to 20.49",
+   "stored_J": 19.814355387934782,
+   "stored_J_E30": 16.983733189658384,
+   "stored_J_E40": 22.64497758621118,
+   "fill": 0.26346233686396897,
+   "stroke_mm": 145.47093925476617,
+   "peak_E35": 516.9935985101979,
+   "peak_E30": 443.1373701515982,
+   "peak_E40": 590.8498268687975,
+   "strain_bend": 0.9910516896666561,
+   "strain_total": 0.9997760919858473,
+   "strain_str09": 1.000111001474361,
+   "brace_x": -38.17206074523385,
+   "catch_margin": 0.16206074523385183,
+   "min_Tp": 17.7446030535646,
+   "min_Ts": 24.438198294913793,
+   "cam_rot": 84.94422088650933,
+   "wrap_brace": 159.87377336388064,
+   "wrap_full": 166.77096340446343,
+   "flat": false,
+   "hand_asbuilt": 115.57963040342291,
+   "hand_frozen": 102.31589793406499,
+   "post_axle_min": 128.2881767859158,
+   "keep_out_margin": 85.72312315410161,
+   "flange_to_cam_pitch": 87.22312315410161,
+   "region_edge_mm": 0.0,
+   "post_to_primary": 22.78295626146249,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 597.2149177757024,
+    "strain_pct": null,
+    "Tp_N": 301.05763734078323,
+    "Ts_N": 418.1535826779414
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 367.68252292051307,
+    "at_draw_mm": 145.47093925476617,
+    "dir_deg": 28.128218233012596,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 24.438198294913793,
+     "Fx": 15.627416241031256,
+     "Fy": 18.788544316446657,
+     "dir_deg": 50.247929071538515
+    },
+    "full": {
+     "draw_mm": 145.47093925476617,
+     "Ts_N": 367.68252292051307,
+     "Fx": 324.2572995676222,
+     "Fy": 173.34255489725223,
+     "dir_deg": 28.128218233012596
+    }
+   },
+   "root_moment": null,
+   "parts": "strings only (Load and Preload strings re-cut; knob moved along its slot)",
+   "flags": [],
+   "work_err_mJ": -0.6659602214256211,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": 0.0,
+    "hi_mm": 1.0,
+    "width_mm": 1.0,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "slot|P1_w25",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.9997760919858489,
+     "minTp_N": 17.74460305356457,
+     "E_J": 19.814355387934853,
+     "wrap_brace_deg": 159.8737733638805,
+     "brace_x": -38.17206074523386
+    },
+    {
+     "name": "slot|P1_w25",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 1.0069754041870296,
+     "minTp_N": 18.571311874013862,
+     "E_J": 20.159078073650832,
+     "wrap_brace_deg": 159.22406529237884,
+     "brace_x": -38.09576640437263
+    },
+    {
+     "name": "slot|P1_w25",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.003380153741213,
+     "minTp_N": 18.158049304197856,
+     "E_J": 19.98634184198415,
+     "wrap_brace_deg": 159.54913874724238,
+     "brace_x": -38.13338631980673
+    },
+    {
+     "name": "slot|P1_w25",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9961633593419947,
+     "minTp_N": 17.33097818967318,
+     "E_J": 19.643117504959008,
+     "wrap_brace_deg": 160.1979816867342,
+     "brace_x": -38.21182185408288
+    },
+    {
+     "name": "slot|P1_w25",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.9925421017067574,
+     "minTp_N": 16.917159343456177,
+     "E_J": 19.47262698074291,
+     "wrap_brace_deg": 160.52177628290403,
+     "brace_x": -38.25263247073135
+    },
+    {
+     "name": "slot|P1_w25",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.9852745432080251,
+     "minTp_N": 16.088946344368868,
+     "E_J": 19.13388311258439,
+     "wrap_brace_deg": 161.1681732341933,
+     "brace_x": -38.337425915967046
+    },
+    {
+     "name": "slot|P1_w25",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0023688661931336,
+     "minTp_N": 18.051450799962364,
+     "E_J": 19.937782128916016,
+     "wrap_brace_deg": 160.0661161277003,
+     "brace_x": -38.12680797410242
+    },
+    {
+     "name": "slot|P1_w25",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9971788398484155,
+     "minTp_N": 17.43778953138945,
+     "E_J": 19.69131487714181,
+     "wrap_brace_deg": 159.68133973766305,
+     "brace_x": -38.217747619798125
+    }
+   ],
+   "gain_J": 0.05195272439258147,
+   "gain_bolt_J": 0.03376927085517796,
+   "bound_by": "CAD-10 region edge, catch, strain 1.0 %"
+  },
+  {
+   "name": "ear|P1_w30",
+   "carrier": "ear",
+   "family": "P1_w30",
+   "x": -187.19,
+   "y": 27.43,
+   "Lp_half_mm": 193.3328816954029,
+   "Ls_mm": 160.02,
+   "width": 20.656,
+   "section": "25 mm strip ripped to 20.66",
+   "stored_J": 19.908541201576554,
+   "stored_J_E30": 17.064463887065617,
+   "stored_J_E40": 22.75261851608749,
+   "fill": 0.26470337294098484,
+   "stroke_mm": 145.47577171384165,
+   "peak_E35": 516.9985122008395,
+   "peak_E30": 443.14158188643387,
+   "peak_E40": 590.8554425152452,
+   "strain_bend": 0.9910750653448474,
+   "strain_total": 0.9997300542961531,
+   "strain_str09": 1.0000583897829782,
+   "brace_x": -38.167228286158334,
+   "catch_margin": 0.15722828615833606,
+   "min_Tp": 18.220476921810345,
+   "min_Ts": 25.137372223185007,
+   "cam_rot": 85.31057255362639,
+   "wrap_brace": 158.82525319801783,
+   "wrap_full": 166.1220621712185,
+   "flat": false,
+   "hand_asbuilt": 115.98677337315408,
+   "hand_frozen": 102.6531720904514,
+   "post_axle_min": 127.44340366224354,
+   "keep_out_margin": 84.87835003042935,
+   "flange_to_cam_pitch": 86.37835003042935,
+   "region_edge_mm": 0.023616921984076614,
+   "post_to_primary": 22.3218815246554,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 596.605575145766,
+    "strain_pct": null,
+    "Tp_N": 300.78173105488963,
+    "Ts_N": 418.06332628687534
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 367.8192187755358,
+    "at_draw_mm": 145.47577171384165,
+    "dir_deg": 28.47877937362998,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 25.137372223185007,
+     "Fx": 15.986285877755485,
+     "Fy": 19.39912745773966,
+     "dir_deg": 50.50900619684535
+    },
+    "full": {
+     "draw_mm": 145.47577171384165,
+     "Ts_N": 367.8192187755358,
+     "Fx": 323.31080457691183,
+     "Fy": 175.38842990481265,
+     "dir_deg": 28.47877937362998
+    }
+   },
+   "root_moment": {
+    "root": "M6 screw at the ear mid-plane z 15.45 (CAD-10 names no root for a new ear)",
+    "arm_mm": 4.550000000000001,
+    "M_bound_Nm": 1.673577445428688,
+    "M_inplane_max_Nm": null
+   },
+   "parts": "Tensioner (new part: ear redrawn, new M6 hole)",
+   "flags": [],
+   "work_err_mJ": -0.7038314769687304,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": 0.0,
+    "hi_mm": 1.0,
+    "width_mm": 1.0,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "ear|P1_w30",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.9997300542961532,
+     "minTp_N": 18.22047692181054,
+     "E_J": 19.908541201576515,
+     "wrap_brace_deg": 158.8252531980179,
+     "brace_x": -38.16722828615831
+    },
+    {
+     "name": "ear|P1_w30",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 1.006916137314727,
+     "minTp_N": 19.04759142246088,
+     "E_J": 20.25267915165294,
+     "wrap_brace_deg": 158.1762244306103,
+     "brace_x": -38.09725344014951
+    },
+    {
+     "name": "ear|P1_w30",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0033274322660122,
+     "minTp_N": 18.63412228199846,
+     "E_J": 20.080240941769766,
+     "wrap_brace_deg": 158.5009710546852,
+     "brace_x": -38.131707725663844
+    },
+    {
+     "name": "ear|P1_w30",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9961241481784281,
+     "minTp_N": 17.806651368633002,
+     "E_J": 19.73757882356109,
+     "wrap_brace_deg": 159.14908359878945,
+     "brace_x": -38.20380096521755
+    },
+    {
+     "name": "ear|P1_w30",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.9925098407213827,
+     "minTp_N": 17.392650145094482,
+     "E_J": 19.567352700783704,
+     "wrap_brace_deg": 159.47247481386313,
+     "brace_x": -38.24145484352892
+    },
+    {
+     "name": "ear|P1_w30",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.9852565596337957,
+     "minTp_N": 16.564081882078764,
+     "E_J": 19.229104508499102,
+     "wrap_brace_deg": 160.1179896201524,
+     "brace_x": -38.319904269594346
+    },
+    {
+     "name": "ear|P1_w30",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0023163775174293,
+     "minTp_N": 18.52677382140807,
+     "E_J": 20.03174518928935,
+     "wrap_brace_deg": 159.01885913813894,
+     "brace_x": -38.120534764884354
+    },
+    {
+     "name": "ear|P1_w30",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9971393190820043,
+     "minTp_N": 17.914203028263117,
+     "E_J": 19.785718522277953,
+     "wrap_brace_deg": 158.63154864063105,
+     "brace_x": -38.214341263007036
+    }
+   ],
+   "gain_J": 0.14613853803435362,
+   "gain_bolt_J": 0.09499004972232986,
+   "bound_by": "CAD-10 region edge, catch, strain 1.0 %"
+  },
+  {
+   "name": "ear|P1_w25",
+   "carrier": "ear",
+   "family": "P1_w25",
+   "x": -187.19,
+   "y": 27.43,
+   "Lp_half_mm": 193.3328816954029,
+   "Ls_mm": 160.02,
+   "width": 20.656,
+   "section": "25 mm strip ripped to 20.66",
+   "stored_J": 19.908541201576554,
+   "stored_J_E30": 17.064463887065617,
+   "stored_J_E40": 22.75261851608749,
+   "fill": 0.26470337294098484,
+   "stroke_mm": 145.47577171384165,
+   "peak_E35": 516.9985122008395,
+   "peak_E30": 443.14158188643387,
+   "peak_E40": 590.8554425152452,
+   "strain_bend": 0.9910750653448474,
+   "strain_total": 0.9997300542961531,
+   "strain_str09": 1.0000583897829782,
+   "brace_x": -38.167228286158334,
+   "catch_margin": 0.15722828615833606,
+   "min_Tp": 18.220476921810345,
+   "min_Ts": 25.137372223185007,
+   "cam_rot": 85.31057255362639,
+   "wrap_brace": 158.82525319801783,
+   "wrap_full": 166.1220621712185,
+   "flat": false,
+   "hand_asbuilt": 115.98677337315408,
+   "hand_frozen": 102.6531720904514,
+   "post_axle_min": 127.44340366224354,
+   "keep_out_margin": 84.87835003042935,
+   "flange_to_cam_pitch": 86.37835003042935,
+   "region_edge_mm": 0.023616921984076614,
+   "post_to_primary": 22.3218815246554,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 596.605575145766,
+    "strain_pct": null,
+    "Tp_N": 300.78173105488963,
+    "Ts_N": 418.06332628687534
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 367.8192187755358,
+    "at_draw_mm": 145.47577171384165,
+    "dir_deg": 28.47877937362998,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 25.137372223185007,
+     "Fx": 15.986285877755485,
+     "Fy": 19.39912745773966,
+     "dir_deg": 50.50900619684535
+    },
+    "full": {
+     "draw_mm": 145.47577171384165,
+     "Ts_N": 367.8192187755358,
+     "Fx": 323.31080457691183,
+     "Fy": 175.38842990481265,
+     "dir_deg": 28.47877937362998
+    }
+   },
+   "root_moment": {
+    "root": "M6 screw at the ear mid-plane z 15.45 (CAD-10 names no root for a new ear)",
+    "arm_mm": 4.550000000000001,
+    "M_bound_Nm": 1.673577445428688,
+    "M_inplane_max_Nm": null
+   },
+   "parts": "Tensioner (new part: ear redrawn, new M6 hole)",
+   "flags": [],
+   "work_err_mJ": -0.7038314769687304,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": 0.0,
+    "hi_mm": 1.0,
+    "width_mm": 1.0,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "ear|P1_w25",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.9997300542961532,
+     "minTp_N": 18.22047692181054,
+     "E_J": 19.908541201576515,
+     "wrap_brace_deg": 158.8252531980179,
+     "brace_x": -38.16722828615831
+    },
+    {
+     "name": "ear|P1_w25",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 1.006916137314727,
+     "minTp_N": 19.04759142246088,
+     "E_J": 20.25267915165294,
+     "wrap_brace_deg": 158.1762244306103,
+     "brace_x": -38.09725344014951
+    },
+    {
+     "name": "ear|P1_w25",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0033274322660122,
+     "minTp_N": 18.63412228199846,
+     "E_J": 20.080240941769766,
+     "wrap_brace_deg": 158.5009710546852,
+     "brace_x": -38.131707725663844
+    },
+    {
+     "name": "ear|P1_w25",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9961241481784281,
+     "minTp_N": 17.806651368633002,
+     "E_J": 19.73757882356109,
+     "wrap_brace_deg": 159.14908359878945,
+     "brace_x": -38.20380096521755
+    },
+    {
+     "name": "ear|P1_w25",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.9925098407213827,
+     "minTp_N": 17.392650145094482,
+     "E_J": 19.567352700783704,
+     "wrap_brace_deg": 159.47247481386313,
+     "brace_x": -38.24145484352892
+    },
+    {
+     "name": "ear|P1_w25",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.9852565596337957,
+     "minTp_N": 16.564081882078764,
+     "E_J": 19.229104508499102,
+     "wrap_brace_deg": 160.1179896201524,
+     "brace_x": -38.319904269594346
+    },
+    {
+     "name": "ear|P1_w25",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0023163775174293,
+     "minTp_N": 18.52677382140807,
+     "E_J": 20.03174518928935,
+     "wrap_brace_deg": 159.01885913813894,
+     "brace_x": -38.120534764884354
+    },
+    {
+     "name": "ear|P1_w25",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9971393190820043,
+     "minTp_N": 17.914203028263117,
+     "E_J": 19.785718522277953,
+     "wrap_brace_deg": 158.63154864063105,
+     "brace_x": -38.214341263007036
+    }
+   ],
+   "gain_J": 0.14613853803435362,
+   "gain_bolt_J": 0.09499004972232986,
+   "bound_by": "CAD-10 region edge, catch, strain 1.0 %"
+  },
+  {
+   "name": "body|P1_w30",
+   "carrier": "body",
+   "family": "P1_w30",
+   "x": -126.5625,
+   "y": 29.6875,
+   "Lp_half_mm": 199.28188169540292,
+   "Ls_mm": 110.242,
+   "width": 29.997,
+   "section": "30 mm strip ripped; scaled_25mm I 287 mm^4; rectangular I 312 mm^4 (bound)",
+   "stored_J": 24.823626323783643,
+   "stored_J_E30": 21.277393991814552,
+   "stored_J_E40": 28.369858655752733,
+   "fill": 0.3344076067044574,
+   "stroke_mm": 143.58092854874462,
+   "peak_E35": 517.002115024392,
+   "peak_E30": 443.1446700209074,
+   "peak_E40": 590.8595600278766,
+   "strain_bend": 0.9930539556238953,
+   "strain_total": 0.9987557764522884,
+   "strain_str09": 0.9986086151453658,
+   "brace_x": -40.06207145125538,
+   "catch_margin": 2.0520714512553795,
+   "min_Tp": 46.85707745825555,
+   "min_Ts": 58.40099497623091,
+   "cam_rot": 103.12421138810745,
+   "wrap_brace": 132.682325849699,
+   "wrap_full": 159.3447780842077,
+   "flat": false,
+   "hand_asbuilt": 136.27824525980103,
+   "hand_frozen": 119.81481642209152,
+   "post_axle_min": 72.94271347531355,
+   "keep_out_margin": 30.377659843499366,
+   "flange_to_cam_pitch": 31.877659843499366,
+   "region_edge_mm": 0.20126936667759066,
+   "post_to_primary": 7.682862266065779,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 575.5596395467388,
+    "strain_pct": null,
+    "Tp_N": 291.86989832180086,
+    "Ts_N": 403.3414623357271
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 367.79924772991984,
+    "at_draw_mm": 143.58092854874462,
+    "dir_deg": 52.358190504221504,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 58.5007100223681,
+     "Fx": 19.421226713212683,
+     "Fy": 55.18286895473262,
+     "dir_deg": 70.61083526592779
+    },
+    "full": {
+     "draw_mm": 143.58092854874462,
+     "Ts_N": 367.79924772991984,
+     "Fx": 224.62351357520444,
+     "Fy": 291.23970158586707,
+     "dir_deg": 52.358190504221504
+    }
+   },
+   "root_moment": {
+    "root": "OutPlateV2 outer face y 12.5, at x of the post",
+    "M_inplane_max_Nm": 3.8607166395738264,
+    "at_root_point": [
+     -126.5625,
+     12.5
+    ],
+    "at_draw_mm": 143.58092854874462,
+    "arm_mm": 17.1875,
+    "M_bound_Nm": 6.321549570357997
+   },
+   "parts": "2 new brackets on OutPlateV2 (+Y, -Y), seat z 20.0-23.0 or 9.0-14.0 (CAD-10), CableKnob moved; wider stack: LimbClamp x4, LimbClampSpacer x4, M4x12 x8 (stack grown ~(w-25) per pair, CAD-10 section 4)",
+   "flags": [],
+   "work_err_mJ": -2.9871393518163813,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": -0.25,
+    "hi_mm": 1.0,
+    "width_mm": 1.25,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "body|P1_w30",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.9987557764522875,
+     "minTp_N": 46.85707745645502,
+     "E_J": 24.82362632393303,
+     "wrap_brace_deg": 132.6823258433962,
+     "brace_x": -40.062071453029134
+    },
+    {
+     "name": "body|P1_w30",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 1.004887607502239,
+     "minTp_N": 47.71962630989723,
+     "E_J": 25.13392106979814,
+     "wrap_brace_deg": 132.0973327987075,
+     "brace_x": -40.145515838105304
+    },
+    {
+     "name": "body|P1_w30",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0018229973354684,
+     "minTp_N": 47.288229774629826,
+     "E_J": 24.978523031079778,
+     "wrap_brace_deg": 132.39019655999903,
+     "brace_x": -40.10333255008253
+    },
+    {
+     "name": "body|P1_w30",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9956859851056868,
+     "minTp_N": 46.426165621921136,
+     "E_J": 24.66922959754171,
+     "wrap_brace_deg": 132.9737334273922,
+     "brace_x": -40.0217271178787
+    },
+    {
+     "name": "body|P1_w30",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.9926136610658105,
+     "minTp_N": 45.995490567318875,
+     "E_J": 24.51533150115813,
+     "wrap_brace_deg": 133.2644318583265,
+     "brace_x": -39.9822942393165
+    },
+    {
+     "name": "body|P1_w30",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.9864615736779857,
+     "minTp_N": 45.13486304587117,
+     "E_J": 24.20902582183697,
+     "wrap_brace_deg": 133.84375031178092,
+     "brace_x": -39.906176223002824
+    },
+    {
+     "name": "body|P1_w30",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0009785558859703,
+     "minTp_N": 47.158795858541154,
+     "E_J": 24.933256250037797,
+     "wrap_brace_deg": 132.9356968058147,
+     "brace_x": -39.97111285863859
+    },
+    {
+     "name": "body|P1_w30",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9965314795877492,
+     "minTp_N": 46.554981001566055,
+     "E_J": 24.714227624572576,
+     "wrap_brace_deg": 132.42851761825983,
+     "brace_x": -40.15369611737938
+    }
+   ],
+   "gain_J": 5.061223660241442,
+   "gain_bolt_J": 3.289795379156937,
+   "bound_by": "CAD-10 region edge, R6 groove end (CAD-11), 0.6 deg inside, limb width at the stock, strain 1.0 %"
+  },
+  {
+   "name": "body|P1_w25",
+   "carrier": "body",
+   "family": "P1_w25",
+   "x": -149.6875,
+   "y": 31.875,
+   "Lp_half_mm": 195.8388816954029,
+   "Ls_mm": 125.992,
+   "width": 24.996,
+   "section": "25 mm strip ripped; scaled_25mm I 239 mm^4; rectangular I 260 mm^4 (bound)",
+   "stored_J": 22.224906717981256,
+   "stored_J_E30": 19.049920043983935,
+   "stored_J_E40": 25.399893391978576,
+   "fill": 0.29559791715596634,
+   "stroke_mm": 145.42658555785127,
+   "peak_E35": 517.0050315338299,
+   "peak_E30": 443.14716988613986,
+   "peak_E40": 590.8628931815199,
+   "strain_bend": 0.9914206266205249,
+   "strain_total": 0.9984951990450215,
+   "strain_str09": 0.9986302008342943,
+   "brace_x": -38.216414442148725,
+   "catch_margin": 0.20641444214872706,
+   "min_Tp": 32.29572510888226,
+   "min_Ts": 43.315483884687886,
+   "cam_rot": 95.3271612391665,
+   "wrap_brace": 145.54383808691182,
+   "wrap_full": 163.6931170421423,
+   "flat": false,
+   "hand_asbuilt": 123.9461130248043,
+   "hand_frozen": 109.27312593722995,
+   "post_axle_min": 91.54010716373257,
+   "keep_out_margin": 48.975053531918384,
+   "flange_to_cam_pitch": 50.475053531918384,
+   "region_edge_mm": 2.40438331415051,
+   "post_to_primary": 17.76167752344932,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 588.323990370848,
+    "strain_pct": null,
+    "Tp_N": 297.50388247462274,
+    "Ts_N": 413.45584433520213
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 369.13207861666183,
+    "at_draw_mm": 145.42658555785127,
+    "dir_deg": 38.41143523908667,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 43.315483884687886,
+     "Fx": 21.20744523612171,
+     "Fy": 37.76870941297246,
+     "dir_deg": 60.68542624692993
+    },
+    "full": {
+     "draw_mm": 145.42658555785127,
+     "Ts_N": 369.13207861666183,
+     "Fx": 289.2406277354454,
+     "Fy": 229.3433032182603,
+     "dir_deg": 38.41143523908667
+    }
+   },
+   "root_moment": {
+    "root": "OutPlateV2 outer face y 12.5, at x of the post",
+    "M_inplane_max_Nm": 5.604037162374255,
+    "at_root_point": [
+     -149.6875,
+     12.5
+    ],
+    "at_draw_mm": 145.42658555785127,
+    "arm_mm": 19.375,
+    "M_bound_Nm": 7.151934023197823
+   },
+   "parts": "2 new brackets on OutPlateV2 (+Y, -Y), seat z 20.0-23.0 or 9.0-14.0 (CAD-10), CableKnob moved",
+   "flags": [],
+   "work_err_mJ": -1.642759861912424,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": -0.25,
+    "hi_mm": 1.0,
+    "width_mm": 1.25,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "body|P1_w25",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.9984951990450228,
+     "minTp_N": 32.2957251088603,
+     "E_J": 22.224906717981394,
+     "wrap_brace_deg": 145.54383808698336,
+     "brace_x": -38.2164144421377
+    },
+    {
+     "name": "body|P1_w25",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 1.0051444103032807,
+     "minTp_N": 33.098824859637254,
+     "E_J": 22.552046485161053,
+     "wrap_brace_deg": 144.946155413827,
+     "brace_x": -38.23076512417422
+    },
+    {
+     "name": "body|P1_w25",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0018221934100644,
+     "minTp_N": 32.69726675240223,
+     "E_J": 22.38814198767781,
+     "wrap_brace_deg": 145.24528976647053,
+     "brace_x": -38.22311170688416
+    },
+    {
+     "name": "body|P1_w25",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9951635132966941,
+     "minTp_N": 31.894197154104113,
+     "E_J": 22.062338383902922,
+     "wrap_brace_deg": 145.84181213315915,
+     "brace_x": -38.21065995516893
+    },
+    {
+     "name": "body|P1_w25",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.9918272251662495,
+     "minTp_N": 31.492677250412388,
+     "E_J": 21.90043469744414,
+     "wrap_brace_deg": 146.13922345870492,
+     "brace_x": -38.205835570028
+    },
+    {
+     "name": "body|P1_w25",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.9851411874096186,
+     "minTp_N": 30.689660799671344,
+     "E_J": 21.578612178208992,
+     "wrap_brace_deg": 146.73240321572237,
+     "brace_x": -38.19897424450159
+    },
+    {
+     "name": "body|P1_w25",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0008857361796122,
+     "minTp_N": 32.58913264404138,
+     "E_J": 22.341480449876926,
+     "wrap_brace_deg": 145.76822231216707,
+     "brace_x": -38.1510978334561
+    },
+    {
+     "name": "body|P1_w25",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9961022391289579,
+     "minTp_N": 32.002216209899,
+     "E_J": 22.108671768853426,
+     "wrap_brace_deg": 145.31922330118562,
+     "brace_x": -38.282259800874144
+    }
+   ],
+   "gain_J": 2.462504054439055,
+   "gain_bolt_J": 1.6006276353853859,
+   "bound_by": "catch, limb width at the stock, strain 1.0 %"
+  },
+  {
+   "name": "body|P2",
+   "carrier": "body",
+   "family": "P2",
+   "x": -143.75,
+   "y": 45.0,
+   "Lp_half_mm": 191.16988169540292,
+   "Ls_mm": 132.492,
+   "width": 30.0,
+   "section": "30 mm strip full width (factory edges); scaled_25mm I 287 mm^4; rectangular I 312 mm^4 (bound)",
+   "stored_J": 15.412211312398131,
+   "stored_J_E30": 13.210466839198398,
+   "stored_J_E40": 17.613955785597863,
+   "fill": 0.23863206226218744,
+   "stroke_mm": 143.41897795225657,
+   "peak_E35": 450.3286079255534,
+   "peak_E30": 385.99594965047436,
+   "peak_E40": 514.6612662006324,
+   "strain_bend": 0.7646771748721672,
+   "strain_total": 0.7699061584428715,
+   "strain_str09": 0.7698533466531846,
+   "brace_x": -40.22402204774342,
+   "catch_margin": 2.21402204774342,
+   "min_Tp": 5.093573415010109,
+   "min_Ts": 6.790289022659861,
+   "cam_rot": 85.23827321529883,
+   "wrap_brace": 173.4459774544415,
+   "wrap_full": 245.3984352591674,
+   "flat": false,
+   "hand_asbuilt": 94.08553427955118,
+   "hand_frozen": 82.67560027164365,
+   "post_axle_min": 88.59450799812147,
+   "keep_out_margin": 46.029454366307284,
+   "flange_to_cam_pitch": 47.529454366307284,
+   "region_edge_mm": 5.368076035152064,
+   "post_to_primary": 22.61515035306243,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 521.1658273100354,
+    "strain_pct": null,
+    "Tp_N": 272.37495271563813,
+    "Ts_N": 359.16414871828346
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 319.2552065828158,
+    "at_draw_mm": 143.41897795225657,
+    "dir_deg": 43.440533744029175,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 6.790289022659861,
+     "Fx": 2.8870113313534533,
+     "Fy": 6.145989796923827,
+     "dir_deg": 64.838723452398
+    },
+    "full": {
+     "draw_mm": 143.41897795225657,
+     "Ts_N": 319.2552065828158,
+     "Fx": 231.80750564939137,
+     "Fy": 219.52031171361747,
+     "dir_deg": 43.440533744029175
+    }
+   },
+   "root_moment": {
+    "root": "OutPlateV2 outer face y 12.5, at x of the post",
+    "M_inplane_max_Nm": 7.533743933605219,
+    "at_root_point": [
+     -143.75,
+     12.5
+    ],
+    "at_draw_mm": 143.41897795225657,
+    "arm_mm": 32.5,
+    "M_bound_Nm": 10.375794213941514
+   },
+   "parts": "2 new brackets on OutPlateV2 (+Y, -Y), seat z 20.0-23.0 or 9.0-14.0 (CAD-10), CableKnob moved; wider stack: LimbClamp x4, LimbClampSpacer x4, M4x12 x8 (stack grown ~(w-25) per pair, CAD-10 section 4)",
+   "flags": [],
+   "work_err_mJ": -0.568110486963036,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": 0.0,
+    "hi_mm": 1.0,
+    "width_mm": 1.0,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "body|P2",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.769906158442871,
+     "minTp_N": 5.0935734150281835,
+     "E_J": 15.412211312398142,
+     "wrap_brace_deg": 173.4459774544427,
+     "brace_x": -40.22402204774384
+    },
+    {
+     "name": "body|P2",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 0.7770366116729062,
+     "minTp_N": 6.072387403335369,
+     "E_J": 15.726080319359097,
+     "wrap_brace_deg": 172.88005940718878,
+     "brace_x": -40.08116642427587
+    },
+    {
+     "name": "body|P2",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7734722608026964,
+     "minTp_N": 5.583066135014408,
+     "E_J": 15.568794123656875,
+     "wrap_brace_deg": 173.16295486638674,
+     "brace_x": -40.15217995663144
+    },
+    {
+     "name": "body|P2",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.7663383405108354,
+     "minTp_N": 4.60389563600202,
+     "E_J": 15.256327076001929,
+     "wrap_brace_deg": 173.72912953436438,
+     "brace_x": -40.29669265773592
+    },
+    {
+     "name": "body|P2",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.7627688426231793,
+     "minTp_N": 4.114020177714895,
+     "E_J": 15.101136671775354,
+     "wrap_brace_deg": 174.01241346655377,
+     "brace_x": -40.370192289998144
+    },
+    {
+     "name": "body|P2",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.7556249460995359,
+     "minTp_N": 3.1336246834404995,
+     "E_J": 14.792818715630455,
+     "wrap_brace_deg": 174.57938639148125,
+     "brace_x": -40.51971413558336
+    },
+    {
+     "name": "body|P2",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7725970683776232,
+     "minTp_N": 5.461884721456707,
+     "E_J": 15.530170402199794,
+     "wrap_brace_deg": 173.66460424749386,
+     "brace_x": -40.20191648789121
+    },
+    {
+     "name": "body|P2",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.7672143917588651,
+     "minTp_N": 4.725359232544698,
+     "E_J": 15.29465102637633,
+     "wrap_brace_deg": 173.2273975343562,
+     "brace_x": -40.24660959924141
+    }
+   ],
+   "gain_J": -4.350191351144069,
+   "gain_bolt_J": -2.827624378243645,
+   "bound_by": "strain 0.77 %"
+  },
+  {
+   "name": "between|P1_w30",
+   "carrier": "between",
+   "family": "P1_w30",
+   "x": -115.0,
+   "y": 45.0,
+   "Lp_half_mm": 198.5418816954029,
+   "Ls_mm": 91.54,
+   "width": 29.917,
+   "section": "30 mm strip ripped; scaled_25mm I 286 mm^4; rectangular I 312 mm^4 (bound)",
+   "stored_J": 24.651680252669685,
+   "stored_J_E30": 21.130011645145444,
+   "stored_J_E40": 28.173348860193926,
+   "fill": 0.3317008896094555,
+   "stroke_mm": 143.7507904535978,
+   "peak_E35": 516.9989347952641,
+   "peak_E30": 443.14194411022635,
+   "peak_E40": 590.8559254803018,
+   "strain_bend": 0.9933884449598904,
+   "strain_total": 0.999110589366427,
+   "strain_str09": 0.9989685785287016,
+   "brace_x": -39.89220954640221,
+   "catch_margin": 1.8822095464022155,
+   "min_Tp": 48.128242396696045,
+   "min_Ts": 58.823328775046775,
+   "cam_rot": 104.32348010623147,
+   "wrap_brace": 132.72488728115155,
+   "wrap_full": 160.5451796202477,
+   "flat": false,
+   "hand_asbuilt": 133.95708092463468,
+   "hand_frozen": 117.7770275671699,
+   "post_axle_min": 55.270556515041896,
+   "keep_out_margin": 12.705502883227709,
+   "flange_to_cam_pitch": 14.205502883227709,
+   "region_edge_mm": 4.372190078749142,
+   "post_to_primary": 16.379867781071823,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 580.3005490086298,
+    "strain_pct": null,
+    "Tp_N": 294.2430944880608,
+    "Ts_N": 406.6647429849417
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 368.02931106666585,
+    "at_draw_mm": 143.7507904535978,
+    "dir_deg": 52.11782592145611,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 58.92874414139938,
+     "Fx": 15.680062379798747,
+     "Fy": 56.80433548461008,
+     "dir_deg": 74.56855880095118
+    },
+    "full": {
+     "draw_mm": 143.7507904535978,
+     "Ts_N": 368.02931106666585,
+     "Fx": 225.98459661687357,
+     "Fy": 290.4763947313338,
+     "dir_deg": 52.11782592145611
+    }
+   },
+   "root_moment": {
+    "root": "RiserLeft front edge x -235.64 (y 0.20-6.07, CAD-10 riser outline)",
+    "M_inplane_max_Nm": 26.24549191409322,
+    "at_root_point": [
+     -235.64,
+     6.07
+    ],
+    "at_draw_mm": 143.7507904535978,
+    "arm_mm": 128.68974162690668,
+    "M_bound_Nm": 47.361596952297695,
+    "alt": {
+     "root": "OutPlateV2 outer face y 12.5, at x of the post (CAD-10's root for B(-115, 45))",
+     "M_inplane_max_Nm": 7.344499390048392,
+     "at_root_point": [
+      -115.0,
+      12.5
+     ],
+     "at_draw_mm": 143.7507904535978,
+     "arm_mm": 32.5,
+     "M_bound_Nm": 11.96095260966664
+    }
+   },
+   "parts": "2 new brackets from RiserLeft/RiserRight (front edge x -235.64), CableKnob moved; wider stack: LimbClamp x4, LimbClampSpacer x4, M4x12 x8 (stack grown ~(w-25) per pair, CAD-10 section 4)",
+   "flags": [],
+   "work_err_mJ": -2.434258342393747,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": -0.25,
+    "hi_mm": 1.0,
+    "width_mm": 1.25,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "between|P1_w30",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.9991105893664283,
+     "minTp_N": 48.12824239669851,
+     "E_J": 24.651680252668136,
+     "wrap_brace_deg": 132.7248872811982,
+     "brace_x": -39.892209546388614
+    },
+    {
+     "name": "between|P1_w30",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 1.0051408969435414,
+     "minTp_N": 48.969081112462725,
+     "E_J": 24.96199527338806,
+     "wrap_brace_deg": 132.1579624238237,
+     "brace_x": -39.974046382474384
+    },
+    {
+     "name": "between|P1_w30",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0021271992135905,
+     "minTp_N": 48.54849398847575,
+     "E_J": 24.806531636677256,
+     "wrap_brace_deg": 132.4417513621363,
+     "brace_x": -39.93269703367061
+    },
+    {
+     "name": "between|P1_w30",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9960911265053665,
+     "minTp_N": 47.708321476194435,
+     "E_J": 24.4974375182668,
+     "wrap_brace_deg": 133.0073815800038,
+     "brace_x": -39.8525792677716
+    },
+    {
+     "name": "between|P1_w30",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.9930688784582917,
+     "minTp_N": 47.28872779244442,
+     "E_J": 24.343799874881917,
+     "wrap_brace_deg": 133.28924545439025,
+     "brace_x": -39.813802627981644
+    },
+    {
+     "name": "between|P1_w30",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.9870162627003621,
+     "minTp_N": 46.450534729189684,
+     "E_J": 24.038325810944812,
+     "wrap_brace_deg": 133.8511257376226,
+     "brace_x": -39.73882397095566
+    },
+    {
+     "name": "between|P1_w30",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0012967819027974,
+     "minTp_N": 48.41561450498065,
+     "E_J": 24.76067614103618,
+     "wrap_brace_deg": 132.98080062982666,
+     "brace_x": -39.80147883693285
+    },
+    {
+     "name": "between|P1_w30",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9969227771447388,
+     "minTp_N": 47.840436378202824,
+     "E_J": 24.542967814962466,
+     "wrap_brace_deg": 132.46854805483466,
+     "brace_x": -39.983612751705415
+    }
+   ],
+   "gain_J": 4.8892775891274844,
+   "gain_bolt_J": 3.178030432932865,
+   "bound_by": "R6 groove end (CAD-11), 0.6 deg inside, limb width at the stock, strain 1.0 %"
+  },
+  {
+   "name": "between|P1_w25",
+   "carrier": "between",
+   "family": "P1_w25",
+   "x": -115.0,
+   "y": 59.375,
+   "Lp_half_mm": 196.38488169540292,
+   "Ls_mm": 81.3,
+   "width": 24.968,
+   "section": "25 mm strip ripped; scaled_25mm I 239 mm^4; rectangular I 260 mm^4 (bound)",
+   "stored_J": 21.772318294832175,
+   "stored_J_E30": 18.66198710985615,
+   "stored_J_E40": 24.8826494798082,
+   "fill": 0.2905712916876333,
+   "stroke_mm": 144.93367134155744,
+   "peak_E35": 516.9906362690341,
+   "peak_E30": 443.1348310877435,
+   "peak_E40": 590.8464414503246,
+   "strain_bend": 0.9918340380847853,
+   "strain_total": 0.9989154424239094,
+   "strain_str09": 0.9990513432124213,
+   "brace_x": -38.70932865844255,
+   "catch_margin": 0.6993286584425533,
+   "min_Tp": 37.64944306888495,
+   "min_Ts": 47.54253899889105,
+   "cam_rot": 101.07196188774218,
+   "wrap_brace": 138.84762850115624,
+   "wrap_full": 162.73042084582218,
+   "flat": false,
+   "hand_asbuilt": 117.47203205291746,
+   "hand_frozen": 103.55246188593556,
+   "post_axle_min": 50.19727737229424,
+   "keep_out_margin": 7.63222374048005,
+   "flange_to_cam_pitch": 9.13222374048005,
+   "region_edge_mm": 9.486839568581312,
+   "post_to_primary": 28.87937665905367,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 611.1981255011427,
+    "strain_pct": null,
+    "Tp_N": 309.0260423726603,
+    "Ts_N": 430.11246124850703
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 369.0234504965868,
+    "at_draw_mm": 144.93367134155744,
+    "dir_deg": 38.37573148361847,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 47.57901307381171,
+     "Fx": 14.510655688219707,
+     "Fy": 45.312287037578265,
+     "dir_deg": 72.24302886591101
+    },
+    "full": {
+     "draw_mm": 144.93367134155744,
+     "Ts_N": 369.0234504965868,
+     "Fx": 289.29832669006913,
+     "Fy": 229.0955809061644,
+     "dir_deg": 38.37573148361847
+    }
+   },
+   "root_moment": {
+    "root": "RiserLeft front edge x -235.64 (y 0.20-6.07, CAD-10 riser outline)",
+    "M_inplane_max_Nm": 14.755844282617854,
+    "at_root_point": [
+     -235.64,
+     6.07
+    ],
+    "at_draw_mm": 127.93367134155744,
+    "arm_mm": 134.37146358137204,
+    "M_bound_Nm": 49.58622113907436,
+    "alt": {
+     "root": "OutPlateV2 outer face y 12.5, at x of the post (CAD-10's root for B(-115, 45))",
+     "M_inplane_max_Nm": 13.56085906359699,
+     "at_root_point": [
+      -115.0,
+      12.5
+     ],
+     "at_draw_mm": 144.93367134155744,
+     "arm_mm": 46.875,
+     "M_bound_Nm": 17.297974242027507
+    }
+   },
+   "parts": "2 new brackets from RiserLeft/RiserRight (front edge x -235.64), CableKnob moved",
+   "flags": [],
+   "work_err_mJ": -1.8129236893607015,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": -0.25,
+    "hi_mm": 1.0,
+    "width_mm": 1.25,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "between|P1_w25",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.9989154424239111,
+     "minTp_N": 37.649443068621146,
+     "E_J": 21.772318294854525,
+     "wrap_brace_deg": 138.84762850036842,
+     "brace_x": -38.70932865863832
+    },
+    {
+     "name": "between|P1_w25",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 1.0050399705849784,
+     "minTp_N": 38.360980685522875,
+     "E_J": 22.095934894533094,
+     "wrap_brace_deg": 138.291687145064,
+     "brace_x": -38.759729780859914
+    },
+    {
+     "name": "between|P1_w25",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0019819264968888,
+     "minTp_N": 38.00507624991085,
+     "E_J": 21.93357583621158,
+     "wrap_brace_deg": 138.56993149444457,
+     "brace_x": -38.734112136677695
+    },
+    {
+     "name": "between|P1_w25",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9958408329174541,
+     "minTp_N": 37.29407094678292,
+     "E_J": 21.61214793583044,
+     "wrap_brace_deg": 139.1247886459935,
+     "brace_x": -38.68536415284662
+    },
+    {
+     "name": "between|P1_w25",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.992758401841209,
+     "minTp_N": 36.93895714314122,
+     "E_J": 21.453050707751537,
+     "wrap_brace_deg": 139.4014222110289,
+     "brace_x": -38.662214895781105
+    },
+    {
+     "name": "between|P1_w25",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.9865712422841278,
+     "minTp_N": 36.22949352793158,
+     "E_J": 21.13802089862434,
+     "wrap_brace_deg": 139.95314987599164,
+     "brace_x": -38.61834769579577
+    },
+    {
+     "name": "between|P1_w25",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0011206307173186,
+     "minTp_N": 37.89731414812133,
+     "E_J": 21.886304703790493,
+     "wrap_brace_deg": 139.09261704459675,
+     "brace_x": -38.631766352074905
+    },
+    {
+     "name": "between|P1_w25",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9967058541806175,
+     "minTp_N": 37.40134270387131,
+     "E_J": 21.658873048805507,
+     "wrap_brace_deg": 138.6023226038536,
+     "brace_x": -38.78750350345068
+    }
+   ],
+   "gain_J": 2.0099156312899744,
+   "gain_bolt_J": 1.3064451603384835,
+   "bound_by": "limb width at the stock, strain 1.0 %"
+  },
+  {
+   "name": "between|P2",
+   "carrier": "between",
+   "family": "P2",
+   "x": -120.0,
+   "y": 78.125,
+   "Lp_half_mm": 202.84288169540292,
+   "Ls_mm": 83.934,
+   "width": 30.0,
+   "section": "30 mm strip full width (factory edges); scaled_25mm I 287 mm^4; rectangular I 312 mm^4 (bound)",
+   "stored_J": 15.888261387779613,
+   "stored_J_E30": 13.618509760953954,
+   "stored_J_E40": 18.158013014605274,
+   "fill": 0.20869148790758943,
+   "stroke_mm": 143.2340173446563,
+   "peak_E35": 531.5271681321191,
+   "peak_E30": 455.59471554181636,
+   "peak_E40": 607.4596207224218,
+   "strain_bend": 0.7632496286339304,
+   "strain_total": 0.7696423619476765,
+   "strain_str09": 0.7697710133978066,
+   "brace_x": -40.40898265534369,
+   "catch_margin": 2.398982655343694,
+   "min_Tp": 5.099393258031202,
+   "min_Ts": 6.702691604018729,
+   "cam_rot": 84.56359024098761,
+   "wrap_brace": 153.31439722876135,
+   "wrap_full": 167.77647836161148,
+   "flat": false,
+   "hand_asbuilt": 99.30034292648017,
+   "hand_frozen": 86.40485278328882,
+   "post_axle_min": 55.34373958128467,
+   "keep_out_margin": 12.778685949470486,
+   "flange_to_cam_pitch": 14.278685949470486,
+   "region_edge_mm": 18.342534460289436,
+   "post_to_primary": 40.07878935648829,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 666.7607702077249,
+    "strain_pct": null,
+    "Tp_N": 346.51303432189144,
+    "Ts_N": 480.85854723479764
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 392.8528921205964,
+    "at_draw_mm": 143.2340173446563,
+    "dir_deg": 32.940907114004006,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 6.702691604018729,
+     "Fx": 2.1890735654052587,
+     "Fy": 6.3351425922252975,
+     "dir_deg": 70.93769202124248
+    },
+    "full": {
+     "draw_mm": 143.2340173446563,
+     "Ts_N": 392.8528921205964,
+     "Fx": 329.6946569425885,
+     "Fy": 213.62309807468338,
+     "dir_deg": 32.940907114004006
+    }
+   },
+   "root_moment": {
+    "root": "RiserLeft front edge x -235.64 (y 0.20-6.07, CAD-10 riser outline)",
+    "M_inplane_max_Nm": 8.068091421592364,
+    "at_root_point": [
+     -235.64,
+     6.07
+    ],
+    "at_draw_mm": 117.23401734465631,
+    "arm_mm": 139.4450258166278,
+    "M_bound_Nm": 54.78138168389346,
+    "alt": {
+     "root": "OutPlateV2 outer face y 12.5, at x of the post (CAD-10's root for B(-115, 45))",
+     "M_inplane_max_Nm": 21.63621186185737,
+     "at_root_point": [
+      -120.0,
+      12.5
+     ],
+     "at_draw_mm": 143.2340173446563,
+     "arm_mm": 65.625,
+     "M_bound_Nm": 25.780971045414137
+    }
+   },
+   "parts": "2 new brackets from RiserLeft/RiserRight (front edge x -235.64), CableKnob moved; wider stack: LimbClamp x4, LimbClampSpacer x4, M4x12 x8 (stack grown ~(w-25) per pair, CAD-10 section 4)",
+   "flags": [],
+   "work_err_mJ": -0.1961198396376318,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": 0.0,
+    "hi_mm": 1.0,
+    "width_mm": 1.0,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "between|P2",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.769642361947677,
+     "minTp_N": 5.099393258054391,
+     "E_J": 15.888261387779744,
+     "wrap_brace_deg": 153.3143972287502,
+     "brace_x": -40.40898265534665
+    },
+    {
+     "name": "between|P2",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 0.7773945226427694,
+     "minTp_N": 5.9995185996833165,
+     "E_J": 16.278150732237822,
+     "wrap_brace_deg": 152.7731717511784,
+     "brace_x": -40.36414405640548
+    },
+    {
+     "name": "between|P2",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7735205834475561,
+     "minTp_N": 5.549321496309281,
+     "E_J": 16.082262693482292,
+     "wrap_brace_deg": 153.04391533977176,
+     "brace_x": -40.386179752551634
+    },
+    {
+     "name": "between|P2",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.7657603207070441,
+     "minTp_N": 4.649727923959235,
+     "E_J": 15.696114339459733,
+     "wrap_brace_deg": 153.58462519872538,
+     "brace_x": -40.43255136361799
+    },
+    {
+     "name": "between|P2",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.7618748916589378,
+     "minTp_N": 4.200319584142496,
+     "E_J": 15.505789931227188,
+     "wrap_brace_deg": 153.85460694347256,
+     "brace_x": -40.45688453439232
+    },
+    {
+     "name": "between|P2",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.7540954959902275,
+     "minTp_N": 3.302251071672074,
+     "E_J": 15.13048609293308,
+     "wrap_brace_deg": 154.3938620969802,
+     "brace_x": -40.50785061453776
+    },
+    {
+     "name": "between|P2",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.77243158192868,
+     "minTp_N": 5.438938069226616,
+     "E_J": 16.027504160439385,
+     "wrap_brace_deg": 153.54228869633766,
+     "brace_x": -40.35075017352083
+    },
+    {
+     "name": "between|P2",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.7668511404160179,
+     "minTp_N": 4.7596329059414115,
+     "E_J": 15.749969901135898,
+     "wrap_brace_deg": 153.08636244621582,
+     "brace_x": -40.46774397139669
+    }
+   ],
+   "gain_J": -3.8741412757625877,
+   "gain_bolt_J": -2.518191829245682,
+   "bound_by": "strain 0.77 %"
+  },
+  {
+   "name": "body|P2_w25",
+   "carrier": "body",
+   "family": "P2_w25",
+   "x": -142.5,
+   "y": 43.75,
+   "Lp_half_mm": 189.8988816954029,
+   "Ls_mm": 133.492,
+   "width": 25.0,
+   "section": "25 mm strip full width (factory edges); scaled_25mm I 239 mm^4; rectangular I 260 mm^4 (bound)",
+   "stored_J": 12.800827579992594,
+   "stored_J_E30": 10.972137925707939,
+   "stored_J_E40": 14.62951723427725,
+   "fill": 0.24166534078184776,
+   "stroke_mm": 143.4085954784083,
+   "peak_E35": 369.35883895286946,
+   "peak_E30": 316.59329053103096,
+   "peak_E40": 422.12438737470796,
+   "strain_bend": 0.7648342871173567,
+   "strain_total": 0.769955480089355,
+   "strain_str09": 0.7698814565162337,
+   "brace_x": -40.234404521591685,
+   "catch_margin": 2.224404521591687,
+   "min_Tp": 5.128224791296524,
+   "min_Ts": 6.835752788572105,
+   "cam_rot": 85.9651358773359,
+   "wrap_brace": 175.00418609625402,
+   "wrap_full": 248.42719831990496,
+   "flat": false,
+   "hand_asbuilt": 77.79720976126275,
+   "hand_frozen": 68.4065547676437,
+   "post_axle_min": 88.10940436983797,
+   "keep_out_margin": 45.54435073802379,
+   "flange_to_cam_pitch": 47.04435073802379,
+   "region_edge_mm": 6.138294786062523,
+   "post_to_primary": 20.96298559772915,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 426.4772597505777,
+    "strain_pct": null,
+    "Tp_N": 222.9612661992611,
+    "Ts_N": 292.2856545450047
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 260.5802483907373,
+    "at_draw_mm": 143.4085954784083,
+    "dir_deg": 44.7453754515272,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 6.835752788572105,
+     "Fx": 2.833999622389996,
+     "Fy": 6.220607874377284,
+     "dir_deg": 65.50682404895639
+    },
+    "full": {
+     "draw_mm": 143.4085954784083,
+     "Ts_N": 260.5802483907373,
+     "Fx": 185.07508807818846,
+     "Fy": 183.4373942908838,
+     "dir_deg": 44.7453754515272
+    }
+   },
+   "root_moment": {
+    "root": "OutPlateV2 outer face y 12.5, at x of the post",
+    "M_inplane_max_Nm": 5.783596502443389,
+    "at_root_point": [
+     -142.5,
+     12.5
+    ],
+    "at_draw_mm": 143.4085954784083,
+    "arm_mm": 31.25,
+    "M_bound_Nm": 8.143132762210541
+   },
+   "parts": "2 new brackets on OutPlateV2 (+Y, -Y), seat z 20.0-23.0 or 9.0-14.0 (CAD-10), CableKnob moved",
+   "flags": [],
+   "work_err_mJ": -0.5356806681220405,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": 0.0,
+    "hi_mm": 1.0,
+    "width_mm": 1.0,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "body|P2_w25",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.7699554800893558,
+     "minTp_N": 5.12822479129749,
+     "E_J": 12.800827579992612,
+     "wrap_brace_deg": 175.0041860962539,
+     "brace_x": -40.234404521591706
+    },
+    {
+     "name": "body|P2_w25",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 0.7769882619663957,
+     "minTp_N": 5.931969455486344,
+     "E_J": 13.055672725045117,
+     "wrap_brace_deg": 174.43957630825224,
+     "brace_x": -40.085702214546316
+    },
+    {
+     "name": "body|P2_w25",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7734726568799993,
+     "minTp_N": 5.530176508536559,
+     "E_J": 12.927974597220162,
+     "wrap_brace_deg": 174.72181101213837,
+     "brace_x": -40.15963572257617
+    },
+    {
+     "name": "body|P2_w25",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.766436762348018,
+     "minTp_N": 4.72610302627476,
+     "E_J": 12.674228051443428,
+     "wrap_brace_deg": 175.28670398375883,
+     "brace_x": -40.309996896645515
+    },
+    {
+     "name": "body|P2_w25",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.7629165337578355,
+     "minTp_N": 4.323799526152225,
+     "E_J": 12.548172441637366,
+     "wrap_brace_deg": 175.5693670869108,
+     "brace_x": -40.38640930461761
+    },
+    {
+     "name": "body|P2_w25",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.755871665198547,
+     "minTp_N": 3.51860439217134,
+     "E_J": 12.29767894950257,
+     "wrap_brace_deg": 176.13513857867758,
+     "brace_x": -40.541694039576825
+    },
+    {
+     "name": "body|P2_w25",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7726230604071984,
+     "minTp_N": 5.4314363949619695,
+     "E_J": 12.89712082256567,
+     "wrap_brace_deg": 175.22490709861546,
+     "brace_x": -40.215803938691025
+    },
+    {
+     "name": "body|P2_w25",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.7672871685176585,
+     "minTp_N": 4.825143184535447,
+     "E_J": 12.704852895606498,
+     "wrap_brace_deg": 174.78352440695912,
+     "brace_x": -40.25349193213818
+    }
+   ],
+   "gain_J": -6.961575083549606,
+   "gain_bolt_J": -4.525023804307244,
+   "bound_by": "strain 0.77 %"
+  },
+  {
+   "name": "between|P2_w25",
+   "carrier": "between",
+   "family": "P2_w25",
+   "x": -118.75,
+   "y": 78.125,
+   "Lp_half_mm": 196.68788169540292,
+   "Ls_mm": 87.434,
+   "width": 25.0,
+   "section": "25 mm strip full width (factory edges); scaled_25mm I 239 mm^4; rectangular I 260 mm^4 (bound)",
+   "stored_J": 13.181784371038834,
+   "stored_J_E30": 11.298672318033285,
+   "stored_J_E40": 15.064896424044381,
+   "fill": 0.20878074877921943,
+   "stroke_mm": 143.90169261932948,
+   "peak_E35": 438.75072794362336,
+   "peak_E30": 376.07205252310575,
+   "peak_E40": 501.4294033641409,
+   "strain_bend": 0.76337894157154,
+   "strain_total": 0.7696342024426074,
+   "strain_str09": 0.7697449467731786,
+   "brace_x": -39.741307380670506,
+   "catch_margin": 1.7313073806705077,
+   "min_Tp": 5.272895326454243,
+   "min_Ts": 7.056369696270646,
+   "cam_rot": 85.4608288867461,
+   "wrap_brace": 163.09219250678515,
+   "wrap_full": 178.82454140166283,
+   "flat": false,
+   "hand_asbuilt": 81.61213863420994,
+   "hand_frozen": 70.97352509069049,
+   "post_axle_min": 54.114822742908,
+   "keep_out_margin": 11.54976911109381,
+   "flange_to_cam_pitch": 13.04976911109381,
+   "region_edge_mm": 17.095288207303945,
+   "post_to_primary": 39.889190332365374,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 549.5513867035872,
+    "strain_pct": null,
+    "Tp_N": 286.2497079960149,
+    "Ts_N": 386.2264723020482
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 317.2459888000946,
+    "at_draw_mm": 143.90169261932948,
+    "dir_deg": 33.841553676507935,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 7.056369696270646,
+     "Fx": 2.223175754721266,
+     "Fy": 6.697002527554116,
+     "dir_deg": 71.63559894546052
+    },
+    "full": {
+     "draw_mm": 143.90169261932948,
+     "Ts_N": 317.2459888000946,
+     "Fx": 263.49842661034427,
+     "Fy": 176.67370088279347,
+     "dir_deg": 33.841553676507935
+    }
+   },
+   "root_moment": {
+    "root": "RiserLeft front edge x -235.64 (y 0.20-6.07, CAD-10 riser outline)",
+    "M_inplane_max_Nm": 7.18057177205578,
+    "at_root_point": [
+     -235.64,
+     6.07
+    ],
+    "at_draw_mm": 118.4016926193295,
+    "arm_mm": 140.48337170284603,
+    "M_bound_Nm": 44.567786165840616,
+    "alt": {
+     "root": "OutPlateV2 outer face y 12.5, at x of the post (CAD-10's root for B(-115, 45))",
+     "M_inplane_max_Nm": 17.292084246303844,
+     "at_root_point": [
+      -118.75,
+      12.5
+     ],
+     "at_draw_mm": 143.90169261932948,
+     "arm_mm": 65.625,
+     "M_bound_Nm": 20.81926801500621
+    }
+   },
+   "parts": "2 new brackets from RiserLeft/RiserRight (front edge x -235.64), CableKnob moved",
+   "flags": [],
+   "work_err_mJ": -0.25304629055433736,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": 0.0,
+    "hi_mm": 1.0,
+    "width_mm": 1.0,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "between|P2_w25",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.7696342024426084,
+     "minTp_N": 5.27289532644383,
+     "E_J": 13.181784371038837,
+     "wrap_brace_deg": 163.092192506784,
+     "brace_x": -39.74130738067024
+    },
+    {
+     "name": "between|P2_w25",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 0.7772043092085826,
+     "minTp_N": 6.013064940470755,
+     "E_J": 13.495095939974599,
+     "wrap_brace_deg": 162.5581443173805,
+     "brace_x": -39.65285179805227
+    },
+    {
+     "name": "between|P2_w25",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7734201587178737,
+     "minTp_N": 5.642917070046623,
+     "E_J": 13.33765228910145,
+     "wrap_brace_deg": 162.82518825546975,
+     "brace_x": -39.69670627831206
+    },
+    {
+     "name": "between|P2_w25",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.7658468821607226,
+     "minTp_N": 4.902996005529938,
+     "E_J": 13.027462718769662,
+     "wrap_brace_deg": 163.3591633830685,
+     "brace_x": -39.786655242091626
+    },
+    {
+     "name": "between|P2_w25",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.7620586101012451,
+     "minTp_N": 4.533214816114926,
+     "E_J": 12.874658669997512,
+     "wrap_brace_deg": 163.62610717974002,
+     "brace_x": -39.83275004403495
+    },
+    {
+     "name": "between|P2_w25",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.7544807697053194,
+     "minTp_N": 3.793989778427365,
+     "E_J": 12.573492331656556,
+     "wrap_brace_deg": 164.15993858091858,
+     "brace_x": -39.92718140544083
+    },
+    {
+     "name": "between|P2_w25",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.772437672334134,
+     "minTp_N": 5.5477499511992265,
+     "E_J": 13.296485473572808,
+     "wrap_brace_deg": 163.3195386164839,
+     "brace_x": -39.702525588389776
+    },
+    {
+     "name": "between|P2_w25",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.7668301473345801,
+     "minTp_N": 4.997999064222869,
+     "E_J": 13.067900787575537,
+     "wrap_brace_deg": 162.86480241110579,
+     "brace_x": -39.78060304200338
+    }
+   ],
+   "gain_J": -6.580618292503367,
+   "gain_bolt_J": -4.277401890127188,
+   "bound_by": "strain 0.77 %"
+  },
+  {
+   "name": "roomy_pair_for_B(-165,-15)|P1_w30",
+   "carrier": "body",
+   "family": "P1_w30",
+   "x": -170.5,
+   "y": 31.0,
+   "Lp_half_mm": 195.41888169540292,
+   "Ls_mm": 142.76,
+   "width": 21.916,
+   "section": "25 mm strip ripped to 21.92",
+   "stored_J": 20.591015239232338,
+   "stored_J_E30": 17.64944163362772,
+   "stored_J_E40": 23.532588844836955,
+   "fill": 0.2738033370316172,
+   "stroke_mm": 145.46320175703733,
+   "peak_E35": 516.9944496787355,
+   "peak_E30": 443.13809972463037,
+   "peak_E40": 590.8507996328406,
+   "strain_bend": 0.9916312871454156,
+   "strain_total": 0.9997688796404185,
+   "strain_str09": 1.0000437711039583,
+   "brace_x": -38.17979824296268,
+   "catch_margin": 0.16979824296268475,
+   "min_Tp": 23.003287409097872,
+   "min_Ts": 31.7024759941349,
+   "cam_rot": 89.13127367036674,
+   "wrap_brace": 151.7637580905077,
+   "wrap_full": 163.1469062912608,
+   "flat": false,
+   "hand_asbuilt": 118.09340276721076,
+   "hand_frozen": 104.38738857273152,
+   "post_axle_min": 110.71911617218804,
+   "keep_out_margin": 68.15406254037384,
+   "flange_to_cam_pitch": 69.65406254037384,
+   "region_edge_mm": 1.5000000000000002,
+   "post_to_primary": 22.106359077946156,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 594.7102309419224,
+    "strain_pct": null,
+    "Tp_N": 300.08541072971246,
+    "Ts_N": 417.8702176690044
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 368.15867430369696,
+    "at_draw_mm": 145.46320175703733,
+    "dir_deg": 31.292439495628997,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 31.7024759941349,
+     "Fx": 18.599377437787247,
+     "Fy": 25.673140499078613,
+     "dir_deg": 54.077860051783205
+    },
+    "full": {
+     "draw_mm": 145.46320175703733,
+     "Ts_N": 368.15867430369696,
+     "Fx": 314.60166597753505,
+     "Fy": 191.22395568865073,
+     "dir_deg": 31.292439495628997
+    }
+   },
+   "root_moment": {
+    "root": "OutPlateV2 outer face y 12.5, at x of the post",
+    "M_inplane_max_Nm": 5.820130820584398,
+    "at_root_point": [
+     -170.5,
+     12.5
+    ],
+    "at_draw_mm": 145.46320175703733,
+    "arm_mm": 18.5,
+    "M_bound_Nm": 6.810935474618393
+   },
+   "parts": "2 new brackets on OutPlateV2 (+Y, -Y), seat z 20.0-23.0 or 9.0-14.0 (CAD-10), CableKnob moved",
+   "flags": [
+    "rear of x -164 near the body: taken from CAD-10 only; latch zone, clearance to TRIG-10 not checked (CAD-10: bracket 18.5 mm out from OutPlateV2, not drawn)"
+   ],
+   "work_err_mJ": -1.0083578622896994,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": 0.0,
+    "hi_mm": 1.0,
+    "width_mm": 1.0,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w30",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.9997688796404172,
+     "minTp_N": 23.00328740909542,
+     "E_J": 20.591015239232316,
+     "wrap_brace_deg": 151.76375809051171,
+     "brace_x": -38.17979824296239
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w30",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 1.006766511459857,
+     "minTp_N": 23.8058316800912,
+     "E_J": 20.92889714381212,
+     "wrap_brace_deg": 151.13193901371494,
+     "brace_x": -38.15456484456968
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w30",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0032715185275909,
+     "minTp_N": 23.4045951832952,
+     "E_J": 20.75959485641537,
+     "wrap_brace_deg": 151.44814515529785,
+     "brace_x": -38.16666178830057
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w30",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9962587202953747,
+     "minTp_N": 22.60190442285873,
+     "E_J": 20.423156606668172,
+     "wrap_brace_deg": 152.07879114941267,
+     "brace_x": -38.19397552465248
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w30",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.9927411634097242,
+     "minTp_N": 22.200439003062467,
+     "E_J": 20.25601724902004,
+     "wrap_brace_deg": 152.39325745619632,
+     "brace_x": -38.20916957699339
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w30",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.9856843623294353,
+     "minTp_N": 21.397270870074863,
+     "E_J": 19.92388952677903,
+     "wrap_brace_deg": 153.0205410941489,
+     "brace_x": -38.242630594063
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w30",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0022840604030345,
+     "minTp_N": 23.29805547266888,
+     "E_J": 20.711955363223307,
+     "wrap_brace_deg": 151.9705841024781,
+     "brace_x": -38.12351849406175
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w30",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9972497569745877,
+     "minTp_N": 22.708505236588852,
+     "E_J": 20.47044930910557,
+     "wrap_brace_deg": 151.55676923419088,
+     "brace_x": -38.236543320708506
+    }
+   ],
+   "gain_J": 0.828612575690137,
+   "gain_bolt_J": 0.5385981741985891,
+   "bound_by": "catch, strain 1.0 %"
+  },
+  {
+   "name": "roomy_pair_for_B(-165,-15)|P1_w25",
+   "carrier": "body",
+   "family": "P1_w25",
+   "x": -170.5,
+   "y": 31.0,
+   "Lp_half_mm": 195.41888169540292,
+   "Ls_mm": 142.76,
+   "width": 21.916,
+   "section": "25 mm strip ripped to 21.92",
+   "stored_J": 20.591015239232338,
+   "stored_J_E30": 17.64944163362772,
+   "stored_J_E40": 23.532588844836955,
+   "fill": 0.2738033370316172,
+   "stroke_mm": 145.46320175703733,
+   "peak_E35": 516.9944496787355,
+   "peak_E30": 443.13809972463037,
+   "peak_E40": 590.8507996328406,
+   "strain_bend": 0.9916312871454156,
+   "strain_total": 0.9997688796404185,
+   "strain_str09": 1.0000437711039583,
+   "brace_x": -38.17979824296268,
+   "catch_margin": 0.16979824296268475,
+   "min_Tp": 23.003287409097872,
+   "min_Ts": 31.7024759941349,
+   "cam_rot": 89.13127367036674,
+   "wrap_brace": 151.7637580905077,
+   "wrap_full": 163.1469062912608,
+   "flat": false,
+   "hand_asbuilt": 118.09340276721076,
+   "hand_frozen": 104.38738857273152,
+   "post_axle_min": 110.71911617218804,
+   "keep_out_margin": 68.15406254037384,
+   "flange_to_cam_pitch": 69.65406254037384,
+   "region_edge_mm": 1.5000000000000002,
+   "post_to_primary": 22.106359077946156,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 594.7102309419224,
+    "strain_pct": null,
+    "Tp_N": 300.08541072971246,
+    "Ts_N": 417.8702176690044
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 368.15867430369696,
+    "at_draw_mm": 145.46320175703733,
+    "dir_deg": 31.292439495628997,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 31.7024759941349,
+     "Fx": 18.599377437787247,
+     "Fy": 25.673140499078613,
+     "dir_deg": 54.077860051783205
+    },
+    "full": {
+     "draw_mm": 145.46320175703733,
+     "Ts_N": 368.15867430369696,
+     "Fx": 314.60166597753505,
+     "Fy": 191.22395568865073,
+     "dir_deg": 31.292439495628997
+    }
+   },
+   "root_moment": {
+    "root": "OutPlateV2 outer face y 12.5, at x of the post",
+    "M_inplane_max_Nm": 5.820130820584398,
+    "at_root_point": [
+     -170.5,
+     12.5
+    ],
+    "at_draw_mm": 145.46320175703733,
+    "arm_mm": 18.5,
+    "M_bound_Nm": 6.810935474618393
+   },
+   "parts": "2 new brackets on OutPlateV2 (+Y, -Y), seat z 20.0-23.0 or 9.0-14.0 (CAD-10), CableKnob moved",
+   "flags": [
+    "rear of x -164 near the body: taken from CAD-10 only; latch zone, clearance to TRIG-10 not checked (CAD-10: bracket 18.5 mm out from OutPlateV2, not drawn)"
+   ],
+   "work_err_mJ": -1.0083578622896994,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": 0.0,
+    "hi_mm": 1.0,
+    "width_mm": 1.0,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w25",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.9997688796404172,
+     "minTp_N": 23.00328740909542,
+     "E_J": 20.591015239232316,
+     "wrap_brace_deg": 151.76375809051171,
+     "brace_x": -38.17979824296239
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w25",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 1.006766511459857,
+     "minTp_N": 23.8058316800912,
+     "E_J": 20.92889714381212,
+     "wrap_brace_deg": 151.13193901371494,
+     "brace_x": -38.15456484456968
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w25",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0032715185275909,
+     "minTp_N": 23.4045951832952,
+     "E_J": 20.75959485641537,
+     "wrap_brace_deg": 151.44814515529785,
+     "brace_x": -38.16666178830057
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w25",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9962587202953747,
+     "minTp_N": 22.60190442285873,
+     "E_J": 20.423156606668172,
+     "wrap_brace_deg": 152.07879114941267,
+     "brace_x": -38.19397552465248
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w25",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.9927411634097242,
+     "minTp_N": 22.200439003062467,
+     "E_J": 20.25601724902004,
+     "wrap_brace_deg": 152.39325745619632,
+     "brace_x": -38.20916957699339
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w25",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.9856843623294353,
+     "minTp_N": 21.397270870074863,
+     "E_J": 19.92388952677903,
+     "wrap_brace_deg": 153.0205410941489,
+     "brace_x": -38.242630594063
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w25",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0022840604030345,
+     "minTp_N": 23.29805547266888,
+     "E_J": 20.711955363223307,
+     "wrap_brace_deg": 151.9705841024781,
+     "brace_x": -38.12351849406175
+    },
+    {
+     "name": "roomy_pair_for_B(-165,-15)|P1_w25",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9972497569745877,
+     "minTp_N": 22.708505236588852,
+     "E_J": 20.47044930910557,
+     "wrap_brace_deg": 151.55676923419088,
+     "brace_x": -38.236543320708506
+    }
+   ],
+   "gain_J": 0.828612575690137,
+   "gain_bolt_J": 0.5385981741985891,
+   "bound_by": "catch, strain 1.0 %"
+  },
+  {
+   "name": "B(-115,45)|P1_w30",
+   "carrier": "none",
+   "family": "P1_w30",
+   "x": -115.0,
+   "y": 45.0,
+   "Lp_half_mm": 197.8278816954029,
+   "Ls_mm": 92.04,
+   "width": 29.912,
+   "section": "30 mm strip ripped; scaled_25mm I 286 mm^4; rectangular I 312 mm^4 (bound)",
+   "stored_J": 24.649443596546863,
+   "stored_J_E30": 21.128094511325884,
+   "stored_J_E40": 28.170792681767843,
+   "fill": 0.3309080327427889,
+   "stroke_mm": 144.0834209760767,
+   "peak_E35": 516.994352993048,
+   "peak_E30": 443.138016851184,
+   "peak_E40": 590.8506891349119,
+   "strain_bend": 0.9935960601817805,
+   "strain_total": 0.9993188088229081,
+   "strain_str09": 0.9991767572738341,
+   "brace_x": -39.559579023923305,
+   "catch_margin": 1.5495790239233074,
+   "min_Tp": 48.10129699308305,
+   "min_Ts": 59.0706260836019,
+   "cam_rot": 104.24501469504463,
+   "wrap_brace": 134.01642548591653,
+   "wrap_full": 161.7363661923324,
+   "flat": false,
+   "hand_asbuilt": 133.60617642558555,
+   "hand_frozen": 117.46990911971322,
+   "post_axle_min": 55.26306856307892,
+   "keep_out_margin": 12.69801493126473,
+   "flange_to_cam_pitch": 14.19801493126473,
+   "region_edge_mm": null,
+   "post_to_primary": 16.51618818730063,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 580.7508935845548,
+    "strain_pct": null,
+    "Tp_N": 294.4655742523305,
+    "Ts_N": 406.5106638660712
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 368.08012844604485,
+    "at_draw_mm": 144.0834209760767,
+    "dir_deg": 52.13024106028393,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 59.185878209097744,
+     "Fx": 15.666621565295417,
+     "Fy": 57.07473300955486,
+     "dir_deg": 74.65075241714952
+    },
+    "full": {
+     "draw_mm": 144.0834209760767,
+     "Ts_N": 368.08012844604485,
+     "Fx": 225.9528446152141,
+     "Fy": 290.5654710511037,
+     "dir_deg": 52.13024106028393
+    }
+   },
+   "root_moment": {
+    "root": "OutPlateV2 outer face y 12.5, at x of the post",
+    "M_inplane_max_Nm": 7.343467449994458,
+    "at_root_point": [
+     -115.0,
+     12.5
+    ],
+    "at_draw_mm": 144.0834209760767,
+    "arm_mm": 32.5,
+    "M_bound_Nm": 11.962604174496457
+   },
+   "parts": "no carrier drawn (CAD-10): 2 new brackets from the OutPlateV2 face, 32.5 mm reach; wider stack: LimbClamp x4, LimbClampSpacer x4, M4x12 x8 (stack grown ~(w-25) per pair, CAD-10 section 4)",
+   "flags": [],
+   "work_err_mJ": -2.165452855646066,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": -0.25,
+    "hi_mm": 1.0,
+    "width_mm": 1.25,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "B(-115,45)|P1_w30",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.9993188088229082,
+     "minTp_N": 48.101296993082826,
+     "E_J": 24.649443596546398,
+     "wrap_brace_deg": 134.01642548593074,
+     "brace_x": -39.55957902391923
+    },
+    {
+     "name": "B(-115,45)|P1_w30",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 1.0053501017084174,
+     "minTp_N": 48.939728112444165,
+     "E_J": 24.959563102928357,
+     "wrap_brace_deg": 133.4546657409592,
+     "brace_x": -39.63485988822799
+    },
+    {
+     "name": "B(-115,45)|P1_w30",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0023358665901145,
+     "minTp_N": 48.520351246312664,
+     "E_J": 24.80419450529311,
+     "wrap_brace_deg": 133.73584923543729,
+     "brace_x": -39.596795565577736
+    },
+    {
+     "name": "B(-115,45)|P1_w30",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9962989896212616,
+     "minTp_N": 47.68256853788845,
+     "E_J": 24.495306664635056,
+     "wrap_brace_deg": 134.2964051266938,
+     "brace_x": -39.52321431776641
+    },
+    {
+     "name": "B(-115,45)|P1_w30",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.9932764755673132,
+     "minTp_N": 47.2641508449145,
+     "E_J": 24.341780037829594,
+     "wrap_brace_deg": 134.57579864726645,
+     "brace_x": -39.48768404598192
+    },
+    {
+     "name": "B(-115,45)|P1_w30",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.9872236031730204,
+     "minTp_N": 46.42823327950731,
+     "E_J": 24.036543229923325,
+     "wrap_brace_deg": 135.13286828037627,
+     "brace_x": -39.41911074611009
+    },
+    {
+     "name": "B(-115,45)|P1_w30",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 1.0015042621285228,
+     "minTp_N": 48.3878062314214,
+     "E_J": 24.758443409699765,
+     "wrap_brace_deg": 134.27026722788264,
+     "brace_x": -39.47184221095538
+    },
+    {
+     "name": "B(-115,45)|P1_w30",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.9971318570949826,
+     "minTp_N": 47.814393521309135,
+     "E_J": 24.540734853536915,
+     "wrap_brace_deg": 133.76218599452912,
+     "brace_x": -39.64797680834276
+    }
+   ],
+   "gain_J": 4.887040933004663,
+   "gain_bolt_J": 3.1765766064530307,
+   "bound_by": "R6 groove end (CAD-11), 1.9 deg inside, limb width at the stock, strain 1.0 %"
+  },
+  {
+   "name": "B(-115,45)|P2_w25",
+   "carrier": "none",
+   "family": "P2_w25",
+   "x": -115.0,
+   "y": 45.0,
+   "Lp_half_mm": 210.03288169540292,
+   "Ls_mm": 101.79,
+   "width": 25.0,
+   "section": "25 mm strip full width (factory edges); scaled_25mm I 239 mm^4; rectangular I 260 mm^4 (bound)",
+   "stored_J": 12.237118894153566,
+   "stored_J_E30": 10.488959052131628,
+   "stored_J_E40": 13.985278736175504,
+   "fill": 0.2941570302265942,
+   "stroke_mm": 140.8158270770886,
+   "peak_E35": 295.42583858298184,
+   "peak_E30": 253.2221473568416,
+   "peak_E40": 337.6295298091221,
+   "strain_bend": 0.7654270386410071,
+   "strain_total": 0.7694522366458666,
+   "strain_str09": 0.769084457792093,
+   "brace_x": -42.82717292291139,
+   "catch_margin": 4.817172922911389,
+   "min_Tp": 14.323475215273902,
+   "min_Ts": 17.248753154007037,
+   "cam_rot": 94.08843569018671,
+   "wrap_brace": 132.44973757163586,
+   "wrap_full": 157.17973074863417,
+   "flat": false,
+   "hand_asbuilt": 70.8688289380283,
+   "hand_frozen": 62.511208908015846,
+   "post_axle_min": 64.9984167298171,
+   "keep_out_margin": 22.433363098002907,
+   "flange_to_cam_pitch": 23.933363098002907,
+   "region_edge_mm": null,
+   "post_to_primary": 9.873077474020402,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 330.3223773849273,
+    "strain_pct": null,
+    "Tp_N": 172.88901777156408,
+    "Ts_N": 238.57745793213158
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 217.58394741279656,
+    "at_draw_mm": 140.8158270770886,
+    "dir_deg": 61.70574558252287,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 17.248753154007037,
+     "Fx": 3.500267394257035,
+     "Fy": 16.88986718528505,
+     "dir_deg": 78.2917249270583
+    },
+    "full": {
+     "draw_mm": 140.8158270770886,
+     "Ts_N": 217.58394741279656,
+     "Fx": 103.13477214001044,
+     "Fy": 191.58808143348256,
+     "dir_deg": 61.70574558252287
+    }
+   },
+   "root_moment": {
+    "root": "OutPlateV2 outer face y 12.5, at x of the post",
+    "M_inplane_max_Nm": 3.3518800945503395,
+    "at_root_point": [
+     -115.0,
+     12.5
+    ],
+    "at_draw_mm": 140.8158270770886,
+    "arm_mm": 32.5,
+    "M_bound_Nm": 7.071478290915889
+   },
+   "parts": "no carrier drawn (CAD-10): 2 new brackets from the OutPlateV2 face, 32.5 mm reach",
+   "flags": [],
+   "work_err_mJ": -1.035420733058956,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": -0.25,
+    "hi_mm": 1.0,
+    "width_mm": 1.25,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "B(-115,45)|P2_w25",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.769452236645865,
+     "minTp_N": 14.323475215276346,
+     "E_J": 12.237118894153546,
+     "wrap_brace_deg": 132.44973757163268,
+     "brace_x": -42.82717292291236
+    },
+    {
+     "name": "B(-115,45)|P2_w25",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 0.7757325297941783,
+     "minTp_N": 15.013659544312016,
+     "E_J": 12.438109405261908,
+     "wrap_brace_deg": 128.37314912805488,
+     "brace_x": -42.889735764115315
+    },
+    {
+     "name": "B(-115,45)|P2_w25",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7725931678848299,
+     "minTp_N": 14.668478393270473,
+     "E_J": 12.337451232221486,
+     "wrap_brace_deg": 132.170678440359,
+     "brace_x": -42.858130953216076
+    },
+    {
+     "name": "B(-115,45)|P2_w25",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.7663097593373507,
+     "minTp_N": 13.97869816531723,
+     "E_J": 12.137111433537827,
+     "wrap_brace_deg": 132.72821723398593,
+     "brace_x": -42.79705058237279
+    },
+    {
+     "name": "B(-115,45)|P2_w25",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.7631657603262488,
+     "minTp_N": 13.634143364946382,
+     "E_J": 12.037427892960359,
+     "wrap_brace_deg": 133.00612719283072,
+     "brace_x": -42.76776009081528
+    },
+    {
+     "name": "B(-115,45)|P2_w25",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.7568732891463402,
+     "minTp_N": 12.94568454188647,
+     "E_J": 11.839028740143629,
+     "wrap_brace_deg": 133.56027627973515,
+     "brace_x": -42.711674481982925
+    },
+    {
+     "name": "B(-115,45)|P2_w25",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7717346780138185,
+     "minTp_N": 14.59005424303391,
+     "E_J": 12.3089463564178,
+     "wrap_brace_deg": 132.70631036613804,
+     "brace_x": -42.727842703360395
+    },
+    {
+     "name": "B(-115,45)|P2_w25",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.767168646610463,
+     "minTp_N": 14.056253393893858,
+     "E_J": 12.165420289107576,
+     "wrap_brace_deg": 132.19274973910566,
+     "brace_x": -42.92718605614344
+    }
+   ],
+   "gain_J": -7.5252837693886345,
+   "gain_bolt_J": -4.891434450102612,
+   "bound_by": "R6 groove end (CAD-11), 0.4 deg inside, strain 0.77 %"
+  },
+  {
+   "name": "B(-115,45)|P2",
+   "carrier": "none",
+   "family": "P2",
+   "x": -115.0,
+   "y": 45.0,
+   "Lp_half_mm": 210.03288169540292,
+   "Ls_mm": 101.79,
+   "width": 30.0,
+   "section": "30 mm strip full width (factory edges); scaled_25mm I 287 mm^4; rectangular I 312 mm^4 (bound)",
+   "stored_J": 14.684542672984321,
+   "stored_J_E30": 12.58675086255799,
+   "stored_J_E40": 16.782334483410654,
+   "fill": 0.29415703022660006,
+   "stroke_mm": 140.81582707708668,
+   "peak_E35": 354.511006299577,
+   "peak_E30": 303.86657682820885,
+   "peak_E40": 405.15543577094513,
+   "strain_bend": 0.7654270386410056,
+   "strain_total": 0.769452236645865,
+   "strain_str09": 0.7690844577920914,
+   "brace_x": -42.827172922913306,
+   "catch_margin": 4.817172922913308,
+   "min_Tp": 17.188170258327144,
+   "min_Ts": 20.69850378480597,
+   "cam_rot": 94.0884356901926,
+   "wrap_brace": 132.44973757162967,
+   "wrap_full": 157.17973074863406,
+   "flat": false,
+   "hand_asbuilt": 85.04259472563395,
+   "hand_frozen": 75.01345068961876,
+   "post_axle_min": 64.99841672981718,
+   "keep_out_margin": 22.433363098002992,
+   "flange_to_cam_pitch": 23.933363098002992,
+   "region_edge_mm": null,
+   "post_to_primary": 9.873077474020446,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 396.3868528619159,
+    "strain_pct": null,
+    "Tp_N": 207.4668213258785,
+    "Ts_N": 286.29294951856
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 261.100736895355,
+    "at_draw_mm": 140.81582707708668,
+    "dir_deg": 61.705745582522965,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 20.69850378480597,
+     "Fx": 4.20032087310792,
+     "Fy": 20.26784062233964,
+     "dir_deg": 78.29172492705834
+    },
+    "full": {
+     "draw_mm": 140.81582707708668,
+     "Ts_N": 261.100736895355,
+     "Fx": 123.76172656801174,
+     "Fy": 229.90569772017847,
+     "dir_deg": 61.705745582522965
+    }
+   },
+   "root_moment": {
+    "root": "OutPlateV2 outer face y 12.5, at x of the post",
+    "M_inplane_max_Nm": 4.022256113460381,
+    "at_root_point": [
+     -115.0,
+     12.5
+    ],
+    "at_draw_mm": 140.81582707708668,
+    "arm_mm": 32.5,
+    "M_bound_Nm": 8.485773949099038
+   },
+   "parts": "no carrier drawn (CAD-10): 2 new brackets from the OutPlateV2 face, 32.5 mm reach; wider stack: LimbClamp x4, LimbClampSpacer x4, M4x12 x8 (stack grown ~(w-25) per pair, CAD-10 section 4)",
+   "flags": [],
+   "work_err_mJ": -1.2425048812527706,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": -0.25,
+    "hi_mm": 1.0,
+    "width_mm": 1.25,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "B(-115,45)|P2",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.769452236645865,
+     "minTp_N": 17.188170258331617,
+     "E_J": 14.684542672984259,
+     "wrap_brace_deg": 132.44973757163268,
+     "brace_x": -42.82717292291236
+    },
+    {
+     "name": "B(-115,45)|P2",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 0.7757325297941783,
+     "minTp_N": 18.01639145317442,
+     "E_J": 14.925731286314292,
+     "wrap_brace_deg": 128.37314912805488,
+     "brace_x": -42.889735764115315
+    },
+    {
+     "name": "B(-115,45)|P2",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7725931678848299,
+     "minTp_N": 17.60217407192457,
+     "E_J": 14.804941478665786,
+     "wrap_brace_deg": 132.170678440359,
+     "brace_x": -42.858130953216076
+    },
+    {
+     "name": "B(-115,45)|P2",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.7663097593373507,
+     "minTp_N": 16.774437798380678,
+     "E_J": 14.564533720245393,
+     "wrap_brace_deg": 132.72821723398593,
+     "brace_x": -42.79705058237279
+    },
+    {
+     "name": "B(-115,45)|P2",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.7631657603262488,
+     "minTp_N": 16.36097203793566,
+     "E_J": 14.444913471552434,
+     "wrap_brace_deg": 133.00612719283072,
+     "brace_x": -42.76776009081528
+    },
+    {
+     "name": "B(-115,45)|P2",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.7568732891463402,
+     "minTp_N": 15.534821450263767,
+     "E_J": 14.206834488172358,
+     "wrap_brace_deg": 133.56027627973515,
+     "brace_x": -42.711674481982925
+    },
+    {
+     "name": "B(-115,45)|P2",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7717346780138185,
+     "minTp_N": 17.508065091640695,
+     "E_J": 14.770735627701363,
+     "wrap_brace_deg": 132.70631036613804,
+     "brace_x": -42.727842703360395
+    },
+    {
+     "name": "B(-115,45)|P2",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.767168646610463,
+     "minTp_N": 16.86750407267263,
+     "E_J": 14.598504346929094,
+     "wrap_brace_deg": 132.19274973910566,
+     "brace_x": -42.92718605614344
+    }
+   ],
+   "gain_J": -5.077859990557879,
+   "gain_bolt_J": -3.3006089938626215,
+   "bound_by": "R6 groove end (CAD-11), 0.4 deg inside, strain 0.77 %"
+  },
+  {
+   "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2_w25",
+   "carrier": "between",
+   "family": "P2_w25",
+   "x": -102.47,
+   "y": 60.18,
+   "Lp_half_mm": 208.07388169540292,
+   "Ls_mm": 84.28,
+   "width": 25.0,
+   "section": "25 mm strip full width (factory edges); scaled_25mm I 239 mm^4; rectangular I 260 mm^4 (bound)",
+   "stored_J": 12.074232242999532,
+   "stored_J_E30": 10.349341922571028,
+   "stored_J_E40": 13.799122563428035,
+   "fill": 0.30115769040484675,
+   "stroke_mm": 141.50616235359246,
+   "peak_E35": 283.3284685452751,
+   "peak_E30": 242.8529730388072,
+   "peak_E40": 323.8039640517429,
+   "strain_bend": 0.7661513607522733,
+   "strain_total": 0.7699293471393062,
+   "strain_str09": 0.7694611803134408,
+   "brace_x": -42.13683764640755,
+   "catch_margin": 4.126837646407552,
+   "min_Tp": 16.9396567789026,
+   "min_Ts": 20.135048972759886,
+   "cam_rot": 96.24434589969712,
+   "wrap_brace": 133.74246116246664,
+   "wrap_full": 160.62198467533182,
+   "flat": false,
+   "hand_asbuilt": 68.50155421437479,
+   "hand_frozen": 60.374899554693556,
+   "post_axle_min": 45.88332969271087,
+   "keep_out_margin": 3.318276060896686,
+   "flange_to_cam_pitch": 4.818276060896686,
+   "region_edge_mm": 0.2962742191231039,
+   "post_to_primary": 15.608915414452602,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 317.07088289017645,
+    "strain_pct": null,
+    "Tp_N": 166.02624249319604,
+    "Ts_N": 227.49883939452425
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 208.15246689507669,
+    "at_draw_mm": 141.50616235359246,
+    "dir_deg": 67.56262500256301,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 20.138490926846025,
+     "Fx": 1.613718899981347,
+     "Fy": 20.073732291791245,
+     "dir_deg": 85.40390010870007
+    },
+    "full": {
+     "draw_mm": 141.50616235359246,
+     "Ts_N": 208.15246689507669,
+     "Fx": 79.44625811540651,
+     "Fy": 192.39475446582787,
+     "dir_deg": 67.56262500256301
+    }
+   },
+   "root_moment": {
+    "root": "RiserLeft front edge x -235.64 (y 0.20-6.07, CAD-10 riser outline)",
+    "M_inplane_max_Nm": 21.32237242558965,
+    "at_root_point": [
+     -235.64,
+     6.07
+    ],
+    "at_draw_mm": 141.50616235359246,
+    "arm_mm": 146.05426833886094,
+    "M_bound_Nm": 30.401556255289396,
+    "alt": {
+     "root": "OutPlateV2 outer face y 12.5, at x of the post (CAD-10's root for B(-115, 45))",
+     "M_inplane_max_Nm": 3.787997586942582,
+     "at_root_point": [
+      -102.47,
+      12.5
+     ],
+     "at_draw_mm": 141.50616235359246,
+     "arm_mm": 47.68,
+     "M_bound_Nm": 9.924709621557257
+    }
+   },
+   "parts": "2 new brackets from RiserLeft/RiserRight (front edge x -235.64), CableKnob moved",
+   "flags": [],
+   "work_err_mJ": -1.2845091058402147,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": -0.25,
+    "hi_mm": 1.0,
+    "width_mm": 1.25,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2_w25",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.7699293471393074,
+     "minTp_N": 16.939656778917183,
+     "E_J": 12.07423224299916,
+     "wrap_brace_deg": 133.74246116248275,
+     "brace_x": -42.136837646402
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2_w25",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 0.776000522160784,
+     "minTp_N": 17.598720977271576,
+     "E_J": 12.26290542115981,
+     "wrap_brace_deg": 133.20963732688247,
+     "brace_x": -42.19298701366723
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2_w25",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7729654433740939,
+     "minTp_N": 17.269041904327565,
+     "E_J": 12.168404859837267,
+     "wrap_brace_deg": 133.47626748821938,
+     "brace_x": -42.164535231239945
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2_w25",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.766892257006558,
+     "minTp_N": 16.61055746670493,
+     "E_J": 11.980385807974963,
+     "wrap_brace_deg": 134.00822576753492,
+     "brace_x": -42.10989280366701
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2_w25",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.7638541957896461,
+     "minTp_N": 16.2817471327351,
+     "E_J": 11.886863803930854,
+     "wrap_brace_deg": 134.27356855331317,
+     "brace_x": -42.0837072621625
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2_w25",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.757775259550266,
+     "minTp_N": 15.624973591622703,
+     "E_J": 11.700786228516051,
+     "wrap_brace_deg": 134.80301743483227,
+     "brace_x": -42.03357322762285
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2_w25",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7721425275272567,
+     "minTp_N": 17.187477028993765,
+     "E_J": 12.141521657714597,
+     "wrap_brace_deg": 134.00146828500866,
+     "brace_x": -42.04096047125511
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2_w25",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.7677155793753709,
+     "minTp_N": 16.691128276609835,
+     "E_J": 12.0070814654588,
+     "wrap_brace_deg": 133.48308761698934,
+     "brace_x": -42.233397248957054
+    }
+   ],
+   "gain_J": -7.688170420542669,
+   "gain_bolt_J": -4.997310773352734,
+   "bound_by": "CAD-10 region edge, R6 groove end (CAD-11), 1.7 deg inside, strain 0.77 %"
+  },
+  {
+   "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2",
+   "carrier": "between",
+   "family": "P2",
+   "x": -102.47,
+   "y": 60.18,
+   "Lp_half_mm": 208.07388169540292,
+   "Ls_mm": 84.28,
+   "width": 30.0,
+   "section": "30 mm strip full width (factory edges); scaled_25mm I 287 mm^4; rectangular I 312 mm^4 (bound)",
+   "stored_J": 14.489078691599875,
+   "stored_J_E30": 12.419210307085608,
+   "stored_J_E40": 16.55894707611414,
+   "fill": 0.30115769040486495,
+   "stroke_mm": 141.50616235358802,
+   "peak_E35": 339.9941622543305,
+   "peak_E30": 291.423567646569,
+   "peak_E40": 388.564756862092,
+   "strain_bend": 0.7661513607522741,
+   "strain_total": 0.7699293471393069,
+   "strain_str09": 0.7694611803134416,
+   "brace_x": -42.13683764641199,
+   "catch_margin": 4.1268376464119925,
+   "min_Tp": 20.327588134665337,
+   "min_Ts": 24.162058767312015,
+   "cam_rot": 96.2443458997098,
+   "wrap_brace": 133.7424611624542,
+   "wrap_full": 160.62198467533182,
+   "flat": false,
+   "hand_asbuilt": 82.20186505724946,
+   "hand_frozen": 72.44987946563232,
+   "post_axle_min": 45.883329692710845,
+   "keep_out_margin": 3.3182760608966575,
+   "flange_to_cam_pitch": 4.8182760608966575,
+   "region_edge_mm": 0.2962742191231039,
+   "post_to_primary": 15.608915414452603,
+   "rear_stop": {
+    "string_x_B": -185.44,
+    "holder": "hook_outer",
+    "hook_N": 380.4850594682123,
+    "strain_pct": null,
+    "Tp_N": 199.23149099183556,
+    "Ts_N": 272.9986072734294
+   },
+   "cable_on_post": {
+    "peak_Ts_N": 249.78296027409215,
+    "at_draw_mm": 141.50616235358802,
+    "dir_deg": 67.56262500256297,
+    "brace": {
+     "draw_mm": 0.0,
+     "Ts_N": 24.166189112192097,
+     "Fx": 1.9364626799753895,
+     "Fy": 24.088478750126466,
+     "dir_deg": 85.40390010870095
+    },
+    "full": {
+     "draw_mm": 141.50616235358802,
+     "Ts_N": 249.78296027409215,
+     "Fx": 95.33550973848804,
+     "Fy": 230.87370535899348,
+     "dir_deg": 67.56262500256297
+    }
+   },
+   "root_moment": {
+    "root": "RiserLeft front edge x -235.64 (y 0.20-6.07, CAD-10 riser outline)",
+    "M_inplane_max_Nm": 25.586846910707568,
+    "at_root_point": [
+     -235.64,
+     6.07
+    ],
+    "at_draw_mm": 141.50616235358802,
+    "arm_mm": 146.05426833886094,
+    "M_bound_Nm": 36.4818675063473,
+    "alt": {
+     "root": "OutPlateV2 outer face y 12.5, at x of the post (CAD-10's root for B(-115, 45))",
+     "M_inplane_max_Nm": 4.54559710433111,
+     "at_root_point": [
+      -102.47,
+      12.5
+     ],
+     "at_draw_mm": 141.50616235358802,
+     "arm_mm": 47.68,
+     "M_bound_Nm": 11.909651545868714
+    }
+   },
+   "parts": "2 new brackets from RiserLeft/RiserRight (front edge x -235.64), CableKnob moved; wider stack: LimbClamp x4, LimbClampSpacer x4, M4x12 x8 (stack grown ~(w-25) per pair, CAD-10 section 4)",
+   "flags": [],
+   "work_err_mJ": -1.541410930098408,
+   "flange_R": 7.5,
+   "tol_window": {
+    "lo_mm": -0.25,
+    "hi_mm": 1.0,
+    "width_mm": 1.25,
+    "nominal_ok": true
+   },
+   "tol_rows": [
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2",
+     "which": "nominal",
+     "d": 0.0,
+     "status": "ok",
+     "eps": 0.7699293471393074,
+     "minTp_N": 20.327588134700623,
+     "E_J": 14.489078691598996,
+     "wrap_brace_deg": 133.74246116248275,
+     "brace_x": -42.136837646402
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2",
+     "which": "cable",
+     "d": -0.5,
+     "status": "ok",
+     "eps": 0.776000522160784,
+     "minTp_N": 21.118465172725898,
+     "E_J": 14.715486505391773,
+     "wrap_brace_deg": 133.20963732688247,
+     "brace_x": -42.19298701366723
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2",
+     "which": "cable",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7729654433740939,
+     "minTp_N": 20.72285028519308,
+     "E_J": 14.602085831804724,
+     "wrap_brace_deg": 133.47626748821938,
+     "brace_x": -42.164535231239945
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2",
+     "which": "cable",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.766892257006558,
+     "minTp_N": 19.932668960045916,
+     "E_J": 14.376462969569957,
+     "wrap_brace_deg": 134.00822576753492,
+     "brace_x": -42.10989280366701
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2",
+     "which": "cable",
+     "d": 0.5,
+     "status": "ok",
+     "eps": 0.7638541957896461,
+     "minTp_N": 19.538096559282124,
+     "E_J": 14.264236564717027,
+     "wrap_brace_deg": 134.27356855331317,
+     "brace_x": -42.0837072621625
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2",
+     "which": "cable",
+     "d": 1.0,
+     "status": "ok",
+     "eps": 0.757775259550266,
+     "minTp_N": 18.74996830994725,
+     "E_J": 14.040943474219265,
+     "wrap_brace_deg": 134.80301743483227,
+     "brace_x": -42.03357322762285
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2",
+     "which": "primary",
+     "d": -0.25,
+     "status": "ok",
+     "eps": 0.7721425275272567,
+     "minTp_N": 20.624972434792525,
+     "E_J": 14.569825989257517,
+     "wrap_brace_deg": 134.00146828500866,
+     "brace_x": -42.04096047125511
+    },
+    {
+     "name": "nearest_to_B(-95,60)_whatif12_-95_60|P2",
+     "which": "primary",
+     "d": 0.25,
+     "status": "ok",
+     "eps": 0.7677155793753709,
+     "minTp_N": 20.02935393193181,
+     "E_J": 14.408497758550563,
+     "wrap_brace_deg": 133.48308761698934,
+     "brace_x": -42.233397248957054
+    }
+   ],
+   "gain_J": -5.273323971942325,
+   "gain_bolt_J": -3.4276605817625114,
+   "bound_by": "CAD-10 region edge, R6 groove end (CAD-11), 1.7 deg inside, strain 0.77 %"
+  }
+ ],
+ "convergence": {
+  "slot|P1_w30": {
+   "None": -94.63972163810254,
+   "1.0": 19.81460073216021
+  },
+  "slot|P1_w25": {
+   "None": -94.63972163810254,
+   "1.0": 19.81460073216021
+  },
+  "slot|P2": {
+   "None": -1000.0,
+   "0.5": -95.19815086517418,
+   "0.25": -95.17351478309926,
+   "0.125": -95.16696187817429
+  },
+  "ear|P1_w30": {
+   "None": -94.63972163810254,
+   "1.0": 19.849066902837578,
+   "0.5": 19.857987813303204,
+   "0.25": 19.908598493638685
+  },
+  "ear|P1_w25": {
+   "None": -94.63972163810254,
+   "1.0": 19.849066902837578,
+   "0.5": 19.857987813303204,
+   "0.25": 19.908598493638685
+  },
+  "ear|P2": {
+   "None": -1000.0,
+   "0.5": -95.15192913425736
+  },
+  "body|P1_w30|seed0": {
+   "None": 24.7085759738943
+  },
+  "body|P1_w30|seed1": {
+   "None": 22.588668924960892,
+   "2.5": 24.69652569169769,
+   "0.625": 24.767343847107472,
+   "0.3125": 24.823524771978732
+  },
+  "body|P1_w25|seed0": {
+   "None": 22.19495542933497,
+   "0.3125": 22.22469042343256
+  },
+  "body|P1_w25|seed1": {
+   "None": 20.59123629914857,
+   "1.25": 20.84640860878663,
+   "0.3125": 20.864218225676346
+  },
+  "body|P2|seed0": {
+   "None": 15.321635660601194,
+   "5.0": 15.349356037712608,
+   "1.25": 15.412211312398142
+  },
+  "between|P1_w30|seed0": {
+   "None": 24.64971283658461,
+   "0.625": 24.651731044042677
+  },
+  "between|P1_w30|seed1": {
+   "None": 18.021276570314534,
+   "1.25": 18.037355113768683,
+   "0.3125": 18.04162118192279
+  },
+  "between|P1_w25|seed0": {
+   "None": 21.772712634938554
+  },
+  "between|P1_w25|seed1": {
+   "None": 18.04162118192279
+  },
+  "between|P2|seed0": {
+   "None": 15.662959932214127,
+   "2.5": 15.791529351748967,
+   "0.625": 15.888261387779744
+  },
+  "between|P2|seed1": {
+   "None": 14.78478926198833,
+   "5.0": 15.414907190862783,
+   "1.25": 15.487176618074578
+  },
+  "body|P2_w25|seed0": {
+   "None": 12.791694317051212,
+   "1.25": 12.800827579992612
+  },
+  "between|P2_w25|seed0": {
+   "None": 13.110033200575595,
+   "5.0": 13.141033006850233,
+   "0.625": 13.181784371038837
+  },
+  "between|P2_w25|seed1": {
+   "None": 12.866853930901936,
+   "1.25": 12.873679525656376
+  },
+  "roomy_pair_for_B(-165,-15)|P1_w30": {
+   "None": 20.519484713692652,
+   "0": 20.59123629914857
+  },
+  "roomy_pair_for_B(-165,-15)|P1_w25": {
+   "None": 20.519484713692652,
+   "0": 20.59123629914857
+  },
+  "roomy_pair_for_B(-165,-15)|P2": {
+   "None": -1000.0
+  },
+  "B(-115,45)|P1_w30": {
+   "None": 24.55874053629855,
+   "0": 24.64971283658461
+  },
+  "B(-115,45)|P1_w25": {
+   "None": -1000.0
+  },
+  "B(-115,45)|P2": {
+   "None": -94.70696958483651,
+   "0": 14.684542672984259
+  },
+  "nearest_to_B(-95,60)_whatif12_-95_60|P1_w30": {
+   "None": -1000.0
+  },
+  "nearest_to_B(-95,60)_whatif12_-95_60|P1_w25": {
+   "None": -1000.0
+  },
+  "nearest_to_B(-95,60)_whatif12_-95_60|P2": {
+   "None": -94.94685289442323,
+   "0": 14.489078691598996
+  },
+  "nearest_to_B(-95,67.5)_whatif12_-95_60|P1_w30": {
+   "None": -1000.0
+  },
+  "nearest_to_B(-95,67.5)_whatif12_-95_60|P1_w25": {
+   "None": -1000.0
+  },
+  "nearest_to_B(-95,67.5)_whatif12_-95_60|P2": {
+   "None": -1000.0
+  },
+  "nearest_to_B(-95,67.5)_hand_-95_75|P1_w30": {
+   "None": -1000.0
+  },
+  "nearest_to_B(-95,67.5)_hand_-95_75|P1_w25": {
+   "None": -1000.0
+  },
+  "nearest_to_B(-95,67.5)_hand_-95_75|P2": {
+   "None": -1000.0
+  },
+  "nearest_to_B(-95,75)_hand_-95_75|P1_w30": {
+   "None": -1000.0
+  },
+  "nearest_to_B(-95,75)_hand_-95_75|P1_w25": {
+   "None": -1000.0
+  },
+  "nearest_to_B(-95,75)_hand_-95_75|P2": {
+   "None": -1000.0
+  }
+ },
+ "no_reachable_build": {
+  "slot|P2": {
+   "E": -95.16696187817429,
+   "x": -188.309,
+   "y": 27.644,
+   "ls": 143.02,
+   "why": "",
+   "flat": null
+  },
+  "ear|P2": {
+   "E": -95.15192913425736,
+   "x": -187.69,
+   "y": 27.18,
+   "ls": 143.02,
+   "why": "",
+   "flat": null
+  },
+  "roomy_pair_for_B(-165,-15)|P2": {
+   "E": -1000.0,
+   "x": -170.5,
+   "y": 31.0,
+   "ls": 141.26,
+   "why": "strain: no non-slack solve at or under 0.77 % (Table 5)",
+   "flat": true
+  },
+  "B(-115,45)|P1_w25": {
+   "E": -1000.0,
+   "x": -115.0,
+   "y": 45.0,
+   "ls": 94.29,
+   "why": "width",
+   "flat": false
+  },
+  "nearest_to_B(-95,60)_whatif12_-95_60|P1_w30": {
+   "E": -1000.0,
+   "x": -102.47,
+   "y": 60.18,
+   "ls": 70.78,
+   "why": "cam_keep_out_STR02",
+   "flat": null
+  },
+  "nearest_to_B(-95,60)_whatif12_-95_60|P1_w25": {
+   "E": -1000.0,
+   "x": -102.47,
+   "y": 60.18,
+   "ls": 70.78,
+   "why": "cam_keep_out_STR02",
+   "flat": null
+  },
+  "nearest_to_B(-95,67.5)_whatif12_-95_60|P1_w30": {
+   "E": -1000.0,
+   "x": -101.44,
+   "y": 68.49,
+   "ls": 58.98,
+   "why": "cam_keep_out_STR02",
+   "flat": null
+  },
+  "nearest_to_B(-95,67.5)_whatif12_-95_60|P1_w25": {
+   "E": -1000.0,
+   "x": -101.44,
+   "y": 68.49,
+   "ls": 58.98,
+   "why": "cam_keep_out_STR02",
+   "flat": null
+  },
+  "nearest_to_B(-95,67.5)_whatif12_-95_60|P2": {
+   "E": -1000.0,
+   "x": -101.44,
+   "y": 68.49,
+   "ls": 58.98,
+   "why": "cam_keep_out_STR02",
+   "flat": null
+  },
+  "nearest_to_B(-95,67.5)_hand_-95_75|P1_w30": {
+   "E": -1000.0,
+   "x": -101.3,
+   "y": 67.78,
+   "ls": 58.98,
+   "why": "cam_keep_out_STR02",
+   "flat": null
+  },
+  "nearest_to_B(-95,67.5)_hand_-95_75|P1_w25": {
+   "E": -1000.0,
+   "x": -101.3,
+   "y": 67.78,
+   "ls": 58.98,
+   "why": "cam_keep_out_STR02",
+   "flat": null
+  },
+  "nearest_to_B(-95,67.5)_hand_-95_75|P2": {
+   "E": -1000.0,
+   "x": -101.3,
+   "y": 67.78,
+   "ls": 58.98,
+   "why": "cam_keep_out_STR02",
+   "flat": null
+  },
+  "nearest_to_B(-95,75)_hand_-95_75|P1_w30": {
+   "E": -1000.0,
+   "x": -100.53,
+   "y": 75.43,
+   "ls": 58.98,
+   "why": "cam_keep_out_STR02",
+   "flat": null
+  },
+  "nearest_to_B(-95,75)_hand_-95_75|P1_w25": {
+   "E": -1000.0,
+   "x": -100.53,
+   "y": 75.43,
+   "ls": 58.98,
+   "why": "cam_keep_out_STR02",
+   "flat": null
+  },
+  "nearest_to_B(-95,75)_hand_-95_75|P2": {
+   "E": -1000.0,
+   "x": -100.53,
+   "y": 75.43,
+   "ls": 58.98,
+   "why": "cam_keep_out_STR02",
+   "flat": null
+  }
+ },
+ "slack_edge": {
+  "slot": {
+   "x": -189.147,
+   "y": 27.39,
+   "Ls": 145.02,
+   "eps_edge": 0.7377909384406971,
+   "E30_J": 14.816572831089948,
+   "wrap_brace": 53.1641756020679,
+   "flat": true
+  },
+  "slot_reachable": {
+   "x": -188.187,
+   "y": 27.677,
+   "Ls": 158.02,
+   "eps_edge": 0.8415194438185604,
+   "E30_J": 19.35644648023607,
+   "wrap_brace": 141.09706152762618,
+   "flat": false
+  },
+  "ear": {
+   "x": -189.147,
+   "y": 27.39,
+   "Ls": 145.02,
+   "eps_edge": 0.7377909384406971,
+   "E30_J": 14.816572831089948,
+   "wrap_brace": 53.1641756020679,
+   "flat": true
+  },
+  "ear_reachable": {
+   "x": -188.187,
+   "y": 27.677,
+   "Ls": 158.02,
+   "eps_edge": 0.8415194438185604,
+   "E30_J": 19.35644648023607,
+   "wrap_brace": 141.09706152762618,
+   "flat": false
+  },
+  "body": {
+   "x": -135.0,
+   "y": 45.0,
+   "Ls": 129.235,
+   "eps_edge": 0.7047342803997172,
+   "E30_J": 12.63993556071307,
+   "wrap_brace": 177.8808385711249,
+   "flat": false
+  },
+  "body_reachable": {
+   "x": -135.0,
+   "y": 45.0,
+   "Ls": 129.235,
+   "eps_edge": 0.7047342803997172,
+   "E30_J": 12.63993556071307,
+   "wrap_brace": 177.8808385711249,
+   "flat": false
+  },
+  "between": {
+   "x": -105.0,
+   "y": 75.0,
+   "Ls": 87.984,
+   "eps_edge": 0.6296481571117086,
+   "E30_J": 9.789590881613792,
+   "wrap_brace": 163.76388411997607,
+   "flat": false
+  },
+  "between_reachable": {
+   "x": -105.0,
+   "y": 75.0,
+   "Ls": 87.984,
+   "eps_edge": 0.6296481571117086,
+   "E30_J": 9.789590881613792,
+   "wrap_brace": 163.76388411997607,
+   "flat": false
+  },
+  "roomy_pair_for_B(-165,-15)": {
+   "x": -170.5,
+   "y": 31.0,
+   "Ls": 135.26,
+   "eps_edge": 0.7811633679407353,
+   "E30_J": 16.247097137798747,
+   "wrap_brace": 54.205930738662396,
+   "flat": true
+  },
+  "B(-115,45)": null,
+  "nearest_to_B(-95,60)_whatif12_-95_60": null,
+  "nearest_to_B(-95,67.5)_whatif12_-95_60": null,
+  "nearest_to_B(-95,67.5)_hand_-95_75": null,
+  "nearest_to_B(-95,75)_hand_-95_75": null
+ },
+ "hand_at_today": [
+  {
+   "carrier": "slot",
+   "family": "P1_w30",
+   "x": -188.19,
+   "y": 27.68,
+   "Ls": 165.02,
+   "Lp": 187.51088169540293,
+   "width": 20.39062276381539,
+   "E_J": 19.644780954273767,
+   "fill": 0.2612004289233384,
+   "hand_frozen_N": 100.75628721283209,
+   "peak_N": 517.0,
+   "strain": 0.998583330526644
+  },
+  {
+   "carrier": "slot",
+   "family": "P1_w25",
+   "x": -188.19,
+   "y": 27.68,
+   "Ls": 165.02,
+   "Lp": 187.51088169540293,
+   "width": 20.39062276381539,
+   "E_J": 19.644780954273767,
+   "fill": 0.2612004289233384,
+   "hand_frozen_N": 100.75628721283209,
+   "peak_N": 517.0,
+   "strain": 0.998583330526644
+  },
+  {
+   "carrier": "slot",
+   "family": "P2",
+   "none": true
+  },
+  {
+   "carrier": "slot",
+   "family": "P2_w25",
+   "none": true
+  },
+  {
+   "carrier": "ear",
+   "family": "P1_w30",
+   "x": -188.19,
+   "y": 27.68,
+   "Ls": 165.02,
+   "Lp": 187.51088169540293,
+   "width": 20.39062276381539,
+   "E_J": 19.644780954273767,
+   "fill": 0.2612004289233384,
+   "hand_frozen_N": 100.75628721283209,
+   "peak_N": 517.0,
+   "strain": 0.998583330526644
+  },
+  {
+   "carrier": "ear",
+   "family": "P1_w25",
+   "x": -188.19,
+   "y": 27.68,
+   "Ls": 165.02,
+   "Lp": 187.51088169540293,
+   "width": 20.39062276381539,
+   "E_J": 19.644780954273767,
+   "fill": 0.2612004289233384,
+   "hand_frozen_N": 100.75628721283209,
+   "peak_N": 517.0,
+   "strain": 0.998583330526644
+  },
+  {
+   "carrier": "ear",
+   "family": "P2",
+   "none": true
+  },
+  {
+   "carrier": "ear",
+   "family": "P2_w25",
+   "none": true
+  },
+  {
+   "carrier": "body",
+   "family": "P1_w30",
+   "x": -150.0,
+   "y": 45.0,
+   "Ls": 131.197,
+   "Lp": 177.39688169540293,
+   "width": 21.075326503563456,
+   "E_J": 19.708507104646323,
+   "fill": 0.2619876879463057,
+   "hand_frozen_N": 98.09534816793041,
+   "peak_N": 517.0,
+   "strain": 0.9987026635400952
+  },
+  {
+   "carrier": "body",
+   "family": "P1_w25",
+   "x": -150.0,
+   "y": 45.0,
+   "Ls": 131.197,
+   "Lp": 177.39688169540293,
+   "width": 21.075326503563456,
+   "E_J": 19.708507104646323,
+   "fill": 0.2619876879463057,
+   "hand_frozen_N": 98.09534816793041,
+   "peak_N": 517.0,
+   "strain": 0.9987026635400952
+  },
+  {
+   "carrier": "body",
+   "family": "P2",
+   "x": -143.75,
+   "y": 45.0,
+   "Ls": 132.492,
+   "Lp": 191.16988169540292,
+   "width": 30.0,
+   "E_J": 15.412211312398142,
+   "fill": 0.2386320622621883,
+   "hand_frozen_N": 82.67560027164367,
+   "peak_N": 450.32860792555346,
+   "strain": 0.769906158442871
+  },
+  {
+   "carrier": "body",
+   "family": "P2_w25",
+   "x": -142.5,
+   "y": 43.75,
+   "Ls": 133.492,
+   "Lp": 189.8988816954029,
+   "width": 25.0,
+   "E_J": 12.800827579992612,
+   "fill": 0.2416653407818475,
+   "hand_frozen_N": 68.40655476764418,
+   "peak_N": 369.3588389528704,
+   "strain": 0.7699554800893558
+  },
+  {
+   "carrier": "between",
+   "family": "P1_w30",
+   "x": -115.0,
+   "y": 61.25,
+   "Ls": 80.3,
+   "Lp": 195.90788169540292,
+   "width": 24.101350962048144,
+   "E_J": 21.203516579006386,
+   "fill": 0.28255186905429946,
+   "hand_frozen_N": 100.81369795781234,
+   "peak_N": 517.0,
+   "strain": 0.9975846475627398
+  },
+  {
+   "carrier": "between",
+   "family": "P1_w25",
+   "x": -115.0,
+   "y": 61.25,
+   "Ls": 80.3,
+   "Lp": 195.90788169540292,
+   "width": 24.101350962048144,
+   "E_J": 21.203516579006386,
+   "fill": 0.28255186905429946,
+   "hand_frozen_N": 100.81369795781234,
+   "peak_N": 517.0,
+   "strain": 0.9975846475627398
+  },
+  {
+   "carrier": "between",
+   "family": "P2",
+   "x": -118.75,
+   "y": 80.0,
+   "Ls": 86.934,
+   "Lp": 195.8758816954029,
+   "width": 30.0,
+   "E_J": 15.892674669278133,
+   "fill": 0.2013228387970422,
+   "hand_frozen_N": 86.62271928347076,
+   "peak_N": 549.0454636653653,
+   "strain": 0.7685124840553785
+  },
+  {
+   "carrier": "between",
+   "family": "P2_w25",
+   "x": -118.75,
+   "y": 78.125,
+   "Ls": 87.434,
+   "Lp": 196.68788169540292,
+   "width": 25.0,
+   "E_J": 13.181784371038837,
+   "fill": 0.20878074877921907,
+   "hand_frozen_N": 70.97352509068625,
+   "peak_N": 438.7507279436235,
+   "strain": 0.7696342024426084
+  }
+ ],
+ "slack_sensitivity_P2": {
+  "between": {
+   "0.0": {
+    "E_J": 16.10874326918207,
+    "x": -118.75,
+    "y": 82.5,
+    "Ls": 82.934,
+    "dLp": 32.773,
+    "width": 30.0,
+    "brace_min_N": 3.563851954669049,
+    "strain": 0.7684984591948216
+   },
+   "5.0": {
+    "E_J": 15.892674669278133,
+    "x": -118.75,
+    "y": 80.0,
+    "Ls": 86.934,
+    "dLp": 29.38,
+    "width": 30.0,
+    "brace_min_N": 5.14663761836563,
+    "strain": 0.7685124840553785
+   },
+   "10.0": {
+    "E_J": 15.471336319594249,
+    "x": -113.75,
+    "y": 77.5,
+    "Ls": 82.934,
+    "dLp": 31.878,
+    "width": 30.0,
+    "brace_min_N": 10.288677413746834,
+    "strain": 0.7684916490310065
+   },
+   "15.0": {
+    "E_J": 14.78478926198833,
+    "x": -120.0,
+    "y": 45.0,
+    "Ls": 103.941,
+    "dLp": 43.931,
+    "width": 30.0,
+    "brace_min_N": 15.1273342363511,
+    "strain": 0.7684816509742401
+   },
+   "20.0": {
+    "E_J": 14.489078691598996,
+    "x": -102.47,
+    "y": 60.18,
+    "Ls": 84.28,
+    "dLp": 41.578,
+    "width": 30.0,
+    "brace_min_N": 20.327588134700623,
+    "strain": 0.7699293471393074
+   },
+   "40.0": null
+  },
+  "body": {
+   "0.0": {
+    "E_J": 15.547408765747338,
+    "x": -148.125,
+    "y": 48.125,
+    "Ls": 124.49199999999999,
+    "dLp": 36.932,
+    "width": 30.0,
+    "brace_min_N": 1.0157201590241918,
+    "strain": 0.7692234212546671
+   },
+   "5.0": {
+    "E_J": 15.412211312398142,
+    "x": -143.75,
+    "y": 45.0,
+    "Ls": 132.492,
+    "dLp": 24.674,
+    "width": 30.0,
+    "brace_min_N": 5.0935734150281835,
+    "strain": 0.769906158442871
+   },
+   "10.0": {
+    "E_J": 14.959691951953925,
+    "x": -135.0,
+    "y": 30.0,
+    "Ls": 124.787,
+    "dLp": 43.623,
+    "width": 30.0,
+    "brace_min_N": 12.195293608510205,
+    "strain": 0.7693609210903583
+   },
+   "15.0": null,
+   "20.0": null,
+   "40.0": null
+  },
+  "slot": {
+   "0.0": null,
+   "5.0": null,
+   "10.0": null,
+   "15.0": null,
+   "20.0": null,
+   "40.0": null
+  },
+  "ear": {
+   "0.0": null,
+   "5.0": null,
+   "10.0": null,
+   "15.0": null,
+   "20.0": null,
+   "40.0": null
+  }
+ },
+ "slack_sensitivity_P1_w30": {
+  "between": {
+   "0.0": {
+    "E_J": 24.651731044042677,
+    "x": -115.0,
+    "y": 45.0,
+    "Ls": 91.54,
+    "dLp": 32.046,
+    "width": 29.91706163983698,
+    "brace_min_N": 48.1283415582794,
+    "strain": 0.9991105893664283
+   },
+   "5.0": {
+    "E_J": 24.651731044042677,
+    "x": -115.0,
+    "y": 45.0,
+    "Ls": 91.54,
+    "dLp": 32.046,
+    "width": 29.91706163983698,
+    "brace_min_N": 48.1283415582794,
+    "strain": 0.9991105893664283
+   },
+   "10.0": {
+    "E_J": 24.651731044042677,
+    "x": -115.0,
+    "y": 45.0,
+    "Ls": 91.54,
+    "dLp": 32.046,
+    "width": 29.91706163983698,
+    "brace_min_N": 48.1283415582794,
+    "strain": 0.9991105893664283
+   },
+   "15.0": {
+    "E_J": 24.651731044042677,
+    "x": -115.0,
+    "y": 45.0,
+    "Ls": 91.54,
+    "dLp": 32.046,
+    "width": 29.91706163983698,
+    "brace_min_N": 48.1283415582794,
+    "strain": 0.9991105893664283
+   },
+   "20.0": {
+    "E_J": 24.651731044042677,
+    "x": -115.0,
+    "y": 45.0,
+    "Ls": 91.54,
+    "dLp": 32.046,
+    "width": 29.91706163983698,
+    "brace_min_N": 48.1283415582794,
+    "strain": 0.9991105893664283
+   },
+   "40.0": {
+    "E_J": 24.651731044042677,
+    "x": -115.0,
+    "y": 45.0,
+    "Ls": 91.54,
+    "dLp": 32.046,
+    "width": 29.91706163983698,
+    "brace_min_N": 48.1283415582794,
+    "strain": 0.9991105893664283
+   }
+  },
+  "body": {
+   "0.0": {
+    "E_J": 24.823524771978732,
+    "x": -126.5625,
+    "y": 29.6875,
+    "Ls": 110.242,
+    "dLp": 32.786,
+    "width": 29.996877284086807,
+    "brace_min_N": 46.85688576698442,
+    "strain": 0.9987557764522875
+   },
+   "5.0": {
+    "E_J": 24.823524771978732,
+    "x": -126.5625,
+    "y": 29.6875,
+    "Ls": 110.242,
+    "dLp": 32.786,
+    "width": 29.996877284086807,
+    "brace_min_N": 46.85688576698442,
+    "strain": 0.9987557764522875
+   },
+   "10.0": {
+    "E_J": 24.823524771978732,
+    "x": -126.5625,
+    "y": 29.6875,
+    "Ls": 110.242,
+    "dLp": 32.786,
+    "width": 29.996877284086807,
+    "brace_min_N": 46.85688576698442,
+    "strain": 0.9987557764522875
+   },
+   "15.0": {
+    "E_J": 24.823524771978732,
+    "x": -126.5625,
+    "y": 29.6875,
+    "Ls": 110.242,
+    "dLp": 32.786,
+    "width": 29.996877284086807,
+    "brace_min_N": 46.85688576698442,
+    "strain": 0.9987557764522875
+   },
+   "20.0": {
+    "E_J": 24.823524771978732,
+    "x": -126.5625,
+    "y": 29.6875,
+    "Ls": 110.242,
+    "dLp": 32.786,
+    "width": 29.996877284086807,
+    "brace_min_N": 46.85688576698442,
+    "strain": 0.9987557764522875
+   },
+   "40.0": {
+    "E_J": 24.823524771978732,
+    "x": -126.5625,
+    "y": 29.6875,
+    "Ls": 110.242,
+    "dLp": 32.786,
+    "width": 29.996877284086807,
+    "brace_min_N": 46.85688576698442,
+    "strain": 0.9987557764522875
+   }
+  },
+  "slot": {
+   "0.0": {
+    "E_J": 19.814984287706956,
+    "x": -188.187,
+    "y": 27.677,
+    "Ls": 161.02,
+    "dLp": 26.411,
+    "width": 20.495606510942928,
+    "brace_min_N": 17.746359367606818,
+    "strain": 0.999763828670342
+   },
+   "5.0": {
+    "E_J": 19.814984287706956,
+    "x": -188.187,
+    "y": 27.677,
+    "Ls": 161.02,
+    "dLp": 26.411,
+    "width": 20.495606510942928,
+    "brace_min_N": 17.746359367606818,
+    "strain": 0.999763828670342
+   },
+   "10.0": {
+    "E_J": 19.814984287706956,
+    "x": -188.187,
+    "y": 27.677,
+    "Ls": 161.02,
+    "dLp": 26.411,
+    "width": 20.495606510942928,
+    "brace_min_N": 17.746359367606818,
+    "strain": 0.999763828670342
+   },
+   "15.0": {
+    "E_J": 19.814984287706956,
+    "x": -188.187,
+    "y": 27.677,
+    "Ls": 161.02,
+    "dLp": 26.411,
+    "width": 20.495606510942928,
+    "brace_min_N": 17.746359367606818,
+    "strain": 0.999763828670342
+   },
+   "20.0": null,
+   "40.0": null
+  },
+  "ear": {
+   "0.0": {
+    "E_J": 19.908598493638685,
+    "x": -187.19,
+    "y": 27.43,
+    "Ls": 160.02,
+    "dLp": 26.837,
+    "width": 20.656059443071406,
+    "brace_min_N": 18.220529356023874,
+    "strain": 0.9997300542961532
+   },
+   "5.0": {
+    "E_J": 19.908598493638685,
+    "x": -187.19,
+    "y": 27.43,
+    "Ls": 160.02,
+    "dLp": 26.837,
+    "width": 20.656059443071406,
+    "brace_min_N": 18.220529356023874,
+    "strain": 0.9997300542961532
+   },
+   "10.0": {
+    "E_J": 19.908598493638685,
+    "x": -187.19,
+    "y": 27.43,
+    "Ls": 160.02,
+    "dLp": 26.837,
+    "width": 20.656059443071406,
+    "brace_min_N": 18.220529356023874,
+    "strain": 0.9997300542961532
+   },
+   "15.0": {
+    "E_J": 19.908598493638685,
+    "x": -187.19,
+    "y": 27.43,
+    "Ls": 160.02,
+    "dLp": 26.837,
+    "width": 20.656059443071406,
+    "brace_min_N": 18.220529356023874,
+    "strain": 0.9997300542961532
+   },
+   "20.0": null,
+   "40.0": null
+  }
+ },
+ "target_stored_J": 41.0,
+ "bolt_eff_assumed": 0.65,
+ "provenance": "simulated (draw_force, carriage_statics, positions); E 35 GPa assumed (30-40); bolt efficiency 0.65 assumed; regions from CAD-10 r4 (post size and pose margin assumed, poses simulated, per CAD-10's own provenance); STR-02 keep-out simulated"
+}
