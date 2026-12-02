@@ -1,6 +1,6 @@
 {
  "task": "CAD-14",
- "state": "doing",
+ "state": "needs_audit",
  "audits": 0,
  "attempts": 0,
  "history": [
@@ -10,10 +10,18 @@
    "to": "doing",
    "by": "CAD",
    "note": ""
+  },
+  {
+   "t": "2026-12-02T02:26:27+01:00",
+   "from": "doing",
+   "to": "needs_audit",
+   "by": "CAD",
+   "note": ""
   }
  ],
  "branch": "task/CAD-14",
  "by": "CAD",
- "time": "2026-12-02T02:15:40+01:00",
- "note": ""
+ "time": "2026-12-02T02:26:27+01:00",
+ "note": "",
+ "commit": "e222fa70fb9a2a79dcf105f328c1a377e24bb7f9"
 }
