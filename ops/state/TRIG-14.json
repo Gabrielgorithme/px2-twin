@@ -1,6 +1,6 @@
 {
  "task": "TRIG-14",
- "state": "rework",
+ "state": "doing",
  "audits": 3,
  "attempts": 0,
  "history": [
@@ -101,12 +101,19 @@
    "to": "rework",
    "by": "SUP",
    "note": "SUP 02:14, audit TRIG-14.3. Approach stands; the numbers are stale after the TRIG-12 merge. Regenerate every run-derived table and figure on the merged simulator (main, tband, step, pushfine, lattice, play, chord, sear tail, Hertz), restate R8 counts, the route table, the pick rationale and the R9(d"
+  },
+  {
+   "t": "2026-12-02T04:21:55+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "TRIG",
+   "note": ""
   }
  ],
  "branch": "task/TRIG-14",
- "by": "SUP",
- "time": "2026-12-02T02:16:19+01:00",
- "note": "SUP 02:14, audit TRIG-14.3. Approach stands; the numbers are stale after the TRIG-12 merge. Regenerate every run-derived table and figure on the merged simulator (main, tband, step, pushfine, lattice, play, chord, sear tail, Hertz), restate R8 counts, the route table, the pick rationale and the R9(d) verdict on both materials, and correct 'TRIG-12 (parked)' and 'legacy ... what the twin reports'. Judge on the twin's current reported pull and force envelope; do not switch back to the legacy evaluator. If R9(d) fails on 6061-T6, list it for TRIG-09 with alternatives. Add a test that recomputes one nominal row (v3b16, 517 N, mu 0.15: pull, N_ns, N_st) against the committed table. Convert the docs/trigger_v3 .py writers you touch to LF. SUP re-picks the route from the regenerated table; nothing relaxed.",
+ "by": "TRIG",
+ "time": "2026-12-02T04:21:55+01:00",
+ "note": "",
  "commit": "fab21ec86fcd6723c02de9842e2ddae7197334a3",
  "auditor": "AUD-M"
 }
