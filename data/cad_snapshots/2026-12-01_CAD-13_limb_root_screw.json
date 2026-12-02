@@ -1,0 +1,273 @@
+{
+ "what": "CAD-13: limb-root M3 screw moved to seat on metal. Head on FrontLimbHolder's outer face, clearance hole in the holder, thread formed in the TPU cushion's dia 2.5 pilot, counterbore removed; M3x6 -> M3x8 (4 instances)",
+ "task": "CAD-13",
+ "date": "2026-12-01",
+ "provenance": {
+  "geometry": "CAD (nominal, read from SolidWorks after the edit)",
+  "distances": "derived from that geometry, method given",
+  "drawn_limb_distances": "SolidWorks ClosestDistance on the component bodies",
+  "masses": "assumed (CAD volume x material density)",
+  "mechanisms (squeeze, back-out direction)": "assumed",
+  "measured": "nothing"
+ },
+ "frame": "limb-root frame (s, n, w) of data/cad_snapshots/2026-12-01_asbuilt_2.json limb_root.limbs.*.limb_frame; +n = tension side, toward the cushion and holder. Frame B, mm",
+ "design_intent": "Gabriel 2026-12-01 (ops/requests/done/gabriel-answers-2026-12-01.md): the screw head seats on metal and squeezes the TPU in place",
+ "before": {
+  "screw": "M3x6, head in the cushion's dia 6.0 x 4.0 counterbore on the limb side, head underside on 3.5 mm of TPU (n 6.0), thread 2.5 mm in FrontLimbHolder's dia 2.5 tap-drill hole",
+  "head_top_n": 3.0,
+  "head_top_to_straight_limb_face_mm": 0.5,
+  "head_top_to_straight_limb_seated_on_crown_mm": 0.15,
+  "head_top_to_drawn_limb_mm_min": 0.6604,
+  "back_out_moves": "the head toward the limb (CAD-09: 1.0 / 0.3 turn to contact)",
+  "cushion_limb_flat_mm2": 9.394
+ },
+ "after": {
+  "screw": "M3x8 socket head, inserted from the holder's outer face",
+  "head_seat": "underside on FrontLimbHolder's outer face (6061-T6) at n 12.5, annulus dia 3.1..5.5 = 16.21 mm2",
+  "head_n": [
+   12.5,
+   15.5
+  ],
+  "holder_hole": "dia 3.1 clearance (was dia 2.5 tap drill), 3.0 long",
+  "cushion_hole": "dia 2.5 pilot through the 7.5 cushion (was dia 3.1 + dia 6.0 x 4.0 counterbore)",
+  "thread_in_TPU_n": [
+   9.5,
+   4.5
+  ],
+  "thread_in_TPU_mm": 5.0,
+  "tip_n": 4.5,
+  "tip_to_straight_limb_face_mm": 2.0,
+  "tip_to_straight_limb_seated_on_crown_mm": 1.65,
+  "tip_to_drawn_limb_mm": {
+   "Load": 2.2052,
+   "Preload": 2.052
+  },
+  "tip_under_open_pilot": "the pilot is through, so the tip faces an open dia 2.5 hole 2.5 mm below the cushion flat: no TPU is squeezed between tip and limb",
+  "how_it_squeezes": "the holder hole is clearance, so tightening pulls the threaded TPU toward the holder until the head is tight on the metal face; the TPU between the thread and the pocket floor (n 9.5) carries the clamp (assumed mechanism, torque not set by the CAD)",
+  "back_out_moves": "the head away from the holder face and the tip away from the limb",
+  "cushion_limb_flat_mm2": 29.662
+ },
+ "length_choice": {
+  "rule": "tip clear of a straight 5.0 limb seated on the crown apex (tension face n 2.85), tip inside the TPU (n > 2.0)",
+  "candidates": {
+   "M3x4": {
+    "tip_n": 8.5,
+    "thread_in_TPU_mm": 1.0,
+    "tip_to_straight_limb_mm": 6.0,
+    "tip_to_limb_seated_on_crown_mm": 5.65,
+    "fits": true
+   },
+   "M3x6": {
+    "tip_n": 6.5,
+    "thread_in_TPU_mm": 3.0,
+    "tip_to_straight_limb_mm": 4.0,
+    "tip_to_limb_seated_on_crown_mm": 3.65,
+    "fits": true
+   },
+   "M3x8": {
+    "tip_n": 4.5,
+    "thread_in_TPU_mm": 5.0,
+    "tip_to_straight_limb_mm": 2.0,
+    "tip_to_limb_seated_on_crown_mm": 1.65,
+    "fits": true
+   },
+   "M3x10": {
+    "tip_n": 2.5,
+    "thread_in_TPU_mm": 7.0,
+    "tip_to_straight_limb_mm": 0.0,
+    "tip_to_limb_seated_on_crown_mm": -0.35,
+    "fits": false
+   },
+   "M3x12": {
+    "tip_n": 0.5,
+    "thread_in_TPU_mm": 9.0,
+    "tip_to_straight_limb_mm": -2.0,
+    "tip_to_limb_seated_on_crown_mm": -2.35,
+    "fits": false
+   }
+  },
+  "chosen": "M3x8",
+  "why": "longest stock length (Fasteners/M3) that clears; most thread in the TPU (5.0 mm, 10 pitches at 0.5 assumed)"
+ },
+ "per_limb": {
+  "upper_left": {
+   "screw_instance": "A. Riser-1/M3x8-1",
+   "replaces": "A. Riser-1/M3x6-1",
+   "axis_s_w": [
+    11.9346,
+    1.1
+   ],
+   "head_top_n": 15.5,
+   "head_underside_n": 12.5,
+   "tip_n": 4.5,
+   "holder_outer_face_n": 12.5,
+   "holder_pocket_floor_n": 9.5,
+   "thread_in_TPU_n": [
+    9.5,
+    4.5
+   ],
+   "thread_in_TPU_mm": 5.0,
+   "tip_to_straight_limb_face_mm": 2.0,
+   "tip_to_straight_limb_seated_on_crown_mm": 1.65,
+   "tip_below_cushion_flat_mm": 2.5,
+   "before": {
+    "head_top_n": 3.0,
+    "head_underside_n": 6.0,
+    "shank_end_n": 12.0,
+    "head_top_to_straight_limb_face_mm": 0.5,
+    "head_top_to_straight_limb_seated_on_apex_mm": 0.15,
+    "head_top_to_drawn_limb_mm_min": 0.6604
+   }
+  },
+  "lower_left": {
+   "screw_instance": "A. Riser-1/M3x8-2",
+   "replaces": "A. Riser-1/M3x6-2",
+   "axis_s_w": [
+    11.9345,
+    -1.1
+   ],
+   "head_top_n": 15.5,
+   "head_underside_n": 12.5,
+   "tip_n": 4.5,
+   "holder_outer_face_n": 12.5,
+   "holder_pocket_floor_n": 9.5,
+   "thread_in_TPU_n": [
+    9.5,
+    4.5
+   ],
+   "thread_in_TPU_mm": 5.0,
+   "tip_to_straight_limb_face_mm": 2.0,
+   "tip_to_straight_limb_seated_on_crown_mm": 1.65,
+   "tip_below_cushion_flat_mm": 2.5,
+   "before": {
+    "head_top_n": 3.0,
+    "head_underside_n": 6.0,
+    "shank_end_n": 12.0,
+    "head_top_to_straight_limb_face_mm": 0.5,
+    "head_top_to_straight_limb_seated_on_apex_mm": 0.15,
+    "head_top_to_drawn_limb_mm_min": 0.6604
+   }
+  },
+  "upper_right": {
+   "screw_instance": "A. Riser-1/M3x8-4",
+   "replaces": "A. Riser-1/M3x6-4",
+   "axis_s_w": [
+    11.9346,
+    -1.1
+   ],
+   "head_top_n": 15.5,
+   "head_underside_n": 12.5,
+   "tip_n": 4.5,
+   "holder_outer_face_n": 12.5,
+   "holder_pocket_floor_n": 9.5,
+   "thread_in_TPU_n": [
+    9.5,
+    4.5
+   ],
+   "thread_in_TPU_mm": 5.0,
+   "tip_to_straight_limb_face_mm": 2.0,
+   "tip_to_straight_limb_seated_on_crown_mm": 1.65,
+   "tip_below_cushion_flat_mm": 2.5,
+   "before": {
+    "head_top_n": 3.0,
+    "head_underside_n": 6.0,
+    "shank_end_n": 12.0,
+    "head_top_to_straight_limb_face_mm": 0.5,
+    "head_top_to_straight_limb_seated_on_apex_mm": 0.15,
+    "head_top_to_drawn_limb_mm_min": 0.6604
+   }
+  },
+  "lower_right": {
+   "screw_instance": "A. Riser-1/M3x8-3",
+   "replaces": "A. Riser-1/M3x6-3",
+   "axis_s_w": [
+    11.9345,
+    1.1
+   ],
+   "head_top_n": 15.5,
+   "head_underside_n": 12.5,
+   "tip_n": 4.5,
+   "holder_outer_face_n": 12.5,
+   "holder_pocket_floor_n": 9.5,
+   "thread_in_TPU_n": [
+    9.5,
+    4.5
+   ],
+   "thread_in_TPU_mm": 5.0,
+   "tip_to_straight_limb_face_mm": 2.0,
+   "tip_to_straight_limb_seated_on_crown_mm": 1.65,
+   "tip_below_cushion_flat_mm": 2.5,
+   "before": {
+    "head_top_n": 3.0,
+    "head_underside_n": 6.0,
+    "shank_end_n": 12.0,
+    "head_top_to_straight_limb_face_mm": 0.5,
+    "head_top_to_straight_limb_seated_on_apex_mm": 0.15,
+    "head_top_to_drawn_limb_mm_min": 0.6604
+   }
+  }
+ },
+ "masses": {
+  "FrontLimbHolder": {
+   "instances": 2,
+   "material": "6061-T6 (SS)",
+   "density_g_cm3": 2.7,
+   "volume_mm3": 2340.0432,
+   "mass_g": 6.318117,
+   "com_part_mm": [
+    0.0,
+    -0.0,
+    1.5382
+   ],
+   "before": {
+    "part": "FrontLimbHolder",
+    "volume_mm3": 2355.8769,
+    "mass_g": 6.360868
+   },
+   "delta_mass_g_per_instance": -0.042751
+  },
+  "LimbCushion": {
+   "instances": 4,
+   "material": "TPU 95A",
+   "density_g_cm3": 1.21,
+   "volume_mm3": 1486.9325,
+   "mass_g": 1.799188,
+   "com_part_mm": [
+    0.3809,
+    0.0002,
+    3.2801
+   ],
+   "before": {
+    "part": "LimbCushion",
+    "volume_mm3": 1384.3069,
+    "mass_g": 1.675011
+   },
+   "delta_mass_g_per_instance": 0.124177
+  },
+  "M3x8": {
+   "instances": 4,
+   "material": "Alloy Steel",
+   "density_g_cm3": 7.7,
+   "volume_mm3": 116.9982,
+   "mass_g": 0.900886,
+   "com_part_mm": [
+    0.0,
+    -0.0,
+    -4.2046
+   ],
+   "before": {
+    "part": "M3x6",
+    "volume_mm3": 102.8611,
+    "mass_g": 0.79203
+   },
+   "delta_mass_g_per_instance": 0.108856
+  },
+  "__assembly_delta__": {
+   "delta_mass_g": 0.8466,
+   "CAD01_assembly_mass_g": 1889.3224,
+   "after_g": 1890.169,
+   "note": "CAD-01 total (2026-11-30) + this delta; later CAD passes (CAD-03 midarm, the stray retainer of CAD-09) not included"
+  }
+ },
+ "checks": "37/37 pass (data/cad_exports/2026-12-01_CAD-13/checks.json)"
+}
