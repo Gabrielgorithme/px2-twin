@@ -30,7 +30,7 @@ This file is the only place where Gabriel's decisions live for Run 2. A decision
 - Known before the check: the trigger pull is 36–39 N at μ 0.15 on every route, against a 15–30 N target and a 45 N cap (`simulated`).
 - **TRIG-03 is one nut layout change**, done by Gabriel with one agent:
   - bonded insert length ≥ 4.611 mm plus a stated margin (A7n has 4.471), so that the bond alone stays ≤ 10 MPa (R9c) at 600 N, μ 0.30, and at 517 N;
-  - a geometric hold-down that keeps the insert in equilibrium **with the bond lost** over the whole dowel travel (s up to 1.345 mm); the bond-lost root check stays as written;
+  - **epoxy-only retention at the end of release (Gabriel, 12-02 20:40: no geometric hold-down)** — the adhesive bond carries peel past s > 0.90 mm (`TRIG-CHK2` owns bond peel verification); the bond-lost root check stays as written for s <= 0.6 mm;
   - **the pivot bore does not move** (z 16.0, as built). The length comes from R11 and/or the nut outline: state R11's old and new value and what it protected, and rerun what it fed;
   - insert ground from pre-hardened stock, no heat treatment; the audited A7n F1/F2 fixes are kept;
   - the route (which nut outline) is fixed in the same sitting, from TRIG-14's tables.
