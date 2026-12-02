@@ -1,0 +1,44 @@
+{
+  "task": "BAL-08",
+  "note": "Bolt designs for the NutV2 3.0 mm groove (CAD_CHANGES_2026-11-29 section 10). Every value here is a design choice of BAL-08, provenance assumed; Gabriel can override any of them (edit this file: a data change, no code). Frame B, mm, g. The bolt lies in the BoltGuide trough with its nock tang between the NutV2 claws, its rear face on the string at the latch.",
+  "shaft": {
+    "od_mm": 5.0,
+    "provenance": "assumed",
+    "source": "BAL-08 (rework after audit #1 F1). The diameter sets the string's offset from the bolt axis at the nock, and so the pitching moment. At the latch, where the force peaks (BAL-03: 298 to 524 N at string EA 300 kN, 434 to 754 N at 600 kN), the string is 0.11 to 0.57 mm below a Ø5 axis (z 24.93 latch_contact .. 25.39 CAD plane; axis 25.50): the smallest offset of any buildable size (Ø6 0.61-1.07, Ø7 1.11-1.57; Ø4 puts the tang in the groove floor and buckles at 274 N). From about 1.5 mm into the stroke the BoltGuide walls as drawn lift the string 0.82 mm above the Ø5 axis (Ø7: 0.18 below), where BAL-03's force on the nock swings back up to 241-354 N at EA 300 kN (audit BAL-08.2 F5; not the 117-129 N stroke mean): largest moment Ø5 199 / 228 / 299 N mm (B154 / B250 / B400; guide phase 199 / 208 / 291, snap 170 / 228 / 299) against Ø6 319-561 and Ø7 468-823 at EA 300 kN (docs/ballistics/bolt_bal03_moment.txt); over EA 150-600 kN and zeta 0.02-0.2, Ø5 largest 167-568 N mm and still the smallest at every point (audit BAL-08.3 F6; docs/ballistics/bolt_bal03_ea_sweep.txt). With the walls cut below the string (CAD-1796133406) it stays 0.11 to 0.55 below the Ø5 axis throughout. Docs/ballistics/bolt.md section 3 compares 4 to 7 mm."
+  },
+  "tang": {
+    "thickness_mm": 2.5,
+    "height_mm": 4.0,
+    "length_mm": 18.0,
+    "plan_end_radius_mm": 1.25,
+    "edge_break_mm": 0.2,
+    "provenance": "assumed",
+    "source": "Thickness 2.5: the flat-tang nock named in CAD_CHANGES_2026-11-29 section 10 (2.5 x 12.0, not modelled in the CAD), kept after the checks of bolt.md section 2. Length 18.0, not 12.0: the string leaving the nock clears the Ø5 shaft end on every preset, by 0.32 on cad_baseline (CAD Load strings; -0.24 at 12) and 0.55 on the CAD drawn Load pose (-0.09 at 12). Height 4.0: four flats on the shaft stock, centred on the axis, bottom clear of the groove floor. Rear end full round in plan (R = half the thickness) so the string bends over R 1.25, not over two corners."
+  },
+  "tolerance": {
+    "groove_width_band_mm": [-0.05, 0.05],
+    "tang_thickness_band_mm": [-0.05, 0.05],
+    "bolt_axis_to_groove_y_band_mm": [-0.10, 0.10],
+    "provenance": "assumed",
+    "source": "Machining bands, BAL-08, set to what the Genmitsu holds on a feature (AUDIT_STANDARD E: +-0.04 to 0.05), not its repeatability: groove 3.0 +-0.05, tang 2.5 +-0.05. The bolt axis against the groove centre in y (BoltGuide in the MidPlates, nut on its pivot screw): +-0.10. Not measured."
+  },
+  "point": {
+    "type": "cone",
+    "length_mm": 10.0,
+    "provenance": "assumed",
+    "source": "Solid cone on the shaft stock, same material (filed or milled). Flight is out of scope; it only sets the mass ahead of the shaft."
+  },
+  "materials": {
+    "7075-T6": {"density_g_cm3": 2.81, "E_GPa": 71.7, "yield_MPa": 503.0, "provenance": "assumed", "source": "handbook (MMPDS class values); the density the twin uses for 7075 (BAL-01)"},
+    "Ti-6Al-4V": {"density_g_cm3": 4.43, "E_GPa": 113.8, "yield_MPa": 880.0, "provenance": "assumed", "source": "handbook, annealed grade 5; the density BAL-02 uses for titanium"},
+    "carbon steel": {"density_g_cm3": 7.85, "E_GPa": 205.0, "yield_MPa": 350.0, "provenance": "assumed", "source": "handbook, C45 / silver-steel class, yield taken low (normalised); the twin's steel is 7.7-7.85 g/cm3"}
+  },
+  "designs": [
+    {"id": "B154", "target_gr": 154.0, "material": "7075-T6", "length_mm": 196.5,
+     "source": "the handoff's 154 gr (fix list #20) as a solid 7075 rod: length set to the target mass"},
+    {"id": "B250", "target_gr": 250.0, "material": "Ti-6Al-4V", "length_mm": 201.9,
+     "source": "same drawing in titanium: length set to the target mass"},
+    {"id": "B400", "target_gr": 400.0, "material": "carbon steel", "length_mm": 183.8,
+     "source": "same drawing in steel: length set to the target mass (Gabriel: ~400 gr)"}
+  ]
+}
