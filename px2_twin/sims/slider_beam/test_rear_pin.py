@@ -211,3 +211,18 @@ def test_friction_split_per_slider(asbuilt):
     zq = m.z_solve(-p.C_N * p.u_coupler[1], -p.N2_N + p.C_N * p.u_coupler[1])["q"]
     net = [abs(zq[mk].sum()) for mk in m.flank_masks]
     assert [v / sum(f.values()) for v in f.values()] == pytest.approx([n / sum(net) for n in net], rel=1e-9)
+
+
+def test_study_json_matches_the_engine(asbuilt):
+    """docs/carriage/rear_pin_metrics.json (rear_pin_study) agrees with the sim at the nominal as-built case, and its
+    517 / 600 N columns are the exact linear scaling of the natural values."""
+    _, d, cs, out, rows = asbuilt
+    ref = json.loads((ROOT / "docs/carriage/rear_pin_metrics.json").read_text())
+    g = ref["grid"]["asbuilt_2026_12_01"]["E35.0|mu0.2"]
+    h = g["hooks_to_rear_stop"]["supports"]
+    for b in RP.BOUNDS:
+        assert h[b]["max_MPa"] == pytest.approx(rows[f"rear_pin_bending_{b}"].value, abs=0.05)
+        assert h[b]["max_at_600N_MPa"] == pytest.approx(h[b]["max_MPa"] * 600.0 / g["F_full_draw_points_N"], rel=1e-12)
+    assert g["F_full_draw_points_N"] == pytest.approx(cs.points[-1].F_N, rel=1e-12)
+    e = ref["existing"]["asbuilt_2026_12_01"]["E35.0|mu0.2"]["paths"]["hooks_to_rear_stop"]
+    assert round(e["flank_MPa"], 2) == rows["beam_flank_peak_hooks"].value

@@ -9,7 +9,8 @@ Model (Euler-Bernoulli, Hermite elements on a uniform grid along y, nodal (lumpe
 the element end forces):
 
 * x plane (bending about z): midarm -C*u_x spread uniformly over the CAD midarm bands; slot friction mu*|N2| (+x
-  while cocking) spread over the slider flanks in proportion to the local z flank load of the z solve; the carriage
+  while cocking, carriage_statics' total) split between the four sliders by their net z load and spread uniformly
+  over each slider's flank; the carriage
   plates are the only x supports. Bounds on their fixity (`SUPPORTS`): "stiff" = clamped at both plate inner faces
   (rigid plate, line-to-line 3.0 bore on the 3.0 pin: the most the CAD allows); "loose" = pinned at both plate
   outer faces, where the string bears (plate free to yaw: the least the CAD allows). Optional: an end-cap reaction
