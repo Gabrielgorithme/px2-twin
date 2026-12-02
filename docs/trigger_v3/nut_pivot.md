@@ -33,7 +33,9 @@ preset was changed.
 - **Sear tail, R9(d), as built: FAIL on the CAD material** (6061-T6, allowable 138 MPa at SF 2) at 600 N, μ 0.30:
   163.8 MPa at the tail tip, 0.9 mm from the sear-trigger contact, and 153.9 MPa through the blind-hole mouth; 141.1 MPa
   at 517 N, μ 0.30. Passes on the 7075-T6 basis (251.5 MPa, SF 3.07). Listed for TRIG-09 with options (§3.1).
-- Break, R3, R4, hold and pull are step- and lattice-independent on every run (≤ 0.00024°, ≤ 0.00016 mm, ≤ 0.01 N).
+- Break, R3, R4, hold and pull are step- and lattice-independent (≤ 0.00024°, ≤ 0.00016 mm, ≤ 0.01 N) on every run
+  except v3b16 at μ 0.30 on the merged simulator: break up to 0.0039°, R4 0.0006 mm, pull 0.02 N between step levels, no
+  status change (§8, SUP-1796188280). The as-built hold angle depends on the outline chord (36.58° / 38.18°).
   **The closing push angle is not** (latching phase, `relax()`): its value moves by up to 2.4° on v3 and 5.1° on the
   as-built at z 17 between step levels, non-monotone (§8.1). A push status is counted here only where it is the same at
   every step level computed; a latching-phase convergence task is requested (SUP-1796158780).
@@ -41,6 +43,28 @@ preset was changed.
   R8 fails on all three routes alike (32 of 48 each), so the trade is the closing push and the CAD: (c) moves six holes,
   leaves 0.06 mm of SliderBody_MidPlate2 wall unless that plate's end arc is re-centred, and fails the dry closing push
   on six of the seven worst instances at every step level (at nominal: not established); (b) keeps 33.7–36.1°.
+
+## 0. Rework 3 (audit TRIG-14.3): every run on the merged simulator
+
+TRIG-12 was merged into main (88e5753) and into this branch (5bf7c10) after audit #2. Since then the twin reports
+`peak_trigger_pull_N` = the largest pull of the governing models (`seat_is_cad` is false on every design here) and
+`latched_N_ns_N` / `latched_N_st_N` = the force envelope over friction senses and models. Every run of this document was
+made again on the branch head (28bad5f6, `audit_out/trig14r3/runs.jsonl`, 4 workers, the same jobs as before: main,
+tband, pushfine, step, lattice, play, chord). Tables, figures, the sear tail and the Hertz figures are regenerated from
+those runs; `nut_pivot_compact.md` prints the doc's compact tables and the before/after comparison.
+
+| Finding | Change |
+|---|---|
+| 1. Route R8 numbers and counts stale | R8 now fails 32 of 48 on every route (all μ 0.15 and μ 0.30 runs, from 517 N): it no longer separates the routes. Route table and pick rationale restated (§4, §6); the pick (b) stands on the closing push and the CAD cost. |
+| 2. Sear tail R9(d) on 6061 | FAIL at 600 N, μ 0.30 (163.8 MPa tail, 153.9 at the hole mouth, allowable 138) and 517 N, μ 0.30 (141.1); passes on 7075. Options for TRIG-09 with numbers (§3.1). |
+| 3. N_ns / N_st, Hertz, item-2 patch | All on the envelope (§3, §5); the "legacy … what the twin reports" sentence corrected. |
+| out of scope 1 | Test `test_committed_tables_match_the_simulator_on_this_branch` recomputes v3b16 nominal 517 N μ 0.15 and compares pull, N_ns, N_st, break and R4 with `nut_pivot_tables.json`. |
+| out of scope 2 | The five TRIG-14 scripts under `docs/trigger_v3/` are LF. |
+| found on the rerun | v3b16 break not step-independent to one lattice step on the merged simulator (≤ 0.0039° at μ 0.30, §8; SUP-1796183840 and SUP-1796188280); the as-built hold depends on the outline chord (36.58 / 38.18°, also before the merge; now listed, §8); the play runs carry N_st 1.4 % above the centred one (§3.2); the cad_seat arm on z 17 designs (§4). |
+
+What did not move: break, R3, R4, hold angle and closing push are identical to the pre-merge runs on 157 of the 162
+step-1 runs; on five v3b16 runs at μ 0.30 (mc777_95 at 517 N, _102 and _131 at both loads) the break moved by
+≤ 0.0032° and R4 by ≤ 0.0005 mm (cause not traced; the break is still within 0.0032° of the pre-merge value, 13 break-lattice steps); no status changed. The as-built "does not hold, +36.58°" result stands.
 
 ## 1. Where the simulator nut and its z 17.0 come from, and what each design is drawn with
 
@@ -221,7 +245,11 @@ M3x35-23-1 screw's reduced shank (r 1.35) in the r 1.5 NutV2 bore (CAD-12 `pivot
 both loads: 48 runs. Break 0° and pull 0 N in all 48; hold +36.58° (z and +x shifts) and +47.98° (nut −0.15 in x); the
 nut-sear contact stays on the sear's chamfer vertex (sear corner ≤ 0.0005 mm), 0.988–1.225 mm from the nut's shelf
 corner (0.988 with the nut +0.15 in x: below 1.0 on the nut side as well); string arm 7.881–8.949 mm; interference
-0–2.37 mm (closer into the nut, string squeezed at μ 0.30). Nothing in the as-built verdict depends on the play.
+0–2.37 mm (closer into the nut, string squeezed at μ 0.30). Status changes against the centred nut: at z 16, μ 0.05
+the nut shifted +0.15 in x or in z clears the legacy closer (interference 0, PASS); at z 17, μ 0.30 one shift lifts the
+closing push over its limit. N_ns 988–1443 N, N_st 387–1039 N (envelope); the largest N_st, 1038.5 N (z 16, 600 N,
+μ 0.30, shifted), is 1.4 % above the centred 1024.3 N the sear-tail check uses (§3.1: 163.8 → about 166 MPa). Nothing in
+the as-built verdict (does not hold) depends on the play.
 
 ## 4. v3 at both pivots (nominal and the reviewer's worst 20)
 
@@ -461,26 +489,39 @@ volumes after centring, for that task.
 
 ## 8. Step, lattice, outline and band independence (TRIG-01, on the runs reported)
 
-Generated table: `nut_pivot_tables.md` (section "Step, lattice, chord and trigger-band independence"). Reference: the
-preset's steps (0.05 mm / 0.125°), hold lattice 2^-6°, outlines as in §3–§4.
+Generated tables: `nut_pivot_tables.md` (section "Step, lattice, chord and trigger-band independence", every run) and
+`nut_pivot_compact.md` (section "Independence", largest change per design and variant, with N_ns, N_st and hold).
+Reference: the preset's steps (0.05 mm / 0.125°), hold lattice 2^-6°, outlines as in §3–§4. All on the merged simulator.
 
-| design | variant | runs | largest change: break ° / R3 mm / R4 mm / pull N | rule status changed |
+| design | variant | runs | largest change: break ° / R3 mm / R4 mm / pull N / N_ns, N_st N | rule status changed |
 |---|---|---|---|---|
-| v3a16, v3b16, v3c17 | step /2 and /4 (nominal + 7 instances × 3 μ, 517 N) | 3 × 48 | 0.00024 / 0 / 0.00012 / 0.01 | only the closing push of v3c17 nominal μ 0.30 (§8.1) |
-| v3c17 (8 cases, μ 0.30), asbuilt17 (nominal, 3 μ) | step /8 and /16, closing push only (517 N) | 22 | — | none beyond the line above (§8.1) |
-| every design | hold lattice 2^-8 and 2^-10° (nominal × 3 μ, 517 N) | 36 | 0 / 0 / 0 / 0 | none |
-| asbuilt16, asbuilt17 | outline chord 0.0005 mm (default 0.002) | 12 | 0 / 6e-5 / 6e-5 / 0 | none |
-| asbuilt16, asbuilt17 | trigger band y 1.0, y 4.5 lobe, y 4.5 bracket | 36 | 0 / 0 / 0 / 0 | none |
-| asbuilt16, asbuilt17, legacy17 | step /2 and /4 | 18 | 0.00024 / 0 / 0.00016 / 0.01 | none |
+| v3a16, v3c17 | step /2 and /4 (nominal + 7 instances × 3 μ, 517 N) | 2 × 48 | 0.00024 / 0 / 0.00012 / 0.00 / 0.0 | only the closing push of v3c17 nominal μ 0.30 (§8.1) |
+| v3b16 | step /2 and /4 | 48 | **0.0039** / 0 / 0.0006 / 0.02 / 0.4 | none |
+| v3c17 (8 cases, μ 0.30), asbuilt17 (nominal, 3 μ) | step /8 and /16 (517 N) | 22 | 0 / 0 / 0.00001 / 0.00 / 0.0 | none beyond the line above (§8.1) |
+| every design | hold lattice 2^-8 and 2^-10° (nominal × 3 μ, 517 N) | 36 | 0 / 0 / 0 / 0 / 0 | none |
+| asbuilt16, asbuilt17 | outline chord 0.0005 mm (default 0.002) | 12 | 0 / 6e-5 / 6e-5 / 0 / N_ns ≤ 21.7, N_st ≤ 52.6; **hold 36.58 → 38.18°** | none |
+| asbuilt16, asbuilt17 | trigger band y 1.0, y 4.5 lobe, y 4.5 bracket | 36 | 0 / 0 / 0 / 0 / 0 | none |
+| asbuilt16, asbuilt17, legacy17 | step /2 and /4 | 18 | 0.00024 / 0 / 0.00016 / 0.00 / 0.1 | none |
 
-The break moves by at most one break-lattice step (2^-12° = 0.00024°), R3/R4 by ≤ 0.00016 mm, the pull by ≤ 0.01 N,
-the hold angle not at all: TRIG-01's step and lattice independence holds on every run reported.
+On v3a16, v3c17 and the as-built designs the break moves by at most one break-lattice step (2^-12° = 0.00024°), R3/R4
+by ≤ 0.00016 mm, the pull by ≤ 0.01 N, the hold angle not at all: TRIG-01's step and lattice independence holds there.
+**On v3b16 it no longer holds to one lattice step on the merged simulator**: at μ 0.30 the break moves by up to 0.0039°
+(16 lattice steps; mc777_193 517 N at step /4) and R4 by 0.0006 mm between levels, in both directions (mc777_102:
+4.3286 / 4.3286 / 4.3318° at /1, /2, /4; before the TRIG-12 merge 4.3318° at every level). Twelve v3b16 μ 0.30 runs
+moved; nothing else did. No status depends on it (those runs fail R7 at 4.24–4.48° and R4 at 0.20–0.24 mm with
+margins over 60 × the spread). Request SUP-1796188280; not fixed here.
+
+**The as-built hold angle depends on the outline chord**: 36.58° at chord 0.002 mm, 38.18° at 0.0005 (hand check from the
+true arcs 37.4°, §3). It is the facet normal of the R 0.25 fillet; it was so before the merge as well and the earlier
+version of this table did not list the hold. Status unchanged (R6 needs ≤ −2°). The envelope N_st is 4–5 % lower at
+the finer chord, so the default chord gives the larger force for the sear tail (§3.1).
 
 **Not step-independent: the closing push angle** (latching phase, `relax()`, which TRIG-01 did not touch).
 
 ### 8.1 Closing push across step levels (audit TRIG-14.1 finding 1)
 
-`nut_pivot_push_steps.py audit_out/trig14/runs.jsonl` → `nut_pivot_push_steps.md` (every (design, case, μ) with its
+`nut_pivot_push_steps.py audit_out/trig14r3/runs.jsonl` → `nut_pivot_push_steps.md` (identical, value for value, to the
+pre-merge version: the push does not read the pull models) (every (design, case, μ) with its
 value at each step level). Steps /1, /2, /4 on every design; /8 and /16 added (22 runs, set `pushfine` of
 `nut_pivot_study.py`) where the push sits near the limit: v3c17 at μ 0.30, all 8 cases, and asbuilt17 nominal. The push
 does not depend on the string force (517 and 600 N equal on every pair at the preset step), so each 517 N value stands
@@ -536,3 +577,5 @@ limit is not a settled status.
   bore) on every design; on v3c17, v3a16 and asbuilt17 it governs the reported pull and force envelope with an arm that
   is not theirs (v3c17: 34.32 N against 31.96 N on its own arm, 517 N, μ 0.15). Asks for a TRIG-12 follow-up; not
   changed here.
+- SUP-1796188280 (rework 3): v3b16 break no longer step-independent to one lattice step on the merged simulator (≤ 0.0039°
+  at μ 0.30, §8); asks the TRIG-12 follow-up to trace it.

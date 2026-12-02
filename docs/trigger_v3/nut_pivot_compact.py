@@ -37,6 +37,7 @@ def f(v, n):
 
 
 def main(path, old=None):
+    sys.stdout.reconfigure(newline=chr(10))      # the printed markdown is committed: LF on Windows too (CORE-29)
     idx = load(path)
     cases = sorted({k[1] for k in idx if k[0] in V3}, key=lambda c: (c != "nominal", c))
     q = [("break deg (R7)", "break_deg", 3), ("R3 mm", "R3_mm", 3), ("R4 mm", "R4_mm", 3), ("hold deg (R6)", "hold_deg", 2),
@@ -97,6 +98,32 @@ def main(path, old=None):
                 print(f"| {d} | {mu} | {F:.0f} | {'yes' if r['captured'] else 'NO'} | {f(r['break_deg'], 3)} | {f(r['hold_deg'], 2)} | "
                       f"{f(r['pull_N'], 2)} | {f(r['N_ns'], 1)} | {f(r['N_st'], 1)} | {f(r['string_arm_mm'], 3)} | "
                       f"{f(r['max_interf_mm'], 3)} ({r['interf_what']}) | {f(r['min_push_deg'], 2)} |")
+
+    # section 8 summary: largest change against the step-1 reference per (design, variant kind), and status changes
+    allrows = [json.loads(l) for l in open(path)]
+    allrows = [r for r in allrows if "error" not in r and (r["step_div"] != 1.0 or (r.get("kw") or {}))]
+    grp = defaultdict(lambda: {"n": 0, "break_deg": 0.0, "R3_mm": 0.0, "R4_mm": 0.0, "pull_N": 0.0, "hold_deg": 0.0,
+                               "N_ns": 0.0, "N_st": 0.0, "flips": []})
+    for r in allrows:
+        ref = idx.get((r["design"], r["case"], r["mu"], r["F_req"]))
+        if ref is None:
+            continue
+        kw = r.get("kw") or {}
+        kind = (f"step /{r['step_div']:.0f}" if r["step_div"] != 1.0 else "") + \
+            " ".join(f"{k}" if k == "nut_shift" else f"{k}={v}" for k, v in sorted(kw.items()))
+        g = grp[(r["design"], kind)]
+        g["n"] += 1
+        for k in ("break_deg", "R3_mm", "R4_mm", "pull_N", "hold_deg", "N_ns", "N_st"):
+            if r[k] is not None and ref[k] is not None:
+                g[k] = max(g[k], abs(r[k] - ref[k]))
+        sr, s0 = status(r), status(ref)
+        g["flips"] += [f"{r['case']} mu {r['mu']} {int(r['F_req'])}: {k}" for k in sr if sr[k] != s0[k]]
+    print("\n### Independence against the step-1 reference (largest absolute change; status changes listed)\n")
+    print("| design | variant | runs | break deg | R3 mm | R4 mm | hold deg | pull N | N_ns N | N_st N | status changes |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    for (d, kind), g in sorted(grp.items()):
+        print(f"| {d} | {kind} | {g['n']} | {g['break_deg']:.5f} | {g['R3_mm']:.5f} | {g['R4_mm']:.5f} | {g['hold_deg']:.2f} | "
+              f"{g['pull_N']:.2f} | {g['N_ns']:.1f} | {g['N_st']:.1f} | {'; '.join(g['flips']) or 'none'} |")
 
     if old:
         o = load(old)

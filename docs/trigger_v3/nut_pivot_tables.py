@@ -73,6 +73,7 @@ def load(path):
 
 
 def main(path, out):
+    sys.stdout.reconfigure(newline=chr(10))      # the printed markdown is committed: LF on Windows too (CORE-29)
     rows = load(path)
     errs = [json.loads(l) for l in open(path) if '"error"' in l]
     base = [r for r in rows if r["step_div"] == 1.0 and not (r.get("kw") or {})]
