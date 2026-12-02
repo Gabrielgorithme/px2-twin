@@ -90,6 +90,7 @@ All at w 6.4. Limit 250. At the worst stack, every tolerance sits at its extreme
 
 - **Polygons.** The generator's outline, drawn h 0.45 and c 0.12, gives 0.3254 / 0.3054 / 0.2754 / 0.2454 at b 0 / 0.02 / 0.05 / 0.08. The analytic flat is 0.32 / 0.30 / 0.27 / 0.24; the probe sits 0.005 inside the 0.01 edge round, as in A6.
 - **Clearance rule** c ≥ r − g: checked on the polygons for 12 (r, c, g) cases. They agree with the circle within 0.0006.
+- **The 7075 step as a stub** (hand calc, `assumed`): 295.6 N on a 2.4 × 6.4 base, at most 0.355 above the deep floor. Base shear 19.2 MPa, bending 17.1 MPa, both far below 7075-T6 limits.
 - **Inboard drag (creep in).** The pocket's inboard wall backs the heel over at least 0.65 of its depth: R9b ≤ 295.6 / (6.4 × 0.65) = 71 MPa (hand calc, `assumed`).
 
 ## 3. R9c, both directions, both N_ns

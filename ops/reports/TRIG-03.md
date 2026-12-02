@@ -44,7 +44,7 @@ Found and fixed on the way:
 | Fit sequence gives rebate − step 0.00..+0.02 over the whole step band with a ground insert; tip study at the thinnest tip; corner strips as reliefs | PASS | Insert first (tip 0.75–0.76 by micrometer); step skimmed to R − 0.01 and accepted by 0.02 feelers. FE at tip 0.74. Floor reliefs 0.02–0.05 over 0.8 / 1.05 | note §4 |
 | Steel bought hardened, grade `assumed`, no heat treatment; inspection means for every toleranced feature; microscope only to see, with a reference; end-mill corner requirement | PASS | M2 HSS preferred (HRC 62–65 `assumed`). Every feature checked by micrometer, feelers or microscope with a blade in view. Any Ø2 end-mill corner works (the corner never forms a surface) | note §4 |
 | SUP 22:45: carry A7 through R9b, R9c run max, R5, R11, latch runs, fit, spec; A's numbers beside; root margin with sensitivity to root radius and bond line; (b) if A7 fails | PASS, with r 0.12–0.13 | Table above. Sensitivity at 517 N, tip 0.74: r 0.08 / 0.10 / 0.12 → 798.7 (fails) / 737.0 / 692.7. Deep bond line 0.02 / 0.08: ±0.7 %. Tip gap 0.02 / 0.10: 657.1 / 692.7. (b) not makeable in ground hardened steel and does not unload the root (note §7). No band widened | `python docs/trigger_v3/trig03_A7.py fe_fine ...` |
-| Tests | PASS | `test_trig03_A7.py` 12 passed (with `test_trig03_rework4.py`: 22 passed, 1 strict xfail = option A's bond-lost root). Full suite: @@SUITE@@ | `python -m pytest -q` |
+| Tests | PASS | `test_trig03_A7.py` 12 passed (with `test_trig03_rework4.py`: 22 passed, 1 strict xfail = option A's bond-lost root). Full suite (00:21-01:05, about 44 min on a loaded Winder): 602 tests, 601 passed, 1 xfailed (option A's strict xfail), 0 failed, error or skipped. Run with `test_trig03_A7.py` excluded while its tables were still being written; that file then ran on its own, 12 passed. My extra `-q` on top of the project's `-q` suppressed the count line, so the counts are read from the progress lines in `audit_out/trig03_A7/full_suite.log` | `python -m pytest -q` |
 
 ## Assumptions
 
@@ -89,7 +89,7 @@ This is a reversible design decision, logged with the helper.
 - **Inboard-wall R9b** is a hand calc only.
 - **Tipping cases are not checked here.** Bond lost with the dowel at s ≥ 0.94 has no equilibrium (peel). That is TRIG-21's question.
 - **The CAD is not touched**, and no envelope or neighbour clearance was checked for the 0.2 deeper pocket. The pocket is inside the released outline: 7075 added outside the insert 1.2e-5 mm².
-- **Full suite** run once before submit (below).
+- **No merge of main.** `origin/main` gained 101 commits since this branch's last merge, including TRIG-12's latch `sim.py` changes. `git merge-tree` is clean; not merged here, so the suite and the latch runs are on the branch's code.
 
 ## For the next lane
 
