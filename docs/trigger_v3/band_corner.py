@@ -35,6 +35,20 @@ FIELDS = ("corner_R1_latch_mm", "corner_R3_latch_mm", "corner_R4_mm", "corner_R1
           "st_contact_model", "st_fallback_poses", "ns_contact_model", "ns_fallback_poses")
 
 
+def _rows(path):
+    """Rows of a band file, with case = the instance name (run_case stores its run name, band_<case>_<mu>)."""
+    out = []
+    for line in open(path):
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        if r["case"].startswith("band_"):
+            r["run_name"] = r["case"]
+            r["case"] = r["case"][len("band_"):].rsplit("_", 1)[0]
+        out.append(r)
+    return out
+
+
 def _instances():
     devs = {}
     for line in open(RUNS_SRC / "mc.jsonl"):
@@ -92,7 +106,7 @@ def run(out, procs="4", mus="0.05,0.15,0.30", n=None, vertex="1", cases=None):
         inst = [(c, d) for c, d in inst if c in keep]
     done = set()
     if Path(out).exists():
-        done = {(json.loads(l)["case"], json.loads(l)["mu"]) for l in open(out) if l.strip()}
+        done = {(r["case"], r["mu"]) for r in _rows(out)}
     jobs = [(c, d, mu, vertex) for c, d in inst for mu in mus if (c, mu) not in done]
     print(f"{len(done)} done, {len(jobs)} to run, {procs} workers", flush=True)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
@@ -134,7 +148,7 @@ def near(r):
 
 
 def near_cases(out):
-    rows = [json.loads(l) for l in open(out) if l.strip()]
+    rows = _rows(out)
     print(",".join(sorted({r["case"] for r in rows if near(r)}, key=lambda c: int(c.split("_")[-1]))))
 
 
@@ -145,10 +159,10 @@ def summary(out, md=None, vertex_file=None):
     are more than NEAR_MM from every limit and the two measures differ by less than NEAR_MM wherever both exist
     (asserted). Such rows are counted as 'vertex inferred'."""
     sys.path.insert(0, str(ROOT / "docs" / "trigger_v2"))
-    rows = [json.loads(l) for l in open(out) if l.strip()]
+    rows = _rows(out)
     vx = {}
     if vertex_file:
-        vx = {(r["case"], r["mu"]): r for r in (json.loads(l) for l in open(vertex_file) if l.strip())}
+        vx = {(r["case"], r["mu"]): r for r in _rows(vertex_file)}
     diffs, inferred = [], 0
     for r in rows:
         v = vx.get((r["case"], r["mu"]))
