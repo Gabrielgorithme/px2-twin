@@ -1,0 +1,403 @@
+{
+ "_note": "Run 2 queue. Frozen once the run starts: no task is added by an agent. A task whose Run 1 branch was merged before Run 1 stopped is closed with `run2.py done <ID>`. Model: every session runs on settings.model unless a task names a cheaper one for its first build (\"model\") or first audit (\"audit_model\"); a rework or a second audit round always goes back to settings.model.",
+ "settings": {
+  "claude_exe": "claude",
+  "model": "claude-opus-5-5",
+  "claude_args": [
+   "--permission-mode",
+   "auto",
+   "--permission-prompts",
+   "none",
+   "--output-format",
+   "json",
+   "--disallowed-tools",
+   "mcp__claude_ai_Google_Drive",
+   "mcp__claude_ai_Microsoft_365",
+   "mcp__claude_ai_Superhuman_Mail",
+   "mcp__claude_ai_Claude_Docs",
+   "mcp__claude-in-chrome",
+   "--effort",
+   "medium"
+  ],
+  "python": "C:\\Users\\gabri\\.venvs\\px2-twin\\Scripts\\python.exe",
+  "max_workers": 2,
+  "omp_threads": 4,
+  "task_timeout_s": 5400,
+  "audit_timeout_s": 2700,
+  "targeted_timeout_s": 900,
+  "suite_timeout_s": 2400,
+  "full_suite_every": 1,
+  "max_pre_audit_fails": 3,
+  "max_audit_rounds": 2,
+  "infra_retries": 6,
+  "infra_retry_wait_s": 120,
+  "rate_limit_max_wait_s": 18000,
+  "max_cost_usd": 700.0,
+  "push": true,
+  "audit_dir": "ops/audits",
+  "facts_dir": "docs/established",
+  "handoff_dir": "docs/handoffs",
+  "cad_dir": "C:\\Users\\gabri\\OneDrive\\PX2",
+  "cad_backup_dir": "C:\\Users\\gabri\\OneDrive\\PX2\\_backups"
+ },
+ "tasks": [
+  {
+   "id": "CAD-16",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "seed": "origin/task/CAD-16",
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "Dowel material and carriage bore fits: finish Run 1's read-only CAD read",
+   "spec": "run2/specs/CAD-16.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: ops/reports/CAD-16.md on this branch.",
+   "acceptance": [
+    "Run 1 finished this read; it was in its first audit when the run stopped. Do not redo it: merge main, check the branch against the board's acceptance lines for CAD-16, fix only what is wrong.",
+    "data/cad_snapshots/2026-12-02_dowels_fits.json gives the dowel materials, the bore fits and the room for a 6.2 mm slot, as summarised in request CORE-1796197871 (under ops/requests/).",
+    "No CAD file was modified by the read (mtimes_before and mtimes_after agree)."
+   ],
+   "model": "claude-sonnet-5-5",
+   "audit_model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "TRIG-14",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "seed": "origin/task/TRIG-14",
+   "tests": "tests/test_line_endings.py",
+   "title": "Nut pivot at the CAD bore (z 16.0): close the last audit, deliver the route tables",
+   "spec": "run2/specs/TRIG-14.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: the last audit, ops/audits/TRIG-14.3.md; docs/trigger_v3/nut_pivot.md on this branch.",
+   "acceptance": [
+    "Run 1 left this in its fourth build after three failed audits. Close the blockers of the last audit only (ops/audits/TRIG-14.3.md, or a later one if present). No new study.",
+    "Use the tables Run 1 regenerated on this PC if they exist (look for audit_out/trig14r5 under C:\\PX2work\\_archive_run1); otherwise regenerate with at most 4 worker processes.",
+    "Deliver the route comparison at the CAD bore, with each latch rule's result per route at 517 N and 600 N, so that TRIG-03 can fix the route. The bore does not move.",
+    "The test that fails when a simulator change invalidates the committed tables is kept."
+   ]
+  },
+  {
+   "id": "STR-14",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "seed": "origin/task/STR-14",
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py",
+   "title": "Cam redesign proposal: close audit STR-14.4 (0.77 % strain, cam unfrozen)",
+   "spec": "run2/specs/STR-14.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: ops/audits/STR-14.4.md; docs/strings/cam_proposal.md on this branch.",
+   "acceptance": [
+    "The proposal is on this branch. Start by merging main; the known conflict is px2_twin/sims/draw_force/sim.py: keep both sides' intent and rerun the draw_force tests.",
+    "F1: eye-to-post clearance of the primary eye proven over a stated string-length and creep band, or the largest band achievable plus a clean geometry tweak.",
+    "F2: a mutation test showing the lobe check fails when the cam lobe is reversed.",
+    "O1: combined lug bending, about 48 MPa with the out-of-plane term, reported. O2: the solid-core boss is in the CAD change list.",
+    "Nothing else in the proposal is reopened."
+   ]
+  },
+  {
+   "id": "STR-16",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "seed": "origin/task/STR-16",
+   "tests": "tests/test_line_endings.py tests/test_sections.py",
+   "title": "PlateSliderV3 notch under the rear-stop side load: plate FE, 6061-T6 and 7075-T6",
+   "spec": "run2/specs/STR-16.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: ops/reports/STR-12.md, STR-15.md, CAD-11.md, CAD-14.md: only the sections on the slider notch.",
+   "acceptance": [
+    "Run 1's work is on this branch and was never submitted. Finish it; do not restart it.",
+    "Plate FE of the notch under the side load at the string seat (271.0 N per plate at the rear stop at E 35, 309.7 N at E 40, 250.9 N at full draw, simulated), in 6061-T6 and 7075-T6. It replaces STR-12's hand bracket of 225 to 515 MPa.",
+    "State the minimum notch edge break (STR-15: R1.5 minimum, saddle R >= 3 preferred) and whether SliderSpacer, 6061-T6 today, carries the side load or must change.",
+    "Converged with the mesh halved. Commit the CAD table to docs/handoffs/STR-16.md."
+   ]
+  },
+  {
+   "id": "TRIG-23",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TRIG-14"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_cycle_contract.py",
+   "title": "Pull model: string-seat arm from the nut's own pivot; trace the solver-step dependence",
+   "spec": "run2/specs/TRIG-23.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB).",
+   "acceptance": [
+    "The pull model takes the string-seat arm from the nut's own groove centre and pivot instead of the constant 9.0831 mm (8.083 mm true at z 17), or refuses cad_seat for any nut that is not NutV2 about the bore. Say which and why.",
+    "A test: on NutV2 about the z 16.0 bore the arm is 9.0831 +/- 0.001 mm.",
+    "The solver-step dependence of the break angle (it moves by up to 0.0039 deg) is traced with the step halved; the effect on the rules that use it is stated.",
+    "No trigger check is weakened."
+   ],
+   "model": "claude-sonnet-5-5",
+   "audit_model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "TRIG-22",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-16"
+   ],
+   "seed": "origin/task/TRIG-22",
+   "tests": "tests/test_line_endings.py tests/test_golden.py tests/test_gabriel_limits.py px2_twin/sims/slider_beam",
+   "title": "Rear carriage pin: bending model, the authorised test edit, and one recommended fix",
+   "spec": "run2/specs/TRIG-22.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: DESIGN_LOCK sections 4 and 5.",
+   "acceptance": [
+    "Run 1's model is on this branch. Apply the one authorised test edit exactly as DESIGN_LOCK section 5 states it, and quote that section in the commit message.",
+    "slider_beam carries the rear pin's bending from the midarm pull, with rows at 517 N and at the rear stop.",
+    "Compare dia 4, dia 5 (A3) and A6 against 500 MPa, mu 0.1 to 0.3, stiff and loose support bounds, using CAD-16's read. For each: every part it forces to change (PlateSliderV3 boss, midarm eye, the four slotted plates, the iglidur cushion) and the walls left.",
+    "Recommend one, with the load it is good for, and commit the comparison table and wall dimensions to docs/handoffs/TRIG-22.md so CAD-C can check it against STR-03's build.",
+    "A recommendation that leaves a loaded wall under 2.0 mm, or needs a part that does not exist yet, is a needs_human card with the options and their numbers."
+   ]
+  },
+  {
+   "id": "STR-03",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "STR-14",
+    "STR-16"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py tests/test_targets.py",
+   "title": "Pick the Prototype 2 build on the optimised cam, with a fallback",
+   "spec": "run2/specs/STR-03.md (distilled live constraints from Run 1; never open ops/BOARD.json, it is 477 kB). Then: of ops/reports/STR-02.md, STR-06.md, STR-09.md, STR-12.md, STR-13.md, STR-15.md and CAD-10.md, read the summary and the tables, not the whole file.",
+   "acceptance": [
+    "Build picked on STR-14's cam at 0.77 % strain at full draw, frozen cam as the comparison row, 25 mm and 30 mm full-width limbs side by side, one fallback. Follow run2/specs/STR-03.md (distilled live constraints from Run 1) and run2/DESIGN_LOCK.md.",
+    "Hard limits (DESIGN_LOCK section 2): peak force at the nut <= 600 N at E 40 GPa at full draw and at the rear stop, 517 N nominal; hand <= 120 N hook-held at the ArmSpacer.",
+    "Energy at the bolt against the 11 J floor for 154 / 250 / 400 gr. If no build reaches 11 J at 0.77 %, do not relax the strain: stop with the best numbers as a needs_human card.",
+    "Hook, pin and slider loads above 600 N are allowed: list each part to resize with its load.",
+    "Deliver new presets (frozen ones untouched), the string-length table, the draw curve, and one CAD change list (cam, anchors, strings, limb stack) in frame B committed to docs/handoffs/STR-03.md."
+   ]
+  },
+  {
+   "id": "STR-08",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "STR-03"
+   ],
+   "seed": "origin/task/STR-08",
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py",
+   "title": "Limb root at the clamp edge, on the picked build",
+   "spec": "run2/specs/STR-08.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: ops/audits/STR-08.1.md.",
+   "acceptance": [
+    "Run 1's model is on this branch and failed its first audit (ops/audits/STR-08.1.md). Close those findings, on the build STR-03 picked.",
+    "Along the limb root: contact pressure against the holder and surface strain on both faces, at brace and at full draw. The peak-strain section no longer sits on a hard edge.",
+    "Retainer crown (R100 to R40) and tip clamp (5.0 mm slot plus fit clearance, both exit edges radiused, a screw that seats on metal and stays clear of the tension face) sized and committed as frame-B dimensions in docs/handoffs/STR-08.md for CAD-B.",
+    "Peak strain stays <= 0.77 %."
+   ]
+  },
+  {
+   "id": "BAL-04",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "STR-03"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_trajectory_continuity.py tests/test_validation.py",
+   "title": "After-shot loads on the picked build, dry fire included",
+   "spec": "run2/specs/BAL-04.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: the summaries of ops/reports/BAL-03.md and BAL-11.md.",
+   "acceptance": [
+    "On the build STR-03 picked, for 154 / 250 / 400 gr and dry fire: peak string and cable tension, axle load and limb strain after departure, each as a ratio to the static value the part was sized for.",
+    "Carry the known peak: 1151 N per string half after a 154 gr shot on today's build (simulated). Say which parts see it and whether they hold.",
+    "Peak reversed limb strain per shot against STR-05's fully reversed allowable (0.78 %, assumed). Commit the after-shot load ratios and fatigue summary table to docs/handoffs/BAL-04.md."
+   ],
+   "model": "claude-sonnet-5-5",
+   "audit_model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "TRIG-03",
+   "tier": 3,
+   "mode": "interactive",
+   "needs_sw": false,
+   "deps": [
+    "TRIG-14",
+    "TRIG-23"
+   ],
+   "seed": "origin/task/TRIG-03",
+   "tests": "tests/test_line_endings.py tests/test_golden.py tests/test_gabriel_limits.py",
+   "title": "With Gabriel: one nut layout change (longer bonded insert + geometric hold-down), route fixed",
+   "spec": "run2/specs/TRIG-03.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: DESIGN_LOCK section 3; ops/audits/TRIG-03.4.md.",
+   "acceptance": [
+    "One nut layout change: bonded insert length >= 4.611 mm plus a stated margin, so that R9c (bond alone <= 10 MPa) passes at 600 N, mu 0.30, on the segment rule and on the envelope, and at 517 N.",
+    "A geometric hold-down: with the bond lost the insert is in equilibrium over the whole dowel travel (s up to 1.345 mm). The bond-lost root check stays as written.",
+    "The pivot bore stays at z 16.0. R11's old and new value, what it protected, and everything it fed rerun.",
+    "The route is fixed from TRIG-14's tables. Insert ground from pre-hardened stock, no heat treatment. A7n's audited F1/F2 fixes are kept and R9b re-checked.",
+    "Handoff committed to docs/handoffs/TRIG-03.md: nut, sear, trigger halves and insert as lines and arcs in frame B, with materials (nut 7075-T6, sear 4140)."
+   ]
+  },
+  {
+   "id": "TRIG-CHK1",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TRIG-03"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_golden.py tests/test_gabriel_limits.py",
+   "title": "Trigger final check 1: every latch rule on the final layout, contact stress, tolerances",
+   "spec": "run2/specs/TRIG-CHK1.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/TRIG-03.md; DESIGN_LOCK section 3.",
+   "acceptance": [
+    "On TRIG-03's final layout and route, every latch rule at 517 N and at 600 N from true runs, never by scaling. Trigger pull (R8): 15 to 30 N for mu 0.05 to 0.30 and never above 45 N.",
+    "Contact stress on the sear edge (R9a) along the whole loaded path, blade spine included, with 2 to 5.6 mrad tilt and edge breaks 0.05 to 0.20: <= 3000 MPa at both loads.",
+    "All rules at the D12 tolerance bands for mu 0.05 to 0.30; yield at the wide bands (outline +/-0.05, holes +/-0.04, seats +/-0.03) reported per rule. The nut-sear contact is judged dry: oil there is rejected.",
+    "Commit the table (rule, limit, value, pass or fail) to docs/handoffs/TRIG-CHK1.md. This task verifies, it does not redesign: no rule, window or threshold is edited.",
+    "Any failing rule is a needs_human card with at least two design fixes and their numbers. Gabriel decides whether Prototype 2 accepts it."
+   ]
+  },
+  {
+   "id": "TRIG-CHK2",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TRIG-03"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_golden.py",
+   "title": "Trigger final check 2: nut closing on the real midarm eye, insert peel, thin sections",
+   "spec": "run2/specs/TRIG-CHK2.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/TRIG-03.md; section E of ops/AUDIT_STANDARD.md.",
+   "acceptance": [
+    "Nut closing against the real midarm eye, with the real geometry in the nut band: capture at mu 0.05, 0.15 and 0.30; interference 0 and push >= 12 deg (R12).",
+    "Every bonded latch insert checked in the normal direction (peel), drawn and released. Run 1's first estimate was 37 to 57 MPa of tension on the bond (an upper bound, assumed constants): replace it with a number that can be defended.",
+    "Part sanity on nut, sear and both trigger halves with the materials of DESIGN_LOCK section 3: every loaded section under 2.0 mm is listed with its stress and a reason, or thickened.",
+    "Commit the closing, peel, and thin-section table to docs/handoffs/TRIG-CHK2.md. This task verifies, it does not redesign: no rule or threshold is edited.",
+    "Any failure is a needs_human card with at least two fixes and their numbers (for the closing: relieve the eye, relieve the nut, or make the eye the closer by design)."
+   ]
+  },
+  {
+   "id": "CAD-A",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "STR-03"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: cam, cable anchors and strings from the build pick",
+   "spec": "run2/specs/CAD-A.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/STR-03.md.",
+   "acceptance": [
+    "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
+    "Cam profile, cable anchors (Tensioner, CableKnob) and string lengths match STR-03's pick.",
+    "String sketches rebuilt so that no string length depends on a free part (today the Load primary kink follows a NutV2 vertex), and the -y cable is drawn to CableKnob-2 itself.",
+    "If STR-03 picked a wider limb: the limb stack parts it lists are changed here."
+   ]
+  },
+  {
+   "id": "CAD-B",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "STR-08"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: limb root crown and tip clamp",
+   "spec": "run2/specs/CAD-B.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/STR-08.md.",
+   "acceptance": [
+    "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
+    "Retainer crown, tip-clamp slot, exit radii and screw length as STR-08 gives them."
+   ]
+  },
+  {
+   "id": "CAD-C",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "TRIG-22",
+    "STR-16",
+    "STR-03"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: carriage pin, slotted plates, slider notch",
+   "spec": "docs/handoffs/TRIG-22.md, docs/handoffs/STR-16.md, docs/handoffs/STR-03.md; DESIGN_LOCK section 4.",
+   "acceptance": [
+    "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
+    "The pin fix TRIG-22 recommends, first checked against the rear-stop load of the build STR-03 picked; every part TRIG-22 lists is changed with it, the iglidur cushion included.",
+    "PlateSliderV3 notch edge break and SliderSpacer material as STR-16 states them.",
+    "Any part STR-03 lists as loaded above 600 N is resized."
+   ]
+  },
+  {
+   "id": "CAD-D",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "TRIG-03",
+    "TRIG-CHK1",
+    "TRIG-CHK2"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: trigger parts, after the trigger final check",
+   "spec": "run2/specs/CAD-D.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/TRIG-03.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; DESIGN_LOCK section 3.",
+   "acceptance": [
+    "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
+    "Nut, insert rebate and hold-down, sear and trigger halves built from TRIG-03's handoff, as checked by TRIG-CHK1 and TRIG-CHK2, with true lines and arcs. Latch angles come from the handoff, never from a CAD pose.",
+    "The pivot bore stays coaxial at z 16.0 in the nut, its screw and every plate.",
+    "Materials assigned: nut 7075-T6, sear 4140, triggers as the handoff says. The change log lists each part's material before and after."
+   ]
+  },
+  {
+   "id": "CAD-E",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-Z"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: BoltGuide walls cut below the string line (low stakes, last)",
+   "spec": "ops/reports/BAL-05.md.",
+   "acceptance": [
+    "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
+    "BoltGuide walls cut below the string line as ops/reports/BAL-05.md describes.",
+    "This is an afterthought: if it does not go through in one short session, restore the part and stop with needs_human. Nothing waits for it."
+   ],
+   "model": "claude-sonnet-5-5",
+   "audit_model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "GAB-EDITS",
+   "tier": 1,
+   "mode": "manual",
+   "needs_sw": false,
+   "deps": [
+    "CAD-A",
+    "CAD-B",
+    "CAD-C",
+    "CAD-D"
+   ],
+   "tests": "",
+   "title": "Gabriel's two manual SolidWorks edits (then: run2.py done GAB-EDITS)",
+   "spec": "DESIGN_LOCK section 6.",
+   "acceptance": [
+    "MirrorA.Cam: in MirrorComponent1 step 2, untick 'create opposite hand' for the fasteners and the 6x25 dowel, then repair Concentric1, 2, 4, 5, 6 and 7.",
+    "PlateMidarmV2: top-edge stow relief, 4.0 deg, >= 2.47 mm."
+   ]
+  },
+  {
+   "id": "CAD-Z",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "GAB-EDITS",
+    "BAL-04"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
+   "spec": "run2/specs/CAD-Z.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md, docs/handoffs/BAL-04.md.",
+   "acceptance": [
+    "Read-only on geometry: no feature is edited in this task. Zero rebuild errors, no missing mates. Interference clean at catch, mid-stroke, full draw, rear stop and stowed.",
+    "A new as-built snapshot; the drift detector is clean against the twin, or each drift is listed with its number.",
+    "Export pack: STEP, BOM with materials, every mesh in its pose.",
+    "The pack's README gives the result tables of TRIG-CHK1, TRIG-CHK2, and BAL-04 (after-shot loads) with any exception Gabriel accepted, and under 'Open for Gabriel': stowed height 23.228 against 23.0, PinPathsLocal 1.000 mm past the master, RearPin_TravelLimit 165.340 against 164.342."
+   ]
+  }
+ ]
+}

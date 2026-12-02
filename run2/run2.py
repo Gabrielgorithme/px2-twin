@@ -1,0 +1,1107 @@
+#!/usr/bin/env python3
+"""run2.py v2: lean single-PC orchestrator for PX2 Run 2 (stdlib only).
+
+One process, N builder worktrees plus one merge worktree, state outside git.
+    run [--workers N] [--cad] [--dry-run] [--skip-preflight]
+    status | stop [--now] | done <ID> | unblock <ID> [--note TEXT]
+    hand <ID>      worktree + branch for a task Gabriel does himself with one agent (mode "interactive")
+    submit <ID>    his work on that branch is finished: audit it and merge it like any other task
+
+Rules this file enforces (audit RUN2_KIT_AUDIT.md, B1-B8):
+  * a task branch is cut from `main` (or from its `seed` ref), never from a worktree's HEAD;
+  * a worktree never keeps a branch: it is detached when the task leaves it, leftovers are committed or stashed;
+  * `main` only ever fast-forwards to a commit that was merged and tested in the merge worktree;
+  * every loop is bounded (attempts, audit rounds, infra retries, merge retries);
+  * sessions and test runs are killed as a process tree on timeout;
+  * `done` / `unblock` go through an inbox, so they are safe while `run` is alive; one `run` at a time.
+"""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+import datetime as dt
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import zipfile
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("PX2_ROOT", r"C:\PX2work")
+MAIN = os.path.join(ROOT, "main")
+STATE = os.path.join(ROOT, "run2_state")
+WT_DIR = os.path.join(ROOT, "wt2")
+MERGE_WT = os.path.join(WT_DIR, "merge")
+STOP, STOP_NOW = os.path.join(STATE, "STOP"), os.path.join(STATE, "STOP_NOW")
+INBOX = os.path.join(STATE, "inbox")
+
+STATE_LOCK = threading.Lock()
+MERGE_LOCK = threading.Lock()
+TEST_LOCK = threading.Lock()
+RATE_LIMIT_LOCK = threading.Lock()
+RATE_LIMIT_UNTIL = 0.0
+READY = ("todo", "rework", "needs_audit", "merge_queue", "merge_retry")
+REQUIRED = ("id", "tier", "mode", "deps", "tests", "title", "acceptance")
+DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_timeout_s": 2700,
+            "targeted_timeout_s": 900, "suite_timeout_s": 2400, "full_suite_every": 1, "max_pre_audit_fails": 3,
+            "max_audit_rounds": 2, "infra_retries": 6, "infra_retry_wait_s": 120, "rate_limit_max_wait_s": 18000,
+            "merge_retries": 4, "merge_retry_wait_s": 600, "max_cost_usd": 0.0, "max_denials_abort": 3,
+            "push": False, "audit_dir": "", "facts_dir": "", "handoff_dir": "docs/handoffs",
+            "cad_dir": r"C:\Users\gabri\OneDrive\PX2", "cad_backup_dir": r"C:\Users\gabri\OneDrive\PX2\_backups",
+            "cad_backup_folders": ["Assemblies", "Bearings", "Components", "Fasteners", "Materials"],
+            "protected_paths": ["run2/", "CLAUDE.md", ".gitattributes", "ops/"]}
+
+
+def now_iso() -> str:
+    return dt.datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def say(msg: str) -> None:
+    print(f"[{now_iso()}] {msg}", flush=True)
+
+
+# ---------------------------------------------------------------- queue, prompts
+def load_queue() -> tuple[dict, list[dict]]:
+    with open(os.path.join(HERE, "QUEUE.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    settings = dict(DEFAULTS, **data["settings"])
+    tasks, ids, errs = data["tasks"], set(), []
+    for t in tasks:
+        errs += [f"{t.get('id', '?')}: missing field '{k}'" for k in REQUIRED if k not in t]
+        if t.get("id") in ids:
+            errs.append(f"{t['id']}: duplicate id")
+        ids.add(t.get("id"))
+    for t in tasks:
+        errs += [f"{t.get('id')}: unknown dep '{d}'" for d in t.get("deps", []) if d not in ids]
+    if errs:
+        sys.exit("QUEUE.json is not valid:\n  " + "\n  ".join(errs))
+    return settings, tasks
+
+
+def render_prompt(name: str, **fields: object) -> str:
+    with open(os.path.join(HERE, "prompts", name), encoding="utf-8") as f:
+        text = f.read()
+    for k, v in fields.items():
+        text = text.replace("{" + k + "}", str(v))
+    return text
+
+
+# ---------------------------------------------------------------- processes
+def kill_tree(p: subprocess.Popen) -> None:
+    try:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True)
+        else:
+            os.killpg(p.pid, signal.SIGKILL)
+    except Exception:
+        pass
+    try:
+        p.wait(timeout=15)
+    except Exception:
+        pass
+
+
+def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None) -> tuple[int, str, str, str]:
+    """Run to the end, to the time limit or to STOP_NOW. Output goes to files, never to pipes, and the whole
+    process tree is killed on the way out, so a grandchild can neither block us nor outlive the session.
+    Returns (rc, stdout, stderr, flag) with flag in ok / timeout / stopped."""
+    kw = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+    with tempfile.TemporaryFile() as fo, tempfile.TemporaryFile() as fe:
+        p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=fo, stderr=fe, env=env, **kw)
+        t0, flag = time.time(), "ok"
+        while True:
+            try:
+                p.wait(timeout=2)
+                break
+            except subprocess.TimeoutExpired:
+                if time.time() - t0 > timeout_s:
+                    flag = "timeout"
+                elif os.path.exists(STOP_NOW):
+                    flag = "stopped"
+                else:
+                    continue
+                kill_tree(p)
+                break
+        fo.seek(0)
+        fe.seek(0)
+        out, err = fo.read().decode("utf-8", "replace"), fe.read().decode("utf-8", "replace")
+    rc = p.returncode if flag == "ok" else (124 if flag == "timeout" else 125)
+    return (rc if rc is not None else 1), out, err, flag
+
+
+def git_out(cwd: str, *args: str) -> tuple[int, str]:
+    p = subprocess.run(["git", *args], cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=300)
+    return p.returncode, (p.stdout + p.stderr).strip()
+
+
+def compute_env(settings: dict) -> dict:
+    omp = str(settings["omp_threads"])
+    return dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS=omp,
+                OPENBLAS_NUM_THREADS=omp, MKL_NUM_THREADS=omp, NUMEXPR_NUM_THREADS=omp)
+
+
+def nap(seconds: float) -> bool:
+    """Sleep in 1 s slices. False as soon as a stop is asked."""
+    end = time.time() + seconds
+    while time.time() < end:
+        if os.path.exists(STOP) or os.path.exists(STOP_NOW):
+            return False
+        time.sleep(min(1.0, max(0.0, end - time.time())))
+    return True
+
+
+# ---------------------------------------------------------------- state, inbox, lock
+def ensure_dirs() -> None:
+    for d in (STATE, os.path.join(STATE, "logs"), INBOX, os.path.join(INBOX, "applied"), WT_DIR):
+        os.makedirs(d, exist_ok=True)
+
+
+def state_path() -> str:
+    return os.path.join(STATE, "state.json")
+
+
+def read_state() -> dict:
+    if os.path.exists(state_path()):
+        with open(state_path(), encoding="utf-8") as f:
+            return json.load(f)
+    return {"merges_since_full": 0, "green_sha": "", "tasks": {}}
+
+
+def blank_task(t: dict) -> dict:
+    return {"status": "todo", "branch": f"run2/{t['id']}", "audits": 0, "audited": False, "attempts": 0,
+            "pre_audit_fails": 0, "conflicts": 0, "merge_fails": 0, "merge_tries": 0, "retry_after": 0, "rework_notes": "",
+            "prior_audit": "", "decision_card": None, "base_commit": "", "before_tip": "", "park_from": "",
+            "summary": "", "audit_text": "", "audit_verdict": "", "cad_backup": "", "updated": now_iso()}
+
+
+def with_tasks(st: dict, tasks: list[dict]) -> dict:
+    for t in tasks:
+        cur = st.setdefault("tasks", {}).setdefault(t["id"], blank_task(t))
+        for k, v in blank_task(t).items():
+            cur.setdefault(k, v)
+    return st
+
+
+def save_state_unlocked(st: dict) -> None:
+    tmp = state_path() + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(st, f, indent=2)
+    for i in range(20):         # Windows: a `status` reading the file at this instant makes replace fail; wait and retry
+        try:
+            os.replace(tmp, state_path())
+            return
+        except PermissionError:
+            time.sleep(0.1)
+    os.replace(tmp, state_path())
+
+
+def update_task(st: dict, tid: str, **fields) -> None:
+    with STATE_LOCK:
+        st["tasks"][tid].update(fields, updated=now_iso())
+        save_state_unlocked(st)
+
+
+def park(st: dict, tid: str, question: str, detail: str = "", options: list[str] | None = None,
+         card: dict | None = None, park_from: str = "") -> None:
+    card = card or {"question": question, "options": options or [], "recommendation": detail[-900:]}
+    cur_status = st["tasks"][tid]["status"]
+    update_task(st, tid, status="needs_human", decision_card=card, park_from=park_from or cur_status)
+    notify_user(f"PX2 Run2: {tid} needs you", str(card.get("question", tid)))
+
+
+def try_lock():
+    """Exclusive OS lock held by the one live `run`. Returns the open file, or None when a run is alive."""
+    f = open(os.path.join(STATE, "run.lock"), "a+")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return f
+    except OSError:
+        f.close()
+        return None
+
+
+def post_cmd(kind: str, tid: str, note: str = "") -> None:
+    name = f"{dt.datetime.now().strftime('%Y%m%d_%H%M%S_%f')}_{kind}_{tid}.json"
+    with open(os.path.join(INBOX, name), "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"cmd": kind, "task": tid, "note": note, "t": now_iso()}, f)
+
+
+def apply_inbox(st: dict) -> list[str]:
+    """Apply `done` / `unblock` orders. Only the process that holds the run lock calls this."""
+    seen = []
+    for name in sorted(n for n in os.listdir(INBOX) if n.endswith(".json")):
+        path = os.path.join(INBOX, name)
+        with open(path, encoding="utf-8") as f:
+            c = json.load(f)
+        cur = st["tasks"].get(c["task"])
+        if cur is not None and cur["status"] not in ("doing", "auditing"):
+            if c["cmd"] == "done":
+                update_task(st, c["task"], status="done", decision_card=None, park_from="")
+            elif c["cmd"] == "submit":
+                base = cur["base_commit"] or git_out(MAIN, "merge-base", "main", cur["branch"])[1]
+                update_task(st, c["task"], status="needs_audit", audited=False, base_commit=base, decision_card=None,
+                            park_from="", audits=min(cur["audits"], 1), pre_audit_fails=0, conflicts=0, merge_fails=0, merge_tries=0)
+            elif c["cmd"] == "unblock":
+                if cur.get("audited"):
+                    nxt = "merge_queue"
+                elif cur.get("park_from") == "needs_audit":
+                    nxt = "needs_audit"
+                elif cur.get("prior_audit") or cur["attempts"]:
+                    nxt = "rework"
+                else:
+                    nxt = "todo"
+                note = (cur.get("rework_notes", "") + "\nGabriel decision: " + c.get("note", "")).strip()[-3000:]
+                update_task(st, c["task"], status=nxt, rework_notes=note, decision_card=None, park_from="", pre_audit_fails=0,
+                            conflicts=0, merge_fails=0, merge_tries=0, retry_after=0, audits=min(cur["audits"], 1))
+            elif c["cmd"] == "reopen":
+                nxt = "rework" if cur["attempts"] else "todo"
+                note = (cur.get("rework_notes", "") + "\nReopened by Gabriel: " + c.get("note", "")).strip()[-3000:]
+                update_task(st, c["task"], status=nxt, audited=False, audits=0, pre_audit_fails=0, conflicts=0,
+                            merge_fails=0, merge_tries=0, retry_after=0, decision_card=None, park_from="",
+                            audit_text="", audit_verdict="", rework_notes=note)
+            seen.append(f"{c['cmd']} {c['task']}")
+            os.replace(path, os.path.join(INBOX, "applied", name))
+    return seen
+
+
+# ---------------------------------------------------------------- small outputs
+def append_line(name: str, line: str) -> None:
+    with STATE_LOCK:
+        with open(os.path.join(STATE, name), "a", encoding="utf-8", newline="\n") as f:
+            f.write(line + "\n")
+
+
+def notify_user(title: str, body: str) -> None:
+    if os.name != "nt":
+        return
+    try:
+        import winsound
+        winsound.Beep(880, 350)
+    except Exception:
+        pass
+    msg, t = body.replace("'", "''")[:220], title.replace("'", "''")[:60]
+    ps = ("Add-Type -AssemblyName System.Windows.Forms; $n = New-Object System.Windows.Forms.NotifyIcon; "
+          "$n.Icon = [System.Drawing.SystemIcons]::Information; "
+          f"$n.Visible = $true; $n.ShowBalloonTip(8000, '{t}', '{msg}', 'Info'); Start-Sleep -Seconds 2; $n.Dispose()")
+    try:
+        subprocess.Popen(["powershell", "-NoProfile", "-Command", ps], stdin=subprocess.DEVNULL,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        pass
+
+
+def parse_block(text: str, tag: str) -> dict:
+    m = re.findall(rf"```{re.escape(tag)}\s*(.*?)```", text or "", flags=re.S)
+    if not m:
+        return {}
+    try:
+        d = json.loads(m[-1].strip())
+        return d if isinstance(d, dict) else {}
+    except json.JSONDecodeError:
+        return {}
+
+
+def parse_claude_json(raw: str) -> tuple[dict, str]:
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        return {}, raw
+    if isinstance(data, list):
+        res = [x for x in data if isinstance(x, dict) and x.get("type") == "result"]
+        data = res[-1] if res else (data[-1] if data else {})
+    if not isinstance(data, dict):
+        return {}, ""
+    return data, str(data.get("result") or data.get("text") or "")
+
+
+# ---------------------------------------------------------------- sessions and tests
+def pick_model(settings: dict, task: dict, role: str, first: bool) -> str:
+    """A task may name a cheaper model for its first build ("model") or first audit ("audit_model"). Anything
+    after a failure (a rework, a second audit round) runs on the default model: cheap first, never cheap twice."""
+    key = "model" if role == "builder" else "audit_model"
+    return (task.get(key) if first else "") or settings.get("model") or ""
+
+
+def is_rate_limit(text: str) -> bool:
+    low = (text or "").lower()
+    return any(k in low for k in ("usage limit", "rate limit", "hit your limit", "limit reached", "429", "overloaded_error"))
+
+
+def invoke_claude(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int,
+                  model: str = "", needs_sw: bool = False) -> tuple[int, dict, str, str]:
+    exe = settings.get("claude_exe") or "claude"
+    if isinstance(exe, str):
+        found = shutil.which(exe)
+        if not found:
+            return 127, {}, "claude executable not found", "ok"
+        exe = [found]
+    stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    if len(prompt) > 24000:
+        pfile = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}_prompt.md")
+        with open(pfile, "w", encoding="utf-8", newline="\n") as pf:
+            pf.write(prompt)
+        p_arg = f"Read and follow every instruction in {pfile}"
+    else:
+        p_arg = prompt
+    cmd = list(exe) + ["-p", p_arg] + list(settings.get("claude_args", []))
+    model = model or settings.get("model") or ""
+    if model:
+        cmd += ["--model", model]
+    cad_dir = settings.get("cad_dir") or ""
+    if needs_sw and cad_dir and os.path.isdir(cad_dir):
+        cmd += ["--add-dir", cad_dir]
+    logf = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}.json")
+    t0 = time.time()
+    rc, out, err, flag = run_proc(cmd, cwd, timeout_s, compute_env(settings))
+    with open(logf, "w", encoding="utf-8", newline="\n") as f:
+        f.write(out if out.strip() else json.dumps({"rc": rc, "flag": flag, "stderr": err[-4000:]}))
+    meta, text = parse_claude_json(out)
+    u = meta.get("usage") or {}
+    append_line("metrics.jsonl", json.dumps({
+        "t": now_iso(), "role": role, "task": tid, "model": model, "wall_s": round(time.time() - t0, 1),
+        "api_s": round((meta.get("duration_api_ms") or 0) / 1000.0, 1),
+        "cost_usd": round(float(meta.get("total_cost_usd") or 0.0), 4), "turns": meta.get("num_turns") or 0,
+        "tok_cache_r": u.get("cache_read_input_tokens") or 0, "tok_out": u.get("output_tokens") or 0,
+        "denials": len(meta.get("permission_denials") or []), "rc": rc, "flag": flag, "is_error": bool(meta.get("is_error"))}))
+    return rc, meta, (text or err), flag
+
+
+def session(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int, tag: str,
+            model: str = "", needs_sw: bool = False) -> tuple[str, dict, str]:
+    """One piece of agent work. A session that dies (usage limit, crash, network) is not a verdict: it is retried
+    with a growing wait, and never counted as a failed build or a failed audit. Returns (kind, block, text) with
+    kind in ok / timeout / stopped / infra."""
+    global RATE_LIMIT_UNTIL
+    tries, noblock, rl_tries, rl_start = 0, 0, 0, None
+    while True:
+        with RATE_LIMIT_LOCK:
+            wait_rl = RATE_LIMIT_UNTIL - time.time()
+        if wait_rl > 0:
+            say(f"{tid} {role}: waiting {int(wait_rl)} s for shared rate-limit cooldown")
+            if not nap(wait_rl):
+                return "stopped", {}, ""
+        rc, meta, text, flag = invoke_claude(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw)
+        blk = parse_block(text, tag)
+        if flag != "ok":
+            return flag, blk, text
+        if rc == 0 and not meta.get("is_error"):
+            if blk:
+                return "ok", blk, text
+            noblock += 1
+            if role == "builder":
+                return "ok", {"status": "missing_block", "summary": "(no result block)"}, text
+            if noblock > 1:
+                return "infra", {}, text or "auditor gave no verdict block twice"
+            w = min(settings["infra_retry_wait_s"], 1800)
+            say(f"{tid} {role}: no verdict block; retry in {int(w)} s")
+        elif is_rate_limit(text):
+            if rl_start is None:
+                rl_start = time.time()
+            if time.time() - rl_start >= settings["rate_limit_max_wait_s"]:
+                return "infra", {}, text
+            w = min(settings["infra_retry_wait_s"] * 2 ** min(rl_tries, 4), 900)
+            rl_tries += 1
+            with RATE_LIMIT_LOCK:
+                RATE_LIMIT_UNTIL = max(RATE_LIMIT_UNTIL, time.time() + w)
+            say(f"{tid} {role}: rate/usage limit hit; shared cooldown {int(w)} s (elapsed {int(time.time() - rl_start)}/{settings['rate_limit_max_wait_s']} s)")
+        else:
+            tries += 1
+            if tries > settings["infra_retries"]:
+                return "infra", {}, text
+            w = min(settings["infra_retry_wait_s"] * 2 ** max(tries - 1, 0), 1800)
+            say(f"{tid} {role}: session failed (rc={rc}); retry {tries}/{settings['infra_retries']} in {int(w)} s: {text.strip()[-160:]!r}")
+        if not nap(w):
+            return "stopped", {}, text
+
+
+def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int) -> tuple[str, float, str]:
+    """tests=None runs the full suite. Returns (pass / fail / timeout / stopped, seconds, tail of the output)."""
+    tlist = tests.split() if tests else []
+    if tests is not None and not tlist:
+        return "pass", 0.0, "no targeted tests"
+    t0 = time.time()
+    with TEST_LOCK:
+        rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *tlist], cwd, timeout_s, compute_env(settings))
+    res = flag if flag != "ok" else ("pass" if rc == 0 else "fail")
+    return res, round(time.time() - t0, 1), (out + err)[-1500:]
+
+
+# ---------------------------------------------------------------- worktrees
+def dirty(wt: str) -> str:
+    return git_out(wt, "status", "--porcelain")[1]
+
+
+def set_aside(wt: str, label: str) -> None:
+    """Never discard: whatever is uncommitted in a worktree is stashed under a name."""
+    git_out(wt, "rebase", "--abort")
+    git_out(wt, "merge", "--abort")
+    if dirty(wt):
+        git_out(wt, "stash", "push", "-u", "-m", f"run2 leftover: {label} {now_iso()}")
+        append_line("IDEAS.md", f"- leftover files stashed ({label}, {now_iso()}): see `git stash list` in main")
+
+
+def commit_leftovers(wt: str, tid: str) -> bool:
+    """Files a builder left uncommitted are part of its work: commit them on its branch."""
+    if not dirty(wt):
+        return False
+    git_out(wt, "add", "-A")
+    rc, out = git_out(wt, "commit", "-m", f"run2({tid}): files left uncommitted by the session (auto-commit)")
+    return rc == 0
+
+
+def save_interrupted(wt: str, label: str) -> None:
+    """Uncommitted files found in a worktree. On a branch they are that branch's work in progress (a killed
+    session): commit them there. On a detached HEAD they belong to nobody: stash them under a name."""
+    git_out(wt, "rebase", "--abort")
+    git_out(wt, "merge", "--abort")
+    if not dirty(wt):
+        return
+    cur = git_out(wt, "rev-parse", "--abbrev-ref", "HEAD")[1]
+    if cur.startswith("run2/"):
+        git_out(wt, "add", "-A")
+        git_out(wt, "commit", "-m", f"run2({cur[5:]}): work in progress saved after an interrupted session (auto-commit)")
+    else:
+        set_aside(wt, label)
+
+
+def prepare_worktree(wt: str, branch: str, seed: str = "") -> tuple[bool, str]:
+    git_out(MAIN, "worktree", "prune")
+    if not os.path.isdir(wt):
+        rc, out = git_out(MAIN, "worktree", "add", "--detach", wt, "main")
+        if rc != 0:
+            return False, out
+    else:
+        save_interrupted(wt, f"before {branch}")
+    if git_out(MAIN, "rev-parse", "--verify", "--quiet", f"refs/heads/{branch}")[0] != 0:
+        rc, out = git_out(MAIN, "branch", branch, seed or "main")     # from main or from the seed, never from HEAD
+        if rc != 0:
+            return False, f"cannot create {branch} from {seed or 'main'}: {out}"
+    rc, out = git_out(wt, "checkout", branch)
+    return rc == 0, out
+
+
+def release_worktree(wt: str, label: str) -> None:
+    if os.path.isdir(wt):
+        save_interrupted(wt, f"after {label}")
+        git_out(wt, "checkout", "--detach")
+
+
+def backup_cad(settings: dict, tid: str) -> tuple[bool, str]:
+    """Zip SolidWorks CAD folders and top-level CAD files before any needs_sw builder runs."""
+    cad_dir = settings.get("cad_dir") or ""
+    if not cad_dir or not os.path.isdir(cad_dir):
+        return True, ""
+    bdir = settings.get("cad_backup_dir") or os.path.join(cad_dir, "_backups")
+    os.makedirs(bdir, exist_ok=True)
+    zpath = os.path.join(bdir, f"PX2_backup_{dt.date.today().isoformat()}_{tid}_run2.zip")
+    folders = settings.get("cad_backup_folders") or []
+    try:
+        with zipfile.ZipFile(zpath, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            for sub in folders:
+                sp = os.path.join(cad_dir, sub)
+                if os.path.isdir(sp):
+                    for root, _, files in os.walk(sp):
+                        for fn in files:
+                            fp = os.path.join(root, fn)
+                            zf.write(fp, os.path.relpath(fp, cad_dir))
+                elif os.path.isfile(sp):
+                    zf.write(sp, sub)
+            for fn in os.listdir(cad_dir):
+                fp = os.path.join(cad_dir, fn)
+                if os.path.isfile(fp) and fn.lower().endswith((".sldasm", ".sldprt", ".slddrw")):
+                    zf.write(fp, fn)
+        return True, zpath
+    except Exception as exc:
+        return False, repr(exc)
+
+
+def protected_touched(settings: dict, branch: str) -> list[str]:
+    _, out = git_out(MAIN, "diff", "--name-only", f"main...{branch}")
+    prot = tuple(settings["protected_paths"])
+    return [p for p in out.splitlines() if p.startswith(prot)]
+
+
+def push(settings: dict, *refs: str) -> None:
+    if settings.get("push"):
+        rc, out = git_out(MAIN, "push", "origin", *refs)
+        if rc != 0:
+            say(f"push {' '.join(refs)} failed (work is safe locally): {out[-200:]}")
+
+
+# ---------------------------------------------------------------- merge
+def merge_task(settings: dict, st: dict, task: dict) -> None:
+    """Merge and test in the merge worktree; `main` then fast-forwards to the tested commit or does not move."""
+    tid = task["id"]
+    ts = st["tasks"][tid]
+    branch = ts["branch"]
+    with MERGE_LOCK:
+        if not os.path.isdir(MERGE_WT):
+            rc, out = git_out(MAIN, "worktree", "add", "--detach", MERGE_WT, "main")
+            if rc != 0:
+                return park(st, tid, "Cannot create the merge worktree", out)
+        git_out(MERGE_WT, "merge", "--abort")
+        git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
+        if git_out(MAIN, "rev-list", "--count", f"main..{branch}")[1].strip() == "0":
+            return park(st, tid, f"{tid} passed its audit but its branch has no commit ahead of main", "Nothing was merged.", park_from="merge_queue")
+        bad = protected_touched(settings, branch)
+        if bad:
+            return update_task(st, tid, status="rework", audited=False, audits=max(ts["audits"] - 1, 0),
+                               audit_text="", audit_verdict="",
+                               rework_notes="Not merged: the branch changes protected files. Revert them: " + ", ".join(bad[:8]))
+        rc, out = git_out(MERGE_WT, "merge", "--no-ff", "-m", f"run2({tid}): {task['title']}", branch)
+        if rc != 0:
+            _, files = git_out(MERGE_WT, "diff", "--name-only", "--diff-filter=U")
+            git_out(MERGE_WT, "merge", "--abort")
+            if not files.strip():      # not a conflict (identity, hook, disk): the work is fine, a human looks at git
+                return park(st, tid, f"{tid}: git refused the merge, and it is not a conflict (audit pass kept)", out, park_from="merge_queue")
+            if ts["conflicts"] + 1 > 2:
+                return park(st, tid, f"{tid}: merge conflict with main, twice", files, park_from="merge_queue")
+            return update_task(st, tid, status="rework", audited=False, audits=max(ts["audits"] - 1, 0),
+                               audit_text="", audit_verdict="", conflicts=ts["conflicts"] + 1,
+                               rework_notes="Merge conflict with main in:\n" + files + "\nRun `git merge main` on your branch, "
+                               "resolve keeping both sides' intent, rerun the targeted tests, commit.")
+        res, _, tail = run_tests(settings, MERGE_WT, task.get("tests", ""), settings["targeted_timeout_s"])
+        need_full = res == "pass" and (task["tier"] == 3 or st["merges_since_full"] + 1 >= settings["full_suite_every"])
+        suite_s = 0.0
+        if need_full:
+            res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"])
+        if res == "fail":
+            if ts["merge_fails"] + 1 >= 2:
+                return park(st, tid, f"{tid}: tests fail after merging with main, twice (main was not changed)", tail, park_from="merge_queue")
+            return update_task(st, tid, status="rework", audited=False, audits=max(ts["audits"] - 1, 0),
+                               audit_text="", audit_verdict="", merge_fails=ts["merge_fails"] + 1,
+                               rework_notes=f"Tests fail once your branch is merged with main ({'full suite' if need_full else 'targeted'}); "
+                               f"main was not changed:\n{tail}")
+        if res != "pass":      # timeout or stop: nothing is wrong with the work, try the merge again later
+            tries = ts["merge_tries"] + 1
+            if res == "stopped":
+                return update_task(st, tid, status="merge_queue")
+            if tries > settings["merge_retries"]:
+                return park(st, tid, f"{tid}: tests timed out {tries} times at merge (audit pass kept)", tail, park_from="merge_queue")
+            return update_task(st, tid, status="merge_retry", merge_tries=tries,
+                               retry_after=time.time() + settings["merge_retry_wait_s"], rework_notes=f"test {res} at merge")
+        if settings.get("audit_dir") and ts.get("audit_text"):
+            ok_a, msg_a = write_audit_file(settings, MERGE_WT, tid, ts.get("audit_verdict") or "PASS", ts["audit_text"])
+            if not ok_a:
+                return park(st, tid, f"{tid}: failed to commit audit file at merge", msg_a, park_from="merge_queue")
+        if settings.get("facts_dir") and facts_text(ts.get("facts")) != "None.":
+            ok_f, msg_f = write_facts_file(settings, MERGE_WT, tid, ts["audits"], ts["facts"])
+            if not ok_f:
+                return park(st, tid, f"{tid}: failed to commit established facts at merge", msg_f, park_from="merge_queue")
+        _, sha = git_out(MERGE_WT, "rev-parse", "HEAD")
+        rc, out = git_out(MAIN, "merge", "--ff-only", sha)
+        if rc != 0:            # main moved, or Gabriel has uncommitted edits in the same files: his work wins, we wait
+            tries = ts["merge_tries"] + 1
+            if tries > settings["merge_retries"]:
+                return park(st, tid, f"{tid}: main would not fast-forward {tries} times (audit pass kept)", out, park_from="merge_queue")
+            return update_task(st, tid, status="merge_retry", merge_tries=tries,
+                               retry_after=time.time() + settings["merge_retry_wait_s"], rework_notes=f"main not fast-forwarded: {out[-400:]}")
+        with STATE_LOCK:
+            st["merges_since_full"] = 0 if need_full else st["merges_since_full"] + 1
+            if need_full:
+                st["green_sha"] = sha
+            st["tasks"][tid].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", updated=now_iso())
+            save_state_unlocked(st)
+        git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
+        push(settings, "main", branch)
+        say(f"{tid} merged into main ({sha[:10]})")
+
+
+def preflight(settings: dict, st: dict) -> bool:
+    """The full suite must be green on `main` before the first merge is judged against it."""
+    _, head = git_out(MAIN, "rev-parse", "main")
+    if st.get("green_sha") == head:
+        return True
+    if not os.path.isdir(MERGE_WT):
+        git_out(MAIN, "worktree", "add", "--detach", MERGE_WT, "main")
+    git_out(MERGE_WT, "merge", "--abort")
+    git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
+    say("preflight: full suite on main ...")
+    res, secs, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"])
+    say(f"preflight: {res} in {secs} s")
+    if res != "pass":
+        print(tail)
+        return False
+    with STATE_LOCK:
+        st["green_sha"] = head
+        save_state_unlocked(st)
+    return True
+
+
+# ---------------------------------------------------------------- one task
+def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
+    tid, ts = task["id"], st["tasks"][task["id"]]
+    if ts["pre_audit_fails"] >= settings["max_pre_audit_fails"]:
+        return park(st, tid, f"{tid}: {ts['pre_audit_fails']} builder attempts in a row did not reach the audit", ts["rework_notes"],
+                    ["Narrow the task", "Fix the cause named below", "Do it interactively"], park_from=ts["status"])
+    prev = ts["status"]
+    cad_zip = ""
+    if task.get("needs_sw"):
+        ok_b, b_msg = backup_cad(settings, tid)
+        if not ok_b:
+            return park(st, tid, f"{tid}: CAD backup failed before starting", b_msg, park_from=prev)
+        cad_zip = b_msg
+    ok, msg = prepare_worktree(wt, ts["branch"], task.get("seed", ""))
+    if not ok:
+        return park(st, tid, "Worktree error", msg, park_from=prev)
+    before_tip = git_out(wt, "rev-parse", "HEAD")[1]
+    update_task(st, tid, status="doing", attempts=ts["attempts"] + 1, base_commit="main", before_tip=before_tip, cad_backup=cad_zip)
+    seed_note = (f"This branch starts from Run 1's `{task['seed']}`: the earlier work is already here. Read it before changing "
+                 "anything, then run `git merge main` and resolve conflicts before you start.") if task.get("seed") and ts["attempts"] == 1 else "None."
+    prompt = render_prompt("builder.md", TASK_ID=tid, TIER=task["tier"], TITLE=task["title"],
+                           ACCEPTANCE="\n".join(f"- {a}" for a in task["acceptance"]), SPEC=task.get("spec") or "None.",
+                           TESTS=task["tests"], WORKTREE=wt, SEED_NOTE=seed_note, CAD_BACKUP=cad_zip or "None.",
+                           REWORK_NOTES=ts["rework_notes"] or "None.", PYTHON=settings["python"])
+    kind, res, text = session(settings, "builder", tid, prompt, wt, settings["task_timeout_s"], "run2_result",
+                              pick_model(settings, task, "builder", ts["attempts"] == 1 and not ts["rework_notes"]),
+                              needs_sw=bool(task.get("needs_sw")))
+    commit_leftovers(wt, tid)
+    after_tip = git_out(wt, "rev-parse", "HEAD")[1]
+    push(settings, ts["branch"])
+    for idea in res.get("ideas") or []:
+        append_line("IDEAS.md", f"- `{tid}` ({now_iso()}): {str(idea).strip()}")
+    summary = str(res.get("summary") or "")[:1000]
+    if kind == "stopped":
+        return update_task(st, tid, status=prev, attempts=max(ts["attempts"] - 1, 0))
+    if kind == "infra":
+        return park(st, tid, f"{tid}: builder sessions keep failing (not a verdict on the work)", text, ["unblock to retry"], park_from=prev)
+    fails = ts["pre_audit_fails"] + 1
+    if kind == "timeout":
+        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary, rework_notes="The previous session hit the time limit. "
+                           "Its files are committed on this branch. Continue from them; if the task is too large, stop with needs_human and say how to split it.")
+    if res.get("status") == "missing_block":
+        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary,
+                           rework_notes="Your session ended without the required ```run2_result``` JSON block. Emit the exact closing JSON block after verifying your work.")
+    if res.get("status") == "needs_human":
+        update_task(st, tid, summary=summary)
+        return park(st, tid, "", card=res.get("decision_card") or {"question": f"{tid}: builder asked for you", "options": [], "recommendation": text[-600:]}, park_from=prev)
+    if res.get("status") == "not_needed":     # only Gabriel drops a task: the builder says why, he closes it or sends it back
+        update_task(st, tid, summary=summary)
+        return park(st, tid, f"{tid}: the builder says this task is no longer needed",
+                    str(res.get("reason") or res.get("summary") or text[-600:]),
+                    [f"Agree: run2.py done {tid}", f'Disagree: run2.py unblock {tid} --note "why it is still needed"'], park_from=prev)
+    if git_out(MAIN, "rev-list", "--count", f"main..{ts['branch']}")[1].strip() == "0":
+        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary, rework_notes="The session ended with no commit ahead of main. Do the task and commit it.")
+    if task.get("seed") and ts["attempts"] == 1 and after_tip == before_tip:
+        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary,
+                           rework_notes="No new commit was added on this seeded branch. Merge main, check/finish the acceptance lines, and commit your work.")
+    bad = protected_touched(settings, ts["branch"])
+    if bad:
+        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary,
+                           rework_notes="Your branch changes protected files; revert those changes: " + ", ".join(bad[:8]))
+    tres, _, tail = run_tests(settings, wt, task["tests"], settings["targeted_timeout_s"])
+    if tres == "stopped":
+        return update_task(st, tid, status="rework")
+    if tres != "pass":
+        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary, rework_notes=f"Targeted tests {tres} before audit:\n{tail}")
+    facts = {k: [str(x).strip()[:400] for x in (res.get(k) or []) if str(x).strip()][:3] for k in ("established", "superseded")}
+    update_task(st, tid, status="merge_queue" if task["tier"] == 1 else "needs_audit", audited=(task["tier"] == 1),
+                pre_audit_fails=0, rework_notes="", summary=summary, facts=facts)
+
+
+def audit_step(settings: dict, st: dict, task: dict, wt: str) -> None:
+    tid, ts = task["id"], st["tasks"][task["id"]]
+    ok, msg = prepare_worktree(wt, ts["branch"], task.get("seed", ""))     # always: never audit whatever happens to be there
+    if not ok:
+        return park(st, tid, "Worktree error", msg, park_from="needs_audit")
+    rnd = ts["audits"] + 1
+    tip = git_out(wt, "rev-parse", "HEAD")[1]
+    update_task(st, tid, status="auditing")
+    sw_note = "Yes (verify SolidWorks zero rebuild errors, mates intact, backup zip, change log, snapshot)" if task.get("needs_sw") else "No."
+    prompt = render_prompt("auditor.md", TASK_ID=tid, TIER=task["tier"], ROUND=rnd, TITLE=task["title"],
+                           ACCEPTANCE="\n".join(f"- {a}" for a in task["acceptance"]), SPEC=task.get("spec") or "None.",
+                           TESTS=task["tests"], WORKTREE=wt, BASE_COMMIT="main",
+                           DELTA_BASE=ts.get("before_tip") or ts.get("base_commit") or "main",
+                           NEEDS_SW=sw_note, FACTS=facts_text(ts.get("facts")),
+                           PRIOR_AUDIT=ts["prior_audit"] or "None.", PYTHON=settings["python"])
+    kind, aud, text = session(settings, "auditor", tid, prompt, wt, settings["audit_timeout_s"], "run2_audit",
+                              pick_model(settings, task, "auditor", rnd == 1), needs_sw=bool(task.get("needs_sw")))
+    set_aside(wt, f"auditor of {tid}")
+    after = git_out(wt, "rev-parse", "HEAD")[1]
+    if after != tip:        # an auditor judges, it does not write: what is merged must be exactly what was audited
+        git_out(MAIN, "update-ref", f"refs/run2-kept/{tid}-audit{rnd}", after)       # kept, never merged
+        git_out(wt, "checkout", ts["branch"])
+        git_out(wt, "reset", "--hard", tip)
+        append_line("IDEAS.md", f"- `{tid}` audit round {rnd}: the auditor committed on the branch; its commits were set aside as refs/run2-kept/{tid}-audit{rnd}")
+    verdict = str(aud.get("verdict", "")).upper()
+    if kind != "ok" or verdict not in ("PASS", "PASS-WITH-NOTES", "REWORK"):
+        if kind == "stopped":
+            return update_task(st, tid, status="needs_audit")
+        return park(st, tid, f"{tid}: the audit could not be completed ({kind}); the work is not judged", text, ["unblock to retry the audit"], park_from="needs_audit")
+    for n in aud.get("notes") or []:
+        append_line("IDEAS.md", f"- `{tid}` audit note ({now_iso()}): {str(n).strip()}")
+    if verdict != "REWORK":
+        return update_task(st, tid, status="merge_queue", audits=rnd, audited=True, audit_text=text, audit_verdict=verdict, prior_audit=text[-1500:])
+    blockers = "\n".join(f"- {b}" for b in (aud.get("c1_blockers") or [text[-600:]]))
+    if rnd >= settings["max_audit_rounds"]:
+        update_task(st, tid, audits=rnd, prior_audit=blockers)
+        return park(st, tid, f"{tid} failed its Tier {task['tier']} audit {rnd} times", blockers, ["Review the branch", "Adjust the spec", "Take it interactively"], park_from="rework")
+    update_task(st, tid, status="rework", audits=rnd, rework_notes=blockers, prior_audit=blockers)
+
+
+def write_audit_file(settings: dict, wt: str, tid: str, verdict: str, text: str) -> tuple[bool, str]:
+    """Keep the passed audit in git, where the twin's validation registry looks for it."""
+    d = os.path.join(wt, *settings["audit_dir"].split("/"))
+    os.makedirs(d, exist_ok=True)
+    nums = [int(m.group(1)) for n in os.listdir(d) if (m := re.fullmatch(rf"{re.escape(tid)}\.(\d+)\.md", n))]
+    n = max(nums, default=0) + 1
+    with open(os.path.join(d, f"{tid}.{n}.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"# Audit {tid} #{n} — {verdict}\nRun 2, {now_iso()}, branch `run2/{tid}`.\n\n{text.strip()}\n")
+    rc1, out1 = git_out(wt, "add", "--", settings["audit_dir"])
+    if rc1 != 0:
+        return False, out1
+    rc2, out2 = git_out(wt, "commit", "-m", f"run2({tid}): audit #{n} {verdict}")
+    return rc2 == 0, out2
+
+
+def facts_text(facts: dict | None) -> str:
+    facts = facts or {}
+    lines = [f"- established: {x}" for x in facts.get("established", [])] + [f"- superseded: {x}" for x in facts.get("superseded", [])]
+    return "\n".join(lines) or "None."
+
+
+def write_facts_file(settings: dict, wt: str, tid: str, rnd: int, facts: dict) -> tuple[bool, str]:
+    """What a task established, in git, one small file per task (no shared file, so no merge conflict). Only after
+    a passed audit, and the auditor saw these lines: later tasks may read them as true."""
+    d = os.path.join(wt, *settings["facts_dir"].split("/"))
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, f"{tid}.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"# {tid}: established (audit round {rnd} passed, {now_iso()[:10]})\n\n")
+        f.write("\n".join(f"- {x}" for x in facts.get("established", [])) + "\n")
+        if facts.get("superseded"):
+            f.write("\n## Superseded: do not use any more\n\n" + "\n".join(f"- {x}" for x in facts["superseded"]) + "\n")
+    rc1, out1 = git_out(wt, "add", "--", settings["facts_dir"])
+    if rc1 != 0:
+        return False, out1
+    rc2, out2 = git_out(wt, "commit", "-m", f"run2({tid}): established facts")
+    return rc2 == 0, out2
+
+
+def process_task(settings: dict, st: dict, task: dict, wt: str) -> None:
+    tid = task["id"]
+    try:
+        if st["tasks"][tid]["status"] in ("todo", "rework"):
+            builder_step(settings, st, task, wt)
+        if st["tasks"][tid]["status"] == "needs_audit":
+            audit_step(settings, st, task, wt)
+    finally:
+        release_worktree(wt, tid)       # the branch is free for any worktree, and for the merge
+    if st["tasks"][tid]["status"] in ("merge_queue", "merge_retry") and st["tasks"][tid]["audited"]:
+        merge_task(settings, st, task)
+
+
+# ---------------------------------------------------------------- reports
+def write_reports(tasks: list[dict], st: dict, live: bool, cad: bool = True) -> None:
+    rows, total_cost, passes, audits = [], 0.0, 0, 0
+    mpath = os.path.join(STATE, "metrics.jsonl")
+    if os.path.exists(mpath):
+        with open(mpath, encoding="utf-8") as f:
+            total_cost = sum(json.loads(line).get("cost_usd", 0.0) for line in f if line.strip())
+    for t in tasks:
+        ts = st["tasks"][t["id"]]
+        if ts["status"] == "done":
+            audits += ts["audits"]
+            passes += 1 if (t["tier"] == 1 or ts["audits"] <= 1) else 0
+        rows.append(f"| {t['id']} | T{t['tier']} | {t['mode']} | {ts['status']} | {ts['audits']} | {t['title']} |")
+    done_n = sum(1 for t in tasks if st["tasks"][t["id"]]["status"] == "done")
+    fp = f"{(100 * passes / done_n):.0f}%" if done_n else "n/a"
+    with open(os.path.join(STATE, "STATUS.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"# PX2 Run 2 status ({now_iso()}) — run is {'LIVE' if live else 'not running'}\n\n"
+                f"**Done:** {done_n}/{len(tasks)} | **First-pass:** {fp} | **Audits:** {audits} | **List USD:** ${total_cost:.2f}\n\n"
+                "| ID | Tier | Mode | Status | Audits | Title |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
+    needs = []
+    if any(t.get("needs_sw") and st["tasks"][t["id"]]["status"] == "needs_human" for t in tasks):
+        needs.append("# WARNING: All remaining SolidWorks tasks are halted until the parked CAD task below is resolved and CAD state is verified/restored.\n")
+    for t in tasks:
+        ts = st["tasks"][t["id"]]
+        deps_done = all(st["tasks"][d]["status"] == "done" for d in t["deps"])
+        if ts["status"] == "needs_human":
+            needs.append(f"## {t['id']} — needs you\n{json.dumps(ts.get('decision_card') or {}, indent=2)}\n")
+        elif t["mode"] != "auto" and ts["status"] in ("todo", "rework") and deps_done:
+            how = (f"yours, by hand; when it is done: `run2.py done {t['id']}`" if t["mode"] == "manual" else
+                   f"yours, with one agent: `run2.py hand {t['id']}`, work there, commit, then `run2.py submit {t['id']}`")
+            needs.append(f"## {t['id']} — {how}\n"
+                         + "\n".join(f"- {a}" for a in t["acceptance"])
+                         + (f"\n\nFrom the last audit or merge:\n{ts['rework_notes']}" if ts["rework_notes"] else "") + "\n")
+        elif t.get("needs_sw") and ts["status"] in READY and deps_done and not cad:
+            needs.append(f"## {t['id']} — SolidWorks task, waits for `run --cad` (close your own SolidWorks work first)\n")
+    with open(os.path.join(STATE, "NEEDS_GABRIEL.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(needs) if needs else "Nothing waiting on Gabriel.\n")
+
+
+def check_circuit_breaker(settings: dict, run_start_iso: str) -> str:
+    mpath = os.path.join(STATE, "metrics.jsonl")
+    if not os.path.exists(mpath):
+        return ""
+    rows = []
+    with open(mpath, encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError:
+                    pass
+    total_cost = sum(r.get("cost_usd", 0.0) for r in rows)
+    cap = float(settings.get("max_cost_usd") or 0.0)
+    if cap > 0 and total_cost >= cap:
+        return f"Cost circuit breaker tripped (${total_cost:.2f} >= ${cap:.2f})"
+    d_lim = int(settings.get("max_denials_abort") or 0)
+    run_rows = [r for r in rows if (r.get("t") or "") >= run_start_iso]
+    if d_lim > 0 and len(run_rows) >= d_lim and all((r.get("denials") or 0) > 0 for r in run_rows[-d_lim:]):
+        return f"Permission-denials circuit breaker tripped ({d_lim} consecutive sessions with denials)"
+    return ""
+
+
+# ---------------------------------------------------------------- the loop
+def run_loop(args: argparse.Namespace) -> int:
+    global RATE_LIMIT_UNTIL
+    RATE_LIMIT_UNTIL = 0.0
+    lock = try_lock()
+    if lock is None:
+        print("A run is already alive on this PC (run.lock is held). Use `status`, `done`, `unblock` or `stop`.")
+        return 2
+    for f in (STOP, STOP_NOW):
+        if os.path.exists(f):
+            os.remove(f)
+    settings, tasks = load_queue()
+    if git_out(MAIN, "rev-parse", "--abbrev-ref", "HEAD")[1] != "main":
+        print(f"{MAIN} is not on branch main. Check it out and start again.")
+        return 3
+    if not git_out(MAIN, "config", "user.email")[1]:
+        print(f"No git identity in {MAIN}: set user.name and user.email there (git -C ... config), then start again.")
+        return 3
+    for t in tasks:
+        if t.get("seed") and git_out(MAIN, "rev-parse", "--verify", "--quiet", t["seed"])[0] != 0:
+            print(f"{t['id']}: seed ref {t['seed']} does not exist in {MAIN} (git fetch origin?).")
+            return 3
+    st = with_tasks(read_state(), tasks)
+    with STATE_LOCK:
+        for cur in st["tasks"].values():      # a previous run was killed: nothing is half-done on disk that we rely on
+            if cur["status"] == "doing":
+                cur["attempts"] = max(cur["attempts"] - 1, 0)
+                cur["status"] = "rework" if cur["attempts"] > 0 or cur["audits"] else "todo"
+            elif cur["status"] == "auditing":
+                cur["status"] = "needs_audit"
+        save_state_unlocked(st)
+    apply_inbox(st)
+    workers = args.workers or settings["max_workers"]
+    wts = [os.path.join(WT_DIR, f"w{i + 1}") for i in range(workers)]
+    active: dict = {}
+    free_wts = list(wts)
+
+    tmap = {t["id"]: t for t in tasks}
+    rev_deps: dict[str, set[str]] = {t["id"]: set() for t in tasks}
+    for t in tasks:
+        for d in t["deps"]:
+            if d in rev_deps:
+                rev_deps[d].add(t["id"])
+    downstream = {}
+    for tid_k in rev_deps:
+        seen_d, stack = set(), list(rev_deps[tid_k])
+        while stack:
+            x = stack.pop()
+            if x not in seen_d:
+                seen_d.add(x)
+                stack.extend(rev_deps[x])
+        downstream[tid_k] = len(seen_d)
+    q_idx = {t["id"]: i for i, t in enumerate(tasks)}
+    stage_rank = {"merge_queue": 0, "merge_retry": 0, "needs_audit": 1, "rework": 2, "todo": 3}
+
+    def ready_now() -> tuple[list[dict], bool]:
+        out, waiting = [], False
+        sw_busy = any(tmap[k].get("needs_sw") for k in active)
+        sw_halted = any(t.get("needs_sw") and st["tasks"][t["id"]]["status"] == "needs_human" for t in tasks)
+        for t in tasks:
+            ts = st["tasks"][t["id"]]
+            if t["id"] in active or ts["status"] not in READY:
+                continue
+            if t["mode"] != "auto" and ts["status"] in ("todo", "rework"):     # the building is Gabriel's; audit and merge are ours
+                continue
+            if not all(st["tasks"][d]["status"] == "done" for d in t["deps"]):
+                continue
+            if t.get("needs_sw") and (not args.cad or sw_busy or sw_halted):
+                continue
+            if ts["status"] == "merge_retry" and time.time() < ts["retry_after"]:
+                waiting = True
+                continue
+            out.append(t)
+        out.sort(key=lambda t: (stage_rank.get(st["tasks"][t["id"]]["status"], 9), -downstream[t["id"]], q_idx[t["id"]]))
+        filtered, saw_sw = [], False
+        for t in out:
+            if t.get("needs_sw"):
+                if saw_sw:
+                    continue
+                saw_sw = True
+            filtered.append(t)
+        return filtered, waiting
+
+    if args.dry_run:
+        print("Ready tasks:", [t["id"] for t in ready_now()[0]])
+        write_reports(tasks, st, False, args.cad)
+        return 0
+    if not args.skip_preflight and not preflight(settings, st):
+        print("The full suite is red on main. Nothing was started: fix main first (or --skip-preflight, knowingly).")
+        return 4
+    run_start_iso = now_iso()
+    say(f"Run 2 started (workers={workers}, cad={args.cad})")
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+      try:
+        while not (os.path.exists(STOP) or os.path.exists(STOP_NOW)):
+            for what in apply_inbox(st):
+                say(f"applied: {what}")
+            ready, waiting = ready_now()
+            cb = check_circuit_breaker(settings, run_start_iso)
+            if cb:
+                say(cb)
+                notify_user("PX2 Run 2 paused", cb)
+                if not active:
+                    break
+            else:
+                while free_wts and ready:
+                    t = ready.pop(0)
+                    wt = free_wts.pop(0)
+                    say(f"Dispatching {t['id']} ({st['tasks'][t['id']]['status']}) -> {os.path.basename(wt)}")
+                    active[t["id"]] = (pool.submit(process_task, settings, st, t, wt), wt)
+            write_reports(tasks, st, True, args.cad)
+            if not active:
+                if not waiting:
+                    break
+                if not nap(15):
+                    break
+                continue
+            done_futs, _ = wait([v[0] for v in active.values()], timeout=15, return_when=FIRST_COMPLETED)
+            for tid in [k for k, v in active.items() if v[0] in done_futs]:
+                fut, wt = active.pop(tid)
+                free_wts.append(wt)
+                try:
+                    fut.result()
+                except Exception as exc:
+                    park(st, tid, f"{tid}: orchestrator error", repr(exc))
+      except KeyboardInterrupt:      # Ctrl+C: sessions run in their own process group, so stop them ourselves
+        say("Ctrl+C: stopping the running sessions now; their tasks go back in the queue.")
+        open(STOP_NOW, "w").close()
+      finally:
+        for tid, (fut, wt) in active.items():       # stop was asked: let the sessions end (or be killed by STOP_NOW)
+          try:
+            fut.result()
+          except Exception as exc:
+            park(st, tid, f"{tid}: orchestrator error", repr(exc))
+    apply_inbox(st)
+    write_reports(tasks, st, False, args.cad)
+    notify_user("PX2 Run 2 stopped", "Nothing more can run without you (STATUS.md / NEEDS_GABRIEL.md).")
+    say("Run 2 stopped cleanly.")
+    lock.close()
+    return 0
+
+
+def holder_of(branch: str) -> str:
+    """Path of the worktree that has this branch checked out, or ''."""
+    path = ""
+    for line in git_out(MAIN, "worktree", "list", "--porcelain")[1].splitlines():
+        if line.startswith("worktree "):
+            path = line[9:]
+        elif line == f"branch refs/heads/{branch}":
+            return path
+    return ""
+
+
+def cmd_hand(task: dict) -> int:
+    branch, wt = f"run2/{task['id']}", os.path.join(WT_DIR, f"hand_{task['id']}")
+    if holder_of(branch) not in ("", wt) and os.path.normcase(holder_of(branch)) != os.path.normcase(wt):
+        print(f"{branch} is in use in {holder_of(branch)} (a session is working on it). Try again when it is free.")
+        return 1
+    if not holder_of(branch):
+        ok, msg = prepare_worktree(wt, branch, task.get("seed", ""))
+        if not ok:
+            print("Could not prepare the worktree:", msg)
+            return 1
+    print(f"Worktree: {wt}\nBranch:   {branch}" + (f"  (starts from {task['seed']})" if task.get("seed") else "")
+          + f"\nWork there with one agent, commit, then:  run2.py submit {task['id']}")
+    return 0
+
+
+def cmd_submit(task: dict) -> int:
+    branch = f"run2/{task['id']}"
+    if git_out(MAIN, "rev-parse", "--verify", "--quiet", f"refs/heads/{branch}")[0] != 0:
+        print(f"{branch} does not exist. Start with: run2.py hand {task['id']}")
+        return 1
+    wt = holder_of(branch)
+    if wt:
+        if dirty(wt):
+            print(f"Uncommitted files in {wt}. Commit them, then submit again:\n{dirty(wt)}")
+            return 1
+        git_out(wt, "checkout", "--detach")
+    if git_out(MAIN, "rev-list", "--count", f"main..{branch}")[1].strip() == "0":
+        print(f"{branch} has no commit ahead of main: nothing to submit.")
+        return 1
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p_run = sub.add_parser("run")
+    p_run.add_argument("--workers", type=int, default=0)
+    p_run.add_argument("--cad", action="store_true", help="also run the SolidWorks tasks (one at a time)")
+    p_run.add_argument("--dry-run", action="store_true")
+    p_run.add_argument("--skip-preflight", action="store_true")
+    sub.add_parser("status")
+    p_stop = sub.add_parser("stop")
+    p_stop.add_argument("--now", action="store_true", help="kill the running sessions instead of letting them end")
+    for name in ("done", "unblock", "hand", "submit", "reopen"):
+        p = sub.add_parser(name)
+        p.add_argument("task_id")
+        p.add_argument("--note", default="")
+    args = ap.parse_args()
+    if not os.path.isdir(os.path.join(MAIN, ".git")) and not os.path.isfile(os.path.join(MAIN, ".git")):
+        print(f"{MAIN} is not a git clone. Set PX2_ROOT, or check the folder.")
+        return 3
+    ensure_dirs()
+    if args.cmd == "run":
+        return run_loop(args)
+    _, tasks = load_queue()
+    if args.cmd == "stop":
+        open(STOP_NOW if args.now else STOP, "w").close()
+        print("Stop asked:", "sessions are killed now, their tasks go back in the queue." if args.now else "running sessions finish first.")
+        return 0
+    if args.cmd in ("done", "unblock", "hand", "submit", "reopen"):
+        tmap = {t["id"]: t for t in tasks}
+        if args.task_id not in tmap:
+            print("Unknown task:", args.task_id)
+            return 1
+        if args.cmd == "hand":
+            return cmd_hand(tmap[args.task_id])
+        if args.cmd == "submit" and cmd_submit(tmap[args.task_id]) != 0:
+            return 1
+        post_cmd(args.cmd, args.task_id, args.note)
+    lock = try_lock()           # status / done / unblock: apply the inbox ourselves only when no run is alive
+    st = with_tasks(read_state(), tasks)
+    if lock is not None:
+        for what in apply_inbox(st):
+            print("applied:", what)
+        write_reports(tasks, st, False)
+        lock.close()
+    elif args.cmd != "status":
+        print(f"{args.cmd} {args.task_id}: queued; the live run applies it within 15 s.")
+    if args.cmd == "status":
+        sp = os.path.join(STATE, "STATUS.md")
+        print(open(sp, encoding="utf-8").read() if os.path.exists(sp) else "No status yet.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,254 @@
+{
+ "support": {
+  "source": "envelope neighbours TriggerSpringSupport-1, y -5.5 face",
+  "dz_CAD03_mm": 0.2306,
+  "bbox_after": [
+   -217.7021,
+   10.4091,
+   -211.3439,
+   16.8187
+  ]
+ },
+ "rows": [
+  {
+   "design": "asbuilt16",
+   "part": "trigger",
+   "support": "CAD-03 (support +0.2306 z)",
+   "least_mm": 0.6066,
+   "at_deg": -13.5,
+   "at_0_mm": 0.6076,
+   "range_deg": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "design": "asbuilt16",
+   "part": "trigger",
+   "support": "before CAD-03",
+   "least_mm": 0.3831,
+   "at_deg": -13.0,
+   "at_0_mm": 0.3849,
+   "range_deg": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "design": "asbuilt16",
+   "part": "sear",
+   "support": "CAD-03 (support +0.2306 z)",
+   "least_mm": 3.284,
+   "at_deg": 2.0,
+   "at_0_mm": 3.5986,
+   "range_deg": [
+    -45.0,
+    2.0
+   ]
+  },
+  {
+   "design": "asbuilt16",
+   "part": "sear",
+   "support": "before CAD-03",
+   "least_mm": 3.1916,
+   "at_deg": 2.0,
+   "at_0_mm": 3.5018,
+   "range_deg": [
+    -45.0,
+    2.0
+   ]
+  },
+  {
+   "design": "v3a16",
+   "part": "trigger",
+   "support": "CAD-03 (support +0.2306 z)",
+   "least_mm": 0.608,
+   "at_deg": 18.0,
+   "at_0_mm": 0.6192,
+   "range_deg": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "design": "v3a16",
+   "part": "trigger",
+   "support": "before CAD-03",
+   "least_mm": 0.3846,
+   "at_deg": 18.5,
+   "at_0_mm": 0.3978,
+   "range_deg": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "design": "v3a16",
+   "part": "sear",
+   "support": "CAD-03 (support +0.2306 z)",
+   "least_mm": 9.586,
+   "at_deg": -9.5,
+   "at_0_mm": 9.6708,
+   "range_deg": [
+    -45.0,
+    2.0
+   ]
+  },
+  {
+   "design": "v3a16",
+   "part": "sear",
+   "support": "before CAD-03",
+   "least_mm": 9.5474,
+   "at_deg": -10.0,
+   "at_0_mm": 9.6456,
+   "range_deg": [
+    -45.0,
+    2.0
+   ]
+  },
+  {
+   "design": "v3b16",
+   "part": "trigger",
+   "support": "CAD-03 (support +0.2306 z)",
+   "least_mm": 0.608,
+   "at_deg": 18.0,
+   "at_0_mm": 0.6192,
+   "range_deg": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "design": "v3b16",
+   "part": "trigger",
+   "support": "before CAD-03",
+   "least_mm": 0.3846,
+   "at_deg": 18.5,
+   "at_0_mm": 0.3978,
+   "range_deg": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "design": "v3b16",
+   "part": "sear",
+   "support": "CAD-03 (support +0.2306 z)",
+   "least_mm": 9.5893,
+   "at_deg": -9.5,
+   "at_0_mm": 9.6741,
+   "range_deg": [
+    -45.0,
+    2.0
+   ]
+  },
+  {
+   "design": "v3b16",
+   "part": "sear",
+   "support": "before CAD-03",
+   "least_mm": 9.5506,
+   "at_deg": -10.0,
+   "at_0_mm": 9.6489,
+   "range_deg": [
+    -45.0,
+    2.0
+   ]
+  },
+  {
+   "design": "v3c17",
+   "part": "trigger",
+   "support": "CAD-03 (support +0.2306 z)",
+   "least_mm": 0.608,
+   "at_deg": 18.0,
+   "at_0_mm": 0.6192,
+   "range_deg": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "design": "v3c17",
+   "part": "trigger",
+   "support": "before CAD-03",
+   "least_mm": 0.3846,
+   "at_deg": 18.5,
+   "at_0_mm": 0.3978,
+   "range_deg": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "design": "v3c17",
+   "part": "sear",
+   "support": "CAD-03 (support +0.2306 z)",
+   "least_mm": 9.4418,
+   "at_deg": -12.75,
+   "at_0_mm": 9.5884,
+   "range_deg": [
+    -45.0,
+    2.0
+   ]
+  },
+  {
+   "design": "v3c17",
+   "part": "sear",
+   "support": "before CAD-03",
+   "least_mm": 9.4157,
+   "at_deg": -13.5,
+   "at_0_mm": 9.5796,
+   "range_deg": [
+    -45.0,
+    2.0
+   ]
+  },
+  {
+   "design": "legacy17",
+   "part": "trigger",
+   "support": "CAD-03 (support +0.2306 z)",
+   "least_mm": 0.6071,
+   "at_deg": 18.0,
+   "at_0_mm": 0.6187,
+   "range_deg": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "design": "legacy17",
+   "part": "trigger",
+   "support": "before CAD-03",
+   "least_mm": 0.3837,
+   "at_deg": 18.5,
+   "at_0_mm": 0.3972,
+   "range_deg": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "design": "legacy17",
+   "part": "sear",
+   "support": "CAD-03 (support +0.2306 z)",
+   "least_mm": 3.4071,
+   "at_deg": 2.0,
+   "at_0_mm": 3.7284,
+   "range_deg": [
+    -45.0,
+    2.0
+   ]
+  },
+  {
+   "design": "legacy17",
+   "part": "sear",
+   "support": "before CAD-03",
+   "least_mm": 3.3155,
+   "at_deg": 2.0,
+   "at_0_mm": 3.6322,
+   "range_deg": [
+    -45.0,
+    2.0
+   ]
+  }
+ ]
+}

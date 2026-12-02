@@ -1,6 +1,6 @@
 {
  "task": "TRIG-22",
- "state": "doing",
+ "state": "rework",
  "audits": 0,
  "attempts": 0,
  "history": [
@@ -31,10 +31,24 @@
    "to": "doing",
    "by": "CORE",
    "note": ""
+  },
+  {
+   "t": "2026-12-02T03:40:45+01:00",
+   "from": "doing",
+   "to": "parked",
+   "by": "CORE",
+   "note": "Re-park with the choice ready (SUP 03:05). Done without editing any test: rear pin x+z model, stiff/loose bounds, 517/600 N, full draw and rear stop, both levers, E 30/35/40, mu 0.1/0.2/0.3, closed-form check, convergence, docs/carriage, alternatives (CAD-1796179167). Simulated, E/mu/fixity/material"
+  },
+  {
+   "t": "2026-12-02T08:34:35+01:00",
+   "from": "parked",
+   "to": "rework",
+   "by": "SUP",
+   "note": "Gabriel 08:30 (request SUP-1796196717) picks option (a) and explicitly authorises the test edit: scope the slider_beam all-PASS test to its 3 original rows, add the 2 rear-pin FAIL rows to golden. Nothing else in tests or checks changes; quote the authorisation in the report. Provisional fix A3 (dia"
   }
  ],
  "branch": "task/TRIG-22",
- "by": "CORE",
- "time": "2026-12-02T03:06:54+01:00",
- "note": ""
+ "by": "SUP",
+ "time": "2026-12-02T08:34:35+01:00",
+ "note": "Gabriel 08:30 (request SUP-1796196717) picks option (a) and explicitly authorises the test edit: scope the slider_beam all-PASS test to its 3 original rows, add the 2 rear-pin FAIL rows to golden. Nothing else in tests or checks changes; quote the authorisation in the report. Provisional fix A3 (dia-5) if the slotted plates take 6.2 slots, else A6, final after CAD-16 reads dowel material and bore fits."
 }

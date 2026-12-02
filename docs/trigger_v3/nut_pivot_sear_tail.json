@@ -1,0 +1,1690 @@
+{
+ "rule": "R9(d): 7075 tooth/lever root bending SF >= 2 on Sy at 600 N (brief section 3)",
+ "allowable_MPa_by_material": {
+  "7075-T6 (design basis)": 251.5,
+  "6061-T6 (CAD assignment)": 138.0
+ },
+ "governs": 138.0,
+ "rows": [
+  {
+   "design": "asbuilt16",
+   "mu": 0.05,
+   "F_N": 517.0,
+   "N_st": 581.0,
+   "contact_st_B": [
+    -206.913,
+    8.096
+   ],
+   "cuts": {
+    "hole / hole floor": {
+     "N": 341.6781,
+     "M": 2079.5796,
+     "sigma_axial": 8.2667,
+     "sigma_bend": 71.0629,
+     "sigma": 79.3296,
+     "A": 41.3318,
+     "I": 63.7083,
+     "e": 2.177,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": -1
+    },
+    "hole / hole mid": {
+     "N": 386.9375,
+     "M": 1881.707,
+     "sigma_axial": 10.0063,
+     "sigma_bend": 73.5205,
+     "sigma": 83.5268,
+     "A": 38.6693,
+     "I": 53.6252,
+     "e": 2.0952,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "hole / hole mouth": {
+     "N": 386.9375,
+     "M": 1725.2087,
+     "sigma_axial": 10.4235,
+     "sigma_bend": 74.7009,
+     "sigma": 85.1244,
+     "A": 37.1218,
+     "I": 45.9982,
+     "e": 1.9917,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "hole / sweep max": {
+     "N": 386.9375,
+     "M": 1703.899,
+     "sigma_axial": 10.4464,
+     "sigma_bend": 74.7363,
+     "sigma": 85.1827,
+     "A": 37.0401,
+     "I": 45.0793,
+     "e": 1.9773,
+     "at_B": [
+      -204.826,
+      9.194
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole floor": {
+     "N": 386.9375,
+     "M": 2068.1799,
+     "sigma_axial": 8.6453,
+     "sigma_bend": 65.3523,
+     "sigma": 73.9976,
+     "A": 44.757,
+     "I": 67.1297,
+     "e": 2.1212,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mid": {
+     "N": 386.9375,
+     "M": 1910.2688,
+     "sigma_axial": 9.0723,
+     "sigma_bend": 66.4728,
+     "sigma": 75.5451,
+     "A": 42.6504,
+     "I": 58.0897,
+     "e": 2.0214,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mouth": {
+     "N": 386.9375,
+     "M": 1752.3578,
+     "sigma_axial": 9.5437,
+     "sigma_bend": 67.4794,
+     "sigma": 77.0231,
+     "A": 40.5437,
+     "I": 49.9,
+     "e": 1.9215,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "no hole / sweep max": {
+     "N": 386.9375,
+     "M": 1056.6826,
+     "sigma_axial": 12.4221,
+     "sigma_bend": 68.9361,
+     "sigma": 81.3582,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    }
+   }
+  },
+  {
+   "design": "asbuilt16",
+   "mu": 0.05,
+   "F_N": 600.0,
+   "N_st": 674.5,
+   "contact_st_B": [
+    -206.913,
+    8.096
+   ],
+   "cuts": {
+    "hole / hole floor": {
+     "N": 396.6642,
+     "M": 2414.2452,
+     "sigma_axial": 9.5971,
+     "sigma_bend": 82.499,
+     "sigma": 92.0961,
+     "A": 41.3318,
+     "I": 63.7083,
+     "e": 2.177,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": -1
+    },
+    "hole / hole mid": {
+     "N": 449.2071,
+     "M": 2184.529,
+     "sigma_axial": 11.6166,
+     "sigma_bend": 85.3521,
+     "sigma": 96.9687,
+     "A": 38.6693,
+     "I": 53.6252,
+     "e": 2.0952,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "hole / hole mouth": {
+     "N": 449.2071,
+     "M": 2002.8456,
+     "sigma_axial": 12.1009,
+     "sigma_bend": 86.7225,
+     "sigma": 98.8234,
+     "A": 37.1218,
+     "I": 45.9982,
+     "e": 1.9917,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "hole / sweep max": {
+     "N": 449.2071,
+     "M": 1978.1065,
+     "sigma_axial": 12.1276,
+     "sigma_bend": 86.7636,
+     "sigma": 98.8911,
+     "A": 37.0401,
+     "I": 45.0793,
+     "e": 1.9773,
+     "at_B": [
+      -204.826,
+      9.194
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole floor": {
+     "N": 449.2071,
+     "M": 2401.0109,
+     "sigma_axial": 10.0366,
+     "sigma_bend": 75.8694,
+     "sigma": 85.906,
+     "A": 44.757,
+     "I": 67.1297,
+     "e": 2.1212,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mid": {
+     "N": 449.2071,
+     "M": 2217.6873,
+     "sigma_axial": 10.5323,
+     "sigma_bend": 77.1703,
+     "sigma": 87.7026,
+     "A": 42.6504,
+     "I": 58.0897,
+     "e": 2.0214,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mouth": {
+     "N": 449.2071,
+     "M": 2034.3637,
+     "sigma_axial": 11.0796,
+     "sigma_bend": 78.3388,
+     "sigma": 89.4184,
+     "A": 40.5437,
+     "I": 49.9,
+     "e": 1.9215,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "no hole / sweep max": {
+     "N": 449.2071,
+     "M": 1226.734,
+     "sigma_axial": 14.4212,
+     "sigma_bend": 80.03,
+     "sigma": 94.4511,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    }
+   }
+  },
+  {
+   "design": "asbuilt16",
+   "mu": 0.15,
+   "F_N": 517.0,
+   "N_st": 683.2,
+   "contact_st_B": [
+    -206.913,
+    8.096
+   ],
+   "cuts": {
+    "hole / hole floor": {
+     "N": 348.5599,
+     "M": 2484.1785,
+     "sigma_axial": 8.4332,
+     "sigma_bend": 84.8887,
+     "sigma": 93.322,
+     "A": 41.3318,
+     "I": 63.7083,
+     "e": 2.177,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": -1
+    },
+    "hole / hole mid": {
+     "N": 508.2218,
+     "M": 2187.9039,
+     "sigma_axial": 13.1428,
+     "sigma_bend": 85.484,
+     "sigma": 98.6267,
+     "A": 38.6693,
+     "I": 53.6252,
+     "e": 2.0952,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "hole / hole mouth": {
+     "N": 508.2218,
+     "M": 2019.0214,
+     "sigma_axial": 13.6907,
+     "sigma_bend": 87.4229,
+     "sigma": 101.1135,
+     "A": 37.1218,
+     "I": 45.9982,
+     "e": 1.9917,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "hole / sweep max": {
+     "N": 508.2218,
+     "M": 1996.0504,
+     "sigma_axial": 13.7208,
+     "sigma_bend": 87.5506,
+     "sigma": 101.2715,
+     "A": 37.0401,
+     "I": 45.0793,
+     "e": 1.9773,
+     "at_B": [
+      -204.826,
+      9.194
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole floor": {
+     "N": 508.2218,
+     "M": 2396.1565,
+     "sigma_axial": 11.3551,
+     "sigma_bend": 75.716,
+     "sigma": 87.0712,
+     "A": 44.757,
+     "I": 67.1297,
+     "e": 2.1212,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mid": {
+     "N": 508.2218,
+     "M": 2225.4184,
+     "sigma_axial": 11.916,
+     "sigma_bend": 77.4393,
+     "sigma": 89.3553,
+     "A": 42.6504,
+     "I": 58.0897,
+     "e": 2.0214,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mouth": {
+     "N": 508.2218,
+     "M": 2054.6803,
+     "sigma_axial": 12.5352,
+     "sigma_bend": 79.1212,
+     "sigma": 91.6563,
+     "A": 40.5437,
+     "I": 49.9,
+     "e": 1.9215,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "no hole / sweep max": {
+     "N": 508.2218,
+     "M": 1299.8433,
+     "sigma_axial": 16.3157,
+     "sigma_bend": 84.7995,
+     "sigma": 101.1152,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    }
+   }
+  },
+  {
+   "design": "asbuilt16",
+   "mu": 0.15,
+   "F_N": 600.0,
+   "N_st": 793.1,
+   "contact_st_B": [
+    -206.913,
+    8.096
+   ],
+   "cuts": {
+    "hole / hole floor": {
+     "N": 404.6295,
+     "M": 2883.7851,
+     "sigma_axial": 9.7898,
+     "sigma_bend": 98.544,
+     "sigma": 108.3338,
+     "A": 41.3318,
+     "I": 63.7083,
+     "e": 2.177,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": -1
+    },
+    "hole / hole mid": {
+     "N": 589.9747,
+     "M": 2539.8516,
+     "sigma_axial": 15.2569,
+     "sigma_bend": 99.235,
+     "sigma": 114.4919,
+     "A": 38.6693,
+     "I": 53.6252,
+     "e": 2.0952,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "hole / hole mouth": {
+     "N": 589.9747,
+     "M": 2343.8025,
+     "sigma_axial": 15.8929,
+     "sigma_bend": 101.4858,
+     "sigma": 117.3787,
+     "A": 37.1218,
+     "I": 45.9982,
+     "e": 1.9917,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "hole / sweep max": {
+     "N": 589.9747,
+     "M": 2317.1363,
+     "sigma_axial": 15.928,
+     "sigma_bend": 101.6341,
+     "sigma": 117.5621,
+     "A": 37.0401,
+     "I": 45.0793,
+     "e": 1.9773,
+     "at_B": [
+      -204.826,
+      9.194
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole floor": {
+     "N": 589.9747,
+     "M": 2781.6038,
+     "sigma_axial": 13.1817,
+     "sigma_bend": 87.8958,
+     "sigma": 101.0775,
+     "A": 44.757,
+     "I": 67.1297,
+     "e": 2.1212,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mid": {
+     "N": 589.9747,
+     "M": 2583.4007,
+     "sigma_axial": 13.8328,
+     "sigma_bend": 89.8962,
+     "sigma": 103.729,
+     "A": 42.6504,
+     "I": 58.0897,
+     "e": 2.0214,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mouth": {
+     "N": 589.9747,
+     "M": 2385.1975,
+     "sigma_axial": 14.5516,
+     "sigma_bend": 91.8486,
+     "sigma": 106.4002,
+     "A": 40.5437,
+     "I": 49.9,
+     "e": 1.9215,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "no hole / sweep max": {
+     "N": 589.9747,
+     "M": 1508.937,
+     "sigma_axial": 18.9403,
+     "sigma_bend": 98.4404,
+     "sigma": 117.3807,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    }
+   }
+  },
+  {
+   "design": "asbuilt16",
+   "mu": 0.3,
+   "F_N": 517.0,
+   "N_st": 882.4,
+   "contact_st_B": [
+    -206.913,
+    8.096
+   ],
+   "cuts": {
+    "hole / hole floor": {
+     "N": 347.0821,
+     "M": 3283.6445,
+     "sigma_axial": 8.3975,
+     "sigma_bend": 112.2079,
+     "sigma": 120.6054,
+     "A": 41.3318,
+     "I": 63.7083,
+     "e": 2.177,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": -1
+    },
+    "hole / hole mid": {
+     "N": 759.5107,
+     "M": 2777.7786,
+     "sigma_axial": 19.6412,
+     "sigma_bend": 108.5311,
+     "sigma": 128.1723,
+     "A": 38.6693,
+     "I": 53.6252,
+     "e": 2.0952,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "hole / hole mouth": {
+     "N": 759.5107,
+     "M": 2588.9952,
+     "sigma_axial": 20.46,
+     "sigma_bend": 112.1025,
+     "sigma": 132.5625,
+     "A": 37.1218,
+     "I": 45.9982,
+     "e": 1.9917,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "hole / sweep max": {
+     "N": 759.5107,
+     "M": 1789.8215,
+     "sigma_axial": 24.383,
+     "sigma_bend": 116.7648,
+     "sigma": 141.1478,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole floor": {
+     "N": 759.5107,
+     "M": 3025.3986,
+     "sigma_axial": 16.9696,
+     "sigma_bend": 95.5994,
+     "sigma": 112.5691,
+     "A": 44.757,
+     "I": 67.1297,
+     "e": 2.1212,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mid": {
+     "N": 759.5107,
+     "M": 2833.8421,
+     "sigma_axial": 17.8078,
+     "sigma_bend": 98.611,
+     "sigma": 116.4188,
+     "A": 42.6504,
+     "I": 58.0897,
+     "e": 2.0214,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mouth": {
+     "N": 759.5107,
+     "M": 2642.2856,
+     "sigma_axial": 18.7331,
+     "sigma_bend": 101.7485,
+     "sigma": 120.4817,
+     "A": 40.5437,
+     "I": 49.9,
+     "e": 1.9215,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "no hole / sweep max": {
+     "N": 759.5107,
+     "M": 1789.8215,
+     "sigma_axial": 24.383,
+     "sigma_bend": 116.7648,
+     "sigma": 141.1478,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    }
+   }
+  },
+  {
+   "design": "asbuilt16",
+   "mu": 0.3,
+   "F_N": 600.0,
+   "N_st": 1024.3,
+   "contact_st_B": [
+    -206.913,
+    8.096
+   ],
+   "cuts": {
+    "hole / hole floor": {
+     "N": 402.8968,
+     "M": 3811.692,
+     "sigma_axial": 9.7479,
+     "sigma_bend": 130.2522,
+     "sigma": 140.0001,
+     "A": 41.3318,
+     "I": 63.7083,
+     "e": 2.177,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": -1
+    },
+    "hole / hole mid": {
+     "N": 881.6487,
+     "M": 3224.4772,
+     "sigma_axial": 22.7997,
+     "sigma_bend": 125.9841,
+     "sigma": 148.7838,
+     "A": 38.6693,
+     "I": 53.6252,
+     "e": 2.0952,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "hole / hole mouth": {
+     "N": 881.6487,
+     "M": 3005.3352,
+     "sigma_axial": 23.7502,
+     "sigma_bend": 130.1299,
+     "sigma": 153.8801,
+     "A": 37.1218,
+     "I": 45.9982,
+     "e": 1.9917,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "hole / sweep max": {
+     "N": 881.6487,
+     "M": 2077.6452,
+     "sigma_axial": 28.3041,
+     "sigma_bend": 135.5419,
+     "sigma": 163.846,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole floor": {
+     "N": 881.6487,
+     "M": 3511.9172,
+     "sigma_axial": 19.6985,
+     "sigma_bend": 110.9729,
+     "sigma": 130.6715,
+     "A": 44.757,
+     "I": 67.1297,
+     "e": 2.1212,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mid": {
+     "N": 881.6487,
+     "M": 3289.5562,
+     "sigma_axial": 20.6715,
+     "sigma_bend": 114.4688,
+     "sigma": 135.1403,
+     "A": 42.6504,
+     "I": 58.0897,
+     "e": 2.0214,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mouth": {
+     "N": 881.6487,
+     "M": 3067.1953,
+     "sigma_axial": 21.7456,
+     "sigma_bend": 118.1109,
+     "sigma": 139.8565,
+     "A": 40.5437,
+     "I": 49.9,
+     "e": 1.9215,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "no hole / sweep max": {
+     "N": 881.6487,
+     "M": 2077.6452,
+     "sigma_axial": 28.3041,
+     "sigma_bend": 135.5419,
+     "sigma": 163.846,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    }
+   }
+  },
+  {
+   "design": "asbuilt17",
+   "mu": 0.05,
+   "F_N": 517.0,
+   "N_st": 553.5,
+   "contact_st_B": [
+    -206.913,
+    8.096
+   ],
+   "cuts": {
+    "hole / hole floor": {
+     "N": 325.5058,
+     "M": 1981.1486,
+     "sigma_axial": 7.8754,
+     "sigma_bend": 67.6993,
+     "sigma": 75.5748,
+     "A": 41.3318,
+     "I": 63.7083,
+     "e": 2.177,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": -1
+    },
+    "hole / hole mid": {
+     "N": 368.6229,
+     "M": 1792.6417,
+     "sigma_axial": 9.5327,
+     "sigma_bend": 70.0406,
+     "sigma": 79.5733,
+     "A": 38.6693,
+     "I": 53.6252,
+     "e": 2.0952,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "hole / hole mouth": {
+     "N": 368.6229,
+     "M": 1643.5508,
+     "sigma_axial": 9.9301,
+     "sigma_bend": 71.1651,
+     "sigma": 81.0952,
+     "A": 37.1218,
+     "I": 45.9982,
+     "e": 1.9917,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "hole / sweep max": {
+     "N": 368.6229,
+     "M": 1623.2497,
+     "sigma_axial": 9.952,
+     "sigma_bend": 71.1989,
+     "sigma": 81.1509,
+     "A": 37.0401,
+     "I": 45.0793,
+     "e": 1.9773,
+     "at_B": [
+      -204.826,
+      9.194
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole floor": {
+     "N": 368.6229,
+     "M": 1970.2884,
+     "sigma_axial": 8.2361,
+     "sigma_bend": 62.2591,
+     "sigma": 70.4951,
+     "A": 44.757,
+     "I": 67.1297,
+     "e": 2.1212,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mid": {
+     "N": 368.6229,
+     "M": 1819.8516,
+     "sigma_axial": 8.6429,
+     "sigma_bend": 63.3265,
+     "sigma": 71.9694,
+     "A": 42.6504,
+     "I": 58.0897,
+     "e": 2.0214,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mouth": {
+     "N": 368.6229,
+     "M": 1669.4149,
+     "sigma_axial": 9.092,
+     "sigma_bend": 64.2855,
+     "sigma": 73.3774,
+     "A": 40.5437,
+     "I": 49.9,
+     "e": 1.9215,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "no hole / sweep max": {
+     "N": 368.6229,
+     "M": 1006.6675,
+     "sigma_axial": 11.8341,
+     "sigma_bend": 65.6732,
+     "sigma": 77.5073,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    }
+   }
+  },
+  {
+   "design": "asbuilt17",
+   "mu": 0.05,
+   "F_N": 600.0,
+   "N_st": 642.6,
+   "contact_st_B": [
+    -206.913,
+    8.096
+   ],
+   "cuts": {
+    "hole / hole floor": {
+     "N": 377.9042,
+     "M": 2300.0652,
+     "sigma_axial": 9.1432,
+     "sigma_bend": 78.5973,
+     "sigma": 87.7405,
+     "A": 41.3318,
+     "I": 63.7083,
+     "e": 2.177,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": -1
+    },
+    "hole / hole mid": {
+     "N": 427.9622,
+     "M": 2081.2133,
+     "sigma_axial": 11.0672,
+     "sigma_bend": 81.3155,
+     "sigma": 92.3827,
+     "A": 38.6693,
+     "I": 53.6252,
+     "e": 2.0952,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "hole / hole mouth": {
+     "N": 427.9622,
+     "M": 1908.1224,
+     "sigma_axial": 11.5286,
+     "sigma_bend": 82.621,
+     "sigma": 94.1496,
+     "A": 37.1218,
+     "I": 45.9982,
+     "e": 1.9917,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "hole / sweep max": {
+     "N": 427.9622,
+     "M": 1884.5533,
+     "sigma_axial": 11.554,
+     "sigma_bend": 82.6601,
+     "sigma": 94.2142,
+     "A": 37.0401,
+     "I": 45.0793,
+     "e": 1.9773,
+     "at_B": [
+      -204.826,
+      9.194
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole floor": {
+     "N": 427.9622,
+     "M": 2287.4568,
+     "sigma_axial": 9.5619,
+     "sigma_bend": 72.2813,
+     "sigma": 81.8431,
+     "A": 44.757,
+     "I": 67.1297,
+     "e": 2.1212,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mid": {
+     "N": 427.9622,
+     "M": 2112.8034,
+     "sigma_axial": 10.0342,
+     "sigma_bend": 73.5206,
+     "sigma": 83.5548,
+     "A": 42.6504,
+     "I": 58.0897,
+     "e": 2.0214,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mouth": {
+     "N": 427.9622,
+     "M": 1938.1499,
+     "sigma_axial": 10.5556,
+     "sigma_bend": 74.6338,
+     "sigma": 85.1894,
+     "A": 40.5437,
+     "I": 49.9,
+     "e": 1.9215,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "no hole / sweep max": {
+     "N": 427.9622,
+     "M": 1168.7164,
+     "sigma_axial": 13.7391,
+     "sigma_bend": 76.245,
+     "sigma": 89.9841,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    }
+   }
+  },
+  {
+   "design": "asbuilt17",
+   "mu": 0.15,
+   "F_N": 517.0,
+   "N_st": 635.2,
+   "contact_st_B": [
+    -206.913,
+    8.096
+   ],
+   "cuts": {
+    "hole / hole floor": {
+     "N": 324.0709,
+     "M": 2309.646,
+     "sigma_axial": 7.8407,
+     "sigma_bend": 78.9247,
+     "sigma": 86.7654,
+     "A": 41.3318,
+     "I": 63.7083,
+     "e": 2.177,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": -1
+    },
+    "hole / hole mid": {
+     "N": 472.5154,
+     "M": 2034.187,
+     "sigma_axial": 12.2194,
+     "sigma_bend": 79.4781,
+     "sigma": 91.6975,
+     "A": 38.6693,
+     "I": 53.6252,
+     "e": 2.0952,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "hole / hole mouth": {
+     "N": 472.5154,
+     "M": 1877.1698,
+     "sigma_axial": 12.7288,
+     "sigma_bend": 81.2808,
+     "sigma": 94.0095,
+     "A": 37.1218,
+     "I": 45.9982,
+     "e": 1.9917,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "hole / sweep max": {
+     "N": 472.5154,
+     "M": 1855.8126,
+     "sigma_axial": 12.7568,
+     "sigma_bend": 81.3995,
+     "sigma": 94.1564,
+     "A": 37.0401,
+     "I": 45.0793,
+     "e": 1.9773,
+     "at_B": [
+      -204.826,
+      9.194
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole floor": {
+     "N": 472.5154,
+     "M": 2227.8083,
+     "sigma_axial": 10.5573,
+     "sigma_bend": 70.3964,
+     "sigma": 80.9538,
+     "A": 44.757,
+     "I": 67.1297,
+     "e": 2.1212,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mid": {
+     "N": 472.5154,
+     "M": 2069.0658,
+     "sigma_axial": 11.0788,
+     "sigma_bend": 71.9986,
+     "sigma": 83.0774,
+     "A": 42.6504,
+     "I": 58.0897,
+     "e": 2.0214,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mouth": {
+     "N": 472.5154,
+     "M": 1910.3234,
+     "sigma_axial": 11.6545,
+     "sigma_bend": 73.5623,
+     "sigma": 85.2168,
+     "A": 40.5437,
+     "I": 49.9,
+     "e": 1.9215,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "no hole / sweep max": {
+     "N": 472.5154,
+     "M": 1208.5194,
+     "sigma_axial": 15.1694,
+     "sigma_bend": 78.8417,
+     "sigma": 94.0111,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    }
+   }
+  },
+  {
+   "design": "asbuilt17",
+   "mu": 0.15,
+   "F_N": 600.0,
+   "N_st": 737.5,
+   "contact_st_B": [
+    -206.913,
+    8.096
+   ],
+   "cuts": {
+    "hole / hole floor": {
+     "N": 376.2631,
+     "M": 2681.6183,
+     "sigma_axial": 9.1035,
+     "sigma_bend": 91.6356,
+     "sigma": 100.7391,
+     "A": 41.3318,
+     "I": 63.7083,
+     "e": 2.177,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": -1
+    },
+    "hole / hole mid": {
+     "N": 548.6147,
+     "M": 2361.7962,
+     "sigma_axial": 14.1873,
+     "sigma_bend": 92.2782,
+     "sigma": 106.4655,
+     "A": 38.6693,
+     "I": 53.6252,
+     "e": 2.0952,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "hole / hole mouth": {
+     "N": 548.6147,
+     "M": 2179.4911,
+     "sigma_axial": 14.7788,
+     "sigma_bend": 94.3711,
+     "sigma": 109.1499,
+     "A": 37.1218,
+     "I": 45.9982,
+     "e": 1.9917,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "hole / sweep max": {
+     "N": 548.6147,
+     "M": 2154.6943,
+     "sigma_axial": 14.8114,
+     "sigma_bend": 94.5091,
+     "sigma": 109.3204,
+     "A": 37.0401,
+     "I": 45.0793,
+     "e": 1.9773,
+     "at_B": [
+      -204.826,
+      9.194
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole floor": {
+     "N": 548.6147,
+     "M": 2586.6005,
+     "sigma_axial": 12.2576,
+     "sigma_bend": 81.7339,
+     "sigma": 93.9915,
+     "A": 44.757,
+     "I": 67.1297,
+     "e": 2.1212,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mid": {
+     "N": 548.6147,
+     "M": 2402.2923,
+     "sigma_axial": 12.8631,
+     "sigma_bend": 83.5941,
+     "sigma": 96.4572,
+     "A": 42.6504,
+     "I": 58.0897,
+     "e": 2.0214,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mouth": {
+     "N": 548.6147,
+     "M": 2217.9841,
+     "sigma_axial": 13.5314,
+     "sigma_bend": 85.4096,
+     "sigma": 98.9411,
+     "A": 40.5437,
+     "I": 49.9,
+     "e": 1.9215,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "no hole / sweep max": {
+     "N": 548.6147,
+     "M": 1403.1535,
+     "sigma_axial": 17.6125,
+     "sigma_bend": 91.5393,
+     "sigma": 109.1518,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    }
+   }
+  },
+  {
+   "design": "asbuilt17",
+   "mu": 0.3,
+   "F_N": 517.0,
+   "N_st": 790.3,
+   "contact_st_B": [
+    -206.913,
+    8.096
+   ],
+   "cuts": {
+    "hole / hole floor": {
+     "N": 310.8556,
+     "M": 2940.9159,
+     "sigma_axial": 7.521,
+     "sigma_bend": 100.4963,
+     "sigma": 108.0172,
+     "A": 41.3318,
+     "I": 63.7083,
+     "e": 2.177,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": -1
+    },
+    "hole / hole mid": {
+     "N": 680.2372,
+     "M": 2487.8496,
+     "sigma_axial": 17.5911,
+     "sigma_bend": 97.2032,
+     "sigma": 114.7943,
+     "A": 38.6693,
+     "I": 53.6252,
+     "e": 2.0952,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "hole / hole mouth": {
+     "N": 680.2372,
+     "M": 2318.7703,
+     "sigma_axial": 18.3245,
+     "sigma_bend": 100.4019,
+     "sigma": 118.7264,
+     "A": 37.1218,
+     "I": 45.9982,
+     "e": 1.9917,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "hole / sweep max": {
+     "N": 680.2372,
+     "M": 1603.0099,
+     "sigma_axial": 21.838,
+     "sigma_bend": 104.5775,
+     "sigma": 126.4156,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole floor": {
+     "N": 680.2372,
+     "M": 2709.6243,
+     "sigma_axial": 15.1984,
+     "sigma_bend": 85.6213,
+     "sigma": 100.8197,
+     "A": 44.757,
+     "I": 67.1297,
+     "e": 2.1212,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mid": {
+     "N": 680.2372,
+     "M": 2538.0614,
+     "sigma_axial": 15.9492,
+     "sigma_bend": 88.3185,
+     "sigma": 104.2677,
+     "A": 42.6504,
+     "I": 58.0897,
+     "e": 2.0214,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mouth": {
+     "N": 680.2372,
+     "M": 2366.4985,
+     "sigma_axial": 16.7779,
+     "sigma_bend": 91.1286,
+     "sigma": 107.9065,
+     "A": 40.5437,
+     "I": 49.9,
+     "e": 1.9215,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "no hole / sweep max": {
+     "N": 680.2372,
+     "M": 1603.0099,
+     "sigma_axial": 21.838,
+     "sigma_bend": 104.5775,
+     "sigma": 126.4156,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    }
+   }
+  },
+  {
+   "design": "asbuilt17",
+   "mu": 0.3,
+   "F_N": 600.0,
+   "N_st": 917.4,
+   "contact_st_B": [
+    -206.913,
+    8.096
+   ],
+   "cuts": {
+    "hole / hole floor": {
+     "N": 360.8489,
+     "M": 3413.8887,
+     "sigma_axial": 8.7305,
+     "sigma_bend": 116.6586,
+     "sigma": 125.3891,
+     "A": 41.3318,
+     "I": 63.7083,
+     "e": 2.177,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": -1
+    },
+    "hole / hole mid": {
+     "N": 789.6364,
+     "M": 2887.958,
+     "sigma_axial": 20.4202,
+     "sigma_bend": 112.8359,
+     "sigma": 133.2561,
+     "A": 38.6693,
+     "I": 53.6252,
+     "e": 2.0952,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "hole / hole mouth": {
+     "N": 789.6364,
+     "M": 2691.6866,
+     "sigma_axial": 21.2715,
+     "sigma_bend": 116.549,
+     "sigma": 137.8205,
+     "A": 37.1218,
+     "I": 45.9982,
+     "e": 1.9917,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "hole / sweep max": {
+     "N": 789.6364,
+     "M": 1860.814,
+     "sigma_axial": 25.3502,
+     "sigma_bend": 121.3962,
+     "sigma": 146.7464,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole floor": {
+     "N": 789.6364,
+     "M": 3145.3996,
+     "sigma_axial": 17.6427,
+     "sigma_bend": 99.3914,
+     "sigma": 117.0341,
+     "A": 44.757,
+     "I": 67.1297,
+     "e": 2.1212,
+     "at_B": [
+      -204.779,
+      10.746
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mid": {
+     "N": 789.6364,
+     "M": 2946.2451,
+     "sigma_axial": 18.5142,
+     "sigma_bend": 102.5224,
+     "sigma": 121.0365,
+     "A": 42.6504,
+     "I": 58.0897,
+     "e": 2.0214,
+     "at_B": [
+      -205.653,
+      11.64
+     ],
+     "friction_sign": 1
+    },
+    "no hole / hole mouth": {
+     "N": 789.6364,
+     "M": 2747.0906,
+     "sigma_axial": 19.4762,
+     "sigma_bend": 105.7843,
+     "sigma": 125.2605,
+     "A": 40.5437,
+     "I": 49.9,
+     "e": 1.9215,
+     "at_B": [
+      -206.527,
+      12.534
+     ],
+     "friction_sign": 1
+    },
+    "no hole / sweep max": {
+     "N": 789.6364,
+     "M": 1860.814,
+     "sigma_axial": 25.3502,
+     "sigma_bend": 121.3962,
+     "sigma": 146.7464,
+     "A": 31.1492,
+     "I": 22.6293,
+     "e": 1.4763,
+     "at_B": [
+      -206.153,
+      8.496
+     ],
+     "friction_sign": 1
+    }
+   }
+  }
+ ],
+ "alternatives_for_TRIG09": {
+  "governing_row": {
+   "design": "asbuilt16",
+   "mu": 0.3,
+   "F_N": 600.0,
+   "N_st": 1024.3
+  },
+  "allowable_lower_MPa": 138.0,
+  "options": [
+   {
+    "option": "as built (d1.6 hole, 2.50 deep)",
+    "hole_depth": 2.500489552067748,
+    "grow": 0.0,
+    "sigma_max_MPa": 163.8,
+    "at_B": [
+     -206.153,
+     8.496
+    ],
+    "sigma_hole_cuts_MPa": 153.9,
+    "SF_6061": 1.68,
+    "SF_7075": 3.07,
+    "passes_lower": false
+   },
+   {
+    "option": "hole 1.5 deep",
+    "hole_depth": 1.5,
+    "grow": 0.0,
+    "sigma_max_MPa": 163.8,
+    "at_B": [
+     -206.153,
+     8.496
+    ],
+    "sigma_hole_cuts_MPa": 153.0,
+    "SF_6061": 1.68,
+    "SF_7075": 3.07,
+    "passes_lower": false
+   },
+   {
+    "option": "hole 1.0 deep",
+    "hole_depth": 1.0,
+    "grow": 0.0,
+    "sigma_max_MPa": 163.8,
+    "at_B": [
+     -206.153,
+     8.496
+    ],
+    "sigma_hole_cuts_MPa": 151.2,
+    "SF_6061": 1.68,
+    "SF_7075": 3.07,
+    "passes_lower": false
+   },
+   {
+    "option": "no hole on the tail (spring seat moved off the load path)",
+    "hole_depth": null,
+    "grow": 0.0,
+    "sigma_max_MPa": 163.8,
+    "at_B": [
+     -206.153,
+     8.496
+    ],
+    "sigma_hole_cuts_MPa": 139.9,
+    "SF_6061": 1.68,
+    "SF_7075": 3.07,
+    "passes_lower": false
+   },
+   {
+    "option": "tail outline offset outward 0.15 mm, hole as built",
+    "hole_depth": 2.500489552067748,
+    "grow": 0.15,
+    "sigma_max_MPa": 136.6,
+    "at_B": [
+     -206.153,
+     8.496
+    ],
+    "sigma_hole_cuts_MPa": 133.2,
+    "SF_6061": 2.02,
+    "SF_7075": 3.68,
+    "passes_lower": true
+   },
+   {
+    "option": "tail outline offset outward 0.15 mm, no hole",
+    "hole_depth": null,
+    "grow": 0.15,
+    "sigma_max_MPa": 136.6,
+    "at_B": [
+     -206.153,
+     8.496
+    ],
+    "sigma_hole_cuts_MPa": 121.2,
+    "SF_6061": 2.02,
+    "SF_7075": 3.68,
+    "passes_lower": true
+   }
+  ],
+  "note": "option geometry derived (outline offsets, hole depths), not CAD; sigma = N/A + M e/I as above"
+ }
+}
