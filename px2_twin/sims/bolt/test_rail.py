@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from px2_twin.sims.bolt.design import Bolt, bolts_from, euler_linear, load_designs
-from px2_twin.sims.bolt.rail import (ShotHistory, Trough, bolt_body, flex, pitch_run, wall_support)
+from px2_twin.sims.bolt.rail import (ShotHistory, TautString, Trough, bolt_body, flex, pitch_run, wall_support)
 
 
 def _rod(L=200.0, od=5.0, E=71.7, rho=2.81) -> Bolt:
@@ -186,3 +186,38 @@ def test_tang_root_includes_the_face_load():
     assert r1.tang_root_M_max_Nmm >= r0.tang_root_M_max_Nmm
     assert math.isclose(r1.tang_root_stress_MPa, r1.tang_root_F_N / (b.t * b.h) + r1.tang_root_M_max_Nmm * c / I,
                         rel_tol=1e-12)
+
+
+def test_taut_string_law_takes_the_wall_wrap_below_and_the_leg_above():
+    """Audit BAL-05.2 F1: walls as drawn, the string held below its rest z on the wall tops bends over the wall top at u
+    (2T/u); lifted above them it leaves the walls and the whole leg pulls toward the free z (2T (z_free - z_n)/U). The
+    walls push up, never pull down. Without a support the law is 2T/U both ways."""
+    tT, U, u, D = 40.0, 120.0, 4.0, 1.0
+    law = TautString(lambda x: tT, lambda x: U, lambda x: u, lambda x: D)
+    assert math.isclose(law.force(0.0, 1.0), tT * 1.0 / u)  # held 1 mm below the wall-top rest: 10 N up
+    assert math.isclose(law.force(0.0, -1.0), tT * (-1.0 - D) / U)  # 1 mm above it: off the walls, 0.67 N down
+    assert math.isclose(law.force(0.0, -0.01), tT * -0.01 / u)  # just above: still on the wall top
+    assert law.force(0.0, 0.0) == 0.0
+    zs = np.linspace(-5.0, 5.0, 2001)
+    f = np.array([law.force(0.0, d) for d in zs])
+    assert np.all(np.diff(f) > 0.0)  # continuous, monotonic in dz
+    for fi in (-3.0, -0.5, -0.01, 0.0, 0.3, 7.0):
+        assert math.isclose(law.force(0.0, law.dz_at(0.0, fi)), fi, abs_tol=1e-12)
+    free = TautString(lambda x: tT, lambda x: U)
+    assert math.isclose(free.force(0.0, 1.0), tT / U) and math.isclose(free.force(0.0, -1.0), -tT / U)
+    nan_u = TautString(lambda x: tT, lambda x: U, lambda x: math.nan, lambda x: 0.0)
+    assert math.isclose(nan_u.force(0.0, 1.0), tT / U)
+
+
+def test_pitch_run_wall_wrap_direction():
+    """The same law inside pitch_run. The string's rest z jumps 1 mm up while the face holds it (stuck, mu_nock 1):
+    the tang feels 2T/u x 1 = 10 N up, not 2T/U (0.33 N). Jumping 1 mm down: the leg, 2T (1 + D)/U = 0.67 N, not 2T/u."""
+    b = replace(_rod(L=150.0), lt=1e-6)
+    body = bolt_body(b)
+    tro = Trough(-1000.0, 1000.0, 0.0, 0.0)
+    sh = _hist(20.0, m=body.mass_g * 1e-3)
+    law = TautString(lambda x: 40.0, lambda x: 120.0, lambda x: 4.0, lambda x: 1.0)
+    up = pitch_run(body, sh, lambda x: 2.5 + (1.0 if x > 0.5 else 0.0), 0.0, tro, None, 0.0, 1.0, law=law)
+    down = pitch_run(body, sh, lambda x: 2.5 - (1.0 if x > 0.5 else 0.0), 0.0, tro, None, 0.0, 1.0, law=law)
+    assert 9.0 < up.fz_face_max_N <= 10.0 + 1e-9
+    assert math.isclose(down.fz_face_max_N, 40.0 * 2.0 / 120.0, rel_tol=1e-3)

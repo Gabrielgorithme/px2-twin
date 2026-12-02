@@ -23,7 +23,7 @@ from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import TwinEngine, load_preset
 from px2_twin.sims.bolt.design import (GRAIN_G, STRING_R, STRING_Z_CAD_SKETCH, GuideClearance, bolts_from, length_for_mass,
                                        load_designs, read_guide)
-from px2_twin.sims.bolt.rail import (Spring, Trough, bolt_body, flex, history_from_bal03, pitch_run, string_leg_U,
+from px2_twin.sims.bolt.rail import (Spring, TautString, Trough, bolt_body, flex, history_from_bal03, pitch_run, string_leg_U,
                                      wall_support)
 from px2_twin.sims.bolt.sim import SIM as BOLT
 from px2_twin.sims.draw_force.sim import SIM as DRAW
@@ -98,24 +98,34 @@ class Chain:
                            for tr in self.st_tr])
         self.u_sup = np.array([r["u_support"] if r.get("u_support") else math.nan for r in rows])
 
-    def coupling(self, trT: np.ndarray, T: np.ndarray, case: str) -> dict:
-        """String-tang coupling in z (audit BAL-05.1 F1): the string at the nock as a massless transverse spring.
-        Lifting the nock off its rest z: both halves deflect over their whole leg, k = 2 T / U. Pulling it below its
-        rest z where the walls carry the string (walls as drawn): the short span to the wall top, k = 2 T / u."""
+    def coupling(self, trT: np.ndarray, T: np.ndarray, case: str, swapped: bool = False) -> dict:
+        """String-tang coupling in z (audits BAL-05.1 F1, BAL-05.2 F1): the string at the nock as a massless taut
+        cord, `rail.TautString`. Walls cut: 2T/U both ways. Walls as drawn: held below its rest z on the wall tops,
+        the cord wraps the wall top at u, 2T/u; lifted above them, the whole leg pulls toward the free z (the walls-cut
+        z), 2T(z_free - z_n)/U. swapped=True: the linear law of submission 2 (2T/U below the rest z, 2T/u above it),
+        kept only to show what audit BAL-05.2 F1 changed."""
         st, U, us = self.st_tr, self.U, self.u_sup
+        D = np.maximum(self.zs_drawn - self.zs_cut, 0.0)
 
-        def k_up(tr: float) -> float:
-            return 2.0 * float(np.interp(tr, trT, T)) / float(np.interp(tr, st, U))
+        def two_T(tr: float) -> float:
+            return 2.0 * float(np.interp(tr, trT, T))
+
+        def U_of(tr: float) -> float:
+            return float(np.interp(tr, st, U))
+
+        def u_of(tr: float) -> float:
+            i = min(int(np.searchsorted(st, tr)), len(st) - 1)
+            return float(us[i]) if math.isfinite(us[i]) else math.nan
+
+        def D_of(tr: float) -> float:
+            return float(np.interp(tr, st, D))
 
         if case != "drawn":
-            return dict(k_up=k_up, k_down=None)
-
-        def k_down(tr: float) -> float:
-            i = min(int(np.searchsorted(st, tr)), len(st) - 1)
-            u = us[i] if math.isfinite(us[i]) else float(np.interp(tr, st, U))
-            return 2.0 * float(np.interp(tr, trT, T)) / max(u, 1.0)
-
-        return dict(k_up=k_up, k_down=k_down)
+            return dict(law=TautString(two_T, U_of))
+        if swapped:
+            return dict(k_up=lambda tr: two_T(tr) / U_of(tr),
+                        k_down=lambda tr: two_T(tr) / max(u_of(tr) if math.isfinite(u_of(tr)) else U_of(tr), 1.0))
+        return dict(law=TautString(two_T, U_of, u_of, D_of))
 
     def zs(self, case: str):
         arr = self.zs_drawn if case == "drawn" else self.zs_cut
@@ -278,8 +288,9 @@ def main(argv: list[str]) -> None:
         p(f"{bid}  {case:5s} {mu:.1f}  {v0:7.3f}       {v1:7.3f} {v1 - v0:+.3f}  {k0:6.3f}  {k1:6.3f} {k1 - k0:+.3f}  "
           f"{ww:6.3f}  {wf1:6.3f} / {wf2:6.3f}         {res:+.1e}   ({mg:.4f})")
 
-    p("\n## 3. Bolt on the trough (pitch model, second pass, compliant string at the nock: 2T/U up, 2T/u down onto the "
-      "wall tops, capped at mu_nock F, contact point with slip memory); BoltSpring as drawn (k assumed); string-tang "
+    p("\n## 3. Bolt on the trough (pitch model, second pass, taut string at the nock (rail.TautString: 2T/U where "
+      "nothing carries it; walls as drawn: 2T/u held below the wall tops, the leg toward the free z above them), capped "
+      "at mu_nock F, contact point with slip memory); BoltSpring as drawn (k assumed); string-tang "
       "friction mu_nock = mu (1.0 row: string 0.3). Walls as drawn: the string is taken to climb the square rear step "
       "freely (geometric clearance, no step load; see section 5).")
     p("bolt  walls  mu   lift front  lift rear  first lift at  theta exit (rate)     theta guide exit  rear z at guide exit  "
@@ -293,12 +304,14 @@ def main(argv: list[str]) -> None:
           f"{pr.spring_peak_N:5.1f}  {pr.fz_face_max_N:5.2f} ({pr.fz_face_travel_mm:6.2f})  {runs}")
     L.extend(detail)
 
-    p("\n## 3a. The string-tang coupling in z decides the pitch answer (audit BAL-05.1 F1, F2, F3). No spring, floor mu 0.2, "
+    p("\n## 3a. The string-tang coupling in z decides the pitch answer (audits BAL-05.1 F1-F3, BAL-05.2 F1). No spring, floor mu 0.2, "
       "BAL-03 frictionless force.")
     p("rigid: the string's z prescribed, infinitely stiff; face friction mu_nock F drags the tang (upper bound). compliant: "
-      "massless string, 2T/U up, 2T/u down onto the wall tops, capped at mu_nock F, arm at the contact point (the model of "
-      "record). arm@rest: compliant, but F's arm at the string's rest z (the audit's variant, reproduced). sat: largest "
-      "trial |k dz| / (mu_nock F) (> 1: the face slipped). Tang root: F/A + |F e + f_z l_t| c / I, static, at the worst "
+      "massless taut string (rail.TautString: 2T/U where nothing carries it; walls as drawn: 2T/u held below the wall tops, "
+      "2T (z_free - z_n)/U lifted off them), capped at mu_nock F, arm at the contact point (the model of record). "
+      "swapped#2: walls as drawn with submission 2's linear law (2T/U below the rest z, 2T/u above it; wrong, audit "
+      "BAL-05.2 F1), shown only to trace the change. arm@rest: compliant, but F's arm at the string's rest z (the audit's variant, reproduced). sat: largest "
+      "trial |f| / (mu_nock F) (> 1: the face slipped). Tang root: F/A + |F e + f_z l_t| c / I, static, at the worst "
       "instant; x2: the bending part doubled / the whole stress doubled (step factor).")
     p("bolt  walls  mu_nock  model      front    rear   theta exit  f_z max N (travel, F)    sat    tang root MPa static / x2 bend / x2 whole  "
       "yield")
@@ -314,6 +327,8 @@ def main(argv: list[str]) -> None:
                 runs_ = [("rigid", {}), ("compliant", cp)]
                 if mun == 0.2:
                     runs_.append(("arm@rest", dict(cp, arm_at_rest=True)))
+                    if case == "drawn":
+                        runs_.append(("swapped#2", C.coupling(trT, T, case, swapped=True)))
                 for lab, kw in runs_:
                     if mun == 0.0 and lab != "rigid":
                         continue  # mu_nock 0: no vertical force, all models coincide
@@ -324,6 +339,36 @@ def main(argv: list[str]) -> None:
                       f"{pr.sat_ratio_max:6.2f}  {pr.tang_root_stress_MPa:6.0f} / {pr.tang_root_stress_MPa + sb:4.0f} / {2 * pr.tang_root_stress_MPa:4.0f}  "
                       f"{b.yield_MPa:4.0f}")
         print("coupling", b.id, flush=True)
+
+    # ---------------------------------------------------------------- 3d. walls as drawn: the thrown tail and the BoltSpring
+    p("\n## 3d. Walls as drawn: the tail thrown by the string and the BoltSpring as drawn (audit BAL-05.2 F1). Taut string, "
+      "floor mu 0.2, BAL-03 frictionless force. Spring: the hump as drawn (0.68 mm over the tang at rest), stiffness k "
+      "assumed (5 N/mm the study's value; 50 N/mm a stiffer sensitivity), linear and with no travel stop (the real "
+      "spring's travel is not read). Tail at max: the shaft's rear-end lift above the floor line at its largest, and the "
+      "travel there; hump over: what the hump bears on at that instant.")
+    p("bolt  mu_nock  spring       lift front  lift rear (at travel)  theta exit  spring peak N (deflection mm)  f_z max N  "
+      "tang root MPa static")
+    xh, zh = C.res.spring_hump_xz_B
+    for b in C.bolts:
+        m = b.mass_g(); body = bolt_body(b)
+        r0 = C.shot(m, rail_mu=0.0)
+        trT, T = tension_of(r0)
+        sh0 = history_from_bal03(r0, m)
+        cp = C.coupling(trT, T, "drawn")
+        for mun in (0.02, 0.1, 0.2, 0.3):
+            for lab, sp in (("none", None), ("k 5", Spring(xh, zh, K_SPRING, 0.2)), ("k 50", Spring(xh, zh, 10 * K_SPRING, 0.2))):
+                pr = pitch_run(body, sh0, C.zs("drawn"), C.x_r0, C.trough, sp, 0.2, mun, k_c=K_CONTACT, dt_us=dt_pitch,
+                               record_every=1, **cp)
+                gr = np.array(pr.hist["gap_rear_mm"]); trh = np.array(pr.hist["travel_mm"])
+                gr = np.where(np.isfinite(gr), gr, -np.inf)
+                i = int(np.argmax(gr))
+                kk = sp.k_N_per_mm if sp is not None else math.nan
+                p(f"{b.id}  {mun:5.2f}   {lab:5s}  {pr.max_gap_front_mm:9.3f}  {pr.max_gap_rear_mm:9.3f} ({trh[i]:6.2f})  "
+                  f"{pr.theta_exit_deg:+7.3f}   {pr.spring_peak_N:7.1f} ({pr.spring_peak_N / kk if sp is not None else 0.0:5.2f})  "
+                  f"{pr.fz_face_max_N:7.1f}  {pr.tang_root_stress_MPa:6.0f}")
+        print("spring", b.id, flush=True)
+    p(f"  hump x {xh:.2f}, tang rear face at rest x {C.x_r0:.2f}: the hump is over the tang for the first {xh - C.x_r0:.2f} mm "
+      "of travel only; after that the bolt's rear face has passed it and nothing of the spring is over the bolt.")
 
     # ---------------------------------------------------------------- the string's rise at release
     p("\n## 3c. What lifts the bolt: the string's own z at the nock (no spring, mu floor 0.2; nock = string-tang friction)")

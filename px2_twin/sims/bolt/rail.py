@@ -219,6 +219,50 @@ class ShotHistory:
 
 
 @dataclass
+class TautString:
+    """The string at the nock as a massless taut cord, vertical force on the tang face (audit BAL-05.2 F1).
+
+    two_T(travel): twice the tension of one half, N. U(travel): leg from the nock to the cam tangent point, mm.
+    u(travel): span from the nock to the BoltGuide wall-top support, mm (None, nan or >= U: no support).
+    D(travel): how far the walls lift the string's rest z at the nock above its free z, mm (0: no support).
+
+    dz = z_rest - z_n (z_rest: the string's z at the nock with no tang force, on the wall tops where they carry it;
+    z_n: where the face holds it). Vertical force on the tang, + up:
+
+        f = 2T max(dz / u, (dz - D) / U)
+
+    - dz > 0, held below its rest on the wall tops: the cord bends over the wall top at u: 2T dz / u (stiff).
+    - dz < 0, pushed above its rest: it stays on the wall top while dz / u is the steeper slope, then leaves the walls
+      and the whole leg pulls toward the free z: 2T (z_free - z_n) / U. The walls can push up, never pull down.
+    - no support (walls cut, or before the walls are reached): u = U, D = 0, 2T dz / U both ways.
+    f is continuous and decreases with z_n, so the slip inverse is unique: dz_at."""
+    two_T: Callable[[float], float]
+    U: Callable[[float], float]
+    u: Callable[[float], float] | None = None
+    D: Callable[[float], float] | None = None
+
+    def parts(self, tr: float) -> tuple[float, float, float, float]:
+        tT = max(float(self.two_T(tr)), 0.0)
+        U = float(self.U(tr))
+        u = float(self.u(tr)) if self.u is not None else math.nan
+        D = float(self.D(tr)) if self.D is not None else 0.0
+        if not (math.isfinite(u) and 0.0 < u < U) or not D > 0.0:
+            u, D = U, 0.0
+        return tT, U, u, D
+
+    def force(self, tr: float, dz: float) -> float:
+        tT, U, u, D = self.parts(tr)
+        return tT * max(dz / u, (dz - D) / U)
+
+    def dz_at(self, tr: float, f: float) -> float:
+        """dz at which the cord exerts f (the inverse of force)."""
+        tT, U, u, D = self.parts(tr)
+        if tT <= 0.0:
+            return 0.0
+        return min(f * u / tT, D + f * U / tT)
+
+
+@dataclass
 class PitchResult:
     max_gap_front_mm: float  # largest gap under the shaft's front contact (nose lift) while over the floor
     max_gap_rear_mm: float  # largest gap under the shaft's rear end
@@ -253,20 +297,24 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
               spring: Spring | None, mu_floor: float, mu_nock: float, k_c: float = 1e4, zeta_c: float = 0.3,
               dt_us: float = 1.0, edge_break: float = 0.2, record_every: int = 20, v_eps: float = 0.01,
               k_up: Callable[[float], float] | None = None,
-              k_down: Callable[[float], float] | None = None, arm_at_rest: bool = False) -> PitchResult:
+              k_down: Callable[[float], float] | None = None, arm_at_rest: bool = False,
+              law: TautString | None = None) -> PitchResult:
     """Integrate z and pitch of the bolt. k_c: penalty stiffness of each floor contact, N/mm. zs(travel): string
     centre z at the nock when the tang exerts no vertical force on it. x_r0: tang rear face x at the latch.
 
     String-tang coupling in z (audit BAL-05.1 F1):
     - k_up None ("rigid"): the string's z is prescribed and infinitely stiff; friction mu_nock F on the face drags
       the tang toward the string's z velocity. An upper bound on what the string can do to the tail.
-    - k_up given ("compliant"): the string is a massless transverse spring at the nock with rest z zs(travel); the
-      tang holds it at z_n, the contact point on the face. Vertical force on the tang f = k (zs - z_n), with
-      k = k_up(travel) when the string is held below its rest z (it pulls the tang up) and k_down(travel) (default
-      k_up) when held above it (it pulls the tang down; where the walls carry the string this is the short span to
-      the wall top). |f| <= mu_nock F: under the cap the contact sticks (z_n moves with the face); at the cap it
-      slips (z_n = zs -+ mu F / k), with slip memory. The arm of F is z_n, where the string actually bears.
-      arm_at_rest=True puts the arm at zs instead (the audit BAL-05.1 variant; kept to reproduce it)."""
+    - law given ("compliant", the model of record): the string is a massless taut cord at the nock with rest z
+      zs(travel); the tang holds it at z_n, the contact point on the face; vertical force on the tang
+      f = law.force(travel, zs - z_n) (TautString: the wall-top wrap 2T/u below the rest z where the walls carry the
+      string, the leg toward the free z above it, 2T/U where nothing carries it).
+    - k_up given, no law ("linear", kept to reproduce earlier submissions): f = k (zs - z_n), k = k_up(travel) when
+      the string is held below its rest z and k_down(travel) (default k_up) when held above it. Note: submission 2
+      passed 2T/U as k_up and 2T/u as k_down for the walls as drawn, the wrong way round (audit BAL-05.2 F1).
+    Either way |f| <= mu_nock F: under the cap the contact sticks (z_n moves with the face); at the cap it slips
+    (z_n is where the law gives f = -+ mu F), with slip memory. The arm of F is z_n, where the string actually bears.
+    arm_at_rest=True puts the arm at zs instead (the audit BAL-05.1 variant; kept to reproduce it)."""
     b = body.bolt
     m = body.mass_g * 1e-3  # kg
     Ig = body.I_g * 1e-9  # kg m^2
@@ -291,8 +339,19 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
         return tr_last + v_last * (t - t_last) * 1e3, v_last, 0.0
 
     out_W = [0.0, 0.0]
-    compliant = k_up is not None
+    compliant = law is not None or k_up is not None
     kd_of = k_down if k_down is not None else k_up
+
+    def f_of(tr: float, dz: float) -> float:
+        if law is not None:
+            return law.force(tr, dz)
+        return (k_up(tr) if dz >= 0.0 else kd_of(tr)) * dz
+
+    def dz_of(tr: float, f: float) -> float:
+        if law is not None:
+            return law.dz_at(tr, f)
+        k = k_up(tr) if f >= 0.0 else kd_of(tr)
+        return f / k if k > 0.0 else 0.0
     # contact point of the string on the face, along the face from the axis (mm); sticks with the tang
     eta = [(zs(0.0) - (z_c0 - xg * math.sin(th0))) / math.cos(th0)]
 
@@ -302,13 +361,12 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
             return None
         z_n = z_axis_face + eta[0] * c
         dz = z_s - z_n
-        k = k_up(tr) if dz >= 0.0 else kd_of(tr)  # N/mm
-        f = k * dz
+        f = f_of(tr, dz)
         cap = mu_nock * F if F > 0.0 else 0.0
         ratio = abs(f) / cap if cap > 0.0 else 0.0
         if abs(f) > cap:  # slipping: the string sits where the cap holds it
             f = math.copysign(cap, f)
-            z_n = z_s - f / k if k > 0.0 else z_s
+            z_n = z_s - dz_of(tr, f)
         return f, z_n, ratio
     rec: dict[str, list[float]] = {k: [] for k in ("t_ms", "travel_mm", "z_mm", "theta_deg", "gap_front_mm",
                                                    "gap_rear_mm", "N_floor_N", "M_string_Nmm", "spring_N")}
@@ -464,14 +522,14 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
             z_s_n = zs(tr_n)
             z_n = z_af + eta[0] * c_n
             dz = z_s_n - z_n
-            k = max(k_up(tr_n) if dz >= 0.0 else kd_of(tr_n), 1e-9)
+            f_try = f_of(tr_n, dz)
             cap = mu_nock * F_n if F_n > 0.0 else 0.0
             if cap > 0.0:
-                res["sat"] = max(res["sat"], k * abs(dz) / cap)  # trial force over the cap: > 1 = the face slips
+                res["sat"] = max(res["sat"], abs(f_try) / cap)  # trial force over the cap: > 1 = the face slips
             if F_n <= 0.0:  # off the string: nothing to stick to; the string sits at its rest z
                 eta[0] = (z_s_n - z_af) / c_n
-            elif k * abs(dz) > cap:
-                eta[0] = (z_s_n - math.copysign(cap / k, dz) - z_af) / c_n
+            elif abs(f_try) > cap:
+                eta[0] = (z_s_n - dz_of(tr_n, math.copysign(cap, f_try)) - z_af) / c_n
     if exit_state is None:
         exit_state = guide_state[:2]
         W_exit = W
