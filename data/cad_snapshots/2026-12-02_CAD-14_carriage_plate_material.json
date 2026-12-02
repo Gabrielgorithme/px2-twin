@@ -1,0 +1,258 @@
+{
+ "task": "CAD-14",
+ "date": "2026-12-02",
+ "what": "Material of both carriage hook plates, PlateSliderV3 (A. Slider-1/PlateSliderV3-4, +y) and PlateSliderV3_M (A. Slider-1/PlateSliderV3_M-2, -y, derived mirror part with its own material), changed from 6061-T6 to 7075-T6. No geometry change.",
+ "why": "Request CAD-1796125316 (STR-12): the rear-stop side load on the hook notch gives 225-450 MPa (E 35) and 257-515 MPa (E 40) in a hand bracket (simulated loads, assumed plate model) against 6061-T6 yield 240 min. SUP decision 2026-12-01 13:18: 7075-T6 now; STR-16 checks it with a plate FE.",
+ "frame": "B, mm, g. Load world = B (CAD-01 manifest); poses here are the saved Load pose (stowed).",
+ "source": {
+  "assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM, configuration Load",
+  "reads": "data/cad_exports/2026-12-02_CAD-14_raw/ (SolidWorks 2025 33.5.0 API, MSI); calls in data/cad_exports/tools/sw_reads_cad14.py",
+  "backup_before_edit": "OneDrive\\PX2\\_backups\\PX2_backup_2026-12-02_CAD-14_SW.zip: 157 files, testzip None, sha256 30c76c9a297d13ef959e0d5964a0457b517e0a32c2c7e487085107a6f2e56bcc"
+ },
+ "material_card_after": {
+  "name": "7075-T6, Plate (SS)",
+  "database": "SOLIDWORKS Materials",
+  "EX_MPa": 72000.0,
+  "NUXY": 0.33,
+  "DENS_kg_m3": 2810.0,
+  "SIGYLD_MPa": 505.0,
+  "SIGXT_MPa": 570.0,
+  "provenance": "assumed: SolidWorks library card (typical values), not a measured alloy and not a design minimum (STR-12 uses about 455 min, ASTM B209)"
+ },
+ "material_card_before": {
+  "name": "6061-T6 (SS)",
+  "EX_MPa": 69000.0,
+  "DENS_kg_m3": 2700.0,
+  "SIGYLD_MPa": 275.0,
+  "SIGXT_MPa": 310.0,
+  "provenance": "assumed: SolidWorks library card"
+ },
+ "parts": {
+  "A. Slider-1/PlateSliderV3-4": {
+   "file": "Components\\PlateSliderV3.SLDPRT",
+   "configuration": "Default (the only one; PX2 Load and Preload both reference it)",
+   "material_before": {
+    "name": "6061-T6 (SS)",
+    "database": "SOLIDWORKS Materials",
+    "density_kg_m3": 2700.0
+   },
+   "material_after": {
+    "name": "7075-T6, Plate (SS)",
+    "database": "SOLIDWORKS Materials",
+    "density_kg_m3": 2810.0001,
+    "sldmat": "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS\\lang\\english\\sldmaterials\\solidworks materials.sldmat"
+   },
+   "volume_mm3_before": 669.4601,
+   "volume_mm3_after": 669.4601,
+   "mass_g_before": 1.807542,
+   "mass_g_after": 1.881183,
+   "mass_change_g": 0.073641,
+   "com_B_mm_Load": [
+    -3.91456,
+    9.05,
+    7.56195
+   ],
+   "inertia_com_B_gmm2_Load": [
+    [
+     84.453,
+     -2.20116e-14,
+     -0.0952505
+    ],
+    [
+     -2.20116e-14,
+     181.449,
+     -6.54723e-14
+    ],
+    [
+     -0.0952505,
+     -6.54723e-14,
+     98.1278
+    ]
+   ],
+   "provenance": "material: CAD assignment (SUP decision 2026-12-01 13:18, not a measured alloy); volume: CAD; mass, COM, inertia: assumed (CAD volume x database density)"
+  },
+  "A. Slider-1/PlateSliderV3_M-2": {
+   "file": "Components\\PlateSliderV3_M.SLDPRT",
+   "configuration": "Default (the only one; PX2 Load and Preload both reference it)",
+   "material_before": {
+    "name": "6061-T6 (SS)",
+    "database": "SOLIDWORKS Materials",
+    "density_kg_m3": 2700.0
+   },
+   "material_after": {
+    "name": "7075-T6, Plate (SS)",
+    "database": "SOLIDWORKS Materials",
+    "density_kg_m3": 2810.0001,
+    "sldmat": "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS\\lang\\english\\sldmaterials\\solidworks materials.sldmat"
+   },
+   "volume_mm3_before": 651.2192,
+   "volume_mm3_after": 651.2192,
+   "mass_g_before": 1.758292,
+   "mass_g_after": 1.829926,
+   "mass_change_g": 0.071634,
+   "com_B_mm_Load": [
+    -4.11936,
+    -9.03955,
+    7.3572
+   ],
+   "inertia_com_B_gmm2_Load": [
+    [
+     81.5217,
+     -0.143697,
+     2.72098
+    ],
+    [
+     -0.143697,
+     175.62,
+     -0.143663
+    ],
+    [
+     2.72098,
+     -0.143663,
+     95.1952
+    ]
+   ],
+   "provenance": "material: CAD assignment (SUP decision 2026-12-01 13:18, not a measured alloy); volume: CAD; mass, COM, inertia: assumed (CAD volume x database density)"
+  }
+ },
+ "assembly": {
+  "mass_change_g": 0.145275,
+  "physical_mass_note": "the physical (BOM) total changes by the same amount: both plates are physical, shown parts",
+  "solidworks_mass_g_before": 2069.8812,
+  "solidworks_mass_g_after": 2070.0265,
+  "solidworks_mass_definition": "IMassProperty of PX2 in Load as SolidWorks returns it through the API, hidden components included (HandleStock etc.); not the bow's physical mass. Use the change.",
+  "carriage_group_change_g": 0.145275
+ },
+ "unchanged": {
+  "A. Slider-1/SliderSpacer-1": {
+   "material": "6061-T6 (SS)",
+   "mass_g": 0.937483,
+   "why": "derived from PlateSliderV3 (in-context Stock feature PlateSliderV3_M1, base body deleted); it keeps its own 6061-T6 assignment. Not part of the request; geometry not touched."
+  }
+ },
+ "positions": {
+  "max_abs_transform_change_any_component": 1.6586914133864816e-12,
+  "components_compared": 211,
+  "note": "pre-edit vs post-save-and-reopen, Load, all 211 components (R entries and T in m)"
+ },
+ "frame_check": {
+  "landmarks": {
+   "nut pivot": {
+    "component": "A. Slider-1/NutV2-1",
+    "pose_equals_CAD01_pack": true,
+    "expected_B_xz": [
+     -185.99,
+     16.0
+    ],
+    "cad_axis_B_xz_Load": [
+     -185.9867,
+     16.0
+    ],
+    "residual_Load_mm": 0.0033
+   },
+   "trigger pivot": {
+    "component": "A. Slider-1/TriggerLeft-1",
+    "pose_equals_CAD01_pack": true,
+    "expected_B_xz": [
+     -215.89,
+     6.0
+    ],
+    "cad_axis_B_xz_Load": [
+     -215.8867,
+     6.0
+    ],
+    "residual_Load_mm": 0.0033
+   },
+   "lever pivot": {
+    "component": "A. Arm-1/PlateArm-1",
+    "pose_equals_CAD01_pack": true,
+    "expected_B_xz": [
+     -229.89,
+     6.0
+    ],
+    "cad_axis_B_xz_Load": [
+     -229.8867,
+     6.0
+    ],
+    "residual_Load_mm": 0.0033
+   }
+  },
+  "note": "the three landmark components have exactly the CAD-01 Load pose, so the CAD-01 residuals (0.0033 mm, rounding of the landmark constants) stand"
+ },
+ "mates": {
+  "before": {
+   "PX2": 26,
+   "A. Arm": 26,
+   "A. Slider": 97,
+   "A. Handles": 43,
+   "A. Riser": 46,
+   "A. Cam": 19,
+   "MirrorA. Cam": 15
+  },
+  "errors_after": [
+   [
+    "MirrorA. Cam",
+    "Concentric1",
+    48
+   ],
+   [
+    "MirrorA. Cam",
+    "Concentric2",
+    48
+   ],
+   [
+    "MirrorA. Cam",
+    "Concentric4",
+    48
+   ],
+   [
+    "MirrorA. Cam",
+    "Concentric5",
+    48
+   ],
+   [
+    "MirrorA. Cam",
+    "Concentric6",
+    48
+   ],
+   [
+    "MirrorA. Cam",
+    "Concentric7",
+    48
+   ]
+  ]
+ },
+ "checks": {
+  "PlateSliderV3_material_before_is_6061": true,
+  "PlateSliderV3_material_after_is_7075_T6_plate": true,
+  "PlateSliderV3_single_configuration": true,
+  "PlateSliderV3_volume_unchanged_1e-6mm3": true,
+  "PlateSliderV3_volume_equals_CAD01_pack_1e-3mm3": true,
+  "PlateSliderV3_mass_before_equals_CAD01_pack_1e-5g": true,
+  "PlateSliderV3_mass_ratio_is_density_ratio": true,
+  "PlateSliderV3_com_B_equals_CAD01_pack_1e-4mm": true,
+  "PlateSliderV3_inertia_B_equals_CAD01_pack_x_density_ratio_1e-3": true,
+  "PlateSliderV3_pose_equals_CAD01_pack_1e-4mm": true,
+  "PlateSliderV3_M_material_before_is_6061": true,
+  "PlateSliderV3_M_material_after_is_7075_T6_plate": true,
+  "PlateSliderV3_M_single_configuration": true,
+  "PlateSliderV3_M_volume_unchanged_1e-6mm3": true,
+  "PlateSliderV3_M_volume_equals_CAD01_pack_1e-3mm3": true,
+  "PlateSliderV3_M_mass_before_equals_CAD01_pack_1e-5g": true,
+  "PlateSliderV3_M_mass_ratio_is_density_ratio": true,
+  "PlateSliderV3_M_com_B_equals_CAD01_pack_1e-4mm": true,
+  "PlateSliderV3_M_inertia_B_equals_CAD01_pack_x_density_ratio_1e-3": true,
+  "PlateSliderV3_M_pose_equals_CAD01_pack_1e-4mm": true,
+  "landmark_nut_pivot_pose_unchanged_since_CAD01": true,
+  "landmark_trigger_pivot_pose_unchanged_since_CAD01": true,
+  "landmark_lever_pivot_pose_unchanged_since_CAD01": true,
+  "mates_same_count_per_assembly": true,
+  "mate_errors_unchanged": true,
+  "mate_errors_only_the_6_known_MirrorA_Cam_ones": true,
+  "no_feature_error_in_the_plates_or_SliderSpacer": true,
+  "whats_wrong_only_the_known_MirrorA_Cam_3_warning": true,
+  "no_component_moved_1e-9m": true,
+  "sum_of_part_changes_equals_assembly_change_1e-6g": true,
+  "SliderSpacer_derived_part_still_6061_and_unchanged": true
+ }
+}

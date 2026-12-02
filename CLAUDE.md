@@ -1,31 +1,27 @@
-# PX2 digital twin
+# PX2 digital twin — Run 2 (MSI)
 
-This repository is the digital twin of PX2, Gabriel's pistol-scale reverse-draw compound crossbow, plus the files that run autonomous agents on it. Gabriel is not available while agents run. Nobody will answer a question. Decide from the files.
+Public repository for PX2, Gabriel's pistol-scale reverse-draw compound crossbow. Gabriel is usually not there while you work. Decide from the files.
 
-## Read before doing anything
+- Never commit credentials, tokens, personal data or anything from outside PX2.
+- Never touch anything outside `C:\PX2work` and the PX2 folder in OneDrive.
+- Never post, send or publish anything, anywhere.
 
-1. `ops/NORTH_STAR.md`: what Gabriel wants and how to decide without him.
-2. `AGENT_GUIDE.md`: the twin's technical rules (frame B, three-layer state, one folder per simulation).
-3. `ops/ARCHITECTURE.md` if you need to know how the run is organised.
-4. `ops/AUDIT_STANDARD.md`: how your work will be judged.
+## Read first
+1. `run2/DESIGN_LOCK.md`: Gabriel's decisions, the hard limits, the SolidWorks rules.
+2. `AGENT_GUIDE.md`: frame B, the three-layer state, where each simulator lives.
+3. `docs/established/` once it exists: what each finished Run 2 task established, one short audited file per task.
+4. `ops/NORTH_STAR.md`: what Gabriel wants from the project, for the spirit. Where it and the design lock differ, the lock is newer and wins.
+5. For your task: the spec named in your prompt. `ops/` is Run 1's record (reports, audits, the board's acceptance lines). Read it, never write it.
 
-## Rules that are never relaxed
+## Which model does what
+You run on Opus 5.5 (or Sonnet 5.5 on first-pass Tier 2 tasks) because the engineering needs it. Delegate ONLY heavy read-only exploration/grep across Run 1's 4 MB `ops/` record to a subagent on Sonnet (`model: sonnet`). Run short `git`, `pytest`, and file commands directly in your session — spawning a subagent for small chores pays a cold-cache token penalty. Never delegate a derivation, a sizing, a comparison against a limit, a SolidWorks edit or an audit verdict, and check yourself anything a subagent reports that feeds a number.
 
-- This repository is **public**. Never commit credentials, tokens, personal data or anything from outside PX2.
-- Never lower a threshold, redefine a check or edit a test so that something passes. If a rule looks wrong, park the question; do not change the rule.
-- Never delete files. Move old versions to an `_archive/` folder.
-- Never post, send or publish anything other than pushing to this repository.
-- Never touch anything outside `C:\PX2work` and the PX2 folder in OneDrive. On the PC named Winder, never write under the OneDrive PX2 folder at all.
-- Frame B everywhere: mm, N, MPa, deg. Convert only through `px2_twin/core/frames.py`.
-- Frozen files: the presets `frozen_*` and `cad_baseline`, the snapshot `2026-11-29_baseline.json`, everything under `Handoff_2026-11-29` in OneDrive. New values go in new files.
-- Every number you report is labelled `assumed`, `simulated` or `measured`, truthfully. "Validated" is for physical tests only.
-- Write only in the paths your lane owns (`ops/BOARD.json`, key `lanes`). Need something elsewhere: file a request with the helper.
-- Change ops state only through the helper, `ops/run/px2ops.py`. Never hand-edit `ops/state/`.
-
-## Practical
-
-- Python: use the interpreter named in your task file, always as `python -m ...`. Windows Application Control blocks pip's `.exe` shims on these PCs. Install a package with `python -m pip install --no-warn-script-location <pkg>` and say so in your report.
-- If you install a new package with pip, append its name to `ops/run/requirements.extra.txt` (one per line) and commit it on your branch, so the other PC installs it before running tests.
-- Tests: `python -m pytest -q` from the repository root. They must pass before you submit.
-- Large outputs go in `audit_out/` or `scratch/` (both git-ignored), never in a commit. Keep any committed file under 50 MB.
-- If something on the PC is abnormally slow or a tool stops answering, record it with the helper (`event info "..."`) and say it in your report.
+## How Run 2 works
+- One task, one branch `run2/<ID>`, one worktree. An orchestrator (`run2/run2.py`) starts you, runs the targeted tests, has Tier 2 and Tier 3 work audited, merges, and runs the whole suite at merge. You never merge, never push, never touch `main`.
+- There are no lanes and no path ownership: edit any code or doc your task needs. Exceptions: `run2/`, `CLAUDE.md`, `.gitattributes` and everything under `ops/` are strictly enforced read-only by the orchestrator (the orchestrator files passed audits under `ops/audits/` at merge; you never write under `ops/`).
+- No status files, no request files, no extra reports: write `docs/handoffs/<ID>.md` when your acceptance lines name it (and any file explicitly named in acceptance). Your final `run2_result` block is the session report.
+- Run only your targeted tests and the tests of the package you changed, with `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest ...`. Never the whole suite.
+- Python is always called as `python -m ...` with the interpreter above: Windows blocks pip's `.exe` shims on this PC. A missing package: `python -m pip install --no-warn-script-location <pkg>`, and name it in your result block.
+- Heavy computation: at most 4 worker processes. Large outputs go in `scratch/` or `audit_out/` (ignored by git).
+- Text files are written with LF line endings (`newline="\n"` in Python).
+- If you are blocked by a choice only Gabriel can make, stop early with `needs_human` and 2–3 options with numbers.

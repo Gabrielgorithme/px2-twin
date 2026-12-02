@@ -75,12 +75,14 @@ YIELD_MPA = {
                     "(6.35-12.7 mm) minimum about 455 MPa"),
 }
 E_AL_MPA = {"6061-T6": 68900.0, "7075-T6": 71700.0}
-# Free height (span from the support line to the load) bracket: CAD-11 side_load_backing_at_seat_height
+# Free height (span from the support line to the load) bracket: CAD-11 (data/cad_snapshots/
+# 2026-12-01_cam_grooves_hooks.json, merged) between_and_behind_hook_plates: SliderSpacer lower edge 2.728 above the
+# notch bottom, 4.84 forward of the seat
 PLATE_SPANS = {
     "body_top_channel_bottom": 1.669,
     "body_top_handoff_seat": 2.5,
-    "spacer_lower_edge": 2.89,
-    "spacer_corner": math.hypot(4.84, 2.89),
+    "spacer_lower_edge": 2.728,
+    "spacer_corner": math.hypot(4.84, 2.728),
 }
 
 
@@ -244,6 +246,27 @@ def plate_bending(P: float, t: float = PLATE_T) -> dict:
     return res
 
 
+def plate_block(hk: dict) -> dict:
+    """3. Plate side load bending at the worst case (outer face) per E and position, from the hook side loads."""
+    pl: dict = {}
+    for E in E_LIST:
+        pl[str(E)] = {}
+        for pos in ("full_draw", "rear_stop_latch_seat", "rear_stop_cad11_seat", "rear_stop_handoff_seat"):
+            v = hk[str(E)]["hook_outer"][pos]
+            if v is None:
+                continue
+            pb = plate_bending(v["side_per_plate_N"])
+            pb["sigma_over_yield"] = {
+                m: {mode: s / YIELD_MPA[m]["typ"] for mode, s in pb["sigma_MPa"].items()} for m in YIELD_MPA}
+            pl[str(E)][pos] = pb
+    alts = {}
+    v = hk["40.0"]["hook_outer"]["rear_stop_handoff_seat"]
+    for t in (1.9, 2.5, 3.0):
+        alts[f"t{t}"] = {mode: s for mode, s in plate_bending(v["side_per_plate_N"], t)["sigma_MPa"].items()}
+    return dict(model=plate_bending.__doc__, spans_mm=PLATE_SPANS, yield_MPa=YIELD_MPA, E_MPa=E_AL_MPA,
+                by_E=pl, thickness_alternatives_E40_rear_stop=alts)
+
+
 def run(quick: bool = False) -> dict:
     cad: CadSnapshot = load_snapshot()
     res: dict = dict(
@@ -350,24 +373,7 @@ def run(quick: bool = False) -> dict:
 
     res["slider_beam_presets"] = beam_presets(cad)
 
-    # 3. Plate side load bending at the worst case (outer face) per E and position
-    pl: dict = {}
-    for E in E_LIST:
-        pl[str(E)] = {}
-        for pos in ("full_draw", "rear_stop_latch_seat", "rear_stop_cad11_seat", "rear_stop_handoff_seat"):
-            v = hk[str(E)]["hook_outer"][pos]
-            if v is None:
-                continue
-            pb = plate_bending(v["side_per_plate_N"])
-            pb["sigma_over_yield"] = {
-                m: {mode: s / YIELD_MPA[m]["typ"] for mode, s in pb["sigma_MPa"].items()} for m in YIELD_MPA}
-            pl[str(E)][pos] = pb
-    alts = {}
-    v = hk["40.0"]["hook_outer"]["rear_stop_handoff_seat"]
-    for t in (1.9, 2.5, 3.0):
-        alts[f"t{t}"] = {mode: s for mode, s in plate_bending(v["side_per_plate_N"], t)["sigma_MPa"].items()}
-    res["plate"] = dict(model=plate_bending.__doc__, spans_mm=PLATE_SPANS, yield_MPa=YIELD_MPA, E_MPa=E_AL_MPA,
-                        by_E=pl, thickness_alternatives_E40_rear_stop=alts)
+    res["plate"] = plate_block(hk)
 
     # 4. Convergence (frozen lever, handoff seat, mu 0.2, E 35): draw step and carriage spacing halved twice
     if not quick:
@@ -399,7 +405,15 @@ def run(quick: bool = False) -> dict:
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--plate-only", action="store_true",
+                    help="recompute only the plate block of the existing JSON from its stored hook side loads")
     a = ap.parse_args(argv)
+    if a.plate_only:
+        p = OUT_DIR / "carriage_rear_stop_metrics.json"
+        res = json.loads(p.read_text(encoding="utf-8"))
+        res["plate"] = json.loads(json.dumps(plate_block(res["hook_force_and_side_load"])))
+        p.write_text(json.dumps(res, indent=1, sort_keys=True), encoding="utf-8", newline="\n")
+        return
     run(quick=a.quick)
 
 
