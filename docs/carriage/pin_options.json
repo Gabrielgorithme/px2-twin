@@ -1,0 +1,744 @@
+{
+ "grid": {
+  "asbuilt_2026_12_01": {
+   "mu0.1": {
+    "A0": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 706.5432770401777,
+     "d_pin_mm": 3.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 1731.9540848456309,
+      "cap_out_at_hand_limit_MPa": 2527.765356053515,
+      "full_draw_MPa": 1105.9162891588237,
+      "max_MPa": 1174.3639852404779,
+      "max_at_517N_MPa": 1174.3363648335858,
+      "max_at_600N_MPa": 1362.866187427759,
+      "rear_stop_MPa": 1174.3639852404779,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 824.8273184320151,
+      "cap_out_at_hand_limit_MPa": 1102.031128281325,
+      "full_draw_MPa": 526.8967925642878,
+      "max_MPa": 559.1057879892038,
+      "max_at_517N_MPa": 559.0926381229323,
+      "max_at_600N_MPa": 648.8502570092057,
+      "rear_stop_MPa": 559.1057879892038,
+      "y_mm": 8.100000000000001
+     }
+    },
+    "A3": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 706.5432770401777,
+     "d_pin_mm": 5.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 380.9037411739587,
+      "cap_out_at_hand_limit_MPa": 551.0031528713134,
+      "full_draw_MPa": 249.37483199041603,
+      "max_MPa": 263.1138927878305,
+      "max_at_517N_MPa": 263.1077044911276,
+      "max_at_600N_MPa": 305.3474326782912,
+      "rear_stop_MPa": 263.1138927878305,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 176.90823257869081,
+      "cap_out_at_hand_limit_MPa": 237.22882800585197,
+      "full_draw_MPa": 114.09046161703822,
+      "max_MPa": 118.66199099300285,
+      "max_at_517N_MPa": 118.65920012704045,
+      "max_at_600N_MPa": 137.7089363176485,
+      "rear_stop_MPa": 118.66199099300285,
+      "y_mm": 8.100000000000001
+     }
+    },
+    "A6": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 706.5432770401777,
+     "d_pin_mm": 3.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 789.7406946122148,
+      "cap_out_at_hand_limit_MPa": 1577.8555108896671,
+      "full_draw_MPa": 299.86694048381133,
+      "max_MPa": 311.4979034626534,
+      "max_at_517N_MPa": 311.49057720014207,
+      "max_at_600N_MPa": 361.4977685108032,
+      "rear_stop_MPa": 311.4979034626534,
+      "y_mm": 0.0
+     },
+     "stiff": {
+      "at_list": "hook_points",
+      "at_xR_B": -176.94746247798034,
+      "cap_mid_at_hand_limit_MPa": 353.54956472463454,
+      "cap_out_at_hand_limit_MPa": 1146.2390548072387,
+      "full_draw_MPa": 209.2181435807831,
+      "max_MPa": 212.8296368704992,
+      "max_at_517N_MPa": 212.824631232347,
+      "max_at_600N_MPa": 246.99183508589596,
+      "rear_stop_MPa": 201.21299389696253,
+      "y_mm": 0.0
+     }
+    },
+    "D4": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 706.5432770401777,
+     "d_pin_mm": 4.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 735.9546815942358,
+      "cap_out_at_hand_limit_MPa": 1070.29513825945,
+      "full_draw_MPa": 474.53855324517406,
+      "max_MPa": 502.80210976579394,
+      "max_at_517N_MPa": 502.79028413163576,
+      "max_at_600N_MPa": 583.5090338084748,
+      "rear_stop_MPa": 502.80210976579394,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 346.6708308217855,
+      "cap_out_at_hand_limit_MPa": 464.0272178149402,
+      "full_draw_MPa": 219.8210177182664,
+      "max_MPa": 233.78773494091104,
+      "max_at_517N_MPa": 233.78223637960753,
+      "max_at_600N_MPa": 271.31400740379985,
+      "rear_stop_MPa": 233.78773494091104,
+      "y_mm": 8.100000000000001
+     }
+    }
+   },
+   "mu0.2": {
+    "A0": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 612.1267641092087,
+     "d_pin_mm": 3.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 1812.7483758477035,
+      "cap_out_at_hand_limit_MPa": 2501.529524547246,
+      "full_draw_MPa": 1242.961613146954,
+      "max_MPa": 1329.9406493353474,
+      "max_at_517N_MPa": 1329.9093698493118,
+      "max_at_600N_MPa": 1543.4151294189305,
+      "rear_stop_MPa": 1329.9406493353474,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 859.9736320996205,
+      "cap_out_at_hand_limit_MPa": 1099.8563897633878,
+      "full_draw_MPa": 589.634389394088,
+      "max_MPa": 629.7384331401971,
+      "max_at_517N_MPa": 629.7236220322463,
+      "max_at_600N_MPa": 730.820451101253,
+      "rear_stop_MPa": 629.7384331401971,
+      "y_mm": 8.100000000000001
+     }
+    },
+    "A3": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 612.1267641092087,
+     "d_pin_mm": 5.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 400.76310188416335,
+      "cap_out_at_hand_limit_MPa": 547.7136584233764,
+      "full_draw_MPa": 280.18741949340387,
+      "max_MPa": 298.83128072188407,
+      "max_at_517N_MPa": 298.82425237150085,
+      "max_at_600N_MPa": 346.7979718044498,
+      "rear_stop_MPa": 298.83128072188407,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 184.63561591717544,
+      "cap_out_at_hand_limit_MPa": 236.89038213977844,
+      "full_draw_MPa": 127.34532051263902,
+      "max_MPa": 134.15910341481296,
+      "max_at_517N_MPa": 134.15594806513332,
+      "max_at_600N_MPa": 155.69355674870403,
+      "rear_stop_MPa": 134.15910341481296,
+      "y_mm": 8.100000000000001
+     }
+    },
+    "A6": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 612.1267641092087,
+     "d_pin_mm": 3.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 785.2068993270121,
+      "cap_out_at_hand_limit_MPa": 1464.4713956519802,
+      "full_draw_MPa": 349.01697126022714,
+      "max_MPa": 372.0991143443421,
+      "max_at_517N_MPa": 372.09036277406955,
+      "max_at_600N_MPa": 431.82633977648305,
+      "rear_stop_MPa": 372.0991143443421,
+      "y_mm": 0.0
+     },
+     "stiff": {
+      "at_list": "hook_points",
+      "at_xR_B": -177.43440466823282,
+      "cap_mid_at_hand_limit_MPa": 345.40079159261484,
+      "cap_out_at_hand_limit_MPa": 1029.968694147954,
+      "full_draw_MPa": 232.8479688378417,
+      "max_MPa": 235.57288665322105,
+      "max_at_517N_MPa": 235.56734610611306,
+      "max_at_600N_MPa": 273.38570147711386,
+      "rear_stop_MPa": 225.0230175175083,
+      "y_mm": 0.0
+     }
+    },
+    "D4": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 612.1267641092087,
+     "d_pin_mm": 4.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 771.2802781140458,
+      "cap_out_at_hand_limit_MPa": 1060.4300270172105,
+      "full_draw_MPa": 533.2286675440863,
+      "max_MPa": 569.4643907663738,
+      "max_at_517N_MPa": 569.4509972713576,
+      "max_at_600N_MPa": 660.8715635644381,
+      "rear_stop_MPa": 569.4643907663738,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 361.44231868231367,
+      "cap_out_at_hand_limit_MPa": 463.05344371504856,
+      "full_draw_MPa": 246.2063902600863,
+      "max_MPa": 263.61933457411607,
+      "max_at_517N_MPa": 263.6131343896953,
+      "max_at_600N_MPa": 305.934005094424,
+      "rear_stop_MPa": 263.61933457411607,
+      "y_mm": 8.100000000000001
+     }
+    }
+   },
+   "mu0.3": {
+    "A0": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 512.5950265847857,
+     "d_pin_mm": 3.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 1896.427507149136,
+      "cap_out_at_hand_limit_MPa": 2472.5596915911965,
+      "full_draw_MPa": 1385.8058520939212,
+      "max_MPa": 1492.356001629672,
+      "max_at_517N_MPa": 1492.3209022222386,
+      "max_at_600N_MPa": 1731.9004667956347,
+      "rear_stop_MPa": 1492.356001629672,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 896.9621329831131,
+      "cap_out_at_hand_limit_MPa": 1097.582275410452,
+      "full_draw_MPa": 655.6097316246039,
+      "max_MPa": 704.1648703212163,
+      "max_at_517N_MPa": 704.1483087436459,
+      "max_at_600N_MPa": 817.1933950603241,
+      "rear_stop_MPa": 704.1648703212163,
+      "y_mm": 8.100000000000001
+     }
+    },
+    "A3": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 512.5950265847857,
+     "d_pin_mm": 5.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 420.3404605172501,
+      "cap_out_at_hand_limit_MPa": 542.9917725518528,
+      "full_draw_MPa": 312.07254647903005,
+      "max_MPa": 335.10490167886786,
+      "max_at_517N_MPa": 335.0970201925039,
+      "max_at_600N_MPa": 388.8940273027125,
+      "rear_stop_MPa": 335.10490167886786,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 192.50600567908953,
+      "cap_out_at_hand_limit_MPa": 236.25902005154325,
+      "full_draw_MPa": 141.24261050799353,
+      "max_MPa": 150.22840293773345,
+      "max_at_517N_MPa": 150.22486964680488,
+      "max_at_600N_MPa": 174.34220848758787,
+      "rear_stop_MPa": 150.22840293773345,
+      "y_mm": 8.100000000000001
+     }
+    },
+    "A6": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 512.5950265847857,
+     "d_pin_mm": 3.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 774.8866631942466,
+      "cap_out_at_hand_limit_MPa": 1339.508167894404,
+      "full_draw_MPa": 396.36929527868966,
+      "max_MPa": 431.11056073654623,
+      "max_at_517N_MPa": 431.10042124891487,
+      "max_at_600N_MPa": 500.30996663317006,
+      "rear_stop_MPa": 431.11056073654623,
+      "y_mm": 0.0
+     },
+     "stiff": {
+      "at_list": "hook_points",
+      "at_xR_B": -178.4082890487377,
+      "cap_mid_at_hand_limit_MPa": 330.8068771686636,
+      "cap_out_at_hand_limit_MPa": 901.1399481369391,
+      "full_draw_MPa": 257.6559742699007,
+      "max_MPa": 259.53123601010344,
+      "max_at_517N_MPa": 259.52513197555373,
+      "max_at_600N_MPa": 301.1897082888438,
+      "rear_stop_MPa": 250.21328386420586,
+      "y_mm": 0.0
+     }
+    },
+    "D4": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 512.5950265847857,
+     "d_pin_mm": 4.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 807.6823584190325,
+      "cap_out_at_hand_limit_MPa": 1049.3282905968972,
+      "full_draw_MPa": 594.2809947138471,
+      "max_MPa": 638.8403810669012,
+      "max_at_517N_MPa": 638.8253558860492,
+      "max_at_600N_MPa": 741.3833917439642,
+      "rear_stop_MPa": 638.8403810669012,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 376.8844425356029,
+      "cap_out_at_hand_limit_MPa": 461.9150438725787,
+      "full_draw_MPa": 273.89422856053477,
+      "max_MPa": 294.954853690273,
+      "max_at_517N_MPa": 294.94791651136075,
+      "max_at_600N_MPa": 342.29932283716914,
+      "rear_stop_MPa": 294.954853690273,
+      "y_mm": 8.100000000000001
+     }
+    }
+   }
+  },
+  "frozen_2026_11_29": {
+   "mu0.1": {
+    "A0": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 1242.7973572004066,
+     "d_pin_mm": 3.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 2173.6133848633804,
+      "cap_out_at_hand_limit_MPa": 3577.6295750779836,
+      "full_draw_MPa": 1114.6509985971168,
+      "max_MPa": 1187.975134169602,
+      "max_at_517N_MPa": 1187.9471936358357,
+      "max_at_600N_MPa": 1378.6621202736972,
+      "rear_stop_MPa": 1187.975134169602,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 1035.109406637697,
+      "cap_out_at_hand_limit_MPa": 1525.0333649861789,
+      "full_draw_MPa": 530.45519919397,
+      "max_MPa": 564.8279881381367,
+      "max_at_517N_MPa": 564.814703688807,
+      "max_at_600N_MPa": 655.4909520566426,
+      "rear_stop_MPa": 564.8279881381367,
+      "y_mm": 8.100000000000001
+     }
+    },
+    "A3": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 1242.7973572004066,
+     "d_pin_mm": 5.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 471.2334851726473,
+      "cap_out_at_hand_limit_MPa": 773.2075230794603,
+      "full_draw_MPa": 248.79867529661902,
+      "max_MPa": 261.0452111182695,
+      "max_at_517N_MPa": 261.0390714758426,
+      "max_at_600N_MPa": 302.9466980377284,
+      "rear_stop_MPa": 261.0452111182695,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 221.999470960439,
+      "cap_out_at_hand_limit_MPa": 328.1830646793397,
+      "full_draw_MPa": 112.61647996056634,
+      "max_MPa": 119.4767802246688,
+      "max_at_517N_MPa": 119.47397019530358,
+      "max_at_600N_MPa": 138.65451086495582,
+      "rear_stop_MPa": 119.4767802246688,
+      "y_mm": 8.100000000000001
+     }
+    },
+    "A6": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 1242.7973572004066,
+     "d_pin_mm": 3.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 1192.4020363183718,
+      "cap_out_at_hand_limit_MPa": 2593.465901976651,
+      "full_draw_MPa": 293.9655464992083,
+      "max_MPa": 310.95771765030776,
+      "max_at_517N_MPa": 310.9504040926751,
+      "max_at_600N_MPa": 360.8708751559092,
+      "rear_stop_MPa": 310.95771765030776,
+      "y_mm": 0.0
+     },
+     "stiff": {
+      "at_list": "hook_points",
+      "at_xR_B": -174.51275152671806,
+      "cap_mid_at_hand_limit_MPa": 599.8377208791594,
+      "cap_out_at_hand_limit_MPa": 2003.1590959945986,
+      "full_draw_MPa": 184.0691703552593,
+      "max_MPa": 193.81973598119166,
+      "max_at_517N_MPa": 193.8151774456449,
+      "max_at_600N_MPa": 224.93057343788576,
+      "rear_stop_MPa": 170.7346351436523,
+      "y_mm": 0.0
+     }
+    },
+    "D4": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 1242.7973572004066,
+     "d_pin_mm": 4.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 919.0925326542949,
+      "cap_out_at_hand_limit_MPa": 1510.4287012569955,
+      "full_draw_MPa": 476.94954459161784,
+      "max_MPa": 505.34701361819106,
+      "max_at_517N_MPa": 505.3351281292683,
+      "max_at_600N_MPa": 586.4624310977968,
+      "rear_stop_MPa": 505.34701361819106,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 435.7426395985236,
+      "cap_out_at_hand_limit_MPa": 642.7529547625119,
+      "full_draw_MPa": 221.994640743371,
+      "max_MPa": 236.49964270394193,
+      "max_at_517N_MPa": 236.494080360032,
+      "max_at_600N_MPa": 274.46121511802556,
+      "rear_stop_MPa": 236.49964270394193,
+      "y_mm": 8.100000000000001
+     }
+    }
+   },
+   "mu0.2": {
+    "A0": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 1138.247208909453,
+     "d_pin_mm": 3.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 2269.8500513571134,
+      "cap_out_at_hand_limit_MPa": 3555.248716172353,
+      "full_draw_MPa": 1265.951758885289,
+      "max_MPa": 1367.3773058209283,
+      "max_at_517N_MPa": 1367.3451458449442,
+      "max_at_600N_MPa": 1586.860904268794,
+      "rear_stop_MPa": 1367.3773058209283,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 1074.9821926253433,
+      "cap_out_at_hand_limit_MPa": 1523.4308880171957,
+      "full_draw_MPa": 598.9243426540411,
+      "max_MPa": 644.191842122915,
+      "max_at_517N_MPa": 644.1766910785882,
+      "max_at_600N_MPa": 747.5938387759245,
+      "rear_stop_MPa": 644.191842122915,
+      "y_mm": 8.100000000000001
+     }
+    },
+    "A3": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 1138.247208909453,
+     "d_pin_mm": 5.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 492.2671631629645,
+      "cap_out_at_hand_limit_MPa": 768.4972984676792,
+      "full_draw_MPa": 283.6359188452632,
+      "max_MPa": 299.89766064645875,
+      "max_at_517N_MPa": 299.8906072153955,
+      "max_at_600N_MPa": 348.0355209463003,
+      "rear_stop_MPa": 299.89766064645875,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 230.63809050339108,
+      "cap_out_at_hand_limit_MPa": 327.88223365667494,
+      "full_draw_MPa": 127.84311238785885,
+      "max_MPa": 136.71831363775905,
+      "max_at_517N_MPa": 136.7150980968367,
+      "max_at_600N_MPa": 158.66355678549712,
+      "rear_stop_MPa": 136.71831363775905,
+      "y_mm": 8.100000000000001
+     }
+    },
+    "A6": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 1138.247208909453,
+     "d_pin_mm": 3.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 1198.449713171512,
+      "cap_out_at_hand_limit_MPa": 2480.0877404112257,
+      "full_draw_MPa": 354.7200281644183,
+      "max_MPa": 390.66231148018784,
+      "max_at_517N_MPa": 390.6531233135409,
+      "max_at_600N_MPa": 453.3691953348637,
+      "rear_stop_MPa": 390.66231148018784,
+      "y_mm": 0.0
+     },
+     "stiff": {
+      "at_list": "hook_points",
+      "at_xR_B": -174.9996937169705,
+      "cap_mid_at_hand_limit_MPa": 604.1874634056461,
+      "cap_out_at_hand_limit_MPa": 1888.6816487815524,
+      "full_draw_MPa": 206.18430730142455,
+      "max_MPa": 215.08323861579336,
+      "max_at_517N_MPa": 215.07817997414486,
+      "max_at_600N_MPa": 249.60717211699594,
+      "rear_stop_MPa": 192.28449762292823,
+      "y_mm": 0.0
+     }
+    },
+    "D4": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 1138.247208909453,
+     "d_pin_mm": 4.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 961.4183173143506,
+      "cap_out_at_hand_limit_MPa": 1502.6235540966343,
+      "full_draw_MPa": 541.8239691975656,
+      "max_MPa": 582.6324541536577,
+      "max_at_517N_MPa": 582.6187509529001,
+      "max_at_600N_MPa": 676.1532893070406,
+      "rear_stop_MPa": 582.6324541536577,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 453.2651840140276,
+      "cap_out_at_hand_limit_MPa": 642.8004479124162,
+      "full_draw_MPa": 250.9643362677232,
+      "max_MPa": 270.7333376461873,
+      "max_at_517N_MPa": 270.7269701442551,
+      "max_at_600N_MPa": 314.1899073240872,
+      "rear_stop_MPa": 270.7333376461873,
+      "y_mm": 8.100000000000001
+     }
+    }
+   },
+   "mu0.3": {
+    "A0": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 1026.4961454034958,
+     "d_pin_mm": 3.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 2366.2061255660938,
+      "cap_out_at_hand_limit_MPa": 3524.8711209272374,
+      "full_draw_MPa": 1423.9791567440977,
+      "max_MPa": 1552.5988893212327,
+      "max_at_517N_MPa": 1552.562373033606,
+      "max_at_600N_MPa": 1801.8131988784596,
+      "rear_stop_MPa": 1552.5988893212327,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 1116.2691165635138,
+      "cap_out_at_hand_limit_MPa": 1520.421705112591,
+      "full_draw_MPa": 671.1195097300147,
+      "max_MPa": 727.7579017690512,
+      "max_at_517N_MPa": 727.740785296119,
+      "max_at_600N_MPa": 844.5734452179331,
+      "rear_stop_MPa": 727.7579017690512,
+      "y_mm": 8.100000000000001
+     }
+    },
+    "A3": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 1026.4961454034958,
+     "d_pin_mm": 5.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 515.6985632238415,
+      "cap_out_at_hand_limit_MPa": 764.465832253963,
+      "full_draw_MPa": 319.69791270439254,
+      "max_MPa": 342.32877871068047,
+      "max_at_517N_MPa": 342.32072732262895,
+      "max_at_600N_MPa": 397.27743983283824,
+      "rear_stop_MPa": 342.32877871068047,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 240.27316327118015,
+      "cap_out_at_hand_limit_MPa": 327.9634432815873,
+      "full_draw_MPa": 143.5801069057591,
+      "max_MPa": 155.55791540712823,
+      "max_at_517N_MPa": 155.5542567689438,
+      "max_at_600N_MPa": 180.52718387111466,
+      "rear_stop_MPa": 155.55791540712823,
+      "y_mm": 8.100000000000001
+     }
+    },
+    "A6": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 1026.4961454034958,
+     "d_pin_mm": 3.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 1196.9889000687758,
+      "cap_out_at_hand_limit_MPa": 2350.907638043594,
+      "full_draw_MPa": 414.0840367256129,
+      "max_MPa": 469.3098777919605,
+      "max_at_517N_MPa": 469.29883987701584,
+      "max_at_600N_MPa": 544.640819973326,
+      "rear_stop_MPa": 469.3098777919605,
+      "y_mm": 0.0
+     },
+     "stiff": {
+      "at_list": "hook_points",
+      "at_xR_B": -175.97357809747544,
+      "cap_mid_at_hand_limit_MPa": 600.6617674163545,
+      "cap_out_at_hand_limit_MPa": 1758.0653453938314,
+      "full_draw_MPa": 229.64862585531358,
+      "max_MPa": 237.51934381801766,
+      "max_at_517N_MPa": 237.51375749128806,
+      "max_at_600N_MPa": 275.64459283321634,
+      "rear_stop_MPa": 215.39787435946164,
+      "y_mm": 0.0
+     }
+    },
+    "D4": {
+     "F_full_draw_N": 517.012159846864,
+     "cap_reaction_at_hand_limit_N": 1026.4961454034958,
+     "d_pin_mm": 4.0,
+     "loose": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 1005.5144262416253,
+      "cap_out_at_hand_limit_MPa": 1493.1854055054973,
+      "full_draw_MPa": 609.3375258884051,
+      "max_MPa": 664.0724505669477,
+      "max_at_517N_MPa": 664.056831941444,
+      "max_at_600N_MPa": 770.6655689842677,
+      "rear_stop_MPa": 664.0724505669476,
+      "y_mm": 0.375
+     },
+     "stiff": {
+      "at_list": "overtravel_points",
+      "at_xR_B": -183.52,
+      "cap_mid_at_hand_limit_MPa": 471.0951331339992,
+      "cap_out_at_hand_limit_MPa": 641.9593514514092,
+      "full_draw_MPa": 281.4018576964589,
+      "max_MPa": 306.45814717511263,
+      "max_at_517N_MPa": 306.45093944494823,
+      "max_at_600N_MPa": 355.64905931715464,
+      "rear_stop_MPa": 306.45814717511263,
+      "y_mm": 8.100000000000001
+     }
+    }
+   }
+  }
+ },
+ "limit_MPa": 500.0,
+ "provenance": "simulated; E, mu, fixity bounds, slider/pin moduli and the 500 MPa limit assumed",
+ "sensitivity": {
+  "limb_E30": {
+   "loose": 388.89402730271615,
+   "stiff": 174.34220848758943
+  },
+  "limb_E40": {
+   "loose": 388.8940273027176,
+   "stiff": 174.3422084875901
+  },
+  "nominal": {
+   "loose": 388.8940273027125,
+   "stiff": 174.34220848758787
+  },
+  "pin_E190": {
+   "loose": 387.5646682227919,
+   "stiff": 174.36488369742554
+  },
+  "slider_E2500": {
+   "loose": 393.6598134734771,
+   "stiff": 175.02479713150842
+  },
+  "slider_E4500": {
+   "loose": 385.6995470545963,
+   "stiff": 174.45205774698576
+  }
+ }
+}

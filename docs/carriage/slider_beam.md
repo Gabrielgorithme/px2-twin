@@ -84,3 +84,7 @@ Winder (budget 100 ms, `tests/test_golden.py`).
 ## 6. Numbers (docs/carriage/rear_pin_metrics.json, `python -m px2_twin.sims.slider_beam.rear_pin_study`)
 
 See `ops/reports/TRIG-22.md`.
+
+The fixes side by side (Ø4, Ø5 = A3, A6; both levers, mu 0.1–0.3, both bounds, 517 / 600 N, end caps at the hand
+limit) are in `docs/carriage/pin_options.json` (`python -m px2_twin.sims.slider_beam.pin_options`). The comparison,
+the walls and the recommendation are in `docs/handoffs/TRIG-22.md`.
