@@ -1,0 +1,2306 @@
+{
+ "task": "STR-16",
+ "provenance": {
+  "geometry": "CAD: data/cad_exports/2026-12-01_CAD-09_raw/part2_PlateSliderV3.json (faces), C frame from data/cad_snapshots/2026-12-01_cam_grooves_hooks.json (CAD-11, merged)",
+  "loads": "simulated: docs/strings/carriage_rear_stop_metrics.json (STR-12)",
+  "stresses": "simulated (linear-elastic FE, this module)",
+  "materials": "assumed (handbook)",
+  "load_patch": "assumed (d, contact arc)",
+  "supports": "CAD geometry (CAD-11 backing read); compression-only strut is a modelling choice"
+ },
+ "model": "STR-16: plate FE of the PlateSliderV3 notch under the rear-stop side load (replaces STR-12's hand bracket).\n\n    python -m px2_twin.sims.carriage_statics.plate_notch_fe [--quick] [--workers N]\n\nWrites docs/strings/plate_slider_notch_metrics.json. Write-up: docs/strings/plate_slider_notch.md.\n\nModel (each item labelled in the JSON):\n- Geometry: CAD (plate_notch_geom: CAD-09 face export of PlateSliderV3, mapped to C with CAD-11's merged snapshot).\n  3D, TET10, 2D mesh extruded through the 1.9 thickness (fe_tet10).\n- Load (simulated, STR-12 `docs/strings/carriage_rear_stop_metrics.json`, hook_outer, handoff seat x):\n  per plate, side Tp (1 - |u_y|) toward the centre plane (-s) and hook/2 along C +x, both applied together where\n  the cord turns round the sharp outer edge (CAD-11: it leaves each plate at |y| 10.0 round a 90 deg edge):\n  a traction over the notch surface within `d` of the outer face (d 0.5 mm nominal, `assumed`; 0.25 / 1.0 / 1.9 as\n  sensitivity), spread along the notch contour as described in plate_notch_geom.channel_contact (`assumed`).\n- Supports (CAD-11 merged, `side_load_backing_at_seat_height`):\n  * SliderSpacer strut against the inner face (s = 0) over its CAD outline: compression only (faces in tension are\n    released, iterated to a fixed set). Variant `bonded`: the whole outline bonded in s (bracket).\n  * M3x20 in the V3 tapped hole: the hole wall held in s (the screw clamps the plate on the spacer).\n  * MidPlate 0.6 mm away: not a support (STR-12: plate deflection <= 0.083 mm; re-checked here on the FE deflection).\n  * In plane: rear pin hole C(0, 0) held in x and z (midarm and slot), front pin hole C(20, 11) held in z (slot).\n- Material: linear elastic, E 71.7 GPa (7075-T6) / 68.9 GPa (6061-T6), nu 0.33 (`assumed`). With force loading\n  and fixed supports the stresses do not depend on E; both are run to show it.\n- Convergence: element size halved twice everywhere (in plane and through the thickness): levels 0, 1, 2.\n",
+ "loads": {
+  "E30_rear_stop": {
+   "side_N": 232.3050529029252,
+   "x_N": 261.9719388169584,
+   "hook_N": 523.9438776339168,
+   "string_x_B": -186.32000000000002,
+   "provenance": "simulated (STR-12 hook_outer, rear_stop_handoff_seat, E 30)"
+  },
+  "E30_full_draw": {
+   "side_N": 215.04060409389155,
+   "x_N": 248.06000766181984,
+   "hook_N": 496.1200153236397,
+   "string_x_B": -183.643,
+   "provenance": "simulated (STR-12 hook_outer, full_draw, E 30)"
+  },
+  "E35_rear_stop": {
+   "side_N": 271.0225617200764,
+   "x_N": 305.63392861978247,
+   "hook_N": 611.2678572395649,
+   "string_x_B": -186.32000000000002,
+   "provenance": "simulated (STR-12 hook_outer, rear_stop_handoff_seat, E 35)"
+  },
+  "E35_full_draw": {
+   "side_N": 250.88070477620766,
+   "x_N": 289.4033422721238,
+   "hook_N": 578.8066845442476,
+   "string_x_B": -183.643,
+   "provenance": "simulated (STR-12 hook_outer, full_draw, E 35)"
+  },
+  "E40_rear_stop": {
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "hook_N": 698.5918368452197,
+   "string_x_B": -186.32000000000002,
+   "provenance": "simulated (STR-12 hook_outer, rear_stop_handoff_seat, E 40)"
+  },
+  "E40_full_draw": {
+   "side_N": 286.72080545852276,
+   "x_N": 330.746676882427,
+   "hook_N": 661.493353764854,
+   "string_x_B": -183.643,
+   "provenance": "simulated (STR-12 hook_outer, full_draw, E 40)"
+  },
+  "hook600_rear_stop": {
+   "side_N": 266.02664463071085,
+   "x_N": 300.0,
+   "hook_N": 600.0,
+   "provenance": "600 N on the hooks at the rear-stop direction (E 35 direction scaled; STR-09's reading of the 600 N overload)"
+  },
+  "overload_600_517_E35_rear_stop": {
+   "side_N": 314.5329536403207,
+   "x_N": 354.7008842782775,
+   "hook_N": 709.401768556555,
+   "provenance": "E 35 rear stop x 600/517 (the carriage's overload ratio applied on top of the nominal rear stop)"
+  }
+ },
+ "results": {
+  "conv|E35_rear_stop|channel_bottom|L2": {
+   "level": 2,
+   "seat": "channel_bottom",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 271.0225617200764,
+   "x_N": 305.63392861978247,
+   "n_nodes": 82093,
+   "n_tets": 55488,
+   "dofs": 246279,
+   "mesh": {
+    "n_tri2d": 2312,
+    "n_vert2d": 1257,
+    "n_layers": 8
+   },
+   "h_zone_mm": 0.1,
+   "contact_iters": 5,
+   "contact_faces_active": 14,
+   "contact_faces_total": 94,
+   "vm_notch_peak_MPa": 384.8797105485397,
+   "vm_notch_peak_at": [
+    -1.6252,
+    17.5795,
+    1.6625
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 442.9059936282301,
+   "vm_notch_outside_patch_MPa": 297.6020203718006,
+   "vm_notch_outside_patch_at": [
+    -1.3058,
+    17.8924,
+    1.425
+   ],
+   "p1_notch_peak_MPa": 204.1680068866869,
+   "p1_notch_peak_at": [
+    -1.9255,
+    17.3591,
+    1.7812
+   ],
+   "vm_global_peak_MPa": 524.9585971242952,
+   "vm_global_peak_at": [
+    4.101,
+    21.8159,
+    0.1188
+   ],
+   "vm_at_spacer_footprint_max_MPa": 329.2127840182643,
+   "u_s_min_mm": -0.14280731855363596,
+   "u_s_at_patch_mm": -0.13308284199930914,
+   "load_resultant_N": [
+    305.6339286197824,
+    -271.0225617200764
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 1599,
+    "rel_residual_free": 1.5624786464159955e-10
+   },
+   "seconds": 3249.0
+  },
+  "conv|E40_rear_stop|channel_bottom|L2": {
+   "level": 2,
+   "seat": "channel_bottom",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 82093,
+   "n_tets": 55488,
+   "dofs": 246279,
+   "mesh": {
+    "n_tri2d": 2312,
+    "n_vert2d": 1257,
+    "n_layers": 8
+   },
+   "h_zone_mm": 0.1,
+   "contact_iters": 5,
+   "contact_faces_active": 14,
+   "contact_faces_total": 94,
+   "vm_notch_peak_MPa": 439.8625263411951,
+   "vm_notch_peak_at": [
+    -1.6252,
+    17.5795,
+    1.6625
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 506.17827843219857,
+   "vm_notch_outside_patch_MPa": 340.11659471061824,
+   "vm_notch_outside_patch_at": [
+    -1.3058,
+    17.8924,
+    1.425
+   ],
+   "p1_notch_peak_MPa": 233.33486501344356,
+   "p1_notch_peak_at": [
+    -1.9255,
+    17.3591,
+    1.7812
+   ],
+   "vm_global_peak_MPa": 599.9526824266347,
+   "vm_global_peak_at": [
+    4.101,
+    21.8159,
+    0.1188
+   ],
+   "vm_at_spacer_footprint_max_MPa": 376.24318173446596,
+   "u_s_min_mm": -0.1632083640610882,
+   "u_s_at_patch_mm": -0.15209467657042128,
+   "load_resultant_N": [
+    349.29591842260993,
+    -309.74007053723204
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 1599,
+    "rel_residual_free": 1.5123794840095328e-10
+   },
+   "seconds": 3252.3
+  },
+  "conv|E35_rear_stop|no_sliding|L2": {
+   "level": 2,
+   "seat": "no_sliding",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 271.0225617200764,
+   "x_N": 305.63392861978247,
+   "n_nodes": 82093,
+   "n_tets": 55488,
+   "dofs": 246279,
+   "mesh": {
+    "n_tri2d": 2312,
+    "n_vert2d": 1257,
+    "n_layers": 8
+   },
+   "h_zone_mm": 0.1,
+   "contact_iters": 6,
+   "contact_faces_active": 14,
+   "contact_faces_total": 94,
+   "vm_notch_peak_MPa": 446.60028981894277,
+   "vm_notch_peak_at": [
+    -1.0989,
+    19.1455,
+    1.6625
+   ],
+   "vm_notch_peak_in_patch": false,
+   "vm_notch_peak_unaveraged_MPa": 597.7379677604739,
+   "vm_notch_outside_patch_MPa": 446.60028981894277,
+   "vm_notch_outside_patch_at": [
+    -1.0989,
+    19.1455,
+    1.6625
+   ],
+   "p1_notch_peak_MPa": 180.02867026294024,
+   "p1_notch_peak_at": [
+    -1.4102,
+    20.2191,
+    1.6625
+   ],
+   "vm_global_peak_MPa": 498.8259768786244,
+   "vm_global_peak_at": [
+    2.7386,
+    22.791,
+    0.0
+   ],
+   "vm_at_spacer_footprint_max_MPa": 290.3953720744571,
+   "u_s_min_mm": -0.10235382273381481,
+   "u_s_at_patch_mm": -0.07439436622595123,
+   "load_resultant_N": [
+    305.63392861978247,
+    -271.02256172007645
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 1604,
+    "rel_residual_free": 1.5967441114286763e-10
+   },
+   "seconds": 3906.8
+  },
+  "conv|E40_rear_stop|no_sliding|L2": {
+   "level": 2,
+   "seat": "no_sliding",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 82093,
+   "n_tets": 55488,
+   "dofs": 246279,
+   "mesh": {
+    "n_tri2d": 2312,
+    "n_vert2d": 1257,
+    "n_layers": 8
+   },
+   "h_zone_mm": 0.1,
+   "contact_iters": 6,
+   "contact_faces_active": 14,
+   "contact_faces_total": 94,
+   "vm_notch_peak_MPa": 510.4003312216353,
+   "vm_notch_peak_at": [
+    -1.0989,
+    19.1455,
+    1.6625
+   ],
+   "vm_notch_peak_in_patch": false,
+   "vm_notch_peak_unaveraged_MPa": 683.1291060123865,
+   "vm_notch_outside_patch_MPa": 510.4003312216353,
+   "vm_notch_outside_patch_at": [
+    -1.0989,
+    19.1455,
+    1.6625
+   ],
+   "p1_notch_peak_MPa": 205.74705172944917,
+   "p1_notch_peak_at": [
+    -1.4102,
+    20.2191,
+    1.6625
+   ],
+   "vm_global_peak_MPa": 570.0868307184402,
+   "vm_global_peak_at": [
+    2.7386,
+    22.791,
+    0.0
+   ],
+   "vm_at_spacer_footprint_max_MPa": 331.8804252279867,
+   "u_s_min_mm": -0.11697579741013907,
+   "u_s_at_patch_mm": -0.08502213282969494,
+   "load_resultant_N": [
+    349.29591842260993,
+    -309.74007053723204
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 1605,
+    "rel_residual_free": 1.6963712528668e-10
+   },
+   "seconds": 3906.8
+  },
+  "conv|E35_rear_stop|no_sliding|L1": {
+   "level": 1,
+   "seat": "no_sliding",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 271.0225617200764,
+   "x_N": 305.63392861978247,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 4,
+   "contact_faces_active": 12,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 473.6041171650048,
+   "vm_notch_peak_at": [
+    -1.1038,
+    19.179,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 563.5239676337707,
+   "vm_notch_outside_patch_MPa": 397.5029631143557,
+   "vm_notch_outside_patch_at": [
+    -1.1506,
+    19.1067,
+    1.6625
+   ],
+   "p1_notch_peak_MPa": 152.52939503848543,
+   "p1_notch_peak_at": [
+    -1.4391,
+    20.38,
+    1.9
+   ],
+   "vm_global_peak_MPa": 473.6041171650048,
+   "vm_global_peak_at": [
+    -1.1038,
+    19.179,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 283.19750554091667,
+   "u_s_min_mm": -0.09052584874482958,
+   "u_s_at_patch_mm": -0.06787780693533264,
+   "load_resultant_N": [
+    305.6339286197824,
+    -271.0225617200764
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 968,
+    "rel_residual_free": 9.919697244965536e-11
+   },
+   "seconds": 365.1
+  },
+  "conv|E35_rear_stop|channel_bottom|L1": {
+   "level": 1,
+   "seat": "channel_bottom",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 271.0225617200764,
+   "x_N": 305.63392861978247,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 5,
+   "contact_faces_active": 10,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 394.4773362300554,
+   "vm_notch_peak_at": [
+    -1.7564,
+    17.4924,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 546.4972715999729,
+   "vm_notch_outside_patch_MPa": 267.0470558141022,
+   "vm_notch_outside_patch_at": [
+    -0.9425,
+    18.7216,
+    1.425
+   ],
+   "p1_notch_peak_MPa": 258.41920318558374,
+   "p1_notch_peak_at": [
+    -1.9441,
+    17.349,
+    1.9
+   ],
+   "vm_global_peak_MPa": 394.4773362300554,
+   "vm_global_peak_at": [
+    -1.7564,
+    17.4924,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 291.0593594558288,
+   "u_s_min_mm": -0.12513432243385014,
+   "u_s_at_patch_mm": -0.11666798247274825,
+   "load_resultant_N": [
+    305.63392861978247,
+    -271.0225617200764
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 995,
+    "rel_residual_free": 9.14647090873817e-11
+   },
+   "seconds": 520.0
+  },
+  "conv|E40_rear_stop|no_sliding|L1": {
+   "level": 1,
+   "seat": "no_sliding",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 4,
+   "contact_faces_active": 12,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 541.2618481886565,
+   "vm_notch_peak_at": [
+    -1.1038,
+    19.179,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 644.0273915817447,
+   "vm_notch_outside_patch_MPa": 454.2891007022755,
+   "vm_notch_outside_patch_at": [
+    -1.1506,
+    19.1067,
+    1.6625
+   ],
+   "p1_notch_peak_MPa": 174.31930861586875,
+   "p1_notch_peak_at": [
+    -1.4391,
+    20.38,
+    1.9
+   ],
+   "vm_global_peak_MPa": 541.2618481886565,
+   "vm_global_peak_at": [
+    -1.1038,
+    19.179,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 323.6542920469887,
+   "u_s_min_mm": -0.10345811285130185,
+   "u_s_at_patch_mm": -0.07757463649757178,
+   "load_resultant_N": [
+    349.2959184226098,
+    -309.740070537232
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 968,
+    "rel_residual_free": 8.963746089861604e-11
+   },
+   "seconds": 365.0
+  },
+  "d|0.5|no_sliding": {
+   "level": 1,
+   "seat": "no_sliding",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 4,
+   "contact_faces_active": 12,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 541.2618481886565,
+   "vm_notch_peak_at": [
+    -1.1038,
+    19.179,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 644.0273915817447,
+   "vm_notch_outside_patch_MPa": 454.2891007022755,
+   "vm_notch_outside_patch_at": [
+    -1.1506,
+    19.1067,
+    1.6625
+   ],
+   "p1_notch_peak_MPa": 174.31930861586875,
+   "p1_notch_peak_at": [
+    -1.4391,
+    20.38,
+    1.9
+   ],
+   "vm_global_peak_MPa": 541.2618481886565,
+   "vm_global_peak_at": [
+    -1.1038,
+    19.179,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 323.6542920469887,
+   "u_s_min_mm": -0.10345811285130185,
+   "u_s_at_patch_mm": -0.07757463649757178,
+   "load_resultant_N": [
+    349.2959184226098,
+    -309.740070537232
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 968,
+    "rel_residual_free": 8.963746089861604e-11
+   },
+   "seconds": 365.0
+  },
+  "conv|E40_rear_stop|channel_bottom|L1": {
+   "level": 1,
+   "seat": "channel_bottom",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 5,
+   "contact_faces_active": 10,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 450.8312414057224,
+   "vm_notch_peak_at": [
+    -1.7564,
+    17.4924,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 624.5683103997179,
+   "vm_notch_outside_patch_MPa": 305.1966352161215,
+   "vm_notch_outside_patch_at": [
+    -0.9425,
+    18.7216,
+    1.425
+   ],
+   "p1_notch_peak_MPa": 295.3362322123352,
+   "p1_notch_peak_at": [
+    -1.9441,
+    17.349,
+    1.9
+   ],
+   "vm_global_peak_MPa": 450.8312414057224,
+   "vm_global_peak_at": [
+    -1.7564,
+    17.4924,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 332.6392679496007,
+   "u_s_min_mm": -0.14301065421016151,
+   "u_s_at_patch_mm": -0.1333348371117554,
+   "load_resultant_N": [
+    349.2959184226099,
+    -309.74007053723204
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 995,
+    "rel_residual_free": 8.870501666219718e-11
+   },
+   "seconds": 523.2
+  },
+  "d|0.5|channel_bottom": {
+   "level": 1,
+   "seat": "channel_bottom",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 5,
+   "contact_faces_active": 10,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 450.8312414057224,
+   "vm_notch_peak_at": [
+    -1.7564,
+    17.4924,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 624.5683103997179,
+   "vm_notch_outside_patch_MPa": 305.1966352161215,
+   "vm_notch_outside_patch_at": [
+    -0.9425,
+    18.7216,
+    1.425
+   ],
+   "p1_notch_peak_MPa": 295.3362322123352,
+   "p1_notch_peak_at": [
+    -1.9441,
+    17.349,
+    1.9
+   ],
+   "vm_global_peak_MPa": 450.8312414057224,
+   "vm_global_peak_at": [
+    -1.7564,
+    17.4924,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 332.6392679496007,
+   "u_s_min_mm": -0.14301065421016151,
+   "u_s_at_patch_mm": -0.1333348371117554,
+   "load_resultant_N": [
+    349.2959184226099,
+    -309.74007053723204
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 995,
+    "rel_residual_free": 8.870501666219718e-11
+   },
+   "seconds": 523.2
+  },
+  "d|0.25|no_sliding": {
+   "level": 1,
+   "seat": "no_sliding",
+   "d_mm": 0.25,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 4,
+   "contact_faces_active": 12,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 1016.6164351535047,
+   "vm_notch_peak_at": [
+    -1.1038,
+    19.179,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 1241.9611775055987,
+   "vm_notch_outside_patch_MPa": 720.9797256340432,
+   "vm_notch_outside_patch_at": [
+    -0.9704,
+    19.2882,
+    1.6625
+   ],
+   "p1_notch_peak_MPa": 263.37330626554194,
+   "p1_notch_peak_at": [
+    -1.4391,
+    20.38,
+    1.9
+   ],
+   "vm_global_peak_MPa": 1016.6164351535047,
+   "vm_global_peak_at": [
+    -1.1038,
+    19.179,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 324.02139846593366,
+   "u_s_min_mm": -0.10396944429643322,
+   "u_s_at_patch_mm": -0.07804067095508102,
+   "load_resultant_N": [
+    349.29591842260993,
+    -309.740070537232
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 969,
+    "rel_residual_free": 7.688069170444287e-11
+   },
+   "seconds": 366.8
+  },
+  "d|0.25|channel_bottom": {
+   "level": 1,
+   "seat": "channel_bottom",
+   "d_mm": 0.25,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 5,
+   "contact_faces_active": 10,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 723.0359313317679,
+   "vm_notch_peak_at": [
+    -1.7564,
+    17.4924,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 873.4005586283583,
+   "vm_notch_outside_patch_MPa": 442.51766951056806,
+   "vm_notch_outside_patch_at": [
+    -0.9505,
+    18.3346,
+    1.6625
+   ],
+   "p1_notch_peak_MPa": 422.3538818658959,
+   "p1_notch_peak_at": [
+    -1.9441,
+    17.349,
+    1.9
+   ],
+   "vm_global_peak_MPa": 723.0359313317679,
+   "vm_global_peak_at": [
+    -1.7564,
+    17.4924,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 332.7719284010555,
+   "u_s_min_mm": -0.14268568573700605,
+   "u_s_at_patch_mm": -0.13303596594155984,
+   "load_resultant_N": [
+    349.2959184226099,
+    -309.74007053723204
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 985,
+    "rel_residual_free": 9.999162047881526e-11
+   },
+   "seconds": 519.1
+  },
+  "d|1.0|no_sliding": {
+   "level": 1,
+   "seat": "no_sliding",
+   "d_mm": 1.0,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 4,
+   "contact_faces_active": 12,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 283.75256139340354,
+   "vm_notch_peak_at": [
+    -1.1506,
+    19.1067,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 364.649734570559,
+   "vm_notch_outside_patch_MPa": 255.93463508341856,
+   "vm_notch_outside_patch_at": [
+    -1.1506,
+    19.1067,
+    1.6625
+   ],
+   "p1_notch_peak_MPa": 169.05957982981036,
+   "p1_notch_peak_at": [
+    -0.5322,
+    19.6899,
+    0.0
+   ],
+   "vm_global_peak_MPa": 434.6122905733104,
+   "vm_global_peak_at": [
+    2.7386,
+    22.791,
+    0.0
+   ],
+   "vm_at_spacer_footprint_max_MPa": 327.50636353203197,
+   "u_s_min_mm": -0.10405535434302415,
+   "u_s_at_patch_mm": -0.07814669059781325,
+   "load_resultant_N": [
+    349.29591842260993,
+    -309.74007053723204
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 979,
+    "rel_residual_free": 7.683629044586505e-11
+   },
+   "seconds": 379.3
+  },
+  "d|1.0|channel_bottom": {
+   "level": 1,
+   "seat": "channel_bottom",
+   "d_mm": 1.0,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 5,
+   "contact_faces_active": 10,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 237.29700736510912,
+   "vm_notch_peak_at": [
+    -1.3133,
+    18.0004,
+    0.95
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 270.90084158941795,
+   "vm_notch_outside_patch_MPa": 221.0685554334137,
+   "vm_notch_outside_patch_at": [
+    -0.9425,
+    18.7216,
+    0.95
+   ],
+   "p1_notch_peak_MPa": 155.3720491981083,
+   "p1_notch_peak_at": [
+    -0.5663,
+    18.1619,
+    0.0
+   ],
+   "vm_global_peak_MPa": 435.91325371647827,
+   "vm_global_peak_at": [
+    2.7386,
+    22.791,
+    0.0
+   ],
+   "vm_at_spacer_footprint_max_MPa": 335.6391525263905,
+   "u_s_min_mm": -0.14743084166387171,
+   "u_s_at_patch_mm": -0.13688294888492072,
+   "load_resultant_N": [
+    349.2959184226099,
+    -309.740070537232
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 997,
+    "rel_residual_free": 9.550000721224871e-11
+   },
+   "seconds": 533.4
+  },
+  "case|E35_full_draw|channel_bottom": {
+   "level": 2,
+   "seat": "channel_bottom",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 250.88070477620766,
+   "x_N": 289.4033422721238,
+   "n_nodes": 82093,
+   "n_tets": 55488,
+   "dofs": 246279,
+   "mesh": {
+    "n_tri2d": 2312,
+    "n_vert2d": 1257,
+    "n_layers": 8
+   },
+   "h_zone_mm": 0.1,
+   "contact_iters": 5,
+   "contact_faces_active": 14,
+   "contact_faces_total": 94,
+   "vm_notch_peak_MPa": 364.0998744524921,
+   "vm_notch_peak_at": [
+    -1.6252,
+    17.5795,
+    1.6625
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 419.08120724778473,
+   "vm_notch_outside_patch_MPa": 280.6743186642975,
+   "vm_notch_outside_patch_at": [
+    -1.3058,
+    17.8924,
+    1.425
+   ],
+   "p1_notch_peak_MPa": 193.57090168104122,
+   "p1_notch_peak_at": [
+    -1.9255,
+    17.3591,
+    1.7812
+   ],
+   "vm_global_peak_MPa": 485.2202796976095,
+   "vm_global_peak_at": [
+    4.101,
+    21.8159,
+    0.1188
+   ],
+   "vm_at_spacer_footprint_max_MPa": 304.22674734850017,
+   "u_s_min_mm": -0.13168196802913587,
+   "u_s_at_patch_mm": -0.12277332565041661,
+   "load_resultant_N": [
+    289.4033422721238,
+    -250.88070477620766
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 1601,
+    "rel_residual_free": 1.5719666761488893e-10
+   },
+   "seconds": 2774.3
+  },
+  "support|bonded": {
+   "level": 1,
+   "seat": "no_sliding",
+   "d_mm": 0.5,
+   "support": "bonded",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 1,
+   "contact_faces_active": 86,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 540.2264645459333,
+   "vm_notch_peak_at": [
+    -1.1038,
+    19.179,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 639.0368544367199,
+   "vm_notch_outside_patch_MPa": 451.80100660642114,
+   "vm_notch_outside_patch_at": [
+    -1.1506,
+    19.1067,
+    1.6625
+   ],
+   "p1_notch_peak_MPa": 179.8772640583566,
+   "p1_notch_peak_at": [
+    -1.4391,
+    20.38,
+    1.9
+   ],
+   "vm_global_peak_MPa": 540.2264645459333,
+   "vm_global_peak_at": [
+    -1.1038,
+    19.179,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 285.5791104558426,
+   "u_s_min_mm": -0.09484006806952194,
+   "u_s_at_patch_mm": -0.07132953802614588,
+   "load_resultant_N": [
+    349.2959184226098,
+    -309.740070537232
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 61,
+    "rel_residual_free": 7.268168215371173e-11
+   },
+   "seconds": 22.1
+  },
+  "d|1.9|no_sliding": {
+   "level": 1,
+   "seat": "no_sliding",
+   "d_mm": 1.9,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 5,
+   "contact_faces_active": 10,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 269.570773541853,
+   "vm_notch_peak_at": [
+    -0.958,
+    19.8568,
+    0.0
+   ],
+   "vm_notch_peak_in_patch": false,
+   "vm_notch_peak_unaveraged_MPa": 283.2753071087404,
+   "vm_notch_outside_patch_MPa": 269.570773541853,
+   "vm_notch_outside_patch_at": [
+    -0.958,
+    19.8568,
+    0.0
+   ],
+   "p1_notch_peak_MPa": 182.47842882721216,
+   "p1_notch_peak_at": [
+    -1.4214,
+    20.2816,
+    0.0
+   ],
+   "vm_global_peak_MPa": 442.1306313889545,
+   "vm_global_peak_at": [
+    2.7386,
+    22.791,
+    0.0
+   ],
+   "vm_at_spacer_footprint_max_MPa": 333.0594499505226,
+   "u_s_min_mm": -0.10375172806251728,
+   "u_s_at_patch_mm": -0.07823386153333303,
+   "load_resultant_N": [
+    349.2959184226098,
+    -309.740070537232
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 985,
+    "rel_residual_free": 1.0215626512086796e-10
+   },
+   "seconds": 500.1
+  },
+  "d|1.9|channel_bottom": {
+   "level": 1,
+   "seat": "channel_bottom",
+   "d_mm": 1.9,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 5,
+   "contact_faces_active": 10,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 258.32070955604956,
+   "vm_notch_peak_at": [
+    -0.6615,
+    18.5183,
+    0.0
+   ],
+   "vm_notch_peak_in_patch": false,
+   "vm_notch_peak_unaveraged_MPa": 280.6764746924025,
+   "vm_notch_outside_patch_MPa": 258.32070955604956,
+   "vm_notch_outside_patch_at": [
+    -0.6615,
+    18.5183,
+    0.0
+   ],
+   "p1_notch_peak_MPa": 155.37571009657586,
+   "p1_notch_peak_at": [
+    -1.1975,
+    19.0344,
+    0.475
+   ],
+   "vm_global_peak_MPa": 438.650501960034,
+   "vm_global_peak_at": [
+    2.7386,
+    22.791,
+    0.0
+   ],
+   "vm_at_spacer_footprint_max_MPa": 339.04090478289396,
+   "u_s_min_mm": -0.15408558483818854,
+   "u_s_at_patch_mm": -0.14195508925223427,
+   "load_resultant_N": [
+    349.2959184226098,
+    -309.740070537232
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 1008,
+    "rel_residual_free": 1.0882914559270617e-10
+   },
+   "seconds": 527.1
+  },
+  "conv|E35_rear_stop|channel_bottom|L0": {
+   "level": 0,
+   "seat": "channel_bottom",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 271.0225617200764,
+   "x_N": 305.63392861978247,
+   "n_nodes": 14315,
+   "n_tets": 8136,
+   "dofs": 42945,
+   "mesh": {
+    "n_tri2d": 1356,
+    "n_vert2d": 752,
+    "n_layers": 2
+   },
+   "h_zone_mm": 0.4,
+   "contact_iters": 4,
+   "contact_faces_active": 13,
+   "contact_faces_total": 84,
+   "vm_notch_peak_MPa": 277.8652108977917,
+   "vm_notch_peak_at": [
+    -1.4392,
+    17.7921,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 355.55954921388053,
+   "vm_notch_outside_patch_MPa": 190.49709816049918,
+   "vm_notch_outside_patch_at": [
+    -0.8154,
+    18.8432,
+    0.95
+   ],
+   "p1_notch_peak_MPa": 136.21242732090212,
+   "p1_notch_peak_at": [
+    -1.9411,
+    17.3506,
+    1.9
+   ],
+   "vm_global_peak_MPa": 390.60031294453916,
+   "vm_global_peak_at": [
+    3.1995,
+    22.0293,
+    0.0
+   ],
+   "vm_at_spacer_footprint_max_MPa": 349.9370620659235,
+   "u_s_min_mm": -0.1314091168420221,
+   "u_s_at_patch_mm": -0.1195728167078802,
+   "load_resultant_N": [
+    305.63392861978247,
+    -271.0225617200764
+   ],
+   "solver": {
+    "solver": "superlu",
+    "rel_residual_free": 3.1417798103327277e-12
+   },
+   "seconds": 47.1
+  },
+  "conv|E35_rear_stop|no_sliding|L0": {
+   "level": 0,
+   "seat": "no_sliding",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 271.0225617200764,
+   "x_N": 305.63392861978247,
+   "n_nodes": 14315,
+   "n_tets": 8136,
+   "dofs": 42945,
+   "mesh": {
+    "n_tri2d": 1356,
+    "n_vert2d": 752,
+    "n_layers": 2
+   },
+   "h_zone_mm": 0.4,
+   "contact_iters": 5,
+   "contact_faces_active": 13,
+   "contact_faces_total": 84,
+   "vm_notch_peak_MPa": 377.4439903240999,
+   "vm_notch_peak_at": [
+    -1.0542,
+    19.1132,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 559.5980095476937,
+   "vm_notch_outside_patch_MPa": 283.23781379297935,
+   "vm_notch_outside_patch_at": [
+    -0.9316,
+    19.3081,
+    1.425
+   ],
+   "p1_notch_peak_MPa": 138.8381760734677,
+   "p1_notch_peak_at": [
+    -0.734,
+    19.9066,
+    0.0
+   ],
+   "vm_global_peak_MPa": 377.4439903240999,
+   "vm_global_peak_at": [
+    -1.0542,
+    19.1132,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 308.65203087758744,
+   "u_s_min_mm": -0.09387317889669303,
+   "u_s_at_patch_mm": -0.0703524870829327,
+   "load_resultant_N": [
+    305.6339286197824,
+    -271.02256172007634
+   ],
+   "solver": {
+    "solver": "superlu",
+    "rel_residual_free": 2.5851183988415074e-12
+   },
+   "seconds": 63.4
+  },
+  "conv|E40_rear_stop|channel_bottom|L0": {
+   "level": 0,
+   "seat": "channel_bottom",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 14315,
+   "n_tets": 8136,
+   "dofs": 42945,
+   "mesh": {
+    "n_tri2d": 1356,
+    "n_vert2d": 752,
+    "n_layers": 2
+   },
+   "h_zone_mm": 0.4,
+   "contact_iters": 4,
+   "contact_faces_active": 13,
+   "contact_faces_total": 84,
+   "vm_notch_peak_MPa": 317.56024102604545,
+   "vm_notch_peak_at": [
+    -1.4392,
+    17.7921,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 406.3537705301468,
+   "vm_notch_outside_patch_MPa": 217.71096932628322,
+   "vm_notch_outside_patch_at": [
+    -0.8154,
+    18.8432,
+    0.95
+   ],
+   "p1_notch_peak_MPa": 155.67134550959253,
+   "p1_notch_peak_at": [
+    -1.9411,
+    17.3506,
+    1.9
+   ],
+   "vm_global_peak_MPa": 446.4003576508969,
+   "vm_global_peak_at": [
+    3.1995,
+    22.0293,
+    0.0
+   ],
+   "vm_at_spacer_footprint_max_MPa": 399.92807093248496,
+   "u_s_min_mm": -0.1501818478194548,
+   "u_s_at_patch_mm": -0.1366546476661497,
+   "load_resultant_N": [
+    349.2959184226099,
+    -309.74007053723204
+   ],
+   "solver": {
+    "solver": "superlu",
+    "rel_residual_free": 3.165788601421896e-12
+   },
+   "seconds": 52.3
+  },
+  "conv|E40_rear_stop|no_sliding|L0": {
+   "level": 0,
+   "seat": "no_sliding",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 349.2959184226099,
+   "n_nodes": 14315,
+   "n_tets": 8136,
+   "dofs": 42945,
+   "mesh": {
+    "n_tri2d": 1356,
+    "n_vert2d": 752,
+    "n_layers": 2
+   },
+   "h_zone_mm": 0.4,
+   "contact_iters": 5,
+   "contact_faces_active": 13,
+   "contact_faces_total": 84,
+   "vm_notch_peak_MPa": 431.3645603703991,
+   "vm_notch_peak_at": [
+    -1.0542,
+    19.1132,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 639.5405823402352,
+   "vm_notch_outside_patch_MPa": 323.70035862055846,
+   "vm_notch_outside_patch_at": [
+    -0.9316,
+    19.3081,
+    1.425
+   ],
+   "p1_notch_peak_MPa": 158.672201226812,
+   "p1_notch_peak_at": [
+    -0.734,
+    19.9066,
+    0.0
+   ],
+   "vm_global_peak_MPa": 431.3645603703991,
+   "vm_global_peak_at": [
+    -1.0542,
+    19.1132,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 352.745178145818,
+   "u_s_min_mm": -0.10728363302479263,
+   "u_s_at_patch_mm": -0.08040284238049497,
+   "load_resultant_N": [
+    349.2959184226098,
+    -309.740070537232
+   ],
+   "solver": {
+    "solver": "superlu",
+    "rel_residual_free": 2.6135523989212035e-12
+   },
+   "seconds": 64.8
+  },
+  "case|E35_full_draw|no_sliding": {
+   "level": 2,
+   "seat": "no_sliding",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 250.88070477620766,
+   "x_N": 289.4033422721238,
+   "n_nodes": 82093,
+   "n_tets": 55488,
+   "dofs": 246279,
+   "mesh": {
+    "n_tri2d": 2312,
+    "n_vert2d": 1257,
+    "n_layers": 8
+   },
+   "h_zone_mm": 0.1,
+   "contact_iters": 6,
+   "contact_faces_active": 14,
+   "contact_faces_total": 94,
+   "vm_notch_peak_MPa": 420.06363134547934,
+   "vm_notch_peak_at": [
+    -1.0989,
+    19.1455,
+    1.6625
+   ],
+   "vm_notch_peak_in_patch": false,
+   "vm_notch_peak_unaveraged_MPa": 561.18370405251,
+   "vm_notch_outside_patch_MPa": 420.06363134547934,
+   "vm_notch_outside_patch_at": [
+    -1.0989,
+    19.1455,
+    1.6625
+   ],
+   "p1_notch_peak_MPa": 171.37052302027712,
+   "p1_notch_peak_at": [
+    -1.4102,
+    20.2191,
+    1.6625
+   ],
+   "vm_global_peak_MPa": 460.3871577182711,
+   "vm_global_peak_at": [
+    2.7386,
+    22.791,
+    0.0
+   ],
+   "vm_at_spacer_footprint_max_MPa": 268.0212944266871,
+   "u_s_min_mm": -0.09442605920992658,
+   "u_s_at_patch_mm": -0.06860130462890951,
+   "load_resultant_N": [
+    289.40334227212384,
+    -250.88070477620766
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 1603,
+    "rel_residual_free": 1.5536379693502076e-10
+   },
+   "seconds": 3299.6
+  },
+  "split|side_only": {
+   "level": 1,
+   "seat": "no_sliding",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 309.74007053723204,
+   "x_N": 0.0,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 6,
+   "contact_faces_active": 10,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 621.046573168262,
+   "vm_notch_peak_at": [
+    -1.2977,
+    19.5926,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 725.1429167742,
+   "vm_notch_outside_patch_MPa": 544.1885786139724,
+   "vm_notch_outside_patch_at": [
+    -1.2607,
+    19.6501,
+    1.6625
+   ],
+   "p1_notch_peak_MPa": 231.33567261315562,
+   "p1_notch_peak_at": [
+    -1.0912,
+    19.5499,
+    0.0
+   ],
+   "vm_global_peak_MPa": 621.046573168262,
+   "vm_global_peak_at": [
+    -1.2977,
+    19.5926,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 369.205879937443,
+   "u_s_min_mm": -0.12073447425055932,
+   "u_s_at_patch_mm": -0.09536714046418657,
+   "load_resultant_N": [
+    0.0,
+    -309.740070537232
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 988,
+    "rel_residual_free": 1.0706601467635937e-10
+   },
+   "seconds": 530.7
+  },
+  "split|x_only": {
+   "level": 1,
+   "seat": "no_sliding",
+   "d_mm": 0.5,
+   "support": "contact",
+   "material": "7075-T6",
+   "side_N": 0.0,
+   "x_N": 349.2959184226099,
+   "n_nodes": 27918,
+   "n_tets": 17628,
+   "dofs": 83754,
+   "mesh": {
+    "n_tri2d": 1469,
+    "n_vert2d": 815,
+    "n_layers": 4
+   },
+   "h_zone_mm": 0.2,
+   "contact_iters": 7,
+   "contact_faces_active": 37,
+   "contact_faces_total": 86,
+   "vm_notch_peak_MPa": 810.202421144297,
+   "vm_notch_peak_at": [
+    -1.242,
+    19.282,
+    1.9
+   ],
+   "vm_notch_peak_in_patch": true,
+   "vm_notch_peak_unaveraged_MPa": 971.647029428519,
+   "vm_notch_outside_patch_MPa": 626.5128780132329,
+   "vm_notch_outside_patch_at": [
+    -1.111,
+    19.4665,
+    1.6625
+   ],
+   "p1_notch_peak_MPa": 345.12441289147506,
+   "p1_notch_peak_at": [
+    -1.4214,
+    20.2816,
+    1.6625
+   ],
+   "vm_global_peak_MPa": 810.202421144297,
+   "vm_global_peak_at": [
+    -1.242,
+    19.282,
+    1.9
+   ],
+   "vm_at_spacer_footprint_max_MPa": 98.87954361982224,
+   "u_s_min_mm": -0.017875518083907294,
+   "u_s_at_patch_mm": 0.01717971715432137,
+   "load_resultant_N": [
+    349.2959184226098,
+    0.0
+   ],
+   "solver": {
+    "solver": "pyamg-cg",
+    "iters": 685,
+    "rel_residual_free": 8.763810264547514e-11
+   },
+   "seconds": 393.9
+  }
+ },
+ "wall_s": 6591.5,
+ "summary": {
+  "levels": [
+   0,
+   1,
+   2
+  ],
+  "convergence": {
+   "E35_rear_stop|channel_bottom": {
+    "vm_notch_peak_MPa": [
+     277.9,
+     394.5,
+     384.9
+    ],
+    "vm_notch_outside_patch_MPa": [
+     190.5,
+     267.0,
+     297.6
+    ],
+    "p1_notch_peak_MPa": [
+     136.2,
+     258.4,
+     204.2
+    ],
+    "vm_at_spacer_footprint_max_MPa": [
+     349.9,
+     291.1,
+     329.2
+    ],
+    "dofs": [
+     42945,
+     83754,
+     246279
+    ],
+    "h_zone_mm": [
+     0.4,
+     0.2,
+     0.1
+    ],
+    "layers": [
+     2,
+     4,
+     8
+    ],
+    "peak_at": [
+     [
+      -1.4392,
+      17.7921,
+      1.9
+     ],
+     [
+      -1.7564,
+      17.4924,
+      1.9
+     ],
+     [
+      -1.6252,
+      17.5795,
+      1.6625
+     ]
+    ],
+    "change_last_halving_pct": {
+     "vm_notch_peak_MPa": -2.4,
+     "vm_notch_outside_patch_MPa": 11.4,
+     "p1_notch_peak_MPa": -21.0,
+     "vm_at_spacer_footprint_max_MPa": 13.1
+    }
+   },
+   "E35_rear_stop|no_sliding": {
+    "vm_notch_peak_MPa": [
+     377.4,
+     473.6,
+     446.6
+    ],
+    "vm_notch_outside_patch_MPa": [
+     283.2,
+     397.5,
+     446.6
+    ],
+    "p1_notch_peak_MPa": [
+     138.8,
+     152.5,
+     180.0
+    ],
+    "vm_at_spacer_footprint_max_MPa": [
+     308.7,
+     283.2,
+     290.4
+    ],
+    "dofs": [
+     42945,
+     83754,
+     246279
+    ],
+    "h_zone_mm": [
+     0.4,
+     0.2,
+     0.1
+    ],
+    "layers": [
+     2,
+     4,
+     8
+    ],
+    "peak_at": [
+     [
+      -1.0542,
+      19.1132,
+      1.9
+     ],
+     [
+      -1.1038,
+      19.179,
+      1.9
+     ],
+     [
+      -1.0989,
+      19.1455,
+      1.6625
+     ]
+    ],
+    "change_last_halving_pct": {
+     "vm_notch_peak_MPa": -5.7,
+     "vm_notch_outside_patch_MPa": 12.4,
+     "p1_notch_peak_MPa": 18.0,
+     "vm_at_spacer_footprint_max_MPa": 2.5
+    }
+   },
+   "E40_rear_stop|channel_bottom": {
+    "vm_notch_peak_MPa": [
+     317.6,
+     450.8,
+     439.9
+    ],
+    "vm_notch_outside_patch_MPa": [
+     217.7,
+     305.2,
+     340.1
+    ],
+    "p1_notch_peak_MPa": [
+     155.7,
+     295.3,
+     233.3
+    ],
+    "vm_at_spacer_footprint_max_MPa": [
+     399.9,
+     332.6,
+     376.2
+    ],
+    "dofs": [
+     42945,
+     83754,
+     246279
+    ],
+    "h_zone_mm": [
+     0.4,
+     0.2,
+     0.1
+    ],
+    "layers": [
+     2,
+     4,
+     8
+    ],
+    "peak_at": [
+     [
+      -1.4392,
+      17.7921,
+      1.9
+     ],
+     [
+      -1.7564,
+      17.4924,
+      1.9
+     ],
+     [
+      -1.6252,
+      17.5795,
+      1.6625
+     ]
+    ],
+    "change_last_halving_pct": {
+     "vm_notch_peak_MPa": -2.4,
+     "vm_notch_outside_patch_MPa": 11.4,
+     "p1_notch_peak_MPa": -21.0,
+     "vm_at_spacer_footprint_max_MPa": 13.1
+    }
+   },
+   "E40_rear_stop|no_sliding": {
+    "vm_notch_peak_MPa": [
+     431.4,
+     541.3,
+     510.4
+    ],
+    "vm_notch_outside_patch_MPa": [
+     323.7,
+     454.3,
+     510.4
+    ],
+    "p1_notch_peak_MPa": [
+     158.7,
+     174.3,
+     205.7
+    ],
+    "vm_at_spacer_footprint_max_MPa": [
+     352.7,
+     323.7,
+     331.9
+    ],
+    "dofs": [
+     42945,
+     83754,
+     246279
+    ],
+    "h_zone_mm": [
+     0.4,
+     0.2,
+     0.1
+    ],
+    "layers": [
+     2,
+     4,
+     8
+    ],
+    "peak_at": [
+     [
+      -1.0542,
+      19.1132,
+      1.9
+     ],
+     [
+      -1.1038,
+      19.179,
+      1.9
+     ],
+     [
+      -1.0989,
+      19.1455,
+      1.6625
+     ]
+    ],
+    "change_last_halving_pct": {
+     "vm_notch_peak_MPa": -5.7,
+     "vm_notch_outside_patch_MPa": 12.4,
+     "p1_notch_peak_MPa": 18.0,
+     "vm_at_spacer_footprint_max_MPa": 2.5
+    }
+   }
+  },
+  "cases_scaled_from_E40": {
+   "E30_rear_stop|channel_bottom": {
+    "vm_notch_peak_MPa": 329.9,
+    "vm_notch_outside_patch_MPa": 255.1,
+    "p1_notch_peak_MPa": 175.0,
+    "vm_at_spacer_footprint_max_MPa": 282.2,
+    "side_N": 232.3,
+    "x_N": 262.0,
+    "scale": 0.75
+   },
+   "E30_full_draw|channel_bottom": {
+    "vm_notch_peak_MPa": 309.3,
+    "vm_notch_outside_patch_MPa": 239.2,
+    "p1_notch_peak_MPa": 164.1,
+    "vm_at_spacer_footprint_max_MPa": 264.6,
+    "side_N": 215.0,
+    "x_N": 248.1,
+    "scale": 0.7032
+   },
+   "E35_rear_stop|channel_bottom": {
+    "vm_notch_peak_MPa": 384.9,
+    "vm_notch_outside_patch_MPa": 297.6,
+    "p1_notch_peak_MPa": 204.2,
+    "vm_at_spacer_footprint_max_MPa": 329.2,
+    "side_N": 271.0,
+    "x_N": 305.6,
+    "scale": 0.875
+   },
+   "E35_full_draw|channel_bottom": {
+    "vm_notch_peak_MPa": 360.9,
+    "vm_notch_outside_patch_MPa": 279.0,
+    "p1_notch_peak_MPa": 191.4,
+    "vm_at_spacer_footprint_max_MPa": 308.7,
+    "side_N": 250.9,
+    "x_N": 289.4,
+    "scale": 0.8204
+   },
+   "E40_rear_stop|channel_bottom": {
+    "vm_notch_peak_MPa": 439.9,
+    "vm_notch_outside_patch_MPa": 340.1,
+    "p1_notch_peak_MPa": 233.3,
+    "vm_at_spacer_footprint_max_MPa": 376.2,
+    "side_N": 309.7,
+    "x_N": 349.3,
+    "scale": 1.0
+   },
+   "E40_full_draw|channel_bottom": {
+    "vm_notch_peak_MPa": 412.4,
+    "vm_notch_outside_patch_MPa": 318.9,
+    "p1_notch_peak_MPa": 218.8,
+    "vm_at_spacer_footprint_max_MPa": 352.8,
+    "side_N": 286.7,
+    "x_N": 330.7,
+    "scale": 0.9376
+   },
+   "hook600_rear_stop|channel_bottom": {
+    "vm_notch_peak_MPa": 377.8,
+    "vm_notch_outside_patch_MPa": 292.1,
+    "p1_notch_peak_MPa": 200.4,
+    "vm_at_spacer_footprint_max_MPa": 323.1,
+    "side_N": 266.0,
+    "x_N": 300.0,
+    "scale": 0.8589
+   },
+   "overload_600_517_E35_rear_stop|channel_bottom": {
+    "vm_notch_peak_MPa": 446.7,
+    "vm_notch_outside_patch_MPa": 345.4,
+    "p1_notch_peak_MPa": 236.9,
+    "vm_at_spacer_footprint_max_MPa": 382.1,
+    "side_N": 314.5,
+    "x_N": 354.7,
+    "scale": 1.0155
+   },
+   "scaling_error_pct|channel_bottom": {
+    "E35_rear_stop": {
+     "vm_notch_peak_MPa": 0.01,
+     "vm_notch_outside_patch_MPa": -0.0,
+     "p1_notch_peak_MPa": 0.02,
+     "vm_at_spacer_footprint_max_MPa": -0.0
+    },
+    "E35_full_draw": {
+     "vm_notch_peak_MPa": -0.88,
+     "vm_notch_outside_patch_MPa": -0.6,
+     "p1_notch_peak_MPa": -1.12,
+     "vm_at_spacer_footprint_max_MPa": 1.47
+    }
+   },
+   "E30_rear_stop|no_sliding": {
+    "vm_notch_peak_MPa": 382.8,
+    "vm_notch_outside_patch_MPa": 382.8,
+    "p1_notch_peak_MPa": 154.3,
+    "vm_at_spacer_footprint_max_MPa": 248.9,
+    "side_N": 232.3,
+    "x_N": 262.0,
+    "scale": 0.75
+   },
+   "E30_full_draw|no_sliding": {
+    "vm_notch_peak_MPa": 358.9,
+    "vm_notch_outside_patch_MPa": 358.9,
+    "p1_notch_peak_MPa": 144.7,
+    "vm_at_spacer_footprint_max_MPa": 233.4,
+    "side_N": 215.0,
+    "x_N": 248.1,
+    "scale": 0.7032
+   },
+   "E35_rear_stop|no_sliding": {
+    "vm_notch_peak_MPa": 446.6,
+    "vm_notch_outside_patch_MPa": 446.6,
+    "p1_notch_peak_MPa": 180.0,
+    "vm_at_spacer_footprint_max_MPa": 290.4,
+    "side_N": 271.0,
+    "x_N": 305.6,
+    "scale": 0.875
+   },
+   "E35_full_draw|no_sliding": {
+    "vm_notch_peak_MPa": 418.7,
+    "vm_notch_outside_patch_MPa": 418.7,
+    "p1_notch_peak_MPa": 168.8,
+    "vm_at_spacer_footprint_max_MPa": 272.3,
+    "side_N": 250.9,
+    "x_N": 289.4,
+    "scale": 0.8204
+   },
+   "E40_rear_stop|no_sliding": {
+    "vm_notch_peak_MPa": 510.4,
+    "vm_notch_outside_patch_MPa": 510.4,
+    "p1_notch_peak_MPa": 205.7,
+    "vm_at_spacer_footprint_max_MPa": 331.9,
+    "side_N": 309.7,
+    "x_N": 349.3,
+    "scale": 1.0
+   },
+   "E40_full_draw|no_sliding": {
+    "vm_notch_peak_MPa": 478.6,
+    "vm_notch_outside_patch_MPa": 478.6,
+    "p1_notch_peak_MPa": 192.9,
+    "vm_at_spacer_footprint_max_MPa": 311.2,
+    "side_N": 286.7,
+    "x_N": 330.7,
+    "scale": 0.9376
+   },
+   "hook600_rear_stop|no_sliding": {
+    "vm_notch_peak_MPa": 438.4,
+    "vm_notch_outside_patch_MPa": 438.4,
+    "p1_notch_peak_MPa": 176.7,
+    "vm_at_spacer_footprint_max_MPa": 285.0,
+    "side_N": 266.0,
+    "x_N": 300.0,
+    "scale": 0.8589
+   },
+   "overload_600_517_E35_rear_stop|no_sliding": {
+    "vm_notch_peak_MPa": 518.3,
+    "vm_notch_outside_patch_MPa": 518.3,
+    "p1_notch_peak_MPa": 208.9,
+    "vm_at_spacer_footprint_max_MPa": 337.0,
+    "side_N": 314.5,
+    "x_N": 354.7,
+    "scale": 1.0155
+   },
+   "scaling_error_pct|no_sliding": {
+    "E35_rear_stop": {
+     "vm_notch_peak_MPa": -0.0,
+     "vm_notch_outside_patch_MPa": -0.0,
+     "p1_notch_peak_MPa": -0.02,
+     "vm_at_spacer_footprint_max_MPa": 0.0
+    },
+    "E35_full_draw": {
+     "vm_notch_peak_MPa": -0.32,
+     "vm_notch_outside_patch_MPa": -0.32,
+     "p1_notch_peak_MPa": -1.5,
+     "vm_at_spacer_footprint_max_MPa": 1.6
+    }
+   }
+  },
+  "materials": {
+   "6061-T6": {
+    "Sy": 240.0,
+    "src": "ASTM B209 6061-T651 plate minimum: Sy 240, Su 290 MPa (assumed)",
+    "rows": {
+     "E30_rear_stop|channel_bottom": {
+      "SF_peak": 0.727,
+      "SF_outside_patch": 0.941
+     },
+     "E30_full_draw|channel_bottom": {
+      "SF_peak": 0.776,
+      "SF_outside_patch": 1.003
+     },
+     "E35_rear_stop|channel_bottom": {
+      "SF_peak": 0.624,
+      "SF_outside_patch": 0.806
+     },
+     "E35_full_draw|channel_bottom": {
+      "SF_peak": 0.665,
+      "SF_outside_patch": 0.86
+     },
+     "E40_rear_stop|channel_bottom": {
+      "SF_peak": 0.546,
+      "SF_outside_patch": 0.706
+     },
+     "E40_full_draw|channel_bottom": {
+      "SF_peak": 0.582,
+      "SF_outside_patch": 0.753
+     },
+     "hook600_rear_stop|channel_bottom": {
+      "SF_peak": 0.635,
+      "SF_outside_patch": 0.822
+     },
+     "overload_600_517_E35_rear_stop|channel_bottom": {
+      "SF_peak": 0.537,
+      "SF_outside_patch": 0.695
+     },
+     "E30_rear_stop|no_sliding": {
+      "SF_peak": 0.627,
+      "SF_outside_patch": 0.627
+     },
+     "E30_full_draw|no_sliding": {
+      "SF_peak": 0.669,
+      "SF_outside_patch": 0.669
+     },
+     "E35_rear_stop|no_sliding": {
+      "SF_peak": 0.537,
+      "SF_outside_patch": 0.537
+     },
+     "E35_full_draw|no_sliding": {
+      "SF_peak": 0.573,
+      "SF_outside_patch": 0.573
+     },
+     "E40_rear_stop|no_sliding": {
+      "SF_peak": 0.47,
+      "SF_outside_patch": 0.47
+     },
+     "E40_full_draw|no_sliding": {
+      "SF_peak": 0.501,
+      "SF_outside_patch": 0.501
+     },
+     "hook600_rear_stop|no_sliding": {
+      "SF_peak": 0.547,
+      "SF_outside_patch": 0.547
+     },
+     "overload_600_517_E35_rear_stop|no_sliding": {
+      "SF_peak": 0.463,
+      "SF_outside_patch": 0.463
+     }
+    },
+    "passes_everywhere_on_peak": false,
+    "passes_everywhere_outside_patch": false
+   },
+   "7075-T6": {
+    "Sy": 503.0,
+    "src": "task value 503 MPa (ASM / MatWeb typical 503, Su 572); ASTM B209 7075-T651 plate 6.35-12.7 mm minimum about 455 MPa shown beside it (assumed)",
+    "rows": {
+     "E30_rear_stop|channel_bottom": {
+      "SF_peak": 1.525,
+      "SF_outside_patch": 1.972,
+      "SF_peak_B209_min": 1.379
+     },
+     "E30_full_draw|channel_bottom": {
+      "SF_peak": 1.626,
+      "SF_outside_patch": 2.103,
+      "SF_peak_B209_min": 1.471
+     },
+     "E35_rear_stop|channel_bottom": {
+      "SF_peak": 1.307,
+      "SF_outside_patch": 1.69,
+      "SF_peak_B209_min": 1.182
+     },
+     "E35_full_draw|channel_bottom": {
+      "SF_peak": 1.394,
+      "SF_outside_patch": 1.803,
+      "SF_peak_B209_min": 1.261
+     },
+     "E40_rear_stop|channel_bottom": {
+      "SF_peak": 1.143,
+      "SF_outside_patch": 1.479,
+      "SF_peak_B209_min": 1.034
+     },
+     "E40_full_draw|channel_bottom": {
+      "SF_peak": 1.22,
+      "SF_outside_patch": 1.577,
+      "SF_peak_B209_min": 1.103
+     },
+     "hook600_rear_stop|channel_bottom": {
+      "SF_peak": 1.331,
+      "SF_outside_patch": 1.722,
+      "SF_peak_B209_min": 1.204
+     },
+     "overload_600_517_E35_rear_stop|channel_bottom": {
+      "SF_peak": 1.126,
+      "SF_outside_patch": 1.456,
+      "SF_peak_B209_min": 1.019
+     },
+     "E30_rear_stop|no_sliding": {
+      "SF_peak": 1.314,
+      "SF_outside_patch": 1.314,
+      "SF_peak_B209_min": 1.189
+     },
+     "E30_full_draw|no_sliding": {
+      "SF_peak": 1.402,
+      "SF_outside_patch": 1.402,
+      "SF_peak_B209_min": 1.268
+     },
+     "E35_rear_stop|no_sliding": {
+      "SF_peak": 1.126,
+      "SF_outside_patch": 1.126,
+      "SF_peak_B209_min": 1.019
+     },
+     "E35_full_draw|no_sliding": {
+      "SF_peak": 1.201,
+      "SF_outside_patch": 1.201,
+      "SF_peak_B209_min": 1.087
+     },
+     "E40_rear_stop|no_sliding": {
+      "SF_peak": 0.986,
+      "SF_outside_patch": 0.986,
+      "SF_peak_B209_min": 0.891
+     },
+     "E40_full_draw|no_sliding": {
+      "SF_peak": 1.051,
+      "SF_outside_patch": 1.051,
+      "SF_peak_B209_min": 0.951
+     },
+     "hook600_rear_stop|no_sliding": {
+      "SF_peak": 1.147,
+      "SF_outside_patch": 1.147,
+      "SF_peak_B209_min": 1.038
+     },
+     "overload_600_517_E35_rear_stop|no_sliding": {
+      "SF_peak": 0.97,
+      "SF_outside_patch": 0.97,
+      "SF_peak_B209_min": 0.878
+     }
+    },
+    "passes_everywhere_on_peak": false,
+    "passes_everywhere_outside_patch": false
+   }
+  },
+  "sensitivity_level1": {
+   "d|0.5|no_sliding": {
+    "vm_notch_peak_MPa": 541.3,
+    "vm_notch_outside_patch_MPa": 454.3,
+    "p1_notch_peak_MPa": 174.3,
+    "vm_at_spacer_footprint_max_MPa": 323.7,
+    "level": 1,
+    "d_mm": 0.5,
+    "seat": "no_sliding",
+    "support": "contact",
+    "side_N": 309.7,
+    "x_N": 349.3
+   },
+   "d|0.5|channel_bottom": {
+    "vm_notch_peak_MPa": 450.8,
+    "vm_notch_outside_patch_MPa": 305.2,
+    "p1_notch_peak_MPa": 295.3,
+    "vm_at_spacer_footprint_max_MPa": 332.6,
+    "level": 1,
+    "d_mm": 0.5,
+    "seat": "channel_bottom",
+    "support": "contact",
+    "side_N": 309.7,
+    "x_N": 349.3
+   },
+   "d|0.25|no_sliding": {
+    "vm_notch_peak_MPa": 1016.6,
+    "vm_notch_outside_patch_MPa": 721.0,
+    "p1_notch_peak_MPa": 263.4,
+    "vm_at_spacer_footprint_max_MPa": 324.0,
+    "level": 1,
+    "d_mm": 0.25,
+    "seat": "no_sliding",
+    "support": "contact",
+    "side_N": 309.7,
+    "x_N": 349.3
+   },
+   "d|0.25|channel_bottom": {
+    "vm_notch_peak_MPa": 723.0,
+    "vm_notch_outside_patch_MPa": 442.5,
+    "p1_notch_peak_MPa": 422.4,
+    "vm_at_spacer_footprint_max_MPa": 332.8,
+    "level": 1,
+    "d_mm": 0.25,
+    "seat": "channel_bottom",
+    "support": "contact",
+    "side_N": 309.7,
+    "x_N": 349.3
+   },
+   "d|1.0|no_sliding": {
+    "vm_notch_peak_MPa": 283.8,
+    "vm_notch_outside_patch_MPa": 255.9,
+    "p1_notch_peak_MPa": 169.1,
+    "vm_at_spacer_footprint_max_MPa": 327.5,
+    "level": 1,
+    "d_mm": 1.0,
+    "seat": "no_sliding",
+    "support": "contact",
+    "side_N": 309.7,
+    "x_N": 349.3
+   },
+   "d|1.0|channel_bottom": {
+    "vm_notch_peak_MPa": 237.3,
+    "vm_notch_outside_patch_MPa": 221.1,
+    "p1_notch_peak_MPa": 155.4,
+    "vm_at_spacer_footprint_max_MPa": 335.6,
+    "level": 1,
+    "d_mm": 1.0,
+    "seat": "channel_bottom",
+    "support": "contact",
+    "side_N": 309.7,
+    "x_N": 349.3
+   },
+   "support|bonded": {
+    "vm_notch_peak_MPa": 540.2,
+    "vm_notch_outside_patch_MPa": 451.8,
+    "p1_notch_peak_MPa": 179.9,
+    "vm_at_spacer_footprint_max_MPa": 285.6,
+    "level": 1,
+    "d_mm": 0.5,
+    "seat": "no_sliding",
+    "support": "bonded",
+    "side_N": 309.7,
+    "x_N": 349.3
+   },
+   "d|1.9|no_sliding": {
+    "vm_notch_peak_MPa": 269.6,
+    "vm_notch_outside_patch_MPa": 269.6,
+    "p1_notch_peak_MPa": 182.5,
+    "vm_at_spacer_footprint_max_MPa": 333.1,
+    "level": 1,
+    "d_mm": 1.9,
+    "seat": "no_sliding",
+    "support": "contact",
+    "side_N": 309.7,
+    "x_N": 349.3
+   },
+   "d|1.9|channel_bottom": {
+    "vm_notch_peak_MPa": 258.3,
+    "vm_notch_outside_patch_MPa": 258.3,
+    "p1_notch_peak_MPa": 155.4,
+    "vm_at_spacer_footprint_max_MPa": 339.0,
+    "level": 1,
+    "d_mm": 1.9,
+    "seat": "channel_bottom",
+    "support": "contact",
+    "side_N": 309.7,
+    "x_N": 349.3
+   },
+   "split|side_only": {
+    "vm_notch_peak_MPa": 621.0,
+    "vm_notch_outside_patch_MPa": 544.2,
+    "p1_notch_peak_MPa": 231.3,
+    "vm_at_spacer_footprint_max_MPa": 369.2,
+    "level": 1,
+    "d_mm": 0.5,
+    "seat": "no_sliding",
+    "support": "contact",
+    "side_N": 309.7,
+    "x_N": 0.0
+   },
+   "split|x_only": {
+    "vm_notch_peak_MPa": 810.2,
+    "vm_notch_outside_patch_MPa": 626.5,
+    "p1_notch_peak_MPa": 345.1,
+    "vm_at_spacer_footprint_max_MPa": 98.9,
+    "level": 1,
+    "d_mm": 0.5,
+    "seat": "no_sliding",
+    "support": "contact",
+    "side_N": 0.0,
+    "x_N": 349.3
+   }
+  },
+  "fatigue_7075": {
+   "smooth": {
+    "sigma_ar_MPa": 255.9,
+    "smax_allow_SWT_MPa": 361.9,
+    "smax_allow_Goodman_MPa": 353.6,
+    "SF_SWT": 1.528,
+    "SF_Goodman": 1.493
+   },
+   "machined_ka": {
+    "sigma_ar_MPa": 214.6,
+    "smax_allow_SWT_MPa": 303.4,
+    "smax_allow_Goodman_MPa": 312.1,
+    "SF_SWT": 1.281,
+    "SF_Goodman": 1.317
+   },
+   "ka": 0.838,
+   "peak_max_principal_MPa": 236.9,
+   "src": "Dowling, Mechanical Behavior of Materials, Table 9.1 (7075-T6); Marin ka (Shigley, machined); SWT and Goodman mean-stress corrections"
+  },
+  "deflection_u_s_min_mm": -0.1632
+ }
+}
