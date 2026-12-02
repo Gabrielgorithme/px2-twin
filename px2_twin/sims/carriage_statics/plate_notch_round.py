@@ -472,6 +472,9 @@ def run(workers: int, quick: bool = False, only_levels=None, only_radii=None) ->
     for tl in (-60.0, -80.0):
         jobs[f"sens|theta_lo_{tl}|r1.5|channel_bottom"] = (1, 1.5, "channel_bottom", L["side_N"], L["x_N"],
                                                            (("theta_lo", tl),))
+    # support model: the strut bonded over its whole outline (a joint clamped hard by the M3), against contact only
+    jobs["sens|support_bonded|r1.5|channel_bottom"] = (1, 1.5, "channel_bottom", L["side_N"], L["x_N"],
+                                                       (("support", "bonded"),))
     done = {}
     if PARTIAL.exists():
         for line in PARTIAL.read_text(encoding="utf-8").splitlines():
@@ -540,7 +543,33 @@ def summarise(raw: dict) -> dict:
         sens[k] = {mm: round(v[mm], 1) for mm in METRICS} | dict(
             change_vs_nominal_pct={mm: round(100 * (v[mm] / ref[mm] - 1), 1) for mm in METRICS},
             spacer_mean_pressure_MPa=round(v["spacer"]["mean_pressure_MPa"], 1))
+    # SliderSpacer: what the strut and the M3 carry, and the strut's mean bearing pressure over the faces that stay
+    # in contact (the edge's peak face pressure is a rigid-punch corner, singular, and is not judged). Worst load:
+    # the largest |F| among the cases, scaled from E 40 like the stresses. Limits: compressive yield taken equal to
+    # the tensile yield above (assumed).
+    kmax = max(mag(L) for L in loads.values()) / mag(Lref)
+    worst_case = max(loads, key=lambda c: mag(loads[c]))
+    spacer = {}
+    for seat in ("channel_bottom", "no_sliding"):
+        rows = [r[f"conv|r1.5|{seat}|L{lv}"]["spacer"] for lv in levels]
+        pm = [x["mean_pressure_MPa"] for x in rows]
+        spacer[seat] = dict(
+            mean_pressure_E40_MPa=[round(v, 1) for v in pm],
+            contact_area_mm2=[round(x["contact_area_mm2"], 2) for x in rows],
+            reaction_spacer_E40_N=[round(x["reaction_s_spacer_N"], 1) for x in rows],
+            reaction_screw_E40_N=[round(x["reaction_s_screw_N"], 1) for x in rows],
+            worst_case=worst_case, scale=round(kmax, 4),
+            mean_pressure_worst_MPa=round(pm[-1] * kmax, 1),
+            screw_tension_worst_N=round(-rows[-1]["reaction_s_screw_N"] * kmax, 1),
+            SF_bearing={mat: round(y["Sy"] / (pm[-1] * kmax), 3) for mat, y in pf.YIELD.items()})
+    bonded = r.get("sens|support_bonded|r1.5|channel_bottom")
+    if bonded:
+        spacer["bonded_L1_channel_bottom"] = dict(
+            reaction_spacer_N=round(bonded["spacer"]["reaction_s_spacer_N"], 1),
+            reaction_screw_N=round(bonded["spacer"]["reaction_s_screw_N"], 1),
+            vm_notch_peak_MPa=round(bonded["vm_notch_peak_MPa"], 1))
     return dict(levels=levels, convergence_E40=conv, cases_scaled_from_E40=cases, scaling_check_full_draw_pct=chk,
+                slider_spacer_r1_5=spacer,
                 sensitivity_level1=sens,
                 safety_factors=sf, fatigue_7075={str(rad): pf.fatigue_7075(p) for rad, p in worst_p1.items()})
 

@@ -116,15 +116,20 @@ def test_notch_model_bookkeeping():
 def test_round_geometry_removes_the_closed_form_volume():
     """The round cut along the notch removes (1 - pi/4) r^2 times the swept length (Pappus) plus the two run-out
     caps, within 2 % (the caps' closed form ignores the slot's curvature); the plate's volume is the CAD section's
-    area times 1.9 within 0.05 %."""
+    area times 1.9 within 0.05 %. The straight-edged TET10 mesh is 0.35-0.37 % above the exact body at level -1 and
+    at level 0 alike: that is the far field (h capped at 1.0 mm at every level, so the pin and screw holes are chorded),
+    not the round, so the mesh error must be under 0.5 % and the same for both radii within 0.1 %."""
     pytest.importorskip("gmsh")
     from px2_twin.sims.carriage_statics import plate_notch_round as pr
 
+    err = {}
     for r in (0.5, 1.5):
         g, m, st = pr.build_round_mesh(r, -1)
         assert m.info["removed_mm3"] == pytest.approx(pr.removed_volume_closed_form(r, st), rel=0.02)
         assert m.info["volume_sharp_mm3"] == pytest.approx(g["area_cad"] * 1.9, rel=5e-4)
-        assert fe.element_volume(m) == pytest.approx(m.info["volume_mm3"], rel=2e-3)  # chorded round
+        err[r] = fe.element_volume(m) / m.info["volume_mm3"] - 1.0
+        assert abs(err[r]) < 5e-3
+    assert abs(err[0.5] - err[1.5]) < 1e-3  # the round itself adds no measurable chord error
 
 
 def test_round_wrap_load_bookkeeping():
@@ -144,8 +149,10 @@ def test_round_wrap_load_bookkeeping():
     fs = fe.face_load(m, fb, wb, np.array([0.0, 0.0, -L["side_N"]]))
     assert fx[0::3].sum() == pytest.approx(L["x_N"], rel=1e-12)
     assert fs[2::3].sum() == pytest.approx(-L["side_N"], rel=1e-12)
-    # every loaded node lies on the round (depth in [0, r], s in [t - r, t])
+    # every loaded node lies on the round (depth in [0, r], s in [t - r, t]), within the chord sag of a straight
+    # TET10 edge of length h on the slot's R1.5 arcs, h^2 / (8 R): mid-side nodes sit on the chord (0.053 mm at h 0.8)
     loaded = np.unique(np.concatenate([np.nonzero(fx[0::3])[0], np.nonzero(fs[2::3])[0]]))
     n = pr.depth_from_contour(m.nodes[loaded, :2], st)
-    assert n.min() > -1e-3 and n.max() < 1.0 + 1e-3
+    sag = (pr.H0 * 2.0) ** 2 / (8.0 * pr.R_SLOT)  # level -1: h = 2 H0
+    assert n.min() > -sag - 1e-3 and n.max() < 1.0 + 1e-3
     assert m.nodes[loaded, 2].min() > 1.9 - 1.0 - 1e-3

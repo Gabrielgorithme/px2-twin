@@ -3,5 +3,3 @@ networkx
 trimesh==5.2.2
 websocket-client==1.9.2
 manifold3d
-triangle
-pyamg
