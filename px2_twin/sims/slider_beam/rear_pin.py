@@ -150,9 +150,9 @@ class BeamSystem:
         return np.concatenate([self.g.y[:-1], self.g.y[1:]])
 
 
-def _support_nodes(g: Grid, design: DesignSpec, kind: str) -> list[int]:
+def _support_nodes(g: Grid, design: DesignSpec, kind: str, support_y: float | None = None) -> list[int]:
     p0, p1 = design.plates_sliders.plate_y_band
-    ys = {"inner": p0, "outer": p1, "centre": 0.5 * (p0 + p1)}[kind]
+    ys = {"inner": p0, "outer": p1, "centre": 0.5 * (p0 + p1)}[kind] if support_y is None else support_y
     return [int(np.argmin(np.abs(g.y - s))) for s in (-ys, ys)]
 
 
@@ -173,7 +173,9 @@ class RearPinModel:
 
     def __init__(self, design: DesignSpec, dy: float | None = None,
                  midarm_bands: tuple[tuple[float, float], ...] = CAD_MIDARM_BANDS,
-                 supports: tuple[str, ...] = tuple(SUPPORTS)):
+                 supports: tuple[str, ...] = tuple(SUPPORTS), support_y: float | None = None):
+        """support_y: put every x support at |y| = support_y instead of the plate faces (study alternatives
+        only, e.g. a carriage-fixed sleeve reaching to the midarm)."""
         self.design = design
         ps = design.plates_sliders
         self.dy = float(design.solver.beam_dy_mm if dy is None else dy)
@@ -209,7 +211,7 @@ class RearPinModel:
         self._x_fl = {}
         for name in supports:
             kind, clamp = SUPPORTS[name]
-            nodes = _support_nodes(g, design, kind)
+            nodes = _support_nodes(g, design, kind, support_y)
             sys_ = self.x_sys[name] = BeamSystem(g, np.zeros(len(g.y)), nodes, nodes if clamp else [])
             self._x_mid[name] = sys_.solve(self.mid_unit)["M"]
             self._x_fl[name] = [sys_.solve(f)["M"] for f in self.flank_unit]
