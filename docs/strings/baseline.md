@@ -221,7 +221,7 @@ Each position with the holder that has the string there. Full draw is the CAD Lo
 
 Forces scale with E to 6 × 10⁻¹³ and the strains are identical across E (`E_scaling_rear_stop_hook_outer`). Positions, strains and cam rotation are E-free. On the hooks the slope up to the rear stop is 12.4 N/mm at E 35 (outer face); the curve is still rising at the rear stop, so the over-travel peak sits at the rear stop.
 
-**The cam track changes segment inside the over-travel** (audit O3). The primary string peels off the R6 corner as the cam winds; the corner meets the flat at 180°. On the hooks at the outer face the tangent point is at 179.94° at −185.440, on the flat by −185.643 and on the R33 arc from −186.143. From there the slope drops from 12.4 to 11.7 N/mm (E 35): the force keeps rising, more slowly. The solver follows it, and the values hold under step halving (8.6). On the nut and on the CAD Load kink the string stays on the corner over the whole range. Whether the real groove is cut as the twin's track there is CAD-11's read (request CAD-1796092216).
+**The cam track changes segment inside the over-travel** (audit O3). The primary string peels off the R6 corner as the cam winds; the corner meets the flat at 180°. On the hooks at the outer face the tangent point is at 179.94° at −185.440, on the flat by −185.643 and on the R33 arc from −186.143. From there the slope drops from 12.4 to 11.7 N/mm (E 35): the force keeps rising, more slowly. The solver follows it, and the values hold under step halving (8.6). On the nut and on the CAD Load kink the string stays on the corner over the whole range. The part has these grooves: the flat at 180° and the R33 are grooved (CAD-11, `2026-12-01_cam_grooves_hooks.json` `cam.primary_track.flat_at_180`), so no groove ends in this range.
 
 ### 8.4 Values above a limit
 
@@ -614,8 +614,8 @@ At the kink each 1.9 mm PlateSliderV3 takes Tp (1 − |u_y|) along y towards the
 
 These reproduce the auditor's 245–264 N (E 35, −185.440), 271 N (−186.320) and 280–310 N (E 40).
 
-**What backs the plate at seat height.** Source: CAD-11 branch, `between_and_behind_hook_plates.side_load_backing_at_seat_height` (CAD geometry, not merged).
-- The SliderSpacer compression strut (gap 0 to the plate inner faces, clamped by the M3×20) has its nearest edge 4.84 mm forward of the seat and its lower edge 2.89 mm above it.
+**What backs the plate at seat height.** Source: `data/cad_snapshots/2026-12-01_cam_grooves_hooks.json` (CAD-11, merged), `between_and_behind_hook_plates.side_load_backing_at_seat_height` (CAD geometry).
+- The SliderSpacer compression strut (gap 0 to the plate inner faces, clamped by the M3×20) has its nearest edge 4.84 mm forward of the seat and its lower edge 2.728 mm above it (least gap to the cord 5.605 mm at the notch-bottom seat, 5.327 mm at the no-sliding seat).
 - The body MidPlate is 0.6 mm inside the plate inner face, with its top 1.669 mm below the notch bottom.
 - Gabriel: nothing between the plates at string height.
 
@@ -625,15 +625,13 @@ So the load enters the plate as an out-of-plane edge load at the notch, carried 
 - σ = 6PL/(b t²) = 6P/(k t²), independent of L;
 - tip deflection δ = 4PL²/(k E t³).
 
-Spans bracketed by CAD-11: 1.669 (body top), 2.5 (handoff seat), 2.89 (spacer lower edge), 5.64 (spacer corner).
+Spans bracketed by CAD-11: 1.669 (body top), 2.5 (handoff seat), 2.728 (spacer lower edge), 5.556 (spacer corner).
 
-Audit CAD-11.1 F2 (read from the STEP by the auditor) puts the SliderSpacer lower edge at 2.728 above the notch bottom, not 2.89, and its corner at 5.56, not 5.64 (audit STR-12.2 O2). σ does not depend on L; the deflection at the corner becomes 0.081 mm instead of 0.083. Nothing concluded below changes. The spans here stay CAD-11's until its rework merges.
-
-| E, position | P per plate N | σ k = 2 / k = 1 MPa, t 1.9 | δ at L 5.64, 6061, k = 1 |
+| E, position | P per plate N | σ k = 2 / k = 1 MPa, t 1.9 | δ at L 5.556, 6061, k = 1 |
 |---|---|---|---|
-| 35, full draw | 250.9 | 208.5 / 417.0 | 0.068 mm |
-| 35, rear stop −186.320 | 271.0 | 225.2 / 450.5 | 0.073 mm |
-| 40, rear stop −186.320 | 309.7 | 257.4 / 514.8 | 0.083 mm |
+| 35, full draw | 250.9 | 208.5 / 417.0 | 0.066 mm |
+| 35, rear stop −186.320 | 271.0 | 225.2 / 450.5 | 0.071 mm |
+| 40, rear stop −186.320 | 309.7 | 257.4 / 514.8 | 0.081 mm |
 
 Yield, `assumed` (handbook, not tested). Sources: ASM Aerospace Specification Metals / MatWeb data sheets, ASTM B209.
 - 6061-T6: 276 MPa typical; T651 plate minimum 240 MPa.
@@ -641,7 +639,7 @@ Yield, `assumed` (handbook, not tested). Sources: ASM Aerospace Specification Me
 
 **The CAD assigns 6061-T6 to PlateSliderV3** (docs/cad/CAD_CHANGES_2026-12-01.md §10, "as assigned, not corrected").
 
-- **Deflection is not the risk.** It is at most 0.083 mm, against a 3.0 mm notch and the 0.6 mm gap to the MidPlate. The string cannot ride off the seat through plate deflection, and the MidPlate is never reached, so it gives no backing.
+- **Deflection is not the risk.** It is at most 0.081 mm, against a 3.0 mm notch and the 0.6 mm gap to the MidPlate. The string cannot ride off the seat through plate deflection, and the MidPlate is never reached, so it gives no backing.
 - **Stress is.** On 6061-T6, the upper bound (417–515 MPa) is past yield at every E, even at full draw. The lower bound (209–257 MPa) is under the typical yield but reaches the 240 MPa minimum at E 40. On 7075-T6, the upper bound is 450 MPa at E 35 (minimum 455) and 515 MPa at E 40, past the 503 typical. **On the material the CAD assigns, the notch edge may yield locally at the nominal E.** This is a hand bracket with a factor 2 between its bounds. It needs either a better model (plate FE) or margin that covers the upper bound.
 
 Alternatives at E 40, rear stop:
