@@ -2793,16 +2793,19 @@ def _true_corner_latch(frames: list[LatchFrame]) -> dict[str, float]:
 
 
 def _corner_measure(frames: list[LatchFrame], geom: dict[str, Any], break_deg: float | None,
-                    held_fraction: float | None) -> dict[str, Any]:
+                    held_fraction: float | None, vert: dict[str, Any] | None = None) -> dict[str, Any]:
     """The corner measure latch_corner_contact reads: per contact, the true-feature distance where the frames carry
-    it, else the vertex measure (each entry says which, 'measure')."""
-    vert = _worst_corner_contact(frames, geom, break_deg, held_fraction)
+    it, else the vertex measure (each entry says which, 'measure'). The vertex measure (the expensive part: corner
+    search on the CORNER_EXPORT_K outlines at every frame) is computed only if a contact lacks the true distance,
+    or taken from `vert` when the caller has it for the same frames, break and window."""
     true = _worst_true_corner(frames, break_deg, held_fraction)
+    if vert is None and any(true[k] is None for k in ("ns", "st")):
+        vert = _worst_corner_contact(frames, geom, break_deg, held_fraction)
     out: dict[str, Any] = {}
     for key in ("ns", "st"):
         if true[key] is not None:
             out[key] = true[key]
-        elif vert[key] is not None:
+        elif vert is not None and vert[key] is not None:
             out[key] = {**vert[key], "measure": "vertex"}
         else:
             out[key] = None
@@ -3044,9 +3047,9 @@ class LatchContactSim(SimModule):
         geom, corner_export = _corner_geometry(design, geom)
         # TRIG-20: the check reads _corner_measure (true features where the spec has them, else vertices); the
         # vertex measure is still computed and reported (corner_vertex_*).
-        corner_all = _corner_measure(frames, geom, None, None)
-        corner = _corner_measure(frames, geom, res["sear_break_deg"], R4_HELD_FRACTION)
         corner_v = _worst_corner_contact(frames, geom, res["sear_break_deg"], R4_HELD_FRACTION)
+        corner = _corner_measure(frames, geom, res["sear_break_deg"], R4_HELD_FRACTION, vert=corner_v)
+        corner_all = _corner_measure(frames, geom, None, None)
         latched_fr = [f for f in frames if f.phase == "pull_away" and f.contact_ns_B is not None]
         corner_latch_v = contact_corner_distances(latched_fr[-1], geom) if latched_fr else {}
         corner_latch_t = _true_corner_latch(frames)
