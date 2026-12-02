@@ -1,5 +1,5 @@
-# PX2 — 2026-12-02 07:00
-60 tasks done; nothing has changed since CAD-14 (hook plates to 7075-T6) merged at 06:50. Every loop on Winder is now stopped, including STR (STR-16) and TRIG (TRIG-14), so only MSI's CAD loop and auditor are up, and both are idle. TRIG-03 still needs your pick on the nut insert.
+# PX2 — 2026-12-02 07:15
+60 tasks done; nothing has changed since CAD-14 (hook plates to 7075-T6) merged at 06:50. Every loop on Winder is stopped (last, TRIG, at 06:43), so only MSI's CAD loop and auditor are up, and both are idle. TRIG-03 still needs your pick on the nut insert.
 
 Full history: `ops/decisions/SUP.md`.
 
