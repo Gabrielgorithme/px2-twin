@@ -3153,6 +3153,25 @@
     "the report names the scripts that read the old git-ignored path (docs/trigger_v2/viz/load.py, docs/trigger_v3/convergence_study.py) and files a request to their owner to point at data/review_runs/; CORE does not edit them"
    ],
    "notes": "SUP 2026-12-01 22:45. Held by the wrap-up: reproducibility, not on Gabriel's lists, blocks no listed merge today."
+  },
+  {
+   "id": "CORE-37",
+   "lane": "CORE",
+   "title": "Register the bolt sim's CAD inputs in core/validation.py CAD_INPUTS",
+   "priority": 1,
+   "deps": [],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/core/validation.py (one new CAD_INPUTS entry 'bolt')",
+    "ops/reports/CORE-37.md"
+   ],
+   "acceptance": [
+    "request CORE-1796168982 from BAL: add \"bolt\": [\"data/cad_snapshots/2026-12-01_asbuilt.json\", \"data/cad_exports/*{mass_properties.json}/**\"] (or the exact globs the package reads: design.NUT_SNAPSHOT, NutV2 latch_polygons, and the BoltGuide, BoltSpring, Bolt transforms and meshes of the newest export via shot_energy.masses.latest_cad_export()), same pattern as shot_energy",
+    "tests/test_validation.py::test_cad_inputs_cover_the_cad_files_sims_name passes on main with the entry, and on a scratch merge of main + this branch + task/BAL-05 (which carries BAL-08's px2_twin/sims/bolt); the report gives both runs",
+    "if any other test objects to an entry for a package not yet on main, the report says which and how it is resolved without editing that test or its check; nothing existing in CAD_INPUTS or any test is changed or loosened",
+    "full suite green"
+   ],
+   "notes": "SUP 2026-12-02 01:20. Not held by the wrap-up: it strictly blocks the merge of BAL-08 (unparked by Gabriel, request SUP-1796167662) and BAL-05. CORE is idle until STR-12 merges for TRIG-22."
   }
  ],
  "parked_for_gabriel": [

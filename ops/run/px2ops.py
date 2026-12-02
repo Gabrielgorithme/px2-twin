@@ -632,6 +632,7 @@ def c_merge_audited(a):
         with Lock("merge", wait_s=7200, stale_s=7200):
             d = _merge_clone()
             outcome = ("rework", "could not push the merge; resubmit")
+            timed_out = False
             tested = a.skip_tests
             for _ in range(4):
                 git(["fetch", "origin"], cwd=d)
@@ -667,7 +668,8 @@ def c_merge_audited(a):
                                            timeout=local_cfg().get("test_timeout_s", 1800))
                         ok, out = r.returncode == 0, (r.stdout + r.stderr)[-1500:]
                     except subprocess.TimeoutExpired:
-                        ok, out = False, "test suite timed out"
+                        timed_out = True
+                        break
                     if not ok:
                         outcome = ("rework", "tests fail on main after merge:\n" + out)
                         break
@@ -676,10 +678,14 @@ def c_merge_audited(a):
                     outcome = ("done", "merged into main")
                     break
                 time.sleep(3)  # main moved (ops files from the other PC): redo the merge on top of it, no need to retest
+        if timed_out:
+            event("info", f"merge {tid}: test suite timed out; leaving in audited for next merge pass")
+            break
         set_state(tid, outcome[0], "SUP", outcome[1])
         if outcome[0] == "done":
             merged.append(tid)
             event("milestone", f"{tid} done: {t['title']}")
+        break
     print(json.dumps({"merged": merged}))
 
 

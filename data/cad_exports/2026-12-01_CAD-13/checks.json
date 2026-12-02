@@ -1,0 +1,187 @@
+[
+ {
+  "name": "holder_hole_2.5_to_3.1",
+  "pass": true,
+  "detail": "D2@Sketch4@FrontLimbHolder 2.5 -> 3.1"
+ },
+ {
+  "name": "cushion_hole_3.1_to_2.5",
+  "pass": true,
+  "detail": "D4@Sketch1@LimbCushion 3.1 -> 2.5"
+ },
+ {
+  "name": "cushion_counterbore_removed",
+  "pass": true,
+  "detail": "before: Cut-Extrude1 dia 6.0 x 4.0; after features: ['Right Plane', 'Origin', 'Sketch1', 'Boss-Extrude1', 'Fillet1', 'Fillet2']"
+ },
+ {
+  "name": "cushion_thickness_unchanged_7.5",
+  "pass": true,
+  "detail": "D1@Boss-Extrude1 7.5"
+ },
+ {
+  "name": "holder_3.0_thick_at_the_M3_holes",
+  "pass": true,
+  "detail": "2 holes dia 3.1, z span 3.0"
+ },
+ {
+  "name": "cushion_flat_area_grows",
+  "pass": true,
+  "detail": "9.394 -> 29.662 mm2"
+ },
+ {
+  "name": "screw_is_M3x8",
+  "pass": true,
+  "detail": "shank 8.0, head 3.0"
+ },
+ {
+  "name": "upper_left_screw_on_the_old_axis",
+  "pass": true,
+  "detail": "axis offset 0.000058 mm"
+ },
+ {
+  "name": "upper_left_head_underside_on_holder_outer_face",
+  "pass": true,
+  "detail": "underside n 12.5000, holder outer face n 12.5"
+ },
+ {
+  "name": "upper_left_tip_in_TPU_not_past_cushion_flat",
+  "pass": true,
+  "detail": "tip n 4.5000, cushion n 2.0..9.5"
+ },
+ {
+  "name": "upper_left_tip_clear_of_limb_seated_on_crown",
+  "pass": true,
+  "detail": "1.6500 mm"
+ },
+ {
+  "name": "lower_left_screw_on_the_old_axis",
+  "pass": true,
+  "detail": "axis offset 0.000027 mm"
+ },
+ {
+  "name": "lower_left_head_underside_on_holder_outer_face",
+  "pass": true,
+  "detail": "underside n 12.5000, holder outer face n 12.5"
+ },
+ {
+  "name": "lower_left_tip_in_TPU_not_past_cushion_flat",
+  "pass": true,
+  "detail": "tip n 4.5000, cushion n 2.0..9.5"
+ },
+ {
+  "name": "lower_left_tip_clear_of_limb_seated_on_crown",
+  "pass": true,
+  "detail": "1.6500 mm"
+ },
+ {
+  "name": "upper_right_screw_on_the_old_axis",
+  "pass": true,
+  "detail": "axis offset 0.000058 mm"
+ },
+ {
+  "name": "upper_right_head_underside_on_holder_outer_face",
+  "pass": true,
+  "detail": "underside n 12.5000, holder outer face n 12.5"
+ },
+ {
+  "name": "upper_right_tip_in_TPU_not_past_cushion_flat",
+  "pass": true,
+  "detail": "tip n 4.5000, cushion n 2.0..9.5"
+ },
+ {
+  "name": "upper_right_tip_clear_of_limb_seated_on_crown",
+  "pass": true,
+  "detail": "1.6500 mm"
+ },
+ {
+  "name": "lower_right_screw_on_the_old_axis",
+  "pass": true,
+  "detail": "axis offset 0.000027 mm"
+ },
+ {
+  "name": "lower_right_head_underside_on_holder_outer_face",
+  "pass": true,
+  "detail": "underside n 12.5000, holder outer face n 12.5"
+ },
+ {
+  "name": "lower_right_tip_in_TPU_not_past_cushion_flat",
+  "pass": true,
+  "detail": "tip n 4.5000, cushion n 2.0..9.5"
+ },
+ {
+  "name": "lower_right_tip_clear_of_limb_seated_on_crown",
+  "pass": true,
+  "detail": "1.6500 mm"
+ },
+ {
+  "name": "drawn_limb_clear_Load_and_Preload",
+  "pass": true,
+  "detail": "Load min 2.2052, Preload min 2.052"
+ },
+ {
+  "name": "M3x8_is_the_longest_stock_length_that_clears",
+  "pass": true,
+  "detail": "{\"M3x4\": 5.65, \"M3x6\": 3.65, \"M3x8\": 1.65, \"M3x10\": -0.35, \"M3x12\": -2.35}"
+ },
+ {
+  "name": "FrontLimbHolder-1_pose_unchanged_vs_CAD01",
+  "pass": true,
+  "detail": "max dT 0.000000 mm"
+ },
+ {
+  "name": "FrontLimbHolder-2_pose_unchanged_vs_CAD01",
+  "pass": true,
+  "detail": "max dT 0.000000 mm"
+ },
+ {
+  "name": "LimbCushion-1_pose_unchanged_vs_CAD01",
+  "pass": true,
+  "detail": "max dT 0.000000 mm"
+ },
+ {
+  "name": "LimbCushion-2_pose_unchanged_vs_CAD01",
+  "pass": true,
+  "detail": "max dT 0.000000 mm"
+ },
+ {
+  "name": "LimbCushion-3_pose_unchanged_vs_CAD01",
+  "pass": true,
+  "detail": "max dT 0.000000 mm"
+ },
+ {
+  "name": "LimbCushion-4_pose_unchanged_vs_CAD01",
+  "pass": true,
+  "detail": "max dT 0.000000 mm"
+ },
+ {
+  "name": "landmark_parts_unmoved_so_CAD01_residuals_hold",
+  "pass": true,
+  "detail": "{\"A. Slider-1/NutV2-1\": 0.0, \"A. Slider-1/TriggerLeft-1\": 0.0, \"A. Arm-1/PlateArm-1\": 0.0, \"A. Slider-1/Sear-1\": 0.0}"
+ },
+ {
+  "name": "material_unchanged",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "whats_wrong_only_the_known_MirrorA_Cam_warning",
+  "pass": true,
+  "detail": "{\"px2_whats_wrong_after\": [[\"MirrorA. Cam-3\", 1, true]], \"px2_mate_errors_after\": [], \"ariser_whats_wrong_after\": {\"Load\": [], \"Preload\": []}}"
+ },
+ {
+  "name": "only_the_screws_moved",
+  "pass": true,
+  "detail": "the two midarm plates are CAD-03's 0.5 mm centring (A. Arm saved before this task), not this edit"
+ },
+ {
+  "name": "interference_only_thread_in_pilot",
+  "pass": true,
+  "detail": "{\"M3x8-1|LimbCushion-1\": \"thread in the dia 2.5 pilot (intended)\", \"M3x8-2|LimbCushion-2\": \"thread in the dia 2.5 pilot (intended)\", \"M3x8-3|LimbCushion-4\": \"thread in the dia 2.5 pilot (intended)\", \"M3x8-4|LimbCushion-3\": \"thread in the dia 2.5 pilot (intended)\"}"
+ },
+ {
+  "name": "backup_zip_testzip_clean",
+  "pass": true,
+  "detail": "{\"zip\": \"OneDrive/PX2/_backups/PX2_backup_2026-12-01_CAD-13_SW.zip\", \"files\": 157, \"testzip\": null, \"bytes\": 56339346}"
+ }
+]

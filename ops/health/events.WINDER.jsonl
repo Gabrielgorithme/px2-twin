@@ -82,3 +82,5 @@
 {"t": "2026-12-01T23:05:24+01:00", "pc": "WINDER", "kind": "info", "text": "BAL-11 (WINDER): full pytest suite at 111 tests after ~20 min (about 34 python processes running); expect over 90 min"}
 {"t": "2026-12-01T23:15:59+01:00", "pc": "WINDER", "kind": "blocker", "text": "STR-14 parked after 4 failed audits"}
 {"t": "2026-12-01T23:16:30+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W (TRIG-14 audit #2, WINDER): pytest of px2_twin/sims/latch_contact alone (76 tests) took about 20 min under load; full suite not rerun for that reason"}
+{"t": "2026-12-02T01:05:16+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W2 (STR-12 audit 4, WINDER): full pytest suite took 43 min 16 s (00:11-00:54), 565 passed 1 skipped; ~13-15 python processes on the PC, my own engine dumps ran alongside for ~15 min"}
+{"t": "2026-12-02T02:06:19+01:00", "pc": "WINDER", "kind": "blocker", "text": "TRIG-03 parked after 4 failed audits"}
