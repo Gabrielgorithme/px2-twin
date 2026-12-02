@@ -2,7 +2,7 @@
  "schema": 1,
  "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its code (package and imported px2_twin modules) and the CAD they ran on; audits newest merge first. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
  "generated_from": {
-  "ref": "63e82233c2b1c73b33d3e844e8e3a2f93dc3194d",
+  "ref": "d2995f31f6ed11a79ccb8963944083c448039bd8",
   "states": "ops/state/*.json (state done)",
   "audits": "ops/audits/<task>.<n>.md (PASS)",
   "board": "ops/BOARD.json (lanes.<lane>.owns, tasks[].audits_sims)"
@@ -401,10 +401,10 @@
   "latch_contact": {
    "audits": [
     {
-     "task": "TRIG-20",
-     "audit_report": "ops/audits/TRIG-20.1.md",
-     "commit": "216b3db1327b09c1845988a21d75f7d186038ef4",
-     "merged_as": "898e2d56a006a879c47557187525aea79d762d6e",
+     "task": "TRIG-14",
+     "audit_report": "ops/audits/TRIG-14.4.md",
+     "commit": "56bd0dee6ee702b094faa4f1e0971fd14464a18b",
+     "merged_as": null,
      "credited_by": "lane TRIG owns the package"
     }
    ],
@@ -429,83 +429,87 @@
    "files": {
     "px2_twin/sims/latch_contact/__init__.py": {
      "sha256": "c3ac3ffc656370d4143f1b1d6ce9b11108c6a4cb84b2951ed09c7acda4cb23f7",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/asbuilt_geometry.py": {
      "sha256": "9398f13280c921e56c14f10098da2e1556bc6c7d4fb1cc6499c57da39dc1ee7f",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/profile_spec.py": {
      "sha256": "3e20cf6839523fec6e9eeaad05424c35c79fc2752a2dad256dbb4223d8394f06",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/schema.py": {
      "sha256": "5ca716742f59ee9aa920d1317d636a3e83332bc37f2d9c51c4aafffdeccbc8a6",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/sim.py": {
      "sha256": "881b8cec7da010a2a697ce2416dc49c2bdcbc75a647980e4a72715508bae48c9",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/test_asbuilt_geometry.py": {
      "sha256": "4f223c8c27ede592ddb4d931c6f73ab6fcf9584c1afadcd19eee16f04354311f",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/test_sim.py": {
      "sha256": "14ab743d8352bf420a7023bb45959609eaebc18d94ac7b2f9123fc6dacff0dad",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/test_trig01.py": {
      "sha256": "3613efed804a34c81eef194642e9632739042de242fadd473c980e4ed9a45dff",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/test_trig11.py": {
      "sha256": "b29ff33f4ac8bb45eef261a308b0794a38872a721141a40c87319e85250ddae0",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/test_trig12.py": {
      "sha256": "377e8054783ec6d61f55aa52dd6b9cc05abf2985f3035afa222e4309503d847f",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
+    },
+    "px2_twin/sims/latch_contact/test_trig14.py": {
+     "sha256": "ac55009f1fa650f90f3c043c03ea31d439ba2b9b0745e5f2d85051a956a84027",
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/test_trig18.py": {
      "sha256": "88783bf71a53525f4033164d93f77c185fda94be5a44f37c3046840c2bf5d79e",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/test_trig20.py": {
      "sha256": "4324fc6c908523964fbb5e6d0c242c6374365dd292bcfd3dae9c1af113adf801",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/test_twin_fixes.py": {
      "sha256": "869c09c4ed5c7e8b3bd6b1d27f62cce2b9f399572fc5754c5a1c2f2f64a49a2c",
-     "task": "TRIG-20"
+     "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/trigger_v3.py": {
-     "sha256": "d5441734cf7db95d513d6aedbaf3f8515e78a7f1c7a97b0ffcfa0c6ee782a92c",
-     "task": "TRIG-20"
+     "sha256": "d2e70703c4d3a9d5704309b230f953a3ded2a0d9ebfc53fa7762425d6d45eef2",
+     "task": "TRIG-14"
     },
     "px2_twin/__init__.py": {
      "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
-     "task": "TRIG-20",
+     "task": "TRIG-14",
      "via": "import"
     },
     "px2_twin/core/__init__.py": {
      "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
-     "task": "TRIG-20",
+     "task": "TRIG-14",
      "via": "import"
     },
     "px2_twin/core/cad_import.py": {
      "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
-     "task": "TRIG-20",
+     "task": "TRIG-14",
      "via": "import"
     },
     "px2_twin/core/frames.py": {
      "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
-     "task": "TRIG-20",
+     "task": "TRIG-14",
      "via": "import"
     },
     "px2_twin/sims/__init__.py": {
      "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
-     "task": "TRIG-20",
+     "task": "TRIG-14",
      "via": "import"
     }
    }
