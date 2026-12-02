@@ -1,0 +1,847 @@
+{
+ "note": "STR-03 build pick on STR-14's cam D. Forces, energies, strains simulated (draw_force 1.4.0 with cam_polylines; hand force carriage_statics on the hooks, y 10.0 outer / 8.1 inner); E assumed 35 (30-40, exact scaling); eta 0.65 assumed (DESIGN_LOCK). Comparison rows are STR-14's (cam_proposal_metrics.json), not re-solved.",
+ "base_preset": "asbuilt_2026_12_01_gabriel_limits",
+ "cam": {
+  "kind": "variant",
+  "s_p": 1.0,
+  "h_s": 11.0,
+  "h_e": 11.0,
+  "lead_from": -240.0
+ },
+ "builds": {
+  "pick": {
+   "preset": "str03_pick_camD_30x5",
+   "width": 30.0,
+   "row": {
+    "ok": true,
+    "width": 30.0,
+    "mode": "stadium",
+    "dLp": 65.76277312409948,
+    "dLs": 0.0,
+    "Lp": 230.57265037520054,
+    "Ls": 170.85303842123972,
+    "Lp0": 164.80987725110106,
+    "Ls0": 170.85303842123972,
+    "peak_N": 333.87262955513944,
+    "dU_J": 15.236610087855862,
+    "stroke": 140.99244897497152,
+    "fill": 0.3236768822315866,
+    "strain_bend_full": 0.7634481372975529,
+    "strain_total_full": 0.7700043545689436,
+    "strain_bend_peak": 0.7634481372975529,
+    "brace_strain": 0.19576972656499295,
+    "brace_Tp": 32.01811643498768,
+    "brace_Ts": 81.06687174400416,
+    "rot": 104.13282628982208,
+    "W_minus_dU": 0.0017410378579061359,
+    "U_brace": 0.9111783845558825,
+    "U_full": 16.147788472411744,
+    "eta_full": 0.4669043308568373,
+    "eta_dU": 0.4405581141808433,
+    "latched_N": 331.0886376673346,
+    "latched_dU": 15.06771348983875,
+    "latched_strain_total": 0.7665170823919787,
+    "n_pts": 278,
+    "n_ov": 7,
+    "ov_note": "solved to string x -186.320 = rear stop -183.520 + min(carriage.hx -2.800, latch_contact seat dx -1.914), string bent at y 10.000",
+    "ov_peak_N": 388.0208113316214,
+    "ov_strain_total": 0.819369227677682,
+    "prim_s": [
+     88.0315263172591,
+     95.39342169051513
+    ],
+    "prim_track_len": 108.26421836348628,
+    "cab_s": [
+     18.24744752560135,
+     37.17072644104003
+    ],
+    "cab_track_len": 65.27529989980809,
+    "cab_normal_deg": [
+     -144.8891786179931,
+     -46.323337679271454
+    ],
+    "dp": [
+     25.325312081041126,
+     30.823336876442795
+    ],
+    "ds": [
+     10.999985760443167,
+     10.999992805493518
+    ],
+    "brace_axle": [
+     -70.50149585513921,
+     125.4347281801873
+    ],
+    "brace_phi": 278.74136692930017,
+    "full_axle": [
+     -65.08110192991381,
+     84.96568750157378
+    ],
+    "full_phi": 174.6085406394781,
+    "brace_x": -42.65055102502849,
+    "catch_margin_mm": 4.640551025028493,
+    "Ts_full_N": 501.4626292171945,
+    "Tp_full_N": 179.77417676154306,
+    "Ts_ov_max_N": 560.0947866294579,
+    "Tp_ov_max_N": 203.287264398818,
+    "ov_kink_y": 10.0,
+    "hand_points_N": 83.31210446147396,
+    "hand_points_at_draw_mm": 113.17119650164939,
+    "hooks_10": {
+     "ok": true,
+     "kink_y": 10.0,
+     "hand_peak_N": 92.35982709815075,
+     "hand_peak_draw_mm": 112.69964984955918,
+     "hand_peak_in": "draw",
+     "hand_rear_stop_N": 53.828262106775995,
+     "F_rear_stop_N": 388.02081133162113,
+     "rear_stop_string_x": -186.32000000000002,
+     "F_full_N": 370.72629545974286,
+     "strain_total_full": 0.8003741324090378,
+     "ov_strain_total": 0.8193692276776826,
+     "dU_J": 16.831271794867593,
+     "brace_x": -42.65055102502849
+    },
+    "hooks_8.1": {
+     "ok": true,
+     "kink_y": 8.1,
+     "hand_peak_N": 89.54378115520645,
+     "hand_peak_draw_mm": 113.17119650164939,
+     "hand_peak_in": "draw",
+     "hand_rear_stop_N": 52.13646333375853,
+     "F_rear_stop_N": 375.8254866671557,
+     "rear_stop_string_x": -186.32000000000002,
+     "F_full_N": 359.2264544494881,
+     "strain_total_full": 0.7911880351921046,
+     "ov_strain_total": 0.8100220802087469,
+     "dU_J": 16.334894983542725,
+     "brace_x": -42.65055102502849
+    },
+    "hand_N": 92.35982709815075,
+    "hand_at_draw_mm": 112.69964984955918,
+    "spec": {
+     "kind": "variant",
+     "s_p": 1.0,
+     "h_s": 11.0,
+     "h_e": 11.0,
+     "lead_from": -240.0
+    },
+    "valid": true,
+    "reject": "",
+    "runtime_s": 28.180328130722046
+   },
+   "at_E": {
+    "30": {
+     "peak_full_nut_kink_N": 286.1765396186909,
+     "latched_on_nut_N": 283.79026085771534,
+     "full_on_hooks_N": 317.765396108351,
+     "rear_stop_on_hooks_N": 332.5892668556755,
+     "hand_hooks_outer_N": 79.16556608412921,
+     "hand_hooks_inner_N": 76.75181241874837,
+     "dU_full_J": 13.059951503876452,
+     "dU_latched_J": 12.915182991290356,
+     "Tp_full_N": 154.09215150989405,
+     "Tp_rear_stop_N": 174.2462266275583,
+     "Ts_full_N": 429.82511075759527,
+     "Ts_rear_stop_N": 480.0812456823924
+    },
+    "35": {
+     "peak_full_nut_kink_N": 333.87262955513944,
+     "latched_on_nut_N": 331.0886376673346,
+     "full_on_hooks_N": 370.72629545974286,
+     "rear_stop_on_hooks_N": 388.0208113316214,
+     "hand_hooks_outer_N": 92.35982709815075,
+     "hand_hooks_inner_N": 89.54378115520645,
+     "dU_full_J": 15.236610087855862,
+     "dU_latched_J": 15.06771348983875,
+     "Tp_full_N": 179.77417676154306,
+     "Tp_rear_stop_N": 203.287264398818,
+     "Ts_full_N": 501.4626292171945,
+     "Ts_rear_stop_N": 560.0947866294579
+    },
+    "40": {
+     "peak_full_nut_kink_N": 381.5687194915879,
+     "latched_on_nut_N": 378.38701447695377,
+     "full_on_hooks_N": 423.68719481113465,
+     "rear_stop_on_hooks_N": 443.4523558075673,
+     "hand_hooks_outer_N": 105.55408811217228,
+     "hand_hooks_inner_N": 102.3357498916645,
+     "dU_full_J": 17.41326867183527,
+     "dU_latched_J": 17.220243988387143,
+     "Tp_full_N": 205.45620201319207,
+     "Tp_rear_stop_N": 232.3283021700777,
+     "Ts_full_N": 573.1001476767937,
+     "Ts_rear_stop_N": 640.1083275765233
+    }
+   },
+   "bolts": [
+    {
+     "bolt_gr": 154.0,
+     "bolt_g": 9.98,
+     "eta_lock": 0.65,
+     "at_bolt_full_J": 9.903796557106311,
+     "at_bolt_latched_J": 9.794013768395189,
+     "margin_to_floor_J": -1.0962034428936889,
+     "evidence_eta_low_mid_high": [
+      0.35,
+      0.54,
+      0.86
+     ],
+     "evidence_at_bolt_J": [
+      5.332813530749552,
+      8.227769447442165,
+      13.103484675556041
+     ],
+     "note": null
+    },
+    {
+     "bolt_gr": 250.0,
+     "bolt_g": 16.2,
+     "eta_lock": 0.65,
+     "at_bolt_full_J": 9.903796557106311,
+     "at_bolt_latched_J": 9.794013768395189,
+     "margin_to_floor_J": -1.0962034428936889,
+     "evidence_eta_low_mid_high": [
+      0.55,
+      0.7,
+      0.86
+     ],
+     "evidence_at_bolt_J": [
+      8.380135548320725,
+      10.665627061499103,
+      13.103484675556041
+     ],
+     "note": null
+    },
+    {
+     "bolt_gr": 400.0,
+     "bolt_g": 25.92,
+     "eta_lock": 0.65,
+     "at_bolt_full_J": 9.903796557106311,
+     "at_bolt_latched_J": 9.794013768395189,
+     "margin_to_floor_J": -1.0962034428936889,
+     "evidence_eta_low_mid_high": null,
+     "evidence_at_bolt_J": null,
+     "note": "no BAL-06 evidence band at this mass (the bands stop at 260 gr); eta rises with bolt mass in every source, so 250 gr's band is a lower bound here (assumed)"
+    }
+   ],
+   "strings": {
+    "primary": {
+     "twin_path_half_Lp": 230.57265037520054,
+     "delta_over_cad_load_half": 65.76265037520054,
+     "fixed_point_to_throat": 34.85,
+     "half_to_throat": 265.42265037520053,
+     "eye_loop_R4": 37.91248288796167,
+     "finished_centreline_throat_to_throat": 530.8453007504011,
+     "finished_centreline_with_both_eyes": 606.6702665263244,
+     "today_same_convention": 464.1239215510809,
+     "today_cad_body_mm": 461.0
+    },
+    "cable": {
+     "post_centre_to_fixed_point": 160.87,
+     "lead_fixed_point_to_H1": 19.998,
+     "post_centre_to_H1_centre": 180.868,
+     "post_centre_to_throat": 168.868,
+     "throat_from_H1_max": 12.05,
+     "eye_loop_R8": 54.69692754834812,
+     "post_end": "unchanged from today's cable (CableKnob, R 7.5); its loop is the maker's, as today"
+    },
+    "tensioner_slot": {
+     "length_mm": 5.06710962975936,
+     "unit": [
+      -0.9551796494740253,
+      -0.296026750870049
+     ]
+    }
+   },
+   "roots": [
+    {
+     "width": 30.0,
+     "model": "root",
+     "dLp": 65.76277312409948,
+     "peak_N": 335.74781536046686,
+     "dU_J": 15.596609579055208,
+     "W_minus_dU": -0.0019184317903349069,
+     "strain_bend_full": 0.7356444838172558,
+     "strain_total_full": 0.7422410634412258,
+     "peak_strain_s": 20.11269920029661,
+     "ov_strain_total": 0.7924307258329688,
+     "ov_peak_N": 388.502598585177,
+     "latched_N": 333.03038649544015,
+     "brace_x": -42.65758421295894,
+     "brace_Tp": 34.95403558720859,
+     "brace_Ts": 88.50850731112682,
+     "rot": 104.02048492927324,
+     "stroke": 140.98541578704106,
+     "runtime_s": 54.6574821472168
+    },
+    {
+     "width": 30.0,
+     "model": "root+tip",
+     "dLp": 65.76277312409948,
+     "peak_N": 334.59542632435546,
+     "dU_J": 15.548884396940355,
+     "W_minus_dU": -0.00240319788538379,
+     "strain_bend_full": 0.7327951646742809,
+     "strain_total_full": 0.7393686474005426,
+     "peak_strain_s": 20.111880682797107,
+     "ov_strain_total": 0.7892825792181303,
+     "ov_peak_N": 387.13472311584405,
+     "latched_N": 331.89045974935135,
+     "brace_x": -42.646244268656375,
+     "brace_Tp": 34.827179360401786,
+     "brace_Ts": 88.17417675757672,
+     "rot": 104.05444178663907,
+     "stroke": 140.99675573134363,
+     "runtime_s": 54.339271783828735
+    }
+   ],
+   "reproduces_str14": {
+    "dLp": 0.018383668762339767,
+    "dU_J": -0.0054329431159114705,
+    "peak_N": -0.09299342844406056,
+    "hand_N": -0.026646778383081937
+   }
+  },
+  "fallback": {
+   "preset": "str03_fallback_camD_25x5",
+   "width": 25.0,
+   "row": {
+    "ok": true,
+    "width": 25.0,
+    "mode": "stadium",
+    "dLp": 65.75633425846107,
+    "dLs": 0.0,
+    "Lp": 230.56621150956212,
+    "Ls": 170.85303842123972,
+    "Lp0": 164.80987725110106,
+    "Ls0": 170.85303842123972,
+    "peak_N": 274.1624322203445,
+    "dU_J": 12.512017904669646,
+    "stroke": 140.99461614419153,
+    "fill": 0.3236807587096632,
+    "strain_bend_full": 0.7634958271192822,
+    "strain_total_full": 0.7700044673281208,
+    "strain_bend_peak": 0.7634958271192822,
+    "brace_strain": 0.19581349038493542,
+    "brace_Tp": 26.29453454550944,
+    "brace_Ts": 66.57880477113724,
+    "rot": 104.13484703325784,
+    "W_minus_dU": 0.001431997961617526,
+    "U_brace": 0.7484877436971639,
+    "U_full": 13.26050564836681,
+    "eta_full": 0.4669129379017717,
+    "eta_dU": 0.44055808985446865,
+    "latched_N": 271.87627666391853,
+    "latched_dU": 12.373327008417212,
+    "latched_strain_total": 0.7665175402778615,
+    "n_pts": 278,
+    "n_ov": 7,
+    "ov_note": "solved to string x -186.320 = rear stop -183.520 + min(carriage.hx -2.800, latch_contact seat dx -1.914), string bent at y 10.000",
+    "ov_peak_N": 318.62870785178336,
+    "ov_strain_total": 0.8193635865112286,
+    "prim_s": [
+     88.0315263172591,
+     95.39342169051513
+    ],
+    "prim_track_len": 108.26421836348628,
+    "cab_s": [
+     18.24744752560135,
+     37.17072644104003
+    ],
+    "cab_track_len": 65.27529989980809,
+    "cab_normal_deg": [
+     -144.8891786179931,
+     -46.323337679271454
+    ],
+    "dp": [
+     25.327050852232144,
+     30.823340091875295
+    ],
+    "ds": [
+     10.999985760443002,
+     10.999992847517056
+    ],
+    "brace_axle": [
+     -70.50079852291265,
+     125.43192743189297
+    ],
+    "brace_phi": 278.73388269249745,
+    "full_axle": [
+     -65.08102129583325,
+     84.96185132011462
+    ],
+    "full_phi": 174.5990356592396,
+    "brace_x": -42.64838385580849,
+    "catch_margin_mm": 4.638383855808492,
+    "Ts_full_N": 411.77177090876114,
+    "Tp_full_N": 147.62176648859597,
+    "Ts_ov_max_N": 459.91540640204454,
+    "Tp_ov_max_N": 166.9309769232115,
+    "ov_kink_y": 10.0,
+    "hand_points_N": 68.412723485187,
+    "hand_points_at_draw_mm": 113.17293603547144,
+    "hooks_10": {
+     "ok": true,
+     "kink_y": 10.0,
+     "hand_peak_N": 75.84234607669218,
+     "hand_peak_draw_mm": 112.70138213532364,
+     "hand_peak_in": "draw",
+     "hand_rear_stop_N": 44.20182912903338,
+     "F_rear_stop_N": 318.6287078517846,
+     "rear_stop_string_x": -186.32000000000002,
+     "F_full_N": 304.4263013984199,
+     "strain_total_full": 0.8003704791580782,
+     "ov_strain_total": 0.8193635865112301,
+     "dU_J": 13.82152376927404,
+     "brace_x": -42.64838385580849
+    },
+    "hooks_8.1": {
+     "ok": true,
+     "kink_y": 8.1,
+     "hand_peak_N": 73.5299152040246,
+     "hand_peak_draw_mm": 113.17293603547144,
+     "hand_peak_in": "draw",
+     "hand_rear_stop_N": 42.81251811401118,
+     "F_rear_stop_N": 308.613864976651,
+     "rear_stop_string_x": -186.32000000000002,
+     "F_full_N": 294.9826612462641,
+     "strain_total_full": 0.7911855621538917,
+     "ov_strain_total": 0.8100176737938667,
+     "dU_J": 13.41390798350683,
+     "brace_x": -42.64838385580849
+    },
+    "hand_N": 75.84234607669218,
+    "hand_at_draw_mm": 112.70138213532364,
+    "spec": {
+     "kind": "variant",
+     "s_p": 1.0,
+     "h_s": 11.0,
+     "h_e": 11.0,
+     "lead_from": -240.0
+    },
+    "valid": true,
+    "reject": "",
+    "runtime_s": 28.177322149276733
+   },
+   "at_E": {
+    "30": {
+     "peak_full_nut_kink_N": 234.996370474581,
+     "latched_on_nut_N": 233.036808569073,
+     "full_on_hooks_N": 260.9368297700742,
+     "rear_stop_on_hooks_N": 273.1103210158143,
+     "hand_hooks_outer_N": 65.0077252085933,
+     "hand_hooks_inner_N": 63.02564160344966,
+     "dU_full_J": 10.724586775431124,
+     "dU_latched_J": 10.60570886435761,
+     "Tp_full_N": 126.53294270451082,
+     "Tp_rear_stop_N": 143.08369450560983,
+     "Ts_full_N": 352.94723220750956,
+     "Ts_rear_stop_N": 394.2132054874667
+    },
+    "35": {
+     "peak_full_nut_kink_N": 274.1624322203445,
+     "latched_on_nut_N": 271.87627666391853,
+     "full_on_hooks_N": 304.4263013984199,
+     "rear_stop_on_hooks_N": 318.62870785178336,
+     "hand_hooks_outer_N": 75.84234607669218,
+     "hand_hooks_inner_N": 73.5299152040246,
+     "dU_full_J": 12.512017904669646,
+     "dU_latched_J": 12.373327008417212,
+     "Tp_full_N": 147.62176648859597,
+     "Tp_rear_stop_N": 166.9309769232115,
+     "Ts_full_N": 411.77177090876114,
+     "Ts_rear_stop_N": 459.91540640204454
+    },
+    "40": {
+     "peak_full_nut_kink_N": 313.328493966108,
+     "latched_on_nut_N": 310.715744758764,
+     "full_on_hooks_N": 347.91577302676563,
+     "rear_stop_on_hooks_N": 364.14709468775237,
+     "hand_hooks_outer_N": 86.67696694479106,
+     "hand_hooks_inner_N": 84.03418880459954,
+     "dU_full_J": 14.299449033908166,
+     "dU_latched_J": 14.140945152476812,
+     "Tp_full_N": 168.7105902726811,
+     "Tp_rear_stop_N": 190.77825934081312,
+     "Ts_full_N": 470.5963096100127,
+     "Ts_rear_stop_N": 525.6176073166223
+    }
+   },
+   "bolts": [
+    {
+     "bolt_gr": 154.0,
+     "bolt_g": 9.98,
+     "eta_lock": 0.65,
+     "at_bolt_full_J": 8.132811638035271,
+     "at_bolt_latched_J": 8.042662555471187,
+     "margin_to_floor_J": -2.867188361964729,
+     "evidence_eta_low_mid_high": [
+      0.35,
+      0.54,
+      0.86
+     ],
+     "evidence_at_bolt_J": [
+      4.379206266634376,
+      6.756489668521609,
+      10.760335398015895
+     ],
+     "note": null
+    },
+    {
+     "bolt_gr": 250.0,
+     "bolt_g": 16.2,
+     "eta_lock": 0.65,
+     "at_bolt_full_J": 8.132811638035271,
+     "at_bolt_latched_J": 8.042662555471187,
+     "margin_to_floor_J": -2.867188361964729,
+     "evidence_eta_low_mid_high": [
+      0.55,
+      0.7,
+      0.86
+     ],
+     "evidence_at_bolt_J": [
+      6.881609847568306,
+      8.758412533268752,
+      10.760335398015895
+     ],
+     "note": null
+    },
+    {
+     "bolt_gr": 400.0,
+     "bolt_g": 25.92,
+     "eta_lock": 0.65,
+     "at_bolt_full_J": 8.132811638035271,
+     "at_bolt_latched_J": 8.042662555471187,
+     "margin_to_floor_J": -2.867188361964729,
+     "evidence_eta_low_mid_high": null,
+     "evidence_at_bolt_J": null,
+     "note": "no BAL-06 evidence band at this mass (the bands stop at 260 gr); eta rises with bolt mass in every source, so 250 gr's band is a lower bound here (assumed)"
+    }
+   ],
+   "strings": {
+    "primary": {
+     "twin_path_half_Lp": 230.56621150956212,
+     "delta_over_cad_load_half": 65.75621150956212,
+     "fixed_point_to_throat": 34.85,
+     "half_to_throat": 265.4162115095621,
+     "eye_loop_R4": 37.91248288796167,
+     "finished_centreline_throat_to_throat": 530.8324230191242,
+     "finished_centreline_with_both_eyes": 606.6573887950476,
+     "today_same_convention": 464.1239215510809,
+     "today_cad_body_mm": 461.0
+    },
+    "cable": {
+     "post_centre_to_fixed_point": 160.87,
+     "lead_fixed_point_to_H1": 19.998,
+     "post_centre_to_H1_centre": 180.868,
+     "post_centre_to_throat": 168.868,
+     "throat_from_H1_max": 12.05,
+     "eye_loop_R8": 54.69692754834812,
+     "post_end": "unchanged from today's cable (CableKnob, R 7.5); its loop is the maker's, as today"
+    },
+    "tensioner_slot": {
+     "length_mm": 5.06710962975936,
+     "unit": [
+      -0.9551796494740253,
+      -0.296026750870049
+     ]
+    }
+   },
+   "roots": [
+    {
+     "width": 25.0,
+     "model": "root",
+     "dLp": 65.75633425846107,
+     "peak_N": 275.7013744694487,
+     "dU_J": 12.807588420223095,
+     "W_minus_dU": -0.001577777206449582,
+     "strain_bend_full": 0.7356918466318373,
+     "strain_total_full": 0.7422405347736222,
+     "peak_strain_s": 20.112712862949564,
+     "ov_strain_total": 0.7924254306777156,
+     "ov_peak_N": 319.0232548010645,
+     "latched_N": 273.4698823344566,
+     "brace_x": -42.65542615450977,
+     "brace_Tp": 28.704946566468752,
+     "brace_Ts": 72.68879127049672,
+     "rot": 104.02247646449368,
+     "stroke": 140.98757384549023,
+     "runtime_s": 52.53388047218323
+    },
+    {
+     "width": 25.0,
+     "model": "root+tip",
+     "dLp": 65.75633425846107,
+     "peak_N": 274.755033293015,
+     "dU_J": 12.768396718929365,
+     "W_minus_dU": -0.00197575768349445,
+     "strain_bend_full": 0.7328422366728674,
+     "strain_total_full": 0.7393679948647855,
+     "peak_strain_s": 20.111894262417646,
+     "ov_strain_total": 0.7892771536921257,
+     "ov_peak_N": 317.90002894593937,
+     "latched_N": 272.53378254021,
+     "brace_x": -42.644083561732444,
+     "brace_Tp": 28.600770874480645,
+     "brace_Ts": 72.4142061271283,
+     "rot": 104.05643757926288,
+     "stroke": 140.99891643826754,
+     "runtime_s": 53.02963972091675
+    }
+   ],
+   "reproduces_str14": {
+    "dLp": 0.018363384274920236,
+    "dU_J": -0.0044562419721021485,
+    "peak_N": -0.0762904182382158,
+    "hand_N": -0.02185886361976941
+   }
+  }
+ },
+ "sensitivity_pick": [
+  {
+   "d_primary": -2.0,
+   "d_cable": 0.0,
+   "dLp": 63.76277312409948,
+   "dLs": 0.0,
+   "peak_N": 344.2386669093415,
+   "dU_J": 15.833780341118011,
+   "latched_N": 341.33302017435557,
+   "latched_dU": 15.659649375325507,
+   "strain_total_full": 0.784974043914313,
+   "ov_strain_total": 0.8344767511993892,
+   "ov_peak_N": 400.92282917178545,
+   "hand_N": 95.2927780867617,
+   "brace_Tp": 33.94714395593536,
+   "brace_Ts": 87.3041502630219,
+   "catch_margin_mm": 3.9885532315898686,
+   "rot": 104.7763143567986,
+   "Ts_full_N": 513.3178137441205,
+   "Ts_ov_max_N": 572.7042334974428,
+   "Tp_full_N": 184.83600567154613,
+   "Tp_ov_max_N": 209.5929875992711
+  },
+  {
+   "d_primary": 2.0,
+   "d_cable": 0.0,
+   "dLp": 67.76277312409948,
+   "dLs": 0.0,
+   "peak_N": 323.9920785813419,
+   "dU_J": 14.651374258988849,
+   "latched_N": 321.31716307393,
+   "latched_dU": 14.487468642552999,
+   "strain_total_full": 0.7549962144440037,
+   "ov_strain_total": 0.8042448689216907,
+   "ov_peak_N": 375.8505127144443,
+   "hand_N": 89.49676467013899,
+   "brace_Tp": 30.05571226530421,
+   "brace_Ts": 74.79845524906216,
+   "catch_margin_mm": 5.336053167848235,
+   "rot": 103.5208295925768,
+   "Ts_full_N": 489.4889287897288,
+   "Ts_ov_max_N": 547.3507336288116,
+   "Tp_full_N": 174.97286525794166,
+   "Tp_ov_max_N": 197.3654036959312
+  },
+  {
+   "d_primary": 0.0,
+   "d_cable": -2.0,
+   "dLp": 65.76277312409948,
+   "dLs": -2.0,
+   "peak_N": 359.89231627299296,
+   "dU_J": 16.96431214579213,
+   "latched_N": 357.0817684373902,
+   "latched_dU": 16.782205819562513,
+   "strain_total_full": 0.8114457655328018,
+   "ov_strain_total": 0.8605429570484778,
+   "ov_peak_N": 416.2595180009826,
+   "hand_N": 102.30266779365792,
+   "brace_Tp": 38.396473714628264,
+   "brace_Ts": 93.85527663530553,
+   "catch_margin_mm": 5.0723496255960825,
+   "rot": 106.54120032529869,
+   "Ts_full_N": 537.620805198545,
+   "Ts_ov_max_N": 601.0579167860002,
+   "Tp_full_N": 192.03528295005424,
+   "Tp_ov_max_N": 216.3695492650648
+  },
+  {
+   "d_primary": 0.0,
+   "d_cable": 2.0,
+   "dLp": 65.76277312409948,
+   "dLs": 2.0,
+   "peak_N": 309.30265411979735,
+   "dU_J": 13.599108565164322,
+   "latched_N": 306.54498111934595,
+   "latched_dU": 13.442685527428004,
+   "strain_total_full": 0.7279894398173604,
+   "ov_strain_total": 0.7775326653727114,
+   "ov_peak_N": 361.39442302834846,
+   "hand_N": 83.15353992764105,
+   "brace_Tp": 25.870767162730598,
+   "brace_Ts": 67.43176658613966,
+   "catch_margin_mm": 4.386046988436661,
+   "rot": 101.83937102067091,
+   "Ts_full_N": 466.0576866973406,
+   "Ts_ov_max_N": 520.3646217054182,
+   "Tp_full_N": 168.1742363002039,
+   "Tp_ov_max_N": 190.97796956349364
+  }
+ ],
+ "comparison": {
+  "today_30": {
+   "at_E": {
+    "30": {
+     "peak_full_nut_kink_N": 434.8246570644449,
+     "latched_on_nut_N": 429.91841123738897,
+     "full_on_hooks_N": 503.210368988034,
+     "rear_stop_on_hooks_N": 533.6173424540367,
+     "hand_hooks_outer_N": 105.35764737864179,
+     "hand_hooks_inner_N": 100.76483938798255,
+     "dU_full_J": 13.664554895065965,
+     "dU_latched_J": 13.444913440145571,
+     "Tp_full_N": 232.46991965173538,
+     "Tp_rear_stop_N": 276.39627836487045,
+     "Ts_full_N": 321.5530989856156,
+     "Ts_rear_stop_N": 384.4151025376603
+    },
+    "35": {
+     "peak_full_nut_kink_N": 507.29543324185244,
+     "latched_on_nut_N": 501.5714797769538,
+     "full_on_hooks_N": 587.0787638193731,
+     "rear_stop_on_hooks_N": 622.5535661963762,
+     "hand_hooks_outer_N": 122.9172552750821,
+     "hand_hooks_inner_N": 117.55897928597965,
+     "dU_full_J": 15.941980710910293,
+     "dU_latched_J": 15.6857323468365,
+     "Tp_full_N": 271.21490626035796,
+     "Tp_rear_stop_N": 322.46232475901553,
+     "Ts_full_N": 375.14528214988485,
+     "Ts_rear_stop_N": 448.48428629393703
+    },
+    "40": {
+     "peak_full_nut_kink_N": 579.7662094192599,
+     "latched_on_nut_N": 573.2245483165186,
+     "full_on_hooks_N": 670.947158650712,
+     "rear_stop_on_hooks_N": 711.4897899387156,
+     "hand_hooks_outer_N": 140.47686317152238,
+     "hand_hooks_inner_N": 134.35311918397673,
+     "dU_full_J": 18.21940652675462,
+     "dU_latched_J": 17.92655125352743,
+     "Tp_full_N": 309.9598928689805,
+     "Tp_rear_stop_N": 368.5283711531606,
+     "Ts_full_N": 428.73746531415406,
+     "Ts_rear_stop_N": 512.5534700502137
+    }
+   },
+   "valid": false,
+   "reject": "brace tension low (Tp -8.4 / Ts -11.6 N at E 30)",
+   "brace_Tp": -9.8115444706587,
+   "dU_J": 15.941980710910293,
+   "strain_rear_stop": 0.8480412485445719
+  },
+  "today_25": {
+   "at_E": {
+    "30": {
+     "peak_full_nut_kink_N": 357.05368273493804,
+     "latched_on_nut_N": 353.0250866124472,
+     "full_on_hooks_N": 413.20823471170763,
+     "rear_stop_on_hooks_N": 438.1760543082688,
+     "hand_hooks_outer_N": 86.51502756872652,
+     "hand_hooks_inner_N": 82.7436429794298,
+     "dU_full_J": 11.221220166487662,
+     "dU_latched_J": 11.040862858434513,
+     "Tp_full_N": 190.88948241863636,
+     "Tp_rear_stop_N": 226.95914649988336,
+     "Ts_full_N": 264.04053489800367,
+     "Ts_rear_stop_N": 315.6582500267482
+    },
+    "35": {
+     "peak_full_nut_kink_N": 416.56262985742774,
+     "latched_on_nut_N": 411.86260104785504,
+     "full_on_hooks_N": 482.0762738303256,
+     "rear_stop_on_hooks_N": 511.20539669298034,
+     "hand_hooks_outer_N": 100.93419883018095,
+     "hand_hooks_inner_N": 96.5342501426681,
+     "dU_full_J": 13.091423527568939,
+     "dU_latched_J": 12.8810066681736,
+     "Tp_full_N": 222.70439615507576,
+     "Tp_rear_stop_N": 264.7856709165306,
+     "Ts_full_N": 308.04729071433763,
+     "Ts_rear_stop_N": 368.2679583645396
+    },
+    "40": {
+     "peak_full_nut_kink_N": 476.0715769799174,
+     "latched_on_nut_N": 470.7001154832629,
+     "full_on_hooks_N": 550.9443129489435,
+     "rear_stop_on_hooks_N": 584.2347390776918,
+     "hand_hooks_outer_N": 115.35337009163536,
+     "hand_hooks_inner_N": 110.32485730590639,
+     "dU_full_J": 14.961626888650216,
+     "dU_latched_J": 14.721150477912683,
+     "Tp_full_N": 254.51930989151515,
+     "Tp_rear_stop_N": 302.6121953331778,
+     "Ts_full_N": 352.05404653067154,
+     "Ts_rear_stop_N": 420.87766670233094
+    }
+   },
+   "valid": false,
+   "reject": "brace tension low (Tp -6.9 / Ts -9.5 N at E 30)",
+   "brace_Tp": -8.050020652095053,
+   "dU_J": 13.091423527568939,
+   "strain_rear_stop": 0.8480319249713169
+  },
+  "E_30": {
+   "at_E": {
+    "30": {
+     "peak_full_nut_kink_N": 305.5342017331787,
+     "latched_on_nut_N": 302.70127838004186,
+     "full_on_hooks_N": 342.0206598361683,
+     "rear_stop_on_hooks_N": 359.95308239190246,
+     "hand_hooks_outer_N": 81.15559635876821,
+     "hand_hooks_inner_N": 78.5629132853252,
+     "dU_full_J": 13.237171894513585,
+     "dU_latched_J": 13.082683471981376,
+     "Tp_full_N": 164.74280962829553,
+     "Tp_rear_stop_N": 188.78507708871717,
+     "Ts_full_N": 414.961923793074,
+     "Ts_rear_stop_N": 465.4821330255444
+    },
+    "35": {
+     "peak_full_nut_kink_N": 356.4565686887085,
+     "latched_on_nut_N": 353.1514914433822,
+     "full_on_hooks_N": 399.0241031421964,
+     "rear_stop_on_hooks_N": 419.9452627905529,
+     "hand_hooks_outer_N": 94.68152908522958,
+     "hand_hooks_inner_N": 91.65673216621273,
+     "dU_full_J": 15.44336721026585,
+     "dU_latched_J": 15.263130717311606,
+     "Tp_full_N": 192.1999445663448,
+     "Tp_rear_stop_N": 220.2492566035034,
+     "Ts_full_N": 484.12224442525303,
+     "Ts_rear_stop_N": 543.0624885298018
+    },
+    "40": {
+     "peak_full_nut_kink_N": 407.37893564423825,
+     "latched_on_nut_N": 403.6017045067225,
+     "full_on_hooks_N": 456.0275464482244,
+     "rear_stop_on_hooks_N": 479.93744318920324,
+     "hand_hooks_outer_N": 108.20746181169095,
+     "hand_hooks_inner_N": 104.75055104710026,
+     "dU_full_J": 17.649562526018112,
+     "dU_latched_J": 17.443577962641836,
+     "Tp_full_N": 219.65707950439406,
+     "Tp_rear_stop_N": 251.7134361182896,
+     "Ts_full_N": 553.282565057432,
+     "Ts_rear_stop_N": 620.6428440340592
+    }
+   },
+   "valid": true,
+   "reject": "",
+   "brace_Tp": 28.16072052759627,
+   "dU_J": 15.44336721026585,
+   "strain_rear_stop": 0.8230706900022696
+  }
+ },
+ "runtime_s": 99.41764879226685
+}
