@@ -54,7 +54,8 @@ the kink inward (lower hook force, STR-09 +14 N per mm kink y), approximated by 
   ends: rerun it first thing (step 1). If too slow, run the 6 level-2 jobs alone first (conv E35/E40 × 2 seats, full
   draw × 2) and the level-1 sensitivities after; or 2 workers × 2 threads.
 - Tests: the first run hit my 15 min timeout under that load (1 passed). The bookkeeping test now uses level −1
-  (h 0.8, 1 layer). A rerun was started; result in `C:\PX2work\run\STR.scratch\tests.log`. Not yet seen green.
+  (h 0.8, 1 layer). Rerun: 5 passed, but test_strip_convergence took 958 s because it forced SuperLU on
+  82k dof; it now uses the default (AMG-CG above 60k dof, about 12 s unloaded). Rerun the test file once to confirm.
 - `summarise()` is written (convergence table, every case scaled from the finest E 40 solve by |F| with the scaling
   checked against the direct E 35 and full-draw solves, SF per material on the peak and outside the footprint,
   fatigue 7075). Rebuild with `--summarise-only` (reads the JSON, or the partial jsonl if no JSON).
