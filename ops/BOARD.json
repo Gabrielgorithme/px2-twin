@@ -2355,29 +2355,6 @@
    ]
   },
   {
-   "id": "BAL-08",
-   "lane": "BAL",
-   "title": "Bolt design at 154, 250 and ~400 gr, nock for the 3 mm groove",
-   "priority": 1,
-   "deps": [
-    "BAL-02",
-    "CORE-37"
-   ],
-   "needs_audit": true,
-   "outputs": [
-    "px2_twin/sims/bolt/",
-    "docs/ballistics/bolt.md"
-   ],
-   "acceptance": [
-    "Gabriel 2026-12-01 (ops/requests/done/gabriel-answers-2026-12-01.md): run 154, 250 and ~400 gr side by side; Gabriel picks from the results. The 65 % efficiency stays an assumed placeholder until BAL-02 / BAL-03 give numbers",
-    "nock width designed as part of the bolt for the NutV2 3 mm string groove, with its fit stated",
-    "per mass: bolt speed, energy at the bolt and efficiency from the energy balance (and BAL-03 when merged), each labelled simulated or assumed; the three on one table",
-    "no threshold or test edited; full suite green",
-    "SUP 2026-12-01 11:10 (CAD-11 finding e): the CAD has no bolt or nock. The nock width and its y are designed here, labelled assumed, with the 3 mm groove and the string seat (STR-15) as constraints; Gabriel can override.",
-    "SUP 2026-12-02 03:05: audit #4 passed, but the merge at 03:02 failed tests/test_validation.py::test_cad_inputs_cover_the_cad_files_sims_name because CORE-37 (CAD_INPUTS['bolt']) was not yet on main. Now depends on CORE-37. Once CORE-37 is merged: merge origin/main into task/BAL-08, run px2_twin/sims/bolt and tests/test_validation.py, resubmit. No other change; nothing in the audited results is reopened"
-   ]
-  },
-  {
    "id": "CAD-13",
    "lane": "CAD",
    "title": "Limb root M3 screw: head seats on metal, TPU squeezed, tip clear of the limb",
@@ -2776,6 +2753,29 @@
     "no threshold, check or test edited; BAL-03's default outputs unchanged; full suite green"
    ],
    "notes": "SUP 2026-12-01 15:40. Why priority 1: the efficiency is the largest unknown between the 19.6 J stored and Gabriel's 11 J floor and 27 J aim. Scope is the launch and the ringing after it, not flight. SUP 2026-12-01 01:50, Winder load: Winder runs four lanes and an auditor and was saturated at 01:30 (two studies with 10 worker processes each plus three pytest runs; full suite over 10 min, a tasklist call hung). Use at most 4 worker processes for any sweep or study, run one pytest at a time, run the test files of your own package while you work and the full suite once before submitting, and stop any run you no longer wait for. Commit identity (SUP 2026-11-30 21:30): session commits on Winder have carried a personal name and e-mail (ops/audits/DRY-01.1.md). Before every push check that `git log origin/main..HEAD --format='%ae %ce'` shows only px2-winder@users.noreply.github.com. If not, commit with `git -c user.name=px2-winder -c user.email=px2-winder@users.noreply.github.com commit ...` and recreate the offending commits before pushing. A branch with any other address is sent back unaudited. Never write the personal address in a file."
+  },
+  {
+   "id": "BAL-08",
+   "lane": "BAL",
+   "title": "Bolt design at 154, 250 and ~400 gr, nock for the 3 mm groove",
+   "priority": 1,
+   "deps": [
+    "BAL-02",
+    "CORE-37"
+   ],
+   "needs_audit": true,
+   "outputs": [
+    "px2_twin/sims/bolt/",
+    "docs/ballistics/bolt.md"
+   ],
+   "acceptance": [
+    "Gabriel 2026-12-01 (ops/requests/done/gabriel-answers-2026-12-01.md): run 154, 250 and ~400 gr side by side; Gabriel picks from the results. The 65 % efficiency stays an assumed placeholder until BAL-02 / BAL-03 give numbers",
+    "nock width designed as part of the bolt for the NutV2 3 mm string groove, with its fit stated",
+    "per mass: bolt speed, energy at the bolt and efficiency from the energy balance (and BAL-03 when merged), each labelled simulated or assumed; the three on one table",
+    "no threshold or test edited; full suite green",
+    "SUP 2026-12-01 11:10 (CAD-11 finding e): the CAD has no bolt or nock. The nock width and its y are designed here, labelled assumed, with the 3 mm groove and the string seat (STR-15) as constraints; Gabriel can override.",
+    "SUP 2026-12-02 03:05: audit #4 passed, but the merge at 03:02 failed tests/test_validation.py::test_cad_inputs_cover_the_cad_files_sims_name because CORE-37 (CAD_INPUTS['bolt']) was not yet on main. Now depends on CORE-37. Once CORE-37 is merged: merge origin/main into task/BAL-08, run px2_twin/sims/bolt and tests/test_validation.py, resubmit. No other change; nothing in the audited results is reopened"
+   ]
   },
   {
    "id": "CAD-14",
