@@ -16,6 +16,11 @@ Session 2026-12-02 04:21–07:15, Winder. Not submitted. Read this first; everyt
   expected status change is **v3a16 mc777_102 600 N μ 0.15 R4 FAIL → PASS (route (a) R4 20 → 19)**; routes (b)/(c) and the
   worse-of-pivots counts should not change. The guard test passes on 96425dd2.
 
+## Confirmed at 06:43 (main set on the merged head done, 162 rows in audit_out/trig14r4/runs.jsonl)
+Against trig14r3: break, hold, pull, N_ns, N_st, push identical on every row; as-built and legacy identical on every
+quantity; v3 R1 ≤ 0.0005, R3 ≤ 0.0011, R4 ≤ 0.0013 mm. R4 fail counts: (a) 19 (was 20), (b) 19, (c) 20; worse of the
+pivots still R4 20, R7 16, R8 32, push 12 + 2. R4 failing range: (a) 0.202–0.298, (b) 0.204–0.299, (c) 0.200–0.298.
+
 ## Running (started ~06:35, Winder, 4 workers)
 `python docs/trigger_v3/nut_pivot_study.py audit_out/trig14r4/runs.jsonl 4 <set>` for main, tband, pushfine, step,
 lattice, play, chord (logs `audit_out/trig14r4/study_<set>.log`; `done.txt` at the end). ~1 h 50 min in total. It is
