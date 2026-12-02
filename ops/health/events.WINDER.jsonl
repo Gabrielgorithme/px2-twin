@@ -85,3 +85,4 @@
 {"t": "2026-12-02T01:05:16+01:00", "pc": "WINDER", "kind": "info", "text": "AUD-W2 (STR-12 audit 4, WINDER): full pytest suite took 43 min 16 s (00:11-00:54), 565 passed 1 skipped; ~13-15 python processes on the PC, my own engine dumps ran alongside for ~15 min"}
 {"t": "2026-12-02T02:06:19+01:00", "pc": "WINDER", "kind": "blocker", "text": "TRIG-03 parked after 4 failed audits"}
 {"t": "2026-12-02T02:25:21+01:00", "pc": "WINDER", "kind": "blocker", "text": "parked TRIG-22: Two acceptance lines contradict. The task wants new slider_beam rows beside the old ones (hook-path flank/dowel maxima, "}
+{"t": "2026-12-02T03:05:26+01:00", "pc": "WINDER", "kind": "info", "text": "STR-08 on WINDER: CPU at 100 %, 16 python processes; a 960x960 dense solve takes 1.8 s; STR-08 post-processing of 16 cached cases ran over 10 min"}
