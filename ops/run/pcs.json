@@ -40,12 +40,6 @@
      "model": "opus"
     },
     {
-     "name": "CAD",
-     "role": "lane",
-     "lane": "CAD",
-     "model": "opus"
-    },
-    {
      "name": "AUD-M",
      "role": "auditor",
      "cad": true,
