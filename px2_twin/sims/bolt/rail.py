@@ -250,6 +250,10 @@ class TautString:
             u, D = U, 0.0
         return tT, U, u, D
 
+    def tension(self, tr: float) -> float:
+        """Tension of one half, N (0 when BAL-03's power string is slack)."""
+        return 0.5 * max(float(self.two_T(tr)), 0.0)
+
     def force(self, tr: float, dz: float) -> float:
         tT, U, u, D = self.parts(tr)
         return tT * max(dz / u, (dz - D) / U)
@@ -291,6 +295,10 @@ class PitchResult:
     tang_root_stress_MPa: float = 0.0  # F/A + |M| c / I at that root, static (no step factor, no P-delta)
     tang_root_F_N: float = 0.0  # string force at that instant (axial part F / A)
     coupling: str = "rigid"
+    # slack phase (audit BAL-05.3 F1): travel ranges where the string tension is at or below slack_T_N
+    slack: str = "none"
+    slack_runs: list[tuple[float, float]] = field(default_factory=list)
+    retension_dz_mm: list[tuple[float, float]] = field(default_factory=list)  # (travel, z_rest - z_n) at re-tension
 
 
 def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r0: float, trough: Trough,
@@ -298,7 +306,7 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
               dt_us: float = 1.0, edge_break: float = 0.2, record_every: int = 20, v_eps: float = 0.01,
               k_up: Callable[[float], float] | None = None,
               k_down: Callable[[float], float] | None = None, arm_at_rest: bool = False,
-              law: TautString | None = None) -> PitchResult:
+              law: TautString | None = None, slack: str = "rest", slack_T_N: float = 1.0) -> PitchResult:
     """Integrate z and pitch of the bolt. k_c: penalty stiffness of each floor contact, N/mm. zs(travel): string
     centre z at the nock when the tang exerts no vertical force on it. x_r0: tang rear face x at the latch.
 
@@ -314,7 +322,23 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
       passed 2T/U as k_up and 2T/u as k_down for the walls as drawn, the wrong way round (audit BAL-05.2 F1).
     Either way |f| <= mu_nock F: under the cap the contact sticks (z_n moves with the face); at the cap it slips
     (z_n is where the law gives f = -+ mu F), with slip memory. The arm of F is z_n, where the string actually bears.
-    arm_at_rest=True puts the arm at zs instead (the audit BAL-05.1 variant; kept to reproduce it)."""
+    arm_at_rest=True puts the arm at zs instead (the audit BAL-05.1 variant; kept to reproduce it).
+
+    Slack phase (audit BAL-05.3 F1; law given only). BAL-03's power string goes slack (tension 0) for several mm
+    after the snap while the nock still rides on the tang. Where law.tension(travel) <= slack_T_N (N, one half;
+    default 1 N, `assumed`: BAL-03 gives exactly 0 when slack and >= 10 N within 0.1 mm of re-tension) the taut-string
+    law does not apply: no vertical force on the tang (f = 0, the cord has no stiffness), and the cord's z at the nock
+    is not determined by this massless model. Two stated bounds:
+    - slack="rest": the cord follows its rest z zs(travel) while slack, so at re-tension it starts on its taut shape
+      (dz = 0). Bound (b) of the audit.
+    - slack="hold": the cord stays where it last touched the face (the contact point is frozen on the face) while
+      slack; at re-tension the law sees dz = zs - z_n, however far the rest z has moved. Bound (a); what submission 3
+      did implicitly, now also when the residual force F is exactly 0.
+    The string force F from BAL-03 (m dv/dt, 0.2-1 N while slack) still acts at z_n. slack="none" applies the law
+    through the slack window (T = 0 gives f = 0, so the point sticks unless F <= 0): submission 3's behaviour, kept
+    to reproduce it. The PitchResult lists the slack windows and z_rest - z_n at each re-tension."""
+    if slack not in ("rest", "hold", "none"):
+        raise ValueError(f"slack must be 'rest', 'hold' or 'none', not {slack!r}")
     b = body.bolt
     m = body.mass_g * 1e-3  # kg
     Ig = body.I_g * 1e-9  # kg m^2
@@ -352,6 +376,10 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
             return law.dz_at(tr, f)
         k = k_up(tr) if f >= 0.0 else kd_of(tr)
         return f / k if k > 0.0 else 0.0
+    def is_slack(tr: float) -> bool:
+        return law is not None and slack != "none" and tr > 0.0 and law.tension(tr) <= slack_T_N
+    slack_runs: list[list[float]] = []
+    retension: list[tuple[float, float]] = []
     # contact point of the string on the face, along the face from the axis (mm); sticks with the tang
     eta = [(zs(0.0) - (z_c0 - xg * math.sin(th0))) / math.cos(th0)]
 
@@ -360,6 +388,8 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
         if not compliant:
             return None
         z_n = z_axis_face + eta[0] * c
+        if is_slack(tr):  # no taut law: no vertical force; z_n as the slack bound sets it (eta updated per step)
+            return 0.0, z_n, 0.0
         dz = z_s - z_n
         f = f_of(tr, dz)
         cap = mu_nock * F if F > 0.0 else 0.0
@@ -389,7 +419,7 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
             fn = -mu_nock * F * math.tanh((v_face - z_s_dot) / v_eps) if F > 0.0 else 0.0
         else:
             fn, z_n, ratio = cf
-            if F <= 0.0:
+            if F <= 0.0 and not (is_slack(tr) and slack == "hold"):
                 fn, z_n = 0.0, z_s
             if arm_at_rest:
                 z_n = z_s
@@ -451,6 +481,7 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
         return np.array([y[2] * 1e3, y[3], a_z, a_th]), Wd
 
     y = np.array([z_c0, th0, 0.0, 0.0])
+    was_slack = [False]
     dt = dt_us * 1e-6
     t = 0.0
     res = dict(gf=0.0, gr=0.0, gmax=0.0, lift=None, Np=0.0, margin=math.inf, Fsp=0.0, Mu=0.0, Md=0.0,
@@ -511,6 +542,7 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
         k2, w2 = deriv(t + 0.5 * dt, y + 0.5 * dt * k1)
         k3, w3 = deriv(t + 0.5 * dt, y + 0.5 * dt * k2)
         k4, w4 = deriv(t + dt, y + dt * k3)
+        tr_prev = tr
         y = y + dt / 6.0 * (k1 + 2 * k2 + 2 * k3 + k4)
         W += dt / 6.0 * (w1 + 2 * w2 + 2 * w3 + w4)
         t += dt
@@ -524,6 +556,17 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
             dz = z_s_n - z_n
             f_try = f_of(tr_n, dz)
             cap = mu_nock * F_n if F_n > 0.0 else 0.0
+            if is_slack(tr_n):  # slack: no taut law (see the docstring)
+                if not slack_runs or slack_runs[-1][1] < tr_prev - 1e-9:
+                    slack_runs.append([tr_n, tr_n])
+                slack_runs[-1][1] = tr_n
+                if slack == "rest":
+                    eta[0] = (z_s_n - z_af) / c_n
+                was_slack[0] = True
+                continue
+            if was_slack[0]:  # re-tension: where the cord is against its taut rest z
+                retension.append((tr_n, dz))
+                was_slack[0] = False
             if cap > 0.0:
                 res["sat"] = max(res["sat"], abs(f_try) / cap)  # trial force over the cap: > 1 = the face slips
             if F_n <= 0.0:  # off the string: nothing to stick to; the string sits at its rest z
@@ -541,7 +584,9 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
         M_nose_up_max_Nmm=res["Mu"], M_nose_down_max_Nmm=res["Md"],
         sign_runs=[(float(a), float(b_), c) for a, b_, c in runs], hist=rec,
         fz_face_max_N=res["fz"], fz_face_F_N=res["fzF"], fz_face_travel_mm=res["fztr"], sat_ratio_max=res["sat"],
-        tang_root_M_max_Nmm=res["Mr"], tang_root_stress_MPa=res["sr"], tang_root_F_N=res["sF"], coupling="compliant" if compliant else "rigid")
+        tang_root_M_max_Nmm=res["Mr"], tang_root_stress_MPa=res["sr"], tang_root_F_N=res["sF"], coupling="compliant" if compliant else "rigid",
+        slack=slack if law is not None else "none", slack_runs=[(float(a), float(b_)) for a, b_ in slack_runs],
+        retension_dz_mm=[(float(a), float(d)) for a, d in retension])
 
 
 def history_from_bal03(r: Any, m_bolt_g: float, drag_bolt: Callable[[float], float] | None = None) -> ShotHistory:

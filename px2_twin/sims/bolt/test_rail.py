@@ -221,3 +221,42 @@ def test_pitch_run_wall_wrap_direction():
     down = pitch_run(body, sh, lambda x: 2.5 - (1.0 if x > 0.5 else 0.0), 0.0, tro, None, 0.0, 1.0, law=law)
     assert 9.0 < up.fz_face_max_N <= 10.0 + 1e-9
     assert math.isclose(down.fz_face_max_N, 40.0 * 2.0 / 120.0, rel_tol=1e-3)
+
+
+def test_slack_window_is_explicit_and_both_bounds_are_stated():
+    """Audit BAL-05.3 F1: where the string's tension is 0 (BAL-03's slack window) the taut-string law does not apply.
+    History: F 20 N, except a small positive residual 0.25 N while the string is slack (travel 0.5 to 2 mm, T = 0);
+    the string's rest z rises 1 mm at travel 1 mm, inside the window. slack="rest": the cord follows its rest z, so it
+    re-tensions on its taut shape (dz 0, no face load). slack="hold": the cord stays where it last touched the face, so
+    at re-tension it is 1 mm under its rest z and the law (2T/u, stuck at mu_nock 1) puts 10 N on the tang. "none"
+    (submission 3) holds too, but only because the residual F is not 0."""
+    b = replace(_rod(L=150.0), lt=1e-6)
+    body = bolt_body(b)
+    tro = Trough(-1000.0, 1000.0, 0.0, 0.0)
+    sh = _hist(20.0, m=body.mass_g * 1e-3)
+    win = (sh.travel > 0.5) & (sh.travel < 2.0)
+    sh = replace(sh, F=np.where(win, 0.25, sh.F))
+    law = TautString(lambda x: 0.0 if 0.5 < x < 2.0 else 40.0, lambda x: 120.0, lambda x: 4.0, lambda x: 1.0)
+    assert law.tension(1.0) == 0.0 and law.tension(3.0) == 20.0
+    zs = lambda x: 2.5 + (1.0 if x > 1.0 else 0.0)  # noqa: E731
+    kw = dict(law=law, slack_T_N=1.0)
+    rest = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 1.0, slack="rest", **kw)
+    hold = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 1.0, slack="hold", **kw)
+    sub3 = pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 1.0, slack="none", **kw)
+    for r in (rest, hold):
+        assert len(r.slack_runs) == 1
+        a, e = r.slack_runs[0]
+        assert 0.5 <= a < 0.55 and 1.95 < e < 2.0
+        assert len(r.retension_dz_mm) == 1 and 2.0 <= r.retension_dz_mm[0][0] < 2.05
+    assert abs(rest.retension_dz_mm[0][1]) < 1e-6  # one step of tang motion after the reset
+    assert rest.fz_face_max_N < 0.5  # only what the tang's own small motion after re-tension stretches (0.19 N)
+    assert math.isclose(hold.retension_dz_mm[0][1], 1.0, abs_tol=0.02)
+    assert 9.0 < hold.fz_face_max_N <= 10.0 + 1e-9
+    assert sub3.slack == "none" and sub3.slack_runs == [] and 9.0 < sub3.fz_face_max_N <= 10.0 + 1e-9
+    # F exactly 0 in the window: hold still holds (submission 3 reset the point there, the B400 mu 0.3 anomaly)
+    sh0 = replace(sh, F=np.where(win, 0.0, sh.F))
+    hold0 = pitch_run(body, sh0, zs, 0.0, tro, None, 0.0, 1.0, slack="hold", **kw)
+    sub30 = pitch_run(body, sh0, zs, 0.0, tro, None, 0.0, 1.0, slack="none", **kw)
+    assert 9.0 < hold0.fz_face_max_N and sub30.fz_face_max_N < 0.5
+    with pytest.raises(ValueError):
+        pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 1.0, slack="maybe", **kw)
