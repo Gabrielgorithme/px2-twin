@@ -24,8 +24,246 @@ Run log: `docs/strings/clamp_edge_study.log`. Code: `px2_twin/sims/string_opt/co
 `clamp_edge.py` (cases, post-processing), `clamp_edge_tables.py`; `draw_force/root.py` gained
 `RootOption.record_profile` (default off; default runs unchanged).
 
-STR-03's pick is not merged (no STR-03 state on main on 2026-12-02), so every result is on the frozen build,
-5 mm thickness, 20 mm stadium limbs (15 mm flat).
+Sections 1 to 5 (Run 1): STR-03's pick was not merged then, so every result there is on the frozen build,
+5 mm thickness, 20 mm stadium limbs (15 mm flat). Section 0 is on STR-03's build.
+
+## 0. Run 2: on STR-03's build (cam D, 30 × 5 mm stadium limbs), and audit STR-08.1
+
+Sections 1 to 5 below are Run 1's study on the frozen build. They are kept as the comparison row.
+**This section and `docs/handoffs/STR-08.md` replace section 2's pick and section 4's CAD requirement.**
+
+What was solved:
+- 23 full draw_force runs on preset `str03_pick_camD_30x5`, with cam D passed as `cam_polylines` and the string length taken at the CAD Load kink 3.5236. This is the same call as STR-03's `build_pick._root`.
+- STR-10's two-support root with the CAD tip grip.
+- The limb bears over its 25 mm flat: the retainers grow to the full 30 mm (STR-03 L5).
+- Results file: `docs/strings/clamp_edge_pick_results.json`. Reproduce with `python -m px2_twin.sims.string_opt.clamp_edge run --build pick --workers 4` (about 5 min), then `... tables docs/strings/clamp_edge_pick_results.json`.
+- The as-drawn row reproduces STR-03's root + tip row: 334.6 N, 15.55 J, 0.7394 %.
+
+Labels:
+- `simulated`: forces, strains, positions and pressures;
+- `assumed`: E (35 GPa; 40 GPa solved), E2, the TPU and liner moduli, μ, the 6061 yield, and every tip-clamp stress (hand statics).
+
+**Findings on this build**
+
+1. **As drawn, the limb still bears on the R 1.0 front blend at full draw and at the rear stop.**
+   - The root turns 3.28° (full draw) and 3.51° (rear stop), against the R 100 crown's 2.65°.
+   - Pressure on the blend: 224 / 247 MPa, and up to 284 MPa at E 40 with a stiff cushion.
+   - R 80 is not enough either: 3.32° of crown, 124 / 176 MPa on the blend (table P2).
+2. **Crown sweep R 100 → R 40 (table P2).**
+   - R 60 holds the contact on the crown, but with only 1.0° / 0.6 mm to spare.
+   - R 50 leaves 2.0° / 1.3 mm.
+   - **R 40 leaves 3.4° / 2.0 mm at the rear stop**: the margin covers a root rotation twice the static rear-stop value.
+   - Pressure at the rear stop: 33.9 MPa (R 60), 38.0 MPa (R 50), **43.5 MPa (R 40)**, against 247 MPa as drawn.
+   - Cost of R 40 against as drawn: −4.5 N at the nut and −0.20 J stored (330.1 N, 15.35 J at E 35).
+   - **Pick: R 40**, for the doubled rotation margin (shot and dry-fire loads are not modelled). It is also the crown that stays on the crown under the frozen build's larger rotation (4.60°, section 2.3), so it holds if the build changes.
+3. **Peak strain ≤ 0.77 % at full draw on every crown and cushion case (table P3).**
+   - R 40: 0.7340 %, and 0.7509 % with the stiffest cushion (E_TPU 100). The margin is 0.019 points: this is the input within 10 % of the limit, so it was run over its whole range.
+   - At the rear stop: 0.7834 / 0.8006 %. The lock judges 0.77 % at full draw; STR-03's rigid clamp gives 0.819 % there.
+   - The peak-strain section is over the contact (strain at last contact / peak 0.999) at s 17.6, on the R 40 crown. The contact ends 2.0 mm before the blend: on a smooth crown, not on a hard edge.
+4. **Sensitivity, one input at a time (R 40):**
+   - E 30 → 40: strain unchanged; pressure +7 % (√E), solved at E 40.
+   - E_TPU 0 → 100 MPa: strain +0.017 points, pressure +47 %, rotation −0.36°; contact stays on the crown.
+   - E2 8 → 16 GPa: pressure 36 → 49 MPa.
+   - Negligible, checked: beam refine 2, elastica junction s 24, and contact strips 120 / 240 / 480 each change the result by 0.000 (table P7). W − ΔU is −2.4 mJ.
+5. **Tip axial load path (audit F1).**
+   - The axial force at the LimbClamp always points toward the root, i.e. into the clamp's a = 0 end: per limb, 39 N at brace, 281 N at full draw, 315 N at the rear stop (E 35), 367 N worst (E 40, cushion stiff).
+   - Today nothing bears at a = 0. The slot faces are pressed on the limb only by the walls' bending, because the M4 screws seat the walls on the spacer beside the limb.
+   - So a clearance fit gives **0 N of friction grip**. Friction alone needs 0.20 to 0.23 mm of interference at μ 0.15, which bends the 2.0 mm walls to 210 to 244 MPa against 276 MPa (`assumed`).
+   - **Pick: a positive end stop.** The slot is blind, 17.0 deep, with a 3.0 mm end wall inside today's 20 mm block, and the limb is 3.0 mm shorter.
+     - End-face pressure 3.7 MPa, end-wall bending 4.2 MPa (margin 66).
+     - The exit, the axle and the twin's geometry do not move.
+   - **No tape on the grip** (F1, option "no tape at the tip"). The spacer is as thick as the slot, so the clamp force stays metal on metal.
+6. **Tip exit edges (table P8):**
+   - R 1.5 on both walls: 146 MPa (E 35) and 159 MPa (worst), upper bound;
+   - R 1.0: 179 / 195 MPa; sharp: 802 / 865 MPa.
+   - R 1.5 is the strong choice (audit out-of-scope 7). The 2.0 mm walls see 106 MPa in bending on a 10 mm strip (margin 2.6).
+7. **M3x8 (CAD-13) on this build:** at least 1.376 mm clear with R 40 and 1.305 mm as drawn. The head seats on 6061. No change.
+8. **Root tape dropped from the CAD.** The crown apex stays at n −2.150, so the 0.85 mm preload is unchanged without any lowering.
+   - Run 1's polyimide tape gave −14 % pressure on R 40 (42.7 → 36.1 MPa).
+   - Its silicone PSA under a sliding line contact is unproven (audit out-of-scope 5), so it moves to the coupon test, as an option.
+
+Audit STR-08.1 out-of-scope items, where each is closed:
+- 1 (sagitta): handoff §2 check (b), 0.2005 at ±4.0 inside the face.
+- 2 (apex target, not the post radius): handoff R2.
+- 3 (R 0.5 break at the crown's width ends): handoff R4.
+- 4 (R 2.6 inside fillet tooling): handoff R6.
+- 5 (root tape): finding 8.
+- 6 (both faces at brace): table P5.
+- 7 (R 1.5 tip): finding 6.
+- 8 (cushion pilot hole and thread): the cushion range 25 to 100 MPa brackets both. The hole makes the flat 14 % smaller (softer); the thread makes it locally stiffer. Even the 100 MPa case keeps the contact on the crown (table P3).
+
+### Tables on STR-03's build (verbatim output of clamp_edge_tables on clamp_edge_pick_results.json)
+
+#### Table P1. Draw curve per retainer crown, STR-03 build (cam D, 30 x 5), root + tip, E 35 (E 40 rows: solved)
+
+| Case | Peak at nut, N | vs rigid x E/35 | Stored, J | Strain at full draw, bending / +membrane, % | Rear stop: N, strain +membrane % | W − ΔU, mJ | Valid |
+|---|---|---|---|---|---|---|---|
+| asis_E35: retainer as drawn: crown R 100, apex s 15.34, blends R 1.0, squeeze 0.35 | 334.6 | +0.7 | 15.55 | 0.7328 / **0.7394** | 387.1, 0.7893 | -2.40 | True |
+| R80_E35: crown R 80 on the same face (apex s 15.34, blends R 1.0) | 334.1 | +0.2 | 15.49 | 0.7315 / **0.7381** | 386.7, 0.7881 | -2.40 | True |
+| R60_E35: crown R 60 on the same face (apex s 15.34, blends R 1.0) | 332.0 | -1.9 | 15.42 | 0.7294 / **0.7360** | 384.7, 0.7858 | -2.39 | True |
+| R50_E35: crown R 50 on the same face (apex s 15.34, blends R 1.0) | 331.0 | -2.9 | 15.39 | 0.7284 / **0.7349** | 383.5, 0.7846 | -2.38 | True |
+| R40_E35: crown R 40 on the same face (apex s 15.34, blends R 1.0) | 330.1 | -3.8 | 15.35 | 0.7275 / **0.7340** | 382.4, 0.7834 | -2.38 | True |
+| asis_E40: retainer as drawn: crown R 100, apex s 15.34, blends R 1.0, squeeze 0.35 | 382.4 | +0.8 | 17.77 | 0.7328 / **0.7394** | 442.4, 0.7893 | -2.75 | True |
+| R60_E40: crown R 60 on the same face (apex s 15.34, blends R 1.0) | 379.4 | -2.2 | 17.62 | 0.7294 / **0.7360** | 439.7, 0.7858 | -2.73 | True |
+| R40_E40: crown R 40 on the same face (apex s 15.34, blends R 1.0) | 377.2 | -4.4 | 17.55 | 0.7275 / **0.7340** | 437.0, 0.7834 | -2.72 | True |
+
+Rigid clamp reference (STR-03, E 35): 333.9 N, 15.24 J, 0.77 %.
+
+#### Table P2. Where the limb bears on the retainer (bare 6061, compression face), E 35; line load on the 25 mm flat
+
+| Case | State | Root rotation, deg | Front tangent, deg | Margin, deg / mm of crown | Contact s from..to | On | p max, MPa (n 120 / 240 / 480) | Line load, N/mm | Strain at last metal contact, % (/ peak) |
+|---|---|---|---|---|---|---|---|---|---|
+| asis | brace | 0.56 | 2.65 | +2.09 / +3.35 | 16.02..16.61 | crown | 15.2 / 15.2 / 15.2 | 7.0 | 0.1978 (0.270) |
+| asis | full | 3.28 | 2.65 | -0.63 / -0.05 | 19.78..20.01 | blend | 224.5 / 224.1 / 224.2 | 22.3 | 0.7317 (0.998) |
+| asis | rear_stop | 3.51 | 2.65 | -0.87 / -0.06 | 19.83..20.02 | blend | 246.9 / 247.0 / 247.0 | 23.4 | 0.7806 (1.065) |
+| R80 | brace | 0.55 | 3.32 | +2.76 / +3.60 | 15.85..16.37 | crown | 17.2 / 17.2 / 17.2 | 7.0 | 0.1978 (0.270) |
+| R80 | full | 3.29 | 3.32 | +0.02 / -0.03 | 19.36..20.00 | blend | 127.2 / 124.7 / 123.6 | 22.3 | 0.7306 (0.999) |
+| R80 | rear_stop | 3.53 | 3.32 | -0.22 / -0.04 | 19.58..20.01 | blend | 178.4 / 176.7 / 176.4 | 23.3 | 0.7793 (1.065) |
+| R60 | brace | 0.55 | 4.44 | +3.90 / +3.85 | 15.69..16.14 | crown | 20.0 / 20.0 / 20.0 | 7.0 | 0.1977 (0.271) |
+| R60 | full | 3.17 | 4.44 | +1.27 / +0.90 | 18.23..19.09 | crown | 33.4 / 33.4 / 33.4 | 22.6 | 0.7288 (0.999) |
+| R60 | rear_stop | 3.43 | 4.44 | +1.01 / +0.62 | 18.49..19.37 | crown | 33.9 / 33.9 / 33.9 | 23.6 | 0.7778 (1.066) |
+| R50 | brace | 0.54 | 5.35 | +4.81 / +3.99 | 15.61..16.02 | crown | 22.0 / 22.0 / 22.0 | 7.0 | 0.1977 (0.271) |
+| R50 | full | 3.11 | 5.35 | +2.24 / +1.57 | 17.67..18.44 | crown | 37.4 / 37.4 / 37.4 | 22.8 | 0.7279 (0.999) |
+| R50 | rear_stop | 3.36 | 5.35 | +1.99 / +1.34 | 17.88..18.67 | crown | 38.0 / 38.0 / 38.0 | 23.8 | 0.7767 (1.066) |
+| R40 | brace | 0.54 | 6.73 | +6.19 / +4.13 | 15.54..15.90 | crown | 24.7 / 24.7 / 24.7 | 7.1 | 0.1977 (0.272) |
+| R40 | full | 3.05 | 6.73 | +3.68 / +2.21 | 17.13..17.82 | crown | 42.7 / 42.7 / 42.7 | 22.9 | 0.7270 (0.999) |
+| R40 | rear_stop | 3.29 | 6.73 | +3.43 / +2.04 | 17.29..17.99 | crown | 43.5 / 43.5 / 43.5 | 24.0 | 0.7756 (1.066) |
+
+#### Table P3. Cushion preload (TPU 95A, 0.50 mm squeeze, E_TPU assumed 25 / 50 / 100 MPa, 5 mm wide) and E 40
+
+| Case | Peak at nut, N | Strain full draw +membrane, % | Rear stop strain, % | Cushion reaction full, N/limb | p max full / rear stop, MPa | On (full / rear) | Margin at rear stop, deg / mm | M3x8 gap min, mm |
+|---|---|---|---|---|---|---|---|---|
+| asis_E35 | 334.6 | 0.7394 | 0.7893 | 0 | 224.2 / 247.0 | blend / blend | -0.87 / -0.06 | 1.305 |
+| asis_tpu25w5_E35 | 337.6 | 0.7462 | 0.7961 | 203 | 234.5 / 262.7 | blend / blend | -0.74 / -0.06 | 1.326 |
+| asis_tpu50w5_E35 | 340.5 | 0.7527 | 0.8027 | 399 | 236.4 / 270.1 | blend / blend | -0.61 / -0.06 | 1.346 |
+| asis_tpu100w5_E35 | 346.0 | 0.7649 | 0.8150 | 771 | 222.2 / 267.3 | blend / blend | -0.38 / -0.06 | 1.383 |
+| asis_E40 | 382.4 | 0.7394 | 0.7893 | 0 | 235.5 / 259.8 | blend / blend | -0.87 / -0.06 | 1.305 |
+| asis_tpu100w5_E40 | 393.9 | 0.7620 | 0.8120 | 777 | 240.5 / 284.0 | blend / blend | -0.44 / -0.07 | 1.374 |
+| R60_E35 | 332.0 | 0.7360 | 0.7858 | 0 | 33.4 / 33.9 | crown / crown | +1.01 / +0.62 | 1.353 |
+| R60_tpu25w5_E35 | 334.3 | 0.7414 | 0.7914 | 194 | 38.3 / 38.7 | crown / crown | +1.14 / +0.68 | 1.368 |
+| R60_tpu50w5_E35 | 336.4 | 0.7464 | 0.7966 | 384 | 42.4 / 42.8 | crown / crown | +1.25 / +0.75 | 1.381 |
+| R60_tpu100w5_E35 | 340.3 | 0.7557 | 0.8061 | 753 | 49.6 / 49.9 | crown / crown | +1.47 / +0.87 | 1.406 |
+| R60_E40 | 379.4 | 0.7360 | 0.7858 | 0 | 35.8 / 36.3 | crown / crown | +1.01 / +0.59 | 1.353 |
+| R60_tpu100w5_E40 | 387.9 | 0.7535 | 0.8038 | 757 | 51.2 / 51.6 | crown / crown | +1.42 / +0.80 | 1.400 |
+| R40_E35 | 330.1 | 0.7340 | 0.7834 | 0 | 42.7 / 43.5 | crown / crown | +3.43 / +2.04 | 1.376 |
+| R40_tpu25w5_E35 | 332.0 | 0.7385 | 0.7880 | 190 | 48.7 / 49.4 | crown / crown | +3.53 / +2.05 | 1.387 |
+| R40_tpu50w5_E35 | 333.9 | 0.7428 | 0.7924 | 378 | 54.0 / 54.7 | crown / crown | +3.63 / +2.08 | 1.397 |
+| R40_tpu100w5_E35 | 337.3 | 0.7509 | 0.8006 | 744 | 63.1 / 63.7 | crown / crown | +3.80 / +2.13 | 1.415 |
+| R40_E40 | 377.2 | 0.7340 | 0.7834 | 0 | 45.6 / 46.5 | crown / crown | +3.43 / +2.01 | 1.376 |
+| R40_tpu100w5_E40 | 384.5 | 0.7489 | 0.7986 | 746 | 65.2 / 65.8 | crown / crown | +3.76 / +2.08 | 1.411 |
+
+#### Table P4. Peak pressure on the crown, E 35: limb transverse modulus E2 and liners (assumed moduli), MPa
+
+| Case | State | bare, E2 8 / 12 / 16 GPa | polyimide 0.08, E 1.0 / 2.5 / 3.0 GPa | UHMW-PE 0.25, E 0.5 / 0.7 / 1.0 GPa | TPU 1.0, E 25 / 50 / 100 MPa |
+|---|---|---|---|---|---|
+| asis | full | 179.2 / 224.2 / 260.7 | 77.0 / 106.6 / 113.0 | 53.5 / 61.2 / 70.4 | 9.8 / 11.8 / 15.4 |
+| asis | rear_stop | 197.8 / 247.0 / 286.4 | 87.9 / 121.2 / 128.4 | 61.0 / 69.8 / 80.3 | 10.5 / 12.9 / 17.2 |
+| R40 | full | 35.7 / 42.7 / 48.1 | 31.2 / 36.1 / 36.9 | 25.4 / 27.5 / 29.7 | 6.7 / 8.4 / 10.5 |
+| R40 | rear_stop | 36.4 / 43.5 / 49.0 | 31.9 / 36.9 / 37.7 | 26.0 / 28.2 / 30.5 | 6.9 / 8.7 / 10.8 |
+
+#### Table P5. Surface strain on both faces along the root, R 40 (bending + membrane, %; + tension)
+
+R40_E35, brace: tension face max 0.1970 % at s 15.74; compression face min -0.1987 %; peak-strain section s 15.74 (root segment); last metal contact s 15.90.
+
+| s, mm | -56 | -52 | -48 | -44 | -40 | -36 | -32 | -28 | -24 | -20 | -16 | -12 | -8 | -4 | 0 | 4 | 8 | 12 | 16 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| tension face | -0.001 | -0.001 | -0.001 | -0.001 | 0.007 | 0.021 | 0.035 | 0.048 | 0.062 | 0.076 | 0.089 | 0.103 | 0.116 | 0.130 | 0.144 | 0.157 | 0.171 | 0.184 | 0.197 | 0.193 |
+| compression face | -0.001 | -0.001 | -0.001 | -0.001 | -0.009 | -0.023 | -0.036 | -0.050 | -0.064 | -0.077 | -0.091 | -0.105 | -0.118 | -0.132 | -0.145 | -0.159 | -0.172 | -0.186 | -0.198 | -0.195 |
+
+R40_E35, full: tension face max 0.7210 % at s 17.60; compression face min -0.7340 %; peak-strain section s 17.60 (root segment); last metal contact s 17.82.
+
+| s, mm | -56 | -52 | -48 | -44 | -40 | -36 | -32 | -28 | -24 | -20 | -16 | -12 | -8 | -4 | 0 | 4 | 8 | 12 | 16 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| tension face | -0.006 | -0.005 | -0.004 | -0.003 | 0.014 | 0.064 | 0.114 | 0.164 | 0.214 | 0.264 | 0.313 | 0.363 | 0.412 | 0.461 | 0.510 | 0.558 | 0.607 | 0.654 | 0.702 | 0.716 |
+| compression face | -0.007 | -0.008 | -0.009 | -0.010 | -0.027 | -0.077 | -0.127 | -0.177 | -0.227 | -0.277 | -0.326 | -0.376 | -0.425 | -0.474 | -0.523 | -0.571 | -0.619 | -0.667 | -0.715 | -0.729 |
+
+R40_E35, rear_stop: tension face max 0.7688 % at s 17.78; compression face min -0.7834 %; peak-strain section s 17.78 (root segment); last metal contact s 17.99.
+
+| s, mm | -56 | -52 | -48 | -44 | -40 | -36 | -32 | -28 | -24 | -20 | -16 | -12 | -8 | -4 | 0 | 4 | 8 | 12 | 16 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| tension face | -0.007 | -0.005 | -0.004 | -0.003 | 0.014 | 0.067 | 0.121 | 0.174 | 0.227 | 0.280 | 0.333 | 0.386 | 0.438 | 0.490 | 0.542 | 0.594 | 0.645 | 0.696 | 0.746 | 0.764 |
+| compression face | -0.008 | -0.009 | -0.011 | -0.012 | -0.028 | -0.082 | -0.135 | -0.188 | -0.242 | -0.295 | -0.348 | -0.400 | -0.453 | -0.505 | -0.557 | -0.608 | -0.660 | -0.711 | -0.761 | -0.778 |
+
+R40_tpu100w5_E35, brace: tension face max 0.2097 % at s 15.62; compression face min -0.2115 %; peak-strain section s 15.62 (root segment); last metal contact s 15.98.
+
+| s, mm | -56 | -52 | -48 | -44 | -40 | -36 | -32 | -28 | -24 | -20 | -16 | -12 | -8 | -4 | 0 | 4 | 8 | 12 | 16 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| tension face | -0.001 | -0.001 | -0.001 | -0.001 | 0.006 | 0.016 | 0.026 | 0.037 | 0.047 | 0.058 | 0.068 | 0.078 | 0.089 | 0.099 | 0.110 | 0.120 | 0.132 | 0.163 | 0.209 | 0.203 |
+| compression face | -0.001 | -0.001 | -0.001 | -0.001 | -0.007 | -0.018 | -0.028 | -0.039 | -0.049 | -0.059 | -0.070 | -0.080 | -0.091 | -0.101 | -0.111 | -0.122 | -0.134 | -0.164 | -0.210 | -0.205 |
+
+R40_tpu100w5_E35, full: tension face max 0.7376 % at s 17.35; compression face min -0.7509 %; peak-strain section s 17.35 (root segment); last metal contact s 17.74.
+
+| s, mm | -56 | -52 | -48 | -44 | -40 | -36 | -32 | -28 | -24 | -20 | -16 | -12 | -8 | -4 | 0 | 4 | 8 | 12 | 16 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| tension face | -0.008 | -0.007 | -0.006 | -0.005 | 0.012 | 0.056 | 0.100 | 0.143 | 0.187 | 0.230 | 0.274 | 0.317 | 0.360 | 0.403 | 0.446 | 0.488 | 0.534 | 0.604 | 0.700 | 0.732 |
+| compression face | -0.006 | -0.007 | -0.008 | -0.009 | -0.025 | -0.069 | -0.113 | -0.157 | -0.200 | -0.244 | -0.287 | -0.330 | -0.373 | -0.416 | -0.459 | -0.501 | -0.547 | -0.617 | -0.713 | -0.745 |
+
+R40_tpu100w5_E35, rear_stop: tension face max 0.7857 % at s 17.51; compression face min -0.8006 %; peak-strain section s 17.51 (root segment); last metal contact s 17.90.
+
+| s, mm | -56 | -52 | -48 | -44 | -40 | -36 | -32 | -28 | -24 | -20 | -16 | -12 | -8 | -4 | 0 | 4 | 8 | 12 | 16 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| tension face | -0.008 | -0.007 | -0.006 | -0.005 | 0.012 | 0.059 | 0.105 | 0.152 | 0.199 | 0.245 | 0.292 | 0.338 | 0.384 | 0.429 | 0.475 | 0.520 | 0.569 | 0.642 | 0.742 | 0.780 |
+| compression face | -0.006 | -0.008 | -0.009 | -0.010 | -0.027 | -0.074 | -0.120 | -0.167 | -0.214 | -0.260 | -0.306 | -0.353 | -0.399 | -0.444 | -0.490 | -0.535 | -0.584 | -0.657 | -0.757 | -0.795 |
+
+#### Table P6. Rear holder (6061, tension face) and the M3x8 tip gap, E 35
+
+| Case | State | Rear reaction, N/limb | Contact s | On | p max, MPa (n 120 / 240 / 480) | M3x8 tip gap, mm |
+|---|---|---|---|---|---|---|
+| asis | brace | 137.1 | -42.56..-42.21 | blend | 20.3 / 20.3 / 20.3 | 1.611 |
+| asis | full | 482.5 | -41.67..-40.98 | blend | 35.7 / 35.7 / 35.7 | 1.336 |
+| asis | rear_stop | 515.2 | -41.58..-40.86 | blend | 36.7 / 36.7 / 36.7 | 1.305 |
+| R40 | brace | 138.4 | -42.55..-42.21 | blend | 20.4 / 20.4 / 20.4 | 1.613 |
+| R40 | full | 498.9 | -41.71..-41.01 | blend | 36.3 / 36.3 / 36.3 | 1.398 |
+| R40 | rear_stop | 531.2 | -41.62..-40.89 | blend | 37.3 / 37.3 / 37.3 | 1.376 |
+
+#### Table P7. Checks on R 40: beam mesh, elastica junction, E scaling
+
+| Case | Peak N | Strain +membrane, % | Contact s to (full) | p max full, MPa | Rear-stop rotation, deg |
+|---|---|---|---|---|---|
+| R40_E35 | 330.08 | 0.7340 | 17.817 | 42.7 | 3.295 |
+| R40_refine2_E35 | 330.08 | 0.7340 | 17.817 | 42.7 | 3.295 |
+| R40_sj24_E35 | 330.08 | 0.7340 | 17.817 | 42.7 | 3.295 |
+| R40_E40 | 377.23 | 0.7340 | 17.838 | 45.6 | 3.295 |
+| R40_E35 x 40/35 (p x sqrt) | 377.23 | – | – | 45.6 | – |
+
+#### Table P8. Tip: exit loads (both limbs of a cam, simulated) and the LimbClamp per limb (hand statics, assumed method)
+
+| Case | State | M, N·mm | Shear V, N | Axial, N (− = toward the root) | Axial per limb, N | Friction grip with a clearance fit, N | Interference for friction alone, mm (μ 0.15 / 0.30) | Wall σ at that interference, MPa (μ 0.15) | End-face p, MPa | End wall σ, MPa (margin to yield) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R40_E35 | brace | 220 | 83.2 | -78.8 | 39.4 | 0 | 0.024 / 0.012 | 26 | 0.39 | 0.4 (618) |
+| R40_E35 | full | 647 | 371.1 | -561.4 | 280.7 | 0 | 0.174 / 0.087 | 187 | 2.81 | 3.2 (87) |
+| R40_E35 | rear_stop | 836 | 406.3 | -630.9 | 315.5 | 0 | 0.195 / 0.098 | 210 | 3.15 | 3.6 (77) |
+| R40_E40 | brace | 252 | 95.1 | -90.1 | 45.0 | 0 | 0.028 / 0.014 | 30 | 0.45 | 0.5 (541) |
+| R40_E40 | full | 740 | 424.1 | -641.6 | 320.8 | 0 | 0.199 / 0.099 | 214 | 3.21 | 3.6 (76) |
+| R40_E40 | rear_stop | 955 | 464.4 | -721.1 | 360.5 | 0 | 0.223 / 0.112 | 240 | 3.61 | 4.1 (68) |
+| R40_tpu100w5_E40 | brace | 266 | 99.7 | -94.2 | 47.1 | 0 | 0.029 / 0.015 | 31 | 0.47 | 0.5 (517) |
+| R40_tpu100w5_E40 | full | 731 | 433.9 | -653.0 | 326.5 | 0 | 0.202 / 0.101 | 218 | 3.27 | 3.7 (75) |
+| R40_tpu100w5_E40 | rear_stop | 936 | 474.9 | -733.2 | 366.6 | 0 | 0.227 / 0.114 | 244 | 3.67 | 4.2 (66) |
+| asis_tpu100w5_E40 | brace | 268 | 100.4 | -94.9 | 47.4 | 0 | 0.029 / 0.015 | 32 | 0.47 | 0.5 (513) |
+| asis_tpu100w5_E40 | full | 704 | 447.1 | -667.5 | 333.7 | 0 | 0.207 / 0.103 | 222 | 3.34 | 3.8 (73) |
+| asis_tpu100w5_E40 | rear_stop | 919 | 488.5 | -747.7 | 373.8 | 0 | 0.232 / 0.116 | 249 | 3.74 | 4.2 (65) |
+
+R40_E35, rear stop: exit edge, upper bound (rigid slot, line contact on the 25 mm flat)
+
+| Variant | Grip, mm | Exit-edge force, N | Far-end force, N | Line load, N/mm | p max on limb, MPa | Wall bending, MPa (strip 10 / 20 mm) |
+|---|---|---|---|---|---|---|
+| as drawn: sharp edge (R 0.05 as machined, assumed) | 20 | 224.1 | 20.9 | 8.96 | 802 | 90 / 45 |
+| edge R 1.0 | 20 | 224.1 | 20.9 | 8.96 | 179 | 90 / 45 |
+| edge R 1.5 | 20 | 224.1 | 20.9 | 8.96 | 146 | 90 / 45 |
+| edge R 2.0 | 20 | 224.1 | 20.9 | 8.96 | 127 | 90 / 45 |
+| blind slot, grip 17, edge R 1.0 | 17 | 227.7 | 24.6 | 9.11 | 181 | 91 / 46 |
+| blind slot, grip 17, edge R 1.5 | 17 | 227.7 | 24.6 | 9.11 | 148 | 91 / 46 |
+
+R40_tpu100w5_E40, rear stop: exit edge, upper bound (rigid slot, line contact on the 25 mm flat)
+
+| Variant | Grip, mm | Exit-edge force, N | Far-end force, N | Line load, N/mm | p max on limb, MPa | Wall bending, MPa (strip 10 / 20 mm) |
+|---|---|---|---|---|---|---|
+| as drawn: sharp edge (R 0.05 as machined, assumed) | 20 | 260.9 | 23.4 | 10.43 | 865 | 104 / 52 |
+| edge R 1.0 | 20 | 260.9 | 23.4 | 10.43 | 193 | 104 / 52 |
+| edge R 1.5 | 20 | 260.9 | 23.4 | 10.43 | 158 | 104 / 52 |
+| edge R 2.0 | 20 | 260.9 | 23.4 | 10.43 | 137 | 104 / 52 |
+| blind slot, grip 17, edge R 1.0 | 17 | 265.0 | 27.5 | 10.60 | 195 | 106 / 53 |
+| blind slot, grip 17, edge R 1.5 | 17 | 265.0 | 27.5 | 10.60 | 159 | 106 / 53 |
 
 ## 1. What touches the limb, as drawn
 
@@ -105,7 +343,7 @@ section over the retainer contact.
     the pressure scales as √(40/35): 52.0 MPa (table 9). W − ΔU is −1.2 to −1.6 mJ in every case, against
     STR-01's 10 mJ.
 
-**Pick (NORTH_STAR 5.6, strong over minimal).**
+**Pick on the frozen build (Run 1; superseded by section 0: no tape, positive tip stop, R 1.5 at the tip).**
 - Root: an R 40 crown on CylLimbRetainer, symmetric about the post axis, keeping the R 1.0 end blends. It
   takes the peak-strain contact off the R 1.0 edge with 2.1° of rotation margin at the rear stop, and
   lowers the contact pressure from 317–329 to 49 MPa.
@@ -302,7 +540,11 @@ rear_stop: exit loads (both limbs of a cam, simulated) M 541 N·mm, shear 394.6 
 | edge R 1.0 + polyimide tape 0.08 | 20 | 210.8 | 13.5 | 14.05 | 124 | 58 / 29 |
 | grip 30 mm, edge R 1.0 | 30 | 206.3 | 9.0 | 13.75 | 222 | 57 / 28 |
 
-## 4. CAD requirement for CAD-08 (frame B via the limb-root frame of CAD-09; all four limbs)
+## 4. CAD requirement for CAD-08 (Run 1, frozen build): SUPERSEDED by `docs/handoffs/STR-08.md`
+
+Kept for the record; do not build from this table. The handoff drops the tape (R2, R5, T2), keeps the apex at
+n −2.150, sizes the slot without tape, adds the positive axial stop and takes R 1.5 at the tip.
+
 
 Root frame as in `2026-12-01_asbuilt_2.json` `limb_root.limbs.*.limb_frame`: s along the straight root axis
 (15.000° in B for the left limbs) from B(−286.43, ±72.74); n normal, +n toward the cushion. Every

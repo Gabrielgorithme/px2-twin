@@ -71,3 +71,33 @@ def test_face_strains_sign_and_membrane():
 def test_profile_record_is_opt_in():
     assert RootOption().record_profile is False
     assert math.isfinite(oedometric(700.0, 0.45))
+
+
+def test_tip_axial_needs_a_positive_stop():
+    """Audit STR-08.1 F1: with a clearance fit the slot faces carry no axial force; the end wall does."""
+    from px2_twin.sims.string_opt.clamp_edge import tip_axial
+
+    a = tip_axial({"N_N": -733.2}, nl=2, flat_w=25.0)
+    assert a["into_stop"] is True
+    assert a["N_per_limb"] == pytest.approx(366.6)
+    assert a["friction_grip_clearance_fit_N"] == 0.0
+    # friction alone: 2 faces x mu x k x d/2 must equal the axial force
+    for key, mu in (("mu 0.15", 0.15), ("mu 0.30", 0.30)):
+        d = a["interference_needed_mm"][key]
+        assert 2 * mu * a["wall_k_N_per_mm"] * d / 2 == pytest.approx(366.6)
+    assert a["interference_needed_mm"]["mu 0.15"] > 0.2  # not a fit anyone can hold on a 2 mm wall
+    assert a["end_face_p_MPa"] == pytest.approx(366.6 / (25.0 * 4.0))
+    assert a["end_wall_margin"] > 10
+
+
+def test_pick_cases_cover_the_crown_range_and_the_cushion():
+    from px2_twin.sims.string_opt.clamp_edge import BUILDS, cases, geometries
+
+    cs = cases("pick")
+    ids = {c["id"] for c in cs}
+    assert all(c["build"] == "pick" for c in cs)
+    assert {"asis_E35", "R80_E35", "R60_E35", "R50_E35", "R40_E35", "R40_tpu100w5_E40", "R40_refine2_E35"} <= ids
+    assert all(c["geo"] in geometries() for c in cs)
+    assert BUILDS["pick"]["flat_w"] == 25.0 and BUILDS["pick"]["preset"] == "str03_pick_camD_30x5"
+    # the frozen study's case list is unchanged (no build key: Run 1's cache and JSON stay valid)
+    assert len(cases()) == 16 and all("build" not in c for c in cases())
