@@ -48,7 +48,7 @@ Frozen build, E 35, all `simulated`:
 | 12 | Squeeze as preload; tip fit clearance and exit radius | **PASS** | 0.35 crown squeeze in every run; the pick lowers the crown by the tape thickness to keep it. Slot = strip + 2 × tape + 0.05…0.10 (5.21 + 0.05/0). Exit edges R 1.0 | §4 T1, T2 |
 | 13 | As-is uses the CAD-13 root | **PASS** | Screw tip n 4.5 over s 10.43–13.43, no head on the limb side, no screw stop in any run | `clamp_edge.py` `SCREW_TIP_*`, T7 |
 
-Tests run, under the CPU rule (no full suite): `PY -m pytest -q -p no:cacheprovider px2_twin/sims/string_opt/test_clamp_edge.py px2_twin/sims/draw_force/test_root.py tests/test_drift.py tests/test_line_endings.py`. The result is in the line below.
+Tests run, under the CPU rule (no full suite): `PY -m pytest -q -p no:cacheprovider px2_twin/sims/string_opt/test_clamp_edge.py px2_twin/sims/draw_force/test_root.py tests/test_drift.py tests/test_line_endings.py`: **146 passed, 0 failed**, exit 0 (log `C:/PX2work/run/STR.scratch/s08/pytest.log`). STR-10's `test_default_is_unchanged` (byte-identical default run) is among them. `tests/test_line_endings.py` passes on the final tree.
 
 ## Assumptions
 - E 35 GPa (30–40), `assumed`. Forces without the cushion scale with E. Checked: R 40 at E 40 equals E 35 × 40/35 to 0.01 N.
