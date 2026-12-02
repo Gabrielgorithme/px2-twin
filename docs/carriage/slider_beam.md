@@ -47,11 +47,9 @@ At ONE point of carriage_statics `points`, the one with the largest |N1| or |N2|
   - Rear stop end caps: if the hand pushes past the stop up to `limits.hand_force_limit_N` (150 N, assumed
     overshoot), the extra pull goes to the slider end caps (`sigma_cap_mid_MPa`, `sigma_cap_out_MPa`). The caps
     add load to the pin; they never relieve the string path.
-- `proposed_rows`: the rows these fields support (`beam_flank_peak_path`, `beam_dowel_bending_path`,
-  `beam_flank_peak_hooks`, `beam_dowel_bending_hooks`, `rear_pin_bending_stiff`, `rear_pin_bending_loose`). They
-  are **not** in the scorecard: putting them there makes two existing tests fail (frozen all-PASS in
-  `test_sim.py`, frozen FAIL set in `tests/test_golden.py`). Where they go is parked for Gabriel
-  (`ops/parked/TRIG-22.md`).
+- Rows: `beam_flank_peak_path`, `beam_dowel_bending_path`, `beam_flank_peak_hooks`, `beam_dowel_bending_hooks`,
+  `rear_pin_bending_stiff`, `rear_pin_bending_loose`, in the scorecard after the three original rows
+  (run2/DESIGN_LOCK.md section 5, Gabriel 2026-12-02 08:30). `proposed_rows` stays in the schema, empty.
 
 Path maxima are exact over every point: the models are linear in a few per-point coefficients, and
 `pathmax.path_max` bounds blocks of y and evaluates every (point, block) pair that could hold the maximum

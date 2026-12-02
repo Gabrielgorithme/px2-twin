@@ -27,15 +27,16 @@ def asbuilt():
     df, _ = DRAW_SIM.run(d, cad, {})
     cs, _ = CAR_SIM.run(d, cad, {"draw_force": df})
     out, chk = BEAM_SIM.run(d, cad, {"carriage_statics": cs})
-    return cad, d, cs, out, {c.id: c for c in chk + out.proposed_rows}
+    return cad, d, cs, out, {c.id: c for c in chk}
 
 
 def test_old_rows_and_fields_are_first_and_unchanged(asbuilt):
-    """The scorecard keeps exactly the three original rows with their values (STR-12.2 / CORE-09 figures); the new
-    rows are only proposed (output field), not checks, until the parked row question is decided."""
+    """The three original rows come first with their values (STR-12.2 / CORE-09 figures); the TRIG-22 rows follow
+    them in the scorecard (run2/DESIGN_LOCK.md section 5)."""
     cad, d, cs, out, rows = asbuilt
     _, chk = BEAM_SIM.run(d, cad, {"carriage_statics": cs})
-    assert [c.id for c in chk] == ["beam_flank_peak", "beam_dowel_bending", "beam_midarm_clash"]
+    assert [c.id for c in chk[:3]] == ["beam_flank_peak", "beam_dowel_bending", "beam_midarm_clash"]
+    assert out.proposed_rows == []
     ids = list(rows)
     assert rows["beam_flank_peak"].value == 28.91 and rows["beam_flank_peak"].status == "PASS"
     assert rows["beam_dowel_bending"].value == 187.5
@@ -153,9 +154,9 @@ def test_rear_pin_converges_with_the_grid():
 def test_rows_absent_without_a_hook_path(asbuilt):
     """A check that cannot be computed does not exist: no hook path -> no _hooks or rear_pin rows."""
     cad, d, cs, _, _ = asbuilt
-    out, _ = BEAM_SIM.run(d, cad, {"carriage_statics": cs.model_copy(update={"hook_points": [],
+    _, chk = BEAM_SIM.run(d, cad, {"carriage_statics": cs.model_copy(update={"hook_points": [],
                                                                                "overtravel_points": []})})
-    ids = {c.id for c in out.proposed_rows}
+    ids = {c.id for c in chk}
     assert "beam_flank_peak_path" in ids and not ids & {"beam_flank_peak_hooks", "rear_pin_bending_stiff"}
 
 
@@ -165,8 +166,9 @@ def test_frozen_lever_rows():
     df, _ = DRAW_SIM.run(d, cad, {})
     cs, _ = CAR_SIM.run(d, cad, {"draw_force": df})
     out, chk = BEAM_SIM.run(d, cad, {"carriage_statics": cs})
-    assert all(c.status == "PASS" for c in chk)  # the scorecard is unchanged on frozen
-    rows = {c.id: c for c in chk + out.proposed_rows}
+    assert all(c.status == "PASS" for c in chk[:3])  # the three original rows are unchanged on frozen
+    rows = {c.id: c for c in chk}
+    assert {c.id for c in chk if c.status == "FAIL"} == {"rear_pin_bending_stiff", "rear_pin_bending_loose"}
     assert rows["beam_flank_peak"].value == 27.44 and rows["beam_flank_peak_hooks"].value == 31.36
     assert rows["rear_pin_bending_stiff"].value == pytest.approx(644.2, abs=0.15)
     assert rows["rear_pin_bending_loose"].value == pytest.approx(1367.4, abs=0.15)

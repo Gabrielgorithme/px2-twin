@@ -46,7 +46,7 @@ class SliderBeamOutput(BaseModel):
     path_max: list["BeamPathMax"] = []
     rear_pin: "RearPinResult | None" = None
     rear_pin_points: "RearPinResult | None" = None  # the same on carriage_statics `points` (CAD Load kink curve)
-    # rows built from the fields above, NOT in the scorecard: where they belong is parked (ops/parked/TRIG-22.md)
+    # kept empty for compatibility: since DESIGN_LOCK section 5 the TRIG-22 rows are in the scorecard (checks)
     proposed_rows: list[CheckResult] = []
 
 

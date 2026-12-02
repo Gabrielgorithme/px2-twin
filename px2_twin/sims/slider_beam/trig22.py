@@ -2,7 +2,7 @@
 
 Called at the end of SliderBeamSim.run. It adds output fields; it changes nothing that existed (D1, D2, worst_*,
 beam_flank_peak, beam_dowel_bending, beam_midarm_clash are computed before it and not read here). The rows these
-fields support are returned too; run() stores them in `proposed_rows` until the row question is decided (parked).
+fields support are returned too; run() appends them to slider_beam's checks after the original three (DESIGN_LOCK 5).
 Every maximum over a path is exact over every point (pathmax.path_max). See docs/carriage/slider_beam.md.
 """
 
@@ -121,9 +121,8 @@ def _r(v: float | None, n: int = 1):
 def extend(sim: str, design: DesignSpec, cad: CadSnapshot, cs: CarriageStaticsOutput) -> tuple[dict, list]:
     """Added output fields and the rows they support (beam_*_path, beam_*_hooks, rear_pin_bending_stiff / _loose).
 
-    SliderBeamSim.run puts the rows in the output field `proposed_rows`, not in the scorecard: where they belong
-    (slider_beam's checks, rows built in core, or fields only) is parked for Gabriel (ops/parked/TRIG-22.md),
-    because each choice edits an existing test."""
+    SliderBeamSim.run appends the rows to its checks after the three original rows (run2/DESIGN_LOCK.md section 5,
+    Gabriel 2026-12-02 08:30)."""
     lim = design.limits
     lists = path_lists(cs)
     arrays = {k: PathArrays(v) for k, v in lists.items()}
