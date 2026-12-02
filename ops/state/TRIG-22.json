@@ -1,6 +1,6 @@
 {
  "task": "TRIG-22",
- "state": "rework",
+ "state": "doing",
  "audits": 0,
  "attempts": 0,
  "history": [
@@ -24,10 +24,17 @@
    "to": "rework",
    "by": "SUP",
    "note": "SUP 03:05. The row/test question (options a/b/c) needs a test edit and is Gabriel's, not the supervisor's; it stays open for him. Meanwhile do everything that does not touch an existing test: rear-pin beam model with stiff/loose bounds, 517/600 N, full draw and rear stop, frozen and as-built, E 30/3"
+  },
+  {
+   "t": "2026-12-02T03:06:54+01:00",
+   "from": "rework",
+   "to": "doing",
+   "by": "CORE",
+   "note": ""
   }
  ],
  "branch": "task/TRIG-22",
- "by": "SUP",
- "time": "2026-12-02T03:04:59+01:00",
- "note": "SUP 03:05. The row/test question (options a/b/c) needs a test edit and is Gabriel's, not the supervisor's; it stays open for him. Meanwhile do everything that does not touch an existing test: rear-pin beam model with stiff/loose bounds, 517/600 N, full draw and rear stop, frozen and as-built, E 30/35/40, mu 0.1/0.2/0.3; the closed-form independent check; convergence; docs/carriage/ for the whole sim; stronger alternatives with numbers (larger pin, harder pin, closer support, bushed midarm eye) machinable with NORTH_STAR 4 stock. Compute the new quantities as exported fields of slider_beam (option b without the rows). Pin material and bore fits as assumed bounds (board note). Do not add the rows and do not edit test_sim.py or test_golden.py. When done, park again with the a/b/c choice and the finished numbers so his answer only switches the rows on. Do not submit."
+ "by": "CORE",
+ "time": "2026-12-02T03:06:54+01:00",
+ "note": ""
 }
