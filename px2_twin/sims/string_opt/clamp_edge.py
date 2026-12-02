@@ -122,7 +122,7 @@ def face_strains(prof: dict, t: float) -> dict:
 
 
 def root_contacts(prof: dict, geo_kw: dict, t: float, q_crown: float, q_rear: float, e_star: float,
-                  liner_c: float = 0.0, ns=(240, 480, 960)) -> dict:
+                  liner_c: float = 0.0, ns=(120, 240, 480)) -> dict:
     from px2_twin.sims.draw_force.root import RootGeometry
 
     g = RootGeometry(**geo_kw)
@@ -289,10 +289,10 @@ def post(raw: dict) -> dict:
         for ln, L in LINERS.items():
             for lab, em in (("", L["E"]), ("_Elo", L["E_range"][0]), ("_Ehi", L["E_range"][1])):
                 lc = L["t"] / oedometric(em, L["nu"])
-                contacts[ln + lab] = {"crown": root_contacts(prof, gkw, t, q_c, 0.0, e_s, liner_c=lc, ns=(480,))["crown"]}
+                contacts[ln + lab] = {"crown": root_contacts(prof, gkw, t, q_c, 0.0, e_s, liner_c=lc, ns=(240,))["crown"]}
         for lab, e2 in (("E2_8GPa", 8000.0), ("E2_16GPa", 16000.0)):
             es2 = estar(e2, NU_LIMB, E_AL, NU_AL)
-            contacts[lab] = {"crown": root_contacts(prof, gkw, t, q_c, 0.0, es2, ns=(480,))["crown"]}
+            contacts[lab] = {"crown": root_contacts(prof, gkw, t, q_c, 0.0, es2, ns=(240,))["crown"]}
         cr = contacts["metal"]["crown"]
         s_ev = fs["s"]
         s_last = cr["s_hi"] if cr else float("nan")
@@ -335,6 +335,12 @@ def post(raw: dict) -> dict:
     )
 
 
+def _post_file(cid: str) -> dict:
+    import pickle
+
+    return post(pickle.loads((CACHE / f"{cid}.pkl").read_bytes()))
+
+
 def main_run(a):
     import pickle
 
@@ -350,11 +356,9 @@ def main_run(a):
                     print(f"{r['case']['id']:28s} FAILED {r['error']}", flush=True)
                 else:
                     print(f"{r['case']['id']:28s} solved in {r['runtime_s']:.0f}s", flush=True)
-    res = {}
-    for c in cases():
-        f = CACHE / f"{c['id']}.pkl"
-        if f.exists():
-            res[c["id"]] = post(pickle.loads(f.read_bytes()))
+    ids = [c["id"] for c in cases() if (CACHE / f"{c['id']}.pkl").exists()]
+    with ProcessPoolExecutor(max_workers=max(1, min(4, a.workers))) as ex:
+        res = dict(zip(ids, ex.map(_post_file, ids)))
     doc = dict(task="STR-08", preset=PRESET, snapshot="2026-11-29_baseline",
                provenance="simulated (root beam, contact solver); assumed (tip hand statics)",
                assumed=dict(E_GPa="35 (30 and 40 by exact E scaling of forces without the cushion; E 40 runs as checks)",

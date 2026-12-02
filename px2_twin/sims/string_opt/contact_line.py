@@ -44,7 +44,7 @@ def solve_line_contact(x: np.ndarray, h: np.ndarray, q: float, e_star: float, li
     n = len(x)
     dx = float(x[1] - x[0])
     c = influence(x, dx, e_star) + liner_c * np.eye(n)
-    act = h <= np.sort(h)[max(1, n // 20)]
+    act = np.ones(n, dtype=bool)  # start with every strip in contact; tensile strips leave in batches
     p = np.zeros(n)
     delta = 0.0
     for _ in range(max_iter):
@@ -64,10 +64,9 @@ def solve_line_contact(x: np.ndarray, h: np.ndarray, q: float, e_star: float, li
         pen = (~act) & (gap < -1e-12 * max(1.0, float(np.abs(h).max())))
         if not neg.any() and not pen.any():
             break
-        if neg.any():  # drop the most negative half of the negatives
-            k = np.where(neg)[0]
-            act[k[p[k] <= np.median(p[k])]] = False
-        if pen.any():
+        if neg.any():  # drop every tensile strip; strips that then penetrate come back next pass
+            act[neg] = False
+        elif pen.any():
             act[pen] = True
     else:
         raise RuntimeError("line contact: active set did not converge")
@@ -89,7 +88,7 @@ def solve_adaptive(gap_fn, s_c: float, q: float, e_star: float, liner_c: float =
     """Two stages: a coarse window +-window around s_c finds the contact; a second window of one contact width
     either side of it, n strips, gives the result. gap_fn(s) -> initial gap (mm), inf where the part is absent."""
     a, b = max(s_c - window, lo_lim), min(s_c + window, hi_lim)
-    xs = np.linspace(a, b, 601)
+    xs = np.linspace(a, b, 241)
     g = gap_fn(xs)
     ok = np.isfinite(g)
     xs, g = xs[ok], g[ok]
