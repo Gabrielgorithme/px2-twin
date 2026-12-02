@@ -92,3 +92,4 @@
 {"t": "2026-12-02T02:11:41+01:00", "pc": "MSI", "kind": "blocker", "text": "TRIG-14 parked after 3 failed audits"}
 {"t": "2026-12-02T02:14:22+01:00", "pc": "MSI", "kind": "milestone", "text": "CAD-03 done: Known fixes that don't depend on the new trigger"}
 {"t": "2026-12-02T03:30:57+01:00", "pc": "MSI", "kind": "milestone", "text": "CORE-37 done: Register the bolt sim's CAD inputs in core/validation.py CAD_INPUTS"}
+{"t": "2026-12-02T03:48:40+01:00", "pc": "MSI", "kind": "blocker", "text": "BAL-05 parked after 3 failed audits"}
