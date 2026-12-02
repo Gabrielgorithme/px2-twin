@@ -60,8 +60,8 @@ def print_tables(path: str) -> None:
 
     P("### Table 3. Liner on the retainer (contact on the liner; nothing metal touches the limb), E 35, peak pressure MPa (n 240)")
     P("")
-    P("| Case | State | bare 6061 | UHMW-PE 0.25 mm, E 0.5 / 0.7 / 1.0 GPa | its contact s from..to | TPU 95A 1.0 mm, E 25 / 50 / 100 MPa | its contact s from..to |")
-    P("|---|---|---|---|---|---|---|")
+    P("| Case | State | bare 6061 | polyimide tape 0.08 mm, E 1.0 / 2.5 / 3.0 GPa | UHMW-PE 0.25 mm, E 0.5 / 0.7 / 1.0 GPa | its contact s from..to | TPU 95A 1.0 mm, E 25 / 50 / 100 MPa | its contact s from..to |")
+    P("|---|---|---|---|---|---|---|---|")
     for g in GEO_CASES:
         r = R.get(f"{g}_E35")
         if not r:
@@ -73,7 +73,8 @@ def print_tables(path: str) -> None:
             c = s["contacts"]
             u = " / ".join(f"{c[k]['crown']['p_max']:.1f}" for k in ("uhmw0.25_Elo", "uhmw0.25", "uhmw0.25_Ehi"))
             t = " / ".join(f"{c[k]['crown']['p_max']:.1f}" for k in ("tpu1.0_Elo", "tpu1.0", "tpu1.0_Ehi"))
-            P(f"| {g} | {st} | {c['metal']['crown']['p_max']:.1f} | {u} | {c['uhmw0.25']['crown']['s_lo']:.2f}..{c['uhmw0.25']['crown']['s_hi']:.2f} | "
+            pi = " / ".join(f"{c[k]['crown']['p_max']:.1f}" for k in ("pi0.08_Elo", "pi0.08", "pi0.08_Ehi"))
+            P(f"| {g} | {st} | {c['metal']['crown']['p_max']:.1f} | {pi} | {u} | {c['uhmw0.25']['crown']['s_lo']:.2f}..{c['uhmw0.25']['crown']['s_hi']:.2f} | "
               f"{t} | {c['tpu1.0']['crown']['s_lo']:.2f}..{c['tpu1.0']['crown']['s_hi']:.2f} |")
     P("")
 

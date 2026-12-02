@@ -48,6 +48,7 @@ SCREW_TIP_S = (11.9345 - 1.5, 11.9345 + 1.5)
 LINERS = {
     "uhmw0.25": dict(material="UHMW-PE tape", t=0.25, E=700.0, nu=0.45, E_range=(500.0, 1000.0)),
     "tpu1.0": dict(material="TPU 95A printed", t=1.0, E=50.0, nu=0.45, E_range=(25.0, 100.0)),
+    "pi0.08": dict(material="polyimide tape, film + silicone adhesive", t=0.08, E=2500.0, nu=0.34, E_range=(1000.0, 3000.0)),
 }
 
 
@@ -196,6 +197,7 @@ def tip_edge_table(tl: dict, nl: int = 2) -> list[dict]:
     for lab, grip, r_edge, liner in (("as drawn: sharp edge (R 0.05 as machined, assumed)", 20.0, 0.05, None),
                                      ("edge R 0.5", 20.0, 0.5, None), ("edge R 1.0", 20.0, 1.0, None),
                                      ("edge R 2.0", 20.0, 2.0, None), ("edge R 1.0 + UHMW-PE 0.25 liner", 20.0, 1.0, "uhmw0.25"),
+                                     ("edge R 1.0 + polyimide tape 0.08", 20.0, 1.0, "pi0.08"),
                                      ("grip 30 mm, edge R 1.0", 30.0, 1.0, None)):
         f_far = m / grip
         f_exit = v + m / grip
@@ -342,7 +344,12 @@ def _post_file(cid: str) -> dict:
 
 
 def main_run(a):
+    import os
     import pickle
+
+    # one BLAS thread per worker: with the default, 4 workers x N threads thrash (a 480 x 480 solve took seconds)
+    for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ[k] = "1"
 
     cs = cases()
     if a.only:

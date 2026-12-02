@@ -1,0 +1,34 @@
+# solve stage (2026-12-02, WINDER, 4 workers; cached states in C:/PX2work/run/STR.scratch/s08/raw)
+asis_E35                     solved in 121s
+asis_tangent_E35             solved in 136s
+blendR3_E35                  solved in 123s
+R40_E35                      solved in 119s
+R40_blendR2_E35              solved in 119s
+R60_apex13.34_E35            solved in 135s
+R40_tangent_E35              solved in 98s
+R40_E40                      solved in 124s
+R40_refine2_E35              solved in 207s
+asis_sj24_E35                solved in 151s
+asis_tpu25w5_E35             solved in 213s
+asis_tpu50w5_E35             solved in 232s
+asis_tpu100w5_E35            solved in 158s
+R40_tpu50w5_E35              solved in 119s
+R40_tpu50w5_E40              solved in 119s
+asis_tpu50w5_E40             solved in 118s
+# post stage
+asis_E35                       510.5 N  19.98 J eps 0.9715 pmax   317.3 on blend  s 19.90..20.05 frac 0.998 valid
+asis_tangent_E35               506.2 N  19.45 J eps 0.9570 pmax   321.1 on blend  s 19.92..20.05 frac 0.998 valid
+blendR3_E35                    506.7 N  19.84 J eps 0.9666 pmax   192.6 on blend  s 18.03..18.23 frac 0.999 valid
+R40_E35                        506.3 N  19.74 J eps 0.9645 pmax    48.7 on crown  s 17.90..18.71 frac 1.000 valid
+R40_blendR2_E35                506.3 N  19.74 J eps 0.9645 pmax    48.7 on crown  s 17.90..18.71 frac 1.000 valid
+R60_apex13.34_E35              504.2 N  19.57 J eps 0.9600 pmax    38.0 on crown  s 17.25..18.30 frac 0.999 valid
+R40_tangent_E35                502.1 N  19.20 J eps 0.9499 pmax    48.3 on crown  s 18.12..18.92 frac 1.000 valid
+R40_E40                        578.6 N  22.56 J eps 0.9645 pmax    52.0 on crown  s 17.87..18.74 frac 0.999 valid
+R40_refine2_E35                506.3 N  19.74 J eps 0.9645 pmax    48.7 on crown  s 17.90..18.71 frac 1.000 valid
+asis_sj24_E35                  510.5 N  19.98 J eps 0.9715 pmax   317.3 on blend  s 19.90..20.05 frac 0.998 valid
+asis_tpu25w5_E35               515.9 N  20.26 J eps 0.9822 pmax   359.1 on blend  s 19.83..20.05 frac 0.997 valid
+asis_tpu50w5_E35               520.9 N  20.52 J eps 0.9921 pmax   383.1 on blend  s 19.75..20.05 frac 0.997 valid
+asis_tpu100w5_E35              530.1 N  20.97 J eps 1.0103 pmax   399.4 on blend  s 19.53..20.05 frac 0.997 valid
+R40_tpu50w5_E35                513.4 N  20.12 J eps 0.9792 pmax    65.0 on crown  s 17.51..18.61 frac 0.999 valid
+R40_tpu50w5_E40                585.8 N  22.95 J eps 0.9775 pmax    67.7 on crown  s 17.52..18.65 frac 0.999 valid
+asis_tpu50w5_E40               594.0 N  23.38 J eps 0.9897 pmax   398.1 on blend  s 19.74..20.06 frac 0.997 valid
