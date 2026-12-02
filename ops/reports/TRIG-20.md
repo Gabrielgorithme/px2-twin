@@ -1,6 +1,6 @@
 # TRIG-20 Latch corner rules R1/R3/R4 measured on the true features (Gabriel's decision A)
 
-Branch `task/TRIG-20`, 9 commits on `d07a8dec` (main with TRIG-11 merged), 2026-12-02, PC Winder, one session.
+Branch `task/TRIG-20`, 10 commits on `d07a8dec` (main with TRIG-11 merged), 2026-12-02, PC Winder, one session.
 Every number is `simulated` (2D latch twin, rigid parts, Coulomb friction, quasi-static, 517 N at the nut); μ and the
 tolerance bands are `assumed`. Nothing measured or validated. Frame B, mm, deg. Full tables and commands:
 `docs/trigger_v3/corner_measure.md`. Study outputs: `audit_out/trig20/` (git-ignored).
