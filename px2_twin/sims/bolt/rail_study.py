@@ -247,8 +247,9 @@ def main(argv: list[str]) -> None:
 
                 r1 = C.shot(m, drag=drag, rail_mu=0.0)
                 sh1 = history_from_bal03(r1, m, drag_bolt=lambda x, xN=xN, yN=yN, mu=mu: mu * float(np.interp(x, xN, yN)))
+                # the second pass takes the string tension (and so the slack windows) from the same BAL-03 run as F
                 pr2 = pitch_run(body, sh1, zs, C.x_r0, C.trough, spring, mu, mu_w, k_c=K_CONTACT, dt_us=dt_pitch,
-                                record_every=1, slack=sb, **cpl[case])
+                                record_every=1, slack=sb, **C.coupling(*tension_of(r1), case))
                 # wall friction work, as applied
                 h = r1.history
                 tt = np.array(h["t_s"]); ss = np.array(h["s_mm"]); vn = np.abs(np.array(h["v_nock_mps"]))
