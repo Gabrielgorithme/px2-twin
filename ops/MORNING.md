@@ -1,5 +1,5 @@
-# PX2 — 2026-12-02 07:53
-60 tasks done; nothing has changed since CAD-14 (hook plates to 7075-T6) merged at 06:50. Winder has been silent since 06:43 (70 min at 07:53) (all its loops had already stopped on the requested stop), so only MSI's CAD loop and auditor are up, and both are idle. TRIG-03 still needs your pick on the nut insert.
+# PX2 — 2026-12-02 08:12
+60 tasks done; nothing has changed since CAD-14 (hook plates to 7075-T6) merged at 06:50. Winder has been silent since 06:43 (89 min at 08:12), and all its loops had already stopped on the requested stop, so only MSI's CAD loop and auditor are up, and both are idle. TRIG-03 still needs your pick on the nut insert.
 
 Full history: `ops/decisions/SUP.md`.
 
@@ -92,7 +92,7 @@ Full history: `ops/decisions/SUP.md`.
 
 ## Problems
 
-1. **Winder silent since 06:43** (health file 70 min old at 07:53; blocker event recorded at 07:33, not repeated). Its last file showed all seven loops stopped on the stop requested around 05:00 (STR at 06:17, TRIG at 06:43), and then the watchdog stopped writing: the PC is probably asleep or off, or the watchdog ended. To resume, wake Winder, delete `C:\PX2work\STOP` there and restart the watchdog. Until then BAL-04, STR-03, STR-16, TRIG-14 and TRIG-23 have no loop. I did not move them to MSI's CAD loop (their paths belong to other lanes).
+1. **Winder silent since 06:43** (health file 89 min old at 08:12; blocker event recorded at 07:33, not repeated). Its last file showed all seven loops stopped on the stop requested around 05:00 (STR at 06:17, TRIG at 06:43), and then the watchdog stopped writing: the PC is probably asleep or off, or the watchdog ended. To resume, wake Winder, delete `C:\PX2work\STOP` there and restart the watchdog. Until then BAL-04, STR-03, STR-16, TRIG-14 and TRIG-23 have no loop. I did not move them to MSI's CAD loop (their paths belong to other lanes).
 2. **Both PCs are CPU-bound.** The full suite takes about 45 min, so there is one merge per pass. Nothing is queued for audit or merge now. Winder at 03:05: CPU 100 %, 16 python processes.
 3. **On Winder, BAL could not stop an old rail_study run** (PID 30088, scratch output only): Stop-Process was refused by the permission system. It uses one core for about 30 min and then ends. I can't change Winder's settings from MSI.
 4. **A simulator change can invalidate a submitted study without anyone noticing** (TRIG-12 → TRIG-14). Other branches that read the trigger pull may be affected.
