@@ -2,7 +2,7 @@
  "schema": 1,
  "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its code (package and imported px2_twin modules) and the CAD they ran on; audits newest merge first. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
  "generated_from": {
-  "ref": "cad0ebf25f65ea28a2c17c91d058659418e364c4",
+  "ref": "df75bfc6ebc02a6b19078b0c30493167cbd184b3",
   "states": "ops/state/*.json (state done)",
   "audits": "ops/audits/<task>.<n>.md (PASS)",
   "board": "ops/BOARD.json (lanes.<lane>.owns, tasks[].audits_sims)"

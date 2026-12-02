@@ -108,6 +108,19 @@ CAD_INPUTS: dict[str, list[str]] = {
     ],
 }
 
+# bolt (BAL-08, extended by BAL-05; CORE-37, request CORE-1796168982): design.NUT_SNAPSHOT (NutV2
+# latch_polygons), and the BoltGuide, BoltSpring and Bolt transforms and meshes of the newest export through
+# shot_energy.masses.latest_cad_export() (same folder rule as shot_energy). Added only while the package's
+# sim.py exists: CORE-37 can merge before BAL-08/BAL-05 without leaving an entry for an absent sim
+# (tests/test_validation.py::test_cad_inputs_cover_the_cad_files_sims_name requires every entry to be a
+# discovered sim). The guard is on the folder, not on the sim name, so a renamed sim still fails that test.
+# Once the package is on main the guard is inert; it can be folded into the dict above by a later CORE task.
+if (PROJECT_DIR / SIMS_REL / "bolt" / "sim.py").is_file():
+    CAD_INPUTS["bolt"] = [
+        "data/cad_snapshots/2026-12-01_asbuilt.json",
+        "data/cad_exports/*{mass_properties.json}/**",
+    ]
+
 Status = Literal["audited", "changed", "unaudited"]
 
 
