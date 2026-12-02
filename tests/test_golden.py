@@ -32,8 +32,11 @@ def test_end_to_end_golden_presets():
     #   (the same number latch_self_hold reports as a WARN).
     # - lever_rear_stop_angle (CORE-02, new row): with the frozen lever (R 85, L 126.75) the crank opens to
     #   148.07 deg at the rear stop, past the 135 deg where the lever plates meet the handles in the CAD.
+    # - rear_pin_bending_stiff / _loose (TRIG-22, run2/DESIGN_LOCK.md section 5): the Ø3 rear carriage pin bends
+    #   644 / 1367 MPa (simulated) against the 500 MPa pin limit under the midarm pull to the rear stop.
     fails_f = {c.id for c in res_f.checks if c.status == "FAIL"}
-    assert fails_f == {"latch_corner_contact", "latch_hold_angle", "lever_rear_stop_angle"}, fails_f
+    assert fails_f == {"latch_corner_contact", "latch_hold_angle", "lever_rear_stop_angle",
+                       "rear_pin_bending_stiff", "rear_pin_bending_loose"}, fails_f
 
 
 def test_dag_cache_hits_and_mu_sensitivity():
