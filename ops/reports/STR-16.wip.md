@@ -47,6 +47,19 @@ geometry alternatives are an edge break on the notch's outer edge (R0.5, R1.0), 
 the kink inward (lower hook force, STR-09 +14 N per mm kink y), approximated by the d = w sensitivity
 (0.25/0.5/1.0/1.9) and by p ≈ Tp/(r·b) for a cord wrapped on radius r.
 
+## State at the end of session 1 (about 2 h 40 min)
+- The full study was started at about 2 h 05 min with 4 workers; after about 35 min no level-2 job had finished
+  (`audit_out/STR-16_plate_notch_partial.jsonl` empty). WINDER is CPU-bound (event logged). A level-2 job (≈ 250k dof,
+  4–5 contact iterations, single-threaded worker) probably takes 30–60 min. It will likely be killed when the session
+  ends: rerun it first thing (step 1). If too slow, run the 6 level-2 jobs alone first (conv E35/E40 × 2 seats, full
+  draw × 2) and the level-1 sensitivities after; or 2 workers × 2 threads.
+- Tests: the first run hit my 15 min timeout under that load (1 passed). The bookkeeping test now uses level −1
+  (h 0.8, 1 layer). A rerun was started; result in `C:\PX2work\run\STR.scratch\tests.log`. Not yet seen green.
+- `summarise()` is written (convergence table, every case scaled from the finest E 40 solve by |F| with the scaling
+  checked against the direct E 35 and full-draw solves, SF per material on the peak and outside the footprint,
+  fatigue 7075). Rebuild with `--summarise-only` (reads the JSON, or the partial jsonl if no JSON).
+- Doc draft: `docs/strings/plate_slider_notch.md` (method final; §6 results to fill; §7 alternatives).
+
 ## Next
 1. The full study was started: `python -m px2_twin.sims.carriage_statics.plate_notch_fe --workers 4` (L2 jobs first).
    Each finished job is appended to `audit_out/STR-16_plate_notch_partial.jsonl` (git-ignored, survives); final JSON

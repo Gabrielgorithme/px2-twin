@@ -95,16 +95,16 @@ def test_geometry_is_the_cad_part():
 
 
 def test_notch_model_bookkeeping():
-    """Level 0: the applied load equals the STR-12 side and x loads; stress does not depend on the aluminium's E;
+    """Coarse mesh (level -1: h 0.8 in the zone, one layer; bookkeeping only): the applied load equals the STR-12 side and x loads; stress does not depend on the aluminium's E;
     stress is linear in the load (the compression-only set depends on the load direction only)."""
     from px2_twin.sims.carriage_statics import plate_notch_fe as pf
 
     L = pf._str12_loads()["E35_rear_stop"]
-    a = pf.solve_case(0, L["side_N"], L["x_N"], material="7075-T6")
+    a = pf.solve_case(-1, L["side_N"], L["x_N"], material="7075-T6")
     assert a["load_resultant_N"][0] == pytest.approx(L["x_N"], rel=1e-9)
     assert a["load_resultant_N"][1] == pytest.approx(-L["side_N"], rel=1e-9)
-    b = pf.solve_case(0, L["side_N"], L["x_N"], material="6061-T6")
+    b = pf.solve_case(-1, L["side_N"], L["x_N"], material="6061-T6")
     assert b["vm_notch_peak_MPa"] == pytest.approx(a["vm_notch_peak_MPa"], rel=1e-6)
-    c = pf.solve_case(0, 2 * L["side_N"], 2 * L["x_N"], material="7075-T6")
+    c = pf.solve_case(-1, 2 * L["side_N"], 2 * L["x_N"], material="7075-T6")
     assert c["vm_notch_peak_MPa"] == pytest.approx(2 * a["vm_notch_peak_MPa"], rel=1e-6)
     assert a["contact_faces_active"] < a["contact_faces_total"]  # the strut is not bonded: part of it lifts

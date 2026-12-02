@@ -115,7 +115,7 @@ def build(level: int, seat: str = "channel_bottom"):
     ch = g["channel"]
     mid = 0.5 * (np.array(ch["axis_from_bottom"]) + np.array(ch["axis_to_top"]))
     P2, T2 = fe.mesh2d(g["poly"], _size_fn(level, mid))
-    m = fe.extrude(P2, T2, T_PLATE, LAYERS0 * 2**level)
+    m = fe.extrude(P2, T2, T_PLATE, max(1, int(round(LAYERS0 * 2**level))))
     return g, m
 
 
