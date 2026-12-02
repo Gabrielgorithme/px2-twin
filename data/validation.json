@@ -2,7 +2,7 @@
  "schema": 1,
  "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its code (package and imported px2_twin modules) and the CAD they ran on; audits newest merge first. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
  "generated_from": {
-  "ref": "f2c258e21ac52a0c09cec9bf974a897662d4d401",
+  "ref": "0bd3ff52de2a3413e34ed12de3823612c794448f",
   "states": "ops/state/*.json (state done)",
   "audits": "ops/audits/<task>.<n>.md (PASS)",
   "board": "ops/BOARD.json (lanes.<lane>.owns, tasks[].audits_sims)"
@@ -11,68 +11,13 @@
   "bolt": {
    "audits": [
     {
-     "task": "BAL-08",
-     "audit_report": "ops/audits/BAL-08.5.md",
-     "commit": "937e1218ed59d98ba528ab60e0cdfcf0730b3798",
+     "task": "BAL-05",
+     "audit_report": "ops/audits/BAL-05.4.md",
+     "commit": "a4eb67e2a3a9821e3c64b0c4012277f24ac8ea72",
      "merged_as": null,
      "credited_by": "lane BAL owns the package"
     }
    ],
-   "files": {
-    "px2_twin/sims/bolt/__init__.py": {
-     "sha256": "12f8b80edb1aabad98363ddfb61278594cfdaf0e9ecf25acb970637beb6f6093",
-     "task": "BAL-08"
-    },
-    "px2_twin/sims/bolt/bolts_v1.json": {
-     "sha256": "d8ded9e540afd9a8deb706b7f50a99e25f0c3ffe7d98502e259cd11764737124",
-     "task": "BAL-08"
-    },
-    "px2_twin/sims/bolt/design.py": {
-     "sha256": "b42b43a418597a61aa0b4e246f7c1e4fd1211940da7e59e8e088a528d3a18528",
-     "task": "BAL-08"
-    },
-    "px2_twin/sims/bolt/schema.py": {
-     "sha256": "d892ae51b237242c9edbf187ade889c9393cbcd0c0620c407ce3b8b6f69d5d07",
-     "task": "BAL-08"
-    },
-    "px2_twin/sims/bolt/sim.py": {
-     "sha256": "f2677d8d169d72acafb9ed7100c849c7e19b1b487fb1ed1248617cbe873f0f7b",
-     "task": "BAL-08"
-    },
-    "px2_twin/sims/bolt/study.py": {
-     "sha256": "1a7af89ce5106125da2bde7bbcb9e5f355ff8fd35c977a9964846cb338ec9ae2",
-     "task": "BAL-08"
-    },
-    "px2_twin/sims/bolt/test_sim.py": {
-     "sha256": "01a3d14a803c825ccc79dba081399b8e1eac443927c572ae4b3c4d56ad312a5a",
-     "task": "BAL-08"
-    },
-    "px2_twin/__init__.py": {
-     "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
-     "task": "BAL-08",
-     "via": "import"
-    },
-    "px2_twin/core/__init__.py": {
-     "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
-     "task": "BAL-08",
-     "via": "import"
-    },
-    "px2_twin/core/cad_import.py": {
-     "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
-     "task": "BAL-08",
-     "via": "import"
-    },
-    "px2_twin/core/frames.py": {
-     "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
-     "task": "BAL-08",
-     "via": "import"
-    },
-    "px2_twin/sims/__init__.py": {
-     "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
-     "task": "BAL-08",
-     "via": "import"
-    }
-   },
    "owner": "BAL",
    "cad_snapshot": {
     "id": "2026-11-29_baseline",
@@ -188,6 +133,88 @@
      "data/cad_exports/2026-11-30_v1/raw/mesh_index_raw.json": "992e2d045be1ccc170c039c4cfff45693927b82355b390e8ba30e4dbe262bb22",
      "data/cad_exports/2026-11-30_v1/transforms.json": "3afc9bbef14c6b821e41e07818cc89a31b47ff03e560b5dcae88385a1e7b3daf",
      "data/cad_snapshots/2026-12-01_asbuilt.json": "716df6dcff676185658f932076775cee3a29a1d7f681c8dd42e632cfa5ea76d9"
+    }
+   },
+   "files": {
+    "px2_twin/sims/bolt/__init__.py": {
+     "sha256": "12f8b80edb1aabad98363ddfb61278594cfdaf0e9ecf25acb970637beb6f6093",
+     "task": "BAL-05"
+    },
+    "px2_twin/sims/bolt/bolts_v1.json": {
+     "sha256": "d8ded9e540afd9a8deb706b7f50a99e25f0c3ffe7d98502e259cd11764737124",
+     "task": "BAL-05"
+    },
+    "px2_twin/sims/bolt/design.py": {
+     "sha256": "b42b43a418597a61aa0b4e246f7c1e4fd1211940da7e59e8e088a528d3a18528",
+     "task": "BAL-05"
+    },
+    "px2_twin/sims/bolt/rail.py": {
+     "sha256": "94748b495f409bbef8469c21c5dfdbc487331c31161734f2a703ce91ee4f9066",
+     "task": "BAL-05"
+    },
+    "px2_twin/sims/bolt/rail_study.py": {
+     "sha256": "6504f2d0702e8800231b1ea288007832d3d5dcc335ed864980c64f5a709f1a84",
+     "task": "BAL-05"
+    },
+    "px2_twin/sims/bolt/schema.py": {
+     "sha256": "d892ae51b237242c9edbf187ade889c9393cbcd0c0620c407ce3b8b6f69d5d07",
+     "task": "BAL-05"
+    },
+    "px2_twin/sims/bolt/sim.py": {
+     "sha256": "f2677d8d169d72acafb9ed7100c849c7e19b1b487fb1ed1248617cbe873f0f7b",
+     "task": "BAL-05"
+    },
+    "px2_twin/sims/bolt/study.py": {
+     "sha256": "1a7af89ce5106125da2bde7bbcb9e5f355ff8fd35c977a9964846cb338ec9ae2",
+     "task": "BAL-05"
+    },
+    "px2_twin/sims/bolt/test_rail.py": {
+     "sha256": "843932a929875f131f99fe7b05e04130093809ca68f4280a8854a4cef1d87e5b",
+     "task": "BAL-05"
+    },
+    "px2_twin/sims/bolt/test_sim.py": {
+     "sha256": "01a3d14a803c825ccc79dba081399b8e1eac443927c572ae4b3c4d56ad312a5a",
+     "task": "BAL-05"
+    },
+    "px2_twin/__init__.py": {
+     "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
+     "task": "BAL-05",
+     "via": "import"
+    },
+    "px2_twin/core/__init__.py": {
+     "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
+     "task": "BAL-05",
+     "via": "import"
+    },
+    "px2_twin/core/cad_import.py": {
+     "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
+     "task": "BAL-05",
+     "via": "import"
+    },
+    "px2_twin/core/frames.py": {
+     "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
+     "task": "BAL-05",
+     "via": "import"
+    },
+    "px2_twin/sims/__init__.py": {
+     "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
+     "task": "BAL-05",
+     "via": "import"
+    },
+    "px2_twin/sims/shot_dynamics/__init__.py": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "task": "BAL-05",
+     "via": "import"
+    },
+    "px2_twin/sims/shot_dynamics/build.py": {
+     "sha256": "c341ed6e882bfa8ee20904fdb915d9b0e7c6aac3b686b4bfd742179b8713122a",
+     "task": "BAL-05",
+     "via": "import"
+    },
+    "px2_twin/sims/shot_dynamics/model.py": {
+     "sha256": null,
+     "task": null,
+     "via": "import"
     }
    }
   },
@@ -486,6 +513,13 @@
   "shot_dynamics": {
    "audits": [
     {
+     "task": "BAL-05",
+     "audit_report": "ops/audits/BAL-05.4.md",
+     "commit": "a4eb67e2a3a9821e3c64b0c4012277f24ac8ea72",
+     "merged_as": null,
+     "credited_by": "lane BAL owns the package"
+    },
+    {
      "task": "BAL-11",
      "audit_report": "ops/audits/BAL-11.3.md",
      "commit": "d6f61bd45c1eecc0881122e33fef818d1b0e711c",
@@ -510,11 +544,11 @@
    "files": {
     "px2_twin/sims/shot_dynamics/__init__.py": {
      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-     "task": "BAL-11"
+     "task": "BAL-05"
     },
     "px2_twin/sims/shot_dynamics/build.py": {
      "sha256": "c341ed6e882bfa8ee20904fdb915d9b0e7c6aac3b686b4bfd742179b8713122a",
-     "task": "BAL-11"
+     "task": "BAL-05"
     },
     "px2_twin/sims/shot_dynamics/losses.py": {
      "sha256": "00a1afbf87b67f468027c24f85ca6f6dd086dfec3b5ff1fe048beca13eccda59",
@@ -525,20 +559,20 @@
      "task": "BAL-11"
     },
     "px2_twin/sims/shot_dynamics/model.py": {
-     "sha256": "bca5e915684f8298b9b02b55f6041de812984382ccc0d28aa58cd3f237ff4d3e",
-     "task": "BAL-11"
+     "sha256": null,
+     "task": null
     },
     "px2_twin/sims/shot_dynamics/schema.py": {
      "sha256": "e77cc99674f6f1b3ae6843a0cbbd0bd441be84f1a2413dbb15f418b7a46f7fcb",
-     "task": "BAL-11"
+     "task": "BAL-05"
     },
     "px2_twin/sims/shot_dynamics/sim.py": {
      "sha256": "4f004c94d793e6a9303a499b2add9ca3b36511ae1a1800bfe338d40379aef61c",
-     "task": "BAL-11"
+     "task": "BAL-05"
     },
     "px2_twin/sims/shot_dynamics/study.py": {
      "sha256": "703adb05e07e5c0586f3b4dd2cd7ab2cdadc58042a819206ae1453b624ebe2e7",
-     "task": "BAL-11"
+     "task": "BAL-05"
     },
     "px2_twin/sims/shot_dynamics/test_losses.py": {
      "sha256": "55e9c0741932f8d8bbc3057c04c97790846d3f69e0e0d818b48df7b4cfd5ec33",
@@ -546,31 +580,31 @@
     },
     "px2_twin/sims/shot_dynamics/test_sim.py": {
      "sha256": "9b4baa9ffa09d384c3b1475b361fc664a949482c914f8b30733e89d1b9312fcf",
-     "task": "BAL-11"
+     "task": "BAL-05"
     },
     "px2_twin/__init__.py": {
      "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
-     "task": "BAL-11",
+     "task": "BAL-05",
      "via": "import"
     },
     "px2_twin/core/__init__.py": {
      "sha256": "f31b7be8760bd9ac56ce89b71078fe5cd5b1e935913e4355cdf7dc9058bb231c",
-     "task": "BAL-11",
+     "task": "BAL-05",
      "via": "import"
     },
     "px2_twin/core/cad_import.py": {
      "sha256": "b515ff19078b497b04ae0504dedb70afdc6fb0a9264f6b0279904165eb8b1ad8",
-     "task": "BAL-11",
+     "task": "BAL-05",
      "via": "import"
     },
     "px2_twin/core/frames.py": {
      "sha256": "6184d851a60cde595648faa3b632e9bd37082afdd98a985432977ec7898183b0",
-     "task": "BAL-11",
+     "task": "BAL-05",
      "via": "import"
     },
     "px2_twin/sims/__init__.py": {
      "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
-     "task": "BAL-11",
+     "task": "BAL-05",
      "via": "import"
     }
    }
