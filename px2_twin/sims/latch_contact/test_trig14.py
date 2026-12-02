@@ -103,3 +103,17 @@ def test_route_b_spec_file_regenerates_from_its_parameters():
         {k: v for k, v in SPEC["parameters"].items() if not k.startswith("nut_")}
     out = G.generate(p)
     assert out["profiles_rel_B"] == spec["profiles_rel_B"] and out["pivots_B"] == spec["pivots_B"]
+
+
+def test_committed_tables_match_the_simulator_on_this_branch():
+    """Audit TRIG-14.3 (out of scope, adopted): a merge of main that changes latch_contact under the committed study
+    must fail here until the tables are regenerated. One nominal row of nut_pivot_tables.json (route b, 517 N, mu 0.15)
+    is recomputed: pull (R8), the latched forces, break and R4."""
+    C = _cases()
+    tab = json.loads((ROOT / "docs" / "trigger_v3" / "nut_pivot_tables.json").read_text())
+    ref = next(r for r in tab["rows"] if r["design"] == "v3b16" and r["case"] == "nominal" and r["mu"] == 0.15 and r["F"] == 517.0)
+    row = C.run_job(("v3b16", "nominal", None, 0.15, 517.0, 1.0, None))
+    assert row["pull_N"] == pytest.approx(ref["pull_N"], abs=0.02)
+    assert row["N_ns"] == pytest.approx(ref["N_ns"], abs=0.2) and row["N_st"] == pytest.approx(ref["N_st"], abs=0.2)
+    assert row["break_deg"] == pytest.approx(ref["break_deg"], abs=1e-3)
+    assert row["R4_mm"] == pytest.approx(ref["R4_mm"], abs=1e-3)

@@ -10,7 +10,8 @@ Rules, read as written (brief section 3, decisions D5, D10, D11; nothing redefin
   R6        twin latch_hold_angle: -5..-2 deg at latch, never > 0 while held (D11)
   R7        break 2..4 deg, at nominal and at every tolerance case (brief section 3: every rule at every case; the
             ">= 1.5 at every tolerance case" floor is then implied). Same reading as TRIG-01 / TRIG-11
-  R8        D5: 15..30 N at mu 0.15, >= 10 N at mu 0.05, <= 45 N at mu 0.30 (reported twin pull)
+  R8        D5: 15..30 N at mu 0.15, >= 10 N at mu 0.05, <= 45 N at mu 0.30, on the twin's reported pull
+            (peak_trigger_pull_N; since the TRIG-12 merge the largest pull of the governing models, not the legacy one)
   R12       twin latch_interference (0) and latch_push_angle
 Every value is `simulated` (2D latch twin, rigid parts, Coulomb friction, quasi-static).
 """

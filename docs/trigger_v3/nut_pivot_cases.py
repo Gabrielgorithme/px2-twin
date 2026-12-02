@@ -169,6 +169,8 @@ def row_of(r, d, name, extra=None):
             "latch_t_mm": lc["latch_t_mm"], "R1_latch_mm": lc.get("corner_R1_latch_mm"),
             "R3_mm": lc.get("corner_R3_latch_mm"), "R4_mm": lc.get("corner_R4_mm"),
             "R1_window_mm": lc.get("corner_R1_window_mm"), "string_arm_mm": arm,
+            "pull_models_N": lc.get("peak_pull_models_N"), "pull_governing": lc.get("pull_model_governing"),
+            "force_envelope": lc.get("latched_force_envelope"), "seat_is_cad": lc.get("string_seat_is_cad"),
             "st_model": lc.get("st_contact_model"), "ns_model": lc.get("ns_contact_model"),
             "st_fallback": lc.get("st_fallback_poses"), "ns_fallback": lc.get("ns_fallback_poses"),
             "latched_frame": ({k: lf.get(k) for k in ("nut_deg", "sear_deg", "trigger_deg", "string_B", "contact_ns_B",
