@@ -312,18 +312,66 @@ def run(quick: bool = False, workers: int = 4) -> dict:
     return dict(loads=loads, results=out)
 
 
+METRICS = ("vm_notch_peak_MPa", "vm_notch_outside_patch_MPa", "p1_notch_peak_MPa", "vm_at_spacer_footprint_max_MPa")
+
+
 def summarise(raw: dict) -> dict:
+    """Convergence table; every load case from the finest E 40 solve scaled by the load magnitude (linear, same
+    direction within the side / x ratio spread, checked against the direct E 35 and full-draw solves); safety factors
+    per material; fatigue for 7075 on the largest tensile principal stress."""
     r = raw["results"]
-    summ = {}
+    loads = raw["loads"]
+    levels = sorted({v["level"] for k, v in r.items() if k.startswith("conv|")})
+    fin = levels[-1]
+    conv = {}
+    for case in ("E35_rear_stop", "E40_rear_stop"):
+        for seat in ("channel_bottom", "no_sliding"):
+            rows = [r[f"conv|{case}|{seat}|L{lv}"] for lv in levels]
+            conv[f"{case}|{seat}"] = {m: [round(x[m], 1) for x in rows] for m in METRICS} | dict(
+                dofs=[x["dofs"] for x in rows], h_zone_mm=[x["h_zone_mm"] for x in rows],
+                layers=[x["mesh"]["n_layers"] for x in rows],
+                peak_at=[x["vm_notch_peak_at"] for x in rows],
+                change_last_halving_pct={m: round(100 * (rows[-1][m] / rows[-2][m] - 1), 1) for m in METRICS})
+
+    def mag(L):
+        return math.hypot(L["side_N"], L["x_N"])
+
+    scaled = {}
+    for seat in ("channel_bottom", "no_sliding"):
+        ref = r[f"conv|E40_rear_stop|{seat}|L{fin}"]
+        Lref = loads["E40_rear_stop"]
+        for case, L in loads.items():
+            k = mag(L) / mag(Lref)
+            scaled[f"{case}|{seat}"] = {m: round(ref[m] * k, 1) for m in METRICS} | dict(
+                side_N=round(L["side_N"], 1), x_N=round(L["x_N"], 1), scale=round(k, 4))
+        # check of the scaling against direct solves at the finest level
+        chk = {}
+        for case, key in (("E35_rear_stop", f"conv|E35_rear_stop|{seat}|L{fin}"),
+                          ("E35_full_draw", f"case|E35_full_draw|{seat}")):
+            if key in r:
+                chk[case] = {m: round(100 * (scaled[f"{case}|{seat}"][m] / r[key][m] - 1), 2) for m in METRICS}
+        scaled[f"scaling_error_pct|{seat}"] = chk
+    mats = {}
     for mat, y in YIELD.items():
         rows = {}
-        for k, v in r.items():
-            if k.startswith("case|"):
-                peak = v["vm_notch_peak_MPa"]
-                rows[k[5:]] = dict(vm_notch_MPa=round(peak, 1), outside_patch_MPa=round(v["vm_notch_outside_patch_MPa"], 1),
-                                   SF_yield=round(y["Sy"] / peak, 3))
-        summ[mat] = rows
-    return summ
+        for k, v in scaled.items():
+            if k.startswith("scaling"):
+                continue
+            rows[k] = dict(SF_peak=round(y["Sy"] / v["vm_notch_peak_MPa"], 3),
+                           SF_outside_patch=round(y["Sy"] / v["vm_notch_outside_patch_MPa"], 3))
+            if "Sy_B209_plate_min" in y:
+                rows[k]["SF_peak_B209_min"] = round(y["Sy_B209_plate_min"] / v["vm_notch_peak_MPa"], 3)
+        mats[mat] = dict(Sy=y["Sy"], src=y["src"], rows=rows,
+                         passes_everywhere_on_peak=all(x["SF_peak"] >= 1 for x in rows.values()),
+                         passes_everywhere_outside_patch=all(x["SF_outside_patch"] >= 1 for x in rows.values()))
+    worst_p1 = max(v["p1_notch_peak_MPa"] for k, v in scaled.items() if not k.startswith("scaling"))
+    sens = {k: {m: round(v[m], 1) for m in METRICS} | dict(level=v["level"], d_mm=v["d_mm"], seat=v["seat"],
+                                                           support=v["support"], side_N=round(v["side_N"], 1),
+                                                           x_N=round(v["x_N"], 1))
+            for k, v in r.items() if k.split("|")[0] in ("d", "support", "split")}
+    return dict(levels=levels, convergence=conv, cases_scaled_from_E40=scaled, materials=mats,
+                sensitivity_level1=sens, fatigue_7075=fatigue_7075(worst_p1),
+                deflection_u_s_min_mm=round(min(v["u_s_min_mm"] for v in r.values()), 4))
 
 
 def fatigue_7075(peak_p1_MPa: float) -> dict:
@@ -350,7 +398,22 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--summarise-only", action="store_true",
+                    help="recompute the summary from the existing JSON (or the partial jsonl) without solving")
     a = ap.parse_args(argv)
+    if a.summarise_only:
+        if OUT.exists():
+            res = json.loads(OUT.read_text(encoding="utf-8"))
+        else:
+            res = dict(task="STR-16", loads=_str12_loads(), results={})
+            for line in PARTIAL.read_text(encoding="utf-8").splitlines():
+                j = json.loads(line)
+                res["results"][j["key"]] = j["result"]
+        res.pop("summary_error", None)
+        res["summary"] = summarise(res)
+        OUT.write_text(json.dumps(res, indent=1, default=float), encoding="utf-8", newline=chr(10))
+        print(json.dumps(res["summary"], indent=1)[:6000])
+        return
     for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[k] = "1"  # one thread per worker process; at most `workers` processes (CPU rule, 2026-12-01)
     t0 = time.time()
