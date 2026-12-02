@@ -99,3 +99,4 @@
 {"t": "2026-12-02T05:23:24+01:00", "pc": "MSI", "kind": "milestone", "text": "BAL-11 done: The losses the shot models lack: limb modes, string mass and axle friction, against BAL-06's efficiency gap at 154 gr"}
 {"t": "2026-12-02T05:25:07+01:00", "pc": "MSI", "kind": "info", "text": "SUP (MSI) 05:35: Winder health 05:14 shows AUD-W, AUD-W2, BAL, CORE, VIS in phase 'stopped' (heartbeats 05:00-05:09). That phase is only written when C:\\PX2work\\STOP exists, so a stop was requested on Winder; STR (STR-16) and TRIG (TRIG-14) finish their current session and then stop. Not a fault; roster untouched. BAL-04 is ready but has no running loop."}
 {"t": "2026-12-02T05:52:52+01:00", "pc": "MSI", "kind": "milestone", "text": "BAL-08 done: Bolt design at 154, 250 and ~400 gr, nock for the 3 mm groove"}
+{"t": "2026-12-02T06:21:43+01:00", "pc": "MSI", "kind": "milestone", "text": "BAL-05 done: Bolt behaviour on the rail"}
