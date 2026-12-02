@@ -129,7 +129,9 @@ def main(path, old=None):
         o = load(old)
         print("\n### Before and after the TRIG-12 merge (same runs, step 1): pull and latched forces\n")
         print("Before: legacy pull and legacy force evaluator (runs of 2026-12-01). After: the merged simulator "
-              "(`peak_trigger_pull_N` = governing model, `latched_N_*` = force envelope).\n")
+              "(`peak_trigger_pull_N` = governing model, `latched_N_*` = force envelope) and, since 2026-12-02, "
+              "TRIG-20's true-feature corner measure, which moves R1, R3 and R4 only. The before rows are read from "
+              "`nut_pivot_tables.json` at fab21ec8 (the run file was on Winder).\n")
         print("| design | case | mu | F | pull before | pull after | N_ns before | N_ns after | N_st before | N_st after | R8 before | R8 after |")
         print("|---|---|---|---|---|---|---|---|---|---|---|---|")
         dmax = defaultdict(float)
@@ -142,7 +144,9 @@ def main(path, old=None):
                     dmax[k] = max(dmax[k], abs(r[k] - ro[k]))
             if key[1] != "nominal":
                 continue
-            sb, sa = status(ro)["R8"], status(r)["R8"]
+            # rows rebuilt from a committed nut_pivot_tables.json carry the status computed when it was written
+            sb = ro["status"]["R8"] if "status" in ro and "checks" not in ro else status(ro)["R8"]
+            sa = status(r)["R8"]
             print(f"| {key[0]} | {key[1]} | {key[2]} | {key[3]:.0f} | {f(ro['pull_N'], 2)} | {f(r['pull_N'], 2)} | {f(ro['N_ns'], 1)} | "
                   f"{f(r['N_ns'], 1)} | {f(ro['N_st'], 1)} | {f(r['N_st'], 1)} | {'PASS' if sb else 'FAIL'} | {'PASS' if sa else 'FAIL'} |")
         print("\nLargest difference before/after over every common step-1 run: " +
