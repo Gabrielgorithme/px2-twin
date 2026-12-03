@@ -810,6 +810,22 @@
     "Export pack: STEP, BOM with materials, every mesh in its pose.",
     "The pack's README gives the result tables of TRIG-CHK1, TRIG-CHK2, and BAL-04 (after-shot loads) with any exception Gabriel accepted, and under 'Open for Gabriel': stowed height 23.228 against 23.0, PinPathsLocal 1.000 mm past the master, RearPin_TravelLimit 165.340 against 164.342."
    ]
+  },
+  {
+   "id": "NUT-QUOTE",
+   "tier": 2,
+   "mode": "manual",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "How to quote the steel trigger nut on PCBWay (material, tolerances, options) and whether it needs a drawing",
+   "spec": "run2/specs/NUT-QUOTE.md; docs/handoffs/TRIG-NUT.md; docs/handoffs/CAD-D1.md; DESIGN_LOCK section 3.",
+   "acceptance": [
+    "docs/handoffs/NUT-QUOTE.md gives each PCBWay form field and the value to pick, with the reason.",
+    "A tolerance table: each functional feature, what it needs and why, what PCBWay's standard tolerance gives, keep or drop.",
+    "A clear verdict on whether a drawing is needed; if yes, exactly what the simple drawing shows.",
+    "Read-only on the web: nothing uploaded, submitted or requested; no personal data entered anywhere."
+   ]
   }
  ]
 }
