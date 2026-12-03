@@ -238,3 +238,99 @@ class SteelNutO(SteelNut):
         self.nut_fe = out.difference(NG.bore_local(1.5))
         self.ins, self.nut = None, self.nut_fe
         self.name = f"steelO_r{r}_zf{zf}"
+
+
+# ---- TRIG-NUT follow-up (Gabriel 12-03 17:05, option a): the final one-piece steel nut ---------------------------
+# Exact primitives (local frame) shared by the FE (SteelNutT) and the CAD-D1 drawing table (tn_drawing.py).
+S_RISER = -2.8999                     # riser line, perpendicular to the catch face (today's riser, CAD-D row 6)
+R_RISER = 1.0                         # riser fillet, tangent to the catch-face plane and the riser line
+BOSS_C = np.array([-6.2051, -2.0459])  # boss-flank arc about the pivot, CAD-D row 9 (B centre (-185.9582, 16.0068))
+BOSS_R = 3.3268
+R_BLEND = 1.0                         # concave blend: riser line -> boss arc (replaces the scallop-fill top kink)
+CHAMFER = (np.array([1.4454, 0.5499]), np.array([1.1953, 0.8000]))   # end-back chamfer (TRIG-MFG insert row)
+TIP_C = np.array([1.1580, 0.8926])    # tip-floor corner R0.1 of the nut (CAD-D row 59), convex
+TIP_R0 = 0.10
+R_TIP = 0.15                          # concave tip-end fillet: chamfer -> CAD-D row 59 arc
+
+
+def blend_points(r=R_BLEND):
+    """Concave fillet r tangent to the riser line s = S_RISER (void at s > S_RISER) and externally tangent to the
+    boss arc (material inside). Returns (centre, tangent on the riser line, tangent on the boss arc)."""
+    sc = S_RISER + r
+    dz = np.sqrt((BOSS_R + r) ** 2 - (sc - BOSS_C[0]) ** 2)
+    c = np.array([sc, BOSS_C[1] + dz])
+    t1 = np.array([S_RISER, c[1]])
+    t2 = BOSS_C + BOSS_R * (c - BOSS_C) / np.linalg.norm(c - BOSS_C)
+    return c, t1, t2
+
+
+def tip_points(r=R_TIP):
+    """Concave fillet r tangent to the end-back chamfer line (void on the catch side) and externally tangent to the
+    nut's convex R0.1 tip-floor corner (CAD-D row 59). Returns (centre, tangent on the chamfer, tangent on R0.1)."""
+    from scipy.optimize import brentq
+    a, b = CHAMFER
+    u = (b - a) / np.linalg.norm(b - a)
+    n = np.array([u[1], -u[0]])            # unit normal into the void wedge (s + z > chamfer line: under the nose)
+    if n @ np.array([1.0, 1.0]) < 0:
+        n = -n
+    # centre = a + t u + r n, |centre - TIP_C| = TIP_R0 + r
+    f = lambda t: np.linalg.norm(a + t * u + r * n - TIP_C) - (TIP_R0 + r)
+    L = np.linalg.norm(b - a)
+    t = brentq(f, 0.3 * L, 1.5 * L)
+    c = a + t * u + r * n
+    t1 = a + t * u
+    t2 = TIP_C + TIP_R0 * (c - TIP_C) / np.linalg.norm(c - TIP_C)
+    return c, t1, t2
+
+
+def _arc_patch(p_from, corner, p_to, c, r):
+    """Material between a re-entrant corner and its fillet (corner polygon minus the fillet disc)."""
+    from shapely.geometry import Point, Polygon as Pg
+    return Pg([tuple(p_from), tuple(corner), tuple(p_to), tuple(c)]).buffer(0).difference(
+        Point(*c).buffer(r, quad_segs=256))
+
+
+class SteelNutT(SteelNut):
+    """Final C-open: one-piece hardened-steel nut, no insert. Riser line s -2.8999 filled flush over the R1.05
+    boss-flank scallop up to the tangent blend R_BLEND into the boss arc (no step left at the fill top); riser fillet
+    R_RISER tangent to the catch-face plane; R0.15 tip-end fillet tangent to the end-back chamfer and the R0.1 corner.
+    r_riser, r_blend in 1/100 mm (sensitivity: tolerance of the wire-EDM radii)."""
+
+    ZOOM = [(-3.05, -1.85, -2.75, -1.40), (1.10, 0.55, 1.50, 0.95)]      # blend and tip fillet only (L3 zoom)
+    ZOOM_RISER = [(-2.95, -1.05, -1.85, 0.05)]                             # riser fillet only (L3 zoom)
+    FULL = [(-3.10, -2.05, -0.85, 0.05),                                 # riser fillet and blend
+            (TIPJ[0] - 0.25, TIPJ[1] - 0.30, TIPJ[0] + 0.30, TIPJ[1] + 0.25)]   # tip fillet
+
+    def __init__(self, r_riser=100, r_blend=100, r_tip=15, mat_nut=4, zoom=False):
+        from shapely.geometry import box as bx, Point
+        self.mat_nut = mat_nut
+        self.boxes = {False: self.FULL, True: self.ZOOM, "riser": self.ZOOM_RISER}[zoom]
+        Rr, Rb, Rt = r_riser / 100, r_blend / 100, r_tip / 100
+        self.ins_fe = None
+        cb, b1, b2 = blend_points(Rb)
+        out = NG.nut_outline_local().union(bx(-3.25, b1[1], S_RISER, 0.0)).buffer(0)
+        # exact boss arc (CAD-D row 9) around the blend: the spec polygon is a chord set up to ~0.005 inside it
+        out = out.union(Point(*BOSS_C).buffer(BOSS_R, quad_segs=1024).intersection(bx(-3.30, -2.00, -2.80, -1.40)))
+        out = out.buffer(0)
+        # blend patch: riser line meets the boss arc at X (lower intersection, z > boss centre z)
+        X = np.array([S_RISER, BOSS_C[1] + np.sqrt(BOSS_R ** 2 - (S_RISER - BOSS_C[0]) ** 2)])
+        out = out.union(_arc_patch(b1, X, b2, cb, Rb)).buffer(0)
+        p, c = fillet_patch((S_RISER, 0.0), (1.0, 0.0), (0.0, -1.0), Rr)
+        out = out.union(p).buffer(0)
+        self.cuts = {"riser": (c, Rr), "blend": (cb, Rb)}
+        ct, t1, t2 = tip_points(Rt)
+        out = out.union(_arc_patch(t1, CHAMFER[1], t2, ct, Rt)).buffer(0)
+        self.cuts["tip"] = (ct, Rt)
+        self.pts = {"blend": (cb, b1, b2), "tip": (ct, t1, t2), "riser_c": c}
+        self.outline = out
+        self.nut_fe = out.difference(NG.bore_local(1.5))
+        self.ins, self.nut = None, self.nut_fe
+        self.name = f"steelT_r{r_riser}_b{r_blend}_t{r_tip}" + ({False: "", True: "_zoom", "riser": "_zoomriser"}[zoom])
+
+    def breaks(self, h_min):
+        sb = [NG.S_SH, NG.S_CH, NG.S_OUT, S_RISER, TIPJ[0]]
+        zb = [0.0, NG.Z_TIP, TIPJ[1]]
+        for s0, z0, s1, z1 in self.boxes:
+            sb += list(np.arange(s0, s1, h_min))
+            zb += list(np.arange(z0, z1, h_min))
+        return sb, [NG.S_SH, NG.S_CH, NG.S_OUT], zb, [0.0, NG.Z_TIP], []
