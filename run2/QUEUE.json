@@ -50,6 +50,25 @@
  },
  "tasks": [
   {
+   "id": "CAD-NUTDWG",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "NUT-QUOTE"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: simple revision-B drawing of the steel trigger nut (four toleranced dimensions, five notes), per NUT-QUOTE",
+   "spec": "run2/specs/CAD-NUTDWG.md; docs/handoffs/NUT-QUOTE.md section 4.2 (exact contents); docs/cad/CAD-D1.md; DESIGN_LOCK section 6.",
+   "acceptance": [
+    "Revision A's SLDDRW and PDF copied to Quotes/TriggerNut/_archive/rev_A/ before any edit; nothing deleted.",
+    "The revision B drawing shows exactly NUT-QUOTE section 4.2: the views, the four toleranced dimensions with their values, the five notes word for word, the title block; no other dimension, GD&T, finish symbol, detail view or process note.",
+    "The SLDPRT, the STEP and the DXF are unchanged; title and file names unchanged.",
+    "The exported PDF was read back and every value checked against section 4.2 in docs/handoffs/CAD-NUTDWG.md.",
+    "Five or fewer SolidWorks documents open at any time; zero rebuild errors in the drawing."
+   ]
+  },
+  {
    "id": "CAD-16",
    "tier": 2,
    "mode": "auto",
@@ -733,7 +752,8 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-TOOLS"
+    "CAD-TOOLS",
+    "CAD-NUTDWG"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "Fix CAD defects found by the toolbox scan: cam groove concave fillets lost, limb tip end cap not machinable (circle between two walls), and any others on agent-touched parts (Gabriel 12-03)",
