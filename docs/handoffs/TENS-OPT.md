@@ -10,6 +10,11 @@ methods and every allowable are `assumed` (AS-SIZE's). The new Tensioner wing ou
 Level A = cam D kept, only the anchor (CableKnob centre) and the Tensioner move; at every anchor the cable length is
 re-set so the full-draw strain is 0.770 % again (STR-03's sizing rule).
 
+**Sections 8 to 13 are the follow-up after Gabriel chose (b) (12-03 21:00): the slot that also reaches (c), the
+dry-fire table at the cam's real R0.2 roots, the wing boss reshaped along the cable force, and the CAD change list
+for CAD-A3. They supersede the (b) wing and the CAD list of sections 3, 4 and 6 (T1, T2, N1). Sections 0 to 7 are
+the first pass, kept as the record.**
+
 ## 0. Verdict
 
 - **At equal loads, the anchor buys nothing.** Today's knob B(−188.19, ±27.68) is already the best anchor at today's
