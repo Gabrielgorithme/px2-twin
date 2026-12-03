@@ -122,7 +122,7 @@ Fatigue damage of the ringing, against the draw cycle's (1e-5 per shot at 1e5 li
 half the peak at the full range of the peak node, with a strain-life exponent m of 3 to 5 (`assumed`; STR-05 gives
 only the 1e5 point): **154 gr 2.6e-7 (m 3) to 4e-9 (m 5) per shot, 2.6 % to 0.04 % of the draw cycle's damage; dry
 fire 6.1e-6 (m 3) to 3e-7 (m 5), 61 % to 3 % of one draw cycle's, per dry fire**. So the ringing is negligible with a
-bolt and adds up to about one extra draw cycle per dry fire at the harshest assumption (m 3). Dry fire is allowed, rare,
+bolt and adds up to about one extra draw cycle per dry fire at the harshest assumption (m 3). Dry fire is not ruled on in DESIGN_LOCK; if it stays rare,
 and one extra draw's worth per event does not touch the 1e5-shot life. The limb strain a dry fire adds is far under the
 0.77 % rule.
 
@@ -147,3 +147,8 @@ and one extra draw's worth per event does not touch the 1e5-shot life. The limb 
   stays at 0.1 % of E.
 - **E 30 / 40 not rerun**: the family does not extend past 15.62 J (the model refuses energies outside it); scaled
   linearly and labelled.
+- **Merge-suite failures in `tests/test_px2ops_identity.py` are environmental, not this branch.** The branch adds three
+  files and touches neither `ops/` nor `tests/`. The 8 tests fail because the session sets
+  `GIT_CONFIG_PARAMETERS='safe.bareRepository=explicit'`, so the test's `git rev-parse` inside the bare `origin.git`
+  is refused. With that variable unset, all 21 tests pass on this branch. Nothing changed for it (tests and `ops/` are
+  read-only).
