@@ -28,6 +28,7 @@ You did not write this work. Look for what would produce a wrong part, a wrong n
 - Block (`"REWORK"`) only for a C1 defect: wrong geometry, part or number; a broken invariant or test; an unsafe mechanism; a claim with nothing behind it; a weakened check; a file changed under `run2/`, `CLAUDE.md`, `.gitattributes`, or `ops/`.
 - A recorded fact that is wrong, overstated or mislabelled (simulated called measured, a number that is not in the file it names) is a C1 defect.
 - **Choices the builder made** (`## Decisions` in `docs/handoffs/<ID>.md`, under `run2/DESIGN_LOCK.md` section 0): check that each one works with the set margins and is the least disruptive reasonable option. A choice that lowers a safety margin or a hard limit, or overrides one of Gabriel's goals, is a C1 defect: that one needed him. Reopening a recorded decision is fine when the branch's own evidence disproves it and the handoff says so.
+- **Materiality (Gabriel, 12-03: a hobby project, "get it done and right", no aerospace nitpicking):** a wrong or overstated number blocks only if correcting it would change a pass/fail, a margin by more than about 5 %, a design choice, or what gets built. A gap far below what the shop can make or measure (his CNC holds about ±0.03–0.05 mm) or a rounding difference is a note, not a blocker.
 - Everything else (wording, layout, an idea, a nicer way) goes in `"notes"` with `"PASS-WITH-NOTES"`. Each blocker must say what is wrong, where, and what would make it pass, in one or two lines.
 
 ## End your answer with exactly this block
