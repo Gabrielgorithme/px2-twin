@@ -397,7 +397,9 @@
    "deps": [
     "CAD-A2",
     "CAD-B",
-    "TENS-OPT"
+    "TENS-OPT",
+    "CAD-TOOLS",
+    "CAD-FIX"
    ],
    "spec": "run2/specs/CAD-A.md (last section 'Split into three sessions' first), then docs/cad/CAD-A.md and docs/handoffs/CAD-A.md (the cam session), docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6.",
    "title": "SolidWorks: strings and cable anchors on the pick's poses",
@@ -624,6 +626,25 @@
    ]
   },
   {
+   "id": "TRIG-HW",
+   "tier": 3,
+   "mode": "manual",
+   "needs_sw": false,
+   "deps": [
+    "TRIG-NUT"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_golden.py",
+   "title": "Trigger small parts the latch needs: adjustable rest stop, overtravel/sear/nut stops, springs, cross-bolt safety, pivot pins at today's load, buy list, build and bench sheet (trigger review 12-03)",
+   "spec": "run2/specs/TRIG-HW.md, then C:\\PX2work\\run2_state\\research\\trigger_review.md (sections 2-5). Then docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-NUT.md, docs/cad/CAD-D.md, docs/cad/CAD-D3.md, docs/handoffs/STR-03.md section 2; DESIGN_LOCK sections 0, 3 and 6.",
+   "acceptance": [
+    "Adjustable trigger rest stop (about +-1.5 deg, nominal setting and adjustment method), overtravel stop allowing >= 18 deg, sear and nut stops, all with numbers; the latch geometry (nut, sear, block, angles, pivots) unchanged.",
+    "Springs as catalogue parts (wire, OD, rate, free length, source) with the sear spring seat restored; pull force inside 15-45 N (Gabriel 12-03: high is fine).",
+    "Safety: the cross-bolt button (Gabriel's pick) with detent, sized and placed, with the cock-with-safety-on case checked; drawing table for CAD-D4.",
+    "Pivot pins sized at 600 N proof and the real 331-408 N load: through-hardened h6 dowels in H7 holes reamed through both plate stacks in one pass; 7075 parts machinable flat (TRIG-MFG rule); every existing function kept with numbers.",
+    "docs/handoffs/TRIG-HW.md with the drawing table for CAD-D4 (CAD-D format), a one-page buy list (hardened steel in one quote order), a one-page build and bench sheet (docs/trigger_hw/bench_sheet.md), and ## Decisions."
+   ]
+  },
+  {
    "id": "CAD-D4",
    "tier": 3,
    "mode": "auto",
@@ -631,7 +652,9 @@
    "deps": [
     "CAD-D1",
     "CAD-D2",
-    "CAD-D3"
+    "CAD-D3",
+    "TRIG-HW",
+    "CAD-TOOLS"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: trigger plate bores, pivot pins, new parts placed and the latch mated",
@@ -653,7 +676,8 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-Z"
+    "CAD-Z",
+    "CAD-TOOLS"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: BoltGuide walls cut below the string line (low stakes, last)",
@@ -686,12 +710,48 @@
    ]
   },
   {
+   "id": "CAD-TOOLS",
+   "tier": 3,
+   "mode": "manual",
+   "needs_sw": true,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "SolidWorks workflow review and CAD toolbox for future agents (Gabriel 12-03): measure friction in the CAD logs, build and test general CAD helpers in GG-SolidWorks-MCP, write the how-to",
+   "spec": "run2/specs/CAD-TOOLS.md. Then docs/cad/sketch_method/METHOD.md, DESIGN_LOCK section 6, C:\\Users\\gabri\\Documents\\GitHub\\GG-SolidWorks-MCP\\sw2025\\server.py and sw_helpers.py, the CAD builder logs in C:\\PX2work\\run2_state\\logs\\, docs/cad/*.md.",
+   "acceptance": [
+    "A ranked friction list measured from the CAD builder transcripts (minutes lost, tasks affected): slow or hung calls, dialogs, repeated boilerplate, API dead ends, audit findings a tool would have prevented.",
+    "Helpers for the top items added to GG-SolidWorks-MCP (sw_helpers.py or a module it imports), each tested on copies in C:\\PX2work\\cad_scratch\\ with a re-runnable test script; existing functions unchanged; committed on a new local branch, not pushed; no PX2 CAD file changed.",
+    "docs/cad/toolbox/CAD_TOOLBOX.md: each helper with a call example and pitfalls, the standard CAD task open/close recipe, API dead ends to avoid; a proposed DESIGN_LOCK section 6 paragraph.",
+    "docs/handoffs/CAD-TOOLS.md with the friction list, what was built, test results, before/after timing for one typical operation, branch and commit, and ## Decisions."
+   ]
+  },
+  {
+   "id": "CAD-FIX",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-TOOLS"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "Fix CAD defects found by the toolbox scan: cam groove concave fillets lost, limb tip end cap not machinable (circle between two walls), and any others on agent-touched parts (Gabriel 12-03)",
+   "spec": "run2/specs/CAD-FIX.md. Then docs/cad/toolbox/defects_found.md, docs/handoffs/CAD-TOOLS.md, docs/cad/toolbox/CAD_TOOLBOX.md, docs/cad/CAD-A.md, docs/cad/CAD-B.md, docs/handoffs/AS-SIZE.md (tip clamp), docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 0 and 6.",
+   "acceptance": [
+    "Cam groove concave fillets restored on the current cam D geometry by editing the originating features (no stacked patches), string and cable paths still seated, any validated number touched said plainly.",
+    "Limb tip end cap machinable lying flat (internal corners >= R1.1, R0.6 strict minimum, no feature a flat end mill cannot reach, no second set-up), every function kept (tip location, stop, clamp strength re-checked if the section changed, room for TIP-PIN).",
+    "Every other defect in docs/cad/toolbox/defects_found.md on agent-touched parts fixed (Gabriel's own experimental parts listed, untouched); detectors re-run: zero new defects, inventory diff shows only intended changes, nothing moved in Preload or Load.",
+    "DESIGN_LOCK section 6 in full (backup zip, sketch_define, save after each feature, zero rebuild errors); docs/handoffs/CAD-FIX.md and docs/cad/CAD-FIX.md with before/after evidence and ## Decisions."
+   ]
+  },
+  {
    "id": "TIP-PIN",
    "tier": 2,
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-B"
+    "CAD-B",
+    "CAD-TOOLS",
+    "CAD-FIX"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "Limb tip cross pin (Gabriel 12-03): load direction at the tip clamp, pin sizing, holes in limb tip and clamp, pin part in CAD",
@@ -712,7 +772,9 @@
     "CAD-A3",
     "CAD-B",
     "CAD-C",
-    "CAD-D4"
+    "CAD-D4",
+    "CAD-TOOLS",
+    "CAD-FIX"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: machinable internal corners on the sliders and plates (plate parts only, low priority, before CAD-Z)",
@@ -733,7 +795,9 @@
     "GAB-EDITS",
     "BAL-04",
     "CAD-R",
-    "TIP-PIN"
+    "TIP-PIN",
+    "CAD-TOOLS",
+    "CAD-FIX"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
