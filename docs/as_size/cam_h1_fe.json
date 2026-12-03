@@ -1,0 +1,202 @@
+{
+ "task": "AS-SIZE",
+ "what": "cam H1 cable eye post (R8, \u00d86.97 hole kept), 7075-T6, 3D TET10 FE",
+ "provenance": "loads simulated (BAL-04); geometry docs/strings/cam_proposal.md; model, BCs, material assumed",
+ "runs": [
+  {
+   "h": 0.4,
+   "root_radius": 0.25,
+   "n_tet": 129681,
+   "secs": 75.9,
+   "wrap_deg": [
+    -49.6,
+    213.6
+   ],
+   "lead_dir": [
+    -0.1389,
+    -0.9903
+   ],
+   "solver": {
+    "solver": "mkl-pardiso (SPD)",
+    "rel_residual_free": 1.0534175761065825e-10
+   },
+   "regions": {
+    "cable groove (z -3.6..-0.6)": {
+     "vm_per_kN": 94.86,
+     "at": [
+      -8.807,
+      14.303,
+      -0.931
+     ],
+     "s1_per_kN": 38.76,
+     "s3_per_kN": -109.33
+    },
+    "boss root with the root radius (z -0.6..0)": {
+     "vm_per_kN": 270.4,
+     "at": [
+      -8.986,
+      13.232,
+      -0.022
+     ],
+     "s1_per_kN": 76.08,
+     "s3_per_kN": -311.81
+    },
+    "hole wall (r < 3.6)": {
+     "vm_per_kN": 85.65,
+     "at": [
+      -10.934,
+      23.38,
+      -4.0
+     ],
+     "s1_per_kN": 43.01,
+     "s3_per_kN": -86.11
+    },
+    "lobe (z > 0), 1 mm inside the held cut": {
+     "vm_per_kN": 199.74,
+     "at": [
+      -8.737,
+      13.225,
+      0.001
+     ],
+     "s1_per_kN": 108.41,
+     "s3_per_kN": -240.68
+    }
+   }
+  },
+  {
+   "h": 0.28,
+   "root_radius": 0.25,
+   "n_tet": 198147,
+   "secs": 205.0,
+   "wrap_deg": [
+    -49.6,
+    213.6
+   ],
+   "lead_dir": [
+    -0.1389,
+    -0.9903
+   ],
+   "solver": {
+    "solver": "mkl-pardiso (SPD)",
+    "rel_residual_free": 1.700373632660033e-10
+   },
+   "regions": {
+    "cable groove (z -3.6..-0.6)": {
+     "vm_per_kN": 96.73,
+     "at": [
+      -9.225,
+      14.421,
+      -0.985
+     ],
+     "s1_per_kN": 38.64,
+     "s3_per_kN": -111.65
+    },
+    "boss root with the root radius (z -0.6..0)": {
+     "vm_per_kN": 268.38,
+     "at": [
+      -9.845,
+      13.374,
+      -0.023
+     ],
+     "s1_per_kN": 76.43,
+     "s3_per_kN": -312.11
+    },
+    "hole wall (r < 3.6)": {
+     "vm_per_kN": 85.51,
+     "at": [
+      -10.954,
+      23.342,
+      -4.0
+     ],
+     "s1_per_kN": 42.34,
+     "s3_per_kN": -86.13
+    },
+    "lobe (z > 0), 1 mm inside the held cut": {
+     "vm_per_kN": 196.11,
+     "at": [
+      -9.066,
+      13.21,
+      0.022
+     ],
+     "s1_per_kN": 108.38,
+     "s3_per_kN": -238.1
+    }
+   }
+  }
+ ],
+ "cases": {
+  "full draw static E35": {
+   "Ts_N": 501.5,
+   "vm_MPa": {
+    "cable groove (z -3.6..-0.6)": 48.5,
+    "boss root with the root radius (z -0.6..0)": 134.6,
+    "hole wall (r < 3.6)": 42.9,
+    "lobe (z > 0), 1 mm inside the held cut": 98.3
+   }
+  },
+  "widened D E40 (cam_proposal)": {
+   "Ts_N": 745.0,
+   "vm_MPa": {
+    "cable groove (z -3.6..-0.6)": 72.1,
+    "boss root with the root radius (z -0.6..0)": 199.9,
+    "hole wall (r < 3.6)": 63.7,
+    "lobe (z > 0), 1 mm inside the held cut": 146.1
+   }
+  },
+  "154 gr": {
+   "Ts_N": 1310.9,
+   "vm_MPa": {
+    "cable groove (z -3.6..-0.6)": 126.8,
+    "boss root with the root radius (z -0.6..0)": 351.8,
+    "hole wall (r < 3.6)": 112.1,
+    "lobe (z > 0), 1 mm inside the held cut": 257.1
+   }
+  },
+  "250 gr": {
+   "Ts_N": 869.2,
+   "vm_MPa": {
+    "cable groove (z -3.6..-0.6)": 84.1,
+    "boss root with the root radius (z -0.6..0)": 233.3,
+    "hole wall (r < 3.6)": 74.3,
+    "lobe (z > 0), 1 mm inside the held cut": 170.5
+   }
+  },
+  "400 gr": {
+   "Ts_N": 547.8,
+   "vm_MPa": {
+    "cable groove (z -3.6..-0.6)": 53.0,
+    "boss root with the root radius (z -0.6..0)": 147.0,
+    "hole wall (r < 3.6)": 46.8,
+    "lobe (z > 0), 1 mm inside the held cut": 107.4
+   }
+  },
+  "dry fire EA 300": {
+   "Ts_N": 1657.2,
+   "vm_MPa": {
+    "cable groove (z -3.6..-0.6)": 160.3,
+    "boss root with the root radius (z -0.6..0)": 444.8,
+    "hole wall (r < 3.6)": 141.7,
+    "lobe (z > 0), 1 mm inside the held cut": 325.0
+   }
+  },
+  "dry fire EA 1200 (design)": {
+   "Ts_N": 3690.0,
+   "vm_MPa": {
+    "cable groove (z -3.6..-0.6)": 356.9,
+    "boss root with the root radius (z -0.6..0)": 990.3,
+    "hole wall (r < 3.6)": 315.5,
+    "lobe (z > 0), 1 mm inside the held cut": 723.6
+   }
+  },
+  "dry fire EA 1200 x E40/35": {
+   "Ts_N": 4217.142857142857,
+   "vm_MPa": {
+    "cable groove (z -3.6..-0.6)": 407.9,
+    "boss root with the root radius (z -0.6..0)": 1131.8,
+    "hole wall (r < 3.6)": 360.6,
+    "lobe (z > 0), 1 mm inside the held cut": 827.0
+   }
+  }
+ },
+ "yield_MPa": 503.0
+}
