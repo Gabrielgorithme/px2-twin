@@ -688,7 +688,7 @@
   {
    "id": "TIP-PIN",
    "tier": 2,
-   "mode": "manual",
+   "mode": "auto",
    "needs_sw": true,
    "deps": [
     "CAD-B"
