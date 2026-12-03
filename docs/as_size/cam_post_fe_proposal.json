@@ -1,0 +1,261 @@
+{
+ "task": "AS-SIZE",
+ "what": "cam D primary eye post R4.0 solid, 7075-T6, 3D TET10 FE",
+ "post": "R4.0",
+ "z_bottom": -4.0,
+ "root_radius": 0.25,
+ "root_mesh": "rho/6.0",
+ "provenance": "loads simulated (BAL-04); geometry docs/strings/cam_post_band.json; model, BCs and material assumed (E 71.7 GPa, nu 0.33, yield 503 MPa)",
+ "runs": [
+  {
+   "h": 0.3,
+   "post": "R4.0",
+   "wrap_deg": [
+    -23.37,
+    195.57
+   ],
+   "root_radius": 0.25,
+   "z_bottom": -4.0,
+   "n_tet": 168919,
+   "n_node": 253471,
+   "solver": {
+    "solver": "mkl-pardiso (SPD)",
+    "rel_residual_free": 4.693314601577261e-10
+   },
+   "secs": 59.5,
+   "load_resultant_per_kN": [
+    -64.2,
+    -997.94,
+    0.0
+   ],
+   "u_dir": [
+    -0.068,
+    -0.9977
+   ],
+   "load_faces": 3239,
+   "regions": {
+    "groove (post, z 0.6..3.6)": {
+     "vm_per_kN": 289.1,
+     "at": [
+      11.087,
+      5.61,
+      0.769
+     ],
+     "s1_per_kN": 176.77,
+     "s3_per_kN": -310.84
+    },
+    "post root z 0.3..0.6 with the root radius": {
+     "vm_per_kN": 608.35,
+     "at": [
+      10.969,
+      4.714,
+      0.313
+     ],
+     "s1_per_kN": 269.73,
+     "s3_per_kN": -677.24
+    },
+    "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore": {
+     "vm_per_kN": 468.52,
+     "at": [
+      11.264,
+      4.57,
+      0.279
+     ],
+     "s1_per_kN": 205.44,
+     "s3_per_kN": -524.16
+    }
+   },
+   "max_disp_um_per_kN": 56.13,
+   "max_vm_elem_unaveraged_per_kN": 623.8
+  },
+  {
+   "h": 0.2,
+   "post": "R4.0",
+   "wrap_deg": [
+    -23.37,
+    195.57
+   ],
+   "root_radius": 0.25,
+   "z_bottom": -4.0,
+   "n_tet": 193411,
+   "n_node": 289459,
+   "solver": {
+    "solver": "mkl-pardiso (SPD)",
+    "rel_residual_free": 6.101003354753595e-10
+   },
+   "secs": 85.4,
+   "load_resultant_per_kN": [
+    -67.82,
+    -997.7,
+    0.0
+   ],
+   "u_dir": [
+    -0.068,
+    -0.9977
+   ],
+   "load_faces": 4937,
+   "regions": {
+    "groove (post, z 0.6..3.6)": {
+     "vm_per_kN": 292.59,
+     "at": [
+      10.971,
+      5.775,
+      0.824
+     ],
+     "s1_per_kN": 174.52,
+     "s3_per_kN": -311.85
+    },
+    "post root z 0.3..0.6 with the root radius": {
+     "vm_per_kN": 609.66,
+     "at": [
+      11.101,
+      4.648,
+      0.309
+     ],
+     "s1_per_kN": 269.8,
+     "s3_per_kN": -677.04
+    },
+    "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore": {
+     "vm_per_kN": 478.83,
+     "at": [
+      11.115,
+      4.605,
+      0.28
+     ],
+     "s1_per_kN": 200.86,
+     "s3_per_kN": -538.4
+    }
+   },
+   "max_disp_um_per_kN": 56.12,
+   "max_vm_elem_unaveraged_per_kN": 624.2
+  },
+  {
+   "h": 0.15,
+   "post": "R4.0",
+   "wrap_deg": [
+    -23.37,
+    195.57
+   ],
+   "root_radius": 0.25,
+   "z_bottom": -4.0,
+   "n_tet": 239590,
+   "n_node": 355552,
+   "solver": {
+    "solver": "mkl-pardiso (SPD)",
+    "rel_residual_free": 8.940071216497504e-10
+   },
+   "secs": 146.8,
+   "load_resultant_per_kN": [
+    -68.67,
+    -997.64,
+    0.0
+   ],
+   "u_dir": [
+    -0.068,
+    -0.9977
+   ],
+   "load_faces": 7380,
+   "regions": {
+    "groove (post, z 0.6..3.6)": {
+     "vm_per_kN": 293.53,
+     "at": [
+      11.003,
+      5.719,
+      0.801
+     ],
+     "s1_per_kN": 176.48,
+     "s3_per_kN": -310.0
+    },
+    "post root z 0.3..0.6 with the root radius": {
+     "vm_per_kN": 611.35,
+     "at": [
+      11.118,
+      4.644,
+      0.31
+     ],
+     "s1_per_kN": 268.68,
+     "s3_per_kN": -680.24
+    },
+    "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore": {
+     "vm_per_kN": 467.34,
+     "at": [
+      11.263,
+      4.57,
+      0.279
+     ],
+     "s1_per_kN": 202.77,
+     "s3_per_kN": -519.35
+    }
+   },
+   "max_disp_um_per_kN": 56.13,
+   "max_vm_elem_unaveraged_per_kN": 614.2
+  }
+ ],
+ "cases": {
+  "full draw static E35": {
+   "Tp_N": 179.8,
+   "vm_MPa": {
+    "groove (post, z 0.6..3.6)": 52.8,
+    "post root z 0.3..0.6 with the root radius": 109.9,
+    "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore": 84.0
+   }
+  },
+  "rear stop static E40 band worst (STR-14)": {
+   "Tp_N": 330.5,
+   "vm_MPa": {
+    "groove (post, z 0.6..3.6)": 97.0,
+    "post root z 0.3..0.6 with the root radius": 202.1,
+    "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore": 154.5
+   }
+  },
+  "154 gr": {
+   "Tp_N": 679.0,
+   "vm_MPa": {
+    "groove (post, z 0.6..3.6)": 199.3,
+    "post root z 0.3..0.6 with the root radius": 415.1,
+    "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore": 317.3
+   }
+  },
+  "250 gr": {
+   "Tp_N": 447.1,
+   "vm_MPa": {
+    "groove (post, z 0.6..3.6)": 131.2,
+    "post root z 0.3..0.6 with the root radius": 273.3,
+    "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore": 208.9
+   }
+  },
+  "400 gr": {
+   "Tp_N": 270.2,
+   "vm_MPa": {
+    "groove (post, z 0.6..3.6)": 79.3,
+    "post root z 0.3..0.6 with the root radius": 165.2,
+    "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore": 126.3
+   }
+  },
+  "dry fire EA 300": {
+   "Tp_N": 858.4,
+   "vm_MPa": {
+    "groove (post, z 0.6..3.6)": 252.0,
+    "post root z 0.3..0.6 with the root radius": 524.8,
+    "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore": 401.2
+   }
+  },
+  "dry fire EA 1200 (design)": {
+   "Tp_N": 1929.0,
+   "vm_MPa": {
+    "groove (post, z 0.6..3.6)": 566.2,
+    "post root z 0.3..0.6 with the root radius": 1179.3,
+    "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore": 901.5
+   }
+  },
+  "dry fire EA 1200 x E40/35": {
+   "Tp_N": 2204.5714285714284,
+   "vm_MPa": {
+    "groove (post, z 0.6..3.6)": 647.1,
+    "post root z 0.3..0.6 with the root radius": 1347.8,
+    "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore": 1030.3
+   }
+  }
+ },
+ "yield_MPa": 503.0
+}
