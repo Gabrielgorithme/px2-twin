@@ -665,6 +665,113 @@ def T35_a_hand_worktree_from_before_is_recognised_and_a_cycle_is_refused_at_star
     assert rc not in (0, 999) and "cycle" in out and "Traceback" not in out, out[-400:]
 
 
+@test
+def T36_a_solidworks_task_that_only_merges_frees_solidworks():
+    c = Ctx("t36", [task("A", 1, needs_sw=True), task("B", 1, needs_sw=True), task("C", 1, needs_sw=True)],
+            {"A.builder": [W("a.txt")], "B.builder": [dict(W("b.txt"), sleep=12)], "C.builder": [W("c.txt")]})
+    open(os.path.join(c.main, "tests", "test_slow_merge.py"), "w", newline="\n").write(
+        "import os, time\ndef test_slow_at_merge():\n    if os.path.basename(os.getcwd()) == 'merge':\n        time.sleep(30)\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "a full suite that is slow in the merge worktree")
+    p = c.bg("run", "--workers", "3", "--cad", "--skip-preflight")
+    assert wait_for(lambda: c.calls("B", "builder"), 90), "B never started"
+    assert c.st()["A"] == "merge_queue", ("B waited for A's merge to end: SolidWorks stayed reserved", c.st())
+    assert wait_for(lambda: c.live().get("sw", {}).get("merging") == ["A"] and c.live()["sw"]["busy_by"] == ["B"], 10), c.live().get("sw")
+    time.sleep(6)       # B is still building (12 s): a third worker is free, but SolidWorks is not
+    assert not c.calls("C"), "C started while B was building: two SolidWorks builders at once"
+    p.wait(timeout=300)
+    assert c.st() == {"A": "done", "B": "done", "C": "done"}, c.st()
+
+
+@test
+def T37_a_malformed_queue_is_refused_and_the_live_run_goes_on():
+    c = Ctx("t37", [task("A")], {"A.builder": [dict(W("a.txt"), sleep=50)], "B.builder": [W("b.txt")]})
+    p = c.bg("run", "--workers", "2")
+    assert wait_for(lambda: c.calls("A", "builder"), 40), "A never started"
+    c.set_queue([task("A"), dict(task("B"), deps=[["A"]])])         # a dep that is a list
+    assert wait_for(lambda: "list of task ids" in str(c.live().get("queue", {}).get("error")), 45), c.live().get("queue")
+    assert p.poll() is None and "refused" in c.text("STATUS.md"), "the run died on a malformed QUEUE.json"
+    c.set_queue([task("A"), dict(task("B"), id=["B"])])               # an id that is a list
+    assert wait_for(lambda: "task id must be" in str(c.live().get("queue", {}).get("error")), 45), c.live().get("queue")
+    assert p.poll() is None, "the run died on a malformed QUEUE.json"
+    c.set_queue([task("A"), task("B", deps=("A",))])
+    p.wait(timeout=180)
+    assert c.st() == {"A": "done", "B": "done"}, c.st()
+    assert not c.live().get("live") and not c.live()["queue"]["error"] and "LIVE" not in c.text("STATUS.md")[:300], c.live()
+
+
+@test
+def T38_a_refused_submit_changes_nothing():
+    c = Ctx("t38", [task("T", 1)], {})
+    wt = os.path.join(c.root, "wt2", "hand_T")
+    head = lambda: git(wt, "rev-parse", "--abbrev-ref", "HEAD")
+    rc, out = c.run("hand", "T")
+    assert rc == 0 and c.st()["T"] == "hand", out
+    rc, out = c.run("submit", "T")
+    assert rc == 1 and "no commit" in out and head() == "run2/T" and c.st()["T"] == "hand", (out, head())
+    open(os.path.join(wt, "t.txt"), "w").write("by hand\n")
+    git(wt, "add", "-A"); git(wt, "-c", "user.name=g", "-c", "user.email=g@example.invalid", "commit", "-qm", "by hand")
+    p = os.path.join(c.root, "run2_state", "state.json")
+
+    def set_status(s: str) -> None:
+        d = json.load(open(p))
+        d["tasks"]["T"]["status"] = s
+        json.dump(d, open(p, "w"))
+
+    set_status("doing")                 # as if a live run were building it
+    rc, out = c.run("submit", "T")
+    assert rc == 1 and "doing" in out and head() == "run2/T", (out, head())
+    set_status("hand")
+    rc, out = c.run("submit", "T")
+    assert rc == 0 and head() == "HEAD" and c.st()["T"] == "needs_audit", (out, head(), c.st())
+    c.run("run", "--workers", "1")
+    assert c.st() == {"T": "done"} and "t.txt" in c.on_main(), c.st()
+    rc, out = c.run("submit", "T")
+    assert rc == 1 and "done" in out, out
+
+
+@test
+def T39_startup_never_switches_a_done_or_needs_human_task_and_drops_stale_orders():
+    c = Ctx("t39", [task("D"), task("N", needs_sw=True), task("S", needs_sw=True), task("U")], {})
+    os.makedirs(os.path.join(c.root, "run2_state"), exist_ok=True)
+    card = {"question": "keep the limb root?", "options": ["yes", "no"], "recommendation": "yes"}
+    json.dump({"merges_since_full": 0, "green_sha": "", "tasks": {"D": {"status": "done"},
+               "N": {"status": "needs_human", "decision_card": card}}},
+              open(os.path.join(c.root, "run2_state", "state.json"), "w"))
+    for k in ("D", "N"):
+        git(c.main, "worktree", "add", "-q", "-b", f"run2/{k}", os.path.join(c.root, "wt2", f"hand_{k}"), "main")
+    c.inbox("done", "GONE")         # an order for a task that is not in the queue the run reads
+    old = time.time() - 60
+    os.utime(os.path.join(c.root, "run2_state", "inbox", "20990101_000000_000000_done_GONE.json"), (old, old))
+    rc, out = c.run("run", "--dry-run", "--cad")
+    s = c.state()
+    assert rc == 0 and s["D"]["status"] == "done" and s["N"]["status"] == "needs_human", (c.st(), out[-400:])
+    assert s["N"]["decision_card"] == card, s["N"]
+    ready = out.split("Ready tasks:")[-1]
+    assert "U" in ready and "S" not in ready and "N" not in ready, out      # the SolidWorks halt still holds
+    assert os.path.exists(os.path.join(c.root, "run2_state", "inbox", "dropped", "20990101_000000_000000_done_GONE.json")), out
+    assert "GONE" in c.text("inbox_dropped.log") and "dropped" in out, out
+
+
+@test
+def T40_two_hand_built_solidworks_tasks_in_a_chain_never_deadlock():
+    c = Ctx("t40", [task("A", 1, needs_sw=True), task("B", 1, needs_sw=True, deps=("A",))], {})
+    for k in ("A", "B"):
+        rc, out = c.run("hand", k)
+        assert rc == 0, out
+        wt = os.path.join(c.root, "wt2", f"hand_{k}")
+        open(os.path.join(wt, f"{k.lower()}.txt"), "w").write("by hand\n")
+        git(wt, "add", "-A"); git(wt, "-c", "user.name=g", "-c", "user.email=g@example.invalid", "commit", "-qm", f"{k} by hand")
+    rc, out = c.run("submit", "A")
+    assert rc == 0, out
+    p = c.bg("run", "--workers", "2", "--cad", "--skip-preflight")
+    assert wait_for(lambda: c.st().get("A") == "done", 120), ("A's audit waited for B, which waits for A", c.st())
+    assert wait_for(lambda: c.live().get("sw", {}).get("busy_by") == ["B"], 30), c.live().get("sw")    # B can be built now
+    rc, out = c.run("submit", "B")
+    assert rc == 0, out
+    p.wait(timeout=180)
+    assert c.st() == {"A": "done", "B": "done"} and {"a.txt", "b.txt"} <= c.on_main(), c.st()
+
+
 def main() -> int:
     want = [a.upper() for a in sys.argv[1:]]
     failed = []
