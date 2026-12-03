@@ -9,30 +9,33 @@ Frame B, mm, N, deg. Design values from `docs/handoffs/TRIG-HW.md`. Every pass l
 
 ## 2. Assembly order
 1. Plates: clamp both plate stacks together with the frame screws. Drill, then ream **in one pass through both stacks**: Ø3 H7 (nut, sear, trigger pivots), Ø2 H7 (sear stop, nut stop, spring pins C and D), Ø6.5 H7 (bolt bushes). Deburr, separate, clean.
-2. Trigger halves: drill/ream the pivot Ø3 H7 in each half. Fit the trigger spring in the boss cavity (leg T1 in its notch). Fit the release block and its Ø1 dowel, screw the halves together (M3).
+2. Trigger halves: drill/ream the pivot Ø3 H7 in each half. Fit the release block and its Ø1 dowel, screw the halves together (M3). **First build without the plunger and trigger spring** (tests 0–2 need it out; the spring sits inside the screwed halves).
 3. Sear: roller and 9 greased needles on the Ø2 axle, nose dowel, lock pin (as bought).
-4. Fit the sear spring on pin D before pin D goes in. Fit the nut, sear and trigger between the plates, then push the Ø3 pivot pins through. Pins are fixed in the plates with retaining compound (Loctite 638); the parts turn on the pins. Dry first; bond only after test 0 passes.
-5. Pins C, D, sear stop and nut stop: Ø2 h6, retaining compound. Lay leg T2 and leg S2 on pin C, leg S1 under the sear lobe.
-6. Safety-stop bolt: eccentric bushes in the Ø6.5 holes with their index marks at 12 o'clock (nominal, β = 0), bolt through, detent wire on the +y outer plate.
-7. The nut–sear contact stays dry (no oil). Grease only the needles.
+4. Fit the sear spring on pin D before pin D goes in. Fit the nut, sear and trigger between the plates, then push the Ø3 pivot pins through. Pins C, D, sear stop and nut stop: Ø2 h6. Sear spring: leg S2 under pin C, leg S1 under the sear lobe's left flank. **All pins dry** for tests 0–2.
+5. Safety-stop bolt: eccentric bushes in the Ø6.5 holes with their index marks **pointing to the rear (−x), both the same** (nominal, β = 0), bolt through, detent wire on the +y outer plate.
+6. After test 2: push the pins out, open the trigger halves, fit plunger and trigger spring in the blade channel, close, reassemble.
+7. **Bond the pins:** wet the plate ends of every pin with Loctite 638, assemble, latch and hold about 50 N on the cable strap for the full cure (24 h). The load pushes each pivot pin onto the same side of both plate stacks, so the pins cure parallel to each other (TRIG-HW §5.1). The parts turn on the pins; aluminium never rubs on a moving pin.
+8. The nut–sear contact stays dry (no oil). Grease only the needles.
 
 ## 3. Setting the rest stop (the engagement)
-- Turning **both** bushes together moves the trigger rest by 0.028 deg per degree of bush turn (1 deg of trigger per 36 deg of bush) around the nominal; full range ±1.58 deg at ±90 deg of bush. Keep the two index marks parallel.
-- Turning the marks toward the **front** (+x) gives more creep (rest moves away from the pull); toward the back, less.
-- Target after test 1: break after **1.2–2.0 mm** of finger travel at the groove (2.3–3.9 deg). Then lock the bushes with medium threadlocker (Loctite 243).
+- Start at the nominal: both index marks to the rear. That is the twin's validated rest (break 2.8–3.4 deg, pull 15.6–29.0 N on the groove, `simulated`).
+- Turning **both** bushes together moves the rest by about 1.585 x sin(bush turn): 0.028 deg per degree of bush turn near nominal (1 deg of trigger for about 39 deg of bush). Each degree of rest moves the break by 1.0 deg and the groove pull by about 6–8 N. Keep the two marks parallel.
+- Marks turned **down** (toward the grip): rest moves away from the pull = more engagement, more creep, more pull. **Never more than 39 deg down** (rest −1.0 deg): beyond about −1.2 deg the sear lands on another trigger surface (twin, TRIG-HW §6).
+- Marks turned **up**: less engagement, less creep, less pull. Up to 90 deg is mechanically possible; the pull floor sets the real limit.
+- Rule on the bench: pull below 15 N (test 5) or a release in test 6 → turn the marks down 15 deg and repeat; pull above 45 N or break past 2.0 mm (4 deg) → up 15 deg. Then lock the bushes with medium threadlocker (Loctite 243) and record the angle.
 
 ## 4. Bench tests (rig: trigger module clamped, short steel cable in the string groove, ratchet strap through a 100–300 kg crane scale; padding, out of the cable line, eye protection)
 **Start at 100 N, then 300 N, then 517 N.** The release kicks the nut and the sear into their stops; look at both stop pins after each step (see TRIG-HW §7).
 
 | # | Test | Pass |
 |---|---|---|
-| 0 | No load: every part turns freely, side play present. Push the nut closed by hand 20 times | sear clicks in 20/20; trigger returns to the bolt every time; nut stays open on its stop after each release |
-| 1 | About 100 N: latch, pull slowly, measure finger travel to the break at the groove. Set the rest stop (§3) | break after 1.2–2.0 mm |
-| 2 | **Self-return**: 517 N, trigger spring leg T2 lifted off pin C, ease the trigger halfway through its creep and let go | snaps back to the bolt on its own |
-| 3 | **Marker test**: marker on the catch face and the block face, latch at 517 N, release | even line across the whole width (one end only: re-ream or bond the pins in place) |
+| 0 | No load, trigger spring out: every part turns freely, side play present. Push the nut closed by hand 20 times | sear clicks in 20/20; nut stays open on its stop after each release |
+| 1 | About 100 N, trigger spring out: latch, pull slowly, measure finger travel to the break at the groove | break after 1.3–1.9 mm at the nominal setting (2.8–3.4 deg on finger arms 26–32 mm); outside: re-check the bush marks and the coupon |
+| 2 | **Self-return**: 517 N, trigger spring still out, ease the trigger halfway through its creep and let go. Then §2 steps 6–7, and repeat test 0 with the spring in | snaps back to the bolt on its own; with the spring: trigger back on the bolt 20/20 |
+| 3 | **Marker test** (pins bonded, §2 step 7): marker on the catch face and the block face, latch at 517 N, release | even line across the whole width (one end only: re-ream, or bond the pins into their parts under load, TRIG-FIX §4) |
 | 4 | **Overload**: 600 N latched for 5 min, then fire | no crack, no dent you can feel; pins roll straight on glass; creep unchanged |
-| 5 | **Pull force** at 517 N, 5 readings with a luggage scale at the groove | 15–45 N (expected 15–33 N) |
+| 5 | **Pull force** at 517 N, 5 readings with a luggage scale at the groove. Set the rest stop (§3) on this | 15–45 N (twin 15.6–29.0 N at nominal) |
 | 6 | **Knock**: 517 N, 10 firm mallet blows top, bottom, sides, front, back; tap the trigger onto the bolt; drop the padded rig 5 cm | no release, creep unchanged (fails: more creep at §3) |
-| 7 | **Safety** at 517 N: safety on, pull 150 N at the groove; off, fire. Then, uncocked (trigger resting at about 15 deg on the roller), try to push the bolt to Safe | holds 150 N; fires when off; the bolt **cannot** go to Safe uncocked |
+| 7 | **Safety** at 517 N: safety on, pull 150 N at the groove; off, fire. Then, uncocked (trigger resting at about 15 deg on the roller), try to push the bolt to Safe | holds 150 N, trigger moves ≤ 0.5 mm at the groove; fires when off; the bolt **cannot** go to Safe uncocked |
 | 8 | **Endurance**: 50 latch and release cycles at 517 N (cable, never a dry fire), then inspect faces, pins and both stop pins; re-measure creep | no change you can see or measure; no peening on the stop pins |
 | 9 | In the bow: 20 shots, then re-check creep, pull, stop pins | unchanged |
