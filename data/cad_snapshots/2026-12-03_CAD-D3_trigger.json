@@ -1,0 +1,1141 @@
+{
+ "task": "CAD-D3",
+ "date": "2026-12-03",
+ "source": "SolidWorks 33.5, read through the MCP after saving (from CAD)",
+ "backup_zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-03_CAD-D3_run2.zip",
+ "frame": "TriggerLeft part frame: Sketch1 on Top Plane (part z = 0 = outer face, B y = +5.25); inner face part z = -5.25 (B y = 0). B (x, z) = T + Rot(PHI) (x_m, -y_m), T = (-215.89, 6.0), PHI = 1.534556 deg (as-built Load pose of TriggerLeft-1, transform rows [0.999641 0 0.026781; 0.026781 0 -0.999641; 0 1 0]); TriggerRight is TriggerLeft inserted and mirrored. New parts use the same in-plane model coordinates, centred on their own Top Plane (block z +-3.5 = B y +-3.5).",
+ "parts": {
+  "TriggerLeft": {
+   "file": "Components/TriggerLeft.SLDPRT",
+   "material": [
+    "7075-T6 (SN)",
+    "SOLIDWORKS Materials"
+   ],
+   "density_kg_m3": 2810.0,
+   "volume_mm3": 3357.3563,
+   "mass_g": 9.4342,
+   "box_mm": [
+    -17.7106,
+    -4.0,
+    -5.25,
+    21.6464,
+    49.0,
+    0.0004
+   ],
+   "features": [
+    [
+     "Front Plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "Top Plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "Right Plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "Sketch1",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Boss-Extrude1",
+     "Extrusion",
+     false,
+     0
+    ],
+    [
+     "Fillet1",
+     "Fillet",
+     false,
+     0
+    ],
+    [
+     "Chamfer1",
+     "Chamfer",
+     false,
+     0
+    ],
+    [
+     "Sketch4",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Cut-Extrude2",
+     "Cut",
+     false,
+     0
+    ],
+    [
+     "Fillet4",
+     "Fillet",
+     false,
+     0
+    ],
+    [
+     "Sketch5",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Tap Drill for M3 Tap1",
+     "HoleWzd",
+     false,
+     0
+    ],
+    [
+     "Sketch9",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Sketch7",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Boss-Extrude2",
+     "ICE",
+     false,
+     0
+    ],
+    [
+     "Fillet6",
+     "Fillet",
+     false,
+     0
+    ],
+    [
+     "Sketch8",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Cut-Extrude3",
+     "Cut",
+     false,
+     0
+    ],
+    [
+     "Chamfer3",
+     "Chamfer",
+     false,
+     0
+    ],
+    [
+     "Cut-Extrude5",
+     "ICE",
+     false,
+     0
+    ],
+    [
+     "Fillet7",
+     "Fillet",
+     false,
+     0
+    ],
+    [
+     "Chamfer4",
+     "Chamfer",
+     false,
+     0
+    ],
+    [
+     "VarFillet1",
+     "VarFillet",
+     false,
+     0
+    ],
+    [
+     "Recess floor plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "RecessSketch",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Block recess",
+     "ICE",
+     false,
+     0
+    ],
+    [
+     "DowelHoleSketch",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Dowel hole",
+     "ICE",
+     false,
+     0
+    ]
+   ],
+   "sketches": {
+    "Sketch1": {
+     "dims": [
+      [
+       "D1",
+       3.0
+      ],
+      [
+       "D4",
+       4.0
+      ],
+      [
+       "D5",
+       10.0
+      ],
+      [
+       "D6",
+       5.0
+      ],
+      [
+       "D7",
+       5.0
+      ],
+      [
+       "D9",
+       174.532925
+      ],
+      [
+       "D3",
+       46.0
+      ],
+      [
+       "D10",
+       2.0
+      ],
+      [
+       "D14",
+       1.8
+      ],
+      [
+       "D8",
+       2.0
+      ],
+      [
+       "D13",
+       47.0
+      ],
+      [
+       "D11",
+       40.0
+      ],
+      [
+       "D12",
+       31.0
+      ],
+      [
+       "D15",
+       18.0
+      ],
+      [
+       "D2",
+       1.05
+      ],
+      [
+       "D16",
+       1.05
+      ],
+      [
+       "D17",
+       26.0
+      ],
+      [
+       "D18",
+       26.0
+      ],
+      [
+       "D19",
+       11.778612
+      ],
+      [
+       "D20",
+       5.85
+      ],
+      [
+       "D21",
+       3.406053
+      ],
+      [
+       "D22",
+       3.342897
+      ],
+      [
+       "D23",
+       3.342772
+      ],
+      [
+       "D24",
+       3.335859
+      ],
+      [
+       "D25",
+       3.294491
+      ],
+      [
+       "D26",
+       1.35
+      ],
+      [
+       "D27",
+       1.1
+      ],
+      [
+       "D28",
+       0.5
+      ],
+      [
+       "D29",
+       0.357139
+      ],
+      [
+       "D30",
+       0.1
+      ],
+      [
+       "D31",
+       16.928086
+      ],
+      [
+       "D32",
+       0.939478
+      ],
+      [
+       "D33",
+       2.222501
+      ],
+      [
+       "D34",
+       2.476209
+      ],
+      [
+       "D35",
+       4.612991
+      ],
+      [
+       "D36",
+       0.048552
+      ],
+      [
+       "D37",
+       0.055127
+      ],
+      [
+       "D38",
+       0.202235
+      ],
+      [
+       "D39",
+       0.216754
+      ],
+      [
+       "D40",
+       0.4627
+      ],
+      [
+       "D41",
+       0.237919
+      ],
+      [
+       "D42",
+       0.688474
+      ],
+      [
+       "D43",
+       0.460449
+      ],
+      [
+       "D44",
+       1.080342
+      ],
+      [
+       "D45",
+       2.316
+      ],
+      [
+       "D46",
+       0.178339
+      ],
+      [
+       "D47",
+       0.195392
+      ],
+      [
+       "D48",
+       0.084158
+      ],
+      [
+       "D49",
+       0.069205
+      ],
+      [
+       "D50",
+       0.090724
+      ],
+      [
+       "D51",
+       0.027395
+      ],
+      [
+       "D52",
+       0.000464
+      ],
+      [
+       "D53",
+       0.965632
+      ],
+      [
+       "D54",
+       1.671109
+      ],
+      [
+       "D55",
+       0.166483
+      ],
+      [
+       "D56",
+       0.054239
+      ],
+      [
+       "D57",
+       14.221999
+      ],
+      [
+       "D58",
+       0.294301
+      ],
+      [
+       "D59",
+       0.03032
+      ],
+      [
+       "D60",
+       0.709812
+      ],
+      [
+       "D61",
+       17.143999
+      ],
+      [
+       "D62",
+       0.491867
+      ],
+      [
+       "D63",
+       1.768739
+      ],
+      [
+       "D64",
+       5.442
+      ],
+      [
+       "D65",
+       0.011601
+      ],
+      [
+       "D66",
+       0.182234
+      ],
+      [
+       "D67",
+       1.669456
+      ],
+      [
+       "D68",
+       0.35215
+      ],
+      [
+       "D69",
+       3.962433
+      ]
+     ],
+     "status": 3
+    },
+    "Sketch5": {
+     "dims": [
+      [
+       "D1",
+       3.0
+      ],
+      [
+       "D2",
+       3.0
+      ],
+      [
+       "D3",
+       40.0
+      ],
+      [
+       "D4",
+       3.220263
+      ],
+      [
+       "D5",
+       18.040249
+      ],
+      [
+       "D6",
+       0.546974
+      ]
+     ],
+     "status": 3
+    },
+    "Sketch9": {
+     "dims": [
+      [
+       "D1",
+       0.0
+      ]
+     ],
+     "status": 3
+    },
+    "RecessSketch": {
+     "dims": [
+      [
+       "D1",
+       1.75
+      ],
+      [
+       "D1",
+       5.85
+      ],
+      [
+       "D2",
+       3.294491
+      ],
+      [
+       "D3",
+       1.35
+      ],
+      [
+       "D4",
+       1.1
+      ],
+      [
+       "D5",
+       0.6
+      ],
+      [
+       "D6",
+       5.263981
+      ],
+      [
+       "D7",
+       22.258761
+      ],
+      [
+       "D8",
+       2.356194
+      ],
+      [
+       "D9",
+       785.398163
+      ],
+      [
+       "D10",
+       1.380096
+      ],
+      [
+       "D11",
+       5.369057
+      ],
+      [
+       "D12",
+       0.580946
+      ],
+      [
+       "D13",
+       5.058886
+      ],
+      [
+       "D14",
+       0.039559
+      ],
+      [
+       "D15",
+       1.0
+      ],
+      [
+       "D16",
+       0.126366
+      ],
+      [
+       "D17",
+       0.130625
+      ],
+      [
+       "D18",
+       0.473902
+      ],
+      [
+       "D19",
+       0.384143
+      ]
+     ],
+     "status": 3
+    },
+    "DowelHoleSketch": {
+     "dims": [
+      [
+       "D1",
+       1.75
+      ],
+      [
+       "D1",
+       1.0
+      ],
+      [
+       "D2",
+       7.330384
+      ],
+      [
+       "D3",
+       17.620914
+      ]
+     ],
+     "status": 3
+    }
+   },
+   "rebuild_errors": [],
+   "volume_before_mm3": 2988.956
+  },
+  "TriggerRight": {
+   "file": "Components/TriggerRight.SLDPRT",
+   "material": [
+    "7075-T6 (SN)",
+    "SOLIDWORKS Materials"
+   ],
+   "density_kg_m3": 2810.0,
+   "volume_mm3": 3220.3653,
+   "mass_g": 9.0492,
+   "box_mm": [
+    -17.7106,
+    -4.0,
+    -10.5004,
+    21.6464,
+    49.0,
+    -5.25
+   ],
+   "features": [
+    [
+     "Front Plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "Top Plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "Right Plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "Sketch1-TriggerLeft1",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Sketch4-TriggerLeft1",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Sketch5-TriggerLeft1",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Sketch7-TriggerLeft1",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Sketch8-TriggerLeft1",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Sketch9-TriggerLeft1",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "RecessSketch-TriggerLeft1",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "DowelHoleSketch-TriggerLeft1",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "TriggerLeft1",
+     "Stock",
+     false,
+     0
+    ],
+    [
+     "Sketch7",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Cut-Extrude1",
+     "ICE",
+     false,
+     0
+    ],
+    [
+     "Cut-Extrude3",
+     "ICE",
+     false,
+     0
+    ],
+    [
+     "Cut-Extrude2",
+     "ICE",
+     false,
+     0
+    ],
+    [
+     "Mirror1",
+     "MirrorSolid",
+     false,
+     0
+    ],
+    [
+     "Body-Delete/Keep 1",
+     "DeleteBody",
+     false,
+     0
+    ]
+   ],
+   "sketches": {
+    "Sketch7": {
+     "dims": [
+      [
+       "D1",
+       5.8
+      ],
+      [
+       "D2",
+       3.1
+      ]
+     ],
+     "status": 3
+    }
+   },
+   "rebuild_errors": [],
+   "volume_before_mm3": 2852.7467
+  },
+  "TriggerReleaseBlock": {
+   "file": "Components/TriggerReleaseBlock.SLDPRT",
+   "material": [
+    "1.2842 (90MnCrV8)",
+    "SOLIDWORKS DIN Materials"
+   ],
+   "density_kg_m3": 7610.0,
+   "volume_mm3": 40.0661,
+   "mass_g": 0.3049,
+   "box_mm": [
+    16.4893,
+    4.9243,
+    -3.5,
+    19.2651,
+    8.5071,
+    3.5
+   ],
+   "features": [
+    [
+     "Front Plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "Top Plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "Right Plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "BlockProfile",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Block",
+     "Extrusion",
+     false,
+     0
+    ],
+    [
+     "DowelHoleSketch",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Dowel hole",
+     "ICE",
+     false,
+     0
+    ]
+   ],
+   "sketches": {
+    "BlockProfile": {
+     "dims": [
+      [
+       "D1",
+       6.0
+      ],
+      [
+       "D2",
+       1.5
+      ],
+      [
+       "D3",
+       0.1
+      ],
+      [
+       "D4",
+       2.356194
+      ],
+      [
+       "D5",
+       2.356194
+      ],
+      [
+       "D6",
+       5.780553
+      ],
+      [
+       "D7",
+       17.064391
+      ],
+      [
+       "D8",
+       8.096712
+      ],
+      [
+       "D9",
+       16.489347
+      ],
+      [
+       "D10",
+       0.029255
+      ],
+      [
+       "D11",
+       0.438829
+      ],
+      [
+       "D12",
+       0.15156
+      ],
+      [
+       "D13",
+       0.745874
+      ]
+     ],
+     "status": 3
+    },
+    "DowelHoleSketch": {
+     "dims": [
+      [
+       "D1",
+       1.05
+      ],
+      [
+       "D2",
+       7.330384
+      ],
+      [
+       "D3",
+       17.620914
+      ]
+     ],
+     "status": 3
+    }
+   },
+   "rebuild_errors": []
+  },
+  "TriggerBlockDowel": {
+   "file": "Components/TriggerBlockDowel.SLDPRT",
+   "material": [
+    "Alloy Steel",
+    "SOLIDWORKS Materials"
+   ],
+   "density_kg_m3": 7700.0,
+   "volume_mm3": 7.3042,
+   "mass_g": 0.0562,
+   "box_mm": [
+    -0.5,
+    -0.5,
+    -4.65,
+    0.5,
+    0.5,
+    4.65
+   ],
+   "features": [
+    [
+     "Front Plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "Top Plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "Right Plane",
+     "RefPlane",
+     false,
+     0
+    ],
+    [
+     "DowelSketch",
+     "ProfileFeature",
+     false,
+     0
+    ],
+    [
+     "Dowel",
+     "Extrusion",
+     false,
+     0
+    ]
+   ],
+   "sketches": {
+    "DowelSketch": {
+     "dims": [
+      [
+       "D1",
+       1.0
+      ]
+     ],
+     "status": 3
+    }
+   },
+   "rebuild_errors": []
+  }
+ },
+ "geometry_B": {
+  "source": "docs/cad/CAD-D3/trigger_d3_entities.json (generated by trigger_d3_geometry.py); every drawn entity in frame B and in TriggerLeft model coordinates",
+  "finger_groove": {
+   "scallop": {
+    "R": 4.0,
+    "centre": [
+     -214.0049,
+     -23.1943
+    ]
+   },
+   "lips_R0.5_centres": [
+    [
+     -217.3419,
+     -26.2134
+    ],
+    [
+     -217.2832,
+     -20.1117
+    ]
+   ],
+   "tangents_on_R26": [
+    [
+     -216.8447,
+     -26.1606
+    ],
+    [
+     -216.7871,
+     -20.174
+    ]
+   ],
+   "depth_mm": 1.016,
+   "note": "TRIG-CHK1 6.1 shifted by -0.0032 in x with the R26 centre (pivot -215.89 vs CAD -215.8867)"
+  },
+  "block_recess": {
+   "floor_y": 3.5,
+   "K_fillet": {
+    "R": 0.6,
+    "centre": [
+     -197.8855,
+     -1.4685
+    ]
+   },
+   "end_wall_top_v": 1.6,
+   "chamfer": [
+    [
+     -199.0094,
+     -1.7799
+    ],
+    [
+     -199.317,
+     -1.9541
+    ]
+   ],
+   "cheek_edge": "block outline offset 0.15 (R5.85 face, R1.35 release, spine) then the 7075 face plane v 1.85 tangent to the R5.85 apex"
+  },
+  "dowel_hole_halves": {
+   "centre": [
+    -198.0791,
+    -0.8559
+   ],
+   "d": 1.0,
+   "depth_from_recess_floor": 1.2,
+   "bottom_y": 4.7,
+   "flat_bottom": true
+  },
+  "release_block": {
+   "face_arc": {
+    "R": 6.0,
+    "centre": [
+     -193.1905,
+     -1.7504
+    ]
+   },
+   "release_arc": {
+    "R": 1.5,
+    "centre": [
+     -197.3053,
+     0.0713
+    ]
+   },
+   "back_corner": [
+    -196.4698,
+    1.3964
+   ],
+   "K": [
+    -197.4674,
+    -2.2068
+   ],
+   "chamfer_0.65": [
+    [
+     -197.294,
+     -1.5804
+    ],
+    [
+     -198.0939,
+     -2.0334
+    ]
+   ],
+   "hole": {
+    "d": 1.05,
+    "centre": [
+     -198.0791,
+     -0.8559
+    ]
+   },
+   "width": 7.0,
+   "breaks": 0.1
+  }
+ },
+ "assembly": {
+  "positions": "211 components in Load and Preload snapshotted before the first edit and compared after the last save: max transform difference 1.66e-12 (Load) and 3.92e-12 (Preload); nothing moved, the triggers included",
+  "trigger_mates_A_Slider": [
+   [
+    "Concentric22",
+    1,
+    "TriggerRight/TriggerLeft",
+    "ok"
+   ],
+   [
+    "Coincident26",
+    0,
+    "TriggerRight/TriggerLeft",
+    "ok"
+   ],
+   [
+    "Concentric23",
+    1,
+    "OutPlateV2/TriggerLeft",
+    "ok"
+   ],
+   [
+    "Concentric25",
+    1,
+    "TriggerRight/TriggerLeft",
+    "ok"
+   ],
+   [
+    "Distance3",
+    5,
+    "TriggerLeft/MidPlateV2",
+    "ok"
+   ],
+   [
+    "Parallel6",
+    3,
+    "TriggerRight/A. Slider",
+    "suppressed before CAD-D3, unchanged"
+   ],
+   [
+    "Concentric28/Coincident33",
+    null,
+    "M3x6-1/TriggerRight",
+    "ok"
+   ],
+   [
+    "Concentric29/Coincident34",
+    null,
+    "TriggerRight/M3x4-1",
+    "ok"
+   ]
+  ],
+  "rebuild_PX2": "MirrorA. Cam-3 warning (Gabriel edit) and the four string virtual parts (Load/Preload Primary/Secondary) failing on LeftCam edges after CAD-A (CAD-A log, strings are CAD-A3); nothing references a trigger part",
+  "interference_at_rest": "TriggerLeft/Right against MidPlateV2 pair, Sear (old CAD pose), PlateArm pair, limbs, handles, spring support, M3x35 screws: none. Only the M3x6-1 / M3x4-1 joining screws in the tapped holes (modelled threads, 8.10 / 7.02 mm3, holes unchanged)",
+  "new_parts_placed": false
+ },
+ "checks": {
+  "readback": "docs/cad/CAD-D3/check_readback.py: every drawn entity lies on the saved solid within 0.001 mm (tessellation chord); only the CAD Fillet1 R0.25 at the R5 top is off-chain (0.109, pre-existing 3D fillet)",
+  "internal_corners": "closing R0.59 on both bands: only the pre-existing Ø4.2 spot face (Cut-Extrude3) notch on the rear tab, |y| < 2.1 (depth 0.173); closing R1.09 adds the four R1.05 generator corners (TRIG-MFG D2) and the K fillet R0.60 (TRIG-MFG 5.1)"
+ }
+}
