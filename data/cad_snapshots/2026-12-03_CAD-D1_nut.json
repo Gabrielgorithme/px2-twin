@@ -1,0 +1,484 @@
+{
+ "task": "CAD-D1",
+ "date": "2026-12-03",
+ "source": "SolidWorks 33.5, read through the MCP after saving (from CAD)",
+ "backup_zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-03_CAD-D1_run2.zip",
+ "frame": "NutV2 Sketch1 (u, v) -> frame B: x = -185.9867 - v*c - u*s, z = 16.0 - v*s + u*c, c = 0.99991455, s = 0.01307256 (0.749 deg: TRIG-NUT's string-groove axis B(-184.1053, 25.0831) on the CAD groove centre about the bore). Part model (x, y) = (-v, u); part z = thickness (Boss-Extrude1 mid-plane, the plane Coincident105 mates in A. Slider).",
+ "nut": {
+  "file": "Components/NutV2.SLDPRT",
+  "material": [
+   "AISI Type A2 Tool Steel",
+   "SOLIDWORKS Materials"
+  ],
+  "mass_g": 5.856,
+  "volume_before_mm3": 732.8645,
+  "volume_after_mm3": 745.0369,
+  "box_mm": [
+   -7.5528,
+   -6.9063,
+   -3.4303,
+   6.8446,
+   11.8002,
+   3.4303
+  ],
+  "features": [
+   [
+    "Front Plane",
+    "RefPlane",
+    false,
+    0
+   ],
+   [
+    "Top Plane",
+    "RefPlane",
+    false,
+    0
+   ],
+   [
+    "Right Plane",
+    "RefPlane",
+    false,
+    0
+   ],
+   [
+    "Sketch1",
+    "ProfileFeature",
+    false,
+    0
+   ],
+   [
+    "Boss-Extrude1",
+    "Extrusion",
+    false,
+    0
+   ],
+   [
+    "Sketch2",
+    "ProfileFeature",
+    false,
+    0
+   ],
+   [
+    "Cut-Extrude1",
+    "Cut",
+    false,
+    0
+   ],
+   [
+    "Fillet4",
+    "Fillet",
+    false,
+    0
+   ]
+  ],
+  "dimensions": {
+   "D1@Sketch1": {
+    "value": 3.0,
+    "driven": false
+   },
+   "D3@Sketch1": {
+    "value": 2.25,
+    "driven": false
+   },
+   "D13@Sketch1": {
+    "value": 5.0,
+    "driven": false
+   },
+   "D8@Sketch1": {
+    "value": 17.0,
+    "driven": false
+   },
+   "D2@Sketch1": {
+    "value": 0.5,
+    "driven": false
+   },
+   "D4@Sketch1": {
+    "value": 1.0,
+    "driven": false
+   },
+   "D5@Sketch1": {
+    "value": 0.5,
+    "driven": false
+   },
+   "D6@Sketch1": {
+    "value": 17.410197,
+    "driven": false
+   },
+   "D7@Sketch1": {
+    "value": 10.849924,
+    "driven": false
+   },
+   "D9@Sketch1": {
+    "value": 8.051297,
+    "driven": false
+   },
+   "D10@Sketch1": {
+    "value": 7.426619,
+    "driven": false
+   },
+   "D11@Sketch1": {
+    "value": 7.244149,
+    "driven": false
+   },
+   "D12@Sketch1": {
+    "value": 5.88075,
+    "driven": false
+   },
+   "D14@Sketch1": {
+    "value": 5.395981,
+    "driven": false
+   },
+   "D15@Sketch1": {
+    "value": 4.610769,
+    "driven": false
+   },
+   "D16@Sketch1": {
+    "value": 3.328425,
+    "driven": false
+   },
+   "D17@Sketch1": {
+    "value": 3.302713,
+    "driven": false
+   },
+   "D18@Sketch1": {
+    "value": 1.056381,
+    "driven": false
+   },
+   "D19@Sketch1": {
+    "value": 1.056136,
+    "driven": false
+   },
+   "D20@Sketch1": {
+    "value": 1.0,
+    "driven": false
+   },
+   "D21@Sketch1": {
+    "value": 0.19736,
+    "driven": false
+   },
+   "D22@Sketch1": {
+    "value": 0.15,
+    "driven": false
+   },
+   "D23@Sketch1": {
+    "value": 0.10946,
+    "driven": false
+   },
+   "D24@Sketch1": {
+    "value": 0.1,
+    "driven": false
+   },
+   "D25@Sketch1": {
+    "value": 0.099973,
+    "driven": false
+   },
+   "D26@Sketch1": {
+    "value": 6.798487,
+    "driven": false
+   },
+   "D27@Sketch1": {
+    "value": 10.155411,
+    "driven": false
+   },
+   "D28@Sketch1": {
+    "value": 0.015728,
+    "driven": false
+   },
+   "D29@Sketch1": {
+    "value": 0.02895,
+    "driven": false
+   },
+   "D30@Sketch1": {
+    "value": 0.03599,
+    "driven": false
+   },
+   "D31@Sketch1": {
+    "value": 0.041568,
+    "driven": false
+   },
+   "D32@Sketch1": {
+    "value": 0.134202,
+    "driven": false
+   },
+   "D33@Sketch1": {
+    "value": 0.053762,
+    "driven": false
+   },
+   "D34@Sketch1": {
+    "value": 0.859744,
+    "driven": false
+   },
+   "D35@Sketch1": {
+    "value": 2.41537,
+    "driven": false
+   },
+   "D36@Sketch1": {
+    "value": 1.873605,
+    "driven": false
+   },
+   "D37@Sketch1": {
+    "value": 3.766136,
+    "driven": false
+   },
+   "D38@Sketch1": {
+    "value": 0.828203,
+    "driven": false
+   },
+   "D39@Sketch1": {
+    "value": 4.275561,
+    "driven": false
+   },
+   "D40@Sketch1": {
+    "value": 4.765934,
+    "driven": false
+   },
+   "D41@Sketch1": {
+    "value": 0.799768,
+    "driven": false
+   },
+   "D42@Sketch1": {
+    "value": 6.448251,
+    "driven": false
+   },
+   "D43@Sketch1": {
+    "value": 0.984456,
+    "driven": false
+   },
+   "D44@Sketch1": {
+    "value": 6.351564,
+    "driven": false
+   },
+   "D45@Sketch1": {
+    "value": 1.506,
+    "driven": false
+   },
+   "D46@Sketch1": {
+    "value": 5.936956,
+    "driven": false
+   },
+   "D47@Sketch1": {
+    "value": 4.019242,
+    "driven": false
+   },
+   "D48@Sketch1": {
+    "value": 3.155695,
+    "driven": false
+   },
+   "D49@Sketch1": {
+    "value": 7.241372,
+    "driven": false
+   },
+   "D50@Sketch1": {
+    "value": 0.664607,
+    "driven": false
+   },
+   "D51@Sketch1": {
+    "value": 8.448376,
+    "driven": false
+   },
+   "D52@Sketch1": {
+    "value": 10.008504,
+    "driven": false
+   },
+   "D53@Sketch1": {
+    "value": 1.076655,
+    "driven": false
+   },
+   "D54@Sketch1": {
+    "value": 11.026909,
+    "driven": false
+   },
+   "D55@Sketch1": {
+    "value": 1.488133,
+    "driven": false
+   },
+   "D56@Sketch1": {
+    "value": 6.964279,
+    "driven": false
+   },
+   "D57@Sketch1": {
+    "value": 10.802388,
+    "driven": false
+   },
+   "D58@Sketch1": {
+    "value": 3.873006,
+    "driven": false
+   },
+   "D59@Sketch1": {
+    "value": 135.0,
+    "driven": false
+   },
+   "D60@Sketch1": {
+    "value": 0.424455,
+    "driven": false
+   },
+   "D61@Sketch1": {
+    "value": 0.526149,
+    "driven": false
+   },
+   "D62@Sketch1": {
+    "value": 0.6141,
+    "driven": false
+   },
+   "D63@Sketch1": {
+    "value": 1.952001,
+    "driven": false
+   },
+   "D64@Sketch1": {
+    "value": 3.67442,
+    "driven": false
+   },
+   "D65@Sketch1": {
+    "value": 2.002107,
+    "driven": false
+   },
+   "D66@Sketch1": {
+    "value": 2.381117,
+    "driven": false
+   },
+   "D67@Sketch1": {
+    "value": 3.575247,
+    "driven": false
+   },
+   "D68@Sketch1": {
+    "value": 2.011657,
+    "driven": false
+   },
+   "D69@Sketch1": {
+    "value": 2.094819,
+    "driven": false
+   },
+   "D70@Sketch1": {
+    "value": 2.266004,
+    "driven": false
+   },
+   "D71@Sketch1": {
+    "value": 6.999999,
+    "driven": false
+   },
+   "D72@Sketch1": {
+    "value": 2.269211,
+    "driven": false
+   },
+   "D73@Sketch1": {
+    "value": 0.4499,
+    "driven": false
+   },
+   "D74@Sketch1": {
+    "value": 2.37222,
+    "driven": false
+   },
+   "D75@Sketch1": {
+    "value": 4.036128,
+    "driven": false
+   },
+   "D76@Sketch1": {
+    "value": 1.743471,
+    "driven": false
+   },
+   "D79@Sketch1": {
+    "value": 1.0,
+    "driven": false
+   },
+   "D77@Sketch1": {
+    "value": 127.910221,
+    "driven": false
+   },
+   "D78@Sketch1": {
+    "value": 0.337387,
+    "driven": false
+   },
+   "D80@Sketch1": {
+    "value": 2.040334,
+    "driven": true
+   },
+   "D81@Sketch1": {
+    "value": 7.621744,
+    "driven": true
+   },
+   "D1@Sketch2": {
+    "value": 1.5,
+    "driven": false
+   },
+   "D2@Sketch2": {
+    "value": 8.000381,
+    "driven": false
+   },
+   "D3@Sketch2": {
+    "value": 17.768381,
+    "driven": false
+   },
+   "D1@Boss-Extrude1": {
+    "value": 6.625,
+    "driven": false
+   },
+   "D1@Fillet4": {
+    "value": 0.5,
+    "driven": false
+   }
+  },
+  "properties": {
+   "Material spec": "Hardened tool steel 58-61 HRC (vacuum hardened, double temper; hardness reading on a face requested). Grade, in order of preference: D2 / SKD11 / Cr12Mo1V1 / 1.2379; A2 / SKD12 / 1.2363; DC53. SolidWorks card: AISI Type A2 Tool Steel (library has no D2). TRIG-NUT section 7.",
+   "Description": "PX2 trigger nut, tool steel",
+   "Process": "One piece, width 6.60-6.65 ground (parallel and flat 0.005). Pivot bore D3.000 H7 (+0.010/0). Profile and bore wire-EDM in one set-up, rough + 2 skim cuts min. Head: groove r2.25 with R0.5 roll-out (also along the horn-tip trim edge) and 3.0 slot, milled annealed before hardening. TRIG-NUT sections 6-7."
+  },
+  "sketch_status": "Sketch1 and Sketch2 fully defined (sketch_audit empty)",
+  "checks": {
+   "sketch_vs_table_hausdorff_outside_head_mm": 0.00891,
+   "face_z3.3125_vs_table_outside_head_mm": 0.009,
+   "face_steel_beyond_table_max_mm": 0.0059,
+   "face_steel_removed_vs_table_max_mm": 0.5028,
+   "face_steel_removed_where": "horn-tip trim edge (R0.5 roll-out carried along the trim, CAD-D1 decision 3)",
+   "head_zone_B_box": [
+    -184.7,
+    22.3,
+    -180.4,
+    28.2
+   ],
+   "sketch_area_mm2": 125.2383,
+   "table_area_mm2": 122.3673,
+   "bore_centre_B": [
+    -185.9867,
+    16.0
+   ],
+   "bore_D_mm": 3.0,
+   "catch_face_to_bore_centre_mm": 2.040334,
+   "nose_end_to_bore_centre_mm": 7.621744,
+   "scripts": [
+    "docs/cad/CAD-D1/nut_d1_geometry.py",
+    "docs/cad/CAD-D1/check_nut_outline.py",
+    "docs/cad/CAD-D1/check_face_outline.py"
+   ]
+  }
+ },
+ "assembly": {
+  "A. Slider mates on NutV2": {
+   "Concentric27 (bore to SliderBody_OutPlateV2-1)": "ok, unchanged",
+   "Coincident105 (nut mid plane to A. Slider plane)": "ok, unchanged"
+  },
+  "positions_max_change_vs_snapshot": {
+   "Load": 8.86e-12,
+   "Preload": 6.78e-12,
+   "components": 211
+  },
+  "nut_component_rotation_deg_about_B_y": 0.749,
+  "pre_existing_flags_PX2": [
+   "MirrorA. Cam-3 warning (Gabriel own edit)",
+   "LoadPrimaryString^PX2-1 error: in-context sweep references dangle (LeftCam Plane1, NutV2 Sketch2 of Sweep1), present before CAD-D1 edits",
+   "LoadSecondaryString^PX2-1 warning",
+   "Preload strings: same pattern in Preload"
+  ],
+  "suppressed_trigger_mates_for_CAD_D4": []
+ },
+ "quote_pack": {
+  "folder": "C:/Users/gabri/OneDrive/PX2/Quotes/TriggerNut",
+  "files": [
+   "PX2_TriggerNut_D2-steel.step (AP214, from NutV2)",
+   "PX2_TriggerNut_D2-steel.SLDDRW",
+   "PX2_TriggerNut_D2-steel.pdf (A3, 5:1 + detail 10:1)",
+   "PX2_TriggerNut_D2-steel_profile.dxf (wire path = Sketch1, part x/y, mm)"
+  ],
+  "uploaded": false
+ },
+ "insert_part": "none: no catch-insert part file exists under OneDrive/PX2 (searched *insert*, *catch*), nothing to suppress"
+}
