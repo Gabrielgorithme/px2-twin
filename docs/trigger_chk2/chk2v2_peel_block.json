@@ -1,0 +1,874 @@
+{
+ "doc": "TRIG-CHK2 (second pass): peel of the trigger release block bond (TRIG-FIX 5.4 / 5.5), 2D plane-strain continuum.",
+ "N_st_run_max_N": {
+  "517": 327.6,
+  "600": 380.4
+ },
+ "W_roller_mm": 5.0,
+ "runs": [
+  {
+   "t": 0.02,
+   "E_a": 2.0,
+   "level": 2,
+   "n_nodes": 112623,
+   "517_peel_mid_peak_MPa": 464.3,
+   "517_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.733
+   },
+   "517_peel_away_MPa": 291.2,
+   "517_comp_away_MPa": 60.1,
+   "517_shear_away_MPa": 82.9,
+   "517_tension_len_mm": 0.69,
+   "517_tension_force_N_per_mm_width": 43.3,
+   "600_peel_mid_peak_MPa": 539.2,
+   "600_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.733
+   },
+   "600_peel_away_MPa": 338.2,
+   "600_comp_away_MPa": 69.8,
+   "600_shear_away_MPa": 96.3,
+   "600_tension_len_mm": 0.69,
+   "600_tension_force_N_per_mm_width": 50.3,
+   "per_contact_600_mu0": [
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "u": 2.158,
+     "peel": 441.7,
+     "at_u": 3.733,
+     "tension_len": 0.483
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "u": 2.011,
+     "peel": 457.8,
+     "at_u": 3.733,
+     "tension_len": 0.527
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "u": 1.864,
+     "peel": 474.0,
+     "at_u": 3.733,
+     "tension_len": 0.576
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "u": 1.718,
+     "peel": 489.4,
+     "at_u": 3.733,
+     "tension_len": 0.608
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "u": 1.572,
+     "peel": 505.2,
+     "at_u": 3.733,
+     "tension_len": 0.641
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "u": 1.426,
+     "peel": 521.0,
+     "at_u": 3.733,
+     "tension_len": 0.668
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "u": 1.281,
+     "peel": 536.0,
+     "at_u": 3.733,
+     "tension_len": 0.69
+    }
+   ],
+   "bonded_u": [
+    0.922,
+    3.733
+   ]
+  },
+  {
+   "t": 0.02,
+   "E_a": 3.0,
+   "level": 2,
+   "n_nodes": 112623,
+   "517_peel_mid_peak_MPa": 611.0,
+   "517_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.733
+   },
+   "517_peel_away_MPa": 347.4,
+   "517_comp_away_MPa": 59.8,
+   "517_shear_away_MPa": 111.3,
+   "517_tension_len_mm": 0.668,
+   "517_tension_force_N_per_mm_width": 44.8,
+   "600_peel_mid_peak_MPa": 709.5,
+   "600_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.733
+   },
+   "600_peel_away_MPa": 403.4,
+   "600_comp_away_MPa": 69.5,
+   "600_shear_away_MPa": 129.2,
+   "600_tension_len_mm": 0.668,
+   "600_tension_force_N_per_mm_width": 52.0,
+   "per_contact_600_mu0": [
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "u": 2.158,
+     "peel": 588.3,
+     "at_u": 3.733,
+     "tension_len": 0.44
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "u": 2.011,
+     "peel": 608.2,
+     "at_u": 3.733,
+     "tension_len": 0.495
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "u": 1.864,
+     "peel": 628.5,
+     "at_u": 3.733,
+     "tension_len": 0.549
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "u": 1.718,
+     "peel": 647.6,
+     "at_u": 3.733,
+     "tension_len": 0.576
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "u": 1.572,
+     "peel": 667.2,
+     "at_u": 3.733,
+     "tension_len": 0.608
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "u": 1.426,
+     "peel": 686.9,
+     "at_u": 3.733,
+     "tension_len": 0.641
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "u": 1.281,
+     "peel": 705.4,
+     "at_u": 3.733,
+     "tension_len": 0.668
+    }
+   ],
+   "bonded_u": [
+    0.922,
+    3.733
+   ]
+  },
+  {
+   "t": 0.05,
+   "E_a": 2.0,
+   "level": 2,
+   "n_nodes": 112002,
+   "517_peel_mid_peak_MPa": 267.4,
+   "517_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.733
+   },
+   "517_peel_away_MPa": 87.6,
+   "517_comp_away_MPa": 60.4,
+   "517_shear_away_MPa": 42.0,
+   "517_tension_len_mm": 0.608,
+   "517_tension_force_N_per_mm_width": 25.0,
+   "600_peel_mid_peak_MPa": 310.4,
+   "600_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.733
+   },
+   "600_peel_away_MPa": 101.7,
+   "600_comp_away_MPa": 70.1,
+   "600_shear_away_MPa": 48.8,
+   "600_tension_len_mm": 0.608,
+   "600_tension_force_N_per_mm_width": 29.0,
+   "per_contact_600_mu0": [
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "u": 2.158,
+     "peel": 276.5,
+     "at_u": 3.733,
+     "tension_len": 0.171
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "u": 2.011,
+     "peel": 282.2,
+     "at_u": 3.733,
+     "tension_len": 0.326
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "u": 1.864,
+     "peel": 288.0,
+     "at_u": 3.733,
+     "tension_len": 0.418
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "u": 1.718,
+     "peel": 293.4,
+     "at_u": 3.733,
+     "tension_len": 0.483
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "u": 1.572,
+     "peel": 298.9,
+     "at_u": 3.733,
+     "tension_len": 0.537
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "u": 1.426,
+     "peel": 304.3,
+     "at_u": 3.733,
+     "tension_len": 0.576
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "u": 1.281,
+     "peel": 309.3,
+     "at_u": 3.733,
+     "tension_len": 0.608
+    }
+   ],
+   "bonded_u": [
+    0.922,
+    3.733
+   ]
+  },
+  {
+   "t": 0.05,
+   "E_a": 3.0,
+   "level": 2,
+   "n_nodes": 112002,
+   "517_peel_mid_peak_MPa": 334.0,
+   "517_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.733
+   },
+   "517_peel_away_MPa": 103.9,
+   "517_comp_away_MPa": 60.7,
+   "517_shear_away_MPa": 59.0,
+   "517_tension_len_mm": 0.608,
+   "517_tension_force_N_per_mm_width": 27.4,
+   "600_peel_mid_peak_MPa": 387.8,
+   "600_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.733
+   },
+   "600_peel_away_MPa": 120.6,
+   "600_comp_away_MPa": 70.5,
+   "600_shear_away_MPa": 68.5,
+   "600_tension_len_mm": 0.608,
+   "600_tension_force_N_per_mm_width": 31.9,
+   "per_contact_600_mu0": [
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "u": 2.158,
+     "peel": 345.5,
+     "at_u": 3.733,
+     "tension_len": 0.145
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "u": 2.011,
+     "peel": 352.7,
+     "at_u": 3.733,
+     "tension_len": 0.326
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "u": 1.864,
+     "peel": 359.9,
+     "at_u": 3.733,
+     "tension_len": 0.418
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "u": 1.718,
+     "peel": 366.6,
+     "at_u": 3.733,
+     "tension_len": 0.472
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "u": 1.572,
+     "peel": 373.4,
+     "at_u": 3.733,
+     "tension_len": 0.527
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "u": 1.426,
+     "peel": 380.2,
+     "at_u": 3.733,
+     "tension_len": 0.576
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "u": 1.281,
+     "peel": 386.4,
+     "at_u": 3.733,
+     "tension_len": 0.608
+    }
+   ],
+   "bonded_u": [
+    0.922,
+    3.733
+   ]
+  },
+  {
+   "t": 0.08,
+   "E_a": 2.0,
+   "level": 2,
+   "n_nodes": 111881,
+   "517_peel_mid_peak_MPa": 54.2,
+   "517_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.635
+   },
+   "517_peel_away_MPa": 54.2,
+   "517_comp_away_MPa": 61.1,
+   "517_shear_away_MPa": 17.9,
+   "517_tension_len_mm": 0.641,
+   "517_tension_force_N_per_mm_width": 17.7,
+   "600_peel_mid_peak_MPa": 62.9,
+   "600_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.635
+   },
+   "600_peel_away_MPa": 62.9,
+   "600_comp_away_MPa": 71.0,
+   "600_shear_away_MPa": 20.8,
+   "600_tension_len_mm": 0.641,
+   "600_tension_force_N_per_mm_width": 20.5,
+   "per_contact_600_mu0": [
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "u": 2.158,
+     "peel": 13.8,
+     "at_u": 3.721,
+     "tension_len": 0.233
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "u": 2.011,
+     "peel": 18.1,
+     "at_u": 3.665,
+     "tension_len": 0.358
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "u": 1.864,
+     "peel": 26.8,
+     "at_u": 3.665,
+     "tension_len": 0.44
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "u": 1.718,
+     "peel": 35.2,
+     "at_u": 3.665,
+     "tension_len": 0.509
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "u": 1.572,
+     "peel": 43.9,
+     "at_u": 3.665,
+     "tension_len": 0.549
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "u": 1.426,
+     "peel": 52.8,
+     "at_u": 3.635,
+     "tension_len": 0.608
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "u": 1.281,
+     "peel": 61.8,
+     "at_u": 3.635,
+     "tension_len": 0.641
+    }
+   ],
+   "bonded_u": [
+    0.922,
+    3.733
+   ]
+  },
+  {
+   "t": 0.08,
+   "E_a": 3.0,
+   "level": 2,
+   "n_nodes": 111881,
+   "517_peel_mid_peak_MPa": 60.5,
+   "517_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.665
+   },
+   "517_peel_away_MPa": 60.0,
+   "517_comp_away_MPa": 62.0,
+   "517_shear_away_MPa": 20.9,
+   "517_tension_len_mm": 0.641,
+   "517_tension_force_N_per_mm_width": 18.8,
+   "600_peel_mid_peak_MPa": 70.2,
+   "600_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.665
+   },
+   "600_peel_away_MPa": 69.7,
+   "600_comp_away_MPa": 72.0,
+   "600_shear_away_MPa": 24.3,
+   "600_tension_len_mm": 0.641,
+   "600_tension_force_N_per_mm_width": 21.8,
+   "per_contact_600_mu0": [
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "u": 2.158,
+     "peel": 18.2,
+     "at_u": 3.721,
+     "tension_len": 0.259
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "u": 2.011,
+     "peel": 22.2,
+     "at_u": 3.665,
+     "tension_len": 0.358
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "u": 1.864,
+     "peel": 31.6,
+     "at_u": 3.665,
+     "tension_len": 0.44
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "u": 1.718,
+     "peel": 40.8,
+     "at_u": 3.665,
+     "tension_len": 0.501
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "u": 1.572,
+     "peel": 50.2,
+     "at_u": 3.665,
+     "tension_len": 0.549
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "u": 1.426,
+     "peel": 59.8,
+     "at_u": 3.665,
+     "tension_len": 0.591
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "u": 1.281,
+     "peel": 69.0,
+     "at_u": 3.665,
+     "tension_len": 0.641
+    }
+   ],
+   "bonded_u": [
+    0.922,
+    3.733
+   ]
+  },
+  {
+   "t": 0.05,
+   "E_a": 3.0,
+   "level": 1,
+   "n_nodes": 43683,
+   "517_peel_mid_peak_MPa": 401.5,
+   "517_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.728
+   },
+   "517_peel_away_MPa": 98.8,
+   "517_comp_away_MPa": 60.1,
+   "517_shear_away_MPa": 42.3,
+   "517_tension_len_mm": 0.603,
+   "517_tension_force_N_per_mm_width": 24.3,
+   "600_peel_mid_peak_MPa": 466.2,
+   "600_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.728
+   },
+   "600_peel_away_MPa": 114.7,
+   "600_comp_away_MPa": 69.8,
+   "600_shear_away_MPa": 49.1,
+   "600_tension_len_mm": 0.603,
+   "600_tension_force_N_per_mm_width": 28.2,
+   "per_contact_600_mu0": [
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "u": 2.158,
+     "peel": 408.2,
+     "at_u": 3.728,
+     "tension_len": 0.166
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "u": 2.011,
+     "peel": 415.9,
+     "at_u": 3.728,
+     "tension_len": 0.294
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "u": 1.864,
+     "peel": 427.6,
+     "at_u": 3.728,
+     "tension_len": 0.394
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "u": 1.718,
+     "peel": 436.4,
+     "at_u": 3.728,
+     "tension_len": 0.455
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "u": 1.572,
+     "peel": 446.1,
+     "at_u": 3.728,
+     "tension_len": 0.514
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "u": 1.426,
+     "peel": 454.9,
+     "at_u": 3.728,
+     "tension_len": 0.563
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "u": 1.281,
+     "peel": 464.1,
+     "at_u": 3.728,
+     "tension_len": 0.603
+    }
+   ],
+   "bonded_u": [
+    0.934,
+    3.728
+   ]
+  },
+  {
+   "t": 0.05,
+   "E_a": 3.0,
+   "level": 3,
+   "n_nodes": 235189,
+   "517_peel_mid_peak_MPa": 298.8,
+   "517_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.729
+   },
+   "517_peel_away_MPa": 127.6,
+   "517_comp_away_MPa": 60.8,
+   "517_shear_away_MPa": 77.7,
+   "517_tension_len_mm": 0.611,
+   "517_tension_force_N_per_mm_width": 27.9,
+   "600_peel_mid_peak_MPa": 346.9,
+   "600_peel_at": {
+    "contact_B": [
+     -198.6769,
+     0.6785
+    ],
+    "u": 3.729
+   },
+   "600_peel_away_MPa": 148.2,
+   "600_comp_away_MPa": 70.6,
+   "600_shear_away_MPa": 90.3,
+   "600_tension_len_mm": 0.611,
+   "600_tension_force_N_per_mm_width": 32.4,
+   "per_contact_600_mu0": [
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "u": 2.158,
+     "peel": 305.4,
+     "at_u": 3.729,
+     "tension_len": 0.167
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "u": 2.011,
+     "peel": 312.7,
+     "at_u": 3.729,
+     "tension_len": 0.332
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "u": 1.864,
+     "peel": 319.5,
+     "at_u": 3.729,
+     "tension_len": 0.414
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "u": 1.718,
+     "peel": 326.1,
+     "at_u": 3.729,
+     "tension_len": 0.479
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "u": 1.572,
+     "peel": 332.8,
+     "at_u": 3.729,
+     "tension_len": 0.538
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "u": 1.426,
+     "peel": 339.2,
+     "at_u": 3.729,
+     "tension_len": 0.582
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "u": 1.281,
+     "peel": 345.5,
+     "at_u": 3.729,
+     "tension_len": 0.611
+    }
+   ],
+   "bonded_u": [
+    0.917,
+    3.736
+   ]
+  }
+ ]
+}

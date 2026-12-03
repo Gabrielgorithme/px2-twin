@@ -1,5 +1,135 @@
 # TRIG-CHK2 handoff: nut closing on the real midarm eye, insert peel, thin sections
 
+## Pass 2 (2026-12-03): verification of TRIG-FIX's layout
+
+Verification only, on `docs/trigger_fix/trigfix_spec.json` (TRIG-FIX, merged; `docs/handoffs/TRIG-FIX.md`). No rule, threshold, test or part was changed. Loads `simulated` (2D latch twin, true runs; N_ns / N_st = TRIG-FIX run maxima 1039.6 / 380.4 N at 600 N, 895.8 / 327.6 N at 517 N); stresses `assumed` (2D plane-strain FE, hand calcs); adhesive constants `assumed` (E_a 2–3 GPa, ν 0.38, t 0.02–0.08). Nothing measured. Scripts and tables: `docs/trigger_chk2/`.
+
+**Verdict: closing PASSES; peel FAILS on both bonded latch inserts (needs Gabriel); thin sections listed, none over its material limit.**
+
+| check | result | governing number (600 N, μ 0.30 unless noted) |
+|---|---|---|
+| R12 closing, real midarm eye (CAD R4.0 and TRIG-22 R4.75) | **PASS** | captured at μ 0.05 / 0.15 / 0.30, 517 and 600 N; interference 0; push 32.93° (≥ 12°, margin 20.9°); nut −4.58° at the rear stop; least nut–midarm gap 0.30 mm over every pose |
+| Peel, nut catch insert with the 7075 heel hook | **FAIL** | deep-floor bond in tension in every phase: **295–312 MPa** (converged, away from the bond ends) over 2.26 mm; the hook gap **opens** 42 µm, so the hook never takes the lift while the bond is intact |
+| Peel, trigger release block with the 0.8 mm lips | **FAIL** | back bond in tension at the block's lower end: **63–403 MPa** (nominal 121) over ≤ 0.69 mm, in every roller position |
+| Peel, sear tail roller | not bonded | captive on its pressed axle (TRIG-FIX 5.3) |
+| R9c as TRIG-FIX counts it | **depends on a bond line in tension** | the 0.70 mm hook-face line opens; floors alone give 10.42 MPa > 10 (TRIG-FIX's own number) |
+| Thin sections < 2.0 mm (nut 7075-T6, sear 4140, trigger 7075-T6) | listed, none over Sy | least margin: nut bore ligament 1.70 mm, 318 MPa tension at the bore edge (Sy 503, SF 1.58) |
+
+### P2.1 Nut closing (R12)
+
+Script `docs/trigger_chk2/chk2v2_closing.py`, table `docs/trigger_chk2/chk2v2_closing.json`. It calls `latch_contact` directly (not TRIG-CHK1's `run_case`, which TRIG-FIX used) through TRIG-CHK2's midarm wrapper (`docs/trigger_v3/trigchk2_closing.py`: CAD PlateMidarmV2 y-slab section in the nut band, turned with the real linkage). μ_st = 0.005.
+
+| variant | 517 N μ 0.05 / 0.15 / 0.30 | 600 N μ 0.05 / 0.15 / 0.30 | interference | min push | nut at rear stop |
+|---|---|---|---|---|---|
+| CAD eye R4.0 | captured, released ×3 | captured, released ×3 | 0 | 32.93° | −4.58° |
+| TRIG-22 eye R4.75 | captured, released ×3 | captured, released ×3 | 0 | 32.93° | −4.58° |
+| twin rear bushing (reference) | captured ×3 | captured ×3 | 0 | 32.93° | −4.58° |
+
+- Geometric check, independent of the sim: the TRIG-FIX nut against the midarm outline over every pose of the closing grid (rear pin x −183.52…−175.02, nut −6…+46°). The least gap is **0.300 mm (R4.0) / 0.2995 mm (R4.75)**, equal to the relief clearance: nothing touches.
+- R12 margin: 32.93 − 12 = 20.9°. Push and rear-stop angle are the same as TRIG-03 with the R3.0 bushing, so the relief removed the blockage that pass 1 found (+1.34°).
+
+### P2.2 Peel of the bonded inserts
+
+**Model.** Pass 1's 2D continuum (Q4 graded grid, epoxy layers as continuum, steel insert, 7075 on the real outline). Three changes:
+- TRIG-FIX geometry: heel step 0.40 × 1.00, hook face over it with its own epoxy line t_h (0.005 / 0.02) or as an open gap, riser clearance 0.02, both inboard insert corners chamfered 0.3, pocket corners R0.5. Material map checked by plot.
+- **Whole nut** (`chk2v2_peel_fullnut.py`), not a clamped cut. The Ø3 bore is held by the pin on the ±60° arc where it bears. The string pulls horizontally (+x) on the CAD groove front wall at B(−181.36, 25.08), sized per load case to zero the moment about the pivot. Check: string / N_ns comes out at 0.61–0.90, against the twin's 600 / 1012 = 0.59 at latch.
+- The clamped-cut model (`chk2v2_peel_nut.py`, pass 1's BC) gives the same picture: hook gap opens 3–21 µm, deep floor 148–232 MPa at level 1.
+
+Loads: dowel at s −0.015 … 1.345 (latched, creep both ways, release slide, pull-away), friction ±μ, N_ns run maxima per (F, μ), W 6.55.
+
+**Nut catch insert** (sweep: t 0.02/0.05/0.08, fit 0/0.02, E_a 2/3, walls bonded/free, hook bonded t_h 0.005/0.02 or gap; mesh level 2):
+
+| line | 600 N μ 0.30 | 517 N μ 0.30 | 600 N μ 0.05 |
+|---|---|---|---|
+| deep floor (heel), mid-layer peak incl. end cell | 167–452 MPa | 144–389 | 143–376 |
+| deep floor, converged away from the ends (nominal t 0.05, E_a 3, walls free, hook gap), levels 1/2/3 | **312 / 309 / 295 MPa** | 269 / 266 / 254 | — |
+| deep floor, length in tension / tension resultant (nominal) | 2.26 mm / 1.32 kN | 2.26 mm / 1.14 kN | — |
+| hook gap change (hook as gap) | **opens 5–162 µm** (nominal 42 µm, converged 37.6 / 41.7 / 42.2) | opens 4–139 µm | opens 5–142 µm |
+| hook face if bonded | 658–1579 MPa tension | — | — |
+| inboard wall if bonded | 166–1683 MPa tension | — | — |
+| tip floor compression (away from ends) | 258–506 MPa (epoxy allowable 70–100, `assumed`) | — | — |
+
+- **Why the hook does not help.** Under N_ns the 7075 lip under the insert bends away from the body (pass 1's doubler effect). The pocket opens across its height: the floor moves away from the insert heel, and the hook (part of the stiff body above) moves away from it too. The bond under the heel is pulled apart by the 7075, not by the insert lifting, so a stop over the heel never touches. The hook only carries load after the heel bond has cracked and the insert starts to tip (TRIG-03's bond-lost case). There it is a backup, not what keeps the bond in compression and shear.
+- So DESIGN_LOCK §3's "the bond carries only shear and compression" is not true for this layout. Every bond line on the heel goes into tension at the first full-load cycle, at several times any epoxy's tensile strength (30–50 MPa, `assumed`).
+- **R9c consequence.** TRIG-FIX's 9.04 MPa counts the 0.70 mm hook-face bond line. That line opens (or peels at 658–1579 MPa if bonded). The floors alone give 10.42 MPa (> 10, TRIG-FIX's own number). With the heel's 2.26 mm of tension zone also lost, the bond-alone path is far shorter still. R9c is not met on any bond line that stays intact.
+- Converged: away-from-end peel 312 / 309 / 295 MPa over 35.8k / 90.3k / 211k nodes. The cell at the bond end is singular (bi-material corner) and is not used.
+
+**Trigger release block** (`chk2v2_peel_block.py`, table `chk2v2_peel_block.json`):
+- Model: the exact O1 block polygon and the generated 7075 trigger, whole trigger meshed, pin on its bearing arc, finger at the groove balancing the moment. Roller normal to the R6 face at 7 points from the latch contact to the release tangent, N_st / 5.0 mm (roller width), friction ±0.005.
+
+| | 600 N (N_st 380.4) | 517 N |
+|---|---|---|
+| back-bond peel, away from ends | 63–403 MPa (t 0.08 … 0.02); nominal t 0.05 / E_a 3: **121 MPa** | 54–347 MPa; nominal 104 MPa |
+| length in tension | ≤ 0.69 mm (lower end, u 3.1–3.7 of 3.74) | |
+| compression | ≤ 72 MPa (allowable 70–100) | |
+| convergence (nominal, levels 1/2/3) | 115 / 121 / 148 MPa away from the end (still rising: the end corner governs); length in tension 0.603 / 0.608 / 0.611 mm (converged) | |
+
+- The tension is at the block's lower end in every roller position. It grows from about 54 to 119 MPa (600 N, nominal) as the contact rolls up the face toward release.
+- **Geometry finding:** the generated trigger has **no 7075 behind the top 0.92 mm of the block back**. The roller/sear clearance cut takes the outline onto the back plane at B(−196.70, 0.56). Behind the next 1.2 mm the backing is a wedge 0.15–1.46 mm thick. Restoring a 1.5 or 2.5 mm backing there does not change the peel (53.5–117.5 MPa at level 2, same model; a one-off check, not committed): the tension is not caused by the missing backing.
+- Leaving the lower end unbonded (relief beyond u 3.0 or 2.6) moves the tension up the back (up to 77–96 MPa at the new end) and raises compression to 87–120 MPa. Partial unbonding does not fix it.
+- **Lips:** two 0.8 mm 7075 lips over 0.75 mm steps are about 15× softer (per mm of length) than the 7 mm-wide back bond (hand estimate: cantilever 3EI/L³ ≈ 2 × 21.8 kN/mm/mm vs M/t ≈ 670 kN/mm/mm). They take about 6 % of the lift while the bond is intact. Like the nut hook, they catch the block only after the bond end has cracked.
+
+**Other bonded joints** (not latch inserts, listed for completeness):
+- Tail roller: captive, no bond.
+- Pivot pins bonded in place with retaining compound (TRIG-FIX §4). Under the radial pivot load a fully bonded thin film carries σ ≈ ±2F/(π d L): about ±39 MPa (nut, F ≈ 1.2 kN, L 6.6), ±29 MPa (sear, 1430 N over 10.5) and ±12 MPa (trigger). The far side is in tension. In an H6/h5 + H7 joint the radial load is carried by metal contact and the compound only fixes position, so a crack on the unloaded side does not change the load path. It does put the compound in tension (§E wording). Flagged with the decision below, not judged.
+
+### P2.3 Thin sections (< 2.0 mm), TRIG-FIX layout
+
+Method:
+- `chk2v2_thin.py`: local thickness (largest inscribed disc) on a 0.02 mm raster of the real bodies. The nut is its outline minus the insert, bond lines, hook gap and Ø3.05 bore. The sear is the centre plate and cheeks with their holes. The trigger is the generated outline minus the block and the bore.
+- Convex corners always read thin by this measure; each region was looked at and is named below.
+- Stresses: `chk2v2_sections_fe.py` (the two whole-part FE models, 600 N μ 0.30), or a hand calc where stated.
+
+| part / location (frame B) | least section | loaded by | stress (600 N) | limit / status | why it is that thin |
+|---|---|---|---|---|---|
+| Nut: bore ligament, notch to bore, B(−189.3…−187.3, 14.8…17.2) | **1.70** (TRIG-FIX 1.704) | the whole sear-to-pin load path | FE: **318 MPa tension at the bore edge** B(−187.8, 15.73), von Mises 281 (cells within 0.3 of the pin arc excluded); +50 % → 477 | Sy 503: SF 1.58; R11 1.5 met | notch for the sear nose vs the bore z 16.0 (TRIG-14/23) |
+| Nut: 7075 under the insert tip, outboard of s 0.94 to the R8 periphery | 1.0 → 0.08 (runs out at R8) | tip floor bearing | FE: 95th percentile von Mises 233 MPa. Peak 483 MPa / 636 MPa tension is in the model's square root-notch corner (s −0.85), radiused on the part | Sy 503; R5 backing < 1.0 here (known since TRIG-03); tip-floor bond compression 258–506 > 70–100 | R8 periphery crosses the step |
+| Nut: hook tip at the riser, B(−189.16…−188.5, 13.45…14.49) | 0.8 at the riser (corner reads 0.12) | the heel lift, but only once the heel bond has failed (P2.2) | TRIG-FIX hand calc on 454 N: bearing 69.4, root shear 73.0, cantilever bound 230.5 MPa | Sy 503 | the riser of the insert step |
+| Nut: front horn of the string hook, z 24–26.6 | 2.27 wide in x at the root z 24.05, on two 1.8 cheeks | string bearing | pass 1: 171 MPa bending, 211 von Mises (section unchanged: the horn trim only removes material above z 26.64) | Sy 503: SF 2.4 | CAD NutV2 groove + 3 mm slot |
+| Nut: closing relief zone A ligament, B(−190.2…−187.8, 8.3…10.0) | 2.76 to the pocket floor (corners R0.3 read 0.2–0.36) | lip bending | FE: von Mises ≤ 186 MPa, compression ≤ 198 | Sy 503 | relief corners only |
+| Nut: edge slivers B(−189.88, 17.79 / 19.79) | 0.28 / 0.8 (corners) | none | — | engrave + file | outline facets |
+| Sear centre plate (4140): roller lug ring about the Ø2 axle, B(−203.45…−199.37, −0.48…2.98) | **1.0** radial in x-z; fork walls **0.9** thick in y | axle load N_st 380 N, 190 N per wall, toward −x / +z | bearing 105.7 MPa (TRIG-FIX); net section 190 / (2 × 1.0 × 0.9) = 106 MPa, ×Kt 3 ≈ 317; +50 % → 159 / 476 | Sy 655: SF 2.1 at Kt 3 (net 6.2) | lug R2.0 about the axle inside the roller (Ø6) and the 5.2 fork slot |
+| Sear centre plate: pivot boss wall | 1.55 (corner at the keep-out arc reads 1.0) | pivot reaction ≤ 1430 N | pass 1: lug net 45, ×Kt 3 134 MPa | SF ≥ 4.9 | boss R3.05 against the keep-out arc R9.4 |
+| Sear cheeks: lock-pin wall / boss wall / nose-dowel wall | 1.55 / 1.55 / 1.80 | lock pin 812 N / pivot / N_ns 1040 N | pass 1: 77 bearing, 37 tear-out / 45 / 94 bearing, 165 bending (+3 % for 1040 N: 97 / 170) | 4140 Sy 655 / R9b 250 | cheek layout (unchanged) |
+| Trigger 7075: backing wedge behind the block back, B(−197.3…−195.8, −1.5…0.6) | **0 → 2.0** (none behind the top 0.92 of the back) | N_st into the pocket floor | FE: von Mises ≤ 219 MPa (95th percentile 149), compression ≤ 247 | Sy 503: SF 2.3; R9b-type bearing ≤ 250 met | roller / sear clearance cut |
+| Trigger 7075: lips over the block steps (out of plane) | **0.8** | block lift, only once the back bond has cracked | TRIG-FIX bound on the full N_st 380 N: 180 MPa; FE lift resultant at 600 N: ≈ 32 N per mm of width, ≈ 160 N over the 5 mm roller width | Sy 503 | 0.95 step under a flush lip |
+| Trigger 7075: sliver at the block's lower end B(−199.3, −1.9) | 0.04–0.18 | none | — | **machinability: will break off** (pass 1) | face-plane clearance |
+| Trigger 7075: pad corner B(−194.5, −2.5) | 0.16 (corner) | block reaction spreading | FE von Mises ≤ 41 MPa | fine | pad cut line |
+| Trigger 7075: sear / roller clearance corners B(−204.1, 6.8), (−206.8, 7.7); rear tab spot face B(−226.2, 8.1) | 0.2–0.32 (corners) | none (CAD-09: spring seat only) | — | — | clearance cuts, CAD spot face |
+
+No section is above its material limit. The two that matter for the design are the nut bore ligament (SF 1.58, the least margin in the latch, `assumed` stresses) and the missing backing behind the top of the trigger block back.
+
+### P2.4 Fixes for the peel failure (for Gabriel; 600 N, μ 0.30)
+
+- **(a) Dry mechanical capture, the adhesive is no longer structural (recommended).** Nut insert and trigger block are seated dry (or with a gap-filling adhesive that is allowed to crack) and held only by metal:
+  - Nut insert: the hook against lift (TRIG-FIX: 454 N, bearing 69.4 MPa, cantilever bound 230.5 MPa vs Sy 503); the shoulder against outboard drag (R9b FE 236.3 / 250 MPa, margin 5.5 %); the inboard wall against inboard drag (flat between the two 0.3 chamfers about 0.25 mm: 0.30 × 1039.6 / (6.55 × 0.25) = 190 MPa vs 250, hand calc); tip and deep floors in compression.
+  - Trigger block: the roller always pushes it into its pocket (floor compression ≤ 72 MPa, 7075 backing von Mises ≤ 219 MPa); lips against lift (≈ 160 N from the FE, TRIG-FIX bound 180 MPa on 380 N); pocket ends against the ±0.005 friction.
+  - Costs: R9c ("bond alone ≤ 10 MPa") is replaced by those bearing checks, and lock line 42 is reworded ("captured mechanically, bond not counted"). Both are rule edits, so they are Gabriel's. Still to verify in a design task: the insert root and tip with the bond lost over the whole s 0…1.345 with the hook reacting (TRIG-03 checked s ≤ 0.6 only), and the inboard-wall flat height on the drawing.
+- **(b) No insert: integral hardened catch.** Nut in one piece of through-hardened tool steel, same outline and tip (TRIG-FIX tip FE scaled: 750.8 / 871.3 MPa vs 763.5 / 1000, valid only if Sut ≥ 2000 MPa, `assumed`). The trigger block becomes part of a steel trigger, or is screwed through both halves. No bond anywhere. Costs: changes the lock's nut material (7075-T6); wire-EDM or grinding by a supplier (money, outside manufacturing); nut mass about ×2.8.
+- **(c) Keep the bond and preload it into compression. Rejected on numbers:** the heel bond's tension resultant is 1.32 kN (600 N, nominal) and the pocket opens 42 µm at the hook. A clamp at the heel would need > 1.3 kN preload, or ≥ 0.05 mm of interference under the hook on hardened steel, in a 6.6 mm nut. A softer, thicker bond (t 0.08, E_a 2) still leaves 143+ MPa on the nut heel and 63 MPa on the block end.
+
+### Reproduce (pass 2)
+```
+python docs/trigger_chk2/chk2v2_closing.py run        # 18 runs, ~2 min, 4 workers -> audit_out/chk2v2/closing.json
+python docs/trigger_chk2/chk2v2_closing.py tables     # -> chk2v2_closing.json (+ geometric all-poses gap)
+python docs/trigger_chk2/chk2v2_peel_fullnut.py       # 36 combos + 6 convergence, ~20 min, 2 workers (memory)
+python docs/trigger_chk2/chk2v2_peel_fullnut.py one 2 gap   # one combo, per-case print
+python docs/trigger_chk2/chk2v2_peel_block.py         # 8 runs, ~12 min, 2 workers
+python docs/trigger_chk2/chk2v2_thin.py               # ~1 min
+python docs/trigger_chk2/chk2v2_sections_fe.py        # ~2 min
+```
+`chk2v2_peel_nut.py` is the geometry and clamped-cut variant the whole-nut model builds on (`one 1` reproduces the clamped-cut figures quoted in P2.2).
+
+### Decisions (pass 2)
+
+1. **Peel judged on the whole nut and the whole trigger, not on clamped cuts.** Alternatives: pass 1's clamped cut (it gives a lower peel, 148–232 MPa, and the same opening hook gap), or Winkler (cannot see the lip bending). The whole part is the load path the latch has. Its string force agrees with the twin (string / N_ns 0.61 vs 0.59), and it is the higher, so conservative, of the two models that agree on the mechanism.
+2. **No fix chosen here** (options in P2.4). The acceptance makes any failure a `needs_human` card, and every working fix either edits a rule (R9c, §E as written in the lock line 42) or changes the nut material and how it is made (lock §3, money). The card is in the result block.
+3. **Bond-in-place pivot pins** reported, not judged. They are not latch inserts, and the radial load goes through metal contact; they are named on the card so that one decision covers all bonded joints.
+
+---
+
+## Pass 1 (TRIG-03 layout, 2026-12-02). Superseded where pass 2 differs.
+
 Verification only, on the TRIG-03 final layout (`docs/trigger_v3/trigger_v3_trig03_final_spec.json`, v3b16, nut bore B(-185.9867, 16.0)). No rule, threshold, test or part was changed.
 Loads are `simulated` (2D latch twin, v3b16 envelope N_ns); stresses are `assumed` (2D plane-strain FE and hand calcs); the adhesive constants are `assumed`. Nothing here has been measured.
 
@@ -13,7 +143,7 @@ Loads are `simulated` (2D latch twin, v3b16 envelope N_ns); stresses are `assume
 
 ---
 
-## 1. Nut closing on the real midarm eye (R12)
+### 1. Nut closing on the real midarm eye (R12)
 
 Script: `docs/trigger_v3/trigchk2_closing.py`. Results: `docs/trigger_v3/trigchk2_closing_tables.json`.
 
@@ -42,7 +172,7 @@ Script: `docs/trigger_v3/trigchk2_closing.py`. Results: `docs/trigger_v3/trigchk
 - *Physical nut stop (Ø3 dowel in the "empty MidPlate2 hole B(−184.79, 19.82)"):* this does not exist. CAD-12 shows the "hole" is the concave R1.5 face of `Fillet2` on SliderBody_MidPlate2, at |y| 7.5…10.5, outside the nut band (±3.3). A dowel there cannot stop the nut. No stress is computed for a part that cannot touch.
 - *CAD-03 rear-stop interference between PlateMidarmV2 and the trigger halves* (271.7 / 262.4 mm³, CAD-03 report): that was the CAD trigger. The v3 trigger cuts the midarm keep-out (`trigger_v3_midarm_keepout.json`, 0.3 mm clearance), so it is not a closing item.
 
-## 2. Bonded inserts in the normal direction (peel)
+### 2. Bonded inserts in the normal direction (peel)
 
 Script: `docs/trigger_v3/trigchk2_peel.py`. Tables: `docs/trigger_v3/trigchk2_peel_tables.json`.
 
@@ -90,7 +220,7 @@ Script: `docs/trigger_v3/trigchk2_peel.py`. Tables: `docs/trigger_v3/trigchk2_pe
   - A softer, thicker bond (t 0.08, E_a 2): 119 MPa.
 - The trigger blade and the tail dowel need the same choice. Options: blade captured in an undercut pocket, or accept the captive tail dowel as is.
 
-## 3. Part sanity: loaded sections under 2.0 mm
+### 3. Part sanity: loaded sections under 2.0 mm
 
 Method:
 - Morphological opening with R1.0 on the final spec outlines (spec arrays, frame B).
@@ -123,7 +253,7 @@ Materials per DESIGN_LOCK §3: nut 7075-T6 (Sy 503), sear 4140 heat-treated (Sy 
 - N_ns 847.7 N: 8.16 / 7.92 MPa.
 - At the segment rule length (4.9186 mm) and 983.8 N, w 6.4: 9.38 MPa.
 
-## 4. Reproduce
+### 4. Reproduce
 
 ```
 python docs/trigger_v3/trigchk2_closing.py twin,eye40,eye475,eye40_only 517            # about 1 min, 4 workers

@@ -1,0 +1,67 @@
+{
+ "doc": "TRIG-CHK2 (second pass): stresses in the loaded thin 7075 sections found by chk2v2_thin.py, read from the two\nwhole-part FE models (level 2, nominal bond t 0.05, E_a 3, walls free; nut with the hook as an open gap):\n  nut  : bore ligament (notch to bore), 7075 under the insert tip (tip floor backing)  -- chk2v2_peel_fullnut.FullNut\n  trigger: 7075 backing wedge behind the release block back                             -- chk2v2_peel_block.Block\nPlane-strain von Mises and the least principal stress per cell centre, at 600 N mu 0.30 (N_ns 1039.6 / N_st 380.4,\nrun maxima), worst over the load positions. Reported on all cells and without the cells within 0.3 mm of the bore (fixed pin arc) and 0.15 mm of the tip\nbond end (bi-material corner).",
+ "nut_600_mu0.30": {
+  "all_cells": {
+   "bore_ligament (notch to bore, x -189.3..-187.3, z 14.8..17.2)": {
+    "vm_max": 622.9,
+    "vm_p95": 275.9,
+    "s_min": -305.6,
+    "s_max": 910.5,
+    "cells": 2742
+   },
+   "7075 under the insert tip (x -193.3..-191.1, z 10.9..12.9)": {
+    "vm_max": 483.1,
+    "vm_p95": 233.0,
+    "s_min": -410.8,
+    "s_max": 635.8,
+    "cells": 9627
+   },
+   "closing relief zone A ligament (x -190.2..-187.8, z 8.3..10.0)": {
+    "vm_max": 185.9,
+    "vm_p95": 159.3,
+    "s_min": -197.9,
+    "s_max": 38.2,
+    "cells": 750
+   }
+  },
+  "excluding_pin_arc_0.3_and_tip_bond_end_0.15": {
+   "bore_ligament (notch to bore, x -189.3..-187.3, z 14.8..17.2)": {
+    "vm_max": 281.4,
+    "vm_p95": 275.0,
+    "s_min": -87.9,
+    "s_max": 318.2,
+    "cells": 2414
+   },
+   "7075 under the insert tip (x -193.3..-191.1, z 10.9..12.9)": {
+    "vm_max": 483.1,
+    "vm_p95": 232.5,
+    "s_min": -410.8,
+    "s_max": 635.8,
+    "cells": 9560
+   },
+   "closing relief zone A ligament (x -190.2..-187.8, z 8.3..10.0)": {
+    "vm_max": 185.9,
+    "vm_p95": 159.3,
+    "s_min": -197.9,
+    "s_max": 38.2,
+    "cells": 750
+   }
+  }
+ },
+ "trigger_600": {
+  "backing wedge behind the block back (x -197.3..-195.8, z -1.5..0.6)": {
+   "vm_max": 219.0,
+   "vm_p95": 148.7,
+   "s_min": -247.4,
+   "s_max": 75.9,
+   "cells": 4121
+  },
+  "pad corner (x -195.0..-194.0, z -3.2..-1.6)": {
+   "vm_max": 40.5,
+   "vm_p95": 35.5,
+   "s_min": -40.7,
+   "s_max": 11.7,
+   "cells": 2158
+  }
+ }
+}

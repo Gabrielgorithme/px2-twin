@@ -1,0 +1,2207 @@
+{
+ "doc": "TRIG-CHK2 (second pass): the nut insert peel model of chk2v2_peel_nut.py on the WHOLE nut, loaded as in the latch.",
+ "W_mm": 6.55,
+ "N_ns_run_max_N": {
+  "517_0.05": 819.8,
+  "517_0.15": 848.6,
+  "517_0.3": 895.8,
+  "600_0.05": 951.4,
+  "600_0.15": 984.8,
+  "600_0.3": 1039.6
+ },
+ "string_force_per_N_ns_latched_mu0.3": 0.6112,
+ "envelope": {
+  "hook_gap|walls_free|517|0.05|deep_floor|peel_mid_peak": [
+   123.107,
+   324.189,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|517|0.05|deep_floor|comp_peak_away": [
+   23.67,
+   46.397,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|517|0.05|deep_floor|shear_peak_away": [
+   33.534,
+   104.559,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|517|0.05|deep_floor|tension_len_mid": [
+   1.202,
+   2.569,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|517|0.05|deep_floor|tension_force_mid": [
+   267.343,
+   956.79,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|517|0.05|tip_floor|peel_mid_peak": [
+   -2.57,
+   11.688,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|517|0.05|tip_floor|comp_peak_away": [
+   190.038,
+   363.666,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|517|0.05|tip_floor|shear_peak_away": [
+   57.484,
+   104.94,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|517|0.05|tip_floor|tension_len_mid": [
+   0.0,
+   0.223,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|517|0.05|tip_floor|tension_force_mid": [
+   0.0,
+   9.198,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|deep_floor|peel_mid_peak": [
+   78.484,
+   291.855,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|deep_floor|comp_peak_away": [
+   22.885,
+   37.516,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|deep_floor|shear_peak_away": [
+   21.694,
+   52.76,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|deep_floor|tension_len_mid": [
+   1.398,
+   2.569,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|deep_floor|tension_force_mid": [
+   231.18,
+   897.604,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|tip_floor|peel_mid_peak": [
+   5.203,
+   9.192,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|tip_floor|comp_peak_away": [
+   192.395,
+   363.693,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|tip_floor|shear_peak_away": [
+   61.007,
+   104.451,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|tip_floor|tension_len_mid": [
+   0.056,
+   0.27,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|tip_floor|tension_force_mid": [
+   1.185,
+   8.93,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|inboard_wall|peel_mid_peak": [
+   112.516,
+   1176.584,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|inboard_wall|comp_peak_away": [
+   -265.449,
+   -23.85,
+   "s-0.015_mu0.05_f-1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|inboard_wall|shear_peak_away": [
+   16.945,
+   97.276,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|inboard_wall|tension_len_mid": [
+   0.139,
+   0.256,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|inboard_wall|tension_force_mid": [
+   76.966,
+   942.787,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|shoulder_wall|peel_mid_peak": [
+   61.021,
+   109.149,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|shoulder_wall|comp_peak_away": [
+   -39.612,
+   -0.085,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|shoulder_wall|shear_peak_away": [
+   13.14,
+   18.308,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|shoulder_wall|tension_len_mid": [
+   0.343,
+   0.39,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.05|shoulder_wall|tension_force_mid": [
+   99.267,
+   147.468,
+   "s0.94_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|deep_floor|peel_mid_peak": [
+   114.163,
+   277.336,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|deep_floor|comp_peak_away": [
+   17.737,
+   30.209,
+   "s-0.015_mu0.05_f-1"
+  ],
+  "hook_bonded|walls_free|517|0.05|deep_floor|shear_peak_away": [
+   27.992,
+   50.328,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|deep_floor|tension_len_mid": [
+   2.569,
+   2.635,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|deep_floor|tension_force_mid": [
+   953.115,
+   1242.927,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|tip_floor|peel_mid_peak": [
+   9.935,
+   18.982,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|tip_floor|comp_peak_away": [
+   195.605,
+   364.306,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|tip_floor|shear_peak_away": [
+   62.214,
+   104.901,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|tip_floor|tension_len_mid": [
+   0.11,
+   0.27,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|tip_floor|tension_force_mid": [
+   4.558,
+   13.174,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|hook_face|peel_mid_peak": [
+   480.691,
+   1134.794,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|hook_face|comp_peak_away": [
+   -78.205,
+   21.402,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|hook_face|shear_peak_away": [
+   120.281,
+   349.279,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|hook_face|tension_len_mid": [
+   0.551,
+   0.663,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.05|hook_face|tension_force_mid": [
+   1008.662,
+   1141.407,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|deep_floor|peel_mid_peak": [
+   113.443,
+   255.577,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|deep_floor|comp_peak_away": [
+   17.168,
+   26.083,
+   "s-0.015_mu0.05_f-1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|deep_floor|shear_peak_away": [
+   27.419,
+   46.85,
+   "s0.3_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|deep_floor|tension_len_mid": [
+   2.569,
+   2.641,
+   "s0.94_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|deep_floor|tension_force_mid": [
+   941.832,
+   1201.343,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|tip_floor|peel_mid_peak": [
+   8.281,
+   15.529,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|tip_floor|comp_peak_away": [
+   196.274,
+   364.306,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|tip_floor|shear_peak_away": [
+   61.438,
+   104.405,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|tip_floor|tension_len_mid": [
+   0.131,
+   0.33,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|tip_floor|tension_force_mid": [
+   4.628,
+   13.08,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|hook_face|peel_mid_peak": [
+   480.236,
+   1104.299,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|hook_face|comp_peak_away": [
+   -78.252,
+   -12.151,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|hook_face|shear_peak_away": [
+   120.003,
+   338.2,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|hook_face|tension_len_mid": [
+   0.551,
+   0.663,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|hook_face|tension_force_mid": [
+   1008.363,
+   1151.009,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|inboard_wall|peel_mid_peak": [
+   53.767,
+   305.88,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|inboard_wall|comp_peak_away": [
+   -49.535,
+   -5.346,
+   "s-0.015_mu0.05_f-1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|inboard_wall|shear_peak_away": [
+   7.796,
+   46.73,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|inboard_wall|tension_len_mid": [
+   0.119,
+   0.256,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|inboard_wall|tension_force_mid": [
+   33.893,
+   284.098,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|shoulder_wall|peel_mid_peak": [
+   75.732,
+   109.179,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|shoulder_wall|comp_peak_away": [
+   -45.8,
+   -0.143,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|shoulder_wall|shear_peak_away": [
+   13.509,
+   18.76,
+   "s0.3_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|shoulder_wall|tension_len_mid": [
+   0.343,
+   0.39,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.05|shoulder_wall|tension_force_mid": [
+   127.439,
+   146.394,
+   "s0.6_mu0.05_f+1"
+  ],
+  "hook_gap_change_um|517|0.05": [
+   4.29,
+   122.43
+  ],
+  "hook_gap|walls_free|517|0.15|deep_floor|peel_mid_peak": [
+   130.955,
+   348.887,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|517|0.15|deep_floor|comp_peak_away": [
+   24.699,
+   49.289,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|517|0.15|deep_floor|shear_peak_away": [
+   35.79,
+   117.61,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|517|0.15|deep_floor|tension_len_mid": [
+   1.218,
+   2.569,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|517|0.15|deep_floor|tension_force_mid": [
+   307.249,
+   1028.228,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|517|0.15|tip_floor|peel_mid_peak": [
+   -1.73,
+   12.415,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|517|0.15|tip_floor|comp_peak_away": [
+   202.393,
+   390.89,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|517|0.15|tip_floor|shear_peak_away": [
+   60.45,
+   112.223,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|517|0.15|tip_floor|tension_len_mid": [
+   0.0,
+   0.223,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|517|0.15|tip_floor|tension_force_mid": [
+   0.0,
+   9.786,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|deep_floor|peel_mid_peak": [
+   92.067,
+   313.566,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|deep_floor|comp_peak_away": [
+   24.073,
+   39.184,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|deep_floor|shear_peak_away": [
+   23.071,
+   54.955,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|deep_floor|tension_len_mid": [
+   1.42,
+   2.569,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|deep_floor|tension_force_mid": [
+   262.366,
+   963.687,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|tip_floor|peel_mid_peak": [
+   5.589,
+   9.7,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|tip_floor|comp_peak_away": [
+   204.947,
+   390.935,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|tip_floor|shear_peak_away": [
+   64.411,
+   111.7,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|tip_floor|tension_len_mid": [
+   0.056,
+   0.282,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|tip_floor|tension_force_mid": [
+   1.318,
+   9.878,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|inboard_wall|peel_mid_peak": [
+   123.952,
+   1280.274,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|inboard_wall|comp_peak_away": [
+   -251.517,
+   -22.576,
+   "s-0.015_mu0.15_f-1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|inboard_wall|shear_peak_away": [
+   18.382,
+   101.886,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|inboard_wall|tension_len_mid": [
+   0.139,
+   0.256,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|inboard_wall|tension_force_mid": [
+   84.795,
+   1033.86,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|shoulder_wall|peel_mid_peak": [
+   64.024,
+   115.0,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|shoulder_wall|comp_peak_away": [
+   -40.81,
+   -0.081,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|shoulder_wall|shear_peak_away": [
+   13.864,
+   19.059,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|shoulder_wall|tension_len_mid": [
+   0.343,
+   0.39,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.15|shoulder_wall|tension_force_mid": [
+   103.987,
+   155.71,
+   "s0.6_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|deep_floor|peel_mid_peak": [
+   121.856,
+   296.457,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|deep_floor|comp_peak_away": [
+   18.897,
+   31.694,
+   "s-0.015_mu0.15_f-1"
+  ],
+  "hook_bonded|walls_free|517|0.15|deep_floor|shear_peak_away": [
+   29.705,
+   52.917,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|deep_floor|tension_len_mid": [
+   2.569,
+   2.635,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|deep_floor|tension_force_mid": [
+   1018.468,
+   1329.909,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|tip_floor|peel_mid_peak": [
+   10.577,
+   19.873,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|tip_floor|comp_peak_away": [
+   208.388,
+   391.575,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|tip_floor|shear_peak_away": [
+   65.682,
+   112.183,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|tip_floor|tension_len_mid": [
+   0.116,
+   0.282,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|tip_floor|tension_force_mid": [
+   4.779,
+   14.176,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|hook_face|peel_mid_peak": [
+   513.54,
+   1220.422,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|hook_face|comp_peak_away": [
+   -79.228,
+   30.301,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|hook_face|shear_peak_away": [
+   129.533,
+   378.691,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.15|hook_face|tension_len_mid": [
+   0.551,
+   0.663,
+   "s-0.015_mu0.15_f-1"
+  ],
+  "hook_bonded|walls_free|517|0.15|hook_face|tension_force_mid": [
+   1072.572,
+   1209.493,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|deep_floor|peel_mid_peak": [
+   121.09,
+   273.482,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|deep_floor|comp_peak_away": [
+   18.412,
+   27.446,
+   "s-0.015_mu0.15_f-1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|deep_floor|shear_peak_away": [
+   29.018,
+   48.733,
+   "s0.3_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|deep_floor|tension_len_mid": [
+   2.569,
+   2.641,
+   "s0.94_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|deep_floor|tension_force_mid": [
+   1006.934,
+   1284.807,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|tip_floor|peel_mid_peak": [
+   8.912,
+   16.357,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|tip_floor|comp_peak_away": [
+   209.097,
+   391.592,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|tip_floor|shear_peak_away": [
+   64.929,
+   111.652,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|tip_floor|tension_len_mid": [
+   0.131,
+   0.353,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|tip_floor|tension_force_mid": [
+   4.938,
+   14.598,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|hook_face|peel_mid_peak": [
+   513.031,
+   1185.442,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|hook_face|comp_peak_away": [
+   -79.267,
+   -6.279,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|hook_face|shear_peak_away": [
+   129.225,
+   365.7,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|hook_face|tension_len_mid": [
+   0.551,
+   0.663,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|hook_face|tension_force_mid": [
+   1072.235,
+   1218.586,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|inboard_wall|peel_mid_peak": [
+   60.423,
+   341.939,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|inboard_wall|comp_peak_away": [
+   -41.901,
+   -0.435,
+   "s-0.015_mu0.15_f-1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|inboard_wall|shear_peak_away": [
+   8.419,
+   50.375,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|inboard_wall|tension_len_mid": [
+   0.119,
+   0.256,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|inboard_wall|tension_force_mid": [
+   38.094,
+   321.625,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|shoulder_wall|peel_mid_peak": [
+   78.508,
+   115.035,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|shoulder_wall|comp_peak_away": [
+   -46.653,
+   -0.144,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|shoulder_wall|shear_peak_away": [
+   14.047,
+   19.519,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|shoulder_wall|tension_len_mid": [
+   0.343,
+   0.39,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.15|shoulder_wall|tension_force_mid": [
+   132.307,
+   155.329,
+   "s0.6_mu0.15_f+1"
+  ],
+  "hook_gap_change_um|517|0.15": [
+   4.29,
+   128.8
+  ],
+  "hook_gap|walls_free|517|0.3|deep_floor|peel_mid_peak": [
+   143.817,
+   389.365,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|517|0.3|deep_floor|comp_peak_away": [
+   26.49,
+   54.07,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|517|0.3|deep_floor|shear_peak_away": [
+   39.622,
+   139.0,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|517|0.3|deep_floor|tension_len_mid": [
+   1.251,
+   2.569,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|517|0.3|deep_floor|tension_force_mid": [
+   372.787,
+   1145.323,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|517|0.3|tip_floor|peel_mid_peak": [
+   -0.352,
+   13.608,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|517|0.3|tip_floor|comp_peak_away": [
+   222.642,
+   435.509,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|517|0.3|tip_floor|shear_peak_away": [
+   65.313,
+   124.161,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|517|0.3|tip_floor|tension_len_mid": [
+   0.0,
+   0.223,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|517|0.3|tip_floor|tension_force_mid": [
+   0.0,
+   10.75,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|deep_floor|peel_mid_peak": [
+   114.329,
+   349.15,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|deep_floor|comp_peak_away": [
+   26.048,
+   41.918,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|deep_floor|shear_peak_away": [
+   25.328,
+   58.557,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|deep_floor|tension_len_mid": [
+   1.442,
+   2.569,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|deep_floor|tension_force_mid": [
+   313.663,
+   1072.054,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|tip_floor|peel_mid_peak": [
+   6.222,
+   10.776,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|tip_floor|comp_peak_away": [
+   225.52,
+   435.585,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|tip_floor|shear_peak_away": [
+   69.991,
+   123.581,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|tip_floor|tension_len_mid": [
+   0.056,
+   0.314,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|tip_floor|tension_force_mid": [
+   1.535,
+   11.558,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|inboard_wall|peel_mid_peak": [
+   142.696,
+   1450.219,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|inboard_wall|comp_peak_away": [
+   -228.681,
+   -20.488,
+   "s-0.015_mu0.3_f-1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|inboard_wall|shear_peak_away": [
+   20.738,
+   109.443,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|inboard_wall|tension_len_mid": [
+   0.139,
+   0.256,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|inboard_wall|tension_force_mid": [
+   97.628,
+   1183.128,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|shoulder_wall|peel_mid_peak": [
+   68.946,
+   124.59,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|shoulder_wall|comp_peak_away": [
+   -42.773,
+   -0.075,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|shoulder_wall|shear_peak_away": [
+   15.05,
+   20.289,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|shoulder_wall|tension_len_mid": [
+   0.343,
+   0.39,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|517|0.3|shoulder_wall|tension_force_mid": [
+   111.722,
+   170.492,
+   "s0.3_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|deep_floor|peel_mid_peak": [
+   134.463,
+   327.795,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|deep_floor|comp_peak_away": [
+   20.789,
+   34.129,
+   "s-0.015_mu0.3_f-1"
+  ],
+  "hook_bonded|walls_free|517|0.3|deep_floor|shear_peak_away": [
+   32.839,
+   57.16,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|deep_floor|tension_len_mid": [
+   2.569,
+   2.635,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|deep_floor|tension_force_mid": [
+   1125.58,
+   1472.471,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|tip_floor|peel_mid_peak": [
+   11.629,
+   21.335,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|tip_floor|comp_peak_away": [
+   229.34,
+   436.27,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|tip_floor|shear_peak_away": [
+   71.365,
+   124.119,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|tip_floor|tension_len_mid": [
+   0.116,
+   0.314,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|tip_floor|tension_force_mid": [
+   5.148,
+   15.864,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|hook_face|peel_mid_peak": [
+   567.378,
+   1360.763,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|hook_face|comp_peak_away": [
+   -80.903,
+   44.887,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|hook_face|shear_peak_away": [
+   144.698,
+   426.897,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|517|0.3|hook_face|tension_len_mid": [
+   0.551,
+   0.663,
+   "s-0.015_mu0.3_f-1"
+  ],
+  "hook_bonded|walls_free|517|0.3|hook_face|tension_force_mid": [
+   1177.316,
+   1321.563,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|deep_floor|peel_mid_peak": [
+   133.622,
+   302.829,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|deep_floor|comp_peak_away": [
+   20.451,
+   29.681,
+   "s-0.015_mu0.3_f-1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|deep_floor|shear_peak_away": [
+   31.669,
+   51.832,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|deep_floor|tension_len_mid": [
+   2.569,
+   2.641,
+   "s0.94_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|deep_floor|tension_force_mid": [
+   1113.636,
+   1421.603,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|tip_floor|peel_mid_peak": [
+   9.946,
+   17.713,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|tip_floor|comp_peak_away": [
+   230.113,
+   436.313,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|tip_floor|shear_peak_away": [
+   70.652,
+   123.529,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|tip_floor|tension_len_mid": [
+   0.131,
+   0.381,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|tip_floor|tension_force_mid": [
+   5.447,
+   17.254,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|hook_face|peel_mid_peak": [
+   566.78,
+   1318.434,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|hook_face|comp_peak_away": [
+   -80.937,
+   3.347,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|hook_face|shear_peak_away": [
+   144.339,
+   410.771,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|hook_face|tension_len_mid": [
+   0.551,
+   0.663,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|hook_face|tension_force_mid": [
+   1176.919,
+   1329.34,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|inboard_wall|peel_mid_peak": [
+   71.331,
+   401.04,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|inboard_wall|comp_peak_away": [
+   -29.388,
+   11.823,
+   "s-0.015_mu0.3_f-1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|inboard_wall|shear_peak_away": [
+   9.439,
+   56.348,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|inboard_wall|tension_len_mid": [
+   0.119,
+   0.256,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|inboard_wall|tension_force_mid": [
+   44.98,
+   383.133,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|shoulder_wall|peel_mid_peak": [
+   83.056,
+   124.632,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|shoulder_wall|comp_peak_away": [
+   -48.051,
+   -0.145,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|shoulder_wall|shear_peak_away": [
+   14.968,
+   20.809,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|shoulder_wall|tension_len_mid": [
+   0.343,
+   0.39,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|517|0.3|shoulder_wall|tension_force_mid": [
+   140.285,
+   170.086,
+   "s0.3_mu0.3_f+1"
+  ],
+  "hook_gap_change_um|517|0.3": [
+   4.3,
+   139.25
+  ],
+  "hook_gap|walls_free|600|0.05|deep_floor|peel_mid_peak": [
+   142.869,
+   376.23,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|600|0.05|deep_floor|comp_peak_away": [
+   27.469,
+   53.845,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|600|0.05|deep_floor|shear_peak_away": [
+   38.917,
+   121.344,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|600|0.05|deep_floor|tension_len_mid": [
+   1.202,
+   2.569,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|600|0.05|deep_floor|tension_force_mid": [
+   310.259,
+   1110.381,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|600|0.05|tip_floor|peel_mid_peak": [
+   -2.983,
+   13.564,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|600|0.05|tip_floor|comp_peak_away": [
+   220.545,
+   422.044,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|600|0.05|tip_floor|shear_peak_away": [
+   66.712,
+   121.785,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|600|0.05|tip_floor|tension_len_mid": [
+   0.0,
+   0.223,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_free|600|0.05|tip_floor|tension_force_mid": [
+   0.0,
+   10.674,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|deep_floor|peel_mid_peak": [
+   91.083,
+   338.706,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|deep_floor|comp_peak_away": [
+   26.559,
+   43.538,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|deep_floor|shear_peak_away": [
+   25.176,
+   61.23,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|deep_floor|tension_len_mid": [
+   1.398,
+   2.569,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|deep_floor|tension_force_mid": [
+   268.291,
+   1041.693,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|tip_floor|peel_mid_peak": [
+   6.038,
+   10.667,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|tip_floor|comp_peak_away": [
+   223.28,
+   422.076,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|tip_floor|shear_peak_away": [
+   70.8,
+   121.218,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|tip_floor|tension_len_mid": [
+   0.056,
+   0.27,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|tip_floor|tension_force_mid": [
+   1.375,
+   10.364,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|inboard_wall|peel_mid_peak": [
+   130.578,
+   1365.458,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|inboard_wall|comp_peak_away": [
+   -308.06,
+   -27.678,
+   "s-0.015_mu0.05_f-1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|inboard_wall|shear_peak_away": [
+   19.665,
+   112.891,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|inboard_wall|tension_len_mid": [
+   0.139,
+   0.256,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|inboard_wall|tension_force_mid": [
+   89.321,
+   1094.13,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|shoulder_wall|peel_mid_peak": [
+   70.816,
+   126.67,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|shoulder_wall|comp_peak_away": [
+   -45.971,
+   -0.099,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|shoulder_wall|shear_peak_away": [
+   15.25,
+   21.247,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|shoulder_wall|tension_len_mid": [
+   0.343,
+   0.39,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.05|shoulder_wall|tension_force_mid": [
+   115.202,
+   171.14,
+   "s0.94_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|deep_floor|peel_mid_peak": [
+   132.489,
+   321.855,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|deep_floor|comp_peak_away": [
+   20.584,
+   35.058,
+   "s-0.015_mu0.05_f-1"
+  ],
+  "hook_bonded|walls_free|600|0.05|deep_floor|shear_peak_away": [
+   32.485,
+   58.407,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|deep_floor|tension_len_mid": [
+   2.569,
+   2.635,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|deep_floor|tension_force_mid": [
+   1106.116,
+   1442.45,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|tip_floor|peel_mid_peak": [
+   11.53,
+   22.029,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|tip_floor|comp_peak_away": [
+   227.004,
+   422.786,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|tip_floor|shear_peak_away": [
+   72.201,
+   121.741,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|tip_floor|tension_len_mid": [
+   0.11,
+   0.27,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|tip_floor|tension_force_mid": [
+   5.29,
+   15.289,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|hook_face|peel_mid_peak": [
+   557.855,
+   1316.959,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|hook_face|comp_peak_away": [
+   -90.759,
+   24.837,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|hook_face|shear_peak_away": [
+   139.589,
+   405.348,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|hook_face|tension_len_mid": [
+   0.551,
+   0.663,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.05|hook_face|tension_force_mid": [
+   1170.58,
+   1324.633,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|deep_floor|peel_mid_peak": [
+   131.654,
+   296.604,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|deep_floor|comp_peak_away": [
+   19.923,
+   30.27,
+   "s-0.015_mu0.05_f-1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|deep_floor|shear_peak_away": [
+   31.821,
+   54.37,
+   "s0.3_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|deep_floor|tension_len_mid": [
+   2.569,
+   2.641,
+   "s0.94_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|deep_floor|tension_force_mid": [
+   1093.021,
+   1394.19,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|tip_floor|peel_mid_peak": [
+   9.611,
+   18.022,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|tip_floor|comp_peak_away": [
+   227.782,
+   422.787,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|tip_floor|shear_peak_away": [
+   71.3,
+   121.165,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|tip_floor|tension_len_mid": [
+   0.131,
+   0.33,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|tip_floor|tension_force_mid": [
+   5.371,
+   15.18,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|hook_face|peel_mid_peak": [
+   557.327,
+   1281.568,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|hook_face|comp_peak_away": [
+   -90.813,
+   -14.102,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|hook_face|shear_peak_away": [
+   139.267,
+   392.49,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|hook_face|tension_len_mid": [
+   0.551,
+   0.663,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|hook_face|tension_force_mid": [
+   1170.233,
+   1335.777,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|inboard_wall|peel_mid_peak": [
+   62.398,
+   354.982,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|inboard_wall|comp_peak_away": [
+   -57.486,
+   -6.204,
+   "s-0.015_mu0.05_f-1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|inboard_wall|shear_peak_away": [
+   9.047,
+   54.232,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|inboard_wall|tension_len_mid": [
+   0.119,
+   0.256,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|inboard_wall|tension_force_mid": [
+   39.333,
+   329.703,
+   "s1.345_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|shoulder_wall|peel_mid_peak": [
+   87.89,
+   126.705,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|shoulder_wall|comp_peak_away": [
+   -53.153,
+   -0.166,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|shoulder_wall|shear_peak_away": [
+   15.678,
+   21.771,
+   "s0.3_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|shoulder_wall|tension_len_mid": [
+   0.343,
+   0.39,
+   "s-0.015_mu0.05_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.05|shoulder_wall|tension_force_mid": [
+   147.896,
+   169.894,
+   "s0.6_mu0.05_f+1"
+  ],
+  "hook_gap_change_um|600|0.05": [
+   4.98,
+   142.08
+  ],
+  "hook_gap|walls_free|600|0.15|deep_floor|peel_mid_peak": [
+   151.973,
+   404.883,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|600|0.15|deep_floor|comp_peak_away": [
+   28.663,
+   57.2,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|600|0.15|deep_floor|shear_peak_away": [
+   41.534,
+   136.486,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|600|0.15|deep_floor|tension_len_mid": [
+   1.218,
+   2.569,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|600|0.15|deep_floor|tension_force_mid": [
+   356.563,
+   1193.258,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|600|0.15|tip_floor|peel_mid_peak": [
+   -2.007,
+   14.408,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|600|0.15|tip_floor|comp_peak_away": [
+   234.877,
+   453.627,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|600|0.15|tip_floor|shear_peak_away": [
+   70.153,
+   130.235,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|600|0.15|tip_floor|tension_len_mid": [
+   0.0,
+   0.223,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_free|600|0.15|tip_floor|tension_force_mid": [
+   0.0,
+   11.356,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|deep_floor|peel_mid_peak": [
+   106.843,
+   363.894,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|deep_floor|comp_peak_away": [
+   27.937,
+   45.473,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|deep_floor|shear_peak_away": [
+   26.774,
+   63.775,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|deep_floor|tension_len_mid": [
+   1.42,
+   2.569,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|deep_floor|tension_force_mid": [
+   304.475,
+   1118.358,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|tip_floor|peel_mid_peak": [
+   6.486,
+   11.257,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|tip_floor|comp_peak_away": [
+   237.841,
+   453.68,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|tip_floor|shear_peak_away": [
+   74.749,
+   129.628,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|tip_floor|tension_len_mid": [
+   0.056,
+   0.282,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|tip_floor|tension_force_mid": [
+   1.529,
+   11.464,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|inboard_wall|peel_mid_peak": [
+   143.846,
+   1485.757,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|inboard_wall|comp_peak_away": [
+   -291.886,
+   -26.199,
+   "s-0.015_mu0.15_f-1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|inboard_wall|shear_peak_away": [
+   21.333,
+   118.239,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|inboard_wall|tension_len_mid": [
+   0.139,
+   0.256,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|inboard_wall|tension_force_mid": [
+   98.405,
+   1199.794,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|shoulder_wall|peel_mid_peak": [
+   74.3,
+   133.457,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|shoulder_wall|comp_peak_away": [
+   -47.36,
+   -0.095,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|shoulder_wall|shear_peak_away": [
+   16.089,
+   22.118,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|shoulder_wall|tension_len_mid": [
+   0.343,
+   0.39,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.15|shoulder_wall|tension_force_mid": [
+   120.677,
+   180.701,
+   "s0.6_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|deep_floor|peel_mid_peak": [
+   141.413,
+   344.038,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|deep_floor|comp_peak_away": [
+   21.93,
+   36.781,
+   "s-0.015_mu0.15_f-1"
+  ],
+  "hook_bonded|walls_free|600|0.15|deep_floor|shear_peak_away": [
+   34.472,
+   61.41,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|deep_floor|tension_len_mid": [
+   2.569,
+   2.635,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|deep_floor|tension_force_mid": [
+   1181.932,
+   1543.359,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|tip_floor|peel_mid_peak": [
+   12.275,
+   23.063,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|tip_floor|comp_peak_away": [
+   241.834,
+   454.423,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|tip_floor|shear_peak_away": [
+   76.224,
+   130.189,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|tip_floor|tension_len_mid": [
+   0.116,
+   0.282,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|tip_floor|tension_force_mid": [
+   5.546,
+   16.452,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|hook_face|peel_mid_peak": [
+   595.963,
+   1416.299,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|hook_face|comp_peak_away": [
+   -91.944,
+   35.164,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|hook_face|shear_peak_away": [
+   150.323,
+   439.471,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.15|hook_face|tension_len_mid": [
+   0.551,
+   0.663,
+   "s-0.015_mu0.15_f-1"
+  ],
+  "hook_bonded|walls_free|600|0.15|hook_face|tension_force_mid": [
+   1244.719,
+   1403.616,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|deep_floor|peel_mid_peak": [
+   140.525,
+   317.376,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|deep_floor|comp_peak_away": [
+   21.367,
+   31.851,
+   "s-0.015_mu0.15_f-1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|deep_floor|shear_peak_away": [
+   33.675,
+   56.555,
+   "s0.3_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|deep_floor|tension_len_mid": [
+   2.569,
+   2.641,
+   "s0.94_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|deep_floor|tension_force_mid": [
+   1168.547,
+   1491.018,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|tip_floor|peel_mid_peak": [
+   10.343,
+   18.982,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|tip_floor|comp_peak_away": [
+   242.657,
+   454.443,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|tip_floor|shear_peak_away": [
+   75.351,
+   129.572,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|tip_floor|tension_len_mid": [
+   0.131,
+   0.353,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|tip_floor|tension_force_mid": [
+   5.731,
+   16.94,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|hook_face|peel_mid_peak": [
+   595.372,
+   1375.705,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|hook_face|comp_peak_away": [
+   -91.989,
+   -7.286,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|hook_face|shear_peak_away": [
+   149.965,
+   424.394,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|hook_face|tension_len_mid": [
+   0.551,
+   0.663,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|hook_face|tension_force_mid": [
+   1244.329,
+   1414.168,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|inboard_wall|peel_mid_peak": [
+   70.12,
+   396.821,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|inboard_wall|comp_peak_away": [
+   -48.626,
+   -0.505,
+   "s-0.015_mu0.15_f-1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|inboard_wall|shear_peak_away": [
+   9.77,
+   58.46,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|inboard_wall|tension_len_mid": [
+   0.119,
+   0.256,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|inboard_wall|tension_force_mid": [
+   44.208,
+   373.246,
+   "s1.345_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|shoulder_wall|peel_mid_peak": [
+   91.108,
+   133.498,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|shoulder_wall|comp_peak_away": [
+   -54.141,
+   -0.167,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|shoulder_wall|shear_peak_away": [
+   16.302,
+   22.652,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|shoulder_wall|tension_len_mid": [
+   0.343,
+   0.39,
+   "s-0.015_mu0.15_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.15|shoulder_wall|tension_force_mid": [
+   153.542,
+   180.259,
+   "s0.6_mu0.15_f+1"
+  ],
+  "hook_gap_change_um|600|0.15": [
+   4.98,
+   149.47
+  ],
+  "hook_gap|walls_free|600|0.3|deep_floor|peel_mid_peak": [
+   166.903,
+   451.868,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|600|0.3|deep_floor|comp_peak_away": [
+   30.742,
+   62.75,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|600|0.3|deep_floor|shear_peak_away": [
+   45.982,
+   161.313,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|600|0.3|deep_floor|tension_len_mid": [
+   1.251,
+   2.569,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|600|0.3|deep_floor|tension_force_mid": [
+   432.629,
+   1329.179,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|600|0.3|tip_floor|peel_mid_peak": [
+   -0.409,
+   15.793,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|600|0.3|tip_floor|comp_peak_away": [
+   258.382,
+   505.42,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|600|0.3|tip_floor|shear_peak_away": [
+   75.797,
+   144.092,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|600|0.3|tip_floor|tension_len_mid": [
+   0.0,
+   0.223,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_free|600|0.3|tip_floor|tension_force_mid": [
+   0.0,
+   12.475,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|deep_floor|peel_mid_peak": [
+   132.682,
+   405.199,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|deep_floor|comp_peak_away": [
+   30.23,
+   48.647,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|deep_floor|shear_peak_away": [
+   29.394,
+   67.957,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|deep_floor|tension_len_mid": [
+   1.442,
+   2.569,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|deep_floor|tension_force_mid": [
+   364.014,
+   1244.148,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|tip_floor|peel_mid_peak": [
+   7.22,
+   12.506,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|tip_floor|comp_peak_away": [
+   261.722,
+   505.508,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|tip_floor|shear_peak_away": [
+   81.226,
+   143.419,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|tip_floor|tension_len_mid": [
+   0.056,
+   0.314,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|tip_floor|tension_force_mid": [
+   1.782,
+   13.413,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|inboard_wall|peel_mid_peak": [
+   165.603,
+   1683.018,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|inboard_wall|comp_peak_away": [
+   -265.391,
+   -23.776,
+   "s-0.015_mu0.3_f-1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|inboard_wall|shear_peak_away": [
+   24.067,
+   127.011,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|inboard_wall|tension_len_mid": [
+   0.139,
+   0.256,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|inboard_wall|tension_force_mid": [
+   113.299,
+   1373.052,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|shoulder_wall|peel_mid_peak": [
+   80.014,
+   144.59,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|shoulder_wall|comp_peak_away": [
+   -49.639,
+   -0.087,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|shoulder_wall|shear_peak_away": [
+   17.466,
+   23.546,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|shoulder_wall|tension_len_mid": [
+   0.343,
+   0.39,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_gap|walls_bonded|600|0.3|shoulder_wall|tension_force_mid": [
+   129.657,
+   197.86,
+   "s0.3_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|deep_floor|peel_mid_peak": [
+   156.048,
+   380.415,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|deep_floor|comp_peak_away": [
+   24.126,
+   39.607,
+   "s-0.015_mu0.3_f-1"
+  ],
+  "hook_bonded|walls_free|600|0.3|deep_floor|shear_peak_away": [
+   38.11,
+   66.335,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|deep_floor|tension_len_mid": [
+   2.569,
+   2.635,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|deep_floor|tension_force_mid": [
+   1306.265,
+   1708.843,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|tip_floor|peel_mid_peak": [
+   13.496,
+   24.76,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|tip_floor|comp_peak_away": [
+   266.155,
+   506.303,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|tip_floor|shear_peak_away": [
+   82.821,
+   144.043,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|tip_floor|tension_len_mid": [
+   0.116,
+   0.314,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|tip_floor|tension_force_mid": [
+   5.974,
+   18.411,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|hook_face|peel_mid_peak": [
+   658.457,
+   1579.202,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|hook_face|comp_peak_away": [
+   -93.89,
+   52.093,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|hook_face|shear_peak_away": [
+   167.926,
+   495.426,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_free|600|0.3|hook_face|tension_len_mid": [
+   0.551,
+   0.663,
+   "s-0.015_mu0.3_f-1"
+  ],
+  "hook_bonded|walls_free|600|0.3|hook_face|tension_force_mid": [
+   1366.307,
+   1533.71,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|deep_floor|peel_mid_peak": [
+   155.072,
+   351.441,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|deep_floor|comp_peak_away": [
+   23.734,
+   34.445,
+   "s-0.015_mu0.3_f-1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|deep_floor|shear_peak_away": [
+   36.752,
+   60.152,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|deep_floor|tension_len_mid": [
+   2.569,
+   2.641,
+   "s0.94_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|deep_floor|tension_force_mid": [
+   1292.404,
+   1649.808,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|tip_floor|peel_mid_peak": [
+   11.543,
+   20.556,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|tip_floor|comp_peak_away": [
+   267.052,
+   506.353,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|tip_floor|shear_peak_away": [
+   81.993,
+   143.358,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|tip_floor|tension_len_mid": [
+   0.131,
+   0.381,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|tip_floor|tension_force_mid": [
+   6.321,
+   20.024,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|hook_face|peel_mid_peak": [
+   657.763,
+   1530.078,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|hook_face|comp_peak_away": [
+   -93.929,
+   3.884,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|hook_face|shear_peak_away": [
+   167.509,
+   476.711,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|hook_face|tension_len_mid": [
+   0.551,
+   0.663,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|hook_face|tension_force_mid": [
+   1365.847,
+   1542.735,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|inboard_wall|peel_mid_peak": [
+   82.782,
+   465.418,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|inboard_wall|comp_peak_away": [
+   -34.105,
+   13.72,
+   "s-0.015_mu0.3_f-1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|inboard_wall|shear_peak_away": [
+   10.954,
+   65.393,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|inboard_wall|tension_len_mid": [
+   0.119,
+   0.256,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|inboard_wall|tension_force_mid": [
+   52.201,
+   444.636,
+   "s1.345_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|shoulder_wall|peel_mid_peak": [
+   96.389,
+   144.639,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|shoulder_wall|comp_peak_away": [
+   -55.764,
+   -0.168,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|shoulder_wall|shear_peak_away": [
+   17.37,
+   24.15,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|shoulder_wall|tension_len_mid": [
+   0.343,
+   0.39,
+   "s-0.015_mu0.3_f+1"
+  ],
+  "hook_bonded|walls_bonded|600|0.3|shoulder_wall|tension_force_mid": [
+   162.804,
+   197.389,
+   "s0.3_mu0.3_f+1"
+  ],
+  "hook_gap_change_um|600|0.3": [
+   4.99,
+   161.6
+  ]
+ },
+ "convergence": [
+  {
+   "t": 0.05,
+   "t_h": 0.02,
+   "hook": "gap",
+   "walls": "free",
+   "level": 1,
+   "n_nodes": 35771,
+   "deep_floor_600_0.3_peel_mid_peak": 517.779,
+   "tip_floor_600_0.3_peel_mid_peak": 15.636,
+   "hook_gap_change_um_600_0.3": 37.57
+  },
+  {
+   "t": 0.05,
+   "t_h": 0.02,
+   "hook": "gap",
+   "walls": "free",
+   "level": 2,
+   "n_nodes": 90292,
+   "deep_floor_600_0.3_peel_mid_peak": 451.868,
+   "tip_floor_600_0.3_peel_mid_peak": 12.89,
+   "hook_gap_change_um_600_0.3": 41.7
+  },
+  {
+   "t": 0.05,
+   "t_h": 0.02,
+   "hook": "gap",
+   "walls": "free",
+   "level": 3,
+   "n_nodes": 211448,
+   "deep_floor_600_0.3_peel_mid_peak": 502.771,
+   "tip_floor_600_0.3_peel_mid_peak": 13.608,
+   "hook_gap_change_um_600_0.3": 42.21
+  },
+  {
+   "t": 0.05,
+   "t_h": 0.02,
+   "hook": "bonded",
+   "walls": "free",
+   "level": 1,
+   "n_nodes": 35771,
+   "deep_floor_600_0.3_peel_mid_peak": 377.869,
+   "tip_floor_600_0.3_peel_mid_peak": 18.293,
+   "hook_face_600_0.3_peel_mid_peak": 844.612
+  },
+  {
+   "t": 0.05,
+   "t_h": 0.02,
+   "hook": "bonded",
+   "walls": "free",
+   "level": 2,
+   "n_nodes": 90292,
+   "deep_floor_600_0.3_peel_mid_peak": 380.415,
+   "tip_floor_600_0.3_peel_mid_peak": 16.93,
+   "hook_face_600_0.3_peel_mid_peak": 912.974
+  },
+  {
+   "t": 0.05,
+   "t_h": 0.02,
+   "hook": "bonded",
+   "walls": "free",
+   "level": 3,
+   "n_nodes": 211448,
+   "deep_floor_600_0.3_peel_mid_peak": 440.39,
+   "tip_floor_600_0.3_peel_mid_peak": 17.583,
+   "hook_face_600_0.3_peel_mid_peak": 894.353
+  }
+ ]
+}
