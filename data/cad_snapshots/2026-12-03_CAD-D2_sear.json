@@ -1,0 +1,346 @@
+{
+ "task": "CAD-D2",
+ "date": "2026-12-03",
+ "source": "SolidWorks 33.5, read through the MCP after saving (from CAD)",
+ "backup_zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-03_CAD-D2_run2.zip",
+ "frame": "part frame of Sear.SLDPRT: sketch plane = Top Plane (part z = 0, B y = +5.25 in the assembly); sketch (u, v) -> frame B at the TRIG-FIX rest pose: x = Sx + v, z = Sz - u, S = (-195.4327, 9.5901)",
+ "sear": {
+  "file": "Components/Sear.SLDPRT",
+  "material": [
+   "1.7225 (42CrMo4)",
+   "SOLIDWORKS DIN Materials"
+  ],
+  "mass_g": 5.5276,
+  "volume_before_mm3": 1282.9313,
+  "volume_after_mm3": 708.6666,
+  "bodies": {
+   "Sear cheek +Y": {
+    "volume_mm3": 128.4148,
+    "box_mm": [
+     -6.599,
+     -8.9006,
+     0.0,
+     6.3407,
+     3.05,
+     1.75
+    ]
+   },
+   "Sear centre plate": {
+    "volume_mm3": 451.837,
+    "box_mm": [
+     -3.05,
+     -3.7707,
+     1.75,
+     8.4316,
+     10.939,
+     8.75
+    ]
+   },
+   "Sear cheek -Y": {
+    "volume_mm3": 128.4148,
+    "box_mm": [
+     -6.599,
+     -8.9006,
+     8.75,
+     6.3407,
+     3.05,
+     10.5
+    ]
+   }
+  },
+  "features": [
+   [
+    "Front Plane",
+    "RefPlane",
+    false
+   ],
+   [
+    "Top Plane",
+    "RefPlane",
+    false
+   ],
+   [
+    "Right Plane",
+    "RefPlane",
+    false
+   ],
+   [
+    "Sketch1",
+    "ProfileFeature",
+    false
+   ],
+   [
+    "Boss-Extrude1",
+    "Extrusion",
+    false
+   ],
+   [
+    "Sketch2",
+    "ProfileFeature",
+    true
+   ],
+   [
+    "Cut-Extrude1",
+    "Cut",
+    true
+   ],
+   [
+    "Sketch3",
+    "ProfileFeature",
+    true
+   ],
+   [
+    "Sear mid plane",
+    "RefPlane",
+    false
+   ],
+   [
+    "CheekSketch",
+    "ProfileFeature",
+    false
+   ],
+   [
+    "Cheek-Extrude",
+    "ICE",
+    false
+   ],
+   [
+    "Cheek-Mirror",
+    "MirrorSolid",
+    false
+   ],
+   [
+    "ForkSlotSketch",
+    "ProfileFeature",
+    false
+   ],
+   [
+    "Fork slot",
+    "ICE",
+    false
+   ]
+  ],
+  "dimensions_mm": {
+   "Sketch1": [
+    [
+     "D1",
+     3.0
+    ],
+    [
+     "D2",
+     2.0
+    ],
+    [
+     "D3",
+     1.5
+    ],
+    [
+     "D4",
+     9.4
+    ],
+    [
+     "D5",
+     3.05
+    ],
+    [
+     "D6",
+     2.3
+    ],
+    [
+     "D7",
+     2.0
+    ],
+    [
+     "D8",
+     1.05
+    ],
+    [
+     "D9",
+     0.1
+    ],
+    [
+     "D10",
+     1.470687
+    ],
+    [
+     "D11",
+     4.040678
+    ],
+    [
+     "D12",
+     8.938993
+    ],
+    [
+     "D13",
+     6.431552
+    ],
+    [
+     "D14",
+     10.690148
+    ],
+    [
+     "D15",
+     6.412657
+    ]
+   ],
+   "CheekSketch": [
+    [
+     "D1",
+     3.0
+    ],
+    [
+     "D2",
+     3.0
+    ],
+    [
+     "D3",
+     1.5
+    ],
+    [
+     "D4",
+     3.3
+    ],
+    [
+     "D5",
+     3.05
+    ],
+    [
+     "D6",
+     2.3
+    ],
+    [
+     "D7",
+     1.05
+    ],
+    [
+     "D8",
+     1.470687
+    ],
+    [
+     "D9",
+     4.040678
+    ],
+    [
+     "D11",
+     3.298999
+    ],
+    [
+     "D10",
+     5.60059
+    ]
+   ],
+   "ForkSlotSketch": [
+    [
+     "D1",
+     5.25
+    ],
+    [
+     "D1",
+     8.938993
+    ],
+    [
+     "D2",
+     6.431552
+    ],
+    [
+     "D3",
+     3.3
+    ],
+    [
+     "D4",
+     8.0
+    ],
+    [
+     "D5",
+     6.0
+    ]
+   ]
+  },
+  "sketch_status": {
+   "Sketch1": 3,
+   "CheekSketch": 3,
+   "ForkSlotSketch": 3
+  },
+  "suppressed_not_deleted": [
+   "Sketch2 + Cut-Extrude1 (Run 1 sear spring hole d1.6 x 2.5; outside the v3 outline)",
+   "Sketch3 (Run 1 unused sketch on an old outline face)"
+  ],
+  "deleted_features": [
+   "Chamfer1 (0.2 x 45, 2 faces)",
+   "Fillet1 (R3, 1 face)",
+   "Fillet2 (R3, 1 face)"
+  ],
+  "outline_check": "docs/cad/CAD-D2/check_sear_outline.py: Hausdorff (centre plate + cheeks + roller d6 + nose dowel d3) vs the CAD-D table 0.0058 mm",
+  "rebuild_errors": []
+ },
+ "new_parts": {
+  "SearRoller": {
+   "volume_mm3": 77.828,
+   "box_mm": [
+    -3.0,
+    -3.0,
+    -2.5,
+    3.0,
+    3.0,
+    2.5
+   ],
+   "material": [
+    "Alloy Steel",
+    "SOLIDWORKS Materials"
+   ],
+   "mass_g": 0.5993,
+   "errors": [],
+   "audit": []
+  },
+  "SearRollerAxle": {
+   "volume_mm3": 21.9911,
+   "box_mm": [
+    -1.0,
+    -1.0,
+    -3.5,
+    1.0,
+    1.0,
+    3.5
+   ],
+   "material": [
+    "Alloy Steel",
+    "SOLIDWORKS Materials"
+   ],
+   "mass_g": 0.1693,
+   "errors": [],
+   "audit": []
+  },
+  "SearNeedle": {
+   "volume_mm3": 3.7699,
+   "box_mm": [
+    -0.5,
+    -0.5,
+    -2.4,
+    0.5,
+    0.5,
+    2.4
+   ],
+   "material": [
+    "Alloy Steel",
+    "SOLIDWORKS Materials"
+   ],
+   "mass_g": 0.029,
+   "errors": [],
+   "audit": []
+  }
+ },
+ "assembly": {
+  "mates_on_Sear-1 (A. Slider)": {
+   "Concentric26": "kept, pivot bore of the centre plate (Sketch1 d3 circle) to SliderBody_OutPlateV2-1, no error",
+   "Distance4": "re-pointed from the old 10.5 plate's z = 0 face to the +Y cheek's z = 0 face (same plane), 0.25 mm to SliderBody_MidPlateV2-1, no error",
+   "Parallel7": "suppressed in Load and Preload before and after; its Sear entity was a flank of the old outline (gone): for CAD-D4"
+  },
+  "positions": "211 components in Load and Preload, every Transform2 entry within 1.8e-12 of the snapshot taken before the first edit (Sear-1 included)",
+  "rebuild_errors": {
+   "PX2.SLDASM": [
+    "MirrorA. Cam-3: warning, swFeatureErrorUnknown (pre-existing, Gabriel's own edit, DESIGN_LOCK section 6)"
+   ],
+   "A. Slider.SLDASM": []
+  }
+ }
+}
