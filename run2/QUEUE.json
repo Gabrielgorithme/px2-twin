@@ -25,7 +25,7 @@
   "task_timeout_s": 5400,
   "audit_timeout_s": 2700,
   "targeted_timeout_s": 900,
-  "suite_timeout_s": 2400,
+  "suite_timeout_s": 3600,
   "full_suite_every": 1,
   "max_pre_audit_fails": 3,
   "max_audit_rounds": 2,
@@ -38,7 +38,14 @@
   "facts_dir": "docs/established",
   "handoff_dir": "docs/handoffs",
   "cad_dir": "C:\\Users\\gabri\\OneDrive\\PX2",
-  "cad_backup_dir": "C:\\Users\\gabri\\OneDrive\\PX2\\_backups"
+  "cad_backup_dir": "C:\\Users\\gabri\\OneDrive\\PX2\\_backups",
+  "cad_backup_folders": [
+   "Assemblies",
+   "Bearings",
+   "Components",
+   "Fasteners",
+   "SDSliderTest"
+  ]
  },
  "tasks": [
   {
@@ -231,7 +238,7 @@
    ]
   },
   {
-   "id": "TRIG-CHK1",
+   "id": "TRIG-FIX",
    "tier": 3,
    "mode": "auto",
    "needs_sw": false,
@@ -239,10 +246,30 @@
     "TRIG-03"
    ],
    "tests": "tests/test_line_endings.py tests/test_golden.py tests/test_gabriel_limits.py",
-   "title": "Trigger final check 1: every latch rule on the final layout, contact stress, tolerances",
-   "spec": "run2/specs/TRIG-CHK1.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/TRIG-03.md; DESIGN_LOCK section 3.",
+   "title": "Trigger redesign after the final checks: rolling tail, rolled release, tilt control, captured insert, nut closing",
+   "spec": "run2/specs/TRIG-FIX.md. Then: git show run2/TRIG-CHK1:docs/handoffs/TRIG-CHK1.md and run2/TRIG-CHK2:docs/handoffs/TRIG-CHK2.md; docs/handoffs/TRIG-03.md; DESIGN_LOCK sections 0 and 3.",
    "acceptance": [
-    "On TRIG-03's final layout and route, every latch rule at 517 N and at 600 N from true runs, never by scaling. Trigger pull (R8): 15 to 30 N for mu 0.05 to 0.30 and never above 45 N.",
+    "Sear-trigger stage redesigned (rolling tail contact and finger groove): R8 15 to 30 N for mu 0.05 to 0.30 at 517 and 600 N and never above 45 N; R4, R7 and release pass with the nut-sear contact dry at mu 0.30; true runs, never scaling.",
+    "Rolled release surface and stated tilt control: R9a <= 3000 MPa along the whole loaded path, spine included, at the tilt the parts will actually have.",
+    "Insert tip fatigue passes; the insert heel is captured mechanically, sized for the full lift (about 442 N at 600 N mu 0.30), the bond carrying only shear and compression; nut closing (R12) restored by the nut or midarm relief that undoes the least validated work, no ligament under 2.0 mm.",
+    "No rule, window or threshold edited; pivot bore at z 16.0; materials per DESIGN_LOCK section 3.",
+    "Handoff docs/handoffs/TRIG-FIX.md: every trigger part as lines and arcs in frame B with materials and tolerances, a Decisions section, and the rerun table for every rule that failed in TRIG-CHK1 and TRIG-CHK2; it replaces TRIG-03's handoff as CAD-D's geometry source."
+   ]
+  },
+  {
+   "id": "TRIG-CHK1",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TRIG-03",
+    "TRIG-FIX"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_golden.py tests/test_gabriel_limits.py",
+   "title": "Trigger final check 1: every latch rule on the final layout, contact stress, tolerances",
+   "spec": "run2/specs/TRIG-CHK1.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/TRIG-FIX.md (the layout to verify; TRIG-03's handoff is superseded where they differ); DESIGN_LOCK section 3.",
+   "acceptance": [
+    "On TRIG-FIX's final layout and route, every latch rule at 517 N and at 600 N from true runs, never by scaling. Trigger pull (R8): 15 to 30 N for mu 0.05 to 0.30 and never above 45 N.",
     "Contact stress on the sear edge (R9a) along the whole loaded path, blade spine included, with 2 to 5.6 mrad tilt and edge breaks 0.05 to 0.20: <= 3000 MPa at both loads.",
     "All rules at the D12 tolerance bands for mu 0.05 to 0.30; yield at the wide bands (outline +/-0.05, holes +/-0.04, seats +/-0.03) reported per rule. The nut-sear contact is judged dry: oil there is rejected.",
     "Commit the table (rule, limit, value, pass or fail) to docs/handoffs/TRIG-CHK1.md. This task verifies, it does not redesign: no rule, window or threshold is edited.",
@@ -255,11 +282,12 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "TRIG-03"
+    "TRIG-03",
+    "TRIG-FIX"
    ],
    "tests": "tests/test_line_endings.py tests/test_golden.py",
    "title": "Trigger final check 2: nut closing on the real midarm eye, insert peel, thin sections",
-   "spec": "run2/specs/TRIG-CHK2.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/TRIG-03.md; section E of ops/AUDIT_STANDARD.md.",
+   "spec": "run2/specs/TRIG-CHK2.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/TRIG-FIX.md (the layout to verify; TRIG-03's handoff is superseded where they differ); section E of ops/AUDIT_STANDARD.md.",
    "acceptance": [
     "Nut closing against the real midarm eye, with the real geometry in the nut band: capture at mu 0.05, 0.15 and 0.30; interference 0 and push >= 12 deg (R12).",
     "Every bonded latch insert checked in the normal direction (peel), drawn and released. Run 1's first estimate was 37 to 57 MPa of tension on the bond (an upper bound, assumed constants): replace it with a number that can be defended.",
@@ -269,12 +297,30 @@
    ]
   },
   {
+   "id": "CAD-S",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: fully define the agent-made sketches with design-intent dimensions, before the CAD edits",
+   "spec": "run2/specs/CAD-S.md. Then: docs/cad/sketch_method/METHOD.md and SCOPE.md; DESIGN_LOCK sections 0 and 6.",
+   "acceptance": [
+    "Every sketch in scope (run2/specs/CAD-S.md decision 1) reads GetConstrainedStatus 3, with design-intent dimensions from tools/sw/define_sketch.py; no sketch outside scope is changed.",
+    "No sketch point moved more than 1e-9 m (0.001 mm where a noisy value was snapped) and no body volume changed, except the SlotMaster slot rebuilds and the MidPocket redraw, whose changes are reported per part in mm3.",
+    "Zero rebuild errors, red or yellow, in every edited part, every derived child, and PX2.SLDASM in both configurations (Preload, Load); no component moved (transform snapshot before/after, 1e-7).",
+    "The SlotMaster slots are driven by one slot-width dimension if they are offsets of the pin path (decision 4); the two safe patch features are folded into their original sketches with identical bodies (decision 6); no sketch is deleted (decision 3).",
+    "docs/cad/CAD-S.md lists per part the backup zip, each sketch's before/after dimensions and relations, snaps, deletions, folds and volume changes; a new snapshot is committed under data/cad_snapshots/."
+   ]
+  },
+  {
    "id": "CAD-A",
    "tier": 3,
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "STR-03"
+    "STR-03",
+    "CAD-S"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: cam, cable anchors and strings from the build pick",
@@ -292,7 +338,8 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "STR-08"
+    "STR-08",
+    "CAD-S"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: limb root crown and tip clamp",
@@ -310,7 +357,8 @@
    "deps": [
     "TRIG-22",
     "STR-16",
-    "STR-03"
+    "STR-03",
+    "CAD-S"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: carriage pin, slotted plates, slider notch",
@@ -330,14 +378,16 @@
    "deps": [
     "TRIG-03",
     "TRIG-CHK1",
-    "TRIG-CHK2"
+    "TRIG-CHK2",
+    "TRIG-FIX",
+    "CAD-S"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: trigger parts, after the trigger final check",
-   "spec": "run2/specs/CAD-D.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/TRIG-03.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; DESIGN_LOCK section 3.",
+   "spec": "run2/specs/CAD-D.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/TRIG-FIX.md (geometry source), docs/handoffs/TRIG-03.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; DESIGN_LOCK section 3.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
-    "Nut, insert rebate and hold-down, sear and trigger halves built from TRIG-03's handoff, as checked by TRIG-CHK1 and TRIG-CHK2, with true lines and arcs. Latch angles come from the handoff, never from a CAD pose.",
+    "Nut, insert rebate and hold-down, sear and trigger halves built from TRIG-FIX's handoff, as checked by TRIG-CHK1 and TRIG-CHK2, with true lines and arcs. Latch angles come from the handoff, never from a CAD pose.",
     "The pivot bore stays coaxial at z 16.0 in the nut, its screw and every plate.",
     "Materials assigned: nut 7075-T6, sear 4140, triggers as the handoff says. The change log lists each part's material before and after."
    ]

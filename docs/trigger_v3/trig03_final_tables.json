@@ -1,0 +1,2041 @@
+{
+ "provenance": "Loads `simulated` (2D latch twin, v3b16 nominal & envelope N_ns, and TRIG-12 ref); CAD outline & pivots `from CAD` (nut_base=cad_nutv2, z=16.0); stresses `assumed` (hand calc + 2D CST FE); insert steel grade `assumed` (pre-hardened ground flat stock, Sut >= 2000 MPa); nothing physically validated.",
+ "limits": {
+  "R9b": 250.0,
+  "R9c": 10.0,
+  "static_600": 1000.0,
+  "fatigue_517_ground": 763.5,
+  "R5": 1.0,
+  "R11_blade": 1.5,
+  "7075_Sy": 503.0,
+  "7075_Sut": 572.0,
+  "7075_Ssy": 331.0
+ },
+ "params_override_file": "docs/trigger_v3/trig03_v3b16_final_params.json",
+ "spec_file": "docs/trigger_v3/trigger_v3_trig03_final_spec.json",
+ "gabriel_decisions_2026_12_02": {
+  "retention": "Epoxy-only at end of release (s > 0.90 mm); no geometric hold-down. TRIG-CHK2 owns peel stress.",
+  "pivot_z": 16.0,
+  "route": "v3b16 (CAD NutV2-1 outline about B(-185.9867, 16.0))",
+  "length_extension": "Inboard s_in 3.40 -> 3.90 mm (preserves outer nut profile, catch face, sear & closer)",
+  "insert_thickness_update": "1.20 -> 1.25 mm (tip 0.75 -> 0.80, chamfer 0.20 -> 0.25) so v3b16 517 N fatigue tip stress passes <= 763.5 MPa without weakening limits."
+ },
+ "geometry": {
+  "v3b16_baseline": {
+   "R11_nut_body_mm": 1.703,
+   "pivot_B": [
+    -185.9867,
+    16.0
+   ]
+  },
+  "a7n_on_v3b16_s3.4_t1.20": {
+   "insert_t_mm": 1.2,
+   "s_in_mm": 3.4,
+   "out_len_mm": 1.4453,
+   "bonded_floors_segment_mm": 4.4686,
+   "bonded_len_station_dL0.14_mm": 4.5234,
+   "walls_on_7075_mm": 1.3733,
+   "R11_nut_body_mm": 1.5586,
+   "R11_blade_to_bore_mm": 1.9604,
+   "R5_backing_heel_min_mm": 2.864,
+   "R5_at_s_mm": -1.007,
+   "lip_on_face_mm2": 0.0,
+   "max_outside_v3b16_mm": 0.000129,
+   "nut_area_mm2": 125.68102
+  },
+  "final_v3b16_s3.9_t1.25_ch0.25": {
+   "insert_t_mm": 1.25,
+   "s_in_mm": 3.9,
+   "out_len_mm": 1.4453,
+   "bonded_floors_segment_mm": 4.9186,
+   "bonded_len_station_dL0.14_mm": 4.9865,
+   "walls_on_7075_mm": 1.4233,
+   "R11_nut_body_mm": 1.1268,
+   "R11_blade_to_bore_mm": 1.5732,
+   "R5_backing_heel_min_mm": 2.814,
+   "R5_at_s_mm": -1.008,
+   "lip_on_face_mm2": 0.0,
+   "max_outside_v3b16_mm": 0.000129,
+   "nut_area_mm2": 125.37516
+  },
+  "final_top_chamfer_ch0.30": {
+   "bonded_floors_segment_mm": 4.8686,
+   "bonded_len_station_dL0.14_mm": 4.9499
+  },
+  "ligament_7075_T6_hand_check": {
+   "provenance": "assumed hand calc on simulated 600 N envelope N_ns=1011.5 N, drag=303.45 N, w=6.4 mm",
+   "old_R11_nut_mm": 1.5586,
+   "new_R11_nut_mm": 1.1268,
+   "new_R11_blade_wall_mm": 1.5732,
+   "tau_single_ligament_MPa": 42.1,
+   "tau_double_tearout_MPa": 15.1,
+   "SF_shear_vs_331MPa": 7.87,
+   "bearing_inboard_wall_MPa": 72.9,
+   "SF_bearing_vs_503MPa": 6.9,
+   "note": "R11 protected the 7075 wall around the O3.05 mm pivot bore on the catch-face side (baseline 1.703 mm). Extending the pocket floor inboard from 3.40 to 3.90 mm reduces the closest pocket-wall-to-bore thickness to 1.573 mm (>= 1.50 mm) and the outer land-relief corner distance to the bore to 1.127 mm. No load acts tension-wise across that 1.127 mm corner; worst inboard drag (303.5 N) gives 42.1 MPa single-plane shear (SF 7.9 vs 331 MPa) and 72.9 MPa pocket-wall bearing (SF 6.9 vs 503 MPa). String & sear bore loads are carried by the thick lug and rear wall, not this corner."
+  }
+ },
+ "R9c": {
+  "segment_ch0.25": {
+   "bonded_len_mm": 4.9186,
+   "mu0.30_summary": {
+    "517_v3b16_nom": {
+     "N_ns": 863.8,
+     "drag_N": 259.14,
+     "w6.6": 7.98,
+     "w6.5": 8.11,
+     "w6.4": 8.23
+    },
+    "517_v3b16_env": {
+     "N_ns": 871.6,
+     "drag_N": 261.48,
+     "w6.6": 8.05,
+     "w6.5": 8.18,
+     "w6.4": 8.31
+    },
+    "600_v3b16_nom": {
+     "N_ns": 1002.5,
+     "drag_N": 300.75,
+     "w6.6": 9.26,
+     "w6.5": 9.41,
+     "w6.4": 9.55
+    },
+    "600_v3b16_env": {
+     "N_ns": 1011.5,
+     "drag_N": 303.45,
+     "w6.6": 9.35,
+     "w6.5": 9.49,
+     "w6.4": 9.64
+    },
+    "517_T12_ref": {
+     "N_ns": 847.7,
+     "drag_N": 254.31,
+     "w6.6": 7.83,
+     "w6.5": 7.95,
+     "w6.4": 8.08
+    },
+    "600_T12_ref": {
+     "N_ns": 985.3,
+     "drag_N": 295.59,
+     "w6.6": 9.11,
+     "w6.5": 9.25,
+     "w6.4": 9.39
+    }
+   },
+   "all_mu": {
+    "517N_mu0.05_nom": {
+     "N_ns": 791.2,
+     "drag_N": 39.56,
+     "w6.6": 1.22,
+     "w6.5": 1.24,
+     "w6.4": 1.26
+    },
+    "517N_mu0.05_env": {
+     "N_ns": 796.6,
+     "drag_N": 39.83,
+     "w6.6": 1.23,
+     "w6.5": 1.25,
+     "w6.4": 1.27
+    },
+    "517N_mu0.15_nom": {
+     "N_ns": 818.7,
+     "drag_N": 122.81,
+     "w6.6": 3.78,
+     "w6.5": 3.84,
+     "w6.4": 3.9
+    },
+    "517N_mu0.15_env": {
+     "N_ns": 825.0,
+     "drag_N": 123.75,
+     "w6.6": 3.81,
+     "w6.5": 3.87,
+     "w6.4": 3.93
+    },
+    "517N_mu0.30_nom": {
+     "N_ns": 863.8,
+     "drag_N": 259.14,
+     "w6.6": 7.98,
+     "w6.5": 8.11,
+     "w6.4": 8.23
+    },
+    "517N_mu0.30_env": {
+     "N_ns": 871.6,
+     "drag_N": 261.48,
+     "w6.6": 8.05,
+     "w6.5": 8.18,
+     "w6.4": 8.31
+    },
+    "600N_mu0.05_nom": {
+     "N_ns": 918.3,
+     "drag_N": 45.91,
+     "w6.6": 1.41,
+     "w6.5": 1.44,
+     "w6.4": 1.46
+    },
+    "600N_mu0.05_env": {
+     "N_ns": 924.5,
+     "drag_N": 46.23,
+     "w6.6": 1.42,
+     "w6.5": 1.45,
+     "w6.4": 1.47
+    },
+    "600N_mu0.15_nom": {
+     "N_ns": 950.2,
+     "drag_N": 142.53,
+     "w6.6": 4.39,
+     "w6.5": 4.46,
+     "w6.4": 4.53
+    },
+    "600N_mu0.15_env": {
+     "N_ns": 957.4,
+     "drag_N": 143.61,
+     "w6.6": 4.42,
+     "w6.5": 4.49,
+     "w6.4": 4.56
+    },
+    "600N_mu0.30_nom": {
+     "N_ns": 1002.5,
+     "drag_N": 300.75,
+     "w6.6": 9.26,
+     "w6.5": 9.41,
+     "w6.4": 9.55
+    },
+    "600N_mu0.30_env": {
+     "N_ns": 1011.5,
+     "drag_N": 303.45,
+     "w6.6": 9.35,
+     "w6.5": 9.49,
+     "w6.4": 9.64
+    }
+   },
+   "worst_w6.4_MPa": 9.64,
+   "pass_10MPa": true
+  },
+  "segment_ch0.30_worst": {
+   "bonded_len_mm": 4.8686,
+   "mu0.30_summary": {
+    "517_v3b16_nom": {
+     "N_ns": 863.8,
+     "drag_N": 259.14,
+     "w6.6": 8.06,
+     "w6.5": 8.19,
+     "w6.4": 8.32
+    },
+    "517_v3b16_env": {
+     "N_ns": 871.6,
+     "drag_N": 261.48,
+     "w6.6": 8.14,
+     "w6.5": 8.26,
+     "w6.4": 8.39
+    },
+    "600_v3b16_nom": {
+     "N_ns": 1002.5,
+     "drag_N": 300.75,
+     "w6.6": 9.36,
+     "w6.5": 9.5,
+     "w6.4": 9.65
+    },
+    "600_v3b16_env": {
+     "N_ns": 1011.5,
+     "drag_N": 303.45,
+     "w6.6": 9.44,
+     "w6.5": 9.59,
+     "w6.4": 9.74
+    },
+    "517_T12_ref": {
+     "N_ns": 847.7,
+     "drag_N": 254.31,
+     "w6.6": 7.91,
+     "w6.5": 8.04,
+     "w6.4": 8.16
+    },
+    "600_T12_ref": {
+     "N_ns": 985.3,
+     "drag_N": 295.59,
+     "w6.6": 9.2,
+     "w6.5": 9.34,
+     "w6.4": 9.49
+    }
+   },
+   "all_mu": {
+    "517N_mu0.05_nom": {
+     "N_ns": 791.2,
+     "drag_N": 39.56,
+     "w6.6": 1.23,
+     "w6.5": 1.25,
+     "w6.4": 1.27
+    },
+    "517N_mu0.05_env": {
+     "N_ns": 796.6,
+     "drag_N": 39.83,
+     "w6.6": 1.24,
+     "w6.5": 1.26,
+     "w6.4": 1.28
+    },
+    "517N_mu0.15_nom": {
+     "N_ns": 818.7,
+     "drag_N": 122.81,
+     "w6.6": 3.82,
+     "w6.5": 3.88,
+     "w6.4": 3.94
+    },
+    "517N_mu0.15_env": {
+     "N_ns": 825.0,
+     "drag_N": 123.75,
+     "w6.6": 3.85,
+     "w6.5": 3.91,
+     "w6.4": 3.97
+    },
+    "517N_mu0.30_nom": {
+     "N_ns": 863.8,
+     "drag_N": 259.14,
+     "w6.6": 8.06,
+     "w6.5": 8.19,
+     "w6.4": 8.32
+    },
+    "517N_mu0.30_env": {
+     "N_ns": 871.6,
+     "drag_N": 261.48,
+     "w6.6": 8.14,
+     "w6.5": 8.26,
+     "w6.4": 8.39
+    },
+    "600N_mu0.05_nom": {
+     "N_ns": 918.3,
+     "drag_N": 45.91,
+     "w6.6": 1.43,
+     "w6.5": 1.45,
+     "w6.4": 1.47
+    },
+    "600N_mu0.05_env": {
+     "N_ns": 924.5,
+     "drag_N": 46.23,
+     "w6.6": 1.44,
+     "w6.5": 1.46,
+     "w6.4": 1.48
+    },
+    "600N_mu0.15_nom": {
+     "N_ns": 950.2,
+     "drag_N": 142.53,
+     "w6.6": 4.44,
+     "w6.5": 4.5,
+     "w6.4": 4.57
+    },
+    "600N_mu0.15_env": {
+     "N_ns": 957.4,
+     "drag_N": 143.61,
+     "w6.6": 4.47,
+     "w6.5": 4.54,
+     "w6.4": 4.61
+    },
+    "600N_mu0.30_nom": {
+     "N_ns": 1002.5,
+     "drag_N": 300.75,
+     "w6.6": 9.36,
+     "w6.5": 9.5,
+     "w6.4": 9.65
+    },
+    "600N_mu0.30_env": {
+     "N_ns": 1011.5,
+     "drag_N": 303.45,
+     "w6.6": 9.44,
+     "w6.5": 9.59,
+     "w6.4": 9.74
+    }
+   },
+   "worst_w6.4_MPa": 9.74,
+   "pass_10MPa": true
+  },
+  "station_dL0.14": {
+   "bonded_len_mm": 4.9865,
+   "mu0.30_summary": {
+    "517_v3b16_nom": {
+     "N_ns": 863.8,
+     "drag_N": 259.14,
+     "w6.6": 7.87,
+     "w6.5": 8.0,
+     "w6.4": 8.12
+    },
+    "517_v3b16_env": {
+     "N_ns": 871.6,
+     "drag_N": 261.48,
+     "w6.6": 7.95,
+     "w6.5": 8.07,
+     "w6.4": 8.19
+    },
+    "600_v3b16_nom": {
+     "N_ns": 1002.5,
+     "drag_N": 300.75,
+     "w6.6": 9.14,
+     "w6.5": 9.28,
+     "w6.4": 9.42
+    },
+    "600_v3b16_env": {
+     "N_ns": 1011.5,
+     "drag_N": 303.45,
+     "w6.6": 9.22,
+     "w6.5": 9.36,
+     "w6.4": 9.51
+    },
+    "517_T12_ref": {
+     "N_ns": 847.7,
+     "drag_N": 254.31,
+     "w6.6": 7.73,
+     "w6.5": 7.85,
+     "w6.4": 7.97
+    },
+    "600_T12_ref": {
+     "N_ns": 985.3,
+     "drag_N": 295.59,
+     "w6.6": 8.98,
+     "w6.5": 9.12,
+     "w6.4": 9.26
+    }
+   },
+   "all_mu": {
+    "517N_mu0.05_nom": {
+     "N_ns": 791.2,
+     "drag_N": 39.56,
+     "w6.6": 1.2,
+     "w6.5": 1.22,
+     "w6.4": 1.24
+    },
+    "517N_mu0.05_env": {
+     "N_ns": 796.6,
+     "drag_N": 39.83,
+     "w6.6": 1.21,
+     "w6.5": 1.23,
+     "w6.4": 1.25
+    },
+    "517N_mu0.15_nom": {
+     "N_ns": 818.7,
+     "drag_N": 122.81,
+     "w6.6": 3.73,
+     "w6.5": 3.79,
+     "w6.4": 3.85
+    },
+    "517N_mu0.15_env": {
+     "N_ns": 825.0,
+     "drag_N": 123.75,
+     "w6.6": 3.76,
+     "w6.5": 3.82,
+     "w6.4": 3.88
+    },
+    "517N_mu0.30_nom": {
+     "N_ns": 863.8,
+     "drag_N": 259.14,
+     "w6.6": 7.87,
+     "w6.5": 8.0,
+     "w6.4": 8.12
+    },
+    "517N_mu0.30_env": {
+     "N_ns": 871.6,
+     "drag_N": 261.48,
+     "w6.6": 7.95,
+     "w6.5": 8.07,
+     "w6.4": 8.19
+    },
+    "600N_mu0.05_nom": {
+     "N_ns": 918.3,
+     "drag_N": 45.91,
+     "w6.6": 1.4,
+     "w6.5": 1.42,
+     "w6.4": 1.44
+    },
+    "600N_mu0.05_env": {
+     "N_ns": 924.5,
+     "drag_N": 46.23,
+     "w6.6": 1.4,
+     "w6.5": 1.43,
+     "w6.4": 1.45
+    },
+    "600N_mu0.15_nom": {
+     "N_ns": 950.2,
+     "drag_N": 142.53,
+     "w6.6": 4.33,
+     "w6.5": 4.4,
+     "w6.4": 4.47
+    },
+    "600N_mu0.15_env": {
+     "N_ns": 957.4,
+     "drag_N": 143.61,
+     "w6.6": 4.36,
+     "w6.5": 4.43,
+     "w6.4": 4.5
+    },
+    "600N_mu0.30_nom": {
+     "N_ns": 1002.5,
+     "drag_N": 300.75,
+     "w6.6": 9.14,
+     "w6.5": 9.28,
+     "w6.4": 9.42
+    },
+    "600N_mu0.30_env": {
+     "N_ns": 1011.5,
+     "drag_N": 303.45,
+     "w6.6": 9.22,
+     "w6.5": 9.36,
+     "w6.4": 9.51
+    }
+   },
+   "worst_w6.4_MPa": 9.51,
+   "pass_10MPa": true
+  }
+ },
+ "R9b": {
+  "n_cases": 243,
+  "n_foul": 0,
+  "fouls_possible": false,
+  "worst": {
+   "rebate": 0.44,
+   "b": 0.08,
+   "c_plus_d": 0.13,
+   "e": 0.02,
+   "r": 0.12,
+   "fouls": false,
+   "flat_mm": 0.21,
+   "600_v3b16_env": 225.8,
+   "600_v3b16_nom": 223.8,
+   "517_v3b16_env": 194.6,
+   "600_T12_ref": 219.9
+  },
+  "nominal": {
+   "rebate": 0.45,
+   "b": 0.05,
+   "c_plus_d": 0.12,
+   "e": 0.01,
+   "r": 0.12,
+   "fouls": false,
+   "flat_mm": 0.27,
+   "600_v3b16_env": 175.6,
+   "600_v3b16_nom": 174.0,
+   "517_v3b16_env": 151.3,
+   "600_T12_ref": 171.1
+  },
+  "pass_250MPa": true
+ },
+ "latch": {
+  "contacts_identical_to_v3b16_except_inboard_p0": true,
+  "all_captured": true,
+  "all_released": false,
+  "max_interf_mm": 0.03807164390024509,
+  "min_push_deg": 32.92886683041945,
+  "runs": [
+   {
+    "case": "final_517N_mu0.05",
+    "mu": 0.05,
+    "F_N": 517.0,
+    "nut_pivot_B": [
+     -185.9867,
+     16.0
+    ],
+    "captured": true,
+    "released": true,
+    "break_deg": 3.370849609375,
+    "hold_deg": -4.5,
+    "pull_N": 20.82,
+    "N_ns": 794.2,
+    "N_st": 277.7,
+    "max_interf_mm": 0.0,
+    "interf_what": "",
+    "min_push_deg": 32.92886683041945,
+    "th_latched": 2.8241932186172047e-05,
+    "latch_t_mm": 2.600000000000019,
+    "R1_latch_mm": 1.3452982518440824,
+    "R3_mm": 0.8799993161487324,
+    "R4_mm": 0.375862492942741,
+    "R1_window_mm": 1.3452982518440824,
+    "string_arm_mm": 8.954,
+    "pull_models_N": {
+     "statics": 20.822,
+     "statics_cad_seat": 20.37,
+     "statics_flat": 20.135,
+     "legacy": 18.903
+    },
+    "pull_governing": "statics",
+    "seat_is_cad": false,
+    "st_model": "exact",
+    "ns_model": "exact",
+    "st_fallback": 0,
+    "ns_fallback": 0,
+    "at_latch": {
+     "ns": {
+      "nut": 1.3471468763649994,
+      "sear": 6.503739092191506
+     },
+     "st": {
+      "sear": 2.188021672767442,
+      "trigger": 0.8812882652685294
+     }
+    },
+    "checks": {
+     "latch_capture": {
+      "status": "PASS",
+      "value": true
+     },
+     "latch_release": {
+      "status": "PASS",
+      "value": true
+     },
+     "latch_interference": {
+      "status": "PASS",
+      "value": 0.0
+     },
+     "latch_push_angle": {
+      "status": "PASS",
+      "value": 32.9
+     },
+     "latch_nut_sear_stress": {
+      "status": "WARN",
+      "value": 1229.8
+     },
+     "latch_trigger_pull": {
+      "status": "PASS",
+      "value": 20.8
+     },
+     "latch_self_hold": {
+      "status": "PASS",
+      "value": 0.0
+     },
+     "latch_corner_contact": {
+      "status": "PASS",
+      "value": 0.376
+     },
+     "latch_hold_angle": {
+      "status": "PASS",
+      "value": -4.5
+     }
+    },
+    "solver": {
+     "travel_mm": 0.05,
+     "trigger_deg": 0.125
+    },
+    "F_draw_N": 517.012159846864
+   },
+   {
+    "case": "final_517N_mu0.15",
+    "mu": 0.15,
+    "F_N": 517.0,
+    "nut_pivot_B": [
+     -185.9867,
+     16.0
+    ],
+    "captured": true,
+    "released": true,
+    "break_deg": 3.75146484375,
+    "hold_deg": -4.5,
+    "pull_N": 36.33,
+    "N_ns": 821.9,
+    "N_st": 299.8,
+    "max_interf_mm": 0.0,
+    "interf_what": "",
+    "min_push_deg": 32.92886683041945,
+    "th_latched": 2.8241932186172047e-05,
+    "latch_t_mm": 2.600000000000019,
+    "R1_latch_mm": 1.3452982518440824,
+    "R3_mm": 0.8799993161487324,
+    "R4_mm": 0.3192771119976378,
+    "R1_window_mm": 1.3452982518440824,
+    "string_arm_mm": 8.954,
+    "pull_models_N": {
+     "statics": 36.327,
+     "statics_cad_seat": 35.46,
+     "statics_flat": 35.009,
+     "legacy": 28.376
+    },
+    "pull_governing": "statics",
+    "seat_is_cad": false,
+    "st_model": "exact",
+    "ns_model": "exact",
+    "st_fallback": 0,
+    "ns_fallback": 0,
+    "at_latch": {
+     "ns": {
+      "nut": 1.3471468763649994,
+      "sear": 6.503739092191506
+     },
+     "st": {
+      "sear": 2.188021672767442,
+      "trigger": 0.8812882652685294
+     }
+    },
+    "checks": {
+     "latch_capture": {
+      "status": "PASS",
+      "value": true
+     },
+     "latch_release": {
+      "status": "PASS",
+      "value": true
+     },
+     "latch_interference": {
+      "status": "PASS",
+      "value": 0.0
+     },
+     "latch_push_angle": {
+      "status": "PASS",
+      "value": 32.9
+     },
+     "latch_nut_sear_stress": {
+      "status": "WARN",
+      "value": 1251.0
+     },
+     "latch_trigger_pull": {
+      "status": "PASS",
+      "value": 36.3
+     },
+     "latch_self_hold": {
+      "status": "PASS",
+      "value": 0.0
+     },
+     "latch_corner_contact": {
+      "status": "PASS",
+      "value": 0.319
+     },
+     "latch_hold_angle": {
+      "status": "PASS",
+      "value": -4.5
+     }
+    },
+    "solver": {
+     "travel_mm": 0.05,
+     "trigger_deg": 0.125
+    },
+    "F_draw_N": 517.012159846864
+   },
+   {
+    "case": "final_517N_mu0.30",
+    "mu": 0.3,
+    "F_N": 517.0,
+    "nut_pivot_B": [
+     -185.9867,
+     16.0
+    ],
+    "captured": true,
+    "released": false,
+    "break_deg": 4.298583984375,
+    "hold_deg": -4.5,
+    "pull_N": 63.22,
+    "N_ns": 867.1,
+    "N_st": 331.5,
+    "max_interf_mm": 0.038026104528096516,
+    "interf_what": "string squeezed between nut and slider",
+    "min_push_deg": 32.92886683041945,
+    "th_latched": 2.8241932186172047e-05,
+    "latch_t_mm": 2.600000000000019,
+    "R1_latch_mm": 1.3452982518440824,
+    "R3_mm": 0.8799993161487324,
+    "R4_mm": 0.23773359494861324,
+    "R1_window_mm": 1.3452982518440824,
+    "string_arm_mm": 8.954,
+    "pull_models_N": {
+     "statics": 63.222,
+     "statics_cad_seat": 61.635,
+     "statics_flat": 60.809,
+     "legacy": 38.411
+    },
+    "pull_governing": "statics",
+    "seat_is_cad": false,
+    "st_model": "exact",
+    "ns_model": "exact",
+    "st_fallback": 0,
+    "ns_fallback": 0,
+    "at_latch": {
+     "ns": {
+      "nut": 1.3471468763649994,
+      "sear": 6.503739092191506
+     },
+     "st": {
+      "sear": 2.188021672767442,
+      "trigger": 0.8812882652685294
+     }
+    },
+    "checks": {
+     "latch_capture": {
+      "status": "PASS",
+      "value": true
+     },
+     "latch_release": {
+      "status": "FAIL",
+      "value": false
+     },
+     "latch_interference": {
+      "status": "PASS",
+      "value": 0.038
+     },
+     "latch_push_angle": {
+      "status": "PASS",
+      "value": 32.9
+     },
+     "latch_nut_sear_stress": {
+      "status": "WARN",
+      "value": 1285.0
+     },
+     "latch_trigger_pull": {
+      "status": "WARN",
+      "value": 63.2
+     },
+     "latch_self_hold": {
+      "status": "PASS",
+      "value": 0.0
+     },
+     "latch_corner_contact": {
+      "status": "FAIL",
+      "value": 0.238
+     },
+     "latch_hold_angle": {
+      "status": "PASS",
+      "value": -4.5
+     }
+    },
+    "solver": {
+     "travel_mm": 0.05,
+     "trigger_deg": 0.125
+    },
+    "F_draw_N": 517.012159846864
+   },
+   {
+    "case": "final_600N_mu0.05",
+    "mu": 0.05,
+    "F_N": 600.0,
+    "nut_pivot_B": [
+     -185.9867,
+     16.0
+    ],
+    "captured": true,
+    "released": true,
+    "break_deg": 3.353271484375,
+    "hold_deg": -4.5,
+    "pull_N": 23.55,
+    "N_ns": 921.8,
+    "N_st": 322.5,
+    "max_interf_mm": 0.0,
+    "interf_what": "",
+    "min_push_deg": 32.92886683041945,
+    "th_latched": 2.8241932186172047e-05,
+    "latch_t_mm": 2.600000000000019,
+    "R1_latch_mm": 1.3452982518440824,
+    "R3_mm": 0.8799993161487324,
+    "R4_mm": 0.3786082947413491,
+    "R1_window_mm": 1.3452982518440824,
+    "string_arm_mm": 8.954,
+    "pull_models_N": {
+     "statics": 23.546,
+     "statics_cad_seat": 23.021,
+     "statics_flat": 22.748,
+     "legacy": 21.318
+    },
+    "pull_governing": "statics",
+    "seat_is_cad": false,
+    "st_model": "exact",
+    "ns_model": "exact",
+    "st_fallback": 0,
+    "ns_fallback": 0,
+    "at_latch": {
+     "ns": {
+      "nut": 1.3471468763649994,
+      "sear": 6.503739092191506
+     },
+     "st": {
+      "sear": 2.188021672767442,
+      "trigger": 0.8812882652685294
+     }
+    },
+    "checks": {
+     "latch_capture": {
+      "status": "PASS",
+      "value": true
+     },
+     "latch_release": {
+      "status": "PASS",
+      "value": true
+     },
+     "latch_interference": {
+      "status": "PASS",
+      "value": 0.0
+     },
+     "latch_push_angle": {
+      "status": "PASS",
+      "value": 32.9
+     },
+     "latch_nut_sear_stress": {
+      "status": "WARN",
+      "value": 1324.9
+     },
+     "latch_trigger_pull": {
+      "status": "PASS",
+      "value": 23.6
+     },
+     "latch_self_hold": {
+      "status": "PASS",
+      "value": 0.0
+     },
+     "latch_corner_contact": {
+      "status": "PASS",
+      "value": 0.379
+     },
+     "latch_hold_angle": {
+      "status": "PASS",
+      "value": -4.5
+     }
+    },
+    "solver": {
+     "travel_mm": 0.05,
+     "trigger_deg": 0.125
+    },
+    "F_draw_N": 517.012159846864
+   },
+   {
+    "case": "final_600N_mu0.15",
+    "mu": 0.15,
+    "F_N": 600.0,
+    "nut_pivot_B": [
+     -185.9867,
+     16.0
+    ],
+    "captured": true,
+    "released": true,
+    "break_deg": 3.73193359375,
+    "hold_deg": -4.5,
+    "pull_N": 41.55,
+    "N_ns": 953.8,
+    "N_st": 348.2,
+    "max_interf_mm": 0.0,
+    "interf_what": "",
+    "min_push_deg": 32.92886683041945,
+    "th_latched": 2.8241932186172047e-05,
+    "latch_t_mm": 2.600000000000019,
+    "R1_latch_mm": 1.3452982518440824,
+    "R3_mm": 0.8799993161487324,
+    "R4_mm": 0.32218635126628614,
+    "R1_window_mm": 1.3452982518440824,
+    "string_arm_mm": 8.954,
+    "pull_models_N": {
+     "statics": 41.551,
+     "statics_cad_seat": 40.544,
+     "statics_flat": 40.021,
+     "legacy": 32.323
+    },
+    "pull_governing": "statics",
+    "seat_is_cad": false,
+    "st_model": "exact",
+    "ns_model": "exact",
+    "st_fallback": 0,
+    "ns_fallback": 0,
+    "at_latch": {
+     "ns": {
+      "nut": 1.3471468763649994,
+      "sear": 6.503739092191506
+     },
+     "st": {
+      "sear": 2.188021672767442,
+      "trigger": 0.8812882652685294
+     }
+    },
+    "checks": {
+     "latch_capture": {
+      "status": "PASS",
+      "value": true
+     },
+     "latch_release": {
+      "status": "PASS",
+      "value": true
+     },
+     "latch_interference": {
+      "status": "PASS",
+      "value": 0.0
+     },
+     "latch_push_angle": {
+      "status": "PASS",
+      "value": 32.9
+     },
+     "latch_nut_sear_stress": {
+      "status": "WARN",
+      "value": 1347.7
+     },
+     "latch_trigger_pull": {
+      "status": "PASS",
+      "value": 41.5
+     },
+     "latch_self_hold": {
+      "status": "PASS",
+      "value": 0.0
+     },
+     "latch_corner_contact": {
+      "status": "PASS",
+      "value": 0.322
+     },
+     "latch_hold_angle": {
+      "status": "PASS",
+      "value": -4.5
+     }
+    },
+    "solver": {
+     "travel_mm": 0.05,
+     "trigger_deg": 0.125
+    },
+    "F_draw_N": 517.012159846864
+   },
+   {
+    "case": "final_600N_mu0.30",
+    "mu": 0.3,
+    "F_N": 600.0,
+    "nut_pivot_B": [
+     -185.9867,
+     16.0
+    ],
+    "captured": true,
+    "released": false,
+    "break_deg": 4.275390625,
+    "hold_deg": -4.5,
+    "pull_N": 72.78,
+    "N_ns": 1006.3,
+    "N_st": 384.9,
+    "max_interf_mm": 0.03807164390024509,
+    "interf_what": "string squeezed between nut and slider",
+    "min_push_deg": 32.92886683041945,
+    "th_latched": 2.8241932186172047e-05,
+    "latch_t_mm": 2.600000000000019,
+    "R1_latch_mm": 1.3452982518440824,
+    "R3_mm": 0.8799993161487324,
+    "R4_mm": 0.24127186536219877,
+    "R1_window_mm": 1.3452982518440824,
+    "string_arm_mm": 8.954,
+    "pull_models_N": {
+     "statics": 72.781,
+     "statics_cad_seat": 70.939,
+     "statics_flat": 69.981,
+     "legacy": 43.987
+    },
+    "pull_governing": "statics",
+    "seat_is_cad": false,
+    "st_model": "exact",
+    "ns_model": "exact",
+    "st_fallback": 0,
+    "ns_fallback": 0,
+    "at_latch": {
+     "ns": {
+      "nut": 1.3471468763649994,
+      "sear": 6.503739092191506
+     },
+     "st": {
+      "sear": 2.188021672767442,
+      "trigger": 0.8812882652685294
+     }
+    },
+    "checks": {
+     "latch_capture": {
+      "status": "PASS",
+      "value": true
+     },
+     "latch_release": {
+      "status": "FAIL",
+      "value": false
+     },
+     "latch_interference": {
+      "status": "PASS",
+      "value": 0.038
+     },
+     "latch_push_angle": {
+      "status": "PASS",
+      "value": 32.9
+     },
+     "latch_nut_sear_stress": {
+      "status": "WARN",
+      "value": 1384.3
+     },
+     "latch_trigger_pull": {
+      "status": "FAIL",
+      "value": 72.8
+     },
+     "latch_self_hold": {
+      "status": "PASS",
+      "value": 0.0
+     },
+     "latch_corner_contact": {
+      "status": "FAIL",
+      "value": 0.241
+     },
+     "latch_hold_angle": {
+      "status": "PASS",
+      "value": -4.5
+     }
+    },
+    "solver": {
+     "travel_mm": 0.05,
+     "trigger_deg": 0.125
+    },
+    "F_draw_N": 517.012159846864
+   }
+  ]
+ },
+ "frame_b_geometry": {
+  "pivots_B": {
+   "nut": [
+    -185.9867,
+    16.0
+   ],
+   "sear": [
+    -195.4327,
+    9.5901
+   ],
+   "trigger": [
+    -215.89,
+    6.0
+   ]
+  },
+  "key_points_B": {
+   "C_ns": [
+    -192.0682,
+    13.6922
+   ],
+   "d_ns_out_normal": [
+    -0.043619,
+    0.999048
+   ],
+   "t_ns_outboard": [
+    -0.999048,
+    -0.043619
+   ],
+   "P_n_nose_dowel": [
+    -192.1337,
+    15.1907
+   ],
+   "P_t_tail_dowel": [
+    -199.9367,
+    0.1175
+   ],
+   "C_st": [
+    -198.973,
+    -0.1494
+   ],
+   "d_st_normal": [
+    0.963741,
+    -0.26684
+   ],
+   "sear_lock_pin_B": [
+    -199.4733,
+    11.0608
+   ]
+  },
+  "nut_catch_insert_B": {
+   "material": "pre-hardened ground tool steel (assumed Sut >= 2000 MPa, no HT/milling)",
+   "width_y_mm": "6.50..6.60 nominal (6.40 stoned floor)",
+   "s_in_mm": 3.9,
+   "out_len_mm": 1.4453,
+   "s_shoulder_mm": -0.9547,
+   "loops_B": {
+    "face_inboard_corner": [
+     -188.1719,
+     13.8623
+    ],
+    "face_contact_C_ns": [
+     -192.0682,
+     13.6922
+    ],
+    "face_outboard_corner": [
+     -193.5122,
+     13.6291
+    ],
+    "outboard_back_chamfer_end": [
+     -193.4882,
+     13.0796
+    ],
+    "outboard_back_chamfer_start": [
+     -193.2275,
+     12.8408
+    ],
+    "tip_back_root_tangent": [
+     -191.1994,
+     12.9293
+    ],
+    "root_arc_center": [
+     -191.1942,
+     12.8094
+    ],
+    "root_arc_radius_mm": 0.12,
+    "shoulder_face_root_tangent": [
+     -191.0743,
+     12.8147
+    ],
+    "heel_bottom_corner": [
+     -191.0599,
+     12.485
+    ],
+    "inboard_back_corner": [
+     -188.1174,
+     12.6135
+    ]
+   }
+  },
+  "nut_7075_pocket_B": {
+   "material": "7075-T6",
+   "width_y_mm": "6.60 (+/-0.05 CAD plate)",
+   "pivot_bore_B": {
+    "c": [
+     -185.9867,
+     16.0
+    ],
+    "d_mm": 3.0,
+    "tol": "H7 (+0.010/-0.000), max 3.05"
+   },
+   "periphery_arc_B": {
+    "c": [
+     -185.9867,
+     16.0
+    ],
+    "r_mm": 8.0
+   },
+   "closer_face_trim_mm": 0.06,
+   "deep_floor_inboard_end": [
+    -188.1174,
+    12.6135
+   ],
+   "deep_floor_shoulder_corner": [
+    -191.0599,
+    12.485
+   ],
+   "step_face_bottom": [
+    -191.0599,
+    12.485
+   ],
+   "step_face_notch_land_bottom": [
+    -191.0743,
+    12.8147
+   ],
+   "notch_land_corner": [
+    -191.1742,
+    12.8103
+   ],
+   "notch_riser_top": [
+    -191.1794,
+    12.9302
+   ],
+   "step_top_outboard": [
+    -193.4773,
+    12.8299
+   ],
+   "land_relief_inboard_end": [
+    -188.1154,
+    13.7146
+   ]
+  },
+  "contact_chains_B": {
+   "nut_sear_blade_B": [
+    {
+     "type": "line",
+     "name": "catch_face",
+     "p0": [
+      -188.2718,
+      13.8579
+     ],
+     "p1": [
+      -193.4123,
+      13.6335
+     ]
+    },
+    {
+     "type": "arc",
+     "name": "catch_edge_break",
+     "c": [
+      -193.4079,
+      13.5336
+     ],
+     "r": 0.1,
+     "p0": [
+      -193.4123,
+      13.6335
+     ],
+     "p1": [
+      -193.5078,
+      13.5292
+     ]
+    },
+    {
+     "type": "line",
+     "name": "insert_outer_end",
+     "p0": [
+      -193.5078,
+      13.5292
+     ],
+     "p1": [
+      -193.4882,
+      13.0796
+     ]
+    }
+   ],
+   "nut_sear_dowel_B": {
+    "c": [
+     -192.1337,
+     15.1907
+    ],
+    "r": 1.5
+   },
+   "sear_trigger_blade_B": [
+    {
+     "type": "line",
+     "name": "face",
+     "p0": [
+      -199.3732,
+      -1.595
+     ],
+     "p1": [
+      -198.7382,
+      0.6987
+     ]
+    },
+    {
+     "type": "arc",
+     "name": "release_edge_break",
+     "c": [
+      -198.6418,
+      0.672
+     ],
+     "r": 0.1,
+     "p0": [
+      -198.7382,
+      0.6987
+     ],
+     "p1": [
+      -198.6151,
+      0.7684
+     ]
+    },
+    {
+     "type": "line",
+     "name": "spine",
+     "p0": [
+      -198.6151,
+      0.7684
+     ],
+     "p1": [
+      -198.1814,
+      0.6483
+     ]
+    }
+   ],
+   "sear_trigger_dowel_B": {
+    "c": [
+     -199.9367,
+     0.1175
+    ],
+    "r": 1.0
+   }
+  },
+  "sear_summary": {
+   "material": "4140 steel (heat-treated per DESIGN_LOCK)",
+   "pivot_bore_B": {
+    "c": [
+     -195.4327,
+     9.5901
+    ],
+    "d_mm": 3.0,
+    "boss_r_mm": 3.05
+   },
+   "front_arc_B": {
+    "c": [
+     -189.02,
+     -1.1
+    ],
+    "r": 9.4
+   },
+   "lock_pin_B": {
+    "c": [
+     -199.4733,
+     11.0608
+    ],
+    "d_mm": 1.5
+   },
+   "step_x_B": -188.3,
+   "features": [
+    {
+     "feature": "pivot_boss",
+     "r": 3.05,
+     "bore": "\u00d83 H7 reamed, all three plates"
+    },
+    {
+     "feature": "centre_plate",
+     "thick_mm": 7.0,
+     "y": "+-3.45 (nut is +-3.3)",
+     "carries": "boss, tail dowel"
+    },
+    {
+     "feature": "cheeks",
+     "thick_mm": 1.75,
+     "y": "+-3.55..5.30",
+     "carries": "boss, nose cross dowel",
+     "dowel_hole_min_wall_mm": 1.798
+    },
+    {
+     "feature": "nose_cross_dowel",
+     "centre_B": [
+      -192.13365814051764,
+      15.190737608235683
+     ],
+     "part": "ISO 8734 \u00d83x10 hardened, pressed in cheeks"
+    },
+    {
+     "feature": "tail_dowel",
+     "centre_B": [
+      -199.93672805868155,
+      0.11747585198761129
+     ],
+     "part": "ISO 8734 \u00d82x6 hardened, milled seat >180 deg, bonded"
+    }
+   ]
+  },
+  "trigger_halves_summary": {
+   "material": "7075-T6 twin halves (2.0 mm gap between halves, CAD TriggerLeft-1 / TriggerRight-1) + hardened catch blade insert",
+   "pivot_bore_B": {
+    "c": [
+     -215.89,
+     6.0
+    ],
+    "boss": "per CAD TriggerLeft-1"
+   },
+   "blade_t_mm": 0.65,
+   "engagement_mm": 0.88,
+   "hold_deg": -4.5,
+   "pad_cut_line": {
+    "p": [
+     -195.798,
+     -3.798
+    ],
+    "dir": [
+     0.817,
+     0.577
+    ],
+    "side": [
+     0.577,
+     -0.817
+    ]
+   },
+   "web": {
+    "r": 12.0,
+    "z_max": -1.0,
+    "hull_points": [
+     [
+      -211.5,
+      -10.9
+     ],
+     [
+      -208.0,
+      -10.79
+     ],
+     [
+      -197.0,
+      -4.75
+     ]
+    ],
+    "cut_lines": [
+     {
+      "p": [
+       -208.0,
+       -10.79
+      ],
+      "dir": [
+       0.8766,
+       0.4813
+      ],
+      "side": [
+       0.4813,
+       -0.8766
+      ]
+     }
+    ]
+   },
+   "features": [
+    {
+     "feature": "cad_trigger_outline",
+     "source": "CadSnapshot.latch.trigger_poly_rel",
+     "note": "finger lever, boss, spring seat unchanged"
+    },
+    {
+     "feature": "trigger_web",
+     "r": 12.0,
+     "cut_lines": [
+      {
+       "p": [
+        -208.0,
+        -10.79
+       ],
+       "dir": [
+        0.8766,
+        0.4813
+       ],
+       "side": [
+        0.4813,
+        -0.8766
+       ]
+      }
+     ]
+    },
+    {
+     "feature": "midarm_keepout_cut",
+     "file": "trigger_v3_midarm_keepout.json",
+     "clear_mm": 0.3,
+     "applies_to": "sear centre plate, sear cheeks, trigger pad and bridge"
+    },
+    {
+     "feature": "blade_pad",
+     "backing_mm": 1.2
+    },
+    {
+     "feature": "safety_lug",
+     "pin_B": [
+      -201.14,
+      8.25
+     ],
+     "gap_mm": 0.15
+    },
+    {
+     "feature": "sear_clearance_cut",
+     "sear_angles_deg_N": [
+      0.0,
+      2.0
+     ],
+     "clear_mm": 0.3
+    },
+    {
+     "feature": "sear_blade_insert",
+     "len_mm": 2.58,
+     "engagement_mm": 0.88,
+     "release_edge": "blade SPINE, stoned 0.1",
+     "pocket": "square ends: ENGRAVE + FILE (\u00b10.05)"
+    }
+   ]
+  },
+  "nut_features": [
+   {
+    "feature": "nut_base_outline",
+    "nut_base": "cad_nutv2",
+    "source": "CAD NutV2-1 face y +3.4, 2026-12-01_asbuilt.json",
+    "note": "claws, groove, front unchanged"
+   },
+   {
+    "feature": "periphery_sector",
+    "R": 8.0,
+    "from_deg": -159.21911551808114,
+    "to_deg": -107.21911551808114
+   },
+   {
+    "feature": "notch_recess",
+    "span_deg": 45.0,
+    "floor_r": 3.3
+   },
+   {
+    "feature": "closer_face_setback",
+    "mm": 0.06,
+    "at_rel_pivot": [
+     5.32,
+     -0.39
+    ]
+   },
+   {
+    "feature": "catch_land_relief",
+    "method": "ENGRAVE + FILE: land filed flat, square shoulder",
+    "land_below_face_mm": 0.15000000000000002,
+    "land_to_s_mm": 3.95,
+    "why": "opens the proud inboard end of the long catch blade (no closed slot, no 7075 lip)"
+   },
+   {
+    "feature": "catch_blade_insert",
+    "material": "bought hardened flat stock (HSS / tool steel, HRC 56-64 assumed), surface ground to shape, no heat treatment; ground face = contact",
+    "len_mm": 5.345301942818056,
+    "thick_mm": 1.25,
+    "pocket": "1.10 deep, square ends: ENGRAVE + FILE (\u00b10.05)",
+    "contact_to_outer_edge_mm": 1.445301942818056,
+    "contact_to_inner_edge_mm": 3.9
+   },
+   {
+    "feature": "catch_blade_outboard_step",
+    "len_mm": 2.4,
+    "h_mm": 0.45,
+    "root_r_mm": 0.12,
+    "top_break_mm": 0.0,
+    "shoulder_break_mm": 0.01,
+    "shoulder_from_latched_contact_mm": -0.955,
+    "pocket": "deep floor 1.10 below the land (to the measured insert thickness), step top above the deep floor over the last 2.4 mm, clipped to the R8 periphery. Setup 1 (\u00d82 axis normal to the plate): profile roughed through the full plate width. Setup 2 (plate on edge, \u00d82 axis normal to the deep floor, sharp end mill, corner break <= 0.02 seen beside a 0.02 blade): deep floor and step top by the tool end, the R1.0 floor strips cleaned by the tool end (no filed reliefs), step face and inboard wall by the tool side; step top skimmed in 0.01 passes until the DTI (step top against the deep floor) reads the insert's rebate R - 0.01. Root notch on the step's top inboard corner, same setup: land 0.12 drawn below the step top, skimmed until the DTI (land against the deep floor) reads R - 0.13 .. R - 0.11; square riser 0.1 from the step face (0.06-0.14). Nothing in the pocket is filed",
+    "blade": "surface ground from flat stock bought hardened: faces to 1.25-1.26 (micrometer); rebate x 2.4 long ground first, tip 0.8-0.81 (micrometer reading, anvils overhanging the end so they touch the tip only), rebate 0.45 nominal = thickness - tip; root radius = dressed wheel corner, 0.12 drawn, 0.12-0.13: smallest radius by a ground gauge key 1.0 wide with a square end laid on the tip back at three stations (0.5 / middle / 0.5 from each side face), pushed to the shoulder: a 0.12 feeler stack enters between the key and the shoulder face at each; largest radius by a ground parallel across the full width: a 0.13 blade does not enter; wheel corner seen as a smooth arc on an offcut beside the two blades; shoulder-bottom edge as ground, burr stoned off the faces, break seen smaller than a 0.02 blade at both side faces",
+    "seat": "drawn seated: rebate depth = step height. Insert first; pocket milled to it; dry fit accepted when the insert does not rock and a 0.02 feeler enters neither under the heel nor under the tip (rebate - step 0.00..+0.02; the root clears the notch land; the end mill's corner does not lift the heel)",
+    "assembly": "pocket walls and floors buttered; insert seated and pushed outboard against the step face while the bond cures; squeeze-out at both ends",
+    "why": "7075 wall backs the blade in the outboard drag direction at release (R9c, review B3)",
+    "groove_r_mm": 0.0,
+    "floor_relief": null,
+    "material": "bought already hardened (grade and hardness assumed, see the build spec); no heat treatment",
+    "fit": "insert_first",
+    "root_clearance": "milled_notch"
+   }
+  ]
+ },
+ "fe_h0.001": {
+  "h0.46_tip0.79_r0.12": {
+   "h_mm": 0.46,
+   "tip_mm": 0.79,
+   "root_r_mm": 0.12,
+   "h_root": 0.001,
+   "nodes": 9151,
+   "n_combos": 96,
+   "root_lost_per_kN": 769.7,
+   "root_lost_worst_combo": {
+    "case": "drawn",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.1,
+    "k_sh": 60000.0,
+    "c": 0.13,
+    "e": 0.0,
+    "band": [
+     1.02,
+     1.25
+    ],
+    "where_root": {
+     "s": -0.8717,
+     "z": 0.7959,
+     "on_root_radius": true,
+     "s_c": -0.015
+    },
+    "shoulder_N_per_kN": 300.0
+   },
+   "tip_away_lost_per_kN": 502.23,
+   "tip_away_lost_worst_combo": {
+    "case": "drawn",
+    "E_a": 3.0,
+    "line": 0.02,
+    "g_tip": 0.1,
+    "c": 0.13,
+    "e": 0.0,
+    "where_tip": {
+     "s": 0.3302,
+     "z": 0.79,
+     "s_c": 0.6
+    }
+   },
+   "elsewhere_lost_per_kN": 502.23,
+   "root_intact_per_kN": 292.88,
+   "root_intact_worst_combo": {
+    "case": "no_wedge",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.02,
+    "k_sh": 10000000.0,
+    "c": 0.13,
+    "e": 0.0,
+    "band": [
+     0.94,
+     1.25
+    ],
+    "where_root": {
+     "s": -0.9416,
+     "z": 0.8555,
+     "on_root_radius": true,
+     "s_c": 1.345
+    },
+    "shoulder_N_per_kN": 349.2
+   },
+   "tip_away_intact_per_kN": 843.6,
+   "tip_away_intact_worst_combo": {
+    "case": "no_wedge",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.1,
+    "c": 0.13,
+    "e": 0.02,
+    "where_tip": {
+     "s": 0.747,
+     "z": 0.0,
+     "s_c": 1.345
+    }
+   },
+   "elsewhere_intact_per_kN": 843.6,
+   "MPa_W6.6": {
+    "517_v3b16_nom": {
+     "root_lost": 664.9,
+     "root_intact": 253.0,
+     "tip_away_lost": 433.8,
+     "tip_away_intact": 728.7,
+     "elsewhere_lost": 433.8,
+     "elsewhere_intact": 728.7
+    },
+    "517_v3b16_env": {
+     "root_lost": 670.9,
+     "root_intact": 255.3,
+     "tip_away_lost": 437.7,
+     "tip_away_intact": 735.3,
+     "elsewhere_lost": 437.7,
+     "elsewhere_intact": 735.3
+    },
+    "600_v3b16_nom": {
+     "root_lost": 771.6,
+     "root_intact": 293.6,
+     "tip_away_lost": 503.5,
+     "tip_away_intact": 845.7,
+     "elsewhere_lost": 503.5,
+     "elsewhere_intact": 845.7
+    },
+    "600_v3b16_env": {
+     "root_lost": 778.6,
+     "root_intact": 296.2,
+     "tip_away_lost": 508.0,
+     "tip_away_intact": 853.3,
+     "elsewhere_lost": 508.0,
+     "elsewhere_intact": 853.3
+    },
+    "517_T12_ref": {
+     "root_lost": 652.5,
+     "root_intact": 248.3,
+     "tip_away_lost": 425.7,
+     "tip_away_intact": 715.1,
+     "elsewhere_lost": 425.7,
+     "elsewhere_intact": 715.1
+    },
+    "600_T12_ref": {
+     "root_lost": 758.4,
+     "root_intact": 288.6,
+     "tip_away_lost": 494.8,
+     "tip_away_intact": 831.2,
+     "elsewhere_lost": 494.8,
+     "elsewhere_intact": 831.2
+    }
+   },
+   "MPa_W6.4_scaled": {
+    "517_v3b16_nom": {
+     "root_lost": 685.6,
+     "root_intact": 260.9,
+     "tip_away_lost": 447.4,
+     "tip_away_intact": 751.5,
+     "elsewhere_lost": 447.4,
+     "elsewhere_intact": 751.5
+    },
+    "517_v3b16_env": {
+     "root_lost": 691.8,
+     "root_intact": 263.3,
+     "tip_away_lost": 451.4,
+     "tip_away_intact": 758.3,
+     "elsewhere_lost": 451.4,
+     "elsewhere_intact": 758.3
+    },
+    "600_v3b16_nom": {
+     "root_lost": 795.7,
+     "root_intact": 302.8,
+     "tip_away_lost": 519.2,
+     "tip_away_intact": 872.1,
+     "elsewhere_lost": 519.2,
+     "elsewhere_intact": 872.1
+    },
+    "600_v3b16_env": {
+     "root_lost": 802.9,
+     "root_intact": 305.5,
+     "tip_away_lost": 523.9,
+     "tip_away_intact": 880.0,
+     "elsewhere_lost": 523.9,
+     "elsewhere_intact": 880.0
+    },
+    "517_T12_ref": {
+     "root_lost": 672.9,
+     "root_intact": 256.0,
+     "tip_away_lost": 439.0,
+     "tip_away_intact": 737.5,
+     "elsewhere_lost": 439.0,
+     "elsewhere_intact": 737.5
+    },
+    "600_T12_ref": {
+     "root_lost": 782.1,
+     "root_intact": 297.6,
+     "tip_away_lost": 510.3,
+     "tip_away_intact": 857.2,
+     "elsewhere_lost": 510.3,
+     "elsewhere_intact": 857.2
+    }
+   },
+   "verdict": {
+    "worst_517_env_W6.6": 735.3,
+    "worst_517_env_W6.4": 758.3,
+    "limit_517": 763.5,
+    "worst_600_env_W6.6": 853.3,
+    "worst_600_env_W6.4": 880.0,
+    "limit_600": 1000.0,
+    "pass_W6.6": true,
+    "pass_W6.4": true
+   },
+   "tipping_no_bond": [
+    [
+     "lost",
+     "drawn",
+     0.94,
+     "runaway"
+    ],
+    [
+     "lost",
+     "drawn",
+     1.2,
+     "runaway"
+    ],
+    [
+     "lost",
+     "drawn",
+     1.345,
+     "runaway"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     0.94,
+     "runaway"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.2,
+     "runaway"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.345,
+     "runaway"
+    ]
+   ]
+  },
+  "h0.45_tip0.8_r0.12": {
+   "h_mm": 0.45,
+   "tip_mm": 0.8,
+   "root_r_mm": 0.12,
+   "h_root": 0.001,
+   "nodes": 9131,
+   "n_combos": 96,
+   "root_lost_per_kN": 761.52,
+   "root_lost_worst_combo": {
+    "case": "drawn",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.1,
+    "k_sh": 60000.0,
+    "c": 0.13,
+    "e": 0.0,
+    "band": [
+     1.03,
+     1.25
+    ],
+    "where_root": {
+     "s": -0.8717,
+     "z": 0.8059,
+     "on_root_radius": true,
+     "s_c": -0.015
+    },
+    "shoulder_N_per_kN": 300.0
+   },
+   "tip_away_lost_per_kN": 478.25,
+   "tip_away_lost_worst_combo": {
+    "case": "drawn",
+    "E_a": 3.0,
+    "line": 0.02,
+    "g_tip": 0.1,
+    "c": 0.13,
+    "e": 0.0,
+    "where_tip": {
+     "s": 0.3302,
+     "z": 0.8,
+     "s_c": 0.6
+    }
+   },
+   "elsewhere_lost_per_kN": 478.25,
+   "root_intact_per_kN": 290.2,
+   "root_intact_worst_combo": {
+    "case": "no_wedge",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.02,
+    "k_sh": 10000000.0,
+    "c": 0.13,
+    "e": 0.0,
+    "band": [
+     0.95,
+     1.25
+    ],
+    "where_root": {
+     "s": -0.943,
+     "z": 0.8684,
+     "on_root_radius": true,
+     "s_c": 1.345
+    },
+    "shoulder_N_per_kN": 347.7
+   },
+   "tip_away_intact_per_kN": 831.82,
+   "tip_away_intact_worst_combo": {
+    "case": "no_wedge",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.1,
+    "c": 0.13,
+    "e": 0.02,
+    "where_tip": {
+     "s": 0.767,
+     "z": 0.0,
+     "s_c": 1.345
+    }
+   },
+   "elsewhere_intact_per_kN": 831.82,
+   "MPa_W6.6": {
+    "517_v3b16_nom": {
+     "root_lost": 657.8,
+     "root_intact": 250.7,
+     "tip_away_lost": 413.1,
+     "tip_away_intact": 718.5,
+     "elsewhere_lost": 413.1,
+     "elsewhere_intact": 718.5
+    },
+    "517_v3b16_env": {
+     "root_lost": 663.7,
+     "root_intact": 252.9,
+     "tip_away_lost": 416.8,
+     "tip_away_intact": 725.0,
+     "elsewhere_lost": 416.8,
+     "elsewhere_intact": 725.0
+    },
+    "600_v3b16_nom": {
+     "root_lost": 763.4,
+     "root_intact": 290.9,
+     "tip_away_lost": 479.4,
+     "tip_away_intact": 833.9,
+     "elsewhere_lost": 479.4,
+     "elsewhere_intact": 833.9
+    },
+    "600_v3b16_env": {
+     "root_lost": 770.3,
+     "root_intact": 293.5,
+     "tip_away_lost": 483.7,
+     "tip_away_intact": 841.4,
+     "elsewhere_lost": 483.7,
+     "elsewhere_intact": 841.4
+    },
+    "517_T12_ref": {
+     "root_lost": 645.5,
+     "root_intact": 246.0,
+     "tip_away_lost": 405.4,
+     "tip_away_intact": 705.1,
+     "elsewhere_lost": 405.4,
+     "elsewhere_intact": 705.1
+    },
+    "600_T12_ref": {
+     "root_lost": 750.3,
+     "root_intact": 285.9,
+     "tip_away_lost": 471.2,
+     "tip_away_intact": 819.6,
+     "elsewhere_lost": 471.2,
+     "elsewhere_intact": 819.6
+    }
+   },
+   "MPa_W6.4_scaled": {
+    "517_v3b16_nom": {
+     "root_lost": 678.4,
+     "root_intact": 258.5,
+     "tip_away_lost": 426.0,
+     "tip_away_intact": 741.0,
+     "elsewhere_lost": 426.0,
+     "elsewhere_intact": 741.0
+    },
+    "517_v3b16_env": {
+     "root_lost": 684.5,
+     "root_intact": 260.8,
+     "tip_away_lost": 429.9,
+     "tip_away_intact": 747.7,
+     "elsewhere_lost": 429.9,
+     "elsewhere_intact": 747.7
+    },
+    "600_v3b16_nom": {
+     "root_lost": 787.3,
+     "root_intact": 300.0,
+     "tip_away_lost": 494.4,
+     "tip_away_intact": 860.0,
+     "elsewhere_lost": 494.4,
+     "elsewhere_intact": 860.0
+    },
+    "600_v3b16_env": {
+     "root_lost": 794.3,
+     "root_intact": 302.7,
+     "tip_away_lost": 498.9,
+     "tip_away_intact": 867.7,
+     "elsewhere_lost": 498.9,
+     "elsewhere_intact": 867.7
+    },
+    "517_T12_ref": {
+     "root_lost": 665.7,
+     "root_intact": 253.7,
+     "tip_away_lost": 418.1,
+     "tip_away_intact": 727.2,
+     "elsewhere_lost": 418.1,
+     "elsewhere_intact": 727.2
+    },
+    "600_T12_ref": {
+     "root_lost": 773.8,
+     "root_intact": 294.9,
+     "tip_away_lost": 485.9,
+     "tip_away_intact": 845.2,
+     "elsewhere_lost": 485.9,
+     "elsewhere_intact": 845.2
+    }
+   },
+   "verdict": {
+    "worst_517_env_W6.6": 725.0,
+    "worst_517_env_W6.4": 747.7,
+    "limit_517": 763.5,
+    "worst_600_env_W6.6": 841.4,
+    "worst_600_env_W6.4": 867.7,
+    "limit_600": 1000.0,
+    "pass_W6.6": true,
+    "pass_W6.4": true
+   },
+   "tipping_no_bond": [
+    [
+     "lost",
+     "drawn",
+     0.94,
+     "active_set_not_settled"
+    ],
+    [
+     "lost",
+     "drawn",
+     0.94,
+     "runaway"
+    ],
+    [
+     "lost",
+     "drawn",
+     1.2,
+     "runaway"
+    ],
+    [
+     "lost",
+     "drawn",
+     1.345,
+     "runaway"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     0.94,
+     "active_set_not_settled"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     0.94,
+     "runaway"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.2,
+     "runaway"
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.345,
+     "runaway"
+    ]
+   ]
+  }
+ }
+}

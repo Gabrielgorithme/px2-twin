@@ -1,0 +1,1 @@
+{"ns_blade_t_mm": 1.0, "ns_blade_end_step": {"len_mm": 2.4, "h_mm": 0.35, "root_r_mm": 0.0, "top_break_mm": 0.03, "shoulder_break_mm": 0.03, "groove_r_mm": 0.1, "floor_relief": {"depth_mm": 0.04, "step_side_len_mm": 0.8, "wall_side_len_mm": 1.05}}, "ns_blade_len_in_mm": 3.4, "ns_land_relief": true}

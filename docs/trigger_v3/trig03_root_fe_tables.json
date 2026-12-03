@@ -1,0 +1,536 @@
+{
+ "provenance": "N_ns simulated (legacy true runs and TRIG-12 run maximum); 2D plane-strain CST FE of the generated inserts; springs and films assumed; every stress assumed; nothing validated",
+ "allowables": {
+  "static_600": 1000.0,
+  "fatigue_517_ground": 763.5,
+  "W_mm": 6.6,
+  "w6.4_factor": 1.0312
+ },
+ "A6_levels": [
+  {
+   "h_root": 0.004,
+   "nodes": 3826,
+   "elements": 6617,
+   "per_kN": {
+    "root_lost": 1111.18,
+    "root_intact": 490.44,
+    "tip_away_lost": 530.39,
+    "tip_away_intact": 991.3,
+    "where_root_lost": {
+     "s": -0.9227,
+     "z": 0.6471,
+     "on_root_radius": false,
+     "s_c": -0.015,
+     "case": "drawn",
+     "E_a": 2.0,
+     "line": 0.08,
+     "g_tip": 0.1,
+     "k_sh": 60000.0
+    },
+    "where_root_intact": {
+     "s": -0.9494,
+     "z": 0.6694,
+     "on_root_radius": false,
+     "s_c": 1.345,
+     "case": "no_wedge",
+     "E_a": 2.0,
+     "line": 0.08,
+     "g_tip": 0.02,
+     "k_sh": 10000000.0
+    }
+   },
+   "rows": [
+    {
+     "load": "517",
+     "N_ns": 823.8,
+     "root_lost": 915.4,
+     "root_intact": 404.0,
+     "tip_away_lost": 436.9,
+     "tip_away_intact": 816.6
+    },
+    {
+     "load": "517_runmax",
+     "N_ns": 847.7,
+     "root_lost": 941.9,
+     "root_intact": 415.7,
+     "tip_away_lost": 449.6,
+     "tip_away_intact": 840.3
+    },
+    {
+     "load": "600",
+     "N_ns": 956.0,
+     "root_lost": 1062.3,
+     "root_intact": 468.9,
+     "tip_away_lost": 507.1,
+     "tip_away_intact": 947.7
+    },
+    {
+     "load": "600_runmax",
+     "N_ns": 983.8,
+     "root_lost": 1093.2,
+     "root_intact": 482.5,
+     "tip_away_lost": 521.8,
+     "tip_away_intact": 975.2
+    }
+   ],
+   "tipping_cases_no_bond": [
+    [
+     "lost",
+     "drawn",
+     1.2
+    ],
+    [
+     "lost",
+     "drawn",
+     1.345
+    ],
+    [
+     "lost",
+     "no_wedge",
+     0.94
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.2
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.345
+    ]
+   ]
+  },
+  {
+   "h_root": 0.002,
+   "nodes": 5045,
+   "elements": 8431,
+   "per_kN": {
+    "root_lost": 1142.13,
+    "root_intact": 571.79,
+    "tip_away_lost": 557.67,
+    "tip_away_intact": 988.51,
+    "where_root_lost": {
+     "s": -0.9283,
+     "z": 0.6559,
+     "on_root_radius": true,
+     "s_c": -0.015,
+     "case": "drawn",
+     "E_a": 2.0,
+     "line": 0.08,
+     "g_tip": 0.1,
+     "k_sh": 60000.0
+    },
+    "where_root_intact": {
+     "s": -0.9433,
+     "z": 0.6683,
+     "on_root_radius": true,
+     "s_c": 1.345,
+     "case": "no_wedge",
+     "E_a": 2.0,
+     "line": 0.08,
+     "g_tip": 0.02,
+     "k_sh": 10000000.0
+    }
+   },
+   "rows": [
+    {
+     "load": "517",
+     "N_ns": 823.8,
+     "root_lost": 940.9,
+     "root_intact": 471.0,
+     "tip_away_lost": 459.4,
+     "tip_away_intact": 814.3
+    },
+    {
+     "load": "517_runmax",
+     "N_ns": 847.7,
+     "root_lost": 968.2,
+     "root_intact": 484.7,
+     "tip_away_lost": 472.7,
+     "tip_away_intact": 838.0
+    },
+    {
+     "load": "600",
+     "N_ns": 956.0,
+     "root_lost": 1091.9,
+     "root_intact": 546.6,
+     "tip_away_lost": 533.1,
+     "tip_away_intact": 945.0
+    },
+    {
+     "load": "600_runmax",
+     "N_ns": 983.8,
+     "root_lost": 1123.6,
+     "root_intact": 562.5,
+     "tip_away_lost": 548.6,
+     "tip_away_intact": 972.5
+    }
+   ],
+   "tipping_cases_no_bond": [
+    [
+     "lost",
+     "drawn",
+     1.2
+    ],
+    [
+     "lost",
+     "drawn",
+     1.345
+    ],
+    [
+     "lost",
+     "no_wedge",
+     0.94
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.2
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.345
+    ]
+   ]
+  },
+  {
+   "h_root": 0.001,
+   "nodes": 7187,
+   "elements": 11463,
+   "per_kN": {
+    "root_lost": 1148.71,
+    "root_intact": 581.81,
+    "tip_away_lost": 581.26,
+    "tip_away_intact": 986.26,
+    "where_root_lost": {
+     "s": -0.9253,
+     "z": 0.6545,
+     "on_root_radius": true,
+     "s_c": -0.015,
+     "case": "drawn",
+     "E_a": 2.0,
+     "line": 0.08,
+     "g_tip": 0.1,
+     "k_sh": 60000.0
+    },
+    "where_root_intact": {
+     "s": -0.9433,
+     "z": 0.6683,
+     "on_root_radius": true,
+     "s_c": 1.345,
+     "case": "no_wedge",
+     "E_a": 2.0,
+     "line": 0.08,
+     "g_tip": 0.02,
+     "k_sh": 10000000.0
+    }
+   },
+   "rows": [
+    {
+     "load": "517",
+     "N_ns": 823.8,
+     "root_lost": 946.3,
+     "root_intact": 479.3,
+     "tip_away_lost": 478.8,
+     "tip_away_intact": 812.5
+    },
+    {
+     "load": "517_runmax",
+     "N_ns": 847.7,
+     "root_lost": 973.8,
+     "root_intact": 493.2,
+     "tip_away_lost": 492.7,
+     "tip_away_intact": 836.1
+    },
+    {
+     "load": "600",
+     "N_ns": 956.0,
+     "root_lost": 1098.2,
+     "root_intact": 556.2,
+     "tip_away_lost": 555.7,
+     "tip_away_intact": 942.9
+    },
+    {
+     "load": "600_runmax",
+     "N_ns": 983.8,
+     "root_lost": 1130.1,
+     "root_intact": 572.4,
+     "tip_away_lost": 571.8,
+     "tip_away_intact": 970.3
+    }
+   ],
+   "tipping_cases_no_bond": [
+    [
+     "lost",
+     "drawn",
+     1.2
+    ],
+    [
+     "lost",
+     "drawn",
+     1.345
+    ],
+    [
+     "lost",
+     "no_wedge",
+     0.94
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.2
+    ],
+    [
+     "lost",
+     "no_wedge",
+     1.345
+    ]
+   ]
+  }
+ ],
+ "alternatives": {
+  "A6 (chosen; r 0.05, c 0.05)": {
+   "params_over": {},
+   "fe_h0.002": [
+    {
+     "load": "517",
+     "N_ns": 823.8,
+     "root_lost": 940.9,
+     "root_intact": 471.0,
+     "tip_away_lost": 459.4,
+     "tip_away_intact": 814.3
+    },
+    {
+     "load": "517_runmax",
+     "N_ns": 847.7,
+     "root_lost": 968.2,
+     "root_intact": 484.7,
+     "tip_away_lost": 472.7,
+     "tip_away_intact": 838.0
+    },
+    {
+     "load": "600",
+     "N_ns": 956.0,
+     "root_lost": 1091.9,
+     "root_intact": 546.6,
+     "tip_away_lost": 533.1,
+     "tip_away_intact": 945.0
+    },
+    {
+     "load": "600_runmax",
+     "N_ns": 983.8,
+     "root_lost": 1123.6,
+     "root_intact": 562.5,
+     "tip_away_lost": 548.6,
+     "tip_away_intact": 972.5
+    }
+   ],
+   "where": {
+    "s": -0.9283,
+    "z": 0.6559,
+    "on_root_radius": true,
+    "s_c": -0.015,
+    "case": "drawn",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.1,
+    "k_sh": 60000.0
+   },
+   "flat": {
+    "h_true_min": 0.34,
+    "c_max": 0.06,
+    "flat": 0.18,
+    "R9b_286.8N_w6.4": 249.0,
+    "R9b_295.1N_w6.4": 256.2
+   },
+   "R11_bore_wall_mm": 1.5586,
+   "R9c_segment_rule_956_w6.4": 9.98
+  },
+  "A6 r 0.10 (c 0.10)": {
+   "params_over": {
+    "root_r_mm": 0.1,
+    "top_chamfer_mm": 0.1
+   },
+   "fe_h0.002": [
+    {
+     "load": "517",
+     "N_ns": 823.8,
+     "root_lost": 764.3,
+     "root_intact": 343.5,
+     "tip_away_lost": 480.2,
+     "tip_away_intact": 810.5
+    },
+    {
+     "load": "517_runmax",
+     "N_ns": 847.7,
+     "root_lost": 786.5,
+     "root_intact": 353.5,
+     "tip_away_lost": 494.2,
+     "tip_away_intact": 834.0
+    },
+    {
+     "load": "600",
+     "N_ns": 956.0,
+     "root_lost": 887.0,
+     "root_intact": 398.6,
+     "tip_away_lost": 557.3,
+     "tip_away_intact": 940.6
+    },
+    {
+     "load": "600_runmax",
+     "N_ns": 983.8,
+     "root_lost": 912.8,
+     "root_intact": 410.2,
+     "tip_away_lost": 573.5,
+     "tip_away_intact": 967.9
+    }
+   ],
+   "where": {
+    "s": -0.9029,
+    "z": 0.6583,
+    "on_root_radius": false,
+    "s_c": -0.015,
+    "case": "drawn",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.1,
+    "k_sh": 60000.0
+   },
+   "flat": {
+    "h_true_min": 0.34,
+    "c_max": 0.11,
+    "flat": 0.13,
+    "R9b_286.8N_w6.4": 344.7,
+    "R9b_295.1N_w6.4": 354.7
+   },
+   "R11_bore_wall_mm": 1.5586,
+   "R9c_segment_rule_956_w6.4": 10.07
+  },
+  "A7 insert 1.2, rebate 0.45, tip 0.75, r 0.10, c 0.10": {
+   "params_over": {
+    "t": 1.2,
+    "h_mm": 0.45,
+    "root_r_mm": 0.1,
+    "top_chamfer_mm": 0.1
+   },
+   "fe_h0.002": [
+    {
+     "load": "517",
+     "N_ns": 823.8,
+     "root_lost": 720.9,
+     "root_intact": 286.7,
+     "tip_away_lost": 428.1,
+     "tip_away_intact": 725.2
+    },
+    {
+     "load": "517_runmax",
+     "N_ns": 847.7,
+     "root_lost": 741.8,
+     "root_intact": 295.0,
+     "tip_away_lost": 440.5,
+     "tip_away_intact": 746.3
+    },
+    {
+     "load": "600",
+     "N_ns": 956.0,
+     "root_lost": 836.6,
+     "root_intact": 332.7,
+     "tip_away_lost": 496.8,
+     "tip_away_intact": 841.6
+    },
+    {
+     "load": "600_runmax",
+     "N_ns": 983.8,
+     "root_lost": 860.9,
+     "root_intact": 342.4,
+     "tip_away_lost": 511.3,
+     "tip_away_intact": 866.1
+    }
+   ],
+   "where": {
+    "s": -0.8876,
+    "z": 0.752,
+    "on_root_radius": false,
+    "s_c": -0.015,
+    "case": "drawn",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.1,
+    "k_sh": 60000.0
+   },
+   "flat": {
+    "h_true_min": 0.44,
+    "c_max": 0.11,
+    "flat": 0.23,
+    "R9b_286.8N_w6.4": 194.8,
+    "R9b_295.1N_w6.4": 200.5
+   },
+   "R11_bore_wall_mm": 1.5586,
+   "R9c_segment_rule_956_w6.4": 10.09
+  },
+  "A8 insert 1.2, rebate 0.55, tip 0.65, r 0.10, c 0.10": {
+   "params_over": {
+    "t": 1.2,
+    "h_mm": 0.55,
+    "root_r_mm": 0.1,
+    "top_chamfer_mm": 0.1
+   },
+   "fe_h0.002": [
+    {
+     "load": "517",
+     "N_ns": 823.8,
+     "root_lost": 820.2,
+     "root_intact": 311.0,
+     "tip_away_lost": 513.4,
+     "tip_away_intact": 810.2
+    },
+    {
+     "load": "517_runmax",
+     "N_ns": 847.7,
+     "root_lost": 844.0,
+     "root_intact": 320.1,
+     "tip_away_lost": 528.3,
+     "tip_away_intact": 833.7
+    },
+    {
+     "load": "600",
+     "N_ns": 956.0,
+     "root_lost": 951.8,
+     "root_intact": 361.0,
+     "tip_away_lost": 595.8,
+     "tip_away_intact": 940.2
+    },
+    {
+     "load": "600_runmax",
+     "N_ns": 983.8,
+     "root_lost": 979.5,
+     "root_intact": 371.4,
+     "tip_away_lost": 613.1,
+     "tip_away_intact": 967.5
+    }
+   ],
+   "where": {
+    "s": -0.904,
+    "z": 0.659,
+    "on_root_radius": false,
+    "s_c": -0.015,
+    "case": "drawn",
+    "E_a": 2.0,
+    "line": 0.08,
+    "g_tip": 0.1,
+    "k_sh": 60000.0
+   },
+   "flat": {
+    "h_true_min": 0.54,
+    "c_max": 0.11,
+    "flat": 0.33,
+    "R9b_286.8N_w6.4": 135.8,
+    "R9b_295.1N_w6.4": 139.7
+   },
+   "R11_bore_wall_mm": 1.5586,
+   "R9c_segment_rule_956_w6.4": 10.07
+  }
+ }
+}

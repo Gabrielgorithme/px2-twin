@@ -2,7 +2,16 @@
 
 **Goal of the run:** a machinable Prototype 2 in SolidWorks and numbers that can be trusted. Real over pretty, strong over minimal, numbers first. Progress is measured in closed engineering questions and edited parts, not in documents.
 
-This file is the only place where Gabriel's decisions live for Run 2. A decision written here stays decided: do not reopen it, do not re-derive it. If a result makes the build unsafe or impossible, stop with `needs_human`.
+This file is the only place where Gabriel's decisions live for Run 2. A decision written here stays decided: do not re-derive it for its own sake. It is reopened only under section 0, when your own result shows it no longer holds.
+
+## 0. How choices get made (Gabriel, 12-03)
+Gabriel: "Take the option that's most viable, disturbs existing costly stuff the least, and if it's blocked by a rule that's too arbitrary or not relevant anymore, rethink the rule." That is the default for every choice in this run.
+
+- **Decide it yourself** when a choice comes up: pick the option that works (with the margins this file sets) and changes the least of what is already done (finished tasks, merged results, CAD already edited, parts already made). A choice that adds safety margin is yours to make.
+- **A decision or rule in this file that your evidence disproves** (for example, an assumption it rested on turned out false) is rethought, not obeyed blindly. Say in one line what changed and why, and pick the replacement by the same rule.
+- **Record every such choice** in your result block's `"decisions"` list: one line each, what you chose, the alternatives in a few words, and why. The auditor checks them. Gabriel can reverse any of them.
+- **`needs_human` is only for:** lowering a safety margin or a limit in section 1 or the hard limits below (600 N latch, 0.77 % strain, 120 N hand force); spending money or committing to physical manufacturing he hasn't approved; changing his goals (energy, size, look and feel); or two options that are truly equal on everything above. Anything else, decide.
+- **When you do stop for him**, write for a smart non-specialist. In the decision card, `"plain"` comes first: the problem in two sentences without jargon or symbols, each option as what physically changes on the crossbow, and your recommendation in one sentence. The numbers go in `"question"` and `"options"` after it.
 
 ## 1. Rules that never bend
 - **Frame B everywhere** (mm, N, MPa, deg). Convert only through `px2_twin/core/frames.py`.
@@ -26,11 +35,12 @@ This file is the only place where Gabriel's decisions live for Run 2. A decision
 - **Limb root:** the 0.85 mm squeeze (0.35 crown + 0.50 TPU) is intended preload. Tip clamp: fit clearance on the 5.0 mm slot and both exit edges radiused.
 
 ## 3. Trigger (TRIG-14, TRIG-23 → TRIG-03 → TRIG-CHK1, TRIG-CHK2 → CAD)
-- **Gabriel, 12-02 10:05: the trigger parts go to CAD only after a final check.** After TRIG-03 fixes the nut layout, two bounded verification tasks run on it: TRIG-CHK1 (every latch rule at 517 and 600 N, contact stress on the sear edge, tolerances) and TRIG-CHK2 (nut closing on the real midarm eye, insert peel, thin sections). They verify; they do not redesign and they edit no rule. A failure goes to Gabriel as a decision card. **Only the trigger's CAD task waits for them**: cams, limbs, carriage and bolt guide go to CAD as soon as their own tasks are done.
+- **Gabriel, 12-02 10:05: the trigger parts go to CAD only after a final check.** After TRIG-03 fixes the nut layout, two bounded verification tasks run on it: TRIG-CHK1 (every latch rule at 517 and 600 N, contact stress on the sear edge, tolerances) and TRIG-CHK2 (nut closing on the real midarm eye, insert peel, thin sections). They verify; they do not redesign and they edit no rule. A failure is decided under section 0. **Only the trigger's CAD task waits for them**: cams, limbs, carriage and bolt guide go to CAD as soon as their own tasks are done.
 - Known before the check: the trigger pull is 36–39 N at μ 0.15 on every route, against a 15–30 N target and a 45 N cap (`simulated`).
 - **TRIG-03 is one nut layout change**, done by Gabriel with one agent:
   - bonded insert length ≥ 4.611 mm plus a stated margin (A7n has 4.471), so that the bond alone stays ≤ 10 MPa (R9c) at 600 N, μ 0.30, and at 517 N;
-  - **epoxy-only retention at the end of release (Gabriel, 12-02 20:40: no geometric hold-down)** — the adhesive bond carries peel past s > 0.90 mm (`TRIG-CHK2` owns bond peel verification); the bond-lost root check stays as written for s <= 0.6 mm;
+  - ~~epoxy-only retention (12-02 20:40)~~ **replaced 12-03 under section 0:** TRIG-CHK2 found the bond in peel at 119–213 MPa at 600 N μ 0.30, far above epoxy strength, so the insert heel is **captured mechanically** (undercut/dovetail inboard wall or a 7075 hook over the heel, sized for the full lift, about 442 N at 600 N) and the bond carries only shear and compression. Same choice for the trigger blade and the captive tail dowel. The bond-lost root check stays as written for s <= 0.6 mm;
+  - **nut closing (Gabriel, 12-03):** the real midarm top edge behind the eye blocks the nut at +1.34°. Relieve either the nut (bottom R8 periphery, 1.03 mm²) or the midarm top edge (1.51 mm²), **whichever undoes the least already-validated work** (checks and merged results each change invalidates, CAD already edited), with every margin kept (no ligament under 2.0 mm). TRIG-CHK2 compares, chooses, records it and reruns what the choice invalidates;
   - **the pivot bore does not move** (z 16.0, as built). The length comes from R11 and/or the nut outline: state R11's old and new value and what it protected, and rerun what it fed;
   - insert ground from pre-hardened stock, no heat treatment; the audited A7n F1/F2 fixes are kept;
   - the route (which nut outline) is fixed in the same sitting, from TRIG-14's tables.
@@ -48,7 +58,8 @@ In TRIG-22 only: scope the `slider_beam` all-PASS test to its 3 original rows an
 
 ## 6. SolidWorks (tasks marked `needs_sw`)
 - **Backup first:** a zip of the CAD folder before the first edit; its path goes in the result block.
-- Edit the originating feature or dimension, never a patch cut. Save after each feature (the PC is short on memory). Never rename a file or change a file title. Never delete a file.
+- **Edit the original sketch or feature, never stack a patch** (Gabriel, 12-03). A change that can be a sketch edit is a sketch edit. A separate feature is only for a real separate machining operation (a drilled or tapped hole, a pocket at another depth, a chamfer or fillet). Save after each feature (the PC is short on memory). Never rename a file or change a file title. Never delete a file.
+- **Every sketch you create or edit ends fully defined, with design-intent dimensions** (Gabriel, 12-03): radii and diameters, slot widths, centre distances, wall thicknesses, angles, positions from a meaningful datum; relations where intent is clear; existing dimensions kept. No brute-force auto-dimensioning (coordinates of every point). Use the project's tool, `tools/sw/define_sketch.py` (how-to: `docs/cad/sketch_method/METHOD.md`): `sketch_define` once per part, `sketch_audit` before and after. Real lines and arcs only, never splines. A part whose sketches are under-defined when you finish is not done.
 - **End with zero rebuild errors and no missing mates.** If you cannot get there, restore from the backup and stop with `needs_human`, giving Gabriel the geometry as a dimension table in frame B so he can apply it himself. He said so for the cams: try the CAD; if it is too hard, hand him the geometry.
 - If SolidWorks or its MCP connection stops answering, stop at once with `needs_human` and say so. Do not retry silently.
 - Commit a change log under `docs/cad/` and a new snapshot under `data/cad_snapshots/`.

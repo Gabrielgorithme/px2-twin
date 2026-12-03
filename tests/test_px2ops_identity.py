@@ -73,8 +73,17 @@ def repos(tmp_path):
     return types.SimpleNamespace(origin=origin, lane=lane, tmp=tmp_path)
 
 
+def in_origin(args, origin):
+    """git on the bare origin, named with --git-dir: under safe.bareRepository=explicit (set by some launchers through
+    GIT_CONFIG_PARAMETERS) git refuses a bare repository it only finds from the working directory."""
+    return run([f"--git-dir={origin}"] + args, origin)
+
+
 def remote_has(origin, ref):
-    return subprocess.run(["git", "rev-parse", "--verify", "--quiet", ref], cwd=origin, capture_output=True).returncode == 0
+    r = subprocess.run(["git", f"--git-dir={origin}", "rev-parse", "--verify", "--quiet", ref], cwd=origin,
+                       capture_output=True, text=True)
+    assert r.returncode in (0, 1) and not r.stderr, r.stderr  # 1 = no such ref; anything else is git refusing
+    return r.returncode == 0
 
 
 def submit(ops, lane, monkeypatch):
@@ -247,7 +256,7 @@ def test_printed_fix_as_printed_keeps_a_hand_resolved_merge(ops, repos, monkeypa
     check = sh(cmds[3]).split()  # the printed check line
     assert len(check) == 4 and set(check) == {"px2-test/px2-test@users.noreply.github.com/px2-test/px2-test@users.noreply.github.com"}
     sh(cmds[4])  # the printed force push replaces the backup
-    assert run(["rev-parse", "refs/heads/task/T-1"], repos.origin) == run(["rev-parse", "HEAD"], repos.lane)
+    assert in_origin(["rev-parse", "refs/heads/task/T-1"], repos.origin) == run(["rev-parse", "HEAD"], repos.lane)
     submit(ops, repos.lane, monkeypatch)
     assert ops._calls["set_state"][-1][:2] == ("T-1", "needs_audit")
     sh(cmds[5])  # the printed undo goes back to the commits before the rewrite
@@ -273,7 +282,7 @@ def push_branch(repos):
 
 
 def main_head(repos):
-    return run(["rev-parse", "refs/heads/main"], repos.origin)
+    return in_origin(["rev-parse", "refs/heads/main"], repos.origin)
 
 
 def test_merge_audited_merges_a_clean_branch(ops, repos, monkeypatch):
@@ -281,7 +290,7 @@ def test_merge_audited_merges_a_clean_branch(ops, repos, monkeypatch):
     sha = push_branch(repos)
     task, state, note, _ = merge_audited(ops, repos, monkeypatch, sha)
     assert (task, state) == ("T-1", "done"), note
-    assert run(["merge-base", "--is-ancestor", sha, "main"], repos.origin) == ""
+    assert in_origin(["merge-base", "--is-ancestor", sha, "main"], repos.origin) == ""
 
 
 @pytest.mark.parametrize("skip_tests", [False, True])
