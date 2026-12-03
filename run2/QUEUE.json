@@ -374,7 +374,7 @@
   {
    "id": "TENS-OPT",
    "tier": 3,
-   "mode": "manual",
+   "mode": "auto",
    "needs_sw": false,
    "deps": [],
    "tests": "tests/test_line_endings.py tests/test_golden.py",
