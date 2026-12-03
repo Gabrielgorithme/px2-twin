@@ -19,7 +19,8 @@
   "trigger_v3_midarm_keepout.json": "not a CAD reading: TRIG keep-out derived from the envelope",
   "trigger_v3_spec_B.json": "not a CAD reading: TRIG profile spec, not as-built",
   "2026-12-02_dowels_fits.json": "not read yet: CAD-16 dowel material and file properties, carriage rear-pin bore fits, room for a 6.2 slot and d5 rear-pin bores (TRIG-22 option A3); no twin parameter drift reads today comes from it",
-  "2026-12-03_CAD-S_sketches.json": "not read yet: CAD-S sketch definitions (dimensions and relations before/after per sketch, snaps, MidPocket and SlotsMidOnly redraws, Boss-FrontPinArm fold, volumes); no twin parameter drift reads today comes from it"
+  "2026-12-03_CAD-S_sketches.json": "not read yet: CAD-S sketch definitions (dimensions and relations before/after per sketch, snaps, MidPocket and SlotsMidOnly redraws, Boss-FrontPinArm fold, volumes); no twin parameter drift reads today comes from it",
+  "2026-12-03_CAD-C_carriage_pin.json": "not read yet: CAD-C rear carriage pin D5 (TRIG-22 A3): slot master widths and cap centres, OutPlate rear-stop relief, MidPlate2 boss relief, PlateSliderV3 boss/bore/notch round, midarm eye and bore, W300 slider configs, new 5x33 Dowel and M5 spacer, volumes, walls, interference and the pin check on STR-03's pick; the twin's plates_sliders dowel/slider/slot values are not yet updated from it"
  },
  "exports": {
   "2026-11-30_v1": "read (CAD-01 pack): transforms.json + meshes (slider, carriage plate and limb extents), mass_properties.json (material assignments, limb density)",
