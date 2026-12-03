@@ -380,7 +380,7 @@
    "deps": [],
    "tests": "tests/test_line_endings.py tests/test_golden.py",
    "title": "Cable anchor: option (b) chosen (Gabriel 12-03 21:00), slot reaching (c), wing boss reshaped along the cable force, dry-fire table at R0.2",
-   "spec": "run2/specs/TENS-OPT.md, LAST SECTION FIRST ('Follow-up after Gabriel's choice'), then the rest; C:\\PX2work\run2_state\research\\coopt_plan.md; docs/handoffs/TENS-OPT.md (this branch), docs/handoffs/AS-SIZE.md, docs/handoffs/CAD-A.md; DESIGN_LOCK sections 0 and 6.",
+   "spec": "run2/specs/TENS-OPT.md, LAST SECTION FIRST ('Follow-up after Gabriel's choice'), then the rest; C:/PX2work/run2_state/research/coopt_plan.md; docs/handoffs/TENS-OPT.md (this branch), docs/handoffs/AS-SIZE.md, docs/handoffs/CAD-A.md; DESIGN_LOCK sections 0 and 6.",
    "acceptance": [
     "With the twin, what the cable anchor position actually changes (limb root load and strain, axle and tip loads, draw curve, stored energy, hand force, string and cable tension, dry fire, nut force), as numbers per mm of anchor move; every number labelled measured / simulated / assumed.",
     "Level A (cam D kept, only anchor and Tensioner move, cable length re-set) optimised against the Tensioner arm's strength at the rear-stop load and dry fire (AS-SIZE method), inside the anchor envelope with clearances in every pose, aluminium machinable flat (DESIGN_LOCK section 6); level B (co-optimised with the cam) estimated only, not done.",
