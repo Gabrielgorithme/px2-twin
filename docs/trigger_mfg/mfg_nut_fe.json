@@ -3155,5 +3155,319 @@
     }
    }
   }
+ },
+ "tip_common_grid": {
+  "old_L1": {
+   "geom": "old",
+   "level": 1,
+   "grid": "common old+newD",
+   "n_nodes": 61549,
+   "n_s": 395,
+   "n_z": 287,
+   "insert_stress": {
+    "517": {
+     "tip_away_max_MPa": 719.5,
+     "at": [
+      1.083,
+      0.01
+     ],
+     "s_c": 1.345,
+     "gaps": "all_zero",
+     "root_max_MPa": 355.6,
+     "root_max_s_le_0.6_MPa": 355.6,
+     "root_fillet_max_MPa": 355.6
+    },
+    "600": {
+     "tip_away_max_MPa": 835.0,
+     "at": [
+      1.083,
+      0.01
+     ],
+     "s_c": 1.345,
+     "gaps": "all_zero",
+     "root_max_MPa": 412.7,
+     "root_max_s_le_0.6_MPa": 412.7,
+     "root_fillet_max_MPa": 412.7
+    }
+   },
+   "sections_600_0.3": {
+    "pocket end to bore": {
+     "vm_max": 2305.6,
+     "vm_p95": 570.1,
+     "s1_max": 2521.9,
+     "cells": 5283
+    },
+    "hook over the heel": {
+     "vm_max": 235.5,
+     "vm_p95": 134.6,
+     "s1_max": 145.2,
+     "cells": 1235
+    },
+    "floor lip, inboard end (pocket end to outline)": {
+     "vm_max": 2305.6,
+     "vm_p95": 698.8,
+     "s1_max": 2521.9,
+     "cells": 6726
+    },
+    "floor lip, under the deep floor": {
+     "vm_max": 544.1,
+     "vm_p95": 392.8,
+     "s1_max": 618.3,
+     "cells": 4245
+    },
+    "shoulder region to the R8 periphery": {
+     "vm_max": 537.2,
+     "vm_p95": 346.1,
+     "s1_max": 564.0,
+     "cells": 6233
+    },
+    "under the tip floor": {
+     "vm_max": 711.6,
+     "vm_p95": 502.7,
+     "s1_max": 304.1,
+     "cells": 1750
+    },
+    "bore ligament (notch to bore, pass 2/3 box)": {
+     "vm_max": 298.5,
+     "vm_p95": 284.9,
+     "s1_max": 353.7,
+     "cells": 1493
+    }
+   }
+  },
+  "newD_L1": {
+   "geom": "newD",
+   "level": 1,
+   "grid": "common newD+old",
+   "n_nodes": 60731,
+   "n_s": 395,
+   "n_z": 287,
+   "insert_stress": {
+    "517": {
+     "tip_away_max_MPa": 723.3,
+     "at": [
+      1.083,
+      0.01
+     ],
+     "s_c": 1.345,
+     "gaps": "all_zero",
+     "root_max_MPa": 344.5,
+     "root_max_s_le_0.6_MPa": 344.5,
+     "root_fillet_max_MPa": 344.5
+    },
+    "600": {
+     "tip_away_max_MPa": 839.4,
+     "at": [
+      1.083,
+      0.01
+     ],
+     "s_c": 1.345,
+     "gaps": "all_zero",
+     "root_max_MPa": 399.8,
+     "root_max_s_le_0.6_MPa": 399.8,
+     "root_fillet_max_MPa": 399.8
+    }
+   },
+   "sections_600_0.3": {
+    "pocket end to bore": {
+     "vm_max": 972.4,
+     "vm_p95": 581.1,
+     "s1_max": 1251.7,
+     "cells": 4604
+    },
+    "hook over the heel": {
+     "vm_max": 230.5,
+     "vm_p95": 199.2,
+     "s1_max": 268.6,
+     "cells": 595
+    },
+    "floor lip, inboard end (pocket end to outline)": {
+     "vm_max": 1228.1,
+     "vm_p95": 618.6,
+     "s1_max": 1242.3,
+     "cells": 6806
+    },
+    "floor lip, under the deep floor": {
+     "vm_max": 1096.7,
+     "vm_p95": 499.1,
+     "s1_max": 1416.8,
+     "cells": 3988
+    },
+    "shoulder region to the R8 periphery": {
+     "vm_max": 1120.1,
+     "vm_p95": 501.2,
+     "s1_max": 1461.2,
+     "cells": 5819
+    },
+    "under the tip floor": {
+     "vm_max": 638.7,
+     "vm_p95": 445.8,
+     "s1_max": 219.5,
+     "cells": 1750
+    },
+    "bore ligament (notch to bore, pass 2/3 box)": {
+     "vm_max": 315.8,
+     "vm_p95": 303.8,
+     "s1_max": 363.8,
+     "cells": 1493
+    }
+   }
+  },
+  "old_L2": {
+   "geom": "old",
+   "level": 2,
+   "grid": "common old+newD",
+   "n_nodes": 171070,
+   "n_s": 636,
+   "n_z": 463,
+   "insert_stress": {
+    "517": {
+     "tip_away_max_MPa": 727.5,
+     "at": [
+      1.092,
+      0.005
+     ],
+     "s_c": 1.345,
+     "gaps": "all_zero",
+     "root_max_MPa": 426.4,
+     "root_max_s_le_0.6_MPa": 426.4,
+     "root_fillet_max_MPa": 426.4
+    },
+    "600": {
+     "tip_away_max_MPa": 844.2,
+     "at": [
+      1.092,
+      0.005
+     ],
+     "s_c": 1.345,
+     "gaps": "all_zero",
+     "root_max_MPa": 494.8,
+     "root_max_s_le_0.6_MPa": 494.8,
+     "root_fillet_max_MPa": 494.8
+    }
+   },
+   "sections_600_0.3": {
+    "pocket end to bore": {
+     "vm_max": 2169.0,
+     "vm_p95": 587.9,
+     "s1_max": 2565.2,
+     "cells": 16721
+    },
+    "hook over the heel": {
+     "vm_max": 253.0,
+     "vm_p95": 133.4,
+     "s1_max": 144.6,
+     "cells": 4274
+    },
+    "floor lip, inboard end (pocket end to outline)": {
+     "vm_max": 2132.5,
+     "vm_p95": 710.1,
+     "s1_max": 2501.9,
+     "cells": 19449
+    },
+    "floor lip, under the deep floor": {
+     "vm_max": 546.3,
+     "vm_p95": 404.2,
+     "s1_max": 620.7,
+     "cells": 10826
+    },
+    "shoulder region to the R8 periphery": {
+     "vm_max": 548.6,
+     "vm_p95": 347.0,
+     "s1_max": 568.8,
+     "cells": 18168
+    },
+    "under the tip floor": {
+     "vm_max": 679.6,
+     "vm_p95": 505.4,
+     "s1_max": 309.1,
+     "cells": 4490
+    },
+    "bore ligament (notch to bore, pass 2/3 box)": {
+     "vm_max": 301.8,
+     "vm_p95": 289.2,
+     "s1_max": 351.6,
+     "cells": 3606
+    }
+   }
+  },
+  "newD_L2": {
+   "geom": "newD",
+   "level": 2,
+   "grid": "common newD+old",
+   "n_nodes": 168512,
+   "n_s": 636,
+   "n_z": 463,
+   "insert_stress": {
+    "517": {
+     "tip_away_max_MPa": 730.9,
+     "at": [
+      1.092,
+      0.005
+     ],
+     "s_c": 1.345,
+     "gaps": "all_zero",
+     "root_max_MPa": 410.8,
+     "root_max_s_le_0.6_MPa": 410.8,
+     "root_fillet_max_MPa": 410.8
+    },
+    "600": {
+     "tip_away_max_MPa": 848.3,
+     "at": [
+      1.092,
+      0.005
+     ],
+     "s_c": 1.345,
+     "gaps": "all_zero",
+     "root_max_MPa": 476.8,
+     "root_max_s_le_0.6_MPa": 476.8,
+     "root_fillet_max_MPa": 476.8
+    }
+   },
+   "sections_600_0.3": {
+    "pocket end to bore": {
+     "vm_max": 944.6,
+     "vm_p95": 615.1,
+     "s1_max": 1227.8,
+     "cells": 14519
+    },
+    "hook over the heel": {
+     "vm_max": 224.7,
+     "vm_p95": 197.6,
+     "s1_max": 264.3,
+     "cells": 2017
+    },
+    "floor lip, inboard end (pocket end to outline)": {
+     "vm_max": 1287.0,
+     "vm_p95": 627.9,
+     "s1_max": 1227.8,
+     "cells": 19809
+    },
+    "floor lip, under the deep floor": {
+     "vm_max": 1152.5,
+     "vm_p95": 504.8,
+     "s1_max": 1502.9,
+     "cells": 10135
+    },
+    "shoulder region to the R8 periphery": {
+     "vm_max": 1152.6,
+     "vm_p95": 507.3,
+     "s1_max": 1505.3,
+     "cells": 16783
+    },
+    "under the tip floor": {
+     "vm_max": 647.3,
+     "vm_p95": 435.6,
+     "s1_max": 221.2,
+     "cells": 4490
+    },
+    "bore ligament (notch to bore, pass 2/3 box)": {
+     "vm_max": 318.7,
+     "vm_p95": 307.9,
+     "s1_max": 359.9,
+     "cells": 3606
+    }
+   }
+  }
  }
 }

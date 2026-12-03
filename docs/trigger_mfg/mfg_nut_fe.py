@@ -52,54 +52,60 @@ def _with_breaks(grid, exact, h_min):
     return np.unique(np.round(np.r_[grid[keep], exact], 9))
 
 
-class PolyNut(FN.FullNut):
-    """Whole nut, steel insert and 7075 body from polygons; 7075 kept >= T from the insert everywhere."""
+def _breakpoints(g, h_min):
+    """(s breaks, exact s, z breaks, exact z, bond-layer rows) of the mesh for geometry g."""
+    if "c_e" in g:
+        (cs, cz), r = NG.b_centre(g)
+        zd = g["z_deep"]
+        sb = [NG.S_SH, NG.S_SH + T, NG.S_SH + 0.15 + T, NG.S_SH + 0.12, NG.S_CH, NG.S_OUT, cs, NG.S_HOOK - 0.05,
+              NG.S_SH - 2 * g["r_rel"], FN.PIV[0] - FN.R_BORE, FN.PIV[0] + FN.R_BORE, FN.STR[0], g["s_e"],
+              g["s_e"] + g["c_e"]]
+        se = list(sb)
+        sb += [s + d for s in M3.S_TRAVEL for d in (-P.A_HZ, P.A_HZ)] +             list(np.arange(-6.5, 1.6, 0.25)) + list(np.arange(g["s_e"] - 0.1, cs + 0.3, h_min)) +             list(np.arange(NG.S_SH - 1.3, NG.S_SH + 0.3, 0.1)) + list(np.arange(NG.S_SH - 0.7, NG.S_SH + 0.05, h_min))
+        zb = [0.0, -T, NG.Z_TIP, NG.Z_TIP + T, 0.92, 0.97, zd, zd + T, cz, FN.PIV[1] - FN.R_BORE,
+              FN.PIV[1] + FN.R_BORE, FN.STR[1]]
+        ze = list(zb)
+        zb += list(np.arange(-1.0, 3.6, 0.2)) + list(np.arange(-0.1, zd + 0.1, h_min))
+        return sb, se, zb, ze, [NG.Z_TIP, zd, -T]
+    zs, zd = g["z_step"], g["z_deep"]
+    sb = [NG.S_SH, NG.S_SH + T, NG.S_SH + 0.15, NG.S_SH + 0.12, NG.S_CH, NG.S_OUT, NG.S_HOOK, NG.S_HOOK - T,
+          NG.S_HOOK - 0.15, NG.S_HOOK - 0.12, g["s_ie"], g["s_ie"] - T, g["s_e"], FN.PIV[0] - FN.R_BORE,
+          FN.PIV[0] + FN.R_BORE, FN.STR[0]]
+    se = list(sb)
+    sb += [s + d for s in M3.S_TRAVEL for d in (-P.A_HZ, P.A_HZ)] +         list(np.arange(-6.5, 1.6, 0.25)) + list(np.arange(g["s_e"], NG.S_HOOK, 0.1)) +         list(np.arange(NG.S_SH - 0.8, NG.S_SH + 0.3, 0.1))
+    zb = [0.0, zs, zs - T, zs - 0.15, zs - 0.12, NG.Z_TIP, NG.Z_TIP + T, 0.92, 0.95, zd, zd + T, zd - 0.65,
+          zd - 0.6, FN.PIV[1] - FN.R_BORE, FN.PIV[1] + FN.R_BORE, FN.STR[1]]
+    ze = list(zb)
+    zb += list(np.arange(-1.0, 3.6, 0.2)) + list(np.arange(zs, zd, 0.1))
+    return sb, se, zb, ze, [NG.Z_TIP, zd, zs - T]
 
-    def __init__(self, g, level):
+
+class PolyNut(FN.FullNut):
+    """Whole nut, steel insert and 7075 body from polygons; 7075 kept >= T from the insert everywhere.
+    common: a second geometry whose mesh lines are added (identical grids for a like-for-like stress ratio)."""
+
+    def __init__(self, g, level, common=None):
         self.g = g
         ins, nut = NG.bodies(g, T)
         self._ins, self._nut, self._near = prep(ins), prep(nut), prep(ins.buffer(0.999 * T, quad_segs=32))
         b = nut.union(ins).bounds
+        if common is not None:
+            i2, n2 = NG.bodies(common, T)
+            b2 = n2.union(i2).bounds
+            b = (min(b[0], b2[0]), min(b[1], b2[1]), max(b[2], b2[2]), max(b[3], b2[3]))
         self._lo, self._hi = (b[0] - 0.1, b[1] - 0.1), (b[2] + 0.1, b[3] + 0.1)
         self.t = self.t2 = self.tw = self.t_h = T
         self.E_a, self.walls, self.level, self.substrate, self.hook = 3.0, "bonded", level, "7075", "bonded"
         h_min, nb, _ = P.LEVELS[level]
         h_max = FN.H_MAX_FAR[level]
-        if "c_e" in g:
-            self._grid_b(g, h_min, nb, h_max)
-            self._cells()
-            return
-        zs, zd = g["z_step"], g["z_deep"]
-        sb = [NG.S_SH, NG.S_SH + T, NG.S_SH + 0.15, NG.S_SH + 0.12, NG.S_CH, NG.S_OUT, NG.S_HOOK, NG.S_HOOK - T,
-              NG.S_HOOK - 0.15, NG.S_HOOK - 0.12, g["s_ie"], g["s_ie"] - T, g["s_e"], FN.PIV[0] - FN.R_BORE,
-              FN.PIV[0] + FN.R_BORE, FN.STR[0]] + [s + d for s in M3.S_TRAVEL for d in (-P.A_HZ, P.A_HZ)] + \
-            list(np.arange(-6.5, 1.6, 0.25)) + list(np.arange(g["s_e"], NG.S_HOOK, 0.1)) + \
-            list(np.arange(NG.S_SH - 0.8, NG.S_SH + 0.3, 0.1))
-        zb = [0.0, zs, zs - T, zs - 0.15, zs - 0.12, NG.Z_TIP, NG.Z_TIP + T, 0.92, 0.95, zd, zd + T, zd - 0.65,
-              zd - 0.6, FN.PIV[1] - FN.R_BORE, FN.PIV[1] + FN.R_BORE, FN.STR[1]] + list(np.arange(-1.0, 3.6, 0.2)) + \
-            list(np.arange(zs, zd, 0.1))
-        self.s = _with_breaks(P.graded(sb, self._lo[0], self._hi[0], h_min, h_max), sb[:16], h_min)
-        z = _with_breaks(P.graded(zb, self._lo[1], self._hi[1], h_min, h_max), zb[:16], h_min)
-        for z0 in (NG.Z_TIP, zd, zs - T):                               # nb rows across each floor layer
+        bps = [_breakpoints(g, h_min)] + ([_breakpoints(common, h_min)] if common is not None else [])
+        sb, se, zb, ze, layers = ([x for bp in bps for x in bp[i]] for i in range(5))
+        self.s = _with_breaks(P.graded(sb, self._lo[0], self._hi[0], h_min, h_max), se, h_min)
+        z = _with_breaks(P.graded(zb, self._lo[1], self._hi[1], h_min, h_max), ze, h_min)
+        for z0 in sorted(set(round(x, 9) for x in layers)):              # nb rows across each floor layer
             z = np.r_[z[(z <= z0 + 1e-9) | (z >= z0 + T - 1e-9)], np.linspace(z0, z0 + T, nb + 1)]
         self.z = np.unique(np.round(z, 9))
         self._cells()
-
-    def _grid_b(self, g, h_min, nb, h_max):
-        (cs, cz), r = NG.b_centre(g)
-        zd = g["z_deep"]
-        sb = [NG.S_SH, NG.S_SH + T, NG.S_SH + 0.15 + T, NG.S_SH + 0.12, NG.S_CH, NG.S_OUT, cs, NG.S_HOOK - 0.05,
-              NG.S_SH - 2 * g["r_rel"], FN.PIV[0] - FN.R_BORE, FN.PIV[0] + FN.R_BORE, FN.STR[0], g["s_e"],
-              g["s_e"] + g["c_e"]] + [s + d for s in M3.S_TRAVEL for d in (-P.A_HZ, P.A_HZ)] + \
-            list(np.arange(-6.5, 1.6, 0.25)) + list(np.arange(g["s_e"] - 0.1, cs + 0.3, h_min)) + \
-            list(np.arange(NG.S_SH - 1.3, NG.S_SH + 0.3, 0.1)) + list(np.arange(NG.S_SH - 0.7, NG.S_SH + 0.05, h_min))
-        zb = [0.0, -T, NG.Z_TIP, NG.Z_TIP + T, 0.92, 0.97, zd, zd + T, cz, FN.PIV[1] - FN.R_BORE,
-              FN.PIV[1] + FN.R_BORE, FN.STR[1]] + list(np.arange(-1.0, 3.6, 0.2)) + list(np.arange(-0.1, zd + 0.1, h_min))
-        self.s = _with_breaks(P.graded(sb, self._lo[0], self._hi[0], h_min, h_max), sb[:14], h_min)
-        z = _with_breaks(P.graded(zb, self._lo[1], self._hi[1], h_min, h_max), zb[:12], h_min)
-        for z0 in (NG.Z_TIP, zd, -T):
-            z = np.r_[z[(z <= z0 + 1e-9) | (z >= z0 + T - 1e-9)], np.linspace(z0, z0 + T, nb + 1)]
-        self.z = np.unique(np.round(z, 9))
 
     def _cells(self):
         super()._cells()
@@ -253,8 +259,8 @@ def c_matrix(lines, ndof):
 
 
 class Problem(M3.Problem):
-    def __init__(self, g, level):
-        M = PolyNut(g, level)
+    def __init__(self, g, level, common=None):
+        M = PolyNut(g, level, common)
         self.M = M
         K = M3.assemble(M)
         self.lines = contact_lines(M, g)
@@ -377,7 +383,21 @@ def stresses_and_sections(pb, g):
     return summ, sec
 
 
+COMMON = {"old": "newD", "newD": "old"}
+
+
+def run_tip(job):
+    """Insert tip / root stress only, on the common old+newD grid (identical mesh lines for both geometries)."""
+    gname, level = job[:2]
+    pb = Problem(GEOMS[gname], level, GEOMS[COMMON[gname]])
+    summ, sec = stresses_and_sections(pb, GEOMS[gname])
+    return {"geom": gname, "level": level, "grid": f"common {gname}+{COMMON[gname]}", "n_nodes": int(len(pb.M.Pu)),
+            "n_s": int(len(pb.M.s)), "n_z": int(len(pb.M.z)), "insert_stress": summ, "sections_600_0.3": sec}
+
+
 def run(job):
+    if len(job) > 2:
+        return run_tip(job)
     gname, level = job
     g = GEOMS[gname]
     pb = Problem(g, level)
@@ -425,17 +445,23 @@ def run(job):
 
 def main(argv):
     from concurrent.futures import ProcessPoolExecutor
-    jobs = [(a.split(":")[0], int(a.split(":")[1])) for a in argv] or [("old", 1), ("new", 1), ("new", 2)]
-    with ProcessPoolExecutor(max_workers=min(3, len(jobs))) as ex:
+    jobs = [(a.split(":")[0], int(a.split(":")[1]), *a.split(":")[2:]) for a in argv] or [("old", 1), ("newD", 1)]
+    with ProcessPoolExecutor(max_workers=min(4, len(jobs))) as ex:
         allres = list(ex.map(run, jobs))
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     out = {"doc": __doc__.split("\n\n")[0], "W_mm": W, "S_travel": M3.S_TRAVEL,
            "N_ns_run_max_N": {f"{k[0]}_{k[1]}": v for k, v in M3.N_NS.items()},
            "checks": {k: NG.checks(g) for k, g in GEOMS.items()},
            "flats_worst_mm": {k: NG.flats(g) for k, g in GEOMS.items()}, "runs": old.get("runs", {})}
+    out["tip_common_grid"] = old.get("tip_common_grid", {})
     for r in allres:
-        out["runs"][f"{r['geom']}_L{r['level']}"] = r
+        if "grid" in r:
+            out["tip_common_grid"][f"{r['geom']}_L{r['level']}"] = r
+        else:
+            out["runs"][f"{r['geom']}_L{r['level']}"] = r
     OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    for key, r in out["tip_common_grid"].items():
+        print(key, r["grid"], r["n_nodes"], r["insert_stress"])
     for key, r in out["runs"].items():
         print(key, r["n_nodes"], r["pairs"], r["spans"])
         for k in ("600_0.3", "517_0.3"):
