@@ -1,0 +1,727 @@
+{
+ "task": "CAD-B",
+ "date": "2026-12-03",
+ "source": "SolidWorks 33.5 via API, read after save, PX2 saved with Load active",
+ "units": "mm, deg, mm^3, g; frame B = PX2 world in Load; Preload world = B shifted -231.7238 in x",
+ "label": "from CAD (nominal)",
+ "parts": {
+  "CylLimbRetainerStock": {
+   "path": "PX2\\Components\\CylLimbRetainerStock.SLDPRT",
+   "configs": [
+    "Default"
+   ],
+   "material": "6061-T6 (SS)",
+   "errors": {
+    "Default": []
+   },
+   "volume_mm3": {
+    "Default": [
+     4572.182
+    ]
+   },
+   "dims_mm": {
+    "D1@Sketch4": 40.0,
+    "D2@Sketch4": 349.0659,
+    "D1@Sketch2": 4.85,
+    "D4@Sketch2": 30.1,
+    "D1@Fillet2": 1.0,
+    "D1@Fillet1": 2.6,
+    "D1@CrownEndBreak": 0.5
+   }
+  },
+  "TopCylLimbRetainer": {
+   "path": "PX2\\Components\\TopCylLimbRetainer.SLDPRT",
+   "configs": [
+    "Default"
+   ],
+   "material": "6061-T6 (SS)",
+   "errors": {
+    "Default": []
+   },
+   "volume_mm3": {
+    "Default": [
+     3644.604
+    ]
+   },
+   "dims_mm": {}
+  },
+  "BottomCylLimbRetainer": {
+   "path": "PX2\\Components\\BottomCylLimbRetainer.SLDPRT",
+   "configs": [
+    "Default"
+   ],
+   "material": "6061-T6 (SS)",
+   "errors": {
+    "Default": []
+   },
+   "volume_mm3": {
+    "Default": [
+     4082.428
+    ]
+   },
+   "dims_mm": {}
+  },
+  "LimbClamp": {
+   "path": "PX2\\Components\\LimbClamp.SLDPRT",
+   "configs": [
+    "Default",
+    "Lower"
+   ],
+   "material": "7075-T6 (SN)",
+   "errors": {
+    "Default": [],
+    "Lower": []
+   },
+   "volume_mm3": {
+    "Default": [
+     4542.335
+    ],
+    "Lower": [
+     4542.335
+    ]
+   },
+   "dims_mm": {
+    "D1@Sketch1": 30.0,
+    "D2@Sketch1": 5.1,
+    "D3@Sketch1": 3.0,
+    "D7@Sketch1": 2.0,
+    "D6@Sketch1": 1.95,
+    "D1@Boss-Extrude1": 20.0,
+    "D1@Cut-Extrude1": 8.0,
+    "D1@EndWallSketch": 5.1,
+    "D2@EndWallSketch": 24.9,
+    "D3@EndWallSketch": 12.45,
+    "D1@EndWall": 3.0,
+    "D1@EndWallLower": 3.0,
+    "D1@ExitEdgeR1.5": 1.5,
+    "D1@ExitEdgeR1.5Lower": 1.5
+   }
+  },
+  "MirrorLimbClamp": {
+   "path": "PX2\\Components\\MirrorLimbClamp.SLDPRT",
+   "configs": [
+    "Default"
+   ],
+   "material": "7075-T6 (SN)",
+   "errors": {
+    "Default": []
+   },
+   "volume_mm3": {
+    "Default": [
+     4542.267
+    ]
+   },
+   "dims_mm": {}
+  },
+  "MirrorLimbClamp1": {
+   "path": "PX2\\SDSliderTest\\MirrorLimbClamp1.SLDPRT",
+   "configs": [
+    "Default",
+    "Lower"
+   ],
+   "material": "7075-T6 (SN)",
+   "errors": {
+    "Default": [],
+    "Lower": []
+   },
+   "volume_mm3": {
+    "Default": [
+     4542.267
+    ],
+    "Lower": [
+     4542.267
+    ]
+   },
+   "dims_mm": {}
+  },
+  "LimbClampSpacer": {
+   "path": "PX2\\Components\\LimbClampSpacer.SLDPRT",
+   "configs": [
+    "Default"
+   ],
+   "material": "6061-T6 (SS)",
+   "errors": {
+    "Default": []
+   },
+   "volume_mm3": {
+    "Default": [
+     628.235
+    ]
+   },
+   "dims_mm": {
+    "D2@Sketch1": 5.1,
+    "D4@Sketch1": 5.1,
+    "D1@Sketch1": 10.0,
+    "D1@Boss-Extrude1": 20.0
+   }
+  },
+  "MirrorLimbClampSpacer": {
+   "path": "PX2\\Components\\MirrorLimbClampSpacer.SLDPRT",
+   "configs": [
+    "Default"
+   ],
+   "material": "6061-T6 (SS)",
+   "errors": {
+    "Default": []
+   },
+   "volume_mm3": {
+    "Default": [
+     628.235
+    ]
+   },
+   "dims_mm": {}
+  },
+  "25mm Limb": {
+   "path": "PX2\\Components\\25mm Limb.SLDPRT",
+   "configs": [
+    "Default"
+   ],
+   "material": "GFRP UD glass-epoxy (bow limb)",
+   "errors": {
+    "Default": []
+   },
+   "volume_mm3": {
+    "Default": [
+     41487.222
+    ]
+   },
+   "dims_mm": {
+    "D5@Sketch1": 47.0,
+    "D3@Sketch1": 58.0
+   }
+  },
+  "25mm Limb Preload": {
+   "path": "PX2\\Components\\25mm Limb Preload.SLDPRT",
+   "configs": [
+    "Default"
+   ],
+   "material": "GFRP UD glass-epoxy (bow limb)",
+   "errors": {
+    "Default": []
+   },
+   "volume_mm3": {
+    "Default": [
+     41487.85
+    ]
+   },
+   "dims_mm": {
+    "D5@Sketch1": 47.0,
+    "D3@Sketch1": 58.0
+   }
+  }
+ },
+ "assembly": {
+  "Preload": {
+   "A. Cam-1/LimbClamp-1": {
+    "config": "Default",
+    "origin_B": [
+     -59.2872,
+     119.5773,
+     44.9499
+    ],
+    "x_axis": [
+     -0.9841,
+     -0.17763,
+     -0.0
+    ],
+    "bbox_B": [
+     -80.301,
+     111.547,
+     27.95,
+     -58.479,
+     126.958,
+     67.533
+    ]
+   },
+   "A. Cam-1/LimbClamp-2": {
+    "config": "Lower",
+    "origin_B": [
+     -78.9691,
+     116.0246,
+     1.7499
+    ],
+    "x_axis": [
+     0.9841,
+     0.17763,
+     0.0
+    ],
+    "bbox_B": [
+     -80.301,
+     111.547,
+     -20.833,
+     -58.479,
+     126.958,
+     18.75
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLimbClamp-1": {
+    "config": "Default",
+    "origin_B": [
+     -59.2872,
+     -119.5773,
+     44.9499
+    ],
+    "x_axis": [
+     -0.9841,
+     0.17763,
+     0.0
+    ],
+    "bbox_B": [
+     -80.301,
+     -126.958,
+     27.95,
+     -58.479,
+     -111.547,
+     67.533
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLimbClamp1-3": {
+    "config": "Lower",
+    "origin_B": [
+     -78.9691,
+     -116.0246,
+     1.7499
+    ],
+    "x_axis": [
+     0.9841,
+     -0.17763,
+     -0.0
+    ],
+    "bbox_B": [
+     -80.301,
+     -126.958,
+     -20.833,
+     -58.479,
+     -111.547,
+     18.75
+    ]
+   },
+   "A. Cam-1/LeftCam-1": {
+    "config": "Default",
+    "origin_B": [
+     -70.5048,
+     125.4277,
+     23.3499
+    ],
+    "x_axis": [
+     0.15197,
+     -0.98838,
+     -0.0
+    ],
+    "bbox_B": [
+     -107.582,
+     104.1,
+     19.15,
+     -38.994,
+     162.068,
+     27.55
+    ],
+    "phi_deg_atan2(-R01,R00)": 81.25863
+   },
+   "MirrorA. Cam-3/MirrorLeftCam-1": {
+    "config": "Default",
+    "origin_B": [
+     -70.5048,
+     -125.4277,
+     23.3499
+    ],
+    "x_axis": [
+     0.15197,
+     0.98838,
+     0.0
+    ],
+    "bbox_B": [
+     -107.582,
+     -162.068,
+     19.15,
+     -38.994,
+     -104.1,
+     27.55
+    ],
+    "phi_deg_atan2(-R01,R00)": 278.74137
+   },
+   "A. Riser-1/TopCylLimbRetainer-1": {
+    "config": "Default",
+    "origin_B": [
+     -287.2897,
+     57.355,
+     20.2437
+    ],
+    "x_axis": [
+     -0.25882,
+     0.96593,
+     0.0
+    ],
+    "bbox_B": [
+     -284.928,
+     54.824,
+     24.65,
+     -254.677,
+     85.076,
+     60.187
+    ]
+   },
+   "A. Riser-1/M5x50-1": {
+    "config": "Default",
+    "origin_B": [
+     -269.8027,
+     69.95,
+     59.9999
+    ],
+    "x_axis": [
+     -0.9459,
+     0.32446,
+     0.0
+    ],
+    "bbox_B": [
+     -275.297,
+     64.456,
+     4.598,
+     -264.308,
+     75.444,
+     60.0
+    ]
+   },
+   "A. Cam-1/M4x18-1": {
+    "config": "Default",
+    "origin_B": [
+     -64.92,
+     128.2649,
+     63.533
+    ],
+    "x_axis": [
+     -0.97542,
+     -0.17607,
+     -0.13252
+    ],
+    "bbox_B": [
+     -68.79,
+     105.916,
+     59.6,
+     -57.142,
+     128.964,
+     67.466
+    ]
+   },
+   "whats_wrong": [
+    "MirrorA. Cam-3 swFeatureErrorUnknown (warning)",
+    "PreloadSecondaryString^PX2-1 swFeatureErrorUnknown (warning)",
+    "PreloadPrimaryString^PX2-1 swFeatureErrorUnknown"
+   ],
+   "interference_mm3": [
+    [
+     94.427,
+     "A. Riser-1/25mm Limb Preload-3",
+     "A. Riser-1/BottomCylLimbRetainer-1"
+    ],
+    [
+     94.412,
+     "A. Riser-1/25mm Limb Preload-2",
+     "A. Riser-1/TopCylLimbRetainer-3"
+    ],
+    [
+     94.383,
+     "A. Riser-1/25mm Limb Preload-4",
+     "A. Riser-1/BottomCylLimbRetainer-2"
+    ],
+    [
+     94.36,
+     "A. Riser-1/25mm Limb Preload-1",
+     "A. Riser-1/TopCylLimbRetainer-1"
+    ],
+    [
+     40.105,
+     "A. Riser-1/BottomCylLimbRetainer-1",
+     "A. Riser-1/M5x50-1"
+    ],
+    [
+     40.102,
+     "A. Riser-1/BottomCylLimbRetainer-2",
+     "A. Riser-1/M5x50-2"
+    ],
+    [
+     27.077,
+     "A. Riser-1/25mm Limb Preload-4",
+     "MirrorA. Cam-3/MirrorLimbClamp1-3"
+    ],
+    [
+     23.184,
+     "A. Riser-1/25mm Limb Preload-2",
+     "MirrorA. Cam-3/MirrorLimbClamp-1"
+    ],
+    [
+     2.717,
+     "A. Cam-1/LimbClamp-2",
+     "A. Riser-1/25mm Limb Preload-3"
+    ]
+   ]
+  },
+  "Load": {
+   "A. Cam-1/LimbClamp-1": {
+    "config": "Default",
+    "origin_B": [
+     -55.844,
+     76.3237,
+     44.9172
+    ],
+    "x_axis": [
+     -0.99574,
+     0.09223,
+     -0.0
+    ],
+    "bbox_B": [
+     -76.178,
+     71.793,
+     27.917,
+     -55.152,
+     85.636,
+     67.5
+    ]
+   },
+   "A. Cam-1/LimbClamp-2": {
+    "config": "Lower",
+    "origin_B": [
+     -75.7587,
+     78.1683,
+     1.7172
+    ],
+    "x_axis": [
+     0.99574,
+     -0.09223,
+     0.0
+    ],
+    "bbox_B": [
+     -76.178,
+     71.793,
+     -20.866,
+     -55.152,
+     85.636,
+     18.717
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLimbClamp-1": {
+    "config": "Default",
+    "origin_B": [
+     -55.844,
+     -76.3237,
+     44.9172
+    ],
+    "x_axis": [
+     -0.99574,
+     -0.09223,
+     -0.0
+    ],
+    "bbox_B": [
+     -76.178,
+     -85.636,
+     27.917,
+     -55.152,
+     -71.793,
+     67.5
+    ]
+   },
+   "MirrorA. Cam-3/MirrorLimbClamp1-3": {
+    "config": "Lower",
+    "origin_B": [
+     -75.7587,
+     -78.1683,
+     1.7172
+    ],
+    "x_axis": [
+     0.99574,
+     0.09223,
+     0.0
+    ],
+    "bbox_B": [
+     -76.178,
+     -85.636,
+     -20.866,
+     -55.152,
+     -71.793,
+     18.717
+    ]
+   },
+   "A. Cam-1/LeftCam-1": {
+    "config": "Default",
+    "origin_B": [
+     -65.0865,
+     84.963,
+     23.3172
+    ],
+    "x_axis": [
+     -0.99558,
+     0.09396,
+     -0.0
+    ],
+    "bbox_B": [
+     -84.35,
+     52.701,
+     19.117,
+     -29.616,
+     118.884,
+     27.517
+    ],
+    "phi_deg_atan2(-R01,R00)": 185.39146
+   },
+   "MirrorA. Cam-3/MirrorLeftCam-1": {
+    "config": "Default",
+    "origin_B": [
+     -65.0865,
+     -84.963,
+     23.3172
+    ],
+    "x_axis": [
+     -0.99558,
+     -0.09396,
+     -0.0
+    ],
+    "bbox_B": [
+     -84.35,
+     -118.884,
+     19.117,
+     -29.616,
+     -52.701,
+     27.517
+    ],
+    "phi_deg_atan2(-R01,R00)": 174.60854
+   },
+   "A. Riser-1/TopCylLimbRetainer-1": {
+    "config": "Default",
+    "origin_B": [
+     -287.2896,
+     57.355,
+     20.2436
+    ],
+    "x_axis": [
+     -0.25882,
+     0.96593,
+     -0.0
+    ],
+    "bbox_B": [
+     -284.928,
+     54.824,
+     24.65,
+     -254.677,
+     85.076,
+     60.187
+    ]
+   },
+   "A. Riser-1/M5x50-1": {
+    "config": "Default",
+    "origin_B": [
+     -269.8027,
+     69.95,
+     59.9999
+    ],
+    "x_axis": [
+     -0.9459,
+     0.32446,
+     -0.0
+    ],
+    "bbox_B": [
+     -275.297,
+     64.456,
+     4.598,
+     -264.308,
+     75.444,
+     60.0
+    ]
+   },
+   "A. Cam-1/M4x18-1": {
+    "config": "Default",
+    "origin_B": [
+     -58.9462,
+     86.2019,
+     63.5003
+    ],
+    "x_axis": [
+     -0.67366,
+     0.0624,
+     -0.7364
+    ],
+    "bbox_B": [
+     -65.899,
+     63.84,
+     58.555,
+     -54.022,
+     86.658,
+     68.446
+    ]
+   },
+   "whats_wrong": [
+    "MirrorA. Cam-3 swFeatureErrorUnknown (warning)",
+    "LoadPrimaryString^PX2-1 swFeatureErrorUnknown",
+    "LoadSecondaryString^PX2-1 swFeatureErrorUnknown (warning)"
+   ],
+   "interference_mm3": [
+    [
+     178.501,
+     "A. Riser-1/25mm Limb-2",
+     "A. Riser-1/BottomCylLimbRetainer-1"
+    ],
+    [
+     178.477,
+     "A. Riser-1/25mm Limb-4",
+     "A. Riser-1/BottomCylLimbRetainer-2"
+    ],
+    [
+     176.636,
+     "A. Riser-1/25mm Limb-3",
+     "A. Riser-1/TopCylLimbRetainer-3"
+    ],
+    [
+     176.631,
+     "A. Riser-1/25mm Limb-1",
+     "A. Riser-1/TopCylLimbRetainer-1"
+    ],
+    [
+     40.105,
+     "A. Riser-1/BottomCylLimbRetainer-1",
+     "A. Riser-1/M5x50-1"
+    ],
+    [
+     40.102,
+     "A. Riser-1/BottomCylLimbRetainer-2",
+     "A. Riser-1/M5x50-2"
+    ],
+    [
+     26.996,
+     "A. Riser-1/25mm Limb-4",
+     "MirrorA. Cam-3/MirrorLimbClamp1-3"
+    ],
+    [
+     20.639,
+     "A. Riser-1/25mm Limb-3",
+     "MirrorA. Cam-3/MirrorLimbClamp-1"
+    ],
+    [
+     5.104,
+     "A. Cam-1/LimbClamp-2",
+     "A. Riser-1/25mm Limb-2"
+    ],
+    [
+     0.9,
+     "A. Riser-1/25mm Limb-3",
+     "A. Riser-1/M5x50-2"
+    ],
+    [
+     0.9,
+     "A. Riser-1/25mm Limb-1",
+     "A. Riser-1/M5x50-1"
+    ],
+    [
+     0.092,
+     "A. Riser-1/25mm Limb-3",
+     "MirrorA. Cam-3/MirrorLimbClampSpacer-1"
+    ]
+   ]
+  }
+ },
+ "mates_changed": {
+  "PX2 Coincident17 (Load)": "25mm Limb-1 tip end face coincident with LimbClamp-1 slot floor (EndWall face, part x 3.0), anti-aligned; was the clamp's part x 0 end face",
+  "PX2 Coincident18 (Preload)": "25mm Limb Preload-1 tip end face coincident with LimbClamp-1 slot floor, anti-aligned (same construction as Load); was an edge of Limb Preload-3 on LimbClamp-2's end face, lost when the end wall merged",
+  "PX2 Parallel2 (Load)": "Limb-2 end-face edge parallel to LimbClamp-2 slot face (part y -2.55); its old clamp face (tab top) was absorbed by Fillet1 when the wall thickened",
+  "A. Cam": "M4x12-1 (and its pattern/mirror instances -2..-4) replaced by M4x18; LimbClamp-2 (MirrorComponent1 instance) uses configuration Lower; in PX2 Load the flexible A. Cam-1/LimbClamp-2 is set to Lower too",
+  "MirrorA. Cam": "regenerated by PX2 MirrorComponent1 after the A. Cam change: new mate set, MirrorLimbClamp1-3 (new opposite-hand part SDSliderTest/MirrorLimbClamp1.SLDPRT, configuration Lower) at the lower right; right cam pose unchanged"
+ }
+}
