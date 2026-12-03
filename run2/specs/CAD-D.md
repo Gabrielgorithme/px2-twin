@@ -23,3 +23,19 @@ Notes: SUP 2026-11-30 23:55, from CAD-01: NutV2, Sear and the triggers are rotat
 
 ## Geometry sources, coordinator 2026-12-03 (from the visuals agent's cross-check)
 Use, in this order: TRIG-CHK2's final handoff (pass 3: metal-only retention, the inboard-stop fix P3-3, the pocket ends made with a real cutter), TRIG-CHK1's decided finger groove, then TRIG-FIX's handoff for everything else. TRIG-FIX's text about R9c and a bonded hook face is superseded (R9c retired, DESIGN_LOCK section 3). Two places where the TRIG-FIX handoff and `trigfix_parts.json` disagree: the nut closing relief zone A depth (handoff 0.96 mm, json max_depth_mm 0.05, area 1.0315 mm²) and the block spine end (handoff (−196.4698, 1.3964), json (−196.5661, 1.423)). Resolve each from the script that generated the json, record which you used and why in your change log, and never pick by guesswork.
+
+## Split into four drawing sessions (coordinator, 2026-12-03 10:40)
+CAD-D stopped with the drawing too large for one session and handed over the geometry (`docs/cad/CAD-D.md` section 3, `docs/cad/CAD-D/trigfix_lines_arcs.md` and `.json`). Decided under DESIGN_LOCK section 0: CAD-D is re-scoped to what it delivered (materials assigned, the frame-B line/arc table, the two source disagreements resolved) and merges as that. Its handoff's "hand it to Gabriel" is superseded: four agent sessions draw it, in this order, each from that table:
+
+- **CAD-D1, nut:** NutV2 outline (closing reliefs A and B, land relief and hook riser), the hook slot, the insert rebate and hold-down; the new nut catch insert part (table 3.3).
+- **CAD-D2, sear:** Sear outline (4140 / 1.7225 already assigned); the new roller and axle parts.
+- **CAD-D3, triggers:** TriggerLeft/TriggerRight outline with TRIG-CHK1's finger groove on the CAD R26 front edge (CAD-D decision 6); the new release block part, the block pocket and lips.
+- **CAD-D4, plates and assembly:** plate bores, Ø3 h5 pivot pins in H6 line-reamed plates replacing the M3 pivot screws (CAD-D decision 7), the SliderBody_MidPlate2 front arc (table 3.7), the new parts placed and mated, the latch mates, interference at catch, rest and release.
+
+Rules for all four:
+- The geometry comes from the table, never from a CAD pose; latch angles from TRIG-FIX. Existing parts are changed by editing their original sketches (`sketch_define`, design-intent dimensions); new parts go in `Components` with fully defined sketches. Materials as table section 3.
+- **Between sessions the trigger is part old, part new.** That is expected: nothing reads it until CAD-D4 and CAD-Z. Each session still ends with zero rebuild errors. A mate broken by a new outline is re-pointed to the equivalent new face when that is unambiguous; otherwise suppress it and list it in the change log for CAD-D4. CAD-D4 ends with no suppressed or missing trigger mates.
+- Nothing outside the trigger moves (snapshot and compare positions in Preload and Load).
+- D1 to D3 build part files and may leave new parts out of the assembly; CAD-D4 places them.
+- If a session runs short, it saves what is clean, commits the change log with what is left, and stops with `needs_human` proposing how to split the rest; it never hands the drawing to Gabriel.
+- Change log per session: `docs/cad/CAD-D1.md` .. `docs/cad/CAD-D4.md`.
