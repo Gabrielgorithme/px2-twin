@@ -1,0 +1,15 @@
+# CAD-S handoff
+
+Change log: `docs/cad/CAD-S.md`. Snapshot: `data/cad_snapshots/2026-12-03_CAD-S_sketches.json`.
+Backup: `OneDrive\PX2\_backups\PX2_backup_2026-12-03_CAD-S_run2.zip`.
+
+## Decisions
+
+- **Slots not rebuilt as pin-path offsets.** Chosen: plain `sketch_define` on Slots and a 0.01 mm spline redraw of SlotsMidOnly. Alternative: force them into offsets of PinPaths, driven by one width. Why: decision 4 applies only at ≤ 0.02 mm deviation. The Slots end caps sit 1.45 mm past the path ends, the front outer arc is R19.166 instead of 19.1 (0.066 mm), and the SlotsMidOnly channel crosses the path. Forcing an offset would move the slot ends by 1.45 mm.
+- **MidPocket: 10 segments, not about 6.** Chosen: 4 lines and 6 tangent arcs: grows at most 0.163 mm, contains the old pocket, R0.6/R0.5 pocket corners. Alternative: 6 segments. Why: no 6-segment chain stays within the 0.2 mm growth limit (a single arc over the nose and tip grows 0.6 mm, a line on the outer edge 0.31 mm).
+- **MidPocket–slot wall kept at 1.966 mm.** Chosen: anchor the kink arc on the existing thinnest point, so the wall is unchanged and nowhere thinner. Alternative: shrink the pocket by 0.034 mm locally to reach 2.0 mm. Why: decision 5 forbids shrinking, and the 1.966 mm wall was already there. CAD-C must recheck it when the slots widen.
+- **Cut-StowClearance not folded (decision 6 rethought).** Chosen: keep it as its own through-cut with a fully defined sketch. Alternative: fold it into PlateArm Sketch1. Why: its walls run from z −8.33 to +2.00 mm, so it also cuts Boss-Extrude2/3/4 under the 1.9 mm plate, and it sits after 12 fillets and chamfers. A fold into Sketch1 can't give an identical body. Making one would mean editing Gabriel's boss sketches and reordering his fillets.
+- **Sketch_FrontPinArm kept after the fold.** Chosen: delete only Boss-FrontPinArm. The sketch stays, unused and fully defined. Alternative: delete the sketch, as decision 6 says. Why: the frozen acceptance says no sketch is deleted. Gabriel can delete it.
+- **Arm start snapped to the plate corner.** Chosen: (3.500450, 9.610138) → (3.5, 9.61), a 0.47 µm move (decision 2). Body +0.0017 mm³, bounding box identical. Alternative: copy the 0.5 µm jog into Sketch1. Why: the jog is coordinate noise, and copying it would leave a micro-edge in the plate outline.
+- **Repairs caused by the fold.** PlateSliderV3 Sketch7 (M3 tapped hole) and the A. Slider mates Concentric43/44/45 lost their references when the x = 3.5 face and the arm bore changed feature. Chosen: re-attach each to the same geometry: the sketch point and the dowel didn't move. Alternative: undo the fold. Why: the fold is required, and the repair moves nothing.
+- **Snap rule as applied.** A value within 0.001 mm of a 0.01 mm multiple was snapped only if no point moved more than 0.001 mm and the sketch stayed fully defined without errors. Twenty-six candidates failed that test and were reverted, including all fitted SlotsMidOnly values, which shift the tangent chain by 0.002–19.9 mm.
