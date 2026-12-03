@@ -1,5 +1,7 @@
 # Spec for TRIG-MFG: trigger parts made the way Gabriel can make them
 
+**This is design A (12-03 12:15).** Design B (TRIG-MFG-B, a flat block ground at home) runs in parallel; Gabriel picks one (GAB-PICK). Don't edit shared modules or data files in place: copy them, so the two branches don't conflict.
+
 Added 2026-12-03 11:40 by the coordinator, from Gabriel's review of the CAD-D insert pictures (`C:\PX2work\visuals\CAD-D\`).
 
 ## Why
