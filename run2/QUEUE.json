@@ -681,16 +681,37 @@
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: trigger plate bores, pivot pins, new parts placed and the latch mated",
-   "spec": "the handoff of the design Gabriel picked (DESIGN_LOCK section 3; its drawing table supersedes CAD-D's where they differ), then run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6; the change logs of the earlier CAD-D sessions.",
+   "spec": "docs/handoffs/TRIG-HW.md section 8 (8.1 and 8.4 here); docs/cad/CAD-D4.md (round 1 log, read it first); the handoff of the design Gabriel picked (DESIGN_LOCK section 3; its drawing table supersedes CAD-D's where they differ), then run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6; the change logs of the earlier CAD-D sessions.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating sketches edited (sketch_define, design-intent dimensions), save after each feature, zero rebuild errors at the end.",
     "Where the picked design's handoff (DESIGN_LOCK section 3) changes the geometry, it wins over the CAD-D table. Every internal profile corner of the 7075 parts (seen along the pivot axis) is >= R1.1, or >= R0.6 where TRIG-MFG says why (DESIGN_LOCK section 6).",
     "Geometry from docs/cad/CAD-D.md section 3 and docs/cad/CAD-D/trigfix_lines_arcs.md (true lines and arcs, within 0.01 mm of the table); latch angles from TRIG-FIX, never from a CAD pose.",
     "Nothing outside the trigger moved in Preload or Load (position snapshot compared). Any trigger mate suppressed because a neighbouring part is not drawn yet is listed for CAD-D4.",
-    "Plate bores and Ø3 h5 pivot pins in H6 line-reamed plates replace the M3 pivot screws (CAD-D decision 7); SliderBody_MidPlate2 front arc per table 3.7; every pivot coaxial with its part's bore.",
-    "The insert, roller, axle and release block are in the assembly and mated structural part to structural part; no suppressed, missing or erroring trigger mates; the latch sits in its caught pose in Preload.",
+    "Pivot pins per TRIG-HW section 8.1: Ø3 h6 × 24 pins (TriggerPivotPin, saved in round 1) in Ø3 H7 bores at the nut, sear and trigger pivots, replacing the M3 pivot screws; SliderBody_MidPlate2 front arc per table 3.7; every pivot coaxial with its part's bore.",
+    "The latch parts of the picked design (the one-piece steel nut per TRIG-NUT, no insert; the sear; the trigger halves; the release block and roller per TRIG-MFG) are in the assembly and mated structural part to structural part in TRIG-HW section 8.4's poses; no suppressed, missing or erroring trigger mates; the latch sits in its caught pose in Preload. A. Slider's flexible and path mates and Coincident105 were read before any orientation mate was added (round 1 hung SolidWorks on a Parallel mate against a plate plane).",
     "Interference clean between the trigger parts and their neighbours at catch, rest and release (volumes listed).",
-    "docs/cad/CAD-D4.md plus a new snapshot under data/cad_snapshots/."
+    "docs/cad/CAD-D4.md plus a new snapshot under data/cad_snapshots/.",
+    "TRIG-HW section 8.2 and 8.3 items (trigger slot, keyhole and spring tower, safety bolt and eccentric bushes, stop and spring pins with their plate holes, springs, plunger, detent) belong to CAD-D5 and are not required here."
+   ]
+  },
+  {
+   "id": "CAD-D5",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-D4"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: the trigger's small parts from TRIG-HW (slot, keyhole and spring tower on the halves, cross-bolt safety and bushes, stop and spring pins, springs, plunger, detent)",
+   "spec": "docs/handoffs/TRIG-HW.md section 8 (8.1 the stop/spring pin holes, bolt bushes, detent and deletes; 8.2 the trigger halves; 8.3 the new parts; 8.4 the bolt mates); docs/cad/CAD-D4.md; docs/handoffs/CAD-D4.md; docs/cad/CAD-D3.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6; docs/cad/toolbox/CAD_TOOLBOX.md if present.",
+   "acceptance": [
+    "DESIGN_LOCK section 6 applies in full: backup zip first, originating sketches edited (sketch_define, design-intent dimensions), save after each feature, zero rebuild errors at the end; five or fewer documents open at a time.",
+    "Plates per TRIG-HW 8.1: bolt bushes Ø6.500 H7, sear and nut stop pins and spring pins C and D (Ø2 H7), the detent hole and groove, and the listed deletions; every internal corner of the 7075 parts >= R1.1 (R0.6 strict minimum where TRIG-HW says why).",
+    "Trigger halves per TRIG-HW 8.2 (ring, TriggerLeft slot, TriggerRight keyhole, spring tower and channel, rear-tab spot face removed), in the originating sketches, within 0.01 mm of the table.",
+    "New parts per TRIG-HW 8.3 modelled (safety-stop bolt, eccentric bushes, plunger, Ø2 pins, springs as simple solids, detent wire) and mated structural part to structural part per 8.4; no suppressed, missing or erroring mates.",
+    "Interference clean over the motion (trigger −1.6…22.3°, sear −34.7…+2.03°, nut −4.6…51.6°); nothing outside the trigger moved in Preload or Load (snapshot compared).",
+    "docs/cad/CAD-D5.md plus a new snapshot under data/cad_snapshots/."
    ]
   },
   {
@@ -722,7 +743,8 @@
     "CAD-A3",
     "CAD-B",
     "CAD-C",
-    "CAD-D4"
+    "CAD-D4",
+    "CAD-D5"
    ],
    "tests": "",
    "title": "Gabriel's two manual SolidWorks edits (then: run2.py done GAB-EDITS)",
@@ -798,7 +820,8 @@
     "CAD-C",
     "CAD-D4",
     "CAD-TOOLS",
-    "CAD-FIX"
+    "CAD-FIX",
+    "CAD-D5"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: machinable internal corners on the sliders and plates (plate parts only, low priority, before CAD-Z)",
