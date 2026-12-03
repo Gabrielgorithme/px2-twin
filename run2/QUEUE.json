@@ -628,7 +628,7 @@
   {
    "id": "TRIG-HW",
    "tier": 3,
-   "mode": "manual",
+   "mode": "auto",
    "needs_sw": false,
    "deps": [
     "TRIG-NUT"
