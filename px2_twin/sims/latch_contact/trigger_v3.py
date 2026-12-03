@@ -95,6 +95,22 @@ DEFAULTS: dict[str, Any] = {
     "trig_arm_w_mm": 5.0,
     "trig_cad_z_cut_B": -3.0,       # CAD trigger kept below this z (finger lever)
     "trig_backing_mm": 1.2,
+    # TRIG-FIX: trigger release block. A rolled release surface replaces the stoned edge at the end of the flat
+    # land: an arc of st_release_r_mm tangent to the face at the end of st_engagement_mm (R3 / R4 still read to that
+    # tangent point), turning onto the block's spine. The block may be thicker than the old 0.65 blade
+    # (st_blade_t_mm) and sits st_blade_t - st_blade_pocket_depth proud of the 7075. None = the shared values
+    # (edge_break_mm, blade_t_mm, blade_pocket_depth_mm): geometry up to TRIG-03 unchanged.
+    "st_release_r_mm": None,
+    "st_blade_t_mm": None,
+    "st_blade_pocket_depth_mm": None,
+    # TRIG-FIX: clear the trigger 7075 for the tail roller itself over the coupled motion (every sear angle in
+    # coupled_sear_deg with every trigger angle in coupled_trig_deg, roller positions that do not penetrate the steel
+    # block), buffered sear_clear_mm; the block is re-added after. False = the near zone is left to the sim (TRIG-03).
+    "st_roller_clear": False,
+    # TRIG-FIX: the trigger block's ground face as a convex arc of this radius, tangent at the latched contact to the
+    # face line the hold angle defines (the hold at latch is unchanged); the release arc is tangent to it at the end
+    # of st_engagement_mm. None = flat face.
+    "st_face_r_mm": None,
     # safety pin (existing plate hole)
     "safety_pin_B": [-201.14, 8.25],
     "cheek_hole_wall_mm": 1.0,
@@ -229,6 +245,53 @@ def _thales_point(S, T, r_t, lower=True):
 
 
 # ---------------- derivation of the layout ----------------
+def _st_blade_dims(p) -> tuple[float, float, float]:
+    """(release radius, block thickness, pocket depth) of the trigger blade (TRIG-FIX; None = shared values)."""
+    r_rel = float(p.get("st_release_r_mm") or p["edge_break_mm"])
+    tb = float(p.get("st_blade_t_mm") or p["blade_t_mm"])
+    dp = float(p.get("st_blade_pocket_depth_mm") or p["blade_pocket_depth_mm"])
+    return r_rel, tb, dp
+
+
+def _st_curved_face(p, C, t_face, d) -> dict[str, Any]:
+    """TRIG-FIX: points of a convex face arc (st_face_r_mm) and the release arc tangent to it (frame B)."""
+    Rf, r_rel = float(p["st_face_r_mm"]), _st_blade_dims(p)[0]
+    Cc = C + d * Rf                                                      # face arc centre (inside the block)
+    u = lambda ps: -d * math.cos(ps) + t_face * math.sin(ps)            # outward normal at face angle ps
+    ps_e = p["st_engagement_mm"] / Rf
+    ps_a = -p["st_blade_len_below_mm"] / Rf
+    f1 = Cc + Rf * u(ps_e)
+    ce = f1 - r_rel * u(ps_e)                                            # release arc centre
+    face = [Cc + Rf * u(ps_a + (ps_e - ps_a) * k / 40) for k in range(41)]
+    rel = [ce + r_rel * u(ps_e + (math.pi / 2 - ps_e) * k / 40) for k in range(41)]
+    return {"Cc": Cc, "ce": ce, "f1": f1, "a": face[0], "face": face, "rel": rel, "spine0": rel[-1], "ps_e": ps_e,
+            "ps_a": ps_a}
+
+
+def _st_blade_poly(p, C, t_face, d) -> tuple[Polygon, np.ndarray, np.ndarray]:
+    """Trigger blade: face from a to the release tangent, release arc, spine; other corners broken edge_break_mm."""
+    r_rel, tb, _ = _st_blade_dims(p)
+    eb = p["edge_break_mm"]
+    a = C - t_face * p["st_blade_len_below_mm"]
+    b = C + t_face * (p["st_engagement_mm"] + r_rel)
+    if p.get("st_face_r_mm"):
+        g = _st_curved_face(p, C, t_face, d)
+        back_hi = g["spine0"] + d * (tb - float(np.dot(g["spine0"] - C, d)))
+        back_lo = g["a"] + d * (tb - float(np.dot(g["a"] - C, d)))
+        poly = Polygon([*g["face"], *g["rel"][1:], back_hi, back_lo]).buffer(0)
+        return _break(poly, eb), g["a"], g["spine0"] - d * float(np.dot(g["spine0"] - C, d))
+    if r_rel <= eb + 1e-12:
+        return _break(Polygon([a, b, b + d * tb, a + d * tb]), eb), a, b
+    f1 = b - t_face * r_rel                                              # end of the flat land (tangent point)
+    c = f1 + d * r_rel
+    ang0 = math.atan2(-d[1], -d[0])
+    ang1 = math.atan2(t_face[1], t_face[0])
+    da = (ang1 - ang0 + math.pi) % (2 * math.pi) - math.pi
+    arc = [c + r_rel * np.array([math.cos(ang0 + da * k / 48), math.sin(ang0 + da * k / 48)]) for k in range(49)]
+    poly = Polygon([a, *arc[:-1], b + d * r_rel, b + d * tb, a + d * tb]).buffer(0)
+    return _break(poly, eb), a, b
+
+
 def _rt(p) -> float:
     """Tail dowel radius."""
     return (p["tail_dowel_d_mm"] or p["dowel_d_mm"]) / 2.0
@@ -634,11 +697,10 @@ def _trigger(p, L, cad_trig_rel, sear_body: Polygon) -> tuple[Polygon, list[dict
     t_face = np.array([-d[1], d[0]])
     if t_face[1] < 0:
         t_face = -t_face                                                # points up the face (release direction)
-    e = p["st_engagement_mm"] + p["edge_break_mm"]
-    a = C - t_face * p["st_blade_len_below_mm"]
-    b = C + t_face * e
-    blade = _break(Polygon([a, b, b + d * p["blade_t_mm"], a + d * p["blade_t_mm"]]), p["edge_break_mm"])
-    back = p["blade_t_mm"] + p["trig_backing_mm"]
+    r_rel, st_t, st_dp = _st_blade_dims(p)
+    e = p["st_engagement_mm"] + r_rel
+    blade, a, b = _st_blade_poly(p, C, t_face, d)
+    back = st_t + p["trig_backing_mm"]
     pad = _hull(Polygon([a, b, b + d * back, a + d * back]), _circle(C + d * (back + 1.5) - t_face * 2.5, 1.5))
     # bridge from the pad to today's trigger body, passing under the sear tail dowel
     Pt = L["P_t"]
@@ -699,11 +761,21 @@ def _trigger(p, L, cad_trig_rel, sear_body: Polygon) -> tuple[Polygon, list[dict
             rel.append(affinity.rotate(posed, a_t, origin=tuple(T)))
     coupled = unary_union(rel)
     body = body.difference(unary_union([sweep, coupled]).buffer(p["sear_clear_mm"]))
+    if p.get("st_roller_clear"):
+        roller = _circle(Pt, _rt(p))
+        pos = []
+        for a_s in np.arange(s_lo, s_hi + 1e-9, 0.5):
+            posed = affinity.rotate(roller, -a_s, origin=tuple(S))
+            for a_t in np.arange(t_lo, t_hi + 1e-9, 0.5):
+                r_t = affinity.rotate(posed, a_t, origin=tuple(T))
+                if r_t.intersection(blade).area < 1e-4:
+                    pos.append(r_t)
+        body = body.difference(unary_union(pos).buffer(p["sear_clear_mm"]))
     # no 7075 on the dowel side of the blade's face plane near the blade: otherwise the clearance arc around the
     # dowel meets the face plane at a shallow angle and leaves a knife-edge wedge next to the contact
     # The 7075 around the blade sits (blade_t - pocket depth) behind the insert face, as on the nut: the tail dowel
     # can only ever meet the hardened face, even with the face recessed or the outline oversize by the tolerances.
-    proud = p["blade_t_mm"] - p["blade_pocket_depth_mm"]
+    proud = st_t - st_dp
     body = body.difference(_halfplane(C + d * proud, d).intersection(_circle(C, p["face_plane_clear_r_mm"])))
     # keep the face side of the blade free of the cut
     body = _largest(_break(_close(body, p["tool_r_mm"]), p["edge_break_mm"]))
@@ -717,7 +789,9 @@ def _trigger(p, L, cad_trig_rel, sear_body: Polygon) -> tuple[Polygon, list[dict
               {"feature": "safety_lug", "pin_B": p["safety_pin_B"], "gap_mm": p["safety_gap_mm"]},
               {"feature": "sear_clearance_cut", "sear_angles_deg_N": [lo, hi], "clear_mm": p["sear_clear_mm"]},
               {"feature": "sear_blade_insert", "len_mm": p["st_blade_len_below_mm"] + e, "engagement_mm": p["st_engagement_mm"],
-               "release_edge": "blade SPINE, stoned 0.1", "pocket": "square ends: ENGRAVE + FILE (±0.05)"}]
+               "release_edge": ("blade SPINE, stoned 0.1" if r_rel <= p["edge_break_mm"] + 1e-12
+                                else f"rolled release arc R{r_rel:g} tangent to the face, ground"),
+               "thick_mm": st_t, "pocket": "square ends: ENGRAVE + FILE (±0.05)"}]
     return trig, feats
 
 
@@ -783,14 +857,30 @@ def contact_features(params: dict[str, Any]) -> dict[str, Any]:
     if t_face[1] < 0:
         t_face = -t_face
     eb = float(p["edge_break_mm"])
+    r_rel, st_t, _ = _st_blade_dims(p)                      # TRIG-FIX: rolled release arc (None = edge break)
     shift = -d * p["tol_st_face_mm"]
     a = C - t_face * p["st_blade_len_below_mm"] + shift
-    b = C + t_face * (p["st_engagement_mm"] + eb) + shift
-    face0, face1 = a + t_face * eb, b - t_face * eb          # flat land between the two edge breaks
-    arc_c = b - t_face * eb + d * eb
-    spine0, spine1 = b + d * eb, b + d * (p["blade_t_mm"] - eb)
+    b = C + t_face * (p["st_engagement_mm"] + r_rel) + shift
+    face0, face1 = a + t_face * eb, b - t_face * r_rel      # flat land between the lower break and the release arc
+    arc_c = b - t_face * r_rel + d * r_rel
+    spine0, spine1 = b + d * r_rel, b + d * (st_t - eb)
     rel = lambda q, o: [float(q[0] - o[0]), float(q[1] - o[1])]
     dowel_c = L["P_t"] + np.asarray(p["tol_tail_dowel_B"], float)
+    if p.get("st_face_r_mm"):                                # TRIG-FIX: convex face arc + release arc + spine
+        g = _st_curved_face(p, C + shift, t_face, d)
+        # the chain starts 0.6 mm above the block's lower end, clear of its edge break (the roller never goes there)
+        ps0 = g["ps_a"] + 0.6 / float(p["st_face_r_mm"])
+        face0 = g["Cc"] + float(p["st_face_r_mm"]) * (-d * math.cos(ps0) + t_face * math.sin(ps0))
+        st_chain = [
+            {"type": "arc", "name": "face", "c": rel(g["Cc"], T), "r": float(p["st_face_r_mm"]), "p0": rel(face0, T),
+             "p1": rel(g["f1"], T)},
+            {"type": "arc", "name": "release_edge_break", "c": rel(g["ce"], T), "r": r_rel, "p0": rel(g["f1"], T),
+             "p1": rel(g["spine0"], T)},
+            {"type": "line", "name": "spine", "p0": rel(g["spine0"], T),
+             "p1": rel(g["spine0"] + d * (st_t - eb - float(np.dot(g["spine0"] - C - shift, d))), T)},
+        ]
+    else:
+        st_chain = None
     # nut-sear (TRIG-11): the sear nose cross dowel on the nut's catch blade insert, as _nut builds it: the blade is
     # a rectangle on the face plane through C_ns (normal d_ns, toward the dowel), from ns_blade_len_in toward the
     # pivot to out_len toward the periphery, every corner broken with edge_break_mm, shifted by tol_ns_face_mm along
@@ -817,9 +907,9 @@ def contact_features(params: dict[str, Any]) -> dict[str, Any]:
         ]},
     }, "sear_trigger": {
         "dowel": {"c_rel_sear_B": rel(dowel_c, S), "r": float(_rt(p))},
-        "blade": {"chain_rel_trigger_B": [
+        "blade": {"chain_rel_trigger_B": st_chain or [
             {"type": "line", "name": "face", "p0": rel(face0, T), "p1": rel(face1, T)},
-            {"type": "arc", "name": "release_edge_break", "c": rel(arc_c, T), "r": eb, "p0": rel(face1, T), "p1": rel(spine0, T)},
+            {"type": "arc", "name": "release_edge_break", "c": rel(arc_c, T), "r": r_rel, "p0": rel(face1, T), "p1": rel(spine0, T)},
             {"type": "line", "name": "spine", "p0": rel(spine0, T), "p1": rel(spine1, T)},
         ]},
     }}

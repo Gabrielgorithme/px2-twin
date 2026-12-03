@@ -1217,6 +1217,7 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
     # ---- latch ----
     "latch.nut_pivot_B": Cad(["nut_pivot"], _v("nut_pivot")),
     "latch.mu": NotCad("assumed", "latch friction coefficient"),
+    "latch.mu_st": NotCad("assumed", "sear-trigger friction coefficient (TRIG-CHK1; None = latch.mu at both contacts)"),
     "latch.travel_max_mm": NotCad("solver", "simulated travel window"),
     "latch.rear_curve_enabled": NotCad("model", "switch for the old rear-curve closing (STEP 2)"),
     "latch.nut_th_min_deg": NotCad("pending", "not in the CAD: no stop feature. CAD-02 (2026-12-01_asbuilt.json nut_stop_angles): NutV2 has one "
