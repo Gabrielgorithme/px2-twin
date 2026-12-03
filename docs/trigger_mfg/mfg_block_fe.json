@@ -1,0 +1,1682 @@
+{
+ "doc": "TRIG-MFG: TRIG-CHK2 pass 3's metal-only block check (docs/trigger_chk2/chk2v3_metal_block.py, unchanged solver) on\nthe TRIG-MFG block variants (docs/trigger_mfg/block_geom.py: 'lobe' rejected, 'pin' chosen): glue zero, floor and\nend wall as unilateral contacts, roller at 7 points latch -> release tangent, N_st run maxima and D12 corner maxima,\nfriction +-0.005. The capture feature (lobe arc / dowel) has no contact pairs: if a seated equilibrium exists without\nit (LCP solved, no violation), it carries nothing in service and is the backstop that replaces TRIG-FIX's lips.\nVariant 'pinhole' = 'pin' with the block's \u00d81.05 dowel hole meshed as a void (the 2D section at the roller's\nmid-plane cuts through it); the dowel itself is a hand check in the handoff.",
+ "geometry_pin": {
+  "K_fillet_R": 0.6,
+  "block_corner_chamfer": 0.65,
+  "backed_floor_u": [
+   0.909,
+   3.139
+  ],
+  "end_wall_v": [
+   0.6,
+   1.6
+  ],
+  "pin_centre_B": [
+   -198.0791,
+   -0.8558
+  ],
+  "pin_hole_d": 1.05,
+  "overlap_block_body_mm2": 0.0,
+  "least_gap_block_body_mm": 0.0,
+  "pin_hole_least_wall_mm": 0.425,
+  "roller_floor_intercept_u": [
+   1.567,
+   2.158
+  ]
+ },
+ "N_st_run_max_N": {
+  "517": 327.6,
+  "600": 380.4
+ },
+ "N_st_corner_max_N": {
+  "517": 331.8,
+  "600": 385.4
+ },
+ "levels": {
+  "lobe_L2": {
+   "n_nodes": 116940,
+   "pairs": {
+    "floor": 113,
+    "end_wall": 36
+   },
+   "floor_backed_u": [
+    0.909,
+    2.792
+   ],
+   "end_wall_v": [
+    0.958,
+    1.686
+   ],
+   "summary": {
+    "517_run_max": {
+     "floor_R_N_max": 327.59,
+     "floor_p_peak_inner_MPa": 154.3,
+     "floor_contact_len_min_mm": 0.6511,
+     "floor_contact_spans": [
+      [
+       1.061,
+       1.691
+      ],
+      [
+       1.086,
+       1.882
+      ],
+      [
+       1.086,
+       1.897
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.118,
+       2.101
+      ],
+      [
+       1.15,
+       2.292
+      ],
+      [
+       1.15,
+       2.314
+      ],
+      [
+       1.197,
+       2.542
+      ],
+      [
+       1.197,
+       2.564
+      ],
+      [
+       1.197,
+       2.591
+      ],
+      [
+       1.213,
+       2.792
+      ],
+      [
+       1.25,
+       2.792
+      ],
+      [
+       1.267,
+       2.792
+      ]
+     ],
+     "end_R_N_max": 49.38,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 2035.1,
+     "al_vm_near_p95_MPa": 482.6,
+     "lcp_viol_um_max": 0.02413
+    },
+    "517_corner_max": {
+     "floor_R_N_max": 331.79,
+     "floor_p_peak_inner_MPa": 156.3,
+     "floor_contact_len_min_mm": 0.6511,
+     "floor_contact_spans": [
+      [
+       1.061,
+       1.691
+      ],
+      [
+       1.086,
+       1.882
+      ],
+      [
+       1.086,
+       1.897
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.118,
+       2.101
+      ],
+      [
+       1.15,
+       2.292
+      ],
+      [
+       1.15,
+       2.314
+      ],
+      [
+       1.197,
+       2.542
+      ],
+      [
+       1.197,
+       2.564
+      ],
+      [
+       1.197,
+       2.591
+      ],
+      [
+       1.213,
+       2.792
+      ],
+      [
+       1.25,
+       2.792
+      ],
+      [
+       1.267,
+       2.792
+      ]
+     ],
+     "end_R_N_max": 50.01,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 2061.2,
+     "al_vm_near_p95_MPa": 488.8,
+     "lcp_viol_um_max": 0.02444
+    },
+    "600_run_max": {
+     "floor_R_N_max": 380.38,
+     "floor_p_peak_inner_MPa": 179.1,
+     "floor_contact_len_min_mm": 0.6511,
+     "floor_contact_spans": [
+      [
+       1.061,
+       1.691
+      ],
+      [
+       1.086,
+       1.882
+      ],
+      [
+       1.086,
+       1.897
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.118,
+       2.101
+      ],
+      [
+       1.15,
+       2.292
+      ],
+      [
+       1.15,
+       2.314
+      ],
+      [
+       1.197,
+       2.542
+      ],
+      [
+       1.197,
+       2.564
+      ],
+      [
+       1.197,
+       2.591
+      ],
+      [
+       1.213,
+       2.792
+      ],
+      [
+       1.25,
+       2.792
+      ],
+      [
+       1.267,
+       2.792
+      ]
+     ],
+     "end_R_N_max": 57.34,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 2363.1,
+     "al_vm_near_p95_MPa": 560.4,
+     "lcp_viol_um_max": 0.02802
+    },
+    "600_corner_max": {
+     "floor_R_N_max": 385.38,
+     "floor_p_peak_inner_MPa": 181.5,
+     "floor_contact_len_min_mm": 0.6511,
+     "floor_contact_spans": [
+      [
+       1.061,
+       1.691
+      ],
+      [
+       1.086,
+       1.882
+      ],
+      [
+       1.086,
+       1.897
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.118,
+       2.101
+      ],
+      [
+       1.15,
+       2.292
+      ],
+      [
+       1.15,
+       2.314
+      ],
+      [
+       1.197,
+       2.542
+      ],
+      [
+       1.197,
+       2.564
+      ],
+      [
+       1.197,
+       2.591
+      ],
+      [
+       1.213,
+       2.792
+      ],
+      [
+       1.25,
+       2.792
+      ],
+      [
+       1.267,
+       2.792
+      ]
+     ],
+     "end_R_N_max": 58.09,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 2394.2,
+     "al_vm_near_p95_MPa": 567.7,
+     "lcp_viol_um_max": 0.02838
+    }
+   }
+  },
+  "pin_L1": {
+   "n_nodes": 43806,
+   "pairs": {
+    "floor": 70,
+    "end_wall": 35
+   },
+   "floor_backed_u": [
+    0.917,
+    3.125
+   ],
+   "end_wall_v": [
+    0.625,
+    1.701
+   ],
+   "summary": {
+    "517_run_max": {
+     "floor_R_N_max": 327.6,
+     "floor_p_peak_inner_MPa": 138.2,
+     "floor_contact_len_min_mm": 0.7144,
+     "floor_contact_spans": [
+      [
+       1.078,
+       1.762
+      ],
+      [
+       1.078,
+       1.791
+      ],
+      [
+       1.118,
+       1.967
+      ],
+      [
+       1.118,
+       2.158
+      ],
+      [
+       1.159,
+       2.375
+      ],
+      [
+       1.159,
+       2.549
+      ],
+      [
+       1.159,
+       2.583
+      ],
+      [
+       1.191,
+       2.799
+      ],
+      [
+       1.191,
+       2.833
+      ],
+      [
+       1.216,
+       3.022
+      ],
+      [
+       1.216,
+       3.049
+      ]
+     ],
+     "end_R_N_max": 49.49,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1241.7,
+     "al_vm_near_p95_MPa": 211.6,
+     "lcp_viol_um_max": 0.01533
+    },
+    "517_corner_max": {
+     "floor_R_N_max": 331.8,
+     "floor_p_peak_inner_MPa": 139.9,
+     "floor_contact_len_min_mm": 0.7144,
+     "floor_contact_spans": [
+      [
+       1.078,
+       1.762
+      ],
+      [
+       1.078,
+       1.791
+      ],
+      [
+       1.118,
+       1.967
+      ],
+      [
+       1.118,
+       2.158
+      ],
+      [
+       1.159,
+       2.375
+      ],
+      [
+       1.159,
+       2.549
+      ],
+      [
+       1.159,
+       2.583
+      ],
+      [
+       1.191,
+       2.799
+      ],
+      [
+       1.191,
+       2.833
+      ],
+      [
+       1.216,
+       3.022
+      ],
+      [
+       1.216,
+       3.049
+      ]
+     ],
+     "end_R_N_max": 50.13,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1257.6,
+     "al_vm_near_p95_MPa": 214.3,
+     "lcp_viol_um_max": 0.01553
+    },
+    "600_run_max": {
+     "floor_R_N_max": 380.4,
+     "floor_p_peak_inner_MPa": 160.4,
+     "floor_contact_len_min_mm": 0.7144,
+     "floor_contact_spans": [
+      [
+       1.078,
+       1.762
+      ],
+      [
+       1.078,
+       1.791
+      ],
+      [
+       1.118,
+       1.967
+      ],
+      [
+       1.118,
+       2.158
+      ],
+      [
+       1.159,
+       2.375
+      ],
+      [
+       1.159,
+       2.549
+      ],
+      [
+       1.159,
+       2.583
+      ],
+      [
+       1.191,
+       2.799
+      ],
+      [
+       1.191,
+       2.833
+      ],
+      [
+       1.216,
+       3.022
+      ],
+      [
+       1.216,
+       3.049
+      ]
+     ],
+     "end_R_N_max": 57.47,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1441.8,
+     "al_vm_near_p95_MPa": 245.7,
+     "lcp_viol_um_max": 0.01781
+    },
+    "600_corner_max": {
+     "floor_R_N_max": 385.4,
+     "floor_p_peak_inner_MPa": 162.6,
+     "floor_contact_len_min_mm": 0.7144,
+     "floor_contact_spans": [
+      [
+       1.078,
+       1.762
+      ],
+      [
+       1.078,
+       1.791
+      ],
+      [
+       1.118,
+       1.967
+      ],
+      [
+       1.118,
+       2.158
+      ],
+      [
+       1.159,
+       2.375
+      ],
+      [
+       1.159,
+       2.549
+      ],
+      [
+       1.159,
+       2.583
+      ],
+      [
+       1.191,
+       2.799
+      ],
+      [
+       1.191,
+       2.833
+      ],
+      [
+       1.216,
+       3.022
+      ],
+      [
+       1.216,
+       3.049
+      ]
+     ],
+     "end_R_N_max": 58.22,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1460.7,
+     "al_vm_near_p95_MPa": 248.9,
+     "lcp_viol_um_max": 0.01804
+    }
+   }
+  },
+  "pin_L2": {
+   "n_nodes": 112284,
+   "pairs": {
+    "floor": 127,
+    "end_wall": 51
+   },
+   "floor_backed_u": [
+    0.909,
+    3.091
+   ],
+   "end_wall_v": [
+    0.625,
+    1.686
+   ],
+   "summary": {
+    "517_run_max": {
+     "floor_R_N_max": 327.6,
+     "floor_p_peak_inner_MPa": 139.0,
+     "floor_contact_len_min_mm": 0.7182,
+     "floor_contact_spans": [
+      [
+       1.061,
+       1.762
+      ],
+      [
+       1.061,
+       1.775
+      ],
+      [
+       1.086,
+       1.954
+      ],
+      [
+       1.086,
+       1.967
+      ],
+      [
+       1.118,
+       2.158
+      ],
+      [
+       1.118,
+       2.176
+      ],
+      [
+       1.15,
+       2.341
+      ],
+      [
+       1.15,
+       2.375
+      ],
+      [
+       1.176,
+       2.564
+      ],
+      [
+       1.176,
+       2.591
+      ],
+      [
+       1.197,
+       2.775
+      ],
+      [
+       1.197,
+       2.792
+      ],
+      [
+       1.197,
+       2.814
+      ],
+      [
+       1.213,
+       3.011
+      ],
+      [
+       1.213,
+       3.042
+      ]
+     ],
+     "end_R_N_max": 49.49,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1747.5,
+     "al_vm_near_p95_MPa": 226.3,
+     "lcp_viol_um_max": 0.01428
+    },
+    "517_corner_max": {
+     "floor_R_N_max": 331.8,
+     "floor_p_peak_inner_MPa": 140.8,
+     "floor_contact_len_min_mm": 0.7182,
+     "floor_contact_spans": [
+      [
+       1.061,
+       1.762
+      ],
+      [
+       1.061,
+       1.775
+      ],
+      [
+       1.086,
+       1.954
+      ],
+      [
+       1.086,
+       1.967
+      ],
+      [
+       1.118,
+       2.158
+      ],
+      [
+       1.118,
+       2.176
+      ],
+      [
+       1.15,
+       2.341
+      ],
+      [
+       1.15,
+       2.375
+      ],
+      [
+       1.176,
+       2.564
+      ],
+      [
+       1.176,
+       2.591
+      ],
+      [
+       1.197,
+       2.775
+      ],
+      [
+       1.197,
+       2.792
+      ],
+      [
+       1.197,
+       2.814
+      ],
+      [
+       1.213,
+       3.011
+      ],
+      [
+       1.213,
+       3.042
+      ]
+     ],
+     "end_R_N_max": 50.12,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1769.9,
+     "al_vm_near_p95_MPa": 229.2,
+     "lcp_viol_um_max": 0.01447
+    },
+    "600_run_max": {
+     "floor_R_N_max": 380.4,
+     "floor_p_peak_inner_MPa": 161.4,
+     "floor_contact_len_min_mm": 0.7182,
+     "floor_contact_spans": [
+      [
+       1.061,
+       1.762
+      ],
+      [
+       1.061,
+       1.775
+      ],
+      [
+       1.086,
+       1.954
+      ],
+      [
+       1.086,
+       1.967
+      ],
+      [
+       1.118,
+       2.158
+      ],
+      [
+       1.118,
+       2.176
+      ],
+      [
+       1.15,
+       2.341
+      ],
+      [
+       1.15,
+       2.375
+      ],
+      [
+       1.176,
+       2.564
+      ],
+      [
+       1.176,
+       2.591
+      ],
+      [
+       1.197,
+       2.775
+      ],
+      [
+       1.197,
+       2.792
+      ],
+      [
+       1.197,
+       2.814
+      ],
+      [
+       1.213,
+       3.011
+      ],
+      [
+       1.213,
+       3.042
+      ]
+     ],
+     "end_R_N_max": 57.46,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 2029.2,
+     "al_vm_near_p95_MPa": 262.8,
+     "lcp_viol_um_max": 0.01659
+    },
+    "600_corner_max": {
+     "floor_R_N_max": 385.4,
+     "floor_p_peak_inner_MPa": 163.6,
+     "floor_contact_len_min_mm": 0.7182,
+     "floor_contact_spans": [
+      [
+       1.061,
+       1.762
+      ],
+      [
+       1.061,
+       1.775
+      ],
+      [
+       1.086,
+       1.954
+      ],
+      [
+       1.086,
+       1.967
+      ],
+      [
+       1.118,
+       2.158
+      ],
+      [
+       1.118,
+       2.176
+      ],
+      [
+       1.15,
+       2.341
+      ],
+      [
+       1.15,
+       2.375
+      ],
+      [
+       1.176,
+       2.564
+      ],
+      [
+       1.176,
+       2.591
+      ],
+      [
+       1.197,
+       2.775
+      ],
+      [
+       1.197,
+       2.792
+      ],
+      [
+       1.197,
+       2.814
+      ],
+      [
+       1.213,
+       3.011
+      ],
+      [
+       1.213,
+       3.042
+      ]
+     ],
+     "end_R_N_max": 58.22,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 2055.9,
+     "al_vm_near_p95_MPa": 266.2,
+     "lcp_viol_um_max": 0.0168
+    }
+   }
+  },
+  "relief_L1": {
+   "n_nodes": 43532,
+   "pairs": {
+    "floor": 88,
+    "end_wall": 17
+   },
+   "floor_backed_u": [
+    0.917,
+    3.692
+   ],
+   "end_wall_v": [
+    1.201,
+    1.701
+   ],
+   "summary": {
+    "517_run_max": {
+     "floor_R_N_max": 327.6,
+     "floor_p_peak_inner_MPa": 164.7,
+     "floor_contact_len_min_mm": 0.5971,
+     "floor_contact_spans": [
+      [
+       1.046,
+       1.616
+      ],
+      [
+       1.046,
+       1.645
+      ],
+      [
+       1.078,
+       1.82
+      ],
+      [
+       1.078,
+       1.864
+      ],
+      [
+       1.118,
+       2.055
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.159,
+       2.299
+      ],
+      [
+       1.159,
+       2.5
+      ],
+      [
+       1.159,
+       2.522
+      ],
+      [
+       1.191,
+       2.799
+      ],
+      [
+       1.216,
+       3.022
+      ],
+      [
+       1.216,
+       3.049
+      ]
+     ],
+     "end_R_N_max": 49.48,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1206.3,
+     "al_vm_near_p95_MPa": 243.3,
+     "lcp_viol_um_max": 0.03062
+    },
+    "517_corner_max": {
+     "floor_R_N_max": 331.8,
+     "floor_p_peak_inner_MPa": 166.8,
+     "floor_contact_len_min_mm": 0.5971,
+     "floor_contact_spans": [
+      [
+       1.046,
+       1.616
+      ],
+      [
+       1.046,
+       1.645
+      ],
+      [
+       1.078,
+       1.82
+      ],
+      [
+       1.078,
+       1.864
+      ],
+      [
+       1.118,
+       2.055
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.159,
+       2.299
+      ],
+      [
+       1.159,
+       2.5
+      ],
+      [
+       1.159,
+       2.522
+      ],
+      [
+       1.191,
+       2.799
+      ],
+      [
+       1.216,
+       3.022
+      ],
+      [
+       1.216,
+       3.049
+      ]
+     ],
+     "end_R_N_max": 50.11,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1221.8,
+     "al_vm_near_p95_MPa": 246.4,
+     "lcp_viol_um_max": 0.03101
+    },
+    "600_run_max": {
+     "floor_R_N_max": 380.4,
+     "floor_p_peak_inner_MPa": 191.3,
+     "floor_contact_len_min_mm": 0.5971,
+     "floor_contact_spans": [
+      [
+       1.046,
+       1.616
+      ],
+      [
+       1.046,
+       1.645
+      ],
+      [
+       1.078,
+       1.82
+      ],
+      [
+       1.078,
+       1.864
+      ],
+      [
+       1.118,
+       2.055
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.159,
+       2.299
+      ],
+      [
+       1.159,
+       2.5
+      ],
+      [
+       1.159,
+       2.522
+      ],
+      [
+       1.191,
+       2.799
+      ],
+      [
+       1.216,
+       3.022
+      ],
+      [
+       1.216,
+       3.049
+      ]
+     ],
+     "end_R_N_max": 57.45,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1400.7,
+     "al_vm_near_p95_MPa": 282.5,
+     "lcp_viol_um_max": 0.03556
+    },
+    "600_corner_max": {
+     "floor_R_N_max": 385.4,
+     "floor_p_peak_inner_MPa": 193.8,
+     "floor_contact_len_min_mm": 0.5971,
+     "floor_contact_spans": [
+      [
+       1.046,
+       1.616
+      ],
+      [
+       1.046,
+       1.645
+      ],
+      [
+       1.078,
+       1.82
+      ],
+      [
+       1.078,
+       1.864
+      ],
+      [
+       1.118,
+       2.055
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.159,
+       2.299
+      ],
+      [
+       1.159,
+       2.5
+      ],
+      [
+       1.159,
+       2.522
+      ],
+      [
+       1.191,
+       2.799
+      ],
+      [
+       1.216,
+       3.022
+      ],
+      [
+       1.216,
+       3.049
+      ]
+     ],
+     "end_R_N_max": 58.21,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1419.1,
+     "al_vm_near_p95_MPa": 286.2,
+     "lcp_viol_um_max": 0.03602
+    }
+   }
+  },
+  "pinhole_L1": {
+   "n_nodes": 42986,
+   "pairs": {
+    "floor": 70,
+    "end_wall": 35
+   },
+   "floor_backed_u": [
+    0.917,
+    3.125
+   ],
+   "end_wall_v": [
+    0.625,
+    1.701
+   ],
+   "summary": {
+    "517_run_max": {
+     "floor_R_N_max": 327.6,
+     "floor_p_peak_inner_MPa": 138.1,
+     "floor_contact_len_min_mm": 0.7144,
+     "floor_contact_spans": [
+      [
+       1.078,
+       1.762
+      ],
+      [
+       1.078,
+       1.791
+      ],
+      [
+       1.118,
+       1.967
+      ],
+      [
+       1.118,
+       2.158
+      ],
+      [
+       1.159,
+       2.375
+      ],
+      [
+       1.216,
+       2.583
+      ],
+      [
+       1.216,
+       2.625
+      ],
+      [
+       1.25,
+       3.022
+      ],
+      [
+       1.25,
+       3.049
+      ],
+      [
+       1.287,
+       3.125
+      ]
+     ],
+     "end_R_N_max": 49.49,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1241.7,
+     "al_vm_near_p95_MPa": 211.6,
+     "lcp_viol_um_max": 0.02437
+    },
+    "517_corner_max": {
+     "floor_R_N_max": 331.8,
+     "floor_p_peak_inner_MPa": 139.9,
+     "floor_contact_len_min_mm": 0.7144,
+     "floor_contact_spans": [
+      [
+       1.078,
+       1.762
+      ],
+      [
+       1.078,
+       1.791
+      ],
+      [
+       1.118,
+       1.967
+      ],
+      [
+       1.118,
+       2.158
+      ],
+      [
+       1.159,
+       2.375
+      ],
+      [
+       1.216,
+       2.583
+      ],
+      [
+       1.216,
+       2.625
+      ],
+      [
+       1.25,
+       3.022
+      ],
+      [
+       1.25,
+       3.049
+      ],
+      [
+       1.287,
+       3.125
+      ]
+     ],
+     "end_R_N_max": 50.13,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1257.6,
+     "al_vm_near_p95_MPa": 214.3,
+     "lcp_viol_um_max": 0.02468
+    },
+    "600_run_max": {
+     "floor_R_N_max": 380.4,
+     "floor_p_peak_inner_MPa": 160.3,
+     "floor_contact_len_min_mm": 0.7144,
+     "floor_contact_spans": [
+      [
+       1.078,
+       1.762
+      ],
+      [
+       1.078,
+       1.791
+      ],
+      [
+       1.118,
+       1.967
+      ],
+      [
+       1.118,
+       2.158
+      ],
+      [
+       1.159,
+       2.375
+      ],
+      [
+       1.216,
+       2.583
+      ],
+      [
+       1.216,
+       2.625
+      ],
+      [
+       1.25,
+       3.022
+      ],
+      [
+       1.25,
+       3.049
+      ],
+      [
+       1.287,
+       3.125
+      ]
+     ],
+     "end_R_N_max": 57.47,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1441.8,
+     "al_vm_near_p95_MPa": 245.7,
+     "lcp_viol_um_max": 0.02829
+    },
+    "600_corner_max": {
+     "floor_R_N_max": 385.4,
+     "floor_p_peak_inner_MPa": 162.5,
+     "floor_contact_len_min_mm": 0.7144,
+     "floor_contact_spans": [
+      [
+       1.078,
+       1.762
+      ],
+      [
+       1.078,
+       1.791
+      ],
+      [
+       1.118,
+       1.967
+      ],
+      [
+       1.118,
+       2.158
+      ],
+      [
+       1.159,
+       2.375
+      ],
+      [
+       1.216,
+       2.583
+      ],
+      [
+       1.216,
+       2.625
+      ],
+      [
+       1.25,
+       3.022
+      ],
+      [
+       1.25,
+       3.049
+      ],
+      [
+       1.287,
+       3.125
+      ]
+     ],
+     "end_R_N_max": 58.22,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1460.7,
+     "al_vm_near_p95_MPa": 248.9,
+     "lcp_viol_um_max": 0.02867
+    }
+   }
+  },
+  "pinhole_L2": {
+   "n_nodes": 110270,
+   "pairs": {
+    "floor": 127,
+    "end_wall": 51
+   },
+   "floor_backed_u": [
+    0.909,
+    3.091
+   ],
+   "end_wall_v": [
+    0.625,
+    1.686
+   ],
+   "summary": {
+    "517_run_max": {
+     "floor_R_N_max": 327.6,
+     "floor_p_peak_inner_MPa": 139.0,
+     "floor_contact_len_min_mm": 0.7182,
+     "floor_contact_spans": [
+      [
+       1.061,
+       1.762
+      ],
+      [
+       1.061,
+       1.775
+      ],
+      [
+       1.061,
+       1.791
+      ],
+      [
+       1.086,
+       1.954
+      ],
+      [
+       1.086,
+       1.967
+      ],
+      [
+       1.118,
+       1.967
+      ],
+      [
+       1.118,
+       2.14
+      ],
+      [
+       1.15,
+       2.158
+      ],
+      [
+       1.15,
+       2.176
+      ],
+      [
+       1.176,
+       2.341
+      ],
+      [
+       1.176,
+       2.375
+      ],
+      [
+       1.213,
+       2.591
+      ],
+      [
+       1.213,
+       2.625
+      ],
+      [
+       1.25,
+       2.958
+      ],
+      [
+       1.25,
+       2.975
+      ],
+      [
+       1.267,
+       3.0
+      ],
+      [
+       1.287,
+       3.091
+      ]
+     ],
+     "end_R_N_max": 49.49,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1747.5,
+     "al_vm_near_p95_MPa": 226.3,
+     "lcp_viol_um_max": 0.0068
+    },
+    "517_corner_max": {
+     "floor_R_N_max": 331.8,
+     "floor_p_peak_inner_MPa": 140.7,
+     "floor_contact_len_min_mm": 0.7182,
+     "floor_contact_spans": [
+      [
+       1.061,
+       1.762
+      ],
+      [
+       1.061,
+       1.775
+      ],
+      [
+       1.061,
+       1.791
+      ],
+      [
+       1.086,
+       1.954
+      ],
+      [
+       1.086,
+       1.967
+      ],
+      [
+       1.118,
+       1.967
+      ],
+      [
+       1.118,
+       2.14
+      ],
+      [
+       1.15,
+       2.158
+      ],
+      [
+       1.15,
+       2.176
+      ],
+      [
+       1.176,
+       2.341
+      ],
+      [
+       1.176,
+       2.375
+      ],
+      [
+       1.213,
+       2.591
+      ],
+      [
+       1.213,
+       2.625
+      ],
+      [
+       1.25,
+       2.958
+      ],
+      [
+       1.25,
+       2.975
+      ],
+      [
+       1.267,
+       3.0
+      ],
+      [
+       1.287,
+       3.091
+      ]
+     ],
+     "end_R_N_max": 50.12,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 1769.9,
+     "al_vm_near_p95_MPa": 229.2,
+     "lcp_viol_um_max": 0.00689
+    },
+    "600_run_max": {
+     "floor_R_N_max": 380.4,
+     "floor_p_peak_inner_MPa": 161.4,
+     "floor_contact_len_min_mm": 0.7182,
+     "floor_contact_spans": [
+      [
+       1.061,
+       1.762
+      ],
+      [
+       1.061,
+       1.775
+      ],
+      [
+       1.061,
+       1.791
+      ],
+      [
+       1.086,
+       1.954
+      ],
+      [
+       1.086,
+       1.967
+      ],
+      [
+       1.118,
+       1.967
+      ],
+      [
+       1.118,
+       2.14
+      ],
+      [
+       1.15,
+       2.158
+      ],
+      [
+       1.15,
+       2.176
+      ],
+      [
+       1.176,
+       2.341
+      ],
+      [
+       1.176,
+       2.375
+      ],
+      [
+       1.213,
+       2.591
+      ],
+      [
+       1.213,
+       2.625
+      ],
+      [
+       1.25,
+       2.958
+      ],
+      [
+       1.25,
+       2.975
+      ],
+      [
+       1.267,
+       3.0
+      ],
+      [
+       1.287,
+       3.091
+      ]
+     ],
+     "end_R_N_max": 57.46,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 2029.2,
+     "al_vm_near_p95_MPa": 262.8,
+     "lcp_viol_um_max": 0.0079
+    },
+    "600_corner_max": {
+     "floor_R_N_max": 385.4,
+     "floor_p_peak_inner_MPa": 163.5,
+     "floor_contact_len_min_mm": 0.7182,
+     "floor_contact_spans": [
+      [
+       1.061,
+       1.762
+      ],
+      [
+       1.061,
+       1.775
+      ],
+      [
+       1.061,
+       1.791
+      ],
+      [
+       1.086,
+       1.954
+      ],
+      [
+       1.086,
+       1.967
+      ],
+      [
+       1.118,
+       1.967
+      ],
+      [
+       1.118,
+       2.14
+      ],
+      [
+       1.15,
+       2.158
+      ],
+      [
+       1.15,
+       2.176
+      ],
+      [
+       1.176,
+       2.341
+      ],
+      [
+       1.176,
+       2.375
+      ],
+      [
+       1.213,
+       2.591
+      ],
+      [
+       1.213,
+       2.625
+      ],
+      [
+       1.25,
+       2.958
+      ],
+      [
+       1.25,
+       2.975
+      ],
+      [
+       1.267,
+       3.0
+      ],
+      [
+       1.287,
+       3.091
+      ]
+     ],
+     "end_R_N_max": 58.22,
+     "end_p_peak_inner_MPa": 0.0,
+     "al_vm_near_max_MPa": 2055.9,
+     "al_vm_near_p95_MPa": 266.2,
+     "lcp_viol_um_max": 0.008
+    }
+   }
+  }
+ },
+ "reference_pass3_L2_600_run_max": {
+  "floor_p_peak_inner_MPa": 139.3,
+  "floor_contact_len_min_mm": 0.8162,
+  "end_R_N_max": 57.47,
+  "al_vm_near_p95_MPa": 242.7,
+  "source": "docs/trigger_chk2/chk2v3_metal_block.json levels.2"
+ }
+}
