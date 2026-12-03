@@ -772,8 +772,29 @@ def T40_two_hand_built_solidworks_tasks_in_a_chain_never_deadlock():
     assert c.st() == {"A": "done", "B": "done"} and {"a.txt", "b.txt"} <= c.on_main(), c.st()
 
 
+@test
+def T41_one_failing_or_hanging_shard_fails_the_whole_full_suite():
+    c = Ctx("t41", [task("A", 2), task("BAD", 2), task("SLOW", 2)],
+            {"A.builder": [W("a.txt")], "BAD.builder": [W("bad.txt")], "SLOW.builder": [W("slow.txt")]},
+            suite_shards=3, suite_timeout_s=25, merge_retries=0)
+    for k in range(4):      # enough files for three shards; test_slow hangs only once slow.txt is merged
+        open(os.path.join(c.main, "tests", f"test_more{k}.py"), "w", newline="\n").write(f"def test_more{k}():\n    assert True\n")
+    open(os.path.join(c.main, "tests", "test_slow.py"), "w", newline="\n").write(
+        "import os, time\ndef test_hangs():\n    if os.path.exists('slow.txt'):\n        time.sleep(120)\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "more test files")
+    rc, out = c.run("run", "--workers", "1", timeout=400)       # the preflight runs the sharded suite on main too
+    s = c.state()
+    assert c.st() == {"A": "done", "BAD": "needs_human", "SLOW": "needs_human"}, (c.st(), out[-600:])
+    assert "a.txt" in c.on_main() and not {"bad.txt", "slow.txt"} & c.on_main(), c.on_main()
+    bad = s["BAD"]["decision_card"]["recommendation"]
+    assert "in 3 parallel shards" in bad and "test_no_bad" in bad and " fail " in bad, bad
+    assert "timed out" in s["SLOW"]["decision_card"]["question"], s["SLOW"]["decision_card"]
+    times = json.loads(c.text("suite_durations.json") or "{}")
+    assert {"tests/test_ok.py", "tests/test_full_only.py", "tests/test_more3.py"} <= set(times), times
+
+
 def main() -> int:
-    want = [a.upper() for a in sys.argv[1:]]
+    want =[a.upper() for a in sys.argv[1:]]
     failed = []
     for fn in TESTS:
         if want and fn.__name__[:3] not in want:
