@@ -184,17 +184,33 @@ def main():
     lift6 = 442.0 * n_ns6 / 1011.5         # TRIG-CHK2's 442 N at N_ns 1011.5 (600 N, mu 0.30), on the run maximum
     res["heel_hook"] = {"600": heel_hook(lift6), "517": heel_hook(381.0 * n_ns5 / 871.6)}
     W = 6.55
+    # R9c bond lines (drag 0.30 N_ns, shear along the catch face, no wall credit):
+    #   floors: TRIG-03 segment rule at the worst top chamfer ch 0.30 (4.8686, trig03_final_tables.json)
+    #           minus the 0.3 x 45 deg chamfer on the inboard bottom corner (clears the R0.5 pocket corner)
+    #   hook face: heel step face 1.00 long minus the 0.3 x 45 deg chamfer on the inboard top corner,
+    #              parallel to the catch face, bonded, clamped by the hook (shear + compression)
+    L_trig03, ch_corner, step_len = 4.8686, 0.30, 1.00
+    L_floors = L_trig03 - ch_corner
+    L_hook_face = step_len - ch_corner
+    L_bond = L_floors + L_hook_face
     res["insert"] = {
         "width_mm": [6.55, 6.60], "tip_mm": [0.80, 0.81], "shoulder_b_mm": [0.02, 0.05],
-        "R9c_bond_alone_600_mu030_MPa": round(0.30 * n_ns6 / (W * 4.8686), 2),
-        "R9c_bond_alone_517_mu030_MPa": round(0.30 * n_ns5 / (W * 4.8686), 2),
+        "R9c_bond_len_floors_mm": round(L_floors, 4),
+        "R9c_bond_len_hook_face_mm": round(L_hook_face, 4),
+        "R9c_bond_len_total_mm": round(L_bond, 4),
+        "R9c_bond_alone_600_mu030_MPa": round(0.30 * n_ns6 / (W * L_bond), 2),
+        "R9c_bond_alone_517_mu030_MPa": round(0.30 * n_ns5 / (W * L_bond), 2),
+        "R9c_floors_only_600_mu030_MPa": round(0.30 * n_ns6 / (W * L_floors), 2),
+        "R9c_floors_only_517_mu030_MPa": round(0.30 * n_ns5 / (W * L_floors), 2),
+        "R9c_TRIG03_length_no_corner_chamfer_600_mu030_MPa": round(0.30 * n_ns6 / (W * L_trig03), 2),
         "tip_FE_517_fatigue_MPa": round(831.8 * n_ns5 / 1000 * 6.6 / W, 1),
         "tip_FE_517_with_audit_face_mesh_factor_MPa": round(831.8 * 836.9 / 843.2 * n_ns5 / 1000 * 6.6 / W, 1),
         "tip_FE_600_static_MPa": round(831.8 * n_ns6 / 1000 * 6.6 / W, 1),
         "root_lost_FE_517_MPa": round(761.5 * n_ns5 / 1000 * 6.6 / W, 1),
         "R9b_FE_shoulder_flat_0.24_600_MPa": round(0.3492 * n_ns6 / (6.4 * 0.24), 1),
         "R9b_drag_flat_0.24_600_MPa": round(0.30 * n_ns6 / (6.4 * 0.24), 1),
-        "basis": "TRIG-03 FE (h 0.45, nominal tip 0.80, r 0.12): tip_away_intact 831.8 MPa/kN, root_lost 761.5 "
+        "basis": "R9c: bond floors = TRIG-03 4.8686 (worst ch 0.30) - 0.30 inboard corner chamfer, plus the hook-face bond "
+                 "line 1.00 - 0.30 = 0.70 (parallel to the catch face, shear + compression); TRIG-03 FE (h 0.45, nominal tip 0.80, r 0.12): tip_away_intact 831.8 MPa/kN, root_lost 761.5 "
                  "MPa/kN at W 6.6, scaled to W 6.55 and the run-maximum N_ns; R9b FE reaction 349.2 N/kN "
                  "(TRIG-CHK1 restatement); flat >= 0.24 with b 0.02-0.05 (TRIG-CHK1 section 5)",
         "limits": {"R9c": 10.0, "tip_fatigue": 763.5, "static": 1000.0, "R9b": 250.0}}
