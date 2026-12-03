@@ -48,7 +48,7 @@ def run(level):
         XB = NG.C_NS + X[:, :1] * NG.T_OUT - X[:, 1:] * NG.D_NS
         near_bore = np.hypot(*(XB - NG.PIV_B).T) < F.FN.R_BORE + 0.3
         arcs = arcs_of(F.GEOMS["newD"])
-        h = float(np.min(np.diff(M.s)))
+        h = F.P.LEVELS[level][0]                  # h_min of the level (not the smallest grid gap)
         out = {"n_nodes": int(len(M.Pu)), "h_min": round(h, 4), "arcs": {}, "top_cells": []}
         masks = {}
         for name, (c, r, a0, a1) in arcs.items():

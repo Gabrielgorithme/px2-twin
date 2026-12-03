@@ -1,0 +1,590 @@
+{
+ "L1": {
+  "newD": {
+   "floor lip, under the deep floor | >0.1 mm from contact": {
+    "s1_max": 1430.0,
+    "s1_at_local": [
+     -1.689,
+     1.88
+    ],
+    "d_contact": 0.767,
+    "vm_max": 1106.9,
+    "vm_at_local": [
+     -1.689,
+     1.88
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.02_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "floor lip, under the deep floor | >0.2 mm from contact": {
+    "s1_max": 1430.0,
+    "s1_at_local": [
+     -1.689,
+     1.88
+    ],
+    "d_contact": 0.767,
+    "vm_max": 1106.9,
+    "vm_at_local": [
+     -1.689,
+     1.88
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.02_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "floor lip, under the deep floor | >0.3 mm from contact": {
+    "s1_max": 1430.0,
+    "s1_at_local": [
+     -1.689,
+     1.88
+    ],
+    "d_contact": 0.767,
+    "vm_max": 1106.9,
+    "vm_at_local": [
+     -1.689,
+     1.88
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.02_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "shoulder region to the R8 periphery | >0.1 mm from contact": {
+    "s1_max": 1495.6,
+    "s1_at_local": [
+     -1.365,
+     1.88
+    ],
+    "d_contact": 0.762,
+    "vm_max": 1146.5,
+    "vm_at_local": [
+     -1.365,
+     1.88
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.02_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "shoulder region to the R8 periphery | >0.2 mm from contact": {
+    "s1_max": 1495.6,
+    "s1_at_local": [
+     -1.365,
+     1.88
+    ],
+    "d_contact": 0.762,
+    "vm_max": 1146.5,
+    "vm_at_local": [
+     -1.365,
+     1.88
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.02_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "shoulder region to the R8 periphery | >0.3 mm from contact": {
+    "s1_max": 1495.6,
+    "s1_at_local": [
+     -1.365,
+     1.88
+    ],
+    "d_contact": 0.762,
+    "vm_max": 1146.5,
+    "vm_at_local": [
+     -1.365,
+     1.88
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.02_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "pocket end to bore | >0.1 mm from contact": {
+    "s1_max": 1251.7,
+    "s1_at_local": [
+     -3.67,
+     1.19
+    ],
+    "d_contact": 0.103,
+    "vm_max": 972.4,
+    "vm_at_local": [
+     -3.67,
+     1.19
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.0_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "pocket end to bore | >0.2 mm from contact": {
+    "s1_max": 953.8,
+    "s1_at_local": [
+     -3.71,
+     1.29
+    ],
+    "d_contact": 0.21,
+    "vm_max": 639.9,
+    "vm_at_local": [
+     -3.71,
+     1.29
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.0_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "pocket end to bore | >0.3 mm from contact": {
+    "s1_max": 750.7,
+    "s1_at_local": [
+     -3.87,
+     1.275
+    ],
+    "d_contact": 0.302,
+    "vm_max": 440.3,
+    "vm_at_local": [
+     -3.87,
+     1.275
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.0_end0.0",
+    "k": 13,
+    "fdir": 1
+   }
+  },
+  "old": {
+   "floor lip, under the deep floor | >0.1 mm from contact": {
+    "s1_max": 619.6,
+    "s1_at_local": [
+     -2.99,
+     1.385
+    ],
+    "d_contact": 0.115,
+    "vm_max": 545.2,
+    "vm_at_local": [
+     -2.99,
+     1.385
+    ],
+    "gaps": "tip0.01_deep0.0_hook0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "floor lip, under the deep floor | >0.2 mm from contact": {
+    "s1_max": 597.7,
+    "s1_at_local": [
+     -2.99,
+     1.48
+    ],
+    "d_contact": 0.21,
+    "vm_max": 522.6,
+    "vm_at_local": [
+     -2.99,
+     1.48
+    ],
+    "gaps": "tip0.01_deep0.0_hook0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "floor lip, under the deep floor | >0.3 mm from contact": {
+    "s1_max": 562.5,
+    "s1_at_local": [
+     -2.99,
+     1.587
+    ],
+    "d_contact": 0.317,
+    "vm_max": 487.2,
+    "vm_at_local": [
+     -2.99,
+     1.587
+    ],
+    "gaps": "tip0.01_deep0.0_hook0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "shoulder region to the R8 periphery | >0.1 mm from contact": {
+    "s1_max": 587.2,
+    "s1_at_local": [
+     -1.025,
+     1.385
+    ],
+    "d_contact": 0.115,
+    "vm_max": 474.7,
+    "vm_at_local": [
+     0.286,
+     2.643
+    ],
+    "gaps": "tip0.01_deep0.0_hook0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "shoulder region to the R8 periphery | >0.2 mm from contact": {
+    "s1_max": 445.0,
+    "s1_at_local": [
+     -1.125,
+     1.48
+    ],
+    "d_contact": 0.21,
+    "vm_max": 474.7,
+    "vm_at_local": [
+     0.286,
+     2.643
+    ],
+    "gaps": "tip0.01_deep0.0_hook0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "shoulder region to the R8 periphery | >0.3 mm from contact": {
+    "s1_max": 363.5,
+    "s1_at_local": [
+     -1.365,
+     1.587
+    ],
+    "d_contact": 0.317,
+    "vm_max": 474.7,
+    "vm_at_local": [
+     0.286,
+     2.643
+    ],
+    "gaps": "tip0.01_deep0.0_hook0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "pocket end to bore | >0.1 mm from contact": {
+    "s1_max": 2521.9,
+    "s1_at_local": [
+     -3.73,
+     1.23
+    ],
+    "d_contact": 0.136,
+    "vm_max": 2305.6,
+    "vm_at_local": [
+     -3.755,
+     1.21
+    ],
+    "gaps": "tip0.02_deep0.0_hook0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "pocket end to bore | >0.2 mm from contact": {
+    "s1_max": 2073.9,
+    "s1_at_local": [
+     -3.795,
+     1.17
+    ],
+    "d_contact": 0.219,
+    "vm_max": 1942.7,
+    "vm_at_local": [
+     -3.795,
+     1.17
+    ],
+    "gaps": "tip0.02_deep0.0_hook0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "pocket end to bore | >0.3 mm from contact": {
+    "s1_max": 1237.5,
+    "s1_at_local": [
+     -3.91,
+     1.255
+    ],
+    "d_contact": 0.305,
+    "vm_max": 827.1,
+    "vm_at_local": [
+     -3.91,
+     1.255
+    ],
+    "gaps": "tip0.02_deep0.0_hook0.0",
+    "k": 13,
+    "fdir": 1
+   }
+  }
+ },
+ "L2": {
+  "newD": {
+   "floor lip, under the deep floor | >0.1 mm from contact": {
+    "s1_max": 1530.4,
+    "s1_at_local": [
+     -1.65,
+     1.885
+    ],
+    "d_contact": 0.796,
+    "vm_max": 1173.6,
+    "vm_at_local": [
+     -1.65,
+     1.885
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.02_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "floor lip, under the deep floor | >0.2 mm from contact": {
+    "s1_max": 1530.4,
+    "s1_at_local": [
+     -1.65,
+     1.885
+    ],
+    "d_contact": 0.796,
+    "vm_max": 1173.6,
+    "vm_at_local": [
+     -1.65,
+     1.885
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.02_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "floor lip, under the deep floor | >0.3 mm from contact": {
+    "s1_max": 1530.4,
+    "s1_at_local": [
+     -1.65,
+     1.885
+    ],
+    "d_contact": 0.796,
+    "vm_max": 1173.6,
+    "vm_at_local": [
+     -1.65,
+     1.885
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.02_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "shoulder region to the R8 periphery | >0.1 mm from contact": {
+    "s1_max": 1547.7,
+    "s1_at_local": [
+     -1.42,
+     1.885
+    ],
+    "d_contact": 0.799,
+    "vm_max": 1185.1,
+    "vm_at_local": [
+     -1.42,
+     1.885
+    ],
+    "gaps": "tip0.0_deep0.02_hook0.02_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "shoulder region to the R8 periphery | >0.2 mm from contact": {
+    "s1_max": 1547.7,
+    "s1_at_local": [
+     -1.42,
+     1.885
+    ],
+    "d_contact": 0.799,
+    "vm_max": 1185.1,
+    "vm_at_local": [
+     -1.42,
+     1.885
+    ],
+    "gaps": "tip0.0_deep0.02_hook0.02_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "shoulder region to the R8 periphery | >0.3 mm from contact": {
+    "s1_max": 1547.7,
+    "s1_at_local": [
+     -1.42,
+     1.885
+    ],
+    "d_contact": 0.799,
+    "vm_max": 1185.1,
+    "vm_at_local": [
+     -1.42,
+     1.885
+    ],
+    "gaps": "tip0.0_deep0.02_hook0.02_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "pocket end to bore | >0.1 mm from contact": {
+    "s1_max": 1227.8,
+    "s1_at_local": [
+     -3.615,
+     1.225
+    ],
+    "d_contact": 0.101,
+    "vm_max": 944.6,
+    "vm_at_local": [
+     -3.615,
+     1.225
+    ],
+    "gaps": "tip0.0_deep0.0_hook0.0_end0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "pocket end to bore | >0.2 mm from contact": {
+    "s1_max": 940.6,
+    "s1_at_local": [
+     -3.705,
+     1.285
+    ],
+    "d_contact": 0.201,
+    "vm_max": 634.6,
+    "vm_at_local": [
+     -3.705,
+     1.285
+    ],
+    "gaps": "tip0.0_deep0.02_hook0.0_end0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "pocket end to bore | >0.3 mm from contact": {
+    "s1_max": 741.5,
+    "s1_at_local": [
+     -3.845,
+     1.295
+    ],
+    "d_contact": 0.304,
+    "vm_max": 438.3,
+    "vm_at_local": [
+     -3.845,
+     1.295
+    ],
+    "gaps": "tip0.0_deep0.02_hook0.0_end0.02",
+    "k": 13,
+    "fdir": 1
+   }
+  },
+  "old": {
+   "floor lip, under the deep floor | >0.1 mm from contact": {
+    "s1_max": 622.0,
+    "s1_at_local": [
+     -2.995,
+     1.382
+    ],
+    "d_contact": 0.112,
+    "vm_max": 547.4,
+    "vm_at_local": [
+     -2.995,
+     1.382
+    ],
+    "gaps": "tip0.01_deep0.0_hook0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "floor lip, under the deep floor | >0.2 mm from contact": {
+    "s1_max": 597.7,
+    "s1_at_local": [
+     -2.995,
+     1.485
+    ],
+    "d_contact": 0.215,
+    "vm_max": 522.4,
+    "vm_at_local": [
+     -2.995,
+     1.485
+    ],
+    "gaps": "tip0.01_deep0.0_hook0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "floor lip, under the deep floor | >0.3 mm from contact": {
+    "s1_max": 566.2,
+    "s1_at_local": [
+     -2.995,
+     1.58
+    ],
+    "d_contact": 0.31,
+    "vm_max": 490.6,
+    "vm_at_local": [
+     -2.995,
+     1.58
+    ],
+    "gaps": "tip0.01_deep0.0_hook0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "shoulder region to the R8 periphery | >0.1 mm from contact": {
+    "s1_max": 592.8,
+    "s1_at_local": [
+     -1.01,
+     1.382
+    ],
+    "d_contact": 0.112,
+    "vm_max": 496.9,
+    "vm_at_local": [
+     0.256,
+     2.685
+    ],
+    "gaps": "tip0.01_deep0.0_hook0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "shoulder region to the R8 periphery | >0.2 mm from contact": {
+    "s1_max": 438.7,
+    "s1_at_local": [
+     -1.13,
+     1.485
+    ],
+    "d_contact": 0.215,
+    "vm_max": 496.9,
+    "vm_at_local": [
+     0.256,
+     2.685
+    ],
+    "gaps": "tip0.01_deep0.0_hook0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "shoulder region to the R8 periphery | >0.3 mm from contact": {
+    "s1_max": 366.8,
+    "s1_at_local": [
+     -1.33,
+     1.58
+    ],
+    "d_contact": 0.31,
+    "vm_max": 496.9,
+    "vm_at_local": [
+     0.256,
+     2.685
+    ],
+    "gaps": "tip0.01_deep0.0_hook0.02",
+    "k": 13,
+    "fdir": 1
+   },
+   "pocket end to bore | >0.1 mm from contact": {
+    "s1_max": 2565.2,
+    "s1_at_local": [
+     -3.765,
+     1.195
+    ],
+    "d_contact": 0.181,
+    "vm_max": 2169.0,
+    "vm_at_local": [
+     -3.765,
+     1.195
+    ],
+    "gaps": "tip0.02_deep0.0_hook0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "pocket end to bore | >0.2 mm from contact": {
+    "s1_max": 2178.8,
+    "s1_at_local": [
+     -3.785,
+     1.185
+    ],
+    "d_contact": 0.204,
+    "vm_max": 1890.7,
+    "vm_at_local": [
+     -3.785,
+     1.185
+    ],
+    "gaps": "tip0.02_deep0.0_hook0.0",
+    "k": 13,
+    "fdir": 1
+   },
+   "pocket end to bore | >0.3 mm from contact": {
+    "s1_max": 1244.6,
+    "s1_at_local": [
+     -3.905,
+     1.252
+    ],
+    "d_contact": 0.303,
+    "vm_max": 816.3,
+    "vm_at_local": [
+     -3.905,
+     1.252
+    ],
+    "gaps": "tip0.02_deep0.0_hook0.0",
+    "k": 13,
+    "fdir": 1
+   }
+  }
+ }
+}

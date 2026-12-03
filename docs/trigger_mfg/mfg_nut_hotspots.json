@@ -1,0 +1,534 @@
+{
+ "L1": {
+  "newD": {
+   "n_nodes": 60731,
+   "h_min": 0.02,
+   "arcs": {
+    "pocket end R0.625": {
+     "cells_farther_than_0.0_from_contact": {
+      "s1_max": 2393.0,
+      "s1_at_local": [
+       -3.745,
+       0.945
+      ],
+      "vm_max": 1848.9,
+      "case": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ]
+     }
+    },
+    "shoulder relief R0.60": {
+     "cells_farther_than_0.0_from_contact": {
+      "s1_max": 1430.0,
+      "s1_at_local": [
+       -1.689,
+       1.88
+      ],
+      "vm_max": 1112.0,
+      "case": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       1
+      ]
+     },
+     "cells_farther_than_0.1_from_contact": {
+      "s1_max": 1430.0,
+      "s1_at_local": [
+       -1.689,
+       1.88
+      ],
+      "vm_max": 1112.0,
+      "case": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       1
+      ]
+     },
+     "cells_farther_than_0.2_from_contact": {
+      "s1_max": 1430.0,
+      "s1_at_local": [
+       -1.689,
+       1.88
+      ],
+      "vm_max": 1112.0,
+      "case": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       1
+      ]
+     },
+     "cells_farther_than_0.3_from_contact": {
+      "s1_max": 1430.0,
+      "s1_at_local": [
+       -1.689,
+       1.88
+      ],
+      "vm_max": 1112.0,
+      "case": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       1
+      ]
+     }
+    }
+   },
+   "top_cells": [
+    {
+     "vm": 1257.7,
+     "s1": -151.5,
+     "local": [
+      -11.236,
+      -10.903
+     ],
+     "d_contact": 13.415,
+     "case": [
+      "tip0.0_deep0.0_hook0.0_end0.0",
+      1.345,
+      -1
+     ]
+    },
+    {
+     "vm": 1257.7,
+     "s1": -151.5,
+     "local": [
+      -11.236,
+      -10.903
+     ],
+     "d_contact": 13.415,
+     "case": [
+      "tip0.0_deep0.0_hook0.0_end0.02",
+      1.345,
+      -1
+     ]
+    },
+    {
+     "vm": 1257.7,
+     "s1": -151.5,
+     "local": [
+      -11.236,
+      -10.903
+     ],
+     "d_contact": 13.415,
+     "case": [
+      "tip0.0_deep0.0_hook0.02_end0.0",
+      1.345,
+      -1
+     ]
+    },
+    {
+     "vm": 1257.7,
+     "s1": -151.5,
+     "local": [
+      -11.236,
+      -10.903
+     ],
+     "d_contact": 13.415,
+     "case": [
+      "tip0.0_deep0.0_hook0.02_end0.02",
+      1.345,
+      -1
+     ]
+    },
+    {
+     "vm": 1257.7,
+     "s1": -151.5,
+     "local": [
+      -11.236,
+      -10.903
+     ],
+     "d_contact": 13.415,
+     "case": [
+      "tip0.0_deep0.01_hook0.0_end0.0",
+      1.345,
+      -1
+     ]
+    },
+    {
+     "vm": 1257.7,
+     "s1": -151.5,
+     "local": [
+      -11.236,
+      -10.903
+     ],
+     "d_contact": 13.415,
+     "case": [
+      "tip0.0_deep0.01_hook0.0_end0.02",
+      1.345,
+      -1
+     ]
+    },
+    {
+     "vm": 1257.7,
+     "s1": -151.5,
+     "local": [
+      -11.236,
+      -10.903
+     ],
+     "d_contact": 13.415,
+     "case": [
+      "tip0.0_deep0.01_hook0.02_end0.0",
+      1.345,
+      -1
+     ]
+    },
+    {
+     "vm": 1257.7,
+     "s1": -151.5,
+     "local": [
+      -11.236,
+      -10.903
+     ],
+     "d_contact": 13.415,
+     "case": [
+      "tip0.0_deep0.01_hook0.02_end0.02",
+      1.345,
+      -1
+     ]
+    },
+    {
+     "vm": 1257.7,
+     "s1": -151.5,
+     "local": [
+      -11.236,
+      -10.903
+     ],
+     "d_contact": 13.415,
+     "case": [
+      "tip0.0_deep0.02_hook0.0_end0.0",
+      1.345,
+      -1
+     ]
+    },
+    {
+     "vm": 1257.7,
+     "s1": -151.5,
+     "local": [
+      -11.236,
+      -10.903
+     ],
+     "d_contact": 13.415,
+     "case": [
+      "tip0.0_deep0.02_hook0.0_end0.02",
+      1.345,
+      -1
+     ]
+    },
+    {
+     "vm": 1257.7,
+     "s1": -151.5,
+     "local": [
+      -11.236,
+      -10.903
+     ],
+     "d_contact": 13.415,
+     "case": [
+      "tip0.0_deep0.02_hook0.02_end0.0",
+      1.345,
+      -1
+     ]
+    },
+    {
+     "vm": 1257.7,
+     "s1": -151.5,
+     "local": [
+      -11.236,
+      -10.903
+     ],
+     "d_contact": 13.415,
+     "case": [
+      "tip0.0_deep0.02_hook0.02_end0.02",
+      1.345,
+      -1
+     ]
+    }
+   ]
+  },
+  "old": {
+   "n_nodes": 61549,
+   "h_min": 0.02,
+   "arcs": {
+    "pocket end R0.625": {
+     "cells_farther_than_0.0_from_contact": {
+      "s1_max": 866.6,
+      "s1_at_local": [
+       -3.35,
+       1.275
+      ],
+      "vm_max": 764.8,
+      "case": [
+       "tip0.01_deep0.0_hook0.02",
+       1.345,
+       1
+      ]
+     },
+     "cells_farther_than_0.1_from_contact": {
+      "s1_max": 720.0,
+      "s1_at_local": [
+       -3.83,
+       0.51
+      ],
+      "vm_max": 622.8,
+      "case": [
+       "tip0.02_deep0.0_hook0.0",
+       1.345,
+       1
+      ]
+     },
+     "cells_farther_than_0.2_from_contact": {
+      "s1_max": 720.0,
+      "s1_at_local": [
+       -3.83,
+       0.51
+      ],
+      "vm_max": 622.8,
+      "case": [
+       "tip0.02_deep0.0_hook0.0",
+       1.345,
+       1
+      ]
+     },
+     "cells_farther_than_0.3_from_contact": {
+      "s1_max": 112.2,
+      "s1_at_local": [
+       -3.55,
+       0.07
+      ],
+      "vm_max": 112.1,
+      "case": [
+       "tip0.0_deep0.01_hook0.02",
+       0.7173,
+       1
+      ]
+     }
+    },
+    "shoulder relief R0.60": {
+     "cells_farther_than_0.0_from_contact": {
+      "s1_max": 2014.0,
+      "s1_at_local": [
+       -0.945,
+       1.275
+      ],
+      "vm_max": 1444.0,
+      "case": [
+       "tip0.0_deep0.0_hook0.02",
+       1.345,
+       1
+      ]
+     },
+     "cells_farther_than_0.1_from_contact": {
+      "s1_max": 552.4,
+      "s1_at_local": [
+       -0.965,
+       1.385
+      ],
+      "vm_max": 389.8,
+      "case": [
+       "tip0.01_deep0.0_hook0.02",
+       1.345,
+       1
+      ]
+     },
+     "cells_farther_than_0.2_from_contact": {
+      "s1_max": 419.0,
+      "s1_at_local": [
+       -2.165,
+       1.48
+      ],
+      "vm_max": 366.1,
+      "case": [
+       "tip0.01_deep0.0_hook0.02",
+       1.345,
+       1
+      ]
+     },
+     "cells_farther_than_0.3_from_contact": {
+      "s1_max": 383.3,
+      "s1_at_local": [
+       -2.091,
+       1.587
+      ],
+      "vm_max": 330.0,
+      "case": [
+       "tip0.01_deep0.0_hook0.02",
+       1.345,
+       1
+      ]
+     }
+    }
+   },
+   "top_cells": [
+    {
+     "vm": 2305.6,
+     "s1": 2467.7,
+     "local": [
+      -3.755,
+      1.21
+     ],
+     "d_contact": 0.166,
+     "case": [
+      "tip0.02_deep0.0_hook0.0",
+      1.345,
+      1
+     ]
+    },
+    {
+     "vm": 2285.4,
+     "s1": 2446.1,
+     "local": [
+      -3.755,
+      1.21
+     ],
+     "d_contact": 0.166,
+     "case": [
+      "tip0.01_deep0.0_hook0.0",
+      1.345,
+      1
+     ]
+    },
+    {
+     "vm": 2278.2,
+     "s1": 2438.3,
+     "local": [
+      -3.755,
+      1.21
+     ],
+     "d_contact": 0.166,
+     "case": [
+      "tip0.0_deep0.0_hook0.0",
+      1.345,
+      1
+     ]
+    },
+    {
+     "vm": 2278.2,
+     "s1": 2438.3,
+     "local": [
+      -3.755,
+      1.21
+     ],
+     "d_contact": 0.166,
+     "case": [
+      "tip0.0_deep0.01_hook0.0",
+      1.345,
+      1
+     ]
+    },
+    {
+     "vm": 2274.8,
+     "s1": 2434.7,
+     "local": [
+      -3.755,
+      1.21
+     ],
+     "d_contact": 0.166,
+     "case": [
+      "tip0.02_deep0.0_hook0.02",
+      1.345,
+      1
+     ]
+    },
+    {
+     "vm": 2271.2,
+     "s1": 2430.8,
+     "local": [
+      -3.755,
+      1.21
+     ],
+     "d_contact": 0.166,
+     "case": [
+      "tip0.0_deep0.0_hook0.02",
+      1.345,
+      1
+     ]
+    },
+    {
+     "vm": 2271.2,
+     "s1": 2430.8,
+     "local": [
+      -3.755,
+      1.21
+     ],
+     "d_contact": 0.166,
+     "case": [
+      "tip0.0_deep0.01_hook0.02",
+      1.345,
+      1
+     ]
+    },
+    {
+     "vm": 2268.3,
+     "s1": 2427.7,
+     "local": [
+      -3.755,
+      1.21
+     ],
+     "d_contact": 0.166,
+     "case": [
+      "tip0.01_deep0.0_hook0.02",
+      1.345,
+      1
+     ]
+    },
+    {
+     "vm": 2133.8,
+     "s1": 2521.9,
+     "local": [
+      -3.73,
+      1.23
+     ],
+     "d_contact": 0.136,
+     "case": [
+      "tip0.02_deep0.0_hook0.0",
+      1.345,
+      1
+     ]
+    },
+    {
+     "vm": 2117.1,
+     "s1": 2502.0,
+     "local": [
+      -3.73,
+      1.23
+     ],
+     "d_contact": 0.136,
+     "case": [
+      "tip0.01_deep0.0_hook0.0",
+      1.345,
+      1
+     ]
+    },
+    {
+     "vm": 2111.1,
+     "s1": 2494.9,
+     "local": [
+      -3.73,
+      1.23
+     ],
+     "d_contact": 0.136,
+     "case": [
+      "tip0.0_deep0.0_hook0.0",
+      1.345,
+      1
+     ]
+    },
+    {
+     "vm": 2111.1,
+     "s1": 2494.9,
+     "local": [
+      -3.73,
+      1.23
+     ],
+     "d_contact": 0.136,
+     "case": [
+      "tip0.0_deep0.01_hook0.0",
+      1.345,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ "doc": "TRIG-MFG: where the 7075 stress peaks sit around the new nut pocket, and what is a real notch stress."
+}
