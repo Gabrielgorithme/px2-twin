@@ -1,0 +1,192 @@
+{
+ "task": "CAD-A",
+ "what": "cam post roots at R0.2 vs R0.25, AS-SIZE's checks",
+ "provenance": "FE simulated (assumed model, AS-SIZE); loads simulated (BAL-04, E 35; E 40 x40/35 assumed); yield 503 and S-N (240 at 1e5, Su 572) assumed handbook values",
+ "rule": "pass = yield margin >= 1.0 at 154/250/400 gr (E 35 and E 40) and 1e5-shot Goodman margin >= 1.0",
+ "roots": {
+  "post R0.25": {
+   "fe_file": "docs/as_size/cam_post_fe.json",
+   "meshes_h": [
+    0.3,
+    0.2,
+    0.15
+   ],
+   "vm_per_kN_by_mesh": [
+    557.06,
+    555.94,
+    557.36
+   ],
+   "vm_per_kN": 557.36,
+   "s1_per_kN": 253.54,
+   "normal_shots": {
+    "154 gr": {
+     "load_N": 679.0,
+     "vm_MPa": 378.4,
+     "margin": 1.33,
+     "margin_E40": 1.16
+    },
+    "250 gr": {
+     "load_N": 447.1,
+     "vm_MPa": 249.2,
+     "margin": 2.02,
+     "margin_E40": 1.77
+    },
+    "400 gr": {
+     "load_N": 270.2,
+     "vm_MPa": 150.6,
+     "margin": 3.34,
+     "margin_E40": 2.92
+    }
+   },
+   "fatigue_1e5": {
+    "s_max_MPa": 172.2,
+    "margin": 2.37
+   },
+   "dry_fire": {
+    "load_at_yield_N": 902.5,
+    "EA300_vm_MPa": 478.4,
+    "EA300_margin": 1.05,
+    "largest_EA_kN_E35": 320.0,
+    "largest_EA_kN_E40": 250.0
+   },
+   "passes_normal_shots_and_fatigue": true
+  },
+  "post R0.2": {
+   "fe_file": "docs/as_size/cam_post_fe_r02.json",
+   "meshes_h": [
+    0.3,
+    0.2,
+    0.15
+   ],
+   "vm_per_kN_by_mesh": [
+    602.33,
+    598.71,
+    603.11
+   ],
+   "vm_per_kN": 603.11,
+   "s1_per_kN": 278.35,
+   "normal_shots": {
+    "154 gr": {
+     "load_N": 679.0,
+     "vm_MPa": 409.5,
+     "margin": 1.23,
+     "margin_E40": 1.07
+    },
+    "250 gr": {
+     "load_N": 447.1,
+     "vm_MPa": 269.7,
+     "margin": 1.87,
+     "margin_E40": 1.63
+    },
+    "400 gr": {
+     "load_N": 270.2,
+     "vm_MPa": 163.0,
+     "margin": 3.09,
+     "margin_E40": 2.7
+    }
+   },
+   "fatigue_1e5": {
+    "s_max_MPa": 189.0,
+    "margin": 2.12
+   },
+   "dry_fire": {
+    "load_at_yield_N": 834.0,
+    "EA300_vm_MPa": 517.7,
+    "EA300_margin": 0.97,
+    "largest_EA_kN_E35": 280.0,
+    "largest_EA_kN_E40": 210.0
+   },
+   "passes_normal_shots_and_fatigue": true
+  },
+  "h1 R0.25": {
+   "fe_file": "docs/as_size/cam_h1_fe.json",
+   "meshes_h": [
+    0.4,
+    0.28
+   ],
+   "vm_per_kN_by_mesh": [
+    270.4,
+    268.38
+   ],
+   "vm_per_kN": 268.38,
+   "s1_per_kN": 76.43,
+   "normal_shots": {
+    "154 gr": {
+     "load_N": 1310.9,
+     "vm_MPa": 351.8,
+     "margin": 1.43,
+     "margin_E40": 1.25
+    },
+    "250 gr": {
+     "load_N": 869.2,
+     "vm_MPa": 233.3,
+     "margin": 2.16,
+     "margin_E40": 1.89
+    },
+    "400 gr": {
+     "load_N": 547.8,
+     "vm_MPa": 147.0,
+     "margin": 3.42,
+     "margin_E40": 2.99
+    }
+   },
+   "fatigue_1e5": {
+    "s_max_MPa": 100.2,
+    "margin": 4.37
+   },
+   "dry_fire": {
+    "load_at_yield_N": 1874.2,
+    "EA300_vm_MPa": 444.8,
+    "EA300_margin": 1.13,
+    "largest_EA_kN_E35": 350.0,
+    "largest_EA_kN_E40": 290.0
+   },
+   "passes_normal_shots_and_fatigue": true
+  },
+  "h1 R0.2": {
+   "fe_file": "docs/as_size/cam_h1_fe_r02.json",
+   "meshes_h": [
+    0.3,
+    0.2
+   ],
+   "vm_per_kN_by_mesh": [
+    298.82,
+    295.96
+   ],
+   "vm_per_kN": 295.96,
+   "s1_per_kN": 84.12,
+   "normal_shots": {
+    "154 gr": {
+     "load_N": 1310.9,
+     "vm_MPa": 388.0,
+     "margin": 1.3,
+     "margin_E40": 1.13
+    },
+    "250 gr": {
+     "load_N": 869.2,
+     "vm_MPa": 257.2,
+     "margin": 1.96,
+     "margin_E40": 1.71
+    },
+    "400 gr": {
+     "load_N": 547.8,
+     "vm_MPa": 162.1,
+     "margin": 3.1,
+     "margin_E40": 2.71
+    }
+   },
+   "fatigue_1e5": {
+    "s_max_MPa": 110.3,
+    "margin": 3.93
+   },
+   "dry_fire": {
+    "load_at_yield_N": 1699.6,
+    "EA300_vm_MPa": 490.5,
+    "EA300_margin": 1.03,
+    "largest_EA_kN_E35": 310.0,
+    "largest_EA_kN_E40": 230.0
+   },
+   "passes_normal_shots_and_fatigue": true
+  }
+ }
+}

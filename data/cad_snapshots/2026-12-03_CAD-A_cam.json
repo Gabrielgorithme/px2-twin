@@ -1,0 +1,308 @@
+{
+ "version": 1,
+ "task": "CAD-A",
+ "date": "2026-12-03",
+ "provenance": "from CAD: SolidWorks 33.5, LeftCam.SLDPRT after a forced rebuild; cam part frame = LeftCam x-y, origin on the axle, z_part (z_B = z_part + 23.279 in Load)",
+ "backup": "C:\\Users\\gabri\\OneDrive\\PX2\\_backups\\PX2_backup_2026-12-03_CAD-A_run2.zip",
+ "part": "Components/LeftCam.SLDPRT (MirrorLeftCam.SLDPRT = MirrorStock of it, material set separately)",
+ "material": {
+  "before": "6061-T6 (SS)",
+  "after": "7075-T6 (SN)",
+  "both_parts": true
+ },
+ "volume_mm3": {
+  "before": 7099.2373,
+  "after": 5986.1264
+ },
+ "mass_g_7075": 16.821,
+ "body_box_mm": [
+  -32.5606,
+  -32.5069,
+  -4.2,
+  16.5805,
+  29.332,
+  4.2
+ ],
+ "features_after": [
+  {
+   "name": "Front Plane",
+   "type": "RefPlane"
+  },
+  {
+   "name": "Top Plane",
+   "type": "RefPlane"
+  },
+  {
+   "name": "Right Plane",
+   "type": "RefPlane"
+  },
+  {
+   "name": "Sketch1",
+   "type": "ProfileFeature"
+  },
+  {
+   "name": "Boss-Extrude1",
+   "type": "Extrusion"
+  },
+  {
+   "name": "Sketch2",
+   "type": "ProfileFeature"
+  },
+  {
+   "name": "Boss-Extrude2",
+   "type": "ICE"
+  },
+  {
+   "name": "Sketch3",
+   "type": "ProfileFeature"
+  },
+  {
+   "name": "Sketch9",
+   "type": "ProfileFeature"
+  },
+  {
+   "name": "Boss-Extrude7",
+   "type": "ICE"
+  },
+  {
+   "name": "Sketch10",
+   "type": "ProfileFeature"
+  },
+  {
+   "name": "Sketch14",
+   "type": "ProfileFeature"
+  },
+  {
+   "name": "Axis2",
+   "type": "RefAxis"
+  },
+  {
+   "name": "Plane2",
+   "type": "RefPlane"
+  },
+  {
+   "name": "Fillet2",
+   "type": "Fillet"
+  },
+  {
+   "name": "Boss-Extrude8",
+   "type": "ICE"
+  },
+  {
+   "name": "Sketch11",
+   "type": "ProfileFeature"
+  },
+  {
+   "name": "Cut-Revolve2",
+   "type": "RevCut"
+  },
+  {
+   "name": "Cut-Revolve3",
+   "type": "RevCut"
+  },
+  {
+   "name": "Sketch4",
+   "type": "ProfileFeature"
+  },
+  {
+   "name": "CompCurve2",
+   "type": "CompositeCurve"
+  },
+  {
+   "name": "Cut-Sweep2",
+   "type": "SweepCut"
+  },
+  {
+   "name": "Sketch5",
+   "type": "ProfileFeature"
+  },
+  {
+   "name": "Boss-Extrude3",
+   "type": "ICE"
+  },
+  {
+   "name": "Plane1",
+   "type": "RefPlane"
+  },
+  {
+   "name": "Sketch6",
+   "type": "ProfileFeature"
+  },
+  {
+   "name": "Axis1",
+   "type": "RefAxis"
+  },
+  {
+   "name": "Cut-Revolve1",
+   "type": "RevCut"
+  },
+  {
+   "name": "Axis3",
+   "type": "RefAxis"
+  },
+  {
+   "name": "Axis4",
+   "type": "RefAxis"
+  },
+  {
+   "name": "Sketch15",
+   "type": "ProfileFeature"
+  },
+  {
+   "name": "Cut-Extrude3",
+   "type": "ICE"
+  },
+  {
+   "name": "Sketch12",
+   "type": "ProfileFeature"
+  },
+  {
+   "name": "Cut-Extrude2",
+   "type": "ICE"
+  },
+  {
+   "name": "Fillet1",
+   "type": "Fillet"
+  },
+  {
+   "name": "Fillet4",
+   "type": "Fillet"
+  },
+  {
+   "name": "Fillet_PostRoots",
+   "type": "Fillet"
+  }
+ ],
+ "sketches": {
+  "Sketch2": {
+   "esquisse": "Sketch2",
+   "statut": "totalement contrainte",
+   "segments": {
+    "circle": 1,
+    "arc": 3,
+    "line": 2,
+    "line de construction": 2
+   },
+   "cotes": [
+    "D1 = 11 mm (rayon) : Arc39",
+    "D2 = 4 mm (rayon) : Arc38",
+    "D3 = 1.5 mm (rayon) : Arc37",
+    "D4 = 8.5594 mm (horizontale) : Point(0.000;0.000), Arc38.centre",
+    "D5 = 12.5805 mm (verticale) : Point(0.000;0.000), Arc38.centre",
+    "D6 = 177.5 deg (angle) : Line36, Line35"
+   ],
+   "relations": [
+    "arete convertie : Arc34, Arc35",
+    "egale : Line36, Line35",
+    "tangente : Arc38, Arc37",
+    "tangente : Line33, Arc37",
+    "tangente : Line33, Arc39",
+    "tangente : Line34, Arc38",
+    "tangente : Line34, Arc39",
+    "verticale : Line35"
+   ]
+  },
+  "Sketch3": {
+   "esquisse": "Sketch3",
+   "statut": "totalement contrainte",
+   "segments": {
+    "arc": 2,
+    "line": 4,
+    "line de construction": 1
+   },
+   "cotes": [
+    "D1 = 1.49 mm (rayon) : Arc6",
+    "D2 = 9.5 mm (lineaire) : Point(0.000;0.000), Line21",
+    "D3 = 0.6 mm (lineaire) : Point(0.000;0.000), Line20",
+    "D4 = 2 mm (lineaire) : Line23, Line21",
+    "D5 = 3 mm (lineaire) : Line22, Line20"
+   ],
+   "relations": [
+    "coincidente : Point(0.000;0.000), Line24",
+    "egale : Arc7, Arc6",
+    "horizontale : Line20",
+    "horizontale : Line22",
+    "tangente : Line20, Arc6",
+    "tangente : Line21, Arc6",
+    "tangente : Line21, Arc7",
+    "tangente : Line22, Arc7",
+    "verticale : Line21",
+    "verticale : Line23",
+    "verticale : Line24"
+   ]
+  },
+  "Sketch5": {
+   "esquisse": "Sketch5",
+   "statut": "totalement contrainte",
+   "segments": {
+    "circle": 1
+   },
+   "cotes": [
+    "D1 = 8 mm (diametre) : Arc1",
+    "D2 = 8.5594 mm (horizontale) : Point(0.000;0.000), Arc1.centre",
+    "D3 = 12.5805 mm (verticale) : Point(0.000;0.000), Arc1.centre"
+   ],
+   "relations": []
+  },
+  "Sketch6": {
+   "esquisse": "Sketch6",
+   "statut": "totalement contrainte",
+   "segments": {
+    "arc": 2,
+    "line de construction": 1,
+    "line": 4
+   },
+   "cotes": [
+    "D1 = 1.49 mm (rayon) : Arc4",
+    "D2 = 8.5594 mm (lineaire) : Point(0.000;0.000), Line14",
+    "D3 = 0.6 mm (lineaire) : Point(0.000;0.000), Line17",
+    "D4 = 4.5 mm (lineaire) : Line14.debut, Line18",
+    "D5 = 3 mm (lineaire) : Line15, Line17",
+    "D6 = 2 mm (lineaire) : Line16, Line18"
+   ],
+   "relations": [
+    "egale : Arc5, Arc4",
+    "horizontale : Line15",
+    "horizontale : Line17",
+    "tangente : Line15, Arc4",
+    "tangente : Line16, Arc4",
+    "tangente : Line16, Arc5",
+    "tangente : Line17, Arc5",
+    "verticale : Line14",
+    "verticale : Line16",
+    "verticale : Line18"
+   ]
+  }
+ },
+ "sketch_dims": {
+  "Sketch2": {
+   "D1": 11.0,
+   "D2": 4.0,
+   "D3": 1.5,
+   "D4": 8.5594,
+   "D5": 12.5805,
+   "D6": 177.5
+  },
+  "Sketch3": {
+   "D1": 1.49,
+   "D2": 9.5,
+   "D3": 0.6,
+   "D4": 2.0,
+   "D5": 3.0
+  },
+  "Sketch5": {
+   "D1": 8.0,
+   "D2": 8.5594,
+   "D3": 12.5805
+  },
+  "Sketch6": {
+   "D1": 1.49,
+   "D2": 8.5594,
+   "D3": 0.6,
+   "D4": 4.5,
+   "D5": 3.0,
+   "D6": 2.0
+  }
+ },
+ "rebuild_errors": []
+}
