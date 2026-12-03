@@ -30,6 +30,12 @@ His words: "the cams don't have concave filleted grooves anymore after the previ
    - a **manufacturability check** for parts machined lying flat: profile internal corners against the tool radius (≥ R1.1, R0.6 strict minimum, DESIGN_LOCK section 6), slot widths against tool diameters, and pockets or round-ended features a flat end mill can't reach.
 4. **Run both detectors read-only on every part the agents have touched** (`docs/cad/*.md` lists them). Use copies if a check needs to modify anything. List every defect found, with part, feature, what's wrong and the likely cause.
 
+5. **Fillets and chamfers that survive a profile change** (Gabriel, 12-03 21:00): "change the boss shape and get the fillets and chamfers to work again. This last part is something [the] SolidWorks toolkit agent should take good care of."
+   - Build a helper that **records a part's fillets and chamfers** (feature, radius or size, which edges by their geometric role), and **re-applies or repairs them after a sketch or profile edit**, matching the new edges by role, not by stale IDs.
+   - It reports every fillet or chamfer that couldn't be re-applied, using the inventory diff above.
+   - Test it on a **copy of the Tensioner** in `cad_scratch`: reshape a wing boss (any plausible change), then show the fillets and chamfers come back and the inventory diff is clean.
+   - CAD-A3 uses this helper when it reshapes the real Tensioner wings along the cable force (TENS-OPT).
+
 **CAD-FIX** (a separate task, after this one) fixes them in the real CAD using your tools. Your list is its input: write it to `docs/cad/toolbox/defects_found.md`.
 
 ## Step 2: toolbox (SolidWorks, when it is free)

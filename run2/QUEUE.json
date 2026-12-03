@@ -379,13 +379,14 @@
    "needs_sw": false,
    "deps": [],
    "tests": "tests/test_line_endings.py tests/test_golden.py",
-   "title": "Optimise the cable anchor (CableKnob position, Tensioner arm length and shape): lateral vs lengthwise pull on the limbs against Tensioner strength (Gabriel 12-03); CAD-A3 waits on it",
-   "spec": "run2/specs/TENS-OPT.md. Then docs/handoffs/STR-03.md (sections 5, 6, 8), docs/handoffs/AS-SIZE.md, docs/handoffs/BAL-04.md, docs/cad/anchor_envelope.md, docs/strings/buildable.md; DESIGN_LOCK sections 0 and 6.",
+   "title": "Cable anchor: option (b) chosen (Gabriel 12-03 21:00), slot reaching (c), wing boss reshaped along the cable force, dry-fire table at R0.2",
+   "spec": "run2/specs/TENS-OPT.md, LAST SECTION FIRST ('Follow-up after Gabriel's choice'), then the rest; C:\\PX2work\run2_state\research\\coopt_plan.md; docs/handoffs/TENS-OPT.md (this branch), docs/handoffs/AS-SIZE.md, docs/handoffs/CAD-A.md; DESIGN_LOCK sections 0 and 6.",
    "acceptance": [
     "With the twin, what the cable anchor position actually changes (limb root load and strain, axle and tip loads, draw curve, stored energy, hand force, string and cable tension, dry fire, nut force), as numbers per mm of anchor move; every number labelled measured / simulated / assumed.",
     "Level A (cam D kept, only anchor and Tensioner move, cable length re-set) optimised against the Tensioner arm's strength at the rear-stop load and dry fire (AS-SIZE method), inside the anchor envelope with clearances in every pose, aluminium machinable flat (DESIGN_LOCK section 6); level B (co-optimised with the cam) estimated only, not done.",
     "Every function of the Tensioner and CableKnob listed and kept (tensioning range, cable take-up, clearances, assembly order), numbers before and after; any feature removed or moved has its purpose identified first.",
-    "docs/handoffs/TENS-OPT.md with a plain verdict (worth it or not, by how much), the sensitivity table, the trade-off curve, the recommendation, a frame-B CAD change list for CAD-A3 (or 'keep today's anchor'), and ## Decisions; needs_human in plain words if the best option reopens the cam, changes the look or lowers a margin."
+    "docs/handoffs/TENS-OPT.md with a plain verdict (worth it or not, by how much), the sensitivity table, the trade-off curve, the recommendation, a frame-B CAD change list for CAD-A3 (or 'keep today's anchor'), and ## Decisions; needs_human in plain words if the best option reopens the cam, changes the look or lowers a margin.",
+    "Option (b) finalised with a knob slot that also reaches (c); cable length and Tensioner setting for both ends; every limit (hand <= 120 N E40, hooks, nut, dry fire with the cam's real R0.2 post roots) checked at both; wing boss reshaped along the cable force line, sized (AS-SIZE method), mass <= (b)'s wing, machinable flat, every function kept; frame-B CAD change list for CAD-A3 incl. the fillets and chamfers to restore."
    ]
   },
   {
@@ -407,7 +408,8 @@
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors, sketches fully defined with design-intent dimensions.",
     "Load/Preload string sketches rebuilt on CAD-A2's poses so that no string length depends on a free part (today the Load primary kink follows a NutV2 vertex), and the -y cable is drawn to CableKnob-2 itself.",
     "Cable anchors (Tensioner, CableKnob) as STR-03 and AS-SIZE give them; string lengths read from the CAD and compared with STR-03 section 8 (differences explained).",
-    "docs/cad/CAD-A3.md and a snapshot under data/cad_snapshots/."
+    "docs/cad/CAD-A3.md and a snapshot under data/cad_snapshots/.",
+    "Tensioner wings drawn per TENS-OPT's final change list (boss along the cable force, knob slot (b) to (c)), with fillets and chamfers restored using CAD-TOOLS' fillet/chamfer helper and the inventory diff showing every one back (docs/cad/toolbox/CAD_TOOLBOX.md)."
    ]
   },
   {
