@@ -346,7 +346,12 @@ filled case did not solve (a floating piece in that mesh, residual 2.5 × 10³) 
   the root's **rear end** x −215.5 (the force line passes behind the root, so the rear end carries the in-plane
   bending). Filled, the peak sits at the fill's square inner corner (y 14.4, z 17.5, unfilleted in the model, so
   pessimistic) and at the rear end.
-- **Mesh:** element size 0.45 mm at the root and the slot (1.0 elsewhere); CONV_LINE.
+- **Mesh and confidence (not converged, read as a flag, not a sizing):** element size 0.45 mm at the root and the
+  slot (1.0 elsewhere), one mesh only; a 0.30 mm re-run of today's wing did not finish in 10 min on this PC and was
+  stopped. Today's root peak (367 MPa per kN, at B(−202.19, 16.24, 18.55)) sits 2.7 mm behind the joggle-front cusp
+  that the model leaves out (810 MPa per kN there), and the model is cut at x −216.54 and fixed at y 7.0, not at the
+  body screws. So the 4× gap to AS-SIZE's hand check is real enough to stop on, but its size is not established:
+  the root task (§13) must confirm it with a converged mesh and the real boundary before anything is re-sized.
 - **What would fix it (not done here):** the physics points at the root, not the outline: (1) a **longer root
   carried rearward along the cable force line**, into the central block behind x −216.5 (the rear-stop force line
   from the knob crosses y 17 near x −240), which turns the in-plane bending into tension; (2) a **solid root** under
