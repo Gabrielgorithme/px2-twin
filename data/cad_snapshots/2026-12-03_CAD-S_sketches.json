@@ -1,0 +1,3058 @@
+{
+ "task": "CAD-S",
+ "date": "2026-12-03",
+ "what": "Agent-made sketches fully defined with design-intent dimensions (tools/sw/define_sketch.py, sketch_define), SlotsMidOnly splines redrawn as 18 tangent arcs at 0.01 mm, MidPocket spline redrawn as 4 lines + 6 arcs containing the old pocket, Boss-FrontPinArm folded into PlateSliderV3 Sketch1. Cut-StowClearance not folded (see PlateArm.fold).",
+ "frame": "part sketch frames, mm; volumes mm3 (simulated by SolidWorks mass properties)",
+ "source": {
+  "assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM (Preload, Load)",
+  "software": "SolidWorks 2025 33.5.0 API, MSI",
+  "backup_before_edit": "OneDrive\\PX2\\_backups\\PX2_backup_2026-12-03_CAD-S_run2.zip: 179 files, testzip None, sha256 c2d4541bca7f6590f0015ec14f69758381f84feaff3eda894f57e22dc9dbbfea; no SolidWorks file newer than the zip at start"
+ },
+ "scope": {
+  "defined": {
+   "SliderBody_MidPlateV2": [
+    "Sketch1",
+    "Sketch3",
+    "Sketch7"
+   ],
+   "SliderBody_OutPlateV2": [
+    "Sketch1",
+    "Sketch9"
+   ],
+   "IgliCoating": [
+    "Sketch1",
+    "LinerRear"
+   ],
+   "PlateSliderV3": [
+    "Sketch1",
+    "Sketch_FrontPinBar",
+    "Sketch_FrontPinArm"
+   ],
+   "PlateArm": [
+    "Sketch1",
+    "Sketch_StowClearance"
+   ],
+   "PlateArm_ M": [
+    "Sketch1"
+   ],
+   "PlateMidarmV2": [
+    "Sketch1",
+    "Sketch15"
+   ],
+   "SliderBody_SlotMaster": [
+    "MidPocket",
+    "Slots",
+    "SlotsMidOnly",
+    "FrontOutline",
+    "PinPaths",
+    "FrontBolts",
+    "FrontBlock",
+    "MidRearRelief"
+   ]
+  },
+  "final_status": {
+   "SliderBody_MidPlateV2": {
+    "status": {
+     "Sketch1": 3,
+     "Sketch3": 3,
+     "Sketch7": 3
+    },
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 14452.738338547095,
+    "dirty": false
+   },
+   "SliderBody_OutPlateV2": {
+    "status": {
+     "Sketch1": 3,
+     "Sketch9": 3
+    },
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 8683.630712267966,
+    "dirty": false
+   },
+   "IgliCoating": {
+    "status": {
+     "Sketch1": 3,
+     "LinerRear": 3
+    },
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 1479.4761023987414,
+    "dirty": false
+   },
+   "PlateSliderV3": {
+    "status": {
+     "Sketch1": 3,
+     "Sketch_FrontPinBar": 3,
+     "Sketch_FrontPinArm": 3
+    },
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 669.461732628056,
+    "dirty": false
+   },
+   "PlateArm": {
+    "status": {
+     "Sketch1": 3,
+     "Sketch_StowClearance": 3
+    },
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 15459.708101957223,
+    "dirty": false
+   },
+   "PlateArm_ M": {
+    "status": {
+     "Sketch1": 3
+    },
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 15238.992341671914,
+    "dirty": false
+   },
+   "PlateMidarmV2": {
+    "status": {
+     "Sketch1": 3,
+     "Sketch15": 3
+    },
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 9166.42123284401,
+    "dirty": false
+   },
+   "FrontLock": {
+    "status": {},
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 1246.5397636004445,
+    "dirty": false
+   },
+   "FrontSpacer": {
+    "status": {},
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 534.2313272573334,
+    "dirty": false
+   },
+   "MirrorSliderBody_MidPlateV2": {
+    "status": {},
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 14452.738338547095,
+    "dirty": false
+   },
+   "MirrorSliderBody_OutPlateV2": {
+    "status": {},
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 8696.589781963992,
+    "dirty": false
+   },
+   "PlateSliderV3_M": {
+    "status": {},
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 651.2208602831502,
+    "dirty": false
+   },
+   "SliderSpacer": {
+    "status": {},
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 347.21588312454907,
+    "dirty": false
+   },
+   "ArmSpacer": {
+    "status": {},
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 1130.8003149607598,
+    "dirty": false
+   },
+   "PlateMidarmV2_M": {
+    "status": {},
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 8970.482005265882,
+    "dirty": false
+   },
+   "TriggerSpringSupport": {
+    "status": {},
+    "ww": [],
+    "bodies": 1,
+    "vol_mm3": 221.7220974204544,
+    "dirty": false
+   },
+   "SliderBody_SlotMaster": {
+    "status": {
+     "MidPocket": 3,
+     "Slots": 3,
+     "SlotsMidOnly": 3,
+     "FrontOutline": 3,
+     "PinPaths": 3,
+     "FrontBolts": 3,
+     "FrontBlock": 3,
+     "MidRearRelief": 3
+    },
+    "ww": [],
+    "bodies": 0,
+    "vol_mm3": 0
+   }
+  }
+ },
+ "parts": {
+  "SliderBody_SlotMaster": {
+   "sketches": [
+    {
+     "sketch": "Slots",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Slots",
+      "statut": "sous-contrainte",
+      "segments": {
+       "arc": 6,
+       "line": 5
+      },
+      "cotes": [],
+      "relations": []
+     },
+     "after": {
+      "esquisse": "Slots",
+      "statut": "totalement contrainte",
+      "segments": {
+       "arc": 6,
+       "line": 5
+      },
+      "cotes": [
+       "D1 = 4.2 mm (lineaire) : Line2, Line1",
+       "D2 = 4.2 mm (lineaire) : Line5, Line3",
+       "D3 = 19.166048 mm (rayon) : Arc3",
+       "D4 = 14.9 mm (rayon) : Arc5",
+       "D5 = 220.677 mm (horizontale) : Point(0.000;0.000), Arc3.centre",
+       "D6 = 169.76 mm (horizontale) : Arc3.centre, Arc1.centre",
+       "D7 = 6 mm (verticale) : Arc3.centre, Arc1.centre",
+       "D8 = 20 mm (horizontale) : Arc1.centre, Arc6.centre",
+       "D9 = 167.24 mm (horizontale) : Arc1.centre, Arc2.centre",
+       "D10 = 3 mm (horizontale) : Arc3.centre, Line3.fin",
+       "D11 = 4.823169 mm (verticale) : Arc3.centre, Arc4.fin"
+      ],
+      "relations": [
+       "egale : Arc2, Arc1",
+       "horizontale : Line1",
+       "horizontale : Line2",
+       "horizontale : Line3",
+       "horizontale : Line5",
+       "points alignes horizontalement : Point(0.000;0.000), Arc3.centre",
+       "tangente : Arc4, Arc3",
+       "tangente : Arc5, Arc4",
+       "tangente : Line1, Arc1",
+       "tangente : Line1, Arc2",
+       "tangente : Line2, Arc1",
+       "tangente : Line2, Arc2",
+       "tangente : Line3, Arc6",
+       "tangente : Line4, Arc3",
+       "tangente : Line5, Arc5",
+       "tangente : Line5, Arc6"
+      ]
+     },
+     "relations_added": [
+      "horizontale : Line1  [ligne horizontale]",
+      "horizontale : Line2  [ligne horizontale]",
+      "horizontale : Line3  [ligne horizontale]",
+      "horizontale : Line5  [ligne horizontale]",
+      "tangente : Arc1, Line2  [raccord tangent]",
+      "tangente : Arc1, Line1  [raccord tangent]",
+      "tangente : Arc2, Line1  [raccord tangent]",
+      "tangente : Arc2, Line2  [raccord tangent]",
+      "tangente : Arc3, Line4  [raccord tangent]",
+      "tangente : Arc3, Arc4  [raccord tangent]",
+      "tangente : Arc4, Arc5  [raccord tangent]",
+      "tangente : Arc5, Line5  [raccord tangent]",
+      "tangente : Arc6, Line5  [raccord tangent]",
+      "tangente : Arc6, Line3  [raccord tangent]",
+      "egale : Arc1, Arc2  [meme rayon dans le meme contour]",
+      "points alignes horizontalement : Arc3.centre, origine  [aligne sur origine]"
+     ],
+     "dimensions_added": [
+      "D1 = 4.2 mm (lineaire) : Line2, Line1  [largeur de rainure]",
+      "D2 = 4.2 mm (lineaire) : Line5, Line3  [largeur de rainure]",
+      "D3 = 19.166048 mm (rayon) : Arc3  [rayon]  << valeur non ronde",
+      "D4 = 14.9 mm (rayon) : Arc5  [rayon]",
+      "D5 = 220.677 mm (horizontale) : origine, Arc3.centre  [centre de Arc3 depuis origine]",
+      "D6 = 169.76 mm (horizontale) : Arc3.centre, Arc1.centre  [centre de Arc1 depuis Arc3.centre]",
+      "D7 = 6 mm (verticale) : Arc3.centre, Arc1.centre  [centre de Arc1 depuis Arc3.centre]",
+      "D8 = 20 mm (horizontale) : Arc1.centre, Arc6.centre  [centre de Arc6 depuis Arc1.centre]",
+      "D9 = 167.24 mm (horizontale) : Arc1.centre, Arc2.centre  [centre de Arc2 depuis Arc1.centre]",
+      "D10 = 3 mm (horizontale) : Arc3.centre, Line3.fin  [Line3.fin depuis Arc3.centre]",
+      "D11 = 4.823169 mm (verticale) : Arc3.centre, Arc4.fin  [Arc4.fin depuis Arc3.centre]  << valeur non ronde"
+     ],
+     "refused": [],
+     "near_misses": [],
+     "max_point_move_m": 2.2228841655759984e-16
+    },
+    {
+     "sketch": "FrontOutline",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "FrontOutline",
+      "statut": "sous-contrainte",
+      "segments": {
+       "arc": 4,
+       "line": 5
+      },
+      "cotes": [],
+      "relations": []
+     },
+     "after": {
+      "esquisse": "FrontOutline",
+      "statut": "totalement contrainte",
+      "segments": {
+       "arc": 4,
+       "line": 5
+      },
+      "cotes": [
+       "D1 = 11.9 mm (rayon) : Arc12",
+       "D2 = 5.133024 mm (rayon) : Arc11",
+       "D3 = 5 mm (rayon) : Arc9",
+       "D4 = 3 mm (rayon) : Arc10",
+       "D5 = 220.677 mm (horizontale) : Point(0.000;0.000), Arc12.centre",
+       "D6 = 14.21 mm (lineaire) : Arc12.centre, Line11",
+       "D7 = 23 mm (lineaire) : Arc12.centre, Line12",
+       "D8 = 15 mm (lineaire) : Line13, Line11",
+       "D9 = 3.852061 mm (verticale) : Arc12.centre, Arc11.fin",
+       "D10 = 2.833807 mm (horizontale) : Arc11.centre, Arc11.debut"
+      ],
+      "relations": [
+       "coincidente : Point(0.000;0.000), Line15",
+       "horizontale : Line12",
+       "horizontale : Line15",
+       "points alignes horizontalement : Point(0.000;0.000), Arc12.centre",
+       "tangente : Arc12, Arc11",
+       "tangente : Line12, Arc9",
+       "tangente : Line13, Arc10",
+       "tangente : Line13, Arc9",
+       "tangente : Line14, Arc10",
+       "tangente : Line14, Arc11",
+       "verticale : Line11",
+       "verticale : Line13"
+      ]
+     },
+     "relations_added": [
+      "verticale : Line11  [ligne verticale]",
+      "horizontale : Line12  [ligne horizontale]",
+      "verticale : Line13  [ligne verticale]",
+      "horizontale : Line15  [ligne horizontale]",
+      "tangente : Arc9, Line12  [raccord tangent]",
+      "tangente : Arc9, Line13  [raccord tangent]",
+      "tangente : Arc10, Line13  [raccord tangent]",
+      "tangente : Arc10, Line14  [raccord tangent]",
+      "tangente : Arc11, Line14  [raccord tangent]",
+      "tangente : Arc11, Arc12  [raccord tangent]",
+      "points alignes horizontalement : Arc12.centre, origine  [aligne sur origine]",
+      "coincidente : origine, Line15  [ligne passant par l'origine]"
+     ],
+     "dimensions_added": [
+      "D1 = 11.9 mm (rayon) : Arc12  [rayon]",
+      "D2 = 5.133024 mm (rayon) : Arc11  [rayon]  << valeur non ronde",
+      "D3 = 5 mm (rayon) : Arc9  [rayon]",
+      "D4 = 3 mm (rayon) : Arc10  [rayon]",
+      "D5 = 220.677 mm (horizontale) : origine, Arc12.centre  [centre de Arc12 depuis origine]",
+      "D6 = 14.21 mm (lineaire) : Line11, Arc12.centre  [position de Line11 depuis Arc12.centre]",
+      "D7 = 23 mm (lineaire) : Line12, Arc12.centre  [position de Line12 depuis Arc12.centre]",
+      "D8 = 15 mm (lineaire) : Line13, Line11  [position de Line13 depuis Line11]",
+      "D9 = 3.852061 mm (verticale) : Arc12.centre, Arc11.fin  [Arc11.fin depuis Arc12.centre]  << valeur non ronde",
+      "D10 = 2.833807 mm (horizontale) : Arc11.centre, Arc11.debut  [Arc11.debut depuis Arc11.centre]  << valeur non ronde"
+     ],
+     "refused": [],
+     "near_misses": [],
+     "max_point_move_m": 1.390621899160502e-16
+    },
+    {
+     "sketch": "PinPaths",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "PinPaths",
+      "statut": "sous-contrainte",
+      "segments": {
+       "arc": 1,
+       "line": 2
+      },
+      "cotes": [],
+      "relations": []
+     },
+     "after": {
+      "esquisse": "PinPaths",
+      "statut": "totalement contrainte",
+      "segments": {
+       "arc": 1,
+       "line": 2
+      },
+      "cotes": [
+       "D1 = 17 mm (rayon) : Arc1",
+       "D2 = 220.677 mm (horizontale) : Point(0.000;0.000), Arc1.centre",
+       "D3 = 6 mm (lineaire) : Arc1.centre, Line1",
+       "D4 = 164.34 mm (lineaire) : Line1.debut, Line1.fin",
+       "D5 = 168.31 mm (horizontale) : Arc1.centre, Line1.debut",
+       "D6 = 20 mm (horizontale) : Line1.debut, Line2.debut",
+       "D7 = 4.112672 mm (verticale) : Arc1.centre, Arc1.fin"
+      ],
+      "relations": [
+       "horizontale : Line1",
+       "horizontale : Line2",
+       "points alignes horizontalement : Point(0.000;0.000), Arc1.centre",
+       "tangente : Line2, Arc1"
+      ]
+     },
+     "relations_added": [
+      "horizontale : Line1  [ligne horizontale]",
+      "horizontale : Line2  [ligne horizontale]",
+      "tangente : Arc1, Line2  [raccord tangent]",
+      "points alignes horizontalement : Arc1.centre, origine  [aligne sur origine]"
+     ],
+     "dimensions_added": [
+      "D1 = 17 mm (rayon) : Arc1  [rayon]",
+      "D2 = 220.677 mm (horizontale) : origine, Arc1.centre  [centre de Arc1 depuis origine]",
+      "D3 = 6 mm (lineaire) : Line1, Arc1.centre  [position de Line1 depuis Arc1.centre]",
+      "D4 = 164.34 mm (lineaire) : Line1  [longueur de Line1]",
+      "D5 = 168.31 mm (horizontale) : Arc1.centre, Line1.debut  [Line1.debut depuis Arc1.centre]",
+      "D6 = 20 mm (horizontale) : Line1.debut, Line2.debut  [Line2.debut depuis Line1.debut]",
+      "D7 = 4.112672 mm (verticale) : Arc1.centre, Arc1.fin  [Arc1.fin depuis Arc1.centre]  << valeur non ronde"
+     ],
+     "refused": [],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    },
+    {
+     "sketch": "FrontBolts",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "FrontBolts",
+      "statut": "sous-contrainte",
+      "segments": {
+       "circle": 2
+      },
+      "cotes": [],
+      "relations": []
+     },
+     "after": {
+      "esquisse": "FrontBolts",
+      "statut": "totalement contrainte",
+      "segments": {
+       "circle": 2
+      },
+      "cotes": [
+       "D1 = 3.2 mm (diametre) : Arc1",
+       "D2 = 3.2 mm (diametre) : Arc2",
+       "D3 = 245.387 mm (horizontale) : Point(0.000;0.000), Arc2.centre",
+       "D4 = 1 mm (verticale) : Point(0.000;0.000), Arc2.centre",
+       "D5 = 0.8 mm (horizontale) : Arc2.centre, Arc1.centre",
+       "D6 = 17 mm (verticale) : Arc2.centre, Arc1.centre"
+      ],
+      "relations": []
+     },
+     "relations_added": [],
+     "dimensions_added": [
+      "D1 = 3.2 mm (diametre) : Arc1  [diametre du percage]",
+      "D2 = 3.2 mm (diametre) : Arc2  [diametre du percage]",
+      "D3 = 245.387 mm (horizontale) : origine, Arc2.centre  [centre de Arc2 depuis origine]",
+      "D4 = 1 mm (verticale) : origine, Arc2.centre  [centre de Arc2 depuis origine]",
+      "D5 = 0.8 mm (horizontale) : Arc2.centre, Arc1.centre  [centre de Arc1 depuis Arc2.centre]",
+      "D6 = 17 mm (verticale) : Arc2.centre, Arc1.centre  [centre de Arc1 depuis Arc2.centre]"
+     ],
+     "refused": [],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    },
+    {
+     "sketch": "FrontBlock",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "FrontBlock",
+      "statut": "sous-contrainte",
+      "segments": {
+       "arc": 3,
+       "line": 5
+      },
+      "cotes": [],
+      "relations": []
+     },
+     "after": {
+      "esquisse": "FrontBlock",
+      "statut": "totalement contrainte",
+      "segments": {
+       "arc": 3,
+       "line": 5
+      },
+      "cotes": [
+       "D1 = 5.8 mm (rayon) : Arc3",
+       "D2 = 4.8 mm (rayon) : Arc1",
+       "D3 = 2.8 mm (rayon) : Arc2",
+       "D4 = 238.087 mm (horizontale) : Point(0.000;0.000), Arc3.centre",
+       "D5 = 15 mm (verticale) : Point(0.000;0.000), Arc3.centre",
+       "D6 = 4.2 mm (lineaire) : Arc3.centre, Line68",
+       "D7 = 7.8 mm (lineaire) : Arc3.centre, Line65",
+       "D8 = 11.6 mm (lineaire) : Arc3.centre, Line66",
+       "D9 = 22.792254 mm (verticale) : Arc3.centre, Line67.fin",
+       "D10 = 16.388359 mm (verticale) : Arc3.centre, Arc2.centre"
+      ],
+      "relations": [
+       "colineaire : Line69, Line68",
+       "horizontale : Line65",
+       "tangente : Line65, Arc1",
+       "tangente : Line66, Arc1",
+       "tangente : Line66, Arc2",
+       "tangente : Line67, Arc2",
+       "verticale : Line66",
+       "verticale : Line68",
+       "verticale : Line69"
+      ]
+     },
+     "relations_added": [
+      "horizontale : Line65  [ligne horizontale]",
+      "verticale : Line66  [ligne verticale]",
+      "verticale : Line68  [ligne verticale]",
+      "verticale : Line69  [ligne verticale]",
+      "colineaire : Line68, Line69  [meme arete interrompue par Arc3]",
+      "tangente : Arc1, Line65  [raccord tangent]",
+      "tangente : Arc1, Line66  [raccord tangent]",
+      "tangente : Arc2, Line66  [raccord tangent]",
+      "tangente : Arc2, Line67  [raccord tangent]"
+     ],
+     "dimensions_added": [
+      "D1 = 5.8 mm (rayon) : Arc3  [rayon]",
+      "D2 = 4.8 mm (rayon) : Arc1  [rayon]",
+      "D3 = 2.8 mm (rayon) : Arc2  [rayon]",
+      "D4 = 238.087 mm (horizontale) : origine, Arc3.centre  [centre de Arc3 depuis origine]",
+      "D5 = 15 mm (verticale) : origine, Arc3.centre  [centre de Arc3 depuis origine]",
+      "D6 = 4.2 mm (lineaire) : Line68, Arc3.centre  [position de Line68 depuis Arc3.centre]",
+      "D7 = 7.8 mm (lineaire) : Line65, Arc3.centre  [position de Line65 depuis Arc3.centre]",
+      "D8 = 11.6 mm (lineaire) : Line66, Arc3.centre  [position de Line66 depuis Arc3.centre]",
+      "D9 = 22.792254 mm (verticale) : Arc3.centre, Line67.fin  [Line67.fin depuis Arc3.centre]  << valeur non ronde",
+      "D10 = 16.388359 mm (verticale) : Arc3.centre, Arc2.centre  [Arc2.centre depuis Arc3.centre]  << valeur non ronde"
+     ],
+     "refused": [],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    },
+    {
+     "sketch": "MidRearRelief",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "MidRearRelief",
+      "statut": "sous-contrainte",
+      "segments": {
+       "line": 4
+      },
+      "cotes": [],
+      "relations": []
+     },
+     "after": {
+      "esquisse": "MidRearRelief",
+      "statut": "totalement contrainte",
+      "segments": {
+       "line": 4
+      },
+      "cotes": [
+       "D1 = 60 mm (lineaire) : Point(0.000;0.000), Line1",
+       "D2 = 46.387 mm (lineaire) : Point(0.000;0.000), Line2",
+       "D3 = 60 mm (lineaire) : Point(0.000;0.000), Line3",
+       "D4 = 140.5 mm (lineaire) : Line4, Line2"
+      ],
+      "relations": [
+       "horizontale : Line1",
+       "horizontale : Line3",
+       "verticale : Line2",
+       "verticale : Line4"
+      ]
+     },
+     "relations_added": [
+      "horizontale : Line1  [ligne horizontale]",
+      "verticale : Line2  [ligne verticale]",
+      "horizontale : Line3  [ligne horizontale]",
+      "verticale : Line4  [ligne verticale]"
+     ],
+     "dimensions_added": [
+      "D1 = 60 mm (lineaire) : Line1, origine  [position de Line1 depuis origine]",
+      "D2 = 46.387 mm (lineaire) : Line2, origine  [position de Line2 depuis origine]",
+      "D3 = 60 mm (lineaire) : Line3, origine  [position de Line3 depuis origine]",
+      "D4 = 140.5 mm (lineaire) : Line4, Line2  [position de Line4 depuis Line2]"
+     ],
+     "refused": [],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    },
+    {
+     "sketch": "MidPocket",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "MidPocket",
+      "statut": "sous-contrainte",
+      "segments": {
+       "arc": 6,
+       "line": 4
+      },
+      "cotes": [],
+      "relations": []
+     },
+     "after": {
+      "esquisse": "MidPocket",
+      "statut": "totalement contrainte",
+      "segments": {
+       "arc": 6,
+       "line": 4
+      },
+      "cotes": [
+       "D1 = 30.700757 mm (rayon) : Arc1",
+       "D2 = 30.038879 mm (rayon) : Arc5",
+       "D3 = 6 mm (rayon) : Arc4",
+       "D4 = 3.3 mm (rayon) : Arc2",
+       "D5 = 0.6 mm (rayon) : Arc3",
+       "D6 = 0.5 mm (rayon) : Arc6",
+       "D7 = 216.449773 mm (horizontale) : Point(0.000;0.000), Arc1.centre",
+       "D8 = 0.713649 mm (verticale) : Point(0.000;0.000), Arc1.centre",
+       "D9 = 226.88 mm (lineaire) : Point(0.000;0.000), Line4",
+       "D10 = 23.5 mm (lineaire) : Point(0.000;0.000), Line1",
+       "D11 = 4.122936 mm (horizontale) : Arc1.centre, Arc5.centre",
+       "D12 = 4.388252 mm (verticale) : Arc1.centre, Arc5.centre",
+       "D13 = 9.526717 mm (verticale) : Arc6.centre, Arc4.fin",
+       "D14 = 3.236761 mm (horizontale) : Arc4.centre, Arc4.debut",
+       "D15 = 1.886762 mm (verticale) : Arc4.centre, Arc2.centre",
+       "D16 = 0.254016 mm (horizontale) : Arc2.centre, Arc3.fin"
+      ],
+      "relations": [
+       "horizontale : Line1",
+       "tangente : Arc2, Arc1",
+       "tangente : Arc5, Arc4",
+       "tangente : Arc6, Arc5",
+       "tangente : Line2, Arc2",
+       "tangente : Line2, Arc3",
+       "tangente : Line3, Arc3",
+       "tangente : Line3, Arc4",
+       "tangente : Line4, Arc6",
+       "verticale : Line4"
+      ]
+     },
+     "relations_added": [
+      "horizontale : Line1  [ligne horizontale]",
+      "verticale : Line4  [ligne verticale]",
+      "tangente : Arc1, Arc2  [raccord tangent]",
+      "tangente : Arc2, Line2  [raccord tangent]",
+      "tangente : Arc3, Line2  [raccord tangent]",
+      "tangente : Arc3, Line3  [raccord tangent]",
+      "tangente : Arc4, Line3  [raccord tangent]",
+      "tangente : Arc4, Arc5  [raccord tangent]",
+      "tangente : Arc5, Arc6  [raccord tangent]",
+      "tangente : Arc6, Line4  [raccord tangent]"
+     ],
+     "dimensions_added": [
+      "D1 = 30.700757 mm (rayon) : Arc1  [rayon]  << valeur non ronde",
+      "D2 = 30.038879 mm (rayon) : Arc5  [rayon]  << valeur non ronde",
+      "D3 = 6 mm (rayon) : Arc4  [rayon]",
+      "D4 = 3.3 mm (rayon) : Arc2  [rayon]",
+      "D5 = 0.6 mm (rayon) : Arc3  [rayon]",
+      "D6 = 0.5 mm (rayon) : Arc6  [rayon]",
+      "D7 = 216.449773 mm (horizontale) : origine, Arc1.centre  [centre de Arc1 depuis origine]  << valeur non ronde",
+      "D8 = 0.713649 mm (verticale) : origine, Arc1.centre  [centre de Arc1 depuis origine]  << valeur non ronde",
+      "D9 = 226.88 mm (lineaire) : Line4, origine  [position de Line4 depuis origine]",
+      "D10 = 23.5 mm (lineaire) : Line1, origine  [position de Line1 depuis origine]",
+      "D11 = 4.122936 mm (horizontale) : Arc1.centre, Arc5.centre  [Arc5.centre depuis Arc1.centre]  << valeur non ronde",
+      "D12 = 4.388252 mm (verticale) : Arc1.centre, Arc5.centre  [Arc5.centre depuis Arc1.centre]  << valeur non ronde",
+      "D13 = 9.526717 mm (verticale) : Arc6.centre, Arc4.fin  [Arc4.fin depuis Arc6.centre]  << valeur non ronde",
+      "D14 = 3.236761 mm (horizontale) : Arc4.centre, Arc4.debut  [Arc4.debut depuis Arc4.centre]  << valeur non ronde",
+      "D15 = 1.886762 mm (verticale) : Arc4.centre, Arc2.centre  [Arc2.centre depuis Arc4.centre]  << valeur non ronde",
+      "D16 = 0.254016 mm (horizontale) : Arc2.centre, Arc3.fin  [Arc3.fin depuis Arc2.centre]  << valeur non ronde"
+     ],
+     "refused": [],
+     "near_misses": [],
+     "max_point_move_m": 2.459700868878209e-16
+    }
+   ],
+   "spline_redraw_SlotsMidOnly": {
+    "tol_mm": 0.01,
+    "splines": 2,
+    "arcs": 18,
+    "max_dev_mm": 0.009986405806790971,
+    "radii_mm": [
+     12.118348396871513,
+     177.84258001334996
+    ],
+    "relations_added": [
+     "horizontale : Line1  [ligne horizontale]",
+     "horizontale : Line2  [ligne horizontale]",
+     "verticale : Line3  [ligne verticale]",
+     "tangente : Arc1, Line2  [raccord tangent]",
+     "tangente : Arc1, Line1  [raccord tangent]",
+     "tangente : Arc2, Line1  [raccord tangent]",
+     "tangente : Arc2, Line2  [raccord tangent]",
+     "tangente : Arc3, Arc13  [raccord tangent]",
+     "tangente : Arc3, Arc21  [raccord tangent]",
+     "tangente : Arc4, Line4  [raccord tangent]",
+     "tangente : Arc4, Arc5  [raccord tangent]",
+     "tangente : Arc5, Arc6  [raccord tangent]",
+     "tangente : Arc6, Arc7  [raccord tangent]",
+     "tangente : Arc7, Arc8  [raccord tangent]",
+     "tangente : Arc8, Arc9  [raccord tangent]",
+     "tangente : Arc9, Arc10  [raccord tangent]",
+     "tangente : Arc10, Arc11  [raccord tangent]",
+     "tangente : Arc11, Arc12  [raccord tangent]",
+     "tangente : Arc12, Arc13  [raccord tangent]",
+     "tangente : Arc14, Line5  [raccord tangent]",
+     "tangente : Arc14, Arc15  [raccord tangent]",
+     "tangente : Arc15, Arc16  [raccord tangent]",
+     "tangente : Arc16, Arc17  [raccord tangent]",
+     "tangente : Arc17, Arc18  [raccord tangent]",
+     "tangente : Arc18, Arc19  [raccord tangent]",
+     "tangente : Arc19, Arc20  [raccord tangent]",
+     "tangente : Arc20, Arc21  [raccord tangent]",
+     "egale : Arc1, Arc2  [meme rayon dans le meme contour]"
+    ],
+    "dimensions_added": [
+     "D1 = 4.2 mm (lineaire) : Line2, Line1  [largeur de rainure]",
+     "D2 = 177.84258 mm (rayon) : Arc21  [rayon]  << valeur non ronde",
+     "D3 = 86.368868 mm (rayon) : Arc5  [rayon]  << valeur non ronde",
+     "D4 = 65.722986 mm (rayon) : Arc20  [rayon]  << valeur non ronde",
+     "D5 = 61.587338 mm (rayon) : Arc14  [rayon]  << valeur non ronde",
+     "D6 = 53.146316 mm (rayon) : Arc6  [rayon]  << valeur non ronde",
+     "D7 = 37.674711 mm (rayon) : Arc15  [rayon]  << valeur non ronde",
+     "D8 = 36.489394 mm (rayon) : Arc13  [rayon]  << valeur non ronde",
+     "D9 = 34.93205 mm (rayon) : Arc4  [rayon]  << valeur non ronde",
+     "D10 = 31.576494 mm (rayon) : Arc11  [rayon]  << valeur non ronde",
+     "D11 = 29.80925 mm (rayon) : Arc7  [rayon]  << valeur non ronde",
+     "D12 = 27.129011 mm (rayon) : Arc16  [rayon]  << valeur non ronde",
+     "D13 = 23.896957 mm (rayon) : Arc8  [rayon]  << valeur non ronde",
+     "D14 = 22.751753 mm (rayon) : Arc12  [rayon]  << valeur non ronde",
+     "D15 = 16.956866 mm (rayon) : Arc17  [rayon]  << valeur non ronde",
+     "D16 = 16.932703 mm (rayon) : Arc9  [rayon]  << valeur non ronde",
+     "D17 = 14.16692 mm (rayon) : Arc10  [rayon]  << valeur non ronde",
+     "D18 = 13.753537 mm (rayon) : Arc18  [rayon]  << valeur non ronde",
+     "D19 = 12.118348 mm (rayon) : Arc19  [rayon]  << valeur non ronde",
+     "D20 = 2.143251 mm (rayon) : Arc3  [rayon]  << valeur non ronde",
+     "D21 = 56.237 mm (horizontale) : origine, Arc1.centre  [centre de Arc1 depuis origine]",
+     "D22 = 17 mm (verticale) : origine, Arc1.centre  [centre de Arc1 depuis origine]",
+     "D23 = 19.65 mm (horizontale) : Arc1.centre, Arc2.centre  [centre de Arc2 depuis Arc1.centre]",
+     "D24 = 129 mm (lineaire) : Line3, Arc2.centre  [position de Line3 depuis Arc2.centre]",
+     "D25 = 2.561494 mm (horizontale) : Arc2.centre, Arc21.centre  [Arc21.centre depuis Arc2.centre]  << valeur non ronde",
+     "D26 = 99.720837 mm (verticale) : Arc1.centre, Arc21.centre  [Arc21.centre depuis Arc1.centre]  << valeur non ronde",
+     "D27 = 72.343763 mm (verticale) : Arc21.centre, Arc13.centre  [Arc13.centre depuis Arc21.centre]  << valeur non ronde",
+     "D28 = 126.401339 mm (horizontale) : Arc21.centre, Arc13.centre  [Arc13.centre depuis Arc21.centre]  << valeur non ronde",
+     "D29 = 3.261489 mm (verticale) : Arc13.centre, Arc11.centre  [Arc11.centre depuis Arc13.centre]  << valeur non ronde",
+     "D30 = 3.79158 mm (horizontale) : Arc13.centre, Arc11.centre  [Arc11.centre depuis Arc13.centre]  << valeur non ronde",
+     "D31 = 4.2 mm (lineaire) : Line3  [longueur de Line3]",
+     "D32 = 2.1 mm (verticale) : Arc1.centre, Line3.debut  [Line3.debut depuis Arc1.centre]",
+     "D33 = 4.677407 mm (verticale) : Arc12.centre, Arc14.debut  [Arc14.debut depuis Arc12.centre]  << valeur non ronde",
+     "D34 = 2.469087 mm (horizontale) : Arc11.centre, Arc14.debut  [Arc14.debut depuis Arc11.centre]  << valeur non ronde",
+     "D35 = 0.017865 mm (horizontale) : Arc14.centre, Arc4.debut  [Arc4.debut depuis Arc14.centre]  << valeur non ronde",
+     "D36 = 0.457771 mm (verticale) : Arc12.centre, Arc4.debut  [Arc4.debut depuis Arc12.centre]  << valeur non ronde",
+     "D37 = 0.473508 mm (verticale) : Arc12.centre, Arc4.fin  [Arc4.fin depuis Arc12.centre]  << valeur non ronde",
+     "D38 = 1.175566 mm (horizontale) : Arc4.centre, Arc15.centre  [Arc15.centre depuis Arc4.centre]  << valeur non ronde",
+     "D39 = 0.069296 mm (horizontale) : Arc4.centre, Arc6.centre  [Arc6.centre depuis Arc4.centre]  << valeur non ronde",
+     "D40 = 2.086679 mm (horizontale) : Arc15.centre, Arc16.centre  [Arc16.centre depuis Arc15.centre]  << valeur non ronde",
+     "D41 = 0.464018 mm (horizontale) : Arc16.centre, Arc7.centre  [Arc7.centre depuis Arc16.centre]  << valeur non ronde",
+     "D42 = 1.700339 mm (verticale) : Arc11.centre, Arc8.centre  [Arc8.centre depuis Arc11.centre]  << valeur non ronde",
+     "D43 = 4.133 mm (verticale) : Arc11.centre, Arc17.centre  [Arc17.centre depuis Arc11.centre]",
+     "D44 = 1.845915 mm (horizontale) : Arc17.centre, Arc18.centre  [Arc18.centre depuis Arc17.centre]  << valeur non ronde",
+     "D45 = 0.784992 mm (horizontale) : Arc18.centre, Arc9.centre  [Arc9.centre depuis Arc18.centre]  << valeur non ronde",
+     "D46 = 0.316604 mm (verticale) : Arc9.centre, Arc19.centre  [Arc19.centre depuis Arc9.centre]  << valeur non ronde"
+    ],
+    "status_after": "totalement contrainte"
+   },
+   "midpocket_redraw": {
+    "V1": [
+     237.02448369660678,
+     23.5
+    ],
+    "cR": [
+     216.44977286815413,
+     0.7136493861376575
+    ],
+    "RR": 30.700757319198352,
+    "fn": [
+     239.89977581139928,
+     14.887529011257726
+    ],
+    "rn": 3.3,
+    "tRn": [
+     242.72396817992518,
+     16.594554923644633
+    ],
+    "tn3": [
+     242.44919950924466,
+     12.792191613876488
+    ],
+    "n3": [
+     0.7725526357107234,
+     -0.634950726479161
+    ],
+    "c3": 179.1823567483305,
+    "ft": [
+     240.47746829579435,
+     11.338116348881156
+    ],
+    "rt": 0.6,
+    "t3t": [
+     240.94099987722078,
+     10.957145912993663
+    ],
+    "tt4": [
+     240.1537921678676,
+     10.8329096939266
+    ],
+    "n4": [
+     -0.5394602132112354,
+     -0.8420110915908938
+    ],
+    "c4": -138.6748460428533,
+    "T4": [
+     238.76571406828674,
+     11.722224472594117
+    ],
+    "ck": [
+     242.00247534755414,
+     16.77429102213948
+    ],
+    "rk": 6.0,
+    "TI": [
+     237.06187123785358,
+     13.369818811765303
+    ],
+    "cI": [
+     212.32683676388368,
+     -3.674602400599703
+    ],
+    "RI": 30.038878555848214,
+    "V5": [
+     226.88,
+     22.603519007064698
+    ],
+    "xl": 226.88,
+    "fl": [
+     227.38,
+     22.896535701402666
+    ],
+    "rl": 0.5,
+    "TIl": [
+     227.13354099515166,
+     22.46149781922552
+    ],
+    "TL": [
+     226.88,
+     22.896535701402666
+    ]
+   },
+   "snaps": [
+    {
+     "sketch": "MidPocket",
+     "dim": "D1@MidPocket@SliderBody_SlotMaster.Part",
+     "old": 30.70075731919836,
+     "new": 30.7,
+     "unit": "mm",
+     "point_move_mm": 0.0012631511463441802,
+     "kept": false
+    },
+    {
+     "sketch": "MidPocket",
+     "dim": "D7@MidPocket@SliderBody_SlotMaster.Part",
+     "old": 216.44977286815413,
+     "new": 216.45,
+     "unit": "mm",
+     "point_move_mm": 0.00022713184585909652,
+     "kept": true
+    },
+    {
+     "sketch": "SlotsMidOnly",
+     "dim": "D8@SlotsMidOnly@SliderBody_SlotMaster.Part",
+     "old": 36.48939429995058,
+     "new": 36.49,
+     "unit": "mm",
+     "point_move_mm": 19.93670949501888,
+     "kept": false
+    },
+    {
+     "sketch": "SlotsMidOnly",
+     "dim": "D11@SlotsMidOnly@SliderBody_SlotMaster.Part",
+     "old": 29.809250054560103,
+     "new": 29.81,
+     "unit": "mm",
+     "point_move_mm": 0.002190211320261057,
+     "kept": false
+    },
+    {
+     "sketch": "SlotsMidOnly",
+     "dim": "D12@SlotsMidOnly@SliderBody_SlotMaster.Part",
+     "old": 27.129011021089017,
+     "new": 27.13,
+     "unit": "mm",
+     "point_move_mm": 0.0141990214094077,
+     "kept": false
+    },
+    {
+     "sketch": "SlotsMidOnly",
+     "dim": "D26@SlotsMidOnly@SliderBody_SlotMaster.Part",
+     "old": 99.72083683136131,
+     "new": 99.72,
+     "unit": "mm",
+     "point_move_mm": 2.1875214507634846,
+     "kept": false
+    },
+    {
+     "sketch": "SlotsMidOnly",
+     "dim": "D34@SlotsMidOnly@SliderBody_SlotMaster.Part",
+     "old": 2.469086953884647,
+     "new": 2.47,
+     "unit": "mm",
+     "point_move_mm": 0.04817477676578881,
+     "kept": false
+    },
+    {
+     "sketch": "SlotsMidOnly",
+     "dim": "D39@SlotsMidOnly@SliderBody_SlotMaster.Part",
+     "old": 0.0692957922293902,
+     "new": 0.07,
+     "unit": "mm",
+     "point_move_mm": 0.0044584272507613215,
+     "kept": false
+    },
+    {
+     "sketch": "SlotsMidOnly",
+     "dim": "D42@SlotsMidOnly@SliderBody_SlotMaster.Part",
+     "old": 1.7003385723811988,
+     "new": 1.7,
+     "unit": "mm",
+     "point_move_mm": 0.009557413096227362,
+     "kept": false
+    }
+   ],
+   "body": "none (master of sketches only)",
+   "rebuild_errors_after": []
+  },
+  "SliderBody_MidPlateV2": {
+   "sketches": [
+    {
+     "sketch": "Sketch1",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch1",
+      "statut": "sous-contrainte",
+      "segments": {
+       "circle": 3,
+       "line": 4,
+       "line de construction": 1
+      },
+      "cotes": [
+       "D2 = 6 mm (lineaire) : Arc51.centre, Line35",
+       "D5 = 3 mm (diametre) : Arc51",
+       "D8 = 3 mm (diametre) : Arc58",
+       "D9 = 3 mm (diametre) : Arc59",
+       "D10 = 20 mm (lineaire) : Arc59.centre, Line35",
+       "D11 = 6 mm (lineaire) : Arc59.centre, Line34",
+       "D12 = 43.9 mm (horizontale) : Arc58.centre, Arc51.centre",
+       "D7 = 236 mm (lineaire) : Line35.fin, Line36.fin",
+       "D23 = 16 mm (verticale) : Arc58.centre, Line34.debut"
+      ],
+      "relations": [
+       "coincidente : Point(0.000;0.000), Line34.debut",
+       "horizontale : Line34",
+       "horizontale : Line36",
+       "verticale : Line35",
+       "verticale : Line37"
+      ]
+     },
+     "after": {
+      "esquisse": "Sketch1",
+      "statut": "totalement contrainte",
+      "segments": {
+       "circle": 3,
+       "line": 4,
+       "line de construction": 1
+      },
+      "cotes": [
+       "D2 = 6 mm (lineaire) : Arc51.centre, Line35",
+       "D5 = 3 mm (diametre) : Arc51",
+       "D8 = 3 mm (diametre) : Arc58",
+       "D9 = 3 mm (diametre) : Arc59",
+       "D10 = 20 mm (lineaire) : Arc59.centre, Line35",
+       "D11 = 6 mm (lineaire) : Arc59.centre, Line34",
+       "D12 = 43.9 mm (horizontale) : Arc58.centre, Arc51.centre",
+       "D7 = 236 mm (lineaire) : Line35.fin, Line36.fin",
+       "D23 = 16 mm (verticale) : Arc58.centre, Line34.debut",
+       "D3 = 7 mm (lineaire) : Arc58.centre, Line36",
+       "D4 = 10 mm (verticale) : Arc58.centre, Arc51.centre",
+       "D6 = 0.784555 mm (horizontale) : Arc51.centre, Point(6.785;12.728)",
+       "D13 = 3.272078 mm (verticale) : Arc58.centre, Point(6.785;12.728)",
+       "D14 = 18.237248 mm (horizontale) : Point(0.000;0.000), Point(18.237;0.000)",
+       "D15 = 2 mm (verticale) : Arc58.centre, Point(-48.443;18.000)",
+       "D16 = 54.443367 mm (horizontale) : Arc51.centre, Point(-48.443;18.000)",
+       "D17 = 75.735042 deg (angle) : Line43, Line34",
+       "D18 = 210.026761 mm (lineaire) : Point(0.000;0.000), Line43"
+      ],
+      "relations": [
+       "coincidente : Line34, Point(18.237;0.000)",
+       "coincidente : Point(0.000;0.000), Line34.debut",
+       "horizontale : Line34",
+       "horizontale : Line36",
+       "points alignes horizontalement : Point(0.000;0.000), Point(18.237;0.000)",
+       "verticale : Line35",
+       "verticale : Line37"
+      ]
+     },
+     "relations_added": [
+      "coincidente : Point(18.237;0.000), Line34  [extremite posee sur le segment]",
+      "points alignes horizontalement : Point(18.237;0.000), origine  [aligne sur origine]"
+     ],
+     "dimensions_added": [
+      "D3 = 7 mm (lineaire) : Line36, Arc58.centre  [position de Line36 depuis Arc58.centre]",
+      "D4 = 10 mm (verticale) : Arc58.centre, Arc51.centre  [centre de Arc51 depuis Arc58.centre]",
+      "D6 = 0.784555 mm (horizontale) : Arc51.centre, Point(6.785;12.728)  [Point(6.785;12.728) (point isole : a supprimer ?) depuis Arc51.centre]  << valeur non ronde",
+      "D13 = 3.272078 mm (verticale) : Arc58.centre, Point(6.785;12.728)  [Point(6.785;12.728) (point isole : a supprimer ?) depuis Arc58.centre]  << valeur non ronde",
+      "D14 = 18.237248 mm (horizontale) : origine, Point(18.237;0.000)  [Point(18.237;0.000) (point isole : a supprimer ?) depuis origine]  << valeur non ronde",
+      "D15 = 2 mm (verticale) : Arc58.centre, Point(-48.443;18.000)  [Point(-48.443;18.000) (point isole : a supprimer ?) depuis Arc58.centre]",
+      "D16 = 54.443367 mm (horizontale) : Arc51.centre, Point(-48.443;18.000)  [Point(-48.443;18.000) (point isole : a supprimer ?) depuis Arc51.centre]  << valeur non ronde",
+      "D17 = 75.735042 deg (angle) : Line43, Line34  [angle de Line43 avec Line34 (droite libre : a supprimer ?)]  << valeur non ronde",
+      "D18 = 210.026761 mm (lineaire) : origine, Line43  [distance de l'origine a Line43 (droite libre : a supprimer ?)]  << valeur non ronde"
+     ],
+     "refused": [
+      "relation horizontale (Line36) : non ajoutee par SolidWorks"
+     ],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    },
+    {
+     "sketch": "Sketch3",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch3",
+      "statut": "sous-contrainte",
+      "segments": {
+       "circle de construction": 1,
+       "arc": 1,
+       "circle": 1
+      },
+      "cotes": [
+       "D2 = 3.1 mm (diametre) : Arc5",
+       "D3 = 12.3 mm (diametre) : Arc1"
+      ],
+      "relations": [
+       "coincidente : Arc4, Point(-14.117;217.173)",
+       "tangente : Line2, Arc1",
+       "tangente : Line5, Arc1"
+      ]
+     },
+     "after": {
+      "esquisse": "Sketch3",
+      "statut": "totalement contrainte",
+      "segments": {
+       "circle de construction": 1,
+       "arc": 1,
+       "circle": 1
+      },
+      "cotes": [
+       "D2 = 3.1 mm (diametre) : Arc5",
+       "D3 = 12.3 mm (diametre) : Arc1",
+       "D1 = 53.850332 mm (rayon) : Arc4",
+       "D4 = 45.144082 mm (horizontale) : Arc1.centre, Arc4.centre",
+       "D5 = 45.861484 mm (verticale) : Arc1.centre, Arc4.centre",
+       "D6 = 48.756132 mm (horizontale) : Arc4.centre, Arc4.fin",
+       "D7 = 2.73341 mm (horizontale) : Arc1.centre, Point(-14.117;217.173)",
+       "D8 = 40.874024 mm (horizontale) : Arc4.centre, Arc4.debut",
+       "D9 = 13.133001 mm (verticale) : Arc4.fin, Point(-13.578;219.984)",
+       "D10 = 3.272002 mm (horizontale) : Arc1.centre, Point(-13.578;219.984)"
+      ],
+      "relations": [
+       "coincidente : Arc4, Point(-14.117;217.173)",
+       "tangente : Line2, Arc1",
+       "tangente : Line5, Arc1"
+      ]
+     },
+     "relations_added": [],
+     "dimensions_added": [
+      "D1 = 53.850332 mm (rayon) : Arc4  [rayon]  << valeur non ronde",
+      "D4 = 45.144082 mm (horizontale) : Arc1.centre, Arc4.centre  [centre de Arc4 depuis Arc1.centre]  << valeur non ronde",
+      "D5 = 45.861484 mm (verticale) : Arc1.centre, Arc4.centre  [centre de Arc4 depuis Arc1.centre]  << valeur non ronde",
+      "D6 = 48.756132 mm (horizontale) : Arc4.centre, Arc4.fin  [Arc4.fin depuis Arc4.centre]  << valeur non ronde",
+      "D7 = 2.73341 mm (horizontale) : Arc1.centre, Point(-14.117;217.173)  [Point(-14.117;217.173) (point isole : a supprimer ?) depuis Arc1.centre]  << valeur non ronde",
+      "D8 = 40.874024 mm (horizontale) : Arc4.centre, Arc4.debut  [Arc4.debut depuis Arc4.centre]  << valeur non ronde",
+      "D9 = 13.133001 mm (verticale) : Arc4.fin, Point(-13.578;219.984)  [Point(-13.578;219.984) (point isole : a supprimer ?) depuis Arc4.fin]",
+      "D10 = 3.272002 mm (horizontale) : Arc1.centre, Point(-13.578;219.984)  [Point(-13.578;219.984) (point isole : a supprimer ?) depuis Arc1.centre]  << valeur non ronde"
+     ],
+     "refused": [
+      "relation coincidente (Point(-14.117;217.173), Arc4) : non ajoutee par SolidWorks"
+     ],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    },
+    {
+     "sketch": "Sketch7",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch7",
+      "statut": "sous-contrainte",
+      "segments": {
+       "circle": 2
+      },
+      "cotes": [
+       "D1 = 16 mm (verticale) : Arc1.centre, Point(-12.724;54.125)",
+       "D3 = 3.1 mm (diametre) : Arc1",
+       "D4 = 3.1 mm (diametre) : Arc2",
+       "D5 = 4 mm (lineaire) : Arc2.centre, Line2",
+       "D6 = 20 mm (lineaire) : Arc2.centre, Line3"
+      ],
+      "relations": [
+       "fixe : Point(-12.724;54.125)"
+      ]
+     },
+     "after": {
+      "esquisse": "Sketch7",
+      "statut": "totalement contrainte",
+      "segments": {
+       "circle": 2
+      },
+      "cotes": [
+       "D1 = 16 mm (verticale) : Arc1.centre, Point(-12.724;54.125)",
+       "D3 = 3.1 mm (diametre) : Arc1",
+       "D4 = 3.1 mm (diametre) : Arc2",
+       "D5 = 4 mm (lineaire) : Arc2.centre, Line2",
+       "D6 = 20 mm (lineaire) : Arc2.centre, Line3",
+       "D2 = 6.6 mm (horizontale) : Arc2.centre, Arc1.centre"
+      ],
+      "relations": [
+       "fixe : Point(-12.724;54.125)"
+      ]
+     },
+     "relations_added": [],
+     "dimensions_added": [
+      "D2 = 6.6 mm (horizontale) : Arc2.centre, Arc1.centre  [centre de Arc1 depuis Arc2.centre]"
+     ],
+     "refused": [],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    }
+   ],
+   "snaps": [
+    {
+     "sketch": "Sketch3",
+     "dim": "D1@Sketch3@SliderBody_MidPlateV2.Part",
+     "old": 53.85033162835208,
+     "new": 53.85,
+     "unit": "mm",
+     "point_move_mm": 0.0007811254192635619,
+     "kept": true
+    }
+   ],
+   "rebuild_only_volume_change_mm3": 0.0,
+   "define_max_point_move_m": 0.0,
+   "define_volume_change_mm3": -0.0,
+   "snap_volume_change_mm3": 0.0,
+   "rebuild_errors_after": [],
+   "children": [
+    {
+     "part": "MirrorSliderBody_MidPlateV2.SLDPRT",
+     "volume_before_mm3": 14452.738339,
+     "change_mm3": 0.0,
+     "bodies": [
+      1,
+      1
+     ],
+     "errors_after": []
+    }
+   ]
+  },
+  "SliderBody_OutPlateV2": {
+   "sketches": [
+    {
+     "sketch": "Sketch1",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch1",
+      "statut": "sous-contrainte",
+      "segments": {
+       "circle": 3,
+       "line": 4
+      },
+      "cotes": [
+       "D4 = 6 mm (lineaire) : Arc3.centre, Line2",
+       "D9 = 3 mm (diametre) : Arc3",
+       "D13 = 3 mm (diametre) : Arc13",
+       "D14 = 3 mm (diametre) : Arc14",
+       "D15 = 20 mm (lineaire) : Arc14.centre, Line2",
+       "D16 = 6 mm (lineaire) : Arc14.centre, Line1",
+       "D19 = 43.9 mm (horizontale) : Arc13.centre, Arc3.centre",
+       "D10 = 236 mm (lineaire) : Line2.fin, Line3.fin",
+       "D24 = 16 mm (verticale) : Line1.debut, Arc13.centre"
+      ],
+      "relations": [
+       "coincidente : Point(0.000;0.000), Line1.debut",
+       "horizontale : Line1",
+       "horizontale : Line3",
+       "verticale : Line2",
+       "verticale : Line4"
+      ]
+     },
+     "after": {
+      "esquisse": "Sketch1",
+      "statut": "totalement contrainte",
+      "segments": {
+       "circle": 3,
+       "line": 4
+      },
+      "cotes": [
+       "D4 = 6 mm (lineaire) : Arc3.centre, Line2",
+       "D9 = 3 mm (diametre) : Arc3",
+       "D13 = 3 mm (diametre) : Arc13",
+       "D14 = 3 mm (diametre) : Arc14",
+       "D15 = 20 mm (lineaire) : Arc14.centre, Line2",
+       "D16 = 6 mm (lineaire) : Arc14.centre, Line1",
+       "D19 = 43.9 mm (horizontale) : Arc13.centre, Arc3.centre",
+       "D10 = 236 mm (lineaire) : Line2.fin, Line3.fin",
+       "D24 = 16 mm (verticale) : Line1.debut, Arc13.centre",
+       "D3 = 7 mm (lineaire) : Arc13.centre, Line3",
+       "D5 = 10 mm (verticale) : Arc13.centre, Arc3.centre",
+       "D6 = 8 mm (verticale) : Arc13.centre, Point(63.500;24.000)",
+       "D7 = 13.6 mm (horizontale) : Arc13.centre, Point(63.500;24.000)",
+       "D8 = 2.727922 mm (verticale) : Arc13.centre, Point(118.728;18.728)",
+       "D11 = 68.827922 mm (horizontale) : Arc13.centre, Point(118.728;18.728)",
+       "D12 = 10 mm (verticale) : Arc13.centre, Point(130.181;6.000)",
+       "D17 = 80.280615 mm (horizontale) : Arc13.centre, Point(130.181;6.000)"
+      ],
+      "relations": [
+       "coincidente : Point(0.000;0.000), Line1.debut",
+       "horizontale : Line1",
+       "horizontale : Line3",
+       "verticale : Line2",
+       "verticale : Line4"
+      ]
+     },
+     "relations_added": [],
+     "dimensions_added": [
+      "D3 = 7 mm (lineaire) : Line3, Arc13.centre  [position de Line3 depuis Arc13.centre]",
+      "D5 = 10 mm (verticale) : Arc13.centre, Arc3.centre  [centre de Arc3 depuis Arc13.centre]",
+      "D6 = 8 mm (verticale) : Arc13.centre, Point(63.500;24.000)  [Point(63.500;24.000) (point isole : a supprimer ?) depuis Arc13.centre]",
+      "D7 = 13.6 mm (horizontale) : Arc13.centre, Point(63.500;24.000)  [Point(63.500;24.000) (point isole : a supprimer ?) depuis Arc13.centre]",
+      "D8 = 2.727922 mm (verticale) : Arc13.centre, Point(118.728;18.728)  [Point(118.728;18.728) (point isole : a supprimer ?) depuis Arc13.centre]  << valeur non ronde",
+      "D11 = 68.827922 mm (horizontale) : Arc13.centre, Point(118.728;18.728)  [Point(118.728;18.728) (point isole : a supprimer ?) depuis Arc13.centre]  << valeur non ronde",
+      "D12 = 10 mm (verticale) : Arc13.centre, Point(130.181;6.000)  [Point(130.181;6.000) (point isole : a supprimer ?) depuis Arc13.centre]",
+      "D17 = 80.280615 mm (horizontale) : Arc13.centre, Point(130.181;6.000)  [Point(130.181;6.000) (point isole : a supprimer ?) depuis Arc13.centre]  << valeur non ronde"
+     ],
+     "refused": [
+      "relation horizontale (Line3) : non ajoutee par SolidWorks"
+     ],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    },
+    {
+     "sketch": "Sketch9",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch9",
+      "statut": "sous-contrainte",
+      "segments": {
+       "arc de construction": 10,
+       "arc": 2,
+       "circle de construction": 4,
+       "line de construction": 8,
+       "line": 2
+      },
+      "cotes": [
+       "D1 = 1.8 mm (diametre) : Arc22"
+      ],
+      "relations": [
+       "coincidente : Arc19, Arc17.fin",
+       "coincidente : Arc20, Line9.debut",
+       "coincidente : Arc21, Arc18.debut",
+       "coincidente : Arc22, Line9.fin",
+       "colineaire : Line9, Line13",
+       "colineaire : Line9, Line14",
+       "coradiale : Arc17, Arc23",
+       "coradiale : Arc18, Arc24",
+       "egale : Arc19, Arc21",
+       "egale : Arc20, Arc19",
+       "egale : Arc21, Arc22",
+       "horizontale : Line10",
+       "horizontale : Line11",
+       "point milieu : Arc17.debut, Line11",
+       "point milieu : Arc18.fin, Line10",
+       "tangente : Line12, Arc17",
+       "tangente : Line12, Arc18",
+       "verticale : Line12",
+       "verticale : Line9"
+      ]
+     },
+     "after": {
+      "esquisse": "Sketch9",
+      "statut": "totalement contrainte",
+      "segments": {
+       "arc de construction": 10,
+       "arc": 2,
+       "circle de construction": 4,
+       "line de construction": 8,
+       "line": 2
+      },
+      "cotes": [
+       "D1 = 1.8 mm (diametre) : Arc22",
+       "D2 = 4.2 mm (lineaire) : Line8, Line7",
+       "D3 = 16.2 mm (rayon) : Arc13",
+       "D4 = 14.1 mm (rayon) : Arc18",
+       "D5 = 13.1 mm (rayon) : Arc12",
+       "D6 = 2.9 mm (horizontale) : Point(0.000;0.000), Arc13.centre",
+       "D7 = 60 mm (verticale) : Point(0.000;0.000), Arc13.centre",
+       "D8 = 146 mm (verticale) : Arc13.centre, Arc11.centre",
+       "D9 = 9.134321 mm (verticale) : Arc13.centre, Arc16.centre",
+       "D10 = 10.545787 mm (horizontale) : Arc11.centre, Arc15.centre",
+       "D11 = 155.679544 mm (verticale) : Arc16.centre, Arc9.centre",
+       "D12 = 8.034 mm (horizontale) : Arc18.debut, Arc10.centre"
+      ],
+      "relations": [
+       "coincidente : Arc19, Arc17.fin",
+       "coincidente : Arc20, Line9.debut",
+       "coincidente : Arc21, Arc18.debut",
+       "coincidente : Arc22, Line9.fin",
+       "coincidente : Line10, Arc18.fin",
+       "coincidente : Line11, Arc17.debut",
+       "coincidente : Line13, Arc11.centre",
+       "coincidente : Line13, Arc17.centre",
+       "colineaire : Line9, Line13",
+       "colineaire : Line9, Line14",
+       "concentrique : Arc17, Arc11",
+       "concentrique : Arc18, Arc13",
+       "concentrique : Arc23, Arc11",
+       "concentrique : Arc24, Arc13",
+       "coradiale : Arc17, Arc23",
+       "coradiale : Arc18, Arc24",
+       "egale : Arc15, Arc10",
+       "egale : Arc16, Arc9",
+       "egale : Arc19, Arc21",
+       "egale : Arc20, Arc19",
+       "egale : Arc21, Arc22",
+       "horizontale : Line10",
+       "horizontale : Line11",
+       "point milieu : Arc17.debut, Line11",
+       "point milieu : Arc18.fin, Line10",
+       "tangente : Arc11, Arc10",
+       "tangente : Arc12, Arc10",
+       "tangente : Arc15, Arc13",
+       "tangente : Arc15, Arc14",
+       "tangente : Arc23, Arc17",
+       "tangente : Arc24, Arc18",
+       "tangente : Line12, Arc17",
+       "tangente : Line12, Arc18",
+       "tangente : Line5, Arc11",
+       "tangente : Line5, Arc14",
+       "tangente : Line6, Arc12",
+       "tangente : Line6, Arc13",
+       "tangente : Line7, Arc16",
+       "tangente : Line7, Arc9",
+       "tangente : Line8, Arc16",
+       "tangente : Line8, Arc9",
+       "verticale : Line12",
+       "verticale : Line13",
+       "verticale : Line14",
+       "verticale : Line5",
+       "verticale : Line6",
+       "verticale : Line7",
+       "verticale : Line8",
+       "verticale : Line9"
+      ]
+     },
+     "relations_added": [
+      "verticale : Line5  [ligne verticale]",
+      "verticale : Line6  [ligne verticale]",
+      "verticale : Line7  [ligne verticale]",
+      "verticale : Line8  [ligne verticale]",
+      "verticale : Line13  [ligne verticale]",
+      "verticale : Line14  [ligne verticale]",
+      "tangente : Arc9, Line8  [raccord tangent]",
+      "tangente : Arc9, Line7  [raccord tangent]",
+      "tangente : Arc10, Arc12  [raccord tangent]",
+      "tangente : Arc10, Arc11  [raccord tangent]",
+      "tangente : Arc11, Line5  [raccord tangent]",
+      "tangente : Arc12, Line6  [raccord tangent]",
+      "tangente : Arc13, Arc15  [raccord tangent]",
+      "tangente : Arc13, Line6  [raccord tangent]",
+      "tangente : Arc14, Arc15  [raccord tangent]",
+      "tangente : Arc14, Line5  [raccord tangent]",
+      "tangente : Arc16, Line7  [raccord tangent]",
+      "tangente : Arc16, Line8  [raccord tangent]",
+      "tangente : Arc17, Arc23  [raccord tangent]",
+      "tangente : Arc18, Arc24  [raccord tangent]",
+      "concentrique : Arc11, Arc17  [meme centre]",
+      "concentrique : Arc11, Arc23  [meme centre]",
+      "concentrique : Arc13, Arc18  [meme centre]",
+      "concentrique : Arc13, Arc24  [meme centre]",
+      "coincidente : Arc11.centre, Line13  [centre sur l'axe de construction]",
+      "coincidente : Arc17.debut, Line11  [extremite posee sur le segment]",
+      "coincidente : Arc17.centre, Line13  [centre sur l'axe de construction]",
+      "coincidente : Arc18.fin, Line10  [extremite posee sur le segment]",
+      "egale : Arc9, Arc16  [meme rayon dans le meme contour]",
+      "egale : Arc10, Arc15  [meme rayon dans le meme contour]"
+     ],
+     "dimensions_added": [
+      "D2 = 4.2 mm (lineaire) : Line8, Line7  [largeur de rainure]",
+      "D3 = 16.2 mm (rayon) : Arc13  [rayon]",
+      "D4 = 14.1 mm (rayon) : Arc18  [rayon]",
+      "D5 = 13.1 mm (rayon) : Arc12  [rayon]",
+      "D6 = 2.9 mm (horizontale) : origine, Arc13.centre  [centre de Arc13 depuis origine]",
+      "D7 = 60 mm (verticale) : origine, Arc13.centre  [centre de Arc13 depuis origine]",
+      "D8 = 146 mm (verticale) : Arc13.centre, Arc11.centre  [centre de Arc11 depuis Arc13.centre]",
+      "D9 = 9.134321 mm (verticale) : Arc13.centre, Arc16.centre  [centre de Arc16 depuis Arc13.centre]  << valeur non ronde",
+      "D10 = 10.545787 mm (horizontale) : Arc11.centre, Arc15.centre  [centre de Arc15 depuis Arc11.centre]  << valeur non ronde",
+      "D11 = 155.679544 mm (verticale) : Arc16.centre, Arc9.centre  [centre de Arc9 depuis Arc16.centre]  << valeur non ronde",
+      "D12 = 8.034 mm (horizontale) : Arc18.debut, Arc10.centre  [centre de Arc10 depuis Arc18.debut]"
+     ],
+     "refused": [
+      "relation verticale (Line9) : non ajoutee par SolidWorks",
+      "relation horizontale (Line10) : non ajoutee par SolidWorks",
+      "relation horizontale (Line11) : non ajoutee par SolidWorks",
+      "relation verticale (Line12) : non ajoutee par SolidWorks",
+      "relation tangente (Arc17, Line12) : non ajoutee par SolidWorks",
+      "relation tangente (Arc18, Line12) : non ajoutee par SolidWorks",
+      "relation coincidente (Arc17.fin, Arc19) : non ajoutee par SolidWorks",
+      "relation coincidente (Arc18.debut, Arc21) : non ajoutee par SolidWorks",
+      "relation coincidente (Line9.debut, Arc20) : non ajoutee par SolidWorks",
+      "relation coincidente (Line9.fin, Arc22) : non ajoutee par SolidWorks"
+     ],
+     "near_misses": [],
+     "max_point_move_m": 9.24048947579104e-15
+    }
+   ],
+   "snaps": [
+    {
+     "sketch": "Sketch1",
+     "dim": "D17@Sketch1@SliderBody_OutPlateV2.Part",
+     "old": 80.28061526955327,
+     "new": 80.28,
+     "unit": "mm",
+     "point_move_mm": 0.0006152695532501973,
+     "kept": true
+    },
+    {
+     "sketch": "Sketch9",
+     "dim": "D11@Sketch9@SliderBody_OutPlateV2.Part",
+     "old": 155.67954420049196,
+     "new": 155.68,
+     "unit": "mm",
+     "point_move_mm": 0.0004557995080811672,
+     "kept": true
+    }
+   ],
+   "rebuild_only_volume_change_mm3": 0.0,
+   "define_max_point_move_m": 9.24048947579104e-15,
+   "define_volume_change_mm3": -0.0,
+   "snap_volume_change_mm3": -0.0,
+   "rebuild_errors_after": [],
+   "children": [
+    {
+     "part": "MirrorSliderBody_OutPlateV2.SLDPRT",
+     "volume_before_mm3": 8696.589782,
+     "change_mm3": 0.0,
+     "bodies": [
+      1,
+      1
+     ],
+     "errors_after": []
+    }
+   ]
+  },
+  "IgliCoating": {
+   "sketches": [
+    {
+     "sketch": "Sketch1",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch1",
+      "statut": "sous-contrainte",
+      "segments": {
+       "arc": 14,
+       "arc de construction": 9,
+       "line": 13,
+       "line de construction": 18
+      },
+      "cotes": [
+       "D1 = 2.5 mm (rayon) : Arc28",
+       "D2 = 1.5 mm (rayon) : Arc29",
+       "D3 = 0.5 mm (rayon) : Arc30",
+       "D4 = 6 mm (rayon) : Arc19",
+       "D5 = 4.5 mm (rayon) : Arc20",
+       "D6 = 3.5 mm (rayon) : Arc21",
+       "D7 = 5.5 mm (rayon) : Arc22",
+       "D8 = 5 mm (rayon) : Arc23",
+       "D9 = 13.5 mm (rayon) : Arc32",
+       "D10 = 7.771797 mm (horizontale) : Point(0.000;0.000), Arc21.fin",
+       "D11 = 32.318636 mm (horizontale) : Point(0.000;0.000), Arc20.centre",
+       "D12 = 42.403545 mm (horizontale) : Point(0.000;0.000), Line41.fin",
+       "D13 = 42.971797 mm (horizontale) : Point(0.000;0.000), Line48.debut",
+       "D14 = 53.346132 mm (horizontale) : Point(0.000;0.000), Arc19.centre",
+       "D15 = 0.476839 mm (horizontale) : Point(0.000;0.000), Arc22.centre",
+       "D16 = 0.5 mm (horizontale) : Point(0.000;0.000), Line51.debut",
+       "D23 = 9.593267 mm (horizontale) : Point(0.000;0.000), Arc28.fin",
+       "D24 = 160.3447 mm (horizontale) : Point(0.000;0.000), Line56.debut",
+       "D25 = 160.494129 mm (horizontale) : Point(0.000;0.000), Line56.fin",
+       "D28 = 185.229192 mm (horizontale) : Point(0.000;0.000), Arc53.debut",
+       "D29 = 185.595169 mm (horizontale) : Point(0.000;0.000), Line58.fin",
+       "D30 = 193.028203 mm (horizontale) : Point(0.000;0.000), Arc24.debut",
+       "D17 = 6.106718 mm (horizontale) : Point(0.000;0.000), Arc30.centre",
+       "D18 = 6.58968 mm (horizontale) : Point(0.000;0.000), Arc30.fin",
+       "D19 = 7.179706 mm (horizontale) : Point(0.000;0.000), Arc29.fin",
+       "D20 = 7.428203 mm (horizontale) : Point(0.000;0.000), Arc28.centre",
+       "D21 = 172.528203 mm (horizontale) : Point(0.000;0.000), Arc32.centre",
+       "D22 = 0.258819 mm (verticale) : Point(0.000;0.000), Line56.fin",
+       "D26 = 7.269906 mm (verticale) : Point(0.000;0.000), Arc19.centre",
+       "D27 = 13.2 mm (verticale) : Point(0.000;0.000), Line41.fin",
+       "D31 = 2.1 mm (rayon) : Arc41",
+       "D32 = 13.1 mm (rayon) : Arc42",
+       "D33 = 12 mm (rayon) : Arc46",
+       "D34 = 7.893882 mm (horizontale) : Point(0.000;0.000), Arc45.debut",
+       "D35 = 12.94948 mm (horizontale) : Point(0.000;0.000), Arc47.fin",
+       "D36 = 13.478203 mm (horizontale) : Point(0.000;0.000), Arc47.centre",
+       "D37 = 163.028203 mm (horizontale) : Point(0.000;0.000), Arc42.centre",
+       "D38 = 163.573426 mm (horizontale) : Point(0.000;0.000), Arc44.fin",
+       "D39 = 171.653786 mm (horizontale) : Point(0.000;0.000), Arc41.fin",
+       "D40 = 2.9 mm (verticale) : Point(0.000;0.000), Arc46.centre",
+       "D41 = 11.103979 mm (rayon) : Arc51",
+       "D42 = 2.2 mm (rayon) : Arc52",
+       "D43 = 169.268032 mm (horizontale) : Point(0.000;0.000), Arc51.centre",
+       "D44 = 180.362395 mm (horizontale) : Point(0.000;0.000), Arc51.fin",
+       "D45 = 2 mm (rayon) : Arc55"
+      ],
+      "relations": [
+       "coincidente : Arc22.fin, Line45",
+       "coincidente : Arc22.fin, Line61",
+       "coincidente : Arc22.fin, Line66",
+       "coincidente : Arc22.fin, Line68",
+       "coincidente : Arc22.fin, Line77",
+       "coincidente : Arc23.debut, Line45",
+       "coincidente : Arc23.debut, Line59",
+       "coincidente : Arc23.debut, Line66",
+       "coincidente : Arc23.debut, Line68",
+       "coincidente : Arc23.debut, Line77",
+       "coincidente : Arc24.fin, Line47",
+       "coincidente : Arc24.fin, Line60",
+       "coincidente : Arc24.fin, Line64",
+       "coincidente : Arc29.fin, Line67",
+       "coincidente : Arc30.debut, Line45",
+       "coincidente : Arc30.debut, Line61",
+       "coincidente : Arc30.debut, Line66",
+       "coincidente : Arc30.debut, Line77",
+       "coincidente : Arc32.fin, Arc53",
+       "coincidente : Arc32.fin, Line63",
+       "coincidente : Arc51.debut, Line59",
+       "coincidente : Arc51.debut, Line61",
+       "coincidente : Arc51.debut, Line66",
+       "coincidente : Arc51.debut, Line68",
+       "coincidente : Arc51.fin, Arc54",
+       "coincidente : Arc53.debut, Arc32",
+       "coincidente : Arc53.fin, Arc32",
+       "coincidente : Arc54.debut, Arc52",
+       "coincidente : Arc54.fin, Arc53",
+       "coincidente : Line39.fin, Line42",
+       "coincidente : Line45.debut, Line52",
+       "coincidente : Line45.debut, Line59",
+       "coincidente : Line45.debut, Line61",
+       "coincidente : Line45.debut, Line66",
+       "coincidente : Line45.debut, Line77",
+       "coincidente : Line47.debut, Line57",
+       "coincidente : Line47.debut, Line60",
+       "coincidente : Line47.debut, Line62",
+       "coincidente : Line48.debut, Line40",
+       "coincidente : Line48.debut, Line47",
+       "coincidente : Line48.debut, Line62",
+       "coincidente : Line48.debut, Line64",
+       "coincidente : Line51.debut, Line62",
+       "coincidente : Line51.debut, Line64",
+       "coincidente : Line56.debut, Line47",
+       "coincidente : Line56.debut, Line60",
+       "coincidente : Line58.fin, Line45",
+       "coincidente : Line58.fin, Line59",
+       "coincidente : Line58.fin, Line68",
+       "coincidente : Line58.fin, Line77",
+       "coincidente : Line65.fin, Line45",
+       "coincidente : Line65.fin, Line59",
+       "coincidente : Line65.fin, Line61",
+       "coincidente : Line65.fin, Line68",
+       "colineaire : Line45, Line59",
+       "colineaire : Line45, Line61",
+       "colineaire : Line45, Line66",
+       "colineaire : Line45, Line68",
+       "colineaire : Line45, Line77",
+       "colineaire : Line47, Line60",
+       "colineaire : Line47, Line62",
+       "colineaire : Line47, Line64",
+       "colineaire : Line52, Line67",
+       "colineaire : Line57, Line63",
+       "concentrique : Arc32, Arc53",
+       "concentrique : Arc42, Arc43",
+       "concentrique : Arc46, Arc48",
+       "concentrique : Arc52, Arc54",
+       "coradiale : Arc32, Arc53",
+       "coradiale : Arc52, Arc54",
+       "egale : Arc23, Arc24",
+       "egale : Arc32, Arc53",
+       "egale : Arc41, Arc44",
+       "egale : Arc44, Arc45",
+       "egale : Arc45, Arc47",
+       "egale : Arc52, Arc54",
+       "egale : Line67, Line68",
+       "egale : Line73, Line74",
+       "egale : Line75, Line76",
+       "horizontale : Line39",
+       "horizontale : Line41",
+       "horizontale : Line44",
+       "horizontale : Line45",
+       "horizontale : Line47",
+       "horizontale : Line59",
+       "horizontale : Line60",
+       "horizontale : Line61",
+       "horizontale : Line62",
+       "horizontale : Line64",
+       "horizontale : Line66",
+       "horizontale : Line68",
+       "horizontale : Line73",
+       "horizontale : Line74",
+       "horizontale : Line75",
+       "horizontale : Line76",
+       "horizontale : Line77",
+       "intersection : Arc32, Arc52, Arc54.fin",
+       "perpendiculaire : Line52, Line57",
+       "perpendiculaire : Line52, Line63",
+       "perpendiculaire : Line57, Line67",
+       "perpendiculaire : Line63, Line67",
+       "points alignes horizontalement : Arc42.centre, Arc45.centre",
+       "points alignes horizontalement : Arc44.centre, Arc42.centre",
+       "points alignes horizontalement : Line48.debut, Point(0.000;0.000)",
+       "tangente : Arc21, Arc22",
+       "tangente : Arc28, Arc29",
+       "tangente : Arc32, Line65",
+       "tangente : Arc41, Arc42",
+       "tangente : Arc41, Arc43",
+       "tangente : Arc46, Arc47",
+       "tangente : Arc47, Arc48",
+       "tangente : Arc51, Arc52",
+       "tangente : Arc55, Arc32",
+       "tangente : Arc55, Arc52",
+       "tangente : Line38, Arc19",
+       "tangente : Line39, Arc19",
+       "tangente : Line42, Arc20",
+       "tangente : Line44, Arc21",
+       "tangente : Line45, Arc22",
+       "tangente : Line45, Arc23",
+       "tangente : Line45, Arc30",
+       "tangente : Line45, Arc51",
+       "tangente : Line46, Arc23",
+       "tangente : Line46, Arc24",
+       "tangente : Line47, Arc24",
+       "tangente : Line51, Arc28",
+       "tangente : Line52, Arc29",
+       "tangente : Line52, Arc30",
+       "tangente : Line57, Arc32",
+       "tangente : Line57, Arc53",
+       "tangente : Line59, Arc22",
+       "tangente : Line59, Arc23",
+       "tangente : Line59, Arc30",
+       "tangente : Line59, Arc51",
+       "tangente : Line60, Arc24",
+       "tangente : Line61, Arc22",
+       "tangente : Line61, Arc23",
+       "tangente : Line61, Arc30",
+       "tangente : Line61, Arc51",
+       "tangente : Line62, Arc24",
+       "tangente : Line63, Arc32",
+       "tangente : Line63, Arc53",
+       "tangente : Line64, Arc24",
+       "tangente : Line65, Arc53",
+       "tangente : Line66, Arc22",
+       "tangente : Line66, Arc23",
+       "tangente : Line66, Arc30",
+       "tangente : Line66, Arc51",
+       "tangente : Line67, Arc29",
+       "tangente : Line67, Arc30",
+       "tangente : Line68, Arc22",
+       "tangente : Line68, Arc23",
+       "tangente : Line68, Arc30",
+       "tangente : Line68, Arc51",
+       "tangente : Line73, Arc44",
+       "tangente : Line73, Arc45",
+       "tangente : Line74, Arc44",
+       "tangente : Line74, Arc45",
+       "tangente : Line75, Arc43",
+       "tangente : Line75, Arc46",
+       "tangente : Line76, Arc42",
+       "tangente : Line76, Arc48",
+       "tangente : Line77, Arc22",
+       "tangente : Line77, Arc23",
+       "tangente : Line77, Arc30",
+       "tangente : Line77, Arc51",
+       "verticale : Line40",
+       "verticale : Line46"
+      ]
+     },
+     "after": {
+      "esquisse": "Sketch1",
+      "statut": "totalement contrainte",
+      "segments": {
+       "arc": 14,
+       "arc de construction": 9,
+       "line": 13,
+       "line de construction": 18
+      },
+      "cotes": [
+       "D1 = 2.5 mm (rayon) : Arc28",
+       "D2 = 1.5 mm (rayon) : Arc29",
+       "D3 = 0.5 mm (rayon) : Arc30",
+       "D4 = 6 mm (rayon) : Arc19",
+       "D5 = 4.5 mm (rayon) : Arc20",
+       "D6 = 3.5 mm (rayon) : Arc21",
+       "D7 = 5.5 mm (rayon) : Arc22",
+       "D8 = 5 mm (rayon) : Arc23",
+       "D9 = 13.5 mm (rayon) : Arc32",
+       "D10 = 7.771797 mm (horizontale) : Point(0.000;0.000), Arc21.fin",
+       "D11 = 32.318636 mm (horizontale) : Point(0.000;0.000), Arc20.centre",
+       "D12 = 42.403545 mm (horizontale) : Point(0.000;0.000), Line41.fin",
+       "D13 = 42.971797 mm (horizontale) : Point(0.000;0.000), Line48.debut",
+       "D14 = 53.346132 mm (horizontale) : Point(0.000;0.000), Arc19.centre",
+       "D15 = 0.476839 mm (horizontale) : Point(0.000;0.000), Arc22.centre",
+       "D16 = 0.5 mm (horizontale) : Point(0.000;0.000), Line51.debut",
+       "D23 = 9.593267 mm (horizontale) : Point(0.000;0.000), Arc28.fin",
+       "D24 = 160.3447 mm (horizontale) : Point(0.000;0.000), Line56.debut",
+       "D25 = 160.494129 mm (horizontale) : Point(0.000;0.000), Line56.fin",
+       "D28 = 185.229192 mm (horizontale) : Point(0.000;0.000), Arc53.debut",
+       "D29 = 185.595169 mm (horizontale) : Point(0.000;0.000), Line58.fin",
+       "D30 = 193.028203 mm (horizontale) : Point(0.000;0.000), Arc24.debut",
+       "D17 = 6.106718 mm (horizontale) : Point(0.000;0.000), Arc30.centre",
+       "D18 = 6.58968 mm (horizontale) : Point(0.000;0.000), Arc30.fin",
+       "D19 = 7.179706 mm (horizontale) : Point(0.000;0.000), Arc29.fin",
+       "D20 = 7.428203 mm (horizontale) : Point(0.000;0.000), Arc28.centre",
+       "D21 = 172.528203 mm (horizontale) : Point(0.000;0.000), Arc32.centre",
+       "D22 = 0.258819 mm (verticale) : Point(0.000;0.000), Line56.fin",
+       "D26 = 7.269906 mm (verticale) : Point(0.000;0.000), Arc19.centre",
+       "D27 = 13.2 mm (verticale) : Point(0.000;0.000), Line41.fin",
+       "D31 = 2.1 mm (rayon) : Arc41",
+       "D32 = 13.1 mm (rayon) : Arc42",
+       "D33 = 12 mm (rayon) : Arc46",
+       "D34 = 7.893882 mm (horizontale) : Point(0.000;0.000), Arc45.debut",
+       "D35 = 12.94948 mm (horizontale) : Point(0.000;0.000), Arc47.fin",
+       "D36 = 13.478203 mm (horizontale) : Point(0.000;0.000), Arc47.centre",
+       "D37 = 163.028203 mm (horizontale) : Point(0.000;0.000), Arc42.centre",
+       "D38 = 163.573426 mm (horizontale) : Point(0.000;0.000), Arc44.fin",
+       "D39 = 171.653786 mm (horizontale) : Point(0.000;0.000), Arc41.fin",
+       "D40 = 2.9 mm (verticale) : Point(0.000;0.000), Arc46.centre",
+       "D41 = 11.103979 mm (rayon) : Arc51",
+       "D42 = 2.2 mm (rayon) : Arc52",
+       "D43 = 169.268032 mm (horizontale) : Point(0.000;0.000), Arc51.centre",
+       "D44 = 180.362395 mm (horizontale) : Point(0.000;0.000), Arc51.fin",
+       "D45 = 2 mm (rayon) : Arc55",
+       "D46 = 38 deg (angle) : Line48, Line38",
+       "D47 = 11.452495 mm (horizontale) : Arc20.centre, Line43.fin",
+       "D48 = 1.837273 mm (verticale) : Arc51.centre, Arc20.debut",
+       "D49 = 0.186617 mm (verticale) : Arc52.centre, Arc19.debut",
+       "D50 = 0.98476 mm (verticale) : Arc55.centre, Arc53.fin",
+       "D51 = 1.174599 mm (verticale) : Arc52.centre, Arc54.debut"
+      ],
+      "relations": [
+       "coincidente : Arc22.fin, Line45",
+       "coincidente : Arc22.fin, Line61",
+       "coincidente : Arc22.fin, Line66",
+       "coincidente : Arc22.fin, Line68",
+       "coincidente : Arc22.fin, Line77",
+       "coincidente : Arc23.debut, Line45",
+       "coincidente : Arc23.debut, Line59",
+       "coincidente : Arc23.debut, Line66",
+       "coincidente : Arc23.debut, Line68",
+       "coincidente : Arc23.debut, Line77",
+       "coincidente : Arc24.fin, Line47",
+       "coincidente : Arc24.fin, Line60",
+       "coincidente : Arc24.fin, Line64",
+       "coincidente : Arc29.fin, Line67",
+       "coincidente : Arc30.debut, Line45",
+       "coincidente : Arc30.debut, Line61",
+       "coincidente : Arc30.debut, Line66",
+       "coincidente : Arc30.debut, Line77",
+       "coincidente : Arc32.fin, Arc53",
+       "coincidente : Arc32.fin, Line63",
+       "coincidente : Arc51.debut, Line59",
+       "coincidente : Arc51.debut, Line61",
+       "coincidente : Arc51.debut, Line66",
+       "coincidente : Arc51.debut, Line68",
+       "coincidente : Arc51.fin, Arc54",
+       "coincidente : Arc53.debut, Arc32",
+       "coincidente : Arc53.fin, Arc32",
+       "coincidente : Arc54.debut, Arc52",
+       "coincidente : Arc54.fin, Arc53",
+       "coincidente : Line39.fin, Line42",
+       "coincidente : Line45.debut, Line52",
+       "coincidente : Line45.debut, Line59",
+       "coincidente : Line45.debut, Line61",
+       "coincidente : Line45.debut, Line66",
+       "coincidente : Line45.debut, Line77",
+       "coincidente : Line47.debut, Line57",
+       "coincidente : Line47.debut, Line60",
+       "coincidente : Line47.debut, Line62",
+       "coincidente : Line48.debut, Line40",
+       "coincidente : Line48.debut, Line47",
+       "coincidente : Line48.debut, Line62",
+       "coincidente : Line48.debut, Line64",
+       "coincidente : Line51.debut, Line62",
+       "coincidente : Line51.debut, Line64",
+       "coincidente : Line56.debut, Line47",
+       "coincidente : Line56.debut, Line60",
+       "coincidente : Line58.fin, Line45",
+       "coincidente : Line58.fin, Line59",
+       "coincidente : Line58.fin, Line68",
+       "coincidente : Line58.fin, Line77",
+       "coincidente : Line65.fin, Line45",
+       "coincidente : Line65.fin, Line59",
+       "coincidente : Line65.fin, Line61",
+       "coincidente : Line65.fin, Line68",
+       "colineaire : Line45, Line59",
+       "colineaire : Line45, Line61",
+       "colineaire : Line45, Line66",
+       "colineaire : Line45, Line68",
+       "colineaire : Line45, Line77",
+       "colineaire : Line47, Line60",
+       "colineaire : Line47, Line62",
+       "colineaire : Line47, Line64",
+       "colineaire : Line52, Line67",
+       "colineaire : Line57, Line63",
+       "concentrique : Arc32, Arc53",
+       "concentrique : Arc42, Arc43",
+       "concentrique : Arc46, Arc48",
+       "concentrique : Arc52, Arc54",
+       "coradiale : Arc32, Arc53",
+       "coradiale : Arc52, Arc54",
+       "egale : Arc23, Arc24",
+       "egale : Arc32, Arc53",
+       "egale : Arc41, Arc44",
+       "egale : Arc44, Arc45",
+       "egale : Arc45, Arc47",
+       "egale : Arc52, Arc54",
+       "egale : Line67, Line68",
+       "egale : Line73, Line74",
+       "egale : Line75, Line76",
+       "horizontale : Line39",
+       "horizontale : Line41",
+       "horizontale : Line44",
+       "horizontale : Line45",
+       "horizontale : Line47",
+       "horizontale : Line59",
+       "horizontale : Line60",
+       "horizontale : Line61",
+       "horizontale : Line62",
+       "horizontale : Line64",
+       "horizontale : Line66",
+       "horizontale : Line68",
+       "horizontale : Line73",
+       "horizontale : Line74",
+       "horizontale : Line75",
+       "horizontale : Line76",
+       "horizontale : Line77",
+       "intersection : Arc32, Arc52, Arc54.fin",
+       "perpendiculaire : Line52, Line57",
+       "perpendiculaire : Line52, Line63",
+       "perpendiculaire : Line57, Line67",
+       "perpendiculaire : Line63, Line67",
+       "points alignes horizontalement : Arc42.centre, Arc45.centre",
+       "points alignes horizontalement : Arc44.centre, Arc42.centre",
+       "points alignes horizontalement : Line48.debut, Point(0.000;0.000)",
+       "tangente : Arc21, Arc22",
+       "tangente : Arc28, Arc29",
+       "tangente : Arc32, Line65",
+       "tangente : Arc41, Arc42",
+       "tangente : Arc41, Arc43",
+       "tangente : Arc46, Arc47",
+       "tangente : Arc47, Arc48",
+       "tangente : Arc51, Arc52",
+       "tangente : Arc55, Arc32",
+       "tangente : Arc55, Arc52",
+       "tangente : Line38, Arc19",
+       "tangente : Line39, Arc19",
+       "tangente : Line42, Arc20",
+       "tangente : Line44, Arc21",
+       "tangente : Line45, Arc22",
+       "tangente : Line45, Arc23",
+       "tangente : Line45, Arc30",
+       "tangente : Line45, Arc51",
+       "tangente : Line46, Arc23",
+       "tangente : Line46, Arc24",
+       "tangente : Line47, Arc24",
+       "tangente : Line51, Arc28",
+       "tangente : Line52, Arc29",
+       "tangente : Line52, Arc30",
+       "tangente : Line57, Arc32",
+       "tangente : Line57, Arc53",
+       "tangente : Line59, Arc22",
+       "tangente : Line59, Arc23",
+       "tangente : Line59, Arc30",
+       "tangente : Line59, Arc51",
+       "tangente : Line60, Arc24",
+       "tangente : Line61, Arc22",
+       "tangente : Line61, Arc23",
+       "tangente : Line61, Arc30",
+       "tangente : Line61, Arc51",
+       "tangente : Line62, Arc24",
+       "tangente : Line63, Arc32",
+       "tangente : Line63, Arc53",
+       "tangente : Line64, Arc24",
+       "tangente : Line65, Arc53",
+       "tangente : Line66, Arc22",
+       "tangente : Line66, Arc23",
+       "tangente : Line66, Arc30",
+       "tangente : Line66, Arc51",
+       "tangente : Line67, Arc29",
+       "tangente : Line67, Arc30",
+       "tangente : Line68, Arc22",
+       "tangente : Line68, Arc23",
+       "tangente : Line68, Arc30",
+       "tangente : Line68, Arc51",
+       "tangente : Line73, Arc44",
+       "tangente : Line73, Arc45",
+       "tangente : Line74, Arc44",
+       "tangente : Line74, Arc45",
+       "tangente : Line75, Arc43",
+       "tangente : Line75, Arc46",
+       "tangente : Line76, Arc42",
+       "tangente : Line76, Arc48",
+       "tangente : Line77, Arc22",
+       "tangente : Line77, Arc23",
+       "tangente : Line77, Arc30",
+       "tangente : Line77, Arc51",
+       "verticale : Line40",
+       "verticale : Line46"
+      ]
+     },
+     "relations_added": [],
+     "dimensions_added": [
+      "D46 = 38 deg (angle) : Line38, Line48  [angle]",
+      "D47 = 11.452495 mm (horizontale) : Arc20.centre, Line43.fin  [Line43.fin depuis Arc20.centre]  << valeur non ronde",
+      "D48 = 1.837273 mm (verticale) : Arc51.centre, Arc20.debut  [Arc20.debut depuis Arc51.centre]  << valeur non ronde",
+      "D49 = 0.186617 mm (verticale) : Arc52.centre, Arc19.debut  [Arc19.debut depuis Arc52.centre]  << valeur non ronde",
+      "D50 = 0.98476 mm (verticale) : Arc55.centre, Arc53.fin  [Arc53.fin depuis Arc55.centre]  << valeur non ronde",
+      "D51 = 1.174599 mm (verticale) : Arc52.centre, Arc54.debut  [Arc54.debut depuis Arc52.centre]  << valeur non ronde"
+     ],
+     "refused": [
+      "relation tangente (Arc19, Line38) : non ajoutee par SolidWorks"
+     ],
+     "near_misses": [],
+     "max_point_move_m": 1.2249441926133988e-14
+    },
+    {
+     "sketch": "LinerRear",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "LinerRear",
+      "statut": "sous-contrainte",
+      "segments": {
+       "line": 4
+      },
+      "cotes": [],
+      "relations": []
+     },
+     "after": {
+      "esquisse": "LinerRear",
+      "statut": "totalement contrainte",
+      "segments": {
+       "line": 4
+      },
+      "cotes": [
+       "D1 = 44.047 mm (lineaire) : Point(0.000;0.000), Line1",
+       "D2 = 23 mm (lineaire) : Point(0.000;0.000), Line4",
+       "D3 = 190.84 mm (lineaire) : Line3, Line1"
+      ],
+      "relations": [
+       "coincidente : Point(0.000;0.000), Line2",
+       "horizontale : Line1",
+       "horizontale : Line3",
+       "verticale : Line2",
+       "verticale : Line4"
+      ]
+     },
+     "relations_added": [
+      "horizontale : Line1  [ligne horizontale]",
+      "verticale : Line2  [ligne verticale]",
+      "horizontale : Line3  [ligne horizontale]",
+      "verticale : Line4  [ligne verticale]",
+      "coincidente : origine, Line2  [ligne passant par l'origine]"
+     ],
+     "dimensions_added": [
+      "D1 = 44.047 mm (lineaire) : Line1, origine  [position de Line1 depuis origine]",
+      "D2 = 23 mm (lineaire) : Line4, origine  [position de Line4 depuis origine]",
+      "D3 = 190.84 mm (lineaire) : Line3, Line1  [position de Line3 depuis Line1]"
+     ],
+     "refused": [],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    }
+   ],
+   "snaps": [
+    {
+     "sketch": "Sketch1",
+     "dim": "D28@Sketch1@IgliCoating.Part",
+     "old": 185.2291922059705,
+     "new": 185.23,
+     "unit": "mm",
+     "point_move_mm": 0.0023839966455420397,
+     "kept": false
+    },
+    {
+     "sketch": "Sketch1",
+     "dim": "D18@Sketch1@IgliCoating.Part",
+     "old": 6.589680475924837,
+     "new": 6.59,
+     "unit": "mm",
+     "point_move_mm": 0.18172177485393354,
+     "kept": false
+    },
+    {
+     "sketch": "Sketch1",
+     "dim": "D19@Sketch1@IgliCoating.Part",
+     "old": 7.179705765013006,
+     "new": 7.18,
+     "unit": "mm",
+     "point_move_mm": 0.007190537853694834,
+     "kept": false
+    },
+    {
+     "sketch": "Sketch1",
+     "dim": "D26@Sketch1@IgliCoating.Part",
+     "old": 7.269906437401991,
+     "new": 7.27,
+     "unit": "mm",
+     "point_move_mm": 0.0016484696397482783,
+     "kept": false
+    },
+    {
+     "sketch": "Sketch1",
+     "dim": "D35@Sketch1@IgliCoating.Part",
+     "old": 12.949479826021275,
+     "new": 12.95,
+     "unit": "mm",
+     "point_move_mm": 0.00349259671431415,
+     "kept": false
+    }
+   ],
+   "rebuild_only_volume_change_mm3": -0.0,
+   "define_max_point_move_m": 1.2249441926133988e-14,
+   "define_volume_change_mm3": 0.0,
+   "snap_volume_change_mm3": 0.0,
+   "rebuild_errors_after": [],
+   "children": []
+  },
+  "PlateArm": {
+   "sketches": [
+    {
+     "sketch": "Sketch1",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch1",
+      "statut": "sous-contrainte",
+      "segments": {
+       "circle": 2,
+       "arc": 3,
+       "arc de construction": 1,
+       "line de construction": 7,
+       "line": 9
+      },
+      "cotes": [
+       "D3 = 3 mm (diametre) : Arc2",
+       "D6 = 86.4 mm (lineaire) : Arc3.centre, Arc2.centre",
+       "D10 = 4.5 mm (lineaire) : Line4, Line7",
+       "D13 = 10 mm (rayon) : Arc4",
+       "D7 = 5 mm (lineaire) : Line4.debut, Arc4.fin",
+       "D9 = 67 deg (angle) : Line31, Line10",
+       "D2 = 9 mm (lineaire) : Line10, Line8",
+       "D12 = 173 deg (angle) : Line7, Line8",
+       "D5 = 10 mm (diametre) : Arc6",
+       "D8 = 2 mm (lineaire) : Arc3.centre, Line34",
+       "D14 = 60 deg (angle) : Line33, Line34",
+       "D4 = 233 mm (verticale) : Line10.debut, Arc2.centre"
+      ],
+      "relations": [
+       "coincidente : Line16, Line19.fin",
+       "coincidente : Line33.debut, Arc6",
+       "coincidente : Line7, Arc6.debut",
+       "coincidente : Point(0.000;0.000), Point(0.000;0.000)",
+       "colineaire : Line10, Line30",
+       "colineaire : Line19, Line27",
+       "coradiale : Arc6, Arc7",
+       "egale : Arc2, Arc3",
+       "egale : Arc4, Arc5",
+       "egale : Line9, Line1",
+       "fixe : Arc2.centre",
+       "horizontale : Line1",
+       "parallele : Line10, Line35",
+       "parallele : Line33, Line36",
+       "parallele : Line34, Line35",
+       "parallele : Line34, Line8",
+       "parallele : Line8, Line10",
+       "perpendiculaire : Line8, Line9",
+       "tangente : Arc4, Line35",
+       "tangente : Arc6, Line33",
+       "tangente : Arc6, Line36",
+       "verticale : Line32",
+       "verticale : Line4",
+       "verticale : Line7"
+      ]
+     },
+     "after": {
+      "esquisse": "Sketch1",
+      "statut": "totalement contrainte",
+      "segments": {
+       "circle": 2,
+       "arc": 3,
+       "arc de construction": 1,
+       "line de construction": 7,
+       "line": 9
+      },
+      "cotes": [
+       "D3 = 3 mm (diametre) : Arc2",
+       "D6 = 86.4 mm (lineaire) : Arc3.centre, Arc2.centre",
+       "D10 = 4.5 mm (lineaire) : Line4, Line7",
+       "D13 = 10 mm (rayon) : Arc4",
+       "D7 = 5 mm (lineaire) : Line4.debut, Arc4.fin",
+       "D9 = 67 deg (angle) : Line31, Line10",
+       "D2 = 9 mm (lineaire) : Line10, Line8",
+       "D12 = 173 deg (angle) : Line7, Line8",
+       "D5 = 10 mm (diametre) : Arc6",
+       "D8 = 2 mm (lineaire) : Arc3.centre, Line34",
+       "D14 = 60 deg (angle) : Line33, Line34",
+       "D4 = 233 mm (verticale) : Line10.debut, Arc2.centre",
+       "D11 = 143.142001 mm (lineaire) : Arc4.debut, Line1",
+       "D15 = 4.5 mm (horizontale) : Arc2.centre, Line1.fin",
+       "D16 = 5.146804 mm (horizontale) : Arc3.centre, Line1.debut",
+       "D17 = 11.596087 mm (horizontale) : Arc3.centre, Line9.fin",
+       "D18 = 27.855829 mm (horizontale) : Arc3.centre, Line16.fin",
+       "D19 = 143.289619 mm (verticale) : Arc3.centre, Line16.fin",
+       "D20 = 30.480724 mm (horizontale) : Arc3.centre, Line19.fin"
+      ],
+      "relations": [
+       "coincidente : Line10, Line9.fin",
+       "coincidente : Line16, Line19.fin",
+       "coincidente : Line33.debut, Arc6",
+       "coincidente : Line7, Arc6.debut",
+       "coincidente : Point(0.000;0.000), Point(0.000;0.000)",
+       "colineaire : Line10, Line30",
+       "colineaire : Line19, Line27",
+       "coradiale : Arc6, Arc7",
+       "egale : Arc2, Arc3",
+       "egale : Arc4, Arc5",
+       "egale : Line9, Line1",
+       "fixe : Arc2.centre",
+       "horizontale : Line1",
+       "parallele : Line10, Line35",
+       "parallele : Line33, Line36",
+       "parallele : Line34, Line35",
+       "parallele : Line34, Line8",
+       "parallele : Line8, Line10",
+       "perpendiculaire : Line30, Line9",
+       "perpendiculaire : Line8, Line9",
+       "tangente : Arc4, Line35",
+       "tangente : Arc6, Line33",
+       "tangente : Arc6, Line36",
+       "verticale : Line32",
+       "verticale : Line4",
+       "verticale : Line7"
+      ]
+     },
+     "relations_added": [
+      "perpendiculaire : Line9, Line30  [coin droit]",
+      "coincidente : Line9.fin, Line10  [extremite posee sur le segment]"
+     ],
+     "dimensions_added": [
+      "D11 = 143.142001 mm (lineaire) : Line1, Arc4.debut  [position de Line1 depuis Arc4.debut]",
+      "D15 = 4.5 mm (horizontale) : Arc2.centre, Line1.fin  [Line1.fin depuis Arc2.centre]",
+      "D16 = 5.146804 mm (horizontale) : Arc3.centre, Line1.debut  [Line1.debut depuis Arc3.centre]  << valeur non ronde",
+      "D17 = 11.596087 mm (horizontale) : Arc3.centre, Line9.fin  [Line9.fin depuis Arc3.centre]  << valeur non ronde",
+      "D18 = 27.855829 mm (horizontale) : Arc3.centre, Line16.fin  [Line16.fin depuis Arc3.centre]  << valeur non ronde",
+      "D19 = 143.289619 mm (verticale) : Arc3.centre, Line16.fin  [Line16.fin depuis Arc3.centre]  << valeur non ronde",
+      "D20 = 30.480724 mm (horizontale) : Arc3.centre, Line19.fin  [Line19.fin depuis Arc3.centre]  << valeur non ronde"
+     ],
+     "refused": [
+      "relation horizontale (Line1) : non ajoutee par SolidWorks"
+     ],
+     "near_misses": [],
+     "max_point_move_m": 7.016522229951154e-17
+    },
+    {
+     "sketch": "Sketch_StowClearance",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch_StowClearance",
+      "statut": "sous-contrainte",
+      "segments": {
+       "arc": 3,
+       "line": 4
+      },
+      "cotes": [],
+      "relations": []
+     },
+     "after": {
+      "esquisse": "Sketch_StowClearance",
+      "statut": "totalement contrainte",
+      "segments": {
+       "arc": 3,
+       "line": 4
+      },
+      "cotes": [
+       "D1 = 11.250004 mm (rayon) : Arc4",
+       "D2 = 5.783002 mm (rayon) : Arc5",
+       "D3 = 3.650001 mm (rayon) : Arc6",
+       "D4 = 19.366447 mm (horizontale) : Point(0.000;0.000), Arc4.centre",
+       "D5 = 102.38565 mm (verticale) : Point(0.000;0.000), Arc4.centre",
+       "D6 = 2.360565 mm (horizontale) : Arc4.centre, Arc4.fin",
+       "D7 = 1.327118 mm (horizontale) : Arc4.centre, Arc4.debut",
+       "D8 = 6.190167 mm (verticale) : Arc5.centre, Line6.debut",
+       "D9 = 3.739148 mm (verticale) : Arc5.centre, Arc5.fin",
+       "D10 = 1.713231 mm (horizontale) : Arc4.centre, Arc6.centre"
+      ],
+      "relations": [
+       "perpendiculaire : Line9, Line6",
+       "perpendiculaire : Line9, Line8",
+       "tangente : Arc5, Arc4",
+       "tangente : Line6, Arc4",
+       "tangente : Line7, Arc5",
+       "tangente : Line7, Arc6",
+       "tangente : Line8, Arc6"
+      ]
+     },
+     "relations_added": [
+      "perpendiculaire : Line6, Line9  [coin droit]",
+      "perpendiculaire : Line8, Line9  [coin droit]",
+      "tangente : Arc4, Line6  [raccord tangent]",
+      "tangente : Arc4, Arc5  [raccord tangent]",
+      "tangente : Arc5, Line7  [raccord tangent]",
+      "tangente : Arc6, Line7  [raccord tangent]",
+      "tangente : Arc6, Line8  [raccord tangent]"
+     ],
+     "dimensions_added": [
+      "D1 = 11.250004 mm (rayon) : Arc4  [rayon]  << valeur non ronde",
+      "D2 = 5.783002 mm (rayon) : Arc5  [rayon]  << valeur non ronde",
+      "D3 = 3.650001 mm (rayon) : Arc6  [rayon]  << valeur non ronde",
+      "D4 = 19.366447 mm (horizontale) : origine, Arc4.centre  [Arc4.centre depuis origine]  << valeur non ronde",
+      "D5 = 102.38565 mm (verticale) : origine, Arc4.centre  [Arc4.centre depuis origine]  << valeur non ronde",
+      "D6 = 2.360565 mm (horizontale) : Arc4.centre, Arc4.fin  [Arc4.fin depuis Arc4.centre]  << valeur non ronde",
+      "D7 = 1.327118 mm (horizontale) : Arc4.centre, Arc4.debut  [Arc4.debut depuis Arc4.centre]  << valeur non ronde",
+      "D8 = 6.190167 mm (verticale) : Arc5.centre, Line6.debut  [Line6.debut depuis Arc5.centre]  << valeur non ronde",
+      "D9 = 3.739148 mm (verticale) : Arc5.centre, Arc5.fin  [Arc5.fin depuis Arc5.centre]  << valeur non ronde",
+      "D10 = 1.713231 mm (horizontale) : Arc4.centre, Arc6.centre  [Arc6.centre depuis Arc4.centre]  << valeur non ronde"
+     ],
+     "refused": [],
+     "near_misses": [],
+     "max_point_move_m": 5.003707553108401e-17
+    }
+   ],
+   "snaps": [
+    {
+     "sketch": "Sketch1",
+     "dim": "D19@Sketch1@PlateArm.Part",
+     "old": 143.2896189368206,
+     "new": 143.29,
+     "unit": "mm",
+     "point_move_mm": 0.0005306928525100618,
+     "kept": true
+    },
+    {
+     "sketch": "Sketch1",
+     "dim": "D20@Sketch1@PlateArm.Part",
+     "old": 30.480723912535975,
+     "new": 30.48,
+     "unit": "mm",
+     "point_move_mm": 0.0007264188660262816,
+     "kept": true
+    },
+    {
+     "sketch": "Sketch_StowClearance",
+     "dim": "D1@Sketch_StowClearance@PlateArm.Part",
+     "old": 11.250004080824272,
+     "new": 11.25,
+     "unit": "mm",
+     "point_move_mm": 4.3531884370458825e-06,
+     "kept": true
+    },
+    {
+     "sketch": "Sketch_StowClearance",
+     "dim": "D3@Sketch_StowClearance@PlateArm.Part",
+     "old": 3.6500013240007854,
+     "new": 3.65,
+     "unit": "mm",
+     "point_move_mm": 2.0477121942530374e-06,
+     "kept": true
+    },
+    {
+     "sketch": "Sketch_StowClearance",
+     "dim": "D6@Sketch_StowClearance@PlateArm.Part",
+     "old": 2.36056460309185,
+     "new": 2.36,
+     "unit": "mm",
+     "point_move_mm": 0.0017576064820669646,
+     "kept": false
+    },
+    {
+     "sketch": "Sketch_StowClearance",
+     "dim": "D8@Sketch_StowClearance@PlateArm.Part",
+     "old": 6.190166648395751,
+     "new": 6.19,
+     "unit": "mm",
+     "point_move_mm": 0.0014126815841020621,
+     "kept": false
+    },
+    {
+     "sketch": "Sketch_StowClearance",
+     "dim": "D9@Sketch_StowClearance@PlateArm.Part",
+     "old": 3.739148171034129,
+     "new": 3.74,
+     "unit": "mm",
+     "point_move_mm": 0.0031930337320851265,
+     "kept": false
+    }
+   ],
+   "rebuild_only_volume_change_mm3": -0.001163,
+   "define_max_point_move_m": 7.016522229951154e-17,
+   "define_volume_change_mm3": 0.0,
+   "snap_volume_change_mm3": -0.000365,
+   "rebuild_errors_after": [],
+   "children": [
+    {
+     "part": "ArmSpacer.SLDPRT",
+     "volume_before_mm3": 1130.800658,
+     "change_mm3": -0.000343,
+     "bodies": [
+      1,
+      1
+     ],
+     "errors_after": []
+    },
+    {
+     "part": "PlateArm_ M.SLDPRT",
+     "volume_before_mm3": 15238.992248,
+     "change_mm3": 9.3e-05,
+     "bodies": [
+      1,
+      1
+     ],
+     "errors_after": []
+    }
+   ],
+   "fold": "not folded: Cut-StowClearance is a through-all cut whose walls run z -8.33..+2.00 mm, through Boss-Extrude2/3/4 below the 1.9 mm Boss-Extrude1 and after 12 fillets/chamfers; folding it into Sketch1 cannot give an identical body. Kept as a separate cut (a real through-cut across several bosses); its sketch is fully defined.",
+   "stale_saved_body_mm3": -1.163185
+  },
+  "PlateArm_ M": {
+   "sketches": [
+    {
+     "sketch": "Sketch1",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch1",
+      "statut": "sous-contrainte",
+      "segments": {
+       "circle": 2
+      },
+      "cotes": [
+       "D1 = 6.15 mm (horizontale) : Arc83.centre, Arc8.centre",
+       "D2 = 0.8 mm (verticale) : Arc83.centre, Arc8.centre"
+      ],
+      "relations": [
+       "concentrique : Arc81, Arc8.centre",
+       "egale : Arc8, Arc83"
+      ]
+     },
+     "after": {
+      "esquisse": "Sketch1",
+      "statut": "totalement contrainte",
+      "segments": {
+       "circle": 2
+      },
+      "cotes": [
+       "D1 = 6.15 mm (horizontale) : Arc83.centre, Arc8.centre",
+       "D2 = 0.8 mm (verticale) : Arc83.centre, Arc8.centre",
+       "D3 = 3.1 mm (diametre) : Arc8"
+      ],
+      "relations": [
+       "concentrique : Arc81, Arc8.centre",
+       "egale : Arc8, Arc83"
+      ]
+     },
+     "relations_added": [],
+     "dimensions_added": [
+      "D3 = 3.1 mm (diametre) : Arc8  [diametre du percage]"
+     ],
+     "refused": [],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    }
+   ],
+   "snaps": [],
+   "rebuild_only_volume_change_mm3": 0.0,
+   "define_max_point_move_m": 0.0,
+   "define_volume_change_mm3": 0.0,
+   "snap_volume_change_mm3": 0.0,
+   "rebuild_errors_after": [],
+   "children": []
+  },
+  "PlateMidarmV2": {
+   "sketches": [
+    {
+     "sketch": "Sketch1",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch1",
+      "statut": "sous-contrainte",
+      "segments": {
+       "circle": 2,
+       "arc": 12,
+       "arc de construction": 3,
+       "circle de construction": 1,
+       "line de construction": 10,
+       "line": 5
+      },
+      "cotes": [
+       "D3 = 3.1 mm (diametre) : Arc1",
+       "D2 = 8 mm (diametre) : Arc3",
+       "D4 = 7 mm (diametre) : Arc5",
+       "D7 = 80 deg (angle) : Line20, Line17",
+       "D11 = 17 mm (rayon) : Arc18",
+       "D8 = 17 mm (rayon) : Arc12",
+       "D13 = 44 mm (rayon) : Arc15",
+       "D9 = 3 mm (rayon) : Arc22",
+       "D6 = 28 mm (verticale) : Arc2.centre, Arc12.debut",
+       "D10 = 8 mm (lineaire) : Arc11.fin, Arc16.fin",
+       "D5 = 40 mm (rayon) : Arc24",
+       "D12 = 23.633603 deg (angle) : Line30, Line17",
+       "D14 = 125.4 mm (lineaire) : Arc1.centre, Arc2.centre"
+      ],
+      "relations": [
+       "coincidente : Arc11.fin, Line25",
+       "coincidente : Arc5.debut, Line29",
+       "coincidente : Line17, Line18.fin",
+       "coincidente : Line17, Line20.fin",
+       "coincidente : Line25, Arc13.centre",
+       "coincidente : Line25, Arc22.centre",
+       "coincidente : Point(0.000;0.000), Line14.debut",
+       "coincidente : Point(0.000;0.000), Point(0.000;0.000)",
+       "colineaire : Line18, Line27",
+       "colineaire : Line20, Line26",
+       "colineaire : Line22, Line28",
+       "concentrique : Arc1, Arc10",
+       "concentrique : Arc18, Arc23",
+       "concentrique : Arc22, Arc25",
+       "concentrique : Arc22, Arc32",
+       "egale : Arc1, Arc2",
+       "fixe : Arc10",
+       "fixe : Arc22.centre",
+       "fixe : Arc33.centre",
+       "fixe : Line17",
+       "horizontale : Line24",
+       "horizontale : Line8",
+       "parallele : Line14, Line21",
+       "parallele : Line17, Line22",
+       "parallele : Line18, Line20",
+       "point milieu : Arc2.centre, Line24",
+       "tangente : Arc12, Line21",
+       "tangente : Arc13, Arc11",
+       "tangente : Arc13, Arc12",
+       "tangente : Arc13, Line22",
+       "tangente : Arc15, Line23",
+       "tangente : Arc16, Arc15",
+       "tangente : Arc18, Line29",
+       "tangente : Arc22, Line22",
+       "tangente : Arc23, Arc3",
+       "tangente : Arc23, Line18",
+       "tangente : Arc24, Arc23",
+       "tangente : Arc25, Arc24",
+       "tangente : Arc3, Arc18",
+       "tangente : Arc3, Line18",
+       "tangente : Arc3, Line20",
+       "tangente : Arc33, Arc22",
+       "tangente : Arc5, Line21",
+       "tangente : Line20, Arc11",
+       "verticale : Line14",
+       "verticale : Line21",
+       "verticale : Line23"
+      ]
+     },
+     "after": {
+      "esquisse": "Sketch1",
+      "statut": "totalement contrainte",
+      "segments": {
+       "circle": 2,
+       "arc": 12,
+       "arc de construction": 3,
+       "circle de construction": 1,
+       "line de construction": 10,
+       "line": 5
+      },
+      "cotes": [
+       "D3 = 3.1 mm (diametre) : Arc1",
+       "D2 = 8 mm (diametre) : Arc3",
+       "D4 = 7 mm (diametre) : Arc5",
+       "D7 = 80 deg (angle) : Line20, Line17",
+       "D11 = 17 mm (rayon) : Arc18",
+       "D8 = 17 mm (rayon) : Arc12",
+       "D13 = 44 mm (rayon) : Arc15",
+       "D9 = 3 mm (rayon) : Arc22",
+       "D6 = 28 mm (verticale) : Arc2.centre, Arc12.debut",
+       "D10 = 8 mm (lineaire) : Arc11.fin, Arc16.fin",
+       "D5 = 40 mm (rayon) : Arc24",
+       "D12 = 23.633603 deg (angle) : Line30, Line17",
+       "D14 = 125.4 mm (lineaire) : Arc1.centre, Arc2.centre",
+       "D15 = 34.702784 mm (rayon) : Arc28",
+       "D16 = 11.314581 mm (rayon) : Arc32",
+       "D17 = 0.659149 mm (horizontale) : Arc12.centre, Arc28.centre"
+      ],
+      "relations": [
+       "coincidente : Arc11.fin, Line25",
+       "coincidente : Arc5.debut, Line29",
+       "coincidente : Line17, Line18.fin",
+       "coincidente : Line17, Line20.fin",
+       "coincidente : Line25, Arc13.centre",
+       "coincidente : Line25, Arc22.centre",
+       "coincidente : Point(0.000;0.000), Line14.debut",
+       "coincidente : Point(0.000;0.000), Point(0.000;0.000)",
+       "colineaire : Line18, Line27",
+       "colineaire : Line20, Line26",
+       "colineaire : Line22, Line28",
+       "concentrique : Arc1, Arc10",
+       "concentrique : Arc18, Arc23",
+       "concentrique : Arc22, Arc25",
+       "concentrique : Arc22, Arc32",
+       "egale : Arc1, Arc2",
+       "fixe : Arc10",
+       "fixe : Arc22.centre",
+       "fixe : Arc33.centre",
+       "fixe : Line17",
+       "horizontale : Line24",
+       "horizontale : Line8",
+       "parallele : Line14, Line21",
+       "parallele : Line17, Line22",
+       "parallele : Line18, Line20",
+       "point milieu : Arc2.centre, Line24",
+       "tangente : Arc12, Line21",
+       "tangente : Arc13, Arc11",
+       "tangente : Arc13, Arc12",
+       "tangente : Arc13, Line22",
+       "tangente : Arc15, Line23",
+       "tangente : Arc16, Arc15",
+       "tangente : Arc18, Line29",
+       "tangente : Arc22, Line22",
+       "tangente : Arc23, Arc3",
+       "tangente : Arc23, Line18",
+       "tangente : Arc24, Arc23",
+       "tangente : Arc25, Arc24",
+       "tangente : Arc3, Arc18",
+       "tangente : Arc3, Line18",
+       "tangente : Arc3, Line20",
+       "tangente : Arc33, Arc22",
+       "tangente : Arc5, Line21",
+       "tangente : Line20, Arc11",
+       "verticale : Line14",
+       "verticale : Line21",
+       "verticale : Line23"
+      ]
+     },
+     "relations_added": [],
+     "dimensions_added": [
+      "D15 = 34.702784 mm (rayon) : Arc28  [rayon]  << valeur non ronde",
+      "D16 = 11.314581 mm (rayon) : Arc32  [rayon]  << valeur non ronde",
+      "D17 = 0.659149 mm (horizontale) : Arc12.centre, Arc28.centre  [centre de Arc28 depuis Arc12.centre]  << valeur non ronde"
+     ],
+     "refused": [
+      "relation parallele (Line18, Line20) : non ajoutee par SolidWorks"
+     ],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    }
+   ],
+   "snaps": [
+    {
+     "sketch": "Sketch1",
+     "dim": "D17@Sketch1@PlateMidarmV2.Part",
+     "old": 0.6591487867501044,
+     "new": 0.66,
+     "unit": "mm",
+     "point_move_mm": 0.0015401231764137005,
+     "kept": false
+    }
+   ],
+   "rebuild_only_volume_change_mm3": 0.0,
+   "define_max_point_move_m": 0.0,
+   "define_volume_change_mm3": -0.0,
+   "snap_volume_change_mm3": -0.0,
+   "rebuild_errors_after": [],
+   "children": [
+    {
+     "part": "PlateMidarmV2_M.SLDPRT",
+     "volume_before_mm3": 8970.482005,
+     "change_mm3": 0.0,
+     "bodies": [
+      1,
+      1
+     ],
+     "errors_after": []
+    }
+   ],
+   "Sketch15": "already fully defined (7 edge-offset relations, D1 = 0 offset); not changed"
+  },
+  "PlateSliderV3": {
+   "sketches": [
+    {
+     "sketch": "Sketch_FrontPinBar",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch_FrontPinBar",
+      "statut": "sous-contrainte",
+      "segments": {
+       "arc": 2,
+       "circle": 2,
+       "line": 2
+      },
+      "cotes": [],
+      "relations": []
+     },
+     "after": {
+      "esquisse": "Sketch_FrontPinBar",
+      "statut": "totalement contrainte",
+      "segments": {
+       "arc": 2,
+       "circle": 2,
+       "line": 2
+      },
+      "cotes": [
+       "D1 = 9 mm (lineaire) : Line1, Line2",
+       "D2 = 3 mm (diametre) : Arc4",
+       "D3 = 3 mm (diametre) : Arc3",
+       "D4 = 0.000417 mm (horizontale) : Point(0.000;0.000), Arc2.centre",
+       "D5 = 6.110243 mm (verticale) : Point(0.000;0.000), Arc2.centre",
+       "D6 = 13.211658 mm (horizontale) : Arc2.centre, Arc1.centre",
+       "D7 = 6.392685 mm (verticale) : Arc2.centre, Arc1.centre"
+      ],
+      "relations": [
+       "egale : Arc2, Arc1",
+       "parallele : Line2, Line1",
+       "tangente : Line1, Arc1",
+       "tangente : Line1, Arc2",
+       "tangente : Line2, Arc1",
+       "tangente : Line2, Arc2"
+      ]
+     },
+     "relations_added": [
+      "parallele : Line1, Line2  [flancs d'une rainure inclinee]",
+      "tangente : Arc1, Line1  [raccord tangent]",
+      "tangente : Arc1, Line2  [raccord tangent]",
+      "tangente : Arc2, Line2  [raccord tangent]",
+      "tangente : Arc2, Line1  [raccord tangent]",
+      "egale : Arc1, Arc2  [meme rayon dans le meme contour]"
+     ],
+     "dimensions_added": [
+      "D1 = 9 mm (lineaire) : Line1, Line2  [largeur de rainure]",
+      "D2 = 3 mm (diametre) : Arc4  [diametre du percage]",
+      "D3 = 3 mm (diametre) : Arc3  [diametre du percage]",
+      "D4 = 0.000417 mm (horizontale) : origine, Arc2.centre  [centre de Arc2 depuis origine]  << quasi nulle : alignement voulu ? (voir presque / snap_um)",
+      "D5 = 6.110243 mm (verticale) : origine, Arc2.centre  [centre de Arc2 depuis origine]  << valeur non ronde",
+      "D6 = 13.211658 mm (horizontale) : Arc2.centre, Arc1.centre  [centre de Arc1 depuis Arc2.centre]  << valeur non ronde",
+      "D7 = 6.392685 mm (verticale) : Arc2.centre, Arc1.centre  [centre de Arc1 depuis Arc2.centre]  << valeur non ronde"
+     ],
+     "refused": [],
+     "near_misses": [
+      "Arc2.centre presque sur l'axe vertical de l'origine (ecart 0.4167 um)"
+     ],
+     "max_point_move_m": 0.0
+    },
+    {
+     "sketch": "Sketch_FrontPinArm",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch_FrontPinArm",
+      "statut": "sous-contrainte",
+      "segments": {
+       "arc": 1,
+       "circle": 1,
+       "line": 3
+      },
+      "cotes": [],
+      "relations": []
+     },
+     "after": {
+      "esquisse": "Sketch_FrontPinArm",
+      "statut": "totalement contrainte",
+      "segments": {
+       "arc": 1,
+       "circle": 1,
+       "line": 3
+      },
+      "cotes": [
+       "D1 = 3 mm (diametre) : Arc2",
+       "D2 = 4 mm (rayon) : Arc1",
+       "D3 = 13.212075 mm (horizontale) : Point(0.000;0.000), Arc1.centre",
+       "D4 = 12.502928 mm (verticale) : Point(0.000;0.000), Arc1.centre",
+       "D5 = 2.89279 mm (verticale) : Arc1.centre, Line1.debut",
+       "D6 = 9.711624 mm (horizontale) : Arc1.centre, Line1.debut",
+       "D7 = 5.299374 mm (verticale) : Arc1.centre, Line2.fin",
+       "D8 = 15.450781 mm (horizontale) : Arc1.centre, Line2.fin"
+      ],
+      "relations": [
+       "tangente : Line1, Arc1",
+       "tangente : Line2, Arc1"
+      ]
+     },
+     "relations_added": [
+      "tangente : Arc1, Line1  [raccord tangent]",
+      "tangente : Arc1, Line2  [raccord tangent]"
+     ],
+     "dimensions_added": [
+      "D1 = 3 mm (diametre) : Arc2  [diametre du percage]",
+      "D2 = 4 mm (rayon) : Arc1  [rayon]",
+      "D3 = 13.212075 mm (horizontale) : origine, Arc1.centre  [centre de Arc1 depuis origine]  << valeur non ronde",
+      "D4 = 12.502928 mm (verticale) : origine, Arc1.centre  [centre de Arc1 depuis origine]  << valeur non ronde",
+      "D5 = 2.89279 mm (verticale) : Arc1.centre, Line1.debut  [Line1.debut depuis Arc1.centre]  << valeur non ronde",
+      "D6 = 9.711624 mm (horizontale) : Arc1.centre, Line1.debut  [Line1.debut depuis Arc1.centre]  << valeur non ronde",
+      "D7 = 5.299374 mm (verticale) : Arc1.centre, Line2.fin  [Line2.fin depuis Arc1.centre]  << valeur non ronde",
+      "D8 = 15.450781 mm (horizontale) : Arc1.centre, Line2.fin  [Line2.fin depuis Arc1.centre]  << valeur non ronde"
+     ],
+     "refused": [],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    },
+    {
+     "sketch": "Sketch1",
+     "status_before": "sous-contrainte",
+     "status_after": "totalement contrainte",
+     "before": {
+      "esquisse": "Sketch1",
+      "statut": "sous-contrainte",
+      "segments": {
+       "circle": 3,
+       "arc": 4,
+       "circle de construction": 1,
+       "line de construction": 5,
+       "line": 11
+      },
+      "cotes": [
+       "D2 = 3 mm (diametre) : Arc1",
+       "D3 = 7 mm (lineaire) : Line2.fin, Line3.fin",
+       "D4 = 12.22 mm (lineaire) : Arc2.centre, Arc1.centre",
+       "D5 = 3.5 mm (lineaire) : Arc1.centre, Line1",
+       "D10 = 0.5 mm (lineaire) : Line11, Line12",
+       "D13 = 0.8 mm (lineaire) : Line10.fin, Line11.fin",
+       "D14 = 1.5 mm (rayon) : Arc14",
+       "D15 = 3 mm (diametre) : Arc15",
+       "D6 = 13 mm (lineaire) : Arc14.centre, Line15.fin"
+      ],
+      "relations": [
+       "coincidente : Line7, Point(0.000;0.000)",
+       "coincidente : Point(0.000;0.000), Line5",
+       "coincidente : Point(0.000;0.000), Line6",
+       "coincidente : Point(0.000;0.000), Point(0.000;0.000)",
+       "egale : Arc1, Arc2",
+       "egale : Arc13, Arc14",
+       "fixe : Arc14.centre",
+       "fixe : Line11.fin",
+       "horizontale : Line1",
+       "horizontale : Line3",
+       "parallele : Line11, Line14",
+       "perpendiculaire : Line11, Line13",
+       "point milieu : Arc11.centre, Line12",
+       "point milieu : Line7, Point(0.000;0.000)",
+       "tangente : Arc11, Arc14",
+       "tangente : Arc13, Line13",
+       "tangente : Arc13, Line14",
+       "tangente : Arc14, Line14",
+       "verticale : Line2",
+       "verticale : Line4",
+       "verticale : Line7"
+      ]
+     },
+     "after": {
+      "esquisse": "Sketch1",
+      "statut": "totalement contrainte",
+      "segments": {
+       "circle": 3,
+       "arc": 4,
+       "circle de construction": 1,
+       "line de construction": 5,
+       "line": 11
+      },
+      "cotes": [
+       "D2 = 3 mm (diametre) : Arc1",
+       "D3 = 7 mm (lineaire) : Line2.fin, Line3.fin",
+       "D4 = 12.22 mm (lineaire) : Arc2.centre, Arc1.centre",
+       "D5 = 3.5 mm (lineaire) : Arc1.centre, Line1",
+       "D10 = 0.5 mm (lineaire) : Line11, Line12",
+       "D13 = 0.8 mm (lineaire) : Line10.fin, Line11.fin",
+       "D14 = 1.5 mm (rayon) : Arc14",
+       "D15 = 3 mm (diametre) : Arc15",
+       "D6 = 13 mm (lineaire) : Arc14.centre, Line15.fin",
+       "D7 = 3 mm (diametre) : Arc20",
+       "D8 = 4 mm (rayon) : Arc19",
+       "D9 = 0.820264 mm (rayon) : Arc11",
+       "D11 = 23.734389 mm (horizontale) : Arc13.centre, Arc19.centre",
+       "D12 = 0.60396 mm (verticale) : Arc11.centre, Arc19.centre",
+       "D16 = 9.50286 mm (horizontale) : Arc13.centre, Line16.fin",
+       "D17 = 4.593969 mm (verticale) : Arc11.centre, Line16.fin",
+       "D18 = 5.508217 mm (horizontale) : Arc13.centre, Line15.fin"
+      ],
+      "relations": [
+       "coincidente : Line12, Arc11.centre",
+       "coincidente : Line7, Point(0.000;0.000)",
+       "coincidente : Point(0.000;0.000), Line5",
+       "coincidente : Point(0.000;0.000), Line6",
+       "coincidente : Point(0.000;0.000), Point(0.000;0.000)",
+       "egale : Arc1, Arc2",
+       "egale : Arc13, Arc14",
+       "fixe : Arc14.centre",
+       "fixe : Line11.fin",
+       "horizontale : Line1",
+       "horizontale : Line3",
+       "parallele : Line11, Line14",
+       "perpendiculaire : Line11, Line13",
+       "point milieu : Arc11.centre, Line12",
+       "point milieu : Line7, Point(0.000;0.000)",
+       "tangente : Arc11, Arc14",
+       "tangente : Arc13, Line13",
+       "tangente : Arc13, Line14",
+       "tangente : Arc14, Line14",
+       "tangente : Line18, Arc19",
+       "tangente : Line19, Arc19",
+       "verticale : Line2",
+       "verticale : Line4",
+       "verticale : Line7"
+      ]
+     },
+     "relations_added": [
+      "tangente : Arc19, Line18  [raccord tangent]",
+      "tangente : Arc19, Line19  [raccord tangent]",
+      "coincidente : Arc11.centre, Line12  [centre sur l'axe de construction]"
+     ],
+     "dimensions_added": [
+      "D7 = 3 mm (diametre) : Arc20  [diametre du percage]",
+      "D8 = 4 mm (rayon) : Arc19  [rayon]",
+      "D9 = 0.820264 mm (rayon) : Arc11  [rayon]  << valeur non ronde",
+      "D11 = 23.734389 mm (horizontale) : Arc13.centre, Arc19.centre  [centre de Arc19 depuis Arc13.centre]  << valeur non ronde",
+      "D12 = 0.60396 mm (verticale) : Arc11.centre, Arc19.centre  [centre de Arc19 depuis Arc11.centre]  << valeur non ronde",
+      "D16 = 9.50286 mm (horizontale) : Arc13.centre, Line16.fin  [Line16.fin depuis Arc13.centre]  << valeur non ronde",
+      "D17 = 4.593969 mm (verticale) : Arc11.centre, Line16.fin  [Line16.fin depuis Arc11.centre]  << valeur non ronde",
+      "D18 = 5.508217 mm (horizontale) : Arc13.centre, Line15.fin  [Line15.fin depuis Arc13.centre]  << valeur non ronde"
+     ],
+     "refused": [
+      "relation tangente (Arc11, Arc14) : non ajoutee par SolidWorks"
+     ],
+     "near_misses": [],
+     "max_point_move_m": 0.0
+    }
+   ],
+   "snaps": [
+    {
+     "sketch": "Sketch_FrontPinBar",
+     "dim": "D4@Sketch_FrontPinBar@PlateSliderV3.Part",
+     "old": 0.0004167252124940291,
+     "new": 0.0,
+     "unit": "mm",
+     "point_move_mm": 0.0004167252124947021,
+     "kept": true
+    },
+    {
+     "sketch": "Sketch_FrontPinBar",
+     "dim": "D5@Sketch_FrontPinBar@PlateSliderV3.Part",
+     "old": 6.110242584643066,
+     "new": 6.11,
+     "unit": "mm",
+     "point_move_mm": 0.00024258464306932404,
+     "kept": true
+    },
+    {
+     "sketch": "Sketch_FrontPinArm",
+     "dim": "D7@Sketch_FrontPinArm@PlateSliderV3.Part",
+     "old": 5.299374237623427,
+     "new": 5.3,
+     "unit": "mm",
+     "point_move_mm": 0.0006257623765722198,
+     "kept": false
+    },
+    {
+     "sketch": "Sketch_FrontPinArm",
+     "dim": "D8@Sketch_FrontPinArm@PlateSliderV3.Part",
+     "old": 15.450780973452856,
+     "new": 15.45,
+     "unit": "mm",
+     "point_move_mm": 0.0007809734528570894,
+     "kept": true
+    },
+    {
+     "sketch": "Sketch1",
+     "dim": "D9@Sketch1@PlateSliderV3.Part",
+     "old": 0.8202639379334775,
+     "new": 0.82,
+     "unit": "mm",
+     "point_move_mm": 0.0007186005033816417,
+     "kept": false
+    }
+   ],
+   "snap_note": "D8@Sketch_FrontPinArm 15.450781->15.45 was applied then reverted (changed the body by 0.00083 mm3 before the fold); Sketch_FrontPinArm keeps the exact folded geometry.",
+   "fold": {
+    "feature": "Boss-FrontPinArm (Sketch_FrontPinArm) folded into Sketch1 / Boss-Extrude1 (both blind 1.9 mm from Top Plane)",
+    "edits": [
+     "Line17 (x=3.5, y 9.61..12.4433) deleted (it carried only a vertical relation)",
+     "Line16 lower end moved from (3.5, 12.443280) to X (-1.019454, 17.700857), the intersection with the arm top line (Line16 kept: Parallel11 in A. Slider sits on its face)",
+     "added: line (3.5, 9.61)->(12.748074, 8.529931), arc R4 centre (13.212075, 12.502928), line (13.543741, 16.489154)->X, circle D3 centre (13.212075, 12.502928)",
+     "arm start snapped from (3.500450, 9.610138) to the plate corner (3.5, 9.61): 0.47 um (decision 2); tangent point re-solved, moved 0.08 um",
+     "Boss-FrontPinArm deleted; Sketch_FrontPinArm kept (acceptance: no sketch deleted), now unused, fully defined"
+    ],
+    "body_before": {
+     "volume_mm3": 669.460061,
+     "faces": 27
+    },
+    "body_after": {
+     "volume_mm3": 669.461733,
+     "faces": 26
+    },
+    "volume_change_mm3": 0.001672,
+    "bbox_change_mm": 3.5e-15,
+    "repairs": [
+     "Sketch7 (M3 Tapped Hole1): dangling coincident (Line1 end on the old x=3.5 edge) replaced by a coincident on the new x=3.5 edge; point unmoved",
+     "A. Slider Concentric43, Concentric44 (3x33 Dowel-1 on the arm pin bore) and Concentric45 (same dowel on PlateSliderV3_M-2) re-pointed to the coaxial R1.5 face (ModifyDefinition), no component moved"
+    ]
+   },
+   "children": [
+    {
+     "part": "PlateSliderV3_M.SLDPRT",
+     "volume_before_mm3": 651.219189,
+     "change_mm3": 0.001672
+    },
+    {
+     "part": "SliderSpacer.SLDPRT",
+     "volume_before_mm3": 347.215883,
+     "change_mm3": 0.0
+    }
+   ],
+   "rebuild_errors_after": []
+  }
+ },
+ "volumes_mm3": {
+  "SliderBody_MidPlateV2": [
+   14460.603223,
+   14452.738339
+  ],
+  "MirrorSliderBody_MidPlateV2": [
+   14461.195944,
+   14452.738339
+  ],
+  "IgliCoating": [
+   1480.438599,
+   1479.476102
+  ],
+  "SliderBody_OutPlateV2": [
+   8683.630712,
+   8683.630712
+  ],
+  "MirrorSliderBody_OutPlateV2": [
+   8696.589782,
+   8696.589782
+  ],
+  "FrontLock": [
+   1246.539764,
+   1246.539764
+  ],
+  "FrontSpacer": [
+   534.231327,
+   534.231327
+  ],
+  "PlateSliderV3": [
+   669.460061,
+   669.461733
+  ],
+  "PlateSliderV3_M": [
+   651.219189,
+   651.22086
+  ],
+  "SliderSpacer": [
+   347.215883,
+   347.215883
+  ],
+  "PlateArm_saved_rebuilt_final": [
+   15460.871653,
+   15459.708467,
+   15459.708102
+  ],
+  "ArmSpacer": [
+   1130.800658,
+   1130.800315
+  ],
+  "PlateArm_M": [
+   15238.992248,
+   15238.992342
+  ],
+  "PlateMidarmV2": [
+   9166.421233,
+   9166.421233
+  ],
+  "PlateMidarmV2_M": [
+   8970.482005,
+   8970.482005
+  ],
+  "TriggerSpringSupport_unchanged": 221.722097
+ },
+ "assembly_check": {
+  "method": "transform ArrayData[:12] of all 211 components, before (start of task) and after a clean reopen, Preload then Load, EditRebuild3, tol 1e-7",
+  "result": {
+   "Preload": {
+    "worst": [
+     2.0695251068403309e-13,
+     "A. Slider-1/PlateSliderV3_M-2"
+    ],
+    "moved": [],
+    "missing": [],
+    "new": [],
+    "ww": [
+     {
+      "fonction": "MirrorA. Cam-3",
+      "code": 1,
+      "nom": "swFeatureErrorUnknown",
+      "avertissement": true
+     }
+    ]
+   },
+   "Load": {
+    "worst": [
+     2.905661822261152e-17,
+     "A. Slider-1/2x1 Oblong Slider-4"
+    ],
+    "moved": [],
+    "missing": [],
+    "new": [],
+    "ww": [
+     {
+      "fonction": "MirrorA. Cam-3",
+      "code": 1,
+      "nom": "swFeatureErrorUnknown",
+      "avertissement": true
+     }
+    ]
+   }
+  },
+  "preexisting_not_fixed": [
+   "PX2: MirrorA. Cam-3 ReferencePattern warning (swFeatureErrorUnknown), present at the start",
+   "MirrorA. Cam: Concentric1, 2, 4, 5, 6, 7 broken (DESIGN_LOCK 6: Gabriel's own UI repair)"
+  ]
+ },
+ "TriggerSpringSupport": {
+  "sketch_audit": "no under-defined sketch",
+  "whats_wrong": "none",
+  "edited": false
+ }
+}
