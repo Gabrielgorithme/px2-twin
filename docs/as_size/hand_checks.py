@@ -283,6 +283,39 @@ def string_rows():
     return rows, limits
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# 5. Normal shots repeat: 10^5 shots at the 154 gr peak (the worst bolt), R = 0 (string tension never reverses).
+#    Goodman on the largest tensile principal stress at each governing point (FE peaks include the notch, so no
+#    further Kt). S-N strengths at 10^5, fully reversed, unnotched: 7075-T6 240, 6061-T6 130, alloy-steel pin 330,
+#    hardened dowel 600 MPa; Su 572 / 310 / 720 / 1600 MPa (all assumed, typical handbook values, rounded down).
+FAT = {"7075-T6": (240.0, 572.0), "6061-T6": (130.0, 310.0), "alloy steel (CAD library)": (330.0, 720.0),
+       "dowel ISO 8734 (hardened)": (600.0, 1600.0)}
+
+
+def fatigue_rows():
+    post = json.loads((HERE / "cam_post_fe.json").read_text(encoding="utf-8"))["runs"][-1]["regions"]
+    h1 = json.loads((HERE / "cam_h1_fe.json").read_text(encoding="utf-8"))["runs"][-1]["regions"]
+    pf = plate_fe()["vm_per_N_exit"]
+    fe_ = f_exit_per_N_clamp()[0]
+    L = LOADS["154 gr"]
+    pts = [("Cam primary post (as decided)", k, post[k]["s1_per_kN"] * L["Tp"] / 1000, "7075-T6", "simulated (assumed model)")
+           for k in post] +           [("Cam H1 boss", k, h1[k]["s1_per_kN"] * L["Ts"] / 1000, "7075-T6", "simulated (assumed model)") for k in h1] +           [("LimbClamp wall 3.0 (vm as the bending stress)", "tension-side slot wall", pf["3.0"] * fe_ * L["clamp"], "7075-T6",
+            "simulated (assumed model)"),
+           ("LimbClamp wall 2.0 (vm as the bending stress)", "tension-side slot wall", pf["2.0"] * fe_ * L["clamp"], "7075-T6",
+            "simulated (assumed model)"),
+           ("Tensioner ear root (6061-T6)", "von Mises as the peak", 123.0 * L["Ts"] / 1310.9, "6061-T6", "hand"),
+           ("6x25 axle pin", "bending", 261.0 * L["axle"] / 1702.0, "alloy steel (CAD library)", "hand")]
+    rows = []
+    for part, where, smax, mat, tag in pts:
+        Se, Su = FAT[mat]
+        sa = sm = smax / 2.0
+        s_eq = sa / (1.0 - sm / Su)
+        rows.append(dict(part=part, where=where, case="154 gr x 1e5, R 0", s_max_MPa=round(smax, 1),
+                         s_eq_reversed_MPa=round(s_eq, 1), S_1e5_MPa=Se, material=mat, margin=round(Se / s_eq, 2),
+                         passes=bool(s_eq <= Se), tag=tag + "; S-N assumed"))
+    return rows
+
+
 def main():
     pf = plate_fe()
     allrows, alllim = [], []
@@ -295,10 +328,12 @@ def main():
                "methods and allowables assumed (hand formulas, typical handbook yields); geometry from the CAD reads cited in the code",
                loads=LOADS, plate_fe=pf,
                f_exit_per_N_clamp={k: round(v, 4) for k, v in f_exit_per_N_clamp()[1].items()},
-               f_exit_per_N_clamp_STR08_formula_at_brace=round(f_exit_str08(), 4), rows=allrows, limits=alllim)
+               f_exit_per_N_clamp_STR08_formula_at_brace=round(f_exit_str08(), 4), rows=allrows, limits=alllim, fatigue_154gr=fatigue_rows())
     (HERE / "hand_checks.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
     for l in alllim:
         print(f"{l['part'][:45]:45s} {l['check'][:70]:70s} limit {l['limit_N']:7.0f} N  EA {l['largest_dry_fire_EA_kN']}")
+    for f in out["fatigue_154gr"]:
+        print(f"FATIGUE {f['part'][:40]:40s} {f['where'][:45]:45s} smax {f['s_max_MPa']:6.1f} eq {f['s_eq_reversed_MPa']:6.1f} / {f['S_1e5_MPa']:.0f} -> {f['margin']}")
 
 
 if __name__ == "__main__":

@@ -36,9 +36,9 @@
  "plate_fe": {
   "model": "2.5D TET10 plate (px2_twin/sims/carriage_statics/fe_tet10.py), 17 x 21.6, edges a=-3, boss edge and spacer edge held",
   "vm_per_N_exit": {
-   "2.0": 0.7331610079126608,
-   "3.0": 0.38064050760168483,
-   "3.5": 0.300811997706728
+   "2.0": 0.7331610079126749,
+   "3.0": 0.38064050760165724,
+   "3.5": 0.3008119977067134
   }
  },
  "f_exit_per_N_clamp": {
@@ -2494,6 +2494,140 @@
    "load": "clamp",
    "limit_N": 80274.0,
    "largest_dry_fire_EA_kN": 1200.0
+  }
+ ],
+ "fatigue_154gr": [
+  {
+   "part": "Cam primary post (as decided)",
+   "where": "groove (post, z 0.6..3.6)",
+   "case": "154 gr x 1e5, R 0",
+   "s_max_MPa": 114.3,
+   "s_eq_reversed_MPa": 63.5,
+   "S_1e5_MPa": 240.0,
+   "material": "7075-T6",
+   "margin": 3.78,
+   "passes": true,
+   "tag": "simulated (assumed model); S-N assumed"
+  },
+  {
+   "part": "Cam primary post (as decided)",
+   "where": "post root z 0.3..0.6 with the root radius",
+   "case": "154 gr x 1e5, R 0",
+   "s_max_MPa": 172.2,
+   "s_eq_reversed_MPa": 101.3,
+   "S_1e5_MPa": 240.0,
+   "material": "7075-T6",
+   "margin": 2.37,
+   "passes": true,
+   "tag": "simulated (assumed model); S-N assumed"
+  },
+  {
+   "part": "Cam primary post (as decided)",
+   "where": "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore",
+   "case": "154 gr x 1e5, R 0",
+   "s_max_MPa": 129.0,
+   "s_eq_reversed_MPa": 72.7,
+   "S_1e5_MPa": 240.0,
+   "material": "7075-T6",
+   "margin": 3.3,
+   "passes": true,
+   "tag": "simulated (assumed model); S-N assumed"
+  },
+  {
+   "part": "Cam H1 boss",
+   "where": "cable groove (z -3.6..-0.6)",
+   "case": "154 gr x 1e5, R 0",
+   "s_max_MPa": 50.7,
+   "s_eq_reversed_MPa": 26.5,
+   "S_1e5_MPa": 240.0,
+   "material": "7075-T6",
+   "margin": 9.06,
+   "passes": true,
+   "tag": "simulated (assumed model); S-N assumed"
+  },
+  {
+   "part": "Cam H1 boss",
+   "where": "boss root with the root radius (z -0.6..0)",
+   "case": "154 gr x 1e5, R 0",
+   "s_max_MPa": 100.2,
+   "s_eq_reversed_MPa": 54.9,
+   "S_1e5_MPa": 240.0,
+   "material": "7075-T6",
+   "margin": 4.37,
+   "passes": true,
+   "tag": "simulated (assumed model); S-N assumed"
+  },
+  {
+   "part": "Cam H1 boss",
+   "where": "hole wall (r < 3.6)",
+   "case": "154 gr x 1e5, R 0",
+   "s_max_MPa": 55.5,
+   "s_eq_reversed_MPa": 29.2,
+   "S_1e5_MPa": 240.0,
+   "material": "7075-T6",
+   "margin": 8.23,
+   "passes": true,
+   "tag": "simulated (assumed model); S-N assumed"
+  },
+  {
+   "part": "Cam H1 boss",
+   "where": "lobe (z > 0), 1 mm inside the held cut",
+   "case": "154 gr x 1e5, R 0",
+   "s_max_MPa": 142.1,
+   "s_eq_reversed_MPa": 81.1,
+   "S_1e5_MPa": 240.0,
+   "material": "7075-T6",
+   "margin": 2.96,
+   "passes": true,
+   "tag": "simulated (assumed model); S-N assumed"
+  },
+  {
+   "part": "LimbClamp wall 3.0 (vm as the bending stress)",
+   "where": "tension-side slot wall",
+   "case": "154 gr x 1e5, R 0",
+   "s_max_MPa": 164.0,
+   "s_eq_reversed_MPa": 95.7,
+   "S_1e5_MPa": 240.0,
+   "material": "7075-T6",
+   "margin": 2.51,
+   "passes": true,
+   "tag": "simulated (assumed model); S-N assumed"
+  },
+  {
+   "part": "LimbClamp wall 2.0 (vm as the bending stress)",
+   "where": "tension-side slot wall",
+   "case": "154 gr x 1e5, R 0",
+   "s_max_MPa": 315.9,
+   "s_eq_reversed_MPa": 218.2,
+   "S_1e5_MPa": 240.0,
+   "material": "7075-T6",
+   "margin": 1.1,
+   "passes": true,
+   "tag": "simulated (assumed model); S-N assumed"
+  },
+  {
+   "part": "Tensioner ear root (6061-T6)",
+   "where": "von Mises as the peak",
+   "case": "154 gr x 1e5, R 0",
+   "s_max_MPa": 123.0,
+   "s_eq_reversed_MPa": 76.7,
+   "S_1e5_MPa": 130.0,
+   "material": "6061-T6",
+   "margin": 1.69,
+   "passes": true,
+   "tag": "hand; S-N assumed"
+  },
+  {
+   "part": "6x25 axle pin",
+   "where": "bending",
+   "case": "154 gr x 1e5, R 0",
+   "s_max_MPa": 261.0,
+   "s_eq_reversed_MPa": 159.4,
+   "S_1e5_MPa": 330.0,
+   "material": "alloy steel (CAD library)",
+   "margin": 2.07,
+   "passes": true,
+   "tag": "hand; S-N assumed"
   }
  ]
 }

@@ -62,7 +62,8 @@ def build(h, r_lo=0.25, r_hi=1.0, split=225.0):
     gmsh.model.mesh.generate(3); mesh=fe3d.tet10_from_gmsh(gmsh); gmsh.finalize(); return mesh
 cp_build=cp.build
 r_lo,r_hi=float(sys.argv[1]),float(sys.argv[2])
-cp.build=lambda h,rho=0: build(h,r_lo,r_hi)
+split=float(sys.argv[3]) if len(sys.argv)>3 else 225.0
+cp.build=lambda h,rho=0: build(h,r_lo,r_hi,split)
 r=cp.run(0.2, rho=1.0)
 print(r['n_tet'], r['secs'])
 for k,v in r['regions'].items(): print('  ',k,v)
