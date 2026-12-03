@@ -63,7 +63,8 @@ RATE_LIMIT_UNTIL = 0.0
 READY = ("todo", "rework", "needs_audit", "merge_queue", "merge_retry")
 REQUIRED = ("id", "tier", "mode", "deps", "tests", "title", "acceptance")
 DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_timeout_s": 2700,
-            "targeted_timeout_s": 900, "suite_timeout_s": 2400, "full_suite_every": 1, "max_pre_audit_fails": 3,
+            "targeted_timeout_s": 900, "suite_timeout_s": 2400, "suite_shards": 4, "suite_shard_threads": 0,
+            "full_suite_every": 1, "max_pre_audit_fails": 3,
             "max_audit_rounds": 2, "infra_retries": 6, "infra_retry_wait_s": 120, "rate_limit_max_wait_s": 18000,
             "merge_retries": 4, "merge_retry_wait_s": 600, "max_cost_usd": 0.0, "max_denials_abort": 3,
             "push": False, "audit_dir": "", "facts_dir": "", "handoff_dir": "docs/handoffs",
@@ -557,9 +558,133 @@ def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int) -> tu
         return "pass", 0.0, "no targeted tests"
     t0 = time.time()
     with TEST_LOCK:
-        rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *tlist], cwd, timeout_s, compute_env(settings))
+        t1 = time.time()
+        if tests is None and int(settings.get("suite_shards") or 1) > 1:
+            done = run_suite_sharded(settings, cwd, t1 + timeout_s)
+            if done is not None:
+                return done[0], round(time.time() - t0, 1), done[1]
+        rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *tlist], cwd,
+                                      max(t1 + timeout_s - time.time(), 1), compute_env(settings))
     res = flag if flag != "ok" else ("pass" if rc == 0 else "fail")
     return res, round(time.time() - t0, 1), (out + err)[-1500:]
+
+
+def suite_times_path() -> str:
+    return os.path.join(STATE, "suite_durations.json")
+
+
+def load_suite_times() -> dict[str, float]:
+    """Seconds per test file, measured by the last sharded full suite (the seed in run2/ until there is one)."""
+    for p in (suite_times_path(), os.path.join(HERE, "suite_durations_seed.json")):
+        try:
+            with open(p, encoding="utf-8") as f:
+                data = json.load(f)
+            return {k: float(v) for k, v in data.items() if isinstance(v, (int, float))}
+        except (OSError, ValueError, AttributeError):
+            continue
+    return {}
+
+
+def plan_shards(counts: dict[str, int], times: dict[str, float], n: int) -> list[list[str]]:
+    """Longest file first onto the least loaded shard. A file never measured weighs its test count times the mean
+    seconds per test of the measured ones. Each shard keeps pytest's own file order."""
+    known = [f for f in counts if f in times]
+    per_test = sum(times[f] for f in known) / max(sum(counts[f] for f in known), 1) if known else 1.0
+    weight = {f: max(times.get(f, counts[f] * per_test), 0.05) for f in counts}     # 0.05 s: a file is never free
+    order = {f: i for i, f in enumerate(counts)}
+    shards: list[list[str]] = [[] for _ in range(min(n, len(counts)))]
+    load = [0.0] * len(shards)
+    for f in sorted(counts, key=lambda f: (-weight[f], order[f])):
+        i = load.index(min(load))
+        shards[i].append(f)
+        load[i] += weight[f]
+    return [sorted(s, key=order.get) for s in shards if s]
+
+
+def run_suite_sharded(settings: dict, cwd: str, deadline: float) -> tuple[str, str] | None:
+    """The full suite split by test file over `suite_shards` pytest processes running at once, so it uses idle cores.
+    Same verdict as one process: any shard failing fails the suite, any shard timing out times it out (a real failure
+    wins over a timeout: it is the more useful verdict). None means "run it the old way": the collection was not clean
+    (pytest then reports the error itself, exactly as before) or there is nothing to split.
+    Each shard gets omp_threads / shards BLAS threads (`suite_shard_threads` overrides), so N shards do not
+    oversubscribe the cores, and no pytest cache, so shards never write the same file."""
+    py, n = settings["python"], int(settings["suite_shards"])
+    rc, out, err, flag = run_proc([py, "-m", "pytest", "--collect-only", "-qq", "-p", "no:cacheprovider"], cwd,
+                                  max(deadline - time.time(), 1), compute_env(settings))
+    if flag != "ok":
+        return flag, f"full suite: test collection {flag}\n" + (out + err)[-1200:]
+    counts: dict[str, int] = {}
+    for line in out.splitlines():
+        m = re.match(r"^(\S.*?\.py): (\d+)$", line.strip())
+        if m:
+            counts[m.group(1)] = counts.get(m.group(1), 0) + int(m.group(2))
+    if rc != 0 or len(counts) < 2:
+        return None
+    shards = plan_shards(counts, load_suite_times(), n)
+    threads = int(settings.get("suite_shard_threads") or max(1, int(settings["omp_threads"]) // len(shards)))
+    env = compute_env(dict(settings, omp_threads=threads))
+    xdir = tempfile.mkdtemp(prefix="run2_suite_")
+    results: list[tuple[str, float, str]] = [("stopped", 0.0, "")] * len(shards)
+
+    def one(i: int) -> None:
+        ts = time.time()
+        rc_i, o, e, fl = run_proc([py, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "junit_family=xunit1",
+                                   f"--junitxml={os.path.join(xdir, f'shard{i}.xml')}", *shards[i]], cwd,
+                                  max(deadline - time.time(), 1), env)
+        results[i] = (fl if fl != "ok" else ("pass" if rc_i == 0 else "fail"), time.time() - ts, o + e)
+
+    workers = [threading.Thread(target=one, args=(i,), daemon=True) for i in range(len(shards))]
+    for w in workers:
+        w.start()
+    for w in workers:
+        w.join()
+    verdicts = [r[0] for r in results]
+    res = next((v for v in ("stopped", "fail", "timeout") if v in verdicts), "pass")
+    record_suite_times(xdir, len(shards), counts)
+    head = f"full suite in {len(shards)} parallel shards ({threads} BLAS thread(s) each): " + ", ".join(
+        f"#{i + 1} {r[0]} {r[1]:.0f} s" for i, r in enumerate(results))
+    bad = [i for i, r in enumerate(results) if r[0] != "pass"] or [len(shards) - 1]
+    room = max(1500 // len(bad), 500)
+    parts = []
+    for i in bad:
+        files = ", ".join(shards[i][:6]) + (" ..." if len(shards[i]) > 6 else "")
+        parts.append(f"--- shard #{i + 1} ({results[i][0]}; {files}) ---\n" + results[i][2][-room:].rstrip())
+    return res, "\n".join(parts + [head])      # the summary goes last: readers keep the end of this text
+
+
+def record_suite_times(xdir: str, n: int, counts: dict[str, int]) -> None:
+    """Seconds per test file from the shards' JUnit reports, kept for the next split. Best effort: never fails a run."""
+    import xml.etree.ElementTree as ET
+    secs: dict[str, float] = {}
+    for i in range(n):
+        p = os.path.join(xdir, f"shard{i}.xml")
+        try:
+            for tc in ET.parse(p).getroot().iter("testcase"):
+                f = (tc.get("file") or "").replace("\\", "/")
+                if f:
+                    secs[f] = secs.get(f, 0.0) + float(tc.get("time") or 0.0)
+        except (OSError, ET.ParseError, ValueError):
+            pass
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+    try:
+        os.rmdir(xdir)
+    except OSError:
+        pass
+    if not secs:
+        return
+    times = {k: v for k, v in load_suite_times().items() if k in counts}
+    times.update({k: round(v, 2) for k, v in secs.items() if k in counts})
+    try:
+        tmp = suite_times_path() + ".tmp"
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(dict(sorted(times.items())), f, indent=1)
+            f.write("\n")
+        os.replace(tmp, suite_times_path())
+    except OSError:
+        pass
 
 
 # ---------------------------------------------------------------- worktrees
