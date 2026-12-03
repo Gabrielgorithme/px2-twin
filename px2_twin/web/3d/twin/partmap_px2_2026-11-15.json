@@ -1,0 +1,1075 @@
+{
+ "format": "px2.twin.partmap",
+ "version": "1.0.0",
+ "tool": "tools/twin_partmap.py",
+ "frame": "B",
+ "units": "mm, deg",
+ "provenance": "derived: CAD mesh export and CAD snapshot geometry; no simulation, nothing measured on a part",
+ "mesh": {
+  "id": "px2_2026-11-15",
+  "source_file": "PX2.STEP",
+  "step_header_time": "2026-11-15T10:48:11",
+  "parts_json_sha256": "88a6094f4ad1aeca043f845bdcab8bea650bdd4f1192c9af2f007e4df42eaa3f",
+  "glb_sha256": "ec824a935ff74e171b3137b87c30dd8d7c3f1ade0ba9176206993cfad16273ce",
+  "n_nodes": 191
+ },
+ "preset": "cad_baseline",
+ "snapshot": "2026-11-29_baseline",
+ "tolerance_mm": 0.5,
+ "pose_convention": "cad_pose is the part's contract pose (px2_twin/core/cycle.py RigidPose) in this mesh: origin_B, rotation angle_deg about axis_B through it. XZ parts: axis (0,-1,0), angle from +X toward +Z; XY parts: axis (0,0,1), angle from +X toward +Y. Move a part's nodes at sample u by T(u) = pose(u) o cad_pose^-1.",
+ "parts": {
+  "lever": {
+   "animated": true,
+   "nodes": [
+    "ArmSpacer#1",
+    "M3x25#3",
+    "M3x25#4",
+    "PlateArm#1",
+    "PlateArm_ M#1"
+   ],
+   "n_nodes": 5,
+   "cad_pose": {
+    "origin_B": [
+     -229.8867,
+     0.0,
+     6.0
+    ],
+    "axis_B": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "angle_deg": -119.6433
+   },
+   "method": "rigid fit of pivot (0,0) and joint (crank radius, 0) to the pivot and joint pin axes (rings of vertices); angle = direction pivot -> joint",
+   "reference_points": [
+    {
+     "point": "pivot",
+     "feature": "3x33 Dowel#1",
+     "placed": [
+      -229.8867,
+      6.0
+     ],
+     "mesh": [
+      -229.8867,
+      6.0
+     ],
+     "residual_mm": 0.0
+    },
+    {
+     "point": "midarm joint (crank radius)",
+     "feature": "3x27 Dowel#3",
+     "placed": [
+      -271.9277,
+      -67.8753
+     ],
+     "mesh": [
+      -271.9277,
+      -67.8753
+     ],
+     "residual_mm": 0.0
+    },
+    {
+     "point": "pivot_B of the preset (the contract's lever origin)",
+     "feature": "3x33 Dowel#1",
+     "placed": [
+      -229.89,
+      6.0
+     ],
+     "mesh": [
+      -229.8867,
+      6.0
+     ],
+     "residual_mm": 0.0033
+    }
+   ],
+   "residual_mm": 0.0033,
+   "reason": null
+  },
+  "midarm": {
+   "animated": true,
+   "nodes": [
+    "3X11.9#1",
+    "3x10#1",
+    "3x27 Dowel#3",
+    "M3x8#1",
+    "M3x8#2",
+    "PlateMidarmV2#1",
+    "PlateMidarmV2_M#1",
+    "Tilt1#1",
+    "Tilt2#1"
+   ],
+   "n_nodes": 9,
+   "cad_pose": {
+    "origin_B": [
+     -271.9277,
+     0.0,
+     -67.8753
+    ],
+    "axis_B": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "angle_deg": 40.0753
+   },
+   "method": "rigid fit of joint (0,0) and rear pin (midarm length, 0) to the joint pin and carriage rear pin axes; angle = direction joint -> rear pin",
+   "reference_points": [
+    {
+     "point": "joint",
+     "feature": "3x27 Dowel#3",
+     "placed": [
+      -271.9277,
+      -67.8753
+     ],
+     "mesh": [
+      -271.9277,
+      -67.8753
+     ],
+     "residual_mm": 0.0
+    },
+    {
+     "point": "rear pin (midarm length)",
+     "feature": "3x27 Dowel#2",
+     "placed": [
+      -184.1211,
+      6.0
+     ],
+     "mesh": [
+      -184.1211,
+      6.0
+     ],
+     "residual_mm": 0.0
+    }
+   ],
+   "residual_mm": 0.0,
+   "reason": null
+  },
+  "carriage": {
+   "animated": true,
+   "nodes": [
+    "2x1 Oblong Slider Trimmed#1",
+    "2x1 Oblong Slider#1",
+    "2x1 Oblong Slider#2",
+    "2x2 Oblong Slider#1",
+    "2x2 Oblong Slider#2",
+    "2x2 Oblong Slider#3",
+    "2x2 Oblong Slider#4",
+    "3x27 Dowel#1",
+    "3x27 Dowel#2",
+    "M3x20 Countersunk#1",
+    "PlateSliderV3#1",
+    "PlateSliderV3_M#1",
+    "SliderSpacer#1"
+   ],
+   "n_nodes": 13,
+   "cad_pose": {
+    "origin_B": [
+     -184.1207,
+     0.0,
+     6.0001
+    ],
+    "axis_B": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "angle_deg": -2.281
+   },
+   "method": "rigid fit of the carriage frame C points (rear pin, front pin from the preset dx, zF - zR; top spacer hole from the snapshot plate holes) to the pin axes; angle = carriage tilt (C -> B, frames.c_to_b)",
+   "reference_points": [
+    {
+     "point": "rear pin (origin)",
+     "feature": "3x27 Dowel#2",
+     "placed": [
+      -184.1207,
+      6.0001
+     ],
+     "mesh": [
+      -184.1211,
+      6.0
+     ],
+     "residual_mm": 0.0004
+    },
+    {
+     "point": "front pin",
+     "feature": "3x27 Dowel#1",
+     "placed": [
+      -178.3671,
+      16.7797
+     ],
+     "mesh": [
+      -178.3665,
+      16.7802
+     ],
+     "residual_mm": 0.0008
+    },
+    {
+     "point": "top spacer hole (M3 screw axis)",
+     "feature": "M3x20 Countersunk#1",
+     "placed": [
+      -177.5536,
+      29.3499
+     ],
+     "mesh": [
+      -177.5539,
+      29.3495
+     ],
+     "residual_mm": 0.0005
+    }
+   ],
+   "residual_mm": 0.0008,
+   "reason": null
+  },
+  "nut": {
+   "animated": true,
+   "nodes": [
+    "NutV2#1"
+   ],
+   "n_nodes": 1,
+   "cad_pose": {
+    "origin_B": [
+     -185.9867,
+     0.0,
+     17.0
+    ],
+    "axis_B": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "angle_deg": 0.0353
+   },
+   "method": "origin = pivot pin axis; angle = rotation of the contract outline poly_rel_B about it that best fits the mesh sections (7 cuts across the part thickness)",
+   "reference_points": [
+    {
+     "point": "pivot_B of the preset (the contract's origin)",
+     "feature": "M3x35-23#1",
+     "placed": [
+      -185.99,
+      17.0
+     ],
+     "mesh": [
+      -185.9867,
+      17.0
+     ],
+     "residual_mm": 0.0033
+    },
+    {
+     "point": "outline poly_rel_B (85 vertices), worst vertex",
+     "feature": "NutV2#1",
+     "placed": null,
+     "mesh": null,
+     "residual_mm": 0.0228,
+     "rms_mm": 0.0108
+    }
+   ],
+   "residual_mm": 0.0228,
+   "reason": null
+  },
+  "sear": {
+   "animated": true,
+   "nodes": [
+    "Sear#1"
+   ],
+   "n_nodes": 1,
+   "cad_pose": {
+    "origin_B": [
+     -195.0898,
+     0.0,
+     14.3135
+    ],
+    "axis_B": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "angle_deg": 0.0347
+   },
+   "method": "origin = pivot pin axis; angle = rotation of the contract outline poly_rel_B about it that best fits the mesh sections (7 cuts across the part thickness)",
+   "reference_points": [
+    {
+     "point": "pivot_B of the preset (the contract's origin)",
+     "feature": "M3x35-23#2",
+     "placed": [
+      -195.093,
+      14.313
+     ],
+     "mesh": [
+      -195.0898,
+      14.3135
+     ],
+     "residual_mm": 0.0033
+    },
+    {
+     "point": "outline poly_rel_B (66 vertices), worst vertex",
+     "feature": "Sear#1",
+     "placed": null,
+     "mesh": null,
+     "residual_mm": 0.0199,
+     "rms_mm": 0.0096
+    }
+   ],
+   "residual_mm": 0.0199,
+   "reason": null
+  },
+  "trigger": {
+   "animated": true,
+   "nodes": [
+    "M3x4#1",
+    "M3x6#5",
+    "TriggerLeft#1",
+    "TriggerRight#1"
+   ],
+   "n_nodes": 4,
+   "cad_pose": {
+    "origin_B": [
+     -215.8867,
+     0.0,
+     6.0
+    ],
+    "axis_B": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "angle_deg": 0.0096
+   },
+   "method": "origin = pivot pin axis; angle = rotation of the contract outline poly_rel_B about it that best fits the mesh sections (7 cuts across the part thickness)",
+   "reference_points": [
+    {
+     "point": "pivot_B of the preset (the contract's origin)",
+     "feature": "M3x35-23#3",
+     "placed": [
+      -215.89,
+      6.0
+     ],
+     "mesh": [
+      -215.8867,
+      6.0
+     ],
+     "residual_mm": 0.0033
+    },
+    {
+     "point": "outline poly_rel_B (122 vertices), worst vertex",
+     "feature": "TriggerRight#1+TriggerLeft#1",
+     "placed": null,
+     "mesh": null,
+     "residual_mm": 0.0238,
+     "rms_mm": 0.0114
+    }
+   ],
+   "residual_mm": 0.0238,
+   "reason": null
+  },
+  "cam_left": {
+   "animated": true,
+   "nodes": [
+    "LeftCam#1"
+   ],
+   "n_nodes": 1,
+   "cad_pose": {
+    "origin_B": [
+     -69.2589,
+     47.3172,
+     23.279
+    ],
+    "axis_B": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "angle_deg": 79.9212
+   },
+   "method": "rigid fit of the cam's through holes (CAD-11 part-frame centres) to the hole circles of the mesh section at the axle z; angle = cam phi",
+   "reference_points": [
+    {
+     "point": "post hole r 3.5 at local (-8.1149, 21.332)",
+     "feature": "LeftCam#1",
+     "placed": [
+      -91.6818,
+      43.0606
+     ],
+     "mesh": [
+      -91.682,
+      43.0606
+     ],
+     "residual_mm": 0.0002
+    },
+    {
+     "point": "bearing bore r 5 at local (0, 0)",
+     "feature": "LeftCam#1",
+     "placed": [
+      -69.2589,
+      47.3172
+     ],
+     "mesh": [
+      -69.2587,
+      47.3173
+     ],
+     "residual_mm": 0.0002
+    },
+    {
+     "point": "post hole r 3.5 at local (16.3513, -7.8594)",
+     "feature": "LeftCam#1",
+     "placed": [
+      -58.6592,
+      62.0407
+     ],
+     "mesh": [
+      -58.6592,
+      62.0407
+     ],
+     "residual_mm": 0.0001
+    },
+    {
+     "point": "axle pin axis (the contract's cam origin)",
+     "feature": "6X25#1",
+     "placed": [
+      -69.2589,
+      47.3172
+     ],
+     "mesh": [
+      -69.2591,
+      47.3174
+     ],
+     "residual_mm": 0.0003
+    }
+   ],
+   "residual_mm": 0.0003,
+   "reason": null,
+   "snapshot_phi_deg": 79.9212,
+   "phi_minus_snapshot_deg": 0.0
+  },
+  "cam_right": {
+   "animated": true,
+   "nodes": [
+    "MirrorLeftCam#1"
+   ],
+   "n_nodes": 1,
+   "cad_pose": {
+    "origin_B": [
+     -69.259,
+     -47.3174,
+     23.279
+    ],
+    "axis_B": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "angle_deg": -79.9222
+   },
+   "method": "rigid fit of the cam's through holes (CAD-11 part-frame centres) to the hole circles of the mesh section at the axle z; angle = cam phi",
+   "reference_points": [
+    {
+     "point": "post hole r 3.5 at local (-8.1149, 21.332)",
+     "feature": "MirrorLeftCam#1",
+     "placed": [
+      -91.6819,
+      -43.0605
+     ],
+     "mesh": [
+      -91.682,
+      -43.0606
+     ],
+     "residual_mm": 0.0001
+    },
+    {
+     "point": "bearing bore r 5 at local (0, 0)",
+     "feature": "MirrorLeftCam#1",
+     "placed": [
+      -69.259,
+      -47.3174
+     ],
+     "mesh": [
+      -69.2587,
+      -47.3173
+     ],
+     "residual_mm": 0.0003
+    },
+    {
+     "point": "post hole r 3.5 at local (16.3513, -7.8594)",
+     "feature": "MirrorLeftCam#1",
+     "placed": [
+      -58.6596,
+      -62.0411
+     ],
+     "mesh": [
+      -58.6598,
+      -62.0411
+     ],
+     "residual_mm": 0.0002
+    },
+    {
+     "point": "axle pin axis (the contract's cam origin)",
+     "feature": "Mirror6X25#1",
+     "placed": [
+      -69.259,
+      -47.3174
+     ],
+     "mesh": [
+      -69.2591,
+      -47.3174
+     ],
+     "residual_mm": 0.0001
+    }
+   ],
+   "residual_mm": 0.0003,
+   "reason": null,
+   "snapshot_phi_deg": -79.9212,
+   "phi_minus_snapshot_deg": -0.001
+  },
+  "limb_tip_left": {
+   "animated": true,
+   "nodes": [
+    "6X25#1",
+    "ExtLimbClamp#1",
+    "ExtLimbClamp#2",
+    "LimbClamp#1",
+    "LimbClamp#2",
+    "LimbClampSpacer#1",
+    "LimbClampSpacer#2",
+    "M3x8 Countersunk#1",
+    "M3x8 Countersunk#2",
+    "M3x8 Countersunk#3",
+    "M3x8 Countersunk#4",
+    "M4 Nut#1",
+    "M4 Nut#2",
+    "M4 Nut#3",
+    "M4 Nut#4",
+    "M4 Washer#1",
+    "M4 Washer#2",
+    "M4 Washer#3",
+    "M4 Washer#4",
+    "M4x12#1",
+    "M4x12#2",
+    "M4x12#3",
+    "M4x12#4"
+   ],
+   "n_nodes": 23,
+   "cad_pose": {
+    "origin_B": [
+     -108.7909,
+     57.1892,
+     23.279
+    ],
+    "axis_B": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "angle_deg": -25.0
+   },
+   "method": "angle = direction of the limbs' straight tip segment (mesh section at each limb's mid-height, mean of the side's limbs); origin = axle pin axis - R(angle) axle_offset_local; checked against the segment's start (end of the elastica free length)",
+   "reference_points": [
+    {
+     "point": "origin (axle pin - R(angle) axle_offset_local) vs start of the straight tip segment of limb_left_lower",
+     "feature": "6X25#1 + 25mm Limb#2",
+     "placed": [
+      -108.7909,
+      57.1892
+     ],
+     "mesh": [
+      -108.7867,
+      57.1983
+     ],
+     "residual_mm": 0.01
+    },
+    {
+     "point": "origin (axle pin - R(angle) axle_offset_local) vs start of the straight tip segment of limb_left_upper",
+     "feature": "6X25#1 + 25mm Limb#1",
+     "placed": [
+      -108.7909,
+      57.1892
+     ],
+     "mesh": [
+      -108.7867,
+      57.1983
+     ],
+     "residual_mm": 0.01
+    },
+    {
+     "point": "tip direction of limb_left_lower vs the mean of the side",
+     "feature": "25mm Limb#2",
+     "placed": null,
+     "mesh": null,
+     "angle_off_deg": 0.0,
+     "residual_mm": 0.0
+    },
+    {
+     "point": "tip direction of limb_left_upper vs the mean of the side",
+     "feature": "25mm Limb#1",
+     "placed": null,
+     "mesh": null,
+     "angle_off_deg": 0.0,
+     "residual_mm": 0.0
+    }
+   ],
+   "residual_mm": 0.01,
+   "reason": null,
+   "straight_tip_segment_mm": 50.0
+  },
+  "limb_tip_right": {
+   "animated": true,
+   "nodes": [
+    "Mirror6X25#1",
+    "MirrorExtLimbClamp#1",
+    "MirrorExtLimbClamp#2",
+    "MirrorLimbClamp#1",
+    "MirrorLimbClamp#2",
+    "MirrorLimbClampSpacer#1",
+    "MirrorLimbClampSpacer#2",
+    "MirrorM3x8 Countersunk#1",
+    "MirrorM3x8 Countersunk#2",
+    "MirrorM3x8 Countersunk#3",
+    "MirrorM3x8 Countersunk#4",
+    "MirrorM4 Nut#1",
+    "MirrorM4 Nut#2",
+    "MirrorM4 Nut#3",
+    "MirrorM4 Nut#4",
+    "MirrorM4 Washer#1",
+    "MirrorM4 Washer#2",
+    "MirrorM4 Washer#3",
+    "MirrorM4 Washer#4",
+    "MirrorM4x12#1",
+    "MirrorM4x12#2",
+    "MirrorM4x12#3",
+    "MirrorM4x12#4"
+   ],
+   "n_nodes": 23,
+   "cad_pose": {
+    "origin_B": [
+     -108.7909,
+     -57.1892,
+     23.279
+    ],
+    "axis_B": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "angle_deg": 25.0
+   },
+   "method": "angle = direction of the limbs' straight tip segment (mesh section at each limb's mid-height, mean of the side's limbs); origin = axle pin axis - R(angle) axle_offset_local; checked against the segment's start (end of the elastica free length)",
+   "reference_points": [
+    {
+     "point": "origin (axle pin - R(angle) axle_offset_local) vs start of the straight tip segment of limb_right_lower",
+     "feature": "Mirror6X25#1 + 25mm Limb#4",
+     "placed": [
+      -108.7909,
+      -57.1892
+     ],
+     "mesh": [
+      -108.7867,
+      -57.2983
+     ],
+     "residual_mm": 0.1092
+    },
+    {
+     "point": "origin (axle pin - R(angle) axle_offset_local) vs start of the straight tip segment of limb_right_upper",
+     "feature": "Mirror6X25#1 + 25mm Limb#3",
+     "placed": [
+      -108.7909,
+      -57.1892
+     ],
+     "mesh": [
+      -108.7867,
+      -57.2983
+     ],
+     "residual_mm": 0.1092
+    },
+    {
+     "point": "tip direction of limb_right_lower vs the mean of the side",
+     "feature": "25mm Limb#4",
+     "placed": null,
+     "mesh": null,
+     "angle_off_deg": 0.0,
+     "residual_mm": 0.0
+    },
+    {
+     "point": "tip direction of limb_right_upper vs the mean of the side",
+     "feature": "25mm Limb#3",
+     "placed": null,
+     "mesh": null,
+     "angle_off_deg": 0.0,
+     "residual_mm": 0.0
+    }
+   ],
+   "residual_mm": 0.1092,
+   "reason": null,
+   "straight_tip_segment_mm": 50.0
+  }
+ },
+ "limbs": {
+  "nodes": [
+   "25mm Limb#1",
+   "25mm Limb#2",
+   "25mm Limb#3",
+   "25mm Limb#4"
+  ],
+  "n_nodes": 4,
+  "shapes": {
+   "limb_left_lower": "25mm Limb#2",
+   "limb_left_upper": "25mm Limb#1",
+   "limb_right_lower": "25mm Limb#4",
+   "limb_right_upper": "25mm Limb#3"
+  },
+  "match": [
+   {
+    "node": "25mm Limb#1",
+    "shape_id": "limb_left_upper",
+    "bbox_centre_B": [
+     -202.536,
+     58.96,
+     42.499
+    ],
+    "z_off_mm": -0.001
+   },
+   {
+    "node": "25mm Limb#2",
+    "shape_id": "limb_left_lower",
+    "bbox_centre_B": [
+     -202.535,
+     58.96,
+     4.3
+    ],
+    "z_off_mm": 0.0
+   },
+   {
+    "node": "25mm Limb#3",
+    "shape_id": "limb_right_upper",
+    "bbox_centre_B": [
+     -202.536,
+     -59.059,
+     42.499
+    ],
+    "z_off_mm": -0.001
+   },
+   {
+    "node": "25mm Limb#4",
+    "shape_id": "limb_right_lower",
+    "bbox_centre_B": [
+     -202.535,
+     -59.059,
+     4.3
+    ],
+    "z_off_mm": 0.0
+   }
+  ],
+  "rule": "side by the sign of the bbox centre y (+Y = left), height by the nearest cad.limb.z_centres_B (first = upper); shape ids limb_<left|right>_<upper|lower>",
+  "follows": "deformed mesh along the contract shape (TWIN-7)"
+ },
+ "string": {
+  "nodes": [
+   "LoadPrimaryString^PX2#1",
+   "LoadSecondarySpring^PX2#1"
+  ],
+  "n_nodes": 2,
+  "hide": true,
+  "bodies": [
+   {
+    "node": "LoadPrimaryString^PX2#1",
+    "role": "string_primary",
+    "contract_shapes": [
+     "string_primary_left",
+     "string_primary_right"
+    ],
+    "diameter_mm": 2.996,
+    "min_mm": 2.94,
+    "max_mm": 3.04,
+    "n_cuts": 22,
+    "method": "minor extent of the cross-section loops at 9 planes x = const (median)"
+   },
+   {
+    "node": "LoadSecondarySpring^PX2#1",
+    "role": "cable_secondary",
+    "contract_shapes": [
+     "cable_secondary_left",
+     "cable_secondary_right"
+    ],
+    "diameter_mm": 2.994,
+    "min_mm": 2.941,
+    "max_mm": 3.003,
+    "n_cuts": 28,
+    "method": "minor extent of the cross-section loops at 9 planes x = const (median)"
+   }
+  ],
+  "note": "CAD bodies hidden; tubes drawn along the contract shapes with these diameters"
+ },
+ "static": {
+  "nodes": [
+   "3x33 Dowel#1",
+   "BoltGuide#1",
+   "BottomCylLimbRetainer#1",
+   "BottomCylLimbRetainer#2",
+   "CableKnob#1",
+   "CableKnob#2",
+   "FrontLimbHolder#1",
+   "FrontLimbHolder#2",
+   "FrontLock#1",
+   "FrontSpacer#1",
+   "FrontSpacer#2",
+   "HandleLeft#1",
+   "HandleMiddle#1",
+   "HandleRight#1",
+   "HandleSwivel#1",
+   "IgliCoating#1",
+   "IgliCoating#2",
+   "IgliCoating#3",
+   "IgliCoating#4",
+   "LimbCushion#1",
+   "LimbCushion#2",
+   "LimbCushion#3",
+   "LimbCushion#4",
+   "M3 Nut#1",
+   "M3 Nut#2",
+   "M3 Nut#3",
+   "M3 Nut#4",
+   "M3 Nut#5",
+   "M3 Washer#1",
+   "M3 Washer#2",
+   "M3 Washer#3",
+   "M3x16#1",
+   "M3x16#2",
+   "M3x16#3",
+   "M3x16#4",
+   "M3x16#5",
+   "M3x16#6",
+   "M3x25#1",
+   "M3x25#2",
+   "M3x35-23#1",
+   "M3x35-23#2",
+   "M3x35-23#3",
+   "M3x6#1",
+   "M3x6#2",
+   "M3x6#3",
+   "M3x6#4",
+   "M3x8 Countersunk#5",
+   "M3x8 Countersunk#6",
+   "M3x8 Countersunk#7",
+   "M4 Nut#5",
+   "M4x12 Countersunk#1",
+   "M4x12 Countersunk#2",
+   "M4x18#1",
+   "M4x18#2",
+   "M4x18#3",
+   "M4x18#4",
+   "M4x18#5",
+   "M4x18#6",
+   "M4x18#7",
+   "M4x18#8",
+   "M4x30#1",
+   "M4x30#2",
+   "M4x30#3",
+   "M4x30#4",
+   "M4x30#5",
+   "M4x30#6",
+   "M4x8#1",
+   "M4x8#10",
+   "M4x8#2",
+   "M4x8#3",
+   "M4x8#4",
+   "M4x8#5",
+   "M4x8#6",
+   "M4x8#7",
+   "M4x8#8",
+   "M4x8#9",
+   "M5x50#1",
+   "M5x50#2",
+   "M6 Nut#1",
+   "M6 Nut#2",
+   "M6 Washer#1",
+   "M6 Washer#2",
+   "M6x16 Countersunk#1",
+   "M6x16 Countersunk#2",
+   "M6x16#1",
+   "M6x16#2",
+   "M6x16#3",
+   "MirrorSliderBody_MidPlateV2#1",
+   "MirrorSliderBody_OutPlateV2#1",
+   "RearLimbHolder#1",
+   "RearLimbHolder#2",
+   "RiserClamp#1",
+   "RiserLeft#1",
+   "RiserRight#1",
+   "SliderBody_MidPlate2#1",
+   "SliderBody_MidPlate2#2",
+   "SliderBody_MidPlateV2#1",
+   "SliderBody_OutPlateV2#1",
+   "Tensioner#1",
+   "TopCylLimbRetainer#1",
+   "TopCylLimbRetainer#2",
+   "TopCylLimbRetainer#3",
+   "TopHandle#1",
+   "TriggerSpringSupport#1"
+  ],
+  "n_nodes": 104
+ },
+ "unassigned": {
+  "nodes": [],
+  "n_nodes": 0,
+  "note": "nodes of a moving sub-assembly that no name rule covers: they stay static"
+ },
+ "coverage": {
+  "n_nodes": 191,
+  "n_listed": 191,
+  "per_group": {
+   "lever": 5,
+   "midarm": 9,
+   "carriage": 13,
+   "nut": 1,
+   "sear": 1,
+   "trigger": 4,
+   "cam_left": 1,
+   "cam_right": 1,
+   "limb_tip_left": 23,
+   "limb_tip_right": 23,
+   "limbs": 4,
+   "string": 2,
+   "static": 104,
+   "unassigned": 0
+  },
+  "complete": true
+ },
+ "name_table": [
+  {
+   "assembly": ".",
+   "product": "^LoadPrimaryString\\^",
+   "group": "string",
+   "role": "string_primary"
+  },
+  {
+   "assembly": ".",
+   "product": "^LoadSecondarySpring\\^",
+   "group": "string",
+   "role": "cable_secondary"
+  },
+  {
+   "assembly": ".",
+   "product": "^25mm Limb$",
+   "group": "limbs",
+   "role": "limb"
+  },
+  {
+   "assembly": "^A\\. Cam$",
+   "product": "^LeftCam$",
+   "group": "cam_left",
+   "role": "cam"
+  },
+  {
+   "assembly": "^A\\. Cam$",
+   "product": "^6X25$",
+   "group": "limb_tip_left",
+   "role": "axle_pin"
+  },
+  {
+   "assembly": "^A\\. Cam$",
+   "product": ".",
+   "group": "limb_tip_left",
+   "role": null
+  },
+  {
+   "assembly": "^MirrorA\\. Cam$",
+   "product": "^MirrorLeftCam$",
+   "group": "cam_right",
+   "role": "cam"
+  },
+  {
+   "assembly": "^MirrorA\\. Cam$",
+   "product": "^Mirror6X25$",
+   "group": "limb_tip_right",
+   "role": "axle_pin"
+  },
+  {
+   "assembly": "^MirrorA\\. Cam$",
+   "product": ".",
+   "group": "limb_tip_right",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Arm$",
+   "product": "^3x33 Dowel$",
+   "group": "static",
+   "role": "lever_pivot_pin"
+  },
+  {
+   "assembly": "^A\\. Arm$",
+   "product": "^(PlateArm|PlateArm_ ?M|ArmSpacer|M3x25)$",
+   "group": "lever",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Arm$",
+   "product": "^3x27 Dowel$",
+   "group": "midarm",
+   "role": "joint_pin"
+  },
+  {
+   "assembly": "^A\\. Arm$",
+   "product": "^(PlateMidarmV2|PlateMidarmV2_M|Tilt1|Tilt2|M3x8|3x10|3X11\\.9)$",
+   "group": "midarm",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^3x27 Dowel$",
+   "group": "carriage",
+   "role": "carriage_pin"
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^M3x20 Countersunk$",
+   "group": "carriage",
+   "role": "carriage_top_screw"
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^(PlateSliderV3|PlateSliderV3_M|SliderSpacer|2x2 Oblong Slider|2x1 Oblong Slider( Trimmed)?)$",
+   "group": "carriage",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^NutV2$",
+   "group": "nut",
+   "role": "latch_outline"
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^Sear$",
+   "group": "sear",
+   "role": "latch_outline"
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^(TriggerLeft|TriggerRight)$",
+   "group": "trigger",
+   "role": "latch_outline"
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^(M3x6|M3x4)$",
+   "group": "trigger",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^M3x35-23$",
+   "group": "static",
+   "role": "latch_pivot_pin"
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^(SliderBody_MidPlate2|SliderBody_MidPlateV2|SliderBody_OutPlateV2|MirrorSliderBody_MidPlateV2|MirrorSliderBody_OutPlateV2|FrontSpacer|BoltGuide|FrontLock|M3x25|M3 Nut|TriggerSpringSupport|IgliCoating)$",
+   "group": "static",
+   "role": null
+  },
+  {
+   "assembly": "^(A\\. Arm|A\\. Cam|MirrorA\\. Cam|A\\. Slider)$",
+   "product": ".",
+   "group": "unassigned",
+   "role": null
+  }
+ ]
+}
