@@ -2,10 +2,15 @@
 """run2.py v2: lean single-PC orchestrator for PX2 Run 2 (stdlib only).
 
 One process, N builder worktrees plus one merge worktree, state outside git.
-    run [--workers N] [--cad] [--dry-run] [--skip-preflight]
-    status | stop [--now] | done <ID> | unblock <ID> [--note TEXT]
-    hand <ID>      worktree + branch for a task Gabriel does himself with one agent (mode "interactive")
-    submit <ID>    his work on that branch is finished: audit it and merge it like any other task
+    run [--workers N] [--cad] [--stay] [--dry-run] [--skip-preflight]
+    status | stop [--now] | done <ID> | unblock <ID> [--note TEXT] | reopen <ID> [--note TEXT]
+    hand <ID> [--note WHO]  worktree + branch for a task built outside the run (Gabriel, or an agent the coordinator
+                   briefed); the task shows as `hand` and is never dispatched while it is built there
+    submit <ID>    the work on that branch is finished: audit it and merge it like any other task
+    hold <ID> [--note WHY] | release <ID>   keep a task from being dispatched, without stopping the run
+
+The live run re-reads QUEUE.json when it changes (new tasks, edited tasks that are not running); an invalid file is
+logged and ignored. Commands for a task the run does not know yet, or for a running task, wait in the inbox.
 
 Rules this file enforces (audit RUN2_KIT_AUDIT.md, B1-B8):
   * a task branch is cut from `main` (or from its `seed` ref), never from a worktree's HEAD;
@@ -13,7 +18,8 @@ Rules this file enforces (audit RUN2_KIT_AUDIT.md, B1-B8):
   * `main` only ever fast-forwards to a commit that was merged and tested in the merge worktree;
   * every loop is bounded (attempts, audit rounds, infra retries, merge retries);
   * sessions and test runs are killed as a process tree on timeout;
-  * `done` / `unblock` go through an inbox, so they are safe while `run` is alive; one `run` at a time.
+  * `done` / `unblock` go through an inbox, so they are safe while `run` is alive; one `run` at a time;
+  * a running session is never changed: a queue reload or an inbox command touches it only after it ends.
 """
 from __future__ import annotations
 
@@ -41,6 +47,12 @@ WT_DIR = os.path.join(ROOT, "wt2")
 MERGE_WT = os.path.join(WT_DIR, "merge")
 STOP, STOP_NOW = os.path.join(STATE, "STOP"), os.path.join(STATE, "STOP_NOW")
 INBOX = os.path.join(STATE, "inbox")
+QUEUE_PATH = os.path.join(HERE, "QUEUE.json")
+LIVE_JSON = os.path.join(STATE, "live.json")
+HAND = "hand"           # status of a task built outside the run, in wt2\hand_<ID>: never dispatched, `submit` ends it
+RUNNING = ("doing", "auditing")
+IMMEDIATE = ("hold", "release")     # inbox commands that never touch a session, so they apply to a running task too
+TASK_CMDS = ("done", "unblock", "hand", "submit", "reopen", "hold", "release")
 
 STATE_LOCK = threading.Lock()
 MERGE_LOCK = threading.Lock()
@@ -68,18 +80,71 @@ def say(msg: str) -> None:
 
 
 # ---------------------------------------------------------------- queue, prompts
-def load_queue() -> tuple[dict, list[dict]]:
-    with open(os.path.join(HERE, "QUEUE.json"), encoding="utf-8") as f:
-        data = json.load(f)
+def find_cycle(deps: dict[str, list[str]]) -> list[str]:
+    """One dependency cycle as a path (A, B, A), or [] when there is none."""
+    mark: dict[str, int] = {}
+    path: list[str] = []
+
+    def visit(n: str) -> list[str]:
+        mark[n] = 1
+        path.append(n)
+        for d in deps.get(n, []):
+            if d not in deps:
+                continue
+            if mark.get(d) == 1:
+                return path[path.index(d):] + [d]
+            if d not in mark:
+                found = visit(d)
+                if found:
+                    return found
+        mark[n] = 2
+        path.pop()
+        return []
+
+    for n in deps:
+        if n not in mark:
+            found = visit(n)
+            if found:
+                return found
+    return []
+
+
+def validate_queue(data: object) -> tuple[dict, list[dict], list[str]]:
+    """(settings, tasks, errors). The same checks at startup and at every hot reload."""
+    if not isinstance(data, dict) or not isinstance(data.get("settings"), dict) or not isinstance(data.get("tasks"), list):
+        return {}, [], ["the file must hold an object with \"settings\" (an object) and \"tasks\" (a list)"]
     settings = dict(DEFAULTS, **data["settings"])
     tasks, ids, errs = data["tasks"], set(), []
+    if not all(isinstance(t, dict) for t in tasks):
+        return settings, [], ["every task must be an object"]
     for t in tasks:
         errs += [f"{t.get('id', '?')}: missing field '{k}'" for k in REQUIRED if k not in t]
         if t.get("id") in ids:
             errs.append(f"{t['id']}: duplicate id")
         ids.add(t.get("id"))
+        if not isinstance(t.get("deps", []), list) or not isinstance(t.get("acceptance", []), list):
+            errs.append(f"{t.get('id', '?')}: deps and acceptance must be lists")
     for t in tasks:
-        errs += [f"{t.get('id')}: unknown dep '{d}'" for d in t.get("deps", []) if d not in ids]
+        if isinstance(t.get("deps", []), list):
+            errs += [f"{t.get('id')}: unknown dep '{d}'" for d in t.get("deps", []) if d not in ids]
+    if not errs:
+        cyc = find_cycle({t["id"]: list(t["deps"]) for t in tasks})
+        if cyc:
+            errs.append("dependency cycle: " + " -> ".join(cyc))
+    return settings, tasks, errs
+
+
+def read_queue_file() -> object:
+    with open(QUEUE_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_queue() -> tuple[dict, list[dict]]:
+    try:
+        data = read_queue_file()
+    except (OSError, ValueError) as exc:
+        sys.exit(f"QUEUE.json cannot be read: {exc}")
+    settings, tasks, errs = validate_queue(data)
     if errs:
         sys.exit("QUEUE.json is not valid:\n  " + "\n  ".join(errs))
     return settings, tasks
@@ -179,7 +244,8 @@ def blank_task(t: dict) -> dict:
     return {"status": "todo", "branch": f"run2/{t['id']}", "audits": 0, "audited": False, "attempts": 0,
             "pre_audit_fails": 0, "conflicts": 0, "merge_fails": 0, "merge_tries": 0, "retry_after": 0, "rework_notes": "",
             "prior_audit": "", "decision_card": None, "base_commit": "", "before_tip": "", "park_from": "",
-            "summary": "", "audit_text": "", "audit_verdict": "", "cad_backup": "", "updated": now_iso()}
+            "summary": "", "audit_text": "", "audit_verdict": "", "cad_backup": "", "held": False, "hold_note": "",
+            "hand_note": "", "hand_wt": "", "hand_since": "", "updated": now_iso()}
 
 
 def with_tasks(st: dict, tasks: list[dict]) -> dict:
@@ -234,47 +300,72 @@ def try_lock():
         return None
 
 
-def post_cmd(kind: str, tid: str, note: str = "") -> None:
+def post_cmd(kind: str, tid: str, note: str = "", **extra: str) -> None:
     name = f"{dt.datetime.now().strftime('%Y%m%d_%H%M%S_%f')}_{kind}_{tid}.json"
-    with open(os.path.join(INBOX, name), "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"cmd": kind, "task": tid, "note": note, "t": now_iso()}, f)
+    tmp = os.path.join(INBOX, name + ".tmp")     # written whole, then renamed: the run never reads half a file
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(dict({"cmd": kind, "task": tid, "note": note, "t": now_iso()}, **extra), f)
+    os.replace(tmp, os.path.join(INBOX, name))
+
+
+def pending_inbox() -> list[str]:
+    try:
+        return sorted(n for n in os.listdir(INBOX) if n.endswith(".json"))
+    except OSError:
+        return []
 
 
 def apply_inbox(st: dict) -> list[str]:
-    """Apply `done` / `unblock` orders. Only the process that holds the run lock calls this."""
+    """Apply the orders typed on the command line. Only the process that holds the run lock calls this.
+    An order for a task this run does not know yet (added to QUEUE.json since) waits for the reload that brings it;
+    an order for a running task waits until its session ends (hold / release apply at once: they touch no session)."""
     seen = []
-    for name in sorted(n for n in os.listdir(INBOX) if n.endswith(".json")):
+    for name in pending_inbox():
         path = os.path.join(INBOX, name)
-        with open(path, encoding="utf-8") as f:
-            c = json.load(f)
-        cur = st["tasks"].get(c["task"])
-        if cur is not None and cur["status"] not in ("doing", "auditing"):
-            if c["cmd"] == "done":
-                update_task(st, c["task"], status="done", decision_card=None, park_from="")
-            elif c["cmd"] == "submit":
-                base = cur["base_commit"] or git_out(MAIN, "merge-base", "main", cur["branch"])[1]
-                update_task(st, c["task"], status="needs_audit", audited=False, base_commit=base, decision_card=None,
-                            park_from="", audits=min(cur["audits"], 1), pre_audit_fails=0, conflicts=0, merge_fails=0, merge_tries=0)
-            elif c["cmd"] == "unblock":
-                if cur.get("audited"):
-                    nxt = "merge_queue"
-                elif cur.get("park_from") == "needs_audit":
-                    nxt = "needs_audit"
-                elif cur.get("prior_audit") or cur["attempts"]:
-                    nxt = "rework"
-                else:
-                    nxt = "todo"
-                note = (cur.get("rework_notes", "") + "\nGabriel decision: " + c.get("note", "")).strip()[-3000:]
-                update_task(st, c["task"], status=nxt, rework_notes=note, decision_card=None, park_from="", pre_audit_fails=0,
-                            conflicts=0, merge_fails=0, merge_tries=0, retry_after=0, audits=min(cur["audits"], 1))
-            elif c["cmd"] == "reopen":
-                nxt = "rework" if cur["attempts"] else "todo"
-                note = (cur.get("rework_notes", "") + "\nReopened by Gabriel: " + c.get("note", "")).strip()[-3000:]
-                update_task(st, c["task"], status=nxt, audited=False, audits=0, pre_audit_fails=0, conflicts=0,
-                            merge_fails=0, merge_tries=0, retry_after=0, decision_card=None, park_from="",
-                            audit_text="", audit_verdict="", rework_notes=note)
-            seen.append(f"{c['cmd']} {c['task']}")
-            os.replace(path, os.path.join(INBOX, "applied", name))
+        try:
+            with open(path, encoding="utf-8") as f:
+                c = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if not isinstance(c, dict):
+            continue
+        cur = st["tasks"].get(c.get("task"))
+        if cur is None or (cur["status"] in RUNNING and c.get("cmd") not in IMMEDIATE):
+            continue
+        tid, cmd, note = c["task"], c.get("cmd", ""), str(c.get("note") or "")
+        if cmd == "done":
+            update_task(st, tid, status="done", decision_card=None, park_from="")
+        elif cmd == "submit":
+            base = cur["base_commit"] or git_out(MAIN, "merge-base", "main", cur["branch"])[1]
+            update_task(st, tid, status="needs_audit", audited=False, base_commit=base, decision_card=None,
+                        park_from="", audits=min(cur["audits"], 1), pre_audit_fails=0, conflicts=0, merge_fails=0, merge_tries=0)
+        elif cmd == "unblock":
+            if cur.get("audited"):
+                nxt = "merge_queue"
+            elif cur.get("park_from") == "needs_audit":
+                nxt = "needs_audit"
+            elif cur.get("prior_audit") or cur["attempts"]:
+                nxt = "rework"
+            else:
+                nxt = "todo"
+            note = (cur.get("rework_notes", "") + "\nGabriel decision: " + note).strip()[-3000:]
+            update_task(st, tid, status=nxt, rework_notes=note, decision_card=None, park_from="", pre_audit_fails=0,
+                        conflicts=0, merge_fails=0, merge_tries=0, retry_after=0, audits=min(cur["audits"], 1))
+        elif cmd == "reopen":
+            nxt = "rework" if cur["attempts"] else "todo"
+            note = (cur.get("rework_notes", "") + "\nReopened by Gabriel: " + note).strip()[-3000:]
+            update_task(st, tid, status=nxt, audited=False, audits=0, pre_audit_fails=0, conflicts=0,
+                        merge_fails=0, merge_tries=0, retry_after=0, decision_card=None, park_from="",
+                        audit_text="", audit_verdict="", rework_notes=note)
+        elif cmd == "hold":
+            update_task(st, tid, held=True, hold_note=note or "held", held_at=now_iso())
+        elif cmd == "release":
+            update_task(st, tid, held=False, hold_note="")
+        elif cmd == "hand" and cur["status"] != "done":
+            update_task(st, tid, status=HAND, hand_note=note or "by hand", decision_card=None, park_from="",
+                        hand_wt=str(c.get("wt") or os.path.join(WT_DIR, f"hand_{tid}")), hand_since=now_iso())
+        seen.append(f"{cmd} {tid}")
+        os.replace(path, os.path.join(INBOX, "applied", name))
     return seen
 
 
@@ -286,7 +377,7 @@ def append_line(name: str, line: str) -> None:
 
 
 def notify_user(title: str, body: str) -> None:
-    if os.name != "nt":
+    if os.name != "nt" or os.environ.get("PX2_NO_NOTIFY"):
         return
     try:
         import winsound
@@ -805,24 +896,50 @@ def process_task(settings: dict, st: dict, task: dict, wt: str) -> None:
 
 
 # ---------------------------------------------------------------- reports
-def write_reports(tasks: list[dict], st: dict, live: bool, cad: bool = True) -> None:
-    rows, total_cost, passes, audits = [], 0.0, 0, 0
-    mpath = os.path.join(STATE, "metrics.jsonl")
+def metrics_rows() -> list[dict]:
+    rows, mpath = [], os.path.join(STATE, "metrics.jsonl")
     if os.path.exists(mpath):
         with open(mpath, encoding="utf-8") as f:
-            total_cost = sum(json.loads(line).get("cost_usd", 0.0) for line in f if line.strip())
+            for line in f:
+                try:
+                    rows.append(json.loads(line))
+                except ValueError:       # blank, or a line being appended right now
+                    pass
+    return [r for r in rows if isinstance(r, dict)]
+
+
+def write_reports(tasks: list[dict], st: dict, live: bool, cad: bool = True, notes: list[str] | None = None) -> None:
+    rows, passes, audits = [], 0, 0
+    total_cost = sum(float(r.get("cost_usd") or 0.0) for r in metrics_rows())
     for t in tasks:
         ts = st["tasks"][t["id"]]
         if ts["status"] == "done":
             audits += ts["audits"]
             passes += 1 if (t["tier"] == 1 or ts["audits"] <= 1) else 0
-        rows.append(f"| {t['id']} | T{t['tier']} | {t['mode']} | {ts['status']} | {ts['audits']} | {t['title']} |")
+        shown = ts["status"] + (" (held)" if ts.get("held") else "")
+        rows.append(f"| {t['id']} | T{t['tier']} | {t['mode']} | {shown} | {ts['audits']} | {t['title']} |")
     done_n = sum(1 for t in tasks if st["tasks"][t["id"]]["status"] == "done")
     fp = f"{(100 * passes / done_n):.0f}%" if done_n else "n/a"
+    extra = []
+    held = [t["id"] for t in tasks if st["tasks"][t["id"]].get("held")]
+    if held:
+        extra.append("## Held (not dispatched until `run2.py release <ID>`)\n" + "\n".join(
+            f"- {k} ({st['tasks'][k]['status']}): {st['tasks'][k].get('hold_note') or 'held'}" for k in held))
+    hand = [t["id"] for t in tasks if st["tasks"][t["id"]]["status"] == HAND]
+    if hand:
+        extra.append("## Built outside the run (`run2.py submit <ID>` sends it to audit and merge)\n" + "\n".join(
+            f"- {k}: {st['tasks'][k].get('hand_note') or 'by hand'}, in {st['tasks'][k].get('hand_wt') or '?'}"
+            f" since {st['tasks'][k].get('hand_since') or '?'}" for k in hand))
+    waiting = pending_inbox()
+    if waiting:
+        extra.append("## Inbox commands waiting (a task this run does not know yet, or a running task)\n"
+                     + "\n".join(f"- {n}" for n in waiting))
+    extra += notes or []
     with open(os.path.join(STATE, "STATUS.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(f"# PX2 Run 2 status ({now_iso()}) — run is {'LIVE' if live else 'not running'}\n\n"
                 f"**Done:** {done_n}/{len(tasks)} | **First-pass:** {fp} | **Audits:** {audits} | **List USD:** ${total_cost:.2f}\n\n"
-                "| ID | Tier | Mode | Status | Audits | Title |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
+                "| ID | Tier | Mode | Status | Audits | Title |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n"
+                + "".join(f"\n{x}\n" for x in extra))
     needs = []
     if any(t.get("needs_sw") and st["tasks"][t["id"]]["status"] == "needs_human" for t in tasks):
         needs.append("# WARNING: All remaining SolidWorks tasks are halted until the parked CAD task below is resolved and CAD state is verified/restored.\n")
@@ -831,6 +948,8 @@ def write_reports(tasks: list[dict], st: dict, live: bool, cad: bool = True) -> 
         deps_done = all(st["tasks"][d]["status"] == "done" for d in t["deps"])
         if ts["status"] == "needs_human":
             needs.append(f"## {t['id']} — needs you\n{json.dumps(ts.get('decision_card') or {}, indent=2)}\n")
+        elif ts.get("held"):        # held by the coordinator: not an ask (STATUS.md lists it)
+            continue
         elif t["mode"] != "auto" and ts["status"] in ("todo", "rework") and deps_done:
             how = (f"yours, by hand; when it is done: `run2.py done {t['id']}`" if t["mode"] == "manual" else
                    f"yours, with one agent: `run2.py hand {t['id']}`, work there, commit, then `run2.py submit {t['id']}`")
@@ -866,6 +985,129 @@ def check_circuit_breaker(settings: dict, run_start_iso: str) -> str:
     return ""
 
 
+# ---------------------------------------------------------------- the queue a live run works from
+def index_queue(tasks: list[dict]) -> dict:
+    """The task list with what ready_now needs: id map, downstream fan-out (critical path first), file order."""
+    rev: dict[str, set[str]] = {t["id"]: set() for t in tasks}
+    for t in tasks:
+        for d in t["deps"]:
+            if d in rev:
+                rev[d].add(t["id"])
+    downstream = {}
+    for k in rev:
+        seen_d, stack = set(), list(rev[k])
+        while stack:
+            x = stack.pop()
+            if x not in seen_d:
+                seen_d.add(x)
+                stack.extend(rev[x])
+        downstream[k] = len(seen_d)
+    return {"tasks": tasks, "tmap": {t["id"]: t for t in tasks}, "downstream": downstream,
+            "q_idx": {t["id"]: i for i, t in enumerate(tasks)}}
+
+
+def queue_mtime() -> float:
+    try:
+        return os.path.getmtime(QUEUE_PATH)
+    except OSError:
+        return 0.0
+
+
+def adopt_queue(st: dict, Q: dict, active: dict) -> None:
+    """Work from the newest valid QUEUE.json. A running task keeps the definition its session started with; its new
+    definition is taken when the session ends. A task taken out of the file while it runs stays until it ends."""
+    cur = Q["tmap"]
+    tasks = [cur[t["id"]] if t["id"] in active and t["id"] in cur else t for t in Q["latest"]]
+    ids = {t["id"] for t in tasks}
+    tasks += [cur[k] for k in active if k not in ids and k in cur]
+    with STATE_LOCK:
+        with_tasks(st, tasks)
+        save_state_unlocked(st)
+    Q.update(index_queue(tasks))
+
+
+def reload_queue(st: dict, Q: dict, active: dict) -> str:
+    """QUEUE.json changed on disk (and has been still for 2 s): validate it like at startup, then adopt it. An invalid
+    file is reported and ignored, the run keeps the queue it has. Returns a line for the log, or ''."""
+    mtime = queue_mtime()
+    if not mtime or mtime == Q["mtime"] or time.time() - mtime < 2:
+        return ""
+    Q["mtime"] = mtime
+    try:
+        settings, new, errs = validate_queue(read_queue_file())
+    except (OSError, ValueError) as exc:
+        settings, new, errs = {}, [], [f"cannot read it: {exc}"]
+    if not errs:
+        errs = [f"{t['id']}: seed ref {t['seed']} does not exist in {MAIN}" for t in new
+                if t.get("seed") and t["id"] not in Q["tmap"]
+                and git_out(MAIN, "rev-parse", "--verify", "--quiet", t["seed"])[0] != 0]
+    if errs:
+        Q["error"], Q["error_at"] = "; ".join(errs)[:2000], now_iso()
+        return "QUEUE.json changed but is not valid; the run keeps the queue it has:\n  " + "\n  ".join(errs[:20])
+    old, new_ids = Q["tmap"], {t["id"] for t in new}
+    added = [t["id"] for t in new if t["id"] not in old]
+    changed = [t["id"] for t in new if t["id"] in old and t != old[t["id"]]]
+    removed = [k for k in old if k not in new_ids]
+    Q.update(latest=new, error="", error_at="", loaded=now_iso())
+    adopt_queue(st, Q, active)
+    msg = (f"QUEUE.json reloaded ({len(new)} tasks): added {', '.join(added) or 'none'}; "
+           f"changed {', '.join(changed) or 'none'}; removed {', '.join(removed) or 'none'}")
+    later = [k for k in changed + removed if k in active]
+    if later:
+        msg += f"; running now, so updated when their session ends: {', '.join(later)}"
+    if settings != Q["settings"]:
+        msg += "; settings changes take effect at the next restart"
+    return msg
+
+
+def queue_notes(Q: dict) -> list[str]:
+    line = f"## Queue\nQUEUE.json in use since {Q['loaded']} ({len(Q['tasks'])} tasks); the run re-reads it when it changes."
+    if Q["error"]:
+        line += f"\n**The last change was refused ({Q['error_at']}), the queue above is still in use:** {Q['error']}"
+    return [line]
+
+
+def hand_holder(tid: str) -> str:
+    """wt2\\hand_<ID> when it has the task's branch checked out (someone builds it there), else ''."""
+    wt = os.path.join(WT_DIR, f"hand_{tid}")
+    if not os.path.isdir(wt):
+        return ""
+    holder = holder_of(f"run2/{tid}")
+    return wt if holder and os.path.normcase(os.path.normpath(holder)) == os.path.normcase(os.path.normpath(wt)) else ""
+
+
+def write_json_atomic(path: str, data: dict) -> None:
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, indent=1)
+    for _ in range(20):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            time.sleep(0.1)
+
+
+def write_live(Q: dict, st: dict, active: dict, since: dict, args: argparse.Namespace, workers: int, started: str,
+               live: bool = True) -> None:
+    """run2_state\\live.json: what this run is doing right now, for the dashboard (read-only for everyone else)."""
+    tasks, tmap = Q["tasks"], Q["tmap"]
+    sw = lambda k: bool(tmap.get(k, {}).get("needs_sw"))
+    try:
+        write_json_atomic(LIVE_JSON, {
+            "live": live, "pid": os.getpid(), "started": started, "updated": now_iso(), "workers": workers,
+            "cad": bool(args.cad), "stay": bool(getattr(args, "stay", False)),
+            "active": {k: {"wt": os.path.basename(v[1]), "since": since.get(k, ""), "status": st["tasks"][k]["status"],
+                           "needs_sw": sw(k)} for k, v in active.items()},
+            "sw": {"busy_by": [k for k in active if sw(k)] + [t["id"] for t in tasks if t.get("needs_sw")
+                                                              and st["tasks"][t["id"]]["status"] == HAND],
+                   "halted_by": [t["id"] for t in tasks if t.get("needs_sw") and st["tasks"][t["id"]]["status"] == "needs_human"]},
+            "queue": {"loaded": Q["loaded"], "tasks": len(tasks), "error": Q["error"], "error_at": Q["error_at"]},
+            "pending_inbox": pending_inbox()})
+    except OSError:
+        pass
+
+
 # ---------------------------------------------------------------- the loop
 def run_loop(args: argparse.Namespace) -> int:
     global RATE_LIMIT_UNTIL
@@ -877,6 +1119,7 @@ def run_loop(args: argparse.Namespace) -> int:
     for f in (STOP, STOP_NOW):
         if os.path.exists(f):
             os.remove(f)
+    q_mtime = queue_mtime()
     settings, tasks = load_queue()
     if git_out(MAIN, "rev-parse", "--abbrev-ref", "HEAD")[1] != "main":
         print(f"{MAIN} is not on branch main. Check it out and start again.")
@@ -896,38 +1139,30 @@ def run_loop(args: argparse.Namespace) -> int:
                 cur["status"] = "rework" if cur["attempts"] > 0 or cur["audits"] else "todo"
             elif cur["status"] == "auditing":
                 cur["status"] = "needs_audit"
+        for t in tasks:     # built by hand before `hand` told the run (older run2.py): its branch is in wt2\hand_<ID>
+            cur = st["tasks"][t["id"]]
+            if cur["status"] in ("todo", "rework", "needs_human") and hand_holder(t["id"]):
+                cur.update(status=HAND, hand_note=cur.get("hand_note") or "by hand (its branch was found checked out in its hand worktree)",
+                           hand_wt=hand_holder(t["id"]), hand_since=cur.get("hand_since") or now_iso(), updated=now_iso())
         save_state_unlocked(st)
     apply_inbox(st)
     workers = args.workers or settings["max_workers"]
     wts = [os.path.join(WT_DIR, f"w{i + 1}") for i in range(workers)]
     active: dict = {}
+    since: dict = {}
     free_wts = list(wts)
-
-    tmap = {t["id"]: t for t in tasks}
-    rev_deps: dict[str, set[str]] = {t["id"]: set() for t in tasks}
-    for t in tasks:
-        for d in t["deps"]:
-            if d in rev_deps:
-                rev_deps[d].add(t["id"])
-    downstream = {}
-    for tid_k in rev_deps:
-        seen_d, stack = set(), list(rev_deps[tid_k])
-        while stack:
-            x = stack.pop()
-            if x not in seen_d:
-                seen_d.add(x)
-                stack.extend(rev_deps[x])
-        downstream[tid_k] = len(seen_d)
-    q_idx = {t["id"]: i for i, t in enumerate(tasks)}
+    Q = dict(index_queue(tasks), latest=None, mtime=q_mtime, settings=settings, loaded=now_iso(), error="", error_at="")
     stage_rank = {"merge_queue": 0, "merge_retry": 0, "needs_audit": 1, "rework": 2, "todo": 3}
 
     def ready_now() -> tuple[list[dict], bool]:
         out, waiting = [], False
-        sw_busy = any(tmap[k].get("needs_sw") for k in active)
+        tasks, tmap = Q["tasks"], Q["tmap"]
+        sw_busy = (any(tmap[k].get("needs_sw") for k in active if k in tmap)       # one SolidWorks task at a time,
+                   or any(t.get("needs_sw") and st["tasks"][t["id"]]["status"] == HAND for t in tasks))  # by hand too
         sw_halted = any(t.get("needs_sw") and st["tasks"][t["id"]]["status"] == "needs_human" for t in tasks)
         for t in tasks:
             ts = st["tasks"][t["id"]]
-            if t["id"] in active or ts["status"] not in READY:
+            if t["id"] in active or ts["status"] not in READY or ts.get("held"):
                 continue
             if t["mode"] != "auto" and ts["status"] in ("todo", "rework"):     # the building is Gabriel's; audit and merge are ours
                 continue
@@ -938,8 +1173,10 @@ def run_loop(args: argparse.Namespace) -> int:
             if ts["status"] == "merge_retry" and time.time() < ts["retry_after"]:
                 waiting = True
                 continue
+            if hand_holder(t["id"]):      # its branch is checked out in wt2\hand_<ID>: whoever works there has it
+                continue
             out.append(t)
-        out.sort(key=lambda t: (stage_rank.get(st["tasks"][t["id"]]["status"], 9), -downstream[t["id"]], q_idx[t["id"]]))
+        out.sort(key=lambda t: (stage_rank.get(st["tasks"][t["id"]]["status"], 9), -Q["downstream"][t["id"]], Q["q_idx"][t["id"]]))
         filtered, saw_sw = [], False
         for t in out:
             if t.get("needs_sw"):
@@ -949,18 +1186,25 @@ def run_loop(args: argparse.Namespace) -> int:
             filtered.append(t)
         return filtered, waiting
 
+    def someone_will_submit() -> bool:
+        return any(st["tasks"][t["id"]]["status"] == HAND for t in Q["tasks"])
+
     if args.dry_run:
         print("Ready tasks:", [t["id"] for t in ready_now()[0]])
-        write_reports(tasks, st, False, args.cad)
+        write_reports(Q["tasks"], st, False, args.cad)
         return 0
     if not args.skip_preflight and not preflight(settings, st):
         print("The full suite is red on main. Nothing was started: fix main first (or --skip-preflight, knowingly).")
         return 4
     run_start_iso = now_iso()
-    say(f"Run 2 started (workers={workers}, cad={args.cad})")
+    say(f"Run 2 started (workers={workers}, cad={args.cad}, stay={bool(args.stay)})")
+    idle_said = False
     with ThreadPoolExecutor(max_workers=workers) as pool:
       try:
         while not (os.path.exists(STOP) or os.path.exists(STOP_NOW)):
+            msg = reload_queue(st, Q, active)
+            if msg:
+                say(msg)
             for what in apply_inbox(st):
                 say(f"applied: {what}")
             ready, waiting = ready_now()
@@ -976,21 +1220,32 @@ def run_loop(args: argparse.Namespace) -> int:
                     wt = free_wts.pop(0)
                     say(f"Dispatching {t['id']} ({st['tasks'][t['id']]['status']}) -> {os.path.basename(wt)}")
                     active[t["id"]] = (pool.submit(process_task, settings, st, t, wt), wt)
-            write_reports(tasks, st, True, args.cad)
+                    since[t["id"]] = now_iso()
+                    idle_said = False
+            write_reports(Q["tasks"], st, True, args.cad, queue_notes(Q))
+            write_live(Q, st, active, since, args, workers, run_start_iso)
             if not active:
-                if not waiting:
+                if not waiting and not args.stay and not someone_will_submit():
                     break
+                if not idle_said and not waiting:
+                    say("Nothing to run now: waiting for commands, queue changes" + (" and hand-built tasks" if someone_will_submit() else "")
+                        + " (`run2.py stop` ends the run)")
+                    idle_said = True
                 if not nap(15):
                     break
                 continue
             done_futs, _ = wait([v[0] for v in active.values()], timeout=15, return_when=FIRST_COMPLETED)
-            for tid in [k for k, v in active.items() if v[0] in done_futs]:
+            finished = [k for k, v in active.items() if v[0] in done_futs]
+            for tid in finished:
                 fut, wt = active.pop(tid)
+                since.pop(tid, None)
                 free_wts.append(wt)
                 try:
                     fut.result()
                 except Exception as exc:
                     park(st, tid, f"{tid}: orchestrator error", repr(exc))
+            if finished and Q["latest"] is not None:      # a task that ended may have a newer definition waiting
+                adopt_queue(st, Q, active)
       except KeyboardInterrupt:      # Ctrl+C: sessions run in their own process group, so stop them ourselves
         say("Ctrl+C: stopping the running sessions now; their tasks go back in the queue.")
         open(STOP_NOW, "w").close()
@@ -1001,7 +1256,8 @@ def run_loop(args: argparse.Namespace) -> int:
           except Exception as exc:
             park(st, tid, f"{tid}: orchestrator error", repr(exc))
     apply_inbox(st)
-    write_reports(tasks, st, False, args.cad)
+    write_reports(Q["tasks"], st, False, args.cad, queue_notes(Q))
+    write_live(Q, st, {}, {}, args, workers, run_start_iso, live=False)
     notify_user("PX2 Run 2 stopped", "Nothing more can run without you (STATUS.md / NEEDS_GABRIEL.md).")
     say("Run 2 stopped cleanly.")
     lock.close()
@@ -1019,8 +1275,26 @@ def holder_of(branch: str) -> str:
     return ""
 
 
+def task_status(tid: str) -> str:
+    """The task's status in state.json (read-only; a live run may be replacing the file this instant)."""
+    for _ in range(20):
+        try:
+            return str(read_state().get("tasks", {}).get(tid, {}).get("status") or "todo")
+        except (OSError, ValueError):
+            time.sleep(0.1)
+    return "todo"
+
+
 def cmd_hand(task: dict) -> int:
     branch, wt = f"run2/{task['id']}", os.path.join(WT_DIR, f"hand_{task['id']}")
+    status = task_status(task["id"])
+    if status in RUNNING:
+        print(f"{task['id']} is {status} in the live run. Wait until its session ends (`run2.py hold {task['id']}` "
+              "keeps the run from starting it again), then hand it.")
+        return 1
+    if status == "done":
+        print(f"{task['id']} is done. If it must change, `run2.py reopen {task['id']} --note ...` first.")
+        return 1
     if holder_of(branch) not in ("", wt) and os.path.normcase(holder_of(branch)) != os.path.normcase(wt):
         print(f"{branch} is in use in {holder_of(branch)} (a session is working on it). Try again when it is free.")
         return 1
@@ -1030,7 +1304,8 @@ def cmd_hand(task: dict) -> int:
             print("Could not prepare the worktree:", msg)
             return 1
     print(f"Worktree: {wt}\nBranch:   {branch}" + (f"  (starts from {task['seed']})" if task.get("seed") else "")
-          + f"\nWork there with one agent, commit, then:  run2.py submit {task['id']}")
+          + f"\nWork there with one agent, commit, then:  run2.py submit {task['id']}"
+          + "\nThe run shows the task as `hand` and never dispatches it while it is built there.")
     return 0
 
 
@@ -1057,12 +1332,14 @@ def main() -> int:
     p_run = sub.add_parser("run")
     p_run.add_argument("--workers", type=int, default=0)
     p_run.add_argument("--cad", action="store_true", help="also run the SolidWorks tasks (one at a time)")
+    p_run.add_argument("--stay", action="store_true",
+                       help="keep running when nothing is ready, waiting for commands and queue changes, until `stop`")
     p_run.add_argument("--dry-run", action="store_true")
     p_run.add_argument("--skip-preflight", action="store_true")
     sub.add_parser("status")
     p_stop = sub.add_parser("stop")
     p_stop.add_argument("--now", action="store_true", help="kill the running sessions instead of letting them end")
-    for name in ("done", "unblock", "hand", "submit", "reopen"):
+    for name in TASK_CMDS:
         p = sub.add_parser(name)
         p.add_argument("task_id")
         p.add_argument("--note", default="")
@@ -1078,16 +1355,19 @@ def main() -> int:
         open(STOP_NOW if args.now else STOP, "w").close()
         print("Stop asked:", "sessions are killed now, their tasks go back in the queue." if args.now else "running sessions finish first.")
         return 0
-    if args.cmd in ("done", "unblock", "hand", "submit", "reopen"):
+    if args.cmd in TASK_CMDS:
         tmap = {t["id"]: t for t in tasks}
         if args.task_id not in tmap:
             print("Unknown task:", args.task_id)
             return 1
         if args.cmd == "hand":
-            return cmd_hand(tmap[args.task_id])
-        if args.cmd == "submit" and cmd_submit(tmap[args.task_id]) != 0:
-            return 1
-        post_cmd(args.cmd, args.task_id, args.note)
+            if cmd_hand(tmap[args.task_id]) != 0:
+                return 1
+            post_cmd("hand", args.task_id, args.note, wt=os.path.join(WT_DIR, f"hand_{args.task_id}"))
+        else:
+            if args.cmd == "submit" and cmd_submit(tmap[args.task_id]) != 0:
+                return 1
+            post_cmd(args.cmd, args.task_id, args.note)
     lock = try_lock()           # status / done / unblock: apply the inbox ourselves only when no run is alive
     st = with_tasks(read_state(), tasks)
     if lock is not None:
@@ -1096,7 +1376,8 @@ def main() -> int:
         write_reports(tasks, st, False)
         lock.close()
     elif args.cmd != "status":
-        print(f"{args.cmd} {args.task_id}: queued; the live run applies it within 15 s.")
+        print(f"{args.cmd} {args.task_id}: queued; the live run applies it within 15 s (for a task it is running: when "
+              "its session ends; for a task added to QUEUE.json after it started: once it has re-read the file).")
     if args.cmd == "status":
         sp = os.path.join(STATE, "STATUS.md")
         print(open(sp, encoding="utf-8").read() if os.path.exists(sp) else "No status yet.")

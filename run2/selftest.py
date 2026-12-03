@@ -130,6 +130,7 @@ class Ctx:
                   "max_workers": 2, "omp_threads": 1, "task_timeout_s": 60, "audit_timeout_s": 60,
                   "infra_retry_wait_s": 1, "rate_limit_max_wait_s": 30, "merge_retry_wait_s": 1,
                   "full_suite_every": 1, "max_cost_usd": 0.0, "cad_dir": "", "push": False}, **settings)
+        self.settings = s
         json.dump({"settings": s, "tasks": tasks}, open(os.path.join(self.main, "run2", "QUEUE.json"), "w"))
         git(self.main, "init", "-q", "-b", "main", ".")
         git(self.main, "config", "user.name", "selftest")
@@ -139,7 +140,7 @@ class Ctx:
 
     def env(self) -> dict:
         return dict(os.environ, PX2_ROOT=self.root, FAKE_PLAN=self.plan, FAKE_LOG=self.log, FAKE_PIDS=self.pids,
-                    PYTHONDONTWRITEBYTECODE="1")
+                    PYTHONDONTWRITEBYTECODE="1", PX2_NO_NOTIFY="1")
 
     def run(self, *args: str, timeout: int = 180) -> tuple[int, str]:
         try:
@@ -153,18 +154,58 @@ class Ctx:
                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     def st(self) -> dict:
-        for d in os.listdir(self.root):
-            p = os.path.join(self.root, d, "state.json")
-            if os.path.exists(p):
-                return {k: v["status"] for k, v in json.load(open(p))["tasks"].items()}
-        return {}
+        return {k: v["status"] for k, v in self.state().items()}
 
     def calls(self, tid: str = "", role: str = "") -> list[dict]:
-        rows = [json.loads(l) for l in open(self.log)] if os.path.exists(self.log) else []
+        rows = []
+        for line in (open(self.log) if os.path.exists(self.log) else []):
+            try:
+                rows.append(json.loads(line))
+            except ValueError:      # a line the stand-in is writing right now
+                pass
         return [r for r in rows if (not tid or r["task"] == tid) and (not role or r["role"] == role)]
 
     def on_main(self) -> set[str]:
         return set(git(self.main, "ls-files").splitlines())
+
+    def state(self) -> dict:
+        p = os.path.join(self.root, "run2_state", "state.json")
+        for _ in range(20):
+            try:
+                return json.load(open(p))["tasks"] if os.path.exists(p) else {}
+            except (OSError, ValueError):       # the run is replacing the file this instant
+                time.sleep(0.1)
+        return {}
+
+    def text(self, name: str) -> str:
+        p = os.path.join(self.root, "run2_state", name)
+        return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+
+    def live(self) -> dict:
+        try:
+            return json.loads(self.text("live.json") or "{}")
+        except (OSError, ValueError):
+            return {}
+
+    def set_queue(self, tasks: list[dict]) -> None:
+        p = os.path.join(self.main, "run2", "QUEUE.json")
+        json.dump({"settings": self.settings, "tasks": tasks}, open(p + ".tmp", "w"))
+        os.replace(p + ".tmp", p)
+
+    def inbox(self, cmd: str, tid: str, note: str = "") -> None:
+        """An order as `run2.py <cmd>` writes it (the CLI checks the ID against the file on disk, not the live run)."""
+        d = os.path.join(self.root, "run2_state", "inbox")
+        os.makedirs(d, exist_ok=True)
+        json.dump({"cmd": cmd, "task": tid, "note": note, "t": ""}, open(os.path.join(d, f"20990101_000000_000000_{cmd}_{tid}.json"), "w"))
+
+
+def wait_for(cond, timeout: float) -> bool:
+    end = time.time() + timeout
+    while time.time() < end:
+        if cond():
+            return True
+        time.sleep(0.5)
+    return bool(cond())
 
 
 def alive(pid: int) -> bool:
@@ -543,6 +584,85 @@ def T31_critical_path_priority_and_full_suite_on_tier2():
     assert bcalls[0]["task"] == "ROOT", f"expected ROOT first by downstream fan-out, got {[r['task'] for r in bcalls]}"
     assert c.st() == {"LEAF": "done", "ROOT": "done", "D1": "done", "D2": "done", "BAD": "needs_human"}, c.st()
     assert "bad.txt" not in c.on_main()
+
+
+@test
+def T32_the_live_run_rereads_the_queue_and_refuses_a_bad_one():
+    c = Ctx("t32", [task("A")], {"A.builder": [dict(W("a.txt"), sleep=30)], "B.builder": [W("b.txt")]})
+    p = c.bg("run", "--workers", "2")
+    assert wait_for(lambda: c.calls("A", "builder"), 40), "A never started"
+    c.set_queue([task("A"), task("B", deps=("C",)), task("C", deps=("B",))])        # a cycle: refused, the run goes on
+    assert wait_for(lambda: "cycle" in str(c.live().get("queue", {}).get("error")), 45), c.live()
+    assert "refused" in c.text("STATUS.md") and set(c.st()) == {"A"}, c.st()
+    c.inbox("done", "M")            # for a task the run does not know yet: kept until a reload brings it
+    c.set_queue([task("A", title="renamed while it runs"), task("B", deps=("A",)), task("M", 1, "manual")])
+    p.wait(timeout=180)
+    assert c.st() == {"A": "done", "B": "done", "M": "done"}, (c.st(), c.text("STATUS.md")[-600:])
+    assert len(c.calls("A", "builder")) == 1 and "b.txt" in c.on_main(), c.calls()
+    assert "task A" in git(c.main, "log", "-1", "--format=%s", "--grep=run2(A)"), "a running task's definition was changed"
+    assert not c.live().get("live") and not c.live().get("queue", {}).get("error"), c.live()
+
+
+@test
+def T33_hold_and_release_without_stopping_the_run():
+    c = Ctx("t33", [task("A"), task("B", deps=("A",)), task("H")],
+            {"A.builder": [dict(W("a.txt"), sleep=8)], "B.builder": [W("b.txt")], "H.builder": [W("h.txt")]})
+    rc, out = c.run("hold", "H", "--note", "waits for a decision")      # no run alive: applied at once
+    assert rc == 0 and c.state()["H"]["held"], out
+    p = c.bg("run", "--workers", "2")
+    assert wait_for(lambda: c.calls("A", "builder"), 40), "A never started"
+    rc, out = c.run("hold", "B", "--note", "coordinator: not yet")       # while the run is alive
+    assert rc == 0, out
+    p.wait(timeout=120)
+    assert c.st() == {"A": "done", "B": "todo", "H": "todo"}, c.st()
+    assert not c.calls("B") and not c.calls("H"), "a held task was dispatched"
+    status = c.text("STATUS.md")
+    assert "todo (held)" in status and "not yet" in status and "waits for a decision" in status, status[-800:]
+    c.run("release", "B")
+    c.run("release", "H")
+    c.run("run", "--workers", "2")
+    assert c.st() == {"A": "done", "B": "done", "H": "done"}, c.st()
+
+
+@test
+def T34_a_task_built_by_a_coordinator_agent_is_shown_and_never_dispatched():
+    c = Ctx("t34", [task("A", 1), task("A2", 1, deps=("A",)), task("A3", 1, deps=("A",)), task("T", 3), task("C", deps=("T",))],
+            {"A.builder": [dict(W("a.txt"), sleep=10)], "A2.builder": [W("a2.txt")], "A3.builder": [W("a3.txt")],
+             "T.builder": [W("t_by_the_run.txt")], "C.builder": [W("c.txt")]})
+    p = c.bg("run", "--workers", "1")
+    assert wait_for(lambda: c.calls("A", "builder"), 40), "A never started"
+    rc, out = c.run("hand", "T", "--note", "coordinator agent: test brief")
+    wt = os.path.join(c.root, "wt2", "hand_T")
+    assert rc == 0 and os.path.isdir(wt), out
+    assert wait_for(lambda: c.st().get("T") == "hand", 40), c.st()
+    ts = c.state()["T"]
+    assert "coordinator agent" in ts["hand_note"] and ts["hand_wt"].endswith("hand_T"), ts
+    assert wait_for(lambda: c.st().get("A2") == "done" and c.st().get("A3") == "done", 120), c.st()
+    time.sleep(4)
+    assert p.poll() is None, "the run ended although a hand-built task is still to come"
+    assert "Built outside the run" in c.text("STATUS.md") and "coordinator agent" in c.text("STATUS.md")
+    rc, out = c.run("hand", "T")
+    assert rc == 0, "hand is not idempotent: " + out
+    open(os.path.join(wt, "t.txt"), "w").write("by the agent\n")
+    git(wt, "add", "-A"); git(wt, "-c", "user.name=g", "-c", "user.email=g@example.invalid", "commit", "-qm", "by the agent")
+    rc, out = c.run("submit", "T")
+    assert rc == 0, out
+    p.wait(timeout=180)
+    assert set(c.st().values()) == {"done"}, c.st()
+    assert not c.calls("T", "builder") and len(c.calls("T", "auditor")) == 1, c.calls("T")
+    assert {"t.txt", "c.txt"} <= c.on_main() and "t_by_the_run.txt" not in c.on_main()
+
+
+@test
+def T35_a_hand_worktree_from_before_is_recognised_and_a_cycle_is_refused_at_start():
+    c = Ctx("t35", [task("T", 3, "interactive"), task("U")], {})
+    git(c.main, "worktree", "add", "-q", "-b", "run2/T", os.path.join(c.root, "wt2", "hand_T"), "main")
+    rc, out = c.run("run", "--dry-run")
+    assert rc == 0 and c.st()["T"] == "hand", (c.st(), out[-300:])
+    assert "U" in out and "T" not in out.split("Ready tasks:")[-1], out
+    c.set_queue([task("T", 3, "interactive", deps=("U",)), task("U", deps=("T",))])
+    rc, out = c.run("run", "--dry-run")
+    assert rc not in (0, 999) and "cycle" in out and "Traceback" not in out, out[-400:]
 
 
 def main() -> int:
