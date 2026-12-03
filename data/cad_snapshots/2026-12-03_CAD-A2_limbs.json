@@ -1,0 +1,1138 @@
+{
+ "version": 1,
+ "task": "CAD-A2",
+ "date": "2026-12-03",
+ "provenance": "from CAD: SolidWorks 33.5, PX2.SLDASM reopened from disk after saving, EditRebuild3 in Load and Preload; frame B = PX2 Load world (mm); Preload world is the same frame shifted by A. Riser's x offset (world_x_offset_of_config_mm), removed here",
+ "backup": "C:\\Users\\gabri\\OneDrive\\PX2\\_backups\\PX2_backup_2026-12-03_CAD-A2_run2.zip",
+ "backup_note": "Not the pre-CAD-A2 state: this zip was rewritten at 16:06 (state after round 1, copy kept as PX2_backup_2026-12-03_CAD-A2_run2_round2-start.zip) and again at 16:19:40 (state after round 2). Pre-CAD-A2 state: PX2_backup_2026-12-03_CAD-A_run2.zip plus CAD-A's recorded edits, or OneDrive version history.",
+ "limb_shape": {
+  "source": "docs/cad/CAD-A2/limb_arcs.py -> limb_arcs.json (twin elastica of str03_pick_camD_30x5, simulated)",
+  "drawn_full_draw_25mm_Limb": {
+   "arc_lengths_mm": [
+    42.43,
+    54.66,
+    51.11,
+    33.8
+   ],
+   "radii_mm": [
+    340.1,
+    429.1,
+    656.0,
+    1401.890028787069
+   ],
+   "tip_turn_deg": 20.292,
+   "axle_from_arcs_B": [
+    -65.08107449069749,
+    84.97251654944205
+   ],
+   "axle_error_mm": 0.006813092351420389,
+   "max_centreline_deviation_mm": 0.030266151787155016
+  },
+  "drawn_brace_25mm_Limb_Preload": {
+   "arc_lengths_mm": [
+    37.41,
+    54.38,
+    53.77,
+    36.44
+   ],
+   "radii_mm": [
+    1350.4,
+    1795.9,
+    2815.4,
+    5938.931390992772
+   ],
+   "tip_turn_deg": 4.768,
+   "axle_from_arcs_B": [
+    -70.50203203641381,
+    125.4371204048227
+   ],
+   "axle_error_mm": 0.002439532763387339,
+   "max_centreline_deviation_mm": 0.022750625805101454
+  },
+  "path": "Sketch1: Line3 58.0 root straight (D3) + 4 tangent arcs (radii D2, D7, D9, R4 driven; arc lengths D6, D8, D10, D11) + Line5 50.0 tip straight (D5), tip angle D4; old single arc R260.6958/40 deg (Load) and R1042.783/10 deg (Preload) with path length D2 290 replaced",
+  "section": "Sketch3 D2 20 -> 25: stadium 30.0 x 5.0 (25 flat + 2 x R2.5), symmetric about the path"
+ },
+ "parts": {
+  "25mm Limb": {
+   "volume_mm3": 41921.127,
+   "bbox_part_mm": [
+    -282.5278,
+    -58.5649,
+    -15.0,
+    0.0,
+    2.5,
+    15.0
+   ],
+   "errors": [],
+   "underdefined_sketches": [],
+   "dimensions_mm_or_deg": {
+    "D1@Sketch1": 300.0,
+    "D3@Sketch1": 58.0,
+    "D4@Sketch1": 20.292,
+    "D5@Sketch1": 50.0,
+    "D2@Sketch1": 340.1,
+    "D6@Sketch1": 42.43,
+    "D7@Sketch1": 429.1,
+    "D8@Sketch1": 54.66,
+    "D9@Sketch1": 656.0,
+    "D10@Sketch1": 51.11,
+    "D11@Sketch1": 33.8,
+    "D1@Sketch3": 2.5,
+    "D2@Sketch3": 25.0
+   },
+   "volume_mm3_before": 34674.905
+  },
+  "25mm Limb Preload": {
+   "volume_mm3": 41921.766,
+   "bbox_part_mm": [
+    -289.7376,
+    -16.0405,
+    -15.0,
+    0.0,
+    2.5,
+    15.0
+   ],
+   "errors": [],
+   "underdefined_sketches": [],
+   "dimensions_mm_or_deg": {
+    "D1@Sketch1": 300.0,
+    "D3@Sketch1": 58.0,
+    "D4@Sketch1": 4.768,
+    "D5@Sketch1": 50.0,
+    "D2@Sketch1": 1350.4,
+    "D6@Sketch1": 37.41,
+    "D7@Sketch1": 1795.9,
+    "D8@Sketch1": 54.38,
+    "D9@Sketch1": 2815.4,
+    "D10@Sketch1": 53.77,
+    "D11@Sketch1": 36.44,
+    "D1@Sketch3": 2.5,
+    "D2@Sketch3": 25.0
+   },
+   "volume_mm3_before": 34675.802
+  },
+  "LimbClamp": {
+   "volume_mm3": 3548.015,
+   "bbox_part_mm": [
+    0.0,
+    -7.5,
+    -17.0,
+    20.0,
+    4.5,
+    22.6213
+   ],
+   "errors": [],
+   "underdefined_sketches": [],
+   "dimensions_mm_or_deg": {
+    "D1@Sketch1": 30.0,
+    "D2@Sketch1": 5.0,
+    "D3@Sketch1": 2.0,
+    "D4@Sketch1": 8.0,
+    "D5@Sketch1": 8.0,
+    "D6@Sketch1": 3.0,
+    "D1@Sketch2": 6.05,
+    "D2@Sketch2": 0.25,
+    "D1@Sketch3": 4.0,
+    "D2@Sketch3": 12.0,
+    "D3@Sketch3": 4.1,
+    "D1@Sketch4": 2.5,
+    "D2@Sketch4": 2.5
+   },
+   "volume_mm3_before": 3150.513
+  },
+  "MirrorLimbClamp": {
+   "volume_mm3": 3548.015,
+   "bbox_part_mm": [
+    0.0,
+    -7.5,
+    -22.6213,
+    20.0,
+    4.5,
+    17.0
+   ],
+   "errors": [],
+   "underdefined_sketches": [],
+   "dimensions_mm_or_deg": {},
+   "volume_mm3_before": 3150.513
+  },
+  "RearLimbHolder": {
+   "volume_mm3": 10087.771,
+   "bbox_part_mm": [
+    -0.7779,
+    -5.85,
+    -34.17,
+    33.0,
+    3.5,
+    34.17
+   ],
+   "errors": [],
+   "underdefined_sketches": [],
+   "dimensions_mm_or_deg": {
+    "D1@Sketch1": 6.65,
+    "D4@Sketch1": 1.5,
+    "D5@Sketch1": 5.0,
+    "D2@Sketch1": 27.5,
+    "D3@Sketch1": 2.5,
+    "D7@Sketch1": 2.5,
+    "D6@Sketch1": 0.5,
+    "D1@Sketch2": 3.0,
+    "D2@Sketch3": 15.0,
+    "D3@Sketch3": 11.5,
+    "D1@Sketch3": 11.5,
+    "D4@Sketch3": 4.1,
+    "D1@Sketch5": 7.5
+   },
+   "volume_mm3_before": 8517.789
+  },
+  "LimbClampSpacer": {
+   "volume_mm3": 619.761,
+   "bbox_part_mm": [
+    -5.0,
+    -2.5,
+    -10.0,
+    3.2639,
+    2.5,
+    10.0
+   ],
+   "errors": [],
+   "underdefined_sketches": [],
+   "dimensions_mm_or_deg": {},
+   "volume_mm3_before": 619.761
+  }
+ },
+ "mates": {
+  "A_Riser": {
+   "Coincident29 (Load: limb seam edge on RiserLeft face, edge gone at 30 mm)": "deleted -> LimbInnerEdge_Load: tangent, RiserLeft face (world z 30.0) to the inner R2.5 edge cylinder of the root straight, 25mm Limb-1",
+   "Coincident17 (Preload, same)": "deleted -> LimbInnerEdge_Preload: tangent, same faces on 25mm Limb Preload-1"
+  },
+  "PX2": {
+   "Angle1 (Load cam angle, LeftCam face to Limb-1 tip face)": "33.0 -> 41.979387 deg, dimension flipped",
+   "Parallel4 (Preload cam angle, LeftCam face parallel to an assembly plane)": "deleted -> AnglePreloadCam: angle LeftCam face (same face) to the 25mm Limb Preload-1 tip face, 130.588214 deg"
+  }
+ },
+ "mirror_cam_fixed_parts_moved_by_transform": {
+  "note": "MirrorA. Cam.SLDASM: second clamp set is fixed/unmated (pattern copies), moved along the axle like their seeds; MirrorM4x12-1 stack has Gabriel's broken mates",
+  "moves_mm": {
+   "MirrorLimbClamp-2": 2.5,
+   "MirrorLimbClampSpacer-2": 5.0,
+   "MirrorM4x12/Washer/Nut-3,-4": 5.0,
+   "MirrorM4x12/Washer/Nut-1,-2": -5.0
+  }
+ },
+ "poses": {
+  "Load": {
+   "state": "full",
+   "axle_B_from_CAD": [
+    -65.0865,
+    84.963
+   ],
+   "axle_z_B": 23.279,
+   "phi_deg_from_CAD": 174.60854,
+   "axle_B_pick_simulated": [
+    -65.0811,
+    84.9657
+   ],
+   "phi_deg_pick_simulated": 174.60854,
+   "axle_error_mm": 0.0061,
+   "phi_error_deg": 0.0,
+   "axle_B_before": [
+    -69.2591,
+    47.3174
+   ],
+   "phi_deg_before": 79.9212,
+   "limb_centre_z_B": {
+    "25mm Limb-1": 44.9998,
+    "25mm Limb-3": 44.9998,
+    "25mm Limb-2": 1.7998,
+    "25mm Limb-4": 1.7998
+   },
+   "world_x_offset_of_config_mm": -0.0,
+   "mirror_cam_phi_deg_from_CAD": 174.60854,
+   "mirror_cam_axle_B_from_CAD": [
+    -65.0865,
+    -84.963
+   ],
+   "mirror_cam_note": "MirrorA. Cam-3 flexible in Load; MirrorLeftCam-1 mirrors LeftCam-1 within 3.5e-6 (rotation matrix), axle 0.0000 mm, from CAD"
+  },
+  "Preload": {
+   "state": "brace",
+   "axle_B_from_CAD": [
+    -70.5048,
+    125.4277
+   ],
+   "axle_z_B": 23.3999,
+   "phi_deg_from_CAD": 278.74137,
+   "axle_B_pick_simulated": [
+    -70.5015,
+    125.4347
+   ],
+   "phi_deg_pick_simulated": 278.74137,
+   "axle_error_mm": 0.0078,
+   "phi_error_deg": 0.0,
+   "axle_B_before": [
+    -68.2546,
+    115.511
+   ],
+   "phi_deg_before": 227.9212,
+   "limb_centre_z_B": {
+    "25mm Limb Preload-1": 44.9999,
+    "25mm Limb Preload-3": 1.7999,
+    "25mm Limb Preload-2": 44.9999,
+    "25mm Limb Preload-4": 1.7999
+   },
+   "world_x_offset_of_config_mm": -231.7238,
+   "mirror_cam_phi_deg_from_CAD": 278.74137,
+   "mirror_cam_axle_B_from_CAD": [
+    -70.5048,
+    -125.4277
+   ],
+   "mirror_cam_note": "MirrorLeftCam-1 is the exact mirror of LeftCam-1 about y=0 (rotation error 8e-13, axle 0.0000 mm), from CAD after reopening PX2 from disk. MirrorA. Cam-3 is rigid in PX2 Preload, so its angle is the one saved in MirrorA. Cam.SLDASM: MirrorLeftCam-1 turned there 42.921 -> 88.509 deg about its axle (= LeftCam-1 in A. Cam). Before: mirrored phi 233.15 deg, 45.59 deg off."
+  }
+ },
+ "moved": {
+  "Load": {
+   "children_relative_to_their_subassembly": [
+    {
+     "component": "A. Riser-1/25mm Limb-1",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Riser-1/25mm Limb-3",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Riser-1/25mm Limb-2",
+     "d_mm": [
+      -0.0,
+      0.0,
+      2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Riser-1/25mm Limb-4",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/LimbClamp-1",
+     "d_mm": [
+      0.0,
+      -0.0,
+      2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/LimbClampSpacer-1",
+     "d_mm": [
+      0.0,
+      -0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/LeftCam-1",
+     "d_mm": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "d_rot_max": 0.964545
+    },
+    {
+     "component": "A. Cam-1/M4x12-1",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Washer-1",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Nut-1",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/LimbClampSpacer-2",
+     "d_mm": [
+      0.0,
+      -0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Nut-2",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Washer-3",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4x12-3",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4x12-2",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Washer-2",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4x12-4",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Nut-3",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/LimbClamp-2",
+     "d_mm": [
+      0.0,
+      -0.0,
+      -2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Nut-4",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Washer-4",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Nut-1",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorLeftCam-1",
+     "d_mm": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "d_rot_max": 0.964545
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorLimbClamp-1",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4x12-1",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Washer-1",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Nut-2",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Washer-2",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4x12-2",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Washer-4",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Nut-4",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4x12-3",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4x12-4",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorLimbClamp-2",
+     "d_mm": [
+      0.0,
+      -0.0,
+      2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Washer-3",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Nut-3",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    }
+   ],
+   "subassemblies_relative_to_A_Riser": {
+    "A. Cam-1": {
+     "d_mm": [
+      4.1726,
+      -37.6456,
+      -0.0
+     ],
+     "d_rot_max": 0.330387
+    },
+    "MirrorA. Cam-3": {
+     "d_mm": [
+      4.1726,
+      37.6456,
+      -0.0
+     ],
+     "d_rot_max": 0.330387
+    },
+    "A. Slider-1": {
+     "d_mm": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "d_rot_max": 0.0
+    },
+    "A. Arm-1": {
+     "d_mm": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "d_rot_max": 0.0
+    },
+    "A. Handles-1": {
+     "d_mm": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "d_rot_max": 0.0
+    }
+   },
+   "components_compared": 202
+  },
+  "Preload": {
+   "children_relative_to_their_subassembly": [
+    {
+     "component": "A. Riser-1/25mm Limb Preload-1",
+     "d_mm": [
+      -0.0,
+      0.0,
+      -2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Riser-1/25mm Limb Preload-3",
+     "d_mm": [
+      -0.0,
+      0.0,
+      2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Riser-1/25mm Limb Preload-2",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Riser-1/25mm Limb Preload-4",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Nut-1",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/LeftCam-1",
+     "d_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "d_rot_max": 0.706278
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorLeftCam-1",
+     "d_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "d_rot_max": 0.706278
+    },
+    {
+     "component": "A. Cam-1/LimbClamp-1",
+     "d_mm": [
+      -0.0,
+      0.0,
+      2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4x12-1",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/LimbClampSpacer-1",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Washer-1",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Nut-2",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4x12-2",
+     "d_mm": [
+      -0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4x12-4",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Washer-3",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Washer-2",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Nut-4",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/LimbClampSpacer-2",
+     "d_mm": [
+      0.0,
+      -0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Nut-3",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4x12-3",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/LimbClamp-2",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "A. Cam-1/M4 Washer-4",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorLimbClamp-1",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4x12-2",
+     "d_mm": [
+      0.0,
+      16.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Nut-1",
+     "d_mm": [
+      0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Nut-2",
+     "d_mm": [
+      0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Washer-1",
+     "d_mm": [
+      0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Washer-2",
+     "d_mm": [
+      0.0,
+      0.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4x12-1",
+     "d_mm": [
+      -0.0,
+      16.0,
+      -5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+     "d_mm": [
+      0.0,
+      8.0,
+      0.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+     "d_mm": [
+      -0.0,
+      -0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4x12-4",
+     "d_mm": [
+      0.0,
+      16.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM3x8 Countersunk-1",
+     "d_mm": [
+      0.0,
+      8.0,
+      0.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4x12-3",
+     "d_mm": [
+      0.0,
+      16.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Nut-4",
+     "d_mm": [
+      0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Washer-4",
+     "d_mm": [
+      0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Nut-3",
+     "d_mm": [
+      0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorLimbClamp-2",
+     "d_mm": [
+      0.0,
+      -0.0,
+      2.5
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM3x8 Countersunk-2",
+     "d_mm": [
+      0.0,
+      8.0,
+      0.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+     "d_mm": [
+      0.0,
+      8.0,
+      0.0
+     ],
+     "d_rot_max": 0.0
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorM4 Washer-3",
+     "d_mm": [
+      0.0,
+      0.0,
+      5.0
+     ],
+     "d_rot_max": 0.0
+    }
+   ],
+   "subassemblies_relative_to_A_Riser": {
+    "A. Cam-1": {
+     "d_mm": [
+      -2.2502,
+      -9.9167,
+      -0.0
+     ],
+     "d_rot_max": 0.090479
+    },
+    "MirrorA. Cam-3": {
+     "d_mm": [
+      -2.2502,
+      9.9167,
+      -0.0
+     ],
+     "d_rot_max": 0.090479
+    },
+    "A. Slider-1": {
+     "d_mm": [
+      -0.0,
+      0.0,
+      -0.0
+     ],
+     "d_rot_max": 0.0
+    },
+    "A. Arm-1": {
+     "d_mm": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "d_rot_max": 0.0
+    },
+    "A. Handles-1": {
+     "d_mm": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "d_rot_max": 0.0
+    }
+   },
+   "components_compared": 202
+  }
+ },
+ "interference_after": {
+  "note": "volumes mm3, InterferenceDetectionMgr, coincidence not counted",
+  "Load": {
+   "crown TopCyl/BottomCylLimbRetainer x limbs": [
+    154.1,
+    157.0
+   ],
+   "LimbCushion x limbs": 17.7,
+   "RearLimbHolder x limbs": 1.43,
+   "M5x50-1/-2 x Limb-1/-3": 1.475,
+   "LimbClamp-2 x Limb-2": 12.13,
+   "MirrorLimbClamp-1 x Limb-3": 52.6,
+   "MirrorLimbClamp-2 x Limb-4": 64.5,
+   "MirrorLimbClampSpacer-1 x Limb-3": 1.43
+  },
+  "Preload": {
+   "crown x limbs": 90.0,
+   "LimbCushion x limbs": 30.85,
+   "RearLimbHolder x limbs": 1.43,
+   "MirrorLimbClamp-1/-2 x Limb Preload-2/-4": 55.0,
+   "MirrorM3x8 Countersunk-1..4 x Limb Preload-2/-4": 31.8
+  }
+ },
+ "rebuild": {
+  "parts": "zero errors, every sketch fully defined (25mm Limb, 25mm Limb Preload, LimbClamp, RearLimbHolder; MirrorLimbClamp derived)",
+  "A_Riser": "zero errors in Load and Preload",
+  "A_Cam": "zero errors",
+  "MirrorA_Cam": "Concentric1, 2, 4, 5, 6, 7 broken as before (Gabriel's own MirrorComponent1 repair, DESIGN_LOCK 6)",
+  "PX2": "MirrorA. Cam-3 warning (as before); Load/PreloadPrimaryString error and Load/PreloadSecondaryString warning: in-context string sketches on the old pose, redrawn by CAD-A3"
+ }
+}

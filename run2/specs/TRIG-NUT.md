@@ -27,3 +27,17 @@ Choose under section 0: the option that passes with the glue at zero and disturb
 
 ## Output
 `docs/handoffs/TRIG-NUT.md`: the options compared with numbers; the chosen design; the function list; the checks table; the corner list; a drawing table in the CAD-D format for CAD-D1 (it supersedes TRIG-MFG's and CAD-D's nut and insert geometry); a supplier note for the steel part(s); `## Decisions`.
+
+## Follow-up after Gabriel's choice (12-03 17:05): option (a), one-piece hardened-steel nut (C-open)
+Gabriel chose **(a)**: the whole nut is one hardened tool-steel part, bought (he will get quotes from PCBWay or JLCCNC). There is no insert any more. The 7075 acceptance above is superseded by this section. Finish on the same branch:
+1. **Scallop-fill blend:** blend the top end of the scallop fill (local s -2.99, z -1.43) tangentially. Show it converged L1 -> L2 below 1000 MPa at 600 N mu 0.30 and below 763.5 MPa at 517 N. Do the same for the riser R1.0 fillet, the tip-end R0.15, the thin sections and the bore.
+2. **Latch re-check on the modified outline:** the sear and its dowel clear the blend in every pose of closing, latching and release. Re-run TRIG-CHK2's closing (`docs/trigger_chk2/chk2v2_closing.py`) on both midarm eyes (R4.0 and R4.75 / Ø5.1, as TRIG-CHK2 did). Re-run TRIG-CHK1's latch rows; read R9a at W 6.60. If the sear doesn't clear, stop with `needs_human` in plain words.
+3. **Function list:** before and after (section 4 of the handoff), completed with these checks.
+4. **Drawing table:** the steel nut in the CAD-D format (frame B, true lines and arcs with dimensions) for CAD-D1, plus the corner list.
+5. **Supplier note for a quote** (PCBWay / JLCCNC, qty 3):
+   - the material options they normally stock (A2, D2/SKD11 or the cheapest suitable equivalent), with hardness 58-61 HRC;
+   - the process order: features milled annealed, then harden, then grind and wire-EDM with skim cuts;
+   - the critical dimensions and tolerances, and the surface notes;
+   - the files the quote needs (STEP plus a PDF drawing; CAD-D1 makes them).
+6. Supersede the TRIG-MFG insert data where it is stale; record DESIGN_LOCK-relevant facts in `## Decisions`.
+TRIG-GLUE studies the adhesive alternative in parallel. Don't wait for it.

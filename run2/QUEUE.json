@@ -480,14 +480,32 @@
     "TRIG-MFG"
    ],
    "tests": "tests/test_line_endings.py tests/test_golden.py",
-   "title": "The nut under the catch insert, stiff enough with the glue at zero: a longer steel catch part to the pivot pin, or a thicker nut section (compare, choose, re-check)",
-   "spec": "run2/specs/TRIG-NUT.md, then run2/specs/TRIG-MFG.md (its rules apply). Then: docs/handoffs/TRIG-MFG.md and its scripts, docs/handoffs/TRIG-CHK2.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-FIX.md, docs/cad/CAD-D.md section 3; DESIGN_LOCK sections 0, 3 and 6.",
+   "title": "Trigger nut: one hardened-steel part, bought (Gabriel 12-03 17:05, option a, C-open): finish the blend, re-check the latch, drawing table and supplier note",
+   "spec": "run2/specs/TRIG-NUT.md, LAST SECTION FIRST ('Follow-up after Gabriel's choice'): it supersedes the 7075 acceptance. Then the rest of TRIG-NUT.md, docs/handoffs/TRIG-NUT.md (this branch), run2/specs/TRIG-MFG.md (function and latch rules), docs/handoffs/TRIG-CHK2.md, docs/handoffs/TRIG-CHK1.md; DESIGN_LOCK sections 0 and 3.",
    "acceptance": [
-    "The 7075 under the catch passes with the glue at zero at 600 N mu 0.30 and 517 N with the tolerance spread (max principal and von Mises below Sy 503 at the governing points, converged L1 -> L2), together with TRIG-MFG's metal-only retention rows, the nut thin sections, tip fatigue, R9a/R9b at the sear contact, and the nut closing on the real midarm eye if the outline changed.",
-    "At least the two routes of run2/specs/TRIG-NUT.md (longer steel catch part to the pivot pin; thicker nut section) compared with numbers; the choice made under DESIGN_LOCK section 0 and explained.",
-    "Every function of the current nut and insert listed and kept, with numbers before and after; aluminium machinable flat (corners >= R1.1, R0.6 strict minimum with the reason, no side milling or second set-up); the latch unchanged.",
-    "docs/handoffs/TRIG-NUT.md has the options, checks table, function list, corner list, a CAD-D-format drawing table for CAD-D1 (superseding TRIG-MFG's and CAD-D's nut and insert geometry), a supplier note for the steel part(s), and a ## Decisions section.",
-    "If the nut outline changes, the closing check runs on the midarm eye as now built: CAD-C enlarged it to R4.75 (docs/cad/CAD-C.md), while data file trigger_v3_midarm_keepout.json and the twin presets may still describe the old R4.0 eye and Ø3 rear pin: check both eyes as TRIG-CHK2 did, and list any stale data file you find."
+    "The one-piece hardened-steel nut (C-open) passes with no insert: riser R1.0 fillet, scallop-fill top blended tangentially, tip R0.15, thin sections and bore, converged L1 -> L2, below 1000 MPa at 600 N mu 0.30 and 763.5 MPa at 517 N (TRIG-03 steel limits), tolerance spread and the 14 sear positions.",
+    "The sear and its dowel clear the new blend in every pose of closing, latching and release (TRIG-CHK2 closing re-run on both midarm eyes, TRIG-CHK1 latch rows, R9a at W 6.60); the latch faces, R0.1 catch edge, angles and pivots unchanged. If the sear does not clear: needs_human in plain words.",
+    "Every function of the old nut and insert listed with numbers before and after; any function or margin lost is said plainly with the reason.",
+    "docs/handoffs/TRIG-NUT.md has the options comparison (kept), the checks table, the function list, a drawing table in the CAD-D format for CAD-D1 (steel nut, no insert), the corner list, and a supplier note ready for a PCBWay/JLCCNC quote (material options, 58-61 HRC, process order, critical dimensions and tolerances, qty 3, files needed), and ## Decisions."
+   ]
+  },
+  {
+   "id": "TRIG-GLUE",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TRIG-MFG"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_golden.py",
+   "title": "Study (Gabriel 12-03): can an adhesive make the 7075 nut with a steel catch piece work, as a home-made alternative to the bought steel nut? Joint geometry with the glue in shear and compression only, bond-lost fail-safe, bench tests",
+   "spec": "run2/specs/TRIG-GLUE.md. Start with `git merge run2/TRIG-NUT`. Then docs/handoffs/TRIG-NUT.md, docs/handoffs/TRIG-CHK2.md (passes 2 and 3), docs/handoffs/TRIG-MFG-B.md, docs/handoffs/TRIG-MFG.md, run2/specs/TRIG-MFG.md; DESIGN_LOCK sections 0 and 3.",
+   "acceptance": [
+    "A plain verdict: feasible with margin, feasible only with a lower margin (which, by how much), or not feasible; every number labelled measured / simulated / assumed.",
+    "At least three joint geometries compared with the bond modelled as its own layer: bond peel and shear with sign, 7075 and steel stresses, at 600 N mu 0.30 and 517 N, tolerance spread, 14 sear positions, converged L1 -> L2; the bond only in shear and compression below a conservative allowable derived from 2-3 real adhesives' datasheets with stated knockdowns (fatigue, temperature, home surface prep, scatter).",
+    "Bond-lost case: the string cannot release on its own; say plainly whether the design is fail-safe.",
+    "Every function of the current nut and insert listed and kept with numbers; 7075 machinable flat (TRIG-MFG rule); latch unchanged.",
+    "docs/handoffs/TRIG-GLUE.md with the options, checks table, adhesive and allowable with sources, a bench test plan Gabriel can do at home (coupons, 1.5x proof load fixture, inspection), a comparison with the bought steel nut (cost, effort, risk) and ## Decisions."
    ]
   },
   {
@@ -533,7 +551,7 @@
     "TRIG-NUT"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
-   "title": "SolidWorks: trigger nut (NutV2 outline, reliefs, hook slot, insert rebate) and the catch insert part",
+   "title": "SolidWorks: trigger nut as one hardened-steel part (TRIG-NUT C-open, no insert) and its quote pack (STEP + PDF drawing)",
    "spec": "docs/handoffs/TRIG-NUT.md (its drawing table supersedes TRIG-MFG's and CAD-D's for the nut and insert), then the handoff of the design Gabriel picked (DESIGN_LOCK section 3: docs/handoffs/TRIG-MFG.md for A or docs/handoffs/TRIG-MFG-B.md for B; its drawing table supersedes CAD-D's where they differ), then run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating sketches edited (sketch_define, design-intent dimensions), save after each feature, zero rebuild errors at the end.",
@@ -542,7 +560,8 @@
     "Nothing outside the trigger moved in Preload or Load (position snapshot compared). Any trigger mate suppressed because a neighbouring part is not drawn yet is listed for CAD-D4.",
     "NutV2 matches table 3.2 (closing reliefs A and B, land relief, hook riser, hook slot, insert rebate and hold-down); the pivot bore stays coaxial at z 16.0.",
     "New nut catch insert part per table 3.3, material as the table says.",
-    "docs/cad/CAD-D1.md: per feature what changed, the volume before and after, open items for CAD-D4."
+    "docs/cad/CAD-D1.md: per feature what changed, the volume before and after, open items for CAD-D4.",
+    "Quote pack: export the steel nut as STEP and as a dimensioned PDF drawing (material and hardness, process notes, tolerances and critical dimensions from TRIG-NUT's supplier note) into C:\\Users\\gabri\\OneDrive\\PX2\\Quotes\\TriggerNut\\ (new folder), ready for Gabriel to upload to PCBWay or JLCCNC himself. Upload nothing. The old catch insert part is no longer used: keep its file (never delete) and say in the handoff where it is still referenced."
    ]
   },
   {
