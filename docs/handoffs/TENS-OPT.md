@@ -28,7 +28,9 @@ the first pass, kept as the record.**
   per wing, root stress −24 %), **but not sized:** the 3D FE shows the wing's S-shaped root (a 17 mm long, ~4 mm
   thick step into the central block) fails at a 154 gr shot at every setting **and on today's part** (6061: margin
   0.50 at E40), which AS-SIZE's flat hand check missed. Fixing the root is a Tensioner redesign, proposed as its own
-  task (§13). Stopped with `needs_human` for the split.
+  task (§13). The coordinator chose the split (12-03 23:45, option (a), Gabriel may veto): the root goes to
+  **TENS-ROOT**, CAD-A3 waits on it so the Tensioner is drawn once; this task closes with the slot, settings and
+  outline as they stand (Decision 15).
 
 ## 0. Verdict
 
@@ -393,12 +395,12 @@ force path that Gabriel pointed at: 2.69 g per wing.
 | S2'' | Cable ×2 (CAD-A3 draws (b)) | knob centre → R11 fixed point **157.58**, → eye throat **165.58** (was 160.87 / 168.87); lead to H1 19.998 unchanged. (c) alternative: 162.71 / 170.71 with the knob at C. Cut 0 to +2 mm long, take up at the Tensioner |
 | P1 | Presets | `str03_pick_camD_30x5` untouched; no TENS-OPT preset written (the anchor is not final until the root holds) |
 
-**Not ready, waiting on the root task (§13):** the wing root (S-joggle, x −216.5…−199.5), and with it the
+**Not ready, waiting on TENS-ROOT (§13):** the wing root (S-joggle, x −216.5…−199.5), and with it the
 material. Drawing T1'–T2' before the root is redesigned is safe (the root task keeps the outline's nose and slot
 and changes the root and the inner block), but the part is not strong enough to build as it stands, today's part
 included (§10).
 
-## 13. Where this stops, and the proposed split
+## 13. Where this stops: the root goes to TENS-ROOT
 
 Done and ready for CAD-A3: the slot that carries (b) and (c) (§8), the cable length and setting at both ends, every
 hard limit checked at both (hand, nut, hooks, brace, catch, rotation, strain, cam roots at R0.2, dry fire; §8–9), the
@@ -408,14 +410,16 @@ force-line wing outline that is lighter than (b)'s widened wing and lower-stress
 Not done: **sizing the wing.** The 3D FE shows the Tensioner's S-shaped root fails at a 154 gr shot at every knob
 position, today's included, in 6061 (§10), which contradicts AS-SIZE's audited hand check (123 MPa, margin 2.25).
 Fixing it is a redesign of the Tensioner's root and centre block, a structural task of its own, not a wing outline
-edit. Proposed split:
+edit. Split decided by the coordinator (12-03 23:45, Decision 15):
 
-1. **TENS-ROOT (new, Tier 3, no SolidWorks):** redesign the Tensioner root so the wing carries the cable at (b) and
-   (c): root extended rearward along the cable force line into the central block (behind x −216.5), solid under
+1. **TENS-ROOT (Tier 3, no SolidWorks; owns the root from here):** check the root properly (converged mesh, real
+   boundary at the body screws, and a hand check that includes the S-joggle and the slot notch); if it fails,
+   redesign it so the wing carries the cable at (b) and (c): root extended rearward along the cable force line into the central block (behind x −216.5), solid under
    the S with real corner radii, 7075-T6; mesh-converged FE (this task's `wing_fe.py` as the start, with the
    fixed boundary moved to the body screws); every function of §11 kept; mass and look stated. It also re-states
    AS-SIZE's Tensioner rows (today's part) and the Tensioner's dry-fire capability.
-2. **CAD-A3** draws T1', T2', K1, S2'' now or after TENS-ROOT (§12), and the root from TENS-ROOT.
+2. **CAD-A3 waits on TENS-ROOT** and draws the Tensioner once: T1', T2', F1, F2, K1, S2'' from §12 and the root
+   (and material, T3') from TENS-ROOT.
 
 Also open, for Gabriel's bench test rather than for this task: the cam's H1 boss root at a 154 gr shot is at margin
 0.99 at (b) and 0.93 at (c) if the limbs come out at E 40 (§9); the setting table of §8 keeps it ≥ 1.0 at the
@@ -465,3 +469,11 @@ Follow-up (sections 8 to 13):
     the S underside, without the 45° plan blend (two earlier builds left zero-volume slivers and a singular
     stiffness; their results were discarded). Its square inner corner makes the filled numbers pessimistic. The
     (b)-widened filled run did not solve and is not used.
+15. **Split accepted, root handed to TENS-ROOT (coordinator decision 12-03 23:45, option (a); Gabriel may veto in
+    the morning).** The Tensioner root becomes its own task, TENS-ROOT: check it with a converged model and a hand
+    check, redesign it if it fails. CAD-A3 waits on TENS-ROOT so the Tensioner is drawn once. TENS-OPT closes as it
+    stands: the dog-leg slot (T1'), the cable lengths and settings at (b) and (c) (§8, S2''), and the force-line wing
+    outline (T2') are kept and handed on unchanged; the root, the material (T3') and the Tensioner's strength rows
+    are not settled here. Alternatives: redesign the root inside TENS-OPT (a central-block redesign that reopens
+    AS-SIZE's audited rows, outside this task); draw the outline in CAD-A3 now and the root later (draws the
+    Tensioner twice).
