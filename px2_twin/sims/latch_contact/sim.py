@@ -766,6 +766,7 @@ class _LatchSim:
         self.kin: _Kin
         self.tMax = 0.0
         self.minPush = 0.0
+        self.minPush_st = 0.0
         self.t = 0.0
         self.dir = 0
         self.fired = False
@@ -844,6 +845,9 @@ class _LatchSim:
         self.kin = _Kin(c)
         self.tMax = min(float(c["travelMax"]), self.kin.tAvail)
         self.minPush = math.atan(float(c.get("mu", 0.15))) / DEG
+        # TRIG-FIX: friction cone of the sear-trigger pair in the kinematic resolution (reset, re-engage). TRIG-CHK1's
+        # mu_st reached the statics only; without it set this is minPush (every result before is unchanged).
+        self.minPush_st = math.atan(float(c["mu_st"])) / DEG if c.get("mu_st") is not None else self.minPush
 
     def set_pose(self) -> None:
         self.pose = self.kin.pose(self.t)
@@ -975,8 +979,9 @@ class _LatchSim:
                 hi = max(lo, min(hi, -f))
         return lo, hi
 
-    def free(self, lever: float, rx: float, ry: float) -> bool:
-        return abs(lever) > 0.05 and (math.asin(min(1.0, abs(lever) / (math.hypot(rx, ry) or 1.0))) / DEG) > self.minPush
+    def free(self, lever: float, rx: float, ry: float, min_push: float | None = None) -> bool:
+        mp = self.minPush if min_push is None else min_push
+        return abs(lever) > 0.05 and (math.asin(min(1.0, abs(lever) / (math.hypot(rx, ry) or 1.0))) / DEG) > mp
 
     def try_turn(self, B: _Body, d: float, depth: float = 0.0) -> bool:
         lo, hi = self.limits_of(B)
@@ -1051,7 +1056,8 @@ class _LatchSim:
             return
         rx, ry = ct["x"] - B.px, ct["y"] - B.py
         lever = (-1.0 if ct["inB"] else 1.0) * (rx * ct["ny"] - ry * ct["nx"])
-        if self.free(lever, rx, ry):
+        st_pair = (A is self.searB and B is self.trigB) or (A is self.trigB and B is self.searB)
+        if self.free(lever, rx, ry, self.minPush_st if st_pair else None):
             self.turn(B, _clamp(ct["depth"] / lever / DEG, -3.0, 3.0))
         ct = _deepest(A, B)
         if not ct or ct["depth"] <= TOL or not A.lower:
@@ -2717,6 +2723,8 @@ def _build_latch_cfg(design: DesignSpec, cad: CadSnapshot) -> dict[str, Any]:
         "name": design.name,
         "travelMax": lt.travel_max_mm,
         "mu": lt.mu,
+        # TRIG-FIX: sear-trigger friction for the kinematic pushes too (written only when set: cfg unchanged otherwise)
+        **({"mu_st": lt.mu_st} if getattr(lt, "mu_st", None) is not None else {}),
         "nut": {
             "pivot": nut_pivot_n,
             "cad_seat_arm_mm": cad_seat_arm_mm(_nut_outline_pivot_z_b(design)),
