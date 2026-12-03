@@ -1,7 +1,7 @@
 """TRIG-MFG: frame-B lines and arcs of the changed trigger features, for the CAD-D drawing table.
 
     python docs/trigger_mfg/drawing_table.py   -> docs/trigger_mfg/drawing_table.json (+ markdown rows on stdout)
-Geometry only (nut_geom.NEWB, block_geom 'pin'); every value is a drawing value, nothing simulated or measured.
+Geometry only (nut_geom.NEWD, block_geom 'pin'); every value is a drawing value, nothing simulated or measured.
 """
 import json
 import sys
@@ -23,7 +23,7 @@ def fmt(p):
 
 def nut_rows():
     rows = []
-    for part, o in zip(("insert", "nut pocket"), NG.outlines(NG.NEWB)):
+    for part, o in zip(("insert", "nut pocket"), NG.outlines(NG.NEWD)):
         for kind, p0, p1, c, r, tag in o.prims:
             if not tag or tag == "above the catch face":
                 continue

@@ -70,11 +70,11 @@ def fitted(part, skip=()):
 def main():
     res = {}
     # nut: 7075 region with the design-B pocket, frame B
-    ins, nut = NG.bodies(NG.NEWB)
+    ins, nut = NG.bodies(NG.NEWD)
     nutB = Polygon([NG.to_B(*p) for p in nut.exterior.coords]).buffer(0)
     pocket = [{"feature": t, "type": k, "R": round(r, 4) if r else None,
                "start_B": [round(float(x), 4) for x in NG.to_B(*p0)], "end_B": [round(float(x), 4) for x in NG.to_B(*p1)]}
-              for k, p0, p1, c, r, t in NG.pocket_outline_b(NG.NEWB).prims if t]
+              for k, p0, p1, c, r, t in NG.pocket_outline_b(NG.NEWD).prims if t]
     res["nut"] = {"closing_R0.59": closing(nutB, 0.59), "closing_R1.09": closing(nutB, 1.09),
                   "outer_outline": fitted("nut"), "pocket": pocket}
     # trigger halves: 7075 body with the pin-variant block pocket

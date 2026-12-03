@@ -49,6 +49,22 @@
    "ligament_pocket_to_bottom_outline_mm": 1.7285,
    "ligament_pocket_to_zoneA_relief_mm": 2.7637,
    "nut_7075_area_mm2": 109.2164
+  },
+  "newC": {
+   "insert_area_mm2": 5.7164,
+   "insert_inside_pocket_overlap_mm2": 0.0,
+   "ligament_pocket_to_bore_mm": 2.0467,
+   "ligament_pocket_to_bottom_outline_mm": 1.8875,
+   "ligament_pocket_to_zoneA_relief_mm": 2.659,
+   "nut_7075_area_mm2": 109.2312
+  },
+  "newD": {
+   "insert_area_mm2": 5.2659,
+   "insert_inside_pocket_overlap_mm2": 0.0,
+   "ligament_pocket_to_bore_mm": 1.8716,
+   "ligament_pocket_to_bottom_outline_mm": 1.7285,
+   "ligament_pocket_to_zoneA_relief_mm": 2.7637,
+   "nut_7075_area_mm2": 109.1164
   }
  },
  "flats_worst_mm": {
@@ -67,6 +83,16 @@
   "newB": {
    "shoulder": 0.28,
    "hook_face_straight": 0.135,
+   "inboard_end_projected": 1.25
+  },
+  "newC": {
+   "shoulder": 0.58,
+   "hook_face_straight": -0.085,
+   "inboard_end_projected": 1.55
+  },
+  "newD": {
+   "shoulder": 0.28,
+   "hook_face_straight": 0.215,
    "inboard_end_projected": 1.25
   }
  },
@@ -2170,6 +2196,962 @@
      "vm_p95": 299.9,
      "s1_max": 350.8,
      "cells": 3438
+    }
+   }
+  },
+  "newD_L1": {
+   "geom": "newD",
+   "level": 1,
+   "n_nodes": 59186,
+   "pairs": {
+    "deep_floor": 41,
+    "tip_floor": 81,
+    "hook_face": 12,
+    "shoulder": 16,
+    "end_round": 75
+   },
+   "spans": {
+    "deep_floor": [
+     -3.165,
+     -2.1547
+    ],
+    "tip_floor": [
+     -0.7847,
+     1.1953
+    ],
+    "hook_face": [
+     -3.165,
+     -2.95
+    ],
+    "shoulder": [
+     0.97,
+     1.25
+    ],
+    "end_round": [
+     95.0,
+     265.0
+    ]
+   },
+   "summary": {
+    "517_0.05": {
+     "N_ns": 819.8,
+     "deep_floor": {
+      "R_N_max": 0.0,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": null
+     },
+     "tip_floor": {
+      "R_N_max": 923.48,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.2994,
+       1.1953
+      ]
+     },
+     "hook_face": {
+      "R_N_max": 103.67,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       -3.165,
+       -3.165
+      ]
+     },
+     "shoulder": {
+      "R_N_max": 63.6,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.97,
+       1.08
+      ]
+     },
+     "end_round": {
+      "R_N_max": 100.52,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       -1
+      ],
+      "contact_at_Rmax": [
+       189.0,
+       255.0
+      ]
+     },
+     "lcp_viol_um_max": 0.05119,
+     "balance_rel_max": 9.1e-05
+    },
+    "517_0.15": {
+     "N_ns": 848.6,
+     "deep_floor": {
+      "R_N_max": 0.0,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": null
+     },
+     "tip_floor": {
+      "R_N_max": 982.63,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.272,
+       1.1953
+      ]
+     },
+     "hook_face": {
+      "R_N_max": 134.01,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       -3.165,
+       -3.165
+      ]
+     },
+     "shoulder": {
+      "R_N_max": 144.05,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.0312,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.97,
+       1.18
+      ]
+     },
+     "end_round": {
+      "R_N_max": 171.54,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       -1
+      ],
+      "contact_at_Rmax": [
+       189.0,
+       255.0
+      ]
+     },
+     "lcp_viol_um_max": 0.0536,
+     "balance_rel_max": 9.1e-05
+    },
+    "517_0.3": {
+     "N_ns": 895.8,
+     "deep_floor": {
+      "R_N_max": 0.0,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": null
+     },
+     "tip_floor": {
+      "R_N_max": 1078.38,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.222,
+       1.1953
+      ]
+     },
+     "hook_face": {
+      "R_N_max": 182.56,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       -3.165,
+       -3.165
+      ]
+     },
+     "shoulder": {
+      "R_N_max": 274.61,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       0.4035,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.97,
+       1.22
+      ]
+     },
+     "end_round": {
+      "R_N_max": 288.2,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       -1
+      ],
+      "contact_at_Rmax": [
+       189.0,
+       255.0
+      ]
+     },
+     "lcp_viol_um_max": 0.05754,
+     "balance_rel_max": 8.8e-05
+    },
+    "600_0.05": {
+     "N_ns": 951.4,
+     "deep_floor": {
+      "R_N_max": 0.0,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": null
+     },
+     "tip_floor": {
+      "R_N_max": 1071.73,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.2994,
+       1.1953
+      ]
+     },
+     "hook_face": {
+      "R_N_max": 120.31,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       -3.165,
+       -3.165
+      ]
+     },
+     "shoulder": {
+      "R_N_max": 59.77,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.0312,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.97,
+       1.02
+      ]
+     },
+     "end_round": {
+      "R_N_max": 117.29,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       -1
+      ],
+      "contact_at_Rmax": [
+       189.0,
+       255.0
+      ]
+     },
+     "lcp_viol_um_max": 0.05941,
+     "balance_rel_max": 8.5e-05
+    },
+    "600_0.15": {
+     "N_ns": 984.8,
+     "deep_floor": {
+      "R_N_max": 0.0,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": null
+     },
+     "tip_floor": {
+      "R_N_max": 1140.34,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.272,
+       1.1953
+      ]
+     },
+     "hook_face": {
+      "R_N_max": 155.52,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       -3.165,
+       -3.165
+      ]
+     },
+     "shoulder": {
+      "R_N_max": 150.84,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       0.6127,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.97,
+       1.08
+      ]
+     },
+     "end_round": {
+      "R_N_max": 199.75,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       -1
+      ],
+      "contact_at_Rmax": [
+       189.0,
+       255.0
+      ]
+     },
+     "lcp_viol_um_max": 0.0622,
+     "balance_rel_max": 8.5e-05
+    },
+    "600_0.3": {
+     "N_ns": 1039.6,
+     "deep_floor": {
+      "R_N_max": 0.0,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": null
+     },
+     "tip_floor": {
+      "R_N_max": 1251.49,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.222,
+       1.1953
+      ]
+     },
+     "hook_face": {
+      "R_N_max": 211.86,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       -3.165,
+       -3.165
+      ]
+     },
+     "shoulder": {
+      "R_N_max": 311.84,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.97,
+       1.25
+      ]
+     },
+     "end_round": {
+      "R_N_max": 335.2,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       -1
+      ],
+      "contact_at_Rmax": [
+       189.0,
+       255.0
+      ]
+     },
+     "lcp_viol_um_max": 0.06677,
+     "balance_rel_max": 8.3e-05
+    }
+   },
+   "insert_stress": {
+    "517": {
+     "tip_away_max_MPa": 723.2,
+     "at": [
+      1.083,
+      0.01
+     ],
+     "s_c": 1.345,
+     "gaps": "all_zero",
+     "root_max_MPa": 344.6,
+     "root_max_s_le_0.6_MPa": 344.6,
+     "root_fillet_max_MPa": 344.6
+    },
+    "600": {
+     "tip_away_max_MPa": 839.3,
+     "at": [
+      1.083,
+      0.01
+     ],
+     "s_c": 1.345,
+     "gaps": "all_zero",
+     "root_max_MPa": 399.9,
+     "root_max_s_le_0.6_MPa": 399.9,
+     "root_fillet_max_MPa": 399.9
+    }
+   },
+   "sections_600_0.3": {
+    "pocket end to bore": {
+     "vm_max": 973.6,
+     "vm_p95": 590.5,
+     "s1_max": 1250.4,
+     "cells": 4599
+    },
+    "hook over the heel": {
+     "vm_max": 230.4,
+     "vm_p95": 201.0,
+     "s1_max": 268.6,
+     "cells": 580
+    },
+    "floor lip, inboard end (pocket end to outline)": {
+     "vm_max": 1228.4,
+     "vm_p95": 619.2,
+     "s1_max": 1240.9,
+     "cells": 6814
+    },
+    "floor lip, under the deep floor": {
+     "vm_max": 1096.9,
+     "vm_p95": 499.0,
+     "s1_max": 1417.0,
+     "cells": 3988
+    },
+    "shoulder region to the R8 periphery": {
+     "vm_max": 1120.3,
+     "vm_p95": 502.7,
+     "s1_max": 1461.4,
+     "cells": 5683
+    },
+    "under the tip floor": {
+     "vm_max": 638.7,
+     "vm_p95": 447.0,
+     "s1_max": 219.5,
+     "cells": 1707
+    },
+    "bore ligament (notch to bore, pass 2/3 box)": {
+     "vm_max": 315.8,
+     "vm_p95": 303.7,
+     "s1_max": 363.8,
+     "cells": 1500
+    }
+   }
+  },
+  "newD_L2": {
+   "geom": "newD",
+   "level": 2,
+   "n_nodes": 166590,
+   "pairs": {
+    "deep_floor": 70,
+    "tip_floor": 124,
+    "hook_face": 23,
+    "shoulder": 29,
+    "end_round": 86
+   },
+   "spans": {
+    "deep_floor": [
+     -3.165,
+     -2.1547
+    ],
+    "tip_floor": [
+     -0.7847,
+     1.1953
+    ],
+    "hook_face": [
+     -3.165,
+     -2.95
+    ],
+    "shoulder": [
+     0.97,
+     1.25
+    ],
+    "end_round": [
+     95.0,
+     265.0
+    ]
+   },
+   "summary": {
+    "517_0.05": {
+     "N_ns": 819.8,
+     "deep_floor": {
+      "R_N_max": 0.0,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": null
+     },
+     "tip_floor": {
+      "R_N_max": 923.08,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.2994,
+       1.1953
+      ]
+     },
+     "hook_face": {
+      "R_N_max": 103.26,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       -3.165,
+       -3.16
+      ]
+     },
+     "shoulder": {
+      "R_N_max": 48.6,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.97,
+       1.25
+      ]
+     },
+     "end_round": {
+      "R_N_max": 93.52,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       -1
+      ],
+      "contact_at_Rmax": [
+       235.0,
+       255.0
+      ]
+     },
+     "lcp_viol_um_max": 0.06495,
+     "balance_rel_max": 0.000128
+    },
+    "517_0.15": {
+     "N_ns": 848.6,
+     "deep_floor": {
+      "R_N_max": 0.0,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": null
+     },
+     "tip_floor": {
+      "R_N_max": 982.24,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.263,
+       1.1953
+      ]
+     },
+     "hook_face": {
+      "R_N_max": 133.62,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       -3.165,
+       -3.16
+      ]
+     },
+     "shoulder": {
+      "R_N_max": 137.33,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.97,
+       1.25
+      ]
+     },
+     "end_round": {
+      "R_N_max": 166.83,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       -1
+      ],
+      "contact_at_Rmax": [
+       181.0,
+       253.0
+      ]
+     },
+     "lcp_viol_um_max": 0.0672,
+     "balance_rel_max": 0.000127
+    },
+    "517_0.3": {
+     "N_ns": 895.8,
+     "deep_floor": {
+      "R_N_max": 0.0,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": null
+     },
+     "tip_floor": {
+      "R_N_max": 1078.07,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.2147,
+       1.1953
+      ]
+     },
+     "hook_face": {
+      "R_N_max": 182.24,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       -3.165,
+       -3.16
+      ]
+     },
+     "shoulder": {
+      "R_N_max": 282.78,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.97,
+       1.25
+      ]
+     },
+     "end_round": {
+      "R_N_max": 290.87,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       -1
+      ],
+      "contact_at_Rmax": [
+       181.0,
+       235.0
+      ]
+     },
+     "lcp_viol_um_max": 0.10393,
+     "balance_rel_max": 0.000125
+    },
+    "600_0.05": {
+     "N_ns": 951.4,
+     "deep_floor": {
+      "R_N_max": 0.0,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": null
+     },
+     "tip_floor": {
+      "R_N_max": 1071.26,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.2994,
+       1.1953
+      ]
+     },
+     "hook_face": {
+      "R_N_max": 119.83,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       -3.165,
+       -3.16
+      ]
+     },
+     "shoulder": {
+      "R_N_max": 56.57,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.97,
+       1.25
+      ]
+     },
+     "end_round": {
+      "R_N_max": 108.84,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       -1
+      ],
+      "contact_at_Rmax": [
+       235.0,
+       255.0
+      ]
+     },
+     "lcp_viol_um_max": 0.07538,
+     "balance_rel_max": 0.00012
+    },
+    "600_0.15": {
+     "N_ns": 984.8,
+     "deep_floor": {
+      "R_N_max": 0.0,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": null
+     },
+     "tip_floor": {
+      "R_N_max": 1139.89,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.263,
+       1.1953
+      ]
+     },
+     "hook_face": {
+      "R_N_max": 155.07,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       -3.165,
+       -3.16
+      ]
+     },
+     "shoulder": {
+      "R_N_max": 159.54,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.97,
+       1.25
+      ]
+     },
+     "end_round": {
+      "R_N_max": 191.54,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       -1
+      ],
+      "contact_at_Rmax": [
+       181.0,
+       253.0
+      ]
+     },
+     "lcp_viol_um_max": 0.07799,
+     "balance_rel_max": 0.00012
+    },
+    "600_0.3": {
+     "N_ns": 1039.6,
+     "deep_floor": {
+      "R_N_max": 0.0,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       -0.015,
+       1
+      ],
+      "contact_at_Rmax": null
+     },
+     "tip_floor": {
+      "R_N_max": 1251.12,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.2147,
+       1.1953
+      ]
+     },
+     "hook_face": {
+      "R_N_max": 211.49,
+      "at": [
+       "tip0.0_deep0.0_hook0.0_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       -3.165,
+       -3.16
+      ]
+     },
+     "shoulder": {
+      "R_N_max": 328.35,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       1
+      ],
+      "contact_at_Rmax": [
+       0.97,
+       1.25
+      ]
+     },
+     "end_round": {
+      "R_N_max": 335.96,
+      "at": [
+       "tip0.0_deep0.0_hook0.02_end0.0",
+       1.345,
+       -1
+      ],
+      "contact_at_Rmax": [
+       181.0,
+       235.0
+      ]
+     },
+     "lcp_viol_um_max": 0.12061,
+     "balance_rel_max": 0.000118
+    }
+   },
+   "insert_stress": {
+    "517": {
+     "tip_away_max_MPa": 730.9,
+     "at": [
+      1.092,
+      0.005
+     ],
+     "s_c": 1.345,
+     "gaps": "all_zero",
+     "root_max_MPa": 410.7,
+     "root_max_s_le_0.6_MPa": 410.7,
+     "root_fillet_max_MPa": 410.7
+    },
+    "600": {
+     "tip_away_max_MPa": 848.3,
+     "at": [
+      1.092,
+      0.005
+     ],
+     "s_c": 1.345,
+     "gaps": "all_zero",
+     "root_max_MPa": 476.7,
+     "root_max_s_le_0.6_MPa": 476.7,
+     "root_fillet_max_MPa": 476.7
+    }
+   },
+   "sections_600_0.3": {
+    "pocket end to bore": {
+     "vm_max": 944.6,
+     "vm_p95": 602.5,
+     "s1_max": 1227.8,
+     "cells": 14034
+    },
+    "hook over the heel": {
+     "vm_max": 224.8,
+     "vm_p95": 197.6,
+     "s1_max": 264.3,
+     "cells": 2017
+    },
+    "floor lip, inboard end (pocket end to outline)": {
+     "vm_max": 1287.0,
+     "vm_p95": 629.6,
+     "s1_max": 1227.8,
+     "cells": 19540
+    },
+    "floor lip, under the deep floor": {
+     "vm_max": 1152.6,
+     "vm_p95": 504.8,
+     "s1_max": 1503.0,
+     "cells": 10135
+    },
+    "shoulder region to the R8 periphery": {
+     "vm_max": 1152.7,
+     "vm_p95": 507.3,
+     "s1_max": 1505.5,
+     "cells": 16784
+    },
+    "under the tip floor": {
+     "vm_max": 647.3,
+     "vm_p95": 435.6,
+     "s1_max": 221.2,
+     "cells": 4490
+    },
+    "bore ligament (notch to bore, pass 2/3 box)": {
+     "vm_max": 318.7,
+     "vm_p95": 308.0,
+     "s1_max": 359.9,
+     "cells": 3550
     }
    }
   }
