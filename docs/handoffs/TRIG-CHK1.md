@@ -8,7 +8,9 @@
 - **R9a at the tilt the parts actually have** (TRIG-FIX §4 chain, 1.3 mrad worst case) passes: ≤ 2901 MPa over all 436 runs.
 - **D12 bands as written:** R6 (hold angle) and R8 (pull) miss on 1–5 of 20 parts.
 - **TRIG-FIX's drawn tolerances** (insert catch face ±0.04, block face ±0.01, plate holes ±0.01): R6 and R3 pass, but **R8 still fails**. The upper pull exceeds 30 N on 2 of 20 parts at 600 N, nut–sear μ 0.30 (up to 30.64 N, +2.1 %).
-- **R8 cannot be closed by tolerances or a spring change alone** (section 4a). It goes to Gabriel: decision card in the result block. Fix numbers are in section 4a.
+- **R8 cannot be closed by tolerances or a spring change alone** (section 4a). Gabriel decided option (a) on 12-03 (lock §3): **the finger groove is narrowed to ±3.0 mm, centred at s +0.25 on the R26 edge** (arms 26.08–32.16 mm).
+- **With that groove R8 passes on all 436 true runs** (section 6): 15.04–29.93 N at D12, 15.20–29.86 N at the wide bands, 16.02–29.47 N at the drawn tolerances, never above 45 N. **The margins at D12 are only 0.2 % (upper, 0.07 N) and 0.3 % (lower, 0.04 N).** That is a pass on the model, not a comfortable one: the finger band is `assumed`, and the bench pull check in section 6.4 decides it.
+- Section 6 gives the groove profile CAD-D must draw.
 - R9a's tilt and the R6/R3 tolerance misses are decided below under DESIGN_LOCK §0 (Decisions 1 and 2). Gabriel can reverse either.
 
 **Scope.**
@@ -187,6 +189,71 @@ The groove re-read is reproduced by `python docs/trigger_chk1/chk1_fix.py groove
   - independent plate-hole position, ±0.02 per plate over the pin span;
   - H7/h6 pin play over the bore length (`docs/trigger_v2/viz/review/handcalc_review.py`, lines 69–73).
 
+## 6. The decided finger groove (Gabriel, 12-03, lock §3): what CAD-D draws, and R8 on it
+
+### 6.1 Profile
+
+The groove is part of the trigger halves' 2D outline (frame B, x–z plane). It is cut straight through the blade thickness (both halves, |y| ≤ 3.75), so it is an outline feature and not a separate 3D pocket. On the CAD R26 front edge (as-built snapshot `data/cad_snapshots/2026-12-01_asbuilt.json`: centre c (−190.9867, −23.4156), R 26.0, concave toward +x; arc length s measured from its rearmost point, + up), the edge is replaced between s −2.75 and s +3.25 by three arcs:
+
+| Element | Geometry (frame B, mm) |
+|---|---|
+| Lower lip rounding | convex **R0.5**, centre (−217.3386, −26.2133), from the R26 tangent **(−216.8414, −26.1605)** (s −2.75) to the scallop tangent (−216.9678, −25.8779) |
+| Scallop | concave **R4.0**, centre **(−214.0016, −23.1943)**, from (−216.9678, −25.8779) through the bottom **(−218.0014, −23.1558)** to (−216.9156, −20.4542) |
+| Upper lip rounding | convex **R0.5**, centre (−217.2799, −20.1117), from the scallop tangent (−216.9156, −20.4542) to the R26 tangent **(−216.7838, −20.1740)** (s +3.25) |
+
+- **Depth:** 1.016 mm below the R26 edge at the centre (−216.9855, −23.1656), measured along the radius from c.
+- **Width:** 6.0 mm of R26 edge between the two lip tangents (s −2.75 … +3.25). The sharp scallop–edge intersection before rounding would be at ±2.83 mm.
+- **Lip angle:** the scallop wall meets the edge at about 44° to the edge normal, a positive lip for the fingertip.
+- **Why the lip roundings end exactly at the band ends:** R8 was read with the finger load anywhere within s +0.25 ± 3.0 on the edge. With the roundings tangent at s −2.75 and +3.25, no surface the finger can bear on in the groove lies outside that band.
+- **What sets the arm.** The arms come from the band ends: along x, |z − 6.0| = 26.17–32.16; normal to the R26 edge, 26.08–31.88. A finger bridging the scallop bears on both lips, and the horizontal parts of the two lip forces add while their vertical parts cancel, so the resultant pulls along x at a height between the lips, inside the band.
+- The along-x arm depends on z only. **If CAD-D's outline at the groove differs from the snapshot's R26 edge** (TRIG-FIX's generator outline runs 1.3–1.6 mm behind it there), keep the lip tangents at z −26.1605 and −20.1740 and the R4.0 / R0.5 / depth-1.016 shape. The along-x arms stay unchanged and the normal arms move by under 0.02 mm.
+- `python docs/trigger_chk1/chk1_fix.py groove_profile` prints every coordinate above.
+
+### 6.2 Tolerance on the groove
+
+The D12 margins leave little room. The upper lip may move outward (up the edge) by at most about 0.06 mm before the worst D12 run reaches 30 N, and the lower lip by about 0.08 mm before it reaches 15 N.
+
+| Feature | Tolerance | Effect |
+|---|---|---|
+| Groove outline (R4.0 scallop, R0.5 lips) | outline ±0.02, same set-up as the R26 edge | lip tangents move ≤ 0.024 mm along the edge. Worst D12 run: 29.96 N upper, 15.03 N lower. **Passes, margin about 0.1 %.** |
+| Lip roundings | R0.5 +0 / −0.1 | a smaller rounding moves the tangents inward, into the band (safe side) |
+| Scallop depth | 1.02 +0.03 / −0 | deeper moves the lips inward (0.05 deeper → tangents at ±2.94); shallower widens them (0.05 shallower → ±3.06, fails) |
+
+### 6.3 R8 on all 436 runs with the decided groove
+
+These are the same true runs as sections 1–2, read on arms 26.0817 (min) and 32.1605 (max). The torques are unchanged and the load is never scaled.
+
+| Run set | Runs | Fails | Lower min (≥ 15 N) | Upper max (≤ 30 N) | Cap (≤ 45 N) |
+|---|---|---|---|---|---|
+| Nominal + edge breaks | 20 | 0 | 16.63 | 27.68 | PASS |
+| D12 Monte Carlo, 517 N | 60 | 0 | **15.04** (0.3 %) | 27.17 | PASS |
+| D12 Monte Carlo, 600 N | 60 | 0 | 17.22 | **29.93** (0.2 %) | PASS |
+| Wide, 517 N | 60 | 0 | 15.20 | 27.72 | PASS |
+| Wide, 600 N | 60 | 0 | 15.33 | 29.86 (0.5 %) | PASS |
+| Drawn tolerances, 517 N | 60 | 0 | 16.02 | 26.18 | PASS |
+| Drawn tolerances, 600 N | 60 | 0 | 17.86 | 29.47 (1.8 %) | PASS |
+| Tight pivot corners, 517 N | 28 | 0 | 15.96 | 25.48 | PASS |
+| Tight pivot corners, 600 N | 28 | 0 | 17.79 | 28.66 | PASS |
+| **All** | **436** | **0** | **15.04** | **29.93** | ≤ 29.93 |
+
+- **R8 passes everywhere, but the margin at D12 is 0.2–0.3 %: 0.07 N under 30 and 0.04 N over 15.** Those are model margins on an `assumed` finger band. A finger that bears 0.1 mm outside the band, or a roller friction slightly outside μ_st 0.001–0.005, crosses the window.
+- At the drawn tolerances (Decision 2, which CAD-D draws), the margins are wider: 6.8 % lower and 1.8 % upper.
+- Every other rule is untouched by the groove. It changes only the finger arm.
+
+### 6.4 Bench check for Prototype 2: trigger pull with a spring scale
+
+This check turns the `assumed` finger band into a `measured` pull. Gabriel's bench, string drawn and latched.
+1. **Gauge:** a 0–50 N spring scale (or a digital hanging scale) with a 1–2 mm cord loop. Read the peak at the break.
+2. **Where to pull:** hook the loop in the groove (a) at the bottom (centre), (b) against the upper lip, and (c) against the lower lip. Pull along the bore axis (−x, horizontal), slowly, about 1 s to the break.
+3. **Loads:** draw to the 517 N service load first; then to 600 N only within the lock's proof rules for the latch.
+4. **Friction states:** clean and dry nut–sear contact (never oiled, as judged), roller greased. Repeat 5 times per position.
+5. **Expected (simulated):**
+   - centre: 16.6–24.8 N at 517 N, 16.9–26.8 N at 600 N over all tolerance bands; at the drawn tolerances, 17.7–23.4 N and 19.7–26.4 N (`groove 0.0 0.25`);
+   - upper lip: up to 27.7 N at 517 N, up to 29.9 N at 600 N;
+   - lower lip: down to 15.0 N at 517 N.
+6. **Accept:** every reading 15–30 N, none above 45 N. A reading outside 15–30 N at a lip, with the centre inside, means the finger band is wider than assumed; record which lip.
+7. **Also record:** whether a real finger settles in the groove without being placed (photo of the finger position at the break) and the roller drag (TRIG-FIX bench check 2).
+
 ## Decisions
 
 1. **R9a is judged at TRIG-FIX's tilt chain, 1.3 mrad worst case, not at the acceptance's 2.0–5.6 mrad.**
@@ -207,6 +274,14 @@ The groove re-read is reproduced by `python docs/trigger_chk1/chk1_fix.py groove
    - **Alternative.** Change the hold geometry: a redesign, and it would move R7, R4 and R8 too.
    - **R8 is not closed by these tolerances** (section 4a): it goes to Gabriel.
 3. **R8's lower bound uses TRIG-FIX's model set**: physical statics only, with `legacy` printed and not judged (TRIG-FIX Decision 3, audited PASS-WITH-NOTES). No new choice is made here. With legacy judged, the nominal part reads 12.39–15.30 N at 517 N.
+4. **R8: finger groove narrowed to ±3.0 mm at s +0.25 (Gabriel, 12-03, lock §3, option (a) of section 4a).** Not my choice; recorded here. Options (b) accept the tail and (c) tighter holes were not taken.
+5. **How the ±3.0 mm band is drawn (my choice, section 6.1).**
+   - **Choice:** an R4.0 scallop, 1.016 deep, with R0.5 lip roundings tangent to the R26 edge exactly at s −2.75 and +3.25, cut through the blade as part of the outline.
+   - **Alternatives:**
+     - TRIG-FIX's R5 × 0.8 recentred. It spans ±2.96 sharp, but its lips are shallower (wall about 37°), so the finger is located less positively.
+     - R5 with sharp lips at ±3.0. A sharp lip hurts the finger, and rounding it would push the bearing surface past ±3.0.
+     - A tighter R3.5 × 1.24 scallop. It removes more material from the blade for little gain.
+   - **Why:** this is the smallest change to the drawn outline that keeps every finger-bearing surface inside the band R8 was judged on, with a lip deep enough to locate a fingertip. The blade is about 15 mm deep in x at that height, so 1 mm of depth costs nothing structurally (`assumed`, no load path through the front edge).
 
 ## Reproduce
 
@@ -215,7 +290,8 @@ python docs/trigger_chk1/chk1_fix.py nominal
 python docs/trigger_chk1/chk1_fix.py mc d12 20 1 517     # and: mc d12 20 2 600, mc wide 20 3 517, mc wide 20 4 600
 python docs/trigger_chk1/chk1_fix.py mc_fix 20 5 517     # and 600
 python docs/trigger_chk1/chk1_fix.py corners_tight 517   # and 600
-python docs/trigger_chk1/chk1_fix.py groove 3.0 0.25   # R8 fix (a): re-read of the stored runs
+python docs/trigger_chk1/chk1_fix.py groove 3.0 0.25   # R8 on the decided groove: re-read of the stored runs
+python docs/trigger_chk1/chk1_fix.py groove_profile     # the decided groove's outline for CAD-D
 python docs/trigger_chk1/chk1_fix.py tables
 ```
 Each Monte Carlo cell is 60 runs, about 15 min with 4 workers. Rows that end in an error are rerun, never dropped.
