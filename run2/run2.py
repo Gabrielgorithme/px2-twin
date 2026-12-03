@@ -630,6 +630,10 @@ def backup_cad(settings: dict, tid: str) -> tuple[bool, str]:
     bdir = settings.get("cad_backup_dir") or os.path.join(cad_dir, "_backups")
     os.makedirs(bdir, exist_ok=True)
     zpath = os.path.join(bdir, f"PX2_backup_{dt.date.today().isoformat()}_{tid}_run2.zip")
+    n = 2
+    while os.path.exists(zpath):  # never overwrite: a rework round's backup must not replace the pre-task one
+        zpath = os.path.join(bdir, f"PX2_backup_{dt.date.today().isoformat()}_{tid}_run2_round{n}.zip")
+        n += 1
     folders = settings.get("cad_backup_folders") or []
     try:
         with zipfile.ZipFile(zpath, "w", compression=zipfile.ZIP_DEFLATED) as zf:

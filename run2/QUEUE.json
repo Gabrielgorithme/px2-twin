@@ -486,7 +486,8 @@
     "The 7075 under the catch passes with the glue at zero at 600 N mu 0.30 and 517 N with the tolerance spread (max principal and von Mises below Sy 503 at the governing points, converged L1 -> L2), together with TRIG-MFG's metal-only retention rows, the nut thin sections, tip fatigue, R9a/R9b at the sear contact, and the nut closing on the real midarm eye if the outline changed.",
     "At least the two routes of run2/specs/TRIG-NUT.md (longer steel catch part to the pivot pin; thicker nut section) compared with numbers; the choice made under DESIGN_LOCK section 0 and explained.",
     "Every function of the current nut and insert listed and kept, with numbers before and after; aluminium machinable flat (corners >= R1.1, R0.6 strict minimum with the reason, no side milling or second set-up); the latch unchanged.",
-    "docs/handoffs/TRIG-NUT.md has the options, checks table, function list, corner list, a CAD-D-format drawing table for CAD-D1 (superseding TRIG-MFG's and CAD-D's nut and insert geometry), a supplier note for the steel part(s), and a ## Decisions section."
+    "docs/handoffs/TRIG-NUT.md has the options, checks table, function list, corner list, a CAD-D-format drawing table for CAD-D1 (superseding TRIG-MFG's and CAD-D's nut and insert geometry), a supplier note for the steel part(s), and a ## Decisions section.",
+    "If the nut outline changes, the closing check runs on the midarm eye as now built: CAD-C enlarged it to R4.75 (docs/cad/CAD-C.md), while data file trigger_v3_midarm_keepout.json and the twin presets may still describe the old R4.0 eye and Ø3 rear pin: check both eyes as TRIG-CHK2 did, and list any stale data file you find."
    ]
   },
   {
