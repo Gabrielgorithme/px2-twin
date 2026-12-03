@@ -73,6 +73,13 @@ In TRIG-22 only: scope the `slider_beam` all-PASS test to its 3 original rows an
 - Commit a change log under `docs/cad/` and a new snapshot under `data/cad_snapshots/`.
 - **Gabriel's own edits**, done by him before the final export: `MirrorA.Cam` (in MirrorComponent1 step 2, untick "create opposite hand" for the fasteners and the 6x25 dowel, then repair Concentric1, 2, 4, 5, 6, 7); `PlateMidarmV2` top-edge stow relief 4.0°, ≥ 2.47 mm.
 - **BoltGuide walls** cut below the string line (BAL-05): allowed, low stakes, done last. It never blocks another task.
+- **CAD toolbox (CAD-TOOLS, 12-03; GG-SolidWorks-MCP branch `cad-toolbox`, loaded by `sw_helpers`).** Every CAD task follows the recipe in `docs/cad/toolbox/CAD_TOOLBOX.md`:
+  - check `dialogs()` and `open_windows()` first and keep at most about 5 document windows open (`with opened(path) as d:`);
+  - make the backup with `backup_zip`, then take `inventory`, plus `fillet_record` when a sketch under fillets or chamfers changes, and `snapshot_all` for assemblies, before the first edit;
+  - edit inside `quiet()`;
+  - after the edit run `fillet_reapply` where needed, `part_check`, `inventory_diff` against the before-inventory, and `flat_mill_check(d, "all")` on plates and Gabriel's aluminium parts; then `save_verified`, and export STEP after the last save.
+  Every line `inventory_diff` prints, and every FAIL of the best set-up, is either fixed or explained in the change log. The CAD auditor re-runs `inventory_diff` against the backup and `flat_mill_check` on each edited part. Never measure a feature by suppressing it.
+- **Two crashes on 12-03/04 night (coordinator):** (1) a Parallel mate between a latch part and a plate plane in the flexible `A. Slider` sent the mate solver into a loop (CAD-D4): read the subassembly's flexible and path mates before adding any orientation mate, prefer mates to the part's own pivot and the existing pose mates, and stop if one solve runs over about 60 s. (2) Deleting about 20 model dimensions from a drawing by API crashed SolidWorks (CAD-NUTDWG): to simplify a drawing, build a fresh sheet from the part and add only the needed dimensions as drawing (reference) dimensions.
 
 ## 7. Order of work
 1. Close what Run 1 left open on its branches: CAD-16, TRIG-14, STR-14, STR-16, TRIG-22.
