@@ -297,12 +297,30 @@
    ]
   },
   {
+   "id": "CAD-S",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: fully define the agent-made sketches with design-intent dimensions, before the CAD edits",
+   "spec": "run2/specs/CAD-S.md. Then: docs/cad/sketch_method/METHOD.md and SCOPE.md; DESIGN_LOCK sections 0 and 6.",
+   "acceptance": [
+    "Every sketch in scope (run2/specs/CAD-S.md decision 1) reads GetConstrainedStatus 3, with design-intent dimensions from tools/sw/define_sketch.py; no sketch outside scope is changed.",
+    "No sketch point moved more than 1e-9 m (0.001 mm where a noisy value was snapped) and no body volume changed, except the SlotMaster slot rebuilds and the MidPocket redraw, whose changes are reported per part in mm3.",
+    "Zero rebuild errors, red or yellow, in every edited part, every derived child, and PX2.SLDASM in both configurations (Preload, Load); no component moved (transform snapshot before/after, 1e-7).",
+    "The SlotMaster slots are driven by one slot-width dimension if they are offsets of the pin path (decision 4); the two safe patch features are folded into their original sketches with identical bodies (decision 6); no sketch is deleted (decision 3).",
+    "docs/cad/CAD-S.md lists per part the backup zip, each sketch's before/after dimensions and relations, snaps, deletions, folds and volume changes; a new snapshot is committed under data/cad_snapshots/."
+   ]
+  },
+  {
    "id": "CAD-A",
    "tier": 3,
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "STR-03"
+    "STR-03",
+    "CAD-S"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: cam, cable anchors and strings from the build pick",
@@ -320,7 +338,8 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "STR-08"
+    "STR-08",
+    "CAD-S"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: limb root crown and tip clamp",
@@ -338,7 +357,8 @@
    "deps": [
     "TRIG-22",
     "STR-16",
-    "STR-03"
+    "STR-03",
+    "CAD-S"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: carriage pin, slotted plates, slider notch",
@@ -359,7 +379,8 @@
     "TRIG-03",
     "TRIG-CHK1",
     "TRIG-CHK2",
-    "TRIG-FIX"
+    "TRIG-FIX",
+    "CAD-S"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: trigger parts, after the trigger final check",

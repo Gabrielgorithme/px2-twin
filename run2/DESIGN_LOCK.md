@@ -58,7 +58,8 @@ In TRIG-22 only: scope the `slider_beam` all-PASS test to its 3 original rows an
 
 ## 6. SolidWorks (tasks marked `needs_sw`)
 - **Backup first:** a zip of the CAD folder before the first edit; its path goes in the result block.
-- Edit the originating feature or dimension, never a patch cut. Save after each feature (the PC is short on memory). Never rename a file or change a file title. Never delete a file.
+- **Edit the original sketch or feature, never stack a patch** (Gabriel, 12-03). A change that can be a sketch edit is a sketch edit. A separate feature is only for a real separate machining operation (a drilled or tapped hole, a pocket at another depth, a chamfer or fillet). Save after each feature (the PC is short on memory). Never rename a file or change a file title. Never delete a file.
+- **Every sketch you create or edit ends fully defined, with design-intent dimensions** (Gabriel, 12-03): radii and diameters, slot widths, centre distances, wall thicknesses, angles, positions from a meaningful datum; relations where intent is clear; existing dimensions kept. No brute-force auto-dimensioning (coordinates of every point). Use the project's tool, `tools/sw/define_sketch.py` (how-to: `docs/cad/sketch_method/METHOD.md`): `sketch_define` once per part, `sketch_audit` before and after. Real lines and arcs only, never splines. A part whose sketches are under-defined when you finish is not done.
 - **End with zero rebuild errors and no missing mates.** If you cannot get there, restore from the backup and stop with `needs_human`, giving Gabriel the geometry as a dimension table in frame B so he can apply it himself. He said so for the cams: try the CAD; if it is too hard, hand him the geometry.
 - If SolidWorks or its MCP connection stops answering, stop at once with `needs_human` and say so. Do not retry silently.
 - Commit a change log under `docs/cad/` and a new snapshot under `data/cad_snapshots/`.
