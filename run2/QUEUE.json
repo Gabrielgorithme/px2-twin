@@ -45,7 +45,8 @@
    "Components",
    "Fasteners",
    "SDSliderTest"
-  ]
+  ],
+  "suite_shards": 3
  },
  "tasks": [
   {
@@ -572,11 +573,11 @@
    "spec": "docs/handoffs/TRIG-NUT.md (its drawing table supersedes TRIG-MFG's and CAD-D's for the nut and insert), then the handoff of the design Gabriel picked (DESIGN_LOCK section 3: docs/handoffs/TRIG-MFG.md for A or docs/handoffs/TRIG-MFG-B.md for B; its drawing table supersedes CAD-D's where they differ), then run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating sketches edited (sketch_define, design-intent dimensions), save after each feature, zero rebuild errors at the end.",
-    "Where the picked design's handoff (DESIGN_LOCK section 3) changes the geometry, it wins over the CAD-D table. Every internal profile corner of the 7075 parts (seen along the pivot axis) is >= R1.1, or >= R0.6 where TRIG-MFG says why (DESIGN_LOCK section 6).",
+    "TRIG-NUT's handoff (one-piece hardened-steel nut, option a, C-open) wins over the CAD-D table and over TRIG-MFG for the nut. The nut is steel and wire-EDM cut: Gabriel's 7075 corner rule does not apply to it; use the handoff's corner list.",
     "Geometry from docs/cad/CAD-D.md section 3 and docs/cad/CAD-D/trigfix_lines_arcs.md (true lines and arcs, within 0.01 mm of the table); latch angles from TRIG-FIX, never from a CAD pose.",
     "Nothing outside the trigger moved in Preload or Load (position snapshot compared). Any trigger mate suppressed because a neighbouring part is not drawn yet is listed for CAD-D4.",
-    "NutV2 matches table 3.2 (closing reliefs A and B, land relief, hook riser, hook slot, insert rebate and hold-down); the pivot bore stays coaxial at z 16.0.",
-    "New nut catch insert part per table 3.3, material as the table says.",
+    "NutV2 becomes the one-piece steel nut of TRIG-NUT's drawing table: no insert, no insert rebate, no hold-down; closing reliefs, land relief, hook riser and the riser R1.0 blend as tabled; the pivot bore stays coaxial at z 16.0; material set to the handoff's tool steel.",
+    "No new insert part: the catch is part of the nut. If an insert part already exists in CAD, leave its file, take it out of the assembly only if nothing else references it (suppress, never delete), and list it for CAD-D4.",
     "docs/cad/CAD-D1.md: per feature what changed, the volume before and after, open items for CAD-D4.",
     "Quote pack: export the steel nut as STEP and as a dimensioned PDF drawing (material and hardness, process notes, tolerances and critical dimensions from TRIG-NUT's supplier note) into C:\\Users\\gabri\\OneDrive\\PX2\\Quotes\\TriggerNut\\ (new folder), ready for Gabriel to upload to PCBWay or JLCCNC himself. Upload nothing. The old catch insert part is no longer used: keep its file (never delete) and say in the handoff where it is still referenced."
    ]
