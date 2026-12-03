@@ -712,7 +712,7 @@
   {
    "id": "CAD-TOOLS",
    "tier": 3,
-   "mode": "manual",
+   "mode": "auto",
    "needs_sw": true,
    "deps": [],
    "tests": "tests/test_line_endings.py",
