@@ -46,7 +46,7 @@ X_JOG = (-216.54, -199.5)
 def build(outline, slot, profile, h, h_fine, knob, fill_y=None):
     """outline, slot: shapely polygons (plan); profile: shapely polygon in (y, z) of the joggle."""
     import gmsh
-    from shapely.geometry import Polygon
+    from shapely.geometry import Polygon, box
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     occ = gmsh.model.occ
@@ -61,20 +61,25 @@ def build(outline, slot, profile, h, h_fine, knob, fill_y=None):
     x0, x1 = X_JOG
     # plan blend (2 mm at 45 deg) where the joggle's front end meets the wing's inner edge: the CAD blends it; a
     # tangent arc here meets the joggle volume tangentially and gmsh makes degenerate elements
-    blob = Polygon([(x1, 17.2), (x1, 15.03), (x1 + 2.0, 17.03), (x1 + 2.0, 17.2)])
-    plate = outline.union(blob).difference(Polygon([(x0 - 1, 0), (x1, 0), (x1, 18.0), (x0 - 1, 18.0)])).buffer(0)
+    if fill_y is None:
+        blob = Polygon([(x1, 17.2), (x1, 15.03), (x1 + 2.0, 17.03), (x1 + 2.0, 17.2)])
+        plate = outline.union(blob)
+    else:  # the filled joggle's front face meets the wing's inner edge square (no plan blend: the blend made
+        plate = outline  # zero-volume slivers against the fill at the joggle's front end; that corner is left out)
+    plate = plate.difference(Polygon([(x0 - 1, 0), (x1, 0), (x1, 18.0), (x0 - 1, 18.0)])).buffer(0)
     if plate.geom_type != "Polygon":
         plate = max(plate.geoms, key=lambda g: g.area)
     ext = list(plate.exterior.coords)[:-1]
     hol = list(slot.exterior.coords)[:-1]
     sf = occ.addPlaneSurface([loop_from(ext), loop_from(hol)])
     wing = [d for d in occ.extrude([(2, sf)], 0, 0, Z_TOP - Z_BOT) if d[0] == 3]
-    # joggle: (y, z) profile extruded along x; with fill_y, the underside of the S is filled (wing bottom face carried
-    # inward to y = fill_y under the central block: the proposed solid root)
-    if fill_y is not None:  # + an R1.0 edge where the fill's inner face meets the S underside (closing by 1.0 mm)
-        from shapely.geometry import box
-        prof = profile.union(box(fill_y, Z_BOT, 18.0, 17.95)).buffer(0)
-        prof = prof.buffer(1.0, 64).buffer(-1.0, 64).intersection(box(Y_FIX, Z_BOT, 18.0, 23.0))
+    # joggle: (y, z) profile extruded along x; with fill_y, the underside of the S is filled (the wing's bottom face
+    # carried inward to y = fill_y under the central block: the proposed solid root). fill_y is snapped to the
+    # nearest vertex of the S underside, so the fill's inner face meets it without a sub-0.1 mm edge
+    if fill_y is not None:
+        under = [(y, z) for y, z in profile.exterior.coords if z < 17.95 and y > Y_FIX + 0.5 and z > Z_BOT + 0.5]
+        yv, zv = min(under, key=lambda q: abs(q[0] - fill_y))
+        prof = profile.union(Polygon([(yv, Z_BOT), (18.0, Z_BOT), (18.0, 18.0), (yv, zv)])).buffer(0)
         profile = (prof if prof.geom_type == "Polygon" else max(prof.geoms, key=lambda g: g.area)).simplify(0.01)
     pc = list(profile.exterior.coords)[:-1]
     pts = [occ.addPoint(X_JOG[0], y, z) for y, z in pc]
@@ -132,6 +137,29 @@ def _tet10_all_volumes(gmsh):
     nodes = np.vstack([V, mids])
     return fe.Mesh(nodes=nodes, tets=np.hstack([C, inv + len(V)]), n_corner=len(V),
                    info=dict(n_tet=int(len(C)), n_node=int(len(nodes))))
+
+
+def _solve_indefinite(K, f, fixed_dofs):
+    """Fallback for the filled-root meshes: gmsh leaves a few near-zero-volume slivers where the fill, the plan blend
+    and the plate meet at the joggle's front end (x -199.5, y 18), PARDISO's SPD factorisation stops on a zero pivot
+    there, and the symmetric-indefinite factorisation solves it (residual reported). The slivers sit inside the
+    'joggle front corner' region, which is left out of every reported stress."""
+    import pypardiso
+    import scipy.sparse as sp
+    ndof = K.shape[0]
+    keep = np.ones(ndof)
+    keep[fixed_dofs] = 0.0
+    Dk = sp.diags(keep)
+    A = (Dk @ K @ Dk + sp.diags(1.0 - keep)).tocsr()
+    b = f * keep
+    s = pypardiso.PyPardisoSolver(mtype=-2)
+    U = sp.triu(A, format="csr")
+    U.sort_indices()
+    u = s.solve(U, b)
+    neg = int(s.get_iparm(23))
+    s.free_memory(everything=True)
+    res = float(np.linalg.norm(A @ u - b) / max(np.linalg.norm(b), 1e-30))
+    return u, {"solver": "mkl-pardiso (symmetric indefinite)", "rel_residual_free": res, "negative_pivots": neg}
 
 
 def run_case(args):
@@ -201,7 +229,10 @@ def run_case(args):
         fc *= 1000.0 * (Z_CABLE - Z_MID) / float(M @ axis)
         f = (fb if "bearing" in parts else 0 * fb) + (fc if "couple" in parts else 0 * fc)
         fixed_dofs = (3 * fixed[:, None] + np.arange(3)[None, :]).ravel()
-        u, info, Mpre = fe.solve_identity(K_, f, fixed_dofs, mesh.nodes, M=Mpre, direct_max_dofs=0)
+        if fill_y is None:
+            u, info, Mpre = fe.solve_identity(K_, f, fixed_dofs, mesh.nodes, M=Mpre, direct_max_dofs=0)
+        else:  # PARDISO SPD refuses the filled-root meshes (zero pivot, error -4): see _solve_indefinite
+            u, info = _solve_indefinite(K_, f, fixed_dofs)
         avg, elem = fe.nodal_stress(mesh, u, E_6061, NU)
         vm = fe.von_mises(avg)
         pr = fe.principal(avg)
@@ -221,6 +252,7 @@ def run_case(args):
             np.save(Path(os.environ["WING_FE_DUMP"]) / f"{label[:12]}_{name}.npy".replace(" ", "_").replace(",", ""),
                     np.column_stack([X, vm]))
         res["solver"] = info.get("solver")
+        res["solver_info"] = {k: v for k, v in info.items() if k != "solver"}
         res["max_disp_um_per_kN"] = round(float(np.abs(u).max() * 1000), 2)
         res["dir"] = [round(float(v), 4) for v in d]
         res["applied_check"] = dict(F_along_d=round(float((f.reshape(-1, 3)[:, :2].sum(0)) @ d), 2),

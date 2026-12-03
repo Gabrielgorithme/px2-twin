@@ -15,6 +15,21 @@ dry-fire table at the cam's real R0.2 roots, the wing boss reshaped along the ca
 for CAD-A3. They supersede the (b) wing and the CAD list of sections 3, 4 and 6 (T1, T2, N1). Sections 0 to 7 are
 the first pass, kept as the record.**
 
+## Follow-up verdict (sections 8 to 13, after Gabriel chose (b))
+
+- **Slot, settings, limits: done.** One dog-leg slot carries (b) and (c): the knob goes from F/(b) to C along a
+  7.16 mm "dial", then a 5 mm take-up leg at constant hand force. Cable, knob centre → eye throat: **165.58 mm at (b),
+  170.71 mm at (c)** (today 168.87); every hard limit holds at both ends at E40: hand 115.0 / 120.0 N, nut 436 / 463
+  N, hooks 522 / 557 N (§8). Stored energy 16.02 / 16.38 J (`simulated`).
+- **Dry fire with the cam's real R0.2 roots:** no yield up to EA **271 kN at (b), 266 at (c)** (E35), against 280
+  today; the H1 boss root now governs. At a 154 gr shot with E40 limbs the H1 boss root is at margin 0.99 at (b),
+  0.93 at (c): each setting has a stiffest-limbs rating (E 39.8 at (b), 37.2 at (c)) to read after the bench test (§9).
+- **Wing boss along the force line: drawn as a layout, lighter and better than (b)'s widened wing** (8.25 vs 10.94 g
+  per wing, root stress −24 %), **but not sized:** the 3D FE shows the wing's S-shaped root (a 17 mm long, ~4 mm
+  thick step into the central block) fails at a 154 gr shot at every setting **and on today's part** (6061: margin
+  0.50 at E40), which AS-SIZE's flat hand check missed. Fixing the root is a Tensioner redesign, proposed as its own
+  task (§13). Stopped with `needs_human` for the split.
+
 ## 0. Verdict
 
 - **At equal loads, the anchor buys nothing.** Today's knob B(−188.19, ±27.68) is already the best anchor at today's
@@ -206,6 +221,201 @@ Reproduce (about 15 min on 4 processes): `python docs/tens_opt/anchor_study.py s
 `... strings`, `... candidates`; `python docs/tens_opt/dryfire_anchor.py`, `... dryfire_anchor.py map`;
 `python docs/tens_opt/tradeoff.py`; `python docs/tens_opt/report_tables.py` (→ `tables.json`).
 
+## 8. The slot: one path from (b) to (c), cable and Tensioner setting at both ends
+
+`slot_study.py` (dial, grad, leg, dry) → `slot_dial.json`, `slot_grad.json`, `slot_leg.json`, `slot_dry.json`;
+`slot_report.py` → `slot_tables.json`. Every row is a level-A design (cam D kept, cable re-set to 0.770 % at full
+draw at that knob position), `simulated`, E 35 `assumed`, E40 = × 40/35, E30 = × 30/35.
+
+The slot is a dog-leg in the wing (centre line, +Y; −Y is the mirror about y −0.05):
+- **dial F → C**, 7.16 mm at 167.0° to x: from the forward end **F B(−189.98, 38.38)** (0.53 mm ahead of (b)) through
+  **(b) B(−190.50, 38.50)** to **C B(−196.95, 39.99)** (the (c) setting, 0.05 mm short of the (c) point where the hand
+  force reaches 120.0 N). Along the dial the knob moves outward-rearward and the energy rises with the hand force.
+- **take-up leg from C**, 5.0 mm at −152.6° (rearward-inward), along the **hand-force iso-line at (c)**
+  (`slot_grad.json`: gradient E35 (−0.48, +0.93) N per mm). A long cable at the (c) end is taken up there without
+  the hand force rising: 119.98 → 119.99 N over 5 mm.
+- width 6.1 (R3.05 ends, the M6 shank's slot as today).
+
+| Setting | knob +Y / −Y | along the slot from F, mm | knob centre → eye throat, mm (Δ vs today 168.87) | stored J | bolt 154/250/400 J | hand E40 | hooks RS E40 | nut latched E35/E40 | brace Tp E30 | catch mm | cam rot ° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| (a) today | (−188.19, 27.68) / (−188.19, −27.78) | – | 168.87 (0) | 15.236 | 12.58/13.73/14.34 | 105.6 | 443.4 | 331.1/378.4 | 27.4 | 4.64 | 104.1 |
+| **F, forward end** | (−189.98, 38.38) / (−189.98, −38.48) | 0 | 165.17 (−3.70) | 15.986 | 12.94/14.24/14.95 | 114.6 | 518.9 | 379.7/433.9 | 22.8 | 4.36 | 98.6 |
+| **(b)** | (−190.50, 38.50) / (−190.50, −38.60) | 0.53 | **165.58 (−3.29)** | 16.015 | 12.95/14.25/14.97 | 115.0 | 521.7 | 381.5/436.0 | 22.6 | 4.36 | 98.3 |
+| dial ½ | (−193.75, 39.25) / (−193.75, −39.35) | 3.87 | 168.15 (−0.72) | 16.197 | 12.98/14.34/15.10 | 117.5 | 539.3 | 393.2/449.4 | 21.3 | 4.32 | 96.8 |
+| **C, (c) setting** | (−196.95, 39.99) / (−196.95, −40.09) | 7.16 | **170.71 (+1.84)** | 16.376 | 12.99/14.41/15.21 | 120.0 | 557.3 | 405.0/462.9 | 19.9 | 4.31 | 95.3 |
+| leg 2.5 | (−199.17, 38.84) / (−199.17, −38.94) | 9.66 | 173.21 (+4.34) | 16.372 | 12.95/14.39/15.20 | 120.0 | 554.7 | 403.9/461.6 | 19.8 | 4.31 | 95.1 |
+| **L, leg end** | (−201.39, 37.69) / (−201.39, −37.79) | 12.16 | 175.71 (+6.84) | 16.369 | 12.91/14.36/15.18 | 120.0 | 552.3 | 402.8/460.3 | 19.7 | 4.30 | 95.0 |
+| limit | | | | | | ≤ 120 | 600 (hooks resized by STR-16 for 628) | ≤ 517 / 600 | ≥ 10 | ≥ 1.0 | ≤ 120 |
+
+All rows keep the strain at 0.770 % at full draw (0.823–0.824 % at the rear stop, information), the cable on the R11
+track (18.7–36.1 mm of 65.28) and the post 131–142 mm from the cam axle.
+
+**Cable lengths and settings (knob centre → R11 fixed point = throat − 8.00, as STR-03 §8):**
+
+| End | cable, centre → throat / → fixed point | Tensioner setting | take-up for a cable cut 0 to +2 mm long |
+|---|---|---|---|
+| (b) | **165.58 / 157.58** (twin Ls 167.562) | knob 0.53 mm behind F on the dial | knob slides rearward on the dial, 0.77 mm of cable per mm of slot: 0–2.6 mm, hand 115.0–117.2 N E40 |
+| (c) | **170.71 / 162.71** (twin Ls 172.689) | knob at C, the dog-leg corner | knob slides down the leg, 1.00 mm of cable per mm: 0–2 mm (5 mm available), hand 120.0 N throughout |
+
+The two ends need two cables 5.13 mm apart: the slot moves the anchor, the cable sets where on the slot the knob
+sits (a cable for (b) moved to C would be 5.1 mm short; never run a cable short, STR-03's rule). Cut rule unchanged:
+build 0 to +2 mm long and set at the Tensioner, never short.
+
+**Which end, after the limb bench test.** Forces scale with E; the energy does not move the limits. Each setting
+takes limbs up to a stiffness set by the first limit it meets (hand 120 N, or a cam root at margin 1.0 at a 154 gr
+shot, §9):
+
+| Setting | stiffest limbs it takes, E GPa | set by (hand / H1 boss root / post root) |
+|---|---|---|
+| (a) today | 43.0 | post root (45.5 / 45.4 / 43.0) |
+| F | **40.1** | H1 boss root (41.9 / 40.1 / 40.7) |
+| (b) | **39.8** | H1 boss root (41.7 / 39.8 / 40.6) |
+| dial ½ | 38.4 | H1 boss root (40.9 / 38.4 / 39.9) |
+| C | **37.2** | H1 boss root (40.0 / 37.2 / 39.3) |
+| L | 36.9 | H1 boss root (40.0 / 36.9 / 39.2) |
+
+So: limbs measured at E ≤ 37 → (c); 37–40 → between, on the dial; E 40 (the band's stiff end) → F. Before the
+bench test, build (b) with the cable cut to (b)'s length: it holds every hard limit across E 30–40 and the cam
+roots up to E 39.8. Beyond E 40.1 nothing on this slot holds the H1 boss margin; today's anchor (a) would (43 GPa).
+
+## 9. Dry fire and shot margins with the cam's real R0.2 roots
+
+`dryfire_r02.py` → `dryfire_r02.json`. Root first-yield loads from CAD-A's R0.2 FE (post root Tp 834 N, H1 boss root
+Ts 1700 N, finest mesh); the other parts keep AS-SIZE's coefficients; largest EA by AS-SIZE's log-linear rule on
+the band 75 / 300 / 1200 kN solved at each knob position (BAL-03 lumped model). This replaces §3's cam rows, which
+used AS-SIZE's R0.25 values.
+
+| Setting | Ts rear stop E40, N | Ts 154 gr, N | Ts dry fire EA 300 / 1200, N | **dry-fire no-yield limit, EA kN, E35 / E40 (governs)** | H1 boss root, 154 gr margin E35 / E40 | post root, 154 gr margin E35 / E40 | 10⁵ shots H1 / post |
+|---|---|---|---|---|---|---|---|
+| (a) today | 640 | 1311 | 1657 / 3690 | 280 / 210 (post) | 1.30 / 1.13 | 1.23 / 1.07 | 3.93 / 2.12 |
+| F | 749 | 1485 | 1760 / 3940 | 272 / 193 (H1) | 1.14 / 1.00 | 1.16 / 1.02 | 3.42 / 1.99 |
+| **(b)** | 753 | 1495 | 1762 / 3944 | **271 / 190 (H1)** | 1.14 / **0.99** | 1.16 / 1.02 | 3.40 / 1.98 |
+| dial ½ | 779 | 1550 | 1769 / 3970 | 263 / 176 (H1) | 1.10 / 0.96 | 1.14 / 1.00 | 3.26 / 1.94 |
+| **C** | 805 | 1601 | 1776 / 3994 | **266 / 190 (H1)** | 1.06 / 0.93 | 1.12 / 0.98 | 3.14 / 1.90 |
+| L | 798 | 1614 | 1754 / 3952 | 279 / 209 (H1) | 1.05 / 0.92 | 1.12 / 0.98 | 3.12 / 1.90 |
+
+- **Dry fire:** (b) keeps no yield up to EA **271 kN** at E 35 (the coordinator's estimate was about 275), (c) 266,
+  against 280 today; the governing part moves from the post root to the H1 boss root. Both are below BAL-04's
+  nominal 300 kN, as today already is (CAD-A accepted 280 with R0.2). The other parts (cam grooves, CableKnob, M6,
+  Tensioner hand checks of AS-SIZE) stay above EA 1200 by their hand checks; the Tensioner wing itself is §10.
+- **The 154 gr shot at E40 on the H1 boss root is the margin that goes down:** 1.13 today → 0.99 at (b), 0.93 at
+  (c). That is the table above read the other way: each setting holds margin ≥ 1.0 only up to its "stiffest limbs"
+  E. Gabriel was told about the drop at E35 (1.30 → 1.14, coordinator's note 12-03) when he chose (b).
+- 250 / 400 gr shots keep margins ≥ 1.54 at E35 and ≥ 1.34 at E40 on both roots at every setting; 10⁵ shots ≥ 1.89 (`dryfire_r02.json`).
+
+## 10. The Tensioner wing in 3D: the S-shaped root governs, today's part included
+
+`wing_geom.py` (outlines, masses) → `wing_geom.json`; `wing_fe.py` → `wing_fe.json` (3D TET10 FE per kN of cable,
+6061 E 68.9 GPa, `assumed` model: wing plate z 12.9–18.0 with the slot, fused to the CAD's S-joggle that carries it
+into the central block over x −216.54…−199.5, fixed at the cut y 7.0; M6 shank bearing on the slot wall plus the
+4.55 mm cable-height couple through the knob flange and the washer); `wing_report.py` → `wing_report.json`
+(stresses = FE per kN × the cable tension at each knob position; E40 loads × 40/35; allowables `assumed`, AS-SIZE's:
+yield 276 / 503 MPa, 10⁵ shots Goodman). Peaks are nodal-averaged von Mises; "wing" = the plate more than 4.5 mm
+from the knob axis, "root" = the S-joggle and the plate y < 21 (the joggle's front corner, a cusp of the simplified
+model, left out; the slot-end bearing is AS-SIZE's hand check, kept).
+
+**What it shows.** The Tensioner's wings are not plain tabs. Each wing (z 12.9–18.0) hangs from the central block
+(z 17.9–23.0) by a **5 mm S-shaped step, about 3.5–4 mm thick and only 17 mm long** (x −216.5…−199.5, CAD section at
+x −205). The cable pulls the knob forward (+x) and outward at 21–41° to x, so its line passes **behind** that short
+root, and the S carries the in-plane bending, the cable-height couple and the outward pull as bending across its
+thin wall. AS-SIZE's hand check took a flat 15.2 × 5.1 ear root and no slot notch: 123 MPa at a 154 gr shot. The FE
+gives about four times that.
+
+| Wing outline, knob | root | FE MPa per kN, brace / rear stop: wing, root | Ts 154 gr E40, N | wing / root MPa, 154 gr E40 | lowest shot margin E40, 6061 / 7075 | 10⁵ shots 6061 / 7075 | rear stop E40, MPa | mass per wing 6061, g |
+|---|---|---|---|---|---|---|---|---|
+| today, (a) | as drawn | 285 / 253, 367 / 243 | 1498 | 428 / 550 | **0.50 / 0.91** | 0.05 / 0.44 | 162 | 5.59 |
+| (b)'s widened wing (§3), (b) | as drawn | 150 / 151, 460 / 699 | 1708 | 256 / 786 | 0.35 / 0.64 | <0 / 0.09 | 526 | 10.94 |
+| **new, force-line outline**, (b) | as drawn | 196 / 215, 349 / 545 | 1708 | 336 / 596 | 0.46 / 0.84 | 0.05 / 0.44 | 411 | **8.25** |
+| new, C | as drawn | 298 / 290, 557 / 704 | 1830 | 545 / 1020 | 0.27 / 0.49 | <0 / 0.08 | 567 | 8.25 |
+| new, (b) | **filled** under the S to y 14.5 | 196 / 185, 288 / 415 | 1708 | 335 / 492 | 0.56 / **1.02** | 0.19 / 0.71 | 312 | 8.74 |
+| new, C | filled | 296 / 271, 483 / 572 | 1830 | 541 / 884 | 0.31 / 0.57 | <0 / 0.23 | 460 | 8.74 |
+| new, nose R9.45 (6.4 ligament), (b) | filled | 156 / 152, 313 / 421 | 1708 | 266 / 535 | 0.52 / 0.94 | 0.20 / 0.72 | 317 | 10.50 |
+| new, nose R9.45, C | filled | 213 / 201, 520 / 575 | 1830 | 389 / 951 | 0.29 / 0.53 | <0 / 0.22 | 462 | 10.50 |
+
+(F and L rows, and today's wing filled, in `wing_report.json`; F ≈ (b), L between (b) and C. The (b)-widened
+filled case did not solve (a floating piece in that mesh, residual 2.5 × 10³) and is not used.)
+
+- **The new force-line outline beats (b)'s widened wing on everything** at (b): root −24 % at a shot (349 vs 460
+  MPa per kN), −22 % at the rear stop (545 vs 699), 2.69 g lighter per wing (8.25 vs 10.94 g, 6061). The wing plate
+  itself is not the problem with either outline (wing peak 336 MPa at 154 gr E40: passes in 7075, margin 1.50).
+- **The root fails at every setting and with every outline in 6061, and today's part fails too** (0.50 at a 154 gr
+  shot at E40; 0.57 at E35). In 7075 only the filled root at (b)/F reaches 1.0, and nothing
+  reaches it at (c): at C the root sits at 0.57 even filled. A wider nose moves the stress around the slot, not the
+  root.
+- **Where:** as drawn, at the S's concave top fillet (z 18.0–18.6, y 16–18); with the knob at (b)/C the peak moves to
+  the root's **rear end** x −215.5 (the force line passes behind the root, so the rear end carries the in-plane
+  bending). Filled, the peak sits at the fill's square inner corner (y 14.4, z 17.5, unfilleted in the model, so
+  pessimistic) and at the rear end.
+- **Mesh:** element size 0.45 mm at the root and the slot (1.0 elsewhere); CONV_LINE.
+- **What would fix it (not done here):** the physics points at the root, not the outline: (1) a **longer root
+  carried rearward along the cable force line**, into the central block behind x −216.5 (the rear-stop force line
+  from the knob crosses y 17 near x −240), which turns the in-plane bending into tension; (2) a **solid root** under
+  the S with a real corner radius instead of the thin S; (3) **7075-T6** for the Tensioner (×1.82 on yield, Gabriel
+  machines 7075 already). (2) + (3) alone pass at (b) only, and only just.
+
+## 11. Tensioner and CableKnob functions, before and after (slot and force-line outline)
+
+| Function (why it is there) | Today | After |
+|---|---|---|
+| Fixed point of the cable (CableKnob groove z 20.0) | B(−188.19, ±27.68) | (b) B(−190.50, 38.50 / −38.60); (c) B(−196.95, 39.99 / −40.09); part unchanged |
+| Choice of anchor (new) | – | one slot carries (b), (c) and every point between (§8), chosen after the limb bench test |
+| Cable take-up (tensioning range) | 5.07 mm straight slot, 16.9° to x, ≈ 4.5 mm of cable | (b) end: dial, 0.77 mm of cable per mm, 2 mm of cable in 2.6 mm; (c) end: leg, 1.00 mm per mm, 5 mm of cable at constant hand force. Kept, larger |
+| Slot width for the M6 shank (play across) | 6.1 (R3.05 ends) | 6.1, R3.05 ends, same along both legs (one Ø6 cutter pass along the centre line, 40.4° bend) |
+| Cable path over the wing into the groove (CAD-10: 0.75 mm over the ear) | nose R7.45 about the knob, top flat z 18.0 | nose R7.45 about every point of the slot centre line (§12); same flat, same chamfers, same relation at every setting |
+| Knob flange overhang on the top flat (CAD-10 r4) | 1.04 mm | same, 7.45 − 1.0 chamfer vs R7.5 flange |
+| Clearances, every pose (`clearance.json`, CAD export pack, static Load/Preload + mechanism stowed / full draw / rear stop) | wing 1.63 (+Y, M3×35 slider screw) / 4.62 (−Y) | wing 1.63 / 4.63 (the inner part of the outline is today's); knob flange swept along the slot 15.6 / 17.9; washer and nut swept 16.6 / 11.7 (−Y: 3×33 dowel at the rear stop); root fill 1.0 / 1.1 (slider out-plates). All ≥ 0.5 |
+| Strength | AS-SIZE hand check passed (123 MPa at 154 gr) | **3D FE: the S root fails, today included (§10). Not closed here** |
+| Assembly order: knob from above, M6×16 countersunk 10.9, washer and nut under the wing; cable eye over the knob; Tensioner on the body by its central block | – | unchanged; the nut is reached from below at every setting (≥ 11.7 mm to the nearest part) |
+| Machining (DESIGN_LOCK §6): the wing profile lying flat, internal corners ≥ R1.1 | one profile | the new outline is lines and R7.45 arcs, no internal corner under R3.05 (the slot's dog-leg); the root junction corners keep today's radii |
+| Central block, bores, M3 countersinks, handle interfaces, fixturing | – | not touched |
+
+Nothing is removed. Moved: the slot (purpose: anchor and take-up, kept and extended) and the wing's outer edge
+(purpose: carry the knob into the root). The material dropped from (b)'s widened wing is the lobe outboard of the
+force path that Gabriel pointed at: 2.69 g per wing.
+
+## 12. CAD change list for CAD-A3 (frame B, +Y wing; −Y is the mirror about y −0.05)
+
+**Ready to draw (sketch edit of the Tensioner's wing profile, Gabriel's rule: edit, don't patch):**
+
+| # | Change | Design-intent dimensions |
+|---|---|---|
+| T1' | **Knob slot = dog-leg**, width 6.1, R3.05 ends, replacing today's straight 11.1 × 6.1 slot | centre line F B(−189.98, 38.38) → C B(−196.954, 39.990) (dial, 7.158 long, 167.005° to x) → L B(−201.393, 37.687) (leg, 5.000 long, −152.580° to x). Datum: F from the cam-axle side as today's knob; dimension the two legs by length and angle, the slot by width |
+| T2' | **Wing outline, force-line shape** (lines and arcs only, CCW from the rear root point) | root line y 17.03 from x −216.54 to −195.50 (today's junction with the central block, unchanged); inner edge, line at 55.761° to the tangent point B(−183.81, 34.20); **nose arc R7.45 about F**; outer line parallel to the dial (167.005°), 7.158; **arc R7.45 about C**; line parallel to the leg (−152.580°), 5.000; **arc R7.45 about L**; rear edge, line at −109.346° (70.65° to x) back to (−216.54, 17.03). Every edge tangent to the R7.45 offset of the slot centre line: the nose keeps 4.40 mm of ligament round the slot everywhere (AS-SIZE's bearing / shear-out checks) |
+| T3' | Thickness, top flat, material | 5.1 (z 12.90–18.00), top flat z 18.00 unchanged. **Material: decided by the root task (§13); 7075-T6 recommended** |
+| F1 | **Chamfers to restore** (CAD-TOOLS fillet/chamfer helper) | 1.0 × 45° on the top and bottom edges of the whole wing outline (today's), and on the slot's top edge as today; the root junction blends with the central block as drawn |
+| F2 | **Fillets to restore** | internal corners of the wing profile ≥ R1.1 (DESIGN_LOCK §6); the slot is cut by a Ø6 cutter along its centre line: the dog-leg outside is the R3.05 cutter arc, its inside a 139.6° material edge, broken by the slot chamfer; the junction of the inner edge with the central block keeps today's radius |
+| K1 | CableKnob ×2, M6×16 countersunk 10.9, washer, nut | unchanged parts, placed at (b) B(−190.50, 38.50) / B(−190.50, −38.60); groove z 20.00 |
+| S2'' | Cable ×2 (CAD-A3 draws (b)) | knob centre → R11 fixed point **157.58**, → eye throat **165.58** (was 160.87 / 168.87); lead to H1 19.998 unchanged. (c) alternative: 162.71 / 170.71 with the knob at C. Cut 0 to +2 mm long, take up at the Tensioner |
+| P1 | Presets | `str03_pick_camD_30x5` untouched; no TENS-OPT preset written (the anchor is not final until the root holds) |
+
+**Not ready, waiting on the root task (§13):** the wing root (S-joggle, x −216.5…−199.5), and with it the
+material. Drawing T1'–T2' before the root is redesigned is safe (the root task keeps the outline's nose and slot
+and changes the root and the inner block), but the part is not strong enough to build as it stands, today's part
+included (§10).
+
+## 13. Where this stops, and the proposed split
+
+Done and ready for CAD-A3: the slot that carries (b) and (c) (§8), the cable length and setting at both ends, every
+hard limit checked at both (hand, nut, hooks, brace, catch, rotation, strain, cam roots at R0.2, dry fire; §8–9), the
+force-line wing outline that is lighter than (b)'s widened wing and lower-stressed (§10), clearances in every pose
+(§11).
+
+Not done: **sizing the wing.** The 3D FE shows the Tensioner's S-shaped root fails at a 154 gr shot at every knob
+position, today's included, in 6061 (§10), which contradicts AS-SIZE's audited hand check (123 MPa, margin 2.25).
+Fixing it is a redesign of the Tensioner's root and centre block, a structural task of its own, not a wing outline
+edit. Proposed split:
+
+1. **TENS-ROOT (new, Tier 3, no SolidWorks):** redesign the Tensioner root so the wing carries the cable at (b) and
+   (c): root extended rearward along the cable force line into the central block (behind x −216.5), solid under
+   the S with real corner radii, 7075-T6; mesh-converged FE (this task's `wing_fe.py` as the start, with the
+   fixed boundary moved to the body screws); every function of §11 kept; mass and look stated. It also re-states
+   AS-SIZE's Tensioner rows (today's part) and the Tensioner's dry-fire capability.
+2. **CAD-A3** draws T1', T2', K1, S2'' now or after TENS-ROOT (§12), and the root from TENS-ROOT.
+
+Also open, for Gabriel's bench test rather than for this task: the cam's H1 boss root at a 154 gr shot is at margin
+0.99 at (b) and 0.93 at (c) if the limbs come out at E 40 (§9); the setting table of §8 keeps it ≥ 1.0 at the
+measured stiffness.
+
 ## Decisions
 
 1. **Cable re-set rule:** at each anchor the cable is re-sized to 0.770 % at full draw with the primary kept (the
@@ -225,3 +435,28 @@ Reproduce (about 15 min on 4 processes): `python docs/tens_opt/anchor_study.py s
 6. **Stopped for Gabriel (needs_human):** (b) and (c) use up most of the hand-force margin (14.4 → 5.0 N) and the
    hook margin at the rear stop (157 → 78 N) and widen the Tensioner wings by 10.8 mm per side, which the spec and
    DESIGN_LOCK §0 ("look and feel", margins) reserve for him. Nothing in the CAD, presets or the lock was changed.
+
+Follow-up (sections 8 to 13):
+
+7. **Slot shape: a dog-leg (dial F → C, then a take-up leg along the hand-force iso-line at C).** Alternative: one
+   straight slot from (b) past (c). Taking up a long cable on a straight slot beyond (c) raises the hand force above
+   120 N; the leg holds 119.98–119.99 N over 5 mm (`slot_grad.json`, `slot_leg.json`).
+8. **Forward end F 0.53 mm ahead of (b).** It is the setting for E 40 limbs (H1 boss root margin 1.00 at a 154 gr
+   shot) and leaves 0.4 mm of cable margin forward of (b). Alternative: end the slot at (b) (0.99 at E40).
+9. **One cable length per end (165.58 / 170.71 mm, centre → throat).** At 0.770 % full-draw strain the path from
+   the knob to the cam changes by 5.1 mm between the ends; no single cable serves both. The knob's place on the slot
+   is set by the cable, as STR-03's take-up already worked.
+10. **Which end is chosen by the measured limb stiffness** (§8 table), not fixed now. Alternative: fix (b). The table
+    keeps every cam root ≥ 1.0 at a 154 gr shot at the measured E; it is what Gabriel asked the slot for.
+11. **Dry fire re-solved with CAD-A's R0.2 root coefficients** at every setting (BAL-03 loads solved per knob
+    position), not scaled from §3: 271 kN at (b) instead of the coordinator's estimate of about 275.
+12. **Wing checked in 3D, not by AS-SIZE's hand check.** The hand check has no S-joggle and no slot notch; the FE
+    disagrees with it by about 4× on the root. Alternative: size the new outline by the hand check (it would have
+    passed, 82 MPa), which the FE shows to be unsafe.
+13. **Stopped for the split (needs_human), not redesigned here.** The root fix (rearward root along the force line,
+    solid root, 7075) reshapes the central block, reopens AS-SIZE's audited Tensioner rows and needs a converged FE
+    with a better fixed boundary: a task of its own (§13). The slot, settings and outline are kept for it.
+14. **FE model of the filled root:** the fill is part of the joggle profile, its inner face snapped to a vertex of
+    the S underside, without the 45° plan blend (two earlier builds left zero-volume slivers and a singular
+    stiffness; their results were discarded). Its square inner corner makes the filled numbers pessimistic. The
+    (b)-widened filled run did not solve and is not used.
