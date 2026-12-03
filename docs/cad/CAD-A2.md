@@ -1,7 +1,11 @@
 # CAD-A2 change log: limbs at 30 × 5 in the pick's poses (2026-12-03)
 
-Backup before the first edit: `OneDrive\PX2\_backups\PX2_backup_2026-12-03_CAD-A2_run2.zip` (184 SolidWorks files, every
-SW file in the PX2 folder, testzip None, no file newer than the zip). Snapshot:
+Backups (`OneDrive\PX2\_backups\`): `PX2_backup_2026-12-03_CAD-A2_run2.zip` does NOT hold the pre-CAD-A2 state. It was
+rewritten at 16:06 by the round-2 start and then held the state after round 1; that copy is kept as
+`PX2_backup_2026-12-03_CAD-A2_run2_round2-start.zip` (16:06:06). The round-3 start wrote the same name again at
+16:19:40. That zip holds the state after round 2, unchanged since the last save at 16:12. The pre-CAD-A2 state is
+`PX2_backup_2026-12-03_CAD-A_run2.zip` (13:31) plus CAD-A's recorded edits (`docs/cad/CAD-A.md`), or OneDrive
+version history. Later rounds' zips are named `_roundN` and do not overwrite these. Snapshot:
 `data/cad_snapshots/2026-12-03_CAD-A2_limbs.json`. Limb shape: `docs/cad/CAD-A2/limb_arcs.py` → `limb_arcs.json`.
 Decisions: `docs/handoffs/CAD-A2.md`.
 

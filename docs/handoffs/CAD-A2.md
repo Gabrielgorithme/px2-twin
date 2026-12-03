@@ -1,7 +1,10 @@
 # CAD-A2 handoff: limbs 30 × 5 in the pick's poses
 
 Change log and numbers: `docs/cad/CAD-A2.md`. Snapshot: `data/cad_snapshots/2026-12-03_CAD-A2_limbs.json`. Limb
-shape: `docs/cad/CAD-A2/limb_arcs.py` → `limb_arcs.json`. Backup: `OneDrive\PX2\_backups\PX2_backup_2026-12-03_CAD-A2_run2.zip`.
+shape: `docs/cad/CAD-A2/limb_arcs.py` → `limb_arcs.json`. Backup: the pre-CAD-A2 state is
+`OneDrive\PX2\_backups\PX2_backup_2026-12-03_CAD-A_run2.zip` plus CAD-A's recorded edits, or OneDrive version
+history. `PX2_backup_2026-12-03_CAD-A2_run2.zip` was rewritten at 16:06 and held the state after round 1 (copy kept as
+`PX2_backup_2026-12-03_CAD-A2_run2_round2-start.zip`); it was written again at 16:19 (state after round 2).
 
 ## For the next sessions
 

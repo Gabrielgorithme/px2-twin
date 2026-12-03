@@ -4,6 +4,7 @@
  "date": "2026-12-03",
  "provenance": "from CAD: SolidWorks 33.5, PX2.SLDASM reopened from disk after saving, EditRebuild3 in Load and Preload; frame B = PX2 Load world (mm); Preload world is the same frame shifted by A. Riser's x offset (world_x_offset_of_config_mm), removed here",
  "backup": "C:\\Users\\gabri\\OneDrive\\PX2\\_backups\\PX2_backup_2026-12-03_CAD-A2_run2.zip",
+ "backup_note": "Not the pre-CAD-A2 state: this zip was rewritten at 16:06 (state after round 1, copy kept as PX2_backup_2026-12-03_CAD-A2_run2_round2-start.zip) and again at 16:19:40 (state after round 2). Pre-CAD-A2 state: PX2_backup_2026-12-03_CAD-A_run2.zip plus CAD-A's recorded edits, or OneDrive version history.",
  "limb_shape": {
   "source": "docs/cad/CAD-A2/limb_arcs.py -> limb_arcs.json (twin elastica of str03_pick_camD_30x5, simulated)",
   "drawn_full_draw_25mm_Limb": {
