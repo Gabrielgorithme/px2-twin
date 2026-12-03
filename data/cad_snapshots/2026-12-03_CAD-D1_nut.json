@@ -426,7 +426,8 @@
   "checks": {
    "sketch_vs_table_hausdorff_outside_head_mm": 0.00891,
    "face_z3.3125_vs_table_outside_head_mm": 0.009,
-   "face_steel_beyond_table_max_mm": 0.0059,
+   "face_steel_beyond_table_max_mm": 0.0085,
+   "face_steel_beyond_table_head_zone_max_mm": 0.0059,
    "face_steel_removed_vs_table_max_mm": 0.5028,
    "face_steel_removed_where": "horn-tip trim edge (R0.5 roll-out carried along the trim, CAD-D1 decision 3)",
    "head_zone_B_box": [

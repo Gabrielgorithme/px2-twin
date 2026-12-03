@@ -54,7 +54,8 @@ uses NutV2.
 | Sketch1 (wire path) vs table, outside the head zone, two-way | **0.0089 mm** | 0.01 | `check_nut_outline.py nut_readback.json` |
 | Side face z = +3.3125 (after Fillet4) vs table, outside the head zone | **0.009 mm** | 0.01 | `check_face_outline.py nut_face_readback.json` |
 | Face vs table rows 13–18 (diagonal and the groove roll-out run-out) | 0.0035–0.0058 mm | 0.01 | same |
-| Face: steel beyond the table anywhere (head included) | **0.0059 mm** | 0.01 | same |
+| Face: steel beyond the table, whole face (`extra_steel_max_face`) | **0.0085 mm** | 0.01 | same |
+| Face: steel beyond the table, head zone (`extra_steel_max`) | 0.0059 mm | 0.01 | same |
 | Face: steel removed vs the table | 0.50 mm along the horn-tip trim edge and its corners (rows 19–22, the R0.5 roll-out) | less steel only | same |
 | Wire path in the head: groove r2.25 (table face section r2.75) | 0.4987 mm, steel added, as the CAD head has always been (TRIG-NUT §6) | — | same |
 | Bore | Ø3.000 at B(−185.9867, 16.0000), coaxial with the plate bore (Concentric27 unchanged) | z 16.0 | readback |

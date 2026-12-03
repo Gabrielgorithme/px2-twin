@@ -9,8 +9,8 @@ Status: ready. Change log `docs/cad/CAD-D1.md`, snapshot `data/cad_snapshots/202
 - width 6.625 (band 6.60–6.65), AISI A2 card, with D2 preferred in the part properties;
 - 745.04 mm³, 5.86 g (from CAD).
 
-The wire path is within 0.0089 mm of the table outside the head. The side faces are within 0.009 mm, and nowhere does
-steel stand beyond the table by more than 0.006 mm. Zero rebuild errors; both sketches are fully defined; nothing in
+The wire path is within 0.0089 mm of the table outside the head. The side faces are within 0.009 mm, and steel stands
+beyond the table by at most 0.0085 mm over the whole z = +3.3125 face (0.0059 mm in the head zone). Zero rebuild errors; both sketches are fully defined; nothing in
 the assembly moved.
 
 **Quote pack** in `C:\Users\gabri\OneDrive\PX2\Quotes\TriggerNut\`. Nothing was uploaded.

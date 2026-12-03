@@ -2,7 +2,8 @@
 
   python docs/cad/CAD-D1/check_face_outline.py docs/cad/CAD-D1/nut_face_readback.json
 Prints the two-way distance outside and inside the head zone, per table row 13-22, the largest steel beyond the table
-(face outline outside the table polygon) and the largest steel removed (inside).
+(face outline outside the table polygon) in the head zone (extra_steel_max) and over the whole face
+(extra_steel_max_face), and the largest steel removed (inside).
 """
 import json, sys, os, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +30,8 @@ for fn in sys.argv[1:]:
         r=[r for r in rows if r['#']==k][0]; out['row%d'%k]=round(float(cKDTree(P).query(rs(r))[0].max()),4)
     ext=[TP.exterior.distance(Point(p)) for p in P[h1] if not TP.contains(Point(p))]
     out['extra_steel_max']=round(max(ext),4) if ext else 0
+    extf=[TP.exterior.distance(Point(p)) for p in P if not TP.contains(Point(p))]
+    out['extra_steel_max_face']=round(max(extf),4) if extf else 0
     print(fn, out)
     if True:
         for k in (13,14,15,16,17,18):
