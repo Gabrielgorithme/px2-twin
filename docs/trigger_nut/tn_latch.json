@@ -1,0 +1,3087 @@
+{
+ "provenance": "simulated (2D latch twin, true runs at 517 / 600 N); outlines design values; nothing measured",
+ "spec_change": {
+  "added_area_mm2": 0.3584,
+  "removed_area_mm2": 0.00014
+ },
+ "zone_local": [
+  -3.6,
+  -2.2,
+  -1.8,
+  0.3
+ ],
+ "added_steel_mm2": {
+  "riser_blend": 0.3547,
+  "tip": 0.00262,
+  "other (should be 0)": 0
+ },
+ "sear_clearance_worst_all_runs": {
+  "added_riser_blend": {
+   "least_mm": 0.8644,
+   "at": {
+    "phase": "pull_away",
+    "t_mm": 2.35,
+    "nut_deg": -1.211,
+    "sear_deg": 2.0,
+    "trigger_deg": 0.0
+   }
+  },
+  "added_tip_fillet": {
+   "least_mm": 0.0478,
+   "at": {
+    "phase": "approach",
+    "t_mm": 2.55,
+    "nut_deg": 24.515,
+    "sear_deg": -31.06,
+    "trigger_deg": 15.507
+   }
+  },
+  "new_zone": {
+   "least_mm": 0.7111,
+   "at": {
+    "phase": "pull_away",
+    "t_mm": 2.35,
+    "nut_deg": -1.211,
+    "sear_deg": 2.0,
+    "trigger_deg": 0.0
+   }
+  },
+  "old_zone": {
+   "least_mm": 0.7113,
+   "at": {
+    "phase": "pull_away",
+    "t_mm": 2.35,
+    "nut_deg": -1.211,
+    "sear_deg": 2.0,
+    "trigger_deg": 0.0
+   }
+  },
+  "new_tip": {
+   "least_mm": 0.0,
+   "at": {
+    "phase": "approach",
+    "t_mm": 2.4,
+    "nut_deg": 23.474,
+    "sear_deg": -31.135,
+    "trigger_deg": 15.257
+   }
+  },
+  "old_tip": {
+   "least_mm": 0.0,
+   "at": {
+    "phase": "approach",
+    "t_mm": 2.4,
+    "nut_deg": 23.474,
+    "sear_deg": -31.135,
+    "trigger_deg": 15.257
+   }
+  }
+ },
+ "midarm_least_gap_new_outline": {
+  "eye40": {
+   "least_gap_mm_any_pose": 0.3,
+   "at_xs_th": [
+    -183.52,
+    -6.0
+   ]
+  },
+  "eye475": {
+   "least_gap_mm_any_pose": 0.2995,
+   "at_xs_th": [
+    -183.52,
+    -6.0
+   ]
+  }
+ },
+ "midarm_least_gap_TRIG_CHK2": {
+  "eye40": {
+   "least_gap_mm_any_pose": 0.3,
+   "at_xs_th": [
+    -183.52,
+    -6.0
+   ]
+  },
+  "eye475": {
+   "least_gap_mm_any_pose": 0.2995,
+   "at_xs_th": [
+    -183.52,
+    -6.0
+   ]
+  }
+ },
+ "sear_trajectory_vs_TRIG_FIX_spec": {
+  "frames": [
+   331,
+   331
+  ],
+  "max_sear_deg_change": 0.004,
+  "max_nut_deg_change": 0.002,
+  "phases": [
+   "approach",
+   "fire",
+   "pull_away",
+   "rear_stop",
+   "trigger_pull"
+  ]
+ },
+ "closing": [
+  {
+   "variant": "eye40",
+   "F_N": 517.0,
+   "mu": 0.05,
+   "captured": true,
+   "released": true,
+   "max_interf_mm": 0.0,
+   "interf_at_mm": null,
+   "interf_what": "",
+   "min_push_deg": 32.9288,
+   "min_push_at_mm": 1.35,
+   "min_push_limit_deg": 2.8624,
+   "th_rear_deg": -4.5843,
+   "th_latched_deg": 0.0023,
+   "min_pin_gap_mm": -0.0035,
+   "N_ns": 798.6,
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   },
+   "ref_TRIG_CHK2": {
+    "captured": true,
+    "released": true,
+    "max_interf_mm": 0.0,
+    "min_push_deg": 32.9289,
+    "th_rear_deg": -4.5844,
+    "th_latched_deg": 0.0033,
+    "min_pin_gap_mm": -0.0035,
+    "N_ns": 798.6
+   }
+  },
+  {
+   "variant": "eye40",
+   "F_N": 517.0,
+   "mu": 0.15,
+   "captured": true,
+   "released": true,
+   "max_interf_mm": 0.0,
+   "interf_at_mm": null,
+   "interf_what": "",
+   "min_push_deg": 32.9288,
+   "min_push_at_mm": 1.35,
+   "min_push_limit_deg": 8.5308,
+   "th_rear_deg": -4.5843,
+   "th_latched_deg": 0.0023,
+   "min_pin_gap_mm": -0.0035,
+   "N_ns": 826.5,
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   },
+   "ref_TRIG_CHK2": {
+    "captured": true,
+    "released": true,
+    "max_interf_mm": 0.0,
+    "min_push_deg": 32.9289,
+    "th_rear_deg": -4.5844,
+    "th_latched_deg": 0.0033,
+    "min_pin_gap_mm": -0.0035,
+    "N_ns": 826.6
+   }
+  },
+  {
+   "variant": "eye40",
+   "F_N": 517.0,
+   "mu": 0.3,
+   "captured": true,
+   "released": true,
+   "max_interf_mm": 0.0,
+   "interf_at_mm": null,
+   "interf_what": "",
+   "min_push_deg": 32.9288,
+   "min_push_at_mm": 1.35,
+   "min_push_limit_deg": 16.6992,
+   "th_rear_deg": -4.5843,
+   "th_latched_deg": 0.0023,
+   "min_pin_gap_mm": -0.0035,
+   "N_ns": 872.2,
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   },
+   "ref_TRIG_CHK2": {
+    "captured": true,
+    "released": true,
+    "max_interf_mm": 0.0,
+    "min_push_deg": 32.9289,
+    "th_rear_deg": -4.5844,
+    "th_latched_deg": 0.0033,
+    "min_pin_gap_mm": -0.0035,
+    "N_ns": 872.3
+   }
+  },
+  {
+   "variant": "eye40",
+   "F_N": 600.0,
+   "mu": 0.05,
+   "captured": true,
+   "released": true,
+   "max_interf_mm": 0.0,
+   "interf_at_mm": null,
+   "interf_what": "",
+   "min_push_deg": 32.9288,
+   "min_push_at_mm": 1.35,
+   "min_push_limit_deg": 2.8624,
+   "th_rear_deg": -4.5843,
+   "th_latched_deg": 0.0023,
+   "min_pin_gap_mm": -0.0035,
+   "N_ns": 926.8,
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   },
+   "ref_TRIG_CHK2": {
+    "captured": true,
+    "released": true,
+    "max_interf_mm": 0.0,
+    "min_push_deg": 32.9289,
+    "th_rear_deg": -4.5844,
+    "th_latched_deg": 0.0033,
+    "min_pin_gap_mm": -0.0035,
+    "N_ns": 926.8
+   }
+  },
+  {
+   "variant": "eye40",
+   "F_N": 600.0,
+   "mu": 0.15,
+   "captured": true,
+   "released": true,
+   "max_interf_mm": 0.0,
+   "interf_at_mm": null,
+   "interf_what": "",
+   "min_push_deg": 32.9288,
+   "min_push_at_mm": 1.35,
+   "min_push_limit_deg": 8.5308,
+   "th_rear_deg": -4.5843,
+   "th_latched_deg": 0.0023,
+   "min_pin_gap_mm": -0.0035,
+   "N_ns": 959.2,
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   },
+   "ref_TRIG_CHK2": {
+    "captured": true,
+    "released": true,
+    "max_interf_mm": 0.0,
+    "min_push_deg": 32.9289,
+    "th_rear_deg": -4.5844,
+    "th_latched_deg": 0.0033,
+    "min_pin_gap_mm": -0.0035,
+    "N_ns": 959.3
+   }
+  },
+  {
+   "variant": "eye40",
+   "F_N": 600.0,
+   "mu": 0.3,
+   "captured": true,
+   "released": true,
+   "max_interf_mm": 0.0,
+   "interf_at_mm": null,
+   "interf_what": "",
+   "min_push_deg": 32.9288,
+   "min_push_at_mm": 1.35,
+   "min_push_limit_deg": 16.6992,
+   "th_rear_deg": -4.5843,
+   "th_latched_deg": 0.0023,
+   "min_pin_gap_mm": -0.0035,
+   "N_ns": 1012.3,
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   },
+   "ref_TRIG_CHK2": {
+    "captured": true,
+    "released": true,
+    "max_interf_mm": 0.0,
+    "min_push_deg": 32.9289,
+    "th_rear_deg": -4.5844,
+    "th_latched_deg": 0.0033,
+    "min_pin_gap_mm": -0.0035,
+    "N_ns": 1012.4
+   }
+  },
+  {
+   "variant": "eye475",
+   "F_N": 517.0,
+   "mu": 0.05,
+   "captured": true,
+   "released": true,
+   "max_interf_mm": 0.0,
+   "interf_at_mm": null,
+   "interf_what": "",
+   "min_push_deg": 32.9288,
+   "min_push_at_mm": 1.35,
+   "min_push_limit_deg": 2.8624,
+   "th_rear_deg": -4.5843,
+   "th_latched_deg": 0.0023,
+   "min_pin_gap_mm": -0.0035,
+   "N_ns": 798.6,
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   },
+   "ref_TRIG_CHK2": {
+    "captured": true,
+    "released": true,
+    "max_interf_mm": 0.0,
+    "min_push_deg": 32.9289,
+    "th_rear_deg": -4.5844,
+    "th_latched_deg": 0.0033,
+    "min_pin_gap_mm": -0.0035,
+    "N_ns": 798.6
+   }
+  },
+  {
+   "variant": "eye475",
+   "F_N": 517.0,
+   "mu": 0.15,
+   "captured": true,
+   "released": true,
+   "max_interf_mm": 0.0,
+   "interf_at_mm": null,
+   "interf_what": "",
+   "min_push_deg": 32.9288,
+   "min_push_at_mm": 1.35,
+   "min_push_limit_deg": 8.5308,
+   "th_rear_deg": -4.5843,
+   "th_latched_deg": 0.0023,
+   "min_pin_gap_mm": -0.0035,
+   "N_ns": 826.5,
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   },
+   "ref_TRIG_CHK2": {
+    "captured": true,
+    "released": true,
+    "max_interf_mm": 0.0,
+    "min_push_deg": 32.9289,
+    "th_rear_deg": -4.5844,
+    "th_latched_deg": 0.0033,
+    "min_pin_gap_mm": -0.0035,
+    "N_ns": 826.6
+   }
+  },
+  {
+   "variant": "eye475",
+   "F_N": 517.0,
+   "mu": 0.3,
+   "captured": true,
+   "released": true,
+   "max_interf_mm": 0.0,
+   "interf_at_mm": null,
+   "interf_what": "",
+   "min_push_deg": 32.9288,
+   "min_push_at_mm": 1.35,
+   "min_push_limit_deg": 16.6992,
+   "th_rear_deg": -4.5843,
+   "th_latched_deg": 0.0023,
+   "min_pin_gap_mm": -0.0035,
+   "N_ns": 872.2,
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   },
+   "ref_TRIG_CHK2": {
+    "captured": true,
+    "released": true,
+    "max_interf_mm": 0.0,
+    "min_push_deg": 32.9289,
+    "th_rear_deg": -4.5844,
+    "th_latched_deg": 0.0033,
+    "min_pin_gap_mm": -0.0035,
+    "N_ns": 872.3
+   }
+  },
+  {
+   "variant": "eye475",
+   "F_N": 600.0,
+   "mu": 0.05,
+   "captured": true,
+   "released": true,
+   "max_interf_mm": 0.0,
+   "interf_at_mm": null,
+   "interf_what": "",
+   "min_push_deg": 32.9288,
+   "min_push_at_mm": 1.35,
+   "min_push_limit_deg": 2.8624,
+   "th_rear_deg": -4.5843,
+   "th_latched_deg": 0.0023,
+   "min_pin_gap_mm": -0.0035,
+   "N_ns": 926.8,
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   },
+   "ref_TRIG_CHK2": {
+    "captured": true,
+    "released": true,
+    "max_interf_mm": 0.0,
+    "min_push_deg": 32.9289,
+    "th_rear_deg": -4.5844,
+    "th_latched_deg": 0.0033,
+    "min_pin_gap_mm": -0.0035,
+    "N_ns": 926.8
+   }
+  },
+  {
+   "variant": "eye475",
+   "F_N": 600.0,
+   "mu": 0.15,
+   "captured": true,
+   "released": true,
+   "max_interf_mm": 0.0,
+   "interf_at_mm": null,
+   "interf_what": "",
+   "min_push_deg": 32.9288,
+   "min_push_at_mm": 1.35,
+   "min_push_limit_deg": 8.5308,
+   "th_rear_deg": -4.5843,
+   "th_latched_deg": 0.0023,
+   "min_pin_gap_mm": -0.0035,
+   "N_ns": 959.2,
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   },
+   "ref_TRIG_CHK2": {
+    "captured": true,
+    "released": true,
+    "max_interf_mm": 0.0,
+    "min_push_deg": 32.9289,
+    "th_rear_deg": -4.5844,
+    "th_latched_deg": 0.0033,
+    "min_pin_gap_mm": -0.0035,
+    "N_ns": 959.3
+   }
+  },
+  {
+   "variant": "eye475",
+   "F_N": 600.0,
+   "mu": 0.3,
+   "captured": true,
+   "released": true,
+   "max_interf_mm": 0.0,
+   "interf_at_mm": null,
+   "interf_what": "",
+   "min_push_deg": 32.9288,
+   "min_push_at_mm": 1.35,
+   "min_push_limit_deg": 16.6992,
+   "th_rear_deg": -4.5843,
+   "th_latched_deg": 0.0023,
+   "min_pin_gap_mm": -0.0035,
+   "N_ns": 1012.3,
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   },
+   "ref_TRIG_CHK2": {
+    "captured": true,
+    "released": true,
+    "max_interf_mm": 0.0,
+    "min_push_deg": 32.9289,
+    "th_rear_deg": -4.5844,
+    "th_latched_deg": 0.0033,
+    "min_pin_gap_mm": -0.0035,
+    "N_ns": 1012.4
+   }
+  }
+ ],
+ "latch_rows": [
+  {
+   "case": "nominal_st0.001",
+   "F": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.619908137116852,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.92431640625,
+     true
+    ],
+    "R7_min1.5": [
+     2.92431640625,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 21.97,
+      "lower_N": 15.62,
+      "lower_incl_legacy_N": 14.77,
+      "r38_N": 14.5,
+      "tau_max_Nmm": 551.2,
+      "tau_min_Nmm": 534.8
+     },
+     true
+    ],
+    "R8_cap45": [
+     21.97,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1770.9,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2698.1,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3004.9,
+     false
+    ]
+   },
+   "N_ns": 798.6,
+   "N_st": 280.5,
+   "R9a_features_ns": [
+    "catch_face"
+   ],
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   }
+  },
+  {
+   "case": "nominal_st0.005",
+   "F": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.005,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6106660569422158,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.030029296875,
+     true
+    ],
+    "R7_min1.5": [
+     3.030029296875,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 22.78,
+      "lower_N": 16.19,
+      "lower_incl_legacy_N": 15.3,
+      "r38_N": 15.04,
+      "tau_max_Nmm": 571.4,
+      "tau_min_Nmm": 554.2
+     },
+     true
+    ],
+    "R8_cap45": [
+     22.78,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1770.9,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2698.1,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3004.9,
+     false
+    ]
+   },
+   "N_ns": 798.6,
+   "N_st": 280.6,
+   "R9a_features_ns": [
+    "catch_face"
+   ],
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   }
+  },
+  {
+   "case": "nominal_st0.001",
+   "F": 517.0,
+   "mu": 0.15,
+   "mu_st": 0.001,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6123367762861381,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.010498046875,
+     true
+    ],
+    "R7_min1.5": [
+     3.010498046875,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 23.09,
+      "lower_N": 16.41,
+      "lower_incl_legacy_N": 13.87,
+      "r38_N": 15.25,
+      "tau_max_Nmm": 579.3,
+      "tau_min_Nmm": 561.8
+     },
+     true
+    ],
+    "R8_cap45": [
+     23.09,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1801.7,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2724.2,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3034.0,
+     false
+    ]
+   },
+   "N_ns": 826.5,
+   "N_st": 300.2,
+   "R9a_features_ns": [
+    "catch_face"
+   ],
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   }
+  },
+  {
+   "case": "nominal_st0.005",
+   "F": 517.0,
+   "mu": 0.15,
+   "mu_st": 0.005,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6030148293703095,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.11669921875,
+     true
+    ],
+    "R7_min1.5": [
+     3.11669921875,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 23.96,
+      "lower_N": 17.02,
+      "lower_incl_legacy_N": 14.35,
+      "r38_N": 15.82,
+      "tau_max_Nmm": 601.0,
+      "tau_min_Nmm": 582.6
+     },
+     true
+    ],
+    "R8_cap45": [
+     23.96,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1801.7,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2724.2,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3034.0,
+     false
+    ]
+   },
+   "N_ns": 826.5,
+   "N_st": 300.3,
+   "R9a_features_ns": [
+    "catch_face"
+   ],
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   }
+  },
+  {
+   "case": "nominal_st0.001",
+   "F": 517.0,
+   "mu": 0.3,
+   "mu_st": 0.001,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.5961640624081357,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.19482421875,
+     true
+    ],
+    "R7_min1.5": [
+     3.19482421875,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 24.65,
+      "lower_N": 17.5,
+      "lower_incl_legacy_N": 12.39,
+      "r38_N": 16.27,
+      "tau_max_Nmm": 618.4,
+      "tau_min_Nmm": 599.3
+     },
+     true
+    ],
+    "R8_cap45": [
+     24.65,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1851.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2765.6,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3080.1,
+     false
+    ]
+   },
+   "N_ns": 872.2,
+   "N_st": 327.5,
+   "R9a_features_ns": [
+    "catch_face"
+   ],
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   }
+  },
+  {
+   "case": "nominal_st0.005",
+   "F": 517.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.586877740474784,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.3017578125,
+     true
+    ],
+    "R7_min1.5": [
+     3.3017578125,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 25.6,
+      "lower_N": 18.17,
+      "lower_incl_legacy_N": 12.79,
+      "r38_N": 16.9,
+      "tau_max_Nmm": 642.0,
+      "tau_min_Nmm": 622.0
+     },
+     true
+    ],
+    "R8_cap45": [
+     25.6,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1851.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2765.6,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3080.1,
+     false
+    ]
+   },
+   "N_ns": 872.2,
+   "N_st": 327.6,
+   "R9a_features_ns": [
+    "catch_face"
+   ],
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   }
+  },
+  {
+   "case": "nominal_st0.001",
+   "F": 600.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.631095057842077,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.797119140625,
+     true
+    ],
+    "R7_min1.5": [
+     2.797119140625,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 24.55,
+      "lower_N": 17.43,
+      "lower_incl_legacy_N": 16.45,
+      "r38_N": 16.21,
+      "tau_max_Nmm": 615.9,
+      "tau_min_Nmm": 596.9
+     },
+     true
+    ],
+    "R8_cap45": [
+     24.55,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1907.8,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2812.5,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3132.3,
+     false
+    ]
+   },
+   "N_ns": 926.8,
+   "N_st": 325.7,
+   "R9a_features_ns": [
+    "catch_face"
+   ],
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   }
+  },
+  {
+   "case": "nominal_st0.005",
+   "F": 600.0,
+   "mu": 0.05,
+   "mu_st": 0.005,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6217901344565825,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.902587890625,
+     true
+    ],
+    "R7_min1.5": [
+     2.902587890625,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 25.49,
+      "lower_N": 18.09,
+      "lower_incl_legacy_N": 17.06,
+      "r38_N": 16.83,
+      "tau_max_Nmm": 639.4,
+      "tau_min_Nmm": 619.5
+     },
+     true
+    ],
+    "R8_cap45": [
+     25.49,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1907.8,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2812.5,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3132.3,
+     false
+    ]
+   },
+   "N_ns": 926.8,
+   "N_st": 325.8,
+   "R9a_features_ns": [
+    "catch_face"
+   ],
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   }
+  },
+  {
+   "case": "nominal_st0.001",
+   "F": 600.0,
+   "mu": 0.15,
+   "mu_st": 0.001,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6246039301040838,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.87109375,
+     true
+    ],
+    "R7_min1.5": [
+     2.87109375,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 25.86,
+      "lower_N": 18.35,
+      "lower_incl_legacy_N": 15.4,
+      "r38_N": 17.07,
+      "tau_max_Nmm": 648.6,
+      "tau_min_Nmm": 628.3
+     },
+     true
+    ],
+    "R8_cap45": [
+     25.86,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1941.0,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2839.7,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3162.6,
+     false
+    ]
+   },
+   "N_ns": 959.2,
+   "N_st": 348.6,
+   "R9a_features_ns": [
+    "catch_face"
+   ],
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   }
+  },
+  {
+   "case": "nominal_st0.005",
+   "F": 600.0,
+   "mu": 0.15,
+   "mu_st": 0.005,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6152651435184295,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.976806640625,
+     true
+    ],
+    "R7_min1.5": [
+     2.976806640625,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 26.86,
+      "lower_N": 19.06,
+      "lower_incl_legacy_N": 15.96,
+      "r38_N": 17.73,
+      "tau_max_Nmm": 673.7,
+      "tau_min_Nmm": 652.4
+     },
+     true
+    ],
+    "R8_cap45": [
+     26.86,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1941.0,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2839.7,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3162.6,
+     false
+    ]
+   },
+   "N_ns": 959.2,
+   "N_st": 348.7,
+   "R9a_features_ns": [
+    "catch_face"
+   ],
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   }
+  },
+  {
+   "case": "nominal_st0.001",
+   "F": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.001,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6107903761475245,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.0283203125,
+     true
+    ],
+    "R7_min1.5": [
+     3.0283203125,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 27.66,
+      "lower_N": 19.62,
+      "lower_incl_legacy_N": 13.69,
+      "r38_N": 18.26,
+      "tau_max_Nmm": 693.9,
+      "tau_min_Nmm": 671.8
+     },
+     true
+    ],
+    "R8_cap45": [
+     27.66,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   },
+   "N_ns": 1012.3,
+   "N_st": 380.3,
+   "R9a_features_ns": [
+    "catch_face"
+   ],
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   }
+  },
+  {
+   "case": "nominal_st0.005",
+   "F": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6014269454965431,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.134765625,
+     true
+    ],
+    "R7_min1.5": [
+     3.134765625,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 28.76,
+      "lower_N": 20.39,
+      "lower_incl_legacy_N": 14.16,
+      "r38_N": 18.98,
+      "tau_max_Nmm": 721.4,
+      "tau_min_Nmm": 698.1
+     },
+     true
+    ],
+    "R8_cap45": [
+     28.76,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   },
+   "N_ns": 1012.3,
+   "N_st": 380.4,
+   "R9a_features_ns": [
+    "catch_face"
+   ],
+   "clearance": {
+    "added_riser_blend": {
+     "least_mm": 0.8644,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "added_tip_fillet": {
+     "least_mm": 0.0478,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.55,
+      "nut_deg": 24.515,
+      "sear_deg": -31.06,
+      "trigger_deg": 15.507
+     }
+    },
+    "new_zone": {
+     "least_mm": 0.7111,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "old_zone": {
+     "least_mm": 0.7113,
+     "at": {
+      "phase": "pull_away",
+      "t_mm": 2.35,
+      "nut_deg": -1.211,
+      "sear_deg": 2.0,
+      "trigger_deg": 0.0
+     }
+    },
+    "new_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    },
+    "old_tip": {
+     "least_mm": 0.0,
+     "at": {
+      "phase": "approach",
+      "t_mm": 2.4,
+      "nut_deg": 23.474,
+      "sear_deg": -31.135,
+      "trigger_deg": 15.257
+     }
+    }
+   }
+  }
+ ],
+ "latch_yield": {
+  "capture": {
+   "n": 12,
+   "pass": 12
+  },
+  "release": {
+   "n": 12,
+   "pass": 12
+  },
+  "R1": {
+   "n": 12,
+   "pass": 12
+  },
+  "R3": {
+   "n": 12,
+   "pass": 12
+  },
+  "R4": {
+   "n": 12,
+   "pass": 12
+  },
+  "R6": {
+   "n": 12,
+   "pass": 12
+  },
+  "R7": {
+   "n": 12,
+   "pass": 12
+  },
+  "R7_min1.5": {
+   "n": 12,
+   "pass": 12
+  },
+  "R8": {
+   "n": 12,
+   "pass": 12
+  },
+  "R8_cap45": {
+   "n": 12,
+   "pass": 12
+  },
+  "R12_push": {
+   "n": 12,
+   "pass": 12
+  },
+  "self_hold": {
+   "n": 12,
+   "pass": 12
+  },
+  "R12_interf": {
+   "n": 12,
+   "pass": 12
+  },
+  "R9a_0.0mrad": {
+   "n": 12,
+   "pass": 12
+  },
+  "R9a_1.3mrad": {
+   "n": 12,
+   "pass": 12
+  },
+  "R9a_2.0mrad": {
+   "n": 12,
+   "pass": 0
+  }
+ },
+ "latch_change_vs_TRIG_CHK1_nominal": {
+  "capture": {
+   "max_abs_change": 0.0,
+   "verdict_changed": 0
+  },
+  "release": {
+   "max_abs_change": 0.0,
+   "verdict_changed": 0
+  },
+  "R1": {
+   "max_abs_change": 0.0,
+   "verdict_changed": 0
+  },
+  "R3": {
+   "max_abs_change": 0.0,
+   "verdict_changed": 0
+  },
+  "R4": {
+   "max_abs_change": 0.0,
+   "verdict_changed": 0
+  },
+  "R6": {
+   "max_abs_change": 0.0,
+   "verdict_changed": 0
+  },
+  "R7": {
+   "max_abs_change": 0.0002,
+   "verdict_changed": 0
+  },
+  "R7_min1.5": {
+   "max_abs_change": 0.0002,
+   "verdict_changed": 0
+  },
+  "R8": {
+   "max_abs_change": 0.1,
+   "verdict_changed": 0
+  },
+  "R8_cap45": {
+   "max_abs_change": 0.01,
+   "verdict_changed": 0
+  },
+  "R12_push": {
+   "max_abs_change": 0.0001,
+   "verdict_changed": 0
+  },
+  "self_hold": {
+   "max_abs_change": 0.0,
+   "verdict_changed": 0
+  },
+  "R12_interf": {
+   "max_abs_change": 0.0,
+   "verdict_changed": 0
+  },
+  "R9a_0.0mrad": {
+   "max_abs_change": 0.1,
+   "verdict_changed": 0
+  },
+  "R9a_1.3mrad": {
+   "max_abs_change": 0.1,
+   "verdict_changed": 0
+  },
+  "R9a_2.0mrad": {
+   "max_abs_change": 0.1,
+   "verdict_changed": 0
+  },
+  "N_ns": {
+   "max_abs_change": 0.1,
+   "verdict_changed": 0
+  }
+ }
+}
