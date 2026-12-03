@@ -372,6 +372,22 @@
    ]
   },
   {
+   "id": "TENS-OPT",
+   "tier": 3,
+   "mode": "manual",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_golden.py",
+   "title": "Optimise the cable anchor (CableKnob position, Tensioner arm length and shape): lateral vs lengthwise pull on the limbs against Tensioner strength (Gabriel 12-03); CAD-A3 waits on it",
+   "spec": "run2/specs/TENS-OPT.md. Then docs/handoffs/STR-03.md (sections 5, 6, 8), docs/handoffs/AS-SIZE.md, docs/handoffs/BAL-04.md, docs/cad/anchor_envelope.md, docs/strings/buildable.md; DESIGN_LOCK sections 0 and 6.",
+   "acceptance": [
+    "With the twin, what the cable anchor position actually changes (limb root load and strain, axle and tip loads, draw curve, stored energy, hand force, string and cable tension, dry fire, nut force), as numbers per mm of anchor move; every number labelled measured / simulated / assumed.",
+    "Level A (cam D kept, only anchor and Tensioner move, cable length re-set) optimised against the Tensioner arm's strength at the rear-stop load and dry fire (AS-SIZE method), inside the anchor envelope with clearances in every pose, aluminium machinable flat (DESIGN_LOCK section 6); level B (co-optimised with the cam) estimated only, not done.",
+    "Every function of the Tensioner and CableKnob listed and kept (tensioning range, cable take-up, clearances, assembly order), numbers before and after; any feature removed or moved has its purpose identified first.",
+    "docs/handoffs/TENS-OPT.md with a plain verdict (worth it or not, by how much), the sensitivity table, the trade-off curve, the recommendation, a frame-B CAD change list for CAD-A3 (or 'keep today's anchor'), and ## Decisions; needs_human in plain words if the best option reopens the cam, changes the look or lowers a margin."
+   ]
+  },
+  {
    "tier": 3,
    "mode": "auto",
    "needs_sw": true,
@@ -379,7 +395,8 @@
    "id": "CAD-A3",
    "deps": [
     "CAD-A2",
-    "CAD-B"
+    "CAD-B",
+    "TENS-OPT"
    ],
    "spec": "run2/specs/CAD-A.md (last section 'Split into three sessions' first), then docs/cad/CAD-A.md and docs/handoffs/CAD-A.md (the cam session), docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6.",
    "title": "SolidWorks: strings and cable anchors on the pick's poses",
