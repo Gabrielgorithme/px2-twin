@@ -39,3 +39,5 @@ Rules for all four:
 - D1 to D3 build part files and may leave new parts out of the assembly; CAD-D4 places them.
 - If a session runs short, it saves what is clean, commits the change log with what is left, and stops with `needs_human` proposing how to split the rest; it never hands the drawing to Gabriel.
 - Change log per session: `docs/cad/CAD-D1.md` .. `docs/cad/CAD-D4.md`.
+
+**Update 12-03 11:40 (coordinator):** Gabriel found the nut/insert retention can't be made on his machine (internal corners in the profile, a side-milled slot). TRIG-MFG (`run2/specs/TRIG-MFG.md`) redesigns it with end-mill corners (>= R0.6, R1.1 preferred) and re-runs the checks. CAD-D1 and CAD-D3 wait for it and draw from `docs/handoffs/TRIG-MFG.md` where it supersedes this table; CAD-D2 (sear) runs first.

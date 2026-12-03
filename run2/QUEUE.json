@@ -416,18 +416,39 @@
    ]
   },
   {
+   "id": "TRIG-MFG",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-D"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_golden.py",
+   "title": "Trigger parts made the way Gabriel can make them: nut/insert retention and block pocket with end-mill corners (>= R0.6, R1.1 preferred), re-checked",
+   "spec": "run2/specs/TRIG-MFG.md. Then: docs/cad/CAD-D.md section 3, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/TRIG-CHK2.md (pass 3), docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-03.md; DESIGN_LOCK sections 0, 3 and 6.",
+   "acceptance": [
+    "Every internal corner of the nut and trigger-half profiles (seen along the pivot axis) is >= R1.1, or >= R0.6 with the reason; every slot a tool enters fits its end mill; no side milling or second-set-up undercut. The corner list covers every corner.",
+    "Every function of the current nut, insert, trigger halves and block is listed and kept, with numbers before and after; no validated margin drops unless there is no other way (still passing, reason given); a function that can't be kept stops the task with needs_human.",
+    "The catch insert is held by metal in every in-plane direction (lift, inboard, outboard, down) with glue counted as zero; sideways is adhesive (Gabriel). Same for the release block in the trigger halves.",
+    "TRIG-CHK2 pass 3's metal-only retention table, the nut thin sections, and (if a relief changed) the nut closing on the real midarm eye are re-run on the new geometry at 600 N mu 0.30 and 517 N, all PASS, with numbers; TRIG-CHK1's sear-contact rows shown unchanged or re-run.",
+    "The latch (catch face, catch edge, sear contact, angles, pivot positions) is unchanged.",
+    "docs/handoffs/TRIG-MFG.md has the results table, the corner list, a drawing table in the CAD-D format that supersedes docs/cad/CAD-D.md section 3 where they differ, a supplier note per steel part, and a ## Decisions section."
+   ]
+  },
+  {
    "id": "CAD-D1",
    "tier": 3,
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-D"
+    "TRIG-MFG"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: trigger nut (NutV2 outline, reliefs, hook slot, insert rebate) and the catch insert part",
-   "spec": "run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6.",
+   "spec": "docs/handoffs/TRIG-MFG.md (its drawing table supersedes CAD-D's where they differ), then run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating sketches edited (sketch_define, design-intent dimensions), save after each feature, zero rebuild errors at the end.",
+    "Where docs/handoffs/TRIG-MFG.md changes the geometry, it wins over the CAD-D table. Every internal profile corner of the 7075 parts (seen along the pivot axis) is >= R1.1, or >= R0.6 where TRIG-MFG says why (DESIGN_LOCK section 6).",
     "Geometry from docs/cad/CAD-D.md section 3 and docs/cad/CAD-D/trigfix_lines_arcs.md (true lines and arcs, within 0.01 mm of the table); latch angles from TRIG-FIX, never from a CAD pose.",
     "Nothing outside the trigger moved in Preload or Load (position snapshot compared). Any trigger mate suppressed because a neighbouring part is not drawn yet is listed for CAD-D4.",
     "NutV2 matches table 3.2 (closing reliefs A and B, land relief, hook riser, hook slot, insert rebate and hold-down); the pivot bore stays coaxial at z 16.0.",
@@ -441,7 +462,7 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-D1"
+    "CAD-D"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: sear outline, roller and axle parts",
@@ -461,13 +482,14 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-D2"
+    "TRIG-MFG"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: trigger halves with the finger groove, release block part and pocket",
-   "spec": "run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6; the change logs of the earlier CAD-D sessions.",
+   "spec": "docs/handoffs/TRIG-MFG.md (its drawing table supersedes CAD-D's where they differ), then run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6; the change logs of the earlier CAD-D sessions.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating sketches edited (sketch_define, design-intent dimensions), save after each feature, zero rebuild errors at the end.",
+    "Where docs/handoffs/TRIG-MFG.md changes the geometry, it wins over the CAD-D table. Every internal profile corner of the 7075 parts (seen along the pivot axis) is >= R1.1, or >= R0.6 where TRIG-MFG says why (DESIGN_LOCK section 6).",
     "Geometry from docs/cad/CAD-D.md section 3 and docs/cad/CAD-D/trigfix_lines_arcs.md (true lines and arcs, within 0.01 mm of the table); latch angles from TRIG-FIX, never from a CAD pose.",
     "Nothing outside the trigger moved in Preload or Load (position snapshot compared). Any trigger mate suppressed because a neighbouring part is not drawn yet is listed for CAD-D4.",
     "TriggerLeft/TriggerRight match table 3.5, front edge = the CAD R26 edge with TRIG-CHK1's groove (CAD-D decision 6).",
@@ -481,13 +503,16 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
+    "CAD-D1",
+    "CAD-D2",
     "CAD-D3"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: trigger plate bores, pivot pins, new parts placed and the latch mated",
-   "spec": "run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6; the change logs of the earlier CAD-D sessions.",
+   "spec": "docs/handoffs/TRIG-MFG.md (its drawing table supersedes CAD-D's where they differ), then run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6; the change logs of the earlier CAD-D sessions.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating sketches edited (sketch_define, design-intent dimensions), save after each feature, zero rebuild errors at the end.",
+    "Where docs/handoffs/TRIG-MFG.md changes the geometry, it wins over the CAD-D table. Every internal profile corner of the 7075 parts (seen along the pivot axis) is >= R1.1, or >= R0.6 where TRIG-MFG says why (DESIGN_LOCK section 6).",
     "Geometry from docs/cad/CAD-D.md section 3 and docs/cad/CAD-D/trigfix_lines_arcs.md (true lines and arcs, within 0.01 mm of the table); latch angles from TRIG-FIX, never from a CAD pose.",
     "Nothing outside the trigger moved in Preload or Load (position snapshot compared). Any trigger mate suppressed because a neighbouring part is not drawn yet is listed for CAD-D4.",
     "Plate bores and Ø3 h5 pivot pins in H6 line-reamed plates replace the M3 pivot screws (CAD-D decision 7); SliderBody_MidPlate2 front arc per table 3.7; every pivot coaxial with its part's bore.",
@@ -550,7 +575,7 @@
    "spec": "run2/specs/CAD-R.md. Then: docs/cad/CAD-S.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each part, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
-    "Every internal vertical corner of the in-scope plate parts (sliders and plates only) has a radius (default R1.0; smaller only where the geometry needs it), in the sketch or as a Fillet feature, on features built from clean sketches: any stacked feature that split a corner is folded into its original sketch first. Corners you are unsure about are listed, not edited.",
+    "Every internal vertical corner of the in-scope plate parts (sliders and plates only) has a radius (default R1.1 for a 2 mm end mill; R0.6 strict minimum, only where the geometry needs it), in the sketch or as a Fillet feature, on features built from clean sketches: any stacked feature that split a corner is folded into its original sketch first. Corners you are unsure about are listed, not edited.",
     "No fit, clearance, slot width, pin path or validated margin changed; nothing moved in Preload or Load; volumes change only by the corner material.",
     "docs/cad/CAD-R.md lists per part the corners, radii, folds done or refused with reasons, and any of Gabriel's own parts noticed with sharp corners (not edited)."
    ]
