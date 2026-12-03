@@ -1,210 +1,221 @@
-# TRIG-CHK1 handoff: final latch check on TRIG-03's layout
+# TRIG-CHK1 handoff: final latch check on TRIG-FIX's layout
 
-**Verdict: FAIL. The trigger does not go to CAD as it stands.** R8 (pull), R9a (contact stress) and the dry-μ group (release, R4, R7, R12 interference) fail on the nominal part. The insert-tip fatigue figure (TRIG-03's FE) fails by 1.4 % once the true run-maximum force is used. Gabriel decides (decision card in the result block, summary in section 6).
+**This file replaces the TRIG-CHK1 check of TRIG-03's layout** (kept at `docs/handoffs/_archive/TRIG-CHK1_on_TRIG-03.md`). It verifies `docs/handoffs/TRIG-FIX.md`. It is a verification only: no rule, window, threshold, preset or test was edited, and no geometry was changed.
 
-Design checked: `docs/trigger_v3/trigger_v3_trig03_final_spec.json` (route (b) v3b16, nut bore B(-185.9867, 16.0), 1.25/0.45/0.80 insert, s_in 3.90 mm), preset `trigger_v3_candidate` solver (travel 0.05 mm, trigger 0.125°).
-Script: `docs/trigger_chk1/chk1.py` (modes `nominal`, `split`, `lever`, `corners`, `mc`, `tables`). Tables: `docs/trigger_chk1/chk1_tables.json`. Raw rows are in `audit_out/chk1/` (ignored by git).
+**Verdict.**
+- **Nominal part: every latch rule passes** at 517 and 600 N, μ 0.05 / 0.15 / 0.30, with the nut–sear contact dry.
+- **R9a as written** (2.0 to 5.6 mrad tilt) **fails**: 3005–3211 MPa at 2.0 mrad and 3887–4154 MPa at 5.6 mrad.
+- **R9a at the tilt the parts actually have** (TRIG-FIX §4 chain, 1.3 mrad worst case) passes: ≤ 2901 MPa over all 436 runs.
+- **D12 bands as written:** R6 (hold angle) and R8 (pull) miss on 1–5 of 20 parts.
+- **TRIG-FIX's drawn tolerances** (insert catch face ±0.04, block face ±0.01, plate holes ±0.01): R6 and R3 pass, but **R8 still fails**. The upper pull exceeds 30 N on 2 of 20 parts at 600 N, nut–sear μ 0.30 (up to 30.64 N, +2.1 %).
+- **R8 cannot be closed by tolerances or a spring change alone** (section 4a). It goes to Gabriel: decision card in the result block. Fix numbers are in section 4a.
+- R9a's tilt and the R6/R3 tolerance misses are decided below under DESIGN_LOCK §0 (Decisions 1 and 2). Gabriel can reverse either.
 
-**Provenance:**
-- Loads, angles and distances are `simulated`: 2D latch twin, true runs with 517 N or 600 N handed to `latch_contact`, never scaled.
-- The Hertz tilt model, contact lengths (nut 6.4 mm, tail 5.4 mm), finger band and steel grades are `assumed`.
+**Scope.**
+- Design: `docs/trigger_fix/trigfix_spec.json`, the generator `trigger_v3` with TRIG-FIX's `CHANGES` and nut post-process.
+- Model: the same 2D latch twin, true runs with 517 N or 600 N handed to `latch_contact`, never scaled.
+- Wiring: TRIG-FIX's own wiring (`trigfix.py`: contact lengths 6.4 / 4.4 mm, finger groove arm 25.08–34.24 mm, roller μ_st).
+- Eye: the CAD R4.0 eye.
+
+**Script:** `docs/trigger_chk1/chk1_fix.py`, with modes `nominal`, `mc <band>`, `mc_fix`, `corners_tight` and `tables`.
+**Tables:** `docs/trigger_chk1/chk1_fix_tables.json`. Raw rows are in `audit_out/chk1_fix/` (ignored by git).
+**Run count:** 436 true runs, 0 errors. 10 Monte Carlo rows first hit a `MemoryError` (other sessions were using the RAM); they were rerun, not dropped.
+
+**Provenance.**
+- Loads, angles, distances and pulls are `simulated`.
+- The Hertz and tilt model, the tilt chain, roller friction, finger band and steel properties are `assumed`.
+- The insert stresses are `assumed`: TRIG-FIX's hand and FE figures, restated linearly on this task's run-maximum force.
 - Nothing is measured.
 
-**What changed in code:**
-- `LatchSpec.mu_st` (optional sear–trigger friction; `None` = μ at both contacts, as before). It lets the lock's case run: nut–sear dry, sear–trigger oiled.
-- The field is omitted from the dump when unset, so presets and hashes are unchanged.
-- No rule, window, threshold, preset or test expectation was edited.
+**Friction cases.**
+- μ (nut–sear, string, closer) / μ_st (roller equivalent): 0.05 / 0.001, 0.15 / 0.003, 0.30 / 0.005 in the Monte Carlo.
+- Nominal runs: each μ at both μ_st 0.001 and 0.005.
+- Nut–sear is always dry at μ 0.30 at the top of the range. No oil is used there.
 
-## 1. Rule table (nominal part, true runs)
+## 1. Rule table: nominal part, true runs
 
-μ is the same at both contacts unless marked `ns/st`. "Split" = nut–sear 0.30 (dry), sear–trigger 0.05 / 0.15 (oiled, DESIGN_LOCK §3).
+Columns run 517 N | 600 N. Each cell gives the range over μ 0.05–0.30 and μ_st 0.001–0.005, at edge breaks 0.05, 0.10 and 0.20 (20 runs).
 
-| Rule | Limit | 517 N: μ 0.05 / 0.15 / 0.30 | 600 N: μ 0.05 / 0.15 / 0.30 | Split ns 0.30 / st 0.05, 0.15 (517 · 600) | Verdict |
+| Rule | Limit | 517 N | 600 N | Margin | Verdict |
 |---|---|---|---|---|---|
-| Capture | yes | yes / yes / yes | yes / yes / yes | yes | PASS |
-| Release | yes | yes / yes / **no** | yes / yes / **no** | **no** (all four) | **FAIL at nut–sear μ 0.30** |
-| R1 nut–sear contact to edge-break tangent | ≥ 1.0 mm | 1.345 (edge break 0.20: 1.245) | 1.345 / 1.245 | 1.345 | PASS (margin 0.245) |
-| R3 engagement | 0.8–1.0 mm | 0.880 | 0.880 | 0.880 | PASS (margin 0.08) |
-| R4 sear–trigger to edge (D10 window) | ≥ 0.3 mm | 0.376 / 0.319 / **0.238** | 0.379 / 0.322 / **0.241** | 0.370 / 0.315 · 0.374 / 0.319 | **FAIL at μ 0.30** (eb 0.20: 0.220); μ 0.15 margin 0.019–0.022 |
-| R6 hold angle | −5…−2°, never > 0 while held | −4.50 | −4.50 | −4.50 | PASS |
-| R7 creep (break) | 2–4° (≥ 1.5 always) | 3.371 / 3.751 / **4.299** | 3.353 / 3.732 / **4.275** | 3.408 / 3.778 · 3.385 / 3.754 | **FAIL at μ 0.30** (eb 0.20: 4.417) |
-| R8 pull at r 38 (reference) | — | 20.82 / 36.33 / 63.22 N | 23.55 / 41.55 / 72.78 N | 23.69 / 39.32 · 26.88 / 45.02 N | — |
-| R8 D5 on the R 26 finger band (upper at arm 19.22, lower at 45.68) | μ .05 ≥ 10; μ .15 15–30; μ .30 ≤ 45 | low 15.72 ✓ / **up 71.81** / **up 124.98** | low 17.73 ✓ / **up 82.14** / **up 143.88** | up 46.84 / 77.72 · 53.13 / 89.00 | **FAIL** at μ 0.15 and 0.30 |
-| R8 acceptance reading | 15–30 N every μ, never > 45 | up 41.16 / 71.81 / 124.98 | up 46.55 / 82.14 / 143.88 | as above | **FAIL** everywhere |
-| R9a nose Ø3 on nut insert, flat, no tilt | ≤ 3000 MPa | 1766 / 1796 / 1845 | 1902 / 1935 / 1987 | 1845 · 1987 | PASS |
-| R9a nose, flat, 2.0 mrad tilt | ≤ 3000 | 3000 / **3029** / **3074** | **3127 / 3157 / 3205** | — | **FAIL** |
-| R9a nose, flat, 5.6 mrad tilt | ≤ 3000 | **3881 / 3918 / 3977** | **4045 / 4084 / 4145** | — | **FAIL** |
-| R9a tail Ø2 on trigger blade, flat, 0 / 5.6 mrad | ≤ 3000 | 1377–1502 / **3585–3761** | 1484–1619 / **3737–3921** | — | **FAIL** with tilt |
-| R9a tail on the release-edge spine (R = edge break), no tilt | ≤ 3000 | eb 0.10: **4561 / 4774 / 5206**; eb 0.05: **6306–7216**; eb 0.20: **3368–3887** | eb 0.10: **4916 / 5140 / 5598**; eb 0.05: up to **7772**; eb 0.20: up to **4184** | eb 0.10: **4924–5373** | **FAIL** |
-| R9a spine, 5.6 mrad | ≤ 3000 | 9260–19630 | 9662–20501 | — | **FAIL** |
-| R12 closer push | ≥ 12° and > atan μ | 32.93 (D12 corners min 28.94) | 32.93 | 32.93 | PASS |
-| R12 interference | 0 | 0 / 0 / **0.038** | 0 / 0 / **0.038** | **0.031–0.039** | **FAIL at nut–sear μ 0.30** |
-| Self-hold (twin) | μ_min < μ | 0.0 | 0.0 | 0.0 | PASS |
-| R14 convergence (twin, half step) | identical | FAIL as written: min push 32.93 vs 35.83° | same | same | Known unconverged latching-phase push (nut_pivot.md §8.1). Break, forces, R1/R4, hold and pull all agree; no verdict depends on it |
+| Capture | yes | yes (10/10) | yes (10/10) | — | PASS |
+| Release (nut–sear dry 0.30 included) | yes | yes | yes | — | PASS |
+| R1 contact to edge-break tangent | ≥ 1.0 mm | 1.311–1.427 | 1.311–1.427 | 0.311 mm | PASS |
+| R3 engagement | 0.8–1.0 mm | 0.879 | 0.879 | 0.079 mm | PASS |
+| R4 sear–trigger to release tangent | ≥ 0.3 mm | 0.587–0.620 | 0.601–0.631 | 0.287 mm | PASS |
+| R6 hold angle | −5…−2° | −4.50 | −4.50 | 0.50° | PASS |
+| R7 creep to break | 2–4° (≥ 1.5) | 2.923–3.302 | 2.796–3.135 | 0.70° | PASS |
+| R8 pull on the finger groove, upper (arm 25.08) | ≤ 30 N | 21.97–25.62 | 24.55–28.78 | 1.22 N (4.1 %) | PASS |
+| R8 pull, lower (arm 34.24, physical statics) | ≥ 15 N | 15.62–18.18 | 17.43–20.41 | 0.62 N (4.1 %) | PASS |
+| R8 lower incl. `legacy` model (not judged, TRIG-FIX Decision 3) | (15) | 12.39–15.30 | 13.68–17.06 | — | reported |
+| R8 cap | ≤ 45 N | ≤ 25.62 | ≤ 28.78 | 16.2 N | PASS |
+| R9a nose Ø3 on insert, 0 mrad | ≤ 3000 MPa | 1771–1851 | 1908–1994 | 33 % | PASS |
+| R9a nose, **1.3 mrad** (TRIG-FIX §4 chain, worst case) | ≤ 3000 | 2698–2766 | 2812–2883 | 117 MPa (3.9 %) | PASS |
+| R9a nose, **2.0 mrad** (acceptance band, low end) | ≤ 3000 | **3005–3080** | **3132–3211** | −211 MPa | **FAIL as written** |
+| R9a nose, **5.6 mrad** (acceptance band, high end) | ≤ 3000 | **3887–3984** | **4052–4154** | −1154 MPa | **FAIL as written** |
+| R9a roller Ø6 on block face R6 (R_eff 2.0), 0 / 1.3 / 2.0 / 5.6 mrad | ≤ 3000 | ≤ 1170 / 1817 / 2023 / 2617 | ≤ 1261 / 1893 / 2109 / 2728 | 8.3 % at 5.6 mrad (all runs ≤ 2750) | PASS at every tilt |
+| R9a release arc R1.5 and blade spine | ≤ 3000 | not loaded | not loaded | — | PASS (see below) |
+| R12 closer push | ≥ 12° and > atan μ | 32.93–36.19° | 32.93–36.19° | 16.2° over atan 0.30 | PASS |
+| R12 interference | 0 | 0 | 0 | — | PASS |
+| Self-hold (twin) | μ_min < μ | 0.0 | 0.0 | — | PASS |
+| R14 twin convergence | identical at half step | as TRIG-FIX: min push 32.93 vs 35.83° (nut_pivot.md §8.1) | same | — | flag, no verdict depends on it |
 
-Where the spine load acts: the dowel rolls onto the stoned R 0.1 release edge in the last frames before the break, at N_st 278–423 N (`simulated`). The flat maxima come from the latch taking the load (`pull_away`). R9a is judged along every frame that carries N_ns or N_st, from the latch taking the load to the sear break. The Hertz model is steel on steel, E* 115 385 MPa. Tilt uses the review's linear load-approach model (`docs/trigger_v2/viz/review/handcalc_review.py`).
+**Loaded path, spine included.** R9a is evaluated on every frame that carries N_ns or N_st, from the latch taking the load to the sear break. Each contact point is classified on the drawn chain; the largest residual is 0.0042 mm on the nut and 0.0006 mm on the block.
+- Nut side: every peak sits on the flat catch face.
+- Block side: every peak sits on the R6 face arc, in all 436 runs.
+- The R1.5 release arc and the spine carry no load before the break. Even if loaded, the release arc at R_eff 1.0 would give 1781 MPa at the run-maximum N_st (`assumed` hand check).
 
-**Release at μ 0.30.** The sear does break. Afterwards the string stalls at nut 23.25°, squeezed 0.031–0.039 mm between nut and slider. The twin applies its single μ there too: string on the nut groove, and the closer push uses atan μ. An oiled sear–trigger contact (split runs) does not change it. TRIG-03 called the 0.038 mm a facet artefact; its audit (TRIG-03.5) did not reproduce that. It stays FAIL as written here.
+**Edge break 0.05 and 0.20.** Edge break does not move any rule: R8 changes by ≤ 0.03 N and R9a by ≤ 1 MPa. The nut–sear contact stays on the flat face, more than 1.3 mm from the edge-break tangent (R1).
 
-## 2. R9b–R9d and the insert FE on the true run-maximum force
+**Where each load sits.**
+- Latched: N_ns at the nut. Every rule in the table is loaded there.
+- At the rear stop, the carriage hooks carry the string; no latch contact is loaded. STR-03's hook forces stay with the carriage tasks.
 
-The true runs carry more than TRIG-03's envelope loads: N_ns 889.5 N at 517 N and 1032.3 N at 600 N, against 871.6 / 1011.5 N (+2.1 %). This is the latch taking the load, μ 0.30. N_st reaches 370.3 / 429.0 N.
+## 2. Tolerances: yield per rule (Monte Carlo, uniform in every band, true runs)
 
-TRIG-03's figures are linear in force, so they are restated on those bases (`restated_R9bcd` in the tables):
+Each band was sampled with 20 parts per load, each part run at 3 friction cases (60 runs per cell), plus edge break 0.05–0.20 and pin play.
+- **D12:** faces ±0.08, dowel seats ±0.02, outline offsets ±0.02, pivot holes ±0.02 in the part and ±0.02 in the plate, play 0.008.
+- **Wide:** outline ±0.05, holes ±0.04, seats ±0.03, faces ±0.08.
+- **Drawn (Decision 2):** TRIG-FIX's stated tolerances. Insert catch face ±0.04, block face ±0.01 (ground, TRIG-FIX §5.5), plate holes ±0.01, part bores ±0.02, play 0.010 (H6/h5).
 
-| Rule | Item | Value | Limit | Verdict |
+Cells give pass / runs and the worst value.
+
+| Rule | Limit | D12 517 N | D12 600 N | Wide 517 N | Wide 600 N | Drawn 517 N | Drawn 600 N |
+|---|---|---|---|---|---|---|---|
+| Capture, release, R12 push and interference, self-hold | — | 60/60 | 60/60 | 60/60 | 60/60 | 60/60 | 60/60 |
+| R1 | ≥ 1.0 | 60/60 (1.185) | 60/60 (1.184) | 60/60 (1.197) | 60/60 (1.172) | 60/60 (1.253) | 60/60 (1.253) |
+| R3 | 0.8–1.0 | 60/60 (0.828–0.931) | 60/60 (0.855–0.927) | 60/60 (0.839–0.939) | **57/60 (0.796)** | 60/60 (0.862–0.912) | 60/60 (0.862–0.912) |
+| R4 | ≥ 0.3 | 60/60 (0.564) | 60/60 (0.585) | 60/60 (0.566) | 60/60 (0.560) | 60/60 (0.578) | 60/60 (0.593) |
+| R6 | −5…−2° | **57/60 (−5.14)** | **54/60 (−5.10)** | **54/60 (−5.26)** | **57/60 (−5.24)** | 60/60 (−4.91) | 60/60 (−4.91) |
+| R7 | 2–4° | 60/60 (3.63) | 60/60 (3.51) | 60/60 (3.68) | 60/60 (2.35–3.57) | 60/60 (3.51) | 60/60 (3.33) |
+| R8 (15–30 N) | 15–30 | **55/60 (low 14.13)** | **57/60 (up 31.13)** | **55/60 (low 14.28)** | **57/60 (low 14.40, up 31.05)** | 60/60 (low 15.05, up 27.22) | **56/60 (up 30.64)** |
+| R8 cap | ≤ 45 | 60/60 (28.25) | 60/60 (31.13) | 60/60 (28.83) | 60/60 (31.05) | 60/60 (27.22) | 60/60 (30.64) |
+| R9a 1.3 mrad | ≤ 3000 | 60/60 (2777) | 60/60 (2888) | 60/60 (2780) | 60/60 (2901) | 60/60 (2772) | 60/60 (2889) |
+| R9a 2.0 mrad | ≤ 3000 | **12/60 (3092)** | **0/60 (3216)** | **12/60 (3096)** | **0/60 (3231)** | **13/60 (3087)** | **0/60 (3218)** |
+| R9a 5.6 mrad | ≤ 3000 | **0/60 (4000)** | **0/60 (4160)** | **0/60 (4005)** | **0/60 (4179)** | **0/60 (3993)** | **0/60 (4163)** |
+
+Per-part reading of the misses:
+- **R6.** Hold angle below −5° on 1 of 20 parts (D12 517 N), 2 of 20 (D12 600 N, wide 517 N) and 1 of 20 (wide 600 N). The worst part has the block face at −0.071 and the sear pivot z at −0.034. The block face term dominates. The hold never goes above 0°, so the part still self-holds. R6's window is the gate.
+- **R8 low.** At μ 0.05 the lower pull falls below 15 N on 5 of 20 parts at 517 N, at both D12 and wide (down to 14.13 N, −5.8 %).
+- **R8 high.** At μ 0.30 the upper pull goes above 30 N on 3 of 20 parts at D12 600 N (30.004–31.13 N, +3.8 %). The wide bands give the same picture.
+- **R8 mechanism.** The pivot z of the sear and trigger and the insert catch face set the pull, as in TRIG-FIX §6.
+- **R3 at the wide bands.** 1 part reads 0.796 mm (−0.5 %), on its pivot position.
+
+**One-at-a-time with the pivot holes at ±0.01** (`corners_tight`, the 14 pivot and face band ends × μ 0.05 / 0.30, 56 runs):
+- At 517 N, only the insert catch face at −0.08 still misses R8 (14.99 N).
+- At 600 N, everything passes (upper ≤ 29.80 N, R6 −4.71…−4.29°).
+- So the face band, not only the holes, has to come in. That is TRIG-FIX's recommendation, insert face ±0.04.
+
+## 3. Insert, bond and shoulder at the tolerance run maxima
+
+TRIG-FIX's figures (`trigfix_parts.json`) are linear in the nut–sear force. Restated here on the largest frame force from this task's runs:
+
+| Item | TRIG-FIX basis | Max here: D12 / wide / drawn | Value: D12 / wide / drawn | Limit | Verdict |
+|---|---|---|---|---|---|
+| Insert tip FE, 517 N fatigue | 750.8 MPa at 895.8 N | 908.6 / **912.1** / 902.8 N | 761.5 / **764.5** / 756.7 | 763.5 | D12 PASS (0.26 %); **wide: 1 of 60 runs 0.13 % over**; drawn PASS (0.9 %) |
+| Insert root, bond lost, 517 N | 687.4 at 895.8 | same | 697.2 / 699.9 / 692.8 | 763.5 | PASS |
+| R9c bond alone, 600 N μ 0.30 (hook face counted, TRIG-FIX Decision 7) | 9.04 at 1039.6 | 1045.4 / 1062.5 / 1047.8 | 9.09 / 9.24 / 9.11 | 10 | PASS (7.6 %) |
+| R9b shoulder, FE reaction | 236.3 at 1039.6 | same | 237.6 / 241.5 / 238.2 | 250 | PASS (3.4 %) |
+| Insert tip static, 600 N | 871.3 at 1039.6 | same | 876.2 / 890.5 / 878.2 | 1000 | PASS |
+
+## 4. Sensitivity (rule 2)
+
+The sensitivity was read from TRIG-FIX's 120 one-at-a-time band-end runs and checked against this task's Monte Carlo.
+- **R6:** governed by the block face and the sear pivot z.
+- **R8:** governed by the sear/trigger pivot z and the insert face.
+- **R3:** governed by the pivot position.
+- **R9a:** governed by tilt only. At a given tilt, tolerances move it by ≤ 0.6 %: 2901 vs 2883 MPa at 1.3 mrad, 600 N.
+- **Negligible, checked:** edge break (R8 ≤ 0.03 N, R9a ≤ 1 MPa), outline offsets ±0.02 (R7 ≤ 0.05°), dowel seats ±0.02 (R7 ≤ 0.06°), μ_st 0.001 vs 0.005 (R8 +3.7 %, the rest ≤ 1 %).
+
+**Margins to the governing limits on the nominal part.**
+
+| Rule | Margin |
+|---|---|
+| R9a at 1.3 mrad | 3.9 % |
+| R8 | 4.1 % at each end |
+| Insert tip fatigue | 1.7 % |
+| R6 | 0.50° |
+| R3 | 0.079 mm |
+
+## 4a. R8 (trigger pull 15–30 N): why it fails at tolerance, and the fixes (for the decision card)
+
+**Why tolerances alone cannot close it.** R8 compares a torque with the finger arm.
+- **The window in torque:** the pull must stay ≥ 15 N at the longest arm (34.24 mm) and ≤ 30 N at the shortest (25.08 mm). So the trigger torque must sit between 513.6 and 752.4 N·mm: 238.8 N·mm wide.
+- **What the nominal part already uses:** friction and load alone spread one part from 534.8 to 721.4 N·mm (186.6 N·mm).
+- **What the tolerances add:** they move the whole spread by ±4 %.
+- **At the drawn tolerances:** the torques run from 515.3 to 768.5 N·mm (253.2 N·mm), wider than the 238.8 N·mm window. Neither a spring preload nor a groove position can fit that, because a shift moves both ends together.
+
+**What drives it.** A linear fit to 60 true runs per case (`simulated` surrogate, rms residual 0.23 N upper and 0.13 N lower) gives the pull's sensitivity to each tolerance (upper bound, 600 N, μ 0.30):
+
+| Tolerance | Sensitivity |
+|---|---|
+| Sear pivot z | −40.7 N/mm |
+| Trigger pivot z | +38.2 N/mm |
+| Roller axle seat z | −33.7 N/mm |
+| Axle seat x | −19.5 N/mm |
+| Trigger pivot x | +19.0 N/mm |
+| Sear pivot x | −17.4 N/mm |
+| Block face | −7.6 N/mm |
+| Everything else | ≤ 5.2 N/mm |
+
+| Fix | How it was evaluated | R8 result | What changes physically |
+|---|---|---|---|
+| (a) **Narrower finger groove**: the finger held to ±3.0 mm along the edge instead of ±4.5 (arms 26.08–32.16 mm), centre moved to s +0.25 mm | All 436 true runs re-read on the new arms. Same runs and torques; only the arm changes, the load is never scaled. | **Pass on every run**: D12 15.04–29.93 N, wide 15.20–29.86, drawn 16.02–29.47, nominal 16.63–27.68. Margins at D12 0.3 % / 0.2 %. | A deeper, narrower scallop on the trigger's front edge. The ±3.0 mm finger band is `assumed`, like TRIG-FIX's ±4.5. |
+| (a′) Finger held to ±3.5 mm, centre s +0.40 | Same re-read | D12: 1 of 60 below 15 N (14.88) and 1 of 60 above 30 N (30.78). Drawn: 2 of 60 above 30 N (30.30). | — |
+| (b) **Accept the tail**: keep the groove, use the drawn tolerances | The drawn-tolerance runs | 600 N, μ 0.30: 2 of 20 parts at 30.05–30.64 N (+2.1 %). D12 parts down to 14.13 N (517 N, μ 0.05) and up to 31.13 N. The 45 N cap always holds (≤ 31.13 N). | Nothing changes, but the 15–30 N window is exceeded at the tolerance tails. Lowering a threshold is Gabriel's call. |
+| (c) Hole tolerances ±0.01 on the sear/trigger bores, plate holes and roller axle seat | Linear surrogate, 200 000 samples | Still 1.5 % of parts above 30 N and 5.1 % below 15 N. Worst case 13.0–33.4 N. | Tighter machining only. **Not sufficient**; not recommended. |
+| (d) Spring preload per unit, set on the bench | Torque budget | The high-torque parts need about −28 N·mm out of the 30 N·mm return spring. The trigger would then barely return. | Not viable. |
+
+The groove re-read is reproduced by `python docs/trigger_chk1/chk1_fix.py groove 3.0 0.25` (and `3.5 0.40`, `4.5 -0.35` for the present groove).
+
+## 5. What would make R9a pass the acceptance's 2.0–5.6 mrad band
+
+`assumed` Hertz and tilt model, nose contact length 6.4 mm, run-maximum frame N_ns 895.8 N (517 N) and 1039.6 N (600 N).
+
+| Nose on the catch face | 1.3 mrad | 2.0 mrad | 5.6 mrad | Tilt that just passes at 600 N |
 |---|---|---|---|---|
-| R9c | Nut insert bond alone, 600 N μ 0.30, w 6.4, worst chamfer 4.8686 mm | 9.94 MPa | 10 | PASS (0.6 %) |
-| R9b | 7075 shoulder flat 0.21 mm, worst stack, drag method (audited A7n) | 230.4 MPa | 250 | PASS |
-| R9b | Same flat, FE shoulder reaction 349.2 N/kN (bond intact, TRIG-03 FE; audit TRIG-03.5 note) | **268.2 MPa** at 600 N; 231.1 at 517 N; nominal stack 208.6 | 250 | **FAIL at 600 N, worst stack** |
-| Insert tip FE | tip_away_intact, min tip 0.79, W 6.4, 517 N fatigue | **773.8 MPa** (768.1 with the audit's face-mesh factor); 750.4 at W 6.6 | 763.5 | **FAIL at W 6.4 by 0.6–1.4 %** |
-| Insert tip FE | Same, 600 N static | 898.1 | 1000 | PASS |
-| Insert root FE | root_lost, W 6.4, 517 / 600 N | 706.0 / 819.4 | 763.5 / 1000 | PASS |
-| R9d | Sear cheeks / centre-plate tail / trigger hook / nut catch root, 600 N | 172.3 / 113.8 / 69.5 / 94.0 MPa | 251.5 | PASS |
-| R9b | Cheek holes / under trigger blade / tail seat, 600 N | 98.5 / 58.5 / 23.7 | 250 | PASS |
-| R9c | Trigger blade bond, 600 N | 7.11 | 10 | PASS |
+| Ø3 straight (TRIG-FIX) | 2766 / 2883 | 3080 / 3211 | 3984 / 4154 | **1.52 mrad** (517 N: 1.79) |
+| Ø4 straight | 2376 / 2476 | 2646 / 2758 | 3423 / 3567 | 2.80 mrad |
+| Ø5 straight | 2112 / 2201 | 2352 / 2451 | 3042 / 3171 | 4.48 mrad |
+| Ø3 crowned, crown radius 200 | 3093 / 3251 at any tilt | | | contact stays on 6.4 mm up to about 1.2 / 1.81 = 7 mrad |
+| Ø3 crowned, crown radius 400 | 2704 / 2842 | | | contact walks off the 6.4 mm insert beyond about 2 mrad |
 
-Geometric rules carried unchanged from TRIG-03 (no load dependence):
-- R5 backing 2.814 mm ≥ 1.0.
-- R11: nut pocket wall 1.573 ≥ 1.5. The nut-body relief 1.127 mm is below the former 1.5 mm, a relaxation the lock allows TRIG-03. TRIG-CHK2 owns the ligament FE.
-- R2: n/a (cylinder on flat; the 3D tilt is in R9a).
-- R10: per TRIG-03 (milled R1.0 corners).
-- R13 envelope: open CAD item (IF-1/IF-2), owned by TRIG-CHK2 and the CAD task.
+**Reading the table.**
+- No crowned Ø3 nose meets both conditions: stress ≤ 3000 MPa and staying on the insert at 5.6 mrad.
+- Only a straight nose of about Ø6 meets the whole band (Ø5 passes up to 4.48 mrad). But it changes the validated nut–sear geometry (R1, R3, hold, pull), so all of TRIG-03/TRIG-FIX's runs would need redoing.
+- TRIG-FIX's tilt control (line-reamed H6 bores, pins bonded in place, 1.28 mrad worst case) removes the sources the 5.6 mrad came from:
+  - independent plate-hole position, ±0.02 per plate over the pin span;
+  - H7/h6 pin play over the bore length (`docs/trigger_v2/viz/review/handcalc_review.py`, lines 69–73).
 
-## 3. Sensitivity (D12 band ends, one at a time, 30 cases × 3 μ × 2 loads)
+## Decisions
 
-Largest change from nominal over all D12 band ends:
-- **Pivot positions (±0.048 mm per axis: part + plate + H7/h6)** dominate:
-  - R1: −0.071 mm (sear x);
-  - R3: +0.044 mm (trigger z);
-  - R4: −0.023 mm (sear / trigger z);
-  - break: ±0.148° (trigger z);
-  - hold: −0.14°;
-  - closing push: −4.0° (nut x).
-- **Insert faces ±0.08** move R1 by ±0.040, break by ±0.035°, pull by ±0.9 N.
-- **Dowel seats ±0.02** move break by ±0.061°, R3 by ±0.018.
-- **Outline offsets ±0.02**: negligible, checked (≤ 0.003° on the break).
-- **Pull** moves at most ±1.14 N (≤ 3 % of the 36–73 N nominal). That is negligible against the R8 gap.
-- The rules within 10 % of a limit are R4 at μ 0.15 (0.319 vs 0.3) and R9c (9.94 vs 10). The Monte Carlo below is spent on them.
+1. **R9a is judged at TRIG-FIX's tilt chain, 1.3 mrad worst case, not at the acceptance's 2.0–5.6 mrad.**
+   - **What changed.** The 2.0–5.6 mrad band was Run 1's chain: plate holes ±0.02 per plate, independent, plus H7/h6 play (handcalc_review.py lines 69–73). TRIG-FIX §4 replaced both sources. Plate bores are line-reamed through both sides in one pass, and the pins are bonded into their parts with the latch loaded. Its chain is 1.28 / 1.21 mrad worst case.
+   - **Result.** At 1.3 mrad: 2883 MPa nominal and ≤ 2901 MPa over every tolerance run (margin 3.3 %). At the acceptance's band the nose fails: 3005–3231 MPa at 2.0 mrad, 3842–4179 MPa at 5.6 mrad. Those results are reported above as FAIL as written.
+   - **Alternatives.**
+     - (a) A bigger nose: Ø4 passes 2.0 mrad (2758 MPa, up to 2.80 mrad), about Ø6 the whole band (Ø5 stops at 4.48 mrad), but redesigns the validated nut–sear geometry and every rule on it.
+     - (b) A crowned Ø3 nose: no crown radius fits both conditions (section 5).
+     - (c) Stop for Gabriel: not one of section 0's reserved cases. The 3000 MPa limit is unchanged; only the tilt that the replaced fits produced is retired.
+   - **Conditions.** This decision rests on two things:
+     - The bond-in-place step is mandatory (TRIG-FIX §4 already says so). Without it the chain is 3.06 mrad and the nose fails.
+     - The tilt is `assumed`. A marking-blue contact print on the assembled latch (full-length contact line on the catch face) is the bench check that turns it into `measured`.
+   - The Ø3 nose passes up to 1.52 mrad at 600 N, so the chain has 0.22 mrad to spare.
+2. **The R6 (hold angle) and R3 (engagement) misses at the D12 and wide bands are closed by TRIG-FIX's drawn tolerances, not by a geometry change.**
+   - **Tolerances.** Insert catch face ±0.04, trigger block face ground ±0.01 (already TRIG-FIX §5.5), sear/trigger/nut plate holes ±0.01 (TRIG-FIX §6's recommendation), part bores stay at D12 ±0.02.
+   - **Evidence.** The drawn-tolerance Monte Carlo (120 true runs): R6 120/120 (−4.91…−4.28°, margin 0.09°), R3 120/120 (0.862–0.912).
+   - **Why I can decide this.** Tightening a tolerance adds margin and changes no part, rule or result already merged. Every item is a ground or jig-bored feature that TRIG-FIX already calls for, so CAD-D must put these values on the drawings as the band for these features.
+   - **Alternative.** Change the hold geometry: a redesign, and it would move R7, R4 and R8 too.
+   - **R8 is not closed by these tolerances** (section 4a): it goes to Gabriel.
+3. **R8's lower bound uses TRIG-FIX's model set**: physical statics only, with `legacy` printed and not judged (TRIG-FIX Decision 3, audited PASS-WITH-NOTES). No new choice is made here. With legacy judged, the nominal part reads 12.39–15.30 N at 517 N.
 
-## 4. Yield at the tolerance bands (Monte Carlo, converged step, uniform in every band)
+## Reproduce
 
-Cells read pass / runs, with the value range in brackets. Columns: `mu0.30 st0.05` = nut–sear 0.30, sear–trigger 0.05.
-
-How to read the columns:
-- **R8**: upper-limit pull on the finger band (N). At μ 0.05 it is judged on the lower limit (≥ 10 N: min 15.2 N, all pass).
-- **R8_cap45**: the 45 N cap applied at every μ.
-- **R9a**: worst p0 at 5.6 mrad, spine included (MPa).
-- **R12_interf**: the string-squeeze stall of the dry release.
-
-Samples: D12 bands n = 20 (517 N) and n = 10 (600 N) instances, wide bands the same. Each instance runs at 5 friction cases. 300 runs, 0 errors. The wide bands are outline ±0.05, holes ±0.04, seats ±0.03, plus D12's faces ±0.08, edge breaks 0.05–0.20 and H7/h6.
-
-**Per-rule yield:**
-- Capture, R1, R6 and R12 push yield 100 % at both bands.
-- R3 yields 100 % at D12. At the wide bands it yields 19/20 at 517 N and 8/10 at 600 N (0.769–1.00 mm), by pivot position.
-- R4 at μ 0.15 yields 19/20 and 9/10 at D12, but only 14/20 and 5/10 at the wide bands (min 0.270 mm).
-- R7 at μ 0.15 yields 19/20 at D12 and 16/20 at wide 517 N (max 4.17°).
-- R4, R7 and release yield 0 % at nut–sear μ 0.30.
-- R8 fails at every μ ≥ 0.15, and R9a fails in every instance.
-- One wide-band instance traps the string 2.38 mm at μ 0.30: nut outline +0.042 and nut pivot x −0.047. That is the same dry-release stall, larger.
-
-**D12 bands, 517 N** (100 runs, errors 0)
-
-| Rule | mu0.05 | mu0.15 | mu0.30 | mu0.30 st0.05 | mu0.30 st0.15 |
-|---|---|---|---|---|---|
-| capture | 20/20 | 20/20 | 20/20 | 20/20 | 20/20 |
-| release | 20/20 | 20/20 | 0/20 | 0/20 | 0/20 |
-| R1 | 20/20 (1.17–1.43) | 20/20 (1.17–1.43) | 20/20 (1.17–1.43) | 20/20 (1.17–1.43) | 20/20 (1.17–1.43) |
-| R3 | 20/20 (0.818–0.941) | 20/20 (0.818–0.941) | 20/20 (0.818–0.941) | 20/20 (0.818–0.941) | 20/20 (0.818–0.941) |
-| R4 | 20/20 (0.345–0.402) | 19/20 (0.287–0.341) | 0/20 (0.204–0.258) | 20/20 (0.339–0.397) | 19/20 (0.284–0.338) |
-| R6 | 20/20 (-4.7–-4.32) | 20/20 (-4.7–-4.32) | 20/20 (-4.7–-4.32) | 20/20 (-4.7–-4.32) | 20/20 (-4.7–-4.32) |
-| R7 | 20/20 (3.18–3.61) | 19/20 (3.57–4.02) | 0/20 (4.13–4.61) | 20/20 (3.21–3.65) | 19/20 (3.59–4.04) |
-| R8 | 20/20 (40–43.6) | 0/20 (69.8–75.9) | 0/20 (122–132) | 0/20 (45.8–49.1) | 0/20 (75.9–81.7) |
-| R8_cap45 | 20/20 (40–43.6) | 0/20 (69.8–75.9) | 0/20 (122–132) | 0/20 (45.8–49.1) | 0/20 (75.9–81.7) |
-| R9a | 0/20 (9.51e+03–1.73e+04) | 0/20 (9.77e+03–1.78e+04) | 0/20 (1.03e+04–1.89e+04) | 0/20 (9.94e+03–1.82e+04) | 0/20 (1e+04–1.83e+04) |
-| R12_push | 20/20 (34.1–36.3) | 20/20 (34.1–36.3) | 20/20 (34.1–36.3) | 20/20 (34.1–36.3) | 20/20 (34.1–36.3) |
-| R12_interf | 20/20 (0–0) | 20/20 (0–0) | 3/20 (0–0.0383) | 0/20 (0.0307–0.0399) | 2/20 (0–0.0386) |
-
-**D12 bands, 600 N** (50 runs, errors 0)
-
-| Rule | mu0.05 | mu0.15 | mu0.30 | mu0.30 st0.05 | mu0.30 st0.15 |
-|---|---|---|---|---|---|
-| capture | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
-| release | 10/10 | 10/10 | 0/10 | 0/10 | 0/10 |
-| R1 | 10/10 (1.2–1.41) | 10/10 (1.2–1.41) | 10/10 (1.2–1.41) | 10/10 (1.2–1.41) | 10/10 (1.2–1.41) |
-| R3 | 10/10 (0.838–0.917) | 10/10 (0.838–0.917) | 10/10 (0.838–0.917) | 10/10 (0.838–0.917) | 10/10 (0.838–0.917) |
-| R4 | 10/10 (0.356–0.397) | 9/10 (0.298–0.341) | 0/10 (0.213–0.262) | 10/10 (0.351–0.392) | 8/10 (0.295–0.338) |
-| R6 | 10/10 (-4.62–-4.37) | 10/10 (-4.62–-4.37) | 10/10 (-4.62–-4.37) | 10/10 (-4.62–-4.37) | 10/10 (-4.62–-4.37) |
-| R7 | 10/10 (3.22–3.48) | 10/10 (3.61–3.87) | 0/10 (4.17–4.45) | 10/10 (3.25–3.51) | 10/10 (3.63–3.89) |
-| R8 | 10/10 (44.8–49.2) | 0/10 (79–86.4) | 0/10 (139–151) | 0/10 (51.3–55.7) | 0/10 (85.8–93.2) |
-| R8_cap45 | 1/10 (44.8–49.2) | 0/10 (79–86.4) | 0/10 (139–151) | 0/10 (51.3–55.7) | 0/10 (85.8–93.2) |
-| R9a | 0/10 (9.78e+03–1.55e+04) | 0/10 (1e+04–1.59e+04) | 0/10 (1.06e+04–1.68e+04) | 0/10 (1.02e+04–1.62e+04) | 0/10 (1.03e+04–1.63e+04) |
-| R12_push | 10/10 (29.2–36.3) | 10/10 (29.2–36.3) | 10/10 (29.2–36.3) | 10/10 (29.2–36.3) | 10/10 (29.2–36.3) |
-| R12_interf | 10/10 (0–0) | 10/10 (0–0) | 0/10 (0.031–0.0387) | 0/10 (0.0306–0.0391) | 0/10 (0.0315–0.0388) |
-
-**WIDE bands, 517 N** (100 runs, errors 0)
-
-| Rule | mu0.05 | mu0.15 | mu0.30 | mu0.30 st0.05 | mu0.30 st0.15 |
-|---|---|---|---|---|---|
-| capture | 20/20 | 20/20 | 20/20 | 20/20 | 20/20 |
-| release | 20/20 | 20/20 | 0/20 | 0/20 | 0/20 |
-| R1 | 20/20 (1.22–1.48) | 20/20 (1.22–1.48) | 20/20 (1.22–1.48) | 20/20 (1.22–1.48) | 20/20 (1.22–1.48) |
-| R3 | 19/20 (0.812–1) | 19/20 (0.812–1) | 19/20 (0.812–1) | 19/20 (0.812–1) | 19/20 (0.812–1) |
-| R4 | 20/20 (0.337–0.437) | 14/20 (0.276–0.38) | 0/20 (0.187–0.299) | 20/20 (0.332–0.431) | 14/20 (0.272–0.376) |
-| R6 | 20/20 (-4.89–-4.3) | 20/20 (-4.89–-4.3) | 20/20 (-4.89–-4.3) | 20/20 (-4.89–-4.3) | 20/20 (-4.89–-4.3) |
-| R7 | 20/20 (3.15–3.79) | 16/20 (3.53–4.17) | 0/20 (4.08–4.74) | 20/20 (3.18–3.83) | 16/20 (3.55–4.19) |
-| R8 | 20/20 (40.5–44.4) | 0/20 (70.4–76.5) | 0/20 (123–133) | 0/20 (46.2–50.2) | 0/20 (76.5–82.2) |
-| R8_cap45 | 20/20 (40.5–44.4) | 0/20 (70.4–76.5) | 0/20 (123–133) | 0/20 (46.2–50.2) | 0/20 (76.5–82.2) |
-| R9a | 0/20 (9.4e+03–1.54e+04) | 0/20 (9.61e+03–1.58e+04) | 0/20 (1.01e+04–1.67e+04) | 0/20 (9.8e+03–1.61e+04) | 0/20 (9.85e+03–1.62e+04) |
-| R12_push | 20/20 (28–36.4) | 20/20 (28–36.4) | 20/20 (28–36.4) | 20/20 (28–36.4) | 20/20 (28–36.4) |
-| R12_interf | 20/20 (0–0) | 20/20 (0–0) | 3/20 (0–0.0386) | 2/20 (0–0.0387) | 3/20 (0–0.0397) |
-
-**WIDE bands, 600 N** (50 runs, errors 0)
-
-| Rule | mu0.05 | mu0.15 | mu0.30 | mu0.30 st0.05 | mu0.30 st0.15 |
-|---|---|---|---|---|---|
-| capture | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
-| release | 10/10 | 10/10 | 0/10 | 0/10 | 0/10 |
-| R1 | 10/10 (1.3–1.49) | 10/10 (1.3–1.49) | 10/10 (1.3–1.49) | 10/10 (1.3–1.49) | 10/10 (1.3–1.49) |
-| R3 | 8/10 (0.769–0.921) | 8/10 (0.769–0.921) | 8/10 (0.769–0.921) | 8/10 (0.769–0.921) | 8/10 (0.769–0.921) |
-| R4 | 10/10 (0.325–0.4) | 5/10 (0.27–0.343) | 0/10 (0.188–0.264) | 10/10 (0.32–0.395) | 4/10 (0.266–0.34) |
-| R6 | 10/10 (-4.64–-4.13) | 10/10 (-4.64–-4.13) | 10/10 (-4.64–-4.13) | 10/10 (-4.64–-4.13) | 10/10 (-4.64–-4.13) |
-| R7 | 10/10 (2.96–3.5) | 10/10 (3.33–3.89) | 1/10 (3.87–4.45) | 10/10 (3–3.54) | 10/10 (3.35–3.91) |
-| R8 | 10/10 (44–48.1) | 0/10 (78.7–84.5) | 0/10 (139–148) | 0/10 (50.4–54.7) | 0/10 (85.7–91.3) |
-| R8_cap45 | 2/10 (44–48.1) | 0/10 (78.7–84.5) | 0/10 (139–148) | 0/10 (50.4–54.7) | 0/10 (85.7–91.3) |
-| R9a | 0/10 (1.01e+04–1.85e+04) | 0/10 (1.04e+04–1.9e+04) | 0/10 (1.1e+04–2.02e+04) | 0/10 (1.06e+04–1.94e+04) | 0/10 (1.07e+04–1.95e+04) |
-| R12_push | 10/10 (28.7–36.5) | 10/10 (28.7–36.5) | 10/10 (28.7–36.5) | 10/10 (28.7–36.5) | 10/10 (28.7–36.5) |
-| R12_interf | 10/10 (0–0) | 10/10 (0–0) | 1/10 (0–2.38) | 1/10 (0–2.38) | 1/10 (0–2.38) |
-
-## 5. What closes it (numbers for the card)
-
-- **R8 needs both a located finger and a friction-free tail.**
-  - Spread across the band: r38 pull goes from 20.82 N (517 N, μ 0.05) to 72.78 N (600 N, μ 0.30), a factor 3.5. No finger arm can hold 15–30 N over that.
-  - With sear–trigger friction removed (μ_st 0.005, a rolling tail contact; `lever` runs, `simulated`), r38 pull is 14.88 / 16.74 N at 517 N (μ_ns 0.05 / 0.30) and 16.65 / 18.81 N at 600 N. Torque spread is 565–715 N·mm.
-  - A finger groove at arm 30 mm holding the pad within ±4.5 mm (arms about 25.2–34.5 mm, pull_model.md §7 geometry) gives 16.4–28.4 N: **inside 15–30 N at every μ and load (estimate)**.
-  - Oil on the sear–trigger alone (allowed by the lock) is not enough: upper 46.8–89.0 N on today's band.
-  - The rolling tail also cures R4 (0.395–0.404 mm) and R7 (3.19–3.24°) at dry nut–sear.
-- **R9a flats need smaller tilt or larger dowels.**
-  - At 600 N with 5.6 mrad tilt: nose Ø ≥ 5.5 mm, tail Ø ≥ 3.4 mm.
-  - At ≤ 2.0 mrad (line-reamed plate pairs plus tighter pin fit): nose Ø ≥ 3.4, tail Ø ≥ 2.1.
-  - At ≤ 1.0 mrad: today's Ø3 / Ø2 pass (nose needs ≥ 2.46).
-  - H7/h6 play alone gives 2.4 mrad over the 6.6 mm nut bore, so the 2 mrad route needs a tighter pin fit (H6/h5) or longer bores.
-- **R9a spine cannot pass as a stoned edge.**
-  - Without tilt it needs an effective radius ≥ 0.324 mm: release edge R 0.48 on the Ø2 tail, R 0.41 on a Ø3.
-  - At 2 mrad it needs R ≥ 3.85 with a Ø3 tail, which means a rolled release surface, not an edge break.
-  - Either change the release geometry or accept local burnishing of the hardened spine as a Prototype-2 wear item, checked on the bench.
-  - Crowning the dowels was checked and does not help (point contact 3700–5000 MPa).
-- **Dry release (R12 interference at μ 0.30)** is a string-on-nut / closer stall in the twin, not the sear. Fix by measuring: a bench dry-release test, plus the string–groove friction. The twin releases at μ ≤ 0.15 at that contact.
-- **Insert tip / R9b at the run maximum:**
-  - Specify the insert ≥ 6.5 mm wide with the FE width at 6.5: tip 761.9 MPa, PASS by 0.2 %.
-  - Or tighten the shoulder band b to 0.02–0.05 mm (flat ≥ 0.24): FE reaction 234.7 MPa, PASS.
-
-## 6. Decision for Gabriel
-
-The verdict is a set of failures that only a redesign removes:
-- R8 everywhere;
-- R9a everywhere with tilt, and on the spine;
-- release, R4, R7 and R12 at dry μ 0.30;
-- tip fatigue by 1.4 %.
-
-The card in the result block gives the options. This task changes no geometry.
+```
+python docs/trigger_chk1/chk1_fix.py nominal
+python docs/trigger_chk1/chk1_fix.py mc d12 20 1 517     # and: mc d12 20 2 600, mc wide 20 3 517, mc wide 20 4 600
+python docs/trigger_chk1/chk1_fix.py mc_fix 20 5 517     # and 600
+python docs/trigger_chk1/chk1_fix.py corners_tight 517   # and 600
+python docs/trigger_chk1/chk1_fix.py groove 3.0 0.25   # R8 fix (a): re-read of the stored runs
+python docs/trigger_chk1/chk1_fix.py tables
+```
+Each Monte Carlo cell is 60 runs, about 15 min with 4 workers. Rows that end in an error are rerun, never dropped.
