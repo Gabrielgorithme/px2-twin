@@ -73,7 +73,7 @@ Rules this recipe enforces:
 ### Manufacturability
 | Helper | Example | Pitfalls |
 |---|---|---|
-| `flat_mill_check(d, tool_axis=None or (x,y,z) or "all", r_min_mm=1.1, r_strict_mm=0.6)` | `print(flat_mill_check(d, "all"))` | Part milled lying flat. **FAIL:** sharp internal corner along the tool; internal corner < R0.6; concave round **not along the tool** that isn't a full hole (a "circle between two walls", e.g. a U-slot bottom). **WARN:** corner < R1.1. **INFO:** cross holes, concave tori (groove corners). The default axis is the plate normal with the largest area; `"all"` tries x, y, z and gives `best_axis`. Built for plates and Gabriel's aluminium parts. On turned, wire-EDM or bought parts read it as a list, not a verdict (DESIGN_LOCK section 6) |
+| `flat_mill_check(d, tool_axis=None or (x,y,z) or "all", r_min_mm=1.1, r_strict_mm=0.6)` | `print(flat_mill_check(d, "all"))` | Part milled lying flat. **FAIL:** sharp internal corner along the tool; internal corner < R0.6; concave round **not along the tool** that isn't a full hole (a "circle between two walls", e.g. a U-slot bottom). **WARN:** corner < R1.1. **INFO:** cross holes, concave tori (groove corners). The default axis is the plate normal with the largest area; `"all"` tries x, y, z and gives `best_axis`. Built for plates and Gabriel's aluminium parts. On turned, wire-EDM or bought parts read it as a list, not a verdict (DESIGN_LOCK section 6). **Blind spots:** convex rounds that don't run along the tool are not flagged, though they need 3D contouring (e.g. LimbClamp's rounded end-cap top). Reach, blind or through, is not checked. Compare `"all"` against the backup before blaming an edit for a FAIL |
 
 ### Geometry and output
 | Helper | Example | Pitfalls |

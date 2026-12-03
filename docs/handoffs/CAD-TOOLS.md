@@ -23,7 +23,7 @@ The remaining 86 % is the agent reading, reasoning and writing scripts. So the t
 | 2 | Finding faces and edges by geometry (GetFaces / GetEdges / IsSame loops) | 233 | 8 | 50.0 | `find_faces`, `find_edges`, `face_info`, `edge_info` |
 | 3 | Audit boilerplate (What's Wrong 259, rebuild 229, volume / mass 185, feature walk 170). The full "rebuild + What's Wrong + volume" block was rewritten 59 times | 259 | 9 | 44.5 | `part_check`, `rebuild`, `inventory` |
 | 4 | Feature-by-name and cast dead ends (FeatureByName on IModelDoc2 in 6 tasks, uncast GetTypeName2 / GetNextFeature in 5 + 4, ActivateDoc3 tuple, ISelectionManager, ReloadOrReplace × 3, missing `math` / `os` × 5) and 61 `sw_api_lookup` calls | 153 + 62 errors | 9 | 36.0 + 5 recovery | `feature`, `ftype`, `activate`, `open_doc`, `math` / `os` in the namespace, dead-end list |
-| 5 | **Silent geometry losses that passed the audits:** cam groove fillets suppressed (CAD-A); limb tip clamp U-bottom not cuttable (CAD-B); PlateSliderV3 Fillet1 3 → 1 edges not logged (CAD-C) | — | 3 | a whole CAD-FIX task | `inventory_diff`, `flat_mill_check`, `fillet_record` / `fillet_reapply` |
+| 5 | **Silent geometry losses that passed the audits:** cam groove fillets suppressed (CAD-A); limb tip clamp has no single flat-end-mill set-up (pre-Run-2; CAD-B's end cap adds no flagged face); PlateSliderV3 Fillet1 3 → 1 edges not logged (CAD-C) | — | 3 | a whole CAD-FIX task | `inventory_diff`, `flat_mill_check`, `fillet_record` / `fillet_reapply` |
 | 6 | Modal dialogs: the Modify-dimension box handled by hand in 26 scripts (6 tasks, 6.8 min); "What's Wrong" windows stacking. Two came from this session's broken-rebuild tests and Gabriel closed them by hand; the self-test reproduced them on `ModifyDefinition` / `ReleaseSelectionAccess` rebuilds | 26 | 6 + this task | 6.8 + Gabriel's clicks | `quiet()` in every helper, `dialogs()`, `rebuild()` |
 | 7 | Process slips caught by audits: `~$` lock files in backup zips (2 audits), a backup zip overwritten twice (CAD-A2), STEP exported before the last save (CAD-D1), PX2 left with rebuild errors (CAD-A2, REWORK) | — | 4 | 1 rework round | `backup_zip` (skips locks, never overwrites), `save_verified`, `export_step` note, `asm_check` |
 | 8 | Slow or hung calls: only 3 calls over 60 s (open PX2 69 s, Save3 77 s, a batch 61 s); **no hung call**; COM unreachable twice (CAD-D2 ping) and once for an auditor (CAD-A2). The background-job mechanism already copes | 3 | 3 | ≈ 3.5 | `timed_log` per call, for the next review |
@@ -59,7 +59,7 @@ Not built (lower in the data, or needs a template): an interference-check wrappe
   - (b) The **wing-boss profile edit**, done by redrawing the boss sketch's long side `Line4` in Sketch6 (new entity, new face IDs), breaks Fillet11 and Fillet25. `fillet_reapply` repairs Fillet11 by role, and no fillet or chamfer is left in error. Sketch7's external reference to a model edge also breaks; that is not a fillet and the tool doesn't touch it.
   - In an earlier manual run (dimension edit D2@Sketch6 6 → 7.5, edges dropped, then the redraw), every fillet and chamfer came back and the volume returned exactly to 12066.467 mm³.
 - **LeftCam copy:** `inventory` shows Fillet4 suppressed. Unsuppressing it brings back 37 concave R1.49 faces.
-- **LimbClamp copy:** `flat_mill_check(d, "all")` has a FAIL on every axis (x 1, y 3, z 2).
+- **LimbClamp copies:** `flat_mill_check(d, "all")` has a FAIL on every axis (x 1, y 3, z 2), the same before Run 2 (`scr0_LimbClamp`) and now. x + z set-ups together cover every concave round.
 - `backup_zip` zips and refuses to overwrite; the timing log is written.
 
 **Not tested:** `asm_check`, `snapshot_all`, `nothing_moved`. There is no scratch assembly yet, and switching configurations on the live PX2 would rebuild it.
@@ -97,9 +97,11 @@ The "before" checks varied in content, and some were assembly-level, so the Soli
   - The volume fell 184.5 mm³ and What's Wrong stayed empty. The part was saved 20 s later.
   - It was neither a rebuild drop nor a broken edge reference.
   - Fix (checked on a copy): unsuppress Fillet4 and remove its stale face reference. Mass with it: 17.34 g (measured) against 16.82 g logged.
-- **Limb tip end cap:** CAD-B.
-  - CAD-B's `EndWall` stadium cap turned the clamp's through U-slot into a blind one. The R2.55 U-bottom between the walls is then a concave round no flat end mill reaches in one set-up.
-  - It was missed because the corner rule was applied to the 2D sketch only.
+- **Limb tip clamp (LimbClamp):** the single-set-up FAILs were there before Run 2.
+  - Measured on copies: the same x 1 / y 3 / z 2 on the pre-Run-2 copy and on today's copy.
+  - x fails on the pre-existing R3.025 axle half-bore. The U-bottom is flagged only in y and z, never in x.
+  - CAD-B's `EndWall` cap adds only a plane and a **convex** R2.55 round. The checker does not see convex faces, so it doesn't explain Gabriel's end-cap defect. The likely issue, the rounded cap top between the walls, needs 3D contouring from z; this is not measured.
+  - Removing the cap does not clear the FAILs (options in `defects_found.md` section 2).
 - **Proposed audit checklist item:** in `defects_found.md` section 5.
 
 ## Decisions
@@ -111,3 +113,4 @@ The "before" checks varied in content, and some were assembly-level, so the Soli
 6. **Mass uses `CreateMassProperty2`.** `IMassProperty` reported density 1.0 on the Tensioner copy (measured: mass 1.197e-5 kg, numerically the volume in m³, so 0.012 g instead of 32.32 g for 6061).
 7. **The defect scan compares with the pre-Run-2 backup (12-02 22:46),** not with each task's own backup. One diff per part covers every Run 2 edit; the task responsible is then identified from the change logs (section 3 of `defects_found.md`).
 8. **No live PX2 document was rebuilt, saved or closed,** even those left with unsaved changes before this session. The scan ran on copies, one at a time, after the coordinator's memory note (12-03).
+9. **LimbClamp attribution restated after audit.** `flat_mill_check(d, "all")` gives the same x 1 / y 3 / z 2 on the pre-Run-2 copy and on today's copy, and CAD-B's `EndWall` adds no concave face. So the missing single set-up is recorded as pre-existing, and no causation is claimed for the end cap. The alternative was to keep the earlier "after CAD-B" wording; the measurement disproves it. Gabriel's end-cap defect is left to CAD-FIX, with the convex-top blind spot named.
