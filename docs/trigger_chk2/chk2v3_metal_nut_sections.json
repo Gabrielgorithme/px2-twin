@@ -1,0 +1,137 @@
+{
+ "level": 2,
+ "doc": "7075 stresses in the loaded thin sections near the pocket end with the glue at zero (dry, frictionless, R0.4\n    pocket end), riser or inboard end as the inboard stop, 600 N mu 0.30, every load position and drag direction.\n    Same reading as chk2v2_sections_fe.py: all cells, and without the cells within 0.3 of the bore (pin arc) and\n    within 0.1 of a contact pair node (rigid node-to-node contact corners); \"excl_corners\" also drops 0.2 around the\n    square pocket-end / hook-end corners of the mesh (R0.4 / chamfered on the part).",
+ "N_ns": 1039.6,
+ "boxes": {
+  "riser_stop": {
+   "bore_ligament (notch to bore, x -189.3..-187.3, z 14.8..17.2)|all": {
+    "vm_max": 677.9,
+    "vm_p95": 308.5,
+    "s_min": -274.0,
+    "s_max": 987.4,
+    "cells": 2798
+   },
+   "bore_ligament (notch to bore, x -189.3..-187.3, z 14.8..17.2)|excl": {
+    "vm_max": 315.3,
+    "vm_p95": 305.5,
+    "s_min": -116.5,
+    "s_max": 362.6,
+    "cells": 2470
+   },
+   "bore_ligament (notch to bore, x -189.3..-187.3, z 14.8..17.2)|excl_corners": {
+    "vm_max": 315.3,
+    "vm_p95": 305.5,
+    "s_min": -116.5,
+    "s_max": 362.6,
+    "cells": 2470
+   },
+   "pocket end to bore (x -188.6..-186.6, z 13.4..15.2)|all": {
+    "vm_max": 1706.5,
+    "vm_p95": 332.2,
+    "s_min": -752.4,
+    "s_max": 2410.7,
+    "cells": 8757
+   },
+   "pocket end to bore (x -188.6..-186.6, z 13.4..15.2)|excl": {
+    "vm_max": 1706.5,
+    "vm_p95": 337.4,
+    "s_min": -183.7,
+    "s_max": 2410.7,
+    "cells": 7946
+   },
+   "pocket end to bore (x -188.6..-186.6, z 13.4..15.2)|excl_corners": {
+    "vm_max": 406.5,
+    "vm_p95": 315.6,
+    "s_min": -183.7,
+    "s_max": 561.2,
+    "cells": 7634
+   },
+   "hook over the heel (x -189.3..-188.0, z 13.4..14.6)|all": {
+    "vm_max": 1724.4,
+    "vm_p95": 393.8,
+    "s_min": -1905.9,
+    "s_max": 2410.7,
+    "cells": 4040
+   },
+   "hook over the heel (x -189.3..-188.0, z 13.4..14.6)|excl": {
+    "vm_max": 1706.5,
+    "vm_p95": 390.6,
+    "s_min": -255.3,
+    "s_max": 2410.7,
+    "cells": 3665
+   },
+   "hook over the heel (x -189.3..-188.0, z 13.4..14.6)|excl_corners": {
+    "vm_max": 406.5,
+    "vm_p95": 317.4,
+    "s_min": -255.3,
+    "s_max": 474.7,
+    "cells": 3372
+   }
+  },
+  "wall_stop": {
+   "bore_ligament (notch to bore, x -189.3..-187.3, z 14.8..17.2)|all": {
+    "vm_max": 677.9,
+    "vm_p95": 308.5,
+    "s_min": -271.8,
+    "s_max": 987.4,
+    "cells": 2798
+   },
+   "bore_ligament (notch to bore, x -189.3..-187.3, z 14.8..17.2)|excl": {
+    "vm_max": 315.3,
+    "vm_p95": 305.5,
+    "s_min": -116.5,
+    "s_max": 362.6,
+    "cells": 2470
+   },
+   "bore_ligament (notch to bore, x -189.3..-187.3, z 14.8..17.2)|excl_corners": {
+    "vm_max": 315.3,
+    "vm_p95": 305.5,
+    "s_min": -116.5,
+    "s_max": 362.6,
+    "cells": 2470
+   },
+   "pocket end to bore (x -188.6..-186.6, z 13.4..15.2)|all": {
+    "vm_max": 1706.5,
+    "vm_p95": 330.7,
+    "s_min": -752.4,
+    "s_max": 2410.7,
+    "cells": 8757
+   },
+   "pocket end to bore (x -188.6..-186.6, z 13.4..15.2)|excl": {
+    "vm_max": 1706.5,
+    "vm_p95": 335.2,
+    "s_min": -151.7,
+    "s_max": 2410.7,
+    "cells": 7946
+   },
+   "pocket end to bore (x -188.6..-186.6, z 13.4..15.2)|excl_corners": {
+    "vm_max": 402.6,
+    "vm_p95": 315.6,
+    "s_min": -151.7,
+    "s_max": 561.2,
+    "cells": 7634
+   },
+   "hook over the heel (x -189.3..-188.0, z 13.4..14.6)|all": {
+    "vm_max": 1706.5,
+    "vm_p95": 382.9,
+    "s_min": -752.4,
+    "s_max": 2410.7,
+    "cells": 4040
+   },
+   "hook over the heel (x -189.3..-188.0, z 13.4..14.6)|excl": {
+    "vm_max": 1706.5,
+    "vm_p95": 390.6,
+    "s_min": -151.7,
+    "s_max": 2410.7,
+    "cells": 3665
+   },
+   "hook over the heel (x -189.3..-188.0, z 13.4..14.6)|excl_corners": {
+    "vm_max": 402.6,
+    "vm_p95": 317.4,
+    "s_min": -151.7,
+    "s_max": 474.7,
+    "cells": 3372
+   }
+  }
+ }
+}
