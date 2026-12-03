@@ -297,6 +297,25 @@
    ]
   },
   {
+   "id": "AS-SIZE",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "BAL-04",
+    "STR-08"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_golden.py tests/test_gabriel_limits.py",
+   "title": "Size the parts nobody sized for after-shot loads and dry fire: CableKnob, Tensioner, tip clamp, axle bores, cam posts in 7075",
+   "spec": "run2/specs/AS-SIZE.md. Then: docs/handoffs/BAL-04.md (section 3 table); docs/strings/cam_proposal.md (H1 boss, primary post, axle bore); docs/handoffs/STR-08.md; DESIGN_LOCK sections 0 and 2.",
+   "acceptance": [
+    "Every part in the spec's list has a row at normal shots (154/250/400 gr) and at dry fire EA 1200 kN (or the largest EA it can take, stated): stress or force, allowable, margin, tag.",
+    "Cam checked in 7075-T6: the solid R4.0 primary post with its groove Kt, the H1 post with its Ø6.97 hole kept, the bearing bore at least Ø10 with its walls.",
+    "Any geometry change is the smallest that keeps validated results, given as lines and arcs with dimensions for CAD-A (cam, CableKnob, Tensioner) or CAD-B (tip clamp).",
+    "No rule, window or threshold edited; handoff docs/handoffs/AS-SIZE.md with a Decisions section and any bench test for Gabriel."
+   ]
+  },
+  {
    "id": "CAD-S",
    "tier": 3,
    "mode": "auto",
@@ -320,16 +339,18 @@
    "needs_sw": true,
    "deps": [
     "STR-03",
-    "CAD-S"
+    "CAD-S",
+    "AS-SIZE"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: cam, cable anchors and strings from the build pick",
-   "spec": "run2/specs/CAD-A.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/STR-03.md.",
+   "spec": "run2/specs/CAD-A.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/STR-03.md. And docs/handoffs/AS-SIZE.md (after-shot and dry-fire sizing: apply its geometry changes; cam material 7075-T6).",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
     "Cam profile, cable anchors (Tensioner, CableKnob) and string lengths match STR-03's pick.",
     "String sketches rebuilt so that no string length depends on a free part (today the Load primary kink follows a NutV2 vertex), and the -y cable is drawn to CableKnob-2 itself.",
-    "If STR-03 picked a wider limb: the limb stack parts it lists are changed here."
+    "If STR-03 picked a wider limb: the limb stack parts it lists are changed here.",
+    "AS-SIZE's geometry changes for this task's parts are applied; the cam is 7075-T6 and keeps the H1 Ø6.97 hole and a bearing bore of at least Ø10 (machining fixtures)."
    ]
   },
   {
@@ -339,14 +360,16 @@
    "needs_sw": true,
    "deps": [
     "STR-08",
-    "CAD-S"
+    "CAD-S",
+    "AS-SIZE"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: limb root crown and tip clamp",
-   "spec": "run2/specs/CAD-B.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/STR-08.md.",
+   "spec": "run2/specs/CAD-B.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/STR-08.md. And docs/handoffs/AS-SIZE.md (after-shot and dry-fire sizing: apply its geometry changes; cam material 7075-T6).",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
-    "Retainer crown, tip-clamp slot, exit radii and screw length as STR-08 gives them."
+    "Retainer crown, tip-clamp slot, exit radii and screw length as STR-08 gives them.",
+    "AS-SIZE's tip-clamp changes, if any, are applied."
    ]
   },
   {
@@ -431,13 +454,36 @@
    ]
   },
   {
+   "id": "CAD-R",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-A",
+    "CAD-B",
+    "CAD-C",
+    "CAD-D",
+    "CAD-E"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: machinable internal corners on the sliders and plates (plate parts only, low priority, before CAD-Z)",
+   "spec": "run2/specs/CAD-R.md. Then: docs/cad/CAD-S.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6.",
+   "acceptance": [
+    "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each part, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
+    "Every internal vertical corner of the in-scope plate parts (sliders and plates only) has a radius (default R1.0; smaller only where the geometry needs it), in the sketch or as a Fillet feature, on features built from clean sketches: any stacked feature that split a corner is folded into its original sketch first. Corners you are unsure about are listed, not edited.",
+    "No fit, clearance, slot width, pin path or validated margin changed; nothing moved in Preload or Load; volumes change only by the corner material.",
+    "docs/cad/CAD-R.md lists per part the corners, radii, folds done or refused with reasons, and any of Gabriel's own parts noticed with sharp corners (not edited)."
+   ]
+  },
+  {
    "id": "CAD-Z",
    "tier": 3,
    "mode": "auto",
    "needs_sw": true,
    "deps": [
     "GAB-EDITS",
-    "BAL-04"
+    "BAL-04",
+    "CAD-R"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
