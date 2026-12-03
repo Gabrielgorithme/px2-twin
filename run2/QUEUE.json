@@ -343,15 +343,51 @@
     "AS-SIZE"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
-   "title": "SolidWorks: cam, cable anchors and strings from the build pick",
+   "title": "SolidWorks: cam from the build pick (re-scoped 12-03 14:55; limbs and strings are CAD-A2, CAD-A3)",
    "spec": "run2/specs/CAD-A.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/STR-03.md. And docs/handoffs/AS-SIZE.md (after-shot and dry-fire sizing: apply its geometry changes; cam material 7075-T6).",
    "acceptance": [
-    "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
-    "Cam profile, cable anchors (Tensioner, CableKnob) and string lengths match STR-03's pick.",
-    "String sketches rebuilt so that no string length depends on a free part (today the Load primary kink follows a NutV2 vertex), and the -y cable is drawn to CableKnob-2 itself.",
-    "If STR-03 picked a wider limb: the limb stack parts it lists are changed here.",
-    "AS-SIZE's geometry changes for this task's parts are applied; the cam is 7075-T6 and keeps the H1 Ø6.97 hole and a bearing bore of at least Ø10 (machining fixtures).",
-    "Cam post roots (the R4.0 primary post and the H1 boss): Gabriel has R0.2 corner-radius end mills, so use R0.2 instead of AS-SIZE's R0.25 if possible: re-run AS-SIZE's post-root checks at R0.2 (normal shots on yield and the 10^5-shot fatigue check, at AS-SIZE's margins). If they pass, draw R0.2 and state the new dry-fire string-EA limit (R0.25 gave about 320 kN); if not, keep R0.25 and say why."
+    "Re-scoped 2026-12-03 14:55 by the coordinator (run2/specs/CAD-A.md, last section): CAD-A delivers the cam; limbs/poses are CAD-A2, strings and cable anchors CAD-A3. The handoff's needs_human split proposal is answered by that split.",
+    "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors, sketches fully defined with design-intent dimensions.",
+    "Cam profile matches STR-03's pick with AS-SIZE's geometry changes; 7075-T6; the H1 Ø6.97 hole and a bearing bore of at least Ø10 kept (machining fixtures).",
+    "Cam post roots R0.2 (Gabriel's end mills) with AS-SIZE's post-root checks re-run and passing at AS-SIZE's margins; the new dry-fire string-EA limit stated.",
+    "The Load-pose finding (CAD pose vs the pick's full draw) is recorded with numbers for CAD-A2."
+   ]
+  },
+  {
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "id": "CAD-A2",
+   "deps": [
+    "CAD-A"
+   ],
+   "spec": "run2/specs/CAD-A.md (last section 'Split into three sessions' first), then docs/cad/CAD-A.md and docs/handoffs/CAD-A.md (the cam session), docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6.",
+   "title": "SolidWorks: limb stack at 30 x 5 (STR-03) in the pick's poses (Load full draw, Preload brace)",
+   "acceptance": [
+    "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors, sketches fully defined with design-intent dimensions.",
+    "The limb stack parts STR-03 lists are 30 x 5 (L1-L6).",
+    "Load: limb at the pick's full draw, cam axle B(-65.081, 84.966) phi 174.61 deg; Preload: brace, axle B(-70.501, 125.435) phi 278.74 deg (tolerance stated, measured from the CAD).",
+    "Nothing outside the limbs and their poses moved (position snapshot compared in Preload and Load); docs/cad/CAD-A2.md and a snapshot under data/cad_snapshots/."
+   ]
+  },
+  {
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "id": "CAD-A3",
+   "deps": [
+    "CAD-A2",
+    "CAD-B"
+   ],
+   "spec": "run2/specs/CAD-A.md (last section 'Split into three sessions' first), then docs/cad/CAD-A.md and docs/handoffs/CAD-A.md (the cam session), docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6.",
+   "title": "SolidWorks: strings and cable anchors on the pick's poses",
+   "acceptance": [
+    "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors, sketches fully defined with design-intent dimensions.",
+    "Load/Preload string sketches rebuilt on CAD-A2's poses so that no string length depends on a free part (today the Load primary kink follows a NutV2 vertex), and the -y cable is drawn to CableKnob-2 itself.",
+    "Cable anchors (Tensioner, CableKnob) as STR-03 and AS-SIZE give them; string lengths read from the CAD and compared with STR-03 section 8 (differences explained).",
+    "docs/cad/CAD-A3.md and a snapshot under data/cad_snapshots/."
    ]
   },
   {
@@ -362,11 +398,12 @@
    "deps": [
     "STR-08",
     "CAD-S",
-    "AS-SIZE"
+    "AS-SIZE",
+    "CAD-A2"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: limb root crown and tip clamp",
-   "spec": "run2/specs/CAD-B.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/STR-08.md. And docs/handoffs/AS-SIZE.md (after-shot and dry-fire sizing: apply its geometry changes; cam material 7075-T6).",
+   "spec": "run2/specs/CAD-B.md (Run 1's board lines for this task, its end state and its audit files; never open ops/BOARD.json, it is 477 kB). Then: docs/handoffs/STR-08.md. And docs/handoffs/AS-SIZE.md (after-shot and dry-fire sizing: apply its geometry changes; cam material 7075-T6). The limbs were redrawn at 30 x 5 in the pick's poses by CAD-A2 (docs/cad/CAD-A2.md): work on those.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
     "Retainer crown, tip-clamp slot, exit radii and screw length as STR-08 gives them.",
@@ -597,7 +634,7 @@
    "mode": "manual",
    "needs_sw": false,
    "deps": [
-    "CAD-A",
+    "CAD-A3",
     "CAD-B",
     "CAD-C",
     "CAD-D4"
@@ -616,7 +653,7 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-A",
+    "CAD-A3",
     "CAD-B",
     "CAD-C",
     "CAD-D4"
