@@ -1,0 +1,16 @@
+{
+ "task": "CAD-D",
+ "date": "2026-12-03",
+ "source": "SolidWorks 33.5, read through the MCP after the edits (from CAD)",
+ "backup_zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-03_CAD-D_run2.zip",
+ "materials": {
+  "Components/NutV2.SLDPRT (Default)": {"before": "6061-T6 (SS)", "after": "7075-T6 (SN)", "database": "solidworks materials"},
+  "Components/Sear.SLDPRT (Default)": {"before": "6061-T6 (SS)", "after": "1.7225 (42CrMo4)", "database": "SolidWorks DIN Materials", "note": "DIN 42CrMo4 = AISI 4140; the SolidWorks library has no AISI 4140 entry"},
+  "Components/TriggerLeft.SLDPRT (Default)": {"before": "6061-T6 (SS)", "after": "7075-T6 (SN)", "database": "solidworks materials"},
+  "Components/TriggerRight.SLDPRT (Default)": {"before": "6061-T6 (SS)", "after": "7075-T6 (SN)", "database": "solidworks materials"}
+ },
+ "rebuild_errors": {"NutV2": [], "Sear": [], "TriggerLeft": [], "TriggerRight": [],
+  "PX2.SLDASM": ["MirrorA. Cam-3: warning, swFeatureErrorUnknown (pre-existing; Gabriel's own MirrorComponent1 edit, DESIGN_LOCK section 6)"]},
+ "nut_pivot_B_mm": {"NutV2-1 bore axis": [-185.9867, 16.0], "M3x35-23-1 axis": [-185.9867, 16.0], "offset_mm": 0.0},
+ "geometry_unchanged": "no sketch or feature was edited in this task; the TRIG-FIX geometry is handed to Gabriel in docs/cad/CAD-D.md"
+}
