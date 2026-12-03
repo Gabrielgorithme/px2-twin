@@ -1,0 +1,324 @@
+{
+ "doc": "TRIG-MFG: frame-B lines and arcs of the changed trigger features, for the CAD-D drawing table.",
+ "rows": [
+  {
+   "part": "insert",
+   "feature": "catch face (continues flush over the heel)",
+   "type": "line",
+   "start_B": [
+    -188.9861,
+    13.8268
+   ],
+   "end_B": [
+    -193.4123,
+    13.6335
+   ]
+  },
+  {
+   "part": "insert",
+   "feature": "catch edge R0.1",
+   "type": "arc",
+   "start_B": [
+    -193.4123,
+    13.6335
+   ],
+   "end_B": [
+    -193.5079,
+    13.5292
+   ],
+   "centre_B": [
+    -193.408,
+    13.5336
+   ],
+   "R": 0.1
+  },
+  {
+   "part": "insert",
+   "feature": "outboard nose end",
+   "type": "line",
+   "start_B": [
+    -193.5079,
+    13.5292
+   ],
+   "end_B": [
+    -193.4882,
+    13.0798
+   ]
+  },
+  {
+   "part": "insert",
+   "feature": "end-back chamfer",
+   "type": "line",
+   "start_B": [
+    -193.4882,
+    13.0798
+   ],
+   "end_B": [
+    -193.2275,
+    12.8408
+   ]
+  },
+  {
+   "part": "insert",
+   "feature": "tip back floor",
+   "type": "line",
+   "start_B": [
+    -193.2275,
+    12.8408
+   ],
+   "end_B": [
+    -191.1994,
+    12.9294
+   ]
+  },
+  {
+   "part": "insert",
+   "feature": "rebate root R0.12",
+   "type": "arc",
+   "start_B": [
+    -191.1994,
+    12.9294
+   ],
+   "end_B": [
+    -191.0743,
+    12.8147
+   ],
+   "centre_B": [
+    -191.1942,
+    12.8095
+   ],
+   "R": 0.12
+  },
+  {
+   "part": "insert",
+   "feature": "shoulder face",
+   "type": "line",
+   "start_B": [
+    -191.0743,
+    12.8147
+   ],
+   "end_B": [
+    -191.0599,
+    12.485
+   ]
+  },
+  {
+   "part": "insert",
+   "feature": "deep back floor",
+   "type": "line",
+   "start_B": [
+    -191.0599,
+    12.485
+   ],
+   "end_B": [
+    -188.9316,
+    12.578
+   ]
+  },
+  {
+   "part": "insert",
+   "feature": "inboard end, full round",
+   "type": "arc",
+   "start_B": [
+    -188.9316,
+    12.578
+   ],
+   "end_B": [
+    -188.9861,
+    13.8268
+   ],
+   "centre_B": [
+    -188.9589,
+    13.2024
+   ],
+   "R": 0.625
+  },
+  {
+   "part": "nut pocket",
+   "feature": "hook tip break 0.05 x 45 deg",
+   "type": "line",
+   "start_B": [
+    -189.1731,
+    13.8686
+   ],
+   "end_B": [
+    -189.121,
+    13.8209
+   ]
+  },
+  {
+   "part": "nut pocket",
+   "feature": "hook face (catch-face plane)",
+   "type": "line",
+   "start_B": [
+    -189.121,
+    13.8209
+   ],
+   "end_B": [
+    -188.9861,
+    13.8268
+   ]
+  },
+  {
+   "part": "nut pocket",
+   "feature": "pocket inboard end, full round",
+   "type": "arc",
+   "start_B": [
+    -188.9861,
+    13.8268
+   ],
+   "end_B": [
+    -188.9316,
+    12.578
+   ],
+   "centre_B": [
+    -188.9589,
+    13.2024
+   ],
+   "R": 0.625
+  },
+  {
+   "part": "nut pocket",
+   "feature": "deep floor",
+   "type": "line",
+   "start_B": [
+    -188.9316,
+    12.578
+   ],
+   "end_B": [
+    -189.861,
+    12.5374
+   ]
+  },
+  {
+   "part": "nut pocket",
+   "feature": "shoulder relief",
+   "type": "arc",
+   "start_B": [
+    -189.861,
+    12.5374
+   ],
+   "end_B": [
+    -191.0599,
+    12.485
+   ],
+   "centre_B": [
+    -190.4605,
+    12.5112
+   ],
+   "R": 0.6
+  },
+  {
+   "part": "nut pocket",
+   "feature": "shoulder wall",
+   "type": "line",
+   "start_B": [
+    -191.0599,
+    12.485
+   ],
+   "end_B": [
+    -191.073,
+    12.7847
+   ]
+  },
+  {
+   "part": "nut pocket",
+   "feature": "tip-floor edge chamfer",
+   "type": "line",
+   "start_B": [
+    -191.073,
+    12.7847
+   ],
+   "end_B": [
+    -191.2294,
+    12.9281
+   ]
+  },
+  {
+   "part": "nut pocket",
+   "feature": "tip floor",
+   "type": "line",
+   "start_B": [
+    -191.2294,
+    12.9281
+   ],
+   "end_B": [
+    -194.6308,
+    12.7796
+   ]
+  },
+  {
+   "part": "trigger pocket",
+   "feature": "floor/end-wall corner fillet R0.60 (\u00d81 end mill)",
+   "type": "arc",
+   "start_B": [
+    -197.3073,
+    -1.6286
+   ],
+   "end_B": [
+    -198.0457,
+    -2.0467
+   ],
+   "centre_B": [
+    -197.8856,
+    -1.4685
+   ],
+   "R": 0.6
+  },
+  {
+   "part": "trigger pocket",
+   "feature": "end wall stops; chamfer to the 7075 face (removes the 0.04-0.18 sliver)",
+   "type": "line",
+   "start_B": [
+    -199.0094,
+    -1.7799
+   ],
+   "end_B": [
+    -199.3171,
+    -1.9541
+   ]
+  },
+  {
+   "part": "release block",
+   "feature": "lower back corner chamfer 0.65 x 45 deg (clears the R0.60 fillet)",
+   "type": "line",
+   "start_B": [
+    -197.294,
+    -1.5804
+   ],
+   "end_B": [
+    -198.0939,
+    -2.0334
+   ]
+  },
+  {
+   "part": "release block",
+   "feature": "dowel hole \u00d81.05 +0.01/0 through 7.0 (wire, start hole)",
+   "type": "circle",
+   "centre_B": [
+    -198.0791,
+    -0.8558
+   ],
+   "R": 0.525
+  },
+  {
+   "part": "trigger halves",
+   "feature": "dowel hole \u00d81.000 H7 x 1.55 deep, blind from each inner face (y 0)",
+   "type": "circle",
+   "centre_B": [
+    -198.0791,
+    -0.8558
+   ],
+   "R": 0.5
+  },
+  {
+   "part": "reference",
+   "feature": "corner K (floor line meets end-wall line)",
+   "type": "point",
+   "start_B": [
+    -197.4674,
+    -2.2068
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1705 @@
+{
+ "nut": {
+  "closing_R0.59": [],
+  "closing_R1.09": [
+   {
+    "area_mm2": 1.0229,
+    "depth_mm": 0.624,
+    "B_box": [
+     -189.86,
+     12.54,
+     -188.33,
+     13.87
+    ]
+   },
+   {
+    "area_mm2": 0.005,
+    "depth_mm": 0.008,
+    "B_box": [
+     -189.19,
+     14.3,
+     -189.04,
+     15.33
+    ]
+   },
+   {
+    "area_mm2": 0.0083,
+    "depth_mm": 0.01,
+    "B_box": [
+     -189.79,
+     16.59,
+     -189.22,
+     17.71
+    ]
+   },
+   {
+    "area_mm2": 0.0113,
+    "depth_mm": 0.013,
+    "B_box": [
+     -187.88,
+     9.89,
+     -186.73,
+     10.6
+    ]
+   },
+   {
+    "area_mm2": 0.5835,
+    "depth_mm": 0.553,
+    "B_box": [
+     -191.07,
+     11.91,
+     -189.86,
+     12.78
+    ]
+   }
+  ],
+  "outer_outline": [
+   {
+    "seg": "2/3",
+    "kind": "concave kink",
+    "angle_deg": 21.5,
+    "at_B": [
+     -193.4939,
+     13.2125
+    ],
+    "dev_R0.6_mm": 0.0107,
+    "dev_R1.1_mm": 0.0196
+   },
+   {
+    "seg": "4/5",
+    "kind": "concave kink",
+    "angle_deg": 15.7,
+    "at_B": [
+     -193.364,
+     13.6355
+    ],
+    "dev_R0.6_mm": 0.0057,
+    "dev_R1.1_mm": 0.0104
+   },
+   {
+    "seg": "5/6",
+    "kind": "concave kink",
+    "angle_deg": 89.8,
+    "at_B": [
+     -189.1711,
+     13.8188
+    ],
+    "dev_R0.6_mm": 0.2471,
+    "dev_R1.1_mm": 0.4529
+   },
+   {
+    "seg": "7/8",
+    "kind": "concave kink",
+    "angle_deg": 3.5,
+    "at_B": [
+     -189.0982,
+     14.4321
+    ],
+    "dev_R0.6_mm": 0.0003,
+    "dev_R1.1_mm": 0.0005
+   },
+   {
+    "seg": 8,
+    "kind": "concave arc",
+    "R": 1.0471,
+    "sweep_deg": 53.9,
+    "start_B": [
+     -189.0982,
+     14.4321
+    ],
+    "end_B": [
+     -189.22,
+     15.3732
+    ],
+    "tool": "\u00d81 end mill"
+   },
+   {
+    "seg": "9/10",
+    "kind": "concave kink",
+    "angle_deg": 6.1,
+    "at_B": [
+     -189.2211,
+     16.6721
+    ],
+    "dev_R0.6_mm": 0.0009,
+    "dev_R1.1_mm": 0.0016
+   },
+   {
+    "seg": 10,
+    "kind": "concave arc",
+    "R": 1.055,
+    "sweep_deg": 71.5,
+    "start_B": [
+     -189.2211,
+     16.6721
+    ],
+    "end_B": [
+     -189.8442,
+     17.7378
+    ],
+    "tool": "\u00d81 end mill"
+   },
+   {
+    "seg": "11/12",
+    "kind": "concave kink",
+    "angle_deg": 13.5,
+    "at_B": [
+     -189.8823,
+     17.8465
+    ],
+    "dev_R0.6_mm": 0.0042,
+    "dev_R1.1_mm": 0.0077
+   },
+   {
+    "seg": "13/14",
+    "kind": "concave kink",
+    "angle_deg": 6.1,
+    "at_B": [
+     -189.5577,
+     20.1111
+    ],
+    "dev_R0.6_mm": 0.0009,
+    "dev_R1.1_mm": 0.0016
+   },
+   {
+    "seg": "15/16",
+    "kind": "concave kink",
+    "angle_deg": 6.5,
+    "at_B": [
+     -184.1973,
+     22.3353
+    ],
+    "dev_R0.6_mm": 0.001,
+    "dev_R1.1_mm": 0.0018
+   },
+   {
+    "seg": "16/17",
+    "kind": "concave kink",
+    "angle_deg": 6.1,
+    "at_B": [
+     -183.9064,
+     22.3409
+    ],
+    "dev_R0.6_mm": 0.0009,
+    "dev_R1.1_mm": 0.0016
+   },
+   {
+    "seg": "17/18",
+    "kind": "concave kink",
+    "angle_deg": 6.1,
+    "at_B": [
+     -183.6146,
+     22.3778
+    ],
+    "dev_R0.6_mm": 0.0009,
+    "dev_R1.1_mm": 0.0016
+   },
+   {
+    "seg": "18/19",
+    "kind": "concave kink",
+    "angle_deg": 6.4,
+    "at_B": [
+     -183.33,
+     22.4453
+    ],
+    "dev_R0.6_mm": 0.0009,
+    "dev_R1.1_mm": 0.0017
+   },
+   {
+    "seg": "19/20",
+    "kind": "concave kink",
+    "angle_deg": 3.0,
+    "at_B": [
+     -183.0415,
+     22.5491
+    ],
+    "dev_R0.6_mm": 0.0002,
+    "dev_R1.1_mm": 0.0004
+   },
+   {
+    "seg": 20,
+    "kind": "concave arc",
+    "R": 2.7493,
+    "sweep_deg": 104.0,
+    "start_B": [
+     -183.0415,
+     22.5491
+    ],
+    "end_B": [
+     -181.9034,
+     26.733
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "21/22",
+    "kind": "concave kink",
+    "angle_deg": 8.0,
+    "at_B": [
+     -181.7458,
+     27.4027
+    ],
+    "dev_R0.6_mm": 0.0015,
+    "dev_R1.1_mm": 0.0027
+   },
+   {
+    "seg": "23/24",
+    "kind": "concave kink",
+    "angle_deg": 9.5,
+    "at_B": [
+     -180.553,
+     27.6215
+    ],
+    "dev_R0.6_mm": 0.0021,
+    "dev_R1.1_mm": 0.0038
+   },
+   {
+    "seg": "26/27",
+    "kind": "concave kink",
+    "angle_deg": 7.9,
+    "at_B": [
+     -179.7687,
+     18.5061
+    ],
+    "dev_R0.6_mm": 0.0014,
+    "dev_R1.1_mm": 0.0026
+   },
+   {
+    "seg": "27/28",
+    "kind": "concave kink",
+    "angle_deg": 13.1,
+    "at_B": [
+     -179.857,
+     18.2497
+    ],
+    "dev_R0.6_mm": 0.0039,
+    "dev_R1.1_mm": 0.0072
+   },
+   {
+    "seg": "28/29",
+    "kind": "concave kink",
+    "angle_deg": 14.7,
+    "at_B": [
+     -179.9579,
+     17.9853
+    ],
+    "dev_R0.6_mm": 0.005,
+    "dev_R1.1_mm": 0.0091
+   },
+   {
+    "seg": "29/30",
+    "kind": "concave kink",
+    "angle_deg": 14.8,
+    "at_B": [
+     -180.0711,
+     17.7202
+    ],
+    "dev_R0.6_mm": 0.005,
+    "dev_R1.1_mm": 0.0092
+   },
+   {
+    "seg": "30/31",
+    "kind": "concave kink",
+    "angle_deg": 14.4,
+    "at_B": [
+     -180.197,
+     17.4556
+    ],
+    "dev_R0.6_mm": 0.0048,
+    "dev_R1.1_mm": 0.0087
+   },
+   {
+    "seg": "31/32",
+    "kind": "concave kink",
+    "angle_deg": 15.4,
+    "at_B": [
+     -180.3237,
+     17.2166
+    ],
+    "dev_R0.6_mm": 0.0055,
+    "dev_R1.1_mm": 0.01
+   },
+   {
+    "seg": "32/33",
+    "kind": "concave kink",
+    "angle_deg": 11.4,
+    "at_B": [
+     -180.4693,
+     16.9527
+    ],
+    "dev_R0.6_mm": 0.003,
+    "dev_R1.1_mm": 0.0055
+   },
+   {
+    "seg": 33,
+    "kind": "concave arc",
+    "R": 3.301,
+    "sweep_deg": 9.3,
+    "start_B": [
+     -180.4693,
+     16.9527
+    ],
+    "end_B": [
+     -180.6749,
+     16.4557
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "34/35",
+    "kind": "concave kink",
+    "angle_deg": 4.8,
+    "at_B": [
+     -181.501,
+     14.66
+    ],
+    "dev_R0.6_mm": 0.0005,
+    "dev_R1.1_mm": 0.001
+   },
+   {
+    "seg": 35,
+    "kind": "concave arc",
+    "R": 1.3021,
+    "sweep_deg": 11.2,
+    "start_B": [
+     -181.501,
+     14.66
+    ],
+    "end_B": [
+     -181.5776,
+     14.4172
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 36,
+    "kind": "concave arc",
+    "R": 1.2902,
+    "sweep_deg": 13.1,
+    "start_B": [
+     -181.5776,
+     14.4172
+    ],
+    "end_B": [
+     -181.6813,
+     14.1409
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 37,
+    "kind": "concave arc",
+    "R": 1.3599,
+    "sweep_deg": 12.4,
+    "start_B": [
+     -181.6813,
+     14.1409
+    ],
+    "end_B": [
+     -181.7964,
+     13.8692
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 38,
+    "kind": "concave arc",
+    "R": 1.4051,
+    "sweep_deg": 11.8,
+    "start_B": [
+     -181.7964,
+     13.8692
+    ],
+    "end_B": [
+     -181.9197,
+     13.6093
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 39,
+    "kind": "concave arc",
+    "R": 1.4131,
+    "sweep_deg": 11.5,
+    "start_B": [
+     -181.9197,
+     13.6093
+    ],
+    "end_B": [
+     -182.051,
+     13.3586
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 40,
+    "kind": "concave arc",
+    "R": 1.9145,
+    "sweep_deg": 9.9,
+    "start_B": [
+     -182.051,
+     13.3586
+    ],
+    "end_B": [
+     -182.2186,
+     13.0726
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "45/46",
+    "kind": "concave kink",
+    "angle_deg": 6.5,
+    "at_B": [
+     -185.4647,
+     10.7685
+    ],
+    "dev_R0.6_mm": 0.001,
+    "dev_R1.1_mm": 0.0018
+   },
+   {
+    "seg": 47,
+    "kind": "concave arc",
+    "R": 4.4001,
+    "sweep_deg": 6.0,
+    "start_B": [
+     -185.8517,
+     10.6823
+    ],
+    "end_B": [
+     -186.2952,
+     10.5448
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "48/49",
+    "kind": "concave kink",
+    "angle_deg": 10.1,
+    "at_B": [
+     -186.8238,
+     10.5958
+    ],
+    "dev_R0.6_mm": 0.0023,
+    "dev_R1.1_mm": 0.0043
+   },
+   {
+    "seg": "49/50",
+    "kind": "concave kink",
+    "angle_deg": 4.6,
+    "at_B": [
+     -187.0096,
+     10.5884
+    ],
+    "dev_R0.6_mm": 0.0005,
+    "dev_R1.1_mm": 0.0009
+   },
+   {
+    "seg": 50,
+    "kind": "concave arc",
+    "R": 1.055,
+    "sweep_deg": 70.6,
+    "start_B": [
+     -187.0096,
+     10.5884
+    ],
+    "end_B": [
+     -187.9171,
+     9.7715
+    ],
+    "tool": "\u00d81 end mill"
+   },
+   {
+    "seg": "52/53",
+    "kind": "concave kink",
+    "angle_deg": 12.8,
+    "at_B": [
+     -188.1669,
+     9.4221
+    ],
+    "dev_R0.6_mm": 0.0038,
+    "dev_R1.1_mm": 0.0069
+   },
+   {
+    "seg": "59/1",
+    "kind": "concave kink",
+    "angle_deg": 112.9,
+    "at_B": [
+     -193.2278,
+     12.8409
+    ],
+    "dev_R0.6_mm": 0.4856,
+    "dev_R1.1_mm": 0.8904
+   }
+  ],
+  "pocket": [
+   {
+    "feature": "above the catch face",
+    "type": "line",
+    "R": null,
+    "start_B": [
+     -194.6875,
+     14.0783
+    ],
+    "end_B": [
+     -189.1928,
+     14.3182
+    ]
+   },
+   {
+    "feature": "hook tip break 0.05 x 45 deg",
+    "type": "line",
+    "R": null,
+    "start_B": [
+     -189.1731,
+     13.8686
+    ],
+    "end_B": [
+     -189.121,
+     13.8209
+    ]
+   },
+   {
+    "feature": "hook face (catch-face plane)",
+    "type": "line",
+    "R": null,
+    "start_B": [
+     -189.121,
+     13.8209
+    ],
+    "end_B": [
+     -188.9861,
+     13.8268
+    ]
+   },
+   {
+    "feature": "pocket inboard end, full round",
+    "type": "arc",
+    "R": 0.625,
+    "start_B": [
+     -188.9861,
+     13.8268
+    ],
+    "end_B": [
+     -188.9316,
+     12.578
+    ]
+   },
+   {
+    "feature": "deep floor",
+    "type": "line",
+    "R": null,
+    "start_B": [
+     -188.9316,
+     12.578
+    ],
+    "end_B": [
+     -189.861,
+     12.5374
+    ]
+   },
+   {
+    "feature": "shoulder relief",
+    "type": "arc",
+    "R": 0.6,
+    "start_B": [
+     -189.861,
+     12.5374
+    ],
+    "end_B": [
+     -191.0599,
+     12.485
+    ]
+   },
+   {
+    "feature": "shoulder wall",
+    "type": "line",
+    "R": null,
+    "start_B": [
+     -191.0599,
+     12.485
+    ],
+    "end_B": [
+     -191.073,
+     12.7847
+    ]
+   },
+   {
+    "feature": "tip-floor edge chamfer",
+    "type": "line",
+    "R": null,
+    "start_B": [
+     -191.073,
+     12.7847
+    ],
+    "end_B": [
+     -191.2294,
+     12.9281
+    ]
+   },
+   {
+    "feature": "tip floor",
+    "type": "line",
+    "R": null,
+    "start_B": [
+     -191.2294,
+     12.9281
+    ],
+    "end_B": [
+     -194.6308,
+     12.7796
+    ]
+   }
+  ]
+ },
+ "trigger": {
+  "closing_R0.59": [],
+  "closing_R1.09": [
+   {
+    "area_mm2": 0.0271,
+    "depth_mm": 0.017,
+    "B_box": [
+     -211.96,
+     5.8,
+     -206.85,
+     7.48
+    ]
+   },
+   {
+    "area_mm2": 0.0438,
+    "depth_mm": 0.032,
+    "B_box": [
+     -201.32,
+     -3.15,
+     -199.35,
+     -2.09
+    ]
+   },
+   {
+    "area_mm2": 0.1777,
+    "depth_mm": 0.203,
+    "B_box": [
+     -198.52,
+     -2.11,
+     -196.7,
+     0.56
+    ]
+   },
+   {
+    "area_mm2": 0.0061,
+    "depth_mm": 0.008,
+    "B_box": [
+     -212.78,
+     -11.45,
+     -211.51,
+     -10.86
+    ]
+   },
+   {
+    "area_mm2": 0.0017,
+    "depth_mm": 0.003,
+    "B_box": [
+     -218.54,
+     -40.05,
+     -213.53,
+     -13.44
+    ]
+   }
+  ],
+  "outer_outline": [
+   {
+    "seg": 9,
+    "kind": "concave arc",
+    "R": 1.2789,
+    "sweep_deg": 12.3,
+    "start_B": [
+     -199.2214,
+     -1.8237
+    ],
+    "end_B": [
+     -199.3474,
+     -2.0675
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 10,
+    "kind": "concave arc",
+    "R": 2.8539,
+    "sweep_deg": 10.8,
+    "start_B": [
+     -199.3474,
+     -2.0675
+    ],
+    "end_B": [
+     -199.5106,
+     -2.5768
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "10/11",
+    "kind": "concave kink",
+    "angle_deg": 4.2,
+    "at_B": [
+     -199.5106,
+     -2.5768
+    ],
+    "dev_R0.6_mm": 0.0004,
+    "dev_R1.1_mm": 0.0007
+   },
+   {
+    "seg": 11,
+    "kind": "concave arc",
+    "R": 1.0515,
+    "sweep_deg": 105.6,
+    "start_B": [
+     -199.5106,
+     -2.5768
+    ],
+    "end_B": [
+     -201.1616,
+     -2.8785
+    ],
+    "tool": "\u00d81 end mill"
+   },
+   {
+    "seg": "13/14",
+    "kind": "concave kink",
+    "angle_deg": 16.7,
+    "at_B": [
+     -201.5869,
+     -2.6348
+    ],
+    "dev_R0.6_mm": 0.0064,
+    "dev_R1.1_mm": 0.0118
+   },
+   {
+    "seg": 14,
+    "kind": "concave arc",
+    "R": 3.3289,
+    "sweep_deg": 44.7,
+    "start_B": [
+     -201.5869,
+     -2.6348
+    ],
+    "end_B": [
+     -204.0007,
+     -1.871
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "15/16",
+    "kind": "concave kink",
+    "angle_deg": 5.4,
+    "at_B": [
+     -204.3289,
+     -1.6142
+    ],
+    "dev_R0.6_mm": 0.0007,
+    "dev_R1.1_mm": 0.0012
+   },
+   {
+    "seg": "16/17",
+    "kind": "concave kink",
+    "angle_deg": 3.0,
+    "at_B": [
+     -204.5624,
+     -1.3931
+    ],
+    "dev_R0.6_mm": 0.0002,
+    "dev_R1.1_mm": 0.0004
+   },
+   {
+    "seg": 17,
+    "kind": "concave arc",
+    "R": 3.3017,
+    "sweep_deg": 66.2,
+    "start_B": [
+     -204.5624,
+     -1.3931
+    ],
+    "end_B": [
+     -205.2196,
+     2.1554
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "18/19",
+    "kind": "concave kink",
+    "angle_deg": 4.2,
+    "at_B": [
+     -204.5606,
+     5.3137
+    ],
+    "dev_R0.6_mm": 0.0004,
+    "dev_R1.1_mm": 0.0007
+   },
+   {
+    "seg": 19,
+    "kind": "concave arc",
+    "R": 3.3053,
+    "sweep_deg": 25.9,
+    "start_B": [
+     -204.5606,
+     5.3137
+    ],
+    "end_B": [
+     -204.0329,
+     6.6982
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "20/21",
+    "kind": "concave kink",
+    "angle_deg": 14.3,
+    "at_B": [
+     -204.093,
+     6.8459
+    ],
+    "dev_R0.6_mm": 0.0047,
+    "dev_R1.1_mm": 0.0086
+   },
+   {
+    "seg": 28,
+    "kind": "concave arc",
+    "R": 12.1187,
+    "sweep_deg": 3.9,
+    "start_B": [
+     -206.8476,
+     7.5084
+    ],
+    "end_B": [
+     -206.8793,
+     6.6846
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "28/29",
+    "kind": "concave kink",
+    "angle_deg": 5.3,
+    "at_B": [
+     -206.8793,
+     6.6846
+    ],
+    "dev_R0.6_mm": 0.0006,
+    "dev_R1.1_mm": 0.0012
+   },
+   {
+    "seg": 29,
+    "kind": "concave arc",
+    "R": 1.0531,
+    "sweep_deg": 87.5,
+    "start_B": [
+     -206.8793,
+     6.6846
+    ],
+    "end_B": [
+     -208.0417,
+     5.8027
+    ],
+    "tool": "\u00d81 end mill"
+   },
+   {
+    "seg": 31,
+    "kind": "concave arc",
+    "R": 1.0482,
+    "sweep_deg": 76.7,
+    "start_B": [
+     -211.0043,
+     5.8797
+    ],
+    "end_B": [
+     -211.9706,
+     6.7522
+    ],
+    "tool": "\u00d81 end mill"
+   },
+   {
+    "seg": "33/34",
+    "kind": "concave kink",
+    "angle_deg": 8.4,
+    "at_B": [
+     -212.4199,
+     7.9578
+    ],
+    "dev_R0.6_mm": 0.0016,
+    "dev_R1.1_mm": 0.003
+   },
+   {
+    "seg": "34/35",
+    "kind": "concave kink",
+    "angle_deg": 9.3,
+    "at_B": [
+     -212.7727,
+     8.4792
+    ],
+    "dev_R0.6_mm": 0.002,
+    "dev_R1.1_mm": 0.0036
+   },
+   {
+    "seg": 48,
+    "kind": "concave arc",
+    "R": 14.0331,
+    "sweep_deg": 4.1,
+    "start_B": [
+     -218.9074,
+     8.6239
+    ],
+    "end_B": [
+     -219.4966,
+     7.8195
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 49,
+    "kind": "concave arc",
+    "R": 1.8903,
+    "sweep_deg": 20.1,
+    "start_B": [
+     -219.4966,
+     7.8195
+    ],
+    "end_B": [
+     -219.9995,
+     7.3906
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "50/51",
+    "kind": "concave kink",
+    "angle_deg": 10.9,
+    "at_B": [
+     -220.2318,
+     7.2609
+    ],
+    "dev_R0.6_mm": 0.0027,
+    "dev_R1.1_mm": 0.005
+   },
+   {
+    "seg": 52,
+    "kind": "concave arc",
+    "R": 1.828,
+    "sweep_deg": 18.3,
+    "start_B": [
+     -220.5316,
+     7.1619
+    ],
+    "end_B": [
+     -221.1104,
+     7.0935
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 53,
+    "kind": "concave arc",
+    "R": 3.2738,
+    "sweep_deg": 12.3,
+    "start_B": [
+     -221.1104,
+     7.0935
+    ],
+    "end_B": [
+     -221.805,
+     7.1971
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "55/56",
+    "kind": "concave kink",
+    "angle_deg": 8.7,
+    "at_B": [
+     -226.408,
+     7.9315
+    ],
+    "dev_R0.6_mm": 0.0017,
+    "dev_R1.1_mm": 0.0032
+   },
+   {
+    "seg": "59/60",
+    "kind": "concave kink",
+    "angle_deg": 11.4,
+    "at_B": [
+     -226.5446,
+     5.7679
+    ],
+    "dev_R0.6_mm": 0.003,
+    "dev_R1.1_mm": 0.0055
+   },
+   {
+    "seg": "60/61",
+    "kind": "concave kink",
+    "angle_deg": 7.3,
+    "at_B": [
+     -222.0677,
+     1.8839
+    ],
+    "dev_R0.6_mm": 0.0012,
+    "dev_R1.1_mm": 0.0022
+   },
+   {
+    "seg": "61/62",
+    "kind": "concave kink",
+    "angle_deg": 4.5,
+    "at_B": [
+     -221.7732,
+     1.5538
+    ],
+    "dev_R0.6_mm": 0.0005,
+    "dev_R1.1_mm": 0.0008
+   },
+   {
+    "seg": 62,
+    "kind": "concave arc",
+    "R": 1.6878,
+    "sweep_deg": 31.3,
+    "start_B": [
+     -221.7732,
+     1.5538
+    ],
+    "end_B": [
+     -221.436,
+     0.707
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 63,
+    "kind": "concave arc",
+    "R": 1.6643,
+    "sweep_deg": 23.3,
+    "start_B": [
+     -221.436,
+     0.707
+    ],
+    "end_B": [
+     -221.396,
+     0.0338
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "66/67",
+    "kind": "concave kink",
+    "angle_deg": 3.5,
+    "at_B": [
+     -221.2451,
+     -5.4717
+    ],
+    "dev_R0.6_mm": 0.0003,
+    "dev_R1.1_mm": 0.0005
+   },
+   {
+    "seg": 67,
+    "kind": "concave arc",
+    "R": 2.3342,
+    "sweep_deg": 25.2,
+    "start_B": [
+     -221.2451,
+     -5.4717
+    ],
+    "end_B": [
+     -221.4214,
+     -6.4741
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 68,
+    "kind": "concave arc",
+    "R": 2.3235,
+    "sweep_deg": 14.1,
+    "start_B": [
+     -221.4214,
+     -6.4741
+    ],
+    "end_B": [
+     -221.6755,
+     -6.9837
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 69,
+    "kind": "concave arc",
+    "R": 1.9578,
+    "sweep_deg": 32.4,
+    "start_B": [
+     -221.6755,
+     -6.9837
+    ],
+    "end_B": [
+     -222.4869,
+     -7.7197
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "76/77",
+    "kind": "concave kink",
+    "angle_deg": 3.6,
+    "at_B": [
+     -231.849,
+     -16.4184
+    ],
+    "dev_R0.6_mm": 0.0003,
+    "dev_R1.1_mm": 0.0005
+   },
+   {
+    "seg": "78/79",
+    "kind": "concave kink",
+    "angle_deg": 11.6,
+    "at_B": [
+     -234.1497,
+     -18.6433
+    ],
+    "dev_R0.6_mm": 0.0031,
+    "dev_R1.1_mm": 0.0057
+   },
+   {
+    "seg": "80/81",
+    "kind": "concave kink",
+    "angle_deg": 7.6,
+    "at_B": [
+     -234.1554,
+     -19.827
+    ],
+    "dev_R0.6_mm": 0.0013,
+    "dev_R1.1_mm": 0.0024
+   },
+   {
+    "seg": 107,
+    "kind": "concave arc",
+    "R": 27.2293,
+    "sweep_deg": 2.8,
+    "start_B": [
+     -215.0606,
+     -37.671
+    ],
+    "end_B": [
+     -215.6987,
+     -36.4917
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 108,
+    "kind": "concave arc",
+    "R": 49.7516,
+    "sweep_deg": 1.9,
+    "start_B": [
+     -215.6987,
+     -36.4917
+    ],
+    "end_B": [
+     -216.4159,
+     -34.971
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 109,
+    "kind": "concave arc",
+    "R": 52.0042,
+    "sweep_deg": 2.0,
+    "start_B": [
+     -216.4159,
+     -34.971
+    ],
+    "end_B": [
+     -217.078,
+     -33.2869
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 110,
+    "kind": "concave arc",
+    "R": 21.2024,
+    "sweep_deg": 7.5,
+    "start_B": [
+     -217.078,
+     -33.2869
+    ],
+    "end_B": [
+     -217.8487,
+     -30.6058
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 111,
+    "kind": "concave arc",
+    "R": 17.2064,
+    "sweep_deg": 8.4,
+    "start_B": [
+     -217.8487,
+     -30.6058
+    ],
+    "end_B": [
+     -218.3028,
+     -28.1295
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 112,
+    "kind": "concave arc",
+    "R": 11.8859,
+    "sweep_deg": 5.0,
+    "start_B": [
+     -218.3028,
+     -28.1295
+    ],
+    "end_B": [
+     -218.4284,
+     -27.1102
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 113,
+    "kind": "concave arc",
+    "R": 48.1014,
+    "sweep_deg": 2.0,
+    "start_B": [
+     -218.4284,
+     -27.1102
+    ],
+    "end_B": [
+     -218.5362,
+     -25.3983
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 114,
+    "kind": "concave arc",
+    "R": 54.7925,
+    "sweep_deg": 2.0,
+    "start_B": [
+     -218.5362,
+     -25.3983
+    ],
+    "end_B": [
+     -218.5228,
+     -23.5272
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 115,
+    "kind": "concave arc",
+    "R": 17.9615,
+    "sweep_deg": 5.9,
+    "start_B": [
+     -218.5228,
+     -23.5272
+    ],
+    "end_B": [
+     -218.3618,
+     -21.6818
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 116,
+    "kind": "concave arc",
+    "R": 10.515,
+    "sweep_deg": 5.6,
+    "start_B": [
+     -218.3618,
+     -21.6818
+    ],
+    "end_B": [
+     -218.2314,
+     -20.6587
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 117,
+    "kind": "concave arc",
+    "R": 38.4845,
+    "sweep_deg": 2.5,
+    "start_B": [
+     -218.2314,
+     -20.6587
+    ],
+    "end_B": [
+     -217.9186,
+     -18.9847
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 118,
+    "kind": "concave arc",
+    "R": 20.6198,
+    "sweep_deg": 7.6,
+    "start_B": [
+     -217.9186,
+     -18.9847
+    ],
+    "end_B": [
+     -217.1735,
+     -16.3692
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 119,
+    "kind": "concave arc",
+    "R": 8.931,
+    "sweep_deg": 6.0,
+    "start_B": [
+     -217.1735,
+     -16.3692
+    ],
+    "end_B": [
+     -216.8666,
+     -15.4876
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 120,
+    "kind": "concave arc",
+    "R": 47.3391,
+    "sweep_deg": 2.1,
+    "start_B": [
+     -216.8666,
+     -15.4876
+    ],
+    "end_B": [
+     -216.176,
+     -13.8754
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "120/121",
+    "kind": "concave kink",
+    "angle_deg": 5.6,
+    "at_B": [
+     -216.176,
+     -13.8754
+    ],
+    "dev_R0.6_mm": 0.0007,
+    "dev_R1.1_mm": 0.0013
+   },
+   {
+    "seg": 121,
+    "kind": "concave arc",
+    "R": 1.1069,
+    "sweep_deg": 38.2,
+    "start_B": [
+     -216.176,
+     -13.8754
+    ],
+    "end_B": [
+     -215.6341,
+     -13.3929
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "122/123",
+    "kind": "concave kink",
+    "angle_deg": 7.4,
+    "at_B": [
+     -215.0626,
+     -12.7784
+    ],
+    "dev_R0.6_mm": 0.0013,
+    "dev_R1.1_mm": 0.0023
+   },
+   {
+    "seg": 123,
+    "kind": "concave arc",
+    "R": 17.4421,
+    "sweep_deg": 3.9,
+    "start_B": [
+     -215.0626,
+     -12.7784
+    ],
+    "end_B": [
+     -214.1156,
+     -12.0519
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "123/124",
+    "kind": "concave kink",
+    "angle_deg": 6.1,
+    "at_B": [
+     -214.1156,
+     -12.0519
+    ],
+    "dev_R0.6_mm": 0.0009,
+    "dev_R1.1_mm": 0.0016
+   },
+   {
+    "seg": 124,
+    "kind": "concave arc",
+    "R": 9.4415,
+    "sweep_deg": 4.5,
+    "start_B": [
+     -214.1156,
+     -12.0519
+    ],
+    "end_B": [
+     -213.4592,
+     -11.7151
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "124/125",
+    "kind": "concave kink",
+    "angle_deg": 5.1,
+    "at_B": [
+     -213.4592,
+     -11.7151
+    ],
+    "dev_R0.6_mm": 0.0006,
+    "dev_R1.1_mm": 0.0011
+   },
+   {
+    "seg": "126/127",
+    "kind": "concave kink",
+    "angle_deg": 13.5,
+    "at_B": [
+     -212.5811,
+     -11.2033
+    ],
+    "dev_R0.6_mm": 0.0042,
+    "dev_R1.1_mm": 0.0077
+   },
+   {
+    "seg": "127/128",
+    "kind": "concave kink",
+    "angle_deg": 11.2,
+    "at_B": [
+     -212.4278,
+     -11.0636
+    ],
+    "dev_R0.6_mm": 0.0029,
+    "dev_R1.1_mm": 0.0053
+   },
+   {
+    "seg": "128/129",
+    "kind": "concave kink",
+    "angle_deg": 4.6,
+    "at_B": [
+     -212.2752,
+     -10.9714
+    ],
+    "dev_R0.6_mm": 0.0005,
+    "dev_R1.1_mm": 0.0009
+   },
+   {
+    "seg": 129,
+    "kind": "concave arc",
+    "R": 1.0756,
+    "sweep_deg": 43.4,
+    "start_B": [
+     -212.2752,
+     -10.9714
+    ],
+    "end_B": [
+     -211.4819,
+     -10.8994
+    ],
+    "tool": "\u00d81 end mill"
+   },
+   {
+    "seg": 133,
+    "kind": "concave arc",
+    "R": 1.2464,
+    "sweep_deg": 21.4,
+    "start_B": [
+     -196.9974,
+     -4.645
+    ],
+    "end_B": [
+     -196.62,
+     -4.3785
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "135/136",
+    "kind": "concave kink",
+    "angle_deg": 14.6,
+    "at_B": [
+     -194.0286,
+     -2.4133
+    ],
+    "dev_R0.6_mm": 0.0049,
+    "dev_R1.1_mm": 0.009
+   },
+   {
+    "seg": "137/138",
+    "kind": "concave kink",
+    "angle_deg": 16.9,
+    "at_B": [
+     -194.3341,
+     -1.8527
+    ],
+    "dev_R0.6_mm": 0.0066,
+    "dev_R1.1_mm": 0.0121
+   },
+   {
+    "seg": 138,
+    "kind": "concave arc",
+    "R": 3.3012,
+    "sweep_deg": 61.6,
+    "start_B": [
+     -194.3341,
+     -1.8527
+    ],
+    "end_B": [
+     -196.7009,
+     0.5591
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": "138/1",
+    "kind": "concave kink",
+    "angle_deg": 31.5,
+    "at_B": [
+     -196.7009,
+     0.5591
+    ],
+    "dev_R0.6_mm": 0.0234,
+    "dev_R1.1_mm": 0.0429
+   }
+  ]
+ },
+ "sear": {
+  "closing_R0.59": [
+   {
+    "area_mm2": 0.0076,
+    "depth_mm": 0.044,
+    "B_box": [
+     -202.68,
+     3.54,
+     -202.34,
+     3.8
+    ]
+   },
+   {
+    "area_mm2": 0.0075,
+    "depth_mm": 0.045,
+    "B_box": [
+     -198.89,
+     0.79,
+     -198.72,
+     1.2
+    ]
+   }
+  ],
+  "closing_R0.49": [
+   {
+    "area_mm2": 0.0056,
+    "depth_mm": 0.038,
+    "B_box": [
+     -202.64,
+     3.55,
+     -202.36,
+     3.77
+    ]
+   },
+   {
+    "area_mm2": 0.0055,
+    "depth_mm": 0.038,
+    "B_box": [
+     -198.89,
+     0.83,
+     -198.75,
+     1.17
+    ]
+   }
+  ],
+  "outer_outline": [
+   {
+    "seg": 3,
+    "kind": "concave arc",
+    "R": 9.3984,
+    "sweep_deg": 37.7,
+    "start_B": [
+     -197.6214,
+     2.6801
+    ],
+    "end_B": [
+     -193.5164,
+     7.152
+    ],
+    "tool": "\u00d82 end mill"
+   },
+   {
+    "seg": 8,
+    "kind": "concave arc",
+    "R": 1.0558,
+    "sweep_deg": 74.0,
+    "start_B": [
+     -196.7383,
+     13.6025
+    ],
+    "end_B": [
+     -197.9158,
+     13.122
+    ],
+    "tool": "\u00d81 end mill"
+   },
+   {
+    "seg": 12,
+    "kind": "concave arc",
+    "R": 1.0532,
+    "sweep_deg": 96.6,
+    "start_B": [
+     -200.5432,
+     9.0222
+    ],
+    "end_B": [
+     -200.1916,
+     7.4861
+    ],
+    "tool": "\u00d81 end mill"
+   },
+   {
+    "seg": "13/14",
+    "kind": "concave kink",
+    "angle_deg": 45.3,
+    "at_B": [
+     -202.465,
+     3.5899
+    ],
+    "dev_R0.6_mm": 0.0501,
+    "dev_R1.1_mm": 0.0919
+   },
+   {
+    "seg": "15/1",
+    "kind": "concave kink",
+    "angle_deg": 48.1,
+    "at_B": [
+     -198.8872,
+     1.0151
+    ],
+    "dev_R0.6_mm": 0.057,
+    "dev_R1.1_mm": 0.1046
+   }
+  ]
+ }
+}
