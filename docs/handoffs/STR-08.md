@@ -28,7 +28,8 @@ It also replaces the SUP 2026-12-02 03:35 line in `run2/specs/CAD-B.md`, where t
 - **Tip axial path: positive end stop (blind slot, limb 3.0 shorter)** (alternatives: friction by interference, a PSA tape on
   the grip). A clearance fit grips with 0 N; friction alone needs 0.20 to 0.23 mm interference that bends the 2.0 mm walls to
   210 to 244 MPa (yield 276, `assumed`); a PSA creeps (audit F1). The stop carries 367 N worst at 3.7 MPa and moves nothing else.
-- **Exit edges R 1.5** (alternatives sharp, R 1.0): 159 / 195 / 865 MPa upper bound, worst case; R 1.5 fits the 2.0 mm wall.
+- **Exit edges R 1.5** (alternatives sharp, R 1.0): 159 / 195 / 865 MPa, an `assumed` hand-statics upper bound (rigid slot,
+  line contact) on the `simulated` exit loads, worst case (clamp_edge.md table P8); R 1.5 fits the 2.0 mm wall.
 - **No root tape, apex not lowered** (alternative: Run 1's 0.08 mm polyimide, −14 % pressure). Its PSA under a sliding line
   contact is unproven; it moves to the coupon test (section 6) as an option.
 - **M3x8 (CAD-13) unchanged**: the head seats on 6061 and the tip stays ≥ 1.305 mm from the tension face in every case.
