@@ -65,7 +65,8 @@
     "The revision B drawing shows exactly NUT-QUOTE section 4.2: the views, the four toleranced dimensions with their values, the five notes word for word, the title block; no other dimension, GD&T, finish symbol, detail view or process note.",
     "The SLDPRT, the STEP and the DXF are unchanged; title and file names unchanged.",
     "The exported PDF was read back and every value checked against section 4.2 in docs/handoffs/CAD-NUTDWG.md.",
-    "Five or fewer SolidWorks documents open at any time; zero rebuild errors in the drawing."
+    "Five or fewer SolidWorks documents open at any time; zero rebuild errors in the drawing.",
+    "Quotes/TriggerNut/ORDER_SHEET.md exists (form fields from NUT-QUOTE, files to upload, quantities 3 and 5, arrival checks); nothing was uploaded or sent to any shop."
    ]
   },
   {
@@ -419,9 +420,10 @@
     "CAD-B",
     "TENS-OPT",
     "CAD-TOOLS",
-    "CAD-FIX"
+    "CAD-FIX",
+    "TENS-ROOT"
    ],
-   "spec": "run2/specs/CAD-A.md (last section 'Split into three sessions' first), then docs/cad/CAD-A.md and docs/handoffs/CAD-A.md (the cam session), docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6.",
+   "spec": "run2/specs/CAD-A.md (last section 'Split into three sessions' first), then docs/cad/CAD-A.md and docs/handoffs/CAD-A.md (the cam session), docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6. TENS-ROOT's handoff (docs/handoffs/TENS-ROOT.md) gives the Tensioner root and wing outline; where it differs from TENS-OPT's change list, TENS-ROOT wins.",
    "title": "SolidWorks: strings and cable anchors on the pick's poses",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors, sketches fully defined with design-intent dimensions.",
@@ -861,6 +863,255 @@
     "docs/handoffs/TWIN-PLAN_tasks.json: ready-to-queue task entries in QUEUE.json's shape, non-SolidWorks first, at most one small late SolidWorks task.",
     "The plan reuses the validated sims (the viewer is not a new physics engine) and includes a consistency test; parts with no stress model are shown as 'no model', never with a guessed colour.",
     "No code changed apart from the two output files."
+   ]
+  },
+  {
+   "id": "TWIN-1",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_golden.py tests/test_gabriel_limits.py px2_twin/twin px2_twin/sims/shot_dynamics/test_sim.py",
+   "title": "Twin build: the picked build (cam D, 30 x 5 limbs, final trigger) runs through all sims in one call, reproducing STR-03 and BAL-04",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-1' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: docs/handoffs/STR-03.md, docs/handoffs/BAL-04.md, px2_twin/sims/string_opt/build_pick.py, px2_twin/sims/shot_dynamics/after_shot_pick.py, docs/trigger_nut/tn_latch.py.",
+   "acceptance": [
+    "px2_twin/twin/build.py run_build('p2_pick') returns a TwinResult for the picked build from data/twin/builds/p2_pick.json; TwinEngine is not edited; the only edit to an existing file is the additive cam_polylines=None argument of ShotDynamicsSim.run (default unchanged, version bumped).",
+    "Test reads docs/strings/build_pick_metrics.json and docs/ballistics/after_shot_pick.json and finds the same values from run_build: stored energy, latched / hook / rear-stop / hand forces within 1e-6 relative (or the file's stored precision); E_shot, and speed, Tp, Ts, axle, clamp for 154 / 250 / 400 gr and dry fire within 1e-3 relative.",
+    "TwinEngine().run on frozen_2026_11_29 and cad_baseline is byte-identical before and after; no existing test edited.",
+    "CycleModel.from_result(run_build('p2_pick')) builds; docs/handoffs/TWIN-1.md lists the seams, every check that is not PASS with one line each, the latch state on the pick (nothing tuned), cold and cached run times, and a Decisions section."
+   ]
+  },
+  {
+   "id": "TWIN-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cycle_contract.py tests/test_api.py px2_twin/web/3d/test_viewer3d.py",
+   "title": "3D viewer reads cycle contract v1 (POST /api/cycle) and plays it smoothly: play, speed, phase chips, 3D force arrows with a scale legend",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-2' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: px2_twin/web/3d/README.md, docs/core/cycle_contract.md.",
+   "acceptance": [
+    "The viewer loads contract v1 and plays every simulated phase of the default preset with no console error; unsimulated segments say 'no simulation'; assumed / mirrored / held items keep their on-screen marks.",
+    "Numbers on screen are values of one payload sample (no interpolated numbers); window.PX2V.readouts() and sampleIndex() exist; the headless self-test shows readouts() equal to the payload sample at three indices and the arrow legend equal to the arrows' length per N.",
+    "A pytest on the payload the viewer loads checks every field the reader uses; all existing tests of px2_twin/web/3d/test_viewer3d.py pass unchanged.",
+    "Files owned as in the section; preset / overrides / embed behaviour and the 2D app unchanged; README updated; docs/handoffs/TWIN-2.md with a Decisions section."
+   ]
+  },
+  {
+   "id": "TWIN-3",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_twin_partmap.py px2_twin/web/3d/test_viewer3d.py",
+   "title": "Part map tool: every CAD mesh node mapped to a sim body, with each moving part's pose in the mesh (re-runnable for any new export)",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-3' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: section 4; px2_twin/web/3d/README.md; tools/mesh_pipeline.py; px2_twin/core/cycle_adapters.py parts().",
+   "acceptance": [
+    "python -m tools.twin_partmap --mesh px2_2026-11-15 writes px2_twin/web/3d/twin/partmap_px2_2026-11-15.json covering all 191 nodes exactly once (moving parts, limbs with their shape ids, string bodies to hide with diameters, static, unassigned); --check exits 1 on a stale map.",
+    "Lever, midarm, carriage, both cams and both limb-tip groups are animated: true with their reference points landing on mesh features within 0.5 mm (tested); any part that is not is written animated: false with the reason and named in the handoff.",
+    "The name rules are one table; a unit test on a renamed synthetic manifest shows a new export needs only that table.",
+    "No existing file edited; docs/handoffs/TWIN-3.md gives the table part / node count / residual and a Decisions section."
+   ]
+  },
+  {
+   "id": "TWIN-4",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py px2_twin/effort",
+   "title": "Effort model: utilisation (stress / allowable) per part from the handoffs' own numbers, scaled by the sim load; parts with no model listed",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-4' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: section 5; docs/handoffs/AS-SIZE.md, STR-08.md, STR-16.md, TRIG-CHK1.md, TRIG-CHK2.md, TRIG-MFG.md, TRIG-NUT.md and the JSON files under docs/as_size, docs/strings, docs/trigger_nut.",
+   "acceptance": [
+    "px2_twin/effort (model.py, rows.json, test_effort.py): each row has part, CAD product patterns, check, load name, k, exponent n, allowable and its basis, material, source file and key, tag, valid_for; k is derived in the test from the source JSON where one exists.",
+    "For every row, the function fed the handoff's load returns the handoff's stress and margin to the printed precision (AS-SIZE table 2: all five load cases per row); no allowable differs from the handoff's; the limb row is 1.00 at 0.770 % strain.",
+    "A row whose load is missing returns no value (never zero); parts_without_model lists at least midarm, lever, slotted body plates, riser limb pocket, BoltGuide and bolt, each with the reason.",
+    "No existing file edited, no threshold changed; docs/twin/effort_model.md (the table and the no-model list) and docs/handoffs/TWIN-4.md with a Decisions section."
+   ]
+  },
+  {
+   "id": "TWIN-5",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-1"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_cycle_contract.py tests/test_trajectory_continuity.py tests/test_api.py px2_twin/twin px2_twin/sims/shot_dynamics/test_sim.py",
+   "title": "Shot in the cycle contract (1.2.0, additive): launch and after-shot from shot_dynamics, bolt pose, dry-fire mode, string / cable / tip forces as arrows",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-5' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: section 3.1; docs/core/cycle_contract.md; px2_twin/sims/shot_dynamics/schema.py (TimelineSample); docs/handoffs/TWIN-1.md.",
+   "acceptance": [
+    "launch and after_shot samples are shot_dynamics timeline samples re-indexed (never recomputed): new tests show every native sample equal to its source sample; dry fire ends at the brace crossing with no bolt; the release-to-launch seam is reported as a Seam.",
+    "Forces string_tension, cable_tension, pin_load and tip_on_limb per side exist in loading and in the shot with source, provenance and basis; the right side is marked mirrored.",
+    "All 27 existing tests of tests/test_cycle_contract.py pass unchanged; the schema file is regenerated; POST /api/cycle answers as before for callers that do not ask for the shot; everything before launch is unchanged sample for sample on frozen_2026_11_29 and cad_baseline.",
+    "On run_build('p2_pick') the launch samples hold the BAL-04 peaks within the 50 us timeline resolution (difference stated); docs/handoffs/TWIN-5.md lists what is still missing and a Decisions section."
+   ]
+  },
+  {
+   "id": "TWIN-6",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-5"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_api.py tests/test_cycle_contract.py px2_twin/twin",
+   "title": "Twin API: GET /api/twin/builds, POST /api/twin/timeline (bolt mass, dry fire, string EA) with live shot re-run on the cached build, warm-up and cache",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-6' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1.",
+   "acceptance": [
+    "tests/test_twin_api.py: answers for 154 / 250 / 400 gr and dry fire equal run_build + CycleModel computed directly; a new mass (300 gr) equals a direct shot_dynamics simulate call; changing bolt_gr changes no sample before launch.",
+    "The service contains no physics (calls the sims and the adapter only); bolt mass 100-600 gr, EA one of 75 / 300 / 1200 kN; one solve at a time; memory and disk cache under scratch/twin_cache/.",
+    "Warm request for a cached mass under 1 s, a new mass under 10 s on this PC (measured, in the handoff); the server warms the default build in the background and answers 202 with progress until ready.",
+    "Existing routes and defaults unchanged, tests/test_api.py passes unchanged; docs/handoffs/TWIN-6.md with a Decisions section."
+   ]
+  },
+  {
+   "id": "TWIN-7",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-2",
+    "TWIN-3"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_partmap.py px2_twin/web/3d",
+   "title": "The CAD parts move with the simulation: rigid parts by pose delta, limbs as deformed meshes on the sim centreline, strings and cables as tubes",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-7' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: section 4; docs/handoffs/TWIN-2.md, docs/handoffs/TWIN-3.md.",
+   "acceptance": [
+    "px2_twin/web/3d/animate.js moves every animated part of the part map by pose(u) o cad_pose^-1; test_animate.py computes expected positions in Python (cycle.place_rigid) and the headless self-test matches them within 0.01 mm through window.PX2V.partMatrix.",
+    "Limb meshes follow the sim centreline (root vertices fixed within 0.05 mm, feature points at full draw within 0.5 mm of the sim's); CAD string bodies hidden and replaced by tubes along the contract shapes; assumed / mirrored shapes keep their marks.",
+    "A badge names the mesh set and says whether it matches the build; parts with animated: false stay static with a mark.",
+    "Whole loading sequence plays with no console error and no jump beyond the reported seams; render_checks.py writes brace, half draw, full draw, latched and stowed screenshots; existing self-test steps pass; docs/handoffs/TWIN-7.md."
+   ]
+  },
+  {
+   "id": "TWIN-8",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-4",
+    "TWIN-6"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_twin_api.py px2_twin/effort px2_twin/twin",
+   "title": "Effort per part in every timeline sample, and the end-to-end consistency test (API numbers = sims, effort = handoffs)",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-8' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: sections 3.3 and 5; docs/handoffs/TWIN-4.md, docs/handoffs/TWIN-6.md, docs/handoffs/AS-SIZE.md.",
+   "acceptance": [
+    "POST /api/twin/timeline carries effort[part] = {u, row, stress, allowable, tag} per sample, the rows table, the per-part peak with its sample, and the no-model list; a row is evaluated only where its valid_for matches.",
+    "tests/test_twin_consistency.py: every scalar and force in the answer equals the sim output named in its source; the effort at the 154 gr peak and in dry fire at EA 300 and 1200 kN equals AS-SIZE's table for each part; no part has an effort without a row.",
+    "No stress, allowable or factor is introduced here: only the name map from sample fields to load names (one table).",
+    "docs/handoffs/TWIN-8.md: governing part and peak utilisation for 154 / 250 / 400 gr and dry fire next to the AS-SIZE figure, and a Decisions section."
+   ]
+  },
+  {
+   "id": "TWIN-9",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-6",
+    "TWIN-7"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_api.py px2_twin/web/3d",
+   "title": "Shot mode in the viewer on the picked build: slow motion in real ms, bolt-mass slider that re-runs the shot, dry-fire switch, string-stiffness choice, read-out HUD",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-9' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: docs/handoffs/TWIN-6.md, docs/handoffs/TWIN-7.md.",
+   "acceptance": [
+    "Build selector (default p2_pick); Load, Shoot, Load-and-shoot; loading labelled 'not to time scale', the shot shown with its slow-motion factor and time since release; bolt drawn from the bolt sim's design data at the payload pose.",
+    "Bolt slider (154 / 250 / 400 gr marked) makes one API call on release and shows 'computing'; dry-fire switch hides the bolt and shows a warning chip; EA 75 / 300 / 1200 kN marked assumed.",
+    "HUD shows payload fields only, with unit and provenance: draw and hand force, stored energy, time, bolt speed, kinetic energy, efficiency, Tp, Ts, axle and tip loads (now and peak), limb strain, checks summary; event marks on the timeline.",
+    "Self-test: slider to 300 gr gives HUD speed equal to the API's v_bolt_mps; readouts() equals the payload at three launch samples; screenshots of release, mid-stroke, exit and stop peak for 154 gr, 400 gr and dry fire; docs/handoffs/TWIN-9.md lists every display-only unit conversion."
+   ]
+  },
+  {
+   "id": "TWIN-10",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-8",
+    "TWIN-9"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py px2_twin/web/3d",
+   "title": "Parts coloured by effort with a legend and grey 'no model' parts, part detail panel with sources, complete force arrows with toggles",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-10' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: section 5; docs/handoffs/TWIN-8.md, docs/handoffs/TWIN-9.md.",
+   "acceptance": [
+    "Colour = the payload's utilisation per part (modes 'now' and 'peak of this shot'), legend with 0 / 0.5 / 1.0 and 'stress / allowable', a distinct over-limit colour above 1.0, neutral grey with a 'no model' tag for parts without a row; never a guessed colour.",
+    "Clicking a part lists its rows (check, load now, stress, allowable, utilisation, source, tag) and the scaling note; a grey part says 'no model' and what it would take.",
+    "Force arrows for string and cable tensions, tip, axle, hook and nut loads, latch contacts, slot normals, midarm, hand and trigger finger, with per-family toggles and one scale legend.",
+    "Self-test: displayed utilisation equals the payload's effort at three samples and a no-row part is in the no-model state; at the 154 gr stop peak the cam shows AS-SIZE's post-root utilisation (0.75) and in dry fire at EA 1200 it is over 1; screenshots committed; docs/handoffs/TWIN-10.md."
+   ]
+  },
+  {
+   "id": "TWIN-11",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-10"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_api.py px2_twin/web/3d",
+   "title": "Twin polish: camera presets and follow-the-bolt, lighting and HUD layout, phone layout, first-load progress, how-to, screenshots, measured frame time",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-11' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1.",
+   "acceptance": [
+    "Camera presets with smooth moves, tuned lighting and ground, eased motion, timeline with phase colours and event marks; errors and warm-up shown in plain words.",
+    "Phone layout under 768 px (drawers, touch orbit, pixel-ratio cap); all viewer tests and render checks pass at desktop size and at 390 x 844.",
+    "The main app's 3D button opens the twin on p2_pick; the 2D panels are unchanged; docs/twin/HOWTO.md covers start, rebuilding the mesh set and part map after a CAD change, adding an effort row, adding a build.",
+    "Screenshots under docs/show/twin/ (each under 1 MB); frame time on the GPU run and at 390 px stated in docs/handoffs/TWIN-11.md."
+   ]
+  },
+  {
+   "id": "TWIN-12",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-4"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py px2_twin/effort",
+   "title": "Hand stress rows for the loaded parts with no model: midarm, lever crank, slotted body plates, riser limb pocket, trigger pivot pins (AS-SIZE method)",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-12' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: section 5; docs/handoffs/AS-SIZE.md (method), docs/handoffs/TWIN-4.md, docs/handoffs/STR-08.md, docs/handoffs/CAD-D.md (materials), data/cad_snapshots.",
+   "acceptance": [
+    "Each new row: formula, every input with its source (CAD snapshot file and key, sim output, material table), stress, allowable, margin, tag; reproduced by docs/twin/hand_rows.py into docs/twin/hand_rows.json, and the effort test derives k from that file.",
+    "No dimension typed without a snapshot reference: a row whose geometry is not in a snapshot is left out and the part stays 'no model' (listed).",
+    "Results, not redesign: nothing in CAD, presets or thresholds changes; a utilisation above 1 is reported with its numbers.",
+    "docs/handoffs/TWIN-12.md starts with the table part / worst case / utilisation, flags any part above 0.77 for the coordinator, and has a Decisions section."
+   ]
+  },
+  {
+   "id": "TWIN-13",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-R",
+    "TWIN-3"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_partmap.py px2_twin/web/3d/test_viewer3d.py",
+   "title": "SolidWorks (read-only, small): export the current assembly in the Load configuration to a dated STEP, rebuild the mesh set and the part map for the viewer",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-13' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: DESIGN_LOCK section 6; tools/mesh_pipeline.py; px2_twin/web/3d/README.md ('Geometry', 'Mesh set').",
+   "acceptance": [
+    "PX2.SLDASM opened, Load configuration, zero rebuild errors, Save As STEP to OneDrive PX2 STEP\\PX2_<date>.STEP (new file; nothing overwritten); no part, sketch, mate or configuration edited or saved; folder modification times before and after in the handoff.",
+    "python -m tools.mesh_pipeline on that file: frame check PASS; python -m tools.twin_partmap on the new mesh id: every animated part within 0.5 mm or listed with the reason; the 2026-11-15 mesh set stays selectable.",
+    "The viewer's badge shows the new mesh id and the simulated full-draw cam axle is within 1.0 mm of the mesh's for p2_pick; committed files under 50 MB each.",
+    "docs/cad/TWIN-13_export.md gives the steps as a how-to so the export is repeated after any CAD change; docs/handoffs/TWIN-13.md with a Decisions section."
+   ]
+  },
+  {
+   "id": "TENS-ROOT",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TENS-OPT"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py",
+   "title": "Tensioner wing root: check the S-shaped root properly (converged FE + hand check, today/(b)/(c), 6061 and 7075) and redesign it if it fails",
+   "spec": "run2/specs/TENS-ROOT.md; docs/handoffs/TENS-OPT.md (summary, section 13, the CAD change list); docs/tens_opt/wing_fe.py, wing_geom.py; docs/handoffs/AS-SIZE.md; docs/handoffs/BAL-04.md; DESIGN_LOCK sections 0, 6 and 21.",
+   "acceptance": [
+    "The root is checked at today's knob, (b) and (c), for a 154 gr shot at E40, the rear stop and one dry fire, with a converged model (peak moves < 5 % on the last mesh halving) and an independent hand check; singular points reported apart from real stresses.",
+    "Margins given in 6061-T6 and 7075-T6; a plain verdict on whether today's part and the new wing pass.",
+    "If it fails: every Tensioner function listed with numbers before and after (none lost), options compared including a simple one, the root machinable lying flat (internal corners >= R1.1), and a frame-B CAD change list for CAD-A3.",
+    "No FE run above about 4 GB of memory."
    ]
   }
  ]

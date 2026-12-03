@@ -30,3 +30,12 @@ SolidWorks one job at a time; close documents you open (keep five or fewer open)
 - The revision B SLDDRW and PDF in `Quotes\TriggerNut\`.
 - `docs/cad/CAD-NUTDWG.md` (change log).
 - `docs/handoffs/CAD-NUTDWG.md` with a table: each item of section 4.2, how it appears on the drawing, and a check that it does.
+
+## Update (Gabriel, 12-03 22:30): the quote pack is ready to send
+Gabriel emailed PCBWay support about their policy. Meanwhile he wants the quote ready in case they agree. He does any upload and quote request himself; **nobody else contacts, uploads to or requests anything from any shop.**
+- Also write `C:\Users\gabri\OneDrive\PX2\Quotes\TriggerNut\ORDER_SHEET.md`, one page:
+  - each PCBWay CNC form field and the value to pick, copied from `docs/handoffs/NUT-QUOTE.md` (the how-to-order table), including the hardening text for "Surface finish > Others" and the comment-box text (wire EDM with skim cuts);
+  - the files to upload (STEP plus the revision B PDF) and the quantities to ask for (3 and 5);
+  - the check list for when the parts arrive (hardness, the four dimensions).
+- The pack is complete when `Quotes\TriggerNut\` holds the STEP, the revision B PDF and ORDER_SHEET.md, and revision A sits in `_archive\rev_A\`.
+- SolidWorks: the coordinator saved copies of 7 documents that were open with unsaved flags at 23:00 (incl. this drawing) in `C:\PX2work\cad_scratch\unsaved_2026-12-03\`, then restarted SolidWorks. Start from the saved file on disk, not those copies.
