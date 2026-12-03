@@ -686,6 +686,24 @@
    ]
   },
   {
+   "id": "TIP-PIN",
+   "tier": 2,
+   "mode": "manual",
+   "needs_sw": true,
+   "deps": [
+    "CAD-B"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "Limb tip cross pin (Gabriel 12-03): load direction at the tip clamp, pin sizing, holes in limb tip and clamp, pin part in CAD",
+   "spec": "run2/specs/TIP-PIN.md. Then docs/handoffs/STR-08.md, docs/handoffs/BAL-04.md, docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md (tip clamp), docs/cad/CAD-B.md, docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 2 and 6.",
+   "acceptance": [
+    "Tip-clamp load direction in brace, full draw, through the shot and in a dry fire, from existing twin outputs (labelled simulated / assumed); whether it reverses and by how much.",
+    "One cross pin per tip (bought steel dowel or ground pin) sized by hand: pin double shear at the worst reversed load, limb net section and bearing at the hole within the limb limits (0.77 % strain, STR-08), clamp holes; hole fits his Genmitsu can hold (drill undersize and ream or slip-fit dowel).",
+    "DESIGN_LOCK section 6 applies in full: backup zip first, originating sketches edited (sketch_define, design-intent dimensions), save after each feature, zero rebuild errors; nothing outside the limb tips and clamps moved (position snapshot compared); aluminium clamp machinable flat.",
+    "docs/handoffs/TIP-PIN.md (load direction table, sizing, CAD change list, ## Decisions) and docs/cad/TIP-PIN.md."
+   ]
+  },
+  {
    "id": "CAD-R",
    "tier": 2,
    "mode": "auto",
@@ -714,7 +732,8 @@
    "deps": [
     "GAB-EDITS",
     "BAL-04",
-    "CAD-R"
+    "CAD-R",
+    "TIP-PIN"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
