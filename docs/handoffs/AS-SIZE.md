@@ -8,13 +8,18 @@ Files: `docs/as_size/hand_checks.py` → `hand_checks.json` (hand rows, the tip-
 `docs/as_size/cam_post_fe.py` → `cam_post_fe.json` (decided lug) and `cam_post_fe_proposal.json` (proposal lug);
 `docs/as_size/cam_h1_fe.py` → `cam_h1_fe.json`; `docs/as_size/fe3d.py` (gmsh → the repo's TET10 solver). The cam
 FE peaks are mesh-converged (three meshes, h 0.3 / 0.2 / 0.15: root 557.1 / 555.9 / 557.4 MPa per kN; H1 two meshes,
-270.4 / 268.4). Scratch files of the previous session are in `docs/as_size/_archive/`.
+270.4 / 268.4). The tip-clamp slot wall uses the clamped-edge plate bending stress 6m/t², m from the reaction
+moments of the held edges (`docs/as_size/clamp_plate_fe.py` → `clamp_plate_fe.json`): it converges (wall 2.0:
+0.669 / 0.589 / 0.593 MPa per N of exit force over three graded meshes; wall 3.0: 0.260 / 0.233 / 0.231), while the
+surface von Mises on the fully fixed solid edge is singular and keeps growing (wall 2.0: 0.68 / 0.80 / 0.90), so it
+is not used. Scratch files of the previous session are in `docs/as_size/_archive/`.
 
 ## 1. Result in one paragraph
 
 Every part takes the three normal shots with a margin of at least 1.3 on yield and at least 1.69 on a 10⁵-shot
 fatigue check, once two things change: the **cam lug** is re-laid (lower edge at −2.5°, full depth) and the **tip
-clamp** goes to **7075-T6 with a 3.0 mm wall**. In dry fire, PX2 survives with no yield up to a string EA of about
+clamp** goes to **7075-T6 with a 3.0 mm wall** (as drawn, 6061-T6 with a 2.0 wall, it holds a 154 gr shot at a
+margin of only 1.08, 0.94 at E 40, fails the 10⁵-shot check at 0.60 and yields in dry fire above EA 210 kN). In dry fire, PX2 survives with no yield up to a string EA of about
 **320 kN** (`simulated`, assumed model); the limit is the root of the solid R4.0 primary post (R0.25 root, the largest
 radius the cord eye clears). Every other part reaches at least EA 350 kN, most of them EA 1200 kN. At EA 1200 kN the
 cam's post root (1075 MPa), groove (532) and lug (830), and the H1 boss root (990), are above 7075's 503 MPa: no
@@ -51,10 +56,10 @@ screw and pin yields, and the assumed cord break. "Largest EA" = the stiffest dr
 | Tensioner (6061-T6 as drawn): slot-end bearing of the M6 shank, 6 × 5.1, × 1.5 | Ts | 64 / 4.30 | 43 / 6.48 | 27 / 10.3 | 81 / 3.40 | 181 / 1.53 ✔ | 276 | 1200 | hand |
 | Tensioner (6061-T6): ligament shear-out 2 × 4.1 × 4.40 | Ts | 36 / 4.38 | 24 / 6.61 | 15 / 10.5 | 46 / 3.47 | 102 / 1.56 ✔ | 159 | 1200 | hand |
 | Tensioner (6061-T6): ear root 15.2 × 5.1, bending + in-plane + torsion, von Mises | Ts | 123 / 2.25 | 81 / 3.39 | 51 / 5.38 | 155 / 1.78 ✔ | 346 / 0.80 ✘ | 276 | 720 | hand |
-| **LimbClamp 7075-T6, wall 3.0** (decided): tension-side slot wall, plate FE | clamp 1407 / 937 / 644 / 1775 / 3938 N | 164 / 3.07 ✔ | 109 / 4.61 | 75 / 6.70 | 207 / 2.43 ✔ | 459 / 1.10 ✔ | 503 | 1200 | simulated (assumed model) |
-| LimbClamp 6061-T6, wall 2.0 **as drawn**: same | clamp | 316 / 0.87 ✘ | 210 / 1.31 | 144 / 1.91 | 398 / 0.69 ✘ | 884 / 0.31 ✘ | 276 | 140 | simulated |
-| LimbClamp 7075-T6, wall 2.0 (material only) | clamp | 316 / 1.59 ✔ | 210 / 2.39 | 144 / 3.48 | 398 / 1.26 ✔ | 884 / 0.57 ✘ | 503 | 400 | simulated |
-| LimbClamp 6061-T6, wall 3.0 / 3.5 | clamp | 164 / 1.68, 130 / 2.13 | – | – | 207 / 1.33, 164 / 1.69 | 459 / 0.60, 363 / 0.76 ✘ | 276 | 440 / 660 | simulated |
+| **LimbClamp 7075-T6, wall 3.0** (decided): tension-side slot wall, clamped-edge plate bending 6m/t² (mesh-converged) | clamp 1407 / 937 / 644 / 1775 / 3938 N | 99 / 5.06 ✔ | 66 / 7.60 | 46 / 11.1 | 125 / 4.01 ✔ | 278 / 1.81 ✔ | 503 | 1200 | simulated (assumed model) |
+| LimbClamp 6061-T6, wall 2.0 **as drawn**: same | clamp | 256 / 1.08 ✔ (0.94 at E 40) | 170 / 1.62 | 117 / 2.36 | 322 / 0.86 ✘ | 715 / 0.39 ✘ | 276 | 210 | simulated |
+| LimbClamp 7075-T6, wall 2.0 (material only) | clamp | 256 / 1.97 ✔ | 170 / 2.96 | 117 / 4.30 | 322 / 1.56 ✔ | 715 / 0.70 ✘ | 503 | 570 | simulated |
+| LimbClamp 6061-T6, wall 3.0 / 3.5 (3.5: two meshes, 10 % apart) | clamp | 99 / 2.78, 70 / 3.95 | – | – | 125 / 2.20, 88 / 3.13 | 278 / 0.99 ✘, 196 / 1.41 ✔ | 276 | 1180 / 1200 | simulated |
 | LimbClamp 7075-T6: R1.5 exit edge, line contact (STR-08 method) | clamp | 203 / 4.14 | 166 / 5.07 | 137 / 6.12 | 228 / 3.68 | 340 / 2.47 ✔ | 840 (1.67 sy) | 1200 | hand |
 | LimbClamp: blind-slot end wall T3 bending (STR-08 coefficient) | clamp | 6 / 50 | 4 / 76 | 2 / 110 | 7 / 40 | 15 / 18 ✔ | 276 | 1200 | hand |
 | Limb end face on T3: bearing 100 mm² | clamp | 5 / 57 | 3 / 86 | 2 / 125 | 6 / 45 | 14 / 20 ✔ | 276 | 1200 | hand |
@@ -76,8 +81,9 @@ peaks include the notch). S-N at 10⁵, fully reversed, unnotched, all `assumed`
 | Cam primary post (decided): post root | 172.2 | 101.3 | 240 | 2.37 ✔ | simulated, S-N assumed |
 | same: groove / lug and pillar | 114.3 / 129.0 | 63.5 / 72.7 | 240 | 3.78 / 3.30 ✔ | simulated, S-N assumed |
 | Cam H1 boss: boss root / lobe / hole wall / groove | 100.2 / 142.1 / 55.5 / 50.7 | 54.9 / 81.1 / 29.2 / 26.5 | 240 | 4.37 / 2.96 / 8.23 / 9.06 ✔ | simulated, S-N assumed |
-| LimbClamp 7075-T6, wall 3.0 (decided) | 164.0 | 95.7 | 240 | 2.51 ✔ | simulated, S-N assumed |
-| LimbClamp 7075-T6, wall 2.0 (not chosen) | 315.9 | 218.2 | 240 | 1.10 | simulated, S-N assumed |
+| LimbClamp 7075-T6, wall 3.0 (decided) | 99.4 | 54.4 | 240 | 4.41 ✔ | simulated, S-N assumed |
+| LimbClamp 7075-T6, wall 2.0 (not chosen) | 255.6 | 164.5 | 240 | 1.46 ✔ | simulated, S-N assumed |
+| LimbClamp 6061-T6, wall 2.0 (as drawn) / wall 3.0 | 255.6 / 99.4 | 217.5 / 59.2 | 130 | 0.60 ✘ / 2.20 ✔ | hand from the simulated σ, S-N assumed |
 | Tensioner ear root, 6061-T6 | 123.0 | 76.7 | 130 | 1.69 ✔ | hand, S-N assumed |
 | 6 × 25 axle pin, CAD alloy steel | 261.0 | 159.4 | 330 | 2.07 ✔ | hand, S-N assumed |
 
@@ -124,8 +130,9 @@ shots and dry fire to EA 720 kN (Tensioner ear root), above the cam's 320.
 
 ### 3.4 CAD-B: LimbClamp (both tip clamps), wall 3.0 and 7075-T6
 
-As drawn (6061-T6, `D3@Sketch1@LimbClamp` wall 2.0) the tension-side slot wall yields at a 154 gr shot (316 MPa
-against 276). Changes:
+As drawn (6061-T6, `D3@Sketch1@LimbClamp` wall 2.0) the tension-side slot wall carries 256 MPa at a 154 gr shot
+(clamped-edge bending, mesh-converged; margin 1.08 on 276, 0.94 at E 40), fails the 10⁵-shot check (0.60) and yields
+in dry fire above EA 210 kN. Changes:
 
 - **Material: 7075-T6.**
 - **`D3@Sketch1@LimbClamp`: 2.0 → 3.0.** The slot stays as STR-08 set it (5.0 nominal with its fit clearance, blind,
@@ -161,10 +168,16 @@ against 276). Changes:
    lug and the H1 boss root each roughly 2× stronger: that is a bigger post and boss, which reopens the cam layout,
    the string geometry and the machining fixtures Gabriel set. Under the spec's rule (the part takes more than
    EA 300), this is decided here, with the string-EA bench test.
-3. **Tip clamp: 7075-T6 and wall 3.0** (CAD-B). As drawn it yields at a normal shot. Alternatives: 7075 at 2.0
-   (passes shots, dry fire to EA 400, but the 10⁵-shot fatigue margin is about 1.1); 6061 at 3.0 (EA 440, fatigue
-   margin about 1.2) or 3.5 (EA 660). Chosen because it is the only option that passes EA 1200 and leaves a clear
-   fatigue margin, at the cost of a stock change and longer M4 screws; the slot, edges and stop of STR-08 stay.
+3. **Tip clamp: 7075-T6 and wall 3.0** (CAD-B). As drawn (6061, 2.0) it fails the 10⁵-shot check (0.60), its
+   154 gr yield margin is 1.08 (0.94 at E 40) and it yields in dry fire above EA 210. Alternatives (converged
+   clamped-edge stress): 7075 at 2.0 (no geometry change; fatigue 1.46, dry fire to EA 570, fails EA 1200 at 0.70);
+   6061 at 3.0 (fatigue 2.20, EA 1180, 0.99 at EA 1200); 6061 at 3.5 (passes EA 1200 at 1.41, but a 1.5 mm move).
+   Chosen because Gabriel's dry-fire rule asks for EA 1200 where a sensible size allows it, and 7075 at 3.0 is the
+   smallest geometry change that passes it (1.81), with fatigue 4.41; cost: a stock change and M4 × 16 screws; the
+   slot, edges and stop of STR-08 stay. If CAD-B finds no room for the 1.0 mm, 7075 at 2.0 is the fallback (it
+   passes everything the cam can take, EA 320). Rework note: the first pass used the surface von Mises on the fixed
+   solid edge (316 MPa for 6061/2.0 at 154 gr), which is singular and not converged; the decision stands on the
+   converged numbers above.
 4. **CableKnob, Tensioner, axle bores: no change.** All take more dry fire than the cam does (≥ EA 720 kN); making
    the Tensioner 7075 (EA 1200) would buy nothing while the cam limits.
 5. **Normal-shot margin rule used:** no yield (margin ≥ 1.0 on yield at the 154 / 250 / 400 gr peaks, as STR-08 and

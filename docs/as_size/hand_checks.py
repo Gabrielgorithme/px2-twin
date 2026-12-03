@@ -222,7 +222,7 @@ def tipclamp_rows(plate_fe: dict):
     # (b) slot wall, tension side (it takes the exit force with the pin at mid-grip): plate FE per N of exit force
     for mat in ("6061-T6", "7075-T6"):
         for t_wall, k in plate_fe["vm_per_N_exit"].items():
-            r, l = rows_for(f"LimbClamp ({mat})", f"tension-side slot wall {t_wall} thick, 2.5D plate FE (3 edges held, exit edge loaded uniformly)",
+            r, l = rows_for(f"LimbClamp ({mat})", f"tension-side slot wall {t_wall} thick, plate FE clamped-edge bending 6m/t^2 (3 edges held, exit band loaded)",
                             "clamp", k * fe_, SY[mat], f"{mat} yield", "simulated (assumed model)")
             rows += r; limits.append(l)
     # (c) blind-slot end wall (T3, 3.0 thick): STR-08 coefficients per N of axial force, axial = N_F/2 per N clamp
@@ -241,31 +241,16 @@ def plate_fe():
     """Tension-side slot wall as a plate: a from -20 (exit, free) to -3 (end wall T3, held), w from the boss edge
     (held: the 5 mm boss over the first 8 mm of width) to the spacer face (held: walls clamped on the spacer by the two
     M4), 21.6 mm. The exit force goes on a 1.5 mm band at the exit edge over the whole free width (conservative:
-    the part over the boss goes into the boss)."""
-    from shapely.geometry import box
-    from px2_twin.sims.carriage_statics import fe_tet10 as fe
-
-    res = {}
-    W, L = 21.6, 17.0
-    for t in (2.0, 3.0, 3.5):
-        P2, T2 = fe.mesh2d(box(0, 0, L, W), lambda p: np.full(len(p), 0.35))
-        mesh = fe.extrude(P2, T2, t, 6)
-        X = mesh.nodes  # x = a + 20 (0 at the exit), y = w, z = m
-        fixed_n = np.where((X[:, 0] > L - 1e-6) | (X[:, 1] < 1e-6) | (X[:, 1] > W - 1e-6))[0]
-        fixed = (3 * fixed_n[:, None] + np.arange(3)).ravel()
-        faces = fe.boundary_faces(mesh)
-        Xf = X[faces[:, :3]].mean(1)
-        sel = faces[(Xf[:, 2] < 1e-6) & (Xf[:, 0] < 1.5)]  # inner face (toward the limb), exit band
-        f = fe.face_load(mesh, sel, lambda x: np.ones(len(x)), np.array([0.0, 0.0, 1000.0]))
-        K = fe.assemble_K(mesh, 68900.0, 0.33)
-        u, info = fe.solve_fixed(K, f, fixed, X)
-        avg, el = fe.nodal_stress(mesh, u, 68900.0, 0.33)
-        vm = fe.von_mises(avg)
-        # report away from the held corners (0.5 mm), where a clamped-corner singularity would sit
-        ok = ~(((X[:, 1] < 0.5) | (X[:, 1] > W - 0.5)) & (X[:, 0] > L - 0.5))
-        res[f"{t:.1f}"] = float(vm[ok].max()) / 1000.0
-    return dict(model="2.5D TET10 plate (px2_twin/sims/carriage_statics/fe_tet10.py), 17 x 21.6, edges a=-3, boss edge and spacer edge held",
-                vm_per_N_exit=res)
+    the part over the boss goes into the boss).
+    The stress used is the clamped-edge plate bending stress 6 m / t^2, m from the reaction forces of the held edges,
+    converged over three graded meshes (clamp_plate_fe.py -> clamp_plate_fe.json). The surface von Mises on the fully
+    fixed solid edge is singular (grows with refinement) and is kept only as a record (surface_peak_singular)."""
+    d = json.loads((HERE / "clamp_plate_fe.json").read_text(encoding="utf-8"))["walls"]
+    return dict(model="TET10 plate 17 x 21.6, end wall and both side edges held, exit band loaded; clamped-edge "
+                      "bending stress from the edge reaction moments, mesh-converged (clamp_plate_fe.json)",
+                vm_per_N_exit={k: v["sigma_per_N"] for k, v in d.items()},
+                change_last_two_meshes={k: v["change_last_two"] for k, v in d.items()},
+                surface_peak_singular={k: v["runs"][-1]["surface_peak_vm_singular"] for k, v in d.items()})
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -299,9 +284,9 @@ def fatigue_rows():
     fe_ = f_exit_per_N_clamp()[0]
     L = LOADS["154 gr"]
     pts = [("Cam primary post (as decided)", k, post[k]["s1_per_kN"] * L["Tp"] / 1000, "7075-T6", "simulated (assumed model)")
-           for k in post] +           [("Cam H1 boss", k, h1[k]["s1_per_kN"] * L["Ts"] / 1000, "7075-T6", "simulated (assumed model)") for k in h1] +           [("LimbClamp wall 3.0 (vm as the bending stress)", "tension-side slot wall", pf["3.0"] * fe_ * L["clamp"], "7075-T6",
+           for k in post] +           [("Cam H1 boss", k, h1[k]["s1_per_kN"] * L["Ts"] / 1000, "7075-T6", "simulated (assumed model)") for k in h1] +           [("LimbClamp wall 3.0 (clamped-edge bending stress)", "tension-side slot wall", pf["3.0"] * fe_ * L["clamp"], "7075-T6",
             "simulated (assumed model)"),
-           ("LimbClamp wall 2.0 (vm as the bending stress)", "tension-side slot wall", pf["2.0"] * fe_ * L["clamp"], "7075-T6",
+           ("LimbClamp wall 2.0 (clamped-edge bending stress)", "tension-side slot wall", pf["2.0"] * fe_ * L["clamp"], "7075-T6",
             "simulated (assumed model)"),
            ("Tensioner ear root (6061-T6)", "von Mises as the peak", 123.0 * L["Ts"] / 1310.9, "6061-T6", "hand"),
            ("6x25 axle pin", "bending", 261.0 * L["axle"] / 1702.0, "alloy steel (CAD library)", "hand")]

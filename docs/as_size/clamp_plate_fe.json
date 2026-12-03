@@ -1,0 +1,350 @@
+{
+ "model": "AS-SIZE rework: LimbClamp tension-side slot wall, clamped-edge bending stress that converges with the mesh.",
+ "units": "MPa per N of exit force",
+ "walls": {
+  "2.0": {
+   "runs": [
+    {
+     "h": 0.4,
+     "layers": 4,
+     "dofs": 331965,
+     "surface_peak_vm_singular": 0.6834,
+     "inside_0p5_vm": 0.4539,
+     "edges": {
+      "window 2.00": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.5856,
+        "at": 1.2
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.5703,
+        "at": 1.0
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0524,
+        "at": 10.9
+       }
+      },
+      "window 1.00": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.649,
+        "at": 0.7
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.6692,
+        "at": 0.7
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0577,
+        "at": 10.8
+       }
+      }
+     },
+     "reaction_z": -1.0,
+     "seconds": 20.4
+    },
+    {
+     "h": 0.25,
+     "layers": 6,
+     "dofs": 775866,
+     "surface_peak_vm_singular": 0.8045,
+     "inside_0p5_vm": 0.4516,
+     "edges": {
+      "window 2.00": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.5462,
+        "at": 1.0
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.5469,
+        "at": 1.0
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0527,
+        "at": 10.5
+       }
+      },
+      "window 1.00": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.5805,
+        "at": 0.5
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.5888,
+        "at": 0.75
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.058,
+        "at": 10.7
+       }
+      }
+     },
+     "reaction_z": -1.0,
+     "seconds": 60.7
+    },
+    {
+     "h": 0.18,
+     "layers": 8,
+     "dofs": 1530306,
+     "surface_peak_vm_singular": 0.9039,
+     "inside_0p5_vm": 0.4409,
+     "edges": {
+      "window 2.00": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.5448,
+        "at": 1.25
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.5436,
+        "at": 1.0
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0535,
+        "at": 11.35
+       }
+      },
+      "window 1.00": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.5857,
+        "at": 0.85
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.5931,
+        "at": 0.75
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.058,
+        "at": 10.65
+       }
+      }
+     },
+     "reaction_z": -1.0,
+     "seconds": 474.2
+    }
+   ],
+   "edge_sigma_per_N": [
+    0.6692,
+    0.5888,
+    0.5931
+   ],
+   "change_last_two": 0.0073,
+   "sigma_per_N": 0.5931
+  },
+  "3.0": {
+   "runs": [
+    {
+     "h": 0.4,
+     "layers": 4,
+     "dofs": 331965,
+     "surface_peak_vm_singular": 0.3474,
+     "inside_0p5_vm": 0.2088,
+     "edges": {
+      "window 3.00": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.2182,
+        "at": 1.7
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.221,
+        "at": 1.7
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0219,
+        "at": 10.7
+       }
+      },
+      "window 1.50": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.2341,
+        "at": 0.85
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.2595,
+        "at": 1.05
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0236,
+        "at": 10.55
+       }
+      }
+     },
+     "reaction_z": -1.0,
+     "seconds": 22.0
+    },
+    {
+     "h": 0.25,
+     "layers": 6,
+     "dofs": 775866,
+     "surface_peak_vm_singular": 0.4101,
+     "inside_0p5_vm": 0.2034,
+     "edges": {
+      "window 3.00": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.2131,
+        "at": 1.5
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.2132,
+        "at": 1.5
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.022,
+        "at": 10.6
+       }
+      },
+      "window 1.50": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.2302,
+        "at": 0.75
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.2327,
+        "at": 1.0
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0237,
+        "at": 10.75
+       }
+      }
+     },
+     "reaction_z": -1.0,
+     "seconds": 64.8
+    },
+    {
+     "h": 0.18,
+     "layers": 8,
+     "dofs": 1530306,
+     "surface_peak_vm_singular": 0.4487,
+     "inside_0p5_vm": 0.2009,
+     "edges": {
+      "window 3.00": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.2124,
+        "at": 1.5
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.2122,
+        "at": 1.55
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0222,
+        "at": 12.05
+       }
+      },
+      "window 1.50": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.2306,
+        "at": 1.15
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.229,
+        "at": 1.05
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0244,
+        "at": 11.0
+       }
+      }
+     },
+     "reaction_z": -1.0,
+     "seconds": 553.4
+    }
+   ],
+   "edge_sigma_per_N": [
+    0.2595,
+    0.2327,
+    0.2306
+   ],
+   "change_last_two": 0.0091,
+   "sigma_per_N": 0.2306
+  },
+  "3.5": {
+   "runs": [
+    {
+     "h": 0.4,
+     "layers": 4,
+     "dofs": 331965,
+     "surface_peak_vm_singular": 0.2729,
+     "inside_0p5_vm": 0.1586,
+     "edges": {
+      "window 3.50": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.1467,
+        "at": 1.85
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.1528,
+        "at": 2.05
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0172,
+        "at": 10.75
+       }
+      },
+      "window 1.75": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.1639,
+        "at": 0.93
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.1792,
+        "at": 1.13
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0175,
+        "at": 10.73
+       }
+      }
+     },
+     "reaction_z": -1.0,
+     "seconds": 25.5
+    },
+    {
+     "h": 0.25,
+     "layers": 6,
+     "dofs": 775866,
+     "surface_peak_vm_singular": 0.3222,
+     "inside_0p5_vm": 0.1555,
+     "edges": {
+      "window 3.50": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.1471,
+        "at": 1.75
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.1473,
+        "at": 1.75
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0173,
+        "at": 10.65
+       }
+      },
+      "window 1.75": {
+       "boss edge y=0": {
+        "sigma_per_N": 0.1603,
+        "at": 0.88
+       },
+       "spacer edge y=21.6": {
+        "sigma_per_N": 0.1622,
+        "at": 1.13
+       },
+       "end wall x=-3": {
+        "sigma_per_N": 0.0175,
+        "at": 10.63
+       }
+      }
+     },
+     "reaction_z": -1.0,
+     "seconds": 66.2
+    }
+   ],
+   "edge_sigma_per_N": [
+    0.1792,
+    0.1622
+   ],
+   "change_last_two": 0.1048,
+   "sigma_per_N": 0.1622
+  }
+ }
+}
