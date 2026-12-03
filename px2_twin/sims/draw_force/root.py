@@ -216,6 +216,7 @@ class RootOption:
     tpu_width_mm: float = 5.0  # effective bearing width per limb (assumed; flat is 5 wide, fillets carry more)
     screw_contact: bool = False  # True: the M3x6 head is a rigid stop
     geometric_stiffness: bool = True
+    record_profile: bool = False  # STR-08: add the root segment's w, w', M(s) and contacts to the diagnostics
 
     def with_geometry(self, **kw) -> "RootOption":
         return replace(self, geometry=replace(self.geometry, **kw))
