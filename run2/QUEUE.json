@@ -846,6 +846,22 @@
     "A clear verdict on whether a drawing is needed; if yes, exactly what the simple drawing shows.",
     "Read-only on the web: nothing uploaded, submitted or requested; no personal data entered anywhere."
    ]
+  },
+  {
+   "id": "TWIN-PLAN",
+   "tier": 2,
+   "mode": "manual",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Plan the full 3D digital twin: load and shoot, every force shown, parts coloured by effort, bolt mass slider (Fable plan, ready-to-queue tasks)",
+   "spec": "run2/specs/TWIN-PLAN.md; DESIGN_LOCK section 0.",
+   "acceptance": [
+    "docs/handoffs/TWIN-PLAN.md: a half-page plain plan for Gabriel, the architecture, the risks and ## Decisions.",
+    "docs/handoffs/TWIN-PLAN_tasks.json: ready-to-queue task entries in QUEUE.json's shape, non-SolidWorks first, at most one small late SolidWorks task.",
+    "The plan reuses the validated sims (the viewer is not a new physics engine) and includes a consistency test; parts with no stress model are shown as 'no model', never with a guessed colour.",
+    "No code changed apart from the two output files."
+   ]
   }
  ]
 }
