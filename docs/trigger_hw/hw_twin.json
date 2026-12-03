@@ -1,0 +1,2433 @@
+{
+ "provenance": "simulated (2D latch twin); patched stop angles and spring torques are TRIG-HW design values (assumed)",
+ "rows": [
+  {
+   "case": "final_600_mu030",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 51.6,
+    "trigger_spring": 158.7,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 3.20068359375,
+   "hold_deg": -4.5,
+   "N_ns": 1012.3,
+   "N_st": 379.2,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.5956632247900666,
+   "pull_N": 19.16,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.5956632247900666,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.20068359375,
+     true
+    ],
+    "R7_min1.5": [
+     3.20068359375,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 29.03,
+      "lower_N": 20.59,
+      "lower_incl_legacy_N": 14.35,
+      "r38_N": 19.16,
+      "tau_max_Nmm": 728.2,
+      "tau_min_Nmm": 704.9
+     },
+     true
+    ],
+    "R8_cap45": [
+     29.03,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   }
+  },
+  {
+   "case": "final_517_mu005",
+   "F_case": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 51.6,
+    "trigger_spring": 150.3,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 2.930908203125,
+   "hold_deg": -4.5,
+   "N_ns": 798.6,
+   "N_st": 279.2,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.6192791214883967,
+   "pull_N": 14.46,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6192791214883967,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.930908203125,
+     true
+    ],
+    "R7_min1.5": [
+     2.930908203125,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 21.91,
+      "lower_N": 15.58,
+      "lower_incl_legacy_N": 14.73,
+      "r38_N": 14.46,
+      "tau_max_Nmm": 549.6,
+      "tau_min_Nmm": 533.3
+     },
+     true
+    ],
+    "R8_cap45": [
+     21.91,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1770.9,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2698.1,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3004.9,
+     false
+    ]
+   }
+  },
+  {
+   "case": "final_517_mu030",
+   "F_case": 517.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 51.6,
+    "trigger_spring": 158.7,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 3.380126953125,
+   "hold_deg": -4.5,
+   "N_ns": 872.2,
+   "N_st": 326.3,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.5800129419932546,
+   "pull_N": 17.07,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.5800129419932546,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.380126953125,
+     true
+    ],
+    "R7_min1.5": [
+     3.380126953125,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 25.87,
+      "lower_N": 18.37,
+      "lower_incl_legacy_N": 12.99,
+      "r38_N": 17.07,
+      "tau_max_Nmm": 648.9,
+      "tau_min_Nmm": 628.8
+     },
+     true
+    ],
+    "R8_cap45": [
+     25.87,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1851.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2765.6,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3080.1,
+     false
+    ]
+   }
+  },
+  {
+   "case": "final_600_mu005",
+   "F_case": 600.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 51.6,
+    "trigger_spring": 150.3,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 2.80224609375,
+   "hold_deg": -4.5,
+   "N_ns": 926.8,
+   "N_st": 324.5,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.6306235144571599,
+   "pull_N": 16.17,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6306235144571599,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.80224609375,
+     true
+    ],
+    "R7_min1.5": [
+     2.80224609375,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 24.49,
+      "lower_N": 17.39,
+      "lower_incl_legacy_N": 16.4,
+      "r38_N": 16.17,
+      "tau_max_Nmm": 614.3,
+      "tau_min_Nmm": 595.4
+     },
+     true
+    ],
+    "R8_cap45": [
+     24.49,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1907.8,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2812.5,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3132.3,
+     false
+    ]
+   }
+  },
+  {
+   "case": "final_600_mu030_sear1.50",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 1.5,
+    "nut_thMax": 51.6,
+    "trigger_spring": 158.7,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 3.20068359375,
+   "hold_deg": -4.5,
+   "N_ns": 1012.3,
+   "N_st": 379.2,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.5956632247900666,
+   "pull_N": 19.16,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.5956632247900666,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.20068359375,
+     true
+    ],
+    "R7_min1.5": [
+     3.20068359375,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 29.03,
+      "lower_N": 20.59,
+      "lower_incl_legacy_N": 14.35,
+      "r38_N": 19.16,
+      "tau_max_Nmm": 728.2,
+      "tau_min_Nmm": 704.9
+     },
+     true
+    ],
+    "R8_cap45": [
+     29.03,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   }
+  },
+  {
+   "case": "final_517_mu005_sear2.55",
+   "F_case": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "patch": {
+    "sear_max": 2.55,
+    "nut_thMax": 51.6,
+    "trigger_spring": 150.3,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 2.930908203125,
+   "hold_deg": -4.5,
+   "N_ns": 798.6,
+   "N_st": 279.2,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.6192791214883967,
+   "pull_N": 14.46,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6192791214883967,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.930908203125,
+     true
+    ],
+    "R7_min1.5": [
+     2.930908203125,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 21.91,
+      "lower_N": 15.58,
+      "lower_incl_legacy_N": 14.73,
+      "r38_N": 14.46,
+      "tau_max_Nmm": 549.6,
+      "tau_min_Nmm": 533.3
+     },
+     true
+    ],
+    "R8_cap45": [
+     21.91,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1770.9,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2698.1,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3004.9,
+     false
+    ]
+   }
+  },
+  {
+   "case": "final_517_mu005_nut51.3",
+   "F_case": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 51.3,
+    "trigger_spring": 150.3,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 2.930908203125,
+   "hold_deg": -4.5,
+   "N_ns": 798.6,
+   "N_st": 279.2,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.6192791214883967,
+   "pull_N": 14.46,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6192791214883967,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.930908203125,
+     true
+    ],
+    "R7_min1.5": [
+     2.930908203125,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 21.91,
+      "lower_N": 15.58,
+      "lower_incl_legacy_N": 14.73,
+      "r38_N": 14.46,
+      "tau_max_Nmm": 549.6,
+      "tau_min_Nmm": 533.3
+     },
+     true
+    ],
+    "R8_cap45": [
+     21.91,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1770.9,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2698.1,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3004.9,
+     false
+    ]
+   }
+  },
+  {
+   "case": "final_600_mu030_nut51.9",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 51.9,
+    "trigger_spring": 158.7,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 3.20068359375,
+   "hold_deg": -4.5,
+   "N_ns": 1012.3,
+   "N_st": 379.2,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.5956632247900666,
+   "pull_N": 19.16,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.5956632247900666,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.20068359375,
+     true
+    ],
+    "R7_min1.5": [
+     3.20068359375,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 29.03,
+      "lower_N": 20.59,
+      "lower_incl_legacy_N": 14.35,
+      "r38_N": 19.16,
+      "tau_max_Nmm": 728.2,
+      "tau_min_Nmm": 704.9
+     },
+     true
+    ],
+    "R8_cap45": [
+     29.03,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   }
+  },
+  {
+   "case": "rest-1.0_517_mu005",
+   "F_case": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 51.6,
+    "trigger_spring": 150.3,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 3.931396484375,
+   "hold_deg": -6.81,
+   "N_ns": 797.6,
+   "N_st": 282.5,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3713094886929085,
+   "R3_mm": 0.8175850702073901,
+   "R4_mm": 0.7073124130326344,
+   "pull_N": 19.97,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.103,
+    "sear_deg": -0.173,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.848,
+     24.947
+    ],
+    "contact_ns_B": [
+     -192.048,
+     13.704
+    ],
+    "fn_ns_B": [
+     -0.0411,
+     0.9992
+    ],
+    "contact_st_B": [
+     -198.911,
+     -0.03
+    ],
+    "fn_st_B": [
+     0.9754,
+     -0.2205
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3713094886929085,
+     true
+    ],
+    "R3": [
+     0.8175850702073901,
+     true
+    ],
+    "R4": [
+     0.7073124130326344,
+     true
+    ],
+    "R6": [
+     -6.81,
+     false
+    ],
+    "R7": [
+     3.931396484375,
+     true
+    ],
+    "R7_min1.5": [
+     3.931396484375,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 30.26,
+      "lower_N": 21.43,
+      "lower_incl_legacy_N": 20.11,
+      "r38_N": 19.97,
+      "tau_max_Nmm": 759.0,
+      "tau_min_Nmm": 733.6
+     },
+     false
+    ],
+    "R8_cap45": [
+     30.26,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1769.5,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2696.9,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3003.6,
+     false
+    ]
+   }
+  },
+  {
+   "case": "rest-1.0_600_mu030",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 51.6,
+    "trigger_spring": 158.7,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 4.201416015625,
+   "hold_deg": -6.81,
+   "N_ns": 1010.8,
+   "N_st": 384.4,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3713094886929085,
+   "R3_mm": 0.8175850702073901,
+   "R4_mm": 0.6834890712646919,
+   "pull_N": 26.7,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.103,
+    "sear_deg": -0.173,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.848,
+     24.947
+    ],
+    "contact_ns_B": [
+     -192.048,
+     13.704
+    ],
+    "fn_ns_B": [
+     -0.0411,
+     0.9992
+    ],
+    "contact_st_B": [
+     -198.911,
+     -0.03
+    ],
+    "fn_st_B": [
+     0.9754,
+     -0.2205
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3713094886929085,
+     true
+    ],
+    "R3": [
+     0.8175850702073901,
+     true
+    ],
+    "R4": [
+     0.6834890712646919,
+     true
+    ],
+    "R6": [
+     -6.81,
+     false
+    ],
+    "R7": [
+     4.201416015625,
+     false
+    ],
+    "R7_min1.5": [
+     4.201416015625,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 40.45,
+      "lower_N": 28.59,
+      "lower_incl_legacy_N": 19.12,
+      "r38_N": 26.7,
+      "tau_max_Nmm": 1014.6,
+      "tau_min_Nmm": 979.0
+     },
+     false
+    ],
+    "R8_cap45": [
+     40.45,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1992.5,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2881.6,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3209.3,
+     false
+    ]
+   }
+  },
+  {
+   "case": "rest+1.0_517_mu005",
+   "F_case": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 51.6,
+    "trigger_spring": 150.3,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 1.930908203125,
+   "hold_deg": -2.23,
+   "N_ns": 798.8,
+   "N_st": 275.7,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.384901662303884,
+   "R3_mm": 0.701255125545945,
+   "R4_mm": 0.5318726940266951,
+   "pull_N": 9.16,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": -0.057,
+    "sear_deg": 0.101,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.873,
+     24.953
+    ],
+    "contact_ns_B": [
+     -192.028,
+     13.688
+    ],
+    "fn_ns_B": [
+     -0.0439,
+     0.999
+    ],
+    "contact_st_B": [
+     -199.03,
+     -0.273
+    ],
+    "fn_st_B": [
+     0.9501,
+     -0.312
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3847145805414407,
+     true
+    ],
+    "R3": [
+     0.701255125545945,
+     false
+    ],
+    "R4": [
+     0.5318726940266951,
+     true
+    ],
+    "R6": [
+     -2.23,
+     true
+    ],
+    "R7": [
+     1.930908203125,
+     false
+    ],
+    "R7_min1.5": [
+     1.930908203125,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 13.88,
+      "lower_N": 9.94,
+      "lower_incl_legacy_N": 9.52,
+      "r38_N": 9.16,
+      "tau_max_Nmm": 348.3,
+      "tau_min_Nmm": 340.3
+     },
+     false
+    ],
+    "R8_cap45": [
+     13.88,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1773.0,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2699.9,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3006.9,
+     false
+    ]
+   }
+  },
+  {
+   "case": "rest+1.0_600_mu030",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 51.6,
+    "trigger_spring": 158.7,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 2.20068359375,
+   "hold_deg": -2.23,
+   "N_ns": 1012.6,
+   "N_st": 373.9,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.384901662303884,
+   "R3_mm": 0.701255125545945,
+   "R4_mm": 0.5084039392096016,
+   "pull_N": 11.95,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": -0.057,
+    "sear_deg": 0.101,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.873,
+     24.953
+    ],
+    "contact_ns_B": [
+     -192.028,
+     13.688
+    ],
+    "fn_ns_B": [
+     -0.0439,
+     0.999
+    ],
+    "contact_st_B": [
+     -199.03,
+     -0.273
+    ],
+    "fn_st_B": [
+     0.9501,
+     -0.312
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3847145805414407,
+     true
+    ],
+    "R3": [
+     0.701255125545945,
+     false
+    ],
+    "R4": [
+     0.5084039392096016,
+     true
+    ],
+    "R6": [
+     -2.23,
+     false
+    ],
+    "R7": [
+     2.20068359375,
+     true
+    ],
+    "R7_min1.5": [
+     2.20068359375,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 18.1,
+      "lower_N": 12.91,
+      "lower_incl_legacy_N": 9.7,
+      "r38_N": 11.95,
+      "tau_max_Nmm": 454.0,
+      "tau_min_Nmm": 442.1
+     },
+     false
+    ],
+    "R8_cap45": [
+     18.1,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1996.7,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2885.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3213.1,
+     false
+    ]
+   }
+  },
+  {
+   "case": "rest+1.5_600_mu030",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 51.6,
+    "trigger_spring": 158.7,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 1.700439453125,
+   "hold_deg": -1.11,
+   "N_ns": 1012.9,
+   "N_st": 371.5,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3853126263833744,
+   "R3_mm": 0.6133004219841695,
+   "R4_mm": 0.46500857910382354,
+   "pull_N": 8.46,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": -0.071,
+    "sear_deg": 0.126,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.875,
+     24.955
+    ],
+    "contact_ns_B": [
+     -192.027,
+     13.686
+    ],
+    "fn_ns_B": [
+     -0.0441,
+     0.999
+    ],
+    "contact_st_B": [
+     -199.056,
+     -0.337
+    ],
+    "fn_st_B": [
+     0.9425,
+     -0.3341
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3853126263833744,
+     true
+    ],
+    "R3": [
+     0.6133004219841695,
+     false
+    ],
+    "R4": [
+     0.46500857910382354,
+     true
+    ],
+    "R6": [
+     -1.11,
+     false
+    ],
+    "R7": [
+     1.700439453125,
+     false
+    ],
+    "R7_min1.5": [
+     1.700439453125,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 12.81,
+      "lower_N": 9.2,
+      "lower_incl_legacy_N": 7.43,
+      "r38_N": 8.46,
+      "tau_max_Nmm": 321.4,
+      "tau_min_Nmm": 314.8
+     },
+     false
+    ],
+    "R8_cap45": [
+     12.81,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1993.0,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2882.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3209.7,
+     false
+    ]
+   }
+  },
+  {
+   "case": "rest-1.25_517_mu005",
+   "F_case": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 51.6,
+    "trigger_spring": 150.3,
+    "sear_spring": 28.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 0.0,
+   "hold_deg": 66.72,
+   "N_ns": 764.2,
+   "N_st": 503.0,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3697232200009222,
+   "R3_mm": 0.8934241627967253,
+   "R4_mm": 0.8934241627967253,
+   "pull_N": 0.0,
+   "st_model": "polygon",
+   "latched_frame": {
+    "nut_deg": 0.167,
+    "sear_deg": -0.224,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.837,
+     24.942
+    ],
+    "contact_ns_B": [
+     -192.052,
+     13.707
+    ],
+    "fn_ns_B": [
+     -0.04,
+     0.9992
+    ],
+    "contact_st_B": [
+     -202.199,
+     -2.356
+    ],
+    "fn_st_B": [
+     -0.1412,
+     -0.99
+    ]
+   },
+   "error": null,
+   "rules_error": "ValueError('max() iterable argument is empty')",
+   "rules": {}
+  },
+  {
+   "case": "iso_trig32",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.0,
+    "nut_thMax": 46.0,
+    "trigger_spring": 32.0,
+    "sear_spring": null
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 2.33837890625,
+   "hold_deg": -4.5,
+   "N_ns": 1012.3,
+   "N_st": 380.4,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.6713898258637815,
+   "pull_N": 15.88,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6713898258637815,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.33837890625,
+     true
+    ],
+    "R7_min1.5": [
+     2.33837890625,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 24.06,
+      "lower_N": 16.94,
+      "lower_incl_legacy_N": 10.71,
+      "r38_N": 15.88,
+      "tau_max_Nmm": 603.4,
+      "tau_min_Nmm": 580.1
+     },
+     true
+    ],
+    "R8_cap45": [
+     24.06,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   }
+  },
+  {
+   "case": "iso_nut51.6",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.0,
+    "nut_thMax": 51.6,
+    "trigger_spring": null,
+    "sear_spring": null
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 3.134765625,
+   "hold_deg": -4.5,
+   "N_ns": 1012.3,
+   "N_st": 380.4,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.6014269454965431,
+   "pull_N": 18.98,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6014269454965431,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.134765625,
+     true
+    ],
+    "R7_min1.5": [
+     3.134765625,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 28.76,
+      "lower_N": 20.39,
+      "lower_incl_legacy_N": 14.16,
+      "r38_N": 18.98,
+      "tau_max_Nmm": 721.4,
+      "tau_min_Nmm": 698.1
+     },
+     true
+    ],
+    "R8_cap45": [
+     28.76,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   }
+  },
+  {
+   "case": "iso_sear2.03",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.03,
+    "nut_thMax": 46.0,
+    "trigger_spring": null,
+    "sear_spring": null
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 3.134765625,
+   "hold_deg": -4.5,
+   "N_ns": 1012.3,
+   "N_st": 380.4,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.6014269454965431,
+   "pull_N": 18.98,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6014269454965431,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.134765625,
+     true
+    ],
+    "R7_min1.5": [
+     3.134765625,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 28.76,
+      "lower_N": 20.39,
+      "lower_incl_legacy_N": 14.16,
+      "r38_N": 18.98,
+      "tau_max_Nmm": 721.4,
+      "tau_min_Nmm": 698.1
+     },
+     true
+    ],
+    "R8_cap45": [
+     28.76,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   }
+  },
+  {
+   "case": "iso_searspring21.1",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.0,
+    "nut_thMax": 46.0,
+    "trigger_spring": null,
+    "sear_spring": 21.1
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 3.137451171875,
+   "hold_deg": -4.5,
+   "N_ns": 1012.3,
+   "N_st": 379.8,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.6012583493772659,
+   "pull_N": 18.96,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6012583493772659,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.137451171875,
+     true
+    ],
+    "R7_min1.5": [
+     3.137451171875,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 28.72,
+      "lower_N": 20.37,
+      "lower_incl_legacy_N": 14.13,
+      "r38_N": 18.96,
+      "tau_max_Nmm": 720.5,
+      "tau_min_Nmm": 697.3
+     },
+     true
+    ],
+    "R8_cap45": [
+     28.72,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   }
+  },
+  {
+   "case": "base_600_mu030",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.0,
+    "nut_thMax": 46.0,
+    "trigger_spring": null,
+    "sear_spring": null
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 3.134765625,
+   "hold_deg": -4.5,
+   "N_ns": 1012.3,
+   "N_st": 380.4,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.6014269454965431,
+   "pull_N": 18.98,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6014269454965431,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.134765625,
+     true
+    ],
+    "R7_min1.5": [
+     3.134765625,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 28.76,
+      "lower_N": 20.39,
+      "lower_incl_legacy_N": 14.16,
+      "r38_N": 18.98,
+      "tau_max_Nmm": 721.4,
+      "tau_min_Nmm": 698.1
+     },
+     true
+    ],
+    "R8_cap45": [
+     28.76,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   }
+  },
+  {
+   "case": "base_517_mu005",
+   "F_case": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "patch": {
+    "sear_max": 2.0,
+    "nut_thMax": 46.0,
+    "trigger_spring": null,
+    "sear_spring": null
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 2.92431640625,
+   "hold_deg": -4.5,
+   "N_ns": 798.6,
+   "N_st": 280.5,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.619908137116852,
+   "pull_N": 14.5,
+   "st_model": "exact",
+   "latched_frame": {
+    "nut_deg": 0.002,
+    "sear_deg": -0.0,
+    "trigger_deg": 0.0,
+    "string_B": [
+     -182.863,
+     24.954
+    ],
+    "contact_ns_B": [
+     -192.036,
+     13.694
+    ],
+    "fn_ns_B": [
+     -0.0428,
+     0.9991
+    ],
+    "contact_st_B": [
+     -198.973,
+     -0.149
+    ],
+    "fn_st_B": [
+     0.9637,
+     -0.2668
+    ]
+   },
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.619908137116852,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.92431640625,
+     true
+    ],
+    "R7_min1.5": [
+     2.92431640625,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 21.97,
+      "lower_N": 15.62,
+      "lower_incl_legacy_N": 14.77,
+      "r38_N": 14.5,
+      "tau_max_Nmm": 551.2,
+      "tau_min_Nmm": 534.8
+     },
+     true
+    ],
+    "R8_cap45": [
+     21.97,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1770.9,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2698.1,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3004.9,
+     false
+    ]
+   }
+  }
+ ]
+}
