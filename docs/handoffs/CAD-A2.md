@@ -15,6 +15,7 @@ shape: `docs/cad/CAD-A2/limb_arcs.py` → `limb_arcs.json`. Backup: `OneDrive\PX
   in-context sketches still follow the old pose.
 - The cam angle is held by angle mates to the limb tip face: Load `Angle1` 41.979387° (flipped), Preload
   `AnglePreloadCam` 130.588214°. A later pose change edits these two values.
+  In Preload it also turns MirrorLeftCam-1 inside MirrorA. Cam (decision 9): the right cam is rigid there.
 
 ## Decisions
 
@@ -41,6 +42,14 @@ shape: `docs/cad/CAD-A2/limb_arcs.py` → `limb_arcs.json`. Backup: `OneDrive\PX
    - Alternative tried and reverted (reloaded from disk): re-anchoring the inner seat on the origin. The sketch's offset-entity chain then would not solve.
 6. **The Preload cam angle is now an angle mate**, `AnglePreloadCam`: the cam face to the brace limb's tip face. It replaces `Parallel4` (the cam face parallel to an assembly plane), which can only give φ in 90° steps and cannot reach 278.74°. It is the same construction as Load's `Angle1`.
 7. **The fixed second clamp set in MirrorA. Cam is moved by transform**, by the same amounts as its seeds (clamp 2.5, spacer and M4 stacks 5.0). These are unmated pattern copies, so they cannot follow a mate.
+9. **The right cam's brace angle is the angle saved in MirrorA. Cam** (rework after audit #1). MirrorA. Cam-3 is rigid in
+   PX2 Preload, so the right cam showed the file's old angle (mirrored φ 233.15°, 45.59° off the brace). MirrorLeftCam-1
+   was turned in MirrorA. Cam about its axle, 42.921° → 88.509° (= LeftCam-1 in A. Cam). Measured from disk: mirrored φ
+   278.74137° (Preload), 174.60854° (Load), axle exact.
+   - Tried and reverted: MirrorA. Cam-3 flexible in Preload plus a mirrored angle mate. MirrorLeftCam's axle mate
+     (Concentric4 in MirrorA. Cam) is one of Gabriel's broken six, so once flexible the cam left its axle by 25.7 mm.
+   - A later Preload cam angle change must turn MirrorLeftCam-1 in MirrorA. Cam too, until Gabriel's MirrorComponent1
+     repair restores Concentric4; then Preload can be made flexible like Load.
 8. **Left as found:**
    - the string parts' errors (CAD-A3's job);
    - the six broken mates in MirrorA. Cam and the opposite-hand fastener copies. In PX2 Preload, MirrorM3x8 / MirrorM4x12 now show their saved file position, 8 / 16 mm along their axes, after a rebuild. They were already saved there, and Gabriel's own MirrorComponent1 repair re-creates them;

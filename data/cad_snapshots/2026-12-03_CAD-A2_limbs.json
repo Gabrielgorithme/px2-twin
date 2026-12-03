@@ -245,7 +245,13 @@
     "25mm Limb-2": 1.7998,
     "25mm Limb-4": 1.7998
    },
-   "world_x_offset_of_config_mm": -0.0
+   "world_x_offset_of_config_mm": -0.0,
+   "mirror_cam_phi_deg_from_CAD": 174.60854,
+   "mirror_cam_axle_B_from_CAD": [
+    -65.0865,
+    -84.963
+   ],
+   "mirror_cam_note": "MirrorA. Cam-3 flexible in Load; MirrorLeftCam-1 mirrors LeftCam-1 within 3.5e-6 (rotation matrix), axle 0.0000 mm, from CAD"
   },
   "Preload": {
    "state": "brace",
@@ -273,7 +279,13 @@
     "25mm Limb Preload-2": 44.9999,
     "25mm Limb Preload-4": 1.7999
    },
-   "world_x_offset_of_config_mm": -231.7238
+   "world_x_offset_of_config_mm": -231.7238,
+   "mirror_cam_phi_deg_from_CAD": 278.74137,
+   "mirror_cam_axle_B_from_CAD": [
+    -70.5048,
+    -125.4277
+   ],
+   "mirror_cam_note": "MirrorLeftCam-1 is the exact mirror of LeftCam-1 about y=0 (rotation error 8e-13, axle 0.0000 mm), from CAD after reopening PX2 from disk. MirrorA. Cam-3 is rigid in PX2 Preload, so its angle is the one saved in MirrorA. Cam.SLDASM: MirrorLeftCam-1 turned there 42.921 -> 88.509 deg about its axle (= LeftCam-1 in A. Cam). Before: mirrored phi 233.15 deg, 45.59 deg off."
   }
  },
  "moved": {
@@ -715,6 +727,15 @@
     },
     {
      "component": "A. Cam-1/LeftCam-1",
+     "d_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "d_rot_max": 0.706278
+    },
+    {
+     "component": "MirrorA. Cam-3/MirrorLeftCam-1",
      "d_mm": [
       0.0,
       0.0,
