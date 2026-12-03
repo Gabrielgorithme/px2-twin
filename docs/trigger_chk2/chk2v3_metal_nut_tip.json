@@ -1,0 +1,175 @@
+{
+ "doc": "Insert tip and root stress, dry (glue zero, R0.3 pocket end, inboard end as stop) against bonded (epoxy lines\n    as TRIG-03's intact FE: E_a 2 / t 0.08 and E_a 3 / t 0.02) and tied, on the same mesh. TRIG-03's fine-mesh FE is\n    the absolute reference; this gives the dry / bonded ratio at its two governing locations:\n      tip_away: insert catch-face side, s > S_SH, more than 0.25 from the load patch and 0.24 from the root;\n      root: within 0.15 of the rebate root corner (S_SH, Z_LAND).",
+ "runs": {
+  "L2": {
+   "n_nodes": 94378,
+   "summary": {
+    "517_dry": {
+     "tip_away_max": 726.2,
+     "at": [
+      1.092,
+      0.006
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 484.4,
+     "root_max_s_le_0.6": 484.4
+    },
+    "517_epoxy_2_0.08": {
+     "tip_away_max": 724.1,
+     "at": [
+      0.56,
+      0.006
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 117.2,
+     "root_max_s_le_0.6": 107.2
+    },
+    "517_epoxy_3_0.02": {
+     "tip_away_max": 697.6,
+     "at": [
+      1.092,
+      0.006
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 105.2,
+     "root_max_s_le_0.6": 105.2
+    },
+    "517_tied": {
+     "tip_away_max": 668.1,
+     "at": [
+      1.092,
+      0.006
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 222.4,
+     "root_max_s_le_0.6": 204.0
+    },
+    "600_dry": {
+     "tip_away_max": 842.7,
+     "at": [
+      1.092,
+      0.006
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 562.1,
+     "root_max_s_le_0.6": 562.1
+    },
+    "600_epoxy_2_0.08": {
+     "tip_away_max": 840.3,
+     "at": [
+      0.56,
+      0.006
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 136.1,
+     "root_max_s_le_0.6": 124.5
+    },
+    "600_epoxy_3_0.02": {
+     "tip_away_max": 809.6,
+     "at": [
+      1.092,
+      0.006
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 122.0,
+     "root_max_s_le_0.6": 122.0
+    },
+    "600_tied": {
+     "tip_away_max": 775.4,
+     "at": [
+      1.092,
+      0.006
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 258.1,
+     "root_max_s_le_0.6": 236.7
+    }
+   }
+  },
+  "L3": {
+   "n_nodes": 215185,
+   "summary": {
+    "517_dry": {
+     "tip_away_max": 737.2,
+     "at": [
+      1.089,
+      0.003
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 654.9,
+     "root_max_s_le_0.6": 654.9
+    },
+    "517_epoxy_2_0.08": {
+     "tip_away_max": 733.0,
+     "at": [
+      1.089,
+      0.003
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 123.3,
+     "root_max_s_le_0.6": 113.1
+    },
+    "517_epoxy_3_0.02": {
+     "tip_away_max": 707.7,
+     "at": [
+      1.089,
+      0.003
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 107.2,
+     "root_max_s_le_0.6": 107.2
+    },
+    "517_tied": {
+     "tip_away_max": 678.5,
+     "at": [
+      1.089,
+      0.003
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 310.5,
+     "root_max_s_le_0.6": 289.2
+    },
+    "600_dry": {
+     "tip_away_max": 855.5,
+     "at": [
+      1.089,
+      0.003
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 760.0,
+     "root_max_s_le_0.6": 760.0
+    },
+    "600_epoxy_2_0.08": {
+     "tip_away_max": 850.7,
+     "at": [
+      1.089,
+      0.003
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 143.1,
+     "root_max_s_le_0.6": 131.3
+    },
+    "600_epoxy_3_0.02": {
+     "tip_away_max": 821.3,
+     "at": [
+      1.089,
+      0.003
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 124.4,
+     "root_max_s_le_0.6": 124.4
+    },
+    "600_tied": {
+     "tip_away_max": 787.4,
+     "at": [
+      1.089,
+      0.003
+     ],
+     "s_c": 1.345,
+     "root_max_all_s": 360.3,
+     "root_max_s_le_0.6": 335.6
+    }
+   }
+  }
+ }
+}

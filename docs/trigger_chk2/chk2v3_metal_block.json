@@ -1,0 +1,2282 @@
+{
+ "doc": "TRIG-CHK2 pass 3: metal-only retention of the trigger release block (DESIGN_LOCK section 3, R9c retired 12-03).",
+ "N_st_run_max_N": {
+  "517": 327.6,
+  "600": 380.4
+ },
+ "N_st_corner_max_N": {
+  "517": 331.8,
+  "600": 385.4
+ },
+ "W_roller_mm": 5.0,
+ "rigid_statics": [
+  {
+   "contact_B": [
+    -198.973,
+    -0.1494
+   ],
+   "floor_intercept_u": 2.158,
+   "along_back_fraction": -0.0
+  },
+  {
+   "contact_B": [
+    -198.9321,
+    -0.0085
+   ],
+   "floor_intercept_u": 2.06,
+   "along_back_fraction": 0.0244
+  },
+  {
+   "contact_B": [
+    -198.8878,
+    0.1313
+   ],
+   "floor_intercept_u": 1.962,
+   "along_back_fraction": 0.0489
+  },
+  {
+   "contact_B": [
+    -198.8401,
+    0.27
+   ],
+   "floor_intercept_u": 1.864,
+   "along_back_fraction": 0.0733
+  },
+  {
+   "contact_B": [
+    -198.789,
+    0.4075
+   ],
+   "floor_intercept_u": 1.765,
+   "along_back_fraction": 0.0976
+  },
+  {
+   "contact_B": [
+    -198.7346,
+    0.5437
+   ],
+   "floor_intercept_u": 1.666,
+   "along_back_fraction": 0.1219
+  },
+  {
+   "contact_B": [
+    -198.6769,
+    0.6785
+   ],
+   "floor_intercept_u": 1.567,
+   "along_back_fraction": 0.1461
+  }
+ ],
+ "levels": {
+  "1": {
+   "n_nodes": 43898,
+   "pairs": {
+    "floor": 88,
+    "end_wall": 52
+   },
+   "floor_backed_u": [
+    0.917,
+    3.692
+   ],
+   "end_wall_v": [
+    0.083,
+    1.701
+   ],
+   "summary": {
+    "517_run_max": {
+     "floor_R_N_max": 327.6,
+     "floor_p_peak_inner_MPa": 118.8,
+     "floor_p_peak_MPa": 118.8,
+     "floor_contact_len_min_mm": 0.8242,
+     "floor_contact_spans": [
+      [
+       1.078,
+       1.864
+      ],
+      [
+       1.078,
+       1.908
+      ],
+      [
+       1.118,
+       2.055
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.118,
+       2.226
+      ],
+      [
+       1.118,
+       2.25
+      ],
+      [
+       1.159,
+       2.272
+      ],
+      [
+       1.159,
+       2.417
+      ],
+      [
+       1.159,
+       2.451
+      ],
+      [
+       1.191,
+       2.583
+      ],
+      [
+       1.191,
+       2.625
+      ],
+      [
+       1.191,
+       2.833
+      ],
+      [
+       1.191,
+       2.875
+      ],
+      [
+       1.216,
+       3.022
+      ],
+      [
+       1.216,
+       3.049
+      ]
+     ],
+     "end_R_N_max": 49.5,
+     "end_p_peak_inner_MPa": 0.0,
+     "end_contact_len_max_mm": 0.0212,
+     "al_vm_near_max_MPa": 1235.2,
+     "al_vm_near_p95_MPa": 196.4,
+     "lcp_viol_um_max": 0.01697
+    },
+    "517_corner_max": {
+     "floor_R_N_max": 331.8,
+     "floor_p_peak_inner_MPa": 120.3,
+     "floor_p_peak_MPa": 120.3,
+     "floor_contact_len_min_mm": 0.8242,
+     "floor_contact_spans": [
+      [
+       1.078,
+       1.864
+      ],
+      [
+       1.078,
+       1.908
+      ],
+      [
+       1.118,
+       2.055
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.118,
+       2.226
+      ],
+      [
+       1.118,
+       2.25
+      ],
+      [
+       1.159,
+       2.272
+      ],
+      [
+       1.159,
+       2.417
+      ],
+      [
+       1.159,
+       2.451
+      ],
+      [
+       1.191,
+       2.583
+      ],
+      [
+       1.191,
+       2.625
+      ],
+      [
+       1.191,
+       2.833
+      ],
+      [
+       1.191,
+       2.875
+      ],
+      [
+       1.216,
+       3.022
+      ],
+      [
+       1.216,
+       3.049
+      ]
+     ],
+     "end_R_N_max": 50.13,
+     "end_p_peak_inner_MPa": 0.0,
+     "end_contact_len_max_mm": 0.0212,
+     "al_vm_near_max_MPa": 1251.0,
+     "al_vm_near_p95_MPa": 198.9,
+     "lcp_viol_um_max": 0.01719
+    },
+    "600_run_max": {
+     "floor_R_N_max": 380.4,
+     "floor_p_peak_inner_MPa": 137.9,
+     "floor_p_peak_MPa": 137.9,
+     "floor_contact_len_min_mm": 0.8242,
+     "floor_contact_spans": [
+      [
+       1.078,
+       1.864
+      ],
+      [
+       1.078,
+       1.908
+      ],
+      [
+       1.118,
+       2.055
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.118,
+       2.226
+      ],
+      [
+       1.118,
+       2.25
+      ],
+      [
+       1.159,
+       2.272
+      ],
+      [
+       1.159,
+       2.417
+      ],
+      [
+       1.159,
+       2.451
+      ],
+      [
+       1.191,
+       2.583
+      ],
+      [
+       1.191,
+       2.625
+      ],
+      [
+       1.191,
+       2.833
+      ],
+      [
+       1.191,
+       2.875
+      ],
+      [
+       1.216,
+       3.022
+      ],
+      [
+       1.216,
+       3.049
+      ]
+     ],
+     "end_R_N_max": 57.48,
+     "end_p_peak_inner_MPa": 0.0,
+     "end_contact_len_max_mm": 0.0212,
+     "al_vm_near_max_MPa": 1434.2,
+     "al_vm_near_p95_MPa": 228.1,
+     "lcp_viol_um_max": 0.01971
+    },
+    "600_corner_max": {
+     "floor_R_N_max": 385.4,
+     "floor_p_peak_inner_MPa": 139.7,
+     "floor_p_peak_MPa": 139.7,
+     "floor_contact_len_min_mm": 0.8242,
+     "floor_contact_spans": [
+      [
+       1.078,
+       1.864
+      ],
+      [
+       1.078,
+       1.908
+      ],
+      [
+       1.118,
+       2.055
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.118,
+       2.226
+      ],
+      [
+       1.118,
+       2.25
+      ],
+      [
+       1.159,
+       2.272
+      ],
+      [
+       1.159,
+       2.417
+      ],
+      [
+       1.159,
+       2.451
+      ],
+      [
+       1.191,
+       2.583
+      ],
+      [
+       1.191,
+       2.625
+      ],
+      [
+       1.191,
+       2.833
+      ],
+      [
+       1.191,
+       2.875
+      ],
+      [
+       1.216,
+       3.022
+      ],
+      [
+       1.216,
+       3.049
+      ]
+     ],
+     "end_R_N_max": 58.23,
+     "end_p_peak_inner_MPa": 0.0,
+     "end_contact_len_max_mm": 0.0212,
+     "al_vm_near_max_MPa": 1453.1,
+     "al_vm_near_p95_MPa": 231.1,
+     "lcp_viol_um_max": 0.01997
+    }
+   },
+   "cases_600_run_max": [
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00475,
+     "floor": {
+      "R_N_per_mm": 76.08,
+      "R_N_over_roller_width": 380.4,
+      "p_peak_inner_MPa": 61.6,
+      "p_peak_MPa": 61.6,
+      "contact_from_to": [
+       1.216,
+       3.022
+      ],
+      "contact_len_mm": 1.8318
+     },
+     "end_wall": {
+      "R_N_per_mm": 0.0,
+      "R_N_over_roller_width": 0.0,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 0.0,
+      "contact_from_to": null,
+      "contact_len_mm": 0.0
+     },
+     "sum_applied_per_mm": 72.553,
+     "al_vm_near_max_MPa": 1180.5,
+     "al_vm_near_p95_MPa": 169.3
+    },
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00479,
+     "floor": {
+      "R_N_per_mm": 76.08,
+      "R_N_over_roller_width": 380.4,
+      "p_peak_inner_MPa": 62.2,
+      "p_peak_MPa": 62.2,
+      "contact_from_to": [
+       1.216,
+       3.022
+      ],
+      "contact_len_mm": 1.8318
+     },
+     "end_wall": {
+      "R_N_per_mm": 0.0,
+      "R_N_over_roller_width": 0.0,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 0.0,
+      "contact_from_to": null,
+      "contact_len_mm": 0.0
+     },
+     "sum_applied_per_mm": 72.326,
+     "al_vm_near_max_MPa": 1184.6,
+     "al_vm_near_p95_MPa": 169.9
+    },
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01456,
+     "floor": {
+      "R_N_per_mm": 76.08,
+      "R_N_over_roller_width": 380.4,
+      "p_peak_inner_MPa": 60.9,
+      "p_peak_MPa": 60.9,
+      "contact_from_to": [
+       1.216,
+       3.049
+      ],
+      "contact_len_mm": 1.8623
+     },
+     "end_wall": {
+      "R_N_per_mm": 0.38,
+      "R_N_over_roller_width": 1.9,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 18.0,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 72.782,
+     "al_vm_near_max_MPa": 1177.7,
+     "al_vm_near_p95_MPa": 168.7
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01535,
+     "floor": {
+      "R_N_per_mm": 76.057,
+      "R_N_over_roller_width": 380.28,
+      "p_peak_inner_MPa": 67.2,
+      "p_peak_MPa": 67.2,
+      "contact_from_to": [
+       1.191,
+       2.833
+      ],
+      "contact_len_mm": 1.6793
+     },
+     "end_wall": {
+      "R_N_per_mm": 1.859,
+      "R_N_over_roller_width": 9.3,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 87.8,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 73.987,
+     "al_vm_near_max_MPa": 1217.0,
+     "al_vm_near_p95_MPa": 173.8
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01543,
+     "floor": {
+      "R_N_per_mm": 76.066,
+      "R_N_over_roller_width": 380.33,
+      "p_peak_inner_MPa": 67.9,
+      "p_peak_MPa": 67.9,
+      "contact_from_to": [
+       1.191,
+       2.833
+      ],
+      "contact_len_mm": 1.6793
+     },
+     "end_wall": {
+      "R_N_per_mm": 1.479,
+      "R_N_over_roller_width": 7.4,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 69.9,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 73.762,
+     "al_vm_near_max_MPa": 1219.9,
+     "al_vm_near_p95_MPa": 174.4
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01527,
+     "floor": {
+      "R_N_per_mm": 76.048,
+      "R_N_over_roller_width": 380.24,
+      "p_peak_inner_MPa": 66.5,
+      "p_peak_MPa": 66.5,
+      "contact_from_to": [
+       1.191,
+       2.875
+      ],
+      "contact_len_mm": 1.7216
+     },
+     "end_wall": {
+      "R_N_per_mm": 2.24,
+      "R_N_over_roller_width": 11.2,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 105.8,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 74.214,
+     "al_vm_near_max_MPa": 1214.1,
+     "al_vm_near_p95_MPa": 173.3
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01633,
+     "floor": {
+      "R_N_per_mm": 75.989,
+      "R_N_over_roller_width": 379.94,
+      "p_peak_inner_MPa": 76.4,
+      "p_peak_MPa": 76.4,
+      "contact_from_to": [
+       1.191,
+       2.625
+      ],
+      "contact_len_mm": 1.4716
+     },
+     "end_wall": {
+      "R_N_per_mm": 3.718,
+      "R_N_over_roller_width": 18.59,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 175.6,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 75.488,
+     "al_vm_near_max_MPa": 1265.7,
+     "al_vm_near_p95_MPa": 180.2
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01641,
+     "floor": {
+      "R_N_per_mm": 76.007,
+      "R_N_over_roller_width": 380.04,
+      "p_peak_inner_MPa": 77.4,
+      "p_peak_MPa": 77.4,
+      "contact_from_to": [
+       1.191,
+       2.583
+      ],
+      "contact_len_mm": 1.4293
+     },
+     "end_wall": {
+      "R_N_per_mm": 3.338,
+      "R_N_over_roller_width": 16.69,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 157.7,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 75.266,
+     "al_vm_near_max_MPa": 1268.7,
+     "al_vm_near_p95_MPa": 180.8
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01624,
+     "floor": {
+      "R_N_per_mm": 75.97,
+      "R_N_over_roller_width": 379.85,
+      "p_peak_inner_MPa": 75.6,
+      "p_peak_MPa": 75.6,
+      "contact_from_to": [
+       1.191,
+       2.625
+      ],
+      "contact_len_mm": 1.4716
+     },
+     "end_wall": {
+      "R_N_per_mm": 4.098,
+      "R_N_over_roller_width": 20.49,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 193.6,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 75.711,
+     "al_vm_near_max_MPa": 1262.7,
+     "al_vm_near_p95_MPa": 179.4
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01712,
+     "floor": {
+      "R_N_per_mm": 75.875,
+      "R_N_over_roller_width": 379.38,
+      "p_peak_inner_MPa": 86.0,
+      "p_peak_MPa": 86.0,
+      "contact_from_to": [
+       1.159,
+       2.451
+      ],
+      "contact_len_mm": 1.3263
+     },
+     "end_wall": {
+      "R_N_per_mm": 5.574,
+      "R_N_over_roller_width": 27.87,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 263.3,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 76.919,
+     "al_vm_near_max_MPa": 1305.8,
+     "al_vm_near_p95_MPa": 185.8
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.0172,
+     "floor": {
+      "R_N_per_mm": 75.903,
+      "R_N_over_roller_width": 379.52,
+      "p_peak_inner_MPa": 87.0,
+      "p_peak_MPa": 87.0,
+      "contact_from_to": [
+       1.159,
+       2.417
+      ],
+      "contact_len_mm": 1.2958
+     },
+     "end_wall": {
+      "R_N_per_mm": 5.195,
+      "R_N_over_roller_width": 25.97,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 245.4,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 76.7,
+     "al_vm_near_max_MPa": 1309.0,
+     "al_vm_near_p95_MPa": 186.4
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01703,
+     "floor": {
+      "R_N_per_mm": 75.847,
+      "R_N_over_roller_width": 379.24,
+      "p_peak_inner_MPa": 84.9,
+      "p_peak_MPa": 84.9,
+      "contact_from_to": [
+       1.159,
+       2.451
+      ],
+      "contact_len_mm": 1.3263
+     },
+     "end_wall": {
+      "R_N_per_mm": 5.954,
+      "R_N_over_roller_width": 29.77,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 281.2,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 77.139,
+     "al_vm_near_max_MPa": 1302.6,
+     "al_vm_near_p95_MPa": 185.2
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01797,
+     "floor": {
+      "R_N_per_mm": 75.717,
+      "R_N_over_roller_width": 378.58,
+      "p_peak_inner_MPa": 98.6,
+      "p_peak_MPa": 98.6,
+      "contact_from_to": [
+       1.118,
+       2.25
+      ],
+      "contact_len_mm": 1.1625
+     },
+     "end_wall": {
+      "R_N_per_mm": 7.427,
+      "R_N_over_roller_width": 37.14,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 350.8,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 78.352,
+     "al_vm_near_max_MPa": 1348.7,
+     "al_vm_near_p95_MPa": 194.4
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01806,
+     "floor": {
+      "R_N_per_mm": 75.754,
+      "R_N_over_roller_width": 378.77,
+      "p_peak_inner_MPa": 100.0,
+      "p_peak_MPa": 100.0,
+      "contact_from_to": [
+       1.118,
+       2.226
+      ],
+      "contact_len_mm": 1.1396
+     },
+     "end_wall": {
+      "R_N_per_mm": 7.049,
+      "R_N_over_roller_width": 35.24,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 332.9,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 78.137,
+     "al_vm_near_max_MPa": 1352.0,
+     "al_vm_near_p95_MPa": 195.8
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01788,
+     "floor": {
+      "R_N_per_mm": 75.679,
+      "R_N_over_roller_width": 378.4,
+      "p_peak_inner_MPa": 97.2,
+      "p_peak_MPa": 97.2,
+      "contact_from_to": [
+       1.159,
+       2.272
+      ],
+      "contact_len_mm": 1.1468
+     },
+     "end_wall": {
+      "R_N_per_mm": 7.806,
+      "R_N_over_roller_width": 39.03,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 368.7,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 78.568,
+     "al_vm_near_max_MPa": 1345.3,
+     "al_vm_near_p95_MPa": 192.9
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01878,
+     "floor": {
+      "R_N_per_mm": 75.513,
+      "R_N_over_roller_width": 377.56,
+      "p_peak_inner_MPa": 114.0,
+      "p_peak_MPa": 114.0,
+      "contact_from_to": [
+       1.118,
+       2.084
+      ],
+      "contact_len_mm": 1.0007
+     },
+     "end_wall": {
+      "R_N_per_mm": 9.276,
+      "R_N_over_roller_width": 46.38,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 438.1,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 79.75,
+     "al_vm_near_max_MPa": 1389.0,
+     "al_vm_near_p95_MPa": 206.1
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01887,
+     "floor": {
+      "R_N_per_mm": 75.559,
+      "R_N_over_roller_width": 377.8,
+      "p_peak_inner_MPa": 115.7,
+      "p_peak_MPa": 115.7,
+      "contact_from_to": [
+       1.118,
+       2.055
+      ],
+      "contact_len_mm": 0.9714
+     },
+     "end_wall": {
+      "R_N_per_mm": 8.898,
+      "R_N_over_roller_width": 44.49,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 420.3,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 79.54,
+     "al_vm_near_max_MPa": 1392.5,
+     "al_vm_near_p95_MPa": 208.0
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01869,
+     "floor": {
+      "R_N_per_mm": 75.466,
+      "R_N_over_roller_width": 377.33,
+      "p_peak_inner_MPa": 112.3,
+      "p_peak_MPa": 112.3,
+      "contact_from_to": [
+       1.118,
+       2.084
+      ],
+      "contact_len_mm": 1.0007
+     },
+     "end_wall": {
+      "R_N_per_mm": 9.653,
+      "R_N_over_roller_width": 48.27,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 455.9,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 79.962,
+     "al_vm_near_max_MPa": 1385.5,
+     "al_vm_near_p95_MPa": 204.9
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01961,
+     "floor": {
+      "R_N_per_mm": 75.264,
+      "R_N_over_roller_width": 376.32,
+      "p_peak_inner_MPa": 135.8,
+      "p_peak_MPa": 135.8,
+      "contact_from_to": [
+       1.078,
+       1.908
+      ],
+      "contact_len_mm": 0.8609
+     },
+     "end_wall": {
+      "R_N_per_mm": 11.119,
+      "R_N_over_roller_width": 55.59,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 525.2,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 81.136,
+     "al_vm_near_max_MPa": 1430.5,
+     "al_vm_near_p95_MPa": 226.4
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01971,
+     "floor": {
+      "R_N_per_mm": 75.319,
+      "R_N_over_roller_width": 376.6,
+      "p_peak_inner_MPa": 137.9,
+      "p_peak_MPa": 137.9,
+      "contact_from_to": [
+       1.078,
+       1.864
+      ],
+      "contact_len_mm": 0.8242
+     },
+     "end_wall": {
+      "R_N_per_mm": 10.743,
+      "R_N_over_roller_width": 53.71,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 507.4,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 80.93,
+     "al_vm_near_max_MPa": 1434.2,
+     "al_vm_near_p95_MPa": 228.1
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.01952,
+     "floor": {
+      "R_N_per_mm": 75.208,
+      "R_N_over_roller_width": 376.04,
+      "p_peak_inner_MPa": 133.6,
+      "p_peak_MPa": 133.6,
+      "contact_from_to": [
+       1.078,
+       1.908
+      ],
+      "contact_len_mm": 0.8609
+     },
+     "end_wall": {
+      "R_N_per_mm": 11.495,
+      "R_N_over_roller_width": 57.48,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 542.9,
+      "contact_from_to": [
+       0.083,
+       0.083
+      ],
+      "contact_len_mm": 0.0212
+     },
+     "sum_applied_per_mm": 81.343,
+     "al_vm_near_max_MPa": 1426.9,
+     "al_vm_near_p95_MPa": 224.1
+    }
+   ]
+  },
+  "2": {
+   "n_nodes": 112521,
+   "pairs": {
+    "floor": 154,
+    "end_wall": 77
+   },
+   "floor_backed_u": [
+    0.909,
+    3.678
+   ],
+   "end_wall_v": [
+    0.091,
+    1.708
+   ],
+   "summary": {
+    "517_run_max": {
+     "floor_R_N_max": 327.6,
+     "floor_p_peak_inner_MPa": 119.9,
+     "floor_p_peak_MPa": 119.9,
+     "floor_contact_len_min_mm": 0.8162,
+     "floor_contact_spans": [
+      [
+       1.086,
+       1.882
+      ],
+      [
+       1.086,
+       1.908
+      ],
+      [
+       1.086,
+       1.921
+      ],
+      [
+       1.118,
+       2.055
+      ],
+      [
+       1.118,
+       2.068
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.15,
+       2.239
+      ],
+      [
+       1.15,
+       2.25
+      ],
+      [
+       1.15,
+       2.275
+      ],
+      [
+       1.15,
+       2.409
+      ],
+      [
+       1.15,
+       2.436
+      ],
+      [
+       1.176,
+       2.458
+      ],
+      [
+       1.176,
+       2.591
+      ],
+      [
+       1.176,
+       2.625
+      ],
+      [
+       1.197,
+       2.792
+      ],
+      [
+       1.197,
+       2.814
+      ],
+      [
+       1.197,
+       2.841
+      ],
+      [
+       1.213,
+       3.011
+      ],
+      [
+       1.213,
+       3.042
+      ],
+      [
+       1.213,
+       3.064
+      ]
+     ],
+     "end_R_N_max": 49.5,
+     "end_p_peak_inner_MPa": 0.0,
+     "end_contact_len_max_mm": 0.0169,
+     "al_vm_near_max_MPa": 1727.7,
+     "al_vm_near_p95_MPa": 209.0,
+     "lcp_viol_um_max": 0.00523
+    },
+    "517_corner_max": {
+     "floor_R_N_max": 331.8,
+     "floor_p_peak_inner_MPa": 121.5,
+     "floor_p_peak_MPa": 121.5,
+     "floor_contact_len_min_mm": 0.8162,
+     "floor_contact_spans": [
+      [
+       1.086,
+       1.882
+      ],
+      [
+       1.086,
+       1.908
+      ],
+      [
+       1.086,
+       1.921
+      ],
+      [
+       1.118,
+       2.055
+      ],
+      [
+       1.118,
+       2.068
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.15,
+       2.239
+      ],
+      [
+       1.15,
+       2.25
+      ],
+      [
+       1.15,
+       2.275
+      ],
+      [
+       1.15,
+       2.409
+      ],
+      [
+       1.15,
+       2.436
+      ],
+      [
+       1.176,
+       2.458
+      ],
+      [
+       1.176,
+       2.591
+      ],
+      [
+       1.176,
+       2.625
+      ],
+      [
+       1.197,
+       2.792
+      ],
+      [
+       1.197,
+       2.814
+      ],
+      [
+       1.197,
+       2.841
+      ],
+      [
+       1.213,
+       3.011
+      ],
+      [
+       1.213,
+       3.042
+      ],
+      [
+       1.213,
+       3.064
+      ]
+     ],
+     "end_R_N_max": 50.13,
+     "end_p_peak_inner_MPa": 0.0,
+     "end_contact_len_max_mm": 0.0169,
+     "al_vm_near_max_MPa": 1749.9,
+     "al_vm_near_p95_MPa": 211.7,
+     "lcp_viol_um_max": 0.0053
+    },
+    "600_run_max": {
+     "floor_R_N_max": 380.4,
+     "floor_p_peak_inner_MPa": 139.3,
+     "floor_p_peak_MPa": 139.3,
+     "floor_contact_len_min_mm": 0.8162,
+     "floor_contact_spans": [
+      [
+       1.086,
+       1.882
+      ],
+      [
+       1.086,
+       1.908
+      ],
+      [
+       1.086,
+       1.921
+      ],
+      [
+       1.118,
+       2.055
+      ],
+      [
+       1.118,
+       2.068
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.15,
+       2.239
+      ],
+      [
+       1.15,
+       2.25
+      ],
+      [
+       1.15,
+       2.275
+      ],
+      [
+       1.15,
+       2.409
+      ],
+      [
+       1.15,
+       2.436
+      ],
+      [
+       1.176,
+       2.458
+      ],
+      [
+       1.176,
+       2.591
+      ],
+      [
+       1.176,
+       2.625
+      ],
+      [
+       1.197,
+       2.792
+      ],
+      [
+       1.197,
+       2.814
+      ],
+      [
+       1.197,
+       2.841
+      ],
+      [
+       1.213,
+       3.011
+      ],
+      [
+       1.213,
+       3.042
+      ],
+      [
+       1.213,
+       3.064
+      ]
+     ],
+     "end_R_N_max": 57.47,
+     "end_p_peak_inner_MPa": 0.0,
+     "end_contact_len_max_mm": 0.0169,
+     "al_vm_near_max_MPa": 2006.2,
+     "al_vm_near_p95_MPa": 242.7,
+     "lcp_viol_um_max": 0.00607
+    },
+    "600_corner_max": {
+     "floor_R_N_max": 385.4,
+     "floor_p_peak_inner_MPa": 141.1,
+     "floor_p_peak_MPa": 141.1,
+     "floor_contact_len_min_mm": 0.8162,
+     "floor_contact_spans": [
+      [
+       1.086,
+       1.882
+      ],
+      [
+       1.086,
+       1.908
+      ],
+      [
+       1.086,
+       1.921
+      ],
+      [
+       1.118,
+       2.055
+      ],
+      [
+       1.118,
+       2.068
+      ],
+      [
+       1.118,
+       2.084
+      ],
+      [
+       1.15,
+       2.239
+      ],
+      [
+       1.15,
+       2.25
+      ],
+      [
+       1.15,
+       2.275
+      ],
+      [
+       1.15,
+       2.409
+      ],
+      [
+       1.15,
+       2.436
+      ],
+      [
+       1.176,
+       2.458
+      ],
+      [
+       1.176,
+       2.591
+      ],
+      [
+       1.176,
+       2.625
+      ],
+      [
+       1.197,
+       2.792
+      ],
+      [
+       1.197,
+       2.814
+      ],
+      [
+       1.197,
+       2.841
+      ],
+      [
+       1.213,
+       3.011
+      ],
+      [
+       1.213,
+       3.042
+      ],
+      [
+       1.213,
+       3.064
+      ]
+     ],
+     "end_R_N_max": 58.23,
+     "end_p_peak_inner_MPa": 0.0,
+     "end_contact_len_max_mm": 0.0169,
+     "al_vm_near_max_MPa": 2032.5,
+     "al_vm_near_p95_MPa": 245.9,
+     "lcp_viol_um_max": 0.00615
+    }
+   },
+   "cases_600_run_max": [
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00475,
+     "floor": {
+      "R_N_per_mm": 76.079,
+      "R_N_over_roller_width": 380.4,
+      "p_peak_inner_MPa": 61.8,
+      "p_peak_MPa": 61.8,
+      "contact_from_to": [
+       1.213,
+       3.042
+      ],
+      "contact_len_mm": 1.8482
+     },
+     "end_wall": {
+      "R_N_per_mm": 0.0,
+      "R_N_over_roller_width": 0.0,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 0.0,
+      "contact_from_to": null,
+      "contact_len_mm": 0.0
+     },
+     "sum_applied_per_mm": 72.559,
+     "al_vm_near_max_MPa": 1669.3,
+     "al_vm_near_p95_MPa": 169.5
+    },
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00463,
+     "floor": {
+      "R_N_per_mm": 76.079,
+      "R_N_over_roller_width": 380.4,
+      "p_peak_inner_MPa": 62.5,
+      "p_peak_MPa": 62.5,
+      "contact_from_to": [
+       1.213,
+       3.011
+      ],
+      "contact_len_mm": 1.8131
+     },
+     "end_wall": {
+      "R_N_per_mm": 0.0,
+      "R_N_over_roller_width": 0.0,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 0.0,
+      "contact_from_to": null,
+      "contact_len_mm": 0.0
+     },
+     "sum_applied_per_mm": 72.331,
+     "al_vm_near_max_MPa": 1675.2,
+     "al_vm_near_p95_MPa": 170.0
+    },
+    {
+     "contact_B": [
+      -198.973,
+      -0.1494
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00607,
+     "floor": {
+      "R_N_per_mm": 76.079,
+      "R_N_over_roller_width": 380.4,
+      "p_peak_inner_MPa": 61.2,
+      "p_peak_MPa": 61.2,
+      "contact_from_to": [
+       1.213,
+       3.064
+      ],
+      "contact_len_mm": 1.8726
+     },
+     "end_wall": {
+      "R_N_per_mm": 0.38,
+      "R_N_over_roller_width": 1.9,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 22.4,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 72.787,
+     "al_vm_near_max_MPa": 1664.9,
+     "al_vm_near_p95_MPa": 169.2
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00574,
+     "floor": {
+      "R_N_per_mm": 76.057,
+      "R_N_over_roller_width": 380.28,
+      "p_peak_inner_MPa": 68.7,
+      "p_peak_MPa": 68.7,
+      "contact_from_to": [
+       1.197,
+       2.814
+      ],
+      "contact_len_mm": 1.6411
+     },
+     "end_wall": {
+      "R_N_per_mm": 1.859,
+      "R_N_over_roller_width": 9.3,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 109.8,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 74.028,
+     "al_vm_near_max_MPa": 1725.7,
+     "al_vm_near_p95_MPa": 174.5
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00571,
+     "floor": {
+      "R_N_per_mm": 76.066,
+      "R_N_over_roller_width": 380.33,
+      "p_peak_inner_MPa": 69.4,
+      "p_peak_MPa": 69.4,
+      "contact_from_to": [
+       1.197,
+       2.792
+      ],
+      "contact_len_mm": 1.6167
+     },
+     "end_wall": {
+      "R_N_per_mm": 1.479,
+      "R_N_over_roller_width": 7.4,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 87.3,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 73.803,
+     "al_vm_near_max_MPa": 1730.3,
+     "al_vm_near_p95_MPa": 175.1
+    },
+    {
+     "contact_B": [
+      -198.9321,
+      -0.0085
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00577,
+     "floor": {
+      "R_N_per_mm": 76.047,
+      "R_N_over_roller_width": 380.24,
+      "p_peak_inner_MPa": 68.0,
+      "p_peak_MPa": 68.0,
+      "contact_from_to": [
+       1.197,
+       2.841
+      ],
+      "contact_len_mm": 1.6716
+     },
+     "end_wall": {
+      "R_N_per_mm": 2.24,
+      "R_N_over_roller_width": 11.2,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 132.2,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 74.254,
+     "al_vm_near_max_MPa": 1721.1,
+     "al_vm_near_p95_MPa": 174.1
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00542,
+     "floor": {
+      "R_N_per_mm": 75.989,
+      "R_N_over_roller_width": 379.94,
+      "p_peak_inner_MPa": 77.0,
+      "p_peak_MPa": 77.0,
+      "contact_from_to": [
+       1.176,
+       2.625
+      ],
+      "contact_len_mm": 1.4786
+     },
+     "end_wall": {
+      "R_N_per_mm": 3.718,
+      "R_N_over_roller_width": 18.59,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 219.5,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 75.487,
+     "al_vm_near_max_MPa": 1782.7,
+     "al_vm_near_p95_MPa": 180.4
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00539,
+     "floor": {
+      "R_N_per_mm": 76.007,
+      "R_N_over_roller_width": 380.04,
+      "p_peak_inner_MPa": 78.0,
+      "p_peak_MPa": 78.0,
+      "contact_from_to": [
+       1.176,
+       2.591
+      ],
+      "contact_len_mm": 1.4447
+     },
+     "end_wall": {
+      "R_N_per_mm": 3.338,
+      "R_N_over_roller_width": 16.69,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 197.0,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 75.266,
+     "al_vm_near_max_MPa": 1787.5,
+     "al_vm_near_p95_MPa": 180.9
+    },
+    {
+     "contact_B": [
+      -198.8878,
+      0.1313
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00545,
+     "floor": {
+      "R_N_per_mm": 75.97,
+      "R_N_over_roller_width": 379.85,
+      "p_peak_inner_MPa": 76.1,
+      "p_peak_MPa": 76.1,
+      "contact_from_to": [
+       1.176,
+       2.625
+      ],
+      "contact_len_mm": 1.4786
+     },
+     "end_wall": {
+      "R_N_per_mm": 4.098,
+      "R_N_over_roller_width": 20.49,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 241.9,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 75.711,
+     "al_vm_near_max_MPa": 1777.8,
+     "al_vm_near_p95_MPa": 179.9
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00511,
+     "floor": {
+      "R_N_per_mm": 75.875,
+      "R_N_over_roller_width": 379.38,
+      "p_peak_inner_MPa": 86.9,
+      "p_peak_MPa": 86.9,
+      "contact_from_to": [
+       1.15,
+       2.436
+      ],
+      "contact_len_mm": 1.3124
+     },
+     "end_wall": {
+      "R_N_per_mm": 5.574,
+      "R_N_over_roller_width": 27.87,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 329.0,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 76.922,
+     "al_vm_near_max_MPa": 1837.1,
+     "al_vm_near_p95_MPa": 187.1
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00508,
+     "floor": {
+      "R_N_per_mm": 75.903,
+      "R_N_over_roller_width": 379.52,
+      "p_peak_inner_MPa": 88.0,
+      "p_peak_MPa": 88.0,
+      "contact_from_to": [
+       1.15,
+       2.409
+      ],
+      "contact_len_mm": 1.288
+     },
+     "end_wall": {
+      "R_N_per_mm": 5.195,
+      "R_N_over_roller_width": 25.97,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 306.6,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 76.704,
+     "al_vm_near_max_MPa": 1842.2,
+     "al_vm_near_p95_MPa": 188.1
+    },
+    {
+     "contact_B": [
+      -198.8401,
+      0.27
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00513,
+     "floor": {
+      "R_N_per_mm": 75.847,
+      "R_N_over_roller_width": 379.24,
+      "p_peak_inner_MPa": 85.8,
+      "p_peak_MPa": 85.8,
+      "contact_from_to": [
+       1.176,
+       2.458
+      ],
+      "contact_len_mm": 1.303
+     },
+     "end_wall": {
+      "R_N_per_mm": 5.953,
+      "R_N_over_roller_width": 29.77,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 351.4,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 77.142,
+     "al_vm_near_max_MPa": 1832.1,
+     "al_vm_near_p95_MPa": 186.4
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00478,
+     "floor": {
+      "R_N_per_mm": 75.716,
+      "R_N_over_roller_width": 378.58,
+      "p_peak_inner_MPa": 99.4,
+      "p_peak_MPa": 99.4,
+      "contact_from_to": [
+       1.15,
+       2.25
+      ],
+      "contact_len_mm": 1.1211
+     },
+     "end_wall": {
+      "R_N_per_mm": 7.427,
+      "R_N_over_roller_width": 37.14,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 438.4,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 78.346,
+     "al_vm_near_max_MPa": 1892.6,
+     "al_vm_near_p95_MPa": 198.0
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00475,
+     "floor": {
+      "R_N_per_mm": 75.754,
+      "R_N_over_roller_width": 378.77,
+      "p_peak_inner_MPa": 100.8,
+      "p_peak_MPa": 100.8,
+      "contact_from_to": [
+       1.15,
+       2.239
+      ],
+      "contact_len_mm": 1.1102
+     },
+     "end_wall": {
+      "R_N_per_mm": 7.049,
+      "R_N_over_roller_width": 35.24,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 416.1,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 78.131,
+     "al_vm_near_max_MPa": 1897.9,
+     "al_vm_near_p95_MPa": 199.3
+    },
+    {
+     "contact_B": [
+      -198.789,
+      0.4075
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00481,
+     "floor": {
+      "R_N_per_mm": 75.679,
+      "R_N_over_roller_width": 378.4,
+      "p_peak_inner_MPa": 98.1,
+      "p_peak_MPa": 98.1,
+      "contact_from_to": [
+       1.15,
+       2.275
+      ],
+      "contact_len_mm": 1.1492
+     },
+     "end_wall": {
+      "R_N_per_mm": 7.806,
+      "R_N_over_roller_width": 39.03,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 460.8,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 78.562,
+     "al_vm_near_max_MPa": 1887.3,
+     "al_vm_near_p95_MPa": 196.8
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00445,
+     "floor": {
+      "R_N_per_mm": 75.513,
+      "R_N_over_roller_width": 377.56,
+      "p_peak_inner_MPa": 115.6,
+      "p_peak_MPa": 115.6,
+      "contact_from_to": [
+       1.118,
+       2.068
+      ],
+      "contact_len_mm": 0.9739
+     },
+     "end_wall": {
+      "R_N_per_mm": 9.276,
+      "R_N_over_roller_width": 46.38,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 547.5,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 79.751,
+     "al_vm_near_max_MPa": 1947.7,
+     "al_vm_near_p95_MPa": 215.0
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00442,
+     "floor": {
+      "R_N_per_mm": 75.559,
+      "R_N_over_roller_width": 377.8,
+      "p_peak_inner_MPa": 117.4,
+      "p_peak_MPa": 117.4,
+      "contact_from_to": [
+       1.118,
+       2.055
+      ],
+      "contact_len_mm": 0.9592
+     },
+     "end_wall": {
+      "R_N_per_mm": 8.898,
+      "R_N_over_roller_width": 44.49,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 525.2,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 79.54,
+     "al_vm_near_max_MPa": 1953.2,
+     "al_vm_near_p95_MPa": 217.2
+    },
+    {
+     "contact_B": [
+      -198.7346,
+      0.5437
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00447,
+     "floor": {
+      "R_N_per_mm": 75.466,
+      "R_N_over_roller_width": 377.33,
+      "p_peak_inner_MPa": 113.9,
+      "p_peak_MPa": 113.9,
+      "contact_from_to": [
+       1.118,
+       2.084
+      ],
+      "contact_len_mm": 0.9902
+     },
+     "end_wall": {
+      "R_N_per_mm": 9.653,
+      "R_N_over_roller_width": 48.27,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 569.8,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 79.962,
+     "al_vm_near_max_MPa": 1942.3,
+     "al_vm_near_p95_MPa": 212.9
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "mu": 0.0,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00412,
+     "floor": {
+      "R_N_per_mm": 75.264,
+      "R_N_over_roller_width": 376.32,
+      "p_peak_inner_MPa": 136.8,
+      "p_peak_MPa": 136.8,
+      "contact_from_to": [
+       1.086,
+       1.908
+      ],
+      "contact_len_mm": 0.8415
+     },
+     "end_wall": {
+      "R_N_per_mm": 11.119,
+      "R_N_over_roller_width": 55.59,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 656.3,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 81.125,
+     "al_vm_near_max_MPa": 2000.5,
+     "al_vm_near_p95_MPa": 239.3
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "mu": 0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00409,
+     "floor": {
+      "R_N_per_mm": 75.32,
+      "R_N_over_roller_width": 376.6,
+      "p_peak_inner_MPa": 139.3,
+      "p_peak_MPa": 139.3,
+      "contact_from_to": [
+       1.086,
+       1.882
+      ],
+      "contact_len_mm": 0.8162
+     },
+     "end_wall": {
+      "R_N_per_mm": 10.742,
+      "R_N_over_roller_width": 53.71,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 634.1,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 80.919,
+     "al_vm_near_max_MPa": 2006.2,
+     "al_vm_near_p95_MPa": 242.7
+    },
+    {
+     "contact_B": [
+      -198.6769,
+      0.6785
+     ],
+     "mu": -0.005,
+     "F": 600,
+     "N_st": 380.4,
+     "case": "run_max",
+     "lcp_viol_um": 0.00414,
+     "floor": {
+      "R_N_per_mm": 75.208,
+      "R_N_over_roller_width": 376.04,
+      "p_peak_inner_MPa": 134.5,
+      "p_peak_MPa": 134.5,
+      "contact_from_to": [
+       1.086,
+       1.921
+      ],
+      "contact_len_mm": 0.8561
+     },
+     "end_wall": {
+      "R_N_per_mm": 11.495,
+      "R_N_over_roller_width": 57.47,
+      "p_peak_inner_MPa": 0.0,
+      "p_peak_MPa": 678.5,
+      "contact_from_to": [
+       0.091,
+       0.091
+      ],
+      "contact_len_mm": 0.0169
+     },
+     "sum_applied_per_mm": 81.331,
+     "al_vm_near_max_MPa": 1994.7,
+     "al_vm_near_p95_MPa": 237.0
+    }
+   ]
+  }
+ }
+}

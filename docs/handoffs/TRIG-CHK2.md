@@ -1,5 +1,94 @@
 # TRIG-CHK2 handoff: nut closing on the real midarm eye, insert peel, thin sections
 
+## Pass 3 (2026-12-03): metal-only retention (R9c retired, DESIGN_LOCK §3)
+
+Verification on TRIG-FIX's layout (`docs/trigger_fix/trigfix_spec.json`) with the **glue counted as zero**: the nut insert and the trigger block touch their 7075 only through unilateral contacts (no tension, no penetration). The insert is free to settle in its pocket clearances. Checked over the whole nut–sear contact travel (14 dowel positions, s −0.015…1.345), friction ±μ, at 517 and 600 N, μ 0.05/0.15/0.30.
+
+Loads are `simulated` (TRIG-FIX run maxima N_ns 1039.6 / 895.8 N, N_st 380.4 / 327.6 N; D12 tolerance-corner maxima 1048.5 / 903.4 N for the spreads). Stresses are `assumed` (2D plane strain FE, rigid node-to-node contact, LCP). Nothing measured. Scripts and tables: `docs/trigger_chk2/chk2v3_*`.
+
+**Verdict:**
+- **Closing (R12):** PASS, unchanged from pass 2, kept.
+- **Peel:** replaced. No bond line is structural any more.
+- **Metal-only checks:** PASS, after one clearance/cutter correction to the inboard stop (Decision P3-3). As drawn, the inboard stop FAILS.
+- **Thin sections:** pass 2's table holds, plus two dry rows.
+
+No rule, threshold or test was edited.
+
+| check (600 N, μ 0.30 unless noted) | dry result | limit | verdict |
+|---|---|---|---|
+| Nut shoulder (R9b-type average bearing on the worst flat 0.24, W 6.55) | R = μN exactly (311.8 N; 300 N/kN). **198.4 MPa** (D12 corner N 200.1). Spread over 324 TRIG-03 stacks × W 6.55/6.60: **143.2–200.1 MPa**. 517 N: 170.9 / 172.4 | 250 | **PASS** (margin 20 %) |
+| Nut inboard stop **as drawn** (pocket end R0.5 by Ø1: cannot enter the 0.85 slot; read as the Ø0.8 that can) | 311.8 N on a 0.09 straight wall: **529 MPa** average | 250 | **FAIL** |
+| Nut inboard stop **with Decision P3-3** (heel riser is the stop, inboard end kept clear) | 311.8 N on the riser flat 0.25: **190.4 MPa** (corner N 192.1). 517 N: 164.1 / 165.5 | 250 | **PASS** (margin 23 %) |
+| Nut hook (heel lift, glue zero) | lift **≤ 225.9 N** (worst gap set, s 1.345, +drag; R0.3-end variant 237.8). Average on the drawn hook face 0.58: **59.5 MPa** (corner N 60.0). 517 N: 210.7 N, 55.5 MPa | 250 | **PASS** |
+| Hook strength (TRIG-FIX hand calc rescaled from 454 N to 225.9 N) | root shear 36.3 MPa, cantilever bound 114.7 MPa | Sy 503 / shear 331 | PASS |
+| Insert tip with the glue at zero (dry ÷ worst bonded, same mesh, levels 1/2/3) | ratio 0.988 / 1.003 / **1.006** → fatigue **755.3 MPa** at 517 N (TRIG-FIX 750.8), static 876.3 at 600 N | 763.5 / 1000 | **PASS** (margin 1.1 % / 12 %) |
+| Insert root, glue at zero, whole travel | dry root peak always at s ≤ 0.6 (levels 1–3), so TRIG-03's bond-lost FE (s ≤ 0.6) covers the whole travel: 687.4 MPa | 763.5 | PASS (unchanged) |
+| Trigger block floor (dry, no lips) | peak **139.3 MPa** (corner N_st 141.1), converged (137.9 at level 1). Seated contact ≥ 0.82 mm long; 517 N: 119.9 | 250 | **PASS** (margin 44 %) |
+| Trigger block lips | **0 N needed**. The roller line of action crosses the floor at u 1.57–2.16 inside the backed span 0.91–3.68, and the dry FE finds a seated equilibrium at every roller position. TRIG-FIX's bound (180 MPa on the full 380 N) stays as the backstop | Sy 503 | **PASS** |
+| Trigger block pocket end wall | ≤ **57.5 N** along the back (0.146 N_st at the release tangent), 7.1 MPa averaged over the 1.62 mm end face | 250 | PASS |
+
+### P3.1 Model (`chk2v3_metal_nut.py`, `chk2v3_metal_block.py`)
+- **Nut:** pass 2's whole-nut model (pin arc, balancing string force). The bond layers are voids, 0.02 mm thick. Six contact lines: deep floor, tip floor, hook face, inboard wall, shoulder, heel riser.
+  - Clearances enter as gaps (24 sets): tip floor low 0 / 0.01 / 0.02, deep floor low 0.01, hook 0 / +0.02, and the inboard stop as wall only, riser only, or both line-to-line.
+  - The pocket-end corner profile (R_END 0.4 or 0.3) enters as per-pair setbacks.
+- **Contact:** rigid, frictionless, solved as an LCP on the condensed flexibility C K⁻¹ Cᵀ (NNLS).
+  - Weak regularisation springs (1e-3 N/mm per pair) hold the floating insert.
+  - Force balance on the insert closes to ≤ 1.4e-4 N per N of load. LCP penetration ≤ 0.008 µm.
+- **Mesh:** levels 1 and 2 (37.6k / 94.4k nodes). Every resultant agrees within 1 % (hook 224.2 → 225.9 N; shoulder and inboard 311.8 N at both levels).
+- **Frictionless is the upper bound on the walls.** The insert's s-equilibrium gives wall load = μN − floor friction. The "both stops line-to-line" set shows no squeeze: the shoulder stays at μN.
+  - Coulomb friction trials (steel on dry 7075, μ_f 0.3/0.6) lower the walls by ≤ 4 % and the hook by 5–16 %, but they do not converge to 1e-3. They are reported in the JSON as indicative only.
+- **Bearing is judged as TRIG-03/TRIG-FIX judged R9b:** resultant / (W × drawn flat).
+  - The FE also gives the pressure on the touching length. Wherever the insert tilts by microradians, rigid flat-on-flat contact concentrates on an edge: hook at the inboard end of the step face, riser at its lower edge, inboard wall at a flat end. There the mean over the FE contact is 0.6–3.5 GPa and grows with mesh refinement (singular).
+  - These peaks are reported in `chk2v3_metal_nut.json` (`mean_on_contact_MPa`, `p_node_peak_MPa`) and not judged. On the part, the 7075 beds in locally at the first full-load cycle, over a few µm, which does not change the latch geometry.
+- **Tip floor** (not one of §3's listed checks; known above 250 since TRIG-03): mean over the touching length ≤ 399 MPa at 600 N, with the dowel on the 0.15 mm overhang at s 1.345. That is compressive and under Sy 503. Averaged over the 2.05 mm floor it is 90 MPa.
+- **Insert tip:** dry against the epoxy-bonded reference used by TRIG-03's governing combo (E_a 2 GPa, t 0.08; also 3 GPa / 0.02 and tied). The maximum is on the catch face at s 1.089, load at s 1.345. Output: `chk2v3_metal_nut_tip.json`.
+- **Block:** pass 2's whole-trigger model, with the back bond a void. The floor and the lower end wall are contacts. Levels 1/2: 43.9k / 112.5k nodes.
+
+### P3.2 Thin sections, dry additions (`chk2v3_metal_nut_sections.json`, level 2, 600 N μ 0.30)
+
+| part / location (frame B) | least section | loaded by | stress (dry) | limit | why |
+|---|---|---|---|---|---|
+| Nut: bore ligament, notch to bore (pass 2 box) | 1.70 | whole sear-to-pin path | max tension **362.6 MPa**, von Mises 315.3 (pass 2 bonded: 318 / 281) | Sy 503: SF 1.39 | as pass 2 |
+| Nut: pocket end to bore, B(−188.6…−186.6, 13.4…15.2) | **1.92** (Ø0.8 end, inboard end 0.04–0.06 clear; R11 1.5) | inboard drag via the hook end face (riser stop), heel lift | von Mises ≤ 406.5 MPa, p95 315.6. Max tension 561 MPa at 0.20 mm from the mesh's **square** pocket corner (R0.4 on the part); singular inside 0.2 mm | Sy 503: SF 1.24 on von Mises | 0.85 slot under the hook vs bore z 16.0 |
+| Nut: hook over the heel, B(−189.3…−188.0, 13.4…14.6) | 0.95 hook over the 0.40 step | heel lift ≤ 226 N, riser 312 N | von Mises ≤ 406.5, p95 317.4 | Sy 503 | heel step 0.40 |
+| Trigger: 7075 behind the block (dry) | as pass 2 | N_st into the floor | von Mises p95 242.7 (level 2). Peak at the singular end-wall corner contact | Sy 503 | as pass 2 |
+
+### P3.3 Reproduce
+```
+python docs/trigger_chk2/chk2v3_metal_nut.py 1 2        # ~45 min, 2 workers -> chk2v3_metal_nut.json
+python docs/trigger_chk2/chk2v3_metal_nut.py tip 2 3    # ~40 min -> chk2v3_metal_nut_tip.json (level 1 also run: ratio 0.988)
+python docs/trigger_chk2/chk2v3_metal_nut.py sections 2 # ~5 min  -> chk2v3_metal_nut_sections.json
+python docs/trigger_chk2/chk2v3_metal_block.py 1 2      # ~10 min -> chk2v3_metal_block.json
+```
+Note: `drawn_flat("riser")` in the script is 0.26 (root R0.12). The table above uses 0.25 (root R0.13 at its upper tolerance), recomputed from the same FE resultant (311.8 N): 190.4 instead of 183.1 MPa.
+
+## Decisions
+
+- **P3-1. Glue zero = rigid frictionless unilateral contact on every former bond line, with gap sets for settling.**
+  - Alternative: Coulomb friction (lower wall loads, not converged robustly) or bonded-with-cracks (relies on glue, against §3).
+  - Frictionless bounds the shoulder, inboard and riser loads from above by equilibrium.
+- **P3-2. Bearing judged as average bearing on the drawn flat**, as R9b and TRIG-FIX's hook and inboard calcs were. Rigid-contact edge peaks are reported, not judged.
+  - Alternative: judge the mean on the FE contact length. Rejected: it does not converge (edge singularity under microradian tilt), so it cannot be compared with a 250 MPa average-bearing allowable.
+  - Recommended bench check: inspect the hook face, riser and shoulder for brinelling after the first 20 full-draw cycles.
+- **P3-3. Inboard stop = the heel riser against the hook end face; the pocket's inboard end kept clear.** This is the fix for the one failed metal check.
+  - TRIG-FIX's pocket end (R0.5 corners, Ø1 side mill) cannot be made: the slot under the hook is 0.85 high (0.87 with clearances), so a Ø1 cutter cannot enter it, and R0.5 corners overlap. **The slot and its end are cut with a Ø0.8 side mill (corners R0.4), long-reach, from both faces (reach ≥ 3.4 mm).** With R0.4 the inboard end has only a 0.05–0.09 straight wall: 529 MPa, fails.
+  - CAD-D dimensions (frame B as TRIG-FIX §5.1–5.2):
+    - riser clearance **0.00–0.02** (hook end face at the insert riser line (−189.1710, 13.8187)→(−189.1535, 13.4190), offset 0.00…0.02 inboard);
+    - pocket inboard end **0.04–0.06 inboard of the longest insert's inboard end**, so it never touches;
+    - hook end face lower corner **chamfer 0.10 × 45°** (clears the insert's R0.12–0.13 step root);
+    - riser bearing flat 0.25 (z 0.02…0.27 below the catch face) → 190.4 MPa.
+  - The pocket-end-to-bore ligament becomes 1.92–1.94 mm (R11 ≥ 1.5 kept).
+  - Alternatives:
+    - (a) Inboard end cut with Ø0.6 (R0.3): straight wall 0.29 ≥ the insert's 0.25 flat, also 190.4 MPa. It needs a Ø0.6 long-reach cutter and leaves the riser to be kept clear instead. Equal on the numbers, but it adds a smaller tool.
+    - (b) Both line-to-line: the stiffer inboard end takes it all (529 MPa as drawn).
+  - Neither the insert, the catch face, the tip, the shoulder nor the hook face moves, so every latch result (TRIG-FIX §3/§6, TRIG-CHK1 rules) stands. Nothing to rerun beyond this pass's own checks, which were run with this layout (`R_END 0.40`, `riser` stop rows).
+- **P3-4. Insert tip re-judged by ratio, not absolutely.** My 2D mesh cannot resolve the R0.12 root like TRIG-03's 0.001 mm FE. The dry ÷ bonded ratio at TRIG-03's governing location (1.006 at level 3) is applied to TRIG-FIX's number.
+  - The ratio rises with refinement (0.988 → 1.003 → 1.006). At the observed increments a 4th level would add about +0.002, leaving the fatigue margin ≥ 0.8 %.
+- **P3-5. Peel acceptance under the new lock line.** With R9c retired and the glue counted as zero, no bond line carries load, so there is no peel stress left to bound. Pass 2's peel numbers (295–312 MPa nut heel, 121 MPa block) stand as the reason the glue cannot be structural. They are not a design check any more.
+
+---
+
+
 ## Pass 2 (2026-12-03): verification of TRIG-FIX's layout
 
 Verification only, on `docs/trigger_fix/trigfix_spec.json` (TRIG-FIX, merged; `docs/handoffs/TRIG-FIX.md`). No rule, threshold, test or part was changed. Loads `simulated` (2D latch twin, true runs; N_ns / N_st = TRIG-FIX run maxima 1039.6 / 380.4 N at 600 N, 895.8 / 327.6 N at 517 N); stresses `assumed` (2D plane-strain FE, hand calcs); adhesive constants `assumed` (E_a 2–3 GPa, ν 0.38, t 0.02–0.08). Nothing measured. Scripts and tables: `docs/trigger_chk2/`.
