@@ -425,15 +425,31 @@
     "CAD-D"
    ],
    "tests": "tests/test_line_endings.py tests/test_golden.py",
-   "title": "Trigger parts made the way Gabriel can make them: nut/insert retention and block pocket with end-mill corners (>= R0.6, R1.1 preferred), re-checked",
+   "title": "Design A, trigger parts machinable flat: halves and release block (dowel capture) and the end-mill nut pocket; the nut-lip bending goes to TRIG-NUT (re-scoped 12-03 14:25)",
    "spec": "run2/specs/TRIG-MFG.md. Then: docs/cad/CAD-D.md section 3, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/TRIG-CHK2.md (pass 3), docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-03.md; DESIGN_LOCK sections 0, 3 and 6.",
    "acceptance": [
-    "Every internal corner of the nut and trigger-half profiles (seen along the pivot axis) is >= R1.1, or >= R0.6 with the reason; every slot a tool enters fits its end mill; no side milling or second-set-up undercut. The corner list covers every corner.",
-    "Every function of the current nut, insert, trigger halves and block is listed and kept, with numbers before and after; no validated margin drops unless there is no other way (still passing, reason given); a function that can't be kept stops the task with needs_human.",
-    "The catch insert is held by metal in every in-plane direction (lift, inboard, outboard, down) with glue counted as zero; sideways is adhesive (Gabriel). Same for the release block in the trigger halves.",
-    "TRIG-CHK2 pass 3's metal-only retention table, the nut thin sections, and (if a relief changed) the nut closing on the real midarm eye are re-run on the new geometry at 600 N mu 0.30 and 517 N, all PASS, with numbers; TRIG-CHK1's sear-contact rows shown unchanged or re-run.",
-    "The latch (catch face, catch edge, sear contact, angles, pivot positions) is unchanged.",
-    "docs/handoffs/TRIG-MFG.md has the results table, the corner list, a drawing table in the CAD-D format that supersedes docs/cad/CAD-D.md section 3 where they differ, a supplier note per steel part, and a ## Decisions section."
+    "Re-scoped 2026-12-03 14:25 by the coordinator: TRIG-MFG delivers the trigger halves and release block redesign (machinable flat, metal-only retention, every check passing) and the end-mill nut pocket study, including its finding that the 7075 strip under the catch insert fails in bending with the glue at zero (TRIG-FIX 566 MPa, newD 1530-1548 MPa vs Sy 503). The nut fix is TRIG-NUT's (run2/specs/TRIG-NUT.md); the stop for Gabriel is answered by that split.",
+    "Halves and release block: every internal profile corner >= R1.1 or >= R0.6 with the reason; metal holds every in-plane direction; floor/dowel/retention checks pass at 600 N mu 0.30 and 517 N with the tolerance spread; every function kept with numbers before and after; the latch unchanged.",
+    "The nut-lip finding is converged (L1 -> L2) and reproduced on the TRIG-FIX layout in the same model, so TRIG-NUT can start from it.",
+    "docs/handoffs/TRIG-MFG.md has the results table, the corner list, a CAD-D-format drawing table for the halves and release block (superseding CAD-D's), a supplier note per steel part, and a ## Decisions section."
+   ]
+  },
+  {
+   "id": "TRIG-NUT",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TRIG-MFG"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_golden.py",
+   "title": "The nut under the catch insert, stiff enough with the glue at zero: a longer steel catch part to the pivot pin, or a thicker nut section (compare, choose, re-check)",
+   "spec": "run2/specs/TRIG-NUT.md, then run2/specs/TRIG-MFG.md (its rules apply). Then: docs/handoffs/TRIG-MFG.md and its scripts, docs/handoffs/TRIG-CHK2.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-FIX.md, docs/cad/CAD-D.md section 3; DESIGN_LOCK sections 0, 3 and 6.",
+   "acceptance": [
+    "The 7075 under the catch passes with the glue at zero at 600 N mu 0.30 and 517 N with the tolerance spread (max principal and von Mises below Sy 503 at the governing points, converged L1 -> L2), together with TRIG-MFG's metal-only retention rows, the nut thin sections, tip fatigue, R9a/R9b at the sear contact, and the nut closing on the real midarm eye if the outline changed.",
+    "At least the two routes of run2/specs/TRIG-NUT.md (longer steel catch part to the pivot pin; thicker nut section) compared with numbers; the choice made under DESIGN_LOCK section 0 and explained.",
+    "Every function of the current nut and insert listed and kept, with numbers before and after; aluminium machinable flat (corners >= R1.1, R0.6 strict minimum with the reason, no side milling or second set-up); the latch unchanged.",
+    "docs/handoffs/TRIG-NUT.md has the options, checks table, function list, corner list, a CAD-D-format drawing table for CAD-D1 (superseding TRIG-MFG's and CAD-D's nut and insert geometry), a supplier note for the steel part(s), and a ## Decisions section."
    ]
   },
   {
@@ -461,7 +477,6 @@
    "mode": "manual",
    "needs_sw": false,
    "deps": [
-    "TRIG-MFG",
     "TRIG-MFG-B"
    ],
    "tests": "",
@@ -477,11 +492,11 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "GAB-PICK"
+    "TRIG-NUT"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: trigger nut (NutV2 outline, reliefs, hook slot, insert rebate) and the catch insert part",
-   "spec": "the handoff of the design Gabriel picked (DESIGN_LOCK section 3: docs/handoffs/TRIG-MFG.md for A or docs/handoffs/TRIG-MFG-B.md for B; its drawing table supersedes CAD-D's where they differ), then run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6.",
+   "spec": "docs/handoffs/TRIG-NUT.md (its drawing table supersedes TRIG-MFG's and CAD-D's for the nut and insert), then the handoff of the design Gabriel picked (DESIGN_LOCK section 3: docs/handoffs/TRIG-MFG.md for A or docs/handoffs/TRIG-MFG-B.md for B; its drawing table supersedes CAD-D's where they differ), then run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating sketches edited (sketch_define, design-intent dimensions), save after each feature, zero rebuild errors at the end.",
     "Where the picked design's handoff (DESIGN_LOCK section 3) changes the geometry, it wins over the CAD-D table. Every internal profile corner of the 7075 parts (seen along the pivot axis) is >= R1.1, or >= R0.6 where TRIG-MFG says why (DESIGN_LOCK section 6).",
@@ -518,11 +533,11 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "GAB-PICK"
+    "TRIG-MFG"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: trigger halves with the finger groove, release block part and pocket",
-   "spec": "the handoff of the design Gabriel picked (DESIGN_LOCK section 3: docs/handoffs/TRIG-MFG.md for A or docs/handoffs/TRIG-MFG-B.md for B; its drawing table supersedes CAD-D's where they differ), then run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6; the change logs of the earlier CAD-D sessions.",
+   "spec": "docs/handoffs/TRIG-MFG.md (design A: its drawing table supersedes CAD-D's for the trigger halves and release block), then the handoff of the design Gabriel picked (DESIGN_LOCK section 3: docs/handoffs/TRIG-MFG.md for A or docs/handoffs/TRIG-MFG-B.md for B; its drawing table supersedes CAD-D's where they differ), then run2/specs/CAD-D.md, last section 'Split into four drawing sessions' (read it first). Then: docs/cad/CAD-D.md, docs/cad/CAD-D/trigfix_lines_arcs.md, docs/handoffs/CAD-D.md, docs/handoffs/TRIG-FIX.md, docs/handoffs/TRIG-CHK1.md, docs/handoffs/TRIG-CHK2.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6; the change logs of the earlier CAD-D sessions.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating sketches edited (sketch_define, design-intent dimensions), save after each feature, zero rebuild errors at the end.",
     "Where the picked design's handoff (DESIGN_LOCK section 3) changes the geometry, it wins over the CAD-D table. Every internal profile corner of the 7075 parts (seen along the pivot axis) is >= R1.1, or >= R0.6 where TRIG-MFG says why (DESIGN_LOCK section 6).",
