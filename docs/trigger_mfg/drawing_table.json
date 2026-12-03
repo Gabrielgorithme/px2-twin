@@ -303,13 +303,28 @@
   },
   {
    "part": "trigger halves",
-   "feature": "dowel hole \u00d81.000 H7 x 1.55 deep, blind from each inner face (y 0)",
+   "feature": "block recess: each half cut from its inner face (y 0) to the recess floor |y| 3.50 +0.01/0 over the block footprint; 7075 cheek |y| 3.50-5.25 (half 0-5.25 at the pad)",
+   "type": "note"
+  },
+  {
+   "part": "trigger halves",
+   "feature": "dowel hole \u00d81.000 H7 (+0.010/0), 1.20 +0.05/0 deep measured from the recess floor |y| 3.50 (bottom at |y| 4.70-4.75), flat bottom (\u00d81 end-mill plunge, same set-up as the recess); wall to the outer face |y| 5.25: 0.50-0.55",
    "type": "circle",
    "centre_B": [
     -198.0791,
     -0.8558
    ],
-   "R": 0.5
+   "R": 0.5,
+   "y_from": 3.5,
+   "y_to": [
+    4.7,
+    4.75
+   ]
+  },
+  {
+   "part": "dowel",
+   "feature": "\u00d81 m6 hardened dowel (58-62 HRC), L 9.30 -0.05/0 (ISO 8734 \u00d81 x 10 ground to length, or a configurable-length pin); end play 0.09-0.25, engagement 1.00-1.25 per side",
+   "type": "note"
   },
   {
    "part": "reference",

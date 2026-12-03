@@ -11,8 +11,8 @@ lobe (rejected, kept for the record): a round lobe R1.08 in an R1.1 hole at K. C
      242.7 MPa on `old` (docs/trigger_mfg/mfg_block_fe.json, run "lobe").
 pin  (chosen): K gets an R0.60 fillet in the 7075 (Ø1 end mill) and a 0.65 x 45 deg chamfer on the block; the end wall
      stops at v 1.60 and the 7075 is chamfered off the block's lower-left corner (TRIG-FIX's 0.04-0.18 sliver goes);
-     the block carries a Ø1.05 hole (wire-EDM) for a Ø1 m6 x 10 hardened dowel (ISO 8734) in Ø1 H7 x 1.55 blind holes
-     drilled into both halves from their inner faces. The dowel holds lift (+v) and up-the-back (-u) with 0.025 play;
+     the block carries a Ø1.05 hole (wire-EDM) for a Ø1 m6 x 9.30 hardened dowel in Ø1 H7 x 1.20 flat-bottom blind holes
+     plunged into both halves' cheeks from the recess floors |y| 3.5 (see DOWEL / dowel_check()). The dowel holds lift (+v) and up-the-back (-u) with 0.025 play;
      the end wall holds +u, the floor -v. Lips and steps are gone.
     python docs/trigger_mfg/block_geom.py   -> prints the checks
 """
@@ -35,6 +35,13 @@ U_END = 3.7387692134
 R_K, CH_K = 0.60, 0.65                       # 7075 fillet at K (Ø1 end mill), block chamfer legs (>= R_K + 0.03 + 0.02)
 V_TOP, U_CH = 1.60, 0.25                     # end wall stops at v 1.60, chamfer to the 7075 face at u U_END + 0.25
 PIN_UV, PIN_D, PIN_HOLE = np.array([2.60, 0.95]), 1.00, 1.05
+# Halves in y at the block (each half y 0 .. 5.25 there: the block sits on TRIG-03's pad, outside the CAD outline; the
+# nearest CAD edge, 4.65 mm away, is the lobe's front edge, whose y 0 and y 5.25 outlines coincide, so the pad continues
+# the lobe band. data/cad_snapshots/2026-12-01_asbuilt.json, TriggerLeft-1 stack.bands). Recess from the inner face
+# to |y| 3.5 (block 7.0 wide); 7075 cheek |y| 3.5 .. 5.25 over the block footprint, edge 0.15 behind the block face.
+DOWEL = {"half_outer_y": 5.25, "recess_floor_y": 3.50, "block_w": (6.99, 7.00), "hole_d_max": 1.010,
+         "hole_depth": (1.20, 1.25), "pin_L": (9.25, 9.30), "pin_d": 1.0, "face_plane_back": 0.15,
+         "Sy_7075": 503.0, "bearing_allow": 250.0, "pin_bend_allow": 1500.0, "pin_shear_allow": 600.0}
 # lobe variant (rejected)
 R_H, R_L, DELTA = 1.10, 1.08, 0.15
 
@@ -98,6 +105,42 @@ def checks():
     return out
 
 
+def dowel_check(N=(327.6, 331.8, 380.4, 385.4)):
+    """Dowel and cheek hand checks, full N_st (run max / D12 corner max at 517 N, then at 600 N) on the dowel as a bound (it carries 0 N in service)."""
+    D = DOWEL
+    blade, body = geometry("pin")
+    outer = Polygon(blade.exterior.coords)
+    cheek = outer.buffer(-D["face_plane_back"], join_style=2)
+    r = D["hole_d_max"] / 2
+    lig = []
+    for ang in range(45, 136, 1):                       # lift (+v) sector: free cheek edge on the face side
+        d = np.array([np.cos(np.radians(ang)), np.sin(np.radians(ang))])
+        t = r
+        while cheek.contains(Point(*to_B(*(PIN_UV + d * t)))):
+            t += 0.0005
+        lig.append(t - r)
+    l_min = min(lig)
+    play = [2 * D["hole_depth"][0] + D["block_w"][0] - D["pin_L"][1], 2 * D["hole_depth"][1] + D["block_w"][1] - D["pin_L"][0]]
+    e_min = D["pin_L"][0] - D["block_w"][1] - D["hole_depth"][1]   # dowel pushed to the bottom of the other hole
+    e_max = D["hole_depth"][1]
+    wall = [round(D["half_outer_y"] - D["recess_floor_y"] - D["hole_depth"][1], 3),
+            round(D["half_outer_y"] - D["recess_floor_y"] - D["hole_depth"][0], 3)]
+    out = {"cheek_y": [D["recess_floor_y"], D["half_outer_y"]], "hole_bottom_y": [D["recess_floor_y"] + D["hole_depth"][0],
+           D["recess_floor_y"] + D["hole_depth"][1]], "flat_bottom_wall_mm": wall,
+           "twist_drill_point_wall_mm": round(wall[0] - 0.30, 3), "end_play_mm": [round(x, 3) for x in play],
+           "engagement_mm": [round(e_min, 3), e_max], "cheek_ligament_lift_min_mm": round(l_min, 3), "loads": {}}
+    for n in N:
+        F = n / 2
+        M = F * e_max / 2                                  # uniform cheek bearing, arm e/2 (upper bound)
+        out["loads"][str(n)] = {"cheek_bearing_MPa": round(F / (D["pin_d"] * e_min), 1),
+                                "cheek_shear_out_MPa": round(F / (2 * e_min * l_min), 1),
+                                "pin_shear_double_MPa": round(float(n / (2 * np.pi / 4 * D["pin_d"] ** 2)), 1),
+                                "pin_bending_MPa": round(float(32 * M / (np.pi * D["pin_d"] ** 3)), 1)}
+    out["limits"] = {"bearing": D["bearing_allow"], "shear_7075": round(float(D["Sy_7075"] / np.sqrt(3)), 1),
+                     "pin_bending": D["pin_bend_allow"], "pin_shear": D["pin_shear_allow"]}
+    return out
+
+
 def corner_scan(poly, r=0.59):
     """Concave regions of `poly` that a tool of radius r cannot reach (morphological closing)."""
     C = poly.buffer(r, quad_segs=96).buffer(-r, quad_segs=96)
@@ -114,6 +157,7 @@ def corner_scan(poly, r=0.59):
 
 if __name__ == "__main__":
     print(checks())
+    print(dowel_check())
     for var in ("old", "pin"):
         blade, body = geometry(var)
         print(var, "7075 body corners < R0.6 (depth > 0.002):", [r for r in corner_scan(body) if r["depth"] > 0.002])

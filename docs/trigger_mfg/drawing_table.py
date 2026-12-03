@@ -50,8 +50,14 @@ def block_rows():
          "end_B": BG.to_B(BG.U_END, BG.CH_K).round(4).tolist()},
         {"part": "release block", "feature": "dowel hole Ø1.05 +0.01/0 through 7.0 (wire, start hole)", "type": "circle",
          "centre_B": BG.to_B(*BG.PIN_UV).round(4).tolist(), "R": BG.PIN_HOLE / 2},
-        {"part": "trigger halves", "feature": "dowel hole Ø1.000 H7 x 1.55 deep, blind from each inner face (y 0)",
-         "type": "circle", "centre_B": BG.to_B(*BG.PIN_UV).round(4).tolist(), "R": 0.5},
+        {"part": "trigger halves", "feature": "block recess: each half cut from its inner face (y 0) to the recess floor "
+         "|y| 3.50 +0.01/0 over the block footprint; 7075 cheek |y| 3.50-5.25 (half 0-5.25 at the pad)", "type": "note"},
+        {"part": "trigger halves", "feature": "dowel hole Ø1.000 H7 (+0.010/0), 1.20 +0.05/0 deep measured from the recess "
+         "floor |y| 3.50 (bottom at |y| 4.70-4.75), flat bottom (Ø1 end-mill plunge, same set-up as the recess); "
+         "wall to the outer face |y| 5.25: 0.50-0.55", "type": "circle", "centre_B": BG.to_B(*BG.PIN_UV).round(4).tolist(),
+         "R": 0.5, "y_from": 3.50, "y_to": [4.70, 4.75]},
+        {"part": "dowel", "feature": "Ø1 m6 hardened dowel (58-62 HRC), L 9.30 -0.05/0 (ISO 8734 Ø1 x 10 ground to "
+         "length, or a configurable-length pin); end play 0.09-0.25, engagement 1.00-1.25 per side", "type": "note"},
     ]
     rows.append({"part": "reference", "feature": "corner K (floor line meets end-wall line)", "type": "point",
                  "start_B": K.round(4).tolist()})
@@ -65,6 +71,8 @@ def main():
     for r in rows:
         geo = (f"{fmt(r['start_B'])} -> {fmt(r['end_B'])}" if "end_B" in r else
                (fmt(r["start_B"]) if "start_B" in r else ""))
+        if r["type"] == "note":
+            geo = "-"
         if "centre_B" in r:
             geo += f", centre {fmt(r['centre_B'])} R{r['R']:.4f}".lstrip(", ")
         print(f"| {r['part']} | {r['feature']} | {r['type']} | {geo} |")

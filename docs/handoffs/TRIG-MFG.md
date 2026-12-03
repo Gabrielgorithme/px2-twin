@@ -1,6 +1,10 @@
 # TRIG-MFG handoff: trigger parts made the way Gabriel can make them
 
-**Status: stopped for Gabriel (needs_human), 2026-12-03.** The trigger halves and release block are done and pass. The nut catch insert retention is designed, cuttable, and passes every metal-only retention row. But it **fails one 7075 section**: the thin lip under the insert, at the end-mill relief the machining rule forces at the shoulder corner. Checking it also showed that the lip of the **current (TRIG-FIX) design** is over yield in the same metal-only model; TRIG-CHK2 pass 3 never boxed that section. No corner change fixes it (section 3). The choice is in the decision card. The proposed split is in section 6.
+**Status: ready (re-scoped by the coordinator 2026-12-03 14:25).** TRIG-MFG delivers:
+- the trigger halves and release block, made flat with metal-only retention. Every check passes (§2, §5.1–5.2).
+- the end-mill nut pocket study (newD) and its finding: with the glue at zero, the 7075 lip under the catch insert fails in bending. It fails on the current TRIG-FIX layout (566 MPa) and on the end-mill pocket (1530–1548 MPa), against Sy 503, converged L1 → L2 in the same model (§2, §3).
+
+The nut fix is TRIG-NUT's (`run2/specs/TRIG-NUT.md`). That split answers the earlier stop for Gabriel. Nut and insert rows (§5.3) stay on hold.
 
 Labels: loads are `simulated` (TRIG-FIX run maxima, N_ns 1039.6 / 895.8 N, N_st 380.4 / 327.6 N). Stresses are `assumed` (2D plane strain FE, rigid unilateral contact, glue counted as zero, TRIG-CHK2 pass 3's solver unchanged). Nothing is measured. The bearing width is W 6.56 mm (DESIGN_LOCK §3 insert band 6.56–6.58; pass 3 used 6.55).
 
@@ -14,7 +18,8 @@ Labels: loads are `simulated` (TRIG-FIX run maxima, N_ns 1039.6 / 895.8 N, N_st 
 - **Trigger halves + release block (variant "pin", `docs/trigger_mfg/block_geom.py`):**
   - The ground steps and 0.8 lips (out of plane, second operation) are gone. The block is one wire-EDM profile, 7.0 wide.
   - Pocket corner K: R0.60 fillet (Ø1). The block gets a matching 0.65 × 45° chamfer. The end wall stops at v 1.60 and is chamfered to the face, which removes the 0.04–0.18 sliver that pass 1 said would break off.
-  - Lift and up-the-back: a Ø1 m6 × 10 hardened dowel (ISO 8734) through a Ø1.05 wire hole in the block, into Ø1 H7 × 1.55 blind holes drilled from each half's inner face (same set-up as the recess).
+  - Lift and up-the-back: a Ø1 m6 hardened dowel, L 9.30, through a Ø1.05 wire hole in the block. It sits in Ø1 H7 flat-bottom holes, 1.20 deep from each half's recess floor (|y| 3.50 → 4.70–4.75). They are plunged with a Ø1 end mill in the same set-up as the recess.
+  - Halves in y at the block: the block sits on TRIG-03's pad, outside the CAD outline. Each half is y 0–5.25 there (the lobe band; decision D5). The recess is cut from the inner face to |y| 3.50, which leaves a 7075 cheek at |y| 3.50–5.25 whose edge is 0.15 behind the block face. The flat-bottom wall to the outer face is 0.50–0.55.
   - Floor (−v), end wall (+u), recess floors (±y) and dowel: metal in every direction.
 
 ## 2. Results table
@@ -34,7 +39,13 @@ Labels: loads are `simulated` (TRIG-FIX run maxima, N_ns 1039.6 / 895.8 N, N_st 
 | nut | closing on the real midarm eye (R12) | least gap 0.300, push 32.93°, captured / released ×6 | outer outline unchanged (pocket internal; the 0.05 hook break is on the catch-face side) → **not re-run, unchanged** | gap > 0 | PASS | simulated |
 | block | floor bearing (with the dowel hole meshed) | 139.3 MPa (corner N 141.1) | **161.4 MPa** (corner N 163.5); without the hole: 161.4 | 250 | PASS (margin 44 → 35 %) | assumed |
 | block | end wall | 57.5 N | 57.46 N | 250 MPa (7.1) | PASS | assumed |
-| block | lift / up-the-back backstop | lips: 0 N needed; bound 180 MPa on the full 380 N | 0 N needed (seated LCP at all 7 roller points); dowel on the full 380.4 N: shear 242 MPa (double), 7075 bearing 122.7, block hole bearing 51.8, hole wall tear-out 63.9 (wall 0.425) | dowel shear ≥ 600 (hardened ISO 8734, assumed) / 250 / O1 60 HRC | PASS | assumed |
+| block | lift / up-the-back backstop | lips: 0 N needed; bound 180 MPa on the full 380 N | 0 N needed (seated LCP at all 7 roller points). The rows below are bounds with the full N_st on the dowel | — | PASS | simulated |
+| dowel | shear (double), 600 N run / corner max (517 N) | — | **242.2 / 245.4** (208.6 / 211.2) | 600 (hardened, assumed) | PASS (margin 59 %) | assumed |
+| dowel | bending, arm e_max/2 = 0.625 (uniform cheek bearing, upper bound) | — | **1210.9 / 1226.8** (1042.8 / 1056.2) | 1500 (≈ 0.75 × UTS 2000 at 58–62 HRC, assumed) | PASS (margin 18 %) | assumed |
+| halves | 7075 cheek bearing on the dowel, least engagement 1.00 (tolerance stack) | — | **190.2 / 192.7** (163.8 / 165.9) | 250 | PASS (margin 23 %) | assumed |
+| halves | 7075 cheek shear-out toward the face (lift), ligament 0.375 from the Ø1.010 hole to the cheek edge | — | **253.3 / 256.6** (218.1 / 220.9) | 290.4 (503/√3) | PASS (margin 12 %) | assumed |
+| halves | wall behind the dowel hole bottom (flat bottom, \|y\| 4.70–4.75 → 5.25) | — | 0.50–0.55 mm, carries no load (sideways is held by the recess floors) | > 0, no breakthrough; a twist-drill point would leave 0.20, so the hole is flat-bottomed | PASS | drawing |
+| block | hole bearing / hole wall tear-out (wall 0.425) | — | 51.8 / 63.9 | O1 60 HRC | PASS | assumed |
 | block | 7075 behind the block | vm p95 242.7 | 262.8 | Sy 503 | PASS | assumed |
 | block | roller line of action inside the backed floor | u 1.57–2.16 in 0.91–3.68 | u 1.57–2.16 in 0.909–3.091 | inside | PASS | simulated |
 
@@ -43,6 +54,7 @@ Sources:
 - `docs/trigger_mfg/mfg_nut_lip.json`: the lip peak and where it is.
 - `docs/trigger_mfg/mfg_block_fe.json`: `pin_L2`, `pinhole_L2`.
 - `docs/trigger_mfg/nut_geom.py`: the ligaments.
+- `docs/trigger_mfg/block_geom.py` `dowel_check()`: the dowel and cheek rows. The tolerance spread is block 6.99–7.00, holes 1.20–1.25 and dowel 9.25–9.30, giving end play 0.09–0.25 and engagement 1.00–1.25 per side. Both the run max (380.4 N) and the D12 corner max (385.4 N) are given, at 600 N and at 517 N.
 
 The code reproduces pass 3's shoulder and riser (311.85 N) exactly. Its old-design hook is 261.5 N against pass 3's 225.9: the gap sets and notch details differ. So every before/after comparison above is made with this code on both geometries, or by ratio.
 
@@ -89,15 +101,16 @@ Two independent passes per part:
 
 ## 5. Drawing table (CAD-D format, frame B)
 
-This supersedes `docs/cad/CAD-D.md` §3.5–3.6 and `docs/cad/CAD-D/trigfix_lines_arcs.md` for the trigger halves and block. **§3.2–3.3 (nut, insert) stay as drawn until Gabriel decides (§6). Do not cut the nut rows below yet.**
+This supersedes `docs/cad/CAD-D.md` §3.5–3.6 and `docs/cad/CAD-D/trigfix_lines_arcs.md` for the trigger halves and block. **§3.2–3.3 (nut, insert) stay as drawn until TRIG-NUT closes (§6). Do not cut the nut rows below yet.**
 
 ### 5.1 Trigger halves (7075-T6): block recess, replaces the lips
 | Feature | Frame B |
 |---|---|
-| Block recess | as CAD-D §3.5 (1.85 deep in-plane), **no lips, no steps**. Recess floors at \|y\| 3.5 hold the block sideways |
+| Half thickness at the block | each half y 0–5.25 over the pad and block footprint (lobe band; D5). Outer-face edge breaks ≤ 0.5 there |
+| Block recess | as CAD-D §3.5 in-plane (7075 face plane 0.15 behind the block face), **no lips, no steps**. Cut from each inner face (y 0) to the recess floor at \|y\| **3.50 +0.01/0**. The floors hold the block sideways; the cheek \|y\| 3.50–5.25 stays |
 | Floor/end-wall corner | fillet **R0.60** (Ø1), centre (−197.8856, −1.4685), (−197.3073, −1.6286) → (−198.0457, −2.0467) |
 | End wall | stops at v 1.60, chamfer (−199.0094, −1.7799) → (−199.3171, −1.9541) to the 7075 face. The 0.04–0.18 sliver is gone |
-| Dowel holes | Ø1.000 H7 × 1.55 deep, blind from each half's recess floor, at (−198.0791, −0.8558) |
+| Dowel holes | Ø1.000 H7 (+0.010/0) at (−198.0791, −0.8558). Depth **1.20 +0.05/0 measured from the recess floor \|y\| 3.50** (bottom at \|y\| 4.70–4.75), **flat bottom** (Ø1 end-mill plunge, same set-up as the recess). Wall to the outer face 0.50–0.55 |
 | Corner K (reference) | (−197.4674, −2.2068) |
 
 ### 5.2 Release block (O1, 58–62 HRC, hardened before shaping)
@@ -107,7 +120,7 @@ This supersedes `docs/cad/CAD-D.md` §3.5–3.6 and `docs/cad/CAD-D/trigfix_line
 | Lower back corner | chamfer **0.65 × 45°** (−197.2940, −1.5804) → (−198.0939, −2.0334), replaces the 0.1 break at K |
 | Width | 7.0, one profile, **no ground steps** |
 | Dowel hole | Ø1.05 +0.01/0 through, centre (−198.0791, −0.8558), wire-EDM (start hole), least wall 0.425 |
-| Dowel | Ø1 m6 × 10, ISO 8734 hardened |
+| Dowel | Ø1 m6 hardened (58–62 HRC), **L 9.30 −0.05/0**: an ISO 8734 Ø1 × 10 ground to length, or a configurable-length pin. A standard × 10 does not fit: the cavity is 9.39–9.50 |
 
 ### 5.3 Nut and insert (newD, **on hold**: fails §3)
 Lines and arcs in `docs/trigger_mfg/drawing_table.json` (`part` insert / nut pocket). Kept for the record.
@@ -116,18 +129,17 @@ Lines and arcs in `docs/trigger_mfg/drawing_table.json` (`part` insert / nut poc
 - **Release block:** O1 (1.2510) or D2 (1.2379), hardened 58–62 HRC before shaping, blank ground to 7.00 −0.01 with faces parallel ≤ 0.005. Profile and Ø1.05 hole by wire-EDM with skim cuts. Face arc R6.0 and release arc R1.5 ±0.01, other edges 0.1 break. Qty 3.
 - **Catch insert:** tool steel hardened **58–61 HRC** before shaping, blank ground to **6.56–6.58**, profile by fine-wire EDM with skim cuts (R0.1 catch edge, R0.12 root). Tip 0.80–0.81, catch face flat ≤ 0.005. Qty 5–10; the pocket is milled to the best one. **Do not order until the nut is decided.**
 - **Sear (4140 Q&T):** CNC milled; internal corners ≥ R1.0 (all drawn ≥ R1.05). Pivot Ø3.000 H7, roller axle Ø2 H7, fork slot 5.2 wide. Nothing changed.
-- **Dowels and pins** (Ø1 × 10, Ø2 × 7, Ø3 × 10 ISO 8734; Ø3 h5 pivot pins): catalogue parts.
+- **Block dowel:** Ø1 m6 hardened 58–62 HRC, length 9.25–9.30. Order it at that length (configurable-length dowel), or buy ISO 8734 Ø1 × 10 and grind 0.70–0.75 off one end, square. Qty 5.
+- **Other dowels and pins** (Ø2 × 7, Ø3 × 10 ISO 8734; Ø3 h5 pivot pins): catalogue parts.
 - **Roller:** as TRIG-FIX §5.3 (ground drill bush).
 
-## 6. What Gabriel decides, and the proposed split
+## 6. Hand-over to TRIG-NUT
 
-- **TRIG-MFG-A (done here, can merge):** trigger halves and block (§5.1–5.2), the corner list, and the sear note.
-- **TRIG-MFG-B (nut):** needs a choice first (decision card in the result block).
-  - (a) Bond and count the glue for the insert's bending share only. Retention stays metal; this reopens DESIGN_LOCK §3's "no rule may rely on glue".
-  - (b) Have the nut cut by the supplier (wire-EDM), with sharp corners. This costs money, and the old lip still reads 566 MPa dry.
-  - (c) A new catch concept where steel carries the bending: a steel catch plate the full length from the tip to the pivot pin, or a thicker nut body under the catch. That changes the nut outline and reruns closing.
-  - (d) Accept a smaller end mill at the shoulder corner. Not enough on its own: the old square corner already fails.
-- Recommendation: (c), as its own task; it is the only option that passes with glue at zero.
+- **TRIG-MFG (this task):** the trigger halves and block (§5.1–5.2), the corner list, the sear note, and the nut-lip finding (§2–3).
+  - The finding is converged L1 → L2: old 563 / 566, newD 1430–1496 / 1530–1548 MPa.
+  - It is reproduced on the TRIG-FIX layout in the same model and mesh family (`mfg_nut_lip.py`, `mfg_nut_fe.py ...:c`).
+- **TRIG-NUT** (`run2/specs/TRIG-NUT.md`) starts from it: the lip check, glue at zero, the tip-floor load 1251 N, and the rejected corner fixes in §3.
+- The §5.3 nut and insert rows stay on hold until TRIG-NUT closes.
 
 ## Decisions
 
@@ -136,7 +148,14 @@ Lines and arcs in `docs/trigger_mfg/drawing_table.json` (`part` insert / nut poc
   - a semicircle relief at K: floor 191 MPa.
   It keeps every in-plane direction metal and drops the second operation. The floor margin falls 44 → 35 %: the R0.6 fillet the rule forces at K is the cause, and both alternatives are worse.
 - **D2. The R1.05 outline corners stay** (Ø2 cuts R1.05). Raising them to R1.1 adds metal into validated clearances for no machining gain.
-- **D3. The nut is not decided by me.** The only end-mill pocket that keeps the shoulder bearing fails the lip, and the lip check fails on the current design too. Fixing it needs either a lock change (glue) or a new nut concept: DESIGN_LOCK §0 and the spec ("a check fails with no geometry fix that keeps the latch").
+- **D3. The nut is not fixed here.** The only end-mill pocket that keeps the shoulder bearing fails the lip, and the lip check fails on the current design too. The coordinator's re-scope (12-03 14:25) gives the fix to TRIG-NUT. This task hands over the converged finding (§6).
+- **D5. Halves are 5.25 thick at the block. The dowel hole is 1.20 deep, flat-bottomed, with a 9.30 dowel.** The last pass had a 1.55-deep hole and an ISO 8734 Ø1 × 10, with no half thickness behind them.
+  - Why 5.25: no file gives the pad's y-extent. The CAD lobe edge nearest the block, 4.65 mm away, is full thickness (the y 0 and y 5.25 outlines coincide there), and the dowel is 19.1 mm from the pivot, inside the lobe band's 23.9 mm reach. TRIG-FIX's lips at |y| 2.75–3.5, flush with the face plane, already needed 7075 beyond |y| 3.5.
+  - Why not 1.55 deep: the hole would end at |y| 5.05, leaving 0.20 flat-bottomed, and a drill point would break through. A × 8 dowel would give 0.5 engagement and 380 MPa bearing, a fail. A through hole would let the dowel walk out sideways.
+  - What 1.20 / 9.30 gives: wall 0.50–0.55 and engagement 1.00–1.25. Cheek shear-out 256.6 vs 290.4 MPa, and dowel bending 1227 MPa, lower than at 1.55 (arm 0.78 → 0.63).
+  - Cost: one dowel ground to length.
+  - If CAD-D1 finds the plates cannot clear |y| 5.25 over the pad, stop and re-size. In the 3.75 band the cheek is 0.25 and no blind hole fits.
+
 - **D4. Old vs new compared on identical meshes** (`mfg_nut_fe.py ...:c`, `PolyNut(common=...)`), not across meshes. Across meshes, mesh noise (±2 %) was larger than the effect (+0.5 % on the insert tip).
 
 ## Reproduce
@@ -146,5 +165,6 @@ python docs/trigger_mfg/mfg_nut_fe.py old:2 newD:2      # contact table (~40 min
 python docs/trigger_mfg/mfg_nut_fe.py old:1:c newD:1:c old:2:c newD:2:c   # same-mesh tip / sections
 python docs/trigger_mfg/mfg_nut_lip.py 1 ; python docs/trigger_mfg/mfg_nut_lip.py 2   # lip peak location
 python docs/trigger_mfg/mfg_block_fe.py pin:2 pinhole:2
+python docs/trigger_mfg/block_geom.py                    # block checks + dowel_check() (dowel, cheek)
 python docs/trigger_mfg/corner_list.py ; python docs/trigger_mfg/drawing_table.py
 ```
