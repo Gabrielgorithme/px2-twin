@@ -14,7 +14,8 @@ Allowables `assumed` (handbook, AS-SIZE): yield 6061-T6 276 MPa, 7075-T6 503 MPa
 Singular points (sharp re-entrant edges of a model, where the FE peak grows without bound with refinement) are listed
 apart and kept out of the margins: in the mesh-boolean models of the force-line wing (`new`, O2, O3, O3w) the 90 deg
 plan corner at (-199.4, 17.01) where the kept S-joggle meets the new outline (the real part has today's radius there),
-and O3's front notch at (-198.5, 17.0). The bearing zone (r <= 4.5 mm about the knob axis) is AS-SIZE's hand check
+O3's front notch at (-198.5, 17.0), and in N4 the front end of the r_in fillet and lower block under the plate at
+(-201.0, 12.4, 17.9) (growth +16 % then +38 % on successive halvings: singular; real radius for TENS-ROOT2). The bearing zone (r <= 4.5 mm about the knob axis) is AS-SIZE's hand check
 (contact), not read from the FE.
 
     python docs/tens_root/report.py   -> docs/tens_root/report.json, tables printed as markdown
@@ -35,7 +36,9 @@ EA_CAP = {"a": 280.0, "b": 271.0, "c": 266.0}
 LABEL = {"a": "today wing, knob (a)", "b": "new wing, knob (b)", "c": "new wing, knob C ((c) setting)"}
 SINGULAR = [((-199.4, 17.01), 0.6, "plan corner where the kept S meets the new outline (modelling artefact)"),
             ((-198.48, 17.0), 0.6, "O3's front notch (re-entrant corner)"),
-            ((-199.41, 17.12), 0.6, "O3's front notch, bottom")]
+            ((-199.41, 17.12), 0.6, "O3's front notch, bottom"),
+            ((-201.03, 12.37), 2.0, "N4: front end of the r_in fillet / lower block under the plate (z 17.9), a sharp "
+                                    "re-entrant edge in the model; peak +16 / +38 % on successive halvings")]
 
 
 def ts_at_ea(band, ea):

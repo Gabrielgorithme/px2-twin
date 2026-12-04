@@ -24,11 +24,11 @@
     "secs": 293.0,
     "mem_GB": 1.33,
     "brace": {
-     "root": 206.2,
+     "root": 200.1,
      "root_at": [
-      -201.2,
-      12.26,
-      17.9
+      -214.03,
+      20.54,
+      18.07
      ],
      "wing": 300.9,
      "wing_at": [
@@ -38,11 +38,11 @@
      ]
     },
     "rear stop": {
-     "root": 320.8,
+     "root": 259.2,
      "root_at": [
-      -201.2,
-      12.26,
-      17.9
+      -218.75,
+      11.19,
+      18.47
      ],
      "wing": 273.2,
      "wing_at": [
@@ -58,11 +58,11 @@
     "secs": 451.7,
     "mem_GB": 1.89,
     "brace": {
-     "root": 240.1,
+     "root": 206.0,
      "root_at": [
-      -201.04,
-      12.37,
-      17.9
+      -214.5,
+      20.65,
+      18.04
      ],
      "wing": 300.0,
      "wing_at": [
@@ -70,14 +70,14 @@
       39.76,
       18.0
      ],
-     "root_change_%": 16.4
+     "root_change_%": 2.9
     },
     "rear stop": {
-     "root": 391.5,
+     "root": 259.9,
      "root_at": [
-      -201.04,
-      12.37,
-      17.9
+      -218.81,
+      11.12,
+      18.47
      ],
      "wing": 271.6,
      "wing_at": [
@@ -85,7 +85,43 @@
       40.2,
       18.0
      ],
-     "root_change_%": 22.0
+     "root_change_%": 0.3
+    }
+   },
+   {
+    "level": 2,
+    "n_tet": 132072,
+    "secs": 1108.9,
+    "mem_GB": 2.71,
+    "brace": {
+     "root": 204.0,
+     "root_at": [
+      -214.86,
+      20.6,
+      18.05
+     ],
+     "wing": 291.9,
+     "wing_at": [
+      -203.68,
+      39.71,
+      17.93
+     ],
+     "root_change_%": -1.0
+    },
+    "rear stop": {
+     "root": 267.4,
+     "root_at": [
+      -217.8,
+      12.66,
+      17.86
+     ],
+     "wing": 267.2,
+     "wing_at": [
+      -203.3,
+      40.07,
+      17.93
+     ],
+     "root_change_%": 2.9
     }
    }
   ],
@@ -110,11 +146,11 @@
      ]
     },
     "rear stop": {
-     "root": 554.9,
+     "root": 535.4,
      "root_at": [
-      -200.5,
-      12.7,
-      17.9
+      -216.01,
+      16.39,
+      18.37
      ],
      "wing": 262.2,
      "wing_at": [
@@ -416,63 +452,63 @@
  },
  "margins": {
   "N4@c|clamp": {
-   "level": 1,
+   "level": 2,
    "per_kN": {
     "brace": {
-     "root": 240.1,
-     "wing": 300.0
+     "root": 204.0,
+     "wing": 291.9
     },
     "rear stop": {
-     "root": 391.5,
-     "wing": 271.6
+     "root": 267.4,
+     "wing": 267.2
     }
    },
    "MPa": {
     "root": {
-     "shot": 439.0,
-     "rear_stop": 315.0,
-     "dry_fire": 408.0
+     "shot": 373.0,
+     "rear_stop": 215.0,
+     "dry_fire": 347.0
     },
     "wing": {
-     "shot": 549.0,
-     "rear_stop": 219.0,
-     "dry_fire": 510.0
+     "shot": 534.0,
+     "rear_stop": 215.0,
+     "dry_fire": 496.0
     }
    },
    "margin": {
     "root": {
      "6061-T6": {
-      "shot": 0.63,
-      "rear_stop": 0.88,
-      "dry_fire": 0.68
+      "shot": 0.74,
+      "rear_stop": 1.28,
+      "dry_fire": 0.8
      },
      "7075-T6": {
-      "shot": 1.14,
-      "rear_stop": 1.6,
-      "dry_fire": 1.23
+      "shot": 1.35,
+      "rear_stop": 2.34,
+      "dry_fire": 1.45
      }
     },
     "wing": {
      "6061-T6": {
-      "shot": 0.5,
-      "rear_stop": 1.26,
-      "dry_fire": 0.54
+      "shot": 0.52,
+      "rear_stop": 1.28,
+      "dry_fire": 0.56
      },
      "7075-T6": {
-      "shot": 0.92,
-      "rear_stop": 2.3,
-      "dry_fire": 0.99
+      "shot": 0.94,
+      "rear_stop": 2.34,
+      "dry_fire": 1.01
      }
     }
    },
    "largest_EA": {
     "root": {
-     "6061-T6": 111.0,
-     "7075-T6": 366.0
+     "6061-T6": 154.0,
+     "7075-T6": 462.0
     },
     "wing": {
-     "6061-T6": 78.0,
-     "7075-T6": 256.0
+     "6061-T6": 81.0,
+     "7075-T6": 276.0
     }
    }
   },
@@ -484,14 +520,14 @@
      "wing": 296.7
     },
     "rear stop": {
-     "root": 554.9,
+     "root": 535.4,
      "wing": 262.2
     }
    },
    "MPa": {
     "root": {
      "shot": 736.0,
-     "rear_stop": 447.0,
+     "rear_stop": 431.0,
      "dry_fire": 683.0
     },
     "wing": {
@@ -504,12 +540,12 @@
     "root": {
      "6061-T6": {
       "shot": 0.38,
-      "rear_stop": 0.62,
+      "rear_stop": 0.64,
       "dry_fire": 0.4
      },
      "7075-T6": {
       "shot": 0.68,
-      "rear_stop": 1.13,
+      "rear_stop": 1.17,
       "dry_fire": 0.74
      }
     },
@@ -844,6 +880,101 @@
   }
  },
  "singular": {
+  "N4@c|clamp": {
+   "L0 brace": [
+    [
+     206.2,
+     [
+      -201.2,
+      12.26,
+      17.9
+     ],
+     "N4: front end of the r_in fillet / lower block under the plate (z 17.9), a sharp re-entrant edge in the model; peak +16 / +38 % on successive halvings"
+    ]
+   ],
+   "L0 rear stop": [
+    [
+     320.8,
+     [
+      -201.2,
+      12.26,
+      17.9
+     ],
+     "N4: front end of the r_in fillet / lower block under the plate (z 17.9), a sharp re-entrant edge in the model; peak +16 / +38 % on successive halvings"
+    ],
+    [
+     216.2,
+     [
+      -201.12,
+      12.46,
+      19.6
+     ],
+     "N4: front end of the r_in fillet / lower block under the plate (z 17.9), a sharp re-entrant edge in the model; peak +16 / +38 % on successive halvings"
+    ]
+   ],
+   "L1 brace": [
+    [
+     240.1,
+     [
+      -201.04,
+      12.37,
+      17.9
+     ],
+     "N4: front end of the r_in fillet / lower block under the plate (z 17.9), a sharp re-entrant edge in the model; peak +16 / +38 % on successive halvings"
+    ]
+   ],
+   "L1 rear stop": [
+    [
+     391.5,
+     [
+      -201.04,
+      12.37,
+      17.9
+     ],
+     "N4: front end of the r_in fillet / lower block under the plate (z 17.9), a sharp re-entrant edge in the model; peak +16 / +38 % on successive halvings"
+    ],
+    [
+     236.1,
+     [
+      -199.95,
+      13.54,
+      17.9
+     ],
+     "N4: front end of the r_in fillet / lower block under the plate (z 17.9), a sharp re-entrant edge in the model; peak +16 / +38 % on successive halvings"
+    ]
+   ],
+   "L2 brace": [
+    [
+     331.9,
+     [
+      -201.03,
+      12.37,
+      17.9
+     ],
+     "N4: front end of the r_in fillet / lower block under the plate (z 17.9), a sharp re-entrant edge in the model; peak +16 / +38 % on successive halvings"
+    ]
+   ],
+   "L2 rear stop": [
+    [
+     549.2,
+     [
+      -201.03,
+      12.37,
+      17.9
+     ],
+     "N4: front end of the r_in fillet / lower block under the plate (z 17.9), a sharp re-entrant edge in the model; peak +16 / +38 % on successive halvings"
+    ],
+    [
+     274.2,
+     [
+      -199.95,
+      13.49,
+      17.9
+     ],
+     "N4: front end of the r_in fillet / lower block under the plate (z 17.9), a sharp re-entrant edge in the model; peak +16 / +38 % on successive halvings"
+    ]
+   ]
+  },
   "O2@c|clamp": {
    "L0 brace": [
     [
@@ -856,13 +987,13 @@
      "plan corner where the kept S meets the new outline (modelling artefact)"
     ],
     [
-     328.2,
+     392.3,
      [
-      -199.4,
-      17.02,
-      17.85
+      -200.5,
+      12.7,
+      17.9
      ],
-     "plan corner where the kept S meets the new outline (modelling artefact)"
+     "N4: front end of the r_in fillet / lower block under the plate (z 17.9), a sharp re-entrant edge in the model; peak +16 / +38 % on successive halvings"
     ]
    ],
    "L0 rear stop": [

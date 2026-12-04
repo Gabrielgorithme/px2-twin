@@ -35,9 +35,9 @@ Allowables `assumed` (handbook, as AS-SIZE): yield 6061-T6 276 MPa, 7075-T6 503 
   0.72), (c) 1269 MPa (0.22 / 0.40) at a shot (coarse mesh, but failing by 1.4× to 4.5×, and the hand check says
   the same or worse). The S cannot carry the knob moved outward-rearward.
 - **A solid root fixes the root in 7075-T6, not in 6061-T6.** The best option that fits (N4: a solid 2.5D block
-  in place of the S, ≥ 1.04 mm from every part in every pose) gives at (c) **[N4_ROOT]**.
+  in place of the S, ≥ 1.04 mm from every part in every pose) gives at (c) **373 MPa at a shot** (converged, −1.0 % on the last halving): margin **1.35 in 7075-T6, 0.74 in 6061-T6**; rear stop 215 MPa (2.34 / 1.28); dry fire at EA 266: 347 MPa (1.45 / 0.80), no yield up to EA 462 kN in 7075. One corner of the N4 model (the front end of the fillet under the plate) is a sharp edge in the model and is not resolved (section 4): TENS-ROOT2 gives it a real radius and re-checks it.
 - **The wing plate itself fails at (c), in every option, even in 7075-T6**: about **550 MPa at a shot** at the empty
-  end of the take-up leg of the dog-leg slot, just behind the knob (margin 0.50 / 0.92). **[WING_L2]** At (b) the wing
+  end of the take-up leg of the dog-leg slot, just behind the knob (margin 0.50 / 0.92). Converged this session (−3 % from a 0.8 mm to a 0.15 mm mesh there): a real notch stress. At (b) the wing
   holds in 7075 (332 MPa, 1.52) and not in 6061 (0.83).
 - **So: neither today's part nor the new wing passes as drawn.** The direction that passes (section 6): **7075-T6,
   the N4 solid root, and more wing material round the end of the take-up leg** (TENS-OPT's nose R9.45, or a shorter
@@ -52,8 +52,8 @@ Allowables `assumed` (handbook, as AS-SIZE): yield 6061-T6 276 MPa, 7075-T6 503 
 | new wing, S kept, (b) (L0) | root (S, rear end) | 694 / 495 / 691 | 0.40 / 0.56 / 0.40 | 0.72 / 1.02 / 0.73 | < 75 / 125 |
 | new wing, S kept, (b) | wing (knob bearing edge) | 332 / 167 / 330 | 0.83 / 1.65 / 0.84 | 1.52 / 3.01 / 1.52 | 170 / 508 |
 | new wing, S kept, (c) (L0) | root | 1269 / 689 / 1179 | 0.22 / 0.40 / 0.23 | 0.40 / 0.73 / 0.43 | < 75 / < 75 |
-| **N4 solid root, (c)** | root | [N4_ROW] |
-| N4 solid root, (c) | wing (empty end of the leg) | [N4_WING_ROW] |
+| **N4 solid root, (c)** (L2, converged) | root (r_out fillet at the wing / rear plan corner) | 373 / 215 / 347 | 0.74 / 1.28 / 0.80 | **1.35** / 2.34 / 1.45 | 154 / 462 |
+| N4 solid root, (c) (L2, converged) | wing (empty end of the leg) | 534 / 215 / 496 | 0.52 / 1.28 / 0.56 | **0.94** / 2.34 / 1.01 | 81 / 276 |
 
 "Largest EA" by AS-SIZE's log-linear rule on the band 75 / 300 / 1200 kN; "< 75" = yields below the band's soft end.
 The cam limits the crossbow's dry fire at EA 266–280 (TENS-OPT §9), so the Tensioner should at least match that.
@@ -71,10 +71,12 @@ Level 0: h 0.6 mm over the root box, 0.8 at the knob, 1.6 far; each level adds b
 | | L1 | 58 547 | 394 / 291 | 9.5 / 4.1 | 252 / 224 | – |
 | | L2 | 98 275 | 409 / 310 | 3.7 / 6.7 | 254 / 224 | 2.02 |
 | | **L3** | 134 695 | **422 / 325** | **3.3 / 4.8 ✔** | 255 / 226 | 2.71 |
-| N4 @ (c) | L0 | 60 243 | 206 / 321 | – | 301 / 273 | 1.33 |
-| | L1 | 89 194 | 240 / 392 | 16.4 / 22.0 | 300 / 272 | 1.89 |
-| | L2 (this session) | [N4_L2] |
+| N4 @ (c) | L0 | 60 243 | 200 / 259 | – | 301 / 273 | 1.33 |
+| | L1 | 89 194 | 206 / 260 | 2.9 / 0.3 | 300 / 272 | 1.89 |
+| | L2 (this session) | 132 072 | **204 / 267** | **−1.0 / +2.9 ✔** | 292 / 267 | 2.71 |
 | new @ (b), new @ (c), O2, O3, O3w @ (c) | L0 only | 39–54 k | see section 5 | not converged: used as rankings only | | ≤ 2.4 |
+
+N4's rows are its real root peaks; its front corner B(−201.0, 12.4, 17.9), a sharp edge of the model, read 206 / 240 / 332 (brace) and 321 / 392 / 549 (rear stop) at L0 / L1 / L2 and is listed as singular in section 4. The wing column is the slot-end peak, refined at L2 with its own balls.
 
 **Today's root is converged** (< 5 % on the last halving in both load cases). The peak sits at the same place at
 every level, B(−199.2, 16.0, 18.6): the S's concave top fillet (R5.0, fitted on the CAD section) at the joggle's
@@ -105,11 +107,11 @@ at y 12.5 in its own plane, B = where the wing leaves the block at y 19.5, C = t
 
 | Case, per kN | A (Kt 1.99) | B (Kt 1.64) | C | governs | FE root peak | 
 |---|---|---|---|---|---|
-| (c) brace | 117 | 117 | 33 | **117** | [N4_FE_BRACE] |
-| (c) rear stop | 176 | 123 | 45 | **176** | [N4_FE_RS] |
+| (c) brace | 117 | 117 | 33 | **117** | 204 (B: r_out fillet, B(−214.9, 20.6, 18.05)) |
+| (c) rear stop | 176 | 123 | 45 | **176** | 267 (A: rear plan corner, B(−217.8, 12.7, 17.9)) |
 | (b) brace / rear stop | 68 / 140 | 98 / 110 | 21 / 35 | 98 / 140 | not run |
 
-[N4_HAND_NOTE]
+The hand check finds the same two places as the FE (B at a shot, A at the rear stop) but reads 1.5–1.7× low (117 vs 204, 176 vs 267 per kN): the fitted stepped-bar Kt and the straight cuts miss the 3D shoulder at the block's corners. The FE governs; with the hand values N4 would pass in 6061 too (214 MPa at a shot, 1.29), with the FE it does not (0.74).
 
 **Wing at the empty slot end, hand** (`wing_hand.py`, new this session): the wing plate cut by straight lines through
 the FE peak point at every angle; free body = the piece holding the knob; nominal at the peak = axial + in-plane
@@ -131,10 +133,10 @@ bending + the cable-height couple's plate bending (upper side); the critical cut
 | B(−199.4, 17.0, 15.0–17.9): plan corner where the kept S meets the new outline | new, O2, O3, O3w | up to 881 / 732 | a sharp 90° concave corner the mesh-boolean model creates (the real part has today's radius there); not in the exact-geometry N4 |
 | B(−198.5, 17.0, 17.95): O3's front notch | O3, O3w | 542–547 / 1059–1090 | sharp re-entrant notch of the O3 block; removed in N4 (the "notch" N4 build, superseded) |
 | TENS-OPT's joggle-front cusp | TENS-OPT model | 810 | cusp of TENS-OPT's simplified model; not present in this task's CAD-export geometry (today's L3 peak converges 1.5 mm away) |
-| [N4_SING] | | | |
+| B(−201.0, 12.4, 17.9): N4's front end of the r_in fillet and lower block, under the plate's underside | N4 | 206 → 240 → 332 / 321 → 392 → 549 (L0 → L1 → L2) | the peak grows +16 % then +38 % per halving (accelerating, the signature of a sharp re-entrant edge); the model's lower block ends 0.3 mm behind the top block's front with no radius. **Not a pass:** the real part needs a radius there, and TENS-ROOT2 re-checks it with that radius |
 | knob contact (r ≤ 4.5 mm about the knob axis) | all | – | bearing of the M6 shank: AS-SIZE's hand check (slot-end bearing, shear-out), kept |
 
-**Real (converged, finite radius):** today's S root (§2). **[N4_REAL]**
+**Real (converged, finite radius):** today's S root (§2). N4's root away from its front corner: 200 / 206 / 204 (brace) and 259 / 260 / 267 (rear stop) per kN over three levels, the r_out fillet where the wing leaves the block and the rear plan corner (R2.0): converged, real. The wing at the leg end: 301 / 300 / 292 per kN, converged, real.
 
 **The wing's ~550 MPa against TENS-OPT's 82 MPa.** They are not the same number at the same place:
 1. **82 MPa is AS-SIZE's flat formula** (a 15.2 × 5.1 ear root, bending + in-plane + torsion, no notch) applied by
@@ -149,10 +151,10 @@ bending + the cable-height couple's plate bending (upper side); the critical cut
 3. **FE / nominal = 2.7**: the slot end's notch (Peterson, a semicircular slot end in a plate, about 1.7–2.2) plus
    the local bending under the washer, whose modelled pressure ring (R6.0) ends 0.8 mm from the peak. Today's part
    shows the same mechanism at its own slot end (5.07 mm behind the knob) with FE / nominal 1.7–1.9.
-4. It is a **real notch stress, not a singularity**: the slot end is a R3.05 radius (finite), and **[WING_L2_EVIDENCE]**.
+4. It is a **real notch stress, not a singularity**: the slot end is a R3.05 radius (finite), and this session's run refined it from 0.8 to 0.15 mm there (balls 3.0 / 0.3 and 1.5 / 0.15 mm at the peak): 301 → 292 per kN (−3 %), same point.
    Its size depends on how the knob's couple goes into the plate (the washer and flange pressure patches are
-   `assumed`), which is the one input that could still move it by tens of percent; it cannot remove it (the nominal
-   alone gives 1.37 in 6061 at a shot).
+   `assumed`), which is the one input that could still move it by tens of percent; it cannot remove it: the net-section nominal alone
+   is 201 MPa at a shot (73 % of 6061's yield), and any slot-end notch factor above 1.37 fails 6061, above 2.5 fails 7075.
 
 ## 5. Options compared so far (at (c), the governing setting; masses for the whole part, both wings)
 
@@ -165,7 +167,7 @@ Mass from the half model's volume × 2 (chamfers not modelled; 6061 2.70, 7075 2
 | O2: S filled underneath to y 13.9 | a fill under the S | 736 (L0) | 0.38 / 0.68 | **0.06** (slider out-plates) | 39.3 / 40.9 | fails, and hits |
 | O3: solid 2.5D root, outer face y 19.5 | the S replaced by a solid block | 603 (L0) | 0.46 / 0.83 | **0.08** | 41.7 / 43.4 | fails, and hits |
 | O3w: O3 with outer face y 21.0 | thicker block | 429 (L0) | 0.64 / 1.17 | **0.07** (sliders, handles 0.15) | 42.4 / 44.1 | 7075 only, hits |
-| **N4: solid root, exact geometry** (geom_occ DEFAULT) | solid block, top z 17.9–23 / lower z 12.9–18 between the wing's rear and inner edge lines, r_in 1.6, r_out 1.5, plan corners R1.5–3.0, front kept 0.5 mm off the slider out-plate | [N4_SHOT] | [N4_M] | **1.04** (strings), 1.17 (M3×35), 1.28 (out-plate) | 42.3 / 44.0 | [N4_V] |
+| **N4: solid root, exact geometry** (geom_occ DEFAULT) | solid block, top z 17.9–23 / lower z 12.9–18 between the wing's rear and inner edge lines, r_in 1.6, r_out 1.5, plan corners R1.5–3.0, front kept 0.5 mm off the slider out-plate | 373 (L2, converged) | 0.74 / **1.35** | **1.04** (strings), 1.17 (M3×35), 1.28 (out-plate) | 42.3 / 44.0 | root passes in 7075 (front corner to radius and re-check); wing fails at (c) |
 | N4w: N4 with outer face y 21.0 | thicker | not run | – | **0.001** (secondary strings) | 43.4 / 45.1 | hits the strings: dropped |
 | O5 / N5: root carried rearward to x −222.4 | longer root (TENS-OPT's suggestion) | not solved (O5 mesh slivers) | – | 0.39 (out-plates), 0.69 (handles) | 40.9 / 42.6 (+1487 mm³ per half) | under 0.5 clearance as built: dropped |
 | material only: 7075-T6 | same part | as the row above it | ×1.82 on every margin | – | +4 % | not enough alone (today 0.80) |
@@ -178,7 +180,7 @@ out-plates that run 0.3 mm under today's S, which is why the S is thin in the fi
 
 **7075-T6 Tensioner, N4's solid root, and the wing thickened round the end of the take-up leg.**
 - 7075-T6: every option fails in 6061 at a shot by 1.6× or more; Gabriel already machines 7075 (cam, trigger parts).
-- N4: the only root that fits (clearance ≥ 1.04 mm) and [N4_DIR].
+- N4: the only root that fits (clearance ≥ 1.04 mm) and passes in 7075 at the converged real peaks (1.35 at a shot, 2.34 rear stop, dry fire to EA 462 kN).
 - The wing at the leg end: the same in every root option (292–305 MPa per kN), so it is a wing fix: TENS-OPT's nose
   R9.45 (6.4 mm of ligament instead of 4.4) cut the wing peak at C from 298 to 213 per kN in TENS-OPT §10
   (→ 390 MPa at a shot, 7075 margin 1.29); or a shorter take-up leg, or a larger washer under the wing (spreads the
@@ -188,7 +190,7 @@ out-plates that run 0.3 mm under today's S, which is why the S is thin in the fi
 
 ## 7. What TENS-ROOT2 must do (follow-up, created by the coordinator)
 
-1. **Close the N4 root's convergence** [N4_TODO] and put a real radius (≥ R1.1, or the r_in fillet run out) on any
+1. **Close the N4 root's convergence** at the front corner only (the rest is converged, section 2): model the real corner and put a real radius (≥ R1.1, or the r_in fillet run out) on any
    re-entrant edge the converged run leaves singular; give the margins at (b) and (c), shot / rear stop / dry fire,
    6061 and 7075.
 2. **Fix the wing at the leg end**: compare nose R9.45 round the leg (TENS-OPT §10), a shorter leg, a larger washer;
@@ -214,8 +216,8 @@ out-plates that run 0.3 mm under today's S, which is why the S is thin in the fi
 2. **(c) governs; (b) not run for N4.** Every N4 hand section at (b) is 0.58–0.89× its (c) value and the load 0.93×. Alternative: run
    (b) too; spent the two allowed runs on convergence and the disputed wing peak instead.
 3. **The wing peak at the empty slot end is counted as real.** Evidence: finite R3.05 radius, net-section hand nominal
-   already 201 MPa at a shot, [WING_DEC]. Alternative: treat it as a load-application artefact and ignore it; rejected,
-   the nominal alone fails 6061.
+   already 201 MPa at a shot, and the refined run moved it −3 % (converged). Alternative: treat it as a load-application artefact and ignore it; rejected:
+   the nominal alone is 73 % of 6061's yield, and the slot end's notch factor (1.7–2.7 here) puts it over.
 4. **Options needing > 0.5 mm clearance moves are dropped (O2, O3, O3w, O5, N4w),** not redesigned: they hit the slider
    out-plates, handles or strings. Alternative: move those parts; that disturbs finished parts (section 0: least
    disturbance).
