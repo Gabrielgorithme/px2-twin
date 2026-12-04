@@ -1,0 +1,225 @@
+{
+ "task": "TIP-PIN",
+ "date": "2026-12-04",
+ "source": "SolidWorks 33.5 via API, read after save, PX2 saved with Load active",
+ "units": "mm, mm^3, g; frame B = PX2 world in Load; Preload world = B shifted -231.7238 in x (CAD-STR)",
+ "label": "from CAD (nominal)",
+ "parts": {
+  "LimbClamp": {
+   "path": "PX2\\Components\\LimbClamp.SLDPRT",
+   "configs": [
+    "Default",
+    "Lower"
+   ],
+   "material": "7075-T6 (SN)",
+   "volume_mm3": {
+    "Default": 4473.85,
+    "Lower": 4473.925
+   },
+   "errors": {
+    "Default": [],
+    "Lower": []
+   },
+   "dims_mm": {
+    "D1@Sketch3": 4.0,
+    "D2@Sketch3": 12.0,
+    "D3@Sketch3": 4.1,
+    "D4@Sketch3": 3.0
+   },
+   "underdefined": {
+    "Default": [],
+    "Lower": []
+   }
+  },
+  "MirrorLimbClamp": {
+   "path": "PX2\\Components\\MirrorLimbClamp.SLDPRT",
+   "configs": [
+    "Default"
+   ],
+   "material": "7075-T6 (SN)",
+   "volume_mm3": {
+    "Default": 4473.782
+   },
+   "errors": {
+    "Default": []
+   },
+   "dims_mm": {},
+   "underdefined": {
+    "Default": []
+   }
+  },
+  "MirrorLimbClamp1": {
+   "path": "PX2\\SDSliderTest\\MirrorLimbClamp1.SLDPRT",
+   "configs": [
+    "Default",
+    "Lower"
+   ],
+   "material": "7075-T6 (SN)",
+   "volume_mm3": {
+    "Default": 4473.782,
+    "Lower": 4473.786
+   },
+   "errors": {
+    "Default": [],
+    "Lower": []
+   },
+   "dims_mm": {},
+   "underdefined": {
+    "Default": [],
+    "Lower": []
+   }
+  },
+  "25mm Limb": {
+   "path": "PX2\\Components\\25mm Limb.SLDPRT",
+   "configs": [
+    "Default"
+   ],
+   "material": "GFRP UD glass-epoxy (bow limb)",
+   "volume_mm3": {
+    "Default": 41447.01
+   },
+   "errors": {
+    "Default": []
+   },
+   "dims_mm": {
+    "D1@TipPinHoleSketch": 7.0,
+    "D2@TipPinHoleSketch": 12.5,
+    "D3@TipPinHoleSketch": 3.2,
+    "D5@Sketch1": 47.0
+   },
+   "underdefined": {
+    "Default": []
+   }
+  },
+  "25mm Limb Preload": {
+   "path": "PX2\\Components\\25mm Limb Preload.SLDPRT",
+   "configs": [
+    "Default"
+   ],
+   "material": "GFRP UD glass-epoxy (bow limb)",
+   "volume_mm3": {
+    "Default": 41447.637
+   },
+   "errors": {
+    "Default": []
+   },
+   "dims_mm": {
+    "D1@TipPinHoleSketch": 7.0,
+    "D2@TipPinHoleSketch": 12.5,
+    "D3@TipPinHoleSketch": 3.2,
+    "D5@Sketch1": 47.0
+   },
+   "underdefined": {
+    "Default": []
+   }
+  },
+  "3x10 Dowel": {
+   "path": "PX2\\Fasteners\\3mm\\3x10 Dowel.SLDPRT",
+   "configs": [
+    "Default"
+   ],
+   "material": "Alloy Steel",
+   "volume_mm3": {
+    "Default": 70.686
+   },
+   "errors": {
+    "Default": []
+   },
+   "dims_mm": {
+    "D1@DowelSketch": 3.0,
+    "D1@Dowel": 10.0
+   },
+   "underdefined": {
+    "Default": []
+   },
+   "Description": "ISO 8734 dowel 3 m6 x 10, through-hardened (Rm about 1300 MPa); limb tip cross pin (TIP-PIN)"
+  }
+ },
+ "assembly": {
+  "Load": {
+   "3x10 Dowel-2": {
+    "end_tension_face_B": [
+     -65.2894,
+     82.7724,
+     1.7172
+    ],
+    "end_compression_side_B": [
+     -66.2117,
+     72.815,
+     1.7172
+    ]
+   },
+   "3x10 Dowel-1": {
+    "end_tension_face_B": [
+     -65.2895,
+     82.7724,
+     44.9172
+    ],
+    "end_compression_side_B": [
+     -66.2118,
+     72.815,
+     44.9172
+    ]
+   },
+   "3x10 Dowel-3": {
+    "end_tension_face_B": [
+     -65.2895,
+     -82.7724,
+     44.9172
+    ],
+    "end_compression_side_B": [
+     -66.2118,
+     -72.815,
+     44.9172
+    ]
+   },
+   "3x10 Dowel-4": {
+    "end_tension_face_B": [
+     -65.2894,
+     -82.7724,
+     1.7172
+    ],
+    "end_compression_side_B": [
+     -66.2117,
+     -72.815,
+     1.7172
+    ]
+   }
+  },
+  "pin_vs_limb_hole_axis_offset_mm": {
+   "Load": {
+    "3x10 Dowel-1 / 25mm Limb-1": 0.0831,
+    "3x10 Dowel-2 / 25mm Limb-2": 0.0831,
+    "3x10 Dowel-3 / 25mm Limb-3": 0.0836,
+    "3x10 Dowel-4 / 25mm Limb-4": 0.0836
+   },
+   "Preload": {
+    "3x10 Dowel-1 / 25mm Limb Preload-1": 0.05,
+    "3x10 Dowel-2 / 25mm Limb Preload-3": 0.05,
+    "3x10 Dowel-3 / 25mm Limb Preload-2": 0.0531,
+    "3x10 Dowel-4 / 25mm Limb Preload-4": 0.0531
+   },
+   "radial_clearance_mm": 0.1
+  }
+ },
+ "mates_added": {
+  "Concentric25": "PX2 top level; Concentric = pin cylinder to the clamp's Ø3 hole, Coincident = pin end face (z -5) to the clamp's tension-wall outer face (y -5.55), aligned; unsuppressed in Load and Preload",
+  "Coincident19": "PX2 top level; Concentric = pin cylinder to the clamp's Ø3 hole, Coincident = pin end face (z -5) to the clamp's tension-wall outer face (y -5.55), aligned; unsuppressed in Load and Preload",
+  "Concentric26": "PX2 top level; Concentric = pin cylinder to the clamp's Ø3 hole, Coincident = pin end face (z -5) to the clamp's tension-wall outer face (y -5.55), aligned; unsuppressed in Load and Preload",
+  "Coincident20": "PX2 top level; Concentric = pin cylinder to the clamp's Ø3 hole, Coincident = pin end face (z -5) to the clamp's tension-wall outer face (y -5.55), aligned; unsuppressed in Load and Preload",
+  "Concentric27": "PX2 top level; Concentric = pin cylinder to the clamp's Ø3 hole, Coincident = pin end face (z -5) to the clamp's tension-wall outer face (y -5.55), aligned; unsuppressed in Load and Preload",
+  "Coincident21": "PX2 top level; Concentric = pin cylinder to the clamp's Ø3 hole, Coincident = pin end face (z -5) to the clamp's tension-wall outer face (y -5.55), aligned; unsuppressed in Load and Preload",
+  "Concentric28": "PX2 top level; Concentric = pin cylinder to the clamp's Ø3 hole, Coincident = pin end face (z -5) to the clamp's tension-wall outer face (y -5.55), aligned; unsuppressed in Load and Preload",
+  "Coincident22": "PX2 top level; Concentric = pin cylinder to the clamp's Ø3 hole, Coincident = pin end face (z -5) to the clamp's tension-wall outer face (y -5.55), aligned; unsuppressed in Load and Preload"
+ },
+ "mates_added_components": {
+  "3x10 Dowel-1": "A. Cam-1/LimbClamp-1",
+  "3x10 Dowel-2": "A. Cam-1/LimbClamp-2",
+  "3x10 Dowel-3": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "3x10 Dowel-4": "MirrorA. Cam-3/MirrorLimbClamp1-3"
+ },
+ "positions_compared": {
+  "Load": "0 of 242 components moved (tol 1e-7 m); MirrorA. Cam-3/MirrorM4x12-* renumber on every rebuild (pre-existing, excluded)",
+  "Preload": "same"
+ }
+}

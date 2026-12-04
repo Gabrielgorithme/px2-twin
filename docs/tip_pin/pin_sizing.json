@@ -1,0 +1,257 @@
+{
+ "label": "loads simulated (draw_force statics; tip_axial_table.md for the reversal); materials, Kt and the design load assumed; geometry from CAD",
+ "per": "limb unless stated",
+ "design_reversed_load_N": {
+  "per_cam": 150.0,
+  "checked_on_one_pin": 150.0,
+  "worst_simulated_per_cam": 30.5,
+  "ratio": 4.9
+ },
+ "assumed": {
+  "dowel_Sy": 1100.0,
+  "al7075_bearing": 250.0,
+  "gfrp_bearing": 200.0,
+  "gfrp_shear": 40.0,
+  "E2": 12.0,
+  "G12": 4.5,
+  "nu12": 0.28,
+  "strain_limit_pct": 0.77
+ },
+ "static_per_cam_E35": {
+  "brace": {
+   "axial_N": -73.2,
+   "normal_N": -76.38,
+   "strain_root_pct": 0.2
+  },
+  "full draw": {
+   "axial_N": -571.38,
+   "normal_N": -368.69,
+   "strain_root_pct": 0.77
+  },
+  "rear stop": {
+   "axial_N": -591.88,
+   "normal_N": -380.77,
+   "strain_root_pct": 0.79
+  }
+ },
+ "pins": {
+  "Ø2 (hole 2.2 in the limb)": {
+   "pin_d": 2.0,
+   "limb_hole_d": 2.2,
+   "Z_net_mm3": 107.3,
+   "Z_gross_mm3": 116.4,
+   "net_section_loss_pct": 7.9,
+   "edges_mm": {
+    "to_end_face": 7.0,
+    "shear_out_length": 5.9,
+    "e_over_d": 3.18,
+    "to_flat_edge": 11.4,
+    "to_side": 13.9
+   },
+   "checks_at_design_load": {
+    "pin double shear": {
+     "stress_MPa": 23.87,
+     "allowable_MPa": 634.7,
+     "margin": 26.6
+    },
+    "pin bending (clevis)": {
+     "stress_MPa": 219.63,
+     "allowable_MPa": 1100.0,
+     "margin": 5.0
+    },
+    "limb bearing": {
+     "stress_MPa": 15.0,
+     "allowable_MPa": 200.0,
+     "margin": 13.3
+    },
+    "limb shear-out to the end face": {
+     "stress_MPa": 2.54,
+     "allowable_MPa": 40.0,
+     "margin": 15.7
+    },
+    "clamp bearing, all on the 2.0 wall": {
+     "stress_MPa": 37.5,
+     "allowable_MPa": 250.0,
+     "margin": 6.7
+    },
+    "clamp bearing, all on the 3.0 wall": {
+     "stress_MPa": 25.0,
+     "allowable_MPa": 250.0,
+     "margin": 10.0
+    }
+   },
+   "strain_at_hole": {
+    "brace, E 35": {
+     "M_exit_bound_Nmm": 666,
+     "M_hole_Nmm": 274,
+     "Kt": 4.26,
+     "strain_hole_pct": 0.031,
+     "strain_hole_rigid_bound_pct": 0.076,
+     "strain_net_section_no_Kt_pct": 0.007,
+     "strain_same_section_no_hole_pct": 0.007
+    },
+    "brace, E 40": {
+     "M_exit_bound_Nmm": 761,
+     "M_hole_Nmm": 313,
+     "Kt": 4.46,
+     "strain_hole_pct": 0.033,
+     "strain_hole_rigid_bound_pct": 0.079,
+     "strain_net_section_no_Kt_pct": 0.007,
+     "strain_same_section_no_hole_pct": 0.007
+    },
+    "full draw, E 35": {
+     "M_exit_bound_Nmm": 4058,
+     "M_hole_Nmm": 1671,
+     "Kt": 4.26,
+     "strain_hole_pct": 0.19,
+     "strain_hole_rigid_bound_pct": 0.46,
+     "strain_net_section_no_Kt_pct": 0.044,
+     "strain_same_section_no_hole_pct": 0.041
+    },
+    "full draw, E 40": {
+     "M_exit_bound_Nmm": 4637,
+     "M_hole_Nmm": 1909,
+     "Kt": 4.46,
+     "strain_hole_pct": 0.199,
+     "strain_hole_rigid_bound_pct": 0.482,
+     "strain_net_section_no_Kt_pct": 0.044,
+     "strain_same_section_no_hole_pct": 0.041
+    },
+    "rear stop, E 35": {
+     "M_exit_bound_Nmm": 4197,
+     "M_hole_Nmm": 1728,
+     "Kt": 4.26,
+     "strain_hole_pct": 0.196,
+     "strain_hole_rigid_bound_pct": 0.476,
+     "strain_net_section_no_Kt_pct": 0.046,
+     "strain_same_section_no_hole_pct": 0.042
+    },
+    "rear stop, E 40": {
+     "M_exit_bound_Nmm": 4797,
+     "M_hole_Nmm": 1975,
+     "Kt": 4.46,
+     "strain_hole_pct": 0.205,
+     "strain_hole_rigid_bound_pct": 0.499,
+     "strain_net_section_no_Kt_pct": 0.046,
+     "strain_same_section_no_hole_pct": 0.042
+    }
+   },
+   "margin_to_077_rear_stop_E40": {
+    "hole": 3.76,
+    "rigid_bound": 1.54
+   }
+  },
+  "Ø3 (hole 3.2 in the limb) - drawn": {
+   "pin_d": 3.0,
+   "limb_hole_d": 3.2,
+   "Z_net_mm3": 103.1,
+   "Z_gross_mm3": 116.4,
+   "net_section_loss_pct": 11.5,
+   "edges_mm": {
+    "to_end_face": 7.0,
+    "shear_out_length": 5.4,
+    "e_over_d": 2.19,
+    "to_flat_edge": 10.9,
+    "to_side": 13.4
+   },
+   "checks_at_design_load": {
+    "pin double shear": {
+     "stress_MPa": 10.61,
+     "allowable_MPa": 634.7,
+     "margin": 59.8
+    },
+    "pin bending (clevis)": {
+     "stress_MPa": 65.08,
+     "allowable_MPa": 1100.0,
+     "margin": 16.9
+    },
+    "limb bearing": {
+     "stress_MPa": 10.0,
+     "allowable_MPa": 200.0,
+     "margin": 20.0
+    },
+    "limb shear-out to the end face": {
+     "stress_MPa": 2.78,
+     "allowable_MPa": 40.0,
+     "margin": 14.4
+    },
+    "clamp bearing, all on the 2.0 wall": {
+     "stress_MPa": 25.0,
+     "allowable_MPa": 250.0,
+     "margin": 10.0
+    },
+    "clamp bearing, all on the 3.0 wall": {
+     "stress_MPa": 16.67,
+     "allowable_MPa": 250.0,
+     "margin": 15.0
+    }
+   },
+   "strain_at_hole": {
+    "brace, E 35": {
+     "M_exit_bound_Nmm": 666,
+     "M_hole_Nmm": 274,
+     "Kt": 4.26,
+     "strain_hole_pct": 0.032,
+     "strain_hole_rigid_bound_pct": 0.079,
+     "strain_net_section_no_Kt_pct": 0.008,
+     "strain_same_section_no_hole_pct": 0.007
+    },
+    "brace, E 40": {
+     "M_exit_bound_Nmm": 761,
+     "M_hole_Nmm": 313,
+     "Kt": 4.46,
+     "strain_hole_pct": 0.034,
+     "strain_hole_rigid_bound_pct": 0.082,
+     "strain_net_section_no_Kt_pct": 0.008,
+     "strain_same_section_no_hole_pct": 0.007
+    },
+    "full draw, E 35": {
+     "M_exit_bound_Nmm": 4058,
+     "M_hole_Nmm": 1671,
+     "Kt": 4.26,
+     "strain_hole_pct": 0.197,
+     "strain_hole_rigid_bound_pct": 0.479,
+     "strain_net_section_no_Kt_pct": 0.046,
+     "strain_same_section_no_hole_pct": 0.041
+    },
+    "full draw, E 40": {
+     "M_exit_bound_Nmm": 4637,
+     "M_hole_Nmm": 1909,
+     "Kt": 4.46,
+     "strain_hole_pct": 0.207,
+     "strain_hole_rigid_bound_pct": 0.502,
+     "strain_net_section_no_Kt_pct": 0.046,
+     "strain_same_section_no_hole_pct": 0.041
+    },
+    "rear stop, E 35": {
+     "M_exit_bound_Nmm": 4197,
+     "M_hole_Nmm": 1728,
+     "Kt": 4.26,
+     "strain_hole_pct": 0.204,
+     "strain_hole_rigid_bound_pct": 0.496,
+     "strain_net_section_no_Kt_pct": 0.048,
+     "strain_same_section_no_hole_pct": 0.042
+    },
+    "rear stop, E 40": {
+     "M_exit_bound_Nmm": 4797,
+     "M_hole_Nmm": 1975,
+     "Kt": 4.46,
+     "strain_hole_pct": 0.214,
+     "strain_hole_rigid_bound_pct": 0.519,
+     "strain_net_section_no_Kt_pct": 0.048,
+     "strain_same_section_no_hole_pct": 0.042
+    }
+   },
+   "margin_to_077_rear_stop_E40": {
+    "hole": 3.6,
+    "rigid_bound": 1.48
+   }
+  }
+ },
+ "sensitivity_rear_stop_E40_Ø3_strain_pct": {
+  "E2 8": 0.219,
+  "E2 16": 0.21,
+  "G12 3.5": 0.23,
+  "G12 6": 0.198
+ }
+}
