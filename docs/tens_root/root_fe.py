@@ -19,6 +19,12 @@ face, R 3.2-6.0, -d side). The root is > 10 mm from the knob: only the resultant
 Mesh: a background size h_far (1.6) graded down to h_root in the root box (x -219.5..-196.5, y 9..22) and to h_ball
 in balls around the peaks found at the previous level (local halving for the convergence table).
 
+TENS-ROOT2 additions (backward compatible): a job may give "cases", a list of load cases on the same mesh, each
+{name, knob, d, washer_r (6.0), flange_r (7.5), dist}: dist "cos" is the model above (pressure ~ cos about the knob
+axis, constant along the radius); "stiff" is a rigid flange / washer tilting about the knob axis on the plate
+(Winkler contact: pressure ~ the distance along d, so it gathers at the outer rim). The mesh is refined round every
+knob of the cases. The "wing" region is the plate y >= 21 more than 4.5 mm from that case's knob.
+
     python docs/tens_root/root_fe.py <job.json>   (one job; results appended to the job's out file)
 """
 from __future__ import annotations
@@ -178,8 +184,9 @@ def _field_generate(h_far, h_root, balls, h_bear, knob, grad):
     # distance to the root box (0 inside), graded
     dbox = f"Sqrt(Max(0,{x0}-x,x-({x1}))^2 + Max(0,{y0}-y,y-({y1}))^2)"
     expr = [f"Min({h_far}, {h_root} + {grad}*{dbox})"]
-    if knob is not None:
-        expr.append(f"Min({h_far}, {h_bear} + {grad}*Max(0, Sqrt((x-({knob[0]}))^2+(y-({knob[1]}))^2)-8))")
+    knobs = [] if knob is None else ([knob] if np.isscalar(knob[0]) else knob)
+    for kn in knobs:
+        expr.append(f"Min({h_far}, {h_bear} + {grad}*Max(0, Sqrt((x-({kn[0]}))^2+(y-({kn[1]}))^2)-8))")
     for (bx, by, bz, br, bh) in balls:
         expr.append(f"Min({h_far}, {bh} + {grad}*Max(0, Sqrt((x-({bx}))^2+(y-({by}))^2+(z-({bz}))^2)-{br}))")
     ids = []
@@ -212,7 +219,7 @@ def mesh_occ(params, h_far=1.6, h_root=0.6, balls=(), h_bear=0.8, knob=None, gra
     return out
 
 
-def loads(mesh, faces, knob, d):
+def loads(mesh, faces, knob, d, washer_r=6.0, flange_r=7.5, dist="cos"):
     """Consistent nodal loads for 1 kN of cable along d (in-plane unit), bearing + height couple."""
     import fe3d
     X = mesh.nodes
@@ -234,13 +241,14 @@ def loads(mesh, faces, knob, d):
         return w[:, None] * np.array([d[0], d[1], 0.0])[None, :]
     fb = fe3d.traction_load(mesh, faces[selb], tb)
     fb *= 1000.0 / float(fb.reshape(-1, 3)[:, :2].sum(0) @ d)
-    top = (np.abs(xc[:, 2] - Z_TOP) < 0.02) & (nrm[:, 2] > 0.99) & (rk > 3.2) & (rk < 7.5) & (r @ d > 0)
-    bot = (np.abs(xc[:, 2] - Z_BOT) < 0.02) & (nrm[:, 2] < -0.99) & (rk > 3.2) & (rk < 6.0) & (r @ d < 0)
+    top = (np.abs(xc[:, 2] - Z_TOP) < 0.02) & (nrm[:, 2] > 0.99) & (rk > 3.2) & (rk < flange_r) & (r @ d > 0)
+    bot = (np.abs(xc[:, 2] - Z_BOT) < 0.02) & (nrm[:, 2] < -0.99) & (rk > 3.2) & (rk < washer_r) & (r @ d < 0)
 
     def tt(s):
         def fn(x):
             rr = x[:, :2] - K
-            w = np.clip(s * (rr @ d) / np.maximum(np.hypot(rr[:, 0], rr[:, 1]), 1e-9), 0, None)
+            den = 1.0 if dist == "stiff" else np.maximum(np.hypot(rr[:, 0], rr[:, 1]), 1e-9)
+            w = np.clip(s * (rr @ d) / den, 0, None)
             return np.stack([0 * w, 0 * w, -s * w], axis=1)
         return fn
     ft = fe3d.traction_load(mesh, faces[top], tt(1.0))
@@ -302,8 +310,13 @@ def run(job):
     import geom
     from px2_twin.sims.carriage_statics import fe_tet10 as fe
     t0 = time.time()
+    cases = job.get("cases") or [dict(name=n, knob=job["knob"], d=d) for n, d in job["dirs"].items()]
+    knobs = []
+    for c in cases:
+        if list(c["knob"]) not in knobs:
+            knobs.append(list(c["knob"]))
     kw = dict(h_far=job.get("h_far", 1.6), h_root=job["h_root"], balls=[tuple(b) for b in job.get("balls", [])],
-              knob=job["knob"], h_bear=job.get("h_bear", 0.8))
+              knob=knobs, h_bear=job.get("h_bear", 0.8))
     if "occ" in job["geometry"]:
         mesh = mesh_occ(job["geometry"]["occ"], **kw)
     else:
@@ -315,11 +328,13 @@ def run(job):
     mem["K"] = peak_gb()
     fixed, sinfo = supports(mesh, job.get("support", "clamp"))
     solve = make_solver(K, fixed, X)
-    rk = np.hypot(X[:, 0] - job["knob"][0], X[:, 1] - job["knob"][1])
     res = dict(job=job, n_tet=mesh.info["n_tet"], n_node=mesh.info["n_node"], surface_clean=mesh.info.get("surface_clean"),
                supports=sinfo, cases={})
-    for name, d in job["dirs"].items():
-        f, chk = loads(mesh, faces, job["knob"], d)
+    for cs in cases:
+        name, d = cs["name"], cs["d"]
+        rk = np.hypot(X[:, 0] - cs["knob"][0], X[:, 1] - cs["knob"][1])
+        f, chk = loads(mesh, faces, cs["knob"], d, cs.get("washer_r", 6.0), cs.get("flange_r", 7.5),
+                       cs.get("dist", "cos"))
         u, info = solve(f)
         mem[f"solve {name}"] = peak_gb()
         avg, _ = fe.nodal_stress(mesh, u, E_AL, NU)
