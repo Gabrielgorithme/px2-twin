@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import os
+from contextlib import asynccontextmanager
 from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -14,8 +17,20 @@ from px2_twin.core.engine import TwinEngine, apply_overrides, list_presets, load
 from px2_twin.core.paths import WEB_DIR
 from px2_twin.core.schema import CalibrationData, DesignSpec
 
-app = FastAPI(title="PX2 Digital Twin", version="0.1.0")
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    """TWIN-6: warm the twin's default build in a background thread at start (PX2_TWIN_WARM=0 turns it off)."""
+    if os.environ.get("PX2_TWIN_WARM", "1") != "0":
+        from px2_twin.twin.service import DEFAULT_BUILD, SERVICE
+
+        SERVICE.warm_in_background(DEFAULT_BUILD)
+    yield
+
+
+app = FastAPI(title="PX2 Digital Twin", version="0.1.0", lifespan=_lifespan)
 ENGINE = TwinEngine()
+app.add_middleware(GZipMiddleware, minimum_size=1000)  # TWIN-6: the twin timeline is about 4.5 MB of JSON
 
 if WEB_DIR.exists():
     app.mount("/web", StaticFiles(directory=str(WEB_DIR)), name="web")
@@ -156,3 +171,40 @@ def run_sweep(req: SweepRequest):
         return {"param": req.param, "rows": rows}
     except (FileNotFoundError, KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+# ---- TWIN-6: the twin service (px2_twin/twin/service.py, docs/handoffs/TWIN-6.md) ----------------------------------
+
+
+class TwinTimelineRequest(BaseModel):
+    build: str = "p2_pick"
+    bolt_gr: float | None = None  # None: shot_dynamics' timeline bolt (250 gr); 100 to 600 gr, whole grains
+    dry_fire: bool = False
+    ea_kN: float | None = None  # None: the build's EA (300 kN); one of 75 / 300 / 1200
+    n: int | None = 241  # timeline samples, uniform in u; None -> every native sim sample
+    include_shapes: bool = True
+
+
+@app.get("/api/twin/builds")
+def twin_builds():
+    from px2_twin.twin.service import SERVICE
+
+    return SERVICE.builds()
+
+
+@app.post("/api/twin/timeline")
+def twin_timeline(req: TwinTimelineRequest):
+    """Cycle timeline of one shot setting on a build (contract 1.2.0) plus shot, build and cache; 202 while warming."""
+    from px2_twin.twin.service import SERVICE, NotReady
+
+    try:
+        body = SERVICE.timeline(build=req.build, bolt_gr=req.bolt_gr, dry_fire=req.dry_fire, ea_kN=req.ea_kN,
+                                n=req.n, include_shapes=req.include_shapes)
+    except NotReady as exc:
+        return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
+                                                      "progress": exc.progress, "retry_after_s": 2})
+    except (FileNotFoundError, KeyError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    return Response(content=body, media_type="application/json")

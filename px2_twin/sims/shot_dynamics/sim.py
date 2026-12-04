@@ -174,6 +174,67 @@ def timeline(f: Any, r: ShotResult, z_string: float | None, step_us: float = TIM
     return out
 
 
+def family_setup(design: DesignSpec, cad: CadSnapshot, nock_kink_y: float, length_kink_y: float | None = None,
+                 calibration: dict | None = None, cam_polylines=None) -> Any:
+    """The nock-path static family (build.Setup) exactly as ``ShotDynamicsSim.run`` builds it (run calls this)."""
+    cal = dict(calibration or {})
+    if cam_polylines is None:
+        return solve_family(design, cad, nock_kink_y, length_kink_y, mass_overrides=cal or None,
+                            source=f"draw_force.solve_at_string_x kink_y={nock_kink_y}")
+    from px2_twin.sims.draw_force.sim import SIM as DRAW_SIM
+
+    dff, _ = DRAW_SIM.solve_at_string_x(design, cad, [], kink_y=nock_kink_y, length_kink_y=length_kink_y,
+                                        cam_polylines=cam_polylines)
+    setup = solve_family(design, cad, nock_kink_y, length_kink_y, mass_overrides=cal or None, df_out=dff,
+                         source=f"draw_force.solve_at_string_x kink_y={nock_kink_y}, cam_polylines given")
+    setup.cam_polyline = cam_polylines[0]
+    return setup
+
+
+def simulate_kwargs(dt_us: float = DT_US_NOMINAL) -> dict[str, Any]:
+    """The nominal model settings ``run`` passes to every ``simulate`` call."""
+    return dict(zeta=ZETA_NOMINAL, rail_mu=RAIL_MU_NOMINAL, limb_loss=LIMB_LOSS_NOMINAL, dt_us=dt_us,
+                crossbow_mass_g=CROSSBOW_MASS_G)
+
+
+def rerun_shot(base: dict[str, Any], f: Any, bolt_gr: float | None, shot_energy: dict[str, Any] | None = None,
+               dry: ShotResult | None = None, with_dry: bool = True) -> tuple[dict[str, Any], ShotResult | None]:
+    """TWIN-6: one shot setting re-run on a run's own family, without re-solving the family.
+
+    ``base``: a ``ShotDynamicsOutput`` dump of ``run`` (its E_shot_J, latched x and z, dt_us are reused as given);
+    ``f``: ``Fields`` of that run's family (``family_setup(...).fields(ea_n)``) at the string EA wanted;
+    ``bolt_gr``: the bolt (None: the dry fire only); ``shot_energy``: the run's upstream shot_energy dump (BAL-02
+    comparison columns of the row, as ``run``); ``dry``: the dry fire already simulated on ``f`` (None: simulate it);
+    ``with_dry`` False: keep ``base``'s dry fire as it is (when ``f`` is at ``base``'s own EA, it is the same run).
+    Returns the output dict of that setting (``rows`` = the one bolt, ``timeline`` its timeline; for the dry fire
+    ``rows`` and ``timeline`` are empty and ``timeline_bolt_gr`` None) and the dry-fire ShotResult. Same
+    ``simulate``, ``_row`` and ``timeline`` calls as ``run``, so a bolt of ``run``'s list gives its row exactly."""
+    e_shot, x_l = float(base["E_shot_J"]), float(base["latched_string_x_B"])
+    tl0 = (base.get("timeline") or base.get("dry_fire_timeline") or [{}])[0]
+    z_l = tl0.get("nock_B", [None, None, None])[2]
+    se = shot_energy or {}
+    e_bal02 = float(se["E_shot_J"]) if se.get("E_shot_J") is not None else None
+    bal02 = {round(float(r["bolt_gr"])): float(r["v_mps"]) for r in se.get("rows", [])}
+    e_ratio = (e_bal02 / e_shot) if (e_bal02 and e_shot) else None
+    kw = simulate_kwargs(float(base["dt_us"]))
+    out = dict(base)
+    out.update(
+        ea_N=float(f.ea), E_nock_path_at_latch_J=f.energy_above_brace_at_x(x_l), Uc_residual_J=f.Uc_residual_J,
+        wrap_table={k: (v if isinstance(v, (int, float, str)) or v is None else str(v))
+                    for k, v in f.wrap.items() if k not in ("beta", "s", "delta")},
+        rows=[], timeline=[], timeline_bolt_gr=None)
+    if with_dry:
+        if dry is None:
+            dry = simulate(f, 0.0, e_shot, x_l, **kw)
+        out.update(dry_fire=_row(dry, {}, None).model_dump(),
+                   dry_fire_timeline=[s.model_dump() for s in timeline(f, dry, z_l)])
+    if bolt_gr is not None:
+        r = simulate(f, float(bolt_gr) * GRAIN_G, e_shot, x_l, **kw)
+        out.update(rows=[_row(r, bal02, e_ratio).model_dump()], timeline_bolt_gr=float(bolt_gr),
+                   timeline=[s.model_dump() for s in timeline(f, r, z_l)])
+    return out, dry
+
+
 class ShotDynamicsSim(SimModule):
     name = "shot_dynamics"
     label = "Shot dynamics, time domain (0D + timeline)"
@@ -202,17 +263,7 @@ class ShotDynamicsSim(SimModule):
         else:
             k_src = "given by the caller"
         cal = dict(calibration or {})
-        if cam_polylines is None:
-            setup = solve_family(design, cad, nock_kink_y, length_kink_y, mass_overrides=cal or None,
-                                 source=f"draw_force.solve_at_string_x kink_y={nock_kink_y}")
-        else:
-            from px2_twin.sims.draw_force.sim import SIM as DRAW_SIM
-
-            dff, _ = DRAW_SIM.solve_at_string_x(design, cad, [], kink_y=nock_kink_y, length_kink_y=length_kink_y,
-                                                cam_polylines=cam_polylines)
-            setup = solve_family(design, cad, nock_kink_y, length_kink_y, mass_overrides=cal or None, df_out=dff,
-                                 source=f"draw_force.solve_at_string_x kink_y={nock_kink_y}, cam_polylines given")
-            setup.cam_polyline = cam_polylines[0]
+        setup = family_setup(design, cad, nock_kink_y, length_kink_y, cal, cam_polylines)
         fam = setup.family
         f = setup.fields(ea_n)
         x_lo, x_hi = fam.x_brace - float(fam.s[-1]), fam.x_brace
@@ -251,8 +302,7 @@ class ShotDynamicsSim(SimModule):
                         else "the nock-path family's own energy at the latched x"))
         bal02 = {round(float(r["bolt_gr"])): float(r["v_mps"]) for r in se.get("rows", [])}
         e_ratio = (e_bal02 / e_shot) if (e_bal02 and e_shot) else None
-        kw = dict(zeta=ZETA_NOMINAL, rail_mu=RAIL_MU_NOMINAL, limb_loss=LIMB_LOSS_NOMINAL, dt_us=dt_us,
-                  crossbow_mass_g=CROSSBOW_MASS_G)
+        kw = simulate_kwargs(dt_us)
         results = {gr: simulate(f, gr * GRAIN_G, e_shot, x_l, **kw) for gr in bolts_gr}
         dry = simulate(f, 0.0, e_shot, x_l, **kw)
         rows = [_row(results[gr], bal02, e_ratio) for gr in bolts_gr]
