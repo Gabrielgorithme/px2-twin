@@ -1,0 +1,35 @@
+{
+ "O2": {
+  "MirrorSliderBody_OutPlateV2-2": 0.064,
+  "SliderBody_OutPlateV2-1": 0.064,
+  "SliderBody_MidPlate2-2": 0.069,
+  "SliderBody_MidPlate2-1": 0.069,
+  "M3x35-23-2": 1.662
+ },
+ "O3": {
+  "MirrorSliderBody_OutPlateV2-2": 0.075,
+  "SliderBody_OutPlateV2-1": 0.075,
+  "SliderBody_MidPlate2-2": 0.092,
+  "SliderBody_MidPlate2-1": 0.092,
+  "HandleRight-1": 0.193,
+  "HandleLeft-1": 0.195,
+  "M3x35-23-2": 1.662,
+  "M4 Nut-1": 2.353,
+  "M4x30-7": 3.315,
+  "LoadSecondaryString^PX2-1": 4.33,
+  "PreloadSecondaryString^PX2-1": 4.386
+ },
+ "O3w": {
+  "SliderBody_MidPlate2-2": 0.074,
+  "SliderBody_MidPlate2-1": 0.074,
+  "MirrorSliderBody_OutPlateV2-2": 0.081,
+  "SliderBody_OutPlateV2-1": 0.089,
+  "HandleRight-1": 0.147,
+  "HandleLeft-1": 0.147,
+  "M3x35-23-2": 1.663,
+  "M4 Nut-1": 2.353,
+  "M4x30-7": 3.287,
+  "PreloadSecondaryString^PX2-1": 3.581,
+  "LoadSecondaryString^PX2-1": 3.608
+ }
+}
