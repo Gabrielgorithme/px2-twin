@@ -1,0 +1,1946 @@
+{
+ "format": "px2_effort_rows",
+ "version": 1,
+ "task": "TWIN-4",
+ "note": "stress = k * |load|**n (mode scaled) or the source's value at a named state (mode cases); u = stress / allowable; margin = allowable / stress. k, n and every allowable come from the row's source_file and are re-derived by test_effort.py (derive). Rows with active false are superseded handoff rows kept for the consistency test. Frame B, N, MPa. Nothing here is measured or validated.",
+ "loads": {
+  "Tp_N": {
+   "unit": "N",
+   "meaning": "primary string tension per half (at the cam post)",
+   "supplier": "draw_force / shot_dynamics (TWIN-5)"
+  },
+  "Ts_N": {
+   "unit": "N",
+   "meaning": "cable tension per cable",
+   "supplier": "draw_force / shot_dynamics (TWIN-5)"
+  },
+  "axle_N": {
+   "unit": "N",
+   "meaning": "resultant of the strings on one cam axle",
+   "supplier": "shot_dynamics / cycle adapter strings_on_axle (TWIN-5)"
+  },
+  "clamp_N": {
+   "unit": "N",
+   "meaning": "tip load on one limb at the LimbClamp (AS-SIZE 'clamp')",
+   "supplier": "shot_dynamics (TWIN-5)"
+  },
+  "limb_strain_pct": {
+   "unit": "%",
+   "meaning": "peak limb surface strain",
+   "supplier": "draw_force; in the shot the static family's strain at beta (TWIN-5)"
+  },
+  "hook_N": {
+   "unit": "N",
+   "meaning": "string force on the carriage hooks",
+   "supplier": "carriage_statics (contract force string_on_hooks)"
+  },
+  "nut_string_N": {
+   "unit": "N",
+   "meaning": "string force on the nut",
+   "supplier": "contract force string_on_nut; no row uses it yet (the nut rows take N_ns_N)"
+  },
+  "N_ns_N": {
+   "unit": "N",
+   "meaning": "nut-sear contact normal force",
+   "supplier": "latch_contact"
+  },
+  "N_st_N": {
+   "unit": "N",
+   "meaning": "sear-trigger contact normal force",
+   "supplier": "latch_contact"
+  },
+  "midarm_N": {
+   "unit": "N",
+   "meaning": "midarm axial force",
+   "supplier": "carriage_statics; no row yet (TWIN-12)"
+  },
+  "hand_N": {
+   "unit": "N",
+   "meaning": "hand force at the grip",
+   "supplier": "carriage_statics; no row yet (TWIN-12)"
+  },
+  "carriage_flank_MPa": {
+   "unit": "MPa",
+   "meaning": "slider_beam peak Winkler flank pressure, passed through",
+   "supplier": "slider_beam"
+  },
+  "carriage_pin_bending_MPa": {
+   "unit": "MPa",
+   "meaning": "slider_beam peak dowel bending, passed through",
+   "supplier": "slider_beam"
+  },
+  "rear_pin_MPa": {
+   "unit": "MPa",
+   "meaning": "rear carriage pin resultant bending, passed through",
+   "supplier": "slider_beam rear_pin"
+  },
+  "design_case": {
+   "unit": "",
+   "meaning": "name of a source's solved state (cases rows only): latch_517N, latch_600N, full_draw_E35, rear_stop_E35, full_draw_E40, rear_stop_E40, full_draw_E40_cushion100, rear_stop_E40_cushion100",
+   "supplier": "the caller, only when the sample IS that state"
+  }
+ },
+ "rows": [
+  {
+   "id": "cam_post_root",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "primary post R4.0: post root (von Mises, root fillet), root R0.2 as drawn",
+   "load": "Tp_N",
+   "mode": "scaled",
+   "k": 0.6031104,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_post_fe_r02.json",
+   "source_key": "cases[*].vm_MPa['post root z 0.3..0.6 with the root radius'] / cases[*].Tp_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "post root z 0.3..0.6 with the root radius",
+    "load_field": "Tp_N"
+   },
+   "k_rel_uncertainty": 3.8e-05
+  },
+  {
+   "id": "cam_post_root_r025",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "primary post R4.0: post root (von Mises, root fillet), root R0.25 (AS-SIZE)",
+   "load": "Tp_N",
+   "mode": "scaled",
+   "k": 0.5573419,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_post_fe.json",
+   "source_key": "cases[*].vm_MPa['post root z 0.3..0.6 with the root radius'] / cases[*].Tp_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": false,
+   "note": "AS-SIZE table 2 row (root R0.25). Superseded for colouring by the R0.2 row CAD-A drew; kept as the consistency reference.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "post root z 0.3..0.6 with the root radius",
+    "load_field": "Tp_N"
+   },
+   "k_rel_uncertainty": 4.1e-05,
+   "as_size_table2_row": 0,
+   "as_size_table2_match": "post root"
+  },
+  {
+   "id": "cam_post_groove",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "primary post R4.0: string groove (Kt included), root R0.2 as drawn",
+   "load": "Tp_N",
+   "mode": "scaled",
+   "k": 0.2755638,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_post_fe_r02.json",
+   "source_key": "cases[*].vm_MPa['groove (post, z 0.6..3.6)'] / cases[*].Tp_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "groove (post, z 0.6..3.6)",
+    "load_field": "Tp_N"
+   },
+   "k_rel_uncertainty": 8.2e-05
+  },
+  {
+   "id": "cam_post_groove_r025",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "primary post R4.0: string groove (Kt included), root R0.25 (AS-SIZE)",
+   "load": "Tp_N",
+   "mode": "scaled",
+   "k": 0.2756545,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_post_fe.json",
+   "source_key": "cases[*].vm_MPa['groove (post, z 0.6..3.6)'] / cases[*].Tp_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": false,
+   "note": "AS-SIZE table 2 row (root R0.25). Superseded for colouring by the R0.2 row CAD-A drew; kept as the consistency reference.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "groove (post, z 0.6..3.6)",
+    "load_field": "Tp_N"
+   },
+   "k_rel_uncertainty": 8.2e-05,
+   "as_size_table2_row": 1,
+   "as_size_table2_match": "groove"
+  },
+  {
+   "id": "cam_post_lug",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "primary post R4.0: lug and pillar (R1.5 lug fillet, neck), root R0.2 as drawn",
+   "load": "Tp_N",
+   "mode": "scaled",
+   "k": 0.4477514,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_post_fe_r02.json",
+   "source_key": "cases[*].vm_MPa['lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore'] / cases[*].Tp_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore",
+    "load_field": "Tp_N"
+   },
+   "k_rel_uncertainty": 5.1e-05
+  },
+  {
+   "id": "cam_post_lug_r025",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "primary post R4.0: lug and pillar (R1.5 lug fillet, neck), root R0.25 (AS-SIZE)",
+   "load": "Tp_N",
+   "mode": "scaled",
+   "k": 0.4301063,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_post_fe.json",
+   "source_key": "cases[*].vm_MPa['lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore'] / cases[*].Tp_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": false,
+   "note": "AS-SIZE table 2 row (root R0.25). Superseded for colouring by the R0.2 row CAD-A drew; kept as the consistency reference.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore",
+    "load_field": "Tp_N"
+   },
+   "k_rel_uncertainty": 5.3e-05,
+   "as_size_table2_row": 2,
+   "as_size_table2_match": "lug and pillar"
+  },
+  {
+   "id": "cam_h1_boss_root",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "H1 cable boss R8: boss root (von Mises, root fillet), root R0.2 as drawn",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.2959587,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_h1_fe_r02.json",
+   "source_key": "cases[*].vm_MPa['boss root with the root radius (z -0.6..0)'] / cases[*].Ts_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "boss root with the root radius (z -0.6..0)",
+    "load_field": "Ts_N"
+   },
+   "k_rel_uncertainty": 4e-05
+  },
+  {
+   "id": "cam_h1_boss_root_r025",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "H1 cable boss R8: boss root (von Mises, root fillet), root R0.25 (AS-SIZE)",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.2683808,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_h1_fe.json",
+   "source_key": "cases[*].vm_MPa['boss root with the root radius (z -0.6..0)'] / cases[*].Ts_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": false,
+   "note": "AS-SIZE table 2 row (root R0.25). Superseded for colouring by the R0.2 row CAD-A drew; kept as the consistency reference.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "boss root with the root radius (z -0.6..0)",
+    "load_field": "Ts_N"
+   },
+   "k_rel_uncertainty": 4.4e-05,
+   "as_size_table2_row": 4,
+   "as_size_table2_match": "boss root"
+  },
+  {
+   "id": "cam_h1_groove",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "H1 cable boss R8: cable groove, root R0.2 as drawn",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.09534892,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_h1_fe_r02.json",
+   "source_key": "cases[*].vm_MPa['cable groove (z -3.6..-0.6)'] / cases[*].Ts_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "cable groove (z -3.6..-0.6)",
+    "load_field": "Ts_N"
+   },
+   "k_rel_uncertainty": 0.00012
+  },
+  {
+   "id": "cam_h1_groove_r025",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "H1 cable boss R8: cable groove, root R0.25 (AS-SIZE)",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.09672425,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_h1_fe.json",
+   "source_key": "cases[*].vm_MPa['cable groove (z -3.6..-0.6)'] / cases[*].Ts_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": false,
+   "note": "AS-SIZE table 2 row (root R0.25). Superseded for colouring by the R0.2 row CAD-A drew; kept as the consistency reference.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "cable groove (z -3.6..-0.6)",
+    "load_field": "Ts_N"
+   },
+   "k_rel_uncertainty": 0.00012,
+   "as_size_table2_row": 5,
+   "as_size_table2_match": "cable groove"
+  },
+  {
+   "id": "cam_h1_hole_wall",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "H1 cable boss R8: Ø6.97 hole wall, root R0.2 as drawn",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.08548442,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_h1_fe_r02.json",
+   "source_key": "cases[*].vm_MPa['hole wall (r < 3.6)'] / cases[*].Ts_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "hole wall (r < 3.6)",
+    "load_field": "Ts_N"
+   },
+   "k_rel_uncertainty": 0.00014
+  },
+  {
+   "id": "cam_h1_hole_wall_r025",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "H1 cable boss R8: Ø6.97 hole wall, root R0.25 (AS-SIZE)",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.08550813,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_h1_fe.json",
+   "source_key": "cases[*].vm_MPa['hole wall (r < 3.6)'] / cases[*].Ts_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": false,
+   "note": "AS-SIZE table 2 row (root R0.25). Superseded for colouring by the R0.2 row CAD-A drew; kept as the consistency reference.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "hole wall (r < 3.6)",
+    "load_field": "Ts_N"
+   },
+   "k_rel_uncertainty": 0.00014,
+   "as_size_table2_row": 6,
+   "as_size_table2_match": "hole wall"
+  },
+  {
+   "id": "cam_h1_lobe",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "H1 cable boss R8: primary lobe at the boss root, root R0.2 as drawn",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.2207656,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_h1_fe_r02.json",
+   "source_key": "cases[*].vm_MPa['lobe (z > 0), 1 mm inside the held cut'] / cases[*].Ts_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "lobe (z > 0), 1 mm inside the held cut",
+    "load_field": "Ts_N"
+   },
+   "k_rel_uncertainty": 5.4e-05
+  },
+  {
+   "id": "cam_h1_lobe_r025",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "H1 cable boss R8: primary lobe at the boss root, root R0.25 (AS-SIZE)",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.1961043,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/cam_h1_fe.json",
+   "source_key": "cases[*].vm_MPa['lobe (z > 0), 1 mm inside the held cut'] / cases[*].Ts_N",
+   "tag": "simulated (3D TET10 FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": false,
+   "note": "AS-SIZE table 2 row (root R0.25). Superseded for colouring by the R0.2 row CAD-A drew; kept as the consistency reference.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "lobe (z > 0), 1 mm inside the held cut",
+    "load_field": "Ts_N"
+   },
+   "k_rel_uncertainty": 6e-05,
+   "as_size_table2_row": 7,
+   "as_size_table2_match": "primary lobe"
+  },
+  {
+   "id": "cam_bore_sleeve_bearing",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "cam bore Ø10: sleeve bearing 10 x 8.4, cos peak",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.01515623,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='Cam bore Ø10 (7075-T6)', check='bearing of the sleeve on the bore, 10 x 8.4, cos peak']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "Cam bore Ø10 (7075-T6)",
+    "check": "bearing of the sleeve on the bore, 10 x 8.4, cos peak",
+    "load_key": "axle"
+   },
+   "k_rel_uncertainty": 0.00011,
+   "as_size_table2_row": 8,
+   "as_size_table2_match": "sleeve bearing"
+  },
+  {
+   "id": "cam_bore_shear_out",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "cam bore Ø10: shear-out, wall 4.5 x 8.4",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.01322714,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 290.231,
+   "allowable_basis": "7075-T6 shear yield (assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='Cam bore Ø10 (7075-T6)', check='shear-out toward the loaded side, wall 4.5 (R5 to the R9.5 cable groove bottom) x 8.4']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "Cam bore Ø10 (7075-T6)",
+    "check": "shear-out toward the loaded side, wall 4.5 (R5 to the R9.5 cable groove bottom) x 8.4",
+    "load_key": "axle"
+   },
+   "k_rel_uncertainty": 0.00016,
+   "as_size_table2_row": 9,
+   "as_size_table2_match": "shear-out"
+  },
+  {
+   "id": "cam_bore_hub_groove_wall",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "cam bore Ø10: 1.0 wall behind the R7.5 hub groove (upper bound)",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.04737722,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='Cam bore Ø10 (7075-T6)', check='1.0 mm wall behind the unused R7.5 hub groove: strip 3.0 fixed-fixed, 0.69 of peak pressure']",
+   "tag": "hand (upper bound)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "Upper bound; applies only if the CAD keeps the R7.5 hub groove (AS-SIZE section 3.1).",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "Cam bore Ø10 (7075-T6)",
+    "check": "1.0 mm wall behind the unused R7.5 hub groove: strip 3.0 fixed-fixed, 0.69 of peak pressure",
+    "load_key": "axle"
+   },
+   "k_rel_uncertainty": 0.00022,
+   "as_size_table2_row": 10,
+   "as_size_table2_match": "1.0 wall behind"
+  },
+  {
+   "id": "cam_sleeve_bearing",
+   "part": "cam_sleeve",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [],
+   "check": "bore sleeve 6/10 x 8.4: pin bearing, cos peak",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.02526646,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 200.0,
+   "allowable_basis": "CuSn8 bronze (Rp0.2 ~200, assumed) (assumed)",
+   "material": "CuSn8 bronze (AS-SIZE 3.3)",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='Bore sleeve 6/10 x 8.4, CuSn8 bronze (Rp0.2 ~200, assumed)', check='pin bearing on the sleeve bore 6 x 8.4, cos peak']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "Purchased sleeve (AS-SIZE 3.3: CuSn8, not sintered bronze); not a node of the CAD export, so it colours no mesh.",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "Bore sleeve 6/10 x 8.4, CuSn8 bronze (Rp0.2 ~200, assumed)",
+    "check": "pin bearing on the sleeve bore 6 x 8.4, cos peak",
+    "load_key": "axle"
+   },
+   "k_rel_uncertainty": 0.00041,
+   "as_size_table2_row": 11,
+   "as_size_table2_match": "CuSn8"
+  },
+  {
+   "id": "axle_pin_alloy_steel",
+   "part": "axle_pin",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?6X25$"
+   ],
+   "check": "6 x 25 axle pin: bending, span 17.2 (CAD alloy steel)",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.1532706,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 620.4,
+   "allowable_basis": "alloy steel (CAD library) yield (assumed)",
+   "material": "alloy steel (CAD library)",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='6x25 axle pin (alloy steel (CAD library))', check='bending, simply supported at the bore centres (span 17.2), cam load over 8.4']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "Both pin rows are active: the CAD's library steel governs until the BOM's hardened dowel (AS-SIZE 3.3, recommended) is confirmed.",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "6x25 axle pin (alloy steel (CAD library))",
+    "check": "bending, simply supported at the bore centres (span 17.2), cam load over 8.4",
+    "load_key": "axle"
+   },
+   "k_rel_uncertainty": 6.8e-05,
+   "as_size_table2_row": 13,
+   "as_size_table2_match": "CAD \"alloy steel\""
+  },
+  {
+   "id": "axle_pin_dowel",
+   "part": "axle_pin",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?6X25$"
+   ],
+   "check": "6 x 25 axle pin: bending, span 17.2 (hardened dowel ISO 8734)",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.1532706,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1300.0,
+   "allowable_basis": "dowel ISO 8734 (hardened) yield (assumed)",
+   "material": "hardened dowel ISO 8734",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='6x25 axle pin (dowel ISO 8734 (hardened))', check='bending, simply supported at the bore centres (span 17.2), cam load over 8.4']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "6x25 axle pin (dowel ISO 8734 (hardened))",
+    "check": "bending, simply supported at the bore centres (span 17.2), cam load over 8.4",
+    "load_key": "axle"
+   },
+   "k_rel_uncertainty": 6.8e-05,
+   "as_size_table2_row": 14,
+   "as_size_table2_match": "hardened dowel"
+  },
+  {
+   "id": "limbclamp_half_bore",
+   "part": "limb_tips",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?(Ext)?LimbClamp$"
+   ],
+   "check": "LimbClamp / ExtLimbClamp axle half-bore: bearing F/2 on 6.05 x 8, x2 edge",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.04131661,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield (assumed)",
+   "material": "6061-T6 allowable (the clamp is now 7075-T6: conservative)",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='LimbClamp axle half-bore (6061-T6)', check='bearing, F/2 on 6.05 x 8, x2 edge loading']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "AS-SIZE's row keeps the 6061-T6 allowable; the decided clamp is 7075-T6 (AS-SIZE 3.4), so this is conservative.",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "LimbClamp axle half-bore (6061-T6)",
+    "check": "bearing, F/2 on 6.05 x 8, x2 edge loading",
+    "load_key": "axle"
+   },
+   "k_rel_uncertainty": 0.00025,
+   "as_size_table2_row": 15,
+   "as_size_table2_match": "half-bore"
+  },
+  {
+   "id": "cableknob_groove",
+   "part": "cable_anchor",
+   "contract_parts": [],
+   "cad_products": [
+    "^CableKnob$"
+   ],
+   "check": "CableKnob: cable bearing on the groove, p = 2T/(D d)",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.04444444,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield (assumed)",
+   "material": "6061-T6",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='CableKnob', check='cable bearing on the groove, p = 2T/(D d), D 15 pitch, d 3']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "CableKnob, its M6 screw and the Tensioner: AS-SIZE rows on today's anchor. TENS-OPT moved the anchor (loads come from the sim) and TENS-ROOT owns the Tensioner root: rows carry their source so they can be replaced when it lands.",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "CableKnob",
+    "check": "cable bearing on the groove, p = 2T/(D d), D 15 pitch, d 3",
+    "load_key": "Ts"
+   },
+   "k_rel_uncertainty": 0.0003,
+   "as_size_table2_row": 16,
+   "as_size_table2_match": "CableKnob (6061-T6): cable on the groove"
+  },
+  {
+   "id": "cableknob_countersink",
+   "part": "cable_anchor",
+   "contract_parts": [],
+   "cad_products": [
+    "^CableKnob$"
+   ],
+   "check": "CableKnob: countersink bearing on the M6 head",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.05113821,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield (assumed)",
+   "material": "6061-T6",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='CableKnob', check='countersink bearing on the M6 head (projected 35.2 mm2, 45 deg cone, cos peak)']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "CableKnob, its M6 screw and the Tensioner: AS-SIZE rows on today's anchor. TENS-OPT moved the anchor (loads come from the sim) and TENS-ROOT owns the Tensioner root: rows carry their source so they can be replaced when it lands.",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "CableKnob",
+    "check": "countersink bearing on the M6 head (projected 35.2 mm2, 45 deg cone, cos peak)",
+    "load_key": "Ts"
+   },
+   "k_rel_uncertainty": 0.00026,
+   "as_size_table2_row": 17,
+   "as_size_table2_match": "countersink"
+  },
+  {
+   "id": "m6_screw_shear",
+   "part": "cable_anchor",
+   "contract_parts": [],
+   "cad_products": [
+    "^M6x16 Countersunk$"
+   ],
+   "check": "M6 x 16 countersunk 10.9: shear on the minor diameter, 4/3 peak (joint clamped)",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.07452575,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 542.38,
+   "allowable_basis": "10.9 shear yield 0.577 x 940 (assumed)",
+   "material": "10.9 steel",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='M6x16 countersunk (ISO 10642, 10.9)', check='shear at the ear face, minor dia 4.773, 4/3 peak (clamped)']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "Needs preload >= Ts x 2.0 / 7.5 (AS-SIZE). CableKnob, its M6 screw and the Tensioner: AS-SIZE rows on today's anchor. TENS-OPT moved the anchor (loads come from the sim) and TENS-ROOT owns the Tensioner root: rows carry their source so they can be replaced when it lands.",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "M6x16 countersunk (ISO 10642, 10.9)",
+    "check": "shear at the ear face, minor dia 4.773, 4/3 peak (clamped)",
+    "load_key": "Ts"
+   },
+   "k_rel_uncertainty": 0.00018,
+   "as_size_table2_row": 18,
+   "as_size_table2_match": "M6 × 16 countersunk 10.9"
+  },
+  {
+   "id": "m6_screw_no_preload",
+   "part": "cable_anchor",
+   "contract_parts": [],
+   "cad_products": [
+    "^M6x16 Countersunk$"
+   ],
+   "check": "M6 x 16: upper bound with no preload, cantilever 2.5, von Mises",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.2673984,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 940.0,
+   "allowable_basis": "10.9 yield 940 (assumed)",
+   "material": "10.9 steel",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='M6x16 countersunk (ISO 10642, 10.9)', check='UPPER BOUND, no preload: cantilever arm 2.5 from the ear face, von Mises']",
+   "tag": "hand (upper bound)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "Upper bound if the screw loses its preload; the only AS-SIZE row under 1 at EA 1200. CableKnob, its M6 screw and the Tensioner: AS-SIZE rows on today's anchor. TENS-OPT moved the anchor (loads come from the sim) and TENS-ROOT owns the Tensioner root: rows carry their source so they can be replaced when it lands.",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "M6x16 countersunk (ISO 10642, 10.9)",
+    "check": "UPPER BOUND, no preload: cantilever arm 2.5 from the ear face, von Mises",
+    "load_key": "Ts"
+   },
+   "k_rel_uncertainty": 5.1e-05,
+   "as_size_table2_row": 19,
+   "as_size_table2_match": "upper bound with no preload"
+  },
+  {
+   "id": "tensioner_slot_bearing",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "Tensioner: slot-end bearing of the M6 shank",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.04902439,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield (assumed)",
+   "material": "6061-T6",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='Tensioner (6061-T6 as drawn)', check='slot-end bearing of the M6 shank, 6 x 5.1, x1.5 uneven']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": false,
+   "note": "Superseded for colouring: TENS-OPT section 10 / Decision 12 found the Tensioner's S-shaped root, which this hand model does not contain, governs (3D FE about 4x the hand value) and TENS-ROOT owns it. Kept as the AS-SIZE reference; the Tensioner is listed in parts_without_model until TENS-ROOT lands.",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "Tensioner (6061-T6 as drawn)",
+    "check": "slot-end bearing of the M6 shank, 6 x 5.1, x1.5 uneven",
+    "load_key": "Ts"
+   },
+   "k_rel_uncertainty": 0.00028,
+   "as_size_table2_row": 20,
+   "as_size_table2_match": "slot-end bearing"
+  },
+  {
+   "id": "tensioner_ligament",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "Tensioner: ligament shear-out 2 x 4.1 x 4.40",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.02771324,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 159.25199999999998,
+   "allowable_basis": "6061-T6 shear yield (assumed)",
+   "material": "6061-T6",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='Tensioner (6061-T6)', check='ligament shear-out, 2 x 4.1 x 4.40']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": false,
+   "note": "Superseded for colouring: TENS-OPT section 10 / Decision 12 found the Tensioner's S-shaped root, which this hand model does not contain, governs (3D FE about 4x the hand value) and TENS-ROOT owns it. Kept as the AS-SIZE reference; the Tensioner is listed in parts_without_model until TENS-ROOT lands.",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "Tensioner (6061-T6)",
+    "check": "ligament shear-out, 2 x 4.1 x 4.40",
+    "load_key": "Ts"
+   },
+   "k_rel_uncertainty": 0.00048,
+   "as_size_table2_row": 21,
+   "as_size_table2_match": "ligament shear-out"
+  },
+  {
+   "id": "tensioner_ear_root",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "Tensioner: ear root 15.2 x 5.1, von Mises (hand)",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.09368564,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield (assumed)",
+   "material": "6061-T6",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='Tensioner (6061-T6)', check='ear root (x -197, 15.2 x 5.1): out-of-plane 4.55 arm + in-plane + torsion, von Mises']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": false,
+   "note": "Superseded for colouring: TENS-OPT section 10 / Decision 12 found the Tensioner's S-shaped root, which this hand model does not contain, governs (3D FE about 4x the hand value) and TENS-ROOT owns it. Kept as the AS-SIZE reference; the Tensioner is listed in parts_without_model until TENS-ROOT lands.",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "Tensioner (6061-T6)",
+    "check": "ear root (x -197, 15.2 x 5.1): out-of-plane 4.55 arm + in-plane + torsion, von Mises",
+    "load_key": "Ts"
+   },
+   "k_rel_uncertainty": 0.00014,
+   "as_size_table2_row": 22,
+   "as_size_table2_match": "ear root"
+  },
+  {
+   "id": "limbclamp_slot_wall",
+   "part": "limb_tips",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?LimbClamp$"
+   ],
+   "check": "LimbClamp 7075-T6 wall 3.0: tension-side slot wall, clamped-edge bending 6m/t^2 (mesh-converged)",
+   "load": "clamp_N",
+   "mode": "scaled",
+   "k": 0.0706196,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (assumed)",
+   "material": "7075-T6 (AS-SIZE decision 3)",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='LimbClamp (7075-T6)', check='tension-side slot wall 3.0 thick, plate FE clamped-edge bending 6m/t^2 (3 edges held, exit band loaded)']",
+   "tag": "simulated (plate FE, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "k = 0.2306 MPa per N of exit force (clamp_plate_fe.json walls['3.0']) x 0.3062 exit per N of clamp (brace); at full draw the exit ratio is 0.3037, so static draw reads 0.8 % high (conservative).",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "LimbClamp (7075-T6)",
+    "check": "tension-side slot wall 3.0 thick, plate FE clamped-edge bending 6m/t^2 (3 edges held, exit band loaded)",
+    "load_key": "clamp"
+   },
+   "k_rel_uncertainty": 0.00018,
+   "as_size_table2_row": 23,
+   "as_size_table2_match": "LimbClamp 7075-T6, wall 3.0"
+  },
+  {
+   "id": "limbclamp_exit_edge",
+   "part": "limb_tips",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?LimbClamp$"
+   ],
+   "check": "LimbClamp 7075-T6: R1.5 exit edge, line contact (STR-08 method)",
+   "load": "clamp_N",
+   "mode": "scaled",
+   "k": 5.411652,
+   "n": 0.5,
+   "stress_unit": "MPa",
+   "allowable": 840.0,
+   "allowable_basis": "line-contact yield onset 1.67 sy (assumed) (assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='LimbClamp (7075-T6)', check='R1.5 exit edge, line contact upper bound (STR-08 method), on the clamp']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "Line contact: stress ~ sqrt(exit force) (source exponent 0.5); exit force = 0.3062 x clamp (hand_checks f_exit_per_N_clamp, brace).",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "LimbClamp (7075-T6)",
+    "check": "R1.5 exit edge, line contact upper bound (STR-08 method), on the clamp",
+    "load_key": "clamp"
+   },
+   "k_rel_uncertainty": 0.00015,
+   "as_size_table2_row": 27,
+   "as_size_table2_match": "R1.5 exit edge"
+  },
+  {
+   "id": "limbclamp_end_wall",
+   "part": "limb_tips",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?LimbClamp$"
+   ],
+   "check": "LimbClamp: blind-slot end wall T3 bending (STR-08 coefficient)",
+   "load": "clamp_N",
+   "mode": "scaled",
+   "k": 0.003896857,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield (assumed)",
+   "material": "6061-T6 allowable (clamp now 7075-T6: conservative)",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='LimbClamp (6061-T6)', check='blind-slot end wall T3 bending (STR-08 coefficient)']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "LimbClamp (6061-T6)",
+    "check": "blind-slot end wall T3 bending (STR-08 coefficient)",
+    "load_key": "clamp"
+   },
+   "k_rel_uncertainty": 4.5e-05,
+   "as_size_table2_row": 28,
+   "as_size_table2_match": "end wall T3"
+  },
+  {
+   "id": "limb_end_face_bearing",
+   "part": "limb_tips",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?LimbClamp$"
+   ],
+   "check": "limb end face on the T3 end wall: bearing on 100 mm2",
+   "load": "clamp_N",
+   "mode": "scaled",
+   "k": 0.003438146,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield (the limb's own fibre-direction strength is far higher) (assumed)",
+   "material": "6061-T6 allowable",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='Limb end face on T3', check='bearing, 100 mm2 (STR-08)']",
+   "tag": "hand",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "Limb end face on T3",
+    "check": "bearing, 100 mm2 (STR-08)",
+    "load_key": "clamp"
+   },
+   "k_rel_uncertainty": 4e-05,
+   "as_size_table2_row": 29,
+   "as_size_table2_match": "Limb end face"
+  },
+  {
+   "id": "primary_string_eye",
+   "part": "string",
+   "contract_parts": [
+    "string"
+   ],
+   "cad_products": [
+    "^LoadPrimaryString\\^"
+   ],
+   "check": "primary string half: tension vs 6000 N at the served eye",
+   "load": "Tp_N",
+   "mode": "scaled",
+   "k": 1.0,
+   "n": 1.0,
+   "stress_unit": "N",
+   "allowable": 6000.0,
+   "allowable_basis": "cord break at the eye 6000 N, assumed",
+   "material": "Dyneema-class cord (assumed)",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='Primary string half, served eye on the R4.0 post', check='tension vs 6000 N cord strength at the eye (half the fibre strength left at a 2.7 d bend (cad_grooves.md, assumed))']",
+   "tag": "assumed",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "Primary string half, served eye on the R4.0 post",
+    "check": "tension vs 6000 N cord strength at the eye (half the fibre strength left at a 2.7 d bend (cad_grooves.md, assumed))",
+    "load_key": "Tp"
+   },
+   "k_rel_uncertainty": 2.6e-05,
+   "as_size_table2_row": 30,
+   "as_size_table2_match": "Primary string half"
+  },
+  {
+   "id": "cable_eye",
+   "part": "string",
+   "contract_parts": [
+    "string"
+   ],
+   "cad_products": [
+    "^LoadSecondarySpring\\^"
+   ],
+   "check": "cable: tension vs 7200 N at the eyes",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 1.0,
+   "n": 1.0,
+   "stress_unit": "N",
+   "allowable": 7200.0,
+   "allowable_basis": "cord break at the eye 7200 N, assumed",
+   "material": "Dyneema-class cord (assumed)",
+   "source_file": "docs/as_size/hand_checks.json",
+   "source_key": "rows[part='Cable, eyes on the R8 H1 boss and the R7.5 knob', check='tension vs 7200 N cord strength at the eye (bends of 5 cord diameters, 0.6 of the fibre strength (assumed))']",
+   "tag": "assumed",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "",
+   "derive": {
+    "kind": "hand_rows",
+    "part": "Cable, eyes on the R8 H1 boss and the R7.5 knob",
+    "check": "tension vs 7200 N cord strength at the eye (bends of 5 cord diameters, 0.6 of the fibre strength (assumed))",
+    "load_key": "Ts"
+   },
+   "k_rel_uncertainty": 1.4e-05,
+   "as_size_table2_row": 31,
+   "as_size_table2_match": "Cable (eyes on R8"
+  },
+  {
+   "id": "slider_notch_r15",
+   "part": "carriage",
+   "contract_parts": [
+    "carriage"
+   ],
+   "cad_products": [
+    "^PlateSliderV3(_M)?$"
+   ],
+   "check": "PlateSliderV3 notch with the R1.5 edge round: peak von Mises (worst seat, no sliding)",
+   "load": "hook_N",
+   "mode": "scaled",
+   "k": 0.3359168,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield, assumed (STR-16)",
+   "material": "7075-T6",
+   "source_file": "docs/strings/plate_slider_notch_round_metrics.json",
+   "source_key": "summary.cases_scaled_from_E40['<case>|r1.5|no_sliding'].vm_notch_peak_MPa / loads[<case>].hook_N",
+   "tag": "simulated (TET10 FE)",
+   "valid_for": "static draw with the string on the hooks (full draw to rear stop); FE solved in the rear-stop load direction, scaled by the hook force (STR-16 full-draw scaling check 0.08 %)",
+   "active": true,
+   "note": "STR-16 worst case 238.3 MPa (E 35 x 600/517), SF 2.11. Requires the R1.5 round (STR-16 CAD table #1). STR-16 scales by the in-plane resultant; scaling by hook_N is exact in the rear-stop direction and 1.0 % high at full draw (conservative).",
+   "derive": {
+    "kind": "notch_scaled",
+    "radius": "r1.5",
+    "seat": "no_sliding"
+   },
+   "k_rel_uncertainty": 0.00021
+  },
+  {
+   "id": "slider_spacer_bearing",
+   "part": "carriage",
+   "contract_parts": [
+    "carriage"
+   ],
+   "cad_products": [
+    "^SliderSpacer$"
+   ],
+   "check": "SliderSpacer: mean edge bearing under the plate's pivot (channel-bottom seat)",
+   "load": "hook_N",
+   "mode": "scaled",
+   "k": 0.4770216,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield, assumed (STR-16: SF_bearing 7075-T6)",
+   "material": "7075-T6 (STR-16 table #4)",
+   "source_file": "docs/strings/plate_slider_notch_round_metrics.json",
+   "source_key": "summary.slider_spacer_r1_5.channel_bottom.mean_pressure_E40_MPa[-1], mean_pressure_worst_MPa",
+   "tag": "simulated (TET10 FE contact)",
+   "valid_for": "static draw with the string on the hooks (full draw to rear stop); FE solved in the rear-stop load direction, scaled by the hook force (STR-16 full-draw scaling check 0.08 %)",
+   "active": true,
+   "note": "Mean bearing (STR-16's judged value), linear in the hook force; requires SliderSpacer in 7075-T6.",
+   "derive": {
+    "kind": "spacer",
+    "seat": "channel_bottom"
+   },
+   "k_rel_uncertainty": 0.00015
+  },
+  {
+   "id": "limb_root_crown_pressure",
+   "part": "limb_root",
+   "contract_parts": [
+    "limbs"
+   ],
+   "cad_products": [],
+   "check": "limb root on the R40 retainer crown: peak contact pressure (2D line-contact solver)",
+   "load": "design_case",
+   "mode": "cases",
+   "n": 1.0,
+   "cases": {
+    "full_draw_E35": 42.7,
+    "rear_stop_E35": 43.5,
+    "full_draw_E40": 45.6,
+    "rear_stop_E40": 46.5,
+    "full_draw_E40_cushion100": 65.2,
+    "rear_stop_E40_cushion100": 65.8
+   },
+   "stress_unit": "MPa",
+   "allowable": null,
+   "allowable_basis": "none in the source: STR-08 section 6 / clamp_edge.md, no fatigue allowable exists for glass/epoxy under this line contact",
+   "material": "limb glass/epoxy on the 6061 retainer",
+   "source_file": "docs/strings/clamp_edge_pick_results.json",
+   "source_key": "results[R40_E35|R40_E40|R40_tpu100w5_E40].states[full|rear_stop].contacts.metal.crown.conv[-1].p_max",
+   "tag": "simulated",
+   "valid_for": "the named STR-08 states only (one shape solved; pressure does not scale with a load)",
+   "active": true,
+   "note": "Shown as a pressure with no utilisation (no colour): the retainer and pocket are in parts_without_model.",
+   "derive": {
+    "kind": "cases_crown",
+    "cases": {
+     "full_draw_E35": [
+      "R40_E35",
+      "full"
+     ],
+     "rear_stop_E35": [
+      "R40_E35",
+      "rear_stop"
+     ],
+     "full_draw_E40": [
+      "R40_E40",
+      "full"
+     ],
+     "rear_stop_E40": [
+      "R40_E40",
+      "rear_stop"
+     ],
+     "full_draw_E40_cushion100": [
+      "R40_tpu100w5_E40",
+      "full"
+     ],
+     "rear_stop_E40_cushion100": [
+      "R40_tpu100w5_E40",
+      "rear_stop"
+     ]
+    }
+   }
+  },
+  {
+   "id": "limb_strain",
+   "part": "limbs",
+   "contract_parts": [
+    "limbs"
+   ],
+   "cad_products": [
+    "^\\d+mm Limb$"
+   ],
+   "check": "limb surface strain (bending + membrane) vs the 0.77 % life limit",
+   "load": "limb_strain_pct",
+   "mode": "scaled",
+   "k": 1.0,
+   "n": 1.0,
+   "stress_unit": "%",
+   "allowable": 0.77,
+   "allowable_basis": "strain limit 0.77 % at full draw (10^5 cycles, factor 10 on life), DESIGN_LOCK section 2; preset limits.limb_strain_target",
+   "material": "glass/epoxy limb (30 x 5)",
+   "source_file": "data/presets/str03_pick_camD_30x5.json",
+   "source_key": "limits.limb_strain_target.value",
+   "tag": "assumed (limit); strain simulated",
+   "valid_for": "every sample with a limb strain (draw_force; in the shot the static family's strain at the sim's beta)",
+   "active": true,
+   "note": "DESIGN_LOCK judges 0.77 % at full draw; at the rear stop STR-08 gives 0.7834 % (u 1.02), shown, not a verdict.",
+   "derive": {
+    "kind": "identity"
+   },
+   "k_rel_uncertainty": 0.0
+  },
+  {
+   "id": "carriage_flank",
+   "part": "carriage",
+   "contract_parts": [
+    "carriage"
+   ],
+   "cad_products": [
+    "^(2x2 Oblong Slider|2x1 Oblong Slider( Trimmed)?|IgliCoating)$"
+   ],
+   "check": "slider flank: peak Winkler pressure (slider_beam beam_flank_peak, passed through)",
+   "load": "carriage_flank_MPa",
+   "mode": "scaled",
+   "k": 1.0,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 60.0,
+   "allowable_basis": "iglidur W300 static limit (preset limits.w300_static_limit_MPa), assumed",
+   "material": "iglidur W300",
+   "source_file": "data/presets/str03_pick_camD_30x5.json",
+   "source_key": "limits.w300_static_limit_MPa (check beam_flank_peak, px2_twin/sims/slider_beam/sim.py)",
+   "tag": "simulated (sim stress)",
+   "valid_for": "whatever the slider_beam sim solved (static draw)",
+   "active": true,
+   "note": "Pass-through: the sim's own stress against the sim's own limit (WARN above flank_pressure_target 30 MPa).",
+   "derive": {
+    "kind": "identity"
+   },
+   "k_rel_uncertainty": 0.0
+  },
+  {
+   "id": "carriage_pin_bending",
+   "part": "carriage",
+   "contract_parts": [
+    "carriage"
+   ],
+   "cad_products": [
+    "^3x27 Dowel$"
+   ],
+   "check": "carriage dowels: peak bending (slider_beam beam_dowel_bending, passed through)",
+   "load": "carriage_pin_bending_MPa",
+   "mode": "scaled",
+   "k": 1.0,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 500.0,
+   "allowable_basis": "pin bending limit (preset limits.pin_bending_limit_MPa), assumed",
+   "material": "steel dowel",
+   "source_file": "data/presets/str03_pick_camD_30x5.json",
+   "source_key": "limits.pin_bending_limit_MPa (check beam_dowel_bending, px2_twin/sims/slider_beam/sim.py)",
+   "tag": "simulated (sim stress)",
+   "valid_for": "whatever the slider_beam sim solved (static draw)",
+   "active": true,
+   "note": "Product 3x27 Dowel of A. Slider (the name table's carriage_pin); the midarm joint pin of A. Arm shares the product name.",
+   "derive": {
+    "kind": "identity"
+   },
+   "k_rel_uncertainty": 0.0
+  },
+  {
+   "id": "rear_pin",
+   "part": "carriage",
+   "contract_parts": [
+    "carriage"
+   ],
+   "cad_products": [
+    "^5x33 Dowel$"
+   ],
+   "check": "rear carriage pin Ø5: resultant bending (slider_beam rear_pin, passed through)",
+   "load": "rear_pin_MPa",
+   "mode": "scaled",
+   "k": 1.0,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 500.0,
+   "allowable_basis": "pin limit 500 MPa (preset limits.pin_bending_limit_MPa; TRIG-22, CAD-C), assumed",
+   "material": "steel (Alloy Steel library, CAD-C)",
+   "source_file": "data/presets/str03_pick_camD_30x5.json",
+   "source_key": "limits.pin_bending_limit_MPa (rear_pin sigma_MPa, px2_twin/sims/slider_beam/rear_pin.py)",
+   "tag": "simulated (sim stress)",
+   "valid_for": "whatever the rear_pin sim solved (static draw, rear stop)",
+   "active": true,
+   "note": "CAD-C: 243 MPa worst while cocking on the pick (E 40, mu 0.3, loose bound); TRIG-22: 397 MPa at 600 N. Product 5x33 Dowel (CAD-C), not in the 2026-11-15 export.",
+   "derive": {
+    "kind": "identity"
+   },
+   "k_rel_uncertainty": 0.0
+  },
+  {
+   "id": "nut_riser_static",
+   "part": "nut",
+   "contract_parts": [
+    "nut"
+   ],
+   "cad_products": [
+    "^NutV2$"
+   ],
+   "check": "steel nut: riser fillet R1.0, max principal (static, 600 N overload limit)",
+   "load": "N_ns_N",
+   "mode": "scaled",
+   "k": 0.7469219,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1000.0,
+   "allowable_basis": "1000 MPa max principal static at 600 N (Sut/2, TRIG-03), assumed",
+   "material": "hardened tool steel A2/D2/O1, 58-61 HRC",
+   "source_file": "docs/trigger_nut/tn_final.json",
+   "source_key": "runs['zoom_riser_L3'].stress['600'|'517']['riser fillet R1.0'].s1 / tolerance_N_ns[*].N_ns_model",
+   "tag": "simulated (FE, assumed model)",
+   "valid_for": "latched and pull-away (latch_contact N_ns); linear FE, the sear at s 1.345 (TRIG-NUT's worst position)",
+   "active": true,
+   "note": "Max principal; TRIG-NUT section 4. The fatigue allowable is applied at every load (conservative at 600 N, where TRIG-NUT judges 1000).",
+   "derive": {
+    "kind": "tn_final",
+    "run": "zoom_riser_L3",
+    "region": "riser fillet R1.0"
+   },
+   "k_rel_uncertainty": 0.00011
+  },
+  {
+   "id": "nut_riser_fatigue",
+   "part": "nut",
+   "contract_parts": [
+    "nut"
+   ],
+   "cad_products": [
+    "^NutV2$"
+   ],
+   "check": "steel nut: riser fillet R1.0, max principal (fatigue limit, governs)",
+   "load": "N_ns_N",
+   "mode": "scaled",
+   "k": 0.7469219,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 763.5,
+   "allowable_basis": "763.5 MPa max principal at 517 N, infinite-life Goodman (TRIG-03, Sut 2000 assumed)",
+   "material": "hardened tool steel A2/D2/O1, 58-61 HRC",
+   "source_file": "docs/trigger_nut/tn_final.json",
+   "source_key": "runs['zoom_riser_L3'].stress['600'|'517']['riser fillet R1.0'].s1 / tolerance_N_ns[*].N_ns_model",
+   "tag": "simulated (FE, assumed model)",
+   "valid_for": "latched and pull-away (latch_contact N_ns); linear FE, the sear at s 1.345 (TRIG-NUT's worst position)",
+   "active": true,
+   "note": "Max principal; TRIG-NUT section 4. The fatigue allowable is applied at every load (conservative at 600 N, where TRIG-NUT judges 1000).",
+   "derive": {
+    "kind": "tn_final",
+    "run": "zoom_riser_L3",
+    "region": "riser fillet R1.0"
+   },
+   "k_rel_uncertainty": 0.00011
+  },
+  {
+   "id": "nut_blend",
+   "part": "nut",
+   "contract_parts": [
+    "nut"
+   ],
+   "cad_products": [
+    "^NutV2$"
+   ],
+   "check": "steel nut: R1.0 blend (old fill-top kink), max principal",
+   "load": "N_ns_N",
+   "mode": "scaled",
+   "k": 0.3287803,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 763.5,
+   "allowable_basis": "763.5 MPa max principal at 517 N, infinite-life Goodman (TRIG-03, Sut 2000 assumed)",
+   "material": "hardened tool steel A2/D2/O1, 58-61 HRC",
+   "source_file": "docs/trigger_nut/tn_final.json",
+   "source_key": "runs['zoom_blend_tip_L2'].stress['600'|'517']['scallop-fill blend R1.0 (riser line to boss arc)'].s1 / tolerance_N_ns[*].N_ns_model",
+   "tag": "simulated (FE, assumed model)",
+   "valid_for": "latched and pull-away (latch_contact N_ns); linear FE, the sear at s 1.345 (TRIG-NUT's worst position)",
+   "active": true,
+   "note": "Max principal; TRIG-NUT section 4. The fatigue allowable is applied at every load (conservative at 600 N, where TRIG-NUT judges 1000).",
+   "derive": {
+    "kind": "tn_final",
+    "run": "zoom_blend_tip_L2",
+    "region": "scallop-fill blend R1.0 (riser line to boss arc)"
+   },
+   "k_rel_uncertainty": 0.00019
+  },
+  {
+   "id": "nut_catch_face",
+   "part": "nut",
+   "contract_parts": [
+    "nut"
+   ],
+   "cad_products": [
+    "^NutV2$"
+   ],
+   "check": "steel nut: catch face outside the Hertz patch, max principal",
+   "load": "N_ns_N",
+   "mode": "scaled",
+   "k": 0.6364948,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 763.5,
+   "allowable_basis": "763.5 MPa max principal at 517 N, infinite-life Goodman (TRIG-03, Sut 2000 assumed)",
+   "material": "hardened tool steel A2/D2/O1, 58-61 HRC",
+   "source_file": "docs/trigger_nut/tn_final.json",
+   "source_key": "runs['nominal_L2'].stress['600'|'517']['catch face s > -1.8 (outside the Hertz exclusion)'].s1 / tolerance_N_ns[*].N_ns_model",
+   "tag": "simulated (FE, assumed model)",
+   "valid_for": "latched and pull-away (latch_contact N_ns); linear FE, the sear at s 1.345 (TRIG-NUT's worst position)",
+   "active": true,
+   "note": "Max principal; TRIG-NUT section 4. The fatigue allowable is applied at every load (conservative at 600 N, where TRIG-NUT judges 1000).",
+   "derive": {
+    "kind": "tn_final",
+    "run": "nominal_L2",
+    "region": "catch face s > -1.8 (outside the Hertz exclusion)"
+   },
+   "k_rel_uncertainty": 0.00012
+  },
+  {
+   "id": "nut_tip",
+   "part": "nut",
+   "contract_parts": [
+    "nut"
+   ],
+   "cad_products": [
+    "^NutV2$"
+   ],
+   "check": "steel nut: tip end and R0.15 tip fillet, max principal (L2 envelope)",
+   "load": "N_ns_N",
+   "mode": "scaled",
+   "k": 0.3263755,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 763.5,
+   "allowable_basis": "763.5 MPa max principal at 517 N, infinite-life Goodman (TRIG-03, Sut 2000 assumed)",
+   "material": "hardened tool steel A2/D2/O1, 58-61 HRC",
+   "source_file": "docs/trigger_nut/tn_final.json",
+   "source_key": "runs['nominal_L2'].stress['600'|'517']['tip end and R0.15 tip fillet'].s1 / tolerance_N_ns[*].N_ns_model",
+   "tag": "simulated (FE, assumed model)",
+   "valid_for": "latched and pull-away (latch_contact N_ns); linear FE, the sear at s 1.345 (TRIG-NUT's worst position)",
+   "active": true,
+   "note": "Max principal; TRIG-NUT section 4. The fatigue allowable is applied at every load (conservative at 600 N, where TRIG-NUT judges 1000).",
+   "derive": {
+    "kind": "tn_final",
+    "run": "nominal_L2",
+    "region": "tip end and R0.15 tip fillet"
+   },
+   "k_rel_uncertainty": 0.0002
+  },
+  {
+   "id": "r9a_nut_sear_0mrad",
+   "part": "nut",
+   "contract_parts": [
+    "nut",
+    "sear"
+   ],
+   "cad_products": [
+    "^NutV2$",
+    "^Sear$"
+   ],
+   "check": "R9a nut-sear Hertz line contact, Ø3 nose on the catch face, aligned (0 mrad)",
+   "load": "N_ns_N",
+   "mode": "scaled",
+   "k": 61.85296,
+   "n": 0.5,
+   "stress_unit": "MPa",
+   "allowable": 3000.0,
+   "allowable_basis": "3000 MPa contact allowable (R9a, steel >= 58 HRC, docs/trigger_v2/00_constraints.md D6), assumed",
+   "material": "hardened steel nut / sear nose",
+   "source_file": "docs/trigger_chk1/chk1_tables.json",
+   "source_key": "nominal[*].R9a.ns['flat_0.0mrad'].{p0_MPa, N}",
+   "tag": "assumed (Hertz model) on simulated N_ns",
+   "valid_for": "latched and pull-away frames, aligned contact (the tilted worst case is the 1.3 mrad row)",
+   "active": true,
+   "note": "Hertz line contact: p0 ~ sqrt(N) (source exponent 0.5), R_eff 1.5, contact length 6.40.",
+   "derive": {
+    "kind": "hertz_chk1"
+   },
+   "k_rel_uncertainty": 4.9e-05
+  },
+  {
+   "id": "r9a_nut_sear_1p3mrad",
+   "part": "nut",
+   "contract_parts": [
+    "nut",
+    "sear"
+   ],
+   "cad_products": [
+    "^NutV2$",
+    "^Sear$"
+   ],
+   "check": "R9a nut-sear contact at 1.3 mrad tilt (TRIG-FIX chain worst case), max over mu 0.05-0.30",
+   "load": "design_case",
+   "mode": "cases",
+   "n": 1.0,
+   "cases": {
+    "latch_517N": 2765.6,
+    "latch_600N": 2883.0
+   },
+   "stress_unit": "MPa",
+   "allowable": 3000.0,
+   "allowable_basis": "3000 MPa contact allowable (R9a, steel >= 58 HRC, docs/trigger_v2/00_constraints.md D6), assumed",
+   "material": "hardened steel nut / sear nose",
+   "source_file": "docs/trigger_nut/tn_latch.json",
+   "source_key": "max(latch_rows[F].rules['R9a_1.3mrad'][0]) for F 517 / 600",
+   "tag": "assumed (tilt model) on simulated N_ns",
+   "valid_for": "the latch design cases 517 N and 600 N only (the tilted-contact model is not a power law of N)",
+   "active": true,
+   "note": "TRIG-NUT: unchanged from TRIG-CHK1, 2883 MPa, margin 3.9 %.",
+   "derive": {
+    "kind": "cases_tn_latch",
+    "rule": "R9a_1.3mrad",
+    "cases": {
+     "latch_517N": 517.0,
+     "latch_600N": 600.0
+    }
+   }
+  },
+  {
+   "id": "trigger_cheek_shear_out",
+   "part": "trigger",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^Trigger(Left|Right)$"
+   ],
+   "check": "trigger halves: 7075 cheek shear-out toward the face, ligament 0.375",
+   "load": "N_st_N",
+   "mode": "scaled",
+   "k": 0.6658018,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 290.4,
+   "allowable_basis": "7075-T6 shear yield 503/sqrt(3), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/trigger_mfg/block_geom.py",
+   "source_key": "dowel_check()['loads'][N]['cheek_shear_out_MPa'] (no JSON: the function is TRIG-MFG's source)",
+   "tag": "assumed (hand bound) on simulated N_st",
+   "valid_for": "trigger pull (latch_contact N_st); a bound: the full N_st on the dowel, which carries 0 N in service (block seated on its floor)",
+   "active": true,
+   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %).",
+   "derive": {
+    "kind": "dowel_check",
+    "field": "cheek_shear_out_MPa"
+   },
+   "k_rel_uncertainty": 0.00019
+  },
+  {
+   "id": "trigger_cheek_bearing",
+   "part": "trigger",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^Trigger(Left|Right)$"
+   ],
+   "check": "trigger halves: 7075 cheek bearing on the Ø1 dowel, engagement 1.00",
+   "load": "N_st_N",
+   "mode": "scaled",
+   "k": 0.5,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 250.0,
+   "allowable_basis": "7075 bearing allowable 250 MPa (TRIG-FIX), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/trigger_mfg/block_geom.py",
+   "source_key": "dowel_check()['loads'][N]['cheek_bearing_MPa'] (no JSON: the function is TRIG-MFG's source)",
+   "tag": "assumed (hand bound) on simulated N_st",
+   "valid_for": "trigger pull (latch_contact N_st); a bound: the full N_st on the dowel, which carries 0 N in service (block seated on its floor)",
+   "active": true,
+   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %).",
+   "derive": {
+    "kind": "dowel_check",
+    "field": "cheek_bearing_MPa"
+   },
+   "k_rel_uncertainty": 0.00026
+  },
+  {
+   "id": "release_dowel_shear",
+   "part": "trigger",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^TriggerBlockDowel$"
+   ],
+   "check": "release-block dowel Ø1: double shear",
+   "load": "N_st_N",
+   "mode": "scaled",
+   "k": 0.636741,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 600.0,
+   "allowable_basis": "hardened dowel shear 600 MPa, assumed",
+   "material": "hardened steel dowel",
+   "source_file": "docs/trigger_mfg/block_geom.py",
+   "source_key": "dowel_check()['loads'][N]['pin_shear_double_MPa'] (no JSON: the function is TRIG-MFG's source)",
+   "tag": "assumed (hand bound) on simulated N_st",
+   "valid_for": "trigger pull (latch_contact N_st); a bound: the full N_st on the dowel, which carries 0 N in service (block seated on its floor)",
+   "active": true,
+   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %).",
+   "derive": {
+    "kind": "dowel_check",
+    "field": "pin_shear_double_MPa"
+   },
+   "k_rel_uncertainty": 0.0002
+  },
+  {
+   "id": "release_dowel_bending",
+   "part": "trigger",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^TriggerBlockDowel$"
+   ],
+   "check": "release-block dowel Ø1: bending, arm 0.625 (upper bound)",
+   "load": "N_st_N",
+   "mode": "scaled",
+   "k": 3.183186,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1500.0,
+   "allowable_basis": "0.75 x UTS 2000 at 58-62 HRC, assumed",
+   "material": "hardened steel dowel",
+   "source_file": "docs/trigger_mfg/block_geom.py",
+   "source_key": "dowel_check()['loads'][N]['pin_bending_MPa'] (no JSON: the function is TRIG-MFG's source)",
+   "tag": "assumed (hand bound) on simulated N_st",
+   "valid_for": "trigger pull (latch_contact N_st); a bound: the full N_st on the dowel, which carries 0 N in service (block seated on its floor)",
+   "active": true,
+   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %).",
+   "derive": {
+    "kind": "dowel_check",
+    "field": "pin_bending_MPa"
+   },
+   "k_rel_uncertainty": 4.1e-05
+  }
+ ],
+ "no_model": [
+  {
+   "part": "Midarm (PlateMidarmV2 pair, Tilt1, Tilt2)",
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$",
+    "^Tilt[12]$",
+    "^3x10$",
+    "^3X11\\.9$"
+   ],
+   "reason": "no stress model: the midarm force is in carriage_statics (midarm_N) but no handoff gives a stress per N (axial, pin bearing, eye lug)",
+   "follow_up": "TWIN-12 (two-force member, AS-SIZE style)"
+  },
+  {
+   "part": "Lever: crank and grip (PlateArm pair, ArmSpacer, lever pivot pin)",
+   "cad_products": [
+    "^PlateArm(_ ?M)?$",
+    "^ArmSpacer$",
+    "^3x33 Dowel$"
+   ],
+   "reason": "no stress model: hand_N is in carriage_statics, the crank in bending is not sized by any handoff",
+   "follow_up": "TWIN-12"
+  },
+  {
+   "part": "Slotted body plates (slot flanks)",
+   "cad_products": [
+    "^(Mirror)?SliderBody_(MidPlate2|MidPlateV2|OutPlateV2)$",
+    "^FrontSpacer$",
+    "^FrontLock$"
+   ],
+   "reason": "no model of the aluminium slot-flank bearing: the slot normal forces exist (carriage_statics); carriage_flank covers the iglidur sliders only",
+   "follow_up": "TWIN-12"
+  },
+  {
+   "part": "Riser and limb pocket, limb retainers and their screws",
+   "cad_products": [
+    "^Riser(Left|Right|Clamp)$",
+    "^(Top|Bottom)CylLimbRetainer$",
+    "^(Front|Rear)LimbHolder$"
+   ],
+   "reason": "root reactions exist (STR-08) and the crown pressure is shown (limb_root row, 43.5 MPa at the rear stop, E 35) but no handoff gives a retainer, pocket or screw stress with an allowable",
+   "follow_up": "TWIN-12"
+  },
+  {
+   "part": "Tensioner",
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "reason": "AS-SIZE's hand rows (kept as reference rows) miss the S-shaped root that governs: TENS-OPT section 10 3D FE is about 4x the hand value and not converged",
+   "follow_up": "TENS-ROOT"
+  },
+  {
+   "part": "Trigger plates and pivot pins",
+   "cad_products": [
+    "^TriggerSpringSupport$",
+    "^M3x35-23$"
+   ],
+   "reason": "pivot reactions exist (latch_contact); pin shear and bearing not sized until TRIG-HW / CAD-D4 geometry is final",
+   "follow_up": "TWIN-12"
+  },
+  {
+   "part": "Sear roller, axle and needles (sear-trigger contact)",
+   "cad_products": [
+    "^SearRoller$",
+    "^SearRollerAxle$",
+    "^SearNeedle$"
+   ],
+   "reason": "TRIG-CHK1 prints only run maxima of the roller-on-block Hertz stress (<= 1261 MPa vs 3000 at 600 N, 0 mrad), not the frame force: no scalable row",
+   "follow_up": null
+  },
+  {
+   "part": "Release block (TriggerReleaseBlock)",
+   "cad_products": [
+    "^TriggerReleaseBlock$"
+   ],
+   "reason": "its floor bearing (161.4 MPa vs 250) is a contact FE on one seat, not scalable; hole bearing has no numeric allowable (O1 60 HRC); the dowel rows load the trigger halves",
+   "follow_up": null
+  },
+  {
+   "part": "BoltGuide",
+   "cad_products": [
+    "^BoltGuide$"
+   ],
+   "reason": "no load path worth a model now (TWIN-PLAN section 5)",
+   "follow_up": null
+  },
+  {
+   "part": "Grip and handles",
+   "cad_products": [
+    "^Handle(Left|Middle|Right|Swivel)$",
+    "^TopHandle$"
+   ],
+   "reason": "no load path worth a model now",
+   "follow_up": null
+  },
+  {
+   "part": "TPU pads and cushions",
+   "cad_products": [
+    "^LimbCushion$"
+   ],
+   "reason": "preload element (0.50 mm squeeze, STR-08); no stress check in any handoff",
+   "follow_up": null
+  },
+  {
+   "part": "LimbClampSpacer",
+   "cad_products": [
+    "^(Mirror)?LimbClampSpacer$"
+   ],
+   "reason": "metal-on-metal spacer of the clamp walls (STR-08 T2); no stress check in any handoff",
+   "follow_up": null
+  },
+  {
+   "part": "General fasteners (M3 / M4 / M5 screws, nuts, washers)",
+   "cad_products": [
+    "^(Mirror)?(?!M6x16 Countersunk$)(M\\d+x[\\d.\\-]+( Countersunk)?|M\\d+ (Nut|Washer))$",
+    "^M6 (Nut|Washer)$",
+    "^M6x16$"
+   ],
+   "reason": "no handoff sizes them (except the CableKnob M6 x 16 countersunk, which has rows)",
+   "follow_up": null
+  },
+  {
+   "part": "Bolt",
+   "cad_products": [],
+   "reason": "not simulated as a body (contract part 'bolt' is not_simulated; BAL-03 / BAL-05)",
+   "follow_up": null
+  }
+ ]
+}

@@ -1,0 +1,459 @@
+"""TWIN-4 consistency tests: effort = handoffs (TWIN-PLAN section 3.3).
+
+Every row's ``k`` is re-derived here from the source file the row names (``derive`` spec in rows.json),
+never typed twice; then each row, fed the handoff's own load, must return the handoff's stress and margin to
+the printed precision. AS-SIZE: all five load cases of its table 2, parsed from docs/handoffs/AS-SIZE.md.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+import pytest
+
+from px2_twin.effort import LOAD_NAMES, load_rows, load_table, parts_without_model, row_value, utilisation
+
+REPO = Path(__file__).resolve().parents[2]
+ROWS = load_rows()
+BY_ID = {r["id"]: r for r in ROWS}
+AS_SIZE_CASES = ["154 gr", "250 gr", "400 gr", "dry fire EA 300", "dry fire EA 1200"]
+
+
+@lru_cache(maxsize=None)
+def _json(rel: str) -> dict:
+    return json.loads((REPO / rel).read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def _dowel_check() -> dict:
+    sys.path.insert(0, str(REPO / "docs" / "trigger_mfg"))
+    try:
+        import block_geom  # noqa: PLC0415  (docs script, TRIG-MFG's own source of the dowel rows)
+        return block_geom.dowel_check()
+    finally:
+        sys.path.remove(str(REPO / "docs" / "trigger_mfg"))
+
+
+def _crown_pmax(res: dict, state: str) -> float:
+    return float(res["states"][state]["contacts"]["metal"]["crown"]["conv"][-1]["p_max"])
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Source pairs: (load, stress, relative rounding error of that stress) read from each row's source file.
+# ---------------------------------------------------------------------------------------------------------
+def source_pairs(row: dict) -> list[tuple[float, float, float]]:
+    d = row["derive"]
+    kind = d["kind"]
+    src = row["source_file"]
+    if kind == "fe_cases":
+        j = _json(src)
+        return [(c[d["load_field"]], c["vm_MPa"][d["region"]], 0.05 / c["vm_MPa"][d["region"]])
+                for c in j["cases"].values()]
+    if kind == "hand_rows":
+        j = _json(src)
+        out = []
+        for r in j["rows"]:
+            if r["part"] == d["part"] and r["check"] == d["check"]:
+                L = j["loads"][r["case"]][d["load_key"]]
+                out.append((L, r["value"], 0.05 / r["value"]))
+                # the margin is printed to 0.01 from the unrounded value: often the finer handle on k
+                out.append((L, r["allowable"] / r["margin"], 0.005 / r["margin"]))
+        return out
+    if kind == "notch_scaled":
+        j = _json(src)
+        out = []
+        for key, v in j["summary"]["cases_scaled_from_E40"].items():
+            case, rad, seat = key.split("|")
+            # rear-stop direction only: the FE scales by the in-plane resultant, and at full draw the hook force
+            # scaling reads 1.0 % high (checked as a bound in test_str16_notch_and_spacer)
+            if rad == d["radius"] and seat == d["seat"] and "full_draw" not in case:
+                out.append((j["loads"][case]["hook_N"], v["vm_notch_peak_MPa"], 0.05 / v["vm_notch_peak_MPa"]))
+        return out
+    if kind == "spacer":
+        j = _json(src)
+        s = j["summary"]["slider_spacer_r1_5"][d["seat"]]
+        e40 = s["mean_pressure_E40_MPa"][-1]
+        worst = s["mean_pressure_worst_MPa"]
+        return [(j["loads"]["E40_rear_stop"]["hook_N"], e40, 0.05 / e40),
+                (j["loads"][s["worst_case"]]["hook_N"], worst, 0.05 / worst)]
+    if kind == "tn_final":
+        j = _json(src)
+        out = []
+        for lvl in ("600", "517"):
+            s1 = j["runs"][d["run"]]["stress"][lvl][d["region"]]["s1"]
+            out.append((j["tolerance_N_ns"][lvl]["N_ns_model"], s1, 0.05 / s1 + 0.05 / j["tolerance_N_ns"][lvl]["N_ns_model"]))
+        return out
+    if kind == "hertz_chk1":
+        j = _json(src)
+        out = []
+        for r in j["nominal"] + j["nominal_split"]:
+            c = r["R9a"]["ns"]["flat_0.0mrad"]
+            out.append((c["N"], c["p0_MPa"], 0.05 / c["p0_MPa"] + 0.5 * 0.05 / c["N"]))
+        return out
+    if kind == "dowel_check":
+        dc = _dowel_check()
+        return [(float(n), v[d["field"]], 0.05 / v[d["field"]]) for n, v in dc["loads"].items()]
+    raise KeyError(kind)
+
+
+def derive_k(row: dict) -> tuple[float, float]:
+    """k and its relative uncertainty from the source, using the pair with the finest rounding."""
+    kind = row["derive"]["kind"]
+    if kind == "identity":
+        return 1.0, 0.0
+    if kind in ("cases_tn_latch", "cases_crown"):
+        raise ValueError("cases rows have no k")
+    n = float(row["n"])
+    L, s, rel = min(source_pairs(row), key=lambda p: p[2])
+    return s / L ** n, rel
+
+
+def derive_cases(row: dict) -> dict[str, float]:
+    d = row["derive"]
+    if d["kind"] == "cases_tn_latch":
+        j = _json(row["source_file"])
+        out = {}
+        for case, F in d["cases"].items():
+            out[case] = max(r["rules"][d["rule"]][0] for r in j["latch_rows"] if r["F"] == F)
+        return out
+    if d["kind"] == "cases_crown":
+        res = _json(row["source_file"])["results"]
+        return {case: round(_crown_pmax(res[run], state), 1) for case, (run, state) in d["cases"].items()}
+    raise KeyError(d["kind"])
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Table structure
+# ---------------------------------------------------------------------------------------------------------
+REQUIRED = ["id", "part", "contract_parts", "cad_products", "check", "load", "mode", "stress_unit", "allowable",
+            "allowable_basis", "material", "source_file", "source_key", "tag", "valid_for", "active", "derive", "note"]
+
+
+@pytest.mark.parametrize("row", ROWS, ids=[r["id"] for r in ROWS])
+def test_row_fields(row):
+    for f in REQUIRED:
+        assert f in row, f"{row['id']}: missing {f}"
+    assert row["load"] in LOAD_NAMES, row["load"]
+    assert (REPO / row["source_file"]).is_file(), row["source_file"]
+    assert row["tag"] in ("hand", "simulated", "assumed") or row["tag"].startswith(("hand", "simulated", "assumed"))
+    assert "validated" not in json.dumps(row).lower()
+    if row["mode"] == "scaled":
+        assert row["k"] > 0 and row["n"] in (0.5, 1.0)
+    else:
+        assert row["mode"] == "cases" and row["load"] == "design_case" and row["cases"]
+
+
+def test_ids_unique_and_parts_known():
+    ids = [r["id"] for r in ROWS]
+    assert len(ids) == len(set(ids))
+    contract = {"lever", "midarm", "carriage", "nut", "sear", "trigger", "cam_left", "cam_right", "limb_tip_left",
+                "limb_tip_right", "limbs", "string", "bolt"}
+    for r in ROWS:
+        assert set(r["contract_parts"]) <= contract, r["id"]
+
+
+# ---------------------------------------------------------------------------------------------------------
+# k derived from the source (never typed twice)
+# ---------------------------------------------------------------------------------------------------------
+SCALED = [r for r in ROWS if r["mode"] == "scaled"]
+
+
+@pytest.mark.parametrize("row", SCALED, ids=[r["id"] for r in SCALED])
+def test_k_derived_from_source(row):
+    k, rel = derive_k(row)
+    assert abs(row["k"] / k - 1.0) <= rel + 1e-6, (row["id"], row["k"], k, rel)
+
+
+CASES = [r for r in ROWS if r["mode"] == "cases"]
+
+
+@pytest.mark.parametrize("row", CASES, ids=[r["id"] for r in CASES])
+def test_cases_from_source(row):
+    assert row["cases"] == derive_cases(row)
+
+
+@pytest.mark.parametrize("row", SCALED, ids=[r["id"] for r in SCALED])
+def test_every_source_pair_reproduced(row):
+    """The row reproduces every (load, stress) pair its source holds, to the source's rounding."""
+    if row["derive"]["kind"] == "identity":
+        return
+    k, rel = derive_k(row)
+    for L, s, r in source_pairs(row):
+        pred = row_value(row, {row["load"]: L})["stress"]
+        assert abs(pred / s - 1.0) <= r + rel + 1e-6, (row["id"], L, s, pred)
+
+
+# ---------------------------------------------------------------------------------------------------------
+# AS-SIZE table 2: all five load cases, stress and margin to the printed precision
+# ---------------------------------------------------------------------------------------------------------
+def _as_size_table2() -> list[list[str]]:
+    text = (REPO / "docs/handoffs/AS-SIZE.md").read_text(encoding="utf-8")
+    sec = text.split("## 2. Table")[1].split("### 2.1")[0]
+    rows = []
+    for line in sec.splitlines():
+        if line.startswith("|") and not line.startswith("|---") and "part, check" not in line:
+            rows.append([c.strip() for c in line.strip().strip("|").split("|")])
+    return rows
+
+
+def _decimals(s: str) -> int:
+    return len(s.split(".")[1]) if "." in s else 0
+
+
+def _parse_cell(cell: str) -> tuple[str, str]:
+    m = re.match(r"\**\s*([\d.]+)\s*/\s*([\d.]+)", cell)
+    assert m, cell
+    return m.group(1), m.group(2)
+
+
+def _prints_as(value: float, printed: str, k_rel: float) -> bool:
+    d = _decimals(printed)
+    half = 0.5 * 10 ** (-d)
+    return abs(value - float(printed)) <= half * (1 + 1e-9) + abs(value) * k_rel + 1e-9
+
+
+def _printed_via_json(value: float, printed: str) -> bool:
+    """AS-SIZE printed table 2 from hand_checks.json's 0.1-rounded values with Python's round (half to even):
+    32.5 -> 32, 53.5 -> 54. Reproduce that chain."""
+    return round(round(value, 1), _decimals(printed)) == float(printed)
+
+
+AS_ROWS = [r for r in ROWS if "as_size_table2_row" in r]
+
+
+def test_as_size_rows_cover_the_decided_table():
+    """Every decided-configuration line of AS-SIZE table 2 has a row (rejected alternatives excluded)."""
+    t2 = _as_size_table2()
+    used = sorted(r["as_size_table2_row"] for r in AS_ROWS)
+    skipped = {3, 12, 24, 25, 26}  # proposal lug, sintered sleeve, LimbClamp alternatives (not chosen)
+    assert sorted(set(range(len(t2))) - skipped) == used
+    assert len(t2) == 32
+
+
+@pytest.mark.parametrize("row", AS_ROWS, ids=[r["id"] for r in AS_ROWS])
+def test_as_size_table2_five_cases(row):
+    t2 = _as_size_table2()
+    line = t2[row["as_size_table2_row"]]
+    assert row["as_size_table2_match"] in line[0], (row["id"], line[0])
+    hc = _json("docs/as_size/hand_checks.json")["loads"]
+    load_key = {"Tp_N": "Tp", "Ts_N": "Ts", "axle_N": "axle", "clamp_N": "clamp"}[row["load"]]
+    k, rel = derive_k(row)
+    # the allowable is the handoff's (table column 8)
+    allow_cell = line[7].split("(")[0].replace("N", "").strip()
+    assert float(allow_cell) == pytest.approx(row["allowable"], abs=0.5), (row["id"], allow_cell)
+    for i, case in enumerate(AS_SIZE_CASES):
+        s_txt, m_txt = _parse_cell(line[2 + i])
+        res = row_value(row, {row["load"]: hc[case][load_key]})
+        assert _prints_as(res["stress"], s_txt, rel) or _printed_via_json(res["stress"], s_txt), (row["id"], case, res["stress"], s_txt)
+        assert _prints_as(res["margin"], m_txt, rel), (row["id"], case, res["margin"], m_txt)
+
+
+def test_as_size_hand_rows_json_precision():
+    """Hand rows also reproduce hand_checks.json's value (0.1) and margin (0.01) in every case."""
+    for row in ROWS:
+        if row["derive"]["kind"] != "hand_rows":
+            continue
+        d = row["derive"]
+        j = _json(row["source_file"])
+        k, rel = derive_k(row)
+        n = 0
+        for r in j["rows"]:
+            if r["part"] == d["part"] and r["check"] == d["check"]:
+                n += 1
+                assert r["allowable"] == row["allowable"], row["id"]
+                res = row_value(row, {row["load"]: j["loads"][r["case"]][d["load_key"]]})
+                assert abs(res["stress"] - r["value"]) <= 0.05 + res["stress"] * rel + 1e-9, (row["id"], r["case"])
+                assert abs(res["margin"] - r["margin"]) <= 0.005 + res["margin"] * rel + 1e-9, (row["id"], r["case"])
+        assert n == 5, row["id"]
+
+
+def test_cad_a_r02_cam_roots():
+    """CAD-A section 2 (as drawn, R0.2): post root 410 / 1.23 and H1 boss root 388 / 1.30 at 154 gr; 250 / 400 gr
+    margins 1.87 / 3.09 and 1.96 / 3.10; post root 518 MPa (margin 0.97) at the nominal dry fire EA 300."""
+    hc = _json("docs/as_size/hand_checks.json")["loads"]
+    post, boss = BY_ID["cam_post_root"], BY_ID["cam_h1_boss_root"]
+    r = row_value(post, {"Tp_N": hc["154 gr"]["Tp"]})
+    assert _prints_as(r["stress"], "410", 0) and _prints_as(r["margin"], "1.23", 0)
+    assert _prints_as(row_value(post, {"Tp_N": hc["250 gr"]["Tp"]})["margin"], "1.87", 0)
+    assert _prints_as(row_value(post, {"Tp_N": hc["400 gr"]["Tp"]})["margin"], "3.09", 0)
+    r = row_value(post, {"Tp_N": hc["dry fire EA 300"]["Tp"]})
+    assert _prints_as(r["stress"], "518", 0) and _prints_as(r["margin"], "0.97", 0)
+    r = row_value(boss, {"Ts_N": hc["154 gr"]["Ts"]})
+    assert _prints_as(r["stress"], "388", 0) and _prints_as(r["margin"], "1.30", 0)
+    assert _prints_as(row_value(boss, {"Ts_N": hc["250 gr"]["Ts"]})["margin"], "1.96", 0)
+    assert _prints_as(row_value(boss, {"Ts_N": hc["400 gr"]["Ts"]})["margin"], "3.10", 0)
+
+
+# ---------------------------------------------------------------------------------------------------------
+# The other handoffs' printed numbers
+# ---------------------------------------------------------------------------------------------------------
+def test_str16_notch_and_spacer():
+    """STR-16: R1.5 notch 238.3 MPa worst case, SF 2.11 on 503; E 40 peak 234.7. SliderSpacer 338.4 MPa, SF 1.486."""
+    j = _json("docs/strings/plate_slider_notch_round_metrics.json")
+    notch, spacer = BY_ID["slider_notch_r15"], BY_ID["slider_spacer_bearing"]
+    worst = j["loads"]["overload_600_517_E35_rear_stop"]["hook_N"]
+    r = row_value(notch, {"hook_N": worst})
+    assert _prints_as(r["stress"], "238.3", 0) and _prints_as(r["margin"], "2.11", 0)
+    assert _prints_as(row_value(notch, {"hook_N": j["loads"]["E40_rear_stop"]["hook_N"]})["stress"], "234.7", 0)
+    for key, v in j["summary"]["safety_factors"]["7075-T6"].items():
+        case, rad, seat = key.split("|")
+        if rad == "r1.5" and seat == "no_sliding" and "full_draw" not in case:
+            m = row_value(notch, {"hook_N": j["loads"][case]["hook_N"]})["margin"]
+            assert abs(m - v["SF"]) <= 0.0005 + m * 3e-4, (key, m, v["SF"])
+    # full draw: hook-force scaling is a 1.0 % conservative bound on STR-16's resultant scaling
+    for key, v in j["summary"]["cases_scaled_from_E40"].items():
+        case, rad, seat = key.split("|")
+        if rad == "r1.5" and seat == "no_sliding" and "full_draw" in case:
+            pred = row_value(notch, {"hook_N": j["loads"][case]["hook_N"]})["stress"]
+            assert 0.0 <= pred / v["vm_notch_peak_MPa"] - 1.0 <= 0.011, (key, pred)
+    r = row_value(spacer, {"hook_N": worst})
+    sf = j["summary"]["slider_spacer_r1_5"]["channel_bottom"]["SF_bearing"]["7075-T6"]
+    assert _prints_as(r["stress"], "338.4", 0) and abs(r["margin"] - sf) <= 0.0005 + 3e-4 * sf
+
+
+def test_trig_nut_rows():
+    """TRIG-NUT section 4: riser 776.5 / 669.1 at N_ns 1039.6 / 895.8; with tolerance (x1.022 / x1.018, as the
+    handoff applied them) 793.6 / 681.1, margins 21 % / 10.8 %; blend 349.3 / 299.8, catch face 676.3 / 580.5,
+    tip 346.8 / 297.6."""
+    tn = _json("docs/trigger_nut/tn_final.json")
+    lim = tn["limits"]["hardened tool steel 58-61 HRC"]
+    assert "1000 MPa static at 600 N" in lim and "763.5 MPa at 517 N" in lim
+    assert BY_ID["nut_riser_static"]["allowable"] == 1000.0
+    assert all(BY_ID[i]["allowable"] == 763.5 for i in ("nut_riser_fatigue", "nut_blend", "nut_catch_face", "nut_tip"))
+    N600, N517 = tn["tolerance_N_ns"]["600"]["N_ns_model"], tn["tolerance_N_ns"]["517"]["N_ns_model"]
+    st, fa = BY_ID["nut_riser_static"], BY_ID["nut_riser_fatigue"]
+    assert _prints_as(row_value(st, {"N_ns_N": N600})["stress"], "776.5", 0)
+    assert _prints_as(row_value(fa, {"N_ns_N": N517})["stress"], "669.1", 0)
+    r = row_value(st, {"N_ns_N": N600 * 1.022})
+    assert _prints_as(r["stress"], "793.6", 0) and round(100 * (1 - r["u"])) == 21
+    r = row_value(fa, {"N_ns_N": N517 * 1.018})
+    assert _prints_as(r["stress"], "681.1", 0) and round(100 * (1 - r["u"]), 1) == 10.8
+    # the tolerance N_ns of tn_final itself (x1.0182 unrounded) gives 681.3: 0.03 % above the handoff's print
+    assert row_value(fa, {"N_ns_N": tn["tolerance_N_ns"]["517"]["N_ns_tolerance_max"]})["stress"] == pytest.approx(681.3, abs=0.06)
+    for rid, s600, s517 in (("nut_blend", "349.3", "299.8"), ("nut_catch_face", "676.3", "580.5"), ("nut_tip", "346.8", "297.6")):
+        rel = derive_k(BY_ID[rid])[1]  # the two FE loads are proportional to the source's rounding (0.1 MPa, 0.1 N)
+        assert _prints_as(row_value(BY_ID[rid], {"N_ns_N": N600 * 1.022})["stress"], s600, rel), rid
+        assert _prints_as(row_value(BY_ID[rid], {"N_ns_N": N517 * 1.018})["stress"], s517, rel), rid
+
+
+def test_r9a_rows():
+    """TRIG-CHK1 / TRIG-NUT: R9a Hertz at 0 mrad reproduces every chk1 frame; 1.3 mrad worst 2883 MPa at 600 N,
+    margin 3.9 % on 3000; 2766 at 517 N."""
+    h = BY_ID["r9a_nut_sear_0mrad"]
+    chk1 = (REPO / "docs/handoffs/TRIG-CHK1.md").read_text(encoding="utf-8")
+    assert "| R9a nose, **1.3 mrad** (TRIG-FIX §4 chain, worst case) | ≤ 3000 |" in chk1
+    assert h["allowable"] == BY_ID["r9a_nut_sear_1p3mrad"]["allowable"] == 3000.0
+    r = row_value(h, {"N_ns_N": 1039.6})
+    assert abs(r["stress"] - 1994.2) <= 0.15
+    t = BY_ID["r9a_nut_sear_1p3mrad"]
+    r = row_value(t, {"design_case": "latch_600N"})
+    assert _prints_as(r["stress"], "2883.0", 0) and round(100 * (1 - r["u"]), 1) == 3.9
+    assert _prints_as(row_value(t, {"design_case": "latch_517N"})["stress"], "2765.6", 0)
+    assert row_value(t, {"design_case": "full_draw_E35"})["stress"] is None
+    assert row_value(t, {"N_ns_N": 900.0})["stress"] is None
+
+
+def test_trig_mfg_dowel_rows():
+    """TRIG-MFG: at full N_st 385.4 N, cheek shear-out 256.6 vs 290.4 (12 %), cheek bearing 192.7 vs 250,
+    dowel shear 245.4 vs 600, dowel bending 1226.8 vs 1500."""
+    lim = _dowel_check()["limits"]
+    expect = {"trigger_cheek_shear_out": ("256.6", lim["shear_7075"]), "trigger_cheek_bearing": ("192.7", lim["bearing"]),
+              "release_dowel_shear": ("245.4", lim["pin_shear"]), "release_dowel_bending": ("1226.8", lim["pin_bending"])}
+    for rid, (s, a) in expect.items():
+        r = row_value(BY_ID[rid], {"N_st_N": 385.4})
+        assert BY_ID[rid]["allowable"] == a
+        assert _prints_as(r["stress"], s, 0), rid
+    assert round(100 * (1 - row_value(BY_ID["trigger_cheek_shear_out"], {"N_st_N": 385.4})["u"])) == 12
+
+
+def test_str08_crown_and_limb():
+    """STR-08: crown 42.7 / 43.5 MPa (E 35), 65.8 worst; no allowable in the source, so no utilisation.
+    Limb: 1.00 at 0.770 %; STR-08's 0.7340 % gives 0.953."""
+    c = BY_ID["limb_root_crown_pressure"]
+    assert c["allowable"] is None
+    r = row_value(c, {"design_case": "rear_stop_E35"})
+    assert r["stress"] == 43.5 and r["u"] is None
+    assert row_value(c, {"design_case": "full_draw_E35"})["stress"] == 42.7
+    assert row_value(c, {"design_case": "rear_stop_E40_cushion100"})["stress"] == 65.8
+    limb = BY_ID["limb_strain"]
+    preset = _json("data/presets/str03_pick_camD_30x5.json")["limits"]
+    assert limb["allowable"] == preset["limb_strain_target"]["value"] == 0.77
+    assert row_value(limb, {"limb_strain_pct": 0.770})["u"] == pytest.approx(1.00, abs=1e-12)
+    assert round(row_value(limb, {"limb_strain_pct": 0.7340})["u"], 3) == 0.953
+
+
+def test_strings_and_pass_through():
+    """String rows use 6000 N and 7200 N; pass-through rows keep the sims' own limits (pick preset)."""
+    assert BY_ID["primary_string_eye"]["allowable"] == 6000.0 and BY_ID["cable_eye"]["allowable"] == 7200.0
+    preset = _json("data/presets/str03_pick_camD_30x5.json")["limits"]
+    assert BY_ID["carriage_flank"]["allowable"] == preset["w300_static_limit_MPa"]
+    assert BY_ID["carriage_pin_bending"]["allowable"] == preset["pin_bending_limit_MPa"]
+    assert BY_ID["rear_pin"]["allowable"] == preset["pin_bending_limit_MPa"]
+    # TRIG-22 / CAD-C: rear pin 397 MPa at 600 N (margin 1.26), 243 MPa on the pick (2.06)
+    assert round(row_value(BY_ID["rear_pin"], {"rear_pin_MPa": 397.0})["margin"], 2) == 1.26
+    assert round(row_value(BY_ID["rear_pin"], {"rear_pin_MPa": 243.0})["margin"], 2) == 2.06
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Function behaviour: missing load, governing row, no-model list
+# ---------------------------------------------------------------------------------------------------------
+def test_missing_load_gives_no_value_never_zero():
+    for bad in ({}, {"Tp_N": None}, {"Tp_N": float("nan")}, {"Tp_N": "x"}):
+        r = row_value(BY_ID["cam_post_root"], bad)
+        assert r["stress"] is None and r["u"] is None and r["margin"] is None and r["reason"]
+    out = utilisation({})
+    assert out and all(p["u"] is None for p in out.values())
+    assert all(r["stress"] is None for p in out.values() for r in p["rows"] if r["load"] != "design_case")
+    # a zero load is a real value (zero stress), not a missing one
+    assert row_value(BY_ID["cam_post_root"], {"Tp_N": 0.0})["stress"] == 0.0
+
+
+def test_utilisation_governing_and_reference_rows():
+    hc = _json("docs/as_size/hand_checks.json")["loads"]["dry fire EA 300"]
+    out = utilisation({"Tp_N": hc["Tp"], "Ts_N": hc["Ts"], "axle_N": hc["axle"], "clamp_N": hc["clamp"]})
+    cams = out["cams"]
+    assert cams["governing_row"] == "cam_post_root" and cams["u"] == pytest.approx(517.7 / 503, abs=2e-3)
+    # superseded AS-SIZE R0.25 rows are reported but never govern
+    assert {r["id"] for r in cams["reference_rows"]} >= {"cam_post_root_r025", "cam_h1_boss_root_r025"}
+    assert out["tensioner"]["u"] is None and len(out["tensioner"]["reference_rows"]) == 3
+    # only some loads given: the other parts get no value
+    out = utilisation({"N_ns_N": 895.8})
+    assert out["nut"]["governing_row"] == "nut_riser_fatigue" and out["cams"]["u"] is None
+
+
+def test_parts_without_model():
+    grey = parts_without_model()
+    names = " | ".join(g["part"].lower() for g in grey)
+    for must in ("midarm", "lever", "slotted body plates", "riser", "limb pocket", "boltguide", "bolt", "tensioner"):
+        assert must in names, must
+    assert all(g["reason"] for g in grey)
+    # with the CAD's product list, every product is either coloured by an active row or listed grey
+    pm = _json("px2_twin/web/3d/twin/partmap_px2_2026-11-15.json")
+    products = set()
+    for grp in ("parts", "limbs", "string", "static", "unassigned"):
+        blob = json.dumps(pm[grp])
+        products |= set(re.sub(r"#\d+$", "", n) for n in re.findall(r'"([^"#]+#\d+)"', blob))
+    grey = parts_without_model(sorted(products))
+    covered_grey = {p for g in grey for p in g["matched_products"]}
+    active = [p for r in ROWS if r["active"] for p in r["cad_products"]]
+    for p in products:
+        assert p in covered_grey or any(re.search(a, p) for a in active), p
+    midarm = next(g for g in grey if g["part"].startswith("Midarm"))
+    assert "PlateMidarmV2" in midarm["matched_products"]
+    assert next(g for g in grey if g["part"].startswith("BoltGuide"))["matched_products"] == ["BoltGuide"]
+
+
+def test_table_has_no_threshold_of_its_own():
+    """Every allowable is one of the handoffs' (listed), nothing invented."""
+    allowed = {503.0, 290.231, 276.0, 159.252, 200.0, 620.4, 1300.0, 542.38, 940.0, 840.0, 6000.0, 7200.0, 0.77,
+               60.0, 500.0, 1000.0, 763.5, 3000.0, 290.4, 250.0, 600.0, 1500.0, None}
+    for r in ROWS:
+        a = r["allowable"] if r["allowable"] is None else round(r["allowable"], 3)
+        assert a in allowed, (r["id"], a)
+    assert set(load_table()["loads"]) >= {"Tp_N", "Ts_N", "axle_N", "clamp_N", "limb_strain_pct", "hook_N",
+                                          "nut_string_N", "N_ns_N", "N_st_N", "midarm_N", "hand_N"}
