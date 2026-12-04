@@ -205,8 +205,9 @@ body.ws.present-shot #w-igl, body.ws.present-shot #w-sec, body.ws.present-shot #
 body.ws.present-shot #w-pins, body.ws.present-shot #w-cam { display: none; }
 
 /* 16:9 trigger view (?present=trigger): the trigger section large, the 3D view, the latch forces */
-body.ws.present-trigger .wsgrid { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas: "sec sec view" "sec sec latch"; }
+body.ws.present-trigger .wsgrid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas: "sec view" "sec latch"; }
+body.ws.present-trigger .ws-contour { transform: scale(.8); transform-origin: top left; }
 body.ws.present-trigger .col, body.ws.present-trigger .mech-row { display: contents; }
 body.ws.present-trigger #w-sec { grid-area: sec; } body.ws.present-trigger #w-view { grid-area: view; }
 body.ws.present-trigger #w-latch { grid-area: latch; }
@@ -289,4 +290,4 @@ body.ws #cutaway button { color: var(--fg); border: 1px solid var(--line); borde
 body.ws #load-card { background: rgba(244,246,248,.85); }
 body.ws #load-card .lc-card { border-radius: 0; box-shadow: none; }
 body.ws .follow { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; }
-body.ws.record #cutaway { display: none; }
+body.ws.record #cutaway, body.ws.present #cutaway { display: none; }
