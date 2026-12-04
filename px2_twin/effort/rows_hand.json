@@ -1,0 +1,715 @@
+{
+ "format": "px2_effort_rows",
+ "version": 1,
+ "task": "TWIN-12",
+ "note": "Second effort table: TWIN-12 hand rows (docs/twin/hand_rows.py writes this file and hand_rows.json). stress = k * |load| ** n, u = stress / allowable. k is re-derived from docs/twin/hand_rows.json and the CAD snapshots by px2_twin/effort/test_rows_hand.py. Frame B, N, MPa. Nothing here is measured or validated.",
+ "loads": {
+  "slot_front_N": {
+   "unit": "N",
+   "meaning": "front carriage pin slot normal force (all four slotted plates)",
+   "supplier": "carriage_statics |N1_N| (contract contact front_pin_slot normal_force_N)"
+  },
+  "slot_rear_N": {
+   "unit": "N",
+   "meaning": "rear carriage pin slot normal force (all four slotted plates)",
+   "supplier": "carriage_statics |N2_N| (contract contact rear_pin_slot normal_force_N)"
+  }
+ },
+ "rows": [
+  {
+   "id": "midarm_shank",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm plate shank: axial + bending from the curved outline (load on the pin line, centroid offset e), worst station of a 0.05 mm scan, straight-beam theory",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.08313602426352489,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (AS-SIZE material table, assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='midarm_shank'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "midarm_shank"
+   },
+   "note": "sigma = C / n * max_s (1/A + |e| c / I). Curvature of the link (curved-beam inner-fibre factor) not included; the lobe sections are deep, the correction is small at e/depth < 1 (assumed)."
+  },
+  {
+   "id": "midarm_rear_eye_bearing",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm rear eye (thin zone 2.5): \u00d85 pin bearing, cos peak",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.050929581789406514,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='midarm_rear_eye_bearing'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "midarm_rear_eye_bearing"
+   },
+   "note": "sigma = C / n * (4/pi) / (d t)."
+  },
+  {
+   "id": "midarm_rear_eye_net",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm rear eye: net section across the \u00d85.1 bore, mean (ductile net-section yield)",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.034188034188034185,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (AS-SIZE material table, assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='midarm_rear_eye_net'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "midarm_rear_eye_net"
+   },
+   "note": "sigma = C / n / ((w_near + w_far) t). Mean net-section stress; the elastic peak at the bore edge is about 2-3x (lug Kt), relevant to fatigue."
+  },
+  {
+   "id": "midarm_rear_eye_shear_out",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm rear eye: shear-out of the end wall, two planes of the least wall 2.2",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.045454545454545456,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 290.231,
+   "allowable_basis": "7075-T6 shear yield 0.577 x 503 (AS-SIZE, assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='midarm_rear_eye_shear_out'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "midarm_rear_eye_shear_out"
+   },
+   "note": "tau = C / n / (2 a t)."
+  },
+  {
+   "id": "midarm_crank_eye_bearing",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm crank eye (full 6.45): \u00d83 crank pin bearing, cos peak",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.03290024663398353,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='midarm_crank_eye_bearing'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "midarm_crank_eye_bearing"
+   },
+   "note": "sigma = C / n * (4/pi) / (d t)."
+  },
+  {
+   "id": "midarm_crank_eye_net",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm crank eye: net section through the \u00d83.1 bore normal to the pin line, mean",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.020056157240272765,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (AS-SIZE material table, assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='midarm_crank_eye_net'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "midarm_crank_eye_net"
+   },
+   "note": "sigma = C / n / A_net. Mean net-section stress (lug Kt not applied)."
+  },
+  {
+   "id": "midarm_crank_eye_shear_out",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm crank eye: shear-out, two planes of the 1.95 ligament x 6.45",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.019876764062810574,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 290.231,
+   "allowable_basis": "7075-T6 shear yield 0.577 x 503 (AS-SIZE, assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='midarm_crank_eye_shear_out'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "midarm_crank_eye_shear_out"
+   },
+   "note": "tau = C / n / (2 a t)."
+  },
+  {
+   "id": "crank_pin_bending_alloy_steel",
+   "part": "lever",
+   "contract_parts": [
+    "lever",
+    "midarm"
+   ],
+   "cad_products": [
+    "^3x27 Dowel$"
+   ],
+   "check": "crank pin \u00d83 (3x27 dowel): bending, simply supported in the lever plates, C over the midarm width (alloy steel (CAD library))",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.9006990853496893,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 620.4,
+   "allowable_basis": "alloy steel (CAD library) yield (AS-SIZE table, assumed)",
+   "material": "alloy steel (CAD library)",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='crank_pin_bending_alloy_steel'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "crank_pin_bending_alloy_steel"
+   },
+   "note": "sigma = C/2 * (a - w/4) / (pi d^3 / 32). Both rows active as AS-SIZE did for the 6x25 axle pin: the CAD's library steel governs until a hardened dowel is confirmed on the BOM."
+  },
+  {
+   "id": "crank_pin_bending_dowel",
+   "part": "lever",
+   "contract_parts": [
+    "lever",
+    "midarm"
+   ],
+   "cad_products": [
+    "^3x27 Dowel$"
+   ],
+   "check": "crank pin \u00d83 (3x27 dowel): bending, simply supported in the lever plates, C over the midarm width (hardened dowel ISO 8734)",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.9006990853496893,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1300.0,
+   "allowable_basis": "dowel ISO 8734 (hardened) yield (AS-SIZE table, assumed)",
+   "material": "hardened dowel ISO 8734",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='crank_pin_bending_dowel'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "crank_pin_bending_dowel"
+   },
+   "note": "sigma = C/2 * (a - w/4) / (pi d^3 / 32). Both rows active as AS-SIZE did for the 6x25 axle pin: the CAD's library steel governs until a hardened dowel is confirmed on the BOM."
+  },
+  {
+   "id": "lever_arm_bending",
+   "part": "lever",
+   "contract_parts": [
+    "lever"
+   ],
+   "cad_products": [
+    "^PlateArm(_ ?M)?$"
+   ],
+   "check": "lever plate in-plane bending from the hand force, worst section of a 0.1 mm scan normal to the pivot -> grip line (moment hand x (Rg - s) outboard of the crank pin, rising linearly from the pivot inboard)",
+   "load": "hand_N",
+   "mode": "scaled",
+   "k": 0.8697571254607313,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield (AS-SIZE material table, assumed)",
+   "material": "6061-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='lever_arm_bending'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics); no shot load path",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "lever_arm_bending"
+   },
+   "note": "sigma = hand / 2 * max_s m(s) c / I. Inboard of the crank pin the midarm's axial component adds C / (2 A) (row lever_inboard_axial)."
+  },
+  {
+   "id": "lever_inboard_axial",
+   "part": "lever",
+   "contract_parts": [
+    "lever"
+   ],
+   "cad_products": [
+    "^PlateArm(_ ?M)?$"
+   ],
+   "check": "lever plate between pivot and crank pin: axial bound C / (2 A_min) (the whole midarm force along the arm)",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.023065994655725376,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield (AS-SIZE material table, assumed)",
+   "material": "6061-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='lever_inboard_axial'] (k, cases)",
+   "tag": "hand (assumed bound) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "lever_inboard_axial"
+   },
+   "note": "sigma = C / 2 / A_min. Adds to lever_arm_bending at the crank-pin section."
+  },
+  {
+   "id": "lever_crank_bore_bearing",
+   "part": "lever",
+   "contract_parts": [
+    "lever"
+   ],
+   "cad_products": [
+    "^PlateArm(_ ?M)?$"
+   ],
+   "check": "lever plate crank-pin bore (7.0 thick band): \u00d83 pin bearing, cos peak",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.030315227255599115,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "6061-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='lever_crank_bore_bearing'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "lever_crank_bore_bearing"
+   },
+   "note": "sigma = C / 2 * (4/pi) / (d t)."
+  },
+  {
+   "id": "lever_pivot_bore_bearing",
+   "part": "lever",
+   "contract_parts": [
+    "lever"
+   ],
+   "cad_products": [
+    "^PlateArm(_ ?M)?$"
+   ],
+   "check": "lever plate pivot bore (boss y 12.6..16.9): \u00d83 pin bearing, cos peak",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.04809203933930361,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "6061-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='lever_pivot_bore_bearing'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "lever_pivot_bore_bearing"
+   },
+   "note": "sigma = rho C / 2 * (4/pi) / (d t)."
+  },
+  {
+   "id": "lever_pivot_pin_bending_alloy_steel",
+   "part": "lever",
+   "contract_parts": [
+    "lever"
+   ],
+   "cad_products": [
+    "^3x33 Dowel$"
+   ],
+   "check": "lever pivot pin \u00d83 (3x33 dowel): bending as a cantilever from the body plate stack to the lever boss mid-thickness (alloy steel (CAD library))",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.5055007690553468,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 620.4,
+   "allowable_basis": "alloy steel (CAD library) yield (AS-SIZE table, assumed)",
+   "material": "alloy steel (CAD library)",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='lever_pivot_pin_bending_alloy_steel'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "lever_pivot_pin_bending_alloy_steel"
+   },
+   "note": "sigma = rho C / 2 * arm / (pi d^3 / 32). Both rows active (CAD library steel governs until a hardened dowel is on the BOM)."
+  },
+  {
+   "id": "lever_pivot_pin_bending_dowel",
+   "part": "lever",
+   "contract_parts": [
+    "lever"
+   ],
+   "cad_products": [
+    "^3x33 Dowel$"
+   ],
+   "check": "lever pivot pin \u00d83 (3x33 dowel): bending as a cantilever from the body plate stack to the lever boss mid-thickness (hardened dowel ISO 8734)",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.5055007690553468,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1300.0,
+   "allowable_basis": "dowel ISO 8734 (hardened) yield (AS-SIZE table, assumed)",
+   "material": "hardened dowel ISO 8734",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='lever_pivot_pin_bending_dowel'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "lever_pivot_pin_bending_dowel"
+   },
+   "note": "sigma = rho C / 2 * arm / (pi d^3 / 32). Both rows active (CAD library steel governs until a hardened dowel is on the BOM)."
+  },
+  {
+   "id": "body_plate_pivot_bore_bearing",
+   "part": "slotted_body_plates",
+   "contract_parts": [],
+   "cad_products": [
+    "^(Mirror)?SliderBody_OutPlateV2$"
+   ],
+   "check": "OutPlateV2 lever pivot bore: \u00d83 pin bearing, half the pivot reaction on the 2.0 outer plate alone, cos peak",
+   "load": "midarm_N",
+   "mode": "scaled",
+   "k": 0.10339788457950273,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "6061-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='body_plate_pivot_bore_bearing'] (k, cases)",
+   "tag": "hand (assumed bound) on simulated loads",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "body_plate_pivot_bore_bearing"
+   },
+   "note": "sigma = rho C / 2 * (4/pi) / (d t_out). Upper bound: the inner plates (MidPlate2, MidPlateV2) share the load in reality."
+  },
+  {
+   "id": "slot_flank_front",
+   "part": "slotted_body_plates",
+   "contract_parts": [],
+   "cad_products": [
+    "^(Mirror)?SliderBody_(MidPlateV2|OutPlateV2)$"
+   ],
+   "check": "front pin slot flanks (6061): W300 slider flat bearing on the four slotted plates, K uneven",
+   "load": "slot_front_N",
+   "mode": "scaled",
+   "k": 0.030555555555555558,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "6061-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='slot_flank_front'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke and the rear stop (carriage_statics); no shot load path",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "slot_flank_front"
+   },
+   "note": "p = K |N| / (2 flat (t_out + t_mid)). Same contact pressure as carriage_statics p1 / p2 (the slider side is the carriage_flank row)."
+  },
+  {
+   "id": "slot_flank_rear",
+   "part": "slotted_body_plates",
+   "contract_parts": [],
+   "cad_products": [
+    "^(Mirror)?SliderBody_(MidPlateV2|OutPlateV2)$"
+   ],
+   "check": "rear pin slot flanks (6061): W300 slider flat bearing on the four slotted plates, K uneven",
+   "load": "slot_rear_N",
+   "mode": "scaled",
+   "k": 0.030555555555555558,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "6061-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='slot_flank_rear'] (k, cases)",
+   "tag": "hand (assumed model) on simulated loads",
+   "valid_for": "cocking stroke and the rear stop (carriage_statics); no shot load path",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "slot_flank_rear"
+   },
+   "note": "p = K |N| / (2 flat (t_out + t_mid)). Same contact pressure as carriage_statics p1 / p2 (the slider side is the carriage_flank row)."
+  },
+  {
+   "id": "trigger_nut_pin_bending",
+   "part": "trigger_pins",
+   "contract_parts": [
+    "nut",
+    "sear",
+    "trigger"
+   ],
+   "cad_products": [
+    "^TriggerPivotPin$"
+   ],
+   "check": "nut pin \u00d83 h6 through-hardened: bending, simply supported 0.5 mm into the plates, load over the part width (TRIG-HW section 5)",
+   "load": "nut_string_N",
+   "mode": "scaled",
+   "k": 1.0165,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1200.0,
+   "allowable_basis": "0.6 Rm, Rm 2000 at 58-62 HRC (TRIG-HW section 5, assumed)",
+   "material": "through-hardened steel pin h6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='trigger_nut_pin_bending'] (k, cases)",
+   "tag": "hand (assumed model) on simulated latch statics",
+   "valid_for": "latched (string held by the nut) and the trigger pull: TRIG-HW latched statics scaled by the string force on the nut",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "trigger_nut_pin_bending"
+   },
+   "note": "sigma = M / (pi d^3 / 32), M = R/2 (a - w/4), R = latched statics (TRIG-HW). Scaled by the string force on the nut. Fatigue limit 700 MPa pulsating at the real load (TRIG-HW)."
+  },
+  {
+   "id": "trigger_sear_pin_bending",
+   "part": "trigger_pins",
+   "contract_parts": [
+    "nut",
+    "sear",
+    "trigger"
+   ],
+   "cad_products": [
+    "^TriggerPivotPin$"
+   ],
+   "check": "sear pin \u00d83 h6 through-hardened: bending, simply supported 0.5 mm into the plates, load over the part width (TRIG-HW section 5)",
+   "load": "nut_string_N",
+   "mode": "scaled",
+   "k": 1.3909365558912385,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1200.0,
+   "allowable_basis": "0.6 Rm, Rm 2000 at 58-62 HRC (TRIG-HW section 5, assumed)",
+   "material": "through-hardened steel pin h6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='trigger_sear_pin_bending'] (k, cases)",
+   "tag": "hand (assumed model) on simulated latch statics",
+   "valid_for": "latched (string held by the nut) and the trigger pull: TRIG-HW latched statics scaled by the string force on the nut",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "trigger_sear_pin_bending"
+   },
+   "note": "sigma = M / (pi d^3 / 32), M = R/2 (a - w/4), R = latched statics (TRIG-HW). Scaled by the string force on the nut. Fatigue limit 700 MPa pulsating at the real load (TRIG-HW)."
+  },
+  {
+   "id": "trigger_trigger_pin_bending",
+   "part": "trigger_pins",
+   "contract_parts": [
+    "nut",
+    "sear",
+    "trigger"
+   ],
+   "cad_products": [
+    "^TriggerPivotPin$"
+   ],
+   "check": "trigger pin \u00d83 h6 through-hardened: bending, simply supported 0.5 mm into the plates, load over the part width (TRIG-HW section 5)",
+   "load": "nut_string_N",
+   "mode": "scaled",
+   "k": 0.507250755287009,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1200.0,
+   "allowable_basis": "0.6 Rm, Rm 2000 at 58-62 HRC (TRIG-HW section 5, assumed)",
+   "material": "through-hardened steel pin h6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='trigger_trigger_pin_bending'] (k, cases)",
+   "tag": "hand (assumed model) on simulated latch statics",
+   "valid_for": "latched (string held by the nut) and the trigger pull: TRIG-HW latched statics scaled by the string force on the nut",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "trigger_trigger_pin_bending"
+   },
+   "note": "sigma = M / (pi d^3 / 32), M = R/2 (a - w/4), R = latched statics (TRIG-HW). Scaled by the string force on the nut. Fatigue limit 700 MPa pulsating at the real load (TRIG-HW). The trigger pin force has a constant 54 N finger term (|N_st| + 45 x 1.2): k is the largest ratio over TRIG-HW's cases (331 N), conservative above 331 N."
+  },
+  {
+   "id": "trigger_sear_bore_bearing",
+   "part": "trigger_pins",
+   "contract_parts": [
+    "sear"
+   ],
+   "cad_products": [
+    "^Sear$"
+   ],
+   "check": "sear pivot bore: \u00d83 pin bearing over the part width, cos peak",
+   "load": "nut_string_N",
+   "mode": "scaled",
+   "k": 0.1324722657946799,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 655.0,
+   "allowable_basis": "4140 Q&T yield >= 655 (CAD-D decision 3, assumed)",
+   "material": "4140 (42CrMo4) Q&T",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='trigger_sear_bore_bearing'] (k, cases)",
+   "tag": "hand (assumed model) on simulated latch statics",
+   "valid_for": "latched (string held by the nut) and the trigger pull: TRIG-HW latched statics scaled by the string force on the nut",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "trigger_sear_bore_bearing"
+   },
+   "note": "sigma = (R / F) F * (4/pi) / (d w). Sear: the 7.0 centre plate only (cheeks not counted)."
+  },
+  {
+   "id": "trigger_halves_bore_bearing",
+   "part": "trigger_pins",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^Trigger(Left|Right)$"
+   ],
+   "check": "trigger halves pivot bore: \u00d83 pin bearing over the part width, cos peak",
+   "load": "nut_string_N",
+   "mode": "scaled",
+   "k": 0.032211672464252654,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 250.0,
+   "allowable_basis": "7075 bearing allowable 250 (TRIG-FIX, DESIGN_LOCK 3)",
+   "material": "7075-T6",
+   "source_file": "docs/twin/hand_rows.json",
+   "source_key": "rows[id='trigger_halves_bore_bearing'] (k, cases)",
+   "tag": "hand (assumed model) on simulated latch statics",
+   "valid_for": "latched (string held by the nut) and the trigger pull: TRIG-HW latched statics scaled by the string force on the nut",
+   "active": true,
+   "derive": {
+    "kind": "twin12_hand",
+    "id": "trigger_halves_bore_bearing"
+   },
+   "note": "sigma = (R / F) F * (4/pi) / (d w). Both 5.25 halves."
+  }
+ ],
+ "covers": {
+  "Midarm (PlateMidarmV2 pair, Tilt1, Tilt2)": [
+   "^PlateMidarmV2(_M)?$"
+  ],
+  "Lever: crank and grip (PlateArm pair, ArmSpacer, lever pivot pin)": [
+   "^PlateArm(_ ?M)?$",
+   "^3x33 Dowel$"
+  ],
+  "Slotted body plates (slot flanks)": [
+   "^(Mirror)?SliderBody_(MidPlate2|MidPlateV2|OutPlateV2)$"
+  ]
+ },
+ "no_model": [
+  {
+   "part": "Riser and limb pocket, limb retainers and their screws",
+   "cad_products": [],
+   "reason": "no snapshot gives the riser pocket walls or where the retainer post (\u00d89.7, CAD-B CylLimbRetainerStock D1@Sketch2 4.85 / D4@Sketch2 30.1) is held in the riser, so the post span, the pocket bearing area and the screw group cannot be read; left out (acceptance: no dimension typed without a snapshot)",
+   "follow_up": null
+  },
+  {
+   "part": "Trigger pivot holes in the body plates",
+   "cad_products": [],
+   "reason": "the plate stack each pivot pin is bonded into (OutPlateV2, MidPlate2, MidPlateV2 steps per pin) is not tabulated per pin in a snapshot; TRIG-HW section 5 gives <= 109 MPa at 600 N vs 250 (sear pin on the 2 mm MidPlateV2)",
+   "follow_up": null
+  }
+ ]
+}
