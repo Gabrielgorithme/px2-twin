@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -791,6 +792,106 @@ def T41_one_failing_or_hanging_shard_fails_the_whole_full_suite():
     assert "timed out" in s["SLOW"]["decision_card"]["question"], s["SLOW"]["decision_card"]
     times = json.loads(c.text("suite_durations.json") or "{}")
     assert {"tests/test_ok.py", "tests/test_full_only.py", "tests/test_more3.py"} <= set(times), times
+
+
+def slow_suite(c: Ctx, seconds: int = 20) -> None:
+    """A full suite that takes `seconds` in the merge worktree and leaves one line per run in <root>/suite_runs.txt,
+    so tasks pile up behind a merge and the number of suite runs can be counted. The tasks of these tests have no
+    targeted tests: a targeted run would wait behind the suite (TEST_LOCK) and the tasks would arrive one by one."""
+    open(os.path.join(c.main, "tests", "test_slow_merge.py"), "w", newline="\n").write(
+        "import os, time\ndef test_slow_at_merge():\n    if os.path.basename(os.getcwd()) == 'merge':\n"
+        "        open(os.path.join(os.environ['PX2_ROOT'], 'suite_runs.txt'), 'a').write('run\\n')\n"
+        f"        time.sleep({seconds})\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "a full suite that is slow in the merge worktree")
+
+
+def suite_runs(c: Ctx) -> int:
+    p = os.path.join(c.root, "suite_runs.txt")
+    return len(open(p).read().split()) if os.path.exists(p) else 0
+
+
+@test
+def T42_tasks_waiting_to_merge_go_in_one_train_with_one_suite_run():
+    c = Ctx("t42", [task("A", tests=""), task("B", tests=""), task("C", tests="")],
+            {"A.builder": [W("a.txt")], "B.builder": [dict(W("b.txt"), sleep=3)], "C.builder": [dict(W("c.txt"), sleep=3)]},
+            audit_dir="ops/audits")
+    slow_suite(c)
+    rc, out = c.run("run", "--workers", "3", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done", "B": "done", "C": "done"}, (c.st(), out[-600:])
+    assert {"a.txt", "b.txt", "c.txt"} <= c.on_main(), c.on_main()
+    assert "merge train: B, C merged together" in out or "merge train: C, B merged together" in out, out[-900:]
+    assert suite_runs(c) == 2, f"A alone, then B and C together: 2 suite runs expected, got {suite_runs(c)}"
+    merges = git(c.main, "log", "--merges", "--format=%s").splitlines()
+    assert sorted(merges) == ["run2(A): task A", "run2(B): task B", "run2(C): task C"], merges      # one merge commit each
+    assert {"ops/audits/A.1.md", "ops/audits/B.1.md", "ops/audits/C.1.md"} <= c.on_main(), c.on_main()
+    for k in "ABC":
+        assert f"{k} merged into main" in out, out[-900:]
+    assert git(c.main, "status", "--porcelain") == "", "main is not clean after the train"
+
+
+@test
+def T43_a_train_that_fails_sends_back_only_the_task_that_broke_it():
+    c = Ctx("t43", [task("A", tests=""), task("GOOD", tests=""), task("BAD", tests="")],
+            {"A.builder": [W("a.txt")], "GOOD.builder": [dict(W("good.txt"), sleep=3)],
+             "BAD.builder": [dict(W("bad.txt"), sleep=3), {"sleep": 40}]})       # bad.txt fails tests/test_full_only.py
+    slow_suite(c)
+    p = c.bg("run", "--workers", "3", "--skip-preflight")
+    try:
+        assert wait_for(lambda: c.st().get("GOOD") == "done" and len(c.calls("BAD", "builder")) == 2, 240), c.st()
+        s = c.state()
+        note = s["BAD"]["rework_notes"]
+        assert note.startswith("Tests fail once your branch is merged with main (full suite); main was not changed:\n(Merge train: "), note[:300]
+        assert "test_no_bad" in note and "parallel shards" in note, note      # the suite's own output, as without a train
+        assert s["BAD"]["merge_fails"] == 1 and s["GOOD"]["merge_fails"] == 0, (s["BAD"]["merge_fails"], s["GOOD"]["merge_fails"])
+        assert len(c.calls("GOOD", "builder")) == 1 and len(c.calls("GOOD", "auditor")) == 1, "GOOD was sent back with BAD"
+        assert {"a.txt", "good.txt"} <= c.on_main() and "bad.txt" not in c.on_main(), c.on_main()
+        assert suite_runs(c) == 3, f"A, the train GOOD+BAD, then GOOD without BAD: 3 suite runs expected, got {suite_runs(c)}"
+    finally:
+        c.run("stop", "--now")
+        p.wait(timeout=120)
+
+
+@test
+def T44_a_task_that_conflicts_with_one_ahead_in_the_train_waits_and_is_judged_against_main():
+    c = Ctx("t44", [task("X", tests=""), task("A", tests=""), task("B", tests="")],
+            {"X.builder": [W("x.txt")], "A.builder": [dict(W("shared.txt"), sleep=2)],
+             "B.builder": [dict(W("shared.txt"), sleep=8), {"merge_main": True}]})
+    slow_suite(c)
+    rc, out = c.run("run", "--workers", "3", "--skip-preflight", timeout=300)
+    assert c.st() == {"X": "done", "A": "done", "B": "done"}, (c.st(), out[-600:])
+    assert "B does not merge on top of the tasks ahead of it" in out, out[-900:]
+    assert len(c.calls("B", "builder")) == 2 and len(c.calls("A", "builder")) == 1, "the conflict did not go to B alone"
+    assert c.state()["B"]["conflicts"] == 1, c.state()["B"]["conflicts"]
+
+
+@test
+def T45_the_number_of_shards_follows_free_memory_and_idle_cores():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run2_under_test", os.path.join(KIT, "run2.py"))
+    r2 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(r2)
+    s = dict(r2.DEFAULTS, suite_shards=3)
+    assert r2.pick_shards(s, (1.0, 2.0), 0.0)[0] == 3, "suite_shards_max 0 must keep the fixed number"
+    s["suite_shards_max"] = 6
+    n = lambda ram, commit, idle: r2.pick_shards(s, (ram, commit), idle)[0]
+    assert n(12.0, 40.0, 10.0) == 6, "an idle PC with free memory gets the maximum"
+    assert n(12.0, 9.0, 10.0) == 1, "SolidWorks or an FE run holds the commit: (9 - 6 reserve) / 2 GB a shard = 1"
+    assert n(12.0, 2.0, 10.0) == 1, "never less than one process"
+    assert n(3.5, 40.0, 10.0) == 2, "free RAM: (3.5 - 1 reserve) / 1 GB a shard = 2"
+    assert n(12.0, 40.0, 4.3) == 4, "one shard per idle core"
+    assert r2.pick_shards(s, None, None)[0] == 3, "memory not readable: the fixed number"
+    assert r2.pick_shards(s, (12.0, 40.0), None)[0] == 6
+    if os.name == "nt":
+        mem, idle = r2.free_memory_gb(), r2.idle_cores(0.2)
+        assert mem and 0 < mem[0] < 4096 and 0 < mem[1] < 4096, mem
+        assert idle is not None and 0 <= idle <= (os.cpu_count() or 1) + 0.5, idle
+    # end to end: the run reads the PC, never asks for more than the maximum, and says what it chose
+    c = Ctx("t45", [task("BAD")], {"BAD.builder": [W("bad.txt")]}, suite_shards=3, suite_shards_max=2,
+            suite_commit_reserve_gb=0.0, suite_ram_reserve_gb=0.0, suite_shard_commit_gb=0.1, suite_shard_ram_gb=0.1)
+    c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    card = c.state()["BAD"]["decision_card"]["recommendation"]
+    assert c.st() == {"BAD": "needs_human"} and "test_no_bad" in card, (c.st(), card)
+    assert re.search(r"full suite in [12] parallel shards .*of at most 2\)", card), card
 
 
 def main() -> int:
