@@ -1,0 +1,1909 @@
+{
+ "note": "Model (assumed): the wing plate, z 12.9-18.0, plan outline from `wing_geom.py` with the knob slot through it, fused\nto the joggle that carries it into the central block: the CAD section of the Tensioner at x -205 (S-bend to the\ncentral block, z 17.9-23), cut at y 7.0 and extruded along x over the joggle span x -216.54 .. -199.5 (where the\ncentral block stands above the wing in the CAD). The cut face y 7.0 is fixed. A 2 mm 45-degree plan blend is added where\nthe joggle's front end meets the wing's inner edge (the CAD blends it). Plate chamfers (1.0 x 45) are not modelled.\n6061-T6, E 68.9 GPa, nu 0.33 (assumed handbook values).",
+ "runs": [
+  {
+   "label": "today wing, knob (a)",
+   "knob": [
+    -188.187,
+    27.677
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": null,
+   "n_tet": 124408,
+   "secs": 110.6,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 285.4,
+      "at": [
+       -194.58,
+       28.81,
+       17.79
+      ],
+      "s1_per_kN": 297.41
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 367.38,
+      "at": [
+       -202.19,
+       16.24,
+       18.55
+      ],
+      "s1_per_kN": 423.74
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 297.37,
+      "at": [
+       -186.58,
+       25.09,
+       17.79
+      ],
+      "s1_per_kN": 309.53
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 810.56,
+      "at": [
+       -199.5,
+       15.12,
+       17.03
+      ],
+      "s1_per_kN": 620.78
+     },
+     "solver": "mkl-pardiso (SPD)",
+     "max_disp_um_per_kN": 397.18,
+     "dir": [
+      0.7213,
+      0.6926
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 252.67,
+      "at": [
+       -194.58,
+       28.81,
+       17.79
+      ],
+      "s1_per_kN": 263.23
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 242.92,
+      "at": [
+       -202.19,
+       16.16,
+       18.59
+      ],
+      "s1_per_kN": 286.82
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 256.03,
+      "at": [
+       -186.58,
+       25.09,
+       17.79
+      ],
+      "s1_per_kN": 267.11
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 396.06,
+      "at": [
+       -199.5,
+       14.96,
+       17.25
+      ],
+      "s1_per_kN": 446.15
+     },
+     "solver": "mkl-pardiso (SPD)",
+     "max_disp_um_per_kN": 420.55,
+     "dir": [
+      0.8826,
+      0.4701
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "(b) widened wing, knob (b)",
+   "knob": [
+    -190.5,
+    38.5
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": null,
+   "n_tet": 150735,
+   "secs": 158.5,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 149.78,
+      "at": [
+       -196.88,
+       39.05,
+       18.0
+      ],
+      "s1_per_kN": 150.17
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 460.02,
+      "at": [
+       -216.21,
+       17.9,
+       18.0
+      ],
+      "s1_per_kN": 624.1
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 174.9,
+      "at": [
+       -188.23,
+       36.47,
+       18.0
+      ],
+      "s1_per_kN": 174.85
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 662.83,
+      "at": [
+       -199.5,
+       14.96,
+       17.25
+      ],
+      "s1_per_kN": 337.19
+     },
+     "solver": "mkl-pardiso (SPD)",
+     "max_disp_um_per_kN": 641.45,
+     "dir": [
+      0.7533,
+      0.6577
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 151.06,
+      "at": [
+       -213.97,
+       21.01,
+       18.0
+      ],
+      "s1_per_kN": 142.8
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 698.81,
+      "at": [
+       -216.32,
+       18.0,
+       17.78
+      ],
+      "s1_per_kN": 986.14
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 142.54,
+      "at": [
+       -191.41,
+       41.41,
+       18.0
+      ],
+      "s1_per_kN": 142.64
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 689.8,
+      "at": [
+       -199.5,
+       15.03,
+       17.6
+      ],
+      "s1_per_kN": 471.24
+     },
+     "solver": "mkl-pardiso (SPD)",
+     "max_disp_um_per_kN": 505.18,
+     "dir": [
+      0.9213,
+      0.3889
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "new wing, knob F (forward end)",
+   "knob": [
+    -189.98,
+    38.38
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": null,
+   "n_tet": 139607,
+   "secs": 150.7,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 193.86,
+      "at": [
+       -188.57,
+       34.07,
+       18.0
+      ],
+      "s1_per_kN": 182.86
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 341.78,
+      "at": [
+       -214.97,
+       17.18,
+       18.18
+      ],
+      "s1_per_kN": 366.61
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 287.15,
+      "at": [
+       -187.73,
+       36.32,
+       17.79
+      ],
+      "s1_per_kN": 288.84
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 663.47,
+      "at": [
+       -199.5,
+       14.96,
+       17.25
+      ],
+      "s1_per_kN": 332.97
+     },
+     "solver": "mkl-pardiso (SPD)",
+     "max_disp_um_per_kN": 697.25,
+     "dir": [
+      0.7518,
+      0.6594
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 212.6,
+      "at": [
+       -215.12,
+       21.08,
+       18.0
+      ],
+      "s1_per_kN": 212.61
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 540.11,
+      "at": [
+       -215.48,
+       17.9,
+       18.0
+      ],
+      "s1_per_kN": 578.03
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 281.54,
+      "at": [
+       -188.33,
+       35.81,
+       17.79
+      ],
+      "s1_per_kN": 281.34
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 734.02,
+      "at": [
+       -199.5,
+       14.96,
+       17.25
+      ],
+      "s1_per_kN": 476.82
+     },
+     "solver": "mkl-pardiso (SPD)",
+     "max_disp_um_per_kN": 810.84,
+     "dir": [
+      0.9202,
+      0.3913
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "new wing, knob (b)",
+   "knob": [
+    -190.5,
+    38.5
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": null,
+   "n_tet": 140757,
+   "secs": 129.2,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 196.48,
+      "at": [
+       -188.72,
+       34.36,
+       18.0
+      ],
+      "s1_per_kN": 187.34
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 348.68,
+      "at": [
+       -215.42,
+       17.18,
+       18.18
+      ],
+      "s1_per_kN": 371.77
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 277.16,
+      "at": [
+       -187.78,
+       36.26,
+       17.58
+      ],
+      "s1_per_kN": 278.14
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 660.27,
+      "at": [
+       -199.5,
+       14.96,
+       17.25
+      ],
+      "s1_per_kN": 327.64
+     },
+     "solver": "mkl-pardiso (SPD)",
+     "max_disp_um_per_kN": 698.3,
+     "dir": [
+      0.7533,
+      0.6577
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 214.6,
+      "at": [
+       -215.12,
+       21.08,
+       18.0
+      ],
+      "s1_per_kN": 214.61
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 545.13,
+      "at": [
+       -215.48,
+       17.9,
+       18.0
+      ],
+      "s1_per_kN": 585.29
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 267.28,
+      "at": [
+       -188.27,
+       35.86,
+       17.58
+      ],
+      "s1_per_kN": 267.57
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 733.82,
+      "at": [
+       -199.5,
+       14.96,
+       17.25
+      ],
+      "s1_per_kN": 430.77
+     },
+     "solver": "mkl-pardiso (SPD)",
+     "max_disp_um_per_kN": 809.27,
+     "dir": [
+      0.9213,
+      0.3889
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "new wing, knob C ((c) setting)",
+   "knob": [
+    -196.9545,
+    39.9895
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": null,
+   "n_tet": 137451,
+   "secs": 122.6,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 297.84,
+      "at": [
+       -203.68,
+       39.71,
+       18.0
+      ],
+      "s1_per_kN": 299.1
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 557.31,
+      "at": [
+       -215.48,
+       17.9,
+       18.0
+      ],
+      "s1_per_kN": 601.16
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 213.69,
+      "at": [
+       -194.42,
+       42.53,
+       17.81
+      ],
+      "s1_per_kN": 153.27
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 1000.16,
+      "at": [
+       -199.5,
+       14.96,
+       17.25
+      ],
+      "s1_per_kN": 424.58
+     },
+     "solver": "mkl-pardiso (SPD)",
+     "max_disp_um_per_kN": 899.39,
+     "dir": [
+      0.7703,
+      0.6377
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 289.88,
+      "at": [
+       -215.12,
+       21.08,
+       18.0
+      ],
+      "s1_per_kN": 289.83
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 704.03,
+      "at": [
+       -215.48,
+       17.9,
+       18.0
+      ],
+      "s1_per_kN": 753.15
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 243.12,
+      "at": [
+       -194.42,
+       42.53,
+       17.81
+      ],
+      "s1_per_kN": 197.22
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 989.8,
+      "at": [
+       -199.5,
+       15.03,
+       17.6
+      ],
+      "s1_per_kN": 576.79
+     },
+     "solver": "mkl-pardiso (SPD)",
+     "max_disp_um_per_kN": 807.13,
+     "dir": [
+      0.9334,
+      0.3588
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "new wing, knob L (leg end)",
+   "knob": [
+    -201.39275705,
+    37.68692005
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": null,
+   "n_tet": 141541,
+   "secs": 129.6,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 226.89,
+      "at": [
+       -215.09,
+       21.16,
+       18.0
+      ],
+      "s1_per_kN": 226.87
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 571.47,
+      "at": [
+       -215.48,
+       17.9,
+       18.0
+      ],
+      "s1_per_kN": 611.59
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 248.37,
+      "at": [
+       -203.09,
+       40.22,
+       17.79
+      ],
+      "s1_per_kN": 272.87
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 818.86,
+      "at": [
+       -199.5,
+       14.96,
+       17.25
+      ],
+      "s1_per_kN": 407.94
+     },
+     "solver": "mkl-pardiso (SPD)",
+     "max_disp_um_per_kN": 756.61,
+     "dir": [
+      0.774,
+      0.6332
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 238.51,
+      "at": [
+       -215.09,
+       21.16,
+       18.0
+      ],
+      "s1_per_kN": 238.45
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 569.77,
+      "at": [
+       -215.48,
+       17.9,
+       18.0
+      ],
+      "s1_per_kN": 611.4
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 185.34,
+      "at": [
+       -198.21,
+       35.9,
+       16.19
+      ],
+      "s1_per_kN": 185.44
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 902.04,
+      "at": [
+       -199.5,
+       15.03,
+       17.8
+      ],
+      "s1_per_kN": 600.27
+     },
+     "solver": "mkl-pardiso (SPD)",
+     "max_disp_um_per_kN": 532.64,
+     "dir": [
+      0.9318,
+      0.3629
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "today wing, knob (a)",
+   "knob": [
+    -188.187,
+    27.677
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": 14.5,
+   "n_tet": 129668,
+   "secs": 120.5,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 287.64,
+      "at": [
+       -194.58,
+       28.81,
+       17.79
+      ],
+      "s1_per_kN": 299.78
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 361.65,
+      "at": [
+       -212.28,
+       14.46,
+       17.49
+      ],
+      "s1_per_kN": 316.37
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 294.22,
+      "at": [
+       -186.58,
+       25.09,
+       17.79
+      ],
+      "s1_per_kN": 306.18
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 547.91,
+      "at": [
+       -199.37,
+       17.16,
+       18.0
+      ],
+      "s1_per_kN": 753.79
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 5.472938526591664e-11,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 300.76,
+     "dir": [
+      0.7213,
+      0.6926
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 254.6,
+      "at": [
+       -194.58,
+       28.81,
+       17.79
+      ],
+      "s1_per_kN": 265.25
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 227.77,
+      "at": [
+       -203.2,
+       14.35,
+       17.53
+      ],
+      "s1_per_kN": 217.17
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 254.37,
+      "at": [
+       -186.58,
+       25.09,
+       17.79
+      ],
+      "s1_per_kN": 265.33
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 459.57,
+      "at": [
+       -199.37,
+       17.16,
+       18.0
+      ],
+      "s1_per_kN": 572.6
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 4.153723851210537e-11,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 324.56,
+     "dir": [
+      0.8826,
+      0.4701
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "(b) widened wing, knob (b)",
+   "knob": [
+    -190.5,
+    38.5
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": 14.5,
+   "n_tet": 156558,
+   "secs": 170.6,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 4414.71,
+      "at": [
+       -198.74,
+       21.13,
+       12.9
+      ],
+      "s1_per_kN": 2340.01
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 78507.34,
+      "at": [
+       -216.54,
+       18.3,
+       14.18
+      ],
+      "s1_per_kN": 79835.39
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 1914.48,
+      "at": [
+       -190.56,
+       41.55,
+       16.3
+      ],
+      "s1_per_kN": 1354.79
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 494561.97,
+      "at": [
+       -199.38,
+       17.91,
+       12.9
+      ],
+      "s1_per_kN": 456777.01
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 2508.385400858568,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 294104067317972.44,
+     "dir": [
+      0.7533,
+      0.6577
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 1278.79,
+      "at": [
+       -198.23,
+       21.09,
+       12.9
+      ],
+      "s1_per_kN": 736.58
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 24046.18,
+      "at": [
+       -216.54,
+       18.3,
+       14.18
+      ],
+      "s1_per_kN": 22910.35
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 626.65,
+      "at": [
+       -187.69,
+       37.32,
+       15.03
+      ],
+      "s1_per_kN": 470.88
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 151005.96,
+      "at": [
+       -199.5,
+       18.0,
+       15.87
+      ],
+      "s1_per_kN": 314947.75
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 709.1977140269453,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 100326933793322.45,
+     "dir": [
+      0.9213,
+      0.3889
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "new wing, knob F (forward end)",
+   "knob": [
+    -189.98,
+    38.38
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": 14.5,
+   "n_tet": 144235,
+   "secs": 137.7,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 193.11,
+      "at": [
+       -188.57,
+       34.07,
+       18.0
+      ],
+      "s1_per_kN": 182.29
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 300.0,
+      "at": [
+       -203.42,
+       14.35,
+       17.53
+      ],
+      "s1_per_kN": 275.27
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 286.1,
+      "at": [
+       -187.73,
+       36.32,
+       18.0
+      ],
+      "s1_per_kN": 290.8
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 324.71,
+      "at": [
+       -200.04,
+       14.35,
+       17.53
+      ],
+      "s1_per_kN": 281.05
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 1.2187874342084698e-10,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 510.07,
+     "dir": [
+      0.7518,
+      0.6594
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 183.68,
+      "at": [
+       -189.78,
+       33.77,
+       18.0
+      ],
+      "s1_per_kN": 174.29
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 410.71,
+      "at": [
+       -216.09,
+       16.09,
+       18.62
+      ],
+      "s1_per_kN": 420.68
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 281.13,
+      "at": [
+       -188.33,
+       35.81,
+       17.79
+      ],
+      "s1_per_kN": 283.01
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 506.51,
+      "at": [
+       -199.63,
+       13.67,
+       17.75
+      ],
+      "s1_per_kN": 285.71
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 1.5254838770727632e-10,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 592.61,
+     "dir": [
+      0.9202,
+      0.3913
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "new wing, knob (b)",
+   "knob": [
+    -190.5,
+    38.5
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": 14.5,
+   "n_tet": 145343,
+   "secs": 135.6,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 196.26,
+      "at": [
+       -188.67,
+       34.34,
+       18.0
+      ],
+      "s1_per_kN": 186.78
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 288.05,
+      "at": [
+       -203.42,
+       14.35,
+       17.53
+      ],
+      "s1_per_kN": 283.45
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 279.35,
+      "at": [
+       -187.92,
+       36.13,
+       17.58
+      ],
+      "s1_per_kN": 279.46
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 307.27,
+      "at": [
+       -199.5,
+       14.31,
+       17.54
+      ],
+      "s1_per_kN": 272.17
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 1.211990333336923e-10,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 510.51,
+     "dir": [
+      0.7533,
+      0.6577
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 184.62,
+      "at": [
+       -189.65,
+       33.99,
+       18.0
+      ],
+      "s1_per_kN": 175.75
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 414.51,
+      "at": [
+       -216.09,
+       16.09,
+       18.62
+      ],
+      "s1_per_kN": 426.46
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 270.81,
+      "at": [
+       -188.4,
+       35.77,
+       17.58
+      ],
+      "s1_per_kN": 271.39
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 512.29,
+      "at": [
+       -199.63,
+       13.67,
+       17.75
+      ],
+      "s1_per_kN": 282.78
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 1.5385399383701984e-10,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 591.07,
+     "dir": [
+      0.9213,
+      0.3889
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "new wing, knob C ((c) setting)",
+   "knob": [
+    -196.9545,
+    39.9895
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": 14.5,
+   "n_tet": 142058,
+   "secs": 148.6,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 295.6,
+      "at": [
+       -203.63,
+       39.76,
+       18.0
+      ],
+      "s1_per_kN": 298.51
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 483.12,
+      "at": [
+       -202.3,
+       14.35,
+       17.53
+      ],
+      "s1_per_kN": 461.27
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 217.44,
+      "at": [
+       -194.53,
+       42.56,
+       18.0
+      ],
+      "s1_per_kN": 152.4
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 552.44,
+      "at": [
+       -200.04,
+       14.35,
+       17.53
+      ],
+      "s1_per_kN": 298.13
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 1.0080773926595097e-10,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 643.24,
+     "dir": [
+      0.7703,
+      0.6377
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 270.68,
+      "at": [
+       -203.41,
+       39.97,
+       18.0
+      ],
+      "s1_per_kN": 271.26
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 571.87,
+      "at": [
+       -216.54,
+       14.59,
+       17.99
+      ],
+      "s1_per_kN": 534.34
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 240.76,
+      "at": [
+       -194.53,
+       42.56,
+       18.0
+      ],
+      "s1_per_kN": 196.74
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 672.97,
+      "at": [
+       -199.5,
+       14.77,
+       17.7
+      ],
+      "s1_per_kN": 358.92
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 9.254575549124594e-11,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 581.32,
+     "dir": [
+      0.9334,
+      0.3588
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "new wing, knob L (leg end)",
+   "knob": [
+    -201.39275705,
+    37.68692005
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": 14.5,
+   "n_tet": 146530,
+   "secs": 217.9,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 176.64,
+      "at": [
+       -215.09,
+       21.16,
+       18.0
+      ],
+      "s1_per_kN": 176.64
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 431.42,
+      "at": [
+       -216.09,
+       16.16,
+       18.59
+      ],
+      "s1_per_kN": 445.6
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 246.36,
+      "at": [
+       -203.09,
+       40.22,
+       17.79
+      ],
+      "s1_per_kN": 256.05
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 510.55,
+      "at": [
+       -199.5,
+       14.31,
+       17.54
+      ],
+      "s1_per_kN": 260.85
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 9.258901924261076e-11,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 528.18,
+     "dir": [
+      0.774,
+      0.6332
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 176.4,
+      "at": [
+       -215.09,
+       21.16,
+       18.0
+      ],
+      "s1_per_kN": 176.34
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 513.2,
+      "at": [
+       -216.54,
+       14.58,
+       17.78
+      ],
+      "s1_per_kN": 477.61
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 185.85,
+      "at": [
+       -198.21,
+       35.9,
+       16.19
+      ],
+      "s1_per_kN": 181.43
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 551.05,
+      "at": [
+       -199.5,
+       14.76,
+       17.7
+      ],
+      "s1_per_kN": 365.25
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 8.376821426073512e-11,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 379.05,
+     "dir": [
+      0.9318,
+      0.3629
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "new wing R9.45, knob F (forward end)",
+   "knob": [
+    -189.98,
+    38.38
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": 14.5,
+   "n_tet": 157989,
+   "secs": 232.6,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 154.33,
+      "at": [
+       -188.8,
+       33.99,
+       18.0
+      ],
+      "s1_per_kN": 145.82
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 327.04,
+      "at": [
+       -202.53,
+       14.35,
+       17.53
+      ],
+      "s1_per_kN": 279.95
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 210.36,
+      "at": [
+       -187.66,
+       36.4,
+       17.58
+      ],
+      "s1_per_kN": 210.89
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 307.07,
+      "at": [
+       -199.95,
+       14.26,
+       17.56
+      ],
+      "s1_per_kN": 290.07
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 1.2924238907482569e-10,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 512.6,
+     "dir": [
+      0.7518,
+      0.6594
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 150.24,
+      "at": [
+       -215.3,
+       21.02,
+       18.0
+      ],
+      "s1_per_kN": 150.15
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 444.4,
+      "at": [
+       -202.53,
+       14.35,
+       17.53
+      ],
+      "s1_per_kN": 433.6
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 207.95,
+      "at": [
+       -188.33,
+       35.81,
+       17.58
+      ],
+      "s1_per_kN": 208.87
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 508.43,
+      "at": [
+       -199.72,
+       13.57,
+       17.78
+      ],
+      "s1_per_kN": 273.1
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 1.6444110095676863e-10,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 598.18,
+     "dir": [
+      0.9202,
+      0.3913
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "new wing R9.45, knob (b)",
+   "knob": [
+    -190.5,
+    38.5
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": 14.5,
+   "n_tet": 154653,
+   "secs": 186.4,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 155.83,
+      "at": [
+       -188.94,
+       34.26,
+       18.0
+      ],
+      "s1_per_kN": 147.26
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 313.37,
+      "at": [
+       -202.53,
+       14.35,
+       17.53
+      ],
+      "s1_per_kN": 281.11
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 207.71,
+      "at": [
+       -187.95,
+       36.11,
+       17.58
+      ],
+      "s1_per_kN": 206.09
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 335.04,
+      "at": [
+       -200.04,
+       14.35,
+       17.53
+      ],
+      "s1_per_kN": 326.11
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 1.309259950849388e-10,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 515.89,
+     "dir": [
+      0.7533,
+      0.6577
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 151.72,
+      "at": [
+       -215.46,
+       21.19,
+       18.0
+      ],
+      "s1_per_kN": 151.73
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 421.38,
+      "at": [
+       -202.53,
+       14.35,
+       17.53
+      ],
+      "s1_per_kN": 435.86
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 200.86,
+      "at": [
+       -188.76,
+       35.58,
+       17.36
+      ],
+      "s1_per_kN": 199.78
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 521.96,
+      "at": [
+       -199.72,
+       13.57,
+       17.78
+      ],
+      "s1_per_kN": 275.39
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 1.6986529687838253e-10,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 601.07,
+     "dir": [
+      0.9213,
+      0.3889
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "new wing R9.45, knob C ((c) setting)",
+   "knob": [
+    -196.9545,
+    39.9895
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": 14.5,
+   "n_tet": 151652,
+   "secs": 178.2,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 212.8,
+      "at": [
+       -203.82,
+       39.53,
+       18.0
+      ],
+      "s1_per_kN": 213.76
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 519.92,
+      "at": [
+       -204.21,
+       14.46,
+       17.49
+      ],
+      "s1_per_kN": 471.58
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 170.53,
+      "at": [
+       -194.53,
+       42.56,
+       18.0
+      ],
+      "s1_per_kN": 111.57
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 543.01,
+      "at": [
+       -200.04,
+       14.35,
+       17.53
+      ],
+      "s1_per_kN": 298.16
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 1.0907876976541044e-10,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 656.18,
+     "dir": [
+      0.7703,
+      0.6377
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 201.46,
+      "at": [
+       -203.36,
+       40.02,
+       18.0
+      ],
+      "s1_per_kN": 201.84
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 574.54,
+      "at": [
+       -216.54,
+       14.61,
+       17.61
+      ],
+      "s1_per_kN": 550.97
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 212.33,
+      "at": [
+       -194.42,
+       42.53,
+       17.81
+      ],
+      "s1_per_kN": 163.28
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 653.53,
+      "at": [
+       -199.5,
+       14.61,
+       17.6
+      ],
+      "s1_per_kN": 363.86
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 9.536441954711785e-11,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 586.97,
+     "dir": [
+      0.9334,
+      0.3588
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": -0.0
+     }
+    }
+   }
+  },
+  {
+   "label": "new wing R9.45, knob L (leg end)",
+   "knob": [
+    -201.39275705,
+    37.68692005
+   ],
+   "h": 1.0,
+   "h_fine": 0.45,
+   "parts": [
+    "bearing",
+    "couple"
+   ],
+   "fill_y": 14.5,
+   "n_tet": 156109,
+   "secs": 247.2,
+   "cases": {
+    "brace": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 167.9,
+      "at": [
+       -215.49,
+       21.05,
+       18.0
+      ],
+      "s1_per_kN": 167.9
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 438.68,
+      "at": [
+       -216.09,
+       16.16,
+       18.59
+      ],
+      "s1_per_kN": 458.54
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 203.24,
+      "at": [
+       -203.09,
+       40.22,
+       17.79
+      ],
+      "s1_per_kN": 209.55
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 521.53,
+      "at": [
+       -199.86,
+       14.37,
+       17.52
+      ],
+      "s1_per_kN": 257.4
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 1.0163416280661109e-10,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 543.27,
+     "dir": [
+      0.774,
+      0.6332
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    },
+    "rear stop": {
+     "wing (> 4.5 mm from the knob axis, y >= 21)": {
+      "vm_per_kN": 165.41,
+      "at": [
+       -215.49,
+       21.05,
+       18.0
+      ],
+      "s1_per_kN": 165.41
+     },
+     "root: joggle and wing y < 21 (front corner left out)": {
+      "vm_per_kN": 511.9,
+      "at": [
+       -216.54,
+       14.6,
+       17.6
+      ],
+      "s1_per_kN": 480.24
+     },
+     "bearing zone (< 4.5 mm from the knob axis)": {
+      "vm_per_kN": 172.36,
+      "at": [
+       -198.2,
+       35.91,
+       15.41
+      ],
+      "s1_per_kN": 177.64
+     },
+     "joggle front corner (modelling cusp, information only)": {
+      "vm_per_kN": 533.49,
+      "at": [
+       -199.5,
+       14.76,
+       17.7
+      ],
+      "s1_per_kN": 370.02
+     },
+     "solver": "mkl-pardiso (symmetric indefinite)",
+     "solver_info": {
+      "rel_residual_free": 9.046107105651185e-11,
+      "negative_pivots": 0
+     },
+     "max_disp_um_per_kN": 391.96,
+     "dir": [
+      0.9318,
+      0.3629
+     ],
+     "applied_check": {
+      "F_along_d": 1000.0,
+      "Fz": 0.0
+     }
+    }
+   }
+  }
+ ]
+}

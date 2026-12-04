@@ -1,0 +1,257 @@
+"""TWIN-1: run a named build (data/twin/builds/<name>.json) through every registered sim in one call.
+
+A build is what a preset cannot hold: the cam (STR-14's cam D enters only as ``cam_polylines``), the string path
+(length kink), the nock and nut kinks, the latched string x, the final trigger's latch spec, the bolts and EA.
+``run_build`` runs the SAME sim modules as ``TwinEngine`` in its DAG order (``execution_order``), passing each sim its
+inputs from the definition, then the engine's ``target_checks`` and summary, and returns a ``TwinResult``. It
+computes nothing itself (TWIN-PLAN 3.2 rule 1): every number comes from a sim in ``px2_twin/sims``. TwinEngine is
+not edited.
+
+What each sim gets beyond ``run(design, cad, upstream)``:
+- draw_force: ``_solve(..., probe_string_xs=[latched x], length_kink_y, cam_polylines)``, the call STR-03's
+  ``cam_variants.solve`` makes (its probe is the latched nut force);
+- shot_dynamics: ``run(..., nock_kink_y, length_kink_y, ea_n, nut_kink, cam_polylines)``, BAL-04's inputs, with the
+  definition's latched x handed to it as latch_contact's first trigger_pull frame (the sim reads the shot start
+  there; the latch sim's own latched x is reported beside it as a seam);
+- every other sim: ``run(design, cad, upstream)`` with draw_force's cam-D output upstream (none re-solves
+  draw_force on its own; checked for TWIN-1).
+Besides the DAG, the hook-held cocking (STR-03's hand force, string on the hook plates) is solved with
+``string_opt.cam_variants.hand_on_hooks`` and reported in ``summary['build']['hooks']``.
+
+Disk cache: ``scratch/twin_cache/<name>_<key>.json``, key = sha256 of the definition, the latch spec, the preset,
+the snapshot and the sim versions.
+
+    python -m px2_twin.twin.build p2_pick            # warms the cache, prints a summary
+    python -m px2_twin.twin.build p2_pick --no-cache
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import time
+from pathlib import Path
+from typing import Any
+
+from px2_twin.core.cad_import import load_snapshot
+from px2_twin.core.engine import TwinEngine, _build_summary, load_preset
+from px2_twin.core.paths import PRESETS_DIR
+from px2_twin.core.schema import CadSnapshot, CheckResult, DesignSpec, TwinResult
+from px2_twin.core.targets import target_checks
+
+REPO = Path(__file__).resolve().parents[2]
+BUILDS_DIR = REPO / "data" / "twin" / "builds"
+CACHE_DIR = REPO / "scratch" / "twin_cache"
+BUILD_VERSION = "1.0.0"  # TWIN-1
+
+
+def _sha(obj: Any) -> str:
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")).hexdigest()
+
+
+def list_builds() -> list[str]:
+    return sorted(p.stem for p in BUILDS_DIR.glob("*.json") if not p.stem.endswith("_latch_spec"))
+
+
+def load_definition(name: str) -> dict[str, Any]:
+    p = BUILDS_DIR / f"{name}.json"
+    if not p.exists():
+        raise FileNotFoundError(f"Build definition not found: {p}")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def _v(defn: dict[str, Any], key: str) -> Any:
+    return defn[key]["value"]
+
+
+def _spec_path(defn: dict[str, Any]) -> Path | None:
+    f = (defn.get("latch") or {}).get("profile_spec_file")
+    if not f:
+        return None
+    p = Path(f)
+    return p if p.is_absolute() else REPO / p
+
+
+def build_design(defn: dict[str, Any]) -> DesignSpec:
+    """The preset with the definition's latch (the final trigger) written into a copy. Bow side untouched."""
+    d = load_preset(_v(defn, "preset")).model_copy(deep=True)
+    lt = defn.get("latch") or {}
+    if lt:
+        base = load_preset(lt["base"]) if lt.get("base") else None
+        for k in lt.get("copy_fields", []):
+            setattr(d.latch, k, getattr(base.latch, k))
+        for k in lt.get("copy_solver_fields", []):
+            setattr(d.solver, k, getattr(base.solver, k))
+        sp = _spec_path(defn)
+        if sp is not None:
+            d.latch.profile_spec_file = str(sp)
+        if lt.get("nut_pivot_B") is not None:
+            d.latch.nut_pivot_B = tuple(float(v) for v in lt["nut_pivot_B"])
+        for k in ("mu_st", "nut_material_E_MPa", "nut_material_name", "sear_material_name", "nut_yield_MPa"):
+            if k in lt:
+                setattr(d.latch, k, lt[k])
+    return DesignSpec.model_validate(d.model_dump())
+
+
+def cam_polylines(defn: dict[str, Any], design: DesignSpec):
+    cam = defn.get("cam") or {}
+    if cam.get("value") is None:
+        return None
+    if cam.get("value") != "D":
+        raise ValueError(f"cam {cam.get('value')!r}: only STR-14's cam D has a builder")
+    from px2_twin.sims.string_opt.build_pick import cam_polylines_d
+
+    return cam_polylines_d(design.solver.cam_polyline_step_mm)
+
+
+def cache_key(name: str, defn: dict[str, Any], engine: TwinEngine) -> str:
+    sp = _spec_path(defn)
+    preset = PRESETS_DIR / f"{_v(defn, 'preset')}.json"
+    snap = load_snapshot(_v(defn, "cad_snapshot"))
+    return _sha({
+        "build": name, "build_version": BUILD_VERSION, "definition": defn,
+        "latch_spec": hashlib.sha256(sp.read_bytes()).hexdigest() if sp else None,
+        "base_preset": (hashlib.sha256((PRESETS_DIR / f"{defn['latch']['base']}.json").read_bytes()).hexdigest()
+                        if (defn.get("latch") or {}).get("base") else None),
+        "preset": hashlib.sha256(preset.read_bytes()).hexdigest(),
+        "cad": _sha(snap.model_dump()),
+        "sims": {n: s.version for n, s in sorted(engine.sims.items())},
+    })
+
+
+def _latched_shim(x: float, lc_out: Any) -> dict[str, Any]:
+    """latch_contact as shot_dynamics reads it (first trigger_pull frame), with the definition's latched x and the
+    latch sim's own string z when it has one."""
+    z = None
+    if lc_out is not None:
+        lc = lc_out.model_dump() if hasattr(lc_out, "model_dump") else lc_out
+        fr = [f for f in lc.get("frames", []) if f.get("phase") == "trigger_pull"]
+        if fr and fr[0].get("string_B"):
+            z = float(fr[0]["string_B"][1])
+    return {"frames": [{"phase": "trigger_pull", "string_B": [float(x), z if z is not None else float("nan")]}]}
+
+
+def _latch_x_of(lc_out: Any) -> float | None:
+    if lc_out is None:
+        return None
+    lc = lc_out.model_dump() if hasattr(lc_out, "model_dump") else lc_out
+    fr = [f for f in lc.get("frames", []) if f.get("phase") == "trigger_pull"]
+    return float(fr[0]["string_B"][0]) if fr and fr[0].get("string_B") else None
+
+
+def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadSnapshot) -> TwinResult:
+    design = build_design(defn)
+    polys = cam_polylines(defn, design)
+    lky = float(_v(defn, "length_kink_y"))
+    x_lat = float(_v(defn, "latched_x_B"))
+    order = engine.execution_order()
+    outputs: dict[str, Any] = {}
+    all_checks: list[CheckResult] = []
+    timings_ms: dict[str, float] = {}
+    extra: dict[str, Any] = {}
+    for sim_name in order:
+        sim = engine.sims[sim_name]
+        upstream = {d: outputs[d] for d in sim.requires}
+        t0 = time.perf_counter()
+        if sim_name == "draw_force":
+            out, checks, probes, _ = sim._solve(design, cad, probe_string_xs=[x_lat], length_kink_y=lky,
+                                                cam_polylines=polys)
+            p = probes[0] if probes else None
+            extra["latched_probe"] = None if p is None else {
+                "string_x_B": x_lat, "hook_N": float(p.hook_N), "Tp_N": float(p.Tp_N), "Ts_N": float(p.Ts_N),
+                "dU_J": float(p.U_J) - float(out.brace.U_J), "strain_total_pct": p.strain_total_pct}
+        elif sim_name == "shot_dynamics":
+            up = dict(upstream)
+            up["latch_contact"] = _latched_shim(x_lat, upstream.get("latch_contact"))
+            out, checks = sim.run(design, cad, up, nock_kink_y=float(_v(defn, "nock_kink_y")), length_kink_y=lky,
+                                  bolts_gr=tuple(float(g) for g in _v(defn, "bolts_gr")),
+                                  ea_n=float(_v(defn, "ea_kN")) * 1e3, nut_kink=float(_v(defn, "nut_kink_y")),
+                                  cam_polylines=polys)
+        else:
+            out, checks = sim.run(design, cad, upstream)
+        timings_ms[sim_name] = round((time.perf_counter() - t0) * 1000.0, 2)
+        outputs[sim_name] = out
+        all_checks.extend(checks)
+    all_checks.extend(target_checks(design, outputs))
+
+    t0 = time.perf_counter()
+    from px2_twin.sims.string_opt.cam_variants import hand_on_hooks
+
+    hooks = hand_on_hooks(design, cad, polys, float(_v(defn, "hook_kink_y")), length_kink_y=lky)
+    timings_ms["hooks (string_opt.cam_variants.hand_on_hooks)"] = round((time.perf_counter() - t0) * 1000.0, 2)
+
+    sims_dump = {n: outputs[n].model_dump() for n in order}
+    summary = _build_summary(sims_dump, all_checks)
+    df = outputs["draw_force"]
+    lc_x = _latch_x_of(outputs.get("latch_contact"))
+    summary["build"] = {
+        "name": name, "build_version": BUILD_VERSION, "label": defn.get("label"),
+        "definition": f"data/twin/builds/{name}.json",
+        "sim_versions": {n: engine.sims[n].version for n in order},
+        "inputs": {k: defn[k] for k in ("preset", "cad_snapshot", "cam", "length_kink_y", "nock_kink_y", "nut_kink_y",
+                                         "latched_x_B", "hook_kink_y", "bolts_gr", "ea_kN") if k in defn},
+        "latch": {k: v for k, v in (defn.get("latch") or {}).items()},
+        "stored_energy_J": float(df.stored_energy_J),
+        "peak_full_nut_kink_N": float(df.peak_hook_N),
+        "rear_stop_N": max((float(p.hook_N) for p in df.overtravel_points), default=None),
+        "latched": extra.get("latched_probe"),
+        "hooks": hooks,
+        "latched_x_definition_B": x_lat,
+        "latched_x_latch_sim_B": lc_x,
+        "notes": list(defn.get("notes", [])),
+        "provenance": "simulated by the sims named in sim_versions on assumed inputs (definition sources); "
+                      "nothing measured or validated",
+    }
+    return TwinResult(preset_name=f"build:{name}", design=design, cad_version=cad.version, sims=sims_dump,
+                      checks=all_checks, summary=summary, timings_ms=timings_ms,
+                      cache_hits={n: False for n in order})
+
+
+def run_build(name: str = "p2_pick", use_cache: bool = True, engine: TwinEngine | None = None) -> TwinResult:
+    """TwinResult of the named build (data/twin/builds/<name>.json); disk-cached under scratch/twin_cache/."""
+    defn = load_definition(name)
+    engine = engine or TwinEngine()
+    cad = load_snapshot(_v(defn, "cad_snapshot"))
+    key = cache_key(name, defn, engine)
+    path = CACHE_DIR / f"{name}_{key[:24]}.json"
+    if use_cache and path.exists():
+        res = TwinResult.model_validate_json(path.read_text(encoding="utf-8"))
+        res.cache_hits = {n: True for n in res.cache_hits}
+        return res
+    res = _run_uncached(name, defn, engine, cad)
+    if use_cache:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(res.model_dump_json(), encoding="utf-8", newline="\n")
+        tmp.replace(path)
+    return res
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("name", nargs="?", default="p2_pick")
+    ap.add_argument("--no-cache", action="store_true")
+    a = ap.parse_args()
+    t = time.time()
+    r = run_build(a.name, use_cache=not a.no_cache)
+    b, s = r.summary["build"], r.summary
+    sd = r.sims.get("shot_dynamics", {})
+    print(f"build {a.name}: {time.time() - t:.1f} s, cached {all(r.cache_hits.values())}")
+    print(f"  stored {b['stored_energy_J']:.3f} J, full draw {b['peak_full_nut_kink_N']:.1f} N, latched "
+          f"{(b['latched'] or {}).get('hook_N', float('nan')):.1f} N, hooks {b['hooks'].get('F_full_N', float('nan')):.1f} N, "
+          f"rear stop {b['rear_stop_N']:.1f} N, hand {b['hooks'].get('hand_peak_N', float('nan')):.1f} N (E 35, simulated)")
+    if sd:
+        print(f"  E_shot {sd['E_shot_J']:.3f} J; " + "; ".join(
+            f"{row['bolt_gr']:g} gr {row['v_bolt_mps']:.2f} m/s" for row in sd["rows"])
+              + f"; dry fire nock {sd['dry_fire']['v_bolt_mps']:.2f} m/s")
+    print(f"  latch captured {s.get('latch_captured')} released {s.get('latch_released')}; latched x sim "
+          f"{b['latched_x_latch_sim_B']} vs definition {b['latched_x_definition_B']}")
+    print(f"  checks: {s['pass_count']} PASS, {s['warn_count']} WARN, {s['fail_count']} FAIL")
+    for c in r.checks:
+        if c.status != "PASS":
+            print(f"    {c.status} {c.id}: {c.value} {c.unit} (limit {c.limit})")
+
+
+if __name__ == "__main__":
+    main()

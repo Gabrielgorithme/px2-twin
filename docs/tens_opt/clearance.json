@@ -1,0 +1,65 @@
+{
+ "note": "TENS-OPT follow-up: clearances of the new Tensioner wing and of the knob hardware swept along the new slot, against\nevery other part of the CAD export pack (data/cad_exports/2026-11-30_v1), in plan, z band by z band.",
+ "results": {
+  "today's wing plate (reference), z 12.9-18.0": {
+   "+Y": {
+    "gap_mm": 1.63,
+    "part": "A. Slider-1/M3x35-23-2",
+    "set": "static, Preload"
+   },
+   "-Y": {
+    "gap_mm": 4.62,
+    "part": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+    "set": "static, Load"
+   }
+  },
+  "wing plate z 12.9-18.0": {
+   "+Y": {
+    "gap_mm": 1.63,
+    "part": "A. Slider-1/M3x35-23-2",
+    "set": "static, Load"
+   },
+   "-Y": {
+    "gap_mm": 4.63,
+    "part": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+    "set": "static, Preload"
+   }
+  },
+  "root fill under the joggle (y >= 13.5 with its R1.0 edge), z 12.9-17.9": {
+   "+Y": {
+    "gap_mm": 1.0,
+    "part": "A. Slider-1/SliderBody_OutPlateV2-1",
+    "set": "static, Preload"
+   },
+   "-Y": {
+    "gap_mm": 1.1,
+    "part": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+    "set": "static, Preload"
+   }
+  },
+  "knob flange R7.5 swept, z 18.0-22.0": {
+   "+Y": {
+    "gap_mm": 15.58,
+    "part": "A. Slider-1/M3x35-23-1",
+    "set": "static, Preload"
+   },
+   "-Y": {
+    "gap_mm": 17.89,
+    "part": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+    "set": "static, Load"
+   }
+  },
+  "washer / nut R6.0 swept, z 6.4-12.9": {
+   "+Y": {
+    "gap_mm": 16.63,
+    "part": "A. Slider-1/M3x35-23-2",
+    "set": "static, Load"
+   },
+   "-Y": {
+    "gap_mm": 11.71,
+    "part": "A. Slider-1/3x33 Dowel-2",
+    "set": "mechanism, rear_stop"
+   }
+  }
+ }
+}

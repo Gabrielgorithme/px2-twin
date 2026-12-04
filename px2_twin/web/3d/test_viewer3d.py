@@ -284,3 +284,139 @@ def test_viewer_selftest_in_headless_browser(tmp_path):
     assert res["design_limb_width_mm"] == 22
     assert "+ 1 override" in res["run_badge"]
     assert res["pass"] is True, res
+
+
+# ------------------------------------------------------------------ contract v1 payload (TWIN-2)
+def _v1_reads() -> dict:
+    """The field list the viewer's v1 reader declares (cycle.js, between the marker lines)."""
+    src = (V3D / "cycle.js").read_text(encoding="utf-8")
+    m = re.search(r"// V1_READS-BEGIN\s*export const V1_READS = (\{.*?\});\s*// V1_READS-END", src, re.S)
+    assert m, "V1_READS block missing in cycle.js"
+    return json.loads(m.group(1))
+
+
+def _is_vec3(v) -> bool:
+    return isinstance(v, list) and len(v) == 3 and all(isinstance(x, (int, float)) and x == x and abs(x) < 1e9 for x in v)
+
+
+@pytest.fixture(scope="module")
+def viewer_payload():
+    """The payload the viewer loads by default: POST /api/cycle with the viewer's own request
+    (preset cad_baseline, no overrides, V1_READS.request)."""
+    from fastapi.testclient import TestClient
+
+    from px2_twin.api.server import app
+
+    reads = _v1_reads()
+    viewer_js = (V3D / "viewer.js").read_text(encoding="utf-8")
+    assert 'params.get("preset") || "cad_baseline"' in viewer_js, "the viewer's default preset changed"
+    assert "...V1_READS.request" in viewer_js and "...V1_READS.request" in (V3D / "cycle.js").read_text(encoding="utf-8")
+    r = TestClient(app).post("/api/cycle", json={"preset": "cad_baseline", "overrides": {}, **reads["request"]})
+    assert r.status_code == 200, r.text[:300]
+    return reads, r.json()
+
+
+def test_v1_payload_has_every_field_the_reader_reads(viewer_payload):
+    R, p = viewer_payload
+    for k in R["timeline"]:
+        assert k in p, f"timeline has no {k}"
+    assert str(p["contract_version"]).startswith("1.")
+    phases = re.findall(r'\{ key: "(\w+)", label: ', (V3D / "cycle.js").read_text(encoding="utf-8"))
+    assert p["phases"] == phases, "phase order of the contract and of the viewer differ"
+    assert len(p["samples"]) == R["request"]["n"]
+
+    # segments: the bands of the timeline, contiguous over u in [0, 1]
+    segs = p["segments"]
+    for g in segs:
+        for k in R["segment"]:
+            assert k in g, f"segment {g.get('phase')}.{g.get('name')} has no {k}"
+        assert g["u0"] < g["u1"] and g["phase"] in phases
+    assert segs[0]["u0"] == 0.0 and abs(segs[-1]["u1"] - 1.0) < 1e-12
+    for a, b in zip(segs, segs[1:]):
+        assert abs(a["u1"] - b["u0"]) < 1e-12
+    seg_keys = {(g["phase"], g["name"]) for g in segs}
+    unsim = {(g["phase"], g["name"]) for g in segs if not g["simulated"]}
+    assert unsim, "the contract declares no unsimulated segment: 'no simulation' would never show"
+    for v in p["validation"]["sims"].values():
+        for k in R["validation_sim"]:
+            assert k in v
+    for s in p["seams"]:
+        for k in R["seam"]:
+            assert k in s
+    for e in p["events"]:
+        for k in R["event"]:
+            assert k in e
+
+    def labelled(o, where):
+        for k in R["labelled"]:
+            assert k in o, f"{where}: no {k}"
+        assert o["basis"] in R["basis"], f"{where}: basis {o['basis']}"
+        assert o["provenance"] in R["provenance"], f"{where}: provenance {o['provenance']}"
+
+    last_u = -1.0
+    per_phase = {ph: 0 for ph in phases}
+    bases = set()
+    arrows = skipped = 0
+    seen_poses: set[str] = set()
+    nock_samples = 0
+    for i, s in enumerate(p["samples"]):
+        w = f"sample {i}"
+        for k in R["sample"]:
+            assert k in s, f"{w}: no {k}"
+        assert s["u"] >= last_u, f"{w}: u not increasing"
+        last_u = s["u"]
+        assert (s["phase"], s["segment"]) in seg_keys
+        per_phase[s["phase"]] += 1
+        if all(k in s["scalars"] and isinstance(s["scalars"][k]["value"], (int, float)) for k in R["nock_scalars"]):
+            nock_samples += 1  # absent elsewhere (launch, after_shot): the reader draws no nock there
+        for k, v in s["poses"].items():
+            labelled(v, f"{w} pose {k}")
+            for f in R["pose"]:
+                assert f in v
+            assert _is_vec3(v["origin_B"]) and _is_vec3(v["axis_B"]), f"{w} pose {k}"
+        seen_poses.update(s["poses"])  # a pose can be absent (missing) at a sample: the reader skips it
+        for k, v in s["shapes"].items():
+            labelled(v, f"{w} shape {k}")
+            assert len(v["points_B"]) >= 2 and all(_is_vec3(q) for q in v["points_B"]), f"{w} shape {k}"
+            bases.add(v["basis"])
+        for k, v in s["scalars"].items():
+            labelled(v, f"{w} scalar {k}")
+            for f in R["scalar"]:
+                assert f in v
+            assert v["value"] is None or isinstance(v["value"], (int, float, str, bool)), f"{w} scalar {k}"
+        for f in s["forces"]:
+            for k in R["force"]:
+                assert k in f, f"{w} force: no {k}"
+            labelled(f, f"{w} force {f['id']}")
+            assert isinstance(f["value_N"], (int, float)) and f["value_N"] == f["value_N"]
+            if _is_vec3(f["point_B"]) and _is_vec3(f["direction_B"]):
+                # the contract interpolates directions linearly between native samples (contract
+                # section 3), so between them |d| is slightly below 1 (1.3e-5 seen); the reader
+                # normalises. A direction near zero would be a broken arrow.
+                n = sum(x * x for x in f["direction_B"]) ** 0.5
+                assert 0.99 < n <= 1.0 + 1e-9, f"{w} force {f['id']}: |direction| = {n}"
+                arrows += 1
+            else:
+                # skipped by the reader with a reason ("value only, no arrow"): only the known ones
+                assert f["id"] in R["value_only_forces"], f"{w} force {f['id']}: no point/direction"
+                assert f["point_B"] is None and f["direction_B"] is None
+                skipped += 1
+        for c in s["contacts"]:
+            for k in R["contact"]:
+                assert k in c, f"{w} contact: no {k}"
+            labelled(c, f"{w} contact {c['id']}")
+            if c["active"] and c["point_B"] is not None:
+                assert _is_vec3(c["point_B"])
+        for m in s["missing"]:
+            for k in R["missing"]:
+                assert k in m
+        # an unsimulated segment holds no value labelled simulated (the viewer says "no simulation")
+        if (s["phase"], s["segment"]) in unsim:
+            assert s["simulated"] is False
+            vals = [*s["poses"].values(), *s["shapes"].values(), *s["scalars"].values(), *s["forces"], *s["contacts"]]
+            assert all(v["provenance"] == "assumed" for v in vals), f"{w}: simulated value in an unsimulated segment"
+    assert all(n > 0 for n in per_phase.values()), f"a phase has no sample: {per_phase}"
+    assert set(R["point_poses"]) <= seen_poses, f"poses the reader draws never appear: {set(R['point_poses']) - seen_poses}"
+    assert nock_samples > len(p["samples"]) // 2
+    assert "mirrored" in bases, "no mirrored shape: the dashed / assumed marks would not be exercised"
+    assert arrows > 0 and skipped > 0

@@ -1,13 +1,15 @@
-// PX2 3D viewer (VIS-01 skeleton).
+// PX2 3D viewer (VIS-01 skeleton; TWIN-2: reads cycle contract v1, playback, 3D force arrows).
 // Geometry: CAD meshes from tools/mesh_pipeline.py, frame B, mm, static in the exported pose.
-// Timeline: the cycle contract (cycle.js). Overlays: overlays.js. Looks: looks.js.
+// Timeline: the cycle contract (cycle.js), played by playback.js. Overlays: overlays.js. Looks: looks.js.
+// Every number on screen is the value of one payload sample (the nearest); only drawing is blended.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/OrbitControls.js";
 import { GLTFLoader } from "three/addons/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { LookManager, REALISTIC, ENGINEERING } from "./looks.js";
-import { OverlayRegistry, registerDefaultOverlays, provChip } from "./overlays.js";
-import { loadCycle, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims } from "./cycle.js";
+import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR } from "./overlays.js";
+import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS } from "./cycle.js";
+import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -26,6 +28,15 @@ const S = {
   cur: null,
   playing: false,
   errors: [],
+  payload: null, // contract v1 payload as received (null on the draft fallback)
+  request: null, // the POST /api/cycle body
+  draft: null, // VIS-01 draft adapter (fallback reader), built on demand
+  drawFrame: null, // geometry for drawing: the nearest sample, blended toward its neighbour
+  shown: null, // what the read-out shows, as data (readouts())
+  lastIdx: null,
+  forceScale: DEFAULT_FORCE_SCALE, // mm per N, every arrow and the legend
+  pinnedForce: null,
+  legend: null,
 };
 window.PX2V = { S, ready: false };
 
@@ -295,9 +306,56 @@ renderer.domElement.addEventListener("pointerup", (e) => {
   const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]);
   downAt = null;
   if (moved > 4) return;
+  // a force arrow is drawn on top of the parts: a click on it pins its label
+  const fk = pickForceAt(e.clientX, e.clientY);
+  if (fk) {
+    pinForce(S.pinnedForce === fk ? null : fk);
+    return;
+  }
   const hit = pickAt(e.clientX, e.clientY);
   select(hit);
 });
+
+// hover over a force arrow: label with value, unit, provenance (values of the nearest sample)
+renderer.domElement.addEventListener("pointermove", (e) => {
+  const tip = $("force-tip");
+  if (e.buttons) {
+    tip.hidden = true;
+    return;
+  }
+  const fk = pickForceAt(e.clientX, e.clientY);
+  const f = fk && S.cur?.frame?.forces?.find((x) => x.key === fk);
+  if (!f) {
+    tip.hidden = true;
+    return;
+  }
+  const r = host.getBoundingClientRect();
+  tip.innerHTML = forceLabel(f);
+  tip.style.left = `${e.clientX - r.left + 14}px`;
+  tip.style.top = `${e.clientY - r.top + 10}px`;
+  tip.hidden = false;
+});
+
+function pickForceAt(clientX, clientY) {
+  const g = overlays.groups.forces;
+  if (!g || !g.visible) return null;
+  const arrows = g.children.filter((c) => c.userData.forceKey);
+  if (!arrows.length) return null;
+  const r = renderer.domElement.getBoundingClientRect();
+  const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
+  camera.updateMatrixWorld();
+  g.updateMatrixWorld(true);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(arrows, true);
+  return hits.length ? hits[0].object.parent.userData.forceKey : null;
+}
+
+function pinForce(key) {
+  S.pinnedForce = key;
+  overlays.update(overlayCtx());
+  document.querySelectorAll("#tl-readout [data-f]").forEach((el) => el.classList.toggle("pinned", el.dataset.f === key));
+  draw();
+}
 
 function pickAt(clientX, clientY) {
   const r = renderer.domElement.getBoundingClientRect();
@@ -337,6 +395,7 @@ function buildOverlayToggles() {
     cb.checked = st.enabled;
     cb.addEventListener("change", () => {
       overlays.setEnabled(d.key, cb.checked);
+      renderLegend();
       draw();
     });
     lab.append(cb, ` ${d.label}`);
@@ -351,24 +410,113 @@ function buildOverlayToggles() {
 }
 
 function overlayCtx() {
-  return { contract: S.contract, frame: S.cur?.frame || null, groundZ: bbox.min.z - 2, look: S.look };
+  return {
+    contract: S.contract,
+    frame: S.cur?.frame || null,
+    drawFrame: S.drawFrame || S.cur?.frame || null,
+    groundZ: bbox.min.z - 2,
+    look: S.look,
+    forceScale: S.forceScale,
+    pinnedForce: S.pinnedForce,
+    onLegend: (lg) => (S.legend = lg),
+  };
+}
+
+function wireForceScale() {
+  const sel = $("force-scale");
+  sel.innerHTML = FORCE_SCALES.map((v) => `<option value="${v}" ${v === S.forceScale ? "selected" : ""}>${v} mm/N (${+(1 / v).toFixed(1)} N per mm)</option>`).join("");
+  sel.addEventListener("change", () => {
+    S.forceScale = Number(sel.value);
+    overlays.update(overlayCtx());
+    renderLegend();
+    draw();
+  });
+}
+
+function renderLegend() {
+  const el = $("force-legend");
+  if (!overlays.groups.forces.visible || !S.legend) {
+    el.innerHTML = overlays.state.forces.ok ? "Force arrows are off." : `No arrow here: ${overlays.state.forces.reason || "no force"}.`;
+    return;
+  }
+  const lg = S.legend;
+  el.innerHTML = `One scale for every arrow: <b>${lg.scale} mm per N</b>. The arrow by the 50 mm scale bar is <b>${lg.N} N</b> (${+lg.length_mm.toFixed(3)} mm).` +
+    `<div>Colour = body the force acts on: <span style="color:#ff453a">carriage</span>, <span style="color:#0a84ff">cams (axle load)</span>, <span style="color:#ffd60a">nut</span>, ` +
+    `<span style="color:#bf5af2">trigger</span>, <span style="color:#30d158">lever</span>; <span style="color:#f5a524">amber, translucent</span> = mirrored or held value ${provChip("assumed")}.</div>` +
+    `<div>Hover an arrow for its value; click it to pin the label.</div>`;
 }
 
 // ---------------------------------------------------------------- timeline
-function buildTimelineUI() {
+const fmtNum = (v) => (typeof v === "number" ? v.toFixed(Math.abs(v) < 10 ? 3 : 1) : String(v));
+const fmtV = (v, unit) => `${fmtNum(v)}${unit ? ` ${unit}` : ""}`;
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const playback = new Playback({
+  getU: () => S.u,
+  setU: (u) => setU(u),
+  onState: () => {
+    S.playing = playback.playing;
+    $("tl-play").textContent = playback.playing ? "Pause" : "Play";
+  },
+});
+
+function renderBands() {
   const bar = $("tl-bands");
   bar.innerHTML = "";
+  const v1 = S.contract.kind === "v1";
   for (const b of S.bands) {
+    const allNo = v1 && b.segments.length > 0 && b.nosim.length === b.segments.length;
     const d = document.createElement("div");
-    d.className = `band ${b.n ? "" : "empty"} ${b.assumed ? "assumed" : ""}`;
+    d.className = `band ${b.n && !allNo ? "" : "empty"} ${b.assumed ? "assumed" : ""}`;
     d.style.left = `${b.u0 * 100}%`;
     d.style.width = `${(b.u1 - b.u0) * 100}%`;
     d.dataset.phase = b.key;
+    const sub = !b.n ? "no sim" : b.assumed ? `${b.n} assumed` : allNo ? `${b.n} · no sim` : b.nosim?.length ? `${b.n} · part no sim` : b.n;
     d.title = b.n ? `${b.label}: ${b.n} samples from ${b.sims.join(", ")}${b.note ? ` — ${b.note}` : ""}` : `${b.label}: ${b.note || "no simulation"}`;
-    d.innerHTML = `<span>${b.label}</span><small>${b.n ? (b.assumed ? `${b.n} assumed` : b.n) : "no sim"}</small>`;
+    d.innerHTML = `<span>${b.label}</span><small>${sub}</small>`;
     d.addEventListener("click", () => setU(b.n ? uOfFrame(S.bands, b.key, 0) : (b.u0 + b.u1) / 2));
     bar.appendChild(d);
+    for (const g of b.nosim || []) {
+      const z = document.createElement("div");
+      z.className = "nosim-seg";
+      z.dataset.seg = `${b.key}.${g.name}`;
+      z.style.left = `${g.u0 * 100}%`;
+      z.style.width = `${(g.u1 - g.u0) * 100}%`;
+      z.title = `${b.key}.${g.name}: no simulation. ${g.description}`;
+      z.textContent = "no simulation";
+      bar.appendChild(z);
+    }
   }
+  // seams: where two sims meet the jump is kept, not smoothed (one tick per u)
+  const byU = {};
+  for (const sm of S.contract.seams || []) (byU[sm.u.toFixed(4)] ||= []).push(sm);
+  for (const [u, list] of Object.entries(byU)) {
+    const t = document.createElement("div");
+    t.className = "seam-tick";
+    t.style.left = `${Number(u) * 100}%`;
+    t.title = `seam at u ${u} (kept, not smoothed):\n` + list.slice(0, 12).map((x) => `${x.between}: ${x.quantity} ${fmtNum(x.before)} → ${fmtNum(x.after)} (${x.delta >= 0 ? "+" : ""}${fmtNum(x.delta)} ${x.unit})`).join("\n") + (list.length > 12 ? `\n… ${list.length - 12} more` : "");
+    bar.appendChild(t);
+  }
+  const chips = $("tl-chips");
+  chips.innerHTML = "";
+  for (const b of S.bands) {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.dataset.phase = b.key;
+    const allNo = !b.n || (v1 && b.segments.length > 0 && b.nosim.length === b.segments.length);
+    c.className = allNo ? "nosim" : "";
+    c.textContent = b.label;
+    c.title = allNo ? `${b.label}: no simulation` : `jump to ${b.label}`;
+    c.addEventListener("click", () => setU(b.n ? uOfFrame(S.bands, b.key, 0) : (b.u0 + b.u1) / 2));
+    chips.appendChild(c);
+  }
+}
+
+let timelineWired = false;
+function buildTimelineUI() {
+  renderBands();
+  if (timelineWired) return;
+  timelineWired = true;
   // step "any": every sample of every phase is a reachable slider value (a fixed step of 0.0005
   // skipped 102 of 361 stow samples). Arrow keys move by exactly one sample.
   $("tl-slider").step = "any";
@@ -379,13 +527,21 @@ function buildTimelineUI() {
     e.preventDefault();
     stepFrame(d);
   });
-  $("tl-play").addEventListener("click", () => {
-    S.playing = !S.playing;
-    $("tl-play").textContent = S.playing ? "Pause" : "Play";
-    if (S.playing) requestAnimationFrame(tick);
-  });
+  $("tl-play").addEventListener("click", () => playback.toggle());
   $("tl-prev").addEventListener("click", () => stepFrame(-1));
   $("tl-next").addEventListener("click", () => stepFrame(1));
+  const sp = $("tl-speed");
+  sp.innerHTML = SPEEDS.map((x) => `<option value="${x}" ${x === 1 ? "selected" : ""}>${x}×</option>`).join("");
+  sp.addEventListener("change", () => playback.setSpeed(sp.value));
+  $("tl-loop").addEventListener("change", (e) => playback.setLoop(e.target.checked));
+  bindKeys(document, { toggle: () => playback.toggle(), step: stepFrame });
+}
+
+function useContract(c) {
+  S.contract = c;
+  S.bands = buildTimeline(c);
+  S.lastIdx = null;
+  renderBands();
 }
 
 function stepFrame(d) {
@@ -405,48 +561,124 @@ function stepFrame(d) {
   }
 }
 
-let lastTs = 0;
-function tick(ts) {
-  if (!S.playing) {
-    lastTs = 0;
-    return;
-  }
-  const dt = lastTs ? (ts - lastTs) / 1000 : 0;
-  lastTs = ts;
-  setU((S.u + dt * 0.04) % 1);
-  requestAnimationFrame(tick);
-}
-
 function setU(u) {
   S.u = Math.max(0, Math.min(1, u));
   $("tl-slider").value = String(S.u);
   S.cur = frameAt(S.contract, S.bands, S.u);
   const { band, frame } = S.cur;
-  document.querySelectorAll("#tl-bands .band").forEach((d) => d.classList.toggle("cur", d.dataset.phase === band.key));
+  const bl = S.cur.blend;
+  S.drawFrame = frame && bl ? blendFrame(frame, bl.a, bl.b, bl.t) : frame;
   $("tl-cursor").style.left = `${S.u * 100}%`;
+  overlays.update(overlayCtx());
+  const idx = frame ? S.cur.frameIndex : `none:${band.key}`;
+  if (idx !== S.lastIdx) {
+    // the read-out changes only when the sample under the cursor changes
+    S.lastIdx = idx;
+    document.querySelectorAll("#tl-bands .band").forEach((d) => d.classList.toggle("cur", d.dataset.phase === band.key));
+    document.querySelectorAll("#tl-chips button").forEach((d) => d.classList.toggle("cur", d.dataset.phase === band.key));
+    if (S.contract.kind === "v1" && frame) renderReadoutV1(band, frame);
+    else renderReadoutDraft(band, frame);
+    buildOverlayToggles();
+  }
+  renderLegend();
+  draw();
+}
+
+function renderReadoutDraft(band, frame) {
   const ro = $("tl-readout");
   if (!frame) {
+    S.shown = { sampleIndex: null, phase: band.key, scalars: {}, forces: {} };
     ro.innerHTML = `<b>${band.label}</b> <span class="badge warn">no simulation</span> <span class="muted">${band.note || ""}</span>`;
-  } else {
-    const nv = auditBadge(S.contract, frame.sim); // fails closed: no audit record = not audited
-    const notSim = frame.basis && frame.basis !== "sim"
-      ? ` <span class="badge assumed">ASSUMED · not simulated</span> <span class="muted">${frame.basis_note || ""}</span>`
-      : "";
-    const dn = [];
-    if (Object.keys(frame.derived?.polylines || {}).length) dn.push("the −Y limb and string half are the +Y solution mirrored");
-    if (Object.keys(frame.derived?.points || {}).length || frame.derived?.contacts) dn.push("XZ results are placed at y = 0");
-    if (frame.z_note) dn.push(frame.z_note);
-    const drawnBy = dn.length ? `<div class="drawn-by">Drawn by assumption: ${dn.join("; ")}. ${provChip("assumed")}</div>` : "";
-    const sc = Object.entries(frame.scalars)
-      .filter(([, s]) => s.v !== null && s.v !== undefined)
-      .map(([k, s]) => `<span class="sc"><i>${k}</i> ${typeof s.v === "number" ? s.v.toFixed(Math.abs(s.v) < 10 ? 3 : 1) : s.v} ${s.unit} ${provChip(s.prov)}</span>`)
-      .join("");
-    const lb = Object.entries(frame.labels || {}).map(([k, v]) => `<span class="sc"><i>${k}</i> ${v}</span>`).join("");
-    ro.innerHTML = `<b>${band.label}</b> · <span class="mono">${frame.sim}</span> sample ${frame.sample} (${S.cur.k + 1}/${band.n} in phase) ${nv}${notSim}<div class="scs">${sc}${lb}</div>${drawnBy}`;
+    return;
   }
-  overlays.update(overlayCtx());
-  buildOverlayToggles();
-  draw();
+  const nv = auditBadge(S.contract, frame.sim); // fails closed: no audit record = not audited
+  const notSim = frame.basis && frame.basis !== "sim"
+    ? ` <span class="badge assumed">ASSUMED · not simulated</span> <span class="muted">${frame.basis_note || ""}</span>`
+    : "";
+  const dn = [];
+  if (Object.keys(frame.derived?.polylines || {}).length) dn.push("the −Y limb and string half are the +Y solution mirrored");
+  if (Object.keys(frame.derived?.points || {}).length || frame.derived?.contacts) dn.push("XZ results are placed at y = 0");
+  if (frame.z_note) dn.push(frame.z_note);
+  const drawnBy = dn.length ? `<div class="drawn-by">Drawn by assumption: ${dn.join("; ")}. ${provChip("assumed")}</div>` : "";
+  const sc = Object.entries(frame.scalars)
+    .filter(([, s]) => s.v !== null && s.v !== undefined)
+    .map(([k, s]) => `<span class="sc" data-k="${k}"><i>${k}</i> <b class="v">${fmtV(s.v, s.unit)}</b> ${provChip(s.prov)}</span>`)
+    .join("");
+  const lb = Object.entries(frame.labels || {}).map(([k, v]) => `<span class="sc"><i>${k}</i> ${v}</span>`).join("");
+  ro.innerHTML = `<b>${band.label}</b> · <span class="mono">${frame.sim}</span> sample ${frame.sample} (${S.cur.k + 1}/${band.n} in phase) ${nv}${notSim}<div class="scs">${sc}${lb}</div>${drawnBy}`;
+  S.shown = {
+    sampleIndex: S.cur.frameIndex,
+    phase: frame.phase,
+    scalars: Object.fromEntries(Object.entries(frame.scalars).filter(([, s]) => s.v !== null && s.v !== undefined)
+      .map(([k, s]) => [k, { value: s.v, unit: s.unit, provenance: s.prov, source: s.sim, text: fmtV(s.v, s.unit) }])),
+    forces: Object.fromEntries((frame.forces || []).map((f) => [f.key, { value_N: f.N, provenance: f.prov, arrow: true }])),
+  };
+}
+
+// Contract v1 read-out: every value is the payload value of this one sample, formatted.
+function renderReadoutV1(band, frame) {
+  const c = S.contract;
+  const shown = {
+    sampleIndex: frame.idx,
+    u: frame.u,
+    phase: frame.phase,
+    segment: frame.segment,
+    simulated: frame.simulated,
+    holder: frame.holder,
+    coord: { ...frame.coord },
+    scalars: {},
+    forces: {},
+  };
+  const notSim = (b) => (b && b !== "sim" && b !== "derived" ? ` <span class="muted">${b}</span>` : "");
+  const sc = [];
+  for (const [k, s] of Object.entries(frame.scalars)) {
+    if (s.v === null || s.v === undefined) continue;
+    const text = fmtV(s.v, s.unit);
+    shown.scalars[k] = { value: s.v, unit: s.unit, provenance: s.prov, basis: s.basis, source: s.sim, text };
+    sc.push(`<span class="sc" data-k="${k}" title="${esc(`${s.sim} · basis ${s.basis}`)}"><i>${k}</i> <b class="v">${esc(text)}</b> ${provChip(s.prov)}${notSim(s.basis)}</span>`);
+  }
+  const fs = [];
+  for (const f of frame.forces) {
+    shown.forces[f.key] = { value_N: f.N, on: f.on, provenance: f.prov, basis: f.basis, arrow: true, text: fmtV(f.N, "N") };
+    fs.push(`<span class="sc ${S.pinnedForce === f.key ? "pinned" : ""}" data-f="${f.key}" title="${esc(`on ${f.on} · ${f.sim} · ${f.note}`)}"><i>${f.key}</i> <b class="v">${fmtV(f.N, "N")}</b> ${provChip(f.prov)}${notSim(f.basis)}</span>`);
+  }
+  for (const f of frame.valueOnly) {
+    shown.forces[f.key] = { value_N: f.N, on: f.on, provenance: f.prov, basis: f.basis, arrow: false, reason: f.reason, text: fmtV(f.N, "N") };
+    fs.push(`<span class="sc vo" data-f="${f.key}" title="${esc(`${f.reason}. ${f.note}`)}"><i>${f.key}</i> <b class="v">${fmtV(f.N, "N")}</b> ${provChip(f.prov)}${notSim(f.basis)} <span class="muted">(no arrow: value only)</span></span>`);
+  }
+  const sims = frame.sources.map((x) => `<span class="mono">${x}</span> ${auditBadge(c, x)}`).join(" ");
+  const nos = frame.simulated
+    ? ""
+    : ` <span class="badge warn">no simulation</span> <span class="badge assumed">ASSUMED · not simulated</span> <span class="muted">${esc(frame.basis_note)}</span>`;
+  const bases = [...Object.values(frame.polyBasis), ...Object.values(frame.pointBasis), ...Object.values(frame.scalars).map((x) => x.basis), ...frame.forces.map((f) => f.basis)];
+  const dn = [];
+  if (bases.includes("mirrored")) dn.push("the −Y (right) side is the +Y (left) result mirrored");
+  if (bases.includes("held")) dn.push(`${bases.filter((b) => b === "held").length} values are held (a sim output shown where that sim did not solve)`);
+  if (bases.includes("adapter")) dn.push("the carriage path or a value is written by the adapter");
+  dn.push("XZ parts and their forces are placed at y = 0");
+  const drawnBy = `<div class="drawn-by">Drawn by assumption: ${dn.join("; ")}. ${provChip("assumed")}</div>`;
+  const det = frame.missing.length || frame.notes.length
+    ? `<details><summary>${frame.missing.length} missing · ${frame.notes.length} notes</summary><ul>${frame.missing.map((m) => `<li><b>${esc(m.item)}</b>: ${esc(m.reason)} <span class="muted">(${esc(m.owner)})</span></li>`).join("")}${frame.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></details>`
+    : "";
+  $("tl-readout").innerHTML =
+    `<b>${band.label}</b> · <span class="mono">${frame.segment}</span> · sample ${frame.idx + 1}/${frame.n_samples} (${S.cur.k + 1}/${band.n} in phase) · ` +
+    `<span class="mono">${frame.coord.name} ${esc(fmtV(frame.coord.value, frame.coord.unit === "-" ? "" : frame.coord.unit))}</span> · holder ${frame.holder ?? "—"}${nos} · ${sims}` +
+    `<div class="scs">${sc.join("")}</div><div class="scs forces">${fs.join("")}</div>${drawnBy}${det}`;
+  document.querySelectorAll("#tl-readout [data-f]").forEach((el) => el.addEventListener("click", () => pinForce(S.pinnedForce === el.dataset.f ? null : el.dataset.f)));
+  S.shown = shown;
+}
+
+// What the read-out shows, as data (a copy). Tests compare it with the payload sample.
+function readouts() {
+  return S.shown ? JSON.parse(JSON.stringify(S.shown)) : null;
+}
+
+function sampleIndex() {
+  return S.cur?.frame ? S.cur.frameIndex : null;
+}
+
+function setSample(i) {
+  if (S.contract.kind === "v1") setU(S.contract.frames[i].u);
 }
 
 // ---------------------------------------------------------------- run + contract
@@ -465,6 +697,8 @@ async function loadRun() {
     }
   }
   S.overrides = overrides;
+  // /api/run gives the checks, the design (limb width note) and the draft fallback; the cycle
+  // contract v1 is asked for the same preset and overrides (the engine caches the run).
   const r = await fetch("/api/run", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -486,7 +720,10 @@ async function loadRun() {
     /* preset list is a convenience */
   }
   const cad = cadFromMesh();
-  S.contract = await loadCycle(S.run, cad);
+  S.request = { preset, overrides, ...V1_READS.request };
+  const got = await loadCycle(S.run, cad, { preset, overrides }, params.get("contract") === "draft" ? "draft" : "v1");
+  S.contract = got.contract;
+  S.payload = got.payload;
   S.bands = buildTimeline(S.contract);
   const ovKeys = Object.keys(overrides);
   $("run-badge").textContent = `Sims: preset ${S.run.preset_name}${ovKeys.length ? ` + ${ovKeys.length} override${ovKeys.length > 1 ? "s" : ""}` : ""} · CAD snapshot ${S.run.cad_version} · contract ${S.contract.version} (${S.contract.source})`;
@@ -495,38 +732,66 @@ async function loadRun() {
   $("nv-badge").textContent = na.length ? `${na.length} sims NOT AUDITED · none validated` : "all sims audited · none validated";
   $("nv-badge").className = `badge ${na.length ? "nv" : "aud"}`;
   $("nv-badge").title = na.length
-    ? `No audit record for: ${na.join(", ")}. A simulation is shown as audited only when the contract says so; none is physically validated.`
+    ? `No current audit for: ${na.join(", ")}. A simulation is shown as audited only when the contract says so; none is physically validated.`
     : "Audited means the simulation passed its audit. Nothing here is physically validated.";
   const notes = [];
+  if (S.contract.kind !== "v1") notes.push(`<span class="badge warn">draft</span> Cycle contract v1 not used: ${esc(S.contract.fallback_reason || "")}. Showing the VIS-01 draft adapter.`);
+  if (S.contract.problems?.length) {
+    notes.push(`<span class="badge fail">payload</span> ${S.contract.problems.length} field problems in the contract payload: ${S.contract.problems.slice(0, 5).map(esc).join("; ")}`);
+  }
   if (ovKeys.length) {
     notes.push(`<span class="badge warn">overrides</span> This is preset ${S.run.preset_name} with ${ovKeys.length} parameter${ovKeys.length > 1 ? "s" : ""} changed: ` +
       ovKeys.map((k) => `<span class="mono">${k} = ${JSON.stringify(overrides[k])}</span>`).join(", ") + ".");
   }
-  notes.push(`Geometry is the CAD export, static in its exported pose (Load). The timeline does not move parts yet (VIS-03); overlays are drawn at simulated positions.`);
+  notes.push(`Geometry is the CAD export, static in its exported pose (Load). The timeline does not move parts yet (TWIN-7); overlays are drawn at simulated positions.`);
+  if (S.contract.kind === "v1") {
+    const nos = S.contract.segments.filter((g) => !g.simulated).map((g) => `${g.phase}.${g.name}`);
+    notes.push(`Contract v1: ${S.contract.frames.length} samples, ${nos.length} segments with no simulation (${nos.join(", ")}), ${S.contract.seams.length} seams kept as jumps (red ticks on the timeline).`);
+  }
   const wCad = cad.limb_width_cad_mm;
   const wPre = S.run.design?.limbs_strings?.limb_width_mm;
   if (wCad && wPre && Math.abs(wCad - wPre) > 0.1) {
     notes.push(`CAD limb width ${wCad.toFixed(1)} mm ≠ preset ${wPre.toFixed(1)} mm: this STEP is older than the preset.`);
   }
-  // Pose check: simulated full-draw cam axle (last draw_force sample) vs the CAD axle dowel.
-  const draw = S.contract.phases.find((p) => p.key === "draw");
+  // Pose check: simulated full-draw cam axle vs the CAD axle dowel.
   const axle = S.parts.find((p) => p.product === "6X25" && p.info.bbox_B[0][1] > 0);
-  if (draw && draw.frames.length && axle) {
-    const fr = S.contract.frames[draw.frames[draw.frames.length - 1]];
-    const a = fr.points.cam_axle_pY_B;
+  let a = null;
+  let prov = "assumed";
+  if (S.contract.kind === "v1") {
+    // full draw = the sample with the largest draw_mm where the cam pose is the sim's own
+    let best = null;
+    for (const f of S.contract.frames) {
+      const d = f.scalars.draw_mm?.v;
+      if (f.pointBasis.cam_left === "sim" && typeof d === "number" && (!best || d > best.scalars.draw_mm.v)) best = f;
+    }
+    if (best) {
+      a = best.points.cam_left;
+      prov = best.scalars.draw_mm.prov;
+    }
+  } else {
+    const draw = S.contract.phases.find((p) => p.key === "draw");
+    if (draw && draw.frames.length) {
+      const fr = S.contract.frames[draw.frames[draw.frames.length - 1]];
+      a = fr.points.cam_axle_pY_B;
+      prov = fr.scalars.hook_N.prov;
+    }
+  }
+  if (a && axle) {
     const b = axle.info.bbox_B;
     const c = [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2];
     const d = Math.hypot(a[0] - c[0], a[1] - c[1]);
     S.poseCheck = { sim_axle_B: [a[0], a[1]], cad_axle_B: c, d_mm: d, preset: S.run.preset_name };
     const cls = d > 1.0 ? "warn" : "ok";
-    notes.push(`<span class="badge ${cls}">pose</span> Sim full-draw cam axle (${a[0].toFixed(2)}, ${a[1].toFixed(2)}) vs CAD Load axle (${c[0].toFixed(2)}, ${c[1].toFixed(2)}): <b>${d.toFixed(2)} mm</b> ${provChip(fr.scalars.hook_N.prov)}${d > 1.0 ? " — the simulated design and this CAD export differ; overlays will not sit on the CAD parts." : ""}`);
+    notes.push(`<span class="badge ${cls}">pose</span> Sim full-draw cam axle (${a[0].toFixed(2)}, ${a[1].toFixed(2)}) vs CAD Load axle (${c[0].toFixed(2)}, ${c[1].toFixed(2)}): <b>${d.toFixed(2)} mm</b> ${provChip(prov)}${d > 1.0 ? " — the simulated design and this CAD export differ; overlays will not sit on the CAD parts." : ""}`);
   }
   $("notes").innerHTML = notes.map((n) => `<div>${n}</div>`).join("") +
-    `<details><summary>Contract assumptions (${S.contract.assumptions?.length || 0})</summary><ul>${(S.contract.assumptions || []).map((a) => `<li>${a} ${provChip("assumed")}</li>`).join("")}</ul></details>`;
+    `<details><summary>Contract assumptions (${S.contract.assumptions?.length || 0})</summary><ul>${(S.contract.assumptions || []).map((x) => `<li>${x} ${provChip("assumed")}</li>`).join("")}</ul></details>`;
 }
 
 // ---------------------------------------------------------------- self-test (headless checks)
-function selftest() {
+const positive = (t) => /validated/i.test(t) && !/(not|none) validated/i.test(t);
+
+async function selftest() {
   const res = {};
   res.parts_loaded = S.parts.length;
   res.parts_in_manifest = S.manifest.n_parts;
@@ -547,8 +812,13 @@ function selftest() {
   res.selected = S.selected;
   res.selected_emissive = S.byNode[target].mesh.material.emissive?.getHexString();
   select(null);
-  // timeline: phases, frame counts vs the run, nearest-sample lookup returns raw sim values
-  res.phases = S.bands.map((b) => `${b.key}:${b.n}`);
+
+  // --- the VIS-01 draft adapter, kept as the fallback reader: its own checks against /api/run
+  // (frame counts, raw sim values, the Return replay marked assumed). The page shows contract v1.
+  const main = S.contract;
+  S.draft = S.draft || (main.kind === "draft" ? main : adaptRunToDraft(S.run, cadFromMesh()));
+  useContract(S.draft);
+  res.draft_checked_on = "VIS-01 draft adapter (fallback reader) from /api/run";
   const lcN = S.run.sims.latch_contact.frames.length;
   const dfN = S.run.sims.draw_force.points.length;
   const skN = S.run.sims.stow_kinematics.samples.length;
@@ -562,6 +832,29 @@ function selftest() {
   res.trig0_sample = fl.sample;
   res.trig0_N_ns_run = S.run.sims.latch_contact.frames[fl.sample].N_ns_N;
   res.trig0_N_ns = fl.scalars.N_nut_sear_N.v;
+  const nonsimSimulated = (frames) => frames.filter((f) => f.basis !== "sim" && Object.values(f.scalars).some((s) => s.prov !== "assumed")).length;
+  res.simulated_in_nonsim_frames = nonsimSimulated(S.contract.frames);
+  res.ui_validated_claims = 0;
+  const rb = S.bands.find((b) => b.key === "return");
+  if (rb.n) {
+    setU(uOfFrame(S.bands, "return", 0));
+    res.return_basis = S.cur.frame.basis;
+    res.return_readout = $("tl-readout").innerText.slice(0, 160);
+    res.return_chips_simulated = $("tl-readout").querySelectorAll(".prov-simulated").length;
+    res.return_chips_assumed = $("tl-readout").querySelectorAll(".prov-assumed").length;
+    res.return_flagged = /ASSUMED · not simulated/.test($("tl-readout").innerText);
+    res.return_band_assumed = rb.assumed === true && document.querySelector("#tl-bands .band[data-phase=return]").classList.contains("assumed");
+    res.other_bands_assumed = S.bands.filter((b) => b.assumed && b.key !== "return").length;
+    if (positive($("tl-readout").innerText)) res.ui_validated_claims++;
+  }
+  useContract(main);
+
+  // --- what the page shows: contract v1
+  res.contract_kind = S.contract.kind;
+  res.contract_version = S.contract.version;
+  res.phases = S.bands.map((b) => `${b.key}:${b.n}`);
+  res.simulated_in_nonsim_frames += nonsimSimulated(S.contract.frames);
+  setU(uOfFrame(S.bands, "draw", S.bands.find((b) => b.key === "draw").n - 1));
   res.overlays = overlays.defs.map((d) => `${d.key}:${overlays.state[d.key].ok ? "ok" : "na"}`);
   res.pose_check = S.poseCheck;
   res.not_audited = notAuditedSims(S.contract).length;
@@ -576,23 +869,9 @@ function selftest() {
   res.audit_truthy_not_true = auditState({ audit: { x: { audited: "yes" } } }, "x").audited;
   res.audit_true = auditState({ audit: { x: { audited: true } } }, "x").audited;
   res.badge_missing_entry = auditBadge({}, "x").replace(/<[^>]+>/g, "");
-  const positive = (t) => /validated/i.test(t) && !/(not|none) validated/i.test(t);
-  res.ui_validated_claims = 0;
 
-  // --- provenance: nothing outside a sim's own computation is labelled simulated
-  res.simulated_in_nonsim_frames = S.contract.frames.filter((f) => f.basis !== "sim" && Object.values(f.scalars).some((s) => s.prov !== "assumed")).length;
-  const rb = S.bands.find((b) => b.key === "return");
-  if (rb.n) {
-    setU(uOfFrame(S.bands, "return", 0));
-    res.return_basis = S.cur.frame.basis;
-    res.return_readout = $("tl-readout").innerText.slice(0, 160);
-    res.return_chips_simulated = $("tl-readout").querySelectorAll(".prov-simulated").length;
-    res.return_chips_assumed = $("tl-readout").querySelectorAll(".prov-assumed").length;
-    res.return_flagged = /ASSUMED · not simulated/.test($("tl-readout").innerText);
-    res.return_band_assumed = rb.assumed === true && document.querySelector("#tl-bands .band[data-phase=return]").classList.contains("assumed");
-    res.other_bands_assumed = S.bands.filter((b) => b.assumed && b.key !== "return").length;
-    if (positive($("tl-readout").innerText)) res.ui_validated_claims++;
-  }
+  if (S.contract.kind === "v1") await selftestV1(res);
+  else res.v1 = { error: S.contract.fallback_reason || "contract v1 not loaded" };
 
   // --- real UI paths, driven by events through the page's own listeners
   const el = renderer.domElement;
@@ -614,12 +893,12 @@ function selftest() {
   res.orbit_moved_mm = +camera.position.distanceTo(cam0).toFixed(1);
   res.orbit_radius_change_mm = +Math.abs(camera.position.distanceTo(controls.target) - r0).toFixed(3);
   res.orbit_selected_nothing = S.selected === null; // a drag is not a click
-  // click-pick: find a pixel the raycaster maps to the target, then click it
+  // click-pick: find a pixel the raycaster maps to the target (and no force arrow covers), then click it
   setView("iso");
   const pickTarget = S.byNode["LeftCam#1"] ? "LeftCam#1" : S.parts[0].node;
   let px = null;
   for (const st of [24, 6]) {
-    for (let y = rect.top + 10; y < rect.bottom - 10 && !px; y += st) for (let x = rect.left + 10; x < rect.right - 10; x += st) if (pickAt(x, y) === pickTarget) { px = [x, y]; break; }
+    for (let y = rect.top + 10; y < rect.bottom - 10 && !px; y += st) for (let x = rect.left + 10; x < rect.right - 10; x += st) if (pickAt(x, y) === pickTarget && !pickForceAt(x, y)) { px = [x, y]; break; }
     if (px) break;
   }
   res.click_px = px;
@@ -662,6 +941,10 @@ function selftest() {
   res.mirror_dashed = lines.filter((l) => l.userData.dashed).map((l) => l.name.slice(8)).sort().join(",") === derivedNames.slice().sort().join(",");
   res.mirror_labels = [...document.querySelectorAll(".ov-label.derived")].filter((e) => /mirror/.test(e.innerText) && e.querySelector(".prov-assumed")).length;
   res.draw_readout_says_mirror = /mirrored/.test($("tl-readout").innerText);
+  // held points (nut, sear, trigger outside the latch window) are amber and labelled held
+  const heldPts = Object.entries(S.cur.frame.pointShort || {}).filter(([, v]) => v === "held").map(([k]) => k);
+  res.held_points = heldPts;
+  res.held_point_labels = [...document.querySelectorAll(".ov-label.pt.derived")].filter((e) => /held/.test(e.innerText) && e.querySelector(".prov-assumed")).length;
   if (positive($("tl-readout").innerText) || positive($("checks-panel").innerText) || positive($("nv-badge").innerText)) res.ui_validated_claims++;
   tog("simlines").click();
   res.toggle_simlines.push(g.visible);
@@ -702,10 +985,13 @@ function selftest() {
     /not audited/.test(res.badge_missing_entry) && res.ui_validated_claims === 0 &&
     res.simulated_in_nonsim_frames === 0 &&
     (!rb.n || (res.return_basis === "reversed" && res.return_band_assumed && res.other_bands_assumed === 0 && res.return_chips_simulated === 0 && res.return_chips_assumed >= 5 && res.return_flagged)) &&
-    res.mirror_derived > 0 && res.mirror_dashed && res.mirror_labels === res.mirror_derived && res.draw_readout_says_mirror;
+    res.mirror_derived > 0 && res.mirror_dashed && res.mirror_labels === res.mirror_derived && res.draw_readout_says_mirror &&
+    res.held_point_labels === res.held_points.length;
+  res.pass_v1 = res.contract_kind === "v1" && res.v1?.pass === true;
   res.pass =
     res.pass_inputs &&
     res.pass_truth &&
+    res.pass_v1 &&
     res.parts_loaded === res.parts_in_manifest &&
     res.missing === 0 &&
     res.frame_check === "PASS" &&
@@ -721,6 +1007,190 @@ function selftest() {
   return res;
 }
 
+// Contract v1 steps (TWIN-2): read-outs equal the payload, numbers never interpolated,
+// unsimulated segments say so, marks kept, playback, phase chips, arrows and their legend.
+async function selftestV1(res) {
+  const v = {};
+  res.v1 = v;
+  // the reference: the payload fetched again with the same request, independent of the reader
+  const r = await fetch("/api/cycle", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(S.request) });
+  const P = await r.json();
+  const fr = S.contract.frames;
+  v.samples = [P.samples.length, fr.length];
+  v.problems = S.contract.problems;
+  const segOf = (f) => `${f.phase}.${f.segment}`;
+  const first = (seg) => fr.findIndex((f) => segOf(f) === seg);
+  const drawI = fr.filter((f) => f.phase === "draw").map((f) => f.idx);
+
+  // 1. readouts() equals the payload sample at three indices, and the page shows those values
+  const picks = [drawI[Math.floor(drawI.length / 2)], first("trigger_pull.trigger_pull") + 2, first("stow.return_cocked") + 1];
+  v.readouts = [];
+  for (const i of picks) {
+    setSample(i);
+    const ro = readouts();
+    const s = P.samples[i];
+    const bad = [];
+    if (sampleIndex() !== i || ro.sampleIndex !== i || ro.u !== s.u || ro.phase !== s.phase || ro.segment !== s.segment) bad.push("index/u/segment");
+    for (const [k, x] of Object.entries(s.scalars)) {
+      const y = ro.scalars[k];
+      if (x.value === null || x.value === undefined) {
+        if (y) bad.push(`null shown ${k}`);
+        continue;
+      }
+      if (!y) {
+        bad.push(`not shown ${k}`);
+        continue;
+      }
+      if (y.value !== x.value || y.unit !== x.unit || y.provenance !== x.provenance || y.basis !== x.basis || y.source !== x.source) bad.push(`${k}: ${y.value} vs ${x.value}`);
+      const span = document.querySelector(`#tl-readout .sc[data-k="${k}"] .v`);
+      if (!span || span.textContent !== fmtV(x.value, x.unit)) bad.push(`text ${k}: ${span?.textContent}`);
+    }
+    for (const k of Object.keys(ro.scalars)) if (!(k in s.scalars)) bad.push(`extra ${k}`);
+    for (const f of s.forces) {
+      const y = ro.forces[f.id];
+      if (!y || y.value_N !== f.value_N || y.provenance !== f.provenance || y.basis !== f.basis || y.on !== f.on) bad.push(`force ${f.id}`);
+      const span = document.querySelector(`#tl-readout [data-f="${f.id}"] .v`);
+      if (!span || span.textContent !== fmtV(f.value_N, "N")) bad.push(`force text ${f.id}`);
+    }
+    if (Object.keys(ro.forces).length !== s.forces.length) bad.push("force count");
+    v.readouts.push({ i, seg: `${s.phase}.${s.segment}`, n_scalars: Object.keys(ro.scalars).length, n_forces: s.forces.length, bad });
+  }
+  v.readouts_ok = v.readouts.length === 3 && v.readouts.every((x) => x.bad.length === 0 && x.n_scalars >= 5);
+
+  // 2. between two samples of one segment: drawing blended, numbers from ONE sample
+  const ia = drawI[10];
+  const A = P.samples[ia];
+  const B = P.samples[ia + 1];
+  const differ = Object.keys(A.scalars).filter((k) => typeof A.scalars[k].value === "number" && typeof B.scalars[k]?.value === "number" && A.scalars[k].value !== B.scalars[k].value);
+  setU(A.u + 0.4 * (B.u - A.u));
+  const r1 = readouts();
+  const blend1 = S.drawFrame?.blended ?? 0;
+  const nockA = fr[ia].points.nock?.[0];
+  const nockB = fr[ia + 1].points.nock?.[0];
+  const nock1 = S.drawFrame?.points?.nock?.[0];
+  setU(A.u + 0.6 * (B.u - A.u));
+  const r2 = readouts();
+  v.mid = { i: ia, idx: [r1.sampleIndex, r2.sampleIndex], blend: blend1, differ: differ.length, nock: [nockA, nock1, nockB] };
+  v.mid_ok = differ.length > 0 && r1.sampleIndex === ia && r2.sampleIndex === ia + 1 &&
+    differ.every((k) => r1.scalars[k].value === A.scalars[k].value && r2.scalars[k].value === B.scalars[k].value) &&
+    blend1 > 0.3 && blend1 < 0.5 && nock1 > Math.min(nockA, nockB) && nock1 < Math.max(nockA, nockB);
+
+  // 3. unsimulated segments say "no simulation", on the read-out and on the timeline
+  v.nosim = P.segments.filter((g) => !g.simulated).map((g) => {
+    const i = fr.findIndex((f) => f.phase === g.phase && f.segment === g.name);
+    setSample(i);
+    const t = $("tl-readout").innerText;
+    const z = document.querySelector(`#tl-bands .nosim-seg[data-seg="${g.phase}.${g.name}"]`);
+    return { seg: `${g.phase}.${g.name}`, i, says: /no simulation/.test(t), chips_simulated: $("tl-readout").querySelectorAll(".prov-simulated").length, band: !!z && /no simulation/.test(z.textContent) };
+  });
+  v.nosim_ok = v.nosim.length >= 3 && v.nosim.every((x) => x.i >= 0 && x.says && x.chips_simulated === 0 && x.band);
+  setSample(drawI[5]);
+  v.sim_sample_says_no_sim = /no simulation/.test($("tl-readout").innerText);
+
+  // 4. force arrows at full draw of the draw segment: one scale, legend equal, marks kept
+  setU(uOfFrame(S.bands, "draw", S.bands.find((b) => b.key === "draw").n - 1));
+  const arrowsNow = () => overlays.groups.forces.children.filter((c) => c.userData.forceKey);
+  const per = (a) => arrowLength(a) / Math.abs(a.userData.N);
+  const legendCheck = () => {
+    const leg = overlays.groups.forces.getObjectByName("force-legend");
+    const arr = arrowsNow();
+    const L = per(leg);
+    return {
+      scale: S.forceScale,
+      legend_N: leg.userData.N,
+      legend_mm: arrowLength(leg),
+      legend_per_N: L,
+      arrows: arr.length,
+      max_rel_dev: Math.max(...arr.map((a) => Math.abs(per(a) - L) / L)),
+      legend_equals_scale: Math.abs(L - S.forceScale) < 1e-12,
+      label: [...document.querySelectorAll(".ov-label.scale")].some((e) => e.textContent === `${leg.userData.N} N`),
+      panel: $("force-legend").innerText.includes(`${leg.userData.N} N`) && $("force-legend").innerText.includes(`${S.forceScale} mm per N`),
+    };
+  };
+  const frm = S.cur.frame;
+  v.arrows_expected = frm.forces.filter((f) => Math.abs(f.N) * S.forceScale >= MIN_ARROW_MM).length;
+  v.legend = [legendCheck()];
+  const arr = arrowsNow();
+  v.arrow_marks = arr.map((a) => [a.userData.forceKey, a.userData.basis, a.userData.colour === NOT_SIM_COLOUR]);
+  v.marks_ok = arr.length > 0 && arr.some((a) => a.userData.basis === "mirrored") &&
+    arr.every((a) => (a.userData.basis === "sim" || a.userData.basis === "derived") !== (a.userData.colour === NOT_SIM_COLOUR));
+  v.value_only = frm.valueOnly.map((f) => f.key);
+  v.value_only_shown = frm.valueOnly.every((f) => /no arrow/.test(document.querySelector(`#tl-readout [data-f="${f.key}"]`)?.innerText || ""));
+  const fsel = $("force-scale");
+  fsel.value = "0.05";
+  fsel.dispatchEvent(new Event("change", { bubbles: true }));
+  v.legend.push(legendCheck());
+  // hover shows the label, a click pins it (values of the sample)
+  setView("iso");
+  const longest = arrowsNow().sort((a, b) => arrowLength(b) - arrowLength(a))[0];
+  const mid = longest.localToWorld(new THREE.Vector3(0, arrowLength(longest) * 0.6, 0)).project(camera);
+  const rc = renderer.domElement.getBoundingClientRect();
+  const hx = rc.left + ((mid.x + 1) / 2) * rc.width;
+  const hy = rc.top + ((1 - mid.y) / 2) * rc.height;
+  const pe = (type, b) => new PointerEvent(type, { bubbles: true, cancelable: true, clientX: hx, clientY: hy, pointerId: 1, pointerType: "mouse", isPrimary: true, button: type === "pointermove" ? -1 : 0, buttons: b });
+  const key = pickForceAt(hx, hy) || longest.userData.forceKey; // the arrow on top at that pixel
+  const fN = frm.forces.find((f) => f.key === key).N;
+  renderer.domElement.dispatchEvent(pe("pointermove", 0));
+  v.hover = { key, tip: $("force-tip").hidden ? null : $("force-tip").innerText };
+  renderer.domElement.dispatchEvent(pe("pointerdown", 1));
+  renderer.domElement.dispatchEvent(pe("pointerup", 0));
+  v.pinned = S.pinnedForce;
+  v.pinned_label = [...document.querySelectorAll(".ov-label.force")].map((e) => e.innerText).find((t) => t.startsWith(key)) || null;
+  pinForce(null);
+  renderer.domElement.dispatchEvent(pe("pointermove", 0)); // leave the tip as the user would see it
+  v.hover_ok = !!v.hover.tip && v.hover.tip.includes(fN.toFixed(1)) && v.hover.tip.includes("N") && v.pinned === key && !!v.pinned_label && v.pinned_label.includes(fN.toFixed(1));
+  fsel.value = String(DEFAULT_FORCE_SCALE);
+  fsel.dispatchEvent(new Event("change", { bubbles: true }));
+  v.legend_ok = v.legend.every((x) => x.arrows === v.arrows_expected && x.arrows > 0 && x.max_rel_dev < 1e-9 && x.legend_equals_scale && x.label && x.panel) &&
+    v.legend[0].scale !== v.legend[1].scale && v.value_only_shown;
+
+  // 5. playback: Play button, fixed-dt advance (same path as the animation loop), speed, loop, keys
+  setU(uOfFrame(S.bands, "draw", 0));
+  const i0 = sampleIndex();
+  $("tl-play").click();
+  const started = playback.playing && playback.raf !== null && $("tl-play").textContent === "Pause";
+  playback.advance(0.5);
+  const i1 = sampleIndex();
+  const sp = $("tl-speed");
+  sp.value = "4";
+  sp.dispatchEvent(new Event("change", { bubbles: true }));
+  playback.advance(0.5);
+  const i2 = sampleIndex();
+  $("tl-play").click();
+  const stopped = !playback.playing && $("tl-play").textContent === "Play";
+  sp.value = "1";
+  sp.dispatchEvent(new Event("change", { bubbles: true }));
+  v.play = { started, steps: [i1 - i0, i2 - i1], speed_after: playback.speed, stopped };
+  document.body.dispatchEvent(new KeyboardEvent("keydown", { key: " ", code: "Space", bubbles: true, cancelable: true }));
+  const kOn = playback.playing;
+  document.body.dispatchEvent(new KeyboardEvent("keydown", { key: " ", code: "Space", bubbles: true, cancelable: true }));
+  const kOff = !playback.playing;
+  const j0 = sampleIndex();
+  document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
+  v.keys = { space: [kOn, kOff], arrow: [j0, sampleIndex()] };
+  setU(0.995);
+  playback.advance(0.5);
+  const wrapped = S.u < 0.1;
+  $("tl-loop").click(); // loop off
+  setU(0.995);
+  playback.play();
+  playback.advance(0.5);
+  const ended = S.u === 1 && !playback.playing;
+  $("tl-loop").click(); // loop back on
+  v.loop = { wrapped, ended, loop: playback.loop };
+  v.play_ok = started && i1 > i0 && i2 - i1 >= 3 * (i1 - i0) && stopped && playback.speed === 1 &&
+    kOn && kOff && v.keys.arrow[1] === j0 + 1 && wrapped && ended && playback.loop;
+
+  // 6. phase chips jump to the first sample of their phase
+  document.querySelector("#tl-chips button[data-phase=trigger_pull]").click();
+  v.chip = [S.cur.band.key, S.cur.k, document.querySelector("#tl-chips button.cur")?.dataset.phase];
+  v.chip_ok = v.chip[0] === "trigger_pull" && v.chip[1] === 0 && v.chip[2] === "trigger_pull";
+
+  if (positive($("tl-readout").innerText)) res.ui_validated_claims++;
+  v.pass = v.samples[0] === v.samples[1] && v.problems.length === 0 && v.readouts_ok && v.mid_ok && v.nosim_ok &&
+    !v.sim_sample_says_no_sim && v.marks_ok && v.legend_ok && v.hover_ok && v.play_ok && v.chip_ok;
+}
+
 // ---------------------------------------------------------------- boot
 async function boot() {
   try {
@@ -728,6 +1198,7 @@ async function boot() {
     buildTree();
     setView(params.get("view") || "iso");
     await loadRun();
+    wireForceScale();
     buildTimelineUI();
     document.querySelectorAll("[data-look]").forEach((b) => b.addEventListener("click", () => setLook(b.dataset.look)));
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
@@ -752,9 +1223,9 @@ async function boot() {
     if (params.has("sel")) select(params.get("sel"));
     else select(null);
     if (params.has("zoom")) setView(params.get("view") || "iso", new THREE.Box3().setFromObject(S.byNode[params.get("zoom")].mesh).expandByScalar(Number(params.get("pad") || 20)));
-    if (params.has("selftest")) selftest();
+    if (params.has("selftest")) await selftest();
     drawNow();
-    window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState };
+    window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce };
     document.body.dataset.ready = "1";
   } catch (err) {
     console.error(err);

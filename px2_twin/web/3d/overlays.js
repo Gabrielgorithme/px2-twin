@@ -8,6 +8,11 @@ import { auditBadge } from "./cycle.js";
 
 const PROV_CLASS = { assumed: "prov-assumed", simulated: "prov-simulated", measured: "prov-measured" };
 
+export function forceLabel(f) {
+  const b = f.basis && f.basis !== "sim" && f.basis !== "derived" ? ` <span class="muted">${f.basis}</span>` : "";
+  return `${f.key}${f.on ? ` <span class="muted">on ${f.on}</span>` : ""}: ${Number(f.N).toFixed(1)} N ${provChip(f.prov)}${b}`;
+}
+
 export function provChip(prov) {
   const p = prov || "assumed";
   return `<span class="prov ${PROV_CLASS[p] || "prov-assumed"}">${p}</span>`;
@@ -58,7 +63,10 @@ export class OverlayRegistry {
       const g = this.groups[d.key];
       while (g.children.length) {
         const c = g.children.pop();
-        c.geometry?.dispose?.();
+        c.traverse?.((o) => {
+          o.geometry?.dispose?.();
+          if (o.userData?.ownMaterial) o.material?.dispose?.();
+        });
       }
       g.visible = st.enabled && st.ok;
       if (g.visible) {
@@ -113,7 +121,63 @@ function dot(pos, color, r = 1.2) {
   return m;
 }
 
-const N_TO_MM = 0.05; // force arrows: 0.05 mm per N (1000 N -> 50 mm)
+// Force arrows (TWIN-2). One global scale in mm per N for every arrow and the legend arrow.
+export const FORCE_SCALES = [0.005, 0.01, 0.02, 0.05, 0.1]; // mm/N
+// cad_baseline: 2827 N slot normal at the end of draw -> 57 mm; 6184 N peak in latch.close -> 124 mm
+export const DEFAULT_FORCE_SCALE = 0.02;
+export const MIN_ARROW_MM = 0.05; // shorter arrows are not drawn (a 0 N friction, say)
+// Colour by the body the force acts on (`on` in contract v1). Not-sim values: amber, see below.
+export const FORCE_COLOURS = {
+  carriage: 0xff453a, cam_left: 0x0a84ff, cam_right: 0x0a84ff, nut: 0xffd60a, sear: 0xff9f0a,
+  trigger: 0xbf5af2, lever: 0x30d158, midarm: 0x64d2ff, limb_tip_left: 0x5ac8fa, limb_tip_right: 0x5ac8fa,
+};
+export const FORCE_COLOUR_OTHER = 0xff2d55;
+export const NOT_SIM_COLOUR = 0xf5a524; // amber: mirrored / held / adapter (assumed), as the dashed lines
+
+// Legend value: the 1-2-5 round force whose arrow is closest to 40 mm at this scale.
+export function legendFor(scale) {
+  let best = null;
+  for (let e = 0; e <= 5; e++) for (const m of [1, 2, 5]) {
+    const N = m * 10 ** e;
+    const d = Math.abs(Math.log(N * scale / 40));
+    if (!best || d < best.d) best = { N, d };
+  }
+  return { N: best.N, length_mm: best.N * scale };
+}
+
+// A 3D arrow: cylinder shaft + cone head along `dir`, total length `len` mm from `origin`.
+export function forceArrow(origin, dir, len, color, opacity = 1) {
+  const g = new THREE.Group();
+  const head = Math.min(len, Math.min(8, Math.max(1.5, len * 0.25)));
+  const shaft = len - head;
+  const mat = new THREE.MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: 0.35, roughness: 0.5, metalness: 0,
+    depthTest: false, transparent: opacity < 1, opacity,
+  });
+  const parts = [];
+  if (shaft > 1e-6) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, shaft, 12), mat);
+    m.position.y = shaft / 2;
+    parts.push(m);
+  }
+  const c = new THREE.Mesh(new THREE.ConeGeometry(1.8, head, 16), mat);
+  c.position.y = shaft + head / 2;
+  parts.push(c);
+  parts.forEach((m) => {
+    m.renderOrder = 11;
+    m.userData.ownMaterial = m === parts[0];
+    g.add(m);
+  });
+  g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...dir).normalize());
+  g.position.set(...origin);
+  g.userData.length_mm = shaft + head;
+  return g;
+}
+
+// Length of an arrow built above, read back from its geometry (shaft height + head height).
+export function arrowLength(g) {
+  return g.children.reduce((a, m) => a + (m.geometry?.parameters?.height || 0), 0);
+}
 
 export function registerDefaultOverlays(reg) {
   reg.register({
@@ -160,36 +224,62 @@ export function registerDefaultOverlays(reg) {
           ? { ok: true }
           : { ok: false, reason: `no contact in ${ctx.frame.sim} sample ${ctx.frame.sample}` },
     update: (ctx, api) => {
-      for (const c of ctx.frame.contacts) {
+      for (const c of (ctx.drawFrame || ctx.frame).contacts) {
         api.group.add(dot(c.at_B, 0xffd400, 1.0));
-        api.addLabel(c.at_B, `${c.key} ${c.N.toFixed(0)} N ${provChip(c.prov)}`, "contact");
+        const v = typeof c.N === "number" ? ` ${c.N.toFixed(0)} N` : "";
+        api.addLabel(c.at_B, `${c.key}${v} ${provChip(c.prov)}`, "contact");
       }
     },
   });
 
   reg.register({
     key: "forces",
-    label: "Force vectors (0.05 mm/N)",
+    label: "Force arrows (one scale, legend)",
+    defaultOn: true,
     available: (ctx) =>
       !ctx.frame
         ? { ok: false, reason: "no simulation frame at this time" }
         : ctx.frame.forces?.length
           ? { ok: true }
-          : { ok: false, reason: `no force in ${ctx.frame.sim} sample ${ctx.frame.sample}` },
+          : { ok: false, reason: `no force with a point and a direction in ${ctx.frame.note || `${ctx.frame.sim} sample ${ctx.frame.sample}`}` },
+    // Geometry from ctx.drawFrame (blended between samples while playing); values from
+    // ctx.frame (the nearest payload sample). Labels only for the pinned or hovered arrow.
     update: (ctx, api) => {
-      for (const f of ctx.frame.forces) {
-        const len = Math.abs(f.N) * N_TO_MM;
-        if (len < 0.05) continue;
+      const scale = ctx.forceScale || DEFAULT_FORCE_SCALE;
+      const df = ctx.drawFrame || ctx.frame;
+      const near = Object.fromEntries(ctx.frame.forces.map((f) => [f.key, f]));
+      for (const f of df.forces) {
+        const n = near[f.key] || f;
+        const drawN = f.drawN ?? f.N;
+        const len = Math.abs(drawN) * scale;
+        if (len < MIN_ARROW_MM) continue;
         const dir = new THREE.Vector3(...f.dir_B).normalize();
-        if (f.N < 0) dir.negate();
-        const a = new THREE.ArrowHelper(dir, new THREE.Vector3(...f.at_B), len, 0xff3b30, Math.min(6, len * 0.3), Math.min(3, len * 0.15));
-        a.line.material.depthTest = false;
-        a.cone.material.depthTest = false;
-        a.renderOrder = 11;
+        if (drawN < 0) dir.negate();
+        const simBasis = !n.basis || n.basis === "sim" || n.basis === "derived";
+        const col = simBasis ? FORCE_COLOURS[n.on] ?? FORCE_COLOUR_OTHER : NOT_SIM_COLOUR;
+        const a = forceArrow(f.at_B, dir.toArray(), len, col, simBasis ? 1 : 0.55);
+        a.name = `force:${f.key}`;
+        a.userData.forceKey = f.key;
+        a.userData.N = drawN;
+        a.userData.basis = n.basis || "sim";
+        a.userData.colour = col;
         api.group.add(a);
-        const tip = new THREE.Vector3(...f.at_B).addScaledVector(dir, len);
-        api.addLabel(tip.toArray(), `${f.key}: ${f.N.toFixed(1)} N ${provChip(f.prov)}`, "force");
+        if (ctx.pinnedForce === f.key) {
+          const tip = new THREE.Vector3(...f.at_B).addScaledVector(dir, len);
+          api.addLabel(tip.toArray(), forceLabel(n), `force${simBasis ? "" : " derived"}`);
+        }
       }
+      // legend arrow next to the 50 mm scale bar, same scale
+      const lg = legendFor(scale);
+      const z = ctx.groundZ ?? -210;
+      // below and beside the scale bar (y -110, z ground) so the two labels never overlap in any view
+      const at = [-350, -135, z - 15];
+      const la = forceArrow(at, [1, 0, 0], lg.length_mm, ctx.look === "engineering" ? 0x111827 : 0xffffff);
+      la.name = "force-legend";
+      la.userData.N = lg.N;
+      api.group.add(la);
+      api.addLabel([at[0] + lg.length_mm + 3, at[1], at[2]], `${lg.N} N`, "scale");
+      if (ctx.onLegend) ctx.onLegend({ scale, ...lg });
     },
   });
 
@@ -205,19 +295,22 @@ export function registerDefaultOverlays(reg) {
     update: (ctx, api) => {
       const der = ctx.frame.derived || {};
       const whole = !!ctx.frame.basis && ctx.frame.basis !== "sim"; // e.g. Return: nothing in it is simulated
-      for (const [k, pl] of Object.entries(ctx.frame.polylines || {})) {
+      const df = ctx.drawFrame || ctx.frame; // geometry: blended between samples while playing
+      for (const [k, pl] of Object.entries(df.polylines || {})) {
         if (pl.length < 2) continue;
         const why = der.polylines?.[k];
-        const l = lineFrom(pl, k.startsWith("limb") ? 0x00d1ff : 0xffa500, 1, !!why || whole);
+        const col = k.startsWith("limb") ? 0x00d1ff : k.startsWith("carriage_bushing") ? 0xc8d0da : 0xffa500;
+        const l = lineFrom(pl, col, 1, !!why || whole);
         l.name = `simline:${k}`;
         api.group.add(l);
         if (why) api.addLabel(pl[Math.floor(pl.length / 2)], `${k}: ${why} ${provChip("assumed")}`, "pt derived");
       }
-      for (const [k, p] of Object.entries(ctx.frame.points || {})) {
+      for (const [k, p] of Object.entries(df.points || {})) {
         if (!p) continue;
         const why = der.points?.[k];
-        api.group.add(dot(p, whole ? 0xf5a524 : 0x00ffa2, 0.8));
-        api.addLabel(p, why ? `${k} <small title="${why}">· y = 0 ${provChip("assumed")}</small>` : k, why ? "pt derived" : "pt");
+        api.group.add(dot(p, whole || ctx.frame.pointShort?.[k] ? 0xf5a524 : 0x00ffa2, 0.8));
+        const short = ctx.frame.pointShort?.[k] ?? "y = 0"; // draft: XZ results placed at y = 0
+        api.addLabel(p, why ? `${k} <small title="${why}">· ${short} ${provChip("assumed")}</small>` : k, why ? "pt derived" : "pt");
       }
     },
   });
