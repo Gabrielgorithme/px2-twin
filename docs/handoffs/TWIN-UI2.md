@@ -1,8 +1,7 @@
 # TWIN-UI2: workstation fixes (Gabriel 12-04)
 
-**Status: work in progress, paused for a PC restart (12-04).** All four fixes are built and their before/after
-screenshots are taken. Still to do: the targeted tests from PowerShell (the run was stopped mid-way for the restart),
-the self-test results, and the final commit.
+**Status: done (12-04).** All four fixes are built, their before/after screenshots are taken and the targeted tests
+pass from PowerShell.
 
 ## What's done
 
@@ -65,13 +64,16 @@ No drawn centreline lies inside any part. Every depth is ≤ r, so no path is wr
 - **The rear slider and slot are drawn as built (Ø5 / 6.2, CAD-C)**, while carriage_statics' pressure still comes
   from its Ø3 rear-pin model. The footer says so.
 
-## Left to do
+## Tests (12-04, from PowerShell)
 
-1. From PowerShell:
-   `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py tests/test_twin_ui.py px2_twin/web/3d`.
-   The new tests are in `px2_twin/web/3d/test_twin_ui2.py`. Record the pass counts here.
-2. Check that the browsers are closed (`browser_life.leftovers("px2")`). No videos were made.
-3. Final commit and the `run2_result` block.
+`C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py tests/test_twin_ui.py px2_twin/web/3d -q`:
+**78 passed, 0 failed, exit 0.** The viewer self-tests are included. The new tests are in `px2_twin/web/3d/test_twin_ui2.py`.
+
+- The first run found one bug: `string_spec()` crashed on a spec file outside the repo (`relative_to`). The fix is
+  in the reader, not in the test. A file outside the repo now keeps its absolute path as `source`.
+- Main's test fix `e8a7e62c` is cherry-picked unchanged. The front page is the workstation, and the 2D panels test
+  reads `/panels`.
+- Browsers: `browser_life.leftovers("px2")` returns `[]`. No videos were made.
 
 To redo the screenshots, start the server with `python -m px2_twin.cli serve --port 8794`. The capture commands are
 `ws_stills` with `|crop:<selector>` (added in TWIN-UI2), samples 100, 104, 116 and 120.
