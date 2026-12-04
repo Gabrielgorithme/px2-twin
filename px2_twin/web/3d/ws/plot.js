@@ -1,20 +1,33 @@
-// TWIN-UI: one small canvas plot with two layers: the static curves (drawn once per answer) and the cursor
-// (redrawn on every timeline move, so scrubbing stays cheap). One y axis per plot, never two.
+// TWIN-UI: one small canvas plot in the style of an engineering figure (boxed axes, light grid, ticks and units),
+// with two layers: the static curves (drawn once per answer) and the cursor (redrawn on every timeline move, so
+// scrubbing stays cheap). One y axis per plot, never two.
 import { niceTicks, fmt } from "./series.js";
 
-const INK = "#e6e9ee";
-const INK2 = "#8b929c";
-const GRID = "#262b33";
-const AXIS = "#3a414c";
-export const LIMIT = "#dc3c3d";
-const MONO = '11px "Cascadia Mono", Consolas, ui-monospace, monospace';
-const SANS = '11px "Segoe UI", system-ui, sans-serif';
+export const THEME = {
+  ink: "#1d2228",
+  ink2: "#5a636e",
+  grid: "#e3e6ea",
+  box: "#4a515a",
+  band: "#f4f5f7",
+  hatch: "rgba(90,99,110,0.18)",
+  cursor: "#1d2228",
+  bg: "#ffffff",
+};
+// Series colours: one restrained categorical order (MATLAB's default line order), assigned by entity, never by rank.
+export const C = {
+  blue: "#0072bd", orange: "#d95319", gold: "#b8860b", purple: "#7e2f8e", green: "#4f8a1e", cyan: "#2c9fd6",
+  red: "#a2142f", grey: "#6b7480",
+};
+export const LIMIT = "#c62828";
+export const MONO = '11px Consolas, "Cascadia Mono", ui-monospace, monospace';
+export const SANS = '11px "Segoe UI", system-ui, sans-serif';
 
 export class Plot {
-  // opts: {title, unit, xLabel, xUnit, x: [a, b] | null, y: [a, b] | null, yZero, pad: {l,r,t,b}, xTickFmt, bands}
+  // opts: {unit (y label), xLabel, x: [a, b] | null, y: [a, b] | null, yZero, pad: {l,r,t,b}, xTickFmt, bands,
+  //        bandLabels, title (strip lanes only: drawn inside), legend: "ne" | "nw" | false}
   constructor(host, opts) {
     this.host = host;
-    this.o = Object.assign({ pad: { l: 44, r: 10, t: 18, b: 20 }, yZero: true }, opts);
+    this.o = Object.assign({ pad: { l: 46, r: 8, t: 6, b: 20 }, yZero: true, legend: "ne" }, opts);
     host.classList.add("wsplot");
     this.base = document.createElement("canvas");
     this.top = document.createElement("canvas");
@@ -86,11 +99,13 @@ export class Plot {
 
   drawBase() {
     const g = this.base.getContext("2d");
+    const K = THEME;
     g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     g.clearRect(0, 0, this.w, this.h);
     const p = this.o.pad;
     const L = p.l, R = this.w - p.r, T = p.t, B = this.h - p.b;
-    // phase bands (strip plots): alternate shading, unsimulated stretch hatched
+    g.fillStyle = K.bg; g.fillRect(L, T, R - L, B - T);
+    // phase bands (strip lanes): alternate light shading, unsimulated stretch hatched
     if (this.o.bands) {
       this.o.bands.forEach((b, k) => {
         const a = Math.max(L, this.X(b.x0));
@@ -99,51 +114,35 @@ export class Plot {
         if (b.unsim) {
           g.save();
           g.beginPath(); g.rect(a, T, z - a, B - T); g.clip();
-          g.strokeStyle = "rgba(139,146,156,0.16)"; g.lineWidth = 1;
+          g.strokeStyle = K.hatch; g.lineWidth = 1;
           for (let x = a - (B - T); x < z; x += 6) { g.beginPath(); g.moveTo(x, B); g.lineTo(x + (B - T), T); g.stroke(); }
           g.restore();
         } else if (k % 2) {
-          g.fillStyle = "rgba(255,255,255,0.025)";
+          g.fillStyle = K.band;
           g.fillRect(a, T, z - a, B - T);
         }
         if (this.o.bandLabels) {
-          g.fillStyle = INK2; g.font = SANS; g.textBaseline = "top";
+          g.fillStyle = K.ink2; g.font = SANS; g.textBaseline = "bottom"; g.textAlign = "left";
           const lab = b.label;
-          if (g.measureText(lab).width < z - a - 4) g.fillText(lab, a + 3, 2);
+          if (g.measureText(lab).width < z - a - 4) g.fillText(lab, a + 3, T - 2);
         }
       });
     }
-    // grid and y ticks
-    g.font = MONO; g.textBaseline = "middle"; g.textAlign = "right";
-    for (const t of niceTicks(this.d.y0, this.d.y1, this.o.yTicks || 3)) {
-      const y = this.Y(t);
-      if (y < T - 0.5 || y > B + 0.5) continue;
-      g.strokeStyle = GRID; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(L, Math.round(y) + 0.5); g.lineTo(R, Math.round(y) + 0.5); g.stroke();
-      g.fillStyle = INK2;
-      g.fillText(fmt(t, Math.abs(t) < 1 && t !== 0 ? 2 : 0), L - 4, y);
+    // grid: y lines at the ticks; x lines at the ticks on physical axes
+    const yt = niceTicks(this.d.y0, this.d.y1, this.o.yTicks || 3);
+    const physX = this.o.xTicks !== false && !this.o.bands;
+    const xt = physX ? niceTicks(this.d.x0, this.d.x1, this.o.xTicks || 4) : [];
+    g.strokeStyle = K.grid; g.lineWidth = 1;
+    for (const t of yt) {
+      const y = Math.round(this.Y(t)) + 0.5;
+      if (y < T || y > B) continue;
+      g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke();
     }
-    // x ticks (physical axes only)
-    if (this.o.xTicks !== false && !this.o.bands) {
-      g.textAlign = "center"; g.textBaseline = "top";
-      g.font = SANS;
-      const xlw = this.o.xLabel ? g.measureText(this.o.xLabel).width + 8 : 0;
-      g.font = MONO;
-      for (const t of niceTicks(this.d.x0, this.d.x1, this.o.xTicks || 4)) {
-        const x = this.X(t);
-        if (x < L - 0.5 || x > R + 0.5 || x > R - xlw) continue;
-        g.strokeStyle = AXIS; g.beginPath(); g.moveTo(Math.round(x) + 0.5, B); g.lineTo(Math.round(x) + 0.5, B + 3); g.stroke();
-        g.fillStyle = INK2; g.fillText(this.o.xTickFmt ? this.o.xTickFmt(t) : fmt(t, 0), x, B + 4);
-      }
-      if (this.o.xLabel) { g.font = SANS; g.textAlign = "right"; g.fillText(this.o.xLabel, R, B + 4); }
+    for (const t of xt) {
+      const x = Math.round(this.X(t)) + 0.5;
+      if (x < L || x > R) continue;
+      g.beginPath(); g.moveTo(x, T); g.lineTo(x, B); g.stroke();
     }
-    g.strokeStyle = AXIS; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(L + 0.5, T); g.lineTo(L + 0.5, B + 0.5); g.lineTo(R, B + 0.5); g.stroke();
-    // title (top-left, inside) and unit
-    g.textAlign = "left"; g.textBaseline = "top"; g.font = SANS; g.fillStyle = INK;
-    const titleY = !this.o.bandLabels ? 3 : p.t >= 28 ? 15 : T + 2;
-    if (this.o.title) g.fillText(this.o.title, L + 4, titleY);
-    if (this.o.unit) { g.fillStyle = INK2; g.textAlign = "right"; g.fillText(this.o.unit, L - 4, this.o.bandLabels ? T + 2 : 3); }
     // filled area under a series (stored energy under the draw curve)
     for (const s of this.series) {
       if (!s.fill) continue;
@@ -155,28 +154,28 @@ export class Plot {
       g.lineTo(this.X(s.x[s.x.length - 1]), this.Y(Math.max(this.d.y0, 0)));
       g.closePath(); g.fill(); g.restore();
     }
-    // limit lines: dashed, critical red, labelled with the value and the check it comes from
+    // limit lines: dashed red, labelled with the value and the check it comes from
     for (const l of this.limits) {
       const y = this.Y(l.y);
       if (y < T - 1 || y > B + 1) continue;
-      g.strokeStyle = LIMIT; g.lineWidth = 1; g.setLineDash([5, 3]);
+      g.strokeStyle = LIMIT; g.lineWidth = 1; g.setLineDash([6, 3]);
       g.beginPath(); g.moveTo(L, Math.round(y) + 0.5); g.lineTo(R, Math.round(y) + 0.5); g.stroke();
       g.setLineDash([]);
-      g.font = SANS; g.fillStyle = "#f08a8a"; g.textAlign = "right";
+      g.font = SANS; g.fillStyle = LIMIT; g.textAlign = "right";
       const above = y - T > 13;
       g.textBaseline = above ? "bottom" : "top";
-      g.fillText(l.label, R - 2, above ? y - 2 : y + 2);
+      g.fillText(l.label, R - 3, above ? y - 2 : y + 2);
     }
-    // curves: sim solid; held, mirrored, adapter, derived dashed and dimmer (not a new sim value at that sample)
-    g.save(); g.beginPath(); g.rect(L - 1, T - 1, R - L + 2, B - T + 2); g.clip();
+    // curves: sim solid; held, mirrored, adapter, derived dashed and lighter (not a new sim value at that sample)
+    g.save(); g.beginPath(); g.rect(L, T, R - L, B - T); g.clip();
     for (const s of this.series) {
       const n = s.x.length;
       let i = 0;
       while (i < n - 1) {
         const solid = s.basis ? s.basis[i + 1] === "sim" : true;
         g.strokeStyle = s.color;
-        g.globalAlpha = solid ? 1 : 0.45;
-        g.lineWidth = s.width || (solid ? 1.6 : 1.2);
+        g.globalAlpha = solid ? 1 : 0.5;
+        g.lineWidth = s.width || (solid ? 1.5 : 1.1);
         g.setLineDash(solid ? [] : [3, 3]);
         g.beginPath();
         g.moveTo(this.X(s.x[i]), this.Y(s.y[i]));
@@ -195,25 +194,76 @@ export class Plot {
     for (const m of this.marks) {
       const x = this.X(m.x);
       if (x < L || x > R) continue;
-      g.strokeStyle = m.color || "rgba(230,233,238,0.35)"; g.lineWidth = 1; g.setLineDash([2, 2]);
+      g.strokeStyle = m.color || "rgba(29,34,40,0.45)"; g.lineWidth = 1; g.setLineDash([2, 2]);
       g.beginPath(); g.moveTo(Math.round(x) + 0.5, T); g.lineTo(Math.round(x) + 0.5, B); g.stroke(); g.setLineDash([]);
-      if (m.label) { g.font = SANS; g.fillStyle = INK2; g.textAlign = m.align || "left"; g.textBaseline = "top"; g.fillText(m.label, x + (m.align === "right" ? -3 : 3), T + 2 + (m.row || 0) * 12); }
+      if (m.label) { g.font = SANS; g.fillStyle = K.ink2; g.textAlign = m.align || "left"; g.textBaseline = "top"; g.fillText(m.label, x + (m.align === "right" ? -3 : 3), T + 2 + (m.row || 0) * 12); }
     }
     if (this.note) {
-      g.font = SANS; g.fillStyle = INK2; g.textAlign = "left"; g.textBaseline = "bottom";
+      g.font = SANS; g.fillStyle = K.ink2; g.textAlign = "left"; g.textBaseline = "bottom";
       g.fillText(this.note, L + 4, B - 2);
     }
-    // legend of the series (two or more): name in text ink, swatch in the series colour
-    const named = this.series.filter((s) => s.label);
-    if (named.length > 1 || this.o.legend) {
-      g.font = SANS; g.textBaseline = "top"; g.textAlign = "left";
-      let x = this.o.bandLabels ? L + 4 + g.measureText(this.o.title || "").width + 12 : L + 4 + g.measureText(this.o.title || "").width + 12;
-      const yy = titleY;
-      for (const s of named) {
-        g.fillStyle = s.color; g.fillRect(x, yy + 5, 10, 2);
-        g.fillStyle = INK2; g.fillText(s.label, x + 13, yy);
-        x += 13 + g.measureText(s.label).width + 10;
+    // axes box (all four sides) and inward ticks
+    g.strokeStyle = K.box; g.lineWidth = 1;
+    g.strokeRect(L + 0.5, T + 0.5, R - L - 1, B - T - 1);
+    g.font = MONO; g.fillStyle = K.ink; g.textBaseline = "middle"; g.textAlign = "right";
+    for (const t of yt) {
+      const y = Math.round(this.Y(t)) + 0.5;
+      if (y < T - 0.5 || y > B + 0.5) continue;
+      g.beginPath(); g.moveTo(L, y); g.lineTo(L + 4, y); g.moveTo(R, y); g.lineTo(R - 4, y); g.stroke();
+      if (this.o.yTickLabels === "none" || (this.o.yTickLabels === "max" && t !== yt[yt.length - 1])) continue;
+      g.fillText(fmt(t, Math.abs(t) < 1 && t !== 0 ? 2 : Math.abs(t) < 10 && t % 1 ? 1 : 0), L - 4, y);
+    }
+    if (physX) {
+      g.font = SANS;
+      const xlw = this.o.xLabel ? g.measureText(this.o.xLabel).width + 10 : 0;
+      g.font = MONO; g.textAlign = "center"; g.textBaseline = "top";
+      for (const t of xt) {
+        const x = Math.round(this.X(t)) + 0.5;
+        if (x < L - 0.5 || x > R + 0.5) continue;
+        g.beginPath(); g.moveTo(x, B); g.lineTo(x, B - 4); g.moveTo(x, T); g.lineTo(x, T + 4); g.stroke();
+        if (x > R - xlw) continue;
+        g.fillText(this.o.xTickFmt ? this.o.xTickFmt(t) : fmt(t, 0), x, B + 4);
       }
+      if (this.o.xLabel) { g.font = SANS; g.fillStyle = K.ink2; g.textAlign = "right"; g.fillText(this.o.xLabel, R, B + 4); }
+    }
+    // y label: rotated, left margin
+    if (this.o.unit) {
+      g.save(); g.font = SANS; g.fillStyle = K.ink2; g.textAlign = "center"; g.textBaseline = "top";
+      g.translate(2, (T + B) / 2); g.rotate(-Math.PI / 2); g.fillText(this.o.unit, 0, 0); g.restore();
+    }
+    // strip lanes: the lane name inside, top-left, on a white tab
+    if (this.o.title) {
+      g.font = SANS; g.textAlign = "left"; g.textBaseline = "top";
+      const title = this.o.titleRange ? `${this.o.title}  ${fmt(this.d.y0, 0)} to ${fmt(this.d.y1, this.d.y1 < 10 ? 1 : 0)}` : this.o.title;
+      const inl = this.o.inlineLegend ? this.series.filter((s) => s.label) : [];
+      let tw = g.measureText(title).width;
+      const iw = inl.map((s) => g.measureText(s.label).width + 24);
+      const total = tw + iw.reduce((a, b) => a + b, 0) + 6;
+      g.fillStyle = "rgba(255,255,255,0.88)"; g.fillRect(L + 2, T + 2, total, 13);
+      g.fillStyle = K.ink; g.fillText(title, L + 5, T + 3);
+      let x = L + 5 + tw + 10;
+      inl.forEach((s, k) => {
+        g.strokeStyle = s.color; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x, T + 9); g.lineTo(x + 12, T + 9); g.stroke(); g.lineWidth = 1;
+        g.fillStyle = K.ink2; g.fillText(s.label, x + 15, T + 3);
+        x += iw[k];
+      });
+    }
+    // legend box (two or more named series): white box with a thin border, swatch line in the series colour
+    const named = this.series.filter((s) => s.label);
+    if ((named.length > 1 || this.o.legendAlways) && this.o.legend) {
+      g.font = SANS; g.textBaseline = "middle"; g.textAlign = "left";
+      const lw = Math.max(...named.map((s) => g.measureText(s.label).width)) + 30;
+      const lh = named.length * 13 + 6;
+      const lx = this.o.legend === "nw" ? L + 6 + (this.o.title ? g.measureText(this.o.title).width + 14 : 0) : R - lw - 6;
+      const ly = T + 6;
+      g.fillStyle = "rgba(255,255,255,0.92)"; g.fillRect(lx, ly, lw, lh);
+      g.strokeStyle = "#b9bfc7"; g.strokeRect(lx + 0.5, ly + 0.5, lw - 1, lh - 1);
+      named.forEach((s, k) => {
+        const yy = ly + 9.5 + k * 13;
+        g.strokeStyle = s.color; g.lineWidth = 1.6; g.setLineDash(s.dash || []);
+        g.beginPath(); g.moveTo(lx + 5, yy); g.lineTo(lx + 21, yy); g.stroke(); g.setLineDash([]); g.lineWidth = 1;
+        g.fillStyle = K.ink; g.fillText(s.label, lx + 25, yy);
+      });
     }
   }
 
@@ -233,15 +283,15 @@ export class Plot {
     const L = p.l, R = this.w - p.r, T = p.t, B = this.h - p.b;
     if (!c) return;
     if (c.dim) {
-      g.fillStyle = "rgba(13,15,18,0.55)";
-      g.fillRect(L + 1, T, R - L - 1, B - T);
-      g.font = SANS; g.fillStyle = INK2; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillStyle = "rgba(255,255,255,0.72)";
+      g.fillRect(L + 1, T + 1, R - L - 2, B - T - 2);
+      g.font = SANS; g.fillStyle = THEME.ink2; g.textAlign = "center"; g.textBaseline = "middle";
       g.fillText(c.dim, (L + R) / 2, (T + B) / 2);
     }
     if (typeof c.x === "number") {
       const x = this.X(c.x);
       if (x >= L - 1 && x <= R + 1) {
-        g.strokeStyle = "#ffb000"; g.lineWidth = 1;
+        g.strokeStyle = THEME.cursor; g.lineWidth = 1;
         g.beginPath(); g.moveTo(Math.round(x) + 0.5, T); g.lineTo(Math.round(x) + 0.5, B); g.stroke();
       }
     }
@@ -250,16 +300,17 @@ export class Plot {
       const x = this.X(d.x);
       const y = this.Y(d.y);
       if (x < L - 2 || x > R + 2 || y < T - 2 || y > B + 2) continue;
-      g.fillStyle = "#0d0f12"; g.beginPath(); g.arc(x, y, 4.5, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#ffffff"; g.beginPath(); g.arc(x, y, 4.5, 0, Math.PI * 2); g.fill();
       g.fillStyle = d.color; g.beginPath(); g.arc(x, y, 3.2, 0, Math.PI * 2); g.fill();
       if (d.text) {
         g.font = MONO; g.textBaseline = "middle";
         const tw = g.measureText(d.text).width;
-        const right = x + 8 + tw < R;
-        const tx = right ? x + 7 : x - 7 - tw;
-        const ty = Math.max(T + 7, Math.min(B - 7, y - 9 - row * 13));
-        g.fillStyle = "rgba(13,15,18,0.85)"; g.fillRect(tx - 2, ty - 7, tw + 4, 14);
-        g.fillStyle = INK; g.textAlign = "left"; g.fillText(d.text, tx, ty);
+        const right = x + 10 + tw < R;
+        const tx = right ? x + 8 : x - 8 - tw;
+        const ty = Math.max(T + 8, Math.min(B - 8, y - 10 - row * 15));
+        g.fillStyle = "#ffffff"; g.fillRect(tx - 3, ty - 7, tw + 6, 14);
+        g.strokeStyle = "#9aa1aa"; g.lineWidth = 1; g.strokeRect(tx - 2.5, ty - 6.5, tw + 5, 13);
+        g.fillStyle = THEME.ink; g.textAlign = "left"; g.fillText(d.text, tx, ty);
         row++;
       }
     }

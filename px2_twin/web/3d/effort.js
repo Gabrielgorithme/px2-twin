@@ -37,11 +37,18 @@ export const SCALING_NOTE =
 const hex2rgb = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
 const rgb2hex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
 
+// Banded scale (TWIN-UI workstation, contour-plot style): with n bands, u is shown at its band's middle, so a part's
+// colour is exactly one swatch of the banded legend. 0 (default) = continuous, as before.
+let BANDS = 0;
+export function setEffortBands(n) { BANDS = Math.max(0, Math.round(n || 0)); }
+export function effortBands() { return BANDS; }
+
 // The one colour function. null / undefined -> null (the caller shows grey; never a colour for a missing value).
 export function effortColour(u) {
   if (typeof u !== "number" || !Number.isFinite(u)) return null;
   if (u > 1.0) return OVER_LIMIT;
-  const x = Math.max(0, u);
+  let x = Math.max(0, u);
+  if (BANDS) x = (Math.min(BANDS - 1, Math.floor(x * BANDS)) + 0.5) / BANDS;
   for (let k = 1; k < EFFORT_STOPS.length; k++) {
     const [u1, c1] = EFFORT_STOPS[k];
     if (x <= u1) {

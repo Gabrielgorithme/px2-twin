@@ -110,6 +110,7 @@ scene.add(fill);
 const pmrem = new THREE.PMREMGenerator(renderer);
 const looks = new LookManager(scene, renderer);
 looks.setEnvironment(pmrem.fromScene(new RoomEnvironment(), 0.04).texture);
+S.looks = looks; // TWIN-UI: the workstation page sets its own viewport background through LookManager.bg
 
 const overlays = new OverlayRegistry(scene, $("labels"));
 registerDefaultOverlays(overlays);

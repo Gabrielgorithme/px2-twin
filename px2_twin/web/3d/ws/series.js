@@ -17,6 +17,8 @@ export const CHANNELS = {
   v: ["scalar", "v_bolt_mps", "m/s", "Bolt speed"],
   bx: ["scalar", "bolt_x_B", "mm", "Bolt nock x"],
   finger: ["scalar", "trigger_finger_force_N", "N", "Finger force on the trigger"],
+  pF: ["scalar", "carriage_p1_MPa", "MPa", "Iglidur flank pressure, front pin (carriage_statics, uniform)"],
+  pR: ["scalar", "carriage_p2_MPa", "MPa", "Iglidur flank pressure, rear pin (carriage_statics, uniform)"],
   Nns: ["contact", "nut_sear", "N", "Nut on sear, normal force"],
   Nst: ["contact", "sear_trigger", "N", "Sear on trigger, normal force"],
   axle: ["force", "pin_load_left", "N", "Axle load (left)"],

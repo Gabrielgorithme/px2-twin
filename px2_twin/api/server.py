@@ -224,6 +224,21 @@ def twin_latch_geometry(build: str = "p2_pick"):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@app.get("/api/twin/mechanism_geometry")
+def twin_mechanism_geometry(build: str = "p2_pick"):
+    """TWIN-UI: the 2D inputs of the workstation's mechanism sections (carriage, plates and sliders, lever, slots,
+    cam tracks, slider_beam maxima); copies of the build's design and run outputs; 202 while warming."""
+    from px2_twin.twin.service import SERVICE, NotReady
+
+    try:
+        return SERVICE.mechanism_geometry(build)
+    except NotReady as exc:
+        return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
+                                                      "progress": exc.progress, "retry_after_s": 2})
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 @app.get("/api/twin/audits")
 def twin_audits():
     """TWIN-UI: the run's passed audits (docs/established), for the workstation's validation matrix (read-only)."""

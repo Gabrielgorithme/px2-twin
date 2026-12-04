@@ -18,35 +18,48 @@
 <body>
 <header class="wsbar">
   <div class="ws-title">
-    <div class="t1">PX2 <span>reverse-draw compound crossbow · digital twin</span></div>
+    <div class="t1">PX2 Digital Twin <span>reverse-draw compound crossbow</span></div>
     <div class="t2" id="ws-sub">picked build: cam D, 30 × 5 mm E-glass limbs, rolling steel nut · frame B, mm, N · simulated on assumed inputs, nothing measured yet</div>
   </div>
   <div id="ws-headline" class="ws-headline"></div>
-  <div class="ws-tools">
-    <div class="seg" role="group" aria-label="Look">
-      <button type="button" data-look="realistic">Realistic</button>
-      <button type="button" data-look="engineering">Engineering</button>
-    </div>
-    <div class="seg" role="group" aria-label="View">
-      <button type="button" data-view="iso">Iso</button>
-      <button type="button" data-view="top">Top</button>
-      <button type="button" data-view="side">Side</button>
-      <button type="button" id="btn-fit-sel">Fit</button>
-    </div>
-    <button type="button" class="drawer-btn" data-drawer="left">Parts</button>
-    <button type="button" class="drawer-btn" data-drawer="right">Inspector</button>
-  </div>
 </header>
 
-<div class="ws-status">
-  <span id="geom-badge" class="badge">CAD: loading…</span>
-  <span id="mesh-badge" class="badge">geometry: loading…</span>
-  <span id="run-badge" class="badge">Sims: loading…</span>
-  <span id="nv-badge" class="badge">…</span>
-  <label class="bsel">Build <select id="build-3d"></select></label>
-  <label class="psel">Preset <select id="preset-3d"></select></label>
-  <a class="link" href="/" target="_top">2D panels</a>
-</div>
+<nav class="toolstrip" aria-label="tools">
+  <div class="tgroup">
+    <div class="trow">
+      <div class="seg" role="group" aria-label="Look">
+        <button type="button" data-look="realistic">Realistic</button>
+        <button type="button" data-look="engineering">Engineering</button>
+      </div>
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" data-view="iso">Iso</button>
+        <button type="button" data-view="top">Top</button>
+        <button type="button" data-view="side">Side</button>
+        <button type="button" id="btn-fit-sel">Fit</button>
+      </div>
+    </div>
+    <div class="tcap">View</div>
+  </div>
+  <div class="tgroup">
+    <div class="trow">
+      <label class="bsel">Build <select id="build-3d"></select></label>
+      <label class="psel">Preset <select id="preset-3d"></select></label>
+      <button type="button" class="drawer-btn" data-drawer="left">Parts</button>
+      <button type="button" class="drawer-btn" data-drawer="right">Inspector</button>
+      <a class="link" href="/" target="_top">2D panels</a>
+    </div>
+    <div class="tcap">Model</div>
+  </div>
+  <div class="tgroup tg-status">
+    <div class="trow ws-status">
+      <span id="geom-badge" class="badge">CAD: loading…</span>
+      <span id="mesh-badge" class="badge">geometry: loading…</span>
+      <span id="run-badge" class="badge">Sims: loading…</span>
+      <span id="nv-badge" class="badge">…</span>
+    </div>
+    <div class="tcap">Sources</div>
+  </div>
+</nav>
 
 <div class="wsgrid">
   <aside class="left drawer" id="drawer-left">
@@ -55,19 +68,47 @@
     <div id="tree"></div>
   </aside>
 
-  <section class="center ws-view">
-    <div id="view"></div>
-    <div id="labels"></div>
-    <div id="checks-panel" class="floating"></div>
-    <div id="force-tip" hidden></div>
-    <div id="hud" class="floating"><div id="shot-clock" class="clock"></div><div id="hud-body"></div></div>
-    <div class="ws-legend"><div class="wshead">Load colour <span class="muted">· stress / allowable</span></div><div id="effort-legend"></div></div>
-    <div id="ws-readouts" class="ws-readouts"></div>
+  <section class="col col-plots">
+    <section class="win"><header class="wt">Draw force vs draw <span class="ws-src">draw_force</span></header><div class="wb plotbox" id="ws-p-draw"></div></section>
+    <section class="win"><header class="wt">Hand force at the grip vs draw <span class="ws-src">carriage_statics</span></header><div class="wb plotbox" id="ws-p-hand"></div></section>
+    <section class="win"><header class="wt">Limb strain vs draw <span class="ws-src">draw_force</span></header><div class="wb plotbox" id="ws-p-strain"></div></section>
+    <section class="win"><header class="wt">Latch contact forces through the trigger pull <span class="ws-src">latch_contact</span></header><div class="wb plotbox" id="ws-p-latch"></div></section>
+    <section class="win"><header class="wt">Shot: string and cable tension vs time <span class="ws-src">shot_dynamics</span></header><div class="wb plotbox" id="ws-p-shot"></div></section>
+    <section class="win"><header class="wt">Shot: bolt speed vs time <span class="ws-src">shot_dynamics</span></header><div class="wb plotbox" id="ws-p-v"></div></section>
+  </section>
+
+  <section class="col col-center">
+    <section class="win win-view">
+      <header class="wt">Assembly <span class="ws-src" id="ws-view-src">CAD mesh posed by the cycle answer · colour = load / allowable</span></header>
+      <div class="wb ws-view">
+        <div id="view"></div>
+        <div id="labels"></div>
+        <div id="checks-panel" class="floating"></div>
+        <div id="force-tip" hidden></div>
+        <div id="hud" class="floating"><div id="shot-clock" class="clock"></div><div id="hud-body"></div></div>
+        <div class="ws-contour" id="ws-contour"></div>
+        <div id="ws-readouts" class="ws-readouts"></div>
+      </div>
+    </section>
+    <div class="mech-row">
+      <section class="win"><header class="wt">Carriage in its slots · side section <span class="ws-src">carriage_statics</span></header><div class="wb" id="ws-m-carriage"></div></section>
+      <section class="win"><header class="wt">Section through the carriage pins · iglidur sliders <span class="ws-src">slider_beam</span></header><div class="wb" id="ws-m-pins"></div></section>
+      <section class="win"><header class="wt">Cam and limb tip · plan <span class="ws-src">draw_force</span></header><div class="wb" id="ws-m-cam"></div></section>
+    </div>
+  </section>
+
+  <section class="col col-side">
+    <section class="win win-sec"><header class="wt">Trigger section · XZ at y = 0 <span class="ws-src">latch_contact outlines</span></header><div class="wb" id="ws-section"></div></section>
+    <section class="win win-link"><header class="wt">Cocking linkage · side <span class="ws-src">carriage_statics</span></header><div class="wb" id="ws-m-link"></div></section>
+    <section class="win win-energy" id="ws-energy"></section>
+    <section class="win win-matrix" id="ws-matrix"></section>
   </section>
 
   <aside class="right drawer" id="drawer-right">
     <h2>Selection</h2>
     <div id="part-info"><span class="muted">Click a part in the view or the tree.</span></div>
+    <h2>Load colour</h2>
+    <div id="effort-legend"></div>
     <h2>Overlays</h2>
     <div id="overlay-toggles"></div>
     <h2>Force arrows</h2>
@@ -77,55 +118,37 @@
     <h2>Notes</h2>
     <div id="notes"></div>
   </aside>
-
-  <section class="ws-phys">
-    <div class="plotbox" id="ws-p-draw"></div>
-    <div class="plotbox" id="ws-p-hand"></div>
-    <div class="plotbox" id="ws-p-strain"></div>
-    <div class="plotbox" id="ws-p-shot"></div>
-    <div class="plotbox" id="ws-p-v"></div>
-  </section>
-
-  <section class="ws-side">
-    <div class="win win-sec"><div id="ws-section"></div></div>
-    <div class="win win-latch"><div class="plotbox" id="ws-p-latch"></div></div>
-    <div class="win win-energy" id="ws-energy"></div>
-    <div class="win win-matrix" id="ws-matrix"></div>
-  </section>
 </div>
 
 <footer class="timeline ws-timeline">
-  <div class="ws-foot-main">
-    <div class="ws-strip-row"><div id="ws-strip" class="ws-strip"></div></div>
-    <div class="ws-tl-row">
-      <div class="tl-controls">
-        <button type="button" id="tl-prev" title="previous sample">◀</button>
-        <button type="button" id="tl-play">Play</button>
-        <button type="button" id="tl-next" title="next sample">▶</button>
-        <select id="tl-speed" title="playback speed (u is a presentation scale, not time)"></select>
-        <label class="tl-loop" title="loop the cycle"><input type="checkbox" id="tl-loop" checked> loop</label>
-      </div>
-      <div class="tl-track">
-        <div id="tl-bands"></div>
-        <div id="tl-cursor"></div>
-        <input id="tl-slider" type="range" min="0" max="1" step="any" value="0" aria-label="cycle">
-      </div>
+  <div class="ws-strip-row"><div id="ws-strip" class="ws-strip"></div></div>
+  <div class="ws-tl-row">
+    <div class="tl-controls">
+      <button type="button" id="tl-prev" title="previous sample">◀</button>
+      <button type="button" id="tl-play">Play</button>
+      <button type="button" id="tl-next" title="next sample">▶</button>
+      <select id="tl-speed" title="playback speed (u is a presentation scale, not time)"></select>
+      <label class="tl-loop" title="loop the cycle"><input type="checkbox" id="tl-loop" checked> loop</label>
     </div>
-    <div class="ws-shot-row">
-      <div id="shot-bar" role="group" aria-label="shot">
-        <span class="sb-group"><button type="button" id="btn-load" title="play the loading phases (not to time scale)">Load</button><button type="button" id="btn-shoot" title="trigger pull, release, then the shot in slow motion">Shoot</button><button type="button" id="btn-load-shoot">Load and shoot</button></span>
-        <label title="the shot (launch, after-shot) plays in physical time slowed by this factor">Slow motion <select id="slowmo"></select></label>
-        <label class="bolt-sl" title="bolt mass: the API re-runs the shot when the slider is released">Bolt <input id="bolt-gr" type="range" min="100" max="600" step="1" list="bolt-marks"><datalist id="bolt-marks"></datalist><output id="bolt-gr-out"></output></label>
-        <span id="bolt-refs" class="refs" title="reference bolts"></span>
-        <label class="dry" title="no bolt on the string"><input type="checkbox" id="dry-fire"> dry fire</label>
-        <label title="string stiffness EA (BAL-04 band, assumed)">String EA <select id="ea-kn"></select><span id="ea-prov"></span></label>
-        <span id="shot-status"></span>
-      </div>
-      <div id="tl-chips" role="group" aria-label="phases"></div>
-      <details class="ws-raw"><summary>raw sample</summary><div id="tl-readout"></div><div id="anim-status" class="muted"></div></details>
+    <div class="tl-track">
+      <div id="tl-bands"></div>
+      <div id="tl-cursor"></div>
+      <input id="tl-slider" type="range" min="0" max="1" step="any" value="0" aria-label="cycle">
     </div>
   </div>
-  <div class="ws-foot-side" id="ws-foot-side"></div>
+  <div class="ws-shot-row">
+    <div id="shot-bar" role="group" aria-label="shot">
+      <span class="sb-group"><button type="button" id="btn-load" title="play the loading phases (not to time scale)">Load</button><button type="button" id="btn-shoot" title="trigger pull, release, then the shot in slow motion">Shoot</button><button type="button" id="btn-load-shoot">Load and shoot</button></span>
+      <label title="the shot (launch, after-shot) plays in physical time slowed by this factor">Slow motion <select id="slowmo"></select></label>
+      <label class="bolt-sl" title="bolt mass: the API re-runs the shot when the slider is released">Bolt <input id="bolt-gr" type="range" min="100" max="600" step="1" list="bolt-marks"><datalist id="bolt-marks"></datalist><output id="bolt-gr-out"></output></label>
+      <span id="bolt-refs" class="refs" title="reference bolts"></span>
+      <label class="dry" title="no bolt on the string"><input type="checkbox" id="dry-fire"> dry fire</label>
+      <label title="string stiffness EA (assumed band)">String EA <select id="ea-kn"></select><span id="ea-prov"></span></label>
+      <span id="shot-status"></span>
+    </div>
+    <div id="tl-chips" role="group" aria-label="phases"></div>
+    <details class="ws-raw"><summary>raw sample</summary><div id="tl-readout"></div><div id="anim-status" class="muted"></div></details>
+  </div>
 </footer>
 <pre id="selftest" hidden></pre>
 

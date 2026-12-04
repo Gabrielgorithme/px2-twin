@@ -7,14 +7,14 @@ const chip = (prov) => (prov ? `<span class="wsprov wsprov-${esc(prov)}">${esc(p
 
 // colour = where the energy is: bolt, string (orange), limbs (blue), lost
 const PARTS = [
-  ["bolt_J", "bolt, kinetic", "#e6e9ee"],
-  ["string_stretch_J", "string and cables, stretch", "#e76624"],
-  ["nock_string_KE_J", "string and nock, motion", "#f2a074"],
-  ["bow_KE_J", "limbs and cams, motion", "#338ced"],
-  ["damping_and_limb_loss_J", "damping and limb loss", "#7fa9d6"],
-  ["released_at_release_J", "string slack at release, not modelled", "#6b7380"],
-  ["rail_friction_free_J", "rail friction", "#9aa1ab"],
-  ["recontact_loss_J", "string re-contact", "#9aa1ab"],
+  ["bolt_J", "bolt, kinetic", "#0072bd"],
+  ["string_stretch_J", "string and cables, stretch", "#d95319"],
+  ["nock_string_KE_J", "string and nock, motion", "#eeb08f"],
+  ["bow_KE_J", "limbs and cams, motion", "#7e2f8e"],
+  ["damping_and_limb_loss_J", "damping and limb loss", "#bea5c9"],
+  ["released_at_release_J", "string slack at release, not modelled", "#9aa1aa"],
+  ["rail_friction_free_J", "rail friction", "#c3c8cf"],
+  ["recontact_loss_J", "string re-contact", "#c3c8cf"],
 ];
 
 export function renderEnergy(el, P, checks) {
