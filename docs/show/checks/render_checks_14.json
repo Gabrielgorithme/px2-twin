@@ -1,0 +1,138 @@
+{
+ "base": "http://127.0.0.1:55762",
+ "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+ "window": [
+  1600,
+  1000
+ ],
+ "lite": false,
+ "backend": "swiftshader",
+ "cpu_load_pct_start": 65,
+ "steps": [
+  {
+   "step": "14 parts move with the contract: brace, half draw, full draw, latched, stowed; the cycle plays with no console error",
+   "pass": true,
+   "t_s": 93.6,
+   "page": "visible",
+   "tabs": 1,
+   "named": {
+    "brace": 29,
+    "half_draw": 71,
+    "full_draw": 107,
+    "latched": 128,
+    "stowed": 187
+   },
+   "states": {
+    "brace": {
+     "idx": 29,
+     "phase": "draw.draw",
+     "holder": "carriage",
+     "draw_mm": 0.3532533237740054,
+     "cam_payload_deg": 175.00379840796714,
+     "cam_held": false,
+     "lever_payload_deg": -12.852190518392783,
+     "status": "Moving: 10 rigid parts, 4 bent limbs, 4 string tubes \u00b7 drawn by assumption: nut (held), sear (held), trigger (held), cam_right (mirrored), limb_tip_right (mirrored), limb_right_lower (mirrored), limb_right_upper (mirrored), string_primary_right (mirrored), cable_secondary_right (mirrored) assumed",
+     "badge": "geometry: CAD of 2026-11-15 (mesh set px2_2026-11-15) \u00b7 matches this build (preset cad_baseline)",
+     "tubes": 4,
+     "string_cad_visible": false,
+     "lever_matrix_row0": [
+      -0.2889,
+      0,
+      -0.9574,
+      -290.5562
+     ]
+    },
+    "half_draw": {
+     "idx": 71,
+     "phase": "draw.draw",
+     "holder": "carriage",
+     "draw_mm": 74.53645131631536,
+     "cam_payload_deg": 152.65592108241836,
+     "cam_held": false,
+     "lever_payload_deg": -64.53157351813014,
+     "status": "Moving: 10 rigid parts, 4 bent limbs, 4 string tubes \u00b7 drawn by assumption: nut (held), sear (held), trigger (held), cam_right (mirrored), limb_tip_right (mirrored), limb_right_lower (mirrored), limb_right_upper (mirrored), string_primary_right (mirrored), cable_secondary_right (mirrored) assumed",
+     "badge": "geometry: CAD of 2026-11-15 (mesh set px2_2026-11-15) \u00b7 matches this build (preset cad_baseline)",
+     "tubes": 4,
+     "string_cad_visible": false,
+     "lever_matrix_row0": [
+      0.572,
+      0,
+      -0.8203,
+      -93.4783
+     ]
+    },
+    "full_draw": {
+     "idx": 107,
+     "phase": "latch.close",
+     "holder": "carriage",
+     "draw_mm": 147.30885646193445,
+     "cam_payload_deg": 79.34610417797781,
+     "cam_held": false,
+     "lever_payload_deg": -115.21479547966109,
+     "status": "Moving: 10 rigid parts, 4 bent limbs, 4 string tubes \u00b7 drawn by assumption: cam_right (mirrored), limb_tip_right (mirrored), limb_right_lower (mirrored), limb_right_upper (mirrored), string_primary_right (mirrored), cable_secondary_right (mirrored) assumed",
+     "badge": "geometry: CAD of 2026-11-15 (mesh set px2_2026-11-15) \u00b7 matches this build (preset cad_baseline)",
+     "tubes": 4,
+     "string_cad_visible": false,
+     "lever_matrix_row0": [
+      0.997,
+      0,
+      -0.0772,
+      -0.2263
+     ]
+    },
+    "latched": {
+     "idx": 128,
+     "phase": "latch.pull_away",
+     "holder": "nut",
+     "draw_mm": null,
+     "cam_payload_deg": null,
+     "cam_held": true,
+     "lever_payload_deg": -116.09080862757358,
+     "status": "Moving: 10 rigid parts, 4 bent limbs, 4 string tubes \u00b7 held (no pose in the contract here, last one shown): cam_left, cam_right, limb_tip_left, limb_tip_right, limb_left_lower, limb_left_upper, limb_right_lower, limb_right_upper, string_primary_left, string_primary_right, cable_secondary_left, cable_secondary_right assumed",
+     "badge": "geometry: CAD of 2026-11-15 (mesh set px2_2026-11-15) \u00b7 matches this build (preset cad_baseline)",
+     "tubes": 4,
+     "string_cad_visible": false,
+     "lever_matrix_row0": [
+      0.9981,
+      0,
+      -0.062,
+      -0.0733
+     ]
+    },
+    "stowed": {
+     "idx": 187,
+     "phase": "stow.tilt",
+     "holder": "nut",
+     "draw_mm": 146.84803701749001,
+     "cam_payload_deg": 79.93959629370501,
+     "cam_held": false,
+     "lever_payload_deg": 0,
+     "status": "Moving: 10 rigid parts, 4 bent limbs, 4 string tubes \u00b7 drawn by assumption: nut (held), sear (held), trigger (held), cam_left (held), cam_right (mirrored), limb_tip_left (held), limb_tip_right (mirrored), limb_left_lower (held), limb_left_upper (held), limb_right_lower (mirrored), limb_right_upper (mirrored), string_primary_left (held), string_primary_right (mirrored), cable_secondary_left (held), cable_secondary_right (mirrored) assumed",
+     "badge": "geometry: CAD of 2026-11-15 (mesh set px2_2026-11-15) \u00b7 matches this build (preset cad_baseline)",
+     "tubes": 4,
+     "string_cad_visible": false,
+     "lever_matrix_row0": [
+      -0.4946,
+      0,
+      -0.8691,
+      -338.377
+     ]
+    }
+   },
+   "u_after_8s_play": 0.12000000000000002,
+   "console_errors": [],
+   "png": [
+    "14a_brace.png",
+    "14b_half_draw.png",
+    "14c_full_draw.png",
+    "14d_latched.png",
+    "14e_stowed.png"
+   ]
+  }
+ ],
+ "focus_emulation": true,
+ "profile_removed": true,
+ "pass": true,
+ "cpu_load_pct_end": 12,
+ "elapsed_s": 99.7
+}

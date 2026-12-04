@@ -121,3 +121,12 @@ body.embed .bar h1, body.embed .bar .link { display: none; }
 #force-legend { font-size: 11.5px; margin-top: 4px; }
 #tl-readout .sc.pinned { outline: 1px solid var(--acc); }
 #tl-readout [data-f] { cursor: pointer; }
+/* TWIN-7: animation marks */
+.held-gap { position: absolute; bottom: -3px; height: 4px; background: repeating-linear-gradient(90deg, #f5a524 0 4px, transparent 4px 7px); pointer-events: auto; }
+#anim-status { font-size: 11px; margin-top: 2px; }
+#anim-status .held { color: #ffd27a; }
+.amark { margin-left: 5px; font-size: 9.5px; padding: 0 4px; border-radius: 3px; background: #2a313b; color: #9fb0c2; }
+.amark.static_na { background: #6b4a0c; color: #ffe08a; }
+.amark.tube { background: #3a3320; color: #ffd27a; }
+.amark.bends { background: #24402c; color: #a8e0b4; }
+#anim-status { grid-column: 1 / -1; }

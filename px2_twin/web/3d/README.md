@@ -1,4 +1,4 @@
-# PX2 3D viewer (VIS-01 skeleton, TWIN-2 contract v1 reader and playback)
+# PX2 3D viewer (VIS-01 skeleton, TWIN-2 contract v1 reader and playback, TWIN-7 moving parts)
 
 Served by the existing local app (`px2-twin serve`, FastAPI mount `/web`). Open
 `http://127.0.0.1:<port>/web/3d/index.html`, or the **3D** button in the main app
@@ -17,6 +17,9 @@ No network access: three.js r170 and its addons are vendored in `vendor/three/` 
 | `overlays.js` | overlay registry and the default overlays (below) |
 | `cycle.js` | contract v1 reader (`readV1`, `V1_READS` field list), the VIS-01 draft adapter (fallback), timeline lookup |
 | `playback.js` | play / pause, speed, loop, keyboard; blend between two samples for drawing only |
+| `animate.js` | TWIN-7: moves the CAD meshes with the contract (rigid parts, bent limbs, string tubes) by the part map |
+| `twin/partmap_<mesh>.json` | TWIN-3 part map: CAD nodes to contract parts, each part's `cad_pose` in the mesh |
+| `test_animate.py` | pytest: expected node positions from `cycle.place_rigid` vs the page's `partMatrix`, limbs, tubes, badge, play-through |
 | `checks/render_checks.py` | headless Edge/Chrome over CDP: one screenshot per claimed feature into `docs/show/checks/` plus `render_checks.json` |
 | `test_viewer3d.py` | pytest: mesh manifest, frame check, materials, offline serving, import map, in-browser self-test |
 | `meshes/` | the mesh set the app serves: a committed, byte-identical copy of `data/meshes/<id>/` (see "Mesh set") |
@@ -55,12 +58,43 @@ files once. `python -m tools.mesh_pipeline` rewrites both places; `--check-mirro
 | `contract` | `draft`: use the VIS-01 draft adapter instead of contract v1 |
 | `mesh` | mesh set id (default: newest in `meshes/index.json`) |
 | `embed` | iframe mode used by the main app |
-| `selftest` | runs the in-page self-test and writes JSON into `<pre id="selftest">` |
+| `selftest` | runs the in-page self-test and writes JSON into `<pre id="selftest">`; `selftest=anim` runs only the TWIN-7 block |
+| `anim_samples` | comma-separated sample indices at which the TWIN-7 self-test reports every rigid part's matrix |
 
 `window.PX2V` exposes the state (`S`), `select`, `setView`, `pickAt`, `setU` for the checks, and (TWIN-2)
 `readouts()` (what the read-out shows, as data: sample index, u, phase, segment, every scalar and force
 with value, unit, provenance, basis, source and the text shown), `sampleIndex()` (index of the payload
-sample whose numbers are on screen), `setSample(i)`, `playback`, `pinForce(id)`.
+sample whose numbers are on screen), `setSample(i)`, `playback`, `pinForce(id)`, and (TWIN-7)
+`partMatrix(id)` (the 4x4 row-major matrix, mm, applied now to a rigid part's nodes; identity = CAD
+Load pose), `anim` (the Animator) and `namedSamples()` (brace, half draw, full draw, latched, stowed).
+
+## Moving parts (TWIN-7)
+
+The meshes are baked at the CAD Load pose. `animate.js` moves them with the contract sample under the
+cursor, using the part map of the mesh set (`twin/partmap_<mesh>.json`, built by
+`python -m tools.twin_partmap`, TWIN-3). No map for the mesh set: parts stay static and the badge says so.
+
+| What | How |
+|---|---|
+| rigid parts (lever, midarm, carriage, nut, sear, trigger, both cams, both limb-tip groups) | nodes move by `T = pose(u) ∘ cad_pose⁻¹`, the conventions of `cycle.place_rigid`; `partMatrix(id)` returns T |
+| limbs (4) | per vertex, once on load: station and signed offset on the CAD limb's own centreline (mid-height section, midpoints across the 5.0 mm thickness). Per frame: station ≤ the contract's first limb point (the clamp exit) = root, static; between it and the start of the CAD's straight 50 mm tip = re-placed on the contract's limb shape at the same arc length (CAD free length 181.99 mm, contract 182.00 mm) with the same offset; beyond = rides the limb-tip pose. Normals recomputed |
+| primary string halves, secondary cables (4) | CAD bodies hidden (tree mark `tube`); tubes of the CAD cord diameter (2.996 / 2.994 mm) along the contract shapes |
+| `animated: false` in the map | stays at its CAD pose; tree mark `not animated` with the reason |
+| everything else | static |
+
+Marks: shapes and poses that are not the sim's own (`mirrored`, `held`, `adapter`) are listed in the line
+under the read-out (`drawn by assumption: …`); assumed string tubes are translucent with an amber dashed
+centre line. Where the contract gives no pose or shape for a moving part (cams, limb tips, limbs and strings
+in latch samples 108–130 where the string is beyond draw_force's range, and in launch / after-shot) the last
+one is **held**: amber dashes under the timeline, `held` in the line under the read-out; the part jumps where
+the contract resumes. Before any pose (none in this payload) a part stays at its CAD pose.
+
+Blending: between two samples of one segment the pose (origin and angle) and the shapes are blended for
+drawing; across a segment boundary or a hold edge nothing is blended, so seams stay jumps.
+
+The badge `geometry: CAD of <date> (mesh set <id>)` says `matches this build` when the run's preset is the
+map's preset with no override, otherwise `not this build`: parts are then placed where the simulation puts
+them, with the CAD export's outlines (cam, limb width, plates).
 
 ## Cycle contract v1 (TWIN-2)
 
@@ -146,8 +180,8 @@ returning `{ok: false, reason}` greys the toggle and shows the reason.
 On load the viewer compares the simulated full-draw cam axle (contract v1: `cam_left` pose origin at
 the sample with the largest `draw_mm` where that pose is `sim`; draft: last `draw` frame,
 `cam_axle_pY_B`) with the CAD `6X25` axle bbox centre and shows the distance in the notes. It
-warns above 1.0 mm: the meshes are not yet driven by the simulation (VIS-03), so overlays sit on
-the CAD only when the preset and the export describe the same build.
+warns above 1.0 mm: the simulated design and the CAD export differ. Since TWIN-7 the parts are
+placed where the simulation puts them, so overlays sit on the moved parts; the outlines stay the CAD's.
 
 ## Checks
 
@@ -155,7 +189,13 @@ the CAD only when the preset and the export describe the same build.
 python -m pytest -q px2_twin/web/3d/test_viewer3d.py
 python -m px2_twin.web.3d.checks.render_checks       # starts its own server; --url to reuse one
 python -m px2_twin.web.3d.checks.render_checks --backend d3d11   # same steps on the PC's GPU
+python -m px2_twin.web.3d.checks.render_checks --only 14         # TWIN-7 step only -> render_checks_14.json
+python -m pytest -q px2_twin/web/3d/test_animate.py              # TWIN-7: page vs place_rigid, limbs, tubes
 ```
+
+Step 14 (TWIN-7) saves `14a_brace` … `14e_stowed` (the page's `namedSamples()`), checks that the lever
+matrix differs between every pair of states, that 4 tubes are shown and the CAD string bodies hidden, plays
+the cycle with the Play button at 4× for 8 s and then sets every sample once, and fails on any console error.
 
 The pytest browser test runs the in-page self-test (TWIN-2 steps under `v1` in its JSON: read-outs
 equal to a fresh copy of the payload at three samples, numbers from one sample between two samples,

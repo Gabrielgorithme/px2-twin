@@ -1,5 +1,7 @@
-// PX2 3D viewer (VIS-01 skeleton; TWIN-2: reads cycle contract v1, playback, 3D force arrows).
-// Geometry: CAD meshes from tools/mesh_pipeline.py, frame B, mm, static in the exported pose.
+// PX2 3D viewer (VIS-01 skeleton; TWIN-2: reads cycle contract v1, playback, 3D force arrows;
+// TWIN-7: the CAD parts move with the contract, animate.js).
+// Geometry: CAD meshes from tools/mesh_pipeline.py, frame B, mm, baked in the exported (Load) pose
+// and moved per sample by the part map (twin/partmap_<mesh>.json).
 // Timeline: the cycle contract (cycle.js), played by playback.js. Overlays: overlays.js. Looks: looks.js.
 // Every number on screen is the value of one payload sample (the nearest); only drawing is blended.
 import * as THREE from "three";
@@ -10,9 +12,23 @@ import { LookManager, REALISTIC, ENGINEERING } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR } from "./overlays.js";
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
+import { Animator } from "./animate.js";
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
+
+// Console errors and uncaught exceptions of the page, kept for the self-test (TWIN-7: the whole
+// loading sequence must play with none).
+const consoleErrors = [];
+{
+  const ce = console.error.bind(console);
+  console.error = (...a) => {
+    consoleErrors.push(a.map(String).join(" ").slice(0, 300));
+    ce(...a);
+  };
+  window.addEventListener("error", (e) => consoleErrors.push(`error: ${e.message}`));
+  window.addEventListener("unhandledrejection", (e) => consoleErrors.push(`unhandled rejection: ${e.reason}`));
+}
 
 const S = {
   manifest: null,
@@ -37,6 +53,10 @@ const S = {
   forceScale: DEFAULT_FORCE_SCALE, // mm per N, every arrow and the legend
   pinnedForce: null,
   legend: null,
+  meshId: null,
+  partmap: null, // TWIN-3 part map of the mesh set (null: parts stay static)
+  anim: null, // Animator (animate.js)
+  consoleErrors,
 };
 window.PX2V = { S, ready: false };
 
@@ -146,6 +166,7 @@ async function findMeshBase() {
 async function loadGeometry() {
   const { base, id } = await findMeshBase();
   S.meshBase = base;
+  S.meshId = id;
   S.manifest = await (await fetch(`${base}parts.json`)).json();
   const gltf = await new GLTFLoader().loadAsync(`${base}px2.glb`);
   const byName = {};
@@ -178,9 +199,103 @@ async function loadGeometry() {
   }
   bbox = new THREE.Box3().setFromObject(partsRoot);
   looks.buildEdges(S.parts);
+  await loadPartMap(id);
   $("geom-badge").textContent = `CAD: ${S.manifest.source.file} (${S.manifest.source.step_header_time?.slice(0, 10) ?? "?"}) · ${S.parts.length} parts · frame ${S.manifest.frame} ${S.manifest.frame_check.status}`;
   $("geom-badge").className = `badge ${S.manifest.frame_check.status === "PASS" ? "ok" : "fail"}`;
   $("geom-badge").title = `${S.manifest.frame_check.what}: ${S.manifest.frame_check.distance_mm} mm (tol ${S.manifest.frame_check.tolerance_mm}). Mesh set ${id}.`;
+}
+
+// TWIN-7: the part map of this mesh set (TWIN-3) drives the motion. No map: parts stay static.
+async function loadPartMap(id) {
+  try {
+    const r = await fetch(`/web/3d/twin/partmap_${id}.json`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    S.partmap = await r.json();
+  } catch (e) {
+    S.partmap = null;
+    S.partmapError = `no part map for mesh set ${id} (${e.message}): parts stay static`;
+    return;
+  }
+  const tubes = new THREE.Group();
+  tubes.name = "tubes";
+  scene.add(tubes);
+  S.anim = new Animator({ map: S.partmap, byNode: S.byNode, group: tubes });
+  if (S.anim.missingNodes.length) S.errors.push(`part map nodes missing in the mesh: ${S.anim.missingNodes.join(", ")}`);
+}
+
+// The mesh-set badge: which CAD export is drawn, and whether it is the build being simulated.
+function meshBadge() {
+  const el = $("mesh-badge");
+  const date = S.manifest.source.step_header_time?.slice(0, 10) ?? "?";
+  const ovN = Object.keys(S.overrides || {}).length;
+  const pre = S.run?.preset_name;
+  const map = S.partmap;
+  const matches = !!map && map.mesh?.id === S.meshId && pre === map.preset && ovN === 0;
+  const what = `geometry: CAD of ${date} (mesh set ${S.meshId})`;
+  let txt;
+  if (!map) txt = `${what} · static: ${S.partmapError || "no part map"}`;
+  else if (matches) txt = `${what} · matches this build (preset ${pre})`;
+  else txt = `${what} · not this build: drawn from preset ${map.preset}, simulating ${pre}${ovN ? ` + ${ovN} override${ovN > 1 ? "s" : ""}` : ""}`;
+  el.textContent = txt;
+  el.className = `badge ${matches ? "ok" : "warn"}`;
+  el.title = map
+    ? `Part map ${map.tool} ${map.version} for ${map.mesh.id} (STEP ${map.mesh.step_header_time}), preset ${map.preset}, snapshot ${map.snapshot}. ` +
+      `Rigid parts move by pose(u) o cad_pose^-1; limbs are bent onto the contract's centreline; strings are tubes along the contract shapes. ` +
+      (matches ? "The CAD outlines are those of the simulated build." : "Parts are placed where this build's simulation puts them, but their outlines (cam, limb width, plates) are those of the CAD export.")
+    : txt;
+  S.meshMatches = matches;
+}
+
+// Part tree marks: what each node does in the animation.
+function markTree() {
+  if (!S.anim) return;
+  const roles = S.anim.nodeRoles();
+  document.querySelectorAll("#tree li").forEach((li) => {
+    li.querySelector(".amark")?.remove();
+    const r = roles[li.dataset.node];
+    if (!r) return;
+    const m = document.createElement("span");
+    m.className = `amark ${r.kind}`;
+    if (r.kind === "static_na") {
+      m.textContent = "not animated";
+      m.title = `stays at its CAD pose: ${r.reason || "listed animated: false in the part map"}`;
+    } else if (r.kind === "rigid") {
+      m.textContent = r.part;
+      m.title = `moves with the contract pose of ${r.part}`;
+    } else if (r.kind === "bends") {
+      m.textContent = "bends";
+      m.title = `re-placed on the contract shape ${r.part}`;
+    } else {
+      m.textContent = "tube";
+      m.title = `CAD body hidden; drawn as tubes along ${r.part.join(", ")}`;
+      const cb = li.querySelector("input");
+      if (cb) cb.checked = S.byNode[li.dataset.node]?.mesh.visible ?? false;
+    }
+    li.appendChild(m);
+  });
+}
+
+// One line under the read-out: what moves and which drawn poses are assumed at this sample.
+function renderAnimStatus() {
+  const el = $("anim-status");
+  if (!el) return;
+  if (!S.anim) {
+    el.textContent = S.partmapError || "";
+    return;
+  }
+  const st = S.anim.state;
+  if (S.contract?.kind !== "v1" || st.idx === null) {
+    el.innerHTML = `Parts at their CAD pose: ${S.contract?.kind !== "v1" ? "the draft reader has no poses" : "no sample"}.`;
+    return;
+  }
+  const nR = Object.values(S.anim.rigid).filter((r) => r.animated).length;
+  const na = Object.values(S.anim.rigid).filter((r) => !r.animated).map((r) => r.id);
+  const parts = [`Moving: ${nR} rigid parts, ${Object.keys(S.anim.limbs).length} bent limbs, ${Object.keys(S.anim.tubes).length} string tubes`];
+  if (na.length) parts.push(`not animated: ${na.join(", ")}`);
+  if (st.notSim.length) parts.push(`drawn by assumption: ${st.notSim.join(", ")} ${provChip("assumed")}`);
+  if (st.held.length) parts.push(`<span class="held">held (no pose in the contract here, last one shown): ${st.held.join(", ")}</span> ${provChip("assumed")}`);
+  if (st.cadPose.length) parts.push(`at CAD pose (none yet): ${st.cadPose.join(", ")}`);
+  el.innerHTML = parts.join(" · ");
 }
 
 // CAD values the contract adapter needs, read from the CAD mesh itself.
@@ -218,7 +333,7 @@ function buildTree() {
     cb.title = "show / hide this assembly";
     cb.addEventListener("click", (e) => e.stopPropagation());
     cb.addEventListener("change", () => {
-      groups[asm].forEach((p) => setPartVisible(p, cb.checked));
+      groups[asm].forEach((p) => setPartVisible(p, cb.checked && !p.hiddenFor));
       det.querySelectorAll("li input").forEach((i) => (i.checked = cb.checked));
       draw();
     });
@@ -370,6 +485,11 @@ function pickAt(clientX, clientY) {
 function setLook(look) {
   S.look = look === "engineering" ? "engineering" : "realistic";
   looks.apply(S.look, S.parts, S.selected);
+  for (const p of S.parts) if (p.hiddenFor && p.edges) p.edges.visible = false;
+  if (S.anim) {
+    S.anim.setLook(S.look);
+    S.anim.refreshEdges(S.look === "engineering");
+  }
   document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", b.dataset.look === S.look));
   document.body.dataset.look = S.look;
   if (S.contract) {
@@ -497,6 +617,22 @@ function renderBands() {
     t.title = `seam at u ${u} (kept, not smoothed):\n` + list.slice(0, 12).map((x) => `${x.between}: ${x.quantity} ${fmtNum(x.before)} → ${fmtNum(x.after)} (${x.delta >= 0 ? "+" : ""}${fmtNum(x.delta)} ${x.unit})`).join("\n") + (list.length > 12 ? `\n… ${list.length - 12} more` : "");
     bar.appendChild(t);
   }
+  // TWIN-7: where the contract gives no pose or shape for a moving part, the last one is held
+  // (drawn amber); the jump where the contract resumes is listed here, like a seam.
+  if (S.anim && S.contract.kind === "v1" && S.anim.payload) {
+    const byRange = {};
+    for (const g of S.anim.gaps) (byRange[`${g.i0}-${g.i1}`] ||= { ...g, ids: [] }).ids.push(g.id);
+    for (const g of Object.values(byRange)) {
+      const z = document.createElement("div");
+      z.className = "held-gap";
+      z.dataset.gap = `${g.i0}-${g.i1}`;
+      z.style.left = `${g.u0 * 100}%`;
+      z.style.width = `${Math.max(0.2, (g.u1 - g.u0) * 100)}%`;
+      z.title = `samples ${g.i0}-${g.i1} (u ${g.u0.toFixed(4)}-${g.u1.toFixed(4)}): the contract gives no pose or shape for ${g.ids.join(", ")}. ` +
+        `The last one is held (assumed); the part jumps where the contract resumes.`;
+      bar.appendChild(z);
+    }
+  }
   const chips = $("tl-chips");
   chips.innerHTML = "";
   for (const b of S.bands) {
@@ -568,6 +704,12 @@ function setU(u) {
   const { band, frame } = S.cur;
   const bl = S.cur.blend;
   S.drawFrame = frame && bl ? blendFrame(frame, bl.a, bl.b, bl.t) : frame;
+  if (S.anim) {
+    if (S.contract.kind === "v1" && frame) S.anim.update(S.cur, S.drawFrame);
+    else S.anim.reset();
+    S.anim.refreshEdges(S.look === "engineering");
+    renderAnimStatus();
+  }
   $("tl-cursor").style.left = `${S.u * 100}%`;
   overlays.update(overlayCtx());
   const idx = frame ? S.cur.frameIndex : `none:${band.key}`;
@@ -681,6 +823,12 @@ function setSample(i) {
   if (S.contract.kind === "v1") setU(S.contract.frames[i].u);
 }
 
+// TWIN-7: the matrix applied to a rigid part's nodes now (row-major 4x4, 16 numbers, mm); null
+// for a part that is not rigid. Identity = the CAD Load pose.
+function partMatrix(id) {
+  return S.anim ? S.anim.partMatrix(id) : null;
+}
+
 // ---------------------------------------------------------------- run + contract
 async function loadRun() {
   // Default: the preset that matches the CAD export (PX2.STEP is the 25 mm-limb build; see the
@@ -725,6 +873,9 @@ async function loadRun() {
   S.contract = got.contract;
   S.payload = got.payload;
   S.bands = buildTimeline(S.contract);
+  if (S.anim && S.contract.kind === "v1" && S.payload) S.anim.usePayload(S.payload);
+  meshBadge();
+  markTree();
   const ovKeys = Object.keys(overrides);
   $("run-badge").textContent = `Sims: preset ${S.run.preset_name}${ovKeys.length ? ` + ${ovKeys.length} override${ovKeys.length > 1 ? "s" : ""}` : ""} · CAD snapshot ${S.run.cad_version} · contract ${S.contract.version} (${S.contract.source})`;
   if (ovKeys.length) $("run-badge").classList.add("warn");
@@ -743,7 +894,14 @@ async function loadRun() {
     notes.push(`<span class="badge warn">overrides</span> This is preset ${S.run.preset_name} with ${ovKeys.length} parameter${ovKeys.length > 1 ? "s" : ""} changed: ` +
       ovKeys.map((k) => `<span class="mono">${k} = ${JSON.stringify(overrides[k])}</span>`).join(", ") + ".");
   }
-  notes.push(`Geometry is the CAD export, static in its exported pose (Load). The timeline does not move parts yet (TWIN-7); overlays are drawn at simulated positions.`);
+  if (S.anim && S.contract.kind === "v1") {
+    const lbs = Object.values(S.anim.limbs);
+    notes.push(`Geometry is the CAD export (Load pose) moved by the contract: ${Object.values(S.anim.rigid).filter((r) => r.animated).length} rigid parts by pose(u) ∘ cad_pose⁻¹ (part map ${S.partmap.mesh.id}), ` +
+      `${lbs.length} limbs bent onto the contract's centreline (clamped root static, straight tip on the limb-tip pose), CAD string bodies hidden and drawn as ${Object.keys(S.anim.tubes).length} tubes along the contract shapes. ` +
+      `Poses the contract does not give are held from the last sample (amber on the timeline). Outlines are the CAD's.`);
+  } else {
+    notes.push(`Geometry is the CAD export, static in its exported pose (Load)${S.partmapError ? `: ${esc(S.partmapError)}` : ": the draft reader has no poses"}; overlays are drawn at simulated positions.`);
+  }
   if (S.contract.kind === "v1") {
     const nos = S.contract.segments.filter((g) => !g.simulated).map((g) => `${g.phase}.${g.name}`);
     notes.push(`Contract v1: ${S.contract.frames.length} samples, ${nos.length} segments with no simulation (${nos.join(", ")}), ${S.contract.seams.length} seams kept as jumps (red ticks on the timeline).`);
@@ -782,7 +940,7 @@ async function loadRun() {
     const d = Math.hypot(a[0] - c[0], a[1] - c[1]);
     S.poseCheck = { sim_axle_B: [a[0], a[1]], cad_axle_B: c, d_mm: d, preset: S.run.preset_name };
     const cls = d > 1.0 ? "warn" : "ok";
-    notes.push(`<span class="badge ${cls}">pose</span> Sim full-draw cam axle (${a[0].toFixed(2)}, ${a[1].toFixed(2)}) vs CAD Load axle (${c[0].toFixed(2)}, ${c[1].toFixed(2)}): <b>${d.toFixed(2)} mm</b> ${provChip(prov)}${d > 1.0 ? " — the simulated design and this CAD export differ; overlays will not sit on the CAD parts." : ""}`);
+    notes.push(`<span class="badge ${cls}">pose</span> Sim full-draw cam axle (${a[0].toFixed(2)}, ${a[1].toFixed(2)}) vs CAD Load axle (${c[0].toFixed(2)}, ${c[1].toFixed(2)}): <b>${d.toFixed(2)} mm</b> ${provChip(prov)}${d > 1.0 ? " — the simulated design and this CAD export differ: parts are placed where the simulation puts them, with the CAD's outlines." : ""}`);
   }
   $("notes").innerHTML = notes.map((n) => `<div>${n}</div>`).join("") +
     `<details><summary>Contract assumptions (${S.contract.assumptions?.length || 0})</summary><ul>${(S.contract.assumptions || []).map((x) => `<li>${x} ${provChip("assumed")}</li>`).join("")}</ul></details>`;
@@ -872,6 +1030,7 @@ async function selftest() {
 
   if (S.contract.kind === "v1") await selftestV1(res);
   else res.v1 = { error: S.contract.fallback_reason || "contract v1 not loaded" };
+  await selftestAnim(res);
 
   // --- real UI paths, driven by events through the page's own listeners
   const el = renderer.domElement;
@@ -988,7 +1147,9 @@ async function selftest() {
     res.mirror_derived > 0 && res.mirror_dashed && res.mirror_labels === res.mirror_derived && res.draw_readout_says_mirror &&
     res.held_point_labels === res.held_points.length;
   res.pass_v1 = res.contract_kind === "v1" && res.v1?.pass === true;
+  res.pass_anim = res.anim?.pass === true;
   res.pass =
+    res.pass_anim &&
     res.pass_inputs &&
     res.pass_truth &&
     res.pass_v1 &&
@@ -1191,6 +1352,321 @@ async function selftestV1(res) {
     !v.sim_sample_says_no_sim && v.marks_ok && v.legend_ok && v.hover_ok && v.play_ok && v.chip_ok;
 }
 
+// ---------------------------------------------------------------- TWIN-7 self-test: the parts move
+// Named samples of the loading sequence (also used by render_checks.py for the screenshots).
+function namedSamples() {
+  const P = S.payload;
+  const fr = S.contract.frames;
+  const dm = (i) => P.samples[i].scalars.draw_mm?.value;
+  const drawI = fr.filter((f) => f.phase === "draw").map((f) => f.idx);
+  // full draw as in the pose check: the largest draw_mm where the cam pose is the sim's own
+  let full = null;
+  for (const f of fr) {
+    const d = dm(f.idx);
+    if (P.samples[f.idx].poses.cam_left?.basis === "sim" && typeof d === "number" && (full === null || d > dm(full))) full = f.idx;
+  }
+  const brace = drawI[0];
+  let half = drawI[0];
+  for (const i of drawI) if (Math.abs(dm(i) - dm(full) / 2) < Math.abs(dm(half) - dm(full) / 2)) half = i;
+  const latched = P.samples.findIndex((s) => s.string_holder === "nut");
+  const stowI = fr.filter((f) => f.phase === "stow").map((f) => f.idx);
+  return { brace, half_draw: half, full_draw: full, latched, stowed: stowI[stowI.length - 1] };
+}
+
+async function selftestAnimOnly() {
+  const res = { mode: "anim", parts_loaded: S.parts.length, missing: S.errors.length, contract_kind: S.contract.kind };
+  await selftestAnim(res);
+  res.pass = res.anim.pass === true && res.missing === 0;
+  $("selftest").textContent = JSON.stringify(res);
+  return res;
+}
+
+async function selftestAnim(res) {
+  const a = {};
+  res.anim = a;
+  const A = S.anim;
+  if (!A || S.contract.kind !== "v1" || !S.payload) {
+    a.error = !A ? S.partmapError || "no animator" : "contract v1 not loaded";
+    a.pass = false;
+    return;
+  }
+  const t0 = performance.now();
+  const P = S.payload;
+  const n = P.samples.length;
+  const err0 = consoleErrors.length;
+  const named = namedSamples();
+  a.named = named;
+  a.named_phase = Object.fromEntries(Object.entries(named).map(([k, i]) => [k, `${P.samples[i].phase}.${P.samples[i].segment}:${P.samples[i].string_holder}`]));
+  const rigidIds = Object.values(A.rigid).filter((r) => r.animated).map((r) => r.id);
+  a.rigid_parts = rigidIds;
+  a.limbs = Object.keys(A.limbs);
+  a.tube_shapes = Object.keys(A.tubes);
+  const mat = (M) => new THREE.Matrix4().fromArray(M).transpose(); // row-major -> THREE
+
+  // 1. matrices at the requested samples (compared in Python with cycle.place_rigid)
+  const want = (params.get("anim_samples") || "").split(",").filter((x) => x !== "").map(Number);
+  const list = [...new Set([...want, ...Object.values(named)])].filter((i) => i >= 0 && i < n).sort((x, y) => x - y);
+  a.samples = {};
+  let meshVsMatrix = 0;
+  for (const i of list) {
+    setSample(i);
+    const rec = { u: S.u, idx: sampleIndex(), parts: {} };
+    for (const id of rigidIds) {
+      const M = partMatrix(id);
+      const r = A.rigid[id];
+      for (const q of r.nodes) {
+        const e = q.mesh.matrixWorld.clone().transpose().elements;
+        for (let k = 0; k < 16; k++) meshVsMatrix = Math.max(meshVsMatrix, Math.abs(e[k] - M[k]));
+      }
+      const pose = P.samples[i].poses[id];
+      rec.parts[id] = { M, held: r.held, basis: r.basis, angle_deg: pose ? pose.angle_deg : null };
+    }
+    a.samples[i] = rec;
+  }
+  a.mesh_vs_partMatrix_max = meshVsMatrix;
+
+  // 2. at full draw, every rigid part's mesh features sit on the sim's points (map reference points)
+  setSample(named.full_draw);
+  const sF = P.samples[named.full_draw];
+  let featMax = 0;
+  const feat = {};
+  for (const id of rigidIds) {
+    const r = A.rigid[id];
+    const pose = sF.poses[id];
+    if (!pose) continue;
+    const cadInv = poseMatrixOf(r.cad).invert();
+    const Pu = poseMatrixOf(pose);
+    const M = mat(partMatrix(id));
+    let worst = 0;
+    for (const rp of S.partmap.parts[id].reference_points || []) {
+      if (!rp.placed || !rp.mesh) continue;
+      const to3 = (q) => (r.plane === "XZ" ? new THREE.Vector3(q[0], r.cad.origin_B[1], q[1]) : new THREE.Vector3(q[0], q[1], r.cad.origin_B[2]));
+      const simPt = to3(rp.placed).applyMatrix4(cadInv).applyMatrix4(Pu);
+      const moved = to3(rp.mesh).applyMatrix4(M);
+      worst = Math.max(worst, simPt.distanceTo(moved));
+    }
+    feat[id] = +worst.toFixed(4);
+    featMax = Math.max(featMax, worst);
+  }
+  a.features_full_draw_mm = feat;
+  a.features_max_mm = featMax;
+  // cam angle on screen = payload angle (at brace and at full draw)
+  const camAngle = (i, id) => {
+    setSample(i);
+    const r = A.rigid[id];
+    const R = mat(partMatrix(id)).multiply(poseMatrixOf(r.cad));
+    const v = new THREE.Vector3(1, 0, 0).transformDirection(R);
+    const ang = THREE.MathUtils.radToDeg(Math.atan2(v.y, v.x));
+    let d = ang - P.samples[i].poses[id].angle_deg;
+    d -= 360 * Math.round(d / 360);
+    return { mesh_deg: ang, payload_deg: P.samples[i].poses[id].angle_deg, diff_deg: d };
+  };
+  a.cam_brace = camAngle(named.brace, "cam_left");
+  a.cam_right_brace = camAngle(named.brace, "cam_right");
+
+  // 3. limbs: clamped root static, mid-surface on the sim centreline at full draw, thickness kept
+  a.limb = {};
+  for (const lb of Object.values(A.limbs)) {
+    let rootMove = 0;
+    for (const i of Object.values(named)) {
+      setSample(i);
+      const arr = lb.part.mesh.geometry.attributes.position.array;
+      for (let v = 0; v < lb.st.length; v++) {
+        if (lb.st[v] > lb.s0) continue;
+        rootMove = Math.max(rootMove, Math.hypot(arr[3 * v] - lb.P0[3 * v], arr[3 * v + 1] - lb.P0[3 * v + 1], arr[3 * v + 2] - lb.P0[3 * v + 2]));
+      }
+    }
+    setSample(named.full_draw);
+    const sim = P.samples[named.full_draw].shapes[lb.sid].points_B;
+    const g = lb.part.mesh.geometry;
+    const pos = g.attributes.position.array;
+    const ix = g.index ? g.index.array : null;
+    const nT = ix ? ix.length / 3 : pos.length / 9;
+    const tri = new THREE.Triangle();
+    const q = new THREE.Vector3();
+    const cen = new THREE.Vector3();
+    const nrm = new THREE.Vector3();
+    let errMax = 0;
+    let thMin = Infinity;
+    let thMax = 0;
+    for (let k = 1; k < sim.length - 1; k++) {
+      const Pk = new THREE.Vector3(...sim[k]);
+      const tx = sim[k + 1][0] - sim[k - 1][0], ty = sim[k + 1][1] - sim[k - 1][1];
+      const tl = Math.hypot(tx, ty);
+      const Nk = new THREE.Vector3(-ty / tl, tx / tl, 0);
+      let dp = Infinity, dm = Infinity;
+      for (let f = 0; f < nT; f++) {
+        const vi = [0, 1, 2].map((j) => (ix ? ix[3 * f + j] : 3 * f + j));
+        tri.a.fromArray(pos, 3 * vi[0]);
+        tri.b.fromArray(pos, 3 * vi[1]);
+        tri.c.fromArray(pos, 3 * vi[2]);
+        tri.getMidpoint(cen);
+        if (Math.hypot(cen.x - Pk.x, cen.y - Pk.y) > 12) continue;
+        tri.getNormal(nrm);
+        const c = nrm.dot(Nk);
+        if (Math.abs(c) < 0.8) continue;
+        tri.closestPointToPoint(Pk, q);
+        const d = q.distanceTo(Pk);
+        if (c > 0) dp = Math.min(dp, d);
+        else dm = Math.min(dm, d);
+      }
+      errMax = Math.max(errMax, Math.abs(dp - dm) / 2);
+      thMin = Math.min(thMin, dp + dm);
+      thMax = Math.max(thMax, dp + dm);
+    }
+    a.limb[lb.sid] = {
+      node: lb.node, root_static_max_mm: rootMove, n_root_vertices: lb.nRoot, n_tip_vertices: lb.nTip,
+      cad_centreline_to_contract_root_mm: lb.rootGap, cad_centreline_to_tip_start_mm: lb.tipGap, contract_root_drift_mm: lb.rootDrift,
+      cad_free_length_mm: lb.Lcad, sim_length_mm: lb.Lsim, thickness_cad_mm: lb.thickness,
+      full_draw_midsurface_max_mm: errMax, full_draw_thickness_mm: [thMin, thMax], basis: lb.basis,
+    };
+  }
+
+  // 4. strings: CAD bodies hidden, tubes on the contract shapes, assumed shapes marked
+  setSample(named.full_draw);
+  a.cad_string_hidden = S.partmap.string.nodes.every((nd) => S.byNode[nd] && S.byNode[nd].mesh.visible === false);
+  a.tubes = {};
+  for (const tb of Object.values(A.tubes)) {
+    const sh = P.samples[named.full_draw].shapes[tb.sid];
+    let dmax = 0;
+    if (sh && tb.points && tb.points.length === sh.points_B.length) for (let k = 0; k < sh.points_B.length; k++) dmax = Math.max(dmax, Math.hypot(...[0, 1, 2].map((j) => tb.points[k][j] - sh.points_B[k][j])));
+    else dmax = Infinity;
+    a.tubes[tb.sid] = { basis: tb.basis, shape_basis: sh?.basis ?? null, visible: tb.mesh.visible, dashed: tb.line.visible, translucent: tb.mesh.material.transparent === true, diameter_mm: tb.diameter, points_vs_shape_mm: dmax };
+  }
+  const simB = (b) => b === "sim" || b === "derived";
+  a.tubes_ok = Object.keys(a.tubes).length === 4 && Object.values(a.tubes).every((t) => t.visible && t.points_vs_shape_mm < 1e-9 && t.dashed === !simB(t.shape_basis) && t.translucent === !simB(t.shape_basis)) &&
+    Object.values(a.tubes).some((t) => t.dashed);
+  a.status_text = $("anim-status").innerText;
+  a.status_marks_mirrored = /mirrored/.test(a.status_text);
+
+  // 5. badge: names the mesh set and says whether it matches the build
+  a.badge = $("mesh-badge").textContent;
+  const ovN = Object.keys(S.overrides || {}).length;
+  a.badge_should_match = S.run.preset_name === S.partmap.preset && ovN === 0;
+  a.badge_ok = a.badge.includes(S.meshId) && a.badge.includes("geometry: CAD of") && (a.badge_should_match ? /matches this build/.test(a.badge) : /not this build/.test(a.badge));
+
+  // 6. a part with animated: false stays static with a mark (the map path, exercised on the nut)
+  A.setAnimated("nut", false, "self-test: animated false");
+  markTree();
+  setSample(named.full_draw);
+  const nutM = partMatrix("nut");
+  const ident = new THREE.Matrix4().identity().elements;
+  a.static_part = {
+    matrix_identity: nutM.every((v, k) => Math.abs(v - ident[k]) < 1e-12),
+    mesh_identity: S.byNode[A.rigid.nut.nodes[0].node].mesh.matrixWorld.elements.every((v, k) => Math.abs(v - ident[k]) < 1e-12),
+    mark: document.querySelector(`#tree li[data-node="${A.rigid.nut.nodes[0].node}"] .amark`)?.textContent ?? null,
+    status: /not animated: nut/.test($("anim-status").innerText),
+  };
+  A.setAnimated("nut", true);
+  markTree();
+  setSample(named.full_draw);
+  a.static_part.restored = !partMatrix("nut").every((v, k) => Math.abs(v - ident[k]) < 1e-12);
+  a.static_ok = a.static_part.matrix_identity && a.static_part.mesh_identity && a.static_part.mark === "not animated" && a.static_part.status && a.static_part.restored;
+  a.na_in_map = Object.entries(S.partmap.parts).filter(([, p]) => p.animated !== true).map(([k]) => k);
+  a.na_marked = a.na_in_map.every((id) => A.rigid[id].nodes.every((q) => document.querySelector(`#tree li[data-node="${q.node}"] .amark`)?.textContent === "not animated"));
+
+  // 7. the whole cycle, sample by sample: a part that jumps must be on a reported seam or a gap edge
+  const probes = {};
+  for (const id of rigidIds) {
+    const box = new THREE.Box3();
+    for (const q of A.rigid[id].nodes) box.union(new THREE.Box3().setFromArray(q.mesh.geometry.attributes.position.array));
+    const c = [];
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) c.push(new THREE.Vector3(x, y, z));
+    probes[id] = c;
+  }
+  const track = {};
+  for (let i = 0; i < n; i++) {
+    setSample(i);
+    for (const id of rigidIds) (track[id] ||= []).push(probes[id].map((p) => p.clone().applyMatrix4(A.rigid[id].M)));
+    for (const lb of Object.values(A.limbs)) {
+      const arr = lb.part.mesh.geometry.attributes.position.array;
+      const pts = [];
+      for (let v = 0; v < lb.st.length; v += 23) pts.push(new THREE.Vector3(arr[3 * v], arr[3 * v + 1], arr[3 * v + 2]));
+      (track[lb.sid] ||= []).push(pts);
+    }
+    for (const tb of Object.values(A.tubes)) (track[tb.sid] ||= []).push(tb.mesh.visible && tb.points ? tb.points.map((p) => new THREE.Vector3(...p)) : []);
+  }
+  const step = (arr, i) => {
+    const p = arr[i], q = arr[(i + 1) % n];
+    if (!p.length || !q.length) return 0;
+    if (p.length !== q.length) return Infinity;
+    let d = 0;
+    for (let k = 0; k < p.length; k++) d = Math.max(d, p[k].distanceTo(q[k]));
+    return d;
+  };
+  const owner = (id) => {
+    const side = id.includes("right") ? "right" : "left";
+    if (id.startsWith("limb_")) return [id, `limb_tip_${side}`];
+    if (id.startsWith("string_") || id.startsWith("cable_")) return [id, `cam_${side}`, "string"];
+    return [id];
+  };
+  const jumps = [];
+  for (const [id, arr] of Object.entries(track)) {
+    const d = arr.map((_, i) => step(arr, i));
+    for (let i = 0; i < n; i++) {
+      const prev = d[(i - 1 + n) % n], next = d[(i + 1) % n];
+      if (!(d[i] > 0.2 && d[i] > 3 * Math.max(prev, next))) continue;
+      const j = (i + 1) % n;
+      const u0 = P.samples[i].u, u1 = P.samples[j].u;
+      const seam = (P.seams || []).filter((sm) => (j === 0 ? sm.u === 0 : sm.u > u0 && sm.u <= u1) && owner(id).some((o) => sm.quantity.startsWith(o)));
+      const src = A.src[id];
+      const gapEdge = !!src && (src[i] !== i || src[j] !== j);
+      const topo = d[i] === Infinity; // the contract shape changes its point count (string holder change)
+      const segChange = P.samples[i].segment !== P.samples[j].segment || P.samples[i].phase !== P.samples[j].phase;
+      // Inside one segment the two samples are blended while playing: a large step there is the
+      // contract's own motion between two samples (a fast snap), drawn smoothly. At a segment
+      // boundary nothing is blended: the step must be a reported seam or a hold edge.
+      jumps.push({ id, i, j, d_mm: d[i] === Infinity ? "points" : +d[i].toFixed(3), around_mm: +Math.max(prev, next).toFixed(3), seg_change: segChange,
+        why: seam.length ? `seam: ${seam.map((x) => `${x.quantity} ${x.delta.toFixed(3)} ${x.unit}`).join("; ")}` : gapEdge ? "gap edge: the contract gives no pose here, the last one is held" : topo ? "shape point count changes (string holder)" : !segChange ? "contract step inside one segment (blended in playback)" : null });
+    }
+  }
+  a.jumps = jumps;
+  a.unexplained_jumps = jumps.filter((x) => !x.why);
+  // the same blend check on screen: halfway between two samples of one segment, a rigid part is
+  // drawn between them (no jump where the contract moves fast)
+  a.blend_checks = [];
+  for (const x of jumps.filter((y) => y.why?.startsWith("contract step") && A.rigid[y.id])) {
+    setU((P.samples[x.i].u + P.samples[x.j].u) / 2);
+    const mid = probes[x.id].map((p) => p.clone().applyMatrix4(A.rigid[x.id].M));
+    const da = Math.max(...mid.map((p, k) => p.distanceTo(track[x.id][x.i][k])));
+    const db = Math.max(...mid.map((p, k) => p.distanceTo(track[x.id][x.j][k])));
+    a.blend_checks.push({ id: x.id, i: x.i, to_a_mm: +da.toFixed(3), to_b_mm: +db.toFixed(3), step_mm: x.d_mm });
+  }
+  a.blend_ok = a.blend_checks.every((b) => b.to_a_mm < b.step_mm && b.to_b_mm < b.step_mm && b.to_a_mm > 0.2 * b.step_mm);
+  a.loading_end = P.samples.findIndex((s) => s.phase === "trigger_pull");
+  a.unexplained_in_loading = a.unexplained_jumps.filter((x) => x.i < a.loading_end);
+
+  // 8. play the whole cycle through the playback path (blended frames), then render the named samples
+  setU(0);
+  playback.setSpeed(4);
+  let steps = 0;
+  while (S.u < 0.999 && steps < 5000) {
+    playback.advance(0.02);
+    steps++;
+    if (playback.loop && S.u < 0.01 && steps > 10) break;
+  }
+  playback.pause();
+  playback.setSpeed(1);
+  a.play_steps = steps;
+  for (const i of Object.values(named)) {
+    setSample(i);
+    drawNow();
+  }
+  a.console_errors = consoleErrors.slice(err0);
+  a.ms = Math.round(performance.now() - t0);
+  setU(uOfFrame(S.bands, "draw", S.bands.find((b) => b.key === "draw").n - 1));
+  a.pass = a.rigid_parts.length >= 10 && a.mesh_vs_partMatrix_max < 1e-9 && a.features_max_mm <= 0.5 &&
+    Math.abs(a.cam_brace.diff_deg) < 1e-6 && Math.abs(a.cam_right_brace.diff_deg) < 1e-6 &&
+    a.limbs.length === 4 && Object.values(a.limb).every((l) => l.root_static_max_mm <= 0.05 && l.full_draw_midsurface_max_mm <= 0.5 && l.n_root_vertices > 0) &&
+    a.cad_string_hidden && a.tubes_ok && a.status_marks_mirrored && a.badge_ok && a.static_ok && a.na_marked &&
+    a.unexplained_jumps.length === 0 && a.blend_ok && a.console_errors.length === 0;
+}
+
+const poseMatrixOf = (pose) => {
+  const m = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...pose.axis_B).normalize(), THREE.MathUtils.degToRad(pose.angle_deg));
+  return m.setPosition(pose.origin_B[0], pose.origin_B[1], pose.origin_B[2]);
+};
+
 // ---------------------------------------------------------------- boot
 async function boot() {
   try {
@@ -1223,9 +1699,9 @@ async function boot() {
     if (params.has("sel")) select(params.get("sel"));
     else select(null);
     if (params.has("zoom")) setView(params.get("view") || "iso", new THREE.Box3().setFromObject(S.byNode[params.get("zoom")].mesh).expandByScalar(Number(params.get("pad") || 20)));
-    if (params.has("selftest")) await selftest();
+    if (params.has("selftest")) await (params.get("selftest") === "anim" ? selftestAnimOnly() : selftest());
     drawNow();
-    window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce };
+    window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples };
     document.body.dataset.ready = "1";
   } catch (err) {
     console.error(err);
