@@ -39,6 +39,13 @@ CASES_C = [dict(name="c brace", knob=KC, d=DC["brace"]),
            dict(name="c brace stiff", knob=KC, d=DC["brace"], dist="stiff"),
            dict(name="c brace washer R9", knob=KC, d=DC["brace"], washer_r=9.0)]
 CASES_B = [dict(name="b brace", knob=KB, d=DB["brace"]), dict(name="b rear stop", knob=KB, d=DB["rear stop"])]
+# the knob down the take-up leg: 2.0 mm (a cable cut 2 mm long at the (c) end, TENS-OPT section 8) and the leg end L;
+# cable direction as at C (the cam is ~150 mm away: < 1 deg change, `assumed`)
+LEG_DIR = (-0.88765141, -0.46051599)
+K2 = [round(KC[0] + 2.0 * LEG_DIR[0], 4), round(KC[1] + 2.0 * LEG_DIR[1], 4)]
+KL = [round(KC[0] + 5.0 * LEG_DIR[0], 4), round(KC[1] + 5.0 * LEG_DIR[1], 4)]
+CASES_LEG = [dict(name="c leg2 brace", knob=K2, d=DC["brace"]), dict(name="c leg2 rear stop", knob=K2, d=DC["rear stop"]),
+             dict(name="c L brace", knob=KL, d=DC["brace"]), dict(name="c L rear stop", knob=KL, d=DC["rear stop"])]
 
 ROOT_FIX = dict(x_low=-203.5, r_in=1.5, r_low=3.0)
 SERIES = {
@@ -50,17 +57,19 @@ SERIES = {
 
 
 def add_final(name, base):
-    SERIES[name] = dict(geom=SERIES[base]["geom"], cases=CASES_C + CASES_B)
+    SERIES[name] = dict(geom=SERIES[base]["geom"], cases=CASES_C + CASES_B + CASES_LEG)
 
 
-add_final("WLf", "WL")
-add_final("Wgf", "Wg")
+for _k in ("W0", "WL", "Wg", "Ws"):
+    add_final(_k + "f", _k)
 
 
-def peaks_of(rec, n=6, sep=1.5, regions=("root", "wing"), cases=("c brace", "c rear stop")):
+def peaks_of(rec, n=8, sep=1.5, regions=("root", "wing")):
+    """Refinement centres: the largest real peaks of every case but the load-model variants (stiff, large washer)."""
     pts = []
-    for cn in cases:
-        c = rec["cases"][cn]
+    for cn, c in rec["cases"].items():
+        if "stiff" in cn or "washer" in cn:
+            continue
         for reg in regions:
             for p in c["regions"][reg][:2]:
                 pts.append((p["vm"], p["at"]))
