@@ -1,4 +1,4 @@
-# PX2 3D viewer (VIS-01 skeleton, TWIN-2 contract v1 reader and playback, TWIN-7 moving parts)
+# PX2 3D viewer (VIS-01 skeleton, TWIN-2 contract v1 reader and playback, TWIN-7 moving parts, TWIN-9 shot mode)
 
 Served by the existing local app (`px2-twin serve`, FastAPI mount `/web`). Open
 `http://127.0.0.1:<port>/web/3d/index.html`, or the **3D** button in the main app
@@ -95,6 +95,31 @@ drawing; across a segment boundary or a hold edge nothing is blended, so seams s
 The badge `geometry: CAD of <date> (mesh set <id>)` says `matches this build` when the run's preset is the
 map's preset with no override, otherwise `not this build`: parts are then placed where the simulation puts
 them, with the CAD export's outlines (cam, limb width, plates).
+
+## Shot mode on a twin build (TWIN-9)
+
+`index.html?build=p2_pick` (or `?build`, default `p2_pick`) opens a twin build instead of a preset. The header's
+**Build** selector lists `data/twin/builds/` (default `p2_pick`); the **Preset** selector goes back to the preset
+view, which stays the page's default without parameters (the 2D app, `?preset=`, `?overrides=`, the existing tests).
+
+- Data: `GET /api/twin/run_info?build=` (the build's checks and the bolt sim's design data) and
+  `POST /api/twin/timeline {build, bolt_gr, dry_fire, ea_kN, n 241, shapes}` (TWIN-6), polled on 202 while the
+  server warms the build. The answer is read by the same contract v1 reader (`readV1`).
+- `shot.js`: Load (return to stow), Shoot (trigger pull to the end), Load and shoot; slow motion 1/100 … 1/2000
+  (default 1/400); bolt slider 100–600 gr with the reference bolts 154 / 250 / 400 marked (one API call when the
+  slider is released, "computing" meanwhile); dry-fire switch (warning chip; no bolt); string EA 75 / 300 / 1200 kN
+  (assumed). Two clocks: loading phases at the display pace, "not to time scale"; launch and after-shot in the
+  payload's `time_s` slowed by the factor (playback.js `clock` hook). Event marks: catch, latched, sear break,
+  string taut, bolt exit (dry fire: brace crossing), stop peak.
+- The bolt: the nearest designed bolt (B154 / B250 / B400 by target grains) drawn from the bolt sim's design data
+  (tang 2.5 × 4 × 18 with a round rear end, Ø5 shaft, 10 mm cone), at the payload's `poses.bolt` (the nock end,
+  frame B), hidden where the payload has none.
+- `hud.js`: draw and hand force, stored energy, E_shot, time since release, bolt speed (now and at exit), kinetic
+  energy, efficiency, Tp, Ts, axle and tip load (now and per-shot peak with its time), limb strain, the checks
+  summary with a link to the list. Every value is one payload field with its unit and provenance chip; the only
+  arithmetic is the display conversions in `DISPLAY` (s → ms, fraction → %), listed in `docs/handoffs/TWIN-9.md`.
+- Self-test: `?build=p2_pick&selftest=shot` (`test_shot.py`); screenshots: `render_checks.py --only 15`
+  (`docs/show/checks/15a…15l`).
 
 ## Cycle contract v1 (TWIN-2)
 

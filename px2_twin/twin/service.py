@@ -103,6 +103,36 @@ class TwinService:
                 "limits": {"bolt_gr": [BOLT_GR_MIN, BOLT_GR_MAX], "bolt_gr_step": 1, "ea_kN": list(EA_KN_ALLOWED)},
                 "service_version": SERVICE_VERSION}
 
+    def run_info(self, name: str = DEFAULT_BUILD) -> dict[str, Any]:
+        """TWIN-9: what the viewer needs from the build's run besides the timeline: its checks (run_build's own list,
+        the reference bolts at the build's EA) and the bolt sim's design data, to draw the nearest designed bolt.
+        Copies only; raises NotReady while the build warms."""
+        from px2_twin.core.paths import PACKAGE_DIR, PROJECT_DIR
+
+        b = self._ready(name)
+        bolt = b.res.sims.get("bolt") or {}
+        # the design file the bolt sim names in its output, read as data (no sim code imported here)
+        design_file = PACKAGE_DIR / "sims" / "bolt" / bolt.get("design_file", "bolts_v1.json")
+        des = json.loads(design_file.read_text(encoding="utf-8"))
+        return {
+            "build": b.name, "label": b.defn.get("label"), "preset_name": b.res.preset_name,
+            "cad_version": b.res.cad_version, "cache_key": b.key,
+            "checks": [c.model_dump(mode="json") for c in b.res.checks],
+            "checks_basis": ("run_build's checks of this build: the loading sims and shot_dynamics at its reference "
+                             "bolts (154 / 250 / 400 gr) and dry fire, string EA of the build; a bolt mass, dry fire "
+                             "or EA chosen in the viewer re-runs the shot only and does not re-evaluate these checks"),
+            "design_limb_width_mm": b.res.design.limbs_strings.limb_width_mm,
+            "bolt": {
+                "source": "bolt sim (BAL-08): sims.bolt of run_build, dimensions from its design file",
+                "design_file": design_file.relative_to(PROJECT_DIR).as_posix(),
+                "provenance": bolt.get("provenance"),
+                "rows": [{k: r.get(k) for k in ("id", "material", "target_gr", "length_mm", "mass_g", "mass_gr",
+                                                 "com_from_nock_mm", "shaft_free_length_mm")} for r in bolt.get("rows", [])],
+                "nock": bolt.get("nock"),
+                "shaft": des.get("shaft"), "tang": des.get("tang"), "point": des.get("point"),
+            },
+        }
+
     def state(self, name: str) -> str:
         if name in self._builds:
             return "ready"

@@ -1,0 +1,243 @@
+{
+ "base": "http://127.0.0.1:8771",
+ "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+ "window": [
+  1600,
+  1000
+ ],
+ "lite": false,
+ "backend": "swiftshader",
+ "cpu_load_pct_start": 66,
+ "steps": [
+  {
+   "step": "15 shot mode: release, mid-stroke, exit, stop peak for 154 gr, 400 gr and dry fire; one API call per setting",
+   "pass": true,
+   "t_s": 38.2,
+   "page": "visible",
+   "tabs": 1,
+   "states": {
+    "154gr": {
+     "api_calls": 1,
+     "samples": {
+      "release": 216,
+      "mid_stroke": 222,
+      "exit": 230,
+      "stop_peak": 234
+     },
+     "screens": {
+      "release": {
+       "idx": 216,
+       "phase": "launch",
+       "t_ms": 1.6542323066909828e-14,
+       "speed_now": 0,
+       "speed_shot": 50.215855198542585,
+       "Tp_now": 0,
+       "Tp_peak": 678.9683272125526,
+       "axle_now": 124.62989319845464,
+       "tip_now": 224.52257756744373,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 0.000 ms since release simulated",
+       "dry_chip": false
+      },
+      "mid_stroke": {
+       "idx": 222,
+       "phase": "launch",
+       "t_ms": 3.724999999998893,
+       "speed_now": 15.331262400534218,
+       "speed_shot": 50.215855198542585,
+       "Tp_now": 21.601681851428705,
+       "Tp_peak": 678.9683272125526,
+       "axle_now": 146.75516873383597,
+       "tip_now": 194.04351722823293,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 3.725 ms since release simulated",
+       "dry_chip": false
+      },
+      "exit": {
+       "idx": 230,
+       "phase": "after_shot",
+       "t_ms": 7.506666666664379,
+       "speed_now": 50.21641973469418,
+       "speed_shot": 50.215855198542585,
+       "Tp_now": 634.9110037228254,
+       "Tp_peak": 678.9683272125526,
+       "axle_now": 1600.9946134939455,
+       "tip_now": 1327.968378728957,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 7.507 ms since release simulated",
+       "dry_chip": false
+      },
+      "stop_peak": {
+       "idx": 234,
+       "phase": "after_shot",
+       "t_ms": 7.619999999997628,
+       "speed_now": 50.21619745062754,
+       "speed_shot": 50.215855198542585,
+       "Tp_now": 676.5773446860475,
+       "Tp_peak": 678.9683272125526,
+       "axle_now": 1696.1357297098227,
+       "tip_now": 1402.2547168631202,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 7.620 ms since release simulated",
+       "dry_chip": false
+      }
+     }
+    },
+    "400gr": {
+     "api_calls": 1,
+     "samples": {
+      "release": 216,
+      "mid_stroke": 222,
+      "exit": 228,
+      "stop_peak": 229
+     },
+     "screens": {
+      "release": {
+       "idx": 216,
+       "phase": "launch",
+       "t_ms": 1.953992523339935e-14,
+       "speed_now": 0,
+       "speed_shot": 33.26156645705192,
+       "Tp_now": 0,
+       "Tp_peak": 270.1943679288898,
+       "axle_now": 124.62989319845464,
+       "tip_now": 224.52257756744373,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 0.000 ms since release simulated",
+       "dry_chip": false
+      },
+      "mid_stroke": {
+       "idx": 222,
+       "phase": "launch",
+       "t_ms": 4.399999999999257,
+       "speed_now": 14.933500759739673,
+       "speed_shot": 33.26156645705192,
+       "Tp_now": 77.0660397498995,
+       "Tp_peak": 270.1943679288898,
+       "axle_now": 304.5490919898657,
+       "tip_now": 312.22198227805416,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 4.400 ms since release simulated",
+       "dry_chip": false
+      },
+      "exit": {
+       "idx": 228,
+       "phase": "after_shot",
+       "t_ms": 8.799999999998475,
+       "speed_now": 33.259743131455934,
+       "speed_shot": 33.26156645705192,
+       "Tp_now": 256.3388762540325,
+       "Tp_peak": 270.1943679288898,
+       "axle_now": 661.4977510028127,
+       "tip_now": 556.5700642175761,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 8.800 ms since release simulated",
+       "dry_chip": false
+      },
+      "stop_peak": {
+       "idx": 229,
+       "phase": "after_shot",
+       "t_ms": 9.053333333332066,
+       "speed_now": 33.26704379796454,
+       "speed_shot": 33.26156645705192,
+       "Tp_now": 262.6782348317108,
+       "Tp_peak": 270.1943679288898,
+       "axle_now": 672.7887831336601,
+       "tip_now": 563.5834805970545,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 9.053 ms since release simulated",
+       "dry_chip": false
+      }
+     }
+    },
+    "dryfire": {
+     "api_calls": 1,
+     "samples": {
+      "release": 216,
+      "mid_stroke": 222,
+      "exit": 227,
+      "stop_peak": 227
+     },
+     "screens": {
+      "release": {
+       "idx": 216,
+       "phase": "launch",
+       "t_ms": 1.4055423491751307e-14,
+       "speed_now": null,
+       "speed_shot": 122.96767971992604,
+       "Tp_now": 0,
+       "Tp_peak": 858.3836479067911,
+       "axle_now": 124.62989319845464,
+       "tip_now": 224.52257756744373,
+       "bolt_visible": false,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 0.000 ms since release simulated",
+       "dry_chip": true
+      },
+      "mid_stroke": {
+       "idx": 222,
+       "phase": "launch",
+       "t_ms": 3.1649999999993015,
+       "speed_now": null,
+       "speed_shot": 122.96767971992604,
+       "Tp_now": 4.321158947015654,
+       "Tp_peak": 858.3836479067911,
+       "axle_now": 101.05361001735194,
+       "tip_now": 169.83551750213041,
+       "bolt_visible": false,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 3.165 ms since release simulated",
+       "dry_chip": true
+      },
+      "exit": {
+       "idx": 227,
+       "phase": "launch",
+       "t_ms": 5.802499999998696,
+       "speed_now": null,
+       "speed_shot": 122.96767971992604,
+       "Tp_now": 38.02943310256124,
+       "Tp_peak": 858.3836479067911,
+       "axle_now": 123.75268500260339,
+       "tip_now": 117.5224440938776,
+       "bolt_visible": false,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 5.802 ms since release simulated",
+       "dry_chip": true
+      },
+      "stop_peak": {
+       "idx": 227,
+       "phase": "launch",
+       "t_ms": 5.802499999998696,
+       "speed_now": null,
+       "speed_shot": 122.96767971992604,
+       "Tp_now": 38.02943310256124,
+       "Tp_peak": 858.3836479067911,
+       "axle_now": 123.75268500260339,
+       "tip_now": 117.5224440938776,
+       "bolt_visible": false,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 5.802 ms since release simulated",
+       "dry_chip": true
+      }
+     }
+    }
+   },
+   "console_errors": [],
+   "png": [
+    "15a_154gr_release.png",
+    "15b_154gr_mid_stroke.png",
+    "15c_154gr_exit.png",
+    "15d_154gr_stop_peak.png",
+    "15e_400gr_release.png",
+    "15f_400gr_mid_stroke.png",
+    "15g_400gr_exit.png",
+    "15h_400gr_stop_peak.png",
+    "15i_dryfire_release.png",
+    "15j_dryfire_mid_stroke.png",
+    "15k_dryfire_exit.png",
+    "15l_dryfire_stop_peak.png"
+   ]
+  }
+ ],
+ "focus_emulation": true,
+ "profile_removed": true,
+ "pass": true,
+ "cpu_load_pct_end": 22,
+ "elapsed_s": 44.7
+}

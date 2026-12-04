@@ -531,7 +531,9 @@ export function readV1(p, run) {
       "Right side (cam_right, limb_tip_right, right limbs, string half and cable, right axle load) = the left result mirrored y → −y: basis mirrored, assumed (contract §5).",
       "XZ parts (lever, midarm, carriage, nut, sear, trigger) and their forces are placed at y = 0: no sim models y (contract §5).",
       "stow.return_cocked: carriage path written by the adapter, latched state held: no simulation.",
-      "launch and after_shot: no simulation in contract v1 (BAL-03/BAL-04 not wired); the values shown there are held.",
+      p.samples.some((s) => (s.phase === "launch" || s.phase === "after_shot") && s.simulated === true)
+        ? "launch and after_shot: shot_dynamics timeline samples in physical time (contract 1.2.0), re-indexed, never recomputed; held parts (carriage, lever, nut …) are marked held."
+        : "launch and after_shot: no simulation in this payload (no shot asked for); the values shown there are held.",
       "u is a presentation scale, not time: all modelled phases are quasi-static.",
       "Between two samples of one segment the drawing is blended for smooth motion; every number shown is one payload sample (the nearest).",
       "The CAD meshes are static in the exported Load pose (TWIN-7 moves them).",
@@ -564,6 +566,35 @@ export async function loadCycle(run, cad, req, prefer = "v1", fetchFn = fetch) {
   const c = adaptRunToDraft(run, cad);
   c.fallback_reason = why;
   return { contract: c, payload: null };
+}
+
+// TWIN-9: the twin payload of one shot setting, POST /api/twin/timeline (TWIN-6). Same contract v1
+// body as /api/cycle plus `shot`, `build`, `twin_request`, `cache`. While the build warms the server
+// answers 202 with a progress text: polled every 2 s, `onWait(text)` shows it. Returns the payload.
+export async function fetchTwin(url, init, onWait = () => {}, fetchFn = fetch, maxWaitS = 300) {
+  const t0 = Date.now();
+  for (;;) {
+    const r = await fetchFn(url, init);
+    if (r.status === 202) {
+      const j = await r.json();
+      onWait(`build ${j.build} warming: ${j.progress}`);
+      if ((Date.now() - t0) / 1000 > maxWaitS) throw new Error(`${url}: still warming after ${maxWaitS} s (${j.progress})`);
+      await new Promise((res) => setTimeout(res, 2000));
+      continue;
+    }
+    if (!r.ok) throw new Error(`${url} failed: ${r.status} ${(await r.text()).slice(0, 200)}`);
+    return r.json();
+  }
+}
+
+export const TWIN_REQUEST = { n: V1_READS.request.n, include_shapes: V1_READS.request.include_shapes };
+
+export function loadTwinTimeline(req, onWait, fetchFn = fetch) {
+  return fetchTwin("/api/twin/timeline", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...req, ...TWIN_REQUEST }),
+  }, onWait, fetchFn);
 }
 
 // Timeline mapping. Each phase gets a band; phases with frames weigh 1, empty phases 0.35.
