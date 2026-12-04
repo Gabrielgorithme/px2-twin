@@ -46,7 +46,9 @@
    "Fasteners",
    "SDSliderTest"
   ],
-  "suite_shards": 3
+  "suite_shards": 3,
+  "suite_shards_max": 5,
+  "merge_train_max": 4
  },
  "tasks": [
   {

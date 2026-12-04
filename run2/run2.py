@@ -57,6 +57,9 @@ TASK_CMDS = ("done", "unblock", "hand", "submit", "reopen", "hold", "release")
 
 STATE_LOCK = threading.Lock()
 MERGE_LOCK = threading.Lock()
+MERGE_WAIT: dict[str, dict] = {}    # audited tasks whose thread waits for the merge worktree, oldest first (merge train)
+MERGE_WAIT_LOCK = threading.Lock()
+MERGE_NOW: dict = {}                # the train in the merge worktree right now, for live.json
 TEST_LOCK = threading.Lock()
 RATE_LIMIT_LOCK = threading.Lock()
 RATE_LIMIT_UNTIL = 0.0
@@ -64,6 +67,9 @@ READY = ("todo", "rework", "needs_audit", "merge_queue", "merge_retry")
 REQUIRED = ("id", "tier", "mode", "deps", "tests", "title", "acceptance")
 DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_timeout_s": 2700,
             "targeted_timeout_s": 900, "suite_timeout_s": 2400, "suite_shards": 4, "suite_shard_threads": 0,
+            "suite_shards_max": 0, "suite_shard_commit_gb": 2.0, "suite_commit_reserve_gb": 6.0,
+            "suite_shard_ram_gb": 1.0, "suite_ram_reserve_gb": 1.0, "merge_train_max": 4,
+            "suite_twin_cache": True, "suite_fresh_builds": True,
             "full_suite_every": 1, "max_pre_audit_fails": 3,
             "max_audit_rounds": 2, "infra_retries": 6, "infra_retry_wait_s": 120, "rate_limit_max_wait_s": 18000,
             "merge_retries": 4, "merge_retry_wait_s": 600, "max_cost_usd": 0.0, "max_denials_abort": 3,
@@ -551,16 +557,19 @@ def session(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_
             return "stopped", {}, text
 
 
-def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int) -> tuple[str, float, str]:
-    """tests=None runs the full suite. Returns (pass / fail / timeout / stopped, seconds, tail of the output)."""
+def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
+              failed_files: list[str] | None = None) -> tuple[str, float, str]:
+    """tests=None runs the full suite. Returns (pass / fail / timeout / stopped, seconds, tail of the output).
+    `failed_files`, when given, receives the test files with a failing test (sharded full suite only: it is what
+    the merge train reruns to find which task broke the suite)."""
     tlist = tests.split() if tests else []
     if tests is not None and not tlist:
         return "pass", 0.0, "no targeted tests"
     t0 = time.time()
     with TEST_LOCK:
         t1 = time.time()
-        if tests is None and int(settings.get("suite_shards") or 1) > 1:
-            done = run_suite_sharded(settings, cwd, t1 + timeout_s)
+        if tests is None and (int(settings.get("suite_shards") or 1) > 1 or int(settings.get("suite_shards_max") or 0) > 1):
+            done = run_suite_sharded(settings, cwd, timeout_s, failed_files)
             if done is not None:
                 return done[0], round(time.time() - t0, 1), done[1]
         rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *tlist], cwd,
@@ -601,14 +610,99 @@ def plan_shards(counts: dict[str, int], times: dict[str, float], n: int) -> list
     return [sorted(s, key=order.get) for s in shards if s]
 
 
-def run_suite_sharded(settings: dict, cwd: str, deadline: float) -> tuple[str, str] | None:
+def free_memory_gb() -> tuple[float, float] | None:
+    """(free physical RAM, free commit) in GB. Windows only; None when it cannot be read (the caller then keeps
+    the fixed `suite_shards`). Free commit is what run2_state\\mem_guard.py watches: when it runs out, numpy raises
+    MemoryError in the middle of a suite."""
+    if os.name != "nt":
+        return None
+    try:
+        import ctypes
+
+        class MemStatus(ctypes.Structure):
+            _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong)] + [
+                (k, ctypes.c_ulonglong) for k in ("ullTotalPhys", "ullAvailPhys", "ullTotalPageFile", "ullAvailPageFile",
+                                                  "ullTotalVirtual", "ullAvailVirtual", "ullAvailExtendedVirtual")]
+        m = MemStatus()
+        m.dwLength = ctypes.sizeof(MemStatus)
+        if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)):
+            return None
+        return m.ullAvailPhys / 2**30, m.ullAvailPageFile / 2**30
+    except Exception:
+        return None
+
+
+def idle_cores(sample_s: float = 1.0) -> float | None:
+    """Logical cores doing nothing over a short sample. Windows only; None when it cannot be read."""
+    if os.name != "nt":
+        return None
+    try:
+        import ctypes
+
+        def read() -> tuple[int, int]:
+            ft = [ctypes.c_ulonglong() for _ in range(3)]      # idle, kernel (idle included), user: FILETIMEs
+            if not ctypes.windll.kernel32.GetSystemTimes(*(ctypes.byref(x) for x in ft)):
+                raise OSError("GetSystemTimes")
+            return ft[0].value, ft[1].value + ft[2].value
+        i0, t0 = read()
+        time.sleep(sample_s)
+        i1, t1 = read()
+        return (os.cpu_count() or 1) * (i1 - i0) / max(t1 - t0, 1)
+    except Exception:
+        return None
+
+
+def pick_shards(settings: dict, mem: tuple[float, float] | None, idle: float | None) -> tuple[int, str]:
+    """How many pytest processes the full suite gets now, and why (one line for the log).
+    `suite_shards_max` 0 (default): always `suite_shards`, as before. Otherwise:
+      * free commit is the hard limit (a MemoryError in the middle of a suite comes from commit): one shard per
+        `suite_shard_commit_gb` above `suite_commit_reserve_gb` (kept for SolidWorks, FE runs and the agents).
+        It is the only thing that takes the number below `suite_shards`;
+      * free RAM (`suite_shard_ram_gb` a shard above `suite_ram_reserve_gb`) and idle cores are soft: short of
+        them the suite is slower, it does not fail. They only limit going above `suite_shards`.
+    So n = max(min(suite_shards, commit), min(suite_shards_max, commit, RAM, idle cores)), at least 1.
+    Unreadable memory: `suite_shards`."""
+    base, top = max(int(settings.get("suite_shards") or 1), 1), int(settings.get("suite_shards_max") or 0)
+    if top <= 0:
+        return base, ""
+    if mem is None:
+        return base, "memory not readable: fixed number"
+    ram, commit = mem
+    caps = {"free commit": int((commit - float(settings["suite_commit_reserve_gb"])) / max(float(settings["suite_shard_commit_gb"]), 0.1)),
+            "free RAM": int((ram - float(settings["suite_ram_reserve_gb"])) / max(float(settings["suite_shard_ram_gb"]), 0.1))}
+    if idle is not None:
+        caps["idle cores"] = int(idle)
+    floor = min(base, caps["free commit"])
+    above = min(top, *caps.values())
+    n = max(floor, above, 1)
+    if n < base:
+        by = "free commit" if caps["free commit"] >= 1 else "free commit (never less than 1)"
+    elif n == above and above >= top:
+        by = "the maximum"
+    elif n == above and above > floor:
+        by = min(caps, key=caps.get)
+    else:       # RAM or cores would give fewer, but they never take it below suite_shards
+        by = f"suite_shards kept ({min((k for k in caps if k != 'free commit'), key=caps.get, default='free commit')} is low, which only slows)" \
+            if above < base else "suite_shards"
+    return n, (f"free commit {commit:.1f} GB, free RAM {ram:.1f} GB"
+               + (f", {idle:.1f} idle cores" if idle is not None else "") + f": {n} of at most {max(top, base)}, decided by {by}")
+
+
+def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: list[str] | None = None) -> tuple[str, str] | None:
     """The full suite split by test file over `suite_shards` pytest processes running at once, so it uses idle cores.
     Same verdict as one process: any shard failing fails the suite, any shard timing out times it out (a real failure
     wins over a timeout: it is the more useful verdict). None means "run it the old way": the collection was not clean
     (pytest then reports the error itself, exactly as before) or there is nothing to split.
     Each shard gets omp_threads / shards BLAS threads (`suite_shard_threads` overrides), so N shards do not
-    oversubscribe the cores, and no pytest cache, so shards never write the same file."""
-    py, n = settings["python"], int(settings["suite_shards"])
+    oversubscribe the cores, and no pytest cache, so shards never write the same file.
+    With `suite_shards_max` the number of shards follows free memory and idle cores (pick_shards); `timeout_s` is
+    for `suite_shards` processes and is stretched when there are fewer. `failed_files` receives the failing files."""
+    py, base = settings["python"], max(int(settings.get("suite_shards") or 1), 1)
+    adaptive = int(settings.get("suite_shards_max") or 0) > 0
+    n, why = pick_shards(settings, free_memory_gb(), idle_cores()) if adaptive else (base, "")
+    if n < base:        # fewer processes than planned: the same work takes longer, it is not a hang
+        timeout_s = timeout_s * base / n
+    deadline = time.time() + timeout_s
     rc, out, err, flag = run_proc([py, "-m", "pytest", "--collect-only", "-qq", "-p", "no:cacheprovider"], cwd,
                                   max(deadline - time.time(), 1), compute_env(settings))
     if flag != "ok":
@@ -618,12 +712,22 @@ def run_suite_sharded(settings: dict, cwd: str, deadline: float) -> tuple[str, s
         m = re.match(r"^(\S.*?\.py): (\d+)$", line.strip())
         if m:
             counts[m.group(1)] = counts.get(m.group(1), 0) + int(m.group(2))
-    if rc != 0 or len(counts) < 2:
+    if rc != 0 or not counts or (len(counts) < 2 and not adaptive):
         return None
     shards = plan_shards(counts, load_suite_times(), n)
     threads = int(settings.get("suite_shard_threads") or max(1, int(settings["omp_threads"]) // len(shards)))
     env = compute_env(dict(settings, omp_threads=threads))
     xdir = tempfile.mkdtemp(prefix="run2_suite_")
+    # This run's own, empty twin caches, shared by its shards and removed after it. `suite_twin_cache`: an engine
+    # node is computed once per suite instead of once per test file (px2_twin/core/node_cache.py).
+    # `suite_fresh_builds`: run_build results are computed by the code under test, never read from the worktree's
+    # scratch/twin_cache, which outlives code changes (its key holds version strings, not the code).
+    cdir = tempfile.mkdtemp(prefix="run2_twin_") if settings.get("suite_twin_cache") or settings.get("suite_fresh_builds") else ""
+    for on, var, sub in ((settings.get("suite_twin_cache"), "PX2_TWIN_NODE_CACHE", "nodes"),
+                         (settings.get("suite_fresh_builds"), "PX2_TWIN_CACHE_DIR", "builds")):
+        if on:
+            env[var] = os.path.join(cdir, sub)
+            os.makedirs(env[var])
     results: list[tuple[str, float, str]] = [("stopped", 0.0, "")] * len(shards)
 
     def one(i: int) -> None:
@@ -640,8 +744,12 @@ def run_suite_sharded(settings: dict, cwd: str, deadline: float) -> tuple[str, s
         w.join()
     verdicts = [r[0] for r in results]
     res = next((v for v in ("stopped", "fail", "timeout") if v in verdicts), "pass")
-    record_suite_times(xdir, len(shards), counts)
-    head = f"full suite in {len(shards)} parallel shards ({threads} BLAS thread(s) each): " + ", ".join(
+    bad_files = record_suite_times(xdir, len(shards), counts)
+    if cdir:
+        shutil.rmtree(cdir, ignore_errors=True)     # a temp folder this function made: nothing of the project
+    if failed_files is not None:
+        failed_files.extend(bad_files)
+    head = f"full suite in {len(shards)} parallel shards ({threads} BLAS thread(s) each{'; ' + why if why else ''}): " + ", ".join(
         f"#{i + 1} {r[0]} {r[1]:.0f} s" for i, r in enumerate(results))
     bad = [i for i, r in enumerate(results) if r[0] != "pass"] or [len(shards) - 1]
     room = max(1500 // len(bad), 500)
@@ -652,10 +760,12 @@ def run_suite_sharded(settings: dict, cwd: str, deadline: float) -> tuple[str, s
     return res, "\n".join(parts + [head])      # the summary goes last: readers keep the end of this text
 
 
-def record_suite_times(xdir: str, n: int, counts: dict[str, int]) -> None:
-    """Seconds per test file from the shards' JUnit reports, kept for the next split. Best effort: never fails a run."""
+def record_suite_times(xdir: str, n: int, counts: dict[str, int]) -> list[str]:
+    """Seconds per test file from the shards' JUnit reports, kept for the next split. Best effort: never fails a run.
+    Returns the test files with a failed or errored test (pytest's order), for the merge train."""
     import xml.etree.ElementTree as ET
     secs: dict[str, float] = {}
+    bad: list[str] = []
     for i in range(n):
         p = os.path.join(xdir, f"shard{i}.xml")
         try:
@@ -663,6 +773,8 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int]) -> None:
                 f = (tc.get("file") or "").replace("\\", "/")
                 if f:
                     secs[f] = secs.get(f, 0.0) + float(tc.get("time") or 0.0)
+                    if f in counts and f not in bad and (tc.find("failure") is not None or tc.find("error") is not None):
+                        bad.append(f)
         except (OSError, ET.ParseError, ValueError):
             pass
         try:
@@ -674,7 +786,7 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int]) -> None:
     except OSError:
         pass
     if not secs:
-        return
+        return bad
     times = {k: v for k, v in load_suite_times().items() if k in counts}
     times.update({k: round(v, 2) for k, v in secs.items() if k in counts})
     try:
@@ -685,6 +797,7 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int]) -> None:
         os.replace(tmp, suite_times_path())
     except OSError:
         pass
+    return bad
 
 
 # ---------------------------------------------------------------- worktrees
@@ -795,81 +908,216 @@ def push(settings: dict, *refs: str) -> None:
 
 # ---------------------------------------------------------------- merge
 def merge_task(settings: dict, st: dict, task: dict) -> None:
-    """Merge and test in the merge worktree; `main` then fast-forwards to the tested commit or does not move."""
+    """Merge and test in the merge worktree; `main` then fast-forwards to the tested commit or does not move.
+    Merge train: the audited tasks waiting for the merge worktree (up to `merge_train_max`) are merged onto main
+    together, each with its own merge commit, and the full suite runs once on the result. The thread that holds the
+    merge worktree drives the train; the threads of the other tasks in it find their task settled when their turn
+    comes. `merge_train_max` 1 is one task at a time, as before; a train of one task is exactly that too."""
+    tid = task["id"]
+    with MERGE_WAIT_LOCK:
+        MERGE_WAIT[tid] = task
+    try:
+        with MERGE_LOCK:
+            while True:
+                with MERGE_WAIT_LOCK:
+                    if tid not in MERGE_WAIT:       # settled by the thread that drove its train
+                        return
+                    train = list(MERGE_WAIT.values())[:max(int(settings.get("merge_train_max") or 1), 1)]
+                try:
+                    settled = merge_train(settings, st, train) or merge_train(settings, st, [task])
+                finally:
+                    MERGE_NOW.clear()
+                with MERGE_WAIT_LOCK:
+                    for k in settled:
+                        MERGE_WAIT.pop(k, None)
+                if not settled:     # cannot happen (a task alone always gets a verdict); never spin on it
+                    return
+    finally:
+        with MERGE_WAIT_LOCK:
+            MERGE_WAIT.pop(tid, None)
+
+
+def merge_failed(st: dict, tid: str, what: str, tail: str, train_note: str = "") -> None:
+    """Tests fail with the branch merged: back to its builder, or to Gabriel the second time."""
+    ts = st["tasks"][tid]
+    if ts["merge_fails"] + 1 >= 2:
+        return park(st, tid, f"{tid}: tests fail after merging with main, twice (main was not changed)", tail, park_from="merge_queue")
+    update_task(st, tid, status="rework", audited=False, audits=max(ts["audits"] - 1, 0),
+                audit_text="", audit_verdict="", merge_fails=ts["merge_fails"] + 1,
+                rework_notes=f"Tests fail once your branch is merged with main ({what}); main was not changed:\n{train_note}{tail}")
+
+
+def merge_not_judged(settings: dict, st: dict, tid: str, res: str, tail: str) -> None:
+    """Timeout or stop: nothing is wrong with the work, try the merge again later."""
+    ts = st["tasks"][tid]
+    tries = ts["merge_tries"] + 1
+    if res == "stopped":
+        return update_task(st, tid, status="merge_queue")
+    if tries > settings["merge_retries"]:
+        return park(st, tid, f"{tid}: tests timed out {tries} times at merge (audit pass kept)", tail, park_from="merge_queue")
+    update_task(st, tid, status="merge_retry", merge_tries=tries,
+                retry_after=time.time() + settings["merge_retry_wait_s"], rework_notes=f"test {res} at merge")
+
+
+def train_join(settings: dict, st: dict, task: dict, alone: bool) -> str:
+    """Add one task's branch to what is in the merge worktree: merge commit, its targeted tests, its audit and
+    facts files. Returns "in" (its commits are on HEAD), "settled" (it got its verdict and is out) or "later"
+    (HEAD is as before and the task keeps waiting). `alone` means nothing but main is under it: then every
+    verdict is today's verdict against main. With other tasks under it, a conflict or a failing targeted test may
+    be their doing, so the task is not judged: it waits for the next train, where they are on main or gone."""
     tid = task["id"]
     ts = st["tasks"][tid]
     branch = ts["branch"]
-    with MERGE_LOCK:
-        if not os.path.isdir(MERGE_WT):
-            rc, out = git_out(MAIN, "worktree", "add", "--detach", MERGE_WT, "main")
-            if rc != 0:
-                return park(st, tid, "Cannot create the merge worktree", out)
+    if git_out(MAIN, "rev-list", "--count", f"main..{branch}")[1].strip() == "0":
+        park(st, tid, f"{tid} passed its audit but its branch has no commit ahead of main", "Nothing was merged.", park_from="merge_queue")
+        return "settled"
+    bad = protected_touched(settings, branch)
+    if bad:
+        update_task(st, tid, status="rework", audited=False, audits=max(ts["audits"] - 1, 0),
+                    audit_text="", audit_verdict="",
+                    rework_notes="Not merged: the branch changes protected files. Revert them: " + ", ".join(bad[:8]))
+        return "settled"
+    _, before = git_out(MERGE_WT, "rev-parse", "HEAD")
+
+    def back() -> str:
+        git_out(MERGE_WT, "checkout", "-f", "--detach", before)
+        return "settled" if alone else "later"
+
+    rc, out = git_out(MERGE_WT, "merge", "--no-ff", "-m", f"run2({tid}): {task['title']}", branch)
+    if rc != 0:
+        _, files = git_out(MERGE_WT, "diff", "--name-only", "--diff-filter=U")
         git_out(MERGE_WT, "merge", "--abort")
-        git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
-        if git_out(MAIN, "rev-list", "--count", f"main..{branch}")[1].strip() == "0":
-            return park(st, tid, f"{tid} passed its audit but its branch has no commit ahead of main", "Nothing was merged.", park_from="merge_queue")
-        bad = protected_touched(settings, branch)
-        if bad:
-            return update_task(st, tid, status="rework", audited=False, audits=max(ts["audits"] - 1, 0),
-                               audit_text="", audit_verdict="",
-                               rework_notes="Not merged: the branch changes protected files. Revert them: " + ", ".join(bad[:8]))
-        rc, out = git_out(MERGE_WT, "merge", "--no-ff", "-m", f"run2({tid}): {task['title']}", branch)
-        if rc != 0:
-            _, files = git_out(MERGE_WT, "diff", "--name-only", "--diff-filter=U")
-            git_out(MERGE_WT, "merge", "--abort")
-            if not files.strip():      # not a conflict (identity, hook, disk): the work is fine, a human looks at git
-                return park(st, tid, f"{tid}: git refused the merge, and it is not a conflict (audit pass kept)", out, park_from="merge_queue")
-            if ts["conflicts"] + 1 > 2:
-                return park(st, tid, f"{tid}: merge conflict with main, twice", files, park_from="merge_queue")
-            return update_task(st, tid, status="rework", audited=False, audits=max(ts["audits"] - 1, 0),
-                               audit_text="", audit_verdict="", conflicts=ts["conflicts"] + 1,
-                               rework_notes="Merge conflict with main in:\n" + files + "\nRun `git merge main` on your branch, "
-                               "resolve keeping both sides' intent, rerun the targeted tests, commit.")
-        res, _, tail = run_tests(settings, MERGE_WT, task.get("tests", ""), settings["targeted_timeout_s"])
-        need_full = res == "pass" and (task["tier"] == 3 or st["merges_since_full"] + 1 >= settings["full_suite_every"])
-        suite_s = 0.0
-        if need_full:
-            res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"])
+        if not alone:
+            say(f"merge train: {tid} does not merge on top of the tasks ahead of it; it waits for the next train")
+            return "later"
+        if not files.strip():      # not a conflict (identity, hook, disk): the work is fine, a human looks at git
+            park(st, tid, f"{tid}: git refused the merge, and it is not a conflict (audit pass kept)", out, park_from="merge_queue")
+        elif ts["conflicts"] + 1 > 2:
+            park(st, tid, f"{tid}: merge conflict with main, twice", files, park_from="merge_queue")
+        else:
+            update_task(st, tid, status="rework", audited=False, audits=max(ts["audits"] - 1, 0),
+                        audit_text="", audit_verdict="", conflicts=ts["conflicts"] + 1,
+                        rework_notes="Merge conflict with main in:\n" + files + "\nRun `git merge main` on your branch, "
+                        "resolve keeping both sides' intent, rerun the targeted tests, commit.")
+        return "settled"
+    res, _, tail = run_tests(settings, MERGE_WT, task.get("tests", ""), settings["targeted_timeout_s"])
+    if res != "pass":
+        if not alone:
+            say(f"merge train: {tid}'s targeted tests ({res}) on top of the tasks ahead of it; it waits for the next train")
+        elif res == "fail":
+            merge_failed(st, tid, "targeted", tail)
+        else:
+            merge_not_judged(settings, st, tid, res, tail)
+        return back()
+    if settings.get("audit_dir") and ts.get("audit_text"):
+        ok_a, msg_a = write_audit_file(settings, MERGE_WT, tid, ts.get("audit_verdict") or "PASS", ts["audit_text"])
+        if not ok_a:
+            park(st, tid, f"{tid}: failed to commit audit file at merge", msg_a, park_from="merge_queue")
+            git_out(MERGE_WT, "checkout", "-f", "--detach", before)
+            return "settled"
+    if settings.get("facts_dir") and facts_text(ts.get("facts")) != "None.":
+        ok_f, msg_f = write_facts_file(settings, MERGE_WT, tid, ts["audits"], ts["facts"])
+        if not ok_f:
+            park(st, tid, f"{tid}: failed to commit established facts at merge", msg_f, park_from="merge_queue")
+            git_out(MERGE_WT, "checkout", "-f", "--detach", before)
+            return "settled"
+    return "in"
+
+
+def train_culprit(settings: dict, cars: list[tuple[dict, str]], failed_files: list[str]) -> dict | None:
+    """The suite failed on a train of several tasks: which one? The failing test files are run again on main plus
+    the first task, then plus the second, and so on: the first step where they fail names the task. None when that
+    does not answer (no failing file known, they pass at every step, a timeout): the caller then tests the tasks one
+    at a time, as before the train."""
+    for task, sha in cars:
+        git_out(MERGE_WT, "checkout", "-f", "--detach", sha)
+        here = [f for f in failed_files if os.path.isfile(os.path.join(MERGE_WT, *f.split("/")))][:40]
+        if not here:        # the failing files came with a later task
+            continue
+        res, _, _ = run_tests(settings, MERGE_WT, " ".join(here), settings["targeted_timeout_s"])
         if res == "fail":
-            if ts["merge_fails"] + 1 >= 2:
-                return park(st, tid, f"{tid}: tests fail after merging with main, twice (main was not changed)", tail, park_from="merge_queue")
-            return update_task(st, tid, status="rework", audited=False, audits=max(ts["audits"] - 1, 0),
-                               audit_text="", audit_verdict="", merge_fails=ts["merge_fails"] + 1,
-                               rework_notes=f"Tests fail once your branch is merged with main ({'full suite' if need_full else 'targeted'}); "
-                               f"main was not changed:\n{tail}")
-        if res != "pass":      # timeout or stop: nothing is wrong with the work, try the merge again later
-            tries = ts["merge_tries"] + 1
-            if res == "stopped":
-                return update_task(st, tid, status="merge_queue")
+            return task
+        if res != "pass":
+            return None
+    return None
+
+
+def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
+    """One pass in the merge worktree for these waiting tasks (caller holds MERGE_LOCK). Returns the ids that got a
+    verdict (done, rework, merge_retry, needs_human ...); the others keep waiting. The first task always gets one."""
+    if not os.path.isdir(MERGE_WT):
+        rc, out = git_out(MAIN, "worktree", "add", "--detach", MERGE_WT, "main")
+        if rc != 0:
+            park(st, tasks[0]["id"], "Cannot create the merge worktree", out)
+            return [tasks[0]["id"]]
+    git_out(MERGE_WT, "merge", "--abort")
+    git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
+    settled: list[str] = []
+    cars: list[tuple[dict, str]] = []       # (task, the commit with main and every task up to this one)
+    MERGE_NOW.update(train=[], waiting=[t["id"] for t in tasks], since=now_iso(), phase="merging")
+    for task in tasks:
+        how = train_join(settings, st, task, alone=not cars)
+        if how == "settled":
+            settled.append(task["id"])
+        elif how == "in":
+            cars.append((task, git_out(MERGE_WT, "rev-parse", "HEAD")[1]))
+            MERGE_NOW["train"] = [t["id"] for t, _ in cars]
+        if os.path.exists(STOP_NOW):
+            break
+    if not cars:
+        return settled
+    ids = [t["id"] for t, _ in cars]
+    sha = cars[-1][1]
+    if len(cars) > 1:
+        say(f"merge train: {', '.join(ids)} merged together, one test run for all")
+    need_full = any(t["tier"] == 3 for t, _ in cars) or st["merges_since_full"] + len(cars) >= settings["full_suite_every"]
+    res, suite_s, tail, failed_files = "pass", 0.0, "", []
+    if need_full:
+        MERGE_NOW["phase"] = "full suite"
+        res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"], failed_files)
+    if res == "fail" and len(cars) == 1:
+        merge_failed(st, ids[0], "full suite", tail)
+        return settled + ids
+    if res == "fail":
+        MERGE_NOW["phase"] = "finding the task that broke the suite"
+        bad = train_culprit(settings, cars, failed_files)
+        if bad is None:     # no clear answer: the first task alone, exactly as before the train; the others wait
+            say(f"merge train: the suite fails with {', '.join(ids)} together and no single task explains it; testing {ids[0]} alone")
+            return settled + merge_train(settings, st, [cars[0][0]])
+        ahead = ids[:ids.index(bad["id"])]
+        say(f"merge train: the suite fails because of {bad['id']}; it goes back to rework, the others are tested again without it")
+        merge_failed(st, bad["id"], "full suite", tail,
+                     (f"(Merge train: the failing test files pass on main with {', '.join(ahead)} and fail once your branch "
+                      f"is added. {', '.join(ahead)} went ahead of you and may be on main by now: run `git merge main` on "
+                      "your branch first.)\n" if ahead else
+                      "(Merge train: the failing test files were run again with only your branch on main, and fail there.)\n"))
+        return settled + [bad["id"]]
+    if res != "pass":
+        for k in ids:
+            merge_not_judged(settings, st, k, res, tail)
+        return settled + ids
+    rc, out = git_out(MAIN, "merge", "--ff-only", sha)
+    if rc != 0:            # main moved, or Gabriel has uncommitted edits in the same files: his work wins, we wait
+        for k in ids:
+            tries = st["tasks"][k]["merge_tries"] + 1
             if tries > settings["merge_retries"]:
-                return park(st, tid, f"{tid}: tests timed out {tries} times at merge (audit pass kept)", tail, park_from="merge_queue")
-            return update_task(st, tid, status="merge_retry", merge_tries=tries,
-                               retry_after=time.time() + settings["merge_retry_wait_s"], rework_notes=f"test {res} at merge")
-        if settings.get("audit_dir") and ts.get("audit_text"):
-            ok_a, msg_a = write_audit_file(settings, MERGE_WT, tid, ts.get("audit_verdict") or "PASS", ts["audit_text"])
-            if not ok_a:
-                return park(st, tid, f"{tid}: failed to commit audit file at merge", msg_a, park_from="merge_queue")
-        if settings.get("facts_dir") and facts_text(ts.get("facts")) != "None.":
-            ok_f, msg_f = write_facts_file(settings, MERGE_WT, tid, ts["audits"], ts["facts"])
-            if not ok_f:
-                return park(st, tid, f"{tid}: failed to commit established facts at merge", msg_f, park_from="merge_queue")
-        _, sha = git_out(MERGE_WT, "rev-parse", "HEAD")
-        rc, out = git_out(MAIN, "merge", "--ff-only", sha)
-        if rc != 0:            # main moved, or Gabriel has uncommitted edits in the same files: his work wins, we wait
-            tries = ts["merge_tries"] + 1
-            if tries > settings["merge_retries"]:
-                return park(st, tid, f"{tid}: main would not fast-forward {tries} times (audit pass kept)", out, park_from="merge_queue")
-            return update_task(st, tid, status="merge_retry", merge_tries=tries,
-                               retry_after=time.time() + settings["merge_retry_wait_s"], rework_notes=f"main not fast-forwarded: {out[-400:]}")
-        with STATE_LOCK:
-            st["merges_since_full"] = 0 if need_full else st["merges_since_full"] + 1
-            if need_full:
-                st["green_sha"] = sha
-            st["tasks"][tid].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", updated=now_iso())
-            save_state_unlocked(st)
-        git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
-        push(settings, "main", branch)
-        say(f"{tid} merged into main ({sha[:10]})")
+                park(st, k, f"{k}: main would not fast-forward {tries} times (audit pass kept)", out, park_from="merge_queue")
+            else:
+                update_task(st, k, status="merge_retry", merge_tries=tries,
+                            retry_after=time.time() + settings["merge_retry_wait_s"], rework_notes=f"main not fast-forwarded: {out[-400:]}")
+        return settled + ids
+    with STATE_LOCK:
+        st["merges_since_full"] = 0 if need_full else st["merges_since_full"] + len(cars)
+        if need_full:
+            st["green_sha"] = sha
+        for k in ids:
+            st["tasks"][k].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", updated=now_iso())
+        save_state_unlocked(st)
+    git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
+    push(settings, "main", *(st["tasks"][k]["branch"] for k in ids))
+    for (t, car_sha) in cars:
+        say(f"{t['id']} merged into main ({car_sha[:10]})")
+    return settled + ids
 
 
 def preflight(settings: dict, st: dict) -> bool:
@@ -1280,6 +1528,7 @@ def write_live(Q: dict, st: dict, active: dict, since: dict, args: argparse.Name
                            "needs_sw": sw(k)} for k, v in active.items()},
             "sw": {"busy_by": users, "merging": [k for k in active if sw(k) and k not in users],
                    "halted_by": [t["id"] for t in tasks if t.get("needs_sw") and st["tasks"][t["id"]]["status"] == "needs_human"]},
+            "merge": dict(MERGE_NOW),
             "queue": {"loaded": Q["loaded"], "tasks": len(tasks), "error": Q["error"], "error_at": Q["error_at"]},
             "pending_inbox": pending_inbox()})
     except OSError:
