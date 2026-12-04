@@ -80,11 +80,11 @@ peak time, below it, and within 0.2 %.
 7. **`pin_load` acts on `limb_tip_<side>`** (the axle pin rides the tip assembly). **`tip_on_limb` acts on `limbs`**
    at the limb-tip origin, for both limbs of a side together: no sim splits it between upper and lower.
    `strings_on_axle_*` is not emitted in the shot, because the strings on the cam are not the pin load there.
-9. **Open, for Gabriel: `tests/test_validation.py:639` (CORE-05) asserts `CONTRACT_VERSION == "1.1.0"`.** The frozen
-   acceptance sets the contract to 1.2.0, so that one assertion fails. Every other check in the test passes. The
-   assertion was there to say that `validation` has existed since 1.1.0. The lock (section 1) allows no test edit
-   that the acceptance does not name, so the file is untouched. The fix is one line: `>= (1, 1, 0)` on the parsed
-   version. The alternative, keeping the version string at 1.1.0, would break the contract's own semver rule
-   (section 9: a minor version adds fields).
+9. **`tests/test_validation.py:639` (CORE-05) asserted `CONTRACT_VERSION == "1.1.0"`.** The frozen acceptance sets
+   the contract to 1.2.0, so that one assertion failed. Coordinator decision 02:00 (option (a), Gabriel may veto in
+   the morning) authorised exactly one edit: the assertion now reads
+   `tuple(int(x) for x in CONTRACT_VERSION.split('.')) >= (1, 1, 0)`, with a comment citing the decision and TWIN-5.
+   It keeps what CORE-05 checks (validation exists since 1.1.0). Alternative rejected: keeping the version string at
+   1.1.0, which breaks the contract's own semver rule (section 9: a minor version adds fields). No other test changed.
 8. **Listed exception to "no basis adapter in the shot":** the null `bolt` scalar of dry-fire samples. It is the same
    placeholder every bolt-less sample has had since 1.0.0.
