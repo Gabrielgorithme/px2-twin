@@ -1,16 +1,18 @@
-# CAD-D5 change log: the trigger's small parts from TRIG-HW 8 (2026-12-04, round 3)
+# CAD-D5 change log: the trigger's small parts from TRIG-HW 8 (2026-12-04, round 4)
 
-Backups: `OneDrive\PX2\_backups\PX2_backup_2026-12-04_CAD-D5_run2.zip` (before round 1) and
-`..._CAD-D5_run2_round2.zip` (before round 3), both by the orchestrator.
+Backups: `OneDrive\PX2\_backups\PX2_backup_2026-12-04_CAD-D5_run2.zip` (before round 1), `..._CAD-D5_run2_round2.zip`
+(before round 3) and `..._CAD-D5_run2_round3.zip` (before round 4), all by the orchestrator.
 Snapshot: `data/cad_snapshots/2026-12-04_CAD-D5_trigger_hw.json`. Decisions: `docs/handoffs/CAD-D5.md`.
 Geometry: `docs/cad/CAD-D5/trigger_d5_geometry.py` → `trigger_d5_entities.json` (every new line and arc, frame B).
 Frame B (mm). Values read in SolidWorks are `from CAD`; outlines are TRIG-HW design values.
 
-**Outcome: done except one conflict that needs Gabriel.** Every part, A. Slider and PX2 saved, zero rebuild errors,
-every sketch fully defined, no suppressed or erroring mates, nothing outside the trigger moved in Load or Preload, STEP
-exported. The interference sweep over the motion is clean apart from designed contacts, **except: the safety bolt's two
-ends overlap the cocking lever's crank plates** (PlateArm 5.660 mm³, PlateArm_ M 2.332 mm³, Load and Preload; §7).
-Rounds 1–2 (sections 1–5 below) did the parts; round 3 (sections 6–7) fixed the mates, ran PX2 and the sweep.
+**Outcome: done.** Every part, A. Slider and PX2 are saved, with zero rebuild errors, every sketch fully defined and no
+suppressed or erroring mates. Nothing outside the trigger moved in Load or Preload, and STEP is exported after the last
+save. The interference sweeps over the trigger, sear, nut and lever motion are clean apart from designed contacts.
+- Rounds 1–2 (sections 1–5) did the parts.
+- Round 3 (sections 6–7) fixed the mates, ran PX2 and the sweep. It found the bolt ends inside the lever's crank plates.
+- Round 4 (section 8) applies Gabriel's decision (a): the bolt is 25.0 long and flush, a fixed stop only. It also
+  replaces the last Lock mates.
 
 ## 1. Plates (TRIG-HW 8.1)
 
@@ -90,7 +92,7 @@ union of the keyhole offset bulges 0.08 above it (decision 1). The front of the 
 | Part | Model | Volume (mm³) | Material |
 |---|---|---|---|
 | StopPin2x24 (×4) | Ø2 × 24, chamfers 0.2, axis part Y | 75.164 | Alloy Steel |
-| SafetyStopBolt | Ø4 × 32, end chamfers 0.3, V-grooves 90° × 0.3 at **2.25 / 5.25** from the +y end (decision 4), groove Ø2.60 from 17.2 to 23.05 with 30° flanks and R0.3 roots (round 3: shoulders moved outside the span, §6) | 364.632 (round 3: 353.387) | Alloy Steel |
+| SafetyStopBolt | Ø4 × 32, end chamfers 0.3, V-grooves 90° × 0.3 at **2.25 / 5.25** from the +y end (decision 4), groove Ø2.60 from 17.2 to 23.05 with 30° flanks and R0.3 roots (round 3: shoulders moved outside the span, §6) | 364.632 (round 3: 353.387; **round 4: 25.0 long, flush, Safe groove gone: 267.050**, §8) | Alloy Steel |
 | EccentricBush (×2) | Ø6.50 × 7.00, bore Ø4.000 offset 0.200, rim notches 1.0 × 0.8 at ±90° from the offset | 138.093 | 7075-T6 |
 | TriggerPlunger | Ø2.80 × **6.50** (decision 3), 0.1 edge breaks | 39.938 | Alloy Steel |
 | TriggerSpring | simple solid, tube De 3.80 / Di 2.40 × 24.66 (installed at rest) | 168.114 | Alloy Steel |
@@ -180,3 +182,85 @@ PlateArm_ M vs 3x33 Dowel (7.56); TriggerLeft vs the M3x6 / M3x4 modelled thread
 STEP (after the last save): `OneDrive\PX2\STEP\` SliderBody_OutPlateV2, MirrorSliderBody_OutPlateV2, SliderBody_MidPlate2,
 SliderBody_MidPlateV2, MirrorSliderBody_MidPlateV2, IgliCoating, TriggerLeft, TriggerRight, SafetyStopBolt, EccentricBush,
 StopPin2x24, TriggerPlunger, TriggerSpring, SearSpring, DetentWire.
+
+## 8. Round 4: bolt 25.0 flush, fixed stop only (Gabriel 12-04 09:00, option (a)); Lock mates replaced
+
+Start: SolidWorks had no dialogs; PX2 was open with about 100 documents flagged dirty. PX2 Load positions equalled round
+3's saved snapshot for all 234 components. The flags were load-time flags and were not saved (handoff decision 20).
+
+**SafetyStopBolt, Sketch1 (Revolve-Bolt), edited in place** (handoff decision 18). Profile, from the +y end (part X 0):
+
+| Item | Was | Now |
+|---|---|---|
+| Length D6 | 32.0 (ends y +17.5 / −14.5 in Fire) | **25.0** (ends **y ±12.5**, flush with OutPlateV2 / mirror outer faces) |
+| +y end | 0.3 chamfer, Safe V-groove at 2.25, Ø4 land | deleted (the Safe position no longer exists) |
+| Fire V-groove (y 12.25, under the detent wire) | 5.25 from the end, 90° × 0.3 | **0.25 from the end** (D4), 0.3 deep (D7), 45° flanks (D8 135°). It runs out through the end face, which ends at r 1.95, and there is no end chamfer |
+| Ø2.6 neck root | 17.2–23.05 from the +y end | 12.2–18.05 (D20 12.8, D21 6.95 from the −y end): **same world y +0.3 … −5.55** |
+| −y end | 0.3 chamfer at 32 | 0.3 chamfer at 25 |
+| Neck depth | D4 0.7 to a deleted line | D9 0.7 to the Ø4 line |
+| Description | 32.0, Safe/red band | 25.0, fixed stop, Gabriel's decision quoted |
+
+- Volume from CAD: 353.387 → **267.050 mm³**; mass 2.721 → **2.056 g** (Alloy Steel); one body; Groove roots R0.3 still
+  on its 2 edges; sketch fully defined.
+- `inventory_diff` lines, all from the removed 7 mm:
+  - cone faces 8 → 5: the +y chamfer and the two Safe-groove flanks;
+  - cylinder faces 5 → 3: the Ø4 lands on the +y side of the Fire groove;
+  - convex R2.000 faces 4 → 2.
+- `flat_mill_check` is not applicable: a turned steel part.
+
+**A. Slider** (every solve under 0.5 s; components compared with the start of round 4):
+- The bolt's axial mate: Distance12 (+y end 5.0 out of OutPlateV2-1's outer face) is replaced by **Coincident139**,
+  end face on that face, aligned. The bolt moved **5.000 mm along y only**.
+  - A first try with the anti-aligned option flipped the bolt end for end. It was deleted and the pose restored.
+- **Lock3–Lock6 replaced** (handoff decision 19). After the A. Slider save, PX2's rebuild moved the four Lock-mated parts
+  0.23 m (Load). Restoring their poses did not hold through a rebuild. New mates:
+
+| Part | Mates (all to structural parts) |
+|---|---|
+| SearSpring-1 | Distance55–57: its planes 27.8867 / 12.5 / 12.0 from OutPlateV2-1's planes |
+| DetentWire-1 | Distance73–75: 17.8867 / 0.25 / 8.35 from OutPlateV2-1's planes |
+| TriggerPlunger-1 | Coincident150 (mid-plane on TriggerLeft's inner face, y 0), Distance32 (1.45 to the 2.9-channel wall), Distance33 (tip 31.16 from the spring seat face) |
+| TriggerSpring-1 | Coincident153 (y 0), Distance38 (1.95 to the 3.9-channel wall), Distance39 (front end 24.66 from the seat face) |
+
+- One script error left five duplicate plunger mates in error. They were deleted before the final set, and the count was
+  checked: **137 mates, 0 errors, 0 suppressed, no Lock**.
+- Constraint status: the bolt and EccentricBush-1 are under-defined (the bolt spins freely about its axis, as in round
+  3); the rest are fully defined. Every other component unchanged (< 1e-8).
+
+**PX2** (kept open, not reopened; `EditRebuild3` only):
+- Load vs the start of round 4, and Preload vs round 3's final snapshot: only SafetyStopBolt-1 moved, **5.000 mm along
+  y** (intended).
+  - Plunger and spring: 4.07e-7. They now follow TriggerLeft's known 4.08e-7 rest offset (round 3).
+  - Sear spring and detent wire: 6e-9.
+  - Everything outside the trigger: 0.
+- What's Wrong: MirrorA. Cam-3, LoadPrimaryString and LoadSecondaryString, all recorded by CAD-FIX before this task.
+- Saved.
+
+**Interference (PX2, coincident faces not counted; transforms restored to a difference ≤ 2e-16):**
+
+| Check | Result |
+|---|---|
+| Lever: A. Arm-1 turned about the lever pivot (its origin; its rotation is the crank α, 7.013° at stow) to α 7.0 … 139.7° (15 poses), Load and Preload: bolt, EccentricBush-1/-2, DetentWire vs PlateArm-1 / PlateArm_ M-1 | **none** |
+| Bolt vs PlateArm / PlateArm_ M / ArmSpacer from −135° to +135° about stow (23 poses), Load and Preload | none |
+| Bolt at rest vs its 19 neighbours (handles, limbs, plates, trigger, bushes, plunger, wire) | only DetentWire 0.1006 mm³ (designed preload) |
+| Trigger −1.6 … 22.3° (bolt vs TriggerLeft, TriggerRight, ReleaseBlock, plunger, spring) | −1.6°: 2.412 (past the rest stop); 20.51°: 0.0007 and 22.3°: 2.230 (overtravel stop); plunger simple solid 0.30 → 10.885; TriggerRight 0 throughout. Same as round 3 |
+| Sear and nut sweeps | not re-run: the bolt does not reach them, and SearSpring / DetentWire are in their round-3 poses (6e-9) |
+| Sanity | with coincident faces counted, the bolt–bush and plate–spacer contacts are found |
+
+**Axial play to the lever** (bolt shifted along its axis, PlateArm / PlateArm_ M):
+
+| Lever | +y (PlateArm) | −y (PlateArm_ M) |
+|---|---|---|
+| Stowed | 0 at 0.3, 0.0106 at 0.5, 0.295 at 1.0 | 0 at 0.5, 0.382 at 1.0 |
+| Open 10° | 0.024 at 1.0 | – |
+| Open 30–132.7° (boss only) | 0.0001 at 1.0, 0.285 at 3.0 | – |
+
+At stow the plate material over the bolt starts at |y| 12.73 (the edge break), not at the 12.6 face. Round 3's overlaps
+are reproduced with the bolt at its old position: −2 mm gives 2.3323 mm³ against round 3's 2.332.
+
+**Note on frames (measured):** in PX2, `GetBox` and the top-level A. Arm-1 transform are in the top frame (frame B
+− 231.724 mm in x). Nested A. Slider components' `Transform2` reads in frame B. A first trigger sweep that mixed the two
+was discarded.
+
+STEP: `OneDrive\PX2\STEP\SafetyStopBolt.step` re-exported after its last save (41.9 kB). The other 14 STEP files are
+round 3's; those parts did not change in round 4.

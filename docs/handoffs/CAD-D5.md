@@ -1,35 +1,48 @@
-# CAD-D5 handoff: the trigger's small parts (2026-12-04, round 3)
+# CAD-D5 handoff: the trigger's small parts (2026-12-04, round 4)
 
-Status: **needs_human** for one conflict; everything else is done and saved. TRIG-HW 8.1–8.4 are in the CAD: plate holes,
-detent and deletes; both trigger halves; the seven new parts; A. Slider mated with deterministic mates. PX2 is saved with
-nothing outside the trigger moved in Load or Preload. Zero rebuild errors, every sketch fully defined, STEP exported.
-The interference sweep over the motion (trigger −1.6…22.3°, sear −34.7…+2.03°, nut −4.6…51.6°, Safe) is clean apart from
-designed contacts, **except the safety bolt's two ends, which sit inside the cocking lever's crank plates**
-(PlateArm 5.660 mm³, PlateArm_ M 2.332 mm³, Load and Preload). Change log: `docs/cad/CAD-D5.md` (§6–7 for round 3).
+Status: **ready**. TRIG-HW 8.1–8.4 are in the CAD: plate holes, detent and deletes; both trigger halves; the seven new
+parts; A. Slider with deterministic mates only (no Lock mates left). Round 4 applied Gabriel's decision (a) of 12-04 09:00:
+the safety-stop bolt is now 25.0 long, flush with the frame plates, a fixed stop only. A. Slider and PX2 are saved, zero
+rebuild errors, every sketch fully defined, nothing outside the trigger moved in Load or Preload. Interference over the
+trigger, sear, nut and lever motion is clean apart from designed contacts. Change log: `docs/cad/CAD-D5.md` (§8 for round 4).
 Snapshot: `data/cad_snapshots/2026-12-04_CAD-D5_trigger_hw.json`.
 
-## For Gabriel: the safety bolt and the cocking lever
+## Gabriel's decision (a): the bolt as a fixed stop, no safety catch for now
 
-**Plain.** The cross-bolt safety has to stick out of both sides of the frame so a finger can push it. Just outside the
-frame, on both sides, sit the two plates of the cocking lever, and they cover the bolt's ends. With the bolt as designed,
-the lever plates and the bolt occupy the same space.
-
-- **(a) Keep the bolt only as the trigger's stops, no safety catch for now.** Shorten it to 25 mm so it ends flush with
-  the frame plates, fixed in the "Fire" position (the lever plates, 0.1 mm away, keep it from sliding out). The trigger's
-  rest and overtravel stops and the bush adjustment work exactly as now; nothing else changes. A safety catch is designed
-  later, somewhere the lever does not cover. Turning the eccentric bushes then needs the lever swung open.
-- **(b) Keep the safety, cut the lever.** Trim the lever's boss around its pivot from R5.0 to about R4.5 and cut an open
-  notch in both lever plates for the bolt ends. The bolt then sticks out only about 0.6 mm past the lever plates (hard to
-  push), and the lever's crank root, which carries the cocking load, loses material and needs a new strength check.
-- **(c) Move the safety.** Put the bolt, its bushes and the trigger's ring and keyhole somewhere outside the lever's
-  footprint: TRIG-HW's safety layout and this task's trigger edits are redone.
-
-**Recommendation: (a)**, because it changes one small part and keeps every trigger function the simulations use. The
-safety catch becomes its own later task.
-
-Numbers: lever pivot B(−229.887, 6.0); crank plates at |y| 12.6–16.9 with an R5.0 boss; bolt centre B(−223.0962, 6.5142),
-6.81 from the lever pivot, near edge 4.81 (0.19 inside the boss at every lever angle; at stow the plate body also covers
-its rear half). Bolt ends at y +17.5 / −14.5 (Fire) and +14.5 / −17.5 (Safe); frame plates' outer faces at ±12.5.
+- **What changed.** SafetyStopBolt is 32.0 → **25.0** long. With the trigger at rest its ends are flush with
+  OutPlateV2 / its mirror at y ±12.5, 0.1 from the lever crank plates (PlateArm / PlateArm_ M at |y| 12.6). The rest stop,
+  the overtravel stop and the eccentric-bush adjustment are unchanged: the bolt's geometry inside the plates is at the
+  same world position (rest contact 0.000°, overtravel contact at 20.51°, as round 3).
+- **The safety function is removed for now.** The Safe groove, the red band and the Safe position no longer exist on
+  the part: they were in the 7 mm that was cut off. The trigger halves keep their safety pocket and keyhole (decision (a):
+  SAFE-NEW designs a manual safety later, outside the lever's footprint). **The twin and TRIG-HW's notes must not assume
+  a Safe position.** `docs/trigger_hw/trig_hw.py` still computes Safe-position numbers (`safe_travel_TR_deg`,
+  `safe_load_N_at_150N_finger`, the Safe bearing stress); they describe a part that is no longer built. They were not
+  changed here, because they are another task's record.
+- **What holds the bolt axially, in every lever position** (from CAD, PX2 Load and Preload):
+  - **The detent wire, always.** It sits in the Fire V-groove at y 12.25 (0.10 mm³ designed preload overlap, as before).
+    The groove's −y flank is complete. Its +y flank runs out through the bolt's end face, which ends at r 1.95.
+    - The holding force does not drop, because the 45° flank is unchanged where the wire touches it (the contact at
+      y 12.43 is inside the end at 12.5).
+    - To pop out toward −y the wire has to lift **0.146 instead of 0.196** (`assumed`: wire Ø0.5 seated in a 90° V
+      0.3 deep).
+  - **With the lever stowed (α 7.0°)**, the crank plates' edges are a backstop. With the bolt slid along its axis, the
+    first lever contact comes between 0.3 and 0.5 mm toward +y (PlateArm edge break, 0.011 mm³ at 0.5) and between 0.5
+    and 1.0 mm toward −y.
+  - **With the lever opened past about 10°**, only the R5 boss is left, and it catches the bolt only after about 1 mm
+    (0.0001 mm³ at 1.0, 0.285 at 3.0). The detent wire is then the real retention.
+  - **With the trigger pulled**, TriggerRight's band also sits in the bolt's Ø2.6 neck (0.13 each side, round 3). At
+    rest the keyhole lets the Ø4 pass, so it does not hold the bolt.
+- **Agent-measured finding (round 3) that led to this decision:** the lever's straight edge covered the bolt end 0.86
+  deep at stow, not only the R5 boss. Round 4 adds that the cover is not constant over the lever travel, as round 3's
+  "the boss covers 0.19 at every lever angle" said. At stow the plate material over the bolt starts at |y| 12.73 (the
+  plate edge break), not at the 12.6 face. Once the lever is open, only the boss reaches the bolt's footprint (numbers
+  above). Round 3's overlap volumes are reproduced exactly with the bolt shifted back to its old position: 2.3323 mm³ at
+  −2 mm against round 3's 2.332.
+- **Clearance over the full lever travel**: A. Arm-1 turned about the lever pivot through α 7.0 → 139.7° (15 poses),
+  Load and Preload. Bolt, both eccentric bushes and the detent wire vs PlateArm-1 / PlateArm_ M-1: **no interference**.
+  The bolt also stays clear from −135° to +135° about stow (23 poses).
+- **Volumes (from CAD):** SafetyStopBolt 353.387 → **267.050 mm³**, 2.721 → **2.056 g**.
 
 ## Decisions
 
@@ -94,7 +107,7 @@ its rear half). Bolt ends at y +17.5 / −14.5 (Fire) and +14.5 / −17.5 (Safe)
     atan(0.5/7.010) = 4.0798° to A. Slider's Front Plane). It is β 0 written as geometry: the offset lies on the radial
     from the trigger pivot. Alternatives: plane-to-pivot-axis coincident (needs an axis entity on the plates; more
     fragile by API); keep Lock (it failed in PX2 Load). The other Locks (plunger, spring, sear spring, detent wire) read
-    identical poses in A. Slider and in PX2 Load/Preload (≤ 1e-7), so they stay.
+    identical poses in A. Slider and in PX2 Load/Preload (≤ 1e-7), so they stay. *(Disproved in round 4, see 19.)*
 15. **Spring seat: R0.6 reliefs past the seat instead of R1.1 corners.** With R1.1 corners the spring's square ground
     end rests on the corner rounds 0.77 before the seat. That shortens the spring by 0.77: +2.3 N (+11 %), and
     TRIG-HW's cocking rule (sear closing ≥ 1.5 × the trigger's opening push, 1.52 today) would fall to about 1.37.
@@ -114,3 +127,34 @@ its rear half). Bolt ends at y +17.5 / −14.5 (Fire) and +14.5 / −17.5 (Safe)
     S1's 1.2-square end crossed the CAD sear flank by 0.335: TRIG-HW's leg is a line ending on the flank at 7.0.
     Shortening keeps the drawn preload angle; turning the leg instead would mean about 4.5° (≈ 42 N·mm on 9.25 N·mm/°),
     a different spring.
+18. **Bolt shortened by editing Sketch1 of Revolve-Bolt, part origin kept at the +y end** (round 4, decision (a)).
+    - The +y chamfer, the Safe V-groove and the Ø4 land between the two grooves are deleted. D6 32 → 25. The neck
+      dimensions are re-valued to keep the Ø2.6 neck at the same world y: D20 14.8 → 12.8, D21 8.95 → 6.95.
+    - The Fire V-groove is re-dimensioned **0.25 from the end** (D4), 0.3 deep (D7), 45° flanks (D8 135°). It must stay
+      at y 12.25, where the wire is, so it runs out through the end face, and the +y end has no chamfer: the edge there
+      is 135°, not sharp. D9 re-adds the 0.7 neck depth, which had been dimensioned to a deleted line. The sketch is
+      fully defined.
+    - In A. Slider, Distance12 (end 5.0 out of the plate) is replaced by **Coincident139**, the end face flush on
+      OutPlateV2-1's outer face (aligned).
+    - Alternatives:
+      - move the wire groove in the plate to put the V-groove 0.5+ inside the end. That re-cuts the plate, the bush
+        notch and the wire.
+      - make the bolt longer than 25. That is ruled out by Gabriel's flush ends.
+19. **Lock3–Lock6 replaced by plane and face mates** (round 4). After the A. Slider edit, PX2's rebuild moved the four
+    Lock-mated parts 0.23 m. The offset equals A. Slider's frame offset, so the Locks re-solved in the wrong frame.
+    Restoring the poses did not hold through a rebuild.
+    - SearSpring and DetentWire sit axis-aligned to OutPlateV2-1, so each gets three plane-distance mates to the
+      plate's planes: SearSpring 27.8867 / 12.5 / 12.0, DetentWire 17.8867 / 0.25 / 8.35.
+    - The plunger and the trigger spring each get three mates to TriggerLeft:
+      - coincident on its inner face (y 0);
+      - a distance to the channel wall: 1.45 in the 2.9 section, 1.95 in the 3.9 section;
+      - a distance to the spring seat: plunger tip 31.16, spring front 24.66, decision 3's numbers.
+    - No Parallel mates (lock §6 crash note). Every A. Slider component is unchanged to < 1e-8 after the change.
+    - The new parts' reference planes are not standard (Front Plane's normal is the part X axis), so the planes were
+      picked by their real normals.
+    - Alternative: Fix the four parts in A. Slider. That is not a mate, and the plunger and spring ride with the
+      trigger.
+20. **The ~100 documents flagged dirty in the session were not saved.** PX2's positions at the start of round 4 matched
+    round 3's saved file exactly (all 234 components, Load). TriggerLeft and TriggerRight read round 3's saved volumes
+    (3528.426 / 3411.871 mm³). So the flags carry no real change. Saved: SafetyStopBolt, A. Slider, PX2. PX2 is left
+    open, with one window.
