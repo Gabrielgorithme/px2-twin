@@ -110,8 +110,8 @@
     "flank_pressure_target_MPa": 30.0,
     "pin_bending_limit_MPa": 500.0,
     "hand_force_limit_N": 150.0,
-    "limb_strain_warn_pct": 1.2,
-    "limb_strain_fail_pct": 1.5,
+    "limb_strain_warn_pct": 0.77,
+    "limb_strain_fail_pct": 0.77,
     "crank_min_reach_margin_mm": 1.0,
     "latch_max_interf_mm": 0.05,
     "hand_force_target": {
@@ -126,7 +126,7 @@
       "unit": "%",
       "provenance": "assumed",
       "source": "ops/requests/done/gabriel-answers-2026-12-01.md, 'Strain limit (item 3)': 0.77 % at full draw (1e5 cycles, factor 10 on life), replaces the 1.0 % default; Gabriel's decision of 2026-12-01",
-      "note": "Fail limit stays limb_strain_fail_pct 1.5 %, warn 1.2 % (check draw_force strain row). Number from docs/strings/fatigue.md (STR-05): 1e5-cycle limit, factor 10 on life, median of nine literature materials 0.77 % (0.40-1.23), assumed (literature), free span."
+      "note": "TWIN-CHK (2026-12-04): one limit, one source. run2/DESIGN_LOCK.md section 2 makes 0.77 % at full draw a hard limit ('never relaxed'), so this build's draw_strain row (draw_force, full draw) warns and fails at it: limb_strain_warn_pct = limb_strain_fail_pct = 0.77 (were the CORE-20 base's 1.2 / 1.5). The lock judges strain at full draw only (STR-03, STR-08): the rear-stop row draw_strain_rear_stop (carriage_statics) is WARN, never FAIL, above it. Number from docs/strings/fatigue.md (STR-05): 1e5-cycle limit, factor 10 on life, median of nine literature materials 0.77 % (0.40-1.23), assumed (literature), free span."
     },
     "lever_rear_stop_cap": {
       "value": 140.0,

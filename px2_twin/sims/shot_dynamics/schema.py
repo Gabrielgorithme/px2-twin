@@ -108,6 +108,10 @@ class TimelineSample(BaseModel):
     secondary_tangent_xy_B: tuple[float, float] | None = None
     limb_sigma_MPa: float | None = None
     limb_strain_pct: float | None = None
+    # TWIN-CHK (additive, default None = not exported by an older run): the nock's own speed, forward positive, the
+    # model's history column v_nock_mps (model.py simulate). Equal to v_bolt_mps while the bolt is on the string; in a
+    # dry fire (no bolt) the only speed there is, which v_bolt_mps (0) did not carry.
+    v_nock_mps: float | None = None
 
 
 class ShotDynamicsOutput(BaseModel):

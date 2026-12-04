@@ -299,6 +299,9 @@ def _rear_stop_checks(sim: str, design: DesignSpec, ov: dict) -> list[CheckResul
     wh = f["worst_hand_overtravel_N"]
     jam = bool(f["jam_overtravel"])
     ss = f["overtravel_strain_pct"]
+    # TWIN-CHK item 2: a preset whose fail limit is its full-draw strain target (the Run 2 build presets carry the
+    # lock's 0.77 % there) judges strain at full draw only; every other preset keeps the rule unchanged.
+    lock_full_draw = math.isclose(lim.limb_strain_fail_pct, float(lim.limb_strain_target.value), abs_tol=1e-12)
     return [
         CheckResult(
             id="carriage_flank_pressure_rear_stop",
@@ -363,7 +366,8 @@ def _rear_stop_checks(sim: str, design: DesignSpec, ov: dict) -> list[CheckResul
             limit=lim.limb_strain_fail_pct,
             unit="%",
             margin=round(lim.limb_strain_fail_pct - ss, 3),
-            status=("FAIL" if ss > lim.limb_strain_fail_pct
+            status=("WARN" if ss > lim.limb_strain_warn_pct else "PASS") if lock_full_draw else
+                   ("FAIL" if ss > lim.limb_strain_fail_pct
                     else ("WARN" if ss > lim.limb_strain_warn_pct else "PASS")),
             validation_level="simulated",
             fix_id="#32",
@@ -375,7 +379,10 @@ def _rear_stop_checks(sim: str, design: DesignSpec, ov: dict) -> list[CheckResul
                   + f". Solved with the string bent at y {f['overtravel_kink_y_B']} (hook plates, outer face of "
                   f"plates_sliders.plate_y_band) on the string lengths of the CAD Load pose. Geometry only, "
                   f"independent of E. Same limits (warn {lim.limb_strain_warn_pct} / fail "
-                  f"{lim.limb_strain_fail_pct} %) and rule as draw_strain (draw_force, full draw, unchanged)."),
+                  f"{lim.limb_strain_fail_pct} %) and rule as draw_strain (draw_force, full draw, unchanged)."
+                  + (" The fail limit is the lock's full-draw strain limit (run2/DESIGN_LOCK.md section 2, "
+                     "limb_strain_target): the lock judges it at full draw only (STR-03, STR-08), so past full draw "
+                     "this row is WARN above it, never FAIL (TWIN-CHK)." if lock_full_draw else "")),
         ),
     ]
 

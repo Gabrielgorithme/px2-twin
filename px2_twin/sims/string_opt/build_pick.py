@@ -82,12 +82,32 @@ def cam_polylines_d(step: float):
     return cv.polylines(cv.primary_segments(CAM_D["s_p"]), cv.spec_cable(CAM_D), step)
 
 
+LOCK_STRAIN_NOTE = (
+    "TWIN-CHK (2026-12-04): one limit, one source. run2/DESIGN_LOCK.md section 2 makes 0.77 % at full draw a hard "
+    "limit ('never relaxed'), so this build's draw_strain row (draw_force, full draw) warns and fails at it: "
+    "limb_strain_warn_pct = limb_strain_fail_pct = 0.77 (were the CORE-20 base's 1.2 / 1.5). The lock judges strain "
+    "at full draw only (STR-03, STR-08): the rear-stop row draw_strain_rear_stop (carriage_statics) is WARN, never "
+    "FAIL, above it. Number from docs/strings/fatigue.md (STR-05): 1e5-cycle limit, factor 10 on life, median of nine "
+    "literature materials 0.77 % (0.40-1.23), assumed (literature), free span.")
+
+
+def apply_lock_strain_limit(data: dict) -> dict:
+    """TWIN-CHK item 2: the Run 2 build presets carry the lock's 0.77 % as draw_strain's warn and fail limit."""
+    lim = data["limits"]
+    v = float(lim["limb_strain_target"]["value"])
+    lim["limb_strain_warn_pct"] = v
+    lim["limb_strain_fail_pct"] = v
+    lim["limb_strain_target"]["note"] = LOCK_STRAIN_NOTE
+    return data
+
+
 def preset_dict(name: str, width: float, dlp: float) -> dict:
     d = load_preset(BASE_PRESET)
     ls = d.limbs_strings
     ls.limb_width_mm, ls.limb_thickness_mm, ls.section_mode, ls.delta_Lp_mm, ls.delta_Ls_mm = width, 5.0, "stadium", round(dlp, 4), 0.0
     data = d.model_dump(mode="json")
     data["name"] = name
+    apply_lock_strain_limit(data)
     data["description"] = (
         f"STR-03 build on STR-14's cam D (cable R11 circle on the axle, today's primary track; "
         f"docs/strings/cam_proposal.md section 3). {BASE_PRESET} with, and nothing else: limbs {width:g} x 5.0 mm "

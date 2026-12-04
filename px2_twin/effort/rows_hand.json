@@ -242,12 +242,12 @@
    "source_key": "rows[id='crank_pin_bending_alloy_steel'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
    "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
-   "active": true,
+   "active": false,
    "derive": {
     "kind": "twin12_hand",
     "id": "crank_pin_bending_alloy_steel"
    },
-   "note": "sigma = C/2 * (a - w/4) / (pi d^3 / 32). Both rows active as AS-SIZE did for the 6x25 axle pin: the CAD's library steel governs until a hardened dowel is confirmed on the BOM."
+   "note": "sigma = C/2 * (a - w/4) / (pi d^3 / 32). Reference row (inactive, TWIN-CHK): the CAD's library steel, superseded by run2/DESIGN_LOCK.md section 4, dowel pins (coordinator 12-04 06:45, from TWIN-12): every \u00d83 dowel in the lever, midarm and carriage is a hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa); the twin's allowables use it."
   },
   {
    "id": "crank_pin_bending_dowel",
@@ -277,7 +277,7 @@
     "kind": "twin12_hand",
     "id": "crank_pin_bending_dowel"
    },
-   "note": "sigma = C/2 * (a - w/4) / (pi d^3 / 32). Both rows active as AS-SIZE did for the 6x25 axle pin: the CAD's library steel governs until a hardened dowel is confirmed on the BOM."
+   "note": "sigma = C/2 * (a - w/4) / (pi d^3 / 32). Governs: run2/DESIGN_LOCK.md section 4, dowel pins (coordinator 12-04 06:45, from TWIN-12): every \u00d83 dowel in the lever, midarm and carriage is a hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa); the twin's allowables use it."
   },
   {
    "id": "lever_arm_bending",
@@ -417,12 +417,12 @@
    "source_key": "rows[id='lever_pivot_pin_bending_alloy_steel'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
    "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
-   "active": true,
+   "active": false,
    "derive": {
     "kind": "twin12_hand",
     "id": "lever_pivot_pin_bending_alloy_steel"
    },
-   "note": "sigma = rho C / 2 * arm / (pi d^3 / 32). Both rows active (CAD library steel governs until a hardened dowel is on the BOM)."
+   "note": "sigma = rho C / 2 * arm / (pi d^3 / 32). Reference row (inactive, TWIN-CHK): the CAD's library steel, superseded by run2/DESIGN_LOCK.md section 4, dowel pins (coordinator 12-04 06:45, from TWIN-12): every \u00d83 dowel in the lever, midarm and carriage is a hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa); the twin's allowables use it."
   },
   {
    "id": "lever_pivot_pin_bending_dowel",
@@ -451,7 +451,7 @@
     "kind": "twin12_hand",
     "id": "lever_pivot_pin_bending_dowel"
    },
-   "note": "sigma = rho C / 2 * arm / (pi d^3 / 32). Both rows active (CAD library steel governs until a hardened dowel is on the BOM)."
+   "note": "sigma = rho C / 2 * arm / (pi d^3 / 32). Governs: run2/DESIGN_LOCK.md section 4, dowel pins (coordinator 12-04 06:45, from TWIN-12): every \u00d83 dowel in the lever, midarm and carriage is a hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa); the twin's allowables use it."
   },
   {
    "id": "body_plate_pivot_bore_bearing",

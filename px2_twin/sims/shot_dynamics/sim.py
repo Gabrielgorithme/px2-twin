@@ -161,7 +161,7 @@ def timeline(f: Any, r: ShotResult, z_string: float | None, step_us: float = TIM
         stg = (1.0 - w) * stan[j] + w * stan[j + 1]
         out.append(TimelineSample(
             time_s=h["t_s"][i], nock_B=(fam.x_brace - h["s_mm"][i], fam.kink_y, z), bolt_x_B=fam.x_brace - h["bolt_s_mm"][i],
-            v_bolt_mps=h["v_bolt_mps"][i], contact=bool(h["contact"][i]), Tp_N=h["Tp_N"][i], Ts_N=h["Ts_N"][i],
+            v_bolt_mps=h["v_bolt_mps"][i], v_nock_mps=h["v_nock_mps"][i], contact=bool(h["contact"][i]), Tp_N=h["Tp_N"][i], Ts_N=h["Ts_N"][i],
             pin_load_xy_N=(h["pin_x_N"][i], h["pin_y_N"][i]), strings_on_cam_xy_N=(h["cam_x_N"][i], h["cam_y_N"][i]),
             clamp_load_xy_N=(h["clamp_x_N"][i], h["clamp_y_N"][i]), axle_xy_B=(row[ix["axx"]], row[ix["axy"]]),
             cam_phi_deg=row[ix["phi"]], tip_deg=row[ix["tip"]], beta_mm=b, limb_xy_B=limb,
@@ -239,7 +239,7 @@ class ShotDynamicsSim(SimModule):
     name = "shot_dynamics"
     label = "Shot dynamics, time domain (0D + timeline)"
     plane = "XY"
-    version = "1.2.0"  # TWIN-5: additive timeline fields (load directions, tangent points, limb strain) and dry_fire_timeline; nothing computed changes. 1.1.0 TWIN-1: optional cam_polylines argument (a proposed cam, e.g. STR-03's cam D), passed to its own draw_force solves (family and nut probe); default None unchanged. 1.0.0 BAL-03
+    version = "1.2.1"  # TWIN-CHK: additive timeline field v_nock_mps (the model's own history column); nothing computed changes. 1.2.0 TWIN-5: additive timeline fields (load directions, tangent points, limb strain) and dry_fire_timeline; nothing computed changes. 1.1.0 TWIN-1: optional cam_polylines argument (a proposed cam, e.g. STR-03's cam D), passed to its own draw_force solves (family and nut probe); default None unchanged. 1.0.0 BAL-03
     requires = ["draw_force", "latch_contact", "shot_energy"]
     design_sections = ("limbs_strings", "solver", "latch")
     # CORE-03: the engine passes this package's calibration items (BAL-01 mass items, the shape
