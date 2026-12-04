@@ -654,24 +654,38 @@ def idle_cores(sample_s: float = 1.0) -> float | None:
 
 def pick_shards(settings: dict, mem: tuple[float, float] | None, idle: float | None) -> tuple[int, str]:
     """How many pytest processes the full suite gets now, and why (one line for the log).
-    `suite_shards_max` 0 (default): always `suite_shards`, as before. Otherwise between 1 and `suite_shards_max`:
-    every shard needs `suite_shard_commit_gb` of free commit above `suite_commit_reserve_gb` (kept for SolidWorks,
-    FE runs and the agents), `suite_shard_ram_gb` of free RAM above `suite_ram_reserve_gb`, and an idle core.
-    So an idle PC gets more shards than the fixed number, and a PC short of memory gets fewer instead of a
-    MemoryError in the middle of the suite. Unreadable memory: `suite_shards`."""
+    `suite_shards_max` 0 (default): always `suite_shards`, as before. Otherwise:
+      * free commit is the hard limit (a MemoryError in the middle of a suite comes from commit): one shard per
+        `suite_shard_commit_gb` above `suite_commit_reserve_gb` (kept for SolidWorks, FE runs and the agents).
+        It is the only thing that takes the number below `suite_shards`;
+      * free RAM (`suite_shard_ram_gb` a shard above `suite_ram_reserve_gb`) and idle cores are soft: short of
+        them the suite is slower, it does not fail. They only limit going above `suite_shards`.
+    So n = max(min(suite_shards, commit), min(suite_shards_max, commit, RAM, idle cores)), at least 1.
+    Unreadable memory: `suite_shards`."""
     base, top = max(int(settings.get("suite_shards") or 1), 1), int(settings.get("suite_shards_max") or 0)
     if top <= 0:
         return base, ""
     if mem is None:
-        return min(base, top), "memory not readable: fixed number"
+        return base, "memory not readable: fixed number"
     ram, commit = mem
-    caps = [(commit - float(settings["suite_commit_reserve_gb"])) / max(float(settings["suite_shard_commit_gb"]), 0.1),
-            (ram - float(settings["suite_ram_reserve_gb"])) / max(float(settings["suite_shard_ram_gb"]), 0.1)]
+    caps = {"free commit": int((commit - float(settings["suite_commit_reserve_gb"])) / max(float(settings["suite_shard_commit_gb"]), 0.1)),
+            "free RAM": int((ram - float(settings["suite_ram_reserve_gb"])) / max(float(settings["suite_shard_ram_gb"]), 0.1))}
     if idle is not None:
-        caps.append(idle)
-    n = max(1, min(top, int(min(caps))))
+        caps["idle cores"] = int(idle)
+    floor = min(base, caps["free commit"])
+    above = min(top, *caps.values())
+    n = max(floor, above, 1)
+    if n < base:
+        by = "free commit" if caps["free commit"] >= 1 else "free commit (never less than 1)"
+    elif n == above and above >= top:
+        by = "the maximum"
+    elif n == above and above > floor:
+        by = min(caps, key=caps.get)
+    else:       # RAM or cores would give fewer, but they never take it below suite_shards
+        by = f"suite_shards kept ({min((k for k in caps if k != 'free commit'), key=caps.get, default='free commit')} is low, which only slows)" \
+            if above < base else "suite_shards"
     return n, (f"free commit {commit:.1f} GB, free RAM {ram:.1f} GB"
-               + (f", {idle:.1f} idle cores" if idle is not None else "") + f": {n} of at most {top}")
+               + (f", {idle:.1f} idle cores" if idle is not None else "") + f": {n} of at most {max(top, base)}, decided by {by}")
 
 
 def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: list[str] | None = None) -> tuple[str, str] | None:

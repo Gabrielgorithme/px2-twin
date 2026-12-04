@@ -874,11 +874,21 @@ def T45_the_number_of_shards_follows_free_memory_and_idle_cores():
     assert r2.pick_shards(s, (1.0, 2.0), 0.0)[0] == 3, "suite_shards_max 0 must keep the fixed number"
     s["suite_shards_max"] = 6
     n = lambda ram, commit, idle: r2.pick_shards(s, (ram, commit), idle)[0]
-    assert n(12.0, 40.0, 10.0) == 6, "an idle PC with free memory gets the maximum"
+    why = lambda ram, commit, idle: r2.pick_shards(s, (ram, commit), idle)[1]
+    assert n(12.0, 40.0, 10.0) == 6 and "decided by the maximum" in why(12.0, 40.0, 10.0), "an idle PC with free memory gets the maximum"
+    # commit is the hard limit (MemoryError comes from it): the only thing that goes below suite_shards
     assert n(12.0, 9.0, 10.0) == 1, "SolidWorks or an FE run holds the commit: (9 - 6 reserve) / 2 GB a shard = 1"
+    assert n(12.0, 10.5, 10.0) == 2 and "decided by free commit" in why(12.0, 10.5, 10.0), why(12.0, 10.5, 10.0)
     assert n(12.0, 2.0, 10.0) == 1, "never less than one process"
-    assert n(3.5, 40.0, 10.0) == 2, "free RAM: (3.5 - 1 reserve) / 1 GB a shard = 2"
-    assert n(12.0, 40.0, 4.3) == 4, "one shard per idle core"
+    assert n(12.0, 14.5, 10.0) == 4, "above suite_shards commit still limits: (14.5 - 6) / 2 = 4"
+    # free RAM and idle cores are soft: they only limit going above suite_shards, never below it
+    assert n(3.4, 40.0, 10.0) == 3, "tonight's PC (3.4 GB free RAM): suite_shards kept, not 2"
+    assert "suite_shards kept (free RAM is low" in why(3.4, 40.0, 10.0), why(3.4, 40.0, 10.0)
+    assert n(0.2, 40.0, 10.0) == 3 and n(12.0, 40.0, 0.4) == 3 and n(0.2, 40.0, 0.0) == 3, "soft limits never go below suite_shards"
+    assert "suite_shards kept (idle cores is low" in why(12.0, 40.0, 0.4), why(12.0, 40.0, 0.4)
+    assert n(5.5, 40.0, 10.0) == 4 and "decided by free RAM" in why(5.5, 40.0, 10.0), "above suite_shards RAM limits: (5.5 - 1) / 1 = 4"
+    assert n(12.0, 40.0, 4.3) == 4 and "decided by idle cores" in why(12.0, 40.0, 4.3), "above suite_shards: one shard per idle core"
+    assert n(3.4, 9.0, 0.0) == 1, "low commit wins over the floor: min(suite_shards, commit cap)"
     assert r2.pick_shards(s, None, None)[0] == 3, "memory not readable: the fixed number"
     assert r2.pick_shards(s, (12.0, 40.0), None)[0] == 6
     if os.name == "nt":
@@ -886,12 +896,12 @@ def T45_the_number_of_shards_follows_free_memory_and_idle_cores():
         assert mem and 0 < mem[0] < 4096 and 0 < mem[1] < 4096, mem
         assert idle is not None and 0 <= idle <= (os.cpu_count() or 1) + 0.5, idle
     # end to end: the run reads the PC, never asks for more than the maximum, and says what it chose
-    c = Ctx("t45", [task("BAD")], {"BAD.builder": [W("bad.txt")]}, suite_shards=3, suite_shards_max=2,
+    c = Ctx("t45", [task("BAD")], {"BAD.builder": [W("bad.txt")]}, suite_shards=2, suite_shards_max=3,
             suite_commit_reserve_gb=0.0, suite_ram_reserve_gb=0.0, suite_shard_commit_gb=0.1, suite_shard_ram_gb=0.1)
     c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
     card = c.state()["BAD"]["decision_card"]["recommendation"]
     assert c.st() == {"BAD": "needs_human"} and "test_no_bad" in card, (c.st(), card)
-    assert re.search(r"full suite in [12] parallel shards .*of at most 2\)", card), card
+    assert re.search(r"full suite in [23] parallel shards .*of at most 3, decided by [^)]+\)", card), card       # never below suite_shards here
 
 
 def main() -> int:

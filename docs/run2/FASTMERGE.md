@@ -7,8 +7,9 @@
 - **Main change: the merge train.** Tasks that are waiting to merge are now merged together and tested once.
   Three waiting tasks cost one test run instead of three. If the run fails, the orchestrator finds which task
   broke it and sends only that one back; the others are tested again without it.
-- **Second change: the number of test processes follows the PC.** More when memory and cores are free (up to 5),
-  fewer when SolidWorks or an FE run is using the memory, instead of crashing with a memory error.
+- **Second change: the number of test processes follows the PC.** More than today's 3 when memory and cores are
+  free (up to 5); fewer than 3 only when the commit memory is nearly used up (SolidWorks, an FE run), instead of
+  crashing with a memory error. Never fewer than 3 just because free RAM is low.
 - **Third change: the twin's results are shared inside one test run, and never reused from older code.** This one
   does not make the merge faster overall (see the numbers); it closes a hole found while profiling: the merge
   tests were often reading `run_build` results computed hours earlier by older code.
@@ -103,19 +104,25 @@ Statuses are unchanged. `live.json` gains `"merge": {"train": [...], "waiting": 
 `run2/run2.py`: `pick_shards`, `free_memory_gb`, `idle_cores`.
 
 Before each full suite the run reads free commit, free RAM (Windows `GlobalMemoryStatusEx`, the same quantity
-`mem_guard.py` watches) and idle cores (1 s sample), and takes the smallest of:
+`mem_guard.py` watches) and idle cores (1 s sample).
 
-- (free commit - 6 GB kept for SolidWorks, FE and agents) / 2 GB per shard;
-- (free RAM - 1 GB) / 1 GB per shard (measured tonight: a shard holds 0.4 to 0.9 GB, peak 1.2 GB);
-- idle cores;
+- **Free commit is the hard limit**, because a MemoryError in the middle of a suite comes from commit: one shard per
+  2 GB above the 6 GB kept for SolidWorks, FE and agents. It is the only thing that takes the number **below**
+  today's `suite_shards` (3).
+- **Free RAM and idle cores are soft** (short of them the suite is slower, it does not fail): one shard per GB of
+  free RAM above 1 GB, one per idle core. They only limit going **above** `suite_shards`, up to `suite_shards_max`.
+- So n = max(min(suite_shards, commit cap), min(suite_shards_max, commit cap, RAM cap, core cap)), at least 1.
+  (Coordinator's rule, 12-04: three shards have run fine for two days at about 3.4 GB of free RAM; my first version
+  would have dropped to 2 there, slower than now.)
 
-between 1 and `suite_shards_max`. With fewer shards than `suite_shards`, the suite timeout is stretched in
-proportion, so a slow suite on a full PC is not taken for a hang. The suite's summary line says what was chosen and
-why (`... free commit 15.5 GB, free RAM 3.4 GB, 8.4 idle cores: 2 of at most 5`). Settings: `suite_shard_commit_gb`,
-`suite_commit_reserve_gb`, `suite_shard_ram_gb`, `suite_ram_reserve_gb`.
+With fewer shards than `suite_shards`, the suite timeout is stretched in proportion, so a slow suite on a full PC is
+not taken for a hang. The suite's summary line gives the numbers and which limit decided
+(`... free commit 15.5 GB, free RAM 3.4 GB, 8.4 idle cores: 3 of at most 5, decided by suite_shards kept (free RAM
+is low, which only slows)`). Settings: `suite_shard_commit_gb`, `suite_commit_reserve_gb`, `suite_shard_ram_gb`,
+`suite_ram_reserve_gb`.
 
-Note: this PC has 15.8 GB of RAM. At 22:10 tonight, with three shards already running, free RAM was 3.4 GB. RAM,
-not commit, will usually be what limits the shards while SolidWorks is open.
+Note: this PC has 15.8 GB of RAM. While SolidWorks is open, free RAM will usually keep the suite at 3 shards; the
+gain to 4 or 5 comes when it is closed or restarted.
 
 ### 3. Twin results: shared inside one suite run, never reused from older code
 
