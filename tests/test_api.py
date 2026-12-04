@@ -13,6 +13,9 @@ def test_api_routes():
     r_idx = client.get("/")
     assert r_idx.status_code == 200
     assert "PX2 Digital Twin" in r_idx.text
+    r_pan = client.get("/panels")
+    assert r_pan.status_code == 200
+    assert "PX2 Unified Digital Twin" in r_pan.text
 
     r_sch = client.get("/api/schema")
     assert r_sch.status_code == 200
