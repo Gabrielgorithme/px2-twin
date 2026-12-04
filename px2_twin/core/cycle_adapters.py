@@ -302,12 +302,59 @@ def adapt_slider_beam(sb: dict[str, Any]) -> dict[str, Any]:
     return {"draw_mm": float(sb["evaluated_draw_mm"]), "values": vals, "line_contacts": lines}
 
 
+SHOT_MODES = ("timeline", "dry_fire")
+
+
+@dataclass
+class ShotTracks:
+    """shot_dynamics' timeline for the launch and after_shot segments (TWIN-5), keyed by time_s.
+
+    ``launch``: release (t = 0) to the bolt's departure, the samples with time_s <= t_exit (the row's t_exit_ms,
+    the last separation). ``after_shot``: the samples after it, to the end of the sim's run. Dry fire: the sim
+    stops at the nock's brace crossing, so every sample is launch and after_shot has none.
+    """
+
+    mode: str
+    track: Track
+    launch_keys: list[float]
+    after_keys: list[float]
+    t_exit_s: float
+    row: dict[str, Any]
+    bolt_gr: float | None
+    out: dict[str, Any]
+
+
+def adapt_shot_dynamics(sd: dict[str, Any], mode: str = "timeline") -> ShotTracks:
+    """shot_dynamics: timeline samples as they are (never recomputed), split at the bolt's departure."""
+    if mode == "timeline":
+        samples = list(sd.get("timeline") or [])
+        gr = float(sd["timeline_bolt_gr"])
+        row = next((r for r in sd["rows"] if float(r["bolt_gr"]) == gr), None)
+        if row is None:
+            raise ValueError(f"shot_dynamics has no row for its timeline bolt {gr} gr")
+    elif mode == "dry_fire":
+        samples = list(sd.get("dry_fire_timeline") or [])
+        gr, row = None, sd["dry_fire"]
+    else:
+        raise ValueError(f"shot must be one of {SHOT_MODES} or None, got {mode!r}")
+    if len(samples) < 2:
+        raise ValueError(f"shot_dynamics output has no {mode} timeline (a run older than shot_dynamics 1.2.0?)")
+    keys = [float(r["time_s"]) for r in samples]
+    if any(b <= a for a, b in zip(keys, keys[1:])):
+        raise ValueError("shot_dynamics timeline is not strictly ascending in time_s")
+    t_exit = float(row["t_exit_ms"]) * 1e-3
+    return ShotTracks(mode=mode, track=Track("shot_dynamics", keys, samples),
+                      launch_keys=[k for k in keys if k <= t_exit], after_keys=[k for k in keys if k > t_exit],
+                      t_exit_s=t_exit, row=row, bolt_gr=gr, out=sd)
+
+
 ADAPTERS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "draw_force": adapt_draw_force,
     "carriage_statics": adapt_carriage_statics,
     "stow_kinematics": adapt_stow_kinematics,
     "latch_contact": adapt_latch_contact,
     "slider_beam": adapt_slider_beam,
+    "shot_dynamics": adapt_shot_dynamics,
 }
 REQUIRED_SIMS = ("draw_force", "carriage_statics", "stow_kinematics", "latch_contact")
 
@@ -391,6 +438,8 @@ class _State:
     string_basis: str = "sim"
     latch_basis: str = "sim"
     extra: dict[str, Scalar] = field(default_factory=dict)
+    # TWIN-5: the shot_dynamics timeline row at this point (launch, after_shot), None elsewhere
+    shot: dict[str, Any] | None = None
     notes: list[str] = field(default_factory=list)
     missing: list[Missing] = field(default_factory=list)
 
@@ -404,6 +453,11 @@ class _Seg:
 
 def _v3(xz: tuple[float, float] | list[float], y: float = 0.0) -> tuple[float, float, float]:
     return (float(xz[0]), float(y), float(xz[1]))
+
+
+def _unit(x: float, y: float) -> tuple[float, float] | None:
+    m = math.hypot(x, y)
+    return (x / m, y / m) if m > 0 else None
 
 
 def _pv(basis: str, inputs: str = "simulated") -> dict[str, str]:
@@ -426,6 +480,7 @@ class CycleModel:
         sim_versions: dict[str, str] | None = None,
         spans: list[tuple[str, str, float]] | None = None,
         input_provenance: dict[str, str] | None = None,
+        shot: str | None = None,
     ) -> None:
         # Provenance in force of the design inputs the adapter itself reads and names in a note
         # (today plates_sliders.mu). Empty = uncalibrated run: the preset's inputs, 'assumed'.
@@ -442,10 +497,20 @@ class CycleModel:
         self.sk = adapt_stow_kinematics(sims["stow_kinematics"])
         self.lc = adapt_latch_contact(sims["latch_contact"])
         self.sb = adapt_slider_beam(sims["slider_beam"]) if "slider_beam" in sims else None
+        # TWIN-5: shot None keeps launch and after_shot unsimulated (contract 1.1.0 behaviour); "timeline" (the
+        # sim's timeline bolt) or "dry_fire" fills them from shot_dynamics' timeline.
+        if shot is not None and shot not in SHOT_MODES:
+            raise ValueError(f"shot must be one of {SHOT_MODES} or None, got {shot!r}")
+        if shot is not None and "shot_dynamics" not in sims:
+            raise ValueError("shot mode needs the shot_dynamics sim in the run")
+        self.shot = adapt_shot_dynamics(sims["shot_dynamics"], shot) if shot is not None else None
         self.segs = self._build_segments(spans or DEFAULT_SPANS)
 
     @classmethod
-    def from_result(cls, res: Any, cad: CadSnapshot | None = None, engine: Any = None) -> "CycleModel":
+    def from_result(cls, res: Any, cad: CadSnapshot | None = None, engine: Any = None,
+                    shot: str | None = None) -> "CycleModel":
+        """shot: None (default, launch and after_shot not simulated), "timeline" (shot_dynamics' timeline bolt)
+        or "dry_fire" (its dry-fire timeline, no bolt)."""
         from px2_twin.core.cad_import import load_snapshot
 
         if cad is None:
@@ -457,7 +522,7 @@ class CycleModel:
         cal_items = (res.summary.get("calibration") or {}).get("items", {})
         inputs = {k: row["provenance"] for k, row in cal_items.items()}
         return cls(res.sims, res.design, cad, preset_name=res.preset_name, sim_versions=versions,
-                   input_provenance=inputs)
+                   input_provenance=inputs, shot=shot)
 
     # ---- segments -------------------------------------------------------
 
@@ -605,16 +670,30 @@ class CycleModel:
                 return st
             return f
 
-        def s_unsim(phase: str, owner: str) -> Callable[[float], _State]:
+        def s_unsim(phase: str, owner: str, reason: str = "") -> Callable[[float], _State]:
             def f(_c: float) -> _State:
                 st = st_stow(stowed, None, "", None, lc.fire_end, basis="held", string_basis="held",
                              latch_basis="held")
                 st.notes.append(stowed_note)
                 st.notes.append(f"nut, sear, trigger: last latch_contact fire frame, {HELD_NOTE}")
                 st.missing.append(Missing(item="string, cams, limbs",
-                                          reason=f"{phase} is not simulated yet", owner=owner))
+                                          reason=reason or f"{phase} is not simulated yet", owner=owner))
                 return st
             return f
+
+        shot = self.shot
+
+        def s_shot(c: float) -> _State:
+            # TWIN-5: the shot_dynamics timeline row at time c (exact at its samples, linear between them). The
+            # carriage, lever and trigger group keep their held state: no sim moves them during the shot.
+            row = shot.track.at(c)
+            nb = row["nock_B"]
+            st = st_stow(stowed, (nb[0], nb[2]), "shot_dynamics (nock_B)", "free", lc.fire_end, basis="held",
+                         string_basis="sim", latch_basis="held")
+            st.shot = row
+            st.notes.append(stowed_note)
+            st.notes.append(f"nut, sear, trigger: last latch_contact fire frame, {HELD_NOTE}")
+            return st
 
         draw_keys = sorted(
             {float(r["xR_B"]) for r in cs.rows if x_entry <= r["xR_B"] <= x_catch}
@@ -669,6 +748,30 @@ class CycleModel:
                                            s_unsim("after_shot", "BAL-04"),
                                            "Limbs, cams and strings settle after departure. Not simulated: BAL-04."),
         }
+        if shot is not None:
+            lk, ak = shot.launch_keys, shot.after_keys
+            src = ["shot_dynamics"]
+            if shot.mode == "timeline":
+                table[("launch", "launch")] = (
+                    "time_s", "s", lk[0], lk[-1], src, True, lk, s_shot,
+                    f"Sear release to the bolt's departure ({shot.bolt_gr:g} gr, t_exit "
+                    f"{shot.t_exit_s * 1e3:.4f} ms): shot_dynamics timeline samples, re-indexed.")
+                table[("after_shot", "after_shot")] = (
+                    "time_s", "s", lk[-1], ak[-1], src, True, ak, s_shot,
+                    f"Departure to the end of shot_dynamics' run (t_end {shot.row['t_end_ms']:.4f} ms, the stop "
+                    "included): its timeline samples, re-indexed. Ring-down past t_end is not simulated.")
+            else:
+                table[("launch", "launch")] = (
+                    "time_s", "s", lk[0], lk[-1], src, True, lk, s_shot,
+                    f"Dry fire, no bolt: sear release to the nock's brace crossing (t {shot.t_exit_s * 1e3:.4f} ms); "
+                    "shot_dynamics' dry-fire timeline samples, re-indexed, the last one the last record before "
+                    "the crossing.")
+                table[("after_shot", "after_shot")] = (
+                    "progress", "-", 0.0, 1.0, [], False, [0.0, 1.0],
+                    s_unsim("after_shot", "BAL-04", "dry fire: shot_dynamics stops at the nock's brace crossing; "
+                            "the stop past brace has BAL-04's peak values only (shot_dynamics dry_fire row), "
+                            "no timeline"),
+                    "Dry fire past the brace crossing. Not simulated as a timeline (BAL-04 peaks only).")
         total = sum(w for _, _, w in spans)
         u = 0.0
         segs: list[_Seg] = []
@@ -821,8 +924,15 @@ class CycleModel:
                     "(parts[carriage].geometry_ref.bushings_C is the same outline in frame C)")
 
         # String (nock point in XZ) and the draw_force state at that string position
-        S["bolt"] = Scalar(value=None, source="none", provenance="assumed", basis="adapter")
-        s.missing.append(Missing(item="bolt", reason="no bolt model yet", owner="BAL-03/BAL-05"))
+        sh = st.shot
+        if sh is not None and self.shot.mode == "timeline":
+            self._bolt_state(s, sh)
+        else:
+            S["bolt"] = Scalar(value=None, source="none", provenance="assumed", basis="adapter")
+            if sh is not None:
+                s.missing.append(Missing(item="bolt", reason="dry fire: no bolt on the string", owner="shot_dynamics"))
+            else:
+                s.missing.append(Missing(item="bolt", reason="no bolt model yet", owner="BAL-03/BAL-05"))
         spv = _pv(st.string_basis)
         row = st.cs_row
         if st.string is not None:
@@ -841,12 +951,16 @@ class CycleModel:
                                       source="latch_contact (its constant F_string_N)", **spv))
             # The draw_force state is a function of the nock x while something holds the string there.
             draw_basis = "sim" if (st.string_basis == "sim" and holder in ("carriage", "nut", "brace")) else "held"
-            if holder == "free":
+            if sh is not None:
+                self._shot_state(s, sh)
+                dr = None
+            elif holder == "free":
                 s.notes.append("string is free: cams, limbs, string legs and axle forces are draw_force's static "
                                "state at latch_contact's quasi-static string x, not a simulation of the moving "
                                "string (basis held, provenance assumed); nothing holds the nock. BAL-03 replaces this")
-            dr = self._draw_state(s, sx, sz, holder, draw_basis,
-                                  hooks_from_draw_force=row is None and st.hooks_placed)
+            if sh is None:
+                dr = self._draw_state(s, sx, sz, holder, draw_basis,
+                                      hooks_from_draw_force=row is None and st.hooks_placed)
             if dr is not None and hooked:
                 hook.normal_force_N = float(dr["hook_N"])
                 hook.normal_B = (1.0, 0.0, 0.0)  # force on the carriage (bodies[0]): the string pulls it forward
@@ -1013,7 +1127,150 @@ class CycleModel:
         stx, sty = r["secondary_tangent_xy"]
         Sh["cable_secondary_left"] = Shape(points_B=[(post[0], post[1], zs2), (stx, sty, zs2)], source=src, **pv)
         Sh["cable_secondary_right"] = Shape(points_B=[(post[0], -post[1], zs2), (stx, -sty, zs2)], source=mir, **mpv)
+        # TWIN-5: string and cable tension on the cam (value draw_force's, direction along the leg of the shape
+        # above, plan view: basis derived), the cam's load on its axle pin and the tip assembly's load on the limb
+        # (draw_force's Fx, Fy: quasi-static, so both equal the strings on the cam).
+        lp = Sh["string_primary_left"].points_B
+        prev = (lp[-2][0], lp[-2][1])
+        self._tension_forces(s, float(r["Tp_N"]), float(r["Ts_N"]), (ptx, pty), _unit(prev[0] - ptx, prev[1] - pty),
+                             (stx, sty), _unit(post[0] - stx, post[1] - sty),
+                             src + " (value); direction along the leg of the shape, plan view", dpv,
+                             mir + " (value); direction along the leg of the shape, plan view")
+        qs = ("quasi-static (draw_force Fx_N, Fy_N): the cam on its axle pin equals the strings on the cam "
+              "(strings_on_axle_left)")
+        self._pin_tip_forces(s, (fx, fy), (fx, fy), (ax, ay), (tx, ty), src, pv, mir,
+                             qs, "quasi-static: the tip assembly passes the pin load to the limb unchanged (no "
+                             "inertia in draw_force)")
         return r
+
+    # ---- TWIN-5: forces as arrows, the shot -----------------------------
+
+    def _tension_forces(self, s: CycleSample, tp: float, ts: float, pt: tuple[float, float],
+                        up: tuple[float, float] | None, st_: tuple[float, float], us: tuple[float, float] | None,
+                        src: str, pv: dict[str, str], mir: str) -> None:
+        """string_tension_<side> and cable_tension_<side>: force of the primary half / the cable on the cam, at
+        its tangent point, along the leg (plan view). Right side: the left mirrored."""
+        zp, zs2 = self.cad.cam.primary_track_z_B, self.cad.cam.secondary_track_z_B
+        mpv = _pv("mirrored")
+        for fid, val, p, u, z, what in (("string_tension", tp, pt, up, zp, "primary half"),
+                                        ("cable_tension", ts, st_, us, zs2, "secondary cable")):
+            note = f"{what} on the cam at its tangent point, per side, plan view"
+            s.forces.append(Force(id=f"{fid}_left", on="cam_left", value_N=val, point_B=(p[0], p[1], z),
+                                  direction_B=(u[0], u[1], 0.0) if u else None, source=src, note=note, **pv))
+            s.forces.append(Force(id=f"{fid}_right", on="cam_right", value_N=val, point_B=(p[0], -p[1], z),
+                                  direction_B=(u[0], -u[1], 0.0) if u else None, source=mir, note=note, **mpv))
+
+    def _pin_tip_forces(self, s: CycleSample, pin: tuple[float, float], tip: tuple[float, float],
+                        axle: tuple[float, float], clamp: tuple[float, float], src: str, pv: dict[str, str],
+                        mir: str, pin_note: str, tip_note: str) -> None:
+        """pin_load_<side> (the cam on its axle pin, carried by the limb-tip assembly) and tip_on_limb_<side>
+        (the tip assembly on the limb at the clamp, the two limbs of a side together). Plan view."""
+        z = self.cad.cam.axle_z_B
+        mpv = _pv("mirrored")
+        for fid, on, (fx, fy), p, note in (("pin_load", "limb_tip", pin, axle, pin_note),
+                                           ("tip_on_limb", "limbs", tip, clamp, tip_note)):
+            m = math.hypot(fx, fy)
+            d = (fx / m, fy / m) if m > 0 else None
+            on_l, on_r = (f"{on}_left", f"{on}_right") if on == "limb_tip" else (on, on)
+            s.forces.append(Force(id=f"{fid}_left", on=on_l, value_N=m, point_B=(p[0], p[1], z),
+                                  direction_B=(d[0], d[1], 0.0) if d else None, source=src, note=note, **pv))
+            s.forces.append(Force(id=f"{fid}_right", on=on_r, value_N=m, point_B=(p[0], -p[1], z),
+                                  direction_B=(d[0], -d[1], 0.0) if d else None, source=mir, note=note,
+                                  **_pv("mirrored")))
+
+    def _bolt_state(self, s: CycleSample, sh: dict[str, Any]) -> None:
+        """The bolt during the shot: shot_dynamics' bolt_x_B (nock end of the bolt), at the nock's z."""
+        S, src = s.scalars, "shot_dynamics"
+        z = float(sh["nock_B"][2])
+        s.poses["bolt"] = RigidPose(origin_B=(float(sh["bolt_x_B"]), 0.0, z), axis_B=AXIS_XZ, angle_deg=0.0,
+                                    source=src + " (bolt_x_B, the nock end of the bolt; z = the nock's)")
+        S["bolt"] = Scalar(value="rigid", source=src)
+        S["bolt_x_B"] = Scalar(value=sh["bolt_x_B"], unit="mm", source=src)
+        S["bolt_gr"] = Scalar(value=self.shot.bolt_gr, unit="gr", source=src + " (timeline_bolt_gr, the bolt it ran)")
+        S["v_bolt_mps"] = Scalar(value=sh["v_bolt_mps"], unit="m/s", source=src)
+        S["bolt_on_string"] = Scalar(value=sh["contact"], source=src + " (contact)")
+
+    def _shot_state(self, s: CycleSample, sh: dict[str, Any]) -> None:
+        """Cams, limb tips, limbs, string legs, tensions and loads from one shot_dynamics timeline row."""
+        cad, dsg, sd = self.cad, self.design, self.shot
+        S, P, Sh = s.scalars, s.poses, s.shapes
+        src = "shot_dynamics"
+        mir = "shot_dynamics (mirrored: left/right symmetry assumed)"
+        pv, mpv = _pv("sim"), _pv("mirrored")
+        dpv = _pv("derived")
+        past = float(sh["beta_mm"]) < 0.0
+        held_pv = _pv("held")
+        if past:
+            s.notes.append("bow past brace (beta < 0): shot_dynamics extrapolates the cam axle, cam and tip angles "
+                           "linearly in beta and keeps the brace limb shape, tangent points and limb stress (held); "
+                           "the limb-tip origin is placed from the axle and the tip angle")
+        S["time_s"] = Scalar(value=sh["time_s"], unit="s", source=src)
+        for k, unit, name in (("Tp_N", "N", "Tp_N"), ("Ts_N", "N", "Ts_N"), ("beta_mm", "mm", "beta_mm"),
+                              ("tip_deg", "deg", "limb_tip_deg"), ("cam_phi_deg", "deg", "cam_phi_deg")):
+            S[name] = Scalar(value=sh[k], unit=unit, source=src, **pv)
+        if sd.mode == "dry_fire":
+            S["v_nock_mps"] = Scalar(value=sh["v_bolt_mps"], unit="m/s",
+                                     source=src + " (v_bolt_mps of the dry-fire timeline: the nock's speed, no bolt)")
+        for k, unit in (("limb_sigma_MPa", "MPa"), ("limb_strain_pct", "%")):
+            if sh.get(k) is not None:
+                S[k] = Scalar(value=sh[k], unit=unit, source=src + (" (brace value, held)" if past else ""),
+                              **(held_pv if past else pv))
+        s.missing.append(Missing(item="string force on the nock / bolt, energy items per sample",
+                                 reason="shot_dynamics exports Tp, Ts and the loads on the cam and the limb per "
+                                 "sample; the force on the nock and the energy partition are per shot only (rows)",
+                                 owner="shot_dynamics (BAL-03)"))
+        ax, ay = sh["axle_xy_B"]
+        z_ax = cad.cam.axle_z_B
+        P["cam_left"] = RigidPose(origin_B=(ax, ay, z_ax), axis_B=AXIS_XY, angle_deg=float(sh["cam_phi_deg"]),
+                                  source=src, **pv)
+        P["cam_right"] = RigidPose(origin_B=(ax, -ay, z_ax), axis_B=AXIS_XY, angle_deg=-float(sh["cam_phi_deg"]),
+                                   source=mir, **mpv)
+        tip = float(sh["tip_deg"])
+        limb = sh["limb_xy_B"]
+        if past:
+            ox, oy = cad.limb.axle_offset_local
+            a = math.radians(tip)
+            tx, ty = ax - (ox * math.cos(a) - oy * math.sin(a)), ay - (ox * math.sin(a) + oy * math.cos(a))
+            tsrc, tpv = src + " (origin from the axle and the tip angle, limb.axle_offset_local)", dpv
+        else:
+            tx, ty = limb[-1]
+            tsrc, tpv = src, pv
+        P["limb_tip_left"] = RigidPose(origin_B=(tx, ty, z_ax), axis_B=AXIS_XY, angle_deg=tip, source=tsrc, **tpv)
+        P["limb_tip_right"] = RigidPose(origin_B=(tx, -ty, z_ax), axis_B=AXIS_XY, angle_deg=-tip, source=mir, **mpv)
+        zc = list(cad.limb.z_centres_B)
+        names = ["upper", "lower"] if len(zc) == 2 else [f"z{i}" for i in range(len(zc))]
+        lsrc = src + (" (brace shape, held past brace)" if past else "")
+        for nm, z in zip(names, zc):
+            Sh[f"limb_left_{nm}"] = Shape(points_B=[(p[0], p[1], z) for p in limb], source=lsrc,
+                                          **(held_pv if past else pv))
+            Sh[f"limb_right_{nm}"] = Shape(points_B=[(p[0], -p[1], z) for p in limb], source=mir, **mpv)
+        x, ky, z = (float(v) for v in sh["nock_B"])
+        ptan, stan = sh.get("primary_tangent_xy_B"), sh.get("secondary_tangent_xy_B")
+        zp, zs2 = cad.cam.primary_track_z_B, cad.cam.secondary_track_z_B
+        post = dsg.limbs_strings.secondary_post_B
+        spv_ = held_pv if past else dpv
+        if ptan is not None and stan is not None:
+            note = (f"nock centre (y 0) -> nock kink (y {ky:g}, shot_dynamics' nock) -> the static family's cam "
+                    "tangent point at this beta; cam wrap not drawn; the string's stretch is in Tp, not in the shape"
+                    + ("; past brace the tangent point is the brace one (held)" if past else ""))
+            for side, sg, pv_s, ssrc in (("left", 1.0, spv_, src), ("right", -1.0, mpv, mir)):
+                Sh[f"string_primary_{side}"] = Shape(
+                    points_B=[(x, 0.0, z), (x, sg * ky, z), (ptan[0], sg * ptan[1], zp)], source=ssrc, note=note,
+                    **pv_s)
+                Sh[f"cable_secondary_{side}"] = Shape(
+                    points_B=[(post[0], sg * post[1], zs2), (stan[0], sg * stan[1], zs2)], source=ssrc, **pv_s)
+            tsrc2 = src + " (value and direction: the u_primary / u_secondary its loads use)"
+            self._tension_forces(s, float(sh["Tp_N"]), float(sh["Ts_N"]), tuple(ptan), tuple(sh["u_primary_xy"]),
+                                 tuple(stan), tuple(sh["u_secondary_xy"]), tsrc2, pv, mir)
+        else:
+            s.missing.append(Missing(item="string legs, string_tension, cable_tension arrows",
+                                     reason="the shot_dynamics output predates 1.2.0: no tangent points or load "
+                                     "directions in its timeline", owner="shot_dynamics"))
+        self._pin_tip_forces(
+            s, tuple(sh["pin_load_xy_N"]), tuple(sh["clamp_load_xy_N"]), (ax, ay), (tx, ty), src, pv, mir,
+            "the cam on its axle pin: strings on the cam less the cam's inertia (shot_dynamics pin_load_xy_N)",
+            "the tip assembly on the limb at the clamp: the pin load less the tip rest's inertia (shot_dynamics "
+            "clamp_load_xy_N); both limbs of the side together")
 
     # ---- timeline -------------------------------------------------------
 
@@ -1085,11 +1342,27 @@ class CycleModel:
                      "no cam wrap",
                      geometry_ref={"hook_pin_y_B": self.cad.hook_pin_y_B, "hook_pin_r_mm": self.cad.hook_pin_r_mm},
                      source="draw_force"),
-            PartInfo(id="bolt", label="Bolt", kind="not_simulated", reference="none", source="none (BAL-03/BAL-05)"),
+            self._bolt_part(),
         ]
+
+    def _bolt_part(self) -> PartInfo:
+        sd = self.shot
+        if sd is None or sd.mode != "timeline":
+            return PartInfo(id="bolt", label="Bolt", kind="not_simulated", reference="none",
+                            source="none (BAL-03/BAL-05)" if sd is None else "none: dry fire, no bolt")
+        r = sd.row
+        return PartInfo(id="bolt", label=f"Bolt ({sd.bolt_gr:g} gr)", kind="rigid_xz",
+                        reference="origin = the nock end of the bolt (shot_dynamics bolt_x_B, y 0, the nock's z); "
+                        "angle 0 = the bolt along +X from it. Pose in launch and after_shot only; no bolt geometry "
+                        "in the CAD (BAL-08)",
+                        geometry_ref={"bolt_gr": sd.bolt_gr, "bolt_g": r["bolt_g"], "t_exit_ms": r["t_exit_ms"],
+                                      "v_bolt_mps": r["v_bolt_mps"]},
+                        source="shot_dynamics")
 
     def _seams(self) -> list[Seam]:
         out: list[Seam] = []
+        if self.shot is not None:
+            out.extend(self._shot_seams())
         pairs = [(self.segs[i], self.segs[i + 1]) for i in range(len(self.segs) - 1)]
         pairs.append((self.segs[-1], self.segs[0]))  # cycle wrap: after_shot -> return
         for a, b in pairs:
@@ -1112,6 +1385,31 @@ class CycleModel:
                         out.append(Seam(u=b.meta.u0, between=label, quantity=k, before=va, after=vb, delta=vb - va,
                                         unit="mm", note=f"{sa.scalars[k].source} -> {sb.scalars[k].source}"))
         return out
+
+    def _shot_seams(self) -> list[Seam]:
+        """release -> launch (TWIN-5): the energy the shot starts from against the static state shown at the end of
+        release. The string x / z and pose jumps at the same boundary are found by the generic loop of _seams."""
+        rel = next(g for g in self.segs if g.meta.phase == "release")
+        lau = next(g for g in self.segs if g.meta.phase == "launch")
+        sa = self.sample_segment(rel, rel.meta.coord_end, u=rel.meta.u1)
+        sd = self.shot.out
+        if "limb_energy_J" not in sa.scalars:
+            return []
+        u_b = self.df.by_string.rows[0]["U_J"]  # brace row
+        before = float(sa.scalars["limb_energy_J"].value) - float(u_b)
+        after = float(sd["E_shot_J"])
+        x_l = float(sd["latched_string_x_B"])
+        same_x = ""
+        if self.df.by_string.in_range(-x_l, tol=1e-6):
+            e_l = float(self.df.by_string.at(-x_l)["U_J"]) - float(u_b)
+            same_x = (f". Of the jump, the string x: draw_force at the shot's latched x gives {e_l:.4f} J; the rest "
+                      f"({after - e_l:+.4f} J) is the kink basis (hook pins in draw_force, the nut in shot_dynamics)")
+        return [Seam(u=lau.meta.u0, between="release.release -> launch.launch", quantity="bow_energy_above_brace_J",
+                     before=before, after=after, delta=after - before, unit="J",
+                     note=(f"before: draw_force's limb energy above brace at latch_contact's last fire-frame string x "
+                           f"{float(sa.scalars['string_x_B'].value):.3f} (hook-pin kink {self.cad.hook_pin_y_B}, held "
+                           f"static state); after: shot_dynamics E_shot_J at its latched x "
+                           f"{x_l:.3f}, basis: {sd['E_shot_basis']}{same_x}"))]
 
     def native_samples(self) -> list[CycleSample]:
         out: list[CycleSample] = []
@@ -1139,6 +1437,14 @@ class CycleModel:
         for seg in self.segs:
             events.append(CycleEvent(u=seg.meta.u0, phase=seg.meta.phase, source="cycle",
                                      msg=f"segment {seg.meta.phase}.{seg.meta.name} starts"))
+        if self.shot is not None:
+            lau = next(g for g in self.segs if g.meta.phase == "launch")
+            r = self.shot.row
+            msg = (f"bolt leaves the string at t {r['t_exit_ms']:.4f} ms (shot_dynamics t_exit_ms, last of "
+                   f"{r['separations']} separations), {r['v_bolt_mps']:.2f} m/s" if self.shot.mode == "timeline" else
+                   f"dry fire: the nock crosses brace at t {r['t_exit_ms']:.4f} ms, {r['v_bolt_mps']:.2f} m/s; "
+                   "shot_dynamics stops there")
+            events.append(CycleEvent(u=lau.meta.u1, phase="launch", source="shot_dynamics", msg=msg))
         events.sort(key=lambda e: e.u)
         if not include_shapes:
             samples = [s.model_copy(update={"shapes": {}}) for s in samples]
@@ -1157,6 +1463,42 @@ class CycleModel:
         )
 
     def _point_results(self) -> list[PointResult]:
+        out = [self._shot_point_result()] if self.shot is not None else []
+        return out + self._slider_beam_point_results()
+
+    def _shot_point_result(self) -> PointResult:
+        """TWIN-5: the shot's run maxima and its brace-crossing loads as shot_dynamics computed them, every step
+        (the timeline keeps one record in five, 50 us apart, so a sample can miss a peak). Placed at the timeline
+        sample nearest the Tp peak."""
+        sd = self.shot
+        r = sd.row
+        src = "shot_dynamics"
+        vals: dict[str, Scalar] = {}
+        for k, unit in (("v_bolt_mps", "m/s"), ("t_exit_ms", "ms"), ("t_end_ms", "ms"), ("Tp_peak_N", "N"),
+                        ("Tp_peak_t_ms", "ms"), ("Ts_peak_N", "N"), ("Ts_peak_t_ms", "ms"), ("axle_peak_N", "N"),
+                        ("axle_peak_t_ms", "ms"), ("clamp_peak_N", "N"), ("clamp_peak_t_ms", "ms"),
+                        ("Tp_peak_launch_N", "N"), ("Ts_peak_launch_N", "N"), ("axle_peak_launch_N", "N"),
+                        ("clamp_peak_launch_N", "N")):
+            if r.get(k) is not None:
+                vals[k] = Scalar(value=r[k], unit=unit, source=src)
+        for k, v in (r.get("at_brace") or {}).items():
+            unit = "ms" if k.endswith("_ms") else ("m/s" if k.endswith("_mps") else "N")
+            vals[f"at_brace_{k}"] = Scalar(value=v, unit=unit, source=src + " (at_brace: the nock's brace crossing)")
+        vals["E_shot_J"] = Scalar(value=sd.out["E_shot_J"], unit="J", source=src)
+        t_pk = float(r["Tp_peak_t_ms"]) * 1e-3
+        keys = sd.track.keys
+        t_near = min(keys, key=lambda k: abs(k - t_pk))
+        seg = next(g for g in self.segs if g.meta.phase in ("launch", "after_shot") and g.meta.simulated
+                   and t_near in g.keys)
+        what = f"{sd.bolt_gr:g} gr bolt" if sd.mode == "timeline" else "dry fire, no bolt"
+        what += f", string EA {float(sd.out['ea_N']) / 1e3:g} kN (assumed)"
+        return PointResult(sim="shot_dynamics", u=self._u_of(seg, t_near), phase=seg.meta.phase,
+                           where=(f"{what}: run maxima over every integration step (ShotRow), placed at the timeline "
+                                  f"sample nearest the Tp peak (t {t_near * 1e3:.4f} ms against {t_pk * 1e3:.4f} ms); "
+                                  "a timeline sample can sit below them by up to one 50 us step"),
+                           values=vals)
+
+    def _slider_beam_point_results(self) -> list[PointResult]:
         if self.sb is None:
             return []
         draw = self.sb["draw_mm"]

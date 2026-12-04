@@ -636,4 +636,6 @@ def test_api_exposes_the_flags_to_the_viewer():
     assert r.status_code == 200
     v = r.json()["validation"]
     assert set(v["sims"]) == set(body["sims"]) and "chain_current" in v["sims"]["latch_contact"]
-    assert "validation" in CycleTimeline.model_fields and CONTRACT_VERSION == "1.1.0"
+    # Coordinator decision 02:00 (2026-12-04, option (a), Gabriel may veto), TWIN-5: the contract is 1.2.0;
+    # this checks what CORE-05 meant, that validation exists since 1.1.0.
+    assert "validation" in CycleTimeline.model_fields and tuple(int(x) for x in CONTRACT_VERSION.split('.')) >= (1, 1, 0)

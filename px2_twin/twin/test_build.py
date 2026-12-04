@@ -121,3 +121,60 @@ def test_engine_output_byte_identical(preset):
     d = r.model_dump(mode="json", exclude={"timings_ms", "cache_hits"})
     raw = json.dumps(d, sort_keys=True, separators=(",", ":"))
     assert hashlib.sha256(raw.encode()).hexdigest() == ref["sha256"][preset]
+
+
+def test_shot_timeline_holds_the_bal04_peaks(res):
+    """TWIN-5: on the pick, the shot timeline's samples (launch + after_shot, 250 gr) hold BAL-04's run maxima
+    within one 50 us timeline step; the peaks themselves are in the contract's shot point result."""
+    from px2_twin.core.cycle_adapters import CycleModel
+
+    ref = json.loads(BAL04.read_text(encoding="utf-8"))
+    want = next(r for r in ref["runs"] if r["kind"] == "bal03" and r.get("ea") is None and r["gr"] == 250.0)
+    cm = CycleModel.from_result(res, shot="timeline")
+    row = cm.shot.row
+    assert cm.shot.bolt_gr == 250.0 and _rel(row["Tp_peak_N"], want["peaks"]["Tp"]) <= REL_SHOT
+    best: dict[str, tuple[float, float]] = {}
+    for seg in cm.segs:
+        if seg.meta.phase not in ("launch", "after_shot"):
+            continue
+        for c in seg.keys:
+            s = cm.sample_segment(seg, c)
+            f = {x.id: x.value_N for x in s.forces}
+            for k, v in (("Tp", s.scalars["Tp_N"].value), ("Ts", s.scalars["Ts_N"].value),
+                         ("axle", f["pin_load_left"]), ("clamp", f["tip_on_limb_left"])):
+                if v > best.get(k, (-1.0, 0.0))[0]:
+                    best[k] = (v, c)
+    for k in ("Tp", "Ts", "axle", "clamp"):
+        v, t = best[k]
+        assert v <= row[f"{k}_peak_N"] + 1e-9  # a sample never exceeds the run maximum over every step
+        assert abs(t - row[f"{k}_peak_t_ms"] * 1e-3) <= 50e-6, k
+        assert _rel(v, row[f"{k}_peak_N"]) <= 2e-3, (k, v, row[f"{k}_peak_N"])
+    pr = next(p for p in cm.timeline(n=11, include_shapes=False).point_results if p.sim == "shot_dynamics")
+    assert pr.values["Tp_peak_N"].value == row["Tp_peak_N"] and pr.phase == "after_shot"
+
+
+TWIN5_TIMELINE_KEYS = ("u_primary_xy", "u_secondary_xy", "primary_tangent_xy_B", "secondary_tangent_xy_B",
+                       "limb_sigma_MPa", "limb_strain_pct")
+
+
+@pytest.mark.parametrize("preset", ["frozen_2026_11_29", "cad_baseline"])
+def test_engine_output_identical_but_for_the_twin5_export(preset):
+    """shot_dynamics 1.2.0 (TWIN-5) only adds exported fields: with them removed, TwinEngine().run output hashes to
+    the TWIN-1 reference (test_engine_output_byte_identical skips on the version move; this keeps its check)."""
+    from px2_twin.core.engine import TwinEngine, load_preset
+
+    ref = json.loads(ENGINE_REF.read_text(encoding="utf-8"))
+    eng = TwinEngine()
+    moved = {n: s.version for n, s in eng.sims.items()
+             if n != "shot_dynamics" and s.version not in ref["sim_versions"].get(n, [])}
+    if moved or eng.sims["shot_dynamics"].version != "1.2.0":
+        pytest.skip(f"sim versions moved past this reference: {moved}")
+    r = eng.run(load_preset(preset), preset_name=preset)
+    d = r.model_dump(mode="json", exclude={"timings_ms", "cache_hits"})
+    sd = d["sims"]["shot_dynamics"]
+    assert len(sd.pop("dry_fire_timeline")) > 50
+    for t in sd["timeline"]:
+        for k in TWIN5_TIMELINE_KEYS:
+            assert t.pop(k) is not None
+    raw = json.dumps(d, sort_keys=True, separators=(",", ":"))
+    assert hashlib.sha256(raw.encode()).hexdigest() == ref["sha256"][preset]

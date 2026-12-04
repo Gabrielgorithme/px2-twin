@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -37,6 +37,9 @@ class CycleRequest(BaseModel):
     n: int | None = 241             # timeline samples, uniform in u; None -> every native sim sample
     include_shapes: bool = True
     calibration: CalibrationData | None = None  # CORE-03: the timeline of a calibrated run
+    # TWIN-5 (contract 1.2.0): None = launch and after_shot not simulated (as before); "timeline" = shot_dynamics'
+    # timeline bolt; "dry_fire" = its dry-fire timeline
+    shot: Literal["timeline", "dry_fire"] | None = None
 
 
 class SweepRequest(BaseModel):
@@ -111,7 +114,7 @@ def run_cycle(req: CycleRequest):
         design = apply_overrides(base, req.overrides)
         cad = load_snapshot(req.cad_snapshot)
         res = ENGINE.run(design, cad=cad, preset_name=req.preset, calibration=req.calibration)
-        cm = CycleModel.from_result(res, cad=cad, engine=ENGINE)
+        cm = CycleModel.from_result(res, cad=cad, engine=ENGINE, shot=req.shot)
         validation = ENGINE.validation(cad=cad).model_dump()  # CORE-05, contract 1.1.0
         if req.u is not None:
             return {"contract_version": CONTRACT_VERSION, "sample": cm.sample(req.u).model_dump(),

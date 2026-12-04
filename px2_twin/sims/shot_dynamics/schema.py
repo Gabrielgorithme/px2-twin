@@ -97,6 +97,17 @@ class TimelineSample(BaseModel):
     tip_deg: float
     beta_mm: float  # string paid out by the cam per half from brace (the bow's coordinate)
     limb_xy_B: list[list[float]]  # left limb centreline, the static family's shape at this beta
+    # TWIN-5 (additive, default None = not exported by an older run). What the model already uses at this beta and did
+    # not export: the unit directions it applies Tp and Ts along (u_primary: cam tangent point toward the nock;
+    # u_secondary: cam tangent point toward the cable post; family columns, held at their brace value past brace),
+    # and, like limb_xy_B, the static family's tangent points and limb stress/strain at this beta (linear between
+    # family points, the brace value past brace).
+    u_primary_xy: tuple[float, float] | None = None
+    u_secondary_xy: tuple[float, float] | None = None
+    primary_tangent_xy_B: tuple[float, float] | None = None
+    secondary_tangent_xy_B: tuple[float, float] | None = None
+    limb_sigma_MPa: float | None = None
+    limb_strain_pct: float | None = None
 
 
 class ShotDynamicsOutput(BaseModel):
@@ -129,5 +140,8 @@ class ShotDynamicsOutput(BaseModel):
     dry_fire: ShotRow
     timeline_bolt_gr: float
     timeline: list[TimelineSample]
+    # TWIN-5: the dry fire's timeline (no bolt), same decimation; it ends with the last 10 us record before the nock's
+    # brace crossing, where simulate() stops a dry fire (the crossing itself is dry_fire.t_exit_ms / at_brace).
+    dry_fire_timeline: list[TimelineSample] = []
     calibration_applied: list[str]
     not_modelled: list[str]
