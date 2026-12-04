@@ -1023,6 +1023,60 @@
    ]
   },
   {
+   "id": "TWIN-UI3-C",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-UI2"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d",
+   "title": "Twin workstation design variation C: focus and context (one main view per phase, live thumbnails); minimalist design, maximalist visuals, 2D and 3D together, less crowded, same density (Gabriel 12-05)",
+   "spec": "run2/specs/TWIN-UI3.md (direction C); docs/twin_ui/README.md; docs/handoffs/TWIN-UI.md; docs/handoffs/TWIN-UI2.md; px2_twin/web/3d/ws.html and ws/.",
+   "acceptance": [
+    "A working page at /web/3d/ws_v/c/index.html (default build p2_pick), only in px2_twin/web/3d/ws_v/c/; no shared file edited.",
+    "Every function of today's workstation listed and reachable (where it lives in the new page); 2D and 3D visible together by default; usable on a 375 px phone.",
+    "Three screenshots in docs/twin_ui/v_c/ (desktop, desktop with a section focused, phone); viewer self-tests run from PowerShell pass; browsers closed in a finally; no videos.",
+    "docs/handoffs/TWIN-UI3-C.md with the function map, what left the main screen, the design rules and ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-UI3-B",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-UI2"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d",
+   "title": "Twin workstation design variation B: instrument grid (calm equal tiles, one big number each); minimalist design, maximalist visuals, 2D and 3D together, less crowded, same density (Gabriel 12-05)",
+   "spec": "run2/specs/TWIN-UI3.md (direction B); docs/twin_ui/README.md; docs/handoffs/TWIN-UI.md; docs/handoffs/TWIN-UI2.md; px2_twin/web/3d/ws.html and ws/.",
+   "acceptance": [
+    "A working page at /web/3d/ws_v/b/index.html (default build p2_pick), only in px2_twin/web/3d/ws_v/b/; no shared file edited.",
+    "Every function of today's workstation listed and reachable (where it lives in the new page); 2D and 3D visible together by default; usable on a 375 px phone.",
+    "Three screenshots in docs/twin_ui/v_b/ (desktop, desktop with a section focused, phone); viewer self-tests run from PowerShell pass; browsers closed in a finally; no videos.",
+    "docs/handoffs/TWIN-UI3-B.md with the function map, what left the main screen, the design rules and ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-UI3-A",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-UI2"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d",
+   "title": "Twin workstation design variation A: one canvas (3D fills the screen, quiet floating 2D panels); minimalist design, maximalist visuals, 2D and 3D together, less crowded, same density (Gabriel 12-05)",
+   "spec": "run2/specs/TWIN-UI3.md (direction A); docs/twin_ui/README.md; docs/handoffs/TWIN-UI.md; docs/handoffs/TWIN-UI2.md; px2_twin/web/3d/ws.html and ws/.",
+   "acceptance": [
+    "A working page at /web/3d/ws_v/a/index.html (default build p2_pick), only in px2_twin/web/3d/ws_v/a/; no shared file edited.",
+    "Every function of today's workstation listed and reachable (where it lives in the new page); 2D and 3D visible together by default; usable on a 375 px phone.",
+    "Three screenshots in docs/twin_ui/v_a/ (desktop, desktop with a section focused, phone); viewer self-tests run from PowerShell pass; browsers closed in a finally; no videos.",
+    "docs/handoffs/TWIN-UI3-A.md with the function map, what left the main screen, the design rules and ## Decisions."
+   ]
+  },
+  {
    "id": "CAD-Z",
    "tier": 3,
    "mode": "auto",
