@@ -58,8 +58,8 @@ of L2, TENS-ROOT §2 and below), all with the root fix; stresses at a 154 gr sho
 Why the leg end: the knob's cable-height couple goes into the plate through the washer on the rear (−d) side, i.e.
 over the take-up leg, and the cut through the leg's empty end leaves only 4.6 mm of ligament on the outer side
 (TENS-ROOT §3). Growing the nose round L alone takes that ligament to 6.6 mm: the hand check's nominal at the peak drops
-110 → 88 MPa per kN (−20 %) and the FE 301 → 241 (−20 %), FE / nominal 2.74 → 2.67 (same slot-end notch factor:
-`wing_hand.json`). WL keeps the nose about F and C at R7.45, so the cable leaves the knob over exactly the same edge at
+110 → 88 MPa per kN (−20 %) and the FE 301 → 241 (−20 %, converged values), FE / nominal 2.74 → 2.74 (the same
+slot-end notch factor: `wing_hand.json`). WL keeps the nose about F and C at R7.45, so the cable leaves the knob over exactly the same edge at
 every setting (distance from the knob to the wing edge along the cable at F/(b)/C/leg 2/L, brace and rear stop: 7.45 /
 7.76–7.89 / 9.38–12.21 / 11.01–14.34 / 13.46–17.51 mm, identical to W0 within 0.01).
 
