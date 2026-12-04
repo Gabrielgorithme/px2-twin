@@ -60,6 +60,8 @@ def string_spec(path: Path | None = None) -> dict[str, Any]:
         runs[role] = {"role": role, "id": r.get("id"), "d_mm": d_mm, "d_bare_mm": bare, "d_served_mm": served,
                       "offset_mm": max(offs.values()) if offs else d_mm / 2, "centreline_offset_mm": offs, "placeholder": False}
     any_ph = any(v["placeholder"] for v in runs.values())
-    return {"placeholder": any_ph, "source": str(p.relative_to(REPO)).replace("\\", "/"),
+    src = p.resolve()
+    src = src.relative_to(REPO) if src.is_relative_to(REPO) else src  # a file outside the repo (tests) keeps its path
+    return {"placeholder": any_ph, "source": str(src).replace("\\", "/"),
             "provenance": d.get("provenance", "see the file") if isinstance(d.get("provenance"), str) else "see the file",
             "runs": runs}
