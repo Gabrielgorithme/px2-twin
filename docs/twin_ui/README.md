@@ -59,6 +59,21 @@ stays at the bottom; the "Shot" button next to it opens the shot controls and ph
 
 The 4:5 and 16:9 presentation modes and the record tour use the same windows.
 
+## The tour (`?record`, videos `px2_twin_tour_16x9.mp4` and `px2_twin_tour_4x5.mp4`)
+
+45 s, muted, large captions whose numbers are the payload's values at the cursor:
+
+| s | shot | camera / focus |
+|---|---|---|
+| 0–4 | title, number of coupled simulations, "nothing measured yet" | whole assembly |
+| 4–15 | cocking: draw, string force, hand force | whole assembly |
+| 15–19 | latched and stowed: nut-on-sear and sear-on-trigger forces (a short stretch with no simulation shows as "no value") | whole assembly |
+| 19–22 | towards the trigger group | push in towards the grip (the viewer's trigger cut-away preset when it has one) |
+| 22–27 | trigger pull: finger force, sear-on-trigger force | the trigger section window, enlarged |
+| 27–36 | the shot in slow motion: time, bolt speed, string tension | whole assembly |
+| 36–45 | validation: checks passed, warnings, bolt speed, 0 bench tests | the validation table, enlarged |
+
+
 ## Iglidur sliders: what the data gives today
 
 - **Live, along the stroke:** one flank pressure per pin (`carriage_statics`, uniform across the pin's sliders,
