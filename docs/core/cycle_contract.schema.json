@@ -328,6 +328,13 @@
       },
       "title": "Notes",
       "type": "array"
+     },
+     "line_contacts": {
+      "items": {
+       "$ref": "#/$defs/LineContact"
+      },
+      "title": "Line Contacts",
+      "type": "array"
      }
     },
     "required": [
@@ -534,6 +541,42 @@
       ],
       "title": "Basis",
       "type": "string"
+     },
+     "pv_MPa_mps": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pv Mpa Mps"
+     },
+     "wall": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Wall"
+     },
+     "net_N": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Net N"
      }
     },
     "required": [
@@ -1423,6 +1466,143 @@
     "title": "Force",
     "type": "object"
    },
+   "LineContact": {
+    "description": "A contact resolved along y (across the plate stack) by a sim that evaluates one pose.\n\nslider_beam: one slider flank bearing on a dowel pin over ``y_range_B``. The x, z of the line\nis the pin axis of ``on_pin`` in the carriage reference (``parts[carriage].geometry_ref``).",
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "bodies": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Bodies",
+      "type": "array"
+     },
+     "on_pin": {
+      "title": "On Pin",
+      "type": "string"
+     },
+     "cad_part": {
+      "default": "",
+      "title": "Cad Part",
+      "type": "string"
+     },
+     "y_range_B": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Y Range B",
+      "type": "array"
+     },
+     "load_N": {
+      "title": "Load N",
+      "type": "number"
+     },
+     "p_mean_MPa": {
+      "title": "P Mean Mpa",
+      "type": "number"
+     },
+     "p_peak_MPa": {
+      "title": "P Peak Mpa",
+      "type": "number"
+     },
+     "p_bore_peak_MPa": {
+      "title": "P Bore Peak Mpa",
+      "type": "number"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "provenance": {
+      "default": "simulated",
+      "enum": [
+       "assumed",
+       "simulated",
+       "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     },
+     "basis": {
+      "default": "sim",
+      "enum": [
+       "sim",
+       "derived",
+       "held",
+       "mirrored",
+       "adapter"
+      ],
+      "title": "Basis",
+      "type": "string"
+     },
+     "pv_MPa_mps": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pv Mpa Mps"
+     },
+     "wall": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Wall"
+     },
+     "net_N": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Net N"
+     }
+    },
+    "required": [
+     "id",
+     "bodies",
+     "on_pin",
+     "y_range_B",
+     "load_N",
+     "p_mean_MPa",
+     "p_peak_MPa",
+     "p_bore_peak_MPa",
+     "source"
+    ],
+    "title": "LineContact",
+    "type": "object"
+   },
    "Missing": {
     "description": "Something the contract has a place for and no sim provides at this point of the cycle.",
     "properties": {
@@ -1761,6 +1941,13 @@
      "type": "string"
     },
     "title": "Notes",
+    "type": "array"
+   },
+   "line_contacts": {
+    "items": {
+     "$ref": "#/$defs/LineContact"
+    },
+    "title": "Line Contacts",
     "type": "array"
    }
   },

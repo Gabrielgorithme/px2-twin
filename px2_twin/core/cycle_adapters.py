@@ -308,6 +308,41 @@ def adapt_slider_beam(sb: dict[str, Any]) -> dict[str, Any]:
     return {"draw_mm": float(sb["evaluated_draw_mm"]), "values": vals, "line_contacts": lines}
 
 
+@dataclass
+class PerSliderTrack:
+    """SLIDE-CHK: slider_beam's per-slider flank values along carriage_statics `points`, keyed like the carriage
+    forces (key = -xR_B), so a sample gets them at the same rear-pin x and with the same interpolation."""
+
+    track: Track
+    meta: list[dict[str, Any]]
+    speed_mps: float
+    source: str
+
+
+PS_FIELDS = ("load_N", "net_N", "p_mean_MPa", "p_peak_MPa")
+
+
+def adapt_per_slider(sb: dict[str, Any]) -> PerSliderTrack | None:
+    """slider_beam.per_slider, path `points` (the carriage_statics list the cycle's carriage forces come from)."""
+    ps = sb.get("per_slider")
+    path = next((p for p in (ps or {}).get("paths", []) if p["path"] == "points"), None)
+    if not path or not path["xR_B"]:
+        return None
+    meta = [{k: s[k] for k in ("id", "on_pin", "cad_part", "y_range_B", "dowel_d_mm")} for s in path["sliders"]]
+    rows = []
+    for i, x in enumerate(path["xR_B"]):
+        r: dict[str, Any] = {"xR_B": float(x)}
+        for s in path["sliders"]:
+            for f in PS_FIELDS:
+                r[f"{s['id']}|{f}"] = float(s[f][i])
+        rows.append(r)
+    rows.sort(key=lambda r: -r["xR_B"])
+    v = float(ps["speed_mps"])
+    src = (f"{ps['source']}: simulated; pv_MPa_mps = p_mean x {v:g} m/s, an assumed cocking speed (not modelled), "
+           f"igus W300 dry pv limit {ps['pv_limit_MPa_mps']:g} MPa m/s")
+    return PerSliderTrack(Track("slider_beam.per_slider", [-r["xR_B"] for r in rows], rows), meta, v, src)
+
+
 SHOT_MODES = ("timeline", "dry_fire")
 
 
@@ -503,6 +538,7 @@ class CycleModel:
         self.sk = adapt_stow_kinematics(sims["stow_kinematics"])
         self.lc = adapt_latch_contact(sims["latch_contact"])
         self.sb = adapt_slider_beam(sims["slider_beam"]) if "slider_beam" in sims else None
+        self.ps = adapt_per_slider(sims["slider_beam"]) if "slider_beam" in sims else None
         # TWIN-5: shot None keeps launch and after_shot unsimulated (contract 1.1.0 behaviour); "timeline" (the
         # sim's timeline bolt) or "dry_fire" fills them from shot_dynamics' timeline.
         if shot is not None and shot not in SHOT_MODES:
@@ -1053,7 +1089,23 @@ class CycleModel:
                                       direction_B=(1.0, 0.0, 0.0), source=cs,
                                       note=f"Coulomb friction mu {mu} ({mu_prov} input) on the {wall} slot wall, "
                                       "opposing the rearward draw motion"))
+            self._slider_contacts(s, float(row["xR_B"]))
         return s
+
+    def _slider_contacts(self, s: CycleSample, x_r: float) -> None:
+        """SLIDE-CHK: the 8 slider flanks at rear-pin x x_r (slider_beam per_slider on carriage_statics `points`)."""
+        pt = self.ps
+        if pt is None or not pt.track.in_range(-x_r):
+            return
+        r = pt.track.at(-x_r)
+        for m in pt.meta:
+            g = lambda f: float(r[f"{m['id']}|{f}"])  # noqa: E731
+            pm, pk, net = g("p_mean_MPa"), g("p_peak_MPa"), g("net_N")
+            s.line_contacts.append(LineContact(
+                id=m["id"], bodies=("carriage", "plates"), on_pin=m["on_pin"], cad_part=m["cad_part"],
+                y_range_B=tuple(m["y_range_B"]), load_N=g("load_N"), p_mean_MPa=pm, p_peak_MPa=pk,
+                p_bore_peak_MPa=pk * float(self.design.plates_sliders.slider_flat_mm) / float(m["dowel_d_mm"]),
+                pv_MPa_mps=pm * pt.speed_mps, wall="upper" if net >= 0.0 else "lower", net_N=net, source=pt.source))
 
     def _draw_state(self, s: CycleSample, sx: float, sz: float, holder: str | None, basis: str = "sim",
                     hooks_from_draw_force: bool = True) -> dict[str, Any] | None:
