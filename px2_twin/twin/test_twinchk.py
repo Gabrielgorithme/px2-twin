@@ -65,6 +65,7 @@ def test_engine_output_identical_but_for_twinchk_additions(preset):
     new = [c for c in d["checks"] if c["id"] == "bolt_energy_floor_target"]
     assert len(new) == 1 and new[0]["status"] == "PASS"
     d["checks"] = [c for c in d["checks"] if c["id"] != "bolt_energy_floor_target"]
+    d["summary"]["pass_count"] -= 1  # the new row's PASS, counted by engine._build_summary
     raw = json.dumps(d, sort_keys=True, separators=(",", ":"))
     assert hashlib.sha256(raw.encode()).hexdigest() == ref["sha256"][preset]
 
