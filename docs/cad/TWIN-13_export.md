@@ -122,8 +122,13 @@ PY -m tools.twin_partmap --mesh px2_<date> --build p2_pick \
 ## 7. Tests and commit
 
 ```bash
-PY -m pytest tests/test_line_endings.py tests/test_twin_partmap.py px2_twin/web/3d -q
+PY -m pytest tests/test_line_endings.py tests/test_twin_partmap.py tests/test_drift.py px2_twin/web/3d -q
 ```
+
+Every new file in `data/cad_snapshots/` and every new entry of `data/cad_exports/` needs a line in
+`data/cad_snapshots/classification.json` ("snapshots" / "exports") saying what drift does with it, otherwise
+`tools/drift.py` exits 3 and `tests/test_drift.py` fails at merge. For a re-export: add
+`<date>_<TASK>_export.json` and `<date>_<TASK>_raw` with "drift reads nothing from it".
 
 Commit `data/meshes/px2_<date>/`, its served copy `px2_twin/web/3d/meshes/px2_<date>/`, the index, the part
 map(s), the snapshot and the cam-face export. Every file must be under 50 MB: `px2.glb` is about 8 MB at the

@@ -141,3 +141,9 @@ contact, and the trigger stays static with the "not animated" mark (decision 4).
    which would break `test_served_by_existing_app` (pinned default) and show `cad_baseline` sims on cam D geometry.
 6. **New names go in the table; old rows stay.** The old map is regenerated only for its `name_table` field
    (poses checked identical against HEAD).
+7. **Classified the new snapshot and export for drift (merge round).** The first merge failed five
+   `tests/test_drift.py` tests: `data/cad_exports/2026-12-04_TWIN-13_raw` (and the snapshot
+   `2026-12-04_TWIN-13_export.json`) were not in `data/cad_snapshots/classification.json`, so drift exited 3
+   (STALE). Added both entries as "drift reads nothing from it", as the file's own rule asks of the task that adds
+   them. Alternatives: move the cam-face read out of `data/cad_exports/` (more churn, the how-to points there), or
+   run drift with `--allow-stale` (would hide the next real stale pack). The how-to now says to add these lines.
