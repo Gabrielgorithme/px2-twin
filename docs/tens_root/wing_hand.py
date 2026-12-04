@@ -36,12 +36,18 @@ CASES = {
                            P=(-194.97, 28.48), fe={"brace": 255.0, "rear stop": 226.3}),
     "c (new wing, N4)": dict(geo="new", K=W.C, d={"brace": (0.7703, 0.6377), "rear stop": (0.9334, 0.3588)},
                              P=(-203.63, 39.76), fe={"brace": 300.9, "rear stop": 273.2}),
+    # TENS-ROOT2: the wing grown to R9.45 about the leg end (fe_runs2.jsonl: brace WLf L2; rear stop WLf L1, the
+    # leg-end peak there, at L2 the rear-stop wing peak is elsewhere, at the root line)
+    "c (WL wing, TENS-ROOT2)": dict(geo="WL", K=W.C, d={"brace": (0.7703, 0.6377), "rear stop": (0.9334, 0.3588)},
+                                    P=(-203.63, 39.76), fe={"brace": 240.7, "rear stop": 209.3}),
 }
 
 
 def plate(geo):
     if geo == "today":
         o, s = W.today_outline()
+    elif geo == "WL":  # TENS-ROOT2: nose R9.45 about the leg end L, R7.45 about F and C
+        o, s = W.new_outline((7.45, 7.45, 9.45))
     else:
         o, s = W.new_outline()
     return o.difference(s), s

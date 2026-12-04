@@ -96,11 +96,24 @@ def new_slot_path():
     return LineString([F, C, L])
 
 
-def new_outline(nose_r=None):
-    """nose_r: wing edge distance from the slot centre line (default NOSE, 7.45: AS-SIZE's 4.40 ligament)."""
-    cl = new_slot_path()
+def leg_end(leg_len=None):
+    """End of the take-up leg for a leg length (default LEG_LEN: L)."""
+    if leg_len is None:
+        return L
+    return (C[0] + leg_len * LEG_DIR[0], C[1] + leg_len * LEG_DIR[1])
+
+
+def new_outline(nose_r=None, leg_len=None):
+    """nose_r: wing edge distance from the slot centre line (default NOSE, 7.45: AS-SIZE's 4.40 ligament), or a
+    triple (r about F, r about C, r about L) for a nose grown locally (TENS-ROOT2); leg_len: take-up leg length
+    (default LEG_LEN 5.0)."""
+    from shapely.geometry import Point
+    cl = LineString([F, C, leg_end(leg_len)])
     slot = cl.buffer(SLOT_R, 64, join_style=1)
-    nose = cl.buffer(nose_r or NOSE, 64, join_style=1)
+    if isinstance(nose_r, (tuple, list)):
+        nose = unary_union([Point(q).buffer(r, 64) for q, r in zip(cl.coords, nose_r)]).convex_hull
+    else:
+        nose = cl.buffer(nose_r or NOSE, 64, join_style=1)
     root = LineString([(ROOT_X[0], ROOT_Y), (ROOT_X[1], ROOT_Y)]).buffer(1e-3)
     outline = unary_union([nose, root]).convex_hull.intersection(band())
     return outline, slot

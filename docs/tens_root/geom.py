@@ -158,7 +158,7 @@ def _edge(kind):
     """The force-line outline's rear / inner edge as the exact hull segment (a, b) of wing_geom.new_outline (the
     rounded angles REAR_ANGLE / INNER_ANGLE differ from it by microns, which left sliver faces in the booleans)."""
     import wing_geom as W
-    c = np.asarray(W.new_outline(NOSE_R)[0].exterior.coords)
+    c = np.asarray(W.new_outline(NOSE_R, LEG_LEN)[0].exterior.coords)
     tgt = (-216.54, 17.03) if kind == "rear" else (-195.50, 17.03)
     for i in range(len(c) - 1):
         a, b = c[i], c[i + 1]
@@ -172,6 +172,7 @@ def _edge(kind):
 
 _EDGES = {}
 NOSE_R = None  # wing nose radius about the slot centre line (None: TENS-OPT's R7.45); geom_occ sets it per build
+LEG_LEN = None  # take-up leg length (None: TENS-OPT's 5.0); geom_occ sets it per build (TENS-ROOT2)
 
 
 def _edge_x(kind, y):

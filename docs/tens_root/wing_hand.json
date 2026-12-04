@@ -84,5 +84,48 @@
    "FE_per_kN": 273.2,
    "FE_over_nominal": 3.36
   }
+ },
+ "c (WL wing, TENS-ROOT2)": {
+  "P_to_slot_wall_mm": 0.0,
+  "brace": {
+   "phi_deg": 165.0,
+   "net_w": 11.65,
+   "axial": 13.7,
+   "in_plane_at_P": 0.6,
+   "plate_bending": 73.5,
+   "sigma_P": 87.8,
+   "segments": [
+    [
+     -20.66,
+     -15.65
+    ],
+    [
+     -0.0,
+     6.64
+    ]
+   ],
+   "FE_per_kN": 240.7,
+   "FE_over_nominal": 2.74
+  },
+  "rear stop": {
+   "phi_deg": 163.0,
+   "net_w": 12.11,
+   "axial": 10.0,
+   "in_plane_at_P": 1.5,
+   "plate_bending": 53.4,
+   "sigma_P": 64.9,
+   "segments": [
+    [
+     -20.43,
+     -14.93
+    ],
+    [
+     -0.0,
+     6.61
+    ]
+   ],
+   "FE_per_kN": 209.3,
+   "FE_over_nominal": 3.22
+  }
  }
 }

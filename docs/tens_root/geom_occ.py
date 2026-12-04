@@ -43,7 +43,11 @@ QS, EXTRA = 16, 0.9  # plan-arc facets per quarter; lower plan corner radius = r
 # front face, 2 mm behind the top block's front at y0 so the r_in fillet has a 2 mm plate ledge to run on (and 3.7 mm
 # clear of the M3x35 cross screw head, x >= -197.83 at y <= 15.4)
 DEFAULT = dict(y0=13.9, y1=19.5, r_in=1.6, r_out=1.5, r_plan=1.5, yin=9.0, x_ti=-201.2, y_ti=13.0, y_join=15.5,
-               r_front=3.0, r_rear=2.0, x_low=-201.5, x_rear=None, nose_r=None)
+               r_front=3.0, r_rear=2.0, x_low=-201.5, x_rear=None, nose_r=None, leg_len=None, r_low=None,
+               r_cvx=0.0)
+# TENS-ROOT2: nose_r may be a triple (R about F, C, L: the nose grown locally), leg_len the take-up leg length,
+# r_low the lower layer's concave plan corner radius (default r_in + EXTRA), r_cvx the lower block's convex plan
+# corner (x_low, y0) rounded (0: sharp), so the r_in fillet chain under the plate is tangent-continuous
 
 
 def _slice(z):
@@ -90,11 +94,13 @@ def _plate_front_x(y):
     return max(g.x for g in getattr(ix, "geoms", [ix]))
 
 
-def root_plans(y0, y1, r_plan, yin, x_ti, y_ti, y_join, x_low, x_rear, nose_r=None, **_):
+def root_plans(y0, y1, r_plan, yin, x_ti, y_ti, y_join, x_low, x_rear, nose_r=None, leg_len=None, **_):
     import geom as G
     import wing_geom as W
-    if G.NOSE_R != nose_r:  # the block's rear / inner faces follow the outline's edges for this nose radius
-        G.NOSE_R = nose_r
+    if isinstance(nose_r, list):
+        nose_r = tuple(nose_r)
+    if (G.NOSE_R, G.LEG_LEN) != (nose_r, leg_len):  # the block's rear / inner faces follow the outline's edges
+        G.NOSE_R, G.LEG_LEN = nose_r, leg_len
         G._EDGES.clear()
     fr = G._inner_x
     if x_rear is None:
@@ -105,7 +111,7 @@ def root_plans(y0, y1, r_plan, yin, x_ti, y_ti, y_join, x_low, x_rear, nose_r=No
         rear_low = [(x_rear, y1), (x_rear, y0)]
     top = Polygon([(_plate_front_x(yin), yin), (x_ti, y_ti), (fr(y_join), y_join), (fr(y1), y1)] + rear_top)
     low = Polygon([(x_low, y0), (x_low, 17.03), (fr(17.03), 17.03), (fr(y1), y1)] + rear_low)
-    wing, slot = W.new_outline(nose_r)
+    wing, slot = W.new_outline(nose_r, leg_len)
     wing = wing.difference(slot)
     if x_rear is not None:  # the wing's rear edge redrawn from the block's rear corner, tangent to the nose about L
         from shapely.geometry import MultiPoint, Point
@@ -128,7 +134,11 @@ def plans(p=None):
     upper = _closing_local(upper, p["r_plan"], near)
     # the lower layer's plan corner at (x_low, 17.03) is rounded larger than r_in (OCC cannot fillet an edge chain
     # round a plan arc tighter than the fillet, and a near-equal one leaves tiny tangent arcs)
-    lower = _closing_local(unary_union([wing, low]), max(p["r_plan"], 1.1, p["r_in"] + EXTRA), near)
+    lower = _closing_local(unary_union([wing, low]), p["r_low"] or max(p["r_plan"], 1.1, p["r_in"] + EXTRA), near)
+    if p["r_cvx"] > 0:  # convex plan corner of the lower block at (x_low, y0) rounded: opening, local
+        r = p["r_cvx"]
+        where = box(p["x_low"] - 3 * r, p["y0"] - 1.0, p["x_low"] + 1.0, p["y0"] + 3 * r)
+        lower = lower.difference(lower.intersection(where).difference(lower.buffer(-r, QS).buffer(r, QS))).buffer(0)
     upper = max(getattr(upper, "geoms", [upper]), key=lambda g: g.area)
     lower = max(getattr(lower, "geoms", [lower]), key=lambda g: g.area)
     return dict(upper=upper, lower=lower, rear_block=t["rear_block"]), p

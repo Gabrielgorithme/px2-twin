@@ -111,7 +111,11 @@ def main():
     out = {**prev, **out}
     import converge
     for opt in opts:
-        p, vol = added_points_occ(converge.OCC[opt]["occ"]) if opt in converge.OCC else added_points(opt)
+        import root2  # TENS-ROOT2's series (root fix + wing options)
+        if opt in root2.SERIES:
+            p, vol = added_points_occ(root2.SERIES[opt]["geom"])
+        else:
+            p, vol = added_points_occ(converge.OCC[opt]["occ"]) if opt in converge.OCC else added_points(opt)
         mir = p * np.array([1, -1, 1]) + np.array([0, 2 * G.Y_SYM, 0])
         allp = np.vstack([p, mir])
         r = dist_to_parts(allp)
