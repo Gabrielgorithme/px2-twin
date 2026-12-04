@@ -187,8 +187,17 @@ export class Section2D {
   // footer lines (bottom of the canvas, mono, muted)
   footer(lines) {
     const g = this.g;
-    g.font = MONO; g.fillStyle = K.ink2; g.textAlign = "left"; g.textBaseline = "bottom";
-    lines.slice(0, this.footerLines).forEach((t, k) => g.fillText(t, this.pad, this.h - 3 - (lines.length - 1 - k) * 14));
+    g.fillStyle = K.ink2; g.textAlign = "left"; g.textBaseline = "bottom";
+    const room = this.w - 2 * this.pad;
+    const shown = lines.slice(0, this.footerLines);
+    // narrow windows: step the mono size down to 9 px, then squeeze; the full text stays in the tooltip
+    shown.forEach((t, k) => {
+      let px = 11;
+      g.font = MONO;
+      while (g.measureText(t).width > room && px > 9) { px -= 0.5; g.font = MONO.replace(/\d+(\.\d+)?px/, `${px}px`); }
+      g.fillText(t, this.pad, this.h - 3 - (shown.length - 1 - k) * 14, room);
+    });
+    if (this.host) this.host.title = shown.join(" / ");
   }
 
   // a scale bar of `mm` millimetres at the area's bottom-left

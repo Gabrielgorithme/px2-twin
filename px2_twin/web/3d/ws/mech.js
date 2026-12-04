@@ -1,14 +1,15 @@
 // TWIN-UI: the mechanism sections around the trigger section, each a 2D view synchronised to the master timeline.
 //   CarriageSection: the carriage in its slots (side, XZ), following the carriage; slider fill = the iglidur flank
 //                    pressure of carriage_statics at the sample over the iglidur W300 static limit.
-//   PinSection:      the cross-section through both carriage pins (YZ): plates, iglidur sliders, dowels; fill =
-//                    slider_beam's peak flank pressure per slider at full draw (its one evaluated pose; not live).
+//   PinSection:      the cross-section through both carriage pins (YZ): plates, iglidur sliders, dowels; fill = the
+//                    pressure now (per slider when the payload has it, else the per-pin estimate); grey labels =
+//                    slider_beam's peak per slider at full draw (its one evaluated pose; not live).
 //   CamSection:      the left cam and limb tip in plan (XY): cam tracks turned by the sample's cam angle, string and
 //                    cable legs to their tangent points, the limb's centreline coloured by its effort.
 //   LinkageSection:  the cocking linkage (side, XZ): lever crank, midarm, carriage pins in the slot, rear stop.
 // Geometry: GET /api/twin/mechanism_geometry (copies of the build's design and run outputs). Values: the payload
 // sample under the cursor. Nothing is computed here but placement (rotation by a pose angle) and drawing.
-import { fmt } from "./series.js";
+import { fmt, slidersOf } from "./series.js";
 import { Section2D, K, SANS_S, loadFill } from "./sec2d.js";
 
 const C = { string: "#d95319", cable: "#7e2f8e", force: "#1d2228", friction: "#7a828c" };
@@ -18,8 +19,9 @@ const u = (eff, part) => eff?.[part]?.u;
 
 // ---------------------------------------------------------------- carriage in its slots (side section, XZ)
 export class CarriageSection extends Section2D {
-  constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; }
+  constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; this.checks = []; }
   setGeometry(M) { this.M = M; this.layout(); }
+  setChecks(checks) { this.checks = checks || []; this.draw(); }
   update(sample, eff) { this.s = sample; this.eff = eff; this.draw(); }
 
   draw() {
@@ -56,7 +58,10 @@ export class CarriageSection extends Section2D {
     const seat = [xR + cg.hx, cg.zs];
     this.poly([[xR, zR], [xF, zF], seat], { fill: "#dfe3e8", alpha: 0.75, stroke: K.ink2, lw: 1 });
     // sliders: the model's flat (slider_flat x across flats), fill = p / iglidur W300 static limit
-    const p1 = sc(s, "carriage_p1_MPa"), p2 = sc(s, "carriage_p2_MPa");
+    const SL = slidersOf(s);
+    const pinMax = (pin) => { const v = SL.sliders.filter((c) => c.on_pin === pin).map((c) => c.p_peak_MPa); return v.length ? Math.max(...v) : undefined; };
+    const p1 = SL.mode === "per-slider" ? pinMax("front_pin") : SL.pins.front;
+    const p2 = SL.mode === "per-slider" ? pinMax("rear_pin") : SL.pins.rear;
     const slider = (x, z, p) => {
       const f = loadFill(typeof p === "number" ? p / lim.w300_static_limit_MPa : null);
       this.rect(x - ps.slider_flat_mm / 2, z - ps.slider_across_flats_mm / 2, x + ps.slider_flat_mm / 2, z + ps.slider_across_flats_mm / 2, f ? { fill: f, lw: 1.2 } : { fill: "#f1f3f5", hatch: true, lw: 1.2 });
@@ -79,13 +84,25 @@ export class CarriageSection extends Section2D {
     }
     if (typeof p1 === "number") this.tag(`p ${fmt(p1, 2)} MPa`, this.X(xF), this.Y(zF + ps.slider_across_flats_mm / 2) - 10, { align: "center" });
     if (typeof p2 === "number") this.tag(`p ${fmt(p2, 2)} MPa`, this.X(xR), this.Y(zR - ps.slider_across_flats_mm / 2) + 10, { align: "right" });
-    if (typeof p1 !== "number") this.tag("no carriage load model in this phase", this.area.x + this.area.w / 2, this.area.y + 14, { align: "center" });
+    // verdict now: the worst flank at this sample against the W300 target and static limit (a comparison, no model)
+    const worst = [[p1, "front pin"], [p2, "rear pin"]].filter(([v]) => typeof v === "number").sort((a, b) => b[0] - a[0])[0];
+    let vt, vc;
+    if (!worst) { vt = "No carriage load in this phase: the string is not on the hooks"; vc = K.ink2; }
+    else if (worst[0] > lim.w300_static_limit_MPa) { vt = `NO-GO now: ${worst[1]} flank ${fmt(worst[0], 1)} MPa, over the ${fmt(lim.w300_static_limit_MPa, 0)} MPa static limit`; vc = "#c62828"; }
+    else if (worst[0] > lim.flank_pressure_target_MPa) { vt = `Over target now: ${worst[1]} flank ${fmt(worst[0], 1)} MPa (target ${fmt(lim.flank_pressure_target_MPa, 0)})`; vc = "#a86500"; }
+    else { vt = `GO now: worst flank ${fmt(worst[0], 2)} MPa (${worst[1]}), target ${fmt(lim.flank_pressure_target_MPa, 0)}, limit ${fmt(lim.w300_static_limit_MPa, 0)}`; vc = "#2e7d32"; }
+    g.font = SANS_S; const vw = g.measureText(vt).width;
+    g.fillStyle = "rgba(255,255,255,0.95)"; g.fillRect(this.area.x + 2, this.area.y + 2, vw + 14, 16);
+    g.fillStyle = vc; g.fillRect(this.area.x + 2, this.area.y + 2, 4, 16);
+    this.text(vt, this.area.x + 10, this.area.y + 14, { col: vc, font: SANS_S });
     this.axisTicks(10, "x mm");
     this.unclip();
-    const draw = sc(s, "draw_mm"), C_ = sc(s, "carriage_C_N");
+    const ck = (id) => this.checks.find((c) => c.id === id);
+    const run = ck("carriage_flank_pressure"), stop = ck("carriage_flank_pressure_rear_stop");
+    const cs = (c, lab) => (c ? `${lab} ${c.status} ${fmt(c.value, 1)}/${fmt(c.limit, 0)}` : "");
     this.footer([
-      `rear pin x ${fmt(xR, 1)} mm  draw ${typeof draw === "number" ? fmt(draw, 1) : "—"} mm  midarm ${typeof C_ === "number" ? fmt(C_, 0) : "—"} N  arrows ${S} mm/N`,
-      `fill: flank p / iglidur W300 ${fmt(lim.w300_static_limit_MPa, 0)} MPa (target ${fmt(lim.flank_pressure_target_MPa, 0)}, assumed)`,
+      `${SL.mode === "per-slider" ? "per slider (payload)" : "per pin, uniform x1.1 (carriage_statics)"} · draw ${typeof sc(s, "draw_mm") === "number" ? fmt(sc(s, "draw_mm"), 1) : "—"} mm · arrows ${S} mm/N`,
+      `whole stroke: ${[cs(run, "draw"), cs(stop, "to rear stop")].filter(Boolean).join(" · ") || "no check"} MPa · iglidur W300`,
     ]);
   }
 }
@@ -95,6 +112,7 @@ export class PinSection extends Section2D {
   constructor(host) { super(host, { footer: 2 }); this.M = null; this.pr = null; }
   setGeometry(M) { this.M = M; this.layout(); }
   setPoint(pr) { this.pr = pr; this.draw(); }
+  update(sample) { this.s = sample; this.draw(); }
 
   draw() {
     const g = this.begin();
@@ -126,39 +144,53 @@ export class PinSection extends Section2D {
       const m0 = ps.midarm_gap_half_mm, m1 = ps.midarm_gap_half_mm + ps.t_midarm_mm;
       this.rect(sgn * m0, zR - 3, sgn * m1, zR + 3, { fill: "#dfe3e8", alpha: 0.8, stroke: K.ink2, lw: 0.8 });
     }
-    // sliders: slider_beam's line contacts (y range from the result), fill = peak flank pressure / W300 limit
+    // sliders. Live fill: per slider when the payload carries the sample's line contacts, otherwise carriage_statics'
+    // uniform pressure of the slider's pin. Grey labels: slider_beam's peak per slider at full draw (not live).
     const lc = pr.line_contacts || [];
     const vals = pr.values || {};
+    const SL = slidersOf(this.s);
+    const live = (c) => {
+      if (SL.mode === "per-slider") { const m = SL.sliders.find((x) => x.id === c.id) || SL.sliders.find((x) => x.on_pin === c.on_pin && x.y_range_B?.[0] === c.y_range_B[0]); return m ? m.p_peak_MPa : null; }
+      if (SL.mode === "per-pin") return c.on_pin === "front_pin" ? SL.pins.front : SL.pins.rear;
+      return null;
+    };
     for (const c of lc) {
       const z = c.on_pin === "front_pin" ? zF : zR;
       const [y0, y1] = c.y_range_B;
-      const f = loadFill(c.p_peak_MPa / lim.w300_static_limit_MPa);
-      this.rect(y0, z - af / 2, y1, z + af / 2, { fill: f, lw: 1.1 });
+      const p = live(c);
+      const f = typeof p === "number" ? loadFill(p / lim.w300_static_limit_MPa) : null;
+      this.rect(y0, z - af / 2, y1, z + af / 2, f ? { fill: f, lw: 1.1 } : { fill: "#f1f3f5", hatch: true, lw: 1.1 });
     }
     // dowels across
     for (const z of [zR, zF]) this.rect(-yOut, z - ps.dowel_d_mm / 2, yOut, z + ps.dowel_d_mm / 2, { fill: K.steel, alpha: 0.55, stroke: K.ink, lw: 1 });
-    // loads on the sliders from the slot flank: the pin's total normal sign says which flank carries it
-    const Nf = vals.evaluated_N1_N?.value, Nr = vals.evaluated_N2_N?.value;
+    // labels: full-draw peak per slider (grey), live value per slider or per pin (ink)
     for (const c of lc) {
       const front = c.on_pin === "front_pin";
       const z = front ? zF : zR;
-      const N = front ? Nf : Nr;
-      if (typeof N !== "number" || !(c.load_N > 0)) continue;
-      const up = N > 0;
       const ym = (c.y_range_B[0] + c.y_range_B[1]) / 2;
-      this.arrowTo(ym, up ? z - af / 2 : z + af / 2, 0, up ? 1 : -1, c.load_N * 0.04, { col: C.force, lw: 1.3, minPx: 8 });
-      if (ym > 0) this.tag(`${fmt(c.p_peak_MPa, 1)}`, this.X(ym), this.Y(up ? z + af / 2 : z - af / 2) + (up ? -9 : 9), { align: "center" });
+      if (ym > 0) this.text(fmt(c.p_peak_MPa, 1), this.X(ym), this.Y(front ? z + af / 2 : z - af / 2) + (front ? -4 : 12), { col: "#8a929c", font: SANS_S, align: "center" });
+      if (SL.mode === "per-slider" && ym > 0) { const p = live(c); if (typeof p === "number") this.tag(fmt(p, 1), this.X(ym), this.Y(front ? z + af / 2 : z - af / 2) + (front ? -18 : 26), { align: "center" }); }
+    }
+    // live load: the slot normal on each pin at the sample (carriage_statics), at the pin's middle
+    for (const [id, z, lab] of [["front_pin_slot_normal", zF, "front"], ["rear_pin_slot_normal", zR, "rear"]]) {
+      const fN = (this.s?.forces || []).find((x) => x.id === id);
+      if (!fN || !fN.direction_B || !(fN.value_N > 0.5)) continue;
+      const up = fN.direction_B[2] > 0;
+      const t = this.arrowTo(0, up ? z - ps.dowel_d_mm / 2 : z + ps.dowel_d_mm / 2, 0, up ? 1 : -1, fN.value_N * 0.012, { col: C.force, lw: 1.5, minPx: 8 });
+      const pv = lab === "front" ? SL.pins.front : SL.pins.rear;
+      this.tag(`N ${lab} ${fmt(fN.value_N, 0)} N${SL.mode === "per-pin" && typeof pv === "number" ? ` · p ${fmt(pv, 2)} MPa` : ""}`, t.x + 6, t.y, { align: "left" });
     }
     this.text("front pin", this.X(-yOut) + 2, this.Y(zF + hw + 4.2), { col: K.ink, font: SANS_S });
     this.text("rear pin", this.X(-yOut) + 2, this.Y(zR - hw - 3.4), { col: K.ink, font: SANS_S });
     this.text("carriage plate", this.X(pb0), this.Y(zR - 3) + 11, { col: K.ink2, font: SANS_S });
-    this.text("midarm", this.X(0), this.Y(zR + 3) - 3, { col: K.ink2, font: SANS_S, align: "center" });
     this.scaleBar(5);
     this.unclip();
-    const d = vals.evaluated_draw_mm?.value, F = vals.evaluated_F_N?.value;
+    const d = vals.evaluated_draw_mm?.value;
     this.footer([
-      `slider_beam at full draw (draw ${fmt(d, 1)} mm, string ${fmt(F, 0)} N): N front ${fmt(Nf, 0)} N, rear ${fmt(Nr, 0)} N; not live`,
-      `labels: peak flank pressure MPa; fill / iglidur W300 ${fmt(lim.w300_static_limit_MPa, 0)} MPa (assumed); seen from the front`,
+      SL.mode === "per-slider" ? "fill: each slider's pressure now (payload); grey: slider_beam peak at full draw"
+        : SL.mode === "per-pin" ? "fill: per-pin estimate now (uniform x1.1); grey: slider_beam peak per slider at full draw"
+          : "no carriage load now; grey: slider_beam peak per slider at full draw",
+      `full draw = ${fmt(d, 1)} mm · fill / iglidur W300 ${fmt(lim.w300_static_limit_MPa, 0)} MPa (assumed) · seen from the front`,
     ]);
   }
 }

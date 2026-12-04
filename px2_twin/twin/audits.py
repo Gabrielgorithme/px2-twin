@@ -31,7 +31,7 @@ def passed_audits(directory: Path = ESTABLISHED_DIR) -> dict:
             unparsed.append(f.name)
             continue
         audits[m["task"]] = {"round": int(m["round"]), "date": m["date"],
-                             "file": f.relative_to(PROJECT_DIR).as_posix()}
+                             "file": (f.relative_to(PROJECT_DIR) if f.is_relative_to(PROJECT_DIR) else f).as_posix()}
     return {"audits": audits, "unparsed": unparsed,
             "source": "docs/established/<task>.md, first line: '<task>: established (audit round n passed, date)'",
             "meaning": "an independent auditor passed the task's analysis; not a physical validation"}

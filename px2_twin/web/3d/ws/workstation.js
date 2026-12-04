@@ -8,6 +8,7 @@ import { Plot, C } from "./plot.js";
 import { TriggerSection, ARROW } from "./section.js";
 import { CarriageSection, PinSection, CamSection, LinkageSection } from "./mech.js";
 import { renderEnergy, renderMatrix } from "./panels.js";
+import { Record } from "./record.js";
 import { effortColour, setEffortBands, OVER_LIMIT, NO_MODEL, NO_VALUE } from "../effort.js";
 
 const params = new URLSearchParams(location.search);
@@ -32,8 +33,10 @@ const W = {
 };
 window.PX2WS = W;
 
-const present = params.get("present");
+const rec = params.has("record");
+const present = rec ? (params.get("record") === "45" ? "45" : "") : params.get("present");
 document.body.classList.add("ws");
+if (rec) document.body.classList.add("record");
 if (present !== null) document.body.classList.add("present", present === "45" ? "present-45" : "present-169");
 
 async function getJSON(url, opts) {
@@ -77,7 +80,7 @@ function seriesU(ch, key, opts = {}) {
 }
 
 const LANES_WS = [["F", "Draw force", "N"], ["latch", "Latch contacts", "N"], ["v", "Bolt speed", "m/s"]];
-const LANES_PRESENT = [["F", "Draw force", "N"], ["hand", "Hand force at the grip", "N"], ["TpTs", "String and cable tension", "N"], ["igl", "Iglidur flank pressure", "MPa"], ["latch", "Latch contact forces", "N"], ["strain", "Limb strain", "%"], ["v", "Bolt speed", "m/s"]];
+const LANES_PRESENT = [["F", "Draw force", "N"], ["igl", "Iglidur flank pressure", "MPa"], ["latch", "Latch contact forces", "N"], ["TpTs", "String and cable tension", "N"], ["v", "Bolt speed", "m/s"]];
 const LANE_KEYS = { TpTs: [["Tp", "string Tp"], ["Ts", "cable Ts"]], latch: [["Nns", "nut on sear"], ["Nst", "sear on trigger"]], igl: [["pF", "front pin"], ["pR", "rear pin"]] };
 
 function stripLanes() {
@@ -114,6 +117,7 @@ function physPlots() {
   mk("ws-p-draw", { unit: "force (N)", xLabel: "draw (mm)", yTicks: 3 });
   mk("ws-p-hand", { unit: "force (N)", xLabel: "draw (mm)", yTicks: 3 });
   mk("ws-p-strain", { unit: "strain (%)", xLabel: "draw (mm)", yTicks: 3 });
+  mk("ws-p-igl", { unit: "pressure (MPa)", xLabel: "draw (mm)", yTicks: 3, legend: "nw" });
   mk("ws-p-shot", { unit: "tension (N)", xLabel: "time after release (ms)", yTicks: 3, xTickFmt: (t) => fmt(t, 0) });
   mk("ws-p-v", { unit: "speed (m/s)", xLabel: "time after release (ms)", yTicks: 3, xTickFmt: (t) => fmt(t, 0) });
   mk("ws-p-latch", { unit: "force (N)", xTicks: false, yTicks: 3, bandLabels: true, pad: { l: 46, r: 8, t: 14, b: 4 }, legend: "nw" });
@@ -140,6 +144,12 @@ function fillPhys() {
   if (W.plots["ws-p-strain"]) {
     const p = pd("strain");
     W.plots["ws-p-strain"].setData({ series: [{ x: p.x, y: p.y, basis: p.basis, color: COL.strain }], limits: T.strain ? [T.strain] : [] });
+  }
+  if (W.plots["ws-p-igl"]) {
+    const a = pd("pF"), b = pd("pR");
+    const M = W.extra.mech?.limits;
+    const lims = M ? [{ y: M.flank_pressure_target_MPa, label: `W300 target ${fmt(M.flank_pressure_target_MPa, 0)} MPa` }, { y: M.w300_static_limit_MPa, label: `W300 static limit ${fmt(M.w300_static_limit_MPa, 0)} MPa` }] : [];
+    W.plots["ws-p-igl"].setData({ series: [{ x: a.x, y: a.y, basis: a.basis, color: COL.pF, label: "front pin" }, { x: b.x, y: b.y, basis: b.basis, color: COL.pR, label: "rear pin" }], limits: lims });
   }
   const row = W.P.shot?.row;
   const shotMarks = row ? [
@@ -196,6 +206,11 @@ function cursorAll() {
   }
   const draw = v("draw");
   const inDraw = draw && ["draw", "latch", "stow", "trigger_pull", "release"].includes(ph);
+  const pli = W.plots["ws-p-igl"];
+  if (pli) {
+    const d = ["pF", "pR"].map((k) => { const r = v(k); return inDraw && r ? { x: draw.value, y: r.value, color: COL[k], text: `${fmt(r.value, 2)} MPa` } : null; }).filter(Boolean);
+    pli.setCursor(d.length ? { x: draw.value, dots: d } : { dim: "no carriage load in this phase" });
+  }
   for (const [id, key] of [["ws-p-draw", "F"], ["ws-p-hand", "hand"], ["ws-p-strain", "strain"]]) {
     const pl = W.plots[id];
     if (!pl) continue;
@@ -218,7 +233,7 @@ function cursorAll() {
   if (i !== null) {
     const s = W.P.samples[i];
     const eff = W.P.effort?.samples?.[i] || null;
-    for (const k of ["trigger", "carriage", "cam", "link"]) if (W.sec[k]) W.sec[k].update(s, eff);
+    for (const k of ["trigger", "carriage", "pins", "cam", "link"]) if (W.sec[k]) W.sec[k].update(s, eff);
   }
   if (i !== W.lastIdx) {
     W.lastIdx = i;
@@ -274,6 +289,7 @@ function renderStatic() {
   const sb = (W.P.point_results || []).find((x) => x.sim === "slider_beam");
   if (W.sec.pins) W.sec.pins.setPoint(sb || null);
   if (W.sec.link && W.extra.mech) W.sec.link.setGeometry(W.extra.mech, W.P);
+  if (W.sec.carriage) W.sec.carriage.setChecks(W.extra.checks);
 }
 
 // ------------------------------------------------------------------ layers of the trigger parts (CAD mesh y extents)
@@ -383,6 +399,11 @@ async function boot() {
     strip.addEventListener("pointerdown", (e) => { down = true; strip.setPointerCapture(e.pointerId); toU(e); });
     strip.addEventListener("pointermove", (e) => { if (down) toU(e); });
     strip.addEventListener("pointerup", () => { down = false; });
+  }
+  if (rec) {
+    W.record = new Record(W);
+    W.record.at(0);
+    if (!params.has("grab")) setTimeout(() => W.record.play(), 1500);
   }
   document.body.dataset.wsReady = "1";
 }

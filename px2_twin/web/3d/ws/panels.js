@@ -97,5 +97,5 @@ export function renderMatrix(el, map, P, checks, audits) {
     </tr>`;
   }).join("");
   el.innerHTML = `<div class="wshead">Validation status <span class="muted">· audited = an independent reviewer passed the analysis · validated = bench-tested: nothing yet</span></div>
-  <table class="mtab"><tr><th>subsystem</th><th class="r">checks</th><th class="r">peak u</th><th class="r">audits</th><th class="r" title="the twin register: sims whose code is unchanged since the audit that covered it">code = audited</th><th>status · first open item</th></tr>${rows}</table>`;
+  <table class="mtab"><tr><th>subsystem</th><th class="r">checks</th><th class="r">peak u</th><th class="r">audits</th><th class="r" title="the twin register: sims whose code is unchanged since the audit that covered it">code</th><th>status · first open item</th></tr>${rows}</table>`;
 }

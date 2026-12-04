@@ -106,3 +106,21 @@ export function fmt(v, d = null) {
   const dd = d !== null ? d : a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 1 : a >= 1 ? 2 : 3;
   return v.toFixed(dd);
 }
+
+// Iglidur slider pressures at a sample, best source first (TWIN-UI carriage windows):
+//  1. per slider: the sample's own line contacts (slider_beam's line_contact schema: id, on_pin, y_range_B,
+//     p_peak_MPa, p_mean_MPa, optional pv_MPa_mps), when the payload carries them at every draw sample;
+//  2. per pin: carriage_statics' uniform flank pressure (carriage_p1_MPa front, carriage_p2_MPa rear, x1.1 uneven).
+// Returns {mode: "per-slider" | "per-pin" | null, sliders: [...], pins: {front, rear}, source}.
+export function slidersAt(P, i) {
+  return slidersOf(i === null || i === undefined ? null : P?.samples?.[i]);
+}
+export function slidersOf(s) {
+  if (!s) return { mode: null, sliders: [], pins: {}, source: null };
+  const lc = (s.line_contacts || []).filter((c) => /slider/i.test(c.id || "") && typeof c.p_peak_MPa === "number");
+  if (lc.length) return { mode: "per-slider", sliders: lc, pins: {}, source: lc[0].source || "payload line_contacts" };
+  const p1 = s.scalars?.carriage_p1_MPa?.value;
+  const p2 = s.scalars?.carriage_p2_MPa?.value;
+  if (typeof p1 === "number" || typeof p2 === "number") return { mode: "per-pin", sliders: [], pins: { front: p1, rear: p2 }, source: "carriage_statics (uniform per pin, x1.1 uneven)" };
+  return { mode: null, sliders: [], pins: {}, source: null };
+}

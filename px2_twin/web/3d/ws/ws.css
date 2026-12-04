@@ -50,7 +50,7 @@ body.ws .psel { display: none; }
 /* ------------------------------------------------------------ desk grid and figure windows */
 .wsgrid { display: grid; grid-template-columns: 400px minmax(0, 1fr) 540px; gap: 6px; padding: 6px; min-height: 0; overflow: hidden; position: relative; }
 .col { display: grid; gap: 6px; min-height: 0; min-width: 0; }
-.col-plots { grid-template-rows: repeat(6, minmax(0, 1fr)); }
+.col-plots { grid-template-rows: repeat(7, minmax(0, 1fr)); }
 .col-center { grid-template-rows: minmax(0, 1fr) 286px; }
 .col-side { grid-template-rows: 272px 190px minmax(0, 1fr) auto; }
 .mech-row { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 6px; min-height: 0; }
@@ -122,12 +122,15 @@ body.ws .pi-name { color: var(--acc); }
 .wsst-fail { color: var(--crit); border-color: #e3a3a3; background: #fcefef; }
 .wsprov { font-size: 9.5px; padding: 0 4px; border: 1px solid var(--line2); border-radius: 2px; color: var(--muted); margin-left: 3px; font-family: "Segoe UI", sans-serif; }
 .wsprov-assumed { color: #6b4300; border-color: #e2c27d; background: #fdf6e7; }
-.mtab { margin-top: 3px; }
+.mtab { margin-top: 3px; table-layout: fixed; }
+.mtab th:nth-child(1) { width: 31%; } .mtab th:nth-child(2) { width: 15%; } .mtab th:nth-child(3) { width: 8%; }
+.mtab th:nth-child(4) { width: 11%; } .mtab th:nth-child(5) { width: 9%; }
+.mtab td { overflow: hidden; text-overflow: ellipsis; }
 .mtab th { font-weight: 400; color: var(--muted); font-size: 10px; text-align: left; border-bottom: 1px solid var(--line); padding: 1px 4px 1px 0; white-space: nowrap; }
 .mtab th.r { text-align: right; }
 .mtab td { padding: 2px 4px 2px 0; border-bottom: 1px solid var(--line2); white-space: nowrap; }
 .mtab td:first-child { font-weight: 600; }
-.mtab td.st { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+
 .mtab .pc { color: var(--fg); }
 .mtab .wc { color: var(--warn); }
 .mtab .fc { color: var(--crit); font-weight: 600; }
@@ -173,7 +176,71 @@ body.ws #bolt-gr-out.unsent { color: var(--warn); }
 
 /* ------------------------------------------------------------ presentation mode (16:9 and the 4:5 crop) */
 body.ws.present .toolstrip, body.ws.present .ws-shot-row, body.ws.present .tl-controls { display: none; }
-body.ws.present .ws-tl-row { grid-template-columns: 0 1fr; }
+body.ws.present .ws-tl-row { grid-template-columns: minmax(0, 1fr); }
 body.ws.present .ws-strip-row { padding-left: 0; }
 body.ws.present .tl-track { margin-left: 46px; }
-body.ws.present .ws-strip { grid-auto-rows: 34px; }
+body.ws.present .ws-strip { grid-auto-rows: 28px; }
+
+body.ws.present { grid-template-rows: auto minmax(0, 1fr) auto; }
+/* 16:9 presentation: the 3D view large, the trigger section and the shot beside it, the mechanism sections below */
+body.ws.present-169 .wsgrid { grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr) 270px;
+  grid-template-areas: "view view view sec" "view view view shot" "carr pins energy energy"; }
+body.ws.present-169 .col, body.ws.present-169 .mech-row { display: contents; }
+body.ws.present-169 #w-view { grid-area: view; } body.ws.present-169 #w-sec { grid-area: sec; } body.ws.present-169 #w-shot { grid-area: shot; }
+body.ws.present-169 #w-carr { grid-area: carr; } body.ws.present-169 #w-pins { grid-area: pins; } body.ws.present-169 #w-cam { display: none; }
+body.ws.present-169 #ws-energy { grid-area: energy; }
+body.ws.present-169 #w-draw, body.ws.present-169 #w-hand, body.ws.present-169 #w-strain, body.ws.present-169 #w-latch,
+body.ws.present-169 #w-v, body.ws.present-169 #w-link, body.ws.present-169 #w-igl { display: none; }
+body.ws.present #ws-matrix { display: none; }
+body.ws.present.focus-matrix #ws-matrix { display: flex; }
+
+/* 4:5 crop (1080 x 1350): the 3D view, the trigger and carriage sections, the traces */
+body.ws.present-45 .wsgrid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) 290px 240px;
+  grid-template-areas: "view view" "sec carr" "pins cam"; }
+body.ws.present-45 .col, body.ws.present-45 .mech-row { display: contents; }
+body.ws.present-45 #w-view { grid-area: view; } body.ws.present-45 #w-sec { grid-area: sec; }
+body.ws.present-45 #w-carr { grid-area: carr; } body.ws.present-45 #w-pins { grid-area: pins; } body.ws.present-45 #w-cam { grid-area: cam; }
+body.ws.present-45 #w-draw, body.ws.present-45 #w-hand, body.ws.present-45 #w-strain, body.ws.present-45 #w-latch,
+body.ws.present-45 #w-shot, body.ws.present-45 #w-v, body.ws.present-45 #w-igl, body.ws.present-45 #w-link, body.ws.present-45 #ws-energy,
+body.ws.present-45 #ws-matrix { display: none; }
+body.ws.present-45 .ws-headline .hl:nth-child(4), body.ws.present-45 .ws-headline .hl:nth-child(5) { display: none; }
+body.ws.present-45 .ws-title .t2 { display: none; }
+body.ws.present-45 .ws-readouts .ro:nth-child(n+8) { display: none; }
+
+/* record mode: a large caption for muted viewing on a phone, and the closing focus on the validation table */
+.ws-caption { position: absolute; left: 16px; right: 16px; bottom: 66px; z-index: 6; pointer-events: none; }
+.ws-caption .c1 { display: inline-block; background: rgba(255,255,255,.95); border: 1px solid var(--line); border-left: 4px solid var(--acc);
+  padding: 6px 12px; font-size: 26px; font-weight: 600; line-height: 1.2; }
+.ws-caption .c2 { display: inline-block; margin-top: 4px; background: rgba(255,255,255,.95); border: 1px solid var(--line); padding: 3px 12px;
+  font-size: 17px; color: var(--fg); font-family: var(--mono); }
+body.ws.present-45 .ws-caption .c1 { font-size: 30px; }
+body.ws.present-45 .ws-caption .c2 { font-size: 19px; }
+body.ws.focus-matrix #ws-matrix { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(1.45); width: 760px; z-index: 40;
+  box-shadow: 0 0 0 4000px rgba(233,236,239,.82); }
+body.ws.present-45.focus-matrix #ws-matrix { display: flex; transform: translate(-50%, -50%) scale(1.3); width: 760px; }
+body.ws.record .ws-raw, body.ws.record #tl-chips { display: none; }
+
+/* phone (portrait, up to 767 px): one column, scrolling; the 3D view first, then the windows */
+@media (max-width: 767px) {
+  body.ws { display: block; height: auto; overflow: auto; }
+  .wsbar { flex-wrap: wrap; gap: 6px; }
+  .ws-headline { margin-left: 0; width: 100%; overflow-x: auto; }
+  .toolstrip { flex-wrap: wrap; }
+  .tg-status { display: none; }
+  .wsgrid { display: block; padding: 4px; }
+  .col, .mech-row { display: block; }
+  .win { margin-bottom: 6px; }
+  .col-plots .win, .mech-row .win, .col-side .win { height: 240px; }
+  #w-view { height: 62vh; }
+  #w-sec { height: 300px !important; }
+  .ws-readouts { flex-wrap: wrap; }
+  .ro { flex: 0 0 25%; }
+  .ws-strip-row { padding-left: 0; }
+  .ws-tl-row { grid-template-columns: 1fr; }
+  body.ws .tl-track { margin-left: 46px; }
+  body.ws .ws-timeline { position: sticky; bottom: 0; z-index: 10; }
+  .ws-strip { display: none; }
+  .ws-contour { transform: scale(.85); transform-origin: top left; }
+  .col-plots { display: grid; grid-template-rows: none; }
+  .win-energy, .win-matrix { height: auto !important; }
+}

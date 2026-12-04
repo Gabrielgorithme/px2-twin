@@ -69,16 +69,17 @@
   </aside>
 
   <section class="col col-plots">
-    <section class="win"><header class="wt">Draw force vs draw <span class="ws-src">draw_force</span></header><div class="wb plotbox" id="ws-p-draw"></div></section>
-    <section class="win"><header class="wt">Hand force at the grip vs draw <span class="ws-src">carriage_statics</span></header><div class="wb plotbox" id="ws-p-hand"></div></section>
-    <section class="win"><header class="wt">Limb strain vs draw <span class="ws-src">draw_force</span></header><div class="wb plotbox" id="ws-p-strain"></div></section>
-    <section class="win"><header class="wt">Latch contact forces through the trigger pull <span class="ws-src">latch_contact</span></header><div class="wb plotbox" id="ws-p-latch"></div></section>
-    <section class="win"><header class="wt">Shot: string and cable tension vs time <span class="ws-src">shot_dynamics</span></header><div class="wb plotbox" id="ws-p-shot"></div></section>
-    <section class="win"><header class="wt">Shot: bolt speed vs time <span class="ws-src">shot_dynamics</span></header><div class="wb plotbox" id="ws-p-v"></div></section>
+    <section class="win" id="w-draw"><header class="wt">Draw force vs draw <span class="ws-src">draw_force</span></header><div class="wb plotbox" id="ws-p-draw"></div></section>
+    <section class="win" id="w-hand"><header class="wt">Hand force at the grip vs draw <span class="ws-src">carriage_statics</span></header><div class="wb plotbox" id="ws-p-hand"></div></section>
+    <section class="win" id="w-igl"><header class="wt">Iglidur W300 flank pressure vs draw <span class="ws-src">carriage_statics, per pin</span></header><div class="wb plotbox" id="ws-p-igl"></div></section>
+    <section class="win" id="w-strain"><header class="wt">Limb strain vs draw <span class="ws-src">draw_force</span></header><div class="wb plotbox" id="ws-p-strain"></div></section>
+    <section class="win" id="w-latch"><header class="wt">Latch contact forces through the trigger pull <span class="ws-src">latch_contact</span></header><div class="wb plotbox" id="ws-p-latch"></div></section>
+    <section class="win" id="w-shot"><header class="wt">Shot: string and cable tension vs time <span class="ws-src">shot_dynamics</span></header><div class="wb plotbox" id="ws-p-shot"></div></section>
+    <section class="win" id="w-v"><header class="wt">Shot: bolt speed vs time <span class="ws-src">shot_dynamics</span></header><div class="wb plotbox" id="ws-p-v"></div></section>
   </section>
 
   <section class="col col-center">
-    <section class="win win-view">
+    <section class="win win-view" id="w-view">
       <header class="wt">Assembly <span class="ws-src" id="ws-view-src">CAD mesh posed by the cycle answer · colour = load / allowable</span></header>
       <div class="wb ws-view">
         <div id="view"></div>
@@ -87,19 +88,20 @@
         <div id="force-tip" hidden></div>
         <div id="hud" class="floating"><div id="shot-clock" class="clock"></div><div id="hud-body"></div></div>
         <div class="ws-contour" id="ws-contour"></div>
+        <div class="ws-caption" id="ws-caption" hidden></div>
         <div id="ws-readouts" class="ws-readouts"></div>
       </div>
     </section>
     <div class="mech-row">
-      <section class="win"><header class="wt">Carriage in its slots · side section <span class="ws-src">carriage_statics</span></header><div class="wb" id="ws-m-carriage"></div></section>
-      <section class="win"><header class="wt">Section through the carriage pins · iglidur sliders <span class="ws-src">slider_beam</span></header><div class="wb" id="ws-m-pins"></div></section>
-      <section class="win"><header class="wt">Cam and limb tip · plan <span class="ws-src">draw_force</span></header><div class="wb" id="ws-m-cam"></div></section>
+      <section class="win" id="w-carr"><header class="wt">Carriage in its slots · side section <span class="ws-src">carriage_statics</span></header><div class="wb" id="ws-m-carriage"></div></section>
+      <section class="win" id="w-pins"><header class="wt">Pin section · W300 sliders <span class="ws-src">slider_beam + carriage_statics</span></header><div class="wb" id="ws-m-pins"></div></section>
+      <section class="win" id="w-cam"><header class="wt">Cam and limb tip · plan <span class="ws-src">draw_force</span></header><div class="wb" id="ws-m-cam"></div></section>
     </div>
   </section>
 
   <section class="col col-side">
-    <section class="win win-sec"><header class="wt">Trigger section · XZ at y = 0 <span class="ws-src">latch_contact outlines</span></header><div class="wb" id="ws-section"></div></section>
-    <section class="win win-link"><header class="wt">Cocking linkage · side <span class="ws-src">carriage_statics</span></header><div class="wb" id="ws-m-link"></div></section>
+    <section class="win win-sec" id="w-sec"><header class="wt">Trigger section · XZ at y = 0 <span class="ws-src">latch_contact outlines</span></header><div class="wb" id="ws-section"></div></section>
+    <section class="win win-link" id="w-link"><header class="wt">Cocking linkage · side <span class="ws-src">carriage_statics</span></header><div class="wb" id="ws-m-link"></div></section>
     <section class="win win-energy" id="ws-energy"></section>
     <section class="win win-matrix" id="ws-matrix"></section>
   </section>
