@@ -1,0 +1,166 @@
+{
+ "about": "CAD-STR (2026-12-04): strings and cables as six external parts (OneDrive PX2/Components/Strings), built in their own windows from docs/cad/CAD-STR/string_geometry.json (docs/cad/CAD-A3/string_paths.py expanded into true lines and arcs, knobs at TENS-OPT (b)), no external reference; inserted in PX2 at the origin, fixed, one set per configuration; the four in-context virtual strings suppressed (not deleted) in their configurations. Frame B, mm. Part coordinates = PX2 world: B for Load, B + (-231.72384, 0, 0) for Preload.",
+ "backup_zip": "OneDrive\\PX2\\_backups\\PX2_backup_2026-12-04_CAD-STR_run2.zip",
+ "saved_files": {
+  "Components/Strings/LoadPrimaryString_ext.SLDPRT": "2026-12-04 13:31:24",
+  "Components/Strings/LoadCableP_ext.SLDPRT": "2026-12-04 13:31:49",
+  "Components/Strings/LoadCableM_ext.SLDPRT": "2026-12-04 13:32:17",
+  "Components/Strings/PreloadPrimaryString_ext.SLDPRT": "2026-12-04 13:32:44",
+  "Components/Strings/PreloadCableP_ext.SLDPRT": "2026-12-04 13:33:04",
+  "Components/Strings/PreloadCableM_ext.SLDPRT": "2026-12-04 13:33:24",
+  "Assemblies/PX2.SLDASM": "2026-12-04 13:44:10 (only file saved in the assembly; Load and Preload rebuilt with only the pre-existing MirrorA. Cam-3 warning)"
+ },
+ "configurations": {
+  "Load": {
+   "resolved_fixed_identity": [
+    "LoadPrimaryString_ext-1",
+    "LoadCableP_ext-1",
+    "LoadCableM_ext-1"
+   ],
+   "suppressed": [
+    "LoadPrimaryString^PX2-1",
+    "LoadSecondaryString^PX2-1",
+    "PreloadPrimaryString^PX2-1",
+    "PreloadSecondaryString^PX2-1",
+    "PreloadPrimaryString_ext-1",
+    "PreloadCableP_ext-1",
+    "PreloadCableM_ext-1"
+   ]
+  },
+  "Preload": {
+   "resolved_fixed_identity": [
+    "PreloadPrimaryString_ext-1",
+    "PreloadCableP_ext-1",
+    "PreloadCableM_ext-1"
+   ],
+   "suppressed": [
+    "LoadPrimaryString^PX2-1",
+    "LoadSecondaryString^PX2-1",
+    "PreloadPrimaryString^PX2-1",
+    "PreloadSecondaryString^PX2-1",
+    "LoadPrimaryString_ext-1",
+    "LoadCableP_ext-1",
+    "LoadCableM_ext-1"
+   ]
+  }
+ },
+ "cord_diameter": 3.0,
+ "planes_z_B": {
+  "Load": {
+   "primary": 25.4172,
+   "cable": 21.2172,
+   "knob": 20.0
+  },
+  "Preload": {
+   "primary": 25.4499,
+   "cable": 21.2499,
+   "knob": 20.0
+  }
+ },
+ "string_lengths_drawn": {
+  "LoadPrimaryString_ext": {
+   "Lp_half": 230.6548774165528,
+   "fixed_to_throat": 34.84735284910822,
+   "eye_loop": 37.91248288796167,
+   "finished_with_eyes": 606.8294263072454
+  },
+  "LoadCableP_ext": {
+   "knob_centre_to_fixed_point": 157.9429554965303,
+   "knob_centre_to_H1_throat": 165.9406010081899,
+   "H1_eye_loop": 54.69692754834813,
+   "knob_eye_loop": 55.685427190557206
+  },
+  "LoadCableM_ext": {
+   "knob_centre_to_fixed_point": 157.90064945814422,
+   "knob_centre_to_H1_throat": 165.89829496980383,
+   "H1_eye_loop": 54.69692754834813,
+   "knob_eye_loop": 55.68542719055723
+  },
+  "PreloadPrimaryString_ext": {
+   "Lp_half": 230.56558321009982,
+   "fixed_to_throat": 34.84735284910823,
+   "eye_loop": 37.91248288796168,
+   "finished_with_eyes": 606.6508378943395
+  },
+  "PreloadCableP_ext": {
+   "knob_centre_to_fixed_point": 155.33050022824472,
+   "knob_centre_to_H1_throat": 163.32814573990433,
+   "H1_eye_loop": 54.69692754834813,
+   "knob_eye_loop": 55.68542719055724
+  },
+  "PreloadCableM_ext": {
+   "knob_centre_to_fixed_point": 155.26600185241304,
+   "knob_centre_to_H1_throat": 163.26364736407265,
+   "H1_eye_loop": 54.69692754834813,
+   "knob_eye_loop": 55.68542719055721
+  }
+ },
+ "string_lengths_label": "cad_read: the sketches' segment lengths read back in each part equal these to 1e-4 mm",
+ "str03_section8": {
+  "Lp_half": 230.573,
+  "fixed_to_throat": 34.85,
+  "eye_loop_primary": 37.91,
+  "knob_to_fixed_point_a": 160.87,
+  "knob_to_fixed_point_b_TENS_OPT": 157.58,
+  "H1_eye_loop": 54.7
+ },
+ "volumes_mm3": {
+  "LoadPrimaryString_ext": 4289.433,
+  "LoadCableP_ext": 1854.259,
+  "LoadCableM_ext": 1853.96,
+  "PreloadPrimaryString_ext": 4288.171,
+  "PreloadCableP_ext": 1835.794,
+  "PreloadCableM_ext": 1835.338
+ },
+ "interference_mm3": {
+  "Load": {
+   "primary vs LeftCam / MirrorLeftCam (primary groove, z 24.4-26.4)": [
+    0.1858,
+    0.158
+   ],
+   "cable vs its CableKnob (R7.5 x R1.5 toroidal groove)": [
+    0.042,
+    0.0427
+   ],
+   "anything else (42 leaf parts within 2 mm)": 0.0
+  },
+  "Preload": {
+   "primary vs BoltGuide-1 walls, B x -44.2 (BAL-05 cut, as CAD-A3 2.022)": [
+    2.0222,
+    2.0222
+   ],
+   "cable vs its CableKnob": [
+    0.0062,
+    0.0
+   ],
+   "primary vs cams": "touching (min distance 0), no volume",
+   "anything else (34 leaf parts within 2 mm)": 0.0
+  }
+ },
+ "min_clearance_mm": {
+  "Load": {
+   "primary-NutV2": 0.188,
+   "primary-SliderBody_MidPlateV2/OutPlateV2": 0.917,
+   "primary-LimbClamp": 1.0,
+   "primary-ExtLimbClamp": 1.27,
+   "primary-BoltSpring": 2.155,
+   "primary-BoltGuide": 4.119,
+   "primary-Tensioner": 15.827,
+   "cable eye-Tensioner wing top": 0.5,
+   "cable eye-own M6x16 screw head": 0.763,
+   "cable-ExtLimbClamp": 5.2,
+   "cable-LimbClamp": 5.219
+  },
+  "Preload": {
+   "primary-SliderBody plates": 0.95,
+   "primary-LimbClamp": 1.078,
+   "primary-ExtLimbClamp": 7.407,
+   "primary-Tensioner": 109.322,
+   "cable eye-Tensioner wing top": 0.5,
+   "cable eye-own M6x16 screw head": 0.763,
+   "cable-ExtLimbClamp": 5.32,
+   "cable-LimbClamp": 7.679
+  }
+ },
+ "positions": "225 components per configuration against the before-snapshot: none moved (1e-7 m); MirrorA. Cam-3's mirrored MirrorM4x12-25..28 regenerated as -37..40 at the same place (2e-14 m)"
+}
