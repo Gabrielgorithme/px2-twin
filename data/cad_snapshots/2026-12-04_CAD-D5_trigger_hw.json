@@ -1,0 +1,209 @@
+{
+ "task": "CAD-D5: trigger small parts from TRIG-HW 8 (plates, trigger halves, new parts, A. Slider mates)",
+ "date": "2026-12-04",
+ "status": "round 4 (Gabriel decision 12-04 09:00, option (a)): SafetyStopBolt shortened 32 -> 25.0, ends flush with the frame plates' outer faces (y +-12.5), fixed stop only, no Safe position; A. Slider Distance12 -> Coincident139 (bolt end flush); Lock3-Lock6 replaced by plane/face mates; PX2 saved; bolt, bushes and detent wire clear of the lever crank plates over the whole lever travel (alpha 7.0-139.7 deg) in Load and Preload. Done.",
+ "source": "SolidWorks 33.5 via the MCP, read after each save (from CAD)",
+ "backup_zip": [
+  "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-04_CAD-D5_run2.zip (round 1)",
+  "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-04_CAD-D5_run2_round2.zip (before round 3)",
+  "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-04_CAD-D5_run2_round3.zip (before round 4)"
+ ],
+ "frame": "frame B (mm). A. Slider frame = B with x_A = x_B - 231.7239. Plate part frame X = -z_B, Y = x_B + 235.8867. Trigger part frame: B = T + Rot(1.5346 deg)(x_m, -y_m), T = (-215.89, 6.0) drawing pivot; the CAD pivot is at -215.8867 (+0.0033)",
+ "volumes_mm3": {
+  "SliderBody_OutPlateV2": [
+   7978.278,
+   7898.482
+  ],
+  "MirrorSliderBody_OutPlateV2": [
+   7978.278,
+   7898.482
+  ],
+  "SliderBody_MidPlate2": [
+   8265.02,
+   8149.69
+  ],
+  "SliderBody_MidPlateV2": [
+   12980.473,
+   12907.608
+  ],
+  "MirrorSliderBody_MidPlateV2": [
+   12980.473,
+   12907.608
+  ],
+  "IgliCoating": [
+   1300.534,
+   1299.022
+  ],
+  "TriggerLeft (Default)": [
+   3357.356,
+   3528.426
+  ],
+  "TriggerLeft (RightBlank, slot suppressed)": [
+   null,
+   3638.2
+  ],
+  "TriggerRight": [
+   3220.365,
+   3411.871
+  ],
+  "SafetyStopBolt": [
+   353.387,
+   267.05
+  ]
+ },
+ "masses_g": {
+  "TriggerLeft": 9.915,
+  "TriggerRight": 9.587,
+  "SafetyStopBolt": 2.056
+ },
+ "plate_holes_B": {
+  "bush D6.500 H7": [
+   -222.8967,
+   6.5
+  ],
+  "sear stop D2 H7": [
+   -200.05,
+   14.44
+  ],
+  "nut stop D2 H7": [
+   -191.0,
+   20.2
+  ],
+  "pin C D2 H7": [
+   -216.0,
+   13.2
+  ],
+  "pin D D2 H7": [
+   -208.0,
+   12.0
+  ],
+  "where": "OutPlateV2 Sketch7/Cut-Extrude4, MidPlate2 Sketch10/Cut-Extrude5, MidPlateV2 Sketch19/Cut-Extrude11 (the old safety-hole cut of each plate, its D3.05 circle deleted); mirrors follow",
+  "plate_dims": "D6.5 at plate (X -6.5, Y 12.99); others from the bush centre / each other (sketch_define)"
+ },
+ "detent_OutPlateV2_outer_face": {
+  "anchor": "D0.8 x 1.5 deep at B(-218.0, 9.5)",
+  "groove": "1.2 wide x 0.5 deep, upper wall z 8.6, along x from the anchor to the bush hole, R0.6 corners"
+ },
+ "deleted_features": {
+  "MidPlateV2": [
+   "Cut-Extrude5 + Sketch10 (TriggerSpringSupport D1.6 hole)"
+  ],
+  "TriggerLeft": [
+   "Cut-Extrude2 + Sketch4 (rear-edge scallop)",
+   "Boss-Extrude2 + Sketch7 (Run 1 rear tab)",
+   "Cut-Extrude3 + Sketch8 (spot face)",
+   "Fillet4",
+   "Fillet6",
+   "Chamfer3"
+  ],
+  "TriggerLeft recreated": [
+   "Cut-Extrude5 (blade thinning 1.5, new Sketch9 profile)",
+   "Fillet7 R20",
+   "Chamfer4 0.5",
+   "VarFillet1 R1.0->0 (-3.700 mm3, = CAD-D3)"
+  ]
+ },
+ "trigger_new_features": {
+  "Sketch1": "ring (R10.8278 outer, R3.70 caps, R1.1 blend to the boss) + spring tower (2.65 / 3.15 offsets of the channel line, R1.1 S-step and blends)",
+  "TriggerLeft slot": "through, R4.9278-9.3278 about the pivot, caps R2.2 at C1/C2 (130.793 mm3 = 24.912 mm2 x 5.25)",
+  "Spring channel": "1.95 deep from the inner face, 2.9 wide to t 5.5, R1.1 transition, 3.9 wide to the seat at t 31.16; seat 1.5 flat with two R0.6 reliefs past the seat plane at the corners (round 3; was R1.1 corners) (214.994 mm3)",
+  "TriggerRight keyhole": "through: R2.08 obround C0-A + groove R5.6278-8.6278 to 197.42 deg, R0.3 convex blends",
+  "RightBlank": "TriggerLeft configuration with the slot suppressed; TriggerRight's stock uses it"
+ },
+ "new_parts": {
+  "StopPin2x24": 75.164,
+  "TriggerPlunger": 39.938,
+  "SafetyStopBolt": 267.05,
+  "EccentricBush": 138.093,
+  "TriggerSpring": 168.114,
+  "SearSpring": 89.775,
+  "DetentWire": 1.716
+ },
+ "a_slider": {
+  "removed": "TriggerSpringSupport-1 (and Concentric30, Coincident35, Angle1); round 3: Tangent2, Lock7, Lock8",
+  "added_components": [
+   "StopPin2x24-1..4",
+   "EccentricBush-1, -2",
+   "SafetyStopBolt-1",
+   "TriggerPlunger-1",
+   "TriggerSpring-1",
+   "SearSpring-1",
+   "DetentWire-1"
+  ],
+  "added_mates": {
+   "Concentric67-70 + Coincident132-135": "pins on the OutPlateV2-1 bores, mid-plane on A. Slider Right Plane",
+   "Concentric72, Coincident136, Angle15": "EccentricBush-1: D6.5 in the OutPlateV2-1 bush hole, outer end face on the plate outer face (y 12.5), bush Right Plane (normal along the bore offset) at atan(0.5/7.010) = 4.0798 deg to A. Slider Front Plane (offset on the radial from the trigger pivot, beta 0)",
+   "Concentric73, Coincident137, Angle16": "EccentricBush-2: the same on MirrorSliderBody_OutPlateV2-2 (y -12.5)",
+   "Concentric71, Distance12": "bolt in the +y bush bore, +y end 5.0 out of OutPlateV2-1 (Fire)",
+   "Angle4": "TriggerLeft Front Plane to A. Slider Front Plane 1.53458 deg (CAD-D4's rest mate restored; the slot rest cap touches the bolt at 0.000 deg, interference 0 at 0 deg and contact at the overtravel 20.51 deg)",
+   "Lock3-6": "sear spring, detent wire (to OutPlateV2-1), plunger, trigger spring (to TriggerLeft-1)"
+  },
+  "mates_total": 129,
+  "mate_errors": 0,
+  "suppressed": 0,
+  "bolt_centre_B": [
+   -223.0962,
+   6.5142
+  ],
+  "trigger_angle_deg": 1.5346,
+  "note": "TriggerInitial is an empty Run 1 mate folder (reads suppressed), not a mate",
+  "constrained_status": "EccentricBush-2 fully defined; EccentricBush-1 and SafetyStopBolt-1 read under-defined: the bolt turns freely about its axis (round pin), which SolidWorks propagates to bush-1",
+  "round4": "Lock3/Lock4 (SearSpring, DetentWire) -> three plane-distance mates each to OutPlateV2-1's planes (SearSpring 27.8867 / 12.5 / 12.0 = Distance55-57; DetentWire 17.8867 / 0.25 / 8.35 = Distance73-75); Lock5/Lock6 (plunger, spring) -> plane on TriggerLeft's inner face (y 0) + distance to the channel wall (1.45 plunger, 1.95 spring) + distance to the spring seat (plunger tip 31.16, spring front 24.66): Coincident150/Distance32/Distance33, Coincident153/Distance38/Distance39. Reason: in PX2 Load the Locks re-solved the four parts 0.23 m away after the A. Slider edit. 137 mates, 0 errors, 0 suppressed; every A. Slider component unchanged (<1e-8) except the bolt (5.000 mm)"
+ },
+ "px2_positions": {
+  "Load": "vs pre-task pos0: only TriggerLeft-1, TriggerRight-1, TriggerReleaseBlock-1 moved, 4.08e-7 (transform entries); TriggerSpringSupport-1 removed; every other component 0",
+  "Preload": "same",
+  "new parts": "relative to OutPlateV2-1, identical in A. Slider, PX2 Load and PX2 Preload within 1e-7 (plunger/spring follow the trigger's 4.1e-7)",
+  "open_time_s": 18.0,
+  "whats_wrong": "MirrorA. Cam-3 (warning), LoadPrimaryString (error), LoadSecondaryString (warning) in Load; PreloadPrimaryString in Preload: all as CAD-FIX recorded before this task",
+  "round4": "Load vs the start of round 4 and Preload vs round 3's final: only SafetyStopBolt-1 moved (5.000 mm along y, intended); plunger/spring 4.07e-7 (they now follow TriggerLeft's known 4.08e-7 rest offset), sear spring / detent wire 6e-9; everything outside the trigger 0. What's Wrong: the same three pre-existing entries"
+ },
+ "not_done": [],
+ "new_part_geometry_round3": {
+  "SafetyStopBolt": "groove root D2.60 from 17.2 to 23.05 from the +y end (TRIG-HW span), shoulders 30 deg from the radial face (60 deg to the axis, 0.404 long) outside it: 16.796-17.2 and 23.05-23.454; R0.3 roots; clean D2.6 17.373-22.877 vs TriggerRight band 17.5-22.75 in Fire",
+  "SearSpring": "legs start at r 1.5 (coil bore) instead of the axis; S1 1.5-6.42 at -18.59 deg (tip corner on the CAD sear flank), S2 1.5-8.5 at 182.99 deg"
+ },
+ "interference": {
+  "method": "PX2 Load, each latch group rotated about its own pivot pin axis (trigger B(-215.8867, 6.0), sear (-195.4327, 9.5901), nut (-185.9867, 16.0)), twin angle = +rotation about +y here (checked: +2 deg lifts the slot off the bolt), vs every part whose box meets the swept box, coincident faces not counted; transforms restored exactly",
+  "trigger_-1.6..22.3_(11_steps)": "clean except designed: slot on the bolt beyond the rest stop (-1.6: 2.41 mm3) and beyond the overtravel stop (22.3: 2.23; contact 0.0007 at 20.51); plunger riding back on the bolt (0.30 at 2.5 to 10.9 at 22.3, simple-solid plunger locked to the trigger); latch on latch (sear roller)",
+  "sear_-34.7..2.03_(9_steps)": "clean except designed: sear on its stop pin at 2.03 and -34.7 (0.0003-0.0007 mm3 = contact), sear spring leg S1 pushed by the lobe as the sear opens (simple solid), latch on latch",
+  "nut_-4.6..51.6_(9_steps)": "clean (0.0002-0.0004 mm3 on its pivot pin: numerical)",
+  "catch_and_release_poses": "no latch part overlaps another; same designed contacts",
+  "safe": "bolt 3.0 toward -y: trigger free to 0.8 deg, TriggerRight pocket meets the bolt between 0.8 and 0.9 deg (TRIG-HW 0.80)",
+  "static_new_parts": "detent wire on the bolt 0.10 mm3 (designed preload in the V-groove)",
+  "fixed_in_round3": "TriggerRight vs bolt groove shoulders (0.01-0.80 mm3 from 5 deg), trigger spring vs the R1.1 seat corners (4 x 0.176), sear spring legs through pin D (2 x 1.348), S1 tip into the sear flank (0.151)",
+  "OPEN": "SafetyStopBolt-1 vs A. Arm-1/PlateArm-1 5.660 mm3 and PlateArm_ M-1 2.332 mm3 in Load and Preload: the crank plates (|y| 12.6-16.9, R5.0 boss about the lever pivot (-229.887, 6.0)) cover the bolt ends; bolt centre 6.81 from the lever pivot, near edge 4.81",
+  "pre-existing, not this task": "Tensioner vs M4x12 Countersunk x2 (32.31), vs MidPlateV2 x2 (4.06), vs Riser x2 (0.31); PlateArm_ M vs 3x33 Dowel (7.56); TriggerLeft vs M3x6/M3x4 modelled threads (8.10/7.02)",
+  "round4": {
+   "lever": "A. Arm-1 rotated about the lever pivot (its origin; rotation = crank alpha, 7.013 deg at stow) to alpha 7.0 .. 139.7 deg (15 poses) in Load and Preload: SafetyStopBolt, EccentricBush-1/-2, DetentWire vs PlateArm-1 / PlateArm_ M-1: no interference",
+   "lever_backwards_and_full_turn": "bolt vs PlateArm / PlateArm_ M / ArmSpacer at -135..+135 deg from stow (23 poses), Load and Preload: none",
+   "bolt_at_rest_vs_19_neighbours": "only DetentWire 0.1006 mm3 (designed preload in the Fire V-groove)",
+   "trigger_-1.6..22.3": "bolt vs TriggerLeft/Right/ReleaseBlock/plunger/spring: -1.6: 2.412 (past the rest stop); 20.51: 0.0007, 22.3: 2.230 (overtravel stop); plunger simple solid 0.30 -> 10.885; TriggerRight 0 throughout: as round 3",
+   "axial_play_to_lever": "bolt shifted along its axis at stow: first lever contact between 0.3 and 0.5 mm (+y, PlateArm edge break, 0.0106 mm3 at 0.5) and 0.5-1.0 mm (-y); lever open past ~10 deg: only the R5 boss, after ~1 mm (0.0001 at 1.0, 0.285 at 3.0)"
+  }
+ },
+ "step_exports": "OneDrive/PX2/STEP/<part>.step for the 15 edited and new parts; SafetyStopBolt.step re-exported in round 4 after its last save",
+ "round4_safety_bolt": {
+  "decision": "Gabriel 12-04 09:00 option (a): bolt as fixed stop only, no Safe position, length 25.0",
+  "sketch": "Sketch1 (Revolve-Bolt) edited in place: D6 32 -> 25, D20 14.8 -> 12.8, D21 8.95 -> 6.95 (neck stays at world y +0.3 .. -5.55); +y chamfer, Safe V-groove and the Ø4 land between deleted; Fire V-groove now 0.25 from the +y end (D4 0.25, D7 depth 0.3, D8 135 deg), it runs out through the end face (end face to r 1.95); D9 0.7 neck depth re-added; fully defined",
+  "volume_mm3": [
+   353.387,
+   267.05
+  ],
+  "mass_g": [
+   2.721,
+   2.056
+  ],
+  "inventory_diff": "cone faces 8 -> 5 (+y chamfer, two Safe-groove flanks), cylinder 5 -> 3 (Ø4 lands +y of the Fire groove), convex R2.000 4 -> 2: all the removed 7 mm",
+  "ends_B_y": [
+   12.5,
+   -12.5
+  ],
+  "fire_groove_centre_B_y": 12.25,
+  "neck_root_B_y": [
+   0.3,
+   -5.55
+  ],
+  "mate": "Distance12 (end 5.0 out of OutPlateV2-1 outer face) -> Coincident139 (end face on that face, aligned); bolt moved 5.000 mm along +-y only, its world geometry inside the plates unchanged"
+ }
+}
