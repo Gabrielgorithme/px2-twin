@@ -7,10 +7,7 @@ String paths as numbers (reusable tool): `docs/cad/CAD-A3/string_paths.py` → `
 left: `docs/handoffs/CAD-A3.md`. Frame B, mm, deg; geometry from CAD (SolidWorks 33.5, nominal). PX2's Preload world is
 B shifted −231.7238 in x; the shift is removed below.
 
-**Session stopped by a SolidWorks hang** (a read of the string sketches through PX2 at ~12:17; the coordinator restarted
-SolidWorks). Saved and kept: `Tensioner.SLDPRT` 12:11:56 (final), `A. Handles.SLDASM` 12:12:58 (knobs at (b)),
-`PX2.SLDASM` 11:56:44 (all four strings redrawn, both configurations clean). PX2 was not re-saved after the knobs moved:
-its in-context cable sketches re-solve to the knobs at (b) on the next rebuild. No file was renamed or deleted.
+Round 1 stopped on a SolidWorks hang (~12:17, while reading the string sketches through PX2). Round 2 (section 4) finished the job: PX2 re-saved at 12:26:10 with the knobs at (b), Preload checked, positions compared, Tensioner STEP exported. Final saves: `Tensioner.SLDPRT` 12:11:56, `A. Handles.SLDASM` 12:12:58, `PX2.SLDASM` 12:26:10. No file was renamed or deleted.
 
 ## 1. Strings (PX2 virtual parts, in context)
 
@@ -96,7 +93,7 @@ cutter), the M4×30 cross hole (set-up 3, unchanged). The 152° convex vertical 
 | Assembly | Change |
 |---|---|
 | A. Handles | `Coincident14` (knob base on the wing top) re-pointed to the new wing top face; `Concentric13` (knob to the old slot end) re-pointed to the (b) sketch point in Sketch7. CableKnob-1 → **B(−190.496, 38.499)**, CableKnob-2 (MirrorComponent1) → **B(−190.496, −38.599)**; screw, washer and nut follow their mates. Zero errors |
-| PX2 | strings as section 1 (saved 11:56:44 with the knobs still at (a)); after the knob move PX2 rebuilt with only the `MirrorA. Cam-3` warning; not re-saved (SolidWorks hang) |
+| PX2 | strings as section 1; re-saved 12:26:10 with the knobs at (b), only the `MirrorA. Cam-3` warning in Load and Preload (section 4) |
 
 Interference after the knob move (Load, Tensioner + knobs + M6 hardware + strings against the 47 parts around them,
 volumes mm³): nothing between the new root, wing, knobs or strings and any neighbour. Tensioner overlaps all lie in
@@ -104,15 +101,42 @@ features this task did not edit: M4x12 Countersunk-1/-2 32.3 each (riser screws 
 Cut-Extrude2: thread overlap, 4.01 mm² × 8.05 mm), M3x8 Countersunk-1/2/3 11.0–12.0 (BoltSpring screws in the Ø2.5 M3
 tap-drill holes of Cut-Extrude6: 2.16 mm² × 5.5 mm), SliderBody_MidPlateV2-1 and its mirror 4.06 each (x −226.3…−220.2,
 z 13.5–17.1: the rear block, behind R2 and below R1), HandleMiddle-1 3.24 (the rear face x −250.69), RiserLeft/Right
-0.31. Not re-run against the backup and not run in Preload (SolidWorks hang).
+0.31. Preload: section 4.
 
-## 4. Not done here (SolidWorks stopped; see the handoff)
+## 4. Round 2 (same day, after the SolidWorks restart)
 
-- PX2 not re-saved with the knobs at (b); Preload not rebuilt or interference-checked at (b); "nothing moved" not
-  compared against `positions_before.json`.
-- STEP export of the Tensioner.
-- The SolidWorks option *Tools › Options › External References › Do not create references external to the model*
-  (`swExternalReferencesDisable`, on at the start) was turned off for the in-context string edits and could not be
-  turned back on after the hang: check it.
-- The coordinator's method for strings (external parts built from numbers, no live references) is prepared by
-  `string_paths.py`; the part builder is not written.
+Backup first: `OneDrive\PX2\_backups\PX2_backup_2026-12-04_CAD-A3_run2_round2.zip` (301 files, testzip None, newer
+than every SolidWorks file). No feature or sketch was edited in round 2.
+
+- **External references option:** `swExternalReferencesDisable` reads **on** after the restart, as at the start of round 1.
+- **PX2 re-saved with the knobs at (b)** (12:26:10). Load and Preload each rebuilt (`EditRebuild3`): only the
+  pre-existing `MirrorA. Cam-3` warning, no mate in error in either configuration.
+- **Nothing else moved:** against `positions_before.json`, in both configurations, only CableKnob-1/-2 and their
+  M6x16 countersunk screws, M6 washers and M6 nuts moved, 10.8223 mm each (the (a) → (b) shift), rotation unchanged
+  (< 3e-15). The other 217 components are within 1e-7 m.
+- **Strings followed the knobs:** read as solid volume / (π·1.5²) (sketches were not read through PX2: that is where
+  round 1 hung). Secondary string bodies Load 260.347 / 260.321, Preload 257.715 / 257.767 mm-equivalent. The bodies
+  include the eye overlaps, so only the difference counts: Load − Preload 2.55–2.63 mm per body against
+  `string_paths.py` at (b), 2.612 (+y) / 2.635 (−y). The in-context cable sketches re-solved to (b) as section 1's
+  table gives. Primary 602.761 (Load) / 602.536 (Preload).
+- **Interference in Preload** (Tensioner, knobs, M6 hardware and both strings against the 54 leaf parts whose boxes
+  come within 2 mm): the same Tensioner overlaps as in Load (section 3: M4x12 32.308, M3x8 11.0–12.0,
+  MidPlateV2 4.063, HandleMiddle 3.238, risers 0.313; all in features not edited), plus:
+  - M6x16 Countersunk vs M6 Nut, 41.645 mm³ each side: the screw's thread in the nut's minor bore. This is the
+    hardware model, not geometry from this task.
+  - PreloadPrimaryString vs BoltGuide-1, 2.022 mm³ each side (B x −44.2, z 23.95–25.26). The walls stand into the
+    string line at brace. This is BAL-05's wall cut (DESIGN_LOCK 6, done last; TWIN-1B: 1.86 mm), not this task's.
+  - Primary string vs LeftCam / MirrorLeftCam, 0.15 mm³ in both Load and Preload, spread over the whole 57–70 mm wrap.
+    That is a cross-section of about 0.002 mm²: the Ø3 cord touching the groove bottom along its pitch line, not a clash.
+
+  The new root, wing, knobs and secondary strings touch no neighbour.
+- **STEP:** `OneDrive\PX2\STEP\Tensioner.step` (AP214, 12:27:30, after the part's last save at 12:11:56;
+  15746.918 mm³, zero rebuild errors, `sketch_audit` empty).
+- Part files other than PX2 read "modified" after the configuration switches (rebuild only, no geometry change). They
+  were **not** re-saved, which keeps the audit diff to the files this task edited.
+
+## 5. Not done here
+
+- The coordinator's method for strings (one external part per string built from `string_paths.py`'s numbers, no live
+  references). The in-context strings now open, rebuild and save cleanly, and they meet the acceptance. The external
+  parts are proposed as a separate task (handoff, ideas).

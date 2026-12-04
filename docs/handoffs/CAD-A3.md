@@ -1,7 +1,7 @@
 # CAD-A3 handoff: strings on the pick's poses, -y cable to CableKnob-2, Tensioner per TENS-ROOT2
 
 Change log: `docs/cad/CAD-A3.md`. Snapshot: `data/cad_snapshots/2026-12-04_CAD-A3_strings_tensioner.json`. Backup:
-`OneDrive\PX2\_backups\PX2_backup_2026-12-04_CAD-A3_run2.zip`. String paths as numbers: `docs/cad/CAD-A3/string_paths.py`.
+`OneDrive\PX2\_backups\PX2_backup_2026-12-04_CAD-A3_run2.zip` (round 1), `..._run2_round2.zip` (round 2). String paths as numbers: `docs/cad/CAD-A3/string_paths.py`.
 
 ## 1. State
 
@@ -14,8 +14,10 @@ Change log: `docs/cad/CAD-A3.md`. Snapshot: `data/cad_snapshots/2026-12-04_CAD-A
   the pre-existing MirrorA. Cam-3 warning): every sketch references the cam, the nut side face or the knob it bears
   on, the −y cable goes to CableKnob-2 itself, lengths match STR-03 §8 within 0.08 mm (primary) and 0.011 mm (cable at
   (a)); see the change log's table.
-- **Stopped** by a SolidWorks hang at ~12:17, while reading the string sketches through PX2 after the knob move (the
-  coordinator restarted SolidWorks). DESIGN_LOCK §6: stop at once. What is left is in section 3.
+- **Round 2 finished the job** (change log section 4). PX2 was re-saved at 12:26:10 with the knobs at (b), and Load and
+  Preload rebuild with only the `MirrorA. Cam-3` warning. Only the knobs and their M6 hardware moved (10.82 mm). The
+  string solids follow the knobs: Load − Preload is 2.55–2.63 mm per side, against 2.61 / 2.64 from `string_paths.py`.
+  Tensioner STEP exported. The external-references option is back on.
 
 ## 2. Interference (coordinator's point 4)
 
@@ -26,22 +28,16 @@ the M3x8 countersunk BoltSpring screws (11–12 mm³) sit in tap-drill holes (Ø
 Cut-Extrude6; the volumes equal the thread annulus × engagement, 4.01 mm² × 8.05 mm and 2.16 mm² × 5.5 mm). No hole was
 filled: both hole features are untouched and still cut through. SliderBody_MidPlateV2-1 and its mirror (4.06 mm³ each)
 touch the rear block (x −226.3…−220.2, z 13.5–17.1), HandleMiddle (3.24) the rear face x −250.69, and the risers (0.31)
-the plate. All three are behind R2 (x ≤ −217.36) and below R1 (z ≥ 17.9), so this task did not cause them. Not yet compared
-with the backup in SolidWorks, and the Preload pose is not checked (section 3).
+the plate. All three are behind R2 (x ≤ −217.36) and below R1 (z ≥ 17.9), so this task did not cause them. Preload (round 2) shows the same
+Tensioner overlaps, plus the M6 screw-in-nut thread (41.6 mm³), the primary string on the BoltGuide walls (2.0 mm³ each
+side, BAL-05's cut) and a 0.15 mm³ sliver of cord along the cam groove (also in Load).
 
-## 3. Left for a follow-up session (proposed split: CAD-A3b)
+## 3. Left for later (not in this task's acceptance)
 
-1. Strings by the coordinator's method: one external part per string, origin on PX2's origin, a 3D sketch of true lines
-   and arcs built from `string_paths.py` (poses, knob positions and cam geometry are inputs), circle sweep. Then read-only
-   checks from PX2 (length against STR-03 §8, groove fit, clearance to the Tensioner, knob and frame). Then suppress (not
-   delete) the four virtual strings. The in-context virtual strings drawn here hold their references (cam, nut, knob):
-   every access through PX2 rebuilds them, and that is where SolidWorks hung.
-2. Re-save PX2 with the knobs at (b); rebuild Preload; check interference in Preload; compare positions with
-   `docs/cad/CAD-A3/positions_before.json` (only the knobs, their M6 hardware and the strings should move).
-3. Export the Tensioner STEP.
-4. SolidWorks option *Do not create references external to the model* (`swExternalReferencesDisable`): it was on at
-   the start, I turned it off for the in-context edits, and the hang came before I could turn it back on. Check it and
-   switch it back on.
+- Strings by the coordinator's method: one external part per string, built from `string_paths.py`'s numbers, with no
+  live references. Then suppress (not delete) the virtual strings. The in-context strings meet the acceptance and
+  rebuilt cleanly in round 2. Proposed as a separate task, not done here.
+- The limbs re-posed for the knob at (b), so that Load and Preload close on one cable length (decision 2).
 
 ## Decisions
 
@@ -71,3 +67,9 @@ with the backup in SolidWorks, and the Preload pose is not checked (section 3).
    (−196.54, 15.5)→(−195.50, 17.03), which the FE model does not round.
 10. **Knob located by a point on the slot's dial at 0.53 mm from F** (TENS-OPT §8 "(b): 0.53 behind F"). Alternative:
     a slot mate, which SolidWorks only supports on straight slots.
+11. **Round 2: only PX2 was saved.** After the configuration switches every loaded part reads "modified" (rebuild only).
+    Re-saving them would add about 100 file dates with no geometry change. Alternative: `save_dirty()`. Not done, to keep
+    the audit diff to what this task edited.
+12. **Round 2: string lengths checked from the solid volumes, not from the sketches.** Round 1 hung while reading the
+    sketches through PX2. The volume of a Ø3 sweep is π·1.5²·L, so the Load − Preload difference checks that the sketches
+    re-solved at (b) without opening them again.

@@ -4,7 +4,7 @@
  "saved_files": {
   "Components/Tensioner.SLDPRT": "2026-12-04 12:11:56",
   "Assemblies/A. Handles.SLDASM": "2026-12-04 12:12:58",
-  "Assemblies/PX2.SLDASM": "2026-12-04 11:56:44 (strings redrawn; not re-saved after the knob move, SolidWorks crashed at ~12:17)"
+  "Assemblies/PX2.SLDASM": "2026-12-04 12:26:10 (round 2: re-saved with the knobs at (b); Load and Preload rebuilt, only the pre-existing MirrorA. Cam-3 warning, no mate errors)"
  },
  "knobs_B": {
   "CableKnob-1": [
@@ -1148,6 +1148,64 @@
    "x": 21,
    "y": 9,
    "z": 21
+  }
+ },
+ "round2": {
+  "backup_zip": "OneDrive\\PX2\\_backups\\PX2_backup_2026-12-04_CAD-A3_run2_round2.zip (301 files, testzip None, newer than every SolidWorks file)",
+  "step": {
+   "STEP/Tensioner.step": "2026-12-04 12:27:30, AP214, from Tensioner.SLDPRT saved 12:11:56 (15746.918 mm3)"
+  },
+  "external_references_disable": "on (swExternalReferencesDisable True after the SolidWorks restart)",
+  "moved_vs_positions_before": {
+   "Load and Preload": "only A. Handles-1/CableKnob-1/-2, M6x16 Countersunk-1/-2, M6 Washer-1/-2, M6 Nut-1/-2: 10.8223 mm translation each, rotation unchanged (<3e-15); 217 other components within 1e-7 m"
+  },
+  "string_body_length_equivalent_mm": {
+   "note": "solid volume / (pi*1.5^2), cad_read after the rebuild at (b); bodies include eye overlaps, so compare differences, not absolutes",
+   "Load": {
+    "LoadPrimaryString": [
+     602.761
+    ],
+    "LoadSecondaryString": [
+     260.347,
+     260.321
+    ]
+   },
+   "Preload": {
+    "PreloadPrimaryString": [
+     602.536
+    ],
+    "PreloadSecondaryString": [
+     257.715,
+     257.767
+    ]
+   },
+   "string_paths_b_Load_minus_Preload_per_side": [
+    2.612,
+    2.635
+   ],
+   "Load_minus_Preload_cable": "2.55-2.63 per body (body order in the part is not tied to the side); string_paths.py at (b): +y 2.612, -y 2.635; agreement within 0.08 mm shows the in-context cable sketches re-solved to the knobs at (b)"
+  },
+  "interference_preload_mm3": {
+   "Tensioner vs M4x12 Countersunk-1/-2 (riser screws, thread in tap-drill hole)": 32.308,
+   "Tensioner vs M3x8 Countersunk-1/-2/-3 (BoltSpring screws, thread in tap-drill hole)": [
+    11.987,
+    11.015,
+    11.015
+   ],
+   "Tensioner vs SliderBody_MidPlateV2-1 / mirror (rear block, not edited)": 4.063,
+   "Tensioner vs HandleMiddle-1 (rear face, not edited)": 3.238,
+   "Tensioner vs RiserLeft/Right (not edited)": 0.313,
+   "M6x16 Countersunk vs M6 Nut (thread engagement, each side)": 41.645,
+   "PreloadPrimaryString vs BoltGuide-1 (each side, BAL-05 wall cut, DESIGN_LOCK 6)": 2.022,
+   "PreloadPrimaryString vs LeftCam / MirrorLeftCam (cord in groove, spread over the wrap)": [
+    0.156,
+    0.151
+   ],
+   "LoadPrimaryString vs LeftCam / MirrorLeftCam (same, Load)": [
+    0.151,
+    0.149
+   ],
+   "new root, wing, knobs, secondary strings vs any neighbour": 0.0
   }
  }
 }
