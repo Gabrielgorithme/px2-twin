@@ -276,7 +276,7 @@ export class Animator {
     this.src = {}; // pose/shape id -> per sample: index of the sample that supplies it (hold), or -1
     this.gaps = []; // { id, kind, i0, i1, u0, u1 }: samples where the contract gives no pose / shape
     this.state = { idx: null, held: [], notSim: [], cadPose: [] };
-    this.tubeRadial = 12;
+    this.tubeRadial = 16;
     this.look = "realistic";
     for (const [id, p] of Object.entries(map.parts)) {
       const nodes = p.nodes.map((n) => byNode[n]).filter(Boolean);

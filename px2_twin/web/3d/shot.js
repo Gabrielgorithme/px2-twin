@@ -14,6 +14,7 @@ import * as THREE from "three";
 import { loadTwinTimeline, fetchTwin } from "./cycle.js";
 import { provChip } from "./overlays.js";
 import { shotPoint } from "./hud.js";
+import { plainError } from "./polish.js";
 
 export const REF_BOLTS_GR = [154, 250, 400]; // DESIGN_LOCK section 2: always side by side
 export const EA_KN = [75, 300, 1200]; // BAL-04's string EA band (assumed), the API's allowed values
@@ -77,6 +78,7 @@ export class ShotMode {
       this.apiCalls++;
       p = await loadTwinTimeline({ build: req.build, bolt_gr: req.dry_fire ? null : req.bolt_gr, dry_fire: req.dry_fire, ea_kN: req.ea_kN }, (t) => this.onWait(t));
       this.payload = p;
+      this.error = null;
       this.useTimes(p);
       this.onPayload(p);
     } catch (e) {
@@ -302,7 +304,11 @@ export class ShotMode {
         parts.push(`<span class="muted" id="bolt-drawn" title="${esc(`${this.info.bolt.source}; ${this.info.bolt.design_file}; ${this.info.bolt.provenance || ""}`)}">bolt drawn: ${esc(d.id)} design (${esc(d.material)}, ${d.length_mm} mm, Ø${this.info.bolt.shaft.od_mm}), the nearest designed bolt to ${s.bolt_gr} gr ${provChip("assumed")}</span>`);
       }
     }
-    if (this.error) parts.push(`<span class="badge fail">API: ${esc(this.error)}</span>`);
+    if (this.error) {
+      // TWIN-11: in plain words, the raw error on hover
+      const pe = plainError(this.error, "computing this shot");
+      parts.push(`<span class="badge fail" id="chip-api-error" title="${esc(this.error)}">${esc(pe.title)}: ${esc(pe.fix)}</span>`);
+    }
     el.innerHTML = parts.join(" ");
   }
 

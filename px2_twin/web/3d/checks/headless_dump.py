@@ -1,0 +1,135 @@
+"""Shut down what the viewer tests and render checks start, whole process trees included (TWIN-11, 12-04).
+
+- ``kill_tree(proc)``: a server started with Popen (uvicorn). The venv's python.exe is a launcher that starts a
+  base-python child; ``terminate()`` stops the launcher only and the server lives on (two orphans, 0.9 GB, 12-04).
+- ``dump_dom(args, profile, timeout)``: one headless ``--dump-dom`` page (the viewer self-tests).
+
+Why: on Windows the msedge.exe that Popen starts hands over to a browser process that outlives it, so a timed-out
+or finished ``subprocess.run`` can leave the browser, its GPU process and its renderers alive (12-04: 6.5 GB of
+headless Edge left behind, a pytest self-test browser still running hours later). ``subprocess.run`` with a timeout
+can also hang for ever, since those children keep the output pipe open after the parent is killed.
+
+Here the browser's own ``--user-data-dir`` (unique per test) finds every process it left; they are killed in a
+``finally``, so a failing or timed-out test cleans up too. The user's own Edge is never touched.
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+import json
+import time
+import urllib.error
+import urllib.request
+import urllib.parse
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import psutil  # noqa: E402
+
+from browser_life import _procs_with  # noqa: E402  (TWIN-UI's profile-based finder)
+
+
+def kill_tree(proc: subprocess.Popen | None, timeout: float = 5.0) -> int:
+    """Kill ``proc`` and all its children, recursively (the tree is listed while the parent is alive, so the children
+    are still reachable). Returns the count killed. Safe on None or on a process that already exited (then its pid is
+    not looked up again, since Windows may have reused it)."""
+    if proc is None or proc.poll() is not None:
+        return 0
+    try:
+        root = psutil.Process(proc.pid)
+        procs = root.children(recursive=True) + [root]
+    except psutil.NoSuchProcess:
+        procs = []
+    for p in procs:
+        try:
+            p.kill()
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            pass
+    psutil.wait_procs(procs, timeout=timeout)
+    try:
+        proc.wait(timeout)
+    except subprocess.TimeoutExpired:
+        pass
+    return len(procs)
+
+
+def kill_profile(profile: str | Path, wait_s: float = 3.0) -> int:
+    """Wait up to ``wait_s`` for the browser of ``profile`` to exit, then kill what is left. Returns the count killed."""
+    prof = str(profile)
+    t0 = time.time()
+    while time.time() - t0 < wait_s and _procs_with(prof):
+        time.sleep(0.25)
+    killed = 0
+    for _ in range(5):  # a crash handler or a late child can appear while the first ones die: repeat until none
+        left = _procs_with(prof)
+        if not left:
+            break
+        for p in left:
+            try:
+                p.kill()
+                killed += 1
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                pass
+        psutil.wait_procs(left, timeout=3)
+    return killed
+
+
+def alive(profile: str | Path) -> list[int]:
+    """PIDs of browser processes still running on ``profile``."""
+    return [p.pid for p in _procs_with(str(profile))]
+
+
+def dump_dom(args: list[str], profile: str | Path, timeout: float) -> str:
+    """``args`` is the full browser command line (it must contain ``--user-data-dir=<profile>``); returns stdout,
+    or what was printed before ``timeout`` if the page never finished."""
+    assert any(a == f"--user-data-dir={profile}" for a in args), "the profile must be the one on the command line"
+    proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
+                            errors="replace")
+    out = ""
+    try:
+        out, _ = proc.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        pass
+    finally:
+        kill_profile(profile)
+        if proc.poll() is None:
+            proc.kill()
+        if not out:
+            try:  # the pipe closes once every process of the profile is gone
+                out, _ = proc.communicate(timeout=10)
+            except (subprocess.TimeoutExpired, ValueError):
+                out = out or ""
+    return out or ""
+
+
+WARM_TIMEOUT_S = 600.0  # the per-test servers' warm-up limit before the shared server (conftest.py)
+
+
+def wait_build(base: str, build: str, timeout: float = WARM_TIMEOUT_S, srv: subprocess.Popen | None = None) -> None:
+    """Wait until the app server at ``base`` answers run_info for ``build`` (asking warms it in the background)."""
+    t0 = time.time()
+    while True:
+        try:
+            with urllib.request.urlopen(f"{base}/api/twin/run_info?build={build}", timeout=30) as r:
+                if r.status == 200:
+                    return
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
+            pass
+        if srv is not None and srv.poll() is not None:
+            raise RuntimeError(f"app server exited with code {srv.returncode}")
+        if time.time() - t0 > timeout:
+            raise TimeoutError(f"{build} did not warm")
+        time.sleep(2.0)
+
+
+def warm_run(base: str, overrides_q: str, preset: str = "cad_baseline", timeout: float = 900.0) -> None:
+    """Solve the run a ``?overrides=<overrides_q>`` page asks for first (viewer.js: POST /api/run {preset, overrides})
+    before its browser starts, as test_animate does for its payload. The engine caches it, so a self-test's browser
+    limit covers the page and not a cold solve (that solve alone took 396 s on a loaded PC, TWIN-11 handoff)."""
+    body = json.dumps({"preset": preset, "overrides": json.loads(urllib.parse.unquote(overrides_q))}).encode()
+    req = urllib.request.Request(f"{base}/api/run", data=body, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        if r.status != 200:
+            raise RuntimeError(f"/api/run answered {r.status}")
