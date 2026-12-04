@@ -135,6 +135,21 @@ class TwinService:
             },
         }
 
+    def latch_geometry(self, name: str = DEFAULT_BUILD) -> dict[str, Any]:
+        """TWIN-UI: the latch sim's own 2D geometry of this build (frame B, XZ), for the workstation's trigger section:
+        nut, sear and trigger outlines about their pivots, and the sear rings the nut meets (forked sear), which the
+        cycle contract does not carry. Copies of run_build's latch_contact output; raises NotReady while warming."""
+        b = self._ready(name)
+        lc = b.res.sims.get("latch_contact") or {}
+        keys = ("nut_pivot_B", "sear_pivot_B", "trigger_pivot_B", "nut_poly_rel_B", "sear_poly_rel_B",
+                "trigger_poly_rel_B", "sear_vs_nut_rings_rel_B", "nut_width_mm", "latched_N_ns_N", "latched_N_st_N",
+                "nut_sear_hertz_MPa", "sear_break_deg", "min_push_deg", "min_push_limit_deg", "peak_trigger_pull_N",
+                "corner_R1_latch_mm", "corner_R3_latch_mm", "corner_R4_mm")
+        return {"build": b.name, "cache_key": b.key, "frame": "B, XZ plane (x, z) in mm; poly_rel_B about the pivot at "
+                "pose angle 0, placed by the cycle contract's pose (rotation from +X toward +Z)",
+                "source": "latch_contact output of run_build (copied, not recomputed)", "provenance": "simulated",
+                **{k: lc.get(k) for k in keys}}
+
     def state(self, name: str) -> str:
         if name in self._builds:
             return "ready"

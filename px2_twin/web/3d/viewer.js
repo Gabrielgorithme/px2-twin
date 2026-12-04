@@ -70,8 +70,20 @@ const S = {
   forceFamiliesOff: new Set(), // TWIN-10: force families switched off (overlays.js FORCE_FAMILIES)
   extraForces: [], // TWIN-10: latch-contact arrows and the arrows placed for value-only forces, this sample
   consoleErrors,
+  // TWIN-UI: listeners of the workstation windows (ws/): payload(p) after a twin answer is applied, frame(S) after
+  // every cursor move. They draw only; they never change S.
+  hooks: { payload: [], frame: [] },
 };
 window.PX2V = { S, ready: false };
+const runHooks = (kind, arg) => {
+  for (const f of S.hooks[kind]) {
+    try {
+      f(arg);
+    } catch (err) {
+      console.error(`TWIN-UI ${kind} hook: ${err && err.stack ? err.stack : err}`);
+    }
+  }
+};
 
 // ---------------------------------------------------------------- renderer, camera, controls
 const host = $("view");
@@ -937,6 +949,7 @@ function setU(u) {
     if (S.effortOn) refreshEffort();
   }
   renderLegend();
+  runHooks("frame", S);
   draw();
 }
 
@@ -1124,6 +1137,7 @@ function applyPayload(p) {
   S._cockSign = undefined;
   S.effort.setPayload(p, S.parts); // TWIN-10: rows and grey list of this answer onto the CAD parts
   if (S.anim) S.anim.usePayload(p);
+  runHooks("payload", p);
   if (timelineWired) {
     renderBands();
     setU(S.u);
