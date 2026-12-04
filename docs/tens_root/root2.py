@@ -64,7 +64,7 @@ for _k in ("W0", "WL", "Wg", "Ws"):
     add_final(_k + "f", _k)
 
 
-def peaks_of(rec, n=8, sep=1.5, regions=("root", "wing")):
+def peaks_of(rec, n=6, sep=1.5, regions=("root", "wing")):
     """Refinement centres: the largest real peaks of every case but the load-model variants (stiff, large washer)."""
     pts = []
     for cn, c in rec["cases"].items():
@@ -87,16 +87,24 @@ def records():
     return [json.loads(l) for l in OUT.read_text(encoding="utf-8").splitlines()] if OUT.exists() else []
 
 
+# a final series "<base>f" starts at L1 from its base series' L0 (same geometry; the 6-run budget of the spec), with
+# extra L1 balls round the knob positions down the leg that the base's L0 did not load (EXTRA_L1)
+EXTRA_L1 = [[*KL, 18.0, 4.0, 0.3]]
+
+
 def main():
     name = sys.argv[1]
     nlev = int(sys.argv[2]) if len(sys.argv) > 2 else 1
     s = SERIES[name]
     JOBS.mkdir(parents=True, exist_ok=True)
-    balls, prev = [], None
-    for lev in range(nlev):
+    balls, prev, lev0 = [], None, 0
+    if name.endswith("f"):
+        prev = [r for r in records() if r["job"]["tag"] == f"{name[:-1]}|clamp|L0"][-1]
+        lev0 = 1
+    for lev in range(lev0, nlev):
         r, h = LEVELS[lev]
         if lev > 0:
-            balls = balls + [[*a, r, h] for a in peaks_of(prev)]
+            balls = balls + [[*a, r, h] for a in peaks_of(prev)] + (EXTRA_L1 if lev == 1 and lev0 == 1 else [])
         tag = f"{name}|clamp|L{lev}"
         job = dict(tag=tag, series=name, level=lev, geometry={"occ": s["geom"]}, knob=KC, cases=s["cases"],
                    h_root=0.6, balls=balls, support="clamp", out=str(OUT))
