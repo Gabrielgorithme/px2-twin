@@ -1,0 +1,238 @@
+{
+ "today's part (surface), reference": {
+  "HandleLeft-1": [
+   0.0,
+   [
+    -223.2,
+    10.5,
+    19.92
+   ],
+   "Load"
+  ],
+  "CableKnob-1": [
+   0.0,
+   [
+    -192.0,
+    22.02,
+    18.0
+   ],
+   "Load"
+  ],
+  "M6 Washer-1": [
+   0.013,
+   [
+    -192.08,
+    23.1,
+    12.9
+   ],
+   "Preload"
+  ],
+  "SliderBody_OutPlateV2-1": [
+   0.3,
+   [
+    -206.02,
+    12.51,
+    17.9
+   ],
+   "Preload"
+  ],
+  "SliderBody_MidPlate2-1": [
+   0.3,
+   [
+    -215.28,
+    7.53,
+    17.9
+   ],
+   "Load"
+  ],
+  "M4x30-7": [
+   0.449,
+   [
+    -223.99,
+    10.5,
+    18.18
+   ],
+   "Preload"
+  ]
+ },
+ "O5": {
+  "added_volume_mm3_half": 1486.8,
+  "n_points": 187283,
+  "nearest": {
+   "MirrorSliderBody_OutPlateV2-2": [
+    0.387,
+    [
+     -200.6,
+     -12.45,
+     18.0
+    ],
+    "Load"
+   ],
+   "SliderBody_OutPlateV2-1": [
+    0.387,
+    [
+     -200.6,
+     12.35,
+     18.0
+    ],
+    "Load"
+   ],
+   "SliderBody_MidPlate2-2": [
+    0.4,
+    [
+     -202.2,
+     -9.25,
+     18.0
+    ],
+    "Preload"
+   ],
+   "SliderBody_MidPlate2-1": [
+    0.4,
+    [
+     -202.2,
+     9.15,
+     18.0
+    ],
+    "Preload"
+   ],
+   "HandleRight-1": [
+    0.687,
+    [
+     -220.2,
+     -10.65,
+     18.0
+    ],
+    "Preload"
+   ],
+   "HandleLeft-1": [
+    0.687,
+    [
+     -220.2,
+     10.55,
+     18.0
+    ],
+    "Preload"
+   ]
+  }
+ },
+ "N4": {
+  "added_volume_mm3_half": 819.7,
+  "n_points": 43175,
+  "nearest": {
+   "LoadSecondaryString^PX2-1": [
+    1.04,
+    [
+     -193.94,
+     -19.45,
+     19.95
+    ],
+    "Load"
+   ],
+   "PreloadSecondaryString^PX2-1": [
+    1.084,
+    [
+     -193.94,
+     -19.45,
+     19.95
+    ],
+    "Preload"
+   ],
+   "M3x35-23-2": [
+    1.174,
+    [
+     -196.54,
+     15.55,
+     17.95
+    ],
+    "Load"
+   ],
+   "SliderBody_OutPlateV2-1": [
+    1.277,
+    [
+     -199.94,
+     13.75,
+     17.95
+    ],
+    "Preload"
+   ],
+   "MirrorSliderBody_OutPlateV2-2": [
+    1.375,
+    [
+     -199.94,
+     -13.85,
+     17.95
+    ],
+    "Preload"
+   ],
+   "CableKnob-2": [
+    2.624,
+    [
+     -193.94,
+     -19.45,
+     21.95
+    ],
+    "Preload"
+   ]
+  }
+ },
+ "N4w": {
+  "added_volume_mm3_half": 988.8,
+  "n_points": 52899,
+  "nearest": {
+   "LoadSecondaryString^PX2-1": [
+    0.001,
+    [
+     -193.94,
+     20.95,
+     19.45
+    ],
+    "Load"
+   ],
+   "PreloadSecondaryString^PX2-1": [
+    0.001,
+    [
+     -193.14,
+     -20.65,
+     20.95
+    ],
+    "Preload"
+   ],
+   "CableKnob-2": [
+    0.737,
+    [
+     -192.94,
+     -21.05,
+     21.95
+    ],
+    "Load"
+   ],
+   "CableKnob-1": [
+    0.748,
+    [
+     -192.94,
+     20.95,
+     21.95
+    ],
+    "Preload"
+   ],
+   "M3x35-23-2": [
+    1.174,
+    [
+     -196.54,
+     15.55,
+     17.95
+    ],
+    "Load"
+   ],
+   "SliderBody_OutPlateV2-1": [
+    1.277,
+    [
+     -199.94,
+     13.75,
+     17.95
+    ],
+    "Preload"
+   ]
+  }
+ }
+}

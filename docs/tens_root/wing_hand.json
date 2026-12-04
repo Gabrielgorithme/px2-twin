@@ -1,0 +1,88 @@
+{
+ "a (today wing)": {
+  "P_to_slot_wall_mm": 0.01,
+  "brace": {
+   "phi_deg": 120.0,
+   "net_w": 9.45,
+   "axial": 20.2,
+   "in_plane_at_P": 4.9,
+   "plate_bending": 107.9,
+   "sigma_P": 133.0,
+   "segments": [
+    [
+     -10.51,
+     -5.94
+    ],
+    [
+     0.01,
+     4.89
+    ]
+   ],
+   "FE_per_kN": 255.0,
+   "FE_over_nominal": 1.92
+  },
+  "rear stop": {
+   "phi_deg": 114.0,
+   "net_w": 9.34,
+   "axial": 20.9,
+   "in_plane_at_P": 2.4,
+   "plate_bending": 112.1,
+   "sigma_P": 135.4,
+   "segments": [
+    [
+     -10.32,
+     -5.76
+    ],
+    [
+     0.01,
+     4.8
+    ]
+   ],
+   "FE_per_kN": 226.3,
+   "FE_over_nominal": 1.67
+  }
+ },
+ "c (new wing, N4)": {
+  "P_to_slot_wall_mm": 0.0,
+  "brace": {
+   "phi_deg": 165.0,
+   "net_w": 9.62,
+   "axial": 16.6,
+   "in_plane_at_P": 4.3,
+   "plate_bending": 89.0,
+   "sigma_P": 109.9,
+   "segments": [
+    [
+     -20.66,
+     -15.65
+    ],
+    [
+     -0.0,
+     4.62
+    ]
+   ],
+   "FE_per_kN": 300.9,
+   "FE_over_nominal": 2.74
+  },
+  "rear stop": {
+   "phi_deg": 163.0,
+   "net_w": 10.08,
+   "axial": 12.0,
+   "in_plane_at_P": 5.2,
+   "plate_bending": 64.1,
+   "sigma_P": 81.2,
+   "segments": [
+    [
+     -20.43,
+     -14.93
+    ],
+    [
+     -0.0,
+     4.58
+    ]
+   ],
+   "FE_per_kN": 273.2,
+   "FE_over_nominal": 3.36
+  }
+ }
+}
