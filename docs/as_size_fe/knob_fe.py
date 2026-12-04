@@ -41,10 +41,12 @@ LIP = (6.44, 3.06)  # thinnest point on the groove side
 # at about 0.6). L1/L2: half model (symmetry plane y 0, the loads are symmetric about it), fine zone only in the
 # loaded back sector (within 50 deg of -x): lip 0.1, then the countersink's lower edge ring 0.15 -> 0.075.
 LEVELS = {0: (0.4, 0.2, None, False), 1: (0.4, 0.1, 0.15, True), 2: (0.4, 0.1, 0.075, True)}
+# L2 also adds a ball h 0.05 (radius 0.6) at the L1 lip peak, knob frame (-6.35, 0, 2.96): the lip halving 0.1 -> 0.05
+LIP_BALL = {2: (-6.35, 0.0, 2.96, 0.6, 0.05)}
 SECTOR = "Max(0, Max(x, Abs(y) - 1.19*Abs(x)))"  # 0 inside the back sector, distance-like outside
 
 
-def build(h_far, h_lip, h_corner=None, half=False):
+def build(h_far, h_lip, h_corner=None, half=False, lip_ball=None):
     import gmsh
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
@@ -72,6 +74,11 @@ def build(h_far, h_lip, h_corner=None, half=False):
     e1 = f.add("MathEval")
     f.setString(e1, "F", f"Min({h_far}, {h_lip} + 0.3*Max(0, Max(4.6 - Sqrt(x*x+y*y), 1.6 - z)) + 0.3*{sec})")
     ids = [e1]
+    if lip_ball:
+        bx, by, bz, br, bh = lip_ball
+        e3 = f.add("MathEval")
+        f.setString(e3, "F", f"Min({h_far}, {bh} + 0.3*Max(0, Sqrt((x-({bx}))^2+(y-({by}))^2+(z-({bz}))^2)-{br}))")
+        ids.append(e3)
     if h_corner:
         e2 = f.add("MathEval")
         f.setString(e2, "F", f"Min({h_far}, {h_corner} + 0.3*Max(0, Sqrt((Sqrt(x*x+y*y)-3.2)^2+(z-0.9)^2) - 0.6) + 0.3*{sec})")
@@ -93,7 +100,7 @@ def run(level, r_head=5.9):
     t0 = time.time()
     h_far, h_lip, h_corner, half = LEVELS[level]
     FT = 500.0 if half else 1000.0  # load on the model per kN of total (half model: half of it)
-    mesh = build(h_far, h_lip, h_corner, half)
+    mesh = build(h_far, h_lip, h_corner, half, LIP_BALL.get(level))
     X = mesh.nodes
     faces = fe.boundary_faces(mesh)
     xc = fe3d.face_centroids(mesh, faces)

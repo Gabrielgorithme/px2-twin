@@ -43,6 +43,10 @@ TIP_DIRS = {"brace": (83.237, 78.834, 114.644), "full draw": (371.057, 561.415, 
 
 LEVELS = {0: dict(h_far=1.0, h_wall=0.4, balls=[]), 1: dict(h_far=1.0, h_wall=0.4, h_ball=0.2),
           2: dict(h_far=1.0, h_wall=0.4, h_ball=0.1)}
+# balls (x, y, z, radius) at the L0b peaks: the half-bore blind-end corner next to the tension wall, the tab edge,
+# the tension wall's exit corners at the tab and at the spacer
+BALLS = [(12.1, -5.3, -9.0, 1.2), (8.2, -5.1, -9.0, 1.2), (6.0, -7.5, -17.0, 1.0), (18.9, -2.6, 15.2, 1.0),
+         (19.0, -4.0, -6.5, 1.2)]
 
 
 def split(kind):
@@ -96,6 +100,8 @@ REGIONS = {
     "bore zone (r < 3.6 about the pin)": lambda X: (np.hypot(X[:, 0] - 10, X[:, 1] + 7.743) <= 3.6) & (X[:, 2] < -8.9),
     "end wall and its corners (x < 4.0)": lambda X: X[:, 0] < 4.0,
     "compression wall (y > 2.5)": lambda X: X[:, 1] > 2.5,
+    "tension wall as a plate, away from the half-bore (z -7..14.8, x 4..20)": lambda X: (X[:, 1] < -2.5) & (X[:, 1] > -5.6) & (X[:, 0] > 4.0) & (X[:, 2] > -7.0) & (X[:, 2] < 14.8),
+    "half-bore blind-end corner (z -9.6..-8.4, r 2.9..4.2)": lambda X: (X[:, 2] > -9.6) & (X[:, 2] < -8.4) & (np.hypot(X[:, 0] - 10, X[:, 1] + 7.743) > 2.9) & (np.hypot(X[:, 0] - 10, X[:, 1] + 7.743) < 4.2),
 }
 
 
@@ -125,7 +131,8 @@ def run(level, balls=None):
     # free modes left by a frictionless pin: translation along z and rotation about the pin axis -> pin u_z of the
     # bore nodes' mean... simplest: u_z = 0 on the bore's end face nodes (z -17 plane within r < 3.6, a few nodes)
     # and u_x at one node far from everything on the symmetry of the load (reaction checked ~0)
-    zfix = np.where((np.abs(X[:, 2] + 17.0) < 1e-6) & (np.hypot(X[:, 0] - PIN[0], X[:, 1] - PIN[1]) < 4.0))[0]
+    # one node in z (the applied z resultant is 0; L0b fixed a patch at the bore mouth and made a fixity-edge peak)
+    zfix = np.array([int(np.argmin(np.linalg.norm(X[: mesh.n_corner] - np.array([19.5, -7.5, -17.0]), axis=1)))])
     j = int(np.argmin(np.linalg.norm(X[: mesh.n_corner] - np.array([10.0, 0.0, 22.58]), axis=1)))
     fixed = np.unique(np.r_[3 * zfix + 2, 3 * j])
     solve = make_solver(K, fixed, X)
@@ -170,7 +177,7 @@ def run(level, balls=None):
 
 if __name__ == "__main__":
     lvl = int(sys.argv[1])
-    balls = json.loads(sys.argv[2]) if len(sys.argv) > 2 else None
+    balls = json.loads(sys.argv[2]) if len(sys.argv) > 2 else (BALLS if lvl > 0 else None)
     r = run(lvl, balls)
     append_jsonl(HERE / "clamp_fe.jsonl", r)
     print(lvl, r["n_tet"], r["secs"], r["peak_mem_GB"], r["n_faces"])
