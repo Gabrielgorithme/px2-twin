@@ -35,7 +35,7 @@ export class CarriageSection extends Section2D {
     const xR = pose.origin_B[0], zR = pose.origin_B[2];
     const xF = xR + cg.dx, zF = cg.zF;
     const hw = ps.slot_width_mm / 2;
-    this.fit({ a0: xR + cg.dx / 2 - 30, a1: xR + cg.dx / 2 + 30, b0: zR - hw - 5, b1: zF + hw + 9 }, { x: 6, y: 6, w: this.w - 12, h: this.h - 6 - 34 });
+    this.fit({ a0: xR + cg.dx / 2 - 30, a1: xR + cg.dx / 2 + 30, b0: zR - hw - 5, b1: zF + hw + 9 }, { x: 6, y: 26, w: this.w - 12, h: this.h - 26 - 34 });
     this.clip();
     const V = this.view;
     // plates (hatched, world-anchored), the two slots cut out (carriage_statics' slot width), rear slot end from CAD
@@ -91,12 +91,12 @@ export class CarriageSection extends Section2D {
     else if (worst[0] > lim.w300_static_limit_MPa) { vt = `NO-GO now: ${worst[1]} flank ${fmt(worst[0], 1)} MPa, over the ${fmt(lim.w300_static_limit_MPa, 0)} MPa static limit`; vc = "#c62828"; }
     else if (worst[0] > lim.flank_pressure_target_MPa) { vt = `Over target now: ${worst[1]} flank ${fmt(worst[0], 1)} MPa (target ${fmt(lim.flank_pressure_target_MPa, 0)})`; vc = "#a86500"; }
     else { vt = `GO now: worst flank ${fmt(worst[0], 2)} MPa (${worst[1]}), target ${fmt(lim.flank_pressure_target_MPa, 0)}, limit ${fmt(lim.w300_static_limit_MPa, 0)}`; vc = "#2e7d32"; }
-    g.font = SANS_S; const vw = g.measureText(vt).width;
-    g.fillStyle = "rgba(255,255,255,0.95)"; g.fillRect(this.area.x + 2, this.area.y + 2, vw + 14, 16);
-    g.fillStyle = vc; g.fillRect(this.area.x + 2, this.area.y + 2, 4, 16);
-    this.text(vt, this.area.x + 10, this.area.y + 14, { col: vc, font: SANS_S });
     this.axisTicks(10, "x mm");
     this.unclip();
+    g.font = SANS_S; const vw = g.measureText(vt).width;
+    g.fillStyle = "rgba(255,255,255,0.95)"; g.fillRect(6, 4, vw + 14, 18);
+    g.fillStyle = vc; g.fillRect(6, 4, 4, 18);
+    this.text(vt, 14, 17, { col: vc, font: SANS_S });
     const ck = (id) => this.checks.find((c) => c.id === id);
     const run = ck("carriage_flank_pressure"), stop = ck("carriage_flank_pressure_rear_stop");
     const cs = (c, lab) => (c ? `${lab} ${c.status} ${fmt(c.value, 1)}/${fmt(c.limit, 0)}` : "");

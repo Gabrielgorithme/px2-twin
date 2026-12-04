@@ -194,6 +194,16 @@ body.ws.present-169 #w-v, body.ws.present-169 #w-link, body.ws.present-169 #w-ig
 body.ws.present #ws-matrix { display: none; }
 body.ws.present.focus-matrix #ws-matrix { display: flex; }
 
+/* 16:9 shot view (?present=shot): the 3D view, string and cable tension, bolt speed, the energy split and the table */
+body.ws.present-shot .wsgrid { grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 280px;
+  grid-template-areas: "view view view shot" "view view view v" "energy energy matrix matrix"; }
+body.ws.present-shot .col, body.ws.present-shot .mech-row { display: contents; }
+body.ws.present-shot #w-view { grid-area: view; } body.ws.present-shot #w-shot { grid-area: shot; } body.ws.present-shot #w-v { grid-area: v; }
+body.ws.present-shot #ws-energy { grid-area: energy; } body.ws.present-shot #ws-matrix { grid-area: matrix; display: flex; }
+body.ws.present-shot #w-draw, body.ws.present-shot #w-hand, body.ws.present-shot #w-strain, body.ws.present-shot #w-latch,
+body.ws.present-shot #w-igl, body.ws.present-shot #w-sec, body.ws.present-shot #w-link, body.ws.present-shot #w-carr,
+body.ws.present-shot #w-pins, body.ws.present-shot #w-cam { display: none; }
+
 /* 4:5 crop (1080 x 1350): the 3D view, the trigger and carriage sections, the traces */
 body.ws.present-45 .wsgrid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) 290px 240px;
   grid-template-areas: "view view" "sec carr" "pins cam"; }
@@ -227,7 +237,11 @@ body.ws.record .ws-raw, body.ws.record #tl-chips { display: none; }
   .ws-headline { margin-left: 0; width: 100%; overflow-x: auto; }
   .toolstrip { flex-wrap: wrap; }
   .tg-status { display: none; }
-  .wsgrid { display: block; padding: 4px; }
+  .wsgrid { display: flex; flex-direction: column; padding: 4px; }
+  .col-center { order: 1; } .col-side { order: 2; } .col-plots { order: 3; }
+  .ws-shot-row { display: none; }
+  body.ws.shot-open .ws-shot-row { display: block; max-height: 45vh; overflow: auto; }
+  .ws-shot-toggle { display: inline-block !important; }
   .col, .mech-row { display: block; }
   .win { margin-bottom: 6px; }
   .col-plots .win, .mech-row .win, .col-side .win { height: 240px; }
@@ -244,3 +258,4 @@ body.ws.record .ws-raw, body.ws.record #tl-chips { display: none; }
   .col-plots { display: grid; grid-template-rows: none; }
   .win-energy, .win-matrix { height: auto !important; }
 }
+.ws-shot-toggle { display: none; }

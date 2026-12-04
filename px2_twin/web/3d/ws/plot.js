@@ -295,7 +295,13 @@ export class Plot {
         g.beginPath(); g.moveTo(Math.round(x) + 0.5, T); g.lineTo(Math.round(x) + 0.5, B); g.stroke();
       }
     }
-    let row = 0;
+    // tag rows: each tag wants to sit 10 px above its dot; tags are kept 15 px apart and inside the plot
+    const vis = (c.dots || []).filter((d) => { const x = this.X(d.x), y = this.Y(d.y); return !(x < L - 2 || x > R + 2 || y < T - 2 || y > B + 2); });
+    const tagged = vis.filter((d) => d.text).map((d) => ({ d, ty: this.Y(d.y) - 10 })).sort((a, b) => a.ty - b.ty);
+    for (let k = 0; k < tagged.length; k++) tagged[k].ty = Math.max(T + 8 + 15 * k, k ? Math.max(tagged[k].ty, tagged[k - 1].ty + 15) : tagged[k].ty);
+    const over = tagged.length ? tagged[tagged.length - 1].ty - (B - 8) : 0;
+    if (over > 0) for (const t of tagged) t.ty -= over;
+    const tyOf = new Map(tagged.map((t) => [t.d, t.ty]));
     for (const d of c.dots || []) {
       const x = this.X(d.x);
       const y = this.Y(d.y);
@@ -307,11 +313,10 @@ export class Plot {
         const tw = g.measureText(d.text).width;
         const right = x + 10 + tw < R;
         const tx = right ? x + 8 : x - 8 - tw;
-        const ty = Math.max(T + 8, Math.min(B - 8, y - 10 - row * 15));
+        const ty = tyOf.get(d) ?? y - 10;
         g.fillStyle = "#ffffff"; g.fillRect(tx - 3, ty - 7, tw + 6, 14);
         g.strokeStyle = "#9aa1aa"; g.lineWidth = 1; g.strokeRect(tx - 2.5, ty - 6.5, tw + 5, 13);
         g.fillStyle = THEME.ink; g.textAlign = "left"; g.fillText(d.text, tx, ty);
-        row++;
       }
     }
   }

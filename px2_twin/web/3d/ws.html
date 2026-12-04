@@ -131,6 +131,7 @@
       <button type="button" id="tl-next" title="next sample">▶</button>
       <select id="tl-speed" title="playback speed (u is a presentation scale, not time)"></select>
       <label class="tl-loop" title="loop the cycle"><input type="checkbox" id="tl-loop" checked> loop</label>
+      <button type="button" class="ws-shot-toggle" id="ws-shot-toggle" title="shot controls and phases">Shot ▾</button>
     </div>
     <div class="tl-track">
       <div id="tl-bands"></div>
@@ -157,6 +158,7 @@
 <script type="module" src="/web/3d/viewer.js"></script>
 <script type="module" src="/web/3d/ws/workstation.js"></script>
 <script>
+document.getElementById("ws-shot-toggle").addEventListener("click", () => document.body.classList.toggle("shot-open"));
 document.querySelectorAll(".drawer-btn").forEach((b) => b.addEventListener("click", () => {
   document.body.classList.toggle(`open-${b.dataset.drawer}`);
   b.classList.toggle("on");

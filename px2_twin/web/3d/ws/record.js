@@ -38,7 +38,10 @@ export class Record {
     const rig = V.cameraRig || V.S?.rig || null;
     const get = (name, fb) => {
       try {
-        if (rig && rig.poseOf) { const p = rig.poseOf(name); return { p: [p.position.x, p.position.y, p.position.z], q: [p.target.x, p.target.y, p.target.z] }; }
+        if (rig && rig.poseOf) {
+          const p = rig.poseOf(name), a = p.pos || p.position;
+          return { p: [a.x, a.y, a.z], q: [p.target.x, p.target.y, p.target.z] };
+        }
       } catch (e) { /* fall back */ }
       return fb;
     };
@@ -88,11 +91,21 @@ export class Record {
     const f = Math.max(0, Math.min(1, (t - t0) / (t1 - t0)));
     V.setU(lerp(u0, u1, f));
     const prev = this.shots[Math.max(0, (k < 0 ? this.shots.length - 1 : k) - 1)][4];
+    this.cutaway((cam === "trigger" && (prev === "trigger" || f > 0.35)) || (prev === "trigger" && cam !== "trigger" && f < 0.3));
     if (cam !== prev) this.setCamera(prev, cam, f / 0.6); else this.setCamera(cam, cam, 1);
     document.body.classList.toggle("focus-matrix", key === "matrix");
     this.caption(key);
     V.draw();
     return { t, u: V.S.u, key };
+  }
+
+  // the trigger close-up hides the right-side parts in front of the latch (the viewer's cut-away preset, when it has
+  // one); leaving it shows them again. The camera itself is then placed by setCamera.
+  cutaway(on) {
+    const V = this.V;
+    if (!V.setCameraPreset || on === !!this.cut) return;
+    this.cut = on;
+    V.setCameraPreset(on ? "trigger" : "hero", 0);
   }
 
   play() {
