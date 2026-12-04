@@ -23,8 +23,12 @@ Backups: `OneDrive\PX2\_backups\PX2_backup_2026-12-04_CAD-FIX_run2.zip` (before 
 - **Cam mass 16.82 → 17.34 g (+3.1 %, `measured` CAD).** Inputs that used 16.82 g (AS-SIZE, BAL moving masses, twin) are low by 0.52 g per cam. The string and cable pitch radii and path lengths do not change.
 - **Limb-tip end-cap bearing (STR-08 T3): area 147.6 → 136.5 mm², 3.7 → 4.0 MPa at 367 N** (`simulated`, hand geometry). The wall bending (AS-SIZE row 64, 15 MPa, margin 18) is unchanged. LimbClamp mass 12.764 → 12.671 g (`measured`).
 
-## Not done / open
-- `flat_mill_check` and `inventory` were not run on LimbClamp (coordinator limit after two hangs on that part). The end cap's corners were checked by hand (R2.0, axis along x); the auditor can run them on a scratch copy (`copy_to_scratch`) if wanted.
+## Detectors on LimbClamp (session 4, scratch copies, `measured`)
+`flat_mill_check(d, "all")` and `inventory` ran on scratch copies of the round-3 backup (`old_`) and the saved part (`new_`) in `C:\PX2work\cad_scratch`. No hang, live files not opened.
+- **x set-up (best axis, the one that cuts the slot and the cap): 1 FAIL before, 1 FAIL after**, the same pre-existing R3.025 axle half-bore (`Cut-Extrude1`). Zero new defects there.
+- y set-up 3 -> 6 FAIL lines, z 2 -> 5. The new lines are the two R2.0 cap corners (axis along x, so not along y or z), which is expected in a set-up the cap does not use. The y list also has one "sharp internal corner, 1.10 mm" at x 3, z 11.95. That one is a checker false positive: its two faces are the cap's +x bearing face (136.4 mm2) and the +z flat top (3.3 mm2), so the edge is convex (the solid is at x < 3, z < 11.95).
+- `inventory_diff(old, new)`: `convex R2.550 faces 1 -> 0` only. Reverse diff: +1 plane, +1 cylinder, +2 concave R2.000. Every line is intended.
+- `part_check(new)`: clean, 4509.193 mm3, 12.671 g, 7075-T6, no under-defined sketch.
 
 ## Decisions
 1. **Fillet4 restored by unsuppressing it and dropping its dead face reference, not by a new fillet.** Alternative: a new fillet on the same edges. Rejected: DESIGN_LOCK §6 (edit the originating feature, no patch). The 14 edges are the intended ones (both adjacent faces from Cut-Sweep2 or Cut-Revolve2).
