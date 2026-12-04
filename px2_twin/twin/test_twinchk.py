@@ -97,7 +97,9 @@ def test_item2_one_strain_limit_on_the_pick(pick):
     tgt = _check(res, "limb_strain_target")
     assert tgt.limit == full.limit and "TWIN-CHK" in tgt.note
     rs = _check(res, "draw_strain_rear_stop")  # past full draw: the lock judges at full draw only
-    assert rs.limit == 0.77 and rs.status == ("WARN" if rs.value > 0.77 else "PASS") and "never FAIL" in rs.note
+    assert rs.limit == 1.5 and "rear-stop fail limit" in rs.note  # the pre-TWIN-CHK fail limit, kept
+    assert rs.status == ("FAIL" if rs.value > 1.5 else ("WARN" if rs.value > 0.77 else "PASS"))
+    assert rs.margin == round(1.5 - rs.value, 3)
 
 
 def test_item2_other_presets_keep_their_rule():
