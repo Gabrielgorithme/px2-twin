@@ -1,0 +1,97 @@
+{
+ "task": "CAD-D4 (partial: stopped, SolidWorks not responding)",
+ "date": "2026-12-03",
+ "source": "SolidWorks 33.5, read through the MCP after each save (from CAD)",
+ "backup_zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-03_CAD-D4_run2.zip",
+ "frame": "plate part frame: X = -z_B, Y = x_B + 235.8867 (plate origin B(-235.8867, 0) in Load); plate sketches: horizontal = z_B, vertical = x_B + 235.8867 (sign per sketch)",
+ "saved_parts": {
+  "SliderBody_OutPlateV2": {
+   "edit": "Sketch2 (Cut-Extrude1, sear pivot hole D3): fixed centre replaced by D2 9.5901 / D3 40.454 from the plate origin; Sketch7 (old safety hole) fully defined by sketch_define (construction circle D3.1)",
+   "sear_hole_B": [
+    -195.4327,
+    9.5901
+   ],
+   "old_sear_hole_B": [
+    -195.0897,
+    14.3135
+   ],
+   "volume_mm3": [
+    7978.278,
+    7978.278
+   ],
+   "least_wall_new_sear_hole_mm": 2.834,
+   "wall_to": "Cut-Extrude4 old safety hole D3.05",
+   "inventory_diff": "clean"
+  },
+  "SliderBody_MidPlateV2": {
+   "edit": "Sketch2 (Cut-Extrude1): construction line + two fixed points + 5 mm offset replaced by 9.5901 / 40.454 from the origin; Sketch18 fully defined (sketch_define, nothing moved)",
+   "sear_hole_B": [
+    -195.4327,
+    9.5901
+   ],
+   "volume_mm3": [
+    13049.473,
+    13049.473
+   ],
+   "least_wall_new_sear_hole_mm": 2.834,
+   "inventory_diff": "clean"
+  },
+  "SliderBody_MidPlate2": {
+   "edit": "Sketch4 (Cut-Extrude3) sear hole moved as above; Sketch3 (Cut-Extrude2) front arc D1 5 -> 7 (R2.5 -> R3.5, wall around the nut bore 1.0 -> 2.0); Sketch1 and Sketch7 fully defined (sketch_define; Sketch1 got 4 dimensions on two isolated points and one on a free construction line, flagged by the tool)",
+   "sear_hole_B": [
+    -195.4327,
+    9.5901
+   ],
+   "front_arc_R_mm": [
+    2.5,
+    3.5
+   ],
+   "nut_bore_wall_mm": 2.0,
+   "nut_bore_to_rearstop_relief_mm": 3.55,
+   "volume_mm3": [
+    8211.848,
+    8265.02
+   ],
+   "flat_mill_check_z": "no items",
+   "inventory_diff": "convex R2.500 face -> R3.500 (intended)"
+  },
+  "MirrorSliderBody_OutPlateV2": {
+   "edit": "Boss-Extrude1 (Sketch1: three D2.5 M3 thread-minor rings filling the mirrored D3 pivot holes) deleted: pins replace the screws, all pivot holes D3 through",
+   "volume_mm3": [
+    7991.237,
+    7978.278
+   ],
+   "inventory_diff": "concave R1.250 faces 3 -> 0 (intended)"
+  },
+  "MirrorSliderBody_MidPlateV2": {
+   "edit": "none (follows the master)",
+   "volume_mm3": [
+    13049.473,
+    13049.473
+   ]
+  },
+  "TriggerPivotPin (new, Components)": {
+   "geometry": "D3.000 x 24 mid-plane on Front Plane, chamfers 0.3x45 both ends",
+   "volume_mm3": 168.854,
+   "mass_g": 1.3,
+   "material": "Alloy Steel",
+   "description": "D3 h6 x 24 through-hardened, bonded Loctite 638 in H7 plate bores (TRIG-HW 5.1/8.1)"
+  }
+ },
+ "pivot_holes_B_after": {
+  "nut": [
+   -185.9867,
+   16.0
+  ],
+  "sear": [
+   -195.4327,
+   9.5901
+  ],
+  "trigger": [
+   -215.8867,
+   6.0
+  ]
+ },
+ "not_saved": "A. Slider (M3x35-23-1/2/3 removed, Parallel6/7 deleted, pose mates) and PX2: SolidWorks hung on the first pose mate; nothing in either assembly was saved",
+ "positions_before": "211 components in Load and Preload, scratch only (not committed): the assemblies were not saved, so the files on disk hold the pre-task positions except where a mate follows a moved hole face"
+}
