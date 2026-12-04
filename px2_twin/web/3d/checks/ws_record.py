@@ -17,13 +17,12 @@ import base64
 import json
 import subprocess
 import sys
-import tempfile
 import time
-import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from render_checks import BROWSERS, CDP, QUIET_FLAGS, REPO, free_port, wait_http  # noqa: E402
+from browser_life import Headless, leftovers  # noqa: E402
+from render_checks import BROWSERS, QUIET_FLAGS, wait_http  # noqa: E402
 
 
 def main(argv=None) -> int:
@@ -45,14 +44,9 @@ def main(argv=None) -> int:
     if not exe:
         print("no Edge/Chrome found", file=sys.stderr)
         return 3
-    (REPO / "scratch").mkdir(exist_ok=True)
-    prof = tempfile.mkdtemp(prefix="px2rec_", dir=str(REPO / "scratch"))
-    dport = free_port()
     gpu = (["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] if a.backend == "swiftshader"
            else ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"])
-    br = subprocess.Popen([exe, "--headless=new", f"--remote-debugging-port={dport}", f"--user-data-dir={prof}", *gpu,
-                           "--hide-scrollbars", *QUIET_FLAGS, f"--window-size={W},{H}", "--no-first-run", "about:blank"],
-                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    hb = Headless(exe, W, H, gpu, QUIET_FLAGS, tag="px2rec_")
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     fdir = Path(a.frames_dir) if a.frames_dir else None
@@ -61,17 +55,14 @@ def main(argv=None) -> int:
     enc = None
     try:
         wait_http(f"{a.url}/web/3d/ws.html")
-        wait_http(f"http://127.0.0.1:{dport}/json/version")
-        page = next(t for t in json.loads(urllib.request.urlopen(f"http://127.0.0.1:{dport}/json").read())
-                    if t["type"] == "page")
-        c = CDP(page["webSocketDebuggerUrl"])
+        c = hb.page()
         c.call("Page.enable")
         c.call("Runtime.enable")
         c.call("Emulation.setDeviceMetricsOverride", width=W, height=H, deviceScaleFactor=1, mobile=False)
         c.keep_visible()
         rec = "record=45" if a.format == "45" else "record"
         c.goto(f"{a.url}/web/3d/ws.html?build={a.build}&{rec}&grab")
-        c.wait("document.body && document.body.dataset.wsReady === '1' && window.PX2WS && PX2WS.record", 300)
+        c.wait("!!(document.body && document.body.dataset.wsReady === '1' && window.PX2WS && PX2WS.record)", 300)
         c.wait("document.body.dataset.wsDense === '1'", 120)
         time.sleep(1.0)
         T = a.seconds or c.js("PX2WS.record.T")
@@ -97,7 +88,10 @@ def main(argv=None) -> int:
     finally:
         if enc and enc.poll() is None:
             enc.kill()
-        br.terminate()
+        hb.close()  # Browser.close, then kill this profile's whole process tree
+    left = leftovers("px2rec_")
+    if left:
+        print(json.dumps({"warning": "capture browsers still alive", "pids": left}), file=sys.stderr)
     return 0
 
 

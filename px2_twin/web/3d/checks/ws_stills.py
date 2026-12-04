@@ -13,16 +13,14 @@ from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 import sys
-import tempfile
 import time
-import urllib.request
 from pathlib import Path
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from render_checks import BROWSERS, CDP, QUIET_FLAGS, REPO, free_port, wait_http  # noqa: E402
+from browser_life import Headless, leftovers  # noqa: E402
+from render_checks import BROWSERS, QUIET_FLAGS, REPO, wait_http  # noqa: E402
 
 
 def parse_shot(spec: str) -> dict:
@@ -66,21 +64,13 @@ def main(argv=None) -> int:
     if not exe:
         print("no Edge/Chrome found", file=sys.stderr)
         return 3
-    (REPO / "scratch").mkdir(exist_ok=True)
-    prof = tempfile.mkdtemp(prefix="px2ws_", dir=str(REPO / "scratch"))
-    dport = free_port()
     gpu = (["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] if a.backend == "swiftshader"
            else ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"])
-    br = subprocess.Popen([exe, "--headless=new", f"--remote-debugging-port={dport}", f"--user-data-dir={prof}", *gpu,
-                           "--hide-scrollbars", *QUIET_FLAGS, f"--window-size={W},{H}", "--no-first-run", "about:blank"],
-                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     results = []
-    try:
+    # one browser for the whole batch of shots; closed with its process tree whatever happens (browser_life)
+    with Headless(exe, W, H, gpu, QUIET_FLAGS, tag="px2ws_") as hb:
         wait_http(f"{a.url}/web/3d/ws.html")
-        wait_http(f"http://127.0.0.1:{dport}/json/version")
-        page = next(t for t in json.loads(urllib.request.urlopen(f"http://127.0.0.1:{dport}/json").read())
-                    if t["type"] == "page")
-        c = CDP(page["webSocketDebuggerUrl"])
+        c = hb.page()
         c.call("Page.enable")
         c.call("Runtime.enable")
         c.call("Emulation.setDeviceMetricsOverride", width=W, height=H, deviceScaleFactor=a.scale, mobile=False)
@@ -104,8 +94,9 @@ def main(argv=None) -> int:
             info = c.js("({u: PX2V.S.u, sample: PX2V.sampleIndex()})")
             results.append({"shot": sh["name"], "file": str(path), "bytes": path.stat().st_size, **info, "errors": errs})
             print(json.dumps(results[-1]))
-    finally:
-        br.terminate()
+    left = leftovers("px2ws_")
+    if left:
+        print(json.dumps({"warning": "capture browsers still alive", "pids": left}), file=sys.stderr)
     return 0
 
 

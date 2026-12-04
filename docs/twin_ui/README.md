@@ -74,6 +74,9 @@ The 4:5 and 16:9 presentation modes and the record tour use the same windows.
 - `px2_twin/web/3d/checks/ws_stills.py`: screenshots of the page at any sample, size and mode (hero stills, reviews).
 - `px2_twin/web/3d/checks/ws_record.py`: renders the record tour to an MP4 frame by frame (deterministic, any fps),
   16:9 or 4:5, H.264, muted.
+- `px2_twin/web/3d/checks/browser_life.py`: the one headless browser both scripts use. It is closed with its whole
+  process tree (found by its own profile folder) even when a capture fails; `leftovers("px2")` lists any capture
+  browser still alive. Run one capture script at a time (one browser, about 0.5 GB).
 - `tests/test_twin_ui.py`: the read-only routes copy the build's data, the cam frame matches the payload's
   tangent points, the audit lines parse, and the routes answer 202 while the build warms.
 
