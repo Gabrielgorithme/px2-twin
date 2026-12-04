@@ -199,7 +199,7 @@ function renderContour(i) {
     <div class="cbar"><div class="cbands">${bands}</div><div class="cticks">${ticks}</div></div>
     <div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span><span><i class="sw" style="background:${NO_MODEL}"></i>no model</span><span><i class="sw" style="background:${NO_VALUE}"></i>no value now</span></div>
     <div class="cmax">${best ? `max ${fmt(best[1].u, 2)} ${best[0].replace(/_/g, " ")}${typeof best[1].held_from === "number" ? " (held)" : ""}` : "no load value at this sample"}</div>
-    ${nHeld ? `<div class="cheld" title="The pose is a little past the end of a simulation's table (rear-stop over-travel): the payload has no load here, so each part keeps its last value. Never interpolated.">held: ${nHeld} part${nHeld > 1 ? "s" : ""} keep their colour from sample ${Math.max(...Object.values(eff).filter((v) => v && typeof v.held_from === "number").map((v) => v.held_from)) + 1} (outside the sim's table)</div>` : ""}`;
+    `;  // held line removed from the legend (Gabriel 12-04); a part's own readout still says when it is held
 }
 
 // ------------------------------------------------------------------ cursor: one payload sample everywhere
