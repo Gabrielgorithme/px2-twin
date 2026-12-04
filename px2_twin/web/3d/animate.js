@@ -1,0 +1,666 @@
+// TWIN-7: the CAD parts move with the simulation.
+//
+// The mesh is baked at the CAD Load pose. The part map (twin/partmap_<mesh>.json, TWIN-3) gives,
+// for every moving part, its contract pose in the mesh (`cad_pose`). At a cycle sample:
+//   - rigid parts: nodes move by T = pose(u) o cad_pose^-1 (px2_twin/core/cycle.py place_rigid
+//     conventions: right-handed rotation angle_deg about axis_B through origin_B);
+//   - limbs: every vertex keeps its arc-length station on the CAD limb's own centreline and its
+//     offset from it; the free length is re-placed on the contract's limb shape, the clamped root
+//     (station <= the contract's first point) stays where it is, the straight tip beyond the
+//     elastica end rides the limb-tip pose;
+//   - strings and cables: the CAD bodies are hidden; tubes are drawn along the contract shapes with
+//     the CAD cord diameters.
+// A pose or shape the contract does not give at a sample is held from the last sample that gave it
+// (marked "held"); a part with no pose before that stays at its CAD pose. Between two samples of one
+// segment the pose is blended (origin and angle linearly) for drawing only; across a segment or a
+// gap edge nothing is blended, so the contract's seams stay jumps. The viewer computes no physics.
+import * as THREE from "three";
+
+export const AMBER = 0xf5a524; // the assumed colour of the overlays (overlays.js NOT_SIM_COLOUR)
+const isSim = (b) => b === "sim" || b === "derived";
+
+// ------------------------------------------------------------------ rigid maths
+// Matrix of a contract pose: x -> origin + R(axis, angle) x.
+export function poseMatrix(pose) {
+  const ax = new THREE.Vector3(...pose.axis_B).normalize();
+  const m = new THREE.Matrix4().makeRotationAxis(ax, THREE.MathUtils.degToRad(pose.angle_deg));
+  m.setPosition(pose.origin_B[0], pose.origin_B[1], pose.origin_B[2]);
+  return m;
+}
+
+// T = pose(u) o cad_pose^-1: moves a mesh point from the CAD Load pose to the pose at u.
+export function deltaMatrix(pose, cadPose) {
+  return poseMatrix(pose).multiply(poseMatrix(cadPose).invert());
+}
+
+function blendPose(a, b, t) {
+  let da = b.angle_deg - a.angle_deg;
+  if (da > 180) da -= 360;
+  else if (da < -180) da += 360;
+  return {
+    origin_B: a.origin_B.map((v, k) => v + (b.origin_B[k] - v) * t),
+    axis_B: a.axis_B,
+    angle_deg: a.angle_deg + da * t,
+    basis: t < 0.5 ? a.basis : b.basis,
+  };
+}
+
+// ------------------------------------------------------------------ polylines
+function cumLen(pts) {
+  const L = [0];
+  for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return L;
+}
+
+// closest point of (x, y) on a 2D polyline: station s, signed offset n (left normal), distance d
+function project2(pts, L, x, y) {
+  let best = { d: Infinity, s: 0, n: 0 };
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const ax = pts[i][0], ay = pts[i][1];
+    const ex = pts[i + 1][0] - ax, ey = pts[i + 1][1] - ay;
+    const l2 = ex * ex + ey * ey;
+    if (l2 < 1e-18) continue;
+    let t = ((x - ax) * ex + (y - ay) * ey) / l2;
+    t = Math.max(0, Math.min(1, t));
+    const qx = ax + t * ex, qy = ay + t * ey;
+    const d = Math.hypot(x - qx, y - qy);
+    if (d < best.d) {
+      const l = Math.sqrt(l2);
+      best = { d, s: L[i] + t * l, n: ((x - qx) * -ey + (y - qy) * ex) / l };
+    }
+  }
+  return best;
+}
+
+// Unit tangents at the nodes of a 2D polyline (mean of the two adjacent segments).
+function nodeTangents(pts) {
+  const n = pts.length;
+  const seg = [];
+  for (let i = 0; i + 1 < n; i++) {
+    const dx = pts[i + 1][0] - pts[i][0], dy = pts[i + 1][1] - pts[i][1];
+    const l = Math.hypot(dx, dy) || 1;
+    seg.push([dx / l, dy / l]);
+  }
+  const t = [];
+  for (let i = 0; i < n; i++) {
+    const a = seg[Math.max(0, i - 1)], b = seg[Math.min(n - 2, i)];
+    const x = a[0] + b[0], y = a[1] + b[1];
+    const l = Math.hypot(x, y) || 1;
+    t.push([x / l, y / l]);
+  }
+  return t;
+}
+
+// Point and unit normal at station s of a 2D polyline (position linear, tangent blended per segment).
+function along(pts, L, T, s) {
+  const n = pts.length;
+  let i = 0;
+  if (s >= L[n - 1]) i = n - 2;
+  else while (i < n - 2 && L[i + 1] < s) i++;
+  const l = L[i + 1] - L[i] || 1;
+  const t = (s - L[i]) / l; // may leave [0, 1] only at the ends (clamped by the caller)
+  const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t;
+  const y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t;
+  const tc = Math.max(0, Math.min(1, t));
+  let tx = T[i][0] + (T[i + 1][0] - T[i][0]) * tc;
+  let ty = T[i][1] + (T[i + 1][1] - T[i][1]) * tc;
+  const tl = Math.hypot(tx, ty) || 1;
+  tx /= tl;
+  ty /= tl;
+  return [x, y, -ty, tx];
+}
+
+// ------------------------------------------------------------------ limb rig
+// Mesh section by the plane z = zc: segments chained into loops, the longest returned (2D).
+function sectionLoop(geom, zc) {
+  const pos = geom.attributes.position.array;
+  const idx = geom.index ? geom.index.array : null;
+  const nTri = idx ? idx.length / 3 : pos.length / 9;
+  const key = (p) => `${p[0].toFixed(4)},${p[1].toFixed(4)}`;
+  const adj = new Map();
+  const add = (a, b) => {
+    const ka = key(a), kb = key(b);
+    if (ka === kb) return;
+    if (!adj.has(ka)) adj.set(ka, { p: a, n: [] });
+    if (!adj.has(kb)) adj.set(kb, { p: b, n: [] });
+    adj.get(ka).n.push(kb);
+    adj.get(kb).n.push(ka);
+  };
+  for (let f = 0; f < nTri; f++) {
+    const v = [0, 1, 2].map((k) => (idx ? idx[3 * f + k] : 3 * f + k));
+    const P = v.map((i) => [pos[3 * i], pos[3 * i + 1], pos[3 * i + 2]]);
+    const d = P.map((p) => p[2] - zc);
+    const cut = [];
+    for (let k = 0; k < 3; k++) {
+      const a = P[k], b = P[(k + 1) % 3], da = d[k], db = d[(k + 1) % 3];
+      if ((da < 0 && db > 0) || (da > 0 && db < 0)) {
+        const t = da / (da - db);
+        cut.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+      }
+    }
+    if (cut.length === 2) add(cut[0], cut[1]);
+  }
+  const seen = new Set();
+  let bestLoop = [];
+  for (const k0 of adj.keys()) {
+    if (seen.has(k0)) continue;
+    const loop = [];
+    let prev = null;
+    let cur = k0;
+    while (cur && !seen.has(cur)) {
+      seen.add(cur);
+      const node = adj.get(cur);
+      loop.push(node.p);
+      const nxt = node.n.find((x) => x !== prev && !seen.has(x));
+      prev = cur;
+      cur = nxt;
+    }
+    if (loop.length > bestLoop.length) bestLoop = loop;
+  }
+  return bestLoop;
+}
+
+// The CAD limb's centreline in the section plane: the loop is split at its two ends (extreme
+// along the root -> tip chord) into its two long sides; each vertex of one side is paired with
+// its closest point on the other; the midpoints of pairs at the limb thickness form the line.
+export function cadCentreline(loop, root, tip) {
+  const dx = tip[0] - root[0], dy = tip[1] - root[1];
+  const dl = Math.hypot(dx, dy);
+  const ux = dx / dl, uy = dy / dl;
+  const pr = loop.map((p) => p[0] * ux + p[1] * uy);
+  const iMin = pr.indexOf(Math.min(...pr));
+  const iMax = pr.indexOf(Math.max(...pr));
+  const n = loop.length;
+  const A = [];
+  for (let i = iMin; ; i = (i + 1) % n) {
+    A.push(loop[i]);
+    if (i === iMax) break;
+  }
+  const B = [];
+  for (let i = iMax; ; i = (i + 1) % n) {
+    B.push(loop[i]);
+    if (i === iMin) break;
+  }
+  B.reverse();
+  const LB = cumLen(B);
+  const pairs = A.map((p) => {
+    const q = project2(B, LB, p[0], p[1]);
+    return { p, d: q.d };
+  });
+  const ds = pairs.map((x) => x.d).sort((a, b) => a - b);
+  const thick = ds[Math.floor(ds.length / 2)];
+  const mid = [];
+  for (const { p, d } of pairs) {
+    if (Math.abs(d - thick) > 0.1 * thick) continue; // end faces and corners
+    // closest point on B again (the midpoint of p and it)
+    let best = null;
+    for (let i = 0; i + 1 < B.length; i++) {
+      const ax = B[i][0], ay = B[i][1], ex = B[i + 1][0] - ax, ey = B[i + 1][1] - ay;
+      const l2 = ex * ex + ey * ey;
+      if (l2 < 1e-18) continue;
+      const t = Math.max(0, Math.min(1, ((p[0] - ax) * ex + (p[1] - ay) * ey) / l2));
+      const qx = ax + t * ex, qy = ay + t * ey;
+      const dd = Math.hypot(p[0] - qx, p[1] - qy);
+      if (!best || dd < best[2]) best = [qx, qy, dd];
+    }
+    const m = [(p[0] + best[0]) / 2, (p[1] + best[1]) / 2];
+    if (!mid.length || Math.hypot(m[0] - mid[mid.length - 1][0], m[1] - mid[mid.length - 1][1]) > 1e-3) mid.push(m);
+  }
+  return { points: mid, thickness: thick };
+}
+
+// ------------------------------------------------------------------ tubes
+// Tube along a 3D polyline, rings in the plane bisecting each corner (mitre, scale capped at 2).
+function tubePositions(pts, r, radial, out) {
+  const n = pts.length;
+  const V = pts.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
+  const T = [];
+  for (let i = 0; i < n; i++) {
+    const a = i > 0 ? V[i].clone().sub(V[i - 1]).normalize() : null;
+    const b = i < n - 1 ? V[i + 1].clone().sub(V[i]).normalize() : null;
+    T.push(a && b ? a.clone().add(b).normalize() : (a || b).clone());
+    if (T[i].lengthSq() < 1e-12) T[i] = (b || a).clone();
+  }
+  // parallel-transported normal
+  let N = Math.abs(T[0].z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+  N = N.sub(T[0].clone().multiplyScalar(N.dot(T[0]))).normalize();
+  let k = 0;
+  for (let i = 0; i < n; i++) {
+    if (i > 0) {
+      N.sub(T[i].clone().multiplyScalar(N.dot(T[i])));
+      if (N.lengthSq() < 1e-12) N = Math.abs(T[i].z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+      N.sub(T[i].clone().multiplyScalar(N.dot(T[i]))).normalize();
+    }
+    const Bn = T[i].clone().cross(N).normalize();
+    let sc = 1;
+    if (i > 0 && i < n - 1) {
+      const a = V[i].clone().sub(V[i - 1]).normalize();
+      const c = Math.abs(a.dot(T[i]));
+      sc = c > 0.5 ? 1 / c : 2;
+    }
+    for (let j = 0; j < radial; j++) {
+      const th = (2 * Math.PI * j) / radial;
+      const cx = Math.cos(th) * r * sc, cy = Math.sin(th) * r * sc;
+      out[k++] = V[i].x + N.x * cx + Bn.x * cy;
+      out[k++] = V[i].y + N.y * cx + Bn.y * cy;
+      out[k++] = V[i].z + N.z * cx + Bn.z * cy;
+    }
+  }
+}
+
+function tubeGeometry(nPts, radial) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(nPts * radial * 3), 3));
+  const ix = [];
+  for (let i = 0; i + 1 < nPts; i++) {
+    for (let j = 0; j < radial; j++) {
+      const a = i * radial + j, b = i * radial + ((j + 1) % radial), c = (i + 1) * radial + j, d = (i + 1) * radial + ((j + 1) % radial);
+      ix.push(a, c, b, b, c, d);
+    }
+  }
+  g.setIndex(ix);
+  return g;
+}
+
+// ------------------------------------------------------------------ animator
+export class Animator {
+  // parts: the viewer's S.parts; byNode: S.byNode; map: the part map JSON; group: scene group for tubes
+  constructor({ map, byNode, group }) {
+    this.map = map;
+    this.byNode = byNode;
+    this.group = group;
+    this.rigid = {}; // part id -> { id, plane, cad, nodes: [part], animated, reason, M, basis, held }
+    this.limbs = {}; // shape id -> rig
+    this.tubes = {}; // shape id -> { mesh, line, n, diameter, basis, held }
+    this.payload = null;
+    this.src = {}; // pose/shape id -> per sample: index of the sample that supplies it (hold), or -1
+    this.gaps = []; // { id, kind, i0, i1, u0, u1 }: samples where the contract gives no pose / shape
+    this.state = { idx: null, held: [], notSim: [], cadPose: [] };
+    this.tubeRadial = 12;
+    this.look = "realistic";
+    for (const [id, p] of Object.entries(map.parts)) {
+      const nodes = p.nodes.map((n) => byNode[n]).filter(Boolean);
+      const plane = Math.abs(p.cad_pose?.axis_B?.[2] ?? 0) > 0.5 ? "XY" : "XZ";
+      this.rigid[id] = { id, plane, cad: p.cad_pose, nodes, animated: p.animated === true, reason: p.reason || null, M: new THREE.Matrix4(), basis: "cad", held: false };
+      for (const q of nodes) q.mesh.matrixAutoUpdate = false;
+    }
+    this.missingNodes = Object.values(map.parts).flatMap((p) => p.nodes).filter((n) => !byNode[n]);
+  }
+
+  // ---------------------------------------------------------------- setup on a payload
+  // Called when contract v1 is loaded: hold tables and limb rigs (the rig needs the contract's
+  // limb root point, the clamp exit, which is the first point of every limb shape).
+  usePayload(payload) {
+    this.payload = payload;
+    const S = payload.samples;
+    const ids = new Set();
+    for (const s of S) {
+      Object.keys(s.poses || {}).forEach((k) => ids.add(k));
+      Object.keys(s.shapes || {}).forEach((k) => ids.add(k));
+    }
+    this.src = {};
+    this.gaps = [];
+    for (const id of ids) {
+      const src = new Array(S.length).fill(-1);
+      let last = -1;
+      let gap = null;
+      for (let i = 0; i < S.length; i++) {
+        const has = !!(S[i].poses?.[id] || (S[i].shapes?.[id]?.points_B?.length >= 2 ? S[i].shapes[id] : null));
+        if (has) {
+          last = i;
+          if (gap) {
+            gap.i1 = i - 1;
+            gap.u1 = S[i - 1].u;
+            this.gaps.push(gap);
+            gap = null;
+          }
+        } else if (!gap) gap = { id, kind: S[i].poses && id in (this.rigid) ? "pose" : "shape", i0: i, u0: S[i].u };
+        src[i] = last;
+      }
+      if (gap) {
+        gap.i1 = S.length - 1;
+        gap.u1 = S[S.length - 1].u;
+        this.gaps.push(gap);
+      }
+      this.src[id] = src;
+    }
+    this.buildLimbs();
+    this.buildTubes();
+  }
+
+  pose(id, i) {
+    const j = this.src[id]?.[i] ?? -1;
+    return j >= 0 ? { pose: this.payload.samples[j].poses[id], from: j } : null;
+  }
+
+  shape(id, i) {
+    const j = this.src[id]?.[i] ?? -1;
+    return j >= 0 ? { shape: this.payload.samples[j].shapes[id], from: j } : null;
+  }
+
+  buildLimbs() {
+    const L = this.map.limbs;
+    if (!L?.shapes) return;
+    const S = this.payload.samples;
+    for (const [sid, node] of Object.entries(L.shapes)) {
+      const p = this.byNode[node];
+      const i0 = (this.src[sid] || []).findIndex((j) => j >= 0);
+      if (!p || i0 < 0) continue;
+      const side = sid.includes("left") ? "left" : "right";
+      const tipPart = this.map.parts[`limb_tip_${side}`];
+      const sh = S[i0].shapes[sid].points_B;
+      const root = [sh[0][0], sh[0][1]];
+      // root drift over the cycle: the contract's clamp exit should not move
+      let rootDrift = 0;
+      for (const s of S) {
+        const q = s.shapes?.[sid]?.points_B?.[0];
+        if (q) rootDrift = Math.max(rootDrift, Math.hypot(q[0] - root[0], q[1] - root[1]));
+      }
+      const g = p.mesh.geometry;
+      // the rig is built on the CAD positions, kept once (a second payload must not see a bent limb)
+      if (!p.P0) p.P0 = Float32Array.from(g.attributes.position.array);
+      else {
+        g.attributes.position.array.set(p.P0);
+        g.attributes.position.needsUpdate = true;
+      }
+      const b = p.info.bbox_B;
+      const zc = (b[0][2] + b[1][2]) / 2;
+      const loop = sectionLoop(g, zc);
+      const tipStart = [tipPart.cad_pose.origin_B[0], tipPart.cad_pose.origin_B[1]];
+      const cl = cadCentreline(loop, root, tipStart);
+      const C = cl.points;
+      const LC = cumLen(C);
+      const pr = project2(C, LC, root[0], root[1]);
+      const pt = project2(C, LC, tipStart[0], tipStart[1]);
+      const pos = g.attributes.position.array;
+      const P0 = p.P0;
+      const nV = pos.length / 3;
+      const st = new Float64Array(nV);
+      const off = new Float64Array(nV);
+      for (let v = 0; v < nV; v++) {
+        const q = project2(C, LC, P0[3 * v], P0[3 * v + 1]);
+        st[v] = q.s;
+        off[v] = q.n;
+      }
+      const tip = this.rigid[`limb_tip_${side}`];
+      this.limbs[sid] = {
+        sid, node, part: p, side, zc, P0, st, off, s0: pr.s, sT: pt.s, Lcad: pt.s - pr.s,
+        rootGap: pr.d, tipGap: pt.d, rootDrift, thickness: cl.thickness, centreline: C, tip,
+        nRoot: Array.from(st).filter((s) => s <= pr.s).length, nTip: Array.from(st).filter((s) => s >= pt.s).length,
+        basis: "cad", held: false, Lsim: null,
+      };
+      p.mesh.matrixAutoUpdate = false;
+    }
+  }
+
+  buildTubes() {
+    const body = this.map.string;
+    if (!body?.bodies) return;
+    for (const tb of Object.values(this.tubes)) {
+      this.group.remove(tb.mesh, tb.line);
+      tb.mesh.geometry.dispose();
+    }
+    this.tubes = {};
+    for (const b of body.bodies) {
+      const p = this.byNode[b.node];
+      if (p && body.hide) {
+        p.mesh.visible = false;
+        if (p.edges) p.edges.visible = false;
+        p.hiddenFor = "tube";
+      }
+      for (const sid of b.contract_shapes) {
+        if (!this.src[sid]) continue;
+        const mesh = new THREE.Mesh(new THREE.BufferGeometry(), this.tubeMaterial(true));
+        mesh.name = `tube:${sid}`;
+        mesh.userData = { tube: sid, role: b.role };
+        const line = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineDashedMaterial({ color: AMBER, dashSize: 3, gapSize: 2, depthTest: false, transparent: true }));
+        line.name = `tube-dash:${sid}`;
+        line.renderOrder = 5;
+        this.group.add(mesh, line);
+        this.tubes[sid] = { sid, node: b.node, role: b.role, mesh, line, n: 0, diameter: b.diameter_mm, basis: null, held: false, points: null };
+      }
+    }
+  }
+
+  tubeMaterial(sim) {
+    const key = `${this.look}:${sim}`;
+    this._tm ||= {};
+    if (!this._tm[key]) {
+      const realistic = this.look === "realistic";
+      const m = realistic
+        ? new THREE.MeshStandardMaterial({ color: new THREE.Color(0.93, 0.93, 0.9), metalness: 0, roughness: 0.85, side: THREE.DoubleSide })
+        : new THREE.MeshLambertMaterial({ color: 0xf2a33a, side: THREE.DoubleSide });
+      if (!sim) {
+        m.transparent = true;
+        m.opacity = 0.4;
+        m.depthWrite = false;
+      }
+      m.userData = { tube: true, sim };
+      this._tm[key] = m;
+    }
+    return this._tm[key];
+  }
+
+  setLook(look) {
+    this.look = look === "engineering" ? "engineering" : "realistic";
+    for (const tb of Object.values(this.tubes)) tb.mesh.material = this.tubeMaterial(isSim(tb.basis));
+  }
+
+  // ---------------------------------------------------------------- per frame
+  // cur: frameAt() result ({ frameIndex, blend: {a, b, t} | null }); drawFrame: blended frame.
+  update(cur, drawFrame) {
+    if (!this.payload || !cur || cur.frameIndex === undefined || cur.frameIndex === null) return this.reset();
+    const i = cur.frameIndex;
+    const bl = cur.blend;
+    const held = [];
+    const notSim = [];
+    const cadPose = [];
+    for (const r of Object.values(this.rigid)) {
+      if (!r.animated) {
+        r.M.identity();
+        r.basis = "static";
+        this.applyRigid(r);
+        continue;
+      }
+      const got = this.pose(r.id, i);
+      if (!got) {
+        r.M.identity();
+        r.basis = "cad";
+        r.held = false;
+        cadPose.push(r.id);
+        this.applyRigid(r);
+        continue;
+      }
+      let pose = got.pose;
+      if (bl && got.from === i) {
+        const ia = bl.a.idx, ib = bl.b.idx;
+        const pa = this.payload.samples[ia].poses?.[r.id];
+        const pb = this.payload.samples[ib].poses?.[r.id];
+        if (pa && pb) pose = blendPose(pa, pb, bl.t);
+      }
+      r.held = got.from !== i;
+      r.basis = r.held ? "held" : pose.basis;
+      if (r.held) held.push(r.id);
+      else if (!isSim(pose.basis)) notSim.push(`${r.id} (${pose.basis})`);
+      r.M.copy(deltaMatrix(pose, r.cad));
+      this.applyRigid(r);
+    }
+    for (const lb of Object.values(this.limbs)) {
+      const got = this.shape(lb.sid, i);
+      if (!got) {
+        this.restoreLimb(lb);
+        cadPose.push(lb.sid);
+        continue;
+      }
+      let pts = got.shape.points_B;
+      if (got.from === i && drawFrame?.polylines?.[lb.sid]) pts = drawFrame.polylines[lb.sid];
+      lb.held = got.from !== i;
+      lb.basis = lb.held ? "held" : got.shape.basis;
+      if (lb.held) held.push(lb.sid);
+      else if (!isSim(lb.basis)) notSim.push(`${lb.sid} (${lb.basis})`);
+      this.deformLimb(lb, pts);
+    }
+    for (const tb of Object.values(this.tubes)) {
+      const got = this.shape(tb.sid, i);
+      if (!got) {
+        tb.mesh.visible = tb.line.visible = false;
+        cadPose.push(tb.sid);
+        continue;
+      }
+      let pts = got.shape.points_B;
+      if (got.from === i && drawFrame?.polylines?.[tb.sid]) pts = drawFrame.polylines[tb.sid];
+      tb.held = got.from !== i;
+      tb.basis = tb.held ? "held" : got.shape.basis;
+      if (tb.held) held.push(tb.sid);
+      else if (!isSim(tb.basis)) notSim.push(`${tb.sid} (${tb.basis})`);
+      this.drawTube(tb, pts);
+    }
+    this.state = { idx: i, held, notSim, cadPose };
+    return this.state;
+  }
+
+  applyRigid(r) {
+    for (const p of r.nodes) {
+      p.mesh.matrix.copy(r.M);
+      p.mesh.matrixWorld.copy(r.M); // partsRoot is the identity
+      if (p.edges) p.edges.matrix.copy(r.M);
+    }
+  }
+
+  deformLimb(lb, pts) {
+    const C = pts.map((p) => [p[0], p[1]]);
+    const LS = cumLen(C);
+    const T = nodeTangents(C);
+    lb.Lsim = LS[LS.length - 1];
+    const k = lb.Lsim / lb.Lcad;
+    const pos = lb.part.mesh.geometry.attributes.position;
+    const a = pos.array;
+    const P0 = lb.P0;
+    const Mt = lb.tip?.M;
+    const e = Mt ? Mt.elements : null;
+    for (let v = 0; v < lb.st.length; v++) {
+      const s = lb.st[v];
+      const x0 = P0[3 * v], y0 = P0[3 * v + 1], z0 = P0[3 * v + 2];
+      if (s <= lb.s0) {
+        a[3 * v] = x0;
+        a[3 * v + 1] = y0;
+        a[3 * v + 2] = z0;
+      } else if (s >= lb.sT && e) {
+        a[3 * v] = e[0] * x0 + e[4] * y0 + e[8] * z0 + e[12];
+        a[3 * v + 1] = e[1] * x0 + e[5] * y0 + e[9] * z0 + e[13];
+        a[3 * v + 2] = e[2] * x0 + e[6] * y0 + e[10] * z0 + e[14];
+      } else {
+        const q = along(C, LS, T, Math.min(lb.Lsim, (s - lb.s0) * k));
+        const n = lb.off[v];
+        a[3 * v] = q[0] + n * q[2];
+        a[3 * v + 1] = q[1] + n * q[3];
+        a[3 * v + 2] = z0;
+      }
+    }
+    pos.needsUpdate = true;
+    const g = lb.part.mesh.geometry;
+    g.computeVertexNormals();
+    g.computeBoundingSphere();
+    g.computeBoundingBox();
+    lb.part.mesh.matrix.identity();
+    lb.part.mesh.matrixWorld.identity();
+    lb.edgesStale = true;
+  }
+
+  restoreLimb(lb) {
+    const pos = lb.part.mesh.geometry.attributes.position;
+    pos.array.set(lb.P0);
+    pos.needsUpdate = true;
+    lb.part.mesh.geometry.computeVertexNormals();
+    lb.part.mesh.geometry.computeBoundingSphere();
+    lb.basis = "cad";
+    lb.held = false;
+    lb.edgesStale = true;
+  }
+
+  // Edges of a bent limb (engineering look only): rebuilt from the deformed geometry.
+  refreshEdges(visible) {
+    if (!visible) return;
+    for (const lb of Object.values(this.limbs)) {
+      if (!lb.edgesStale || !lb.part.edges) continue;
+      lb.part.edges.geometry.dispose();
+      lb.part.edges.geometry = new THREE.EdgesGeometry(lb.part.mesh.geometry, 28);
+      lb.part.edges.matrix.identity();
+      lb.edgesStale = false;
+    }
+  }
+
+  drawTube(tb, pts) {
+    const n = pts.length;
+    if (n < 2) {
+      tb.mesh.visible = tb.line.visible = false;
+      return;
+    }
+    if (tb.n !== n) {
+      tb.mesh.geometry.dispose();
+      tb.mesh.geometry = tubeGeometry(n, this.tubeRadial);
+      tb.n = n;
+    }
+    const g = tb.mesh.geometry;
+    tubePositions(pts, tb.diameter / 2, this.tubeRadial, g.attributes.position.array);
+    g.attributes.position.needsUpdate = true;
+    g.computeVertexNormals();
+    g.computeBoundingSphere();
+    const sim = isSim(tb.basis);
+    tb.mesh.material = this.tubeMaterial(sim);
+    tb.mesh.visible = true;
+    tb.points = pts.map((p) => [...p]);
+    // assumed shapes (mirrored, held, adapter): translucent tube with an amber dashed centre line
+    tb.line.visible = !sim;
+    if (!sim) {
+      tb.line.geometry.dispose();
+      tb.line.geometry = new THREE.BufferGeometry().setFromPoints(pts.map((p) => new THREE.Vector3(...p)));
+      tb.line.computeLineDistances();
+    }
+  }
+
+  reset() {
+    for (const r of Object.values(this.rigid)) {
+      r.M.identity();
+      r.basis = "cad";
+      this.applyRigid(r);
+    }
+    for (const lb of Object.values(this.limbs)) this.restoreLimb(lb);
+    for (const tb of Object.values(this.tubes)) tb.mesh.visible = tb.line.visible = false;
+    this.state = { idx: null, held: [], notSim: [], cadPose: Object.keys(this.rigid) };
+    return this.state;
+  }
+
+  // A part listed animated: false in the map (or switched off here) stays at its CAD pose.
+  setAnimated(id, on, reason = null) {
+    const r = this.rigid[id];
+    if (!r) return;
+    r.animated = !!on;
+    r.reason = on ? null : reason || r.reason || "not animated";
+    if (!on) {
+      r.M.identity();
+      this.applyRigid(r);
+    }
+  }
+
+  // Matrix applied to a rigid part's nodes (row-major, 16 numbers), null for parts that bend.
+  partMatrix(id) {
+    const r = this.rigid[id];
+    if (!r) return null;
+    return new THREE.Matrix4().copy(r.M).transpose().elements.slice();
+  }
+
+  // What each CAD node does: "rigid:<part>", "static: not animated (<reason>)", "bends:<shape>",
+  // "tube:<shapes>" (CAD body hidden), or "static".
+  nodeRoles() {
+    const out = {};
+    for (const r of Object.values(this.rigid)) for (const p of r.nodes) out[p.node] = r.animated ? { kind: "rigid", part: r.id } : { kind: "static_na", part: r.id, reason: r.reason };
+    for (const lb of Object.values(this.limbs)) out[lb.node] = { kind: "bends", part: lb.sid };
+    for (const tb of Object.values(this.tubes)) {
+      const o = out[tb.node] || { kind: "tube", part: [] };
+      o.part.push(tb.sid);
+      out[tb.node] = o;
+    }
+    return out;
+  }
+}
