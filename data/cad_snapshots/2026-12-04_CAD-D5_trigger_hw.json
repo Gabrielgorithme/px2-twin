@@ -1,0 +1,150 @@
+{
+ "task": "CAD-D5: trigger small parts from TRIG-HW 8 (plates, trigger halves, new parts, A. Slider mates)",
+ "date": "2026-12-04",
+ "status": "stopped: SolidWorks stopped answering while reopening PX2 after A. Slider was saved (one core 100 %, > 13 min). Parts and A. Slider saved; PX2 not saved (unchanged on disk); interference over the motion not run",
+ "source": "SolidWorks 33.5 via the MCP, read after each save (from CAD)",
+ "backup_zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-04_CAD-D5_run2.zip",
+ "frame": "frame B (mm). A. Slider frame = B with x_A = x_B - 231.7239. Plate part frame X = -z_B, Y = x_B + 235.8867. Trigger part frame: B = T + Rot(1.5346 deg)(x_m, -y_m), T = (-215.89, 6.0) drawing pivot; the CAD pivot is at -215.8867 (+0.0033)",
+ "volumes_mm3": {
+  "SliderBody_OutPlateV2": [
+   7978.278,
+   7898.482
+  ],
+  "MirrorSliderBody_OutPlateV2": [
+   7978.278,
+   7898.482
+  ],
+  "SliderBody_MidPlate2": [
+   8265.02,
+   8149.69
+  ],
+  "SliderBody_MidPlateV2": [
+   12980.473,
+   12907.608
+  ],
+  "MirrorSliderBody_MidPlateV2": [
+   12980.473,
+   12907.608
+  ],
+  "IgliCoating": [
+   1300.534,
+   1299.022
+  ],
+  "TriggerLeft (Default)": [
+   3357.356,
+   3531.644
+  ],
+  "TriggerLeft (RightBlank, slot suppressed)": [
+   null,
+   3638.2
+  ],
+  "TriggerRight": [
+   3220.365,
+   3415.089
+  ]
+ },
+ "masses_g": {
+  "TriggerLeft": 9.924,
+  "TriggerRight": 9.596
+ },
+ "plate_holes_B": {
+  "bush D6.500 H7": [
+   -222.8967,
+   6.5
+  ],
+  "sear stop D2 H7": [
+   -200.05,
+   14.44
+  ],
+  "nut stop D2 H7": [
+   -191.0,
+   20.2
+  ],
+  "pin C D2 H7": [
+   -216.0,
+   13.2
+  ],
+  "pin D D2 H7": [
+   -208.0,
+   12.0
+  ],
+  "where": "OutPlateV2 Sketch7/Cut-Extrude4, MidPlate2 Sketch10/Cut-Extrude5, MidPlateV2 Sketch19/Cut-Extrude11 (the old safety-hole cut of each plate, its D3.05 circle deleted); mirrors follow",
+  "plate_dims": "D6.5 at plate (X -6.5, Y 12.99); others from the bush centre / each other (sketch_define)"
+ },
+ "detent_OutPlateV2_outer_face": {
+  "anchor": "D0.8 x 1.5 deep at B(-218.0, 9.5)",
+  "groove": "1.2 wide x 0.5 deep, upper wall z 8.6, along x from the anchor to the bush hole, R0.6 corners"
+ },
+ "deleted_features": {
+  "MidPlateV2": [
+   "Cut-Extrude5 + Sketch10 (TriggerSpringSupport D1.6 hole)"
+  ],
+  "TriggerLeft": [
+   "Cut-Extrude2 + Sketch4 (rear-edge scallop)",
+   "Boss-Extrude2 + Sketch7 (Run 1 rear tab)",
+   "Cut-Extrude3 + Sketch8 (spot face)",
+   "Fillet4",
+   "Fillet6",
+   "Chamfer3"
+  ],
+  "TriggerLeft recreated": [
+   "Cut-Extrude5 (blade thinning 1.5, new Sketch9 profile)",
+   "Fillet7 R20",
+   "Chamfer4 0.5",
+   "VarFillet1 R1.0->0 (-3.700 mm3, = CAD-D3)"
+  ]
+ },
+ "trigger_new_features": {
+  "Sketch1": "ring (R10.8278 outer, R3.70 caps, R1.1 blend to the boss) + spring tower (2.65 / 3.15 offsets of the channel line, R1.1 S-step and blends)",
+  "TriggerLeft slot": "through, R4.9278-9.3278 about the pivot, caps R2.2 at C1/C2 (130.793 mm3 = 24.912 mm2 x 5.25)",
+  "Spring channel": "1.95 deep from the inner face, 2.9 wide to t 5.5, R1.1 transition, 3.9 wide to the seat at t 31.16 (211.776 mm3)",
+  "TriggerRight keyhole": "through: R2.08 obround C0-A + groove R5.6278-8.6278 to 197.42 deg, R0.3 convex blends",
+  "RightBlank": "TriggerLeft configuration with the slot suppressed; TriggerRight's stock uses it"
+ },
+ "new_parts": {
+  "StopPin2x24": 75.164,
+  "TriggerPlunger": 39.938,
+  "SafetyStopBolt": 364.632,
+  "EccentricBush": 138.093,
+  "TriggerSpring": 168.114,
+  "SearSpring": 94.639,
+  "DetentWire": 1.716
+ },
+ "a_slider": {
+  "removed": "TriggerSpringSupport-1 (and Concentric30, Coincident35, Angle1); Angle4",
+  "added_components": [
+   "StopPin2x24-1..4",
+   "EccentricBush-1, -2",
+   "SafetyStopBolt-1",
+   "TriggerPlunger-1",
+   "TriggerSpring-1",
+   "SearSpring-1",
+   "DetentWire-1"
+  ],
+  "added_mates": {
+   "Concentric67-70 + Coincident132-135": "pins on the OutPlateV2-1 bores, mid-plane on A. Slider Right Plane",
+   "Lock7, Lock8": "bushes to OutPlateV2-1 / MirrorOutPlate-2 (bore offset along the radial from the trigger pivot, beta 0)",
+   "Concentric71, Distance12": "bolt in the +y bush bore, +y end 5.0 out of OutPlateV2-1 (Fire)",
+   "Tangent2": "TriggerLeft slot rest cap tangent to the bolt (replaces Angle4)",
+   "Lock3-6": "sear spring, detent wire (to OutPlateV2-1), plunger, trigger spring (to TriggerLeft-1)"
+  },
+  "mates_total": 125,
+  "mate_errors": 0,
+  "suppressed": 0,
+  "bolt_centre_B": [
+   -223.0962,
+   6.5142
+  ],
+  "trigger_angle_deg": 1.5346
+ },
+ "px2_positions": {
+  "Preload": "only TriggerLeft/Right and the release block moved, 4.1e-7 m (tangent replaces Angle4)",
+  "Load": "the flexible A. Slider instance kept the bushes' first (pure -x offset) orientation and solved Tangent2 to its mirror root: trigger group at -1.12 deg instead of 1.5346. Not saved",
+  "PX2 file": "unchanged on disk (never saved in this task)"
+ },
+ "not_done": [
+  "PX2 Load fix and save",
+  "interference over trigger -1.6..22.3, sear -34.7..2.03, nut -4.6..51.6",
+  "STEP exports"
+ ]
+}
