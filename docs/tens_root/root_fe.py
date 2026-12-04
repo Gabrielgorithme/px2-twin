@@ -93,13 +93,60 @@ def make_solver(K, fixed, nodes):
     return solve
 
 
-def mesh_from_manifold(m, h_far=1.6, h_root=0.6, balls=(), h_bear=0.8, knob=None, grad=0.3, simplify=0.02):
+def clean_surface(V, F, snap=2e-3):
+    """Collapse the boolean's float32 slivers (edges ~1e-4 mm) before gmsh: vertices closer than `snap` merged (grid
+    rounding), faces left with a repeated vertex dropped, coincident opposite face pairs dropped. Kept only if every
+    edge is still shared by exactly two faces (closed 2-manifold); otherwise the input is returned unchanged."""
+    key = np.round(V / snap).astype(np.int64)
+    _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+    inv = inv.ravel()
+    V2, F2 = V[first], inv[F]
+    F2 = F2[(F2[:, 0] != F2[:, 1]) & (F2[:, 1] != F2[:, 2]) & (F2[:, 2] != F2[:, 0])]
+    srt = np.sort(F2, axis=1)
+    _, idx, cnt = np.unique(srt, axis=0, return_index=True, return_counts=True)
+    F2 = F2[np.isin(np.arange(len(F2)), idx[cnt == 1]) | ~np.isin(np.arange(len(F2)), idx)]
+    srt = np.sort(F2, axis=1)
+    u, c = np.unique(srt, axis=0, return_counts=True)
+    F2 = F2[np.isin(np.arange(len(F2)), np.unique(srt, axis=0, return_index=True)[1][c == 1])]
+    E = np.sort(np.concatenate([F2[:, [0, 1]], F2[:, [1, 2]], F2[:, [2, 0]]]), axis=1)
+    _, ec = np.unique(E, axis=0, return_counts=True)
+    if not (ec == 2).all():
+        print("clean_surface: not closed after snapping, input kept", flush=True)
+        return V, F
+    used = np.unique(F2)
+    remap = -np.ones(len(V2), np.int64)
+    remap[used] = np.arange(len(used))
+    return V2[used], remap[F2]
+
+
+# (simplify tolerance, vertex snap) tried in turn: gmsh's discrete-surface classification is fragile on boolean
+# results; each pair moves the surface by at most ~0.02 mm (well under the 0.075 mm finest element)
+CLEAN_TRIES = ((0.02, 0.002), (0.02, 0.01), (0.01, 0.005), (0.01, 0.002), (0.03, 0.005), (0.005, 0.002))
+
+
+def mesh_from_manifold(m, **kw):
+    import gmsh
+    err = None
+    for simplify, snap in CLEAN_TRIES:
+        try:
+            out = _mesh_once(m, simplify=simplify, snap=snap, **kw)
+            out.info["surface_clean"] = [simplify, snap]
+            return out
+        except Exception as e:  # gmsh classification / HXT failure: next cleaning pair
+            err = e
+            try:
+                gmsh.finalize()
+            except Exception:
+                pass
+    raise RuntimeError(f"meshing failed for every cleaning pair: {err}")
+
+
+def _mesh_once(m, h_far=1.6, h_root=0.6, balls=(), h_bear=0.8, knob=None, grad=0.3, simplify=0.02, snap=0.002):
     import gmsh
     import fe3d
     m = m.set_tolerance(simplify).simplify(simplify)  # drop the CAD tessellation's degenerate slivers
     mesh = m.to_mesh()
-    V = np.asarray(mesh.vert_properties, float)[:, :3]
-    F = np.asarray(mesh.tri_verts, np.int64)
+    V, F = clean_surface(np.asarray(mesh.vert_properties, float)[:, :3], np.asarray(mesh.tri_verts, np.int64), snap)
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     gmsh.model.add("t")
@@ -240,7 +287,8 @@ def run(job):
     fixed, sinfo = supports(mesh, job.get("support", "clamp"))
     solve = make_solver(K, fixed, X)
     rk = np.hypot(X[:, 0] - job["knob"][0], X[:, 1] - job["knob"][1])
-    res = dict(job=job, n_tet=mesh.info["n_tet"], n_node=mesh.info["n_node"], supports=sinfo, cases={})
+    res = dict(job=job, n_tet=mesh.info["n_tet"], n_node=mesh.info["n_node"], surface_clean=mesh.info.get("surface_clean"),
+               supports=sinfo, cases={})
     for name, d in job["dirs"].items():
         f, chk = loads(mesh, faces, job["knob"], d)
         u, info = solve(f)

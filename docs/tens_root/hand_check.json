@@ -142,5 +142,271 @@
    "Ki": 1.1114503140550407,
    "vm": 1272.3
   }
+ },
+ "solid root O3, per kN": {
+  "geometry": {
+   "L_A": 16.64,
+   "L_B": 21.86,
+   "x_B": [
+    -215.67,
+    -193.82
+   ],
+   "Kt_A_plate": 1.62,
+   "Kt_A_inplane": 2.12,
+   "Kt_B": 1.64
+  },
+  "b brace": {
+   "A": {
+    "M_Nmm": [
+     296.0,
+     -339.0,
+     -6153.5
+    ],
+    "plate_bending": 4.1,
+    "in_plane": 26.1,
+    "axial": 7.8,
+    "torsion": 2.9,
+    "Ki": 1.0,
+    "vm": 38.3,
+    "vm_with_Kt": 69.8
+   },
+   "B": {
+    "M_Nmm": [
+     -2992.5,
+     3427.5,
+     -4943.2
+    ],
+    "plate_bending": 31.6,
+    "in_plane": 12.2,
+    "axial": 5.9,
+    "torsion": 21.2,
+    "Ki": 1.0,
+    "vm": 61.8,
+    "vm_with_Kt": 98.3
+   }
+  },
+  "b rear stop": {
+   "A": {
+    "M_Nmm": [
+     175.0,
+     -414.6,
+     -15344.8
+    ],
+    "plate_bending": 2.4,
+    "in_plane": 65.2,
+    "axial": 4.6,
+    "torsion": 3.6,
+    "Ki": 1.0,
+    "vm": 72.5,
+    "vm_with_Kt": 146.6
+   },
+   "B": {
+    "M_Nmm": [
+     -1769.5,
+     4191.8,
+     -11964.3
+    ],
+    "plate_bending": 18.7,
+    "in_plane": 29.5,
+    "axial": 3.5,
+    "torsion": 25.9,
+    "Ki": 1.0,
+    "vm": 68.4,
+    "vm_with_Kt": 110.6
+   }
+  },
+  "c brace": {
+   "A": {
+    "M_Nmm": [
+     287.0,
+     -346.6,
+     -12211.5
+    ],
+    "plate_bending": 4.0,
+    "in_plane": 51.9,
+    "axial": 7.5,
+    "torsion": 3.0,
+    "Ki": 1.0,
+    "vm": 63.6,
+    "vm_with_Kt": 123.9
+   },
+   "B": {
+    "M_Nmm": [
+     -2901.5,
+     3504.8,
+     -10814.4
+    ],
+    "plate_bending": 30.6,
+    "in_plane": 26.6,
+    "axial": 5.7,
+    "torsion": 21.7,
+    "Ki": 1.0,
+    "vm": 73.3,
+    "vm_with_Kt": 117.0
+   }
+  },
+  "c rear stop": {
+   "A": {
+    "M_Nmm": [
+     161.5,
+     -420.0,
+     -19915.7
+    ],
+    "plate_bending": 2.2,
+    "in_plane": 84.6,
+    "axial": 4.2,
+    "torsion": 3.6,
+    "Ki": 1.0,
+    "vm": 91.3,
+    "vm_with_Kt": 186.8
+   },
+   "B": {
+    "M_Nmm": [
+     -1632.6,
+     4247.0,
+     -16329.6
+    ],
+    "plate_bending": 17.2,
+    "in_plane": 40.2,
+    "axial": 3.2,
+    "torsion": 26.3,
+    "Ki": 1.0,
+    "vm": 75.8,
+    "vm_with_Kt": 122.7
+   }
+  }
+ },
+ "solid root O3w, per kN": {
+  "geometry": {
+   "L_A": 16.64,
+   "L_B": 22.35,
+   "x_B": [
+    -215.15,
+    -192.8
+   ],
+   "Kt_A_plate": 1.62,
+   "Kt_A_inplane": 2.12,
+   "Kt_B": 1.64
+  },
+  "b brace": {
+   "A": {
+    "M_Nmm": [
+     296.0,
+     -339.0,
+     -6153.5
+    ],
+    "plate_bending": 4.1,
+    "in_plane": 26.1,
+    "axial": 7.8,
+    "torsion": 2.9,
+    "Ki": 1.0,
+    "vm": 38.3,
+    "vm_with_Kt": 69.8
+   },
+   "B": {
+    "M_Nmm": [
+     -2992.5,
+     3427.5,
+     -4322.1
+    ],
+    "plate_bending": 30.9,
+    "in_plane": 10.2,
+    "axial": 5.8,
+    "torsion": 20.7,
+    "Ki": 1.0,
+    "vm": 58.9,
+    "vm_with_Kt": 93.9
+   }
+  },
+  "b rear stop": {
+   "A": {
+    "M_Nmm": [
+     175.0,
+     -414.6,
+     -15344.8
+    ],
+    "plate_bending": 2.4,
+    "in_plane": 65.2,
+    "axial": 4.6,
+    "torsion": 3.6,
+    "Ki": 1.0,
+    "vm": 72.5,
+    "vm_with_Kt": 146.6
+   },
+   "B": {
+    "M_Nmm": [
+     -1769.5,
+     4191.8,
+     -10883.3
+    ],
+    "plate_bending": 18.3,
+    "in_plane": 25.6,
+    "axial": 3.4,
+    "torsion": 25.3,
+    "Ki": 1.0,
+    "vm": 64.4,
+    "vm_with_Kt": 104.2
+   }
+  },
+  "c brace": {
+   "A": {
+    "M_Nmm": [
+     287.0,
+     -346.6,
+     -12211.5
+    ],
+    "plate_bending": 4.0,
+    "in_plane": 51.9,
+    "axial": 7.5,
+    "torsion": 3.0,
+    "Ki": 1.0,
+    "vm": 63.6,
+    "vm_with_Kt": 123.9
+   },
+   "B": {
+    "M_Nmm": [
+     -2901.5,
+     3504.8,
+     -10152.4
+    ],
+    "plate_bending": 29.9,
+    "in_plane": 23.9,
+    "axial": 5.6,
+    "torsion": 21.1,
+    "Ki": 1.0,
+    "vm": 69.8,
+    "vm_with_Kt": 111.3
+   }
+  },
+  "c rear stop": {
+   "A": {
+    "M_Nmm": [
+     161.5,
+     -420.0,
+     -19915.7
+    ],
+    "plate_bending": 2.2,
+    "in_plane": 84.6,
+    "axial": 4.2,
+    "torsion": 3.6,
+    "Ki": 1.0,
+    "vm": 91.3,
+    "vm_with_Kt": 186.8
+   },
+   "B": {
+    "M_Nmm": [
+     -1632.6,
+     4247.0,
+     -15207.1
+    ],
+    "plate_bending": 16.8,
+    "in_plane": 35.8,
+    "axial": 3.1,
+    "torsion": 25.6,
+    "Ki": 1.0,
+    "vm": 71.3,
+    "vm_with_Kt": 115.2
+   }
+  }
  }
 }

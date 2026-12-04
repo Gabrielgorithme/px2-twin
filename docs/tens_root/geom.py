@@ -49,8 +49,14 @@ def _mf(t: trimesh.Trimesh):
 
 
 def prism_z(poly: Polygon, z0: float, z1: float):
-    """Plan polygon (with holes) extruded along z, as a manifold."""
+    """Plan polygon (with holes; a MultiPolygon piece by piece) extruded along z, as a manifold."""
     import manifold3d as mf
+    if hasattr(poly, "geoms"):
+        parts = [prism_z(g, z0, z1) for g in poly.geoms if g.area > 1e-6]
+        out = parts[0]
+        for q in parts[1:]:
+            out = out + q
+        return out
     rings = [np.asarray(poly.exterior.coords)[:-1]]
     if not poly.exterior.is_ccw:
         rings[0] = rings[0][::-1]
@@ -86,9 +92,10 @@ def today_half():
     return _mf(today_full()) ^ prism_z(big, 0, 40)
 
 
-def new_wing_half(nose_r=None, base=None):
+def new_wing_half(nose_r=None, base=None, outline=None):
     import wing_geom as W
-    outline, slot = W.new_outline(nose_r)
+    o0, slot = W.new_outline(nose_r)
+    outline = o0 if outline is None else outline
     m = base if base is not None else today_half()
     keep = box(X_JOG[0], 0, X_JOG[1], Y_JOG_KEEP)
     region = box(-260, 17.0, -150, 60).difference(keep)
@@ -223,6 +230,8 @@ def under_fill(y0=13.9, r_in=1.6, x_span=(-216.54, -199.5)):
 
 def build(spec):
     """spec: {"base": "today" | "new", "root": None | dict (see root_block)}"""
+    if spec.get("root2") is not None:
+        return build2(spec)
     m = today_half() if spec.get("base", "today") == "today" else new_wing_half()
     if spec.get("root") is not None:
         m = m + root_block(base=spec.get("base", "today"), **spec["root"])
@@ -238,3 +247,95 @@ SPECS = {
     "O3": {"base": "new", "root": {}},  # solid 2.5D root, defaults of root_block (outer face y 19.5)
     "O3w": {"base": "new", "root": {"y1": 21.0}},  # same, outer face y 21.0
 }
+
+
+INNER_ANGLE = 55.761  # the wing's inner edge (TENS-OPT T2'), deg to x, through (-195.50, 17.03)
+
+
+def _inner_x(y):
+    import math
+    return -195.50 + (y - 17.03) / math.tan(math.radians(INNER_ANGLE))
+
+
+def rounded_box(lo, hi, r, n=24):
+    """Axis-aligned box lo..hi with every edge and corner rounded r: the convex hull of 8 spheres (n-gon)."""
+    import manifold3d as mf
+    sph = mf.Manifold.sphere(r, 4 * n)
+    pts = []
+    v = np.asarray(sph.to_mesh().vert_properties)[:, :3]
+    for x in (lo[0] + r, hi[0] - r):
+        for y in (lo[1] + r, hi[1] - r):
+            for z in (lo[2] + r, hi[2] - r):
+                pts.append(v + [x, y, z])
+    return mf.Manifold.hull_points(np.vstack(pts).astype(np.float32))
+
+
+def root_block2(y0=13.9, y1=19.5, r_in=1.6, r_out=1.5, r_plan=1.5, x_low=-199.5, yin=9.0, x_ti=-200.6, x_rear=None,
+                nose_L=None):
+    """Option O4, the solid root without a front notch (O3's block front face made a re-entrant plan corner with the
+    wing's inner edge at (-199.5, 17.03): 1059 MPa per kN there at (c), L0). Machined lying flat (2.5D):
+    - top part, z 17.9..23 (the central plate carried out to y1 at full thickness): rear face on the wing's rear-edge
+      line (70.654 deg), front face on the wing's INNER-EDGE line (55.761 deg through (-195.50, 17.03)) continued
+      down to yin: the inner edge runs straight from the wing into the block, flush from z 12.9 to 23;
+    - lower part, z 12.9..18, y0..y1 between the same lines, cut back to x_low below y 17.03 (behind the M3x35 cross
+      screw's head, which reaches x -197.83 at y <= 15.4, z 11.6..17.1);
+    - the lower part's inner face y0, its front face x_low and the wing's root-line face y 17.03 meet the top part's
+      underside z 17.9 with r_in (one rounded cutter each: from below, corner-radius end mill), the plan corner
+      (x_low, 17.03) r_in too; r_out along the top part's outer face y1 on the wing top (from above); r_plan where the
+      rear face meets the plate side y 10.5."""
+    import wing_geom as W
+    from shapely.geometry import Point
+    ra = EPS
+    fr = lambda y: _inner_x(y) - EPS
+    rr = (lambda y, a=0.0: _rear_x(y, a)) if x_rear is None else (lambda y, a=0.0: x_rear + a)
+    # front: behind x_ti below y 13.0 (the slider out-plate, y <= 12.5, curves up from z 17.6 in front of x -200.7),
+    # a straight transition to the inner-edge line at y 15.0, then the line; the one concave plan corner rounded r_plan
+    # below y 12.0 the block front stays just behind today's central-plate front edge (x -201.5 at y 9, -200.0 at
+    # y 12, z 21), so the block adds nothing there and leaves no step
+    if x_rear is None:
+        rear = [(rr(y1, ra), y1)]
+        x_tail = rr(yin, ra)
+    else:
+        # rear face at x_rear for y >= 13.0 (the space behind the S, between the handle cheek, which reaches x -220.89
+        # only at y <= 12.47, and the M4x30 head at x <= -222.9); below y 13.0 the rear stays at -220.35 (0.54 from
+        # the cheek); the step's inner corner rounded r_plan by the closing below
+        rear = [(x_rear, y1), (x_rear, 13.0), (-220.35, 13.0)]
+        x_tail = -220.35
+    top = Polygon([(x_tail, yin), (-202.0, yin), (x_ti, 12.0), (x_ti, 13.0), (fr(15.0), 15.0), (fr(y1), y1)] + rear)
+    top = _closing(top, r_plan)
+    blk = prism_z(top, Z_WB, Z_CT)  # flush with the wing bottom and the plate top (no 0.05 mm steps)
+    zc = Z_CB + EPS
+    c2 = rounded_box((-262.0, -12.0, -2.0), (-148.0, y0, zc), r_in)  # inner face y0
+    c1 = rounded_box((x_low, -12.0, -2.0), (-148.0, 17.03 + EPS, zc), r_in)  # front x_low, root line, corner
+    blk = blk - c2 - c1
+    wo = W.new_outline()[0]
+    if x_rear is not None:
+        # the wing's rear edge redrawn: tangent from the block's rear corner (x_rear, y1) to the nose arc about L
+        from shapely.geometry import MultiPoint
+        circ = np.asarray(Point(W.L).buffer(nose_L or W.NOSE, 256).exterior.coords)
+        ext = MultiPoint(list(map(tuple, circ)) + [(x_rear, y1), (x_rear, y1 - 0.5)]).convex_hull
+        wo = wo.union(ext.intersection(box(-260, y1 - 0.5, -150, 60)))
+    m = new_wing_half(outline=wo) + blk
+    wo = wo.buffer(-EPS, join_style=2)
+    f_out = corner_fillet_yz(y1, Z_WT - EPS, r_out, +1, +1)
+    s_y = prism_x(f_out, rr(y1, ra) - 2.0, fr(y1) + 2.0)
+    clip = Polygon([(rr(y1 - 1, ra) - 6, y1 - 1), (fr(y1 - 1), y1 - 1), (fr(y1 + r_out + 1), y1 + r_out + 1),
+                    (rr(y1 + r_out + 1, ra) - 6, y1 + r_out + 1)])
+    m = m + (s_y ^ prism_z(wo.intersection(clip), 0, 40))
+    rear_pc = Polygon([(-224.0, 0.55), (-224.0, 10.5 - EPS), (rr(10.5, ra), 10.5 - EPS),
+                       (rr(y1, ra), y1), (-150, y1), (-150, 0.55)])
+    piece = _closing(rear_pc, r_plan).difference(rear_pc).intersection(box(-224, 0, -210, 16))
+    if x_rear is None and not piece.is_empty:
+        m = m + prism_z(piece.buffer(EPS, join_style=2).intersection(_closing(rear_pc, r_plan)), Z_CB + EPS, Z_CT - EPS)
+    return m
+
+
+def build2(spec):
+    return root_block2(**spec.get("root2", {}))
+
+
+SPECS.update({
+    "O4": {"base": "new", "root2": {}},
+    "O4w": {"base": "new", "root2": {"y1": 21.0}},
+    "O5": {"base": "new", "root2": {"x_rear": -222.4, "r_plan": 1.1}},
+})

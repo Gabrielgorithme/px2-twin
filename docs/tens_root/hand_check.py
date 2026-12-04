@@ -106,7 +106,54 @@ def main():
             rows[f"{k} {dn}"] = strip(L, nk["t"], nk["G"], nk["theta_deg"], x_mid, knob, d, Ki)
             print(k, dn, rows[f"{k} {dn}"])
     out["today root, per kN"] = rows
+    out["solid root O3, per kN"] = solid_root()
+    out["solid root O3w, per kN"] = solid_root(y1=21.0)
+    for k2 in ("O3", "O3w"):
+        print(k2, {k: (v["A"]["vm_with_Kt"], v["B"]["vm_with_Kt"]) for k, v in out[f"solid root {k2}, per kN"].items()
+                   if k != "geometry"}, out[f"solid root {k2}, per kN"]["geometry"])
     (HERE / "hand_check.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+# ------------------------------------------------------------------------------------------ the solid root (O3)
+def solid_root(y0=13.9, y1=19.5, x_front_in=-201.0, x_front=-199.5, r_in=1.6, r_plan=1.5):
+    """Hand check of the 2.5D solid root (geom.root_block), per kN, at its two thin sections:
+    A. the cut y = y0 just inboard of the lower block (only the central plate, z 17.9..23, carries: t 5.1), length from
+       the rear line (70.654 deg through (-216.54, 17.03)) to x_front_in. Peterson stepped flat bar, assumed: plate
+       bending x Kt(r_in / t, D/d 2.0), in-plane bending x Kt(r_plan / L, D/d large) at the rear plan corner; both
+       applied at once (upper side: they peak at different points).
+    B. the cut y = y1 where the wing plate (z 12.9..18.0, t 5.1) leaves the block, length = the force-line outline's
+       chord at y1; the step up to the block (r_out on the wing top) x Kt bending of a shoulder."""
+    import math
+    from shapely.geometry import LineString
+    sys.path.insert(0, str(ROOT / "docs" / "tens_opt"))
+    import wing_geom as W
+    k = 1 / math.tan(math.radians(70.654))
+    rear = lambda y: -216.54 + (y - 17.03) * k
+    out = {}
+    LA = x_front_in - rear(y0)
+    outline = W.new_outline()[0]
+    ch = outline.intersection(LineString([(-260, y1), (-150, y1)]))
+    xb0, _, xb1, _ = ch.bounds
+    LB = xb1 - xb0
+    # Kt, Peterson stepped flat bar in bending (charts 3.10/3.11), read at the listed r/d and D/d (assumed)
+    def kt_step(r_d, D_d):
+        # fit to Peterson's D/d 2 curve: Kt ~ 1 + 0.36 (r/d)^-0.47 capped; D/d >= 2 taken as 2 (upper side)
+        return min(1 + 0.36 * r_d ** -0.47, 3.5)
+    kA_b = kt_step(r_in / 5.1, 2.0)
+    kA_n = kt_step(r_plan / LA, 2.0)
+    kB = kt_step(1.5 / 5.1, 2.0)
+    out["geometry"] = dict(L_A=round(LA, 2), L_B=round(LB, 2), x_B=[round(xb0, 2), round(xb1, 2)],
+                           Kt_A_plate=round(kA_b, 2), Kt_A_inplane=round(kA_n, 2), Kt_B=round(kB, 2))
+    for kk, (knob, dirs) in KNOBS.items():
+        if kk == "a":
+            continue
+        for dn, d in dirs.items():
+            a = strip(LA, 5.1, [y0, 20.45], 0.0, (rear(y0) + x_front_in) / 2, knob, d, 1.0)
+            vmA = math.sqrt((kA_b * a["plate_bending"] + kA_n * a["in_plane"] + a["axial"]) ** 2 + 3 * a["torsion"] ** 2)
+            b = strip(LB, 5.1, [y1, 15.45], 0.0, (xb0 + xb1) / 2, knob, d, 1.0)
+            vmB = math.sqrt((kB * (b["plate_bending"] + b["in_plane"]) + b["axial"]) ** 2 + 3 * (kB * b["torsion"]) ** 2)
+            out[f"{kk} {dn}"] = dict(A=dict(a, vm_with_Kt=round(vmA, 1)), B=dict(b, vm_with_Kt=round(vmB, 1)))
+    return out
 
 
 if __name__ == "__main__":

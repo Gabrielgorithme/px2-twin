@@ -1,0 +1,118 @@
+{
+ "today's part (surface), reference": {
+  "HandleLeft-1": [
+   0.0,
+   [
+    -222.75,
+    10.5,
+    18.1
+   ],
+   "Load"
+  ],
+  "CableKnob-1": [
+   0.0,
+   [
+    -192.06,
+    21.39,
+    18.0
+   ],
+   "Load"
+  ],
+  "M6 Washer-1": [
+   0.087,
+   [
+    -192.05,
+    22.98,
+    12.9
+   ],
+   "Load"
+  ],
+  "SliderBody_OutPlateV2-1": [
+   0.3,
+   [
+    -211.66,
+    12.51,
+    17.9
+   ],
+   "Preload"
+  ],
+  "SliderBody_MidPlate2-1": [
+   0.3,
+   [
+    -215.34,
+    8.95,
+    17.9
+   ],
+   "Load"
+  ],
+  "LoadSecondaryString^PX2-1": [
+   0.5,
+   [
+    -193.8,
+    22.75,
+    18.0
+   ],
+   "Load"
+  ]
+ },
+ "O4": {
+  "added_volume_mm3_half": 784.0,
+  "n_points": 98173,
+  "nearest": {
+   "MirrorSliderBody_OutPlateV2-2": [
+    0.448,
+    [
+     -200.7,
+     -12.03,
+     18.05
+    ],
+    "Load"
+   ],
+   "SliderBody_OutPlateV2-1": [
+    0.448,
+    [
+     -200.7,
+     11.93,
+     18.05
+    ],
+    "Load"
+   ],
+   "SliderBody_MidPlate2-2": [
+    0.45,
+    [
+     -202.1,
+     -9.23,
+     18.05
+    ],
+    "Preload"
+   ],
+   "SliderBody_MidPlate2-1": [
+    0.45,
+    [
+     -202.1,
+     9.13,
+     18.05
+    ],
+    "Preload"
+   ],
+   "LoadSecondaryString^PX2-1": [
+    0.975,
+    [
+     -193.5,
+     -20.43,
+     18.05
+    ],
+    "Load"
+   ],
+   "PreloadSecondaryString^PX2-1": [
+    0.999,
+    [
+     -193.5,
+     -20.43,
+     18.05
+    ],
+    "Preload"
+   ]
+  }
+ }
+}
