@@ -23,6 +23,8 @@ audit". The Sources badge in the tool strip shows the live count.
 | `ws.html` | the workstation, build `p2_pick` |
 | `ws.html?build=<name>` | another build |
 | `ws.html?present` | 16:9 presentation: 3D view, trigger section, shot plot, carriage and pin sections, energy, five-lane strip |
+| `ws.html?present=shot` | 16:9 shot view: 3D view, string/cable tension, bolt speed, energy split, validation table |
+| `ws.html?present=trigger` | 16:9 trigger view: the trigger section large, the 3D view, the latch forces |
 | `ws.html?present=45` | 4:5 crop (phone / social): 3D view, trigger, carriage, pins, cam |
 | `ws.html?record` / `?record=45` | the scripted 45 s tour (plays by itself after 1.5 s) |
 | `...&grab` | record mode without autoplay, for the frame grabber |
@@ -86,3 +88,10 @@ The 4:5 and 16:9 presentation modes and the record tour use the same windows.
 `ws/sec2d.js` (2D section drawing), `ws/section.js` (trigger), `ws/mech.js` (carriage, pins, cam, linkage),
 `ws/panels.js` (energy, validation), `ws/series.js` (reading the payload), `ws/record.js` (the tour),
 `ws/_archive/` (the dark checkpoint).
+
+## Hero stills (3840 × 2160, 2× of 1920 × 1080)
+
+- `hero_1_workstation.png`: the full workstation at full draw (sample 100, latched).
+- `hero_2_trigger_sear_release.png`: `?present=trigger` at sample 205, the last trigger-pull sample before the sear
+  lets the nut go (nut on sear 534 N, sear on trigger 185 N, finger 0.7 N).
+- `hero_3_shot_energy.png`: `?present=shot` at sample 222, mid-launch (bolt at 15 m/s, 4 ms after release).

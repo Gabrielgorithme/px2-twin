@@ -37,7 +37,7 @@ const rec = params.has("record");
 const present = rec ? (params.get("record") === "45" ? "45" : "") : params.get("present");
 document.body.classList.add("ws");
 if (rec) document.body.classList.add("record");
-if (present !== null) document.body.classList.add("present", present === "45" ? "present-45" : present === "shot" ? "present-shot" : "present-169");
+if (present !== null) document.body.classList.add("present", present === "45" ? "present-45" : present === "shot" ? "present-shot" : present === "trigger" ? "present-trigger" : "present-169");
 
 async function getJSON(url, opts) {
   for (let k = 0; k < 120; k++) {

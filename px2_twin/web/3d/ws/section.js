@@ -84,7 +84,7 @@ export class TriggerSection extends Section2D {
     const sz = s.scalars?.string_z_B?.value;
     if (typeof sx === "number" && typeof sz === "number" && sx > this.view.a0 && sx < this.view.a1) {
       this.circle(sx, sz, this.stringDia / 2, { fill: "#d95319", stroke: K.ink });
-      this.text("string", this.X(sx) + 8, this.Y(sz) - 6, { font: SANS_S });
+      this.text("string", this.X(sx - this.stringDia / 2) - 4, this.Y(sz) + 4, { font: SANS_S, align: "right" });
     }
     // contacts: the normal force as an arrow ending at the contact point, pushing into the body it acts on
     for (const c of s.contacts || []) {

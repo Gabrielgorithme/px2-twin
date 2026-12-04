@@ -204,6 +204,17 @@ body.ws.present-shot #w-draw, body.ws.present-shot #w-hand, body.ws.present-shot
 body.ws.present-shot #w-igl, body.ws.present-shot #w-sec, body.ws.present-shot #w-link, body.ws.present-shot #w-carr,
 body.ws.present-shot #w-pins, body.ws.present-shot #w-cam { display: none; }
 
+/* 16:9 trigger view (?present=trigger): the trigger section large, the 3D view, the latch forces */
+body.ws.present-trigger .wsgrid { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "sec sec view" "sec sec latch"; }
+body.ws.present-trigger .col, body.ws.present-trigger .mech-row { display: contents; }
+body.ws.present-trigger #w-sec { grid-area: sec; } body.ws.present-trigger #w-view { grid-area: view; }
+body.ws.present-trigger #w-latch { grid-area: latch; }
+body.ws.present-trigger #w-draw, body.ws.present-trigger #w-hand, body.ws.present-trigger #w-strain, body.ws.present-trigger #w-igl,
+body.ws.present-trigger #w-shot, body.ws.present-trigger #w-v, body.ws.present-trigger #w-link, body.ws.present-trigger #w-carr,
+body.ws.present-trigger #w-pins, body.ws.present-trigger #w-cam, body.ws.present-trigger #ws-energy { display: none; }
+body.ws.present-trigger .ws-readouts .ro:is(:nth-child(2), :nth-child(3), :nth-child(5), :nth-child(6), :nth-child(7), :nth-child(8), :nth-child(12)) { display: none; }
+
 /* 4:5 crop (1080 x 1350): the 3D view, the trigger and carriage sections, the traces */
 body.ws.present-45 .wsgrid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) 290px 240px;
   grid-template-areas: "view view" "sec carr" "pins cam"; }
