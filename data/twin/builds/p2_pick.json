@@ -1,10 +1,11 @@
 {
  "name": "p2_pick",
- "label": "Prototype 2 pick: cam D, 30 x 5 mm limbs, CAD Load string, final trigger (one-piece steel nut)",
+ "label": "Prototype 2 pick: cam D (drawn mass and inertia), 30 x 5 mm limbs, CAD Load string, final trigger (one-piece steel nut)",
  "note": "Build definition for px2_twin.twin.build.run_build (TWIN-1). Every value carries its source. Nothing here is tuned: each value is the one the named handoff used. Frame B, mm, N, J, kN.",
  "preset": {"value": "str03_pick_camD_30x5", "source": "STR-03 (docs/handoffs/STR-03.md; data/presets/str03_pick_camD_30x5.json), limbs 30 x 5 stadium, delta_Lp 65.7628, E 35 GPa", "provenance": "assumed"},
  "cad_snapshot": {"value": "2026-11-29_baseline", "source": "the snapshot STR-03 (build_pick.py) and BAL-04 (after_shot_pick.py) solved on: load_snapshot() default", "provenance": "assumed"},
  "cam": {"value": "D", "builder": "px2_twin.sims.string_opt.build_pick.cam_polylines_d", "step_from": "design.solver.cam_polyline_step_mm", "source": "STR-14 cam D (cam_proposal.md section 3), picked in STR-03; built with the function STR-03 and BAL-04 used", "provenance": "assumed"},
+ "cam_mass_properties": {"file": "data/cad_exports/2026-12-04_TWIN-1C_cam/cam_mass_properties.json", "component": "A. Cam-1/LeftCam-1", "source": "TWIN-1C: the drawn cam D (LeftCam after CAD-FIX, 7075-T6, Fillet4 restored) read from SolidWorks: mass 17.340 g, I about the axle 6556.9 g mm2, CoM (-6.423, 1.380) mm in the part frame; MirrorLeftCam agrees to 1e-6. Replaces the CAD-01 export's frozen 6061 cam (19.168 g, 7710 g mm2) in the shot only (shot_dynamics moving-mass overrides); the rest of A. Cam stays the CAD-01 export's. p2_pick_strbal keeps the frozen cam for STR-03 / BAL-04", "provenance": "assumed"},
  "length_kink_y": {"value": 3.5236, "source": "STR-11: kink y of the CAD Load string (164.81 per half) that defines the string length; STR-03 cam_variants.LENGTH_KINK_Y, BAL-04 BUILD_LKY", "provenance": "assumed"},
  "nock_kink_y": {"value": 1.25, "source": "BAL-04 after_shot_pick NOCK_KY: half the 2.5 mm nock tang (preset latch.bolt_nock_tang_width_mm)", "provenance": "assumed"},
  "nut_kink_y": {"value": 3.5236, "source": "BAL-04 after_shot_pick: the nut-held energy solved with the string bent at 3.5236 (the sizing path; NutV2 6.8 mm). The final nut plate is 6.60-6.65 mm (DESIGN_LOCK 3): see the handoff's seams", "provenance": "assumed"},

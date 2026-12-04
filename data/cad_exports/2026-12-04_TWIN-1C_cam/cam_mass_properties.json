@@ -1,0 +1,219 @@
+{
+ "format": "TWIN-1C cam mass record: the CAD-01 mass_properties.json component entry (mass_g, com_B_mm, inertia_com_B_gmm2 about the CoM in frame B, material, density, volume) plus the part-frame values and the Load transform they were placed with",
+ "units": {
+  "mass": "g",
+  "length": "mm",
+  "inertia": "g*mm^2"
+ },
+ "inertia_convention": "as CAD-01: inertia tensor about the centre of mass, positive products (SolidWorks GetMomentOfInertia(0) convention), axes of the stated frame",
+ "source": {
+  "task": "TWIN-1C",
+  "date": "2026-12-04",
+  "cad": "OneDrive PX2/Components/LeftCam.SLDPRT and MirrorLeftCam.SLDPRT after CAD-FIX (Fillet4 restored), as loaded in PX2.SLDASM (Load active); read only: IModelDocExtension.CreateMassProperty2 (IMassProperty2, system units), part_check(rebuild=False); no rebuild, no save, no configuration switch",
+  "pose": "Load transform = IComponent2.Transform2 of the component in the open PX2.SLDASM, active configuration Load (frame B = assembly frame, CAD-01 convention p_B = p_part @ R + T); matches CAD-A2's pick pose (phi 174.60854 deg)",
+  "provenance": {
+   "geometry": "CAD",
+   "mass_com_inertia": "assumed",
+   "density": "assumed",
+   "note": "CAD volume x SolidWorks material-database density (7075-T6 2.81 g/cm3); nothing weighed"
+  }
+ },
+ "components": {
+  "A. Cam-1/LeftCam-1": {
+   "file": "Components/LeftCam.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "group": "cam_left",
+   "mass_g": 17.33954,
+   "com_B_mm": [
+    -58.82168,
+    82.98563,
+    24.07554
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3793.215,
+     -367.201,
+     157.186
+    ],
+    [
+     -367.201,
+     2201.203,
+     123.332
+    ],
+    [
+     157.186,
+     123.332,
+     5808.549
+    ]
+   ],
+   "material": "7075-T6 (SN)",
+   "material_db": "SOLIDWORKS Materials (as read by part_check)",
+   "density_g_cm3": 2.81,
+   "volume_mm3": 6170.6549,
+   "in_physical_total": true,
+   "part_frame": {
+    "com_mm": [
+     -6.42294,
+     1.37997,
+     0.75833
+    ],
+    "inertia_com_gmm2": [
+     [
+      3847.86,
+      -211.793,
+      -144.906
+     ],
+     [
+      -211.793,
+      2146.559,
+      -137.557
+     ],
+     [
+      -144.906,
+      -137.557,
+      5808.548
+     ]
+    ],
+    "inertia_origin_gmm2": [
+     [
+      3890.851,
+      -365.482,
+      -229.362
+     ],
+     [
+      -365.482,
+      2871.86,
+      -119.411
+     ],
+     [
+      -229.362,
+      -119.411,
+      6556.898
+     ]
+    ],
+    "I_axle_gmm2": 6556.898,
+    "radius_of_gyration_axle_mm": 19.44601,
+    "com_xy_from_axle_mm": 6.56952,
+    "axle": "part z axis through the part origin: the \u00d810.000 axle bore (concave full cylinder R5.0, axis (0,0,\u00b11), centre (0,0)) of Boss-Extrude1"
+   },
+   "Load_transform": {
+    "R_rowvec": [
+     -0.995575982,
+     0.093959912,
+     -1.729e-06,
+     -0.093959912,
+     -0.995575982,
+     -1.63e-07,
+     -1.737e-06,
+     0.0,
+     1.0
+    ],
+    "T_mm": [
+     -65.086542,
+     84.962993,
+     23.317207
+    ],
+    "phi_deg": 174.60854
+   }
+  },
+  "MirrorA. Cam-3/MirrorLeftCam-1": {
+   "file": "Components/MirrorLeftCam.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "group": "cam_right",
+   "mass_g": 17.339518,
+   "com_B_mm": [
+    -58.82168,
+    -82.98564,
+    24.07554
+   ],
+   "inertia_com_B_gmm2": [
+    [
+     3793.215,
+     367.2,
+     157.186
+    ],
+    [
+     367.2,
+     2201.202,
+     -123.332
+    ],
+    [
+     157.186,
+     -123.332,
+     5808.547
+    ]
+   ],
+   "material": "7075-T6 (SN)",
+   "material_db": "SOLIDWORKS Materials (as read by part_check)",
+   "density_g_cm3": 2.81,
+   "volume_mm3": 6170.6471,
+   "in_physical_total": true,
+   "part_frame": {
+    "com_mm": [
+     -6.42294,
+     1.37996,
+     -0.75833
+    ],
+    "inertia_com_gmm2": [
+     [
+      3847.859,
+      -211.793,
+      144.906
+     ],
+     [
+      -211.793,
+      2146.558,
+      137.557
+     ],
+     [
+      144.906,
+      137.557,
+      5808.547
+     ]
+    ],
+    "inertia_origin_gmm2": [
+     [
+      3890.85,
+      -365.48,
+      229.361
+     ],
+     [
+      -365.48,
+      2871.856,
+      119.412
+     ],
+     [
+      229.361,
+      119.412,
+      6556.893
+     ]
+    ],
+    "I_axle_gmm2": 6556.893,
+    "radius_of_gyration_axle_mm": 19.44601,
+    "com_xy_from_axle_mm": 6.5695,
+    "axle": "part z axis through the part origin: the \u00d810.000 axle bore (concave full cylinder R5.0, axis (0,0,\u00b11), centre (0,0)) of Boss-Extrude1"
+   },
+   "Load_transform": {
+    "R_rowvec": [
+     -0.995575982,
+     -0.093959912,
+     -1.729e-06,
+     -0.093959912,
+     0.995575982,
+     -1.63e-07,
+     1.737e-06,
+     -0.0,
+     -1.0
+    ],
+    "T_mm": [
+     -65.086542,
+     -84.962993,
+     23.317207
+    ],
+    "phi_deg": -174.60854
+   }
+  }
+ }
+}

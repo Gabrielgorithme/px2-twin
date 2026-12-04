@@ -435,6 +435,24 @@
    ]
   },
   {
+   "id": "CAD-STR",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-A3",
+    "CAD-TOOLS"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: strings and cables as external parts built from string_paths.py (no live references), virtual strings suppressed, builder kept as a tool",
+   "spec": "run2/specs/CAD-STR.md; docs/handoffs/CAD-A3.md; docs/cad/CAD-A3.md; docs/cad/CAD-A3/string_paths.py; docs/handoffs/STR-03.md section 8; DESIGN_LOCK section 6.",
+   "acceptance": [
+    "One external part per string and cable, built in its own window from string_paths.py (true lines and arcs), no external reference; lengths within 0.1 mm of STR-03 section 8.",
+    "Cord in each groove, clearances as CAD-A3 measured; virtual strings suppressed, not deleted; Load and Preload rebuild with zero new errors and nothing else moved.",
+    "docs/cad/CAD-STR/ holds the builder and a how-to to regenerate the strings after any change; handoff with ## Decisions."
+   ]
+  },
+  {
    "id": "CAD-B",
    "tier": 3,
    "mode": "auto",
@@ -734,6 +752,27 @@
    ]
   },
   {
+   "id": "CAD-SAFE",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SAFE-NEW",
+    "CAD-D5",
+    "CAD-TOOLS",
+    "CAD-STR"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: the manual safety moved forward through the trigger's front arm (SAFE-NEW option A): plate holes, detent, trigger tooth and keyhole, new bolt",
+   "spec": "run2/specs/CAD-SAFE.md; docs/handoffs/SAFE-NEW.md (section 4 is the change list); docs/handoffs/CAD-D5.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6.",
+   "acceptance": [
+    "Every item of SAFE-NEW section 4 drawn with design-intent dimensions, sketches fully defined; NutV2, the stop bolt, the trigger stops and the latch contacts unchanged.",
+    "Interference sweep: trigger, sear and nut motion in Fire and Safe and the full cocking-lever travel clean apart from designed contacts; Safe blocks the trigger at SAFE-NEW's angle and can't be engaged from 2 to 22.09 deg.",
+    "New internal corners >= R1.1 (R0.6 strict), machinable lying flat; volumes before/after from CAD; nothing else moved in Load and Preload; zero rebuild errors; STEP after the last save.",
+    "docs/handoffs/CAD-SAFE.md with ## Decisions."
+   ]
+  },
+  {
    "id": "CAD-E",
    "tier": 2,
    "mode": "auto",
@@ -763,7 +802,8 @@
     "CAD-B",
     "CAD-C",
     "CAD-D4",
-    "CAD-D5"
+    "CAD-D5",
+    "CAD-SAFE"
    ],
    "tests": "",
    "title": "Gabriel's two manual SolidWorks edits (then: run2.py done GAB-EDITS)",
@@ -840,7 +880,9 @@
     "CAD-D4",
     "CAD-TOOLS",
     "CAD-FIX",
-    "CAD-D5"
+    "CAD-D5",
+    "CAD-SAFE",
+    "CAD-STR"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: machinable internal corners on the sliders and plates (plate parts only, low priority, before CAD-Z)",
@@ -864,7 +906,9 @@
     "CAD-R",
     "TIP-PIN",
     "CAD-TOOLS",
-    "CAD-FIX"
+    "CAD-FIX",
+    "CAD-SAFE",
+    "CAD-STR"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
@@ -1140,6 +1184,24 @@
     "Phone layout under 768 px (drawers, touch orbit, pixel-ratio cap); all viewer tests and render checks pass at desktop size and at 390 x 844.",
     "The main app's 3D button opens the twin on p2_pick; the 2D panels are unchanged; docs/twin/HOWTO.md covers start, rebuilding the mesh set and part map after a CAD change, adding an effort row, adding a build.",
     "Screenshots under docs/show/twin/ (each under 1 MB); frame time on the GPU run and at 390 px stated in docs/handoffs/TWIN-11.md."
+   ]
+  },
+  {
+   "id": "TWIN-UI",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-11"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d",
+   "title": "Twin interface redesign by a design-director agent (Gabriel's brief, 12-04): one master timeline driving every synchronised window, live trigger section, cross-checks and validation matrix, presentation and record modes",
+   "spec": "run2/specs/TWIN-UI.md (Gabriel's brief, verbatim); px2_twin/web/3d/README.md; docs/handoffs/TWIN-PLAN.md; the TWIN-* handoffs.",
+   "acceptance": [
+    "Design checkpoint: one or two directions as rendered screenshots of the real interface with real data, approved by Gabriel before the build-out.",
+    "Every window synchronised to one master timeline; smooth scrubbing with every window open (frame time measured).",
+    "No invented data: every number, curve and vector traced to a simulation or the CAD in the README; simulations, solver results and CAD unchanged; editing functions kept.",
+    "Presentation mode (16:9 and 4:5), record mode (30-60 s scripted path), three hero stills, README with each window's source and validation status."
    ]
   },
   {

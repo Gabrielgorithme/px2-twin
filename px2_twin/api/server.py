@@ -183,6 +183,7 @@ class TwinTimelineRequest(BaseModel):
     ea_kN: float | None = None  # None: the build's EA (300 kN); one of 75 / 300 / 1200
     n: int | None = 241  # timeline samples, uniform in u; None -> every native sim sample
     include_shapes: bool = True
+    effort: bool = False  # TWIN-8: add the effort block (per-sample effort per part, rows, peaks, no-model list)
 
 
 @app.get("/api/twin/builds")
@@ -215,7 +216,7 @@ def twin_timeline(req: TwinTimelineRequest):
 
     try:
         body = SERVICE.timeline(build=req.build, bolt_gr=req.bolt_gr, dry_fire=req.dry_fire, ea_kN=req.ea_kN,
-                                n=req.n, include_shapes=req.include_shapes)
+                                n=req.n, include_shapes=req.include_shapes, effort=req.effort)
     except NotReady as exc:
         return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
                                                       "progress": exc.progress, "retry_after_s": 2})

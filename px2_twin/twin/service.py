@@ -27,9 +27,10 @@ import time
 from pathlib import Path
 from typing import Any
 
-from px2_twin.twin.build import CACHE_DIR, _v, build_design, cache_key, cam_polylines, list_builds, load_definition, run_build
+from px2_twin.twin.build import (CACHE_DIR, _v, build_design, cache_key, cam_mass_overrides, cam_polylines, list_builds,
+                                 load_definition, run_build)
 
-SERVICE_VERSION = "1.0.0"  # TWIN-6
+SERVICE_VERSION = "1.0.0"  # TWIN-6 (TWIN-8 adds the opt-in effort block; the answer without it is unchanged)
 DEFAULT_BUILD = "p2_pick"
 BOLT_GR_MIN, BOLT_GR_MAX = 100, 600  # TWIN-PLAN 7 TWIN-6: 100 to 600 gr, step 1 gr
 EA_KN_ALLOWED = (75.0, 300.0, 1200.0)  # BAL-04's string EA band (assumed): 75 / 300 (nominal) / 1200 kN
@@ -88,6 +89,7 @@ class TwinService:
         self._errors: dict[str, str] = {}
         self._threads: dict[str, threading.Thread] = {}
         self._answers: dict[str, str] = {}  # request key -> answer JSON without the "cache" field
+        self._efforts: dict[str, str] = {}  # request key -> effort block JSON (TWIN-8)
 
     # ---- builds ---------------------------------------------------------
 
@@ -166,7 +168,7 @@ class TwinService:
             # the inputs run_build gives shot_dynamics (build.py _run_uncached), so the family is the run's own
             design = build_design(b.defn)
             b.setup = family_setup(design, b.cad, float(_v(b.defn, "nock_kink_y")), float(_v(b.defn, "length_kink_y")),
-                                   None, cam_polylines(b.defn, design))
+                                   cam_mass_overrides(b.defn, design, b.cad), cam_polylines(b.defn, design))
             self._progress[name] = "3/3 string stretch table and validation"
             self._fields(b, float(b.res.sims["shot_dynamics"]["ea_N"]))
             b.validation = b.engine.validation(cad=b.cad).model_dump()
@@ -244,8 +246,13 @@ class TwinService:
         return hashlib.sha256(json.dumps(req, sort_keys=True).encode("utf-8")).hexdigest()[:32]
 
     def timeline(self, build: str = DEFAULT_BUILD, bolt_gr: float | None = None, dry_fire: bool = False,
-                 ea_kN: float | None = None, n: int | None = 241, include_shapes: bool = True) -> str:
-        """The answer as a JSON string. Raises NotReady while the build warms, ValueError on a bad request."""
+                 ea_kN: float | None = None, n: int | None = 241, include_shapes: bool = True,
+                 effort: bool = False) -> str:
+        """The answer as a JSON string. Raises NotReady while the build warms, ValueError on a bad request.
+
+        ``effort`` (TWIN-8, default off = TWIN-6's answer unchanged): add the ``effort`` block of
+        ``px2_twin.twin.effort_timeline`` (per-sample effort of every part, rows, peaks, no-model list), computed from
+        this answer's own samples and point results and cached in memory with it."""
         t0 = time.perf_counter()
         if build not in list_builds():
             raise FileNotFoundError(f"unknown build {build!r}; known: {list_builds()}")
@@ -276,6 +283,14 @@ class TwinService:
                         tmp.write_text(body, encoding="utf-8", newline="\n")
                         tmp.replace(path)
                     status = "computed"
+        if effort:
+            eff = self._efforts.get(key)
+            if eff is None:
+                from px2_twin.twin.effort_timeline import effort_block
+
+                eff = json.dumps(effort_block(json.loads(body)), separators=(",", ":"), allow_nan=False)
+                self._efforts[key] = eff
+            body = body[:-1] + ',"effort":' + eff + "}"
         cache = {"status": status, "seconds": round(time.perf_counter() - t0, 3), "key": key}
         return body[:-1] + ',"cache":' + json.dumps(cache) + "}"
 

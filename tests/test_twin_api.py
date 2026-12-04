@@ -19,7 +19,7 @@ from fastapi.testclient import TestClient
 from px2_twin.api.server import app
 from px2_twin.core.cycle_adapters import CycleModel
 from px2_twin.twin import service as svc
-from px2_twin.twin.build import _v, build_design, cam_polylines, load_definition, run_build
+from px2_twin.twin.build import _v, build_design, cam_mass_overrides, cam_polylines, load_definition, run_build
 
 EXTRA = ("shot", "build", "cache", "twin_request")
 
@@ -58,8 +58,8 @@ def direct():
     defn = load_definition("p2_pick")
     design = build_design(defn)
     cad = load_snapshot(_v(defn, "cad_snapshot"))
-    setup = family_setup(design, cad, float(_v(defn, "nock_kink_y")), float(_v(defn, "length_kink_y")), None,
-                         cam_polylines(defn, design))
+    setup = family_setup(design, cad, float(_v(defn, "nock_kink_y")), float(_v(defn, "length_kink_y")),
+                         cam_mass_overrides(defn, design, cad), cam_polylines(defn, design))
     engine = TwinEngine()
     return {"res": res, "cad": cad, "engine": engine, "fields": setup.fields(float(res.sims["shot_dynamics"]["ea_N"])),
             "validation": engine.validation(cad=cad).model_dump(mode="json")}

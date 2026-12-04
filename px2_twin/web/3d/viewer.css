@@ -159,3 +159,32 @@ body:not(.build-mode) #shot-bar, body:not(.build-mode) #hud { display: none; }
 .ev-mark span { position: absolute; left: 2px; top: 0; font-size: 9px; color: #9fd0ff; white-space: nowrap; background: rgba(15,18,22,.8); padding: 0 2px; }
 .ev-mark.l1 span { top: 10px; } .ev-mark.l2 span { top: 20px; }
 .ev-mark.ev-exit, .ev-mark.ev-stop_peak { border-left-color: #ff9f6b; } .ev-mark.ev-exit span, .ev-mark.ev-stop_peak span { color: #ff9f6b; }
+/* TWIN-10: effort colours (legend, part tags, panel) and force families */
+#effort-legend { font-size: 11px; }
+.ef-modes label { margin-right: 8px; cursor: pointer; }
+.ef-bar { height: 12px; border-radius: 2px; margin: 4px 0 0; border: 1px solid var(--line); }
+.ef-ticks { position: relative; height: 14px; font-size: 10px; }
+.ef-tick { position: absolute; transform: translateX(-50%); }
+.ef-tick:first-child { transform: none; } .ef-tick:last-child { transform: translateX(-100%); }
+.ef-cap { text-align: center; font-size: 10.5px; color: var(--muted); }
+.ef-sw span { margin-right: 8px; white-space: nowrap; }
+i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.3); }
+.ef-list { list-style: none; padding: 0; margin: 4px 0; max-height: 210px; overflow: auto; }
+.ef-list li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ef-list .v { font-family: Consolas, monospace; }
+.efmark { margin-left: 5px; font-size: 9.5px; padding: 0 4px; border-radius: 3px; }
+.efmark.no_model { font-style: italic; }
+.ef-panel { font-size: 11px; }
+.ef-panel .ef-head { margin: 2px 0 4px; }
+.ef-tag { padding: 0 5px; border-radius: 3px; color: #111; font-weight: 600; }
+.ef-tag.nm { background: #8a8f98; color: #fff; background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,.25) 4px 6px); }
+.ef-tag.nv { background: #c9ccd2; }
+.ef-part { margin: 4px 0; }
+.ef-ph { margin: 3px 0 2px; }
+.ef-row { border-left: 2px solid var(--line); padding: 1px 0 2px 5px; margin: 2px 0; }
+.ef-row .nums { font-family: Consolas, monospace; font-size: 10.5px; }
+.ef-row .meta { font-size: 10px; }
+.ef-row .src { color: #9fd0ff; word-break: break-all; }
+.ef-row.ref { opacity: .7; }
+#force-families { font-size: 11px; display: flex; flex-direction: column; margin: 4px 0; }
+#force-families .ff.absent { opacity: .5; }

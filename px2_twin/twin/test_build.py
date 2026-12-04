@@ -1,4 +1,7 @@
-"""TWIN-1: run_build('p2_pick') reproduces STR-03 and BAL-04, read from their files; the engine is unchanged.
+"""TWIN-1: run_build('p2_pick_strbal') reproduces STR-03 and BAL-04, read from their files; the engine is unchanged.
+
+TWIN-1C: p2_pick_strbal is p2_pick on the frozen cam's mass and inertia (CAD-01 export), as STR-03 and BAL-04
+solved it; p2_pick itself carries the drawn cam D's mass record (tests at the end of this module).
 
 The reference values are read from docs/strings/build_pick_metrics.json and docs/ballistics/after_shot_pick.json,
 never typed here. One uncached build run (about 1 min) serves every test of the module.
@@ -22,11 +25,12 @@ ENGINE_REF = Path(__file__).with_name("engine_reference.json")
 
 REL_STATIC = 1e-6  # acceptance: STR-03 forces and energy
 REL_SHOT = 1e-3  # acceptance: BAL-04 shot runs
+STRBAL = "p2_pick_strbal"  # TWIN-1C: the frozen-cam definition that reproduces STR-03 and BAL-04
 
 
 @pytest.fixture(scope="module")
 def res() -> TwinResult:
-    return B.run_build("p2_pick", use_cache=False)
+    return B.run_build(STRBAL, use_cache=False)
 
 
 def _rel(a: float, b: float) -> float:
@@ -35,7 +39,8 @@ def _rel(a: float, b: float) -> float:
 
 def test_returns_twinresult_for_the_definition(res):
     assert isinstance(res, TwinResult)
-    defn = B.load_definition("p2_pick")
+    defn = B.load_definition(STRBAL)
+    assert "cam_mass_properties" not in defn and res.summary["build"]["shot_mass_overrides"] is None
     assert res.design.limbs_strings.limb_width_mm == 30.0
     assert res.summary["build"]["inputs"]["preset"]["value"] == defn["preset"]["value"]
     assert Path(res.design.latch.profile_spec_file).name == "p2_pick_latch_spec.json"
@@ -83,15 +88,15 @@ def test_cycle_model_builds(res):
 
     tl = CycleModel.from_result(res).timeline(include_shapes=False)
     assert tl.samples
-    assert tl.preset_name == "build:p2_pick"
+    assert tl.preset_name == f"build:{STRBAL}"
 
 
 def test_disk_cache_round_trip(res, tmp_path, monkeypatch):
     monkeypatch.setattr(B, "CACHE_DIR", tmp_path)
     monkeypatch.setattr(B, "_run_uncached", lambda *a, **k: res)
-    first = B.run_build("p2_pick")
+    first = B.run_build(STRBAL)
     monkeypatch.setattr(B, "_run_uncached", lambda *a, **k: pytest.fail("cache not read"))
-    second = B.run_build("p2_pick")
+    second = B.run_build(STRBAL)
     assert not any(first.cache_hits.values()) and all(second.cache_hits.values())
     assert second.model_dump_json(exclude={"cache_hits"}) == first.model_dump_json(exclude={"cache_hits"})
 
@@ -178,3 +183,59 @@ def test_engine_output_identical_but_for_the_twin5_export(preset):
             assert t.pop(k) is not None
     raw = json.dumps(d, sort_keys=True, separators=(",", ":"))
     assert hashlib.sha256(raw.encode()).hexdigest() == ref["sha256"][preset]
+
+
+# ---------------------------------------------------------------- TWIN-1C: p2_pick on the drawn cam D's mass record
+
+CAM_REC = REPO / "data" / "cad_exports" / "2026-12-04_TWIN-1C_cam" / "cam_mass_properties.json"
+CAD01 = REPO / "data" / "cad_exports" / "2026-11-30_v1" / "mass_properties.json"
+
+
+@pytest.fixture(scope="module")
+def pick() -> TwinResult:
+    return B.run_build("p2_pick")
+
+
+def test_cam_record_left_and_mirror_agree():
+    rec = json.loads(CAM_REC.read_text(encoding="utf-8"))["components"]
+    lc, mc = rec["A. Cam-1/LeftCam-1"], rec["MirrorA. Cam-3/MirrorLeftCam-1"]
+    for c in (lc, mc):
+        assert c["material"].startswith("7075-T6") and c["density_g_cm3"] == 2.81
+        assert abs(c["mass_g"] - 17.34) < 0.005  # CAD-FIX: 17.34 g with Fillet4 restored
+    assert _rel(mc["mass_g"], lc["mass_g"]) < 1e-5
+    assert _rel(mc["part_frame"]["I_axle_gmm2"], lc["part_frame"]["I_axle_gmm2"]) < 1e-5
+    pf = lc["part_frame"]
+    m, (x, y, _), izz = lc["mass_g"], pf["com_mm"], pf["inertia_com_gmm2"][2][2]
+    assert abs(izz + m * (x * x + y * y) - pf["I_axle_gmm2"]) < 0.01  # parallel axis to the axle bore axis
+
+
+def test_cad01_export_untouched():
+    """The record is new: the CAD-01 cam entry (frozen 6061 cam) is the one p2_pick_strbal and the engine read."""
+    c = json.loads(CAD01.read_text(encoding="utf-8"))["components"]["A. Cam-1/LeftCam-1"]
+    assert c["mass_g"] == 19.167941 and c["material"] == "6061-T6 (SS)"
+    from px2_twin.sims.shot_energy.masses import latest_cad_export
+
+    assert latest_cad_export().name == "2026-11-30_v1"  # the record is not a mass_properties.json pack
+
+
+def test_pick_uses_the_drawn_cam(pick):
+    rec = json.loads(CAM_REC.read_text(encoding="utf-8"))["components"]["A. Cam-1/LeftCam-1"]
+    ov = pick.summary["build"]["shot_mass_overrides"]
+    assert ov["cam_mass"]["value"] == rec["mass_g"]
+    assert ov["cam_I_axle"]["value"] == rec["part_frame"]["I_axle_gmm2"]
+    assert ov["cam_com_local"]["value"] == rec["part_frame"]["com_mm"][:2]
+    assert all(v["provenance"] == "assumed" for v in ov.values())
+    # the rest of A. Cam is the CAD-01 export's: total = 63.060808 - 19.167941 + cam D
+    assert abs(ov["tip_assembly_total"]["value"] - (63.060808 - 19.167941 + rec["mass_g"])) < 1e-6
+
+
+def test_pick_differs_from_strbal_only_in_the_shot(pick, res):
+    """The cam's mass enters the shot only: every other sim's output and the STR-03 statics are identical."""
+    for n in pick.sims:
+        if n != "shot_dynamics":
+            assert json.dumps(pick.sims[n], sort_keys=True, default=str) == json.dumps(res.sims[n], sort_keys=True, default=str), n
+    sp, ss = pick.sims["shot_dynamics"], res.sims["shot_dynamics"]
+    assert sp["E_shot_J"] == ss["E_shot_J"]
+    assert sp["dry_fire"]["v_bolt_mps"] != ss["dry_fire"]["v_bolt_mps"]
+    for k in ("stored_energy_J", "peak_full_nut_kink_N", "latched", "hooks", "rear_stop_N"):
+        assert pick.summary["build"][k] == res.summary["build"][k], k
