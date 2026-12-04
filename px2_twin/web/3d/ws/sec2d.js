@@ -201,9 +201,9 @@ export class Section2D {
   }
 
   // a scale bar of `mm` millimetres at the area's bottom-left
-  scaleBar(mm = 10) {
+  scaleBar(mm = 10, { top = false, at = 0 } = {}) {
     const g = this.g, A = this.area;
-    const x0 = A.x + 8, y = A.y + A.h - 8, x1 = x0 + mm * this.sc;
+    const x0 = A.x + 8 + at * A.w, y = top ? A.y + 14 : A.y + A.h - 8, x1 = x0 + mm * this.sc;
     g.strokeStyle = K.ink; g.lineWidth = 1.5;
     g.beginPath(); g.moveTo(x0, y - 3); g.lineTo(x0, y); g.lineTo(x1, y); g.lineTo(x1, y - 3); g.stroke();
     this.text(`${mm} mm`, x1 + 4, y + 1, { font: SANS_S, col: K.ink2 });

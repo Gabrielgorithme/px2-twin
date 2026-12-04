@@ -53,7 +53,7 @@ export class CarriageSection extends Section2D {
     slot(zF, null);
     // rear stop: the rear pin's centre at the stop
     this.line(cg.rear_stop_x_B, zR - hw - 4, cg.rear_stop_x_B, zR + hw + 2, { col: "#c62828", dash: [4, 3] });
-    if (cg.rear_stop_x_B > V.a0 && cg.rear_stop_x_B < V.a1) this.text("rear stop", this.X(cg.rear_stop_x_B) + 3, this.Y(zR - hw - 3), { col: "#c62828", font: SANS_S });
+    if (cg.rear_stop_x_B > V.a0 && cg.rear_stop_x_B < V.a1) this.text("rear stop", this.X(cg.rear_stop_x_B) - 3, this.Y(zR + hw + 2) + 10, { col: "#c62828", font: SANS_S, align: "right" });
     // carriage (schematic: pin and string-seat centres)
     const seat = [xR + cg.hx, cg.zs];
     this.poly([[xR, zR], [xF, zF], seat], { fill: "#dfe3e8", alpha: 0.75, stroke: K.ink2, lw: 1 });
@@ -183,7 +183,7 @@ export class PinSection extends Section2D {
     this.text("front pin", this.X(-yOut) + 2, this.Y(zF + hw + 4.2), { col: K.ink, font: SANS_S });
     this.text("rear pin", this.X(-yOut) + 2, this.Y(zR - hw - 3.4), { col: K.ink, font: SANS_S });
     this.text("carriage plate", this.X(pb0), this.Y(zR - 3) + 11, { col: K.ink2, font: SANS_S });
-    this.scaleBar(5);
+    this.scaleBar(5, { at: 0.42 });
     this.unclip();
     const d = vals.evaluated_draw_mm?.value;
     this.footer([
@@ -252,7 +252,7 @@ export class CamSection extends Section2D {
     if (ts && typeof Tp === "number") this.tag(`string Tp ${fmt(Tp, 0)} N`, this.X(ts[0]) - 8, this.Y(ts[1]) + 12, { align: "right", col: C.string });
     if (tc && typeof Ts === "number") this.tag(`cable Ts ${fmt(Ts, 0)} N`, this.X(tc[0]) - 8, this.Y(tc[1]) - 12, { align: "right", col: C.cable });
     this.text(`limbs u ${typeof u(this.eff, "limbs") === "number" ? fmt(u(this.eff, "limbs"), 2) : "—"}`, this.X(ax - 44), this.Y(ay - 36), { col: K.ink, font: SANS_S });
-    this.scaleBar(10);
+    this.scaleBar(10, { top: true });
     this.unclip();
     const tipd = sc(s, "limb_tip_deg");
     this.footer([
