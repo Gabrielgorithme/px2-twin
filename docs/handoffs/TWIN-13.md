@@ -147,3 +147,11 @@ contact, and the trigger stays static with the "not animated" mark (decision 4).
    (STALE). Added both entries as "drift reads nothing from it", as the file's own rule asks of the task that adds
    them. Alternatives: move the cam-face read out of `data/cad_exports/` (more churn, the how-to points there), or
    run drift with `--allow-stale` (would hide the next real stale pack). The how-to now says to add these lines.
+8. **Finger arrow on the static trigger (second merge round).** TWIN-10, merged meanwhile, draws the trigger-finger
+   arrow only on an animated trigger, and its `?build=p2_pick&selftest=effort` check (`test_effort.py`) needs that
+   arrow. On the 12-04 mesh the trigger is static (decision 4), so the arrow was dropped and `forces_ok` failed.
+   `viewer.js` now places it on a static trigger too: a non-animated part keeps the identity matrix, so the arrow
+   sits on the blade as drawn (CAD pose), at the payload's 38 mm finger radius from the pivot (CAD and sim pivots
+   agree to 0.003 mm), and its label says so. The check is unchanged and passes. Alternatives: raise the 0.5 mm
+   tolerance to animate the trigger (forbidden); keep p2_pick on the 11-15 mesh (loses this task's purpose);
+   rotate the arrow with the sim pose while the blade stays still (arrow off the drawn blade by a few mm).
