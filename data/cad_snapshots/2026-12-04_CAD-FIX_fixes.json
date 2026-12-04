@@ -1,0 +1,117 @@
+{
+ "task": "CAD-FIX: cam groove fillets restored (session 1), limb-tip end cap squared (session 3), PlateSliderV3 Fillet1 confirmed, PX2 strings and positions re-checked",
+ "date": "2026-12-04",
+ "source": "SolidWorks 33.5 via the MCP, read after each save (measured, nominal CAD)",
+ "backup_zip": [
+  "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-04_CAD-FIX_run2.zip",
+  "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-04_CAD-FIX_run2_round3.zip"
+ ],
+ "units": "mm, mm3, g; part frame",
+ "LeftCam": {
+  "Fillet4": "unsuppressed, dead Cut-Sweep1 face reference dropped, R1.49, 14 edges",
+  "volume_mm3": [
+   5986.126,
+   6170.655
+  ],
+  "mass_g": [
+   16.82,
+   17.34
+  ],
+  "concave_R1.49_faces": [
+   4,
+   37
+  ],
+  "MirrorLeftCam_volume_mm3": 6170.647
+ },
+ "LimbClamp": {
+  "EndWallSketch": {
+   "before": "stadium: Line1/Line2 y +-2.55, Arc1 R2.55 centre z -12.45, Arc2 R2.55 centre z +12.45 (convex top), D1 5.1, D2 24.9, D3 12.45",
+   "after": "Arc2 kept as construction (D2 and its equation kept); Line3/Line4 y +-2.55 from z 12.45 to 13.95; Arc3/Arc4 R2.0 (D4, equal) centres (+-0.55, 13.95), tangent to the walls and to Line5; Line5 horizontal at z 11.95 (D5 = 0.5 below the Arc2 centre); fully defined",
+   "dimensions_added": {
+    "D4@EndWallSketch": 2.0,
+    "D5@EndWallSketch": 0.5
+   }
+  },
+  "volume_mm3": {
+   "Default": [
+    4542.335,
+    4509.193
+   ],
+   "Lower": [
+    null,
+    4509.267
+   ]
+  },
+  "mass_g": {
+   "Default": [
+    12.764,
+    12.671
+   ]
+  },
+  "volume_change_hand_check_mm3": -33.14,
+  "EndWall_faces": [
+   3,
+   5
+  ],
+  "EndWallLower_faces_Lower": 5,
+  "concave_R2.0_faces": {
+   "Default": "x 0..3 at (y +-0.55, z 13.95)",
+   "Lower": "x 17..20 at (y +-0.55, z 13.95)"
+  },
+  "clearance_to_spacer_leg_tips": 0.41,
+  "limb_end_bearing_area_mm2": [
+   147.6,
+   136.5
+  ],
+  "errors": "none in either configuration; no under-defined sketch"
+ },
+ "MirrorLimbClamp_volume_mm3": [
+  4542.267,
+  4509.125
+ ],
+ "SDSliderTest_MirrorLimbClamp1_volume_mm3": {
+  "Lower": 4509.129,
+  "Default": 4509.125
+ },
+ "PlateSliderV3": {
+  "Fillet1": "R3.5, 1 edge, one concave R3.5 face at (-4.6, -7.0); the rear end is the R4.75 Boss-Extrude1 arc (centre x 6.11, body max x 10.86): the two old rear corners no longer exist",
+  "volume_mm3": 682.69,
+  "errors": "none"
+ },
+ "PX2": {
+  "Load": {
+   "moved": "nothing (all 224 components, tol 1e-7, saved state vs force rebuild with the new parts)",
+   "strings": {
+    "LoadPrimaryString Sketch2": 351.2656,
+    "LoadSecondaryString Sketch2/Sketch3": [
+     133.9388,
+     55.6854
+    ],
+    "LoadSecondaryString volume_mm3": 4090.293
+   },
+   "whats_wrong": "MirrorA. Cam-3 (warning), LoadPrimaryString, LoadSecondaryString (warning): the same list as CAD-D4"
+  },
+  "Preload": {
+   "moved": "nothing; MirrorA. Cam-3/MirrorM4x12-9..12 were re-created by MirrorComponent1 as -17..20 at the same place relative to MirrorLimbClamp-1 and MirrorExtLimbClamp-1 (identical to Load to 0.001 mm)",
+   "strings": {
+    "PreloadPrimaryString Sketch2": 372.6741,
+    "PreloadPrimaryString volume_mm3": 338.04,
+    "PreloadSecondaryString Sketch6/Sketch5": [
+     88.8908,
+     53.1872
+    ],
+    "PreloadSecondaryString volume_mm3": [
+     6609.097,
+     6609.403
+    ]
+   },
+   "whats_wrong": "MirrorA. Cam-3 (warning), PreloadPrimaryString: same as CAD-D4"
+  },
+  "saved": false,
+  "note": "string sketch lengths unchanged to 0.0001 mm in both configurations; PX2 closed without saving (a force rebuild flags every component dirty)"
+ },
+ "step_exports": [
+  "OneDrive/PX2/STEP/LimbClamp.step",
+  "OneDrive/PX2/STEP/LeftCam.step"
+ ]
+}
