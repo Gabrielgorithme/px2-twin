@@ -1187,6 +1187,24 @@
    ]
   },
   {
+   "id": "TWIN-CHK",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-10"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_api.py px2_twin/web/3d",
+   "title": "Twin: stale checks and payload gaps found by the interface survey (bolt-energy floor, strain limit, dowel allowables, audit register, dry-fire nock speed, release seam, sear engagement depth, sear rings)",
+   "spec": "run2/specs/TWIN-CHK.md; docs/handoffs/TWIN-PLAN.md; the TWIN-* handoffs; DESIGN_LOCK sections 0, 1 and the dowel decision.",
+   "acceptance": [
+    "Each of the 8 items fixed at its source or plainly explained, with before/after numbers.",
+    "Cycle contract changes additive (1.2.x); existing consumers and tests pass.",
+    "Nothing marked validated; the audit register matches docs/established honestly.",
+    "docs/handoffs/TWIN-CHK.md with ## Decisions."
+   ]
+  },
+  {
    "id": "TWIN-UI",
    "tier": 3,
    "mode": "auto",
