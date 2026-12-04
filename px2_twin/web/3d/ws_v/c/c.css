@@ -1,0 +1,230 @@
+/* TWIN-UI3-C, focus and context. Loaded after viewer.css and ws/ws.css (both unchanged): it re-arranges the same
+   windows and overrides only what the new arrangement needs. Rules kept here (see docs/handoffs/TWIN-UI3-C.md):
+   - type scale 13 / 15 / 20 / 26 px (labels and body / stage title / cursor values / headline values), nothing under
+     13 px of HTML text on desktop; numbers in the mono face, units in the muted 13 px face;
+   - spacing on an 8 px grid (4 for hairline groups); 1 px rules, 2 px corners, no shadows, gradients or glow;
+   - colour only where it means something: load / allowable bands, series, limits, status, and the phase dot. */
+
+html.wsc-html body.wsc {
+  --bg: #eceef1; --panel: #ffffff; --line: #d3d8de; --line2: #e3e6ea; --fg: #1d2228; --muted: #5d6671; --acc: #0067b8;
+  --rail-col: 196px; --mini: .5; --gap: 8px;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+  height: 100vh; overflow: hidden; font: 13px/1.35 "Segoe UI", system-ui, sans-serif; background: var(--bg);
+}
+/* calm phase colours (the viewer's are for its dark theme); used by the bands, the chips and the "in this phase" dot */
+html.wsc-html body.wsc [data-phase="return"] { --ph: #8a939e; } html.wsc-html body.wsc [data-phase="catch"] { --ph: #5f88b0; }
+html.wsc-html body.wsc [data-phase="draw"] { --ph: #3f8063; } html.wsc-html body.wsc [data-phase="latch"] { --ph: #8c8a3a; }
+html.wsc-html body.wsc [data-phase="stow"] { --ph: #6d68a6; } html.wsc-html body.wsc [data-phase="trigger_pull"] { --ph: #b0722c; }
+html.wsc-html body.wsc [data-phase="release"] { --ph: #a8493f; } html.wsc-html body.wsc [data-phase="launch"] { --ph: #a03f62; }
+html.wsc-html body.wsc [data-phase="after_shot"] { --ph: #7b5d8f; }
+
+/* ------------------------------------------------------------ top bar: brand, build, five headline numbers, three buttons */
+.c-top { display: flex; align-items: center; gap: 16px; padding: 6px 12px; background: var(--panel); border-bottom: 1px solid var(--line); min-height: 56px; }
+.c-brand { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.c-brand b { font-size: 18px; letter-spacing: .02em; }
+.c-brand span { color: var(--muted); font-size: 13px; }
+body.wsc .c-build select, body.wsc .c-sheet select, body.wsc .c-ctl select { font-size: 13px; padding: 2px 4px; }
+html.wsc-html body.wsc .c-head { margin: 0 auto; border: 0; gap: 0; }
+html.wsc-html body.wsc .c-head .hl { padding: 0 16px; border-right: 1px solid var(--line2); cursor: pointer; column-gap: 6px; }
+html.wsc-html body.wsc .c-head .hl:hover .v { color: var(--acc); }
+html.wsc-html body.wsc .c-head .hl .k { font-size: 13px; color: var(--muted); white-space: nowrap; }
+html.wsc-html body.wsc .c-head .hl .v { font-size: 26px; font-weight: 600; line-height: 1.1; }
+html.wsc-html body.wsc .c-head .hl .v small { font-size: 15px; }
+html.wsc-html body.wsc .c-head .hl .u { font-size: 13px; }
+.c-tools { display: flex; align-items: center; gap: 8px; }
+html.wsc-html body.wsc .c-tools .badge { font-size: 13px; padding: 2px 8px; max-width: 300px; }
+body.wsc .c-btn { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 2px; padding: 4px 12px; font: inherit; cursor: pointer; white-space: nowrap; }
+body.wsc .c-btn:hover { border-color: var(--acc); }
+body.wsc .c-btn[aria-expanded="true"] { background: #e3eef9; border-color: var(--acc); color: #00315c; }
+
+/* ------------------------------------------------------------ desk: the stage and the rail of live miniatures */
+.c-desk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap); padding: var(--gap); min-height: 0; }
+.c-stage { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; background: var(--panel); border: 1px solid var(--line); }
+.c-stagehead { display: flex; align-items: baseline; gap: 12px; padding: 8px 12px 6px; border-bottom: 1px solid var(--line2); min-width: 0; white-space: nowrap; }
+.c-st { font-size: 15px; font-weight: 600; }
+.c-ss { color: var(--muted); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.c-spacer { flex: 1; }
+html.wsc-html body.wsc #shot-clock { font-size: 13px; margin: 0; padding: 0 8px; background: none; color: var(--muted); }
+html.wsc-html body.wsc #shot-clock:empty { display: none; }
+.c-auto { font: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 1px 10px; color: var(--muted); cursor: pointer; }
+.c-auto::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--ph, var(--acc)); vertical-align: 0; }
+.c-auto[aria-pressed="false"] { color: var(--fg); border-color: var(--acc); }
+.c-auto[aria-pressed="false"]::before { background: transparent; border: 1px solid var(--muted); width: 6px; height: 6px; }
+.c-slot { position: relative; min-height: 0; min-width: 0; }
+
+.c-rail { display: grid; grid-template-columns: repeat(3, var(--rail-col)); grid-template-rows: repeat(var(--rows, 6), minmax(0, 1fr)); grid-auto-flow: row dense; gap: var(--gap); min-height: 0; }
+.c-rail.cols-1 { grid-template-columns: var(--rail-wide, 520px); --mini: .8; }
+.c-rail.cols-1 .c-html { --mini-h: .6; }
+.c-rail .cw-3d { grid-column: span 2; grid-row: span 2; }
+.c-rail.cols-1 .cw-3d { grid-column: auto; grid-row: auto; }
+
+/* a tile: header + body; in the rail the body is a live miniature (the window laid out at 1/--mini of the tile, then scaled
+   down: same pixels as the full window, no re-styling); in the slot it fills the stage */
+.cw { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--panel); border: 1px solid var(--line); }
+.cw[hidden] { display: none; }
+.cwh { flex: none; display: flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cwh::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: transparent; }
+.cw.rel .cwh::before { background: var(--ph, var(--acc)); }
+.cwt { overflow: hidden; text-overflow: ellipsis; }
+.cwb { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.cin { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.c-rail .cin { width: calc(100% / var(--mini)); height: calc(100% / var(--mini)); transform: scale(var(--mini)); transform-origin: 0 0; pointer-events: none; }
+.c-rail .c-html { --mini-h: .4; width: calc(100% / var(--mini-h)); height: calc(100% / var(--mini-h)); transform: scale(var(--mini-h)); }
+.c-hit { display: none; }
+.c-rail .c-hit { display: block; position: absolute; inset: 0; z-index: 8; background: transparent; border: 0; cursor: zoom-in; }
+.c-rail .cw:hover, .c-rail .cw:focus-within { border-color: var(--acc); }
+.c-rail .cw:hover .cwt { color: var(--acc); }
+.c-slot > .cw { position: absolute; inset: 0; border: 0; }
+.c-slot > .cw > .cwh { display: none; }
+
+/* the HTML windows (energy, validation) in focus: zoomed so their 11 px tables read at 13 px or more, crisp */
+.c-slot .c-html { overflow: auto; padding: 12px 16px; zoom: 1.25; }
+body.wsc .c-html > *:not(.wshead) { margin-left: 0; margin-right: 0; }
+body.wsc .c-html > .wshead:first-child { font-weight: 600; margin-bottom: 4px; white-space: normal; }
+.c-rail .c-html { padding: 8px 12px; overflow: hidden; }
+
+/* the 3D tile: its own tool bar (camera, projection, look, follow) shows only when it is in focus */
+.c-viewbox { background: #e4e7eb; }
+.c-3dbar { position: absolute; right: 8px; top: 8px; z-index: 6; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+html.wsc-html body.wsc .c-3dbar .seg button { padding: 3px 10px; font-size: 13px; }
+html.wsc-html body.wsc .c-3dbar .follow { font-size: 13px; background: rgba(255,255,255,.92); border: 1px solid var(--line); padding: 2px 8px; }
+.c-rail .c-3dbar, .c-rail #labels, .c-rail #force-tip, .c-rail #cutaway { display: none !important; }
+html.wsc-html body.wsc #hud { display: none; }
+html.wsc-html body.wsc #cutaway { left: 8px; top: 8px; transform: none; bottom: auto; font-size: 13px; }
+
+/* load / allowable legend: one slim row under the stage (never over the drawing), shown when the focus is coloured by u */
+.c-stage { grid-template-rows: auto minmax(0, 1fr) auto; }
+html.wsc-html body.wsc .c-contour { position: static; display: none; align-items: center; gap: 16px; padding: 6px 12px; border: 0; border-top: 1px solid var(--line2);
+  background: var(--panel); font-size: 13px; pointer-events: none; white-space: nowrap; overflow: hidden; }
+html.wsc-html body.wsc.c-coloured .c-contour { display: flex; }
+html.wsc-html body.wsc .c-contour .ct { font-size: 13px; font-weight: 400; color: var(--muted); margin: 0; }
+html.wsc-html body.wsc .c-contour .cbar { display: block; }
+html.wsc-html body.wsc .c-contour .cbands { flex-direction: row; width: 240px; border-color: #555; }
+html.wsc-html body.wsc .c-contour .cbands i { flex: 1; height: 10px; width: auto; }
+html.wsc-html body.wsc .c-contour .cticks { flex-direction: row; justify-content: space-between; margin: 2px -6px 0; font-size: 13px; width: 252px; }
+html.wsc-html body.wsc .c-contour .cticks span:nth-child(even) { visibility: hidden; }
+html.wsc-html body.wsc .c-contour .cx { display: flex; gap: 12px; margin: 0; }
+html.wsc-html body.wsc .c-contour .cmax { font-size: 13px; margin: 0 0 0 auto; }
+html.wsc-html body.wsc .ws-caption { bottom: 72px; }
+
+/* ------------------------------------------------------------ the spine: cursor values, the five-lane strip, the timeline */
+html.wsc-html body.wsc .c-spine { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 4px; padding: 6px 12px 8px; background: var(--panel); border-top: 1px solid var(--line); }
+html.wsc-html body.wsc .c-ro { position: static; display: flex; background: none; border: 0; border-bottom: 1px solid var(--line2); padding-bottom: 4px; }
+html.wsc-html body.wsc .c-ro .ro { padding: 0 12px 0 8px; border-right: 1px solid var(--line2); }
+html.wsc-html body.wsc .c-ro .ro .k { font-size: 13px; }
+html.wsc-html body.wsc .c-ro .ro .v { font-size: 20px; line-height: 1.2; padding-left: 6px; display: inline-block; }
+html.wsc-html body.wsc .c-ro .ro .u { display: inline; font-size: 13px; margin-left: 4px; }
+html.wsc-html body.wsc .c-ro .ro.ph .v { font-size: 17px; font-weight: 600; padding-left: 0; }
+html.wsc-html body.wsc .c-ro .ro.ph .u { display: block; margin: 0; }
+html.wsc-html body.wsc .ws-strip { display: grid; grid-auto-rows: 28px; }
+html.wsc-html body.wsc .ws-strip .lane:first-child { height: 40px; }
+html.wsc-html body.wsc .c-track { height: 44px; margin: 0 8px 0 46px; }
+.c-tl { overflow-x: clip; } /* the event tags at the right end of the track stay inside the page */
+html.wsc-html body.wsc .band { font-size: 13px; line-height: 1.1; background: #f3f5f7; border-color: var(--line2); box-shadow: inset 0 3px 0 var(--ph, #8a939e); }
+html.wsc-html body.wsc .band small { font-size: 13px; }
+html.wsc-html body.wsc .band.cur { background: color-mix(in srgb, var(--ph, #8a939e) 16%, #ffffff); color: var(--fg); }
+html.wsc-html body.wsc #tl-cursor { box-shadow: none; background: var(--fg); }
+.c-ctl { display: flex; align-items: center; gap: 16px; min-width: 0; }
+html.wsc-html body.wsc .c-ctl .tl-controls button { padding: 4px 10px; font-size: 13px; }
+html.wsc-html body.wsc .c-ctl .c-play { min-width: 64px; font-weight: 600; }
+html.wsc-html body.wsc #tl-chips { flex: 1; min-width: 0; flex-wrap: nowrap; overflow-x: auto; gap: 4px; scrollbar-width: thin; }
+html.wsc-html body.wsc #tl-chips button { font-size: 13px; padding: 2px 10px; border-radius: 2px; flex: none; }
+html.wsc-html body.wsc #tl-chips button.cur { background: color-mix(in srgb, var(--ph, var(--acc)) 14%, #ffffff); border-color: var(--ph, var(--acc)); color: var(--fg); }
+html.wsc-html body.wsc #shot-bar { display: flex; gap: 8px; flex: none; }
+html.wsc-html body.wsc #shot-bar .sb-group button { padding: 4px 12px; font-size: 13px; }
+html.wsc-html body.wsc #shot-status { font-size: 13px; line-height: 1.6; }
+
+/* ------------------------------------------------------------ sheets (parts tree, inspector, sources, shot settings, raw) */
+.c-sheet { position: fixed; top: 64px; right: 8px; bottom: 8px; width: 380px; z-index: 50; background: var(--panel); border: 1px solid var(--line); overflow: auto; padding: 0 16px 16px; }
+.c-sheet[hidden] { display: none; }
+.c-sheet-l { right: auto; left: 8px; }
+.c-sheet-b { top: auto; max-height: 60vh; width: 560px; bottom: 120px; }
+.c-sh { position: sticky; top: 0; background: var(--panel); display: flex; align-items: baseline; gap: 8px; padding: 12px 0 8px; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--line2); z-index: 1; }
+.c-sh .muted { font-weight: 400; font-size: 13px; }
+.c-x { margin-left: auto; background: none; border: 0; font-size: 20px; line-height: 1; cursor: pointer; color: var(--muted); }
+html.wsc-html body.wsc .c-sheet h2 { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 600; margin: 16px 0 6px; }
+html.wsc-html body.wsc .c-sheet #checks-panel { display: block; position: static; max-width: none; max-height: none; }
+body.wsc #tree-filter { width: 100%; margin-top: 8px; background: var(--panel); color: var(--fg); font: inherit; }
+body.wsc #tree, body.wsc #part-info, body.wsc #effort-legend, body.wsc #force-families, body.wsc #force-legend, body.wsc #notes, body.wsc #checks-panel, body.wsc #overlay-toggles { font-size: 13px; }
+.c-badges { display: grid; gap: 6px; }
+html.wsc-html body.wsc .c-badges .badge { max-width: none; white-space: normal; font-size: 13px; padding: 4px 8px; }
+.c-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.c-links a { color: var(--acc); }
+.c-form { display: grid; gap: 12px; padding-top: 12px; }
+.c-form label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+html.wsc-html body.wsc #bolt-gr { width: 260px; }
+body.wsc #tl-readout { max-height: none; font-size: 13px; }
+
+/* ------------------------------------------------------------ presentation and record (?present, ?present=shot|trigger|45, ?record) */
+html.wsc-html body.wsc.present .c-tools, html.wsc-html body.wsc.present .c-build, html.wsc-html body.wsc.present .c-ctl,
+html.wsc-html body.wsc.present .c-auto, html.wsc-html body.wsc.present .c-sheet { display: none; }
+html.wsc-html body.wsc.present #ws-matrix, html.wsc-html body.wsc.present.focus-matrix #ws-matrix { display: block; }
+/* record.js lifts the validation table and the trigger section with these body classes; here the focus swap does it */
+html.wsc-html body.wsc.focus-matrix #ws-matrix { position: absolute; left: 0; top: 0; transform: none; box-shadow: none; z-index: auto; }
+html.wsc-html body.wsc.focus-matrix .c-slot #ws-matrix { width: 100%; height: 100%; }
+html.wsc-html body.wsc.present-45 .c-desk { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 300px; }
+html.wsc-html body.wsc.present-45 .c-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+html.wsc-html body.wsc.present-45 .c-rail .cw-3d { grid-column: auto; grid-row: auto; }
+html.wsc-html body.wsc.present-45 .c-head .hl:nth-child(n+4) { display: none; }
+
+/* ------------------------------------------------------------ phone (up to 767 px): stage, values, a row of miniatures, the timeline pinned below */
+@media (max-width: 767px) {
+  html.wsc-html body.wsc { display: flex; flex-direction: column; height: auto; min-height: 100vh; overflow: auto; font-size: 13px; --mini: .5; }
+  .c-top { flex-wrap: wrap; gap: 6px 8px; padding: 6px 8px; min-height: 0; }
+  .c-brand b { font-size: 16px; }
+  .c-brand span { display: none; }
+  .c-tools { margin-left: auto; gap: 4px; }
+  html.wsc-html body.wsc .c-tools .badge { display: none; }
+  body.wsc .c-btn { padding: 4px 8px; }
+  html.wsc-html body.wsc .c-head { order: 5; width: 100%; margin: 0; overflow-x: auto; display: flex; scrollbar-width: none; }
+  html.wsc-html body.wsc .c-head .hl { padding: 0 10px 0 0; margin-right: 10px; flex: none; }
+  html.wsc-html body.wsc .c-head .hl:nth-child(4) { display: grid; }
+  html.wsc-html body.wsc .c-head .hl .k, html.wsc-html body.wsc .c-head .hl .u { font-size: 12px; }
+  html.wsc-html body.wsc .c-head .hl .v { font-size: 20px; }
+  .c-desk { display: contents; }
+  .c-stage { order: 2; height: 58vh; margin: 0 6px; }
+  .c-stagehead { padding: 6px 8px 4px; gap: 8px; }
+  .c-st { font-size: 14px; }
+  .c-ss { display: none; }
+  html.wsc-html body.wsc #shot-clock { display: none; }
+  .c-3dbar { left: 6px; right: 6px; top: 6px; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+  html.wsc-html body.wsc .c-3dbar .seg { flex: none; }
+  html.wsc-html body.wsc .c-3dbar .seg button { padding: 2px 8px; min-height: 32px; min-width: 0; }
+  html.wsc-html body.wsc .c-3dbar .follow { flex: none; }
+  html.wsc-html body.wsc #cutaway { top: 48px; }
+  html.wsc-html body.wsc .c-contour { padding: 4px 8px; gap: 8px; font-size: 12px; transform: none; flex-wrap: wrap; row-gap: 2px; }
+  html.wsc-html body.wsc .c-contour .cbands { width: 150px; }
+  html.wsc-html body.wsc .c-contour .cticks { width: 162px; font-size: 11px; }
+  html.wsc-html body.wsc .c-contour .ct { display: none; }
+  html.wsc-html body.wsc .c-contour .cx { gap: 8px; font-size: 12px; }
+  html.wsc-html body.wsc .c-contour .cmax { font-size: 12px; margin: 0; }
+  .c-slot .c-html { zoom: 1; padding: 8px; }
+  html.wsc-html body.wsc .c-spine { display: contents; }
+  html.wsc-html body.wsc .c-ro { order: 3; flex-wrap: wrap; margin: 6px 6px 0; border: 1px solid var(--line); background: var(--panel); padding: 4px 0; }
+  html.wsc-html body.wsc .c-ro .ro { flex: 0 0 25%; padding: 2px 6px; border-right: 0; }
+  html.wsc-html body.wsc .c-ro .ro:nth-child(n+9) { display: none; }
+  html.wsc-html body.wsc .c-ro .ro .k { font-size: 12px; }
+  html.wsc-html body.wsc .c-ro .ro .v { font-size: 16px; padding-left: 4px; }
+  html.wsc-html body.wsc .c-ro .ro .u { display: none; }
+  html.wsc-html body.wsc .c-ro .ro.ph .v { font-size: 14px; }
+  .c-rail { order: 4; display: grid; grid-auto-flow: column; grid-template-columns: none; grid-template-rows: 112px; grid-auto-columns: 150px;
+    overflow-x: auto; margin: 6px 6px 8px; padding-bottom: 4px; scrollbar-width: thin; }
+  .c-rail .cw-3d { grid-column: auto; grid-row: auto; }
+  .cwh { font-size: 12px; padding: 3px 6px; }
+  .c-lanes { display: none; }
+  .c-tl { order: 6; position: sticky; bottom: 0; z-index: 30; background: var(--panel); border-top: 1px solid var(--line); padding: 4px 8px 6px; margin-top: auto; }
+  /* on a phone the bands keep their colour and the cursor; the phase names are on the chips below, the event tags in Raw sample */
+  html.wsc-html body.wsc .c-track { margin: 6px 4px 0 4px; height: 34px; }
+  html.wsc-html body.wsc .band, html.wsc-html body.wsc .band small { font-size: 0; }
+  html.wsc-html body.wsc .ev-mark span, html.wsc-html body.wsc .nosim-seg { font-size: 0; }
+  .c-ctl { flex-wrap: wrap; gap: 6px 8px; margin-top: 4px; }
+  html.wsc-html body.wsc .c-ctl .tl-controls { flex-wrap: nowrap; }
+  html.wsc-html body.wsc .c-ctl .tl-controls select, html.wsc-html body.wsc .c-ctl .tl-loop { display: none; }
+  html.wsc-html body.wsc #tl-chips { order: 9; flex: 0 0 100%; }
+  html.wsc-html body.wsc .c-ctl .tl-controls button, html.wsc-html body.wsc #shot-bar .sb-group button, html.wsc-html body.wsc #tl-chips button { min-height: 36px; min-width: 36px; padding: 2px 8px; }
+  .c-sheet, .c-sheet-l, .c-sheet-b { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 72vh; border-left: 0; border-right: 0; }
+  html.wsc-html body.wsc #bolt-gr { width: 180px; }
+}
+@media (max-width: 767px) and (pointer: coarse) {
+  html.wsc-html body.wsc #tl-slider { height: 36px; }
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PX2 Digital Twin — workstation C, focus and context</title>
+<!-- TWIN-UI3-C: the same windows, data and modules as ws.html (viewer.js and ws/workstation.js find every window by its
+     id and are imported unchanged); only the arrangement differs: one large focus view chosen by the timeline phase, the
+     other windows as live miniatures, the timeline and the cursor read-outs as the spine. -->
+<link rel="stylesheet" href="/web/3d/viewer.css">
+<link rel="stylesheet" href="/web/3d/ws/ws.css">
+<link rel="stylesheet" href="./c.css">
+<script>/* default build p2_pick, as ws.html: runs before the module scripts read the URL */
+if (!new URLSearchParams(location.search).has("build")) { const u = new URL(location.href); u.searchParams.set("build", "p2_pick"); history.replaceState(null, "", u); }
+document.documentElement.classList.add("wsc-html");</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/web/3d/vendor/three/three.module.min.js",
+    "three/addons/": "/web/3d/vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body class="wsc">
+<header class="c-top">
+  <div class="c-brand" title="reverse-draw compound crossbow · frame B, mm, N · simulated on assumed inputs, nothing measured yet">
+    <b>PX2</b><span>Digital twin</span>
+  </div>
+  <label class="c-build bsel" title="build (the CAD mesh and the simulation inputs)"><select id="build-3d" aria-label="build"></select></label>
+  <label class="psel"><select id="preset-3d" aria-label="preset"></select></label>
+  <div id="ws-headline" class="ws-headline c-head" title="click a number to focus its window"></div>
+  <div class="c-tools">
+    <span id="nv-badge" class="badge">…</span>
+    <button type="button" class="c-btn" data-sheet="parts" aria-expanded="false">Parts</button>
+    <button type="button" class="c-btn" data-sheet="insp" aria-expanded="false">Inspector</button>
+    <button type="button" class="c-btn" data-sheet="more" aria-expanded="false" aria-label="sources, modes and links">More</button>
+  </div>
+</header>
+
+<main class="c-desk" id="c-desk">
+ <div class="c-stage" id="c-stage">
+  <!-- the stage chrome: the focused window's full title and source, the shot clock, whether the focus follows the phase -->
+  <div class="c-stagehead" id="c-stagehead">
+    <span class="c-st" id="c-st"></span><span class="c-ss" id="c-ss"></span>
+    <span class="c-spacer"></span>
+    <span id="shot-clock" class="clock"></span>
+    <button type="button" class="c-auto" id="c-auto" aria-pressed="true" title="the focus follows the timeline phase; click a miniature to pin another window">follows phase</button>
+  </div>
+  <!-- every window is a tile: the focused one sits in this slot, the others in the rail as live miniatures (c.js moves them) -->
+  <div class="c-slot" id="c-slot">
+  <section class="cw cw-3d" id="c-view" data-k="view" data-t="3D assembly" data-f="Assembly" data-s="CAD mesh posed by the cycle answer · colour = load / allowable">
+    <header class="cwh"><span class="cwt">3D assembly</span></header>
+    <div class="cwb c-viewbox">
+      <div id="view"></div>
+      <div id="labels"></div>
+      <div id="force-tip" hidden></div>
+      <div id="cutaway" hidden></div>
+      <div id="load-card" hidden></div>
+      <div id="hud" class="floating"><div id="hud-body"></div></div>
+      <div class="c-3dbar" role="toolbar" aria-label="3D view">
+        <div class="seg" role="group" aria-label="Camera">
+          <button type="button" data-cam="hero">Hero</button>
+          <button type="button" data-cam="side">Side</button>
+          <button type="button" data-cam="top">Top</button>
+          <button type="button" data-cam="trigger" title="cut-away close-up on the latch: right-side parts in front hidden">Trigger</button>
+          <button type="button" data-cam="cam">Cam</button>
+        </div>
+        <div class="seg" role="group" aria-label="Projection">
+          <button type="button" data-view="iso">Iso</button>
+          <button type="button" data-view="top">Plan</button>
+          <button type="button" data-view="side">Elev.</button>
+          <button type="button" id="btn-fit-sel" title="fly to the selected part">Fit</button>
+        </div>
+        <div class="seg" role="group" aria-label="Look">
+          <button type="button" data-look="realistic">Real</button>
+          <button type="button" data-look="engineering">Eng.</button>
+        </div>
+        <label class="follow c-follow" title="the camera rides with the bolt during the shot (orbit and zoom still work)"><input type="checkbox" id="follow-bolt"> follow bolt</label>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="ws-contour c-contour" id="ws-contour"></div>
+  <div class="ws-caption" id="ws-caption" hidden></div>
+ </div>
+ <div class="c-rail" id="c-rail" aria-label="other windows: click one to focus it">
+  <section class="cw" id="c-sec" data-k="sec" data-t="Trigger section" data-f="Trigger section · XZ at y = 0" data-s="latch_contact outlines">
+    <header class="cwh"><span class="cwt">Trigger section</span></header><div class="cwb"><div class="cin" id="ws-section"></div></div></section>
+  <section class="cw" id="c-carr" data-k="carr" data-t="Carriage in slots" data-f="Carriage in its slots · side section" data-s="carriage_statics">
+    <header class="cwh"><span class="cwt">Carriage in slots</span></header><div class="cwb"><div class="cin" id="ws-m-carriage"></div></div></section>
+  <section class="cw" id="c-pins" data-k="pins" data-t="Pin sliders" data-f="Pin section · W300 sliders" data-s="slider_beam + carriage_statics">
+    <header class="cwh"><span class="cwt">Pin sliders</span></header><div class="cwb"><div class="cin" id="ws-m-pins"></div></div></section>
+  <section class="cw" id="c-cam" data-k="cam" data-t="Cam and limb tip" data-f="Cam and limb tip · plan" data-s="draw_force">
+    <header class="cwh"><span class="cwt">Cam and limb tip</span></header><div class="cwb"><div class="cin" id="ws-m-cam"></div></div></section>
+  <section class="cw" id="c-link" data-k="link" data-t="Cocking linkage" data-f="Cocking linkage · side" data-s="carriage_statics">
+    <header class="cwh"><span class="cwt">Cocking linkage</span></header><div class="cwb"><div class="cin" id="ws-m-link"></div></div></section>
+  <section class="cw" id="c-draw" data-k="draw" data-t="Draw force" data-f="Draw force vs draw" data-s="draw_force">
+    <header class="cwh"><span class="cwt">Draw force</span></header><div class="cwb"><div class="cin" id="ws-p-draw"></div></div></section>
+  <section class="cw" id="c-hand" data-k="hand" data-t="Hand force" data-f="Hand force at the grip vs draw" data-s="carriage_statics">
+    <header class="cwh"><span class="cwt">Hand force</span></header><div class="cwb"><div class="cin" id="ws-p-hand"></div></div></section>
+  <section class="cw" id="c-igl" data-k="igl" data-t="Iglidur pressure" data-f="Iglidur W300 flank pressure vs draw" data-s="carriage_statics, per pin">
+    <header class="cwh"><span class="cwt">Iglidur pressure</span></header><div class="cwb"><div class="cin" id="ws-p-igl"></div></div></section>
+  <section class="cw" id="c-strain" data-k="strain" data-t="Limb strain" data-f="Limb strain vs draw" data-s="draw_force">
+    <header class="cwh"><span class="cwt">Limb strain</span></header><div class="cwb"><div class="cin" id="ws-p-strain"></div></div></section>
+  <section class="cw" id="c-latch" data-k="latch" data-t="Latch forces" data-f="Latch contact forces through the trigger pull" data-s="latch_contact">
+    <header class="cwh"><span class="cwt">Latch forces</span></header><div class="cwb"><div class="cin" id="ws-p-latch"></div></div></section>
+  <section class="cw" id="c-shot" data-k="shot" data-t="String and cable" data-f="Shot: string and cable tension vs time" data-s="shot_dynamics">
+    <header class="cwh"><span class="cwt">String and cable</span></header><div class="cwb"><div class="cin" id="ws-p-shot"></div></div></section>
+  <section class="cw" id="c-v" data-k="v" data-t="Bolt speed" data-f="Shot: bolt speed vs time" data-s="shot_dynamics">
+    <header class="cwh"><span class="cwt">Bolt speed</span></header><div class="cwb"><div class="cin" id="ws-p-v"></div></div></section>
+  <section class="cw" id="c-energy" data-k="energy" data-t="Shot energy" data-f="Where the shot energy goes" data-s="shot_energy, shot_dynamics">
+    <header class="cwh"><span class="cwt">Shot energy</span></header><div class="cwb"><div class="cin c-html" id="ws-energy"></div></div></section>
+  <section class="cw" id="c-matrix" data-k="matrix" data-t="Validation" data-f="Validation status" data-s="run_info checks · docs/established audit lines · subsystem map">
+    <header class="cwh"><span class="cwt">Validation</span></header><div class="cwb"><div class="cin c-html" id="ws-matrix"></div></div></section>
+ </div>
+</main>
+
+<footer class="c-spine timeline" id="c-spine">
+  <div id="ws-readouts" class="ws-readouts c-ro"></div>
+  <div class="c-lanes"><div id="ws-strip" class="ws-strip"></div></div>
+  <div class="c-tl">
+  <div class="c-track tl-track">
+    <div id="tl-bands"></div>
+    <div id="tl-cursor"></div>
+    <input id="tl-slider" type="range" min="0" max="1" step="any" value="0" aria-label="cycle">
+  </div>
+  <div class="c-ctl">
+    <div class="tl-controls">
+      <button type="button" id="tl-prev" title="previous sample" aria-label="previous sample">◀</button>
+      <button type="button" id="tl-play" class="c-play">Play</button>
+      <button type="button" id="tl-next" title="next sample" aria-label="next sample">▶</button>
+      <select id="tl-speed" title="playback speed (u is a presentation scale, not time)" aria-label="speed"></select>
+      <label class="tl-loop" title="loop the cycle"><input type="checkbox" id="tl-loop" checked> loop</label>
+    </div>
+    <div id="tl-chips" role="group" aria-label="phases"></div>
+    <div id="shot-bar" role="group" aria-label="shot">
+      <span class="sb-group"><button type="button" id="btn-load" title="play the loading phases (not to time scale)">Load</button><button type="button" id="btn-shoot" title="trigger pull, release, then the shot in slow motion">Shoot</button><button type="button" id="btn-load-shoot">Load and shoot</button></span>
+    </div>
+    <button type="button" class="c-btn" data-sheet="shot" aria-expanded="false" title="slow motion, bolt mass, dry fire, string EA">Shot settings</button>
+    <button type="button" class="c-btn" data-sheet="raw" aria-expanded="false" title="every value of the sample under the cursor, with its source">Raw sample</button>
+  </div>
+  </div>
+</footer>
+
+<!-- sheets: progressive disclosure for the tools that are used now and then -->
+<aside class="c-sheet c-sheet-l" id="sheet-parts" aria-label="Parts" hidden>
+  <div class="c-sh">Parts <span class="muted">CAD tree</span><button type="button" class="c-x" data-close aria-label="close">×</button></div>
+  <input id="tree-filter" type="search" placeholder="filter parts">
+  <div id="tree"></div>
+</aside>
+<aside class="c-sheet" id="sheet-insp" aria-label="Inspector" hidden>
+  <div class="c-sh">Inspector<button type="button" class="c-x" data-close aria-label="close">×</button></div>
+  <h2>Selection</h2>
+  <div id="part-info"><span class="muted">Click a part in the 3D view or the tree.</span></div>
+  <h2>Checks</h2>
+  <div id="checks-panel"></div>
+  <h2>Load colour</h2>
+  <div id="effort-legend"></div>
+  <h2>Overlays</h2>
+  <div id="overlay-toggles"></div>
+  <h2>Force arrows</h2>
+  <label class="fsel">Scale <select id="force-scale" title="one scale for every arrow"></select></label>
+  <div id="force-families"></div>
+  <div id="force-legend" class="muted"></div>
+  <h2>Notes</h2>
+  <div id="notes"></div>
+</aside>
+<aside class="c-sheet" id="sheet-more" aria-label="Sources and modes" hidden>
+  <div class="c-sh">Sources and modes<button type="button" class="c-x" data-close aria-label="close">×</button></div>
+  <h2>Sources</h2>
+  <div class="c-badges">
+    <span id="geom-badge" class="badge">CAD: loading…</span>
+    <span id="mesh-badge" class="badge">geometry: loading…</span>
+    <span id="run-badge" class="badge">Sims: loading…</span>
+  </div>
+  <h2>Presentation</h2>
+  <div class="c-links" id="c-modes"></div>
+  <h2>Elsewhere</h2>
+  <div class="c-links"><a href="/panels" target="_top">2D panels</a><a id="c-ws-link" href="/web/3d/ws.html">today's workstation</a></div>
+</aside>
+<aside class="c-sheet c-sheet-b" id="sheet-shot" aria-label="Shot settings" hidden>
+  <div class="c-sh">Shot settings<button type="button" class="c-x" data-close aria-label="close">×</button></div>
+  <div class="c-form">
+    <label title="the shot (launch, after-shot) plays in physical time slowed by this factor">Slow motion <select id="slowmo"></select></label>
+    <label class="bolt-sl" title="bolt mass: the API re-runs the shot when the slider is released">Bolt <input id="bolt-gr" type="range" min="100" max="600" step="1" list="bolt-marks"><datalist id="bolt-marks"></datalist><output id="bolt-gr-out"></output></label>
+    <span id="bolt-refs" class="refs" title="reference bolts"></span>
+    <label class="dry" title="no bolt on the string"><input type="checkbox" id="dry-fire"> dry fire</label>
+    <label title="string stiffness EA (assumed band)">String EA <select id="ea-kn"></select><span id="ea-prov"></span></label>
+    <div id="shot-status"></div>
+  </div>
+</aside>
+<aside class="c-sheet c-sheet-b" id="sheet-raw" aria-label="Raw sample" hidden>
+  <div class="c-sh">Raw sample<button type="button" class="c-x" data-close aria-label="close">×</button></div>
+  <div id="tl-readout"></div><div id="anim-status" class="muted"></div>
+</aside>
+<div id="scrim" hidden></div>
+<pre id="selftest" hidden></pre>
+
+<script type="module" src="/web/3d/viewer.js"></script>
+<script type="module" src="/web/3d/ws/workstation.js"></script>
+<script type="module" src="./c.js"></script>
+</body>
+</html>
