@@ -780,7 +780,8 @@
    "deps": [
     "CAD-Z",
     "CAD-TOOLS",
-    "GAB-EDITS"
+    "GAB-EDITS",
+    "CAD-GAB2"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: BoltGuide walls cut below the string line (low stakes, last)",
@@ -802,7 +803,8 @@
     "TWIN-13",
     "CAD-STR",
     "SLIDE-CHK",
-    "GAB-EDITS"
+    "GAB-EDITS",
+    "CAD-GAB2"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_partmap.py tests/test_drift.py px2_twin/web/3d",
    "title": "One command to bring a SolidWorks change into the twin, two modes: cosmetic (export + mesh, refuses if a sim input changed) and sim (re-validates the named parts from a dependency registry)",
@@ -812,7 +814,8 @@
     "data/cad_sim_deps.json covers every CAD part a sim or check uses, with its re-validation recipe or 'needs a task'.",
     "python -m tools.cad_sync sim Tensioner reproduces TENS-ROOT2's margins on today's geometry within the FE convergence; verdict table printed.",
     "CAD read-only (file list identical), tests for the guard and the registry, docs/cad/CAD_SYNC.md how-to for Gabriel; handoff with ## Decisions.",
-    "Runs after Gabriel's touch-ups (12-04): python -m tools.cad_sync sim Tensioner gives the verdict on his reshaped Tensioner; if it fails, stop with needs_human with the numbers and the fix direction."
+    "Runs after Gabriel's touch-ups (12-04): python -m tools.cad_sync sim Tensioner gives the verdict on his reshaped Tensioner; if it fails, stop with needs_human with the numbers and the fix direction.",
+    "IgliCoating, Slider M and MidPlate were changed by Gabriel for manufacturability (cosmetic by his call): run the cosmetic guard on them; LimbClampSpacer is now black PLA (mass)."
    ]
   },
   {
@@ -893,6 +896,26 @@
    ]
   },
   {
+   "id": "CAD-GAB2",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "GAB-EDITS",
+    "CAD-STR",
+    "TIP-PIN"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: Gabriel's review fixes (12-04): right cam free, carriage over-travel stop, split rear pin, midarm pocket for the trigger, upper sear dowel, limb clamp screws, FrontSpacer flush, strings and dowels into their subassemblies, black PLA spacer",
+   "spec": "run2/specs/CAD-GAB2.md; docs/cad/CAD-GND/CAD-GND.md; docs/handoffs/CAD-STR.md; docs/handoffs/TIP-PIN.md; docs/cad/CAD-B.md; docs/cad/CAD-C.md; docs/handoffs/TRIG-22.md; docs/cad/CAD-SAFE.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6.",
+   "acceptance": [
+    "Each of the nine items fixed (part, sketch, dimension, before and after) or, for the rear stop, a needs_human with numbers and two options if the design itself conflicts.",
+    "Functions table before/after; Gabriel's own edits untouched; IgliCoating contact faces checked against SLIDE-CHK's inputs.",
+    "DESIGN_LOCK section 6 in full: backup zip, sketch_define, save after each part, zero rebuild errors in Load and Preload, snapshot comparison; new mates unsuppressed in Preload.",
+    "docs/cad/CAD-GAB2.md and docs/handoffs/CAD-GAB2.md with the answers for Gabriel and ## Decisions."
+   ]
+  },
+  {
    "id": "CAD-R",
    "tier": 2,
    "mode": "auto",
@@ -907,11 +930,12 @@
     "CAD-D5",
     "CAD-SAFE",
     "CAD-STR",
-    "GAB-EDITS"
+    "GAB-EDITS",
+    "CAD-GAB2"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: machinable internal corners on the sliders and plates (plate parts only, low priority, before CAD-Z)",
-   "spec": "run2/specs/CAD-R.md. Then: docs/cad/CAD-S.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6. Also: set the iglidur sliders' material to iglidur W300 (Gabriel 12-04; today 'iglidur G' in the custom DB), with W300's density from igus.",
+   "spec": "run2/specs/CAD-R.md. Then: docs/cad/CAD-S.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6. Also: set the iglidur sliders' material to iglidur W300 (Gabriel 12-04; today 'iglidur G' in the custom DB), with W300's density from igus. Gabriel 12-04: Slider M (inner corner) and MidPlate were already made machinable by him; check and leave them, don't redo.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each part, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
     "Every internal vertical corner of the in-scope plate parts (sliders and plates only) has a radius (default R1.1 for a 2 mm end mill; R0.6 strict minimum, only where the geometry needs it), in the sketch or as a Fillet feature, on features built from clean sketches: any stacked feature that split a corner is folded into its original sketch first. Corners you are unsure about are listed, not edited.",
@@ -958,7 +982,8 @@
    "deps": [
     "STR-SIZE",
     "GAB-EDITS",
-    "CAD-STR"
+    "CAD-STR",
+    "CAD-GAB2"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_api.py tests/test_drift.py tests/test_drift_classification.py px2_twin/web/3d",
    "title": "Sized strings into the twin (centreline offset, mass, EA; sims re-run) and into the CAD (string parts at their real diameters)",
@@ -982,7 +1007,8 @@
     "STR-MODEL",
     "TWIN-UI2",
     "TIP-PIN",
-    "CAD-R"
+    "CAD-R",
+    "CAD-GAB2"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_partmap.py px2_twin/web/3d/test_viewer3d.py",
    "title": "Re-import the complete CAD into the twin after every CAD task (Gabriel 12-04): new mesh set, the workstation and 3D view open on it",
@@ -1008,7 +1034,8 @@
     "CAD-SAFE",
     "CAD-STR",
     "STR-MODEL",
-    "CAD-SYNC"
+    "CAD-SYNC",
+    "CAD-GAB2"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
