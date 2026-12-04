@@ -43,7 +43,7 @@ from px2_twin.core.targets import target_checks
 REPO = Path(__file__).resolve().parents[2]
 BUILDS_DIR = REPO / "data" / "twin" / "builds"
 CACHE_DIR = REPO / "scratch" / "twin_cache"
-BUILD_VERSION = "1.1.0"  # TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps
+BUILD_VERSION = "1.2.0"  # TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
 DATA_SUFFIXES = ("_latch_spec", "_lever_profile")  # data files next to the definitions, not builds
 
 
@@ -126,6 +126,38 @@ def rear_pin(defn: dict[str, Any]) -> dict[str, float] | None:
     return None if not rp else {k: float(v) for k, v in rp["value"].items()}
 
 
+def cam_mass_overrides(defn: dict[str, Any], design: DesignSpec, cad: CadSnapshot) -> dict[str, dict] | None:
+    """TWIN-1C: the moving-mass overrides (``load_mass_model(overrides=...)`` items) that put the cam the definition
+    names (``cam_mass_properties``: a CAD mass record, part frame) in place of the CAD-01 export's cam.
+
+    ``cam_mass``, ``cam_I_axle`` (about the part z axis = the axle bore) and ``cam_com_local`` (part frame xy = the
+    model's cam frame, origin on the axle) come from the record; ``tip_assembly_total`` is the export's total with
+    the export's cam replaced by this one, so ``tip_rest_mass`` (the rest of A. Cam) stays the export's. None when
+    the definition names no record (the frozen cam of the CAD-01 export, as STR-03 / BAL-04 used it)."""
+    c = defn.get("cam_mass_properties")
+    if not c:
+        return None
+    from px2_twin.sims.shot_energy.masses import load_mass_model
+
+    rec = json.loads(_repo_path(c["file"]).read_text(encoding="utf-8"))
+    part = rec["components"][c["component"]]["part_frame"]
+    m = float(rec["components"][c["component"]]["mass_g"])
+    base = load_mass_model(design, cad)  # the export the shot sims read (cad_export "auto"), no override
+    rest = float(base.v("tip_rest_mass"))
+    src = f"{c['file']} {c['component']} ({rec['components'][c['component']]['material']}): {c['source']}"
+    prov = c.get("provenance", "assumed")
+    return {
+        "cam_mass": {"value": m, "provenance": prov, "source": src},
+        "cam_I_axle": {"value": float(part["I_axle_gmm2"]), "provenance": prov,
+                       "source": src + "; inertia about the part z axis through the origin (the axle bore)"},
+        "cam_com_local": {"value": [float(part["com_mm"][0]), float(part["com_mm"][1])], "provenance": prov,
+                          "source": src + "; part-frame CoM xy (cam frame, origin on the axle)"},
+        "tip_assembly_total": {"value": rest + m, "provenance": prov,
+                               "source": f"tip_rest_mass {rest:.6f} g of {base.cad_export} (A. Cam without its cam, "
+                                         f"unchanged) + this cam {m:.6f} g"},
+    }
+
+
 def cam_polylines(defn: dict[str, Any], design: DesignSpec):
     cam = defn.get("cam") or {}
     if cam.get("value") is None:
@@ -144,6 +176,8 @@ def cache_key(name: str, defn: dict[str, Any], engine: TwinEngine) -> str:
     return _sha({
         "build": name, "build_version": BUILD_VERSION, "definition": defn,
         "latch_spec": hashlib.sha256(sp.read_bytes()).hexdigest() if sp else None,
+        "cam_mass_record": (hashlib.sha256(_repo_path(defn["cam_mass_properties"]["file"]).read_bytes()).hexdigest()
+                            if (defn.get("cam_mass_properties") or {}).get("file") else None),
         "lever_profile": (hashlib.sha256(_repo_path(defn["lever"]["top_profile_file"]).read_bytes()).hexdigest()
                           if (defn.get("lever") or {}).get("top_profile_file") else None),
         "base_preset": (hashlib.sha256((PRESETS_DIR / f"{defn['latch']['base']}.json").read_bytes()).hexdigest()
@@ -192,6 +226,8 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         extra_kw["latch_contact"] = {"nut_sear_contact_limit": nut_sear_contact_limit(defn)}
     if lever_profile(defn):
         extra_kw["stow_kinematics"] = {"lever_top_profile": lever_profile(defn)}
+    # TWIN-1C: the drawn cam's mass record, as shot_dynamics' moving-mass overrides (its calibration argument)
+    cam_ov = cam_mass_overrides(defn, design, cad)
     for sim_name in order:
         sim = engine.sims[sim_name]
         upstream = {d: outputs[d] for d in sim.requires}
@@ -209,7 +245,7 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
             out, checks = sim.run(design, cad, up, nock_kink_y=float(_v(defn, "nock_kink_y")), length_kink_y=lky,
                                   bolts_gr=tuple(float(g) for g in _v(defn, "bolts_gr")),
                                   ea_n=float(_v(defn, "ea_kN")) * 1e3, nut_kink=float(_v(defn, "nut_kink_y")),
-                                  cam_polylines=polys)
+                                  cam_polylines=polys, calibration=cam_ov)
         elif sim_name in extra_kw:
             out, checks = sim.run(design, cad, upstream, **extra_kw[sim_name])
         else:
@@ -234,13 +270,15 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         "definition": f"data/twin/builds/{name}.json",
         "sim_versions": {n: engine.sims[n].version for n in order},
         "inputs": {k: defn[k] for k in ("preset", "cad_snapshot", "cam", "length_kink_y", "nock_kink_y", "nut_kink_y",
-                                         "latched_x_B", "hook_kink_y", "bolts_gr", "ea_kN", "rear_pin", "lever")
+                                         "latched_x_B", "hook_kink_y", "bolts_gr", "ea_kN", "rear_pin", "lever",
+                                         "cam_mass_properties")
                    if k in defn},
         "latch": {k: v for k, v in (defn.get("latch") or {}).items()},
         "stored_energy_J": float(df.stored_energy_J),
         "peak_full_nut_kink_N": float(df.peak_hook_N),
         "rear_stop_N": max((float(p.hook_N) for p in df.overtravel_points), default=None),
         "latched": extra.get("latched_probe"),
+        "shot_mass_overrides": cam_ov,
         "hooks": hooks,
         "latched_x_definition_B": x_lat,
         "latched_x_latch_sim_B": lc_x,

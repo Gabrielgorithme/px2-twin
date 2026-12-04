@@ -43,6 +43,7 @@
   "2026-12-01_CAD-13": "not read yet: CAD-13 delta export (transforms, meshes and raw part reads of FrontLimbHolder, LimbCushion, M3x8); not a full pack, no twin parameter drift reads today comes from it",
   "2026-12-02_CAD-14_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-02_CAD-14_carriage_plate_material.json, which is not read yet",
   "tools": "not a CAD reading: the CAD lane's builder and extraction scripts",
-  "2026-12-02_CAD-16_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-02_dowels_fits.json, which is not read yet"
+  "2026-12-02_CAD-16_raw": "not read directly: the raw SolidWorks reads behind data/cad_snapshots/2026-12-02_dowels_fits.json, which is not read yet",
+  "2026-12-04_TWIN-1C_cam": "not read by drift: TWIN-1C mass record of the drawn cam D (LeftCam and MirrorLeftCam after CAD-FIX, 7075-T6: mass, CoM, inertia in the part frame and at the Load pose); read by px2_twin.twin.build (p2_pick cam_mass_properties) as shot_dynamics mass overrides; holds no mass_properties.json, so shot_energy.masses cad_export='auto' still reads 2026-11-30_v1"
  }
 }

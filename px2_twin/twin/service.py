@@ -27,7 +27,8 @@ import time
 from pathlib import Path
 from typing import Any
 
-from px2_twin.twin.build import CACHE_DIR, _v, build_design, cache_key, cam_polylines, list_builds, load_definition, run_build
+from px2_twin.twin.build import (CACHE_DIR, _v, build_design, cache_key, cam_mass_overrides, cam_polylines, list_builds,
+                                 load_definition, run_build)
 
 SERVICE_VERSION = "1.0.0"  # TWIN-6
 DEFAULT_BUILD = "p2_pick"
@@ -166,7 +167,7 @@ class TwinService:
             # the inputs run_build gives shot_dynamics (build.py _run_uncached), so the family is the run's own
             design = build_design(b.defn)
             b.setup = family_setup(design, b.cad, float(_v(b.defn, "nock_kink_y")), float(_v(b.defn, "length_kink_y")),
-                                   None, cam_polylines(b.defn, design))
+                                   cam_mass_overrides(b.defn, design, b.cad), cam_polylines(b.defn, design))
             self._progress[name] = "3/3 string stretch table and validation"
             self._fields(b, float(b.res.sims["shot_dynamics"]["ea_N"]))
             b.validation = b.engine.validation(cad=b.cad).model_dump()
