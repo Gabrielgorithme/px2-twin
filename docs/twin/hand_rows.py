@@ -343,6 +343,10 @@ def pivot_ratio(points, g) -> dict:
 # ---------------------------------------------------------------------------------------------------------------
 # Rows
 # ---------------------------------------------------------------------------------------------------------------
+DOWEL_LOCK = ("run2/DESIGN_LOCK.md section 4, dowel pins (coordinator 12-04 06:45, from TWIN-12): every Ø3 dowel in "
+              "the lever, midarm and carriage is a hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa); "
+              "the twin's allowables use it")
+
 def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
     """Every row and the geometry it read. K_uneven and rho (lever pivot reaction ratio) are the two sim-side inputs
     k depends on (stored in hand_rows.json, so k can be re-derived without running the build)."""
@@ -472,8 +476,9 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
             check=f"crank pin Ø3 (3x27 dowel): bending, simply supported in the lever plates, C over the midarm width ({mat})",
             formula="sigma = C/2 * (a - w/4) / (pi d^3 / 32)", load="midarm_N", n=1.0, k=k_cp, inputs=cp_inputs,
             allowable=allow, allowable_basis=basis, material=mat, tag="hand (assumed model) on simulated loads",
-            note="Both rows active as AS-SIZE did for the 6x25 axle pin: the CAD's library steel governs until a "
-                 "hardened dowel is confirmed on the BOM."))
+            active=rid.endswith("_dowel"),
+            note=(f"Governs: {DOWEL_LOCK}." if rid.endswith("_dowel") else
+                  f"Reference row (inactive, TWIN-CHK): the CAD's library steel, superseded by {DOWEL_LOCK}.")))
 
     # ---------------- lever (PlateArm pair, 6061-T6)
     ls = lever_scan()
@@ -558,7 +563,9 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
                         note=f"boss mid y {0.5 * (boss_lo + boss_hi):.2f} minus OutPlateV2 outer face y {out_y[1]} + 0.5 "
                              "(support 0.5 mm into the bore, TRIG-HW convention, assumed)")],
             allowable=allow, allowable_basis=basis, material=mat, tag="hand (assumed model) on simulated loads",
-            note="Both rows active (CAD library steel governs until a hardened dowel is on the BOM)."))
+            active=rid.endswith("_dowel"),
+            note=(f"Governs: {DOWEL_LOCK}." if rid.endswith("_dowel") else
+                  f"Reference row (inactive, TWIN-CHK): the CAD's library steel, superseded by {DOWEL_LOCK}.")))
     R.append(dict(
         id="body_plate_pivot_bore_bearing", part="slotted_body_plates", contract_parts=[],
         cad_products=["^(Mirror)?SliderBody_OutPlateV2$"],
@@ -746,7 +753,7 @@ def effort_table(out: dict) -> dict:
             check=r["check"], load=r["load"], mode="scaled", k=r["k"], n=r["n"], stress_unit="MPa",
             allowable=r["allowable"], allowable_basis=r["allowable_basis"], material=r["material"],
             source_file="docs/twin/hand_rows.json", source_key=f"rows[id='{r['id']}'] (k, cases)", tag=r["tag"],
-            valid_for=VALID[r["load"]], active=True, derive={"kind": "twin12_hand", "id": r["id"]},
+            valid_for=VALID[r["load"]], active=r.get("active", True), derive={"kind": "twin12_hand", "id": r["id"]},
             note=(r["formula"] + ". " + r["note"]).strip()))
     return dict(
         format="px2_effort_rows", version=1, task="TWIN-12",

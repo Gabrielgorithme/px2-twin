@@ -5,6 +5,9 @@ angle at full draw). This module adds rows beside them:
 
 - `hand_force_target`   carriage_statics worst hand force against limits.hand_force_target (100 N).
 - `limb_strain_target`  draw_force peak strain against limits.limb_strain_target (1.0 %).
+- `bolt_energy_floor_target` (TWIN-CHK)  shot_dynamics' bolt energy, least of the 154 / 250 / 400 gr shots, against
+  the 11 J floor. shot_energy's own row `shot_energy_bolt_floor` (BAL-02, audited, unchanged) applies the North Star's
+  assumed 65 % to the energy for the shot; this row reads the simulated shot instead.
 - `lever_rear_stop_angle`  lever (crank) opening angle with the rear pin at carriage.rear_stop_x_B,
   against lever.max_cad_angle_deg (135 deg, not edited). The rear stop is the pose of largest
   opening (the rear pin is nearest the lever pivot there), so the limit applies there;
@@ -54,7 +57,14 @@ READS: dict[str, tuple[str, ...]] = {
     "hand_force_target": ("carriage_statics",),
     "lever_rear_stop_angle": (),
     "limb_strain_target": ("draw_force",),
+    "bolt_energy_floor_target": ("shot_dynamics",),
 }
+
+# TWIN-CHK item 1: North Star section 3 / run2/DESIGN_LOCK.md section 2, "more than 11 J at the bolt is the floor",
+# on the shot as simulated (shot_dynamics, BAL-03: elastic string, rail friction, limb loss), at Gabriel's bolts.
+BOLT_FLOOR_J = 11.0
+BOLT_FLOOR_SOURCE = "run2/DESIGN_LOCK.md section 2 'more than 11 J at the bolt is the floor' (ops/NORTH_STAR.md section 3)"
+GABRIEL_BOLTS_GR = (154.0, 250.0, 400.0)  # DESIGN_LOCK section 2: 154, 250 and about 400 gr, side by side
 
 
 def lever_angle_deg(design: DesignSpec, x_rear_pin_B: float) -> float:
@@ -181,8 +191,41 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
                 "Peak limb surface strain vs design target",
                 float(df.peak_strain_pct),
                 lim.limb_strain_target,
-                f"Warn {lim.limb_strain_warn_pct} % / fail {lim.limb_strain_fail_pct} % unchanged (draw_strain).",
+                (f"Warn {lim.limb_strain_warn_pct} % / fail {lim.limb_strain_fail_pct} % unchanged (draw_strain)."
+                 if lim.limb_strain_fail_pct != lim.limb_strain_target.value else
+                 f"draw_strain warns and fails at this target, {lim.limb_strain_fail_pct} % (run2/DESIGN_LOCK.md "
+                 f"section 2, TWIN-CHK)."),
                 "#32",
             )
         )
+
+    sd: Any = outputs.get("shot_dynamics")
+    rows_sd = [r for r in (getattr(sd, "rows", None) or [])
+               if any(abs(float(r.bolt_gr) - g) < 0.5 for g in GABRIEL_BOLTS_GR) and r.KE_bolt_J is not None]
+    if rows_sd:
+        low = min(rows_sd, key=lambda r: float(r.KE_bolt_J))
+        ke, e_shot = float(low.KE_bolt_J), float(sd.E_shot_J)
+        se: Any = outputs.get("shot_energy")
+        se_row = next((r for r in (getattr(se, "rows", None) or []) if abs(float(r.bolt_gr) - float(low.bolt_gr)) < 0.5),
+                      None)
+        rows.append(CheckResult(
+            id="bolt_energy_floor_target",
+            sim=SIM_NAME,
+            name="Bolt energy (shot_dynamics, least of the 154 / 250 / 400 gr shots) vs the 11 J floor",
+            value=round(ke, 4),
+            limit=BOLT_FLOOR_J,
+            unit="J",
+            margin=round(ke - BOLT_FLOOR_J, 4),
+            status="PASS" if ke > BOLT_FLOOR_J else "WARN",
+            validation_level="simulated",
+            note=(f"{ke:.2f} J at {float(low.bolt_gr):.0f} gr, {float(low.efficiency) * 100:.1f} % of shot_dynamics' "
+                  f"E_shot {e_shot:.2f} J (simulated; EA, damping, rail friction and limb loss assumed, E assumed); "
+                  f"the floor needs {BOLT_FLOOR_J / e_shot * 100:.1f} % efficiency. "
+                  + (f"shot_energy (BAL-02, elastic, upper estimate) gives {float(se_row.KE_bolt_J):.2f} J at that bolt. "
+                     if se_row is not None else "")
+                  + f"shot_energy_bolt_floor (BAL-02) applies the North Star's assumed 65 % instead "
+                  f"({0.65 * e_shot:.2f} J of this E_shot): an assumption made before any shot was simulated. Target "
+                  f"{BOLT_FLOOR_J} J ({BOLT_FLOOR_SOURCE}); WARN, never FAIL, like the other target rows. No "
+                  f"chronograph yet: nothing measured."),
+        ))
     return rows

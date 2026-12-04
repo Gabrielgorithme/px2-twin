@@ -25,7 +25,9 @@ from pydantic import BaseModel, Field
 
 from px2_twin.core.schema import Provenance
 
-CONTRACT_VERSION = "1.2.0"  # 1.2.0 (TWIN-5): the shot (launch, after_shot, dry fire), bolt pose, tension and load arrows. 1.1.0 (CORE-05): CycleTimeline.validation
+CONTRACT_VERSION = "1.2.0"  # TWIN-CHK added optional fields only (Seam.kind; scalars v_nock_mps in every shot sample,
+# sear_trigger_engagement_mm / nut_sear_engagement_mm; parts[sear].geometry_ref.sear_vs_nut_rings_rel_B): absent = older
+# payload, so the version stays 1.2.0 for existing consumers. 1.2.0 (TWIN-5): the shot (launch, after_shot, dry fire), bolt pose, tension and load arrows. 1.1.0 (CORE-05): CycleTimeline.validation
 
 PhaseName = Literal[
     "return",
@@ -235,6 +237,11 @@ class Seam(BaseModel):
     delta: float
     unit: str
     note: str = ""
+    # TWIN-CHK (additive, contract 1.2.0 kept): what kind of jump this is, for the display. None: a plain mismatch
+    # between two sims (the note says which). "replayed_travel": the two sides describe the same physical motion
+    # twice (release -> launch: the latch sim's quasi-static string path along the opening nut, then the shot model's
+    # timed power stroke from the latched x); show it as a restart, not as the string moving back.
+    kind: str | None = None
 
 
 class CycleEvent(BaseModel):
