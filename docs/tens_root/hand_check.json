@@ -408,5 +408,215 @@
     "vm_with_Kt": 115.2
    }
   }
+ },
+ "solid root N4, per kN": {
+  "geometry": {
+   "A": {
+    "y": 12.5,
+    "x": [
+     -218.13,
+     -201.1
+    ],
+    "L": 17.03,
+    "t": 5.1,
+    "Kt_rear": 1.99,
+    "Kt_front": 1.81
+   },
+   "B": {
+    "y": 19.51,
+    "x": [
+     -215.67,
+     -193.81
+    ],
+    "L": 21.86,
+    "t": 5.1,
+    "Kt": 1.64
+   },
+   "C": {
+    "y": 16.7,
+    "x": [
+     -216.66,
+     -200.24
+    ],
+    "L": 16.42,
+    "t": 10.1
+   }
+  },
+  "b brace": {
+   "A": {
+    "M_Nmm": [
+     296.0,
+     -339.0,
+     -7014.2
+    ],
+    "plate_bending": 4.0,
+    "in_plane": 28.4,
+    "axial": 7.6,
+    "torsion": 2.8,
+    "Ki": 1.0,
+    "vm": 40.3,
+    "vm_with_Kt": 68.2
+   },
+   "B": {
+    "M_Nmm": [
+     -2992.5,
+     3427.5,
+     -4939.0
+    ],
+    "plate_bending": 31.6,
+    "in_plane": 12.2,
+    "axial": 5.9,
+    "torsion": 21.2,
+    "Ki": 1.0,
+    "vm": 61.7,
+    "vm_with_Kt": 98.3
+   },
+   "C": {
+    "M_Nmm": [
+     -1348.3,
+     1544.2,
+     -4618.3
+    ],
+    "plate_bending": 4.8,
+    "in_plane": 10.2,
+    "axial": 4.0,
+    "torsion": 4.5,
+    "Ki": 1.0,
+    "vm": 20.5,
+    "vm_with_Kt": 20.5
+   }
+  },
+  "b rear stop": {
+   "A": {
+    "M_Nmm": [
+     175.0,
+     -414.6,
+     -16519.9
+    ],
+    "plate_bending": 2.4,
+    "in_plane": 67.0,
+    "axial": 4.5,
+    "torsion": 3.5,
+    "Ki": 1.0,
+    "vm": 74.1,
+    "vm_with_Kt": 140.0
+   },
+   "B": {
+    "M_Nmm": [
+     -1769.5,
+     4191.8,
+     -11957.1
+    ],
+    "plate_bending": 18.7,
+    "in_plane": 29.4,
+    "axial": 3.5,
+    "torsion": 25.9,
+    "Ki": 1.0,
+    "vm": 68.4,
+    "vm_with_Kt": 110.4
+   },
+   "C": {
+    "M_Nmm": [
+     -797.2,
+     1888.6,
+     -13104.6
+    ],
+    "plate_bending": 2.9,
+    "in_plane": 28.9,
+    "axial": 2.3,
+    "torsion": 5.5,
+    "Ki": 1.0,
+    "vm": 35.4,
+    "vm_with_Kt": 35.4
+   }
+  },
+  "c brace": {
+   "A": {
+    "M_Nmm": [
+     287.0,
+     -346.6,
+     -13101.8
+    ],
+    "plate_bending": 3.9,
+    "in_plane": 53.1,
+    "axial": 7.3,
+    "torsion": 2.9,
+    "Ki": 1.0,
+    "vm": 64.5,
+    "vm_with_Kt": 116.7
+   },
+   "B": {
+    "M_Nmm": [
+     -2901.5,
+     3504.8,
+     -10810.0
+    ],
+    "plate_bending": 30.6,
+    "in_plane": 26.6,
+    "axial": 5.7,
+    "torsion": 21.7,
+    "Ki": 1.0,
+    "vm": 73.3,
+    "vm_with_Kt": 117.0
+   },
+   "C": {
+    "M_Nmm": [
+     -1307.3,
+     1579.1,
+     -10611.2
+    ],
+    "plate_bending": 4.7,
+    "in_plane": 23.4,
+    "axial": 3.8,
+    "torsion": 4.6,
+    "Ki": 1.0,
+    "vm": 32.9,
+    "vm_with_Kt": 32.9
+   }
+  },
+  "c rear stop": {
+   "A": {
+    "M_Nmm": [
+     161.5,
+     -420.0,
+     -21116.6
+    ],
+    "plate_bending": 2.2,
+    "in_plane": 85.6,
+    "axial": 4.1,
+    "torsion": 3.5,
+    "Ki": 1.0,
+    "vm": 92.1,
+    "vm_with_Kt": 176.3
+   },
+   "B": {
+    "M_Nmm": [
+     -1632.6,
+     4247.0,
+     -16322.1
+    ],
+    "plate_bending": 17.2,
+    "in_plane": 40.2,
+    "axial": 3.2,
+    "torsion": 26.3,
+    "Ki": 1.0,
+    "vm": 75.8,
+    "vm_with_Kt": 122.7
+   },
+   "C": {
+    "M_Nmm": [
+     -735.5,
+     1913.5,
+     -17615.2
+    ],
+    "plate_bending": 2.6,
+    "in_plane": 38.8,
+    "axial": 2.2,
+    "torsion": 5.6,
+    "Ki": 1.0,
+    "vm": 44.7,
+    "vm_with_Kt": 44.7
+   }
+  }
  }
 }

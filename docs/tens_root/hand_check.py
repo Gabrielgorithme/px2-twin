@@ -156,5 +156,74 @@ def solid_root(y0=13.9, y1=19.5, x_front_in=-201.0, x_front=-199.5, r_in=1.6, r_
     return out
 
 
+# ------------------------------------------------------------------------------------------ the solid root N4 (OCC)
+def solid_root_n4(prm=None):
+    """Hand check of the redesigned solid root (geom_occ, defaults = N4), per kN, at its three governing places:
+    A. the cut y = 12.5 through the top block (z 17.9..23, t 5.1, the plate's own plane; the cable at z 20.0 is 0.45
+       below its mid-plane, so A is loaded in plane): in-plane bending x Kt at the rear plan corner (r_rear) and the
+       front plan corner (r_front), Peterson stepped flat bar in bending, fit kt_step (upper side, as solid_root);
+    B. the cut y = y1 where the wing (z 12.9..18.0, t 5.1) leaves the block: plate bending (cable 4.55 above the wing
+       mid-plane) + in-plane bending + torsion, x Kt of the r_out shoulder;
+    C. the full-depth block y0..y1 (z 12.9..23, t 10.1) between them: bending of the 10.1 deep section (no Kt)."""
+    import math
+    from shapely.geometry import LineString
+    sys.path.insert(0, str(HERE))
+    import geom_occ as O
+    pl, p = O.plans(prm)
+    up, lo = pl["upper"], pl["lower"]
+
+    def chord(poly, y, x0=-223.0, x1=-190.0):
+        ix = poly.intersection(LineString([(x0, y), (x1, y)]))
+        g = max(getattr(ix, "geoms", [ix]), key=lambda q: q.length)
+        return g.bounds[0], g.bounds[2]
+
+    def kt_step(r_d):
+        return min(1 + 0.36 * r_d ** -0.47, 3.5)
+    out = {}
+    ya = 12.5
+    xa0, xa1 = chord(up, ya)
+    LA = xa1 - xa0
+    yb = p["y1"] + 0.01
+    xb0, xb1 = chord(lo, yb, -219.0, -190.0)
+    LB = xb1 - xb0
+    yc = 0.5 * (p["y0"] + p["y1"])
+    xc0, xc1 = chord(lo, yc, -219.0, -190.0)
+    LC = xc1 - xc0
+    kA_rear, kA_front = kt_step(p["r_rear"] / LA), kt_step(p["r_front"] / LA)
+    kB = kt_step(p["r_out"] / 5.1)
+    out["geometry"] = dict(A=dict(y=ya, x=[round(xa0, 2), round(xa1, 2)], L=round(LA, 2), t=5.1,
+                                  Kt_rear=round(kA_rear, 2), Kt_front=round(kA_front, 2)),
+                           B=dict(y=round(yb, 2), x=[round(xb0, 2), round(xb1, 2)], L=round(LB, 2), t=5.1,
+                                  Kt=round(kB, 2)),
+                           C=dict(y=yc, x=[round(xc0, 2), round(xc1, 2)], L=round(LC, 2), t=10.1))
+    for kk, (knob, dirs) in KNOBS.items():
+        if kk == "a":
+            continue
+        for dn, d in dirs.items():
+            a = strip(LA, 5.1, [ya, 20.45], 0.0, (xa0 + xa1) / 2, knob, d, 1.0)
+            vA = math.sqrt((max(kA_rear, kA_front) * a["in_plane"] + a["plate_bending"] + a["axial"]) ** 2
+                           + 3 * a["torsion"] ** 2)
+            b = strip(LB, 5.1, [yb, 15.45], 0.0, (xb0 + xb1) / 2, knob, d, 1.0)
+            vB = math.sqrt((kB * (b["plate_bending"] + b["in_plane"]) + b["axial"]) ** 2 + 3 * (kB * b["torsion"]) ** 2)
+            c = strip(LC, 10.1, [yc, 17.95], 0.0, (xc0 + xc1) / 2, knob, d, 1.0)
+            out[f"{kk} {dn}"] = dict(A=dict(a, vm_with_Kt=round(vA, 1)), B=dict(b, vm_with_Kt=round(vB, 1)),
+                                     C=dict(c, vm_with_Kt=c["vm"]))
+    return out
+
+
+def main_n4():
+    d = json.loads((HERE / "hand_check.json").read_text(encoding="utf-8"))
+    d["solid root N4, per kN"] = solid_root_n4()
+    (HERE / "hand_check.json").write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
+    r = d["solid root N4, per kN"]
+    print(r["geometry"])
+    for k, v in r.items():
+        if k != "geometry":
+            print(k, {s: (v[s]["vm_with_Kt"], v[s]["in_plane"], v[s]["plate_bending"], v[s]["torsion"]) for s in "ABC"})
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "n4":
+        main_n4()
+    else:
+        main()

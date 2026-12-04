@@ -130,6 +130,13 @@ def mesh_from_manifold(m, **kw):
     for simplify, snap in CLEAN_TRIES:
         try:
             out = _mesh_once(m, simplify=simplify, snap=snap, **kw)
+            # sliver guard: a boolean seam can leave micron-sized faces that gmsh keeps as near-zero-volume tets;
+            # they make K near-singular and CG stalls (O4/O4w, 12-04). Such a mesh is rejected: next cleaning pair.
+            P = out.nodes[out.tets[:, :4]]
+            vol = np.einsum("ij,ij->i", np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), P[:, 3] - P[:, 0]) / 6
+            h_min = min([kw.get("h_root", 0.6)] + [b[4] for b in kw.get("balls", ())])
+            if vol.min() < 1e-3 * h_min ** 3 / 6:
+                raise RuntimeError(f"sliver tet {vol.min():.2e} mm3 (h_min {h_min})")
             out.info["surface_clean"] = [simplify, snap]
             return out
         except Exception as e:  # gmsh classification / HXT failure: next cleaning pair
@@ -159,6 +166,13 @@ def _mesh_once(m, h_far=1.6, h_root=0.6, balls=(), h_bear=0.8, knob=None, grad=0
     sl = gmsh.model.geo.addSurfaceLoop(surfs)
     gmsh.model.geo.addVolume([sl])
     gmsh.model.geo.synchronize()
+    return _field_generate(h_far, h_root, balls, h_bear, knob, grad)
+
+
+def _field_generate(h_far, h_root, balls, h_bear, knob, grad):
+    """Size field (root box, knob, balls) on the current gmsh model, TET10 mesh; finalises gmsh."""
+    import gmsh
+    import fe3d
     f = gmsh.model.mesh.field
     x0, x1, y0, y1 = ROOT_BOX
     # distance to the root box (0 inside), graded
@@ -182,6 +196,19 @@ def _mesh_once(m, h_far=1.6, h_root=0.6, balls=(), h_bear=0.8, knob=None, grad=0
     gmsh.model.mesh.generate(3)
     out = fe3d.tet10_from_gmsh(gmsh)
     gmsh.finalize()
+    return out
+
+
+def mesh_occ(params, h_far=1.6, h_root=0.6, balls=(), h_bear=0.8, knob=None, grad=0.3):
+    """Mesh the exact OCC half part of geom_occ (the redesigned root) with the same size field."""
+    import gmsh
+    import geom_occ
+    gmsh.initialize()
+    gmsh.option.setNumber("General.Terminal", 0)
+    gmsh.model.add("occ")
+    geom_occ.build_occ(params)
+    out = _field_generate(h_far, h_root, balls, h_bear, knob, grad)
+    out.info["geometry_path"] = "occ"
     return out
 
 
@@ -275,10 +302,12 @@ def run(job):
     import geom
     from px2_twin.sims.carriage_statics import fe_tet10 as fe
     t0 = time.time()
-    m = geom.build(job["geometry"])
-    mesh = mesh_from_manifold(m, h_far=job.get("h_far", 1.6), h_root=job["h_root"],
-                              balls=[tuple(b) for b in job.get("balls", [])], knob=job["knob"],
-                              h_bear=job.get("h_bear", 0.8))
+    kw = dict(h_far=job.get("h_far", 1.6), h_root=job["h_root"], balls=[tuple(b) for b in job.get("balls", [])],
+              knob=job["knob"], h_bear=job.get("h_bear", 0.8))
+    if "occ" in job["geometry"]:
+        mesh = mesh_occ(job["geometry"]["occ"], **kw)
+    else:
+        mesh = mesh_from_manifold(geom.build(job["geometry"]), **kw)
     mem = {"mesh": peak_gb()}
     X = mesh.nodes
     faces = fe.boundary_faces(mesh)

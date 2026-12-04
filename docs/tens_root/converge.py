@@ -31,7 +31,15 @@ def series(name):
     """name: '<geometry>@<knob>', geometry one of geom.SPECS."""
     import geom
     g, k = name.split("@")
-    return geom.SPECS[g], KNOBS[k]
+    return (OCC[g] if g in OCC else geom.SPECS[g]), KNOBS[k]
+
+
+# the redesigned roots on the exact OCC geometry (geom_occ.py; parameters over geom_occ.DEFAULT)
+OCC = {
+    "N4": {"occ": {}},  # O4: solid root y0 13.9 .. y1 19.5, r_in 1.6, r_out 1.5
+    "N4w": {"occ": {"y1": 21.0}},  # same, outer face y 21.0 (a thicker root)
+    "N5": {"occ": {"x_rear": -222.4, "r_plan": 1.1}},  # O5: the root carried rearward to x -222.4
+}
 
 
 def peaks_of(rec, n=5, sep=1.5, regions=("root",)):

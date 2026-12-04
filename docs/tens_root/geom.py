@@ -32,6 +32,7 @@ Z_WB, Z_WT = 12.9, 18.0  # wing plate bottom, top
 Z_CB, Z_CT = 17.9, 23.0  # central plate bottom, top
 X_JOG = (-216.6, -199.4)  # S-joggle span (CAD: -216.54 .. -199.5), kept as drawn
 Y_JOG_KEEP = 20.0  # today's wing kept up to here over the joggle span (the S's underside reaches z 12.9 at y 19.92)
+FLUSH = 0.0  # O4/O5: block front/rear faces and the r_out fillet ends flush with the wing's edge faces
 EPS = 0.05  # level-set faces kept this far inside the part where they overlap it
 RHO = {"6061-T6": 2.70e-3, "7075-T6": 2.81e-3}  # g/mm3, assumed handbook
 
@@ -153,9 +154,34 @@ def corner_fillet_yz(cy, cz, r, sy, sz, n=48):
 REAR_ANGLE = 70.654  # the wing's rear edge (TENS-OPT T2'), deg to x, through (-216.54, 17.03)
 
 
+def _edge(kind):
+    """The force-line outline's rear / inner edge as the exact hull segment (a, b) of wing_geom.new_outline (the
+    rounded angles REAR_ANGLE / INNER_ANGLE differ from it by microns, which left sliver faces in the booleans)."""
+    import wing_geom as W
+    c = np.asarray(W.new_outline()[0].exterior.coords)
+    tgt = (-216.54, 17.03) if kind == "rear" else (-195.50, 17.03)
+    for i in range(len(c) - 1):
+        a, b = c[i], c[i + 1]
+        if np.hypot(*(b - a)) < 5.0:
+            continue
+        for p, q in ((a, b), (b, a)):
+            if np.hypot(p[0] - tgt[0], p[1] - tgt[1]) < 0.01 and q[1] > p[1] + 5:
+                return p, q
+    raise ValueError(kind)
+
+
+_EDGES = {}
+
+
+def _edge_x(kind, y):
+    if kind not in _EDGES:
+        _EDGES[kind] = _edge(kind)
+    p, q = _EDGES[kind]
+    return p[0] + (y - p[1]) * (q[0] - p[0]) / (q[1] - p[1])
+
+
 def _rear_x(y, shift=0.0):
-    import math
-    return -216.54 + (y - 17.03) / math.tan(math.radians(REAR_ANGLE)) + shift
+    return _edge_x("rear", y) + shift
 
 
 def root_block(y0=13.9, y1=19.5, r_in=1.6, r_out=1.5, r_plan=1.5, r_wplan=1.5, x_front=-199.5, x_front_in=-201.0,
@@ -253,8 +279,7 @@ INNER_ANGLE = 55.761  # the wing's inner edge (TENS-OPT T2'), deg to x, through 
 
 
 def _inner_x(y):
-    import math
-    return -195.50 + (y - 17.03) / math.tan(math.radians(INNER_ANGLE))
+    return _edge_x("inner", y)
 
 
 def rounded_box(lo, hi, r, n=24):
@@ -285,8 +310,8 @@ def root_block2(y0=13.9, y1=19.5, r_in=1.6, r_out=1.5, r_plan=1.5, x_low=-199.5,
       rear face meets the plate side y 10.5."""
     import wing_geom as W
     from shapely.geometry import Point
-    ra = EPS
-    fr = lambda y: _inner_x(y) - EPS
+    ra = FLUSH  # block faces flush with the wing's edges (an EPS step there left micron slivers that stalled CG)
+    fr = lambda y: _inner_x(y) - FLUSH
     rr = (lambda y, a=0.0: _rear_x(y, a)) if x_rear is None else (lambda y, a=0.0: x_rear + a)
     # front: behind x_ti below y 13.0 (the slider out-plate, y <= 12.5, curves up from z 17.6 in front of x -200.7),
     # a straight transition to the inner-edge line at y 15.0, then the line; the one concave plan corner rounded r_plan
@@ -316,7 +341,7 @@ def root_block2(y0=13.9, y1=19.5, r_in=1.6, r_out=1.5, r_plan=1.5, x_low=-199.5,
         ext = MultiPoint(list(map(tuple, circ)) + [(x_rear, y1), (x_rear, y1 - 0.5)]).convex_hull
         wo = wo.union(ext.intersection(box(-260, y1 - 0.5, -150, 60)))
     m = new_wing_half(outline=wo) + blk
-    wo = wo.buffer(-EPS, join_style=2)
+    wo = wo.buffer(-FLUSH, join_style=2) if FLUSH else wo
     f_out = corner_fillet_yz(y1, Z_WT - EPS, r_out, +1, +1)
     s_y = prism_x(f_out, rr(y1, ra) - 2.0, fr(y1) + 2.0)
     clip = Polygon([(rr(y1 - 1, ra) - 6, y1 - 1), (fr(y1 - 1), y1 - 1), (fr(y1 + r_out + 1), y1 + r_out + 1),
