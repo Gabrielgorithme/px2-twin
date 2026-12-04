@@ -26,6 +26,7 @@ PLUNGER_D, PLUNGER_LEN_TRIGHW, CHANNEL_LEN = 2.8, 5.0, 24.4
 DE_SPRING = 3.8
 WALL_T = 1.2                     # 7075 wall round the channel (TRIG-HW)
 R_BLEND = 1.1                    # lock 6: internal corners >= R1.1
+R_RELIEF = 0.6                   # spring-seat corner reliefs (R0.6 strict minimum, CAD-D5 round 3)
 # CAD-D5 decision 3: plunger 6.5 long, spring seat moved so the spring keeps TRIG-HW's installed 24.66 mm
 PLUNGER_LEN = 6.5
 L_SPRING_REST = 24.66
@@ -188,7 +189,7 @@ def keyhole_right(bg, r_blend=0.3):
 
 def channel_profile(ch, r=R_BLEND):
     """Spring channel (pocket 1.95 deep from y 0 in each half): narrow 2.9 from C0 (inside the slot / keyhole void)
-    to t = 5.5, R1.1 transition to 3.9, flat spring seat at p1 with R1.1 corners."""
+    to t = 5.5, R1.1 transition to 3.9, flat spring seat at p1 with R0.6 corner reliefs past it."""
     d, n, p0 = ch["d"], ch["n"], ch["p0"]
     a, b = PLUNGER_D / 2 + 0.05, DE_SPRING / 2 + 0.05             # 1.45, 1.95
     tS, tE = -R_BOLT, PLUNGER_LEN + L_SPRING_REST                  # start at C0, seat at p1
@@ -259,11 +260,13 @@ def channel_entities(ch, r=R_BLEND):
     # rear side (+n): the (t, o) frame is mirrored with respect to B, so (t,o)-clockwise arcs are ccw in B
     ents += [("L", "narrow rear", P(tS, a), P(tm, a)),
              ("A", "transition rear R1.1", P(tm + s, b - r), r, P(tm, a), P(tm + s, b), "ccw"),
-             ("L", "wide rear", P(tm + s, b), P(tE - r, b)),
-             ("A", "seat corner rear R1.1", P(tE - r, b - r), r, P(tE - r, b), P(tE, b - r), "ccw"),
-             ("L", "spring seat", P(tE, b - r), P(tE, -(b - r))),
-             ("A", "seat corner front R1.1", P(tE - r, -(b - r)), r, P(tE, -(b - r)), P(tE - r, -b), "ccw"),
-             ("L", "wide front", P(tE - r, -b), P(tm + s, -b)),
+             ("L", "wide rear", P(tm + s, b), P(tE, b)),
+             # CAD-D5 round 3: the spring's square ground end sits on a flat seat; its corners get R0.6 reliefs past the
+             # seat plane (lock 6: a square mating part gets a relief), so the seat stays at tE and the walls stay 1.2
+             ("A", "seat relief rear R0.6", P(tE, b - R_RELIEF), R_RELIEF, P(tE, b), P(tE, b - 2 * R_RELIEF), "ccw"),
+             ("L", "spring seat", P(tE, b - 2 * R_RELIEF), P(tE, -(b - 2 * R_RELIEF))),
+             ("A", "seat relief front R0.6", P(tE, -(b - R_RELIEF)), R_RELIEF, P(tE, -(b - 2 * R_RELIEF)), P(tE, -b), "ccw"),
+             ("L", "wide front", P(tE, -b), P(tm + s, -b)),
              ("A", "transition front R1.1", P(tm + s, -(b - r)), r, P(tm + s, -b), P(tm, -a), "ccw"),
              ("L", "narrow front", P(tm, -a), P(tS, -a))]
     return ents

@@ -1,14 +1,16 @@
-# CAD-D5 change log: the trigger's small parts from TRIG-HW 8 (2026-12-04, stopped)
+# CAD-D5 change log: the trigger's small parts from TRIG-HW 8 (2026-12-04, round 3)
 
-Backup before the first edit: `OneDrive\PX2\_backups\PX2_backup_2026-12-04_CAD-D5_run2.zip` (orchestrator).
+Backups: `OneDrive\PX2\_backups\PX2_backup_2026-12-04_CAD-D5_run2.zip` (before round 1) and
+`..._CAD-D5_run2_round2.zip` (before round 3), both by the orchestrator.
 Snapshot: `data/cad_snapshots/2026-12-04_CAD-D5_trigger_hw.json`. Decisions: `docs/handoffs/CAD-D5.md`.
 Geometry: `docs/cad/CAD-D5/trigger_d5_geometry.py` → `trigger_d5_entities.json` (every new line and arc, frame B).
 Frame B (mm). Values read in SolidWorks are `from CAD`; outlines are TRIG-HW design values.
 
-**Outcome: stopped (SolidWorks stopped answering).** Plates, liner, both trigger halves, the seven new parts and
-A. Slider are saved, each with zero rebuild errors and every sketch fully defined. PX2 was **not** saved: on reopening it
-after A. Slider's save, SolidWorks ran one core at 100 % and stopped answering for more than 13 minutes (lock §6: stop).
-PX2 on disk is the backup's. Not done: the PX2 Load pose (below), the interference sweep over the motion, STEP exports.
+**Outcome: done except one conflict that needs Gabriel.** Every part, A. Slider and PX2 saved, zero rebuild errors,
+every sketch fully defined, no suppressed or erroring mates, nothing outside the trigger moved in Load or Preload, STEP
+exported. The interference sweep over the motion is clean apart from designed contacts, **except: the safety bolt's two
+ends overlap the cocking lever's crank plates** (PlateArm 5.660 mm³, PlateArm_ M 2.332 mm³, Load and Preload; §7).
+Rounds 1–2 (sections 1–5 below) did the parts; round 3 (sections 6–7) fixed the mates, ran PX2 and the sweep.
 
 ## 1. Plates (TRIG-HW 8.1)
 
@@ -70,13 +72,13 @@ union of the keyhole offset bulges 0.08 above it (decision 1). The front of the 
 | Chamfer1 | edge re-applied by role (`fillet_reapply`) | |
 | SlotSketch / **TriggerLeft slot** | through, R4.9278–9.3278 about the pivot, caps R2.2 at the cap centres | −130.793 (= TRIG-HW area 24.912 × 5.25) |
 | ChannelSketch / **Spring channel** | on the inner face, 1.95 deep: 2.9 wide from inside the slot to t 5.5, R1.1 transition, 3.9 wide, flat seat with R1.1 corners at t 31.16 (decision 3) | −211.776 (computed 211.779) |
-| End | | **3531.644**, 9.924 g |
+| End | | 3531.644, 9.924 g (round 3 seat reliefs: **3528.426**, 9.915 g) |
 
 - Configuration **RightBlank** (TriggerLeft slot suppressed, 3638.2 mm³) is what TriggerRight now inserts (decision 7).
 - TriggerRight: its Cut-Extrude3 (lower counterbore, offset from the thinning floor) re-pointed to the new floor face;
   new `KeyholeSketch` / **TriggerRight keyhole** (through, after the mirror): R2.08 obround from C0 (−223.0995, 6.5142) to
   the bush axis (−222.9, 6.5), groove R5.6278–8.6278 to 197.42°, cap R1.5, convex R0.3 blends. Loop vs TRIG-HW's
-  keyhole: area 20.208 / 20.206 mm², max 0.037 mm (the blends). 3220.365 → **3415.089** mm³, 9.596 g.
+  keyhole: area 20.208 / 20.206 mm², max 0.037 mm (the blends). 3220.365 → 3415.089 mm³ (round 3: **3411.871**, 9.587 g).
 - All sketches of both halves fully defined (`sketch_define`, nothing moved, volume unchanged by it).
 - inventory_diff (both): Fillet4, Fillet6, Chamfer3 gone; Chamfer4 3 → 2 edges; concave R2.0 / R2.1 / R2.5 and convex
   R3.0 / R20 faces gone: all from the three deleted Run 1 features (decision 2).
@@ -88,11 +90,11 @@ union of the keyhole offset bulges 0.08 above it (decision 1). The front of the 
 | Part | Model | Volume (mm³) | Material |
 |---|---|---|---|
 | StopPin2x24 (×4) | Ø2 × 24, chamfers 0.2, axis part Y | 75.164 | Alloy Steel |
-| SafetyStopBolt | Ø4 × 32, end chamfers 0.3, V-grooves 90° × 0.3 at **2.25 / 5.25** from the +y end (decision 4), groove Ø2.60 from 17.2 to 23.05 with 30° flanks and R0.3 roots | 364.632 | Alloy Steel |
+| SafetyStopBolt | Ø4 × 32, end chamfers 0.3, V-grooves 90° × 0.3 at **2.25 / 5.25** from the +y end (decision 4), groove Ø2.60 from 17.2 to 23.05 with 30° flanks and R0.3 roots (round 3: shoulders moved outside the span, §6) | 364.632 (round 3: 353.387) | Alloy Steel |
 | EccentricBush (×2) | Ø6.50 × 7.00, bore Ø4.000 offset 0.200, rim notches 1.0 × 0.8 at ±90° from the offset | 138.093 | 7075-T6 |
 | TriggerPlunger | Ø2.80 × **6.50** (decision 3), 0.1 edge breaks | 39.938 | Alloy Steel |
 | TriggerSpring | simple solid, tube De 3.80 / Di 2.40 × 24.66 (installed at rest) | 168.114 | Alloy Steel |
-| SearSpring | simple solid: coil Di 3.0 / De 5.4 × 4.8, legs 1.2 square: S1 6.88 at −18.59°, S2 8.5 at 182.99° (decision 11) | 94.639 | Alloy Steel |
+| SearSpring | simple solid: coil Di 3.0 / De 5.4 × 4.8, legs 1.2 square: S1 6.88 at −18.59°, S2 8.5 at 182.99° (decision 11; round 3: legs from r 1.5, S1 to 6.42, §6) | 94.639 (round 3: 89.775) | Alloy Steel |
 | DetentWire | Ø0.5: 6.6 leg in the groove at z 8.35, bend to the anchor, hook 1.2 into the hole | 1.716 | Alloy Steel |
 
 Each has a Description with the TRIG-HW spec; all sketches fully defined, zero errors.
@@ -111,7 +113,9 @@ Each has a Description with the TRIG-HW spec; all sketches fully defined, zero e
   - plunger and trigger spring: Lock5 / Lock6 to TriggerLeft-1; sear spring and detent wire: Lock3 / Lock4 to OutPlateV2-1.
 - A. Slider saved: 125 mates, none in error, none suppressed.
 
-## 5. PX2 (not saved)
+Round 3 replaced Tangent2 by Angle4 and Lock7/Lock8 by concentric + coincident + angle mates (§6).
+
+## 5. PX2 in round 1 (not saved; superseded by section 6)
 
 - Preload: only the trigger group moved, 4.1e-7 m. Every other component: 0.
 - Load: the flexible A. Slider instance kept the bushes at their first insertion orientation (offset straight to the
@@ -120,13 +124,59 @@ Each has a Description with the TRIG-HW spec; all sketches fully defined, zero e
   the whole assembly 0.19 mm and flipped two sliders; it was discarded (close without saving).
 - Reopening PX2 then hung SolidWorks (one core at 100 %, not responding, more than 13 min). Stopped (lock §6).
 
-## 6. Left for the next session
+## 6. Round 3: deterministic mates, PX2, corrections
 
-1. Restart SolidWorks. Open **A. Slider alone first**. Make the trigger-rest and bush mates deterministic: put
-   **Angle4 back** (TriggerLeft Front Plane to A. Slider Front Plane, 1.5346°, CAD-D4's proven mate) and delete Tangent2
-   (the bolt then touches the slot end by construction, 0.000 gap); replace Lock7/Lock8 by concentric + face coincident +
-   an angle mate for β, or keep the Locks and check them in both configurations. Then open PX2 and check Load/Preload
-   positions against `pos0` (nothing outside the trigger may move), save.
-2. Interference over the motion (trigger −1.6…22.3°, sear −34.7…+2.03°, nut −4.6…51.6°). Expected designed overlaps:
-   detent wire on the bolt (0.41 preload). Watch the sear-spring leg S2 against the ring as the trigger is pulled.
-3. STEP exports of the edited and new parts.
+**A. Slider** (opened alone, every solve under 0.5 s; positions of all 74 components unchanged to 5.7e-9 m):
+- **Angle4 restored**: TriggerLeft Front Plane to A. Slider Front Plane, 1.53458° (the pose's own angle), Tangent2 deleted.
+  The slot's rest cap touches the bolt at 0.000° by construction (sweep below: no overlap at 0°).
+- **Lock7/Lock8 replaced** on each bush by Concentric (Ø6.5 in the plate's bush hole), Coincident (outer end face on the
+  plate's outer face, |y| 12.5) and an angle mate: the bush's Right Plane (its normal runs along the bore offset) at
+  atan(0.500 / 7.010) = **4.0798°** to A. Slider's Front Plane, i.e. offset on the radial from the trigger pivot, β 0
+  (Angle15 / Angle16). A first try with the bush's Front Plane (normal along its axis) was over-defined and removed.
+- 129 mates, 0 errors, 0 suppressed (the "TriggerInitial" entry is an empty Run 1 folder). EccentricBush-1 and the bolt
+  read under-defined: the round bolt turns freely about its axis.
+
+**PX2** opened in 18 s, saved twice (after the open, after the part edits). Positions against the pre-task snapshot,
+every component, Load and Preload: only TriggerLeft-1, TriggerRight-1 and TriggerReleaseBlock-1 moved, **4.08e-7**
+(transform entries), from the 1.53458° rest; TriggerSpringSupport-1 removed (round 1). The new parts sit relative to
+OutPlateV2-1 exactly as in A. Slider (≤ 1e-7) in both configurations. What's Wrong: the strings and MirrorA. Cam entries
+CAD-FIX recorded before this task, nothing new.
+
+**Corrections found by the sweep** (each part saved, `inventory_diff` lines explained, STEP after the last save):
+
+| Part | Was | Now | Volume (mm³, from CAD) |
+|---|---|---|---|
+| SafetyStopBolt Sketch1 | 30°-to-axis shoulders *inside* 17.2–23.05: clean Ø2.6 only 18.41–21.84, so TriggerRight hit the shoulders from 5° of pull (0.01–0.80 mm³) | root Ø2.60 from **17.2 to 23.05** (TRIG-HW span), shoulders 30° from the radial face (0.404 long) outside it; clean Ø2.6 after the R0.3 roots 17.37–22.88 vs TriggerRight's band 17.5–22.75 in Fire (0.13 each side). D10/D11 150° → 120°, D21 8.95, D20 re-attached to the root start (14.8 from the −y end) | 364.632 → **353.387** |
+| SearSpring Sketch2/Sketch4 | legs drawn from the coil axis: through pin D (2 × 1.348 mm³) and the bore; S1's top corner 0.335 into the sear flank (0.151) | legs start at r 1.5 (the coil bore); S1 1.5–**6.42** at −18.59° (its corner on the CAD flank, angle unchanged), S2 1.5–8.5 at 182.99°; legs redrawn and `sketch_define`d. inventory_diff: plane faces 18 → 10 (legs no longer cut the bore) | 94.639 → **89.775** |
+| TriggerLeft ChannelSketch (TriggerRight follows) | R1.1 seat corners: the spring's square end met them 0.77 before the seat (4 × 0.176 mm³) | walls run to the seat plane (t 31.16 unchanged), **two R0.6 reliefs past the seat** at the corners, flat seat 1.5 (`D15`) between them; inventory_diff: concave R1.1 faces 11 → 9 (the two corners). flat_mill_check z: 0 FAIL, the two R0.6 reliefs are WARN (Ø1.2 or smaller mill, decision 15) | TriggerLeft 3531.644 → **3528.426**; TriggerRight 3415.089 → **3411.871** |
+
+## 7. Interference over the motion (PX2 Load)
+
+Each latch group turned about its own pivot pin axis (trigger B(−215.8867, 6.0), sear (−195.4327, 9.5901), nut
+(−185.9867, 16.0)); a twin angle is +rotation about +y here (checked: +2° lifts the slot off the bolt, −2° drives it in).
+Each step is checked against every part whose box meets the swept box (35 parts for the trigger, 20 sear, 15 nut),
+coincident faces not counted; transforms restored exactly (difference 0). Latch part on latch part is the designed contact
+(CAD-D4's rule).
+
+| Sweep | Result after round 3 |
+|---|---|
+| Trigger −1.6, 0, 2.5 … 17.5, 20.51, 22.3° | clean, except designed: slot on the bolt only past the rest stop (−1.6°: 2.41 mm³) and past the overtravel stop (contact 0.0007 at **20.51°**, 2.23 at 22.3°); the plunger riding back on the bolt (simple solid locked to the trigger, 0.30 → 10.9 mm³) |
+| Sear 2.03 … −34.7° (9 steps) | clean, except designed: the sear touches its stop pin at 2.03° and −34.7° (0.0003–0.0007 mm³); the lobe pushes spring leg S1 as the sear opens (simple solid at the latch pose) |
+| Nut −4.6 … 51.6° (9 steps) | clean (0.0002–0.0004 mm³ on its own pivot pin: numerical) |
+| Catch (−4.6 / 2.03 / 0) and release (51.6 / −34.7 / 22.3) | no latch part in another; the same designed contacts |
+| Safe (bolt 3.0 toward −y) | trigger free to 0.8°, TriggerRight's pocket meets the bolt between 0.8 and 0.9° (TRIG-HW: 0.80°) |
+| New parts at rest vs everything | detent wire on the bolt 0.10 mm³ (designed preload in the V-groove); **bolt vs PlateArm / PlateArm_ M** |
+
+**Open: the bolt ends under the cocking lever.** The lever's crank plates PlateArm-1 / PlateArm_ M-1 lie 0.1 outside the
+frame plates (|y| 12.6–16.9) and carry an R5.0 boss about the lever pivot B(−229.887, 6.0). The bolt centre is 6.81 from
+that pivot (near edge 4.81), and its ends stand out to y 17.5 / −14.5 (Fire) or 14.5 / −17.5 (Safe). Overlap 5.660 and
+2.332 mm³, the same in Load and Preload (the crank is at the same angle in both). The boss alone covers 0.19 of the bolt
+at every lever angle, so no lever position frees it. Neither TRIG-HW's clearance list nor CAD-D4 checked these plates.
+Options and recommendation: `docs/handoffs/CAD-D5.md`.
+
+Pre-existing, not this task: Tensioner vs M4x12 Countersunk ×2 (32.31 mm³), vs MidPlateV2 ×2 (4.06), vs the risers (0.31);
+PlateArm_ M vs 3x33 Dowel (7.56); TriggerLeft vs the M3x6 / M3x4 modelled threads (8.10 / 7.02, CAD-D3).
+
+STEP (after the last save): `OneDrive\PX2\STEP\` SliderBody_OutPlateV2, MirrorSliderBody_OutPlateV2, SliderBody_MidPlate2,
+SliderBody_MidPlateV2, MirrorSliderBody_MidPlateV2, IgliCoating, TriggerLeft, TriggerRight, SafetyStopBolt, EccentricBush,
+StopPin2x24, TriggerPlunger, TriggerSpring, SearSpring, DetentWire.

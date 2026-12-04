@@ -1,11 +1,35 @@
-# CAD-D5 handoff: the trigger's small parts (2026-12-04, stopped)
+# CAD-D5 handoff: the trigger's small parts (2026-12-04, round 3)
 
-Status: **needs_human**: SolidWorks stopped answering while reopening PX2 (one core at 100 %, more than 13 minutes). The
-lock (§6) says stop at once. Done and saved, each with zero rebuild errors and fully defined sketches: the plate holes,
-detent and deletes (TRIG-HW 8.1), both trigger halves (8.2), the seven new parts (8.3) and A. Slider with its new mates
-(8.4). Not done: PX2 (not saved, unchanged on disk; Load needs the fix in `docs/cad/CAD-D5.md` §6), the interference
-sweep over the motion, STEP exports. Change log: `docs/cad/CAD-D5.md`. Snapshot:
-`data/cad_snapshots/2026-12-04_CAD-D5_trigger_hw.json`.
+Status: **needs_human** for one conflict; everything else is done and saved. TRIG-HW 8.1–8.4 are in the CAD: plate holes,
+detent and deletes; both trigger halves; the seven new parts; A. Slider mated with deterministic mates. PX2 is saved with
+nothing outside the trigger moved in Load or Preload. Zero rebuild errors, every sketch fully defined, STEP exported.
+The interference sweep over the motion (trigger −1.6…22.3°, sear −34.7…+2.03°, nut −4.6…51.6°, Safe) is clean apart from
+designed contacts, **except the safety bolt's two ends, which sit inside the cocking lever's crank plates**
+(PlateArm 5.660 mm³, PlateArm_ M 2.332 mm³, Load and Preload). Change log: `docs/cad/CAD-D5.md` (§6–7 for round 3).
+Snapshot: `data/cad_snapshots/2026-12-04_CAD-D5_trigger_hw.json`.
+
+## For Gabriel: the safety bolt and the cocking lever
+
+**Plain.** The cross-bolt safety has to stick out of both sides of the frame so a finger can push it. Just outside the
+frame, on both sides, sit the two plates of the cocking lever, and they cover the bolt's ends. With the bolt as designed,
+the lever plates and the bolt occupy the same space.
+
+- **(a) Keep the bolt only as the trigger's stops, no safety catch for now.** Shorten it to 25 mm so it ends flush with
+  the frame plates, fixed in the "Fire" position (the lever plates, 0.1 mm away, keep it from sliding out). The trigger's
+  rest and overtravel stops and the bush adjustment work exactly as now; nothing else changes. A safety catch is designed
+  later, somewhere the lever does not cover. Turning the eccentric bushes then needs the lever swung open.
+- **(b) Keep the safety, cut the lever.** Trim the lever's boss around its pivot from R5.0 to about R4.5 and cut an open
+  notch in both lever plates for the bolt ends. The bolt then sticks out only about 0.6 mm past the lever plates (hard to
+  push), and the lever's crank root, which carries the cocking load, loses material and needs a new strength check.
+- **(c) Move the safety.** Put the bolt, its bushes and the trigger's ring and keyhole somewhere outside the lever's
+  footprint: TRIG-HW's safety layout and this task's trigger edits are redone.
+
+**Recommendation: (a)**, because it changes one small part and keeps every trigger function the simulations use. The
+safety catch becomes its own later task.
+
+Numbers: lever pivot B(−229.887, 6.0); crank plates at |y| 12.6–16.9 with an R5.0 boss; bolt centre B(−223.0962, 6.5142),
+6.81 from the lever pivot, near edge 4.81 (0.19 inside the boss at every lever angle; at stow the plate body also covers
+its rear half). Bolt ends at y +17.5 / −14.5 (Fire) and +14.5 / −17.5 (Safe); frame plates' outer faces at ±12.5.
 
 ## Decisions
 
@@ -59,8 +83,34 @@ sweep over the motion, STEP exports. Change log: `docs/cad/CAD-D5.md`. Snapshot:
     - S2 at 182.99°, 0.02 under pin C.
     - The installed included angle reads 201.6° (TRIG-HW quotes 197.2° from the coil axis): a simple solid, not a
       re-sizing.
-12. **Lock mates for the small carried parts and Tangent2 for the trigger rest. These were the wrong choice in PX2 Load:**
+12. **(Round 1, superseded by 13 and 14.) Lock mates for the small carried parts and Tangent2 for the trigger rest. These were the wrong choice in PX2 Load:**
     - Lock keeps each flexible instance's own pose;
     - the tangent has two roots.
     - The next session should restore CAD-D4's Angle4 for the rest pose and give the bushes deterministic mates
       (`docs/cad/CAD-D5.md` §6).
+13. **Trigger rest: Angle4 restored (1.53458°), Tangent2 deleted** (coordinator, option (a)). The slot's rest cap touches
+    the bolt at 0.000° (sweep). Alternative: keep the tangent with a limit; it has two roots.
+14. **Bushes: Concentric + face Coincident + angle mate** (bush Right Plane, whose normal runs along the bore offset, at
+    atan(0.5/7.010) = 4.0798° to A. Slider's Front Plane). It is β 0 written as geometry: the offset lies on the radial
+    from the trigger pivot. Alternatives: plane-to-pivot-axis coincident (needs an axis entity on the plates; more
+    fragile by API); keep Lock (it failed in PX2 Load). The other Locks (plunger, spring, sear spring, detent wire) read
+    identical poses in A. Slider and in PX2 Load/Preload (≤ 1e-7), so they stay.
+15. **Spring seat: R0.6 reliefs past the seat instead of R1.1 corners.** With R1.1 corners the spring's square ground
+    end rests on the corner rounds 0.77 before the seat. That shortens the spring by 0.77: +2.3 N (+11 %), and
+    TRIG-HW's cocking rule (sear closing ≥ 1.5 × the trigger's opening push, 1.52 today) would fall to about 1.37.
+    - Lock §6 gives a square mating part a relief.
+    - Two R1.1 reliefs do not fit in the 3.9 width (they would leave no seat); R0.6 leaves a 1.5 flat and is cut by the
+      same Ø1 mill as the detent groove (decision 5).
+    - The walls stay 1.2.
+    - Alternatives: widen the seat end to 6.1 (takes the 1.2 rear wall); accept the setback (breaks the 1.5 rule).
+16. **Bolt groove shoulders outside 17.2–23.05, at 30° from the radial face (0.404 long).**
+    - TRIG-HW's "TriggerRight free over the groove to 22.89°" and its 0.3 margins need the clean Ø2.6 over the whole band.
+      Round 1's 30°-to-axis shoulders (1.21 long) inside the span left only 18.41–21.84, and TriggerRight hit them from
+      5° of pull.
+    - The steeper shoulder keeps the Ø4 engaged in TriggerRight's pocket in Safe at 2.30 (TRIG-HW 2.7): bearing about
+      62 × 2.7 / 2.30 = 73 MPa against 250 allowable (`assumed`, hand scaling).
+    - Alternative: 30° to the axis outside the span. That engages only 1.49 in Safe.
+17. **Sear spring legs start at r 1.5 and S1 ends at 6.42** (angle −18.59° kept). The legs ran through pin D and the bore.
+    S1's 1.2-square end crossed the CAD sear flank by 0.335: TRIG-HW's leg is a line ending on the flank at 7.0.
+    Shortening keeps the drawn preload angle; turning the leg instead would mean about 4.5° (≈ 42 N·mm on 9.25 N·mm/°),
+    a different spring.
