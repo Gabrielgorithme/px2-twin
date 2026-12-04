@@ -167,7 +167,8 @@ async function findMeshBase() {
       const r = await fetch(`${base}index.json`);
       if (!r.ok) continue;
       const idx = await r.json();
-      const id = params.get("mesh") || idx.default;
+      // TWIN-13: a twin build with its own CAD export (index "builds") loads that mesh set
+      const id = params.get("mesh") || (BUILD && idx.builds?.[BUILD]) || idx.default;
       if (id) return { base: `${base}${id}/`, id };
     } catch (_) {
       /* try next */
@@ -576,7 +577,10 @@ function computeExtraForces() {
       const pose = P.poses.trigger;
       const r = noteRadius(f.note, "finger");
       const cad = S.partmap?.parts?.trigger?.cad_pose?.origin_B;
-      if (!pose || !r || !cad || !anim?.rigid?.trigger?.animated) continue;
+      // TWIN-13: a trigger the part map leaves static (2026-12-04 export, TWIN-13 handoff section 4) keeps its
+      // identity matrix, so the arrow sits on the blade as drawn, at the CAD pose, instead of being dropped
+      if (!pose || !r || !cad || !anim?.rigid?.trigger) continue;
+      const trigStatic = !anim.rigid.trigger.animated;
       const fc = fingerPointCad(cad, r);
       if (!fc) continue;
       const at = fc.p.clone().applyMatrix4(anim.rigid.trigger.M);
@@ -586,7 +590,7 @@ function computeExtraForces() {
       const dir = new THREE.Vector3(...pose.axis_B).cross(rad);
       if (dir.x > 0) dir.negate(); // the finger pulls the blade rearward
       out.push({ key: f.key, family: "finger", on: "trigger", at_B: at.toArray(), dir_B: dir.toArray(), N: f.N, prov: f.prov, basis: f.basis, placed: true,
-        label: lbl(`finger radius ${r} mm on the blade's front edge, normal to the radius, pulling rearward`) });
+        label: lbl(`finger radius ${r} mm on the blade's front edge, normal to the radius, pulling rearward${trigStatic ? "; trigger not animated: on the blade at its CAD pose" : ""}`) });
     }
   }
   return out;
@@ -1709,6 +1713,10 @@ function namedSamples() {
 async function selftestAnimOnly() {
   const res = { mode: "anim", parts_loaded: S.parts.length, missing: S.errors.length, contract_kind: S.contract.kind };
   await selftestAnim(res);
+  // TWIN-13: which mesh set is drawn, its badge, and the pose check (sim full-draw axle vs the CAD axle)
+  res.mesh_id = S.meshId;
+  res.badge = $("mesh-badge").textContent;
+  res.pose_check = S.poseCheck ?? null;
   res.pass = res.anim.pass === true && res.missing === 0;
   $("selftest").textContent = JSON.stringify(res);
   return res;
