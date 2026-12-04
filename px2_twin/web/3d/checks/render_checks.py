@@ -1,4 +1,5 @@
-"""Headless render checks for the 3D viewer (VIS-01; step 14: TWIN-7, the parts move; step 15: TWIN-9, shot mode).
+"""Headless render checks for the 3D viewer (VIS-01; step 14: TWIN-7, the parts move; step 15: TWIN-9, shot mode;
+step 16: TWIN-10, effort colours and the complete force arrows).
 
 Starts the local app (uvicorn, the same FastAPI server the 2D app uses), opens it in headless
 Microsoft Edge (or Chrome) through the DevTools protocol, drives it with real mouse events
@@ -567,6 +568,79 @@ def main(argv=None) -> int:
             ok15 = ok15 and errs == []
             step("15 shot mode: release, mid-stroke, exit, stop peak for 154 gr, 400 gr and dry fire; one API call per setting",
                  ok15, states=states, console_errors=errs, png=shots)
+        # 16. TWIN-10: effort colours and the complete arrows on the picked build: full draw (both looks), the 154 gr
+        # stop peak (peak of this shot, cam selected), the EA 1200 dry fire (cam over 1) and a no-model part selected.
+        if want(16):
+            t_w = time.time()
+            while True:
+                try:
+                    with urllib.request.urlopen(f"{base}/api/twin/run_info?build=p2_pick", timeout=30) as r_:
+                        if r_.status == 200:
+                            break
+                except Exception:
+                    pass
+                if time.time() - t_w > 600:
+                    raise TimeoutError("p2_pick did not warm")
+                time.sleep(2)
+            load("?build=p2_pick&look=engineering&view=side&ov=frame,forces,provenance,stress")
+            e0 = c.js("PX2V.S.consoleErrors.length")
+            shots, states, ok16 = [], {}, True
+            state_js = """(()=>{const S=PX2V.S;const i=PX2V.sampleIndex();const cam=S.parts.find(p=>p.product==='LeftCam');
+                const st=PX2V.effortState();const E=S.payload.effort;
+                const fam={};const grp=PX2V.overlays.groups.forces;
+                for(const a of [...grp.children.filter(x=>x.userData.forceKey),...(grp.getObjectByName('force-extra')?.children||[])]){
+                  const k=a.userData.family||a.userData.forceKey;fam[k]=(fam[k]||0)+1;}
+                return {idx:i,phase:S.payload.samples[i].phase,mode:PX2V.effort.mode,look:S.look,shot:S.payload.shot.mode,
+                  bolt_gr:S.payload.shot.bolt_gr,ea_kN:S.payload.shot.ea_kN,selected:S.selected,
+                  cam:st[cam.node],sel:S.selected?st[S.selected]:null,
+                  peak_cams:E.peaks.cams?{u:E.peaks.cams.u,row:E.peaks.cams.row}:null,
+                  panel:(document.getElementById('effort-panel')||{}).innerText||'',arrows:fam,
+                  no_model:Object.values(st).filter(x=>x.kind==='no_model').length}})()"""
+
+            def snap16(png: str, tag: str):
+                nonlocal ok16
+                time.sleep(0.4)
+                st = c.js(state_js)
+                st["panel"] = st["panel"][:400]
+                c.shot(a.out / png)
+                shots.append(png)
+                states[tag] = st
+                return st
+
+            # a: full draw, engineering look (flat colour map); b: the same in the realistic look (tinted PBR)
+            c.js("(()=>{const S=PX2V.S;const d=S.payload.samples.map((x,i)=>[x,i]).filter(([x])=>x.phase==='draw');PX2V.setSample(d[d.length-1][1]);return true})()")
+            st = snap16("16a_full_draw_engineering.png", "full_draw_engineering")
+            ok16 = ok16 and st["phase"] == "draw" and st["cam"]["kind"] == "value" and st["arrows"].get("hand", 0) == 1
+            c.click_el("[data-look='realistic']")
+            st = snap16("16b_full_draw_realistic.png", "full_draw_realistic")
+            ok16 = ok16 and st["look"] == "realistic" and st["cam"]["kind"] == "value"
+            # c: 154 gr (reference button, a real click), peak of this shot, at the stop-peak sample, cam selected
+            c.click_el("#bolt-refs button[data-gr='154']")
+            c.wait("!PX2V.shot.pending && PX2V.S.payload.shot.bolt_gr===154", timeout=300)
+            c.js("PX2V.setEffortMode('peak')")
+            c.js("(()=>{const S=PX2V.S;const u=S.payload.effort.peaks.cams.at.u;let b=0;S.payload.samples.forEach((x,i)=>{if(Math.abs(x.u-u)<Math.abs(S.payload.samples[b].u-u))b=i});PX2V.setSample(b);PX2V.select(S.parts.find(p=>p.product==='LeftCam').node);return true})()")
+            c.js("PX2V.fitSelected('iso', 70)")
+            st = snap16("16c_stop_peak_154gr_cam.png", "stop_peak_154gr")
+            ok16 = ok16 and st["bolt_gr"] == 154 and st["mode"] == "peak" and abs(st["cam"]["u"] - st["peak_cams"]["u"]) < 1e-12 and "cam_post_root" in st["peak_cams"]["row"]
+            # d: dry fire at EA 1200 (the EA select and the dry-fire switch), peak of this shot: the cam over 1
+            c.js("(()=>{const e=document.getElementById('ea-kn');e.value='1200';e.dispatchEvent(new Event('change',{bubbles:true}));return true})()")
+            c.wait("!PX2V.shot.pending && PX2V.S.payload.shot.ea_kN===1200", timeout=300)
+            c.click_el("#dry-fire")
+            c.wait("!PX2V.shot.pending && PX2V.S.payload.shot.mode==='dry_fire' && PX2V.S.payload.shot.ea_kN===1200", timeout=300)
+            c.js("(()=>{const S=PX2V.S;const u=S.payload.effort.peaks.cams.at.u;let b=0;S.payload.samples.forEach((x,i)=>{if(Math.abs(x.u-u)<Math.abs(S.payload.samples[b].u-u))b=i});PX2V.setSample(b);PX2V.select(S.parts.find(p=>p.product==='LeftCam').node);return true})()")
+            c.js("PX2V.fitSelected('iso', 70)")
+            st = snap16("16d_dryfire_ea1200_cam_over.png", "dryfire_ea1200")
+            ok16 = ok16 and st["shot"] == "dry_fire" and st["ea_kN"] == 1200 and st["cam"]["u"] > 1 and st["cam"]["colour"] == "#e8112d"
+            # e: a no-model part selected (BoltGuide), now mode, trigger pull (latch contacts and the finger arrow)
+            c.js("PX2V.setEffortMode('now')")
+            c.js("(()=>{const S=PX2V.S;const t=S.payload.samples.map((x,i)=>[x,i]).filter(([x])=>x.phase==='trigger_pull');PX2V.setSample(t[Math.floor(t.length/2)][1]);PX2V.select(S.parts.find(p=>p.product==='BoltGuide').node);return true})()")
+            c.js("PX2V.fitSelected('iso', 70)")
+            st = snap16("16e_no_model_part_selected.png", "no_model_selected")
+            ok16 = ok16 and st["sel"]["kind"] == "no_model" and "no model" in st["panel"] and st["arrows"].get("latch", 0) == 2 and st["arrows"].get("finger", 0) == 1
+            errs = c.js(f"PX2V.S.consoleErrors.slice({e0})")
+            ok16 = ok16 and errs == []
+            step("16 effort colours: full draw (engineering, realistic), 154 gr stop peak, dry fire EA 1200 over 1, no-model part; every force family",
+                 ok16, states=states, console_errors=errs, png=shots)
         c.ws.close()
     except Exception as exc:  # report, never hide
         ok_all = False

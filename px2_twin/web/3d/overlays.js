@@ -134,6 +134,23 @@ export const FORCE_COLOURS = {
 export const FORCE_COLOUR_OTHER = 0xff2d55;
 export const NOT_SIM_COLOUR = 0xf5a524; // amber: mirrored / held / adapter (assumed), as the dashed lines
 
+// TWIN-10: force families, each with its own toggle (one scale for all). First match on the force id wins.
+export const FORCE_FAMILIES = [
+  { key: "string", label: "String and cable tensions", re: /^(string|cable)_tension_/ },
+  { key: "tip", label: "Limb-tip loads (tip on limb)", re: /^tip_on_limb_/ },
+  { key: "axle", label: "Axle loads (cam on its pin, strings on the axle)", re: /^(pin_load|strings_on_axle)_/ },
+  { key: "hook_nut", label: "Hook and nut loads (string on hooks, string on nut)", re: /^string_on_(hooks|nut)$|^string on hook/ },
+  { key: "latch", label: "Latch contacts (nut-sear, sear-trigger)", re: /^(nut_sear|sear_trigger)$|^N (nut-sear|sear-trigger)/ },
+  { key: "slot", label: "Slot normals and friction (carriage pins)", re: /_pin_slot_(normal|friction)$/ },
+  { key: "midarm", label: "Midarm force", re: /^midarm_on_carriage$/ },
+  { key: "hand", label: "Hand on the lever", re: /^hand_on_lever$/ },
+  { key: "finger", label: "Trigger finger", re: /^trigger_finger$/ },
+];
+export const OTHER_FAMILY = { key: "other", label: "Other forces" };
+export function familyOf(key) {
+  return (FORCE_FAMILIES.find((f) => f.re.test(key)) || OTHER_FAMILY).key;
+}
+
 // Legend value: the 1-2-5 round force whose arrow is closest to 40 mm at this scale.
 export function legendFor(scale) {
   let best = null;
@@ -239,7 +256,7 @@ export function registerDefaultOverlays(reg) {
     available: (ctx) =>
       !ctx.frame
         ? { ok: false, reason: "no simulation frame at this time" }
-        : ctx.frame.forces?.length
+        : ctx.frame.forces?.length || ctx.extraForces?.length
           ? { ok: true }
           : { ok: false, reason: `no force with a point and a direction in ${ctx.frame.note || `${ctx.frame.sim} sample ${ctx.frame.sample}`}` },
     // Geometry from ctx.drawFrame (blended between samples while playing); values from
@@ -248,7 +265,9 @@ export function registerDefaultOverlays(reg) {
       const scale = ctx.forceScale || DEFAULT_FORCE_SCALE;
       const df = ctx.drawFrame || ctx.frame;
       const near = Object.fromEntries(ctx.frame.forces.map((f) => [f.key, f]));
+      const off = ctx.forceFamiliesOff || new Set();
       for (const f of df.forces) {
+        if (off.has(familyOf(f.key))) continue;
         const n = near[f.key] || f;
         const drawN = f.drawN ?? f.N;
         const len = Math.abs(drawN) * scale;
@@ -269,6 +288,27 @@ export function registerDefaultOverlays(reg) {
           api.addLabel(tip.toArray(), forceLabel(n), `force${simBasis ? "" : " derived"}`);
         }
       }
+      // TWIN-10: arrows the frame's forces do not carry, same scale: the latch contact normals (contacts with a
+      // point and a normal) and the arrows the viewer places for value-only forces (hand, finger: ctx.extraForces,
+      // marked "placed by the viewer"). In their own sub-group so the frame-force count stays the frame's.
+      const extra = new THREE.Group();
+      extra.name = "force-extra";
+      for (const x of ctx.extraForces || []) {
+        if (off.has(x.family)) continue;
+        const len = Math.abs(x.N) * scale;
+        if (len < MIN_ARROW_MM) continue;
+        const simBasis = !x.basis || x.basis === "sim" || x.basis === "derived";
+        const col = x.placed ? NOT_SIM_COLOUR : simBasis ? FORCE_COLOURS[x.on] ?? FORCE_COLOUR_OTHER : NOT_SIM_COLOUR;
+        const a = forceArrow(x.at_B, x.dir_B, len, col, simBasis && !x.placed ? 1 : 0.7);
+        a.name = `force:${x.key}`;
+        a.userData = { ...a.userData, extraKey: x.key, family: x.family, N: x.N, basis: x.basis || "sim", colour: col, placed: !!x.placed, label: x.label };
+        extra.add(a);
+        if (ctx.pinnedForce === x.key) {
+          const tip = new THREE.Vector3(...x.at_B).addScaledVector(new THREE.Vector3(...x.dir_B).normalize(), len);
+          api.addLabel(tip.toArray(), x.label, "force derived");
+        }
+      }
+      api.group.add(extra);
       // legend arrow next to the 50 mm scale bar, same scale
       const lg = legendFor(scale);
       const z = ctx.groundZ ?? -210;
@@ -355,13 +395,17 @@ export function registerDefaultOverlays(reg) {
     onToggle: (on) => document.body.classList.toggle("hide-prov", !on),
   });
 
+  // TWIN-10: effort colours. The page paints the CAD parts (effort.js) from the twin answer's effort block; the
+  // overlay is available only where the answer carries one (a twin build, ?build=...).
   reg.register({
     key: "stress",
-    label: "Stress / pressure colouring",
-    available: () => ({
-      ok: false,
-      reason: "no per-part stress or pressure field in the cycle contract yet (VIS-04, needs CORE-04 fields)",
-    }),
+    label: "Effort colours (stress / allowable)",
+    defaultOn: true,
+    available: (ctx) =>
+      ctx.effort
+        ? { ok: true }
+        : { ok: false, reason: "no effort in this answer: effort colours need a twin build (open with ?build=p2_pick); the preset contract carries no stress field" },
     update: () => {},
+    onToggle: (on, ctx) => ctx.onEffort?.(on),
   });
 }

@@ -17,6 +17,9 @@ Three tables, all here and all returned in the answer so the viewer and the test
 Rule 3 (no model, no colour): every modelled part appears in every sample; when none of its rows has a value there it
 has ``u = None`` with ``why`` ("phase": no row valid in this phase; "load": the driving loads are absent). Parts with
 no row are only in ``no_model`` and never in a sample.
+
+TWIN-10: ``sample_rows[i]`` gives every row evaluated at sample i (active and reference rows, the same ``row_value``
+as ``utilisation``), so the viewer's part panel lists each row's stress without computing one.
 """
 
 from __future__ import annotations
@@ -26,7 +29,7 @@ from typing import Any, Iterable
 
 from px2_twin.effort import all_rows, parts_without_model, row_value, utilisation
 
-EFFORT_TIMELINE_VERSION = "1.0.0"  # TWIN-8
+EFFORT_TIMELINE_VERSION = "1.1.0"  # TWIN-8; 1.1.0 TWIN-10: sample_rows (every row's value per sample)
 
 # (load name, kind, id, field, note). kind: scalar (sample.scalars[id].value), force (sample.forces[id=..].value_N),
 # contact (sample.contacts[id=..].normal_force_N, only where the sim evaluated it).
@@ -160,6 +163,18 @@ def _evaluate(rows: list[dict], loads: dict[str, dict]) -> dict[str, dict]:
     return out
 
 
+def _row_values(rows: list[dict], loads: dict[str, dict]) -> dict[str, dict]:
+    """TWIN-10: {row id: {u, stress, load_value}} of every row (active and reference) evaluated at one sample, for the
+    viewer's part panel. The same ``row_value`` as ``utilisation``; a row with no value there is left out."""
+    vals = {k: v["value"] for k, v in loads.items()}
+    out = {}
+    for r in rows:
+        v = row_value(r, vals)
+        if v["stress"] is not None:
+            out[r["id"]] = {"u": v["u"], "stress": v["stress"], "load_value": v["load_value"]}
+    return out
+
+
 def rows_table(rows: Iterable[dict]) -> list[dict]:
     """The effort rows as sent: every field but the test-only ``derive`` spec, plus where each row is evaluated."""
     out = []
@@ -179,6 +194,7 @@ def effort_block(payload: dict, rows: list[dict] | None = None) -> dict:
     by_phase = {ph: [r for r, phases, _p, _w in placed if ph in phases] for ph in ALL_PHASES}
 
     samples: list[dict] = []
+    sample_rows: list[dict] = []
     peaks: dict[str, dict] = {}
 
     def keep(part: str, e: dict, at: dict) -> None:
@@ -201,6 +217,7 @@ def effort_block(payload: dict, rows: list[dict] | None = None) -> dict:
             eff[part] = e
             keep(part, e, {"kind": "sample", "index": i, "u": s["u"], "phase": s["phase"], "segment": s["segment"]})
         samples.append(eff)
+        sample_rows.append(_row_values(ph_rows, loads))
 
     points = []
     for pr in payload.get("point_results", []):
@@ -232,6 +249,7 @@ def effort_block(payload: dict, rows: list[dict] | None = None) -> dict:
         "rows_without_load": sorted(r["id"] for r in rows if r.get("active", True) and r["load"] not in fed),
         "no_model": parts_without_model(include_hand_rows=True),
         "samples": samples,
+        "sample_rows": sample_rows,
         "points": points,
         "peaks": peaks,
         "governing": None if gov is None else {"part": gov[0], **gov[1]},

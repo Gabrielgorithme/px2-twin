@@ -445,7 +445,7 @@ function v1Frame(s, i, n, seg) {
   const contacts = [];
   for (const c of s.contacts || []) {
     if (!c.active || !isVec3(c.point_B)) continue;
-    contacts.push({ key: c.id, at_B: c.point_B, normal_B: c.normal_B, N: c.normal_force_N, sim: c.source, prov: c.provenance, basis: c.basis, evaluated: c.evaluated });
+    contacts.push({ key: c.id, on: c.normal_on, at_B: c.point_B, normal_B: c.normal_B, N: c.normal_force_N, sim: c.source, prov: c.provenance, basis: c.basis, evaluated: c.evaluated });
   }
   return {
     idx: i,
@@ -593,7 +593,7 @@ export function loadTwinTimeline(req, onWait, fetchFn = fetch) {
   return fetchTwin("/api/twin/timeline", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...req, ...TWIN_REQUEST }),
+    body: JSON.stringify({ ...req, ...TWIN_REQUEST, effort: true }), // TWIN-10: the effort block (TWIN-8, opt-in)
   }, onWait, fetchFn);
 }
 

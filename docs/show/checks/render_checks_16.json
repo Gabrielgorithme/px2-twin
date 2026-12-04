@@ -1,0 +1,250 @@
+{
+ "base": "http://127.0.0.1:57029",
+ "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+ "window": [
+  1600,
+  1000
+ ],
+ "lite": false,
+ "backend": "swiftshader",
+ "cpu_load_pct_start": 7,
+ "steps": [
+  {
+   "step": "16 effort colours: full draw (engineering, realistic), 154 gr stop peak, dry fire EA 1200 over 1, no-model part; every force family",
+   "pass": true,
+   "t_s": 31.4,
+   "page": "visible",
+   "tabs": 1,
+   "states": {
+    "full_draw_engineering": {
+     "idx": 91,
+     "phase": "draw",
+     "mode": "now",
+     "look": "engineering",
+     "shot": "bolt",
+     "bolt_gr": 250,
+     "ea_kN": 300,
+     "selected": null,
+     "cam": {
+      "kind": "value",
+      "colour": "#433a81",
+      "u": 0.1681433503240874,
+      "part": "cams",
+      "row": "cam_h1_boss_root",
+      "over": false,
+      "tag": "u 0.17"
+     },
+     "sel": null,
+     "peak_cams": {
+      "u": 0.5249864079650713,
+      "row": "cam_post_root"
+     },
+     "panel": "",
+     "arrows": {
+      "strings_on_axle_left": 1,
+      "strings_on_axle_right": 1,
+      "string_tension_left": 1,
+      "string_tension_right": 1,
+      "cable_tension_left": 1,
+      "cable_tension_right": 1,
+      "pin_load_left": 1,
+      "pin_load_right": 1,
+      "tip_on_limb_left": 1,
+      "tip_on_limb_right": 1,
+      "string_on_hooks": 1,
+      "midarm_on_carriage": 1,
+      "front_pin_slot_normal": 1,
+      "front_pin_slot_friction": 1,
+      "rear_pin_slot_normal": 1,
+      "rear_pin_slot_friction": 1,
+      "hand": 1
+     },
+     "no_model": 139
+    },
+    "full_draw_realistic": {
+     "idx": 91,
+     "phase": "draw",
+     "mode": "now",
+     "look": "realistic",
+     "shot": "bolt",
+     "bolt_gr": 250,
+     "ea_kN": 300,
+     "selected": null,
+     "cam": {
+      "kind": "value",
+      "colour": "#433a81",
+      "u": 0.1681433503240874,
+      "part": "cams",
+      "row": "cam_h1_boss_root",
+      "over": false,
+      "tag": "u 0.17"
+     },
+     "sel": null,
+     "peak_cams": {
+      "u": 0.5249864079650713,
+      "row": "cam_post_root"
+     },
+     "panel": "",
+     "arrows": {
+      "strings_on_axle_left": 1,
+      "strings_on_axle_right": 1,
+      "string_tension_left": 1,
+      "string_tension_right": 1,
+      "cable_tension_left": 1,
+      "cable_tension_right": 1,
+      "pin_load_left": 1,
+      "pin_load_right": 1,
+      "tip_on_limb_left": 1,
+      "tip_on_limb_right": 1,
+      "string_on_hooks": 1,
+      "midarm_on_carriage": 1,
+      "front_pin_slot_normal": 1,
+      "front_pin_slot_friction": 1,
+      "rear_pin_slot_normal": 1,
+      "rear_pin_slot_friction": 1,
+      "hand": 1
+     },
+     "no_model": 139
+    },
+    "stop_peak_154gr": {
+     "idx": 234,
+     "phase": "after_shot",
+     "mode": "peak",
+     "look": "realistic",
+     "shot": "bolt",
+     "bolt_gr": 154,
+     "ea_kN": 300,
+     "selected": "LeftCam#1",
+     "cam": {
+      "kind": "value",
+      "colour": "#7bd150",
+      "u": 0.8014777287667134,
+      "part": "cams",
+      "row": "cam_post_root",
+      "over": false,
+      "tag": "u 0.80"
+     },
+     "sel": {
+      "kind": "value",
+      "colour": "#7bd150",
+      "u": 0.8014777287667134,
+      "part": "cams",
+      "row": "cam_post_root",
+      "over": false,
+      "tag": "u 0.80"
+     },
+     "peak_cams": {
+      "u": 0.8014777287667134,
+      "row": "cam_post_root"
+     },
+     "panel": "Effort\nu 0.80 governing cams \u00b7 cam_post_root (peak of this shot)\ncams \u00b7 shot_dynamics run maxima (after_shot) \u00b7 check: load at peak \u00b7 stress / allowable = u\nprimary post R4.0: post root (von Mises, root fillet), root R0.2 as drawn\nTp_N 668.4 N \u00b7 403.1 MPa / 503.0 MPa = 0.80\ndocs/as_size/cam_post_fe_r02.json simulated (3D TET10 FE, assumed model)\nprimary post R4.0: post root (von Mises, root fillet",
+     "arrows": {
+      "string_tension_left": 1,
+      "string_tension_right": 1,
+      "cable_tension_left": 1,
+      "cable_tension_right": 1,
+      "pin_load_left": 1,
+      "pin_load_right": 1,
+      "tip_on_limb_left": 1,
+      "tip_on_limb_right": 1
+     },
+     "no_model": 139
+    },
+    "dryfire_ea1200": {
+     "idx": 228,
+     "phase": "after_shot",
+     "mode": "peak",
+     "look": "realistic",
+     "shot": "dry_fire",
+     "bolt_gr": null,
+     "ea_kN": 1200,
+     "selected": "LeftCam#1",
+     "cam": {
+      "kind": "value",
+      "colour": "#e8112d",
+      "u": 2.318795967427214,
+      "part": "cams",
+      "row": "cam_post_root",
+      "over": true,
+      "tag": "u 2.32"
+     },
+     "sel": {
+      "kind": "value",
+      "colour": "#e8112d",
+      "u": 2.318795967427214,
+      "part": "cams",
+      "row": "cam_post_root",
+      "over": true,
+      "tag": "u 2.32"
+     },
+     "peak_cams": {
+      "u": 2.318795967427214,
+      "row": "cam_post_root"
+     },
+     "panel": "Effort\nu 2.32 governing cams \u00b7 cam_post_root over the allowable (peak of this shot)\ncams \u00b7 shot_dynamics run maxima (launch) \u00b7 check: load at peak \u00b7 stress / allowable = u\nprimary post R4.0: post root (von Mises, root fillet), root R0.2 as drawn\nTp_N 1933.9 N \u00b7 1166.4 MPa / 503.0 MPa = 2.32\ndocs/as_size/cam_post_fe_r02.json simulated (3D TET10 FE, assumed model)\nprimary post R4.0: post root (von M",
+     "arrows": {},
+     "no_model": 139
+    },
+    "no_model_selected": {
+     "idx": 197,
+     "phase": "trigger_pull",
+     "mode": "now",
+     "look": "realistic",
+     "shot": "dry_fire",
+     "bolt_gr": null,
+     "ea_kN": 1200,
+     "selected": "BoltGuide#1",
+     "cam": {
+      "kind": "value",
+      "colour": "#365d8d",
+      "u": 0.292205553269297,
+      "part": "cams",
+      "row": "cam_h1_boss_root",
+      "over": false,
+      "tag": "u 0.29"
+     },
+     "sel": {
+      "kind": "no_model",
+      "colour": "#8a8f98",
+      "group": "BoltGuide",
+      "tag": "no model"
+     },
+     "peak_cams": {
+      "u": 2.318795967427214,
+      "row": "cam_post_root"
+     },
+     "panel": "Effort\nno model BoltGuide\n\nWhy grey: no load path worth a model now (TWIN-PLAN section 5)\n\nWhat it would take: a stress model per unit of a load the twin answer carries (a hand formula or an FE result from a handoff, as a row with its source, limit and tag in px2_twin/effort), then this part is coloured.",
+     "arrows": {
+      "string_on_nut": 1,
+      "strings_on_axle_left": 1,
+      "strings_on_axle_right": 1,
+      "string_tension_left": 1,
+      "string_tension_right": 1,
+      "cable_tension_left": 1,
+      "cable_tension_right": 1,
+      "pin_load_left": 1,
+      "pin_load_right": 1,
+      "tip_on_limb_left": 1,
+      "tip_on_limb_right": 1,
+      "latch": 2,
+      "finger": 1
+     },
+     "no_model": 139
+    }
+   },
+   "console_errors": [],
+   "png": [
+    "16a_full_draw_engineering.png",
+    "16b_full_draw_realistic.png",
+    "16c_stop_peak_154gr_cam.png",
+    "16d_dryfire_ea1200_cam_over.png",
+    "16e_no_model_part_selected.png"
+   ]
+  }
+ ],
+ "focus_emulation": true,
+ "profile_removed": true,
+ "pass": true,
+ "cpu_load_pct_end": 12,
+ "elapsed_s": 35.2
+}
