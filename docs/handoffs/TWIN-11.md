@@ -109,8 +109,8 @@ therefore left the browser, its GPU process and its renderers running (6.5 GB of
 - The test servers leaked the same way: the venv's `python.exe` is a launcher that starts a base-python child, and
   `srv.terminate()` stops only the launcher (two orphaned uvicorn, 0.9 GB, 12-04).
   - `headless_dump.kill_tree(proc)` kills the process and all its children, recursively.
-  - It is called in the `finally` of the five test files and of `render_checks.py` (`server_procs_killed` in the
-    JSON).
+  - It is called in the `finally` of the shared test server (`px2_twin/web/3d/conftest.py`, below) and of
+    `render_checks.py` (`server_procs_killed` in the JSON).
   - It does nothing if the process already exited, since Windows may have reused its pid.
 
 - **Verified (12-04, measured):**
@@ -123,6 +123,28 @@ therefore left the browser, its GPU process and its renderers running (6.5 GB of
   against about 10 s when the PC is idle. This branch does not change the server.
   - The same test, unchanged but with the browser given 900 s, passes every assertion in 343 s.
   - The 240 s limit was not changed (rule 6).
+
+## Targeted run time (rework after "targeted tests timeout", 12-04)
+
+The orchestrator runs the targeted tests (`tests/test_line_endings.py tests/test_api.py px2_twin/web/3d`) with a
+900 s limit. Each browser test started its own app server, so one run warmed p2_pick six times and solved the
+override run twice. On a loaded PC that went past 900 s.
+
+- **One app server for the folder:** `px2_twin/web/3d/conftest.py`, the session fixture `twin_server`. It starts
+  one uvicorn, waits for p2_pick to warm and kills the server's whole tree at the end. `test_viewer3d`,
+  `test_animate`, `test_shot`, `test_effort` (both builds; `wait_build` warms p2_pick_strbal on the same server) and
+  `test_twin11` use it.
+- **The override run is solved before the browser starts:** `headless_dump.warm_run` posts the page's own first
+  request (`/api/run`, cad_baseline + limb width 22). It is used in `test_viewer3d`'s self-test and in its 390 px
+  twin. The engine caches the run, so the 240 s browser limit now covers the page and not a cold solve.
+  `test_animate` already did this for its payload.
+- Pages, virtual-time budgets, browser limits and assertions are unchanged (rule 6).
+
+| run (measured, 12-04, other worktrees busy, CPU about 50 %) | wall time | slowest test |
+|---|---|---|
+| before: one server per test | 784 s, 52 passed | `test_viewer_selftest_in_headless_browser` 243 s (limit 240 s) |
+| one shared server | 475 s, 52 passed | `test_animate` setup 102 s (cad_baseline cycle, cold) |
+| one shared server + `warm_run` | 471 s, 52 passed | `test_animate` setup 95 s; `test_viewer_selftest_in_headless_browser` 41 s (limit 240 s) |
 
 ## Decisions
 
@@ -146,6 +168,12 @@ therefore left the browser, its GPU process and its renderers running (6.5 GB of
 6. **Browser and server clean-up reuses TWIN-UI's `browser_life.py` unchanged.** The `--dump-dom` helper is a separate module, so
    the two branches never edit the same file. Alternative: add the helper to `browser_life.py`, which would conflict
    at merge.
+
+7. **One shared app server for the viewer's browser tests, rather than a longer limit or fewer tests.** The 900 s
+   targeted limit is the orchestrator's (read-only), and the tests' own limits stay as they are (rule 6). The 390 px
+   runs are acceptance. The servers were six copies of the same warm-up. Alternatives: run the pages in parallel
+   (SwiftShader pages compete for the CPU, and timing-sensitive self-tests could turn flaky), or drop the 390 px
+   repeats (they are acceptance).
 
 ## Still missing / for TWIN-UI
 

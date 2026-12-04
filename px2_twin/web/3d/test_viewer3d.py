@@ -11,11 +11,8 @@ from __future__ import annotations
 import copy
 import json
 import re
-import socket
 import subprocess
 import sys
-import time
-import urllib.request
 from pathlib import Path
 
 import pytest
@@ -23,7 +20,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
-from headless_dump import dump_dom, kill_tree  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
+from headless_dump import dump_dom, warm_run  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 
 from tools import mesh_pipeline as mp  # noqa: E402
 
@@ -225,32 +222,16 @@ OVERRIDE_Q = "%7B%22limbs_strings.limb_width_mm%22%3A22%7D"  # {"limbs_strings.l
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
-def test_viewer_selftest_in_headless_browser(tmp_path):
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
-    srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1",
-                            "--port", str(port)], cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    try:
-        t0 = time.time()
-        while True:
-            try:
-                urllib.request.urlopen(f"http://127.0.0.1:{port}/web/3d/index.html", timeout=2)
-                break
-            except Exception:
-                if time.time() - t0 > 60:
-                    raise
-                time.sleep(0.3)
-        out = dump_dom(
-            [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
-             # no account sign-in, sync or extensions in the throw-away profile (render_checks.py docstring)
-             "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
-             f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=60000",
-             "--dump-dom", f"http://127.0.0.1:{port}/web/3d/index.html?selftest=1&overrides={OVERRIDE_Q}"],
-            tmp_path / "prof", timeout=240,
-        )
-    finally:
-        kill_tree(srv)
+def test_viewer_selftest_in_headless_browser(tmp_path, twin_server):
+    warm_run(twin_server, OVERRIDE_Q)  # the page's first request, solved before its browser starts
+    out = dump_dom(  # the folder's one app server (conftest.py)
+        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+         # no account sign-in, sync or extensions in the throw-away profile (render_checks.py docstring)
+         "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
+         f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=60000",
+         "--dump-dom", f"{twin_server}/web/3d/index.html?selftest=1&overrides={OVERRIDE_Q}"],
+        tmp_path / "prof", timeout=240,
+    )
     m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)
     assert m and m.group(1).strip(), "self-test did not run (viewer failed to load?)"
     res = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&"))

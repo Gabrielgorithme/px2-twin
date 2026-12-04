@@ -14,10 +14,7 @@ from __future__ import annotations
 import json
 import math
 import re
-import socket
-import subprocess
 import sys
-import time
 import urllib.request
 from pathlib import Path
 
@@ -26,7 +23,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
-from headless_dump import dump_dom, kill_tree  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
+from headless_dump import dump_dom  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 
 from px2_twin.core.cycle import RigidPose, place_rigid  # noqa: E402
 
@@ -139,42 +136,25 @@ def _v1_request() -> dict:
 
 
 @pytest.fixture(scope="module")
-def page_run(tmp_path_factory):
+def page_run(tmp_path_factory, request):
     if BROWSER is None:
         pytest.skip("no Edge/Chrome for the headless self-test")
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
-    base = f"http://127.0.0.1:{port}"
-    srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1", "--port",
-                            str(port)], cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    try:
-        t0 = time.time()
-        while True:
-            try:
-                urllib.request.urlopen(f"{base}/web/3d/index.html", timeout=2)
-                break
-            except Exception:
-                if time.time() - t0 > 60:
-                    raise
-                time.sleep(0.3)
-        # the payload the page loads by default (cad_baseline, no overrides); also warms the engine cache
-        body = json.dumps({"preset": "cad_baseline", "overrides": {}, **_v1_request()}).encode()
-        req = urllib.request.Request(f"{base}/api/cycle", data=body, headers={"Content-Type": "application/json"})
-        payload = json.loads(urllib.request.urlopen(req, timeout=600).read())
-        n = len(payload["samples"])
-        gap = [i for i, s in enumerate(payload["samples"]) if "cam_left" not in s["poses"]]
-        picks = sorted(set(range(0, n, 12)) | {n - 1} | set(gap[:1] + gap[len(gap) // 2:len(gap) // 2 + 1] + gap[-1:]))
-        prof = tmp_path_factory.mktemp("prof")
-        out = dump_dom(
-            [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-sync",
-             "--disable-extensions", "--disable-features=msImplicitSignin", f"--user-data-dir={prof}",
-             "--window-size=1400,900", "--virtual-time-budget=60000", "--dump-dom",
-             f"{base}/web/3d/index.html?selftest=anim&anim_samples={','.join(map(str, picks))}"],
-            prof, timeout=400,
-        )
-    finally:
-        kill_tree(srv)
+    base = request.getfixturevalue("twin_server")  # the folder's one app server (conftest.py)
+    # the payload the page loads by default (cad_baseline, no overrides); also warms the engine cache
+    body = json.dumps({"preset": "cad_baseline", "overrides": {}, **_v1_request()}).encode()
+    req = urllib.request.Request(f"{base}/api/cycle", data=body, headers={"Content-Type": "application/json"})
+    payload = json.loads(urllib.request.urlopen(req, timeout=600).read())
+    n = len(payload["samples"])
+    gap = [i for i, s in enumerate(payload["samples"]) if "cam_left" not in s["poses"]]
+    picks = sorted(set(range(0, n, 12)) | {n - 1} | set(gap[:1] + gap[len(gap) // 2:len(gap) // 2 + 1] + gap[-1:]))
+    prof = tmp_path_factory.mktemp("prof")
+    out = dump_dom(
+        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-sync",
+         "--disable-extensions", "--disable-features=msImplicitSignin", f"--user-data-dir={prof}",
+         "--window-size=1400,900", "--virtual-time-budget=60000", "--dump-dom",
+         f"{base}/web/3d/index.html?selftest=anim&anim_samples={','.join(map(str, picks))}"],
+        prof, timeout=400,
+    )
     m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)
     assert m and m.group(1).strip(), "self-test did not run (viewer failed to load?)"
     res = json.loads(m.group(1).replace("&quot;", '"').replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))

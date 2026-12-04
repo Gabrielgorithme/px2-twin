@@ -17,7 +17,11 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import json
 import time
+import urllib.error
+import urllib.request
+import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -98,3 +102,34 @@ def dump_dom(args: list[str], profile: str | Path, timeout: float) -> str:
             except (subprocess.TimeoutExpired, ValueError):
                 out = out or ""
     return out or ""
+
+
+WARM_TIMEOUT_S = 600.0  # the per-test servers' warm-up limit before the shared server (conftest.py)
+
+
+def wait_build(base: str, build: str, timeout: float = WARM_TIMEOUT_S, srv: subprocess.Popen | None = None) -> None:
+    """Wait until the app server at ``base`` answers run_info for ``build`` (asking warms it in the background)."""
+    t0 = time.time()
+    while True:
+        try:
+            with urllib.request.urlopen(f"{base}/api/twin/run_info?build={build}", timeout=30) as r:
+                if r.status == 200:
+                    return
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
+            pass
+        if srv is not None and srv.poll() is not None:
+            raise RuntimeError(f"app server exited with code {srv.returncode}")
+        if time.time() - t0 > timeout:
+            raise TimeoutError(f"{build} did not warm")
+        time.sleep(2.0)
+
+
+def warm_run(base: str, overrides_q: str, preset: str = "cad_baseline", timeout: float = 900.0) -> None:
+    """Solve the run a ``?overrides=<overrides_q>`` page asks for first (viewer.js: POST /api/run {preset, overrides})
+    before its browser starts, as test_animate does for its payload. The engine caches it, so a self-test's browser
+    limit covers the page and not a cold solve (that solve alone took 396 s on a loaded PC, TWIN-11 handoff)."""
+    body = json.dumps({"preset": preset, "overrides": json.loads(urllib.parse.unquote(overrides_q))}).encode()
+    req = urllib.request.Request(f"{base}/api/run", data=body, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        if r.status != 200:
+            raise RuntimeError(f"/api/run answered {r.status}")

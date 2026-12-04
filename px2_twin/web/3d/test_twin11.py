@@ -14,12 +14,8 @@ from __future__ import annotations
 
 import json
 import re
-import socket
 import subprocess
 import sys
-import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 import pytest
@@ -29,7 +25,7 @@ V3D = REPO / "px2_twin" / "web" / "3d"
 WEB = REPO / "px2_twin" / "web"
 sys.path.insert(0, str(V3D))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
-from headless_dump import dump_dom, kill_tree  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
+from headless_dump import dump_dom, warm_run  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 
 from test_shot import BROWSER  # noqa: E402  (same browsers as TWIN-9)
 
@@ -100,30 +96,11 @@ def test_polish_computes_no_physics():
 
 # ------------------------------------------------------------------ in the browser
 @pytest.fixture(scope="module")
-def server():
+def server(request):
+    """The folder's one app server (conftest.py), p2_pick warm."""
     if BROWSER is None:
         pytest.skip("no Edge/Chrome for the headless self-test")
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
-    base = f"http://127.0.0.1:{port}"
-    srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1",
-                            "--port", str(port)], cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    try:
-        t0 = time.time()
-        while True:  # the server warms p2_pick in the background (TWIN-6)
-            try:
-                with urllib.request.urlopen(f"{base}/api/twin/run_info?build=p2_pick", timeout=30) as r:
-                    if r.status == 200:
-                        break
-            except (urllib.error.URLError, ConnectionError, TimeoutError):
-                pass
-            if time.time() - t0 > 600:
-                raise TimeoutError("p2_pick did not warm")
-            time.sleep(2.0)
-        yield base
-    finally:
-        kill_tree(srv)
+    return request.getfixturevalue("twin_server")
 
 
 def page_selftest(base: str, tmp_path: Path, query: str, size: tuple[int, int], budget_ms: int = 180000) -> dict:
@@ -151,6 +128,7 @@ def test_polish_selftest(server, tmp_path, size):
 
 def test_viewer_selftest_at_390(server, tmp_path):
     """test_viewer3d's in-page self-test and its pass criteria, at 390 x 844."""
+    warm_run(server, OVERRIDE_Q)  # the page's first request, solved before its browser starts (as test_viewer3d)
     res = page_selftest(server, tmp_path, f"selftest=1&overrides={OVERRIDE_Q}", PHONE, 60000)
     assert res["parts_loaded"] == res["parts_in_manifest"] == 191
     assert res["frames_total"] == res["frames_expected"]

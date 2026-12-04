@@ -14,12 +14,7 @@ from __future__ import annotations
 
 import json
 import re
-import socket
-import subprocess
 import sys
-import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 import pytest
@@ -29,40 +24,22 @@ sys.path.insert(0, str(REPO))
 V3D = REPO / "px2_twin" / "web" / "3d"
 sys.path.insert(0, str(V3D))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
-from headless_dump import dump_dom, kill_tree  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
+from headless_dump import dump_dom, wait_build  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 
 from test_shot import BROWSER  # noqa: E402  (same browsers as TWIN-9)
 
 
-def run_effort_selftest(tmp_path: Path, build: str) -> dict:
-    """TWIN-9's harness (test_shot.run_shot_selftest) for any build: server, wait for the build, headless dump."""
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
-    base = f"http://127.0.0.1:{port}"
-    srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1",
-                            "--port", str(port)], cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    try:
-        t0 = time.time()
-        while True:
-            try:
-                with urllib.request.urlopen(f"{base}/api/twin/run_info?build={build}", timeout=30) as r:
-                    if r.status == 200:
-                        break
-            except (urllib.error.URLError, ConnectionError, TimeoutError):
-                pass
-            if time.time() - t0 > 600:
-                raise TimeoutError(f"{build} did not warm")
-            time.sleep(2.0)
-        out = dump_dom(
-            [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
-             "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
-             f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=180000",
-             "--dump-dom", f"{base}/web/3d/index.html?build={build}&selftest=effort"],
-            tmp_path / "prof", timeout=500,
-        )
-    finally:
-        kill_tree(srv)
+def run_effort_selftest(tmp_path: Path, base: str, build: str) -> dict:
+    """TWIN-9's harness (test_shot.run_shot_selftest) for any build: wait for the build on the running app server
+    ``base`` (the folder's one server, conftest.py ``twin_server``), headless dump."""
+    wait_build(base, build)
+    out = dump_dom(
+        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+         "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
+         f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=180000",
+         "--dump-dom", f"{base}/web/3d/index.html?build={build}&selftest=effort"],
+        tmp_path / "prof", timeout=500,
+    )
     m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)
     assert m and m.group(1).strip(), "effort self-test did not run (viewer failed to load?)"
     return json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
@@ -143,8 +120,8 @@ def _check(res: dict) -> None:
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
-def test_effort_selftest_p2_pick_strbal(tmp_path):
-    res = run_effort_selftest(tmp_path, "p2_pick_strbal")
+def test_effort_selftest_p2_pick_strbal(tmp_path, twin_server):
+    res = run_effort_selftest(tmp_path, twin_server, "p2_pick_strbal")
     _check(res)
     # acceptance: at the 154 gr stop peak the cam shows AS-SIZE's post-root utilisation, 0.75
     assert res["stop154"]["r025_text"] == "0.75"
@@ -152,7 +129,7 @@ def test_effort_selftest_p2_pick_strbal(tmp_path):
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
-def test_effort_selftest_p2_pick(tmp_path):
-    res = run_effort_selftest(tmp_path, "p2_pick")
+def test_effort_selftest_p2_pick(tmp_path, twin_server):
+    res = run_effort_selftest(tmp_path, twin_server, "p2_pick")
     _check(res)
     assert res["dry1200"]["peak"]["u"] > 1
