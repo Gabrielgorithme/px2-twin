@@ -827,11 +827,12 @@
     "CAD-SYNC"
    ],
    "tests": "",
-   "title": "Gabriel's two manual SolidWorks edits (then: run2.py done GAB-EDITS)",
+   "title": "Gabriel's manual SolidWorks edits and touch-ups, then CAD-SYNC brings them into the twin (then: run2.py done GAB-EDITS)",
    "spec": "DESIGN_LOCK section 6.",
    "acceptance": [
     "MirrorA.Cam: in MirrorComponent1 step 2, untick 'create opposite hand' for the fasteners and the 6x25 dowel, then repair Concentric1, 2, 4, 5, 6 and 7.",
-    "PlateMidarmV2: top-edge stow relief, 4.0 deg, >= 2.47 mm."
+    "PlateMidarmV2: top-edge stow relief, 4.0 deg, >= 2.47 mm.",
+    "Gabriel's touch-ups (12-04), before the next export to the twin: cosmetic ones (e.g. IgliCoating fillets), then python -m tools.cad_sync cosmetic; the Tensioner reshaped for looks, then python -m tools.cad_sync sim Tensioner (strength re-checked). The twin's 3D view is re-exported only then (no separate export before; Gabriel 12-04)."
    ]
   },
   {
