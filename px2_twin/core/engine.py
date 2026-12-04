@@ -11,6 +11,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from px2_twin.core import node_cache
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.paths import PRESETS_DIR
 from px2_twin.core.registry import SimModule, discover_sims, resolve_dag
@@ -148,12 +149,26 @@ class TwinEngine:
                 self._cache.move_to_end(key)
                 cache_hits[name] = True
             else:
-                upstream = {d: outputs[d] for d in sim.requires}
-                if sim_cal:
-                    out_model, checks = sim.run(design, cad, upstream, calibration=sim_cal)
+                # Test-suite runs only (PX2_TWIN_NODE_CACHE, see node_cache.py): the same node computed by another
+                # process of the same suite run is read instead of recomputed. Off otherwise: `shared` stays None.
+                share = node_cache.folder() is not None and node_cache.shareable(sim)
+                shared = node_cache.load(key) if share else None
+                if shared is not None:
+                    out_model, checks, out_hash = shared
                 else:
-                    out_model, checks = sim.run(design, cad, upstream)
-                out_hash = _sha256_obj(out_model.model_dump())
+                    upstream = {d: outputs[d] for d in sim.requires}
+                    try:
+                        if sim_cal:
+                            out_model, checks = sim.run(design, cad, upstream, calibration=sim_cal)
+                        else:
+                            out_model, checks = sim.run(design, cad, upstream)
+                    except BaseException:
+                        if share:
+                            node_cache.release(key)
+                        raise
+                    out_hash = _sha256_obj(out_model.model_dump())
+                    if share:
+                        node_cache.store(key, (out_model, checks, out_hash))
                 self._cache[key] = (out_model, checks, out_hash)
                 if len(self._cache) > self.max_cache_entries:
                     self._cache.popitem(last=False)

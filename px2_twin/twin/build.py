@@ -30,10 +30,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import time
 from pathlib import Path
 from typing import Any
 
+from px2_twin.core import node_cache
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import TwinEngine, _build_summary, load_preset
 from px2_twin.core.paths import PRESETS_DIR
@@ -42,7 +44,11 @@ from px2_twin.core.targets import target_checks
 
 REPO = Path(__file__).resolve().parents[2]
 BUILDS_DIR = REPO / "data" / "twin" / "builds"
-CACHE_DIR = REPO / "scratch" / "twin_cache"
+# PX2_TWIN_CACHE_DIR (run2 FASTMERGE): the merge suite gives every run its own empty folder, so a build is always
+# computed by the code under test (the key below holds the sims' version strings, not their code: in a folder that
+# outlives a code change, an edit without a version bump would be answered from the old result).
+CACHE_ENV = "PX2_TWIN_CACHE_DIR"
+CACHE_DIR = Path(os.environ.get(CACHE_ENV) or REPO / "scratch" / "twin_cache")
 BUILD_VERSION = "1.3.0"  # TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
 DATA_SUFFIXES = ("_latch_spec", "_lever_profile")  # data files next to the definitions, not builds
 
@@ -298,6 +304,8 @@ def run_build(name: str = "p2_pick", use_cache: bool = True, engine: TwinEngine 
     cad = load_snapshot(_v(defn, "cad_snapshot"))
     key = cache_key(name, defn, engine)
     path = CACHE_DIR / f"{name}_{key[:24]}.json"
+    if use_cache and os.environ.get(CACHE_ENV) and CACHE_DIR.is_dir():
+        node_cache.claim_or_wait(path)      # suite run: another test process may be computing this build right now
     if use_cache and path.exists():
         res = TwinResult.model_validate_json(path.read_text(encoding="utf-8"))
         res.cache_hits = {n: True for n in res.cache_hits}
