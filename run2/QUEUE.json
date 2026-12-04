@@ -435,6 +435,24 @@
    ]
   },
   {
+   "id": "CAD-STR",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-A3",
+    "CAD-TOOLS"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: strings and cables as external parts built from string_paths.py (no live references), virtual strings suppressed, builder kept as a tool",
+   "spec": "run2/specs/CAD-STR.md; docs/handoffs/CAD-A3.md; docs/cad/CAD-A3.md; docs/cad/CAD-A3/string_paths.py; docs/handoffs/STR-03.md section 8; DESIGN_LOCK section 6.",
+   "acceptance": [
+    "One external part per string and cable, built in its own window from string_paths.py (true lines and arcs), no external reference; lengths within 0.1 mm of STR-03 section 8.",
+    "Cord in each groove, clearances as CAD-A3 measured; virtual strings suppressed, not deleted; Load and Preload rebuild with zero new errors and nothing else moved.",
+    "docs/cad/CAD-STR/ holds the builder and a how-to to regenerate the strings after any change; handoff with ## Decisions."
+   ]
+  },
+  {
    "id": "CAD-B",
    "tier": 3,
    "mode": "auto",
@@ -741,7 +759,8 @@
    "deps": [
     "SAFE-NEW",
     "CAD-D5",
-    "CAD-TOOLS"
+    "CAD-TOOLS",
+    "CAD-STR"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: the manual safety moved forward through the trigger's front arm (SAFE-NEW option A): plate holes, detent, trigger tooth and keyhole, new bolt",
@@ -862,7 +881,8 @@
     "CAD-TOOLS",
     "CAD-FIX",
     "CAD-D5",
-    "CAD-SAFE"
+    "CAD-SAFE",
+    "CAD-STR"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: machinable internal corners on the sliders and plates (plate parts only, low priority, before CAD-Z)",
@@ -887,7 +907,8 @@
     "TIP-PIN",
     "CAD-TOOLS",
     "CAD-FIX",
-    "CAD-SAFE"
+    "CAD-SAFE",
+    "CAD-STR"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
