@@ -924,6 +924,24 @@
    ]
   },
   {
+   "id": "TWIN-1C",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "TWIN-1B",
+    "CAD-FIX"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_golden.py tests/test_gabriel_limits.py px2_twin/twin px2_twin/sims/shot_dynamics/test_sim.py",
+   "title": "Twin build on the drawn cam D's mass and inertia (read from CAD after CAD-FIX), frozen-cam definition kept for STR-03/BAL-04",
+   "spec": "run2/specs/TWIN-1C.md; docs/handoffs/TWIN-1B.md section 4; docs/handoffs/CAD-FIX.md; docs/cad/toolbox/CAD_TOOLBOX.md; DESIGN_LOCK section 6.",
+   "acceptance": [
+    "LeftCam (and MirrorLeftCam as a cross-check) mass, centre of mass and inertia about the axle axis read read-only from CAD after CAD-FIX, material reported, written to a new data/cad_exports record; the old export untouched.",
+    "p2_pick uses the drawn cam D's values; p2_pick_strbal keeps the frozen cam's and still reproduces STR-03 and BAL-04 in the tests.",
+    "docs/handoffs/TWIN-1C.md gives bolt speeds, dry-fire nock speed and loads, E_shot and every changed check, before and after."
+   ]
+  },
+  {
    "id": "TWIN-2",
    "tier": 2,
    "mode": "auto",
@@ -1036,7 +1054,8 @@
    "deps": [
     "TWIN-4",
     "TWIN-6",
-    "TWIN-1B"
+    "TWIN-1B",
+    "TWIN-1C"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_twin_api.py px2_twin/effort px2_twin/twin",
    "title": "Effort per part in every timeline sample, and the end-to-end consistency test (API numbers = sims, effort = handoffs)",
