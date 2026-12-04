@@ -51,6 +51,42 @@
       18.0
      ]
     }
+   },
+   {
+    "level": 1,
+    "n_tet": 89194,
+    "secs": 451.7,
+    "mem_GB": 1.89,
+    "brace": {
+     "root": 240.1,
+     "root_at": [
+      -201.04,
+      12.37,
+      17.9
+     ],
+     "wing": 300.0,
+     "wing_at": [
+      -203.63,
+      39.76,
+      18.0
+     ],
+     "root_change_%": 16.4
+    },
+    "rear stop": {
+     "root": 391.5,
+     "root_at": [
+      -201.04,
+      12.37,
+      17.9
+     ],
+     "wing": 271.6,
+     "wing_at": [
+      -203.12,
+      40.2,
+      18.0
+     ],
+     "root_change_%": 22.0
+    }
    }
   ],
   "O2@c|clamp": [
@@ -380,40 +416,40 @@
  },
  "margins": {
   "N4@c|clamp": {
-   "level": 0,
+   "level": 1,
    "per_kN": {
     "brace": {
-     "root": 206.2,
-     "wing": 300.9
+     "root": 240.1,
+     "wing": 300.0
     },
     "rear stop": {
-     "root": 320.8,
-     "wing": 273.2
+     "root": 391.5,
+     "wing": 271.6
     }
    },
    "MPa": {
     "root": {
-     "shot": 377.0,
-     "rear_stop": 258.0,
-     "dry_fire": 351.0
+     "shot": 439.0,
+     "rear_stop": 315.0,
+     "dry_fire": 408.0
     },
     "wing": {
-     "shot": 551.0,
-     "rear_stop": 220.0,
-     "dry_fire": 511.0
+     "shot": 549.0,
+     "rear_stop": 219.0,
+     "dry_fire": 510.0
     }
    },
    "margin": {
     "root": {
      "6061-T6": {
-      "shot": 0.73,
-      "rear_stop": 1.07,
-      "dry_fire": 0.79
+      "shot": 0.63,
+      "rear_stop": 0.88,
+      "dry_fire": 0.68
      },
      "7075-T6": {
-      "shot": 1.33,
-      "rear_stop": 1.95,
-      "dry_fire": 1.44
+      "shot": 1.14,
+      "rear_stop": 1.6,
+      "dry_fire": 1.23
      }
     },
     "wing": {
@@ -423,20 +459,20 @@
       "dry_fire": 0.54
      },
      "7075-T6": {
-      "shot": 0.91,
-      "rear_stop": 2.29,
-      "dry_fire": 0.98
+      "shot": 0.92,
+      "rear_stop": 2.3,
+      "dry_fire": 0.99
      }
     }
    },
    "largest_EA": {
     "root": {
-     "6061-T6": 150.0,
-     "7075-T6": 454.0
+     "6061-T6": 111.0,
+     "7075-T6": 366.0
     },
     "wing": {
-     "6061-T6": 77.0,
-     "7075-T6": 254.0
+     "6061-T6": 78.0,
+     "7075-T6": 256.0
     }
    }
   },
