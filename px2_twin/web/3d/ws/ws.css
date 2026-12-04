@@ -100,7 +100,8 @@ body.ws #notes div { color: var(--fg); }
 body.ws .pi-name { color: var(--acc); }
 
 /* ------------------------------------------------------------ energy and validation windows */
-.win-energy, .win-matrix { overflow: hidden; }
+.win-matrix { overflow: hidden; }
+.win-energy { overflow: hidden auto; } /* SLIDE-CHK: the slider cross-check table below the shot table scrolls when the window is short */
 .win-energy > *:not(.wshead), .win-matrix > *:not(.wshead) { margin-left: 8px; margin-right: 8px; }
 .ebar { display: flex; height: 12px; margin-top: 6px; border: 1px solid #333; gap: 0; }
 .ebar .seg { display: block; border-right: 1px solid #fff; }

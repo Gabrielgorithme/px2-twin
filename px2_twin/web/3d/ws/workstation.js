@@ -283,7 +283,7 @@ function renderStatic() {
   if (!W.P) return;
   renderHead();
   const en = $("ws-energy");
-  if (en) renderEnergy(en, W.P, W.extra.checks);
+  if (en) renderEnergy(en, W.P, W.extra.checks, W.extra.mech);
   const mx = $("ws-matrix");
   if (mx && W.extra.map) renderMatrix(mx, W.extra.map, W.P, W.extra.checks, W.extra.audits);
   const sb = (W.P.point_results || []).find((x) => x.sim === "slider_beam");

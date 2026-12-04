@@ -328,6 +328,35 @@ def test_a_every_sim_value_equals_its_sim_output(client, service, build, gr, ea,
         assert sc["value"] == want, k
 
 
+def test_a_slider_line_contacts_are_slider_beam_per_slider(client, service):
+    """SLIDE-CHK: every sample with carriage forces carries the 8 sliders, and each value is slider_beam's per_slider
+    on carriage_statics `points` at the sample's rear-pin x (exact at a native point, linear between)."""
+    p = _answer(client, "p2_pick", 250.0, 300.0)
+    res = _reference(service, "p2_pick", 250.0, 300.0)["res"]
+    path = next(x for x in res.sims["slider_beam"]["per_slider"]["paths"] if x["path"] == "points")
+    speed = res.sims["slider_beam"]["per_slider"]["speed_mps"]
+    idx = list(range(len(path["xR_B"])))
+    t = Track(idx, lambda i: path["xR_B"][i])
+    n = 0
+    for s in p["samples"]:
+        lcs = s.get("line_contacts") or []
+        has_cs = "carriage_N1_N" in s["scalars"]
+        assert bool(lcs) == has_cs, (s["u"], s["phase"])
+        if not lcs:
+            continue
+        assert len(lcs) == 8 and {c["on_pin"] for c in lcs} == {"front_pin", "rear_pin"}
+        x = s["poses"]["carriage"]["origin_B"][0]
+        for c in lcs:
+            sl = next(q for q in path["sliders"] if q["id"] == c["id"])
+            for f in ("p_peak_MPa", "p_mean_MPa", "load_N", "net_N"):
+                want, exact = t.at(x, lambda i, f=f: sl[f][i])
+                assert _same(c[f], want, exact), (c["id"], f, x)
+            assert c["pv_MPa_mps"] == pytest.approx(c["p_mean_MPa"] * speed, rel=1e-12)
+            assert "assumed" in c["source"]
+            n += 1
+    assert n > 8 * 30
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # (b), (c): effort at the shot peaks = AS-SIZE table 2 (and CAD-A's R0.2 cam figures)
 # ---------------------------------------------------------------------------------------------------------------

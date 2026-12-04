@@ -187,8 +187,11 @@ class TwinService:
                            "pin_bending_limit_MPa": lim.pin_bending_limit_MPa,
                            "provenance": "assumed (preset limits)"},
                 "rear_pin": b.defn.get("rear_pin"), "slots": slots, "cam": cam,
-                "slider_beam": {k: sb.get(k) for k in ("path_max", "rear_pin", "rear_pin_points",
-                                                       "worst_flank_peak_MPa", "evaluated_draw_mm")},
+                "slider_beam": {**{k: sb.get(k) for k in ("path_max", "rear_pin", "rear_pin_points",
+                                                          "worst_flank_peak_MPa", "evaluated_draw_mm")},
+                                # SLIDE-CHK: the per-slider result without its point series (those are in the samples)
+                                "per_slider": ({k: v for k, v in sb["per_slider"].items() if k != "paths"}
+                                               if sb.get("per_slider") else None)},
                 "source": "build_design(definition) and run_build outputs (copied, not recomputed)",
                 "provenance": "design inputs assumed or from CAD as tagged; slider_beam simulated"}
 
