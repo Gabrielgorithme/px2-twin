@@ -9,7 +9,8 @@ import { OrbitControls } from "three/addons/OrbitControls.js";
 import { GLTFLoader } from "three/addons/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { LookManager, REALISTIC, ENGINEERING } from "./looks.js";
-import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR } from "./overlays.js";
+import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR, FORCE_FAMILIES, OTHER_FAMILY, familyOf } from "./overlays.js";
+import { EffortView, effortColour, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE } from "./effort.js";
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
@@ -64,6 +65,10 @@ const S = {
   mode: BUILD ? "build" : "preset",
   shot: null, // ShotMode (shot.js), build mode only
   hud: null, // HUD data of the sample shown (hud.js), build mode only
+  effort: new EffortView(), // TWIN-10: effort colours (effort.js), from the twin answer's effort block
+  effortOn: false, // the "stress" overlay is on and the answer has an effort block
+  forceFamiliesOff: new Set(), // TWIN-10: force families switched off (overlays.js FORCE_FAMILIES)
+  extraForces: [], // TWIN-10: latch-contact arrows and the arrows placed for value-only forces, this sample
   consoleErrors,
 };
 window.PX2V = { S, ready: false };
@@ -387,7 +392,7 @@ function setPartVisible(p, on) {
 
 function select(node) {
   S.selected = node && S.byNode[node] ? node : null;
-  looks.apply(S.look, S.parts, S.selected);
+  applyAppearance();
   document.querySelectorAll("#tree li").forEach((li) => li.classList.toggle("sel", li.dataset.node === S.selected));
   const el = document.querySelector(`#tree li.sel`);
   if (el) {
@@ -415,8 +420,194 @@ function select(node) {
           ? `engineering: flat #${(ENGINEERING[p.material_class] ?? ENGINEERING.unassigned).toString(16).padStart(6, "0")} by material class (display choice)`
           : r.source}</td></tr>
         <tr><th>Faces</th><td>${p.faces}</td></tr>
-      </table>`;
+      </table><div id="effort-panel">${effortPanel()}</div>`;
   }
+  draw();
+}
+
+// ---------------------------------------------------------------- TWIN-10: effort colours
+// The look's materials first, then (overlay on, answer with effort) every CAD part painted by effort.js.
+function applyAppearance() {
+  looks.apply(S.look, S.parts, S.selected);
+  const i = S.cur?.frame ? S.cur.frameIndex : null;
+  if (S.effortOn && S.payload?.effort && i !== null) S.effort.paint(S.parts, S.look, S.selected, i);
+  else S.effort.state = {};
+  for (const p of S.parts) if (p.hiddenFor && p.edges) p.edges.visible = false;
+  markEffortTree();
+}
+
+function effortPanel() {
+  if (!S.effortOn || !S.payload?.effort || !S.selected || !S.cur?.frame) return "";
+  return `<h3>Effort</h3>${S.effort.panelHtml(S.selected, S.cur.frameIndex)}`;
+}
+
+// Part tree tags: "u 0.80", "no value here" or "no model" next to every CAD part while the colours are on.
+function markEffortTree() {
+  const st = S.effort.state;
+  document.querySelectorAll("#tree li").forEach((li) => {
+    let m = li.querySelector(".efmark");
+    const x = S.effortOn ? st[li.dataset.node] : null;
+    if (!x) {
+      m?.remove();
+      return;
+    }
+    if (!m) {
+      m = document.createElement("span");
+      li.appendChild(m);
+    }
+    m.className = `efmark ${x.kind}`;
+    m.textContent = x.tag;
+    m.dataset.u = x.kind === "value" ? String(x.u) : "";
+    m.style.background = x.colour;
+    m.style.color = x.kind === "value" && x.u > 0.45 && x.u <= 1 ? "#111" : "#fff";
+    m.title = x.kind === "value" ? `${x.part} · ${x.row}` : x.kind === "none" ? `modelled (${x.parts.join(", ")}), no value here: ${x.why}` : `no model${x.group ? `: ${x.group}` : ""}`;
+  });
+}
+
+function renderEffortLegend() {
+  const el = $("effort-legend");
+  if (!el) return;
+  if (!S.payload?.effort) {
+    el.innerHTML = `<span class="muted">${S.contract?.kind === "v1" && !S.shot ? "Effort colours need a twin build (Build selector, or ?build=p2_pick): the preset contract carries no effort." : "No effort block in this answer."}</span>`;
+    return;
+  }
+  if (!S.effortOn) {
+    el.innerHTML = `<span class="muted">Effort colours are off (overlay "Effort colours").</span>`;
+    return;
+  }
+  const i = S.cur?.frame ? S.cur.frameIndex : 0;
+  el.innerHTML = S.effort.legendHtml(i);
+  el.querySelectorAll("input[name=ef-mode]").forEach((r) => r.addEventListener("change", () => setEffortMode(r.value)));
+}
+
+function setEffortMode(mode) {
+  S.effort.mode = mode === "peak" ? "peak" : "now";
+  refreshEffort();
+}
+
+// Repaint, legend and the selection's panel (sample, mode, overlay or answer changed).
+function refreshEffort() {
+  applyAppearance();
+  renderEffortLegend();
+  const el = $("effort-panel");
+  if (el) el.innerHTML = effortPanel();
+  draw();
+}
+
+function onEffortOverlay(on) {
+  const want = !!on && !!S.payload?.effort;
+  if (want === S.effortOn) return;
+  S.effortOn = want;
+  queueMicrotask(refreshEffort); // after the overlay pass that called us
+}
+
+// ---------------------------------------------------------------- TWIN-10: arrows the frame forces do not carry
+// Latch contacts: the payload's nut-sear and sear-trigger contacts (point, normal, normal force; where latch_contact
+// evaluated them), drawn along the normal on the body named by `normal_on`. Hand and trigger finger: the payload
+// gives the value only ("point and direction not exported by the sim"); the viewer places the arrow from the
+// payload's own words and poses, marked "placed by the viewer" (amber, translucent):
+//   hand:   on the lever's radius through the ArmSpacer (the grip; carriage_statics' grip radius is its centroid,
+//           216.77 mm) at the radius the force's note gives, normal to the lever, in the sense the grip moves while
+//           cocking (sign of the lever angle change over the payload's draw samples);
+//   finger: on the trigger blade's front (+x) edge at the finger radius the note gives, from the trigger pivot (the
+//           payload's trigger pose origin), normal to that radius, pulling rearward (-x).
+// Values are the nearest sample's (never blended); only the placement follows the drawn parts.
+const isVec3 = (v) => Array.isArray(v) && v.length === 3 && v.every((x) => typeof x === "number" && Number.isFinite(x));
+const noteRadius = (note, what) => {
+  const m = new RegExp(`${what} radius ([0-9.]+) mm`).exec(note || "");
+  return m ? Number(m[1]) : null;
+};
+let fingerCad = null; // the finger point on the CAD trigger (CAD pose), found once
+
+function leverCockSign() {
+  if (S._cockSign !== undefined) return S._cockSign;
+  const a = S.payload.samples.filter((x) => x.phase === "draw" && x.poses?.lever).map((x) => x.poses.lever.angle_deg);
+  S._cockSign = a.length > 1 ? Math.sign(a[a.length - 1] - a[0]) || null : null;
+  return S._cockSign;
+}
+
+function fingerPointCad(pivotCad, r) {
+  if (fingerCad && fingerCad.r === r) return fingerCad;
+  const trig = S.anim?.rigid?.trigger;
+  if (!trig) return null;
+  let best = null;
+  const v = new THREE.Vector3();
+  for (const p of trig.nodes.filter((q) => /^Trigger(Left|Right)$/.test(q.product))) {
+    const pos = p.mesh.geometry.attributes.position;
+    for (let k = 0; k < pos.count; k++) {
+      v.fromBufferAttribute(pos, k);
+      const d = Math.hypot(v.x - pivotCad[0], v.z - pivotCad[2]);
+      if (Math.abs(d - r) < 0.75 && (!best || v.x > best.x)) best = { x: v.x, z: v.z };
+    }
+  }
+  fingerCad = best ? { r, p: new THREE.Vector3(best.x, 0, best.z) } : null;
+  return fingerCad;
+}
+
+function computeExtraForces() {
+  const fr = S.cur?.frame;
+  if (!fr || S.contract?.kind !== "v1") return [];
+  const out = [];
+  for (const c of fr.contacts || []) {
+    if (!["nut_sear", "sear_trigger"].includes(c.key) || !c.evaluated || !isVec3(c.normal_B) || !(c.N > 0)) continue;
+    out.push({ key: c.key, family: "latch", on: c.on, at_B: c.at_B, dir_B: c.normal_B, N: c.N, prov: c.prov, basis: c.basis,
+      label: `${c.key} <span class="muted">normal on ${c.on || "?"}</span>: ${c.N.toFixed(1)} N ${provChip(c.prov)}${c.basis && c.basis !== "sim" ? ` <span class="muted">${c.basis}</span>` : ""}` });
+  }
+  const P = S.payload?.samples?.[fr.idx];
+  const anim = S.anim;
+  for (const f of fr.valueOnly || []) {
+    if (!(f.N > 0) || !P?.poses) continue;
+    const lbl = (where) => `${f.key} <span class="muted">on ${f.on}</span>: ${f.N.toFixed(1)} N ${provChip(f.prov)} <span class="muted">arrow placed by the viewer (${where}) ${provChip("assumed")}</span>`;
+    if (f.key === "hand_on_lever") {
+      const pose = P.poses.lever;
+      const r = noteRadius(f.note, "grip");
+      const sp = S.parts.find((q) => q.product === "ArmSpacer");
+      const sgn = leverCockSign();
+      if (!pose || !r || !sp || !sgn || !anim?.rigid?.lever?.animated) continue;
+      const b = sp.info.bbox_B;
+      const c = new THREE.Vector3((b[0][0] + b[1][0]) / 2, 0, (b[0][2] + b[1][2]) / 2).applyMatrix4(anim.rigid.lever.M);
+      const piv = new THREE.Vector3(...pose.origin_B);
+      const rad = new THREE.Vector3(c.x - piv.x, 0, c.z - piv.z).normalize();
+      const at = piv.clone().addScaledVector(rad, r);
+      const dir = new THREE.Vector3(...pose.axis_B).cross(rad).multiplyScalar(sgn);
+      out.push({ key: f.key, family: "hand", on: "lever", at_B: at.toArray(), dir_B: dir.toArray(), N: f.N, prov: f.prov, basis: f.basis, placed: true,
+        label: lbl(`grip radius ${r} mm through the ArmSpacer, normal to the lever, cocking sense`) });
+    } else if (f.key === "trigger_finger") {
+      const pose = P.poses.trigger;
+      const r = noteRadius(f.note, "finger");
+      const cad = S.partmap?.parts?.trigger?.cad_pose?.origin_B;
+      if (!pose || !r || !cad || !anim?.rigid?.trigger?.animated) continue;
+      const fc = fingerPointCad(cad, r);
+      if (!fc) continue;
+      const at = fc.p.clone().applyMatrix4(anim.rigid.trigger.M);
+      at.y = 0;
+      const piv = new THREE.Vector3(...pose.origin_B);
+      const rad = new THREE.Vector3(at.x - piv.x, 0, at.z - piv.z).normalize();
+      const dir = new THREE.Vector3(...pose.axis_B).cross(rad);
+      if (dir.x > 0) dir.negate(); // the finger pulls the blade rearward
+      out.push({ key: f.key, family: "finger", on: "trigger", at_B: at.toArray(), dir_B: dir.toArray(), N: f.N, prov: f.prov, basis: f.basis, placed: true,
+        label: lbl(`finger radius ${r} mm on the blade's front edge, normal to the radius, pulling rearward`) });
+    }
+  }
+  return out;
+}
+
+function renderForceFamilies() {
+  const el = $("force-families");
+  if (!el) return;
+  const fr = S.cur?.frame;
+  const present = new Set([...(fr?.forces || []).map((f) => familyOf(f.key)), ...S.extraForces.map((x) => x.family), ...(fr?.valueOnly || []).map((f) => familyOf(f.key))]);
+  const fams = [...FORCE_FAMILIES, OTHER_FAMILY].filter((f) => f !== OTHER_FAMILY || present.has("other"));
+  el.innerHTML = fams.map((f) => `<label class="ff ${present.has(f.key) ? "" : "absent"}" title="${present.has(f.key) ? "" : "none at this sample"}"><input type="checkbox" data-family="${f.key}" ${S.forceFamiliesOff.has(f.key) ? "" : "checked"}> ${f.label}</label>`).join("");
+  el.querySelectorAll("input[data-family]").forEach((cb) => cb.addEventListener("change", () => setForceFamily(cb.dataset.family, cb.checked)));
+}
+
+function setForceFamily(key, on) {
+  if (on) S.forceFamiliesOff.delete(key);
+  else S.forceFamiliesOff.add(key);
+  overlays.update(overlayCtx());
+  renderForceFamilies();
+  renderLegend();
   draw();
 }
 
@@ -448,12 +639,13 @@ renderer.domElement.addEventListener("pointermove", (e) => {
   }
   const fk = pickForceAt(e.clientX, e.clientY);
   const f = fk && S.cur?.frame?.forces?.find((x) => x.key === fk);
-  if (!f) {
+  const x = fk && !f && S.extraForces.find((q) => q.key === fk);
+  if (!f && !x) {
     tip.hidden = true;
     return;
   }
   const r = host.getBoundingClientRect();
-  tip.innerHTML = forceLabel(f);
+  tip.innerHTML = f ? forceLabel(f) : x.label;
   tip.style.left = `${e.clientX - r.left + 14}px`;
   tip.style.top = `${e.clientY - r.top + 10}px`;
   tip.hidden = false;
@@ -463,14 +655,17 @@ function pickForceAt(clientX, clientY) {
   const g = overlays.groups.forces;
   if (!g || !g.visible) return null;
   const arrows = g.children.filter((c) => c.userData.forceKey);
-  if (!arrows.length) return null;
+  const extra = g.getObjectByName("force-extra")?.children || [];
+  if (!arrows.length && !extra.length) return null;
   const r = renderer.domElement.getBoundingClientRect();
   const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
   camera.updateMatrixWorld();
   g.updateMatrixWorld(true);
   ray.setFromCamera(ndc, camera);
-  const hits = ray.intersectObjects(arrows, true);
-  return hits.length ? hits[0].object.parent.userData.forceKey : null;
+  const hits = ray.intersectObjects(arrows, true); // the frame's own arrows first (TWIN-2 behaviour)
+  if (hits.length) return hits[0].object.parent.userData.forceKey;
+  const hx = ray.intersectObjects(extra, true);
+  return hx.length ? hx[0].object.parent.userData.extraKey : null;
 }
 
 function pinForce(key) {
@@ -492,8 +687,7 @@ function pickAt(clientX, clientY) {
 // ---------------------------------------------------------------- looks
 function setLook(look) {
   S.look = look === "engineering" ? "engineering" : "realistic";
-  looks.apply(S.look, S.parts, S.selected);
-  for (const p of S.parts) if (p.hiddenFor && p.edges) p.edges.visible = false;
+  applyAppearance();
   if (S.anim) {
     S.anim.setLook(S.look);
     S.anim.refreshEdges(S.look === "engineering");
@@ -547,6 +741,10 @@ function overlayCtx() {
     forceScale: S.forceScale,
     pinnedForce: S.pinnedForce,
     onLegend: (lg) => (S.legend = lg),
+    effort: !!S.payload?.effort,
+    onEffort: onEffortOverlay,
+    forceFamiliesOff: S.forceFamiliesOff,
+    extraForces: S.extraForces,
   };
 }
 
@@ -570,7 +768,7 @@ function renderLegend() {
   const lg = S.legend;
   el.innerHTML = `One scale for every arrow: <b>${lg.scale} mm per N</b>. The arrow by the 50 mm scale bar is <b>${lg.N} N</b> (${+lg.length_mm.toFixed(3)} mm).` +
     `<div>Colour = body the force acts on: <span style="color:#ff453a">carriage</span>, <span style="color:#0a84ff">cams (axle load)</span>, <span style="color:#ffd60a">nut</span>, ` +
-    `<span style="color:#bf5af2">trigger</span>, <span style="color:#30d158">lever</span>; <span style="color:#f5a524">amber, translucent</span> = mirrored or held value ${provChip("assumed")}.</div>` +
+    `<span style="color:#bf5af2">trigger</span>, <span style="color:#ff9f0a">sear</span>, <span style="color:#30d158">lever</span>; <span style="color:#f5a524">amber, translucent</span> = mirrored or held value, or an arrow placed by the viewer for a value the sim gives without a point (hand, finger) ${provChip("assumed")}.</div>` +
     `<div>Hover an arrow for its value; click it to pin the label.</div>`;
 }
 
@@ -723,6 +921,7 @@ function setU(u) {
   }
   if (S.shot) S.shot.updateBolt(S.cur); // TWIN-9: the bolt at the payload's pose (hidden where it has none)
   $("tl-cursor").style.left = `${S.u * 100}%`;
+  S.extraForces = computeExtraForces();
   overlays.update(overlayCtx());
   const idx = frame ? S.cur.frameIndex : `none:${band.key}`;
   if (idx !== S.lastIdx) {
@@ -734,6 +933,8 @@ function setU(u) {
     else renderReadoutDraft(band, frame);
     if (S.shot && frame) renderShotHud(frame.idx);
     buildOverlayToggles();
+    renderForceFamilies();
+    if (S.effortOn) refreshEffort();
   }
   renderLegend();
   draw();
@@ -920,6 +1121,8 @@ function applyPayload(p) {
   S.contract = readV1(p, S.run);
   S.bands = buildTimeline(S.contract);
   S.lastIdx = null;
+  S._cockSign = undefined;
+  S.effort.setPayload(p, S.parts); // TWIN-10: rows and grey list of this answer onto the CAD parts
   if (S.anim) S.anim.usePayload(p);
   if (timelineWired) {
     renderBands();
@@ -1996,6 +2199,227 @@ async function selftestShot() {
   return res;
 }
 
+// ---------------------------------------------------------------- TWIN-10 self-test: effort colours, part panel, arrows
+// (?build=..&selftest=effort). The reference is the API answer fetched again by the test (same request, effort on),
+// independent of the page's reader: displayed utilisation = payload effort at three samples, colours = the colour
+// function of the payload u, a no-row part in the no-model state, the legend's stops = the colour function, the
+// part panel's rows = effort.sample_rows / the shot's point rows, the 154 gr stop peak and the EA 1200 dry fire,
+// and every force family drawn at one scale with its toggle.
+async function selftestEffort() {
+  const res = { mode: "effort", build: BUILD };
+  const t0 = performance.now();
+  const err0 = consoleErrors.length;
+  const f0 = window.fetch;
+  const answer = async (req) =>
+    (await f0("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...req, ...TWIN_REQUEST, effort: true }) })).json();
+  const settle = () => new Promise((r) => setTimeout(r, 0));
+  // the timeline sample a peak is placed at (a point result's u is the nearest sample's, TWIN-8)
+  const nearestSample = (samples, u) => samples.reduce((b, x, i) => (Math.abs(x.u - u) < Math.abs(samples[b].u - u) ? i : b), 0);
+  const hexOf = (m) => `#${m.color.getHexString()}`;
+  const near = (a, b) => {
+    const x = parseInt(a.slice(1), 16);
+    const y = parseInt(b.slice(1), 16);
+    return [16, 8, 0].every((k) => Math.abs(((x >> k) & 255) - ((y >> k) & 255)) <= 1);
+  };
+  const expColour = (E, node) => {
+    const m = S.effort.byNode[node];
+    if (!m || !m.parts.length) return NO_MODEL;
+    const us = m.parts.map((q) => E[q]?.u).filter((u) => typeof u === "number");
+    return us.length ? effortColour(Math.max(...us)) : NO_VALUE;
+  };
+  const sh = S.shot;
+  try {
+    if (!sh || !S.payload?.effort) throw new Error("not in build mode or the answer has no effort block");
+    if (!S.effortOn) {
+      overlays.setEnabled("stress", true);
+      await settle();
+    }
+    res.effort_on = S.effortOn;
+    const setting = { build: BUILD, bolt_gr: S.payload.shot.bolt_gr, dry_fire: false, ea_kN: S.payload.shot.ea_kN };
+    const ref = await answer(setting);
+    const RS = ref.samples;
+    const last = (ph) => RS.map((x, i) => [x, i]).filter(([x]) => x.phase === ph).map(([, i]) => i);
+    const draws = last("draw");
+    const launch = last("launch");
+    const iLatch = ref.effort.peaks.limbs?.at?.kind === "sample" ? ref.effort.peaks.limbs.at.index : last("latch")[0];
+    const picks = [draws[draws.length - 1], iLatch, launch[Math.floor(launch.length / 2)]];
+
+    // 1. three samples: every effort part's displayed u (legend list) and every CAD part's colour and tag
+    S.effort.mode = "now";
+    res.samples = [];
+    for (const i of picks) {
+      setSample(i);
+      await settle();
+      const E = ref.effort.samples[i];
+      const bad = [];
+      let shown = 0;
+      for (const part of ref.effort.parts) {
+        const li = document.querySelector(`#effort-legend li[data-part="${part}"]`);
+        const exp = E[part].u;
+        const got = !li ? undefined : li.dataset.u === "" ? null : Number(li.dataset.u);
+        const txt = li?.querySelector(".v")?.textContent;
+        if (got !== exp || txt !== fmtU(exp)) bad.push(`${part}: shown ${got} (${txt}) vs payload ${exp}`);
+        else shown++;
+      }
+      let painted = 0;
+      for (const p of S.parts) {
+        const exp = expColour(E, p.node);
+        const st = S.effort.state[p.node];
+        const tag = document.querySelector(`#tree li[data-node="${CSS.escape(p.node)}"] .efmark`);
+        const ok = p.mesh.material.userData.colour === exp && near(hexOf(p.mesh.material), exp) && st?.colour === exp && tag?.textContent === st.tag;
+        if (!ok) bad.push(`${p.node}: colour ${p.mesh.material.userData.colour} vs ${exp}, tag ${tag?.textContent}`);
+        else painted++;
+      }
+      res.samples.push({ i, phase: RS[i].phase, segment: RS[i].segment, parts_shown: shown, cad_painted: painted, bad: bad.slice(0, 8) });
+    }
+    res.samples_ok = res.samples.length === 3 && res.samples.every((x) => !x.bad.length && x.parts_shown === ref.effort.parts.length && x.cad_painted === S.parts.length);
+
+    // 2. a part with no row: grey, tagged and explained
+    const nm = S.parts.find((p) => p.product === "BoltGuide");
+    select(nm.node);
+    const nmText = $("effort-panel").innerText;
+    res.no_model = {
+      node: nm.node, kind: S.effort.state[nm.node]?.kind, colour: nm.mesh.material.userData.colour,
+      tag: document.querySelector(`#tree li[data-node="${CSS.escape(nm.node)}"] .efmark`)?.textContent,
+      panel_says_no_model: /no model/.test(nmText), panel_says_what_it_takes: /What it would take/.test(nmText),
+      in_payload_no_model: ref.effort.no_model.some((g) => g.cad_products.some((c) => new RegExp(c).test("BoltGuide"))),
+    };
+    res.no_model_count = Object.values(S.effort.state).filter((x) => x.kind === "no_model").length;
+    res.no_model_ok = res.no_model.kind === "no_model" && res.no_model.colour === NO_MODEL && res.no_model.tag === "no model" &&
+      res.no_model.panel_says_no_model && res.no_model.panel_says_what_it_takes && res.no_model.in_payload_no_model;
+
+    // 3. legend: ticks 0 / 0.5 / 1.0 with the colour function's colours, the words, the over-limit and grey swatches
+    const ticks = [...document.querySelectorAll("#effort-legend .ef-tick")].map((t) => ({ u: Number(t.dataset.u), colour: t.dataset.colour, text: t.textContent }));
+    const bar = document.querySelector("#effort-legend .ef-bar")?.style.background || "";
+    res.legend = { ticks, caption: document.querySelector("#effort-legend .ef-cap")?.textContent, swatches: [...document.querySelectorAll("#effort-legend .ef-sw i")].map((i) => i.dataset.colour), stops_in_bar: EFFORT_STOPS.length };
+    res.legend_ok = JSON.stringify(ticks.map((t) => t.u)) === JSON.stringify(LEGEND_TICKS) && ticks.every((t) => t.colour === effortColour(t.u)) &&
+      res.legend.caption === "stress / allowable" && JSON.stringify(res.legend.swatches) === JSON.stringify([OVER_LIMIT, NO_MODEL, NO_VALUE]) &&
+      /linear-gradient/.test(bar) && effortColour(1.0001) === OVER_LIMIT && !EFFORT_STOPS.some(([, c]) => c === OVER_LIMIT) && effortColour(null) === null;
+
+    // 4. the cam's panel at the full-draw sample: every row of the part with check, load, stress, allowable, u, source, tag
+    const cam = S.parts.find((p) => p.product === "LeftCam");
+    setSample(picks[0]);
+    select(cam.node);
+    const rowsCam = ref.effort.rows.filter((r) => r.part === "cams");
+    const trs = [...document.querySelectorAll("#effort-panel .ef-row[data-row]")];
+    const SR = ref.effort.sample_rows[picks[0]];
+    res.panel = {
+      rows_shown: trs.length, rows_expected: rowsCam.length,
+      bad: trs.filter((tr) => {
+        const v = SR[tr.dataset.row];
+        const r = rowsCam.find((x) => x.id === tr.dataset.row);
+        const q = (c) => tr.querySelector(c)?.textContent || "";
+        return !r || (v ? Number(tr.dataset.u) !== v.u || q(".u") !== fmtU(v.u) : tr.dataset.u !== "") || q(".chk").indexOf(r.check) !== 0 ||
+          !q(".load").startsWith(r.load) || !q(".allow") || q(".src") !== r.source_file || q(".tag") !== r.tag;
+      }).map((tr) => tr.dataset.row),
+      scaling_note: /load direction/.test($("effort-panel").innerText),
+    };
+    res.panel_ok = res.panel.rows_shown === res.panel.rows_expected && res.panel.bad.length === 0 && res.panel.scaling_note;
+
+    // 5. forces: every family at full draw and in the trigger pull, one scale, per-family toggles
+    const fams = () => {
+      const g = overlays.groups.forces;
+      const all = [...g.children.filter((c) => c.userData.forceKey), ...(g.getObjectByName("force-extra")?.children || [])];
+      const out = {};
+      for (const a of all) {
+        const fk = a.userData.family || familyOf(a.userData.forceKey);
+        out[fk] = (out[fk] || 0) + 1;
+      }
+      const leg = g.getObjectByName("force-legend");
+      const per = (a) => arrowLength(a) / Math.abs(a.userData.N);
+      const L = leg ? per(leg) : null;
+      return { count: out, n: all.length, legends: g.children.filter((c) => c.name === "force-legend").length, max_rel_dev: all.length && L ? Math.max(...all.map((a) => Math.abs(per(a) - L) / L)) : null };
+    };
+    const iPull = last("trigger_pull")[Math.floor(last("trigger_pull").length / 2)];
+    setSample(picks[0]);
+    const atDraw = fams();
+    const hand = S.extraForces.find((x) => x.key === "hand_on_lever");
+    const leverPose = S.payload.samples[picks[0]].poses.lever;
+    setSample(iPull);
+    const atPull = fams();
+    const finger = S.extraForces.find((x) => x.key === "trigger_finger");
+    const trigPose = S.payload.samples[iPull].poses.trigger;
+    const dist = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const sp = S.parts.find((q) => q.product === "ArmSpacer").info.bbox_B;
+    const cadPiv = S.partmap.parts.lever.cad_pose.origin_B;
+    res.forces = {
+      at_draw: atDraw, at_pull: atPull,
+      hand: hand && { N: hand.N, r_mm: dist(hand.at_B, leverPose.origin_B), radial_dot: dot(hand.dir_B, [hand.at_B[0] - leverPose.origin_B[0], 0, hand.at_B[2] - leverPose.origin_B[2]]) },
+      armspacer_cad_radius_mm: dist([(sp[0][0] + sp[1][0]) / 2, 0, (sp[0][2] + sp[1][2]) / 2], cadPiv),
+      finger: finger && { N: finger.N, r_mm: dist(finger.at_B, trigPose.origin_B), dir_B: finger.dir_B },
+      payload_hand_N: RS[picks[0]].forces.find((f) => f.id === "hand_on_lever")?.value_N,
+      payload_finger_N: RS[iPull].forces.find((f) => f.id === "trigger_finger")?.value_N,
+    };
+    // toggle the string family off and back on: only its arrows go
+    const cb = document.querySelector('#force-families input[data-family="string"]');
+    cb.checked = false;
+    cb.dispatchEvent(new Event("change", { bubbles: true }));
+    const off = fams();
+    cb.checked = true;
+    cb.dispatchEvent(new Event("change", { bubbles: true }));
+    const on = fams();
+    res.forces.toggle = { off: off.count, on: on.count };
+    const need = { draw: ["string", "tip", "axle", "hook_nut", "slot", "midarm", "hand"], pull: ["string", "tip", "axle", "hook_nut", "latch", "finger"] };
+    res.forces_ok = need.draw.every((k) => atDraw.count[k] > 0) && need.pull.every((k) => atPull.count[k] > 0) &&
+      atDraw.legends === 1 && atPull.legends === 1 && atDraw.max_rel_dev < 1e-9 && atPull.max_rel_dev < 1e-9 &&
+      !off.count.string && JSON.stringify(on.count) === JSON.stringify(atPull.count) &&
+      Object.keys(atPull.count).filter((k) => k !== "string").every((k) => off.count[k] === atPull.count[k]) &&
+      !!hand && hand.N === res.forces.payload_hand_N && Math.abs(res.forces.hand.r_mm - Number(/grip radius ([0-9.]+)/.exec(RS[picks[0]].forces.find((f) => f.id === "hand_on_lever").note)[1])) < 1e-6 &&
+      Math.abs(res.forces.hand.radial_dot) < 1e-6 && !!finger && finger.N === res.forces.payload_finger_N && Math.abs(res.forces.finger.r_mm - 38) < 1.0 && finger.dir_B[0] < 0;
+
+    // 6. the 154 gr stop peak, mode "peak of this shot": the cam's colour and its rows at the shot's run maxima
+    await sh.request({ bolt_gr: 154, dry_fire: false });
+    const r154 = await answer({ ...setting, bolt_gr: 154 });
+    setEffortMode("peak");
+    const pk = r154.effort.peaks.cams;
+    const iPk = nearestSample(r154.samples, pk.at.u);
+    setSample(iPk);
+    select(cam.node);
+    const pt = r154.effort.points.find((x) => x.sim === pk.at.sim && x.u === pk.at.u);
+    const r025 = pt.rows.find((r) => r.id === "cam_post_root_r025");
+    const tr025 = document.querySelector('#effort-panel .ef-row[data-row="cam_post_root_r025"]');
+    res.stop154 = {
+      sample: iPk, sample_du: Math.abs(r154.samples[iPk].u - pk.at.u), at: pk.at.kind, payload_bolt_gr: S.payload.shot.bolt_gr, cams_u: pk.u, cams_row: pk.row, cam_colour: cam.mesh.material.userData.colour,
+      cam_tag: document.querySelector(`#tree li[data-node="${CSS.escape(cam.node)}"] .efmark`)?.textContent,
+      r025_payload_u: r025.u, r025_shown_u: tr025 ? Number(tr025.dataset.u) : null, r025_text: tr025?.querySelector(".u")?.textContent,
+      tp_peak_N: pt.loads.Tp_N.value,
+    };
+    res.stop154_ok = res.stop154.payload_bolt_gr === 154 && pk.at.kind === "point_result" && res.stop154.cam_colour === effortColour(pk.u) &&
+      res.stop154.r025_shown_u === r025.u && res.stop154.r025_text === fmtU(r025.u) && res.stop154.cam_tag === `u ${fmtU(pk.u)}`;
+
+    // 7. dry fire at EA 1200: the cam above 1, in the over-limit colour (peak of this shot, and now at the stop peak)
+    await sh.request({ dry_fire: true, ea_kN: 1200 });
+    const rdry = await answer({ ...setting, dry_fire: true, ea_kN: 1200, bolt_gr: null });
+    const pd = rdry.effort.peaks.cams;
+    const iD = nearestSample(rdry.samples, pd.at.u);
+    setSample(iD);
+    const dryPeak = { u: pd.u, row: pd.row, colour: cam.mesh.material.userData.colour, tag: document.querySelector(`#tree li[data-node="${CSS.escape(cam.node)}"] .efmark`)?.textContent };
+    // "now": the sample the peak is placed at (after the brace crossing a dry fire has no simulated load: grey,
+    // no value), and the timeline sample where the cam's own u is largest
+    setEffortMode("now");
+    const nowE = rdry.effort.samples[iD].cams;
+    const atPeakSample = { i: iD, phase: rdry.samples[iD].phase, u: nowE.u, why: nowE.why || null, colour: cam.mesh.material.userData.colour };
+    const iMax = rdry.effort.samples.reduce((b, e, i) => ((e.cams.u ?? -1) > (rdry.effort.samples[b].cams.u ?? -1) ? i : b), 0);
+    setSample(iMax);
+    const maxE = rdry.effort.samples[iMax].cams;
+    const atMax = { i: iMax, phase: rdry.samples[iMax].phase, u: maxE.u, colour: cam.mesh.material.userData.colour };
+    const colourOk = (x) => (typeof x.u === "number" ? x.colour === effortColour(x.u) : x.colour === NO_VALUE);
+    res.dry1200 = { mode: S.payload.shot.mode, ea_kN: S.payload.shot.ea_kN, peak: dryPeak, now_at_peak_sample: atPeakSample, now_max: atMax, governing: rdry.effort.governing.part };
+    res.dry1200_ok = res.dry1200.mode === "dry_fire" && res.dry1200.ea_kN === 1200 && pd.u > 1 && dryPeak.colour === OVER_LIMIT &&
+      dryPeak.tag === `u ${fmtU(pd.u)}` && colourOk(atPeakSample) && colourOk(atMax) && (atMax.u > 1) === (atMax.colour === OVER_LIMIT);
+  } catch (e) {
+    res.error = String(e && e.stack ? e.stack : e);
+  }
+  res.ui_validated_claims = [$("effort-legend").innerText, $("part-info").innerText, $("notes").innerText].filter((t) => positive(t)).length;
+  res.console_errors = consoleErrors.slice(err0);
+  res.ms = Math.round(performance.now() - t0);
+  res.pass = !res.error && res.effort_on && res.samples_ok && res.no_model_ok && res.legend_ok && res.panel_ok && res.forces_ok && res.stop154_ok && res.dry1200_ok &&
+    res.ui_validated_claims === 0 && res.console_errors.length === 0;
+  $("selftest").textContent = JSON.stringify(res);
+  return res;
+}
+
 const poseMatrixOf = (pose) => {
   const m = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...pose.axis_B).normalize(), THREE.MathUtils.degToRad(pose.angle_deg));
   return m.setPosition(pose.origin_B[0], pose.origin_B[1], pose.origin_B[2]);
@@ -2039,10 +2463,11 @@ async function boot() {
     if (params.has("zoom")) setView(params.get("view") || "iso", new THREE.Box3().setFromObject(S.byNode[params.get("zoom")].mesh).expandByScalar(Number(params.get("pad") || 20)));
     if (params.has("selftest")) {
       const m = params.get("selftest");
-      await (m === "anim" ? selftestAnimOnly() : m === "shot" ? selftestShot() : selftest());
+      await (m === "anim" ? selftestAnimOnly() : m === "shot" ? selftestShot() : m === "effort" ? selftestEffort() : selftest());
     }
     drawNow();
-    window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null) };
+    window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null), effort: S.effort, setEffortMode, setForceFamily, effortState: () => JSON.parse(JSON.stringify(S.effort.state)),
+      fitSelected: (view = "iso", pad = 20) => S.selected && setView(view, new THREE.Box3().setFromObject(S.byNode[S.selected].mesh).expandByScalar(pad)) };
     document.body.dataset.ready = "1";
   } catch (err) {
     console.error(err);

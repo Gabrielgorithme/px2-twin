@@ -1,4 +1,4 @@
-# PX2 3D viewer (VIS-01 skeleton, TWIN-2 contract v1 reader and playback, TWIN-7 moving parts, TWIN-9 shot mode)
+# PX2 3D viewer (VIS-01 skeleton, TWIN-2 contract v1 reader and playback, TWIN-7 moving parts, TWIN-9 shot mode, TWIN-10 effort colours)
 
 Served by the existing local app (`px2-twin serve`, FastAPI mount `/web`). Open
 `http://127.0.0.1:<port>/web/3d/index.html`, or the **3D** button in the main app
@@ -191,14 +191,42 @@ that word is for physical tests.
 |---|---|---|
 | `frame` | frame B axes, 10 mm grid, 50 mm scale bar (white on the dark look, dark on the light one) | on |
 | `contacts` | contact points from the contract frame | when the frame has contacts |
-| `forces` | 3D force arrows, one scale (default 0.02 mm/N) with a legend arrow; hover / pin labels | on, when the sample has a force with a point and a direction |
+| `forces` | 3D force arrows, one scale (default 0.02 mm/N) with a legend arrow; hover / pin labels; per-family toggles and the latch-contact, hand and finger arrows (TWIN-10, below) | on, when the sample has a force with a point and a direction |
 | `simlines` | sim lines and points (limbs, string, pins): solid = computed, dashed = assumed | when the frame has them |
 | `checks` | check badges for the sims of the current frame | on |
 | `provenance` | provenance chips on every number | on |
-| `stress` | stress / pressure colouring | unavailable: no field in the contract yet (VIS-04) |
+| `stress` | effort colours: every CAD part by its utilisation = stress / allowable (TWIN-10, below) | on in a twin build (`?build=`); unavailable in the preset view (no effort in that contract) |
 
 An overlay registers `{key, label, available(), update(frame), onToggle(on)}`; `available()`
 returning `{ok: false, reason}` greys the toggle and shows the reason.
+
+## Effort colours and the complete force arrows (TWIN-10)
+
+`effort.js`, on a twin build. The page asks `POST /api/twin/timeline` with `"effort": true` (cycle.js
+`loadTwinTimeline`) and reads the answer's `effort` block (TWIN-8, `px2_twin/twin/effort_timeline.py`); it computes no
+stress and no utilisation.
+
+- **Colour** of a CAD part = the largest u of the effort parts whose rows' `cad_products` match its product.
+  Mode **now**: `effort.samples[i][part].u` at the sample under the cursor. Mode **peak of this shot**:
+  `effort.peaks[part].u`, the largest u over the answer (loading samples and the shot's run maxima). Scale: viridis,
+  11 stops over 0..1 (`EFFORT_STOPS`, linear in sRGB between them); above 1.0 one red (`OVER_LIMIT`) the scale never
+  reaches; **grey `NO_MODEL`** with a "no model" tag for a part no active row covers; **light grey `NO_VALUE`**
+  ("no value here") for a modelled part with no row valid in this phase or no driving load at this sample. Engineering
+  look: flat colour; realistic: the PBR material tinted. The part tree tags every part (`u 0.80`, `no model`, ...).
+- **Legend** (right panel, "Effort"): the colour bar, ticks 0 / 0.5 / 1.0, "stress / allowable", the over-limit and the
+  two grey swatches, the mode switch, and every effort part's u now (or at its peak), largest first.
+- **Part panel** (click a part): its effort parts' rows: check, load now (or at the peak), stress / allowable = u,
+  source file (source key and allowable basis on hover), tag; reference rows listed, marked as not colouring; the
+  scaling note of TWIN-PLAN section 5. Row values are `effort.sample_rows[i]` (now) or, at the part's peak, the shot's
+  point-result rows or `sample_rows` at the peak sample. A grey part: the grey group, why, and what it would take.
+- **Force families** (checkboxes under the force scale), all at one scale with one legend arrow: string and cable
+  tensions, limb-tip loads, axle loads, hook and nut loads, latch contacts (the payload's nut-sear and sear-trigger
+  contacts: point, normal, normal force, drawn on `normal_on`), slot normals and friction, midarm, hand, trigger
+  finger. Hand and finger have no point in the payload ("value only"): the page places them (amber, translucent,
+  labelled "placed by the viewer"): hand at the grip radius the force's note gives, on the lever radius through the
+  ArmSpacer, normal to the lever, in the cocking sense; finger on the trigger blade's front edge at the finger radius,
+  normal to it, pulling rearward.
+- Self-test `?build=p2_pick_strbal&selftest=effort` (and `p2_pick`): `test_effort.py`. Screenshots: render step 16.
 
 ## Pose check
 

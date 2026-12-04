@@ -1,0 +1,245 @@
+// Effort colours (TWIN-10): every CAD part coloured by its utilisation = stress / allowable, read from the twin
+// answer's `effort` block (px2_twin/twin/effort_timeline.py, TWIN-8; asked with "effort": true).
+//
+// Rules (TWIN-PLAN 3.2): the page computes no stress and no utilisation. A part's number is the payload's
+//   now:  effort.samples[i][part].u          (the governing row at the sample under the cursor)
+//   peak: effort.peaks[part].u               (the largest u over this answer: its samples and the shot's run maxima)
+// and each row in the part panel is effort.sample_rows[i][row] (now) or the row at the part's peak (the shot's
+// point result rows, or sample_rows at the peak sample). No model, no colour: a CAD part that no active row covers
+// is neutral grey with a "no model" tag, and a modelled part whose rows have no value at this sample (no row valid in
+// this phase, or its driving load absent) is light grey, "no value here". Never a guessed colour, never zero.
+//
+// A CAD part maps to effort parts through the rows' `cad_products` (regular expressions on the CAD product name,
+// as px2_twin.effort matches them); a part covered by several effort parts (a dowel in two assemblies) takes the
+// largest u of them and its panel lists all their rows. The grey groups are the answer's `effort.no_model`.
+import * as THREE from "three";
+
+// Colour scale: viridis (perceptually even, cool -> warm, readable in grey and for colour-blind eyes), sampled at
+// 11 stops over u 0 .. 1 and interpolated linearly in sRGB between them. Above 1.0: one distinct colour, red, which
+// the scale never reaches. The legend is drawn from the same table (selftest: legend stops = colour function).
+export const EFFORT_STOPS = [
+  [0.0, "#440154"], [0.1, "#482475"], [0.2, "#414487"], [0.3, "#355f8d"], [0.4, "#2a788e"], [0.5, "#21918c"],
+  [0.6, "#22a884"], [0.7, "#44bf70"], [0.8, "#7ad151"], [0.9, "#bddf26"], [1.0, "#fde725"],
+];
+export const OVER_LIMIT = "#e8112d"; // u > 1.0: stress above the allowable
+export const NO_MODEL = "#8a8f98"; // no effort row for this part
+export const NO_VALUE = "#c9ccd2"; // a modelled part with no value at this sample (phase or load absent)
+export const LEGEND_TICKS = [0, 0.5, 1.0];
+export const MODES = { now: "now (this sample)", peak: "peak of this shot" };
+
+// FE rows' limits, TWIN-PLAN section 5: shown in every modelled part's panel.
+export const SCALING_NOTE =
+  "Scaling: stress = k · load^n of one row (k and n from the row's source; n = 1 for linear FE and hand formulas). " +
+  "FE rows were solved for one load direction (the source's case); during the shot the row uses the load's " +
+  "magnitude with that direction (assumed). Dry-fire values depend on the string EA (assumed, 75 to 1200 kN, AS-SIZE). " +
+  "Limits are the sources' own (yield for metals, 0.77 % strain for limbs, break load for cords).";
+
+const hex2rgb = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+const rgb2hex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+
+// The one colour function. null / undefined -> null (the caller shows grey; never a colour for a missing value).
+export function effortColour(u) {
+  if (typeof u !== "number" || !Number.isFinite(u)) return null;
+  if (u > 1.0) return OVER_LIMIT;
+  const x = Math.max(0, u);
+  for (let k = 1; k < EFFORT_STOPS.length; k++) {
+    const [u1, c1] = EFFORT_STOPS[k];
+    if (x <= u1) {
+      const [u0, c0] = EFFORT_STOPS[k - 1];
+      const t = (x - u0) / (u1 - u0);
+      const a = hex2rgb(c0);
+      const b = hex2rgb(c1);
+      return rgb2hex(a.map((v, j) => v + (b[j] - v) * t));
+    }
+  }
+  return EFFORT_STOPS[EFFORT_STOPS.length - 1][1];
+}
+
+export const fmtU = (u) => (typeof u === "number" ? u.toFixed(2) : "—");
+const fmtS = (v, unit) => (typeof v !== "number" ? "—" : `${v.toFixed(unit === "%" ? 3 : Math.abs(v) < 10 ? 2 : 1)} ${unit}`);
+// Unit of a load name, for display only (the effort module's names: *_N, *_pct, *_MPa).
+const loadUnit = (name) => (/_N$/.test(name) ? "N" : /_pct$/.test(name) ? "%" : /_MPa$/.test(name) ? "MPa" : "");
+const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const tagClass = (t) => (/^simulated/.test(t || "") ? "prov-simulated" : "prov-assumed");
+
+function rx(p) {
+  try {
+    return new RegExp(p);
+  } catch (_) {
+    return null;
+  }
+}
+
+export class EffortView {
+  constructor() {
+    this.E = null; // payload.effort
+    this.mode = "now";
+    this.byNode = {}; // node -> { parts: [effort part], group: no_model group | null, refParts: [part] }
+    this.mats = new Map(); // node -> owned material of this look
+    this.shownIdx = null;
+    this.state = {}; // node -> what is shown (selftest)
+  }
+
+  // A new answer: rows and the grey list of this answer, mapped onto the CAD parts.
+  setPayload(payload, parts) {
+    this.E = payload?.effort || null;
+    this.byNode = {};
+    if (!this.E) return;
+    const rows = this.E.rows.map((r) => ({ ...r, rx: r.cad_products.map(rx).filter(Boolean) }));
+    const groups = this.E.no_model.map((g) => ({ ...g, rx: g.cad_products.map(rx).filter(Boolean) }));
+    for (const p of parts) {
+      const hit = (r) => r.rx.some((x) => x.test(p.product));
+      const act = [...new Set(rows.filter((r) => r.active !== false && hit(r)).map((r) => r.part))];
+      const ref = [...new Set(rows.filter((r) => r.active === false && hit(r)).map((r) => r.part))].filter((x) => !act.includes(x));
+      const group = act.length ? null : groups.find(hit) || null;
+      this.byNode[p.node] = { parts: act, refParts: ref, group };
+    }
+  }
+
+  // The entry of one effort part in this mode at sample i: { u, row, stress, ... } or a no-value entry.
+  partEntry(part, i) {
+    if (!this.E) return null;
+    if (this.mode === "peak") return this.E.peaks[part] || { u: null, why: "no value anywhere in this answer" };
+    return this.E.samples[i]?.[part] || null;
+  }
+
+  // What a CAD part shows: kind "value" (u, colour), "none" (modelled, no value here) or "no_model".
+  nodeState(node, i) {
+    const m = this.byNode[node];
+    if (!m || !m.parts.length) {
+      return { kind: "no_model", colour: NO_MODEL, group: m?.group?.part || null, tag: "no model" };
+    }
+    let best = null;
+    for (const part of m.parts) {
+      const e = this.partEntry(part, i);
+      if (e && typeof e.u === "number" && (!best || e.u > best.u)) best = { part, ...e };
+    }
+    if (!best) {
+      const whys = m.parts.map((p) => this.partEntry(p, i)?.why).filter(Boolean);
+      return { kind: "none", colour: NO_VALUE, parts: m.parts, why: whys[0] || "no value", tag: "no value here" };
+    }
+    return { kind: "value", colour: effortColour(best.u), u: best.u, part: best.part, row: best.row, over: best.u > 1, tag: `u ${fmtU(best.u)}` };
+  }
+
+  // Paint the CAD parts. Called after the look manager set the look's own materials (looks.apply), so switching
+  // the overlay off is just looks.apply again. Engineering: flat colour; realistic: the PBR material tinted.
+  paint(parts, look, selected, i) {
+    this.state = {};
+    for (const p of parts) {
+      const st = this.nodeState(p.node, i);
+      this.state[p.node] = st;
+      const key = `${p.node}|${look}`;
+      let m = this.mats.get(key);
+      if (!m) {
+        m = look === "engineering"
+          ? new THREE.MeshLambertMaterial({ side: THREE.DoubleSide })
+          : new THREE.MeshStandardMaterial({ metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide });
+        m.userData = { look, effort: true };
+        this.mats.set(key, m);
+      }
+      m.color.set(st.colour);
+      if (m.emissive) {
+        m.emissive.set(p.node === selected ? 0xff6a00 : 0x000000);
+        m.emissiveIntensity = p.node === selected ? 0.45 : 0;
+      }
+      m.userData.colour = st.colour;
+      p.mesh.material = m;
+    }
+    this.shownIdx = i;
+  }
+
+  // Legend: colour bar from EFFORT_STOPS, ticks 0 / 0.5 / 1.0, the over-limit and grey swatches, the mode switch and
+  // the effort parts now, largest first (the displayed utilisations the self-test compares with the payload).
+  legendHtml(i) {
+    const grad = EFFORT_STOPS.map(([u, c]) => `${c} ${u * 100}%`).join(", ");
+    const ticks = LEGEND_TICKS.map((u) => `<span class="ef-tick" data-u="${u}" data-colour="${effortColour(u)}" style="left:${u * 100}%">${u.toFixed(1)}</span>`).join("");
+    const modes = Object.entries(MODES).map(([k, t]) => `<label><input type="radio" name="ef-mode" value="${k}" ${this.mode === k ? "checked" : ""}> ${t}</label>`).join(" ");
+    const parts = this.E ? this.E.parts.map((part) => ({ part, e: this.partEntry(part, i) })) : [];
+    parts.sort((a, b) => (b.e?.u ?? -1) - (a.e?.u ?? -1));
+    const list = parts.map(({ part, e }) => {
+      const u = e?.u;
+      const col = typeof u === "number" ? effortColour(u) : NO_VALUE;
+      const at = this.mode === "peak" && e?.at ? ` · at ${e.at.kind === "sample" ? `sample ${e.at.index + 1} (${e.at.phase})` : `${e.at.sim} run maxima (${e.at.phase})`}` : "";
+      return `<li data-part="${part}" data-u="${typeof u === "number" ? u : ""}"><i class="sw" style="background:${col}"></i><b>${part}</b> <span class="v">${fmtU(u)}</span>` +
+        ` <span class="muted">${typeof u === "number" ? esc(e.row) : `no value here (${esc(e?.why || "")})`}${at}</span></li>`;
+    }).join("");
+    const gov = this.E?.governing;
+    return `<div class="ef-modes">${modes}</div>` +
+      `<div class="ef-bar" style="background:linear-gradient(to right, ${grad})" title="viridis, linear between 11 stops"></div>` +
+      `<div class="ef-ticks">${ticks}</div>` +
+      `<div class="ef-cap">stress / allowable</div>` +
+      `<div class="ef-sw"><span><i class="sw" data-colour="${OVER_LIMIT}" style="background:${OVER_LIMIT}"></i> above 1.0 (over the allowable)</span>` +
+      ` <span><i class="sw" data-colour="${NO_MODEL}" style="background:${NO_MODEL}"></i> no model</span>` +
+      ` <span><i class="sw" data-colour="${NO_VALUE}" style="background:${NO_VALUE}"></i> no value at this sample</span></div>` +
+      `<div class="muted">Colour of a part = its largest row's u ${this.mode === "now" ? "at the sample under the cursor" : "over this answer (loading and this shot; the shot at its run maxima)"}. ` +
+      `Payload field <span class="mono">effort.${this.mode === "now" ? "samples[i]" : "peaks"}</span>; nothing computed in the page.` +
+      (gov ? ` Governing over the answer: <b>${esc(gov.part)}</b> u ${fmtU(gov.u)} (${esc(gov.row)}).` : "") + `</div>` +
+      `<ul class="ef-list">${list}</ul>`;
+  }
+
+  // The rows of one effort part at this sample (now) or at the part's peak (peak): [{row, v: {u, stress, load_value}}].
+  rowsOf(part, i) {
+    const rows = this.E.rows.filter((r) => r.part === part);
+    let vals = this.E.sample_rows?.[i] || {};
+    let where = `sample ${i + 1}`;
+    if (this.mode === "peak") {
+      const pk = this.E.peaks[part];
+      if (pk?.at?.kind === "point_result") {
+        const pt = this.E.points.find((x) => x.sim === pk.at.sim && x.u === pk.at.u);
+        vals = Object.fromEntries((pt?.rows || []).filter((r) => r.stress !== null).map((r) => [r.id, r]));
+        where = `${pk.at.sim} run maxima (${pk.at.phase})`;
+      } else if (pk?.at?.kind === "sample") {
+        vals = this.E.sample_rows?.[pk.at.index] || {};
+        where = `sample ${pk.at.index + 1} (${pk.at.phase})`;
+      } else {
+        vals = {};
+        where = "no value in this answer";
+      }
+    }
+    return { where, rows: rows.map((r) => ({ row: r, v: vals[r.id] || null })) };
+  }
+
+  // The selection panel's effort section for one CAD part.
+  panelHtml(node, i) {
+    if (!this.E) return "";
+    const m = this.byNode[node];
+    if (!m || !m.parts.length) {
+      const g = m?.group;
+      const ref = m?.refParts?.length ? this.partsTable(m.refParts, i, true) : "";
+      return `<div class="ef-panel nomodel" data-state="no_model"><div class="ef-head"><span class="ef-tag nm">no model</span> ` +
+        `${g ? `<b>${esc(g.part)}</b>` : "not in any effort row or grey group"}</div>` +
+        `<p><b>Why grey:</b> ${esc(g ? g.reason : "no row of px2_twin/effort (rows.json, rows_hand.json) names this CAD product, and the grey list does not either.")}</p>` +
+        `<p><b>What it would take:</b> ${esc(g?.follow_up ? `${g.follow_up}: ` : "")}a stress model per unit of a load the twin answer carries ` +
+        `(a hand formula or an FE result from a handoff, as a row with its source, limit and tag in px2_twin/effort), then this part is coloured.</p>${ref}</div>`;
+    }
+    const st = this.nodeState(node, i);
+    const head = st.kind === "value"
+      ? `<span class="ef-tag" style="background:${st.colour}" data-u="${st.u}">u ${fmtU(st.u)}</span> governing <b>${esc(st.part)}</b> · ${esc(st.row)}${st.over ? ' <span class="badge fail">over the allowable</span>' : ""}`
+      : `<span class="ef-tag nv">no value here</span> ${esc(st.why)}`;
+    return `<div class="ef-panel" data-state="${st.kind}"><div class="ef-head">${head} <span class="muted">(${MODES[this.mode]})</span></div>` +
+      this.partsTable(m.parts, i, false) + (m.refParts.length ? this.partsTable(m.refParts, i, true) : "") +
+      `<p class="muted">${esc(SCALING_NOTE)}</p></div>`;
+  }
+
+  // One block per row (the side panel is narrow): check; load, stress / allowable, u; source and tag.
+  partsTable(parts, i, refOnly) {
+    return parts.map((part) => {
+      const { where, rows } = this.rowsOf(part, i);
+      const items = rows.map(({ row: r, v }) => {
+        const unit = r.stress_unit;
+        const ref = r.active === false;
+        const u = v?.u;
+        const uTxt = typeof u === "number" ? fmtU(u) : v ? "—" : "no value";
+        return `<div class="ef-row ${ref ? "ref" : ""}" data-row="${r.id}" data-u="${typeof u === "number" ? u : ""}">` +
+          `<div class="chk" title="${esc(`${r.valid_for} · placed: ${r.placement}${r.note ? ` · ${r.note}` : ""}`)}">${esc(r.check)}${ref ? ' <span class="muted">(reference row, does not colour)</span>' : ""}</div>` +
+          `<div class="nums"><span class="load">${esc(r.load)} ${fmtS(v?.load_value, loadUnit(r.load))}</span> · ` +
+          `<span class="stress">${fmtS(v?.stress, unit)}</span> / <span class="allow">${typeof r.allowable === "number" ? fmtS(r.allowable, unit) : "—"}</span> = ` +
+          `<b class="u" ${typeof u === "number" && u > 1 ? `style="color:${OVER_LIMIT}"` : ""}>${uTxt}</b></div>` +
+          `<div class="meta"><span class="src" title="${esc(`${r.source_key} · ${r.allowable_basis}`)}">${esc(r.source_file)}</span> ` +
+          `<span class="prov ${tagClass(r.tag)} tag">${esc(r.tag)}</span></div></div>`;
+      }).join("");
+      return `<div class="ef-part"><div class="ef-ph"><b>${esc(part)}</b>${refOnly ? ' <span class="muted">(reference rows only)</span>' : ""} <span class="muted">· ${esc(where)} · ` +
+        `check: load ${this.mode === "now" ? "now" : "at peak"} · stress / allowable = u</span></div>${items}</div>`;
+    }).join("");
+  }
+}
