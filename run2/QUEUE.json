@@ -880,8 +880,8 @@
     "CAD-FIX"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
-   "title": "Limb tip cross pin (Gabriel 12-03): load direction at the tip clamp, pin sizing, holes in limb tip and clamp, pin part in CAD",
-   "spec": "run2/specs/TIP-PIN.md. Then docs/handoffs/STR-08.md, docs/handoffs/BAL-04.md, docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md (tip clamp), docs/cad/CAD-B.md, docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 2 and 6.",
+   "title": "Limb tip cross pin, small (load reverses only in a dry fire, +30 N worst): pin sized for 150 N reversed, holes in limb tip and clamp, pin part in CAD",
+   "spec": "run2/specs/TIP-PIN.md (its 12-04 re-scope section wins). docs/tip_load/tip_axial_table.md has step 1's answer. Then docs/handoffs/STR-08.md, docs/handoffs/BAL-04.md, docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md (tip clamp), docs/cad/CAD-B.md, docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 2 and 6.",
    "acceptance": [
     "Tip-clamp load direction in brace, full draw, through the shot and in a dry fire, from existing twin outputs (labelled simulated / assumed); whether it reverses and by how much.",
     "One cross pin per tip (bought steel dowel or ground pin) sized by hand: pin double shear at the worst reversed load, limb net section and bearing at the hole within the limb limits (0.77 % strain, STR-08), clamp holes; hole fits his Genmitsu can hold (drill undersize and ream or slip-fit dowel).",
