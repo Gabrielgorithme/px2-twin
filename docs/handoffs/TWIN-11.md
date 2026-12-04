@@ -1,0 +1,118 @@
+# TWIN-11: twin polish (camera presets, follow the bolt, first load, errors in plain words, frame time, how-to)
+
+Branch `run2/TWIN-11`. Spec: `docs/handoffs/TWIN-PLAN.md` section 7 "TWIN-11" (rules 3.2). **Scope narrowed by the
+coordinator during the task (12-04):** TWIN-UI (`run2/specs/TWIN-UI.md`, Gabriel's redesign brief) now owns the
+page layout, the HUD layout, the phone layout and the lighting/look. TWIN-11 finishes the building blocks TWIN-UI
+reuses (camera presets and follow-the-bolt as callable functions, first-load progress, the frame-time hook, the
+how-to and screenshots). What was already built of the layout, phone and lighting items is kept as it is and was
+not extended; those acceptance items are marked **moved to TWIN-UI by the coordinator (12-04)** below, even where
+they pass today.
+
+No physics is added: `polish.js` reads no payload number (`test_polish_computes_no_physics`); every value on screen
+is still one payload sample (rule 3.2-2).
+
+## What was built
+
+- **`px2_twin/web/3d/polish.js`** (new):
+  - `CameraRig`: presets `CAM_PRESETS` Hero, Side, Top, Trigger, Cam. Each move eases in and out (cubic, 750 ms). The
+    fit takes the screen's aspect into account. Close-ups frame their parts as they are drawn now. A drag cancels a
+    move. `flyToBox` (Fit sel.). Follow the bolt: the orbit target rides on the bolt's middle at every sample,
+    eased onto it the first time, and holds where the payload has no bolt.
+  - The Trigger close-up is a **cut-away**. The latch sits inside the slider plates and the midarm, so no direction
+    shows it. `cutawayNodes` hides the visible parts lying wholly on the −Y side (max y ≤ 0.5 mm) that overlap the
+    latch box (23 parts on the 2026-11-15 mesh). A chip says so and offers "show all". The next preset restores
+    exactly those parts.
+  - `LoadCard`: first-load card listing each step (CAD parts with a MB bar, the build warming with the server's
+    progress text, the timeline). It closes when ready and turns into an error card.
+  - `plainError`: server not answering, mesh set missing, unknown build, still warming after 5 min, refused request,
+    sim error, no WebGL. Each comes with what to do; the raw error is under "details". Shot API errors use it too.
+  - `stageLights`: key light with a PCF soft shadow on a ground plane, plus fill, rim and hemisphere lights. No
+    shadow on a software rasteriser or with `?shadows=0`.
+  - `wirePanels`: collapsible panels on a desktop, drawers under 768 px; the HUD folds.
+  - `measureFrameTime`: per frame, the sample update, the render and a one-pixel read-back that waits for the GPU.
+- **`viewer.js` hooks**:
+  - Renderer: no MSAA under 768 px, pixel ratio capped at 2.
+  - The page opens on Hero when no `?view` is given.
+  - Building blocks for TWIN-UI: `PX2V.setCameraPreset(name, ms)`, `PX2V.followBolt(on)`, `PX2V.frameTime(n, moving)`.
+  - `selftest=polish`.
+- **`index.html` / `viewer.css`**: drawer buttons, camera presets, follow bolt, the load card, the cut-away chip.
+  Phase colours on the timeline (event marks from TWIN-9 unchanged), phone media query, touch targets.
+- **Arrows and tubes** have more facets (20 / 28, tubes 16); MSAA as before on a desktop.
+- **Two fixes in the app** (found because the self-test's hover check started to miss):
+  - `overlays.update` now refreshes the world matrices of the objects it rebuilds.
+  - `setView` and the rig refresh the camera's matrices at once.
+  - On main the hover check passed only because the camera never moved before it. A pick or projection between
+    two frames was using stale matrices.
+- **Main app**: the 3D button opens the twin on `p2_pick` on the app's default run (preset `frozen_2026_11_29`, no
+  override). With another preset or an override it shows that run as before (render step 13).
+  - `view_switch.js` only; `index.html`, `app.js`, `styles.css` and the panels are unchanged (`test_main_app_2d_panels_unchanged`).
+  - A build change inside the embedded viewer keeps `embed=1`.
+- **`render_checks.py`**:
+  - `--size 390x844` (mobile emulation, touch, 3x screen). `click_el` opens a closed drawer first and converts page
+    to screen coordinates (`visualViewport`).
+  - Step 17 (TWIN-11), `--shots17`.
+  - The stale steps fixed (Decisions 2).
+- **`test_twin11.py`** (new): static checks, plus `selftest=polish` at desktop and 390 x 844, plus the existing
+  `selftest=1`, `shot` and `effort` self-tests at 390 x 844 with their own pass criteria.
+- **`docs/twin/HOWTO.md`**: start, rebuilding the mesh set and the part map after a CAD change, adding an effort row,
+  adding a build. `README.md` has a TWIN-11 section.
+
+## Results
+
+| acceptance | result |
+|---|---|
+| Camera presets, smooth moves | 5 presets. Each move is measured part way along the ease and ends on its pose (< 1e-3 mm). The in-page ease at t = 0.25 / 0.5 / 0.75 is 0.0625 / 0.5 / 0.9375 of the way (cubic in-out) |
+| Follow the bolt | orbit target on the bolt's middle at every launch sample, ≤ 8e-15 mm |
+| Lighting and ground | soft shadow on the GPU run (none on SwiftShader); **moved to TWIN-UI** for any further look work |
+| Timeline phase colours and event marks | 9 phases, 9 distinct colours; 6 event marks (catch, latched, sear break, string taut, exit, stop peak) |
+| Errors and warm-up in plain words | 6 / 6 error kinds mapped. A real failed load (`?build=no_such_build`) shows "No such build". Warm-up: the server's progress text in the card |
+| Phone layout under 768 px | drawers, touch orbit (1131 mm camera move from a one-finger drag), a tap selects LeftCam#1, pixel ratio 2 on a 3x screen, no MSAA. Built and passing; **moved to TWIN-UI** |
+| All viewer tests and render checks at desktop and 390 x 844 | render checks **17 / 17 PASS at 1600 x 1000 and 17 / 17 PASS at 390 x 844** (d3d11; `docs/show/twin/checks/`). pytest at both sizes: see the result block |
+| 3D button opens p2_pick, 2D unchanged | step 9: iframe `...index.html?embed=1&build=p2_pick` ready, both 2D canvases painted; step 13: override still reaches the 3D view |
+| HOWTO | `docs/twin/HOWTO.md`, 4 sections (tested for the headings and commands) |
+| Screenshots < 1 MB | 16 in `docs/show/twin/`, 43–497 kB |
+
+## Frame time
+
+Measured in the page by `PX2V.frameTime(120, moving)` in render step 17, `--backend d3d11` (headless Edge, ANGLE
+D3D11 on the MSI's NVIDIA RTX 3060 Laptop GPU), p2_pick at 250 gr, Hero view. Each frame is the sample update (moving
+only), the render, and a one-pixel read-back that waits for the GPU. There are 120 frames after 10 warm-up frames,
+with CPU load 49–65 % from other work on the PC. **Measured**, one run each.
+
+| page | drawing buffer | MSAA / shadow | still camera, frame median (p95) | moving, one sample per frame: frame median (p95) | of which sample update |
+|---|---|---|---|---|---|
+| desktop 1600 x 1000 | 1050 x 630, ratio 1 | on / on | 6.0 ms (8.3) | 35.6 ms (47.1) | 12.9 ms |
+| phone 390 x 844, 3x screen | 780 x 810, ratio 2 (capped) | off / on | 5.4 ms (6.5) | 25.3 ms (30.8) | 8.9 ms |
+
+- 249 k triangles, 232 draw calls.
+- The GPU is not the limit (still camera: about 6 ms). The moving case is CPU work per sample: the parts re-placed
+  (animate 2.6 ms), the overlays rebuilt (1.9 ms) and the read-out DOM, measured in a tight loop at 7.6 ms per
+  `setSample`. On top of that come the buffer uploads and the layout.
+- Real playback at 1x moves about 0.6 sample per frame and blends in between, so it sits between the two rows.
+- The phone row is the PC's GPU at phone size, not a phone.
+
+## Decisions
+
+1. **The 3D button opens `p2_pick` on the app's default run; another preset or an override still shows that run.**
+   Alternatives: always p2_pick, which breaks render step 13 (the existing "override reaches the 3D view" check) and
+   the 2D-to-3D link; or a chooser in the iframe (more UI, which is TWIN-UI's now). This one changes only
+   `view_switch.js`.
+2. **The stale render steps were brought back to green without changing what they check.** On main, `render_checks.py`
+   already failed: step 3 and then a crash at step 5.
+   - Steps 5–8, 11 and 12a compare the draft reader's frames with `/api/run`'s raw samples. As the README said, they
+     now load their pages with `contract=draft`; v1 is checked against its payload by step 10's self-test.
+   - Step 3 skips pixels under a force arrow, as the in-page self-test does: a click there pins the arrow (TWIN-2).
+   - Step 5 counts the force arrows drawn instead of force labels: TWIN-2 shows a force label on hover or pin only.
+   - Alternative: rewrite them on v1 (a new check, not a fix). Thresholds unchanged.
+3. **Trigger close-up as a cut-away.** No camera direction sees the latch between the plates and the midarm. Hiding
+   the parts wholly on the camera's side (computed from the drawn boxes, so it survives a new export) is what render
+   step 5 did by hand with `hide=`. It is labelled on screen and fully restored.
+4. **Shadows off on a software rasteriser.** On SwiftShader a second pass costs about a second per frame on the
+   CPU. The shadow is decoration, and the tests run there.
+5. **Scope narrowed by the coordinator (12-04).** Layout, HUD, phone and lighting were kept as built, not extended.
+
+## Still missing / for TWIN-UI
+
+- The main app has no viewport tag: on a phone it shows as a zoomed-out desktop page (2D panels unchanged on
+  purpose). The 3D page alone (`/web/3d/index.html?build=p2_pick`) has the phone layout.
+- Moving frame time is CPU-bound (read-out DOM and overlay rebuild per sample); see ideas.

@@ -1,0 +1,1320 @@
+{
+ "base": "http://127.0.0.1:55298",
+ "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+ "window": [
+  390,
+  844
+ ],
+ "phone": true,
+ "lite": false,
+ "backend": "d3d11",
+ "cpu_load_pct_start": 60,
+ "steps": [
+  {
+   "step": "01 part tree loads (realistic look)",
+   "pass": true,
+   "t_s": 88.3,
+   "page": "visible",
+   "tabs": 1,
+   "tree_items": 191,
+   "manifest_parts": 191,
+   "look": "realistic",
+   "png": "01_part_tree_realistic.png"
+  },
+  {
+   "step": "02 orbit by mouse drag",
+   "pass": true,
+   "t_s": 89.4,
+   "page": "visible",
+   "tabs": 1,
+   "camera_before": [
+    457.6,
+    -782.8,
+    352.1
+   ],
+   "camera_after": [
+    -124.2,
+    619.3,
+    -976.1
+   ],
+   "moved_mm": 2017.0,
+   "orbit_radius_mm": 1099.5,
+   "png": "02_orbit_drag.png"
+  },
+  {
+   "step": "03 select part by mouse click in view",
+   "pass": true,
+   "t_s": 91.5,
+   "page": "visible",
+   "tabs": 1,
+   "clicked_px": [
+    310,
+    187
+   ],
+   "selected": "LeftCam#1",
+   "info_panel": "LeftCam#1",
+   "tree_highlight": "LeftCam#1",
+   "png": "03_select_by_click.png"
+  },
+  {
+   "step": "04 look switch realistic -> engineering (button click)",
+   "pass": true,
+   "t_s": 93.1,
+   "page": "visible",
+   "tabs": 1,
+   "realistic_material": "MeshStandardMaterial",
+   "engineering_material": "MeshLambertMaterial",
+   "parts_with_edges": 189,
+   "png": "04_look_engineering.png"
+  },
+  {
+   "step": "04b look switch back to realistic",
+   "pass": true,
+   "t_s": 93.4,
+   "page": "visible",
+   "tabs": 1,
+   "material": "MeshStandardMaterial"
+  },
+  {
+   "step": "05 timeline band click -> trigger pull frame; contact + force overlays",
+   "pass": true,
+   "t_s": 100.2,
+   "page": "visible",
+   "tabs": 1,
+   "frame": {
+    "phase": "trigger_pull",
+    "sim": "latch_contact",
+    "sample": 271,
+    "N_ns": 1986.8,
+    "contacts": 2,
+    "forces": 2
+   },
+   "run_N_ns_N": 1986.8,
+   "overlay_labels": 4,
+   "png": "05_timeline_trigger_pull_contacts_forces.png"
+  },
+  {
+   "step": "06 slider drag scrubs the Draw phase; values are the raw draw_force sample",
+   "pass": true,
+   "t_s": 105.8,
+   "page": "visible",
+   "tabs": 1,
+   "frame": {
+    "phase": "draw",
+    "sim": "draw_force",
+    "sample": 261,
+    "draw_mm": 132.35503701749002,
+    "hook_N": 793.8407749603178,
+    "lines": 6
+   },
+   "run_sample": [
+    132.35503701749002,
+    793.8407749603178
+   ],
+   "png": "06_scrub_draw_simulated_lines.png"
+  },
+  {
+   "step": "07 overlay toggles hide provenance chips and check badges; stress marked n/a",
+   "pass": true,
+   "t_s": 108.2,
+   "page": "visible",
+   "tabs": 1,
+   "toggles": [
+    "frame:on",
+    "contacts:off",
+    "forces:on",
+    "simlines:on",
+    "checks:off",
+    "provenance:off",
+    "stress:off"
+   ],
+   "png": "07_overlays_toggled_off.png"
+  },
+  {
+   "step": "08 a phase with no simulation is shown as such",
+   "pass": true,
+   "t_s": 109.2,
+   "page": "visible",
+   "tabs": 1,
+   "readout": "Launch no simulation no simulation yet (BAL)",
+   "png": "08_empty_phase_launch.png"
+  },
+  {
+   "step": "09 3D view served by the existing app (same origin), 2D panels still work",
+   "pass": true,
+   "t_s": 167.3,
+   "page": "visible",
+   "tabs": 1,
+   "iframe_src": "http://127.0.0.1:55298/web/3d/index.html?embed=1&build=p2_pick",
+   "ready": "1",
+   "status_2d": "5 FAIL, 10 WARN",
+   "canvas_colours": {
+    "cv-top-xy": 59,
+    "cv-latch-xz": 147
+   },
+   "external_urls": [],
+   "png": [
+    "09a_main_app_2d_panels.png",
+    "09b_main_app_3d_view.png"
+   ]
+  },
+  {
+   "step": "10 in-page self-test",
+   "pass": true,
+   "t_s": 185.0,
+   "page": "visible",
+   "tabs": 1,
+   "parts_loaded": 191,
+   "frames_total": 1351,
+   "frames_expected": 1351,
+   "phases": [
+    "return:5",
+    "catch:24",
+    "draw:63",
+    "latch:52",
+    "stow:44",
+    "trigger_pull:19",
+    "release:9",
+    "launch:12",
+    "after_shot:13"
+   ],
+   "overlays": [
+    "frame:ok",
+    "contacts:ok",
+    "forces:ok",
+    "simlines:ok",
+    "checks:ok",
+    "provenance:ok",
+    "stress:na"
+   ],
+   "not_audited": 10,
+   "pass_inputs": true,
+   "pass_truth": true,
+   "orbit_moved_mm": 1475.8,
+   "click_selected": "LeftCam#1",
+   "toggle_simlines": [
+    false,
+    true,
+    17,
+    false
+   ],
+   "slider_unreachable": 0,
+   "scale_contrast": {
+    "engineering": 16.26,
+    "realistic": 17.81
+   },
+   "return_chips_simulated": 0,
+   "mirror_labels": 4,
+   "ui_validated_claims": 0
+  },
+  {
+   "step": "11 pose check equals an independent recomputation and is shown (sim full-draw cam axle vs CAD Load axle)",
+   "pass": true,
+   "t_s": 208.9,
+   "page": "visible",
+   "tabs": 1,
+   "d_mm": {
+    "cad_baseline": 2.124,
+    "frozen_2026_11_29": 18.004
+   },
+   "d_mm_recomputed": {
+    "cad_baseline": 2.124,
+    "frozen_2026_11_29": 18.004
+   },
+   "shown": {
+    "cad_baseline": {
+     "in_notes": true,
+     "warn_badge": true,
+     "bar_names_preset": true
+    },
+    "frozen_2026_11_29": {
+     "in_notes": true,
+     "warn_badge": true,
+     "bar_names_preset": true
+    }
+   },
+   "png": "11_pose_check_frozen_preset.png"
+  },
+  {
+   "step": "12 Return shown as assumed (not simulated); mirrored -Y half dashed and labelled assumed",
+   "pass": true,
+   "t_s": 221.6,
+   "page": "visible",
+   "tabs": 1,
+   "return_readout": {
+    "text": "Return \u00b7 stow_kinematics sample 360 (1/361 in phase) not audited \u00b7 not validated ASSUMED \u00b7 not simulated no simulation of the return: stow_kinematics path replayed backwards\nprogress 1.000 - assumed\nr",
+    "simulated": 0,
+    "assumed": 6,
+    "basis": "reversed",
+    "phase": "return"
+   },
+   "mirror": {
+    "lines": 8,
+    "dashed": [
+     "cable_secondary_right",
+     "limb_right_lower",
+     "limb_right_upper",
+     "string_primary_right"
+    ],
+    "derived": [
+     "cable_secondary_right",
+     "limb_right_lower",
+     "limb_right_upper",
+     "string_primary_right"
+    ],
+    "labels": 4,
+    "readout": true
+   },
+   "png": [
+    "12a_return_phase_assumed.png",
+    "12b_mirrored_half_dashed_assumed.png"
+   ]
+  },
+  {
+   "step": "13 embedded: sidebar override reaches the 3D view and is named there",
+   "pass": true,
+   "t_s": 301.7,
+   "page": "visible",
+   "tabs": 1,
+   "limb_width_before": 20,
+   "limb_width_set": 25,
+   "peak_hook_2d": "646 N",
+   "view3d": {
+    "overrides": {
+     "limbs_strings.limb_width_mm": 25
+    },
+    "limb_width": 25,
+    "peak": "646 N",
+    "bar": "Sims: preset frozen_2026_11_29 + 1 override \u00b7 CAD snapshot 2026-11-29_baseline \u00b7 contract 1.2.0 (core v1, POST /api/cycle)",
+    "notes": "overrides This is preset frozen_2026_11_29 with 1 parameter changed: limbs_strings.limb_width_mm = 25.\nGeometry is the CAD export (Load pose) moved by the contr",
+    "preset": "frozen_2026_11_29"
+   },
+   "preset_2d": "frozen_2026_11_29",
+   "png": "13_embed_override_reaches_3d.png"
+  },
+  {
+   "step": "14 parts move with the contract: brace, half draw, full draw, latched, stowed; the cycle plays with no console error",
+   "pass": true,
+   "t_s": 325.4,
+   "page": "visible",
+   "tabs": 1,
+   "named": {
+    "brace": 29,
+    "half_draw": 71,
+    "full_draw": 107,
+    "latched": 128,
+    "stowed": 187
+   },
+   "states": {
+    "brace": {
+     "idx": 29,
+     "phase": "draw.draw",
+     "holder": "carriage",
+     "draw_mm": 0.3532533237740054,
+     "cam_payload_deg": 175.00379840796714,
+     "cam_held": false,
+     "lever_payload_deg": -12.852190518392783,
+     "status": "Moving: 10 rigid parts, 4 bent limbs, 4 string tubes \u00b7 drawn by assumption: nut (held), sear (held), trigger (held), cam_right (mirrored), limb_tip_right (mirrored), limb_right_lower (mirrored), limb_right_upper (mirrored), string_primary_right (mirrored), cable_secondary_right (mirrored) assumed",
+     "badge": "geometry: CAD of 2026-11-15 (mesh set px2_2026-11-15) \u00b7 matches this build (preset cad_baseline)",
+     "tubes": 4,
+     "string_cad_visible": false,
+     "lever_matrix_row0": [
+      -0.2889,
+      0,
+      -0.9574,
+      -290.5562
+     ]
+    },
+    "half_draw": {
+     "idx": 71,
+     "phase": "draw.draw",
+     "holder": "carriage",
+     "draw_mm": 74.53645131631536,
+     "cam_payload_deg": 152.65592108241836,
+     "cam_held": false,
+     "lever_payload_deg": -64.53157351813014,
+     "status": "Moving: 10 rigid parts, 4 bent limbs, 4 string tubes \u00b7 drawn by assumption: nut (held), sear (held), trigger (held), cam_right (mirrored), limb_tip_right (mirrored), limb_right_lower (mirrored), limb_right_upper (mirrored), string_primary_right (mirrored), cable_secondary_right (mirrored) assumed",
+     "badge": "geometry: CAD of 2026-11-15 (mesh set px2_2026-11-15) \u00b7 matches this build (preset cad_baseline)",
+     "tubes": 4,
+     "string_cad_visible": false,
+     "lever_matrix_row0": [
+      0.572,
+      0,
+      -0.8203,
+      -93.4783
+     ]
+    },
+    "full_draw": {
+     "idx": 107,
+     "phase": "latch.close",
+     "holder": "carriage",
+     "draw_mm": 147.30885646193445,
+     "cam_payload_deg": 79.34610417797781,
+     "cam_held": false,
+     "lever_payload_deg": -115.21479547966109,
+     "status": "Moving: 10 rigid parts, 4 bent limbs, 4 string tubes \u00b7 drawn by assumption: cam_right (mirrored), limb_tip_right (mirrored), limb_right_lower (mirrored), limb_right_upper (mirrored), string_primary_right (mirrored), cable_secondary_right (mirrored) assumed",
+     "badge": "geometry: CAD of 2026-11-15 (mesh set px2_2026-11-15) \u00b7 matches this build (preset cad_baseline)",
+     "tubes": 4,
+     "string_cad_visible": false,
+     "lever_matrix_row0": [
+      0.997,
+      0,
+      -0.0772,
+      -0.2263
+     ]
+    },
+    "latched": {
+     "idx": 128,
+     "phase": "latch.pull_away",
+     "holder": "nut",
+     "draw_mm": null,
+     "cam_payload_deg": null,
+     "cam_held": true,
+     "lever_payload_deg": -116.09080862757358,
+     "status": "Moving: 10 rigid parts, 4 bent limbs, 4 string tubes \u00b7 held (no pose in the contract here, last one shown): cam_left, cam_right, limb_tip_left, limb_tip_right, limb_left_lower, limb_left_upper, limb_right_lower, limb_right_upper, string_primary_left, string_primary_right, cable_secondary_left, cable_secondary_right assumed",
+     "badge": "geometry: CAD of 2026-11-15 (mesh set px2_2026-11-15) \u00b7 matches this build (preset cad_baseline)",
+     "tubes": 4,
+     "string_cad_visible": false,
+     "lever_matrix_row0": [
+      0.9981,
+      0,
+      -0.062,
+      -0.0733
+     ]
+    },
+    "stowed": {
+     "idx": 187,
+     "phase": "stow.tilt",
+     "holder": "nut",
+     "draw_mm": 146.84803701749001,
+     "cam_payload_deg": 79.93959629370501,
+     "cam_held": false,
+     "lever_payload_deg": 0,
+     "status": "Moving: 10 rigid parts, 4 bent limbs, 4 string tubes \u00b7 drawn by assumption: nut (held), sear (held), trigger (held), cam_left (held), cam_right (mirrored), limb_tip_left (held), limb_tip_right (mirrored), limb_left_lower (held), limb_left_upper (held), limb_right_lower (mirrored), limb_right_upper (mirrored), string_primary_left (held), string_primary_right (mirrored), cable_secondary_left (held), cable_secondary_right (mirrored) assumed",
+     "badge": "geometry: CAD of 2026-11-15 (mesh set px2_2026-11-15) \u00b7 matches this build (preset cad_baseline)",
+     "tubes": 4,
+     "string_cad_visible": false,
+     "lever_matrix_row0": [
+      -0.4946,
+      0,
+      -0.8691,
+      -338.377
+     ]
+    }
+   },
+   "u_after_8s_play": 0.5849200000000009,
+   "console_errors": [],
+   "png": [
+    "14a_brace.png",
+    "14b_half_draw.png",
+    "14c_full_draw.png",
+    "14d_latched.png",
+    "14e_stowed.png"
+   ]
+  },
+  {
+   "step": "15 shot mode: release, mid-stroke, exit, stop peak for 154 gr, 400 gr and dry fire; one API call per setting",
+   "pass": true,
+   "t_s": 350.9,
+   "page": "visible",
+   "tabs": 1,
+   "states": {
+    "154gr": {
+     "api_calls": 1,
+     "samples": {
+      "release": 216,
+      "mid_stroke": 222,
+      "exit": 229,
+      "stop_peak": 233
+     },
+     "screens": {
+      "release": {
+       "idx": 216,
+       "phase": "launch",
+       "t_ms": 1.665334536937226e-14,
+       "speed_now": 0,
+       "speed_shot": 50.31516355227511,
+       "Tp_now": 0,
+       "Tp_peak": 668.4403014268313,
+       "axle_now": 129.30396697772062,
+       "tip_now": 227.13926042058188,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 0.000 ms since release simulated",
+       "dry_chip": false
+      },
+      "mid_stroke": {
+       "idx": 222,
+       "phase": "launch",
+       "t_ms": 3.7499999999988747,
+       "speed_now": 15.224096477452541,
+       "speed_shot": 50.31516355227511,
+       "Tp_now": 21.538002149047973,
+       "Tp_peak": 668.4403014268313,
+       "axle_now": 143.72457307205107,
+       "tip_now": 192.38910996462837,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 3.750 ms since release simulated",
+       "dry_chip": false
+      },
+      "exit": {
+       "idx": 229,
+       "phase": "after_shot",
+       "t_ms": 7.526666666664365,
+       "speed_now": 50.306478588744774,
+       "speed_shot": 50.31516355227511,
+       "Tp_now": 625.5565444251387,
+       "Tp_peak": 668.4403014268313,
+       "axle_now": 1636.1572945596383,
+       "tip_now": 1366.3204476864018,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 7.527 ms since release simulated",
+       "dry_chip": false
+      },
+      "stop_peak": {
+       "idx": 233,
+       "phase": "after_shot",
+       "t_ms": 7.633333333330957,
+       "speed_now": 50.31554045452339,
+       "speed_shot": 50.31516355227511,
+       "Tp_now": 666.0156129843517,
+       "Tp_peak": 668.4403014268313,
+       "axle_now": 1734.791140590717,
+       "tip_now": 1445.0160830481923,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 7.633 ms since release simulated",
+       "dry_chip": false
+      }
+     }
+    },
+    "400gr": {
+     "api_calls": 1,
+     "samples": {
+      "release": 216,
+      "mid_stroke": 222,
+      "exit": 228,
+      "stop_peak": 229
+     },
+     "screens": {
+      "release": {
+       "idx": 216,
+       "phase": "launch",
+       "t_ms": 1.9650947535861976e-14,
+       "speed_now": 0,
+       "speed_shot": 33.275475094492016,
+       "Tp_now": 0,
+       "Tp_peak": 264.72246993743187,
+       "axle_now": 129.30396697772062,
+       "tip_now": 227.13926042058185,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 0.000 ms since release simulated",
+       "dry_chip": false
+      },
+      "mid_stroke": {
+       "idx": 222,
+       "phase": "launch",
+       "t_ms": 4.424999999999282,
+       "speed_now": 14.885036303219925,
+       "speed_shot": 33.275475094492016,
+       "Tp_now": 75.54157941539127,
+       "Tp_peak": 264.72246993743187,
+       "axle_now": 294.1995213191073,
+       "tip_now": 301.83796072825373,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 4.425 ms since release simulated",
+       "dry_chip": false
+      },
+      "exit": {
+       "idx": 228,
+       "phase": "after_shot",
+       "t_ms": 8.849999999998523,
+       "speed_now": 33.27953130020831,
+       "speed_shot": 33.275475094492016,
+       "Tp_now": 250.4456481424227,
+       "Tp_peak": 264.72246993743187,
+       "axle_now": 667.1581511699787,
+       "tip_now": 564.4058847789073,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 8.850 ms since release simulated",
+       "dry_chip": false
+      },
+      "stop_peak": {
+       "idx": 229,
+       "phase": "after_shot",
+       "t_ms": 9.101666666665448,
+       "speed_now": 33.280906671037975,
+       "speed_shot": 33.275475094492016,
+       "Tp_now": 252.65997388970618,
+       "Tp_peak": 264.72246993743187,
+       "axle_now": 668.9909919568238,
+       "tip_now": 564.0149576615447,
+       "bolt_visible": true,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 9.102 ms since release simulated",
+       "dry_chip": false
+      }
+     }
+    },
+    "dryfire": {
+     "api_calls": 1,
+     "samples": {
+      "release": 216,
+      "mid_stroke": 222,
+      "exit": 227,
+      "stop_peak": 227
+     },
+     "screens": {
+      "release": {
+       "idx": 216,
+       "phase": "launch",
+       "t_ms": 1.4122036873228765e-14,
+       "speed_now": null,
+       "speed_shot": 123.59992664423609,
+       "Tp_now": 0,
+       "Tp_peak": 861.8518089191973,
+       "axle_now": 129.30396697772062,
+       "tip_now": 227.13926042058188,
+       "bolt_visible": false,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 0.000 ms since release simulated",
+       "dry_chip": true
+      },
+      "mid_stroke": {
+       "idx": 222,
+       "phase": "launch",
+       "t_ms": 3.179999999999291,
+       "speed_now": null,
+       "speed_shot": 123.59992664423609,
+       "Tp_now": 4.265684336461019,
+       "Tp_peak": 861.8518089191973,
+       "axle_now": 101.11895315751369,
+       "tip_now": 172.23372304337622,
+       "bolt_visible": false,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 3.180 ms since release simulated",
+       "dry_chip": true
+      },
+      "exit": {
+       "idx": 227,
+       "phase": "launch",
+       "t_ms": 5.829999999998677,
+       "speed_now": null,
+       "speed_shot": 123.59992664423609,
+       "Tp_now": 38.44941028077399,
+       "Tp_peak": 861.8518089191973,
+       "axle_now": 118.12364222129752,
+       "tip_now": 115.7762168666701,
+       "bolt_visible": false,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 5.830 ms since release simulated",
+       "dry_chip": true
+      },
+      "stop_peak": {
+       "idx": 227,
+       "phase": "launch",
+       "t_ms": 5.829999999998677,
+       "speed_now": null,
+       "speed_shot": 123.59992664423609,
+       "Tp_now": 38.44941028077399,
+       "Tp_peak": 861.8518089191973,
+       "axle_now": 118.12364222129752,
+       "tip_now": 115.7762168666701,
+       "bolt_visible": false,
+       "clock": "SHOT \u00b7 slow motion 1/400 \u00b7 t = 5.830 ms since release simulated",
+       "dry_chip": true
+      }
+     }
+    }
+   },
+   "console_errors": [],
+   "png": [
+    "15a_154gr_release.png",
+    "15b_154gr_mid_stroke.png",
+    "15c_154gr_exit.png",
+    "15d_154gr_stop_peak.png",
+    "15e_400gr_release.png",
+    "15f_400gr_mid_stroke.png",
+    "15g_400gr_exit.png",
+    "15h_400gr_stop_peak.png",
+    "15i_dryfire_release.png",
+    "15j_dryfire_mid_stroke.png",
+    "15k_dryfire_exit.png",
+    "15l_dryfire_stop_peak.png"
+   ]
+  },
+  {
+   "step": "16 effort colours: full draw (engineering, realistic), 154 gr stop peak, dry fire EA 1200 over 1, no-model part; every force family",
+   "pass": true,
+   "t_s": 364.9,
+   "page": "visible",
+   "tabs": 1,
+   "states": {
+    "full_draw_engineering": {
+     "idx": 91,
+     "phase": "draw",
+     "mode": "now",
+     "look": "engineering",
+     "shot": "bolt",
+     "bolt_gr": 250,
+     "ea_kN": 300,
+     "selected": null,
+     "cam": {
+      "kind": "value",
+      "colour": "#433a81",
+      "u": 0.1681433503240874,
+      "part": "cams",
+      "row": "cam_h1_boss_root",
+      "over": false,
+      "tag": "u 0.17"
+     },
+     "sel": null,
+     "peak_cams": {
+      "u": 0.5249864079650713,
+      "row": "cam_post_root"
+     },
+     "panel": "",
+     "arrows": {
+      "strings_on_axle_left": 1,
+      "strings_on_axle_right": 1,
+      "string_tension_left": 1,
+      "string_tension_right": 1,
+      "cable_tension_left": 1,
+      "cable_tension_right": 1,
+      "pin_load_left": 1,
+      "pin_load_right": 1,
+      "tip_on_limb_left": 1,
+      "tip_on_limb_right": 1,
+      "string_on_hooks": 1,
+      "midarm_on_carriage": 1,
+      "front_pin_slot_normal": 1,
+      "front_pin_slot_friction": 1,
+      "rear_pin_slot_normal": 1,
+      "rear_pin_slot_friction": 1,
+      "hand": 1
+     },
+     "no_model": 139
+    },
+    "full_draw_realistic": {
+     "idx": 91,
+     "phase": "draw",
+     "mode": "now",
+     "look": "realistic",
+     "shot": "bolt",
+     "bolt_gr": 250,
+     "ea_kN": 300,
+     "selected": null,
+     "cam": {
+      "kind": "value",
+      "colour": "#433a81",
+      "u": 0.1681433503240874,
+      "part": "cams",
+      "row": "cam_h1_boss_root",
+      "over": false,
+      "tag": "u 0.17"
+     },
+     "sel": null,
+     "peak_cams": {
+      "u": 0.5249864079650713,
+      "row": "cam_post_root"
+     },
+     "panel": "",
+     "arrows": {
+      "strings_on_axle_left": 1,
+      "strings_on_axle_right": 1,
+      "string_tension_left": 1,
+      "string_tension_right": 1,
+      "cable_tension_left": 1,
+      "cable_tension_right": 1,
+      "pin_load_left": 1,
+      "pin_load_right": 1,
+      "tip_on_limb_left": 1,
+      "tip_on_limb_right": 1,
+      "string_on_hooks": 1,
+      "midarm_on_carriage": 1,
+      "front_pin_slot_normal": 1,
+      "front_pin_slot_friction": 1,
+      "rear_pin_slot_normal": 1,
+      "rear_pin_slot_friction": 1,
+      "hand": 1
+     },
+     "no_model": 139
+    },
+    "stop_peak_154gr": {
+     "idx": 234,
+     "phase": "after_shot",
+     "mode": "peak",
+     "look": "realistic",
+     "shot": "bolt",
+     "bolt_gr": 154,
+     "ea_kN": 300,
+     "selected": "LeftCam#1",
+     "cam": {
+      "kind": "value",
+      "colour": "#7bd150",
+      "u": 0.8014777287667134,
+      "part": "cams",
+      "row": "cam_post_root",
+      "over": false,
+      "tag": "u 0.80"
+     },
+     "sel": {
+      "kind": "value",
+      "colour": "#7bd150",
+      "u": 0.8014777287667134,
+      "part": "cams",
+      "row": "cam_post_root",
+      "over": false,
+      "tag": "u 0.80"
+     },
+     "peak_cams": {
+      "u": 0.8014777287667134,
+      "row": "cam_post_root"
+     },
+     "panel": "Effort\nu 0.80 governing cams \u00b7 cam_post_root (peak of this shot)\ncams \u00b7 shot_dynamics run maxima (after_shot) \u00b7 check: load at peak \u00b7 stress / allowable = u\nprimary post R4.0: post root (von Mises, root fillet), root R0.2 as drawn\nTp_N 668.4 N \u00b7 403.1 MPa / 503.0 MPa = 0.80\ndocs/as_size/cam_post_fe_r02.json simulated (3D TET10 FE, assumed model)\nprimary post R4.0: post root (von Mises, root fillet",
+     "arrows": {
+      "string_tension_left": 1,
+      "string_tension_right": 1,
+      "cable_tension_left": 1,
+      "cable_tension_right": 1,
+      "pin_load_left": 1,
+      "pin_load_right": 1,
+      "tip_on_limb_left": 1,
+      "tip_on_limb_right": 1
+     },
+     "no_model": 139
+    },
+    "dryfire_ea1200": {
+     "idx": 228,
+     "phase": "after_shot",
+     "mode": "peak",
+     "look": "realistic",
+     "shot": "dry_fire",
+     "bolt_gr": null,
+     "ea_kN": 1200,
+     "selected": "LeftCam#1",
+     "cam": {
+      "kind": "value",
+      "colour": "#e8112d",
+      "u": 2.318795967427214,
+      "part": "cams",
+      "row": "cam_post_root",
+      "over": true,
+      "tag": "u 2.32"
+     },
+     "sel": {
+      "kind": "value",
+      "colour": "#e8112d",
+      "u": 2.318795967427214,
+      "part": "cams",
+      "row": "cam_post_root",
+      "over": true,
+      "tag": "u 2.32"
+     },
+     "peak_cams": {
+      "u": 2.318795967427214,
+      "row": "cam_post_root"
+     },
+     "panel": "Effort\nu 2.32 governing cams \u00b7 cam_post_root over the allowable (peak of this shot)\ncams \u00b7 shot_dynamics run maxima (launch) \u00b7 check: load at peak \u00b7 stress / allowable = u\nprimary post R4.0: post root (von Mises, root fillet), root R0.2 as drawn\nTp_N 1933.9 N \u00b7 1166.4 MPa / 503.0 MPa = 2.32\ndocs/as_size/cam_post_fe_r02.json simulated (3D TET10 FE, assumed model)\nprimary post R4.0: post root (von M",
+     "arrows": {},
+     "no_model": 139
+    },
+    "no_model_selected": {
+     "idx": 197,
+     "phase": "trigger_pull",
+     "mode": "now",
+     "look": "realistic",
+     "shot": "dry_fire",
+     "bolt_gr": null,
+     "ea_kN": 1200,
+     "selected": "BoltGuide#1",
+     "cam": {
+      "kind": "value",
+      "colour": "#365d8d",
+      "u": 0.292205553269297,
+      "part": "cams",
+      "row": "cam_h1_boss_root",
+      "over": false,
+      "tag": "u 0.29"
+     },
+     "sel": {
+      "kind": "no_model",
+      "colour": "#8a8f98",
+      "group": "BoltGuide",
+      "tag": "no model"
+     },
+     "peak_cams": {
+      "u": 2.318795967427214,
+      "row": "cam_post_root"
+     },
+     "panel": "Effort\nno model BoltGuide\n\nWhy grey: no load path worth a model now (TWIN-PLAN section 5)\n\nWhat it would take: a stress model per unit of a load the twin answer carries (a hand formula or an FE result from a handoff, as a row with its source, limit and tag in px2_twin/effort), then this part is coloured.",
+     "arrows": {
+      "string_on_nut": 1,
+      "strings_on_axle_left": 1,
+      "strings_on_axle_right": 1,
+      "string_tension_left": 1,
+      "string_tension_right": 1,
+      "cable_tension_left": 1,
+      "cable_tension_right": 1,
+      "pin_load_left": 1,
+      "pin_load_right": 1,
+      "tip_on_limb_left": 1,
+      "tip_on_limb_right": 1,
+      "latch": 2,
+      "finger": 1
+     },
+     "no_model": 139
+    }
+   },
+   "console_errors": [],
+   "png": [
+    "16a_full_draw_engineering.png",
+    "16b_full_draw_realistic.png",
+    "16c_stop_peak_154gr_cam.png",
+    "16d_dryfire_ea1200_cam_over.png",
+    "16e_no_model_part_selected.png"
+   ]
+  },
+  {
+   "step": "17 TWIN-11: camera presets (eased), follow the bolt, phase colours and marks, first-load card, panels as drawers, touch, plain-words errors, frame time",
+   "pass": true,
+   "t_s": 389.1,
+   "page": "visible",
+   "tabs": 1,
+   "first_load": {
+    "card_hidden": true,
+    "state": "done",
+    "page_ms": 2085,
+    "steps": [
+     "Starting 3D drawing",
+     "Loading the CAD parts (191 parts, mesh set px2_2026-11-15)",
+     "Asking the server for build p2_pick",
+     "Computing the timeline of p2_pick: 250 gr bolt, string EA 300 kN"
+    ],
+    "small": true,
+    "shadows": true,
+    "msaa": false,
+    "pixel_ratio": 3,
+    "renderer_ratio": 2,
+    "view_css": [
+     390,
+     405
+    ],
+    "viewport": [
+     390,
+     844
+    ],
+    "scroll_w": 390,
+    "preset": "hero",
+    "wall_s": 3.2
+   },
+   "presets": {
+    "side": {
+     "mid_samples": [
+      [
+       0,
+       0.001
+      ],
+      [
+       0.001,
+       0.078
+      ],
+      [
+       0.011,
+       0.15
+      ],
+      [
+       0.039,
+       0.223
+      ],
+      [
+       0.094,
+       0.296
+      ],
+      [
+       0.185,
+       0.369
+      ],
+      [
+       0.322,
+       0.44
+      ],
+      [
+       0.514,
+       0.511
+      ]
+     ],
+     "part_way": true,
+     "moved_mm": 772.2,
+     "d_pos": 0.0,
+     "d_target": 0.0,
+     "on": true
+    },
+    "top": {
+     "mid_samples": [
+      [
+       0,
+       0.001
+      ],
+      [
+       0.001,
+       0.074
+      ],
+      [
+       0.011,
+       0.147
+      ],
+      [
+       0.039,
+       0.219
+      ],
+      [
+       0.094,
+       0.293
+      ],
+      [
+       0.185,
+       0.366
+      ],
+      [
+       0.322,
+       0.437
+      ],
+      [
+       0.513,
+       0.51
+      ]
+     ],
+     "part_way": true,
+     "moved_mm": 1091.9,
+     "d_pos": 0.0,
+     "d_target": 0.0,
+     "on": true
+    },
+    "trigger": {
+     "mid_samples": [
+      [
+       0.0,
+       0.005
+      ],
+      [
+       0.001,
+       0.073
+      ],
+      [
+       0.01,
+       0.144
+      ],
+      [
+       0.037,
+       0.219
+      ],
+      [
+       0.091,
+       0.29
+      ],
+      [
+       0.18,
+       0.362
+      ],
+      [
+       0.265,
+       0.431
+      ],
+      [
+       0.48,
+       0.499
+      ]
+     ],
+     "part_way": true,
+     "moved_mm": 728.3,
+     "d_pos": 0.0,
+     "d_target": 0.0,
+     "on": true
+    },
+    "cam": {
+     "mid_samples": [
+      [
+       0,
+       0.002
+      ],
+      [
+       0.001,
+       0.075
+      ],
+      [
+       0.011,
+       0.146
+      ],
+      [
+       0.039,
+       0.22
+      ],
+      [
+       0.094,
+       0.293
+      ],
+      [
+       0.186,
+       0.364
+      ],
+      [
+       0.322,
+       0.439
+      ],
+      [
+       0.515,
+       0.51
+      ]
+     ],
+     "part_way": true,
+     "moved_mm": 646.1,
+     "d_pos": 0.0,
+     "d_target": 0.0,
+     "on": true
+    },
+    "hero": {
+     "mid_samples": [
+      [
+       0.0,
+       0.002
+      ],
+      [
+       0.001,
+       0.07
+      ],
+      [
+       0.01,
+       0.143
+      ],
+      [
+       0.037,
+       0.219
+      ],
+      [
+       0.09,
+       0.293
+      ],
+      [
+       0.179,
+       0.362
+      ],
+      [
+       0.313,
+       0.434
+      ],
+      [
+       0.501,
+       0.508
+      ]
+     ],
+     "part_way": true,
+     "moved_mm": 797.7,
+     "d_pos": 0.0,
+     "d_target": 0.0,
+     "on": true
+    }
+   },
+   "follow_bolt": {
+    "samples": [
+     [
+      216,
+      0
+     ],
+     [
+      217,
+      3.552713678800501e-15
+     ],
+     [
+      218,
+      0
+     ],
+     [
+      219,
+      3.552713678800501e-15
+     ],
+     [
+      220,
+      0
+     ],
+     [
+      221,
+      7.105427357601002e-15
+     ],
+     [
+      222,
+      7.944109290391274e-15
+     ],
+     [
+      223,
+      0
+     ],
+     [
+      224,
+      3.552713678800501e-15
+     ],
+     [
+      225,
+      3.972054645195637e-15
+     ],
+     [
+      226,
+      0
+     ],
+     [
+      227,
+      0
+     ]
+    ],
+    "follow_off_after": true
+   },
+   "timeline": {
+    "bands": 9,
+    "colours": [
+     "#8b95a3",
+     "#5ab0ff",
+     "#3ccf91",
+     "#c6e05a",
+     "#9b8cff",
+     "#ff9f43",
+     "#ff6b6b",
+     "#ff3d71",
+     "#d980fa"
+    ],
+    "distinct": 9,
+    "marks": [
+     "catch",
+     "latched",
+     "sear_break",
+     "string_taut",
+     "exit",
+     "stop_peak"
+    ]
+   },
+   "phone": {
+    "left": 54.609375,
+    "right": 390,
+    "w": 390,
+    "open": true,
+    "scrim": true,
+    "closed_after_scrim": true,
+    "left_open": true,
+    "hud_folded": true,
+    "hud_unfolds": true,
+    "touch_orbit_mm": 1130.6,
+    "tap_selected": "LeftCam#1"
+   },
+   "frame_time": {
+    "frame": {
+     "n": 120,
+     "mean_ms": 25.04,
+     "median_ms": 25.3,
+     "p95_ms": 30.8,
+     "max_ms": 34.6
+    },
+    "update": {
+     "n": 120,
+     "mean_ms": 9.04,
+     "median_ms": 8.9,
+     "p95_ms": 12.1,
+     "max_ms": 14.1
+    },
+    "raf_interval": {
+     "n": 120,
+     "mean_ms": 33.18,
+     "median_ms": 30.4,
+     "p95_ms": 42.5,
+     "max_ms": 48.5
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "drawing_buffer": [
+     780,
+     810
+    ],
+    "pixel_ratio": 2,
+    "css_size": [
+     390,
+     405
+    ],
+    "msaa": false,
+    "shadows": true,
+    "triangles": 249169,
+    "draw_calls": 231,
+    "still": {
+     "frame": {
+      "n": 120,
+      "mean_ms": 5.46,
+      "median_ms": 5.4,
+      "p95_ms": 6.5,
+      "max_ms": 8.7
+     },
+     "update": {
+      "n": 120,
+      "mean_ms": 0,
+      "median_ms": 0,
+      "p95_ms": 0,
+      "max_ms": 0.1
+     },
+     "raf_interval": {
+      "n": 120,
+      "mean_ms": 6.06,
+      "median_ms": 6.1,
+      "p95_ms": 6.2,
+      "max_ms": 6.9
+     },
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "drawing_buffer": [
+      780,
+      810
+     ],
+     "pixel_ratio": 2,
+     "css_size": [
+      390,
+      405
+     ],
+     "msaa": false,
+     "shadows": true,
+     "triangles": 249169,
+     "draw_calls": 231
+    }
+   },
+   "errors": {
+    "kinds": {
+     "server": true,
+     "mesh": true,
+     "warm": true,
+     "build": true,
+     "sim": true,
+     "webgl": true
+    },
+    "unknown_build": {
+     "ready": "error",
+     "state": "error",
+     "text": "No such build\n\nThe server does not know this build (while loading build no_such_build).\n\nPick a build from the list (data/twin/builds/), for example p2_pick.\n\ndetails\nReload"
+    }
+   },
+   "console_errors": [],
+   "png": [
+    "phone_17a_hero.png",
+    "phone_17b_preset_side.png",
+    "phone_17b_preset_trigger.png",
+    "phone_17b_preset_cam.png",
+    "phone_17c_follow_bolt_mid_stroke.png",
+    "phone_17d_drawer_panels.png",
+    "phone_17e_drawer_parts.png",
+    "phone_17f_hud_unfolded.png",
+    "phone_17g_error_unknown_build.png"
+   ],
+   "png_bytes": {
+    "phone_17a_hero.png": 188403,
+    "phone_17b_preset_side.png": 158000,
+    "phone_17b_preset_trigger.png": 169868,
+    "phone_17b_preset_cam.png": 238023,
+    "phone_17c_follow_bolt_mid_stroke.png": 243805,
+    "phone_17d_drawer_panels.png": 153355,
+    "phone_17e_drawer_parts.png": 106825,
+    "phone_17f_hud_unfolded.png": 258730,
+    "phone_17g_error_unknown_build.png": 43117
+   }
+  }
+ ],
+ "focus_emulation": true,
+ "profile_removed": true,
+ "pass": true,
+ "cpu_load_pct_end": 65,
+ "elapsed_s": 396.3
+}

@@ -1,5 +1,6 @@
 """Headless render checks for the 3D viewer (VIS-01; step 14: TWIN-7, the parts move; step 15: TWIN-9, shot mode;
-step 16: TWIN-10, effort colours and the complete force arrows).
+step 16: TWIN-10, effort colours and the complete force arrows; step 17: TWIN-11, camera presets, follow the bolt,
+first load, plain-words errors, phone layout, frame time).
 
 Starts the local app (uvicorn, the same FastAPI server the 2D app uses), opens it in headless
 Microsoft Edge (or Chrome) through the DevTools protocol, drives it with real mouse events
@@ -7,7 +8,10 @@ Microsoft Edge (or Chrome) through the DevTools protocol, drives it with real mo
 ``docs/show/checks/`` and writes ``docs/show/checks/render_checks.json`` with what each step
 measured. Exit code 0 only if every step passed.
 
-    python px2_twin/web/3d/checks/render_checks.py [--url http://127.0.0.1:8765] [--out DIR] [--only 14]
+    python px2_twin/web/3d/checks/render_checks.py [--url http://127.0.0.1:8765] [--out DIR] [--only 14] [--size 390x844]
+
+``--size 390x844`` (TWIN-11) runs the same steps on a phone-sized page: mobile emulation, touch, device pixel ratio
+3 (the viewer caps it at 2); clicks on controls inside a closed drawer open that drawer first, as a user would.
 
 Needs: websocket-client (pip), Edge or Chrome installed. WebGL runs on SwiftShader (CPU) by
 default; ``--backend d3d11`` uses the PC's GPU.
@@ -149,14 +153,42 @@ class CDP:
         self.mouse("mouseReleased", x1, y1, 0, "left")
 
     def click_el(self, selector: str):
-        r = self.js(f"(()=>{{const e=document.querySelector({json.dumps(selector)});if(!e)return null;const b=e.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2];}})()")
+        # TWIN-11: on a phone-sized page a control may sit in a closed drawer or in a header that scrolls
+        # sideways: open the drawer with its button and scroll the control into view first, as a user would.
+        drawer = self.js(f"""(()=>{{const e=document.querySelector({json.dumps(selector)});if(!e)return null;
+            const a=e.closest('aside.left,aside.right');if(!a||innerWidth>767)return null;
+            const side=a.classList.contains('left')?'left':'right';return document.body.classList.contains('open-'+side)?null:side}})()""")
+        if drawer:
+            self.click_el(f"#btn-{drawer}")
+            time.sleep(0.35)
+        # page coordinates to screen coordinates: a page without a viewport tag (the main app) is shown zoomed out
+        # on a phone (visualViewport.scale < 1); on a desktop the scale is 1 and nothing changes
+        r = self.js(f"(()=>{{const e=document.querySelector({json.dumps(selector)});if(!e)return null;e.scrollIntoView({{block:'nearest',inline:'nearest'}});const b=e.getBoundingClientRect();const v=window.visualViewport||{{scale:1,offsetLeft:0,offsetTop:0}};return [(b.left+b.width/2-v.offsetLeft)*v.scale,(b.top+b.height/2-v.offsetTop)*v.scale];}})()")
         if not r:
             raise RuntimeError(f"element not found: {selector}")
         self.click(*r)
+        if drawer:  # close it again (the scrim), so the next step sees the view
+            self.js("document.getElementById('scrim').click()")
+            time.sleep(0.3)
 
-    def shot(self, path: Path):
+    def tap(self, x: float, y: float):
+        self.call("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": x, "y": y}])
+        self.call("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
+
+    def touch_drag(self, x0: float, y0: float, x1: float, y1: float, steps: int = 12):
+        self.call("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": x0, "y": y0}])
+        for k in range(1, steps + 1):
+            f = k / steps
+            self.call("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": x0 + (x1 - x0) * f, "y": y0 + (y1 - y0) * f}])
+        self.call("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
+
+    def shot(self, path: Path, scale: float | None = None):
         time.sleep(0.4)
-        data = self.call("Page.captureScreenshot", format="png")["data"]
+        if scale:  # a phone screen (3x) saved at a smaller scale, so each file stays well under 1 MB
+            m = self.call("Page.getLayoutMetrics")["cssVisualViewport"]
+            data = self.call("Page.captureScreenshot", format="png", clip={"x": 0, "y": 0, "width": m["clientWidth"], "height": m["clientHeight"], "scale": scale})["data"]
+        else:
+            data = self.call("Page.captureScreenshot", format="png")["data"]
         path.write_bytes(base64.b64decode(data))
 
     def goto(self, url: str):
@@ -174,12 +206,17 @@ def main(argv=None) -> int:
                     help="WebGL backend: swiftshader = CPU rasteriser (default), d3d11 = the PC's GPU")
     ap.add_argument("--only", default=None,
                     help="comma-separated step numbers to run (e.g. 14); results go to render_checks_<steps>.json")
+    ap.add_argument("--size", default=None, help="WxH of the page, e.g. 390x844 (phone: mobile emulation, touch, 3x screen)")
+    ap.add_argument("--shots17", type=Path, default=None, help="where step 17 saves its screenshots (default --out)")
     a = ap.parse_args(argv)
     only = {int(x) for x in a.only.split(",")} if a.only else None
 
     def want(k: int) -> bool:
         return only is None or k in only
     W, H = (1280, 800) if a.lite else (WIN_W, WIN_H)
+    if a.size:
+        W, H = (int(v) for v in a.size.lower().split("x"))
+    phone = W < 768
     a.out.mkdir(parents=True, exist_ok=True)
     t_run = time.time()
 
@@ -202,7 +239,7 @@ def main(argv=None) -> int:
     prof = tempfile.mkdtemp(prefix="px2v_", dir=str(REPO / "scratch"))
     dport = free_port()
     browser = None
-    results: dict = {"base": base, "browser": browser_exe, "window": [W, H], "lite": a.lite, "backend": a.backend,
+    results: dict = {"base": base, "browser": browser_exe, "window": [W, H], "phone": phone, "lite": a.lite, "backend": a.backend,
                      "cpu_load_pct_start": cpu_load(), "steps": []}
     ok_all = True
     try:
@@ -220,7 +257,11 @@ def main(argv=None) -> int:
         c = CDP(page["webSocketDebuggerUrl"])
         c.call("Page.enable")
         c.call("Runtime.enable")
-        c.call("Emulation.setDeviceMetricsOverride", width=W, height=H, deviceScaleFactor=1, mobile=False)
+        if phone:  # TWIN-11: a phone (390 x 844 CSS px at 3x), touch screen
+            c.call("Emulation.setDeviceMetricsOverride", width=W, height=H, deviceScaleFactor=3, mobile=True)
+            c.call("Emulation.setTouchEmulationEnabled", enabled=True, maxTouchPoints=5)
+        else:
+            c.call("Emulation.setDeviceMetricsOverride", width=W, height=H, deviceScaleFactor=1, mobile=False)
         c.keep_visible()
         results["focus_emulation"] = c.focus_emulation
 
@@ -277,7 +318,7 @@ def main(argv=None) -> int:
             c.js("PX2V.setView('iso')")
             pix = c.js(f"""(()=>{{const r=document.getElementById('view').getBoundingClientRect();
                 for(const st of [24,6])for(let y=r.top+10;y<r.bottom-10;y+=st)for(let x=r.left+10;x<r.right-10;x+=st)
-                  if(PX2V.pickAt(x,y)==={json.dumps(target)})return [x,y]; return null;}})()""")  # coarse grid first: picks are slow in software WebGL
+                  if(PX2V.pickAt(x,y)==={json.dumps(target)}&&!(PX2V.pickForceAt&&PX2V.pickForceAt(x,y)))return [x,y]; return null;}})()""")  # coarse grid first: picks are slow in software WebGL; a pixel under a force arrow pins the arrow (TWIN-2), not the part
             c.js("PX2V.select(null)")
             c.click(*pix)
             time.sleep(0.3)
@@ -307,7 +348,9 @@ def main(argv=None) -> int:
 
         if want(5):
             # 5. timeline: click the Trigger pull band, then contacts + forces overlays on, zoom on the latch
-            load("?look=engineering&view=side&zoom=NutV2%231&pad=35&hide=A.%20Arm,SliderBody_MidPlateV2,SliderBody_OutPlateV2,MirrorSliderBody_MidPlateV2,MirrorSliderBody_OutPlateV2,SliderBody_MidPlate2,IgliCoating,HandleLeft,TriggerLeft,PlateSliderV3,2x2%20Oblong%20Slider,2x1%20Oblong%20Slider,2x1%20Oblong%20Slider%20Trimmed,3x27%20Dowel,M3x35-23")
+            # these steps compare the draft reader's frames with /api/run's raw sim samples: the page is loaded with
+            # contract=draft (README "Checks"); contract v1 is checked against its payload in step 10's self-test.
+            load("?contract=draft&look=engineering&view=side&zoom=NutV2%231&pad=35&hide=A.%20Arm,SliderBody_MidPlateV2,SliderBody_OutPlateV2,MirrorSliderBody_MidPlateV2,MirrorSliderBody_OutPlateV2,SliderBody_MidPlate2,IgliCoating,HandleLeft,TriggerLeft,PlateSliderV3,2x2%20Oblong%20Slider,2x1%20Oblong%20Slider,2x1%20Oblong%20Slider%20Trimmed,3x27%20Dowel,M3x35-23")
             c.click_el("#tl-bands .band[data-phase=trigger_pull]")
             time.sleep(0.3)
             for k in ("contacts", "forces", "simlines"):
@@ -316,7 +359,8 @@ def main(argv=None) -> int:
                     time.sleep(0.2)
             fr = c.js("(()=>{const f=PX2V.S.cur.frame;return {phase:f.phase,sim:f.sim,sample:f.sample,N_ns:f.scalars.N_nut_sear_N.v,contacts:f.contacts.length,forces:f.forces.length}})()")
             run_ns = c.js(f"PX2V.S.run.sims.latch_contact.frames[{fr['sample']}].N_ns_N")
-            n_labels = c.js("document.querySelectorAll('.ov-label.contact, .ov-label.force').length")
+            # contact labels plus force arrows drawn: since TWIN-2 a force's label shows only on hover or pin
+            n_labels = c.js("document.querySelectorAll('.ov-label.contact').length + PX2V.overlays.groups.forces.children.filter(o=>o.userData.forceKey).length")
             readout = c.js("document.getElementById('tl-readout').innerText")
             c.shot(a.out / "05_timeline_trigger_pull_contacts_forces.png")
             step("05 timeline band click -> trigger pull frame; contact + force overlays", fr["phase"] == "trigger_pull"
@@ -326,7 +370,7 @@ def main(argv=None) -> int:
 
         if want(6) or want(7) or want(8):
             # 6. scrub with the slider (real drag) inside the Draw band; simulated limb and string lines
-            load("?look=engineering&view=top&ov=frame,forces,simlines,checks,provenance")
+            load("?contract=draft&look=engineering&view=top&ov=frame,forces,simlines,checks,provenance")
             band = c.js("(()=>{const b=document.querySelector('#tl-bands .band[data-phase=draw]').getBoundingClientRect();return [b.left,b.right]})()")
             sl = c.js("(()=>{const b=document.getElementById('tl-slider').getBoundingClientRect();return [b.left,b.right,b.top+b.height/2]})()")
             x0 = band[0] + 3
@@ -407,7 +451,8 @@ def main(argv=None) -> int:
             ax = next(p for p in man["parts"] if p["product"] == "6X25" and p["bbox_B"][0][1] > 0)["bbox_B"]
             cad_xy = [(ax[0][0] + ax[1][0]) / 2, (ax[0][1] + ax[1][1]) / 2]
             for pre in ("cad_baseline", "frozen_2026_11_29"):
-                load(f"?preset={pre}")
+                # the recomputation reads /api/run's last draw_force point: the draft reader's pose check (README)
+                load(f"?preset={pre}&contract=draft")
                 pc[pre] = c.js("PX2V.S.poseCheck")
                 run = post_json(f"{base}/api/run", {"preset": pre, "overrides": {}})
                 sim_xy = run["sims"]["draw_force"]["points"][-1]["axle_xy"]
@@ -426,7 +471,8 @@ def main(argv=None) -> int:
 
         if want(12):
             # 12. Return is not simulated: every value assumed, flagged; mirrored halves dashed and labelled
-            load("?look=engineering&view=side&phase=return&k=0&ov=frame,simlines,checks,provenance")
+            # Return replayed and marked assumed is the draft reader's (contract v1 counts catch.unstow as sim, README)
+            load("?contract=draft&look=engineering&view=side&phase=return&k=0&ov=frame,simlines,checks,provenance")
             ret = c.js("""(()=>{const r=document.getElementById('tl-readout');return {text:r.innerText.slice(0,200),
                 simulated:r.querySelectorAll('.prov-simulated').length,assumed:r.querySelectorAll('.prov-assumed').length,
                 basis:PX2V.S.cur.frame.basis,phase:PX2V.S.cur.frame.phase}})()""")
@@ -641,6 +687,182 @@ def main(argv=None) -> int:
             ok16 = ok16 and errs == []
             step("16 effort colours: full draw (engineering, realistic), 154 gr stop peak, dry fire EA 1200 over 1, no-model part; every force family",
                  ok16, states=states, console_errors=errs, png=shots)
+
+        # 17. TWIN-11: camera presets (eased moves), follow the bolt, phase colours and event marks, first-load card,
+        # errors in plain words, panels / drawers, touch on a phone, and the frame time measured in the page.
+        if want(17):
+            t_w = time.time()
+            while True:
+                try:
+                    with urllib.request.urlopen(f"{base}/api/twin/run_info?build=p2_pick", timeout=30) as r_:
+                        if r_.status == 200:
+                            break
+                except Exception:
+                    pass
+                if time.time() - t_w > 600:
+                    raise TimeoutError("p2_pick did not warm")
+                time.sleep(2)
+            sdir = a.shots17 or a.out
+            sdir.mkdir(parents=True, exist_ok=True)
+            pre = "phone" if phone else "desktop"
+            sc = 0.5 if phone else None
+            shots, info, ok17 = [], {}, True
+
+            def snap17(name: str):
+                png = f"{pre}_{name}.png"
+                c.shot(sdir / png, scale=sc)
+                shots.append(png)
+                return png
+
+            t_load = time.time()
+            load("?build=p2_pick")
+            info["first_load"] = c.js("""({card_hidden:document.getElementById('load-card').hidden,state:document.getElementById('load-card').dataset.state,
+                page_ms:Math.round(PX2V.loadMs),steps:PX2V.loadSteps,small:PX2V.small,shadows:PX2V.stage.shadows,
+                msaa:PX2V.S&&document.querySelector('#view canvas').getContext('webgl2').getContextAttributes().antialias,
+                pixel_ratio:window.devicePixelRatio,renderer_ratio:PX2V.camera&&document.querySelector('#view canvas').width/document.querySelector('#view canvas').clientWidth,
+                view_css:[document.getElementById('view').clientWidth,document.getElementById('view').clientHeight],viewport:[innerWidth,innerHeight],
+                scroll_w:document.documentElement.scrollWidth,preset:PX2V.rig.preset})""")
+            info["first_load"]["wall_s"] = round(time.time() - t_load, 1)
+            fl = info["first_load"]
+            ok17 = ok17 and fl["card_hidden"] and fl["state"] == "done" and len(fl["steps"]) >= 3 and fl["preset"] == "hero" \
+                and fl["scroll_w"] <= fl["viewport"][0] and fl["small"] == phone and fl["renderer_ratio"] <= 2.0001
+            if phone:  # no MSAA, pixel ratio capped at 2 on a 3x screen, the view keeps most of the screen
+                ok17 = ok17 and fl["msaa"] is False and abs(fl["renderer_ratio"] - 2) < 0.01 and fl["view_css"][1] >= 0.35 * fl["viewport"][1]
+            snap17("17a_hero")
+            e0 = c.js("PX2V.S.consoleErrors.length")
+
+            # camera presets: a real click, the camera eases there (positions part way), and ends on the preset's pose
+            presets = {}
+            for name in ("side", "top", "trigger", "cam", "hero"):
+                p0 = c.js("PX2V.camera.position.toArray()")
+                c.click_el(f"[data-cam='{name}']")
+                mids = []
+                t0 = time.time()
+                while time.time() - t0 < 4:
+                    st = c.js("""(()=>{const m=PX2V.rig.move;if(!m)return null;const p=PX2V.camera.position;
+                        const f=p.distanceTo(m.p0)/Math.max(1e-9,m.p1.distanceTo(m.p0));return {f,t:(performance.now()-m.t0)/m.ms}})()""")
+                    if st is None:
+                        break
+                    mids.append([round(st["f"], 3), round(st["t"], 3)])
+                    time.sleep(0.05)
+                end = c.js(f"""(()=>{{const want=PX2V.rig.poseOf('{name}');return {{d_pos:PX2V.camera.position.distanceTo(want.pos),
+                    d_target:PX2V.controls.target.distanceTo(want.target),on:document.querySelector("[data-cam='{name}']").classList.contains('on')}}}})()""")
+                part_way = any(0.01 < f < 0.99 for f, _ in mids)
+                moved = sum((x - y) ** 2 for x, y in zip(p0, c.js("PX2V.camera.position.toArray()"))) ** 0.5
+                presets[name] = {"mid_samples": mids[:8], "part_way": part_way, "moved_mm": round(moved, 1), **{k: (round(v, 6) if isinstance(v, float) else v) for k, v in end.items()}}
+                ok17 = ok17 and part_way and end["d_pos"] < 1e-3 and end["d_target"] < 1e-3 and end["on"]
+                if name in ("trigger", "cam", "side"):
+                    time.sleep(0.2)
+                    snap17(f"17b_preset_{name}")
+            info["presets"] = presets
+
+            # follow the bolt: through the launch, the orbit target sits on the bolt's middle at every sample
+            c.click_el("#follow-bolt")
+            launch = c.js("PX2V.S.payload.samples.map((s,i)=>[s.phase,i]).filter(x=>x[0]==='launch').map(x=>x[1])")
+            fol = []
+            for i in launch[:: max(1, len(launch) // 12)]:
+                c.js(f"PX2V.setSample({i})")
+                c.wait("!PX2V.rig.move", timeout=10)
+                c.js(f"PX2V.setSample({i})")
+                d = c.js("(()=>{const b=PX2V.boltPoint();if(!b)return null;return PX2V.controls.target.distanceTo({x:b[0],y:b[1],z:b[2],isVector3:true})})()")
+                fol.append([i, d])
+            mid_i = c.js("PX2V.shot.shotSamples().mid_stroke")
+            c.js(f"PX2V.setSample({mid_i})")
+            c.wait("!PX2V.rig.move", timeout=10)
+            snap17("17c_follow_bolt_mid_stroke")
+            c.click_el("#follow-bolt")
+            info["follow_bolt"] = {"samples": fol, "follow_off_after": c.js("!PX2V.rig.follow")}
+            ok17 = ok17 and len(fol) >= 5 and all(d is not None and d < 1e-6 for _, d in fol) and info["follow_bolt"]["follow_off_after"]
+
+            # timeline: one colour per phase, event marks
+            tl = c.js("""(()=>{const b=[...document.querySelectorAll('#tl-bands .band')];const cols=b.map(x=>getComputedStyle(x).getPropertyValue('--ph').trim());
+                return {bands:b.length,colours:cols,distinct:new Set(cols).size,marks:[...document.querySelectorAll('#tl-bands .ev-mark')].map(m=>m.dataset.ev)}})()""")
+            info["timeline"] = tl
+            ok17 = ok17 and tl["distinct"] == tl["bands"] == 9 and len(tl["marks"]) >= 5
+
+            # layout: side panels (desktop: collapse; phone: drawers), the HUD folds
+            if phone:
+                c.click_el("#btn-right")
+                time.sleep(0.4)
+                dr = c.js("""(()=>{const r=document.querySelector('aside.right').getBoundingClientRect();return {left:r.left,right:r.right,w:innerWidth,
+                    open:document.body.classList.contains('open-right'),scrim:!document.getElementById('scrim').hidden}})()""")
+                snap17("17d_drawer_panels")
+                c.js("document.getElementById('scrim').click()")
+                time.sleep(0.4)
+                dr["closed_after_scrim"] = c.js("(()=>{const r=document.querySelector('aside.right').getBoundingClientRect();return r.left>=innerWidth-1&&!document.body.classList.contains('open-right')})()")
+                c.click_el("#btn-left")
+                time.sleep(0.4)
+                dr["left_open"] = c.js("(()=>{const r=document.querySelector('aside.left').getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth&&document.body.classList.contains('open-left')})()")
+                snap17("17e_drawer_parts")
+                c.js("document.getElementById('scrim').click()")
+                time.sleep(0.4)
+                dr["hud_folded"] = c.js("document.getElementById('hud').classList.contains('folded')")
+                c.click_el("#hud .fold")
+                dr["hud_unfolds"] = c.js("!document.getElementById('hud').classList.contains('folded')")
+                snap17("17f_hud_unfolded")
+                c.click_el("#hud .fold")
+                # touch: one-finger drag orbits, a tap on a part selects it
+                c.js("PX2V.camPreset('hero',0)")
+                cam0 = c.js("PX2V.camera.position.toArray()")
+                v = c.js("(()=>{const b=document.getElementById('view').getBoundingClientRect();return [b.left,b.top,b.width,b.height]})()")
+                cx, cy = v[0] + v[2] * 0.5, v[1] + v[3] * 0.5
+                c.touch_drag(cx - 60, cy, cx + 60, cy - 30)
+                time.sleep(0.3)
+                cam1 = c.js("PX2V.camera.position.toArray()")
+                dr["touch_orbit_mm"] = round(sum((x - y) ** 2 for x, y in zip(cam0, cam1)) ** 0.5, 1)
+                c.js("PX2V.camPreset('hero',0)")
+                tgt = "LeftCam#1"
+                pix = c.js(f"""(()=>{{const r=document.getElementById('view').getBoundingClientRect();
+                    for(const st of [12,4])for(let y=r.top+6;y<r.bottom-6;y+=st)for(let x=r.left+6;x<r.right-6;x+=st)
+                      if(PX2V.pickAt(x,y)==={json.dumps(tgt)}&&!PX2V.pickForceAt(x,y))return [x,y]; return null;}})()""")
+                c.js("PX2V.select(null)")
+                if pix:
+                    c.tap(*pix)
+                    time.sleep(0.3)
+                dr["tap_selected"] = c.js("PX2V.S.selected")
+                c.js("PX2V.select(null)")
+                info["phone"] = dr
+                ok17 = ok17 and dr["left"] >= -1 and dr["right"] <= dr["w"] + 1 and dr["open"] and dr["scrim"] and dr["closed_after_scrim"] \
+                    and dr["left_open"] and dr["hud_folded"] and dr["hud_unfolds"] and dr["touch_orbit_mm"] > 20 and dr["tap_selected"] == tgt
+            else:
+                w0 = c.js("document.getElementById('view').clientWidth")
+                c.click_el("#btn-right")
+                c.click_el("#btn-left")
+                time.sleep(0.5)
+                w1 = c.js("document.getElementById('view').clientWidth")
+                snap17("17d_panels_collapsed")
+                c.click_el("#btn-right")
+                c.click_el("#btn-left")
+                time.sleep(0.5)
+                w2 = c.js("document.getElementById('view').clientWidth")
+                info["panels"] = {"view_w": [w0, w1, w2]}
+                ok17 = ok17 and w1 > w0 + 400 and abs(w2 - w0) <= 1
+
+            # frame time, measured in the page: render + one-pixel read-back (waits for the GPU) per frame, the
+            # cursor moving through the cycle (every part re-placed each frame), 120 frames after 10 warm-up frames
+            c.js("PX2V.camPreset('hero',0)")
+            ft = c.js("PX2V.frameTime(120)")
+            ft["still"] = c.js("PX2V.frameTime(120,false)")
+            info["frame_time"] = ft
+            ok17 = ok17 and ft["frame"]["n"] == 120 and ft["frame"]["median_ms"] > 0
+
+            # errors in plain words: the mapping, and a real failed load (a build that does not exist)
+            kinds = c.js("""(()=>{const o={};for(const [k,m] of [['server','TypeError: Failed to fetch'],['mesh','No mesh set served. Run: python -m tools.mesh_pipeline --mirror-only'],
+                ['warm','/api/twin/timeline: still warming after 300 s'],['build','/api/twin/run_info?build=x failed: 400 {"detail":"unknown build \\'x\\'"}'],
+                ['sim','/api/twin/timeline failed: 500 boom'],['webgl','WebGL: Error creating WebGL context.']])o[k]=PX2V.plainError(m).kind===k;return o})()""")
+            errs = c.js(f"PX2V.S.consoleErrors.slice({e0})")
+            c.goto(f"{base}/web/3d/index.html?build=no_such_build")
+            c.wait("document.body && document.body.dataset.ready", timeout=120)
+            card = c.js("({ready:document.body.dataset.ready,state:document.getElementById('load-card').dataset.state,text:document.getElementById('load-card').innerText})")
+            snap17("17g_error_unknown_build")
+            info["errors"] = {"kinds": kinds, "unknown_build": {k: (v[:300] if isinstance(v, str) else v) for k, v in card.items()}}
+            ok17 = ok17 and all(kinds.values()) and card["ready"] == "error" and card["state"] == "error" and "No such build" in card["text"]
+            ok17 = ok17 and errs == []
+            sizes = {p_: (sdir / p_).stat().st_size for p_ in shots}
+            ok17 = ok17 and all(v < 1_000_000 for v in sizes.values())
+            step("17 TWIN-11: camera presets (eased), follow the bolt, phase colours and marks, first-load card, panels"
+                 + (" as drawers, touch" if phone else " collapse") + ", plain-words errors, frame time",
+                 ok17, **info, console_errors=errs, png=shots, png_bytes=sizes)
         c.ws.close()
     except Exception as exc:  # report, never hide
         ok_all = False
@@ -665,6 +887,8 @@ def main(argv=None) -> int:
     results["cpu_load_pct_end"] = cpu_load()
     results["elapsed_s"] = round(time.time() - t_run, 1)
     name = f"render_checks_{a.only.replace(',', '_')}.json" if a.only else "render_checks.json"
+    if a.size:
+        name = name.replace(".json", f"_{W}x{H}.json")
     (a.out / name).write_text(json.dumps(results, indent=1), encoding="utf-8", newline="\n")
     print("ALL PASS" if ok_all else "SOME FAILED")
     return 0 if ok_all else 1

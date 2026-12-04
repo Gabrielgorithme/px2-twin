@@ -74,6 +74,9 @@ export class OverlayRegistry {
           group: g,
           addLabel: (pos, html, cls = "") => this.addLabel(d.key, pos, html, cls),
         });
+        // TWIN-11: world matrices of the new objects now, not at the next render, so a pick, a hover or a
+        // localToWorld between two frames sees the arrows where they are drawn
+        g.updateMatrixWorld(true);
       }
       if (d.onToggle) d.onToggle(st.enabled && st.ok, ctx);
     }
@@ -173,11 +176,11 @@ export function forceArrow(origin, dir, len, color, opacity = 1) {
   });
   const parts = [];
   if (shaft > 1e-6) {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, shaft, 12), mat);
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, shaft, 20), mat);
     m.position.y = shaft / 2;
     parts.push(m);
   }
-  const c = new THREE.Mesh(new THREE.ConeGeometry(1.8, head, 16), mat);
+  const c = new THREE.Mesh(new THREE.ConeGeometry(1.8, head, 28), mat);
   c.position.y = shaft + head / 2;
   parts.push(c);
   parts.forEach((m) => {
