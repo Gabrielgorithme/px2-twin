@@ -18,3 +18,6 @@ List first what the strings feed: the draw-force curve, the cam lever arms, the 
 
 ## Output
 `docs/handoffs/STR-MODEL.md` (functions table before/after, centreline finding, numbers that moved, interference table, `## Decisions`), `docs/cad/STR-MODEL.md` (per part).
+
+## Frame fix first (coordinator, 12-04 19:50)
+PX2 was re-grounded tonight (`docs/cad/CAD-GND/CAD-GND.md`): mate `FrameB_X` fixes the frame, and **Preload now sits at frame B like Load** (the old −231.72 mm Preload shift is gone). When you rebuild the string parts: set `PRELOAD_DX = 0` in `docs/cad/CAD-STR/string_geometry.py` (line 28) and HOWTO.md line 15, and place the Preload string parts at the origin (today they are fixed at x +231.724 to cancel the old shift). Mate the string parts to the frame if you can rather than fixing them in space. New mates arrive suppressed in Preload: unsuppress them. Add a note in `px2_twin/core/frames.py` that `P_TO_B_X_OFFSET = 5.24` applies only to old Run 1 reads (keep the value).
