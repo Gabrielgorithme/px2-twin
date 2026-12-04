@@ -113,6 +113,17 @@ therefore left the browser, its GPU process and its renderers running (6.5 GB of
     JSON).
   - It does nothing if the process already exited, since Windows may have reused its pid.
 
+- **Verified (12-04, measured):**
+  - Targeted pytest run: no headless Edge and no uvicorn left from this worktree.
+  - Full render checks (`--backend d3d11`, 1600 x 1000) on a warm server: 18 / 18 PASS. `Browser.close` was enough
+    (0 processes had to be killed, 0 left). The profile was removed and the server's tree (2 processes) was killed.
+  - A render-check run that failed at its first page load still killed its 6 browser and 2 server processes.
+- **Load note.** `test_viewer_selftest_in_headless_browser` failed at its 240 s browser limit while other worktrees'
+  suites held the CPU at 85–95 %. On a fresh server, `/api/run` (cad_baseline, one override) alone took 396 s,
+  against about 10 s when the PC is idle. This branch does not change the server.
+  - The same test, unchanged but with the browser given 900 s, passes every assertion in 343 s.
+  - The 240 s limit was not changed (rule 6).
+
 ## Decisions
 
 1. **The 3D button opens `p2_pick` on the app's default run; another preset or an override still shows that run.**
