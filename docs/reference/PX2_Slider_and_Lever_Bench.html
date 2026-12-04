@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PX2 Slider and Lever Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same drawing-board layout as the Nut Latch Bench: the side view is the job, instruments on the right. */
+:root {
+  --bg: #f1f3ef; --panel: #ffffff; --ink: #1b2422; --muted: #66706c; --line: #d3d8d2; --accent: #1f5fbf;
+  --good: #1c8a4a; --bad: #c62f2f; --warn: #a96a08;
+  --grid: #e3e7e1; --grid2: #cdd3cc; --free: #eef1ec;
+  --body: rgba(120,130,126,.10); --body-edge: #9aa39f;
+  --plate: rgba(76,175,42,.28); --plate-edge: #2f8f14; --pin: #7a2bbd; --string: #f2591a; --track: rgba(40,170,170,.22);
+  --arm: rgba(92,98,214,.30); --arm-edge: #4a4fb8; --mid: rgba(196,38,186,.24); --mid-edge: #a1259a; --igl: #d9a441; --igl-edge: #8a6418; --pom: #e9e4d6;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111514; --panel: #191f1d; --ink: #e6ebe8; --muted: #8f9a95; --line: #2c3431; --accent: #6ea8ff;
+    --good: #4cc47d; --bad: #ff6b6b; --warn: #e0a030;
+    --grid: #1a211f; --grid2: #27302e; --free: #202725;
+    --body: rgba(160,170,166,.07); --body-edge: #4d5652;
+    --plate: rgba(110,210,70,.2); --plate-edge: #7bd24f; --pin: #b57bf0; --string: #ff7a3d; --track: rgba(60,200,200,.17);
+    --arm: rgba(125,132,255,.22); --arm-edge: #8f95ff; --mid: rgba(230,90,220,.2); --mid-edge: #e070d8; --igl: #e0b25a; --igl-edge: #f0cf8a; --pom: #5d594f;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--sans); display: grid; grid-template-rows: auto 1fr; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+button.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+input[type="number"], select, textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 4px 6px; min-width: 0; }
+header { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header h1 { font-size: 16px; font-weight: 600; margin: 0 6px 0 0; letter-spacing: .01em; }
+header .src { color: var(--muted); font-size: 12px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 0; }
+.board { display: grid; grid-template-rows: auto minmax(0, 1fr) 230px auto auto; min-height: 0; min-width: 0; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.tools .hint { color: var(--muted); font-size: 12px; flex: 1 1 260px; }
+#cursor { font: 12px var(--mono); color: var(--muted); margin-left: auto; white-space: nowrap; }
+.stagewrap { position: relative; min-height: 0; }
+.stagewrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.latwrap { position: relative; border-top: 1px solid var(--line); background: var(--panel); }
+.latwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.verdict { margin: 0; padding: 8px 16px; border-top: 1px solid var(--line); border-left: 5px solid var(--line); background: var(--panel); font-weight: 500; }
+.verdict.good { border-left-color: var(--good); color: var(--good); } .verdict.bad { border-left-color: var(--bad); color: var(--bad); } .verdict.warn { border-left-color: var(--warn); color: var(--warn); }
+.transport { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 16px; background: var(--panel); border-top: 1px solid var(--line); }
+.transport label { display: flex; align-items: center; gap: 8px; }
+.transport .travel { flex: 1 1 260px; } .transport .travel input { flex: 1; accent-color: var(--accent); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+aside { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; min-height: 0; }
+section { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+section h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 0 0 8px; }
+h4 { font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; white-space: nowrap; }
+.pill.good { border-color: var(--good); color: var(--good); } .pill.bad { border-color: var(--bad); color: var(--bad); } .pill.warn { border-color: var(--warn); color: var(--warn); }
+dl.read { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 0; } dl.read dt { color: var(--muted); } dl.read dd { margin: 0; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.chart { width: 100%; height: 170px; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); margin-top: 6px; } .legend i { display: inline-block; width: 12px; height: 3px; margin-right: 5px; vertical-align: 3px; }
+.hint { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+label.f { display: grid; grid-template-columns: 1fr 74px 34px; align-items: center; gap: 4px; font-size: 13px; } label.f span { color: var(--muted); } label.f em { font-style: normal; color: var(--muted); font-size: 11px; }
+label.f.wide { grid-template-columns: 1fr 120px; } label.f.wide select { width: 100%; }
+label.c { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; } th { text-align: right; font-weight: 500; color: var(--muted); padding: 3px 4px; } th:first-child { text-align: left; } td { padding: 3px 4px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; text-align: right; font-family: var(--mono); } td:first-child { text-align: left; font-family: var(--sans); }
+tr.grp td { font-family: var(--sans); color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; border-top: 0; padding-top: 8px; text-align: left; }
+textarea { width: 100%; resize: vertical; font-family: var(--mono); font-size: 12px; }
+details summary { cursor: pointer; color: var(--muted); } details ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 1000px) { body { display: block; height: auto; } main { display: block; } .board { height: 92vh; min-height: 620px; } aside { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>PX2 Slider and Lever Bench</h1>
+  <span class="src">Geometry measured on PX2.SLDASM (Preload) through the SolidWorks MCP, 29 Nov 2026. Side view, front of the crossbow on the left.</span>
+</header>
+<main>
+  <div class="board">
+    <div class="tools">
+      <button type="button" id="b-home">Fit view</button>
+      <button type="button" id="b-zoom">Zoom on carriage</button>
+      <button type="button" id="t-forces" aria-pressed="true">Forces</button>
+      <button type="button" id="t-labels" aria-pressed="true">Labels</button>
+      <button type="button" id="t-body" aria-pressed="true">Body plate</button>
+      <span class="hint">Drag the carriage or the lever to move it, drag empty space to pan, wheel to zoom. Arrow keys step the carriage.</span>
+      <span id="cursor" class="mono"></span>
+    </div>
+    <div class="stagewrap"><canvas id="stage" aria-label="Side view of the carriage, slots, lever and string"></canvas></div>
+    <div class="latwrap"><canvas id="lat" aria-label="Load along each dowel, seen from the front"></canvas></div>
+    <p id="verdict" class="verdict" role="status"></p>
+    <div class="transport">
+      <button type="button" id="b-front">Front stop</button>
+      <button type="button" id="b-cock" class="primary">Play cocking stroke</button>
+      <button type="button" id="b-worst">Go to worst point</button>
+      <label class="travel" for="travel"><span>Carriage travel from the front stop</span><input type="range" id="travel" min="0" max="155.6" step="0.1" value="1.9"><span class="mono"><span id="t-val"></span> mm</span></label>
+      <label for="speed">Speed <select id="speed"><option value="15">slow</option><option value="45" selected>normal</option><option value="120">fast</option></select></label>
+    </div>
+  </div>
+  <aside>
+    <section>
+      <h3>Now</h3>
+      <div class="pills"><span id="p-string" class="pill"></span><span id="p-go" class="pill"></span></div>
+      <dl class="read">
+        <dt>Draw (hook travel past brace)</dt><dd id="r-draw"></dd>
+        <dt>String force on the hook</dt><dd id="r-F"></dd>
+        <dt>Midarm (coupler) tension</dt><dd id="r-C"></dd>
+        <dt>Slot load, front dowel D1</dt><dd id="r-N1"></dd>
+        <dt>Slot load, rear dowel D2</dt><dd id="r-N2"></dd>
+        <dt>Friction in the slots</dt><dd id="r-f"></dd>
+        <dt>Lever angle (pivot to crank pin)</dt><dd id="r-lev"></dd>
+        <dt>Hand force at the lever tip</dt><dd id="r-hand"></dd>
+        <dt>Dowel spacing along the slot</dt><dd id="r-dx"></dd>
+        <dt>Hook height above rear dowel</dt><dd id="r-arm"></dd>
+        <dt>Dowel bending stress D1 / D2</dt><dd id="r-sig"></dd>
+      </dl>
+    </section>
+    <section>
+      <h3>iglidur flanks now</h3>
+      <div id="flanks"></div>
+      <p class="hint">Flank = the flat of each oblong slider against its slot wall (flat length x slot plate thickness). Peak includes the uneven spread along the dowel. Bore = dowel on the slider, projected.</p>
+    </section>
+    <section>
+      <h3>Along the cocking stroke</h3>
+      <canvas id="chartP" class="chart" aria-label="Peak flank pressure along the stroke"></canvas>
+      <div class="legend"><span><i style="background:var(--bad)"></i>front dowel D1</span><span><i style="background:var(--accent)"></i>rear dowel D2</span><span><i style="background:var(--ink)"></i>limit</span><span><i style="background:var(--muted)"></i>target</span></div>
+      <canvas id="chartH" class="chart" style="margin-top:10px" aria-label="Hand force and string force along the stroke"></canvas>
+      <div class="legend"><span><i style="background:var(--ink)"></i>hand force at lever tip</span><span><i style="background:var(--string)"></i>string force on hook</span></div>
+      <p class="hint">Across: carriage travel from the front stop (mm). The grey band is before the hook picks the string up, after the nut takes it.</p>
+    </section>
+    <section>
+      <h3>Load and friction</h3>
+      <div class="grid">
+        <label class="f"><span>Peak string force</span><input type="number" id="in-Fpeak" step="5"><em>N</em></label>
+        <label class="f"><span>Friction μ</span><input type="number" id="in-mu" step="0.02" min="0" max="0.6"><em></em></label>
+      </div>
+      <div class="row" style="margin-top:6px"><button type="button" data-F="293.6">66 lbf</button><button type="button" data-F="444.8">100 lbf</button></div>
+      <div class="grid" style="margin-top:8px">
+        <label class="f wide" style="grid-column:1/3"><span>Draw force along the stroke</span><select id="in-curve"><option value="constant">peak all the way (worst case)</option><option value="linear">rises linearly to the peak</option><option value="table">my draw curve (table)</option></select></label>
+      </div>
+      <div id="tablewrap" hidden><textarea id="in-table" rows="5" aria-label="Draw curve table"></textarea><p class="hint">One point per line: draw %, force as % of the peak. Example: 0,0 then 50,85 then 100,100.</p></div>
+      <p class="hint">μ is iglidur on the slot wall, dry. It is the biggest unknown: measure it on the bench (known side load on the carriage, pull it with a luggage scale).</p>
+    </section>
+    <section>
+      <h3>iglidur sliders</h3>
+      <div class="grid">
+        <label class="f"><span>Flat length</span><input type="number" id="in-flat" step="0.1"><em>mm</em></label>
+        <label class="f"><span>Slot plate thickness</span><input type="number" id="in-depth" step="0.5"><em>mm</em></label>
+        <label class="f"><span>Static limit</span><input type="number" id="in-limit" step="5"><em>MPa</em></label>
+        <label class="f"><span>Design target</span><input type="number" id="in-target" step="5"><em>MPa</em></label>
+        <label class="f"><span>Modulus</span><input type="number" id="in-sliderE" step="100"><em>MPa</em></label>
+      </div>
+      <p class="hint">CAD: flats 1.8 mm, 2 mm plates, iglidur W300 (igus: 60 MPa static, flexural modulus 3500 MPa).</p>
+    </section>
+    <section>
+      <h3>What-if geometry</h3>
+      <div class="grid">
+        <label class="f"><span>Front slot height</span><input type="number" id="in-z1" step="0.5"><em>mm</em></label>
+        <label class="f"><span>Dowel pitch on plate</span><input type="number" id="in-pitch" step="0.5"><em>mm</em></label>
+        <label class="f"><span>String height</span><input type="number" id="in-stringZ" step="0.5"><em>mm</em></label>
+      </div>
+      <p class="hint">Front slot height is the straight part of the upper slot (CAD 17.0, rear slot at 6.0). Changing it or the pitch turns the carriage, so the hook moves too: the verdict says how far the U would have to move to stay on the string.</p>
+      <div class="row"><button type="button" id="b-cad">Back to CAD values</button></div>
+    </section>
+    <section>
+      <details>
+        <summary>What this model does and leaves out</summary>
+        <ul>
+          <li>Side view in the PX2 frame: X forward, Z up, millimetres. The outlines are the real faces of PlateSliderV3, PlateMidarmV2, PlateArm and SliderBody_OutPlateV2.</li>
+          <li>Kinematics: the rear dowel runs the straight slot, the front dowel the upper slot (arc at the front, straight over the stroke), 12.22 mm apart on the plate. The lever is a slider-crank: pivot (-235.1, 6.0), crank 85 mm, midarm 114.75 mm.</li>
+          <li>The string pulls the hook straight forward, through the U-slot. It is picked up at the brace position (x -44.2) and handed to the nut at x -183.6, both measured on the strings in the Preload and Load configurations.</li>
+          <li>Statics of the carriage with dry friction μ on the slot walls, carriage moving rearward. Unknowns: midarm tension and the two slot loads. The hand force is the lever torque over the distance pivot to grip.</li>
+          <li>Along each dowel: steel beam on springs at the slider flanks, loaded by the two slider plates and, on the rear dowel, by the midarm. Left and right are assumed equal.</li>
+          <li>Left out: slot clearance (4.2 slot, 4.1 across flats) and slider rocking, which push the load to a flank edge; dynamic loads; plate and slot-wall flex; any left/right string imbalance.</li>
+        </ul>
+      </details>
+    </section>
+  </aside>
+</main>
+<script>var GEOM = {"plate":[[[-13.67,18.83],[-17.53,11.02],[-17.78,10.6],[-18.1,10.23],[-18.47,9.91],[-18.89,9.66],[-19.05,9.59],[-35.1,2.78],[-35.6,2.61],[-36.12,2.52],[-36.65,2.5],[-37.18,2.57],[-37.68,2.72],[-38.17,2.94],[-38.61,3.23],[-39.0,3.58],[-39.34,3.99],[-39.61,4.45],[-39.69,4.63],[-39.86,5.13],[-39.95,5.65],[-39.96,6.18],[-39.9,6.71],[-39.75,7.22],[-39.53,7.7],[-39.24,8.14],[-38.89,8.53],[-38.48,8.87],[-38.02,9.14],[-37.84,9.22],[-30.31,12.41],[-30.04,12.49],[-29.76,12.48],[-29.59,12.44],[-29.52,12.41],[-29.15,12.34],[-28.78,12.35],[-28.41,12.44],[-28.08,12.6],[-27.78,12.83],[-27.54,13.12],[-27.37,13.45],[-27.27,13.81],[-26.87,14.15],[-26.53,14.55],[-26.25,15.0],[-26.04,15.49],[-25.9,16.0],[-25.85,16.52],[-25.87,17.05],[-25.97,17.57],[-26.16,18.07],[-26.41,18.53],[-26.73,18.95],[-26.79,19.02],[-27.79,20.09],[-27.63,20.34],[-27.5,20.49],[-27.32,20.57],[-27.12,20.58],[-26.95,20.51],[-26.63,20.37],[-26.29,20.3],[-25.95,20.32],[-25.61,20.41],[-25.31,20.57],[-25.05,20.8],[-24.89,21.03],[-23.81,22.82],[-23.67,23.13],[-23.6,23.47],[-23.62,23.82],[-23.71,24.15],[-23.87,24.46],[-24.1,24.71],[-24.33,24.88],[-24.34,24.88],[-24.53,25.05],[-24.66,25.27],[-24.72,25.52],[-24.7,25.77],[-24.6,26.01],[-24.44,26.2],[-24.22,26.34],[-23.97,26.4],[-23.72,26.38],[-23.48,26.28],[-15.23,22.95],[-14.79,22.73],[-14.4,22.44],[-14.05,22.09],[-13.77,21.69],[-13.56,21.25],[-13.42,20.78],[-13.36,20.29],[-13.38,19.8],[-13.47,19.32],[-13.65,18.87],[-13.67,18.83]],[[-15.54,20.53],[-15.46,20.23],[-15.45,19.91],[-15.52,19.61],[-15.67,19.33],[-15.88,19.09],[-16.15,18.92],[-16.44,18.82],[-16.76,18.8],[-17.07,18.85],[-17.36,18.98],[-17.6,19.18],[-17.79,19.44],[-17.9,19.73],[-17.94,20.05],[-17.9,20.36],[-17.79,20.65],[-17.6,20.91],[-17.35,21.1],[-17.07,21.24],[-16.76,21.29],[-16.44,21.27],[-16.14,21.17],[-15.88,20.99],[-15.67,20.76],[-15.54,20.53]],[[-26.6,10.19],[-26.43,9.89],[-26.19,9.63],[-25.91,9.44],[-25.58,9.32],[-25.24,9.27],[-24.9,9.31],[-24.57,9.42],[-24.28,9.61],[-24.04,9.85],[-23.86,10.15],[-23.75,10.48],[-23.72,10.82],[-23.77,11.16],[-23.9,11.49],[-24.1,11.77],[-24.36,12.0],[-24.66,12.16],[-24.99,12.26],[-25.34,12.27],[-25.68,12.2],[-25.99,12.06],[-26.27,11.85],[-26.49,11.58],[-26.64,11.27],[-26.71,10.93],[-26.71,10.59],[-26.63,10.25],[-26.6,10.19]],[[-37.85,5.41],[-37.68,5.11],[-37.44,4.86],[-37.16,4.67],[-36.83,4.54],[-36.49,4.5],[-36.15,4.53],[-35.82,4.65],[-35.53,4.83],[-35.28,5.08],[-35.11,5.37],[-35.0,5.7],[-34.97,6.05],[-35.02,6.39],[-35.15,6.71],[-35.35,6.99],[-35.6,7.23],[-35.91,7.39],[-36.24,7.48],[-36.59,7.49],[-36.93,7.43],[-37.24,7.28],[-37.52,7.07],[-37.73,6.81],[-37.88,6.49],[-37.96,6.16],[-37.96,5.81],[-37.87,5.48],[-37.85,5.41]]],"arm":[[[-143.06,0.37],[-142.44,-0.49],[-141.68,-1.22],[-140.81,-1.83],[-139.87,-2.3],[-138.71,-2.7],[-137.52,-3.0],[-136.3,-3.29],[-135.87,-3.45],[-7.55,-3.36],[-7.39,-3.79],[-7.26,-4.25],[-7.16,-4.75],[-7.1,-5.28],[-7.06,-6.25],[-7.1,-7.39],[-130.55,-10.29],[-139.66,-9.18],[-140.86,-9.15],[-142.03,-9.37],[-143.15,-9.81],[-144.15,-10.46],[-144.53,-10.8],[-145.67,-11.72],[-146.95,-12.45],[-148.33,-12.96],[-149.77,-13.24],[-150.75,-13.3],[-198.57,-13.33],[-204.35,-3.34],[-164.02,-3.31],[-162.83,-3.19],[-161.69,-2.83],[-160.63,-2.26],[-159.72,-1.48],[-158.98,-0.54],[-158.72,-0.1],[-157.93,1.14],[-156.95,2.23],[-155.81,3.15],[-154.53,3.87],[-153.15,4.38],[-151.71,4.65],[-150.24,4.69],[-148.79,4.48],[-147.38,4.05],[-146.07,3.39],[-144.88,2.52],[-143.85,1.48],[-143.06,0.37]],[[-204.96,-13.34],[-216.89,-3.35],[-221.64,-3.35],[-222.83,-3.23],[-223.97,-2.88],[-225.03,-2.3],[-225.94,-1.53],[-226.69,-0.59],[-226.84,-0.35],[-231.67,8.0],[-232.26,8.78],[-233.02,9.4],[-233.91,9.81],[-234.87,9.99],[-235.84,9.94],[-236.78,9.64],[-237.61,9.14],[-238.3,8.44],[-238.8,7.6],[-239.07,6.66],[-239.12,5.68],[-238.92,4.73],[-238.59,4.0],[-229.28,-12.11],[-228.8,-12.71],[-228.15,-13.13],[-227.41,-13.34],[-227.11,-13.35],[-204.96,-13.34]],[[-19.85,-1.36],[-7.55,-1.36],[-7.29,-1.37],[-6.63,-1.58],[-6.08,-1.99],[-5.71,-2.57],[-3.58,-7.57],[-3.45,-8.03],[-3.45,-8.72],[-3.69,-9.36],[-4.14,-9.89],[-4.74,-10.23],[-5.42,-10.35],[-31.49,-10.37],[-31.63,-10.36],[-32.08,-10.18],[-32.39,-9.81],[-32.46,-9.59],[-32.45,-9.11],[-32.21,-8.68],[-31.8,-8.42],[-28.2,-7.16],[-26.3,-6.31],[-24.51,-5.26],[-22.85,-4.01],[-21.35,-2.57],[-20.62,-1.73],[-20.32,-1.48],[-19.85,-1.36]],[[-137.41,-9.45],[-35.95,-9.38],[-35.83,-8.35],[-35.48,-7.38],[-34.92,-6.51],[-34.17,-5.8],[-33.27,-5.28],[-32.88,-5.13],[-29.42,-3.91],[-27.72,-3.15],[-26.13,-2.17],[-25.1,-1.37],[-159.7,-1.47],[-160.62,-2.24],[-161.67,-2.82],[-162.81,-3.18],[-164.0,-3.31],[-164.02,-3.31],[-194.16,-3.33],[-188.72,-7.89],[-182.24,-13.32],[-150.75,-13.3],[-149.29,-13.18],[-147.86,-12.82],[-146.51,-12.23],[-145.28,-11.44],[-144.53,-10.8],[-143.59,-10.06],[-142.52,-9.53],[-141.36,-9.21],[-140.16,-9.14],[-139.66,-9.18],[-137.41,-9.45]]],"armHoles":[[-150.76,-4.3,1.5],[-18.28,-5.86,1.25],[-9.28,-5.86,1.25]],"midarm":[[[-32.95,4.09],[-32.6,5.0],[-32.47,5.97],[-32.58,6.94],[-32.93,7.86],[-33.48,8.66],[-34.22,9.31],[-35.09,9.75],[-36.04,9.98],[-36.25,9.99],[-44.24,10.43],[-45.21,10.37],[-46.14,10.07],[-46.97,9.55],[-47.65,8.85],[-48.14,8.0],[-48.41,7.06],[-48.44,6.1],[-48.46,4.85],[-48.71,3.62],[-49.19,2.47],[-49.88,1.43],[-50.75,0.54],[-51.79,-0.17],[-52.93,-0.67],[-54.15,-0.94],[-54.96,-0.98],[-76.84,-0.95],[-77.32,-1.58],[-78.65,-3.64],[-79.77,-5.81],[-80.68,-8.09],[-81.36,-10.44],[-81.81,-12.85],[-82.02,-15.29],[-81.99,-17.74],[-81.72,-20.17],[-81.21,-22.57],[-81.12,-23.06],[-81.17,-23.91],[-81.45,-24.71],[-81.94,-25.4],[-82.6,-25.92],[-83.39,-26.24],[-84.23,-26.33],[-85.06,-26.17],[-87.64,-25.2],[-90.25,-23.96],[-92.76,-22.51],[-95.14,-20.85],[-97.37,-19.0],[-99.44,-16.98],[-101.34,-14.79],[-103.05,-12.45],[-104.56,-9.98],[-105.86,-7.39],[-106.44,-6.21],[-107.52,-4.5],[-108.79,-2.93],[-110.23,-1.52],[-111.84,-0.3],[-113.57,0.73],[-115.42,1.55],[-117.35,2.14],[-119.34,2.5],[-121.35,2.62],[-123.37,2.5],[-151.17,-0.82],[-152.06,-1.05],[-152.85,-1.5],[-153.51,-2.14],[-153.97,-2.92],[-154.22,-3.8],[-154.23,-4.72],[-154.0,-5.6],[-153.55,-6.4],[-152.91,-7.05],[-152.13,-7.52],[-151.25,-7.76],[-150.34,-7.77],[-144.24,-7.04],[-141.01,-6.78],[-137.76,-6.75],[-134.52,-6.97],[-131.3,-7.42],[-128.12,-8.11],[-125.01,-9.03],[-121.97,-10.18],[-119.02,-11.55],[-116.18,-13.13],[-113.47,-14.92],[-110.9,-16.9],[-108.48,-19.07],[-106.22,-21.41],[-106.12,-21.53],[-103.9,-23.85],[-101.51,-26.0],[-98.97,-27.96],[-96.29,-29.73],[-93.49,-31.29],[-90.57,-32.64],[-87.6,-33.76],[-86.74,-34.01],[-85.14,-34.28],[-83.51,-34.31],[-81.9,-34.11],[-80.34,-33.66],[-78.86,-33.0],[-77.5,-32.12],[-76.27,-31.05],[-75.22,-29.81],[-74.37,-28.43],[-73.08,-26.16],[-71.37,-23.58],[-69.46,-21.14],[-67.37,-18.86],[-65.11,-16.74],[-62.69,-14.81],[-60.13,-13.06],[-57.44,-11.53],[-54.64,-10.2],[-51.74,-9.09],[-48.77,-8.22],[-47.78,-7.94],[-45.47,-7.13],[-43.26,-6.09],[-41.15,-4.85],[-39.17,-3.4],[-37.35,-1.76],[-35.7,0.04],[-34.23,2.0],[-32.95,4.09]]],"body":{"outer":[[-270.92,-3.54],[-255.73,11.53],[-255.21,11.99],[-254.64,12.38],[-254.03,12.71],[-253.39,12.97],[-252.72,13.14],[-252.04,13.25],[-251.5,13.27],[-241.13,13.27],[-241.13,13.2],[-240.56,13.2],[-231.03,12.03],[-230.43,11.99],[-229.83,12.04],[-229.24,12.17],[-228.68,12.37],[-228.15,12.64],[-227.66,12.99],[-227.21,13.39],[-226.92,13.73],[-219.02,17.6],[-205.93,17.6],[-205.4,17.64],[-204.89,17.76],[-204.4,17.95],[-203.94,18.22],[-203.53,18.55],[-203.17,18.94],[-202.88,19.38],[-202.72,19.7],[-202.42,20.29],[-202.05,20.84],[-201.62,21.34],[-201.13,21.79],[-200.59,22.17],[-200.0,22.49],[-199.38,22.73],[-198.74,22.9],[-198.09,22.98],[-197.68,23.0],[-10.13,23.0],[-9.5,22.96],[-8.88,22.84],[-8.28,22.64],[-7.71,22.37],[-7.17,22.03],[-6.69,21.63],[-6.26,21.16],[-5.89,20.65],[-5.59,20.09],[-5.36,19.5],[-5.21,18.89],[-5.14,18.26],[-5.13,18.0],[-5.13,5.0],[-5.17,4.37],[-5.29,3.75],[-5.49,3.15],[-5.76,2.58],[-6.1,2.04],[-6.5,1.56],[-6.97,1.13],[-7.48,0.76],[-8.04,0.46],[-8.63,0.23],[-9.24,0.08],[-9.87,0.01],[-10.13,-0.0],[-241.13,-0.0],[-270.92,-3.54]],"slotD2":[[-34.58,8.1],[-190.26,8.1],[-190.67,8.06],[-191.06,7.94],[-191.43,7.75],[-191.74,7.49],[-192.0,7.18],[-192.2,6.82],[-192.32,6.42],[-192.36,6.02],[-192.33,5.61],[-192.21,5.22],[-192.02,4.85],[-191.77,4.53],[-191.46,4.27],[-191.1,4.07],[-190.71,3.95],[-190.3,3.9],[-190.26,3.9],[-34.58,3.9],[-34.18,3.94],[-33.79,4.06],[-33.42,4.25],[-33.11,4.51],[-32.85,4.82],[-32.65,5.18],[-32.53,5.57],[-32.48,5.98],[-32.52,6.39],[-32.64,6.78],[-32.82,7.15],[-33.08,7.46],[-33.39,7.73],[-33.75,7.93],[-34.14,8.05],[-34.55,8.1],[-34.58,8.1]],"slotD1":[[-26.5,8.19],[-26.37,7.81],[-26.15,7.46],[-25.88,7.15],[-25.55,6.91],[-25.18,6.73],[-24.78,6.63],[-24.37,6.61],[-23.97,6.67],[-23.58,6.81],[-23.23,7.01],[-22.93,7.29],[-22.68,7.61],[-22.5,7.98],[-22.4,8.38],[-22.37,8.79],[-22.43,9.19],[-22.43,9.23],[-22.72,10.21],[-23.09,11.16],[-23.53,12.09],[-24.04,12.98],[-24.62,13.82],[-25.26,14.62],[-25.97,15.36],[-26.72,16.05],[-27.53,16.67],[-28.39,17.23],[-29.29,17.73],[-30.22,18.15],[-31.19,18.49],[-32.17,18.76],[-33.18,18.95],[-34.2,19.07],[-35.13,19.1],[-181.13,19.1],[-182.27,19.06],[-183.4,18.94],[-184.52,18.74],[-185.21,18.58],[-185.59,18.44],[-185.94,18.22],[-186.24,17.95],[-186.49,17.62],[-186.66,17.25],[-186.76,16.85],[-186.78,16.44],[-186.72,16.03],[-186.58,15.65],[-186.37,15.3],[-186.09,14.99],[-185.77,14.75],[-185.4,14.57],[-185.0,14.47],[-184.59,14.45],[-184.19,14.5],[-184.15,14.51],[-183.19,14.72],[-182.22,14.85],[-181.24,14.9],[-181.13,14.9],[-35.13,14.9],[-34.29,14.86],[-33.45,14.74],[-32.63,14.54],[-31.83,14.27],[-31.07,13.92],[-30.34,13.5],[-29.65,13.01],[-29.01,12.46],[-28.42,11.85],[-27.9,11.19],[-27.44,10.48],[-27.05,9.73],[-26.73,8.95],[-26.5,8.19]],"holes":[[-15.13,5.75,1.5],[-9.13,11.5,1.5],[-206.38,8.25,1.5],[-200.33,14.31,1.5],[-191.23,16.0,1.5],[-235.13,6.0,1.5],[-221.13,6.0,1.5]]}};</script>
+<script>/* PX2 slider and lever engine. Units: mm, N, MPa.
+   Frame: PX2 world, sagittal plane XZ. +X is the front of the crossbow, Z up, Y lateral.
+   Carriage = two PlateSliderV3 plates on two 3x33 dowels. Rear dowel D2 rides the straight
+   lower slot; front dowel D1 rides the upper slot (arc at the front, straight on the stroke).
+   Lever = in-line slider-crank: PlateArm pivots on the body, PlateMidarmV2 is the coupler to D2. */
+(function (root) {
+  'use strict';
+  var DEG = Math.PI / 180;
+  function hyp(x, y) { return Math.sqrt(x * x + y * y); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  // ---------- parameters (defaults are the CAD values) ----------
+  function defaults() {
+    return {
+      z2: 5.999,                 // rear dowel slot centre line
+      d2Front: -34.585, d2Rear: -190.264, slotW: 4.2,
+      z1: 16.999,                // front dowel slot, straight part
+      d1ArcCentre: [-35.13, 5.999], d1Front: 14.6, // arc end angle (deg) at the front stop
+      d1StraightRear: -181.13,
+      pitch: 12.22,              // dowel spacing on the plate
+      pose0: { D1: [-25.22, 10.774], D2: [-36.469, 5.999] },
+      hook0: [[-26.175, 21.799], [-25.098, 23.591]], // U-slot centres on the plate, CAD pose
+      stringZ: 25.5, stringBraceX: -44.2, stringNutX: -183.6,
+      pivot: [-235.13, 5.999], joint0: [-150.756, -4.297], grip0: [-6.48, -5.86], coupler: 114.75,
+      dowelD: 3, dowelE: 210000,
+      flat: 1.8, depth: 2.0, across: 4.1, sliderE: 3500,
+      limit: 60, target: 30,
+      Fpeak: 293.6, mu: 0.2, curve: 'constant', table: '0,0\n100,100',
+      st: {
+        D1: { plates: [[-10.0, -8.1], [8.1, 10.0]], mid: null,
+              sl: [{ n: '2x2 Oblong Slider-3', bore: [-14.5, -10.5], fl: [-12.5, -10.5] }, { n: 'Mirror2x1 Oblong Slider Trimmed-2', bore: [-7.5, -4.5], fl: [-7.5, -5.5] },
+                   { n: '2x1 Oblong Slider Trimmed-1', bore: [4.5, 7.5], fl: [5.5, 7.5] }, { n: '2x2 Oblong Slider-1', bore: [10.5, 14.5], fl: [10.5, 12.5] }] },
+        D2: { plates: [[-10.0, -8.1], [8.1, 10.0]], mid: [[-4.0, 0.5], [0.5, 5.0]],
+              sl: [{ n: '2x2 Oblong Slider-4', bore: [-14.5, -10.5], fl: [-12.5, -10.5] }, { n: '2x1 Oblong Slider-3', bore: [-7.5, -4.5], fl: [-7.5, -5.5] },
+                   { n: '2x1 Oblong Slider-2', bore: [4.5, 7.5], fl: [5.5, 7.5] }, { n: '2x2 Oblong Slider-2', bore: [10.5, 14.5], fl: [10.5, 12.5] }] }
+      }
+    };
+  }
+
+  // ---------- front dowel slot centre line (front stop to rear end) ----------
+  function d1Path(P) {
+    var c = P.d1ArcCentre, r = P.z1 - c[1], pts = [], a0 = P.d1Front, i;
+    for (i = 0; i <= 60; i++) { var a = (a0 + (90 - a0) * i / 60) * DEG; pts.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]); }
+    var x0 = c[0], nS = Math.ceil((x0 - P.d1StraightRear) / 0.5);
+    for (i = 1; i <= nS; i++) pts.push([x0 + (P.d1StraightRear - x0) * i / nS, P.z1]);
+    return pts;
+  }
+  // point on polyline at distance p from Q, searching from the front end, first crossing
+  function onPathAt(path, Q, p) {
+    var prev = hyp(path[0][0] - Q[0], path[0][1] - Q[1]) - p;
+    for (var i = 1; i < path.length; i++) {
+      var a = path[i - 1], b = path[i], dA = hyp(a[0] - Q[0], a[1] - Q[1]) - p, dB = hyp(b[0] - Q[0], b[1] - Q[1]) - p;
+      if (dA === 0) return a;
+      if ((dA > 0) !== (dB > 0)) {
+        var lo = 0, hi = 1, m, pt;
+        for (var k = 0; k < 40; k++) { m = (lo + hi) / 2; pt = [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m]; if ((hyp(pt[0] - Q[0], pt[1] - Q[1]) - p > 0) === (dA > 0)) lo = m; else hi = m; }
+        return pt;
+      }
+      prev = dB;
+    }
+    return null;
+  }
+  function rigid(a0, b0, a1, b1) { // transform mapping segment a0-b0 onto a1-b1 (rotation + translation)
+    var t0 = Math.atan2(b0[1] - a0[1], b0[0] - a0[0]), t1 = Math.atan2(b1[1] - a1[1], b1[0] - a1[0]), r = t1 - t0, c = Math.cos(r), s = Math.sin(r);
+    return { r: r, f: function (p) { var x = p[0] - a0[0], y = p[1] - a0[1]; return [a1[0] + x * c - y * s, a1[1] + x * s + y * c]; } };
+  }
+
+  // ---------- kinematics ----------
+  function pose(P, x2) {
+    var D2 = [x2, P.z2], path = d1Path(P), D1 = onPathAt(path, D2, P.pitch);
+    if (!D1) return null;
+    var T = rigid(P.pose0.D2, P.pose0.D1, D2, D1);
+    var hooks = P.hook0.map(T.f), hz = (hooks[0][1] + hooks[1][1]) / 2, hx = (hooks[0][0] + hooks[1][0]) / 2;
+    // lever: crank joint J on circle(pivot, r) and circle(D2, coupler); branch below the slot line
+    var Pv = P.pivot, r = hyp(P.joint0[0] - Pv[0], P.joint0[1] - Pv[1]), L = P.coupler, dx = D2[0] - Pv[0], dz = D2[1] - Pv[1], d = hyp(dx, dz);
+    var a = (r * r - L * L + d * d) / (2 * d), h = Math.sqrt(Math.max(r * r - a * a, 0)), ex = dx / d, ez = dz / d;
+    var J1 = [Pv[0] + a * ex - h * ez, Pv[1] + a * ez + h * ex], J2 = [Pv[0] + a * ex + h * ez, Pv[1] + a * ez - h * ex];
+    var J = J1[1] < J2[1] ? J1 : J2;
+    var crank = Math.atan2(J[1] - Pv[1], J[0] - Pv[0]) - Math.atan2(P.joint0[1] - Pv[1], P.joint0[0] - Pv[0]);
+    var grip = (function () { var x = P.grip0[0] - Pv[0], y = P.grip0[1] - Pv[1], c = Math.cos(crank), s = Math.sin(crank); return [Pv[0] + x * c - y * s, Pv[1] + x * s + y * c]; })();
+    var straight = D1[1] > P.z1 - 1e-3;
+    return { x2: x2, D1: D1, D2: D2, plateT: T, hooks: hooks, hook: [hx, hz], J: J, crank: crank, grip: grip, leverDeg: Math.atan2(J[1] - Pv[1], J[0] - Pv[0]) / DEG,
+             couplerT: rigid(P.pose0.D2, P.joint0, D2, J), straight: straight, dx: D1[0] - D2[0], dz: D1[1] - D2[1] };
+  }
+
+  // string force on the hook (N) for a carriage position: 0 before pick-up and once the nut holds it
+  function drawFrac(P, S) { return (P.stringBraceX - S.hook[0]) / (P.stringBraceX - P.stringNutX); }
+  function stringForce(P, S) {
+    var f = drawFrac(P, S);
+    if (f <= 0 || f > 1) return 0;
+    if (P.curve === 'constant') return P.Fpeak;
+    if (P.curve === 'linear') return P.Fpeak * f;
+    var rows = String(P.table).split(/\n/).map(function (l) { return l.split(/[,;\t ]+/).map(Number); }).filter(function (r) { return r.length >= 2 && isFinite(r[0]) && isFinite(r[1]); }).sort(function (a, b) { return a[0] - b[0]; });
+    if (!rows.length) return P.Fpeak;
+    var x = f * 100, v = rows[rows.length - 1][1];
+    if (x <= rows[0][0]) v = rows[0][1];
+    else for (var i = 1; i < rows.length; i++) if (x <= rows[i][0]) { var t = (x - rows[i - 1][0]) / (rows[i][0] - rows[i - 1][0] || 1); v = rows[i - 1][1] + t * (rows[i][1] - rows[i - 1][1]); break; }
+    return P.Fpeak * v / 100;
+  }
+
+  // ---------- planar statics of the carriage (moving rearward, -X) ----------
+  function solve3(A, b) { // Gauss with partial pivoting
+    var M = A.map(function (r, i) { return r.concat([b[i]]); }), n = 3, i, j, k;
+    for (i = 0; i < n; i++) {
+      var p = i; for (k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[p][i])) p = k;
+      var t = M[i]; M[i] = M[p]; M[p] = t;
+      if (Math.abs(M[i][i]) < 1e-12) return null;
+      for (k = i + 1; k < n; k++) { var f = M[k][i] / M[i][i]; for (j = i; j <= n; j++) M[k][j] -= f * M[i][j]; }
+    }
+    var x = [0, 0, 0];
+    for (i = n - 1; i >= 0; i--) { var s = M[i][n]; for (j = i + 1; j < n; j++) s -= M[i][j] * x[j]; x[i] = s / M[i][i]; }
+    return x;
+  }
+  function statics(P, S, F) {
+    var D2 = S.D2, D1 = S.D1, mu = P.mu, hw = P.slotW / 2;
+    var u = [D2[0] - S.J[0], D2[1] - S.J[1]], Lu = hyp(u[0], u[1]); u = [u[0] / Lu, u[1] / Lu]; // coupler, joint -> D2
+    var sz = S.hook[1] - D2[1]; // string force is horizontal (+X) through the hook
+    var s1 = 1, s2 = -1, sol = null, it;
+    for (it = 0; it < 20; it++) {
+      var zc1 = D1[1] - s1 * hw - D2[1], zc2 = D2[1] - s2 * hw - D2[1], r1x = D1[0] - D2[0];
+      // unknowns C (coupler tension, pulls D2 toward the joint), N1, N2 (slot normals on the carriage, +Z)
+      var A = [[-u[0], mu * s1, mu * s2], [-u[1], 1, 1], [0, r1x - zc1 * mu * s1, -zc2 * mu * s2]];
+      var b = [-F, 0, sz * F]; // moment of (F,0) at (0, sz): rx*Fz - rz*Fx = -sz*F; moved to the right side
+      sol = solve3(A, b); if (!sol) break;
+      var n1 = sol[1] >= 0 ? 1 : -1, n2 = sol[2] >= 0 ? 1 : -1;
+      if (n1 === s1 && n2 === s2) break;
+      s1 = n1; s2 = n2;
+    }
+    if (!sol) return null;
+    var C = sol[0], N1 = sol[1], N2 = sol[2];
+    // hand force at the grip, perpendicular to the lever
+    var Pv = P.pivot, tau = (S.J[0] - Pv[0]) * (C * u[1]) - (S.J[1] - Pv[1]) * (C * u[0]);
+    var Rg = hyp(S.grip[0] - Pv[0], S.grip[1] - Pv[1]);
+    return { F: F, C: C, N1: N1, N2: N2, f1: mu * Math.abs(N1), f2: mu * Math.abs(N2), u: u, hand: Math.abs(tau) / Rg, tau: tau, Rg: Rg,
+             contactZ1: D1[1] - (N1 >= 0 ? 1 : -1) * hw, contactZ2: D2[1] - (N2 >= 0 ? 1 : -1) * hw };
+  }
+
+  // ---------- one dowel along Y: Euler-Bernoulli beam on Winkler springs at the slider flanks ----------
+  function beam(P, st, loads) {
+    var dy = 0.1, y0 = 1e9, y1 = -1e9, i, j, k;
+    st.sl.forEach(function (s) { y0 = Math.min(y0, s.bore[0]); y1 = Math.max(y1, s.bore[1]); });
+    var n = Math.round((y1 - y0) / dy) + 1, N = 2 * n, hb = 3, W = 2 * hb + 1;
+    var d = P.dowelD, I = Math.PI * Math.pow(d, 4) / 64, EI = P.dowelE * I, tw = (P.across - d) / 2, kf = P.sliderE * P.flat / tw;
+    var K = new Float64Array(N * W), Fv = new Float64Array(N);
+    function add(r, c, v) { K[r * W + (c - r + hb)] += v; }
+    var h = dy, ke = [[12, 6 * h, -12, 6 * h], [6 * h, 4 * h * h, -6 * h, 2 * h * h], [-12, -6 * h, 12, -6 * h], [6 * h, 2 * h * h, -6 * h, 4 * h * h]], f = EI / (h * h * h);
+    for (var e = 0; e < n - 1; e++) { var idx = [2 * e, 2 * e + 1, 2 * e + 2, 2 * e + 3]; for (i = 0; i < 4; i++) for (j = 0; j < 4; j++) add(idx[i], idx[j], f * ke[i][j]); }
+    var y = new Float64Array(n), kn = new Float64Array(n);
+    for (i = 0; i < n; i++) y[i] = y0 + i * dy;
+    st.sl.forEach(function (s) { for (i = 0; i < n; i++) if (y[i] >= s.fl[0] - 1e-9 && y[i] <= s.fl[1] + 1e-9) kn[i] += kf * h; });
+    kn[0] *= 0.5; kn[n - 1] *= 0.5;
+    for (i = 0; i < n; i++) add(2 * i, 2 * i, kn[i] + 1e-9);
+    loads.forEach(function (L) { var m = []; for (i = 0; i < n; i++) if (y[i] >= L[0] - 1e-9 && y[i] <= L[1] + 1e-9) m.push(i); m.forEach(function (q) { Fv[2 * q] += L[2] / m.length; }); });
+    // banded Gaussian elimination (symmetric positive definite, no pivoting)
+    for (k = 0; k < N; k++) {
+      var piv = K[k * W + hb];
+      for (i = k + 1; i <= Math.min(N - 1, k + hb); i++) {
+        var fac = K[i * W + (k - i + hb)] / piv; if (!fac) continue;
+        for (j = k; j <= Math.min(N - 1, k + hb); j++) K[i * W + (j - i + hb)] -= fac * K[k * W + (j - k + hb)];
+        Fv[i] -= fac * Fv[k];
+      }
+    }
+    var x = new Float64Array(N);
+    for (k = N - 1; k >= 0; k--) { var s = Fv[k]; for (j = k + 1; j <= Math.min(N - 1, k + hb); j++) s -= K[k * W + (j - k + hb)] * x[j]; x[k] = s / K[k * W + hb]; }
+    var w = new Float64Array(n), q = new Float64Array(n), M = new Float64Array(n);
+    for (i = 0; i < n; i++) { w[i] = x[2 * i]; q[i] = kn[i] / h * w[i]; }
+    for (i = 1; i < n - 1; i++) M[i] = EI * (w[i + 1] - 2 * w[i] + w[i - 1]) / (h * h);
+    var Mmax = 0; for (i = 0; i < n; i++) Mmax = Math.max(Mmax, Math.abs(M[i]));
+    var fl = st.sl.map(function (s) {
+      var load = 0, qpk = 0;
+      for (i = 0; i < n; i++) if (y[i] >= s.fl[0] - 1e-9 && y[i] <= s.fl[1] + 1e-9) { load += Math.abs(q[i]) * (i && y[i - 1] >= s.fl[0] - 1e-9 ? h : 0); qpk = Math.max(qpk, Math.abs(q[i])); }
+      var len = s.fl[1] - s.fl[0];
+      return { n: s.n, fl: s.fl, bore: s.bore, load: load, pMean: load / (P.flat * len), pPeak: qpk / P.flat, pBore: qpk / d };
+    });
+    return { y: y, q: q, w: w, fl: fl, sigma: Mmax * (d / 2) / I };
+  }
+  function lateral(P, S, R) {
+    var st1 = stations(P, 'D1'), st2 = stations(P, 'D2');
+    var D1 = beam(P, st1, st1.plates.map(function (p) { return [p[0], p[1], -R.N1 / 2]; }));
+    var Fm = -R.C * R.u[1], Fp = -R.N2 - Fm;  // coupler Z enters D2 through the midarm, plates carry the rest
+    var D2 = beam(P, st2, st2.mid.map(function (p) { return [p[0], p[1], Fm / 2]; }).concat(st2.plates.map(function (p) { return [p[0], p[1], Fp / 2]; })));
+    return { D1: D1, D2: D2, Fm: Fm, Fp: Fp };
+  }
+  function stations(P, k) { // flank engagement follows the slot plate depth parameter
+    var s = JSON.parse(JSON.stringify(P.st[k]));
+    s.sl.forEach(function (x) { var outer = Math.abs(x.fl[0]) > 9; var inner = outer ? Math.min(Math.abs(x.fl[0]), Math.abs(x.fl[1])) : Math.max(Math.abs(x.fl[0]), Math.abs(x.fl[1]));
+      var sg = x.fl[0] < 0 ? -1 : 1, a = inner, b = outer ? inner + P.depth : inner - P.depth; var lo = Math.min(a, b), hi = Math.max(a, b); x.fl = sg > 0 ? [lo, hi] : [-hi, -lo]; });
+    return s;
+  }
+
+  function evaluate(P, x2) {
+    var S = pose(P, x2); if (!S) return null;
+    var F = stringForce(P, S), out = { S: S, F: F, frac: drawFrac(P, S) };
+    if (F > 0) {
+      out.R = statics(P, S, F);
+      if (out.R) {
+        out.L = lateral(P, S, out.R);
+        var worst = 0, w2 = 0; out.L.D1.fl.forEach(function (f) { worst = Math.max(worst, f.pPeak); }); out.L.D2.fl.forEach(function (f) { w2 = Math.max(w2, f.pPeak); });
+        out.p1 = worst; out.p2 = w2; out.pmax = Math.max(worst, w2);
+      }
+    }
+    return out;
+  }
+  function sweep(P, n) {
+    var res = [];
+    for (var i = 0; i <= n; i++) { var x2 = P.d2Front + (P.d2Rear - P.d2Front) * i / n, e = evaluate(P, x2); if (e) res.push(e); }
+    return res;
+  }
+
+  var api = { defaults: defaults, pose: pose, statics: statics, evaluate: evaluate, sweep: sweep, d1Path: d1Path, stringForce: stringForce, drawFrac: drawFrac, stations: stations, DEG: DEG, clamp: clamp };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Engine = api;
+})(this);
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = Engine, G = GEOM, $ = function (id) { return document.getElementById(id); };
+  var KEY = 'px2-slider-lever-bench-v1';
+  var P = E.defaults(), CAD = E.defaults();
+  try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) ['Fpeak', 'mu', 'curve', 'table', 'flat', 'depth', 'limit', 'target', 'sliderE', 'z1', 'pitch', 'stringZ'].forEach(function (k) { if (saved[k] !== undefined) P[k] = saved[k]; }); } catch (e) { /* no storage */ }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ Fpeak: P.Fpeak, mu: P.mu, curve: P.curve, table: P.table, flat: P.flat, depth: P.depth, limit: P.limit, target: P.target, sliderE: P.sliderE, z1: P.z1, pitch: P.pitch, stringZ: P.stringZ })); } catch (e) { /* no storage */ } }
+
+  var x2 = -36.469, cur = null, sweepRes = null, worstX = null, anim = null;
+  var show = { forces: true, labels: true, body: true };
+  var cv = $('stage'), ctx = cv.getContext('2d'), lc = $('lat'), lctx = lc.getContext('2d');
+  var view = { scale: 4, ox: 0, oy: 0 }, dpr = 1, W = 0, H = 0, LW = 0, LH = 0;
+  var col = {};
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function readColors() { ['--bg', '--panel', '--ink', '--muted', '--line', '--grid', '--grid2', '--accent', '--good', '--bad', '--warn', '--body', '--body-edge', '--plate', '--plate-edge', '--pin', '--string', '--track', '--arm', '--arm-edge', '--mid', '--mid-edge', '--igl', '--igl-edge', '--pom', '--free'].forEach(function (k) { col[k.slice(2)] = css(k); }); }
+  function fit() {
+    dpr = window.devicePixelRatio || 1;
+    var r = cv.parentElement.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var l = lc.parentElement.getBoundingClientRect(); LW = l.width; LH = l.height; lc.width = Math.round(LW * dpr); lc.height = Math.round(LH * dpr);
+    ['chartP', 'chartH'].forEach(function (id) { var c = $(id), b = c.getBoundingClientRect(); c.width = Math.round(b.width * dpr); c.height = Math.round(b.height * dpr); });
+  }
+  function home() { view.scale = Math.min(W / 290, H / 105); view.ox = W / 2 - 122 * view.scale; view.oy = H * 0.5 - 2 * view.scale; }
+  function zoomCarriage() { var X = cur ? cur.S.D2[0] : x2; view.scale = Math.min(W / 75, H / 48); view.ox = W / 2 + (X + 4) * view.scale; view.oy = H * 0.5 + 13 * view.scale; }
+  // world (X forward, Z up) -> screen, front on the left
+  function sx(X) { return view.ox - X * view.scale; } function sy(Z) { return view.oy - Z * view.scale; }
+  function wX(px) { return (view.ox - px) / view.scale; } function wZ(py) { return (view.oy - py) / view.scale; }
+
+  // ---------- compute ----------
+  function recompute(all) {
+    cur = E.evaluate(P, x2);
+    if (all) {
+      sweepRes = E.sweep(P, 160); worstX = null; var w = -1;
+      sweepRes.forEach(function (e) { if (e.pmax !== undefined && e.pmax > w) { w = e.pmax; worstX = e.S.x2; } });
+    }
+  }
+
+  // ---------- drawing helpers ----------
+  function poly(pts, tf) { ctx.beginPath(); for (var i = 0; i < pts.length; i++) { var p = tf ? tf(pts[i]) : pts[i]; if (i) ctx.lineTo(sx(p[0]), sy(p[1])); else ctx.moveTo(sx(p[0]), sy(p[1])); } ctx.closePath(); }
+  function circ(X, Z, r) { ctx.beginPath(); ctx.arc(sx(X), sy(Z), Math.max(1.2, r * view.scale), 0, 6.2832); }
+  function text(t, x, y, c, align, bold) { ctx.fillStyle = c || col.muted; ctx.font = (bold ? '500 ' : '') + '11px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign = align || 'left'; ctx.fillText(t, x, y); }
+  function arrow(X, Z, fx, fz, color, lab, k) { // force (N) applied at (X,Z); k = px per N
+    var L = Math.hypot(fx, fz) * k; if (L < 2) return;
+    var ux = -fx / Math.hypot(fx, fz), uz = fz / Math.hypot(fx, fz); // screen direction (x flipped)
+    var x1 = sx(X), y1 = sy(Z), x0 = x1 - ux * L, y0 = y1 + uz * L;
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - ux * 7, y1 + uz * 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - ux * 9 - uz * 4.5, y1 + uz * 9 - ux * 4.5); ctx.lineTo(x1 - ux * 9 + uz * 4.5, y1 + uz * 9 + ux * 4.5); ctx.closePath(); ctx.fill();
+    if (lab && show.labels) { ctx.font = '500 11px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign = ux > 0.3 ? 'right' : ux < -0.3 ? 'left' : 'center'; ctx.fillStyle = color; ctx.fillText(lab, x0 - ux * 4, y0 + uz * 4 + (Math.abs(ux) < 0.3 ? (uz > 0 ? 12 : -4) : 4)); }
+  }
+  function stadium(X, Z, ang, len, wid) { // oblong slider: flats of length len, round ends of diameter wid, axis angle ang (rad, world)
+    var c = Math.cos(ang), s = Math.sin(ang), pts = [], r = wid / 2, i;
+    for (i = 0; i <= 12; i++) { var a = -Math.PI / 2 + Math.PI * i / 12; pts.push([len / 2 + r * Math.cos(a), r * Math.sin(a)]); }
+    for (i = 0; i <= 12; i++) { var b = Math.PI / 2 + Math.PI * i / 12; pts.push([-len / 2 + r * Math.cos(b), r * Math.sin(b)]); }
+    poly(pts, function (p) { return [X + p[0] * c - p[1] * s, Z + p[0] * s + p[1] * c]; });
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = col.bg; ctx.fillRect(0, 0, W, H);
+    var step = view.scale > 7 ? 1 : view.scale > 2.5 ? 5 : 10, x, z;
+    ctx.lineWidth = 1;
+    for (x = Math.floor(wX(W) / step) * step; sx(x) > 0; x += step) { ctx.strokeStyle = (Math.round(x) % (step * 5) === 0) ? col.grid2 : col.grid; ctx.beginPath(); ctx.moveTo(Math.round(sx(x)) + 0.5, 0); ctx.lineTo(Math.round(sx(x)) + 0.5, H); ctx.stroke(); }
+    for (z = Math.floor(wZ(H) / step) * step; sy(z) > 0; z += step) { ctx.strokeStyle = (Math.round(z) % (step * 5) === 0) ? col.grid2 : col.grid; ctx.beginPath(); ctx.moveTo(0, Math.round(sy(z)) + 0.5); ctx.lineTo(W, Math.round(sy(z)) + 0.5); ctx.stroke(); }
+    text('front', 12, 20); text('rear', W - 12, 20, null, 'right');
+    var S = cur.S, R = cur.R, i;
+    // body plate (fixed) and the two slots
+    if (show.body) {
+      poly(G.body.outer); ctx.fillStyle = col.body; ctx.fill(); ctx.strokeStyle = col['body-edge']; ctx.lineWidth = 1; ctx.stroke();
+      G.body.holes.forEach(function (h) { circ(h[0], h[1], h[2]); ctx.strokeStyle = col['body-edge']; ctx.stroke(); });
+    }
+    [G.body.slotD2, G.body.slotD1].forEach(function (s) { poly(s); ctx.fillStyle = col.track; ctx.fill(); ctx.strokeStyle = col['body-edge']; ctx.lineWidth = 1; ctx.stroke(); });
+    // slot centre lines used by the model
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = col.muted; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(sx(P.d2Front), sy(P.z2)); ctx.lineTo(sx(P.d2Rear), sy(P.z2)); ctx.stroke();
+    var path = E.d1Path(P); ctx.beginPath(); path.forEach(function (p, k) { if (k) ctx.lineTo(sx(p[0]), sy(p[1])); else ctx.moveTo(sx(p[0]), sy(p[1])); }); ctx.stroke(); ctx.setLineDash([]);
+    // nut (position only) and string line
+    ctx.setLineDash([3, 3]); ctx.strokeStyle = col.muted; ctx.strokeRect(sx(-184.3), sy(29.0), (196.9 - 184.3) * view.scale, (29.0 - 10.4) * view.scale); ctx.setLineDash([]);
+    if (show.labels) text('nut', sx(-190.6), sy(29.0) - 5, col.muted, 'center');
+    var sX = cur.frac <= 0 ? P.stringBraceX : cur.frac > 1 ? P.stringNutX : S.hook[0], sZ = cur.F > 0 ? S.hook[1] : P.stringZ;
+    ctx.strokeStyle = col.string; ctx.globalAlpha = 0.5; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(sx(sX), sy(sZ)); ctx.lineTo(sx(-73.5), sy(sZ)); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    if (show.labels) text('to the cams (out of plane)', sx(-73.5) + 6, sy(sZ) - 6, col.string, 'left');
+    // lever (PlateArm): rotation about the pivot
+    var Pv = P.pivot, c = Math.cos(S.crank), s = Math.sin(S.crank);
+    var armTf = function (p) { var x = p[0] - Pv[0], y = p[1] - Pv[1]; return [Pv[0] + x * c - y * s, Pv[1] + x * s + y * c]; };
+    G.arm.forEach(function (pp) { poly(pp, armTf); ctx.fillStyle = col.arm; ctx.fill(); ctx.strokeStyle = col['arm-edge']; ctx.lineWidth = 1.2; ctx.stroke(); });
+    G.armHoles.forEach(function (h) { var p = armTf(h); circ(p[0], p[1], h[2]); ctx.strokeStyle = col['arm-edge']; ctx.stroke(); });
+    // midarm (coupler)
+    G.midarm.forEach(function (pp) { poly(pp, S.couplerT.f); ctx.fillStyle = col.mid; ctx.fill(); ctx.strokeStyle = col['mid-edge']; ctx.lineWidth = 1.2; ctx.stroke(); });
+    // carriage plate
+    G.plate.forEach(function (pp, k) { poly(pp, S.plateT.f); if (k === 0) { ctx.fillStyle = col.plate; ctx.fill(); } ctx.strokeStyle = col['plate-edge']; ctx.lineWidth = k === 0 ? 1.6 : 1; ctx.stroke(); });
+    // oblong sliders and dowels
+    var tan1 = S.straight ? 0 : Math.atan2(S.D1[1] - P.d1ArcCentre[1], S.D1[0] - P.d1ArcCentre[0]) + Math.PI / 2;
+    [[S.D2, 0], [S.D1, tan1]].forEach(function (d) { stadium(d[0][0], d[0][1], d[1], P.flat, P.across); ctx.fillStyle = col.igl; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = col['igl-edge']; ctx.lineWidth = 1; ctx.stroke(); circ(d[0][0], d[0][1], 1.5); ctx.fillStyle = col.pin; ctx.fill(); });
+    // pivots
+    [[Pv, 'lever pivot'], [S.J, 'crank pin']].forEach(function (q) { circ(q[0][0], q[0][1], 1.5); ctx.fillStyle = col.bg; ctx.fill(); ctx.strokeStyle = col.ink; ctx.lineWidth = 1.5; ctx.stroke(); if (show.labels) text(q[1], sx(q[0][0]), sy(q[0][1]) + 16, col.muted, 'center'); });
+    // string
+    circ(sX, sZ, 1.5); ctx.fillStyle = col.string; ctx.fill();
+    if (show.labels) { text('D1', sx(S.D1[0]) - 8, sy(S.D1[1]) - 8, col.pin, 'right', true); text('D2', sx(S.D2[0]) - 8, sy(S.D2[1]) + 14, col.pin, 'right', true); text('grip', sx(S.grip[0]), sy(S.grip[1]) + 16, col.muted, 'center'); }
+    // forces on the carriage
+    if (show.forces && R) {
+      var big = Math.max(R.F, Math.abs(R.C), Math.abs(R.N1), Math.abs(R.N2), R.hand * 2), k = Math.min(110, Math.max(40, view.scale * 18)) / big;
+      arrow(S.hook[0], S.hook[1], R.F, 0, col.string, 'string ' + R.F.toFixed(0) + ' N', k);
+      arrow(S.D2[0], S.D2[1], -R.C * R.u[0], -R.C * R.u[1], col['mid-edge'], 'midarm ' + R.C.toFixed(0) + ' N', k);
+      arrow(S.D1[0], R.contactZ1, 0, R.N1, col.bad, 'slot ' + Math.abs(R.N1).toFixed(0) + ' N', k);
+      arrow(S.D2[0], R.contactZ2, 0, R.N2, col.bad, 'slot ' + Math.abs(R.N2).toFixed(0) + ' N', k);
+      if (P.mu > 0) { arrow(S.D1[0], R.contactZ1, R.f1, 0, col.warn, 'μN ' + R.f1.toFixed(0), k); arrow(S.D2[0], R.contactZ2, R.f2, 0, col.warn, 'μN ' + R.f2.toFixed(0), k); }
+      // hand force, perpendicular to the lever, in the direction that cocks
+      var gx = S.grip[0] - Pv[0], gz = S.grip[1] - Pv[1], gl = Math.hypot(gx, gz), sg = R.tau > 0 ? 1 : -1;
+      arrow(S.grip[0], S.grip[1], sg * gz / gl * R.hand, -sg * gx / gl * R.hand, col.ink, 'hand ' + R.hand.toFixed(0) + ' N', k);
+    }
+  }
+
+  // ---------- lateral view: load along each dowel ----------
+  function drawLat() {
+    var g = lctx; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = col.panel; g.fillRect(0, 0, LW, LH);
+    var L = cur.L, R = cur.R, half = LW / 2, m = 14;
+    g.font = '11px "IBM Plex Mono", ui-monospace, monospace';
+    [['D1', 'Front dowel D1', 0], ['D2', 'Rear dowel D2', 1]].forEach(function (d) {
+      var x0 = d[2] * half + m, w = half - 2 * m, ky = w / 40, cyM = LH * 0.56, Y = function (y) { return x0 + w / 2 + y * ky; };
+      var st = E.stations(P, d[0]), B = L ? L[d[0]] : null;
+      g.fillStyle = col.ink; g.textAlign = 'left'; g.font = '600 12px "IBM Plex Sans", system-ui, sans-serif'; g.fillText(d[1] + ', looking from the front', x0, 16);
+      g.font = '11px "IBM Plex Mono", ui-monospace, monospace';
+      // slot plates (outer and mid plates on each side)
+      st.sl.forEach(function (s) { g.fillStyle = col.body; g.strokeStyle = col['body-edge']; g.fillRect(Y(s.fl[0]), cyM - 26, (s.fl[1] - s.fl[0]) * ky, 52); g.strokeRect(Y(s.fl[0]) + .5, cyM - 26 + .5, (s.fl[1] - s.fl[0]) * ky, 52); });
+      // dowel: Ø3 shank, Ø6 head at the + side, POM spacer and clip ring at the - side
+      g.fillStyle = col.line; g.fillRect(Y(-21.5), cyM - 1.5 * ky, 36 * ky, 3 * ky);
+      g.fillStyle = col.muted; g.fillRect(Y(14.5), cyM - 3 * ky, 1 * ky, 6 * ky); g.fillRect(Y(-19), cyM - 3 * ky, 0.5 * ky, 6 * ky);
+      g.fillStyle = col.pom; g.strokeStyle = col['body-edge']; g.fillRect(Y(-18.5), cyM - 2.25 * ky, 4 * ky, 4.5 * ky); g.strokeRect(Y(-18.5), cyM - 2.25 * ky, 4 * ky, 4.5 * ky);
+      // sliders, plates, midarm
+      st.sl.forEach(function (s) { g.fillStyle = col.igl; g.globalAlpha = .85; g.fillRect(Y(s.bore[0]), cyM - 2.05 * ky, (s.bore[1] - s.bore[0]) * ky, 4.1 * ky); g.globalAlpha = 1; g.strokeStyle = col['igl-edge']; g.strokeRect(Y(s.bore[0]) + .5, cyM - 2.05 * ky + .5, (s.bore[1] - s.bore[0]) * ky, 4.1 * ky); });
+      st.plates.forEach(function (p) { g.fillStyle = col.plate; g.strokeStyle = col['plate-edge']; g.fillRect(Y(p[0]), cyM - 4 * ky, (p[1] - p[0]) * ky, 8 * ky); g.strokeRect(Y(p[0]) + .5, cyM - 4 * ky + .5, (p[1] - p[0]) * ky, 8 * ky); });
+      if (st.mid) st.mid.forEach(function (p) { g.fillStyle = col.mid; g.strokeStyle = col['mid-edge']; g.fillRect(Y(p[0]), cyM - 4 * ky, (p[1] - p[0]) * ky, 8 * ky); g.strokeRect(Y(p[0]) + .5, cyM - 4 * ky + .5, (p[1] - p[0]) * ky, 8 * ky); });
+      if (d[0] === 'D2') { g.fillStyle = col.bad; g.fillRect(Y(4.5), cyM - 4 * ky - 4, 0.5 * ky, 4); if (cur && show.labels) { g.textAlign = 'center'; g.fillText('0.5 mm clash (CAD)', Y(4.75), cyM - 4 * ky - 7); } }
+      // load along the flanks
+      if (B) {
+        var qmax = 0; for (var i = 0; i < B.q.length; i++) qmax = Math.max(qmax, Math.abs(B.q[i]));
+        var sc = (LH * 0.30) / Math.max(qmax, 1), dir = (d[0] === 'D1' ? R.N1 : R.N2) >= 0 ? 1 : -1; // bars drawn on the side of the loaded wall
+        for (i = 0; i < B.y.length; i++) {
+          if (!B.q[i]) continue;
+          var p = Math.abs(B.q[i]) / P.flat, c = p > P.limit ? col.bad : p > P.target ? col.warn : col.good, hgt = Math.abs(B.q[i]) * sc;
+          g.fillStyle = c; g.globalAlpha = .75;
+          if (dir > 0) g.fillRect(Y(B.y[i]) - 0.5, cyM + 26, Math.max(1, 0.1 * ky), Math.min(hgt, LH - cyM - 30));
+          else g.fillRect(Y(B.y[i]) - 0.5, cyM - 26 - Math.min(hgt, cyM - 40), Math.max(1, 0.1 * ky), Math.min(hgt, cyM - 40));
+          g.globalAlpha = 1;
+        }
+        g.textAlign = 'center';
+        B.fl.forEach(function (f) { var p = f.pPeak; g.fillStyle = p > P.limit ? col.bad : p > P.target ? col.warn : col.good; g.font = '500 11px "IBM Plex Mono", ui-monospace, monospace'; g.fillText(p.toFixed(0) + ' MPa', Y((f.fl[0] + f.fl[1]) / 2), dir > 0 ? LH - 6 : 36); });
+        g.font = '11px "IBM Plex Mono", ui-monospace, monospace'; g.fillStyle = col.muted; g.textAlign = 'right';
+        g.fillText('bending ' + B.sigma.toFixed(0) + ' MPa', x0 + w, 16);
+      } else { g.fillStyle = col.muted; g.textAlign = 'center'; g.fillText('no string load at this position', x0 + w / 2, LH - 8); }
+      g.textAlign = 'left'; g.fillStyle = col.muted; g.fillText('Y -', x0, LH - 6 - (B ? 14 : 0)); g.textAlign = 'right'; g.fillText('Y +', x0 + w, LH - 6 - (B ? 14 : 0));
+    });
+    g.strokeStyle = col.line; g.beginPath(); g.moveTo(half + .5, 8); g.lineTo(half + .5, LH - 8); g.stroke();
+  }
+
+  // ---------- charts ----------
+  function chart(id, series, yLabel, lines, xs) {
+    var c = $(id), g = c.getContext('2d'), w = c.width, h = c.height; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = col.panel; g.fillRect(0, 0, w, h);
+    var L = 40 * dpr, Rm = 8 * dpr, T = 8 * dpr, B = 20 * dpr, pw = w - L - Rm, ph = h - T - B;
+    var ymax = 1; series.forEach(function (s) { s.v.forEach(function (v) { if (v !== null && isFinite(v)) ymax = Math.max(ymax, v); }); }); (lines || []).forEach(function (l) { ymax = Math.max(ymax, l.v * 1.1); });
+    var tick = Math.pow(10, Math.floor(Math.log10(ymax))); var n = ymax / tick; tick = n > 5 ? tick * 2 : n > 2.5 ? tick : tick / 2; ymax = Math.ceil(ymax / tick) * tick;
+    var x0 = xs[0], x1 = xs[xs.length - 1], X = function (v) { return L + (v - x0) / (x1 - x0) * pw; }, Y = function (v) { return T + ph - v / ymax * ph; };
+    // inactive bands
+    g.fillStyle = col.free; var a = null;
+    for (var i = 0; i < xs.length; i++) { var off = series[0].v[i] === null; if (off && a === null) a = i; if ((!off || i === xs.length - 1) && a !== null) { g.fillRect(X(xs[a]), T, X(xs[i]) - X(xs[a]), ph); a = null; } }
+    g.strokeStyle = col.line; g.lineWidth = dpr; g.font = (10 * dpr) + 'px "IBM Plex Mono", monospace'; g.fillStyle = col.muted; g.textAlign = 'right';
+    for (var v = 0; v <= ymax + 1e-9; v += tick) { g.beginPath(); g.moveTo(L, Y(v) + .5); g.lineTo(L + pw, Y(v) + .5); g.stroke(); g.fillText(v.toFixed(0), L - 4 * dpr, Y(v) + 3 * dpr); }
+    g.textAlign = 'center'; for (var t = 0; t <= 160; t += 40) g.fillText(t, X(t), T + ph + 14 * dpr);
+    g.save(); g.translate(10 * dpr, T + ph / 2); g.rotate(-Math.PI / 2); g.fillText(yLabel, 0, 0); g.restore();
+    (lines || []).forEach(function (l) { g.strokeStyle = l.c; g.setLineDash(l.dash ? [4 * dpr, 3 * dpr] : []); g.beginPath(); g.moveTo(L, Y(l.v)); g.lineTo(L + pw, Y(l.v)); g.stroke(); }); g.setLineDash([]);
+    series.forEach(function (s) { g.strokeStyle = s.c; g.lineWidth = 2 * dpr; g.beginPath(); var on = false; s.v.forEach(function (v, i) { if (v === null) { on = false; return; } if (on) g.lineTo(X(xs[i]), Y(v)); else { g.moveTo(X(xs[i]), Y(v)); on = true; } }); g.stroke(); });
+    var tx = P.d2Front - x2; g.strokeStyle = col.ink; g.lineWidth = dpr; g.beginPath(); g.moveTo(X(tx), T); g.lineTo(X(tx), T + ph); g.stroke();
+  }
+  function drawCharts() {
+    if (!sweepRes) return;
+    var xs = sweepRes.map(function (e) { return P.d2Front - e.S.x2; });
+    chart('chartP', [{ c: col.bad, v: sweepRes.map(function (e) { return e.R ? e.p1 : null; }) }, { c: col.accent, v: sweepRes.map(function (e) { return e.R ? e.p2 : null; }) }], 'MPa', [{ v: P.limit, c: col.ink }, { v: P.target, c: col.muted, dash: true }], xs);
+    chart('chartH', [{ c: col.ink, v: sweepRes.map(function (e) { return e.R ? e.R.hand : null; }) }, { c: col.string, v: sweepRes.map(function (e) { return e.R ? e.F : null; }) }], 'N', [], xs);
+  }
+
+  // ---------- panel ----------
+  function pill(id, t, cls) { var e = $(id); e.textContent = t; e.className = 'pill ' + (cls || ''); }
+  function n0(v) { return v.toFixed(0); }
+  function status() {
+    var S = cur.S, R = cur.R, L = cur.L;
+    $('t-val').textContent = (P.d2Front - x2).toFixed(1); $('travel').value = (P.d2Front - x2);
+    $('r-draw').textContent = cur.frac <= 0 ? 'not on the hook' : cur.frac > 1 ? 'on the nut' : (cur.frac * 100).toFixed(0) + ' % (' + (cur.frac * (P.stringBraceX - P.stringNutX)).toFixed(1) + ' mm)';
+    $('r-F').textContent = n0(cur.F) + ' N';
+    $('r-C').textContent = R ? n0(R.C) + ' N' : '–';
+    $('r-N1').textContent = R ? n0(Math.abs(R.N1)) + ' N (' + (Math.abs(R.N1) / R.F).toFixed(2) + ' × F)' : '–';
+    $('r-N2').textContent = R ? n0(Math.abs(R.N2)) + ' N (' + (Math.abs(R.N2) / R.F).toFixed(2) + ' × F)' : '–';
+    $('r-f').textContent = R ? n0(R.f1 + R.f2) + ' N' : '–';
+    $('r-lev').textContent = S.leverDeg.toFixed(0) + '°';
+    $('r-hand').textContent = R ? n0(R.hand) + ' N (' + (R.hand / 9.81).toFixed(1) + ' kgf)' : '–';
+    $('r-dx').textContent = S.dx.toFixed(2) + ' mm';
+    $('r-arm').textContent = (S.hook[1] - S.D2[1]).toFixed(1) + ' mm';
+    $('r-sig').textContent = L ? n0(L.D1.sigma) + ' / ' + n0(L.D2.sigma) + ' MPa' : '–';
+    pill('p-string', cur.frac <= 0 ? 'String at brace, not on the hook' : cur.frac > 1 ? 'String on the nut' : 'String on the hook', cur.F > 0 ? 'warn' : '');
+    var h = '<table><thead><tr><th>Slider</th><th>load N</th><th>mean</th><th>peak</th><th>bore</th></tr></thead><tbody>';
+    if (L) [['D1', 'front dowel D1'], ['D2', 'rear dowel D2']].forEach(function (d) {
+      h += '<tr class="grp"><td colspan="5">' + d[1] + '</td></tr>';
+      L[d[0]].fl.forEach(function (f) { var cls = f.pPeak > P.limit ? 'bad' : f.pPeak > P.target ? 'warn' : 'good'; h += '<tr><td>' + f.n.replace(' Oblong Slider', '') + '</td><td>' + n0(f.load) + '</td><td>' + n0(f.pMean) + '</td><td><span class="pill ' + cls + '">' + n0(f.pPeak) + '</span></td><td>' + n0(f.pBore) + '</td></tr>'; });
+    });
+    else h += '<tr><td colspan="5">No string load at this position. Move the carriage into the stroke.</td></tr>';
+    $('flanks').innerHTML = h + '</tbody></table><p class="hint">Pressures in MPa.</p>';
+    // verdict
+    var v = $('verdict'), hookGap = P.stringZ - S.hook[1], worst = null;
+    if (L) [L.D1, L.D2].forEach(function (B) { B.fl.forEach(function (f) { if (!worst || f.pPeak > worst.pPeak) worst = f; }); });
+    var geomMsg = Math.abs(hookGap) > 0.5 && S.straight ? ' The hook sits ' + Math.abs(hookGap).toFixed(1) + ' mm ' + (hookGap > 0 ? 'below' : 'above') + ' the string with this geometry: the U would have to move ' + (hookGap > 0 ? 'up' : 'down') + ' by that much.' : '';
+    if (!R) { v.className = 'verdict' + (geomMsg ? ' warn' : ''); v.textContent = (cur.frac <= 0 ? 'Carriage in front of the string: nothing loaded yet.' : 'The nut holds the string: the carriage runs empty.') + geomMsg; pill('p-go', 'No load', ''); }
+    else if (worst.pPeak > P.limit) { v.className = 'verdict bad'; v.textContent = 'NO-GO: ' + worst.n + ' flank at ' + n0(worst.pPeak) + ' MPa peak, iglidur static limit ' + P.limit + ' MPa.' + geomMsg; pill('p-go', 'No-go', 'bad'); }
+    else if (worst.pPeak > P.target) { v.className = 'verdict warn'; v.textContent = 'Under the static limit but over the ' + P.target + ' MPa design target: ' + worst.n + ' at ' + n0(worst.pPeak) + ' MPa.' + geomMsg; pill('p-go', 'Over target', 'warn'); }
+    else { v.className = 'verdict good'; v.textContent = 'GO: worst flank ' + n0(worst.pPeak) + ' MPa (' + worst.n + ').' + geomMsg; pill('p-go', 'Go', 'good'); }
+  }
+  function inputs() {
+    ['Fpeak', 'mu', 'flat', 'depth', 'limit', 'target', 'sliderE', 'z1', 'pitch', 'stringZ'].forEach(function (k) { var e = $('in-' + k); e.value = +(+P[k]).toFixed(3); });
+    $('in-curve').value = P.curve; $('in-table').value = P.table; $('tablewrap').hidden = P.curve !== 'table';
+  }
+  function refresh(all) { recompute(all); status(); draw(); drawLat(); if (all) drawCharts(); else drawCharts(); }
+
+  // ---------- events ----------
+  ['Fpeak', 'mu', 'flat', 'depth', 'limit', 'target', 'sliderE', 'z1', 'pitch', 'stringZ'].forEach(function (k) {
+    $('in-' + k).addEventListener('input', function () { var v = parseFloat(this.value); if (!isFinite(v)) return; P[k] = v; save(); refresh(true); });
+  });
+  $('in-curve').addEventListener('change', function () { P.curve = this.value; $('tablewrap').hidden = P.curve !== 'table'; save(); refresh(true); });
+  $('in-table').addEventListener('input', function () { P.table = this.value; save(); refresh(true); });
+  document.querySelectorAll('[data-F]').forEach(function (b) { b.addEventListener('click', function () { P.Fpeak = +b.dataset.F; inputs(); save(); refresh(true); }); });
+  $('b-cad').addEventListener('click', function () { ['flat', 'depth', 'limit', 'target', 'sliderE', 'z1', 'pitch', 'stringZ'].forEach(function (k) { P[k] = CAD[k]; }); inputs(); save(); refresh(true); });
+  function setTravel(t) { x2 = E.clamp(P.d2Front - t, P.d2Rear, P.d2Front); var e = E.evaluate(P, x2); if (!e) return; refresh(false); }
+  $('travel').addEventListener('input', function () { stop(); setTravel(+this.value); });
+  function stop() { if (anim) cancelAnimationFrame(anim); anim = null; }
+  function runTo(t) { stop(); var last = performance.now(); (function tick(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; var curT = P.d2Front - x2, d = t - curT, sp = +$('speed').value; var stepT = Math.sign(d) * Math.min(Math.abs(d), sp * dt); setTravel(curT + stepT); if (Math.abs(t - (P.d2Front - x2)) > 1e-6) anim = requestAnimationFrame(tick); else anim = null; })(last); }
+  $('b-front').addEventListener('click', function () { runTo(0); });
+  $('b-cock').addEventListener('click', function () { setTravel(0); runTo(P.d2Front - P.d2Rear); });
+  $('b-worst').addEventListener('click', function () { if (worstX !== null) runTo(P.d2Front - worstX); });
+  $('b-home').addEventListener('click', function () { home(); draw(); });
+  $('b-zoom').addEventListener('click', function () { zoomCarriage(); draw(); });
+  [['t-forces', 'forces'], ['t-labels', 'labels'], ['t-body', 'body']].forEach(function (p) { $(p[0]).addEventListener('click', function () { show[p[1]] = !show[p[1]]; this.setAttribute('aria-pressed', show[p[1]]); draw(); drawLat(); }); });
+  // pointer: drag the carriage / lever, otherwise pan
+  var drag = null;
+  function pos(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function inPoly(pts, tf, X, Z) { var inside = false; for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) { var a = tf(pts[i]), b = tf(pts[j]); if ((a[1] > Z) !== (b[1] > Z) && X < (b[0] - a[0]) * (Z - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside; } return inside; }
+  cv.addEventListener('pointerdown', function (e) {
+    var p = pos(e), X = wX(p[0]), Z = wZ(p[1]), S = cur.S; cv.setPointerCapture(e.pointerId); stop();
+    var Pv = P.pivot, c = Math.cos(S.crank), s = Math.sin(S.crank), armTf = function (q) { var x = q[0] - Pv[0], y = q[1] - Pv[1]; return [Pv[0] + x * c - y * s, Pv[1] + x * s + y * c]; };
+    var onCar = inPoly(G.plate[0], S.plateT.f, X, Z) || Math.hypot(X - S.D1[0], Z - S.D1[1]) < 3.5 || Math.hypot(X - S.D2[0], Z - S.D2[1]) < 3.5;
+    var onArm = G.arm.some(function (pp) { return inPoly(pp, armTf, X, Z); }) || G.midarm.some(function (pp) { return inPoly(pp, S.couplerT.f, X, Z); });
+    if (onCar || onArm) drag = { type: 'car', x: p[0], t: P.d2Front - x2, arm: !onCar, a0: Math.atan2(Z - Pv[1], X - Pv[0]) };
+    else drag = { type: 'pan', x: p[0], y: p[1], ox: view.ox, oy: view.oy };
+  });
+  cv.addEventListener('pointermove', function (e) {
+    var p = pos(e), X = wX(p[0]), Z = wZ(p[1]);
+    $('cursor').textContent = 'X ' + X.toFixed(1) + '  Z ' + Z.toFixed(1) + ' mm';
+    if (!drag) return;
+    if (drag.type === 'pan') { view.ox = drag.ox + p[0] - drag.x; view.oy = drag.oy + p[1] - drag.y; draw(); return; }
+    if (!drag.arm) { setTravel(drag.t + (p[0] - drag.x) / view.scale); return; }
+    // dragging the lever: find the travel whose crank angle matches the pointer angle
+    var Pv = P.pivot, want = Math.atan2(Z - Pv[1], X - Pv[0]) - drag.a0 + E.pose(P, P.d2Front - drag.t).crank, best = null;
+    for (var t = 0; t <= P.d2Front - P.d2Rear; t += 0.5) { var S2 = E.pose(P, P.d2Front - t); if (!S2) continue; var d = Math.abs(Math.atan2(Math.sin(S2.crank - want), Math.cos(S2.crank - want))); if (!best || d < best.d) best = { d: d, t: t }; }
+    if (best) setTravel(best.t);
+  });
+  function end() { drag = null; } cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('wheel', function (e) { e.preventDefault(); var p = pos(e), X = wX(p[0]), Z = wZ(p[1]), f = Math.exp(-e.deltaY * 0.0015); view.scale = E.clamp(view.scale * f, 1, 120); view.ox = p[0] + X * view.scale; view.oy = p[1] + Z * view.scale; draw(); }, { passive: false });
+  document.addEventListener('keydown', function (e) { var tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea' || tag === 'select') return; var t = P.d2Front - x2; if (e.key === 'ArrowRight') { stop(); setTravel(t + (e.shiftKey ? 5 : 0.5)); } else if (e.key === 'ArrowLeft') { stop(); setTravel(t - (e.shiftKey ? 5 : 0.5)); } });
+  window.addEventListener('resize', function () { fit(); home(); refresh(true); });
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { readColors(); refresh(true); });
+
+  readColors(); fit(); home(); inputs(); refresh(true);
+})();
+</script>
+</body>
+</html>
