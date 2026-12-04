@@ -1,0 +1,502 @@
+{
+ "loads": {
+  "154 gr E40": {
+   "Tp": 848.5,
+   "Ts": 1829.8,
+   "axle": 2297.9,
+   "clamp": 1985.0
+  },
+  "rear stop E40": {
+   "Tp": 600.0,
+   "Ts": 805.0,
+   "axle": 879.8,
+   "clamp": 879.8
+  },
+  "dry fire EA 266 (cam limit)": {
+   "Tp": 787.0,
+   "Ts": 1699.6,
+   "axle": 2129.6,
+   "clamp": 1841.6
+  }
+ },
+ "convergence": {
+  "knob lip, eye, MPa per kN": {
+   "levels": [
+    97.12,
+    111.71,
+    115.33
+   ],
+   "last_change_pct": 3.2,
+   "peak_mem_GB": [
+    1.76,
+    1.73,
+    2.18
+   ]
+  },
+  "knob countersink lower edge (contact edge), eye": {
+   "levels": [
+    47.63,
+    53.92,
+    65.07
+   ],
+   "last_change_pct": 20.7
+  },
+  "knob lip, eye_cos, MPa per kN": {
+   "levels": [
+    122.39,
+    140.9,
+    145.88
+   ],
+   "last_change_pct": 3.5,
+   "peak_mem_GB": [
+    1.76,
+    1.73,
+    2.18
+   ]
+  },
+  "knob countersink lower edge (contact edge), eye_cos": {
+   "levels": [
+    68.44,
+    74.34,
+    86.18
+   ],
+   "last_change_pct": 15.9
+  },
+  "knob lip, preload, MPa per kN": {
+   "levels": [
+    33.0,
+    33.16,
+    33.11
+   ],
+   "last_change_pct": -0.2,
+   "peak_mem_GB": [
+    1.76,
+    1.73,
+    2.18
+   ]
+  },
+  "knob countersink lower edge (contact edge), preload": {
+   "levels": [
+    59.33,
+    60.41,
+    64.08
+   ],
+   "last_change_pct": 6.1
+  },
+  "clamp plate, brace | uniform, MPa per kN": {
+   "levels": [
+    91.2,
+    89.06
+   ],
+   "last_change_pct": -2.3
+  },
+  "clamp blind-end corner (wall side), brace | uniform, MPa per kN": {
+   "levels": [
+    167.29,
+    175.04
+   ],
+   "last_change_pct": 4.6
+  },
+  "clamp tab and wall root, brace | uniform, MPa per kN": {
+   "levels": [
+    134.77,
+    129.99
+   ],
+   "last_change_pct": -3.5
+  },
+  "clamp spacer edge (fused-spacer corner), brace | uniform, MPa per kN": {
+   "levels": [
+    91.53,
+    138.24
+   ],
+   "last_change_pct": 51.0
+  },
+  "clamp pin end edge (rigid pin), brace | uniform, MPa per kN": {
+   "levels": [
+    356.93,
+    399.61
+   ],
+   "last_change_pct": 12.0
+  },
+  "clamp end wall, brace | uniform, MPa per kN": {
+   "levels": [
+    50.67,
+    49.4
+   ],
+   "last_change_pct": -2.5
+  },
+  "clamp plate, brace | exit on upper half (z > 1), MPa per kN": {
+   "levels": [
+    141.78,
+    140.24
+   ],
+   "last_change_pct": -1.1
+  },
+  "clamp blind-end corner (wall side), brace | exit on upper half (z > 1), MPa per kN": {
+   "levels": [
+    218.14,
+    228.58
+   ],
+   "last_change_pct": 4.8
+  },
+  "clamp tab and wall root, brace | exit on upper half (z > 1), MPa per kN": {
+   "levels": [
+    155.29,
+    156.54
+   ],
+   "last_change_pct": 0.8
+  },
+  "clamp spacer edge (fused-spacer corner), brace | exit on upper half (z > 1), MPa per kN": {
+   "levels": [
+    152.34,
+    225.95
+   ],
+   "last_change_pct": 48.3
+  },
+  "clamp pin end edge (rigid pin), brace | exit on upper half (z > 1), MPa per kN": {
+   "levels": [
+    394.34,
+    453.3
+   ],
+   "last_change_pct": 15.0
+  },
+  "clamp end wall, brace | exit on upper half (z > 1), MPa per kN": {
+   "levels": [
+    89.11,
+    87.04
+   ],
+   "last_change_pct": -2.3
+  },
+  "clamp plate, brace | exit on lower half (z < 1), MPa per kN": {
+   "levels": [
+    44.83,
+    45.05
+   ],
+   "last_change_pct": 0.5
+  },
+  "clamp blind-end corner (wall side), brace | exit on lower half (z < 1), MPa per kN": {
+   "levels": [
+    119.42,
+    125.82
+   ],
+   "last_change_pct": 5.4
+  },
+  "clamp tab and wall root, brace | exit on lower half (z < 1), MPa per kN": {
+   "levels": [
+    115.29,
+    112.08
+   ],
+   "last_change_pct": -2.8
+  },
+  "clamp spacer edge (fused-spacer corner), brace | exit on lower half (z < 1), MPa per kN": {
+   "levels": [
+    39.56,
+    58.82
+   ],
+   "last_change_pct": 48.7
+  },
+  "clamp pin end edge (rigid pin), brace | exit on lower half (z < 1), MPa per kN": {
+   "levels": [
+    321.41,
+    359.13
+   ],
+   "last_change_pct": 11.7
+  },
+  "clamp end wall, brace | exit on lower half (z < 1), MPa per kN": {
+   "levels": [
+    27.85,
+    27.15
+   ],
+   "last_change_pct": -2.5
+  },
+  "clamp plate, full draw | uniform, MPa per kN": {
+   "levels": [
+    80.33,
+    80.13
+   ],
+   "last_change_pct": -0.2
+  },
+  "clamp blind-end corner (wall side), full draw | uniform, MPa per kN": {
+   "levels": [
+    156.6,
+    166.44
+   ],
+   "last_change_pct": 6.3
+  },
+  "clamp tab and wall root, full draw | uniform, MPa per kN": {
+   "levels": [
+    137.93,
+    132.71
+   ],
+   "last_change_pct": -3.8
+  },
+  "clamp spacer edge (fused-spacer corner), full draw | uniform, MPa per kN": {
+   "levels": [
+    100.44,
+    151.87
+   ],
+   "last_change_pct": 51.2
+  },
+  "clamp pin end edge (rigid pin), full draw | uniform, MPa per kN": {
+   "levels": [
+    379.71,
+    428.36
+   ],
+   "last_change_pct": 12.8
+  },
+  "clamp end wall, full draw | uniform, MPa per kN": {
+   "levels": [
+    40.86,
+    40.86
+   ],
+   "last_change_pct": 0.0
+  },
+  "clamp peak_mem_GB": [
+   2.37,
+   4.42
+  ]
+ },
+ "knob": {
+  "154 gr E40 | eye | preload 0 kN": {
+   "lip_MPa": 211.05,
+   "margin_6061": 1.31,
+   "margin_7075": 2.38,
+   "cone_open": 0.443,
+   "edge_MPa": 119.08
+  },
+  "154 gr E40 | eye_cos | preload 0 kN": {
+   "lip_MPa": 266.97,
+   "margin_6061": 1.03,
+   "margin_7075": 1.88,
+   "cone_open": 0.519,
+   "edge_MPa": 157.72
+  },
+  "dry fire EA 271 | eye | preload 0 kN": {
+   "lip_MPa": 196.17,
+   "margin_6061": 1.41,
+   "margin_7075": 2.56,
+   "cone_open": 0.443,
+   "edge_MPa": 110.69
+  },
+  "dry fire EA 271 | eye_cos | preload 0 kN": {
+   "lip_MPa": 248.15,
+   "margin_6061": 1.11,
+   "margin_7075": 2.03,
+   "cone_open": 0.519,
+   "edge_MPa": 146.6
+  },
+  "154 gr E40 | eye | preload 1 kN": {
+   "lip_MPa": 217.85,
+   "margin_6061": 1.27,
+   "margin_7075": 2.31,
+   "cone_open": 0.02,
+   "edge_MPa": 176.56
+  },
+  "154 gr E40 | eye_cos | preload 1 kN": {
+   "lip_MPa": 273.76,
+   "margin_6061": 1.01,
+   "margin_7075": 1.84,
+   "cone_open": 0.002,
+   "edge_MPa": 216.71
+  },
+  "dry fire EA 271 | eye | preload 1 kN": {
+   "lip_MPa": 203.01,
+   "margin_6061": 1.36,
+   "margin_7075": 2.48,
+   "cone_open": 0.005,
+   "edge_MPa": 168.33
+  },
+  "dry fire EA 271 | eye_cos | preload 1 kN": {
+   "lip_MPa": 254.98,
+   "margin_6061": 1.08,
+   "margin_7075": 1.97,
+   "cone_open": 0.0,
+   "edge_MPa": 205.69
+  },
+  "154 gr E40 | eye | preload 2 kN": {
+   "lip_MPa": 225.75,
+   "margin_6061": 1.22,
+   "margin_7075": 2.23,
+   "cone_open": 0.0,
+   "edge_MPa": 237.44
+  },
+  "154 gr E40 | eye_cos | preload 2 kN": {
+   "lip_MPa": 281.44,
+   "margin_6061": 0.98,
+   "margin_7075": 1.79,
+   "cone_open": 0.0,
+   "edge_MPa": 277.7
+  },
+  "dry fire EA 271 | eye | preload 2 kN": {
+   "lip_MPa": 211.04,
+   "margin_6061": 1.31,
+   "margin_7075": 2.38,
+   "cone_open": 0.0,
+   "edge_MPa": 229.42
+  },
+  "dry fire EA 271 | eye_cos | preload 2 kN": {
+   "lip_MPa": 262.75,
+   "margin_6061": 1.05,
+   "margin_7075": 1.91,
+   "cone_open": 0.0,
+   "edge_MPa": 266.82
+  },
+  "154 gr E40 | eye | preload 3 kN": {
+   "lip_MPa": 242.13,
+   "margin_6061": 1.14,
+   "margin_7075": 2.08,
+   "cone_open": 0.0,
+   "edge_MPa": 299.66
+  },
+  "154 gr E40 | eye_cos | preload 3 kN": {
+   "lip_MPa": 289.94,
+   "margin_6061": 0.95,
+   "margin_7075": 1.73,
+   "cone_open": 0.0,
+   "edge_MPa": 339.62
+  },
+  "dry fire EA 271 | eye | preload 3 kN": {
+   "lip_MPa": 229.71,
+   "margin_6061": 1.2,
+   "margin_7075": 2.19,
+   "cone_open": 0.0,
+   "edge_MPa": 291.79
+  },
+  "dry fire EA 271 | eye_cos | preload 3 kN": {
+   "lip_MPa": 271.4,
+   "margin_6061": 1.02,
+   "margin_7075": 1.85,
+   "cone_open": 0.0,
+   "edge_MPa": 328.85
+  },
+  "154 gr E40 | eye | preload 5 kN": {
+   "lip_MPa": 287.12,
+   "margin_6061": 0.96,
+   "margin_7075": 1.75,
+   "cone_open": 0.0,
+   "edge_MPa": 425.76
+  },
+  "154 gr E40 | eye_cos | preload 5 kN": {
+   "lip_MPa": 321.39,
+   "margin_6061": 0.86,
+   "margin_7075": 1.57,
+   "cone_open": 0.0,
+   "edge_MPa": 464.74
+  },
+  "dry fire EA 271 | eye | preload 5 kN": {
+   "lip_MPa": 275.01,
+   "margin_6061": 1.0,
+   "margin_7075": 1.83,
+   "cone_open": 0.0,
+   "edge_MPa": 418.09
+  },
+  "dry fire EA 271 | eye_cos | preload 5 kN": {
+   "lip_MPa": 306.47,
+   "margin_6061": 0.9,
+   "margin_7075": 1.64,
+   "cone_open": 0.0,
+   "edge_MPa": 454.14
+  },
+  "154 gr E40 | eye | preload 8 kN": {
+   "lip_MPa": 357.56,
+   "margin_6061": 0.77,
+   "margin_7075": 1.41,
+   "cone_open": 0.0,
+   "edge_MPa": 616.5
+  },
+  "154 gr E40 | eye_cos | preload 8 kN": {
+   "lip_MPa": 388.49,
+   "margin_6061": 0.71,
+   "margin_7075": 1.29,
+   "cone_open": 0.0,
+   "edge_MPa": 653.8
+  },
+  "dry fire EA 271 | eye | preload 8 kN": {
+   "lip_MPa": 345.85,
+   "margin_6061": 0.8,
+   "margin_7075": 1.45,
+   "cone_open": 0.0,
+   "edge_MPa": 608.99
+  },
+  "dry fire EA 271 | eye_cos | preload 8 kN": {
+   "lip_MPa": 373.99,
+   "margin_6061": 0.74,
+   "margin_7075": 1.34,
+   "cone_open": 0.0,
+   "edge_MPa": 643.34
+  }
+ },
+ "clamp": {
+  "plate": {
+   "brace | uniform @ 1985 N": {
+    "MPa": 176.8,
+    "margin": 2.85
+   },
+   "brace | exit on upper half (z > 1) @ 1985 N": {
+    "MPa": 278.4,
+    "margin": 1.81
+   },
+   "full draw | uniform @ 880 N": {
+    "MPa": 70.5,
+    "margin": 7.13
+   },
+   "dry fire brace | uniform @ 1842 N": {
+    "MPa": 164.0,
+    "margin": 3.07
+   },
+   "dry fire brace | exit on upper half (z > 1) @ 1842 N": {
+    "MPa": 258.3,
+    "margin": 1.95
+   }
+  },
+  "blind-end corner (wall side)": {
+   "brace | uniform @ 1985 N": {
+    "MPa": 347.5,
+    "margin": 1.45
+   },
+   "brace | exit on upper half (z > 1) @ 1985 N": {
+    "MPa": 453.7,
+    "margin": 1.11
+   },
+   "full draw | uniform @ 880 N": {
+    "MPa": 146.4,
+    "margin": 3.43
+   },
+   "dry fire brace | uniform @ 1842 N": {
+    "MPa": 322.4,
+    "margin": 1.56
+   },
+   "dry fire brace | exit on upper half (z > 1) @ 1842 N": {
+    "MPa": 421.0,
+    "margin": 1.19
+   }
+  },
+  "tab and wall root": {
+   "brace | uniform @ 1985 N": {
+    "MPa": 258.0,
+    "margin": 1.95
+   },
+   "brace | exit on upper half (z > 1) @ 1985 N": {
+    "MPa": 310.7,
+    "margin": 1.62
+   },
+   "full draw | uniform @ 880 N": {
+    "MPa": 116.8,
+    "margin": 4.31
+   },
+   "dry fire brace | uniform @ 1842 N": {
+    "MPa": 239.4,
+    "margin": 2.1
+   },
+   "dry fire brace | exit on upper half (z > 1) @ 1842 N": {
+    "MPa": 288.3,
+    "margin": 1.74
+   }
+  },
+  "AS-SIZE plate value": {
+   "154 gr E40": 140.3,
+   "rear stop E40": 62.2,
+   "dry fire": 130.2
+  }
+ }
+}
