@@ -39,6 +39,7 @@ OCC = {
     "N4": {"occ": {}},  # O4: solid root y0 13.9 .. y1 19.5, r_in 1.6, r_out 1.5
     "N4w": {"occ": {"y1": 21.0}},  # same, outer face y 21.0 (a thicker root)
     "N5": {"occ": {"x_rear": -222.4, "r_plan": 1.1}},  # O5: the root carried rearward to x -222.4
+    "N4n": {"occ": {"nose_r": 9.45}},  # N4 with the wing nose R9.45 about the slot (6.4 mm ligament, TENS-OPT section 10)
 }
 
 

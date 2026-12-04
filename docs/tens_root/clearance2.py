@@ -44,6 +44,28 @@ def added_points(opt, h=0.2):
     return np.vstack(pts), float(add.volume())
 
 
+def added_points_occ(prm, h=0.2):
+    """Grid points in the material a geom_occ root option adds (its plan layers minus today's plate slice / the
+    force-line wing), on z levels through each layer (the fillets lie inside the corners they fill: not sampled)."""
+    import shapely
+    import geom_occ as O
+    import wing_geom as W
+    pl, p = O.plans(prm)
+    plate0 = O._slice(20.45)
+    wing0 = W.new_outline()[0].difference(W.new_outline()[1])
+    layers = [(pl["upper"].difference(plate0), np.arange(17.95, 23.0, 0.5)),
+              (pl["lower"].difference(wing0), np.arange(12.95, 18.0, 0.5))]
+    pts, vol = [], 0.0
+    for area, zs in layers:
+        vol += area.area * 5.1
+        x0, y0, x1, y1 = area.bounds
+        X, Y = np.meshgrid(np.arange(x0, x1, h), np.arange(y0, y1, h), indexing="ij")
+        ins = shapely.contains_xy(area, X.ravel(), Y.ravel())
+        for z in zs:
+            pts.append(np.column_stack([X.ravel()[ins], Y.ravel()[ins], np.full(ins.sum(), z)]))
+    return np.vstack(pts), vol
+
+
 def dist_to_parts(P, skip=("Tensioner-1",)):
     import importlib.util
     spec = importlib.util.spec_from_file_location("tr_clearance", HERE / "clearance.py")
@@ -85,8 +107,11 @@ def main():
     P = P[(P[:, 0] > -224) & (P[:, 0] < -192) & (P[:, 1] > 7) & (P[:, 1] < 25)]
     out["today's part (surface), reference"] = dict(list(dist_to_parts(P).items())[:6])
     print("today", list(out["today's part (surface), reference"].items())[:4], flush=True)
+    prev = json.loads((HERE / "clearance2.json").read_text(encoding="utf-8")) if (HERE / "clearance2.json").exists() else {}
+    out = {**prev, **out}
+    import converge
     for opt in opts:
-        p, vol = added_points(opt)
+        p, vol = added_points_occ(converge.OCC[opt]["occ"]) if opt in converge.OCC else added_points(opt)
         mir = p * np.array([1, -1, 1]) + np.array([0, 2 * G.Y_SYM, 0])
         allp = np.vstack([p, mir])
         r = dist_to_parts(allp)

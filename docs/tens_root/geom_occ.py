@@ -43,7 +43,7 @@ QS, EXTRA = 16, 0.9  # plan-arc facets per quarter; lower plan corner radius = r
 # front face, 2 mm behind the top block's front at y0 so the r_in fillet has a 2 mm plate ledge to run on (and 3.7 mm
 # clear of the M3x35 cross screw head, x >= -197.83 at y <= 15.4)
 DEFAULT = dict(y0=13.9, y1=19.5, r_in=1.6, r_out=1.5, r_plan=1.5, yin=9.0, x_ti=-201.2, y_ti=13.0, y_join=15.5,
-               r_front=3.0, r_rear=2.0, x_low=-201.5, x_rear=None)
+               r_front=3.0, r_rear=2.0, x_low=-201.5, x_rear=None, nose_r=None)
 
 
 def _slice(z):
@@ -90,9 +90,12 @@ def _plate_front_x(y):
     return max(g.x for g in getattr(ix, "geoms", [ix]))
 
 
-def root_plans(y0, y1, r_plan, yin, x_ti, y_ti, y_join, x_low, x_rear, **_):
+def root_plans(y0, y1, r_plan, yin, x_ti, y_ti, y_join, x_low, x_rear, nose_r=None, **_):
     import geom as G
     import wing_geom as W
+    if G.NOSE_R != nose_r:  # the block's rear / inner faces follow the outline's edges for this nose radius
+        G.NOSE_R = nose_r
+        G._EDGES.clear()
     fr = G._inner_x
     if x_rear is None:
         rear_top = [(G._rear_x(y1), y1), (G._rear_x(yin), yin)]
@@ -102,11 +105,11 @@ def root_plans(y0, y1, r_plan, yin, x_ti, y_ti, y_join, x_low, x_rear, **_):
         rear_low = [(x_rear, y1), (x_rear, y0)]
     top = Polygon([(_plate_front_x(yin), yin), (x_ti, y_ti), (fr(y_join), y_join), (fr(y1), y1)] + rear_top)
     low = Polygon([(x_low, y0), (x_low, 17.03), (fr(17.03), 17.03), (fr(y1), y1)] + rear_low)
-    wing, slot = W.new_outline()
+    wing, slot = W.new_outline(nose_r)
     wing = wing.difference(slot)
     if x_rear is not None:  # the wing's rear edge redrawn from the block's rear corner, tangent to the nose about L
         from shapely.geometry import MultiPoint, Point
-        circ = np.asarray(Point(W.L).buffer(W.NOSE, 256).exterior.coords)
+        circ = np.asarray(Point(W.L).buffer(nose_r or W.NOSE, 256).exterior.coords)
         ext = MultiPoint(list(map(tuple, circ)) + [(x_rear, y1), (x_rear, y1 - 0.5)]).convex_hull
         wing = wing.union(ext.intersection(box(-260, y1 - 0.5, -150, 60)).difference(slot))
     return top, low, wing
