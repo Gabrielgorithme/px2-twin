@@ -716,6 +716,24 @@
    ]
   },
   {
+   "id": "SAFE-NEW",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-D5"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py",
+   "title": "Manual safety placed outside the cocking lever's footprint (the cross-bolt is now a fixed stop only, Gabriel 12-04): functions, options, recommendation, CAD change list",
+   "spec": "run2/specs/SAFE-NEW.md; docs/handoffs/CAD-D5.md; docs/handoffs/TRIG-HW.md sections 2 and 8; docs/handoffs/TRIG-CHK1.md and TRIG-CHK2.md; DESIGN_LOCK sections 0 and 6.",
+   "acceptance": [
+    "Every function of TRIG-HW's safety listed and kept in the recommended option, with numbers (what it blocks, states, operating travel and force, loads), or plainly stated as not keepable with the reason.",
+    "2-3 options outside the lever's swept footprint over its full travel, each with parts changed, machinability lying flat (corners >= R1.1) and strength at the loads it sees; one recommended.",
+    "No change to the trigger stops or the latch geometry checked in TRIG-CHK1/2, or the change re-checked.",
+    "A frame-B CAD change list with design-intent dimensions for a later CAD task; handoff with ## Decisions."
+   ]
+  },
+  {
    "id": "CAD-E",
    "tier": 2,
    "mode": "auto",
