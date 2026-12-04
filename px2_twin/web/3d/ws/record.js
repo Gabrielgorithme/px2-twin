@@ -16,14 +16,14 @@ export class Record {
     const P = W.P;
     const seg = (ph) => (P.segments || []).filter((s) => s.phase === ph);
     const span = (ph) => { const s = seg(ph); return s.length ? [Math.min(...s.map((x) => x.u0)), Math.max(...s.map((x) => x.u1))] : null; };
-    const draw = span("draw"), latch = span("latch"), pull = span("trigger_pull"), rel = span("release"), launch = span("launch"), after = span("after_shot");
+    const draw = span("draw"), latch = span("latch"), stow = span("stow"), pull = span("trigger_pull"), rel = span("release"), launch = span("launch"), after = span("after_shot");
     const start = draw ? draw[0] : 0;
     // shots: [t0, t1, u0, u1, camera, caption key]
     this.shots = [
       [0, 4, start, start, "hero", "intro"],
       [4, 15, draw[0], draw[1], "hero", "draw"],
-      [15, 19, latch[0], latch[1], "hero", "latch"],
-      [19, 22, latch[1], pull[0], "trigger", "push"],
+      [15, 19, latch[0], stow ? stow[1] : latch[1], "hero", "latch"],
+      [19, 22, stow ? stow[1] : latch[1], pull[0], "trigger", "push"],
       [22, 27, pull[0], rel[1], "trigger", "pull"],
       [27, 36, launch[0], after[1], "shot", "shot"],
       [36, 45, after[1], after[1], "shot", "matrix"],
@@ -47,7 +47,9 @@ export class Record {
     };
     return {
       hero: get("hero", { p: [170, -520, 250], q: [-165, 0, -30] }),
-      trigger: get("trigger", { p: [-140, -175, 55], q: [-186, 0, 12] }),
+      // without the viewer's cut-away preset the latch is hidden inside the frame: a gentle push towards the grip,
+      // and the trigger section window carries the close-up (focus-sec)
+      trigger: get("trigger", { p: [40, -360, 90], q: [-175, 0, -15] }),
       shot: get("hero", { p: [120, -430, 200], q: [-130, 0, -10] }),
     };
   }
@@ -72,9 +74,9 @@ export class Record {
     const C = {
       intro: ["PX2 reverse-draw crossbow: digital twin", `${Object.keys(P.validation?.sims || {}).length} coupled simulations · nothing measured yet`],
       draw: ["Cocking: the lever pulls the string back", `draw ${v("draw", 1)} mm · string ${v("F", 0)} N · hand ${v("hand", 1)} N`],
-      latch: ["Latched: the nut holds the string", `nut on sear ${v("Nns", 0)} N · sear on trigger ${v("Nst", 0)} N`],
-      push: ["The trigger: nut, sear and trigger in section", `nut on sear ${v("Nns", 0)} N`],
-      pull: ["Trigger pull: the sear lets the nut go", `finger ${v("finger", 1)} N · sear on trigger ${v("Nst", 0)} N`],
+      latch: ["Latched and stowed: the nut holds the string", `nut on sear ${v("Nns", 0)} N · sear on trigger ${v("Nst", 0)} N`],
+      push: ["Next: the trigger group, under the string", `nut on sear ${v("Nns", 0)} N`],
+      pull: ["Trigger pull, in section: the sear lets the nut go", `finger ${v("finger", 1)} N · sear on trigger ${v("Nst", 0)} N`],
       shot: ["The shot, in slow motion", `${t ? fmt(t.value * 1000, 2) : "—"} ms · bolt ${v("v", 1)} m/s · string ${v("Tp", 0)} N`],
       matrix: ["Validation: what is checked, what is open", `${n("PASS")}/${ch.length} checks pass · ${n("WARN")} warnings shown · ${row ? `bolt ${fmt(row.v_bolt_mps, 1)} m/s` : ""} · 0 bench tests yet`],
     }[key];
@@ -89,6 +91,12 @@ export class Record {
     const sh = this.shots[k < 0 ? this.shots.length - 1 : k];
     const [t0, t1, u0, u1, cam, key] = sh;
     const f = Math.max(0, Math.min(1, (t - t0) / (t1 - t0)));
+    const sec = key === "pull";
+    if (sec !== !!this.secOn) {
+      this.secOn = sec;
+      document.body.classList.toggle("focus-sec", sec);
+      this.W.sec?.trigger?.layout();
+    }
     V.setU(lerp(u0, u1, f));
     const prev = this.shots[Math.max(0, (k < 0 ? this.shots.length - 1 : k) - 1)][4];
     this.cutaway((cam === "trigger" && (prev === "trigger" || f > 0.35)) || (prev === "trigger" && cam !== "trigger" && f < 0.3));

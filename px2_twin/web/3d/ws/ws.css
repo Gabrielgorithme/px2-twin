@@ -238,6 +238,10 @@ body.ws.present-45 .ws-caption .c1 { font-size: 30px; }
 body.ws.present-45 .ws-caption .c2 { font-size: 19px; }
 body.ws.focus-matrix #ws-matrix { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(1.45); width: 760px; z-index: 40;
   box-shadow: 0 0 0 4000px rgba(233,236,239,.82); }
+body.ws.focus-sec #w-sec { position: fixed; left: 50%; top: 47%; transform: translate(-50%, -50%); width: 1240px; height: 760px; z-index: 40;
+  display: flex; box-shadow: 0 0 0 4000px rgba(233,236,239,.82); }
+body.ws.present-45.focus-sec #w-sec { width: 1000px; height: 880px; top: 45%; }
+body.ws.focus-sec .ws-caption, body.ws.focus-matrix .ws-caption { position: fixed; z-index: 41; bottom: 28px; }
 body.ws.present-45.focus-matrix #ws-matrix { display: flex; transform: translate(-50%, -50%) scale(1.3); width: 760px; }
 body.ws.record .ws-raw, body.ws.record #tl-chips { display: none; }
 
