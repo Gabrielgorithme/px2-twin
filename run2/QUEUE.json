@@ -421,9 +421,10 @@
     "TENS-OPT",
     "CAD-TOOLS",
     "CAD-FIX",
-    "TENS-ROOT"
+    "TENS-ROOT",
+    "TENS-ROOT2"
    ],
-   "spec": "run2/specs/CAD-A.md (last section 'Split into three sessions' first), then docs/cad/CAD-A.md and docs/handoffs/CAD-A.md (the cam session), docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6. TENS-ROOT's handoff (docs/handoffs/TENS-ROOT.md) gives the Tensioner root and wing outline; where it differs from TENS-OPT's change list, TENS-ROOT wins.",
+   "spec": "run2/specs/CAD-A.md (last section 'Split into three sessions' first), then docs/cad/CAD-A.md and docs/handoffs/CAD-A.md (the cam session), docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6. TENS-ROOT's handoff (docs/handoffs/TENS-ROOT.md) gives the Tensioner root and wing outline; where it differs from TENS-OPT's change list, TENS-ROOT wins. TENS-ROOT2's handoff (docs/handoffs/TENS-ROOT2.md) gives the Tensioner as redesigned (7075-T6, solid root, wing): it wins over TENS-ROOT and TENS-OPT where they differ.",
    "title": "SolidWorks: strings and cable anchors on the pick's poses",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors, sketches fully defined with design-intent dimensions.",
@@ -1176,6 +1177,43 @@
     "Margins given in 6061-T6 and 7075-T6; a plain verdict on whether today's part and the new wing pass.",
     "If it fails: every Tensioner function listed with numbers before and after (none lost), options compared including a simple one, the root machinable lying flat (internal corners >= R1.1), and a frame-B CAD change list for CAD-A3.",
     "No FE run above about 4 GB of memory."
+   ]
+  },
+  {
+   "id": "TENS-ROOT2",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TENS-ROOT"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py",
+   "title": "Tensioner redesigned to pass: 7075-T6, N4 solid root, wing fixed at the take-up leg end; functions, set-ups and the CAD change list for CAD-A3",
+   "spec": "run2/specs/TENS-ROOT2.md; docs/handoffs/TENS-ROOT.md (section 7 is the to-do list); docs/handoffs/TENS-OPT.md sections 10-12; docs/tens_root/; docs/handoffs/AS-SIZE.md; DESIGN_LOCK sections 0, 6 and 21.",
+   "acceptance": [
+    "In 7075-T6 the Tensioner passes at (b) and (c): margin >= 1.0 at a 154 gr shot at E40 and at the rear stop, and no yield in one dry fire up to the cam's EA limit (266 kN at (c)), on converged FE (< 5 % on the last halving) with the singular points reported apart.",
+    "Every Tensioner function (TENS-OPT section 11) listed with numbers before and after; none lost.",
+    "Every feature machinable lying flat with its set-up named (DESIGN_LOCK section 6); internal corners >= R1.1.",
+    "A frame-B CAD change list for CAD-A3 with design-intent dimensions, the fillets and chamfers to restore and the material; AS-SIZE's Tensioner rows restated.",
+    "The handoff was written early and kept current; no FE run above about 3 GB."
+   ]
+  },
+  {
+   "id": "AS-SIZE-FE",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TENS-ROOT"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py",
+   "title": "Check AS-SIZE's hand sizing against 3D FE part by part (its Tensioner check was 5x low): CableKnob and screw, tip clamp, axle bores, cam post scaling",
+   "spec": "run2/specs/AS-SIZE-FE.md; docs/handoffs/AS-SIZE.md; docs/handoffs/TENS-ROOT.md; docs/tens_root/root_fe.py; docs/handoffs/TENS-OPT.md (dry-fire table); DESIGN_LOCK sections 0 and 21.",
+   "acceptance": [
+    "Every part AS-SIZE sized (except the Tensioner) is classified: simple section with the hand check confirmed, or 3D FE run at AS-SIZE's loads (154 gr shot E40, rear stop, dry fire) with convergence shown.",
+    "A table: part, section, AS-SIZE value, FE value, ratio, margins before and after, verdict.",
+    "Any part that fails is stated plainly at the top with its fix direction and a follow-up list; nothing redesigned here.",
+    "The handoff was written early and kept current; no FE run above about 3 GB."
    ]
   }
  ]
