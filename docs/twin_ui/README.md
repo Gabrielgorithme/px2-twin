@@ -24,11 +24,14 @@ audit". The Sources badge in the tool strip shows the live count.
 | `ws.html?build=<name>` | another build |
 | `ws.html?present` | 16:9 presentation: 3D view, trigger section, shot plot, carriage and pin sections, energy, five-lane strip |
 | `ws.html?present=shot` | 16:9 shot view: 3D view, string/cable tension, bolt speed, energy split, validation table |
-| `ws.html?present=trigger` | 16:9 trigger view: the trigger section large, the 3D view, the latch forces |
+| `ws.html?present=trigger` | 16:9 trigger view: the trigger section beside the 3D view and the latch forces (pick the Trigger camera for the cut-away) |
 | `ws.html?present=45` | 4:5 crop (phone / social): 3D view, trigger, carriage, pins, cam |
 | `ws.html?record` / `?record=45` | the scripted 45 s tour (plays by itself after 1.5 s) |
 | `...&grab` | record mode without autoplay, for the frame grabber |
 | `...&nodense` | skip the dense re-fetch (faster first paint, coarser curves) |
+
+The tool strip also has the viewer's camera presets (Hero, Side, Top, Trigger with its cut-away, Cam) and
+"follow bolt"; a chip over the 3D view names the parts a cut-away hides, with "show all".
 
 On a phone (narrower than 768 px) the windows stack: 3D view first, then the sections, then the plots. The timeline
 stays at the bottom; the "Shot" button next to it opens the shot controls and phase chips.
@@ -59,7 +62,11 @@ stays at the bottom; the "Shot" button next to it opens the shot controls and ph
 
 The 4:5 and 16:9 presentation modes and the record tour use the same windows.
 
-## The tour (`?record`, videos `px2_twin_tour_16x9.mp4` and `px2_twin_tour_4x5.mp4`)
+## The tour (`?record`)
+
+**Videos dropped for now (Gabriel, 2026-12-04).** The record mode stays in the page, but no videos are kept up to
+date. The last renders are archived in `_archive/px2_twin_tour_16x9.mp4` and `_archive/px2_twin_tour_4x5.mp4`.
+They predate TWIN-11's trigger cut-away: their trigger shots use the older push towards the grip.
 
 45 s, muted, large captions whose numbers are the payload's values at the cursor:
 
@@ -68,9 +75,9 @@ The 4:5 and 16:9 presentation modes and the record tour use the same windows.
 | 0–4 | title, number of coupled simulations, "nothing measured yet" | whole assembly |
 | 4–15 | cocking: draw, string force, hand force | whole assembly |
 | 15–19 | latched and stowed: nut-on-sear and sear-on-trigger forces (a short stretch with no simulation shows as "no value") | whole assembly |
-| 19–22 | towards the trigger group | push in towards the grip (the viewer's trigger cut-away preset when it has one) |
-| 22–27 | trigger pull: finger force, sear-on-trigger force | the trigger section window, enlarged |
-| 27–36 | the shot in slow motion: time, bolt speed, string tension | whole assembly |
+| 19–22 | towards the trigger group | the camera moves to the viewer's Trigger preset; the right-side parts in front of the latch are hidden (cut-away) |
+| 22–27 | trigger pull, up to the last sample before the sear lets go: finger force, sear-on-trigger force | 3D cut-away close-up, then the trigger section window enlarged |
+| 27–36 | release and the shot in slow motion: time, bolt speed, string tension | back to the whole assembly (parts shown again) |
 | 36–45 | validation: checks passed, warnings, bolt speed, 0 bench tests | the validation table, enlarged |
 
 
@@ -106,7 +113,7 @@ The 4:5 and 16:9 presentation modes and the record tour use the same windows.
 
 ## Hero stills (3840 × 2160, 2× of 1920 × 1080)
 
-- `hero_1_workstation.png`: the full workstation at full draw (sample 100, latched).
-- `hero_2_trigger_sear_release.png`: `?present=trigger` at sample 205, the last trigger-pull sample before the sear
+- `hero_1_workstation.png`: the full workstation at full draw (sample 100, latched), Hero camera.
+- `hero_2_trigger_sear_release.png`: `?present=trigger` with the Trigger cut-away camera at sample 205, the last trigger-pull sample before the sear
   lets the nut go (nut on sear 534 N, sear on trigger 185 N, finger 0.7 N).
 - `hero_3_shot_energy.png`: `?present=shot` at sample 222, mid-launch (bolt at 15 m/s, 4 ms after release).
