@@ -1,0 +1,9 @@
+{
+  "what": "sha256 of every native sample before launch (CycleSample.model_dump(mode='json') without contract_version and without the TWIN-5 force ids string_tension_*, cable_tension_*, pin_load_*, tip_on_limb_*), json.dumps(sort_keys=True, separators=(',', ':')), computed on the code before TWIN-5's edit (commit e14f34ad) with TwinEngine().run(load_preset(p), cad=load_snapshot())",
+  "sim_versions": {"draw_force": "1.4.0", "carriage_statics": "1.2.0", "stow_kinematics": "1.0.0", "latch_contact": "2.2.0", "slider_beam": "1.2.0"},
+  "n_samples": {"frozen_2026_11_29": 1503, "cad_baseline": 1507},
+  "sha256": {
+    "frozen_2026_11_29": "7c9b518b7420bd954ab5678b4c690727240cc061ce02b452a3296f29539b58e2",
+    "cad_baseline": "cb9a34fded4c858a47a1e4926f7a30a057312d79c44087b930d5f250fc87cbd8"
+  }
+}

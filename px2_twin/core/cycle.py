@@ -25,7 +25,7 @@ from pydantic import BaseModel, Field
 
 from px2_twin.core.schema import Provenance
 
-CONTRACT_VERSION = "1.1.0"  # 1.1.0 (CORE-05): CycleTimeline.validation
+CONTRACT_VERSION = "1.2.0"  # 1.2.0 (TWIN-5): the shot (launch, after_shot, dry fire), bolt pose, tension and load arrows. 1.1.0 (CORE-05): CycleTimeline.validation
 
 PhaseName = Literal[
     "return",

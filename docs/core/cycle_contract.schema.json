@@ -1,5 +1,5 @@
 {
- "contract_version": "1.1.0",
+ "contract_version": "1.2.0",
  "timeline": {
   "$defs": {
    "Contact": {
@@ -215,7 +215,7 @@
     "description": "The whole machine at one point u of the cycle.",
     "properties": {
      "contract_version": {
-      "default": "1.1.0",
+      "default": "1.2.0",
       "title": "Contract Version",
       "type": "string"
      },
@@ -1027,7 +1027,7 @@
   },
   "properties": {
    "contract_version": {
-    "default": "1.1.0",
+    "default": "1.2.0",
     "title": "Contract Version",
     "type": "string"
    },
@@ -1637,7 +1637,7 @@
   "description": "The whole machine at one point u of the cycle.",
   "properties": {
    "contract_version": {
-    "default": "1.1.0",
+    "default": "1.2.0",
     "title": "Contract Version",
     "type": "string"
    },

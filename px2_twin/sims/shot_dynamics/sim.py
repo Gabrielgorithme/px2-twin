@@ -144,6 +144,10 @@ def timeline(f: Any, r: ShotResult, z_string: float | None, step_us: float = TIM
     every = max(1, int(round(step_us / 10.0)))
     beta_f = f.beta
     limbs = [np.asarray(p["limb_xy"], float) for p in fam.pts]
+    ptan = [np.asarray(p["primary_tangent_xy"], float) for p in fam.pts]
+    stan = [np.asarray(p["secondary_tangent_xy"], float) for p in fam.pts]
+    sig = [float(p["sigma_MPa"]) for p in fam.pts]
+    eps = [float(p["strain_pct"]) for p in fam.pts]
     ix = f.ix
     z = float(z_string) if z_string is not None else float("nan")
     out = []
@@ -153,12 +157,19 @@ def timeline(f: Any, r: ShotResult, z_string: float | None, step_us: float = TIM
         j = int(np.clip(np.searchsorted(beta_f, max(b, 0.0)) - 1, 0, len(beta_f) - 2))
         w = float(np.clip((max(b, 0.0) - beta_f[j]) / (beta_f[j + 1] - beta_f[j]), 0.0, 1.0))
         limb = ((1.0 - w) * limbs[j] + w * limbs[j + 1]).round(3).tolist()  # past brace: the brace shape (held)
+        pt = (1.0 - w) * ptan[j] + w * ptan[j + 1]
+        stg = (1.0 - w) * stan[j] + w * stan[j + 1]
         out.append(TimelineSample(
             time_s=h["t_s"][i], nock_B=(fam.x_brace - h["s_mm"][i], fam.kink_y, z), bolt_x_B=fam.x_brace - h["bolt_s_mm"][i],
             v_bolt_mps=h["v_bolt_mps"][i], contact=bool(h["contact"][i]), Tp_N=h["Tp_N"][i], Ts_N=h["Ts_N"][i],
             pin_load_xy_N=(h["pin_x_N"][i], h["pin_y_N"][i]), strings_on_cam_xy_N=(h["cam_x_N"][i], h["cam_y_N"][i]),
             clamp_load_xy_N=(h["clamp_x_N"][i], h["clamp_y_N"][i]), axle_xy_B=(row[ix["axx"]], row[ix["axy"]]),
             cam_phi_deg=row[ix["phi"]], tip_deg=row[ix["tip"]], beta_mm=b, limb_xy_B=limb,
+            # TWIN-5: the directions loads() applies Tp and Ts along (model.py: u_primary = -(upx, upy)), the family's
+            # tangent points and limb stress/strain at this beta (as limb_xy_B: linear between family points)
+            u_primary_xy=(-row[ix["upx"]], -row[ix["upy"]]), u_secondary_xy=(row[ix["usx"]], row[ix["usy"]]),
+            primary_tangent_xy_B=(float(pt[0]), float(pt[1])), secondary_tangent_xy_B=(float(stg[0]), float(stg[1])),
+            limb_sigma_MPa=(1.0 - w) * sig[j] + w * sig[j + 1], limb_strain_pct=(1.0 - w) * eps[j] + w * eps[j + 1],
         ))
     return out
 
@@ -167,7 +178,7 @@ class ShotDynamicsSim(SimModule):
     name = "shot_dynamics"
     label = "Shot dynamics, time domain (0D + timeline)"
     plane = "XY"
-    version = "1.1.0"  # TWIN-1: optional cam_polylines argument (a proposed cam, e.g. STR-03's cam D), passed to its own draw_force solves (family and nut probe); default None unchanged. 1.0.0 BAL-03
+    version = "1.2.0"  # TWIN-5: additive timeline fields (load directions, tangent points, limb strain) and dry_fire_timeline; nothing computed changes. 1.1.0 TWIN-1: optional cam_polylines argument (a proposed cam, e.g. STR-03's cam D), passed to its own draw_force solves (family and nut probe); default None unchanged. 1.0.0 BAL-03
     requires = ["draw_force", "latch_contact", "shot_energy"]
     design_sections = ("limbs_strings", "solver", "latch")
     # CORE-03: the engine passes this package's calibration items (BAL-01 mass items, the shape
@@ -258,7 +269,7 @@ class ShotDynamicsSim(SimModule):
             wrap_table={k: (v if isinstance(v, (int, float, str)) or v is None else str(v))
                         for k, v in f.wrap.items() if k not in ("beta", "s", "delta")},
             Uc_residual_J=f.Uc_residual_J, rows=rows, dry_fire=_row(dry, {}, None), timeline_bolt_gr=tl_gr,
-            timeline=timeline(f, results[tl_gr], z_l), calibration_applied=sorted(cal), not_modelled=NOT_MODELLED,
+            timeline=timeline(f, results[tl_gr], z_l), dry_fire_timeline=timeline(f, dry, z_l), calibration_applied=sorted(cal), not_modelled=NOT_MODELLED,
         )
         worst = max([r.energy_residual_max_J for r in results.values()] + [dry.energy_residual_max_J])
         checks = [

@@ -679,3 +679,223 @@ def test_latch_that_does_not_capture_still_builds(run):
         assert not any(f.id == "trigger_finger" for f in s.forces)
         if s.phase in ("trigger_pull", "release"):
             assert "trigger_finger_force_N" not in s.scalars
+
+
+# ---------------------------------------------------------------------------
+# TWIN-5 (contract 1.2.0): the shot from shot_dynamics, the bolt, dry fire, tension and load arrows
+# ---------------------------------------------------------------------------
+
+TWIN5_FORCES = ("string_tension_", "cable_tension_", "pin_load_", "tip_on_limb_")
+PRELAUNCH_REF = ROOT / "tests" / "cycle_prelaunch_reference.json"
+
+
+@pytest.fixture(scope="module")
+def shot_models(run):
+    res, _, _, _ = run
+    cad = load_snapshot()
+    return {m: CycleModel(res.sims, res.design, cad, shot=m) for m in ("timeline", "dry_fire")}
+
+
+def _shot_natives(cm):
+    out = []
+    for seg in cm.segs:
+        if seg.meta.phase in ("launch", "after_shot") and seg.meta.simulated:
+            out += [(seg, c, cm.sample_segment(seg, c)) for c in seg.keys]
+    return out
+
+
+def _force(s, fid):
+    return next(f for f in s.forces if f.id == fid)
+
+
+def _prelaunch_rows(cm, strip_new: bool):
+    rows = []
+    for seg in cm.segs:
+        if seg.meta.phase in ("launch", "after_shot"):
+            continue
+        for c in seg.keys:
+            d = cm.sample_segment(seg, c).model_dump(mode="json")
+            d.pop("contract_version")
+            if strip_new:
+                d["forces"] = [f for f in d["forces"] if not f["id"].startswith(TWIN5_FORCES)]
+            rows.append(d)
+    return rows
+
+
+def test_shot_samples_are_the_shot_dynamics_timeline_samples(run, shot_models):
+    """Every launch / after_shot native sample is its shot_dynamics timeline sample, re-indexed: equal, not close."""
+    res, _, _, _ = run
+    sd = res.sims["shot_dynamics"]
+    cad = load_snapshot()
+    for mode, src in (("timeline", sd["timeline"]), ("dry_fire", sd["dry_fire_timeline"])):
+        nat = _shot_natives(shot_models[mode])
+        assert len(nat) == len(src) and len(src) > 50
+        for (seg, c, s), t in zip(nat, src):
+            assert c == t["time_s"] and s.scalars["time_s"].value == t["time_s"] and s.simulated
+            assert s.scalars["Tp_N"].value == t["Tp_N"] and s.scalars["Ts_N"].value == t["Ts_N"]
+            assert s.scalars["beta_mm"].value == t["beta_mm"] and s.scalars["cam_phi_deg"].value == t["cam_phi_deg"]
+            assert s.scalars["string_x_B"].value == t["nock_B"][0] and s.scalars["string_z_B"].value == t["nock_B"][2]
+            cl, cr = s.poses["cam_left"], s.poses["cam_right"]
+            assert cl.origin_B == (t["axle_xy_B"][0], t["axle_xy_B"][1], cad.cam.axle_z_B)
+            assert cl.angle_deg == t["cam_phi_deg"] and cr.angle_deg == -t["cam_phi_deg"]
+            assert cr.origin_B[1] == -t["axle_xy_B"][1] and cr.basis == "mirrored"
+            assert s.poses["limb_tip_left"].angle_deg == t["tip_deg"]
+            assert [p[:2] for p in s.shapes["limb_left_upper"].points_B] == [tuple(p) for p in t["limb_xy_B"]]
+            assert [(p[0], -p[1]) for p in s.shapes["limb_right_lower"].points_B] == [tuple(p) for p in t["limb_xy_B"]]
+            for fid, key, mag_key in (("pin_load_left", "pin_load_xy_N", None), ("tip_on_limb_left", "clamp_load_xy_N", None)):
+                f = _force(s, fid)
+                fx, fy = t[key]
+                assert f.value_N == math.hypot(fx, fy)
+                assert abs(f.value_N * f.direction_B[0] - fx) < 1e-9 and abs(f.value_N * f.direction_B[1] - fy) < 1e-9
+            f = _force(s, "string_tension_left")
+            assert f.value_N == t["Tp_N"] and f.direction_B[:2] == tuple(t["u_primary_xy"])
+            assert f.point_B[:2] == tuple(t["primary_tangent_xy_B"])
+            f = _force(s, "cable_tension_left")
+            assert f.value_N == t["Ts_N"] and f.direction_B[:2] == tuple(t["u_secondary_xy"])
+            if mode == "timeline":
+                assert s.poses["bolt"].origin_B[0] == t["bolt_x_B"] and s.scalars["bolt_x_B"].value == t["bolt_x_B"]
+                assert s.scalars["v_bolt_mps"].value == t["v_bolt_mps"] and s.scalars["bolt_on_string"].value == t["contact"]
+    # launch ends at the bolt's departure, after_shot runs to the end of the sim's run
+    cm = shot_models["timeline"]
+    row = next(r for r in sd["rows"] if r["bolt_gr"] == sd["timeline_bolt_gr"])
+    lau, aft = (next(g for g in cm.segs if g.meta.phase == p) for p in ("launch", "after_shot"))
+    assert max(lau.keys) <= row["t_exit_ms"] * 1e-3 < min(aft.keys)
+    assert lau.meta.coord_name == "time_s" and aft.meta.coord_end == sd["timeline"][-1]["time_s"]
+    assert lau.meta.sources == aft.meta.sources == ["shot_dynamics"]
+
+
+def test_shot_phases_labels(shot_models):
+    """In the shot nothing is written by the adapter; held parts are flagged; the right side is mirrored."""
+    for mode, cm in shot_models.items():
+        for seg, _c, s in _shot_natives(cm):
+            for kind, key, v in _items(s):
+                # the one exception (handoff TWIN-5): the null "bolt" placeholder of every bolt-less sample
+                assert v.basis != "adapter" or (mode == "dry_fire" and key == "bolt" and v.value is None), (mode, kind, key)
+                assert v.source and v.provenance in ("simulated", "assumed")
+                if v.basis != "derived":
+                    assert v.provenance == provenance_of(v.basis), (mode, kind, key)
+                if key.endswith("_right") or (kind in ("pose", "shape") and "right" in key):
+                    assert v.basis == "mirrored" and v.provenance == "assumed", (mode, key)
+            for part in ("carriage", "lever", "midarm", "nut", "sear", "trigger"):
+                assert s.poses[part].basis == "held", (mode, part)
+            assert any("held" in n for n in s.notes)
+            assert s.poses["cam_left"].basis == "sim" and s.string_holder == "free"
+
+
+def test_dry_fire_ends_at_the_brace_crossing_without_a_bolt(run, shot_models):
+    res, _, _, _ = run
+    sd = res.sims["shot_dynamics"]
+    cm = shot_models["dry_fire"]
+    row = sd["dry_fire"]
+    lau, aft = (next(g for g in cm.segs if g.meta.phase == p) for p in ("launch", "after_shot"))
+    t_last = lau.keys[-1]
+    # simulate() stops a dry fire inside the step that crosses brace; the last 10 us record is just before it
+    assert row["at_brace"]["t_ms"] == row["t_exit_ms"]
+    assert 0.0 <= row["t_exit_ms"] * 1e-3 - t_last <= 10e-6
+    assert not aft.meta.simulated and lau.meta.simulated
+    for _seg, _c, s in _shot_natives(cm):
+        assert "bolt" not in s.poses and s.scalars["bolt"].value is None
+        assert any(m.item == "bolt" and "dry fire" in m.reason for m in s.missing)
+        assert "v_nock_mps" in s.scalars and "v_bolt_mps" not in s.scalars
+    assert next(p for p in cm.parts() if p.id == "bolt").kind == "not_simulated"
+    s = cm.sample((aft.meta.u0 + aft.meta.u1) / 2)
+    assert any("brace crossing" in m.reason for m in s.missing)
+    pr = next(p for p in cm.timeline(n=11).point_results if p.sim == "shot_dynamics")
+    assert pr.values["at_brace_Tp"].value == row["at_brace"]["Tp"] and pr.values["Tp_peak_N"].value == row["Tp_peak_N"]
+
+
+def test_release_to_launch_seam_is_reported(run, shot_models):
+    res, _, _, _ = run
+    sd = res.sims["shot_dynamics"]
+    for cm in shot_models.values():
+        rel = next(g for g in cm.segs if g.meta.phase == "release")
+        end = cm.sample_segment(rel, rel.meta.coord_end)
+        seams = {s.quantity: s for s in cm.timeline(n=11).seams if s.between == "release.release -> launch.launch"}
+        sx = seams["string_x_B"]
+        assert sx.before == end.scalars["string_x_B"].value and sx.after == sd["timeline"][0]["nock_B"][0]
+        assert abs(sx.after - sd["latched_string_x_B"]) < 1e-9
+        se = seams["bow_energy_above_brace_J"]
+        assert se.after == sd["E_shot_J"] and se.delta == se.after - se.before
+        assert "nut-held" in se.note or "basis" in se.note
+
+
+def test_tension_and_load_arrows_in_loading(run):
+    """string / cable tension, pin load and tip-on-limb per side, with source, provenance and basis."""
+    _, cm, _, _ = run
+    n = 0
+    for seg in cm.segs:
+        if seg.meta.name not in ("draw", "close", "pull_away"):
+            continue
+        for c in seg.keys[::7]:
+            s = cm.sample_segment(seg, c)
+            if "Tp_N" not in s.scalars:
+                assert not any(f.id.startswith(TWIN5_FORCES) for f in s.forces)
+                continue
+            n += 1
+            tl, tr = _force(s, "string_tension_left"), _force(s, "string_tension_right")
+            assert tl.value_N == s.scalars["Tp_N"].value == tr.value_N
+            assert tl.basis == "derived" and tl.provenance == "simulated" and tr.basis == "mirrored"
+            assert abs(math.hypot(*tl.direction_B[:2]) - 1.0) < 1e-12 and tl.on == "cam_left"
+            assert tr.direction_B == (tl.direction_B[0], -tl.direction_B[1], 0.0)
+            pts = s.shapes["string_primary_left"].points_B
+            leg = (pts[-2][0] - pts[-1][0], pts[-2][1] - pts[-1][1])
+            assert abs(leg[0] * tl.direction_B[1] - leg[1] * tl.direction_B[0]) < 1e-9 * math.hypot(*leg)
+            assert _force(s, "cable_tension_left").value_N == s.scalars["Ts_N"].value
+            axle = _force(s, "strings_on_axle_left")
+            for fid in ("pin_load_left", "tip_on_limb_left"):
+                f = _force(s, fid)
+                assert f.value_N == axle.value_N and f.direction_B == axle.direction_B and f.basis == "sim"
+            assert _force(s, "pin_load_right").basis == "mirrored" and _force(s, "tip_on_limb_right").on == "limbs"
+            assert _force(s, "pin_load_left").point_B == s.poses["cam_left"].origin_B
+    assert n > 30
+
+
+def test_everything_before_launch_is_unchanged(run, run_cad_baseline, shot_models):
+    """Shot mode changes nothing before launch, and before launch only the TWIN-5 arrows were added: sample for
+    sample against the pre-TWIN-5 reference (skipped if a cycle sim's version moved past it)."""
+    res, cm0, _, _ = run
+    base = _prelaunch_rows(cm0, strip_new=False)
+    for cm in shot_models.values():
+        assert _prelaunch_rows(cm, strip_new=False) == base
+    ref = json.loads(PRELAUNCH_REF.read_text(encoding="utf-8"))
+    res_b, cm_b = run_cad_baseline
+    moved = {n: v for n, v in cm0.sim_versions.items() if n in ref["sim_versions"] and v != ref["sim_versions"][n]}
+    if moved:
+        pytest.skip(f"cycle sims moved past the TWIN-5 reference: {moved}")
+    for name, model in (("frozen_2026_11_29", cm0), ("cad_baseline", cm_b)):
+        rows = _prelaunch_rows(model, strip_new=True)
+        raw = json.dumps(rows, sort_keys=True, separators=(",", ":"))
+        assert len(rows) == ref["n_samples"][name]
+        assert hashlib.sha256(raw.encode()).hexdigest() == ref["sha256"][name], name
+    cm_bs = CycleModel(res_b.sims, res_b.design, load_snapshot(), shot="timeline")
+    assert _prelaunch_rows(cm_bs, strip_new=False) == _prelaunch_rows(cm_b, strip_new=False)
+
+
+def test_shot_timeline_round_trips_and_default_is_unchanged(run, shot_models):
+    _, cm0, _, _ = run
+    for cm in shot_models.values():
+        tl = cm.timeline(n=61)
+        js = tl.model_dump_json()
+        assert CycleTimeline.model_validate_json(js).model_dump_json() == js
+        assert tl.contract_version == CONTRACT_VERSION == "1.2.0"
+    assert next(p for p in shot_models["timeline"].parts() if p.id == "bolt").kind == "rigid_xz"
+    assert next(p for p in cm0.parts() if p.id == "bolt").kind == "not_simulated"
+    assert not any(p.sim == "shot_dynamics" for p in cm0.timeline(n=5).point_results)
+    with pytest.raises(ValueError):
+        CycleModel.from_result(run[0], shot="nonsense")
+
+
+def test_api_cycle_shot_mode(run):
+    from fastapi.testclient import TestClient
+
+    from px2_twin.api.server import app
+
+    client = TestClient(app)
+    r = client.post("/api/cycle", json={"n": 41, "include_shapes": False, "shot": "timeline"})
+    assert r.status_code == 200
+    segs = {s["phase"]: s for s in r.json()["segments"]}
+    assert segs["launch"]["simulated"] and segs["launch"]["coord_name"] == "time_s"
+    r = client.post("/api/cycle", json={"n": 41, "include_shapes": False})
+    segs = {s["phase"]: s for s in r.json()["segments"]}
+    assert not segs["launch"]["simulated"] and segs["launch"]["coord_name"] == "progress"
+    assert client.post("/api/cycle", json={"u": 0.3, "shot": "bogus"}).status_code == 422
