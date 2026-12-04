@@ -42,6 +42,8 @@ CASES = {
 def plate(geo):
     if geo == "today":
         o, s = W.today_outline()
+    elif geo == "WL":  # TENS-ROOT2: nose R9.45 about the leg end L, R7.45 about F and C
+        o, s = W.new_outline((7.45, 7.45, 9.45))
     else:
         o, s = W.new_outline()
     return o.difference(s), s
