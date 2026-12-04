@@ -1,0 +1,135 @@
+{
+ "task": "CAD-SAFE: SAFE-NEW option A drawn (manual safety through the trigger's front arm): plate holes, detent anchor and groove, trigger tooth, keyhole and slots, SafetyBolt, SafetyDetentWire",
+ "date": "2026-12-04",
+ "status": "done (round 1 drew and saved every part and the A. Slider mates at 16:21-16:32; round 2 checked them, ran the sweeps and exported STEP)",
+ "source": "SolidWorks 33.5 via the MCP, read from the saved parts (from CAD); sweeps by body intersection on copies of the bodies, transforms not changed",
+ "backup_zip": [
+  "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-04_CAD-SAFE_run2.zip (before the first edit)",
+  "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-04_CAD-SAFE_run2_round2.zip (before round 2, no edit in round 2)"
+ ],
+ "frame": "frame B (mm). A. Slider components' Transform2 and the PX2 root read in frame B. Plate part frame X = -z_B, Y = x_B + 235.8867. Trigger part frame: B = T + Rot(1.5346 deg)(x_m, -y_m), T = CAD pivot (-215.8867, 6.0)",
+ "volumes_mm3_before_after": {
+  "SliderBody_OutPlateV2": [
+   7898.482,
+   7854.671
+  ],
+  "MirrorSliderBody_OutPlateV2": [
+   7898.482,
+   7854.671
+  ],
+  "SliderBody_MidPlate2": [
+   8149.69,
+   8111.991
+  ],
+  "SliderBody_MidPlateV2": [
+   12907.608,
+   12882.475
+  ],
+  "MirrorSliderBody_MidPlateV2": [
+   12907.608,
+   12882.475
+  ],
+  "TriggerLeft": [
+   3528.426,
+   3475.531
+  ],
+  "TriggerRight": [
+   3411.871,
+   3383.294
+  ],
+  "SafetyBolt": [
+   null,
+   311.677
+  ],
+  "SafetyDetentWire": [
+   null,
+   6.921
+  ]
+ },
+ "masses_g_after": {
+  "TriggerLeft": 9.766,
+  "TriggerRight": 9.507,
+  "SafetyBolt": 2.4,
+  "SafetyDetentWire": 0.053
+ },
+ "materials": {
+  "plates": "6061-T6 (SS)",
+  "TriggerLeft/Right": "7075-T6 (SN)",
+  "SafetyBolt": "Alloy Steel (SolidWorks card; Description: silver steel 1.2210 or HSS blank, 58-62 HRC)",
+  "SafetyDetentWire": "Alloy Steel (card; Description: music wire EN 10270-1 DH)"
+ },
+ "plate_hole": {
+  "B": [
+   -209.4967,
+   4.5
+  ],
+  "diameter": 4.0,
+  "fit": "H7 (drawing callout)",
+  "sketches": {
+   "SliderBody_OutPlateV2": "Sketch7 (Cut-Extrude4)",
+   "SliderBody_MidPlate2": "Sketch10 (Cut-Extrude5)",
+   "SliderBody_MidPlateV2": "Sketch19 (Cut-Extrude11)"
+  },
+  "dimensions": "D16 dia 4, D17 4.5 (X), D18 26.39 (Y) from the plate origin = 1.500 below and 6.390 ahead of the trigger pivot hole at plate (-6.0, 20.0)",
+  "mirrors": "MirrorStock, follow"
+ },
+ "detent_OutPlateV2_outer_face": {
+  "anchor": "SafetyDetentAnchorSketch: dia 0.9 at plate (38.39, 5.6) sketch = B(-197.50, 5.60), through all (2.0 plate = the 2.0 depth SAFE-NEW gives)",
+  "groove": "SafetyDetentGrooveSketch: 1.6 wide (R0.8 ends, equal), 0.9 deep, from the anchor to B(-209.50, 6.57)",
+  "mirror": "MirrorSliderBody_OutPlateV2 carries the same (CAD-D5 decision 9)"
+ },
+ "trigger": {
+  "tooth": "TriggerLeft Sketch1 edited: front-arm top Line17 at 1.70 from the pivot (D34), parallel to the old flat (now construction Line1); R1.1 blends Arc57 (tangent to the R4 boss) and Arc58 = Arc57 (tangent to the R5 horn arc Arc59, redrawn with the old Arc3 dimensions). Old R1.05 corner blends Arc46/Arc47 and Fillet1 (R0.25, horn top edge) gone with the old flat",
+  "keyhole_TL": "SafetyKeyholeSketch (Safety keyhole, through): about the pivot r 6.564 (D1 6.39, D2 1.5 from the pivot), pocket R2.08 (D7) caps at B(-209.541, 4.322) and B(-209.495, 4.511) = -14.81 / -13.11 deg, slot R1.5 (D8) to B(-209.411, 7.071) = +9.39 deg open through the tooth top, waist R0.3 (D9)",
+  "slot_TR": "SafetySlotSketch (Safety slot), 3.00 wide (D6) -14.81 .. +9.39 deg, R1.5 closed end at the pocket cap; TriggerRight gets the slot only (its R2.08 faces are its old keyhole, kept)",
+  "TriggerRight": "derived from TriggerLeft (TriggerLeft1 stock + Mirror1); no TriggerRight feature edited"
+ },
+ "new_parts": {
+  "SafetyBolt": "Revolve-Bolt (Sketch1) + Groove roots R0.3: dia 4 x 32 (D6), end chamfers 0.3, 90 deg V-grooves 0.5 deep (D17) at 2.40 and 5.40 (D16 1.6 land, D18/D19 3.0 pitch), neck dia 2.6 (D4 0.7) from 11.95 to 23.05 (D20 20.05, D21 8.95 from the -y end), shoulders 120 deg (30 deg from the radial face)",
+  "SafetyDetentWire": "dia 0.8 swept: leg 12.0 along -x and 0.97 up to the bolt contact B(-209.50, 6.57), free end 0.4; hook 1.5 into the anchor; drawn seated"
+ },
+ "a_slider_mates": {
+  "SafetyBolt-1": "Concentric74 (OutPlateV2-1 hole), Distance79 (+y end 5.00 from OutPlateV2-1 outer face = y 17.50, Fire)",
+  "SafetyDetentWire-1": "Distance76/77/78, three plane distances to SliderBody_OutPlateV2-1"
+ },
+ "px2_positions": "Load and Preload: 240 components identical to the before-snapshot (<= 1e-7); the only change: MirrorA. Cam-3 mirrored M4x12-49..52 renamed 57..60 by the mirror's regeneration, same transforms",
+ "interference": {
+  "method": "body copies intersected (Operations2 INTERSECT), coincident faces not counted; frame check: SafetyStopBolt vs PlateArm +0.5 / +1.0 y gives 0.0106 / 0.295 mm3 = CAD-D5",
+  "new_parts_at_rest_vs_all_222": "SafetyBolt and SafetyDetentWire touch only each other (2e-5 mm3, wire seated in the Fire V-groove)",
+  "lever_alpha_7.0_to_139.7_17_poses": "crank plates, spacer, dowels, screws vs bolt (Fire and Safe) and wire: 0 everywhere; at stow the bolt moved 5.0 down is still clear, 5.5 touches; no contact moved 7 mm in -x, -x-z, -x+z, +z at alpha 7, 15, 30, 60, 90",
+  "trigger_fire_-1.6_to_22.3_11_poses": "bolt and wire never touched; contacts unchanged from CAD-D5 (stop bolt at -1.6 and from 20.51; TriggerPivotPin 1e-4; M3x4/M3x6 modelled threads; sear roller held at the latch pose, identical with the pre-edit TriggerLeft)",
+  "safe_first_contact_deg": [
+   1.0739,
+   1.074
+  ],
+  "safe_engages_at_rest_deg": {
+   "-1.6": true,
+   "-0.22": true,
+   "0.0": true,
+   "0.10": true
+  },
+  "safe_refused_push_mm_at_trigger_deg": {
+   "1.2": 0.75,
+   "1.5": 0.75,
+   "2": 0.75,
+   "5": 0.75,
+   "10": 0.5,
+   "15.3": 0.5,
+   "18": 0.5,
+   "20.51": 0.5,
+   "22.09": 0.5
+  },
+  "overpush_mm": {
+   "past_Safe": "2.6-2.7 (TriggerRight face)",
+   "past_Fire": "0.4-0.5 (TriggerRight)"
+  },
+  "sear_2.03_to_-34.7": "sear, roller, axle, needles never reach the bolt (Fire or Safe) or the wire; their overlap with TriggerLeft is identical with the pre-edit TriggerLeft (trigger at 0, 1.074, 22.3)",
+  "nut_-4.6_to_51.6": "NutV2 never reaches the bolt, wire or trigger halves"
+ },
+ "unchanged_checked": {
+  "NutV2.SLDPRT_sha256": "9614f194cbad90b3... (frozen file)",
+  "SafetyStopBolt.SLDPRT": "byte-identical to the backup",
+  "TriggerLeft": "stop slot, spring channel, block recess, dowel hole, finger groove: no inventory_diff line"
+ },
+ "step_exports": "OneDrive/PX2/STEP/: SliderBody_OutPlateV2, MirrorSliderBody_OutPlateV2, SliderBody_MidPlate2, SliderBody_MidPlateV2, MirrorSliderBody_MidPlateV2, TriggerLeft, TriggerRight, SafetyBolt, SafetyDetentWire (.step, 12-04 round 2, after the last save)"
+}

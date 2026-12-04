@@ -180,6 +180,7 @@ class LatchTracks:
     fire_end: dict[str, Any]
     F_string_N: float
     geometry: dict[str, Any]
+    engagement: dict[str, Any] = field(default_factory=dict)  # TWIN-CHK: latch_contact's corner values at latch
 
 
 def latch_frame_has_force_info(fr: dict[str, Any]) -> bool:
@@ -253,6 +254,9 @@ def adapt_latch_contact(lc: dict[str, Any]) -> LatchTracks:
         "sear_poly_rel_B": lc["sear_poly_rel_B"],
         "trigger_poly_rel_B": lc["trigger_poly_rel_B"],
         "slider_poly_C": lc.get("slider_poly_C", []),
+        # TWIN-CHK item 8: a forked sear meets the nut on rings that are not its outline (sear_poly_rel_B); None when
+        # the sear is one plate (the outline is what the nut meets)
+        "sear_vs_nut_rings_rel_B": lc.get("sear_vs_nut_rings_rel_B"),
     }
     geometry["bushings_C"], geometry["bushings_C_max_dev_mm"] = _bushings_in_c(frames)
     return LatchTracks(
@@ -265,6 +269,8 @@ def adapt_latch_contact(lc: dict[str, Any]) -> LatchTracks:
         fire_end=fire[-1],
         F_string_N=float(lc["F_string_N"]),
         geometry=geometry,
+        engagement={k: lc.get(k) for k in ("corner_R1_latch_mm", "corner_measure_R1", "corner_R3_latch_mm",
+                                           "corner_R4_mm", "corner_measure_R3_R4")},
     )
 
 
@@ -300,6 +306,41 @@ def adapt_slider_beam(sb: dict[str, Any]) -> dict[str, Any]:
         if k in sb:
             vals[k] = Scalar(value=sb[k], unit=unit, source=src)
     return {"draw_mm": float(sb["evaluated_draw_mm"]), "values": vals, "line_contacts": lines}
+
+
+@dataclass
+class PerSliderTrack:
+    """SLIDE-CHK: slider_beam's per-slider flank values along carriage_statics `points`, keyed like the carriage
+    forces (key = -xR_B), so a sample gets them at the same rear-pin x and with the same interpolation."""
+
+    track: Track
+    meta: list[dict[str, Any]]
+    speed_mps: float
+    source: str
+
+
+PS_FIELDS = ("load_N", "net_N", "p_mean_MPa", "p_peak_MPa")
+
+
+def adapt_per_slider(sb: dict[str, Any]) -> PerSliderTrack | None:
+    """slider_beam.per_slider, path `points` (the carriage_statics list the cycle's carriage forces come from)."""
+    ps = sb.get("per_slider")
+    path = next((p for p in (ps or {}).get("paths", []) if p["path"] == "points"), None)
+    if not path or not path["xR_B"]:
+        return None
+    meta = [{k: s[k] for k in ("id", "on_pin", "cad_part", "y_range_B", "dowel_d_mm")} for s in path["sliders"]]
+    rows = []
+    for i, x in enumerate(path["xR_B"]):
+        r: dict[str, Any] = {"xR_B": float(x)}
+        for s in path["sliders"]:
+            for f in PS_FIELDS:
+                r[f"{s['id']}|{f}"] = float(s[f][i])
+        rows.append(r)
+    rows.sort(key=lambda r: -r["xR_B"])
+    v = float(ps["speed_mps"])
+    src = (f"{ps['source']}: simulated; pv_MPa_mps = p_mean x {v:g} m/s, an assumed cocking speed (not modelled), "
+           f"igus W300 dry pv limit {ps['pv_limit_MPa_mps']:g} MPa m/s")
+    return PerSliderTrack(Track("slider_beam.per_slider", [-r["xR_B"] for r in rows], rows), meta, v, src)
 
 
 SHOT_MODES = ("timeline", "dry_fire")
@@ -497,6 +538,7 @@ class CycleModel:
         self.sk = adapt_stow_kinematics(sims["stow_kinematics"])
         self.lc = adapt_latch_contact(sims["latch_contact"])
         self.sb = adapt_slider_beam(sims["slider_beam"]) if "slider_beam" in sims else None
+        self.ps = adapt_per_slider(sims["slider_beam"]) if "slider_beam" in sims else None
         # TWIN-5: shot None keeps launch and after_shot unsimulated (contract 1.1.0 behaviour); "timeline" (the
         # sim's timeline bolt) or "dry_fire" fills them from shot_dynamics' timeline.
         if shot is not None and shot not in SHOT_MODES:
@@ -874,6 +916,24 @@ class CycleModel:
             # trigger_pull frames. A frame without it holds placeholders (0.0, no contact point): the
             # frame data decides, not the phase name (latch_frame_has_force_info).
             lphase = fr.get("phase")
+            # TWIN-CHK item 7: sear engagement depth. Sear on the trigger: latch_contact's per-frame true-feature
+            # measure (TRIG-20 corner_true_st_mm: distance along the trigger blade's flat from the contact to the edge
+            # break; the sear lets go when it reaches the break), in the frames where the sim computes it (trigger
+            # pull). Nut on the sear: the sim gives one value, at latch (corner_R1_latch_mm, measure
+            # corner_measure_R1); shown held while the nut holds the string with the sear engaged.
+            if fr.get("corner_true_st_mm") is not None:
+                S["sear_trigger_engagement_mm"] = Scalar(
+                    value=float(fr["corner_true_st_mm"]), unit="mm",
+                    source=f"{lsrc} (corner_true_st_mm, true feature {fr.get('corner_true_st_at')}; rule R4 >= 0.3 mm "
+                    "held up to 50 % of the break, latch_corner_contact)", **lpv)
+            r1 = self.lc.engagement.get("corner_R1_latch_mm")
+            if (r1 is not None and lphase in ("trigger_pull", "fire") and fr.get("holder") == "nut"
+                    and float(fr.get("N_ns_N") or 0.0) > 0.0):
+                S["nut_sear_engagement_mm"] = Scalar(
+                    value=float(r1), unit="mm",
+                    source=f"latch_contact corner_R1_latch_mm (at latch, measure {self.lc.engagement.get('corner_measure_R1')}; "
+                    "rule R1 >= 1.0 mm), held: the sim computes it at latch only (the nut-sear contact moves under "
+                    "0.02 mm over the pull)", **_pv("held"))
             evaluated = st.latch_evaluated if st.latch_evaluated is not None else latch_frame_has_force_info(fr)
             f_trig = float(fr.get("F_trigger_N", 0.0) or 0.0)
             pulling = lphase == "trigger_pull" and st.latch_basis == "sim"
@@ -1029,7 +1089,23 @@ class CycleModel:
                                       direction_B=(1.0, 0.0, 0.0), source=cs,
                                       note=f"Coulomb friction mu {mu} ({mu_prov} input) on the {wall} slot wall, "
                                       "opposing the rearward draw motion"))
+            self._slider_contacts(s, float(row["xR_B"]))
         return s
+
+    def _slider_contacts(self, s: CycleSample, x_r: float) -> None:
+        """SLIDE-CHK: the 8 slider flanks at rear-pin x x_r (slider_beam per_slider on carriage_statics `points`)."""
+        pt = self.ps
+        if pt is None or not pt.track.in_range(-x_r):
+            return
+        r = pt.track.at(-x_r)
+        for m in pt.meta:
+            g = lambda f: float(r[f"{m['id']}|{f}"])  # noqa: E731
+            pm, pk, net = g("p_mean_MPa"), g("p_peak_MPa"), g("net_N")
+            s.line_contacts.append(LineContact(
+                id=m["id"], bodies=("carriage", "plates"), on_pin=m["on_pin"], cad_part=m["cad_part"],
+                y_range_B=tuple(m["y_range_B"]), load_N=g("load_N"), p_mean_MPa=pm, p_peak_MPa=pk,
+                p_bore_peak_MPa=pk * float(self.design.plates_sliders.slider_flat_mm) / float(m["dowel_d_mm"]),
+                pv_MPa_mps=pm * pt.speed_mps, wall="upper" if net >= 0.0 else "lower", net_N=net, source=pt.source))
 
     def _draw_state(self, s: CycleSample, sx: float, sz: float, holder: str | None, basis: str = "sim",
                     hooks_from_draw_force: bool = True) -> dict[str, Any] | None:
@@ -1208,9 +1284,15 @@ class CycleModel:
         for k, unit, name in (("Tp_N", "N", "Tp_N"), ("Ts_N", "N", "Ts_N"), ("beta_mm", "mm", "beta_mm"),
                               ("tip_deg", "deg", "limb_tip_deg"), ("cam_phi_deg", "deg", "cam_phi_deg")):
             S[name] = Scalar(value=sh[k], unit=unit, source=src, **pv)
-        if sd.mode == "dry_fire":
-            S["v_nock_mps"] = Scalar(value=sh["v_bolt_mps"], unit="m/s",
-                                     source=src + " (v_bolt_mps of the dry-fire timeline: the nock's speed, no bolt)")
+        # TWIN-CHK item 5: the nock's speed is shot_dynamics' own v_nock_mps column (exported since 1.2.1). Before, the
+        # dry fire showed v_bolt_mps, 0 with no bolt. A run without the column (older cache) says so, no value.
+        if sh.get("v_nock_mps") is not None:
+            S["v_nock_mps"] = Scalar(value=sh["v_nock_mps"], unit="m/s",
+                                     source=src + " (v_nock_mps: the nock's speed, forward positive"
+                                     + ("; dry fire, no bolt)" if sd.mode == "dry_fire" else ")"), **pv)
+        elif sd.mode == "dry_fire":
+            s.missing.append(Missing(item="v_nock_mps", reason="this shot_dynamics run predates the v_nock_mps "
+                                     "export (version < 1.2.1)", owner="shot_dynamics"))
         for k, unit in (("limb_sigma_MPa", "MPa"), ("limb_strain_pct", "%")):
             if sh.get(k) is not None:
                 S[k] = Scalar(value=sh[k], unit=unit, source=src + (" (brace value, held)" if past else ""),
@@ -1300,8 +1382,14 @@ class CycleModel:
                      "open item CAD-02)",
                      geometry_ref={"pivot_B": g["nut_pivot_B"], "poly_rel_B": g["nut_poly_rel_B"],
                                    "nut_pivot_cad_B": self.cad.latch.nut_pivot_cad_B}, source="latch_contact"),
-            PartInfo(id="sear", label="Sear", kind="rigid_xz", reference="sear_poly_rel_B about sear_pivot_B at angle 0",
-                     geometry_ref={"pivot_B": g["sear_pivot_B"], "poly_rel_B": g["sear_poly_rel_B"]},
+            PartInfo(id="sear", label="Sear", kind="rigid_xz",
+                     reference="sear_poly_rel_B about sear_pivot_B at angle 0"
+                     + ("; sear_vs_nut_rings_rel_B: the closed rings of the forked sear that the nut meets (latch_contact "
+                        "geometry['sear_vs_nut']), same pivot and pose; the nut-sear contact point lies on them, not "
+                        "on poly_rel_B" if g.get("sear_vs_nut_rings_rel_B") else ""),
+                     geometry_ref={"pivot_B": g["sear_pivot_B"], "poly_rel_B": g["sear_poly_rel_B"],
+                                   **({"sear_vs_nut_rings_rel_B": g["sear_vs_nut_rings_rel_B"]}
+                                      if g.get("sear_vs_nut_rings_rel_B") else {})},
                      source="latch_contact"),
             PartInfo(id="trigger", label="Trigger", kind="rigid_xz",
                      reference="trigger_poly_rel_B about trigger_pivot_B at angle 0",
@@ -1384,7 +1472,34 @@ class CycleModel:
                     if abs(vb - va) > SEAM_TOL:
                         out.append(Seam(u=b.meta.u0, between=label, quantity=k, before=va, after=vb, delta=vb - va,
                                         unit="mm", note=f"{sa.scalars[k].source} -> {sb.scalars[k].source}"))
+        if self.shot is not None:
+            self._mark_replayed_travel(out)
         return out
+
+    def _mark_replayed_travel(self, seams: list[Seam]) -> None:
+        """TWIN-CHK item 6: release -> launch, string x. latch_contact's fire frames move the string quasi-statically
+        (no time, no inertia) along the opening nut until it is free, and on to the sim's last frame; shot_dynamics
+        then starts the power stroke in time from its latched x, with the nut taken as out of the way at t = 0. The
+        first millimetres of travel are described twice, so the string seems to jump back. Nothing is recomputed:
+        the seam is marked (kind "replayed_travel") and its note splits the jump into the replayed travel and the
+        two models' latched-x difference."""
+        rows = self.lc.release.rows
+        x0 = float(rows[0]["string_B"][0])
+        free = next((r for r in rows if r.get("holder") == "free"), None)
+        for sm in seams:
+            if sm.between != "release.release -> launch.launch" or sm.quantity != "string_x_B":
+                continue
+            sm.kind = "replayed_travel"
+            sm.note = (
+                f"Same travel twice, not a motion back. release: latch_contact's fire frames, quasi-static (no time): "
+                f"the string rides the opening nut from x {x0:.3f}"
+                + (f", is free at nut {float(free['nut_deg']):.2f} deg (x {float(free['string_B'][0]):.3f})"
+                   if free is not None else "")
+                + f" and ends at x {sm.before:.3f} ({sm.before - x0:+.3f} mm). launch: shot_dynamics' power stroke in "
+                f"time from its latched x {sm.after:.3f} (the nut taken as gone at t = 0: no nut inertia or "
+                f"friction). Of the {sm.delta:+.3f} mm jump, {x0 - sm.before:+.3f} mm is that travel replayed and "
+                f"{sm.after - x0:+.3f} mm the two latched x (shot: the build definition's; latch_contact: its own "
+                f"frame). Display: show release as the nut opening, launch as the stroke from rest")
 
     def _shot_seams(self) -> list[Seam]:
         """release -> launch (TWIN-5): the energy the shot starts from against the static state shown at the end of

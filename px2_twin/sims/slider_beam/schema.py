@@ -48,6 +48,8 @@ class SliderBeamOutput(BaseModel):
     rear_pin_points: "RearPinResult | None" = None  # the same on carriage_statics `points` (CAD Load kink curve)
     # kept empty for compatibility: since DESIGN_LOCK section 5 the TRIG-22 rows are in the scorecard (checks)
     proposed_rows: list[CheckResult] = []
+    # SLIDE-CHK (additive): each of the 8 sliders at every carriage_statics point, on the drawn pins (per_slider.py)
+    per_slider: "PerSliderResult | None" = None
 
 
 # ---- TRIG-22: path maxima and the rear pin in both planes. Added fields only; every field above is unchanged. ----
@@ -96,6 +98,77 @@ class RearPinResult(BaseModel):
     cap_reaction_at_hand_limit_N: float | None = None
     sigma_cap_mid_MPa: dict[str, float] = {}  # bound -> resultant with that reaction on the 4.3x0 end caps
     sigma_cap_out_MPa: dict[str, float] = {}  # bound -> resultant with that reaction on the 2x2 end caps
+    note: str = ""
+
+
+# ---- SLIDE-CHK: per-slider flank pressure along the whole stroke (per_slider.py). Added fields only. ----
+
+class SliderSeries(BaseModel):
+    """One slider along one carriage_statics list (one value per point, the list's order)."""
+
+    id: str  # D1_/D2_ + slider key; the cycle's line contact id
+    on_pin: str  # "front_pin" or "rear_pin"
+    cad_part: str
+    y_range_B: tuple[float, float]  # the flank (slider on its slot wall), y in B
+    dowel_d_mm: float
+    load_N: list[float]  # integral |p| * flat over the flank
+    net_N: list[float]  # signed: + = the slider bears on the upper slot wall
+    p_mean_MPa: list[float]
+    p_peak_MPa: list[float]
+    p_peak_max_MPa: float
+    p_peak_max_draw_mm: float
+    pv_max_MPa_mps: float  # max p_mean * the assumed speed
+
+
+class PerSliderPath(BaseModel):
+    path: str  # carriage_statics list: "points", "hook_points" or "overtravel_points"
+    n_points: int
+    xR_B: list[float]
+    draw_mm: list[float]
+    F_N: list[float]
+    sliders: list[SliderSeries]
+
+
+class PerSliderCross(BaseModel):
+    """One slider at slider_beam's evaluated pose: the twin (drawn pins), the bench page's engine on the same inputs,
+    slider_beam's own D1/D2 (preset dowel on both pins), and the twin's model on slider_beam's geometry."""
+
+    id: str
+    on_pin: str
+    cad_part: str
+    twin_p_peak_MPa: float
+    twin_p_mean_MPa: float
+    bench_p_peak_MPa: float
+    bench_p_mean_MPa: float
+    bench_diff_peak_pct: float | None  # (twin - bench) / bench
+    bench_diff_mean_pct: float | None
+    slider_beam_p_peak_MPa: float
+    slider_beam_p_mean_MPa: float
+    slider_beam_diff_peak_pct: float | None  # (twin - slider_beam) / slider_beam
+    slider_beam_diff_mean_pct: float | None
+    twin_on_slider_beam_geometry_p_peak_MPa: float
+    twin_on_slider_beam_geometry_p_mean_MPa: float
+
+
+class PerSliderResult(BaseModel):
+    source: str
+    rear_pin: dict[str, float] | None  # the build's rear-pin override (CAD-C), None = the preset's dowel
+    front_pin_d_mm: float
+    rear_pin_d_mm: float
+    front_wall_mm: float
+    rear_wall_mm: float
+    flat_mm: float
+    midarm_bands_y: list[tuple[float, float]]
+    static_limit_MPa: float
+    target_MPa: float
+    speed_mps: float  # assumed
+    speed_note: str
+    pv_limit_MPa_mps: float
+    pv_source: str
+    paths: list[PerSliderPath]
+    worst: dict[str, dict]  # per path: worst slider, its peak, margins, the largest pv
+    cross_check_at: str
+    cross_check: list[PerSliderCross]
     note: str = ""
 
 

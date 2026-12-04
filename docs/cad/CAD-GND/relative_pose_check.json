@@ -1,0 +1,160 @@
+{
+ "Load": {
+  "compared": 232,
+  "worst_rel_change": 7.731581486147832e-09,
+  "worst_component": "A. Slider-1/M3x6-1",
+  "differences_over_1e-6": [
+   [
+    "A. Slider-1",
+    "subassembly origin, world identity; rel x -0.00000 -> -0.00000 mm"
+   ]
+  ],
+  "mirror_screws_matched_by_pose_max": 9.656164756677299e-14,
+  "mirror_screw_names": [
+   [
+    "MirrorA. Cam-3/MirrorM4x12-5",
+    "MirrorA. Cam-3/MirrorM4x12-6",
+    "MirrorA. Cam-3/MirrorM4x12-7",
+    "MirrorA. Cam-3/MirrorM4x12-8"
+   ],
+   [
+    "MirrorA. Cam-3/MirrorM4x12-5",
+    "MirrorA. Cam-3/MirrorM4x12-6",
+    "MirrorA. Cam-3/MirrorM4x12-7",
+    "MirrorA. Cam-3/MirrorM4x12-8"
+   ]
+  ],
+  "frame_world_before_mm": [
+   -235.886735,
+   10.5,
+   -0.0
+  ],
+  "frame_world_after_mm": [
+   -235.886735,
+   10.5,
+   -0.0
+  ]
+ },
+ "Preload": {
+  "compared": 232,
+  "worst_rel_change": 3.794073808252585e-08,
+  "worst_component": "A. Slider-1/2x2 Oblong Slider-2",
+  "differences_over_1e-6": [
+   [
+    "A. Slider-1",
+    "subassembly origin, world identity; rel x -0.00000 -> -0.00000 mm"
+   ]
+  ],
+  "mirror_screws_matched_by_pose_max": 1.278782635338871e-12,
+  "mirror_screw_names": [
+   [
+    "MirrorA. Cam-3/MirrorM4x12-10",
+    "MirrorA. Cam-3/MirrorM4x12-11",
+    "MirrorA. Cam-3/MirrorM4x12-12",
+    "MirrorA. Cam-3/MirrorM4x12-9"
+   ],
+   [
+    "MirrorA. Cam-3/MirrorM4x12-5",
+    "MirrorA. Cam-3/MirrorM4x12-6",
+    "MirrorA. Cam-3/MirrorM4x12-7",
+    "MirrorA. Cam-3/MirrorM4x12-8"
+   ]
+  ],
+  "frame_world_before_mm": [
+   -467.610594,
+   10.5,
+   0.0
+  ],
+  "frame_world_after_mm": [
+   -235.886735,
+   10.5,
+   0.0
+  ]
+ },
+ "frame_Load_vs_Preload_after": {
+  "dT_m": 3.2881944920077975e-14,
+  "dR": 1.3937523606174227e-13
+ },
+ "world_after_mm": {
+  "A. Riser-1": {
+   "Load": [
+    -305.64364,
+    -0.05,
+    23.39986
+   ],
+   "Preload": [
+    -305.64363,
+    -0.05,
+    23.39991
+   ]
+  },
+  "A. Handles-1": {
+   "Load": [
+    -250.64582,
+    -0.05,
+    22.99996
+   ],
+   "Preload": [
+    -250.64581,
+    -0.05,
+    22.99991
+   ]
+  },
+  "A. Slider-1/NutV2-1": {
+   "Load": [
+    -185.98673,
+    0.0,
+    16.0
+   ],
+   "Preload": [
+    -185.98673,
+    -0.0,
+    16.0
+   ]
+  },
+  "A. Arm-1/PlateArm-1": {
+   "Load": [
+    -119.22097,
+    6.5,
+    -7.61395
+   ],
+   "Preload": [
+    -119.22097,
+    6.5,
+    -7.61395
+   ]
+  }
+ },
+ "strings_world_after_mm": {
+  "LoadPrimaryString_ext-1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "LoadCableP_ext-1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "LoadCableM_ext-1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "PreloadPrimaryString_ext-1": [
+   231.72386,
+   0.0,
+   0.0
+  ],
+  "PreloadCableP_ext-1": [
+   231.72386,
+   0.0,
+   0.0
+  ],
+  "PreloadCableM_ext-1": [
+   231.72386,
+   0.0,
+   0.0
+  ]
+ }
+}

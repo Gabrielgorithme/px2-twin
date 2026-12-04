@@ -1054,7 +1054,7 @@
    "allowable_basis": "alloy steel (CAD library) yield (AS-SIZE table, assumed)",
    "material": "alloy steel (CAD library)",
    "tag": "hand (assumed model) on simulated loads",
-   "note": "Both rows active as AS-SIZE did for the 6x25 axle pin: the CAD's library steel governs until a hardened dowel is confirmed on the BOM.",
+   "note": "Reference row (inactive, TWIN-CHK): the CAD's library steel, superseded by run2/DESIGN_LOCK.md section 4, dowel pins (coordinator 12-04 06:45, from TWIN-12): every \u00d83 dowel in the lever, midarm and carriage is a hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa); the twin's allowables use it.",
    "cases": {
     "full_draw_hooks_E35": {
      "load": 548.872,
@@ -1087,7 +1087,8 @@
      "margin": 1.581
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E40x",
+   "active": false
   },
   {
    "id": "crank_pin_bending_dowel",
@@ -1190,7 +1191,7 @@
    "allowable_basis": "dowel ISO 8734 (hardened) yield (AS-SIZE table, assumed)",
    "material": "hardened dowel ISO 8734",
    "tag": "hand (assumed model) on simulated loads",
-   "note": "Both rows active as AS-SIZE did for the 6x25 axle pin: the CAD's library steel governs until a hardened dowel is confirmed on the BOM.",
+   "note": "Governs: run2/DESIGN_LOCK.md section 4, dowel pins (coordinator 12-04 06:45, from TWIN-12): every \u00d83 dowel in the lever, midarm and carriage is a hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa); the twin's allowables use it.",
    "cases": {
     "full_draw_hooks_E35": {
      "load": 548.872,
@@ -1223,7 +1224,8 @@
      "margin": 3.312
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E40x",
+   "active": true
   },
   {
    "id": "lever_arm_bending",
@@ -1719,7 +1721,7 @@
    "allowable_basis": "alloy steel (CAD library) yield (AS-SIZE table, assumed)",
    "material": "alloy steel (CAD library)",
    "tag": "hand (assumed model) on simulated loads",
-   "note": "Both rows active (CAD library steel governs until a hardened dowel is on the BOM).",
+   "note": "Reference row (inactive, TWIN-CHK): the CAD's library steel, superseded by run2/DESIGN_LOCK.md section 4, dowel pins (coordinator 12-04 06:45, from TWIN-12): every \u00d83 dowel in the lever, midarm and carriage is a hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa); the twin's allowables use it.",
    "cases": {
     "full_draw_hooks_E35": {
      "load": 548.872,
@@ -1752,7 +1754,8 @@
      "margin": 2.816
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E40x",
+   "active": false
   },
   {
    "id": "lever_pivot_pin_bending_dowel",
@@ -1850,7 +1853,7 @@
    "allowable_basis": "dowel ISO 8734 (hardened) yield (AS-SIZE table, assumed)",
    "material": "hardened dowel ISO 8734",
    "tag": "hand (assumed model) on simulated loads",
-   "note": "Both rows active (CAD library steel governs until a hardened dowel is on the BOM).",
+   "note": "Governs: run2/DESIGN_LOCK.md section 4, dowel pins (coordinator 12-04 06:45, from TWIN-12): every \u00d83 dowel in the lever, midarm and carriage is a hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa); the twin's allowables use it.",
    "cases": {
     "full_draw_hooks_E35": {
      "load": 548.872,
@@ -1883,7 +1886,8 @@
      "margin": 5.901
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E40x",
+   "active": true
   },
   {
    "id": "body_plate_pivot_bore_bearing",

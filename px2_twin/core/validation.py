@@ -46,6 +46,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any, Callable, Iterable, Literal
 
@@ -369,6 +370,9 @@ class SimValidation(BaseModel):
     imported_code: list[str] = Field(default_factory=list)   # px2_twin files outside the package counted as its code
     reasons: list[str] = Field(default_factory=list)
     upstream_not_current: list[str] = Field(default_factory=list)
+    # TWIN-CHK: why each code file without an audit is open (registry ``files.<path>.open``, written by ``seed``):
+    # e.g. a clean merge of two audited versions that no auditor read as one file. Additive; ``reasons`` unchanged.
+    open_notes: list[str] = Field(default_factory=list)
 
 
 class AggregationGate(BaseModel):
@@ -464,6 +468,7 @@ def evaluate(
             continue
         rec = {**rec, "sim": name}
         reasons: list[str] = []
+        open_notes: list[str] = []
         files_rec: dict[str, dict[str, Any]] = rec.get("files", {})
         for path in sorted(set(files_rec) | set(files_now)):
             r = files_rec.get(path)
@@ -474,6 +479,8 @@ def evaluate(
                 reasons.append(f"code: {lab} added since the audit")
             elif r.get("sha256") is None:
                 reasons.append(f"code: {lab} not covered by any passed audit of this sim")
+                if r.get("open"):
+                    open_notes.append(f"{path}: {r['open']}")
             elif r["sha256"] != files_now[path]:
                 reasons.append(f"code: {lab} changed since audit {r.get('task')}")
         cad_r, run_id = _cad_reasons(rec, cad, root, snapshots_dir)
@@ -490,6 +497,7 @@ def evaluate(
             cad_snapshot_run=run_id,
             imported_code=deps_now,
             reasons=reasons,
+            open_notes=open_notes,
         )
     # chain: own flag and every upstream chain-current (topological order given)
     for name, requires in sim_requires.items():
@@ -706,6 +714,64 @@ def _merged_tasks(root: Path, ref: str) -> list[dict[str, Any]]:
     return out
 
 
+RUN2_MERGE = re.compile(r"^run2\((?P<task>[A-Z0-9][A-Z0-9-]*)\): ")
+RUN2_CREDIT = "run2: its audited branch changed these files"
+
+
+def _run2_tasks(root: Path, ref: str) -> list[dict[str, Any]]:
+    """Run 2 tasks (TWIN-CHK): merges on the first-parent line of ``ref`` titled ``run2(<TASK>): ...`` (the merge
+    ``run2/run2.py`` makes, ``--no-ff``, second parent = the audited branch tip) with a PASS report
+    ``ops/audits/<TASK>.<n>.md``. Run 2 has no lanes and no board: such a task covers only the ``px2_twin`` files its
+    own branch changed (``own_code_changes``), not the rest of the package. Newest merge first."""
+    by_parent = _merges_by_parent(root, ref)
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for ln in _git(root, "log", "--merges", "--first-parent", "--format=%H %P%x09%s", ref).splitlines():
+        head, _, subj = ln.partition("\t")
+        hs = head.split()
+        m = RUN2_MERGE.match(subj)
+        if m is None or len(hs) != 3 or m["task"] in seen:
+            continue
+        report = _audit_report_for(root, m["task"])
+        if report is None:
+            continue  # merged without a passed audit (a Tier 1 task, or a hand task): not an audit
+        seen.add(m["task"])
+        h, p1, c = hs
+        out.append({"task": m["task"], "commit": c, "merged_as": h, "base": p1,
+                    "order": by_parent.get(c, (len(by_parent), h, p1))[0], "audit_report": report, "run2": True,
+                    "own_code_changes": own_changes(root, p1, c, PKG_ROOT)})
+    return out
+
+
+def _open_reason(root: Path, ref: str, path: str, covering: list[dict[str, Any]], trees: dict[str, "_Tree"]) -> str:
+    """Why a code file has no audit (TWIN-CHK item 4), stated, never credited: either its bytes are the clean
+    three-way merge of two covering audits' versions (checked here with ``git merge-file``; the merged file itself
+    was read by no auditor), or the commit that last changed it is named."""
+    want = trees.setdefault(ref, _Tree(root, _git(root, "rev-parse", ref))).get(path)
+    vers = []
+    for t in covering:
+        if t.get("run2") and path not in t["own_code_changes"]:
+            continue  # a Run 2 audit vouches only for what its branch changed
+        b = trees.setdefault(t["commit"], _Tree(root, t["commit"])).get(path)
+        if b is not None and b != want:  # a version equal to the file would have been credited, not merged
+            vers.append((t, b))
+    for i, (ta, a) in enumerate(vers):
+        for tb, b in vers[i + 1:]:
+            if a == b:
+                continue
+            mb = _git(root, "merge-base", ta["commit"], tb["commit"])
+            base = _Tree(root, mb).get(path) or b""
+            with tempfile.TemporaryDirectory() as d:
+                fa, fo, fb = (Path(d) / n for n in ("a", "o", "b"))
+                fa.write_bytes(a), fo.write_bytes(base), fb.write_bytes(b)
+                rc = subprocess.run(["git", "merge-file", "-p", str(fa), str(fo), str(fb)], capture_output=True)
+            if rc.returncode == 0 and rc.stdout == want:
+                return (f"clean three-way merge of the versions audited in {ta['task']} and {tb['task']} (git merge-file, "
+                        f"checked by seed); the merged file was not itself audited")
+    last = _git(root, "log", "-1", "--format=%h %s", ref, "--", path)
+    return f"last changed by {last or 'an unknown commit'}, which is not an audited commit covering this sim"
+
+
 def _sim_upstreams() -> dict[str, set[str]]:
     from px2_twin.core.registry import discover_sims
 
@@ -738,7 +804,10 @@ def seed(root: Path = PROJECT_DIR, ref: str = "HEAD", sims: list[str] | None = N
     """
     ups = _sim_upstreams()
     names = sorted(ups) if sims is None else sims
-    tasks = _merged_tasks(root, ref)  # newest first
+    run1 = _merged_tasks(root, ref)
+    known = {t["commit"] for t in run1}
+    tasks = sorted(run1 + [t for t in _run2_tasks(root, ref) if t["commit"] not in known],
+                   key=lambda t: int(t["order"]))  # newest first, Run 1 and Run 2 together
     board = _board(root)
     head = _Tree(root, _git(root, "rev-parse", ref))
     trees: dict[str, _Tree] = {}
@@ -757,6 +826,11 @@ def seed(root: Path = PROJECT_DIR, ref: str = "HEAD", sims: list[str] | None = N
         now, deps = head.code(name, ups.get(name, set()))
         covering: list[tuple[dict[str, Any], str]] = []
         for t in tasks:
+            if t.get("run2"):
+                # Run 2: no lanes; the audit vouches for what the branch changed (TWIN-CHK item 4)
+                if set(t["own_code_changes"]) & set(now):
+                    covering.append((t, RUN2_CREDIT))
+                continue
             if "own_sims_changes" not in t:
                 t["own_sims_changes"] = own_changes(root, t["base"], t["commit"])
             why = credits(t, name, _touches(t["own_sims_changes"], prefix), owner)
@@ -767,11 +841,15 @@ def seed(root: Path = PROJECT_DIR, ref: str = "HEAD", sims: list[str] | None = N
         for path, sha in now.items():
             hit = None
             for t, _why in covering:  # newest first
+                if t.get("run2") and path not in t["own_code_changes"]:
+                    continue
                 tr = trees.setdefault(t["commit"], _Tree(root, t["commit"]))
                 if tr.sha(path) == sha:
                     hit = t
                     break
             files[path] = {"sha256": sha if hit else None, "task": hit["task"] if hit else None}
+            if not hit:
+                files[path]["open"] = _open_reason(root, ref, path, [t for t, _ in covering], trees)
             if path in deps:
                 files[path]["via"] = "import"
             if hit and hit["task"] not in used:

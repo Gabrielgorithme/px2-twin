@@ -77,6 +77,53 @@ function rx(p) {
   }
 }
 
+// TWIN-UI2: colours across a sim's table end. Where a pose lies just outside the range a sim tabulated (the rear-stop
+// over-travel: string x past draw_force's range, rear pin past carriage_statics' range; the sample's `missing` says
+// "outside <sim> range"), the payload has no load, so every coloured part went blank between the latch close and the
+// pull-away. There the colour HOLDS the part's last value before the gap (same row, same u) and is marked held, with
+// the sample it comes from; it is never interpolated and never extrapolated. Anywhere else a missing value stays
+// "no value here". Returns per sample: effort entries (held ones carry held_from), the held scalars, and the gap flag.
+export const RANGE_GAP = /outside \S+ range/;
+export const HOLD_SCALARS = ["carriage_p1_MPa", "carriage_p2_MPa"];
+export const isRangeGap = (s) => (s?.missing || []).some((m) => RANGE_GAP.test(m?.reason || ""));
+export function holdRangeGaps(payload) {
+  const S = payload?.samples || [];
+  const E = payload?.effort?.samples || [];
+  const out = { eff: [], scalars: [], gap: [], nHeld: 0 };
+  let lastE = {};
+  let lastS = {};
+  S.forEach((s, i) => {
+    const e = E[i] || {};
+    const gap = isRangeGap(s);
+    out.gap.push(gap);
+    if (!gap) {
+      lastE = {};
+      lastS = {};
+    }
+    const eo = {};
+    for (const [part, v] of Object.entries(e)) {
+      if (v && typeof v.u === "number") {
+        eo[part] = v;
+        lastE[part] = { v, i };
+      } else if (gap && lastE[part]) {
+        eo[part] = { ...lastE[part].v, held_from: lastE[part].i, why_held: "held: this pose is outside the sim's table (rear-stop over-travel)" };
+        out.nHeld++;
+      } else eo[part] = v;
+    }
+    out.eff.push(eo);
+    const so = {};
+    for (const k of HOLD_SCALARS) {
+      const v = s.scalars?.[k];
+      if (v && typeof v.value === "number") {
+        so[k] = v;
+        lastS[k] = { v, i };
+      } else if (gap && lastS[k]) so[k] = { ...lastS[k].v, basis: "held", held_from: lastS[k].i };
+    }
+    out.scalars.push(so);
+  });
+  return out;
+}
+
 export class EffortView {
   constructor() {
     this.E = null; // payload.effort
@@ -91,6 +138,7 @@ export class EffortView {
   setPayload(payload, parts) {
     this.E = payload?.effort || null;
     this.byNode = {};
+    this.held = this.E ? holdRangeGaps(payload) : null; // TWIN-UI2: colours held across a sim's table end
     if (!this.E) return;
     const rows = this.E.rows.map((r) => ({ ...r, rx: r.cad_products.map(rx).filter(Boolean) }));
     const groups = this.E.no_model.map((g) => ({ ...g, rx: g.cad_products.map(rx).filter(Boolean) }));
@@ -107,7 +155,7 @@ export class EffortView {
   partEntry(part, i) {
     if (!this.E) return null;
     if (this.mode === "peak") return this.E.peaks[part] || { u: null, why: "no value anywhere in this answer" };
-    return this.E.samples[i]?.[part] || null;
+    return this.held?.eff?.[i]?.[part] || this.E.samples[i]?.[part] || null;
   }
 
   // What a CAD part shows: kind "value" (u, colour), "none" (modelled, no value here) or "no_model".
@@ -125,7 +173,8 @@ export class EffortView {
       const whys = m.parts.map((p) => this.partEntry(p, i)?.why).filter(Boolean);
       return { kind: "none", colour: NO_VALUE, parts: m.parts, why: whys[0] || "no value", tag: "no value here" };
     }
-    return { kind: "value", colour: effortColour(best.u), u: best.u, part: best.part, row: best.row, over: best.u > 1, tag: `u ${fmtU(best.u)}` };
+    const held = typeof best.held_from === "number";
+    return { kind: "value", colour: effortColour(best.u), u: best.u, part: best.part, row: best.row, over: best.u > 1, held, heldFrom: held ? best.held_from : null, tag: `u ${fmtU(best.u)}${held ? " held" : ""}` };
   }
 
   // Paint the CAD parts. Called after the look manager set the look's own materials (looks.apply), so switching
@@ -168,7 +217,7 @@ export class EffortView {
       const col = typeof u === "number" ? effortColour(u) : NO_VALUE;
       const at = this.mode === "peak" && e?.at ? ` · at ${e.at.kind === "sample" ? `sample ${e.at.index + 1} (${e.at.phase})` : `${e.at.sim} run maxima (${e.at.phase})`}` : "";
       return `<li data-part="${part}" data-u="${typeof u === "number" ? u : ""}"><i class="sw" style="background:${col}"></i><b>${part}</b> <span class="v">${fmtU(u)}</span>` +
-        ` <span class="muted">${typeof u === "number" ? esc(e.row) : `no value here (${esc(e?.why || "")})`}${at}</span></li>`;
+        ` <span class="muted">${typeof u === "number" ? esc(e.row) : `no value here (${esc(e?.why || "")})`}${typeof e?.held_from === "number" ? ` · held from sample ${e.held_from + 1} (outside the sim's table)` : ""}${at}</span></li>`;
     }).join("");
     const gov = this.E?.governing;
     return `<div class="ef-modes">${modes}</div>` +

@@ -43,7 +43,7 @@ from px2_twin.core.targets import target_checks
 REPO = Path(__file__).resolve().parents[2]
 BUILDS_DIR = REPO / "data" / "twin" / "builds"
 CACHE_DIR = REPO / "scratch" / "twin_cache"
-BUILD_VERSION = "1.2.0"  # TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
+BUILD_VERSION = "1.3.0"  # TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
 DATA_SUFFIXES = ("_latch_spec", "_lever_profile")  # data files next to the definitions, not builds
 
 

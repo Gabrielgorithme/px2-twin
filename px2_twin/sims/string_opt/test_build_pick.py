@@ -34,7 +34,8 @@ def test_presets_hold_the_sized_build_and_nothing_else(key):
     ls = d.limbs_strings
     assert (ls.limb_width_mm, ls.limb_thickness_mm, ls.section_mode, ls.delta_Ls_mm) == (b["width"], 5.0, "stadium", 0.0)
     assert ls.delta_Lp_mm == pytest.approx(m["row"]["dLp"], abs=1e-4)
-    a, c = base.model_dump(), d.model_dump()
+    # TWIN-CHK item 2: the one other difference allowed is the lock's strain limit, applied by build_pick itself
+    a, c = bp.apply_lock_strain_limit(base.model_dump()), d.model_dump()
     for k in a:
         if k not in ("limbs_strings", "name", "description"):
             assert a[k] == c[k], k

@@ -170,7 +170,8 @@ class SliderBeamSim(SimModule):
     plane = "Y"
     # TRIG-22 1.2.0: path maxima and the rear pin in both planes (rows after the original three).
     # TWIN-1B 1.3.0: optional run(..., rear_pin=) geometry for the rear pin rows only; default output unchanged.
-    version = "1.3.0"
+    # SLIDE-CHK 1.4.0: added field per_slider (8 sliders at every carriage_statics point, drawn pins); nothing changed.
+    version = "1.4.0"
     requires = ["carriage_statics"]
     design_sections = ("carriage", "plates_sliders", "lever", "limits", "solver")
     OutputModel = SliderBeamOutput
@@ -300,6 +301,12 @@ class SliderBeamSim(SimModule):
         from px2_twin.sims.slider_beam.trig22 import extend
 
         extra, rows = extend(self.name, design, cad, cs, rear_pin=rear_pin)
+        # SLIDE-CHK: per-slider flank pressure along the whole stroke on the drawn pins (added field, no row)
+        from px2_twin.sims.slider_beam.per_slider import per_slider
+        from px2_twin.sims.slider_beam.trig22 import rear_pin_design
+
+        extra["per_slider"] = per_slider(design, cad, cs, rear_pin_design(design, rear_pin),
+                                         {"D1": d1_res.flanks, "D2": d2_res.flanks}, worst_pt.draw_mm, rear_pin)
         out = out.model_copy(update=extra)
         checks += rows
         return out, checks

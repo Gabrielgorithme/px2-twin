@@ -9,7 +9,8 @@ import { TriggerSection, ARROW } from "./section.js";
 import { CarriageSection, PinSection, CamSection, LinkageSection } from "./mech.js";
 import { renderEnergy, renderMatrix } from "./panels.js";
 import { Record } from "./record.js";
-import { effortColour, setEffortBands, OVER_LIMIT, NO_MODEL, NO_VALUE } from "../effort.js";
+import { effortColour, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_MODEL, NO_VALUE } from "../effort.js";
+import { stringRun } from "../animate.js";
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -30,7 +31,20 @@ const W = {
   extra: { checks: null, audits: null, geo: null, map: null, mech: null },
   lastIdx: null,
   denseKey: null,
+  held: null, // TWIN-UI2: effort and iglidur pressures held across a sim's table end (effort.js holdRangeGaps)
 };
+
+// TWIN-UI2: what the windows colour at sample i: the payload's effort, or its held value across a sim's table end
+// (marked held_from), and the sample with its held iglidur pressures (basis "held"). Never a new number.
+function effAt(i) {
+  return W.held?.eff?.[i] || W.P?.effort?.samples?.[i] || null;
+}
+function shownSample(i) {
+  const s = W.P.samples[i];
+  const hs = W.held?.scalars?.[i];
+  if (!hs || !Object.values(hs).some((v) => v.basis === "held")) return s;
+  return { ...s, scalars: { ...s.scalars, ...hs } };
+}
 window.PX2WS = W;
 
 const rec = params.has("record");
@@ -176,14 +190,16 @@ function fillPhys() {
 function renderContour(i) {
   const el = $("ws-contour");
   if (!el || !W.P) return;
-  const eff = W.P.effort?.samples?.[i] || {};
+  const eff = effAt(i) || {};
+  const nHeld = Object.values(eff).filter((v) => v && typeof v.held_from === "number").length;
   const bands = Array.from({ length: BANDS }, (_, k) => `<i style="background:${effortColour((k + 0.5) / BANDS)}"></i>`).join("");
   const ticks = Array.from({ length: BANDS + 1 }, (_, k) => `<span>${(k / BANDS).toFixed(1)}</span>`).join("");
   const best = Object.entries(eff).filter(([, v]) => v && typeof v.u === "number").sort((a, b) => b[1].u - a[1].u)[0];
   el.innerHTML = `<div class="ct">Load / allowable (u)</div>
     <div class="cbar"><div class="cbands">${bands}</div><div class="cticks">${ticks}</div></div>
     <div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span><span><i class="sw" style="background:${NO_MODEL}"></i>no model</span><span><i class="sw" style="background:${NO_VALUE}"></i>no value now</span></div>
-    <div class="cmax">${best ? `max ${fmt(best[1].u, 2)} ${best[0].replace(/_/g, " ")}` : "no load value at this sample"}</div>`;
+    <div class="cmax">${best ? `max ${fmt(best[1].u, 2)} ${best[0].replace(/_/g, " ")}${typeof best[1].held_from === "number" ? " (held)" : ""}` : "no load value at this sample"}</div>
+    ${nHeld ? `<div class="cheld" title="The pose is a little past the end of a simulation's table (rear-stop over-travel): the payload has no load here, so each part keeps its last value. Never interpolated.">held: ${nHeld} part${nHeld > 1 ? "s" : ""} keep their colour from sample ${Math.max(...Object.values(eff).filter((v) => v && typeof v.held_from === "number").map((v) => v.held_from)) + 1} (outside the sim's table)</div>` : ""}`;
 }
 
 // ------------------------------------------------------------------ cursor: one payload sample everywhere
@@ -231,8 +247,8 @@ function cursorAll() {
     else pl.setCursor({ x: null, dim: u < pl.d.x0 ? "latch not loaded yet" : "string released: the latch carries no load" });
   }
   if (i !== null) {
-    const s = W.P.samples[i];
-    const eff = W.P.effort?.samples?.[i] || null;
+    const s = shownSample(i);
+    const eff = effAt(i);
     for (const k of ["trigger", "carriage", "pins", "cam", "link"]) if (W.sec[k]) W.sec[k].update(s, eff);
   }
   if (i !== W.lastIdx) {
@@ -283,7 +299,7 @@ function renderStatic() {
   if (!W.P) return;
   renderHead();
   const en = $("ws-energy");
-  if (en) renderEnergy(en, W.P, W.extra.checks);
+  if (en) renderEnergy(en, W.P, W.extra.checks, W.extra.mech);
   const mx = $("ws-matrix");
   if (mx && W.extra.map) renderMatrix(mx, W.extra.map, W.P, W.extra.checks, W.extra.audits);
   const sb = (W.P.point_results || []).find((x) => x.sim === "slider_beam");
@@ -330,6 +346,7 @@ function lightViewport() {
 // ------------------------------------------------------------------ wiring
 async function onPayload(P) {
   W.P = P;
+  W.held = holdRangeGaps(P);
   W.chs = readChannels(P);
   W.lastIdx = null;
   stripLanes();
@@ -378,11 +395,21 @@ async function boot() {
   for (let k = 0; k < 600 && !S.payload; k++) await new Promise((r) => setTimeout(r, 50));
   for (let k = 0; k < 600 && !(window.PX2V && window.PX2V.ready); k++) await new Promise((r) => setTimeout(r, 50));
   lightViewport();
+  // TWIN-UI2: the sliders' CAD cut (oblong outlines, as-built slots) and the strings' diameters (string spec)
+  let so = null;
+  try {
+    so = await getJSON(`/web/3d/twin/slider_outlines_${S.meshId}.json`);
+  } catch (err) {
+    console.warn(`TWIN-UI2: no slider outlines for mesh ${S.meshId} (${err}); the sections fall back to the preset's flat x across flats`);
+  }
+  W.extra.sliders = so;
+  const str = { primary: stringRun(S.stringSpec, "string_primary"), cable: stringRun(S.stringSpec, "cable_secondary") };
+  W.extra.strings = str;
   if (W.sec.trigger) {
     W.sec.trigger.layersNote = `CAD mesh ${S.meshId || ""}`;
-    W.sec.trigger.setGeometry(geo, trigLayers(), S.partmap?.string?.diameter_mm || 2.996);
+    W.sec.trigger.setGeometry(geo, trigLayers(), str.primary, mech, so);
   }
-  for (const k of ["carriage", "pins", "cam"]) if (W.sec[k]) W.sec[k].setGeometry(mech);
+  for (const k of ["carriage", "pins", "cam"]) if (W.sec[k]) W.sec[k].setGeometry(mech, so, str);
   if (S.payload && W.P !== S.payload) await onPayload(S.payload);
   else { fillStrip(); fillPhys(); renderStatic(); }
   cursorAll();

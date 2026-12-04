@@ -320,7 +320,25 @@ async function loadPartMap(id) {
   tubes.name = "tubes";
   scene.add(tubes);
   S.anim = new Animator({ map: S.partmap, byNode: S.byNode, group: tubes });
+  // TWIN-UI2: the strings' real diameters (data/string_spec.json through the API, or its marked placeholder)
+  try {
+    const r = await fetch("/api/twin/string_spec");
+    S.stringSpec = r.ok ? await r.json() : null;
+  } catch (_) {
+    S.stringSpec = null;
+  }
+  S.anim.setStringSpec(S.stringSpec);
   if (S.anim.missingNodes.length) S.errors.push(`part map nodes missing in the mesh: ${S.anim.missingNodes.join(", ")}`);
+}
+
+// TWIN-UI2: the drawn string diameters and where they come from (placeholder marked).
+function stringNote() {
+  const tb = Object.values(S.anim?.tubes || {});
+  const by = {};
+  for (const x of tb) by[x.role] = x;
+  const parts = Object.values(by).map((x) => `${x.role === "cable_secondary" ? "cable" : "string"} Ø${x.diameter.toFixed(2)} mm (CAD cord ${typeof x.cadDiameter === "number" ? x.cadDiameter.toFixed(2) : "?"})`);
+  const ph = tb.some((x) => x.placeholder);
+  return `${parts.join(", ")}${ph ? `, <b>placeholder</b>: ${esc(S.stringSpec?.source || "no string spec read")}` : `, from ${esc(S.stringSpec?.source || "?")}`}`;
 }
 
 // The mesh-set badge: which CAD export is drawn, and whether it is the build being simulated.
@@ -1330,7 +1348,7 @@ function finishRun() {
   if (S.anim && S.contract.kind === "v1") {
     const lbs = Object.values(S.anim.limbs);
     notes.push(`Geometry is the CAD export (Load pose) moved by the contract: ${Object.values(S.anim.rigid).filter((r) => r.animated).length} rigid parts by pose(u) ∘ cad_pose⁻¹ (part map ${S.partmap.mesh.id}), ` +
-      `${lbs.length} limbs bent onto the contract's centreline (clamped root static, straight tip on the limb-tip pose), CAD string bodies hidden and drawn as ${Object.keys(S.anim.tubes).length} tubes along the contract shapes. ` +
+      `${lbs.length} limbs bent onto the contract's centreline (clamped root static, straight tip on the limb-tip pose), CAD string bodies hidden and drawn as ${Object.keys(S.anim.tubes).length} tubes along the contract shapes (the sims' centrelines), ${stringNote()}. ` +
       `Poses the contract does not give are held from the last sample (amber on the timeline). Outlines are the CAD's.`);
   } else {
     notes.push(`Geometry is the CAD export, static in its exported pose (Load)${S.partmapError ? `: ${esc(S.partmapError)}` : ": the draft reader has no poses"}; overlays are drawn at simulated positions.`);
@@ -1968,7 +1986,7 @@ async function selftestAnim(res) {
     let dmax = 0;
     if (sh && tb.points && tb.points.length === sh.points_B.length) for (let k = 0; k < sh.points_B.length; k++) dmax = Math.max(dmax, Math.hypot(...[0, 1, 2].map((j) => tb.points[k][j] - sh.points_B[k][j])));
     else dmax = Infinity;
-    a.tubes[tb.sid] = { basis: tb.basis, shape_basis: sh?.basis ?? null, visible: tb.mesh.visible, dashed: tb.line.visible, translucent: tb.mesh.material.transparent === true, diameter_mm: tb.diameter, points_vs_shape_mm: dmax };
+    a.tubes[tb.sid] = { basis: tb.basis, shape_basis: sh?.basis ?? null, visible: tb.mesh.visible, dashed: tb.line.visible, translucent: tb.mesh.material.transparent === true, diameter_mm: tb.diameter, cad_diameter_mm: tb.cadDiameter, placeholder: tb.placeholder, points_vs_shape_mm: dmax };
   }
   const simB = (b) => b === "sim" || b === "derived";
   a.tubes_ok = Object.keys(a.tubes).length === 4 && Object.values(a.tubes).every((t) => t.visible && t.points_vs_shape_mm < 1e-9 && t.dashed === !simB(t.shape_basis) && t.translucent === !simB(t.shape_basis)) &&

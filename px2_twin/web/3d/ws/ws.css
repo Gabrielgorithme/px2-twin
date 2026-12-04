@@ -80,6 +80,7 @@ body.ws #force-tip { background: #fff; color: var(--fg); border: 1px solid var(-
 .ws-contour .cx span { display: flex; gap: 5px; align-items: center; }
 .ws-contour .sw { width: 12px; height: 10px; border: 1px solid #333; display: inline-block; }
 .ws-contour .cmax { margin-top: 5px; font-family: var(--mono); font-size: 10.5px; }
+.ws-contour .cheld { margin-top: 3px; font-size: 10px; color: #a86500; }
 .ws-readouts { position: absolute; left: 0; right: 0; bottom: 0; display: flex; background: rgba(255,255,255,.95); border-top: 1px solid var(--line); }
 .ro { flex: 1; padding: 3px 8px 3px; border-right: 1px solid var(--line2); min-width: 0; }
 .ro:last-child { border-right: 0; }
@@ -100,7 +101,8 @@ body.ws #notes div { color: var(--fg); }
 body.ws .pi-name { color: var(--acc); }
 
 /* ------------------------------------------------------------ energy and validation windows */
-.win-energy, .win-matrix { overflow: hidden; }
+.win-matrix { overflow: hidden; }
+.win-energy { overflow: hidden auto; } /* SLIDE-CHK: the slider cross-check table below the shot table scrolls when the window is short */
 .win-energy > *:not(.wshead), .win-matrix > *:not(.wshead) { margin-left: 8px; margin-right: 8px; }
 .ebar { display: flex; height: 12px; margin-top: 6px; border: 1px solid #333; gap: 0; }
 .ebar .seg { display: block; border-right: 1px solid #fff; }

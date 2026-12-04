@@ -9,6 +9,7 @@ from typing import Any, Literal
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -67,6 +68,12 @@ class SweepRequest(BaseModel):
 
 @app.get("/")
 def index():
+    """The front page is the TWIN-UI workstation (Gabriel, 12-04); the 2D panels moved to /panels."""
+    return RedirectResponse(url="/web/3d/ws.html")
+
+
+@app.get("/panels")
+def panels():
     index_path = WEB_DIR / "index.html"
     if not index_path.exists():
         raise HTTPException(status_code=404, detail="Web UI not found")
@@ -237,6 +244,15 @@ def twin_mechanism_geometry(build: str = "p2_pick"):
                                                       "progress": exc.progress, "retry_after_s": 2})
     except FileNotFoundError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/twin/string_spec")
+def twin_string_spec():
+    """TWIN-UI2: the strings' drawn diameters and centreline offsets (data/string_spec.json, STR-SIZE), or the marked
+    Ø2.0 placeholder while the file is absent. One reader: px2_twin.twin.string_spec."""
+    from px2_twin.twin.string_spec import string_spec
+
+    return string_spec()
 
 
 @app.get("/api/twin/audits")

@@ -17,10 +17,23 @@ const PARTS = [
   ["recontact_loss_J", "string re-contact", "#c3c8cf"],
 ];
 
-export function renderEnergy(el, P, checks) {
+// SLIDE-CHK: the iglidur sliders' two models at slider_beam's pose (mechanism_geometry slider_beam.per_slider), shown
+// like the shot's: per slider, the twin (drawn pins), the bench page's engine on the same inputs, slider_beam (3.0 rear
+// pin), and the differences. Copies only.
+export function sliderCrossTable(ps) {
+  if (!ps || !ps.cross_check) return "";
+  const pc = (v) => (typeof v === "number" ? `${v > 0 ? "+" : ""}${fmt(v, 1)} %` : "—");
+  const rows = ps.cross_check.map((c) => `<tr><td title="${esc(c.cad_part)}">${esc(c.id.replace("_slider_", " "))}</td><td class="num">${fmt(c.twin_p_peak_MPa, 2)}</td><td class="num">${fmt(c.bench_p_peak_MPa, 2)}</td><td class="num">${pc(c.bench_diff_peak_pct)}</td><td class="num">${fmt(c.slider_beam_p_peak_MPa, 2)}</td><td class="num">${pc(c.slider_beam_diff_peak_pct)}</td></tr>`).join("");
+  const w = ps.worst?.overtravel_points || ps.worst?.hook_points || ps.worst?.points;
+  return `<div class="wshead sub0">Two models, one slider <span class="muted">· peak flank MPa, ${esc(ps.cross_check_at.split(",")[0])}</span></div>
+    <table class="xtab"><tr><th></th><th>twin</th><th>bench</th><th>diff.</th><th>slider_beam</th><th>diff.</th></tr>${rows}</table>
+    <div class="xnote">twin: rear pin D${fmt(ps.rear_pin_d_mm, 1)} as drawn; bench page engine on the same inputs; slider_beam: D${fmt(ps.front_pin_d_mm, 1)} on both pins${w ? `<br>worst over the stroke ${fmt(w.p_peak_MPa, 1)} MPa (${esc(w.id)}), limit ${fmt(ps.static_limit_MPa, 0)}; pv up to ${fmt(w.pv_max_MPa_mps, 2)} MPa m/s at an assumed ${fmt(ps.speed_mps, 2)} m/s vs igus ${fmt(ps.pv_limit_MPa_mps, 2)} (continuous, dry)` : ""}</div>`;
+}
+
+export function renderEnergy(el, P, checks, mech) {
   const row = P.shot?.row;
   if (!row || !row.exit_partition_J) {
-    el.innerHTML = `<div class="wshead">Where the shot energy goes</div><div class="muted">no shot in this answer${P.shot?.mode === "dry_fire" ? " (dry fire: no bolt, the split is given for bolt shots only)" : ""}</div>`;
+    el.innerHTML = `<div class="wshead">Where the shot energy goes</div><div class="muted">no shot in this answer${P.shot?.mode === "dry_fire" ? " (dry fire: no bolt, the split is given for bolt shots only)" : ""}</div>${sliderCrossTable(mech?.slider_beam?.per_slider)}`;
     return;
   }
   const part = row.exit_partition_J;
@@ -51,6 +64,7 @@ export function renderEnergy(el, P, checks) {
     <div class="xnote">${cxb ? `check: speeds agree within ${fmt(cxb.limit, 0)} % ${st(cxb)}` : ""}<br>
     energy kept to ${row.energy_residual_max_J.toExponential(1)} J over the run ${cen ? `(limit ${fmt(cen.limit, 3)} J) ${st(cen)}` : ""}<br>
     bolt gets ${fmt(row.KE_bolt_J, 2)} J = ${fmt(100 * row.efficiency, 1)} % of E shot${floor ? `; the 11 J floor check still uses an assumed 65 %: ${fmt(floor.value, 2)} J ${st(floor)}` : ""}</div>
+    ${sliderCrossTable(mech?.slider_beam?.per_slider)}
    </div>
   </div>`;
 }

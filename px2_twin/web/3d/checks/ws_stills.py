@@ -6,7 +6,8 @@ the hero stills and the self-review. Reuses render_checks' browser plumbing (qui
 
 A shot is ``name:query@where``: ``query`` is added to ``ws.html?build=p2_pick&``; ``where`` is ``sample:<i>`` (a payload
 sample index), ``u:<u>`` or ``phase:<key>:<k>`` (k-th sample of a phase, negative from the end). Optional
-``|js:<expression>`` runs after the cursor is placed (camera presets, selections). Size: ``--size 1920x1080``.
+``|js:<expression>`` runs after the cursor is placed (camera presets, selections); an optional trailing
+``|crop:<css selector>`` saves only that element (TWIN-UI2 before/after pictures of one window). Size: ``--size 1920x1080``.
 """
 
 from __future__ import annotations
@@ -26,10 +27,13 @@ from render_checks import BROWSERS, QUIET_FLAGS, REPO, wait_http  # noqa: E402
 def parse_shot(spec: str) -> dict:
     name, rest = spec.split(":", 1)
     js = None
+    crop = None
+    if "|crop:" in rest:
+        rest, crop = rest.split("|crop:", 1)
     if "|js:" in rest:
         rest, js = rest.split("|js:", 1)
     query, where = (rest.split("@", 1) + [""])[:2]
-    return {"name": name, "query": query.strip('"'), "where": where, "js": js}
+    return {"name": name, "query": query.strip('"'), "where": where, "js": js, "crop": crop}
 
 
 def place_js(where: str) -> str:
@@ -89,7 +93,15 @@ def main(argv=None) -> int:
             time.sleep(a.settle)
             c.js("PX2V.draw(), true")
             path = out / f"{sh['name']}.png"
-            c.shot(path)
+            if sh["crop"]:  # one element only, at the device scale
+                import base64
+
+                r = c.js(f"(()=>{{const b=document.querySelector({json.dumps(sh['crop'])}).getBoundingClientRect();return {{x:b.left,y:b.top,width:b.width,height:b.height}}}})()")
+                time.sleep(0.4)
+                data = c.call("Page.captureScreenshot", format="png", clip={**r, "scale": 1})["data"]
+                path.write_bytes(base64.b64decode(data))
+            else:
+                c.shot(path)
             errs = c.js("(PX2V.S.consoleErrors||[]).slice(-5)")
             info = c.js("({u: PX2V.S.u, sample: PX2V.sampleIndex()})")
             results.append({"shot": sh["name"], "file": str(path), "bytes": path.stat().st_size, **info, "errors": errs})

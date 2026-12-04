@@ -1,0 +1,570 @@
+{
+ "task": "STR-SIZE",
+ "date": "2026-12-04",
+ "label": "assumed (material data cited or typical) / loads simulated (BAL-04)",
+ "source": "docs/strings/str_size.py; docs/handoffs/STR-SIZE.md",
+ "materials": {
+  "string": {
+   "name": "BCY Dynaflight 97",
+   "fibre": "100 % Dyneema SK75 (BCY Bowstring.php)",
+   "ft_per_lb_waxed": 6700,
+   "g_per_m_per_strand": 0.2221,
+   "strand_break_N": 556.0,
+   "strand_break_label": "retailer figure (Lancaster Archery, 125 lb); BCY: 'no longer published'",
+   "strand_EA_kN": [
+    12.16,
+    17.02,
+    20.67
+   ],
+   "strand_EA_label": "typical (SK75 116 GPa x 0.50/0.70/0.85 of fibre modulus kept in a twisted string), not published",
+   "strand_diameter": "not published (BCY: strands are flat); bundle diameter from mass and packing (0.75, 0.82, 0.9) (typical)"
+  },
+  "servings": {
+   "halo_017": {
+    "d_mm": 0.432,
+    "break_N": 334,
+    "g_per_m": 0.2126,
+    "source": "BCY Serving.php"
+   },
+   "halo_030": {
+    "d_mm": 0.762,
+    "break_N": 956,
+    "g_per_m": 0.5222,
+    "source": "BCY Serving.php / Crossbow.php"
+   }
+  }
+ },
+ "rules": {
+  "eta_assembly": 0.75,
+  "bend_eff": "1 - 0.5/sqrt(D/d), 0.50 below D/d 1 (typical)",
+  "sf_shot_min": 2.5,
+  "sf_dry_min": 1.5,
+  "creep_static_max": 0.1,
+  "load_scaling": "BAL-04 x E40/35 (1.143) x knob (b) energy (1.051)"
+ },
+ "twin": {
+  "EA_kN": 222.5,
+  "EA_range_kN": [
+   158.9,
+   270.2
+  ],
+  "note": "single EA for shot_dynamics (k = EA/(Lp + r^2 Ls)), primary and cable in series at brace (Lp 230.573, Ls 167.562, r 2.5319); cam dry-fire limit 266.0 kN (TENS-OPT, E35)"
+ },
+ "runs": [
+  {
+   "id": "primary",
+   "count": 1,
+   "strands": 10,
+   "construction": "endless, two end loops",
+   "tension_symbol": "Tp",
+   "governing_case": "dry fire at the string's own upper EA, E40 (cam R4.0 primary post, groove 3.0, bottom R2.5)",
+   "loads_N": {
+    "static_rear_stop_E40": 213,
+    "shot154_E40": 797,
+    "dry_E40_EAnom": 854,
+    "dry_E40_EAhi": 965,
+    "dry_E40_EA1200": 2317
+   },
+   "raw_strand_sum_N": 5560,
+   "creep_fraction_static": 0.0384,
+   "worst": {
+    "shot154_E40": {
+     "seat": "bolt nock tang rear round R1.25",
+     "sf": 2.95
+    },
+    "dry_E40_EAhi": {
+     "seat": "cam R4.0 primary post, groove 3.0, bottom R2.5",
+     "sf": 3.2
+    }
+   },
+   "d_bare_mm": 1.895,
+   "d_bare_band_mm": [
+    1.809,
+    1.895,
+    1.982
+   ],
+   "d_served_mm": {
+    "centre": 2.673,
+    "end": 2.673,
+    "loop": 2.117
+   },
+   "d_served_band_mm": {
+    "centre": [
+     2.5,
+     2.673,
+     2.845
+    ],
+    "end": [
+     2.5,
+     2.673,
+     2.845
+    ],
+    "loop": [
+     1.97,
+     2.117,
+     2.265
+    ]
+   },
+   "serving_by_zone": {
+    "centre": "halo_017",
+    "end": "halo_017",
+    "loop": "halo_017"
+   },
+   "mass_g_per_m": {
+    "bare": 2.221,
+    "served_centre": 5.821,
+    "served_end": 5.821,
+    "served_loop_per_leg": 3.851
+   },
+   "EA_kN": 170.2,
+   "EA_range_kN": [
+    121.6,
+    206.7
+   ],
+   "centreline_offset_mm": {
+    "bolt nock tang rear round R1.25": 1.336,
+    "NutV2 string groove r2.25 (concave) / R0.5 claw roll-out": 1.336,
+    "carriage hook notch R1.5 (sharp plate edge at |y| 10)": 1.336,
+    "cam primary track (R8 hub, R6, R33, R10), groove 3.0 x 1.5": 1.336,
+    "cam R4.0 primary post, groove 3.0, bottom R2.5": 1.059
+   },
+   "build": {
+    "half_centre_to_throat_mm": 264.63,
+    "half_twin_pitch_mm": 265.42,
+    "track_correction_mm": -0.79,
+    "throat_to_throat_mm": 529.27,
+    "eye_loop_mm": 36.24,
+    "eye_loop_twin_mm": 37.91,
+    "with_both_eyes_mm": 601.76,
+    "throat_from_post_centre_mm": 12.0,
+    "turns_on_jig": 5,
+    "tolerance": "build 0 to +2 mm long per half, never short; twist to length (STR-03 section 8)",
+    "servings": [
+     {
+      "what": "centre",
+      "thread": "Halo .017",
+      "length_mm": 100,
+      "where": "centred on the string centre, +-50 mm: nock, NutV2 claws (|y| <= 3.4), carriage hooks (|y| 8.1-10.0)"
+     },
+     {
+      "what": "end, each side",
+      "thread": "Halo .017",
+      "length_mm": 139,
+      "where": "from the eye throat over the tail, R10 and the whole cam track, to 10 mm past the brace tangent point (throat -> brace tangent 128.7 mm)"
+     },
+     {
+      "what": "eye loop, each end",
+      "thread": "Halo .017",
+      "length_mm": 36,
+      "where": "the whole loop round the R4.0 post, legs served separately before closing the throat"
+     }
+    ],
+    "bare_between_servings_mm_per_half": 76.7
+   },
+   "seats": [
+    {
+     "seat": "bolt nock tang rear round R1.25",
+     "zone": "centre",
+     "serving": "halo_017",
+     "strands_at_seat": 10,
+     "d_bundle_mm": 1.895,
+     "D_over_d": 1.32,
+     "bend_eff": 0.565,
+     "strength_N": 2355,
+     "d_served_band_mm": [
+      2.5,
+      2.673,
+      2.845
+     ],
+     "offset_mm": 1.336,
+     "offset_band_mm": [
+      1.25,
+      1.423
+     ],
+     "twin_offset_mm": 1.5,
+     "loads_N": {
+      "shot154_E40": 797,
+      "static_rear_stop_E40": 213
+     },
+     "sf": {
+      "shot154_E40": 2.95,
+      "static_rear_stop_E40": 11.03
+     },
+     "fit": null
+    },
+    {
+     "seat": "NutV2 string groove r2.25 (concave) / R0.5 claw roll-out",
+     "zone": "centre",
+     "serving": "halo_017",
+     "strands_at_seat": 10,
+     "d_bundle_mm": 1.895,
+     "D_over_d": 0.53,
+     "bend_eff": 0.5,
+     "strength_N": 2085,
+     "d_served_band_mm": [
+      2.5,
+      2.673,
+      2.845
+     ],
+     "offset_mm": 1.336,
+     "offset_band_mm": [
+      1.25,
+      1.423
+     ],
+     "twin_offset_mm": 1.5,
+     "loads_N": {
+      "static_rear_stop_E40": 213
+     },
+     "sf": {
+      "static_rear_stop_E40": 9.77
+     },
+     "fit": {
+      "width_mm": 4.5,
+      "d_max_mm": 2.845,
+      "clearance_worst_mm": 1.655,
+      "result": "PASS"
+     }
+    },
+    {
+     "seat": "carriage hook notch R1.5 (sharp plate edge at |y| 10)",
+     "zone": "centre",
+     "serving": "halo_017",
+     "strands_at_seat": 10,
+     "d_bundle_mm": 1.895,
+     "D_over_d": 0.0,
+     "bend_eff": 0.5,
+     "strength_N": 2085,
+     "d_served_band_mm": [
+      2.5,
+      2.673,
+      2.845
+     ],
+     "offset_mm": 1.336,
+     "offset_band_mm": [
+      1.25,
+      1.423
+     ],
+     "twin_offset_mm": 1.5,
+     "loads_N": {
+      "static_rear_stop_E40": 213
+     },
+     "sf": {
+      "static_rear_stop_E40": 9.77
+     },
+     "fit": {
+      "width_mm": 3.0,
+      "d_max_mm": 2.845,
+      "clearance_worst_mm": 0.155,
+      "result": "PASS"
+     }
+    },
+    {
+     "seat": "cam primary track (R8 hub, R6, R33, R10), groove 3.0 x 1.5",
+     "zone": "end",
+     "serving": "halo_017",
+     "strands_at_seat": 10,
+     "d_bundle_mm": 1.895,
+     "D_over_d": 4.75,
+     "bend_eff": 0.771,
+     "strength_N": 3213,
+     "d_served_band_mm": [
+      2.5,
+      2.673,
+      2.845
+     ],
+     "offset_mm": 1.336,
+     "offset_band_mm": [
+      1.25,
+      1.423
+     ],
+     "twin_offset_mm": 1.5,
+     "loads_N": {
+      "shot154_E40": 797,
+      "dry_E40_EAhi": 965,
+      "dry_E40_EA1200": 2317,
+      "static_rear_stop_E40": 213
+     },
+     "sf": {
+      "shot154_E40": 4.03,
+      "dry_E40_EAhi": 3.33,
+      "dry_E40_EA1200": 1.39,
+      "static_rear_stop_E40": 15.05
+     },
+     "fit": {
+      "width_mm": 3.0,
+      "d_max_mm": 2.845,
+      "clearance_worst_mm": 0.155,
+      "result": "PASS"
+     }
+    },
+    {
+     "seat": "cam R4.0 primary post, groove 3.0, bottom R2.5",
+     "zone": "loop",
+     "serving": "halo_017",
+     "strands_at_seat": 5,
+     "d_bundle_mm": 1.34,
+     "D_over_d": 3.73,
+     "bend_eff": 0.741,
+     "strength_N": 3091,
+     "d_served_band_mm": [
+      1.97,
+      2.117,
+      2.265
+     ],
+     "offset_mm": 1.059,
+     "offset_band_mm": [
+      0.985,
+      1.132
+     ],
+     "twin_offset_mm": 1.5,
+     "loads_N": {
+      "shot154_E40": 797,
+      "dry_E40_EAhi": 965,
+      "dry_E40_EA1200": 2317,
+      "static_rear_stop_E40": 213
+     },
+     "sf": {
+      "shot154_E40": 3.88,
+      "dry_E40_EAhi": 3.2,
+      "dry_E40_EA1200": 1.33,
+      "static_rear_stop_E40": 14.48
+     },
+     "fit": {
+      "width_mm": 3.0,
+      "d_max_mm": 2.265,
+      "clearance_worst_mm": 0.735,
+      "result": "PASS"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cable",
+   "count": 2,
+   "strands": 14,
+   "construction": "endless, two end loops",
+   "tension_symbol": "Ts",
+   "governing_case": "dry fire at the string's own upper EA, E40 (CableKnob groove, floor R6, z 18-22 (4.0 wide))",
+   "loads_N": {
+    "static_rear_stop_E40": 640,
+    "shot154_E40": 1541,
+    "dry_E40_EAnom": 1657,
+    "dry_E40_EAhi": 1866,
+    "dry_E40_EA1200": 4432
+   },
+   "raw_strand_sum_N": 7784,
+   "creep_fraction_static": 0.0822,
+   "worst": {
+    "shot154_E40": {
+     "seat": "CableKnob groove, floor R6, z 18-22 (4.0 wide)",
+     "sf": 3.1
+    },
+    "dry_E40_EAhi": {
+     "seat": "CableKnob groove, floor R6, z 18-22 (4.0 wide)",
+     "sf": 2.56
+    }
+   },
+   "d_bare_mm": 2.243,
+   "d_bare_band_mm": [
+    2.141,
+    2.243,
+    2.345
+   ],
+   "d_served_mm": {
+    "body": 2.243,
+    "loop_cam": 2.363,
+    "loop_knob": 2.957
+   },
+   "d_served_band_mm": {
+    "body": [
+     2.141,
+     2.243,
+     2.345
+    ],
+    "loop_cam": [
+     2.205,
+     2.363,
+     2.522
+    ],
+    "loop_knob": [
+     2.733,
+     2.957,
+     3.182
+    ]
+   },
+   "serving_by_zone": {
+    "body": null,
+    "loop_cam": "halo_017",
+    "loop_knob": "halo_030"
+   },
+   "mass_g_per_m": {
+    "bare": 3.11,
+    "served_loop_cam_per_leg": 4.676,
+    "served_loop_knob_per_leg": 6.609
+   },
+   "EA_kN": 238.3,
+   "EA_range_kN": [
+    170.2,
+    289.3
+   ],
+   "centreline_offset_mm": {
+    "cam R11 cable disc, groove 3.0 x 1.5": 1.121,
+    "cam H1 boss R8 pitch (bottom R6.5), groove 3.0; \u00d86.97 hole inside": 1.182,
+    "CableKnob groove, floor R6, z 18-22 (4.0 wide)": 1.479
+   },
+   "build": {
+    "knob_centre_to_cam_throat_mm": 165.32,
+    "twin_pitch_mm": 165.58,
+    "R11_correction_brace_mm": -0.26,
+    "R11_correction_full_draw_mm": -0.85,
+    "R11_effective_radius_mm": 10.621,
+    "cam_eye_loop_mm": 53.24,
+    "cam_eye_loop_twin_mm": 54.7,
+    "knob_eye_loop_mm": 55.59,
+    "knob_eye_loop_twin_mm": 55.69,
+    "turns_on_jig": 7,
+    "tolerance": "build 0 to +2 mm long, take up at the Tensioner dial (TENS-OPT (b): 0.77 mm of cable per mm of slot)",
+    "servings": [
+     {
+      "what": "cam eye loop (H1)",
+      "thread": "Halo .017",
+      "length_mm": 53,
+      "where": "the whole loop round the H1 boss"
+     },
+     {
+      "what": "knob eye loop",
+      "thread": "Halo .030",
+      "length_mm": 56,
+      "where": "the whole loop round the CableKnob"
+     },
+     {
+      "what": "throat bindings",
+      "thread": "Halo .017",
+      "length_mm": 5,
+      "where": "5 mm over each throat where the two legs join (not in a groove)"
+     }
+    ],
+    "body": "bare from throat to throat: the R11 disc groove takes 2.24 mm bare, a served body (3.02) would not fit"
+   },
+   "seats": [
+    {
+     "seat": "cam R11 cable disc, groove 3.0 x 1.5",
+     "zone": "body",
+     "serving": null,
+     "strands_at_seat": 14,
+     "d_bundle_mm": 2.243,
+     "D_over_d": 8.47,
+     "bend_eff": 0.828,
+     "strength_N": 4835,
+     "d_served_band_mm": [
+      2.141,
+      2.243,
+      2.345
+     ],
+     "offset_mm": 1.121,
+     "offset_band_mm": [
+      1.07,
+      1.172
+     ],
+     "twin_offset_mm": 1.5,
+     "loads_N": {
+      "shot154_E40": 1541,
+      "dry_E40_EAhi": 1866,
+      "dry_E40_EA1200": 4432,
+      "static_rear_stop_E40": 640
+     },
+     "sf": {
+      "shot154_E40": 3.14,
+      "dry_E40_EAhi": 2.59,
+      "dry_E40_EA1200": 1.09,
+      "static_rear_stop_E40": 7.56
+     },
+     "fit": {
+      "width_mm": 3.0,
+      "d_max_mm": 2.345,
+      "clearance_worst_mm": 0.655,
+      "result": "PASS"
+     }
+    },
+    {
+     "seat": "cam H1 boss R8 pitch (bottom R6.5), groove 3.0; \u00d86.97 hole inside",
+     "zone": "loop_cam",
+     "serving": "halo_017",
+     "strands_at_seat": 7,
+     "d_bundle_mm": 1.586,
+     "D_over_d": 8.2,
+     "bend_eff": 0.825,
+     "strength_N": 4819,
+     "d_served_band_mm": [
+      2.205,
+      2.363,
+      2.522
+     ],
+     "offset_mm": 1.182,
+     "offset_band_mm": [
+      1.102,
+      1.261
+     ],
+     "twin_offset_mm": 1.5,
+     "loads_N": {
+      "shot154_E40": 1541,
+      "dry_E40_EAhi": 1866,
+      "dry_E40_EA1200": 4432,
+      "static_rear_stop_E40": 640
+     },
+     "sf": {
+      "shot154_E40": 3.13,
+      "dry_E40_EAhi": 2.58,
+      "dry_E40_EA1200": 1.09,
+      "static_rear_stop_E40": 7.53
+     },
+     "fit": {
+      "width_mm": 3.0,
+      "d_max_mm": 2.522,
+      "clearance_worst_mm": 0.478,
+      "result": "PASS"
+     }
+    },
+    {
+     "seat": "CableKnob groove, floor R6, z 18-22 (4.0 wide)",
+     "zone": "loop_knob",
+     "serving": "halo_030",
+     "strands_at_seat": 7,
+     "d_bundle_mm": 1.586,
+     "D_over_d": 7.57,
+     "bend_eff": 0.818,
+     "strength_N": 4777,
+     "d_served_band_mm": [
+      2.733,
+      2.957,
+      3.182
+     ],
+     "offset_mm": 1.479,
+     "offset_band_mm": [
+      1.366,
+      1.591
+     ],
+     "twin_offset_mm": 1.5,
+     "loads_N": {
+      "shot154_E40": 1541,
+      "dry_E40_EAhi": 1866,
+      "dry_E40_EA1200": 4432,
+      "static_rear_stop_E40": 640
+     },
+     "sf": {
+      "shot154_E40": 3.1,
+      "dry_E40_EAhi": 2.56,
+      "dry_E40_EA1200": 1.08,
+      "static_rear_stop_E40": 7.46
+     },
+     "fit": {
+      "width_mm": 4.0,
+      "d_max_mm": 3.182,
+      "clearance_worst_mm": 0.818,
+      "result": "PASS"
+     }
+    }
+   ]
+  }
+ ]
+}

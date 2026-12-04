@@ -174,7 +174,9 @@ def test_twin4_untouched_and_hand_parts_added():
         assert both[part]["u"] == v["u"] and both[part]["governing_row"] == v["governing_row"]
     assert set(both) - set(old) == {"midarm", "lever", "slotted_body_plates", "trigger_pins"}
     assert len(all_rows()) == len(load_rows()) + len(ROWS)
-    assert both["lever"]["governing_row"] == "crank_pin_bending_alloy_steel"
+    # TWIN-CHK item 3: run2/DESIGN_LOCK.md section 4 (12-04 06:45) makes the Ø3 dowels hardened ISO 8734 (1300 MPa);
+    # the library-steel rows (620.4 MPa) are kept as inactive reference rows, so the dowel row governs the lever.
+    assert both["lever"]["governing_row"] == "crank_pin_bending_dowel"
 
 
 def test_grey_list_with_hand_rows():

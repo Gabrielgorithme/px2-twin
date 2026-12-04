@@ -153,7 +153,9 @@ def test_served_by_existing_app():
                 "/web/3d/vendor/three/three.module.min.js", "/web/3d/meshes/index.json",
                 f"/web/3d/meshes/{MESH_ID}/parts.json", f"/web/3d/meshes/{MESH_ID}/px2.glb"):
         assert c.get(url).status_code == 200, url
-    main = c.get("/").text
+    # The front page opens the TWIN-UI workstation (Gabriel 12-04); the 2D panels moved to /panels.
+    assert "workstation" in c.get("/").text
+    main = c.get("/panels").text
     assert 'id="btn-view-3d"' in main and "/web/3d/index.html" in main
     assert 'id="cv-top-xy"' in main and 'id="cv-latch-xz"' in main, "2D panels must stay"
     idx = c.get("/web/3d/meshes/index.json").json()

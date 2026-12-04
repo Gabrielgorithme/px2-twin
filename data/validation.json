@@ -2,7 +2,7 @@
  "schema": 1,
  "about": "CORE-05 validation registry: per sim, the passed audits that cover each file of its code (package and imported px2_twin modules) and the CAD they ran on; audits newest merge first. 'audited' is not 'validated' (physical test). Regenerate: python -m px2_twin.core.validation seed; see docs/core/validation.md.",
  "generated_from": {
-  "ref": "d2995f31f6ed11a79ccb8963944083c448039bd8",
+  "ref": "ef88e8517cdadfc69d97d3a84f1c2c2b9c33aa57",
   "states": "ops/state/*.json (state done)",
   "audits": "ops/audits/<task>.<n>.md (PASS)",
   "board": "ops/BOARD.json (lanes.<lane>.owns, tasks[].audits_sims)"
@@ -214,12 +214,34 @@
     "px2_twin/sims/shot_dynamics/model.py": {
      "sha256": null,
      "task": null,
+     "open": "last changed by d86ca705 merge BAL-05 (audited), which is not an audited commit covering this sim",
      "via": "import"
     }
    }
   },
   "carriage_statics": {
    "audits": [
+    {
+     "task": "TWIN-1B",
+     "audit_report": "ops/audits/TWIN-1B.1.md",
+     "commit": "ae1dba0bd8ea97d9e3589a7ff9b91fb65ab909e4",
+     "merged_as": "8671be8de6fd9da53c644a6c1f4bdfd84e2ef2c6",
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
+     "task": "TRIG-22",
+     "audit_report": "ops/audits/TRIG-22.1.md",
+     "commit": "cbb310ec819fd9478ec7f3c05d20d6a2d6afc6b7",
+     "merged_as": "17ba75708b90e34afa5c06ca7ce5ecdf38776090",
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
+     "task": "STR-16",
+     "audit_report": "ops/audits/STR-16.1.md",
+     "commit": "4d52e519a7bea35be1c8a2e7f5bcdd4959d1b3c1",
+     "merged_as": "2da2a5656d95b9edb13a636478630e7be3146e1a",
+     "credited_by": "run2: its audited branch changed these files"
+    },
     {
      "task": "STR-15",
      "audit_report": "ops/audits/STR-15.1.md",
@@ -253,6 +275,22 @@
      "sha256": "27ee12640c9232ad63cf746fe4ec23c7e886859002c3c236a690980c36fc3b5b",
      "task": "STR-15"
     },
+    "px2_twin/sims/carriage_statics/fe_tet10.py": {
+     "sha256": "59956364e417fa2c0b3ef33e7e6b232afef20ee38e91204cabedbbe6a7540cd8",
+     "task": "STR-16"
+    },
+    "px2_twin/sims/carriage_statics/plate_notch_fe.py": {
+     "sha256": "c0987b69ae3ea6812883b40e9f7b02347cd0693ea1c2def1ad10500075ecf71c",
+     "task": "STR-16"
+    },
+    "px2_twin/sims/carriage_statics/plate_notch_geom.py": {
+     "sha256": "bd56799416e6a7ff46cbd92a444db3f0b9388b491eb54f7247e0db158206aefe",
+     "task": "STR-16"
+    },
+    "px2_twin/sims/carriage_statics/plate_notch_round.py": {
+     "sha256": "0df5933bbe817e8e69d5695b4ca319bf491000c687a3467bb703b39b29841b10",
+     "task": "STR-16"
+    },
     "px2_twin/sims/carriage_statics/rear_stop_study.py": {
      "sha256": "2daed16404f301b72464a65a6fedf692341f80b05f5a66d67be91c6576e6968d",
      "task": "STR-15"
@@ -264,6 +302,10 @@
     "px2_twin/sims/carriage_statics/sim.py": {
      "sha256": "000f09b5f0c2854a83da3409101e0e1337a46606ae7412a45bedb91b5cf134a6",
      "task": "STR-15"
+    },
+    "px2_twin/sims/carriage_statics/test_plate_notch_fe.py": {
+     "sha256": "c7629129c861d4ebb359020f181efc4ca7e82ea2a6b4636b93ecfb20db2c17ed",
+     "task": "STR-16"
     },
     "px2_twin/sims/carriage_statics/test_rear_stop.py": {
      "sha256": "45238b7dd9456553318788a1b65e7913b749fa9acd86621b7984549a4f87e645",
@@ -303,20 +345,47 @@
      "task": "STR-15",
      "via": "import"
     },
+    "px2_twin/sims/slider_beam/path.py": {
+     "sha256": "9980a25fa7224b693f7fd9255c39ee4b3f106755b3b4bc49b91a572375e7c6a4",
+     "task": "TRIG-22",
+     "via": "import"
+    },
+    "px2_twin/sims/slider_beam/pathmax.py": {
+     "sha256": "87c2af4e480062f0328a8a450ecb981d19a7d6653dc22990e48c5421aa9331a3",
+     "task": "TRIG-22",
+     "via": "import"
+    },
+    "px2_twin/sims/slider_beam/rear_pin.py": {
+     "sha256": "d287b6de5456505c3eafa70a14c530ed77ce25d25e08d139f1bf73f28d2452d7",
+     "task": "TRIG-22",
+     "via": "import"
+    },
     "px2_twin/sims/slider_beam/schema.py": {
-     "sha256": "47fb42fbdc109dd2993c747fa65858ff8588bf2cb601f8beb45d837720eee538",
-     "task": "STR-15",
+     "sha256": "0f3d76faf82a7c3b114a85c3dc21bcd5a1e1f527f3a476780b861cd529b8bb32",
+     "task": "TRIG-22",
      "via": "import"
     },
     "px2_twin/sims/slider_beam/sim.py": {
-     "sha256": "9e5a3bb2e78f869e28715fbe3024a6489c7e8f5e812b7e30be6f0af2b6b5ca70",
-     "task": "STR-15",
+     "sha256": "69cf21e3b7b3c5dc351d1e34cbb959aff3996a26c286d67727a716fa76f7d394",
+     "task": "TWIN-1B",
+     "via": "import"
+    },
+    "px2_twin/sims/slider_beam/trig22.py": {
+     "sha256": "0d5ea5e2444e827691ec95aae96da52a6564e6a9d5bf24b1208c0e0b144b9b12",
+     "task": "TWIN-1B",
      "via": "import"
     }
    }
   },
   "draw_force": {
    "audits": [
+    {
+     "task": "STR-08",
+     "audit_report": "ops/audits/STR-08.2.md",
+     "commit": "72b99465a0463a2f63dbcd9d2db7398036710731",
+     "merged_as": "c94c3267906485ba868163f6318c6bb5943e98cf",
+     "credited_by": "run2: its audited branch changed these files"
+    },
     {
      "task": "STR-12",
      "audit_report": "ops/audits/STR-12.4.md",
@@ -341,16 +410,16 @@
      "task": "STR-12"
     },
     "px2_twin/sims/draw_force/root.py": {
-     "sha256": "977e941e20013ea5e4ab6ea889dd3af3cc096167ceafcaea99c250f019edc2c0",
-     "task": "STR-12"
+     "sha256": "8bf801ba1e8837748260e4cb89b3ea6f0451e246e01ac2bb66fa2a1966d0094e",
+     "task": "STR-08"
     },
     "px2_twin/sims/draw_force/schema.py": {
      "sha256": "ed3fdf3681939caf8f8ed5a9f1b518ecfb57bea4b6a16b6a338bd78862fa12db",
      "task": "STR-12"
     },
     "px2_twin/sims/draw_force/sim.py": {
-     "sha256": "1141a96da2f22e64f66d3bcd0c20d2e0968c210951c97b9be8aaa5f3e743d8d2",
-     "task": "STR-12"
+     "sha256": "b4ed5c66c40827d01bc815f2ad8e6df1eca97f1f9a006dca5db5e90bed25f662",
+     "task": "STR-08"
     },
     "px2_twin/sims/draw_force/test_hook_points.py": {
      "sha256": "ae9967704caf8ba89d96583e709faec116cbaf4b9a871e9bbe156dfaa05efcda",
@@ -407,10 +476,38 @@
   "latch_contact": {
    "audits": [
     {
+     "task": "TWIN-1B",
+     "audit_report": "ops/audits/TWIN-1B.1.md",
+     "commit": "ae1dba0bd8ea97d9e3589a7ff9b91fb65ab909e4",
+     "merged_as": "8671be8de6fd9da53c644a6c1f4bdfd84e2ef2c6",
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
+     "task": "TRIG-FIX",
+     "audit_report": "ops/audits/TRIG-FIX.1.md",
+     "commit": "94b6d2cb725d55118d3c9794b23495081ed23cf0",
+     "merged_as": "babc79a677631ab04eeb14e1271d6887aac39111",
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
+     "task": "TRIG-03",
+     "audit_report": "ops/audits/TRIG-03.5.md",
+     "commit": "e68ae6cbc38fb5063f442e8d7567ff8ba827621e",
+     "merged_as": "4dce1b6b59ea7ecc5da97883dc5400cfc5fd08f7",
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
+     "task": "TRIG-23",
+     "audit_report": "ops/audits/TRIG-23.1.md",
+     "commit": "48b61aa8825d741f8e02b16a52418f25605d9d6f",
+     "merged_as": "ff01f96120e68239e485b42fa3d40846cb3baa9a",
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
      "task": "TRIG-14",
      "audit_report": "ops/audits/TRIG-14.4.md",
      "commit": "56bd0dee6ee702b094faa4f1e0971fd14464a18b",
-     "merged_as": null,
+     "merged_as": "82483e7685ea0db517ff180124175ec41203fb1f",
      "credited_by": "lane TRIG owns the package"
     }
    ],
@@ -446,16 +543,20 @@
      "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/schema.py": {
-     "sha256": "5ca716742f59ee9aa920d1317d636a3e83332bc37f2d9c51c4aafffdeccbc8a6",
-     "task": "TRIG-14"
+     "sha256": "86d0339ff31a5ff0dc4b3b8e081f40257b03bc0807ad1c9457c4268d7a871789",
+     "task": "TRIG-23"
     },
     "px2_twin/sims/latch_contact/sim.py": {
-     "sha256": "881b8cec7da010a2a697ce2416dc49c2bdcbc75a647980e4a72715508bae48c9",
-     "task": "TRIG-14"
+     "sha256": "395cf32c9dddb7c4d71c64e64c4e63cea42b53b9fc02d96e632df437b5c8eead",
+     "task": "TWIN-1B"
     },
     "px2_twin/sims/latch_contact/test_asbuilt_geometry.py": {
      "sha256": "4f223c8c27ede592ddb4d931c6f73ab6fcf9584c1afadcd19eee16f04354311f",
      "task": "TRIG-14"
+    },
+    "px2_twin/sims/latch_contact/test_chk1.py": {
+     "sha256": "476b9497a42c6e5756e72a4b15c869fa6eb4a31fb7315143102e91eb36a5bbc3",
+     "task": "TRIG-FIX"
     },
     "px2_twin/sims/latch_contact/test_sim.py": {
      "sha256": "14ab743d8352bf420a7023bb45959609eaebc18d94ac7b2f9123fc6dacff0dad",
@@ -464,6 +565,34 @@
     "px2_twin/sims/latch_contact/test_trig01.py": {
      "sha256": "3613efed804a34c81eef194642e9632739042de242fadd473c980e4ed9a45dff",
      "task": "TRIG-14"
+    },
+    "px2_twin/sims/latch_contact/test_trig03.py": {
+     "sha256": "622b1767d551d2a7b75ae96d7fd979b48ce38cdcfb16afff595006d74c961f04",
+     "task": "TRIG-03"
+    },
+    "px2_twin/sims/latch_contact/test_trig03_A7.py": {
+     "sha256": "2f63c9143e1dbd02ce4abfe38d57128380f20dfb12432e1eaf51e7e5cf0bc831",
+     "task": "TRIG-03"
+    },
+    "px2_twin/sims/latch_contact/test_trig03_final.py": {
+     "sha256": "6879850c830702f321d13154bbbdf566fc6ec1fddfdc87102bc802473b5a32f1",
+     "task": "TRIG-03"
+    },
+    "px2_twin/sims/latch_contact/test_trig03_optA.py": {
+     "sha256": "3be322d7cda49bd8fa0880f9bf9aff7a654ae006dfcadf9281343bff6390bf59",
+     "task": "TRIG-03"
+    },
+    "px2_twin/sims/latch_contact/test_trig03_rework2.py": {
+     "sha256": "4064afe469574d2a86d74094b222113e5c3fe4749e20aa042dc7cb5060b1856a",
+     "task": "TRIG-03"
+    },
+    "px2_twin/sims/latch_contact/test_trig03_rework4.py": {
+     "sha256": "a478e95a2123e29e6ba03974f1976f68e36357ddfb95fb7ecfd557e835e6f3b2",
+     "task": "TRIG-03"
+    },
+    "px2_twin/sims/latch_contact/test_trig03_rework6.py": {
+     "sha256": "fe0a7985eb9fdae243f4e0455bb7dec1b74e5683f9c7e89aab2b53780137fb79",
+     "task": "TRIG-03"
     },
     "px2_twin/sims/latch_contact/test_trig11.py": {
      "sha256": "b29ff33f4ac8bb45eef261a308b0794a38872a721141a40c87319e85250ddae0",
@@ -485,13 +614,21 @@
      "sha256": "4324fc6c908523964fbb5e6d0c242c6374365dd292bcfd3dae9c1af113adf801",
      "task": "TRIG-14"
     },
+    "px2_twin/sims/latch_contact/test_trig23.py": {
+     "sha256": "b8746cbd4603f3420167471bb434627571f5d2dbf195ded08679dc8b6e2eb30e",
+     "task": "TRIG-23"
+    },
+    "px2_twin/sims/latch_contact/test_trigfix.py": {
+     "sha256": "920e599debab8573ce5a83d0c817169e8b8d754157ce9438b3352802fde94a98",
+     "task": "TRIG-FIX"
+    },
     "px2_twin/sims/latch_contact/test_twin_fixes.py": {
      "sha256": "869c09c4ed5c7e8b3bd6b1d27f62cce2b9f399572fc5754c5a1c2f2f64a49a2c",
      "task": "TRIG-14"
     },
     "px2_twin/sims/latch_contact/trigger_v3.py": {
-     "sha256": "d2e70703c4d3a9d5704309b230f953a3ded2a0d9ebfc53fa7762425d6d45eef2",
-     "task": "TRIG-14"
+     "sha256": "970bc6ffe0a47dfa0ed4e03ba7431be487df5e2e191ee7064bd69d9fbb383a26",
+     "task": "TRIG-FIX"
     },
     "px2_twin/__init__.py": {
      "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
@@ -522,6 +659,41 @@
   },
   "shot_dynamics": {
    "audits": [
+    {
+     "task": "TWIN-6",
+     "audit_report": "ops/audits/TWIN-6.1.md",
+     "commit": "116ff95226d49a76c5cd524a37c7758071fcecc3",
+     "merged_as": "7c9f1c0fe52441af15f19d9937cefb3de05cff1b",
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
+     "task": "TWIN-5",
+     "audit_report": "ops/audits/TWIN-5.1.md",
+     "commit": "07bd041d7fa9d8b0664989179eaaf49005ea8b1a",
+     "merged_as": "3c06448445d692aecabcdc38a6e5af12af8097ba",
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
+     "task": "BAL-04",
+     "audit_report": "ops/audits/BAL-04.1.md",
+     "commit": "9dce4f8a2737186763e82ce0728e3b70269ec581",
+     "merged_as": "88bdb5bb9fde0b285398172378a146e9e48ba133",
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
+     "task": "STR-03",
+     "audit_report": "ops/audits/STR-03.1.md",
+     "commit": "a5a8851c3a21271d94ba391274dff1bc028b8afe",
+     "merged_as": "dd84e058b5e92069770d8843ed7b1a4ec97926f3",
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
+     "task": "STR-14",
+     "audit_report": "ops/audits/STR-14.5.md",
+     "commit": "63dde8413b68a5038c96778d0388404199ba87f1",
+     "merged_as": "3d8a58cb343fd624e44eacc7fef85843c20dcad7",
+     "credited_by": "run2: its audited branch changed these files"
+    },
     {
      "task": "BAL-05",
      "audit_report": "ops/audits/BAL-05.4.md",
@@ -556,6 +728,10 @@
      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
      "task": "BAL-05"
     },
+    "px2_twin/sims/shot_dynamics/after_shot_pick.py": {
+     "sha256": "473d5b3db375e47f5b1cc06bfce42de9a961478cb7561bbe9b77d4ff8e656ef9",
+     "task": "BAL-04"
+    },
     "px2_twin/sims/shot_dynamics/build.py": {
      "sha256": "c341ed6e882bfa8ee20904fdb915d9b0e7c6aac3b686b4bfd742179b8713122a",
      "task": "BAL-05"
@@ -570,15 +746,16 @@
     },
     "px2_twin/sims/shot_dynamics/model.py": {
      "sha256": null,
-     "task": null
+     "task": null,
+     "open": "clean three-way merge of the versions audited in BAL-05 and BAL-11 (git merge-file, checked by seed); the merged file was not itself audited"
     },
     "px2_twin/sims/shot_dynamics/schema.py": {
-     "sha256": "e77cc99674f6f1b3ae6843a0cbbd0bd441be84f1a2413dbb15f418b7a46f7fcb",
-     "task": "BAL-05"
+     "sha256": "3ac95075e828ea53e97f173e69a6ab6c8cd1e55d6c6a68730f8850c1c72a2d37",
+     "task": "TWIN-5"
     },
     "px2_twin/sims/shot_dynamics/sim.py": {
-     "sha256": "4f004c94d793e6a9303a499b2add9ca3b36511ae1a1800bfe338d40379aef61c",
-     "task": "BAL-05"
+     "sha256": "97fa00a00ccc5bb37991092b7a1818182e2ee42cbfe919fb56ad973f59421891",
+     "task": "TWIN-6"
     },
     "px2_twin/sims/shot_dynamics/study.py": {
      "sha256": "703adb05e07e5c0586f3b4dd2cd7ab2cdadc58042a819206ae1453b624ebe2e7",
@@ -612,9 +789,49 @@
      "task": "BAL-05",
      "via": "import"
     },
+    "px2_twin/core/sections.py": {
+     "sha256": "b289c8d733250af1fe9bfe9ba9fc29e50b8a654133b7514cf157ff850ab167f3",
+     "task": "BAL-05",
+     "via": "import"
+    },
     "px2_twin/sims/__init__.py": {
      "sha256": "fcf3e88081cb17748cbf3081bc104848a47a7ee05530f83d5369ae6ba9da4e72",
      "task": "BAL-05",
+     "via": "import"
+    },
+    "px2_twin/sims/carriage_statics/__init__.py": {
+     "sha256": "0dfdbbbc690e0d9c62a244bf29f368689aa86b88b53a1b1ee3c874e94da46581",
+     "task": "BAL-05",
+     "via": "import"
+    },
+    "px2_twin/sims/carriage_statics/schema.py": {
+     "sha256": "6cb1d84b08bb2b2cd66dcb5de87a8bc58fbd49be839e7783cf74e249ce25ddc7",
+     "task": "BAL-05",
+     "via": "import"
+    },
+    "px2_twin/sims/carriage_statics/sim.py": {
+     "sha256": "000f09b5f0c2854a83da3409101e0e1337a46606ae7412a45bedb91b5cf134a6",
+     "task": "BAL-05",
+     "via": "import"
+    },
+    "px2_twin/sims/string_opt/__init__.py": {
+     "sha256": "4266001897e323fc74453bdd3b4217e7bd3e63309b95e2bd5e8a2a29cc1781ee",
+     "task": "BAL-05",
+     "via": "import"
+    },
+    "px2_twin/sims/string_opt/build_pick.py": {
+     "sha256": "ec4af5496a08965ad0e555f92562acff7880c0082491433d0faf2810af6667c4",
+     "task": "STR-03",
+     "via": "import"
+    },
+    "px2_twin/sims/string_opt/cam_report.py": {
+     "sha256": "5859ee664c3f1bb88fb6870f4202fa868f23f355ac1cf52e867d6100b379a89e",
+     "task": "STR-14",
+     "via": "import"
+    },
+    "px2_twin/sims/string_opt/cam_variants.py": {
+     "sha256": "b777619ccd4e1d709bc12a1a8b0f68bbcf9251fb5d802258afbd701550a739fa",
+     "task": "STR-14",
      "via": "import"
     }
    }
@@ -817,13 +1034,123 @@
    }
   },
   "slider_beam": {
-   "audits": [],
-   "files": {},
+   "audits": [
+    {
+     "task": "TWIN-1B",
+     "audit_report": "ops/audits/TWIN-1B.1.md",
+     "commit": "ae1dba0bd8ea97d9e3589a7ff9b91fb65ab909e4",
+     "merged_as": "8671be8de6fd9da53c644a6c1f4bdfd84e2ef2c6",
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
+     "task": "TRIG-22",
+     "audit_report": "ops/audits/TRIG-22.1.md",
+     "commit": "cbb310ec819fd9478ec7f3c05d20d6a2d6afc6b7",
+     "merged_as": "17ba75708b90e34afa5c06ca7ce5ecdf38776090",
+     "credited_by": "run2: its audited branch changed these files"
+    }
+   ],
    "owner": "CORE",
-   "note": "no passed audit covers this sim (owner lane CORE; seed from ops/state and the board)"
+   "cad_snapshot": {
+    "id": "2026-11-29_baseline",
+    "sha256": "4f7fa257542a0337b5f09cb0cb81e9f528ed6a71a39a3c27ca8d23bd01526928",
+    "basis": "assumed: engine default snapshot; the audits reran the frozen/as-built presets on it (no other CadSnapshot loads)"
+   },
+   "cad_inputs": {
+    "patterns": [],
+    "files": {}
+   },
+   "files": {
+    "px2_twin/sims/slider_beam/__init__.py": {
+     "sha256": null,
+     "task": null,
+     "open": "last changed by 17b3fee9 Import PX2 digital twin and ops package (bootstrap, MSI), which is not an audited commit covering this sim"
+    },
+    "px2_twin/sims/slider_beam/path.py": {
+     "sha256": "9980a25fa7224b693f7fd9255c39ee4b3f106755b3b4bc49b91a572375e7c6a4",
+     "task": "TRIG-22"
+    },
+    "px2_twin/sims/slider_beam/pathmax.py": {
+     "sha256": "87c2af4e480062f0328a8a450ecb981d19a7d6653dc22990e48c5421aa9331a3",
+     "task": "TRIG-22"
+    },
+    "px2_twin/sims/slider_beam/pin_options.py": {
+     "sha256": "b77ff25be192c6796b8e6c49c595faf20b32c40cf796eb5a5b5d48e3b7066247",
+     "task": "TRIG-22"
+    },
+    "px2_twin/sims/slider_beam/rear_pin.py": {
+     "sha256": "d287b6de5456505c3eafa70a14c530ed77ce25d25e08d139f1bf73f28d2452d7",
+     "task": "TRIG-22"
+    },
+    "px2_twin/sims/slider_beam/rear_pin_study.py": {
+     "sha256": "e5536ac4800a319150b3f2db9b6ba4be07a4de1355dd9973092531865d93768f",
+     "task": "TRIG-22"
+    },
+    "px2_twin/sims/slider_beam/schema.py": {
+     "sha256": "0f3d76faf82a7c3b114a85c3dc21bcd5a1e1f527f3a476780b861cd529b8bb32",
+     "task": "TRIG-22"
+    },
+    "px2_twin/sims/slider_beam/sim.py": {
+     "sha256": "69cf21e3b7b3c5dc351d1e34cbb959aff3996a26c286d67727a716fa76f7d394",
+     "task": "TWIN-1B"
+    },
+    "px2_twin/sims/slider_beam/test_pin_options.py": {
+     "sha256": "b4907f5cb96164d717a7913ca4a339c7b7205915a0d094c9b2ae26a11e6c42a0",
+     "task": "TRIG-22"
+    },
+    "px2_twin/sims/slider_beam/test_rear_pin.py": {
+     "sha256": "cf8e1a84181ec0e9186871a55c14309db29c8fdba6c1d575885fbcb782d83e1b",
+     "task": "TRIG-22"
+    },
+    "px2_twin/sims/slider_beam/test_sim.py": {
+     "sha256": "1663c6fe89413b069017a55dbf220722ed51e90b01aef7cef5fc5580548274bb",
+     "task": "TRIG-22"
+    },
+    "px2_twin/sims/slider_beam/trig22.py": {
+     "sha256": "0d5ea5e2444e827691ec95aae96da52a6564e6a9d5bf24b1208c0e0b144b9b12",
+     "task": "TWIN-1B"
+    },
+    "px2_twin/__init__.py": {
+     "sha256": null,
+     "task": null,
+     "open": "last changed by 17b3fee9 Import PX2 digital twin and ops package (bootstrap, MSI), which is not an audited commit covering this sim",
+     "via": "import"
+    },
+    "px2_twin/core/__init__.py": {
+     "sha256": null,
+     "task": null,
+     "open": "last changed by 17b3fee9 Import PX2 digital twin and ops package (bootstrap, MSI), which is not an audited commit covering this sim",
+     "via": "import"
+    },
+    "px2_twin/core/cad_import.py": {
+     "sha256": null,
+     "task": null,
+     "open": "last changed by 17b3fee9 Import PX2 digital twin and ops package (bootstrap, MSI), which is not an audited commit covering this sim",
+     "via": "import"
+    },
+    "px2_twin/core/frames.py": {
+     "sha256": null,
+     "task": null,
+     "open": "last changed by 17b3fee9 Import PX2 digital twin and ops package (bootstrap, MSI), which is not an audited commit covering this sim",
+     "via": "import"
+    },
+    "px2_twin/sims/__init__.py": {
+     "sha256": null,
+     "task": null,
+     "open": "last changed by 17b3fee9 Import PX2 digital twin and ops package (bootstrap, MSI), which is not an audited commit covering this sim",
+     "via": "import"
+    }
+   }
   },
   "stow_kinematics": {
    "audits": [
+    {
+     "task": "TWIN-1B",
+     "audit_report": "ops/audits/TWIN-1B.1.md",
+     "commit": "ae1dba0bd8ea97d9e3589a7ff9b91fb65ab909e4",
+     "merged_as": "8671be8de6fd9da53c644a6c1f4bdfd84e2ef2c6",
+     "credited_by": "run2: its audited branch changed these files"
+    },
     {
      "task": "STOW-01",
      "audit_report": "ops/audits/STOW-01.2.md",
@@ -870,8 +1197,8 @@
      "task": "STOW-01"
     },
     "px2_twin/sims/stow_kinematics/sim.py": {
-     "sha256": "d3b398582ba43abffa746837456ef8d5864ef09dd4a7c0d7f8da90847a1d2831",
-     "task": "STOW-01"
+     "sha256": "6a318ae3811d925e1fc53b592ec95eac00f71bedbb0f0b2d1ab8a405aeb37f14",
+     "task": "TWIN-1B"
     },
     "px2_twin/sims/stow_kinematics/stops.py": {
      "sha256": "9f666c1ceaf928cef385393c432caa176bdd68693691c98e5adbc24192aad350",
