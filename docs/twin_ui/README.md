@@ -101,6 +101,10 @@ They predate TWIN-11's trigger cut-away: their trigger shots use the older push 
 - `px2_twin/web/3d/checks/browser_life.py`: the one headless browser both scripts use. It is closed with its whole
   process tree (found by its own profile folder) even when a capture fails; `leftovers("px2")` lists any capture
   browser still alive. Run one capture script at a time (one browser, about 0.5 GB).
+- **Run the viewer self-tests (`px2_twin/web/3d`) from PowerShell, not from a Claude Bash (Git Bash) tool.** Under
+  that tool, `msedge.exe --dump-dom` hands over to a detached browser and returns at once with empty output, so every
+  `--dump-dom` self-test reads "self-test did not run" (12-04: 9 failed, 6 errors there; 73 passed from PowerShell
+  with the same code). The CDP-based capture scripts are not affected.
 - `tests/test_twin_ui.py`: the read-only routes copy the build's data, the cam frame matches the payload's
   tangent points, the audit lines parse, and the routes answer 202 while the build warms.
 
