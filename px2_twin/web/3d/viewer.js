@@ -10,12 +10,17 @@ import { GLTFLoader } from "three/addons/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { LookManager, REALISTIC, ENGINEERING } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR } from "./overlays.js";
-import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS } from "./cycle.js";
+import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
+import { ShotMode, SHOT_PHASES, REF_BOLTS_GR } from "./shot.js";
+import { hudData, renderHud, shotPoint, HUD_ROWS, DISPLAY, fmtHud } from "./hud.js";
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
+// TWIN-9: ?build=<name> opens a twin build (default p2_pick) in shot mode, through /api/twin/*. Without it the
+// page is the preset view as before (?preset=, default cad_baseline; the 2D app and the existing tests use it).
+const BUILD = params.has("build") ? params.get("build") || "p2_pick" : null;
 
 // Console errors and uncaught exceptions of the page, kept for the self-test (TWIN-7: the whole
 // loading sequence must play with none).
@@ -56,6 +61,9 @@ const S = {
   meshId: null,
   partmap: null, // TWIN-3 part map of the mesh set (null: parts stay static)
   anim: null, // Animator (animate.js)
+  mode: BUILD ? "build" : "preset",
+  shot: null, // ShotMode (shot.js), build mode only
+  hud: null, // HUD data of the sample shown (hud.js), build mode only
   consoleErrors,
 };
 window.PX2V = { S, ready: false };
@@ -621,7 +629,9 @@ function renderBands() {
   // (drawn amber); the jump where the contract resumes is listed here, like a seam.
   if (S.anim && S.contract.kind === "v1" && S.anim.payload) {
     const byRange = {};
-    for (const g of S.anim.gaps) (byRange[`${g.i0}-${g.i1}`] ||= { ...g, ids: [] }).ids.push(g.id);
+    // only what the animator draws (the payload's bolt pose is drawn by shot.js, where it exists)
+    const drawn = new Set([...Object.keys(S.anim.rigid), ...Object.values(S.anim.limbs).map((x) => x.sid), ...Object.values(S.anim.tubes).map((x) => x.sid)]);
+    for (const g of S.anim.gaps.filter((x) => drawn.has(x.id))) (byRange[`${g.i0}-${g.i1}`] ||= { ...g, ids: [] }).ids.push(g.id);
     for (const g of Object.values(byRange)) {
       const z = document.createElement("div");
       z.className = "held-gap";
@@ -633,6 +643,7 @@ function renderBands() {
       bar.appendChild(z);
     }
   }
+  if (S.shot) S.shot.renderEvents(bar); // TWIN-9: catch, latched, sear break, string taut, bolt exit, stop peak
   const chips = $("tl-chips");
   chips.innerHTML = "";
   for (const b of S.bands) {
@@ -710,6 +721,7 @@ function setU(u) {
     S.anim.refreshEdges(S.look === "engineering");
     renderAnimStatus();
   }
+  if (S.shot) S.shot.updateBolt(S.cur); // TWIN-9: the bolt at the payload's pose (hidden where it has none)
   $("tl-cursor").style.left = `${S.u * 100}%`;
   overlays.update(overlayCtx());
   const idx = frame ? S.cur.frameIndex : `none:${band.key}`;
@@ -720,6 +732,7 @@ function setU(u) {
     document.querySelectorAll("#tl-chips button").forEach((d) => d.classList.toggle("cur", d.dataset.phase === band.key));
     if (S.contract.kind === "v1" && frame) renderReadoutV1(band, frame);
     else renderReadoutDraft(band, frame);
+    if (S.shot && frame) renderShotHud(frame.idx);
     buildOverlayToggles();
   }
   renderLegend();
@@ -831,6 +844,105 @@ function partMatrix(id) {
 
 // ---------------------------------------------------------------- run + contract
 async function loadRun() {
+  if (BUILD) await loadBuild();
+  else await loadPresetRun();
+  finishRun();
+}
+
+// TWIN-9: build mode. The checks and the bolt design come from GET /api/twin/run_info, the timeline from
+// POST /api/twin/timeline (one shot setting); S.run carries only what the page reads from /api/run.
+async function loadBuild() {
+  const wait = (t) => {
+    $("run-badge").textContent = `Twin: ${t}`;
+    $("run-badge").className = "badge warn";
+  };
+  const shot = new ShotMode({ build: BUILD, scene, onPayload: applyPayload, onWait: wait, draw });
+  S.shot = shot;
+  S.overrides = {};
+  document.body.classList.add("build-mode");
+  await fillBuildSelect(shot);
+  const info = await shot.loadInfo();
+  S.run = {
+    preset_name: info.preset_name,
+    cad_version: info.cad_version,
+    checks: info.checks,
+    design: { limbs_strings: { limb_width_mm: info.design_limb_width_mm } },
+    sims: {},
+    build: info,
+  };
+  S.request = { build: BUILD, ...TWIN_REQUEST };
+  await shot.request(); // the first shot setting: 250 gr, EA 300 kN
+  if (!S.payload) throw new Error(`twin timeline of ${BUILD} not loaded: ${shot.error || "no answer"}`);
+  try {
+    const names = (await (await fetch("/api/presets")).json()).names;
+    const sel = $("preset-3d");
+    sel.innerHTML = `<option value="" selected>—</option>` + names.map((n) => `<option>${n}</option>`).join("");
+    sel.addEventListener("change", () => {
+      if (!sel.value) return;
+      const q = new URLSearchParams(location.search);
+      q.set("preset", sel.value);
+      q.delete("build");
+      location.search = q.toString();
+    });
+  } catch (_) {
+    /* preset list is a convenience */
+  }
+}
+
+async function fillBuildSelect(shot) {
+  const sel = $("build-3d");
+  if (!sel) return;
+  let names = [BUILD || "p2_pick"];
+  let def = "p2_pick";
+  try {
+    const b = shot ? await shot.builds() : await (await fetch("/api/twin/builds")).json();
+    if (b) {
+      names = b.builds.map((x) => x.name);
+      def = b.default;
+    }
+  } catch (_) {
+    /* the list is a convenience */
+  }
+  sel.innerHTML = (BUILD ? "" : `<option value="" selected>— (preset view)</option>`) +
+    names.map((n) => `<option value="${n}" ${n === BUILD ? "selected" : ""}>${n}${n === def ? " (default)" : ""}</option>`).join("");
+  sel.title = `twin builds (data/twin/builds/); default ${def}`;
+  sel.addEventListener("change", () => {
+    if (!sel.value) return;
+    const q = new URLSearchParams();
+    q.set("build", sel.value);
+    location.search = q.toString();
+  });
+}
+
+// A twin answer arrived (first load or a new shot setting): re-read it; the cursor keeps its u.
+function applyPayload(p) {
+  S.payload = p;
+  S.contract = readV1(p, S.run);
+  S.bands = buildTimeline(S.contract);
+  S.lastIdx = null;
+  if (S.anim) S.anim.usePayload(p);
+  if (timelineWired) {
+    renderBands();
+    setU(S.u);
+  }
+}
+
+function renderShotHud(idx) {
+  const P = S.payload;
+  S.hud = hudData(P.samples[idx], idx, P, S.run.checks);
+  renderHud($("hud-body"), S.hud);
+  if (S.shown) S.shown.hud = S.hud;
+  $("hud-checks-link")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    const cb = document.querySelector("#overlay-toggles input[data-overlay=checks]");
+    if (cb && !cb.checked) cb.click();
+    $("checks-panel").hidden = false;
+    $("checks-panel").scrollIntoView({ block: "nearest" });
+  });
+  S.shot.renderClock(P.samples[idx]);
+}
+
+async function loadPresetRun() {
   // Default: the preset that matches the CAD export (PX2.STEP is the 25 mm-limb build; see the
   // pose check below). The 2D app passes its own selected preset.
   const preset = params.get("preset") || "cad_baseline";
@@ -862,6 +974,7 @@ async function loadRun() {
       const q = new URLSearchParams(location.search);
       q.set("preset", sel.value);
       q.delete("overrides"); // overrides belong to the preset they were made on
+      q.delete("build");
       location.search = q.toString();
     });
   } catch (_) {
@@ -874,10 +987,22 @@ async function loadRun() {
   S.payload = got.payload;
   S.bands = buildTimeline(S.contract);
   if (S.anim && S.contract.kind === "v1" && S.payload) S.anim.usePayload(S.payload);
+  fillBuildSelect(null);
+}
+
+// Badges and notes, both modes.
+function finishRun() {
+  const cad = cadFromMesh();
+  const overrides = S.overrides || {};
   meshBadge();
   markTree();
   const ovKeys = Object.keys(overrides);
   $("run-badge").textContent = `Sims: preset ${S.run.preset_name}${ovKeys.length ? ` + ${ovKeys.length} override${ovKeys.length > 1 ? "s" : ""}` : ""} · CAD snapshot ${S.run.cad_version} · contract ${S.contract.version} (${S.contract.source})`;
+  if (S.shot) {
+    $("run-badge").className = "badge";
+    $("run-badge").textContent = `Twin build ${BUILD} (${S.run.preset_name}) · CAD snapshot ${S.run.cad_version} · contract ${S.contract.version} (POST /api/twin/timeline)`;
+    $("run-badge").title = S.run.build?.label || "";
+  }
   if (ovKeys.length) $("run-badge").classList.add("warn");
   const na = notAuditedSims(S.contract);
   $("nv-badge").textContent = na.length ? `${na.length} sims NOT AUDITED · none validated` : "all sims audited · none validated";
@@ -887,6 +1012,11 @@ async function loadRun() {
     : "Audited means the simulation passed its audit. Nothing here is physically validated.";
   const notes = [];
   if (S.contract.kind !== "v1") notes.push(`<span class="badge warn">draft</span> Cycle contract v1 not used: ${esc(S.contract.fallback_reason || "")}. Showing the VIS-01 draft adapter.`);
+  if (S.shot) {
+    const b = S.run.build;
+    notes.push(`<span class="badge ok">twin</span> Build <b>${esc(BUILD)}</b>: ${esc(b.label || "")}. Loading phases are the build's run (run_build); launch and after-shot are shot_dynamics' timeline of the shot set below the timeline (bolt mass, dry fire, string EA ${provChip("assumed")}), re-run by the API on the build's cached family. ` +
+      `Checks: ${esc(b.checks_basis)}. HUD values are payload fields of the sample under the cursor or of the shot's point result; nothing is computed in the page.`);
+  }
   if (S.contract.problems?.length) {
     notes.push(`<span class="badge fail">payload</span> ${S.contract.problems.length} field problems in the contract payload: ${S.contract.problems.slice(0, 5).map(esc).join("; ")}`);
   }
@@ -1662,6 +1792,210 @@ async function selftestAnim(res) {
     a.unexplained_jumps.length === 0 && a.blend_ok && a.console_errors.length === 0;
 }
 
+// ---------------------------------------------------------------- TWIN-9 self-test: shot mode (?build=..&selftest=shot)
+// The reference for every comparison is the API answer fetched again by the test itself (same request),
+// independent of the page's reader and HUD.
+async function selftestShot() {
+  const res = { mode: "shot", build: BUILD, parts_loaded: S.parts.length, missing: S.errors.length, contract_kind: S.contract.kind };
+  const sh = S.shot;
+  const t0 = performance.now();
+  const err0 = consoleErrors.length;
+  if (!sh || !S.payload) {
+    res.error = "not in build mode";
+    res.pass = false;
+    $("selftest").textContent = JSON.stringify(res);
+    return res;
+  }
+  let posts = 0;
+  const f0 = window.fetch;
+  window.fetch = (url, init) => {
+    if (String(url).includes("/api/twin/timeline")) posts++;
+    return f0(url, init);
+  };
+  const answer = async (req) =>
+    (await f0("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...req, ...TWIN_REQUEST }) })).json();
+  const td = (key, k) => document.querySelectorAll(`#hud-body tr[data-hud="${key}"] td`)[k];
+  try {
+    res.start = { bolt_gr: S.payload.shot.bolt_gr, ea_kN: S.payload.shot.ea_kN, mode: S.payload.shot.mode, api_calls: sh.apiCalls };
+
+    // 1. bolt slider to 300 gr: `input` moves the label only; the release makes ONE call and shows "computing"
+    const sl = $("bolt-gr");
+    const calls0 = sh.apiCalls;
+    posts = 0;
+    for (const v of [262, 281, 300]) {
+      sl.value = String(v);
+      sl.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    const onInput = posts;
+    const label = $("bolt-gr-out").textContent;
+    sl.dispatchEvent(new Event("change", { bubbles: true }));
+    const computing = !!$("chip-computing") && /computing/.test($("shot-status").innerText);
+    await sh.pending;
+    const A = await answer({ build: BUILD, bolt_gr: 300, dry_fire: false, ea_kN: 300 });
+    const ss = sh.shotSamples();
+    setSample(ss.exit);
+    const sp = S.hud.rows.bolt_speed;
+    const spText = td("bolt_speed", 1)?.querySelector("b")?.textContent;
+    res.slider = {
+      posts_on_input: onInput, posts: posts, api_calls: sh.apiCalls - calls0, label_while_moving: label, computing_shown: computing,
+      answer_bolt_gr: S.payload.shot.bolt_gr, cache: S.payload.cache?.status, seconds: S.payload.cache?.seconds,
+      hud_exit_speed: sp.peak.value, api_v_bolt_mps: A.shot.row.v_bolt_mps, hud_text: spText,
+      hud_now_speed: sp.now.value, exit_sample_v: A.samples[ss.exit].scalars.v_bolt_mps.value,
+    };
+    res.slider_ok = onInput === 0 && posts === 1 && res.slider.api_calls === 1 && computing && res.slider.answer_bolt_gr === 300 &&
+      sp.peak.value === A.shot.row.v_bolt_mps && spText === `${fmtHud(A.shot.row.v_bolt_mps)} m/s` && sp.now.value === res.slider.exit_sample_v;
+
+    // 2. readouts() equals the payload sample at three launch samples (scalars, forces, every HUD field)
+    const pr = A.point_results.find((x) => x.sim === "shot_dynamics").values;
+    const launchI = A.samples.map((x, i) => [x, i]).filter(([x]) => x.phase === "launch").map(([, i]) => i);
+    const picks = [launchI[1], launchI[Math.floor(launchI.length / 2)], launchI[launchI.length - 1]];
+    const want = (spec, smp) => {
+      if (!spec) return undefined;
+      if (spec.from === "scalar") return typeof smp.scalars[spec.name]?.value === "number" ? smp.scalars[spec.name].value : null;
+      if (spec.from === "force") return smp.forces.find((f) => f.id === spec.name)?.value_N ?? null;
+      if (spec.from === "point") return pr[spec.name]?.value ?? null;
+      return A.shot.row[spec.name] ?? null;
+    };
+    res.readouts = [];
+    for (const i of picks) {
+      setSample(i);
+      const ro = readouts();
+      const smp = A.samples[i];
+      const bad = [];
+      if (ro.sampleIndex !== i || ro.u !== smp.u || ro.phase !== smp.phase) bad.push("index/u/phase");
+      for (const [k, x] of Object.entries(smp.scalars)) {
+        if (x.value === null || x.value === undefined) continue;
+        const y = ro.scalars[k];
+        if (!y || y.value !== x.value || y.unit !== x.unit || y.provenance !== x.provenance || y.basis !== x.basis) bad.push(`scalar ${k}`);
+      }
+      for (const f of smp.forces) if (ro.forces[f.id]?.value_N !== f.value_N || ro.forces[f.id]?.provenance !== f.provenance) bad.push(`force ${f.id}`);
+      let nHud = 0;
+      for (const r of HUD_ROWS) {
+        for (const part of ["now", "peak"]) {
+          const spec = r[part];
+          if (!spec) continue;
+          const w = want(spec, smp);
+          const got = ro.hud.rows[r.key][part];
+          if (w === null) {
+            if (!got.absent) bad.push(`hud ${r.key}.${part} shown, payload has none`);
+            continue;
+          }
+          nHud++;
+          const f = spec.display ? DISPLAY[spec.display].factor : 1;
+          const unit = spec.display ? DISPLAY[spec.display].to : got.unit;
+          const text = td(r.key, part === "now" ? 0 : 1)?.querySelector("b")?.textContent;
+          if (got.absent || got.value !== w || got.shown !== w * f || text !== `${fmtHud(w * f)}${unit && unit !== "-" ? ` ${unit}` : ""}`) bad.push(`hud ${r.key}.${part}: ${got.value} vs ${w} (${text})`);
+          if (!["assumed", "simulated", "measured"].includes(got.provenance) || !document.querySelectorAll(`#hud-body tr[data-hud="${r.key}"] td`)[part === "now" ? 0 : 1].querySelector(".prov")) bad.push(`hud ${r.key}.${part}: no provenance chip`);
+        }
+      }
+      const clock = $("shot-clock").innerText;
+      if (!clock.includes(`slow motion 1/${sh.slowmo}`) || !clock.includes(`${(smp.scalars.time_s.value * 1e3).toFixed(3)} ms since release`)) bad.push(`clock: ${clock}`);
+      res.readouts.push({ i, t_ms: smp.scalars.time_s.value * 1e3, n_hud_values: nHud, bad });
+    }
+    res.readouts_ok = res.readouts.length === 3 && res.readouts.every((x) => x.bad.length === 0 && x.n_hud_values >= 12);
+
+    // 3. the bolt: nearest designed bolt (B250 for 300 gr), at the payload pose, shown in the shot
+    setSample(picks[1]);
+    const bp = A.samples[picks[1]].poses.bolt;
+    const m = sh.bolt?.group.matrix.elements;
+    res.bolt = { design: sh.bolt?.design.id, visible: sh.boltVisible, pos: m ? [m[12], m[13], m[14]] : null, pose: bp?.origin_B, drawn_label: $("bolt-drawn")?.innerText || null };
+    const loadI = A.samples.findIndex((x) => x.phase === "draw");
+    setSample(loadI);
+    res.bolt.visible_in_draw = sh.boltVisible;
+    res.bolt_ok = res.bolt.design === "B250" && res.bolt.visible && !!bp && res.bolt.pos.every((v, k) => Math.abs(v - bp.origin_B[k]) < 1e-9) && /nearest designed bolt/.test(res.bolt.drawn_label || "") &&
+      res.bolt.visible_in_draw === !!A.samples[loadI].poses.bolt;
+
+    // 4. the two clocks: Shoot plays the trigger pull at display pace, the shot in physical time / slowmo
+    const T = sh.T;
+    const play = (btn, dt = 0.05) => {
+      $(btn).click();
+      const started = playback.playing;
+      const u0 = S.u;
+      const rates = [];
+      const clocks = new Set();
+      let steps = 0;
+      while (playback.playing && steps < 20000) {
+        const ua = S.u;
+        const ta = sh.timeOfU(ua);
+        playback.advance(dt);
+        steps++;
+        const tb = sh.timeOfU(S.u);
+        if (ta !== null && tb !== null && S.u < T[T.length - 1].u) rates.push((tb - ta) / dt);
+        clocks.add($("shot-clock").className.replace("clock ", ""));
+      }
+      return { started, u0, u_end: S.u, steps, end_phase: S.cur.frame.phase, rate_min: rates.length ? Math.min(...rates) : null, rate_max: rates.length ? Math.max(...rates) : null, n_rates: rates.length, clocks: [...clocks].sort() };
+    };
+    const rg = sh.ranges();
+    res.play = { shoot: play("btn-shoot") };
+    const r1 = 1 / sh.slowmo;
+    $("slowmo").value = "1000";
+    $("slowmo").dispatchEvent(new Event("change", { bubbles: true }));
+    res.play.shoot_1000 = play("btn-shoot");
+    $("slowmo").value = String(400);
+    $("slowmo").dispatchEvent(new Event("change", { bubbles: true }));
+    res.play.load = play("btn-load", 0.5);
+    res.play.load_shoot = play("btn-load-shoot", 0.5);
+    setSample(A.samples.findIndex((x) => x.phase === "draw") + 5);
+    res.play.loading_label = $("shot-clock").innerText;
+    const near = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+    const P = res.play;
+    res.play_ok = P.shoot.started && near(P.shoot.u0, rg.shoot[0]) && P.shoot.u_end === rg.shoot[1] && P.shoot.n_rates > 10 &&
+      Math.abs(P.shoot.rate_min / r1 - 1) < 1e-6 && Math.abs(P.shoot.rate_max / r1 - 1) < 1e-6 && P.shoot.clocks.includes("shot") && P.shoot.clocks.includes("load") &&
+      Math.abs(P.shoot_1000.rate_max * 1000 - 1) < 1e-6 && P.shoot_1000.n_rates > 2.4 * P.shoot.n_rates &&
+      P.load.u_end === rg.load[1] && P.load.end_phase === "stow" && !P.load.clocks.includes("shot") &&
+      P.load_shoot.u_end === rg.load_shoot[1] && near(P.load_shoot.u0, rg.load_shoot[0]) && /not to time scale/.test(P.loading_label);
+
+    // 5. event marks on the timeline
+    res.events = (sh.marks || []).map((x) => x.key);
+    res.events_dom = [...document.querySelectorAll("#tl-bands .ev-mark")].map((e) => e.dataset.ev);
+    const evWant = ["catch", "latched", "sear_break", "string_taut", "exit", "stop_peak"];
+    res.events_ok = evWant.every((k) => res.events.includes(k) && res.events_dom.includes(k));
+
+    // 6. string EA 75 / 300 / 1200 kN, marked assumed; checks summary with a link to the list
+    res.ea = { options: [...$("ea-kn").options].map((o) => Number(o.value)), assumed: /assumed/.test($("ea-prov").innerText) };
+    const cs = S.hud.checks;
+    const cnt = (st) => S.run.checks.filter((c) => c.status === st).length;
+    $("hud-checks-link").click();
+    res.checks = { ...cs, n: S.hud.n_checks, run: S.run.checks.length, panel_open: !$("checks-panel").hidden && /\d+P \d+W \d+F/.test($("checks-panel").innerText) };
+    res.ea_ok = JSON.stringify(res.ea.options) === "[75,300,1200]" && res.ea.assumed;
+    res.checks_ok = cs.PASS === cnt("PASS") && cs.WARN === cnt("WARN") && cs.FAIL === cnt("FAIL") && res.checks.n === res.checks.run && res.checks.n > 0 && res.checks.panel_open;
+
+    // 7. dry fire: one call, the bolt disappears, a warning chip says dry fire, HUD reads the nock's speed
+    const calls1 = sh.apiCalls;
+    posts = 0;
+    $("dry-fire").click();
+    await sh.pending;
+    const D = await answer({ build: BUILD, bolt_gr: null, dry_fire: true, ea_kN: 300 });
+    const dryI = D.samples.map((x, i) => [x, i]).filter(([x]) => x.phase === "launch").map(([, i]) => i);
+    const shown = [];
+    for (const i of dryI) {
+      setSample(i);
+      if (sh.boltVisible || (sh.bolt && sh.bolt.group.visible)) shown.push(i);
+    }
+    setSample(dryI[Math.floor(dryI.length / 2)]);
+    const sd = D.samples[dryI[Math.floor(dryI.length / 2)]];
+    res.dry = {
+      posts, api_calls: sh.apiCalls - calls1, mode: S.payload.shot.mode, bolt_shown_at: shown, chip: $("chip-dry")?.innerText || null,
+      hud_label: S.hud.rows.bolt_speed.label, hud_now_absent: S.hud.rows.bolt_speed.now.absent || null,
+      hud_brace_speed: S.hud.rows.bolt_speed.peak.value, api_brace_speed: D.point_results.find((x) => x.sim === "shot_dynamics").values.v_bolt_mps.value,
+      missing_bolt: sd.missing.some((x) => x.item === "bolt"),
+    };
+    res.dry_ok = posts === 1 && res.dry.api_calls === 1 && res.dry.mode === "dry_fire" && shown.length === 0 && /dry fire/i.test(res.dry.chip || "") &&
+      /Nock speed/.test(res.dry.hud_label) && !!res.dry.hud_now_absent && res.dry.hud_brace_speed === res.dry.api_brace_speed && res.dry.missing_bolt;
+  } catch (e) {
+    res.error = String(e && e.stack ? e.stack : e);
+  } finally {
+    window.fetch = f0;
+  }
+  res.ui_validated_claims = [$("hud").innerText, $("shot-bar").innerText, $("tl-readout").innerText, $("notes").innerText].filter((t) => positive(t)).length;
+  res.console_errors = consoleErrors.slice(err0);
+  res.ms = Math.round(performance.now() - t0);
+  res.pass = !res.error && res.slider_ok && res.readouts_ok && res.bolt_ok && res.play_ok && res.events_ok && res.ea_ok && res.checks_ok && res.dry_ok &&
+    res.ui_validated_claims === 0 && res.console_errors.length === 0 && res.missing === 0;
+  $("selftest").textContent = JSON.stringify(res);
+  return res;
+}
+
 const poseMatrixOf = (pose) => {
   const m = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...pose.axis_B).normalize(), THREE.MathUtils.degToRad(pose.angle_deg));
   return m.setPosition(pose.origin_B[0], pose.origin_B[1], pose.origin_B[2]);
@@ -1676,6 +2010,10 @@ async function boot() {
     await loadRun();
     wireForceScale();
     buildTimelineUI();
+    if (S.shot) {
+      S.shot.wire(playback, setU);
+      renderBands();
+    }
     document.querySelectorAll("[data-look]").forEach((b) => b.addEventListener("click", () => setLook(b.dataset.look)));
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
     $("btn-fit-sel").addEventListener("click", () => {
@@ -1699,9 +2037,12 @@ async function boot() {
     if (params.has("sel")) select(params.get("sel"));
     else select(null);
     if (params.has("zoom")) setView(params.get("view") || "iso", new THREE.Box3().setFromObject(S.byNode[params.get("zoom")].mesh).expandByScalar(Number(params.get("pad") || 20)));
-    if (params.has("selftest")) await (params.get("selftest") === "anim" ? selftestAnimOnly() : selftest());
+    if (params.has("selftest")) {
+      const m = params.get("selftest");
+      await (m === "anim" ? selftestAnimOnly() : m === "shot" ? selftestShot() : selftest());
+    }
     drawNow();
-    window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples };
+    window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null) };
     document.body.dataset.ready = "1";
   } catch (err) {
     console.error(err);

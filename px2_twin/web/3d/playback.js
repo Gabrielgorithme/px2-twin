@@ -21,6 +21,10 @@ export class Playback {
     this.raf = null;
     this.last = 0;
     this.ticks = 0;
+    // TWIN-9: `clock(u, dt)` may return the next u for a stretch played in physical time (the shot in
+    // slow motion, shot.js); null = the display pace below. `stopAt`: play pauses there (Load, Shoot).
+    this.clock = null;
+    this.stopAt = null;
     this._tick = this._tick.bind(this);
   }
 
@@ -33,8 +37,17 @@ export class Playback {
     this.onState();
   }
 
+  // TWIN-9: play from u0 and pause at u1 (no loop on the way).
+  playRange(u0, u1) {
+    this.pause();
+    this.setU(u0);
+    this.stopAt = u1;
+    this.play();
+  }
+
   pause() {
     this.playing = false;
+    this.stopAt = null;
     if (this.raf !== null) cancelAnimationFrame(this.raf);
     this.raf = null;
     this.onState();
@@ -59,7 +72,14 @@ export class Playback {
   // Move the cursor by dt seconds of playback. The animation loop calls this every frame; the
   // self-test calls it directly with a fixed dt (same code path, deterministic).
   advance(dt) {
-    let u = this.getU() + dt * U_PER_S_AT_1X * this.speed;
+    const u0 = this.getU();
+    const c = this.clock ? this.clock(u0, dt) : null;
+    let u = c ?? u0 + dt * U_PER_S_AT_1X * this.speed;
+    if (this.stopAt !== null && u >= this.stopAt) {
+      this.setU(this.stopAt);
+      this.pause();
+      return;
+    }
     if (u >= 1) {
       if (this.loop) u -= Math.floor(u);
       else {

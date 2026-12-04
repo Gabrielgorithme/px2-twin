@@ -192,6 +192,22 @@ def twin_builds():
     return SERVICE.builds()
 
 
+@app.get("/api/twin/run_info")
+def twin_run_info(build: str = "p2_pick"):
+    """TWIN-9: the build's checks and the bolt sim's design data (for the viewer's HUD and bolt); 202 while warming."""
+    from px2_twin.twin.service import SERVICE, NotReady
+
+    try:
+        return SERVICE.run_info(build)
+    except NotReady as exc:
+        return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
+                                                      "progress": exc.progress, "retry_after_s": 2})
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
 @app.post("/api/twin/timeline")
 def twin_timeline(req: TwinTimelineRequest):
     """Cycle timeline of one shot setting on a build (contract 1.2.0) plus shot, build and cache; 202 while warming."""

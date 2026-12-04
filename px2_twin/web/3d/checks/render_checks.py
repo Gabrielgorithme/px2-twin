@@ -1,4 +1,4 @@
-"""Headless render checks for the 3D viewer (VIS-01; step 14: TWIN-7, the parts move).
+"""Headless render checks for the 3D viewer (VIS-01; step 14: TWIN-7, the parts move; step 15: TWIN-9, shot mode).
 
 Starts the local app (uvicorn, the same FastAPI server the 2D app uses), opens it in headless
 Microsoft Edge (or Chrome) through the DevTools protocol, drives it with real mouse events
@@ -513,6 +513,60 @@ def main(argv=None) -> int:
             ok14 = ok14 and errs == [] and u_played > 0
             step("14 parts move with the contract: brace, half draw, full draw, latched, stowed; the cycle plays with no console error",
                  ok14, named=named, states=states, u_after_8s_play=u_played, console_errors=errs, png=shots)
+        # 15. TWIN-9: shot mode on the picked build. 154 gr, 400 gr (reference-bolt buttons, real clicks) and dry
+        # fire (the switch): release, mid-stroke, exit and stop peak, with the HUD values of each screen.
+        if want(15):
+            t_w = time.time()
+            while True:  # the server warms p2_pick in the background (TWIN-6); the page waits on 202 too
+                try:
+                    with urllib.request.urlopen(f"{base}/api/twin/run_info?build=p2_pick", timeout=30) as r_:
+                        if r_.status == 200:
+                            break
+                except Exception:
+                    pass
+                if time.time() - t_w > 600:
+                    raise TimeoutError("p2_pick did not warm")
+                time.sleep(2)
+            load("?build=p2_pick&look=realistic&view=top")
+            shots, states, ok15 = [], {}, True
+            e0 = c.js("PX2V.S.consoleErrors.length")
+            settings = [("154gr", "#bolt-refs button[data-gr='154']", "PX2V.S.payload.shot.bolt_gr===154"),
+                        ("400gr", "#bolt-refs button[data-gr='400']", "PX2V.S.payload.shot.bolt_gr===400"),
+                        ("dryfire", "#dry-fire", "PX2V.S.payload.shot.mode==='dry_fire'")]
+            k = 0
+            for tag, sel, done in settings:
+                calls0 = c.js("PX2V.shot.apiCalls")
+                c.click_el(sel)
+                c.wait(f"!PX2V.shot.pending && {done}", timeout=300)
+                calls = c.js("PX2V.shot.apiCalls") - calls0
+                named = c.js("PX2V.shot.shotSamples()")
+                st_set = {"api_calls": calls, "samples": named, "screens": {}}
+                for name, i in named.items():
+                    if i is None:
+                        ok15 = False
+                        continue
+                    c.js(f"PX2V.setSample({i})")
+                    time.sleep(0.3)
+                    st = c.js("""(()=>{const h=PX2V.hud();const r=h.rows;const v=(o)=>o&&!o.absent?o.value:null;
+                        return {idx:PX2V.sampleIndex(),phase:PX2V.S.payload.samples[PX2V.sampleIndex()].phase,
+                        t_ms:(PX2V.S.payload.samples[PX2V.sampleIndex()].scalars.time_s||{}).value*1e3,
+                        speed_now:v(r.bolt_speed.now),speed_shot:v(r.bolt_speed.peak),Tp_now:v(r.Tp.now),Tp_peak:v(r.Tp.peak),
+                        axle_now:v(r.axle.now),tip_now:v(r.tip.now),bolt_visible:PX2V.shot.boltVisible,
+                        clock:document.getElementById('shot-clock').innerText,
+                        dry_chip:!!document.getElementById('chip-dry')}})()""")
+                    png = f"15{chr(97 + k)}_{tag}_{name}.png"
+                    k += 1
+                    c.shot(a.out / png)
+                    shots.append(png)
+                    st_set["screens"][name] = st
+                    bolt_ok = (not st["bolt_visible"]) if tag == "dryfire" else st["bolt_visible"]
+                    ok15 = ok15 and st["idx"] == i and bolt_ok and "since release" in st["clock"] and st["dry_chip"] == (tag == "dryfire")
+                ok15 = ok15 and calls == 1
+                states[tag] = st_set
+            errs = c.js(f"PX2V.S.consoleErrors.slice({e0})")
+            ok15 = ok15 and errs == []
+            step("15 shot mode: release, mid-stroke, exit, stop peak for 154 gr, 400 gr and dry fire; one API call per setting",
+                 ok15, states=states, console_errors=errs, png=shots)
         c.ws.close()
     except Exception as exc:  # report, never hide
         ok_all = False
