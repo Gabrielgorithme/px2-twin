@@ -99,3 +99,25 @@ body.embed .left { display: none; }
 body.embed .main { grid-template-columns: 1fr 260px; }
 body.embed .bar h1, body.embed .bar .link { display: none; }
 .psel select { background: #0f1216; color: var(--fg); border: 1px solid var(--line); font: inherit; }
+
+/* TWIN-2: playback, phase chips, unsimulated segments, seams, force arrows */
+.tl-controls select, .fsel select { background: #0f1216; color: var(--fg); border: 1px solid var(--line); font: inherit; margin-left: 4px; }
+.tl-loop { margin-left: 4px; white-space: nowrap; }
+#tl-chips { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+#tl-chips button { background: #222831; color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; font: inherit; font-size: 11px; cursor: pointer; }
+#tl-chips button.cur { background: var(--acc); color: #000; }
+#tl-chips button.nosim { border-style: dashed; color: var(--muted); }
+.nosim-seg { position: absolute; top: 0; bottom: 0; pointer-events: none; border: 1px dashed var(--warn); color: #ffd27a; font-size: 9.5px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; white-space: nowrap;
+  background: repeating-linear-gradient(45deg, rgba(35,39,46,.85), rgba(35,39,46,.85) 4px, rgba(44,49,57,.85) 4px, rgba(44,49,57,.85) 8px); }
+.seam-tick { position: absolute; top: -3px; height: 6px; width: 2px; background: #ff8080; pointer-events: auto; }
+.timeline { grid-template-columns: auto 1fr; }
+#tl-chips { grid-column: 1 / -1; }
+.scs { max-height: 66px; overflow: auto; }
+.scs.forces .sc { color: #ffd0cc; }
+.scs .vo i { text-decoration: underline dotted; }
+#tl-readout details { font-size: 11px; color: #cdd3db; }
+#tl-readout details ul { margin: 2px 0; padding-left: 16px; max-height: 80px; overflow: auto; }
+#force-tip { position: absolute; z-index: 5; pointer-events: none; font-size: 11px; padding: 2px 6px; background: rgba(0,0,0,.8); color: #fff; border-left: 3px solid #ff453a; border-radius: 2px; white-space: nowrap; }
+#force-legend { font-size: 11.5px; margin-top: 4px; }
+#tl-readout .sc.pinned { outline: 1px solid var(--acc); }
+#tl-readout [data-f] { cursor: pointer; }
